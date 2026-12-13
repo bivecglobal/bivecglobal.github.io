@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Suite — BIVEC Open Lab</title>
+  <meta name="description" content="Espacio de trabajo unificado de BIVEC Open Lab: gestiona tus evaluaciones individuales y grupales, carpetas de proyectos, espacios de clínica o empresa e informes con tu logo.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://bivec-bfes-api.somosbivec.workers.dev" crossorigin>
+  <style>
+    :root {
+      --bg:#f8fafc; --surface:#ffffff; --subtle:#f1f5f9; --ink:#0f172a; --muted:#64748b;
+      --line:#e2e8f0; --accent:#1e3a5f; --accent-h:#152b47; --accent-soft:#e8eff7;
+      --ok:#15803d; --warn:#b45309; --err:#b91c1c;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.5; -webkit-font-smoothing:antialiased; }
+    a { color:inherit; text-decoration:none; }
+    body.has-sess #authView { display:none !important; }
+    body.has-sess #appShell { display:grid; }
+
+    /* AUTH SCREEN */
+    .auth-shell { min-height:100dvh; display:flex; align-items:center; justify-content:center; padding:1.5rem; background:var(--bg); }
+    .auth-card { width:100%; max-width:420px; background:#fff; border:1px solid var(--line); border-radius:14px; padding:2rem 1.75rem; box-shadow:0 8px 30px rgba(15,23,42,0.06); }
+    .auth-brand { font-weight:700; font-size:1.08rem; color:var(--accent); margin-bottom:0.25rem; letter-spacing:-0.01em; }
+    .auth-brand span { font-weight:400; color:var(--muted); }
+    .auth-sub { font-size:0.84rem; color:var(--muted); margin:0 0 1.25rem; }
+    .auth-tabs { display:grid; grid-template-columns:1fr 1fr; gap:0.35rem; background:var(--subtle); padding:0.25rem; border-radius:9px; margin-bottom:1.25rem; }
+    .auth-tab { border:none; background:transparent; padding:0.5rem; border-radius:7px; font:inherit; font-size:0.84rem; font-weight:500; color:var(--muted); cursor:pointer; transition:all 0.14s; }
+    .auth-tab.active { background:#fff; color:var(--accent); font-weight:600; box-shadow:0 1px 3px rgba(15,23,42,0.08); }
+
+    .field { margin-bottom:0.95rem; }
+    .field label { display:block; font-size:0.8rem; font-weight:600; color:var(--ink); margin-bottom:0.3rem; }
+    .field input, .field select { width:100%; height:42px; padding:0 0.8rem; border:1px solid #cbd5e1; border-radius:8px; font-size:0.88rem; font-family:inherit; background:#fff; color:var(--ink); transition:border-color 0.14s, box-shadow 0.14s; }
+    .field select { appearance:none; -webkit-appearance:none; padding-right:2.2rem; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 0.7rem center; cursor:pointer; }
+    .field input:focus, .field select:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(30,58,95,0.12); }
+    .seg-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.45rem; }
+    .seg-opt { border:1px solid #cbd5e1; background:#fff; color:var(--ink); border-radius:8px; padding:0.55rem 0.7rem; font:inherit; font-size:0.82rem; font-weight:500; cursor:pointer; text-align:left; transition:all 0.14s; }
+    .seg-opt:hover { border-color:var(--accent); background:var(--bg); }
+    .seg-opt.active { border-color:var(--accent); background:var(--accent-soft); color:var(--accent); font-weight:600; box-shadow:0 0 0 1px var(--accent) inset; }
+    .seg-opt small { display:block; font-weight:400; font-size:0.72rem; color:var(--muted); margin-top:0.1rem; }
+    .cselect { position:relative; }
+    .cselect-btn { width:100%; min-height:42px; padding:0.45rem 0.8rem; border:1px solid #cbd5e1; border-radius:8px; background:#fff; color:var(--ink); font:inherit; font-size:0.86rem; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:0.5rem; text-align:left; transition:border-color 0.14s; }
+    .cselect-btn:hover, .cselect.open .cselect-btn { border-color:var(--accent); }
+    .cselect-btn span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .cselect-menu { position:absolute; left:0; right:0; top:calc(100% + 5px); background:#fff; border:1px solid #cbd5e1; border-radius:10px; box-shadow:0 12px 28px rgba(15,23,42,0.14); padding:0.3rem; z-index:95; display:none; flex-direction:column; gap:0.12rem; max-height:220px; overflow-y:auto; }
+    .cselect.open .cselect-menu { display:flex; }
+    .cselect-opt { width:100%; border:none; background:transparent; padding:0.5rem 0.65rem; border-radius:7px; font:inherit; font-size:0.83rem; color:var(--ink); cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:0.4rem; text-align:left; }
+    .cselect-opt:hover:not(:disabled) { background:var(--subtle); color:var(--accent); }
+    .cselect-opt.active { background:var(--accent-soft); color:var(--accent); font-weight:600; }
+    .cselect-opt:disabled { opacity:0.48; cursor:not-allowed; }
+    .mob-eval-list { display:none; flex-direction:column; gap:0.75rem; }
+    .eval-card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:0.95rem 1rem; box-shadow:0 1px 3px rgba(15,23,42,0.04); display:flex; flex-direction:column; gap:0.65rem; }
+    .eval-card-top { display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem; }
+    .eval-card-title { font-weight:600; font-size:0.93rem; color:var(--ink); line-height:1.3; }
+    .eval-card-meta { font-size:0.76rem; color:var(--muted); display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem; }
+    .eval-card-acts { display:flex; align-items:center; gap:0.45rem; padding-top:0.55rem; border-top:1px solid var(--line); }
+    .eval-card-acts .btn { flex:1; min-height:40px; }
+    .eval-card-acts .more-btn { flex:0 0 40px; width:40px; min-height:40px; }
+    .pw-wrap { position:relative; display:flex; align-items:center; }
+    .pw-wrap input { padding-right:2.6rem; }
+    .pw-eye { position:absolute; right:0.45rem; border:none; background:none; color:var(--muted); cursor:pointer; padding:0.35rem; display:inline-flex; align-items:center; justify-content:center; border-radius:6px; }
+    .pw-eye:hover { color:var(--accent); background:var(--subtle); }
+    .empty-card { background:#fff; border:1px dashed #cbd5e1; border-radius:12px; padding:2.4rem 1.5rem; text-align:center; }
+    .empty-card h3 { margin:0 0 0.35rem; font-size:1.05rem; color:var(--ink); }
+    .empty-card p { margin:0 0 1.2rem; font-size:0.86rem; color:var(--muted); }
+    .filter-bar { display:flex; flex-wrap:wrap; gap:0.55rem; align-items:center; justify-content:space-between; margin-bottom:0.9rem; }
+    .filter-bar input { flex:1 1 200px; height:38px; padding:0 0.85rem; border:1px solid #cbd5e1; border-radius:8px; font-size:0.84rem; font-family:inherit; background:#fff; }
+    .filter-bar input:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(30,58,95,0.1); }
+    .sort-sel { height:34px; padding:0 1.9rem 0 0.72rem; border:1px solid var(--line); border-radius:999px; background:#fff; color:var(--ink); font:inherit; font-size:0.79rem; font-weight:500; cursor:pointer; appearance:none; -webkit-appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 0.6rem center; }
+    .sort-sel:focus { outline:none; border-color:var(--accent); }
+    .pill-sm { border:1px solid var(--line); background:#fff; color:var(--muted); border-radius:999px; height:34px; padding:0 0.85rem; font-size:0.79rem; font-weight:500; font-family:inherit; cursor:pointer; transition:all 0.14s; }
+    .pill-sm:hover { border-color:#cbd5e1; color:var(--ink); }
+    .pill-sm.active { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:500; }
+    .side-backdrop { display:none; position:fixed; inset:0; background:rgba(15,23,42,0.42); z-index:50; }
+    .side-backdrop.open { display:block; }
+    .link-plain { border:none; background:none; padding:0; font:inherit; font-size:0.79rem; color:var(--accent); cursor:pointer; text-decoration:underline; }
+    .ok-msg { color:var(--ok); font-size:0.8rem; margin:0.5rem 0 0; min-height:1.1rem; }
+
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:0.42rem; min-height:40px; padding:0 1.05rem; border-radius:8px; font-size:0.85rem; font-weight:500; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; font-family:inherit; transition:all 0.14s; white-space:nowrap; }
+    .btn:hover { background:var(--accent-h); }
+    .btn:disabled { opacity:0.55; cursor:wait; }
+    .btn-ghost { background:#fff; color:var(--ink); border-color:#cbd5e1; }
+    .btn-ghost:hover { border-color:var(--accent); color:var(--accent); background:var(--subtle); }
+    .btn-sm { min-height:34px; padding:0 0.78rem; font-size:0.8rem; }
+    .btn-full { width:100%; }
+    .err-msg { color:var(--err); font-size:0.8rem; margin:0.5rem 0 0; min-height:1.1rem; }
+
+    /* APP WORKSPACE SHELL */
+    .app-shell { display:none; min-height:100dvh; grid-template-columns:258px 1fr; transition:grid-template-columns 0.18s ease; }
+    .app-shell.active { display:grid; }
+    .app-shell.collapsed { grid-template-columns:0px 1fr; }
+    .app-shell.collapsed .sidebar { width:0; padding:0; border-right:none; overflow:hidden; opacity:0; pointer-events:none; }
+    .desk-toggle { border:1px solid var(--line); background:#fff; color:var(--muted); border-radius:7px; height:32px; padding:0 0.6rem; font-size:0.78rem; font-weight:500; font-family:inherit; cursor:pointer; display:inline-flex; align-items:center; gap:0.35rem; transition:all 0.14s; }
+    .desk-toggle:hover { background:var(--subtle); border-color:#cbd5e1; color:var(--accent); }
+    .desk-expand-bar { display:none; margin-bottom:0.85rem; }
+    .app-shell.collapsed .desk-expand-bar { display:flex; align-items:center; }
+    @media (max-width: 820px) { .app-shell.collapsed .desk-expand-bar { display:none; } }
+    .plan-cards { display:grid; grid-template-columns:1fr; gap:0.75rem; margin:0.95rem 0 1.05rem; }
+    .p-card { border:1px solid var(--line); border-radius:10px; padding:0.95rem 1.05rem; background:#fff; }
+    .p-card.hi { border-color:#b8c7dc; background:#f8fafd; }
+    .p-card h3 { margin:0 0 0.3rem; font-size:0.92rem; color:var(--accent); display:flex; justify-content:space-between; align-items:center; gap:0.5rem; }
+    .p-card p { margin:0; font-size:0.81rem; color:var(--muted); line-height:1.5; }
+
+    .sidebar { border-right:1px solid var(--line); background:#ffffff; padding:1.05rem 0.9rem; display:flex; flex-direction:column; gap:0.8rem; position:sticky; top:0; height:100dvh; overflow-y:auto; }
+    .ws-box { background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:0.5rem 0.65rem; position:relative; }
+    .ws-trigger { width:100%; border:none; background:transparent; padding:0.15rem 0; font-family:inherit; font-size:0.86rem; font-weight:600; color:var(--ink); cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:0.4rem; text-align:left; }
+    .ws-trigger:hover { color:var(--accent); }
+    .ws-trigger span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .ws-pop { position:absolute; left:0; right:0; top:calc(100% + 6px); background:#fff; border:1px solid #cbd5e1; border-radius:10px; box-shadow:0 12px 30px rgba(15,23,42,0.14); padding:0.35rem; z-index:75; display:none; flex-direction:column; gap:0.12rem; }
+    .ws-pop.open { display:flex; }
+    .ws-opt { width:100%; border:none; background:transparent; padding:0.5rem 0.6rem; border-radius:7px; font:inherit; font-size:0.82rem; color:var(--ink); cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:0.4rem; text-align:left; }
+    .ws-opt:hover { background:var(--subtle); color:var(--accent); }
+    .ws-opt.active { background:var(--accent-soft); color:var(--accent); font-weight:600; }
+    .ws-meta { font-size:0.73rem; color:var(--muted); margin-top:0.2rem; display:flex; justify-content:space-between; align-items:center; }
+    .proj-row { display:flex; align-items:center; gap:0.15rem; position:relative; }
+    .proj-row .nav-btn { flex:1; min-width:0; }
+    .proj-more { border:none; background:transparent; color:var(--muted); width:26px; height:26px; border-radius:6px; cursor:pointer; opacity:0.55; font-weight:700; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .proj-row:hover .proj-more, .proj-more:focus { opacity:1; background:var(--subtle); color:var(--accent); }
+    .mob-nav { display:none; position:fixed; left:0; right:0; bottom:0; z-index:45; background:#fff; border-top:1px solid var(--line); grid-template-columns:repeat(4, 1fr); padding:0.35rem 0.4rem calc(0.35rem + env(safe-area-inset-bottom)); box-shadow:0 -4px 16px rgba(15,23,42,0.06); }
+    .mob-nav-btn { border:none; background:transparent; color:var(--muted); font:inherit; font-size:0.7rem; font-weight:500; min-height:48px; border-radius:9px; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.2rem; }
+    .mob-nav-btn.active { color:var(--accent); font-weight:600; background:var(--accent-soft); }
+    .mob-nav-btn.primary { color:var(--accent); font-weight:600; }
+
+    .nav-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:0.18rem; }
+    .nav-btn { width:100%; text-align:left; border:none; background:transparent; padding:0.56rem 0.72rem; border-radius:8px; font:inherit; font-size:0.85rem; color:var(--muted); cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:0.5rem; transition:all 0.13s; }
+    .nav-btn .nav-l { display:inline-flex; align-items:center; gap:0.6rem; min-width:0; }
+    .nav-btn svg { flex-shrink:0; opacity:0.8; }
+    .nav-btn:hover { background:var(--subtle); color:var(--ink); }
+    .nav-btn.active { background:var(--accent-soft); color:var(--accent); font-weight:600; }
+    .nav-btn.active svg { opacity:1; }
+
+    .proj-head { display:flex; justify-content:space-between; align-items:center; padding:0.45rem 0.45rem 0.2rem; font-size:0.71rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+    .proj-add { border:none; background:none; color:var(--accent); font-size:0.78rem; font-weight:600; cursor:pointer; padding:0.1rem 0.25rem; border-radius:4px; }
+    .proj-add:hover { background:var(--accent-soft); }
+    .side-foot { margin-top:auto; padding-top:0.85rem; border-top:1px solid var(--line); font-size:0.78rem; color:var(--muted); }
+    .quota-card { background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:0.7rem 0.78rem; font-size:0.76rem; line-height:1.45; margin-bottom:0.8rem; transition:border-color 0.14s, background 0.14s; }
+    .quota-card:hover { border-color:#b8c7dc; background:#f8fafd; }
+    .q-row { display:flex; justify-content:space-between; align-items:center; gap:0.4rem; }
+    .q-row + .q-row { margin-top:0.35rem; padding-top:0.35rem; border-top:1px solid var(--line); }
+    .user-chip { display:flex; align-items:center; gap:0.6rem; margin-bottom:0.55rem; }
+    .user-ava { width:32px; height:32px; border-radius:50%; background:var(--accent); color:#fff; font-size:0.75rem; font-weight:700; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; letter-spacing:0.02em; }
+    .user-meta { min-width:0; }
+    .user-name { font-weight:600; color:var(--ink); font-size:0.8rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .user-mail { font-size:0.72rem; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+    .main-area { padding:1.75rem 2.25rem 3.5rem; max-width:1020px; width:100%; }
+    .mob-top { display:none; height:56px; padding:0 1rem; border-bottom:1px solid var(--line); align-items:center; justify-content:space-between; background:#fff; position:sticky; top:0; z-index:25; }
+
+    .page-head { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.85rem; margin-bottom:1.4rem; }
+    .page-head h1 { margin:0 0 0.2rem; font-size:1.45rem; font-weight:700; letter-spacing:-0.02em; color:var(--ink); }
+    .page-head p { margin:0; font-size:0.85rem; color:var(--muted); }
+
+    .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:0.85rem; margin-bottom:1.4rem; }
+    .kpi { background:#fff; border:1px solid var(--line); border-radius:11px; padding:1rem 1.15rem; box-shadow:0 1px 2px rgba(15,23,42,0.03); }
+    .kpi-v { font-size:1.55rem; font-weight:700; color:var(--ink); font-variant-numeric:tabular-nums; letter-spacing:-0.02em; }
+    .kpi-l { font-size:0.77rem; color:var(--muted); margin-top:0.2rem; }
+
+    .tbl-wrap { width:100%; overflow-x:auto; border:1px solid var(--line); border-radius:11px; background:#fff; box-shadow:0 1px 3px rgba(15,23,42,0.03); }
+    table { width:100%; border-collapse:collapse; font-size:0.84rem; min-width:580px; }
+    th, td { padding:0.78rem 0.9rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:middle; }
+    th { background:#f8fafc; font-weight:600; color:var(--muted); font-size:0.74rem; text-transform:uppercase; letter-spacing:0.04em; }
+    tbody tr:hover { background:#fafcff; }
+    tr:last-child td { border-bottom:none; }
+    .tag { display:inline-flex; align-items:center; gap:0.32rem; font-size:0.73rem; font-weight:600; padding:0.18rem 0.56rem; border-radius:999px; background:var(--subtle); color:var(--muted); white-space:nowrap; }
+    .tag.ok { background:#ecfdf5; color:var(--ok); }
+    .tag.warn { background:#fffbeb; color:var(--warn); }
+    .dot { width:6px; height:6px; border-radius:50%; background:currentColor; display:inline-block; }
+
+    .card-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:0.9rem; }
+    .card { border:1px solid var(--line); border-radius:11px; padding:1.2rem; background:#fff; display:flex; flex-direction:column; justify-content:space-between; gap:0.85rem; box-shadow:0 1px 2px rgba(15,23,42,0.03); }
+    .card h3 { margin:0 0 0.25rem; font-size:0.98rem; color:var(--ink); }
+    .card p { margin:0; font-size:0.82rem; color:var(--muted); }
+
+    /* MODALS */
+    .modal-bg { position:fixed; inset:0; background:rgba(15,23,42,0.48); backdrop-filter:blur(2px); display:none; align-items:center; justify-content:center; z-index:80; padding:1rem; }
+    .modal-bg.open { display:flex; }
+    .modal-box { background:#fff; width:100%; max-width:490px; border-radius:13px; padding:1.45rem 1.5rem; border:1px solid var(--line); max-height:90dvh; overflow-y:auto; box-shadow:0 20px 50px rgba(15,23,42,0.18); position:relative; }
+    .modal-top { display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem; }
+    .modal-x { border:none; background:transparent; color:var(--muted); font-size:1.25rem; line-height:1; width:30px; height:30px; border-radius:7px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .modal-x:hover { background:var(--subtle); color:var(--ink); }
+    .modal-box h2 { margin:0 0 0.35rem; font-size:1.12rem; color:var(--ink); }
+    .modal-sub { font-size:0.82rem; color:var(--muted); margin:0 0 1rem; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:0.55rem; align-items:center; }
+    .row-actions { display:flex; flex-wrap:nowrap; gap:0.4rem; align-items:center; }
+    .more-btn { min-width:34px; width:34px; padding:0; font-weight:700; letter-spacing:1px; }
+    .ctx-menu { position:fixed; z-index:90; min-width:210px; background:#fff; border:1px solid #cbd5e1; border-radius:8px; box-shadow:0 10px 28px rgba(15,23,42,0.14); padding:0.35rem; display:none; flex-direction:column; gap:0.15rem; }
+    .ctx-menu.open { display:flex; }
+    .ctx-item { width:100%; text-align:left; border:none; background:transparent; padding:0.5rem 0.65rem; border-radius:6px; font:inherit; font-size:0.82rem; color:var(--ink); cursor:pointer; display:block; text-decoration:none; }
+    .ctx-item:hover { background:var(--subtle); color:var(--accent); }
+    .ctx-item.danger { color:var(--err); }
+    .ctx-item.danger:hover { background:#fef2f2; }
+    .ctx-sep { height:1px; background:var(--line); margin:0.2rem 0.35rem; }
+    .help-wrap { position:relative; display:inline-flex; align-items:center; margin-left:0.3rem; vertical-align:middle; }
+    .help-q { display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; border-radius:50%; border:1px solid #94a3b8; background:#fff; color:var(--accent); font-size:0.7rem; font-weight:700; cursor:pointer; padding:0; }
+    .help-wrap:hover .help-q, .help-wrap.open .help-q { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .help-pop { position:absolute; left:0; bottom:calc(100% + 8px); transform:none; width:260px; max-width:74vw; background:#0f172a; color:#f8fafc; border-radius:8px; padding:0.65rem 0.78rem; font-size:0.75rem; font-weight:400; line-height:1.45; box-shadow:0 10px 26px rgba(15,23,42,0.28); opacity:0; pointer-events:none; transition:opacity 0.14s ease; z-index:120; text-align:left; }
+    .help-wrap:hover .help-pop, .help-wrap.open .help-pop { opacity:1; pointer-events:auto; }
+
+    @media (max-width: 1060px) and (min-width: 821px) {
+      .main-area { padding:1.4rem 1.25rem 3rem; }
+      th, td { padding:0.68rem 0.65rem; }
+      table { min-width:520px; }
+    }
+    @media (max-width: 820px) {
+      .tbl-wrap { display:none; }
+      .mob-eval-list { display:flex; }
+      .app-shell.active, body.has-sess #appShell { display:block; }
+      body.has-sess .mob-top { display:flex; }
+      body.has-sess .mob-nav { display:grid; }
+      .sidebar, .app-shell.collapsed .sidebar { position:fixed; inset:0 auto 0 0; width:276px; padding:1.05rem 0.9rem; border-right:1px solid var(--line); opacity:1; pointer-events:auto; overflow-y:auto; z-index:55; transform:translateX(-105%); transition:transform 0.2s ease; box-shadow:4px 0 24px rgba(15,23,42,0.16); }
+      .sidebar.open, .app-shell.collapsed .sidebar.open { transform:translateX(0); }
+      .main-area { padding:1.15rem 1rem 5.5rem; }
+      .modal-bg { align-items:flex-end; padding:0; }
+      .modal-box { border-radius:18px 18px 0 0; max-width:100%; padding:1.35rem 1.15rem calc(1.25rem + env(safe-area-inset-bottom)); }
+    }
+    @media (max-width: 380px) {
+      .eval-card-acts .btn { padding:0 0.5rem; font-size:0.78rem; }
+    }
+  </style>
+</head>
+<body>
+<script>try{if(localStorage.getItem("bivec:session"))document.body.classList.add("has-sess");}catch(e){}</script>
+
+<!-- 1. PANTALLA DE ACCESO (INICIAR SESIÓN / CREAR CUENTA) -->
+<div id="authView" class="auth-shell">
+  <div class="auth-card">
+    <div class="auth-brand">BIVEC <span>Open Lab · Suite</span></div>
+    <p class="auth-sub">Una sola cuenta para tus espacios personales, consultorio, empresa o investigación.</p>
+
+    <div id="authTabsBox" class="auth-tabs">
+      <button id="tabLogin" type="button" class="auth-tab active" onclick="setAuthMode('login')">Iniciar sesión</button>
+      <button id="tabReg" type="button" class="auth-tab" onclick="setAuthMode('register')">Crear cuenta</button>
+    </div>
+
+    <form id="authForm" onsubmit="submitAuth(event)">
+      <div id="regNameWrap" class="field" style="display:none;">
+        <label for="authName">Tu nombre</label>
+        <input id="authName" name="name" type="text" autocomplete="name" maxlength="80" placeholder="Ej. Psic. Ana Gómez">
+      </div>
+      <div class="field">
+        <label for="authEmail">Correo electrónico</label>
+        <input id="authEmail" name="email" type="email" autocomplete="email" required placeholder="tu@correo.com">
+      </div>
+      <div class="field">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.3rem;">
+          <label for="authPass" style="margin:0;">Contraseña (mín. 8 caracteres)</label>
+          <button id="forgotLinkBtn" type="button" class="link-plain" style="font-size:0.75rem;" onclick="showForgotView()">¿Olvidaste tu contraseña?</button>
+        </div>
+        <div class="pw-wrap">
+          <input id="authPass" name="password" type="password" autocomplete="current-password" required minlength="8" placeholder="••••••••">
+          <button type="button" class="pw-eye" title="Mostrar u ocultar contraseña" aria-label="Mostrar u ocultar contraseña" onclick="togglePwVis('authPass', this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+      <button id="authSubmitBtn" type="submit" class="btn btn-full">Entrar a mi Suite</button>
+      <div id="authErr" class="err-msg"></div>
+    </form>
+
+    <form id="forgotForm" style="display:none;" onsubmit="submitForgot(event)">
+      <div style="font-weight:600;font-size:0.95rem;margin-bottom:0.25rem;color:var(--ink);">Recuperar acceso</div>
+      <p style="font-size:0.81rem;color:var(--muted);margin:0 0 0.9rem;">Ingresa el correo con el que creaste tu cuenta de BIVEC Suite.</p>
+      <div class="field">
+        <label for="forgotEmail">Correo electrónico</label>
+        <input id="forgotEmail" type="email" autocomplete="email" required placeholder="tu@correo.com">
+      </div>
+      <button id="forgotSubmitBtn" type="submit" class="btn btn-full">Enviar instrucciones</button>
+      <div id="forgotMsg" class="ok-msg"></div>
+      <div id="forgotErr" class="err-msg"></div>
+      <div style="margin-top:0.75rem;text-align:center;">
+        <button type="button" class="link-plain" onclick="showLoginView()">← Volver a iniciar sesión</button>
+      </div>
+    </form>
+
+    <form id="resetForm" style="display:none;" onsubmit="submitReset(event)">
+      <div style="font-weight:600;font-size:0.95rem;margin-bottom:0.25rem;color:var(--ink);">Crear nueva contraseña</div>
+      <p style="font-size:0.81rem;color:var(--muted);margin:0 0 0.9rem;">Elige una nueva contraseña segura (mínimo 8 caracteres).</p>
+      <div class="field">
+        <label for="resetPass1">Nueva contraseña</label>
+        <div class="pw-wrap">
+          <input id="resetPass1" type="password" autocomplete="new-password" required minlength="8" placeholder="••••••••">
+          <button type="button" class="pw-eye" aria-label="Mostrar contraseña" onclick="togglePwVis('resetPass1', this)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="resetPass2">Confirmar nueva contraseña</label>
+        <input id="resetPass2" type="password" autocomplete="new-password" required minlength="8" placeholder="••••••••">
+      </div>
+      <button id="resetSubmitBtn" type="submit" class="btn btn-full">Guardar nueva contraseña</button>
+      <div id="resetMsg" class="ok-msg"></div>
+      <div id="resetErr" class="err-msg"></div>
+      <div style="margin-top:0.75rem;text-align:center;">
+        <button type="button" class="link-plain" onclick="showLoginView()">← Volver a iniciar sesión</button>
+      </div>
+    </form>
+
+    <div style="margin-top:1.15rem;padding-top:0.9rem;border-top:1px solid var(--line);font-size:0.79rem;color:var(--muted);text-align:center;">
+      ¿Solo quieres aplicar un test rápido sin cuenta? <a href="../test-big-five-es/" style="color:var(--accent);text-decoration:underline;">Ir directo a BF-ES</a>
+    </div>
+  </div>
+</div>
+
+<!-- 2. BARRA MÓVIL + WORKSPACE UNIFICADO -->
+<div id="mobTop" class="mob-top">
+  <button class="btn btn-ghost btn-sm" onclick="toggleMobileSidebar()">☰ Menú</button>
+  <strong style="color:var(--accent);font-size:0.92rem;">BIVEC Suite</strong>
+  <button class="btn btn-sm" onclick="openNewEvalModal()">+ Nueva</button>
+</div>
+<div id="sideBackdrop" class="side-backdrop" onclick="closeMobileSidebar()"></div>
+
+<div id="appShell" class="app-shell">
+  <aside id="sidebar" class="sidebar">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;">
+      <strong style="font-size:0.9rem;color:var(--accent);letter-spacing:-0.01em;">BIVEC <span style="font-weight:400;color:var(--muted);">Suite</span></strong>
+      <button type="button" class="desk-toggle" style="height:28px;width:28px;padding:0;justify-content:center;" title="Ocultar menú lateral" aria-label="Ocultar menú lateral" onclick="toggleDesktopSidebar()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+    </div>
+    <div class="ws-box">
+      <button type="button" id="wsTrigger" class="ws-trigger" onclick="toggleWsMenu(event)">
+        <span id="wsTriggerName">Mi espacio</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div id="wsPop" class="ws-pop"></div>
+      <div class="ws-meta">
+        <span id="wsPlanBadge">Acceso abierto</span>
+        <button type="button" class="proj-add" style="font-size:0.73rem;" title="Crear otro espacio (consultorio, centro educativo o empresa)" onclick="openNewWsModal()">+ Nuevo espacio</button>
+      </div>
+    </div>
+
+    <button class="btn btn-full" onclick="openNewEvalModal()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Nueva evaluación
+    </button>
+
+    <ul class="nav-list">
+      <li><button class="nav-btn active" data-nav="inicio" onclick="goNav('inicio', null, this)"><span class="nav-l"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Inicio</span></button></li>
+      <li><button class="nav-btn" data-nav="catalogo" onclick="goNav('catalogo', null, this)"><span class="nav-l"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Catálogo</span></button></li>
+      <li><button class="nav-btn" data-nav="config" onclick="goNav('config', null, this)"><span class="nav-l"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Configuración</span></button></li>
+    </ul>
+
+    <div>
+      <div class="proj-head">
+        <span>Carpetas</span>
+        <button class="proj-add" title="Agrupa tus evaluaciones en carpetas (ej. Pacientes, Vacante Ventas, Estudio 2026)" onclick="openModal('projModal')">+ Crear</button>
+      </div>
+      <ul id="projNavList" class="nav-list"></ul>
+    </div>
+
+    <div class="side-foot">
+      <button type="button" class="quota-card" style="width:100%;text-align:left;font-family:inherit;cursor:pointer;" onclick="openModal('planModal')">
+        <div class="q-row"><span>1 a 1 (Individual)</span><strong style="color:var(--ink);">Ilimitado</strong></div>
+        <div class="q-row"><span>Grupos</span><strong style="color:var(--ink);">Hasta 200</strong></div>
+        <div style="margin-top:0.45rem;color:var(--accent);font-weight:600;font-size:0.74rem;">Opciones institucionales →</div>
+      </button>
+      <div class="user-chip">
+        <div id="sideAva" class="user-ava">B</div>
+        <div class="user-meta">
+          <div id="sideUserName" class="user-name">Cargando...</div>
+          <div id="sideUserMail" class="user-mail"></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:0.85rem;flex-wrap:wrap;font-size:0.76rem;">
+        <a href="../" style="color:var(--muted);text-decoration:underline;">Ir al Portal</a>
+        <button type="button" onclick="logout()" style="border:none;background:none;padding:0;font:inherit;color:var(--err);cursor:pointer;text-decoration:underline;">Cerrar sesión</button>
+      </div>
+    </div>
+  </aside>
+
+  <div style="min-width:0;width:100%;">
+    <main class="main-area">
+      <div class="desk-expand-bar" style="gap:0.55rem;">
+        <button type="button" class="desk-toggle" title="Mostrar menú lateral" onclick="toggleDesktopSidebar()">☰ Mostrar menú</button>
+        <button type="button" class="btn btn-sm" onclick="openNewEvalModal()">+ Nueva evaluación</button>
+      </div>
+      <div id="mainArea"></div>
+    </main>
+  </div>
+</div>
+
+<!-- BARRA INFERIOR MÓVIL AMBIDIESTRA (ZONA DEL PULGAR DERECHO E IZQUIERDO) -->
+<nav id="mobNav" class="mob-nav" aria-label="Navegación móvil">
+  <button type="button" class="mob-nav-btn active" data-mnav="inicio" onclick="goNav('inicio', null)">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    <span>Inicio</span>
+  </button>
+  <button type="button" class="mob-nav-btn primary" onclick="openNewEvalModal()">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+    <span>Nueva</span>
+  </button>
+  <button type="button" class="mob-nav-btn" data-mnav="catalogo" onclick="goNav('catalogo', null)">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+    <span>Catálogo</span>
+  </button>
+  <button type="button" class="mob-nav-btn" data-mnav="config" onclick="goNav('config', null)">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    <span>Ajustes</span>
+  </button>
+</nav>
+
+<!-- MODAL: NUEVA EVALUACIÓN (SELECTOR DE INSTRUMENTO + 1 PERSONA O GRUPO) -->
+<div id="evalModal" class="modal-bg" onclick="if(event.target===this)closeModal('evalModal')">
+  <div class="modal-box">
+    <div class="modal-top">
+      <h2>Nueva evaluación</h2>
+      <button type="button" class="modal-x" aria-label="Cerrar" onclick="closeModal('evalModal')">×</button>
+    </div>
+    <p class="modal-sub">Crea una evaluación para aplicar en persona en este equipo o para enviar el enlace por WhatsApp o correo.</p>
+    <div class="field">
+      <label>Instrumento psicométrico</label>
+      <input id="evInstrument" type="hidden" value="bf-es-1.3">
+      <div id="csInstrument" class="cselect">
+        <button type="button" class="cselect-btn" onclick="toggleCSelect(event,'csInstrument')">
+          <span id="csInstrumentLbl">Test Big Five (BF-ES · 120 ítems)</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="cselect-menu">
+          <button type="button" class="cselect-opt active" onclick="pickCSelect('csInstrument','evInstrument','bf-es-1.3','Test Big Five (BF-ES · 120 ítems)',this)"><span>Test Big Five (BF-ES · 120 ítems · 30 facetas)</span><span class="tag ok">Activo</span></button>
+          <button type="button" class="cselect-opt" disabled><span>DASS-21-ES (Depresión, Ansiedad y Estrés)</span><span class="tag">Pronto</span></button>
+          <button type="button" class="cselect-opt" disabled><span>RIASEC-ES (Orientación Vocacional)</span><span class="tag">Pronto</span></button>
+          <button type="button" class="cselect-opt" disabled><span>PHQ-9 + GAD-7 (Tamizaje Clínico)</span><span class="tag">Pronto</span></button>
+          <button type="button" class="cselect-opt" disabled><span>CBI-ES (Burnout Ocupacional)</span><span class="tag">Pronto</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="auth-tabs">
+      <button id="evTabOne" class="auth-tab active" onclick="setEvalTab('one')">1 Persona</button>
+      <button id="evTabGrp" class="auth-tab" onclick="setEvalTab('group')">Grupo</button>
+    </div>
+    <div class="field">
+      <label id="evNameLbl" for="evName">Código o iniciales de la persona (ej. PAC-01)</label>
+      <input id="evName" type="text" maxlength="40" placeholder="Ej. PAC-01">
+    </div>
+    <div class="field">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.3rem;">
+        <label style="margin:0;">Guardar en carpeta (opcional)</label>
+        <button type="button" class="proj-add" style="font-size:0.75rem;" onclick="toggleInlineFolder()">+ Nueva carpeta</button>
+      </div>
+      <input id="evProj" type="hidden" value="">
+      <div id="csEvProj" class="cselect">
+        <button type="button" class="cselect-btn" onclick="toggleCSelect(event,'csEvProj')">
+          <span id="csEvProjLbl">Sin carpeta (General)</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div id="csEvProjMenu" class="cselect-menu"></div>
+      </div>
+      <div id="inlineFolderBox" style="display:none;margin-top:0.5rem;padding:0.65rem;background:var(--bg);border:1px solid var(--line);border-radius:8px;">
+        <div style="display:flex;gap:0.45rem;align-items:center;">
+          <input id="inlineFolderName" type="text" maxlength="60" placeholder="Nombre (ej. Pacientes 2026)" style="height:36px;flex:1;">
+          <button type="button" class="btn btn-sm" onclick="createInlineFolder(this)">Crear</button>
+        </div>
+      </div>
+    </div>
+    <div id="evGrpOpts" style="display:none;">
+      <div class="field">
+        <label>Ámbito</label>
+        <input id="evPurpose" type="hidden" value="tesis">
+        <div id="evPurposeGrid" class="seg-grid">
+          <button type="button" class="seg-opt active" data-v="tesis" onclick="pickSeg('evPurposeGrid','evPurpose',this)">Investigación</button>
+          <button type="button" class="seg-opt" data-v="org" onclick="pickSeg('evPurposeGrid','evPurpose',this)">RR.HH. / Selección</button>
+          <button type="button" class="seg-opt" data-v="docencia" onclick="pickSeg('evPurposeGrid','evPurpose',this)">Educativo</button>
+          <button type="button" class="seg-opt" data-v="clinica" onclick="pickSeg('evPurposeGrid','evPurpose',this)">Clínica grupal</button>
+        </div>
+      </div>
+      <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.82rem;margin-bottom:0.65rem;cursor:pointer;">
+        <input type="checkbox" id="evShowRes"> Permitir que cada participante vea sus resultados al terminar
+      </label>
+      <div style="font-size:0.78rem;color:var(--muted);margin-bottom:0.85rem;">
+        Capacidad estándar: hasta 200 respuestas por grupo (Excel, informe grupal e informes individuales).
+        <button type="button" onclick="openModal('planModal')" style="border:none;background:none;padding:0;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;">¿Necesitas ampliar el cupo?</button>
+      </div>
+    </div>
+    <div id="evErr" class="err-msg"></div>
+    <div id="evCreatedBox" style="display:none;background:var(--subtle);border:1px solid var(--line);border-radius:8px;padding:0.85rem;margin-bottom:0.85rem;font-size:0.82rem;">
+      <strong>Evaluación lista:</strong>
+      <div id="evCreatedUrl" style="font-family:ui-monospace,monospace;font-size:0.76rem;color:var(--accent);word-break:break-all;margin:0.35rem 0 0.6rem;"></div>
+      <div class="btn-row">
+        <a id="evOpenHereBtn" class="btn btn-sm" target="_blank" rel="noopener">Aplicar aquí</a>
+        <a id="evWaBtn" class="btn btn-ghost btn-sm" target="_blank" rel="noopener">WhatsApp</a>
+        <button class="btn btn-ghost btn-sm" onclick="copyText(document.getElementById('evCreatedUrl').textContent, this)">Copiar enlace</button>
+      </div>
+    </div>
+    <div class="btn-row" style="justify-content:flex-end;">
+      <button class="btn btn-ghost btn-sm" onclick="closeModal('evalModal')">Cerrar</button>
+      <button id="evCreateBtn" class="btn btn-sm" onclick="createSuiteStudy()">Crear enlace</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: TRAER EVALUACIÓN CREADA SIN CUENTA -->
+<div id="claimModal" class="modal-bg" onclick="if(event.target===this)closeModal('claimModal')">
+  <div class="modal-box">
+    <div class="modal-top">
+      <h2>Traer una evaluación creada sin cuenta</h2>
+      <button type="button" class="modal-x" aria-label="Cerrar" onclick="closeModal('claimModal')">×</button>
+    </div>
+    <p class="modal-sub">Si creaste un enlace antes sin iniciar sesión, pega aquí tu enlace privado para guardarlo permanentemente en este espacio.</p>
+    <div class="field">
+      <label for="claimInput">Pega el enlace privado que guardaste</label>
+      <input id="claimInput" type="text" placeholder="https://... o código del estudio">
+    </div>
+    <div class="field">
+      <label for="claimKey">Clave privada (se llena sola al pegar el enlace)</label>
+      <input id="claimKey" type="text" placeholder="Se autocompleta al pegar el enlace">
+    </div>
+    <div id="claimErr" class="err-msg"></div>
+    <div class="btn-row" style="justify-content:flex-end;">
+      <button class="btn btn-ghost btn-sm" onclick="closeModal('claimModal')">Cancelar</button>
+      <button class="btn btn-sm" onclick="submitClaim(this)">Guardar en mi espacio</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: QUÉ INCLUYE TU CUENTA Y OPCIONES DE PAGO -->
+<div id="planModal" class="modal-bg" onclick="if(event.target===this)closeModal('planModal')">
+  <div class="modal-box" style="max-width:540px;">
+    <div class="modal-top">
+      <h2>Qué incluye tu cuenta y opciones institucionales</h2>
+      <button type="button" class="modal-x" aria-label="Cerrar" onclick="closeModal('planModal')">×</button>
+    </div>
+    <p class="modal-sub">Siempre sabes antes de empezar qué incluye Acceso abierto y qué opciones son para equipos o grupos grandes. Nunca retenemos datos ya recolectados.</p>
+    <div class="plan-cards">
+      <div class="p-card">
+        <h3>Acceso abierto <span class="tag ok"><span class="dot"></span>Activo</span></h3>
+        <p>• Evaluaciones <strong>1 a 1 ilimitadas</strong> (PDF individual editable y Excel).<br>• Grupos de hasta <strong>200 personas por evaluación</strong>: incluye Excel listo para SPSS/Jamovi, PDF resumen del grupo y PDF individual de cada persona.</p>
+      </div>
+      <div class="p-card hi">
+        <h3>Pago único por evento <span class="tag">Sin suscripción</span></h3>
+        <p>• Para un proyecto puntual grande: ampliar un grupo a <strong>500 o 1.500 personas</strong>, descargar <strong>todos los PDFs juntos en un solo ZIP</strong> o aplicar una batería de varios tests en un enlace.</p>
+      </div>
+      <div class="p-card">
+        <h3>Plan Profesional / Equipo <span class="tag">Consultorios, educación y RR.HH.</span></h3>
+        <p>• Para organizaciones que evalúan todos los meses: <strong>invitar a varios evaluadores</strong> en un mismo espacio, <strong>logo propio en informes</strong>, descarga masiva ZIP y expediente multi-prueba por persona.</p>
+      </div>
+    </div>
+    <div style="font-size:0.78rem;color:var(--muted);margin-bottom:0.95rem;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0.65rem 0.78rem;">
+      Actualmente estás en <strong>Fase de Acceso Abierto</strong> (pasarela de cobros en preparación). Si hoy necesitas ampliar un grupo grande o un espacio para tu equipo, contáctanos por correo o desde el portal oficial.
+    </div>
+    <div class="btn-row" style="justify-content:flex-end;">
+      <button type="button" class="btn btn-sm" onclick="closeModal('planModal')">Entendido</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: NUEVA CARPETA / PROYECTO -->
+<div id="projModal" class="modal-bg" onclick="if(event.target===this)closeModal('projModal')">
+  <div class="modal-box">
+    <div class="modal-top">
+      <h2>Crear carpeta</h2>
+      <button type="button" class="modal-x" aria-label="Cerrar" onclick="closeModal('projModal')">×</button>
+    </div>
+    <p class="modal-sub">Organiza tus evaluaciones por pacientes, vacantes RR.HH., aulas o estudios.</p>
+    <div class="field">
+      <label for="projName">Nombre de la carpeta</label>
+      <input id="projName" type="text" maxlength="60" placeholder="Ej. Pacientes 2026 o Vacante Ventas">
+    </div>
+    <div class="field">
+      <label>Tipo de carpeta</label>
+      <input id="projCat" type="hidden" value="clinica">
+      <div id="projCatGrid" class="seg-grid">
+        <button type="button" class="seg-opt active" data-v="clinica" onclick="pickSeg('projCatGrid','projCat',this)">Clínica<small>Pacientes 1 a 1</small></button>
+        <button type="button" class="seg-opt" data-v="rrhh" onclick="pickSeg('projCatGrid','projCat',this)">RR.HH.<small>Vacantes y selección</small></button>
+        <button type="button" class="seg-opt" data-v="investigacion" onclick="pickSeg('projCatGrid','projCat',this)">Investigación<small>Tesis y cohortes</small></button>
+        <button type="button" class="seg-opt" data-v="educativo" onclick="pickSeg('projCatGrid','projCat',this)">Educativo<small>Colegios y aulas</small></button>
+      </div>
+    </div>
+    <div id="projErr" class="err-msg"></div>
+    <div class="btn-row" style="justify-content:flex-end;">
+      <button class="btn btn-ghost btn-sm" onclick="closeModal('projModal')">Cancelar</button>
+      <button class="btn btn-sm" onclick="createProject(this)">Crear carpeta</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: NUEVO ESPACIO (CONSULTORIO, COLEGIO O EMPRESA) -->
+<div id="wsModal" class="modal-bg" onclick="if(event.target===this)closeModal('wsModal')">
+  <div class="modal-box">
+    <div class="modal-top">
+      <h2>Crear un nuevo espacio</h2>
+      <button type="button" class="modal-x" aria-label="Cerrar" onclick="closeModal('wsModal')">×</button>
+    </div>
+    <p class="modal-sub">Crea un espacio separado para un consultorio, centro educativo, universidad o empresa. Cada espacio mantiene aislados sus datos y el membrete de sus informes (Clínica y RR.HH. siempre van en espacios separados).</p>
+    <div class="field">
+      <label for="newWsName">Nombre del consultorio, institución o empresa</label>
+      <input id="newWsName" type="text" maxlength="80" placeholder="Ej. Consultorio Integral o Empresa X — RR.HH.">
+    </div>
+    <div id="wsErr" class="err-msg"></div>
+    <div class="btn-row" style="justify-content:flex-end;">
+      <button class="btn btn-ghost btn-sm" onclick="closeModal('wsModal')">Cancelar</button>
+      <button class="btn btn-sm" onclick="createWorkspace(this)">Crear espacio</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: EDITAR EVALUACIÓN Y AJUSTES -->
+<div id="editEvalModal" class="modal-bg" onclick="if(event.target===this)closeModal('editEvalModal')">
+  <div class="modal-box">
+    <div class="modal-top">
+      <h2>Editar evaluación y ajustes</h2>
+      <button type="button" class="modal-x" aria-label="Cerrar" onclick="closeModal('editEvalModal')">×</button>
+    </div>
+    <p id="edCodeSub" class="modal-sub"></p>
+    <div class="field">
+      <label for="edTitle">Nombre de la evaluación</label>
+      <input id="edTitle" type="text" maxlength="100">
+    </div>
+    <div class="field">
+      <label>Carpeta asignada</label>
+      <input id="edProj" type="hidden" value="">
+      <div id="csEdProj" class="cselect">
+        <button type="button" class="cselect-btn" onclick="toggleCSelect(event,'csEdProj')">
+          <span id="csEdProjLbl">Sin carpeta (General)</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div id="csEdProjMenu" class="cselect-menu"></div>
+      </div>
+    </div>
+    <div class="field">
+      <label>Estado del enlace
+        <span class="help-wrap" onclick="this.classList.toggle('open')">
+          <button type="button" class="help-q" aria-label="Explicación de estado">?</button>
+          <span class="help-pop"><strong>Activa:</strong> el enlace recibe respuestas.<br><strong>Cerrada:</strong> nadie más puede responder, pero tus informes y datos guardados siguen intactos.</span>
+        </span>
+      </label>
+      <input id="edOpen" type="hidden" value="1">
+      <div id="edOpenGrid" class="seg-grid">
+        <button type="button" class="seg-opt active" data-v="1" onclick="pickSeg('edOpenGrid','edOpen',this)">Activa<small>Recibe respuestas</small></button>
+        <button type="button" class="seg-opt" data-v="0" onclick="pickSeg('edOpenGrid','edOpen',this)">Cerrada<small>No recibe más respuestas</small></button>
+      </div>
+    </div>
+    <div class="field">
+      <label>Visibilidad de resultados
+        <span class="help-wrap" onclick="this.classList.toggle('open')">
+          <button type="button" class="help-q" aria-label="Explicación de visibilidad">?</button>
+          <span class="help-pop"><strong>Ocultar (recomendado):</strong> al terminar, la persona evaluada solo ve "Gracias por participar" y solo tú puedes ver el informe.<br><strong>Mostrar:</strong> la persona evaluada ve sus resultados al terminar.</span>
+        </span>
+      </label>
+      <input id="edShow" type="hidden" value="0">
+      <div id="edShowGrid" class="seg-grid">
+        <button type="button" class="seg-opt active" data-v="0" onclick="pickSeg('edShowGrid','edShow',this)">Ocultar resultados<small>Solo visible para ti</small></button>
+        <button type="button" class="seg-opt" data-v="1" onclick="pickSeg('edShowGrid','edShow',this)">Mostrar resultados<small>La persona evaluada ve su informe</small></button>
+      </div>
+    </div>
+    <div id="edErr" class="err-msg"></div>
+    <div class="btn-row" style="justify-content:space-between;margin-top:0.5rem;">
+      <button type="button" class="btn btn-ghost btn-sm" style="color:var(--err);border-color:#fecaca;" onclick="deleteEvalFromModal(this)">Eliminar</button>
+      <div class="btn-row">
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('editEvalModal')">Cancelar</button>
+        <button type="button" class="btn btn-sm" onclick="saveEvalEdits(this)">Guardar cambios</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MENÚ CONTEXTUAL COMPACTO DE FILA (⋯) -->
+<div id="rowCtxMenu" class="ctx-menu"></div>
+
+<script>
+const API = "https://bivec-bfes-api.somosbivec.workers.dev";
+const BFES_URL = (location.hostname === "127.0.0.1" || location.hostname === "localhost")
+  ? `${location.origin}/test-big-five-es/`
+  : "https://bivecglobal.github.io/test-big-five-es/";
+const SESS_KEY = "bivec:session";
+
+let authMode = "login";
+let evalTab = "one";
+let state = null;
+let currentView = "inicio";
+let currentProjectId = null;
+let searchRaw = "";
+let statusFilter = "all";
+let sortBy = "recent";
+let pendingResetToken = "";
+
+const SIDE_KEY = "bivec:side_collapsed";
+const CACHE_KEY = "bivec:me_cache_v1";
+const CHECK_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+try {
+  if (localStorage.getItem(SIDE_KEY) === "1") document.getElementById("appShell").classList.add("collapsed");
+} catch(e) {}
+
+function closeMobileSidebar() {
+  document.getElementById("sidebar")?.classList.remove("open");
+  document.getElementById("sideBackdrop")?.classList.remove("open");
+}
+function toggleMobileSidebar() {
+  const sb = document.getElementById("sidebar");
+  const bd = document.getElementById("sideBackdrop");
+  if (!sb) return;
+  const open = sb.classList.toggle("open");
+  if (bd) bd.classList.toggle("open", open);
+}
+function toggleDesktopSidebar() {
+  if (window.innerWidth <= 820) { closeMobileSidebar(); return; }
+  const sh = document.getElementById("appShell");
+  const isCol = sh.classList.toggle("collapsed");
+  try { localStorage.setItem(SIDE_KEY, isCol ? "1" : "0"); } catch(e) {}
+}
+
+function pickSeg(gridId, inputId, btn) {
+  document.querySelectorAll(`#${gridId} .seg-opt`).forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById(inputId).value = btn.dataset.v;
+}
+function setSegVal(gridId, inputId, val) {
+  document.getElementById(inputId).value = String(val);
+  document.querySelectorAll(`#${gridId} .seg-opt`).forEach(b => b.classList.toggle("active", b.dataset.v === String(val)));
+}
+
+function toggleCSelect(ev, id) {
+  ev.stopPropagation();
+  const box = document.getElementById(id);
+  const wasOpen = box.classList.contains("open");
+  document.querySelectorAll(".cselect.open").forEach(x => x.classList.remove("open"));
+  if (!wasOpen) box.classList.add("open");
+}
+function pickCSelect(csId, inputId, val, lbl, btn) {
+  document.getElementById(inputId).value = val;
+  const lblEl = document.getElementById(csId + "Lbl");
+  if (lblEl) lblEl.textContent = lbl;
+  document.querySelectorAll(`#${csId} .cselect-opt`).forEach(o => {
+    o.classList.remove("active");
+    const chk = o.querySelector(".cs-chk");
+    if (chk) chk.style.display = "none";
+  });
+  if (btn) {
+    btn.classList.add("active");
+    const chk = btn.querySelector(".cs-chk");
+    if (chk) chk.style.display = "inline-flex";
+  }
+  document.getElementById(csId)?.classList.remove("open");
+}
+function populateFolderCSelect(csId, menuId, lblId, inputId, selectedId) {
+  const projs = state?.projects || [];
+  const selObj = selectedId ? projs.find(p => p.id === selectedId) : null;
+  document.getElementById(inputId).value = selObj ? selObj.id : "";
+  document.getElementById(lblId).textContent = selObj ? selObj.name : "Sin carpeta (General)";
+  const opts = [{ id: "", name: "Sin carpeta (General)" }, ...projs];
+  document.getElementById(menuId).innerHTML = opts.map(o => {
+    const act = o.id === (selObj ? selObj.id : "");
+    return `<button type="button" class="cselect-opt ${act ? 'active' : ''}" data-val="${esc(o.id)}" data-lbl="${esc(o.name)}" onclick="pickCSelect('${csId}','${inputId}',this.dataset.val,this.dataset.lbl,this)"><span>${esc(o.name)}</span><span class="cs-chk" style="display:${act ? 'inline-flex' : 'none'};">${CHECK_SVG}</span></button>`;
+  }).join("");
+}
+
+function toggleInlineFolder() {
+  const b = document.getElementById("inlineFolderBox");
+  const open = b.style.display === "block";
+  b.style.display = open ? "none" : "block";
+  if (!open) document.getElementById("inlineFolderName").focus();
+}
+
+async function createInlineFolder(btn) {
+  const inp = document.getElementById("inlineFolderName");
+  const errEl = document.getElementById("evErr");
+  const name = inp.value.trim();
+  if (name.length < 2) { errEl.textContent = "Escribe un nombre de al menos 2 caracteres para la carpeta."; return; }
+  errEl.textContent = "";
+  btn.disabled = true;
+  try {
+    const pMap = { org: "rrhh", docencia: "educativo", clinica: "clinica", tesis: "investigacion" };
+    const cat = evalTab === "one" ? "clinica" : (pMap[document.getElementById("evPurpose")?.value] || "investigacion");
+    const data = await api("/api/projects", { method: "POST", body: JSON.stringify({ name, category: cat }) });
+    inp.value = "";
+    document.getElementById("inlineFolderBox").style.display = "none";
+    if (state && data.project) {
+      state.projects = [data.project, ...(state.projects || [])];
+      saveMeCache();
+      renderSidebar();
+      populateFolderCSelect("csEvProj", "csEvProjMenu", "csEvProjLbl", "evProj", data.project.id);
+    }
+  } catch (e) {
+    errEl.textContent = e.message;
+  } finally { btn.disabled = false; }
+}
+
+const DEF_KEY = "bivec:report_defaults";
+function wsDefKey() { return state?.active_workspace?.id ? `${DEF_KEY}:${state.active_workspace.id}` : DEF_KEY; }
+function getReportDefaults() {
+  try {
+    const d = JSON.parse(localStorage.getItem(wsDefKey()) || "null");
+    if (d && typeof d === "object") return d;
+  } catch(e) {}
+  const uName = (state?.user?.name || "").trim();
+  const wsBrand = (state?.active_workspace?.brand_name || "").trim();
+  return {
+    evaluator: uName,
+    clinic: (wsBrand && wsBrand.toLowerCase() !== uName.toLowerCase()) ? wsBrand : "",
+    includeSig: true,
+    customized: false
+  };
+}
+function syncReportDefaultsToStorage() {
+  if (!state) return;
+  const cur = getReportDefaults();
+  const uName = (state.user?.name || "").trim();
+  const wsBrand = (state.active_workspace?.brand_name || "").trim();
+  const merged = cur.customized ? cur : {
+    evaluator: cur.evaluator || uName,
+    clinic: (wsBrand && wsBrand.toLowerCase() !== uName.toLowerCase()) ? wsBrand : "",
+    includeSig: cur.includeSig !== undefined ? Boolean(cur.includeSig) : true,
+    customized: false
+  };
+  try {
+    localStorage.setItem(wsDefKey(), JSON.stringify(merged));
+    localStorage.setItem(DEF_KEY, JSON.stringify(merged));
+  } catch(e) {}
+}
+
+function togglePwVis(inputId, btn) {
+  const inp = document.getElementById(inputId);
+  if (!inp) return;
+  const show = inp.type === "password";
+  inp.type = show ? "text" : "password";
+  btn.style.color = show ? "var(--accent)" : "var(--muted)";
+}
+
+const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+const getToken = () => { try { return localStorage.getItem(SESS_KEY) || ""; } catch(e) { return ""; } };
+const setToken = t => { try { if (t) localStorage.setItem(SESS_KEY, t); else localStorage.removeItem(SESS_KEY); } catch(e) {} };
+function saveMeCache() { try { if (state) sessionStorage.setItem(CACHE_KEY, JSON.stringify(state)); } catch(e) {} }
+function clearMeCache() { try { sessionStorage.removeItem(CACHE_KEY); } catch(e) {} }
+
+function fmtDateTime(sec) {
+  if (!sec) return "";
+  const d = new Date(sec * 1000);
+  if (isNaN(d.getTime())) return "";
+  const now = new Date();
+  const hm = d.toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit", hour12: false });
+  const sameDay = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+  if (sameDay(d, now)) return `Hoy, ${hm}`;
+  const yest = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+  if (sameDay(d, yest)) return `Ayer, ${hm}`;
+  const dm = d.toLocaleDateString("es", { day: "2-digit", month: "short" });
+  return `${dm} · ${hm}`;
+}
+
+function copyText(txt, btn) {
+  const flash = () => {
+    if (!btn) return;
+    if (!btn.dataset.origLbl) btn.dataset.origLbl = btn.textContent;
+    btn.textContent = "Copiado";
+    clearTimeout(btn._cpTimer);
+    btn._cpTimer = setTimeout(() => { btn.textContent = btn.dataset.origLbl; }, 1400);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(flash).catch(() => fallbackCopy(txt, flash));
+  } else {
+    fallbackCopy(txt, flash);
+  }
+}
+function fallbackCopy(txt, onOk) {
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    document.execCommand("copy"); document.body.removeChild(ta);
+    if (onOk) onOk();
+  } catch(e) {}
+}
+
+async function api(path, opts = {}) {
+  const headers = { ...(opts.headers || {}) };
+  if (opts.body && !headers["Content-Type"]) headers["Content-Type"] = "application/json";
+  const tok = getToken();
+  if (tok) headers["Authorization"] = `Bearer ${tok}`;
+  const ctrl = new AbortController();
+  const tId = setTimeout(() => ctrl.abort(), 15000);
+  let res;
+  try {
+    res = await fetch(API + path, { ...opts, headers, signal: ctrl.signal });
+  } catch (netErr) {
+    clearTimeout(tId);
+    const err = new Error(netErr?.name === "AbortError" ? "La conexión tardó demasiado. Verifica tu internet e intenta de nuevo." : "Sin conexión con el servidor. Intenta de nuevo.");
+    err.isNetwork = true;
+    throw err;
+  }
+  clearTimeout(tId);
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const err = new Error(data.error || `Error ${res.status}`);
+    err.status = res.status;
+    throw err;
+  }
+  return data;
+}
+
+function setAuthMode(m) {
+  authMode = m;
+  document.getElementById("authTabsBox").style.display = "grid";
+  document.getElementById("authForm").style.display = "block";
+  document.getElementById("forgotForm").style.display = "none";
+  document.getElementById("resetForm").style.display = "none";
+  document.getElementById("tabLogin").classList.toggle("active", m === "login");
+  document.getElementById("tabReg").classList.toggle("active", m === "register");
+  document.getElementById("regNameWrap").style.display = m === "register" ? "block" : "none";
+  document.getElementById("authName").required = (m === "register");
+  document.getElementById("forgotLinkBtn").style.display = m === "login" ? "inline" : "none";
+  document.getElementById("authPass").autocomplete = m === "register" ? "new-password" : "current-password";
+  document.getElementById("authSubmitBtn").textContent = m === "register" ? "Crear mi cuenta" : "Entrar a mi Suite";
+  document.getElementById("authErr").textContent = "";
+}
+function showLoginView() { setAuthMode("login"); }
+function showForgotView() {
+  document.getElementById("authTabsBox").style.display = "none";
+  document.getElementById("authForm").style.display = "none";
+  document.getElementById("resetForm").style.display = "none";
+  document.getElementById("forgotForm").style.display = "block";
+  document.getElementById("forgotEmail").value = document.getElementById("authEmail").value.trim();
+  document.getElementById("forgotMsg").textContent = "";
+  document.getElementById("forgotErr").textContent = "";
+}
+function showResetView() {
+  document.body.classList.remove("has-sess");
+  document.getElementById("appShell").classList.remove("active");
+  document.getElementById("authView").style.display = "flex";
+  document.getElementById("authTabsBox").style.display = "none";
+  document.getElementById("authForm").style.display = "none";
+  document.getElementById("forgotForm").style.display = "none";
+  document.getElementById("resetForm").style.display = "block";
+  document.getElementById("resetMsg").textContent = "";
+  document.getElementById("resetErr").textContent = "";
+}
+
+async function submitForgot(e) {
+  e.preventDefault();
+  const btn = document.getElementById("forgotSubmitBtn");
+  const msg = document.getElementById("forgotMsg");
+  const err = document.getElementById("forgotErr");
+  msg.textContent = ""; err.textContent = "";
+  btn.disabled = true; btn.textContent = "Enviando...";
+  try {
+    const data = await api("/api/auth/forgot", { method: "POST", body: JSON.stringify({ email: document.getElementById("forgotEmail").value.trim() }) });
+    msg.textContent = data.message || "Solicitud procesada.";
+  } catch (ex) {
+    err.textContent = ex.message;
+  } finally {
+    btn.disabled = false; btn.textContent = "Enviar instrucciones";
+  }
+}
+
+async function submitReset(e) {
+  e.preventDefault();
+  const btn = document.getElementById("resetSubmitBtn");
+  const msg = document.getElementById("resetMsg");
+  const err = document.getElementById("resetErr");
+  msg.textContent = ""; err.textContent = "";
+  const p1 = document.getElementById("resetPass1").value;
+  const p2 = document.getElementById("resetPass2").value;
+  if (p1 !== p2) { err.textContent = "Las contraseñas no coinciden."; return; }
+  btn.disabled = true; btn.textContent = "Guardando...";
+  try {
+    await api("/api/auth/reset", { method: "POST", body: JSON.stringify({ token: pendingResetToken, new_password: p1 }) });
+    pendingResetToken = "";
+    document.getElementById("resetPass1").value = "";
+    document.getElementById("resetPass2").value = "";
+    msg.textContent = "Contraseña actualizada. Ya puedes iniciar sesión.";
+    setTimeout(() => showLoginView(), 1800);
+  } catch (ex) {
+    err.textContent = ex.message;
+  } finally {
+    btn.disabled = false; btn.textContent = "Guardar nueva contraseña";
+  }
+}
+
+async function submitAuth(e) {
+  e.preventDefault();
+  const btn = document.getElementById("authSubmitBtn");
+  const err = document.getElementById("authErr");
+  const origLbl = authMode === "register" ? "Crear mi cuenta" : "Entrar a mi Suite";
+  err.textContent = ""; btn.disabled = true;
+  btn.textContent = authMode === "register" ? "Creando cuenta..." : "Entrando...";
+  try {
+    const email = document.getElementById("authEmail").value.trim();
+    const password = document.getElementById("authPass").value;
+    const name = document.getElementById("authName").value.trim();
+    const endpoint = authMode === "register" ? "/api/auth/register" : "/api/auth/login";
+    const data = await api(endpoint, { method: "POST", body: JSON.stringify({ email, password, name }) });
+    document.getElementById("authPass").value = "";
+    setToken(data.token);
+    clearMeCache();
+    await loadMe({ rethrow: true });
+  } catch (ex) {
+    err.textContent = ex.message || "No se pudo iniciar sesión.";
+  } finally {
+    btn.disabled = false;
+    btn.textContent = origLbl;
+  }
+}
+
+async function logout() {
+  try { await api("/api/auth/logout", { method: "POST" }); } catch(e) {}
+  setToken("");
+  clearMeCache();
+  try { localStorage.removeItem(DEF_KEY); } catch(e) {}
+  state = null;
+  currentView = "inicio"; currentProjectId = null; searchRaw = ""; statusFilter = "all"; sortBy = "recent";
+  document.getElementById("authPass").value = "";
+  document.getElementById("mainArea").innerHTML = "";
+  closeMobileSidebar();
+  document.body.classList.remove("has-sess");
+  document.getElementById("appShell").classList.remove("active");
+  document.getElementById("authView").style.display = "flex";
+  setAuthMode("login");
+}
+
+// Captura ?claim=CODE#key=KEY y #reset=TOKEN al arrancar
+(function captureBootParams() {
+  try {
+    const qClaim = (new URLSearchParams(location.search).get("claim") || "").trim();
+    const hKey = ((location.hash || "").match(/key=([^&]+)/) || [])[1] || "";
+    if (qClaim && hKey) {
+      sessionStorage.setItem("bivec:pending_claim", JSON.stringify({ code: qClaim, key: decodeURIComponent(hKey) }));
+      history.replaceState(null, "", location.pathname);
+    }
+    const hReset = ((location.hash || "").match(/reset=([^&]+)/) || [])[1] || "";
+    if (hReset) {
+      pendingResetToken = decodeURIComponent(hReset);
+      history.replaceState(null, "", location.pathname);
+    }
+  } catch(e) {}
+})();
+
+async function loadMe(opts = {}) {
+  if (pendingResetToken) { showResetView(); return; }
+  if (!getToken()) {
+    document.body.classList.remove("has-sess");
+    document.getElementById("authView").style.display = "flex";
+    document.getElementById("appShell").classList.remove("active");
+    return;
+  }
+  // Pintado instantáneo desde caché de sesión mientras sincroniza en vivo
+  if (!state) {
+    try {
+      const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null");
+      if (cached && cached.active_workspace) {
+        state = cached;
+        document.body.classList.add("has-sess");
+        document.getElementById("authView").style.display = "none";
+        document.getElementById("appShell").classList.add("active");
+        renderSidebar();
+        renderMain();
+      } else {
+        document.getElementById("mainArea").innerHTML = `<div style="padding:2rem 0;color:var(--muted);font-size:0.88rem;">Cargando tu espacio...</div>`;
+      }
+    } catch(e) {}
+  }
+  try {
+    // Reclamación segura y paralela (solo elimina de almacenamiento tras éxito o 404/401/409)
+    try {
+      const pend = JSON.parse(sessionStorage.getItem("bivec:pending_claim") || "null");
+      const gList = JSON.parse(localStorage.getItem("bfes_guest_studies_v1") || "[]");
+      const tasks = [];
+      const seen = new Set();
+      if (pend && pend.code && pend.key) {
+        seen.add(pend.code);
+        tasks.push({ src: "pend", code: pend.code, key: pend.key });
+      }
+      if (Array.isArray(gList)) {
+        gList.forEach(g => {
+          if (g && g.code && g.adminKey && !seen.has(g.code)) {
+            seen.add(g.code);
+            tasks.push({ src: "guest", code: g.code, key: g.adminKey });
+          }
+        });
+      }
+      if (tasks.length) {
+        const doneCodes = new Set();
+        const settled = await Promise.allSettled(tasks.map(t =>
+          api("/api/studies/claim", { method: "POST", body: JSON.stringify({ code: t.code, admin_key: t.key }) })
+        ));
+        settled.forEach((r, i) => {
+          if (r.status === "fulfilled" || [401, 404, 409].includes(r.reason?.status)) doneCodes.add(tasks[i].code);
+        });
+        if (pend && doneCodes.has(pend.code)) sessionStorage.removeItem("bivec:pending_claim");
+        if (Array.isArray(gList) && gList.length) {
+          const remaining = gList.filter(g => g && !doneCodes.has(g.code));
+          if (remaining.length) localStorage.setItem("bfes_guest_studies_v1", JSON.stringify(remaining));
+          else localStorage.removeItem("bfes_guest_studies_v1");
+        }
+      }
+    } catch(e) {}
+
+    state = await api("/api/me");
+    saveMeCache();
+    syncReportDefaultsToStorage();
+    document.body.classList.add("has-sess");
+    document.getElementById("authView").style.display = "none";
+    document.getElementById("appShell").classList.add("active");
+    renderSidebar();
+    renderMain();
+    const qNew = new URLSearchParams(location.search).get("nueva");
+    if (qNew === "one" || qNew === "group") {
+      try { history.replaceState(null, "", location.pathname); } catch(e) {}
+      openNewEvalModal(qNew);
+    }
+  } catch (e) {
+    if (e?.status === 401) {
+      setToken("");
+      clearMeCache();
+      state = null;
+      document.body.classList.remove("has-sess");
+      document.getElementById("authView").style.display = "flex";
+      document.getElementById("appShell").classList.remove("active");
+      if (opts.rethrow) throw e;
+      return;
+    }
+    if (opts.rethrow) throw e;
+    const ma = document.getElementById("mainArea");
+    if (ma && !state) {
+      ma.innerHTML = `<div class="empty-card"><h3>Problema temporal de conexión</h3><p>${esc(e.message || "No se pudo conectar con el servidor.")} Tu sesión sigue activa.</p><button class="btn btn-sm" onclick="loadMe()">Reintentar</button></div>`;
+    }
+  }
+}
+
+function toggleWsMenu(ev) {
+  ev.stopPropagation();
+  document.getElementById("wsPop")?.classList.toggle("open");
+}
+function openNewWsModal() {
+  document.getElementById("wsPop")?.classList.remove("open");
+  if ((state?.workspaces?.length || 0) >= 3 && state?.active_workspace?.plan !== "pro") {
+    alert("En Acceso abierto puedes tener hasta 3 espacios (por ejemplo: Personal, Consultorio y Centro educativo). Para más espacios institucionales, revisa Opciones institucionales.");
+    openModal("planModal");
+    return;
+  }
+  openModal("wsModal");
+}
+function openFolderMenu(ev, id) {
+  ev.preventDefault();
+  ev.stopPropagation();
+  const m = document.getElementById("rowCtxMenu");
+  m.innerHTML = `
+    <button type="button" class="ctx-item" onclick="closeRowMenu();renameProject('${esc(id)}')">Renombrar carpeta</button>
+    <div class="ctx-sep"></div>
+    <button type="button" class="ctx-item danger" onclick="closeRowMenu();deleteProject('${esc(id)}')">Eliminar carpeta</button>
+  `;
+  m.classList.add("open");
+  const mw = m.offsetWidth || 190, mh = m.offsetHeight || 95;
+  const x = ev.clientX || (ev.currentTarget?.getBoundingClientRect()?.right || 160);
+  const y = ev.clientY || (ev.currentTarget?.getBoundingClientRect()?.bottom || 200);
+  m.style.left = `${Math.max(10, Math.min(window.innerWidth - mw - 10, x))}px`;
+  m.style.top = `${Math.max(10, Math.min(window.innerHeight - mh - 10, y))}px`;
+}
+
+function renderSidebar() {
+  if (!state) return;
+  const act = state.active_workspace;
+  const trig = document.getElementById("wsTriggerName");
+  if (trig) trig.textContent = act?.name || "Mi espacio";
+  const pop = document.getElementById("wsPop");
+  if (pop) {
+    const wsQuota = act?.plan === "pro" ? "" : ` (${state.workspaces.length}/3)`;
+    pop.innerHTML = state.workspaces.map(w => `
+      <button type="button" class="ws-opt ${w.id === act?.id ? 'active' : ''}" onclick="document.getElementById('wsPop').classList.remove('open');${w.id === act?.id ? '' : `switchWorkspace('${esc(w.id)}')`}">
+        <span>${esc(w.name)}<div style="font-size:0.7rem;font-weight:400;color:var(--muted);">${w.type === "org" ? "Organización" : "Personal"}</div></span>
+        ${w.id === act?.id ? CHECK_SVG : ""}
+      </button>`).join("") + `
+      <div class="ctx-sep"></div>
+      <button type="button" class="ws-opt" onclick="document.getElementById('wsPop').classList.remove('open');goNav('config', null)">Renombrar / configurar este espacio</button>
+      <button type="button" class="ws-opt" style="color:var(--accent);font-weight:600;" onclick="openNewWsModal()">+ Crear nuevo espacio${wsQuota}</button>`;
+  }
+  document.getElementById("wsPlanBadge").textContent = act?.plan === "pro" ? "Plan Profesional" : "Acceso abierto";
+  const uName = state.user.name || "Usuario";
+  const initials = uName.split(/\s+/).filter(Boolean).slice(0, 2).map(x => x[0].toUpperCase()).join("") || "U";
+  const avaEl = document.getElementById("sideAva"); if (avaEl) avaEl.textContent = initials;
+  const nmEl = document.getElementById("sideUserName"); if (nmEl) nmEl.textContent = uName;
+  const mlEl = document.getElementById("sideUserMail"); if (mlEl) mlEl.textContent = state.user.email || "";
+
+  document.querySelectorAll(".nav-btn[data-nav]").forEach(b => b.classList.toggle("active", b.dataset.nav === currentView && !currentProjectId));
+  document.querySelectorAll(".mob-nav-btn[data-mnav]").forEach(b => b.classList.toggle("active", b.dataset.mnav === currentView));
+
+  const pl = document.getElementById("projNavList");
+  const folderSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`;
+  if (!state.projects.length) {
+    pl.innerHTML = `<li style="padding:0.35rem 0.55rem;font-size:0.76rem;color:var(--muted);line-height:1.4;">Agrupa pacientes, vacantes o aulas en carpetas cuando lo necesites.</li>`;
+  } else {
+    const catLbl = { clinica:"Clínica", rrhh:"RR.HH.", investigacion:"Estudio", educativo:"Educativo" };
+    pl.innerHTML = state.projects.map(p =>
+      `<li class="proj-row" oncontextmenu="openFolderMenu(event,'${esc(p.id)}')">
+        <button class="nav-btn ${currentView==='proyecto' && currentProjectId===p.id ? 'active':''}" title="Clic derecho para renombrar o eliminar" onclick="goNav('proyecto','${esc(p.id)}',this)"><span class="nav-l">${folderSvg}<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(p.name)}</span></span><span class="tag">${catLbl[p.category]||""}</span></button>
+        <button type="button" class="proj-more" title="Opciones de carpeta" aria-label="Opciones de carpeta" onclick="openFolderMenu(event,'${esc(p.id)}')">⋯</button>
+      </li>`
+    ).join("");
+  }
+}
+
+function goNav(view, projId, btn) {
+  if (!state) return;
+  currentView = view;
+  currentProjectId = projId || null;
+  renderSidebar();
+  closeMobileSidebar();
+  renderMain();
+}
+
+function renderMain() {
+  if (!state || !state.active_workspace) return;
+  const el = document.getElementById("mainArea");
+  const ws = state.active_workspace;
+
+  if (currentView === "catalogo") {
+    el.innerHTML = `
+      <div class="page-head">
+        <div><h1>Catálogo de instrumentos</h1><p>Selecciona un instrumento para aplicar en <strong>${esc(ws.name)}</strong>.</p></div>
+      </div>
+      <div class="card-grid">
+        <div class="card" style="border-color:#b8c7dc;background:#fcfdff;">
+          <div>
+            <span class="tag ok">Disponible ahora</span>
+            <h3 style="margin-top:0.5rem;">Big Five (BF-ES · IPIP-NEO-120)</h3>
+            <p>Personalidad · 5 factores y 30 facetas · PDF clínico editable, PDF resumen grupal y Excel SPSS.</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-sm" onclick="openNewEvalModal()">+ Crear evaluación</button>
+            <a class="btn btn-ghost btn-sm" href="${BFES_URL}recursos.html" target="_blank" rel="noopener">Manual y SPSS</a>
+          </div>
+        </div>
+        <div class="card"><div><span class="tag">Próximo · #2</span><h3 style="margin-top:0.5rem;">DASS-21-ES</h3><p>Tamizaje clínico inicial de Depresión, Ansiedad y Estrés (21 ítems).</p></div><span style="font-size:0.78rem;color:var(--muted);">En desarrollo</span></div>
+        <div class="card"><div><span class="tag">Hoja de ruta · #3</span><h3 style="margin-top:0.5rem;">RIASEC-ES (Holland)</h3><p>Intereses vocacionales y orientación profesional.</p></div><span style="font-size:0.78rem;color:var(--muted);">Planificado</span></div>
+        <div class="card"><div><span class="tag">Hoja de ruta · #4</span><h3 style="margin-top:0.5rem;">PHQ-9 + GAD-7</h3><p>Tamizaje y seguimiento clínico longitudinal.</p></div><span style="font-size:0.78rem;color:var(--muted);">Planificado</span></div>
+        <div class="card"><div><span class="tag">Hoja de ruta · #5</span><h3 style="margin-top:0.5rem;">CBI-ES (Burnout)</h3><p>Evaluación abierta de desgaste ocupacional (19 ítems).</p></div><span style="font-size:0.78rem;color:var(--muted);">Planificado</span></div>
+      </div>`;
+    return;
+  }
+
+  if (currentView === "config") {
+    const rDef = getReportDefaults();
+    el.innerHTML = `
+      <div class="page-head">
+        <div><h1>Configuración del espacio</h1><p>Configura una sola vez tu nombre de evaluador y tu membrete opcional para todos los informes de <strong>${esc(ws.name)}</strong>.</p></div>
+      </div>
+      <div style="max-width:540px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:1.4rem;margin-bottom:1.15rem;">
+        <div class="field"><label for="cfgWsName">Nombre del espacio</label><input id="cfgWsName" value="${esc(ws.name)}"></div>
+        <div class="field"><label for="cfgEval">Evaluador/a por defecto en tus informes</label><input id="cfgEval" value="${esc(rDef.evaluator || state.user.name || "")}" placeholder="Ej. Psic. Alexander Imbaquingo"></div>
+        <div class="field"><label for="cfgBrand">Membrete opcional (consultorio, institución educativa o empresa)</label><input id="cfgBrand" value="${esc(rDef.clinic || "")}" placeholder="Dejar vacío para encabezado neutro estándar"></div>
+        <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.84rem;margin-bottom:1rem;cursor:pointer;">
+          <input type="checkbox" id="cfgSig" ${rDef.includeSig !== false ? "checked" : ""}>
+          Incluir línea de firma y fecha por defecto en el PDF
+        </label>
+        <div style="font-size:0.8rem;color:var(--muted);margin-bottom:1rem;padding-top:0.75rem;border-top:1px solid var(--line);">Modalidad actual: <strong>Acceso abierto</strong> (1 a 1 ilimitado · grupos hasta 200 respuestas).</div>
+        <button class="btn btn-sm" onclick="saveWorkspaceConfig(this)">Guardar cambios</button>
+        <div id="cfgMsg" class="ok-msg"></div>
+        <div id="cfgErr" class="err-msg"></div>
+      </div>
+      <div style="max-width:540px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:1.4rem;">
+        <h3 style="margin:0 0 0.25rem;font-size:0.98rem;color:var(--ink);">Seguridad de tu cuenta</h3>
+        <p style="margin:0 0 1rem;font-size:0.81rem;color:var(--muted);">Cambia tu contraseña cuando lo necesites. Al cambiarla se cerrarán las demás sesiones abiertas en otros equipos.</p>
+        <form onsubmit="changePassword(event)">
+          <div class="field"><label for="cpCur">Contraseña actual</label><input id="cpCur" type="password" autocomplete="current-password" required minlength="8"></div>
+          <div class="field"><label for="cpNew">Nueva contraseña (mín. 8 caracteres)</label><input id="cpNew" type="password" autocomplete="new-password" required minlength="8"></div>
+          <button id="cpBtn" type="submit" class="btn btn-ghost btn-sm">Actualizar contraseña</button>
+          <div id="cpMsg" class="ok-msg"></div>
+          <div id="cpErr" class="err-msg"></div>
+        </form>
+      </div>`;
+    return;
+  }
+
+  // INICIO O PROYECTO ESPECÍFICO
+  const proj = currentProjectId ? state.projects.find(p => p.id === currentProjectId) : null;
+  const catMeta = {
+    clinica:       { tag:"Clínica",       sub:"Flujo optimizado para evaluación individual y PDF clínico editable." },
+    rrhh:          { tag:"RR.HH.",        sub:"Flujo optimizado para candidatos, comparativa y PDF ejecutivo." },
+    investigacion: { tag:"Investigación", sub:"Flujo optimizado para matrices SPSS/Jamovi y trazabilidad CONSORT." },
+    educativo:     { tag:"Educativo",     sub:"Flujo optimizado para PDF ejecutivo de aula y seguimiento individual." }
+  };
+
+  const baseList = proj ? state.studies.filter(s => s.project_id === proj.id) : state.studies;
+  const totResp = baseList.reduce((a, s) => a + (s.total_n || 0), 0);
+  const totValid = baseList.reduce((a, s) => a + (s.valid_n || 0), 0);
+
+  let bodyHtml = "";
+  if (!baseList.length) {
+    bodyHtml = `
+      <div class="empty-card">
+        <h3>Crea tu primera evaluación en 10 segundos</h3>
+        <p>Elige si deseas enviar el enlace a una persona o a un grupo. Todo se guarda automáticamente en <strong>${esc(proj ? proj.name : ws.name)}</strong>.</p>
+        <div class="btn-row" style="justify-content:center;">
+          <button class="btn btn-sm" onclick="openNewEvalModal('one')">Evaluar a 1 persona</button>
+          <button class="btn btn-ghost btn-sm" onclick="openNewEvalModal('group')">Evaluar a un grupo</button>
+        </div>
+      </div>`;
+  } else {
+    bodyHtml = `
+      <div class="filter-bar">
+        <input id="evalSearchInp" type="search" value="${esc(searchRaw)}" placeholder="Buscar por nombre o código..." oninput="searchRaw=this.value;renderEvalRows();">
+        <div class="btn-row">
+          <button class="pill-sm ${statusFilter==='all'?'active':''}" onclick="setEvalStatusFilter('all', this)">Todas</button>
+          <button class="pill-sm ${statusFilter==='open'?'active':''}" onclick="setEvalStatusFilter('open', this)">Activas</button>
+          <button class="pill-sm ${statusFilter==='paused'?'active':''}" onclick="setEvalStatusFilter('paused', this)">Cerradas</button>
+          <select id="evalSortSel" class="sort-sel" aria-label="Ordenar evaluaciones" onchange="sortBy=this.value;renderEvalRows();">
+            <option value="recent" ${sortBy==='recent'?'selected':''}>Más recientes</option>
+            <option value="responses" ${sortBy==='responses'?'selected':''}>Más respuestas</option>
+            <option value="name" ${sortBy==='name'?'selected':''}>Nombre A–Z</option>
+          </select>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Evaluación</th><th>Test</th><th>Respuestas</th><th>Estado</th><th>Acciones</th></tr></thead>
+          <tbody id="evalTbody"></tbody>
+        </table>
+      </div>
+      <div id="evalMobList" class="mob-eval-list"></div>`;
+  }
+
+  let localBanner = "";
+  try {
+    const loc = JSON.parse(localStorage.getItem("bfes_last_study_v1") || "null");
+    if (loc && loc.code && loc.adminKey && !state.studies.some(s => s.code === loc.code)) {
+      localBanner = `
+        <div style="background:#eef3f8;border:1px solid #cbd5e1;border-radius:8px;padding:0.75rem 1rem;margin-bottom:1.1rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.65rem;font-size:0.83rem;">
+          <span>Encontramos una evaluación reciente creada en este navegador (<strong>${esc(loc.title || loc.code)}</strong>).</span>
+          <div class="btn-row">
+            <button class="btn btn-sm" onclick="claimLocalStudy(this)">Guardar aquí</button>
+            <button class="btn btn-ghost btn-sm" onclick="localStorage.removeItem('bfes_last_study_v1');renderMain();">Descartar</button>
+          </div>
+        </div>`;
+    }
+  } catch(e) {}
+
+  const pMeta = proj ? catMeta[proj.category] : null;
+  el.innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1>${proj ? `${esc(proj.name)} <span class="tag" style="vertical-align:middle;margin-left:0.35rem;">${pMeta?.tag||""}</span>` : esc(ws.name)}</h1>
+        <p>${proj ? (pMeta?.sub || "Evaluaciones dentro de esta carpeta.") : "Resumen en tiempo real de todas tus evaluaciones."}</p>
+      </div>
+      <div class="btn-row">
+        ${proj ? `<button class="btn btn-ghost btn-sm" onclick="renameProject('${esc(proj.id)}')">Renombrar carpeta</button><button class="btn btn-ghost btn-sm" style="color:var(--err);" onclick="deleteProject('${esc(proj.id)}')">Eliminar carpeta</button>` : ""}
+      </div>
+    </div>
+
+    ${localBanner}
+
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-v">${baseList.length}</div><div class="kpi-l">Evaluaciones creadas</div></div>
+      <div class="kpi"><div class="kpi-v">${totResp}</div><div class="kpi-l">Respuestas recibidas</div></div>
+      <div class="kpi"><div class="kpi-v" style="color:var(--ok);">${totValid}</div><div class="kpi-l">Respuestas válidas</div></div>
+    </div>
+
+    ${bodyHtml}`;
+  if (baseList.length) renderEvalRows();
+}
+
+function setEvalStatusFilter(val, btn) {
+  statusFilter = val;
+  document.querySelectorAll(".filter-bar .pill-sm").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  renderEvalRows();
+}
+
+function renderEvalRows() {
+  if (!state) return;
+  const tbody = document.getElementById("evalTbody");
+  const mobList = document.getElementById("evalMobList");
+  if (!tbody || !mobList) return;
+  const proj = currentProjectId ? state.projects.find(p => p.id === currentProjectId) : null;
+  const projMap = Object.fromEntries((state.projects || []).map(p => [p.id, p]));
+  const baseList = proj ? state.studies.filter(s => s.project_id === proj.id) : state.studies;
+  const q = searchRaw.trim().toLowerCase();
+
+  let list = baseList.filter(s => {
+    const isInd = /^IND-/i.test(s.code);
+    const isCompletedInd = isInd && (s.total_n || 0) > 0;
+    const isEffectivelyOpen = Boolean(s.is_open) && !isCompletedInd;
+    if (statusFilter === "open" && !isEffectivelyOpen) return false;
+    if (statusFilter === "paused" && isEffectivelyOpen) return false;
+    if (q && !(String(s.title || "").toLowerCase().includes(q) || String(s.code || "").toLowerCase().includes(q))) return false;
+    return true;
+  });
+
+  list = [...list].sort((a, b) => {
+    if (sortBy === "responses") return ((b.total_n || 0) - (a.total_n || 0)) || ((b.created_at || 0) - (a.created_at || 0));
+    if (sortBy === "name") return String(a.title || a.code).localeCompare(String(b.title || b.code), "es");
+    return (b.last_response_at || b.created_at || 0) - (a.last_response_at || a.created_at || 0);
+  });
+
+  if (!list.length) {
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:1.5rem;">No hay evaluaciones que coincidan con este filtro.</td></tr>`;
+    mobList.innerHTML = `<div class="eval-card" style="text-align:center;color:var(--muted);padding:1.4rem;">No hay evaluaciones que coincidan con este filtro.</div>`;
+    return;
+  }
+
+  const playSvg = `<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>`;
+  const docSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`;
+  const grpSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`;
+
+  let rowsHtml = "", cardsHtml = "";
+  list.forEach(s => {
+    const isInd = /^IND-/i.test(s.code);
+    const pid = isInd ? s.code.replace(/^IND-/i, "") : "";
+    const partUrl = isInd
+      ? `${BFES_URL}?estudio=${encodeURIComponent(s.code)}&pid=${encodeURIComponent(pid)}`
+      : `${BFES_URL}?estudio=${encodeURIComponent(s.code)}`;
+    const directUrl = `${partUrl}&directo=1`;
+    const panelUrl = `${BFES_URL}?panel=${encodeURIComponent(s.code)}`;
+    const pObj = s.project_id ? projMap[s.project_id] : null;
+    const nTot = s.total_n || 0;
+    const nVal = s.valid_n || 0;
+    const dtLbl = fmtDateTime(s.last_response_at || s.created_at);
+    const dtPrefix = s.last_response_at ? "Última resp.:" : "Creada:";
+
+    const respCell = isInd
+      ? (nTot > 0
+          ? `<span style="font-size:0.8rem;font-weight:500;color:${nVal > 0 ? 'var(--ok)' : 'var(--warn)'};">1 respuesta · ${nVal > 0 ? "Válida" : "Por revisar"}</span>`
+          : `<span style="font-size:0.8rem;color:var(--muted);">Sin responder aún</span>`)
+      : `<strong>${nTot} / 200</strong> <span style="color:var(--ok);font-size:0.78rem;">(${nVal} válidas)</span>${nTot >= 160 ? `<div style="font-size:0.72rem;color:var(--warn);">Cerca del cupo estándar</div>` : ""}`;
+
+    const stateTag = (isInd && nTot > 0)
+      ? `<span class="tag ok"><span class="dot"></span>Completada</span>`
+      : (s.is_open
+          ? `<span class="tag ok"><span class="dot"></span>${isInd ? "Pendiente" : "Activa"}</span>`
+          : `<span class="tag warn"><span class="dot"></span>Cerrada</span>`);
+
+    const actionsHtml = isInd
+      ? (nTot > 0
+          ? `<a class="btn btn-sm" href="${panelUrl}">${docSvg}Abrir informe</a>`
+          : `<a class="btn btn-sm" title="Abrir directo en la Pregunta 1 para aplicar en persona" href="${directUrl}">${playSvg}Aplicar aquí</a><button class="btn btn-ghost btn-sm" title="Copiar enlace del test para enviar a esta persona" onclick="copyText('${esc(partUrl)}', this)">Copiar enlace</button>`)
+      : `<a class="btn btn-sm" href="${panelUrl}">${grpSvg}Ver grupo</a><button class="btn btn-ghost btn-sm" title="Copiar enlace grupal para participantes" onclick="copyText('${esc(partUrl)}', this)">Copiar enlace</button>`;
+
+    rowsHtml += `
+      <tr>
+        <td>
+          <strong>${esc(s.title)}</strong>
+          <div style="font-size:0.73rem;color:var(--muted);margin-top:0.15rem;">${isInd ? "Individual" : "Grupo"} · ${esc(s.code)}${dtLbl ? ` · ${dtPrefix} ${esc(dtLbl)}` : ""}${!proj && pObj ? ` · <span class="tag">${esc(pObj.name)}</span>` : ""}</div>
+        </td>
+        <td><span class="tag">BF-ES</span></td>
+        <td>${respCell}</td>
+        <td>${stateTag}</td>
+        <td>
+          <div class="row-actions">
+            ${actionsHtml}
+            <button type="button" class="btn btn-ghost btn-sm more-btn" title="Más opciones (WhatsApp, editar, cerrar, eliminar)" aria-label="Más opciones" onclick="openRowMenu(event, '${esc(s.code)}')">⋯</button>
+          </div>
+        </td>
+      </tr>`;
+    cardsHtml += `
+      <div class="eval-card">
+        <div class="eval-card-top">
+          <div style="min-width:0;">
+            <div class="eval-card-title">${esc(s.title)}</div>
+            <div class="eval-card-meta" style="margin-top:0.2rem;">
+              <span>${isInd ? "Individual" : "Grupo"}</span> · <span class="tag">BF-ES</span>${!proj && pObj ? `<span class="tag">${esc(pObj.name)}</span>` : ""}
+            </div>
+            ${dtLbl ? `<div style="font-size:0.72rem;color:var(--muted);margin-top:0.2rem;">${dtPrefix} ${esc(dtLbl)}</div>` : ""}
+          </div>
+          ${stateTag}
+        </div>
+        <div class="eval-card-meta">${respCell}</div>
+        <div class="eval-card-acts">
+          ${actionsHtml}
+          <button type="button" class="btn btn-ghost btn-sm more-btn" aria-label="Más opciones" onclick="openRowMenu(event, '${esc(s.code)}')">⋯</button>
+        </div>
+      </div>`;
+  });
+  tbody.innerHTML = rowsHtml;
+  mobList.innerHTML = cardsHtml;
+}
+
+async function claimLocalStudy(btn) {
+  btn.disabled = true; btn.textContent = "Guardando...";
+  try {
+    const loc = JSON.parse(localStorage.getItem("bfes_last_study_v1") || "null");
+    if (!loc) return;
+    await api("/api/studies/claim", { method: "POST", body: JSON.stringify({ code: loc.code, admin_key: loc.adminKey, project_id: currentProjectId }) });
+    localStorage.removeItem("bfes_last_study_v1");
+    await loadMe();
+  } catch (e) {
+    alert(e.message || "No se pudo guardar.");
+    btn.disabled = false; btn.textContent = "Guardar aquí";
+  }
+}
+
+function openModal(id) {
+  document.querySelectorAll(".modal-bg.open").forEach(m => m.classList.remove("open"));
+  closeMobileSidebar();
+  const el = document.getElementById(id);
+  if (el) el.classList.add("open");
+}
+function closeModal(id) { document.getElementById(id)?.classList.remove("open"); }
+
+function openNewEvalModal(forcedTab) {
+  if (!state) return;
+  document.getElementById("evCreatedBox").style.display = "none";
+  document.getElementById("evErr").textContent = "";
+  document.getElementById("evName").value = "";
+  document.getElementById("evShowRes").checked = false;
+  document.getElementById("evCreateBtn").textContent = "Crear enlace";
+  document.getElementById("inlineFolderBox").style.display = "none";
+  populateFolderCSelect("csEvProj", "csEvProjMenu", "csEvProjLbl", "evProj", currentProjectId);
+  const curProj = currentProjectId ? state?.projects?.find(p => p.id === currentProjectId) : null;
+  const defaultTab = forcedTab || (curProj && curProj.category !== "clinica" ? "group" : "one");
+  setEvalTab(defaultTab);
+  if (curProj) {
+    const mapP = { clinica:"clinica", rrhh:"org", investigacion:"tesis", educativo:"docencia" };
+    if (mapP[curProj.category]) setSegVal("evPurposeGrid", "evPurpose", mapP[curProj.category]);
+  }
+  openModal("evalModal");
+}
+
+function setEvalTab(t) {
+  evalTab = t;
+  document.getElementById("evTabOne").classList.toggle("active", t === "one");
+  document.getElementById("evTabGrp").classList.toggle("active", t === "group");
+  document.getElementById("evGrpOpts").style.display = t === "group" ? "block" : "none";
+  document.getElementById("evCreatedBox").style.display = "none";
+  document.getElementById("evErr").textContent = "";
+  document.getElementById("evNameLbl").textContent = t === "one" ? "Código o iniciales de la persona (ej. PAC-01)" : "Nombre o código del grupo (ej. Vacante-Ventas)";
+  document.getElementById("evName").placeholder = t === "one" ? "Ej. PAC-01" : "Ej. Grupo-2026";
+}
+
+async function createSuiteStudy() {
+  const btn = document.getElementById("evCreateBtn");
+  const err = document.getElementById("evErr");
+  err.textContent = "";
+  const raw = document.getElementById("evName").value.trim();
+  const minLen = evalTab === "group" ? 3 : 2;
+  if (raw.length < minLen) { err.textContent = `Escribe un código o nombre de al menos ${minLen} caracteres.`; return; }
+  btn.disabled = true; btn.textContent = "Creando...";
+  try {
+    const project_id = document.getElementById("evProj").value || null;
+    const rDef = getReportDefaults();
+    const institution = (rDef.clinic || "").trim();
+    const payload = evalTab === "one"
+      ? { code: `IND-${raw.replace(/\s+/g,"-")}`, title: `Evaluación ${raw}`, institution, purpose: "clinica", show_results: false, project_id }
+      : { code: raw, title: raw, institution, purpose: document.getElementById("evPurpose").value, show_results: document.getElementById("evShowRes").checked, project_id };
+    const data = await api("/api/studies", { method: "POST", body: JSON.stringify(payload) });
+    const cleanPid = evalTab === "one" ? data.code.replace(/^IND-/i, "") : "";
+    const partUrl = evalTab === "one"
+      ? `${BFES_URL}?estudio=${encodeURIComponent(data.code)}&pid=${encodeURIComponent(cleanPid)}`
+      : `${BFES_URL}?estudio=${encodeURIComponent(data.code)}`;
+    document.getElementById("evCreatedUrl").textContent = partUrl;
+    const openHere = document.getElementById("evOpenHereBtn");
+    openHere.href = `${partUrl}&directo=1`;
+    openHere.removeAttribute("target");
+    openHere.style.display = evalTab === "one" ? "inline-flex" : "none";
+    document.getElementById("evWaBtn").href = `https://wa.me/?text=${encodeURIComponent(`Hola, te comparto el enlace para completar la evaluación Big Five (BF-ES): ${partUrl}`)}`;
+    document.getElementById("evCreatedBox").style.display = "block";
+    document.getElementById("evName").value = "";
+    await loadMe();
+  } catch (e) {
+    err.textContent = e.message;
+  } finally {
+    btn.disabled = false; btn.textContent = "Crear otro enlace";
+  }
+}
+
+document.getElementById("claimInput").addEventListener("input", e => {
+  const v = e.target.value;
+  const mCode = v.match(/[?&]panel=([^&#]+)/i);
+  const mKey = v.match(/#key=([^&]+)/i);
+  if (mCode) e.target.value = decodeURIComponent(mCode[1]);
+  if (mKey) document.getElementById("claimKey").value = decodeURIComponent(mKey[1]);
+});
+
+async function submitClaim(btn) {
+  const err = document.getElementById("claimErr");
+  err.textContent = ""; btn.disabled = true;
+  try {
+    await api("/api/studies/claim", {
+      method: "POST",
+      body: JSON.stringify({
+        code: document.getElementById("claimInput").value.trim(),
+        admin_key: document.getElementById("claimKey").value.trim(),
+        project_id: currentProjectId
+      })
+    });
+    closeModal("claimModal");
+    await loadMe();
+  } catch (e) { err.textContent = e.message; }
+  finally { btn.disabled = false; }
+}
+
+async function createProject(btn) {
+  const err = document.getElementById("projErr"); err.textContent = ""; btn.disabled = true;
+  try {
+    const data = await api("/api/projects", {
+      method: "POST",
+      body: JSON.stringify({ name: document.getElementById("projName").value.trim(), category: document.getElementById("projCat").value })
+    });
+    closeModal("projModal");
+    document.getElementById("projName").value = "";
+    currentView = "proyecto"; currentProjectId = data.project.id;
+    await loadMe();
+  } catch (e) { err.textContent = e.message; }
+  finally { btn.disabled = false; }
+}
+
+async function renameProject(id) {
+  const pObj = (state?.projects || []).find(p => p.id === id);
+  const currentName = pObj ? pObj.name : "";
+  const next = prompt("Nuevo nombre para la carpeta:", currentName);
+  if (!next || next.trim().length < 2 || next.trim() === currentName) return;
+  try {
+    await api(`/api/projects/${id}`, { method: "PATCH", body: JSON.stringify({ name: next.trim() }) });
+    if (pObj) pObj.name = next.trim();
+    saveMeCache();
+    renderSidebar();
+    renderMain();
+  } catch (e) { alert(e.message || "No se pudo renombrar la carpeta."); }
+}
+
+async function deleteProject(id) {
+  if (!confirm("¿Eliminar esta carpeta? Las evaluaciones se conservarán en Inicio.")) return;
+  try {
+    await api(`/api/projects/${id}`, { method: "DELETE" });
+    if (state) {
+      state.projects = (state.projects || []).filter(p => p.id !== id);
+      (state.studies || []).forEach(s => { if (s.project_id === id) s.project_id = null; });
+      saveMeCache();
+    }
+    currentView = "inicio"; currentProjectId = null;
+    renderSidebar();
+    renderMain();
+  } catch (e) { alert(e.message || "No se pudo eliminar la carpeta."); }
+}
+
+async function createWorkspace(btn) {
+  const err = document.getElementById("wsErr"); err.textContent = ""; btn.disabled = true;
+  try {
+    await api("/api/workspaces", { method: "POST", body: JSON.stringify({ name: document.getElementById("newWsName").value.trim() }) });
+    closeModal("wsModal");
+    document.getElementById("newWsName").value = "";
+    currentView = "inicio"; currentProjectId = null;
+    clearMeCache();
+    await loadMe();
+  } catch (e) { err.textContent = e.message; }
+  finally { btn.disabled = false; }
+}
+
+async function switchWorkspace(wsId) {
+  try {
+    await api("/api/workspaces/switch", { method: "PATCH", body: JSON.stringify({ workspace_id: wsId }) });
+    currentView = "inicio"; currentProjectId = null;
+    clearMeCache();
+    await loadMe();
+  } catch (e) { alert(e.message || "No se pudo cambiar de espacio."); }
+}
+
+async function saveWorkspaceConfig(btn) {
+  const msg = document.getElementById("cfgMsg");
+  const err = document.getElementById("cfgErr");
+  if (msg) msg.textContent = "";
+  if (err) err.textContent = "";
+  const wsName = document.getElementById("cfgWsName").value.trim();
+  if (wsName.length < 2) { if (err) err.textContent = "El nombre del espacio debe tener al menos 2 caracteres."; return; }
+  btn.disabled = true;
+  try {
+    const brandName = document.getElementById("cfgBrand").value.trim();
+    const evalName = document.getElementById("cfgEval").value.trim();
+    const incSig = Boolean(document.getElementById("cfgSig").checked);
+    await api(`/api/workspaces/${state.active_workspace.id}`, {
+      method: "PATCH",
+      body: JSON.stringify({ name: wsName, brand_name: brandName })
+    });
+    const defObj = { evaluator: evalName, clinic: brandName, includeSig: incSig, customized: true };
+    try {
+      localStorage.setItem(wsDefKey(), JSON.stringify(defObj));
+      localStorage.setItem(DEF_KEY, JSON.stringify(defObj));
+    } catch(e) {}
+    await loadMe();
+    const m2 = document.getElementById("cfgMsg");
+    if (m2) m2.textContent = "Cambios guardados. Todos los informes de este espacio usarán estos datos por defecto.";
+  } catch (e) {
+    if (err) err.textContent = e.message || "No se pudieron guardar los cambios.";
+  } finally { btn.disabled = false; }
+}
+
+async function changePassword(e) {
+  e.preventDefault();
+  const btn = document.getElementById("cpBtn");
+  const msg = document.getElementById("cpMsg");
+  const err = document.getElementById("cpErr");
+  msg.textContent = ""; err.textContent = "";
+  btn.disabled = true; btn.textContent = "Actualizando...";
+  try {
+    await api("/api/auth/change-password", {
+      method: "POST",
+      body: JSON.stringify({
+        current_password: document.getElementById("cpCur").value,
+        new_password: document.getElementById("cpNew").value
+      })
+    });
+    document.getElementById("cpCur").value = "";
+    document.getElementById("cpNew").value = "";
+    msg.textContent = "Contraseña actualizada correctamente.";
+  } catch (ex) {
+    err.textContent = ex.message;
+  } finally {
+    btn.disabled = false; btn.textContent = "Actualizar contraseña";
+  }
+}
+
+let editingCode = "";
+function closeRowMenu() {
+  const m = document.getElementById("rowCtxMenu");
+  if (m) m.classList.remove("open");
+}
+document.addEventListener("click", e => {
+  if (!e.target.closest("#rowCtxMenu") && !e.target.closest(".more-btn") && !e.target.closest(".proj-more")) closeRowMenu();
+  if (!e.target.closest("#wsPop") && !e.target.closest("#wsTrigger")) document.getElementById("wsPop")?.classList.remove("open");
+  if (!e.target.closest(".cselect")) document.querySelectorAll(".cselect.open").forEach(x => x.classList.remove("open"));
+  if (!e.target.closest(".help-wrap")) document.querySelectorAll(".help-wrap.open").forEach(x => x.classList.remove("open"));
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    document.querySelectorAll(".modal-bg.open").forEach(m => m.classList.remove("open"));
+    document.querySelectorAll(".cselect.open").forEach(x => x.classList.remove("open"));
+    document.querySelectorAll(".help-wrap.open").forEach(x => x.classList.remove("open"));
+    document.getElementById("wsPop")?.classList.remove("open");
+    closeRowMenu();
+    closeMobileSidebar();
+  }
+});
+window.addEventListener("scroll", closeRowMenu, true);
+
+function openRowMenu(ev, code) {
+  ev.stopPropagation();
+  const s = (state?.studies || []).find(x => x.code === code);
+  if (!s) return;
+  const isInd = /^IND-/i.test(s.code);
+  const pid = isInd ? s.code.replace(/^IND-/i, "") : "";
+  const partUrl = isInd
+    ? `${BFES_URL}?estudio=${encodeURIComponent(s.code)}&pid=${encodeURIComponent(pid)}`
+    : `${BFES_URL}?estudio=${encodeURIComponent(s.code)}`;
+  const panelUrl = `${BFES_URL}?panel=${encodeURIComponent(s.code)}`;
+  const waUrl = `https://wa.me/?text=${encodeURIComponent(`Hola, te comparto el enlace para completar la evaluación Big Five (BF-ES): ${partUrl}`)}`;
+  const m = document.getElementById("rowCtxMenu");
+  const nTot = s.total_n || 0;
+  m.innerHTML = `
+    <a class="ctx-item" href="${panelUrl}">${nTot > 0 ? "Ver resultados" : "Ver estado"}</a>
+    <a class="ctx-item" href="${waUrl}" target="_blank" rel="noopener" onclick="closeRowMenu()">Enviar test por WhatsApp</a>
+    <button type="button" class="ctx-item" onclick="closeRowMenu();openEditEvalModal('${esc(s.code)}')">Editar nombre y ajustes</button>
+    <button type="button" class="ctx-item" onclick="closeRowMenu();quickToggleOpen('${esc(s.code)}', ${s.is_open ? 'false' : 'true'})">${s.is_open ? "Cerrar enlace" : "Reabrir enlace"}</button>
+    <div class="ctx-sep"></div>
+    <button type="button" class="ctx-item danger" onclick="closeRowMenu();quickDeleteEval('${esc(s.code)}')">Eliminar evaluación</button>
+  `;
+  const r = ev.currentTarget.getBoundingClientRect();
+  m.classList.add("open");
+  const mw = m.offsetWidth || 215, mh = m.offsetHeight || 190;
+  const left = Math.max(10, Math.min(window.innerWidth - mw - 10, r.right - mw));
+  const top = (r.bottom + mh + 12 > window.innerHeight) ? Math.max(10, r.top - mh - 6) : r.bottom + 6;
+  m.style.left = `${left}px`;
+  m.style.top = `${top}px`;
+}
+
+function openEditEvalModal(code) {
+  const s = (state?.studies || []).find(x => x.code === code);
+  if (!s) return;
+  editingCode = code;
+  document.getElementById("edCodeSub").textContent = `Código: ${s.code} · ${/^IND-/i.test(s.code) ? "Evaluación Individual" : "Evaluación Grupal"}`;
+  document.getElementById("edTitle").value = s.title || s.code;
+  populateFolderCSelect("csEdProj", "csEdProjMenu", "csEdProjLbl", "edProj", s.project_id || "");
+  setSegVal("edOpenGrid", "edOpen", s.is_open ? "1" : "0");
+  setSegVal("edShowGrid", "edShow", s.show_results ? "1" : "0");
+  document.getElementById("edErr").textContent = "";
+  document.querySelectorAll("#editEvalModal .help-wrap.open").forEach(el => el.classList.remove("open"));
+  openModal("editEvalModal");
+}
+
+async function saveEvalEdits(btn) {
+  const err = document.getElementById("edErr");
+  const title = document.getElementById("edTitle").value.trim();
+  if (title.length < 2) { err.textContent = "Escribe un nombre de al menos 2 caracteres."; return; }
+  err.textContent = ""; btn.disabled = true;
+  try {
+    const patch = {
+      title,
+      project_id: document.getElementById("edProj").value || null,
+      is_open: document.getElementById("edOpen").value === "1",
+      show_results: document.getElementById("edShow").value === "1"
+    };
+    await api(`/api/studies/${encodeURIComponent(editingCode)}`, { method: "PATCH", body: JSON.stringify(patch) });
+    const sObj = (state?.studies || []).find(x => x.code === editingCode);
+    if (sObj) {
+      sObj.title = patch.title;
+      sObj.project_id = patch.project_id;
+      sObj.is_open = patch.is_open ? 1 : 0;
+      sObj.show_results = patch.show_results ? 1 : 0;
+      saveMeCache();
+    }
+    closeModal("editEvalModal");
+    renderMain();
+  } catch (e) { err.textContent = e.message; }
+  finally { btn.disabled = false; }
+}
+
+async function quickToggleOpen(code, nextOpen) {
+  try {
+    await api(`/api/studies/${encodeURIComponent(code)}`, {
+      method: "PATCH",
+      body: JSON.stringify({ is_open: nextOpen })
+    });
+    const sObj = (state?.studies || []).find(x => x.code === code);
+    if (sObj) { sObj.is_open = nextOpen ? 1 : 0; saveMeCache(); }
+    renderMain();
+  } catch (e) { alert(e.message); }
+}
+
+async function quickDeleteEval(code) {
+  if (!confirm(`¿Eliminar definitivamente la evaluación ${code} y sus respuestas? Esta acción no se puede deshacer.`)) return;
+  try {
+    await api(`/api/studies/${encodeURIComponent(code)}`, { method: "DELETE" });
+    if (state) { state.studies = (state.studies || []).filter(x => x.code !== code); saveMeCache(); }
+    renderMain();
+  } catch (e) { alert(e.message); }
+}
+
+async function deleteEvalFromModal(btn) {
+  if (!editingCode) return;
+  if (!confirm(`¿Eliminar definitivamente la evaluación ${editingCode} y sus respuestas?`)) return;
+  btn.disabled = true;
+  try {
+    await api(`/api/studies/${encodeURIComponent(editingCode)}`, { method: "DELETE" });
+    if (state) { state.studies = (state.studies || []).filter(x => x.code !== editingCode); saveMeCache(); }
+    closeModal("editEvalModal");
+    renderMain();
+  } catch (e) { document.getElementById("edErr").textContent = e.message; }
+  finally { btn.disabled = false; }
+}
+
+loadMe();
+</script>
+</body>
+</html>
