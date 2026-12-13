@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Suite de Evaluación Psicométrica Abierta — BIVEC Open Lab</title>
+  <title>Evaluación Psicométrica Abierta — BIVEC Open Lab</title>
   <meta name="description" content="Catálogo de instrumentos psicométricos abiertos en español de BIVEC Open Lab: Big Five (BF-ES), DASS-21, RIASEC vocacional, PHQ-9/GAD-7 y Burnout (CBI).">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
   <meta property="og:site_name" content="BIVEC Open Lab">
-  <meta property="og:title" content="Suite de Evaluación Psicométrica Abierta — BIVEC Open Lab">
+  <meta property="og:title" content="Evaluación Psicométrica Abierta — BIVEC Open Lab">
   <meta property="og:description" content="Catálogo de pruebas psicométricas abiertas en español con manual DOI, Excel SPSS y aplicación online sin registro.">
   <meta property="og:url" content="https://bivecglobal.github.io/evaluacion/">
   <meta name="twitter:card" content="summary">
@@ -47,6 +47,8 @@
     .live-bar { margin-top:2.25rem; padding:1.1rem 1.25rem; background:var(--subtle); border:1px solid var(--line); border-radius:8px; font-size:0.84rem; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.75rem; }
     .live-bar strong { color:var(--accent); }
     nav a { white-space:nowrap; }
+    .cat-toast { position:fixed; bottom:1.35rem; left:50%; transform:translateX(-50%) translateY(14px); background:#0f172a; color:#fff; padding:0.65rem 1.15rem; border-radius:999px; font-size:0.84rem; font-weight:500; box-shadow:0 8px 24px rgba(15,23,42,0.22); z-index:999; opacity:0; pointer-events:none; transition:opacity 0.2s, transform 0.2s; max-width:calc(100vw - 2rem); text-align:center; }
+    .cat-toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
     @media (max-width: 640px) {
       header { padding:0 1rem; }
       nav { gap:0.85rem; font-size:0.82rem; }
@@ -64,12 +66,12 @@
     <a href="../">Inicio</a>
     <a class="nav-hide-sm" href="../#planes">Acceso abierto</a>
     <a class="nav-hide-sm" href="https://zenodo.org/communities/psicometria-abierta" target="_blank" rel="noopener">Zenodo</a>
-    <a href="../app/" style="color:var(--accent);font-weight:600;">Mi Suite</a>
+    <a href="../app/" style="color:var(--accent);font-weight:600;">Mi cuenta</a>
   </nav>
 </header>
 
 <main>
-  <h1>Suite de Evaluación Psicométrica Abierta</h1>
+  <h1>Evaluación Psicométrica Abierta</h1>
   <p class="sub">Instrumentos clasificados por rol psicométrico real (personalidad, tamizaje clínico, orientación vocacional y salud ocupacional). Todos sin registro obligatorio, con licencia abierta y respaldo técnico citable.</p>
 
   <div class="filter-row">
@@ -106,7 +108,7 @@
       <div class="inst-main">
         <div class="meta-tags"><span class="tag">Hoja de ruta · Serie #3</span><span class="tag">Vocacional</span><span class="tag">Holland RIASEC</span><span class="tag">Dominio público</span></div>
         <h2>RIASEC-ES (Intereses Vocacionales y Carrera)</h2>
-        <p>Perfil vocacional hexagonal (Realista, Investigador, Artístico, Social, Emprendedor, Convencional) para colegios (DECE), universidades y orientación profesional.</p>
+        <p>Perfil vocacional hexagonal (Realista, Investigador, Artístico, Social, Emprendedor, Convencional) para instituciones educativas, universidades y orientación profesional.</p>
       </div>
       <span style="font-size:0.8rem;color:var(--muted);">Planificado</span>
     </article>
@@ -141,12 +143,15 @@
     <div><strong>BIVEC Open Lab</strong> · Psicometría abierta dirigida por Jaime Alexander Imbaquingo Castro (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener" style="text-decoration:underline;">ORCID</a>).</div>
     <div style="display:flex;gap:1.15rem;flex-wrap:wrap;">
       <a href="../">Inicio</a>
+      <a href="../app/">Mi cuenta</a>
       <a href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener">DOI BF-ES</a>
       <a href="https://zenodo.org/communities/psicometria-abierta" target="_blank" rel="noopener">Zenodo</a>
       <a href="https://github.com/bivecglobal" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
 </footer>
+
+<div id="catToast" class="cat-toast" role="status" aria-live="polite"></div>
 
 <script>
 function filterInst(cat, btn) {
@@ -155,6 +160,15 @@ function filterInst(cat, btn) {
   document.querySelectorAll(".inst-card").forEach(c => {
     c.style.display = (cat === "all" || c.dataset.cat === cat) ? "flex" : "none";
   });
+}
+if (new URLSearchParams(location.search).get("logout") === "1") {
+  try { history.replaceState(null, "", location.pathname); } catch(e) {}
+  const t = document.getElementById("catToast");
+  if (t) {
+    t.textContent = "Sesión cerrada correctamente";
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 2800);
+  }
 }
 fetch("https://bivec-bfes-api.somosbivec.workers.dev/api/stats/public")
   .then(r => r.ok ? r.json() : null)
