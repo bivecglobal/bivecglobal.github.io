@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BIVEC Open Lab — Suite Abierta de Psicometría e Investigación en Español</title>
+  <meta name="description" content="BIVEC Open Lab desarrolla instrumentos psicométricos abiertos, baremos hispanohablantes con DOI y herramientas de evaluación online sin registro para clínica, tesis, educación y organizaciones.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="BIVEC Open Lab">
+  <meta property="og:title" content="BIVEC Open Lab — Suite Abierta de Psicometría e Investigación">
+  <meta property="og:description" content="Manuales citables con DOI, baremos hispanohablantes (N = 2.518) y aplicación online sin registro para clínica, tesis, educación y RR.HH.">
+  <meta property="og:url" content="https://bivecglobal.github.io/">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://bivecglobal.github.io/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "BIVEC Open Lab",
+    "url": "https://bivecglobal.github.io/",
+    "founder": {
+      "@type": "Person",
+      "name": "Jaime Alexander Imbaquingo Castro",
+      "sameAs": "https://orcid.org/0009-0001-3526-946X"
+    },
+    "sameAs": [
+      "https://github.com/bivecglobal",
+      "https://zenodo.org/communities/psicometria-abierta"
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg:#ffffff; --subtle:#f6f8fb; --ink:#1b2430; --muted:#5c6878;
+      --line:#e2e7ee; --accent:#1e3a5f; --accent-h:#152b47; --accent-soft:#eef3f8; --ok:#166534;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased; }
+    a { color:inherit; text-decoration:none; }
+
+    header { position:sticky; top:0; z-index:30; height:60px; padding:0 1.5rem; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); background:rgba(255,255,255,0.96); backdrop-filter:blur(6px); }
+    .brand { font-weight:700; font-size:0.98rem; letter-spacing:-0.015em; color:var(--accent); }
+    .brand span { font-weight:400; color:var(--muted); }
+    nav { display:flex; align-items:center; gap:1.35rem; font-size:0.86rem; color:var(--muted); }
+    nav a:hover { color:var(--accent); }
+
+    main { max-width:960px; margin:0 auto; padding:3.5rem 1.5rem 5rem; }
+
+    .eyebrow { display:inline-block; font-size:0.76rem; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:var(--accent); background:var(--accent-soft); padding:0.22rem 0.6rem; border-radius:4px; margin-bottom:1rem; }
+    h1 { font-size:clamp(2rem, 4.5vw, 2.85rem); font-weight:600; letter-spacing:-0.03em; line-height:1.12; margin:0 0 1rem; max-width:19ch; color:var(--ink); }
+    .lead { font-size:1.05rem; color:var(--muted); max-width:58ch; margin:0 0 2rem; line-height:1.6; }
+
+    .btn-row { display:flex; flex-wrap:wrap; gap:0.75rem; align-items:center; }
+    .proof-strip { display:flex; flex-wrap:wrap; gap:0.55rem 1.4rem; margin-top:1.75rem; padding-top:1.15rem; border-top:1px solid var(--line); font-size:0.81rem; color:var(--muted); }
+    .proof-strip strong { color:var(--ink); font-weight:600; }
+    .proof-strip a { color:var(--accent); text-decoration:underline; text-underline-offset:2px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:0 1.35rem; border-radius:8px; font-size:0.92rem; font-weight:500; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; font-family:inherit; transition:background 0.14s; }
+    .btn:hover { background:var(--accent-h); }
+    .btn-ghost { background:#fff; color:var(--ink); border-color:#cbd5e1; }
+    .btn-ghost:hover { border-color:var(--accent); color:var(--accent); background:var(--subtle); }
+    .btn-sm { min-height:38px; padding:0 1rem; font-size:0.84rem; }
+
+    /* Selector de contexto (1 Suite Unificada) */
+    .ctx-wrap { margin-top:3.25rem; padding-top:2.5rem; border-top:1px solid var(--line); }
+    .sec-label { font-size:0.76rem; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:var(--muted); margin:0 0 0.5rem; }
+    h2 { font-size:1.45rem; font-weight:600; letter-spacing:-0.02em; margin:0 0 0.6rem; color:var(--ink); }
+    .sub { font-size:0.93rem; color:var(--muted); margin:0 0 1.4rem; max-width:62ch; }
+
+    .ctx-tabs { display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1.25rem; }
+    .ctx-tab { min-height:38px; padding:0 1rem; border-radius:999px; border:1px solid #cbd5e1; background:#fff; color:var(--ink); font-size:0.85rem; font-family:inherit; cursor:pointer; transition:all 0.14s; }
+    .ctx-tab:hover { border-color:var(--accent); color:var(--accent); }
+    .ctx-tab.active { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:500; }
+
+    .ctx-panel { background:var(--subtle); border:1px solid var(--line); border-radius:10px; padding:1.5rem; display:grid; grid-template-columns:1.35fr 1fr; gap:1.5rem; align-items:center; }
+    .ctx-panel h3 { margin:0 0 0.45rem; font-size:1.08rem; color:var(--accent); }
+    .ctx-panel p { margin:0 0 0.9rem; font-size:0.9rem; color:var(--muted); }
+    .ctx-list { list-style:none; margin:0; padding:0; font-size:0.85rem; color:var(--ink); }
+    .ctx-list li { padding:0.35rem 0; border-bottom:1px solid var(--line); }
+    .ctx-list li:last-child { border-bottom:none; }
+
+    /* Instrumentos */
+    .grid-cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(270px, 100%), 1fr)); gap:1rem; margin-top:1.25rem; }
+    .card { border:1px solid var(--line); border-radius:10px; padding:1.35rem; background:#fff; display:flex; flex-direction:column; justify-content:space-between; gap:1rem; }
+    .card.live { border-color:#b8c7dc; background:#fcfdff; }
+    .tag-row { display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.65rem; font-size:0.74rem; }
+    .tag { font-weight:600; padding:0.15rem 0.5rem; border-radius:4px; background:var(--subtle); color:var(--muted); }
+    .tag.ok { background:#ecfdf5; color:var(--ok); }
+    .card h3 { margin:0 0 0.35rem; font-size:1.04rem; color:var(--ink); }
+    .card p { margin:0; font-size:0.85rem; color:var(--muted); line-height:1.5; }
+
+    /* Fronteras Open-Core Transparentes */
+    .plans-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap:1.15rem; margin-top:1.25rem; }
+    .plan-box { border:1px solid var(--line); border-radius:10px; padding:1.45rem; background:#fff; }
+    .plan-box.open { border-top:3px solid var(--ok); }
+    .plan-box.pro { border-top:3px solid var(--accent); background:var(--subtle); }
+    .plan-box h3 { margin:0 0 0.3rem; font-size:1.05rem; }
+    .plan-price { font-size:0.85rem; color:var(--muted); margin:0 0 1rem; }
+    .plan-box ul { margin:0; padding-left:1.1rem; font-size:0.86rem; color:var(--ink); line-height:1.65; }
+
+    footer { border-top:1px solid var(--line); padding:2rem 1.5rem; font-size:0.82rem; color:var(--muted); }
+    .foot-in { max-width:960px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
+    .foot-links { display:flex; gap:1.2rem; flex-wrap:wrap; }
+    .foot-links a:hover { color:var(--accent); text-decoration:underline; }
+
+    nav a { white-space:nowrap; }
+    @media (max-width: 720px) {
+      header { padding:0 1rem; }
+      nav { gap:0.85rem; font-size:0.82rem; }
+      main { padding:2.2rem 1rem 3.5rem; }
+      .ctx-panel { grid-template-columns:1fr; gap:1rem; padding:1.15rem; }
+      .btn-row .btn { width:100%; }
+    }
+    @media (max-width: 540px) {
+      .nav-hide-sm { display:none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="./">BIVEC <span>Open Lab</span></a>
+  <nav>
+    <a href="./evaluacion/">Evaluación</a>
+    <a class="nav-hide-sm" href="#planes">Acceso abierto</a>
+    <a class="nav-hide-sm" href="https://zenodo.org/communities/psicometria-abierta" target="_blank" rel="noopener">Zenodo</a>
+    <a href="./app/" style="color:var(--accent);font-weight:600;">Mi Suite</a>
+  </nav>
+</header>
+
+<main>
+  <section>
+    <span class="eyebrow">Ciencia Abierta · Ecuador y Latinoamérica</span>
+    <h1>Infraestructura abierta de psicometría e investigación.</h1>
+    <p class="lead">BIVEC Open Lab desarrolla manuales técnicos citables con DOI, baremos hispanohablantes y herramientas web sin registro para evaluación clínica, investigación académica y gestión de talento.</p>
+    <div class="btn-row">
+      <a class="btn" href="./test-big-five-es/">Aplicar Big Five (BF-ES) ahora</a>
+      <a class="btn btn-ghost" href="./evaluacion/">Explorar catálogo (5 instrumentos)</a>
+    </div>
+    <div class="proof-strip">
+      <span>Baremo base: <strong>N = 2.518 (15 países)</strong></span>
+      <span>DOI oficial: <a href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener">10.5281/zenodo.25072172</a></span>
+      <span>Privacidad: <strong>Cero PII en servidor</strong></span>
+      <span>Licencia: <strong>CC BY-SA 4.0 · Sin registro</strong></span>
+    </div>
+  </section>
+
+  <section class="ctx-wrap">
+    <p class="sec-label">Una sola plataforma · Tres contextos</p>
+    <h2>Diseñada para acompañar todo el recorrido profesional</h2>
+    <p class="sub">Sin cambiar de herramienta al pasar de la universidad al consultorio o a la empresa. Selecciona tu contexto de trabajo:</p>
+
+    <div class="ctx-tabs" role="tablist">
+      <button class="ctx-tab active" role="tab" aria-selected="true" onclick="setCtx('clinica', this)">Clínica / Consultorio</button>
+      <button class="ctx-tab" role="tab" aria-selected="false" onclick="setCtx('tesis', this)">Investigación y Tesis</button>
+      <button class="ctx-tab" role="tab" aria-selected="false" onclick="setCtx('org', this)">Educativo y RR.HH.</button>
+    </div>
+
+    <div id="ctxPanel" class="ctx-panel">
+      <div>
+        <h3 id="ctxTitle">De enlace por WhatsApp a informe PDF clínico en segundos</h3>
+        <p id="ctxDesc">Envía un enlace con código de paciente (sin subir nombres a la nube), recibe el protocolo en tu panel privado y genera un informe A4 con el membrete de tu consultorio y firma opcional.</p>
+        <a id="ctxBtn" class="btn btn-sm" href="./test-big-five-es/">Evaluar a un paciente en BF-ES</a>
+      </div>
+      <ul id="ctxList" class="ctx-list">
+        <li>Oculta resultados al paciente por defecto</li>
+        <li>Informe PDF editable de 3 páginas A4 con marca blanca</li>
+        <li>Sin corregir ítems inversos a mano ni pagar por uso</li>
+        <li>Estándar AERA / APA / NCME e ITC · Cero PII</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="ctx-wrap">
+    <p class="sec-label">Catálogo de Evaluación</p>
+    <h2>Serie de Psicometría Abierta en Español</h2>
+    <p class="sub">Todos los instrumentos siguen arquitectura estandarizada: licencia abierta, manual técnico con DOI, calificación sin macros en Excel/SPSS y aplicación web móvil/grupal.</p>
+
+    <div class="grid-cards">
+      <article class="card live">
+        <div>
+          <div class="tag-row"><span class="tag ok">Disponible ahora</span><span class="tag">Personalidad</span></div>
+          <h3>Test Big Five (BF-ES · IPIP-NEO-120)</h3>
+          <p>5 macrodominios y 30 facetas con baremo hispanohablante (N = 2.518). Incluye modo individual, modo grupal, PDF individual/grupal, Excel SPSS y manual de 39 páginas.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-sm" href="./test-big-five-es/">Abrir instrumento</a>
+          <a class="btn btn-ghost btn-sm" href="./test-big-five-es/recursos.html">Manual y SPSS</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="tag-row"><span class="tag">En desarrollo</span><span class="tag">Tamizaje clínico</span></div>
+          <h3>DASS-21-ES (Depresión, Ansiedad y Estrés)</h3>
+          <p>Escala breve de 21 ítems en dominio público para tamizaje clínico inicial, seguimiento y proyectos de investigación en español.</p>
+        </div>
+        <span style="font-size:0.8rem;color:var(--muted);">Próxima publicación · Serie BIVEC #2</span>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="tag-row"><span class="tag">Hoja de ruta</span><span class="tag">Vocacional</span></div>
+          <h3>RIASEC-ES (Intereses Vocacionales de Holland)</h3>
+          <p>Evaluación vocacional abierta para colegios (DECE), orientación universitaria y desarrollo de carrera con perfiles individuales y por aula.</p>
+        </div>
+        <span style="font-size:0.8rem;color:var(--muted);">Serie BIVEC #3 · Educación y carrera</span>
+      </article>
+    </div>
+
+    <div style="margin-top:1.15rem;">
+      <a class="btn btn-ghost btn-sm" href="./evaluacion/">Ver catálogo completo y hoja de ruta →</a>
+    </div>
+  </section>
+
+  <section id="planes" class="ctx-wrap">
+    <p class="sec-label">Fronteras claras desde el Día 1</p>
+    <h2>Modelo Open-Core: ciencia abierta sostenible</h2>
+    <p class="sub">Nuestros manuales, baremos y el acceso académico jamás se cerrarán detrás de un muro de pago. Las futuras funciones institucionales financiarán el mantenimiento del servidor y nuevas validaciones.</p>
+
+    <div class="plans-grid">
+      <div class="plan-box open">
+        <h3>Gratis para siempre (Acceso Abierto)</h3>
+        <p class="plan-price">Sin registro obligatorio · Uso individual, clínica básica y tesis</p>
+        <ul>
+          <li>Manuales técnicos PDF, Excel sin macros y sintaxis SPSS con DOI</li>
+          <li>Aplicación web individual ilimitada con informe PDF y Excel</li>
+          <li>Estudios grupales y tesis hasta <strong>N = 200</strong> participantes</li>
+          <li>Panel del evaluador con PDF clínico, PDF grupal y constancia CONSORT</li>
+        </ul>
+      </div>
+      <div class="plan-box pro">
+        <h3>Pro e Institucional (Próximamente)</h3>
+        <p class="plan-price">Pago único por cohorte grande o plan anual (instituciones educativas, RR.HH. y consultorios)</p>
+        <ul>
+          <li>Grupos masivos (&gt; 200 participantes) y descarga masiva ZIP de PDFs</li>
+          <li>Baterías combinadas multi-test en 1 solo enlace y expediente longitudinal</li>
+          <li>Varios evaluadores en un mismo espacio institucional con control de roles</li>
+          <li>Logo propio en informes, dominios institucionales y baremos locales</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div>
+      <strong>BIVEC Open Lab</strong> · Iniciativa de ciencia abierta dirigida por Jaime Alexander Imbaquingo Castro (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener">ORCID</a>).
+    </div>
+    <div class="foot-links">
+      <a href="./evaluacion/">Suite de Evaluación</a>
+      <a href="./app/">Mi Suite</a>
+      <a href="./test-big-five-es/">BF-ES</a>
+      <a href="https://zenodo.org/communities/psicometria-abierta" target="_blank" rel="noopener">Comunidad Zenodo</a>
+      <a href="https://github.com/bivecglobal" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const CTX = {
+  clinica: {
+    title: "De enlace por WhatsApp a informe PDF clínico en segundos",
+    desc: "Envía un enlace con código de paciente (sin subir nombres a la nube), recibe el protocolo en tu panel privado y genera un informe A4 con el membrete de tu consultorio y firma opcional.",
+    btnLabel: "Evaluar a un paciente en BF-ES",
+    btnHref: "./test-big-five-es/",
+    items: [
+      "Oculta resultados al paciente por defecto",
+      "Informe PDF editable de 3 páginas A4 con marca blanca",
+      "Sin corregir ítems inversos a mano ni pagar por uso",
+      "Estándar AERA / APA / NCME e ITC · Cero PII"
+    ]
+  },
+  tesis: {
+    title: "Instrumentos citables con DOI y bases listas para SPSS y Jamovi",
+    desc: "Autorizado legalmente para anexar en repositorios universitarios DSpace. Recibe tus datos ya tabulados con filtros automáticos de validez y constancia ética CONSORT/APA.",
+    btnLabel: "Ver Manual DOI, Excel y SPSS",
+    btnHref: "./test-big-five-es/recursos.html",
+    items: [
+      "Manual técnico de 39 páginas con DOI oficial en Zenodo",
+      "Excel con hoja Base_SPSS_Jamovi (1 fila = 1 participante) y columna Incluir_Analisis",
+      "Constancia verificable de consentimiento informado (100 % aceptado)",
+      "Aporte opcional de bases anónimas con crédito para Manual v2.0"
+    ]
+  },
+  org: {
+    title: "Evaluación grupal y selección con resumen ejecutivo PDF",
+    desc: "Aplica a cursos completos, equipos o procesos de selección freelance con un solo enlace. Obtén tanto el resumen ejecutivo grupal en PDF como el informe individual por persona.",
+    btnLabel: "Abrir aplicación grupal en BF-ES",
+    btnHref: "./test-big-five-es/",
+    items: [
+      "PDF Resumen Grupal (Media ± DE, distribución porcentual y demográficos)",
+      "Informe individual por participante en 1 clic desde el panel",
+      "Membrete marca blanca con tu consultora, institución educativa o empresa",
+      "Privacidad por diseño y exclusión automática de respuestas aleatorias"
+    ]
+  }
+};
+function setCtx(key, btn) {
+  document.querySelectorAll(".ctx-tab").forEach(b => { b.classList.remove("active"); b.setAttribute("aria-selected", "false"); });
+  btn.classList.add("active"); btn.setAttribute("aria-selected", "true");
+  const c = CTX[key];
+  document.getElementById("ctxTitle").textContent = c.title;
+  document.getElementById("ctxDesc").textContent = c.desc;
+  const cta = document.getElementById("ctxBtn");
+  cta.textContent = c.btnLabel; cta.href = c.btnHref;
+  document.getElementById("ctxList").innerHTML = c.items.map(i => `<li>${i}</li>`).join("");
+}
+</script>
+</body>
+</html>
