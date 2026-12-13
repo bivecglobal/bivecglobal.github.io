@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suite de Evaluación Psicométrica Abierta — BIVEC Open Lab</title>
+  <meta name="description" content="Catálogo de instrumentos psicométricos abiertos en español de BIVEC Open Lab: Big Five (BF-ES), DASS-21, RIASEC vocacional, PHQ-9/GAD-7 y Burnout (CBI).">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="BIVEC Open Lab">
+  <meta property="og:title" content="Suite de Evaluación Psicométrica Abierta — BIVEC Open Lab">
+  <meta property="og:description" content="Catálogo de pruebas psicométricas abiertas en español con manual DOI, Excel SPSS y aplicación online sin registro.">
+  <meta property="og:url" content="https://bivecglobal.github.io/evaluacion/">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://bivecglobal.github.io/evaluacion/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <style>
+    :root { --bg:#fff; --subtle:#f6f8fb; --ink:#1b2430; --muted:#5c6878; --line:#e2e7ee; --accent:#1e3a5f; --accent-h:#152b47; --accent-soft:#eef3f8; --ok:#166534; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased; }
+    a { color:inherit; text-decoration:none; }
+    header { position:sticky; top:0; z-index:20; height:60px; padding:0 1.5rem; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); background:rgba(255,255,255,0.96); backdrop-filter:blur(6px); }
+    .brand { font-weight:700; font-size:0.98rem; color:var(--accent); }
+    .brand span { font-weight:400; color:var(--muted); }
+    nav { display:flex; gap:1.25rem; font-size:0.86rem; color:var(--muted); }
+    nav a:hover { color:var(--accent); }
+    main { max-width:920px; margin:0 auto; padding:2.75rem 1.5rem 4.5rem; }
+    h1 { font-size:clamp(1.75rem, 3.8vw, 2.3rem); font-weight:600; letter-spacing:-0.025em; margin:0 0 0.65rem; }
+    .sub { color:var(--muted); font-size:0.95rem; margin:0 0 1.8rem; max-width:64ch; }
+    .filter-row { display:flex; flex-wrap:wrap; gap:0.45rem; margin-bottom:1.5rem; }
+    .f-btn { min-height:36px; padding:0 0.9rem; border-radius:999px; border:1px solid #cbd5e1; background:#fff; color:var(--ink); font-size:0.82rem; font-family:inherit; cursor:pointer; }
+    .f-btn.active { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:500; }
+    .inst-list { display:flex; flex-direction:column; gap:0.95rem; }
+    .inst-card { border:1px solid var(--line); border-radius:10px; padding:1.3rem 1.4rem; display:flex; justify-content:space-between; align-items:center; gap:1.25rem; flex-wrap:wrap; background:#fff; }
+    .inst-card.live { border-color:#b8c7dc; background:#fcfdff; }
+    .inst-main { flex:1 1 380px; min-width:0; }
+    .meta-tags { display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.45rem; font-size:0.73rem; }
+    .tag { padding:0.12rem 0.5rem; border-radius:4px; background:var(--subtle); color:var(--muted); font-weight:600; }
+    .tag.ok { background:#ecfdf5; color:var(--ok); }
+    .inst-card h2 { margin:0 0 0.3rem; font-size:1.08rem; color:var(--ink); }
+    .inst-card p { margin:0; font-size:0.86rem; color:var(--muted); }
+    .btn-row { display:flex; flex-wrap:wrap; gap:0.55rem; align-items:center; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:0 1.05rem; border-radius:7px; font-size:0.85rem; font-weight:500; border:1px solid var(--accent); background:var(--accent); color:#fff; }
+    .btn:hover { background:var(--accent-h); }
+    .btn-ghost { background:#fff; color:var(--ink); border-color:#cbd5e1; }
+    .btn-ghost:hover { border-color:var(--accent); color:var(--accent); background:var(--subtle); }
+    .live-bar { margin-top:2.25rem; padding:1.1rem 1.25rem; background:var(--subtle); border:1px solid var(--line); border-radius:8px; font-size:0.84rem; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.75rem; }
+    .live-bar strong { color:var(--accent); }
+    nav a { white-space:nowrap; }
+    @media (max-width: 640px) {
+      header { padding:0 1rem; }
+      nav { gap:0.85rem; font-size:0.82rem; }
+      .nav-hide-sm { display:none; }
+      main { padding:1.8rem 1rem 3rem; }
+      .btn-row { width:100%; }
+      .btn-row .btn { flex:1; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <a class="brand" href="../">BIVEC <span>Open Lab</span></a>
+  <nav>
+    <a href="../">Inicio</a>
+    <a class="nav-hide-sm" href="../#planes">Acceso abierto</a>
+    <a class="nav-hide-sm" href="https://zenodo.org/communities/psicometria-abierta" target="_blank" rel="noopener">Zenodo</a>
+    <a href="../app/" style="color:var(--accent);font-weight:600;">Mi Suite</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Suite de Evaluación Psicométrica Abierta</h1>
+  <p class="sub">Instrumentos clasificados por rol psicométrico real (personalidad, tamizaje clínico, orientación vocacional y salud ocupacional). Todos sin registro obligatorio, con licencia abierta y respaldo técnico citable.</p>
+
+  <div class="filter-row">
+    <button class="f-btn active" onclick="filterInst('all', this)">Todos (5)</button>
+    <button class="f-btn" onclick="filterInst('personalidad', this)">Personalidad</button>
+    <button class="f-btn" onclick="filterInst('tamizaje', this)">Tamizaje clínico</button>
+    <button class="f-btn" onclick="filterInst('vocacional', this)">Vocacional</button>
+    <button class="f-btn" onclick="filterInst('ocupacional', this)">Salud ocupacional</button>
+  </div>
+
+  <div id="instList" class="inst-list">
+    <article class="inst-card live" data-cat="personalidad">
+      <div class="inst-main">
+        <div class="meta-tags"><span class="tag ok">En vivo · v1.3.0</span><span class="tag">Personalidad</span><span class="tag">120 ítems · 30 facetas</span><span class="tag">DOI Zenodo</span></div>
+        <h2>Test de Personalidad Big Five (BF-ES · IPIP-NEO-120)</h2>
+        <p>Evaluación dimensional de los Cinco Grandes Factores y 30 facetas primarias con baremos hispanohablantes (N = 2.518). Aplicación individual o grupal, PDF clínico editable, PDF resumen grupal, Excel SPSS y manual técnico.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn" href="../test-big-five-es/">Abrir test</a>
+        <a class="btn btn-ghost" href="../test-big-five-es/recursos.html">Manual y SPSS</a>
+      </div>
+    </article>
+
+    <article class="inst-card" data-cat="tamizaje">
+      <div class="inst-main">
+        <div class="meta-tags"><span class="tag">Próximo · Serie #2</span><span class="tag">Tamizaje clínico</span><span class="tag">21 ítems</span><span class="tag">Dominio público</span></div>
+        <h2>DASS-21-ES (Depresión, Ansiedad y Estrés)</h2>
+        <p>Tamizaje inicial breve de sintomatología afectiva y seguimiento en consulta, tesis universitarias y programas de bienestar.</p>
+      </div>
+      <span style="font-size:0.8rem;color:var(--muted);">En desarrollo</span>
+    </article>
+
+    <article class="inst-card" data-cat="vocacional">
+      <div class="inst-main">
+        <div class="meta-tags"><span class="tag">Hoja de ruta · Serie #3</span><span class="tag">Vocacional</span><span class="tag">Holland RIASEC</span><span class="tag">Dominio público</span></div>
+        <h2>RIASEC-ES (Intereses Vocacionales y Carrera)</h2>
+        <p>Perfil vocacional hexagonal (Realista, Investigador, Artístico, Social, Emprendedor, Convencional) para colegios (DECE), universidades y orientación profesional.</p>
+      </div>
+      <span style="font-size:0.8rem;color:var(--muted);">Planificado</span>
+    </article>
+
+    <article class="inst-card" data-cat="tamizaje">
+      <div class="inst-main">
+        <div class="meta-tags"><span class="tag">Hoja de ruta · Serie #4</span><span class="tag">Tamizaje clínico</span><span class="tag">9 + 7 ítems</span><span class="tag">Acceso abierto</span></div>
+        <h2>PHQ-9 + GAD-7 (Dúo de Tamizaje y Seguimiento Clínico)</h2>
+        <p>Evaluación rápida de severidad depresiva y ansiosa con monitoreo longitudinal sesión a sesión y alerta de riesgo.</p>
+      </div>
+      <span style="font-size:0.8rem;color:var(--muted);">Planificado</span>
+    </article>
+
+    <article class="inst-card" data-cat="ocupacional">
+      <div class="inst-main">
+        <div class="meta-tags"><span class="tag">Hoja de ruta · Serie #5</span><span class="tag">Salud ocupacional</span><span class="tag">19 ítems</span><span class="tag">Dominio público</span></div>
+        <h2>CBI-ES (Inventario de Burnout de Copenhague)</h2>
+        <p>Evaluación abierta de desgaste personal, laboral y en atención a usuarios; alternativa libre de licencias comerciales para organizaciones y prevención psicosocial.</p>
+      </div>
+      <span style="font-size:0.8rem;color:var(--muted);">Planificado</span>
+    </article>
+  </div>
+
+  <div class="live-bar">
+    <span><strong>Estándar BIVEC Open Lab:</strong> Cero PII · Consentimiento trazable (Helsinki / CIOMS) · Compatibilidad SPSS / Jamovi / R.</span>
+    <span id="liveStats">Baremo base BF-ES: <strong>N = 2.518 (15 países)</strong></span>
+  </div>
+</main>
+
+<footer style="border-top:1px solid var(--line);padding:1.85rem 1.5rem;font-size:0.82rem;color:var(--muted);">
+  <div style="max-width:920px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+    <div><strong>BIVEC Open Lab</strong> · Psicometría abierta dirigida por Jaime Alexander Imbaquingo Castro (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener" style="text-decoration:underline;">ORCID</a>).</div>
+    <div style="display:flex;gap:1.15rem;flex-wrap:wrap;">
+      <a href="../">Inicio</a>
+      <a href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener">DOI BF-ES</a>
+      <a href="https://zenodo.org/communities/psicometria-abierta" target="_blank" rel="noopener">Zenodo</a>
+      <a href="https://github.com/bivecglobal" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+function filterInst(cat, btn) {
+  document.querySelectorAll(".f-btn").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  document.querySelectorAll(".inst-card").forEach(c => {
+    c.style.display = (cat === "all" || c.dataset.cat === cat) ? "flex" : "none";
+  });
+}
+fetch("https://bivec-bfes-api.somosbivec.workers.dev/api/stats/public")
+  .then(r => r.ok ? r.json() : null)
+  .then(d => {
+    if (d && d.total_gold_protocols > 0) {
+      document.getElementById("liveStats").innerHTML = `Baremo base: <strong>N = 2.518</strong> · Nuevos protocolos válidos en vivo: <strong>+${d.total_gold_protocols}</strong>`;
+    }
+  }).catch(() => {});
+</script>
+</body>
+</html>
