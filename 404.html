@@ -7,9 +7,14 @@
   <meta name="robots" content="noindex, follow" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <style>
+    @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
+    @media (prefers-reduced-motion:no-preference) {
+      @view-transition { navigation:auto; }
+      .btn:active, .btn-primary:active, .btn-secondary:active, .btn-soft:active, .nav-pill:active, .seg-btn:active, .tpill:active, .likert-btn:active { transform:scale(0.98); }
+    }
     :root { --ink:#0F172A; --muted:#475569; --line:#E2E8F0; --brand:#142B47; --brand-h:#0D1E33; --subtle:#F8FAFC; }
     * { box-sizing:border-box; }
-    body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:1.5rem; background:#fff; color:var(--ink); font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+    body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; padding:1.5rem; background:#fff; color:var(--ink); font-family:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
     .box { max-width:460px; width:100%; border:1px solid var(--line); border-radius:16px; padding:2rem 1.75rem; text-align:center; }
     .brand { font-weight:700; font-size:0.98rem; letter-spacing:-0.02em; margin-bottom:1.1rem; }
     .brand span { font-weight:400; color:#64748B; }
@@ -17,23 +22,26 @@
     h1 { font-size:1.45rem; letter-spacing:-0.025em; margin:0 0 0.55rem; }
     p { font-size:0.92rem; color:var(--muted); margin:0 0 1.4rem; line-height:1.6; }
     .acts { display:flex; flex-direction:column; gap:0.55rem; }
-    a { display:inline-flex; align-items:center; justify-content:center; height:42px; border-radius:10px; font-size:0.88rem; font-weight:600; text-decoration:none; }
+    a { display:inline-flex; align-items:center; justify-content:center; height:42px; border-radius:10px; font-size:0.88rem; font-weight:600; text-decoration:none; transition:transform 0.12s ease, background 0.14s ease; }
+    a:active { transform:scale(0.98); }
     .p { background:var(--brand); color:#fff; }
     .p:hover { background:var(--brand-h); }
     .s { background:#fff; color:var(--ink); border:1px solid #CBD5E1; }
     .s:hover { background:var(--subtle); }
-  </style>
+  
+    *:focus:not(:focus-visible) { outline:none !important; }
+</style>
 </head>
 <body>
   <main class="box">
     <div class="brand">BIVEC <span>Open Lab</span></div>
     <div class="code">Error 404</div>
     <h1>No encontramos esta página</h1>
-    <p>El enlace pudo haberse movido o contener un error de escritura. Puedes volver al inicio o abrir directamente el Test Big Five.</p>
+    <p>El enlace pudo haberse movido o contener un error de escritura. Puedes volver al inicio o explorar nuestro catálogo de instrumentos abiertos.</p>
     <div class="acts">
       <a class="p" href="/">Ir al inicio de BIVEC Open Lab →</a>
-      <a class="s" href="/test-big-five-es/">Hacer Test Big Five gratis</a>
-      <a class="s" href="/big-five/">Guía del modelo Big Five (30 facetas)</a>
+      <a class="s" href="/evaluacion/">Explorar catálogo de tests</a>
+      <a class="s" href="/app/">Abrir mi cuenta (BIVEC Suite)</a>
     </div>
   </main>
 </body>

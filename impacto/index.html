@@ -58,12 +58,17 @@
   }
   </script>
   <style>
+    @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
+    @media (prefers-reduced-motion:no-preference) {
+      @view-transition { navigation:auto; }
+      .btn:active, .btn-primary:active, .btn-secondary:active, .btn-soft:active, .nav-pill:active, .seg-btn:active, .tpill:active, .likert-btn:active { transform:scale(0.98); }
+    }
     :root {
       --bg:#FFFFFF; --surface:#FFFFFF; --subtle:#F8FAFC; --ink:#0F172A; --muted:#475569; --muted-2:#64748B;
       --line:#E2E8F0; --line-strong:#CBD5E1;
       --brand:#142B47; --brand-h:#0D1E33; --brand-soft:#F1F5F9;
       --ok:#0F766E; --ok-soft:#ECFDF5;
-      --font-sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      --font-sans:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     }
     *, *::before, *::after { box-sizing:border-box; -webkit-tap-highlight-color:transparent !important; }
     *:focus:not(:focus-visible) { outline:none !important; }
@@ -267,6 +272,7 @@
       .foot-grid { grid-template-columns:1fr; }
     }
   </style>
+  <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/app/*"}},{"not":{"href_matches":"/api/*"}},{"not":{"selector_matches":"[download]"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body>
 <header id="siteHeader">
@@ -367,9 +373,10 @@
             <p id="leftSub" class="card-sub">Tests completados en la plataforma web</p>
           </div>
         </div>
-        <div id="viewToggle" class="seg-tabs" role="tablist">
+        <div id="viewToggle" class="seg-tabs show" role="tablist">
           <button type="button" class="seg-btn active" onclick="switchLeft('inst', this)">Por test</button>
           <button type="button" class="seg-btn" onclick="switchLeft('country', this)">Por país</button>
+          <button type="button" class="seg-btn" onclick="switchLeft('downloads', this)">Descargas</button>
         </div>
       </div>
       <div id="leftBars" class="bar-list"></div>
@@ -487,6 +494,18 @@ const COUNTRY_NAMES = {
   HN:"Honduras", PA:"Panamá", CR:"Costa Rica", CU:"Cuba", NI:"Nicaragua", SV:"El Salvador",
   DO:"Rep. Dominicana", PR:"Puerto Rico", US:"Estados Unidos"
 };
+const DL_LABELS = {
+  "bf-es-manual-pdf": "Manual Técnico PDF",
+  "bf-es-excel-auto": "Excel automatizado",
+  "bf-es-baremos-xlsx": "Libro de Baremos Excel",
+  "bf-es-spss-sps": "Sintaxis SPSS (.sps)",
+  "bf-es-r-script": "Script R (.R)",
+  "bf-es-python-script": "Script Python (.py)",
+  "bf-es-anexo1-cuadernillo": "Cuadernillo impreso",
+  "bf-es-anexo2-baremos": "Anexo de baremos",
+  "bf-es-anexo3-consentimiento": "Consentimiento ético",
+  "bf-es-clave-json": "Clave abierta (JSON)"
+};
 const MONTH_SHORT = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
 
 let liveData = null;
@@ -528,10 +547,10 @@ function flagSvg(iso) {
   return map[c] || `<span class="flag-iso" aria-hidden="true">${esc(c.slice(0,2))}</span>`;
 }
 
-function renderHorizontalBars(rows, unitLabel, teal) {
+function renderHorizontalBars(rows, unitLabel, teal, emptyHtml) {
   const el = document.getElementById("leftBars");
   if (!rows.length) {
-    el.innerHTML = `<div style="font-size:0.84rem;color:var(--muted-2);padding:0.8rem 0;">Aún no hay registros por país en vivo.</div>`;
+    el.innerHTML = emptyHtml || `<div style="font-size:0.84rem;color:var(--muted-2);padding:0.8rem 0;">Aún no hay registros en vivo.</div>`;
     return;
   }
   const maxVal = Math.max(1, ...rows.map(r => r.n));
@@ -557,9 +576,13 @@ function renderByInstrument() {
       ];
   renderHorizontalBars(rows, "", false);
   const countries = Array.isArray(d.by_country) ? d.by_country.length : Number(d.countries_count || 0);
-  document.getElementById("leftFoot").textContent = countries >= 1
-    ? `Actividad registrada en ${countries} ${countries === 1 ? "país" : "países"} · cambia a "Por país" para ver el desglose.`
-    : "Se actualiza en vivo con cada test completado o aporte anónimo.";
+  const dls = Number(d.downloads_total || 0);
+  const parts = [];
+  if (countries >= 1) parts.push(`${countries} ${countries === 1 ? "país" : "países"}`);
+  if (dls > 0) parts.push(`${fmtInt(dls)} ${dls === 1 ? "descarga" : "descargas"}`);
+  document.getElementById("leftFoot").textContent = parts.length
+    ? `Registro vivo (${parts.join(" · ")}) · Cambia de pestaña para ver países o descargas.`
+    : "Se actualiza en vivo con cada test completado o descarga de recursos.";
 }
 
 function renderByCountry() {
@@ -570,14 +593,34 @@ function renderByCountry() {
     const code = String(c.country || c.country_iso || "").toUpperCase();
     return { iso: code, name: COUNTRY_NAMES[code] || code || "Otro", n: Number(c.n || 0) };
   }).filter(x => x.n > 0);
-  renderHorizontalBars(rows.slice(0, 10), "", true);
+  renderHorizontalBars(rows.slice(0, 10), "", true, `<div style="font-size:0.84rem;color:var(--muted-2);padding:0.8rem 0;">Aún no hay registros por país en vivo.</div>`);
   document.getElementById("leftFoot").textContent = "Desglose agregado únicamente a nivel de país; nunca almacena ciudad ni datos personales.";
+}
+
+function renderByDownloads() {
+  const d = liveData || {};
+  document.getElementById("leftTitle").textContent = "Descargas de recursos";
+  document.getElementById("leftSub").textContent = "Manuales, plantillas y scripts abiertos (web + Zenodo)";
+  const rows = (d.downloads_by_file || [])
+    .map(x => ({ name: DL_LABELS[x.slug] || x.slug, n: Number(x.count || 0) }))
+    .filter(x => x.n > 0);
+  const zen = Number(d.downloads_zenodo || 0);
+  if (zen > 0) rows.push({ name: "Repositorio Zenodo (DOI)", n: zen });
+  rows.sort((a, b) => b.n - a.n);
+  const emptyHtml = `<div style="font-size:0.84rem;color:var(--muted);padding:0.75rem 0;line-height:1.55;">El contador público de descargas está activo y listo. Cada descarga del manual PDF, Excel o SPSS se registra aquí automáticamente sin datos personales. <a href="../evaluacion/" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Explorar recursos →</a></div>`;
+  renderHorizontalBars(rows.slice(0, 10), "", true, emptyHtml);
+  const tot = Number(d.downloads_total || 0);
+  document.getElementById("leftFoot").textContent = tot > 0
+    ? `Total acumulado: ${fmtInt(tot)} ${tot === 1 ? "descarga" : "descargas"} (web + Zenodo DOI) · Conteo anónimo.`
+    : "Incluye descargas directas desde BIVEC Open Lab y métricas del repositorio oficial Zenodo.";
 }
 
 function switchLeft(mode, btn) {
   document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
   if (btn) btn.classList.add("active");
-  if (mode === "country") renderByCountry(); else renderByInstrument();
+  if (mode === "country") renderByCountry();
+  else if (mode === "downloads") renderByDownloads();
+  else renderByInstrument();
 }
 
 function getLast6Months() {

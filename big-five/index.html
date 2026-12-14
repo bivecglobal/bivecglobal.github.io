@@ -260,12 +260,17 @@
   </script>
 
   <style>
+    @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
+    @media (prefers-reduced-motion:no-preference) {
+      @view-transition { navigation:auto; }
+      .btn:active, .btn-primary:active, .btn-secondary:active, .btn-soft:active, .nav-pill:active, .seg-btn:active, .tpill:active, .likert-btn:active { transform:scale(0.98); }
+    }
     :root {
       --bg:#FFFFFF; --surface:#FFFFFF; --subtle:#F8FAFC; --ink:#0F172A; --muted:#475569; --muted-2:#64748B;
       --line:#E2E8F0; --line-strong:#CBD5E1;
       --brand:#142B47; --brand-h:#0D1E33; --brand-soft:#F1F5F9;
       --ok:#0F766E; --ok-soft:#ECFDF5;
-      --font-sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      --font-sans:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     }
     *, *::before, *::after { box-sizing:border-box; -webkit-tap-highlight-color:transparent !important; }
     *:focus:not(:focus-visible) { outline:none !important; }
@@ -400,14 +405,17 @@
     .lb-btn:hover { background:rgba(255,255,255,0.2); }
     .lb-viewport {
       flex:1; min-height:0; position:relative; display:flex; align-items:center; justify-content:center;
-      overflow:auto; margin:10px 0; -webkit-overflow-scrolling:touch; touch-action:pinch-zoom pan-x pan-y;
+      overflow:hidden; margin:10px 0; touch-action:pinch-zoom; user-select:none; -webkit-user-select:none;
     }
     .lb-viewport img {
       max-width:100%; max-height:100%; width:auto; height:auto; border-radius:10px;
-      background:#fff; transition:transform 0.18s ease;
+      background:#fff; cursor:zoom-in; will-change:transform;
+      transition:transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+      -webkit-user-drag:none; user-drag:none;
     }
-    .lb-viewport.zoomed { align-items:flex-start; justify-content:flex-start; }
-    .lb-viewport.zoomed img { max-width:none; max-height:none; width:190%; cursor:zoom-out; }
+    .lb-viewport.zoomed img { cursor:grab; }
+    .lb-viewport.dragging img { cursor:grabbing; transition:none; }
+    .lb-viewport.wheeling img { transition:none; }
     .lb-nav {
       position:fixed; top:50%; transform:translateY(-50%); width:44px; height:44px;
       border-radius:999px; border:1px solid rgba(255,255,255,0.22); background:rgba(15,23,42,0.72);
@@ -415,8 +423,7 @@
     }
     .lb-prev { left:14px; }
     .lb-next { right:14px; }
-    .lb-foot { max-width:960px; width:100%; margin:0 auto; text-align:center; color:#CBD5E1; font-size:0.8rem; line-height:1.45; }
-    .lb-hint { font-size:0.72rem; color:#94A3B8; margin-top:0.25rem; }
+    .lb-foot { max-width:920px; width:100%; margin:0 auto; text-align:center; color:#E2E8F0; font-size:0.83rem; line-height:1.5; padding:0.15rem 0.5rem; }
 
     /* 5 FACTORES + 30 FACETAS CON DEFINICIONES INDEXABLES */
     .factor-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:1rem; }
@@ -541,6 +548,7 @@
       .mob-sticky .ms-main { flex:1; }
     }
   </style>
+  <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/app/*"}},{"not":{"href_matches":"/api/*"}},{"not":{"selector_matches":"[download]"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body>
 
@@ -1024,18 +1032,20 @@
       <a id="lbDlBtn" class="lb-btn" href="#" download title="Descargar imagen" aria-label="Descargar imagen">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
       </a>
-      <button type="button" id="lbZoomBtn" class="lb-btn" aria-label="Acercar o alejar imagen">Zoom 2×</button>
+      <button type="button" id="lbZoomBtn" class="lb-btn" title="Acercar o restablecer zoom" aria-label="Acercar o alejar imagen" style="gap:0.35rem;">
+        <svg id="lbZoomIco" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+        <span id="lbZoomTxt">Zoom</span>
+      </button>
       <button type="button" id="lbCloseBtn" class="lb-btn" aria-label="Cerrar visor">✕</button>
     </div>
   </div>
   <button type="button" id="lbPrev" class="lb-nav lb-prev" aria-label="Imagen anterior">‹</button>
   <button type="button" id="lbNext" class="lb-nav lb-next" aria-label="Siguiente imagen">›</button>
   <div id="lbViewport" class="lb-viewport">
-    <img id="lbImg" src="" alt="" />
+    <img id="lbImg" src="" alt="" draggable="false" />
   </div>
   <div class="lb-foot">
     <div id="lbCap"></div>
-    <div class="lb-hint">Desliza izquierda/derecha para cambiar · Pellizca o toca Zoom 2× para leer detalles</div>
   </div>
 </div>
 
@@ -1209,19 +1219,49 @@ updateApaGen();
     window.addEventListener("resize", () => { if (window.innerWidth > 720 && !drw.hidden) setMenu(false); });
   }
 
-  // Lightbox con swipe izquierda/derecha y zoom 2x
+  // Lightbox con pinch de trackpad / Ctrl+rueda, lupa, arrastre suave y cero contorno pegado al cerrar
   const figs = Array.from(document.querySelectorAll("figure.viz-fig"));
   const items = figs.map(f => {
     const img = f.querySelector("img");
     const cap = f.querySelector("figcaption");
     return { src: img.currentSrc || img.getAttribute("src"), alt: img.alt || "", cap: cap ? cap.textContent : "" };
   });
-  let curIdx = 0, lastFocus = null;
+  const lbZoomTxt = document.getElementById("lbZoomTxt");
+  const lbZoomIco = document.getElementById("lbZoomIco");
+  let curIdx = 0, lastFocus = null, openedByKey = false;
+  let zoomScale = 1, panX = 0, panY = 0;
 
-  function setZoom(on) {
-    lbViewport.classList.toggle("zoomed", on);
-    lbZoomBtn.textContent = on ? "Ajustar" : "Zoom 2×";
-    if (!on) { lbViewport.scrollTop = 0; lbViewport.scrollLeft = 0; }
+  function clampPan() {
+    if (zoomScale <= 1.01) { panX = 0; panY = 0; return; }
+    const vr = lbViewport.getBoundingClientRect();
+    const baseW = lbImg.offsetWidth || vr.width;
+    const baseH = lbImg.offsetHeight || vr.height;
+    const maxX = Math.max(0, (baseW * zoomScale - vr.width) / 2 + 40);
+    const maxY = Math.max(0, (baseH * zoomScale - vr.height) / 2 + 40);
+    panX = Math.max(-maxX, Math.min(maxX, panX));
+    panY = Math.max(-maxY, Math.min(maxY, panY));
+  }
+
+  function applyTransform() {
+    clampPan();
+    const zoomed = zoomScale > 1.02;
+    lbViewport.classList.toggle("zoomed", zoomed);
+    lbImg.style.transform = zoomed
+      ? `translate3d(${panX.toFixed(1)}px, ${panY.toFixed(1)}px, 0) scale(${zoomScale.toFixed(3)})`
+      : "";
+    if (lbZoomTxt) lbZoomTxt.textContent = zoomed ? `${Math.round(zoomScale * 100)}%` : "Zoom";
+    if (lbZoomIco) {
+      lbZoomIco.innerHTML = zoomed
+        ? '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="8" y1="11" x2="14" y2="11"/>'
+        : '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>';
+    }
+  }
+
+  function setZoom(targetScale) {
+    const next = typeof targetScale === "boolean" ? (targetScale ? 2 : 1) : targetScale;
+    zoomScale = Math.max(1, Math.min(3.2, next));
+    if (zoomScale <= 1.02) { zoomScale = 1; panX = 0; panY = 0; }
+    applyTransform();
   }
 
   function showSlide(idx) {
@@ -1232,10 +1272,11 @@ updateApaGen();
     lbCounter.textContent = `${curIdx + 1} / ${items.length}`;
     const dl = document.getElementById("lbDlBtn");
     if (dl) { dl.href = it.src; dl.download = (it.src.split("/").pop() || "bivec-big-five.webp").split("?")[0]; }
-    setZoom(false);
+    setZoom(1);
   }
 
-  document.getElementById("lbShareBtn").addEventListener("click", async () => {
+  const lbShareBtn = document.getElementById("lbShareBtn");
+  lbShareBtn.addEventListener("click", async () => {
     const it = items[curIdx];
     const url = "https://somosbivec.com/big-five/";
     try {
@@ -1253,12 +1294,18 @@ updateApaGen();
         await navigator.share({ title: "Modelo Big Five (OCEAN) · BIVEC Open Lab", text: it.cap, url });
         return;
       }
-      if (navigator.clipboard?.writeText) await navigator.clipboard.writeText(url);
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url);
+        const origHtml = lbShareBtn.innerHTML;
+        lbShareBtn.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+        setTimeout(() => { lbShareBtn.innerHTML = origHtml; }, 1600);
+      }
     } catch (e) {}
   });
 
-  function openLb(idx, trigger) {
+  function openLb(idx, trigger, fromKey) {
     if (drw && !drw.hidden) setMenu(false);
+    openedByKey = !!fromKey;
     lastFocus = trigger || document.activeElement;
     showSlide(idx);
     lb.classList.add("open");
@@ -1266,7 +1313,8 @@ updateApaGen();
     document.body.style.overflow = "hidden";
     if (!lbHist) { try { history.pushState({ vizLb: true }, ""); lbHist = true; } catch (e) {} }
     syncSticky();
-    document.getElementById("lbCloseBtn").focus();
+    if (openedByKey) document.getElementById("lbCloseBtn").focus({ preventScroll: true });
+    else if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   }
 
   function closeLb(fromPop) {
@@ -1274,38 +1322,125 @@ updateApaGen();
     lb.classList.remove("open");
     lb.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
-    setZoom(false);
+    setZoom(1);
     if (lbHist) {
       lbHist = false;
       if (!fromPop && history.state && history.state.vizLb) { ignPop = true; try { history.back(); } catch (e) { ignPop = false; } }
     }
     syncSticky();
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    if (openedByKey && lastFocus && lastFocus.focus) {
+      lastFocus.focus({ preventScroll: true });
+    } else if (document.activeElement && document.activeElement.blur) {
+      document.activeElement.blur();
+    }
+    openedByKey = false;
   }
 
   figs.forEach((f, idx) => {
     const st = f.querySelector(".fig-stage");
     if (!st) return;
-    st.addEventListener("click", () => openLb(idx, st));
-    st.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLb(idx, st); } });
+    st.addEventListener("click", () => openLb(idx, st, false));
+    st.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLb(idx, st, true); } });
   });
 
   document.getElementById("lbCloseBtn").addEventListener("click", () => closeLb(false));
   document.getElementById("lbPrev").addEventListener("click", () => showSlide(curIdx - 1));
   document.getElementById("lbNext").addEventListener("click", () => showSlide(curIdx + 1));
-  lbZoomBtn.addEventListener("click", () => setZoom(!lbViewport.classList.contains("zoomed")));
-  lbImg.addEventListener("dblclick", () => setZoom(!lbViewport.classList.contains("zoomed")));
+  lbZoomBtn.addEventListener("click", () => setZoom(zoomScale > 1.05 ? 1 : 2));
   lb.addEventListener("click", e => { if (e.target === lb || e.target === lbViewport) closeLb(false); });
 
-  // Swipe tactil 1 dedo solo si no hay pinch-zoom ni zoom 2x activo
-  let sx = 0, sy = 0, swiping = false;
+  // Zoom fluido con dos dedos en trackpad (e.ctrlKey) o Ctrl + rueda del mouse
+  let wheelTimer = null;
+  lbViewport.addEventListener("wheel", e => {
+    if (!lb.classList.contains("open")) return;
+    if (e.ctrlKey || e.metaKey || zoomScale > 1.02) {
+      e.preventDefault();
+      lbViewport.classList.add("wheeling");
+      clearTimeout(wheelTimer);
+      wheelTimer = setTimeout(() => lbViewport.classList.remove("wheeling"), 120);
+      if (e.ctrlKey || e.metaKey) {
+        const factor = Math.exp(-e.deltaY * 0.008);
+        setZoom(zoomScale * factor);
+      } else {
+        panX -= e.deltaX;
+        panY -= e.deltaY;
+        applyTransform();
+      }
+    }
+  }, { passive: false });
+
+  // Clic para acercar/alejar + arrastre con mouse cuando hay zoom activo
+  let dragActive = false, dragMoved = false, dragStartX = 0, dragStartY = 0, origPanX = 0, origPanY = 0;
+  lbImg.addEventListener("pointerdown", e => {
+    if (e.pointerType === "touch" || e.button !== 0) return;
+    dragActive = true; dragMoved = false;
+    dragStartX = e.clientX; dragStartY = e.clientY;
+    origPanX = panX; origPanY = panY;
+    if (zoomScale > 1.02) {
+      lbViewport.classList.add("dragging");
+      try { lbImg.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+  });
+  lbImg.addEventListener("pointermove", e => {
+    if (!dragActive || e.pointerType === "touch") return;
+    const dx = e.clientX - dragStartX, dy = e.clientY - dragStartY;
+    if (Math.hypot(dx, dy) > 5) dragMoved = true;
+    if (zoomScale > 1.02) {
+      panX = origPanX + dx;
+      panY = origPanY + dy;
+      applyTransform();
+    }
+  });
+  function endDrag(e) {
+    if (!dragActive) return;
+    dragActive = false;
+    lbViewport.classList.remove("dragging");
+    if (e && e.pointerId != null) { try { lbImg.releasePointerCapture(e.pointerId); } catch (err) {} }
+    if (!dragMoved && e && e.pointerType !== "touch") {
+      setZoom(zoomScale > 1.05 ? 1 : 2);
+    }
+  }
+  lbImg.addEventListener("pointerup", endDrag);
+  lbImg.addEventListener("pointercancel", () => { dragActive = false; lbViewport.classList.remove("dragging"); });
+
+  // Swipe tactil 1 dedo + pellizco 2 dedos + pan cuando hay zoom en movil
+  let sx = 0, sy = 0, swiping = false, touchPanning = false, tOrigX = 0, tOrigY = 0, pinchStartDist = 0, pinchStartScale = 1;
   lbViewport.addEventListener("touchstart", e => {
-    const scale = window.visualViewport ? window.visualViewport.scale : 1;
-    if (e.touches.length === 1 && scale <= 1.05 && !lbViewport.classList.contains("zoomed")) {
-      sx = e.touches[0].clientX; sy = e.touches[0].clientY; swiping = true;
-    } else { swiping = false; }
+    if (e.touches.length === 2) {
+      swiping = false; touchPanning = false;
+      pinchStartDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY) || 1;
+      pinchStartScale = zoomScale;
+      lbViewport.classList.add("wheeling");
+      return;
+    }
+    if (e.touches.length === 1) {
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+      if (zoomScale > 1.05) {
+        swiping = false; touchPanning = true;
+        tOrigX = panX; tOrigY = panY;
+        lbViewport.classList.add("dragging");
+      } else {
+        touchPanning = false;
+        const vvScale = window.visualViewport ? window.visualViewport.scale : 1;
+        swiping = vvScale <= 1.05;
+      }
+    }
   }, { passive: true });
+  lbViewport.addEventListener("touchmove", e => {
+    if (e.touches.length === 2 && pinchStartDist > 0) {
+      e.preventDefault();
+      const dist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      setZoom(pinchStartScale * (dist / pinchStartDist));
+    } else if (e.touches.length === 1 && touchPanning && zoomScale > 1.05) {
+      e.preventDefault();
+      panX = tOrigX + (e.touches[0].clientX - sx);
+      panY = tOrigY + (e.touches[0].clientY - sy);
+      applyTransform();
+    }
+  }, { passive: false });
   lbViewport.addEventListener("touchend", e => {
+    if (e.touches.length < 2) { pinchStartDist = 0; lbViewport.classList.remove("wheeling"); }
+    if (e.touches.length === 0) { touchPanning = false; lbViewport.classList.remove("dragging"); }
     if (!swiping || !e.changedTouches.length) return;
     swiping = false;
     const dx = e.changedTouches[0].clientX - sx;
@@ -1320,6 +1455,9 @@ updateApaGen();
       if (e.key === "Escape") closeLb(false);
       else if (e.key === "ArrowRight") showSlide(curIdx + 1);
       else if (e.key === "ArrowLeft") showSlide(curIdx - 1);
+      else if (e.key === "+" || e.key === "=") setZoom(zoomScale + 0.5);
+      else if (e.key === "-") setZoom(zoomScale - 0.5);
+      else if (e.key === "0") setZoom(1);
     } else if (e.key === "Escape" && drw && !drw.hidden) {
       setMenu(false);
     }
