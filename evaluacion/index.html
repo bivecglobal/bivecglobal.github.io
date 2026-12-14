@@ -56,39 +56,43 @@
 
     .sec-kicker { font-size:0.74rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); margin:0 0 0.7rem; }
 
-    .hero-inst { background:var(--surface); border:1px solid rgba(30,58,95,0.22); border-radius:14px; padding:1.45rem 1.5rem; display:flex; justify-content:space-between; align-items:center; gap:1.35rem; flex-wrap:wrap; box-shadow:0 2px 8px rgba(15,23,42,0.04); margin-bottom:1.5rem; }
+    .hero-inst { background:var(--surface); border:1px solid rgba(30,58,95,0.18); border-radius:14px; padding:1.45rem 1.55rem; display:flex; justify-content:space-between; align-items:center; gap:1.35rem; flex-wrap:wrap; box-shadow:0 1px 2px rgba(15,23,42,0.03), 0 4px 12px -2px rgba(15,23,42,0.04); margin-bottom:1.4rem; }
     .inst-main { flex:1 1 380px; min-width:0; }
-    .meta-tags { display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.5rem; font-size:0.73rem; }
+    .meta-tags { display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.55rem; font-size:0.73rem; }
     .tag { display:inline-flex; align-items:center; gap:0.3rem; padding:0.16rem 0.55rem; border-radius:999px; background:var(--subtle); color:var(--muted); font-weight:600; }
     .tag.ok { background:#ecfdf5; color:var(--ok); }
     .dot { width:5px; height:5px; border-radius:50%; background:currentColor; }
     .hero-inst h2 { margin:0 0 0.35rem; font-size:1.15rem; font-weight:700; color:var(--ink); letter-spacing:-0.015em; }
     .hero-inst p { margin:0; font-size:0.87rem; color:var(--muted); line-height:1.55; }
 
-    .btn-row { display:flex; flex-wrap:wrap; gap:0.55rem; align-items:center; }
-    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:42px; padding:0 1.1rem; border-radius:9px; font-size:0.86rem; font-weight:600; border:1px solid var(--accent); background:var(--accent); color:#fff; transition:background 0.14s, transform 0.1s; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:0.55rem; align-items:center; flex-shrink:0; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:0.45rem; min-height:42px; padding:0 1.15rem; border-radius:9px; font-size:0.86rem; font-weight:500; border:1px solid var(--accent); background:var(--accent); color:#fff; white-space:nowrap; transition:background 0.14s, border-color 0.14s, color 0.14s, transform 0.1s; }
+    .btn svg { flex-shrink:0; }
     .btn:active { transform:scale(0.975); }
-    .btn-ghost { background:var(--surface); color:var(--ink); border-color:var(--line-strong); font-weight:500; }
+    .btn-soft { background:#edf3fa; color:var(--accent); border-color:rgba(30,58,95,0.14); font-weight:600; }
+    .btn-ghost { background:var(--surface); color:#334155; border-color:rgba(15,23,42,0.12); font-weight:500; }
     @media (hover:hover) and (pointer:fine) {
       .btn:hover { background:var(--accent-h); }
+      .btn-soft:hover { background:#dfe9f5; border-color:rgba(30,58,95,0.25); color:var(--accent-h); }
       .btn-ghost:hover { border-color:var(--accent); color:var(--accent); background:var(--subtle); }
     }
 
-    .flow-strip { display:grid; grid-template-columns:repeat(3, 1fr); gap:0.75rem; margin-bottom:2.2rem; }
-    .flow-step { background:var(--surface); border:1px solid var(--line); border-radius:11px; padding:0.95rem 1.05rem; font-size:0.82rem; color:var(--muted); }
-    .flow-step strong { display:block; color:var(--ink); font-size:0.86rem; margin-bottom:0.15rem; }
+    .flow-strip { display:grid; grid-template-columns:repeat(3, 1fr); gap:0.8rem; margin-bottom:2.2rem; }
+    .flow-step { background:var(--surface); border:1px solid var(--line); border-radius:13px; padding:1rem 1.1rem; font-size:0.82rem; color:var(--muted); box-shadow:0 1px 2px rgba(15,23,42,0.03), 0 4px 12px -2px rgba(15,23,42,0.03); }
+    .flow-ico { width:30px; height:30px; border-radius:8px; background:var(--accent-soft); color:var(--accent); display:inline-flex; align-items:center; justify-content:center; margin-bottom:0.6rem; }
+    .flow-step strong { display:block; color:var(--ink); font-size:0.86rem; margin-bottom:0.2rem; }
 
     .road-grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:0.85rem; }
-    .road-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:1.15rem 1.25rem; display:flex; flex-direction:column; justify-content:space-between; gap:0.65rem; }
+    .road-card { background:var(--surface); border:1px solid var(--line); border-radius:13px; padding:1.15rem 1.25rem; display:flex; flex-direction:column; justify-content:space-between; gap:0.65rem; box-shadow:0 1px 2px rgba(15,23,42,0.03), 0 4px 12px -2px rgba(15,23,42,0.03); }
     .road-card h3 { margin:0 0 0.25rem; font-size:0.96rem; font-weight:650; color:var(--ink); }
     .road-card p { margin:0; font-size:0.83rem; color:var(--muted); line-height:1.5; }
     .road-foot { font-size:0.75rem; color:var(--muted); display:flex; justify-content:space-between; align-items:center; }
 
-    .collab-strip { margin-top:2rem; padding:1.1rem 1.25rem; background:var(--surface); border:1px solid var(--line); border-radius:12px; font-size:0.84rem; color:var(--muted); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; }
+    .collab-strip { margin-top:2rem; padding:1.1rem 1.25rem; background:var(--surface); border:1px solid var(--line); border-radius:13px; font-size:0.84rem; color:var(--muted); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; box-shadow:0 1px 2px rgba(15,23,42,0.03); }
     .collab-strip a { color:var(--accent); font-weight:600; }
 
     footer { border-top:1px solid var(--line); background:var(--surface); padding:2rem 1.25rem; font-size:0.82rem; color:var(--muted); }
-    .foot-in { max-width:980px; margin:0 auto; display:flex; flex-direction:column; gap:0.8rem; }
+    .foot-in { max-width:1040px; margin:0 auto; display:flex; flex-direction:column; gap:0.8rem; }
     .foot-top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.8rem; }
     .foot-links { display:flex; gap:1.15rem; flex-wrap:wrap; }
     .foot-links a { font-weight:500; }
@@ -106,8 +110,8 @@
       nav { gap:0.75rem; font-size:0.82rem; }
       .nav-hide-sm { display:none; }
       main { padding:1.8rem 1rem 3rem; }
-      .btn-row { width:100%; }
-      .btn-row .btn { flex:1; }
+      .btn-row { width:100%; flex-direction:column; align-items:stretch; }
+      .btn-row .btn { width:100%; min-height:44px; }
     }
   </style>
 </head>
@@ -123,6 +127,7 @@
     </nav>
   </div>
 </header>
+<script>try{if(localStorage.getItem("bivec:session")){var _b=document.getElementById("navAccountBtn");if(_b){_b.classList.add("signed");_b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span>';}}}catch(e){}</script>
 
 <main>
   <h1>Evaluación Psicométrica</h1>
@@ -149,15 +154,24 @@
       <p>5 macrodominios y 30 facetas con baremos hispanohablantes (N = 2.518). Aplicación 1 a 1 o grupal por WhatsApp, control automático de validez, PDF editable y base lista para análisis.</p>
     </div>
     <div class="btn-row">
-      <a class="btn" href="../test-big-five-es/">Aplicar instrumento</a>
-      <a class="btn btn-ghost" href="../test-big-five-es/recursos.html">Documentación técnica</a>
+      <a class="btn" href="../test-big-five-es/"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg><span>Aplicar instrumento</span></a>
+      <a class="btn btn-soft" href="../test-big-five-es/recursos.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Documentación técnica</span></a>
     </div>
   </article>
 
   <div class="flow-strip">
-    <div class="flow-step"><strong>1. Comparte un enlace seguro</strong>Envía por WhatsApp o aplica directo en el equipo, sin pedir nombres completos.</div>
-    <div class="flow-step"><strong>2. Respuesta ágil en celular</strong>Una pregunta por pantalla con avance guardado y filtros automáticos de validez.</div>
-    <div class="flow-step"><strong>3. Resultados listos al instante</strong>Descarga el informe individual PDF, resumen grupal o base en Excel/SPSS.</div>
+    <div class="flow-step">
+      <div class="flow-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
+      <strong>1. Comparte un enlace seguro</strong>Envía por WhatsApp o aplica directo en el equipo, sin pedir nombres completos.
+    </div>
+    <div class="flow-step">
+      <div class="flow-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div>
+      <strong>2. Respuesta ágil en celular</strong>Una pregunta por pantalla con avance guardado y filtros automáticos de validez.
+    </div>
+    <div class="flow-step">
+      <div class="flow-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg></div>
+      <strong>3. Resultados listos al instante</strong>Descarga el informe individual PDF, resumen grupal o base en Excel/SPSS.
+    </div>
   </div>
 
   <p class="sec-kicker" id="secRoadLbl">Próximos instrumentos en validación</p>
@@ -227,15 +241,6 @@
 <div id="catToast" class="cat-toast" role="status" aria-live="polite"></div>
 
 <script>
-try {
-  if (localStorage.getItem("bivec:session")) {
-    const b = document.getElementById("navAccountBtn");
-    if (b) {
-      b.classList.add("signed");
-      b.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span>`;
-    }
-  }
-} catch(e) {}
 function filterInst(cat, btn) {
   document.querySelectorAll(".f-btn").forEach(b => b.classList.remove("active"));
   btn.classList.add("active");
