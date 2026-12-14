@@ -10,7 +10,8 @@
   <link rel="preconnect" href="https://api.somosbivec.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" /></noscript>
   <style>
     :root {
       --bg:#f8fafc; --surface:#ffffff; --subtle:#f1f5f9; --ink:#0f172a; --muted:#64748b;
@@ -19,6 +20,7 @@
     }
     *, *::before, *::after { box-sizing:border-box; -webkit-tap-highlight-color:transparent !important; }
     *:focus:not(:focus-visible) { outline:none !important; }
+    *:focus-visible { outline:2px solid var(--brand); outline-offset:2px; }
     body { margin:0; background:var(--bg); color:var(--ink); font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.5; -webkit-font-smoothing:antialiased; }
     a { color:inherit; text-decoration:none; }
     body.has-sess #authView { display:none !important; }
@@ -186,17 +188,23 @@
     .p-card h3 { margin:0 0 0.3rem; font-size:0.92rem; color:var(--accent); display:flex; justify-content:space-between; align-items:center; gap:0.5rem; }
     .p-card p { margin:0; font-size:0.81rem; color:var(--muted); line-height:1.5; }
 
-    .sidebar { border-right:1px solid var(--line); background:#ffffff; padding:1.05rem 0.9rem; display:flex; flex-direction:column; gap:0.8rem; position:sticky; top:0; height:100dvh; overflow-y:auto; }
-    .ws-box { background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:0.5rem 0.65rem; position:relative; }
-    .ws-trigger { width:100%; border:none; background:transparent; padding:0.15rem 0; font-family:inherit; font-size:0.86rem; font-weight:600; color:var(--ink); cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:0.4rem; text-align:left; }
-    .ws-trigger:hover { color:var(--accent); }
-    .ws-trigger span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .sidebar { border-right:1px solid var(--line); background:#ffffff; padding:0.9rem 0.78rem; display:flex; flex-direction:column; gap:0.7rem; position:sticky; top:0; height:100dvh; overflow-y:auto; }
+    .ws-top { display:flex; align-items:center; justify-content:space-between; gap:0.3rem; position:relative; }
+    .ws-trigger { flex:1; min-width:0; height:36px; border:none; background:transparent; padding:0 0.45rem; border-radius:8px; font-family:inherit; font-size:0.86rem; font-weight:600; color:var(--ink); cursor:pointer; display:flex; align-items:center; gap:0.48rem; text-align:left; transition:background 0.13s; }
+    .ws-trigger:hover { background:var(--subtle); color:var(--accent); }
+    .ws-trigger .ws-name-lbl { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:1; }
+    .ws-mono { width:22px; height:22px; border-radius:6px; background:var(--accent); color:#fff; font-size:0.72rem; font-weight:700; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
     .ws-pop { position:absolute; left:0; right:0; top:calc(100% + 6px); background:#fff; border:1px solid #cbd5e1; border-radius:10px; box-shadow:0 12px 30px rgba(15,23,42,0.14); padding:0.35rem; z-index:75; display:none; flex-direction:column; gap:0.12rem; }
     .ws-pop.open { display:flex; }
     .ws-opt { width:100%; border:none; background:transparent; padding:0.5rem 0.6rem; border-radius:7px; font:inherit; font-size:0.82rem; color:var(--ink); cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:0.4rem; text-align:left; }
     .ws-opt:hover { background:var(--subtle); color:var(--accent); }
     .ws-opt.active { background:var(--accent-soft); color:var(--accent); font-weight:600; }
-    .ws-meta { font-size:0.73rem; color:var(--muted); margin-top:0.2rem; display:flex; justify-content:space-between; align-items:center; }
+    .proj-add-ico { width:24px; height:24px; border:none; background:transparent; color:var(--muted); border-radius:6px; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; transition:background 0.13s, color 0.13s; }
+    .proj-add-ico:hover { background:var(--subtle); color:var(--ink); }
+    .desk-new-btn { display:inline-flex; }
+    @media (max-width: 820px) { .desk-new-btn { display:none !important; } }
+    .logout-ico-btn { width:30px; height:30px; border:none; background:transparent; color:var(--muted); border-radius:7px; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0; margin-left:auto; }
+    .logout-ico-btn:hover { background:#fef2f2; color:var(--err); }
     .proj-row { display:flex; align-items:center; gap:0.15rem; position:relative; }
     .proj-row .nav-btn { flex:1; min-width:0; }
     .proj-more { border:none; background:transparent; color:var(--muted); width:26px; height:26px; border-radius:6px; cursor:pointer; opacity:0.55; font-weight:700; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
@@ -429,30 +437,17 @@
 
 <div id="appShell" class="app-shell">
   <aside id="sidebar" class="sidebar">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;">
-      <button type="button" onclick="goNav('inicio', null)" style="border:none;background:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;font:inherit;font-size:0.95rem;font-weight:700;color:var(--accent);letter-spacing:-0.015em;">
-        BIVEC <span style="font-weight:400;color:var(--muted);margin-left:0.28rem;">Suite</span>
+    <div class="ws-top">
+      <button type="button" id="wsTrigger" class="ws-trigger" onclick="toggleWsMenu(event)" title="Cambiar o crear espacio">
+        <span id="wsMono" class="ws-mono" aria-hidden="true">B</span>
+        <span id="wsTriggerName" class="ws-name-lbl">Mi espacio</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;opacity:0.65;"><polyline points="6 9 12 15 18 9"/></svg>
       </button>
-      <button type="button" class="desk-toggle" style="height:28px;width:28px;padding:0;justify-content:center;" title="Ocultar menú lateral" aria-label="Ocultar menú lateral" onclick="toggleDesktopSidebar()">
+      <button type="button" class="desk-toggle" style="height:28px;width:28px;padding:0;justify-content:center;flex-shrink:0;" title="Ocultar menú lateral" aria-label="Ocultar menú lateral" onclick="toggleDesktopSidebar()">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
       </button>
-    </div>
-    <div class="ws-box">
-      <button type="button" id="wsTrigger" class="ws-trigger" onclick="toggleWsMenu(event)">
-        <span id="wsTriggerName">Mi espacio</span>
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-      </button>
       <div id="wsPop" class="ws-pop"></div>
-      <div class="ws-meta">
-        <span id="wsPlanBadge">Acceso abierto</span>
-        <button type="button" class="proj-add" style="font-size:0.73rem;" title="Crear otro espacio (consultorio, centro educativo o empresa)" onclick="openNewWsModal()">+ Nuevo espacio</button>
-      </div>
     </div>
-
-    <button class="btn btn-full" onclick="openNewEvalModal()">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-      Nueva evaluación
-    </button>
 
     <ul class="nav-list">
       <li><button class="nav-btn active" data-nav="inicio" onclick="goNav('inicio', null, this)"><span class="nav-l"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Inicio</span></button></li>
@@ -463,32 +458,34 @@
     <div>
       <div class="proj-head">
         <span>Carpetas</span>
-        <button class="proj-add" title="Agrupa tus evaluaciones en carpetas (ej. Pacientes, Vacante Ventas, Estudio 2026)" onclick="openModal('projModal')">+ Crear</button>
+        <button type="button" class="proj-add-ico" title="Nueva carpeta" aria-label="Nueva carpeta" onclick="openModal('projModal')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
       </div>
       <ul id="projNavList" class="nav-list"></ul>
     </div>
 
     <div class="side-foot">
-      <a href="../" target="_blank" rel="noopener" class="nav-btn" style="text-decoration:none;margin-bottom:0.45rem;border:1px solid var(--line);background:#fff;justify-content:space-between;">
-        <span class="nav-l"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Portal Open Lab</span>
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--muted);"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-      </a>
-      <button type="button" class="quota-card" style="width:100%;text-align:left;font-family:inherit;cursor:pointer;" onclick="openModal('planModal')">
-        <div class="q-row"><span>1 a 1 (Individual)</span><strong style="color:var(--ink);">Ilimitado</strong></div>
-        <div class="q-row"><span>Grupos</span><strong style="color:var(--ink);">Hasta 200</strong></div>
-        <div style="margin-top:0.45rem;color:var(--accent);font-weight:600;font-size:0.74rem;">Opciones institucionales →</div>
-      </button>
-      <div class="user-chip">
+      <div style="display:flex;flex-direction:column;gap:0.15rem;margin-bottom:0.75rem;">
+        <button type="button" class="nav-btn" onclick="openModal('planModal')">
+          <span class="nav-l"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>Plan y capacidad</span>
+        </button>
+        <a href="../" target="_blank" rel="noopener noreferrer" class="nav-btn" style="text-decoration:none;">
+          <span class="nav-l"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Portal Open Lab</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.55;"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </a>
+      </div>
+      <div class="user-chip" style="margin-bottom:0;">
         <div id="sideAva" class="user-ava" aria-hidden="true">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
         </div>
-        <div class="user-meta">
+        <div class="user-meta" style="flex:1;">
           <div id="sideUserName" class="user-name">Cargando...</div>
           <div id="sideUserMail" class="user-mail"></div>
         </div>
-      </div>
-      <div style="display:flex;gap:0.85rem;flex-wrap:wrap;font-size:0.76rem;">
-        <button type="button" onclick="logout()" style="border:none;background:none;padding:0;font:inherit;color:var(--err);cursor:pointer;text-decoration:underline;">Cerrar sesión</button>
+        <button type="button" class="logout-ico-btn" title="Cerrar sesión" aria-label="Cerrar sesión" onclick="logout()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </button>
       </div>
     </div>
   </aside>
@@ -501,7 +498,7 @@
           <span style="font-size:0.92rem;font-weight:700;color:var(--accent);letter-spacing:-0.015em;">BIVEC <span style="font-weight:400;color:var(--muted);">Suite</span></span>
         </div>
         <div style="display:flex;align-items:center;gap:0.5rem;">
-          <a href="../" target="_blank" rel="noopener" class="desk-portal-link" title="Abrir el portal público BIVEC Open Lab">Portal <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+          <a href="../" target="_blank" rel="noopener noreferrer" class="desk-portal-link" title="Abrir el portal público BIVEC Open Lab">Portal <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
           <button type="button" class="btn btn-sm" style="min-height:36px;" onclick="openNewEvalModal()">+ Nueva evaluación</button>
         </div>
       </div>
@@ -822,11 +819,11 @@
 <!-- MODAL AGREGAR EVALUACIONES EXISTENTES A UNA CARPETA -->
 <div id="addToFolderModal" class="modal-bg" onclick="if(event.target===this)closeModal('addToFolderModal')">
   <div class="modal-box">
-    <div class="modal-head">
-      <h2 id="atfTitle">Agregar evaluaciones a carpeta</h2>
+    <div class="modal-top">
+      <h2 id="atfTitle">Agregar a carpeta</h2>
       <button type="button" class="modal-x" aria-label="Cerrar" onclick="closeModal('addToFolderModal')">×</button>
     </div>
-    <p class="modal-sub">Selecciona las evaluaciones ya creadas que deseas guardar en esta carpeta.</p>
+    <p class="modal-sub">Elige qué evaluaciones mover aquí.</p>
     <div class="field" style="margin-bottom:0.45rem;">
       <input id="atfSearch" type="search" placeholder="Buscar por nombre o código..." oninput="renderAddToFolderList()">
     </div>
@@ -1178,7 +1175,7 @@ function openMobAccountSheet() {
       <div style="font-size:0.78rem;color:var(--muted);">${esc(state.user?.email || "")}</div>
     </div>
     <button type="button" class="sheet-btn" onclick="closeMobSheet();openModal('planModal')">Capacidad y opciones institucionales</button>
-    <a class="sheet-btn" href="../" target="_blank" rel="noopener"><span>Portal BIVEC Open Lab<div style="font-size:0.72rem;font-weight:400;color:var(--muted);">Abrir sitio público (sin cerrar sesión)</div></span><span style="color:var(--muted);">↗</span></a>
+    <a class="sheet-btn" href="../" target="_blank" rel="noopener noreferrer"><span>Portal BIVEC Open Lab<div style="font-size:0.72rem;font-weight:400;color:var(--muted);">Abrir sitio público (sin cerrar sesión)</div></span><span style="color:var(--muted);">↗</span></a>
     <div class="ctx-sep"></div>
     <button type="button" class="sheet-btn danger" onclick="closeMobSheet();logout()">Cerrar sesión</button>
   `);
@@ -1524,6 +1521,8 @@ function renderSidebar() {
   const act = state.active_workspace;
   const trig = document.getElementById("wsTriggerName");
   if (trig) trig.textContent = act?.name || "Mi espacio";
+  const mono = document.getElementById("wsMono");
+  if (mono) mono.textContent = ((act?.name || "B").trim()[0] || "B").toUpperCase();
   const mobWs = document.getElementById("mobWsName");
   if (mobWs) mobWs.textContent = act?.name || "Mi espacio";
   const pop = document.getElementById("wsPop");
@@ -1531,14 +1530,15 @@ function renderSidebar() {
     const wsQuota = act?.plan === "pro" ? "" : ` (${state.workspaces.length}/3)`;
     pop.innerHTML = state.workspaces.map(w => `
       <button type="button" class="ws-opt ${w.id === act?.id ? 'active' : ''}" onclick="document.getElementById('wsPop').classList.remove('open');${w.id === act?.id ? '' : `switchWorkspace('${esc(w.id)}')`}">
-        <span>${esc(w.name)}<div style="font-size:0.7rem;font-weight:400;color:var(--muted);">${w.type === "org" ? "Organización" : "Personal"}</div></span>
+        <span>${esc(w.name)}<div style="font-size:0.7rem;font-weight:400;color:var(--muted);">${w.type === "org" ? "Organización" : "Personal"} · ${w.plan === "pro" ? "Pro" : "Acceso abierto"}</div></span>
         ${w.id === act?.id ? CHECK_SVG : ""}
       </button>`).join("") + `
       <div class="ctx-sep"></div>
-      <button type="button" class="ws-opt" onclick="document.getElementById('wsPop').classList.remove('open');goNav('config', null)">Renombrar / configurar este espacio</button>
-      <button type="button" class="ws-opt" style="color:var(--accent);font-weight:600;" onclick="openNewWsModal()">+ Crear nuevo espacio${wsQuota}</button>`;
+      <button type="button" class="ws-opt" onclick="document.getElementById('wsPop').classList.remove('open');goNav('config', null)">Configurar espacio</button>
+      <button type="button" class="ws-opt" style="color:var(--accent);font-weight:600;" onclick="openNewWsModal()">+ Nuevo espacio${wsQuota}</button>`;
   }
-  document.getElementById("wsPlanBadge").textContent = act?.plan === "pro" ? "Plan Profesional" : "Acceso abierto";
+  const pb = document.getElementById("wsPlanBadge");
+  if (pb) pb.textContent = act?.plan === "pro" ? "Plan Profesional" : "Acceso abierto";
   const uName = state.user.name || "Usuario";
   const nmEl = document.getElementById("sideUserName"); if (nmEl) nmEl.textContent = uName;
   const mlEl = document.getElementById("sideUserMail"); if (mlEl) mlEl.textContent = state.user.email || "";
@@ -1550,7 +1550,7 @@ function renderSidebar() {
   const pl = document.getElementById("projNavList");
   const folderSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`;
   if (!state.projects.length) {
-    pl.innerHTML = `<li style="padding:0.35rem 0.55rem;font-size:0.76rem;color:var(--muted);line-height:1.4;">Agrupa pacientes, equipos o estudios en carpetas cuando lo necesites.</li>`;
+    pl.innerHTML = `<li style="padding:0.25rem 0.55rem;font-size:0.75rem;color:var(--muted);">Sin carpetas</li>`;
   } else {
     const catLbl = { clinica:"Clínica", organizaciones:"Org.", rrhh:"Org.", investigacion:"Estudio", educacion:"Educ.", educativo:"Educ.", general:"Otro" };
     pl.innerHTML = state.projects.map(p =>
@@ -1593,7 +1593,7 @@ function renderMain() {
         </div>
         <div class="btn-row">
           <button class="btn btn-sm" style="min-height:40px;" onclick="openNewEvalModal()">+ Crear evaluación</button>
-          <a class="btn btn-ghost btn-sm" style="min-height:40px;" href="${BFES_URL}recursos.html" target="_blank" rel="noopener">Manual y ficha técnica ↗</a>
+          <a class="btn btn-ghost btn-sm" style="min-height:40px;" href="${BFES_URL}recursos.html" target="_blank" rel="noopener noreferrer">Manual y ficha técnica ↗</a>
         </div>
       </div>
       <div style="font-size:0.74rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);margin:0 0 0.65rem;">Próximamente en BIVEC Open Lab</div>
@@ -1719,6 +1719,10 @@ function renderMain() {
         ${proj && canAssignExisting ? `<button type="button" class="btn btn-soft btn-sm" style="min-height:36px;width:36px;padding:0;" title="Agregar evaluaciones existentes a esta carpeta" aria-label="Agregar evaluaciones existentes a esta carpeta" onclick="openAddToFolderModal('${esc(proj.id)}')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10v6"/><path d="M9 13h6"/><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></button>` : ""}
         ${proj ? `<button type="button" class="btn btn-ghost btn-sm more-btn" style="min-height:36px;width:36px;" title="Opciones de carpeta" aria-label="Opciones de carpeta" onclick="openMobFolderSheet('${esc(proj.id)}')">⋯</button>` : ""}
       </div>
+      <button type="button" class="btn btn-sm desk-new-btn" style="min-height:38px;" onclick="openNewEvalModal()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Nueva evaluación
+      </button>
     </div>
     <div class="summary-strip">${baseList.length} ${baseList.length === 1 ? "evaluación" : "evaluaciones"} · ${totResp} ${totResp === 1 ? "respuesta" : "respuestas"}</div>
     ${bodyHtml}`;
@@ -2079,14 +2083,14 @@ async function createSuiteStudy() {
       actsEl.innerHTML = `
         <a class="btn btn-full" style="min-height:46px;" href="${partUrl}&directo=1" onclick="closeModal('evalModal')">Aplicar aquí ahora</a>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;">
-          <a class="btn btn-ghost" style="min-height:44px;" href="${waUrl}" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn-ghost" style="min-height:44px;" href="${waUrl}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
           <button type="button" class="btn btn-ghost" style="min-height:44px;" onclick="copyText(document.getElementById('evCreatedUrl').textContent, this)">Copiar enlace</button>
         </div>`;
     } else {
       actsEl.innerHTML = `
         <button type="button" class="btn btn-full" style="min-height:46px;" onclick="copyText(document.getElementById('evCreatedUrl').textContent, this)">Copiar enlace del grupo</button>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;">
-          <a class="btn btn-ghost" style="min-height:44px;" href="${waUrl}" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn-ghost" style="min-height:44px;" href="${waUrl}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
           <a class="btn btn-ghost" style="min-height:44px;" href="${panelUrl}" onclick="closeModal('evalModal')">Abrir panel</a>
         </div>`;
     }
@@ -2311,7 +2315,7 @@ function openRowMenu(ev, code) {
   const nTot = s.total_n || 0;
   m.innerHTML = `
     <a class="ctx-item" href="${panelUrl}">${nTot > 0 ? "Ver resultados" : "Ver estado"}</a>
-    <a class="ctx-item" href="${waUrl}" target="_blank" rel="noopener" onclick="closeRowMenu()">Enviar test por WhatsApp</a>
+    <a class="ctx-item" href="${waUrl}" target="_blank" rel="noopener noreferrer" onclick="closeRowMenu()">Enviar test por WhatsApp</a>
     <button type="button" class="ctx-item" onclick="closeRowMenu();openEditEvalModal('${esc(s.code)}')">Editar nombre y ajustes</button>
     <button type="button" class="ctx-item" onclick="closeRowMenu();quickToggleOpen('${esc(s.code)}', ${s.is_open ? 'false' : 'true'})">${s.is_open ? "Cerrar enlace" : "Reabrir enlace"}</button>
     <div class="ctx-sep"></div>

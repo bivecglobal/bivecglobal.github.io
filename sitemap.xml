@@ -6,6 +6,9 @@
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/hero-human.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/big-five/</loc>
@@ -14,15 +17,12 @@
     <priority>0.95</priority>
     <image:image>
       <image:loc>https://somosbivec.com/big-five/img/modelo-big-five-ocean-30-facetas.webp</image:loc>
-      <image:title>Modelo Big Five (OCEAN): 5 Factores y 30 Facetas en español</image:title>
     </image:image>
     <image:image>
       <image:loc>https://somosbivec.com/big-five/img/curva-puntuaciones-t-big-five-bfes.webp</image:loc>
-      <image:title>Interpretación de puntuaciones T (M = 50, DE = 10) del Test Big Five BF-ES</image:title>
     </image:image>
     <image:image>
       <image:loc>https://somosbivec.com/big-five/img/informe-pdf-test-big-five-bfes.webp</image:loc>
-      <image:title>Ejemplo de informe PDF A4 gratuito del Test Big Five BF-ES con 30 facetas</image:title>
     </image:image>
   </url>
   <url>
@@ -60,5 +60,11 @@
     <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/privacidad/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
   </url>
 </urlset>
