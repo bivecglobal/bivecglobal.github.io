@@ -135,15 +135,16 @@
     .ready-check { width:44px; height:44px; border-radius:50%; background:#ecfdf5; color:var(--ok); display:inline-flex; align-items:center; justify-content:center; margin-bottom:0.65rem; }
 
     /* APP WORKSPACE SHELL */
-    .app-shell { display:none; min-height:100dvh; grid-template-columns:258px 1fr; transition:grid-template-columns 0.18s ease; }
+    .app-shell { display:none; min-height:100dvh; grid-template-columns:258px 1fr; }
+    body.ui-ready .app-shell { transition:grid-template-columns 0.18s ease; }
     .app-shell.active { display:grid; }
-    .app-shell.collapsed { grid-template-columns:0px 1fr; }
-    .app-shell.collapsed .sidebar { width:0; padding:0; border-right:none; overflow:hidden; opacity:0; pointer-events:none; }
-    .desk-toggle { border:1px solid var(--line); background:#fff; color:var(--muted); border-radius:7px; height:32px; padding:0 0.6rem; font-size:0.78rem; font-weight:500; font-family:inherit; cursor:pointer; display:inline-flex; align-items:center; gap:0.35rem; transition:all 0.14s; }
-    .desk-toggle:hover { background:var(--subtle); border-color:#cbd5e1; color:var(--accent); }
-    .desk-expand-bar { display:none; margin-bottom:0.85rem; }
-    .app-shell.collapsed .desk-expand-bar { display:flex; align-items:center; }
-    @media (max-width: 820px) { .app-shell.collapsed .desk-expand-bar { display:none; } }
+    html.side-collapsed .app-shell, .app-shell.collapsed { grid-template-columns:0px 1fr; }
+    html.side-collapsed .sidebar, .app-shell.collapsed .sidebar { width:0; padding:0; border-right:none; overflow:hidden; opacity:0; pointer-events:none; }
+    .desk-toggle { border:1px solid rgba(15,23,42,0.11); background:#fff; color:var(--muted); border-radius:8px; height:34px; padding:0 0.7rem; font-size:0.8rem; font-weight:500; font-family:inherit; cursor:pointer; display:inline-flex; align-items:center; gap:0.38rem; transition:all 0.14s; }
+    @media (hover:hover) and (pointer:fine) { .desk-toggle:hover { background:var(--subtle); border-color:#cbd5e1; color:var(--accent); } }
+    .desk-expand-bar { display:none; justify-content:space-between; align-items:center; gap:0.75rem; padding-bottom:1rem; margin-bottom:1.35rem; border-bottom:1px solid rgba(15,23,42,0.08); }
+    html.side-collapsed .desk-expand-bar, .app-shell.collapsed .desk-expand-bar { display:flex; }
+    @media (max-width: 820px) { html.side-collapsed .desk-expand-bar, .app-shell.collapsed .desk-expand-bar { display:none; } }
     .plan-cards { display:grid; grid-template-columns:1fr; gap:0.75rem; margin:0.95rem 0 1.05rem; }
     .p-card { border:1px solid var(--line); border-radius:10px; padding:0.95rem 1.05rem; background:#fff; }
     .p-card.hi { border-color:#b8c7dc; background:#f8fafd; }
@@ -193,7 +194,7 @@
     .user-name { font-weight:600; color:var(--ink); font-size:0.8rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
     .user-mail { font-size:0.72rem; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 
-    .main-area { padding:1.75rem 2.25rem 3.5rem; max-width:1020px; width:100%; }
+    .main-area { padding:2rem 2.25rem 4rem; max-width:1120px; width:100%; margin:0 auto; }
     .mob-top { display:none; height:54px; padding:0 0.75rem; border-bottom:1px solid rgba(15,23,42,0.08); align-items:center; justify-content:space-between; background:rgba(255,255,255,0.9); backdrop-filter:saturate(180%) blur(12px); -webkit-backdrop-filter:saturate(180%) blur(12px); position:sticky; top:0; z-index:25; }
 
     .page-head { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.85rem; margin-bottom:1.4rem; }
@@ -285,7 +286,7 @@
   </style>
 </head>
 <body>
-<script>try{if(localStorage.getItem("bivec:session"))document.body.classList.add("has-sess");}catch(e){}</script>
+<script>try{if(localStorage.getItem("bivec:session"))document.body.classList.add("has-sess");if(localStorage.getItem("bivec:side_collapsed")==="1")document.documentElement.classList.add("side-collapsed");}catch(e){}</script>
 
 <!-- 1. PANTALLA DE ACCESO (INICIAR SESIÓN / CREAR CUENTA) -->
 <div id="authView" class="auth-shell">
@@ -373,8 +374,7 @@
 
 <!-- 2. BARRA MÓVIL LIMPIA (ESPACIO A LA IZQUIERDA + PERFIL A LA DERECHA) -->
 <div id="mobTop" class="mob-top">
-  <button type="button" class="mob-ws-pill" onclick="openMobWsSheet()">
-    <span class="ws-mark" aria-hidden="true">B</span>
+  <button type="button" class="mob-ws-pill" style="padding:0 0.8rem;" onclick="openMobWsSheet()">
     <span id="mobWsName">Mi espacio</span>
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
   </button>
@@ -389,9 +389,8 @@
 <div id="appShell" class="app-shell">
   <aside id="sidebar" class="sidebar">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;">
-      <button type="button" onclick="goNav('inicio', null)" style="border:none;background:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:0.45rem;font:inherit;font-size:0.9rem;font-weight:700;color:var(--accent);letter-spacing:-0.01em;">
-        <span class="ws-mark" aria-hidden="true">B</span>
-        <span>BIVEC <span style="font-weight:400;color:var(--muted);">Open Lab</span></span>
+      <button type="button" onclick="goNav('inicio', null)" style="border:none;background:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;font:inherit;font-size:0.95rem;font-weight:700;color:var(--accent);letter-spacing:-0.015em;">
+        BIVEC <span style="font-weight:400;color:var(--muted);margin-left:0.28rem;">Open Lab</span>
       </button>
       <button type="button" class="desk-toggle" style="height:28px;width:28px;padding:0;justify-content:center;" title="Ocultar menú lateral" aria-label="Ocultar menú lateral" onclick="toggleDesktopSidebar()">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
@@ -452,9 +451,12 @@
 
   <div style="min-width:0;width:100%;">
     <main class="main-area">
-      <div class="desk-expand-bar" style="gap:0.55rem;">
-        <button type="button" class="desk-toggle" title="Mostrar menú lateral" onclick="toggleDesktopSidebar()">☰ Mostrar menú</button>
-        <button type="button" class="btn btn-sm" onclick="openNewEvalModal()">+ Nueva evaluación</button>
+      <div class="desk-expand-bar">
+        <div style="display:flex;align-items:center;gap:0.85rem;">
+          <button type="button" class="desk-toggle" title="Mostrar menú lateral" onclick="toggleDesktopSidebar()">☰ Menú</button>
+          <span style="font-size:0.92rem;font-weight:700;color:var(--accent);letter-spacing:-0.015em;">BIVEC <span style="font-weight:400;color:var(--muted);">Open Lab</span></span>
+        </div>
+        <button type="button" class="btn btn-sm" style="min-height:36px;" onclick="openNewEvalModal()">+ Nueva evaluación</button>
       </div>
       <div id="mainArea"></div>
     </main>
@@ -793,9 +795,7 @@ let pendingResetToken = "";
 const SIDE_KEY = "bivec:side_collapsed";
 const CACHE_KEY = "bivec:me_cache_v1";
 const CHECK_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
-try {
-  if (localStorage.getItem(SIDE_KEY) === "1") document.getElementById("appShell").classList.add("collapsed");
-} catch(e) {}
+requestAnimationFrame(() => document.body.classList.add("ui-ready"));
 
 function closeMobileSidebar() {
   document.getElementById("sidebar")?.classList.remove("open");
@@ -810,8 +810,8 @@ function toggleMobileSidebar() {
 }
 function toggleDesktopSidebar() {
   if (window.innerWidth <= 820) { closeMobileSidebar(); return; }
-  const sh = document.getElementById("appShell");
-  const isCol = sh.classList.toggle("collapsed");
+  const isCol = document.documentElement.classList.toggle("side-collapsed");
+  document.getElementById("appShell")?.classList.toggle("collapsed", isCol);
   try { localStorage.setItem(SIDE_KEY, isCol ? "1" : "0"); } catch(e) {}
 }
 
