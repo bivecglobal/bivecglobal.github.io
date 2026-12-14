@@ -607,12 +607,12 @@ function renderByDownloads() {
   const zen = Number(d.downloads_zenodo || 0);
   if (zen > 0) rows.push({ name: "Repositorio Zenodo (DOI)", n: zen });
   rows.sort((a, b) => b.n - a.n);
-  const emptyHtml = `<div style="font-size:0.84rem;color:var(--muted);padding:0.75rem 0;line-height:1.55;">El contador público de descargas está activo y listo. Cada descarga del manual PDF, Excel o SPSS se registra aquí automáticamente sin datos personales. <a href="../evaluacion/" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Explorar recursos →</a></div>`;
+  const emptyHtml = `<div style="font-size:0.84rem;color:var(--muted-2);padding:0.8rem 0;">Sin descargas registradas aún.</div>`;
   renderHorizontalBars(rows.slice(0, 10), "", true, emptyHtml);
   const tot = Number(d.downloads_total || 0);
   document.getElementById("leftFoot").textContent = tot > 0
     ? `Total acumulado: ${fmtInt(tot)} ${tot === 1 ? "descarga" : "descargas"} (web + Zenodo DOI) · Conteo anónimo.`
-    : "Incluye descargas directas desde BIVEC Open Lab y métricas del repositorio oficial Zenodo.";
+    : "Conteo anónimo de archivos descargados en la web y repositorio Zenodo.";
 }
 
 function switchLeft(mode, btn) {
