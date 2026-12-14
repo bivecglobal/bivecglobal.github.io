@@ -61,46 +61,64 @@
     }
     * { box-sizing:border-box; }
     body { margin:0; background:var(--bg); color:var(--ink); font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.58; -webkit-font-smoothing:antialiased; }
-    a { color:inherit; text-decoration:none; -webkit-tap-highlight-color:transparent; }
-    button { -webkit-tap-highlight-color:transparent; }
-    a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline:none; }
+    a { color:inherit; text-decoration:none; }
+    a, button, summary, label { -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+    summary { user-select:none; -webkit-user-select:none; }
+    summary::-webkit-details-marker { display:none; }
+    a:focus:not(:focus-visible), button:focus:not(:focus-visible), summary:focus:not(:focus-visible) { outline:none; }
 
-    header { position:sticky; top:0; z-index:30; height:60px; padding:0 1.25rem; border-bottom:1px solid var(--line); background:rgba(255,255,255,0.92); backdrop-filter:saturate(180%) blur(12px); -webkit-backdrop-filter:saturate(180%) blur(12px); }
+    header { position:sticky; top:0; z-index:40; height:60px; padding:0 1.25rem; border-bottom:1px solid var(--line); background:rgba(255,255,255,0.94); backdrop-filter:saturate(180%) blur(12px); -webkit-backdrop-filter:saturate(180%) blur(12px); }
     .head-in { max-width:1160px; height:100%; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
     .brand { display:inline-flex; align-items:center; gap:0.42rem; white-space:nowrap; flex-shrink:0; }
     .brand-parent { font-weight:700; font-size:0.98rem; letter-spacing:-0.025em; color:var(--ink); }
     .brand-arm { font-weight:400; font-size:0.94rem; color:#64748B; letter-spacing:-0.015em; }
-    nav { display:flex; align-items:center; gap:1.35rem; font-size:0.875rem; color:var(--muted); }
-    nav a { white-space:nowrap; font-weight:500; transition:color 0.14s; }
-    nav a.active { color:var(--ink); font-weight:600; }
-    .nav-pill { display:inline-flex; align-items:center; justify-content:center; gap:0.38rem; height:36px; padding:0 0.95rem; border-radius:9px; background:var(--accent); color:#fff !important; font-size:0.83rem; font-weight:600; white-space:nowrap; flex-shrink:0; transition:background 0.14s, transform 0.1s; }
-    .nav-pill.signed { background:var(--accent-soft); color:var(--accent) !important; border:1px solid rgba(30,58,95,0.16); }
-    .nav-pill:active { transform:scale(0.975); }
+    .desk-nav { display:flex; align-items:center; gap:1.5rem; font-size:0.875rem; color:var(--muted); margin-left:auto; margin-right:0.5rem; }
+    .desk-nav a { white-space:nowrap; font-weight:500; transition:color 0.14s; }
+    .desk-nav a.active { color:var(--ink); font-weight:600; }
+    @media (hover:hover) and (pointer:fine) { .desk-nav a:hover { color:var(--ink); } }
+    .head-actions { display:flex; align-items:center; gap:0.5rem; flex-shrink:0; }
+    .nav-pill { display:inline-flex; align-items:center; justify-content:center; gap:0.38rem; height:36px; padding:0 0.95rem; border-radius:9px; background:var(--accent); color:#fff !important; font-size:0.83rem; font-weight:600; white-space:nowrap; flex-shrink:0; transition:background 0.14s; }
+    .nav-pill.signed { background:var(--accent-soft); color:var(--accent) !important; border:1px solid var(--line-strong); }
     @media (hover:hover) and (pointer:fine) {
-      nav a:hover { color:var(--accent); }
       .nav-pill:hover { background:var(--accent-h); }
-      .nav-pill.signed:hover { background:#dfe9f5; }
+      .nav-pill.signed:hover { background:#E2E8F0; }
     }
+    .menu-btn { display:none; width:36px; height:36px; padding:0; border-radius:9px; border:1px solid var(--line); background:#fff; color:var(--ink); align-items:center; justify-content:center; cursor:pointer; }
+    .menu-lines { width:16px; height:10px; position:relative; display:block; }
+    .menu-lines span { position:absolute; left:0; right:0; height:1.75px; border-radius:2px; background:currentColor; transition:transform 0.18s ease, top 0.18s ease; }
+    .menu-lines span:first-child { top:1px; }
+    .menu-lines span:last-child { top:7px; }
+    .menu-btn[aria-expanded="true"] .menu-lines span:first-child { top:4px; transform:rotate(45deg); }
+    .menu-btn[aria-expanded="true"] .menu-lines span:last-child { top:4px; transform:rotate(-45deg); }
+    .mob-drawer { position:absolute; left:0; right:0; top:60px; z-index:41; background:#fff; border-bottom:1px solid var(--line); box-shadow:0 16px 36px -12px rgba(15,23,42,0.14); padding:0.45rem 1rem 0.85rem; }
+    .mob-drawer[hidden], .mob-backdrop[hidden] { display:none; }
+    .mob-drawer-nav { display:flex; flex-direction:column; }
+    .mob-drawer-nav a { display:flex; align-items:center; justify-content:space-between; min-height:48px; padding:0 0.4rem; font-size:0.94rem; font-weight:500; color:var(--ink); }
+    .mob-drawer-nav a + a { border-top:1px solid #F1F5F9; }
+    .mob-drawer-nav a.active { color:var(--accent); font-weight:600; }
+    .mob-sub { font-size:0.78rem; font-weight:400; color:#64748B; }
+    .mob-backdrop { position:fixed; inset:60px 0 0 0; z-index:35; background:rgba(15,23,42,0.24); backdrop-filter:blur(2px); }
 
-    main { max-width:1040px; margin:0 auto; padding:2.5rem 1.25rem 4.5rem; }
-    .eyebrow { display:inline-flex; align-items:center; gap:0.4rem; font-size:0.74rem; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:var(--accent); background:var(--accent-soft); padding:0.25rem 0.68rem; border-radius:999px; margin-bottom:0.85rem; }
-    h1 { font-size:clamp(1.7rem, 3.6vw, 2.25rem); font-weight:700; letter-spacing:-0.028em; margin:0 0 0.55rem; color:var(--ink); line-height:1.15; }
-    .sub { color:var(--muted); font-size:0.95rem; margin:0 0 1.7rem; max-width:64ch; }
+    main { max-width:1040px; margin:0 auto; padding:3.25rem 1.25rem 4.75rem; }
+    .eyebrow { display:inline-flex; align-items:center; gap:0.45rem; font-size:0.78rem; font-weight:500; color:var(--muted); background:#fff; border:1px solid var(--line); padding:0.28rem 0.78rem; border-radius:999px; margin-bottom:1.1rem; box-shadow:0 1px 2px rgba(15,23,42,0.04); }
+    .eyebrow-dot { width:6px; height:6px; border-radius:50%; background:var(--ok); }
+    h1 { font-size:clamp(1.85rem, 3.8vw, 2.45rem); font-weight:600; letter-spacing:-0.03em; margin:0 0 0.75rem; color:var(--ink); line-height:1.12; }
+    .sub { color:var(--muted); font-size:clamp(0.98rem, 1.4vw, 1.05rem); margin:0 0 2rem; max-width:62ch; line-height:1.64; }
 
-    .card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:1.35rem 1.45rem; box-shadow:0 1px 2px rgba(15,23,42,0.03), 0 4px 12px -2px rgba(15,23,42,0.03); margin-bottom:1.2rem; }
+    .card { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:1.45rem 1.55rem; box-shadow:0 1px 2px rgba(15,23,42,0.03); margin-bottom:1.25rem; }
     .card-h { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.95rem; }
-    .card-h h2 { margin:0; font-size:1.05rem; font-weight:700; color:var(--ink); letter-spacing:-0.015em; }
+    .card-h h2 { margin:0; font-size:1.08rem; font-weight:600; color:var(--ink); letter-spacing:-0.02em; }
     .card-h span { font-size:0.78rem; color:var(--muted); }
 
-    .kpi-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:0.8rem; margin-bottom:1.2rem; }
-    .kpi { background:var(--surface); border:1px solid var(--line); border-radius:13px; padding:1.05rem 1.15rem; box-shadow:0 1px 2px rgba(15,23,42,0.03), 0 4px 12px -2px rgba(15,23,42,0.03); }
-    .kpi.primary { border-color:rgba(30,58,95,0.22); background:linear-gradient(180deg, #ffffff 0%, #f8fbff 100%); }
-    .kpi-lbl { font-size:0.75rem; font-weight:600; color:var(--muted); margin-bottom:0.25rem; }
+    .kpi-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:0.85rem; margin-bottom:1.25rem; }
+    .kpi { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:1.1rem 1.2rem; box-shadow:0 1px 2px rgba(15,23,42,0.03); }
+    .kpi.primary { border-color:var(--line-strong); background:var(--subtle); }
+    .kpi-lbl { font-size:0.76rem; font-weight:500; color:var(--muted); margin-bottom:0.25rem; }
     .kpi-val { font-size:1.55rem; font-weight:700; letter-spacing:-0.025em; color:var(--ink); font-variant-numeric:tabular-nums; line-height:1.15; }
     .kpi.primary .kpi-val { color:var(--accent); }
-    .kpi-sub { font-size:0.74rem; color:var(--muted); margin-top:0.25rem; font-variant-numeric:tabular-nums; }
+    .kpi-sub { font-size:0.75rem; color:var(--muted); margin-top:0.25rem; font-variant-numeric:tabular-nums; }
 
-    .note-box { background:#f8fafc; border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:10px; padding:0.95rem 1.1rem; font-size:0.82rem; color:#334155; line-height:1.58; }
+    .note-box { background:var(--subtle); border:1px solid var(--line); border-radius:12px; padding:1rem 1.15rem; font-size:0.84rem; color:var(--muted); line-height:1.6; }
     .note-box strong { color:var(--ink); }
 
     .two-col { display:grid; grid-template-columns:1.05fr 0.95fr; gap:1.15rem; align-items:start; }
@@ -144,60 +162,77 @@
     .method-list { margin:0.5rem 0 0; padding-left:1.15rem; font-size:0.83rem; color:#334155; line-height:1.62; }
     .method-list li { margin-bottom:0.35rem; }
 
-    footer { border-top:1px solid var(--line); background:var(--bg); padding:2rem 1.25rem; font-size:0.83rem; color:var(--muted); }
-    .foot-in { max-width:1080px; margin:0 auto; display:flex; flex-direction:column; gap:0.9rem; }
-    .foot-top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; }
-    .foot-links { display:flex; align-items:center; gap:0.75rem 1.2rem; flex-wrap:wrap; }
-    .foot-links a { display:inline-flex; align-items:center; gap:0.35rem; font-weight:500; transition:color 0.14s; }
-    @media (hover:hover) and (pointer:fine) { .foot-links a:hover { color:var(--accent); text-decoration:underline; text-underline-offset:3px; } }
-    .foot-colophon { font-size:0.78rem; color:var(--muted); padding-top:0.85rem; border-top:1px solid var(--line); display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.75rem; }
-    .foot-colophon a { color:var(--accent); font-weight:500; }
+    .site-footer { border-top:1px solid var(--line); background:#fff; padding:3rem 1.25rem 2rem; font-size:0.84rem; color:var(--muted); }
+    .foot-in { max-width:1160px; margin:0 auto; }
+    .foot-grid { display:grid; grid-template-columns:1.55fr repeat(3, minmax(130px, 1fr)); gap:2rem 2.25rem; padding-bottom:2.2rem; }
+    .foot-about p { margin:0.65rem 0 0.7rem; max-width:34ch; font-size:0.84rem; color:var(--muted); line-height:1.58; }
+    .foot-mail { font-size:0.82rem; font-weight:500; color:var(--accent); }
+    .foot-mail:hover { text-decoration:underline; text-underline-offset:3px; }
+    .foot-col { display:flex; flex-direction:column; gap:0.55rem; }
+    .foot-col h4 { margin:0 0 0.25rem; font-size:0.78rem; font-weight:600; color:var(--ink); letter-spacing:-0.01em; }
+    .foot-col a { display:inline-flex; align-items:center; gap:0.38rem; color:var(--muted); font-size:0.84rem; transition:color 0.14s; width:fit-content; }
+    @media (hover:hover) and (pointer:fine) { .foot-col a:hover { color:var(--ink); } }
+    .foot-bottom { padding-top:1.25rem; border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.65rem; font-size:0.78rem; color:#64748B; }
 
     @media (max-width: 860px) {
       .kpi-grid { grid-template-columns:repeat(2, 1fr); }
       .two-col { grid-template-columns:1fr; }
     }
-    @media (max-width: 640px) {
-      header { padding:0 0.85rem; }
-      .head-in { gap:0.5rem; }
-      .brand { gap:0.38rem; }
-      .brand svg { width:22px; height:22px; }
-      .brand-parent { font-size:0.88rem; }
-      .brand-arm { font-size:0.8rem; }
-      nav { gap:0.65rem; font-size:0.8rem; }
-      .nav-pill { height:32px; padding:0 0.68rem; font-size:0.78rem; }
-      .nav-hide-sm { display:none; }
-      main { padding:1.75rem 1rem 3rem; }
+    @media (max-width: 820px) { .foot-grid { grid-template-columns:1fr 1fr; } .foot-about { grid-column:1 / -1; } }
+    @media (max-width: 720px) {
+      header { padding:0 0.95rem; }
+      .desk-nav { display:none; }
+      .menu-btn { display:inline-flex; width:34px; height:34px; }
+      .brand-parent { font-size:0.93rem; }
+      .brand-arm { font-size:0.88rem; }
+      .nav-pill { height:34px; padding:0 0.78rem; font-size:0.8rem; }
+      main { padding:2.25rem 1rem 3.5rem; }
       .kpi-grid, .field-grid, .calc-out { grid-template-columns:1fr; }
       .btn-row { flex-direction:column; align-items:stretch; }
       .btn-row .btn { width:100%; }
-      footer { padding:1.6rem 1rem; }
-      .foot-top, .foot-colophon { flex-direction:column; align-items:flex-start; gap:0.65rem; }
     }
-    @media (max-width: 355px) { .brand-sep, .brand-arm { display:none; } }
+    @media (max-width: 520px) {
+      .site-footer { padding:2.2rem 1rem 1.75rem; }
+      .foot-grid { gap:1.6rem 1.25rem; }
+      .foot-bottom { flex-direction:column; align-items:flex-start; }
+    }
   </style>
 </head>
 <body>
 
-<header>
+<header id="siteHeader">
   <div class="head-in">
-    <a class="brand" href="../" aria-label="BIVEC Open Lab — Inicio">
+    <a class="brand" href="../" aria-label="BIVEC Open Lab, inicio">
       <span class="brand-parent">BIVEC</span>
       <span class="brand-arm">Open Lab</span>
     </a>
-    <nav aria-label="Navegación principal">
+    <nav class="desk-nav" aria-label="Navegación principal">
       <a href="../evaluacion/">Tests</a>
-      <a class="nav-hide-sm" href="../colaborar/">Colaborar</a>
-      <a class="active nav-hide-sm" href="./">Impacto</a>
-      <a class="nav-hide-sm" href="../nosotros/">Nosotros</a>
+      <a href="../colaborar/">Colaborar</a>
+      <a class="active" href="./">Impacto</a>
+      <a href="../nosotros/">Nosotros</a>
+    </nav>
+    <div class="head-actions">
       <a id="navAccountBtn" class="nav-pill" href="../app/">Iniciar sesión</a>
+      <button type="button" id="mobMenuBtn" class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobDrawer">
+        <span class="menu-lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+  <div id="mobDrawer" class="mob-drawer" hidden>
+    <nav class="mob-drawer-nav" aria-label="Navegación móvil">
+      <a href="../evaluacion/"><span>Tests</span><span class="mob-sub">Catálogo abierto</span></a>
+      <a href="../colaborar/"><span>Colaborar</span><span class="mob-sub">Datos y tesis</span></a>
+      <a class="active" href="./"><span>Impacto</span><span class="mob-sub">Registro en vivo</span></a>
+      <a href="../nosotros/"><span>Nosotros</span><span class="mob-sub">Misión y ética</span></a>
     </nav>
   </div>
 </header>
-<script>try{if(localStorage.getItem("bivec:session")){var _b=document.getElementById("navAccountBtn");if(_b){_b.classList.add("signed");_b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span>';}}}catch(e){}</script>
+<div id="mobBackdrop" class="mob-backdrop" hidden></div>
+<script>(function(){try{if(localStorage.getItem("bivec:session")){var b=document.getElementById("navAccountBtn");if(b){b.classList.add("signed");b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span>';}}}catch(e){}var btn=document.getElementById("mobMenuBtn"),drw=document.getElementById("mobDrawer"),bg=document.getElementById("mobBackdrop");if(!btn||!drw||!bg)return;function setOpen(on){btn.setAttribute("aria-expanded",on?"true":"false");btn.setAttribute("aria-label",on?"Cerrar menú":"Abrir menú");drw.hidden=!on;bg.hidden=!on;}btn.addEventListener("click",function(){setOpen(drw.hidden);});bg.addEventListener("click",function(){setOpen(false);});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!drw.hidden)setOpen(false);});window.addEventListener("resize",function(){if(window.innerWidth>720&&!drw.hidden)setOpen(false);});})();</script>
 
 <main>
-  <span class="eyebrow">Transparencia abierta · Datos en vivo</span>
+  <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Transparencia abierta · Datos en vivo</span>
   <h1>Impacto Abierto en Latinoamérica y España</h1>
   <p class="sub">Registro público en tiempo real de las evaluaciones realizadas con BIVEC Open Lab, las tesis y universidades participantes y el ahorro estimado frente a licencias comerciales.</p>
 
@@ -255,7 +290,7 @@
       <div class="field-grid">
         <div class="field full">
           <label for="calcOrg">Universidad, facultad o institución (opcional para el PDF)</label>
-          <input id="calcOrg" type="text" maxlength="120" placeholder="Ej. Facultad de Psicología — Tesis de Grado">
+          <input id="calcOrg" type="text" maxlength="120" placeholder="Ej. Facultad de Psicología (Tesis de Grado)">
         </div>
         <div class="field">
           <label for="calcN">Número de participantes (N)</label>
@@ -382,25 +417,46 @@
   </section>
 </main>
 
-<footer>
+<footer class="site-footer">
   <div class="foot-in">
-    <div class="foot-top">
-      <div><strong>BIVEC Open Lab</strong> · Psicometría abierta para Latinoamérica y España</div>
-      <div class="foot-links">
-        <a href="../evaluacion/">Tests</a>
-        <a href="../colaborar/">Colaborar</a>
-        <a href="./">Impacto</a>
-        <a href="../nosotros/">Nosotros</a>
-        <a href="../app/">Mi cuenta</a>
-        <a href="https://github.com/bivecglobal" target="_blank" rel="noopener">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-          <span>GitHub</span>
+    <div class="foot-grid">
+      <div class="foot-about">
+        <a class="brand" href="../" aria-label="BIVEC Open Lab, inicio">
+          <span class="brand-parent">BIVEC</span>
+          <span class="brand-arm">Open Lab</span>
         </a>
+        <p>Psicometría abierta, validada y privada en español para Latinoamérica y España.</p>
+        <a class="foot-mail" href="mailto:somosbivec@gmail.com">somosbivec@gmail.com</a>
+      </div>
+
+      <div class="foot-col">
+        <h4>Plataforma</h4>
+        <a href="../evaluacion/">Catálogo de tests</a>
+        <a href="../test-big-five-es/">Test Big Five (BF-ES)</a>
+        <a href="../app/">Mi cuenta</a>
+      </div>
+
+      <div class="foot-col">
+        <h4>Comunidad</h4>
+        <a href="../colaborar/">Colaborar y tesis</a>
+        <a href="./">Impacto abierto</a>
+        <a href="../nosotros/">Nosotros</a>
+      </div>
+
+      <div class="foot-col">
+        <h4>Código abierto</h4>
+        <a href="https://github.com/bivecglobal" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>GitHub ↗</span>
+        </a>
+        <a href="../test-big-five-es/recursos.html">Documentación BF-ES</a>
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">Licencia CC BY-SA 4.0 ↗</a>
       </div>
     </div>
-    <div class="foot-colophon">
-      <span>Licencia abierta CC BY-SA 4.0 · Privacidad anónima · <a href="mailto:somosbivec@gmail.com">somosbivec@gmail.com</a></span>
-      <span><a href="https://zenodo.org/records/19300592" target="_blank" rel="noopener">Zenodo DOI</a> · <a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener">ORCID</a></span>
+
+    <div class="foot-bottom">
+      <span>© 2026 BIVEC Open Lab · Ciencia abierta</span>
+      <span>Privacidad anónima · Estándares AERA / APA / NCME e ITC</span>
     </div>
   </div>
 </footer>
