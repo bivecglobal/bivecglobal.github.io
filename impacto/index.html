@@ -10,8 +10,8 @@
   <meta property="og:site_name" content="BIVEC Open Lab">
   <meta property="og:title" content="Libro Mayor de Impacto Abierto — BIVEC Open Lab">
   <meta property="og:description" content="Transparencia metodológica, protocolos válidos en tiempo real, calculadora de costo evitado para facultades y registro abierto de adopciones.">
-  <meta property="og:url" content="https://bivecglobal.github.io/impacto/">
-  <link rel="canonical" href="https://bivecglobal.github.io/impacto/">
+  <meta property="og:url" content="https://somosbivec.com/impacto/">
+  <link rel="canonical" href="https://somosbivec.com/impacto/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -350,7 +350,7 @@
 </footer>
 
 <script>
-const API_BASE = "https://bivec-bfes-api.somosbivec.workers.dev";
+const API_BASE = "https://api.somosbivec.com";
 const PRICE_FLOOR = 3.50;
 const PRICE_REPORT = 18.00;
 const USE_LABELS = {
@@ -618,7 +618,7 @@ async function downloadDictamenPDF(btn) {
 
     doc.setDrawColor(...LINE); doc.line(16, 282, 194, 282);
     doc.setFontSize(7.4); doc.setTextColor(...MUTED);
-    doc.text("Libro Mayor público verificable: https://bivecglobal.github.io/impacto/", 16, 287);
+    doc.text("Libro Mayor público verificable: https://somosbivec.com/impacto/", 16, 287);
     doc.text("BIVEC Open Lab · Acceso Abierto", 194, 287, { align: "right" });
 
     doc.save(`BIVEC_Dictamen_Costo_Evitado_${n}p.pdf`);
