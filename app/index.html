@@ -151,10 +151,15 @@
     @media (max-width: 640px) {
       .filter-bar .btn-row { gap:0.35rem; flex-wrap:wrap; width:100%; }
       .filter-bar .pill-sm { padding:0 0.68rem; flex-shrink:0; }
-      .csort-menu { right:auto; left:0; }
+      .csort-menu { max-width:calc(100vw - 2rem); }
       .modal-box .btn-sm { min-height:42px; padding:0 0.95rem; }
       .eval-card-acts .btn { padding:0 0.55rem; font-size:0.8rem; }
     }
+    .mob-top-right { display:flex; align-items:center; gap:0.4rem; flex-shrink:0; }
+    .mob-portal-link { height:34px; padding:0 0.62rem; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--muted); font-size:0.77rem; font-weight:500; text-decoration:none; display:inline-flex; align-items:center; gap:0.28rem; white-space:nowrap; transition:border-color 0.14s, color 0.14s; }
+    .mob-portal-link:hover { border-color:var(--accent); color:var(--accent); }
+    .desk-portal-link { height:34px; padding:0 0.72rem; border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--muted); font-size:0.79rem; font-weight:500; text-decoration:none; display:inline-flex; align-items:center; gap:0.3rem; white-space:nowrap; transition:border-color 0.14s, color 0.14s; }
+    .desk-portal-link:hover { border-color:var(--accent); color:var(--accent); }
     .skel { background:linear-gradient(90deg, #f1f5f9 25%, #e6edf5 50%, #f1f5f9 75%); background-size:200% 100%; animation:bivecSkel 1.25s ease-in-out infinite; border-radius:8px; }
     @keyframes bivecSkel { 0% { background-position:200% 0; } 100% { background-position:-200% 0; } }
     .adv-disc { margin:0.1rem 0 0.75rem; border:1px solid var(--line); border-radius:8px; background:var(--bg); padding:0.52rem 0.75rem; font-size:0.8rem; color:var(--muted); }
@@ -402,17 +407,23 @@
   </div>
 </div>
 
-<!-- 2. BARRA MÓVIL LIMPIA (ESPACIO A LA IZQUIERDA + PERFIL A LA DERECHA) -->
+<!-- 2. BARRA MÓVIL LIMPIA (ESPACIO A LA IZQUIERDA + PORTAL Y PERFIL A LA DERECHA) -->
 <div id="mobTop" class="mob-top">
-  <button type="button" class="mob-ws-pill" style="padding:0 0.8rem;" onclick="openMobWsSheet()">
+  <button type="button" class="mob-ws-pill" style="padding:0 0.8rem;min-width:0;max-width:calc(100vw - 156px);" onclick="openMobWsSheet()">
     <span id="mobWsName">Mi espacio</span>
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
   </button>
-  <button type="button" class="mob-icon-btn" aria-label="Mi cuenta" onclick="openMobAccountSheet()">
-    <span id="mobAva" class="user-ava" aria-hidden="true">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
-    </span>
-  </button>
+  <div class="mob-top-right">
+    <a href="../" class="mob-portal-link" aria-label="Ir al portal BIVEC Open Lab (sin cerrar sesión)">
+      <span>Portal</span>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+    </a>
+    <button type="button" class="mob-icon-btn" aria-label="Mi cuenta" onclick="openMobAccountSheet()">
+      <span id="mobAva" class="user-ava" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
+      </span>
+    </button>
+  </div>
 </div>
 <div id="sideBackdrop" class="side-backdrop" onclick="closeMobileSidebar()"></div>
 
@@ -420,7 +431,7 @@
   <aside id="sidebar" class="sidebar">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;">
       <button type="button" onclick="goNav('inicio', null)" style="border:none;background:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;font:inherit;font-size:0.95rem;font-weight:700;color:var(--accent);letter-spacing:-0.015em;">
-        BIVEC <span style="font-weight:400;color:var(--muted);margin-left:0.28rem;">Open Lab</span>
+        BIVEC <span style="font-weight:400;color:var(--muted);margin-left:0.28rem;">Suite</span>
       </button>
       <button type="button" class="desk-toggle" style="height:28px;width:28px;padding:0;justify-content:center;" title="Ocultar menú lateral" aria-label="Ocultar menú lateral" onclick="toggleDesktopSidebar()">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
@@ -458,6 +469,10 @@
     </div>
 
     <div class="side-foot">
+      <a href="../" target="_blank" rel="noopener" class="nav-btn" style="text-decoration:none;margin-bottom:0.45rem;border:1px solid var(--line);background:#fff;justify-content:space-between;">
+        <span class="nav-l"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Portal Open Lab</span>
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--muted);"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+      </a>
       <button type="button" class="quota-card" style="width:100%;text-align:left;font-family:inherit;cursor:pointer;" onclick="openModal('planModal')">
         <div class="q-row"><span>1 a 1 (Individual)</span><strong style="color:var(--ink);">Ilimitado</strong></div>
         <div class="q-row"><span>Grupos</span><strong style="color:var(--ink);">Hasta 200</strong></div>
@@ -473,7 +488,6 @@
         </div>
       </div>
       <div style="display:flex;gap:0.85rem;flex-wrap:wrap;font-size:0.76rem;">
-        <a href="../" target="_blank" rel="noopener" style="color:var(--muted);text-decoration:underline;">Portal BIVEC ↗</a>
         <button type="button" onclick="logout()" style="border:none;background:none;padding:0;font:inherit;color:var(--err);cursor:pointer;text-decoration:underline;">Cerrar sesión</button>
       </div>
     </div>
@@ -484,9 +498,12 @@
       <div class="desk-expand-bar">
         <div style="display:flex;align-items:center;gap:0.85rem;">
           <button type="button" class="desk-toggle" title="Mostrar menú lateral" onclick="toggleDesktopSidebar()">☰ Menú</button>
-          <span style="font-size:0.92rem;font-weight:700;color:var(--accent);letter-spacing:-0.015em;">BIVEC <span style="font-weight:400;color:var(--muted);">Open Lab</span></span>
+          <span style="font-size:0.92rem;font-weight:700;color:var(--accent);letter-spacing:-0.015em;">BIVEC <span style="font-weight:400;color:var(--muted);">Suite</span></span>
         </div>
-        <button type="button" class="btn btn-sm" style="min-height:36px;" onclick="openNewEvalModal()">+ Nueva evaluación</button>
+        <div style="display:flex;align-items:center;gap:0.5rem;">
+          <a href="../" target="_blank" rel="noopener" class="desk-portal-link" title="Abrir el portal público BIVEC Open Lab">Portal <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+          <button type="button" class="btn btn-sm" style="min-height:36px;" onclick="openNewEvalModal()">+ Nueva evaluación</button>
+        </div>
       </div>
       <div id="mainArea"></div>
     </main>
@@ -1171,6 +1188,7 @@ function openMobFolderSheet(id) {
   if (!p) return;
   openMobSheet(`
     <div class="sheet-title">Carpeta: ${esc(p.name)}</div>
+    <button type="button" class="sheet-btn" onclick="closeMobSheet();openAddToFolderModal('${esc(id)}')">Agregar evaluaciones existentes</button>
     <button type="button" class="sheet-btn" onclick="closeMobSheet();renameProject('${esc(id)}')">Renombrar carpeta</button>
     <button type="button" class="sheet-btn danger" onclick="closeMobSheet();deleteProject('${esc(id)}')">Eliminar carpeta</button>
   `);
@@ -1696,12 +1714,10 @@ function renderMain() {
   el.innerHTML = `
     ${mobRailHtml}
     <div class="page-head">
-      <div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;width:100%;justify-content:space-between;">
-        <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;">
-          <h1>${proj ? esc(proj.name) : esc(ws.name)}</h1>
-          ${proj ? `<button type="button" class="btn btn-ghost btn-sm more-btn" style="min-height:36px;width:36px;" title="Opciones de carpeta" aria-label="Opciones de carpeta" onclick="openMobFolderSheet('${esc(proj.id)}')">⋯</button>` : ""}
-        </div>
-        ${proj ? `<button type="button" class="btn btn-soft btn-sm" style="min-height:36px;" title="Seleccionar evaluaciones ya creadas para guardarlas en esta carpeta" onclick="openAddToFolderModal('${esc(proj.id)}')">+ Agregar existentes</button>` : ""}
+      <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;">
+        <h1>${proj ? esc(proj.name) : esc(ws.name)}</h1>
+        ${proj && canAssignExisting ? `<button type="button" class="btn btn-soft btn-sm" style="min-height:36px;width:36px;padding:0;" title="Agregar evaluaciones existentes a esta carpeta" aria-label="Agregar evaluaciones existentes a esta carpeta" onclick="openAddToFolderModal('${esc(proj.id)}')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10v6"/><path d="M9 13h6"/><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></button>` : ""}
+        ${proj ? `<button type="button" class="btn btn-ghost btn-sm more-btn" style="min-height:36px;width:36px;" title="Opciones de carpeta" aria-label="Opciones de carpeta" onclick="openMobFolderSheet('${esc(proj.id)}')">⋯</button>` : ""}
       </div>
     </div>
     <div class="summary-strip">${baseList.length} ${baseList.length === 1 ? "evaluación" : "evaluaciones"} · ${totResp} ${totResp === 1 ? "respuesta" : "respuestas"}</div>
@@ -1715,7 +1731,19 @@ function toggleSortDrop(ev) {
   if (!el) return;
   const on = el.classList.toggle("open");
   const btn = el.querySelector(".csort-btn");
+  const menu = el.querySelector(".csort-menu");
   if (btn) btn.setAttribute("aria-expanded", on ? "true" : "false");
+  if (on && btn && menu) {
+    const r = btn.getBoundingClientRect();
+    const mw = Math.max(menu.offsetWidth || 168, 168);
+    if (r.right - mw < 12) {
+      menu.style.left = "0";
+      menu.style.right = "auto";
+    } else {
+      menu.style.right = "0";
+      menu.style.left = "auto";
+    }
+  }
 }
 function pickEvalSort(val, lbl) {
   sortBy = val;
