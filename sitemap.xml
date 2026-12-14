@@ -1,10 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://somosbivec.com/</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/big-five/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/big-five/img/modelo-big-five-ocean-30-facetas.webp</image:loc>
+      <image:title>Modelo Big Five (OCEAN): 5 Factores y 30 Facetas en español</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/big-five/img/curva-puntuaciones-t-big-five-bfes.webp</image:loc>
+      <image:title>Interpretación de puntuaciones T (M = 50, DE = 10) del Test Big Five BF-ES</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/big-five/img/informe-pdf-test-big-five-bfes.webp</image:loc>
+      <image:title>Ejemplo de informe PDF A4 gratuito del Test Big Five BF-ES con 30 facetas</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/evaluacion/</loc>

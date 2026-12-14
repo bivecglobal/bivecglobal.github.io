@@ -2,6 +2,7 @@
 
 - Organización matriz: BIVEC
 - Laboratorio abierto: BIVEC Open Lab (https://somosbivec.com/)
+- Guía conceptual del modelo Big Five (OCEAN · 30 facetas): https://somosbivec.com/big-five/
 - Dirección científica: Jaime Alexander Imbaquingo Castro (ORCID: https://orcid.org/0009-0001-3526-946X · Google Scholar: https://scholar.google.com/citations?user=mNEt-mgAAAAJ)
 - Repositorio oficial de código: https://github.com/bivecglobal
 - Registro Zenodo (BF-ES v1.3.0): https://doi.org/10.5281/zenodo.25072172

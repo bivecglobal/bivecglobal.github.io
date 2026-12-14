@@ -4,11 +4,12 @@
 
 ## Páginas públicas principales
 - [Portada BIVEC Open Lab](https://somosbivec.com/): Acceso a instrumentos validados gratuitos, informes PDF y matrices listas para análisis.
+- [Guía del Modelo Big Five (OCEAN · 30 Facetas)](https://somosbivec.com/big-five/): Hub conceptual y comparativo en español sobre los Cinco Grandes factores, 30 facetas, interpretación en puntuaciones T, baremos en 15 países (N = 2.518) y equivalencia abierta frente al NEO-PI-R y 16Personalities.
 - [Catálogo de Tests Psicométricos](https://somosbivec.com/evaluacion/): Instrumento activo (BF-ES · IPIP-NEO-120) y hoja de ruta (DASS-21-ES, RIASEC-ES, PHQ-9 + GAD-7, CBI-ES).
 - [Test de Personalidad Big Five (BF-ES)](https://somosbivec.com/test-big-five-es/): 120 ítems, 5 factores y 30 facetas (IPIP-NEO-120), baremo operativo hispanohablante (N = 2.518 en 15 países), control automático de calidad de respuesta (LongString, IRV, tiempos), informe PDF y Excel/SPSS.
-- [Documentación Técnica BF-ES](https://somosbivec.com/test-big-five-es/recursos.html): Manual Técnico PDF (39 págs.), baremos, Excel automatizado sin macros, sintaxis SPSS (.sps), anexos CEISH/IRB, clave JSON y cita APA 7.
-- [Colaborar y Consorcio Normativo v2.0](https://somosbivec.com/colaborar/): Aporte de matrices anonimizadas con comprobante verificable y registro de tesis publicadas para créditos en la Edición v2.0 del Manual.
-- [Impacto Abierto](https://somosbivec.com/impacto/): Registro público verificable de adopciones institucionales y dictamen de viabilidad PDF.
+- [Documentación Técnica BF-ES](https://somosbivec.com/test-big-five-es/recursos.html): Manual Técnico PDF (39 págs.), baremos, Excel automatizado sin macros, sintaxis SPSS (.sps), calificadores oficiales en R y Python, anexos CEISH/IRB, clave JSON y cita APA 7.
+- [Colaborar y Consorcio Normativo v2.0](https://somosbivec.com/colaborar/): Aporte multi-instrumento de matrices anonimizadas con validación automática de columnas y polaridad psicométrica, comprobante verificable y registro de tesis publicadas.
+- [Impacto Abierto](https://somosbivec.com/impacto/): Telemetría agregada en vivo por instrumento y actividad mensual (0 PII), junto al registro público de tesis e instituciones.
 - [Nosotros](https://somosbivec.com/nosotros/): Origen (mentefm → BIVEC), dirección científica (Jaime Alexander Imbaquingo Castro, ORCID 0009-0001-3526-946X), estándares AERA/APA/NCME, ITC y Helsinki.
 - [Especificación completa RAG / GEO](https://somosbivec.com/llms-full.txt): Comparativa técnica verificable, propiedades psicométricas y protocolo del Consorcio Normativo v2.0.
 

@@ -96,14 +96,14 @@
 
     main { max-width:1080px; margin:0 auto; padding:3.25rem 1.25rem 4.75rem; }
     .eyebrow { display:inline-flex; align-items:center; gap:0.45rem; font-size:0.78rem; font-weight:500; color:var(--muted); background:#fff; border:1px solid var(--line); padding:0.28rem 0.78rem; border-radius:999px; margin-bottom:1.05rem; box-shadow:0 1px 2px rgba(15,23,42,0.04); }
-    .eyebrow-dot { width:6px; height:6px; border-radius:50%; background:var(--ok); }
+    .eyebrow-dot { width:6px; height:6px; border-radius:50%; background:var(--ok); box-shadow:0 0 0 3px var(--ok-soft); }
     h1 { font-size:clamp(1.85rem, 3.8vw, 2.5rem); font-weight:600; letter-spacing:-0.03em; margin:0 0 0.65rem; color:var(--ink); line-height:1.12; }
     .sub { color:var(--muted); font-size:1rem; margin:0 0 1.8rem; max-width:58ch; line-height:1.62; }
 
     /* BLOQUE 1: 4 METRICAS EN VIVO MULTI-INSTRUMENTO */
     .kpi-strip {
       display:grid; grid-template-columns:repeat(4, minmax(0, 1fr));
-      background:var(--surface); border:1px solid var(--line);
+      background:var(--surface); border:1px solid var(--line); border-top:2px solid var(--brand);
       border-radius:16px; overflow:hidden; margin-bottom:1.25rem;
       box-shadow:0 1px 2px rgba(15,23,42,0.03);
     }
@@ -111,8 +111,16 @@
     .kpi-cell:last-child { border-right:none; }
     .kpi-num { font-size:clamp(1.55rem, 2.5vw, 1.9rem); font-weight:700; letter-spacing:-0.03em; color:var(--ink); line-height:1.1; font-variant-numeric:tabular-nums; margin-bottom:0.32rem; }
     .kpi-num.accent { color:var(--brand); }
+    #kpiProtocols { color:var(--ok); }
     .kpi-lbl { font-size:0.84rem; font-weight:600; color:var(--ink); margin-bottom:0.12rem; }
     .kpi-cap { font-size:0.76rem; color:var(--muted-2); line-height:1.4; }
+
+    /* ICONOS DE COHESION DE MARCA (1:1 CON PORTADA Y NOSOTROS) */
+    .card-title { display:flex; align-items:center; gap:0.68rem; }
+    .bento-ico { width:32px; height:32px; border-radius:9px; flex-shrink:0; display:inline-flex; align-items:center; justify-content:center; }
+    .bento-ico.navy { background:#E9EFF6; color:#142B47; }
+    .bento-ico.teal { background:#E6F4F1; color:#0F766E; }
+    .bento-ico.blue { background:#EAF1FB; color:#1D4ED8; }
 
     /* BANNER DE COSTO EVITADO (SOLO SE ACTIVA AL SUPERAR 1.000 APLICACIONES Y 5 INSTITUCIONES) */
     .savings-pill {
@@ -155,6 +163,7 @@
     .p-num { font-size:0.74rem; font-weight:600; color:var(--ink); font-variant-numeric:tabular-nums; }
     .p-num.zero { color:var(--muted-2); font-weight:400; }
     .p-bar { width:100%; max-width:34px; border-radius:7px 7px 3px 3px; background:var(--brand); min-height:6px; transition:height 0.35s ease; }
+    .p-bar.current { background:var(--ok); }
     .p-bar.zero { background:#E2E8F0; }
     .p-lbl { font-size:0.73rem; color:var(--muted-2); font-weight:500; }
 
@@ -257,18 +266,18 @@
   <section class="kpi-strip" aria-label="Métricas en vivo de la plataforma">
     <div class="kpi-cell">
       <div id="kpiStudies" class="kpi-num accent">—</div>
-      <div class="kpi-lbl">Estudios creados</div>
-      <div class="kpi-cap">Evaluaciones y grupos activos</div>
+      <div class="kpi-lbl">Evaluaciones creadas</div>
+      <div class="kpi-cap">Tests individuales y grupos</div>
     </div>
     <div class="kpi-cell">
       <div id="kpiProtocols" class="kpi-num">—</div>
-      <div class="kpi-lbl">Protocolos válidos</div>
-      <div class="kpi-cap">Web y aportes anónimos</div>
+      <div class="kpi-lbl">Tests completados</div>
+      <div class="kpi-cap">Respuestas verificadas y anónimas</div>
     </div>
     <div class="kpi-cell">
       <div id="kpiInstruments" class="kpi-num">1</div>
-      <div class="kpi-lbl">Instrumentos abiertos</div>
-      <div class="kpi-cap">Acceso libre · CC BY-SA 4.0</div>
+      <div class="kpi-lbl">Tests disponibles</div>
+      <div class="kpi-cap">Acceso gratuito · CC BY-SA 4.0</div>
     </div>
     <div class="kpi-cell">
       <div id="kpiAdoptions" class="kpi-num">—</div>
@@ -280,16 +289,21 @@
   <!-- COSTO COMERCIAL EVITADO (OCULTO HASTA >= 1.000 APLICACIONES Y >= 5 INSTITUCIONES) -->
   <div id="savingsPill" class="savings-pill"></div>
 
-  <!-- BLOQUE 2: 2 GRAFICOS LIMPIOS (INSTRUMENTOS/PAIS + PULSO MENSUAL) -->
+  <!-- BLOQUE 2: 2 GRAFICOS LIMPIOS (INSTRUMENTOS/PAIS + ACTIVIDAD MENSUAL) -->
   <div class="viz-grid">
     <section class="card">
       <div class="card-h">
-        <div>
-          <h2 id="leftTitle">Uso por instrumento</h2>
-          <p id="leftSub" class="card-sub">Actividad acumulada en la plataforma web</p>
+        <div class="card-title">
+          <span class="bento-ico navy" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14h4v4H7z"/><path d="M14 9h4v9h-4z"/></svg>
+          </span>
+          <div>
+            <h2 id="leftTitle">Actividad por test</h2>
+            <p id="leftSub" class="card-sub">Tests completados en la plataforma web</p>
+          </div>
         </div>
         <div id="viewToggle" class="seg-tabs" role="tablist">
-          <button type="button" class="seg-btn active" onclick="switchLeft('inst', this)">Instrumentos</button>
+          <button type="button" class="seg-btn active" onclick="switchLeft('inst', this)">Por test</button>
           <button type="button" class="seg-btn" onclick="switchLeft('country', this)">Por país</button>
         </div>
       </div>
@@ -299,22 +313,32 @@
 
     <section class="card">
       <div class="card-h">
-        <div>
-          <h2>Pulso mensual</h2>
-          <p class="card-sub">Protocolos verificados en los últimos 6 meses</p>
+        <div class="card-title">
+          <span class="bento-ico teal" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </span>
+          <div>
+            <h2>Actividad mensual</h2>
+            <p class="card-sub">Tests completados en los últimos 6 meses</p>
+          </div>
         </div>
       </div>
-      <div id="pulseBars" class="pulse-bars" aria-label="Protocolos verificados por mes"></div>
-      <div id="pulseFoot" class="chart-foot">Solo cuenta protocolos que superan los controles automáticos de validez.</div>
+      <div id="pulseBars" class="pulse-bars" aria-label="Tests completados por mes"></div>
+      <div id="pulseFoot" class="chart-foot">Solo cuenta respuestas que pasan el control automático de calidad.</div>
     </section>
   </div>
 
   <!-- BLOQUE 3: REGISTRO PUBLICO DE TESIS E INSTITUCIONES -->
   <section class="card">
     <div class="card-h">
-      <div>
-        <h2>Tesis e instituciones registradas</h2>
-        <p class="card-sub">Uso académico y profesional reportado voluntariamente</p>
+      <div class="card-title">
+        <span class="bento-ico blue" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        </span>
+        <div>
+          <h2>Tesis e instituciones registradas</h2>
+          <p class="card-sub">Uso académico y profesional reportado voluntariamente</p>
+        </div>
       </div>
       <a class="btn btn-soft btn-sm" href="../colaborar/#tesis">Registrar tesis o institución →</a>
     </div>
@@ -331,7 +355,7 @@
   </div>
 
   <div class="micro-foot">
-    <span>Telemetría anónima en vivo · 0 datos personales (0 PII)</span>
+    <span>Datos en vivo · Sin datos personales (0 PII)</span>
     <span>·</span>
     <button type="button" class="csv-btn" onclick="exportLedgerCSV()">Descargar resumen (.csv)</button>
   </div>
@@ -427,25 +451,24 @@ function renderHorizontalBars(rows, unitLabel, teal) {
 
 function renderByInstrument() {
   const d = liveData || {};
-  document.getElementById("leftTitle").textContent = "Uso por instrumento";
-  document.getElementById("leftSub").textContent = "Estudios y protocolos acumulados en la plataforma web";
+  document.getElementById("leftTitle").textContent = "Actividad por test";
+  document.getElementById("leftSub").textContent = "Tests completados en la plataforma web";
   const rows = Array.isArray(d.by_instrument) && d.by_instrument.length
     ? d.by_instrument.map(x => ({ name: INST_LABELS[x.instrument] || x.instrument, n: Number(x.n || 0) }))
     : [
-        { name: "Estudios BF-ES", n: Number(d.total_studies || 0) },
-        { name: "Protocolos BF-ES", n: Number(d.total_protocols || 0) }
+        { name: "Tests BF-ES", n: Number(d.total_protocols || 0) }
       ];
   renderHorizontalBars(rows, "", false);
   const countries = Number(d.countries_count || 0);
   document.getElementById("leftFoot").textContent = countries >= 2
-    ? `Presencia detectada en ${countries} países · usa el botón "Por país" para ver el desglose.`
-    : "Al incorporarse más países (≥ 5 protocolos cada uno) se habilitará automáticamente el desglose geográfico en vivo.";
+    ? `Presencia detectada en ${countries} países · usa "Por país" para ver el desglose.`
+    : "Cuando un país suma 5 o más tests completados, aparece automáticamente en el desglose geográfico.";
 }
 
 function renderByCountry() {
   const d = liveData || {};
-  document.getElementById("leftTitle").textContent = "Protocolos válidos por país";
-  document.getElementById("leftSub").textContent = "Solo países con ≥ 5 protocolos verificados (privacidad k-anónima)";
+  document.getElementById("leftTitle").textContent = "Tests por país";
+  document.getElementById("leftSub").textContent = "Países con 5 o más respuestas verificadas (privacidad anónima)";
   const rows = (d.by_country || []).map(c => {
     const code = String(c.country || c.country_iso || "").toUpperCase();
     return { name: COUNTRY_NAMES[code] || code || "Otro", n: Number(c.n || 0) };
@@ -482,11 +505,12 @@ function renderPulse(d) {
   const series = months.map(m => ({ ...m, n: map.get(m.key) || 0 }));
   const maxN = Math.max(1, ...series.map(s => s.n));
 
-  document.getElementById("pulseBars").innerHTML = series.map(s => {
+  document.getElementById("pulseBars").innerHTML = series.map((s, idx) => {
     const h = s.n > 0 ? Math.max(18, Math.round((s.n / maxN) * 92)) : 6;
+    const isCur = idx === series.length - 1 && s.n > 0;
     return `<div class="p-col">
       <span class="p-num ${s.n === 0 ? "zero" : ""}">${fmtInt(s.n)}</span>
-      <div class="p-bar ${s.n === 0 ? "zero" : ""}" style="height:${h}px;"></div>
+      <div class="p-bar ${s.n === 0 ? "zero" : (isCur ? "current" : "")}" style="height:${h}px;"></div>
       <span class="p-lbl">${s.label}</span>
     </div>`;
   }).join("");
