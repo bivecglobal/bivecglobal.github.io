@@ -108,17 +108,22 @@
     .ok-msg { color:var(--ok); font-size:0.8rem; margin:0.5rem 0 0; min-height:1.1rem; }
 
     button, a, summary { -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+    a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline:none; }
     .btn, .f-chip, .pill-sm, .mob-nav-btn, .mob-ws-pill, .sheet-btn, .mob-fab { transition:transform 0.1s cubic-bezier(0.2, 0, 0, 1), background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease; }
     .btn:active:not(:disabled), .f-chip:active, .pill-sm:active, .mob-ws-pill:active, .mob-fab:active { transform:scale(0.975); }
     .btn { display:inline-flex; align-items:center; justify-content:center; gap:0.42rem; min-height:40px; padding:0 1.05rem; border-radius:8px; font-size:0.85rem; font-weight:500; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; font-family:inherit; white-space:nowrap; }
-    .btn:hover { background:var(--accent-h); }
     .btn:disabled { opacity:0.55; cursor:wait; }
     .btn-soft { background:#edf3fa; color:var(--accent); border-color:rgba(30,58,95,0.14); font-weight:600; }
-    .btn-soft:hover { background:#dfe9f5; border-color:rgba(30,58,95,0.25); color:var(--accent-h); }
     .btn-ghost { background:#fff; color:#334155; border-color:rgba(15,23,42,0.12); }
-    .btn-ghost:hover { border-color:var(--accent); color:var(--accent); background:var(--subtle); }
     .btn-sm { min-height:34px; padding:0 0.78rem; font-size:0.8rem; }
     .btn-full { width:100%; }
+    @media (hover:hover) and (pointer:fine) {
+      .btn:hover { background:var(--accent-h); }
+      .btn-soft:hover { background:#dfe9f5; border-color:rgba(30,58,95,0.25); color:var(--accent-h); }
+      .btn-ghost:hover { border-color:var(--accent); color:var(--accent); background:var(--subtle); }
+      .mob-fab:hover { background:var(--accent-h); }
+      .eval-card-acts .more-btn:hover { background:var(--subtle); color:var(--ink); }
+    }
     .err-msg { color:var(--err); font-size:0.8rem; margin:0.5rem 0 0; min-height:1.1rem; }
     .skel { background:linear-gradient(90deg, #f1f5f9 25%, #e6edf5 50%, #f1f5f9 75%); background-size:200% 100%; animation:bivecSkel 1.25s ease-in-out infinite; border-radius:8px; }
     @keyframes bivecSkel { 0% { background-position:200% 0; } 100% { background-position:-200% 0; } }
@@ -489,6 +494,21 @@
 <!-- NOTIFICACIÓN TOAST GLOBAL -->
 <div id="appToast" class="toast-pill" role="status" aria-live="polite"></div>
 
+<!-- DIÁLOGO PROPIO DE CONFIRMACIÓN / RENOMBRE (SIN POPUPS NATIVOS DEL NAVEGADOR) -->
+<div id="appDialogModal" class="modal-bg" role="dialog" aria-modal="true" onclick="if(event.target===this)resolveAppDialog(null)">
+  <div class="modal-box" style="max-width:410px;">
+    <h2 id="dlgTitle" style="margin:0 0 0.35rem;font-size:1.05rem;">Confirmar</h2>
+    <p id="dlgMsg" style="margin:0 0 1rem;font-size:0.85rem;color:var(--muted);line-height:1.5;"></p>
+    <div id="dlgInputWrap" class="field" style="display:none;margin-bottom:1rem;">
+      <input id="dlgInput" type="text" maxlength="80" placeholder="">
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.55rem;">
+      <button type="button" class="btn btn-ghost" style="min-height:44px;" onclick="resolveAppDialog(null)">Cancelar</button>
+      <button id="dlgOkBtn" type="button" class="btn" style="min-height:44px;" onclick="submitAppDialog()">Confirmar</button>
+    </div>
+  </div>
+</div>
+
 <!-- MODAL: NUEVA EVALUACIÓN (2 PASOS LIMPIOS: CREAR -> ENLACE LISTO) -->
 <div id="evalModal" class="modal-bg" onclick="if(event.target===this)closeModal('evalModal')">
   <div class="modal-box">
@@ -553,6 +573,7 @@
             <button type="button" class="seg-opt" data-v="clinica" onclick="pickSeg('evPurposeGrid','evPurpose',this)">Clínica</button>
             <button type="button" class="seg-opt" data-v="general" onclick="pickSeg('evPurposeGrid','evPurpose',this)">Otro</button>
           </div>
+          <input id="evPurposeOther" type="text" maxlength="80" placeholder="Especifica el ámbito (ej. Coaching, taller, peritaje)" style="display:none;margin-top:0.5rem;">
         </div>
         <p style="margin:0 0 0.6rem;font-size:0.77rem;color:var(--muted);line-height:1.45;">Al terminar, cada participante verá solo un comprobante de envío. Hasta 200 respuestas · <button type="button" onclick="openModal('planModal')" style="border:none;background:none;padding:0;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;">Ampliar cupo</button></p>
         <details id="evAdvOpts" class="adv-disc">
@@ -794,14 +815,20 @@ function toggleDesktopSidebar() {
   try { localStorage.setItem(SIDE_KEY, isCol ? "1" : "0"); } catch(e) {}
 }
 
+function syncEvPurposeOther(val) {
+  const oth = document.getElementById("evPurposeOther");
+  if (oth) oth.style.display = (val === "general" || val === "otro") ? "block" : "none";
+}
 function pickSeg(gridId, inputId, btn) {
   document.querySelectorAll(`#${gridId} .seg-opt`).forEach(b => b.classList.remove("active"));
   btn.classList.add("active");
   document.getElementById(inputId).value = btn.dataset.v;
+  if (inputId === "evPurpose") syncEvPurposeOther(btn.dataset.v);
 }
 function setSegVal(gridId, inputId, val) {
   document.getElementById(inputId).value = String(val);
   document.querySelectorAll(`#${gridId} .seg-opt`).forEach(b => b.classList.toggle("active", b.dataset.v === String(val)));
+  if (inputId === "evPurpose") syncEvPurposeOther(String(val));
 }
 
 function toggleCSelect(ev, id) {
@@ -953,7 +980,51 @@ function showToast(msg, isErr) {
   clearTimeout(_toastTimer);
   _toastTimer = setTimeout(() => el.classList.remove("show"), 2700);
 }
+let _dlgResolve = null;
+let _dlgMode = "confirm";
+function appConfirm(opts) {
+  opts = opts || {};
+  _dlgMode = "confirm";
+  document.getElementById("dlgTitle").textContent = opts.title || "Confirmar acción";
+  document.getElementById("dlgMsg").textContent = opts.message || "";
+  document.getElementById("dlgInputWrap").style.display = "none";
+  const ok = document.getElementById("dlgOkBtn");
+  ok.textContent = opts.okText || "Confirmar";
+  ok.style.background = opts.danger ? "#991b1b" : "var(--accent)";
+  ok.style.borderColor = opts.danger ? "#991b1b" : "var(--accent)";
+  document.activeElement?.blur?.();
+  document.getElementById("appDialogModal").classList.add("open");
+  return new Promise(res => { _dlgResolve = res; });
+}
+function appPrompt(opts) {
+  opts = opts || {};
+  _dlgMode = "prompt";
+  document.getElementById("dlgTitle").textContent = opts.title || "Editar";
+  document.getElementById("dlgMsg").textContent = opts.message || "";
+  const wrap = document.getElementById("dlgInputWrap");
+  const inp = document.getElementById("dlgInput");
+  wrap.style.display = "block";
+  inp.value = opts.value || "";
+  inp.placeholder = opts.placeholder || "";
+  const ok = document.getElementById("dlgOkBtn");
+  ok.textContent = opts.okText || "Guardar";
+  ok.style.background = "var(--accent)";
+  ok.style.borderColor = "var(--accent)";
+  document.getElementById("appDialogModal").classList.add("open");
+  setTimeout(() => { inp.focus(); inp.select(); }, 80);
+  return new Promise(res => { _dlgResolve = res; });
+}
+function submitAppDialog() {
+  if (_dlgMode === "prompt") resolveAppDialog(document.getElementById("dlgInput").value);
+  else resolveAppDialog(true);
+}
+function resolveAppDialog(val) {
+  document.getElementById("appDialogModal")?.classList.remove("open");
+  if (_dlgResolve) { const r = _dlgResolve; _dlgResolve = null; r(val); }
+}
+
 function openMobSheet(html) {
+  document.activeElement?.blur?.();
   const b = document.getElementById("mobSheetBody");
   const s = document.getElementById("mobSheet");
   if (!b || !s) return;
@@ -1146,8 +1217,10 @@ async function submitAuth(e) {
     document.getElementById("authPass").value = "";
     setToken(data.token);
     clearMeCache();
-    await loadMe({ rethrow: true });
-    showToast(authMode === "register" ? "Cuenta creada correctamente" : "Sesión iniciada");
+    const resMe = await loadMe({ rethrow: true, fromAuth: true });
+    const synced = resMe && resMe.syncedCount ? resMe.syncedCount : 0;
+    const baseMsg = authMode === "register" ? "Cuenta creada" : "Sesión iniciada";
+    showToast(synced > 0 ? `${baseMsg} · ${synced === 1 ? "1 evaluación sincronizada" : synced + " evaluaciones sincronizadas"}` : baseMsg);
   } catch (ex) {
     err.textContent = ex.message || "No se pudo iniciar sesión.";
   } finally {
@@ -1213,6 +1286,7 @@ async function loadMe(opts = {}) {
       }
     } catch(e) {}
   }
+  let syncedCount = 0;
   try {
     // Reclamación segura y paralela (solo elimina de almacenamiento tras éxito o 404/401/409)
     try {
@@ -1239,12 +1313,11 @@ async function loadMe(opts = {}) {
       }
       if (tasks.length) {
         const doneCodes = new Set();
-        let okClaimed = 0;
         const settled = await Promise.allSettled(tasks.map(t =>
           api("/api/studies/claim", { method: "POST", body: JSON.stringify({ code: t.code, admin_key: t.key }) })
         ));
         settled.forEach((r, i) => {
-          if (r.status === "fulfilled") { doneCodes.add(tasks[i].code); okClaimed++; }
+          if (r.status === "fulfilled") { doneCodes.add(tasks[i].code); syncedCount++; }
           else if ([401, 404, 409].includes(r.reason?.status)) doneCodes.add(tasks[i].code);
         });
         if (pend && doneCodes.has(pend.code)) sessionStorage.removeItem("bivec:pending_claim");
@@ -1254,8 +1327,8 @@ async function loadMe(opts = {}) {
           if (remaining.length) localStorage.setItem("bfes_guest_studies_v1", JSON.stringify(remaining));
           else localStorage.removeItem("bfes_guest_studies_v1");
         }
-        if (okClaimed > 0) {
-          showToast(okClaimed === 1 ? "Evaluación guardada en tu cuenta" : `${okClaimed} evaluaciones guardadas en tu cuenta`);
+        if (syncedCount > 0 && !opts.fromAuth) {
+          showToast(syncedCount === 1 ? "Sincronizado: 1 evaluación guardada en la nube" : `Sincronizado: ${syncedCount} evaluaciones guardadas en la nube`);
         }
       }
     } catch(e) {}
@@ -1273,6 +1346,7 @@ async function loadMe(opts = {}) {
       try { history.replaceState(null, "", location.pathname); } catch(e) {}
       openNewEvalModal(qNew);
     }
+    return { syncedCount };
   } catch (e) {
     if (e?.status === 401) {
       setToken("");
@@ -1299,7 +1373,7 @@ function toggleWsMenu(ev) {
 function openNewWsModal() {
   document.getElementById("wsPop")?.classList.remove("open");
   if ((state?.workspaces?.length || 0) >= 3 && state?.active_workspace?.plan !== "pro") {
-    alert("En Acceso abierto puedes tener hasta 3 espacios (por ejemplo: Personal, Consultorio y Centro educativo). Para más espacios institucionales, revisa Opciones institucionales.");
+    showToast("Límite de 3 espacios en Acceso abierto");
     openModal("planModal");
     return;
   }
@@ -1652,12 +1726,13 @@ async function claimLocalStudy(btn) {
     localStorage.removeItem("bfes_last_study_v1");
     await loadMe();
   } catch (e) {
-    alert(e.message || "No se pudo guardar.");
+    showToast(e.message || "No se pudo guardar.", true);
     btn.disabled = false; btn.textContent = "Guardar aquí";
   }
 }
 
 function openModal(id) {
+  document.activeElement?.blur?.();
   document.querySelectorAll(".modal-bg.open").forEach(m => m.classList.remove("open"));
   closeMobileSidebar();
   const el = document.getElementById(id);
@@ -1679,6 +1754,8 @@ function resetEvalModalForm() {
   document.getElementById("evReadyStep").style.display = "none";
   document.getElementById("evErr").textContent = "";
   document.getElementById("evName").value = "";
+  const oth = document.getElementById("evPurposeOther");
+  if (oth) { oth.value = ""; oth.style.display = "none"; }
   document.getElementById("evShowRes").checked = false;
   const adv = document.getElementById("evAdvOpts");
   if (adv) adv.open = false;
@@ -1808,7 +1885,13 @@ async function createProject(btn) {
 async function renameProject(id) {
   const pObj = (state?.projects || []).find(p => p.id === id);
   const currentName = pObj ? pObj.name : "";
-  const next = prompt("Nuevo nombre para la carpeta:", currentName);
+  const next = await appPrompt({
+    title: "Renombrar carpeta",
+    message: "Escribe el nuevo nombre para esta carpeta.",
+    value: currentName,
+    placeholder: "Nombre de la carpeta",
+    okText: "Guardar"
+  });
   if (!next || next.trim().length < 2 || next.trim() === currentName) return;
   try {
     await api(`/api/projects/${id}`, { method: "PATCH", body: JSON.stringify({ name: next.trim() }) });
@@ -1821,7 +1904,13 @@ async function renameProject(id) {
 }
 
 async function deleteProject(id) {
-  if (!confirm("¿Eliminar esta carpeta? Las evaluaciones se conservarán en Todas.")) return;
+  const ok = await appConfirm({
+    title: "Eliminar carpeta",
+    message: "La carpeta se eliminará, pero todas sus evaluaciones seguirán seguras en Todas.",
+    okText: "Eliminar",
+    danger: true
+  });
+  if (!ok) return;
   try {
     await api(`/api/projects/${id}`, { method: "DELETE" });
     if (state) {
@@ -1939,6 +2028,8 @@ window.addEventListener("scroll", closeRowMenu, true);
 
 function openRowMenu(ev, code) {
   ev.stopPropagation();
+  ev.currentTarget?.blur?.();
+  document.activeElement?.blur?.();
   const s = (state?.studies || []).find(x => x.code === code);
   if (!s) return;
   const isInd = /^IND-/i.test(s.code);
@@ -2023,7 +2114,14 @@ async function quickToggleOpen(code, nextOpen) {
 }
 
 async function quickDeleteEval(code) {
-  if (!confirm(`¿Eliminar definitivamente la evaluación ${code} y sus respuestas? Esta acción no se puede deshacer.`)) return;
+  const sObj = (state?.studies || []).find(x => x.code === code);
+  const ok = await appConfirm({
+    title: "Eliminar evaluación",
+    message: `Se eliminará "${sObj?.title || code}" junto con sus respuestas. Esta acción no se puede deshacer.`,
+    okText: "Eliminar",
+    danger: true
+  });
+  if (!ok) return;
   try {
     await api(`/api/studies/${encodeURIComponent(code)}`, { method: "DELETE" });
     if (state) { state.studies = (state.studies || []).filter(x => x.code !== code); saveMeCache(); }
@@ -2034,7 +2132,14 @@ async function quickDeleteEval(code) {
 
 async function deleteEvalFromModal(btn) {
   if (!editingCode) return;
-  if (!confirm(`¿Eliminar definitivamente la evaluación ${editingCode} y sus respuestas?`)) return;
+  const sObj = (state?.studies || []).find(x => x.code === editingCode);
+  const ok = await appConfirm({
+    title: "Eliminar evaluación",
+    message: `Se eliminará "${sObj?.title || editingCode}" junto con sus respuestas. Esta acción no se puede deshacer.`,
+    okText: "Eliminar",
+    danger: true
+  });
+  if (!ok) return;
   btn.disabled = true;
   try {
     await api(`/api/studies/${encodeURIComponent(editingCode)}`, { method: "DELETE" });
