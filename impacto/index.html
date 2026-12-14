@@ -118,7 +118,7 @@
     .kpi-cell:last-child { border-right:none; }
     .kpi-num { font-size:clamp(1.55rem, 2.5vw, 1.9rem); font-weight:700; letter-spacing:-0.03em; color:var(--ink); line-height:1.1; font-variant-numeric:tabular-nums; margin-bottom:0.32rem; }
     .kpi-num.accent { color:var(--brand); }
-    #kpiProtocols { color:var(--ok); }
+    #kpiSaved { color:var(--ok); }
     .kpi-lbl { font-size:0.84rem; font-weight:600; color:var(--ink); margin-bottom:0.12rem; }
     .kpi-cap { font-size:0.76rem; color:var(--muted-2); line-height:1.4; }
 
@@ -282,9 +282,9 @@
       <div class="kpi-cap">Respuestas verificadas y anónimas</div>
     </div>
     <div class="kpi-cell">
-      <div id="kpiInstruments" class="kpi-num">1</div>
-      <div class="kpi-lbl">Tests disponibles</div>
-      <div class="kpi-cap">Acceso gratuito · CC BY-SA 4.0</div>
+      <div id="kpiSaved" class="kpi-num">—</div>
+      <div class="kpi-lbl">En licencias evitadas</div>
+      <div class="kpi-cap">Ahorrado a usuarios · USD 0 cobrados</div>
     </div>
     <div class="kpi-cell">
       <div id="kpiAdoptions" class="kpi-num">—</div>
@@ -293,10 +293,7 @@
     </div>
   </section>
 
-  <!-- COSTO COMERCIAL EVITADO (OCULTO HASTA >= 1.000 APLICACIONES Y >= 5 INSTITUCIONES) -->
-  <div id="savingsPill" class="savings-pill"></div>
-
-  <!-- BLOQUE 2: 2 GRAFICOS LIMPIOS (INSTRUMENTOS/PAIS + ACTIVIDAD MENSUAL) -->
+  <!-- BLOQUE 2: 2 GRAFICOS LIMPIOS (POR TEST / POR PAIS + ACTIVIDAD MENSUAL) -->
   <div class="viz-grid">
     <section class="card">
       <div class="card-h">
@@ -315,7 +312,7 @@
         </div>
       </div>
       <div id="leftBars" class="bar-list"></div>
-      <div id="leftFoot" class="chart-foot">Se actualiza automáticamente al publicar nuevos tests en el catálogo.</div>
+      <div id="leftFoot" class="chart-foot">Se actualiza en vivo con cada test completado o aporte anónimo.</div>
     </section>
 
     <section class="card">
@@ -362,9 +359,7 @@
   </div>
 
   <div class="micro-foot">
-    <span>Datos en vivo · Sin datos personales (0 PII)</span>
-    <span>·</span>
-    <button type="button" class="csv-btn" onclick="exportLedgerCSV()">Descargar resumen (.csv)</button>
+    <span>Datos acumulados en vivo · Sin datos personales (0 PII) · Licencias evitadas estimadas con referencia comercial de USD 18 por evaluación con informe digital completo (equivalente TEA/Truity); BIVEC Open Lab cobra USD 0.</span>
   </div>
 </main>
 
@@ -467,21 +462,22 @@ function renderByInstrument() {
         { name: "Tests BF-ES", n: Number(d.total_protocols || 0) }
       ];
   renderHorizontalBars(rows, "", false);
-  const countries = Number(d.countries_count || 0);
-  document.getElementById("leftFoot").textContent = countries >= 2
-    ? `Presencia detectada en ${countries} países · usa "Por país" para ver el desglose.`
-    : "Cuando un país suma 5 o más tests completados, aparece automáticamente en el desglose geográfico.";
+  const countries = Array.isArray(d.by_country) ? d.by_country.length : Number(d.countries_count || 0);
+  document.getElementById("leftFoot").textContent = countries >= 1
+    ? `Actividad registrada en ${countries} ${countries === 1 ? "país" : "países"} · cambia a "Por país" para ver el desglose.`
+    : "Se actualiza en vivo con cada test completado o aporte anónimo.";
 }
 
 function renderByCountry() {
   const d = liveData || {};
   document.getElementById("leftTitle").textContent = "Tests por país";
-  document.getElementById("leftSub").textContent = "Países con 5 o más respuestas verificadas (privacidad anónima)";
+  document.getElementById("leftSub").textContent = "Desglose agregado únicamente a nivel de país (sin ciudad ni IP)";
   const rows = (d.by_country || []).map(c => {
     const code = String(c.country || c.country_iso || "").toUpperCase();
     return { name: COUNTRY_NAMES[code] || code || "Otro", n: Number(c.n || 0) };
   }).filter(x => x.n > 0);
   renderHorizontalBars(rows.slice(0, 10), "", true);
+  document.getElementById("leftFoot").textContent = "Conteo agregado por país de aplicación; nunca almacena ciudad ni datos personales.";
 }
 
 function switchLeft(mode, btn) {
@@ -565,24 +561,14 @@ async function loadLiveStats() {
     const validN = Number(d.total_protocols || 0);
     const adoptCount = Number(d.adoptions_count || 0);
     const adoptN = Number(d.adoptions_participants_sum || 0);
-    const instCount = Math.max(1, Array.isArray(d.by_instrument) ? d.by_instrument.length : 1);
+    const avoidedUsd = (validN + adoptN) * 18;
 
     document.getElementById("kpiStudies").textContent = fmtInt(studiesN);
     document.getElementById("kpiProtocols").textContent = fmtInt(validN);
-    document.getElementById("kpiInstruments").textContent = fmtInt(instCount);
+    document.getElementById("kpiSaved").textContent = "USD " + fmtInt(avoidedUsd);
     document.getElementById("kpiAdoptions").textContent = fmtInt(adoptCount);
 
-    // Solo mostrar costo comercial evitado cuando supera 1.000 aplicaciones verificadas y 5 instituciones
-    const effApps = validN + adoptN;
-    if (effApps >= 1000 && adoptCount >= 5) {
-      const lowUsd = effApps * 3.5;
-      const highUsd = effApps * 18;
-      const sp = document.getElementById("savingsPill");
-      sp.innerHTML = `<strong>Costo comercial evitado estimado:</strong> entre USD ${fmtInt(lowUsd)} (corrección básica) y USD ${fmtInt(highUsd)} (informe digital completo) en ${fmtInt(effApps)} aplicaciones verificadas, tomando como referencia tarifas públicas de plataformas comerciales en español (TEA/SIRAL y Evalart).`;
-      sp.classList.add("show");
-    }
-
-    if (Array.isArray(d.by_country) && d.by_country.length >= 2) {
+    if (Array.isArray(d.by_country) && d.by_country.length >= 1) {
       document.getElementById("viewToggle").classList.add("show");
     }
 
@@ -594,25 +580,6 @@ async function loadLiveStats() {
     renderPulse(null);
     renderAdoptions([]);
   }
-}
-
-function exportLedgerCSV() {
-  const d = liveData || {};
-  const rows = [
-    ["Metrica", "Valor"],
-    ["Fecha_UTC", new Date().toISOString()],
-    ["Estudios_Creados", Number(d.total_studies || 0)],
-    ["Protocolos_Verificados", Number(d.total_protocols || 0)],
-    ["Paises_Representados", Number(d.countries_count || 0)],
-    ["Tesis_e_Instituciones", Number(d.adoptions_count || 0)],
-    ["Participantes_Reportados_Tesis", Number(d.adoptions_participants_sum || 0)]
-  ];
-  const csv = "\uFEFF" + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
-  const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = `BIVEC_Impacto_En_Vivo_${new Date().toISOString().slice(0,10)}.csv`;
-  a.click();
 }
 
 renderPulse(null);
