@@ -3,137 +3,274 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BIVEC Open Lab — Ciencia Abierta y Psicometría para Latinoamérica</title>
-  <meta name="description" content="BIVEC Open Lab es un laboratorio abierto para Latinoamérica que desarrolla instrumentos psicométricos rigurosos, baremos hispanohablantes y herramientas abiertas junto a profesionales, investigadores y colaboradores.">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="es_ES">
-  <meta property="og:site_name" content="BIVEC Open Lab">
-  <meta property="og:title" content="BIVEC Open Lab — Ciencia Abierta y Psicometría para Latinoamérica">
-  <meta property="og:description" content="Infraestructura abierta de evaluación psicológica, baremos hispanohablantes y colaboración científica para toda Latinoamérica.">
-  <meta property="og:url" content="https://somosbivec.com/">
-  <meta name="twitter:card" content="summary">
+  <title>BIVEC Open Lab — Psicometría Abierta en Español</title>
+  <meta name="description" content="Iniciativa de ciencia abierta de BIVEC para Latinoamérica y España: instrumentos psicométricos validados, baremos hispanohablantes (N = 2.518), manuales citables y evaluación online gratuita.">
   <link rel="canonical" href="https://somosbivec.com/">
+  <link rel="alternate" hreflang="es" href="https://somosbivec.com/">
+  <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_LA">
+  <meta property="og:site_name" content="BIVEC Open Lab">
+  <meta property="og:title" content="BIVEC Open Lab — Psicometría Abierta en Español">
+  <meta property="og:description" content="Instrumentos psicométricos validados, baremos hispanohablantes y manuales citables de acceso abierto para Latinoamérica y España.">
+  <meta property="og:url" content="https://somosbivec.com/">
+  <meta property="og:image" content="https://somosbivec.com/og-bivec.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BIVEC Open Lab — Psicometría Abierta en Español">
+  <meta name="twitter:description" content="Instrumentos psicométricos abiertos en español, baremos N = 2.518 y evaluación online sin registro.">
+  <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "BIVEC Open Lab",
-    "url": "https://somosbivec.com/",
-    "areaServed": "Latin America",
-    "founder": {
-      "@type": "Person",
-      "name": "Jaime Alexander Imbaquingo Castro",
-      "sameAs": "https://orcid.org/0009-0001-3526-946X"
-    },
-    "sameAs": [
-      "https://github.com/bivecglobal",
-      "https://zenodo.org/communities/psicometria-abierta"
+    "@graph": [
+      {
+        "@type": "ResearchOrganization",
+        "@id": "https://somosbivec.com/#organization",
+        "name": "BIVEC Open Lab",
+        "url": "https://somosbivec.com/",
+        "logo": "https://somosbivec.com/og-bivec.png",
+        "description": "División de ciencia abierta y psicometría pública de BIVEC orientada a desarrollar instrumentos psicológicos validados y baremos hispanohablantes de acceso abierto.",
+        "email": "somosbivec@gmail.com",
+        "areaServed": ["Latin America", "Spain"],
+        "foundingLocation": "Ecuador",
+        "parentOrganization": {
+          "@type": "Organization",
+          "name": "BIVEC"
+        },
+        "founder": {
+          "@type": "Person",
+          "name": "Jaime Alexander Imbaquingo Castro",
+          "jobTitle": "Fundador y Director Científico",
+          "identifier": "https://orcid.org/0009-0001-3526-946X",
+          "sameAs": "https://orcid.org/0009-0001-3526-946X",
+          "knowsAbout": ["Psychometrics", "Big Five personality traits", "Open Science", "Psychological Assessment"]
+        },
+        "sameAs": [
+          "https://github.com/bivecglobal",
+          "https://zenodo.org/communities/psicometria-abierta"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Qué es BIVEC Open Lab y cuál es su relación con BIVEC?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "BIVEC es la organización matriz orientada a ingeniería de sistemas humanos y analítica aplicada. BIVEC Open Lab es su división de ciencia abierta y psicometría pública, dedicada a construir instrumentos validados, baremos hispanohablantes y manuales citables en español bajo licencia CC BY-SA 4.0."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Los instrumentos psicométricos de BIVEC Open Lab son gratuitos y válidos para Latinoamérica y España?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. Nuestros instrumentos se basan en bancos de ítems científicos de dominio público (como IPIP-NEO-120 en el BF-ES), se distribuyen bajo licencia abierta CC BY-SA 4.0 y cuentan con baremos hispanohablantes propios (N = 2.518 en 15 países), manual técnico con DOI y sintaxis reproducible."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué datos personales recopila la plataforma durante una evaluación?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Operamos bajo privacidad por diseño (Zero-PII): nunca solicitamos nombres completos, documentos de identidad ni correos de las personas evaluadas. Los protocolos se identifican únicamente mediante iniciales o códigos asignados por quien evalúa."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Puedo usar el Test Big Five (BF-ES) en tesis universitarias, consulta clínica o empresas?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. Está autorizado para tesis, docencia, orientación e investigación citando el DOI oficial del manual técnico (10.5281/zenodo.25072172). Sus resultados describen dimensiones de personalidad y no sustituyen el diagnóstico clínico ni pericial."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo puedo colaborar o aportar datos anónimos para nuevos baremos?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Profesionales, docentes y tesistas pueden aportar bases anónimas desde la página de Documentación para las próximas ediciones normativas o sumarse a nuestra Red de Validación Científica a través de GitHub con crédito verificable por ORCID."
+            }
+          }
+        ]
+      }
     ]
   }
   </script>
   <style>
     :root {
-      --bg:#f8fafc; --surface:#ffffff; --subtle:#f1f5f9; --ink:#0f172a; --muted:#64748b;
-      --line:rgba(15,23,42,0.08); --line-strong:rgba(15,23,42,0.14);
-      --accent:#1e3a5f; --accent-h:#152b47; --accent-soft:#eef3f8; --ok:#15803d;
+      --bg:#FAF9F6; --surface:#FFFFFF; --subtle:#F3F1EC; --ink:#102033; --muted:#526071;
+      --line:rgba(16,32,51,0.09); --line-strong:rgba(16,32,51,0.16);
+      --brand:#16324F; --brand-h:#0E233A; --brand-soft:#ECF2F8;
+      --signal:#C85A17; --signal-h:#A9480F; --signal-soft:#FDF3EC; --signal-line:rgba(200,90,23,0.24);
+      --valid:#0F766E; --valid-soft:#EDF7F6;
+      --font-sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+      --font-mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
     }
     * { box-sizing:border-box; }
     html { scroll-behavior:smooth; }
-    body { margin:0; background:var(--bg); color:var(--ink); font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.58; -webkit-font-smoothing:antialiased; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-sans); line-height:1.58; -webkit-font-smoothing:antialiased; }
     a { color:inherit; text-decoration:none; -webkit-tap-highlight-color:transparent; }
     button { -webkit-tap-highlight-color:transparent; }
     a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline:none; }
 
-    header { position:sticky; top:0; z-index:30; height:56px; padding:0 1.25rem; border-bottom:1px solid var(--line); background:rgba(255,255,255,0.92); backdrop-filter:saturate(180%) blur(12px); -webkit-backdrop-filter:saturate(180%) blur(12px); }
-    .head-in { max-width:1040px; height:100%; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
-    .brand { display:inline-flex; align-items:center; font-weight:700; font-size:0.96rem; letter-spacing:-0.015em; color:var(--accent); }
-    .brand span { font-weight:400; color:var(--muted); margin-left:0.28rem; }
+    /* Dual-tone institutional top bar + translucent alabaster header */
+    header { position:sticky; top:0; z-index:30; height:59px; padding:0 1.25rem; border-top:3px solid var(--brand); border-bottom:1px solid var(--line); background:rgba(250,249,246,0.92); backdrop-filter:saturate(180%) blur(12px); -webkit-backdrop-filter:saturate(180%) blur(12px); }
+    header::before { content:""; position:absolute; top:-3px; right:0; width:34%; height:3px; background:var(--signal); }
+    .head-in { max-width:1060px; height:100%; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+    .brand { display:inline-flex; align-items:center; gap:0.5rem; }
+    .brand-parent { font-weight:800; font-size:0.95rem; letter-spacing:0.04em; color:var(--ink); }
+    .brand-sep { width:1px; height:14px; background:var(--line-strong); }
+    .brand-arm { font-weight:600; font-size:0.88rem; color:var(--signal); letter-spacing:-0.01em; }
     nav { display:flex; align-items:center; gap:1.25rem; font-size:0.85rem; color:var(--muted); }
     nav a { white-space:nowrap; font-weight:500; transition:color 0.14s; }
-    .nav-pill { display:inline-flex; align-items:center; justify-content:center; gap:0.38rem; height:34px; padding:0 0.85rem; border-radius:8px; background:var(--accent); color:#fff !important; font-size:0.82rem; font-weight:600; transition:background 0.14s, transform 0.1s; }
-    .nav-pill.signed { background:var(--accent-soft); color:var(--accent) !important; border:1px solid rgba(30,58,95,0.16); }
+    .nav-pill { display:inline-flex; align-items:center; justify-content:center; gap:0.38rem; height:34px; padding:0 0.85rem; border-radius:8px; background:var(--brand); color:#fff !important; font-size:0.82rem; font-weight:600; transition:background 0.14s, transform 0.1s; }
+    .nav-pill.signed { background:var(--brand-soft); color:var(--brand) !important; border:1px solid rgba(22,50,79,0.16); }
     .nav-pill:active { transform:scale(0.975); }
     @media (hover:hover) and (pointer:fine) {
-      nav a:hover { color:var(--accent); }
-      .nav-pill:hover { background:var(--accent-h); }
-      .nav-pill.signed:hover { background:#dfe9f5; }
+      nav a:hover { color:var(--brand); }
+      .nav-pill:hover { background:var(--brand-h); }
+      .nav-pill.signed:hover { background:#dde8f4; }
     }
 
-    main { max-width:1040px; margin:0 auto; padding:3.5rem 1.25rem 5rem; }
+    main { max-width:1060px; margin:0 auto; padding:3.2rem 1.25rem 5rem; }
 
-    .eyebrow { display:inline-flex; align-items:center; gap:0.4rem; font-size:0.75rem; font-weight:600; letter-spacing:0.03em; text-transform:uppercase; color:var(--accent); background:var(--accent-soft); padding:0.26rem 0.68rem; border-radius:999px; margin-bottom:1.1rem; }
-    h1 { font-size:clamp(2rem, 4.4vw, 2.85rem); font-weight:700; letter-spacing:-0.03em; line-height:1.12; margin:0 0 1rem; max-width:20ch; color:var(--ink); }
-    .lead { font-size:1.03rem; color:var(--muted); max-width:58ch; margin:0 0 2rem; line-height:1.62; }
+    /* Split Editorial Hero */
+    .hero-split { display:grid; grid-template-columns:minmax(0, 1.12fr) minmax(0, 0.88fr); gap:2.5rem; align-items:center; }
+    .eyebrow { display:inline-flex; align-items:center; gap:0.45rem; font-family:var(--font-mono); font-size:0.71rem; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:var(--signal-h); background:var(--signal-soft); border:1px solid var(--signal-line); padding:0.26rem 0.72rem; border-radius:999px; margin-bottom:1.1rem; }
+    .eyebrow-dot { width:6px; height:6px; border-radius:50%; background:var(--signal); }
+    h1 { font-size:clamp(2rem, 4.1vw, 2.75rem); font-weight:800; letter-spacing:-0.032em; line-height:1.1; margin:0 0 1rem; color:var(--ink); }
+    .lead { font-size:1.01rem; color:var(--muted); max-width:54ch; margin:0 0 1.85rem; line-height:1.62; }
 
     .btn-row { display:flex; flex-wrap:wrap; gap:0.65rem; align-items:center; }
-    .btn { display:inline-flex; align-items:center; justify-content:center; gap:0.45rem; min-height:44px; padding:0 1.2rem; border-radius:9px; font-size:0.89rem; font-weight:500; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; font-family:inherit; white-space:nowrap; transition:background 0.14s, border-color 0.14s, color 0.14s, transform 0.1s; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:0.45rem; min-height:44px; padding:0 1.2rem; border-radius:9px; font-size:0.89rem; font-weight:600; border:1px solid var(--brand); background:var(--brand); color:#fff; cursor:pointer; font-family:inherit; white-space:nowrap; transition:background 0.14s, border-color 0.14s, color 0.14s, transform 0.1s; }
     .btn svg { flex-shrink:0; }
     .btn:active { transform:scale(0.975); }
-    .btn-soft { background:#edf3fa; color:var(--accent); border-color:rgba(30,58,95,0.14); font-weight:600; }
-    .btn-ghost { background:var(--surface); color:#334155; border-color:rgba(15,23,42,0.12); font-weight:500; }
+    .btn-soft { background:var(--surface); color:var(--ink); border-color:var(--line-strong); font-weight:600; }
+    .btn-signal { background:var(--signal-soft); color:var(--signal-h); border-color:var(--signal-line); font-weight:600; }
     .btn-sm { min-height:38px; padding:0 0.95rem; font-size:0.83rem; }
     @media (hover:hover) and (pointer:fine) {
-      .btn:hover { background:var(--accent-h); }
-      .btn-soft:hover { background:#dfe9f5; border-color:rgba(30,58,95,0.25); color:var(--accent-h); }
-      .btn-ghost:hover { border-color:var(--accent); color:var(--accent); background:var(--subtle); }
+      .btn:hover { background:var(--brand-h); }
+      .btn-soft:hover { border-color:var(--brand); color:var(--brand); background:var(--brand-soft); }
+      .btn-signal:hover { background:#fae7d8; border-color:var(--signal); }
     }
 
+    /* Psychometric Specimen Card (Right Hero) */
+    .specimen-wrap { position:relative; padding:0.75rem; }
+    .specimen-wrap::before { content:""; position:absolute; inset:-0.6rem; z-index:0; background-image:radial-gradient(rgba(16,32,51,0.16) 1px, transparent 1px); background-size:16px 16px; -webkit-mask-image:radial-gradient(ellipse at center, #000 42%, transparent 80%); mask-image:radial-gradient(ellipse at center, #000 42%, transparent 80%); pointer-events:none; }
+    .specimen-card { position:relative; z-index:1; background:var(--surface); border:1px solid var(--line-strong); border-top:3px solid var(--brand); border-radius:14px; padding:1.15rem 1.25rem; box-shadow:0 14px 34px -14px rgba(16,32,51,0.14), 0 2px 6px rgba(16,32,51,0.04); }
+    .spec-top { display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.75rem; }
+    .spec-code { font-family:var(--font-mono); font-size:0.7rem; font-weight:600; letter-spacing:0.05em; color:var(--muted); text-transform:uppercase; }
+    .spec-pill { display:inline-flex; align-items:center; gap:0.3rem; font-size:0.71rem; font-weight:600; padding:0.15rem 0.55rem; border-radius:999px; background:var(--valid-soft); color:var(--valid); }
+    .spec-pill i { width:5px; height:5px; border-radius:50%; background:currentColor; display:inline-block; }
+    .spec-curve { width:100%; height:auto; display:block; margin-bottom:0.7rem; }
+    .spec-bars { display:flex; flex-direction:column; gap:0.52rem; margin-bottom:0.9rem; }
+    .spec-row { display:grid; grid-template-columns:20px 1fr 42px; align-items:center; gap:0.5rem; font-size:0.77rem; }
+    .spec-row .k { font-family:var(--font-mono); font-weight:700; color:var(--brand); }
+    .spec-row .v { font-family:var(--font-mono); font-weight:600; text-align:right; font-variant-numeric:tabular-nums; color:var(--ink); }
+    .spec-row .v.hi { color:var(--signal); }
+    .spec-row .v.lo { color:var(--valid); }
+    .spec-track { position:relative; height:7px; background:var(--subtle); border-radius:999px; overflow:hidden; }
+    .spec-track::after { content:""; position:absolute; left:50%; top:0; bottom:0; width:1px; background:rgba(16,32,51,0.22); }
+    .spec-fill { height:100%; border-radius:999px; background:var(--brand); }
+    .spec-fill.hi { background:var(--signal); }
+    .spec-fill.lo { background:var(--valid); }
+    .spec-foot { display:flex; justify-content:space-between; align-items:center; gap:0.5rem; padding-top:0.7rem; border-top:1px solid var(--line); font-family:var(--font-mono); font-size:0.7rem; color:var(--muted); }
+    .spec-cta { font-family:var(--font-sans); font-size:0.78rem; font-weight:600; color:var(--signal); white-space:nowrap; }
+    @media (hover:hover) and (pointer:fine) { .spec-cta:hover { text-decoration:underline; } }
+
+    /* Metrics strip */
     .metrics-bar { display:grid; grid-template-columns:repeat(3, 1fr); gap:0.85rem; margin-top:2.4rem; }
-    .metric-item { background:var(--surface); border:1px solid var(--line); border-radius:13px; padding:1rem 1.15rem; box-shadow:0 1px 2px rgba(15,23,42,0.03), 0 4px 12px -2px rgba(15,23,42,0.03); }
-    .metric-item strong { display:block; font-size:1.02rem; font-weight:700; color:var(--ink); letter-spacing:-0.015em; margin-bottom:0.15rem; }
+    .metric-item { background:var(--surface); border:1px solid var(--line); border-radius:13px; padding:1rem 1.15rem; box-shadow:0 1px 2px rgba(16,32,51,0.03); }
+    .metric-num { font-family:var(--font-mono); font-size:0.72rem; font-weight:600; color:var(--signal); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:0.2rem; }
+    .metric-item strong { display:block; font-size:1rem; font-weight:700; color:var(--ink); letter-spacing:-0.015em; margin-bottom:0.15rem; }
     .metric-item span { font-size:0.8rem; color:var(--muted); }
 
-    .sec { margin-top:3.8rem; padding-top:2.8rem; border-top:1px solid var(--line); }
-    .sec-label { font-size:0.74rem; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:var(--accent); margin:0 0 0.45rem; }
-    h2 { font-size:clamp(1.35rem, 2.8vw, 1.65rem); font-weight:700; letter-spacing:-0.025em; margin:0 0 0.55rem; color:var(--ink); }
-    .sub { font-size:0.93rem; color:var(--muted); margin:0 0 1.65rem; max-width:62ch; }
+    .sec { margin-top:3.6rem; padding-top:2.6rem; border-top:1px solid var(--line); }
+    .sec-label { font-family:var(--font-mono); font-size:0.72rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--signal); margin:0 0 0.4rem; }
+    h2 { font-size:clamp(1.35rem, 2.8vw, 1.68rem); font-weight:700; letter-spacing:-0.025em; margin:0 0 0.55rem; color:var(--ink); }
+    .sub { font-size:0.93rem; color:var(--muted); margin:0 0 1.6rem; max-width:62ch; }
 
     .doors-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:1rem; }
-    .door-card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:1.4rem; display:flex; flex-direction:column; justify-content:space-between; gap:1.15rem; box-shadow:0 1px 2px rgba(15,23,42,0.03), 0 4px 12px -2px rgba(15,23,42,0.03); transition:border-color 0.15s, transform 0.15s, box-shadow 0.15s; }
-    .door-card.featured { border-color:rgba(30,58,95,0.2); }
-    .door-icon { width:38px; height:38px; border-radius:10px; background:var(--accent-soft); color:var(--accent); display:inline-flex; align-items:center; justify-content:center; margin-bottom:0.85rem; }
-    .door-card h3 { margin:0 0 0.4rem; font-size:1.04rem; font-weight:650; color:var(--ink); }
+    .door-card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:1.4rem; display:flex; flex-direction:column; justify-content:space-between; gap:1.15rem; box-shadow:0 1px 2px rgba(16,32,51,0.03); transition:border-color 0.15s, transform 0.15s, box-shadow 0.15s; }
+    .door-card.featured { border-color:rgba(200,90,23,0.28); border-top:3px solid var(--signal); }
+    .door-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem; }
+    .door-icon { width:38px; height:38px; border-radius:10px; background:var(--subtle); color:var(--brand); display:inline-flex; align-items:center; justify-content:center; }
+    .door-card.featured .door-icon { background:var(--signal-soft); color:var(--signal); }
+    .door-num { font-family:var(--font-mono); font-size:0.74rem; font-weight:600; color:var(--muted); }
+    .door-card h3 { margin:0 0 0.4rem; font-size:1.04rem; font-weight:700; color:var(--ink); }
     .door-card p { margin:0; font-size:0.86rem; color:var(--muted); line-height:1.55; }
-    .door-link { display:inline-flex; align-items:center; gap:0.35rem; font-size:0.85rem; font-weight:600; color:var(--accent); }
+    .door-link { display:inline-flex; align-items:center; gap:0.35rem; font-size:0.85rem; font-weight:600; color:var(--brand); }
+    .door-card.featured .door-link { color:var(--signal); }
     @media (hover:hover) and (pointer:fine) {
-      .door-card:hover { border-color:rgba(30,58,95,0.3); box-shadow:0 6px 20px rgba(15,23,42,0.05); transform:translateY(-1px); }
+      .door-card:hover { border-color:var(--brand); box-shadow:0 8px 22px -6px rgba(16,32,51,0.08); transform:translateY(-1px); }
+      .door-card.featured:hover { border-color:var(--signal); }
     }
 
-    .roles-grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:0.95rem; margin-bottom:1.5rem; }
-    .role-card { background:var(--surface); border:1px solid var(--line); border-radius:13px; padding:1.2rem 1.25rem; box-shadow:0 1px 2px rgba(15,23,42,0.03), 0 4px 12px -2px rgba(15,23,42,0.03); }
+    /* E-E-A-T Editorial Masthead */
+    .eeat-box { background:var(--subtle); border:1px solid var(--line); border-top:2px solid var(--brand); border-radius:14px; padding:1.55rem 1.65rem; display:grid; grid-template-columns:1fr 1.22fr; gap:1.65rem; align-items:center; }
+    .eeat-author { display:flex; align-items:flex-start; gap:0.9rem; }
+    .eeat-av { width:46px; height:46px; border-radius:50%; background:var(--ink); color:var(--bg); border:2px solid var(--signal); font-family:var(--font-mono); font-weight:700; font-size:0.86rem; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .eeat-kicker { font-family:var(--font-mono); font-size:0.68rem; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; color:var(--signal-h); margin-bottom:0.2rem; }
+    .eeat-name { font-size:1.02rem; font-weight:700; color:var(--ink); margin:0 0 0.25rem; }
+    .eeat-role { font-size:0.82rem; color:var(--muted); margin:0 0 0.7rem; line-height:1.48; }
+    .eeat-pills { display:flex; flex-wrap:wrap; gap:0.4rem; }
+    .eeat-pill { font-family:var(--font-mono); font-size:0.71rem; font-weight:600; padding:0.22rem 0.58rem; border-radius:6px; background:var(--surface); border:1px solid var(--line-strong); color:var(--brand); }
+    @media (hover:hover) and (pointer:fine) { .eeat-pill:hover { border-color:var(--signal); color:var(--signal); } }
+    .eeat-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:0.7rem; }
+    .eeat-list li { font-size:0.83rem; color:var(--muted); line-height:1.5; padding-left:0.95rem; border-left:2px solid var(--line-strong); }
+    .eeat-list strong { color:var(--ink); display:block; font-size:0.84rem; margin-bottom:0.1rem; }
+
+    /* Scientific validation network */
+    .roles-grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:0.95rem; margin-bottom:1.4rem; }
+    .role-card { background:var(--surface); border:1px solid var(--line); border-radius:13px; padding:1.2rem 1.25rem; }
     .role-head { display:flex; align-items:center; gap:0.65rem; margin-bottom:0.45rem; }
-    .role-ico { width:32px; height:32px; border-radius:8px; background:var(--accent-soft); color:var(--accent); display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .role-ico { width:32px; height:32px; border-radius:8px; background:var(--subtle); color:var(--brand); display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
     .role-card h3 { margin:0; font-size:0.95rem; font-weight:650; color:var(--ink); }
     .role-card p { margin:0; font-size:0.83rem; color:var(--muted); line-height:1.52; }
 
-    .collab-cta { background:var(--surface); border:1px solid rgba(30,58,95,0.16); border-radius:14px; padding:1.45rem 1.5rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; box-shadow:0 1px 2px rgba(15,23,42,0.03), 0 4px 12px -2px rgba(15,23,42,0.03); }
+    .collab-cta { background:var(--surface); border:1px solid var(--line-strong); border-left:4px solid var(--signal); border-radius:14px; padding:1.4rem 1.5rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
     .collab-cta strong { display:block; font-size:1rem; color:var(--ink); margin-bottom:0.2rem; }
     .collab-cta span { font-size:0.85rem; color:var(--muted); }
 
+    /* Native FAQ Accordion */
+    .faq-list { display:flex; flex-direction:column; border-top:1px solid var(--line-strong); }
+    .faq-item { border-bottom:1px solid var(--line); }
+    .faq-item summary { list-style:none; cursor:pointer; padding:1.05rem 0; display:flex; align-items:center; justify-content:space-between; gap:1rem; font-weight:600; font-size:0.94rem; color:var(--ink); }
+    .faq-item summary::-webkit-details-marker { display:none; }
+    .faq-item summary::after { content:"+"; font-family:var(--font-mono); font-size:1.15rem; font-weight:500; color:var(--signal); flex-shrink:0; }
+    .faq-item[open] summary::after { content:"−"; }
+    .faq-body { padding:0 0 1.1rem; font-size:0.87rem; color:var(--muted); line-height:1.62; max-width:70ch; }
+
     footer { border-top:1px solid var(--line); background:var(--surface); padding:2rem 1.25rem; font-size:0.82rem; color:var(--muted); }
-    .foot-in { max-width:1020px; margin:0 auto; display:flex; flex-direction:column; gap:0.85rem; }
+    .foot-in { max-width:1060px; margin:0 auto; display:flex; flex-direction:column; gap:0.85rem; }
     .foot-top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.85rem; }
     .foot-links { display:flex; gap:1.15rem; flex-wrap:wrap; }
     .foot-links a { font-weight:500; }
-    @media (hover:hover) and (pointer:fine) { .foot-links a:hover { color:var(--accent); text-decoration:underline; } }
+    @media (hover:hover) and (pointer:fine) { .foot-links a:hover { color:var(--signal); text-decoration:underline; } }
     .foot-colophon { font-size:0.76rem; color:var(--muted); padding-top:0.8rem; border-top:1px solid var(--line); display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; }
     .foot-colophon a { text-decoration:underline; text-underline-offset:2px; }
 
+    @media (max-width: 900px) {
+      .hero-split, .eeat-box { grid-template-columns:1fr; gap:1.65rem; }
+      .specimen-wrap { padding:0; }
+    }
     @media (max-width: 820px) {
-      .doors-grid, .metrics-bar { grid-template-columns:1fr; }
-      .roles-grid { grid-template-columns:1fr; }
+      .doors-grid, .metrics-bar, .roles-grid { grid-template-columns:1fr; }
     }
     @media (max-width: 640px) {
       header { padding:0 0.9rem; }
       nav { gap:0.75rem; font-size:0.82rem; }
       .nav-hide-sm { display:none; }
-      main { padding:2.2rem 1rem 3.5rem; }
-      .btn-row .btn { width:100%; }
-      .collab-cta .btn { width:100%; }
+      main { padding:2rem 1rem 3.5rem; }
+      .btn-row .btn, .collab-cta .btn { width:100%; }
     }
   </style>
 </head>
@@ -141,11 +278,22 @@
 
 <header>
   <div class="head-in">
-    <a class="brand" href="./">BIVEC <span>Open Lab</span></a>
+    <a class="brand" href="./" aria-label="BIVEC Open Lab — Inicio">
+      <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <rect width="28" height="28" rx="7" fill="#102033"/>
+        <path d="M9.5 11.5L19 9.2M10.2 13.8L16.2 19.6M19.2 11.2L17.4 18.6" stroke="#64748B" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="9.2" cy="11.8" r="2.8" fill="#FAF9F6"/>
+        <circle cx="16.8" cy="20.2" r="2.5" fill="#0F766E"/>
+        <circle cx="19.5" cy="9.0" r="2.7" fill="#C85A17"/>
+      </svg>
+      <span class="brand-parent">BIVEC</span>
+      <span class="brand-sep" aria-hidden="true"></span>
+      <span class="brand-arm">Open Lab</span>
+    </a>
     <nav>
       <a href="./evaluacion/">Evaluación</a>
       <a class="nav-hide-sm" href="./test-big-five-es/recursos.html">Documentación</a>
-      <a class="nav-hide-sm" href="#colaborar">Colaborar</a>
+      <a class="nav-hide-sm" href="./impacto/">Impacto</a>
       <a id="navAccountBtn" class="nav-pill" href="./app/">Iniciar sesión</a>
     </nav>
   </div>
@@ -153,117 +301,193 @@
 <script>try{if(localStorage.getItem("bivec:session")){var _b=document.getElementById("navAccountBtn");if(_b){_b.classList.add("signed");_b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span>';}}}catch(e){}</script>
 
 <main>
-  <section>
-    <span class="eyebrow">Laboratorio abierto · Latinoamérica</span>
-    <h1>Ciencia abierta y herramientas psicométricas para Latinoamérica.</h1>
-    <p class="lead">Desarrollamos instrumentos de evaluación rigurosos, baremos hispanohablantes y tecnología abierta junto a profesionales, investigadores y colaboradores de toda la región.</p>
-    <div class="btn-row">
-      <a class="btn" href="./evaluacion/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Explorar evaluación psicométrica</span></a>
-      <a class="btn btn-soft" href="#colaborar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Sumarse al laboratorio</span></a>
+  <section class="hero-split">
+    <div>
+      <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Una iniciativa de BIVEC · Ciencia Abierta</span>
+      <h1>Psicometría abierta y baremos en español para Latinoamérica y España.</h1>
+      <p class="lead">Desarrollamos instrumentos psicométricos rigurosos, manuales técnicos citables y herramientas web con privacidad por diseño para psicólogos, investigadores, docentes e instituciones.</p>
+      <div class="btn-row">
+        <a class="btn" href="./test-big-five-es/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg><span>Aplicar Test Big Five</span></a>
+        <a class="btn btn-soft" href="./evaluacion/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Ver catálogo</span></a>
+      </div>
     </div>
 
-    <div class="metrics-bar">
-      <div class="metric-item">
-        <strong>15 países hispanohablantes</strong>
-        <span>Baremos colaborativos adaptados a la realidad regional</span>
-      </div>
-      <div class="metric-item">
-        <strong>Privacidad por diseño</strong>
-        <span>Cero nombres completos ni documentos de identidad en servidor</span>
-      </div>
-      <div class="metric-item">
-        <strong>Acceso abierto sostenible</strong>
-        <span>Uso gratuito para práctica e investigación · Licencia CC BY-SA 4.0</span>
+    <div class="specimen-wrap" aria-label="Vista previa de perfil normativo BF-ES">
+      <div class="specimen-card">
+        <div class="spec-top">
+          <span class="spec-code">ESPÉCIMEN · BF-ES v1.3</span>
+          <span class="spec-pill"><i></i>Válido · Anti-rapidez</span>
+        </div>
+        <svg class="spec-curve" viewBox="0 0 320 74" fill="none" aria-hidden="true">
+          <path d="M 10 64 C 55 64, 90 12, 160 12 C 230 12, 265 64, 310 64 Z" fill="#F3F1EC"/>
+          <path d="M 118 64 L 118 26 C 132 16, 146 12, 160 12 C 174 12, 188 16, 202 26 L 202 64 Z" fill="#FDF3EC"/>
+          <path d="M 10 64 C 55 64, 90 12, 160 12 C 230 12, 265 64, 310 64" stroke="#16324F" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="160" y1="10" x2="160" y2="66" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 3"/>
+          <circle cx="194" cy="21" r="6.5" fill="#C85A17" fill-opacity="0.18"/>
+          <circle cx="194" cy="21" r="3.4" fill="#C85A17"/>
+          <text x="160" y="73" text-anchor="middle" font-size="9" font-family="ui-monospace,monospace" fill="#526071">Media T50</text>
+          <text x="206" y="24" font-size="9" font-family="ui-monospace,monospace" font-weight="700" fill="#C85A17">T58 (P79)</text>
+        </svg>
+        <div class="spec-bars">
+          <div class="spec-row"><span class="k">O</span><div class="spec-track"><div class="spec-fill" style="width:68%;"></div></div><span class="v">T 61</span></div>
+          <div class="spec-row"><span class="k">C</span><div class="spec-track"><div class="spec-fill hi" style="width:63%;"></div></div><span class="v hi">T 58</span></div>
+          <div class="spec-row"><span class="k">E</span><div class="spec-track"><div class="spec-fill" style="width:53%;"></div></div><span class="v">T 52</span></div>
+          <div class="spec-row"><span class="k">A</span><div class="spec-track"><div class="spec-fill" style="width:60%;"></div></div><span class="v">T 56</span></div>
+          <div class="spec-row"><span class="k">N</span><div class="spec-track"><div class="spec-fill lo" style="width:40%;"></div></div><span class="v lo">T 44</span></div>
+        </div>
+        <div class="spec-foot">
+          <span>N = 2.518 · 15 países · CC BY-SA 4.0</span>
+          <a class="spec-cta" href="./test-big-five-es/">Probar BF-ES →</a>
+        </div>
       </div>
     </div>
   </section>
 
+  <div class="metrics-bar">
+    <div class="metric-item">
+      <div class="metric-num">NORMA HISPANOHABLANTE</div>
+      <strong>N = 2.518 en 15 países</strong>
+      <span>Baremos abiertos adaptados a la realidad regional</span>
+    </div>
+    <div class="metric-item">
+      <div class="metric-num">PRIVACIDAD ZERO-PII</div>
+      <strong>Cero nombres en servidor</strong>
+      <span>Protocolos anónimos con trazabilidad ética verificable</span>
+    </div>
+    <div class="metric-item">
+      <div class="metric-num">CONTABILIDAD PÚBLICA</div>
+      <strong>Acceso abierto auditable</strong>
+      <span>Consulta el <a href="./impacto/" style="color:var(--signal);font-weight:600;text-decoration:underline;">Libro Mayor de Impacto →</a></span>
+    </div>
+  </div>
+
   <section id="ecosistema" class="sec">
-    <p class="sec-label">Qué construimos</p>
-    <h2>Tres líneas de trabajo, una sola infraestructura</h2>
-    <p class="sub">Cada espacio responde a una necesidad concreta sin mezclar flujos ni llenar de ruido técnico a quien solo necesita evaluar.</p>
+    <p class="sec-label">Infraestructura abierta</p>
+    <h2>Tres espacios claros, una sola arquitectura</h2>
+    <p class="sub">Separamos la aplicación práctica, la documentación científica y la transparencia de impacto para que cada perfil encuentre lo que necesita sin ruido.</p>
 
     <div class="doors-grid">
       <a class="door-card featured" href="./evaluacion/">
         <div>
-          <div class="door-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <div class="door-top">
+            <div class="door-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+            <span class="door-num">01</span>
           </div>
           <h3>Evaluación Psicométrica</h3>
-          <p>Catálogo de instrumentos en español listos para aplicar 1 a 1 o en grupo desde celular o PC, con control de validez, PDF editable y Excel.</p>
+          <p>Catálogo de instrumentos en español listos para aplicar 1 a 1 o en grupo desde celular o PC, con control de validez, PDF A4 y Excel/SPSS.</p>
         </div>
         <span class="door-link">Ir al catálogo →</span>
       </a>
 
-      <a id="investigacion" class="door-card" href="./test-big-five-es/recursos.html">
+      <a class="door-card" href="./test-big-five-es/recursos.html">
         <div>
-          <div class="door-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <div class="door-top">
+            <div class="door-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+            <span class="door-num">02</span>
           </div>
-          <h3>Documentación y Ciencia Abierta</h3>
-          <p>Manuales técnicos citables, baremos hispanohablantes, sintaxis SPSS/Jamovi, anexos éticos y canal de aporte anónimo para nuevas ediciones.</p>
+          <h3>Manuales, Baremos y SPSS</h3>
+          <p>Manual técnico citable (39 págs.), cuadernillo imprimible, libro de baremos, sintaxis SPSS y canal para aportar datos anónimos.</p>
         </div>
-        <span class="door-link">Ver documentación y datos →</span>
+        <span class="door-link">Ver documentación →</span>
       </a>
 
-      <a class="door-card" href="#colaborar">
+      <a class="door-card" href="./impacto/">
         <div>
-          <div class="door-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <div class="door-top">
+            <div class="door-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+            <span class="door-num">03</span>
           </div>
-          <h3>Laboratorio Colaborativo</h3>
-          <p>Red abierta de profesionales, investigadores y voluntarios de Latinoamérica que validan instrumentos, revisan baremos y mejoran nuestras herramientas.</p>
+          <h3>Libro Mayor de Impacto</h3>
+          <p>Contabilidad pública en vivo de protocolos válidos, adopciones universitarias y calculadora de costo comercial evitado en PDF.</p>
         </div>
-        <span class="door-link">Ver roles abiertos →</span>
+        <span class="door-link">Ver impacto abierto →</span>
       </a>
     </div>
   </section>
 
+  <!-- FRANJA EDITORIAL E-E-A-T -->
+  <section class="sec">
+    <div class="eeat-box">
+      <div class="eeat-author">
+        <span class="eeat-av" aria-hidden="true">JI</span>
+        <div>
+          <div class="eeat-kicker">Dirección científica y metodología</div>
+          <h3 class="eeat-name">Jaime Alexander Imbaquingo Castro</h3>
+          <p class="eeat-role">Fundador de BIVEC y director de BIVEC Open Lab. Investigación en psicometría aplicada, baremación hispanohablante e ingeniería de evaluación abierta.</p>
+          <div class="eeat-pills">
+            <a class="eeat-pill" href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener">ORCID 0009-0001-3526-946X</a>
+            <a class="eeat-pill" href="https://zenodo.org/communities/psicometria-abierta" target="_blank" rel="noopener">Zenodo</a>
+            <a class="eeat-pill" href="https://github.com/bivecglobal" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </div>
+      <ul class="eeat-list">
+        <li><strong>01 · Transparencia psicométrica</strong>Ítems de dominio público (IPIP-NEO-120), fiabilidad documentada (α = 0,78–0,89; ω = 0,79–0,89) y claves de corrección auditables.</li>
+        <li><strong>02 · Estándares éticos internacionales</strong>Alineado a AERA/APA/NCME, ITC, Declaración de Helsinki y minimización de datos (Zero-PII).</li>
+        <li><strong>03 · Alcance responsable</strong>Los instrumentos describen dimensiones psicológicas estandarizadas y no sustituyen el diagnóstico clínico ni pericial.</li>
+      </ul>
+    </div>
+  </section>
+
   <section id="colaborar" class="sec">
-    <p class="sec-label">Participación y voluntariado abierto</p>
-    <h2>Colabora en los proyectos de BIVEC Open Lab</h2>
-    <p class="sub">Buscamos personas de cualquier país de Latinoamérica que quieran co-construir herramientas útiles, mejorar la psicometría en español y figurar con crédito transparente en manuales y publicaciones.</p>
+    <p class="sec-label">Red de validación científica</p>
+    <h2>Colabora en baremos y nuevas validaciones</h2>
+    <p class="sub">Trabajamos con docentes, investigadores, semilleros universitarios y profesionales de Latinoamérica y España con crédito transparente por autoría CRediT y ORCID.</p>
 
     <div class="roles-grid">
       <div class="role-card">
         <div class="role-head">
           <span class="role-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg></span>
-          <h3>Psicometría y validación clínica</h3>
+          <h3>Validación psicométrica por país</h3>
         </div>
-        <p>Revisión de ítems en español neutro, pruebas piloto, validación cultural en distintos países y diseño de nuevos instrumentos (DASS-21, RIASEC, PHQ-9/GAD-7, Burnout).</p>
+        <p>Revisión lingüística en español neutro, pruebas piloto y recolección multicéntrica para próximos instrumentos (DASS-21, RIASEC, PHQ-9/GAD-7, Burnout).</p>
       </div>
       <div class="role-card">
         <div class="role-head">
           <span class="role-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
-          <h3>Ciencia de datos y baremos</h3>
+          <h3>Análisis de datos y baremación</h3>
         </div>
-        <p>Análisis psicométrico en R, Python o Jamovi, modelos de consistencia, actualización de normas regionales y detección estadística de respuesta descuidada.</p>
-      </div>
-      <div class="role-card">
-        <div class="role-head">
-          <span class="role-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
-          <h3>Desarrollo web y experiencia de uso</h3>
-        </div>
-        <p>Mejora continua de las aplicaciones abiertas, accesibilidad móvil, arquitectura sin fricción y estándares técnicos reutilizables para toda la serie.</p>
-      </div>
-      <div class="role-card">
-        <div class="role-head">
-          <span class="role-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
-          <h3>Difusión universitaria y editorial</h3>
-        </div>
-        <p>Puentes con facultades de psicología, grupos de investigación, revisión metodológica de manuales y acompañamiento a tesistas que aportan datos anónimos.</p>
+        <p>Modelado psicométrico en R, Python o Jamovi (AFC, invarianza factorial, confiabilidad ω) y actualización abierta de normas regionales.</p>
       </div>
     </div>
 
     <div class="collab-cta">
       <div>
-        <strong>¿Quieres colaborar o proponer una validación en tu país?</strong>
-        <span>Participa desde nuestros repositorios abiertos en GitHub o aporta bases anónimas para la próxima edición normativa.</span>
+        <strong>¿Diriges una cátedra, semillero o tesis en psicología?</strong>
+        <span>Usa nuestros instrumentos sin costo y aporta bases anónimas para figurar en los créditos normativos de la próxima edición.</span>
       </div>
       <div class="btn-row">
-        <a class="btn btn-sm" href="https://github.com/bivecglobal" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>Participar en GitHub</span></a>
-        <a class="btn btn-soft btn-sm" href="./test-big-five-es/recursos.html#aportar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>Aportar datos anónimos</span></a>
+        <a class="btn btn-sm" href="./test-big-five-es/recursos.html#aportar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>Aportar datos anónimos</span></a>
+        <a class="btn btn-soft btn-sm" href="https://github.com/bivecglobal" target="_blank" rel="noopener">Repositorios GitHub ↗</a>
       </div>
+    </div>
+  </section>
+
+  <!-- FAQ ACORDEÓN SEO -->
+  <section id="preguntas" class="sec">
+    <p class="sec-label">Preguntas frecuentes</p>
+    <h2>Sobre BIVEC Open Lab y el acceso abierto</h2>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>¿Qué es BIVEC Open Lab y cuál es su relación con BIVEC?</summary>
+        <div class="faq-body">BIVEC es la organización matriz orientada a ingeniería de sistemas humanos y analítica aplicada. BIVEC Open Lab es su división de ciencia abierta y psicometría pública, dedicada a construir instrumentos validados, baremos hispanohablantes y manuales citables bajo licencia CC BY-SA 4.0.</div>
+      </details>
+      <details class="faq-item">
+        <summary>¿Los instrumentos son gratuitos y válidos para Latinoamérica y España?</summary>
+        <div class="faq-body">Sí. Se basan en bancos de ítems científicos de dominio público (como IPIP-NEO-120 en el BF-ES), se distribuyen bajo licencia CC BY-SA 4.0 y cuentan con baremos hispanohablantes propios (N = 2.518 en 15 países), manual técnico con DOI y sintaxis reproducible.</div>
+      </details>
+      <details class="faq-item">
+        <summary>¿Qué datos personales recopila la plataforma durante una evaluación?</summary>
+        <div class="faq-body">Operamos bajo privacidad por diseño (Zero-PII): nunca pedimos nombres completos, documentos de identidad ni correos de las personas evaluadas. Los protocolos se identifican mediante iniciales o códigos asignados por quien evalúa.</div>
+      </details>
+      <details class="faq-item">
+        <summary>¿Puedo usar el Test Big Five (BF-ES) en tesis, consulta clínica o empresas?</summary>
+        <div class="faq-body">Sí. Está autorizado para tesis, docencia, orientación e investigación citando el DOI oficial del manual técnico (10.5281/zenodo.25072172). Sus resultados describen dimensiones de personalidad y no sustituyen el diagnóstico clínico ni pericial.</div>
+      </details>
+      <details class="faq-item">
+        <summary>¿Cómo puedo colaborar o aportar datos anónimos para nuevos baremos?</summary>
+        <div class="faq-body">Profesionales, docentes y tesistas pueden aportar bases anónimas desde la página de Documentación para las próximas ediciones normativas o sumarse a nuestra Red de Validación Científica vía GitHub con crédito verificable por ORCID.</div>
+      </details>
     </div>
   </section>
 </main>
@@ -271,22 +495,21 @@
 <footer>
   <div class="foot-in">
     <div class="foot-top">
-      <div><strong>BIVEC Open Lab</strong> · Infraestructura abierta de psicometría e investigación · Latinoamérica</div>
+      <div><strong>BIVEC Open Lab</strong> · Una iniciativa de BIVEC · Psicometría abierta para Latinoamérica y España</div>
       <div class="foot-links">
         <a href="./evaluacion/">Evaluación</a>
-        <a href="./app/">Mi cuenta</a>
+        <a href="./test-big-five-es/">Big Five (BF-ES)</a>
         <a href="./impacto/">Impacto abierto</a>
         <a href="./test-big-five-es/recursos.html">Documentación</a>
-        <a href="https://zenodo.org/communities/psicometria-abierta" target="_blank" rel="noopener">Zenodo</a>
+        <a href="./app/">Mi cuenta</a>
         <a href="https://github.com/bivecglobal" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
     <div class="foot-colophon">
-      <span>Licencia CC BY-SA 4.0 · Privacidad por diseño (cero PII en servidor)</span>
-      <span>Iniciativa fundada por Jaime A. Imbaquingo Castro (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener">ORCID</a>)</span>
+      <span>Licencia CC BY-SA 4.0 · Privacidad por diseño (Zero-PII) · Contacto: somosbivec@gmail.com</span>
+      <span>Dirección científica: Jaime A. Imbaquingo Castro (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener">ORCID</a>)</span>
     </div>
   </div>
 </footer>
-
 </body>
 </html>

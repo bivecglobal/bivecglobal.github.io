@@ -1,22 +1,22 @@
-# BIVEC Open Lab — Plataforma de Psicometría Abierta e Investigación Humana en América Latina
+# BIVEC Open Lab — Psicometría Abierta en Español (Latinoamérica y España)
 
-**BIVEC Open Lab** es el laboratorio abierto de **BIVEC** (Ecuador), dirigido por **Jaime Alexander Imbaquingo Castro** (ORCID: https://orcid.org/0009-0001-3526-946X). Democratiza el acceso a instrumentos psicométricos validados en español, manuales técnicos con baremos hispanohablantes, herramientas abiertas de calificación y futura investigación colaborativa humana e IA en Latinoamérica.
+> Iniciativa de ciencia abierta de BIVEC fundada por Jaime Alexander Imbaquingo Castro (ORCID: 0009-0001-3526-946X). Desarrolla instrumentos psicométricos de acceso abierto en español (licencia CC BY-SA 4.0), baremos hispanohablantes, manuales técnicos citables y herramientas web con diseño Zero-PII (sin nombres completos ni documentos de identidad en servidor).
 
 ## Portal y Canales Oficiales
-- **Sitio Web:** https://somosbivec.com/
-- **Catálogo de Evaluación:** https://somosbivec.com/evaluacion/
-- **Mi Suite (Espacios, Carpetas y Paneles):** https://somosbivec.com/app/
-- **Repositorio GitHub:** https://github.com/bivecglobal
-- **Archivo abierto (Comunidad Zenodo):** https://zenodo.org/communities/psicometria-abierta
-
-## Pruebas Psicométricas Online Disponibles
-
-### Test de Personalidad Big Five (BF-ES · IPIP-NEO-120 · 30 Facetas)
-- **Aplicación Online (Celular y PC):** https://somosbivec.com/test-big-five-es/
-- **Documentación, Manual PDF, Excel, SPSS y Calificador CSV:** https://somosbivec.com/test-big-five-es/recursos.html
-- **Repositorio GitHub:** https://github.com/bivecglobal/test-big-five-es
-- **Características:** 120 reactivos panhispánicos (`items_v1.0`), 5 macrodominios y 30 facetas, baremos hispanohablantes (N = 2.518, 15 países; α = 0,78–0,89; ω = 0,79–0,89), autorización expresa para anexar en tesis DSpace y uso profesional no pericial.
-- **DOI Oficial (v1.3.0):** https://doi.org/10.5281/zenodo.25072172 (Concept DOI: https://doi.org/10.5281/zenodo.25072171)
-- **Citación APA 7:** Imbaquingo Castro, J. A. (2026). *Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante* (Version 1.3.0, Primera edición, pp. 1–39). BIVEC Open Lab. https://doi.org/10.5281/zenodo.25072172
-
+- Inicio (BIVEC Open Lab): https://somosbivec.com/
+- Catálogo de Evaluación Psicométrica: https://somosbivec.com/evaluacion/
 - Libro Mayor de Impacto Abierto: https://somosbivec.com/impacto/
+- Catálogo JSON estructurado: https://somosbivec.com/catalog.json
+- Repositorios GitHub: https://github.com/bivecglobal
+- Comunidad Zenodo: https://zenodo.org/communities/psicometria-abierta
+
+## Instrumento Publicado #1: Test de Personalidad Big Five (BF-ES v1.3.0)
+- Aplicación web interactiva (120 ítems · 30 facetas · IPIP-NEO-120): https://somosbivec.com/test-big-five-es/
+- Manual Técnico (39 págs.), Baremos (N = 2.518, 15 países), Excel y SPSS: https://somosbivec.com/test-big-five-es/recursos.html
+- Repositorio oficial: https://github.com/bivecglobal/test-big-five-es
+- DOI oficial (Zenodo): https://doi.org/10.5281/zenodo.25072172
+- Cita APA 7: Imbaquingo Castro, J. A. (2026). Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante (Version 1.3.0). BIVEC Open Lab. https://doi.org/10.5281/zenodo.25072172
+
+## Alcance Ético y Licencia
+- Licencia abierta: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).
+- Alcance no clínico: Los instrumentos de BIVEC Open Lab describen dimensiones psicométricas estandarizadas y no sustituyen el diagnóstico clínico, psiquiátrico ni pericial.
