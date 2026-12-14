@@ -48,20 +48,22 @@
     button { -webkit-tap-highlight-color:transparent; }
     a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline:none; }
 
-    header { position:sticky; top:0; z-index:30; height:56px; padding:0 1.25rem; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); background:rgba(248,250,252,0.88); backdrop-filter:saturate(180%) blur(12px); -webkit-backdrop-filter:saturate(180%) blur(12px); }
-    .brand { display:inline-flex; align-items:center; gap:0.5rem; font-weight:700; font-size:0.95rem; letter-spacing:-0.015em; color:var(--accent); }
-    .brand-mark { width:24px; height:24px; border-radius:6px; background:var(--accent); color:#fff; font-size:0.74rem; font-weight:700; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
-    .brand span { font-weight:400; color:var(--muted); }
+    header { position:sticky; top:0; z-index:30; height:56px; padding:0 1.25rem; border-bottom:1px solid var(--line); background:rgba(255,255,255,0.92); backdrop-filter:saturate(180%) blur(12px); -webkit-backdrop-filter:saturate(180%) blur(12px); }
+    .head-in { max-width:1040px; height:100%; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+    .brand { display:inline-flex; align-items:center; font-weight:700; font-size:0.96rem; letter-spacing:-0.015em; color:var(--accent); }
+    .brand span { font-weight:400; color:var(--muted); margin-left:0.28rem; }
     nav { display:flex; align-items:center; gap:1.25rem; font-size:0.85rem; color:var(--muted); }
     nav a { white-space:nowrap; font-weight:500; transition:color 0.14s; }
-    .nav-pill { display:inline-flex; align-items:center; justify-content:center; height:34px; padding:0 0.85rem; border-radius:8px; background:var(--accent); color:#fff !important; font-size:0.82rem; font-weight:600; transition:background 0.14s, transform 0.1s; }
+    .nav-pill { display:inline-flex; align-items:center; justify-content:center; gap:0.38rem; height:34px; padding:0 0.85rem; border-radius:8px; background:var(--accent); color:#fff !important; font-size:0.82rem; font-weight:600; transition:background 0.14s, transform 0.1s; }
+    .nav-pill.signed { background:var(--accent-soft); color:var(--accent) !important; border:1px solid rgba(30,58,95,0.16); }
     .nav-pill:active { transform:scale(0.975); }
     @media (hover:hover) and (pointer:fine) {
       nav a:hover { color:var(--accent); }
       .nav-pill:hover { background:var(--accent-h); }
+      .nav-pill.signed:hover { background:#dfe9f5; }
     }
 
-    main { max-width:1020px; margin:0 auto; padding:3.5rem 1.25rem 5rem; }
+    main { max-width:1040px; margin:0 auto; padding:3.5rem 1.25rem 5rem; }
 
     .eyebrow { display:inline-flex; align-items:center; gap:0.4rem; font-size:0.75rem; font-weight:600; letter-spacing:0.03em; text-transform:uppercase; color:var(--accent); background:var(--accent-soft); padding:0.26rem 0.68rem; border-radius:999px; margin-bottom:1.1rem; }
     h1 { font-size:clamp(2rem, 4.4vw, 2.85rem); font-weight:700; letter-spacing:-0.03em; line-height:1.12; margin:0 0 1rem; max-width:20ch; color:var(--ink); }
@@ -133,16 +135,15 @@
 <body>
 
 <header>
-  <a class="brand" href="./">
-    <span class="brand-mark" aria-hidden="true">B</span>
-    BIVEC <span>Open Lab</span>
-  </a>
-  <nav>
-    <a href="./evaluacion/">Evaluación</a>
-    <a class="nav-hide-sm" href="#investigacion">Investigación</a>
-    <a class="nav-hide-sm" href="#colaborar">Colaborar</a>
-    <a class="nav-pill" href="./app/">Mi cuenta</a>
-  </nav>
+  <div class="head-in">
+    <a class="brand" href="./">BIVEC <span>Open Lab</span></a>
+    <nav>
+      <a href="./evaluacion/">Evaluación</a>
+      <a class="nav-hide-sm" href="./test-big-five-es/recursos.html">Documentación</a>
+      <a class="nav-hide-sm" href="#colaborar">Colaborar</a>
+      <a id="navAccountBtn" class="nav-pill" href="./app/">Iniciar sesión</a>
+    </nav>
+  </div>
 </header>
 
 <main>
@@ -268,5 +269,16 @@
   </div>
 </footer>
 
+<script>
+try {
+  if (localStorage.getItem("bivec:session")) {
+    const b = document.getElementById("navAccountBtn");
+    if (b) {
+      b.classList.add("signed");
+      b.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span>`;
+    }
+  }
+} catch(e) {}
+</script>
 </body>
 </html>
