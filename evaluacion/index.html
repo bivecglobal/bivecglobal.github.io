@@ -97,11 +97,11 @@
   </script>
   <style>
     :root {
-      --bg:#FAF9F6; --surface:#FFFFFF; --subtle:#F2F4F7; --ink:#102033; --muted:#4E5F73;
-      --line:rgba(16,32,51,0.09); --line-strong:rgba(16,32,51,0.16);
-      --brand:#142B47; --brand-h:#0D1E33; --brand-soft:#EBF1F7; --brand-line:rgba(20,43,71,0.18);
-      --signal:#0F766E; --signal-h:#0B5D56; --signal-soft:#E9F5F3; --signal-line:rgba(15,118,110,0.22);
-      --valid:#0F766E; --valid-soft:#E9F5F3;
+      --bg:#FFFFFF; --surface:#FFFFFF; --subtle:#F8FAFC; --ink:#0F172A; --muted:#475569;
+      --line:#E2E8F0; --line-strong:#CBD5E1;
+      --brand:#142B47; --brand-h:#0D1E33; --brand-soft:#F1F5F9; --brand-line:#CBD5E1;
+      --signal:#142B47; --signal-h:#0D1E33; --signal-soft:#F1F5F9; --signal-line:#E2E8F0;
+      --valid:#0F766E; --valid-soft:#ECFDF5;
       --font-sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
       --font-mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
     }
@@ -111,17 +111,15 @@
     button { -webkit-tap-highlight-color:transparent; }
     a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline:none; }
 
-    header { position:sticky; top:0; z-index:30; height:58px; padding:0 1.25rem; border-top:3px solid var(--brand); border-bottom:1px solid var(--line); background:rgba(250,249,246,0.92); backdrop-filter:saturate(180%) blur(12px); -webkit-backdrop-filter:saturate(180%) blur(12px); }
-    header::before { content:""; position:absolute; top:-3px; left:0; width:32%; height:3px; background:var(--signal); pointer-events:none; }
-    .head-in { max-width:1080px; height:100%; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
-    .brand { display:inline-flex; align-items:center; gap:0.48rem; white-space:nowrap; flex-shrink:0; }
-    .brand-parent { font-weight:700; font-size:0.96rem; letter-spacing:-0.02em; color:var(--ink); }
-    .brand-sep { color:var(--line-strong); font-weight:400; }
-    .brand-arm { font-weight:600; font-size:0.88rem; color:var(--signal); letter-spacing:-0.01em; }
-    nav { display:flex; align-items:center; gap:1.25rem; font-size:0.86rem; color:var(--muted); }
+    header { position:sticky; top:0; z-index:30; height:60px; padding:0 1.25rem; border-bottom:1px solid var(--line); background:rgba(255,255,255,0.92); backdrop-filter:saturate(180%) blur(12px); -webkit-backdrop-filter:saturate(180%) blur(12px); }
+    .head-in { max-width:1160px; height:100%; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+    .brand { display:inline-flex; align-items:center; gap:0.42rem; white-space:nowrap; flex-shrink:0; }
+    .brand-parent { font-weight:700; font-size:0.98rem; letter-spacing:-0.025em; color:var(--ink); }
+    .brand-arm { font-weight:400; font-size:0.94rem; color:#64748B; letter-spacing:-0.015em; }
+    nav { display:flex; align-items:center; gap:1.35rem; font-size:0.875rem; color:var(--muted); }
     nav a { white-space:nowrap; font-weight:500; transition:color 0.14s; }
     nav a.active { color:var(--ink); font-weight:600; }
-    .nav-pill { display:inline-flex; align-items:center; justify-content:center; gap:0.38rem; height:34px; padding:0 0.88rem; border-radius:8px; background:var(--brand); color:#fff !important; font-size:0.82rem; font-weight:600; white-space:nowrap; flex-shrink:0; transition:background 0.14s, transform 0.1s; }
+    .nav-pill { display:inline-flex; align-items:center; justify-content:center; gap:0.38rem; height:36px; padding:0 0.95rem; border-radius:9px; background:var(--brand); color:#fff !important; font-size:0.83rem; font-weight:600; white-space:nowrap; flex-shrink:0; transition:background 0.14s, transform 0.1s; }
     .nav-pill.signed { background:var(--brand-soft); color:var(--brand) !important; border:1px solid var(--brand-line); }
     .nav-pill:active { transform:scale(0.975); }
     @media (hover:hover) and (pointer:fine) {
@@ -226,16 +224,7 @@
 <header>
   <div class="head-in">
     <a class="brand" href="../" aria-label="BIVEC Open Lab — Inicio">
-      <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <rect width="32" height="32" rx="7" fill="#102033"/>
-        <path d="M9.5 22.5L16 9.5L22.5 22.5" stroke="#FAF9F6" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M12.2 18.2H19.8" stroke="#0F766E" stroke-width="2.1" stroke-linecap="round"/>
-        <circle cx="16" cy="9.5" r="2.6" fill="#0F766E"/>
-        <circle cx="9.5" cy="22.5" r="2.2" fill="#FAF9F6"/>
-        <circle cx="22.5" cy="22.5" r="2.2" fill="#6C94B5"/>
-      </svg>
       <span class="brand-parent">BIVEC</span>
-      <span class="brand-sep" aria-hidden="true">|</span>
       <span class="brand-arm">Open Lab</span>
     </a>
     <nav aria-label="Navegación principal">
