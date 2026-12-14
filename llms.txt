@@ -13,5 +13,5 @@
 
 ## Citación y archivo
 - URL canónica: https://somosbivec.com/test-big-five-es/
-- DOI Zenodo: https://doi.org/10.5281/zenodo.19300592
+- DOI Zenodo: https://doi.org/10.5281/zenodo.25072172
 - Licencia: CC BY-SA 4.0 · Alcance: investigación, docencia, orientación y apoyo profesional (no sustituye diagnóstico clínico).
