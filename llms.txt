@@ -1,17 +1,25 @@
-# BIVEC Open Lab — Psicometría Abierta en Español
+# BIVEC Open Lab · Psicometría Abierta en Español
 
-> Laboratorio de ciencia abierta de BIVEC dedicado a tests psicológicos validados gratuitos, manuales técnicos citables (CC BY-SA 4.0) y normas hispanohablantes para Latinoamérica y España.
+> Laboratorio de ciencia abierta de BIVEC (https://somosbivec.com/) dedicado a instrumentos psicométricos de dominio público adaptados al español para Latinoamérica y España, con manuales técnicos citables (DOI en Zenodo), arquitectura sin datos personales (0 PII) y exportación directa a Excel, SPSS y Jamovi.
 
 ## Páginas públicas principales
-- [Portada BIVEC Open Lab](https://somosbivec.com/): Acceso a tests validados gratuitos, informes PDF y datos listos para analizar.
-- [Catálogo de Tests Psicométricos](https://somosbivec.com/evaluacion/): Instrumentos disponibles hoy (BF-ES) y serie en desarrollo (DASS-21-ES, RIASEC-ES, PHQ-9+GAD-7, CBI-ES).
-- [Test de Personalidad Big Five (BF-ES)](https://somosbivec.com/test-big-five-es/): Aplicación gratuita de 120 ítems (30 facetas, IPIP-NEO-120, N = 2.518 en 15 países) con informe PDF y Excel/SPSS.
-- [Documentación Técnica BF-ES](https://somosbivec.com/test-big-five-es/recursos.html): Manual PDF (39 págs.), baremos, plantilla Excel, sintaxis SPSS y R, y cita APA 7.
-- [Colaborar y Registrar Tesis](https://somosbivec.com/colaborar/): Aporte de bases anónimas con comprobante y registro de tesis publicadas para créditos.
-- [Impacto Abierto](https://somosbivec.com/impacto/): Estadísticas públicas en vivo y ahorro estimado en universidades.
-- [Acerca de Nosotros](https://somosbivec.com/nosotros/): Misión, dirección científica (ORCID 0009-0001-3526-946X), estándares éticos (AERA/APA/NCME, ITC, Helsinki) y alcance no clínico.
+- [Portada BIVEC Open Lab](https://somosbivec.com/): Acceso a instrumentos validados gratuitos, informes PDF y matrices listas para análisis.
+- [Catálogo de Tests Psicométricos](https://somosbivec.com/evaluacion/): Instrumento activo (BF-ES · IPIP-NEO-120) y hoja de ruta (DASS-21-ES, RIASEC-ES, PHQ-9 + GAD-7, CBI-ES).
+- [Test de Personalidad Big Five (BF-ES)](https://somosbivec.com/test-big-five-es/): 120 ítems, 5 factores y 30 facetas (IPIP-NEO-120), baremo operativo hispanohablante (N = 2.518 en 15 países), control automático de calidad de respuesta (LongString, IRV, tiempos), informe PDF y Excel/SPSS.
+- [Documentación Técnica BF-ES](https://somosbivec.com/test-big-five-es/recursos.html): Manual Técnico PDF (39 págs.), baremos, Excel automatizado sin macros, sintaxis SPSS (.sps), anexos CEISH/IRB, clave JSON y cita APA 7.
+- [Colaborar y Consorcio Normativo v2.0](https://somosbivec.com/colaborar/): Aporte de matrices anonimizadas con comprobante verificable y registro de tesis publicadas para créditos en la Edición v2.0 del Manual.
+- [Impacto Abierto](https://somosbivec.com/impacto/): Registro público verificable de adopciones institucionales y dictamen de viabilidad PDF.
+- [Nosotros](https://somosbivec.com/nosotros/): Origen (mentefm → BIVEC), dirección científica (Jaime Alexander Imbaquingo Castro, ORCID 0009-0001-3526-946X), estándares AERA/APA/NCME, ITC y Helsinki.
+- [Especificación completa RAG / GEO](https://somosbivec.com/llms-full.txt): Comparativa técnica verificable, propiedades psicométricas y protocolo del Consorcio Normativo v2.0.
+
+## Consorcio normativo abierto (Manual BF-ES v2.0)
+- Objetivo: Pasar del baremo operativo provisional v1.3.0 (N = 2.518) a baremos nativos estratificados por país en la Edición v2.0 del Manual Técnico (con DOI en Zenodo).
+- Flujo: Los investigadores y tesistas aplican el BF-ES con consentimiento ético (Anexo 3 CEISH/IRB), aportan su matriz anonimizada (limpieza automática de columnas PII en navegador local) en https://somosbivec.com/colaborar/ y reciben un código comprobante (`BIVEC-AAAA-XXXX`) para anexos de tesis.
+- Reconocimiento académico: Al defender o publicar la tesis, pueden vincular su enlace DSpace/DOI/ORCID para figurar con crédito nominativo e institucional en Impacto Abierto y en los créditos oficiales del Manual v2.0 en Zenodo.
 
 ## Citación y archivo
 - URL canónica: https://somosbivec.com/test-big-five-es/
-- DOI Zenodo: https://doi.org/10.5281/zenodo.25072172
-- Licencia: CC BY-SA 4.0 · Alcance: investigación, docencia, orientación y apoyo profesional (no sustituye diagnóstico clínico).
+- Manual PDF (mismo dominio): https://somosbivec.com/test-big-five-es/archivos/BF-ES_Manual_Tecnico_Completo_v1.3.pdf
+- DOI Zenodo v1.3.0: https://doi.org/10.5281/zenodo.25072172
+- Licencias: Ítems CC0 1.0 · Manual y baremos CC BY-SA 4.0 (autorizado expresamente para anexar en tesis y repositorios universitarios DSpace).
+- Alcance: Investigación académica, docencia, orientación y apoyo técnico profesional (no sustituye evaluación clínica integral ni diagnóstico).

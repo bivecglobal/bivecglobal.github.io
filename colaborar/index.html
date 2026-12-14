@@ -308,6 +308,21 @@
   <h1>¿Usaste BIVEC en tu tesis, cátedra o estudio?</h1>
   <p class="lead">Puedes aportar tus datos anónimos hoy para mejorar las normas de tu país, sin crear cuenta, y volver meses después cuando publiques tu tesis para enlazarla en los créditos públicos.</p>
 
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0.75rem;margin:0 0 1.6rem;">
+    <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:0.9rem 1rem;">
+      <div style="font-size:0.72rem;font-weight:700;color:#142B47;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.25rem;">Paso 1 · En tu recolección</div>
+      <div style="font-size:0.84rem;color:#475569;line-height:1.5;">Incluye el consentimiento informado (Anexo 3 CEISH/IRB) para uso estadístico anónimo.</div>
+    </div>
+    <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:0.9rem 1rem;">
+      <div style="font-size:0.72rem;font-weight:700;color:#142B47;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.25rem;">Paso 2 · Aporte 0 PII</div>
+      <div style="font-size:0.84rem;color:#475569;line-height:1.5;">Sube tu matriz y recibe un comprobante verificable (<code>BIVEC-2026-XXXX</code>) para tus anexos.</div>
+    </div>
+    <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:0.9rem 1rem;">
+      <div style="font-size:0.72rem;font-weight:700;color:#142B47;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.25rem;">Paso 3 · Crédito en Manual v2.0</div>
+      <div style="font-size:0.84rem;color:#475569;line-height:1.5;">Al defender o publicar tu tesis, vincula tu enlace DSpace/ORCID para figurar en los créditos oficiales en Zenodo.</div>
+    </div>
+  </div>
+
   <div class="tabs" role="tablist" aria-label="Formas de colaborar">
     <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="datos">1. Aportar datos hoy</button>
     <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tesis">2. Registrar mi tesis</button>
@@ -572,14 +587,15 @@
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         institution: org || ("Aporte anónimo · " + country),
-        country: country,
-        use_type: "Aporte de datos (" + code + ")",
-        instrument: inst,
-        sample_size: nRows,
-        year: new Date().getFullYear()
+        country_iso: country.slice(0, 40),
+        use_case: "Aporte de datos (" + inst + " · " + code + ")",
+        sample_n: nRows,
+        year_num: new Date().getFullYear(),
+        contact_name: (document.getElementById("dEmail").value || "").trim()
       })
-    }).then(function(){
-      box.innerHTML = '<strong>¡Aporte registrado con éxito!</strong><br>Guarda este comprobante para anexarlo a tu tesis y volver meses después a la pestaña <em>Registrar mi tesis</em>:<br><span class="receipt-code">' + code + '</span><br><span style="font-size:0.82rem;color:#475569;">Si tu archivo contiene los 120 ítems brutos, también puedes enviarlo adjunto a <a href="mailto:somosbivec@gmail.com?subject=Aporte%20an%C3%B3nimo%20' + encodeURIComponent(code) + '" style="color:#142B47;text-decoration:underline;">somosbivec@gmail.com</a> indicando este código.</span>';
+    }).then(function(r){
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      box.innerHTML = '<strong>¡Aporte registrado con éxito!</strong><br>Guarda este comprobante para anexarlo a tu tesis y volver meses después a la pestaña <em>Registrar mi tesis</em>:<br><span class="receipt-code">' + code + '</span><br><span style="font-size:0.82rem;color:#475569;">Si tu archivo contiene los 120 ítems brutos, envíalo adjunto a <a href="mailto:somosbivec@gmail.com?subject=Aporte%20an%C3%B3nimo%20' + encodeURIComponent(code) + '" style="color:#142B47;text-decoration:underline;">somosbivec@gmail.com</a> indicando este código para incluirlo en los baremos v2.0.</span>';
       box.style.display = "block";
       document.getElementById("tReceipt").value = code;
       document.getElementById("dataForm").reset();
@@ -603,23 +619,23 @@
     var author = document.getElementById("tAuthor").value.trim();
     var receipt = document.getElementById("tReceipt").value.trim();
     var link = document.getElementById("tLink").value.trim();
-    var useLabel = document.getElementById("tUse").value + (author ? " · " + author : "") + (receipt ? " · Ref " + receipt : "");
+    var useLabel = document.getElementById("tUse").value + " (" + document.getElementById("tTest").value + ")" + (receipt ? " · Ref " + receipt : "");
 
     fetch(API + "/api/impact/adoptions", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         institution: document.getElementById("tInst").value.trim(),
-        country: document.getElementById("tCountry").value.trim(),
-        use_type: useLabel,
-        instrument: document.getElementById("tTest").value,
-        sample_size: parseInt(document.getElementById("tN").value, 10) || 1,
-        reference_url: link || undefined,
-        year: new Date().getFullYear()
+        country_iso: document.getElementById("tCountry").value.trim().slice(0, 40),
+        use_case: useLabel,
+        sample_n: parseInt(document.getElementById("tN").value, 10) || 1,
+        year_num: new Date().getFullYear(),
+        contact_name: author,
+        orcid_or_url: link
       })
     }).then(function(r){
       if (!r.ok) throw new Error("HTTP " + r.status);
-      box.innerHTML = '<strong>¡Tesis registrada!</strong> Tu trabajo ya suma al registro público de <a href="../impacto/" style="color:#142B47;text-decoration:underline;font-weight:600;">Impacto Abierto</a> y será considerado en los créditos de la siguiente edición del manual.';
+      box.innerHTML = '<strong>¡Tesis registrada!</strong> Tu trabajo ya suma al registro público de <a href="../impacto/" style="color:#142B47;text-decoration:underline;font-weight:600;">Impacto Abierto</a> y será considerado en los créditos de la Edición v2.0 del manual en Zenodo.';
       box.style.display = "block";
       document.getElementById("thesisForm").reset();
     }).catch(function(){
