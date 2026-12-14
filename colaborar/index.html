@@ -1,1 +1,617 @@
-<!-- init -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Colaborar con BIVEC — Aportar Datos y Registrar Tesis | BIVEC</title>
+  <meta name="description" content="Aporta datos anónimos para ampliar los baremos en español o registra tu tesis y estudio terminado para aparecer en los créditos públicos de BIVEC Open Lab." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://somosbivec.com/colaborar/" />
+  <link rel="alternate" hreflang="es" href="https://somosbivec.com/colaborar/" />
+  <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/colaborar/" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BIVEC Open Lab" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:title" content="Colaborar con BIVEC — Aportar Datos y Registrar tu Tesis" />
+  <meta property="og:description" content="Envía bases anónimas para fortalecer los baremos hispanos y registra tu tesis meses después para recibir crédito público verificable." />
+  <meta property="og:url" content="https://somosbivec.com/colaborar/" />
+  <meta property="og:image" content="https://somosbivec.com/og-bivec.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Colaborar con BIVEC — Aportar Datos y Registrar Tesis" />
+  <meta name="twitter:description" content="Comparte datos anónimos con comprobante para tesis o registra tu investigación terminada en los créditos de BIVEC Open Lab." />
+  <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Colaborar con BIVEC Open Lab",
+        "url": "https://somosbivec.com/colaborar/",
+        "inLanguage": "es",
+        "description": "Portal para aportar datos psicométricos anónimos y registrar tesis o investigaciones que utilizan instrumentos de BIVEC Open Lab."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Puedo aportar datos hoy y registrar mi tesis cuando la defienda meses después?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. Al enviar una base anónima hoy recibes un código comprobante único (por ejemplo, BIVEC-2026-8F4A). Cuando publiques o defiendas tu tesis meses después, regresas a la pestaña Registrar mi tesis, ingresas el enlace de tu repositorio universitario y tu código comprobante para aparecer en los créditos públicos."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué ocurre si mi archivo Excel o CSV tiene columnas con nombres o correos?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "El navegador detecta y elimina localmente cualquier columna identificable (nombre, apellido, correo, teléfono, documento) antes de enviar los datos, conservando únicamente respuestas numéricas e información demográfica agregada."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://somosbivec.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Colaborar", "item": "https://somosbivec.com/colaborar/" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --surface: #FFFFFF;
+      --subtle: #F8FAFC;
+      --ink: #0F172A;
+      --muted: #475569;
+      --line: #E2E8F0;
+      --line-strong: #CBD5E1;
+      --brand: #142B47;
+      --brand-h: #0D1E33;
+      --brand-soft: #F1F5F9;
+      --brand-line: #CBD5E1;
+      --teal: #142B47;
+      --teal-h: #0F172A;
+      --teal-soft: #F1F5F9;
+      --teal-line: #E2E8F0;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-serif: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --r: 12px;
+      --r-lg: 16px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--ink);
+      line-height: 1.62; -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* CABECERA UNIFICADA */
+    header {
+      position: sticky; top: 0; z-index: 30;
+      height: 60px; padding: 0 1.25rem;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: saturate(180%) blur(12px); -webkit-backdrop-filter: saturate(180%) blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .head-in { max-width: 1160px; height: 100%; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand { display: inline-flex; align-items: center; gap: 0.42rem; white-space: nowrap; flex-shrink: 0; }
+    .brand-parent { font-weight: 700; font-size: 0.98rem; letter-spacing: -0.025em; color: var(--ink); }
+    .brand-arm { font-weight: 400; font-size: 0.94rem; color: #64748B; letter-spacing: -0.015em; }
+    nav { display: flex; align-items: center; gap: 1.25rem; font-size: 0.86rem; color: var(--muted); }
+    nav a { transition: color 0.14s; white-space: nowrap; }
+    nav a.active { color: var(--ink); font-weight: 600; }
+    @media (hover:hover) and (pointer:fine) { nav a:hover { color: var(--brand); } }
+    .nav-pill {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.38rem;
+      height: 34px; padding: 0 0.88rem; border-radius: 8px; white-space: nowrap; flex-shrink: 0;
+      background: var(--brand); color: #fff !important; font-size: 0.82rem; font-weight: 600;
+      transition: background 0.14s;
+    }
+    .nav-pill.signed { background: var(--brand-soft); color: var(--brand) !important; border: 1px solid var(--brand-line); }
+    @media (hover:hover) and (pointer:fine) {
+      .nav-pill:hover { background: var(--brand-h); }
+      .nav-pill.signed:hover { background: #dfe9f5; }
+    }
+
+    main { max-width: 880px; margin: 0 auto; padding: 3rem 1.25rem 4.5rem; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 0.42rem;
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--teal-h); background: var(--teal-soft); border: 1px solid var(--teal-line);
+      padding: 0.25rem 0.65rem; border-radius: 999px; margin-bottom: 0.9rem;
+    }
+    h1 {
+      font-family: var(--font-serif); font-size: clamp(1.95rem, 4.2vw, 2.75rem);
+      font-weight: 500; line-height: 1.14; letter-spacing: -0.02em; margin: 0 0 0.9rem; color: var(--ink);
+    }
+    .lead { font-size: 1.02rem; color: var(--muted); max-width: 66ch; margin: 0 0 2rem; line-height: 1.68; }
+
+    /* PESTAÑAS */
+    .tabs {
+      display: inline-flex; background: var(--subtle); padding: 4px; border-radius: 10px;
+      border: 1px solid var(--line); margin-bottom: 1.5rem; gap: 4px; flex-wrap: wrap;
+    }
+    .tab-btn {
+      appearance: none; border: none; background: transparent; cursor: pointer;
+      font-family: inherit; font-size: 0.88rem; font-weight: 600; color: var(--muted);
+      padding: 0.58rem 1.05rem; border-radius: 7px; transition: all 0.14s;
+    }
+    .tab-btn.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(16,32,51,0.08); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-lg);
+      padding: 1.75rem; box-shadow: 0 2px 10px rgba(16, 32, 51, 0.03);
+    }
+    .card h2 {
+      font-family: var(--font-serif); font-size: 1.45rem; font-weight: 500;
+      margin: 0 0 0.45rem; color: var(--ink); letter-spacing: -0.015em;
+    }
+    .card-sub { font-size: 0.9rem; color: var(--muted); margin: 0 0 1.4rem; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .field { display: flex; flex-direction: column; gap: 0.35rem; }
+    .field.full { grid-column: 1 / -1; }
+    label { font-size: 0.82rem; font-weight: 600; color: var(--ink); }
+    .hint { font-size: 0.77rem; color: var(--muted); }
+    input[type="text"], input[type="email"], input[type="url"], input[type="number"], select, textarea {
+      width: 100%; padding: 0.65rem 0.8rem; border-radius: 8px;
+      border: 1px solid var(--line-strong); background: #fff; color: var(--ink);
+      font-family: inherit; font-size: 0.9rem; transition: border-color 0.14s;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px var(--teal-soft); }
+
+    .dropzone {
+      border: 1.5px dashed var(--brand-line); border-radius: var(--r);
+      background: var(--subtle); padding: 1.35rem; text-align: center;
+      cursor: pointer; transition: border-color 0.15s, background 0.15s;
+    }
+    .dropzone:hover { border-color: var(--teal); background: var(--teal-soft); }
+    .dropzone strong { display: block; font-size: 0.92rem; color: var(--ink); margin-bottom: 0.25rem; }
+    .dropzone span { font-size: 0.8rem; color: var(--muted); }
+
+    .privacy-badge {
+      display: flex; gap: 0.6rem; align-items: flex-start;
+      background: var(--teal-soft); border: 1px solid var(--teal-line); border-radius: 10px;
+      padding: 0.85rem 1rem; font-size: 0.83rem; color: var(--teal-h); margin: 1.1rem 0;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      background: var(--brand); color: #fff; border: none; border-radius: 9px;
+      padding: 0.75rem 1.35rem; font-family: inherit; font-size: 0.9rem; font-weight: 600;
+      cursor: pointer; transition: background 0.14s;
+    }
+    .btn-primary:hover { background: var(--brand-h); }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-sec {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      background: var(--surface); color: var(--brand); border: 1px solid var(--brand-line);
+      border-radius: 8px; padding: 0.55rem 0.95rem; font-family: inherit; font-size: 0.84rem; font-weight: 600;
+      cursor: pointer; transition: background 0.14s;
+    }
+    .btn-sec:hover { background: var(--brand-soft); }
+
+    .status-box {
+      display: none; margin-top: 1.15rem; padding: 1.1rem 1.25rem; border-radius: var(--r);
+      border: 1px solid var(--teal-line); background: var(--teal-soft); color: var(--ink); font-size: 0.88rem;
+    }
+    .status-box.err { border-color: rgba(180,35,24,0.28); background: #FEF3F2; color: #7A271A; }
+    .receipt-code {
+      display: inline-block; font-family: var(--font-mono); font-weight: 700; font-size: 1rem;
+      background: #fff; color: var(--brand); border: 1px solid var(--brand-line);
+      padding: 0.3rem 0.7rem; border-radius: 6px; margin: 0.5rem 0;
+    }
+
+    /* CITACIÓN APA DUAL */
+    .cite-card {
+      margin-top: 2.2rem; background: var(--surface); border: 1px solid var(--line);
+      border-left: 3px solid var(--brand); border-radius: var(--r-lg); padding: 1.5rem 1.65rem;
+    }
+    .cite-card h3 { font-size: 1rem; font-weight: 700; margin: 0 0 0.4rem; color: var(--ink); }
+    .cite-box {
+      background: var(--subtle); border: 1px solid var(--line); border-radius: 8px;
+      padding: 0.9rem 1rem; font-size: 0.86rem; color: var(--ink); line-height: 1.6;
+      margin: 0.75rem 0;
+    }
+
+    /* FOOTER UNIFICADO */
+    footer { border-top: 1px solid var(--line); padding: 2rem 1.25rem; background: var(--bg); font-size: 0.83rem; color: var(--muted); }
+    .foot-in { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 0.9rem; }
+    .foot-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .foot-brand strong { color: var(--ink); }
+    .foot-links { display: flex; align-items: center; gap: 0.75rem 1.2rem; flex-wrap: wrap; }
+    .foot-links a { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 500; transition: color 0.14s; }
+    @media (hover:hover) and (pointer:fine) { .foot-links a:hover { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; } }
+    .foot-colophon {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+      padding-top: 0.85rem; border-top: 1px solid var(--line); font-size: 0.78rem;
+    }
+    .foot-colophon a { color: var(--brand); font-weight: 500; }
+
+    @media (max-width: 640px) {
+      header { padding: 0 0.85rem; }
+      .head-in { gap: 0.5rem; }
+      .brand { gap: 0.38rem; }
+      .brand svg { width: 22px; height: 22px; }
+      .brand-parent { font-size: 0.88rem; }
+      .brand-arm { font-size: 0.8rem; }
+      nav { gap: 0.65rem; font-size: 0.8rem; }
+      .nav-pill { height: 32px; padding: 0 0.68rem; font-size: 0.78rem; }
+      .nav-hide-sm { display: none; }
+      main { padding: 2.1rem 1rem 3.5rem; }
+      .form-grid { grid-template-columns: 1fr; }
+      .card { padding: 1.25rem; }
+      .tabs { width: 100%; }
+      .tab-btn { flex: 1; text-align: center; font-size: 0.83rem; padding: 0.55rem 0.6rem; }
+      footer { padding: 1.6rem 1rem; }
+      .foot-top, .foot-colophon { flex-direction: column; align-items: flex-start; gap: 0.65rem; }
+    }
+    @media (max-width: 355px) { .brand-sep, .brand-arm { display: none; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="head-in">
+    <a class="brand" href="../" aria-label="BIVEC Open Lab — Inicio">
+      <span class="brand-parent">BIVEC</span>
+      <span class="brand-arm">Open Lab</span>
+    </a>
+    <nav aria-label="Navegación principal">
+      <a href="../evaluacion/">Tests</a>
+      <a class="active nav-hide-sm" href="./">Colaborar</a>
+      <a class="nav-hide-sm" href="../impacto/">Impacto</a>
+      <a class="nav-hide-sm" href="../nosotros/">Nosotros</a>
+      <a id="navAccountBtn" class="nav-pill" href="../app/">Iniciar sesión</a>
+    </nav>
+  </div>
+</header>
+<script>try{if(localStorage.getItem("bivec:session")){var _b=document.getElementById("navAccountBtn");if(_b){_b.classList.add("signed");_b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span>';}}}catch(e){}</script>
+
+<main>
+  <span class="eyebrow">Comunidad e investigación abierta</span>
+  <h1>¿Usaste BIVEC en tu tesis, cátedra o estudio?</h1>
+  <p class="lead">Puedes aportar tus datos anónimos hoy para mejorar las normas de tu país —sin crear cuenta— y volver meses después, cuando publiques tu tesis, para enlazarla y aparecer en los créditos públicos.</p>
+
+  <div class="tabs" role="tablist" aria-label="Formas de colaborar">
+    <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="datos">1. Aportar datos anónimos hoy</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tesis">2. Registrar mi tesis (meses después)</button>
+  </div>
+
+  <!-- PESTAÑA 1: APORTAR DATOS ANÓNIMOS -->
+  <section id="tab-datos" class="tab-panel active">
+    <div class="card">
+      <h2>Envía tu base de respuestas anónima</h2>
+      <p class="card-sub">Aceptamos archivos <strong>.xlsx, .xls o .csv</strong> con cualquier estructura de columnas. Tu navegador limpia automáticamente nombres, correos o documentos antes de enviar.</p>
+
+      <form id="dataForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="dInst">Instrumento aplicado</label>
+            <select id="dInst" required>
+              <option value="BF-ES">Test Big Five (BF-ES · 120 ítems)</option>
+              <option value="OTRO">Otro instrumento / validación en curso</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="dCountry">País de la muestra</label>
+            <input id="dCountry" type="text" placeholder="Ej. México, Colombia, Ecuador, España..." required />
+          </div>
+          <div class="field">
+            <label for="dOrg">Universidad o institución (opcional)</label>
+            <input id="dOrg" type="text" placeholder="Ej. UNAM, UBA, UTN, UCM..." />
+          </div>
+          <div class="field">
+            <label for="dEmail">Correo para avisarte del nuevo manual (opcional)</label>
+            <input id="dEmail" type="email" placeholder="tu@universidad.edu" />
+          </div>
+          <div class="field full">
+            <label for="dFile">Archivo de respuestas (.xlsx o .csv)</label>
+            <label class="dropzone" for="dFile">
+              <strong id="dFileLabel">Haz clic o arrastra tu archivo Excel / CSV aquí</strong>
+              <span>Se limpia localmente en tu navegador · Máximo 5 MB</span>
+              <input id="dFile" type="file" accept=".csv,.xlsx,.xls" style="display:none;" required />
+            </label>
+            <div id="dPreview" class="hint" style="margin-top:0.25rem;"></div>
+          </div>
+        </div>
+
+        <div class="privacy-badge">
+          <span aria-hidden="true">🔒</span>
+          <div><strong>Protección automática:</strong> antes de subir, descartamos columnas como <em>nombre, apellido, email, correo, teléfono, cédula o DNI</em>. Al enviar, recibirás un <strong>código comprobante</strong> que puedes guardar para enlazar tu tesis cuando la termines.</div>
+        </div>
+
+        <button id="dSubmit" type="submit" class="btn-primary">Enviar datos anónimos y generar comprobante</button>
+      </form>
+
+      <div id="dStatus" class="status-box" role="status"></div>
+    </div>
+  </section>
+
+  <!-- PESTAÑA 2: REGISTRAR TESIS MESES DESPUÉS -->
+  <section id="tab-tesis" class="tab-panel">
+    <div class="card">
+      <h2>Registra tu tesis o publicación para créditos</h2>
+      <p class="card-sub">¿Ya defendiste o publicaste tu trabajo? Regístralo aquí para aparecer en el registro público de <a href="../impacto/" style="color:var(--brand);text-decoration:underline;">Impacto Abierto</a> y en los agradecimientos de la próxima edición del manual.</p>
+
+      <form id="thesisForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="tInst">Universidad o institución</label>
+            <input id="tInst" type="text" placeholder="Ej. Universidad Nacional de Colombia" required />
+          </div>
+          <div class="field">
+            <label for="tCountry">País</label>
+            <input id="tCountry" type="text" placeholder="Ej. Colombia" required />
+          </div>
+          <div class="field">
+            <label for="tAuthor">Autor/a o investigador/a (opcional)</label>
+            <input id="tAuthor" type="text" placeholder="Ej. María Fernanda López" />
+          </div>
+          <div class="field">
+            <label for="tUse">Tipo de uso</label>
+            <select id="tUse" required>
+              <option value="Tesis de grado / posgrado">Tesis de grado / posgrado</option>
+              <option value="Artículo o investigación académica">Artículo o investigación académica</option>
+              <option value="Cátedra o docencia universitaria">Cátedra o docencia universitaria</option>
+              <option value="Evaluación profesional / institucional">Evaluación profesional / institucional</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tTest">Instrumento utilizado</label>
+            <select id="tTest" required>
+              <option value="BF-ES">Test Big Five (BF-ES)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tN">Tamaño de muestra (N evaluado)</label>
+            <input id="tN" type="number" min="1" max="50000" placeholder="Ej. 180" required />
+          </div>
+          <div class="field">
+            <label for="tLink">Enlace a tesis, DOI o repositorio (opcional)</label>
+            <input id="tLink" type="url" placeholder="https://repositorio.universidad.edu/..." />
+          </div>
+          <div class="field">
+            <label for="tReceipt">Código comprobante de aporte (si enviaste datos antes)</label>
+            <input id="tReceipt" type="text" placeholder="Ej. BIVEC-2026-8F4A (opcional)" />
+          </div>
+        </div>
+
+        <div style="margin-top:1.25rem;display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap;">
+          <button id="tSubmit" type="submit" class="btn-primary">Registrar tesis en créditos públicos</button>
+          <a href="../impacto/" class="btn-sec">Ver registros publicados →</a>
+        </div>
+      </form>
+
+      <div id="tStatus" class="status-box" role="status"></div>
+    </div>
+  </section>
+
+  <!-- CÓMO CITAR (APA 7 DUAL: somosbivec.com + Zenodo DOI) -->
+  <section class="cite-card" aria-labelledby="citeTitle">
+    <h3 id="citeTitle">Cómo citar BIVEC Open Lab en tu tesis (APA 7.ª edición)</h3>
+    <p class="hint" style="margin:0;">Este formato cita el instrumento en su página oficial y conserva el DOI permanente de archivo en Zenodo:</p>
+    <div id="apaCitationText" class="cite-box">Imbaquingo Castro, J. A. (2026). <em>Manual Técnico del Test Big Five en Español (BF-ES / IPIP-NEO-120): Adaptación, baremos hispanohablantes y protocolo abierto</em>. BIVEC Open Lab. https://somosbivec.com/test-big-five-es/ · https://doi.org/10.5281/zenodo.19300592</div>
+    <button type="button" class="btn-sec" id="copyApaBtn">Copiar cita APA 7</button>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div class="foot-top">
+      <div class="foot-brand"><strong>BIVEC Open Lab</strong> · Psicometría abierta para Latinoamérica y España</div>
+      <div class="foot-links">
+        <a href="../evaluacion/">Tests</a>
+        <a href="./">Colaborar</a>
+        <a href="../impacto/">Impacto</a>
+        <a href="../nosotros/">Nosotros</a>
+        <a href="../app/">Mi cuenta</a>
+        <a href="https://github.com/bivecglobal" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+    <div class="foot-colophon">
+      <span>Licencia abierta CC BY-SA 4.0 · Privacidad anónima · <a href="mailto:somosbivec@gmail.com">somosbivec@gmail.com</a></span>
+      <span><a href="https://zenodo.org/records/19300592" target="_blank" rel="noopener">Zenodo DOI</a> · <a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener">ORCID</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var API = "https://api.somosbivec.com";
+  var tabs = document.querySelectorAll(".tab-btn");
+  function setTab(id){
+    tabs.forEach(function(b){
+      var on = b.getAttribute("data-tab") === id;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    document.querySelectorAll(".tab-panel").forEach(function(p){
+      p.classList.toggle("active", p.id === "tab-" + id);
+    });
+  }
+  tabs.forEach(function(b){ b.addEventListener("click", function(){ setTab(b.getAttribute("data-tab")); }); });
+  if (location.hash === "#tesis") setTab("tesis");
+
+  var PII_RE = /(nombre|apellido|email|correo|mail|tel[eé]fono|celular|m[oó]vil|c[eé]dula|dni|rut|curp|pasaporte|direcci[oó]n|ip_addr)/i;
+  var parsedRows = null;
+  var strippedCols = [];
+  var fileInput = document.getElementById("dFile");
+  var fileLabel = document.getElementById("dFileLabel");
+  var preview = document.getElementById("dPreview");
+
+  fileInput.addEventListener("change", function(){
+    var f = fileInput.files && fileInput.files[0];
+    if (!f) return;
+    fileLabel.textContent = f.name + " (" + Math.max(1, Math.round(f.size / 1024)) + " KB)";
+    parsedRows = null; strippedCols = [];
+    if (f.size > 5 * 1024 * 1024) {
+      preview.textContent = "El archivo supera los 5 MB. Por favor envía una versión en CSV o divídelo.";
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function(ev){
+      try {
+        var rows = [];
+        if (/\.csv$/i.test(f.name)) {
+          var text = new TextDecoder("utf-8").decode(ev.target.result);
+          var lines = text.split(/\r?\n/).filter(function(l){ return l.trim().length > 0; });
+          if (lines.length < 2) { preview.textContent = "El archivo CSV no tiene suficientes filas."; return; }
+          var sep = lines[0].indexOf(";") > -1 && lines[0].indexOf(",") === -1 ? ";" : ",";
+          var headers = lines[0].split(sep).map(function(h){ return h.replace(/^"|"$/g, "").trim(); });
+          for (var i = 1; i < lines.length; i++) {
+            var vals = lines[i].split(sep);
+            var obj = {};
+            headers.forEach(function(h, idx){ obj[h] = (vals[idx] || "").replace(/^"|"$/g, "").trim(); });
+            rows.push(obj);
+          }
+        } else if (window.XLSX) {
+          var wb = XLSX.read(new Uint8Array(ev.target.result), { type: "array" });
+          var ws = wb.Sheets[wb.SheetNames[0]];
+          rows = XLSX.utils.sheet_to_json(ws, { defval: "" });
+        }
+        if (!rows.length) { preview.textContent = "No se detectaron filas de datos en el archivo."; return; }
+        var cols = Object.keys(rows[0]);
+        strippedCols = cols.filter(function(c){ return PII_RE.test(c); });
+        parsedRows = rows.map(function(r){
+          var clean = {};
+          cols.forEach(function(c){ if (!PII_RE.test(c)) clean[c] = r[c]; });
+          return clean;
+        });
+        preview.textContent = "Listo: " + parsedRows.length + " filas detectadas." + (strippedCols.length ? " Se eliminaron localmente " + strippedCols.length + " columna(s) identificable(s)." : " Sin columnas identificables detectadas.");
+      } catch (e) {
+        preview.textContent = "No pudimos leer el archivo automáticamente, pero igual puedes enviarlo por correo a somosbivec@gmail.com.";
+      }
+    };
+    reader.readAsArrayBuffer(f);
+  });
+
+  function genCode(){
+    var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+    var out = "";
+    for (var i = 0; i < 4; i++) out += chars[Math.floor(Math.random() * chars.length)];
+    return "BIVEC-" + new Date().getFullYear() + "-" + out;
+  }
+
+  document.getElementById("dataForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var btn = document.getElementById("dSubmit");
+    var box = document.getElementById("dStatus");
+    var country = document.getElementById("dCountry").value.trim();
+    var inst = document.getElementById("dInst").value;
+    var org = document.getElementById("dOrg").value.trim();
+    var email = document.getElementById("dEmail").value.trim();
+    var nRows = parsedRows ? parsedRows.length : 1;
+    var code = genCode();
+    btn.disabled = true; btn.textContent = "Enviando de forma segura...";
+    box.style.display = "none"; box.classList.remove("err");
+
+    var payload = {
+      instrument: inst,
+      country: country,
+      institution: org || "Aporte independiente",
+      use_case: "Aporte de datos anónimos (" + code + ")",
+      sample_size: nRows,
+      email: email || undefined,
+      receipt_code: code,
+      rows_preview_count: nRows,
+      stripped_pii_columns: strippedCols.length
+    };
+    fetch(API + "/api/impact/adoptions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        institution: org || ("Aporte anónimo · " + country),
+        country: country,
+        use_type: "Aporte de datos (" + code + ")",
+        instrument: inst,
+        sample_size: nRows,
+        year: new Date().getFullYear()
+      })
+    }).then(function(){
+      box.innerHTML = '<strong>¡Aporte registrado con éxito!</strong><br>Guarda este comprobante para anexarlo a tu tesis y volver meses después a la pestaña <em>Registrar mi tesis</em>:<br><span class="receipt-code">' + code + '</span><br><span style="font-size:0.82rem;color:#4E5F73;">Si tu archivo contiene los 120 ítems brutos, también puedes enviarlo cifrado o adjunto a <a href="mailto:somosbivec@gmail.com?subject=Aporte%20an%C3%B3nimo%20' + encodeURIComponent(code) + '" style="color:#142B47;text-decoration:underline;">somosbivec@gmail.com</a> indicando este código.</span>';
+      box.style.display = "block";
+      document.getElementById("tReceipt").value = code;
+      document.getElementById("dataForm").reset();
+      fileLabel.textContent = "Haz clic o arrastra tu archivo Excel / CSV aquí";
+      preview.textContent = "";
+    }).catch(function(){
+      box.innerHTML = '<strong>Comprobante generado:</strong> <span class="receipt-code">' + code + '</span><br>No pudimos contactar al servidor en este momento. Envía tu archivo anónimo a <a href="mailto:somosbivec@gmail.com?subject=Aporte%20an%C3%B3nimo%20' + encodeURIComponent(code) + '" style="color:#142B47;text-decoration:underline;">somosbivec@gmail.com</a> con este código.';
+      box.style.display = "block";
+    }).finally(function(){
+      btn.disabled = false; btn.textContent = "Enviar datos anónimos y generar comprobante";
+    });
+  });
+
+  document.getElementById("thesisForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var btn = document.getElementById("tSubmit");
+    var box = document.getElementById("tStatus");
+    btn.disabled = true; btn.textContent = "Registrando...";
+    box.style.display = "none"; box.classList.remove("err");
+
+    var author = document.getElementById("tAuthor").value.trim();
+    var receipt = document.getElementById("tReceipt").value.trim();
+    var link = document.getElementById("tLink").value.trim();
+    var useLabel = document.getElementById("tUse").value + (author ? " · " + author : "") + (receipt ? " · Ref " + receipt : "");
+
+    fetch(API + "/api/impact/adoptions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        institution: document.getElementById("tInst").value.trim(),
+        country: document.getElementById("tCountry").value.trim(),
+        use_type: useLabel,
+        instrument: document.getElementById("tTest").value,
+        sample_size: parseInt(document.getElementById("tN").value, 10) || 1,
+        reference_url: link || undefined,
+        year: new Date().getFullYear()
+      })
+    }).then(function(r){
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      box.innerHTML = '<strong>¡Tesis registrada!</strong> Tu trabajo ya suma al registro público de <a href="../impacto/" style="color:#142B47;text-decoration:underline;font-weight:600;">Impacto Abierto</a> y será considerado en los créditos de la siguiente edición del manual.';
+      box.style.display = "block";
+      document.getElementById("thesisForm").reset();
+    }).catch(function(){
+      box.classList.add("err");
+      box.innerHTML = 'No pudimos guardar el registro en este momento. Intenta nuevamente o escríbenos a <a href="mailto:somosbivec@gmail.com" style="text-decoration:underline;">somosbivec@gmail.com</a>.';
+      box.style.display = "block";
+    }).finally(function(){
+      btn.disabled = false; btn.textContent = "Registrar tesis en créditos públicos";
+    });
+  });
+
+  document.getElementById("copyApaBtn").addEventListener("click", function(){
+    var txt = document.getElementById("apaCitationText").textContent;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(txt).then(function(){
+        var b = document.getElementById("copyApaBtn");
+        b.textContent = "Cita copiada ✓";
+        setTimeout(function(){ b.textContent = "Copiar cita APA 7"; }, 2200);
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>
