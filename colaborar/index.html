@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Colaborar con BIVEC — Aportar Datos y Registrar Tesis | BIVEC</title>
+  <title>Colaborar y registrar tesis | BIVEC Open Lab</title>
   <meta name="description" content="Aporta datos anónimos para ampliar los baremos en español o registra tu tesis y estudio terminado para aparecer en los créditos públicos de BIVEC Open Lab." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://somosbivec.com/colaborar/" />
@@ -13,14 +13,14 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="BIVEC Open Lab" />
   <meta property="og:locale" content="es_ES" />
-  <meta property="og:title" content="Colaborar con BIVEC — Aportar Datos y Registrar tu Tesis" />
+  <meta property="og:title" content="Colaborar y registrar tesis | BIVEC Open Lab" />
   <meta property="og:description" content="Envía bases anónimas para fortalecer los baremos hispanos y registra tu tesis meses después para recibir crédito público verificable." />
   <meta property="og:url" content="https://somosbivec.com/colaborar/" />
   <meta property="og:image" content="https://somosbivec.com/og-bivec.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Colaborar con BIVEC — Aportar Datos y Registrar Tesis" />
+  <meta name="twitter:title" content="Colaborar y registrar tesis | BIVEC Open Lab" />
   <meta name="twitter:description" content="Comparte datos anónimos con comprobante para tesis o registra tu investigación terminada en los créditos de BIVEC Open Lab." />
   <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
   <script type="application/ld+json">
@@ -76,223 +76,241 @@
       --subtle: #F8FAFC;
       --ink: #0F172A;
       --muted: #475569;
+      --muted-2: #64748B;
       --line: #E2E8F0;
       --line-strong: #CBD5E1;
       --brand: #142B47;
       --brand-h: #0D1E33;
       --brand-soft: #F1F5F9;
-      --brand-line: #CBD5E1;
-      --teal: #142B47;
-      --teal-h: #0F172A;
-      --teal-soft: #F1F5F9;
-      --teal-line: #E2E8F0;
+      --ok: #0F766E;
+      --ok-soft: #ECFDF5;
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --font-serif: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      --r: 12px;
-      --r-lg: 16px;
     }
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body {
-      margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--ink);
-      line-height: 1.62; -webkit-font-smoothing: antialiased;
-    }
+    body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--ink); line-height: 1.62; -webkit-font-smoothing: antialiased; }
     a { color: inherit; text-decoration: none; }
+    a, button, summary, label { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    summary { user-select: none; -webkit-user-select: none; }
+    summary::-webkit-details-marker { display: none; }
+    a:focus:not(:focus-visible), button:focus:not(:focus-visible), summary:focus:not(:focus-visible) { outline: none; }
 
     /* CABECERA UNIFICADA */
-    header {
-      position: sticky; top: 0; z-index: 30;
-      height: 60px; padding: 0 1.25rem;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: saturate(180%) blur(12px); -webkit-backdrop-filter: saturate(180%) blur(12px);
-      border-bottom: 1px solid var(--line);
-    }
+    header { position: sticky; top: 0; z-index: 40; height: 60px; padding: 0 1.25rem; background: rgba(255,255,255,0.94); backdrop-filter: saturate(180%) blur(12px); -webkit-backdrop-filter: saturate(180%) blur(12px); border-bottom: 1px solid var(--line); }
     .head-in { max-width: 1160px; height: 100%; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
     .brand { display: inline-flex; align-items: center; gap: 0.42rem; white-space: nowrap; flex-shrink: 0; }
     .brand-parent { font-weight: 700; font-size: 0.98rem; letter-spacing: -0.025em; color: var(--ink); }
-    .brand-arm { font-weight: 400; font-size: 0.94rem; color: #64748B; letter-spacing: -0.015em; }
-    nav { display: flex; align-items: center; gap: 1.25rem; font-size: 0.86rem; color: var(--muted); }
-    nav a { transition: color 0.14s; white-space: nowrap; }
-    nav a.active { color: var(--ink); font-weight: 600; }
-    @media (hover:hover) and (pointer:fine) { nav a:hover { color: var(--brand); } }
-    .nav-pill {
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.38rem;
-      height: 34px; padding: 0 0.88rem; border-radius: 8px; white-space: nowrap; flex-shrink: 0;
-      background: var(--brand); color: #fff !important; font-size: 0.82rem; font-weight: 600;
-      transition: background 0.14s;
-    }
-    .nav-pill.signed { background: var(--brand-soft); color: var(--brand) !important; border: 1px solid var(--brand-line); }
-    @media (hover:hover) and (pointer:fine) {
-      .nav-pill:hover { background: var(--brand-h); }
-      .nav-pill.signed:hover { background: #dfe9f5; }
-    }
+    .brand-arm { font-weight: 400; font-size: 0.94rem; color: var(--muted-2); letter-spacing: -0.015em; }
+    .desk-nav { display: flex; align-items: center; gap: 1.5rem; font-size: 0.875rem; color: var(--muted); margin-left: auto; margin-right: 0.5rem; }
+    .desk-nav a { font-weight: 500; white-space: nowrap; transition: color 0.14s; }
+    .desk-nav a.active { color: var(--ink); font-weight: 600; }
+    @media (hover:hover) and (pointer:fine) { .desk-nav a:hover { color: var(--ink); } }
+    .head-actions { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
+    .nav-pill { display: inline-flex; align-items: center; justify-content: center; gap: 0.38rem; height: 36px; padding: 0 0.95rem; border-radius: 9px; white-space: nowrap; background: var(--brand); color: #fff !important; font-size: 0.83rem; font-weight: 600; transition: background 0.14s; }
+    .nav-pill.signed { background: var(--brand-soft); color: var(--brand) !important; border: 1px solid var(--line-strong); }
+    @media (hover:hover) and (pointer:fine) { .nav-pill:hover { background: var(--brand-h); } .nav-pill.signed:hover { background: #E2E8F0; } }
+    .menu-btn { display: none; width: 36px; height: 36px; padding: 0; border-radius: 9px; border: 1px solid var(--line); background: #fff; color: var(--ink); align-items: center; justify-content: center; cursor: pointer; }
+    .menu-lines { width: 16px; height: 10px; position: relative; display: block; }
+    .menu-lines span { position: absolute; left: 0; right: 0; height: 1.75px; border-radius: 2px; background: currentColor; transition: transform 0.18s ease, top 0.18s ease; }
+    .menu-lines span:first-child { top: 1px; }
+    .menu-lines span:last-child { top: 7px; }
+    .menu-btn[aria-expanded="true"] .menu-lines span:first-child { top: 4px; transform: rotate(45deg); }
+    .menu-btn[aria-expanded="true"] .menu-lines span:last-child { top: 4px; transform: rotate(-45deg); }
+    .mob-drawer { position: absolute; left: 0; right: 0; top: 60px; z-index: 41; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 16px 36px -12px rgba(15,23,42,0.14); padding: 0.45rem 1rem 0.85rem; }
+    .mob-drawer[hidden], .mob-backdrop[hidden] { display: none; }
+    .mob-drawer-nav { display: flex; flex-direction: column; }
+    .mob-drawer-nav a { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 0.4rem; font-size: 0.94rem; font-weight: 500; color: var(--ink); }
+    .mob-drawer-nav a + a { border-top: 1px solid #F1F5F9; }
+    .mob-drawer-nav a.active { color: var(--brand); font-weight: 600; }
+    .mob-sub { font-size: 0.78rem; font-weight: 400; color: var(--muted-2); }
+    .mob-backdrop { position: fixed; inset: 60px 0 0 0; z-index: 35; background: rgba(15,23,42,0.24); backdrop-filter: blur(2px); }
 
-    main { max-width: 880px; margin: 0 auto; padding: 3rem 1.25rem 4.5rem; }
+    main { max-width: 860px; margin: 0 auto; padding: 3.25rem 1.25rem 4.75rem; }
     .eyebrow {
-      display: inline-flex; align-items: center; gap: 0.42rem;
-      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600;
-      text-transform: uppercase; letter-spacing: 0.08em;
-      color: var(--teal-h); background: var(--teal-soft); border: 1px solid var(--teal-line);
-      padding: 0.25rem 0.65rem; border-radius: 999px; margin-bottom: 0.9rem;
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      font-size: 0.78rem; font-weight: 500; color: var(--muted);
+      background: #fff; border: 1px solid var(--line);
+      padding: 0.28rem 0.78rem; border-radius: 999px; margin-bottom: 1.1rem;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     }
-    h1 {
-      font-family: var(--font-serif); font-size: clamp(1.95rem, 4.2vw, 2.75rem);
-      font-weight: 500; line-height: 1.14; letter-spacing: -0.02em; margin: 0 0 0.9rem; color: var(--ink);
-    }
-    .lead { font-size: 1.02rem; color: var(--muted); max-width: 66ch; margin: 0 0 2rem; line-height: 1.68; }
+    .eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
+    h1 { font-size: clamp(1.85rem, 3.8vw, 2.45rem); font-weight: 600; line-height: 1.12; letter-spacing: -0.03em; margin: 0 0 0.9rem; color: var(--ink); }
+    .lead { font-size: clamp(0.98rem, 1.4vw, 1.05rem); color: var(--muted); max-width: 62ch; margin: 0 0 2rem; line-height: 1.65; }
 
-    /* PESTAÑAS */
+    /* PESTAÑAS ESTILO SUITE */
     .tabs {
-      display: inline-flex; background: var(--subtle); padding: 4px; border-radius: 10px;
+      display: inline-flex; background: var(--subtle); padding: 4px; border-radius: 11px;
       border: 1px solid var(--line); margin-bottom: 1.5rem; gap: 4px; flex-wrap: wrap;
     }
     .tab-btn {
       appearance: none; border: none; background: transparent; cursor: pointer;
-      font-family: inherit; font-size: 0.88rem; font-weight: 600; color: var(--muted);
-      padding: 0.58rem 1.05rem; border-radius: 7px; transition: all 0.14s;
+      font-family: inherit; font-size: 0.86rem; font-weight: 500; color: var(--muted);
+      padding: 0.56rem 1.05rem; border-radius: 8px; transition: all 0.14s;
     }
-    .tab-btn.active { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgba(16,32,51,0.08); }
+    .tab-btn:hover { color: var(--ink); }
+    .tab-btn.active { background: #fff; color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(15,23,42,0.08); }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
     .card {
-      background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-lg);
-      padding: 1.75rem; box-shadow: 0 2px 10px rgba(16, 32, 51, 0.03);
+      background: #fff; border: 1px solid var(--line); border-radius: 16px;
+      padding: 1.75rem; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
     }
-    .card h2 {
-      font-family: var(--font-serif); font-size: 1.45rem; font-weight: 500;
-      margin: 0 0 0.45rem; color: var(--ink); letter-spacing: -0.015em;
-    }
-    .card-sub { font-size: 0.9rem; color: var(--muted); margin: 0 0 1.4rem; }
+    .card h2 { font-size: 1.25rem; font-weight: 600; margin: 0 0 0.4rem; color: var(--ink); letter-spacing: -0.02em; }
+    .card-sub { font-size: 0.91rem; color: var(--muted); margin: 0 0 1.4rem; }
 
     .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
     .field { display: flex; flex-direction: column; gap: 0.35rem; }
     .field.full { grid-column: 1 / -1; }
     label { font-size: 0.82rem; font-weight: 600; color: var(--ink); }
-    .hint { font-size: 0.77rem; color: var(--muted); }
-    input[type="text"], input[type="email"], input[type="url"], input[type="number"], select, textarea {
-      width: 100%; padding: 0.65rem 0.8rem; border-radius: 8px;
+    .hint { font-size: 0.78rem; color: var(--muted); }
+    input[type="text"], input[type="email"], input[type="url"], input[type="number"], select {
+      width: 100%; height: 42px; padding: 0 0.82rem; border-radius: 9px;
       border: 1px solid var(--line-strong); background: #fff; color: var(--ink);
-      font-family: inherit; font-size: 0.9rem; transition: border-color 0.14s;
+      font-family: inherit; font-size: 0.9rem; transition: border-color 0.14s, box-shadow 0.14s;
     }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px var(--teal-soft); }
+    select {
+      appearance: none; -webkit-appearance: none; padding-right: 2.1rem; cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 0.75rem center;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(20,43,71,0.10); }
 
     .dropzone {
-      border: 1.5px dashed var(--brand-line); border-radius: var(--r);
+      border: 1.5px dashed var(--line-strong); border-radius: 12px;
       background: var(--subtle); padding: 1.35rem; text-align: center;
       cursor: pointer; transition: border-color 0.15s, background 0.15s;
     }
-    .dropzone:hover { border-color: var(--teal); background: var(--teal-soft); }
-    .dropzone strong { display: block; font-size: 0.92rem; color: var(--ink); margin-bottom: 0.25rem; }
+    .dropzone:hover { border-color: var(--brand); background: var(--brand-soft); }
+    .dropzone strong { display: block; font-size: 0.9rem; font-weight: 600; color: var(--ink); margin-bottom: 0.2rem; }
     .dropzone span { font-size: 0.8rem; color: var(--muted); }
 
     .privacy-badge {
-      display: flex; gap: 0.6rem; align-items: flex-start;
-      background: var(--teal-soft); border: 1px solid var(--teal-line); border-radius: 10px;
-      padding: 0.85rem 1rem; font-size: 0.83rem; color: var(--teal-h); margin: 1.1rem 0;
+      display: flex; gap: 0.65rem; align-items: flex-start;
+      background: var(--subtle); border: 1px solid var(--line); border-radius: 10px;
+      padding: 0.9rem 1rem; font-size: 0.84rem; color: var(--muted); margin: 1.15rem 0;
     }
+    .privacy-badge svg { flex-shrink: 0; color: var(--ok); margin-top: 2px; }
+    .privacy-badge strong { color: var(--ink); }
+
     .btn-primary {
       display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
       background: var(--brand); color: #fff; border: none; border-radius: 9px;
-      padding: 0.75rem 1.35rem; font-family: inherit; font-size: 0.9rem; font-weight: 600;
+      height: 44px; padding: 0 1.35rem; font-family: inherit; font-size: 0.89rem; font-weight: 600;
       cursor: pointer; transition: background 0.14s;
     }
     .btn-primary:hover { background: var(--brand-h); }
     .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
     .btn-sec {
       display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
-      background: var(--surface); color: var(--brand); border: 1px solid var(--brand-line);
-      border-radius: 8px; padding: 0.55rem 0.95rem; font-family: inherit; font-size: 0.84rem; font-weight: 600;
+      background: #fff; color: var(--ink); border: 1px solid var(--line-strong);
+      border-radius: 9px; height: 42px; padding: 0 1rem; font-family: inherit; font-size: 0.85rem; font-weight: 600;
       cursor: pointer; transition: background 0.14s;
     }
-    .btn-sec:hover { background: var(--brand-soft); }
+    .btn-sec:hover { background: var(--subtle); }
 
     .status-box {
-      display: none; margin-top: 1.15rem; padding: 1.1rem 1.25rem; border-radius: var(--r);
-      border: 1px solid var(--teal-line); background: var(--teal-soft); color: var(--ink); font-size: 0.88rem;
+      display: none; margin-top: 1.15rem; padding: 1.1rem 1.25rem; border-radius: 12px;
+      border: 1px solid rgba(15,118,110,0.22); background: var(--ok-soft); color: var(--ink); font-size: 0.88rem;
     }
     .status-box.err { border-color: rgba(180,35,24,0.28); background: #FEF3F2; color: #7A271A; }
     .receipt-code {
-      display: inline-block; font-family: var(--font-mono); font-weight: 700; font-size: 1rem;
-      background: #fff; color: var(--brand); border: 1px solid var(--brand-line);
-      padding: 0.3rem 0.7rem; border-radius: 6px; margin: 0.5rem 0;
+      display: inline-block; font-family: var(--font-mono); font-weight: 700; font-size: 0.98rem;
+      background: #fff; color: var(--brand); border: 1px solid var(--line-strong);
+      padding: 0.3rem 0.72rem; border-radius: 7px; margin: 0.5rem 0;
     }
 
-    /* CITACIÓN APA DUAL */
+    /* CITACIÓN APA UNIFICADA CON RECURSOS.HTML (SIN BORDE LATERAL GRUESO) */
     .cite-card {
-      margin-top: 2.2rem; background: var(--surface); border: 1px solid var(--line);
-      border-left: 3px solid var(--brand); border-radius: var(--r-lg); padding: 1.5rem 1.65rem;
+      margin-top: 2rem; background: #fff; border: 1px solid var(--line);
+      border-radius: 16px; padding: 1.65rem 1.75rem;
     }
-    .cite-card h3 { font-size: 1rem; font-weight: 700; margin: 0 0 0.4rem; color: var(--ink); }
+    .cite-card h2 { font-size: 1.14rem; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 0.35rem; color: var(--ink); }
     .cite-box {
-      background: var(--subtle); border: 1px solid var(--line); border-radius: 8px;
-      padding: 0.9rem 1rem; font-size: 0.86rem; color: var(--ink); line-height: 1.6;
-      margin: 0.75rem 0;
+      background: var(--subtle); border: 1px solid var(--line); border-radius: 10px;
+      padding: 1rem 1.15rem; font-size: 0.87rem; color: var(--ink); line-height: 1.62;
+      margin: 0.9rem 0 1rem;
     }
+    .cite-acts { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
 
-    /* FOOTER UNIFICADO */
-    footer { border-top: 1px solid var(--line); padding: 2rem 1.25rem; background: var(--bg); font-size: 0.83rem; color: var(--muted); }
-    .foot-in { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 0.9rem; }
-    .foot-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-    .foot-brand strong { color: var(--ink); }
-    .foot-links { display: flex; align-items: center; gap: 0.75rem 1.2rem; flex-wrap: wrap; }
-    .foot-links a { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 500; transition: color 0.14s; }
-    @media (hover:hover) and (pointer:fine) { .foot-links a:hover { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; } }
-    .foot-colophon {
-      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
-      padding-top: 0.85rem; border-top: 1px solid var(--line); font-size: 0.78rem;
-    }
-    .foot-colophon a { color: var(--brand); font-weight: 500; }
+    /* FOOTER INSTITUCIONAL 3 COLUMNAS */
+    .site-footer { border-top: 1px solid var(--line); background: #fff; padding: 3rem 1.25rem 2rem; font-size: 0.84rem; color: var(--muted); }
+    .foot-in { max-width: 1160px; margin: 0 auto; }
+    .foot-grid { display: grid; grid-template-columns: 1.55fr repeat(3, minmax(130px, 1fr)); gap: 2rem 2.25rem; padding-bottom: 2.2rem; }
+    .foot-about p { margin: 0.65rem 0 0.7rem; max-width: 34ch; font-size: 0.84rem; color: var(--muted); line-height: 1.58; }
+    .foot-mail { font-size: 0.82rem; font-weight: 500; color: var(--brand); }
+    .foot-mail:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .foot-col { display: flex; flex-direction: column; gap: 0.55rem; }
+    .foot-col h4 { margin: 0 0 0.25rem; font-size: 0.78rem; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
+    .foot-col a { display: inline-flex; align-items: center; gap: 0.38rem; color: var(--muted); font-size: 0.84rem; transition: color 0.14s; width: fit-content; }
+    @media (hover:hover) and (pointer:fine) { .foot-col a:hover { color: var(--ink); } }
+    .foot-bottom { padding-top: 1.25rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.65rem; font-size: 0.78rem; color: var(--muted-2); }
 
-    @media (max-width: 640px) {
-      header { padding: 0 0.85rem; }
-      .head-in { gap: 0.5rem; }
-      .brand { gap: 0.38rem; }
-      .brand svg { width: 22px; height: 22px; }
-      .brand-parent { font-size: 0.88rem; }
-      .brand-arm { font-size: 0.8rem; }
-      nav { gap: 0.65rem; font-size: 0.8rem; }
-      .nav-pill { height: 32px; padding: 0 0.68rem; font-size: 0.78rem; }
-      .nav-hide-sm { display: none; }
-      main { padding: 2.1rem 1rem 3.5rem; }
+    @media (max-width: 820px) { .foot-grid { grid-template-columns: 1fr 1fr; } .foot-about { grid-column: 1 / -1; } }
+    @media (max-width: 720px) {
+      header { padding: 0 0.95rem; }
+      .desk-nav { display: none; }
+      .menu-btn { display: inline-flex; width: 34px; height: 34px; }
+      .brand-parent { font-size: 0.93rem; }
+      .brand-arm { font-size: 0.88rem; }
+      .nav-pill { height: 34px; padding: 0 0.78rem; font-size: 0.8rem; }
+      main { padding: 2.25rem 1rem 3.5rem; }
       .form-grid { grid-template-columns: 1fr; }
-      .card { padding: 1.25rem; }
+      .card, .cite-card { padding: 1.3rem; }
       .tabs { width: 100%; }
       .tab-btn { flex: 1; text-align: center; font-size: 0.83rem; padding: 0.55rem 0.6rem; }
-      footer { padding: 1.6rem 1rem; }
-      .foot-top, .foot-colophon { flex-direction: column; align-items: flex-start; gap: 0.65rem; }
+      .cite-acts { flex-direction: column; align-items: stretch; }
+      .btn-primary, .btn-sec { width: 100%; }
     }
-    @media (max-width: 355px) { .brand-sep, .brand-arm { display: none; } }
+    @media (max-width: 520px) {
+      .site-footer { padding: 2.2rem 1rem 1.75rem; }
+      .foot-grid { gap: 1.6rem 1.25rem; }
+      .foot-bottom { flex-direction: column; align-items: flex-start; }
+    }
   </style>
 </head>
 <body>
 
-<header>
+<header id="siteHeader">
   <div class="head-in">
-    <a class="brand" href="../" aria-label="BIVEC Open Lab — Inicio">
+    <a class="brand" href="../" aria-label="BIVEC Open Lab, inicio">
       <span class="brand-parent">BIVEC</span>
       <span class="brand-arm">Open Lab</span>
     </a>
-    <nav aria-label="Navegación principal">
+    <nav class="desk-nav" aria-label="Navegación principal">
       <a href="../evaluacion/">Tests</a>
-      <a class="active nav-hide-sm" href="./">Colaborar</a>
-      <a class="nav-hide-sm" href="../impacto/">Impacto</a>
-      <a class="nav-hide-sm" href="../nosotros/">Nosotros</a>
+      <a class="active" href="./">Colaborar</a>
+      <a href="../impacto/">Impacto</a>
+      <a href="../nosotros/">Nosotros</a>
+    </nav>
+    <div class="head-actions">
       <a id="navAccountBtn" class="nav-pill" href="../app/">Iniciar sesión</a>
+      <button type="button" id="mobMenuBtn" class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobDrawer">
+        <span class="menu-lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+  <div id="mobDrawer" class="mob-drawer" hidden>
+    <nav class="mob-drawer-nav" aria-label="Navegación móvil">
+      <a href="../evaluacion/"><span>Tests</span><span class="mob-sub">Catálogo abierto</span></a>
+      <a class="active" href="./"><span>Colaborar</span><span class="mob-sub">Datos y tesis</span></a>
+      <a href="../impacto/"><span>Impacto</span><span class="mob-sub">Registro en vivo</span></a>
+      <a href="../nosotros/"><span>Nosotros</span><span class="mob-sub">Misión y ética</span></a>
     </nav>
   </div>
 </header>
-<script>try{if(localStorage.getItem("bivec:session")){var _b=document.getElementById("navAccountBtn");if(_b){_b.classList.add("signed");_b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span>';}}}catch(e){}</script>
+<div id="mobBackdrop" class="mob-backdrop" hidden></div>
+<script>(function(){try{if(localStorage.getItem("bivec:session")){var b=document.getElementById("navAccountBtn");if(b){b.classList.add("signed");b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span>';}}}catch(e){}var btn=document.getElementById("mobMenuBtn"),drw=document.getElementById("mobDrawer"),bg=document.getElementById("mobBackdrop");if(!btn||!drw||!bg)return;function setOpen(on){btn.setAttribute("aria-expanded",on?"true":"false");btn.setAttribute("aria-label",on?"Cerrar menú":"Abrir menú");drw.hidden=!on;bg.hidden=!on;}btn.addEventListener("click",function(){setOpen(drw.hidden);});bg.addEventListener("click",function(){setOpen(false);});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!drw.hidden)setOpen(false);});window.addEventListener("resize",function(){if(window.innerWidth>720&&!drw.hidden)setOpen(false);});})();</script>
 
 <main>
-  <span class="eyebrow">Comunidad e investigación abierta</span>
+  <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Comunidad e investigación abierta</span>
   <h1>¿Usaste BIVEC en tu tesis, cátedra o estudio?</h1>
-  <p class="lead">Puedes aportar tus datos anónimos hoy para mejorar las normas de tu país —sin crear cuenta— y volver meses después, cuando publiques tu tesis, para enlazarla y aparecer en los créditos públicos.</p>
+  <p class="lead">Puedes aportar tus datos anónimos hoy para mejorar las normas de tu país, sin crear cuenta, y volver meses después cuando publiques tu tesis para enlazarla en los créditos públicos.</p>
 
   <div class="tabs" role="tablist" aria-label="Formas de colaborar">
-    <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="datos">1. Aportar datos anónimos hoy</button>
-    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tesis">2. Registrar mi tesis (meses después)</button>
+    <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="datos">1. Aportar datos hoy</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tesis">2. Registrar mi tesis</button>
   </div>
 
   <!-- PESTAÑA 1: APORTAR DATOS ANÓNIMOS -->
@@ -334,7 +352,7 @@
         </div>
 
         <div class="privacy-badge">
-          <span aria-hidden="true">🔒</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
           <div><strong>Protección automática:</strong> antes de subir, descartamos columnas como <em>nombre, apellido, email, correo, teléfono, cédula o DNI</em>. Al enviar, recibirás un <strong>código comprobante</strong> que puedes guardar para enlazar tu tesis cuando la termines.</div>
         </div>
 
@@ -394,7 +412,7 @@
           </div>
         </div>
 
-        <div style="margin-top:1.25rem;display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap;">
+        <div style="margin-top:1.35rem;display:flex;gap:0.65rem;align-items:center;flex-wrap:wrap;">
           <button id="tSubmit" type="submit" class="btn-primary">Registrar tesis en créditos públicos</button>
           <a href="../impacto/" class="btn-sec">Ver registros publicados →</a>
         </div>
@@ -404,34 +422,58 @@
     </div>
   </section>
 
-  <!-- CÓMO CITAR (APA 7 DUAL: somosbivec.com + Zenodo DOI) -->
+  <!-- CÓMO CITAR (UNIFICADO CON RECURSOS.HTML) -->
   <section class="cite-card" aria-labelledby="citeTitle">
-    <h3 id="citeTitle">Cómo citar BIVEC Open Lab en tu tesis (APA 7.ª edición)</h3>
-    <p class="hint" style="margin:0;">Este formato cita el instrumento en su página oficial y conserva el DOI permanente de archivo en Zenodo:</p>
-    <div id="apaCitationText" class="cite-box">Imbaquingo Castro, J. A. (2026). <em>Manual Técnico del Test Big Five en Español (BF-ES / IPIP-NEO-120): Adaptación, baremos hispanohablantes y protocolo abierto</em>. BIVEC Open Lab. https://somosbivec.com/test-big-five-es/ · https://doi.org/10.5281/zenodo.19300592</div>
-    <button type="button" class="btn-sec" id="copyApaBtn">Copiar cita APA 7</button>
+    <h2 id="citeTitle">Cómo citar BIVEC Open Lab en tu tesis (APA 7.ª edición)</h2>
+    <p class="hint" style="margin:0;">Formato recomendado con la página oficial del instrumento y el DOI permanente de archivo en Zenodo:</p>
+    <div id="apaCitationText" class="cite-box">Imbaquingo Castro, J. A. (2026). Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante (Version 1.3.0, pp. 1–39). BIVEC Open Lab. https://somosbivec.com/test-big-five-es/ · https://doi.org/10.5281/zenodo.25072172</div>
+    <div class="cite-acts">
+      <button type="button" class="btn-sec" id="copyApaBtn">Copiar cita APA 7</button>
+      <a class="btn-sec" href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener">Ver registro DOI en Zenodo ↗</a>
+    </div>
   </section>
 </main>
 
-<footer>
+<footer class="site-footer">
   <div class="foot-in">
-    <div class="foot-top">
-      <div class="foot-brand"><strong>BIVEC Open Lab</strong> · Psicometría abierta para Latinoamérica y España</div>
-      <div class="foot-links">
-        <a href="../evaluacion/">Tests</a>
-        <a href="./">Colaborar</a>
-        <a href="../impacto/">Impacto</a>
-        <a href="../nosotros/">Nosotros</a>
-        <a href="../app/">Mi cuenta</a>
-        <a href="https://github.com/bivecglobal" target="_blank" rel="noopener">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-          <span>GitHub</span>
+    <div class="foot-grid">
+      <div class="foot-about">
+        <a class="brand" href="../" aria-label="BIVEC Open Lab, inicio">
+          <span class="brand-parent">BIVEC</span>
+          <span class="brand-arm">Open Lab</span>
         </a>
+        <p>Psicometría abierta, validada y privada en español para Latinoamérica y España.</p>
+        <a class="foot-mail" href="mailto:somosbivec@gmail.com">somosbivec@gmail.com</a>
+      </div>
+
+      <div class="foot-col">
+        <h4>Plataforma</h4>
+        <a href="../evaluacion/">Catálogo de tests</a>
+        <a href="../test-big-five-es/">Test Big Five (BF-ES)</a>
+        <a href="../app/">Mi cuenta</a>
+      </div>
+
+      <div class="foot-col">
+        <h4>Comunidad</h4>
+        <a href="./">Colaborar y tesis</a>
+        <a href="../impacto/">Impacto abierto</a>
+        <a href="../nosotros/">Nosotros</a>
+      </div>
+
+      <div class="foot-col">
+        <h4>Código abierto</h4>
+        <a href="https://github.com/bivecglobal" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>GitHub ↗</span>
+        </a>
+        <a href="../test-big-five-es/recursos.html">Documentación BF-ES</a>
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">Licencia CC BY-SA 4.0 ↗</a>
       </div>
     </div>
-    <div class="foot-colophon">
-      <span>Licencia abierta CC BY-SA 4.0 · Privacidad anónima · <a href="mailto:somosbivec@gmail.com">somosbivec@gmail.com</a></span>
-      <span><a href="https://zenodo.org/records/19300592" target="_blank" rel="noopener">Zenodo DOI</a> · <a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener">ORCID</a></span>
+
+    <div class="foot-bottom">
+      <span>© 2026 BIVEC Open Lab · Ciencia abierta</span>
+      <span>Privacidad anónima · Estándares AERA / APA / NCME e ITC</span>
     </div>
   </div>
 </footer>
@@ -520,23 +562,11 @@
     var country = document.getElementById("dCountry").value.trim();
     var inst = document.getElementById("dInst").value;
     var org = document.getElementById("dOrg").value.trim();
-    var email = document.getElementById("dEmail").value.trim();
     var nRows = parsedRows ? parsedRows.length : 1;
     var code = genCode();
     btn.disabled = true; btn.textContent = "Enviando de forma segura...";
     box.style.display = "none"; box.classList.remove("err");
 
-    var payload = {
-      instrument: inst,
-      country: country,
-      institution: org || "Aporte independiente",
-      use_case: "Aporte de datos anónimos (" + code + ")",
-      sample_size: nRows,
-      email: email || undefined,
-      receipt_code: code,
-      rows_preview_count: nRows,
-      stripped_pii_columns: strippedCols.length
-    };
     fetch(API + "/api/impact/adoptions", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -549,7 +579,7 @@
         year: new Date().getFullYear()
       })
     }).then(function(){
-      box.innerHTML = '<strong>¡Aporte registrado con éxito!</strong><br>Guarda este comprobante para anexarlo a tu tesis y volver meses después a la pestaña <em>Registrar mi tesis</em>:<br><span class="receipt-code">' + code + '</span><br><span style="font-size:0.82rem;color:#4E5F73;">Si tu archivo contiene los 120 ítems brutos, también puedes enviarlo cifrado o adjunto a <a href="mailto:somosbivec@gmail.com?subject=Aporte%20an%C3%B3nimo%20' + encodeURIComponent(code) + '" style="color:#142B47;text-decoration:underline;">somosbivec@gmail.com</a> indicando este código.</span>';
+      box.innerHTML = '<strong>¡Aporte registrado con éxito!</strong><br>Guarda este comprobante para anexarlo a tu tesis y volver meses después a la pestaña <em>Registrar mi tesis</em>:<br><span class="receipt-code">' + code + '</span><br><span style="font-size:0.82rem;color:#475569;">Si tu archivo contiene los 120 ítems brutos, también puedes enviarlo adjunto a <a href="mailto:somosbivec@gmail.com?subject=Aporte%20an%C3%B3nimo%20' + encodeURIComponent(code) + '" style="color:#142B47;text-decoration:underline;">somosbivec@gmail.com</a> indicando este código.</span>';
       box.style.display = "block";
       document.getElementById("tReceipt").value = code;
       document.getElementById("dataForm").reset();
