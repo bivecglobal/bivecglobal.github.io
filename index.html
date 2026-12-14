@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BIVEC Open Lab — Psicometría Abierta en Español</title>
-  <meta name="description" content="Aplica tests psicológicos validados gratis en español con informes PDF inmediatos, Excel/SPSS y manuales citables para tesis, consulta, docencia y equipos." />
+  <meta name="description" content="Tests psicológicos validados en español, informes PDF al instante y bases limpias para tesis, consulta psicológica, docencia y equipos en Latinoamérica y España." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://somosbivec.com/" />
   <link rel="alternate" hreflang="es" href="https://somosbivec.com/" />
@@ -13,15 +13,15 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="BIVEC Open Lab" />
   <meta property="og:locale" content="es_ES" />
-  <meta property="og:title" content="BIVEC Open Lab — Tests Psicológicos Validados y Gratuitos" />
-  <meta property="og:description" content="Evalúa personas o grupos gratis desde el celular con informes PDF, Excel/SPSS y manuales técnicos citables para Latinoamérica y España." />
+  <meta property="og:title" content="BIVEC Open Lab — Psicometría Abierta para Latinoamérica y España" />
+  <meta property="og:description" content="Tests psicológicos validados en español, informes PDF inmediatos y bases listas para SPSS/Jamovi sin registro obligatorio." />
   <meta property="og:url" content="https://somosbivec.com/" />
   <meta property="og:image" content="https://somosbivec.com/og-bivec.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="BIVEC Open Lab — Tests Psicológicos Validados y Gratuitos" />
-  <meta name="twitter:description" content="Informes PDF inmediatos, Excel/SPSS y manuales abiertos en español para tesis, consulta y docencia." />
+  <meta name="twitter:title" content="BIVEC Open Lab — Psicometría Abierta para Latinoamérica y España" />
+  <meta name="twitter:description" content="Instrumentos validados en español, informes PDF al instante y bases limpias para tesis, consulta y equipos." />
   <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
   <script type="application/ld+json">
   {
@@ -89,232 +89,260 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #FAF9F6;
+      --bg: #FFFFFF;
       --surface: #FFFFFF;
-      --subtle: #F2F4F7;
-      --ink: #102033;
-      --muted: #4E5F73;
-      --line: rgba(16, 32, 51, 0.09);
-      --line-strong: rgba(16, 32, 51, 0.16);
+      --subtle: #F8FAFC;
+      --ink: #0F172A;
+      --muted: #475569;
+      --muted-2: #64748B;
+      --line: #E2E8F0;
+      --line-strong: #CBD5E1;
       --brand: #142B47;
       --brand-h: #0D1E33;
-      --brand-soft: #EBF1F7;
-      --brand-line: rgba(20, 43, 71, 0.18);
-      --teal: #0F766E;
-      --teal-h: #0B5D56;
-      --teal-soft: #E9F5F3;
-      --teal-line: rgba(15, 118, 110, 0.22);
+      --brand-soft: #F1F5F9;
+      --ok: #0F766E;
+      --ok-soft: #ECFDF5;
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      --r: 12px;
-      --r-lg: 16px;
     }
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--ink);
-      line-height: 1.62; -webkit-font-smoothing: antialiased;
+      line-height: 1.58; -webkit-font-smoothing: antialiased;
     }
-    a { color: inherit; text-decoration: none; }
+    a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
 
-    /* CABECERA UNIFICADA */
+    /* CABECERA LIMPIA TIPO SUITE / FUNDORO */
     header {
       position: sticky; top: 0; z-index: 30;
-      height: 58px; padding: 0 1.25rem;
-      background: rgba(250, 249, 246, 0.92);
+      height: 60px; padding: 0 1.25rem;
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: saturate(180%) blur(12px); -webkit-backdrop-filter: saturate(180%) blur(12px);
-      border-top: 3px solid var(--brand);
       border-bottom: 1px solid var(--line);
     }
-    header::before {
-      content: ""; position: absolute; top: -3px; left: 0; width: 32%; height: 3px;
-      background: var(--teal); pointer-events: none;
-    }
-    .head-in { max-width: 1080px; height: 100%; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-    .brand { display: inline-flex; align-items: center; gap: 0.48rem; white-space: nowrap; flex-shrink: 0; }
-    .brand-parent { font-weight: 700; font-size: 0.96rem; letter-spacing: -0.02em; color: var(--ink); }
-    .brand-sep { color: var(--line-strong); font-weight: 400; }
-    .brand-arm { font-weight: 600; font-size: 0.88rem; color: var(--teal); letter-spacing: -0.01em; }
-    nav { display: flex; align-items: center; gap: 1.25rem; font-size: 0.86rem; color: var(--muted); }
-    nav a { transition: color 0.14s; white-space: nowrap; }
-    @media (hover:hover) and (pointer:fine) { nav a:hover { color: var(--brand); } }
+    .head-in { max-width: 1160px; height: 100%; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand { display: inline-flex; align-items: center; gap: 0.42rem; white-space: nowrap; flex-shrink: 0; }
+    .brand-parent { font-weight: 700; font-size: 0.98rem; letter-spacing: -0.025em; color: var(--ink); }
+    .brand-arm { font-weight: 400; font-size: 0.94rem; color: var(--muted-2); letter-spacing: -0.015em; }
+    nav { display: flex; align-items: center; gap: 1.4rem; font-size: 0.875rem; color: var(--muted); }
+    nav a { transition: color 0.14s; white-space: nowrap; font-weight: 500; }
+    @media (hover:hover) and (pointer:fine) { nav a:hover { color: var(--ink); } }
     .nav-pill {
       display: inline-flex; align-items: center; justify-content: center; gap: 0.38rem;
-      height: 34px; padding: 0 0.88rem; border-radius: 8px; white-space: nowrap; flex-shrink: 0;
-      background: var(--brand); color: #fff !important; font-size: 0.82rem; font-weight: 600;
+      height: 36px; padding: 0 0.95rem; border-radius: 9px; white-space: nowrap; flex-shrink: 0;
+      background: var(--brand); color: #fff !important; font-size: 0.83rem; font-weight: 600;
       transition: background 0.14s;
     }
-    .nav-pill.signed { background: var(--brand-soft); color: var(--brand) !important; border: 1px solid var(--brand-line); }
+    .nav-pill.signed { background: var(--brand-soft); color: var(--brand) !important; border: 1px solid var(--line-strong); }
     @media (hover:hover) and (pointer:fine) {
       .nav-pill:hover { background: var(--brand-h); }
-      .nav-pill.signed:hover { background: #dfe9f5; }
+      .nav-pill.signed:hover { background: #E2E8F0; }
     }
 
-    main { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem 4.5rem; }
+    main { max-width: 1160px; margin: 0 auto; padding: 0 1.25rem 5rem; }
 
-    /* HERO EDITORIAL CON ILUSTRACIÓN PROPIA */
+    /* HERO CENTRADO ESTILO FUNDORO */
     .hero {
-      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2.5rem; align-items: center;
-      padding: 3.4rem 0 2.8rem;
+      text-align: center; max-width: 780px; margin: 0 auto;
+      padding: 4rem 0 2.75rem;
     }
     .eyebrow {
       display: inline-flex; align-items: center; gap: 0.45rem;
-      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600;
-      text-transform: uppercase; letter-spacing: 0.08em;
-      color: var(--teal-h); background: var(--teal-soft); border: 1px solid var(--teal-line);
-      padding: 0.28rem 0.72rem; border-radius: 999px; margin-bottom: 1.1rem;
+      font-size: 0.78rem; font-weight: 500; color: var(--muted);
+      background: var(--bg); border: 1px solid var(--line);
+      padding: 0.3rem 0.82rem; border-radius: 999px; margin-bottom: 1.35rem;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     }
-    .eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); }
+    .eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
     h1 {
-      font-family: var(--font-serif); font-size: clamp(2.05rem, 4.4vw, 3.1rem);
-      font-weight: 500; line-height: 1.12; letter-spacing: -0.022em; margin: 0 0 1.1rem; color: var(--ink);
+      font-size: clamp(2.25rem, 5.2vw, 3.6rem);
+      font-weight: 600; line-height: 1.08; letter-spacing: -0.036em;
+      margin: 0 0 1.1rem; color: var(--ink);
     }
-    .hero-sub { font-size: 1.04rem; color: var(--muted); max-width: 54ch; margin: 0 0 1.75rem; line-height: 1.68; }
-    .hero-actions { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .hero-sub {
+      font-size: clamp(0.98rem, 1.5vw, 1.08rem); color: var(--muted);
+      max-width: 58ch; margin: 0 auto 1.85rem; line-height: 1.62;
+    }
+    .hero-actions { display: flex; align-items: center; justify-content: center; gap: 0.7rem; flex-wrap: wrap; }
     .btn-primary {
       display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
-      background: var(--brand); color: #fff; padding: 0.8rem 1.4rem; border-radius: 9px;
-      font-size: 0.92rem; font-weight: 600; transition: background 0.14s, transform 0.12s;
+      height: 46px; padding: 0 1.35rem; border-radius: 10px;
+      background: var(--brand); color: #fff; font-size: 0.9rem; font-weight: 600;
+      transition: background 0.14s, transform 0.1s;
     }
     .btn-primary:hover { background: var(--brand-h); }
+    .btn-primary:active { transform: scale(0.985); }
     .btn-secondary {
       display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
-      background: var(--surface); color: var(--brand); border: 1px solid var(--brand-line);
-      padding: 0.78rem 1.3rem; border-radius: 9px; font-size: 0.92rem; font-weight: 600;
-      transition: background 0.14s;
+      height: 46px; padding: 0 1.3rem; border-radius: 10px;
+      background: #fff; color: var(--ink); border: 1px solid var(--line-strong);
+      font-size: 0.9rem; font-weight: 600; transition: background 0.14s, border-color 0.14s;
     }
-    .btn-secondary:hover { background: var(--brand-soft); }
+    .btn-secondary:hover { background: var(--subtle); border-color: #94A3B8; }
 
-    .hero-art { display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    .hero-art img {
-      width: 100%; max-width: 410px; height: auto; display: block;
-      filter: contrast(1.02);
+    /* 3-COLUMN SHOWCASE STRIP (HUMANO + UI REAL DE LA SUITE) */
+    .showcase {
+      display: grid; grid-template-columns: 1fr 0.92fr 1fr; gap: 1.1rem;
+      align-items: stretch; margin-bottom: 3rem;
     }
+    .sc-card {
+      border-radius: 20px; overflow: hidden; position: relative;
+      min-height: 360px; display: flex; flex-direction: column; justify-content: center;
+    }
+    .sc-ui-left {
+      background: linear-gradient(145deg, #E8EFF8 0%, #D9E5F4 55%, #EEF2F7 100%);
+      padding: 1.5rem;
+    }
+    .sc-ui-right {
+      background: linear-gradient(145deg, #EBF3F5 0%, #DCEAEF 55%, #EFF3F8 100%);
+      padding: 1.5rem;
+    }
+    .sc-photo {
+      background: #E2E8F0;
+    }
+    .sc-photo img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block;
+    }
+    .sc-photo-cap {
+      position: absolute; left: 1rem; right: 1rem; bottom: 1rem;
+      background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 12px;
+      padding: 0.7rem 0.9rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+      font-size: 0.78rem; color: var(--ink);
+    }
+    .sc-photo-cap strong { font-weight: 600; display: block; }
+    .sc-photo-cap span { color: var(--muted); font-size: 0.74rem; }
 
-    /* FRANJA DE BENEFICIOS HUMANOS */
-    .trust-strip {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
-      padding: 1.5rem 0 2.4rem; border-top: 1px solid var(--line);
+    .ui-frame {
+      background: #FFFFFF; border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 14px;
+      padding: 1.15rem; box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.12);
     }
-    .trust-item {
-      background: var(--surface); border: 1px solid var(--line); border-radius: var(--r);
-      padding: 1.15rem 1.25rem;
+    .ui-frame-h {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+      margin-bottom: 0.85rem; font-size: 0.8rem; font-weight: 600; color: var(--ink);
     }
-    .trust-kicker {
-      font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600;
-      text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal); margin-bottom: 0.3rem;
+    .ui-badge {
+      font-size: 0.7rem; font-weight: 600; color: var(--ok); background: var(--ok-soft);
+      padding: 0.16rem 0.5rem; border-radius: 999px;
     }
-    .trust-item strong { display: block; font-size: 0.95rem; color: var(--ink); margin-bottom: 0.25rem; }
-    .trust-item p { margin: 0; font-size: 0.85rem; color: var(--muted); line-height: 1.55; }
+    .ui-list { display: flex; flex-direction: column; gap: 0.52rem; }
+    .ui-row {
+      display: flex; align-items: center; gap: 0.65rem;
+      background: var(--subtle); border: 1px solid var(--line); border-radius: 9px;
+      padding: 0.62rem 0.78rem; font-size: 0.8rem; font-weight: 500; color: var(--ink);
+    }
+    .ui-row svg { flex-shrink: 0; color: var(--brand); }
 
-    /* SECCIONES */
-    .sec { padding-top: 2.6rem; border-top: 1px solid var(--line); margin-top: 0.5rem; }
-    .sec-kicker {
-      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600;
-      text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal); margin-bottom: 0.4rem;
-    }
-    .sec h2 {
-      font-family: var(--font-serif); font-size: clamp(1.5rem, 3vw, 2.05rem);
-      font-weight: 500; letter-spacing: -0.018em; margin: 0 0 0.55rem; color: var(--ink);
-    }
-    .sec-lead { font-size: 0.96rem; color: var(--muted); max-width: 62ch; margin: 0 0 1.6rem; }
+    .bar-list { display: flex; flex-direction: column; gap: 0.68rem; }
+    .bar-item { display: flex; flex-direction: column; gap: 0.25rem; }
+    .bar-top { display: flex; justify-content: space-between; font-size: 0.78rem; }
+    .bar-top span { color: var(--muted); font-weight: 500; }
+    .bar-top strong { font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .bar-track { height: 6px; border-radius: 999px; background: #E2E8F0; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; background: var(--brand); }
 
-    /* 3 PUERTAS CLARAS (SIN ENCERRAR EN BIG FIVE) */
-    .doors { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
-    .door-card {
-      background: var(--surface); border: 1px solid var(--line-strong); border-radius: var(--r-lg);
-      padding: 1.45rem 1.5rem; display: flex; flex-direction: column; justify-content: space-between;
-      transition: border-color 0.16s, transform 0.14s;
+    /* BARRA DE ESTÁNDARES CON DIVISORES FINOS (ESTILO FUNDORO) */
+    .std-bar {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+      margin-bottom: 4rem; background: #fff;
     }
-    .door-card.featured { border-top: 3px solid var(--brand); }
+    .std-cell {
+      padding: 1.25rem 1.35rem; text-align: center;
+      border-right: 1px solid var(--line);
+    }
+    .std-cell:last-child { border-right: none; }
+    .std-cell strong { display: block; font-size: 0.9rem; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
+    .std-cell span { font-size: 0.78rem; color: var(--muted-2); }
+
+    /* SECCIÓN BENTO 2x2 */
+    .sec-head { text-align: center; max-width: 620px; margin: 0 auto 2.2rem; }
+    .sec-head h2 {
+      font-size: clamp(1.65rem, 3.4vw, 2.3rem); font-weight: 600;
+      letter-spacing: -0.03em; line-height: 1.15; margin: 0 0 0.65rem; color: var(--ink);
+    }
+    .sec-head p { font-size: 0.96rem; color: var(--muted); margin: 0; }
+
+    .bento { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.15rem; margin-bottom: 4.2rem; }
+    .bento-card {
+      background: var(--subtle); border: 1px solid var(--line); border-radius: 18px;
+      padding: 1.75rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem;
+      transition: border-color 0.16s, background 0.16s;
+    }
     @media (hover:hover) and (pointer:fine) {
-      .door-card:hover { border-color: var(--teal); transform: translateY(-2px); }
+      .bento-card:hover { border-color: var(--line-strong); background: #F1F5F9; }
     }
-    .door-tag {
-      display: inline-block; font-family: var(--font-mono); font-size: 0.69rem; font-weight: 600;
-      text-transform: uppercase; letter-spacing: 0.07em; color: var(--teal-h);
-      background: var(--teal-soft); padding: 0.2rem 0.55rem; border-radius: 6px; margin-bottom: 0.8rem;
-      align-self: flex-start;
+    .bento-tag {
+      display: inline-block; font-size: 0.74rem; font-weight: 600; color: var(--brand);
+      background: #fff; border: 1px solid var(--line); padding: 0.2rem 0.6rem; border-radius: 999px;
+      margin-bottom: 0.8rem;
     }
-    .door-card h3 { font-size: 1.06rem; font-weight: 700; margin: 0 0 0.45rem; color: var(--ink); letter-spacing: -0.01em; }
-    .door-card p { font-size: 0.88rem; color: var(--muted); margin: 0 0 1.15rem; line-height: 1.6; }
-    .door-link { font-size: 0.86rem; font-weight: 600; color: var(--brand); display: inline-flex; align-items: center; gap: 0.3rem; }
+    .bento-card h3 { font-size: 1.18rem; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 0.45rem; color: var(--ink); }
+    .bento-card p { font-size: 0.9rem; color: var(--muted); margin: 0; line-height: 1.6; }
+    .bento-link { font-size: 0.88rem; font-weight: 600; color: var(--brand); display: inline-flex; align-items: center; gap: 0.3rem; }
 
-    /* BANNER TRANSPARENTE DE IMPACTO Y COLABORACIÓN */
-    .impact-strip {
-      margin-top: 2.2rem; background: var(--surface); border: 1px solid var(--line);
-      border-left: 3px solid var(--teal); border-radius: var(--r-lg);
-      padding: 1.35rem 1.6rem; display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; flex-wrap: wrap;
-    }
-    .impact-strip strong { display: block; font-size: 0.98rem; color: var(--ink); margin-bottom: 0.2rem; }
-    .impact-strip span { font-size: 0.88rem; color: var(--muted); }
-    .impact-strip a {
-      font-size: 0.86rem; font-weight: 600; color: var(--brand);
-      background: var(--brand-soft); border: 1px solid var(--brand-line);
-      padding: 0.55rem 1rem; border-radius: 8px; white-space: nowrap; transition: background 0.14s;
-    }
-    .impact-strip a:hover { background: #dfe9f5; }
-
-    /* FAQ ACORDEÓN NATIVO */
-    .faq-list { display: flex; flex-direction: column; gap: 0.65rem; max-width: 780px; }
-    .faq-item {
-      background: var(--surface); border: 1px solid var(--line); border-radius: var(--r);
-      padding: 0.95rem 1.2rem;
-    }
+    /* FAQ LIMPIO */
+    .faq-wrap { max-width: 780px; margin: 0 auto; }
+    .faq-list { border-top: 1px solid var(--line); }
+    .faq-item { border-bottom: 1px solid var(--line); }
     .faq-item summary {
-      cursor: pointer; list-style: none; font-weight: 600; font-size: 0.94rem; color: var(--ink);
+      cursor: pointer; list-style: none; padding: 1.15rem 0;
+      font-weight: 600; font-size: 0.95rem; color: var(--ink);
       display: flex; align-items: center; justify-content: space-between; gap: 1rem;
     }
     .faq-item summary::-webkit-details-marker { display: none; }
-    .faq-item summary::after { content: "+"; font-family: var(--font-mono); font-size: 1.1rem; color: var(--teal); font-weight: 600; }
-    .faq-item[open] summary::after { content: "−"; }
-    .faq-item p { margin: 0.65rem 0 0; font-size: 0.88rem; color: var(--muted); line-height: 1.65; }
+    .faq-item summary::after { content: "+"; font-size: 1.15rem; color: var(--muted-2); font-weight: 400; }
+    .faq-item[open] summary::after { content: "−"; color: var(--ink); }
+    .faq-item p { margin: 0 0 1.15rem; font-size: 0.9rem; color: var(--muted); line-height: 1.65; }
 
     .scope-note {
-      margin-top: 2rem; padding: 1rem 1.25rem; background: var(--subtle);
-      border: 1px solid var(--line); border-radius: var(--r); font-size: 0.83rem; color: var(--muted);
+      max-width: 780px; margin: 2.2rem auto 0; padding: 1rem 1.25rem;
+      background: var(--subtle); border: 1px solid var(--line); border-radius: 12px;
+      font-size: 0.83rem; color: var(--muted); line-height: 1.6;
     }
     .scope-note strong { color: var(--ink); }
 
     /* FOOTER UNIFICADO */
-    footer { border-top: 1px solid var(--line); padding: 2rem 1.25rem; background: var(--bg); font-size: 0.83rem; color: var(--muted); }
-    .foot-in { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 0.9rem; }
+    footer { border-top: 1px solid var(--line); padding: 2.2rem 1.25rem; background: #fff; font-size: 0.83rem; color: var(--muted); }
+    .foot-in { max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: 0.95rem; }
     .foot-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
     .foot-brand strong { color: var(--ink); }
-    .foot-links { display: flex; align-items: center; gap: 0.75rem 1.2rem; flex-wrap: wrap; }
+    .foot-links { display: flex; align-items: center; gap: 0.75rem 1.25rem; flex-wrap: wrap; }
     .foot-links a { display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 500; transition: color 0.14s; }
-    @media (hover:hover) and (pointer:fine) { .foot-links a:hover { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; } }
+    @media (hover:hover) and (pointer:fine) { .foot-links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; } }
     .foot-colophon {
       display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
-      padding-top: 0.85rem; border-top: 1px solid var(--line); font-size: 0.78rem;
+      padding-top: 0.9rem; border-top: 1px solid var(--line); font-size: 0.78rem; color: var(--muted-2);
     }
     .foot-colophon a { color: var(--brand); font-weight: 500; }
 
-    @media (max-width: 880px) {
-      .hero { grid-template-columns: 1fr; padding: 2.2rem 0 2rem; gap: 1.8rem; }
-      .hero-art img { max-width: 310px; }
-      .trust-strip, .doors { grid-template-columns: 1fr; }
+    @media (max-width: 920px) {
+      .showcase { grid-template-columns: 1fr; }
+      .sc-card { min-height: 290px; }
+      .sc-photo { min-height: 360px; order: -1; }
+      .std-bar { grid-template-columns: repeat(2, 1fr); }
+      .std-cell:nth-child(2) { border-right: none; }
+      .std-cell:nth-child(1), .std-cell:nth-child(2) { border-bottom: 1px solid var(--line); }
+      .bento { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
-      header { padding: 0 0.85rem; }
+      header { padding: 0 0.9rem; }
       .head-in { gap: 0.5rem; }
-      .brand { gap: 0.38rem; }
-      .brand svg { width: 22px; height: 22px; }
-      .brand-parent { font-size: 0.88rem; }
-      .brand-arm { font-size: 0.8rem; }
-      nav { gap: 0.65rem; font-size: 0.8rem; }
-      .nav-pill { height: 32px; padding: 0 0.68rem; font-size: 0.78rem; }
+      .brand-parent { font-size: 0.92rem; }
+      .brand-arm { font-size: 0.86rem; }
+      nav { gap: 0.7rem; font-size: 0.82rem; }
+      .nav-pill { height: 34px; padding: 0 0.75rem; font-size: 0.8rem; }
       .nav-hide-sm { display: none; }
       main { padding: 0 1rem 3.5rem; }
+      .hero { padding: 2.6rem 0 2rem; }
       .hero-actions { flex-direction: column; align-items: stretch; }
       footer { padding: 1.6rem 1rem; }
       .foot-top, .foot-colophon { flex-direction: column; align-items: flex-start; gap: 0.65rem; }
     }
-    @media (max-width: 355px) { .brand-sep, .brand-arm { display: none; } }
   </style>
 </head>
 <body>
@@ -322,16 +350,7 @@
 <header>
   <div class="head-in">
     <a class="brand" href="./" aria-label="BIVEC Open Lab — Inicio">
-      <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <rect width="32" height="32" rx="7" fill="#102033"/>
-        <path d="M9.5 22.5L16 9.5L22.5 22.5" stroke="#FAF9F6" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M12.2 18.2H19.8" stroke="#0F766E" stroke-width="2.1" stroke-linecap="round"/>
-        <circle cx="16" cy="9.5" r="2.6" fill="#0F766E"/>
-        <circle cx="9.5" cy="22.5" r="2.2" fill="#FAF9F6"/>
-        <circle cx="22.5" cy="22.5" r="2.2" fill="#6C94B5"/>
-      </svg>
       <span class="brand-parent">BIVEC</span>
-      <span class="brand-sep" aria-hidden="true">|</span>
       <span class="brand-arm">Open Lab</span>
     </a>
     <nav aria-label="Navegación principal">
@@ -347,87 +366,157 @@
 
 <main>
   <section class="hero">
-    <div>
-      <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Tests psicológicos gratuitos y validados</div>
-      <h1>Aplica tests psicológicos validados gratis, con informes PDF y datos listos para analizar.</h1>
-      <p class="hero-sub">Evalúa personas o grupos desde el celular sin crear cuenta. Diseñado para tesis universitarias, consulta psicológica, docencia y equipos en Latinoamérica y España.</p>
-      <div class="hero-actions">
-        <a class="btn-primary" href="./evaluacion/">Explorar tests gratuitos →</a>
-        <a class="btn-secondary" href="./test-big-five-es/">Probar Test Big Five</a>
+    <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>BIVEC Open Lab · Psicometría abierta</div>
+    <h1>Psicometría abierta para Latinoamérica y España.</h1>
+    <p class="hero-sub">Tests psicológicos validados en español, informes PDF listos al instante y bases limpias para tesis, consulta psicológica, docencia y equipos.</p>
+    <div class="hero-actions">
+      <a class="btn-secondary" href="./evaluacion/">Explorar tests</a>
+      <a class="btn-primary" href="./test-big-five-es/">Probar Test Big Five</a>
+    </div>
+  </section>
+
+  <!-- 3-COLUMN SHOWCASE (REAL SUITE UI + HUMAN PRESENCE) -->
+  <section class="showcase" aria-label="Vista rápida de la plataforma">
+    <div class="sc-card sc-ui-left">
+      <div class="ui-frame">
+        <div class="ui-frame-h">
+          <span>Entregables listos al terminar</span>
+          <span class="ui-badge">Gratuito</span>
+        </div>
+        <div class="ui-list">
+          <div class="ui-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span>Informe individual PDF (3 páginas A4)</span>
+          </div>
+          <div class="ui-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+            <span>Base Excel lista para SPSS y Jamovi</span>
+          </div>
+          <div class="ui-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            <span>Control automático de validez de respuesta</span>
+          </div>
+          <div class="ui-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+            <span>Privacidad sin nombres ni correos</span>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="hero-art">
-      <picture>
-        <source srcset="./hero-bivec.webp" type="image/webp" />
-        <img src="./hero-bivec.png" alt="Ilustración editorial de BIVEC Open Lab: perfil humano, curva normal y constelación psicométrica abierta" width="760" height="760" fetchpriority="high" />
-      </picture>
-    </div>
-  </section>
 
-  <section class="trust-strip" aria-label="Ventajas principales">
-    <div class="trust-item">
-      <div class="trust-kicker">Acceso abierto</div>
-      <strong>100 % gratuito y citable</strong>
-      <p>Manuales técnicos con DOI, normas hispanohablantes y licencia abierta CC BY-SA 4.0.</p>
-    </div>
-    <div class="trust-item">
-      <div class="trust-kicker">Privacidad real</div>
-      <strong>Sin pedir nombres ni correos</strong>
-      <p>Quienes responden el test no crean cuenta ni dejan datos personales identificables.</p>
-    </div>
-    <div class="trust-item">
-      <div class="trust-kicker">Resultados listos</div>
-      <strong>PDF individual y Excel/SPSS</strong>
-      <p>Descarga informes claros al instante o bases limpias preparadas para SPSS, Jamovi y R.</p>
-    </div>
-  </section>
-
-  <section class="sec" aria-labelledby="secDoors">
-    <div class="sec-kicker">Todo en un solo lugar</div>
-    <h2 id="secDoors">¿Qué necesitas hacer hoy?</h2>
-    <p class="sec-lead">Elige el camino según lo que estés buscando: explorar instrumentos, gestionar tus evaluaciones o aportar a la comunidad académica.</p>
-
-    <div class="doors">
-      <a class="door-card featured" href="./evaluacion/">
+    <div class="sc-card sc-photo">
+      <img src="./hero-human.webp" alt="Investigadora en psicología en Latinoamérica utilizando instrumentos abiertos de BIVEC Open Lab" width="720" height="960" fetchpriority="high" />
+      <div class="sc-photo-cap">
         <div>
-          <span class="door-tag">Catálogo abierto</span>
-          <h3>Explorar tests y manuales</h3>
-          <p>Revisa los instrumentos disponibles hoy —empezando por el Test Big Five (120 ítems, 30 facetas)— y los próximos lanzamientos en validación.</p>
+          <strong>Hecho para investigación y práctica real</strong>
+          <span>Tesis, consulta psicológica, docencia y equipos</span>
         </div>
-        <span class="door-link">Ver catálogo de tests →</span>
-      </a>
-
-      <a class="door-card" href="./app/">
-        <div>
-          <span class="door-tag">Suite gratuita</span>
-          <h3>Evaluar pacientes o grupos</h3>
-          <p>Crea enlaces propios para 1 persona o grupos de hasta 200 sin costo, organiza carpetas y descarga informes PDF y bases en Excel.</p>
-        </div>
-        <span class="door-link">Entrar a mi Suite →</span>
-      </a>
-
-      <a class="door-card" href="./colaborar/">
-        <div>
-          <span class="door-tag">Tesis y comunidad</span>
-          <h3>Aportar datos o registrar tu tesis</h3>
-          <p>Comparte datos anónimos con comprobante para tus anexos y vuelve meses después a registrar tu tesis publicada en los créditos públicos.</p>
-        </div>
-        <span class="door-link">Ir a colaborar →</span>
-      </a>
-    </div>
-
-    <div class="impact-strip">
-      <div>
-        <strong>Uso transparente y ahorro abierto</strong>
-        <span>Consulta cuántas evaluaciones y tesis universitarias ya utilizan BIVEC Open Lab en Latinoamérica y España.</span>
       </div>
-      <a href="./impacto/">Ver impacto abierto →</a>
+    </div>
+
+    <div class="sc-card sc-ui-right">
+      <div class="ui-frame">
+        <div class="ui-frame-h">
+          <span>Perfil Big Five · BF-ES</span>
+          <span class="ui-badge">Válido</span>
+        </div>
+        <div class="bar-list">
+          <div class="bar-item">
+            <div class="bar-top"><span>Apertura a la Experiencia</span><strong>T62</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:74%;"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-top"><span>Responsabilidad</span><strong>T58</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:66%;"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-top"><span>Amabilidad</span><strong>T56</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:62%;"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-top"><span>Extraversión</span><strong>T54</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:58%;"></div></div>
+          </div>
+          <div class="bar-item">
+            <div class="bar-top"><span>Neuroticismo</span><strong>T46</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:42%;background:#64748B;"></div></div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="sec" aria-labelledby="secFaq">
-    <div class="sec-kicker">Preguntas frecuentes</div>
-    <h2 id="secFaq">Dudas rápidas antes de empezar</h2>
+  <!-- 4-COLUMN STANDARDS STRIP -->
+  <section class="std-bar" aria-label="Estándares técnicos">
+    <div class="std-cell">
+      <strong>AERA / APA / NCME</strong>
+      <span>Estándares psicométricos</span>
+    </div>
+    <div class="std-cell">
+      <strong>Directrices ITC</strong>
+      <span>Evaluación digital</span>
+    </div>
+    <div class="std-cell">
+      <strong>CC BY-SA 4.0</strong>
+      <span>Licencia abierta citable</span>
+    </div>
+    <div class="std-cell">
+      <strong>Privacidad anónima</strong>
+      <span>Sin registro obligatorio</span>
+    </div>
+  </section>
+
+  <!-- 2x2 BENTO GRID -->
+  <section aria-labelledby="secBento">
+    <div class="sec-head">
+      <h2 id="secBento">Todo lo esencial para evaluar e investigar en un solo lugar</h2>
+      <p>Una plataforma clara y sin fricciones, pensada tanto para quienes aplican un test individual como para grupos académicos o institucionales.</p>
+    </div>
+
+    <div class="bento">
+      <a class="bento-card" href="./evaluacion/">
+        <div>
+          <span class="bento-tag">Catálogo abierto</span>
+          <h3>Tests psicológicos validados</h3>
+          <p>Explora el Test de Personalidad Big Five (BF-ES, 120 ítems y 30 facetas) disponible hoy junto a sus manuales, baremos y los próximos instrumentos en validación.</p>
+        </div>
+        <span class="bento-link">Explorar catálogo →</span>
+      </a>
+
+      <a class="bento-card" href="./app/">
+        <div>
+          <span class="bento-tag">Suite gratuita</span>
+          <h3>Gestiona tus evaluaciones y grupos</h3>
+          <p>Crea enlaces para 1 persona sin límite o grupos de hasta 200 participantes gratis, ordena por carpetas y descarga informes PDF y bases Excel/SPSS.</p>
+        </div>
+        <span class="bento-link">Entrar a mi Suite →</span>
+      </a>
+
+      <a class="bento-card" href="./colaborar/">
+        <div>
+          <span class="bento-tag">Comunidad académica</span>
+          <h3>Aporta datos o registra tu tesis</h3>
+          <p>Envía bases anónimas hoy con comprobante para tus anexos y vuelve meses después, al defender tu tesis, para enlazarla en los créditos públicos.</p>
+        </div>
+        <span class="bento-link">Ir a colaborar →</span>
+      </a>
+
+      <a class="bento-card" href="./impacto/">
+        <div>
+          <span class="bento-tag">Transparencia en vivo</span>
+          <h3>Impacto abierto en Latinoamérica y España</h3>
+          <p>Consulta las evaluaciones realizadas en tiempo real, las universidades participantes y el ahorro estimado frente a licencias comerciales.</p>
+        </div>
+        <span class="bento-link">Ver impacto abierto →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-wrap" aria-labelledby="secFaq">
+    <div class="sec-head" style="margin-bottom:1.6rem;">
+      <h2 id="secFaq">Preguntas frecuentes</h2>
+    </div>
     <div class="faq-list">
       <details class="faq-item">
         <summary>¿Los tests de BIVEC Open Lab son realmente gratuitos?</summary>
@@ -443,12 +532,12 @@
       </details>
       <details class="faq-item">
         <summary>¿Quién respalda BIVEC Open Lab?</summary>
-        <p>BIVEC Open Lab es el laboratorio abierto de BIVEC, dirigido por Jaime Alexander Imbaquingo Castro bajo estándares internacionales (AERA/APA/NCME, ITC y Helsinki). Puedes consultar el detalle completo, ORCID y transparencia en <a href="./nosotros/" style="color:var(--brand);text-decoration:underline;">Acerca de nosotros</a>.</p>
+        <p>BIVEC Open Lab es el laboratorio abierto de BIVEC, dirigido por Jaime Alexander Imbaquingo Castro bajo estándares internacionales (AERA/APA/NCME, ITC y Helsinki). Puedes consultar la misión, ORCID y transparencia en <a href="./nosotros/" style="color:var(--brand);text-decoration:underline;">Acerca de nosotros</a>.</p>
       </details>
     </div>
 
     <div class="scope-note">
-      <strong>Nota de uso profesional:</strong> Los instrumentos de BIVEC Open Lab son herramientas psicométricas estandarizadas para investigación, docencia, orientación y apoyo profesional; no sustituyen una evaluación clínica integral ni constituyen diagnóstico médico o psicológico.
+      <strong>Alcance profesional:</strong> Los instrumentos de BIVEC Open Lab son herramientas psicométricas estandarizadas para investigación, docencia, orientación y apoyo técnico profesional; no sustituyen una evaluación clínica integral ni constituyen diagnóstico médico o psicológico.
     </div>
   </section>
 </main>
