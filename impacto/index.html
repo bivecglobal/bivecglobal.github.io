@@ -600,19 +600,17 @@ function renderByCountry() {
 function renderByDownloads() {
   const d = liveData || {};
   document.getElementById("leftTitle").textContent = "Descargas de recursos";
-  document.getElementById("leftSub").textContent = "Manuales, plantillas y scripts abiertos (web + Zenodo)";
+  document.getElementById("leftSub").textContent = "Manuales, plantillas y scripts descargados en BIVEC";
   const rows = (d.downloads_by_file || [])
     .map(x => ({ name: DL_LABELS[x.slug] || x.slug, n: Number(x.count || 0) }))
     .filter(x => x.n > 0);
-  const zen = Number(d.downloads_zenodo || 0);
-  if (zen > 0) rows.push({ name: "Repositorio Zenodo (DOI)", n: zen });
   rows.sort((a, b) => b.n - a.n);
   const emptyHtml = `<div style="font-size:0.84rem;color:var(--muted-2);padding:0.8rem 0;">Sin descargas registradas aún.</div>`;
   renderHorizontalBars(rows.slice(0, 10), "", true, emptyHtml);
-  const tot = Number(d.downloads_total || 0);
+  const tot = Number(d.downloads_web ?? d.downloads_total ?? 0);
   document.getElementById("leftFoot").textContent = tot > 0
-    ? `Total acumulado: ${fmtInt(tot)} ${tot === 1 ? "descarga" : "descargas"} (web + Zenodo DOI) · Conteo anónimo.`
-    : "Conteo anónimo de archivos descargados en la web y repositorio Zenodo.";
+    ? `Total acumulado en la web: ${fmtInt(tot)} ${tot === 1 ? "descarga" : "descargas"} · Conteo anónimo.`
+    : "Conteo anónimo de descargas directas realizadas desde BIVEC Open Lab.";
 }
 
 function switchLeft(mode, btn) {
