@@ -777,9 +777,7 @@
 
 <script>
 const API = "https://bivec-bfes-api.somosbivec.workers.dev";
-const BFES_URL = (location.hostname === "127.0.0.1" || location.hostname === "localhost")
-  ? `${location.origin}/test-big-five-es/`
-  : "https://bivecglobal.github.io/test-big-five-es/";
+const BFES_URL = `${location.origin}/test-big-five-es/`;
 const SESS_KEY = "bivec:session";
 
 let authMode = "login";
