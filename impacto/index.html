@@ -25,7 +25,8 @@
   <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"></noscript>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -111,20 +112,46 @@
     .kpi-strip {
       display:grid; grid-template-columns:repeat(4, minmax(0, 1fr));
       background:var(--surface); border:1px solid var(--line); border-top:2px solid var(--brand);
-      border-radius:16px; overflow:hidden; margin-bottom:1.25rem;
+      border-radius:16px; overflow:visible; margin-bottom:1.25rem;
       box-shadow:0 1px 2px rgba(15,23,42,0.03);
     }
-    .kpi-cell { padding:1.25rem 1.35rem; border-right:1px solid var(--line); }
+    .kpi-cell { padding:1.2rem 1.25rem; border-right:1px solid var(--line); position:relative; }
     .kpi-cell:last-child { border-right:none; }
-    .kpi-num { font-size:clamp(1.55rem, 2.5vw, 1.9rem); font-weight:700; letter-spacing:-0.03em; color:var(--ink); line-height:1.1; font-variant-numeric:tabular-nums; margin-bottom:0.32rem; }
+    .kpi-num { font-size:clamp(1.5rem, 2.4vw, 1.85rem); font-weight:700; letter-spacing:-0.03em; color:var(--ink); line-height:1.1; font-variant-numeric:tabular-nums; margin-bottom:0.32rem; }
     .kpi-num.accent { color:var(--brand); }
     #kpiSaved { color:var(--ok); }
-    .kpi-lbl { font-size:0.84rem; font-weight:600; color:var(--ink); margin-bottom:0.12rem; }
-    .kpi-cap { font-size:0.76rem; color:var(--muted-2); line-height:1.4; }
+    .kpi-head { display:flex; align-items:center; justify-content:space-between; gap:0.4rem; margin-bottom:0.14rem; }
+    .kpi-lbl { font-size:0.83rem; font-weight:600; color:var(--ink); line-height:1.25; }
+    .kpi-cap { font-size:0.75rem; color:var(--muted-2); line-height:1.4; }
 
-    /* ICONOS DE COHESION DE MARCA (1:1 CON PORTADA Y NOSOTROS) */
-    .card-title { display:flex; align-items:center; gap:0.68rem; }
-    .bento-ico { width:32px; height:32px; border-radius:9px; flex-shrink:0; display:inline-flex; align-items:center; justify-content:center; }
+    /* TOOLTIP ? ACCESIBLE (HOVER PC + TAP MOVIL, SIN SALIRSE DE PANTALLA) */
+    .tip-wrap { position:relative; display:inline-flex; flex-shrink:0; }
+    .tip-btn {
+      width:20px; height:20px; border-radius:999px; border:1px solid var(--line-strong);
+      background:var(--subtle); color:var(--muted); font:inherit; font-size:0.7rem; font-weight:700;
+      display:inline-flex; align-items:center; justify-content:center; cursor:pointer; padding:0;
+      transition:border-color 0.14s, color 0.14s, background 0.14s;
+    }
+    .tip-btn:hover, .tip-wrap.open .tip-btn { border-color:var(--brand); color:var(--brand); background:#fff; }
+    .tip-pop {
+      position:absolute; top:calc(100% + 8px); right:0; z-index:45;
+      width:236px; max-width:min(236px, calc(100vw - 36px));
+      padding:0.65rem 0.78rem; border-radius:10px;
+      background:#0F172A; color:#F8FAFC; font-size:0.75rem; font-weight:400; line-height:1.48;
+      box-shadow:0 12px 28px -8px rgba(15,23,42,0.35);
+      opacity:0; visibility:hidden; transform:translateY(-4px);
+      transition:opacity 0.14s ease, transform 0.14s ease, visibility 0.14s;
+      pointer-events:none;
+    }
+    .kpi-cell:first-child .tip-pop { right:auto; left:-4px; }
+    @media (hover:hover) and (pointer:fine) {
+      .tip-wrap:hover .tip-pop, .tip-wrap:focus-within .tip-pop { opacity:1; visibility:visible; transform:translateY(0); }
+    }
+    .tip-wrap.open .tip-pop { opacity:1; visibility:visible; transform:translateY(0); pointer-events:auto; }
+
+    /* ICONOS DE COHESION DE MARCA (ESTABLES, CERO SALTO AL CAMBIAR DE PESTANA) */
+    .card-title { display:flex; align-items:flex-start; gap:0.68rem; flex:1; min-width:0; }
+    .bento-ico { width:32px; height:32px; margin-top:2px; border-radius:9px; flex-shrink:0; display:inline-flex; align-items:center; justify-content:center; }
     .bento-ico.navy { background:#E9EFF6; color:#142B47; }
     .bento-ico.teal { background:#E6F4F1; color:#0F766E; }
     .bento-ico.blue { background:#EAF1FB; color:#1D4ED8; }
@@ -141,19 +168,21 @@
     .viz-grid { display:grid; grid-template-columns:1.25fr 1fr; gap:1.15rem; margin-bottom:1.25rem; align-items:stretch; }
     .card { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:1.45rem 1.55rem; box-shadow:0 1px 2px rgba(15,23,42,0.03); margin-bottom:1.25rem; }
     .viz-grid .card { margin-bottom:0; display:flex; flex-direction:column; }
-    .card-h { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.5rem 1rem; margin-bottom:1.1rem; }
-    .card-h h2 { margin:0; font-size:1.02rem; font-weight:600; color:var(--ink); letter-spacing:-0.018em; }
-    .card-sub { font-size:0.79rem; color:var(--muted-2); margin:0.18rem 0 0; }
+    .card-h { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:nowrap; gap:0.75rem; margin-bottom:1.1rem; }
+    .card-h h2 { margin:0; font-size:1.02rem; font-weight:600; color:var(--ink); letter-spacing:-0.018em; line-height:1.25; }
+    .card-sub { font-size:0.79rem; color:var(--muted-2); margin:0.18rem 0 0; line-height:1.35; }
 
-    .seg-tabs { display:none; gap:0.2rem; background:var(--subtle); border:1px solid var(--line); padding:0.2rem; border-radius:9px; }
+    .seg-tabs { display:none; flex-shrink:0; gap:0.2rem; background:var(--subtle); border:1px solid var(--line); padding:0.2rem; border-radius:9px; }
     .seg-tabs.show { display:inline-flex; }
-    .seg-btn { border:none; background:transparent; padding:0.3rem 0.68rem; border-radius:7px; font:inherit; font-size:0.75rem; font-weight:600; color:var(--muted); cursor:pointer; }
+    .seg-btn { border:none; background:transparent; padding:0.3rem 0.68rem; border-radius:7px; font:inherit; font-size:0.75rem; font-weight:600; color:var(--muted); cursor:pointer; white-space:nowrap; }
     .seg-btn.active { background:#fff; color:var(--ink); box-shadow:0 1px 2px rgba(15,23,42,0.08); }
 
-    /* BARRAS HORIZONTALES */
+    /* BARRAS HORIZONTALES + BANDERAS SVG REALES (COMPATIBLES WINDOWS) */
     .bar-list { display:flex; flex-direction:column; gap:0.72rem; }
-    .bar-row { display:grid; grid-template-columns:130px 1fr 78px; align-items:center; gap:0.75rem; font-size:0.84rem; }
-    .bar-name { color:var(--ink); font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .bar-row { display:grid; grid-template-columns:148px 1fr 62px; align-items:center; gap:0.75rem; font-size:0.84rem; }
+    .bar-name { display:inline-flex; align-items:center; gap:0.5rem; color:var(--ink); font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .flag-ico { width:20px; height:14px; border-radius:3px; border:1px solid rgba(15,23,42,0.12); flex-shrink:0; display:inline-block; overflow:hidden; }
+    .flag-iso { width:20px; height:14px; border-radius:3px; background:var(--brand-soft); color:var(--brand); font-size:0.62rem; font-weight:700; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
     .bar-track { height:11px; background:#F1F5F9; border-radius:999px; overflow:hidden; }
     .bar-fill { height:100%; background:var(--brand); border-radius:999px; transition:width 0.35s ease; }
     .bar-fill.teal { background:var(--ok); }
@@ -213,6 +242,8 @@
       .kpi-strip { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .kpi-cell:nth-child(2) { border-right:none; }
       .kpi-cell:nth-child(1), .kpi-cell:nth-child(2) { border-bottom:1px solid var(--line); }
+      .kpi-cell:nth-child(odd) .tip-pop { left:0; right:auto; }
+      .kpi-cell:nth-child(even) .tip-pop { right:0; left:auto; }
       .viz-grid { grid-template-columns:1fr; }
       .foot-grid { grid-template-columns:1fr 1fr; }
       .foot-about { grid-column:1 / -1; }
@@ -226,9 +257,13 @@
       .brand-arm { font-size:0.9rem; }
       main { padding:2.25rem 1rem 3.5rem; }
       .card { padding:1.2rem 1.15rem; }
-      .bar-row { grid-template-columns:104px 1fr 68px; gap:0.55rem; font-size:0.8rem; }
+      .card-h { flex-wrap:wrap; }
+      .bar-row { grid-template-columns:126px 1fr 54px; gap:0.55rem; font-size:0.8rem; }
       .cta-row { flex-direction:column; align-items:stretch; }
       .cta-row .btn { width:100%; height:46px; }
+    }
+    @media (max-width: 520px) {
+      .foot-grid { grid-template-columns:1fr; }
     }
   </style>
 </head>
@@ -269,26 +304,50 @@
   <h1>Impacto abierto de BIVEC Open Lab</h1>
   <p class="sub">Uso real acumulado de nuestros instrumentos psicométricos gratuitos en Latinoamérica y España, actualizado en vivo sin datos personales.</p>
 
-  <!-- BLOQUE 1: 4 METRICAS REALES DE LA PLATAFORMA -->
+  <!-- BLOQUE 1: 4 METRICAS REALES DE LA PLATAFORMA CON TOOLTIPS ? -->
   <section class="kpi-strip" aria-label="Métricas en vivo de la plataforma">
     <div class="kpi-cell">
       <div id="kpiStudies" class="kpi-num accent">—</div>
-      <div class="kpi-lbl">Evaluaciones creadas</div>
+      <div class="kpi-head">
+        <span class="kpi-lbl">Evaluaciones creadas</span>
+        <span class="tip-wrap">
+          <button type="button" class="tip-btn" aria-label="Qué significa Evaluaciones creadas">?</button>
+          <span class="tip-pop" role="tooltip">Enlaces y sesiones creadas para evaluar a una persona o a grupos de hasta 200 participantes.</span>
+        </span>
+      </div>
       <div class="kpi-cap">Tests individuales y grupos</div>
     </div>
     <div class="kpi-cell">
       <div id="kpiProtocols" class="kpi-num">—</div>
-      <div class="kpi-lbl">Tests completados</div>
+      <div class="kpi-head">
+        <span class="kpi-lbl">Tests completados</span>
+        <span class="tip-wrap">
+          <button type="button" class="tip-btn" aria-label="Qué significa Tests completados">?</button>
+          <span class="tip-pop" role="tooltip">Cuestionarios terminados que superaron el control automático de calidad, contados sin datos personales.</span>
+        </span>
+      </div>
       <div class="kpi-cap">Respuestas verificadas y anónimas</div>
     </div>
     <div class="kpi-cell">
       <div id="kpiSaved" class="kpi-num">—</div>
-      <div class="kpi-lbl">En licencias evitadas</div>
-      <div class="kpi-cap">Ahorrado a usuarios · USD 0 cobrados</div>
+      <div class="kpi-head">
+        <span class="kpi-lbl">Ahorro estimado a usuarios</span>
+        <span class="tip-wrap">
+          <button type="button" class="tip-btn" aria-label="Qué significa Ahorro estimado a usuarios">?</button>
+          <span class="tip-pop" role="tooltip">Estimación de lo ahorrado por usuarios e instituciones al usar pruebas abiertas de BIVEC (referencia: USD 18 por informe digital comercial). BIVEC es 100 % gratuito.</span>
+        </span>
+      </div>
+      <div class="kpi-cap">Frente a tests de pago · 100 % gratis</div>
     </div>
     <div class="kpi-cell">
       <div id="kpiAdoptions" class="kpi-num">—</div>
-      <div class="kpi-lbl">Tesis e instituciones</div>
+      <div class="kpi-head">
+        <span class="kpi-lbl">Tesis e instituciones</span>
+        <span class="tip-wrap">
+          <button type="button" class="tip-btn" aria-label="Qué significa Tesis e instituciones">?</button>
+          <span class="tip-pop" role="tooltip">Tesis, asignaturas y proyectos que registraron voluntariamente el uso de nuestros instrumentos.</span>
+        </span>
+      </div>
       <div class="kpi-cap">Registro académico voluntario</div>
     </div>
   </section>
@@ -359,7 +418,7 @@
   </div>
 
   <div class="micro-foot">
-    <span>Datos acumulados en vivo · Sin datos personales (0 PII) · Licencias evitadas estimadas con referencia comercial de USD 18 por evaluación con informe digital completo (equivalente TEA/Truity); BIVEC Open Lab cobra USD 0.</span>
+    <span>Datos acumulados en vivo · Sin datos personales (0 PII) · Ahorro estimado frente a tarifas comerciales equivalentes (USD 18 por informe digital completo); BIVEC Open Lab es gratuito bajo licencia CC BY-SA 4.0.</span>
   </div>
 </main>
 
@@ -393,7 +452,7 @@
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
           <span>GitHub ↗</span>
         </a>
-        <a href="../evaluacion/">Documentación técnica</a>
+        <a href="../test-big-five-es/recursos.html">Documentación BF-ES</a>
         <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">Licencia CC BY-SA 4.0 ↗</a>
       </div>
     </div>
@@ -435,17 +494,50 @@ function esc(s) {
 }
 function fmtInt(n) { return Math.round(Number(n) || 0).toLocaleString("es-ES"); }
 
+function flagSvg(iso) {
+  const c = String(iso || "").toUpperCase();
+  const h3 = (a, b, d, p1 = 5, p2 = 5, p3 = 5) =>
+    `<svg class="flag-ico" viewBox="0 0 21 15" aria-hidden="true"><rect width="21" height="${p1}" fill="${a}"/><rect y="${p1}" width="21" height="${p2}" fill="${b}"/><rect y="${p1+p2}" width="21" height="${p3}" fill="${d}"/></svg>`;
+  const v3 = (a, b, d) =>
+    `<svg class="flag-ico" viewBox="0 0 21 15" aria-hidden="true"><rect width="7" height="15" fill="${a}"/><rect x="7" width="7" height="15" fill="${b}"/><rect x="14" width="7" height="15" fill="${d}"/></svg>`;
+  const map = {
+    EC: `<svg class="flag-ico" viewBox="0 0 21 15" aria-hidden="true"><rect width="21" height="7.5" fill="#FFDD00"/><rect y="7.5" width="21" height="3.75" fill="#034EA2"/><rect y="11.25" width="21" height="3.75" fill="#ED1C24"/><circle cx="10.5" cy="7.5" r="1.4" fill="#92400E"/></svg>`,
+    CO: h3("#FCD116", "#003893", "#CE1126", 7.5, 3.75, 3.75),
+    VE: `<svg class="flag-ico" viewBox="0 0 21 15" aria-hidden="true"><rect width="21" height="5" fill="#FFCC00"/><rect y="5" width="21" height="5" fill="#00247D"/><rect y="10" width="21" height="5" fill="#CF142B"/><circle cx="10.5" cy="7.4" r="1.1" fill="#FFFFFF"/></svg>`,
+    MX: `<svg class="flag-ico" viewBox="0 0 21 15" aria-hidden="true"><rect width="7" height="15" fill="#006847"/><rect x="7" width="7" height="15" fill="#FFFFFF"/><rect x="14" width="7" height="15" fill="#CE1126"/><circle cx="10.5" cy="7.5" r="1.3" fill="#7C5A2B"/></svg>`,
+    ES: h3("#AA151B", "#F1BF00", "#AA151B", 3.75, 7.5, 3.75),
+    AR: `<svg class="flag-ico" viewBox="0 0 21 15" aria-hidden="true"><rect width="21" height="5" fill="#74ACDF"/><rect y="5" width="21" height="5" fill="#FFFFFF"/><rect y="10" width="21" height="5" fill="#74ACDF"/><circle cx="10.5" cy="7.5" r="1.4" fill="#F6B40E"/></svg>`,
+    PE: v3("#D91023", "#FFFFFF", "#D91023"),
+    CL: `<svg class="flag-ico" viewBox="0 0 21 15" aria-hidden="true"><rect width="21" height="7.5" fill="#FFFFFF"/><rect y="7.5" width="21" height="7.5" fill="#D52B1E"/><rect width="7.5" height="7.5" fill="#0039A6"/><circle cx="3.75" cy="3.75" r="1.3" fill="#FFFFFF"/></svg>`,
+    BO: h3("#D52B1E", "#F9E300", "#007934"),
+    GT: v3("#4997D0", "#FFFFFF", "#4997D0"),
+    UY: `<svg class="flag-ico" viewBox="0 0 21 15" aria-hidden="true"><rect width="21" height="15" fill="#FFFFFF"/><rect y="3" width="21" height="2" fill="#0038A8"/><rect y="7" width="21" height="2" fill="#0038A8"/><rect y="11" width="21" height="2" fill="#0038A8"/><rect width="8" height="8" fill="#FFFFFF"/><circle cx="4" cy="4" r="1.8" fill="#FCD116"/></svg>`,
+    PY: h3("#D52B1E", "#FFFFFF", "#0038A8"),
+    HN: h3("#00BCE4", "#FFFFFF", "#00BCE4"),
+    NI: h3("#0067C6", "#FFFFFF", "#0067C6"),
+    SV: h3("#0F47AF", "#FFFFFF", "#0F47AF"),
+    PA: `<svg class="flag-ico" viewBox="0 0 21 15" aria-hidden="true"><rect width="10.5" height="7.5" fill="#FFFFFF"/><rect x="10.5" width="10.5" height="7.5" fill="#DA121A"/><rect y="7.5" width="10.5" height="7.5" fill="#072357"/><rect x="10.5" y="7.5" width="10.5" height="7.5" fill="#FFFFFF"/></svg>`,
+    CR: `<svg class="flag-ico" viewBox="0 0 21 15" aria-hidden="true"><rect width="21" height="15" fill="#002B7F"/><rect y="2.5" width="21" height="10" fill="#FFFFFF"/><rect y="5" width="21" height="5" fill="#CE1126"/></svg>`,
+    CU: `<svg class="flag-ico" viewBox="0 0 21 15" aria-hidden="true"><rect width="21" height="15" fill="#002A8F"/><rect y="3" width="21" height="3" fill="#FFFFFF"/><rect y="9" width="21" height="3" fill="#FFFFFF"/><polygon points="0,0 10,7.5 0,15" fill="#CF142B"/></svg>`,
+    DO: `<svg class="flag-ico" viewBox="0 0 21 15" aria-hidden="true"><rect width="21" height="15" fill="#FFFFFF"/><rect width="9" height="6" fill="#002D62"/><rect x="12" width="9" height="6" fill="#CE1126"/><rect y="9" width="9" height="6" fill="#CE1126"/><rect x="12" y="9" width="9" height="6" fill="#002D62"/></svg>`,
+    PR: `<svg class="flag-ico" viewBox="0 0 21 15" aria-hidden="true"><rect width="21" height="15" fill="#EE0000"/><rect y="3" width="21" height="3" fill="#FFFFFF"/><rect y="9" width="21" height="3" fill="#FFFFFF"/><polygon points="0,0 10,7.5 0,15" fill="#0050F0"/></svg>`,
+    US: `<svg class="flag-ico" viewBox="0 0 21 15" aria-hidden="true"><rect width="21" height="15" fill="#B22234"/><rect y="2.5" width="21" height="2" fill="#FFFFFF"/><rect y="6.5" width="21" height="2" fill="#FFFFFF"/><rect y="10.5" width="21" height="2" fill="#FFFFFF"/><rect width="9" height="8" fill="#3C3B6E"/></svg>`
+  };
+  return map[c] || `<span class="flag-iso" aria-hidden="true">${esc(c.slice(0,2))}</span>`;
+}
+
 function renderHorizontalBars(rows, unitLabel, teal) {
   const el = document.getElementById("leftBars");
   if (!rows.length) {
-    el.innerHTML = `<div style="font-size:0.84rem;color:var(--muted-2);padding:0.8rem 0;">Aún no hay suficientes registros por país (mínimo 5 protocolos por país para preservar anonimato).</div>`;
+    el.innerHTML = `<div style="font-size:0.84rem;color:var(--muted-2);padding:0.8rem 0;">Aún no hay registros por país en vivo.</div>`;
     return;
   }
   const maxVal = Math.max(1, ...rows.map(r => r.n));
   el.innerHTML = rows.map(r => {
     const pct = Math.max(6, (r.n / maxVal) * 100);
+    const ico = r.iso ? flagSvg(r.iso) : "";
     return `<div class="bar-row">
-      <span class="bar-name" title="${esc(r.name)}">${esc(r.name)}</span>
+      <span class="bar-name" title="${esc(r.name)}">${ico}<span>${esc(r.name)}</span></span>
       <div class="bar-track"><div class="bar-fill ${teal ? "teal" : ""}" style="width:${pct.toFixed(1)}%;"></div></div>
       <span class="bar-val"><strong>${fmtInt(r.n)}</strong> ${esc(unitLabel)}</span>
     </div>`;
@@ -459,7 +551,7 @@ function renderByInstrument() {
   const rows = Array.isArray(d.by_instrument) && d.by_instrument.length
     ? d.by_instrument.map(x => ({ name: INST_LABELS[x.instrument] || x.instrument, n: Number(x.n || 0) }))
     : [
-        { name: "Tests BF-ES", n: Number(d.total_protocols || 0) }
+        { name: "Big Five (BF-ES)", n: Number(d.total_protocols || 0) }
       ];
   renderHorizontalBars(rows, "", false);
   const countries = Array.isArray(d.by_country) ? d.by_country.length : Number(d.countries_count || 0);
@@ -471,13 +563,13 @@ function renderByInstrument() {
 function renderByCountry() {
   const d = liveData || {};
   document.getElementById("leftTitle").textContent = "Tests por país";
-  document.getElementById("leftSub").textContent = "Desglose agregado únicamente a nivel de país (sin ciudad ni IP)";
+  document.getElementById("leftSub").textContent = "Conteo por país, sin ciudad ni IP";
   const rows = (d.by_country || []).map(c => {
     const code = String(c.country || c.country_iso || "").toUpperCase();
-    return { name: COUNTRY_NAMES[code] || code || "Otro", n: Number(c.n || 0) };
+    return { iso: code, name: COUNTRY_NAMES[code] || code || "Otro", n: Number(c.n || 0) };
   }).filter(x => x.n > 0);
   renderHorizontalBars(rows.slice(0, 10), "", true);
-  document.getElementById("leftFoot").textContent = "Conteo agregado por país de aplicación; nunca almacena ciudad ni datos personales.";
+  document.getElementById("leftFoot").textContent = "Desglose agregado únicamente a nivel de país; nunca almacena ciudad ni datos personales.";
 }
 
 function switchLeft(mode, btn) {
@@ -532,7 +624,7 @@ function renderAdoptions(rows) {
   const trs = rows.map(r => {
     const instName = INST_LABELS[r.instrument_code] || r.instrument_code || "BF-ES";
     const refHtml = r.orcid_or_url
-      ? `<a href="${esc(r.orcid_or_url)}" target="_blank" rel="noopener" style="color:var(--brand);text-decoration:underline;font-weight:500;">${esc(r.contact_name || "Ver enlace ↗")}</a>`
+      ? `<a href="${esc(r.orcid_or_url)}" target="_blank" rel="nofollow ugc noopener noreferrer" style="color:var(--brand);text-decoration:underline;font-weight:500;">${esc(r.contact_name || "Ver enlace ↗")}</a>`
       : (r.contact_name ? esc(r.contact_name) : `<span style="color:var(--muted-2);">—</span>`);
     return `<tr>
       <td><strong>${esc(r.institution)}</strong></td>
@@ -581,6 +673,20 @@ async function loadLiveStats() {
     renderAdoptions([]);
   }
 }
+
+// Tap para abrir/cerrar tooltips ? en movil (en PC funcionan directo al pasar el mouse)
+document.querySelectorAll(".tip-btn").forEach(btn => {
+  btn.addEventListener("click", e => {
+    e.stopPropagation();
+    const wrap = btn.closest(".tip-wrap");
+    const wasOpen = wrap.classList.contains("open");
+    document.querySelectorAll(".tip-wrap.open").forEach(w => w.classList.remove("open"));
+    if (!wasOpen) wrap.classList.add("open");
+  });
+});
+document.addEventListener("click", () => {
+  document.querySelectorAll(".tip-wrap.open").forEach(w => w.classList.remove("open"));
+});
 
 renderPulse(null);
 loadLiveStats();
