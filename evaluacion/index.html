@@ -3,55 +3,105 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Evaluación Psicométrica Abierta — BIVEC Open Lab</title>
-  <meta name="description" content="Catálogo de instrumentos psicométricos abiertos en español de BIVEC Open Lab: Big Five (BF-ES), DASS-21, RIASEC vocacional, PHQ-9/GAD-7 y Burnout (CBI).">
+  <title>Evaluación Psicométrica — BIVEC Open Lab</title>
+  <meta name="description" content="Catálogo de instrumentos psicométricos abiertos en español para Latinoamérica: Big Five (BF-ES), DASS-21, RIASEC vocacional, PHQ-9/GAD-7 y Burnout (CBI).">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
   <meta property="og:site_name" content="BIVEC Open Lab">
-  <meta property="og:title" content="Evaluación Psicométrica Abierta — BIVEC Open Lab">
-  <meta property="og:description" content="Catálogo de pruebas psicométricas abiertas en español con manual DOI, Excel SPSS y aplicación online sin registro.">
+  <meta property="og:title" content="Evaluación Psicométrica — BIVEC Open Lab">
+  <meta property="og:description" content="Instrumentos psicométricos en español para aplicación 1 a 1 o grupal, sin registro obligatorio y con informe PDF y Excel inmediato.">
   <meta property="og:url" content="https://bivecglobal.github.io/evaluacion/">
   <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://bivecglobal.github.io/evaluacion/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    :root { --bg:#fff; --subtle:#f6f8fb; --ink:#1b2430; --muted:#5c6878; --line:#e2e7ee; --accent:#1e3a5f; --accent-h:#152b47; --accent-soft:#eef3f8; --ok:#166534; }
+    :root {
+      --bg:#f8fafc; --surface:#ffffff; --subtle:#f1f5f9; --ink:#0f172a; --muted:#64748b;
+      --line:rgba(15,23,42,0.08); --line-strong:rgba(15,23,42,0.14);
+      --accent:#1e3a5f; --accent-h:#152b47; --accent-soft:#eef3f8; --ok:#15803d;
+    }
     * { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased; }
-    a { color:inherit; text-decoration:none; }
-    header { position:sticky; top:0; z-index:20; height:60px; padding:0 1.5rem; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); background:rgba(255,255,255,0.96); backdrop-filter:blur(6px); }
-    .brand { font-weight:700; font-size:0.98rem; color:var(--accent); }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.58; -webkit-font-smoothing:antialiased; }
+    a { color:inherit; text-decoration:none; -webkit-tap-highlight-color:transparent; }
+    button { -webkit-tap-highlight-color:transparent; }
+    a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline:none; }
+
+    header { position:sticky; top:0; z-index:30; height:56px; padding:0 1.25rem; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--line); background:rgba(248,250,252,0.88); backdrop-filter:saturate(180%) blur(12px); -webkit-backdrop-filter:saturate(180%) blur(12px); }
+    .brand { display:inline-flex; align-items:center; gap:0.5rem; font-weight:700; font-size:0.95rem; letter-spacing:-0.015em; color:var(--accent); }
+    .brand-mark { width:24px; height:24px; border-radius:6px; background:var(--accent); color:#fff; font-size:0.74rem; font-weight:700; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
     .brand span { font-weight:400; color:var(--muted); }
-    nav { display:flex; gap:1.25rem; font-size:0.86rem; color:var(--muted); }
-    nav a:hover { color:var(--accent); }
-    main { max-width:920px; margin:0 auto; padding:2.75rem 1.5rem 4.5rem; }
-    h1 { font-size:clamp(1.75rem, 3.8vw, 2.3rem); font-weight:600; letter-spacing:-0.025em; margin:0 0 0.65rem; }
-    .sub { color:var(--muted); font-size:0.95rem; margin:0 0 1.8rem; max-width:64ch; }
+    nav { display:flex; align-items:center; gap:1.25rem; font-size:0.85rem; color:var(--muted); }
+    nav a { white-space:nowrap; font-weight:500; transition:color 0.14s; }
+    nav a.active { color:var(--accent); font-weight:600; }
+    .nav-pill { display:inline-flex; align-items:center; justify-content:center; height:34px; padding:0 0.85rem; border-radius:8px; background:var(--accent); color:#fff !important; font-size:0.82rem; font-weight:600; transition:background 0.14s, transform 0.1s; }
+    .nav-pill:active { transform:scale(0.975); }
+    @media (hover:hover) and (pointer:fine) {
+      nav a:hover { color:var(--accent); }
+      .nav-pill:hover { background:var(--accent-h); }
+    }
+
+    main { max-width:980px; margin:0 auto; padding:2.6rem 1.25rem 4.5rem; }
+    h1 { font-size:clamp(1.75rem, 3.6vw, 2.25rem); font-weight:700; letter-spacing:-0.025em; margin:0 0 0.5rem; color:var(--ink); }
+    .sub { color:var(--muted); font-size:0.95rem; margin:0 0 1.65rem; max-width:60ch; }
+
     .filter-row { display:flex; flex-wrap:wrap; gap:0.45rem; margin-bottom:1.5rem; }
-    .f-btn { min-height:36px; padding:0 0.9rem; border-radius:999px; border:1px solid #cbd5e1; background:#fff; color:var(--ink); font-size:0.82rem; font-family:inherit; cursor:pointer; }
-    .f-btn.active { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:500; }
-    .inst-list { display:flex; flex-direction:column; gap:0.95rem; }
-    .inst-card { border:1px solid var(--line); border-radius:10px; padding:1.3rem 1.4rem; display:flex; justify-content:space-between; align-items:center; gap:1.25rem; flex-wrap:wrap; background:#fff; }
-    .inst-card.live { border-color:#b8c7dc; background:#fcfdff; }
+    .f-btn { min-height:36px; padding:0 0.9rem; border-radius:999px; border:1px solid var(--line-strong); background:var(--surface); color:var(--ink); font-size:0.82rem; font-weight:500; font-family:inherit; cursor:pointer; transition:all 0.14s; }
+    .f-btn:active { transform:scale(0.975); }
+    .f-btn.active { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; }
+
+    .sec-kicker { font-size:0.74rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); margin:0 0 0.7rem; }
+
+    .hero-inst { background:var(--surface); border:1px solid rgba(30,58,95,0.22); border-radius:14px; padding:1.45rem 1.5rem; display:flex; justify-content:space-between; align-items:center; gap:1.35rem; flex-wrap:wrap; box-shadow:0 2px 8px rgba(15,23,42,0.04); margin-bottom:1.5rem; }
     .inst-main { flex:1 1 380px; min-width:0; }
-    .meta-tags { display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.45rem; font-size:0.73rem; }
-    .tag { padding:0.12rem 0.5rem; border-radius:4px; background:var(--subtle); color:var(--muted); font-weight:600; }
+    .meta-tags { display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.5rem; font-size:0.73rem; }
+    .tag { display:inline-flex; align-items:center; gap:0.3rem; padding:0.16rem 0.55rem; border-radius:999px; background:var(--subtle); color:var(--muted); font-weight:600; }
     .tag.ok { background:#ecfdf5; color:var(--ok); }
-    .inst-card h2 { margin:0 0 0.3rem; font-size:1.08rem; color:var(--ink); }
-    .inst-card p { margin:0; font-size:0.86rem; color:var(--muted); }
+    .dot { width:5px; height:5px; border-radius:50%; background:currentColor; }
+    .hero-inst h2 { margin:0 0 0.35rem; font-size:1.15rem; font-weight:700; color:var(--ink); letter-spacing:-0.015em; }
+    .hero-inst p { margin:0; font-size:0.87rem; color:var(--muted); line-height:1.55; }
+
     .btn-row { display:flex; flex-wrap:wrap; gap:0.55rem; align-items:center; }
-    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:0 1.05rem; border-radius:7px; font-size:0.85rem; font-weight:500; border:1px solid var(--accent); background:var(--accent); color:#fff; }
-    .btn:hover { background:var(--accent-h); }
-    .btn-ghost { background:#fff; color:var(--ink); border-color:#cbd5e1; }
-    .btn-ghost:hover { border-color:var(--accent); color:var(--accent); background:var(--subtle); }
-    .live-bar { margin-top:2.25rem; padding:1.1rem 1.25rem; background:var(--subtle); border:1px solid var(--line); border-radius:8px; font-size:0.84rem; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.75rem; }
-    .live-bar strong { color:var(--accent); }
-    nav a { white-space:nowrap; }
-    .cat-toast { position:fixed; bottom:1.35rem; left:50%; transform:translateX(-50%) translateY(14px); background:#0f172a; color:#fff; padding:0.65rem 1.15rem; border-radius:999px; font-size:0.84rem; font-weight:500; box-shadow:0 8px 24px rgba(15,23,42,0.22); z-index:999; opacity:0; pointer-events:none; transition:opacity 0.2s, transform 0.2s; max-width:calc(100vw - 2rem); text-align:center; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:42px; padding:0 1.1rem; border-radius:9px; font-size:0.86rem; font-weight:600; border:1px solid var(--accent); background:var(--accent); color:#fff; transition:background 0.14s, transform 0.1s; }
+    .btn:active { transform:scale(0.975); }
+    .btn-ghost { background:var(--surface); color:var(--ink); border-color:var(--line-strong); font-weight:500; }
+    @media (hover:hover) and (pointer:fine) {
+      .btn:hover { background:var(--accent-h); }
+      .btn-ghost:hover { border-color:var(--accent); color:var(--accent); background:var(--subtle); }
+    }
+
+    .flow-strip { display:grid; grid-template-columns:repeat(3, 1fr); gap:0.75rem; margin-bottom:2.2rem; }
+    .flow-step { background:var(--surface); border:1px solid var(--line); border-radius:11px; padding:0.95rem 1.05rem; font-size:0.82rem; color:var(--muted); }
+    .flow-step strong { display:block; color:var(--ink); font-size:0.86rem; margin-bottom:0.15rem; }
+
+    .road-grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:0.85rem; }
+    .road-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:1.15rem 1.25rem; display:flex; flex-direction:column; justify-content:space-between; gap:0.65rem; }
+    .road-card h3 { margin:0 0 0.25rem; font-size:0.96rem; font-weight:650; color:var(--ink); }
+    .road-card p { margin:0; font-size:0.83rem; color:var(--muted); line-height:1.5; }
+    .road-foot { font-size:0.75rem; color:var(--muted); display:flex; justify-content:space-between; align-items:center; }
+
+    .collab-strip { margin-top:2rem; padding:1.1rem 1.25rem; background:var(--surface); border:1px solid var(--line); border-radius:12px; font-size:0.84rem; color:var(--muted); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; }
+    .collab-strip a { color:var(--accent); font-weight:600; }
+
+    footer { border-top:1px solid var(--line); background:var(--surface); padding:2rem 1.25rem; font-size:0.82rem; color:var(--muted); }
+    .foot-in { max-width:980px; margin:0 auto; display:flex; flex-direction:column; gap:0.8rem; }
+    .foot-top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.8rem; }
+    .foot-links { display:flex; gap:1.15rem; flex-wrap:wrap; }
+    .foot-links a { font-weight:500; }
+    .foot-colophon { font-size:0.76rem; color:var(--muted); padding-top:0.75rem; border-top:1px solid var(--line); display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; }
+    .foot-colophon a { text-decoration:underline; text-underline-offset:2px; }
+
+    .cat-toast { position:fixed; bottom:1.35rem; left:50%; transform:translateX(-50%) translateY(14px); background:#0f172a; color:#fff; padding:0.68rem 1.15rem; border-radius:999px; font-size:0.84rem; font-weight:500; box-shadow:0 8px 24px rgba(15,23,42,0.22); z-index:999; opacity:0; pointer-events:none; transition:opacity 0.2s, transform 0.2s; max-width:calc(100vw - 2rem); text-align:center; }
     .cat-toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+    @media (max-width: 720px) {
+      .flow-strip, .road-grid { grid-template-columns:1fr; }
+    }
     @media (max-width: 640px) {
-      header { padding:0 1rem; }
-      nav { gap:0.85rem; font-size:0.82rem; }
+      header { padding:0 0.9rem; }
+      nav { gap:0.75rem; font-size:0.82rem; }
       .nav-hide-sm { display:none; }
       main { padding:1.8rem 1rem 3rem; }
       .btn-row { width:100%; }
@@ -61,92 +111,114 @@
 </head>
 <body>
 <header>
-  <a class="brand" href="../">BIVEC <span>Open Lab</span></a>
+  <a class="brand" href="../">
+    <span class="brand-mark" aria-hidden="true">B</span>
+    BIVEC <span>Open Lab</span>
+  </a>
   <nav>
-    <a href="../">Inicio</a>
-    <a class="nav-hide-sm" href="../#planes">Acceso abierto</a>
-    <a class="nav-hide-sm" href="https://zenodo.org/communities/psicometria-abierta" target="_blank" rel="noopener">Zenodo</a>
-    <a href="../app/" style="color:var(--accent);font-weight:600;">Mi cuenta</a>
+    <a class="active" href="./">Evaluación</a>
+    <a class="nav-hide-sm" href="../#investigacion">Investigación</a>
+    <a class="nav-hide-sm" href="../#colaborar">Colaborar</a>
+    <a class="nav-pill" href="../app/">Mi cuenta</a>
   </nav>
 </header>
 
 <main>
-  <h1>Evaluación Psicométrica Abierta</h1>
-  <p class="sub">Instrumentos clasificados por rol psicométrico real (personalidad, tamizaje clínico, orientación vocacional y salud ocupacional). Todos sin registro obligatorio, con licencia abierta y respaldo técnico citable.</p>
+  <h1>Evaluación Psicométrica</h1>
+  <p class="sub">Instrumentos en español para aplicación individual o grupal, sin registro obligatorio y con informe inmediato en PDF y Excel.</p>
 
   <div class="filter-row">
-    <button class="f-btn active" onclick="filterInst('all', this)">Todos (5)</button>
+    <button class="f-btn active" onclick="filterInst('all', this)">Todos</button>
     <button class="f-btn" onclick="filterInst('personalidad', this)">Personalidad</button>
     <button class="f-btn" onclick="filterInst('tamizaje', this)">Tamizaje clínico</button>
     <button class="f-btn" onclick="filterInst('vocacional', this)">Vocacional</button>
-    <button class="f-btn" onclick="filterInst('ocupacional', this)">Salud ocupacional</button>
+    <button class="f-btn" onclick="filterInst('ocupacional', this)">Bienestar laboral</button>
   </div>
 
-  <div id="instList" class="inst-list">
-    <article class="inst-card live" data-cat="personalidad">
-      <div class="inst-main">
-        <div class="meta-tags"><span class="tag ok">En vivo · v1.3.0</span><span class="tag">Personalidad</span><span class="tag">120 ítems · 30 facetas</span><span class="tag">DOI Zenodo</span></div>
-        <h2>Test de Personalidad Big Five (BF-ES · IPIP-NEO-120)</h2>
-        <p>Evaluación dimensional de los Cinco Grandes Factores y 30 facetas primarias con baremos hispanohablantes (N = 2.518). Aplicación individual o grupal, PDF clínico editable, PDF resumen grupal, Excel SPSS y manual técnico.</p>
+  <p class="sec-kicker" id="secLiveLbl">Disponible ahora</p>
+  <article class="hero-inst inst-card" data-cat="personalidad">
+    <div class="inst-main">
+      <div class="meta-tags">
+        <span class="tag ok"><span class="dot"></span>Disponible ahora</span>
+        <span class="tag">Personalidad</span>
+        <span class="tag">120 ítems · 8–10 min</span>
+        <span class="tag">PDF A4 + Excel</span>
       </div>
-      <div class="btn-row">
-        <a class="btn" href="../test-big-five-es/">Abrir test</a>
-        <a class="btn btn-ghost" href="../test-big-five-es/recursos.html">Manual y SPSS</a>
+      <h2>Test de Personalidad Big Five (BF-ES)</h2>
+      <p>5 macrodominios y 30 facetas con baremos hispanohablantes (N = 2.518). Aplicación 1 a 1 o grupal por WhatsApp, control automático de validez, PDF editable y base lista para análisis.</p>
+    </div>
+    <div class="btn-row">
+      <a class="btn" href="../test-big-five-es/">Aplicar instrumento</a>
+      <a class="btn btn-ghost" href="../test-big-five-es/recursos.html">Documentación técnica</a>
+    </div>
+  </article>
+
+  <div class="flow-strip">
+    <div class="flow-step"><strong>1. Comparte un enlace seguro</strong>Envía por WhatsApp o aplica directo en el equipo, sin pedir nombres completos.</div>
+    <div class="flow-step"><strong>2. Respuesta ágil en celular</strong>Una pregunta por pantalla con avance guardado y filtros automáticos de validez.</div>
+    <div class="flow-step"><strong>3. Resultados listos al instante</strong>Descarga el informe individual PDF, resumen grupal o base en Excel/SPSS.</div>
+  </div>
+
+  <p class="sec-kicker" id="secRoadLbl">Próximos instrumentos en validación</p>
+  <div class="road-grid">
+    <article class="road-card inst-card" data-cat="tamizaje">
+      <div>
+        <div class="meta-tags"><span class="tag">En desarrollo</span><span class="tag">Tamizaje clínico</span><span class="tag">21 ítems</span></div>
+        <h3>DASS-21-ES (Depresión, Ansiedad y Estrés)</h3>
+        <p>Tamizaje breve de sintomatología afectiva y seguimiento en consulta, investigación y programas de bienestar.</p>
       </div>
+      <div class="road-foot"><span>Serie #2</span><span>Dominio público</span></div>
     </article>
 
-    <article class="inst-card" data-cat="tamizaje">
-      <div class="inst-main">
-        <div class="meta-tags"><span class="tag">Próximo · Serie #2</span><span class="tag">Tamizaje clínico</span><span class="tag">21 ítems</span><span class="tag">Dominio público</span></div>
-        <h2>DASS-21-ES (Depresión, Ansiedad y Estrés)</h2>
-        <p>Tamizaje inicial breve de sintomatología afectiva y seguimiento en consulta, tesis universitarias y programas de bienestar.</p>
+    <article class="road-card inst-card" data-cat="vocacional">
+      <div>
+        <div class="meta-tags"><span class="tag">En hoja de ruta</span><span class="tag">Vocacional</span><span class="tag">Holland RIASEC</span></div>
+        <h3>RIASEC-ES (Intereses Vocacionales y Carrera)</h3>
+        <p>Perfil vocacional hexagonal para instituciones educativas, universidades y procesos de orientación profesional.</p>
       </div>
-      <span style="font-size:0.8rem;color:var(--muted);">En desarrollo</span>
+      <div class="road-foot"><span>Serie #3</span><span>Acceso abierto</span></div>
     </article>
 
-    <article class="inst-card" data-cat="vocacional">
-      <div class="inst-main">
-        <div class="meta-tags"><span class="tag">Hoja de ruta · Serie #3</span><span class="tag">Vocacional</span><span class="tag">Holland RIASEC</span><span class="tag">Dominio público</span></div>
-        <h2>RIASEC-ES (Intereses Vocacionales y Carrera)</h2>
-        <p>Perfil vocacional hexagonal (Realista, Investigador, Artístico, Social, Emprendedor, Convencional) para instituciones educativas, universidades y orientación profesional.</p>
+    <article class="road-card inst-card" data-cat="tamizaje">
+      <div>
+        <div class="meta-tags"><span class="tag">En hoja de ruta</span><span class="tag">Tamizaje clínico</span><span class="tag">9 + 7 ítems</span></div>
+        <h3>PHQ-9 + GAD-7 (Tamizaje y Seguimiento)</h3>
+        <p>Evaluación rápida de severidad depresiva y ansiosa pensada para monitoreo longitudinal sesión a sesión.</p>
       </div>
-      <span style="font-size:0.8rem;color:var(--muted);">Planificado</span>
+      <div class="road-foot"><span>Serie #4</span><span>Acceso abierto</span></div>
     </article>
 
-    <article class="inst-card" data-cat="tamizaje">
-      <div class="inst-main">
-        <div class="meta-tags"><span class="tag">Hoja de ruta · Serie #4</span><span class="tag">Tamizaje clínico</span><span class="tag">9 + 7 ítems</span><span class="tag">Acceso abierto</span></div>
-        <h2>PHQ-9 + GAD-7 (Dúo de Tamizaje y Seguimiento Clínico)</h2>
-        <p>Evaluación rápida de severidad depresiva y ansiosa con monitoreo longitudinal sesión a sesión y alerta de riesgo.</p>
+    <article class="road-card inst-card" data-cat="ocupacional">
+      <div>
+        <div class="meta-tags"><span class="tag">En hoja de ruta</span><span class="tag">Bienestar laboral</span><span class="tag">19 ítems</span></div>
+        <h3>CBI-ES (Inventario de Burnout de Copenhague)</h3>
+        <p>Evaluación abierta de desgaste personal, laboral y en atención a usuarios para organizaciones y salud ocupacional.</p>
       </div>
-      <span style="font-size:0.8rem;color:var(--muted);">Planificado</span>
-    </article>
-
-    <article class="inst-card" data-cat="ocupacional">
-      <div class="inst-main">
-        <div class="meta-tags"><span class="tag">Hoja de ruta · Serie #5</span><span class="tag">Salud ocupacional</span><span class="tag">19 ítems</span><span class="tag">Dominio público</span></div>
-        <h2>CBI-ES (Inventario de Burnout de Copenhague)</h2>
-        <p>Evaluación abierta de desgaste personal, laboral y en atención a usuarios; alternativa libre de licencias comerciales para organizaciones y prevención psicosocial.</p>
-      </div>
-      <span style="font-size:0.8rem;color:var(--muted);">Planificado</span>
+      <div class="road-foot"><span>Serie #5</span><span>Dominio público</span></div>
     </article>
   </div>
 
-  <div class="live-bar">
-    <span><strong>Estándar BIVEC Open Lab:</strong> Cero PII · Consentimiento trazable (Helsinki / CIOMS) · Compatibilidad SPSS / Jamovi / R.</span>
-    <span id="liveStats">Baremo base BF-ES: <strong>N = 2.518 (15 países)</strong></span>
+  <div class="collab-strip">
+    <span id="liveStats">Baremos hispanohablantes en construcción continua en toda Latinoamérica.</span>
+    <a href="../#colaborar">¿Trabajas con alguno de estos constructos? Súmate a la validación →</a>
   </div>
 </main>
 
-<footer style="border-top:1px solid var(--line);padding:1.85rem 1.5rem;font-size:0.82rem;color:var(--muted);">
-  <div style="max-width:920px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
-    <div><strong>BIVEC Open Lab</strong> · Psicometría abierta dirigida por Jaime Alexander Imbaquingo Castro (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener" style="text-decoration:underline;">ORCID</a>).</div>
-    <div style="display:flex;gap:1.15rem;flex-wrap:wrap;">
-      <a href="../">Inicio</a>
-      <a href="../app/">Mi cuenta</a>
-      <a href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener">DOI BF-ES</a>
-      <a href="https://zenodo.org/communities/psicometria-abierta" target="_blank" rel="noopener">Zenodo</a>
-      <a href="https://github.com/bivecglobal" target="_blank" rel="noopener">GitHub</a>
+<footer>
+  <div class="foot-in">
+    <div class="foot-top">
+      <div><strong>BIVEC Open Lab</strong> · Infraestructura abierta de psicometría e investigación · Latinoamérica</div>
+      <div class="foot-links">
+        <a href="../">Laboratorio</a>
+        <a href="../app/">Mi cuenta</a>
+        <a href="../test-big-five-es/recursos.html">Documentación</a>
+        <a href="https://zenodo.org/communities/psicometria-abierta" target="_blank" rel="noopener">Zenodo</a>
+        <a href="https://github.com/bivecglobal" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="foot-colophon">
+      <span>Licencia CC BY-SA 4.0 · Cero PII en servidor</span>
+      <span>Iniciativa fundada por Jaime A. Imbaquingo Castro (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener">ORCID</a>)</span>
     </div>
   </div>
 </footer>
@@ -157,9 +229,17 @@
 function filterInst(cat, btn) {
   document.querySelectorAll(".f-btn").forEach(b => b.classList.remove("active"));
   btn.classList.add("active");
+  let liveVis = 0, roadVis = 0;
   document.querySelectorAll(".inst-card").forEach(c => {
-    c.style.display = (cat === "all" || c.dataset.cat === cat) ? "flex" : "none";
+    const show = (cat === "all" || c.dataset.cat === cat);
+    c.style.display = show ? "flex" : "none";
+    if (show) {
+      if (c.classList.contains("hero-inst")) liveVis++;
+      else roadVis++;
+    }
   });
+  const sl = document.getElementById("secLiveLbl"); if (sl) sl.style.display = liveVis ? "block" : "none";
+  const sr = document.getElementById("secRoadLbl"); if (sr) sr.style.display = roadVis ? "block" : "none";
 }
 if (new URLSearchParams(location.search).get("logout") === "1") {
   try { history.replaceState(null, "", location.pathname); } catch(e) {}
@@ -174,7 +254,7 @@ fetch("https://bivec-bfes-api.somosbivec.workers.dev/api/stats/public")
   .then(r => r.ok ? r.json() : null)
   .then(d => {
     if (d && d.total_gold_protocols > 0) {
-      document.getElementById("liveStats").innerHTML = `Baremo base: <strong>N = 2.518</strong> · Nuevos protocolos válidos en vivo: <strong>+${d.total_gold_protocols}</strong>`;
+      document.getElementById("liveStats").innerHTML = `Baremo base BF-ES: <strong>N = 2.518 (15 países)</strong> · Nuevos protocolos válidos en vivo: <strong>+${d.total_gold_protocols}</strong>`;
     }
   }).catch(() => {});
 </script>
