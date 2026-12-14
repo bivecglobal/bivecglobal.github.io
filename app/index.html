@@ -1015,33 +1015,31 @@ async function createInlineFolder(btn) {
 const DEF_KEY = "bivec:report_defaults";
 function wsDefKey() { return state?.active_workspace?.id ? `${DEF_KEY}:${state.active_workspace.id}` : DEF_KEY; }
 function getReportDefaults() {
+  const ws = state?.active_workspace;
+  const uName = (state?.user?.name || "").trim();
+  if (ws) {
+    const wsBrand = (ws.brand_name || "").trim();
+    const hasCust = Boolean(ws.brand_customized);
+    const defEval = (ws.default_evaluator || "").trim();
+    return {
+      evaluator: defEval || uName,
+      clinic: hasCust ? wsBrand : ((wsBrand && wsBrand.toLowerCase() !== uName.toLowerCase()) ? wsBrand : ""),
+      includeSig: ws.include_sig !== 0 && ws.include_sig !== false,
+      customized: hasCust
+    };
+  }
   try {
     const d = JSON.parse(localStorage.getItem(wsDefKey()) || "null");
     if (d && typeof d === "object") return d;
   } catch(e) {}
-  const uName = (state?.user?.name || "").trim();
-  const wsBrand = (state?.active_workspace?.brand_name || "").trim();
-  return {
-    evaluator: uName,
-    clinic: (wsBrand && wsBrand.toLowerCase() !== uName.toLowerCase()) ? wsBrand : "",
-    includeSig: true,
-    customized: false
-  };
+  return { evaluator: uName, clinic: "", includeSig: true, customized: false };
 }
 function syncReportDefaultsToStorage() {
-  if (!state) return;
-  const cur = getReportDefaults();
-  const uName = (state.user?.name || "").trim();
-  const wsBrand = (state.active_workspace?.brand_name || "").trim();
-  const merged = cur.customized ? cur : {
-    evaluator: cur.evaluator || uName,
-    clinic: (wsBrand && wsBrand.toLowerCase() !== uName.toLowerCase()) ? wsBrand : "",
-    includeSig: cur.includeSig !== undefined ? Boolean(cur.includeSig) : true,
-    customized: false
-  };
+  if (!state?.active_workspace) return;
+  const cloudDef = getReportDefaults();
   try {
-    localStorage.setItem(wsDefKey(), JSON.stringify(merged));
-    localStorage.setItem(DEF_KEY, JSON.stringify(merged));
+    localStorage.setItem(wsDefKey(), JSON.stringify(cloudDef));
+    localStorage.setItem(DEF_KEY, JSON.stringify(cloudDef));
   } catch(e) {}
 }
 
@@ -2238,15 +2236,16 @@ async function saveWorkspaceConfig(btn) {
     const incSig = Boolean(document.getElementById("cfgSig").checked);
     await api(`/api/workspaces/${state.active_workspace.id}`, {
       method: "PATCH",
-      body: JSON.stringify({ name: wsName, brand_name: brandName })
+      body: JSON.stringify({
+        name: wsName,
+        brand_name: brandName,
+        default_evaluator: evalName,
+        include_sig: incSig
+      })
     });
-    const defObj = { evaluator: evalName, clinic: brandName, includeSig: incSig, customized: true };
-    try {
-      localStorage.setItem(wsDefKey(), JSON.stringify(defObj));
-      localStorage.setItem(DEF_KEY, JSON.stringify(defObj));
-    } catch(e) {}
+    clearMeCache();
     await loadMe();
-    showToast(brandName ? "Ajustes guardados" : "Guardado · Membrete vacío (formato neutro)");
+    showToast(brandName ? "Ajustes guardados y sincronizados" : "Guardado · Membrete vacío (formato neutro)");
   } catch (e) {
     if (err) err.textContent = e.message || "No se pudieron guardar los cambios.";
   } finally { btn.disabled = false; }
