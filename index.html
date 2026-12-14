@@ -70,18 +70,21 @@
     .lead { font-size:1.03rem; color:var(--muted); max-width:58ch; margin:0 0 2rem; line-height:1.62; }
 
     .btn-row { display:flex; flex-wrap:wrap; gap:0.65rem; align-items:center; }
-    .btn { display:inline-flex; align-items:center; justify-content:center; gap:0.45rem; min-height:44px; padding:0 1.25rem; border-radius:9px; font-size:0.9rem; font-weight:600; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; font-family:inherit; transition:background 0.14s, transform 0.1s; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:0.45rem; min-height:44px; padding:0 1.2rem; border-radius:9px; font-size:0.89rem; font-weight:500; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; font-family:inherit; white-space:nowrap; transition:background 0.14s, border-color 0.14s, color 0.14s, transform 0.1s; }
+    .btn svg { flex-shrink:0; }
     .btn:active { transform:scale(0.975); }
-    .btn-ghost { background:var(--surface); color:var(--ink); border-color:var(--line-strong); font-weight:500; }
-    .btn-sm { min-height:38px; padding:0 0.95rem; font-size:0.84rem; }
+    .btn-soft { background:#edf3fa; color:var(--accent); border-color:rgba(30,58,95,0.14); font-weight:600; }
+    .btn-ghost { background:var(--surface); color:#334155; border-color:rgba(15,23,42,0.12); font-weight:500; }
+    .btn-sm { min-height:38px; padding:0 0.95rem; font-size:0.83rem; }
     @media (hover:hover) and (pointer:fine) {
       .btn:hover { background:var(--accent-h); }
+      .btn-soft:hover { background:#dfe9f5; border-color:rgba(30,58,95,0.25); color:var(--accent-h); }
       .btn-ghost:hover { border-color:var(--accent); color:var(--accent); background:var(--subtle); }
     }
 
     .metrics-bar { display:grid; grid-template-columns:repeat(3, 1fr); gap:0.85rem; margin-top:2.4rem; }
-    .metric-item { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:1rem 1.15rem; box-shadow:0 1px 2px rgba(15,23,42,0.03); }
-    .metric-item strong { display:block; font-size:1.05rem; font-weight:700; color:var(--ink); letter-spacing:-0.015em; margin-bottom:0.15rem; }
+    .metric-item { background:var(--surface); border:1px solid var(--line); border-radius:13px; padding:1rem 1.15rem; box-shadow:0 1px 2px rgba(15,23,42,0.03), 0 4px 12px -2px rgba(15,23,42,0.03); }
+    .metric-item strong { display:block; font-size:1.02rem; font-weight:700; color:var(--ink); letter-spacing:-0.015em; margin-bottom:0.15rem; }
     .metric-item span { font-size:0.8rem; color:var(--muted); }
 
     .sec { margin-top:3.8rem; padding-top:2.8rem; border-top:1px solid var(--line); }
@@ -90,8 +93,8 @@
     .sub { font-size:0.93rem; color:var(--muted); margin:0 0 1.65rem; max-width:62ch; }
 
     .doors-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:1rem; }
-    .door-card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:1.4rem; display:flex; flex-direction:column; justify-content:space-between; gap:1.15rem; box-shadow:0 1px 2px rgba(15,23,42,0.03); transition:border-color 0.15s, transform 0.15s, box-shadow 0.15s; }
-    .door-card.featured { border-color:rgba(30,58,95,0.22); }
+    .door-card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:1.4rem; display:flex; flex-direction:column; justify-content:space-between; gap:1.15rem; box-shadow:0 1px 2px rgba(15,23,42,0.03), 0 4px 12px -2px rgba(15,23,42,0.03); transition:border-color 0.15s, transform 0.15s, box-shadow 0.15s; }
+    .door-card.featured { border-color:rgba(30,58,95,0.2); }
     .door-icon { width:38px; height:38px; border-radius:10px; background:var(--accent-soft); color:var(--accent); display:inline-flex; align-items:center; justify-content:center; margin-bottom:0.85rem; }
     .door-card h3 { margin:0 0 0.4rem; font-size:1.04rem; font-weight:650; color:var(--ink); }
     .door-card p { margin:0; font-size:0.86rem; color:var(--muted); line-height:1.55; }
@@ -101,11 +104,13 @@
     }
 
     .roles-grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:0.95rem; margin-bottom:1.5rem; }
-    .role-card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:1.15rem 1.25rem; box-shadow:0 1px 2px rgba(15,23,42,0.03); }
-    .role-card h3 { margin:0 0 0.3rem; font-size:0.95rem; font-weight:650; color:var(--ink); }
+    .role-card { background:var(--surface); border:1px solid var(--line); border-radius:13px; padding:1.2rem 1.25rem; box-shadow:0 1px 2px rgba(15,23,42,0.03), 0 4px 12px -2px rgba(15,23,42,0.03); }
+    .role-head { display:flex; align-items:center; gap:0.65rem; margin-bottom:0.45rem; }
+    .role-ico { width:32px; height:32px; border-radius:8px; background:var(--accent-soft); color:var(--accent); display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .role-card h3 { margin:0; font-size:0.95rem; font-weight:650; color:var(--ink); }
     .role-card p { margin:0; font-size:0.83rem; color:var(--muted); line-height:1.52; }
 
-    .collab-cta { background:var(--surface); border:1px solid rgba(30,58,95,0.16); border-radius:14px; padding:1.45rem 1.5rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
+    .collab-cta { background:var(--surface); border:1px solid rgba(30,58,95,0.16); border-radius:14px; padding:1.45rem 1.5rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; box-shadow:0 1px 2px rgba(15,23,42,0.03), 0 4px 12px -2px rgba(15,23,42,0.03); }
     .collab-cta strong { display:block; font-size:1rem; color:var(--ink); margin-bottom:0.2rem; }
     .collab-cta span { font-size:0.85rem; color:var(--muted); }
 
@@ -145,6 +150,7 @@
     </nav>
   </div>
 </header>
+<script>try{if(localStorage.getItem("bivec:session")){var _b=document.getElementById("navAccountBtn");if(_b){_b.classList.add("signed");_b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span>';}}}catch(e){}</script>
 
 <main>
   <section>
@@ -152,8 +158,8 @@
     <h1>Ciencia abierta y herramientas psicométricas para Latinoamérica.</h1>
     <p class="lead">Desarrollamos instrumentos de evaluación rigurosos, baremos hispanohablantes y tecnología abierta junto a profesionales, investigadores y colaboradores de toda la región.</p>
     <div class="btn-row">
-      <a class="btn" href="./evaluacion/">Explorar evaluación psicométrica</a>
-      <a class="btn btn-ghost" href="#colaborar">Sumarse al laboratorio</a>
+      <a class="btn" href="./evaluacion/"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Explorar evaluación psicométrica</span></a>
+      <a class="btn btn-soft" href="#colaborar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Sumarse al laboratorio</span></a>
     </div>
 
     <div class="metrics-bar">
@@ -220,19 +226,31 @@
 
     <div class="roles-grid">
       <div class="role-card">
-        <h3>Psicometría y validación clínica</h3>
+        <div class="role-head">
+          <span class="role-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 14l2 2 4-4"/></svg></span>
+          <h3>Psicometría y validación clínica</h3>
+        </div>
         <p>Revisión de ítems en español neutro, pruebas piloto, validación cultural en distintos países y diseño de nuevos instrumentos (DASS-21, RIASEC, PHQ-9/GAD-7, Burnout).</p>
       </div>
       <div class="role-card">
-        <h3>Ciencia de datos y baremos</h3>
+        <div class="role-head">
+          <span class="role-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+          <h3>Ciencia de datos y baremos</h3>
+        </div>
         <p>Análisis psicométrico en R, Python o Jamovi, modelos de consistencia, actualización de normas regionales y detección estadística de respuesta descuidada.</p>
       </div>
       <div class="role-card">
-        <h3>Desarrollo web y experiencia de uso</h3>
+        <div class="role-head">
+          <span class="role-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+          <h3>Desarrollo web y experiencia de uso</h3>
+        </div>
         <p>Mejora continua de las aplicaciones abiertas, accesibilidad móvil, arquitectura sin fricción y estándares técnicos reutilizables para toda la serie.</p>
       </div>
       <div class="role-card">
-        <h3>Difusión universitaria y editorial</h3>
+        <div class="role-head">
+          <span class="role-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
+          <h3>Difusión universitaria y editorial</h3>
+        </div>
         <p>Puentes con facultades de psicología, grupos de investigación, revisión metodológica de manuales y acompañamiento a tesistas que aportan datos anónimos.</p>
       </div>
     </div>
@@ -243,8 +261,8 @@
         <span>Participa desde nuestros repositorios abiertos en GitHub o aporta bases anónimas para la próxima edición normativa.</span>
       </div>
       <div class="btn-row">
-        <a class="btn btn-sm" href="https://github.com/bivecglobal" target="_blank" rel="noopener">Participar en GitHub ↗</a>
-        <a class="btn btn-ghost btn-sm" href="./test-big-five-es/recursos.html#aportar">Aportar datos anónimos</a>
+        <a class="btn btn-sm" href="https://github.com/bivecglobal" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>Participar en GitHub</span></a>
+        <a class="btn btn-soft btn-sm" href="./test-big-five-es/recursos.html#aportar"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span>Aportar datos anónimos</span></a>
       </div>
     </div>
   </section>
@@ -269,16 +287,5 @@
   </div>
 </footer>
 
-<script>
-try {
-  if (localStorage.getItem("bivec:session")) {
-    const b = document.getElementById("navAccountBtn");
-    if (b) {
-      b.classList.add("signed");
-      b.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span>`;
-    }
-  }
-} catch(e) {}
-</script>
 </body>
 </html>
