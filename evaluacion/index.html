@@ -10,9 +10,9 @@
   <meta property="og:site_name" content="BIVEC Open Lab">
   <meta property="og:title" content="Evaluación Psicométrica — BIVEC Open Lab">
   <meta property="og:description" content="Instrumentos psicométricos en español para aplicación 1 a 1 o grupal, sin registro obligatorio y con informe PDF y Excel inmediato.">
-  <meta property="og:url" content="https://bivecglobal.github.io/evaluacion/">
+  <meta property="og:url" content="https://somosbivec.com/evaluacion/">
   <meta name="twitter:card" content="summary">
-  <link rel="canonical" href="https://bivecglobal.github.io/evaluacion/">
+  <link rel="canonical" href="https://somosbivec.com/evaluacion/">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -266,7 +266,7 @@ if (new URLSearchParams(location.search).get("logout") === "1") {
     setTimeout(() => t.classList.remove("show"), 2800);
   }
 }
-fetch("https://bivec-bfes-api.somosbivec.workers.dev/api/stats/public")
+fetch("https://api.somosbivec.com/api/stats/public")
   .then(r => r.ok ? r.json() : null)
   .then(d => {
     if (d && d.total_gold_protocols > 0) {
