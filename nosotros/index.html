@@ -46,7 +46,19 @@
           "founder": {
             "@type": "Person",
             "name": "Jaime Alexander Imbaquingo Castro",
-            "jobTitle": "Director científico y fundador",
+            "jobTitle": "Fundador y dirección científica",
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "FLACSO"
+            },
+            "knowsAbout": [
+              "Psicometría aplicada",
+              "Psicología",
+              "Análisis de redes y comportamiento colectivo",
+              "Ciencia de datos",
+              "Diseño de producto y experiencia de usuario",
+              "Ciencia abierta"
+            ],
             "sameAs": [
               "https://orcid.org/0009-0001-3526-946X",
               "https://github.com/bivecglobal",
@@ -175,6 +187,22 @@
     }
     .scope-note strong { color: var(--ink); }
 
+    .story-list { display: flex; flex-direction: column; gap: 0.9rem; margin-top: 1.35rem; }
+    .story-item {
+      display: grid; grid-template-columns: 112px 1fr; gap: 1rem; align-items: start;
+      padding: 1.05rem 1.15rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    }
+    .story-year {
+      font-size: 0.76rem; font-weight: 600; color: var(--brand); letter-spacing: 0.01em;
+      background: #F1F5F9; border: 1px solid var(--line); border-radius: 999px;
+      padding: 0.24rem 0.65rem; text-align: center; width: fit-content; white-space: nowrap;
+    }
+    .story-item h3 { font-size: 0.96rem; font-weight: 600; margin: 0 0 0.3rem; color: var(--ink); letter-spacing: -0.01em; }
+    .story-item p { margin: 0; font-size: 0.88rem; color: var(--muted); line-height: 1.62; max-width: none; }
+    @media (max-width: 600px) {
+      .story-item { grid-template-columns: 1fr; gap: 0.55rem; padding: 0.95rem 1rem; }
+    }
+
     /* FOOTER INSTITUCIONAL 3 COLUMNAS */
     .site-footer { border-top: 1px solid var(--line); background: #fff; padding: 3rem 1.25rem 2rem; font-size: 0.84rem; color: var(--muted); }
     .foot-in { max-width: 1080px; margin: 0 auto; }
@@ -238,7 +266,7 @@
   </div>
 </header>
 <div id="mobBackdrop" class="mob-backdrop" hidden></div>
-<script>(function(){try{if(localStorage.getItem("bivec:session")){var b=document.getElementById("navAccountBtn");if(b){b.classList.add("signed");b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span>';}}}catch(e){}var btn=document.getElementById("mobMenuBtn"),drw=document.getElementById("mobDrawer"),bg=document.getElementById("mobBackdrop");if(!btn||!drw||!bg)return;function setOpen(on){btn.setAttribute("aria-expanded",on?"true":"false");btn.setAttribute("aria-label",on?"Cerrar menú":"Abrir menú");drw.hidden=!on;bg.hidden=!on;}btn.addEventListener("click",function(){setOpen(drw.hidden);});bg.addEventListener("click",function(){setOpen(false);});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!drw.hidden)setOpen(false);});window.addEventListener("resize",function(){if(window.innerWidth>720&&!drw.hidden)setOpen(false);});})();</script>
+<script>(function(){try{if(localStorage.getItem("bivec:session")){var b=document.getElementById("navAccountBtn");if(b){b.classList.add("signed");b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span>';}}}catch(e){}var btn=document.getElementById("mobMenuBtn"),drw=document.getElementById("mobDrawer"),bg=document.getElementById("mobBackdrop");if(!btn||!drw||!bg)return;var drwHist=false,drwIgn=false;function setOpen(on,fromPop){btn.setAttribute("aria-expanded",on?"true":"false");btn.setAttribute("aria-label",on?"Cerrar menú":"Abrir menú");drw.hidden=!on;bg.hidden=!on;if(on&&!drwHist){try{history.pushState({mobMenu:true},"");drwHist=true;}catch(e){}}else if(!on&&drwHist){drwHist=false;if(!fromPop&&history.state&&history.state.mobMenu){drwIgn=true;try{history.back();}catch(e){drwIgn=false;}}}}window.addEventListener("popstate",function(){if(drwIgn){drwIgn=false;return;}if(!drw.hidden){setOpen(false,true);}});btn.addEventListener("click",function(){setOpen(drw.hidden);});bg.addEventListener("click",function(){setOpen(false);});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!drw.hidden)setOpen(false);});window.addEventListener("resize",function(){if(window.innerWidth>720&&!drw.hidden)setOpen(false);});})();</script>
 
 <main>
   <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Acerca del laboratorio</span>
@@ -258,7 +286,7 @@
       </div>
       <div class="pillar">
         <h3>Privacidad por diseño</h3>
-        <p>Nunca pedimos nombres completos, cédulas ni correos electrónicos a quienes responden un test. Los cálculos se realizan de forma anónima y los consentimientos quedan trazados sin exponer identidades.</p>
+        <p>Nunca pedimos nombres completos, documentos de identidad ni correos electrónicos a quienes responden un test. Los cálculos se realizan con minimización estricta de datos y trazabilidad ética sin exponer identidades.</p>
       </div>
       <div class="pillar">
         <h3>Rigor psicométrico transparente</h3>
@@ -272,6 +300,35 @@
   </section>
 
   <section class="sec">
+    <div class="sec-kicker">Origen y evolución</div>
+    <h2>De la psicología aplicada a la infraestructura abierta de datos</h2>
+    <p>BIVEC no nació como una plataforma comercial aislada, sino como la convergencia de tres mundos que rara vez conversan entre sí en Latinoamérica: <strong>psicología, ciencia de datos y desarrollo de producto digital</strong>.</p>
+    <div class="story-list">
+      <div class="story-item">
+        <span class="story-year">2020 · MenteFM</span>
+        <div>
+          <h3>Divulgación, comunidad y primeros pasos en tecnología</h3>
+          <p>El proyecto comenzó en pandemia con <strong>MenteFM</strong>, una iniciativa de divulgación y comunidades digitales en torno a la salud mental. Ese trabajo despertó una convicción práctica que rara vez se enseña en las facultades de psicología: combinar experiencia de usuario (UX), analítica web, posicionamiento y herramientas digitales para acercar recursos serios a miles de personas.</p>
+        </div>
+      </div>
+      <div class="story-item">
+        <span class="story-year">Campo + FLACSO</span>
+        <div>
+          <h3>Herramientas propias, análisis de redes y Big Data</h3>
+          <p>En la práctica institucional y social —construyendo aplicaciones propias para agilizar evaluaciones y gestión de casos— quedó evidente la falta de herramientas ágiles y accesibles. La formación de posgrado en <strong>FLACSO</strong> (política, análisis de redes, sesgos, comportamiento colectivo y Big Data con Python e inteligencia artificial) terminó de unir el puente entre la comprensión de grupos humanos y el análisis cuantitativo riguroso.</p>
+        </div>
+      </div>
+      <div class="story-item">
+        <span class="story-year">2026 · BIVEC</span>
+        <div>
+          <h3>Un legado verificable para Latinoamérica y España</h3>
+          <p><strong>BIVEC</strong> es la evolución de ese recorrido hacia un ecosistema interdisciplinario de investigación, datos y productos digitales. Su primera línea pública es <strong>BIVEC Open Lab</strong>: una serie abierta de instrumentos psicométricos en español con manuales técnicos, baremos regionales y código auditable para que estudiantes, clínicos e investigadores trabajen con estándar internacional sin barreras económicas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
     <div class="sec-kicker">Dirección científica y transparencia</div>
     <h2>Quién respalda este proyecto</h2>
     <div class="director-card">
@@ -279,7 +336,7 @@
       <div>
         <div class="director-name">Jaime Alexander Imbaquingo Castro</div>
         <div class="director-role">Fundador y dirección científica · BIVEC / BIVEC Open Lab</div>
-        <p style="margin-bottom:0.4rem;">Psicólogo e investigador enfocado en psicometría aplicada, análisis de datos y desarrollo de infraestructura abierta para evaluación psicológica en Latinoamérica y España. Coordina la serie editorial de manuales psicométricos abiertos de BIVEC Open Lab y el mantenimiento de sus repositorios públicos.</p>
+        <p style="margin-bottom:0.4rem;">Psicólogo e investigador con formación en análisis de redes, comportamiento colectivo y ciencia de datos (FLACSO). Trabaja en la intersección entre psicometría, análisis de datos, diseño de producto y tecnología abierta, coordinando la serie editorial de manuales psicométricos de BIVEC Open Lab y el desarrollo de su infraestructura digital.</p>
         <div class="director-links">
           <a class="chip-link" href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener">ORCID 0009-0001-3526-946X ↗</a>
           <a class="chip-link" href="https://zenodo.org/records/25072172" target="_blank" rel="noopener">Publicaciones en Zenodo ↗</a>
