@@ -3,24 +3,61 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Libro Mayor de Impacto Abierto — BIVEC Open Lab</title>
-  <meta name="description" content="Contabilidad pública y auditable del valor comercial equivalente liberado en acceso abierto mediante instrumentos psicométricos de BIVEC Open Lab en Latinoamérica.">
+  <title>Impacto Abierto en Psicometría | BIVEC Open Lab</title>
+  <meta name="description" content="Contabilidad pública y auditable del valor comercial equivalente liberado en acceso abierto mediante instrumentos psicométricos de BIVEC Open Lab en Latinoamérica y España.">
+  <link rel="canonical" href="https://somosbivec.com/impacto/">
+  <link rel="alternate" hreflang="es" href="https://somosbivec.com/impacto/">
+  <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/impacto/">
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale" content="es_LA">
   <meta property="og:site_name" content="BIVEC Open Lab">
-  <meta property="og:title" content="Libro Mayor de Impacto Abierto — BIVEC Open Lab">
+  <meta property="og:title" content="Impacto Abierto en Psicometría | BIVEC Open Lab">
   <meta property="og:description" content="Transparencia metodológica, protocolos válidos en tiempo real, calculadora de costo evitado para facultades y registro abierto de adopciones.">
   <meta property="og:url" content="https://somosbivec.com/impacto/">
-  <link rel="canonical" href="https://somosbivec.com/impacto/">
+  <meta property="og:image" content="https://somosbivec.com/og-bivec.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Impacto Abierto en Psicometría | BIVEC Open Lab">
+  <meta name="twitter:description" content="Libro Mayor público y calculadora de costo comercial evitado en psicometría abierta.">
+  <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Libro Mayor de Impacto Abierto — BIVEC Open Lab",
+        "url": "https://somosbivec.com/impacto/",
+        "inLanguage": "es"
+      },
+      {
+        "@type": "Dataset",
+        "name": "Libro Mayor de Impacto en Psicometría Abierta (BIVEC Open Lab)",
+        "description": "Registro público y auditable de protocolos psicométricos válidos y adopciones institucionales de acceso abierto en Hispanoamérica.",
+        "url": "https://somosbivec.com/impacto/",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "creator": { "@type": "Organization", "name": "BIVEC Open Lab" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "BIVEC Open Lab", "item": "https://somosbivec.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Impacto Abierto", "item": "https://somosbivec.com/impacto/" }
+        ]
+      }
+    ]
+  }
+  </script>
   <style>
     :root {
-      --bg:#f8fafc; --surface:#ffffff; --subtle:#f1f5f9; --ink:#0f172a; --muted:#64748b;
-      --line:rgba(15,23,42,0.08); --line-strong:rgba(15,23,42,0.14);
-      --accent:#1e3a5f; --accent-h:#152b47; --accent-soft:#eef3f8; --ok:#15803d; --warn:#b45309;
+      --bg:#FAF9F6; --surface:#FFFFFF; --subtle:#F3F1EC; --ink:#102033; --muted:#526071;
+      --line:rgba(16,32,51,0.09); --line-strong:rgba(16,32,51,0.16);
+      --accent:#16324F; --accent-h:#0E233A; --accent-soft:#ECF2F8; --signal:#C85A17; --signal-soft:#FDF3EC; --signal-line:rgba(200,90,23,0.24); --ok:#0F766E; --warn:#b45309;
     }
     * { box-sizing:border-box; }
     body { margin:0; background:var(--bg); color:var(--ink); font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.58; -webkit-font-smoothing:antialiased; }
@@ -28,10 +65,13 @@
     button { -webkit-tap-highlight-color:transparent; }
     a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline:none; }
 
-    header { position:sticky; top:0; z-index:30; height:56px; padding:0 1.25rem; border-bottom:1px solid var(--line); background:rgba(255,255,255,0.92); backdrop-filter:saturate(180%) blur(12px); -webkit-backdrop-filter:saturate(180%) blur(12px); }
-    .head-in { max-width:1040px; height:100%; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
-    .brand { display:inline-flex; align-items:center; font-weight:700; font-size:0.96rem; letter-spacing:-0.015em; color:var(--accent); }
-    .brand span { font-weight:400; color:var(--muted); margin-left:0.28rem; }
+    header { position:sticky; top:0; z-index:30; height:59px; padding:0 1.25rem; border-top:3px solid var(--accent); border-bottom:1px solid var(--line); background:rgba(250,249,246,0.92); backdrop-filter:saturate(180%) blur(12px); -webkit-backdrop-filter:saturate(180%) blur(12px); }
+    header::before { content:""; position:absolute; top:-3px; right:0; width:34%; height:3px; background:var(--signal); }
+    .head-in { max-width:1060px; height:100%; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+    .brand { display:inline-flex; align-items:center; gap:0.5rem; }
+    .brand-parent { font-weight:800; font-size:0.95rem; letter-spacing:0.04em; color:var(--ink); }
+    .brand-sep { width:1px; height:14px; background:var(--line-strong); }
+    .brand-arm { font-weight:600; font-size:0.88rem; color:var(--signal); letter-spacing:-0.01em; }
     nav { display:flex; align-items:center; gap:1.25rem; font-size:0.85rem; color:var(--muted); }
     nav a { white-space:nowrap; font-weight:500; transition:color 0.14s; }
     nav a.active { color:var(--accent); font-weight:600; }
@@ -133,7 +173,18 @@
 
 <header>
   <div class="head-in">
-    <a class="brand" href="../">BIVEC <span>Open Lab</span></a>
+    <a class="brand" href="../" aria-label="BIVEC Open Lab — Inicio">
+      <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <rect width="28" height="28" rx="7" fill="#102033"/>
+        <path d="M9.5 11.5L19 9.2M10.2 13.8L16.2 19.6M19.2 11.2L17.4 18.6" stroke="#64748B" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="9.2" cy="11.8" r="2.8" fill="#FAF9F6"/>
+        <circle cx="16.8" cy="20.2" r="2.5" fill="#0F766E"/>
+        <circle cx="19.5" cy="9.0" r="2.7" fill="#C85A17"/>
+      </svg>
+      <span class="brand-parent">BIVEC</span>
+      <span class="brand-sep" aria-hidden="true"></span>
+      <span class="brand-arm">Open Lab</span>
+    </a>
     <nav>
       <a href="../evaluacion/">Evaluación</a>
       <a class="nav-hide-sm" href="../test-big-five-es/recursos.html">Documentación</a>
