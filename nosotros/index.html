@@ -46,21 +46,28 @@
           "founder": {
             "@type": "Person",
             "name": "Jaime Alexander Imbaquingo Castro",
+            "alternateName": "Alexander Imbaquingo",
+            "url": "https://alexandericastro.github.io/",
             "jobTitle": "Fundador y dirección científica",
-            "alumniOf": {
-              "@type": "CollegeOrUniversity",
-              "name": "FLACSO"
-            },
+            "alumniOf": [
+              { "@type": "CollegeOrUniversity", "name": "FLACSO Ecuador" },
+              { "@type": "CollegeOrUniversity", "name": "Universidad Estatal de Milagro (UNEMI)" },
+              { "@type": "CollegeOrUniversity", "name": "Universidad Técnica del Norte (UTN)" }
+            ],
             "knowsAbout": [
               "Psicometría aplicada",
-              "Psicología",
-              "Análisis de redes y comportamiento colectivo",
-              "Ciencia de datos",
-              "Diseño de producto y experiencia de usuario",
-              "Ciencia abierta"
+              "Psicología clínica",
+              "UX Research en tecnología",
+              "Análisis de redes y Big Data",
+              "Sistemas MEAL y ciencia abierta"
             ],
             "sameAs": [
+              "https://alexandericastro.github.io/",
+              "https://scholar.google.com/citations?user=mNEt-mgAAAAJ",
               "https://orcid.org/0009-0001-3526-946X",
+              "https://www.researchgate.net/profile/Jaime-Alexander-Imbaquingo-Castro",
+              "https://www.linkedin.com/in/jaimealexanderimbaquingocastro/",
+              "https://github.com/alexandericastro",
               "https://github.com/bivecglobal",
               "https://zenodo.org/records/25072172"
             ]
@@ -187,20 +194,30 @@
     }
     .scope-note strong { color: var(--ink); }
 
-    .story-list { display: flex; flex-direction: column; gap: 0.9rem; margin-top: 1.35rem; }
+    .story-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; margin-top: 1.35rem; }
     .story-item {
-      display: grid; grid-template-columns: 112px 1fr; gap: 1rem; align-items: start;
-      padding: 1.05rem 1.15rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      display: flex; flex-direction: column; gap: 0.45rem;
+      padding: 1.1rem 1.2rem; background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
     }
     .story-year {
-      font-size: 0.76rem; font-weight: 600; color: var(--brand); letter-spacing: 0.01em;
+      font-size: 0.74rem; font-weight: 600; color: var(--brand); letter-spacing: 0.01em;
       background: #F1F5F9; border: 1px solid var(--line); border-radius: 999px;
-      padding: 0.24rem 0.65rem; text-align: center; width: fit-content; white-space: nowrap;
+      padding: 0.22rem 0.65rem; width: fit-content; white-space: nowrap;
     }
-    .story-item h3 { font-size: 0.96rem; font-weight: 600; margin: 0 0 0.3rem; color: var(--ink); letter-spacing: -0.01em; }
-    .story-item p { margin: 0; font-size: 0.88rem; color: var(--muted); line-height: 1.62; max-width: none; }
-    @media (max-width: 600px) {
-      .story-item { grid-template-columns: 1fr; gap: 0.55rem; padding: 0.95rem 1rem; }
+    .story-item h3 { font-size: 0.95rem; font-weight: 600; margin: 0.1rem 0 0; color: var(--ink); letter-spacing: -0.01em; }
+    .story-item p { margin: 0; font-size: 0.87rem; color: var(--muted); line-height: 1.58; max-width: none; }
+    .pillar-ic {
+      width: 34px; height: 34px; border-radius: 9px; margin-bottom: 0.7rem;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: #F1F5F9; color: var(--brand); border: 1px solid var(--line);
+    }
+    .cred-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin-top: 1rem; }
+    .cred-card { background: var(--subtle); border: 1px solid var(--line); border-radius: 12px; padding: 0.85rem 0.95rem; }
+    .cred-card strong { display: block; font-size: 0.84rem; color: var(--ink); line-height: 1.35; margin-bottom: 0.22rem; }
+    .cred-card span { display: block; font-size: 0.77rem; color: var(--muted); line-height: 1.4; }
+    @media (max-width: 720px) {
+      .story-list { grid-template-columns: 1fr; }
+      .cred-grid { grid-template-columns: 1fr; }
     }
 
     /* FOOTER INSTITUCIONAL 3 COLUMNAS */
@@ -269,80 +286,100 @@
 <script>(function(){try{if(localStorage.getItem("bivec:session")){var b=document.getElementById("navAccountBtn");if(b){b.classList.add("signed");b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span>';}}}catch(e){}var btn=document.getElementById("mobMenuBtn"),drw=document.getElementById("mobDrawer"),bg=document.getElementById("mobBackdrop");if(!btn||!drw||!bg)return;var drwHist=false,drwIgn=false;function setOpen(on,fromPop){btn.setAttribute("aria-expanded",on?"true":"false");btn.setAttribute("aria-label",on?"Cerrar menú":"Abrir menú");drw.hidden=!on;bg.hidden=!on;if(on&&!drwHist){try{history.pushState({mobMenu:true},"");drwHist=true;}catch(e){}}else if(!on&&drwHist){drwHist=false;if(!fromPop&&history.state&&history.state.mobMenu){drwIgn=true;try{history.back();}catch(e){drwIgn=false;}}}}window.addEventListener("popstate",function(){if(drwIgn){drwIgn=false;return;}if(!drw.hidden){setOpen(false,true);}});btn.addEventListener("click",function(){setOpen(drw.hidden);});bg.addEventListener("click",function(){setOpen(false);});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!drw.hidden)setOpen(false);});window.addEventListener("resize",function(){if(window.innerWidth>720&&!drw.hidden)setOpen(false);});})();</script>
 
 <main>
-  <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Acerca del laboratorio</span>
-  <h1>Ciencia abierta para democratizar la evaluación psicológica en español.</h1>
-  <p class="lead"><strong>BIVEC Open Lab</strong> es el laboratorio de psicometría abierta de <strong>BIVEC</strong>. Nace con una convicción sencilla: evaluar con rigor científico en Latinoamérica y España no debería depender de pagar licencias inaccesibles ni de recurrir a cuestionarios sin sustento.</p>
+  <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Acerca de BIVEC Open Lab</span>
+  <h1>Psicometría abierta, datos y software útil en español.</h1>
+  <p class="lead"><strong>BIVEC Open Lab</strong> es el laboratorio abierto de <strong>BIVEC</strong>. Construimos tests psicológicos validados, manuales técnicos con DOI y herramientas web gratuitas para que estudiantes, docentes, clínicos e investigadores en Latinoamérica y España evalúen con rigor y sin licencias inaccesibles.</p>
 
   <section class="sec">
-    <div class="sec-kicker">Por qué existimos</div>
-    <h2>Cerrar la brecha entre la psicometría cerrada y los tests sin validez</h2>
-    <p>En el mundo hispanohablante, estudiantes de tesis, docentes, psicólogos y equipos de investigación suelen enfrentarse a dos opciones extremas: editoriales comerciales cuyos costos por aplicación dificultan investigar en universidades públicas, o cuestionarios gratuitos en internet que carecen de baremos, confiabilidad documentada o archivos listos para análisis estadístico.</p>
-    <p>BIVEC Open Lab construye la tercera vía: <strong>instrumentos de dominio público adaptados al español</strong>, acompañados de manuales técnicos citables con DOI, plantillas en Excel, sintaxis reproducibles para SPSS y R, y una plataforma web gratuita que cuida la privacidad desde el primer clic.</p>
+    <div class="sec-kicker">Qué resolvemos</div>
+    <h2>Una alternativa abierta entre las licencias pagas y los tests sin sustento</h2>
+    <p>En español suele haber dos extremos: pruebas comerciales muy costosas para universidades públicas o consultorios pequeños, y cuestionarios gratuitos en internet sin baremos, sin confiabilidad publicada y sin archivos listos para análisis.</p>
+    <p>Aquí trabajamos en el punto medio: <strong>instrumentos de dominio público adaptados al español</strong>, con manual técnico citable, Excel sin macros, sintaxis para SPSS y una aplicación web pensada para celular y PC.</p>
 
     <div class="pillars">
       <div class="pillar">
+        <span class="pillar-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>
         <h3>Acceso abierto real</h3>
-        <p>Los manuales, claves de corrección, baremos y el código de evaluación se publican bajo licencia abierta <strong>CC BY-SA 4.0</strong>, verificables y citables en cualquier tesis o artículo.</p>
+        <p>Manuales, claves de corrección, baremos y código publicados bajo licencia <strong>CC BY-SA 4.0</strong>, listos para auditar y citar en tesis o artículos.</p>
       </div>
       <div class="pillar">
+        <span class="pillar-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
         <h3>Privacidad por diseño</h3>
-        <p>Nunca pedimos nombres completos, documentos de identidad ni correos electrónicos a quienes responden un test. Los cálculos se realizan con minimización estricta de datos y trazabilidad ética sin exponer identidades.</p>
+        <p>Nunca pedimos nombres completos, documentos de identidad ni correos a quienes responden. Cada protocolo mantiene trazabilidad ética con cero datos personales (0 PII).</p>
       </div>
       <div class="pillar">
-        <h3>Rigor psicométrico transparente</h3>
-        <p>Cada instrumento documenta su procedencia, consistencia interna (α de Cronbach y ω de McDonald), muestra normativa hispanohablante y controles automáticos de calidad de respuesta.</p>
+        <span class="pillar-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+        <h3>Rigor verificable</h3>
+        <p>Cada instrumento documenta su origen, consistencia interna (α de Cronbach y ω de McDonald), baremos hispanohablantes y controles automáticos de calidad de respuesta.</p>
       </div>
       <div class="pillar">
-        <h3>Construido con la comunidad</h3>
-        <p>Investigadores y tesistas de distintos países pueden aportar bases anónimas para ampliar los baremos locales y registrar sus publicaciones para recibir crédito público verificable.</p>
+        <span class="pillar-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+        <h3>Construido en comunidad</h3>
+        <p>Investigadores y tesistas pueden aportar matrices anonimizadas para ampliar los baremos regionales y registrar sus estudios con crédito público verificable.</p>
       </div>
     </div>
   </section>
 
   <section class="sec">
-    <div class="sec-kicker">Origen y evolución</div>
-    <h2>De la psicología aplicada a la infraestructura abierta de datos</h2>
-    <p>BIVEC no nació como una plataforma comercial aislada, sino como la convergencia de tres mundos que rara vez conversan entre sí en Latinoamérica: <strong>psicología, ciencia de datos y desarrollo de producto digital</strong>.</p>
+    <div class="sec-kicker">Historia del proyecto</div>
+    <h2>De MenteFM a BIVEC</h2>
+    <p>Este proyecto une psicología, análisis de datos y desarrollo de herramientas digitales prácticas. Así fue tomando forma paso a paso:</p>
     <div class="story-list">
       <div class="story-item">
         <span class="story-year">2020 · MenteFM</span>
-        <div>
-          <h3>Divulgación, comunidad y primeros pasos en tecnología</h3>
-          <p>El proyecto comenzó en pandemia con <strong>MenteFM</strong>, una iniciativa de divulgación y comunidades digitales en torno a la salud mental. Ese trabajo despertó una convicción práctica que rara vez se enseña en las facultades de psicología: combinar experiencia de usuario (UX), analítica web, posicionamiento y herramientas digitales para acercar recursos serios a miles de personas.</p>
-        </div>
+        <h3>Divulgación, comunidad y tecnología</h3>
+        <p>En pandemia nació <strong>MenteFM</strong>, un espacio de divulgación y comunidad digital sobre salud mental. Ahí empezó el aprendizaje autodidacta en experiencia de usuario (UX), analítica web, SEO y herramientas digitales aplicadas a la psicología.</p>
       </div>
       <div class="story-item">
-        <span class="story-year">Campo + FLACSO</span>
-        <div>
-          <h3>Herramientas propias, análisis de redes y Big Data</h3>
-          <p>En la práctica institucional y social —construyendo aplicaciones propias para agilizar evaluaciones y gestión de casos— quedó evidente la falta de herramientas ágiles y accesibles. La formación de posgrado en <strong>FLACSO</strong> (política, análisis de redes, sesgos, comportamiento colectivo y Big Data con Python e inteligencia artificial) terminó de unir el puente entre la comprensión de grupos humanos y el análisis cuantitativo riguroso.</p>
-        </div>
+        <span class="story-year">2022–2025 · Campo</span>
+        <h3>Herramientas propias para trabajo real</h3>
+        <p>En proyectos sociales y comunitarios surgieron utilidades web ligeras sin datos personales (0 PII) para simplificar registros y automatizar reportes técnicos. Ese trabajo mostró la urgencia de contar con software práctico y accesible en la región.</p>
+      </div>
+      <div class="story-item">
+        <span class="story-year">Marzo 2025 · FLACSO</span>
+        <h3>Redes, comportamiento colectivo y Big Data</h3>
+        <p>Con el inicio de la especialización en Política, Análisis de Redes y Big Data en <strong>FLACSO Ecuador</strong>, se integraron estadística reproducible (Python, R, SQL), estudio de sesgos e inteligencia artificial aplicada a la investigación social y psicológica.</p>
       </div>
       <div class="story-item">
         <span class="story-year">2026 · BIVEC</span>
-        <div>
-          <h3>Un legado verificable para Latinoamérica y España</h3>
-          <p><strong>BIVEC</strong> es la evolución de ese recorrido hacia un ecosistema interdisciplinario de investigación, datos y productos digitales. Su primera línea pública es <strong>BIVEC Open Lab</strong>: una serie abierta de instrumentos psicométricos en español con manuales técnicos, baremos regionales y código auditable para que estudiantes, clínicos e investigadores trabajen con estándar internacional sin barreras económicas.</p>
-        </div>
+        <h3>Nace BIVEC y BIVEC Open Lab</h3>
+        <p>MenteFM evolucionó hacia <strong>BIVEC</strong> para consolidar productos digitales basados en evidencia. Su primera línea pública es <strong>BIVEC Open Lab</strong>, creada para dejar un legado abierto, útil y verificable de psicometría en español.</p>
       </div>
     </div>
   </section>
 
   <section class="sec">
-    <div class="sec-kicker">Dirección científica y transparencia</div>
-    <h2>Quién respalda este proyecto</h2>
+    <div class="sec-kicker">Dirección científica y autoría</div>
+    <h2>Quién está detrás</h2>
     <div class="director-card">
       <div class="director-av" aria-hidden="true">JI</div>
       <div>
         <div class="director-name">Jaime Alexander Imbaquingo Castro</div>
         <div class="director-role">Fundador y dirección científica · BIVEC / BIVEC Open Lab</div>
-        <p style="margin-bottom:0.4rem;">Psicólogo e investigador con formación en análisis de redes, comportamiento colectivo y ciencia de datos (FLACSO). Trabaja en la intersección entre psicometría, análisis de datos, diseño de producto y tecnología abierta, coordinando la serie editorial de manuales psicométricos de BIVEC Open Lab y el desarrollo de su infraestructura digital.</p>
+        <p style="margin-bottom:0.4rem;">Psicólogo e investigador con perfil híbrido entre psicometría aplicada, UX Research, sistemas MEAL y ciencia de datos (Python, R, SQL). Coordina la serie de manuales psicométricos abiertos de BIVEC Open Lab y el diseño de su plataforma digital.</p>
         <div class="director-links">
-          <a class="chip-link" href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener">ORCID 0009-0001-3526-946X ↗</a>
-          <a class="chip-link" href="https://zenodo.org/records/25072172" target="_blank" rel="noopener">Publicaciones en Zenodo ↗</a>
-          <a class="chip-link" href="https://github.com/bivecglobal" target="_blank" rel="noopener">Código en GitHub ↗</a>
-          <a class="chip-link" href="mailto:somosbivec@gmail.com">somosbivec@gmail.com</a>
+          <a class="chip-link" href="https://alexandericastro.github.io/" target="_blank" rel="noopener">Sitio web personal ↗</a>
+          <a class="chip-link" href="https://scholar.google.com/citations?user=mNEt-mgAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a>
+          <a class="chip-link" href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener">ORCID ↗</a>
+          <a class="chip-link" href="https://www.researchgate.net/profile/Jaime-Alexander-Imbaquingo-Castro" target="_blank" rel="noopener">ResearchGate ↗</a>
+          <a class="chip-link" href="https://www.linkedin.com/in/jaimealexanderimbaquingocastro/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a class="chip-link" href="https://zenodo.org/records/25072172" target="_blank" rel="noopener">Zenodo ↗</a>
+          <a class="chip-link" href="https://github.com/bivecglobal" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
+      </div>
+    </div>
+    <div class="cred-grid" aria-label="Formación académica">
+      <div class="cred-card">
+        <strong>Especialización en Política, Análisis de Redes y Big Data</strong>
+        <span>FLACSO Ecuador · Desde marzo 2025 (en curso)</span>
+      </div>
+      <div class="cred-card">
+        <strong>Maestría en Psicología Clínica</strong>
+        <span>Mención Emergencias y Desastres · UNEMI (2026)</span>
+      </div>
+      <div class="cred-card">
+        <strong>Licenciatura en Psicología</strong>
+        <span>Universidad Técnica del Norte · UTN (2022)</span>
       </div>
     </div>
   </section>
