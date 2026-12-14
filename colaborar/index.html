@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Colaborar y registrar tesis | BIVEC Open Lab</title>
-  <meta name="description" content="Aporta datos anónimos para ampliar los baremos en español o registra tu tesis y estudio terminado para aparecer en los créditos públicos de BIVEC Open Lab." />
+  <meta name="description" content="Aporta datos anónimos verificados para los baremos en español (v2.0) o registra tu tesis terminada para aparecer en los créditos públicos de BIVEC Open Lab." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://somosbivec.com/colaborar/" />
   <link rel="alternate" hreflang="es" href="https://somosbivec.com/colaborar/" />
@@ -14,14 +14,14 @@
   <meta property="og:site_name" content="BIVEC Open Lab" />
   <meta property="og:locale" content="es_ES" />
   <meta property="og:title" content="Colaborar y registrar tesis | BIVEC Open Lab" />
-  <meta property="og:description" content="Envía bases anónimas para fortalecer los baremos hispanos y registra tu tesis meses después para recibir crédito público verificable." />
+  <meta property="og:description" content="Envía tu base anónima con comprobante verificable para tesis y vuelve al defenderla para recibir crédito público." />
   <meta property="og:url" content="https://somosbivec.com/colaborar/" />
   <meta property="og:image" content="https://somosbivec.com/og-bivec.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Colaborar y registrar tesis | BIVEC Open Lab" />
-  <meta name="twitter:description" content="Comparte datos anónimos con comprobante para tesis o registra tu investigación terminada en los créditos de BIVEC Open Lab." />
+  <meta name="twitter:description" content="Comparte datos anónimos con comprobante verificable o registra tu tesis terminada en BIVEC Open Lab." />
   <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
   <script type="application/ld+json">
   {
@@ -32,25 +32,25 @@
         "name": "Colaborar con BIVEC Open Lab",
         "url": "https://somosbivec.com/colaborar/",
         "inLanguage": "es",
-        "description": "Portal para aportar datos psicométricos anónimos y registrar tesis o investigaciones que utilizan instrumentos de BIVEC Open Lab."
+        "description": "Portal para aportar datos psicométricos anónimos con validación automática y registrar tesis o investigaciones que utilizan instrumentos de BIVEC Open Lab."
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "¿Puedo aportar datos hoy y registrar mi tesis cuando la defienda meses después?",
+            "name": "¿Cómo recibo crédito académico en la Edición v2.0 del Manual BF-ES?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Sí. Al enviar una base anónima hoy recibes un código comprobante único (por ejemplo, BIVEC-2026-8F4A). Cuando publiques o defiendas tu tesis meses después, regresas a la pestaña Registrar mi tesis, ingresas el enlace de tu repositorio universitario y tu código comprobante para aparecer en los créditos públicos."
+              "text": "Al subir tu archivo Excel o CSV anónimo, el navegador valida las 120 respuestas numéricas, elimina datos personales y el servidor emite un código comprobante verificable. Al defender o publicar tu tesis, vuelves con ese código y tu enlace universitario para figurar en Impacto Abierto y en los créditos oficiales del Manual v2.0."
             }
           },
           {
             "@type": "Question",
-            "name": "¿Qué ocurre si mi archivo Excel o CSV tiene columnas con nombres o correos?",
+            "name": "¿Qué ocurre si mi archivo tiene columnas con nombres o correos?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "El navegador detecta y elimina localmente cualquier columna identificable (nombre, apellido, correo, teléfono, documento) antes de enviar los datos, conservando únicamente respuestas numéricas e información demográfica agregada."
+              "text": "El navegador extrae únicamente las 120 respuestas numéricas (1 a 5) antes de enviar. Ningún nombre, correo ni documento sale de tu dispositivo."
             }
           }
         ]
@@ -71,202 +71,158 @@
   <script defer src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <style>
     :root {
-      --bg: #FFFFFF;
-      --surface: #FFFFFF;
-      --subtle: #F8FAFC;
-      --ink: #0F172A;
-      --muted: #475569;
-      --muted-2: #64748B;
-      --line: #E2E8F0;
-      --line-strong: #CBD5E1;
-      --brand: #142B47;
-      --brand-h: #0D1E33;
-      --brand-soft: #F1F5F9;
-      --ok: #0F766E;
-      --ok-soft: #ECFDF5;
-      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --bg:#FFFFFF; --surface:#FFFFFF; --subtle:#F8FAFC; --ink:#0F172A; --muted:#475569; --muted-2:#64748B;
+      --line:#E2E8F0; --line-strong:#CBD5E1;
+      --brand:#142B47; --brand-h:#0D1E33; --brand-soft:#F1F5F9;
+      --ok:#0F766E; --ok-soft:#ECFDF5; --err:#991B1B; --err-soft:#FEF2F2;
+      --font-sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+      --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
     }
-    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent !important; }
-    *:focus:not(:focus-visible) { outline: none !important; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--ink); line-height: 1.62; -webkit-font-smoothing: antialiased; }
-    a { color: inherit; text-decoration: none; }
-    a, button, summary, label { touch-action: manipulation; }
-    summary { user-select: none; -webkit-user-select: none; }
-    summary::-webkit-details-marker { display: none; }
+    *, *::before, *::after { box-sizing:border-box; -webkit-tap-highlight-color:transparent !important; }
+    *:focus:not(:focus-visible) { outline:none !important; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family:var(--font-sans); background:var(--bg); color:var(--ink); line-height:1.6; -webkit-font-smoothing:antialiased; }
+    a { color:inherit; text-decoration:none; }
+    a, button, summary, label { touch-action:manipulation; }
 
-    /* CABECERA UNIFICADA */
-    header { position: sticky; top: 0; z-index: 40; height: 60px; padding: 0 1.25rem; background: rgba(255,255,255,0.94); backdrop-filter: saturate(180%) blur(12px); -webkit-backdrop-filter: saturate(180%) blur(12px); border-bottom: 1px solid var(--line); }
-    .head-in { max-width: 1080px; height: 100%; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-    .brand { display: inline-flex; align-items: center; gap: 0.42rem; white-space: nowrap; flex-shrink: 0; }
-    .brand-parent { font-weight: 700; font-size: 0.98rem; letter-spacing: -0.025em; color: var(--ink); }
-    .brand-arm { font-weight: 400; font-size: 0.94rem; color: var(--muted-2); letter-spacing: -0.015em; }
-    .desk-nav { display: flex; align-items: center; gap: 1.5rem; font-size: 0.875rem; color: var(--muted); margin-left: auto; margin-right: 0.5rem; }
-    .desk-nav a { font-weight: 500; white-space: nowrap; transition: color 0.14s; }
-    .desk-nav a.active { color: var(--ink); font-weight: 600; }
-    @media (hover:hover) and (pointer:fine) { .desk-nav a:hover { color: var(--ink); } }
-    .head-actions { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
-    .nav-pill { display: inline-flex; align-items: center; justify-content: center; gap: 0.38rem; height: 36px; padding: 0 0.95rem; border-radius: 9px; white-space: nowrap; background: var(--brand); color: #fff !important; font-size: 0.83rem; font-weight: 600; transition: background 0.14s; }
-    .nav-pill.signed { background: var(--brand-soft); color: var(--brand) !important; border: 1px solid var(--line-strong); }
-    @media (hover:hover) and (pointer:fine) { .nav-pill:hover { background: var(--brand-h); } .nav-pill.signed:hover { background: #E2E8F0; } }
-    .menu-btn { display: none; width: 36px; height: 36px; padding: 0; border-radius: 9px; border: 1px solid var(--line); background: #fff; color: var(--ink); align-items: center; justify-content: center; cursor: pointer; }
-    .menu-lines { width: 16px; height: 10px; position: relative; display: block; }
-    .menu-lines span { position: absolute; left: 0; right: 0; height: 1.75px; border-radius: 2px; background: currentColor; transition: transform 0.18s ease, top 0.18s ease; }
-    .menu-lines span:first-child { top: 1px; }
-    .menu-lines span:last-child { top: 7px; }
-    .menu-btn[aria-expanded="true"] .menu-lines span:first-child { top: 4px; transform: rotate(45deg); }
-    .menu-btn[aria-expanded="true"] .menu-lines span:last-child { top: 4px; transform: rotate(-45deg); }
-    .mob-drawer { position: absolute; left: 0; right: 0; top: 60px; z-index: 41; background: #fff; border-bottom: 1px solid var(--line); box-shadow: 0 16px 36px -12px rgba(15,23,42,0.14); padding: 0.45rem 1rem 0.85rem; }
-    .mob-drawer[hidden], .mob-backdrop[hidden] { display: none; }
-    .mob-drawer-nav { display: flex; flex-direction: column; }
-    .mob-drawer-nav a { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 0.4rem; font-size: 0.94rem; font-weight: 500; color: var(--ink); }
-    .mob-drawer-nav a + a { border-top: 1px solid #F1F5F9; }
-    .mob-drawer-nav a.active { color: var(--brand); font-weight: 600; }
-    .mob-sub { font-size: 0.78rem; font-weight: 400; color: var(--muted-2); }
-    .mob-backdrop { position: fixed; inset: 60px 0 0 0; z-index: 35; background: rgba(15,23,42,0.24); backdrop-filter: blur(2px); }
+    /* CABECERA UNIFICADA 1:1 */
+    header { position:sticky; top:0; z-index:40; height:60px; padding:0 1.25rem; background:rgba(255,255,255,0.94); backdrop-filter:saturate(180%) blur(12px); -webkit-backdrop-filter:saturate(180%) blur(12px); border-bottom:1px solid var(--line); }
+    .head-in { max-width:1080px; height:100%; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+    .brand { display:inline-flex; align-items:center; gap:0.42rem; white-space:nowrap; flex-shrink:0; }
+    .brand-parent { font-weight:700; font-size:0.98rem; letter-spacing:-0.025em; color:var(--ink); }
+    .brand-arm { font-weight:400; font-size:0.94rem; color:var(--muted-2); letter-spacing:-0.015em; }
+    .desk-nav { display:flex; align-items:center; gap:1.5rem; font-size:0.875rem; color:var(--muted); margin-left:auto; margin-right:0.5rem; }
+    .desk-nav a { font-weight:500; white-space:nowrap; transition:color 0.14s; }
+    .desk-nav a.active { color:var(--ink); font-weight:600; }
+    @media (hover:hover) and (pointer:fine) { .desk-nav a:hover { color:var(--ink); } }
+    .head-actions { display:flex; align-items:center; gap:0.5rem; flex-shrink:0; }
+    .nav-pill { display:inline-flex; align-items:center; justify-content:center; gap:0.38rem; height:36px; padding:0 0.95rem; border-radius:9px; white-space:nowrap; background:var(--brand); color:#fff !important; font-size:0.83rem; font-weight:600; transition:background 0.14s; }
+    .nav-pill.signed { background:var(--brand-soft); color:var(--brand) !important; border:1px solid var(--line-strong); }
+    @media (hover:hover) and (pointer:fine) { .nav-pill:hover { background:var(--brand-h); } .nav-pill.signed:hover { background:#E2E8F0; } }
+    .menu-btn { display:none; width:36px; height:36px; padding:0; border-radius:9px; border:1px solid var(--line); background:#fff; color:var(--ink); align-items:center; justify-content:center; cursor:pointer; }
+    .menu-lines { width:16px; height:10px; position:relative; display:block; }
+    .menu-lines span { position:absolute; left:0; right:0; height:1.75px; border-radius:2px; background:currentColor; transition:transform 0.18s ease, top 0.18s ease; }
+    .menu-lines span:first-child { top:1px; }
+    .menu-lines span:last-child { top:7px; }
+    .menu-btn[aria-expanded="true"] .menu-lines span:first-child { top:4px; transform:rotate(45deg); }
+    .menu-btn[aria-expanded="true"] .menu-lines span:last-child { top:4px; transform:rotate(-45deg); }
+    .mob-drawer { position:absolute; left:0; right:0; top:60px; z-index:41; background:#fff; border-bottom:1px solid var(--line); box-shadow:0 16px 36px -12px rgba(15,23,42,0.14); padding:0.45rem 1rem 0.85rem; }
+    .mob-drawer[hidden], .mob-backdrop[hidden] { display:none; }
+    .mob-drawer-nav { display:flex; flex-direction:column; max-width:1080px; margin:0 auto; }
+    .mob-drawer-nav a { display:flex; align-items:center; justify-content:space-between; min-height:48px; padding:0 0.4rem; font-size:0.94rem; font-weight:500; color:var(--ink); }
+    .mob-drawer-nav a + a { border-top:1px solid #F1F5F9; }
+    .mob-drawer-nav a.active { color:var(--brand); font-weight:600; }
+    .mob-sub { font-size:0.78rem; font-weight:400; color:var(--muted-2); }
+    .mob-backdrop { position:fixed; inset:60px 0 0 0; z-index:35; background:rgba(15,23,42,0.24); backdrop-filter:blur(2px); }
 
-    main { max-width: 1080px; margin: 0 auto; padding: 3.25rem 1.25rem 4.75rem; }
-    .eyebrow {
-      display: inline-flex; align-items: center; gap: 0.45rem;
-      font-size: 0.78rem; font-weight: 500; color: var(--muted);
-      background: #fff; border: 1px solid var(--line);
-      padding: 0.28rem 0.78rem; border-radius: 999px; margin-bottom: 1.1rem;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-    }
-    .eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
-    h1 { font-size: clamp(1.85rem, 3.8vw, 2.45rem); font-weight: 600; line-height: 1.12; letter-spacing: -0.03em; margin: 0 0 0.9rem; color: var(--ink); }
-    .lead { font-size: clamp(0.98rem, 1.4vw, 1.05rem); color: var(--muted); max-width: 62ch; margin: 0 0 2rem; line-height: 1.65; }
+    main { max-width:860px; margin:0 auto; padding:3.25rem 1.25rem 4.75rem; }
+    .eyebrow { display:inline-flex; align-items:center; gap:0.45rem; font-size:0.78rem; font-weight:500; color:var(--muted); background:#fff; border:1px solid var(--line); padding:0.28rem 0.78rem; border-radius:999px; margin-bottom:1.05rem; box-shadow:0 1px 2px rgba(15,23,42,0.04); }
+    .eyebrow-dot { width:6px; height:6px; border-radius:50%; background:var(--ok); }
+    h1 { font-size:clamp(1.85rem, 3.8vw, 2.45rem); font-weight:600; letter-spacing:-0.03em; line-height:1.12; margin:0 0 0.65rem; color:var(--ink); }
+    .lead { font-size:1rem; color:var(--muted); line-height:1.64; margin:0 0 1.65rem; max-width:60ch; }
 
-    /* PESTAÑAS ESTILO SUITE */
-    .tabs {
-      display: inline-flex; background: var(--subtle); padding: 4px; border-radius: 11px;
-      border: 1px solid var(--line); margin-bottom: 1.5rem; gap: 4px; flex-wrap: wrap;
-    }
-    .tab-btn {
-      appearance: none; border: none; background: transparent; cursor: pointer;
-      font-family: inherit; font-size: 0.86rem; font-weight: 500; color: var(--muted);
-      padding: 0.56rem 1.05rem; border-radius: 8px; transition: all 0.14s;
-    }
-    .tab-btn:hover { color: var(--ink); }
-    .tab-btn.active { background: #fff; color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(15,23,42,0.08); }
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
+    /* TABS PRINCIPALES CLAROS */
+    .tabs { display:inline-flex; gap:0.3rem; background:var(--subtle); border:1px solid var(--line); padding:0.28rem; border-radius:12px; margin-bottom:1.35rem; }
+    .tab-btn { height:40px; padding:0 1.15rem; border:none; border-radius:9px; background:transparent; color:var(--muted); font:inherit; font-size:0.86rem; font-weight:600; cursor:pointer; transition:all 0.14s; }
+    .tab-btn.active { background:#fff; color:var(--ink); box-shadow:0 1px 3px rgba(15,23,42,0.09); }
+    .tab-panel { display:none; }
+    .tab-panel.active { display:block; }
 
-    .card {
-      background: #fff; border: 1px solid var(--line); border-radius: 16px;
-      padding: 1.75rem; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
-    }
-    .card h2 { font-size: 1.25rem; font-weight: 600; margin: 0 0 0.4rem; color: var(--ink); letter-spacing: -0.02em; }
-    .card-sub { font-size: 0.91rem; color: var(--muted); margin: 0 0 1.4rem; }
+    .card { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:1.6rem 1.7rem; box-shadow:0 1px 2px rgba(15,23,42,0.03); }
+    .card h2 { font-size:1.12rem; font-weight:600; letter-spacing:-0.018em; margin:0 0 0.35rem; color:var(--ink); }
+    .card-sub { font-size:0.88rem; color:var(--muted); margin:0 0 1.35rem; }
 
-    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-    .field { display: flex; flex-direction: column; gap: 0.35rem; }
-    .field.full { grid-column: 1 / -1; }
-    label { font-size: 0.82rem; font-weight: 600; color: var(--ink); }
-    .hint { font-size: 0.78rem; color: var(--muted); }
-    input[type="text"], input[type="email"], input[type="url"], input[type="number"], select {
-      width: 100%; height: 42px; padding: 0 0.82rem; border-radius: 9px;
-      border: 1px solid var(--line-strong); background: #fff; color: var(--ink);
-      font-family: inherit; font-size: 0.9rem; transition: border-color 0.14s, box-shadow 0.14s;
-    }
-    select {
-      appearance: none; -webkit-appearance: none; padding-right: 2.1rem; cursor: pointer;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
-      background-repeat: no-repeat; background-position: right 0.75rem center;
-    }
-    input:focus, select:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(20,43,71,0.10); }
-
+    /* DROPZONE ULTRA CLARA */
     .dropzone {
-      border: 1.5px dashed var(--line-strong); border-radius: 12px;
-      background: var(--subtle); padding: 1.35rem; text-align: center;
-      cursor: pointer; transition: border-color 0.15s, background 0.15s;
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.35rem;
+      padding:1.65rem 1.25rem; border:1.5px dashed var(--line-strong); border-radius:12px;
+      background:var(--subtle); text-align:center; cursor:pointer; transition:border-color 0.15s, background 0.15s;
     }
-    .dropzone:hover { border-color: var(--brand); background: var(--brand-soft); }
-    .dropzone strong { display: block; font-size: 0.9rem; font-weight: 600; color: var(--ink); margin-bottom: 0.2rem; }
-    .dropzone span { font-size: 0.8rem; color: var(--muted); }
+    .dropzone:hover, .dropzone.drag { border-color:var(--brand); background:#EEF2F7; }
+    .dropzone.ready { border-style:solid; border-color:rgba(15,118,110,0.4); background:var(--ok-soft); }
+    .dropzone.bad { border-style:solid; border-color:rgba(153,27,27,0.35); background:var(--err-soft); }
+    .dz-title { font-size:0.92rem; font-weight:600; color:var(--ink); }
+    .dz-sub { font-size:0.8rem; color:var(--muted); }
+    .dz-ok { color:var(--ok); font-weight:600; font-size:0.84rem; }
+    .dz-err { color:var(--err); font-weight:600; font-size:0.84rem; }
 
-    .privacy-badge {
-      display: flex; gap: 0.65rem; align-items: flex-start;
-      background: var(--subtle); border: 1px solid var(--line); border-radius: 10px;
-      padding: 0.9rem 1rem; font-size: 0.84rem; color: var(--muted); margin: 1.15rem 0;
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.95rem; margin:1.15rem 0; }
+    .field { display:flex; flex-direction:column; gap:0.35rem; }
+    .field.full { grid-column:1 / -1; }
+    .field label { font-size:0.82rem; font-weight:600; color:var(--ink); }
+    .field input {
+      height:42px; padding:0 0.85rem; border:1px solid var(--line-strong); border-radius:9px;
+      font:inherit; font-size:0.88rem; color:var(--ink); background:#fff; transition:border-color 0.14s;
     }
-    .privacy-badge svg { flex-shrink: 0; color: var(--ok); margin-top: 2px; }
-    .privacy-badge strong { color: var(--ink); }
+    .field input:focus { border-color:var(--brand); box-shadow:0 0 0 3px rgba(20,43,71,0.08); }
+    .hint { font-size:0.77rem; color:var(--muted-2); }
 
-    .btn-primary {
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
-      background: var(--brand); color: #fff; border: none; border-radius: 9px;
-      height: 44px; padding: 0 1.35rem; font-family: inherit; font-size: 0.89rem; font-weight: 600;
-      cursor: pointer; transition: background 0.14s;
-    }
-    .btn-primary:hover { background: var(--brand-h); }
-    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-sec {
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
-      background: #fff; color: var(--ink); border: 1px solid var(--line-strong);
-      border-radius: 9px; height: 42px; padding: 0 1rem; font-family: inherit; font-size: 0.85rem; font-weight: 600;
-      cursor: pointer; transition: background 0.14s;
-    }
-    .btn-sec:hover { background: var(--subtle); }
+    /* PILLS DE SELECCION (SIN DESPLEGABLES NATIVOS) */
+    .pill-row { display:flex; flex-wrap:wrap; gap:0.4rem; }
+    .opt-pill { height:36px; padding:0 0.85rem; border-radius:9px; border:1px solid var(--line-strong); background:#fff; color:var(--muted); font:inherit; font-size:0.82rem; font-weight:600; cursor:pointer; transition:all 0.14s; }
+    .opt-pill.active { background:var(--brand); border-color:var(--brand); color:#fff; }
 
-    .status-box {
-      display: none; margin-top: 1.15rem; padding: 1.1rem 1.25rem; border-radius: 12px;
-      border: 1px solid rgba(15,118,110,0.22); background: var(--ok-soft); color: var(--ink); font-size: 0.88rem;
+    .chk-row { display:flex; align-items:flex-start; gap:0.6rem; font-size:0.84rem; color:var(--muted); margin:1rem 0 1.2rem; cursor:pointer; }
+    .chk-row input { width:17px; height:17px; margin-top:2px; accent-color:var(--brand); flex-shrink:0; }
+
+    .btn { height:44px; padding:0 1.25rem; border-radius:10px; border:1px solid var(--brand); background:var(--brand); color:#fff; font:inherit; font-size:0.89rem; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:0.45rem; transition:background 0.14s; }
+    .btn:disabled { opacity:0.55; cursor:not-allowed; }
+    .btn-soft { background:#fff; color:var(--ink); border-color:var(--line-strong); }
+    .btn-sm { height:38px; padding:0 0.95rem; font-size:0.82rem; border-radius:9px; }
+    @media (hover:hover) and (pointer:fine) { .btn:hover:not(:disabled) { background:var(--brand-h); } .btn-soft:hover:not(:disabled) { background:var(--subtle); border-color:#94A3B8; } }
+
+    /* CONFIRMACION + COMPROBANTE VERIFICABLE */
+    .receipt-card {
+      display:none; margin-top:1.25rem; padding:1.3rem 1.4rem;
+      background:var(--ok-soft); border:1px solid rgba(15,118,110,0.28); border-radius:14px;
     }
-    .status-box.err { border-color: rgba(180,35,24,0.28); background: #FEF3F2; color: #7A271A; }
+    .receipt-card.show { display:block; }
+    .receipt-head { display:flex; align-items:center; gap:0.5rem; font-size:0.96rem; font-weight:700; color:#065f46; margin:0 0 0.5rem; }
     .receipt-code {
-      display: inline-block; font-family: var(--font-mono); font-weight: 700; font-size: 0.98rem;
-      background: #fff; color: var(--brand); border: 1px solid var(--line-strong);
-      padding: 0.3rem 0.72rem; border-radius: 7px; margin: 0.5rem 0;
+      display:inline-block; font-family:var(--font-mono); font-size:1.05rem; font-weight:700;
+      color:var(--brand); background:#fff; border:1px solid rgba(20,43,71,0.18);
+      padding:0.32rem 0.72rem; border-radius:8px; margin:0.35rem 0 0.6rem;
     }
+    .receipt-meta { font-size:0.83rem; color:#1e3a3a; line-height:1.6; margin:0 0 0.95rem; }
+    .receipt-hash { font-family:var(--font-mono); font-size:0.73rem; color:#475569; word-break:break-all; }
+    .receipt-acts { display:flex; flex-wrap:wrap; gap:0.55rem; }
 
-    /* CITACIÓN APA UNIFICADA CON RECURSOS.HTML (SIN BORDE LATERAL GRUESO) */
-    .cite-card {
-      margin-top: 2rem; background: #fff; border: 1px solid var(--line);
-      border-radius: 16px; padding: 1.65rem 1.75rem;
-    }
-    .cite-card h2 { font-size: 1.14rem; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 0.35rem; color: var(--ink); }
-    .cite-box {
-      background: var(--subtle); border: 1px solid var(--line); border-radius: 10px;
-      padding: 1rem 1.15rem; font-size: 0.87rem; color: var(--ink); line-height: 1.62;
-      margin: 0.9rem 0 1rem;
-    }
-    .cite-acts { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
+    .msg-box { display:none; margin-top:1rem; padding:0.9rem 1rem; border-radius:10px; font-size:0.85rem; line-height:1.55; }
+    .msg-box.ok { display:block; background:var(--ok-soft); border:1px solid rgba(15,118,110,0.28); color:#065f46; }
+    .msg-box.err { display:block; background:var(--err-soft); border:1px solid rgba(153,27,27,0.25); color:var(--err); }
 
-    /* FOOTER INSTITUCIONAL 3 COLUMNAS */
-    .site-footer { border-top: 1px solid var(--line); background: #fff; padding: 3rem 1.25rem 2rem; font-size: 0.84rem; color: var(--muted); }
-    .foot-in { max-width: 1080px; margin: 0 auto; }
-    .foot-grid { display: grid; grid-template-columns: 1.55fr repeat(3, minmax(130px, 1fr)); gap: 2rem 2.25rem; padding-bottom: 2.2rem; }
-    .foot-about p { margin: 0.65rem 0 0.7rem; max-width: 34ch; font-size: 0.84rem; color: var(--muted); line-height: 1.58; }
-    .foot-mail { font-size: 0.82rem; font-weight: 500; color: var(--brand); }
-    .foot-mail:hover { text-decoration: underline; text-underline-offset: 3px; }
-    .foot-col { display: flex; flex-direction: column; gap: 0.55rem; }
-    .foot-col h4 { margin: 0 0 0.25rem; font-size: 0.78rem; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
-    .foot-col a { display: inline-flex; align-items: center; gap: 0.38rem; color: var(--muted); font-size: 0.84rem; transition: color 0.14s; width: fit-content; }
-    @media (hover:hover) and (pointer:fine) { .foot-col a:hover { color: var(--ink); } }
-    .foot-bottom { padding-top: 1.25rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.65rem; font-size: 0.78rem; color: var(--muted-2); }
+    /* CITACION APA 7 */
+    .cite-box { margin-top:1.75rem; background:var(--subtle); border:1px solid var(--line); border-radius:14px; padding:1.25rem 1.35rem; }
+    .cite-box h3 { font-size:0.92rem; font-weight:600; color:var(--ink); margin:0 0 0.5rem; }
+    .cite-text { font-size:0.84rem; color:var(--muted); line-height:1.6; margin:0 0 0.8rem; word-break:break-word; }
 
-    @media (max-width: 820px) { .foot-grid { grid-template-columns: 1fr 1fr; } .foot-about { grid-column: 1 / -1; } }
+    /* FOOTER UNIFICADO */
+    .site-footer { border-top:1px solid var(--line); background:#fff; padding:3rem 1.25rem 2rem; font-size:0.84rem; color:var(--muted); }
+    .foot-in { max-width:1080px; margin:0 auto; }
+    .foot-grid { display:grid; grid-template-columns:1.55fr repeat(3, minmax(130px, 1fr)); gap:2rem 2.25rem; padding-bottom:2.2rem; }
+    .foot-about p { margin:0.65rem 0 0.7rem; max-width:34ch; font-size:0.84rem; color:var(--muted); line-height:1.58; }
+    .foot-mail { font-size:0.82rem; font-weight:500; color:var(--brand); }
+    .foot-mail:hover { text-decoration:underline; text-underline-offset:3px; }
+    .foot-col { display:flex; flex-direction:column; gap:0.55rem; }
+    .foot-col h4 { margin:0 0 0.25rem; font-size:0.78rem; font-weight:600; color:var(--ink); }
+    .foot-col a { display:inline-flex; align-items:center; gap:0.38rem; color:var(--muted); font-size:0.84rem; width:fit-content; transition:color 0.14s; }
+    @media (hover:hover) and (pointer:fine) { .foot-col a:hover { color:var(--ink); } }
+    .foot-bottom { padding-top:1.25rem; border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.65rem; font-size:0.78rem; color:var(--muted-2); }
+
+    @media (max-width: 820px) { .foot-grid { grid-template-columns:1fr 1fr; } .foot-about { grid-column:1 / -1; } }
     @media (max-width: 720px) {
-      header { padding: 0 0.95rem; }
-      .desk-nav { display: none; }
-      .menu-btn { display: inline-flex; width: 34px; height: 34px; }
-      .brand-parent { font-size: 0.93rem; }
-      .brand-arm { font-size: 0.88rem; }
-      .nav-pill { height: 34px; padding: 0 0.78rem; font-size: 0.8rem; }
-      main { padding: 2.25rem 1rem 3.5rem; }
-      .form-grid { grid-template-columns: 1fr; }
-      .card, .cite-card { padding: 1.3rem; }
-      .tabs { width: 100%; }
-      .tab-btn { flex: 1; text-align: center; font-size: 0.83rem; padding: 0.55rem 0.6rem; }
-      .cite-acts { flex-direction: column; align-items: stretch; }
-      .btn-primary, .btn-sec { width: 100%; }
-    }
-    @media (max-width: 520px) {
-      .site-footer { padding: 2.2rem 1rem 1.75rem; }
-      .foot-grid { gap: 1.6rem 1.25rem; }
-      .foot-bottom { flex-direction: column; align-items: flex-start; }
+      header { padding:0 0.95rem; }
+      .desk-nav { display:none; }
+      .menu-btn { display:inline-flex; width:34px; height:34px; }
+      .nav-pill { height:34px; padding:0 0.78rem; font-size:0.81rem; }
+      .brand-parent { font-size:0.94rem; }
+      .brand-arm { font-size:0.9rem; }
+      main { padding:2.25rem 1rem 3.5rem; }
+      .tabs { display:grid; grid-template-columns:1fr 1fr; width:100%; }
+      .card { padding:1.25rem 1.1rem; }
+      .form-grid { grid-template-columns:1fr; }
+      .btn { width:100%; }
+      .receipt-acts .btn-sm { width:100%; }
     }
   </style>
 </head>
@@ -295,158 +251,140 @@
     <nav class="mob-drawer-nav" aria-label="Navegación móvil">
       <a href="../evaluacion/"><span>Tests</span><span class="mob-sub">Catálogo abierto</span></a>
       <a class="active" href="./"><span>Colaborar</span><span class="mob-sub">Datos y tesis</span></a>
-      <a href="../impacto/"><span>Impacto</span><span class="mob-sub">Registro en vivo</span></a>
+      <a href="../impacto/"><span>Impacto</span><span class="mob-sub">Datos y alcance</span></a>
       <a href="../nosotros/"><span>Nosotros</span><span class="mob-sub">Misión y ética</span></a>
     </nav>
   </div>
 </header>
 <div id="mobBackdrop" class="mob-backdrop" hidden></div>
-<script>(function(){try{if(localStorage.getItem("bivec:session")){var b=document.getElementById("navAccountBtn");if(b){b.classList.add("signed");b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span>';}}}catch(e){}var btn=document.getElementById("mobMenuBtn"),drw=document.getElementById("mobDrawer"),bg=document.getElementById("mobBackdrop");if(!btn||!drw||!bg)return;function setOpen(on){btn.setAttribute("aria-expanded",on?"true":"false");btn.setAttribute("aria-label",on?"Cerrar menú":"Abrir menú");drw.hidden=!on;bg.hidden=!on;}btn.addEventListener("click",function(){setOpen(drw.hidden);});bg.addEventListener("click",function(){setOpen(false);});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!drw.hidden)setOpen(false);});window.addEventListener("resize",function(){if(window.innerWidth>720&&!drw.hidden)setOpen(false);});})();</script>
+<script>(function(){try{if(localStorage.getItem("bivec:session")){var b=document.getElementById("navAccountBtn");if(b){b.classList.add("signed");b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span>';}}}catch(e){}var btn=document.getElementById("mobMenuBtn"),drw=document.getElementById("mobDrawer"),bg=document.getElementById("mobBackdrop");if(!btn||!drw||!bg)return;var drwHist=false,drwIgn=false;function setOpen(on,fromPop){btn.setAttribute("aria-expanded",on?"true":"false");btn.setAttribute("aria-label",on?"Cerrar menú":"Abrir menú");drw.hidden=!on;bg.hidden=!on;if(on&&!drwHist){try{history.pushState({mobMenu:true},"");drwHist=true;}catch(e){}}else if(!on&&drwHist){drwHist=false;if(!fromPop&&history.state&&history.state.mobMenu){drwIgn=true;try{history.back();}catch(e){drwIgn=false;}}}}window.addEventListener("popstate",function(){if(drwIgn){drwIgn=false;return;}if(!drw.hidden){setOpen(false,true);}});btn.addEventListener("click",function(){setOpen(drw.hidden);});bg.addEventListener("click",function(){setOpen(false);});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!drw.hidden)setOpen(false);});window.addEventListener("resize",function(){if(window.innerWidth>720&&!drw.hidden)setOpen(false);});})();</script>
 
 <main>
-  <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Comunidad e investigación abierta</span>
-  <h1>¿Usaste BIVEC en tu tesis, cátedra o estudio?</h1>
-  <p class="lead">Puedes aportar tus datos anónimos hoy para mejorar las normas de tu país, sin crear cuenta, y volver meses después cuando publiques tu tesis para enlazarla en los créditos públicos.</p>
-
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0.75rem;margin:0 0 1.6rem;">
-    <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:0.9rem 1rem;">
-      <div style="font-size:0.72rem;font-weight:700;color:#142B47;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.25rem;">Paso 1 · En tu recolección</div>
-      <div style="font-size:0.84rem;color:#475569;line-height:1.5;">Incluye el consentimiento informado (Anexo 3 CEISH/IRB) para uso estadístico anónimo.</div>
-    </div>
-    <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:0.9rem 1rem;">
-      <div style="font-size:0.72rem;font-weight:700;color:#142B47;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.25rem;">Paso 2 · Aporte 0 PII</div>
-      <div style="font-size:0.84rem;color:#475569;line-height:1.5;">Sube tu matriz y recibe un comprobante verificable (<code>BIVEC-2026-XXXX</code>) para tus anexos.</div>
-    </div>
-    <div style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:0.9rem 1rem;">
-      <div style="font-size:0.72rem;font-weight:700;color:#142B47;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.25rem;">Paso 3 · Crédito en Manual v2.0</div>
-      <div style="font-size:0.84rem;color:#475569;line-height:1.5;">Al defender o publicar tu tesis, vincula tu enlace DSpace/ORCID para figurar en los créditos oficiales en Zenodo.</div>
-    </div>
-  </div>
+  <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Consorcio normativo abierto</span>
+  <h1>Aporta datos o registra tu tesis</h1>
+  <p class="lead">Sube tus respuestas anónimas hoy para fortalecer los baremos de tu país (v2.0) y guarda tu comprobante. Cuando defiendas tu tesis, vuelve con ese código para figurar en los créditos públicos.</p>
 
   <div class="tabs" role="tablist" aria-label="Formas de colaborar">
-    <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="datos">1. Aportar datos hoy</button>
-    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tesis">2. Registrar mi tesis</button>
+    <button type="button" id="tabBtnDatos" class="tab-btn active" role="tab" aria-selected="true" onclick="openTab('datos')">1. Aportar datos</button>
+    <button type="button" id="tabBtnTesis" class="tab-btn" role="tab" aria-selected="false" onclick="openTab('tesis')">2. Registrar mi tesis</button>
   </div>
 
-  <!-- PESTAÑA 1: APORTAR DATOS ANÓNIMOS -->
+  <!-- TAB 1: APORTAR DATOS VERIFICADOS A /api/contribute -->
   <section id="tab-datos" class="tab-panel active">
     <div class="card">
-      <h2>Envía tu base de respuestas anónima</h2>
-      <p class="card-sub">Aceptamos archivos <strong>.xlsx, .xls o .csv</strong> con cualquier estructura de columnas. Tu navegador limpia automáticamente nombres, correos o documentos antes de enviar.</p>
+      <h2>Sube tu archivo Excel o CSV</h2>
+      <p class="card-sub">Tu navegador extrae únicamente las 120 respuestas numéricas (1–5) y descarta nombres, correos o documentos antes de enviar.</p>
 
       <form id="dataForm">
+        <input id="dHp" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true">
+        <label id="dropZone" class="dropzone" for="dFile">
+          <strong id="dzTitle" class="dz-title">Toca o arrastra tu archivo .xlsx o .csv</strong>
+          <span id="dzSub" class="dz-sub">Compatible con el Excel de BIVEC Suite, SPSS o Google Forms (máx. 5 MB)</span>
+          <input id="dFile" type="file" accept=".csv,.xlsx,.xls,text/csv" style="display:none;" />
+        </label>
+
         <div class="form-grid">
           <div class="field">
-            <label for="dInst">Instrumento aplicado</label>
-            <select id="dInst" required>
-              <option value="BF-ES">Test Big Five (BF-ES · 120 ítems)</option>
-              <option value="OTRO">Otro instrumento / validación en curso</option>
-            </select>
-          </div>
-          <div class="field">
             <label for="dCountry">País de la muestra</label>
-            <input id="dCountry" type="text" placeholder="Ej. México, Colombia, Ecuador, España..." required />
+            <input id="dCountry" list="countryList" type="text" placeholder="Ej. México, Colombia, Ecuador, España" required />
+            <datalist id="countryList">
+              <option value="México"></option><option value="Colombia"></option><option value="Ecuador"></option>
+              <option value="Perú"></option><option value="Argentina"></option><option value="Chile"></option>
+              <option value="España"></option><option value="Bolivia"></option><option value="Venezuela"></option>
+              <option value="Uruguay"></option><option value="Paraguay"></option><option value="Guatemala"></option>
+              <option value="Costa Rica"></option><option value="Panamá"></option><option value="Honduras"></option>
+              <option value="Rep. Dominicana"></option>
+            </datalist>
           </div>
           <div class="field">
             <label for="dOrg">Universidad o institución (opcional)</label>
-            <input id="dOrg" type="text" placeholder="Ej. UNAM, UBA, UTN, UCM..." />
-          </div>
-          <div class="field">
-            <label for="dEmail">Correo para avisarte del nuevo manual (opcional)</label>
-            <input id="dEmail" type="email" placeholder="tu@universidad.edu" />
+            <input id="dOrg" type="text" maxlength="110" placeholder="Ej. UNAM, PUCE, UNMSM, UCM" />
           </div>
           <div class="field full">
-            <label for="dFile">Archivo de respuestas (.xlsx o .csv)</label>
-            <label class="dropzone" for="dFile">
-              <strong id="dFileLabel">Haz clic o arrastra tu archivo Excel / CSV aquí</strong>
-              <span>Se limpia localmente en tu navegador · Máximo 5 MB</span>
-              <input id="dFile" type="file" accept=".csv,.xlsx,.xls" style="display:none;" required />
-            </label>
-            <div id="dPreview" class="hint" style="margin-top:0.25rem;"></div>
+            <label for="dRef">Nombre breve del estudio o año (opcional)</label>
+            <input id="dRef" type="text" maxlength="100" placeholder="Ej. Tesis Psicología 2026" />
           </div>
         </div>
 
-        <div class="privacy-badge">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
-          <div><strong>Protección automática:</strong> antes de subir, descartamos columnas como <em>nombre, apellido, email, correo, teléfono, cédula o DNI</em>. Al enviar, recibirás un <strong>código comprobante</strong> que puedes guardar para enlazar tu tesis cuando la termines.</div>
-        </div>
+        <label class="chk-row">
+          <input type="checkbox" id="dConsent" required />
+          <span>Confirmo que estas respuestas son anónimas, cuentan con consentimiento informado y autorizo su uso estadístico abierto (CC BY-SA 4.0).</span>
+        </label>
 
-        <button id="dSubmit" type="submit" class="btn-primary">Enviar datos anónimos y generar comprobante</button>
+        <button type="submit" id="dSubmit" class="btn">Enviar datos anónimos</button>
+        <div id="dErr" class="msg-box"></div>
       </form>
 
-      <div id="dStatus" class="status-box" role="status"></div>
+      <!-- COMPROBANTE REAL VERIFICADO POR CLOUDFLARE D1 + RECORDATORIO .ICS -->
+      <div id="receiptCard" class="receipt-card" role="status" aria-live="polite">
+        <div class="receipt-head">✓ Aporte verificado y guardado</div>
+        <div id="rcCode" class="receipt-code"></div>
+        <div id="rcMeta" class="receipt-meta"></div>
+        <div class="receipt-acts">
+          <button type="button" class="btn btn-sm" onclick="copyReceipt(this)">Copiar comprobante</button>
+          <button type="button" class="btn btn-soft btn-sm" onclick="downloadCalendarReminder()">Recordarme en mi calendario (.ics)</button>
+          <button type="button" class="btn btn-soft btn-sm" onclick="goRegisterWithCode()">Registrar mi tesis →</button>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- PESTAÑA 2: REGISTRAR TESIS MESES DESPUÉS -->
+  <!-- TAB 2: REGISTRAR TESIS O ESTUDIO PUBLICADO -->
   <section id="tab-tesis" class="tab-panel">
     <div class="card">
-      <h2>Registra tu tesis o publicación para créditos</h2>
-      <p class="card-sub">¿Ya defendiste o publicaste tu trabajo? Regístralo aquí para aparecer en el registro público de <a href="../impacto/" style="color:var(--brand);text-decoration:underline;">Impacto Abierto</a> y en los agradecimientos de la próxima edición del manual.</p>
+      <h2>Registra tu tesis o publicación</h2>
+      <p class="card-sub">Si ya defendiste o publicaste tu trabajo con un instrumento de BIVEC, vincúlalo aquí para aparecer en Impacto Abierto y en los créditos de la edición v2.0.</p>
 
       <form id="thesisForm">
+        <input id="tHp" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true">
         <div class="form-grid">
+          <div class="field full">
+            <label>Ámbito del estudio</label>
+            <input type="hidden" id="tUse" value="tesis" />
+            <div class="pill-row" role="group" aria-label="Ámbito del estudio">
+              <button type="button" class="opt-pill active" onclick="pickPill('tUse','tesis',this)">Tesis</button>
+              <button type="button" class="opt-pill" onclick="pickPill('tUse','investigacion',this)">Artículo / Investigación</button>
+              <button type="button" class="opt-pill" onclick="pickPill('tUse','docencia',this)">Docencia</button>
+              <button type="button" class="opt-pill" onclick="pickPill('tUse','clinica',this)">Clínica</button>
+              <button type="button" class="opt-pill" onclick="pickPill('tUse','organizaciones',this)">Organizaciones</button>
+            </div>
+          </div>
           <div class="field">
             <label for="tInst">Universidad o institución</label>
-            <input id="tInst" type="text" placeholder="Ej. Universidad Nacional de Colombia" required />
+            <input id="tInst" type="text" maxlength="140" placeholder="Ej. Universidad de Buenos Aires" required />
           </div>
           <div class="field">
             <label for="tCountry">País</label>
-            <input id="tCountry" type="text" placeholder="Ej. Colombia" required />
+            <input id="tCountry" list="countryList" type="text" placeholder="Ej. Argentina" required />
           </div>
           <div class="field">
-            <label for="tAuthor">Autor/a o investigador/a (opcional)</label>
-            <input id="tAuthor" type="text" placeholder="Ej. María Fernanda López" />
-          </div>
-          <div class="field">
-            <label for="tUse">Tipo de uso</label>
-            <select id="tUse" required>
-              <option value="Tesis de grado / posgrado">Tesis de grado / posgrado</option>
-              <option value="Artículo o investigación académica">Artículo o investigación académica</option>
-              <option value="Cátedra o docencia universitaria">Cátedra o docencia universitaria</option>
-              <option value="Evaluación profesional / institucional">Evaluación profesional / institucional</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="tTest">Instrumento utilizado</label>
-            <select id="tTest" required>
-              <option value="BF-ES">Test Big Five (BF-ES)</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="tN">Tamaño de muestra (N evaluado)</label>
+            <label for="tN">Participantes (N)</label>
             <input id="tN" type="number" min="1" max="50000" placeholder="Ej. 180" required />
           </div>
           <div class="field">
-            <label for="tLink">Enlace a tesis, DOI o repositorio (opcional)</label>
-            <input id="tLink" type="url" placeholder="https://repositorio.universidad.edu/..." />
+            <label for="tReceipt">Código comprobante de aporte (si enviaste datos)</label>
+            <input id="tReceipt" type="text" maxlength="60" placeholder="Ej. BFES-2026-XXXX" />
           </div>
           <div class="field">
-            <label for="tReceipt">Código comprobante de aporte (si enviaste datos antes)</label>
-            <input id="tReceipt" type="text" placeholder="Ej. BIVEC-2026-8F4A (opcional)" />
+            <label for="tAuthor">Autor/a para créditos públicos (opcional)</label>
+            <input id="tAuthor" type="text" maxlength="100" placeholder="Vacío = mostrar solo institución" />
+          </div>
+          <div class="field">
+            <label for="tLink">Enlace a repositorio DSpace, DOI u ORCID (opcional)</label>
+            <input id="tLink" type="url" maxlength="200" placeholder="https://..." />
           </div>
         </div>
-
-        <div style="margin-top:1.35rem;display:flex;gap:0.65rem;align-items:center;flex-wrap:wrap;">
-          <button id="tSubmit" type="submit" class="btn-primary">Registrar tesis en créditos públicos</button>
-          <a href="../impacto/" class="btn-sec">Ver registros publicados →</a>
-        </div>
+        <button type="submit" id="tSubmit" class="btn">Registrar estudio en créditos</button>
+        <div id="tMsg" class="msg-box" role="status" aria-live="polite"></div>
       </form>
-
-      <div id="tStatus" class="status-box" role="status"></div>
     </div>
   </section>
 
-  <!-- CÓMO CITAR (UNIFICADO CON RECURSOS.HTML) -->
-  <section class="cite-card" aria-labelledby="citeTitle">
-    <h2 id="citeTitle">Cómo citar BIVEC Open Lab en tu tesis (APA 7.ª edición)</h2>
-    <p class="hint" style="margin:0;">Formato recomendado con la página oficial del instrumento y el DOI permanente de archivo en Zenodo:</p>
-    <div id="apaCitationText" class="cite-box">Imbaquingo Castro, J. A. (2026). Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante (Version 1.3.0, pp. 1–39). BIVEC Open Lab. https://somosbivec.com/test-big-five-es/ · https://doi.org/10.5281/zenodo.25072172</div>
-    <div class="cite-acts">
-      <button type="button" class="btn-sec" id="copyApaBtn">Copiar cita APA 7</button>
-      <a class="btn-sec" href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener">Ver registro DOI en Zenodo ↗</a>
-    </div>
-  </section>
+  <div class="cite-box">
+    <h3>Citación oficial APA&nbsp;7.ª edición (BF-ES v1.3.0)</h3>
+    <p id="apaCite" class="cite-text">Imbaquingo Castro, J. A. (2026). Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante (Version 1.3.0, pp. 1–39). BIVEC Open Lab. https://somosbivec.com/test-big-five-es/ · https://doi.org/10.5281/zenodo.25072172</p>
+    <button type="button" class="btn btn-soft btn-sm" onclick="copyApa(this)">Copiar cita APA&nbsp;7</button>
+  </div>
 </main>
 
 <footer class="site-footer">
@@ -460,21 +398,18 @@
         <p>Psicometría abierta, validada y privada en español para Latinoamérica y España.</p>
         <a class="foot-mail" href="mailto:somosbivec@gmail.com">somosbivec@gmail.com</a>
       </div>
-
       <div class="foot-col">
         <h4>Plataforma</h4>
         <a href="../evaluacion/">Catálogo de tests</a>
         <a href="../test-big-five-es/">Test Big Five (BF-ES)</a>
         <a href="../app/">Mi cuenta</a>
       </div>
-
       <div class="foot-col">
         <h4>Comunidad</h4>
         <a href="./">Colaborar y tesis</a>
         <a href="../impacto/">Impacto abierto</a>
         <a href="../nosotros/">Nosotros</a>
       </div>
-
       <div class="foot-col">
         <h4>Código abierto</h4>
         <a href="https://github.com/bivecglobal" target="_blank" rel="noopener">
@@ -485,178 +420,334 @@
         <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">Licencia CC BY-SA 4.0 ↗</a>
       </div>
     </div>
-
     <div class="foot-bottom">
-      <span>© 2026 BIVEC Open Lab · Ciencia abierta</span>
+      <span>© 2026 BIVEC Open Lab · Licencia CC BY-SA 4.0</span>
       <span>Privacidad anónima · Estándares AERA / APA / NCME e ITC</span>
     </div>
   </div>
 </footer>
 
 <script>
-(function(){
-  var API = "https://api.somosbivec.com";
-  var tabs = document.querySelectorAll(".tab-btn");
-  function setTab(id){
-    tabs.forEach(function(b){
-      var on = b.getAttribute("data-tab") === id;
-      b.classList.toggle("active", on);
-      b.setAttribute("aria-selected", on ? "true" : "false");
-    });
-    document.querySelectorAll(".tab-panel").forEach(function(p){
-      p.classList.toggle("active", p.id === "tab-" + id);
-    });
+const API = "https://api.somosbivec.com";
+const ISO_MAP = {
+  "mexico":"MX","colombia":"CO","ecuador":"EC","peru":"PE",
+  "argentina":"AR","chile":"CL","espana":"ES","bolivia":"BO","venezuela":"VE",
+  "uruguay":"UY","paraguay":"PY","guatemala":"GT","costa rica":"CR","panama":"PA",
+  "honduras":"HN","nicaragua":"NI","cuba":"CU","el salvador":"SV",
+  "rep. dominicana":"DO","republica dominicana":"DO","puerto rico":"PR",
+  "estados unidos":"US","ee.uu.":"US","usa":"US","brasil":"BR","brazil":"BR"
+};
+
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[m]));
+}
+
+let parsedVectors = [];
+let parsedHash = "";
+let lastReceipt = null;
+
+function openTab(tab) {
+  document.getElementById("tabBtnDatos").classList.toggle("active", tab === "datos");
+  document.getElementById("tabBtnDatos").setAttribute("aria-selected", tab === "datos" ? "true" : "false");
+  document.getElementById("tabBtnTesis").classList.toggle("active", tab === "tesis");
+  document.getElementById("tabBtnTesis").setAttribute("aria-selected", tab === "tesis" ? "true" : "false");
+  document.getElementById("tab-datos").classList.toggle("active", tab === "datos");
+  document.getElementById("tab-tesis").classList.toggle("active", tab === "tesis");
+}
+
+function pickPill(hiddenId, val, btn) {
+  document.getElementById(hiddenId).value = val;
+  btn.parentElement.querySelectorAll(".opt-pill").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+}
+
+function toIsoCountry(raw) {
+  const s = (raw || "").trim();
+  if (/^[A-Za-z]{2}$/.test(s)) return s.toUpperCase();
+  const k = s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  return ISO_MAP[k] || s.slice(0, 2).toUpperCase() || "NA";
+}
+
+function extract120FromRow(arr) {
+  const nums = arr.map(v => {
+    const s = String(v ?? "").trim();
+    if (/^[1-5](?:\.0+)?$/.test(s)) return parseInt(s[0], 10);
+    if (/^[1-5]\s*[-–:.]\s*\S/.test(s)) return parseInt(s[0], 10);
+    return null;
+  });
+  for (let start = 0; start <= nums.length - 120; start++) {
+    let ok = true;
+    for (let j = 0; j < 120; j++) { if (nums[start + j] === null) { ok = false; break; } }
+    if (ok) return nums.slice(start, start + 120).join("");
   }
-  tabs.forEach(function(b){ b.addEventListener("click", function(){ setTab(b.getAttribute("data-tab")); }); });
-  if (location.hash === "#tesis") setTab("tesis");
+  return null;
+}
 
-  var PII_RE = /(nombre|apellido|email|correo|mail|tel[eé]fono|celular|m[oó]vil|c[eé]dula|dni|rut|curp|pasaporte|direcci[oó]n|ip_addr)/i;
-  var parsedRows = null;
-  var strippedCols = [];
-  var fileInput = document.getElementById("dFile");
-  var fileLabel = document.getElementById("dFileLabel");
-  var preview = document.getElementById("dPreview");
+async function parseUploadFile(file) {
+  const name = file.name.toLowerCase();
+  const vectors = [];
+  if (name.endsWith(".xlsx") || name.endsWith(".xls")) {
+    if (typeof XLSX === "undefined") throw new Error("Cargando lector de Excel, intenta en 2 segundos.");
+    const buf = await file.arrayBuffer();
+    const wb = XLSX.read(buf, { type: "array" });
+    const sheets = wb.SheetNames.includes("Base_SPSS_Jamovi") ? ["Base_SPSS_Jamovi"] : wb.SheetNames;
+    for (const sh of sheets) {
+      const rows = XLSX.utils.sheet_to_json(wb.Sheets[sh], { header: 1, defval: "" });
+      for (const r of rows) {
+        if (!Array.isArray(r) || r.length < 120) continue;
+        const vec = extract120FromRow(r);
+        if (vec) vectors.push(vec);
+      }
+      if (vectors.length) break;
+    }
+  } else {
+    const text = await file.text();
+    const lines = text.split(/\r?\n/).filter(l => l.trim());
+    for (const line of lines) {
+      const cols = line.split(/[;,\t]/);
+      if (cols.length < 120) continue;
+      const vec = extract120FromRow(cols);
+      if (vec) vectors.push(vec);
+    }
+  }
+  return vectors;
+}
 
-  fileInput.addEventListener("change", function(){
-    var f = fileInput.files && fileInput.files[0];
-    if (!f) return;
-    fileLabel.textContent = f.name + " (" + Math.max(1, Math.round(f.size / 1024)) + " KB)";
-    parsedRows = null; strippedCols = [];
-    if (f.size > 5 * 1024 * 1024) {
-      preview.textContent = "El archivo supera los 5 MB. Por favor envía una versión en CSV o divídelo.";
+async function sha256Hex(str) {
+  try {
+    const buf = new TextEncoder().encode(str);
+    const hash = await crypto.subtle.digest("SHA-256", buf);
+    return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, "0")).join("");
+  } catch (e) { return "sha256-local"; }
+}
+
+const dz = document.getElementById("dropZone");
+const fileInput = document.getElementById("dFile");
+const dzTitle = document.getElementById("dzTitle");
+const dzSub = document.getElementById("dzSub");
+
+async function handleFile(file) {
+  parsedVectors = [];
+  parsedHash = "";
+  dz.classList.remove("ready", "bad");
+  if (!file) return;
+  if (file.size > 5 * 1024 * 1024) {
+    dz.classList.add("bad");
+    dzTitle.textContent = file.name;
+    dzSub.innerHTML = '<span class="dz-err">El archivo supera los 5 MB permitidos.</span>';
+    return;
+  }
+  dzTitle.textContent = "Validando " + file.name + "...";
+  dzSub.textContent = "Extrayendo respuestas numéricas y limpiando datos personales...";
+  try {
+    const vecs = await parseUploadFile(file);
+    if (!vecs.length) {
+      dz.classList.add("bad");
+      dzTitle.textContent = file.name;
+      dzSub.innerHTML = '<span class="dz-err">No se encontraron filas con 120 respuestas numéricas (1–5). Revisa tu archivo.</span>';
       return;
     }
-    var reader = new FileReader();
-    reader.onload = function(ev){
-      try {
-        var rows = [];
-        if (/\.csv$/i.test(f.name)) {
-          var text = new TextDecoder("utf-8").decode(ev.target.result);
-          var lines = text.split(/\r?\n/).filter(function(l){ return l.trim().length > 0; });
-          if (lines.length < 2) { preview.textContent = "El archivo CSV no tiene suficientes filas."; return; }
-          var sep = lines[0].indexOf(";") > -1 && lines[0].indexOf(",") === -1 ? ";" : ",";
-          var headers = lines[0].split(sep).map(function(h){ return h.replace(/^"|"$/g, "").trim(); });
-          for (var i = 1; i < lines.length; i++) {
-            var vals = lines[i].split(sep);
-            var obj = {};
-            headers.forEach(function(h, idx){ obj[h] = (vals[idx] || "").replace(/^"|"$/g, "").trim(); });
-            rows.push(obj);
-          }
-        } else if (window.XLSX) {
-          var wb = XLSX.read(new Uint8Array(ev.target.result), { type: "array" });
-          var ws = wb.Sheets[wb.SheetNames[0]];
-          rows = XLSX.utils.sheet_to_json(ws, { defval: "" });
-        }
-        if (!rows.length) { preview.textContent = "No se detectaron filas de datos en el archivo."; return; }
-        var cols = Object.keys(rows[0]);
-        strippedCols = cols.filter(function(c){ return PII_RE.test(c); });
-        parsedRows = rows.map(function(r){
-          var clean = {};
-          cols.forEach(function(c){ if (!PII_RE.test(c)) clean[c] = r[c]; });
-          return clean;
-        });
-        preview.textContent = "Listo: " + parsedRows.length + " filas detectadas." + (strippedCols.length ? " Se eliminaron localmente " + strippedCols.length + " columna(s) identificable(s)." : " Sin columnas identificables detectadas.");
-      } catch (e) {
-        preview.textContent = "No pudimos leer el archivo automáticamente, pero igual puedes enviarlo por correo a somosbivec@gmail.com.";
-      }
-    };
-    reader.readAsArrayBuffer(f);
-  });
-
-  function genCode(){
-    var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-    var out = "";
-    for (var i = 0; i < 4; i++) out += chars[Math.floor(Math.random() * chars.length)];
-    return "BIVEC-" + new Date().getFullYear() + "-" + out;
+    parsedVectors = vecs;
+    parsedHash = await sha256Hex(vecs.join("\n"));
+    dz.classList.add("ready");
+    dzTitle.textContent = file.name;
+    dzSub.innerHTML = `<span class="dz-ok">✓ Listo: ${vecs.length} respuestas válidas detectadas · 0 datos personales</span>`;
+  } catch (e) {
+    dz.classList.add("bad");
+    dzTitle.textContent = file.name;
+    dzSub.innerHTML = `<span class="dz-err">${e.message || "No se pudo leer el archivo."}</span>`;
   }
+}
 
-  document.getElementById("dataForm").addEventListener("submit", function(ev){
-    ev.preventDefault();
-    var btn = document.getElementById("dSubmit");
-    var box = document.getElementById("dStatus");
-    var country = document.getElementById("dCountry").value.trim();
-    var inst = document.getElementById("dInst").value;
-    var org = document.getElementById("dOrg").value.trim();
-    var nRows = parsedRows ? parsedRows.length : 1;
-    var code = genCode();
-    btn.disabled = true; btn.textContent = "Enviando de forma segura...";
-    box.style.display = "none"; box.classList.remove("err");
+fileInput.addEventListener("change", () => handleFile(fileInput.files[0]));
+["dragover","dragenter"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add("drag"); }));
+["dragleave","drop"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove("drag"); }));
+dz.addEventListener("drop", e => { const f = e.dataTransfer?.files?.[0]; if (f) handleFile(f); });
 
-    fetch(API + "/api/impact/adoptions", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        institution: org || ("Aporte anónimo · " + country),
-        country_iso: country.slice(0, 40),
-        use_case: "Aporte de datos (" + inst + " · " + code + ")",
-        sample_n: nRows,
-        year_num: new Date().getFullYear(),
-        contact_name: (document.getElementById("dEmail").value || "").trim()
-      })
-    }).then(function(r){
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      box.innerHTML = '<strong>¡Aporte registrado con éxito!</strong><br>Guarda este comprobante para anexarlo a tu tesis y volver meses después a la pestaña <em>Registrar mi tesis</em>:<br><span class="receipt-code">' + code + '</span><br><span style="font-size:0.82rem;color:#475569;">Si tu archivo contiene los 120 ítems brutos, envíalo adjunto a <a href="mailto:somosbivec@gmail.com?subject=Aporte%20an%C3%B3nimo%20' + encodeURIComponent(code) + '" style="color:#142B47;text-decoration:underline;">somosbivec@gmail.com</a> indicando este código para incluirlo en los baremos v2.0.</span>';
-      box.style.display = "block";
-      document.getElementById("tReceipt").value = code;
-      document.getElementById("dataForm").reset();
-      fileLabel.textContent = "Haz clic o arrastra tu archivo Excel / CSV aquí";
-      preview.textContent = "";
-    }).catch(function(){
-      box.innerHTML = '<strong>Comprobante generado:</strong> <span class="receipt-code">' + code + '</span><br>No pudimos contactar al servidor en este momento. Envía tu archivo anónimo a <a href="mailto:somosbivec@gmail.com?subject=Aporte%20an%C3%B3nimo%20' + encodeURIComponent(code) + '" style="color:#142B47;text-decoration:underline;">somosbivec@gmail.com</a> con este código.';
-      box.style.display = "block";
-    }).finally(function(){
-      btn.disabled = false; btn.textContent = "Enviar datos anónimos y generar comprobante";
-    });
-  });
+document.getElementById("dataForm").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const errBox = document.getElementById("dErr");
+  const rcCard = document.getElementById("receiptCard");
+  errBox.className = "msg-box"; errBox.textContent = "";
+  rcCard.classList.remove("show");
 
-  document.getElementById("thesisForm").addEventListener("submit", function(ev){
-    ev.preventDefault();
-    var btn = document.getElementById("tSubmit");
-    var box = document.getElementById("tStatus");
-    btn.disabled = true; btn.textContent = "Registrando...";
-    box.style.display = "none"; box.classList.remove("err");
+  if (!parsedVectors.length) {
+    errBox.className = "msg-box err";
+    errBox.textContent = "Primero selecciona un archivo .xlsx o .csv válido con 120 respuestas numéricas (1–5).";
+    return;
+  }
+  const btn = document.getElementById("dSubmit");
+  btn.disabled = true; btn.textContent = "Enviando y verificando...";
+  try {
+    const countryRaw = document.getElementById("dCountry").value.trim();
+    const country_iso = toIsoCountry(countryRaw);
+    const institution = document.getElementById("dOrg").value.trim();
+    const study_ref = document.getElementById("dRef").value.trim();
+    const website_url = document.getElementById("dHp").value;
 
-    var author = document.getElementById("tAuthor").value.trim();
-    var receipt = document.getElementById("tReceipt").value.trim();
-    var link = document.getElementById("tLink").value.trim();
-    var useLabel = document.getElementById("tUse").value + " (" + document.getElementById("tTest").value + ")" + (receipt ? " · Ref " + receipt : "");
-
-    fetch(API + "/api/impact/adoptions", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        institution: document.getElementById("tInst").value.trim(),
-        country_iso: document.getElementById("tCountry").value.trim().slice(0, 40),
-        use_case: useLabel,
-        sample_n: parseInt(document.getElementById("tN").value, 10) || 1,
-        year_num: new Date().getFullYear(),
-        contact_name: author,
-        orcid_or_url: link
-      })
-    }).then(function(r){
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      box.innerHTML = '<strong>¡Tesis registrada!</strong> Tu trabajo ya suma al registro público de <a href="../impacto/" style="color:#142B47;text-decoration:underline;font-weight:600;">Impacto Abierto</a> y será considerado en los créditos de la Edición v2.0 del manual en Zenodo.';
-      box.style.display = "block";
-      document.getElementById("thesisForm").reset();
-    }).catch(function(){
-      box.classList.add("err");
-      box.innerHTML = 'No pudimos guardar el registro en este momento. Intenta nuevamente o escríbenos a <a href="mailto:somosbivec@gmail.com" style="text-decoration:underline;">somosbivec@gmail.com</a>.';
-      box.style.display = "block";
-    }).finally(function(){
-      btn.disabled = false; btn.textContent = "Registrar tesis en créditos públicos";
-    });
-  });
-
-  document.getElementById("copyApaBtn").addEventListener("click", function(){
-    var txt = document.getElementById("apaCitationText").textContent;
-    if (navigator.clipboard) {
-      navigator.clipboard.writeText(txt).then(function(){
-        var b = document.getElementById("copyApaBtn");
-        b.textContent = "Cita copiada ✓";
-        setTimeout(function(){ b.textContent = "Copiar cita APA 7"; }, 2200);
+    let totalSub = 0, totalGold = 0, totalSilver = 0, totalRej = 0, totalDup = 0;
+    const receipts = [];
+    for (let i = 0; i < parsedVectors.length; i += 200) {
+      const chunk = parsedVectors.slice(i, i + 200);
+      const res = await fetch(`${API}/api/contribute`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          country_iso, institution, study_ref,
+          consent_confirmed: true, website_url, rows: chunk
+        })
       });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) throw new Error(data.error || "No se pudo registrar el aporte en el servidor.");
+      totalSub += data.submitted_n || 0;
+      totalGold += data.accepted_gold || 0;
+      totalSilver += data.accepted_silver || 0;
+      totalRej += data.rejected_n || 0;
+      totalDup += data.duplicate_n || 0;
+      if (data.receipt_code) receipts.push(data.receipt_code);
     }
-  });
+
+    const code = receipts[0] || ("BFES-" + new Date().getFullYear() + "-" + parsedHash.slice(0, 6).toUpperCase());
+    const accepted = totalGold + totalSilver;
+    const returnUrl = `https://somosbivec.com/colaborar/?ref=${encodeURIComponent(code)}#tesis`;
+    const dateUtc = new Date().toISOString().slice(0, 16).replace("T", " ") + " UTC";
+
+    lastReceipt = { code, accepted, totalSub, totalRej, totalDup, country: countryRaw, institution, hash: parsedHash, dateUtc, returnUrl };
+
+    document.getElementById("rcCode").textContent = code;
+    document.getElementById("rcMeta").innerHTML =
+      `<strong>${accepted}</strong> protocolos aceptados de ${totalSub} procesados (${totalRej + totalDup} descartados por validez o duplicado).<br>` +
+      `Fecha: ${esc(dateUtc)} · País: ${esc(countryRaw)}${institution ? " · " + esc(institution) : ""}<br>` +
+      `Enlace directo para volver al defender tu tesis: <a href="${esc(returnUrl)}" style="color:#142B47;text-decoration:underline;font-weight:600;">${esc(returnUrl)}</a><br>` +
+      `<span class="receipt-hash">Huella SHA-256: ${esc(parsedHash.slice(0, 32))}…</span>`;
+    rcCard.classList.add("show");
+    document.getElementById("tReceipt").value = code;
+    document.getElementById("tCountry").value = countryRaw;
+    if (institution) document.getElementById("tInst").value = institution;
+    if (accepted > 0) document.getElementById("tN").value = String(accepted);
+
+    parsedVectors = [];
+    document.getElementById("dataForm").reset();
+    dz.classList.remove("ready", "bad");
+    dzTitle.textContent = "Toca o arrastra tu archivo .xlsx o .csv";
+    dzSub.textContent = "Compatible con el Excel de BIVEC Suite, SPSS o Google Forms (máx. 5 MB)";
+  } catch (e) {
+    errBox.className = "msg-box err";
+    errBox.textContent = e.message || "Error de conexión al verificar el aporte.";
+  } finally {
+    btn.disabled = false; btn.textContent = "Enviar datos anónimos";
+  }
+});
+
+function copyReceipt(btn) {
+  if (!lastReceipt) return;
+  const txt =
+    `COMPROBANTE DE APORTE ANÓNIMO | BIVEC OPEN LAB\n` +
+    `Código verificable: ${lastReceipt.code}\n` +
+    `Protocolos aceptados: ${lastReceipt.accepted} (de ${lastReceipt.totalSub} procesados)\n` +
+    `País: ${lastReceipt.country}${lastReceipt.institution ? " · " + lastReceipt.institution : ""}\n` +
+    `Fecha: ${lastReceipt.dateUtc}\n` +
+    `Huella SHA-256: ${lastReceipt.hash}\n` +
+    `Registrar tesis al defender: ${lastReceipt.returnUrl}`;
+  const done = () => { const o = btn.textContent; btn.textContent = "✓ Copiado"; setTimeout(() => btn.textContent = o, 1800); };
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(txt).then(done).catch(done); else done();
+}
+
+function downloadCalendarReminder() {
+  if (!lastReceipt) return;
+  const dt = new Date();
+  dt.setMonth(dt.getMonth() + 6);
+  const dtEnd = new Date(dt.getTime() + 86400000);
+  const pad = n => String(n).padStart(2, "0");
+  const fmtDate = d => `${d.getUTCFullYear()}${pad(d.getUTCMonth()+1)}${pad(d.getUTCDate())}`;
+  const nowUtc = new Date();
+  const stamp = `${fmtDate(nowUtc)}T${pad(nowUtc.getUTCHours())}${pad(nowUtc.getUTCMinutes())}${pad(nowUtc.getUTCSeconds())}Z`;
+  const ics = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//BIVEC Open Lab//Consorcio v2.0//ES",
+    "BEGIN:VEVENT",
+    `UID:${lastReceipt.code}@somosbivec.com`,
+    `DTSTAMP:${stamp}`,
+    `DTSTART;VALUE=DATE:${fmtDate(dt)}`,
+    `DTEND;VALUE=DATE:${fmtDate(dtEnd)}`,
+    `SUMMARY:Registrar tesis en BIVEC Open Lab (${lastReceipt.code})`,
+    `DESCRIPTION:Registra el enlace de tu tesis defendida o publicada para aparecer en los creditos del Manual BF-ES v2.0.\\nCodigo: ${lastReceipt.code}\\nEnlace directo: ${lastReceipt.returnUrl}`,
+    `URL:${lastReceipt.returnUrl}`,
+    "END:VEVENT",
+    "END:VCALENDAR"
+  ].join("\r\n");
+  const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `Recordatorio_BIVEC_${lastReceipt.code}.ics`;
+  a.click();
+}
+
+function goRegisterWithCode() {
+  openTab("tesis");
+  document.getElementById("tab-tesis").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+document.getElementById("thesisForm").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const btn = document.getElementById("tSubmit");
+  const msg = document.getElementById("tMsg");
+  msg.className = "msg-box"; msg.textContent = "";
+  btn.disabled = true; btn.textContent = "Registrando...";
+  try {
+    const receipt = document.getElementById("tReceipt").value.trim();
+    const author = document.getElementById("tAuthor").value.trim();
+    const link = document.getElementById("tLink").value.trim();
+    const contactVal = [author, receipt ? "Ref " + receipt : ""].filter(Boolean).join(" · ");
+    const payload = {
+      instrument_code: "bf-es-1.3",
+      institution: document.getElementById("tInst").value.trim(),
+      country_iso: toIsoCountry(document.getElementById("tCountry").value.trim()),
+      use_case: document.getElementById("tUse").value,
+      sample_n: parseInt(document.getElementById("tN").value, 10) || 1,
+      year_num: new Date().getFullYear(),
+      contact_name: contactVal,
+      orcid_or_url: link,
+      website_url: document.getElementById("tHp").value
+    };
+    const res = await fetch(`${API}/api/impact/adoptions`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok || !out.ok) throw new Error(out.error || "No se pudo completar el registro.");
+    msg.className = "msg-box ok";
+    msg.innerHTML = '<strong>✓ Estudio registrado con éxito.</strong> Ya forma parte del registro público en <a href="../impacto/" style="color:#065f46;text-decoration:underline;font-weight:700;">Impacto Abierto</a> y será incluido en los créditos de la edición v2.0.';
+    document.getElementById("thesisForm").reset();
+    document.getElementById("tUse").value = "tesis";
+    const pills = document.querySelectorAll("#tab-tesis .opt-pill");
+    pills.forEach((p, idx) => p.classList.toggle("active", idx === 0));
+  } catch (e) {
+    msg.className = "msg-box err";
+    msg.textContent = e.message || "Error al registrar el estudio.";
+  } finally {
+    btn.disabled = false; btn.textContent = "Registrar estudio en créditos";
+  }
+});
+
+function copyApa(btn) {
+  const txt = document.getElementById("apaCite").textContent;
+  const done = () => { const o = btn.textContent; btn.textContent = "✓ Copiada"; setTimeout(() => btn.textContent = o, 1800); };
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(txt).then(done).catch(done); else done();
+}
+
+// Auto-abrir Tab 2 con codigo pre-llenado cuando el usuario vuelve desde su comprobante o calendario (?ref=CODIGO#tesis)
+(function initFromUrl(){
+  const params = new URLSearchParams(location.search);
+  const ref = params.get("ref");
+  if (ref) {
+    document.getElementById("tReceipt").value = ref.trim();
+    openTab("tesis");
+  } else if (location.hash === "#tesis") {
+    openTab("tesis");
+  }
 })();
 </script>
 </body>
