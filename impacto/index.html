@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Libro Mayor de Impacto Abierto — BIVEC Open Lab</title>
+  <meta name="description" content="Contabilidad pública y auditable del valor comercial equivalente liberado en acceso abierto mediante instrumentos psicométricos de BIVEC Open Lab en Latinoamérica.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="BIVEC Open Lab">
+  <meta property="og:title" content="Libro Mayor de Impacto Abierto — BIVEC Open Lab">
+  <meta property="og:description" content="Transparencia metodológica, protocolos válidos en tiempo real, calculadora de costo evitado para facultades y registro abierto de adopciones.">
+  <meta property="og:url" content="https://bivecglobal.github.io/impacto/">
+  <link rel="canonical" href="https://bivecglobal.github.io/impacto/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#f8fafc; --surface:#ffffff; --subtle:#f1f5f9; --ink:#0f172a; --muted:#64748b;
+      --line:rgba(15,23,42,0.08); --line-strong:rgba(15,23,42,0.14);
+      --accent:#1e3a5f; --accent-h:#152b47; --accent-soft:#eef3f8; --ok:#15803d; --warn:#b45309;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.58; -webkit-font-smoothing:antialiased; }
+    a { color:inherit; text-decoration:none; -webkit-tap-highlight-color:transparent; }
+    button { -webkit-tap-highlight-color:transparent; }
+    a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline:none; }
+
+    header { position:sticky; top:0; z-index:30; height:56px; padding:0 1.25rem; border-bottom:1px solid var(--line); background:rgba(255,255,255,0.92); backdrop-filter:saturate(180%) blur(12px); -webkit-backdrop-filter:saturate(180%) blur(12px); }
+    .head-in { max-width:1040px; height:100%; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+    .brand { display:inline-flex; align-items:center; font-weight:700; font-size:0.96rem; letter-spacing:-0.015em; color:var(--accent); }
+    .brand span { font-weight:400; color:var(--muted); margin-left:0.28rem; }
+    nav { display:flex; align-items:center; gap:1.25rem; font-size:0.85rem; color:var(--muted); }
+    nav a { white-space:nowrap; font-weight:500; transition:color 0.14s; }
+    nav a.active { color:var(--accent); font-weight:600; }
+    .nav-pill { display:inline-flex; align-items:center; justify-content:center; gap:0.38rem; height:34px; padding:0 0.85rem; border-radius:8px; background:var(--accent); color:#fff !important; font-size:0.82rem; font-weight:600; transition:background 0.14s, transform 0.1s; }
+    .nav-pill.signed { background:var(--accent-soft); color:var(--accent) !important; border:1px solid rgba(30,58,95,0.16); }
+    .nav-pill:active { transform:scale(0.975); }
+    @media (hover:hover) and (pointer:fine) {
+      nav a:hover { color:var(--accent); }
+      .nav-pill:hover { background:var(--accent-h); }
+      .nav-pill.signed:hover { background:#dfe9f5; }
+    }
+
+    main { max-width:1040px; margin:0 auto; padding:2.5rem 1.25rem 4.5rem; }
+    .eyebrow { display:inline-flex; align-items:center; gap:0.4rem; font-size:0.74rem; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:var(--accent); background:var(--accent-soft); padding:0.25rem 0.68rem; border-radius:999px; margin-bottom:0.85rem; }
+    h1 { font-size:clamp(1.7rem, 3.6vw, 2.25rem); font-weight:700; letter-spacing:-0.028em; margin:0 0 0.55rem; color:var(--ink); line-height:1.15; }
+    .sub { color:var(--muted); font-size:0.95rem; margin:0 0 1.7rem; max-width:64ch; }
+
+    .card { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:1.35rem 1.45rem; box-shadow:0 1px 2px rgba(15,23,42,0.03), 0 4px 12px -2px rgba(15,23,42,0.03); margin-bottom:1.2rem; }
+    .card-h { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.95rem; }
+    .card-h h2 { margin:0; font-size:1.05rem; font-weight:700; color:var(--ink); letter-spacing:-0.015em; }
+    .card-h span { font-size:0.78rem; color:var(--muted); }
+
+    .kpi-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:0.8rem; margin-bottom:1.2rem; }
+    .kpi { background:var(--surface); border:1px solid var(--line); border-radius:13px; padding:1.05rem 1.15rem; box-shadow:0 1px 2px rgba(15,23,42,0.03), 0 4px 12px -2px rgba(15,23,42,0.03); }
+    .kpi.primary { border-color:rgba(30,58,95,0.22); background:linear-gradient(180deg, #ffffff 0%, #f8fbff 100%); }
+    .kpi-lbl { font-size:0.75rem; font-weight:600; color:var(--muted); margin-bottom:0.25rem; }
+    .kpi-val { font-size:1.55rem; font-weight:700; letter-spacing:-0.025em; color:var(--ink); font-variant-numeric:tabular-nums; line-height:1.15; }
+    .kpi.primary .kpi-val { color:var(--accent); }
+    .kpi-sub { font-size:0.74rem; color:var(--muted); margin-top:0.25rem; font-variant-numeric:tabular-nums; }
+
+    .note-box { background:#f8fafc; border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:10px; padding:0.95rem 1.1rem; font-size:0.82rem; color:#334155; line-height:1.58; }
+    .note-box strong { color:var(--ink); }
+
+    .two-col { display:grid; grid-template-columns:1.05fr 0.95fr; gap:1.15rem; align-items:start; }
+    .field-grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:0.75rem; margin-bottom:0.85rem; }
+    .field { display:flex; flex-direction:column; }
+    .field.full { grid-column:1 / -1; }
+    .field label { font-size:0.78rem; font-weight:600; color:#334155; margin-bottom:0.28rem; }
+    .field input, .field select { width:100%; height:40px; padding:0 0.78rem; border:1px solid #cbd5e1; border-radius:8px; font-size:0.86rem; font-family:inherit; background:#fff; color:var(--ink); }
+    .field select { appearance:none; -webkit-appearance:none; padding-right:2rem; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 0.65rem center; cursor:pointer; }
+    .field input:focus, .field select:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(30,58,95,0.1); }
+
+    .calc-out { background:var(--subtle); border:1px solid var(--line); border-radius:11px; padding:1rem 1.1rem; margin:0.9rem 0; display:grid; grid-template-columns:1fr 1fr; gap:0.8rem; }
+    .calc-num { font-size:1.35rem; font-weight:700; color:var(--accent); font-variant-numeric:tabular-nums; letter-spacing:-0.02em; }
+    .calc-cap { font-size:0.75rem; color:var(--muted); margin-top:0.12rem; }
+
+    .btn-row { display:flex; flex-wrap:wrap; gap:0.55rem; align-items:center; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:0.42rem; min-height:40px; padding:0 1.05rem; border-radius:9px; font-size:0.84rem; font-weight:500; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; font-family:inherit; white-space:nowrap; transition:background 0.14s, border-color 0.14s, color 0.14s, transform 0.1s; }
+    .btn svg { flex-shrink:0; }
+    .btn:active:not(:disabled) { transform:scale(0.975); }
+    .btn:disabled { opacity:0.55; cursor:wait; }
+    .btn-soft { background:#edf3fa; color:var(--accent); border-color:rgba(30,58,95,0.14); font-weight:600; }
+    .btn-ghost { background:#fff; color:#334155; border-color:rgba(15,23,42,0.12); }
+    .btn-sm { min-height:36px; padding:0 0.85rem; font-size:0.8rem; }
+    @media (hover:hover) and (pointer:fine) {
+      .btn:hover:not(:disabled) { background:var(--accent-h); }
+      .btn-soft:hover:not(:disabled) { background:#dfe9f5; border-color:rgba(30,58,95,0.25); color:var(--accent-h); }
+      .btn-ghost:hover:not(:disabled) { border-color:var(--accent); color:var(--accent); background:var(--subtle); }
+    }
+
+    .tbl-wrap { width:100%; overflow-x:auto; border:1px solid var(--line); border-radius:10px; }
+    table { width:100%; border-collapse:collapse; font-size:0.83rem; min-width:560px; }
+    th, td { padding:0.6rem 0.78rem; border-bottom:1px solid var(--line); text-align:left; }
+    th { background:#f8fafc; font-size:0.73rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); font-weight:600; }
+    tr:last-child td { border-bottom:none; }
+    .pill-tag { display:inline-flex; align-items:center; padding:0.14rem 0.52rem; border-radius:999px; background:var(--accent-soft); color:var(--accent); font-size:0.72rem; font-weight:600; }
+
+    .status-msg { font-size:0.8rem; margin-top:0.6rem; min-height:1.1rem; }
+    .status-msg.ok { color:var(--ok); font-weight:500; }
+    .status-msg.err { color:#b91c1c; font-weight:500; }
+
+    .method-list { margin:0.5rem 0 0; padding-left:1.15rem; font-size:0.83rem; color:#334155; line-height:1.62; }
+    .method-list li { margin-bottom:0.35rem; }
+
+    footer { border-top:1px solid var(--line); background:var(--surface); padding:2rem 1.25rem; font-size:0.82rem; color:var(--muted); }
+    .foot-in { max-width:1040px; margin:0 auto; display:flex; flex-direction:column; gap:0.8rem; }
+    .foot-top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.8rem; }
+    .foot-links { display:flex; gap:1.15rem; flex-wrap:wrap; }
+    .foot-links a { font-weight:500; }
+    .foot-colophon { font-size:0.76rem; color:var(--muted); padding-top:0.75rem; border-top:1px solid var(--line); display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; }
+    .foot-colophon a { text-decoration:underline; text-underline-offset:2px; }
+
+    @media (max-width: 860px) {
+      .kpi-grid { grid-template-columns:repeat(2, 1fr); }
+      .two-col { grid-template-columns:1fr; }
+    }
+    @media (max-width: 640px) {
+      header { padding:0 0.9rem; }
+      nav { gap:0.75rem; font-size:0.82rem; }
+      .nav-hide-sm { display:none; }
+      main { padding:1.75rem 1rem 3rem; }
+      .kpi-grid, .field-grid, .calc-out { grid-template-columns:1fr; }
+      .btn-row { flex-direction:column; align-items:stretch; }
+      .btn-row .btn { width:100%; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="head-in">
+    <a class="brand" href="../">BIVEC <span>Open Lab</span></a>
+    <nav>
+      <a href="../evaluacion/">Evaluación</a>
+      <a class="nav-hide-sm" href="../test-big-five-es/recursos.html">Documentación</a>
+      <a class="active" href="./">Impacto</a>
+      <a id="navAccountBtn" class="nav-pill" href="../app/">Iniciar sesión</a>
+    </nav>
+  </div>
+</header>
+<script>try{if(localStorage.getItem("bivec:session")){var _b=document.getElementById("navAccountBtn");if(_b){_b.classList.add("signed");_b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span>';}}}catch(e){}</script>
+
+<main>
+  <span class="eyebrow">Transparencia abierta · Estándar auditable</span>
+  <h1>Libro Mayor de Impacto Abierto</h1>
+  <p class="sub">Registro público en tiempo real del uso real verificado de los instrumentos psicométricos abiertos de BIVEC Open Lab y del valor comercial equivalente liberado en Latinoamérica.</p>
+
+  <section class="kpi-grid" aria-label="Indicadores en vivo">
+    <div class="kpi primary">
+      <div class="kpi-lbl">Valor comercial equivalente (piso)</div>
+      <div id="kpiFloor" class="kpi-val">—</div>
+      <div id="kpiFloorSub" class="kpi-sub">Piso conservador: USD 3,50 / aplicación</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">Equiv. con informe digital</div>
+      <div id="kpiRep" class="kpi-val">—</div>
+      <div class="kpi-sub">Referencia baja comercial: USD 18,00 / uso</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">Protocolos válidos en vivo</div>
+      <div id="kpiProto" class="kpi-val">—</div>
+      <div id="kpiProtoSub" class="kpi-sub">Verificados en base D1 (sin bots/spam)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-lbl">Adopciones institucionales</div>
+      <div id="kpiAdopt" class="kpi-val">—</div>
+      <div id="kpiAdoptSub" class="kpi-sub">Tesis, cátedras y equipos registrados</div>
+    </div>
+  </section>
+
+  <div class="card">
+    <div class="card-h">
+      <h2>Nota metodológica y transparencia contrafactual</h2>
+      <div class="btn-row">
+        <button type="button" class="btn btn-soft btn-sm" onclick="exportLedgerCSV()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Descargar libro mayor (.csv)</span>
+        </button>
+      </div>
+    </div>
+    <div class="note-box">
+      <strong>Principio de subestimación deliberada (inspirado en OpenStax y BCcampus):</strong> Contamos exclusivamente protocolos completados que superan nuestros filtros automáticos de calidad en Cloudflare D1 más las adopciones institucionales registradas voluntariamente. Tomamos como piso conservador <strong>USD 3,50 por aplicación</strong> (referencia pública baja de pines digitales básicos en Latinoamérica, banda USD 3,06–4,27) y <strong>USD 18,00</strong> como equivalente con informe interpretativo estructurado (banda USD 18–28).<br><br>
+      <strong>Advertencia contrafactual:</strong> En Latinoamérica, muchos estudiantes o instituciones con presupuesto limitado no comprarían licencias comerciales; recurrirían a copias no autorizadas o desistirían de evaluar. Por rigor científico, reportamos estas cifras como <strong>valor comercial equivalente liberado en acceso abierto</strong> (<em>cost avoidance</em>), no como ahorro 100 % en efectivo (~30 % ahorro presupuestario directo y ~70 % acceso legal y estandarizado habilitado).
+    </div>
+    <ul class="method-list">
+      <li><strong>Núcleo digital verificado (D1):</strong> <span id="mD1">Cargando...</span> · Estudios creados: <strong id="mStudies">—</strong> · Protocolos normativos del mes actual: <strong id="mMonth">—</strong> · Países activos: <strong id="mCountries">—</strong>.</li>
+      <li><strong>Base normativa inicial BF-ES v1.3.0:</strong> N = 2.518 participantes en 15 países hispanohablantes (DOI: <a href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;">10.5281/zenodo.25072172</a>).</li>
+    </ul>
+  </div>
+
+  <div class="two-col">
+    <!-- CALCULADORA DE COSTO EVITADO PARA FACULTADES Y TESIS -->
+    <section class="card">
+      <div class="card-h">
+        <h2>Calculadora para facultades y tesis</h2>
+        <span>Dictamen técnico PDF de 1 página</span>
+      </div>
+      <p style="font-size:0.83rem;color:var(--muted);margin:0 0 0.9rem;">Calcula el costo comercial equivalente evitado al usar instrumentos abiertos de BIVEC en un anteproyecto de tesis, asignatura o diagnóstico institucional.</p>
+      <div class="field-grid">
+        <div class="field full">
+          <label for="calcOrg">Universidad, facultad o institución (opcional para el PDF)</label>
+          <input id="calcOrg" type="text" maxlength="120" placeholder="Ej. Facultad de Psicología — Tesis de Grado">
+        </div>
+        <div class="field">
+          <label for="calcN">Número de participantes (N)</label>
+          <input id="calcN" type="number" min="1" max="50000" value="150" oninput="updateCalc()">
+        </div>
+        <div class="field">
+          <label for="calcInst">Instrumentos por persona</label>
+          <select id="calcInst" onchange="updateCalc()">
+            <option value="1" selected>1 instrumento (ej. BF-ES)</option>
+            <option value="2">2 instrumentos (ej. BF-ES + tamizaje)</option>
+            <option value="3">3 instrumentos (batería completa)</option>
+            <option value="4">4 instrumentos</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="calc-out">
+        <div>
+          <div id="calcFloorVal" class="calc-num">USD 525</div>
+          <div class="calc-cap">Piso conservador (solo corrección · USD 3,50/uso)</div>
+        </div>
+        <div>
+          <div id="calcRepVal" class="calc-num">USD 2.700</div>
+          <div class="calc-cap">Equiv. informe digital (USD 18,00/uso)</div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button id="btnCalcPdf" type="button" class="btn" onclick="downloadDictamenPDF(this)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <span>Descargar dictamen PDF (1 pág.)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- REGISTRO DE ADOPCIÓN (15 SEGUNDOS ESTILO BCCAMPUS) -->
+    <section class="card">
+      <div class="card-h">
+        <h2>Registra tu adopción (15 segundos)</h2>
+        <span>Tesis, cátedra, clínica o equipo</span>
+      </div>
+      <p style="font-size:0.83rem;color:var(--muted);margin:0 0 0.9rem;">¿Usaste un instrumento o manual de BIVEC? Registrar tu institución ayuda a documentar el impacto real de la ciencia abierta en Latinoamérica (sin datos de evaluados).</p>
+      <form id="adoptForm" onsubmit="submitAdoption(event)">
+        <input id="aTrap" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true">
+        <div class="field-grid">
+          <div class="field full">
+            <label for="aInst">Universidad, institución o práctica *</label>
+            <input id="aInst" type="text" required minlength="3" maxlength="140" placeholder="Ej. Universidad Nacional Mayor de San Marcos">
+          </div>
+          <div class="field">
+            <label for="aCountry">País *</label>
+            <select id="aCountry" required>
+              <option value="EC">Ecuador</option>
+              <option value="CO">Colombia</option>
+              <option value="MX">México</option>
+              <option value="PE">Perú</option>
+              <option value="CL">Chile</option>
+              <option value="AR">Argentina</option>
+              <option value="ES">España</option>
+              <option value="BO">Bolivia</option>
+              <option value="UY">Uruguay</option>
+              <option value="PY">Paraguay</option>
+              <option value="CR">Costa Rica</option>
+              <option value="GT">Guatemala</option>
+              <option value="PA">Panamá</option>
+              <option value="DO">Rep. Dominicana</option>
+              <option value="VE">Venezuela</option>
+              <option value="BR">Brasil</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="aUse">Ámbito de uso *</label>
+            <select id="aUse" required>
+              <option value="tesis">Tesis de grado / posgrado</option>
+              <option value="docencia">Docencia / cátedra</option>
+              <option value="investigacion">Investigación científica</option>
+              <option value="clinica">Práctica clínica / orientación</option>
+              <option value="organizaciones">Organizaciones / bienestar</option>
+              <option value="comunitario">Proyecto comunitario</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="aN">Participantes aprox. (N)</label>
+            <input id="aN" type="number" min="0" max="50000" value="100" placeholder="Ej. 150">
+          </div>
+          <div class="field">
+            <label for="aYear">Año</label>
+            <input id="aYear" type="number" min="2024" max="2030" value="2026">
+          </div>
+          <div class="field">
+            <label for="aName">Responsable (opcional, sin correo)</label>
+            <input id="aName" type="text" maxlength="100" placeholder="Ej. Mgtr. Laura Mendoza">
+          </div>
+          <div class="field">
+            <label for="aOrcid">ORCID o enlace a tesis (opcional)</label>
+            <input id="aOrcid" type="text" maxlength="200" placeholder="0000-0000-0000-0000 o https://...">
+          </div>
+        </div>
+        <button id="btnAdoptSubmit" type="submit" class="btn btn-soft" style="width:100%;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Registrar adopción en el libro mayor</span>
+        </button>
+        <div id="adoptMsg" class="status-msg" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+  </div>
+
+  <!-- TABLA PÚBLICA DE ADOPCIONES VERIFICADAS -->
+  <section class="card">
+    <div class="card-h">
+      <h2>Adopciones institucionales recientes</h2>
+      <span id="adoptTableSub">Registro abierto Zero-PII</span>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Institución</th><th>País</th><th>Ámbito</th><th>Muestra (N)</th><th>Año</th><th>Referencia</th></tr>
+        </thead>
+        <tbody id="adoptTbody">
+          <tr><td colspan="6" style="text-align:center;color:var(--muted);padding:1.4rem;">Cargando registro en vivo...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div class="foot-top">
+      <div><strong>BIVEC Open Lab</strong> · Infraestructura abierta de psicometría e investigación · Latinoamérica</div>
+      <div class="foot-links">
+        <a href="../">Laboratorio</a>
+        <a href="../evaluacion/">Evaluación</a>
+        <a href="../app/">Mi cuenta</a>
+        <a href="../test-big-five-es/recursos.html">Documentación</a>
+        <a href="https://github.com/bivecglobal" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="foot-colophon">
+      <span>Licencia CC BY-SA 4.0 · Contabilidad abierta Zero-PII</span>
+      <span>Iniciativa fundada por Jaime A. Imbaquingo Castro (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener">ORCID</a>)</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const API_BASE = "https://bivec-bfes-api.somosbivec.workers.dev";
+const PRICE_FLOOR = 3.50;
+const PRICE_REPORT = 18.00;
+const USE_LABELS = {
+  tesis: "Tesis",
+  docencia: "Docencia",
+  investigacion: "Investigación",
+  clinica: "Clínica",
+  organizaciones: "Organizaciones",
+  comunitario: "Comunitario"
+};
+
+let ledgerData = null;
+
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, m => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[m]));
+}
+function fmtInt(n) {
+  return Math.round(Number(n) || 0).toLocaleString("es-ES");
+}
+function fmtUsd(n) {
+  return "USD " + Math.round(Number(n) || 0).toLocaleString("es-ES");
+}
+
+function renderLedger(d) {
+  ledgerData = d;
+  const d1Valid = Number(d.total_protocols || d.total_gold_protocols || 0);
+  const adoptN = Number(d.adoptions_participants_sum || 0);
+  const effApps = d1Valid + adoptN;
+  document.getElementById("kpiFloor").textContent = fmtUsd(effApps * PRICE_FLOOR);
+  document.getElementById("kpiFloorSub").textContent = `${fmtInt(effApps)} aplicaciones equiv. × USD 3,50`;
+  document.getElementById("kpiRep").textContent = fmtUsd(effApps * PRICE_REPORT);
+  document.getElementById("kpiProto").textContent = fmtInt(d1Valid);
+  document.getElementById("kpiProtoSub").textContent = `${fmtInt(d.total_gold_protocols || 0)} oro normativo · +${fmtInt(d.month_gold_protocols || 0)} este mes`;
+  document.getElementById("kpiAdopt").textContent = fmtInt(d.adoptions_count || 0);
+  document.getElementById("kpiAdoptSub").textContent = adoptN > 0 ? `${fmtInt(adoptN)} participantes reportados` : "Sé el primero en registrar tu institución";
+
+  document.getElementById("mD1").textContent = `${fmtInt(d1Valid)} protocolos válidos (${fmtInt(d.total_gold_protocols || 0)} normativos oro)`;
+  document.getElementById("mStudies").textContent = fmtInt(d.total_studies || 0);
+  document.getElementById("mMonth").textContent = fmtInt(d.month_gold_protocols || 0);
+  document.getElementById("mCountries").textContent = fmtInt(d.countries_count || d.countries_represented || 0);
+
+  renderAdoptionsTable(d.recent_adoptions || []);
+}
+
+function renderAdoptionsTable(rows) {
+  const tb = document.getElementById("adoptTbody");
+  if (!rows.length) {
+    tb.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:1.45rem;">Aún no hay adopciones registradas públicamente. Si usaste BF-ES en una tesis, cátedra o equipo, regístralo arriba en 15 segundos.</td></tr>`;
+    return;
+  }
+  tb.innerHTML = rows.map(r => {
+    const refHtml = r.orcid_or_url
+      ? `<a href="${esc(r.orcid_or_url)}" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:underline;font-weight:500;">${esc(r.contact_name || "Ver enlace ↗")}</a>`
+      : (r.contact_name ? esc(r.contact_name) : `<span style="color:var(--muted);">—</span>`);
+    return `<tr>
+      <td><strong>${esc(r.institution)}</strong></td>
+      <td>${esc(r.country_iso)}</td>
+      <td><span class="pill-tag">${esc(USE_LABELS[r.use_case] || r.use_case)}</span></td>
+      <td style="font-variant-numeric:tabular-nums;">${r.sample_n > 0 ? fmtInt(r.sample_n) : "—"}</td>
+      <td style="font-variant-numeric:tabular-nums;">${esc(r.year_num)}</td>
+      <td>${refHtml}</td>
+    </tr>`;
+  }).join("");
+}
+
+async function loadLedger() {
+  try {
+    const res = await fetch(`${API_BASE}/api/stats/public`);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    renderLedger(data);
+  } catch (e) {
+    document.getElementById("kpiFloor").textContent = "Sin conexión";
+    document.getElementById("adoptTbody").innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:1.3rem;">No se pudo consultar el libro mayor en este momento.</td></tr>`;
+  }
+}
+
+function updateCalc() {
+  const n = Math.max(1, Math.min(50000, parseInt(document.getElementById("calcN").value, 10) || 1));
+  const inst = Math.max(1, Math.min(10, parseInt(document.getElementById("calcInst").value, 10) || 1));
+  const apps = n * inst;
+  document.getElementById("calcFloorVal").textContent = fmtUsd(apps * PRICE_FLOOR);
+  document.getElementById("calcRepVal").textContent = fmtUsd(apps * PRICE_REPORT);
+}
+
+async function submitAdoption(ev) {
+  ev.preventDefault();
+  const btn = document.getElementById("btnAdoptSubmit");
+  const msg = document.getElementById("adoptMsg");
+  msg.className = "status-msg";
+  msg.textContent = "";
+  const orig = btn.innerHTML;
+  btn.disabled = true;
+  btn.textContent = "Guardando...";
+  try {
+    const payload = {
+      instrument_code: "bf-es-1.3",
+      institution: document.getElementById("aInst").value.trim(),
+      country_iso: document.getElementById("aCountry").value,
+      use_case: document.getElementById("aUse").value,
+      sample_n: parseInt(document.getElementById("aN").value, 10) || 0,
+      year_num: parseInt(document.getElementById("aYear").value, 10) || new Date().getFullYear(),
+      contact_name: document.getElementById("aName").value.trim(),
+      orcid_or_url: document.getElementById("aOrcid").value.trim(),
+      website_url: document.getElementById("aTrap").value
+    };
+    const res = await fetch(`${API_BASE}/api/impact/adoptions`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok || !out.ok) throw new Error(out.error || "No se pudo registrar.");
+    document.getElementById("adoptForm").reset();
+    document.getElementById("aYear").value = String(new Date().getFullYear());
+    msg.className = "status-msg ok";
+    msg.textContent = out.status === "pending"
+      ? "Recibido para verificación (muestra > 5.000). Gracias por aportar transparencia."
+      : "Adopción registrada y publicada en el Libro Mayor. ¡Gracias!";
+    if (out.adoption && out.status === "published" && ledgerData) {
+      ledgerData.adoptions_count = (ledgerData.adoptions_count || 0) + 1;
+      ledgerData.adoptions_participants_sum = (ledgerData.adoptions_participants_sum || 0) + (out.adoption.sample_n || 0);
+      ledgerData.recent_adoptions = [out.adoption, ...(ledgerData.recent_adoptions || [])].slice(0, 25);
+      renderLedger(ledgerData);
+    }
+  } catch (e) {
+    msg.className = "status-msg err";
+    msg.textContent = e.message || "Error al registrar la adopción.";
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = orig;
+  }
+}
+
+function exportLedgerCSV() {
+  const d = ledgerData || {};
+  const d1Valid = Number(d.total_protocols || d.total_gold_protocols || 0);
+  const adoptN = Number(d.adoptions_participants_sum || 0);
+  const effApps = d1Valid + adoptN;
+  const rows = [
+    ["Metrica", "Valor", "Nota_Metodologica"],
+    ["Fecha_UTC", new Date().toISOString(), "Corte en vivo Cloudflare D1"],
+    ["Protocolos_Validos_D1", d1Valid, "Excluye respuestas en cuarentena/incompletas"],
+    ["Protocolos_Oro_Normativos", d.total_gold_protocols || 0, "Consistencia verificada y consentimiento normativo"],
+    ["Protocolos_Oro_Mes_Actual", d.month_gold_protocols || 0, "Mes calendario UTC actual"],
+    ["Estudios_Creados", d.total_studies || 0, "Aplicaciones individuales y grupales"],
+    ["Paises_Activos", d.countries_count || 0, "Codigos ISO-2 distintos"],
+    ["Adopciones_Institucionales", d.adoptions_count || 0, "Registro voluntario estilo BCcampus"],
+    ["Participantes_En_Adopciones", adoptN, "Suma reportada en adopciones publicadas"],
+    ["Aplicaciones_Equivalentes_Total", effApps, "D1 validos + adopciones publicadas"],
+    ["Valor_Comercial_Piso_USD", (effApps * PRICE_FLOOR).toFixed(2), "USD 3.50/aplicacion (correccion digital basica LatAm)"],
+    ["Valor_Comercial_Informe_USD", (effApps * PRICE_REPORT).toFixed(2), "USD 18.00/aplicacion (informe interpretativo digital)"]
+  ];
+  const csv = "\uFEFF" + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `BIVEC_Libro_Mayor_Impacto_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+let jsPdfReady = null;
+function loadJsPdf() {
+  if (window.jspdf?.jsPDF) return Promise.resolve();
+  if (!jsPdfReady) {
+    jsPdfReady = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
+      s.onload = resolve;
+      s.onerror = () => reject(new Error("No se pudo cargar el generador PDF."));
+      document.head.appendChild(s);
+    });
+  }
+  return jsPdfReady;
+}
+
+async function downloadDictamenPDF(btn) {
+  const orig = btn.innerHTML;
+  btn.disabled = true;
+  btn.textContent = "Generando PDF...";
+  try {
+    await loadJsPdf();
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit: "mm", format: "a4" });
+    const org = document.getElementById("calcOrg").value.trim() || "Institución / Proyecto Académico";
+    const n = Math.max(1, Math.min(50000, parseInt(document.getElementById("calcN").value, 10) || 150));
+    const inst = Math.max(1, Math.min(10, parseInt(document.getElementById("calcInst").value, 10) || 1));
+    const apps = n * inst;
+    const floorUsd = apps * PRICE_FLOOR;
+    const repUsd = apps * PRICE_REPORT;
+    const fecha = new Date().toLocaleDateString("es-ES");
+    const NAVY = [30, 58, 95], INK = [15, 23, 42], MUTED = [100, 116, 139], SOFT = [244, 247, 250], LINE = [218, 225, 234];
+
+    doc.setFont("helvetica", "normal"); doc.setFontSize(7.6); doc.setTextColor(...MUTED);
+    doc.text("BIVEC OPEN LAB · INFRAESTRUCTURA ABIERTA DE PSICOMETRÍA PARA LATINOAMÉRICA", 16, 12);
+    doc.text(`Emitido: ${fecha}`, 194, 12, { align: "right" });
+    doc.setDrawColor(...LINE); doc.line(16, 14.5, 194, 14.5);
+
+    let y = 24;
+    doc.setFont("helvetica", "bold"); doc.setFontSize(14.5); doc.setTextColor(...NAVY);
+    doc.text("DICTAMEN DE VIABILIDAD Y COSTO COMERCIAL EVITADO", 16, y);
+    y += 6.2;
+    doc.setFont("helvetica", "normal"); doc.setFontSize(9.5); doc.setTextColor(...MUTED);
+    doc.text("Estimación auditable mediante instrumentos psicométricos de acceso abierto (CC BY-SA 4.0)", 16, y);
+    y += 10;
+
+    doc.setFillColor(...SOFT); doc.setDrawColor(...LINE);
+    doc.roundedRect(16, y, 178, 22, 2, 2, "FD");
+    doc.setFont("helvetica", "bold"); doc.setFontSize(8.5); doc.setTextColor(...NAVY);
+    doc.text("Institución / Proyecto:", 21, y + 7.5);
+    doc.text("Alcance estimado:", 21, y + 15);
+    doc.setFont("helvetica", "normal"); doc.setTextColor(...INK);
+    doc.text(doc.splitTextToSize(org, 132)[0], 60, y + 7.5);
+    doc.text(`${fmtInt(n)} participantes × ${inst} instrumento(s) = ${fmtInt(apps)} aplicaciones equivalentes`, 60, y + 15);
+    y += 30;
+
+    // Dos cajas de valoración
+    doc.setFillColor(238, 243, 248); doc.setDrawColor(184, 199, 220);
+    doc.roundedRect(16, y, 86, 30, 2, 2, "FD");
+    doc.setFont("helvetica", "bold"); doc.setFontSize(8); doc.setTextColor(...NAVY);
+    doc.text("PISO CONSERVADOR (CORRECCIÓN BÁSICA)", 21, y + 8);
+    doc.setFontSize(16);
+    doc.text(fmtUsd(floorUsd), 21, y + 18);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(7.6); doc.setTextColor(...MUTED);
+    doc.text("Referencia comercial baja LatAm: USD 3,50 / uso", 21, y + 24.5);
+
+    doc.setFillColor(255, 255, 255); doc.setDrawColor(...LINE);
+    doc.roundedRect(108, y, 86, 30, 2, 2, "FD");
+    doc.setFont("helvetica", "bold"); doc.setFontSize(8); doc.setTextColor(...INK);
+    doc.text("EQUIV. CON INFORME DIGITAL", 113, y + 8);
+    doc.setFontSize(16); doc.setTextColor(...NAVY);
+    doc.text(fmtUsd(repUsd), 113, y + 18);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(7.6); doc.setTextColor(...MUTED);
+    doc.text("Referencia baja con informe PDF: USD 18,00 / uso", 113, y + 24.5);
+    y += 40;
+
+    doc.setFont("helvetica", "bold"); doc.setFontSize(10); doc.setTextColor(...NAVY);
+    doc.text("1. Fundamento técnico y licenciamiento abierto", 16, y); y += 6;
+    doc.setFont("helvetica", "normal"); doc.setFontSize(8.8); doc.setTextColor(...INK);
+    const p1 = doc.splitTextToSize("Los instrumentos publicados por BIVEC Open Lab se basan en bancos de ítems científicos de dominio público (como IPIP-NEO-120 en BF-ES v1.3.0, baremos hispanohablantes N = 2.518 en 15 países), bajo licencia Creative Commons BY-SA 4.0 y diseño Zero-PII (sin nombres completos ni documentos de identidad en servidor). Su uso en tesis, docencia e investigación cumple con los estándares éticos de la Declaración de Helsinki, CIOMS/OMS y AERA/APA/NCME, eliminando riesgos legales por uso de copias no autorizadas.", 178);
+    doc.text(p1, 16, y); y += p1.length * 4.5 + 6;
+
+    doc.setFont("helvetica", "bold"); doc.setFontSize(10); doc.setTextColor(...NAVY);
+    doc.text("2. Metodología de costo evitado y transparencia contrafactual", 16, y); y += 6;
+    doc.setFont("helvetica", "normal"); doc.setFontSize(8.8); doc.setTextColor(...INK);
+    const p2 = doc.splitTextToSize("Siguiendo estándares internacionales de contabilidad de recursos educativos abiertos (OpenStax / BCcampus), la estimación aplica subestimación deliberada tomando la banda inferior documentada de corrección digital en distribuidores comerciales de Latinoamérica (USD 3,06 a USD 4,27 por aplicación; piso adoptado: USD 3,50) y excluye el costo de manuales impresos o suscripciones anuales. Esta cifra representa el valor comercial equivalente liberado en acceso abierto (cost avoidance), habilitando evaluación legal y estandarizada sin barrera económica.", 178);
+    doc.text(p2, 16, y); y += p2.length * 4.5 + 8;
+
+    doc.setFillColor(...SOFT); doc.setDrawColor(...LINE);
+    doc.roundedRect(16, y, 178, 22, 2, 2, "FD");
+    doc.setFont("helvetica", "bold"); doc.setFontSize(8.2); doc.setTextColor(...NAVY);
+    doc.text("Referencia oficial citable (APA 7):", 21, y + 6.5);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(8); doc.setTextColor(...INK);
+    const cite = doc.splitTextToSize("Imbaquingo Castro, J. A. (2026). Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante (Version 1.3.0). BIVEC Open Lab. https://doi.org/10.5281/zenodo.25072172", 168);
+    doc.text(cite, 21, y + 11.8);
+    y += 34;
+
+    doc.setDrawColor(...MUTED); doc.setLineWidth(0.3); doc.line(16, y, 92, y);
+    doc.setFont("helvetica", "bold"); doc.setFontSize(8.6); doc.setTextColor(...INK);
+    doc.text("Jaime Alexander Imbaquingo Castro", 16, y + 5);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(7.8); doc.setTextColor(...MUTED);
+    doc.text("Fundador y Director · BIVEC Open Lab · ORCID: 0009-0001-3526-946X", 16, y + 9.5);
+
+    doc.setDrawColor(...LINE); doc.line(16, 282, 194, 282);
+    doc.setFontSize(7.4); doc.setTextColor(...MUTED);
+    doc.text("Libro Mayor público verificable: https://bivecglobal.github.io/impacto/", 16, 287);
+    doc.text("BIVEC Open Lab · Acceso Abierto", 194, 287, { align: "right" });
+
+    doc.save(`BIVEC_Dictamen_Costo_Evitado_${n}p.pdf`);
+  } catch (e) {
+    alert(e.message || "Error al generar el dictamen PDF.");
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = orig;
+  }
+}
+
+updateCalc();
+loadLedger();
+</script>
+</body>
+</html>
