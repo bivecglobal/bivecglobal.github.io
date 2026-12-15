@@ -576,14 +576,12 @@
           </button>
           <div class="cselect-menu">
             <button type="button" class="cselect-opt active" onclick="pickCSelect('csInstrument','evInstrument','bf-es-1.3','Test Big Five (BF-ES · 120 ítems)',this)"><span>Test Big Five (BF-ES · 120 ítems · 30 facetas)</span><span class="tag ok">Activo</span></button>
-            <button type="button" class="cselect-opt" onclick="pickCSelect('csInstrument','evInstrument','phq-gad-es-1.0','PHQ-9 + GAD-7 (Combinado · 16 ítems)',this)"><span>PHQ-9 + GAD-7 (Depresión y Ansiedad · PHQ-ADS)</span><span class="tag ok">Nuevo</span></button>
-            <button type="button" class="cselect-opt" onclick="pickCSelect('csInstrument','evInstrument','phq9-es-1.0','PHQ-9 (Solo Depresión · 9 ítems)',this)"><span>PHQ-9 (Solo Depresión · 9 ítems)</span><span class="tag ok">Activo</span></button>
-            <button type="button" class="cselect-opt" onclick="pickCSelect('csInstrument','evInstrument','gad7-es-1.0','GAD-7 (Solo Ansiedad · 7 ítems)',this)"><span>GAD-7 (Solo Ansiedad · 7 ítems)</span><span class="tag ok">Activo</span></button>
-            <button type="button" class="cselect-opt" onclick="pickCSelect('csInstrument','evInstrument','phq8-gad7-es-1.0','PHQ-8 + GAD-7 (Sin ítem 9 · 15 ítems)',this)"><span>PHQ-8 + GAD-7 (Encuestas masivas sin guardia)</span><span class="tag ok">Activo</span></button>
+            <button type="button" class="cselect-opt" onclick="pickCSelect('csInstrument','evInstrument','phq-gad-es-1.0','Depresión y Ansiedad (PHQ-9 + GAD-7 · 16 ítems)',this)"><span>Depresión y Ansiedad (PHQ-9 + GAD-7 · 16 ítems)</span><span class="tag ok">Activo</span></button>
+            <button type="button" class="cselect-opt" onclick="pickCSelect('csInstrument','evInstrument','phq9-es-1.0','Solo Depresión (PHQ-9 · 9 ítems)',this)"><span>Solo Depresión (PHQ-9 · 9 ítems)</span><span class="tag ok">Activo</span></button>
+            <button type="button" class="cselect-opt" onclick="pickCSelect('csInstrument','evInstrument','gad7-es-1.0','Solo Ansiedad (GAD-7 · 7 ítems)',this)"><span>Solo Ansiedad (GAD-7 · 7 ítems)</span><span class="tag ok">Activo</span></button>
+            <button type="button" class="cselect-opt" onclick="pickCSelect('csInstrument','evInstrument','phq8-gad7-es-1.0','Investigación: PHQ-8 + GAD-7 (15 ítems)',this)"><span>Investigación: PHQ-8 + GAD-7 (sin ítem 9 · 15 ítems)</span><span class="tag ok">Activo</span></button>
             <button type="button" class="cselect-opt" disabled><span>CBI-19-ES (Burnout Ocupacional)</span><span class="tag">Pronto</span></button>
             <button type="button" class="cselect-opt" disabled><span>O*NET RIASEC-ES (Orientación Vocacional)</span><span class="tag">Pronto</span></button>
-            <button type="button" class="cselect-opt" disabled><span>PHQ-9 + GAD-7 (Tamizaje Clínico)</span><span class="tag">Pronto</span></button>
-            <button type="button" class="cselect-opt" disabled><span>CBI-ES (Burnout Ocupacional)</span><span class="tag">Pronto</span></button>
           </div>
         </div>
       </div>
@@ -1612,19 +1610,19 @@ function renderMain() {
           <a class="btn btn-ghost btn-sm" style="min-height:40px;" href="${BFES_URL}recursos.html" target="_blank" rel="noopener noreferrer">Manual y ficha técnica ↗</a>
         </div>
       </div>
-      <div class="card" style="border-color:#99d5cc;background:#f7fdfc;margin-bottom:1.35rem;">
+      <div class="card" style="border-color:#b8c7dc;background:#fcfdff;margin-bottom:1.35rem;">
         <div>
           <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.45rem;">
-            <span class="tag ok"><span class="dot"></span>Disponible ahora · Nuevo</span>
-            <span class="tag">Cribado clínico y seguimiento</span>
+            <span class="tag ok"><span class="dot"></span>Disponible ahora</span>
+            <span class="tag">Tamizaje clínico</span>
             <span class="tag">7 a 16 ítems · 2–3 min</span>
           </div>
-          <h3>PHQ-9 y GAD-7 en Español (con PHQ-ADS y PHQ-8)</h3>
-          <p>Cribado y seguimiento de depresión y ansiedad con baremos hispanos (N = 8.370), protocolo automático Ítem 9, equivalencia PROMIS/BDI-II, cambio confiable RCI, PDF y Excel/SPSS.</p>
+          <h3>Test de Depresión y Ansiedad (PHQ-9 y GAD-7)</h3>
+          <p>Evaluación y seguimiento longitudinal con baremos hispanos estratificados en 4 países (N = 275.908). Incluye aplicación 1 a 1 y grupal, PDF A4 editable, cambio fiable RCI y Excel listo para SPSS/Jamovi.</p>
         </div>
         <div class="btn-row">
-          <button class="btn btn-sm" style="min-height:40px;" onclick="openNewEvalModal();pickCSelect('csInstrument','evInstrument','phq-gad-es-1.0','PHQ-9 + GAD-7 (Combinado · 16 ítems)',document.querySelectorAll('#csInstrument .cselect-opt')[1])">+ Crear evaluación</button>
-          <a class="btn btn-ghost btn-sm" style="min-height:40px;" href="${location.origin}/phq-gad/" target="_blank" rel="noopener noreferrer">Manual, Excel y SPSS ↗</a>
+          <button class="btn btn-sm" style="min-height:40px;" onclick="openNewEvalModal();pickCSelect('csInstrument','evInstrument','phq-gad-es-1.0','Depresión y Ansiedad (PHQ-9 + GAD-7 · 16 ítems)',document.querySelectorAll('#csInstrument .cselect-opt')[1])">+ Crear evaluación</button>
+          <a class="btn btn-ghost btn-sm" style="min-height:40px;" href="${PHQGAD_URL}recursos.html" target="_blank" rel="noopener noreferrer">Manual y ficha técnica ↗</a>
         </div>
       </div>
       <div style="font-size:0.74rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);margin:0 0 0.65rem;">Próximamente en BIVEC Open Lab</div>

@@ -27,43 +27,52 @@
   </url>
   <url>
     <loc>https://somosbivec.com/phq-gad/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
     <image:image>
-      <image:loc>https://somosbivec.com/phq-gad/img/fig1_distribuciones_y_cortes.png</image:loc>
+      <image:loc>https://somosbivec.com/phq-gad/img/estructura-phq9-gad7-phqads.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://somosbivec.com/phq-gad/img/fig2_red_sintomas_puente.png</image:loc>
+      <image:loc>https://somosbivec.com/phq-gad/img/cortes-baremos-rci-phq9-gad7.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://somosbivec.com/phq-gad/img/fig3_irt_precision_y_csem.png</image:loc>
-    </image:image>
-    <image:image>
-      <image:loc>https://somosbivec.com/phq-gad/img/fig4_item9_y_discapacidad_dpq100.png</image:loc>
+      <image:loc>https://somosbivec.com/phq-gad/img/informe-pdf-phq9-gad7-bivec.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/phq-9/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/phq-gad/img/estructura-phq9-gad7-phqads.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/phq-gad/img/cortes-baremos-rci-phq9-gad7.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/gad-7/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/phq-gad/img/estructura-phq9-gad7-phqads.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://somosbivec.com/phq-gad/img/cortes-baremos-rci-phq9-gad7.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/test-phq-gad-es/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://somosbivec.com/evaluacion/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
