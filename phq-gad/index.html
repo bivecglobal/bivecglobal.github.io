@@ -430,7 +430,12 @@
       .mob-sticky .btn { min-height:44px; padding:0 0.9rem; font-size:0.84rem; }
       .mob-sticky .ms-main { flex:1; }
     }
-  </style>
+  
+  .bivec-top-btn { position:fixed; right:18px; bottom:max(20px,env(safe-area-inset-bottom,0px)); z-index:35; width:40px; height:40px; border-radius:999px; border:1px solid #CBD5E1; background:rgba(255,255,255,0.96); color:#142B47; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 6px 18px rgba(15,23,42,0.10); opacity:0; pointer-events:none; transform:translateY(8px); transition:opacity 0.18s,transform 0.18s,bottom 0.2s; }
+  .bivec-top-btn.show { opacity:1; pointer-events:auto; transform:translateY(0); }
+  @media (hover:hover) and (pointer:fine) { .bivec-top-btn:hover { border-color:#142B47; background:#F8FAFC; } }
+  @media (max-width:768px) { .bivec-top-btn { right:14px; bottom:calc(82px + env(safe-area-inset-bottom,0px)); width:38px; height:38px; } }
+</style>
   <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/app/*"}},{"not":{"href_matches":"/api/*"}},{"not":{"selector_matches":"[download]"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body>
@@ -696,7 +701,7 @@
   <div id="lbCap" class="lb-foot"></div>
 </div>
 
-<button type="button" id="bivecTopBtn" aria-label="Volver arriba" title="Volver arriba" style="position:fixed;right:18px;bottom:max(20px,env(safe-area-inset-bottom));z-index:35;width:40px;height:40px;border-radius:999px;border:1px solid #CBD5E1;background:rgba(255,255,255,0.95);color:#142B47;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(15,23,42,0.10);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity 0.18s,transform 0.18s;" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+<button type="button" id="bivecTopBtn" class="bivec-top-btn" aria-label="Volver arriba" title="Volver arriba" onclick="window.scrollTo({top:0,behavior:'smooth'})">
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
 </button>
 <script>
@@ -705,7 +710,7 @@ function copyCite(btn){
   if(navigator.clipboard?.writeText) navigator.clipboard.writeText(t);
   const o=btn.textContent; btn.textContent="Cita copiada ✓"; setTimeout(()=>btn.textContent=o,1600);
 }
-(function(){var t=document.getElementById("bivecTopBtn");if(!t)return;window.addEventListener("scroll",function(){var on=window.scrollY>480;t.style.opacity=on?"1":"0";t.style.pointerEvents=on?"auto":"none";t.style.transform=on?"translateY(0)":"translateY(8px)";},{passive:true});})();
+(function(){var t=document.getElementById("bivecTopBtn");if(!t)return;window.addEventListener("scroll",function(){t.classList.toggle("show",window.scrollY>480);},{passive:true});})();
 (function(){
   try {
     if (localStorage.getItem("bivec:session")) {
