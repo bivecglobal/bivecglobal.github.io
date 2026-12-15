@@ -354,7 +354,9 @@
             </button>
             <div class="csel-menu" role="listbox">
               <button type="button" class="csel-opt active" role="option" aria-selected="true" onclick="pickCsel('cselDataInst','dInst','bf-es-1.3','Big Five (BF-ES · 120 ítems)',this)"><span>Big Five (BF-ES · 120 ítems)</span><span class="csel-tag">Activo</span></button>
-              <button type="button" class="csel-opt" role="option" disabled><span>PHQ-9 y GAD-7 (Carga CSV directa)</span><span class="csel-tag">Próximamente</span></button>
+              <button type="button" class="csel-opt" role="option" onclick="pickCsel('cselDataInst','dInst','phq-gad-es-1.0','Depresión y Ansiedad (PHQ-9 + GAD-7 · 16 ítems)',this)"><span>Depresión y Ansiedad (PHQ-9 + GAD-7 · 16 ítems)</span><span class="csel-tag">Activo</span></button>
+              <button type="button" class="csel-opt" role="option" onclick="pickCsel('cselDataInst','dInst','phq9-es-1.0','Solo Depresión (PHQ-9 · 9 ítems)',this)"><span>Solo Depresión (PHQ-9 · 9 ítems)</span><span class="csel-tag">Activo</span></button>
+              <button type="button" class="csel-opt" role="option" onclick="pickCsel('cselDataInst','dInst','gad7-es-1.0','Solo Ansiedad (GAD-7 · 7 ítems)',this)"><span>Solo Ansiedad (GAD-7 · 7 ítems)</span><span class="csel-tag">Activo</span></button>
               <button type="button" class="csel-opt" role="option" disabled><span>CBI-19-ES (Burnout ocupacional)</span><span class="csel-tag">Próximamente</span></button>
               <button type="button" class="csel-opt" role="option" disabled><span>O*NET RIASEC-ES (Intereses vocacionales)</span><span class="csel-tag">Próximamente</span></button>
             </div>
@@ -522,8 +524,8 @@
       <div class="foot-col">
         <h4>Plataforma</h4>
         <a href="../evaluacion/">Catálogo de tests</a>
-        <a href="../big-five/">Guía del modelo Big Five</a>
-        <a href="../test-big-five-es/">Test Big Five (BF-ES)</a>
+        <a href="../big-five/">Guía Big Five (BF-ES)</a>
+        <a href="../phq-gad/">Guía PHQ-9 y GAD-7</a>
         <a href="../app/">Mi cuenta</a>
       </div>
       <div class="foot-col">
@@ -539,7 +541,8 @@
           <span>GitHub ↗</span>
         </a>
         <a href="../test-big-five-es/recursos.html">Documentación BF-ES</a>
-        <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">Licencia CC BY-SA 4.0 ↗</a>
+        <a href="../test-phq-gad-es/recursos.html">Documentación PHQ-9/GAD-7</a>
+        <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer">Licencia CC BY 4.0 ↗</a>
       </div>
     </div>
     <div class="foot-bottom">
@@ -555,12 +558,45 @@ const INSTRUMENTS = {
   "bf-es-1.3": {
     code: "bf-es-1.3",
     name: "Big Five (BF-ES)",
+    kind: "bfes",
     items: 120,
+    scaleLbl: "1–5",
+    colHint: "i1–i120",
     negItems: new Set([
       9,19,24,30,39,40,48,49,51,53,54,60,62,67,68,69,70,73,74,75,
       78,79,80,81,83,84,85,88,89,90,92,94,96,97,98,99,100,101,102,
       103,104,105,106,107,108,109,110,111,113,114,115,116,118,119,120
     ])
+  },
+  "phq-gad-es-1.0": {
+    code: "phq-gad-es-1.0",
+    name: "Depresión y Ansiedad (PHQ-9 + GAD-7)",
+    kind: "clinical",
+    items: 16,
+    needPhq: 9,
+    needGad: 7,
+    scaleLbl: "0–3",
+    colHint: "PHQ1–PHQ9 y GAD1–GAD7"
+  },
+  "phq9-es-1.0": {
+    code: "phq9-es-1.0",
+    name: "Depresión (PHQ-9)",
+    kind: "clinical",
+    items: 9,
+    needPhq: 9,
+    needGad: 0,
+    scaleLbl: "0–3",
+    colHint: "PHQ1–PHQ9"
+  },
+  "gad7-es-1.0": {
+    code: "gad7-es-1.0",
+    name: "Ansiedad (GAD-7)",
+    kind: "clinical",
+    items: 7,
+    needPhq: 0,
+    needGad: 7,
+    scaleLbl: "0–3",
+    colHint: "GAD1–GAD7"
   }
 };
 
@@ -635,7 +671,12 @@ function pickCsel(cselId, hiddenId, val, label, btn) {
   if (hiddenId === "dInst") {
     const inst = INSTRUMENTS[val] || INSTRUMENTS["bf-es-1.3"];
     document.getElementById("cardSubData").textContent =
-      `Tu navegador verifica el orden de las ${inst.items} respuestas numéricas (1–5) y descarta nombres, correos o documentos antes de enviar.`;
+      `Tu navegador verifica el orden de las ${inst.items} respuestas numéricas (${inst.scaleLbl || "1–5"}) y descarta nombres, correos o documentos antes de enviar.`;
+    if (dzSub) dzSub.textContent = `Acepta Excel de BIVEC Suite, SPSS o Google Forms con columnas ${inst.colHint || "i1–i120"} (máx. 5 MB)`;
+    parsedRows = [];
+    if (previewBox) previewBox.classList.remove("show");
+    if (dz) dz.classList.remove("ready", "warn", "bad");
+    if (dzTitle) dzTitle.textContent = "Toca o arrastra tu archivo .xlsx o .csv";
   }
 }
 
@@ -838,10 +879,106 @@ function loadXlsxLib() {
   });
 }
 
+function parseClinicalVal(v) {
+  const s = String(v ?? "").trim();
+  if (/^[0-3](?:\.0+)?$/.test(s)) return parseInt(s[0], 10);
+  if (/^[0-3]\s*[-–:.]\s*\S/.test(s)) return parseInt(s[0], 10);
+  return null;
+}
+
+function parseClinicalUpload(wb, inst) {
+  const pref = ["Base_PHQ_GAD_SPSS", "Base_Grupal_SPSS", "Base_SPSS_Jamovi"];
+  const orderedSheets = [...pref.filter(n => wb.SheetNames.includes(n)), ...wb.SheetNames.filter(n => !pref.includes(n))];
+  const needPhq = inst.needPhq || 0;
+  const needGad = inst.needGad || 0;
+  for (const sh of orderedSheets) {
+    const rows = XLSX.utils.sheet_to_json(wb.Sheets[sh], { header: 1, defval: "" });
+    if (!rows.length) continue;
+    // 1. Detección por encabezados PHQ1..PHQ9 y GAD1..GAD7
+    for (let rIdx = 0; rIdx < Math.min(6, rows.length); rIdx++) {
+      const row = rows[rIdx];
+      if (!Array.isArray(row) || row.length < inst.items) continue;
+      const phqMap = new Map(), gadMap = new Map();
+      let ageCol = -1, sexCol = -1;
+      row.forEach((cell, cIdx) => {
+        const raw = String(cell ?? "").trim();
+        const norm = raw.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        if (ageCol === -1 && /^(edad|age|anos|age_yr)$/.test(norm)) ageCol = cIdx;
+        if (sexCol === -1 && /^(sexo|sex|sex_code|genero|gender)$/.test(norm)) sexCol = cIdx;
+        const mp = raw.match(/^phq[_\s.-]?0*([1-9])$/i);
+        if (mp && !phqMap.has(Number(mp[1]))) phqMap.set(Number(mp[1]), cIdx);
+        const mg = raw.match(/^gad[_\s.-]?0*([1-7])$/i);
+        if (mg && !gadMap.has(Number(mg[1]))) gadMap.set(Number(mg[1]), cIdx);
+      });
+      if (phqMap.size >= needPhq && gadMap.size >= needGad) {
+        const out = [];
+        for (let r = rIdx + 1; r < rows.length; r++) {
+          const line = rows[r];
+          if (!Array.isArray(line)) continue;
+          let pStr = "", gStr = "", ok = true;
+          for (let i = 1; i <= 9; i++) {
+            if (i <= needPhq) {
+              const v = parseClinicalVal(line[phqMap.get(i)]);
+              if (v === null) { ok = false; break; }
+              pStr += String(v);
+            } else pStr += "-";
+          }
+          if (!ok) continue;
+          for (let i = 1; i <= 7; i++) {
+            if (i <= needGad) {
+              const v = parseClinicalVal(line[gadMap.get(i)]);
+              if (v === null) { ok = false; break; }
+              gStr += String(v);
+            } else gStr += "-";
+          }
+          if (!ok) continue;
+          out.push({
+            responses_17: pStr + gStr + "-",
+            age_yr: ageCol >= 0 ? parseAgeVal(line[ageCol]) : null,
+            sex_code: sexCol >= 0 ? parseSexVal(line[sexCol]) : "N"
+          });
+        }
+        if (out.length) return { rows: out, mode: "headers_exact", preview: null };
+      }
+    }
+    // 2. Fallback posicional (bloque contiguo de inst.items valores 0–3)
+    const outPos = [];
+    let detStart = -1, firstVals = null;
+    for (let r = 0; r < rows.length; r++) {
+      const line = rows[r];
+      if (!Array.isArray(line) || line.length < inst.items) continue;
+      const nums = line.map(parseClinicalVal);
+      for (let st = 0; st <= nums.length - inst.items; st++) {
+        let ok = true;
+        for (let j = 0; j < inst.items; j++) if (nums[st + j] === null) { ok = false; break; }
+        if (ok) {
+          if (detStart === -1) { detStart = st; firstVals = nums.slice(st, st + inst.items); }
+          if (st === detStart) {
+            const sl = nums.slice(st, st + inst.items);
+            const pStr = needPhq ? sl.slice(0, 9).join("") : "---------";
+            const gStr = needGad ? (needPhq ? sl.slice(9, 16).join("") : sl.slice(0, 7).join("")) : "-------";
+            outPos.push({ responses_17: pStr + gStr + "-", age_yr: null, sex_code: "N" });
+          }
+          break;
+        }
+      }
+    }
+    if (outPos.length) {
+      return {
+        rows: outPos,
+        mode: "positional",
+        preview: [`Col ${detStart + 1} = ${firstVals[0]}`, `Col ${detStart + 2} = ${firstVals[1]}`, "…", `Col ${detStart + inst.items} = ${firstVals[inst.items - 1]}`]
+      };
+    }
+  }
+  throw new Error(`No se encontraron filas válidas con ${inst.items} respuestas en escala 0–3 (${inst.colHint}). Descarga la plantilla CSV oficial si necesitas ajustar tu archivo.`);
+}
+
 async function parseUploadFile(file, inst) {
   await loadXlsxLib();
   const buf = await file.arrayBuffer();
   const wb = XLSX.read(buf, { type: "array" });
+  if (inst.kind === "clinical") return parseClinicalUpload(wb, inst);
   const sheetNames = wb.SheetNames.includes("Base_SPSS_Jamovi")
     ? ["Base_SPSS_Jamovi", ...wb.SheetNames.filter(s => s !== "Base_SPSS_Jamovi")]
     : wb.SheetNames;
@@ -966,16 +1103,18 @@ async function handleFile(file) {
 
   try {
     const parsed = await parseUploadFile(file, inst);
-    const fp = verifyBfesFingerprint(parsed.rows, inst.negItems);
-    if (!fp.ok) {
-      dz.classList.add("bad");
-      dzTitle.textContent = file.name;
-      dzSub.innerHTML = `<span class="dz-err">✕ ${esc(fp.reason)}</span>`;
-      return;
+    if (inst.kind !== "clinical") {
+      const fp = verifyBfesFingerprint(parsed.rows, inst.negItems);
+      if (!fp.ok) {
+        dz.classList.add("bad");
+        dzTitle.textContent = file.name;
+        dzSub.innerHTML = `<span class="dz-err">✕ ${esc(fp.reason)}</span>`;
+        return;
+      }
     }
 
     parsedRows = parsed.rows;
-    parsedHash = await sha256Hex(parsed.rows.map(r => r.responses_120).join("\n"));
+    parsedHash = await sha256Hex(parsed.rows.map(r => r.responses_120 || r.responses_17 || "").join("\n"));
 
     if (parsed.mode === "positional") {
       needsOrderConfirm = true;
@@ -988,8 +1127,8 @@ async function handleFile(file) {
       dz.classList.add("ready");
       dzTitle.textContent = file.name;
       const modeMsg = parsed.mode === "headers_reordered"
-        ? "columnas i1–i120 reordenadas automáticamente"
-        : "formato oficial i1–i120 verificado";
+        ? `columnas ${inst.colHint} reordenadas automáticamente`
+        : `formato oficial ${inst.colHint} verificado`;
       dzSub.innerHTML = `<span class="dz-ok">✓ ${parsed.rows.length} respuestas válidas · ${modeMsg} · 0 datos personales</span>`;
     }
   } catch (e) {
@@ -1006,8 +1145,16 @@ dz.addEventListener("drop", e => { const f = e.dataTransfer?.files?.[0]; if (f) 
 
 function downloadTemplateCSV() {
   const inst = INSTRUMENTS[document.getElementById("dInst").value] || INSTRUMENTS["bf-es-1.3"];
-  const headers = ["edad", "sexo", ...Array.from({ length: inst.items }, (_, k) => "i" + (k + 1))];
-  const sample = ["22", "F", ...Array.from({ length: inst.items }, () => "3")];
+  let headers, sample;
+  if (inst.kind === "clinical") {
+    const phqCols = inst.needPhq ? Array.from({ length: 9 }, (_, k) => "PHQ" + (k + 1)) : [];
+    const gadCols = inst.needGad ? Array.from({ length: 7 }, (_, k) => "GAD" + (k + 1)) : [];
+    headers = ["edad", "sexo", ...phqCols, ...gadCols];
+    sample = ["24", "F", ...Array.from({ length: phqCols.length + gadCols.length }, (_, k) => String(k % 3))];
+  } else {
+    headers = ["edad", "sexo", ...Array.from({ length: inst.items }, (_, k) => "i" + (k + 1))];
+    sample = ["22", "F", ...Array.from({ length: inst.items }, () => "3")];
+  }
   const csv = "\uFEFF" + headers.join(",") + "\n" + sample.join(",") + "\n";
   const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
   const a = document.createElement("a");
@@ -1084,6 +1231,7 @@ document.getElementById("dataForm").addEventListener("submit", async (ev) => {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          instrument_version: inst.code,
           instrument_code: inst.code,
           country_iso, institution, study_ref,
           consent_confirmed: true, website_url, rows: chunk
@@ -1231,9 +1379,16 @@ document.getElementById("thesisForm").addEventListener("submit", async (ev) => {
   }
 });
 
-// Auto-abrir Tab 2 con codigo pre-llenado cuando vuelve desde su calendario o comprobante (?ref=CODIGO#tesis)
+// Auto-abrir Tab 2 con codigo pre-llenado o pre-seleccionar instrumento (?inst=phq-gad-es-1.0)
 (function initFromUrl(){
   const params = new URLSearchParams(location.search);
+  const instParam = params.get("inst");
+  if (instParam && INSTRUMENTS[instParam]) {
+    const dBtn = document.querySelector(`#cselDataInst .csel-opt[onclick*="'${instParam}'"]`);
+    if (dBtn) pickCsel("cselDataInst", "dInst", instParam, INSTRUMENTS[instParam].name, dBtn);
+    const tBtn = document.querySelector(`#cselThesisInst .csel-opt[onclick*="'${instParam}'"]`);
+    if (tBtn) pickCsel("cselThesisInst", "tInstCode", instParam, INSTRUMENTS[instParam].name, tBtn);
+  }
   const ref = params.get("ref");
   if (ref) {
     document.getElementById("tReceipt").value = ref.trim();

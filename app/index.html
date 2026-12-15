@@ -854,11 +854,11 @@ const BFES_URL = `${location.origin}/test-big-five-es/`;
 const PHQGAD_URL = `${location.origin}/test-phq-gad-es/`;
 function instMeta(id) {
   const map = {
-    "bf-es-1.3": { base: BFES_URL, tag: "BF-ES", name: "Big Five (BF-ES)", directParam: "directo=1" },
-    "phq-gad-es-1.0": { base: PHQGAD_URL, tag: "PHQ+GAD", name: "PHQ-9 + GAD-7", directParam: "applyHere=1" },
-    "phq9-es-1.0": { base: PHQGAD_URL, tag: "PHQ-9", name: "PHQ-9 (Depresión)", directParam: "applyHere=1" },
-    "gad7-es-1.0": { base: PHQGAD_URL, tag: "GAD-7", name: "GAD-7 (Ansiedad)", directParam: "applyHere=1" },
-    "phq8-gad7-es-1.0": { base: PHQGAD_URL, tag: "PHQ8+GAD", name: "PHQ-8 + GAD-7", directParam: "applyHere=1" }
+    "bf-es-1.3": { base: BFES_URL, tag: "BF-ES", name: "Big Five (BF-ES)", dur: "8–10 min", directParam: "directo=1" },
+    "phq-gad-es-1.0": { base: PHQGAD_URL, tag: "PHQ+GAD", name: "Depresión y Ansiedad (PHQ-9 + GAD-7)", dur: "2–3 min", directParam: "applyHere=1" },
+    "phq9-es-1.0": { base: PHQGAD_URL, tag: "PHQ-9", name: "Depresión (PHQ-9)", dur: "1–2 min", directParam: "applyHere=1" },
+    "gad7-es-1.0": { base: PHQGAD_URL, tag: "GAD-7", name: "Ansiedad (GAD-7)", dur: "1–2 min", directParam: "applyHere=1" },
+    "phq8-gad7-es-1.0": { base: PHQGAD_URL, tag: "PHQ8+GAD", name: "Investigación (PHQ-8 + GAD-7)", dur: "2–3 min", directParam: "applyHere=1" }
   };
   return map[id] || map["bf-es-1.3"];
 }
@@ -2109,7 +2109,7 @@ async function createSuiteStudy() {
       ? `${im.base}?estudio=${encodeURIComponent(data.code)}&pid=${encodeURIComponent(cleanPid)}`
       : `${im.base}?estudio=${encodeURIComponent(data.code)}`;
     const panelUrl = `${im.base}?panel=${encodeURIComponent(data.code)}`;
-    const waUrl = `https://wa.me/?text=${encodeURIComponent(`Hola, te comparto el enlace para completar la evaluación ${im.name}: ${partUrl}`)}`;
+    const waUrl = `https://wa.me/?text=${encodeURIComponent(`Hola, te comparto el enlace para completar la evaluación de ${im.name} (${im.dur}, confidencial y anónima): ${partUrl}`)}`;
     document.getElementById("evCreatedUrl").textContent = partUrl;
     document.getElementById("evReadyTitle").textContent = data.title || raw;
     const actsEl = document.getElementById("evReadyActions");
@@ -2346,7 +2346,7 @@ function openRowMenu(ev, code) {
     ? `${im.base}?estudio=${encodeURIComponent(s.code)}&pid=${encodeURIComponent(pid)}`
     : `${im.base}?estudio=${encodeURIComponent(s.code)}`;
   const panelUrl = `${im.base}?panel=${encodeURIComponent(s.code)}`;
-  const waUrl = `https://wa.me/?text=${encodeURIComponent(`Hola, te comparto el enlace para completar la evaluación ${im.name}: ${partUrl}`)}`;
+  const waUrl = `https://wa.me/?text=${encodeURIComponent(`Hola, te comparto el enlace para completar la evaluación de ${im.name} (${im.dur}, confidencial y anónima): ${partUrl}`)}`;
   const m = document.getElementById("rowCtxMenu");
   const nTot = s.total_n || 0;
   m.innerHTML = `

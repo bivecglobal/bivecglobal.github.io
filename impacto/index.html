@@ -349,7 +349,7 @@
         <span class="kpi-lbl">Ahorro estimado a usuarios</span>
         <span class="tip-wrap">
           <button type="button" class="tip-btn" aria-label="Qué significa Ahorro estimado a usuarios">?</button>
-          <span class="tip-pop" role="tooltip">Estimación de lo ahorrado por usuarios e instituciones al usar pruebas abiertas de BIVEC (referencia: USD 18 por informe digital comercial). BIVEC es 100 % gratuito.</span>
+          <span class="tip-pop" role="tooltip">Estimación por instrumento frente a pruebas comerciales equivalentes (USD 18 en inventarios extensos de personalidad; USD 4–8 en escalas clínicas breves de depresión/ansiedad). BIVEC es 100 % gratuito.</span>
         </span>
       </div>
       <div class="kpi-cap">Frente a tests de pago · 100 % gratis</div>
@@ -434,7 +434,7 @@
   </div>
 
   <div class="micro-foot">
-    <span>Datos acumulados en vivo · Sin datos personales (0 PII) · Ahorro estimado frente a tarifas comerciales equivalentes (USD 18 por informe digital completo); BIVEC Open Lab es gratuito bajo licencia CC BY-SA 4.0.</span>
+    <span>Datos acumulados en vivo · Sin datos personales (0 PII) · Ahorro estimado por instrumento frente a tarifas comerciales equivalentes (USD 18 en inventarios de personalidad de 120 ítems; USD 4–8 en escalas clínicas breves); BIVEC Open Lab es 100 % gratuito bajo licencias abiertas.</span>
   </div>
 </main>
 
@@ -453,8 +453,8 @@
         <h4>Plataforma</h4>
         <a href="../evaluacion/">Catálogo de tests</a>
         <a href="../big-five/">Guía Big Five (BF-ES)</a>
-        <a href="../phq-gad/">Manual PHQ-9 y GAD-7</a>
-        <a href="../test-phq-gad-es/">Test PHQ-9 y GAD-7</a>
+        <a href="../phq-gad/">Guía PHQ-9 y GAD-7</a>
+        <a href="../test-phq-gad-es/">Test Depresión y Ansiedad</a>
         <a href="../app/">Mi cuenta</a>
       </div>
       <div class="foot-col">
@@ -470,7 +470,8 @@
           <span>GitHub ↗</span>
         </a>
         <a href="../test-big-five-es/recursos.html">Documentación BF-ES</a>
-        <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">Licencia CC BY-SA 4.0 ↗</a>
+        <a href="../test-phq-gad-es/recursos.html">Documentación PHQ-9/GAD-7</a>
+        <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer">Licencia abierta ↗</a>
       </div>
     </div>
     <div class="foot-bottom">
@@ -487,14 +488,20 @@ const INST_LABELS = {
   "bf-es-manual": "Big Five (BF-ES)",
   "bf-es-excel": "Big Five (BF-ES)",
   "bf-es-spss": "Big Five (BF-ES)",
-  "phq-gad-es-1.0": "PHQ-9 + GAD-7 (PHQ-ADS)",
-  "phq9-es-1.0": "PHQ-9 (Depresión)",
-  "gad7-es-1.0": "GAD-7 (Ansiedad)",
-  "phq8-gad7-es-1.0": "PHQ-8 + GAD-7",
+  "phq-gad-es-1.0": "Depresión y Ansiedad (PHQ-9 + GAD-7)",
+  "phq9-es-1.0": "Depresión (PHQ-9)",
+  "gad7-es-1.0": "Ansiedad (GAD-7)",
+  "phq8-gad7-es-1.0": "Investigación (PHQ-8 + GAD-7)",
   "phq-gad-manual": "Manual PHQ-9 y GAD-7",
   "bivec-suite": "BIVEC Suite",
   "cbi-es": "CBI-19-ES (Burnout)",
   "riasec-es": "O*NET RIASEC-ES"
+};
+const INST_USD_SAVED = {
+  "bf-es-1.3": 18, "bf-es-manual": 18, "bf-es-excel": 18, "bf-es-spss": 18, "bivec-suite": 18,
+  "phq-gad-es-1.0": 8, "phq8-gad7-es-1.0": 8, "phq-gad-manual": 8,
+  "phq9-es-1.0": 4, "gad7-es-1.0": 4,
+  "cbi-es": 10, "riasec-es": 12
 };
 const USE_LABELS = {
   tesis: "Tesis", docencia: "Docencia", investigacion: "Investigación",
@@ -522,7 +529,9 @@ const DL_LABELS = {
   "phq-gad-anexo1-cuadernillo": "Cuadernillo PHQ-9/GAD-7 PDF",
   "phq-gad-anexo2-baremos": "Hoja RCI PHQ-9/GAD-7 PDF",
   "phq-gad-anexo3-consentimiento": "Protocolo CEISH/Crisis PDF",
+  "phq-gad-clave-json": "Clave JSON PHQ-9/GAD-7",
   "phq-gad-open-norms-json": "Open Norms JSON PHQ-9/GAD-7",
+  "phq-gad-open-norms-csv": "Baremos CSV PHQ-9/GAD-7",
   "bf-es-anexo1-cuadernillo": "Cuadernillo impreso",
   "bf-es-anexo2-baremos": "Anexo de baremos",
   "bf-es-anexo3-consentimiento": "Consentimiento ético",
@@ -721,7 +730,15 @@ async function loadLiveStats() {
     const validN = Number(d.total_protocols || 0);
     const adoptCount = Number(d.adoptions_count || 0);
     const adoptN = Number(d.adoptions_participants_sum || 0);
-    const avoidedUsd = (validN + adoptN) * 18;
+    const instList = Array.isArray(d.by_instrument) ? d.by_instrument : [];
+    const savedWeb = instList.length
+      ? instList.reduce((acc, x) => acc + Number(x.n || 0) * (INST_USD_SAVED[x.instrument] ?? 12), 0)
+      : validN * 18;
+    const recentAd = Array.isArray(d.recent_adoptions) ? d.recent_adoptions : [];
+    const savedAdopt = recentAd.length
+      ? recentAd.reduce((acc, r) => acc + Number(r.sample_n || 0) * (INST_USD_SAVED[r.instrument_code] ?? 12), 0)
+      : adoptN * 12;
+    const avoidedUsd = savedWeb + savedAdopt;
 
     document.getElementById("kpiStudies").textContent = fmtInt(studiesN);
     document.getElementById("kpiProtocols").textContent = fmtInt(validN);
