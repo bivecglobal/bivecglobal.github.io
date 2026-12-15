@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test GAD-7 en Español: PDF, Puntos de Corte, Excel y SPSS | BIVEC</title>
+  <meta name="description" content="Guía técnica de la escala GAD-7 de ansiedad en español: puntos de corte (0 a 21), baremos adultos y universitarios (n = 6.612), cambio confiable RCI, PROMIS T, plantilla Excel, sintaxis SPSS y aplicación gratis.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://somosbivec.com/gad-7/">
+  <link rel="alternate" hreflang="es" href="https://somosbivec.com/gad-7/">
+  <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/gad-7/">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"></noscript>
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="BIVEC Open Lab">
+  <meta property="og:title" content="Escala GAD-7 de Ansiedad en Español: Baremos, Excel y Sintaxis SPSS">
+  <meta property="og:description" content="Aplica gratis la escala GAD-7 en español (7 ítems) y descarga el cuadernillo PDF, plantilla Excel sin macros, sintaxis SPSS y baremos hispanos.">
+  <meta property="og:url" content="https://somosbivec.com/gad-7/">
+  <meta property="og:image" content="https://somosbivec.com/phq-gad/img/fig1_distribuciones_y_cortes.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MedicalWebPage",
+        "name": "Test GAD-7 en Español: Puntos de Corte, Baremos, Excel y SPSS",
+        "url": "https://somosbivec.com/gad-7/",
+        "inLanguage": "es",
+        "datePublished": "2026-12-14",
+        "author": { "@type": "Person", "name": "Jaime Alexander Imbaquingo Castro", "sameAs": "https://orcid.org/0009-0001-3526-946X" },
+        "publisher": { "@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "¿Cuáles son los puntos de corte del GAD-7?", "acceptedAnswer": { "@type": "Answer", "text": "La escala GAD-7 suma de 0 a 21 puntos: 0 a 4 ansiedad mínima, 5 a 9 leve, 10 a 14 moderada (punto de corte clínico recomendado) y 15 a 21 severa." } },
+          { "@type": "Question", "name": "¿Cuántos puntos de cambio en GAD-7 indican mejoría confiable?", "acceptedAnswer": { "@type": "Answer", "text": "En nuestra estandarización en español, el Índice de Cambio Confiable (RCI al 95 % conservador con estabilidad temporal ICC = 0,83) es de 6 puntos directos (5 puntos usando omega interno)." } }
+        ]
+      }
+    ]
+  }
+  </script>
+  
+  <style>
+    @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
+    :root {
+      --bg:#FFFFFF; --subtle:#F8FAFC; --ink:#0F172A; --muted:#475569; --muted-2:#64748B;
+      --line:#E2E8F0; --line-strong:#CBD5E1; --brand:#142B47; --brand-h:#0D1E33; --brand-soft:#F1F5F9;
+      --teal:#0F766E; --teal-soft:#F0FDFA; --err:#991B1B; --err-soft:#FEF2F2;
+      --font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+      --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    }
+    *, *::before, *::after { box-sizing:border-box; -webkit-tap-highlight-color:transparent !important; }
+    *:focus:not(:focus-visible) { outline:none !important; }
+    *:focus-visible { outline:2px solid var(--brand); outline-offset:2px; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family:var(--font); background:var(--bg); color:var(--ink); line-height:1.62; -webkit-font-smoothing:antialiased; }
+    a { color:inherit; text-decoration:none; }
+    button { font-family:inherit; cursor:pointer; touch-action:manipulation; }
+
+    header { position:sticky; top:0; z-index:40; height:60px; padding:0 1.25rem; background:rgba(255,255,255,0.94); backdrop-filter:saturate(180%) blur(12px); border-bottom:1px solid var(--line); }
+    .head-in { max-width:1080px; height:100%; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:1rem; }
+    .brand { display:inline-flex; align-items:center; gap:0.42rem; white-space:nowrap; flex-shrink:0; }
+    .brand-parent { font-weight:700; font-size:0.98rem; letter-spacing:-0.025em; color:var(--ink); }
+    .brand-arm { font-weight:400; font-size:0.94rem; color:var(--muted-2); letter-spacing:-0.015em; }
+    .desk-nav { display:flex; align-items:center; gap:1.45rem; font-size:0.875rem; color:var(--muted); margin-left:auto; margin-right:0.5rem; }
+    .desk-nav a { font-weight:500; transition:color 0.14s; white-space:nowrap; }
+    .desk-nav a:hover, .desk-nav a.active { color:var(--ink); font-weight:600; }
+    .nav-pill { display:inline-flex; align-items:center; justify-content:center; gap:0.35rem; height:36px; padding:0 0.95rem; border-radius:9px; background:#fff; color:var(--brand) !important; border:1px solid var(--line-strong); font-size:0.83rem; font-weight:600; white-space:nowrap; }
+    .nav-pill:hover { background:var(--subtle); border-color:var(--brand); }
+    .menu-btn { display:none; width:36px; height:36px; padding:0; border-radius:9px; border:1px solid var(--line); background:#fff; color:var(--ink); align-items:center; justify-content:center; }
+
+    main { max-width:980px; margin:0 auto; padding:2.5rem 1.25rem 4.5rem; }
+    .crumb { font-size:0.8rem; color:var(--muted-2); margin-bottom:1rem; display:flex; flex-wrap:wrap; gap:0.4rem; }
+    .crumb a:hover { color:var(--ink); text-decoration:underline; }
+    .eyebrow { display:inline-flex; align-items:center; gap:0.42rem; font-size:0.76rem; font-weight:600; color:var(--teal); background:var(--teal-soft); padding:0.25rem 0.7rem; border-radius:999px; margin-bottom:0.85rem; }
+    h1 { font-size:clamp(1.75rem, 3.6vw, 2.45rem); font-weight:700; letter-spacing:-0.03em; line-height:1.15; margin:0 0 0.85rem; max-width:26ch; }
+    .lead { font-size:1.02rem; color:var(--muted); max-width:66ch; margin:0 0 1.45rem; }
+
+    .cta-row { display:flex; flex-wrap:wrap; gap:0.65rem; margin-bottom:1.75rem; }
+    .btn-primary { display:inline-flex; align-items:center; justify-content:center; gap:0.45rem; height:44px; padding:0 1.25rem; border-radius:10px; background:var(--brand); color:#fff; font-size:0.89rem; font-weight:600; transition:background 0.14s; border:none; }
+    .btn-primary:hover { background:var(--brand-h); }
+    .btn-secondary { display:inline-flex; align-items:center; justify-content:center; gap:0.45rem; height:44px; padding:0 1.15rem; border-radius:10px; background:#fff; color:var(--ink); border:1px solid var(--line-strong); font-size:0.89rem; font-weight:600; transition:background 0.14s, border-color 0.14s; }
+    .btn-secondary:hover { background:var(--subtle); border-color:#94A3B8; }
+    .btn-teal { background:var(--teal); color:#fff; border:none; }
+    .btn-teal:hover { background:#0D5F59; }
+
+    .stat-strip { display:grid; grid-template-columns:repeat(4, 1fr); gap:0.85rem; margin:1.75rem 0 2.25rem; }
+    .stat-card { border:1px solid var(--line); border-radius:14px; padding:1rem 1.1rem; background:var(--subtle); }
+    .stat-val { font-size:1.35rem; font-weight:700; color:var(--brand); letter-spacing:-0.02em; }
+    .stat-lbl { font-size:0.78rem; color:var(--muted); margin-top:0.2rem; line-height:1.35; }
+
+    section.blk { margin-top:2.75rem; padding-top:2.2rem; border-top:1px solid var(--line); }
+    section.blk h2 { font-size:clamp(1.25rem, 2.4vw, 1.58rem); font-weight:700; letter-spacing:-0.025em; margin:0 0 0.65rem; color:var(--ink); }
+    section.blk p { font-size:0.95rem; color:var(--muted); max-width:72ch; margin:0 0 1rem; }
+
+    .dl-grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:0.85rem; margin-top:1rem; }
+    .dl-card { display:flex; align-items:flex-start; justify-content:space-between; gap:0.9rem; border:1px solid var(--line); border-radius:14px; padding:1rem 1.15rem; background:#fff; transition:border-color 0.14s; }
+    .dl-card:hover { border-color:var(--brand); }
+    .dl-card strong { display:block; font-size:0.92rem; color:var(--ink); margin-bottom:0.2rem; }
+    .dl-card span { display:block; font-size:0.8rem; color:var(--muted); line-height:1.45; }
+    .dl-tag { flex-shrink:0; font-family:var(--mono); font-size:0.72rem; font-weight:700; padding:0.25rem 0.55rem; border-radius:7px; background:var(--brand-soft); color:var(--brand); }
+
+    .tbl-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:14px; margin:1rem 0; }
+    table.data-tbl { width:100%; border-collapse:collapse; font-size:0.85rem; }
+    table.data-tbl th, table.data-tbl td { padding:0.65rem 0.85rem; border-bottom:1px solid var(--line); text-align:left; }
+    table.data-tbl th { background:var(--subtle); font-size:0.75rem; text-transform:uppercase; letter-spacing:0.03em; color:var(--muted-2); font-weight:600; }
+    table.data-tbl tr:last-child td { border-bottom:none; }
+
+    .fig-grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:1rem; margin-top:1rem; }
+    .fig-card { border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#fff; cursor:zoom-in; transition:border-color 0.14s; }
+    .fig-card:hover { border-color:var(--brand); }
+    .fig-card img { display:block; width:100%; height:auto; background:#fff; padding:0.65rem; }
+    .fig-cap { padding:0.75rem 1rem; border-top:1px solid var(--line); background:var(--subtle); font-size:0.81rem; color:var(--muted); }
+    .fig-cap strong { color:var(--ink); display:block; margin-bottom:0.15rem; }
+
+    .cite-box { background:var(--subtle); border:1px solid var(--line); border-radius:14px; padding:1.15rem 1.25rem; font-size:0.87rem; color:var(--ink); line-height:1.6; }
+    .ymyl-box { background:var(--err-soft); border:1px solid #FECACA; border-left:4px solid var(--err); border-radius:12px; padding:1rem 1.15rem; font-size:0.85rem; color:#7F1D1D; margin-top:1.5rem; }
+    .author-box { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; border:1px solid var(--line); border-radius:14px; padding:1.1rem 1.25rem; background:var(--subtle); margin-top:2rem; font-size:0.85rem; color:var(--muted); }
+    .author-box strong { color:var(--ink); }
+
+    .faq-list { border-top:1px solid var(--line); margin-top:1rem; }
+    .faq-item { border-bottom:1px solid var(--line); }
+    .faq-item summary { cursor:pointer; list-style:none; padding:1.05rem 0; display:flex; align-items:center; justify-content:space-between; gap:1rem; font-weight:600; font-size:0.95rem; color:var(--ink); }
+    .faq-item summary::after { content:"+"; font-size:1.15rem; color:var(--muted-2); }
+    .faq-item[open] summary::after { content:"−"; color:var(--ink); }
+    .faq-body { padding:0 0 1.05rem; font-size:0.9rem; color:var(--muted); max-width:70ch; }
+
+    .lightbox { position:fixed; inset:0; background:rgba(15,23,42,0.88); z-index:90; display:none; align-items:center; justify-content:center; padding:1.25rem; }
+    .lightbox.open { display:flex; }
+    .lightbox-in { max-width:1050px; width:100%; background:#fff; border-radius:14px; overflow:hidden; }
+    .lightbox-bar { display:flex; justify-content:space-between; align-items:center; padding:0.75rem 1rem; border-bottom:1px solid var(--line); font-size:0.85rem; font-weight:600; }
+    .lightbox-img { display:block; width:100%; max-height:78vh; object-fit:contain; padding:0.75rem; background:#fff; }
+
+    .site-footer { border-top:1px solid var(--line); background:#fff; padding:2.5rem 1.25rem 2rem; font-size:0.83rem; color:var(--muted); }
+    .foot-in { max-width:1080px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; }
+    .toast { position:fixed; bottom:1.25rem; left:50%; transform:translateX(-50%); background:#0F172A; color:#fff; padding:0.6rem 1.05rem; border-radius:999px; font-size:0.82rem; z-index:99; display:none; }
+    .toast.show { display:block; }
+
+    @media (max-width:780px) {
+      .desk-nav { display:none; }
+      .stat-strip { grid-template-columns:repeat(2, 1fr); }
+      .dl-grid, .fig-grid { grid-template-columns:1fr; }
+      main { padding:1.75rem 1rem 3.5rem; }
+    }
+  </style>
+
+</head>
+<body>
+
+<header>
+  <div class="head-in">
+    <a class="brand" href="../" aria-label="BIVEC Open Lab, inicio">
+      <span class="brand-parent">BIVEC</span>
+      <span class="brand-arm">Open Lab</span>
+    </a>
+    <nav class="desk-nav" aria-label="Navegación principal">
+      <a class="active" href="../evaluacion/">Tests</a>
+      <a href="../colaborar/">Colaborar</a>
+      <a href="../impacto/">Impacto</a>
+      <a href="../nosotros/">Nosotros</a>
+      <a href="../privacidad/">Privacidad</a>
+    </nav>
+    <a id="navAccountBtn" class="nav-pill" href="../app/">Mi cuenta</a>
+  </div>
+</header>
+
+<main>
+  <nav class="crumb" aria-label="Ruta"><a href="../">Inicio</a><span>/</span><a href="../phq-gad/">Manual PHQ-9 y GAD-7</a><span>/</span><span>GAD-7</span></nav>
+  <span class="eyebrow">Cribado de ansiedad · Dominio público (Pfizer, 2010)</span>
+  <h1>Test GAD-7 en Español: Puntos de Corte, Baremos, Excel y SPSS</h1>
+  <p class="lead">La Escala del Trastorno de Ansiedad Generalizada-7 (GAD-7; Spitzer et al., 2006) mide en menos de dos minutos la frecuencia de siete síntomas ansiosos nucleares en las últimas dos semanas. Aplícala gratis o descarga el paquete completo con Excel, SPSS y baremos hispanos.</p>
+
+  <div class="cta-row">
+    <a class="btn-primary btn-teal" href="../test-phq-gad-es/?mode=gad7">Aplicar solo GAD-7 (7 ítems)</a>
+    <a class="btn-secondary" href="../test-phq-gad-es/?mode=combined">Aplicar GAD-7 + PHQ-9</a>
+    <a class="btn-secondary" href="../phq-gad/#descargas">Descargar PDF, Excel y SPSS</a>
+  </div>
+
+  <div class="stat-strip">
+    <div class="stat-card"><div class="stat-val" style="color:var(--teal);">0,938</div><div class="stat-lbl">Fiabilidad ordinal ω (n = 6.612 español)</div></div>
+    <div class="stat-card"><div class="stat-val">≥ 10 pts</div><div class="stat-lbl">Corte clínico de cribado (PROMIS T = 62,3)</div></div>
+    <div class="stat-card"><div class="stat-val">6 pts</div><div class="stat-lbl">Cambio Confiable RCI 95 % conservador (5 con ω)</div></div>
+    <div class="stat-card"><div class="stat-val">17,93</div><div class="stat-lbl">Pico de información TRI-MRG alrededor de 13,4 pts</div></div>
+  </div>
+
+  <section class="blk">
+    <h2>Puntos de corte del GAD-7 y percentiles hispanos</h2>
+    <p>El GAD-7 suma de 0 a 21 puntos sin ítems invertidos. Además del trastorno de ansiedad generalizada, los metaanálisis confirman utilidad orientativa en pánico, ansiedad social y estrés postraumático (Plummer et al., 2016).</p>
+    <div class="tbl-wrap">
+      <table class="data-tbl">
+        <thead><tr><th>Puntuación</th><th>Gravedad</th><th>PROMIS Anxiety T (Schalet, 2014)</th><th>Orientación clínica</th></tr></thead>
+        <tbody>
+          <tr><td><strong>0 a 4</strong></td><td>Mínima</td><td>38,5 a 52,6</td><td>Rango no clínico habitual en población comunitaria.</td></tr>
+          <tr><td><strong>5 a 9</strong></td><td>Leve</td><td>54,6 a 60,9</td><td>Seguimiento breve, psicoeducación y monitoreo preventivo.</td></tr>
+          <tr><td><strong>10 a 14</strong></td><td>Moderada (corte ≥ 10)</td><td>62,3 a 67,7</td><td>Cribado positivo: amerita entrevista clínica formal.</td></tr>
+          <tr><td><strong>15 a 21</strong></td><td>Severa</td><td>69,0 a 80,1</td><td>Alta carga ansiosa; valorar intervención clínica prioritaria y cribado comórbido de depresión.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>En adultos de población general en español (n = 2.855), la media es 3,26 (DE = 4,89) y el 12,0 % alcanza ≥ 10. En estudiantes universitarios (n = 3.757), la media sube a 7,63 (DE = 4,89) con 30,7 % ≥ 10.</p>
+  </section>
+
+  <section class="blk">
+    <h2>Los 7 ítems oficiales del GAD-7 (versión panhispánica íntegra)</h2>
+    <p>Consigna: <em>Durante las últimas 2 semanas, ¿con qué frecuencia le han molestado los siguientes problemas?</em></p>
+    <div class="tbl-wrap">
+      <table class="data-tbl">
+        <thead><tr><th>N.º</th><th>Reactivo oficial (Pfizer Inc.)</th><th>Indicador clínico</th></tr></thead>
+        <tbody><tr><td><strong>1</strong></td><td>Se ha sentido nervioso(a), ansioso(a) o con los nervios de punta</td><td>Nerviosismo o tensión</td></tr>
+<tr><td><strong>2</strong></td><td>No ha sido capaz de parar o controlar su preocupación</td><td>Preocupación incontrolable</td></tr>
+<tr><td><strong>3</strong></td><td>Se ha preocupado demasiado por motivos diferentes</td><td>Preocupación excesiva</td></tr>
+<tr><td><strong>4</strong></td><td>Ha tenido dificultad para relajarse</td><td>Dificultad para relajarse</td></tr>
+<tr><td><strong>5</strong></td><td>Se ha sentido tan inquieto(a) que no ha podido quedarse quieto(a)</td><td>Inquietud motora</td></tr>
+<tr><td><strong>6</strong></td><td>Se ha molestado o irritado fácilmente</td><td>Irritabilidad</td></tr>
+<tr><td><strong>7</strong></td><td>Ha tenido miedo de que algo terrible fuera a pasar</td><td>Miedo anticipatorio</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="blk">
+    <h2>Descarga directa: Cuadernillo PDF, Excel y Sintaxis SPSS del GAD-7</h2>
+    <div class="dl-grid">
+      <a class="dl-card" href="../test-phq-gad-es/archivos/Anexo1_Cuadernillo_PHQ9_GAD7_Imprimible.pdf" download onclick="trackDl('phq-gad-anexo1-cuadernillo')"><div><strong>Cuadernillo GAD-7 Imprimible (PDF A4)</strong><span>Página independiente lista para imprimir con pregunta de impacto funcional.</span></div><span class="dl-tag">PDF</span></a>
+      <a class="dl-card" href="../test-phq-gad-es/archivos/BIVEC_PHQ9_GAD7_Automatizado_v1.0.xlsx" download onclick="trackDl('phq-gad-excel-auto')"><div><strong>Plantilla Excel Automatizada GAD-7 (sin macros)</strong><span>Calificación individual, RCI T1 a T2 y matriz grupal de 300 participantes.</span></div><span class="dl-tag">XLSX</span></a>
+      <a class="dl-card" href="../test-phq-gad-es/archivos/sintaxis_PHQ9_GAD7_PHQADS_SPSS.sps" download onclick="trackDl('phq-gad-spss-sps')"><div><strong>Sintaxis SPSS Oficial (.sps)</strong><span>Prorrateo hasta 1 faltante, clasificación por bandas y RCI longitudinal.</span></div><span class="dl-tag">SPSS</span></a>
+      <a class="dl-card" href="../test-phq-gad-es/archivos/Manual_Tecnico_PHQ9_GAD7_PHQADS_ES_v1.0.pdf" download onclick="trackDl('phq-gad-manual-pdf')"><div><strong>Manual Técnico Unificado (24 págs.)</strong><span>Baremos completos 0 a 21, red de síntomas puente, TRI-MRG y plantilla APA 7.</span></div><span class="dl-tag">PDF</span></a>
+    </div>
+  </section>
+
+  <div class="ymyl-box">
+    <strong>Alcance clínico y legal:</strong> El GAD-7 es un instrumento estandarizado de cribado y seguimiento sintomático; no sustituye una entrevista diagnóstica profesional. Copyright © Pfizer Inc. All rights reserved. Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute.
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="foot-in">
+    <span>BIVEC Open Lab · Manual Técnico #2 v1.0 · Jaime Alexander Imbaquingo Castro</span>
+    <span><a href="../phq-gad/">Hub Manual #2</a> · <a href="../phq-9/">Guía PHQ-9</a> · <a href="../test-phq-gad-es/">Aplicar Test</a></span>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+const API = "https://api.somosbivec.com";
+if (localStorage.getItem("bivec:session")) {
+  const b = document.getElementById("navAccountBtn");
+  if (b) b.textContent = "Mi Suite";
+}
+function trackDl(slug) {
+  try {
+    navigator.sendBeacon ? navigator.sendBeacon(API + "/api/downloads/hit", JSON.stringify({ slug }))
+      : fetch(API + "/api/downloads/hit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ slug }), keepalive: true }).catch(() => {});
+  } catch (e) {}
+}
+function copyText(id, msg) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  navigator.clipboard?.writeText(el.innerText.trim());
+  const t = document.getElementById("toast");
+  t.textContent = msg || "Copiado al portapapeles";
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2400);
+}
+</script>
+
+</body>
+</html>

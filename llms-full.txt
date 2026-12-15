@@ -72,3 +72,20 @@ Imbaquingo Castro, J. A. (2026). Test de Personalidad Big Five (BF-ES): Manual d
 
 Fuente original del inventario (citar conjuntamente):
 Johnson, J. A. (2014). Measuring thirty facets of the Five Factor Model with a 120-item public domain inventory: Development of the IPIP-NEO-120. Journal of Research in Personality, 51, 78-89. https://doi.org/10.1016/j.jrp.2014.05.003
+
+---
+
+## 6. Manual Técnico #2: PHQ-9, PHQ-8, GAD-7 y PHQ-ADS en Español (BIVEC-MT-02 v1.0)
+
+- Hub oficial y descargas: https://somosbivec.com/phq-gad/
+- Guías específicas: https://somosbivec.com/phq-9/ y https://somosbivec.com/gad-7/
+- Aplicador web gratuito (atómico y combinado): https://somosbivec.com/test-phq-gad-es/
+- Manual PDF (24 págs.): https://somosbivec.com/test-phq-gad-es/archivos/Manual_Tecnico_PHQ9_GAD7_PHQADS_ES_v1.0.pdf
+- BIVEC Open Norms Spec (JSON): https://somosbivec.com/test-phq-gad-es/archivos/open_norms/bivec_phq9_gad7_open_norms_es.json
+- Base empírica v1.0: N = 8.370 protocolos estrictos en español (Colombia, México, CDC NHIS y NHANES en español; muestra hispana extendida N = 17.713).
+- Propiedades clave: ω ordinal = 0,929 (PHQ-9, n = 6.785) y 0,938 (GAD-7, n = 6.612); modelo bifactorial PHQ-ADS-16 (n = 5.027): CFI = 0,969, RMSEA = 0,052, ωH = 0,879, ECV = 0,834; invarianza escalar aprobada por sexo (ΔCFI = -0,004 / -0,003) y rechazada entre cohortes heterogéneas (exige baremos separados adultos vs. universitarios).
+- Seguridad clínica Ítem 9: r(PHQ-8, PHQ-9) = 0,9957; sin embargo, el 29,5 % de los casos con Ítem 9 ≥ 1 puntuaron < 10 en PHQ-8. La aplicación web despliega automáticamente líneas de crisis en 10 países ante Ítem 9 ≥ 1 e incluye modalidad PHQ-8 para encuestas sin supervisión clínica.
+- Seguimiento longitudinal RCI 95 % conservador (estabilidad temporal): PHQ-9 ≥ 7 pts (6 con ω interno), GAD-7 ≥ 6 pts (5 con ω interno), PHQ-ADS-16 ≥ 12 pts (8 con ω interno).
+- Paridad verificada: 19/19 Vectores de Oro + 1.000/1.000 pruebas aleatorias + JavaScript web PASS (tolerancia 0,0000).
+- Estatus legal: Ítems oficiales sin alteraciones bajo liberación sin regalías de Pfizer Inc. (21 de julio de 2010). Manual y baremos CC BY-SA 4.0; scripts Excel, SPSS, R, Python y web MIT.
+- Citación APA 7: Imbaquingo Castro, J. A. (2026). PHQ-9 y GAD-7 en Español: Manual Técnico Unificado, Baremos Hispanos, Equivalencia Internacional y Seguimiento Clínico (con Escala Combinada PHQ-ADS) (Versión 1.0). BIVEC Open Lab. https://somosbivec.com/phq-gad/

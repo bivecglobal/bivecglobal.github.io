@@ -447,8 +447,9 @@
       <div class="foot-col">
         <h4>Plataforma</h4>
         <a href="../evaluacion/">Catálogo de tests</a>
-        <a href="../big-five/">Guía del modelo Big Five</a>
-        <a href="../test-big-five-es/">Test Big Five (BF-ES)</a>
+        <a href="../big-five/">Guía Big Five (BF-ES)</a>
+        <a href="../phq-gad/">Manual PHQ-9 y GAD-7</a>
+        <a href="../test-phq-gad-es/">Test PHQ-9 y GAD-7</a>
         <a href="../app/">Mi cuenta</a>
       </div>
       <div class="foot-col">
@@ -481,10 +482,14 @@ const INST_LABELS = {
   "bf-es-manual": "Big Five (BF-ES)",
   "bf-es-excel": "Big Five (BF-ES)",
   "bf-es-spss": "Big Five (BF-ES)",
+  "phq-gad-es-1.0": "PHQ-9 + GAD-7 (PHQ-ADS)",
+  "phq9-es-1.0": "PHQ-9 (Depresión)",
+  "gad7-es-1.0": "GAD-7 (Ansiedad)",
+  "phq8-gad7-es-1.0": "PHQ-8 + GAD-7",
+  "phq-gad-manual": "Manual PHQ-9 y GAD-7",
   "bivec-suite": "BIVEC Suite",
-  "dass-21-es": "DASS-21-ES",
-  "cbi-es": "CBI-ES (Burnout)",
-  "riasec-es": "RIASEC-ES"
+  "cbi-es": "CBI-19-ES (Burnout)",
+  "riasec-es": "O*NET RIASEC-ES"
 };
 const USE_LABELS = {
   tesis: "Tesis", docencia: "Docencia", investigacion: "Investigación",
@@ -497,12 +502,22 @@ const COUNTRY_NAMES = {
   DO:"Rep. Dominicana", PR:"Puerto Rico", US:"Estados Unidos"
 };
 const DL_LABELS = {
-  "bf-es-manual-pdf": "Manual Técnico PDF",
-  "bf-es-excel-auto": "Excel automatizado",
-  "bf-es-baremos-xlsx": "Libro de Baremos Excel",
-  "bf-es-spss-sps": "Sintaxis SPSS (.sps)",
-  "bf-es-r-script": "Script R (.R)",
-  "bf-es-python-script": "Script Python (.py)",
+  "bf-es-manual-pdf": "Manual Big Five PDF",
+  "bf-es-excel-auto": "Excel Big Five",
+  "bf-es-baremos-xlsx": "Baremos Big Five Excel",
+  "bf-es-spss-sps": "Sintaxis SPSS Big Five",
+  "bf-es-r-script": "Script R Big Five",
+  "bf-es-python-script": "Script Python Big Five",
+  "phq-gad-manual-pdf": "Manual PHQ-9 y GAD-7 PDF",
+  "phq-gad-excel-auto": "Excel PHQ-9 y GAD-7",
+  "phq-gad-baremos-xlsx": "Baremos PHQ-9/GAD-7 Excel",
+  "phq-gad-spss-sps": "Sintaxis SPSS PHQ-9/GAD-7",
+  "phq-gad-r-script": "Script R PHQ-9/GAD-7",
+  "phq-gad-python-script": "Script Python PHQ-9/GAD-7",
+  "phq-gad-anexo1-cuadernillo": "Cuadernillo PHQ-9/GAD-7 PDF",
+  "phq-gad-anexo2-baremos": "Hoja RCI PHQ-9/GAD-7 PDF",
+  "phq-gad-anexo3-consentimiento": "Protocolo CEISH/Crisis PDF",
+  "phq-gad-open-norms-json": "Open Norms JSON PHQ-9/GAD-7",
   "bf-es-anexo1-cuadernillo": "Cuadernillo impreso",
   "bf-es-anexo2-baremos": "Anexo de baremos",
   "bf-es-anexo3-consentimiento": "Consentimiento ético",

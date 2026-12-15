@@ -1,0 +1,1002 @@
+{
+  "manual_id": "bivec-manual-02-phq9-gad7-es",
+  "version": "1.0",
+  "legal_notice": "Copyright © Pfizer Inc. All rights reserved. Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute.",
+  "response_scale": {
+    "recall_window_es": "Durante las últimas 2 semanas, ¿con qué frecuencia le han molestado los siguientes problemas?",
+    "min": 0,
+    "max": 3,
+    "anchors_panhispanic": [
+      {
+        "value": 0,
+        "label": "Ningún día",
+        "spain_variant": "Nunca",
+        "usa_variant": "Para nada"
+      },
+      {
+        "value": 1,
+        "label": "Varios días",
+        "spain_variant": "Varios días",
+        "usa_variant": "Varios días"
+      },
+      {
+        "value": 2,
+        "label": "Más de la mitad de los días",
+        "spain_variant": "Más de la mitad de los días",
+        "usa_variant": "Más de la mitad de los días"
+      },
+      {
+        "value": 3,
+        "label": "Casi todos los días",
+        "spain_variant": "Casi cada día",
+        "usa_variant": "Casi todos los días"
+      }
+    ]
+  },
+  "phq9": {
+    "items": [
+      {
+        "num": 1,
+        "code": "PHQ1",
+        "dsm5": "Anhedonia",
+        "cluster": "cognitivo_afectivo",
+        "in_phq8": true,
+        "in_phq2": true,
+        "text_es": "Poco interés o placer en hacer cosas",
+        "spain_variant": "Poco interés o alegría por hacer cosas"
+      },
+      {
+        "num": 2,
+        "code": "PHQ2",
+        "dsm5": "Estado de ánimo deprimido",
+        "cluster": "cognitivo_afectivo",
+        "in_phq8": true,
+        "in_phq2": true,
+        "text_es": "Se ha sentido decaído(a), deprimido(a) o sin esperanzas",
+        "spain_variant": "Sensación de estar decaído/a, deprimido/a o desesperanzado/a"
+      },
+      {
+        "num": 3,
+        "code": "PHQ3",
+        "dsm5": "Alteración del sueño",
+        "cluster": "somatico",
+        "in_phq8": true,
+        "in_phq2": false,
+        "text_es": "Dificultad para quedarse o permanecer dormido(a), o ha dormido demasiado",
+        "spain_variant": "Problemas para quedarse dormido/a, para seguir durmiendo o dormir demasiado"
+      },
+      {
+        "num": 4,
+        "code": "PHQ4",
+        "dsm5": "Fatiga o pérdida de energía",
+        "cluster": "somatico",
+        "in_phq8": true,
+        "in_phq2": false,
+        "text_es": "Se ha sentido cansado(a) o con poca energía",
+        "spain_variant": "Sensación de cansancio o de tener poca energía"
+      },
+      {
+        "num": 5,
+        "code": "PHQ5",
+        "dsm5": "Cambios de apetito",
+        "cluster": "somatico",
+        "in_phq8": true,
+        "in_phq2": false,
+        "text_es": "Poco apetito o comer en exceso",
+        "spain_variant": "Poco apetito o comer demasiado"
+      },
+      {
+        "num": 6,
+        "code": "PHQ6",
+        "dsm5": "Inutilidad o culpa excesiva",
+        "cluster": "cognitivo_afectivo",
+        "in_phq8": true,
+        "in_phq2": false,
+        "text_es": "Se ha sentido mal con usted mismo(a), o que es un fracaso o que ha quedado mal con usted mismo(a) o con su familia",
+        "spain_variant": "Sentirse mal consigo mismo/a; sentir que es un/a fracasado/a o que ha decepcionado a su familia o a sí mismo/a"
+      },
+      {
+        "num": 7,
+        "code": "PHQ7",
+        "dsm5": "Dificultad de concentración",
+        "cluster": "cognitivo_afectivo",
+        "in_phq8": true,
+        "in_phq2": false,
+        "text_es": "Ha tenido dificultad para concentrarse en cosas tales como leer el periódico o ver televisión",
+        "spain_variant": "Problemas para concentrarse en algo, como leer el periódico o ver la televisión"
+      },
+      {
+        "num": 8,
+        "code": "PHQ8",
+        "dsm5": "Alteración psicomotora",
+        "cluster": "somatico",
+        "in_phq8": true,
+        "in_phq2": false,
+        "text_es": "¿Se ha estado moviendo o hablando tan lento que otras personas podrían notarlo?, o por el contrario, ha estado tan inquieto(a) o agitado(a) que se ha estado moviendo mucho más de lo normal",
+        "spain_variant": "Moverse o hablar tan despacio que los demás pueden haberlo notado. O lo contrario: estar tan inquieto/a o agitado/a que se ha estado moviendo de un lado a otro más de lo habitual"
+      },
+      {
+        "num": 9,
+        "code": "PHQ9",
+        "dsm5": "Ideación de muerte o autolesión",
+        "cluster": "cognitivo_afectivo",
+        "in_phq8": false,
+        "in_phq2": false,
+        "text_es": "Ha pensado que estaría mejor muerto(a) o se le ha ocurrido lastimarse de alguna manera",
+        "spain_variant": "Pensamientos de que estaría mejor muerto/a o de querer hacerse daño de algún modo"
+      }
+    ],
+    "cutoffs_phq9": [
+      {
+        "min": 0,
+        "max": 4,
+        "code": "minima",
+        "label_es": "Mínima o ausente"
+      },
+      {
+        "min": 5,
+        "max": 9,
+        "code": "leve",
+        "label_es": "Leve"
+      },
+      {
+        "min": 10,
+        "max": 14,
+        "code": "moderada",
+        "label_es": "Moderada"
+      },
+      {
+        "min": 15,
+        "max": 19,
+        "code": "moderadamente_severa",
+        "label_es": "Moderadamente severa"
+      },
+      {
+        "min": 20,
+        "max": 27,
+        "code": "severa",
+        "label_es": "Severa"
+      }
+    ],
+    "cutoffs_phq8": [
+      {
+        "min": 0,
+        "max": 4,
+        "code": "minima",
+        "label_es": "Mínima o ausente"
+      },
+      {
+        "min": 5,
+        "max": 9,
+        "code": "leve",
+        "label_es": "Leve"
+      },
+      {
+        "min": 10,
+        "max": 14,
+        "code": "moderada",
+        "label_es": "Moderada"
+      },
+      {
+        "min": 15,
+        "max": 19,
+        "code": "moderadamente_severa",
+        "label_es": "Moderadamente severa"
+      },
+      {
+        "min": 20,
+        "max": 24,
+        "code": "severa",
+        "label_es": "Severa"
+      }
+    ],
+    "proration": {
+      "phq9_max_missing": 2,
+      "phq8_max_missing": 1,
+      "forbid_silent_item9_imputation": true
+    },
+    "rci_adults_es": {
+      "sd_ref": 5.45,
+      "omega_internal": 0.89,
+      "r_tt_literature": 0.84,
+      "r_tt_source": "Kroenke et al. (2001), r_tt 48h = 0.84",
+      "sem_omega": 1.81,
+      "ci95_true_omega": 3.54,
+      "rci90_omega": 4.2,
+      "rci95_omega_mdc95": 5.01,
+      "rci95_omega_int": 6,
+      "sem_rtt": 2.18,
+      "rci90_rtt": 5.07,
+      "rci95_rtt_mdc95": 6.04,
+      "rci95_rtt_int": 7
+    },
+    "crosswalk_promis_bdi2": [
+      {
+        "raw": 0,
+        "pct_adults_gen_es": 14.7,
+        "t_adults_gen_es": 41.9,
+        "pct_university_es": 1.7,
+        "t_university_es": 35.6,
+        "promis_t": 37.4,
+        "promis_se": 6.4,
+        "delta_t_hisp_vs_promis": 4.5,
+        "bdi2_anchor": null
+      },
+      {
+        "raw": 1,
+        "pct_adults_gen_es": 35.0,
+        "t_adults_gen_es": 43.7,
+        "pct_university_es": 5.5,
+        "t_university_es": 37.3,
+        "promis_t": 42.7,
+        "promis_se": 5.3,
+        "delta_t_hisp_vs_promis": 1.0,
+        "bdi2_anchor": null
+      },
+      {
+        "raw": 2,
+        "pct_adults_gen_es": 45.4,
+        "t_adults_gen_es": 45.6,
+        "pct_university_es": 10.9,
+        "t_university_es": 38.9,
+        "promis_t": 45.9,
+        "promis_se": 4.8,
+        "delta_t_hisp_vs_promis": -0.3,
+        "bdi2_anchor": null
+      },
+      {
+        "raw": 3,
+        "pct_adults_gen_es": 54.6,
+        "t_adults_gen_es": 47.4,
+        "pct_university_es": 17.8,
+        "t_university_es": 40.6,
+        "promis_t": 48.3,
+        "promis_se": 4.7,
+        "delta_t_hisp_vs_promis": -0.9,
+        "bdi2_anchor": null
+      },
+      {
+        "raw": 4,
+        "pct_adults_gen_es": 62.2,
+        "t_adults_gen_es": 49.2,
+        "pct_university_es": 25.3,
+        "t_university_es": 42.3,
+        "promis_t": 50.5,
+        "promis_se": 4.3,
+        "delta_t_hisp_vs_promis": -1.3,
+        "bdi2_anchor": null
+      },
+      {
+        "raw": 5,
+        "pct_adults_gen_es": 68.0,
+        "t_adults_gen_es": 51.1,
+        "pct_university_es": 32.9,
+        "t_university_es": 44.0,
+        "promis_t": 52.5,
+        "promis_se": 4.0,
+        "delta_t_hisp_vs_promis": -1.4,
+        "bdi2_anchor": 10
+      },
+      {
+        "raw": 6,
+        "pct_adults_gen_es": 72.9,
+        "t_adults_gen_es": 52.9,
+        "pct_university_es": 40.2,
+        "t_university_es": 45.6,
+        "promis_t": 54.2,
+        "promis_se": 3.8,
+        "delta_t_hisp_vs_promis": -1.3,
+        "bdi2_anchor": null
+      },
+      {
+        "raw": 7,
+        "pct_adults_gen_es": 77.3,
+        "t_adults_gen_es": 54.7,
+        "pct_university_es": 47.0,
+        "t_university_es": 47.3,
+        "promis_t": 55.8,
+        "promis_se": 3.7,
+        "delta_t_hisp_vs_promis": -1.1,
+        "bdi2_anchor": null
+      },
+      {
+        "raw": 8,
+        "pct_adults_gen_es": 80.9,
+        "t_adults_gen_es": 56.6,
+        "pct_university_es": 53.5,
+        "t_university_es": 49.0,
+        "promis_t": 57.2,
+        "promis_se": 3.6,
+        "delta_t_hisp_vs_promis": -0.6,
+        "bdi2_anchor": null
+      },
+      {
+        "raw": 9,
+        "pct_adults_gen_es": 83.7,
+        "t_adults_gen_es": 58.4,
+        "pct_university_es": 59.9,
+        "t_university_es": 50.7,
+        "promis_t": 58.6,
+        "promis_se": 3.5,
+        "delta_t_hisp_vs_promis": -0.2,
+        "bdi2_anchor": null
+      },
+      {
+        "raw": 10,
+        "pct_adults_gen_es": 85.8,
+        "t_adults_gen_es": 60.2,
+        "pct_university_es": 65.4,
+        "t_university_es": 52.3,
+        "promis_t": 59.9,
+        "promis_se": 3.4,
+        "delta_t_hisp_vs_promis": 0.3,
+        "bdi2_anchor": 21
+      },
+      {
+        "raw": 11,
+        "pct_adults_gen_es": 87.5,
+        "t_adults_gen_es": 62.1,
+        "pct_university_es": 69.8,
+        "t_university_es": 54.0,
+        "promis_t": 61.1,
+        "promis_se": 3.3,
+        "delta_t_hisp_vs_promis": 1.0,
+        "bdi2_anchor": null
+      },
+      {
+        "raw": 12,
+        "pct_adults_gen_es": 89.2,
+        "t_adults_gen_es": 63.9,
+        "pct_university_es": 74.0,
+        "t_university_es": 55.7,
+        "promis_t": 62.3,
+        "promis_se": 3.3,
+        "delta_t_hisp_vs_promis": 1.6,
+        "bdi2_anchor": null
+      },
+      {
+        "raw": 13,
+        "pct_adults_gen_es": 90.9,
+        "t_adults_gen_es": 65.8,
+        "pct_university_es": 78.0,
+        "t_university_es": 57.4,
+        "promis_t": 63.4,
+        "promis_se": 3.2,
+        "delta_t_hisp_vs_promis": 2.4,
+        "bdi2_anchor": null
+      },
+      {
+        "raw": 14,
+        "pct_adults_gen_es": 92.3,
+        "t_adults_gen_es": 67.6,
+        "pct_university_es": 81.5,
+        "t_university_es": 59.0,
+        "promis_t": 64.6,
+        "promis_se": 3.2,
+        "delta_t_hisp_vs_promis": 3.0,
+        "bdi2_anchor": 30
+      },
+      {
+        "raw": 15,
+        "pct_adults_gen_es": 93.4,
+        "t_adults_gen_es": 69.4,
+        "pct_university_es": 84.4,
+        "t_university_es": 60.7,
+        "promis_t": 65.8,
+        "promis_se": 3.2,
+        "delta_t_hisp_vs_promis": 3.6,
+        "bdi2_anchor": 32
+      },
+      {
+        "raw": 16,
+        "pct_adults_gen_es": 94.4,
+        "t_adults_gen_es": 71.3,
+        "pct_university_es": 87.2,
+        "t_university_es": 62.4,
+        "promis_t": 66.9,
+        "promis_se": 3.2,
+        "delta_t_hisp_vs_promis": 4.4,
+        "bdi2_anchor": null
+      },
+      {
+        "raw": 17,
+        "pct_adults_gen_es": 95.3,
+        "t_adults_gen_es": 73.1,
+        "pct_university_es": 89.5,
+        "t_university_es": 64.1,
+        "promis_t": 68.0,
+        "promis_se": 3.1,
+        "delta_t_hisp_vs_promis": 5.1,
+        "bdi2_anchor": null
+      },
+      {
+        "raw": 18,
+        "pct_adults_gen_es": 96.1,
+        "t_adults_gen_es": 74.9,
+        "pct_university_es": 91.3,
+        "t_university_es": 65.7,
+        "promis_t": 69.2,
+        "promis_se": 3.2,
+        "delta_t_hisp_vs_promis": 5.7,
+        "bdi2_anchor": null
+      },
+      {
+        "raw": 19,
+        "pct_adults_gen_es": 97.0,
+        "t_adults_gen_es": 76.8,
+        "pct_university_es": 92.9,
+        "t_university_es": 67.4,
+        "promis_t": 70.3,
+        "promis_se": 3.2,
+        "delta_t_hisp_vs_promis": 6.5,
+        "bdi2_anchor": null
+      },
+      {
+        "raw": 20,
+        "pct_adults_gen_es": 97.6,
+        "t_adults_gen_es": 78.6,
+        "pct_university_es": 94.3,
+        "t_university_es": 69.1,
+        "promis_t": 71.5,
+        "promis_se": 3.2,
+        "delta_t_hisp_vs_promis": 7.1,
+        "bdi2_anchor": 43
+      },
+      {
+        "raw": 21,
+        "pct_adults_gen_es": 98.1,
+        "t_adults_gen_es": 80.4,
+        "pct_university_es": 95.5,
+        "t_university_es": 70.8,
+        "promis_t": 72.7,
+        "promis_se": 3.3,
+        "delta_t_hisp_vs_promis": 7.7,
+        "bdi2_anchor": null
+      },
+      {
+        "raw": 22,
+        "pct_adults_gen_es": 98.6,
+        "t_adults_gen_es": 82.3,
+        "pct_university_es": 96.5,
+        "t_university_es": 72.4,
+        "promis_t": 74.0,
+        "promis_se": 3.4,
+        "delta_t_hisp_vs_promis": 8.3,
+        "bdi2_anchor": null
+      },
+      {
+        "raw": 23,
+        "pct_adults_gen_es": 99.0,
+        "t_adults_gen_es": 84.1,
+        "pct_university_es": 97.5,
+        "t_university_es": 74.1,
+        "promis_t": 75.3,
+        "promis_se": 3.5,
+        "delta_t_hisp_vs_promis": 8.8,
+        "bdi2_anchor": null
+      },
+      {
+        "raw": 24,
+        "pct_adults_gen_es": 99.2,
+        "t_adults_gen_es": 85.9,
+        "pct_university_es": 98.4,
+        "t_university_es": 75.8,
+        "promis_t": 76.7,
+        "promis_se": 3.6,
+        "delta_t_hisp_vs_promis": 9.2,
+        "bdi2_anchor": null
+      },
+      {
+        "raw": 25,
+        "pct_adults_gen_es": 99.4,
+        "t_adults_gen_es": 87.8,
+        "pct_university_es": 99.1,
+        "t_university_es": 77.5,
+        "promis_t": 78.3,
+        "promis_se": 3.7,
+        "delta_t_hisp_vs_promis": 9.5,
+        "bdi2_anchor": null
+      },
+      {
+        "raw": 26,
+        "pct_adults_gen_es": 99.7,
+        "t_adults_gen_es": 89.6,
+        "pct_university_es": 99.4,
+        "t_university_es": 79.1,
+        "promis_t": 80.0,
+        "promis_se": 3.8,
+        "delta_t_hisp_vs_promis": 9.6,
+        "bdi2_anchor": null
+      },
+      {
+        "raw": 27,
+        "pct_adults_gen_es": 99.9,
+        "t_adults_gen_es": 91.5,
+        "pct_university_es": 99.8,
+        "t_university_es": 80.8,
+        "promis_t": 82.3,
+        "promis_se": 3.8,
+        "delta_t_hisp_vs_promis": 9.2,
+        "bdi2_anchor": null
+      }
+    ]
+  },
+  "gad7": {
+    "items": [
+      {
+        "num": 1,
+        "code": "GAD1",
+        "dsm5": "Nerviosismo o tensión",
+        "in_gad2": true,
+        "text_es": "Se ha sentido nervioso(a), ansioso(a) o con los nervios de punta",
+        "spain_variant": "Sentirse nervioso/a, intranquilo/a o con los nervios de punta"
+      },
+      {
+        "num": 2,
+        "code": "GAD2",
+        "dsm5": "Preocupación incontrolable",
+        "in_gad2": true,
+        "text_es": "No ha sido capaz de parar o controlar su preocupación",
+        "spain_variant": "No poder dejar de preocuparse o no poder controlar la preocupación"
+      },
+      {
+        "num": 3,
+        "code": "GAD3",
+        "dsm5": "Preocupación excesiva",
+        "in_gad2": false,
+        "text_es": "Se ha preocupado demasiado por motivos diferentes",
+        "spain_variant": "Preocuparse demasiado por diferentes cosas"
+      },
+      {
+        "num": 4,
+        "code": "GAD4",
+        "dsm5": "Dificultad para relajarse",
+        "in_gad2": false,
+        "text_es": "Ha tenido dificultad para relajarse",
+        "spain_variant": "Dificultad para relajarse"
+      },
+      {
+        "num": 5,
+        "code": "GAD5",
+        "dsm5": "Inquietud motora",
+        "in_gad2": false,
+        "text_es": "Se ha sentido tan inquieto(a) que no ha podido quedarse quieto(a)",
+        "spain_variant": "Estar tan inquieto/a que es difícil permanecer sentado/a tranquilamente"
+      },
+      {
+        "num": 6,
+        "code": "GAD6",
+        "dsm5": "Irritabilidad",
+        "in_gad2": false,
+        "text_es": "Se ha molestado o irritado fácilmente",
+        "spain_variant": "Molestarse o ponerse irritable fácilmente"
+      },
+      {
+        "num": 7,
+        "code": "GAD7",
+        "dsm5": "Miedo anticipatorio",
+        "in_gad2": false,
+        "text_es": "Ha tenido miedo de que algo terrible fuera a pasar",
+        "spain_variant": "Sentir miedo como si algo terrible pudiera pasar"
+      }
+    ],
+    "cutoffs": [
+      {
+        "min": 0,
+        "max": 4,
+        "code": "minima",
+        "label_es": "Mínima"
+      },
+      {
+        "min": 5,
+        "max": 9,
+        "code": "leve",
+        "label_es": "Leve"
+      },
+      {
+        "min": 10,
+        "max": 14,
+        "code": "moderada",
+        "label_es": "Moderada"
+      },
+      {
+        "min": 15,
+        "max": 21,
+        "code": "severa",
+        "label_es": "Severa"
+      }
+    ],
+    "proration": {
+      "gad7_max_missing": 1
+    },
+    "rci_adults_es": {
+      "sd_ref": 4.89,
+      "omega_internal": 0.907,
+      "r_tt_literature": 0.83,
+      "r_tt_source": "Spitzer et al. (2006), ICC 7d = 0.83",
+      "sem_omega": 1.49,
+      "ci95_true_omega": 2.92,
+      "rci90_omega": 3.47,
+      "rci95_omega_mdc95": 4.14,
+      "rci95_omega_int": 5,
+      "sem_rtt": 2.02,
+      "rci90_rtt": 4.69,
+      "rci95_rtt_mdc95": 5.59,
+      "rci95_rtt_int": 6
+    },
+    "crosswalk_promis": [
+      {
+        "raw": 0,
+        "pct_adults_gen_es": 23.3,
+        "t_adults_gen_es": 43.3,
+        "pct_university_es": 1.9,
+        "t_university_es": 34.4,
+        "promis_t": 38.5,
+        "promis_se": 6.1,
+        "delta_t_hisp_vs_promis": 4.8
+      },
+      {
+        "raw": 1,
+        "pct_adults_gen_es": 51.2,
+        "t_adults_gen_es": 45.4,
+        "pct_university_es": 6.1,
+        "t_university_es": 36.4,
+        "promis_t": 44.5,
+        "promis_se": 4.6,
+        "delta_t_hisp_vs_promis": 0.9
+      },
+      {
+        "raw": 2,
+        "pct_adults_gen_es": 59.5,
+        "t_adults_gen_es": 47.4,
+        "pct_university_es": 11.3,
+        "t_university_es": 38.5,
+        "promis_t": 47.9,
+        "promis_se": 4.0,
+        "delta_t_hisp_vs_promis": -0.5
+      },
+      {
+        "raw": 3,
+        "pct_adults_gen_es": 66.4,
+        "t_adults_gen_es": 49.5,
+        "pct_university_es": 17.7,
+        "t_university_es": 40.5,
+        "promis_t": 50.4,
+        "promis_se": 3.7,
+        "delta_t_hisp_vs_promis": -0.9
+      },
+      {
+        "raw": 4,
+        "pct_adults_gen_es": 72.3,
+        "t_adults_gen_es": 51.5,
+        "pct_university_es": 25.2,
+        "t_university_es": 42.6,
+        "promis_t": 52.6,
+        "promis_se": 3.5,
+        "delta_t_hisp_vs_promis": -1.1
+      },
+      {
+        "raw": 5,
+        "pct_adults_gen_es": 76.5,
+        "t_adults_gen_es": 53.6,
+        "pct_university_es": 33.7,
+        "t_university_es": 44.6,
+        "promis_t": 54.6,
+        "promis_se": 3.4,
+        "delta_t_hisp_vs_promis": -1.0
+      },
+      {
+        "raw": 6,
+        "pct_adults_gen_es": 79.9,
+        "t_adults_gen_es": 55.6,
+        "pct_university_es": 42.3,
+        "t_university_es": 46.7,
+        "promis_t": 56.3,
+        "promis_se": 3.3,
+        "delta_t_hisp_vs_promis": -0.7
+      },
+      {
+        "raw": 7,
+        "pct_adults_gen_es": 82.9,
+        "t_adults_gen_es": 57.7,
+        "pct_university_es": 51.6,
+        "t_university_es": 48.7,
+        "promis_t": 57.9,
+        "promis_se": 3.3,
+        "delta_t_hisp_vs_promis": -0.2
+      },
+      {
+        "raw": 8,
+        "pct_adults_gen_es": 85.2,
+        "t_adults_gen_es": 59.7,
+        "pct_university_es": 59.9,
+        "t_university_es": 50.7,
+        "promis_t": 59.4,
+        "promis_se": 3.3,
+        "delta_t_hisp_vs_promis": 0.3
+      },
+      {
+        "raw": 9,
+        "pct_adults_gen_es": 87.1,
+        "t_adults_gen_es": 61.7,
+        "pct_university_es": 66.4,
+        "t_university_es": 52.8,
+        "promis_t": 60.9,
+        "promis_se": 3.2,
+        "delta_t_hisp_vs_promis": 0.8
+      },
+      {
+        "raw": 10,
+        "pct_adults_gen_es": 88.9,
+        "t_adults_gen_es": 63.8,
+        "pct_university_es": 71.6,
+        "t_university_es": 54.8,
+        "promis_t": 62.3,
+        "promis_se": 3.2,
+        "delta_t_hisp_vs_promis": 1.5
+      },
+      {
+        "raw": 11,
+        "pct_adults_gen_es": 90.4,
+        "t_adults_gen_es": 65.8,
+        "pct_university_es": 76.3,
+        "t_university_es": 56.9,
+        "promis_t": 63.7,
+        "promis_se": 3.2,
+        "delta_t_hisp_vs_promis": 2.1
+      },
+      {
+        "raw": 12,
+        "pct_adults_gen_es": 91.7,
+        "t_adults_gen_es": 67.9,
+        "pct_university_es": 80.5,
+        "t_university_es": 58.9,
+        "promis_t": 65.0,
+        "promis_se": 3.1,
+        "delta_t_hisp_vs_promis": 2.9
+      },
+      {
+        "raw": 13,
+        "pct_adults_gen_es": 93.0,
+        "t_adults_gen_es": 69.9,
+        "pct_university_es": 84.2,
+        "t_university_es": 61.0,
+        "promis_t": 66.4,
+        "promis_se": 3.1,
+        "delta_t_hisp_vs_promis": 3.5
+      },
+      {
+        "raw": 14,
+        "pct_adults_gen_es": 94.0,
+        "t_adults_gen_es": 72.0,
+        "pct_university_es": 87.5,
+        "t_university_es": 63.0,
+        "promis_t": 67.7,
+        "promis_se": 3.1,
+        "delta_t_hisp_vs_promis": 4.3
+      },
+      {
+        "raw": 15,
+        "pct_adults_gen_es": 95.0,
+        "t_adults_gen_es": 74.0,
+        "pct_university_es": 90.3,
+        "t_university_es": 65.1,
+        "promis_t": 69.0,
+        "promis_se": 3.1,
+        "delta_t_hisp_vs_promis": 5.0
+      },
+      {
+        "raw": 16,
+        "pct_adults_gen_es": 96.0,
+        "t_adults_gen_es": 76.0,
+        "pct_university_es": 92.8,
+        "t_university_es": 67.1,
+        "promis_t": 70.4,
+        "promis_se": 3.2,
+        "delta_t_hisp_vs_promis": 5.6
+      },
+      {
+        "raw": 17,
+        "pct_adults_gen_es": 96.9,
+        "t_adults_gen_es": 78.1,
+        "pct_university_es": 94.7,
+        "t_university_es": 69.2,
+        "promis_t": 71.9,
+        "promis_se": 3.3,
+        "delta_t_hisp_vs_promis": 6.2
+      },
+      {
+        "raw": 18,
+        "pct_adults_gen_es": 97.6,
+        "t_adults_gen_es": 80.1,
+        "pct_university_es": 96.4,
+        "t_university_es": 71.2,
+        "promis_t": 73.5,
+        "promis_se": 3.4,
+        "delta_t_hisp_vs_promis": 6.6
+      },
+      {
+        "raw": 19,
+        "pct_adults_gen_es": 98.3,
+        "t_adults_gen_es": 82.2,
+        "pct_university_es": 97.8,
+        "t_university_es": 73.2,
+        "promis_t": 75.3,
+        "promis_se": 3.6,
+        "delta_t_hisp_vs_promis": 6.9
+      },
+      {
+        "raw": 20,
+        "pct_adults_gen_es": 98.8,
+        "t_adults_gen_es": 84.2,
+        "pct_university_es": 98.6,
+        "t_university_es": 75.3,
+        "promis_t": 77.2,
+        "promis_se": 3.7,
+        "delta_t_hisp_vs_promis": 7.0
+      },
+      {
+        "raw": 21,
+        "pct_adults_gen_es": 99.5,
+        "t_adults_gen_es": 86.3,
+        "pct_university_es": 99.5,
+        "t_university_es": 77.3,
+        "promis_t": 80.1,
+        "promis_se": 4.1,
+        "delta_t_hisp_vs_promis": 6.2
+      }
+    ]
+  },
+  "phq_ads": {
+    "cutoffs_16": [
+      {
+        "min": 0,
+        "max": 9,
+        "code": "minimo",
+        "label_es": "Mínimo"
+      },
+      {
+        "min": 10,
+        "max": 19,
+        "code": "leve",
+        "label_es": "Leve"
+      },
+      {
+        "min": 20,
+        "max": 29,
+        "code": "moderado",
+        "label_es": "Moderado"
+      },
+      {
+        "min": 30,
+        "max": 48,
+        "code": "severo",
+        "label_es": "Severo"
+      }
+    ],
+    "cutoffs_15": [
+      {
+        "min": 0,
+        "max": 9,
+        "code": "minimo",
+        "label_es": "Mínimo"
+      },
+      {
+        "min": 10,
+        "max": 19,
+        "code": "leve",
+        "label_es": "Leve"
+      },
+      {
+        "min": 20,
+        "max": 29,
+        "code": "moderado",
+        "label_es": "Moderado"
+      },
+      {
+        "min": 30,
+        "max": 45,
+        "code": "severo",
+        "label_es": "Severo"
+      }
+    ],
+    "rci_paired_es": {
+      "sd_ref": 10.6,
+      "omega_internal": 0.926,
+      "r_tt_literature": 0.85,
+      "r_tt_source": "Kroenke et al. (2016/2019), estabilidad compuesta = 0.85",
+      "sem_omega": 2.88,
+      "ci95_true_omega": 5.65,
+      "rci90_omega": 6.71,
+      "rci95_omega_mdc95": 7.99,
+      "rci95_omega_int": 8,
+      "sem_rtt": 4.1,
+      "rci90_rtt": 9.55,
+      "rci95_rtt_mdc95": 11.38,
+      "rci95_rtt_int": 12
+    }
+  },
+  "crisis_helplines_2026": [
+    {
+      "iso": "EC",
+      "country": "Ecuador",
+      "name": "Línea 171 (Opción 6) · MSP / ECU 911",
+      "phone": "171 opc. 6 / 911",
+      "schedule": "Gratuita nacional / 24/7 emergencias",
+      "emergency": "911"
+    },
+    {
+      "iso": "MX",
+      "country": "México",
+      "name": "Línea de la Vida (CONASAMA)",
+      "phone": "800 911 2000",
+      "schedule": "24/7, gratuita y confidencial",
+      "emergency": "911"
+    },
+    {
+      "iso": "ES",
+      "country": "España",
+      "name": "Línea 024 (Ministerio de Sanidad)",
+      "phone": "024",
+      "schedule": "24/7, gratuita y confidencial",
+      "emergency": "112"
+    },
+    {
+      "iso": "CO",
+      "country": "Colombia",
+      "name": "Línea 106 / Línea 192 (Opción 4)",
+      "phone": "106 / 192 opc. 4",
+      "schedule": "24/7 gratuita (WhatsApp Bogotá: 300 754 8933)",
+      "emergency": "123"
+    },
+    {
+      "iso": "AR",
+      "country": "Argentina",
+      "name": "Línea 135 / Línea Nacional de Salud Mental",
+      "phone": "135 / 0800-345-1435",
+      "schedule": "24/7, gratuita y confidencial",
+      "emergency": "911"
+    },
+    {
+      "iso": "CL",
+      "country": "Chile",
+      "name": "Línea de Prevención del Suicidio (MINSAL)",
+      "phone": "*4141",
+      "schedule": "24/7, gratuita desde celulares y fijos",
+      "emergency": "131"
+    },
+    {
+      "iso": "PE",
+      "country": "Perú",
+      "name": "Línea 113 Salud (Opción 5, MINSA)",
+      "phone": "113 opc. 5",
+      "schedule": "24/7 gratuita (WhatsApp: 955 557 000)",
+      "emergency": "106"
+    },
+    {
+      "iso": "UY",
+      "country": "Uruguay",
+      "name": "Línea de Prevención del Suicidio (MSP/ASSE)",
+      "phone": "0800 0767 / *0767",
+      "schedule": "24/7, gratuita y confidencial",
+      "emergency": "911"
+    },
+    {
+      "iso": "CR",
+      "country": "Costa Rica",
+      "name": "Línea Aquí Estoy / Sistema 9-1-1",
+      "phone": "800-273-7869 / 911",
+      "schedule": "L-V 14-22h, Sáb 9-16h / 911 24/7",
+      "emergency": "911"
+    },
+    {
+      "iso": "US",
+      "country": "Estados Unidos (Español)",
+      "name": "Línea 988 de Prevención del Suicidio y Crisis",
+      "phone": "988 (SMS: AYUDA al 988)",
+      "schedule": "24/7, gratuita en español",
+      "emergency": "911"
+    }
+  ],
+  "lock_sha256": "76b2f04be83d06fa31a5109d1db19b100a4b9dd72f303bb9a282ba1e5f279926"
+}

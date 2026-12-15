@@ -576,8 +576,12 @@
           </button>
           <div class="cselect-menu">
             <button type="button" class="cselect-opt active" onclick="pickCSelect('csInstrument','evInstrument','bf-es-1.3','Test Big Five (BF-ES · 120 ítems)',this)"><span>Test Big Five (BF-ES · 120 ítems · 30 facetas)</span><span class="tag ok">Activo</span></button>
-            <button type="button" class="cselect-opt" disabled><span>DASS-21-ES (Depresión, Ansiedad y Estrés)</span><span class="tag">Pronto</span></button>
-            <button type="button" class="cselect-opt" disabled><span>RIASEC-ES (Orientación Vocacional)</span><span class="tag">Pronto</span></button>
+            <button type="button" class="cselect-opt" onclick="pickCSelect('csInstrument','evInstrument','phq-gad-es-1.0','PHQ-9 + GAD-7 (Combinado · 16 ítems)',this)"><span>PHQ-9 + GAD-7 (Depresión y Ansiedad · PHQ-ADS)</span><span class="tag ok">Nuevo</span></button>
+            <button type="button" class="cselect-opt" onclick="pickCSelect('csInstrument','evInstrument','phq9-es-1.0','PHQ-9 (Solo Depresión · 9 ítems)',this)"><span>PHQ-9 (Solo Depresión · 9 ítems)</span><span class="tag ok">Activo</span></button>
+            <button type="button" class="cselect-opt" onclick="pickCSelect('csInstrument','evInstrument','gad7-es-1.0','GAD-7 (Solo Ansiedad · 7 ítems)',this)"><span>GAD-7 (Solo Ansiedad · 7 ítems)</span><span class="tag ok">Activo</span></button>
+            <button type="button" class="cselect-opt" onclick="pickCSelect('csInstrument','evInstrument','phq8-gad7-es-1.0','PHQ-8 + GAD-7 (Sin ítem 9 · 15 ítems)',this)"><span>PHQ-8 + GAD-7 (Encuestas masivas sin guardia)</span><span class="tag ok">Activo</span></button>
+            <button type="button" class="cselect-opt" disabled><span>CBI-19-ES (Burnout Ocupacional)</span><span class="tag">Pronto</span></button>
+            <button type="button" class="cselect-opt" disabled><span>O*NET RIASEC-ES (Orientación Vocacional)</span><span class="tag">Pronto</span></button>
             <button type="button" class="cselect-opt" disabled><span>PHQ-9 + GAD-7 (Tamizaje Clínico)</span><span class="tag">Pronto</span></button>
             <button type="button" class="cselect-opt" disabled><span>CBI-ES (Burnout Ocupacional)</span><span class="tag">Pronto</span></button>
           </div>
@@ -845,6 +849,17 @@
 <script>
 const API = "https://api.somosbivec.com";
 const BFES_URL = `${location.origin}/test-big-five-es/`;
+const PHQGAD_URL = `${location.origin}/test-phq-gad-es/`;
+function instMeta(id) {
+  const map = {
+    "bf-es-1.3": { base: BFES_URL, tag: "BF-ES", name: "Big Five (BF-ES)", directParam: "directo=1" },
+    "phq-gad-es-1.0": { base: PHQGAD_URL, tag: "PHQ+GAD", name: "PHQ-9 + GAD-7", directParam: "applyHere=1" },
+    "phq9-es-1.0": { base: PHQGAD_URL, tag: "PHQ-9", name: "PHQ-9 (Depresión)", directParam: "applyHere=1" },
+    "gad7-es-1.0": { base: PHQGAD_URL, tag: "GAD-7", name: "GAD-7 (Ansiedad)", directParam: "applyHere=1" },
+    "phq8-gad7-es-1.0": { base: PHQGAD_URL, tag: "PHQ8+GAD", name: "PHQ-8 + GAD-7", directParam: "applyHere=1" }
+  };
+  return map[id] || map["bf-es-1.3"];
+}
 const SESS_KEY = "bivec:session";
 
 let authMode = "login";
@@ -1597,12 +1612,25 @@ function renderMain() {
           <a class="btn btn-ghost btn-sm" style="min-height:40px;" href="${BFES_URL}recursos.html" target="_blank" rel="noopener noreferrer">Manual y ficha técnica ↗</a>
         </div>
       </div>
+      <div class="card" style="border-color:#99d5cc;background:#f7fdfc;margin-bottom:1.35rem;">
+        <div>
+          <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.45rem;">
+            <span class="tag ok"><span class="dot"></span>Disponible ahora · Nuevo</span>
+            <span class="tag">Cribado clínico y seguimiento</span>
+            <span class="tag">7 a 16 ítems · 2–3 min</span>
+          </div>
+          <h3>PHQ-9 y GAD-7 en Español (con PHQ-ADS y PHQ-8)</h3>
+          <p>Cribado y seguimiento de depresión y ansiedad con baremos hispanos (N = 8.370), protocolo automático Ítem 9, equivalencia PROMIS/BDI-II, cambio confiable RCI, PDF y Excel/SPSS.</p>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-sm" style="min-height:40px;" onclick="openNewEvalModal();pickCSelect('csInstrument','evInstrument','phq-gad-es-1.0','PHQ-9 + GAD-7 (Combinado · 16 ítems)',document.querySelectorAll('#csInstrument .cselect-opt')[1])">+ Crear evaluación</button>
+          <a class="btn btn-ghost btn-sm" style="min-height:40px;" href="${location.origin}/phq-gad/" target="_blank" rel="noopener noreferrer">Manual, Excel y SPSS ↗</a>
+        </div>
+      </div>
       <div style="font-size:0.74rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);margin:0 0 0.65rem;">Próximamente en BIVEC Open Lab</div>
       <div class="card-grid">
-        <div class="card"><div><span class="tag">En desarrollo</span><h3 style="margin-top:0.5rem;">DASS-21-ES</h3><p>Salud mental · Tamizaje de Depresión, Ansiedad y Estrés (21 ítems).</p></div><span style="font-size:0.76rem;color:var(--muted);">Serie #2</span></div>
-        <div class="card"><div><span class="tag">Planificado</span><h3 style="margin-top:0.5rem;">RIASEC-ES (Holland)</h3><p>Vocacional · Intereses profesionales y orientación de carrera.</p></div><span style="font-size:0.76rem;color:var(--muted);">Serie #3</span></div>
-        <div class="card"><div><span class="tag">Planificado</span><h3 style="margin-top:0.5rem;">PHQ-9 + GAD-7</h3><p>Salud mental · Tamizaje y seguimiento clínico longitudinal.</p></div><span style="font-size:0.76rem;color:var(--muted);">Serie #4</span></div>
-        <div class="card"><div><span class="tag">Planificado</span><h3 style="margin-top:0.5rem;">CBI-ES (Burnout)</h3><p>Bienestar laboral · Evaluación abierta de desgaste ocupacional (19 ítems).</p></div><span style="font-size:0.76rem;color:var(--muted);">Serie #5</span></div>
+        <div class="card"><div><span class="tag">En preparación</span><h3 style="margin-top:0.5rem;">CBI-19-ES (Burnout)</h3><p>Bienestar laboral · Inventario abierto de desgaste ocupacional (19 ítems, dominio público comercial).</p></div><span style="font-size:0.76rem;color:var(--muted);">Serie #3</span></div>
+        <div class="card"><div><span class="tag">Planificado</span><h3 style="margin-top:0.5rem;">O*NET RIASEC-ES (60 ítems)</h3><p>Vocacional · Intereses profesionales y orientación de carrera (CC BY 4.0).</p></div><span style="font-size:0.76rem;color:var(--muted);">Serie #4</span></div>
       </div>`;
     return;
   }
@@ -1808,7 +1836,7 @@ function renderAddToFolderList() {
         <div class="pick-row-info">
           <div class="pick-row-title">${esc(s.title || s.code)}</div>
           <div class="pick-row-sub">
-            <span class="inst-chip">BF-ES</span>
+            <span class="inst-chip">${esc((typeof instMeta === "function" ? instMeta(s.instrument_id).tag : "BF-ES"))}</span>
             <span>${isInd ? "Individual" : `Grupo · ${s.total_n || 0} resp.`}</span>
             ${curP ? `<span>· En: ${esc(curP.name)}</span>` : `<span>· Sin carpeta</span>`}
           </div>
@@ -1897,13 +1925,14 @@ function renderEvalRows() {
 
   let rowsHtml = "", cardsHtml = "";
   list.forEach(s => {
+    const im = instMeta(s.instrument_id);
     const isInd = /^IND-/i.test(s.code);
     const pid = isInd ? s.code.replace(/^IND-/i, "") : "";
     const partUrl = isInd
-      ? `${BFES_URL}?estudio=${encodeURIComponent(s.code)}&pid=${encodeURIComponent(pid)}`
-      : `${BFES_URL}?estudio=${encodeURIComponent(s.code)}`;
-    const directUrl = `${partUrl}&directo=1`;
-    const panelUrl = `${BFES_URL}?panel=${encodeURIComponent(s.code)}`;
+      ? `${im.base}?estudio=${encodeURIComponent(s.code)}&pid=${encodeURIComponent(pid)}`
+      : `${im.base}?estudio=${encodeURIComponent(s.code)}`;
+    const directUrl = `${partUrl}&${im.directParam}`;
+    const panelUrl = `${im.base}?panel=${encodeURIComponent(s.code)}`;
     const pObj = s.project_id ? projMap[s.project_id] : null;
     const nTot = s.total_n || 0;
     const nVal = s.valid_n || 0;
@@ -1934,7 +1963,7 @@ function renderEvalRows() {
       : `<a class="btn btn-soft btn-sm" href="${panelUrl}">${grpSvg}Ver grupo</a><button class="btn btn-ghost btn-sm" title="Copiar enlace grupal" onclick="copyText('${esc(partUrl)}', this)">Copiar</button>`;
 
     const mobMetaHtml = [
-      `<span class="inst-chip">BF-ES</span>`,
+      `<span class="inst-chip">${esc(im.tag)}</span>`,
       isInd ? `<span>Individual</span>` : `<span>Grupo · <strong>${nTot} resp.</strong></span>`,
       timeLabel ? `<span title="${esc(exactTitle)}">${esc(timeLabel)}</span>` : "",
       (!proj && pObj) ? `<span>${esc(pObj.name)}</span>` : ""
@@ -1948,7 +1977,7 @@ function renderEvalRows() {
           <a href="${primaryUrl}" style="font-weight:600;color:#0f172a;">${esc(s.title)}</a>
           <div style="font-size:0.74rem;color:var(--muted);margin-top:0.15rem;" title="${esc(exactTitle)}">${isInd ? "Individual" : "Grupo"}${timeLabel ? ` · ${esc(timeLabel)}` : ""}${!proj && pObj ? ` · <span class="tag">${esc(pObj.name)}</span>` : ""}</div>
         </td>
-        <td><span class="tag">BF-ES</span></td>
+        <td><span class="tag">${esc(im.tag)}</span></td>
         <td>${respCell}</td>
         <td>${stateTag}</td>
         <td>
@@ -2065,24 +2094,26 @@ async function createSuiteStudy() {
   btn.disabled = true; btn.textContent = "Creando...";
   try {
     const project_id = document.getElementById("evProj").value || null;
+    const instrument_id = document.getElementById("evInstrument").value || "bf-es-1.3";
+    const im = instMeta(instrument_id);
     const rDef = getReportDefaults();
     const institution = (rDef.clinic || "").trim();
     const payload = evalTab === "one"
-      ? { code: `IND-${raw.replace(/\s+/g,"-")}`, title: `Evaluación ${raw}`, institution, purpose: "clinica", show_results: false, project_id }
-      : { code: raw, title: raw, institution, purpose: document.getElementById("evPurpose").value, show_results: document.getElementById("evShowRes").checked, project_id };
+      ? { code: `IND-${raw.replace(/\s+/g,"-")}`, title: `Evaluación ${raw}`, institution, purpose: "clinica", show_results: false, project_id, instrument_id }
+      : { code: raw, title: raw, institution, purpose: document.getElementById("evPurpose").value, show_results: document.getElementById("evShowRes").checked, project_id, instrument_id };
     const data = await api("/api/studies", { method: "POST", body: JSON.stringify(payload) });
     const cleanPid = evalTab === "one" ? data.code.replace(/^IND-/i, "") : "";
     const partUrl = evalTab === "one"
-      ? `${BFES_URL}?estudio=${encodeURIComponent(data.code)}&pid=${encodeURIComponent(cleanPid)}`
-      : `${BFES_URL}?estudio=${encodeURIComponent(data.code)}`;
-    const panelUrl = `${BFES_URL}?panel=${encodeURIComponent(data.code)}`;
-    const waUrl = `https://wa.me/?text=${encodeURIComponent(`Hola, te comparto el enlace para completar la evaluación Big Five (BF-ES): ${partUrl}`)}`;
+      ? `${im.base}?estudio=${encodeURIComponent(data.code)}&pid=${encodeURIComponent(cleanPid)}`
+      : `${im.base}?estudio=${encodeURIComponent(data.code)}`;
+    const panelUrl = `${im.base}?panel=${encodeURIComponent(data.code)}`;
+    const waUrl = `https://wa.me/?text=${encodeURIComponent(`Hola, te comparto el enlace para completar la evaluación ${im.name}: ${partUrl}`)}`;
     document.getElementById("evCreatedUrl").textContent = partUrl;
     document.getElementById("evReadyTitle").textContent = data.title || raw;
     const actsEl = document.getElementById("evReadyActions");
     if (evalTab === "one") {
       actsEl.innerHTML = `
-        <a class="btn btn-full" style="min-height:46px;" href="${partUrl}&directo=1" onclick="closeModal('evalModal')">Aplicar aquí ahora</a>
+        <a class="btn btn-full" style="min-height:46px;" href="${partUrl}&${im.directParam}" onclick="closeModal('evalModal')">Aplicar aquí ahora</a>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;">
           <a class="btn btn-ghost" style="min-height:44px;" href="${waUrl}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
           <button type="button" class="btn btn-ghost" style="min-height:44px;" onclick="copyText(document.getElementById('evCreatedUrl').textContent, this)">Copiar enlace</button>
@@ -2306,13 +2337,14 @@ function openRowMenu(ev, code) {
   document.activeElement?.blur?.();
   const s = (state?.studies || []).find(x => x.code === code);
   if (!s) return;
+  const im = instMeta(s.instrument_id);
   const isInd = /^IND-/i.test(s.code);
   const pid = isInd ? s.code.replace(/^IND-/i, "") : "";
   const partUrl = isInd
-    ? `${BFES_URL}?estudio=${encodeURIComponent(s.code)}&pid=${encodeURIComponent(pid)}`
-    : `${BFES_URL}?estudio=${encodeURIComponent(s.code)}`;
-  const panelUrl = `${BFES_URL}?panel=${encodeURIComponent(s.code)}`;
-  const waUrl = `https://wa.me/?text=${encodeURIComponent(`Hola, te comparto el enlace para completar la evaluación Big Five (BF-ES): ${partUrl}`)}`;
+    ? `${im.base}?estudio=${encodeURIComponent(s.code)}&pid=${encodeURIComponent(pid)}`
+    : `${im.base}?estudio=${encodeURIComponent(s.code)}`;
+  const panelUrl = `${im.base}?panel=${encodeURIComponent(s.code)}`;
+  const waUrl = `https://wa.me/?text=${encodeURIComponent(`Hola, te comparto el enlace para completar la evaluación ${im.name}: ${partUrl}`)}`;
   const m = document.getElementById("rowCtxMenu");
   const nTot = s.total_n || 0;
   m.innerHTML = `
