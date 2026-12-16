@@ -276,6 +276,9 @@
     .modal-bg { position:fixed; inset:0; background:rgba(15,23,42,0.48); backdrop-filter:blur(2px); display:flex; align-items:center; justify-content:center; z-index:80; padding:1rem; opacity:0; visibility:hidden; pointer-events:none; transition:opacity 0.2s ease, visibility 0.2s ease; }
     .modal-bg.open { opacity:1; visibility:visible; pointer-events:auto; }
     #appDialogModal { z-index:9999; }
+    @keyframes batDash { to { stroke-dashoffset:-16; } }
+    .bat-line { stroke-dasharray:4 4; animation:batDash 1.1s linear infinite; }
+    .pro-chip { display:inline-flex; align-items:center; gap:0.2rem; font-size:0.67rem; font-weight:700; padding:0.1rem 0.38rem; border-radius:4px; background:#F1F5F9; color:#334155; border:1px solid #CBD5E1; letter-spacing:0.02em; }
     .modal-box { background:#fff; width:100%; max-width:490px; border-radius:14px; padding:1.45rem 1.5rem; border:1px solid rgba(15,23,42,0.08); max-height:90dvh; overflow-y:auto; box-shadow:0 20px 50px rgba(15,23,42,0.18); position:relative; transform:translateY(18px) scale(0.985); transition:transform 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
     .modal-bg.open .modal-box { transform:translateY(0) scale(1); }
     .modal-top { display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem; }
@@ -573,19 +576,9 @@
         <h2>Nueva evaluación</h2>
         <button type="button" class="modal-x" aria-label="Cerrar" onclick="closeModal('evalModal')">×</button>
       </div>
-      <div class="auth-tabs" style="margin-bottom:0.8rem;">
-        <button id="evModeSingle" type="button" class="auth-tab active" onclick="setEvalMode('single')">1 Instrumento</button>
-        <button id="evModeBattery" type="button" class="auth-tab" onclick="setEvalMode('battery')" style="display:inline-flex;align-items:center;justify-content:center;gap:0.35rem;">
-          <span>Batería (2 tests)</span>
-          <span style="display:inline-flex;align-items:center;gap:0.18rem;font-size:0.68rem;font-weight:700;padding:0.08rem 0.35rem;border-radius:4px;background:#EFF6FF;color:#142B47;border:1px solid #BFDBFE;"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>PRO</span>
-        </button>
-      </div>
-      <div id="evBatteryBanner" style="display:none;background:#F8FAFC;border:1px solid var(--line);border-radius:10px;padding:0.7rem 0.85rem;margin-bottom:0.85rem;font-size:0.8rem;color:var(--ink);line-height:1.48;">
-        <div style="font-weight:600;margin-bottom:0.2rem;display:flex;align-items:center;justify-content:space-between;gap:0.4rem;">
-          <span>Etapa 1: Big Five (BF-ES) → Etapa 2: PHQ-9 / GAD-7</span>
-          <button type="button" onclick="openModal('planModal')" style="border:none;background:none;padding:0;color:var(--accent);font:inherit;font-size:0.74rem;font-weight:600;text-decoration:underline;cursor:pointer;">Ver Pro</button>
-        </div>
-        <span style="color:var(--muted);">Un solo enlace encadenado. Al terminar Big Five, el participante pasa directo a la escala de cribado conservando su código.</span>
+      <div class="auth-tabs" style="margin-bottom:0.85rem;">
+        <button id="evTabOne" type="button" class="auth-tab active" onclick="setEvalTab('one')">1 Persona</button>
+        <button id="evTabGrp" type="button" class="auth-tab" onclick="setEvalTab('group')">Grupo</button>
       </div>
       <div id="evSingleInstWrap" class="field">
         <label>Instrumento</label>
@@ -607,17 +600,42 @@
           </div>
         </div>
       </div>
+      <div style="margin:-0.25rem 0 0.85rem;">
+        <label style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;padding:0.55rem 0.72rem;border:1px dashed #CBD5E1;border-radius:9px;background:#F8FAFC;cursor:pointer;font-size:0.8rem;color:var(--ink);">
+          <span style="display:flex;align-items:center;gap:0.45rem;">
+            <input type="checkbox" id="evCombineChk" onchange="toggleCombineBattery(this.checked)" style="margin:0;width:15px;height:15px;">
+            <span>Unir 2 tests en 1 solo enlace</span>
+          </span>
+          <span class="pro-chip"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>PRO</span>
+        </label>
+        <div id="evBatteryBanner" style="display:none;margin-top:0.5rem;background:#F8FAFC;border:1px solid var(--line);border-radius:10px;padding:0.72rem 0.8rem;">
+          <svg viewBox="0 0 360 66" width="100%" height="66" role="img" aria-label="Flujo encadenado: 1 enlace, Test 1 Big Five, Test 2 PHQ-9 y GAD-7, 1 código">
+            <rect x="2" y="14" width="76" height="36" rx="8" fill="#FFFFFF" stroke="#142B47" stroke-width="1.3"/>
+            <text x="40" y="30" text-anchor="middle" font-size="9.5" font-weight="700" fill="#142B47" font-family="Inter,sans-serif">1 Enlace</text>
+            <text x="40" y="42" text-anchor="middle" font-size="8" fill="#64748B" font-family="Inter,sans-serif">WhatsApp</text>
+            <line x1="80" y1="32" x2="106" y2="32" stroke="#142B47" stroke-width="1.6" class="bat-line"/>
+            <polygon points="106,28 113,32 106,36" fill="#142B47"/>
+            <rect x="115" y="14" width="96" height="36" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+            <text x="163" y="30" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F172A" font-family="Inter,sans-serif">1. Big Five</text>
+            <text x="163" y="42" text-anchor="middle" font-size="8" fill="#64748B" font-family="Inter,sans-serif">Personalidad</text>
+            <line x1="213" y1="32" x2="239" y2="32" stroke="#0F766E" stroke-width="1.6" class="bat-line"/>
+            <polygon points="239,28 246,32 239,36" fill="#0F766E"/>
+            <rect x="248" y="14" width="110" height="36" rx="8" fill="#ECFDF5" stroke="#99F6E4" stroke-width="1.2"/>
+            <text x="303" y="30" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0F766E" font-family="Inter,sans-serif">2. PHQ-9/GAD-7</text>
+            <text x="303" y="42" text-anchor="middle" font-size="8" fill="#115E59" font-family="Inter,sans-serif">Mismo código · 0 PII</text>
+          </svg>
+          <div id="evBatPayNote" style="font-size:0.76rem;color:var(--muted);line-height:1.45;margin-top:0.25rem;">
+            Al terminar Big Five pasa automático a PHQ-9/GAD-7 con el mismo código. Incluido en <strong>Pase de Estudio ($29)</strong> o <strong>BIVEC Pro ($149/año)</strong>.
+          </div>
+        </div>
+      </div>
       <div id="evPhqSubWrap" class="field" style="display:none;">
-        <label>Escala a aplicar</label>
+        <label>Escala de cribado (Etapa 2 / individual)</label>
         <div id="evPhqSubGrid" class="seg-grid seg-3">
           <button type="button" class="seg-opt active" data-v="phq-gad-es-1.0" onclick="pickPhqSub('phq-gad-es-1.0',this)">Completo<small>PHQ-9 + GAD-7 · 16</small></button>
           <button type="button" class="seg-opt" data-v="phq9-es-1.0" onclick="pickPhqSub('phq9-es-1.0',this)">Depresión<small>Solo PHQ-9 · 9</small></button>
           <button type="button" class="seg-opt" data-v="gad7-es-1.0" onclick="pickPhqSub('gad7-es-1.0',this)">Ansiedad<small>Solo GAD-7 · 7</small></button>
         </div>
-      </div>
-      <div class="auth-tabs">
-        <button id="evTabOne" class="auth-tab active" onclick="setEvalTab('one')">1 Persona</button>
-        <button id="evTabGrp" class="auth-tab" onclick="setEvalTab('group')">Grupo</button>
       </div>
       <div class="field">
         <label id="evNameLbl" for="evName">Código o iniciales</label>
@@ -1586,7 +1604,7 @@ function renderSidebar() {
       </button>`).join("") + `
       <div class="ctx-sep"></div>
       <button type="button" class="ws-opt" onclick="document.getElementById('wsPop').classList.remove('open');goNav('config', null)">Configurar espacio</button>
-      <button type="button" class="ws-opt" style="color:var(--accent);font-weight:600;" onclick="openNewWsModal()">+ Nuevo espacio${wsQuota}</button>`;
+      <button type="button" class="ws-opt" style="color:var(--accent);font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:0.4rem;" onclick="openNewWsModal()"><span>+ Espacio de equipo${wsQuota}</span>${act?.plan === "pro" ? "" : `<span class="pro-chip"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>PRO</span>`}</button>`;
   }
   const pb = document.getElementById("wsPlanBadge");
   if (pb) pb.textContent = act?.plan === "pro" ? "Plan Profesional" : "Acceso abierto";
@@ -2108,19 +2126,30 @@ function closeModal(id, fromPop) {
   _ovReleaseHistory(fromPop);
 }
 
-function setEvalMode(mode) {
-  const isBat = mode === "battery";
-  document.getElementById("evModeSingle")?.classList.toggle("active", !isBat);
-  document.getElementById("evModeBattery")?.classList.toggle("active", isBat);
+function toggleCombineBattery(on) {
+  const chk = document.getElementById("evCombineChk");
+  if (chk) chk.checked = Boolean(on);
   const sw = document.getElementById("evSingleInstWrap");
   const bb = document.getElementById("evBatteryBanner");
-  if (sw) sw.style.display = isBat ? "none" : "block";
-  if (bb) bb.style.display = isBat ? "block" : "none";
-  if (isBat) {
+  if (sw) sw.style.display = on ? "none" : "block";
+  if (bb) bb.style.display = on ? "block" : "none";
+  if (on) {
     pickEvalFamily("battery");
   } else {
-    const cur = document.getElementById("evInstFamily")?.value;
-    pickEvalFamily(cur === "phq-gad" ? "phq-gad" : "bf-es");
+    pickEvalFamily("bf-es");
+  }
+  syncBatteryPayButton();
+}
+
+function syncBatteryPayButton() {
+  const isBat = Boolean(document.getElementById("evCombineChk")?.checked);
+  const isProWs = Boolean(state?.active_workspace?.plan === "pro");
+  const btn = document.getElementById("evCreateBtn");
+  if (!btn) return;
+  if (isBat && !isProWs) {
+    btn.textContent = "Activar Pro para unir 2 tests ($29 / $149)";
+  } else {
+    btn.textContent = "Crear enlace";
   }
 }
 
@@ -2205,9 +2234,9 @@ function resetEvalModalForm(defaultFamily) {
   const adv = document.getElementById("evAdvOpts");
   if (adv) adv.open = false;
   pickPhqSub("phq-gad-es-1.0");
-  setEvalMode(defaultFamily === "battery" ? "battery" : "single");
+  toggleCombineBattery(defaultFamily === "battery");
   if (defaultFamily === "phq-gad") pickEvalFamily("phq-gad");
-  document.getElementById("evCreateBtn").textContent = "Crear enlace";
+  syncBatteryPayButton();
   document.getElementById("inlineFolderBox").style.display = "none";
 }
 
@@ -2240,6 +2269,13 @@ async function createSuiteStudy() {
   const btn = document.getElementById("evCreateBtn");
   const err = document.getElementById("evErr");
   err.textContent = "";
+  const isBatChecked = Boolean(document.getElementById("evCombineChk")?.checked);
+  const isProWs = Boolean(state?.active_workspace?.plan === "pro");
+  if (isBatChecked && !isProWs) {
+    closeModal("evalModal");
+    openModal("planModal");
+    return;
+  }
   const raw = document.getElementById("evName").value.trim();
   const minLen = evalTab === "group" ? 3 : 2;
   if (raw.length < minLen) { err.textContent = `Escribe un código o nombre de al menos ${minLen} caracteres.`; return; }
