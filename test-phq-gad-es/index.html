@@ -755,6 +755,7 @@
     .phq-opt .pl { font-size:0.88rem; }
   }
 </style>
+  <script src="../shared/bivec-apa-citation.js" defer></script>
 </head>
 <body>
 <div id="bivecToast" class="toast-pill no-print" role="status" aria-live="polite"></div>
@@ -2768,6 +2769,7 @@ async function loadPanelView(opts) {
                    <button type="button" onclick="this.closest('details').open=false;downloadGroupPDF(document.getElementById('grpPdfBtn'), 'download')">Descargar PDF directo</button>
                    <button type="button" onclick="this.closest('details').open=false;downloadGroupPDF(document.getElementById('grpPdfBtn'), 'share')">Compartir PDF grupal</button>
                    <button type="button" onclick="this.closest('details').open=false;exportStudyCsv()">Exportar CSV (SPSS)</button>
+                   <button type="button" onclick="this.closest('details').open=false;openPanelApaDrawer()">Cita y método (APA 7)</button>
                  </div>
                </details>`
             : `<a class="btn btn-primary-act" href="${waGrpUrl}" target="_blank" rel="noopener noreferrer">${iSendSvg}<span>WhatsApp</span></a>
@@ -2801,7 +2803,10 @@ async function loadPanelView(opts) {
           <summary>Nota metodológica y ética para tesis (APA · CONSORT)</summary>
           <div style="margin-top:0.65rem;color:var(--ink);font-size:0.81rem;line-height:1.55;">
             ${k.total_n > 0 ? `<div id="consortText" style="margin-bottom:0.6rem;">${consortTxt}</div>
-            <button type="button" class="btn btn-ghost btn-sm" style="margin-bottom:0.65rem;" onclick="copyTextValue('consortText', this)">Copiar párrafo APA</button>` : ""}
+            <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.65rem;">
+              <button type="button" class="btn btn-soft btn-sm" onclick="openPanelApaDrawer()">Abrir asistente APA 7 (3 bloques + .RIS)</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="copyTextValue('consortText', this)">Copiar resumen</button>
+            </div>` : ""}
             <div style="color:var(--muted);font-size:0.77rem;">El PDF grupal y el Excel incluyen trazabilidad de consentimiento informado y cero nombres o documentos de identidad en servidor.</div>
           </div>
         </details>
@@ -3018,10 +3023,43 @@ async function downloadGroupExcel(btn) {
       { Indicador:"Alertas Ítem 9 (>=1)", Valor: rows.filter(x => Boolean(x.validity_flags & 16)).length }
     ]);
     window.XLSX.utils.book_append_sheet(wb, ws2, "Resumen_Grupo");
+    if (window.BivecApaCitation) {
+      const tsList = rows.map(x => Number(x.created_at || 0)).filter(Boolean);
+      const flaggedK = rows.filter(x => x.normative_tier === "quarantine").length;
+      const apaRows = window.BivecApaCitation.buildExcelRows(
+        (STATE.panelData && STATE.panelData.study && STATE.panelData.study.instrument_id) || STATE.mode || "phq-gad",
+        {
+          totalN: rows.length,
+          flaggedK: flaggedK,
+          validN: rows.length - flaggedK,
+          startTs: tsList.length ? Math.min.apply(null, tsList) : null,
+          endTs: tsList.length ? Math.max.apply(null, tsList) : null
+        }
+      );
+      const wsApa = window.XLSX.utils.aoa_to_sheet(apaRows);
+      wsApa["!cols"] = [{ wch: 36 }, { wch: 96 }];
+      window.XLSX.utils.book_append_sheet(wb, wsApa, "Nota_APA7");
+    }
     window.XLSX.writeFile(wb, `BIVEC_${STATE.panelCode}_PHQ9_GAD7.xlsx`);
-    showToast("Excel (.xlsx) descargado");
+    showToast("Excel descargado (incluye hoja Nota_APA7 con cita y depuración)");
   } catch(e) { showToast("No se pudo generar el Excel.", true); }
   finally { if (btn) { btn.disabled = false; btn.innerHTML = orig; } }
+}
+
+function openPanelApaDrawer() {
+  if (!window.BivecApaCitation) { showToast("Cargando módulo de citas...", true); return; }
+  const d = STATE.panelData || {};
+  const st = d.study || {};
+  const k = d.kpis || {};
+  const rec = d.recent || [];
+  const tsList = rec.map(x => Number(x.created_at || 0)).filter(Boolean);
+  window.BivecApaCitation.openDrawer(st.instrument_id || STATE.mode || "phq-gad", {
+    totalN: Number(k.total_n || 0),
+    flaggedK: Number(k.flagged_n || 0),
+    validN: Number(k.valid_n !== undefined ? k.valid_n : Math.max(0, (k.total_n || 0) - (k.flagged_n || 0))),
+    startTs: tsList.length ? Math.min.apply(null, tsList) : (st.created_at || null),
+    endTs: tsList.length ? Math.max.apply(null, tsList) : null
+  });
 }
 
 async function exportStudyCsv() {
