@@ -1041,10 +1041,17 @@
       </div>
     </div>
 
-    <!-- INFORME COMPLETO -->
+    <!-- INFORME COMPLETO (PARIDAD 1:1 CON BIG FIVE) -->
     <div id="fullReportWrap">
-      <div id="reportBackBar" style="display:none;margin-bottom:0.85rem;">
-        <button type="button" class="panel-back-link" onclick="returnToPanel()">← Volver al panel</button>
+      <div class="panel-top-bar no-print">
+        <div id="reportBackBar" style="display:none;">
+          <button type="button" class="panel-back-link" onclick="returnToPanel()">← Volver al panel</button>
+        </div>
+        <div class="panel-top-icons" style="margin-left:auto;">
+          <button type="button" class="icon-sq-btn" title="Ajustes de informe, firma y baremo" aria-label="Ajustes de informe" onclick="openReportSettings()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+        </div>
       </div>
       <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.9rem;">
         <div>
@@ -1058,13 +1065,11 @@
         </div>
       </div>
 
-      <!-- ACCIONES PRINCIPALES AL NIVEL BIG FIVE -->
-      <div class="btn-row rep-actions" style="margin-bottom:1rem;">
-        <button type="button" class="btn" onclick="downloadPDF(true)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Vista previa PDF A4</span></button>
-        <button type="button" class="btn btn-soft" onclick="downloadPDF(false)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Descargar PDF</span></button>
-        <button type="button" id="repSharePdfBtn" class="btn btn-ghost" style="display:none;" onclick="downloadPDF('share')"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><span>Compartir</span></button>
-        <button type="button" class="btn btn-ghost" onclick="openReportSettings()">Ajustar datos y membrete</button>
-        <button type="button" class="btn btn-ghost" onclick="exportSingleCsv()">Exportar Excel / SPSS</button>
+      <!-- ACCIONES PRINCIPALES IDÉNTICAS A BIG FIVE -->
+      <div class="panel-actions rep-bar no-print" style="margin-bottom:1.1rem;">
+        <button type="button" class="btn btn-primary-act" title="Ver y descargar el PDF de 2 páginas A4" onclick="downloadPDF(true)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>PDF (2 págs.)</span></button>
+        <button type="button" class="btn btn-soft btn-sec-act" title="Exportar base individual para Excel / SPSS" onclick="exportSingleCsv()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg><span>Excel / SPSS</span></button>
+        <button type="button" id="repSharePdfBtn" class="btn btn-ghost btn-icon" title="Compartir PDF" aria-label="Compartir PDF" onclick="downloadPDF('share')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
       </div>
 
       <div id="kpiGrid" class="kpi-grid"></div>
@@ -2959,7 +2964,7 @@ async function loadPanelView(opts) {
                  <div class="more-drop-menu">
                    <button type="button" onclick="this.closest('details').open=false;downloadGroupPDF(document.getElementById('grpPdfBtn'), 'download')">Descargar PDF directo</button>
                    <button type="button" onclick="this.closest('details').open=false;downloadGroupPDF(document.getElementById('grpPdfBtn'), 'share')">Compartir PDF grupal</button>
-                   <button type="button" onclick="this.closest('details').open=false;downloadGroupIndividualZip(document.getElementById('grpPdfBtn'))">ZIP de PDFs individuales (${st.tier === "pro" ? "completo" : "hasta 15 gratis"})</button>
+                   <button type="button" onclick="this.closest('details').open=false;downloadGroupIndividualZip(document.getElementById('grpPdfBtn'))">ZIP de PDFs individuales (${st.tier === "pro" ? "completo" : "5 gratis · PRO 🔒"})</button>
                    <button type="button" onclick="this.closest('details').open=false;exportStudyCsv()">Exportar CSV (SPSS)</button>
                    <button type="button" onclick="this.closest('details').open=false;openPanelApaDrawer()">Cita y método (APA 7)</button>
                  </div>
@@ -3195,7 +3200,7 @@ async function downloadGroupIndividualZip(btn) {
     if (!d.ok || !rows.length) { showToast("Aún no hay respuestas para exportar.", true); return; }
 
     const isPro = Boolean(d.study && d.study.tier === "pro");
-    const limit = isPro ? rows.length : Math.min(15, rows.length);
+    const limit = isPro ? rows.length : Math.min(5, rows.length);
     const subset = rows.slice(0, limit);
     const zip = new window.JSZip();
     const iv = (d.study && d.study.instrument_id) || (STATE.panelData && STATE.panelData.study && STATE.panelData.study.instrument_id) || "phq-gad-es-1.0";
@@ -3233,13 +3238,13 @@ async function downloadGroupIndividualZip(btn) {
       }
     }
 
-    if (!isPro && rows.length > 15) {
-      const upUrl = `https://somosbivec.com/instituciones/?plan=evento_pro&estudio=${encodeURIComponent(STATE.panelCode)}`;
+    if (!isPro && rows.length > 5) {
+      const upUrl = `https://somosbivec.com/instituciones/?plan=evento_pro&estudio=${encodeURIComponent(STATE.panelCode)}#planes`;
       zip.file("LEEME_AMPLIAR_CUPO_PRO.txt",
         `BIVEC Open Lab — Muestra gratuita de PDFs individuales\r\n` +
         `Estudio: ${STATE.panelCode}\r\n` +
-        `Este archivo ZIP incluye los primeros 15 informes PDF individuales de ${rows.length} respuestas totales.\r\n` +
-        `Para habilitar la descarga masiva ZIP completa (y ampliar el cupo hasta 1.500 respuestas) con Pase Evento Pro:\r\n` +
+        `Este archivo ZIP incluye los primeros 5 informes PDF individuales de ${rows.length} respuestas totales.\r\n` +
+        `Para habilitar la descarga masiva ZIP completa (y ampliar el cupo hasta 500 respuestas) con Pase de Estudio ($29 pago único):\r\n` +
         `${upUrl}\r\n`
       );
     }
@@ -3252,8 +3257,8 @@ async function downloadGroupIndividualZip(btn) {
     a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 400);
 
-    if (!isPro && rows.length > 15) {
-      showToast(`ZIP con 15 PDFs gratis descargado. Activa Pase Pro para los ${rows.length} completos.`);
+    if (!isPro && rows.length > 5) {
+      showToast(`ZIP con 5 PDFs gratis descargado. Desbloquea los ${rows.length} con Pase Estudio ($29).`);
       let ban = document.getElementById("zipProUpgradeBanner");
       if (!ban) {
         ban = document.createElement("div");
@@ -3262,7 +3267,7 @@ async function downloadGroupIndividualZip(btn) {
         const linkStrip = document.getElementById("panelLinkStrip") || document.querySelector(".rep-banner");
         if (linkStrip && linkStrip.parentNode) linkStrip.parentNode.insertBefore(ban, linkStrip.nextSibling);
       }
-      ban.innerHTML = `<span>Se descargó la muestra gratuita de <strong>15 PDFs individuales</strong> (de ${rows.length}). Activa <strong>Pase Evento Pro ($39)</strong> para el ZIP completo.</span><a class="btn btn-sm" href="../instituciones/?plan=evento_pro&estudio=${encodeURIComponent(STATE.panelCode)}">Desbloquear ZIP completo →</a>`;
+      ban.innerHTML = `<span>Se descargó la muestra gratuita de <strong>5 PDFs individuales</strong> (de ${rows.length}). Activa <strong>Pase de Estudio ($29 pago único)</strong> para el ZIP completo.</span><a class="btn btn-sm" href="../instituciones/?plan=evento_pro&estudio=${encodeURIComponent(STATE.panelCode)}#planes">Desbloquear ZIP completo 🔒</a>`;
     } else {
       showToast(`ZIP descargado (${subset.length} informes PDF)`);
     }

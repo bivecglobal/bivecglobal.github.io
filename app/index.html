@@ -703,54 +703,32 @@
   </div>
 </div>
 
-<!-- MODAL: QUÉ INCLUYE TU CUENTA Y OPCIONES DE PAGO -->
+<!-- MODAL: PLANES Y DESBLOQUEO PRO (LIMPIO EN MÓVIL · LISTO PARA PADDLE) -->
 <div id="planModal" class="modal-bg" onclick="if(event.target===this)closeModal('planModal')">
-  <div class="modal-box" style="max-width:540px;">
-    <div class="modal-top">
-      <h2>Qué incluye tu cuenta y opciones institucionales</h2>
+  <div class="modal-box" style="max-width:480px;max-height:90dvh;overflow-y:auto;">
+    <div class="modal-top" style="margin-bottom:0.45rem;">
+      <h2>Planes y capacidad</h2>
       <button type="button" class="modal-x" aria-label="Cerrar" onclick="closeModal('planModal')">×</button>
     </div>
-    <p class="modal-sub">Siempre sabes antes de empezar qué incluye Acceso abierto y qué opciones son para equipos o grupos grandes. Nunca retenemos datos ya recolectados.</p>
-    <div class="plan-cards">
-      <div class="p-card">
-        <h3>Acceso abierto <span class="tag ok"><span class="dot"></span>Activo</span></h3>
-        <p>• Evaluaciones <strong>1 a 1 ilimitadas</strong> (PDF individual editable y Excel).<br>• Grupos de hasta <strong>200 personas por evaluación</strong>: incluye Excel listo para SPSS/Jamovi, PDF resumen del grupo y PDF individual de cada persona.</p>
+    <p class="modal-sub" style="margin-bottom:0.85rem;">Acceso Abierto es gratis para siempre. Activa Pro solo cuando necesites grupos grandes, ZIP completo de PDFs o informes sin marca BIVEC.</p>
+    <div class="plan-cards" style="display:flex;flex-direction:column;gap:0.65rem;margin-bottom:0.85rem;">
+      <div class="p-card" style="margin:0;">
+        <h3 style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;"><span>Acceso Abierto · $0</span><span class="tag ok"><span class="dot"></span>Activo</span></h3>
+        <p style="margin:0.3rem 0 0;">1 a 1 ilimitado · Grupos hasta <strong>200 respuestas</strong> · Excel/SPSS, PDF grupal y muestra ZIP de <strong>5 PDFs individuales</strong>.</p>
       </div>
-      <div class="p-card hi">
-        <h3>Pase Evento Pro <span class="tag">$39 USD · Pago único</span></h3>
-        <p>• Para un proyecto puntual grande: ampliar un estudio hasta <strong>1.500 personas</strong>, descargar <strong>todos los PDFs individuales en un solo ZIP</strong>, aplicar batería combinada (Big Five + PHQ-9/GAD-7) y membrete institucional.</p>
+      <div class="p-card hi" style="margin:0;">
+        <h3 style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;"><span>Pase de Estudio · $29 USD</span><span class="tag">Pago único</span></h3>
+        <p style="margin:0.3rem 0 0.65rem;">Desbloquea <strong>1 estudio</strong> hasta <strong>500 respuestas</strong>, <strong>ZIP con el 100 % de PDFs individuales</strong>, batería combinada y PDFs sin marca BIVEC.</p>
+        <a id="pmBtnEvento" class="btn btn-full btn-sm" href="../instituciones/?plan=evento_pro#planes" onclick="closeModal('planModal')">Activar Pase de Estudio ($29) →</a>
       </div>
-      <div class="p-card">
-        <h3>Plan Institucional / Equipos <span class="tag">$390–$1.290 USD/año</span></h3>
-        <p>• Para universidades, clínicas, colegios y RR.HH.: <strong>varios evaluadores</strong> en un mismo espacio, <strong>logo propio en informes</strong>, descarga masiva ZIP ilimitada y respaldo 0 PII.</p>
+      <div class="p-card" style="margin:0;">
+        <h3 style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;"><span>BIVEC Pro Anual · $149 USD/año</span><span class="tag">Todos los tests</span></h3>
+        <p style="margin:0.3rem 0 0.65rem;">Estudios ilimitados (hasta <strong>2.000 resp. c/u</strong>), ZIP masivo siempre desbloqueado, marca blanca global (tu logo/firma) y baterías en todos los tests presentes y futuros.</p>
+        <a id="pmBtnAnual" class="btn btn-soft btn-full btn-sm" href="../instituciones/?plan=institucional#planes" onclick="closeModal('planModal')">Ver BIVEC Pro Anual ($149/año) →</a>
       </div>
     </div>
-    <form id="pmReqForm" onsubmit="submitPlanModalRequest(event)" style="background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0.85rem;margin-bottom:0.85rem;">
-      <input type="text" id="pmHp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
-      <div style="font-size:0.8rem;font-weight:600;color:var(--ink);margin-bottom:0.55rem;">Solicitar activación Pro o Institucional (respuesta en &lt; 24 h)</div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.45rem;margin-bottom:0.45rem;">
-        <input id="pmOrg" type="text" required minlength="2" maxlength="120" placeholder="Institución / proyecto" style="height:36px;font-size:0.82rem;">
-        <input id="pmContactName" type="text" required minlength="2" maxlength="90" placeholder="Tu nombre y apellido" style="height:36px;font-size:0.82rem;">
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.45rem;margin-bottom:0.45rem;">
-        <input id="pmEmail" type="email" required maxlength="120" placeholder="Correo de contacto" style="height:36px;font-size:0.82rem;">
-        <select id="pmPlan" style="height:36px;font-size:0.82rem;border:1px solid var(--line);border-radius:8px;padding:0 0.5rem;background:#fff;">
-          <option value="evento_pro">Pase Evento Pro ($39 USD)</option>
-          <option value="institucional">Plan Institucional ($390–$1.290/año)</option>
-          <option value="api_enterprise">API / MCP Enterprise ($99/mes)</option>
-        </select>
-      </div>
-      <div style="display:grid;grid-template-columns:110px 1fr;gap:0.45rem;margin-bottom:0.55rem;">
-        <input id="pmN" type="number" required min="1" max="250000" value="300" placeholder="Personas" style="height:36px;font-size:0.82rem;">
-        <input id="pmStudy" type="text" maxlength="60" placeholder="Código de estudio (opcional)" style="height:36px;font-size:0.82rem;">
-      </div>
-      <div id="pmReqMsg" style="display:none;font-size:0.78rem;margin-bottom:0.5rem;line-height:1.4;"></div>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
-        <a href="../instituciones/" style="font-size:0.78rem;font-weight:600;color:var(--accent);text-decoration:underline;">Ver simulador y planes completos →</a>
-        <button id="pmSubmitBtn" type="submit" class="btn btn-sm">Enviar solicitud</button>
-      </div>
-    </form>
-    <div class="btn-row" style="justify-content:flex-end;">
+    <div class="btn-row" style="justify-content:space-between;align-items:center;">
+      <a href="../instituciones/" style="font-size:0.79rem;font-weight:600;color:var(--accent);text-decoration:underline;">Comparar planes y reembolsos</a>
       <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('planModal')">Cerrar</button>
     </div>
   </div>
@@ -2103,59 +2081,14 @@ function openModal(id) {
   const el = document.getElementById(id);
   if (el) {
     if (id === "planModal") {
-      const stEl = document.getElementById("pmStudy");
-      const emEl = document.getElementById("pmEmail");
-      const nmEl = document.getElementById("pmContactName");
-      const orgEl = document.getElementById("pmOrg");
-      const msgEl = document.getElementById("pmReqMsg");
-      if (stEl) stEl.value = window._lastCreatedCode || stEl.value || "";
-      if (emEl && !emEl.value && state?.user?.email) emEl.value = state.user.email;
-      if (nmEl && !nmEl.value && state?.user?.name) nmEl.value = state.user.name;
-      if (orgEl && !orgEl.value) {
-        const d = getReportDefaults();
-        if (d.clinic) orgEl.value = d.clinic;
+      const btnEv = document.getElementById("pmBtnEvento");
+      if (btnEv) {
+        const codeQ = window._lastCreatedCode ? `&estudio=${encodeURIComponent(window._lastCreatedCode)}` : "";
+        btnEv.href = `../instituciones/?plan=evento_pro${codeQ}#planes`;
       }
-      if (msgEl) msgEl.style.display = "none";
     }
     el.classList.add("open");
     _ovEnsureHistory();
-  }
-}
-
-async function submitPlanModalRequest(ev) {
-  ev.preventDefault();
-  const btn = document.getElementById("pmSubmitBtn");
-  const msg = document.getElementById("pmReqMsg");
-  msg.style.display = "none";
-  btn.disabled = true; btn.textContent = "Enviando...";
-  try {
-    const payload = {
-      org_name: document.getElementById("pmOrg").value.trim(),
-      org_type: "clinica",
-      contact_name: document.getElementById("pmContactName").value.trim(),
-      contact_email: document.getElementById("pmEmail").value.trim(),
-      plan_tier: document.getElementById("pmPlan").value,
-      estimated_n: Number(document.getElementById("pmN").value || 300),
-      study_code: document.getElementById("pmStudy").value.trim(),
-      notes: "Solicitud enviada desde planModal en BIVEC Suite.",
-      website_url: document.getElementById("pmHp").value.trim()
-    };
-    const r = await fetch(`${API_BASE}/api/institutional/request`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    });
-    const d = await r.json().catch(() => ({}));
-    if (!r.ok || !d.ok) throw new Error(d.error || "No se pudo enviar la solicitud.");
-    msg.style.display = "block";
-    msg.style.color = "#0F766E";
-    msg.innerHTML = `<strong>Solicitud enviada (${esc(d.request_code || "")}).</strong> Te responderemos a ${esc(payload.contact_email)}.`;
-  } catch (e) {
-    msg.style.display = "block";
-    msg.style.color = "#B91C1C";
-    msg.textContent = e.message || "Error al enviar la solicitud.";
-  } finally {
-    btn.disabled = false; btn.textContent = "Enviar solicitud";
   }
 }
 function closeModal(id, fromPop) {
