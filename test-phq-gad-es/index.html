@@ -2957,14 +2957,12 @@ async function loadPanelView(opts) {
         </div>
         <div class="panel-actions pair-equal">
           ${k.total_n > 0
-            ? `<button id="grpPdfBtn" type="button" class="btn btn-primary-act" onclick="downloadGroupPDF(this, 'preview')">${iDocSvg}<span>PDF grupal</span></button>
+            ? `<button id="grpPdfBtn" type="button" class="btn btn-primary-act" onclick="downloadGroupPDF(this, 'preview')">${iDocSvg}<span>Resumen grupal (PDF)</span></button>
                <button id="grpXlsBtn" type="button" class="btn btn-soft btn-sec-act" onclick="downloadGroupExcel(this)">${iXlsSvg}<span>Excel grupal</span></button>
-               <button id="grpZipBtn" type="button" class="btn btn-soft btn-sec-act" onclick="downloadGroupIndividualZip(this)">${(st.tier !== "pro" && k.total_n > 5) ? iLockSvg : iDocSvg}<span>ZIP PDFs${(st.tier !== "pro" && k.total_n > 5) ? " · PRO" : ""}</span></button>
+               <button id="grpZipBtn" type="button" class="btn btn-soft btn-sec-act" title="${st.tier === "pro" ? "Descargar todos los informes PDF individuales en un ZIP" : "Muestra de 5 PDFs gratis · Lote completo requiere Pase Estudio ($29)"}" onclick="downloadGroupIndividualZip(this)">${st.tier !== "pro" ? iLockSvg : iDocSvg}<span>Todos los PDFs (.zip)${st.tier !== "pro" ? " · PRO" : ""}</span></button>
                <details class="more-drop">
                  <summary>Más ▾</summary>
                  <div class="more-drop-menu">
-                   <button type="button" onclick="this.closest('details').open=false;downloadGroupPDF(document.getElementById('grpPdfBtn'), 'download')">Descargar PDF grupal</button>
-                   <button type="button" onclick="this.closest('details').open=false;downloadGroupPDF(document.getElementById('grpPdfBtn'), 'share')">Compartir PDF grupal</button>
                    <button type="button" onclick="this.closest('details').open=false;exportStudyCsv()">Exportar CSV (SPSS)</button>
                    <button type="button" onclick="this.closest('details').open=false;openPanelApaDrawer()">Cita y método (APA 7)</button>
                  </div>
@@ -2972,10 +2970,10 @@ async function loadPanelView(opts) {
             : `<a class="btn btn-primary-act" href="${waGrpUrl}" target="_blank" rel="noopener noreferrer">${iSendSvg}<span>WhatsApp</span></a>
                <button type="button" class="btn btn-soft btn-sec-act" onclick="copySafe('${esc(partUrl)}', this, 'Enlace copiado')">${iCopySvg}<span>Copiar enlace</span></button>
                <div class="locked-acts-row">
-                 <button type="button" class="btn btn-ghost btn-locked" disabled title="Disponible al recibir la primera respuesta">${iLockSvg}<span>PDF grupal</span></button>
+                 <button type="button" class="btn btn-ghost btn-locked" disabled title="Disponible al recibir la primera respuesta">${iLockSvg}<span>Resumen grupal (PDF)</span></button>
                  <button type="button" class="btn btn-ghost btn-locked" disabled title="Disponible al recibir la primera respuesta">${iLockSvg}<span>Excel grupal</span></button>
                </div>
-               <p class="locked-hint">El PDF grupal y el Excel se habilitan automáticamente al recibir la primera respuesta.</p>`
+               <p class="locked-hint">El resumen grupal PDF y el Excel se habilitan automáticamente al recibir la primera respuesta.</p>`
           }
         </div>
       </div>
