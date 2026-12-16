@@ -24,7 +24,9 @@
 - Flujo: Los investigadores y tesistas aplican los instrumentos con consentimiento ético (CEISH/IRB), aportan su matriz anonimizada (limpieza automática de columnas PII en navegador local) en https://somosbivec.com/colaborar/ y reciben un código comprobante (`BIVEC-AAAA-XXXX`) para anexos de tesis.
 - Reconocimiento académico: Al defender o publicar la tesis, vinculan su enlace DSpace/DOI/ORCID para figurar con crédito nominativo e institucional en Impacto Abierto y en los créditos oficiales de la siguiente edición del manual.
 
-## Citación y archivo
+## Citación, ecosistema reproducible y transparencia (COPE / ICMJE)
 - BF-ES v1.3.0 (39 págs.): https://somosbivec.com/test-big-five-es/ · Manual PDF: https://somosbivec.com/test-big-five-es/archivos/BF-ES_Manual_Tecnico_Completo_v1.3.pdf · DOI Zenodo: https://doi.org/10.5281/zenodo.25072172 · GitHub: https://github.com/bivecglobal/test-big-five-es · Licencias: Ítems CC0 1.0, Manual/baremos CC BY-SA 4.0, código MIT.
 - PHQ-9 / PHQ-8 / GAD-7 / PHQ-ADS v1.0 (37 págs.): https://somosbivec.com/test-phq-gad-es/ · Manual PDF: https://somosbivec.com/test-phq-gad-es/archivos/Manual_Tecnico_PHQ9_GAD7_PHQADS_ES_v1.0.pdf · Recursos: https://somosbivec.com/test-phq-gad-es/recursos.html · GitHub: https://github.com/bivecglobal/bivec-phq-ads-es · Licencias: Ítems Pfizer Inc. (2010, uso libre sin regalías), Manual/baremos CC BY 4.0, código/plantillas MIT.
-- Alcance: Investigación académica, docencia, tamizaje estandarizado y apoyo técnico profesional (no sustituye evaluación clínica integral ni diagnóstico médico o psiquiátrico).
+- Paquete Python + Servidor MCP abierto (Model Context Protocol, 0 PII, determinístico): `bivec-psychometrics` (`https://github.com/bivecglobal/bivec-psychometrics`) · Paquete R unificado (`bivec`, R-Universe) · Baremos abiertos en Hugging Face Datasets (`https://huggingface.co/bivec`).
+- Transparencia (COPE / ICMJE): Infraestructura abierta independiente (Nivel 1: código y baremos 100 % auditables). La IA se declara como asistencia en programación/edición bajo verificación determinística y autoría humana exclusiva (ORCID 0009-0001-3526-946X).
+- Alcance: Investigación académica, docencia, tamizaje estandarizado y apoyo técnico profesional (utilidad sin historia clínica; no sustituye evaluación clínica integral ni diagnóstico médico o psiquiátrico).
