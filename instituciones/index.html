@@ -201,20 +201,17 @@
     .comp-card h3 { margin:0 0 0.4rem; font-size:0.96rem; font-weight:600; color:var(--ink); }
     .comp-card p { margin:0; font-size:0.83rem; color:var(--muted); line-height:1.58; }
 
-    /* FORMULARIO INSTITUCIONAL */
-    .req-box { background:#fff; border:1px solid var(--line); border-radius:16px; padding:1.5rem 1.55rem; box-shadow:0 2px 10px -4px rgba(15,23,42,0.05); }
-    .form-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:0.9rem 1rem; }
-    .f-grp { display:flex; flex-direction:column; gap:0.32rem; }
-    .f-grp.full { grid-column:1 / -1; }
-    .f-grp label { font-size:0.78rem; font-weight:600; color:var(--ink); }
-    .f-grp input, .f-grp select, .f-grp textarea {
-      width:100%; border:1px solid var(--line-strong); border-radius:9px; padding:0.58rem 0.78rem;
-      font:inherit; font-size:0.86rem; color:var(--ink); background:#fff;
-    }
-    .f-grp input:focus, .f-grp select:focus, .f-grp textarea:focus { border-color:var(--brand); box-shadow:0 0 0 3px rgba(20,43,71,0.08); }
-    .hp-hide { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
-    .req-ok { display:none; margin-top:1rem; background:var(--ok-soft); border:1px solid #99F6E4; color:#115E59; border-radius:12px; padding:1rem 1.15rem; font-size:0.88rem; line-height:1.58; }
-    .req-err { display:none; margin-top:0.85rem; background:#FEF2F2; border:1px solid #FECACA; color:#991B1B; border-radius:10px; padding:0.75rem 0.95rem; font-size:0.84rem; }
+    /* TABLA COMPARATIVA DE BENEFICIOS */
+    .cmp-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:14px; background:#fff; }
+    .cmp-tbl { width:100%; border-collapse:collapse; font-size:0.84rem; min-width:580px; }
+    .cmp-tbl th, .cmp-tbl td { padding:0.78rem 0.9rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:middle; }
+    .cmp-tbl thead th { background:var(--subtle); font-size:0.78rem; font-weight:700; color:var(--ink); }
+    .cmp-tbl tbody tr:last-child td { border-bottom:none; }
+    .cmp-tbl th:not(:first-child), .cmp-tbl td:not(:first-child) { text-align:center; width:19%; }
+    .cmp-tbl td.hi-col, .cmp-tbl th.hi-col { background:#F8FAFC; }
+    .cmp-yes { color:var(--ok); display:inline-flex; align-items:center; justify-content:center; gap:0.3rem; font-weight:600; }
+    .cmp-no { color:#94A3B8; font-weight:500; }
+    .checkout-notice { display:none; margin-top:1rem; background:#EFF6FF; border:1px solid #BFDBFE; color:#1E3A8A; border-radius:12px; padding:0.9rem 1.05rem; font-size:0.84rem; line-height:1.55; }
 
     .faq-list { border-top:1px solid var(--line); }
     .faq-item { border-bottom:1px solid var(--line); }
@@ -293,8 +290,9 @@
   <h1>Planes Open-Core para universidades, clínicas y equipos</h1>
   <p class="lead">La evaluación individual 1 a 1, los grupos académicos de hasta 200 respuestas y los manuales técnicos son gratuitos para siempre. Si gestionas cohortes masivas, múltiples evaluadores o integraciones API/MCP HL7 FHIR R4, activa el nivel institucional que se ajuste a tu volumen.</p>
   <div class="cta-row">
-    <a class="btn" href="#solicitar">Solicitar activación institucional ↓</a>
-    <a class="btn btn-soft" href="../app/">Entrar gratis a la Suite (Acceso Abierto)</a>
+    <a class="btn" href="#planes">Ver planes y precios ↓</a>
+    <a class="btn btn-soft" href="#comparativa">Comparar beneficios</a>
+    <a class="btn btn-soft" href="../app/">Entrar gratis a la Suite</a>
   </div>
 
   <!-- BLOQUE 1: 3 NIVELES TRANSPARENTES -->
@@ -329,7 +327,7 @@
           <li>Batería combinada (Big Five + PHQ-9/GAD-7 en 1 enlace)</li>
           <li>Cero renovaciones automáticas</li>
         </ul>
-        <a class="btn btn-sm" href="#solicitar" onclick="selectPlanTier('evento_pro')">Activar Pase de Estudio ($29)</a>
+        <button type="button" class="btn btn-sm" onclick="openProCheckout('evento_pro')">Pagar $29 y activar estudio</button>
       </article>
 
       <article class="tier-card">
@@ -344,8 +342,77 @@
           <li>Baterías combinadas ilimitadas y acceso API/MCP</li>
           <li>Una sola factura anual deducible · Garantía de 14 días</li>
         </ul>
-        <a class="btn btn-soft btn-sm" href="#solicitar" onclick="selectPlanTier('institucional')">Activar BIVEC Pro ($149/año)</a>
+        <button type="button" class="btn btn-soft btn-sm" onclick="openProCheckout('pro_anual')">Pagar $149/año (BIVEC Pro)</button>
       </article>
+    </div>
+    <div id="checkoutNotice" class="checkout-notice" role="status"></div>
+  </section>
+
+  <!-- BLOQUE 1B: TABLA COMPARATIVA PUNTO POR PUNTO -->
+  <section id="comparativa" class="sec">
+    <h2>Qué incluye cada plan (comparativa directa)</h2>
+    <p class="sec-sub">Sin letras pequeñas: compara en una sola tabla qué es gratis para siempre y qué se desbloquea con Pase de Estudio o BIVEC Pro Anual.</p>
+    <div class="cmp-wrap">
+      <table class="cmp-tbl">
+        <thead>
+          <tr>
+            <th>Funcionalidad</th>
+            <th>Acceso Abierto<br><small style="font-weight:500;color:var(--muted);">$0 siempre</small></th>
+            <th class="hi-col">Pase de Estudio<br><small style="font-weight:500;color:var(--brand);">$29 pago único</small></th>
+            <th>BIVEC Pro Anual<br><small style="font-weight:500;color:var(--muted);">$149 / año</small></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Evaluaciones 1 a 1</strong> (Big Five, PHQ-9, GAD-7 y futuros tests)</td>
+            <td><span class="cmp-yes">Ilimitadas</span></td>
+            <td class="hi-col"><span class="cmp-yes">Ilimitadas</span></td>
+            <td><span class="cmp-yes">Ilimitadas</span></td>
+          </tr>
+          <tr>
+            <td><strong>Cupo por estudio grupal</strong> (enlace único por WhatsApp)</td>
+            <td>Hasta 200</td>
+            <td class="hi-col"><strong>Hasta 500</strong> (1 estudio)</td>
+            <td><strong>Hasta 2.000</strong> c/u (ilimitados)</td>
+          </tr>
+          <tr>
+            <td><strong>Excel grupal (.xlsx) listo para SPSS / Jamovi</strong> y PDF grupal</td>
+            <td><span class="cmp-yes">Incluido</span></td>
+            <td class="hi-col"><span class="cmp-yes">Incluido</span></td>
+            <td><span class="cmp-yes">Incluido</span></td>
+          </tr>
+          <tr>
+            <td><strong>Descarga masiva ZIP de PDFs individuales</strong></td>
+            <td>Muestra de 5 PDFs</td>
+            <td class="hi-col"><span class="cmp-yes">100 % en 1 ZIP</span></td>
+            <td><span class="cmp-yes">100 % ilimitado</span></td>
+          </tr>
+          <tr>
+            <td><strong>Informes sin marca BIVEC (logo, nombre y firma propia)</strong></td>
+            <td><span class="cmp-no">—</span></td>
+            <td class="hi-col"><span class="cmp-yes">En ese estudio</span></td>
+            <td><span class="cmp-yes">Global (todos los tests)</span></td>
+          </tr>
+          <tr>
+            <td><strong>Batería combinada</strong> (2+ tests encadenados en 1 solo enlace)</td>
+            <td><span class="cmp-no">—</span></td>
+            <td class="hi-col"><span class="cmp-yes">Incluido</span></td>
+            <td><span class="cmp-yes">Ilimitadas</span></td>
+          </tr>
+          <tr>
+            <td><strong>Acceso a todos los nuevos tests</strong> (Vocacional RIASEC, Burnout, etc.)</td>
+            <td>Capa gratuita</td>
+            <td class="hi-col">En ese estudio</td>
+            <td><span class="cmp-yes">Todo desbloqueado</span></td>
+          </tr>
+          <tr>
+            <td><strong>Factura deducible y garantía de reembolso de 14 días</strong></td>
+            <td><span class="cmp-no">—</span></td>
+            <td class="hi-col"><span class="cmp-yes">Incluido</span></td>
+            <td><span class="cmp-yes">Incluido</span></td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
@@ -398,87 +465,7 @@
     </div>
   </section>
 
-  <!-- BLOQUE 4: FORMULARIO DE SOLICITUD -->
-  <section id="solicitar" class="sec">
-    <h2>Solicitar activación Pro, Institucional o API / MCP</h2>
-    <p class="sec-sub">Registra tu solicitud y recibirás un código de seguimiento verificable al instante. Si ya creaste un estudio en la Suite, incluye su código para habilitar cupo y descarga ZIP masiva sobre el mismo enlace.</p>
-    <div class="req-box">
-      <form id="instRequestForm" onsubmit="submitInstRequest(event)">
-        <input class="hp-hide" type="text" id="reqHp" name="website_url" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="form-grid">
-          <div class="f-grp">
-            <label for="reqOrg">Institución, clínica o proyecto *</label>
-            <input id="reqOrg" type="text" required minlength="2" maxlength="120" placeholder="Ej. Facultad de Psicología / Centro Clínico">
-          </div>
-          <div class="f-grp">
-            <label for="reqOrgType">Tipo de entidad *</label>
-            <select id="reqOrgType" required>
-              <option value="universidad">Universidad / Tesis</option>
-              <option value="clinica">Clínica o consultorio</option>
-              <option value="empresa">Organización / RR.HH.</option>
-              <option value="colegio">Institución educativa / colegio</option>
-              <option value="edtech_ia">EdTech / HCE / IA</option>
-            </select>
-          </div>
-          <div class="f-grp">
-            <label for="reqName">Persona de contacto *</label>
-            <input id="reqName" type="text" required minlength="2" maxlength="90" placeholder="Nombre y apellido">
-          </div>
-          <div class="f-grp">
-            <label for="reqEmail">Correo institucional o de contacto *</label>
-            <input id="reqEmail" type="email" required maxlength="120" placeholder="nombre@institucion.edu">
-          </div>
-          <div class="f-grp">
-            <label for="reqCountry">País *</label>
-            <select id="reqCountry" required>
-              <option value="EC">Ecuador</option>
-              <option value="PE">Perú</option>
-              <option value="CO">Colombia</option>
-              <option value="MX">México</option>
-              <option value="ES">España</option>
-              <option value="CL">Chile</option>
-              <option value="AR">Argentina</option>
-              <option value="UY">Uruguay</option>
-              <option value="CR">Costa Rica</option>
-              <option value="US">Estados Unidos / Otros</option>
-            </select>
-          </div>
-          <div class="f-grp">
-            <label for="reqPhone">WhatsApp o teléfono (opcional)</label>
-            <input id="reqPhone" type="tel" maxlength="40" placeholder="+593 ...">
-          </div>
-          <div class="f-grp">
-            <label for="reqPlan">Nivel solicitado *</label>
-            <select id="reqPlan" required>
-              <option value="evento_pro">Pase de Estudio ($29 USD · pago único hasta 500)</option>
-              <option value="institucional">BIVEC Pro Anual ($149 USD/año · todos los tests)</option>
-              <option value="api_enterprise">Licencia multi-sede / API dedicada (a medida)</option>
-            </select>
-          </div>
-          <div class="f-grp">
-            <label for="reqN">Evaluaciones estimadas *</label>
-            <input id="reqN" type="number" required min="1" max="250000" value="300">
-          </div>
-          <div class="f-grp full">
-            <label for="reqStudy">Código del estudio en Suite (si ya creaste el enlace, ej. TESIS-2026)</label>
-            <input id="reqStudy" type="text" maxlength="60" placeholder="Opcional · Ej. COHORTE-2026">
-          </div>
-          <div class="f-grp full">
-            <label for="reqNotes">Notas o requerimientos técnicos (opcional)</label>
-            <textarea id="reqNotes" rows="3" maxlength="800" placeholder="Indica fechas aproximadas, necesidad de batería combinada, membrete o integración FHIR/MCP."></textarea>
-          </div>
-        </div>
-        <div style="margin-top:1.1rem;display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;">
-          <button id="reqSubmitBtn" type="submit" class="btn">Enviar solicitud institucional</button>
-          <span style="font-size:0.78rem;color:var(--muted);">Respuesta directa al correo indicado · Sin compromisos automáticos.</span>
-        </div>
-      </form>
-      <div id="reqSuccessBox" class="req-ok" role="status"></div>
-      <div id="reqErrorBox" class="req-err" role="alert"></div>
-    </div>
-  </section>
-
-  <!-- BLOQUE 5: PREGUNTAS FRECUENTES -->
+  <!-- BLOQUE 4: PREGUNTAS FRECUENTES -->
   <section id="preguntas" class="sec">
     <h2>Preguntas frecuentes sobre licencias y activación</h2>
     <div class="faq-list">
@@ -573,9 +560,16 @@ const API_BASE = "https://api.somosbivec.com";
   if (t) window.addEventListener("scroll", () => t.classList.toggle("show", window.scrollY > 420), { passive:true });
 })();
 
-function selectPlanTier(tier) {
-  const sel = document.getElementById("reqPlan");
-  if (sel && ["evento_pro", "institucional", "api_enterprise"].includes(tier)) sel.value = tier;
+function openProCheckout(tier) {
+  const sp = new URLSearchParams(window.location.search);
+  const est = sp.get("estudio") || "";
+  const box = document.getElementById("checkoutNotice");
+  const planName = tier === "pro_anual" ? "BIVEC Pro Anual ($149 USD/año)" : "Pase de Estudio ($29 USD pago único)";
+  if (box) {
+    box.style.display = "block";
+    box.innerHTML = `<strong>${planName}${est ? " · Estudio " + est.replace(/</g, "&lt;") : ""}</strong> — Activación automática con tarjeta y PayPal en verificación final con Paddle. Si necesitas activarlo hoy mismo, escríbenos a <a href="mailto:somosbivec@gmail.com?subject=${encodeURIComponent("Activación " + planName + (est ? " (" + est + ")" : ""))}" style="color:var(--brand);font-weight:600;text-decoration:underline;">somosbivec@gmail.com</a>.`;
+    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
 }
 
 function updateInstSimulator() {
@@ -604,58 +598,7 @@ function updateInstSimulator() {
   document.getElementById("simSavings").textContent = `USD ${fmt(savings)} (${pct} %)`;
   document.getElementById("simRec").textContent = recTxt;
 }
-
-(function prefillFromUrl(){
-  const sp = new URLSearchParams(window.location.search);
-  const plan = sp.get("plan");
-  const est = sp.get("estudio");
-  if (plan) selectPlanTier(plan);
-  if (est) {
-    const el = document.getElementById("reqStudy");
-    if (el) el.value = est;
-  }
-  updateInstSimulator();
-})();
-
-async function submitInstRequest(ev) {
-  ev.preventDefault();
-  const btn = document.getElementById("reqSubmitBtn");
-  const okBox = document.getElementById("reqSuccessBox");
-  const errBox = document.getElementById("reqErrorBox");
-  okBox.style.display = "none"; errBox.style.display = "none";
-  btn.disabled = true; btn.textContent = "Enviando solicitud...";
-  try {
-    const payload = {
-      org_name: document.getElementById("reqOrg").value.trim(),
-      org_type: document.getElementById("reqOrgType").value,
-      contact_name: document.getElementById("reqName").value.trim(),
-      contact_email: document.getElementById("reqEmail").value.trim(),
-      contact_phone: document.getElementById("reqPhone").value.trim(),
-      country_iso: document.getElementById("reqCountry").value,
-      plan_tier: document.getElementById("reqPlan").value,
-      estimated_n: Number(document.getElementById("reqN").value || 250),
-      study_code: document.getElementById("reqStudy").value.trim(),
-      notes: document.getElementById("reqNotes").value.trim(),
-      website_url: document.getElementById("reqHp").value.trim()
-    };
-    const r = await fetch(`${API_BASE}/api/institutional/request`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    });
-    const d = await r.json().catch(() => ({}));
-    if (!r.ok || !d.ok) throw new Error(d.error || "No se pudo registrar la solicitud.");
-    okBox.innerHTML = `<strong>Solicitud registrada correctamente.</strong> Código de seguimiento: <strong>${String(d.request_code || "").replace(/</g, "&lt;")}</strong>. Guardamos los datos para gestionar tu activación y te escribiremos a <strong>${payload.contact_email.replace(/</g, "&lt;")}</strong>.`;
-    okBox.style.display = "block";
-    document.getElementById("instRequestForm").reset();
-    document.getElementById("reqN").value = "300";
-  } catch (e) {
-    errBox.textContent = e.message || "Error al enviar la solicitud. Inténtalo de nuevo o escribe a somosbivec@gmail.com.";
-    errBox.style.display = "block";
-  } finally {
-    btn.disabled = false; btn.textContent = "Enviar solicitud institucional";
-  }
-}
+updateInstSimulator();
 </script>
 </body>
 </html>

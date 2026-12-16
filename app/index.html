@@ -572,7 +572,21 @@
         <h2>Nueva evaluación</h2>
         <button type="button" class="modal-x" aria-label="Cerrar" onclick="closeModal('evalModal')">×</button>
       </div>
-      <div class="field">
+      <div class="auth-tabs" style="margin-bottom:0.8rem;">
+        <button id="evModeSingle" type="button" class="auth-tab active" onclick="setEvalMode('single')">1 Instrumento</button>
+        <button id="evModeBattery" type="button" class="auth-tab" onclick="setEvalMode('battery')" style="display:inline-flex;align-items:center;justify-content:center;gap:0.35rem;">
+          <span>Batería (2 tests)</span>
+          <span style="display:inline-flex;align-items:center;gap:0.18rem;font-size:0.68rem;font-weight:700;padding:0.08rem 0.35rem;border-radius:4px;background:#EFF6FF;color:#142B47;border:1px solid #BFDBFE;"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>PRO</span>
+        </button>
+      </div>
+      <div id="evBatteryBanner" style="display:none;background:#F8FAFC;border:1px solid var(--line);border-radius:10px;padding:0.7rem 0.85rem;margin-bottom:0.85rem;font-size:0.8rem;color:var(--ink);line-height:1.48;">
+        <div style="font-weight:600;margin-bottom:0.2rem;display:flex;align-items:center;justify-content:space-between;gap:0.4rem;">
+          <span>Etapa 1: Big Five (BF-ES) → Etapa 2: PHQ-9 / GAD-7</span>
+          <button type="button" onclick="openModal('planModal')" style="border:none;background:none;padding:0;color:var(--accent);font:inherit;font-size:0.74rem;font-weight:600;text-decoration:underline;cursor:pointer;">Ver Pro</button>
+        </div>
+        <span style="color:var(--muted);">Un solo enlace encadenado. Al terminar Big Five, el participante pasa directo a la escala de cribado conservando su código.</span>
+      </div>
+      <div id="evSingleInstWrap" class="field">
         <label>Instrumento</label>
         <input id="evInstrument" type="hidden" value="bf-es-1.3">
         <input id="evInstFamily" type="hidden" value="bf-es">
@@ -588,9 +602,6 @@
             </button>
             <button type="button" class="cselect-opt" data-family="phq-gad" onclick="pickEvalFamily('phq-gad',this)">
               <span><strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong><small style="display:block;font-size:0.74rem;color:var(--muted);font-weight:400;">Tamizaje clínico · 7 a 16 ítems · 1–3 min</small></span>
-            </button>
-            <button type="button" class="cselect-opt" data-family="battery" onclick="pickEvalFamily('battery',this)">
-              <span><strong>Batería combinada (Big Five + PHQ-9 / GAD-7)</strong><small style="display:block;font-size:0.74rem;color:var(--muted);font-weight:400;">2 etapas en 1 enlace · Personalidad + cribado · 10–13 min</small></span>
             </button>
           </div>
         </div>
@@ -2096,6 +2107,22 @@ function closeModal(id, fromPop) {
   _ovReleaseHistory(fromPop);
 }
 
+function setEvalMode(mode) {
+  const isBat = mode === "battery";
+  document.getElementById("evModeSingle")?.classList.toggle("active", !isBat);
+  document.getElementById("evModeBattery")?.classList.toggle("active", isBat);
+  const sw = document.getElementById("evSingleInstWrap");
+  const bb = document.getElementById("evBatteryBanner");
+  if (sw) sw.style.display = isBat ? "none" : "block";
+  if (bb) bb.style.display = isBat ? "block" : "none";
+  if (isBat) {
+    pickEvalFamily("battery");
+  } else {
+    const cur = document.getElementById("evInstFamily")?.value;
+    pickEvalFamily(cur === "phq-gad" ? "phq-gad" : "bf-es");
+  }
+}
+
 function pickEvalFamily(fam, btn) {
   const famEl = document.getElementById("evInstFamily");
   if (famEl) famEl.value = fam;
@@ -2177,7 +2204,8 @@ function resetEvalModalForm(defaultFamily) {
   const adv = document.getElementById("evAdvOpts");
   if (adv) adv.open = false;
   pickPhqSub("phq-gad-es-1.0");
-  pickEvalFamily(defaultFamily === "battery" ? "battery" : (defaultFamily === "phq-gad" ? "phq-gad" : "bf-es"));
+  setEvalMode(defaultFamily === "battery" ? "battery" : "single");
+  if (defaultFamily === "phq-gad") pickEvalFamily("phq-gad");
   document.getElementById("evCreateBtn").textContent = "Crear enlace";
   document.getElementById("inlineFolderBox").style.display = "none";
 }
