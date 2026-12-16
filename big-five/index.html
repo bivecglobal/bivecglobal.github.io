@@ -55,7 +55,11 @@
         "name": "BIVEC Open Lab",
         "url": "https://somosbivec.com/",
         "logo": "https://somosbivec.com/og-bivec.png",
-        "sameAs": ["https://github.com/bivecglobal"]
+        "sameAs": [
+          "https://github.com/bivecglobal",
+          "https://github.com/bivecglobal/test-big-five-es",
+          "https://zenodo.org/communities/psicometria-abierta"
+        ]
       },
       {
         "@type": "Person",
@@ -92,7 +96,8 @@
         },
         "citation": [
           "https://doi.org/10.5281/zenodo.25072172",
-          "https://doi.org/10.1016/j.jrp.2014.05.003"
+          "https://doi.org/10.1016/j.jrp.2014.05.003",
+          "https://doi.org/10.1016/j.jrp.2005.08.007"
         ],
         "image": [
           { "@id": "https://somosbivec.com/big-five/#img-ocean" },
@@ -105,6 +110,10 @@
         "@type": "DefinedTermSet",
         "@id": "https://somosbivec.com/big-five/#ocean-terms",
         "name": "Modelo de los Cinco Grandes Factores de Personalidad (OCEAN)",
+        "sameAs": [
+          "https://www.wikidata.org/wiki/Q378132",
+          "https://en.wikipedia.org/wiki/Big_Five_personality_traits"
+        ],
         "inLanguage": "es",
         "hasDefinedTerm": [
           {
@@ -113,6 +122,7 @@
             "termCode": "O",
             "name": "Apertura a la Experiencia",
             "alternateName": "Apertura Mental (BFQ)",
+            "sameAs": "https://www.wikidata.org/wiki/Q2015673",
             "description": "Dimensión del modelo Big Five que evalúa curiosidad intelectual, imaginación, sensibilidad estética, apertura emocional, disposición a nuevas experiencias y flexibilidad ante ideas."
           },
           {
@@ -121,6 +131,7 @@
             "termCode": "C",
             "name": "Responsabilidad",
             "alternateName": "Tesón (BFQ)",
+            "sameAs": "https://www.wikidata.org/wiki/Q1307067",
             "description": "Dimensión del modelo Big Five que mide autoeficacia, orden, sentido del deber, orientación al logro, autodisciplina y cautela antes de actuar."
           },
           {
@@ -129,6 +140,7 @@
             "termCode": "E",
             "name": "Extraversión",
             "alternateName": "Energía (BFQ)",
+            "sameAs": "https://www.wikidata.org/wiki/Q127588",
             "description": "Dimensión del modelo Big Five relacionada con cordialidad, gregarismo, asertividad, nivel de actividad, búsqueda de estimulación y afecto positivo."
           },
           {
@@ -137,6 +149,7 @@
             "termCode": "A",
             "name": "Amabilidad",
             "alternateName": "Afabilidad (BFQ)",
+            "sameAs": "https://www.wikidata.org/wiki/Q380358",
             "description": "Dimensión del modelo Big Five que evalúa confianza interpersonal, moralidad, altruismo, cooperación, modestia y empatía."
           },
           {
@@ -145,6 +158,7 @@
             "termCode": "N",
             "name": "Neuroticismo",
             "alternateName": "Estabilidad Emocional inversa (BFQ)",
+            "sameAs": "https://www.wikidata.org/wiki/Q1540168",
             "description": "Dimensión del modelo Big Five que refleja la tendencia a experimentar reactividad emocional ante el estrés, abarcando ansiedad, enojo, depresión, autoconsciencia, inmoderación y vulnerabilidad."
           }
         ]
@@ -565,10 +579,10 @@
     </a>
     <nav class="desk-nav" aria-label="Navegación principal">
       <a class="active" href="../evaluacion/">Tests</a>
+      <a href="../tesis/">Para tesis</a>
       <a href="../colaborar/">Colaborar</a>
       <a href="../impacto/">Impacto</a>
       <a href="../nosotros/">Nosotros</a>
-        <a href="../privacidad/">Privacidad</a>
     </nav>
     <div class="head-actions">
       <a id="navAccountBtn" class="nav-pill" href="../app/">Iniciar sesión</a>
@@ -580,10 +594,11 @@
   <div id="mobDrawer" class="mob-drawer" hidden>
     <nav class="mob-drawer-nav" aria-label="Navegación móvil">
       <a class="active" href="../evaluacion/"><span>Tests</span><span class="mob-sub">Catálogo abierto</span></a>
-      <a href="../colaborar/"><span>Colaborar</span><span class="mob-sub">Datos y tesis</span></a>
-      <a href="../impacto/"><span>Impacto</span><span class="mob-sub">Datos y alcance</span></a>
+      <a href="../tesis/"><span>Para tesis</span><span class="mob-sub">Matriz, SPSS y DSpace</span></a>
+      <a href="../colaborar/"><span>Colaborar</span><span class="mob-sub">Aportar datos y créditos</span></a>
+      <a href="../impacto/"><span>Impacto</span><span class="mob-sub">Registro en vivo</span></a>
       <a href="../nosotros/"><span>Nosotros</span><span class="mob-sub">Misión y ética</span></a>
-          <a href="../privacidad/"><span>Privacidad</span><span class="mob-sub">Arquitectura 0 PII</span></a>
+      <a href="../privacidad/"><span>Privacidad</span><span class="mob-sub">Arquitectura 0 PII</span></a>
     </nav>
   </div>
 </header>
@@ -652,7 +667,7 @@
   <!-- SECCION 1: QUE ES EL BIG FIVE -->
   <section id="que-es" class="sec">
     <h2>¿Qué es el modelo Big Five (Cinco Grandes) y por qué es el estándar científico?</h2>
-    <p class="geo-ans">El <strong>modelo Big Five</strong> (o de los Cinco Grandes Factores, conocido por sus siglas en inglés <strong>OCEAN</strong>) describe la personalidad humana a través de cinco dimensiones continuas respaldadas por décadas de análisis factorial intercultural: Apertura a la Experiencia, Responsabilidad, Extraversión, Amabilidad y Neuroticismo. En BIVEC Open Lab lo implementamos mediante el inventario de dominio público <strong>IPIP-NEO-120 (BF-ES v1.3.0)</strong>, con 30 facetas y manual citable (DOI 10.5281/zenodo.25072172).</p>
+    <p class="geo-ans">El <strong>modelo Big Five</strong> (o de los Cinco Grandes Factores, <strong>OCEAN</strong>) integra la <strong>hipótesis léxica</strong> consolidada por Lewis R. Goldberg (<a href="https://doi.org/10.1016/j.jrp.2005.08.007" target="_blank" rel="noopener noreferrer" style="color:var(--brand);text-decoration:underline;">Consorcio IPIP, 2006</a>) y el <strong>Modelo de los Cinco Factores (FFM)</strong> jerárquico de Costa y McCrae (1992). A diferencia de instrumentos breves de solo 5 dominios (como el BFI-44 de John y Srivastava, 1999) o de baterías comerciales cerradas (NEO-PI-R, BFQ), <strong>BIVEC Open Lab</strong> implementa en acceso abierto el inventario <strong>IPIP-NEO-120 (<a href="https://doi.org/10.1016/j.jrp.2014.05.003" target="_blank" rel="noopener noreferrer" style="color:var(--brand);text-decoration:underline;">Johnson, 2014</a>; BF-ES v1.3.0)</strong>, con 30 facetas primarias y manual citable (<a href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener noreferrer" style="color:var(--brand);text-decoration:underline;">DOI 10.5281/zenodo.25072172</a>).</p>
 
     <figure class="viz-fig" data-lb="0" itemscope itemtype="https://schema.org/ImageObject">
       <div class="fig-stage" role="button" tabindex="0" aria-label="Ampliar diagrama del modelo Big Five y 30 facetas">
@@ -1002,18 +1017,29 @@
       </details>
       <details class="faq-item">
         <summary>¿Sirve BF-ES para tesis universitarias, docencia y recursos humanos?</summary>
-        <p>Sí. Cuenta con manual técnico de 39 páginas con DOI permanente, hoja de baremos, Excel sin macros, sintaxis oficial para SPSS, R y Python, y autorización legal para anexarse en tesis y repositorios universitarios (DSpace). Además puedes aportar tu base anónima en <a href="../colaborar/" style="color:var(--brand);text-decoration:underline;font-weight:600;">Colaborar</a> para construir los baremos nacionales de la edición v2.0.</p>
+        <p>Sí. Cuenta con manual técnico de 39 páginas con DOI permanente, hoja de baremos, Excel sin macros, sintaxis oficial para SPSS, R y Python, y autorización legal para anexarse en tesis y repositorios universitarios (DSpace). Si estás diseñando tu estudio, revisa nuestra <a href="../tesis/" style="color:var(--brand);text-decoration:underline;font-weight:600;">Guía y Matriz para Tesis (sin Google Forms)</a> o aporta tu base anónima en <a href="../colaborar/" style="color:var(--brand);text-decoration:underline;font-weight:600;">Colaborar</a> para la edición v2.0.</p>
       </details>
     </div>
 
     <div class="cite-box">
       <h3>Cómo citar el Manual Técnico BF-ES (APA 7.ª edición)</h3>
-      <p id="apaBox" class="cite-txt">Imbaquingo Castro, J. A. (2026). Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante (Version 1.3.0, pp. 1–39). BIVEC Open Lab. https://somosbivec.com/test-big-five-es/ · https://doi.org/10.5281/zenodo.25072172</p>
+      <p id="apaBox" class="cite-txt">Imbaquingo Castro, J. A. (2026). Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante (Version 1.3.0, pp. 1–39). BIVEC Open Lab. <a href="https://somosbivec.com/test-big-five-es/" style="color:var(--brand);text-decoration:underline;">https://somosbivec.com/test-big-five-es/</a> · <a href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener noreferrer" style="color:var(--brand);text-decoration:underline;">https://doi.org/10.5281/zenodo.25072172</a></p>
       <div class="cta-row">
         <button type="button" class="btn btn-soft btn-sm" onclick="copyApa(this)">Copiar cita APA 7</button>
         <a class="btn btn-sm" href="../test-big-five-es/">Hacer el test Big Five gratis →</a>
       </div>
     </div>
+
+    <details class="faq-item" style="margin-top:1.1rem;border:1px solid var(--line);border-radius:12px;padding:0.15rem 1rem;background:#fff;">
+      <summary>Referencias científicas primarias y marco teórico (DOIs verificados)</summary>
+      <ol style="margin:0.75rem 0 0.85rem;padding-left:1.2rem;font-size:0.83rem;color:var(--muted);line-height:1.62;display:flex;flex-direction:column;gap:0.45rem;">
+        <li>Johnson, J. A. (2014). Measuring thirty facets of the Five Factor Model with a 120-item public domain inventory: Development of the IPIP-NEO-120. <em>Journal of Research in Personality</em>, 51, 78–89. <a href="https://doi.org/10.1016/j.jrp.2014.05.003" target="_blank" rel="noopener noreferrer" style="color:var(--brand);text-decoration:underline;">https://doi.org/10.1016/j.jrp.2014.05.003</a></li>
+        <li>Goldberg, L. R., Johnson, J. A., Eber, H. W., Hogan, R., Ashton, M. C., Cloninger, C. R., &amp; Gough, H. G. (2006). The international personality item pool and the future of public-domain personality measures. <em>Journal of Research in Personality</em>, 40(1), 84–96. <a href="https://doi.org/10.1016/j.jrp.2005.08.007" target="_blank" rel="noopener noreferrer" style="color:var(--brand);text-decoration:underline;">https://doi.org/10.1016/j.jrp.2005.08.007</a></li>
+        <li>Costa, P. T., &amp; McCrae, R. R. (1992). <em>Revised NEO Personality Inventory (NEO-PI-R) and NEO Five-Factor Inventory (NEO-FFI) professional manual</em>. Psychological Assessment Resources.</li>
+        <li>John, O. P., &amp; Srivastava, S. (1999). The Big Five trait taxonomy: History, measurement, and theoretical perspectives. En L. A. Pervin &amp; O. P. John (Eds.), <em>Handbook of personality: Theory and research</em> (2.ª ed., pp. 102–138). Guilford Press.</li>
+        <li>Imbaquingo Castro, J. A. (2026). Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante (v1.3.0). BIVEC Open Lab. <a href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener noreferrer" style="color:var(--brand);text-decoration:underline;">https://doi.org/10.5281/zenodo.25072172</a></li>
+      </ol>
+    </details>
 
     <div class="scope-note">
       <strong>Alcance técnico y ético:</strong> El inventario BF-ES (IPIP-NEO-120) está destinado a autoconocimiento, docencia, investigación académica, orientación y apoyo técnico profesional. No constituye un instrumento de diagnóstico clínico ni sustituye una evaluación psicológica o psiquiátrica integral realizada por un profesional habilitado.
@@ -1075,7 +1101,8 @@
       </div>
       <div class="foot-col">
         <h4>Comunidad</h4>
-        <a href="../colaborar/">Colaborar y tesis</a>
+        <a href="../tesis/">Matriz para tesis</a>
+        <a href="../colaborar/">Colaborar y créditos</a>
         <a href="../impacto/">Impacto abierto</a>
         <a href="../nosotros/">Nosotros</a>
         <a href="../privacidad/">Privacidad</a>

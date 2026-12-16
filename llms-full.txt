@@ -2,9 +2,11 @@
 
 - Organización matriz: BIVEC
 - Laboratorio abierto: BIVEC Open Lab (https://somosbivec.com/)
-- Catálogo abierto de instrumentos: https://somosbivec.com/evaluacion/
+- Catálogo abierto de instrumentos (exploración y aplicación): https://somosbivec.com/evaluacion/
+- Hub y Matriz de instrumentos para tesis universitaria (pre-recolección, sin Google Forms, DSpace, CEISH/IRB y SPSS): https://somosbivec.com/tesis/ (registro canónico legible por máquina: https://somosbivec.com/instruments.json)
+- Consorcio normativo y registro de tesis defendidas (post-recolección): https://somosbivec.com/colaborar/
 - Guía conceptual del modelo Big Five (OCEAN · 30 facetas): https://somosbivec.com/big-five/
-- Guía clínica PHQ-9, GAD-7 y PHQ-ADS en español: https://somosbivec.com/phq-gad/
+- Guía clínica PHQ-9, GAD-7 y PHQ-ADS en español: https://somosbivec.com/phq-gad/ (guías específicas con calculadora local de percentiles y PROMIS T: https://somosbivec.com/phq-9/ y https://somosbivec.com/gad-7/)
 - Dirección científica: Jaime Alexander Imbaquingo Castro (ORCID: https://orcid.org/0009-0001-3526-946X · Google Scholar: https://scholar.google.com/citations?user=mNEt-mgAAAAJ)
 - Organización GitHub oficial: https://github.com/bivecglobal
 - Comunidad Zenodo: https://zenodo.org/communities/psicometria-abierta
