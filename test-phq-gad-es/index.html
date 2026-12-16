@@ -1071,6 +1071,9 @@
 
       <div id="calmGuidanceBox" style="padding:1rem 1.15rem;background:var(--subtle);border:1px solid var(--line);border-radius:12px;font-size:0.86rem;color:var(--ink);line-height:1.6;margin-bottom:1.15rem;"></div>
 
+      <!-- SEGUIMIENTO PERSONAL EN DISPOSITIVO (T1 -> T2 -> T3 · 0 PII · SOLO AUTOAPLICACIÓN) -->
+      <div id="selfLongitudinalCard" style="display:none;border:1px solid var(--line);border-radius:12px;padding:1rem 1.15rem;background:#fff;margin-bottom:1rem;"></div>
+
       <!-- SEGUIMIENTO LONGITUDINAL RCI T1 -> T2 -->
       <details style="border:1px solid var(--line);border-radius:12px;padding:1rem 1.15rem;background:#fff;margin-bottom:1rem;">
         <summary style="cursor:pointer;font-weight:600;font-size:0.94rem;color:var(--ink);">Comparar con una sesión anterior (Seguimiento RCI · T1 → T2) ▾</summary>
@@ -1786,7 +1789,192 @@ function renderReportView() {
 
   document.getElementById("rciPhqWrap").style.display = (res.phq9 !== null || res.phq8 !== null) ? "" : "none";
   document.getElementById("rciGadWrap").style.display = res.gad7 !== null ? "" : "none";
+  renderSelfLongitudinalTracker();
   updateRciComparison();
+}
+
+// ============================================================================
+// SEGUIMIENTO LONGITUDINAL EN DISPOSITIVO (T1 -> T2 -> T3 + .ics ANTI-SAFARI)
+// Estricto 0 PII · Solo autoaplicación personal (nunca mezcla pacientes ni grupos)
+// ============================================================================
+const SELF_HIST_KEY = "bivec:phqgad:self_history_v1";
+
+function loadSelfHistory() {
+  let list = [];
+  try {
+    const raw = localStorage.getItem(SELF_HIST_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) list = parsed.filter(x => x && typeof x.date === "string");
+    }
+  } catch (_) {}
+  // Rehidratar T1 desde parámetro ?prev=YYYY-MM-DD:phq:gad (mitigación Safari ITP 7 días)
+  try {
+    const prevParam = new URLSearchParams(window.location.search).get("prev");
+    if (prevParam && /^\d{4}-\d{2}-\d{2}:[\d\-]+:[\d\-]+$/.test(prevParam)) {
+      const [dStr, pStr, gStr] = prevParam.split(":");
+      const pNum = pStr === "-" ? null : Math.min(27, Math.max(0, Number(pStr)));
+      const gNum = gStr === "-" ? null : Math.min(21, Math.max(0, Number(gStr)));
+      const exists = list.some(x => x.date === dStr && x.phq === pNum && x.gad === gNum);
+      if (!exists && (pNum !== null || gNum !== null)) {
+        list.unshift({ ts: Date.parse(dStr) || (Date.now() - 14 * 86400000), date: dStr, phq: pNum, gad: gNum, restored: true });
+        list = list.slice(-12);
+        localStorage.setItem(SELF_HIST_KEY, JSON.stringify(list));
+      }
+    }
+  } catch (_) {}
+  return list;
+}
+
+function saveSelfSnapshot(res) {
+  const list = loadSelfHistory();
+  const phqVal = res.phq9 !== null ? res.phq9 : (res.phq8 !== null ? res.phq8 : null);
+  const gadVal = res.gad7 !== null ? res.gad7 : null;
+  if (phqVal === null && gadVal === null) return list;
+  const now = new Date();
+  const dateStr = now.toISOString().slice(0, 10);
+  const snap = { ts: now.getTime(), date: dateStr, phq: phqVal, gad: gadVal };
+  list.push(snap);
+  const trimmed = list.slice(-12);
+  try { localStorage.setItem(SELF_HIST_KEY, JSON.stringify(trimmed)); } catch (_) {}
+  return trimmed;
+}
+
+function buildSelfEvolutionSvg(history) {
+  const w = 520, h = 148, padL = 32, padR = 18, padT = 16, padB = 26;
+  const plotW = w - padL - padR, plotH = h - padT - padB;
+  const n = history.length;
+  const xAt = i => n === 1 ? padL + plotW / 2 : padL + (i / (n - 1)) * plotW;
+  const yAt = v => padT + plotH - (Math.min(27, Math.max(0, v)) / 27) * plotH;
+  const yCut = yAt(10).toFixed(1);
+
+  const phqPts = history.map((d, i) => d.phq !== null ? `${xAt(i).toFixed(1)},${yAt(d.phq).toFixed(1)}` : null).filter(Boolean);
+  const gadPts = history.map((d, i) => d.gad !== null ? `${xAt(i).toFixed(1)},${yAt(d.gad).toFixed(1)}` : null).filter(Boolean);
+
+  const phqDots = history.map((d, i) => d.phq !== null
+    ? `<circle cx="${xAt(i).toFixed(1)}" cy="${yAt(d.phq).toFixed(1)}" r="4" fill="#1E3A8A"/><text x="${xAt(i).toFixed(1)}" y="${(yAt(d.phq) - 7).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="600" fill="#1E3A8A">${d.phq}</text>`
+    : "").join("");
+  const gadDots = history.map((d, i) => d.gad !== null
+    ? `<circle cx="${xAt(i).toFixed(1)}" cy="${yAt(d.gad).toFixed(1)}" r="4" fill="#0F766E"/><text x="${xAt(i).toFixed(1)}" y="${(yAt(d.gad) + 14).toFixed(1)}" text-anchor="middle" font-size="10" font-weight="600" fill="#0F766E">${d.gad}</text>`
+    : "").join("");
+  const xLabels = history.map((d, i) =>
+    `<text x="${xAt(i).toFixed(1)}" y="${h - 6}" text-anchor="middle" font-size="10" fill="#64748B">T${i + 1} (${d.date.slice(5)})</text>`
+  ).join("");
+
+  return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:520px;height:auto;display:block;margin:0.55rem 0;" role="img" aria-label="Gráfica de evolución personal T1 a T${n}">
+    <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="#E2E8F0"/>
+    <line x1="${padL}" y1="${padT + plotH}" x2="${w - padR}" y2="${padT + plotH}" stroke="#E2E8F0"/>
+    <line x1="${padL}" y1="${yCut}" x2="${w - padR}" y2="${yCut}" stroke="#F59E0B" stroke-dasharray="4 4" stroke-width="1.2"/>
+    <text x="${padL - 5}" y="${Number(yCut) + 3}" text-anchor="end" font-size="9.5" fill="#B45309">10</text>
+    <text x="${padL - 5}" y="${padT + 4}" text-anchor="end" font-size="9.5" fill="#94A3B8">27</text>
+    <text x="${padL - 5}" y="${padT + plotH + 3}" text-anchor="end" font-size="9.5" fill="#94A3B8">0</text>
+    ${phqPts.length >= 2 ? `<polyline fill="none" stroke="#1E3A8A" stroke-width="2.2" points="${phqPts.join(" ")}"/>` : ""}
+    ${gadPts.length >= 2 ? `<polyline fill="none" stroke="#0F766E" stroke-width="2.2" points="${gadPts.join(" ")}"/>` : ""}
+    ${phqDots}${gadDots}${xLabels}
+  </svg>`;
+}
+
+function downloadFollowUpIcs() {
+  if (!STATE.lastReport) return;
+  const r = STATE.lastReport.res;
+  const phqVal = r.phq9 !== null ? r.phq9 : (r.phq8 !== null ? r.phq8 : "-");
+  const gadVal = r.gad7 !== null ? r.gad7 : "-";
+  const todayStr = new Date().toISOString().slice(0, 10);
+  const target = new Date(Date.now() + 14 * 86400000);
+  const fmtIcsDate = d => d.toISOString().slice(0, 10).replace(/-/g, "");
+  const dtStart = fmtIcsDate(target);
+  const dtEnd = fmtIcsDate(new Date(target.getTime() + 86400000));
+  const link = `https://somosbivec.com/test-phq-gad-es/?prev=${todayStr}:${phqVal}:${gadVal}`;
+  const ics = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//BIVEC Open Lab//Seguimiento PHQ-GAD//ES",
+    "BEGIN:VEVENT",
+    `UID:bivec-followup-${Date.now()}@somosbivec.com`,
+    `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}Z`,
+    `DTSTART;VALUE=DATE:${dtStart}`,
+    `DTEND;VALUE=DATE:${dtEnd}`,
+    "SUMMARY:Seguimiento personal PHQ-9 / GAD-7 (BIVEC Open Lab)",
+    `DESCRIPTION:Han pasado 14 días desde tu evaluación anterior. Abre este enlace para comparar tu evolución (0 PII): ${link}`,
+    `URL:${link}`,
+    "END:VEVENT",
+    "END:VCALENDAR"
+  ].join("\r\n");
+  const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `BIVEC_Recordatorio_14dias_${dtStart}.ics`;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  showToast("Recordatorio de calendario (.ics) descargado");
+}
+
+function clearSelfHistory() {
+  try { localStorage.removeItem(SELF_HIST_KEY); } catch (_) {}
+  const box = document.getElementById("selfLongitudinalCard");
+  if (box) box.style.display = "none";
+  showToast("Historial personal borrado de este dispositivo");
+}
+
+function renderSelfLongitudinalTracker() {
+  const box = document.getElementById("selfLongitudinalCard");
+  if (!box || !STATE.lastReport) return;
+  const isSelfOnly = STATE.lastReport.scope === "self" && !STATE.studyCode && !STATE.applyHere;
+  if (!isSelfOnly) {
+    box.style.display = "none";
+    return;
+  }
+  const history = STATE.lastReport._histSaved ? loadSelfHistory() : saveSelfSnapshot(STATE.lastReport.res);
+  STATE.lastReport._histSaved = true;
+
+  if (!history.length) {
+    box.style.display = "none";
+    return;
+  }
+
+  let html = `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.45rem;">
+    <strong style="font-size:0.94rem;color:var(--ink);">Tu seguimiento personal en este dispositivo (0 PII)</strong>
+    <span style="font-size:0.74rem;color:var(--muted);background:var(--subtle);padding:0.18rem 0.55rem;border-radius:999px;">${history.length} ${history.length === 1 ? "registro (T1)" : "registros (T1 → T" + history.length + ")"}</span>
+  </div>`;
+
+  if (history.length === 1) {
+    html += `<p style="font-size:0.83rem;color:var(--muted);margin:0 0 0.75rem;line-height:1.55;">Guardamos tu puntuación base (<strong>T1</strong>) solo en este navegador (nunca se envía a servidores). Repite el tamizaje en <strong>14 días</strong> para ver tu curva de evolución y si existe un cambio clínicamente fiable (RCI).</p>`;
+  } else {
+    const prev = history[history.length - 2];
+    const curr = history[history.length - 1];
+    // Pre-llenar comparador RCI automáticamente con la sesión previa
+    if (prev.phq !== null && document.getElementById("rciPrevPhq")) {
+      document.getElementById("rciPrevPhq").value = String(prev.phq);
+    }
+    if (prev.gad !== null && document.getElementById("rciPrevGad")) {
+      document.getElementById("rciPrevGad").value = String(prev.gad);
+    }
+    const badges = [];
+    if (prev.phq !== null && curr.phq !== null) {
+      const d = curr.phq - prev.phq;
+      const pct = prev.phq > 0 ? Math.round(((prev.phq - curr.phq) / prev.phq) * 100) : 0;
+      const lbl = d <= -7 ? "Mejoría fiable (RCI)" : (d >= 7 ? "Incremento relevante" : (pct >= 20 ? "Descenso ≥ 20 % (MCID)" : "Estable (variación normal)"));
+      badges.push(`<span style="display:inline-block;padding:0.2rem 0.55rem;border-radius:6px;background:#EFF6FF;color:#1E3A8A;font-size:0.78rem;font-weight:600;">PHQ: ${prev.phq} → ${curr.phq} (${d > 0 ? "+" + d : d} pts · ${lbl})</span>`);
+    }
+    if (prev.gad !== null && curr.gad !== null) {
+      const d = curr.gad - prev.gad;
+      const pct = prev.gad > 0 ? Math.round(((prev.gad - curr.gad) / prev.gad) * 100) : 0;
+      const lbl = d <= -6 ? "Mejoría fiable (RCI)" : (d >= 6 ? "Incremento relevante" : (pct >= 20 ? "Descenso ≥ 20 % (MCID)" : "Estable (variación normal)"));
+      badges.push(`<span style="display:inline-block;padding:0.2rem 0.55rem;border-radius:6px;background:#F0FDFA;color:#0F766E;font-size:0.78rem;font-weight:600;">GAD-7: ${prev.gad} → ${curr.gad} (${d > 0 ? "+" + d : d} pts · ${lbl})</span>`);
+    }
+    html += `<div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.35rem;">${badges.join("")}</div>`;
+    html += buildSelfEvolutionSvg(history);
+    html += `<div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.65rem;"><span style="color:#1E3A8A;font-weight:600;">● PHQ-9/8</span> &nbsp;·&nbsp; <span style="color:#0F766E;font-weight:600;">● GAD-7</span> &nbsp;·&nbsp; <span style="color:#B45309;">--- Umbral orientativo (10)</span></div>`;
+  }
+
+  html += `<div class="btn-row" style="margin:0;gap:0.5rem;">
+    <button type="button" class="btn btn-soft btn-sm" onclick="downloadFollowUpIcs()">Recordarme en 14 días (.ics)</button>
+    <button type="button" class="btn btn-ghost btn-sm" onclick="clearSelfHistory()">Borrar historial de este dispositivo</button>
+  </div>`;
+
+  box.innerHTML = html;
+  box.style.display = "block";
 }
 
 function updateRciComparison() {
