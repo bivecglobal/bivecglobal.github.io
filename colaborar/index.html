@@ -316,6 +316,7 @@
       <a class="active" href="./"><span>Colaborar</span><span class="mob-sub">Datos y tesis</span></a>
       <a href="../impacto/"><span>Impacto</span><span class="mob-sub">Datos y alcance</span></a>
       <a href="../nosotros/"><span>Nosotros</span><span class="mob-sub">Misión y ética</span></a>
+          <a href="../privacidad/"><span>Privacidad</span><span class="mob-sub">Arquitectura 0 PII</span></a>
     </nav>
   </div>
 </header>
@@ -344,7 +345,7 @@
         <div class="inst-bar">
           <div class="inst-bar-head">
             <label for="dInstBtn">Instrumento de tus datos</label>
-            <button type="button" class="tpl-link" onclick="downloadTemplateCSV()">Descargar plantilla CSV (i1–i120)</button>
+            <button type="button" id="tplLinkBtn" class="tpl-link" onclick="downloadTemplateCSV()">Descargar plantilla CSV (i1–i120)</button>
           </div>
           <input type="hidden" id="dInst" value="bf-es-1.3" />
           <div id="cselDataInst" class="csel">
@@ -353,12 +354,11 @@
               <svg class="csel-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
             <div class="csel-menu" role="listbox">
-              <button type="button" class="csel-opt active" role="option" aria-selected="true" onclick="pickCsel('cselDataInst','dInst','bf-es-1.3','Big Five (BF-ES · 120 ítems)',this)"><span>Big Five (BF-ES · 120 ítems)</span><span class="csel-tag">Activo</span></button>
-              <button type="button" class="csel-opt" role="option" onclick="pickCsel('cselDataInst','dInst','phq-gad-es-1.0','Depresión y Ansiedad (PHQ-9 + GAD-7 · 16 ítems)',this)"><span>Depresión y Ansiedad (PHQ-9 + GAD-7 · 16 ítems)</span><span class="csel-tag">Activo</span></button>
-              <button type="button" class="csel-opt" role="option" onclick="pickCsel('cselDataInst','dInst','phq9-es-1.0','Solo Depresión (PHQ-9 · 9 ítems)',this)"><span>Solo Depresión (PHQ-9 · 9 ítems)</span><span class="csel-tag">Activo</span></button>
-              <button type="button" class="csel-opt" role="option" onclick="pickCsel('cselDataInst','dInst','gad7-es-1.0','Solo Ansiedad (GAD-7 · 7 ítems)',this)"><span>Solo Ansiedad (GAD-7 · 7 ítems)</span><span class="csel-tag">Activo</span></button>
-              <button type="button" class="csel-opt" role="option" disabled><span>CBI-19-ES (Burnout ocupacional)</span><span class="csel-tag">Próximamente</span></button>
-              <button type="button" class="csel-opt" role="option" disabled><span>O*NET RIASEC-ES (Intereses vocacionales)</span><span class="csel-tag">Próximamente</span></button>
+              <button type="button" class="csel-opt active" role="option" aria-selected="true" data-val="bf-es-1.3" onclick="pickCsel('cselDataInst','dInst','bf-es-1.3','Big Five (BF-ES · 120 ítems)',this)"><span>Big Five (BF-ES · 120 ítems)</span><span class="csel-tag">Activo</span></button>
+              <button type="button" class="csel-opt" role="option" data-val="phq-gad-es-1.0" onclick="pickCsel('cselDataInst','dInst','phq-gad-es-1.0','Depresión y Ansiedad (PHQ-9 + GAD-7 · 16 ítems)',this)"><span>Depresión y Ansiedad (PHQ-9 + GAD-7 · 16 ítems)</span><span class="csel-tag">Activo</span></button>
+              <button type="button" class="csel-opt" role="option" data-val="phq9-es-1.0" onclick="pickCsel('cselDataInst','dInst','phq9-es-1.0','Solo Depresión (PHQ-9 · 9 ítems)',this)"><span>Solo Depresión (PHQ-9 · 9 ítems)</span><span class="csel-tag">Activo</span></button>
+              <button type="button" class="csel-opt" role="option" data-val="gad7-es-1.0" onclick="pickCsel('cselDataInst','dInst','gad7-es-1.0','Solo Ansiedad (GAD-7 · 7 ítems)',this)"><span>Solo Ansiedad (GAD-7 · 7 ítems)</span><span class="csel-tag">Activo</span></button>
+              <button type="button" class="csel-opt" role="option" data-val="phq8-gad7-es-1.0" onclick="pickCsel('cselDataInst','dInst','phq8-gad7-es-1.0','PHQ-8 + GAD-7 (sin ítem 9 · 15 ítems)',this)"><span>PHQ-8 + GAD-7 (sin ítem 9 · 15 ítems)</span><span class="csel-tag">Activo</span></button>
             </div>
           </div>
         </div>
@@ -371,11 +371,11 @@
 
         <!-- CAPA 3: VISTA PREVIA SOLO SI EL ARCHIVO NO TRAE ENCABEZADOS RECONOCIDOS -->
         <div id="previewBox" class="preview-box">
-          <strong>Archivo sin encabezados i1–i120 detectados:</strong> encontramos 120 columnas numéricas que superaron el control psicométrico. Revisa las primeras y última columna detectadas:
+          <strong id="previewTitle">Archivo sin encabezados i1–i120 detectados:</strong> <span id="previewDesc">encontramos 120 columnas numéricas que superaron el control psicométrico. Revisa las primeras y última columna detectadas:</span>
           <div id="previewCols" class="preview-cols"></div>
           <label class="preview-chk">
             <input type="checkbox" id="dOrderConfirm" />
-            <span>Confirmo que estas 120 columnas corresponden al orden exacto de BF-ES (ítems 1 a 120 en escala original 1–5 sin invertir).</span>
+            <span id="previewConfirmLbl">Confirmo que estas 120 columnas corresponden al orden exacto de BF-ES (ítems 1 a 120 en escala original 1–5 sin invertir).</span>
           </label>
         </div>
 
@@ -405,7 +405,7 @@
 
         <label class="chk-row">
           <input type="checkbox" id="dConsent" required />
-          <span>Confirmo que estas respuestas son anónimas, cuentan con consentimiento informado y autorizo su uso estadístico abierto (CC BY-SA 4.0).</span>
+          <span>Confirmo que estas respuestas son anónimas, cuentan con consentimiento informado y autorizo su uso estadístico abierto (CC BY 4.0 / CC BY-SA 4.0 según instrumento).</span>
         </label>
 
         <button type="submit" id="dSubmit" class="btn">Enviar datos anónimos</button>
@@ -456,12 +456,11 @@
                 <svg class="csel-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
               </button>
               <div class="csel-menu" role="listbox">
-                <button type="button" class="csel-opt active" role="option" aria-selected="true" onclick="pickCsel('cselThesisInst','tInstCode','bf-es-1.3','Big Five (BF-ES · IPIP-NEO-120)',this)"><span>Big Five (BF-ES · IPIP-NEO-120)</span><span class="csel-tag">Activo</span></button>
-                <button type="button" class="csel-opt" role="option" onclick="pickCsel('cselThesisInst','tInstCode','phq-gad-es-1.0','PHQ-9 y GAD-7 (PHQ-ADS)',this)"><span>PHQ-9 y GAD-7 (PHQ-ADS · Depresión y Ansiedad)</span><span class="csel-tag">Activo</span></button>
-                <button type="button" class="csel-opt" role="option" onclick="pickCsel('cselThesisInst','tInstCode','phq9-es-1.0','PHQ-9 (Solo Depresión)',this)"><span>PHQ-9 / PHQ-8 (Solo Depresión)</span><span class="csel-tag">Activo</span></button>
-                <button type="button" class="csel-opt" role="option" onclick="pickCsel('cselThesisInst','tInstCode','gad7-es-1.0','GAD-7 (Solo Ansiedad)',this)"><span>GAD-7 (Solo Ansiedad)</span><span class="csel-tag">Activo</span></button>
-                <button type="button" class="csel-opt" role="option" disabled><span>CBI-19-ES (Burnout ocupacional)</span><span class="csel-tag">Próximamente</span></button>
-                <button type="button" class="csel-opt" role="option" disabled><span>O*NET RIASEC-ES (Intereses vocacionales)</span><span class="csel-tag">Próximamente</span></button>
+                <button type="button" class="csel-opt active" role="option" aria-selected="true" data-val="bf-es-1.3" onclick="pickCsel('cselThesisInst','tInstCode','bf-es-1.3','Big Five (BF-ES · IPIP-NEO-120)',this)"><span>Big Five (BF-ES · IPIP-NEO-120)</span><span class="csel-tag">Activo</span></button>
+                <button type="button" class="csel-opt" role="option" data-val="phq-gad-es-1.0" onclick="pickCsel('cselThesisInst','tInstCode','phq-gad-es-1.0','Depresión y Ansiedad (PHQ-9 + GAD-7)',this)"><span>Depresión y Ansiedad (PHQ-9 + GAD-7 · PHQ-ADS)</span><span class="csel-tag">Activo</span></button>
+                <button type="button" class="csel-opt" role="option" data-val="phq9-es-1.0" onclick="pickCsel('cselThesisInst','tInstCode','phq9-es-1.0','Solo Depresión (PHQ-9)',this)"><span>Solo Depresión (PHQ-9)</span><span class="csel-tag">Activo</span></button>
+                <button type="button" class="csel-opt" role="option" data-val="gad7-es-1.0" onclick="pickCsel('cselThesisInst','tInstCode','gad7-es-1.0','Solo Ansiedad (GAD-7)',this)"><span>Solo Ansiedad (GAD-7)</span><span class="csel-tag">Activo</span></button>
+                <button type="button" class="csel-opt" role="option" data-val="phq8-gad7-es-1.0" onclick="pickCsel('cselThesisInst','tInstCode','phq8-gad7-es-1.0','PHQ-8 + GAD-7 (sin ítem 9)',this)"><span>PHQ-8 + GAD-7 (sin ítem 9)</span><span class="csel-tag">Activo</span></button>
               </div>
             </div>
           </div>
@@ -524,30 +523,28 @@
       <div class="foot-col">
         <h4>Plataforma</h4>
         <a href="../evaluacion/">Catálogo de tests</a>
-        <a href="../big-five/">Guía Big Five (BF-ES)</a>
-        <a href="../phq-gad/">Guía PHQ-9 y GAD-7</a>
-        <a href="../app/">Mi cuenta</a>
+        <a href="../big-five/">Big Five (BF-ES)</a>
+        <a href="../phq-gad/">Depresión y Ansiedad (PHQ-9 / GAD-7)</a>
+        <a href="../app/">Mi cuenta (Suite)</a>
       </div>
       <div class="foot-col">
         <h4>Comunidad</h4>
-        <a href="./">Colaborar y tesis</a>
+        <a href="../colaborar/">Colaborar y tesis</a>
         <a href="../impacto/">Impacto abierto</a>
         <a href="../nosotros/">Nosotros</a>
+        <a href="../privacidad/">Privacidad</a>
       </div>
       <div class="foot-col">
         <h4>Código abierto</h4>
-        <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-          <span>GitHub ↗</span>
-        </a>
+        <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub ↗</span></a>
         <a href="../test-big-five-es/recursos.html">Documentación BF-ES</a>
-        <a href="../test-phq-gad-es/recursos.html">Documentación PHQ-9/GAD-7</a>
-        <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer">Licencia CC BY 4.0 ↗</a>
+        <a href="../test-phq-gad-es/recursos.html">Documentación PHQ-9 / GAD-7</a>
+        <a href="https://zenodo.org/communities/psicometria-abierta" target="_blank" rel="noopener noreferrer">Comunidad Zenodo ↗</a>
       </div>
     </div>
     <div class="foot-bottom">
-      <span>© 2026 BIVEC Open Lab · Licencia CC BY-SA 4.0</span>
-      <span>Privacidad anónima · Estándares AERA / APA / NCME e ITC</span>
+      <span>© 2026 BIVEC Open Lab · Ciencia abierta</span>
+      <span>Privacidad anónima · Licencias CC BY / MIT · AERA / APA / NCME e ITC</span>
     </div>
   </div>
 </footer>
@@ -597,6 +594,16 @@ const INSTRUMENTS = {
     needGad: 7,
     scaleLbl: "0–3",
     colHint: "GAD1–GAD7"
+  },
+  "phq8-gad7-es-1.0": {
+    code: "phq8-gad7-es-1.0",
+    name: "PHQ-8 + GAD-7 (sin ítem 9)",
+    kind: "clinical",
+    items: 15,
+    needPhq: 8,
+    needGad: 7,
+    scaleLbl: "0–3",
+    colHint: "PHQ1–PHQ8 y GAD1–GAD7"
   }
 };
 
@@ -672,8 +679,19 @@ function pickCsel(cselId, hiddenId, val, label, btn) {
     const inst = INSTRUMENTS[val] || INSTRUMENTS["bf-es-1.3"];
     document.getElementById("cardSubData").textContent =
       `Tu navegador verifica el orden de las ${inst.items} respuestas numéricas (${inst.scaleLbl || "1–5"}) y descarta nombres, correos o documentos antes de enviar.`;
+    const tplBtn = document.getElementById("tplLinkBtn");
+    if (tplBtn) tplBtn.textContent = `Descargar plantilla CSV (${inst.colHint || "i1–i120"})`;
     if (dzSub) dzSub.textContent = `Acepta Excel de BIVEC Suite, SPSS o Google Forms con columnas ${inst.colHint || "i1–i120"} (máx. 5 MB)`;
+    const pTitle = document.getElementById("previewTitle");
+    const pDesc = document.getElementById("previewDesc");
+    const pLbl = document.getElementById("previewConfirmLbl");
+    if (pTitle) pTitle.textContent = `Archivo sin encabezados ${inst.colHint || "i1–i120"} detectados:`;
+    if (pDesc) pDesc.textContent = `encontramos ${inst.items} columnas numéricas que superaron el control de rango (${inst.scaleLbl || "1–5"}). Revisa las primeras y última columna detectadas:`;
+    if (pLbl) pLbl.textContent = inst.kind === "clinical"
+      ? `Confirmo que estas ${inst.items} columnas corresponden al orden exacto de ${inst.name} (${inst.colHint} en escala original 0–3).`
+      : `Confirmo que estas 120 columnas corresponden al orden exacto de BF-ES (ítems 1 a 120 en escala original 1–5 sin invertir).`;
     parsedRows = [];
+    needsOrderConfirm = false;
     if (previewBox) previewBox.classList.remove("show");
     if (dz) dz.classList.remove("ready", "warn", "bad");
     if (dzTitle) dzTitle.textContent = "Toca o arrastra tu archivo .xlsx o .csv";
@@ -1147,7 +1165,7 @@ function downloadTemplateCSV() {
   const inst = INSTRUMENTS[document.getElementById("dInst").value] || INSTRUMENTS["bf-es-1.3"];
   let headers, sample;
   if (inst.kind === "clinical") {
-    const phqCols = inst.needPhq ? Array.from({ length: 9 }, (_, k) => "PHQ" + (k + 1)) : [];
+    const phqCols = inst.needPhq ? Array.from({ length: inst.needPhq }, (_, k) => "PHQ" + (k + 1)) : [];
     const gadCols = inst.needGad ? Array.from({ length: 7 }, (_, k) => "GAD" + (k + 1)) : [];
     headers = ["edad", "sexo", ...phqCols, ...gadCols];
     sample = ["24", "F", ...Array.from({ length: phqCols.length + gadCols.length }, (_, k) => String(k % 3))];
@@ -1274,10 +1292,17 @@ document.getElementById("dataForm").addEventListener("submit", async (ev) => {
     parsedRows = [];
     needsOrderConfirm = false;
     previewBox.classList.remove("show");
+    const keepCode = inst.code;
+    const keepLbl = document.getElementById("cselDataInstLbl")?.textContent || "Big Five (BF-ES · 120 ítems)";
     document.getElementById("dataForm").reset();
-    dz.classList.remove("ready", "warn", "bad");
-    dzTitle.textContent = "Toca o arrastra tu archivo .xlsx o .csv";
-    dzSub.textContent = "Acepta Excel de BIVEC Suite, SPSS o Google Forms con columnas i1–i120 (máx. 5 MB)";
+    document.getElementById("dInst").value = keepCode;
+    const keepBtn = document.querySelector(`#cselDataInst .csel-opt[data-val="${keepCode}"]`);
+    if (keepBtn) pickCsel("cselDataInst", "dInst", keepCode, keepLbl, keepBtn);
+    else {
+      dz.classList.remove("ready", "warn", "bad");
+      dzTitle.textContent = "Toca o arrastra tu archivo .xlsx o .csv";
+      dzSub.textContent = `Acepta Excel de BIVEC Suite, SPSS o Google Forms con columnas ${inst.colHint || "i1–i120"} (máx. 5 MB)`;
+    }
   } catch (e) {
     errBox.className = "msg-box err";
     errBox.textContent = e.message || "Error de conexión al verificar el aporte.";
@@ -1366,7 +1391,9 @@ document.getElementById("thesisForm").addEventListener("submit", async (ev) => {
     msg.className = "msg-box ok";
     msg.innerHTML = '<strong>✓ Estudio registrado con éxito.</strong> Recibido para revisión breve; tras validarse aparecerá públicamente en <a href="../impacto/" style="color:#065f46;text-decoration:underline;font-weight:700;">Impacto Abierto</a>.';
     document.getElementById("thesisForm").reset();
-    document.getElementById("tInstCode").value = "bf-es-1.3";
+    const firstTBtn = document.querySelector('#cselThesisInst .csel-opt[data-val="bf-es-1.3"]');
+    if (firstTBtn) pickCsel("cselThesisInst", "tInstCode", "bf-es-1.3", "Big Five (BF-ES · IPIP-NEO-120)", firstTBtn);
+    else document.getElementById("tInstCode").value = "bf-es-1.3";
     document.getElementById("tUse").value = "tesis";
     document.querySelectorAll("#tab-tesis .pill-row").forEach(row => {
       row.querySelectorAll(".opt-pill").forEach((p, idx) => p.classList.toggle("active", idx === 0));

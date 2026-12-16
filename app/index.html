@@ -573,20 +573,29 @@
       <div class="field">
         <label>Instrumento</label>
         <input id="evInstrument" type="hidden" value="bf-es-1.3">
+        <input id="evInstFamily" type="hidden" value="bf-es">
+        <input id="evPhqSub" type="hidden" value="phq-gad-es-1.0">
         <div id="csInstrument" class="cselect">
           <button type="button" class="cselect-btn" onclick="toggleCSelect(event,'csInstrument')">
             <span id="csInstrumentLbl">Test Big Five (BF-ES · 120 ítems)</span>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
           <div class="cselect-menu">
-            <button type="button" class="cselect-opt active" onclick="pickCSelect('csInstrument','evInstrument','bf-es-1.3','Test Big Five (BF-ES · 120 ítems)',this)"><span>Test Big Five (BF-ES · 120 ítems · 30 facetas)</span><span class="tag ok">Activo</span></button>
-            <button type="button" class="cselect-opt" onclick="pickCSelect('csInstrument','evInstrument','phq-gad-es-1.0','Depresión y Ansiedad (PHQ-9 + GAD-7 · 16 ítems)',this)"><span>Depresión y Ansiedad (PHQ-9 + GAD-7 · 16 ítems)</span><span class="tag ok">Activo</span></button>
-            <button type="button" class="cselect-opt" onclick="pickCSelect('csInstrument','evInstrument','phq9-es-1.0','Solo Depresión (PHQ-9 · 9 ítems)',this)"><span>Solo Depresión (PHQ-9 · 9 ítems)</span><span class="tag ok">Activo</span></button>
-            <button type="button" class="cselect-opt" onclick="pickCSelect('csInstrument','evInstrument','gad7-es-1.0','Solo Ansiedad (GAD-7 · 7 ítems)',this)"><span>Solo Ansiedad (GAD-7 · 7 ítems)</span><span class="tag ok">Activo</span></button>
-            <button type="button" class="cselect-opt" onclick="pickCSelect('csInstrument','evInstrument','phq8-gad7-es-1.0','Investigación: PHQ-8 + GAD-7 (15 ítems)',this)"><span>Investigación: PHQ-8 + GAD-7 (sin ítem 9 · 15 ítems)</span><span class="tag ok">Activo</span></button>
-            <button type="button" class="cselect-opt" disabled><span>CBI-19-ES (Burnout Ocupacional)</span><span class="tag">Pronto</span></button>
-            <button type="button" class="cselect-opt" disabled><span>O*NET RIASEC-ES (Orientación Vocacional)</span><span class="tag">Pronto</span></button>
+            <button type="button" class="cselect-opt active" data-family="bf-es" onclick="pickEvalFamily('bf-es',this)">
+              <span><strong>Test Big Five</strong><small style="display:block;font-size:0.74rem;color:var(--muted);font-weight:400;">Personalidad · 120 ítems · 8–10 min</small></span>
+            </button>
+            <button type="button" class="cselect-opt" data-family="phq-gad" onclick="pickEvalFamily('phq-gad',this)">
+              <span><strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong><small style="display:block;font-size:0.74rem;color:var(--muted);font-weight:400;">Tamizaje clínico · 7 a 16 ítems · 1–3 min</small></span>
+            </button>
           </div>
+        </div>
+      </div>
+      <div id="evPhqSubWrap" class="field" style="display:none;">
+        <label>Escala a aplicar</label>
+        <div id="evPhqSubGrid" class="seg-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+          <button type="button" class="seg-opt active" data-v="phq-gad-es-1.0" onclick="pickPhqSub('phq-gad-es-1.0',this)">Completo<small>PHQ-9 + GAD-7 · 16</small></button>
+          <button type="button" class="seg-opt" data-v="phq9-es-1.0" onclick="pickPhqSub('phq9-es-1.0',this)">Depresión<small>Solo PHQ-9 · 9</small></button>
+          <button type="button" class="seg-opt" data-v="gad7-es-1.0" onclick="pickPhqSub('gad7-es-1.0',this)">Ansiedad<small>Solo GAD-7 · 7</small></button>
         </div>
       </div>
       <div class="auth-tabs">
@@ -637,6 +646,12 @@
             <input type="checkbox" id="evShowRes" onchange="syncEvAdvLabel()"> Permitir que cada participante vea sus resultados
           </label>
           <div id="evShowResNote" style="font-size:0.74rem;color:var(--muted);line-height:1.4;">Recomendado solo para docencia o talleres.</div>
+          <div id="evPhq8OptWrap" style="display:none;margin-top:0.65rem;padding-top:0.55rem;border-top:1px solid var(--line);">
+            <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.81rem;color:var(--ink);margin:0 0 0.2rem;cursor:pointer;min-height:32px;">
+              <input type="checkbox" id="evPhq8Mode" onchange="syncEvalInstrument()"> Omitir ítem 9 (modo PHQ-8 + GAD-7 · 15 ítems)
+            </label>
+            <div style="font-size:0.74rem;color:var(--muted);line-height:1.4;">Solo para encuestas poblacionales o tesis sin seguimiento clínico directo. En evaluación clínica mantén el ítem 9 activo.</div>
+          </div>
         </details>
       </div>
       <div id="evErr" class="err-msg"></div>
@@ -854,11 +869,11 @@ const BFES_URL = `${location.origin}/test-big-five-es/`;
 const PHQGAD_URL = `${location.origin}/test-phq-gad-es/`;
 function instMeta(id) {
   const map = {
-    "bf-es-1.3": { base: BFES_URL, tag: "BF-ES", name: "Big Five (BF-ES)", dur: "8–10 min", directParam: "directo=1" },
-    "phq-gad-es-1.0": { base: PHQGAD_URL, tag: "PHQ+GAD", name: "Depresión y Ansiedad (PHQ-9 + GAD-7)", dur: "2–3 min", directParam: "applyHere=1" },
-    "phq9-es-1.0": { base: PHQGAD_URL, tag: "PHQ-9", name: "Depresión (PHQ-9)", dur: "1–2 min", directParam: "applyHere=1" },
-    "gad7-es-1.0": { base: PHQGAD_URL, tag: "GAD-7", name: "Ansiedad (GAD-7)", dur: "1–2 min", directParam: "applyHere=1" },
-    "phq8-gad7-es-1.0": { base: PHQGAD_URL, tag: "PHQ8+GAD", name: "Investigación (PHQ-8 + GAD-7)", dur: "2–3 min", directParam: "applyHere=1" }
+    "bf-es-1.3": { base: BFES_URL, family: "bf-es", tag: "BF-ES", name: "Big Five (BF-ES)", dur: "8–10 min", directParam: "directo=1", modeParam: "" },
+    "phq-gad-es-1.0": { base: PHQGAD_URL, family: "phq-gad", tag: "PHQ+GAD", name: "Depresión y Ansiedad (PHQ-9 + GAD-7)", dur: "2–3 min", directParam: "applyHere=1", modeParam: "&mode=combined" },
+    "phq9-es-1.0": { base: PHQGAD_URL, family: "phq-gad", tag: "PHQ-9", name: "Depresión (PHQ-9)", dur: "1–2 min", directParam: "applyHere=1", modeParam: "&mode=phq9" },
+    "gad7-es-1.0": { base: PHQGAD_URL, family: "phq-gad", tag: "GAD-7", name: "Ansiedad (GAD-7)", dur: "1–2 min", directParam: "applyHere=1", modeParam: "&mode=gad7" },
+    "phq8-gad7-es-1.0": { base: PHQGAD_URL, family: "phq-gad", tag: "PHQ8+GAD", name: "Depresión y Ansiedad (PHQ-8 + GAD-7)", dur: "2–3 min", directParam: "applyHere=1", modeParam: "&mode=phq8_gad7" }
   };
   return map[id] || map["bf-es-1.3"];
 }
@@ -871,6 +886,7 @@ let currentView = "inicio";
 let currentProjectId = null;
 let searchRaw = "";
 let statusFilter = "all";
+let instFilter = "all";
 let sortBy = "recent";
 let pendingResetToken = "";
 
@@ -1610,7 +1626,7 @@ function renderMain() {
           <p>5 factores y 30 facetas con baremos hispanohablantes (N = 2.518). Incluye aplicación 1 a 1 y grupal, PDF individual, PDF resumen grupal y Excel listo para SPSS/Jamovi.</p>
         </div>
         <div class="btn-row">
-          <button class="btn btn-sm" style="min-height:40px;" onclick="openNewEvalModal();pickCSelect('csInstrument','evInstrument','bf-es-1.3','Test Big Five (BF-ES · 120 ítems)',document.querySelectorAll('#csInstrument .cselect-opt')[0])">+ Crear evaluación</button>
+          <button class="btn btn-sm" style="min-height:40px;" onclick="openNewEvalModal(null,'bf-es')">+ Crear evaluación</button>
           <a class="btn btn-ghost btn-sm" style="min-height:40px;" href="${BFES_URL}recursos.html" target="_blank" rel="noopener noreferrer">Manual y ficha técnica ↗</a>
         </div>
       </div>
@@ -1625,7 +1641,7 @@ function renderMain() {
           <p>Evaluación y seguimiento longitudinal con baremos hispanos estratificados en 4 países (N = 275.908). Incluye aplicación 1 a 1 y grupal, PDF A4 editable, cambio fiable RCI y Excel listo para SPSS/Jamovi.</p>
         </div>
         <div class="btn-row">
-          <button class="btn btn-sm" style="min-height:40px;" onclick="openNewEvalModal();pickCSelect('csInstrument','evInstrument','phq-gad-es-1.0','Depresión y Ansiedad (PHQ-9 + GAD-7 · 16 ítems)',document.querySelectorAll('#csInstrument .cselect-opt')[1])">+ Crear evaluación</button>
+          <button class="btn btn-sm" style="min-height:40px;" onclick="openNewEvalModal(null,'phq-gad')">+ Crear evaluación</button>
           <a class="btn btn-ghost btn-sm" style="min-height:40px;" href="${PHQGAD_URL}recursos.html" target="_blank" rel="noopener noreferrer">Manual y ficha técnica ↗</a>
         </div>
       </div>
@@ -1713,6 +1729,21 @@ function renderMain() {
       </div>`;
   } else {
     const sortLblMap = { recent: "Recientes", responses: "Respuestas", name: "A–Z" };
+    const instLblMap = { all: "Todos los tests", "bf-es": "Big Five", "phq-gad": "Depresión y Ansiedad" };
+    const fams = new Set(baseList.map(s => instMeta(s.instrument_id).family));
+    if (fams.size < 2 && instFilter !== "all") instFilter = "all";
+    const instDropHtml = fams.size >= 2 ? `
+          <div id="evalInstDrop" class="csort">
+            <button type="button" class="csort-btn" aria-haspopup="listbox" aria-expanded="false" onclick="toggleDropById(event,'evalInstDrop')">
+              <span id="evalInstLbl">${instLblMap[instFilter] || "Todos los tests"}</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="csort-menu" role="listbox">
+              <button type="button" class="csort-opt ${instFilter==='all'?'active':''}" onclick="pickEvalInst('all')"><span>Todos los tests</span>${instFilter==='all'?'<span>✓</span>':''}</button>
+              <button type="button" class="csort-opt ${instFilter==='bf-es'?'active':''}" onclick="pickEvalInst('bf-es')"><span>Big Five (BF-ES)</span>${instFilter==='bf-es'?'<span>✓</span>':''}</button>
+              <button type="button" class="csort-opt ${instFilter==='phq-gad'?'active':''}" onclick="pickEvalInst('phq-gad')"><span>Depresión y Ansiedad</span>${instFilter==='phq-gad'?'<span>✓</span>':''}</button>
+            </div>
+          </div>` : "";
     bodyHtml = `
       <div class="filter-bar">
         <input id="evalSearchInp" type="search" value="${esc(searchRaw)}" placeholder="Buscar evaluación..." oninput="searchRaw=this.value;renderEvalRows();">
@@ -1720,8 +1751,9 @@ function renderMain() {
           <button class="pill-sm ${statusFilter==='all'?'active':''}" onclick="setEvalStatusFilter('all', this)">Todas</button>
           <button class="pill-sm ${statusFilter==='open'?'active':''}" onclick="setEvalStatusFilter('open', this)">Activas</button>
           <button class="pill-sm ${statusFilter==='paused'?'active':''}" onclick="setEvalStatusFilter('paused', this)">Cerradas</button>
+          ${instDropHtml}
           <div id="evalSortDrop" class="csort">
-            <button type="button" class="csort-btn" aria-haspopup="listbox" aria-expanded="false" onclick="toggleSortDrop(event)">
+            <button type="button" class="csort-btn" aria-haspopup="listbox" aria-expanded="false" onclick="toggleDropById(event,'evalSortDrop')">
               <span id="evalSortLbl">${sortLblMap[sortBy] || "Recientes"}</span>
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
             </button>
@@ -1760,43 +1792,51 @@ function renderMain() {
   if (baseList.length) renderEvalRows();
 }
 
-function toggleSortDrop(ev) {
+function toggleDropById(ev, id) {
   ev.stopPropagation();
-  const el = document.getElementById("evalSortDrop");
+  const el = document.getElementById(id);
   if (!el) return;
-  const on = el.classList.toggle("open");
-  const btn = el.querySelector(".csort-btn");
-  const menu = el.querySelector(".csort-menu");
-  if (btn) btn.setAttribute("aria-expanded", on ? "true" : "false");
-  if (on && btn && menu) {
-    const r = btn.getBoundingClientRect();
-    const mw = Math.max(menu.offsetWidth || 168, 168);
-    if (r.right - mw < 12) {
-      menu.style.left = "0";
-      menu.style.right = "auto";
-    } else {
-      menu.style.right = "0";
-      menu.style.left = "auto";
+  const wasOpen = el.classList.contains("open");
+  document.querySelectorAll(".csort.open").forEach(d => {
+    d.classList.remove("open");
+    const b = d.querySelector(".csort-btn");
+    if (b) b.setAttribute("aria-expanded", "false");
+  });
+  if (!wasOpen) {
+    el.classList.add("open");
+    const btn = el.querySelector(".csort-btn");
+    const menu = el.querySelector(".csort-menu");
+    if (btn) btn.setAttribute("aria-expanded", "true");
+    if (btn && menu) {
+      const r = btn.getBoundingClientRect();
+      const mw = Math.max(menu.offsetWidth || 168, 168);
+      if (r.right - mw < 12) {
+        menu.style.left = "0";
+        menu.style.right = "auto";
+      } else {
+        menu.style.right = "0";
+        menu.style.left = "auto";
+      }
     }
   }
 }
+function toggleSortDrop(ev) { toggleDropById(ev, "evalSortDrop"); }
+function pickEvalInst(val) {
+  instFilter = val;
+  renderMain();
+}
 function pickEvalSort(val, lbl) {
   sortBy = val;
-  const el = document.getElementById("evalSortDrop");
-  if (el) {
-    el.classList.remove("open");
-    const btn = el.querySelector(".csort-btn");
-    if (btn) btn.setAttribute("aria-expanded", "false");
-  }
   renderMain();
 }
 document.addEventListener("click", (e) => {
-  const sd = document.getElementById("evalSortDrop");
-  if (sd && !sd.contains(e.target)) {
-    sd.classList.remove("open");
-    const btn = sd.querySelector(".csort-btn");
-    if (btn) btn.setAttribute("aria-expanded", "false");
-  }
+  document.querySelectorAll(".csort.open").forEach(sd => {
+    if (!sd.contains(e.target)) {
+      sd.classList.remove("open");
+      const btn = sd.querySelector(".csort-btn");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+    }
+  });
 });
 
 let _atfProjId = null;
@@ -1905,6 +1945,7 @@ function renderEvalRows() {
     const isEffectivelyOpen = Boolean(s.is_open) && !isCompletedInd;
     if (statusFilter === "open" && !isEffectivelyOpen) return false;
     if (statusFilter === "paused" && isEffectivelyOpen) return false;
+    if (instFilter !== "all" && instMeta(s.instrument_id).family !== instFilter) return false;
     if (q && !(String(s.title || "").toLowerCase().includes(q) || String(s.code || "").toLowerCase().includes(q))) return false;
     return true;
   });
@@ -1931,8 +1972,8 @@ function renderEvalRows() {
     const isInd = /^IND-/i.test(s.code);
     const pid = isInd ? s.code.replace(/^IND-/i, "") : "";
     const partUrl = isInd
-      ? `${im.base}?estudio=${encodeURIComponent(s.code)}&pid=${encodeURIComponent(pid)}`
-      : `${im.base}?estudio=${encodeURIComponent(s.code)}`;
+      ? `${im.base}?estudio=${encodeURIComponent(s.code)}&pid=${encodeURIComponent(pid)}${im.modeParam}`
+      : `${im.base}?estudio=${encodeURIComponent(s.code)}${im.modeParam}`;
     const directUrl = `${partUrl}&${im.directParam}`;
     const panelUrl = `${im.base}?panel=${encodeURIComponent(s.code)}`;
     const pObj = s.project_id ? projMap[s.project_id] : null;
@@ -2038,16 +2079,63 @@ function closeModal(id, fromPop) {
   _ovReleaseHistory(fromPop);
 }
 
-function syncEvAdvLabel() {
-  const chk = document.getElementById("evShowRes");
-  const sum = document.getElementById("evAdvSum");
-  const note = document.getElementById("evShowResNote");
-  const on = Boolean(chk && chk.checked);
-  if (sum) sum.textContent = on ? "Opciones avanzadas (participantes verán resultados)" : "Opciones avanzadas";
-  if (note) note.style.color = on ? "#92400e" : "var(--muted)";
+function pickEvalFamily(fam, btn) {
+  const famEl = document.getElementById("evInstFamily");
+  if (famEl) famEl.value = fam;
+  const lbl = document.getElementById("csInstrumentLbl");
+  if (lbl) lbl.textContent = fam === "phq-gad" ? "Depresión y Ansiedad (PHQ-9 / GAD-7)" : "Test Big Five (BF-ES · 120 ítems)";
+  document.querySelectorAll("#csInstrument .cselect-opt").forEach(o => {
+    o.classList.toggle("active", o.dataset.family === fam || (btn && o === btn));
+  });
+  document.getElementById("csInstrument")?.classList.remove("open");
+  const subWrap = document.getElementById("evPhqSubWrap");
+  if (subWrap) subWrap.style.display = fam === "phq-gad" ? "block" : "none";
+  syncEvalInstrument();
 }
 
-function resetEvalModalForm() {
+function pickPhqSub(val, btn) {
+  const subEl = document.getElementById("evPhqSub");
+  if (subEl) subEl.value = val;
+  document.querySelectorAll("#evPhqSubGrid .seg-opt").forEach(b => b.classList.toggle("active", b.dataset.v === val || (btn && b === btn)));
+  if (val !== "phq-gad-es-1.0") {
+    const p8 = document.getElementById("evPhq8Mode");
+    if (p8) p8.checked = false;
+  }
+  syncEvalInstrument();
+}
+
+function syncEvalInstrument() {
+  const fam = document.getElementById("evInstFamily")?.value || "bf-es";
+  const sub = document.getElementById("evPhqSub")?.value || "phq-gad-es-1.0";
+  const phq8Wrap = document.getElementById("evPhq8OptWrap");
+  const phq8Chk = document.getElementById("evPhq8Mode");
+  const allowPhq8 = (fam === "phq-gad" && sub === "phq-gad-es-1.0" && evalTab === "group");
+  if (phq8Wrap) phq8Wrap.style.display = allowPhq8 ? "block" : "none";
+  if (!allowPhq8 && phq8Chk) phq8Chk.checked = false;
+  let finalId = "bf-es-1.3";
+  if (fam === "phq-gad") {
+    finalId = (allowPhq8 && phq8Chk && phq8Chk.checked) ? "phq8-gad7-es-1.0" : sub;
+  }
+  const hid = document.getElementById("evInstrument");
+  if (hid) hid.value = finalId;
+  syncEvAdvLabel();
+}
+
+function syncEvAdvLabel() {
+  const chk = document.getElementById("evShowRes");
+  const p8 = document.getElementById("evPhq8Mode");
+  const sum = document.getElementById("evAdvSum");
+  const note = document.getElementById("evShowResNote");
+  const showOn = Boolean(chk && chk.checked);
+  const p8On = Boolean(p8 && p8.checked && document.getElementById("evPhq8OptWrap")?.style.display !== "none");
+  const tags = [];
+  if (showOn) tags.push("resultados visibles");
+  if (p8On) tags.push("modo PHQ-8 sin ítem 9");
+  if (sum) sum.textContent = tags.length ? `Opciones avanzadas (${tags.join(" · ")})` : "Opciones avanzadas";
+  if (note) note.style.color = showOn ? "#92400e" : "var(--muted)";
+}
+
+function resetEvalModalForm(defaultFamily) {
   document.getElementById("evFormStep").style.display = "block";
   document.getElementById("evReadyStep").style.display = "none";
   document.getElementById("evErr").textContent = "";
@@ -2055,16 +2143,19 @@ function resetEvalModalForm() {
   const oth = document.getElementById("evPurposeOther");
   if (oth) { oth.value = ""; oth.style.display = "none"; }
   document.getElementById("evShowRes").checked = false;
+  const p8 = document.getElementById("evPhq8Mode");
+  if (p8) p8.checked = false;
   const adv = document.getElementById("evAdvOpts");
   if (adv) adv.open = false;
-  syncEvAdvLabel();
+  pickPhqSub("phq-gad-es-1.0");
+  pickEvalFamily(defaultFamily === "phq-gad" ? "phq-gad" : "bf-es");
   document.getElementById("evCreateBtn").textContent = "Crear enlace";
   document.getElementById("inlineFolderBox").style.display = "none";
 }
 
-function openNewEvalModal(forcedTab) {
+function openNewEvalModal(forcedTab, forcedFamily) {
   if (!state) return;
-  resetEvalModalForm();
+  resetEvalModalForm(forcedFamily);
   populateFolderCSelect("csEvProj", "csEvProjMenu", "csEvProjLbl", "evProj", currentProjectId);
   const curProj = currentProjectId ? state?.projects?.find(p => p.id === currentProjectId) : null;
   const defaultTab = forcedTab || (curProj && curProj.category !== "clinica" ? "group" : "one");
@@ -2084,6 +2175,7 @@ function setEvalTab(t) {
   document.getElementById("evErr").textContent = "";
   document.getElementById("evNameLbl").textContent = t === "one" ? "Código o iniciales" : "Nombre del grupo";
   document.getElementById("evName").placeholder = t === "one" ? "Ej. PAC-01" : "Ej. Ventas-2026";
+  syncEvalInstrument();
 }
 
 async function createSuiteStudy() {
@@ -2095,6 +2187,7 @@ async function createSuiteStudy() {
   if (raw.length < minLen) { err.textContent = `Escribe un código o nombre de al menos ${minLen} caracteres.`; return; }
   btn.disabled = true; btn.textContent = "Creando...";
   try {
+    syncEvalInstrument();
     const project_id = document.getElementById("evProj").value || null;
     const instrument_id = document.getElementById("evInstrument").value || "bf-es-1.3";
     const im = instMeta(instrument_id);
@@ -2106,8 +2199,8 @@ async function createSuiteStudy() {
     const data = await api("/api/studies", { method: "POST", body: JSON.stringify(payload) });
     const cleanPid = evalTab === "one" ? data.code.replace(/^IND-/i, "") : "";
     const partUrl = evalTab === "one"
-      ? `${im.base}?estudio=${encodeURIComponent(data.code)}&pid=${encodeURIComponent(cleanPid)}`
-      : `${im.base}?estudio=${encodeURIComponent(data.code)}`;
+      ? `${im.base}?estudio=${encodeURIComponent(data.code)}&pid=${encodeURIComponent(cleanPid)}${im.modeParam}`
+      : `${im.base}?estudio=${encodeURIComponent(data.code)}${im.modeParam}`;
     const panelUrl = `${im.base}?panel=${encodeURIComponent(data.code)}`;
     const waUrl = `https://wa.me/?text=${encodeURIComponent(`Hola, te comparto el enlace para completar la evaluación de ${im.name} (${im.dur}, confidencial y anónima): ${partUrl}`)}`;
     document.getElementById("evCreatedUrl").textContent = partUrl;

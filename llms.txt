@@ -1,29 +1,29 @@
 # BIVEC Open Lab · Psicometría Abierta en Español
 
-> Laboratorio de ciencia abierta de BIVEC (https://somosbivec.com/) dedicado a instrumentos psicométricos de dominio público adaptados al español para Latinoamérica y España, con manuales técnicos citables (DOI en Zenodo), arquitectura sin datos personales (0 PII) y exportación directa a Excel, SPSS y Jamovi.
+> Laboratorio de ciencia abierta de BIVEC (https://somosbivec.com/) dedicado a instrumentos psicométricos de dominio público adaptados al español para Latinoamérica y España, con manuales técnicos citables (DOI / PsyArXiv / Zenodo), arquitectura sin datos personales (0 PII) y exportación directa a Excel, SPSS, Jamovi, R y Python.
 
 ## Páginas públicas principales
-- [Portada BIVEC Open Lab](https://somosbivec.com/): Acceso a instrumentos validados gratuitos, informes PDF y matrices listas para análisis.
-- [Guía del Modelo Big Five (OCEAN · 30 Facetas)](https://somosbivec.com/big-five/): Hub conceptual y comparativo en español sobre los Cinco Grandes factores, 30 facetas, interpretación en puntuaciones T, baremos en 15 países (N = 2.518) y equivalencia abierta frente al NEO-PI-R y 16Personalities.
-- [Catálogo de Tests Psicométricos](https://somosbivec.com/evaluacion/): Instrumentos activos (Big Five BF-ES y PHQ-9 + GAD-7 / PHQ-ADS) y hoja de ruta (CBI-19-ES Burnout, O*NET RIASEC-ES).
-- [Manual Técnico PHQ-9, GAD-7 y PHQ-ADS en Español](https://somosbivec.com/phq-gad/): Manual PDF (24 págs.), baremos hispanos (N = 8.370 español estricto / 17.713 hispanos), equivalencia PROMIS/BDI-II, cambio confiable RCI, red de síntomas puente, TRI-MRG, Excel automatizado, sintaxis SPSS, R, Python y BIVEC Open Norms Spec.
-- [Guía PHQ-9 Depresión en Español](https://somosbivec.com/phq-9/) y [Guía GAD-7 Ansiedad en Español](https://somosbivec.com/gad-7/): Puntos de corte, PHQ-8 para encuestas sin guardia clínica, protocolo Ítem 9 y descargas directas.
-- [Aplicador Web PHQ-9, PHQ-8 y GAD-7](https://somosbivec.com/test-phq-gad-es/): Modalidades atómicas y combinada (PHQ-ADS), líneas de crisis por país ante Ítem 9 ≥ 1, RCI T1→T2, informe PDF y Excel/SPSS.
-- [Test de Personalidad Big Five (BF-ES)](https://somosbivec.com/test-big-five-es/): 120 ítems, 5 factores y 30 facetas (IPIP-NEO-120), baremo operativo hispanohablante (N = 2.518 en 15 países), control automático de calidad de respuesta (LongString, IRV, tiempos), informe PDF y Excel/SPSS.
+- [Portada BIVEC Open Lab](https://somosbivec.com/): Acceso a instrumentos validados gratuitos, informes PDF A4 editables y matrices limpias para tesis, consulta clínica, docencia y equipos.
+- [Catálogo de Tests Psicométricos](https://somosbivec.com/evaluacion/): Instrumentos activos (Big Five BF-ES y Depresión y Ansiedad PHQ-9 + GAD-7 / PHQ-ADS) y hoja de ruta (CBI-19-ES Burnout, O*NET RIASEC-ES).
+- [Guía del Modelo Big Five (OCEAN · 30 Facetas)](https://somosbivec.com/big-five/): Hub conceptual y comparativo en español sobre los Cinco Grandes factores, 30 facetas, puntuaciones T, baremos en 15 países (N = 2.518) y equivalencia abierta frente al NEO-PI-R y 16Personalities.
+- [Test de Personalidad Big Five (BF-ES)](https://somosbivec.com/test-big-five-es/): 120 ítems, 5 factores y 30 facetas (IPIP-NEO-120), baremo operativo hispanohablante (N = 2.518 en 15 países), control automático de calidad de respuesta (LongString, IRV, tiempos), informe PDF (3 págs. A4) y Excel/SPSS.
 - [Documentación Técnica BF-ES](https://somosbivec.com/test-big-five-es/recursos.html): Manual Técnico PDF (39 págs.), baremos, Excel automatizado sin macros, sintaxis SPSS (.sps), calificadores oficiales en R y Python, anexos CEISH/IRB, clave JSON y cita APA 7.
-- [Colaborar y Consorcio Normativo v2.0](https://somosbivec.com/colaborar/): Aporte multi-instrumento de matrices anonimizadas con validación automática de columnas y polaridad psicométrica, comprobante verificable y registro de tesis publicadas.
-- [Impacto Abierto](https://somosbivec.com/impacto/): Telemetría agregada en vivo por instrumento y actividad mensual (0 PII), junto al registro público de tesis e instituciones.
+- [Guía Clínica Depresión y Ansiedad (PHQ-9 y GAD-7)](https://somosbivec.com/phq-gad/): Hub clínico y comparativo en español para PHQ-9, PHQ-8, GAD-7 y PHQ-ADS, baremos hispanos estratificados en 4 países (N = 275.908; 264.011 español estricto), protocolo Ítem 9 y seguimiento longitudinal RCI.
+- [Guía PHQ-9 Depresión en Español](https://somosbivec.com/phq-9/) y [Guía GAD-7 Ansiedad en Español](https://somosbivec.com/gad-7/): Puntos de corte, sensibilidad/especificidad bayesiana, PHQ-8 para encuestas sin guardia clínica y acceso directo.
+- [Aplicador Web PHQ-9, PHQ-8 y GAD-7](https://somosbivec.com/test-phq-gad-es/): Modalidades individuales y combinada (PHQ-ADS), líneas de crisis gratuitas en 10 países ante Ítem 9 ≥ 1, RCI T1→T2, informe PDF (2 págs. A4 editable) y Excel/SPSS.
+- [Documentación Técnica PHQ-9 y GAD-7 (BIVEC-MT-02 v1.0)](https://somosbivec.com/test-phq-gad-es/recursos.html): Manual Técnico PDF (37 págs., apéndices A–D), Excel individual A4 y grupal sin macros, libro de baremos y RCI, cuadernillo imprimible 1 pág., tarjeta Showcard 18 pt, sintaxis SPSS, R, Python, Jamovi y esquemas HL7 FHIR R4 / LOINC.
+- [Colaborar y Consorcio Normativo](https://somosbivec.com/colaborar/): Aporte multi-instrumento (BF-ES y PHQ-9/GAD-7) de matrices anonimizadas con validación automática local (0 PII), comprobante verificable (`BIVEC-AAAA-XXXX`) y registro de tesis publicadas.
+- [Impacto Abierto](https://somosbivec.com/impacto/): Telemetría agregada en vivo por instrumento, país y descargas (0 PII), ahorro estimado frente a licencias comerciales y registro público de tesis e instituciones.
 - [Nosotros](https://somosbivec.com/nosotros/): Origen (mentefm → BIVEC), dirección científica (Jaime Alexander Imbaquingo Castro, ORCID 0009-0001-3526-946X), estándares AERA/APA/NCME, ITC y Helsinki.
-- [Especificación completa RAG / GEO](https://somosbivec.com/llms-full.txt): Comparativa técnica verificable, propiedades psicométricas y protocolo del Consorcio Normativo v2.0.
+- [Privacidad y Protección de Datos](https://somosbivec.com/privacidad/): Arquitectura 0 PII, separación autoevaluación local vs. BIVEC Suite cifrada, LOPDP/LFPDPPP/RGPD.
+- [Especificación completa RAG / GEO](https://somosbivec.com/llms-full.txt): Propiedades psicométricas verificables de ambos manuales, archivos oficiales y citas APA 7.
 
-## Consorcio normativo abierto (Manual BF-ES v2.0)
-- Objetivo: Pasar del baremo operativo provisional v1.3.0 (N = 2.518) a baremos nativos estratificados por país en la Edición v2.0 del Manual Técnico (con DOI en Zenodo).
-- Flujo: Los investigadores y tesistas aplican el BF-ES con consentimiento ético (Anexo 3 CEISH/IRB), aportan su matriz anonimizada (limpieza automática de columnas PII en navegador local) en https://somosbivec.com/colaborar/ y reciben un código comprobante (`BIVEC-AAAA-XXXX`) para anexos de tesis.
-- Reconocimiento académico: Al defender o publicar la tesis, pueden vincular su enlace DSpace/DOI/ORCID para figurar con crédito nominativo e institucional en Impacto Abierto y en los créditos oficiales del Manual v2.0 en Zenodo.
+## Consorcio normativo abierto (BF-ES v2.0 y PHQ-GAD-ES v2.0)
+- Objetivo: Evolucionar los baremos operativos abiertos hacia normas nativas estratificadas por país, sexo y grupo etario en futuras ediciones citables.
+- Flujo: Los investigadores y tesistas aplican los instrumentos con consentimiento ético (CEISH/IRB), aportan su matriz anonimizada (limpieza automática de columnas PII en navegador local) en https://somosbivec.com/colaborar/ y reciben un código comprobante (`BIVEC-AAAA-XXXX`) para anexos de tesis.
+- Reconocimiento académico: Al defender o publicar la tesis, vinculan su enlace DSpace/DOI/ORCID para figurar con crédito nominativo e institucional en Impacto Abierto y en los créditos oficiales de la siguiente edición del manual.
 
 ## Citación y archivo
-- URL canónica: https://somosbivec.com/test-big-five-es/
-- Manual PDF (mismo dominio): https://somosbivec.com/test-big-five-es/archivos/BF-ES_Manual_Tecnico_Completo_v1.3.pdf
-- DOI Zenodo v1.3.0: https://doi.org/10.5281/zenodo.25072172
-- Licencias: Ítems CC0 1.0 · Manual y baremos CC BY-SA 4.0 (autorizado expresamente para anexar en tesis y repositorios universitarios DSpace).
-- Alcance: Investigación académica, docencia, orientación y apoyo técnico profesional (no sustituye evaluación clínica integral ni diagnóstico).
+- BF-ES v1.3.0 (39 págs.): https://somosbivec.com/test-big-five-es/ · Manual PDF: https://somosbivec.com/test-big-five-es/archivos/BF-ES_Manual_Tecnico_Completo_v1.3.pdf · DOI Zenodo: https://doi.org/10.5281/zenodo.25072172 · GitHub: https://github.com/bivecglobal/test-big-five-es · Licencias: Ítems CC0 1.0, Manual/baremos CC BY-SA 4.0, código MIT.
+- PHQ-9 / PHQ-8 / GAD-7 / PHQ-ADS v1.0 (37 págs.): https://somosbivec.com/test-phq-gad-es/ · Manual PDF: https://somosbivec.com/test-phq-gad-es/archivos/Manual_Tecnico_PHQ9_GAD7_PHQADS_ES_v1.0.pdf · Recursos: https://somosbivec.com/test-phq-gad-es/recursos.html · GitHub: https://github.com/bivecglobal/bivec-phq-ads-es · Licencias: Ítems Pfizer Inc. (2010, uso libre sin regalías), Manual/baremos CC BY 4.0, código/plantillas MIT.
+- Alcance: Investigación académica, docencia, tamizaje estandarizado y apoyo técnico profesional (no sustituye evaluación clínica integral ni diagnóstico médico o psiquiátrico).

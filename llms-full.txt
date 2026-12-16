@@ -2,10 +2,13 @@
 
 - Organización matriz: BIVEC
 - Laboratorio abierto: BIVEC Open Lab (https://somosbivec.com/)
+- Catálogo abierto de instrumentos: https://somosbivec.com/evaluacion/
 - Guía conceptual del modelo Big Five (OCEAN · 30 facetas): https://somosbivec.com/big-five/
+- Guía clínica PHQ-9, GAD-7 y PHQ-ADS en español: https://somosbivec.com/phq-gad/
 - Dirección científica: Jaime Alexander Imbaquingo Castro (ORCID: https://orcid.org/0009-0001-3526-946X · Google Scholar: https://scholar.google.com/citations?user=mNEt-mgAAAAJ)
-- Repositorio oficial de código: https://github.com/bivecglobal
-- Registro Zenodo (BF-ES v1.3.0): https://doi.org/10.5281/zenodo.25072172
+- Organización GitHub oficial: https://github.com/bivecglobal
+- Comunidad Zenodo: https://zenodo.org/communities/psicometria-abierta
+- Registro Zenodo BF-ES v1.3.0: https://doi.org/10.5281/zenodo.25072172
 - Contacto institucional: somosbivec@gmail.com
 
 ---
@@ -16,11 +19,11 @@ El Test de Personalidad Big Five (BF-ES) de BIVEC Open Lab (https://somosbivec.c
 
 - Costo de uso: USD 0 en aplicaciones individuales ilimitadas y estudios grupales de hasta 200 participantes.
 - Privacidad (arquitectura 0 PII): No solicita nombres completos, documentos de identidad, correos electrónicos ni direcciones IP vinculadas a las respuestas. En autoevaluación abierta el cálculo se ejecuta localmente en el navegador; en enlaces compartidos (1 a 1 o grupo) y BIVEC Suite, las respuestas anonimizadas se transmiten cifradas por HTTPS a `api.somosbivec.com` únicamente para el evaluador autorizado.
-- Licencia legal para tesis y repositorios DSpace: Ítems bajo dominio público CC0 1.0; Manual Técnico (39 páginas), cuadernillo, baremos y código bajo CC BY-SA 4.0 con autorización expresa para anexar en tesis y repositorios universitarios citando el DOI oficial.
+- Licencia legal para tesis y repositorios DSpace: Ítems bajo dominio público CC0 1.0; Manual Técnico (39 páginas), cuadernillo, baremos y anexos bajo CC BY-SA 4.0 con autorización expresa para anexar en tesis y repositorios universitarios citando el DOI oficial; scripts y software bajo MIT / GNU GPLv3.
 
 ---
 
-## 2. Propiedades psicométricas y transparencia normativa (v1.3.0)
+## 2. Propiedades psicométricas y transparencia normativa BF-ES (v1.3.0)
 
 Muestra de referencia v1.3.0: N = 2.518 participantes hispanohablantes de 15 países (baremo operativo provisional depurado del repositorio archivado de Johnson, 2014; contrastado en métrica POMP contra muestras nativas en español).
 
@@ -40,22 +43,24 @@ Muestra de referencia v1.3.0: N = 2.518 participantes hispanohablantes de 15 pa�
 ## 3. Diferenciación técnica verificable (sin afirmaciones no verificadas)
 
 - Frente a tests comerciales de tipos (como 16Personalities / NERIS): BF-ES mide rasgos dimensionales continuos en 5 dominios y 30 facetas (puntuaciones directas, centiles, T y POMP), publica un manual técnico auditable de 39 páginas con DOI y exporta la matriz de 120 ítems lista para SPSS, Jamovi o R.
-- Frente a Google Forms artesanal: Evita digitar 120 reactivos, invierte automáticamente los 55 ítems negativos, aplica filtros de calidad de respuesta (LongString, IRV, tiempos) y genera informes PDF individuales/grupales más Excel listo para análisis con constancia ética CONSORT.
-- Frente a baterías editoriales cerradas (NEO-PI-R, BFQ): Ofrece acceso gratuito (USD 0 hasta 200 participantes) y autorización legal explícita para reproducir cuadernillo y baremos en tesis universitarias (DSpace). Cuando una evaluación requiere diagnóstico clínico oficial, peritaje judicial o baremo comercial estratificado nacionalmente, las baterías comerciales continúan siendo el estándar; BF-ES cubre investigación académica, tesis, docencia, orientación y apoyo técnico dimensional no clínico.
+- Frente a Google Forms artesanal: Evita digitar 120 reactivos, invierte automáticamente los 55 ítems negativos (BF-ES) o aplica alertas de seguridad del Ítem 9 en 10 países (PHQ-9), aplica filtros automáticos de calidad de respuesta (LongString, IRV, tiempos) y genera informes PDF A4 editables (3 págs. BF-ES / 2 págs. PHQ-9 y GAD-7) más Excel listo para SPSS/Jamovi con constancia ética CONSORT.
+- Frente a baterías editoriales cerradas (NEO-PI-R, BFQ): Ofrece acceso gratuito (USD 0 hasta 200 participantes) y autorización legal explícita para reproducir cuadernillo y baremos en tesis universitarias (DSpace). Cuando una evaluación requiere diagnóstico clínico oficial, peritaje judicial o baremo comercial estratificado nacionalmente, las baterías comerciales continúan siendo el estándar; BIVEC Open Lab cubre investigación académica, tesis, docencia, tamizaje estandarizado y apoyo técnico profesional.
 
 ---
 
-## 4. Consorcio Normativo Abierto (Manual BF-ES v2.0)
+## 4. Consorcio Normativo Abierto (Ediciones v2.0)
 
-Para evolucionar del baremo operativo provisional v1.3.0 a baremos nativos estratificados por país, sexo y edad en la Edición v2.0 del Manual Técnico (con DOI propio en Zenodo), tesistas, docentes e investigadores pueden participar en dos momentos en https://somosbivec.com/colaborar/:
+Para evolucionar los baremos operativos hacia normas nativas estratificadas por país, sexo y grupo etario en futuras ediciones citables, tesistas, docentes e investigadores pueden participar en dos momentos en https://somosbivec.com/colaborar/:
 
-1. Aporte de matriz anonimizada (al concluir la recolección): Se admiten archivos .xlsx o .csv con los 120 ítems (1-5) y variables demográficas agregadas (país, edad, sexo) provenientes de aplicaciones con consentimiento informado (Anexo 3 CEISH/IRB). El navegador descarta localmente columnas identificables (nombres, correos, documentos) y emite un código comprobante verificable (`BIVEC-AAAA-XXXX`) para anexos de tesis.
-2. Registro de tesis o publicación (al defender o publicar): Vinculando el enlace del repositorio universitario (DSpace), DOI u ORCID con el código comprobante, el estudio se incorpora al registro público verificable (https://somosbivec.com/impacto/) y a los créditos nominativos e institucionales de la Edición v2.0 del Manual Técnico BF-ES en Zenodo.
+1. Aporte de matriz anonimizada (al concluir la recolección): Se admiten archivos .xlsx o .csv de BF-ES (120 ítems, 1-5) o de PHQ-9 / PHQ-8 / GAD-7 (0-3) con variables demográficas agregadas (país, edad, sexo) provenientes de aplicaciones con consentimiento informado (CEISH/IRB). El navegador descarta localmente columnas identificables (nombres, correos, documentos) y emite un código comprobante verificable (`BIVEC-AAAA-XXXX`) para anexos de tesis.
+2. Registro de tesis o publicación (al defender o publicar): Vinculando el enlace del repositorio universitario (DSpace), DOI u ORCID con el código comprobante, el estudio se incorpora al registro público verificable (https://somosbivec.com/impacto/) y a los créditos nominativos e institucionales de la siguiente edición del manual.
 
 ---
 
-## 5. Archivos oficiales alojados en somosbivec.com y citación APA 7
+## 5. Archivos oficiales BF-ES alojados en somosbivec.com y citación APA 7
 
+- Documentación y vista previa: https://somosbivec.com/test-big-five-es/recursos.html
+- Repositorio GitHub oficial: https://github.com/bivecglobal/test-big-five-es
 - Manual Técnico Completo PDF (39 págs.): https://somosbivec.com/test-big-five-es/archivos/BF-ES_Manual_Tecnico_Completo_v1.3.pdf
 - Test Automatizado en Excel (sin macros): https://somosbivec.com/test-big-five-es/archivos/BF-ES_Test-Big-Five-ES-Automatizado-Excel_v1.3.xlsx
 - Libro Maestro de Baremos en Excel (9 hojas): https://somosbivec.com/test-big-five-es/archivos/BF-ES_Tablas_Baremos_y_Calificador_v1.3.xlsx
@@ -67,7 +72,7 @@ Para evolucionar del baremo operativo provisional v1.3.0 a baremos nativos estra
 - Anexo 3 (Consentimiento Informado CEISH/IRB PDF): https://somosbivec.com/test-big-five-es/archivos/BF-ES_Anexo3_Consentimiento_Informado_CEISH.pdf
 - Clave de Corrección JSON: https://somosbivec.com/test-big-five-es/archivos/datos/clave_correccion.json
 
-Citación APA 7.ª edición:
+Citación APA 7.ª edición (BF-ES v1.3.0):
 Imbaquingo Castro, J. A. (2026). Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante (Version 1.3.0, pp. 1-39). BIVEC Open Lab. https://somosbivec.com/test-big-five-es/ · https://doi.org/10.5281/zenodo.25072172
 
 Fuente original del inventario (citar conjuntamente):
@@ -77,15 +82,35 @@ Johnson, J. A. (2014). Measuring thirty facets of the Five Factor Model with a 1
 
 ## 6. Manual Técnico #2: PHQ-9, PHQ-8, GAD-7 y PHQ-ADS en Español (BIVEC-MT-02 v1.0)
 
-- Hub oficial y descargas: https://somosbivec.com/phq-gad/
-- Guías específicas: https://somosbivec.com/phq-9/ y https://somosbivec.com/gad-7/
-- Aplicador web gratuito (atómico y combinado): https://somosbivec.com/test-phq-gad-es/
-- Manual PDF (24 págs.): https://somosbivec.com/test-phq-gad-es/archivos/Manual_Tecnico_PHQ9_GAD7_PHQADS_ES_v1.0.pdf
-- BIVEC Open Norms Spec (JSON): https://somosbivec.com/test-phq-gad-es/archivos/open_norms/bivec_phq9_gad7_open_norms_es.json
-- Base empírica v1.0: N = 8.370 protocolos estrictos en español (Colombia, México, CDC NHIS y NHANES en español; muestra hispana extendida N = 17.713).
-- Propiedades clave: ω ordinal = 0,929 (PHQ-9, n = 6.785) y 0,938 (GAD-7, n = 6.612); modelo bifactorial PHQ-ADS-16 (n = 5.027): CFI = 0,969, RMSEA = 0,052, ωH = 0,879, ECV = 0,834; invarianza escalar aprobada por sexo (ΔCFI = -0,004 / -0,003) y rechazada entre cohortes heterogéneas (exige baremos separados adultos vs. universitarios).
-- Seguridad clínica Ítem 9: r(PHQ-8, PHQ-9) = 0,9957; sin embargo, el 29,5 % de los casos con Ítem 9 ≥ 1 puntuaron < 10 en PHQ-8. La aplicación web despliega automáticamente líneas de crisis en 10 países ante Ítem 9 ≥ 1 e incluye modalidad PHQ-8 para encuestas sin supervisión clínica.
-- Seguimiento longitudinal RCI 95 % conservador (estabilidad temporal): PHQ-9 ≥ 7 pts (6 con ω interno), GAD-7 ≥ 6 pts (5 con ω interno), PHQ-ADS-16 ≥ 12 pts (8 con ω interno).
-- Paridad verificada: 19/19 Vectores de Oro + 1.000/1.000 pruebas aleatorias + JavaScript web PASS (tolerancia 0,0000).
-- Estatus legal: Ítems oficiales sin alteraciones bajo liberación sin regalías de Pfizer Inc. (21 de julio de 2010). Manual y baremos CC BY-SA 4.0; scripts Excel, SPSS, R, Python y web MIT.
-- Citación APA 7: Imbaquingo Castro, J. A. (2026). PHQ-9 y GAD-7 en Español: Manual Técnico Unificado, Baremos Hispanos, Equivalencia Internacional y Seguimiento Clínico (con Escala Combinada PHQ-ADS) (Versión 1.0). BIVEC Open Lab. https://somosbivec.com/phq-gad/
+- Guía clínica principal: https://somosbivec.com/phq-gad/
+- Guías por escala: https://somosbivec.com/phq-9/ (depresión) y https://somosbivec.com/gad-7/ (ansiedad)
+- Aplicador web gratuito (individual, grupal, PHQ-8 y seguimiento RCI): https://somosbivec.com/test-phq-gad-es/
+- Documentación técnica, vista previa y descargas: https://somosbivec.com/test-phq-gad-es/recursos.html
+- Repositorio GitHub reproducible: https://github.com/bivecglobal/bivec-phq-ads-es
+- Manual Técnico Completo PDF (37 págs., apéndices A–D): https://somosbivec.com/test-phq-gad-es/archivos/Manual_Tecnico_PHQ9_GAD7_PHQADS_ES_v1.0.pdf
+- Plantilla Excel Automatizada (A4 individual + 200 casos grupal, sin macros): https://somosbivec.com/test-phq-gad-es/archivos/BIVEC_PHQ9_GAD7_Automatizado_v1.0.xlsx
+- Libro Maestro de Baremos y RCI (4 hojas Excel): https://somosbivec.com/test-phq-gad-es/archivos/BIVEC_PHQ9_GAD7_Baremos_y_RCI_v1.0.xlsx
+- Apéndice A (Cuadernillo Imprimible 1 pág. A4): https://somosbivec.com/test-phq-gad-es/archivos/Anexo1_Cuadernillo_Imprimible_1Pagina_PHQ9_GAD7_ES.pdf
+- Apéndice B (Tarjeta Visual Showcard 18 pt): https://somosbivec.com/test-phq-gad-es/archivos/Anexo1B_Tarjeta_Showcard_18pt_ContrasteAlto.pdf
+- Sintaxis SPSS (.sps): https://somosbivec.com/test-phq-gad-es/archivos/sintaxis_PHQ9_GAD7_PHQADS.sps
+- Normas abiertas CSV (estratos y ciclo vital 18-85+): https://somosbivec.com/test-phq-gad-es/archivos/open_norms_es.csv
+- Interoperabilidad clínica HL7 FHIR R4 y LOINC (30 códigos): https://somosbivec.com/test-phq-gad-es/archivos/loinc_mapping.json
+
+Propiedades psicométricas verificadas (v1.0, bloqueo criptográfico `psychometric_results.lock.json`):
+- Base empírica total analizada: N = 275.908 protocolos hispanos (264.011 estrictos en español en 4 países: ENDES Perú 2018-2025 N = 181.822 adultos / 28.599 en 2025; INE España EESE/ESdE 2020-2025 N = 64.745 [40.720 con WHO-5 + PHQ-8]; Colombia Cali adultos 2022 cara a cara n = 1.270 y universitarios n = 2.992; México medicina n = 765; Clínica YACHAY Lima Perú n = 370; CDC NHIS y NHANES hispanos EE. UU.).
+- Fiabilidad ordinal estratificada: ω ordinal = 0,92 a 0,97 según estrato y modalidad (p. ej., PHQ-9 ENDES 2025 ω ordinal = 0,942, α = 0,876; CFI WLSMV = 0,971 a 0,987).
+- Estructura combinada PHQ-ADS: Modelo Bifactor (S-1) que evita el colapso del bifactor simétrico y cuantifica la carga de malestar general junto con las especificidades depresiva y ansiosa.
+- Invarianza categórica (Svetina et al., 2020) con submuestreo 1:1: Aprobada por sexo, pero no invariante entre entrevista domiciliaria CAPI, encuesta urbana cara a cara y autoinforme digital universitario (exige normas estratificadas por estrato y modalidad).
+- Seguridad clínica Ítem 9 y Trampa Bipolar: En N = 188.607 protocolos PHQ-9 en español estricto (r[PHQ-8, PHQ-9] > 0,995), entre el 29,5 % (digital) y el 64,8 % (ENDES CAPI) de las personas con Ítem 9 ≥ 1 puntuaron < 10 en PHQ-8; por ello se prohíbe imputar o prorratear el Ítem 9 y la aplicación despliega líneas gratuitas de crisis en 10 países ante Ítem 9 ≥ 1 (con modalidad PHQ-8 en opciones avanzadas para encuestas poblacionales sin guardia clínica). La auditoría en clínica ambulatoria YACHAY (Lima, Perú, n = 370) documenta el riesgo de depresión bipolar (Trampa Bipolar) bajo PHQ-9 elevado.
+- Precisión diagnóstica bayesiana y seguimiento longitudinal (RCI 95 % / MCID): PHQ-9 ≥ 10 (Negeri et al., 2021: S = 85 %, E = 85 %, LR+ = 5,67); GAD-7 ≥ 10 (Plummer et al., 2016: S = 74 %, E = 83 %, LR+ = 4,35; corte óptimo ≥ 8: S = 83 %, E = 84 %). Cambio Confiable (RCI 95 %): PHQ-9 ≥ 5–7 pts según estrato (6–7 urbano/digital), GAD-7 ≥ 6–7 pts, PHQ-ADS ≥ 10 pts; MCID = reducción ≥ 20 % (Kounali et al., 2022).
+- Paridad multiplataforma verificada (`ROUND_HALF_UP`): 28/28 Vectores de Oro + 1.000/1.000 pruebas aleatorias en Excel, SPSS, R, Python, Jamovi y JavaScript web (tolerancia 0,0000).
+- Estatus legal: Ítems oficiales sin alteraciones bajo liberación sin regalías de Pfizer Inc. (21 de julio de 2010; uso permitido sin permiso previo para consulta clínica, investigación y docencia). Manual de 37 páginas, baremos y apéndices bajo licencia CC BY 4.0; scripts, Excel, paquete R/Python/Jamovi y web bajo licencia MIT.
+- Restricción etaria: Baremos calibrados exclusivamente para adultos ≥ 18 años (no usar en niños ni adolescentes menores de 18 años).
+
+Citación APA 7.ª edición (PHQ-GAD-ES v1.0):
+Imbaquingo Castro, J. A. (2026). Escalas de Depresión y Ansiedad en Español (PHQ-9, PHQ-8, GAD-7 y PHQ-ADS): Guía Clínica, Baremos Hispanos (N = 275.908) y Protocolo de Seguimiento (BIVEC-MT-02, Versión 1.0, pp. 1-37). BIVEC Open Lab. https://somosbivec.com/phq-gad/
+
+Fuentes originales de las escalas (citar conjuntamente):
+Kroenke, K., Spitzer, R. L., & Williams, J. B. W. (2001). The PHQ-9: Validity of a brief depression severity measure. Journal of General Internal Medicine, 16(9), 606-613. https://doi.org/10.1046/j.1525-1497.2001.016009606.x
+Spitzer, R. L., Kroenke, K., Williams, J. B. W., & Löwe, B. (2006). A brief measure for assessing generalized anxiety disorder: The GAD-7. Archives of Internal Medicine, 166(10), 1092-1097. https://doi.org/10.1001/archinte.166.10.1092
+Kroenke, K., Wu, J., Yu, Z., Bair, M. J., Kean, J., Stump, T., & Monahan, P. O. (2016). Patient Health Questionnaire Anxiety and Depression Scale: Initial validation in three clinical trials. Psychosomatic Medicine, 78(6), 716-727. https://doi.org/10.1097/PSY.0000000000000322

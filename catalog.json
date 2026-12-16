@@ -1,7 +1,7 @@
 {
   "organization": "BIVEC Open Lab",
   "parent_brand": "BIVEC",
-  "updated": "2026-12-12",
+  "updated": "2026-12-15",
   "orcid": "https://orcid.org/0009-0001-3526-946X",
   "github": "https://github.com/bivecglobal",
   "zenodo_community": "https://zenodo.org/communities/psicometria-abierta",
@@ -26,15 +26,47 @@
       "primary_url": "https://somosbivec.com/test-big-five-es/",
       "links": [
         { "label": "Aplicación Web (Celular y PC)", "url": "https://somosbivec.com/test-big-five-es/" },
-        { "label": "Manual Técnico PDF (39 págs.)", "url": "https://github.com/bivecglobal/test-big-five-es/raw/main/BF-ES_Manual_Tecnico_Completo_v1.3.pdf" },
-        { "label": "Excel Automatizado (v1.3)", "url": "https://github.com/bivecglobal/test-big-five-es/raw/main/BF-ES_Test-Big-Five-ES-Automatizado-Excel_v1.3.xlsx" },
-        { "label": "Sintaxis SPSS (.sps)", "url": "https://github.com/bivecglobal/test-big-five-es/raw/main/BF-ES_Calificador_SPSS.sps" },
+        { "label": "Documentación y Vista Previa", "url": "https://somosbivec.com/test-big-five-es/recursos.html" },
+        { "label": "Manual Técnico PDF (39 págs.)", "url": "https://somosbivec.com/test-big-five-es/archivos/BF-ES_Manual_Tecnico_Completo_v1.3.pdf" },
+        { "label": "Excel Automatizado (v1.3)", "url": "https://somosbivec.com/test-big-five-es/archivos/BF-ES_Test-Big-Five-ES-Automatizado-Excel_v1.3.xlsx" },
+        { "label": "Sintaxis SPSS (.sps)", "url": "https://somosbivec.com/test-big-five-es/archivos/BF-ES_Calificador_SPSS.sps" },
         { "label": "Registro en Zenodo", "url": "https://doi.org/10.5281/zenodo.25072172" },
         { "label": "Repositorio GitHub", "url": "https://github.com/bivecglobal/test-big-five-es" }
       ],
       "apa": "Imbaquingo Castro, J. A. (2026). Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante (Version 1.3.0, Primera edición, pp. 1–39). BIVEC Open Lab. https://doi.org/10.5281/zenodo.25072172",
       "bibtex": "@misc{imbaquingo_castro_2026_25072172,\n  author    = {Imbaquingo Castro, Jaime Alexander},\n  title     = {Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante},\n  month     = dec,\n  year      = 2026,\n  publisher = {BIVEC Open Lab},\n  version   = {1.3.0},\n  doi       = {10.5281/zenodo.25072172},\n  url       = {https://doi.org/10.5281/zenodo.25072172}\n}",
       "keywords": ["big five", "ipip-neo-120", "neo-pi-r", "bfq", "30 facetas", "baremos", "manual", "pdf", "excel", "spss", "dspace", "personalidad"]
+    },
+    {
+      "id": "phq-gad-manual",
+      "code": "BIVEC-MT-02 · v1.0",
+      "year": "2026",
+      "date": "2026-12-15",
+      "line": "Psicometría Abierta",
+      "line_key": "psicometria",
+      "type": "Manual Técnico",
+      "title": "Escalas de Depresión y Ansiedad en Español (PHQ-9, PHQ-8, GAD-7 y PHQ-ADS): Guía Clínica, Baremos Hispanos (N = 275.908) y Protocolo de Seguimiento",
+      "short_summary": "Manual técnico reproducible de 37 páginas en español (4 países, N = 275.908). Incluye guía clínica, Bifactor S-1, invarianza categórica, TRI-MRG, RCI/MCID, protocolo Ítem 9, cuadernillo imprimible A4, Excel, SPSS, R, Python, Jamovi y FHIR/LOINC.",
+      "authors": "Imbaquingo Castro, Jaime Alexander",
+      "affiliation": "BIVEC Open Lab",
+      "metrics": "7 a 16 ítems · N = 275.908 (4 países) · ω ordinal = 0,92–0,97 · 28/28 Vectores de Oro",
+      "license": "CC BY 4.0 (Manual) · MIT (Código) · Pfizer 2010 sin regalías (Ítems)",
+      "doi": "",
+      "doi_url": "https://somosbivec.com/phq-gad/",
+      "primary_label": "Abrir test online",
+      "primary_url": "https://somosbivec.com/test-phq-gad-es/",
+      "links": [
+        { "label": "Aplicación Web (Individual y Grupal)", "url": "https://somosbivec.com/test-phq-gad-es/" },
+        { "label": "Guía Clínica PHQ-9 y GAD-7", "url": "https://somosbivec.com/phq-gad/" },
+        { "label": "Documentación y Vista Previa", "url": "https://somosbivec.com/test-phq-gad-es/recursos.html" },
+        { "label": "Manual Técnico PDF (37 págs.)", "url": "https://somosbivec.com/test-phq-gad-es/archivos/Manual_Tecnico_PHQ9_GAD7_PHQADS_ES_v1.0.pdf" },
+        { "label": "Excel Automatizado A4 + Grupal", "url": "https://somosbivec.com/test-phq-gad-es/archivos/BIVEC_PHQ9_GAD7_Automatizado_v1.0.xlsx" },
+        { "label": "Sintaxis SPSS (.sps)", "url": "https://somosbivec.com/test-phq-gad-es/archivos/sintaxis_PHQ9_GAD7_PHQADS.sps" },
+        { "label": "Repositorio GitHub Reproducible", "url": "https://github.com/bivecglobal/bivec-phq-ads-es" }
+      ],
+      "apa": "Imbaquingo Castro, J. A. (2026). Escalas de Depresión y Ansiedad en Español (PHQ-9, PHQ-8, GAD-7 y PHQ-ADS): Guía Clínica, Baremos Hispanos (N = 275.908) y Protocolo de Seguimiento (BIVEC-MT-02, Versión 1.0, pp. 1–37). BIVEC Open Lab. https://somosbivec.com/phq-gad/",
+      "bibtex": "@techreport{imbaquingo_castro_2026_phq_gad_es,\n  author      = {Imbaquingo Castro, Jaime Alexander},\n  title       = {Escalas de Depresión y Ansiedad en Español (PHQ-9, PHQ-8, GAD-7 y PHQ-ADS): Guía Clínica, Baremos Hispanos (N = 275.908) y Protocolo de Seguimiento},\n  institution = {BIVEC Open Lab},\n  number      = {BIVEC-MT-02},\n  month       = dec,\n  year        = 2026,\n  url         = {https://somosbivec.com/phq-gad/}\n}",
+      "keywords": ["phq-9", "gad-7", "phq-8", "phq-ads", "depresion", "ansiedad", "tamizaje", "baremos", "rci", "manual", "pdf", "excel", "spss", "fhir", "loinc"]
     },
     {
       "id": "reanalisis-ansiedad-n277",
@@ -68,7 +100,7 @@
       "date": "2026-12-12",
       "line": "Herramientas y Código",
       "line_key": "herramientas",
-      "type": "Web · Excel · SPSS · JSON",
+      "type": "Web · Excel · SPSS · R · Python",
       "title": "Suite de Calificación Automatizada BF-ES (Aplicación Web, Calificador CSV por Lotes, Excel y Sintaxis SPSS)",
       "short_summary": "Ecosistema de corrección mecanizada de 120 reactivos con inversión automática de 55 ítems, indicadores de calidad (LongString e IRV), baremos seleccionables y exportación lista para SPSS, R o Jamovi.",
       "authors": "BIVEC Open Lab",
@@ -81,14 +113,43 @@
       "primary_url": "https://somosbivec.com/test-big-five-es/",
       "links": [
         { "label": "Abrir Aplicación y Calificador Web", "url": "https://somosbivec.com/test-big-five-es/" },
-        { "label": "Excel Automatizado (sin macros)", "url": "https://github.com/bivecglobal/test-big-five-es/raw/main/BF-ES_Test-Big-Five-ES-Automatizado-Excel_v1.3.xlsx" },
-        { "label": "Libro Maestro de Baremos Excel", "url": "https://github.com/bivecglobal/test-big-five-es/raw/main/BF-ES_Tablas_Baremos_y_Calificador_v1.3.xlsx" },
-        { "label": "Sintaxis SPSS (.sps)", "url": "https://github.com/bivecglobal/test-big-five-es/raw/main/BF-ES_Calificador_SPSS.sps" },
-        { "label": "Clave de Corrección JSON", "url": "https://github.com/bivecglobal/test-big-five-es/raw/main/datos/clave_correccion.json" }
+        { "label": "Excel Automatizado (sin macros)", "url": "https://somosbivec.com/test-big-five-es/archivos/BF-ES_Test-Big-Five-ES-Automatizado-Excel_v1.3.xlsx" },
+        { "label": "Libro Maestro de Baremos Excel", "url": "https://somosbivec.com/test-big-five-es/archivos/BF-ES_Tablas_Baremos_y_Calificador_v1.3.xlsx" },
+        { "label": "Sintaxis SPSS (.sps)", "url": "https://somosbivec.com/test-big-five-es/archivos/BF-ES_Calificador_SPSS.sps" },
+        { "label": "Clave de Corrección JSON", "url": "https://somosbivec.com/test-big-five-es/archivos/datos/clave_correccion.json" }
       ],
       "apa": "Imbaquingo Castro, J. A. (2026). Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante (Version 1.3.0, Primera edición, pp. 1–39). BIVEC Open Lab. https://doi.org/10.5281/zenodo.25072172",
       "bibtex": "@software{imbaquingo_castro_2026_bfes_suite,\n  author    = {Imbaquingo Castro, Jaime Alexander},\n  title     = {Suite de Calificación Automatizada BF-ES (Web, Excel, SPSS, JSON)},\n  year      = 2026,\n  publisher = {BIVEC Open Lab},\n  version   = {1.3.0},\n  doi       = {10.5281/zenodo.25072172},\n  url       = {https://somosbivec.com/test-big-five-es/}\n}",
       "keywords": ["calificador", "csv", "lote", "excel", "spss", "json", "software", "herramienta", "web", "longstring", "irv"]
+    },
+    {
+      "id": "phq-gad-suite",
+      "code": "TOOL-02",
+      "year": "2026",
+      "date": "2026-12-15",
+      "line": "Herramientas y Código",
+      "line_key": "herramientas",
+      "type": "Web · Excel · SPSS · R · Python · Jamovi · FHIR",
+      "title": "Suite Multiplataforma PHQ-9, PHQ-8, GAD-7 y PHQ-ADS en Español (Paridad 28/28 Vectores de Oro)",
+      "short_summary": "Motor auditable de calificación clínica y seguimiento longitudinal (RCI/MCID, alerta Ítem 9 sin imputación, crosswalk PROMIS/WHO-5 y FHIR R4/LOINC) verificado con tolerancia 0,0000 en 6 plataformas.",
+      "authors": "BIVEC Open Lab",
+      "affiliation": "BIVEC Open Lab (Ecuador)",
+      "metrics": "28/28 Vectores de Oro · Excel A4 sin macros · SPSS · R · Python · Jamovi · HL7 FHIR R4",
+      "license": "MIT",
+      "doi": "",
+      "doi_url": "https://somosbivec.com/test-phq-gad-es/recursos.html",
+      "primary_label": "Abrir herramienta",
+      "primary_url": "https://somosbivec.com/test-phq-gad-es/",
+      "links": [
+        { "label": "Abrir Aplicador Web PHQ-9 y GAD-7", "url": "https://somosbivec.com/test-phq-gad-es/" },
+        { "label": "Documentación y Vista Previa", "url": "https://somosbivec.com/test-phq-gad-es/recursos.html" },
+        { "label": "Excel Automatizado A4 + Grupal", "url": "https://somosbivec.com/test-phq-gad-es/archivos/BIVEC_PHQ9_GAD7_Automatizado_v1.0.xlsx" },
+        { "label": "Sintaxis SPSS (.sps)", "url": "https://somosbivec.com/test-phq-gad-es/archivos/sintaxis_PHQ9_GAD7_PHQADS.sps" },
+        { "label": "Código Abierto en GitHub", "url": "https://github.com/bivecglobal/bivec-phq-ads-es" }
+      ],
+      "apa": "Imbaquingo Castro, J. A. (2026). Escalas de Depresión y Ansiedad en Español (PHQ-9, PHQ-8, GAD-7 y PHQ-ADS): Guía Clínica, Baremos Hispanos (N = 275.908) y Protocolo de Seguimiento (BIVEC-MT-02, Versión 1.0). BIVEC Open Lab. https://somosbivec.com/test-phq-gad-es/",
+      "bibtex": "@software{imbaquingo_castro_2026_phq_gad_suite,\n  author    = {Imbaquingo Castro, Jaime Alexander},\n  title     = {Suite Multiplataforma PHQ-9, PHQ-8, GAD-7 y PHQ-ADS en Español},\n  year      = 2026,\n  publisher = {BIVEC Open Lab},\n  version   = {1.0.0},\n  url       = {https://github.com/bivecglobal/bivec-phq-ads-es}\n}",
+      "keywords": ["phq-9", "gad-7", "phq-ads", "rci", "excel", "spss", "r", "python", "jamovi", "fhir", "loinc", "salud mental"]
     }
   ]
 }
