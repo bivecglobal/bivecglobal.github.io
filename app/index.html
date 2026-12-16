@@ -47,6 +47,8 @@
     .field input:focus, .field select:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(30,58,95,0.12); }
     .seg-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.45rem; }
     .seg-grid .seg-opt:last-child:nth-child(odd) { grid-column:1 / -1; }
+    .seg-grid.seg-3 { grid-template-columns:repeat(3, minmax(0, 1fr)); }
+    .seg-grid.seg-3 .seg-opt { grid-column:auto !important; text-align:center; padding:0.5rem 0.35rem; }
     .seg-opt { border:1px solid #cbd5e1; background:#fff; color:var(--ink); border-radius:8px; padding:0.55rem 0.7rem; font:inherit; font-size:0.82rem; font-weight:500; cursor:pointer; text-align:left; transition:all 0.14s; }
     .seg-opt:hover { border-color:var(--accent); background:var(--bg); }
     .seg-opt.active { border-color:var(--accent); background:var(--accent-soft); color:var(--accent); font-weight:600; box-shadow:0 0 0 1px var(--accent) inset; }
@@ -592,7 +594,7 @@
       </div>
       <div id="evPhqSubWrap" class="field" style="display:none;">
         <label>Escala a aplicar</label>
-        <div id="evPhqSubGrid" class="seg-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+        <div id="evPhqSubGrid" class="seg-grid seg-3">
           <button type="button" class="seg-opt active" data-v="phq-gad-es-1.0" onclick="pickPhqSub('phq-gad-es-1.0',this)">Completo<small>PHQ-9 + GAD-7 · 16</small></button>
           <button type="button" class="seg-opt" data-v="phq9-es-1.0" onclick="pickPhqSub('phq9-es-1.0',this)">Depresión<small>Solo PHQ-9 · 9</small></button>
           <button type="button" class="seg-opt" data-v="gad7-es-1.0" onclick="pickPhqSub('gad7-es-1.0',this)">Ansiedad<small>Solo GAD-7 · 7</small></button>
