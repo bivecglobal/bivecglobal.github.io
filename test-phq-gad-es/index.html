@@ -2252,6 +2252,9 @@ async function downloadPDF(previewOnly) {
 
   const safeId = (label || "PART-001").replace(/[^a-zA-Z0-9\-_]/g, "_");
   const fileName = `Informe_PHQ9_GAD7_${safeId}_BIVEC.pdf`;
+  if (previewOnly === "arraybuffer") {
+    return { fileName, buffer: doc.output("arraybuffer") };
+  }
   if (previewOnly === "share") {
     await sharePdfDoc(doc, fileName, "Informe de cribado PHQ-9 y GAD-7 · BIVEC Open Lab");
   } else if (previewOnly && window.pdfjsLib) {
@@ -2956,6 +2959,7 @@ async function loadPanelView(opts) {
                  <div class="more-drop-menu">
                    <button type="button" onclick="this.closest('details').open=false;downloadGroupPDF(document.getElementById('grpPdfBtn'), 'download')">Descargar PDF directo</button>
                    <button type="button" onclick="this.closest('details').open=false;downloadGroupPDF(document.getElementById('grpPdfBtn'), 'share')">Compartir PDF grupal</button>
+                   <button type="button" onclick="this.closest('details').open=false;downloadGroupIndividualZip(document.getElementById('grpPdfBtn'))">ZIP de PDFs individuales (${st.tier === "pro" ? "completo" : "hasta 15 gratis"})</button>
                    <button type="button" onclick="this.closest('details').open=false;exportStudyCsv()">Exportar CSV (SPSS)</button>
                    <button type="button" onclick="this.closest('details').open=false;openPanelApaDrawer()">Cita y método (APA 7)</button>
                  </div>
@@ -3170,6 +3174,104 @@ async function downloadGroupPDF(btn, mode) {
     }
   } catch(e) { showToast(e.message || "No se pudo generar el PDF grupal", true); }
   finally { if (btn) { btn.disabled = false; btn.innerHTML = orig; } }
+}
+
+async function downloadGroupIndividualZip(btn) {
+  const orig = btn ? btn.innerHTML : "";
+  if (btn) { btn.disabled = true; btn.textContent = "Preparando ZIP..."; }
+  const prevLastReport = STATE.lastReport;
+  try {
+    await Promise.all([
+      loadScript("https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"),
+      ensurePdfLibs(false)
+    ]);
+    if (!window.JSZip) throw new Error("No se pudo cargar el compresor ZIP.");
+    const tok = getPanelToken();
+    const r = await fetch(`${API_BASE}/api/studies/${encodeURIComponent(STATE.panelCode)}/export`, {
+      headers: { "Authorization": `Bearer ${tok}` }
+    });
+    const d = await r.json().catch(() => ({}));
+    const rows = d.rows || [];
+    if (!d.ok || !rows.length) { showToast("Aún no hay respuestas para exportar.", true); return; }
+
+    const isPro = Boolean(d.study && d.study.tier === "pro");
+    const limit = isPro ? rows.length : Math.min(15, rows.length);
+    const subset = rows.slice(0, limit);
+    const zip = new window.JSZip();
+    const iv = (d.study && d.study.instrument_id) || (STATE.panelData && STATE.panelData.study && STATE.panelData.study.instrument_id) || "phq-gad-es-1.0";
+    const mode = instrumentIdToMode(iv);
+    const qs = buildQuestions(mode);
+    const rDef = (d.workspace_defaults || (STATE.panelData && STATE.panelData.workspace_defaults) || getReportDefaults());
+    const usedNames = new Map();
+
+    for (let idx = 0; idx < subset.length; idx++) {
+      if (btn) btn.textContent = `PDF ${idx + 1}/${subset.length}...`;
+      const row = subset[idx];
+      const resp17 = String(row.responses_120 || "-----------------");
+      const ans = {};
+      for (let i = 0; i < 9; i++) if (resp17[i] >= "0" && resp17[i] <= "3") ans["PHQ" + (i + 1)] = Number(resp17[i]);
+      for (let i = 0; i < 7; i++) if (resp17[9 + i] >= "0" && resp17[9 + i] <= "3") ans["GAD" + (i + 1)] = Number(resp17[9 + i]);
+      const dt = row.created_at ? (typeof row.created_at === "number" ? new Date(row.created_at * 1000).toLocaleDateString("es-ES") : String(row.created_at).slice(0, 10)) : new Date().toLocaleDateString("es-ES");
+      STATE.lastReport = {
+        res: computeScores(ans, {}, mode, row.duration_sec || 90),
+        answers: ans,
+        questions: qs,
+        label: row.participant_code || ("ID-" + row.id),
+        evaluator: (d.study && d.study.report_evaluator) || rDef.evaluator || "Evaluador/a",
+        clinic: (d.study && d.study.institution) || rDef.clinic || "",
+        includeSig: typeof rDef.includeSig === "boolean" ? rDef.includeSig : true,
+        normKey: "gen",
+        scope: "Evaluación registrada en BIVEC Suite",
+        fecha: dt
+      };
+      const out = await downloadPDF("arraybuffer");
+      if (out && out.buffer) {
+        const cnt = (usedNames.get(out.fileName) || 0) + 1;
+        usedNames.set(out.fileName, cnt);
+        const zipName = cnt > 1 ? out.fileName.replace(/\.pdf$/i, `_${row.id}.pdf`) : out.fileName;
+        zip.file(zipName, out.buffer);
+      }
+    }
+
+    if (!isPro && rows.length > 15) {
+      const upUrl = `https://somosbivec.com/instituciones/?plan=evento_pro&estudio=${encodeURIComponent(STATE.panelCode)}`;
+      zip.file("LEEME_AMPLIAR_CUPO_PRO.txt",
+        `BIVEC Open Lab — Muestra gratuita de PDFs individuales\r\n` +
+        `Estudio: ${STATE.panelCode}\r\n` +
+        `Este archivo ZIP incluye los primeros 15 informes PDF individuales de ${rows.length} respuestas totales.\r\n` +
+        `Para habilitar la descarga masiva ZIP completa (y ampliar el cupo hasta 1.500 respuestas) con Pase Evento Pro:\r\n` +
+        `${upUrl}\r\n`
+      );
+    }
+
+    const blob = await zip.generateAsync({ type: "blob" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `Informes_Individuales_${STATE.panelCode}_PHQ_GAD_BIVEC.zip`;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+
+    if (!isPro && rows.length > 15) {
+      showToast(`ZIP con 15 PDFs gratis descargado. Activa Pase Pro para los ${rows.length} completos.`);
+      let ban = document.getElementById("zipProUpgradeBanner");
+      if (!ban) {
+        ban = document.createElement("div");
+        ban.id = "zipProUpgradeBanner";
+        ban.style.cssText = "background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:10px;padding:0.75rem 0.95rem;margin-bottom:0.85rem;font-size:0.82rem;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;";
+        const linkStrip = document.getElementById("panelLinkStrip") || document.querySelector(".rep-banner");
+        if (linkStrip && linkStrip.parentNode) linkStrip.parentNode.insertBefore(ban, linkStrip.nextSibling);
+      }
+      ban.innerHTML = `<span>Se descargó la muestra gratuita de <strong>15 PDFs individuales</strong> (de ${rows.length}). Activa <strong>Pase Evento Pro ($39)</strong> para el ZIP completo.</span><a class="btn btn-sm" href="../instituciones/?plan=evento_pro&estudio=${encodeURIComponent(STATE.panelCode)}">Desbloquear ZIP completo →</a>`;
+    } else {
+      showToast(`ZIP descargado (${subset.length} informes PDF)`);
+    }
+  } catch (e) {
+    showToast(e.message || "No se pudo generar el ZIP de informes.", true);
+  } finally {
+    STATE.lastReport = prevLastReport;
+    if (btn) { btn.disabled = false; btn.innerHTML = orig; }
+  }
 }
 
 async function downloadGroupExcel(btn) {

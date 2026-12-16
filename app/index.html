@@ -589,6 +589,9 @@
             <button type="button" class="cselect-opt" data-family="phq-gad" onclick="pickEvalFamily('phq-gad',this)">
               <span><strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong><small style="display:block;font-size:0.74rem;color:var(--muted);font-weight:400;">Tamizaje clínico · 7 a 16 ítems · 1–3 min</small></span>
             </button>
+            <button type="button" class="cselect-opt" data-family="battery" onclick="pickEvalFamily('battery',this)">
+              <span><strong>Batería combinada (Big Five + PHQ-9 / GAD-7)</strong><small style="display:block;font-size:0.74rem;color:var(--muted);font-weight:400;">2 etapas en 1 enlace · Personalidad + cribado · 10–13 min</small></span>
+            </button>
           </div>
         </div>
       </div>
@@ -714,19 +717,41 @@
         <p>• Evaluaciones <strong>1 a 1 ilimitadas</strong> (PDF individual editable y Excel).<br>• Grupos de hasta <strong>200 personas por evaluación</strong>: incluye Excel listo para SPSS/Jamovi, PDF resumen del grupo y PDF individual de cada persona.</p>
       </div>
       <div class="p-card hi">
-        <h3>Pago único por evento <span class="tag">Sin suscripción</span></h3>
-        <p>• Para un proyecto puntual grande: ampliar un grupo a <strong>500 o 1.500 personas</strong>, descargar <strong>todos los PDFs juntos en un solo ZIP</strong> o aplicar una batería de varios tests en un enlace.</p>
+        <h3>Pase Evento Pro <span class="tag">$39 USD · Pago único</span></h3>
+        <p>• Para un proyecto puntual grande: ampliar un estudio hasta <strong>1.500 personas</strong>, descargar <strong>todos los PDFs individuales en un solo ZIP</strong>, aplicar batería combinada (Big Five + PHQ-9/GAD-7) y membrete institucional.</p>
       </div>
       <div class="p-card">
-        <h3>Plan Profesional / Equipo <span class="tag">Consultorios, educación y RR.HH.</span></h3>
-        <p>• Para organizaciones que evalúan todos los meses: <strong>invitar a varios evaluadores</strong> en un mismo espacio, <strong>logo propio en informes</strong>, descarga masiva ZIP y expediente multi-prueba por persona.</p>
+        <h3>Plan Institucional / Equipos <span class="tag">$390–$1.290 USD/año</span></h3>
+        <p>• Para universidades, clínicas, colegios y RR.HH.: <strong>varios evaluadores</strong> en un mismo espacio, <strong>logo propio en informes</strong>, descarga masiva ZIP ilimitada y respaldo 0 PII.</p>
       </div>
     </div>
-    <div style="font-size:0.78rem;color:var(--muted);margin-bottom:0.95rem;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0.65rem 0.78rem;">
-      Actualmente estás en <strong>Fase de Acceso Abierto</strong> (pasarela de cobros en preparación). Si hoy necesitas ampliar un grupo grande o un espacio para tu equipo, contáctanos por correo o desde el portal oficial.
-    </div>
+    <form id="pmReqForm" onsubmit="submitPlanModalRequest(event)" style="background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0.85rem;margin-bottom:0.85rem;">
+      <input type="text" id="pmHp" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
+      <div style="font-size:0.8rem;font-weight:600;color:var(--ink);margin-bottom:0.55rem;">Solicitar activación Pro o Institucional (respuesta en &lt; 24 h)</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.45rem;margin-bottom:0.45rem;">
+        <input id="pmOrg" type="text" required minlength="2" maxlength="120" placeholder="Institución / proyecto" style="height:36px;font-size:0.82rem;">
+        <input id="pmContactName" type="text" required minlength="2" maxlength="90" placeholder="Tu nombre y apellido" style="height:36px;font-size:0.82rem;">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.45rem;margin-bottom:0.45rem;">
+        <input id="pmEmail" type="email" required maxlength="120" placeholder="Correo de contacto" style="height:36px;font-size:0.82rem;">
+        <select id="pmPlan" style="height:36px;font-size:0.82rem;border:1px solid var(--line);border-radius:8px;padding:0 0.5rem;background:#fff;">
+          <option value="evento_pro">Pase Evento Pro ($39 USD)</option>
+          <option value="institucional">Plan Institucional ($390–$1.290/año)</option>
+          <option value="api_enterprise">API / MCP Enterprise ($99/mes)</option>
+        </select>
+      </div>
+      <div style="display:grid;grid-template-columns:110px 1fr;gap:0.45rem;margin-bottom:0.55rem;">
+        <input id="pmN" type="number" required min="1" max="250000" value="300" placeholder="Personas" style="height:36px;font-size:0.82rem;">
+        <input id="pmStudy" type="text" maxlength="60" placeholder="Código de estudio (opcional)" style="height:36px;font-size:0.82rem;">
+      </div>
+      <div id="pmReqMsg" style="display:none;font-size:0.78rem;margin-bottom:0.5rem;line-height:1.4;"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+        <a href="../instituciones/" style="font-size:0.78rem;font-weight:600;color:var(--accent);text-decoration:underline;">Ver simulador y planes completos →</a>
+        <button id="pmSubmitBtn" type="submit" class="btn btn-sm">Enviar solicitud</button>
+      </div>
+    </form>
     <div class="btn-row" style="justify-content:flex-end;">
-      <button type="button" class="btn btn-sm" onclick="closeModal('planModal')">Entendido</button>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('planModal')">Cerrar</button>
     </div>
   </div>
 </div>
@@ -1991,7 +2016,11 @@ function renderEvalRows() {
       ? (nTot > 0
           ? `<span style="font-size:0.8rem;font-weight:500;color:${nVal > 0 ? 'var(--ok)' : 'var(--muted)'};">1 respuesta${nVal > 0 ? "" : " · Revisar"}</span>`
           : `<span style="font-size:0.8rem;color:var(--muted);">Sin responder aún</span>`)
-      : `<strong>${nTot}</strong> <span style="color:var(--muted);font-size:0.78rem;">/ 200</span>${nTot >= 160 ? `<div style="font-size:0.72rem;color:var(--warn);">Cerca del cupo estándar</div>` : ""}`;
+      : `<strong>${nTot}</strong> <span style="color:var(--muted);font-size:0.78rem;">/ ${s.max_export_rows || 200}</span>${s.tier === "pro" ? `<span class="tag ok" style="margin-left:0.3rem;">PRO</span>` : (nTot >= Math.floor((s.max_export_rows || 200) * 0.8) ? `<div style="font-size:0.72rem;color:var(--warn);">Cerca del cupo</div>` : "")}`;
+
+    const batteryChipHtml = s.next_study_code
+      ? ` · <span class="tag" title="Etapa 2 encadenada automáticamente">Batería 1→2 (${esc(s.next_study_code)})</span>`
+      : "";
 
     const stateTag = (isInd && nTot > 0)
       ? `<span class="tag ok"><span class="dot"></span>Completada</span>`
@@ -2009,6 +2038,7 @@ function renderEvalRows() {
 
     const mobMetaHtml = [
       `<span class="inst-chip">${esc(im.tag)}</span>`,
+      s.next_study_code ? `<span class="inst-chip">Batería 1→2</span>` : "",
       isInd ? `<span>Individual</span>` : `<span>Grupo · <strong>${nTot} resp.</strong></span>`,
       timeLabel ? `<span title="${esc(exactTitle)}">${esc(timeLabel)}</span>` : "",
       (!proj && pObj) ? `<span>${esc(pObj.name)}</span>` : ""
@@ -2020,7 +2050,7 @@ function renderEvalRows() {
       <tr>
         <td>
           <a href="${primaryUrl}" style="font-weight:600;color:#0f172a;">${esc(s.title)}</a>
-          <div style="font-size:0.74rem;color:var(--muted);margin-top:0.15rem;" title="${esc(exactTitle)}">${isInd ? "Individual" : "Grupo"}${timeLabel ? ` · ${esc(timeLabel)}` : ""}${!proj && pObj ? ` · <span class="tag">${esc(pObj.name)}</span>` : ""}</div>
+          <div style="font-size:0.74rem;color:var(--muted);margin-top:0.15rem;" title="${esc(exactTitle)}">${isInd ? "Individual" : "Grupo"}${timeLabel ? ` · ${esc(timeLabel)}` : ""}${!proj && pObj ? ` · <span class="tag">${esc(pObj.name)}</span>` : ""}${batteryChipHtml}</div>
         </td>
         <td><span class="tag">${esc(im.tag)}</span></td>
         <td>${respCell}</td>
@@ -2072,8 +2102,60 @@ function openModal(id) {
   closeMobileSidebar(true);
   const el = document.getElementById(id);
   if (el) {
+    if (id === "planModal") {
+      const stEl = document.getElementById("pmStudy");
+      const emEl = document.getElementById("pmEmail");
+      const nmEl = document.getElementById("pmContactName");
+      const orgEl = document.getElementById("pmOrg");
+      const msgEl = document.getElementById("pmReqMsg");
+      if (stEl) stEl.value = window._lastCreatedCode || stEl.value || "";
+      if (emEl && !emEl.value && state?.user?.email) emEl.value = state.user.email;
+      if (nmEl && !nmEl.value && state?.user?.name) nmEl.value = state.user.name;
+      if (orgEl && !orgEl.value) {
+        const d = getReportDefaults();
+        if (d.clinic) orgEl.value = d.clinic;
+      }
+      if (msgEl) msgEl.style.display = "none";
+    }
     el.classList.add("open");
     _ovEnsureHistory();
+  }
+}
+
+async function submitPlanModalRequest(ev) {
+  ev.preventDefault();
+  const btn = document.getElementById("pmSubmitBtn");
+  const msg = document.getElementById("pmReqMsg");
+  msg.style.display = "none";
+  btn.disabled = true; btn.textContent = "Enviando...";
+  try {
+    const payload = {
+      org_name: document.getElementById("pmOrg").value.trim(),
+      org_type: "clinica",
+      contact_name: document.getElementById("pmContactName").value.trim(),
+      contact_email: document.getElementById("pmEmail").value.trim(),
+      plan_tier: document.getElementById("pmPlan").value,
+      estimated_n: Number(document.getElementById("pmN").value || 300),
+      study_code: document.getElementById("pmStudy").value.trim(),
+      notes: "Solicitud enviada desde planModal en BIVEC Suite.",
+      website_url: document.getElementById("pmHp").value.trim()
+    };
+    const r = await fetch(`${API_BASE}/api/institutional/request`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok || !d.ok) throw new Error(d.error || "No se pudo enviar la solicitud.");
+    msg.style.display = "block";
+    msg.style.color = "#0F766E";
+    msg.innerHTML = `<strong>Solicitud enviada (${esc(d.request_code || "")}).</strong> Te responderemos a ${esc(payload.contact_email)}.`;
+  } catch (e) {
+    msg.style.display = "block";
+    msg.style.color = "#B91C1C";
+    msg.textContent = e.message || "Error al enviar la solicitud.";
+  } finally {
+    btn.disabled = false; btn.textContent = "Enviar solicitud";
   }
 }
 function closeModal(id, fromPop) {
@@ -2085,14 +2167,26 @@ function pickEvalFamily(fam, btn) {
   const famEl = document.getElementById("evInstFamily");
   if (famEl) famEl.value = fam;
   const lbl = document.getElementById("csInstrumentLbl");
-  if (lbl) lbl.textContent = fam === "phq-gad" ? "Depresión y Ansiedad (PHQ-9 / GAD-7)" : "Test Big Five (BF-ES · 120 ítems)";
+  if (lbl) {
+    lbl.textContent = fam === "battery"
+      ? "Batería combinada (Big Five + PHQ-9 / GAD-7)"
+      : (fam === "phq-gad" ? "Depresión y Ansiedad (PHQ-9 / GAD-7)" : "Test Big Five (BF-ES · 120 ítems)");
+  }
   document.querySelectorAll("#csInstrument .cselect-opt").forEach(o => {
     o.classList.toggle("active", o.dataset.family === fam || (btn && o === btn));
   });
   document.getElementById("csInstrument")?.classList.remove("open");
   const subWrap = document.getElementById("evPhqSubWrap");
-  if (subWrap) subWrap.style.display = fam === "phq-gad" ? "block" : "none";
+  if (subWrap) subWrap.style.display = (fam === "phq-gad" || fam === "battery") ? "block" : "none";
   syncEvalInstrument();
+}
+
+function getBatteryStage2Instrument() {
+  const fam = document.getElementById("evInstFamily")?.value || "bf-es";
+  const sub = document.getElementById("evPhqSub")?.value || "phq-gad-es-1.0";
+  const phq8Chk = document.getElementById("evPhq8Mode");
+  const allowPhq8 = ((fam === "phq-gad" || fam === "battery") && sub === "phq-gad-es-1.0" && evalTab === "group");
+  return (allowPhq8 && phq8Chk && phq8Chk.checked) ? "phq8-gad7-es-1.0" : sub;
 }
 
 function pickPhqSub(val, btn) {
@@ -2111,7 +2205,7 @@ function syncEvalInstrument() {
   const sub = document.getElementById("evPhqSub")?.value || "phq-gad-es-1.0";
   const phq8Wrap = document.getElementById("evPhq8OptWrap");
   const phq8Chk = document.getElementById("evPhq8Mode");
-  const allowPhq8 = (fam === "phq-gad" && sub === "phq-gad-es-1.0" && evalTab === "group");
+  const allowPhq8 = ((fam === "phq-gad" || fam === "battery") && sub === "phq-gad-es-1.0" && evalTab === "group");
   if (phq8Wrap) phq8Wrap.style.display = allowPhq8 ? "block" : "none";
   if (!allowPhq8 && phq8Chk) phq8Chk.checked = false;
   let finalId = "bf-es-1.3";
@@ -2150,7 +2244,7 @@ function resetEvalModalForm(defaultFamily) {
   const adv = document.getElementById("evAdvOpts");
   if (adv) adv.open = false;
   pickPhqSub("phq-gad-es-1.0");
-  pickEvalFamily(defaultFamily === "phq-gad" ? "phq-gad" : "bf-es");
+  pickEvalFamily(defaultFamily === "battery" ? "battery" : (defaultFamily === "phq-gad" ? "phq-gad" : "bf-es"));
   document.getElementById("evCreateBtn").textContent = "Crear enlace";
   document.getElementById("inlineFolderBox").style.display = "none";
 }
@@ -2191,25 +2285,50 @@ async function createSuiteStudy() {
   try {
     syncEvalInstrument();
     const project_id = document.getElementById("evProj").value || null;
+    const fam = document.getElementById("evInstFamily")?.value || "bf-es";
     const instrument_id = document.getElementById("evInstrument").value || "bf-es-1.3";
     const im = instMeta(instrument_id);
     const rDef = getReportDefaults();
     const institution = (rDef.clinic || "").trim();
+    const basePurpose = evalTab === "one" ? "clinica" : document.getElementById("evPurpose").value;
+    const baseShowRes = evalTab === "one" ? false : document.getElementById("evShowRes").checked;
+
+    let next_study_code = null;
+    let next_instrument_id = null;
+    let s2Meta = null;
+    if (fam === "battery") {
+      const s2Inst = getBatteryStage2Instrument();
+      s2Meta = instMeta(s2Inst);
+      const cleanRaw = raw.replace(/\s+/g, "-").slice(0, 26);
+      const p2Payload = evalTab === "one"
+        ? { code: `IND-${cleanRaw}-P2`, title: `Evaluación ${raw} (Etapa 2)`, institution, purpose: "clinica", show_results: false, project_id, instrument_id: s2Inst }
+        : { code: `${cleanRaw}-P2`, title: `${raw} (Etapa 2)`, institution, purpose: basePurpose, show_results: baseShowRes, project_id, instrument_id: s2Inst };
+      const data2 = await api("/api/studies", { method: "POST", body: JSON.stringify(p2Payload) });
+      next_study_code = data2.code;
+      next_instrument_id = s2Inst;
+    }
+
     const payload = evalTab === "one"
-      ? { code: `IND-${raw.replace(/\s+/g,"-")}`, title: `Evaluación ${raw}`, institution, purpose: "clinica", show_results: false, project_id, instrument_id }
-      : { code: raw, title: raw, institution, purpose: document.getElementById("evPurpose").value, show_results: document.getElementById("evShowRes").checked, project_id, instrument_id };
+      ? { code: `IND-${raw.replace(/\s+/g,"-")}`, title: `Evaluación ${raw}`, institution, purpose: "clinica", show_results: false, project_id, instrument_id, next_study_code, next_instrument_id }
+      : { code: raw, title: raw, institution, purpose: basePurpose, show_results: baseShowRes, project_id, instrument_id, next_study_code, next_instrument_id };
     const data = await api("/api/studies", { method: "POST", body: JSON.stringify(payload) });
     const cleanPid = evalTab === "one" ? data.code.replace(/^IND-/i, "") : "";
     const partUrl = evalTab === "one"
       ? `${im.base}?estudio=${encodeURIComponent(data.code)}&pid=${encodeURIComponent(cleanPid)}${im.modeParam}`
       : `${im.base}?estudio=${encodeURIComponent(data.code)}${im.modeParam}`;
     const panelUrl = `${im.base}?panel=${encodeURIComponent(data.code)}`;
-    const waUrl = `https://wa.me/?text=${encodeURIComponent(`Hola, te comparto el enlace para completar la evaluación de ${im.name} (${im.dur}, confidencial y anónima): ${partUrl}`)}`;
+    const inviteName = fam === "battery" && s2Meta ? `Batería (${im.name} + ${s2Meta.name})` : im.name;
+    const inviteDur = fam === "battery" ? "10–13 min" : im.dur;
+    const waUrl = `https://wa.me/?text=${encodeURIComponent(`Hola, te comparto el enlace para completar la evaluación de ${inviteName} (${inviteDur}, confidencial y anónima): ${partUrl}`)}`;
     document.getElementById("evCreatedUrl").textContent = partUrl;
     document.getElementById("evReadyTitle").textContent = data.title || raw;
     const actsEl = document.getElementById("evReadyActions");
+    const batteryReadyNote = fam === "battery" && next_study_code && s2Meta
+      ? `<div style="background:var(--ok-soft);border:1px solid #99F6E4;color:#115E59;border-radius:8px;padding:0.55rem 0.7rem;font-size:0.78rem;line-height:1.45;text-align:left;margin-bottom:0.2rem;"><strong>Batería 2 etapas conectada (${esc(data.code)} → ${esc(next_study_code)}):</strong> comparte un solo enlace y el participante pasará automáticamente a ${esc(s2Meta.name)} al finalizar.</div>`
+      : "";
     if (evalTab === "one") {
       actsEl.innerHTML = `
+        ${batteryReadyNote}
         <a class="btn btn-full" style="min-height:46px;" href="${partUrl}&${im.directParam}" onclick="closeModal('evalModal')">Aplicar aquí ahora</a>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;">
           <a class="btn btn-ghost" style="min-height:44px;" href="${waUrl}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
@@ -2217,6 +2336,7 @@ async function createSuiteStudy() {
         </div>`;
     } else {
       actsEl.innerHTML = `
+        ${batteryReadyNote}
         <button type="button" class="btn btn-full" style="min-height:46px;" onclick="copyText(document.getElementById('evCreatedUrl').textContent, this)">Copiar enlace del grupo</button>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;">
           <a class="btn btn-ghost" style="min-height:44px;" href="${waUrl}" target="_blank" rel="noopener noreferrer">WhatsApp</a>

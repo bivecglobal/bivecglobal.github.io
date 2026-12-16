@@ -28,114 +28,125 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" /></noscript>
+  <script defer src="../shared/bivec-apa-citation.js"></script>
   <script type="application/ld+json">
   {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": "https://somosbivec.com/#website",
-      "name": "BIVEC Open Lab",
-      "url": "https://somosbivec.com/",
-      "inLanguage": "es"
-    },
-    {
-      "@type": "ResearchOrganization",
-      "@id": "https://somosbivec.com/#organization",
-      "name": "BIVEC Open Lab",
-      "url": "https://somosbivec.com/",
-      "logo": "https://somosbivec.com/og-bivec.png",
-      "sameAs": [
-        "https://github.com/bivecglobal",
-        "https://zenodo.org/communities/psicometria-abierta"
-      ]
-    },
-    {
-      "@type": "WebPage",
-      "@id": "https://somosbivec.com/tesis/#webpage",
-      "url": "https://somosbivec.com/tesis/",
-      "name": "Tests Psicológicos para Tesis (SPSS y DSpace) | BIVEC Open Lab",
-      "description": "Elige instrumentos psicométricos gratuitos y validados para tu tesis: baremos en español, licencia DSpace/CEISH, reemplazo de Google Forms y sintaxis SPSS, R y Jamovi.",
-      "inLanguage": "es",
-      "isPartOf": {
-        "@id": "https://somosbivec.com/#website"
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://somosbivec.com/#website",
+        "name": "BIVEC Open Lab",
+        "url": "https://somosbivec.com/",
+        "inLanguage": "es"
       },
-      "publisher": {
-        "@id": "https://somosbivec.com/#organization"
+      {
+        "@type": "ResearchOrganization",
+        "@id": "https://somosbivec.com/#organization",
+        "name": "BIVEC Open Lab",
+        "url": "https://somosbivec.com/",
+        "logo": "https://somosbivec.com/og-bivec.png",
+        "sameAs": [
+          "https://github.com/bivecglobal",
+          "https://huggingface.co/bivec-open-lab",
+          "https://zenodo.org/communities/psicometria-abierta",
+          "https://api.somosbivec.com/"
+        ]
       },
-      "audience": {
-        "@type": "EducationalAudience",
-        "educationalRole": [
-          "student",
-          "researcher"
+      {
+        "@type": "WebPage",
+        "@id": "https://somosbivec.com/tesis/#webpage",
+        "url": "https://somosbivec.com/tesis/",
+        "name": "Tests Psicológicos para Tesis (SPSS y DSpace) | BIVEC Open Lab",
+        "description": "Elige instrumentos psicométricos gratuitos y validados para tu tesis: baremos en español, licencia DSpace/CEISH, reemplazo de Google Forms y sintaxis SPSS, R y Jamovi.",
+        "inLanguage": "es",
+        "isPartOf": {
+          "@id": "https://somosbivec.com/#website"
+        },
+        "publisher": {
+          "@id": "https://somosbivec.com/#organization"
+        },
+        "audience": {
+          "@type": "EducationalAudience",
+          "educationalRole": [
+            "student",
+            "researcher"
+          ]
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Inicio",
+            "item": "https://somosbivec.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Para tesis",
+            "item": "https://somosbivec.com/tesis/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://somosbivec.com/tesis/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Los jurados y comités de tesis aceptan tests psicológicos de dominio público y acceso abierto?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. La validez científica no depende de pagar a una editorial, sino de la evidencia psicométrica documentada (confiabilidad α/ω, estructura factorial, baremos estratificados y fuente primaria). Tanto IPIP-NEO-120 (Consorcio IPIP / Johnson, 2014) como PHQ-9 y GAD-7 (Kroenke et al., 2001; Spitzer et al., 2006; liberados sin regalías por Pfizer en 2010) son estándares ampliamente publicados en revistas indexadas de psicología y medicina."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Por qué evitar transcribir tests psicológicos a Google Forms en una tesis?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Transcribir escalas a Google Forms introduce cinco riesgos frecuentes: (1) matrices largas difíciles de responder en celular, (2) exportaciones en texto que obligan a recodificar a mano en SPSS, (3) errores al olvidar o duplicar la inversión de ítems negativos (como los 55 ítems inversos del Big Five), (4) ausencia de filtros automáticos de respuestas aleatorias (LongString, IRV, tiempos acelerados), y (5) ausencia de alertas condicionales de seguridad ante riesgo en el Ítem 9 del PHQ-9."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Es legal anexar el cuadernillo, la ficha técnica y los baremos en el repositorio universitario (DSpace)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí en BIVEC Open Lab, porque cada instrumento declara explícitamente su licencia abierta: CC0 1.0 / CC BY-SA 4.0 en Big Five BF-ES y liberación sin permiso ni regalías de Pfizer Inc. (2010) + CC BY 4.0 en PHQ-9/GAD-7. En cambio, las baterías comerciales cerradas (NEO-PI-R, BFQ, BDI-II) prohíben reproducir reactivos o baremos en anexos públicos de DSpace."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué hago si mi muestra de tesis supera los 200 participantes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "En Acceso Abierto puedes crear evaluaciones grupales gratuitas de hasta 200 participantes cada una sin costo; si tu estudio requiere 300 o 500 casos (por ejemplo, dos facultades o dos sedes), puedes crear enlaces separados por estrato/carpeta en BIVEC Suite y unir los Excel idénticos en SPSS/R, o solicitar ampliación puntual de cupo desde tu cuenta."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cuándo debo usar PHQ-8 en lugar de PHQ-9 en una tesis en línea?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cuando realizas una encuesta poblacional o tesis masiva en línea donde el equipo investigador no dispone de protocolo de derivación o guardia clínica inmediata para responder ante el Ítem 9 (ideación de muerte o autolesión). En la Suite de BIVEC puedes activar el modo PHQ-8 (15 ítems con GAD-7) dentro de Opciones avanzadas para grupos; su correlación con el PHQ-9 es r = 0,996 (Wu et al., 2020)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Dónde genero la sección de Instrumentos APA 7 y el Consentimiento CEISH/IRB listo para mi tesis?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "En el Generador APA 7 + CEISH/IRB de esta misma página (#generador-apa-ceish). Eliges tu instrumento (Big Five BF-ES, PHQ-9 + GAD-7, PHQ-8 + GAD-7 o batería combinada), tu país y tu modalidad, y obtienes en segundos el texto metodológico, las referencias en formato APA 7 con archivo .ris para Zotero o Mendeley, y la plantilla de consentimiento informado sin recolección de datos personales (0 PII) imprimible en PDF A4."
+            }
+          }
         ]
       }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Inicio",
-          "item": "https://somosbivec.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Para tesis",
-          "item": "https://somosbivec.com/tesis/"
-        }
-      ]
-    },
-    {
-      "@type": "FAQPage",
-      "@id": "https://somosbivec.com/tesis/#faq",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "¿Los jurados y comités de tesis aceptan tests psicológicos de dominio público y acceso abierto?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Sí. La validez científica no depende de pagar a una editorial, sino de la evidencia psicométrica documentada (confiabilidad α/ω, estructura factorial, baremos estratificados y fuente primaria). Tanto IPIP-NEO-120 (Consorcio IPIP / Johnson, 2014) como PHQ-9 y GAD-7 (Kroenke et al., 2001; Spitzer et al., 2006; liberados sin regalías por Pfizer en 2010) son estándares ampliamente publicados en revistas indexadas de psicología y medicina."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Por qué evitar transcribir tests psicológicos a Google Forms en una tesis?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Transcribir escalas a Google Forms introduce cinco riesgos frecuentes: (1) matrices largas difíciles de responder en celular, (2) exportaciones en texto que obligan a recodificar a mano en SPSS, (3) errores al olvidar o duplicar la inversión de ítems negativos (como los 55 ítems inversos del Big Five), (4) ausencia de filtros automáticos de respuestas aleatorias (LongString, IRV, tiempos acelerados), y (5) ausencia de alertas condicionales de seguridad ante riesgo en el Ítem 9 del PHQ-9."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Es legal anexar el cuadernillo, la ficha técnica y los baremos en el repositorio universitario (DSpace)?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Sí en BIVEC Open Lab, porque cada instrumento declara explícitamente su licencia abierta: CC0 1.0 / CC BY-SA 4.0 en Big Five BF-ES y liberación sin permiso ni regalías de Pfizer Inc. (2010) + CC BY 4.0 en PHQ-9/GAD-7. En cambio, las baterías comerciales cerradas (NEO-PI-R, BFQ, BDI-II) prohíben reproducir reactivos o baremos en anexos públicos de DSpace."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Qué hago si mi muestra de tesis supera los 200 participantes?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "En Acceso Abierto puedes crear evaluaciones grupales gratuitas de hasta 200 participantes cada una sin costo; si tu estudio requiere 300 o 500 casos (por ejemplo, dos facultades o dos sedes), puedes crear enlaces separados por estrato/carpeta en BIVEC Suite y unir los Excel idénticos en SPSS/R, o solicitar ampliación puntual de cupo desde tu cuenta."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Cuándo debo usar PHQ-8 en lugar de PHQ-9 en una tesis en línea?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Cuando realizas una encuesta poblacional o tesis masiva en línea donde el equipo investigador no dispone de protocolo de derivación o guardia clínica inmediata para responder ante el Ítem 9 (ideación de muerte o autolesión). En la Suite de BIVEC puedes activar el modo PHQ-8 (15 ítems con GAD-7) dentro de Opciones avanzadas para grupos; su correlación con el PHQ-9 es r = 0,996 (Wu et al., 2020)."
-          }
-        }
-      ]
-    }
-  ]
-}
+    ]
+  }
   </script>
   <style>
     @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
@@ -252,6 +263,23 @@
     .faq-item[open] summary::after { content:"−"; }
     .faq-item p { margin:0 0 1rem; font-size:0.89rem; color:var(--muted); line-height:1.64; max-width:72ch; }
 
+    /* GENERADOR 60s APA 7 + CEISH/IRB */
+    .gen-box { background:#fff; border:1px solid var(--line); border-radius:14px; padding:1.35rem 1.4rem; margin-top:1.15rem; }
+    .gen-controls { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:0.85rem; margin-bottom:1.15rem; }
+    .gen-field { display:flex; flex-direction:column; gap:0.32rem; }
+    .gen-field label { font-size:0.74rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+    .gen-select { width:100%; border:1px solid var(--line); border-radius:8px; padding:0.55rem 0.72rem; font-family:inherit; font-size:0.85rem; color:var(--ink); background:#fff; outline:none; }
+    .gen-select:focus { border-color:var(--brand); box-shadow:0 0 0 3px rgba(20,43,71,0.08); }
+    .gen-tabs { display:flex; flex-wrap:wrap; gap:0.45rem; border-bottom:1px solid var(--line); padding-bottom:0.75rem; margin-bottom:0.95rem; }
+    .gen-tab { border:1px solid var(--line); background:#fff; color:var(--muted); border-radius:999px; padding:0.36rem 0.82rem; font-size:0.8rem; font-weight:600; cursor:pointer; font-family:inherit; transition:0.15s; }
+    .gen-tab:hover { border-color:#CBD5E1; color:var(--ink); }
+    .gen-tab.active { background:var(--brand); border-color:var(--brand); color:#fff; }
+    .gen-out { background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:1rem 1.1rem; font-size:0.86rem; line-height:1.68; color:var(--ink); white-space:pre-wrap; font-family:inherit; }
+    .gen-meta-note { margin:0.65rem 0 0; font-size:0.77rem; color:var(--muted); line-height:1.5; }
+    .gen-actions { display:flex; flex-wrap:wrap; align-items:center; gap:0.55rem; margin-top:0.9rem; }
+    .gen-status { font-size:0.78rem; font-weight:600; color:#047857; margin-left:0.2rem; }
+    @media (max-width:760px) { .gen-controls { grid-template-columns:1fr; } .gen-box { padding:1.05rem; } }
+
     .site-footer { border-top:1px solid var(--line); background:#fff; padding:3rem 1.25rem 2rem; font-size:0.84rem; color:var(--muted); }
     .foot-in { max-width:1080px; margin:0 auto; }
     .foot-grid { display:grid; grid-template-columns:1.55fr repeat(3, minmax(130px, 1fr)); gap:2rem 2.25rem; padding-bottom:2.2rem; }
@@ -321,6 +349,7 @@
   <p class="lead">Elige instrumentos de dominio público y acceso abierto con baremos hispanohablantes, aplica por WhatsApp a tus participantes sin recopilar datos personales (0 PII) y descarga bases listas para <strong>SPSS, Jamovi, R y Python</strong> con manual técnico citable.</p>
   <div class="cta-row">
     <a class="btn" href="#matriz">Explorar matriz de instrumentos ↓</a>
+    <a class="btn btn-soft" href="#generador-apa-ceish">Generador APA 7 + CEISH (60s)</a>
     <a class="btn btn-soft" href="../app/">Crear enlace grupal gratis</a>
   </div>
   <p class="hero-post-link">¿Ya recogiste datos o defendiste tu tesis? <a href="../colaborar/">Aporta tu matriz o registra tu tesis en Colaborar →</a></p>
@@ -425,6 +454,63 @@
         </tbody>
       </table>
       <div id="mxEmpty" class="mx-empty">No hay instrumentos que coincidan con tu búsqueda. Prueba activando «Mostrar en preparación» o borrando el filtro.</div>
+    </div>
+  </section>
+
+  <!-- BLOQUE 1B: GENERADOR 60s APA 7 + CONSENTIMIENTO CEISH/IRB -->
+  <section id="generador-apa-ceish" class="sec">
+    <h2>Generador en 60 segundos: Metodología APA 7 y Consentimiento CEISH/IRB</h2>
+    <p class="sec-sub">Selecciona instrumento, país y modalidad. Genera al instante el párrafo de instrumentos y procedimiento en APA 7, referencias listas para Zotero/Mendeley (.ris) y el modelo de consentimiento informado adaptado a la normativa local de datos (0 PII).</p>
+    <div class="gen-box">
+      <div class="gen-controls">
+        <div class="gen-field">
+          <label for="genInstrument">1. Instrumento o batería</label>
+          <select id="genInstrument" class="gen-select" onchange="renderThesisGenerator()">
+            <option value="bf-es">Big Five (BF-ES · IPIP-NEO-120 · 120 ítems)</option>
+            <option value="phq-gad">PHQ-9 + GAD-7 (Depresión y Ansiedad · 16 ítems + func.)</option>
+            <option value="phq8-gad7">PHQ-8 + GAD-7 (Cribado poblacional sin Ítem 9 · 15 ítems)</option>
+            <option value="battery">Batería combinada BF-ES + PHQ-9/GAD-7 (2 etapas)</option>
+          </select>
+        </div>
+        <div class="gen-field">
+          <label for="genCountry">2. País y marco legal CEISH/IRB</label>
+          <select id="genCountry" class="gen-select" onchange="renderThesisGenerator()">
+            <option value="EC">Ecuador (LOPDP · MSP 171 opc. 6)</option>
+            <option value="PE">Perú (Ley N.° 29733 · MINSA 113 opc. 5)</option>
+            <option value="CO">Colombia (Ley 1581 · Línea 106 / 192 opc. 4)</option>
+            <option value="MX">México (LFPDPPP · Línea de la Vida 800 911 2000)</option>
+            <option value="ES">España (RGPD / LOPDGDD · Línea 024)</option>
+            <option value="CL">Chile (Ley 19.628 / 21.719 · MINSAL *4141)</option>
+            <option value="AR">Argentina (Ley 25.326 · Línea 135 / 0800 345 1435)</option>
+            <option value="INT">Internacional / Otros (Helsinki y CIOMS/OMS)</option>
+          </select>
+        </div>
+        <div class="gen-field">
+          <label for="genModality">3. Modalidad de aplicación</label>
+          <select id="genModality" class="gen-select" onchange="renderThesisGenerator()">
+            <option value="group">Enlace grupal anónimo (0 PII · Suite BIVEC)</option>
+            <option value="individual">Aplicación clínica / entrevista 1:1</option>
+            <option value="offline">Cuadernillo impreso + hoja de puntuación</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="gen-tabs" role="tablist" aria-label="Documento generado">
+        <button type="button" class="gen-tab active" data-gentab="apa" onclick="setGenTab('apa')">Instrumentos y procedimiento (APA 7)</button>
+        <button type="button" class="gen-tab" data-gentab="refs" onclick="setGenTab('refs')">Referencias APA 7</button>
+        <button type="button" class="gen-tab" data-gentab="ceish" onclick="setGenTab('ceish')">Consentimiento CEISH / IRB</button>
+      </div>
+
+      <div id="genOutput" class="gen-out" aria-live="polite"></div>
+      <p id="genMetaNote" class="gen-meta-note"></p>
+
+      <div class="gen-actions">
+        <button type="button" class="btn btn-sm" onclick="copyGeneratedDoc()">Copiar texto actual</button>
+        <button type="button" class="btn btn-soft btn-sm" onclick="downloadGeneratedRis()">Descargar referencias (.ris)</button>
+        <button type="button" class="btn btn-soft btn-sm" onclick="printGeneratedConsent()">Imprimir Consentimiento (A4)</button>
+        <a class="btn btn-soft btn-sm" href="../app/">Abrir enlace grupal en Suite →</a>
+        <span id="genStatus" class="gen-status" role="status"></span>
+      </div>
     </div>
   </section>
 
@@ -563,6 +649,7 @@
         <a href="../big-five/">Big Five (BF-ES)</a>
         <a href="../phq-gad/">Depresión y Ansiedad (PHQ-9 / GAD-7)</a>
         <a href="../app/">Mi cuenta (Suite)</a>
+        <a href="../instituciones/">Planes e instituciones</a>
       </div>
       <div class="foot-col">
         <h4>Comunidad</h4>
@@ -619,6 +706,182 @@ function filterMatrix() {
   if (emp) emp.style.display = vis === 0 ? "block" : "none";
 }
 (function(){var t=document.getElementById("bivecTopBtn");if(!t)return;window.addEventListener("scroll",function(){t.classList.toggle("show",window.scrollY>480);},{passive:true});})();
+
+/* GENERADOR 60s APA 7 + CEISH/IRB */
+const GEN_INSTRUMENTS = {
+  "bf-es": {
+    label: "Big Five BF-ES (IPIP-NEO-120)",
+    method: "Para la evaluación de rasgos de personalidad se empleó la versión hispanohablante del International Personality Item Pool NEO-120 (IPIP-NEO-120; Johnson, 2014; Goldberg et al., 2006), instrumentada como Test de Personalidad Big Five en Español (BF-ES; Imbaquingo Castro, 2026) a través de la infraestructura abierta BIVEC Open Lab. El cuestionario consta de 120 reactivos en escala Likert de 5 puntos (1 = muy en desacuerdo a 5 = muy de acuerdo) distribuidos en 5 dominios y 30 facetas (4 ítems por faceta, con 54 ítems de puntuación inversa). La puntuación utiliza aritmética determinista (redondeo simétrico ROUND_HALF_UP) frente a baremos hispanohablantes de referencia estratificados por sexo y grupo etario.",
+    refs: [
+      "Goldberg, L. R., Johnson, J. A., Eber, H. W., Hogan, R., Ashton, M. C., Cloninger, C. R., & Gough, H. G. (2006). The international personality item pool and the future of public-domain personality measures. Journal of Research in Personality, 40(1), 84–96. https://doi.org/10.1016/j.jrp.2005.08.007",
+      "Imbaquingo Castro, J. A. (2026). Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 facetas, baremos hispanos y guía de interpretación). BIVEC Open Lab / Zenodo. https://doi.org/10.5281/zenodo.25072172",
+      "Johnson, J. A. (2014). Measuring thirty facets of the Five Factor Model with a 120-item public domain inventory: Development of the IPIP-NEO-120. Journal of Research in Personality, 51, 78–89. https://doi.org/10.1016/j.jrp.2014.05.003"
+    ],
+    risIds: ["goldberg2006", "johnson2014", "imbaquingo_bf"],
+    hasCrisisItem: false
+  },
+  "phq-gad": {
+    label: "PHQ-9 + GAD-7 (y PHQ-ADS)",
+    method: "Para el cribado dimensional de sintomatología depresiva y ansiosa se aplicaron las versiones en español del Patient Health Questionnaire-9 (PHQ-9; Kroenke et al., 2001) y del Generalized Anxiety Disorder-7 (GAD-7; Spitzer et al., 2006), junto con su índice compuesto PHQ-ADS de 16 ítems (Kroenke et al., 2016), mediante el protocolo técnico abierto BIVEC-MT-02 (Imbaquingo Castro, 2026b). Ambos instrumentos evalúan la frecuencia sintomática de las últimas dos semanas en escala ordinal de 0 a 3 puntos (0 = nunca a 3 = casi todos los días), incorporando el ítem adicional de interferencia funcional y códigos interoperables LOINC / HL7 FHIR R4. Las puntuaciones directas y latentes (TRI-GRM EAP) se contrastaron con baremos hispanohablantes auditados estratificados por modalidad de aplicación (N = 275.908).",
+    refs: [
+      "Imbaquingo Castro, J. A. (2026b). Manual Técnico de PHQ-9, GAD-7, PHQ-8 y PHQ-ADS en Español (BIVEC-MT-02). BIVEC Open Lab. https://somosbivec.com/phq-gad/",
+      "Kroenke, K., Spitzer, R. L., & Williams, J. B. W. (2001). The PHQ-9: Validity of a brief depression severity measure. Journal of General Internal Medicine, 16(9), 606–613. https://doi.org/10.1046/j.1525-1497.2001.016009606.x",
+      "Kroenke, K., Wu, J., Yu, Z., Bair, M. J., Kean, J., Stump, T., & Monahan, P. O. (2016). Patient Health Questionnaire Anxiety and Depression Scale: Initial validation in three clinical trials. Psychosomatic Medicine, 78(6), 716–727. https://doi.org/10.1097/PSY.0000000000000322",
+      "Spitzer, R. L., Kroenke, K., Williams, J. B. W., & Löwe, B. (2006). A brief measure for assessing generalized anxiety disorder: The GAD-7. Archives of Internal Medicine, 166(10), 1092–1097. https://doi.org/10.1001/archinte.166.10.1092"
+    ],
+    risIds: ["kroenke2001", "spitzer2006", "kroenke2016", "imbaquingo_phq"],
+    hasCrisisItem: true
+  },
+  "phq8-gad7": {
+    label: "PHQ-8 + GAD-7 (sin Ítem 9)",
+    method: "Para el cribado poblacional anónimo sin guardia clínica presencial se aplicó la versión PHQ-8 (omitiendo el ítem 9 sobre ideación autolesiva, con equivalencia diagnóstica r = 0,996 frente al PHQ-9; Wu et al., 2020) en conjunto con el GAD-7 (Spitzer et al., 2006), conformando 15 ítems en escala de 0 a 3 sobre las últimas dos semanas. Tanto PHQ-8 como GAD-7 se administraron en español bajo licencia abierta sin permiso requerido (copyright retenido por Pfizer Inc., 2010) y se procesaron mediante la Suite de BIVEC Open Lab (Imbaquingo Castro, 2026b).",
+    refs: [
+      "Imbaquingo Castro, J. A. (2026b). Manual Técnico de PHQ-9, GAD-7, PHQ-8 y PHQ-ADS en Español (BIVEC-MT-02). BIVEC Open Lab. https://somosbivec.com/phq-gad/",
+      "Spitzer, R. L., Kroenke, K., Williams, J. B. W., & Löwe, B. (2006). A brief measure for assessing generalized anxiety disorder: The GAD-7. Archives of Internal Medicine, 166(10), 1092–1097. https://doi.org/10.1001/archinte.166.10.1092",
+      "Wu, Y., Levis, B., Riehm, K. E., Saadat, N., Levis, A. W., Azar, M., Rice, D. B., Boruff, J., Cuijpers, P., Gilbody, S., Ioannidis, J. P. A., Kloda, L. A., McMillan, D., Patten, S. B., Shrier, I., Ziegelstein, R. C., Akena, D. H., Arroll, B., Ayalon, L., ... Thombs, B. D. (2020). Equivalency of the diagnostic accuracy of the PHQ-8 and PHQ-9: A systematic review and individual participant data meta-analysis. Psychological Medicine, 50(8), 1368–1380. https://doi.org/10.1017/S0033291719001314"
+    ],
+    risIds: ["spitzer2006", "wu2020", "imbaquingo_phq"],
+    hasCrisisItem: false
+  },
+  "battery": {
+    label: "Batería combinada BF-ES + PHQ-9/GAD-7 (2 etapas)",
+    method: "Se aplicó una batería psicométrica secuencial en dos etapas conectadas mediante código pseudonimizado en BIVEC Open Lab: (1) evaluación de rasgos de personalidad mediante el inventario BF-ES / IPIP-NEO-120 de 120 ítems (Johnson, 2014; Goldberg et al., 2006; Imbaquingo Castro, 2026) y (2) cribado clínico de síntomas depresivos y ansiosos mediante PHQ-9 (Kroenke et al., 2001) y GAD-7 (Spitzer et al., 2006) con índice compuesto PHQ-ADS (Kroenke et al., 2016). Al finalizar la Etapa 1, el sistema transfirió automáticamente al participante mediante un identificador de sesión no nominal (0 PII) hacia la Etapa 2 para conservar la trazabilidad por código de estudio sin recopilar nombres ni correos.",
+    refs: [
+      "Goldberg, L. R., Johnson, J. A., Eber, H. W., Hogan, R., Ashton, M. C., Cloninger, C. R., & Gough, H. G. (2006). The international personality item pool and the future of public-domain personality measures. Journal of Research in Personality, 40(1), 84–96. https://doi.org/10.1016/j.jrp.2005.08.007",
+      "Imbaquingo Castro, J. A. (2026). Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores. BIVEC Open Lab / Zenodo. https://doi.org/10.5281/zenodo.25072172",
+      "Imbaquingo Castro, J. A. (2026b). Manual Técnico de PHQ-9, GAD-7, PHQ-8 y PHQ-ADS en Español (BIVEC-MT-02). BIVEC Open Lab. https://somosbivec.com/phq-gad/",
+      "Johnson, J. A. (2014). Measuring thirty facets of the Five Factor Model with a 120-item public domain inventory: Development of the IPIP-NEO-120. Journal of Research in Personality, 51, 78–89. https://doi.org/10.1016/j.jrp.2014.05.003",
+      "Kroenke, K., Spitzer, R. L., & Williams, J. B. W. (2001). The PHQ-9: Validity of a brief depression severity measure. Journal of General Internal Medicine, 16(9), 606–613. https://doi.org/10.1046/j.1525-1497.2001.016009606.x",
+      "Kroenke, K., Wu, J., Yu, Z., Bair, M. J., Kean, J., Stump, T., & Monahan, P. O. (2016). Patient Health Questionnaire Anxiety and Depression Scale. Psychosomatic Medicine, 78(6), 716–727. https://doi.org/10.1097/PSY.0000000000000322",
+      "Spitzer, R. L., Kroenke, K., Williams, J. B. W., & Löwe, B. (2006). A brief measure for assessing generalized anxiety disorder: The GAD-7. Archives of Internal Medicine, 166(10), 1092–1097. https://doi.org/10.1001/archinte.166.10.1092"
+    ],
+    risIds: ["goldberg2006", "johnson2014", "imbaquingo_bf", "kroenke2001", "spitzer2006", "kroenke2016", "imbaquingo_phq"],
+    hasCrisisItem: true
+  }
+};
+
+const GEN_COUNTRIES = {
+  EC: { name: "Ecuador", law: "Ley Orgánica de Protección de Datos Personales (LOPDP, 2021) y lineamientos de Comités de Ética de Investigación en Seres Humanos (CEISH)", crisis: "171 opción 6 (MSP) · Emergencias 911" },
+  PE: { name: "Perú", law: "Ley N.° 29733 (Ley de Protección de Datos Personales) y normativa vigente de Comités Institucionales de Ética en Investigación (CIEI)", crisis: "113 opción 5 (MINSA) · WhatsApp 955 557 000" },
+  CO: { name: "Colombia", law: "Ley Estatutaria 1581 de 2012 (Protección de Datos Personales) y Resolución 8430 de 1993", crisis: "106 (Línea Nacional) · Línea 192 opción 4" },
+  MX: { name: "México", law: "Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP) y Reglamento de la LGS en Materia de Investigación", crisis: "800 911 2000 (Línea de la Vida 24/7) · 911" },
+  ES: { name: "España", law: "Reglamento General de Protección de Datos (RGPD UE 2016/679) y Ley Orgánica 3/2018 (LOPDGDD)", crisis: "024 (Línea de atención a la conducta suicida) · 112" },
+  CL: { name: "Chile", law: "Ley N.° 19.628 / Ley N.° 21.719 sobre Protección de Datos Personales y Ley N.° 20.120 sobre investigación científica en seres humanos", crisis: "*4141 (Línea de Prevención del Suicidio MINSAL)" },
+  AR: { name: "Argentina", law: "Ley N.° 25.326 de Protección de los Datos Personales y Guía de Investigaciones en Salud Humana (Resolución 1480/2011)", crisis: "135 (CABA/GBA) · 0800 345 1435 (todo el país)" },
+  INT: { name: "Jurisdicción internacional / multi-país", law: "Declaración de Helsinki de la AMM y Pautas Éticas Internacionales CIOMS/OMS", crisis: "servicios locales de urgencias o líneas nacionales de prevención de suicidio de cada país participante" }
+};
+
+const GEN_MODALITIES = {
+  group: "La recolección de datos se realizó de forma telemática mediante enlace grupal abierto de la Suite BIVEC (https://somosbivec.com/app/) bajo arquitectura cero datos personales identificables (0 PII): no se solicitaron nombres, documentos de identidad, correos electrónicos ni direcciones IP, asignando códigos alfanuméricos pseudonimizados de sesión y registrando banderas automáticas de calidad psicométrica (latencia y patrones invariantes) antes de exportar la matriz estructurada.",
+  individual: "La administración se realizó de manera individual (entrevista clínica o consulta asistida) registrando las respuestas en sesión aislada sin almacenamiento de identificadores civiles (0 PII), verificando las banderas de atención y obteniendo el perfil cuantitativo y latente de forma determinista.",
+  offline: "La aplicación se efectuó en formato impreso (cuadernillo A4 sin registro nominal) utilizando códigos alfanuméricos de participante para su posterior tabulación y verificación de consistencia frente a los baremos abiertos."
+};
+
+const GEN_RIS_MAP = {
+  goldberg2006: ["TY  - JOUR", "AU  - Goldberg, Lewis R.", "AU  - Johnson, John A.", "AU  - Eber, Herbert W.", "AU  - Hogan, Robert", "AU  - Ashton, Michael C.", "AU  - Cloninger, C. Robert", "AU  - Gough, Harrison G.", "PY  - 2006", "TI  - The international personality item pool and the future of public-domain personality measures", "JO  - Journal of Research in Personality", "VL  - 40", "IS  - 1", "SP  - 84", "EP  - 96", "DO  - 10.1016/j.jrp.2005.08.007", "ER  - "],
+  johnson2014: ["TY  - JOUR", "AU  - Johnson, John A.", "PY  - 2014", "TI  - Measuring thirty facets of the Five Factor Model with a 120-item public domain inventory: Development of the IPIP-NEO-120", "JO  - Journal of Research in Personality", "VL  - 51", "SP  - 78", "EP  - 89", "DO  - 10.1016/j.jrp.2014.05.003", "ER  - "],
+  imbaquingo_bf: ["TY  - RPRT", "AU  - Imbaquingo Castro, Jaime Alexander", "PY  - 2026", "TI  - Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 facetas, baremos hispanos y guia de interpretacion)", "PB  - BIVEC Open Lab / Zenodo", "DO  - 10.5281/zenodo.25072172", "UR  - https://somosbivec.com/big-five/", "ER  - "],
+  kroenke2001: ["TY  - JOUR", "AU  - Kroenke, Kurt", "AU  - Spitzer, Robert L.", "AU  - Williams, Janet B. W.", "PY  - 2001", "TI  - The PHQ-9: Validity of a brief depression severity measure", "JO  - Journal of General Internal Medicine", "VL  - 16", "IS  - 9", "SP  - 606", "EP  - 613", "DO  - 10.1046/j.1525-1497.2001.016009606.x", "ER  - "],
+  spitzer2006: ["TY  - JOUR", "AU  - Spitzer, Robert L.", "AU  - Kroenke, Kurt", "AU  - Williams, Janet B. W.", "AU  - Lowe, Bernd", "PY  - 2006", "TI  - A brief measure for assessing generalized anxiety disorder: The GAD-7", "JO  - Archives of Internal Medicine", "VL  - 166", "IS  - 10", "SP  - 1092", "EP  - 1097", "DO  - 10.1001/archinte.166.10.1092", "ER  - "],
+  kroenke2016: ["TY  - JOUR", "AU  - Kroenke, Kurt", "AU  - Wu, Jingwei", "AU  - Yu, Zhangsheng", "AU  - Bair, Matthew J.", "AU  - Kean, Jacob", "AU  - Stump, Timothy", "AU  - Monahan, Patrick O.", "PY  - 2016", "TI  - Patient Health Questionnaire Anxiety and Depression Scale: Initial validation in three clinical trials", "JO  - Psychosomatic Medicine", "VL  - 78", "IS  - 6", "SP  - 716", "EP  - 727", "DO  - 10.1097/PSY.0000000000000322", "ER  - "],
+  imbaquingo_phq: ["TY  - RPRT", "AU  - Imbaquingo Castro, Jaime Alexander", "PY  - 2026", "TI  - Manual Tecnico de PHQ-9, GAD-7, PHQ-8 y PHQ-ADS en Espanol (BIVEC-MT-02)", "PB  - BIVEC Open Lab", "UR  - https://somosbivec.com/phq-gad/", "ER  - "],
+  wu2020: ["TY  - JOUR", "AU  - Wu, Yin", "AU  - Levis, Brooke", "AU  - Riehm, Kira E.", "AU  - Thombs, Brett D.", "PY  - 2020", "TI  - Equivalency of the diagnostic accuracy of the PHQ-8 and PHQ-9: A systematic review and individual participant data meta-analysis", "JO  - Psychological Medicine", "VL  - 50", "IS  - 8", "SP  - 1368", "EP  - 1380", "DO  - 10.1017/S0033291719001314", "ER  - "]
+};
+
+let _genTab = "apa";
+
+function setGenTab(tab) {
+  _genTab = tab;
+  document.querySelectorAll(".gen-tab").forEach(function (b) {
+    b.classList.toggle("active", b.dataset.gentab === tab);
+  });
+  renderThesisGenerator();
+}
+
+function buildGeneratedTexts() {
+  const instKey = (document.getElementById("genInstrument") || {}).value || "bf-es";
+  const countryKey = (document.getElementById("genCountry") || {}).value || "EC";
+  const modKey = (document.getElementById("genModality") || {}).value || "group";
+  const inst = GEN_INSTRUMENTS[instKey];
+  const cty = GEN_COUNTRIES[countryKey];
+  const modTxt = GEN_MODALITIES[modKey];
+
+  const crisisClause = inst.hasCrisisItem
+    ? " Adicionalmente, dado que el protocolo incluye el Ítem 9 del PHQ-9, se activó el protocolo automático de visualización inmediata de líneas gratuitas de apoyo para " + cty.name + " (" + cty.crisis + ") ante cualquier respuesta distinta de cero."
+    : "";
+
+  const apa = "Instrumentos\n" + inst.method + "\n\nProcedimiento y Consideraciones Éticas (" + cty.name + ")\n" + modTxt + " El estudio se condujo conforme a la Declaración de Helsinki y a la normativa aplicable en " + cty.name + " (" + cty.law + "), previa obtención del consentimiento informado electrónico de cada participante." + crisisClause;
+
+  const refs = inst.refs.join("\n\n");
+
+  const ceishCrisis = inst.hasCrisisItem
+    ? "\n\n5. PROTOCOLO DE SEGURIDAD Y LÍNEAS DE APOYO (" + cty.name.toUpperCase() + ")\nSi alguna pregunta le genera malestar emocional o responde afirmativamente sobre pensamientos de hacerse daño, la plataforma mostrará de manera automática e inmediata los canales gratuitos de asistencia de " + cty.name + ": " + cty.crisis + ". Este protocolo es de cribado académico y no sustituye valoración médica de urgencia."
+    : "\n\n5. CONTACTO ANTE MALESTAR EMOCIONAL\nLa participación no conlleva riesgos físicos. Si experimenta malestar emocional durante el estudio en " + cty.name + ", puede acceder de forma gratuita y confidencial a " + cty.crisis + ".";
+
+  const ceish = "CONSENTIMIENTO INFORMADO PARA PARTICIPACIÓN EN INVESTIGACIÓN PSICOLÓGICA\n"
+    + "Marco ético y legal: " + cty.law + " (" + cty.name + ")\n"
+    + "Instrumento(s): " + inst.label + "\n\n"
+    + "1. PROPÓSITO DEL ESTUDIO\nSe le invita a participar voluntariamente en una investigación académica orientada a evaluar indicadores mediante instrumentos psicométricos validados en español.\n\n"
+    + "2. PROCEDIMIENTO Y CONFIDENCIALIDAD (ARQUITECTURA 0 PII)\nSu participación es completamente anónima y pseudonimizada. No se solicitarán su nombre completo, número de documento de identidad, dirección domiciliaria, correo electrónico ni dirección IP. Las respuestas se almacenan únicamente asociadas a un código aleatorio de sesión para fines estadísticos agregados, en cumplimiento de " + cty.law + ".\n\n"
+    + "3. VOLUNTARIEDAD Y RETIRO\nPuede aceptar o rechazar su participación, o cerrar el cuestionario en cualquier momento antes de enviarlo, sin que ello le ocasione perjuicio académico, laboral o clínico alguno.\n\n"
+    + "4. BENEFICIOS Y USO ACADÉMICO\nLos resultados agregados podrán utilizarse en tesis de grado/posgrado o publicaciones científicas sin posibilidad de reidentificación individual."
+    + ceishCrisis
+    + "\n\nACEPTACIÓN:\n[ ] Declaro ser mayor de 18 años, haber leído la información anterior y aceptar participar voluntariamente.";
+
+  return { apa, refs, ceish, inst, cty };
+}
+
+function renderThesisGenerator() {
+  const out = document.getElementById("genOutput");
+  const note = document.getElementById("genMetaNote");
+  if (!out) return;
+  const res = buildGeneratedTexts();
+  out.textContent = res[_genTab] || res.apa;
+  if (note) {
+    note.textContent = "Configuración activa: " + res.inst.label + " · " + res.cty.name + " · Protección de datos: " + res.cty.law + ".";
+  }
+}
+
+function copyGeneratedDoc() {
+  const res = buildGeneratedTexts();
+  const txt = res[_genTab] || res.apa;
+  const st = document.getElementById("genStatus");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(function () {
+      if (st) { st.textContent = "Copiado al portapapeles"; setTimeout(function () { st.textContent = ""; }, 2600); }
+    });
+  }
+}
+
+function downloadGeneratedRis() {
+  const res = buildGeneratedTexts();
+  const lines = [];
+  (res.inst.risIds || []).forEach(function (id) {
+    if (GEN_RIS_MAP[id]) lines.push(GEN_RIS_MAP[id].join("\n"));
+  });
+  const blob = new Blob([lines.join("\n\n") + "\n"], { type: "application/x-research-info-systems;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "BIVEC_" + (document.getElementById("genInstrument").value || "tesis") + "_APA7.ris";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 300);
+  const st = document.getElementById("genStatus");
+  if (st) { st.textContent = "Archivo .ris descargado"; setTimeout(function () { st.textContent = ""; }, 2600); }
+}
+
+function printGeneratedConsent() {
+  const res = buildGeneratedTexts();
+  const w = window.open("", "_blank", "width=820,height=900");
+  if (!w) return;
+  const safeBody = res.ceish.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br>");
+  w.document.write("<!DOCTYPE html><html lang='es'><head><meta charset='UTF-8'><title>Consentimiento CEISH/IRB — BIVEC</title>"
+    + "<style>body{font-family:Georgia,serif;color:#111827;margin:22mm;line-height:1.6;font-size:11pt;}h1{font-size:12pt;margin:0 0 12px;}@media print{body{margin:16mm;}}</style>"
+    + "</head><body><div>" + safeBody + "</div><script>window.onload=function(){window.print();};<\/script></body></html>");
+  w.document.close();
+}
+
+renderThesisGenerator();
 </script>
 </body>
 </html>

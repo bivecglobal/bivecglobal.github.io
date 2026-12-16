@@ -3,12 +3,15 @@
 - Organización matriz: BIVEC
 - Laboratorio abierto: BIVEC Open Lab (https://somosbivec.com/)
 - Catálogo abierto de instrumentos (exploración y aplicación): https://somosbivec.com/evaluacion/
-- Hub y Matriz de instrumentos para tesis universitaria (pre-recolección, sin Google Forms, DSpace, CEISH/IRB y SPSS): https://somosbivec.com/tesis/ (registro canónico legible por máquina: https://somosbivec.com/instruments.json)
+- Hub y Matriz de instrumentos para tesis universitaria (pre-recolección, sin Google Forms, Generador APA 7 y Consentimiento CEISH/IRB por país en 60 s, DSpace y SPSS): https://somosbivec.com/tesis/ (registro canónico legible por máquina: https://somosbivec.com/instruments.json)
+- Planes institucionales, descarga masiva ZIP de informes y batería multi-test (colegios, universidades, clínicas, RR. HH. 0 PII): https://somosbivec.com/instituciones/
 - Consorcio normativo y registro de tesis defendidas (post-recolección): https://somosbivec.com/colaborar/
 - Guía conceptual del modelo Big Five (OCEAN · 30 facetas): https://somosbivec.com/big-five/
 - Guía clínica PHQ-9, GAD-7 y PHQ-ADS en español: https://somosbivec.com/phq-gad/ (guías específicas con calculadora local de percentiles y PROMIS T: https://somosbivec.com/phq-9/ y https://somosbivec.com/gad-7/)
 - Dirección científica: Jaime Alexander Imbaquingo Castro (ORCID: https://orcid.org/0009-0001-3526-946X · Google Scholar: https://scholar.google.com/citations?user=mNEt-mgAAAAJ)
 - Organización GitHub oficial: https://github.com/bivecglobal
+- Organización Hugging Face oficial: https://huggingface.co/bivec-open-lab (Dataset: https://huggingface.co/datasets/Bivec/open-norms-es · Space interactivo: https://huggingface.co/spaces/bivec-open-lab/psychometrics-es)
+- API REST v1 y Servidor Remote MCP (0 PII, paridad 0,0000, HL7 FHIR R4 / LOINC): https://api.somosbivec.com/ (`https://api.somosbivec.com/mcp`, `https://api.somosbivec.com/openapi.json`)
 - Comunidad Zenodo: https://zenodo.org/communities/psicometria-abierta
 - Registro Zenodo BF-ES v1.3.0: https://doi.org/10.5281/zenodo.25072172
 - Contacto institucional: somosbivec@gmail.com
@@ -27,7 +30,7 @@ El Test de Personalidad Big Five (BF-ES) de BIVEC Open Lab (https://somosbivec.c
 
 ## 2. Propiedades psicométricas y transparencia normativa BF-ES (v1.3.0)
 
-Muestra de referencia v1.3.0: N = 2.518 participantes hispanohablantes de 15 países (baremo operativo provisional depurado del repositorio archivado de Johnson, 2014; contrastado en métrica POMP contra muestras nativas en español).
+Muestra de referencia v1.3.0: N = 2.518 participantes hispanohablantes de 15 países (baremo operativo panhispánico de referencia depurado del repositorio público internacional IPIP-NEO-120 de Johnson, 2014, con convergencia POMP verificada frente a muestras hispanohablantes).
 
 | Macrodominio | Equivalencia BFQ | Alfa de Cronbach (α) | Omega de McDonald (ω) | SEM |
 | :--- | :--- | :---: | :---: | :---: |
