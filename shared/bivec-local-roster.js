@@ -114,9 +114,49 @@
     return { bg, card: document.getElementById("bvcRosterCard") };
   }
 
-  function closeModal() {
+  let _bvcrHistPushed = false;
+  let _bvcrHistIgnore = false;
+
+  function isModalOpen() {
+    const bg = document.getElementById("bvcRosterModal");
+    return Boolean(bg && bg.classList.contains("open"));
+  }
+
+  function pushRosterHist() {
+    if (!_bvcrHistPushed) {
+      try { history.pushState({ bvcrModal: true }, ""); _bvcrHistPushed = true; } catch (e) {}
+    }
+  }
+
+  function closeModal(fromPopState) {
     const bg = document.getElementById("bvcRosterModal");
     if (bg) bg.classList.remove("open");
+    if (!fromPopState && _bvcrHistPushed) {
+      _bvcrHistPushed = false;
+      if (history.state && history.state.bvcrModal) {
+        _bvcrHistIgnore = true;
+        try { history.back(); } catch (e) { _bvcrHistIgnore = false; }
+      }
+    } else {
+      _bvcrHistPushed = false;
+    }
+  }
+
+  if (!global.__bvcrBackBound) {
+    global.__bvcrBackBound = true;
+    global.addEventListener("popstate", function (ev) {
+      if (_bvcrHistIgnore) { _bvcrHistIgnore = false; return; }
+      if (isModalOpen()) {
+        closeModal(true);
+        if (ev && typeof ev.stopImmediatePropagation === "function") ev.stopImmediatePropagation();
+      }
+    }, true);
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && isModalOpen()) {
+        closeModal(false);
+        if (typeof ev.stopImmediatePropagation === "function") ev.stopImmediatePropagation();
+      }
+    }, true);
   }
 
   async function readSheetRows(file) {
@@ -282,8 +322,9 @@
       </div>
     `;
     bg.classList.add("open");
-    document.getElementById("bvcrClose").onclick = closeModal;
-    bg.onclick = ev => { if (ev.target === bg) closeModal(); };
+    pushRosterHist();
+    document.getElementById("bvcrClose").onclick = () => closeModal(false);
+    bg.onclick = ev => { if (ev.target === bg) closeModal(false); };
 
     const ta = document.getElementById("bvcrNames");
     const pfxEl = document.getElementById("bvcrPrefix");
@@ -352,9 +393,10 @@
       </div>
     `;
     bg.classList.add("open");
-    document.getElementById("bvcrClose").onclick = closeModal;
-    document.getElementById("bvcrDoneBtn").onclick = closeModal;
-    bg.onclick = ev => { if (ev.target === bg) closeModal(); };
+    pushRosterHist();
+    document.getElementById("bvcrClose").onclick = () => closeModal(false);
+    document.getElementById("bvcrDoneBtn").onclick = () => closeModal(false);
+    bg.onclick = ev => { if (ev.target === bg) closeModal(false); };
     const clr = document.getElementById("bvcrClearBtn");
     if (clr) {
       clr.onclick = () => {

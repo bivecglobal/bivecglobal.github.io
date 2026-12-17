@@ -206,9 +206,49 @@
     return { bg, card: document.getElementById("bvcConsentCard") };
   }
 
-  function closeModal() {
+  let _bvccHistPushed = false;
+  let _bvccHistIgnore = false;
+
+  function isModalOpen() {
+    const bg = document.getElementById("bvcConsentModal");
+    return Boolean(bg && bg.classList.contains("open"));
+  }
+
+  function pushConsentHist() {
+    if (!_bvccHistPushed) {
+      try { history.pushState({ bvccModal: true }, ""); _bvccHistPushed = true; } catch (e) {}
+    }
+  }
+
+  function closeModal(fromPopState) {
     const bg = document.getElementById("bvcConsentModal");
     if (bg) bg.classList.remove("open");
+    if (!fromPopState && _bvccHistPushed) {
+      _bvccHistPushed = false;
+      if (history.state && history.state.bvccModal) {
+        _bvccHistIgnore = true;
+        try { history.back(); } catch (e) { _bvccHistIgnore = false; }
+      }
+    } else {
+      _bvccHistPushed = false;
+    }
+  }
+
+  if (!global.__bvccBackBound) {
+    global.__bvccBackBound = true;
+    global.addEventListener("popstate", function (ev) {
+      if (_bvccHistIgnore) { _bvccHistIgnore = false; return; }
+      if (isModalOpen()) {
+        closeModal(true);
+        if (ev && typeof ev.stopImmediatePropagation === "function") ev.stopImmediatePropagation();
+      }
+    }, true);
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && isModalOpen()) {
+        closeModal(false);
+        if (typeof ev.stopImmediatePropagation === "function") ev.stopImmediatePropagation();
+      }
+    }, true);
   }
 
   function openFullSheet(opts) {
@@ -230,9 +270,10 @@
       </div>
     `;
     bg.classList.add("open");
-    document.getElementById("bvccClose").onclick = closeModal;
-    document.getElementById("bvccOkBtn").onclick = closeModal;
-    bg.onclick = ev => { if (ev.target === bg) closeModal(); };
+    pushConsentHist();
+    document.getElementById("bvccClose").onclick = () => closeModal(false);
+    document.getElementById("bvccOkBtn").onclick = () => closeModal(false);
+    bg.onclick = ev => { if (ev.target === bg) closeModal(false); };
   }
 
   /**
@@ -270,6 +311,7 @@
         </div>
       `;
       bg.classList.add("open");
+      pushConsentHist();
       bg.onclick = null; // Must actively choose accept or cancel
       document.getElementById("bvccGateAccept").onclick = () => {
         const chk = document.getElementById("bvccGateChk");
@@ -279,11 +321,11 @@
           if (er) er.style.display = "block";
           return;
         }
-        closeModal();
+        closeModal(false);
         resolve({ accepted: true, consent_ver: getConsentVersion(c.code), consent_ts: Math.floor(Date.now() / 1000) });
       };
       document.getElementById("bvccGateCancel").onclick = () => {
-        closeModal();
+        closeModal(false);
         resolve({ accepted: false });
       };
     });
@@ -398,39 +440,58 @@
       };
     }
 
-    // Verification badge pill on top right
+    // Verification badge pill on top right (dynamically sized so text NEVER overflows box)
     const isTpl = Boolean(opts && opts.isTemplate);
+    const isIndividual = !isTpl && /^IND-/i.test(String(study.code || ""));
+    const pillTxt = isTpl ? "MODELO PREVIO · SIN SELLO" : "VERIFICADO POR SERVIDOR";
+    ctx.font = "700 20px Inter, Arial, sans-serif";
+    const pillW = Math.ceil(ctx.measureText(pillTxt).width + 52);
+    const pillH = 50;
+    const pillX = W - 104 - pillW;
+    const pillY = 86;
     ctx.fillStyle = isTpl ? "#334155" : "#0F766E";
     ctx.beginPath();
-    ctx.roundRect(W - 438, 96, 334, 54, 27);
+    ctx.roundRect(pillX, pillY, pillW, pillH, 25);
     ctx.fill();
     ctx.fillStyle = "#FFFFFF";
-    ctx.font = "700 21px Inter, Arial, sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText(isTpl ? "MODELO PARA ANTEPROYECTO (CEISH)" : "SELLO VERIFICABLE EN SERVIDOR", W - 271, 130);
+    ctx.fillText(pillTxt, pillX + pillW / 2, pillY + 32);
     ctx.textAlign = "left";
 
-    // Study Summary Card (2-pass dynamic height so long titles never overflow)
-    let y = 286;
+    // Study Summary Card (2-pass dynamic height supporting up to 3 wrapped lines with zero clipping)
+    let y = 278;
+    const coverageTxt = isTpl
+      ? `Modelo previo a recolección (aceptación electrónica obligatoria antes del Ítem 1 · v${getConsentVersion(jur)})`
+      : (isIndividual
+          ? (totalN > 0
+              ? `1 participante confirmó aceptación electrónica previa al Ítem 1 (Versión ${getConsentVersion(jur)})`
+              : `Pendiente de respuesta del participante (0 de 1 · Versión ${getConsentVersion(jur)})`)
+          : `${consN} de ${totalN} participantes aceptaron el consentimiento previo al Ítem 1 (Versión ${getConsentVersion(jur)})`);
+    const studyRowLbl = isTpl ? "Anteproyecto / Estudio" : (isIndividual ? "Evaluación individual" : "Estudio grupal");
     const metaRows = [
-      ["Estudio / Grupo", `${study.title || study.code || "Estudio"}  (Código: ${study.code || "—"})`],
-      ["Institución / Responsable", [brandName, evalName].filter(Boolean).join(" · ") || "No especificada"],
+      [studyRowLbl, isTpl ? (study.title || "Anteproyecto de investigación") : `${study.title || study.code || "Estudio"}  (Código: ${study.code || "—"})`],
+      ["Institución / Responsable", [brandName, evalName].filter(Boolean).join(" · ") || "Por definir"],
       ["Instrumento aplicado", instName],
       ["Finalidad y ámbito", purpName],
       ["Jurisdicción y norma", c.fullLaw],
-      ["Cobertura de consentimiento", isTpl ? `Modelo oficial previo a recolección (aceptación electrónica obligatoria antes del Ítem 1 · Versión ${getConsentVersion(jur)})` : `${consN} de ${totalN} protocolos con aceptación electrónica explícita previa al Ítem 1 (Versión ${getConsentVersion(jur)})`],
-      ["Ventana temporal (UTC)", isTpl ? `Modelo generado el ${new Date().toISOString().slice(0, 10)} (se actualizará automáticamente al crear el estudio en Mi cuenta)` : (audit.first_consent_ts ? `${fmtUtcDate(audit.first_consent_ts)}  —  ${fmtUtcDate(audit.last_consent_ts)}` : `Estudio creado el ${fmtUtcDate(study.created_at)}`)]
+      ["Consentimientos registrados", coverageTxt],
+      ["Ventana temporal (UTC)", isTpl ? `Modelo generado el ${new Date().toISOString().slice(0, 10)} (sin recolección en servidor)` : (audit.first_consent_ts ? `${fmtUtcDate(audit.first_consent_ts)}  —  ${fmtUtcDate(audit.last_consent_ts)}` : `Evaluación creada el ${fmtUtcDate(study.created_at)}`)]
     ];
     if (audit.ceish_ref || study.ceish_ref) {
       metaRows.push(["Aprobación ética (CEISH/IRB)", audit.ceish_ref || study.ceish_ref]);
     }
-    ctx.font = "600 21px Inter, Arial, sans-serif";
-    let estH = 56;
-    metaRows.forEach(r => {
-      const vl = wrapLines(ctx, r[1], W - 640);
-      estH += (vl[1] ? 67 : 40);
+    const labelX = 136;
+    const valX = 486;
+    const valMaxW = W - valX - 136;
+    ctx.font = "600 20px Inter, Arial, sans-serif";
+    const measuredRows = metaRows.map(r => {
+      const vl = wrapLines(ctx, r[1], valMaxW).slice(0, 3);
+      return { lbl: r[0], lines: vl.length ? vl : ["—"] };
     });
-    const cardH = Math.max(355, estH + 18);
+    let totalRowsH = 0;
+    measuredRows.forEach(r => { totalRowsH += (r.lines.length * 26) + 18; });
+    const cardH = Math.max(330, totalRowsH + 54);
+
     ctx.fillStyle = "#F8FAFC";
     ctx.strokeStyle = "#E2E8F0";
     ctx.lineWidth = 2;
@@ -439,54 +500,53 @@
     ctx.fill();
     ctx.stroke();
 
-    let ry = y + 42;
-    metaRows.forEach(r => {
+    let ry = y + 44;
+    measuredRows.forEach(r => {
       ctx.fillStyle = "#64748B";
-      ctx.font = "700 21px Inter, Arial, sans-serif";
-      ctx.fillText(r[0], 136, ry);
+      ctx.font = "700 20px Inter, Arial, sans-serif";
+      ctx.fillText(r.lbl, labelX, ry);
       ctx.fillStyle = "#0F172A";
-      ctx.font = "600 21px Inter, Arial, sans-serif";
-      const valLines = wrapLines(ctx, r[1], W - 640);
-      ctx.fillText(valLines[0] || "—", 495, ry);
-      if (valLines[1]) {
-        ry += 27;
-        ctx.fillText(valLines[1], 495, ry);
-      }
-      ry += 40;
+      ctx.font = "600 20px Inter, Arial, sans-serif";
+      r.lines.forEach((ln, idx) => {
+        ctx.fillText(ln, valX, ry + idx * 26);
+      });
+      ry += (r.lines.length * 26) + 18;
     });
 
-    y = Math.max(y + cardH + 34, ry + 34);
+    y = y + cardH + 40;
 
-    // Legal clauses section
+    // Legal clauses section (strictly clipped BEFORE verification footer box)
+    const boxY = 1860;
     ctx.fillStyle = "#142B47";
-    ctx.font = "700 28px Inter, Arial, sans-serif";
+    ctx.font = "700 27px Inter, Arial, sans-serif";
     ctx.fillText("Texto del Consentimiento Informado exhibido a cada participante", 104, y);
-    y += 18;
+    y += 16;
     ctx.strokeStyle = "#E2E8F0";
     ctx.beginPath();
     ctx.moveTo(104, y);
     ctx.lineTo(W - 104, y);
     ctx.stroke();
-    y += 36;
+    y += 34;
 
     for (const cl of clauses) {
-      if (y > 1790) break;
-      ctx.fillStyle = "#142B47";
-      ctx.font = "700 23px Inter, Arial, sans-serif";
-      ctx.fillText(cl.title, 104, y);
-      y += 30;
-      ctx.fillStyle = "#334155";
-      ctx.font = "400 21px Inter, Arial, sans-serif";
+      ctx.font = "400 20px Inter, Arial, sans-serif";
       const lines = wrapLines(ctx, cl.body, W - 208);
+      const blockH = 28 + (lines.length * 27) + 16;
+      if (y + blockH > boxY - 28) break;
+      ctx.fillStyle = "#142B47";
+      ctx.font = "700 22px Inter, Arial, sans-serif";
+      ctx.fillText(cl.title, 104, y);
+      y += 28;
+      ctx.fillStyle = "#334155";
+      ctx.font = "400 20px Inter, Arial, sans-serif";
       for (const ln of lines) {
         ctx.fillText(ln, 104, y);
-        y += 28;
+        y += 27;
       }
-      y += 18;
+      y += 16;
     }
 
-    // Cryptographic Verification Footer Box with QR Code
-    const boxY = 1850;
+    // Bottom Verification / Anti-Fraud Notice Box
     ctx.fillStyle = "#F1F5F9";
     ctx.strokeStyle = "#CBD5E1";
     ctx.lineWidth = 2;
@@ -495,51 +555,65 @@
     ctx.fill();
     ctx.stroke();
 
-    // Draw QR on left of verification box
-    const qrSize = 196;
-    const qrX = 132, qrY = boxY + 27;
-    ctx.fillStyle = "#FFFFFF";
-    ctx.fillRect(qrX, qrY, qrSize, qrSize);
-    if (qrFactory) {
-      try {
-        const qr = qrFactory(0, "M");
-        qr.addData(verifyUrl);
-        qr.make();
-        const cnt = qr.getModuleCount();
-        const pad = 12;
-        const cell = (qrSize - pad * 2) / cnt;
-        ctx.fillStyle = "#0F172A";
-        for (let r = 0; r < cnt; r++) {
-          for (let col = 0; col < cnt; col++) {
-            if (qr.isDark(r, col)) {
-              ctx.fillRect(qrX + pad + col * cell, qrY + pad + r * cell, Math.ceil(cell), Math.ceil(cell));
+    if (isTpl) {
+      ctx.fillStyle = "#142B47";
+      ctx.font = "700 25px Inter, Arial, sans-serif";
+      ctx.fillText("Documento modelo previo a recolección (sin sello de servidor)", 140, boxY + 58);
+      ctx.fillStyle = "#334155";
+      ctx.font = "400 21px Inter, Arial, sans-serif";
+      const mLines = wrapLines(
+        ctx,
+        "Este documento sirve como anexo editable de anteproyecto para comités de ética (CEISH / IRB). No certifica respuestas recolectadas. Al crear tu evaluación real en Mi cuenta (somosbivec.com/app/), el sistema generará automáticamente el Anexo Verificador oficial con conteo no editable de consentimientos aceptados y código QR verificable en servidor.",
+        W - 280
+      );
+      let my = boxY + 100;
+      mLines.forEach(ln => { ctx.fillText(ln, 140, my); my += 30; });
+    } else {
+      const qrSize = 196;
+      const qrX = 132, qrY = boxY + 27;
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(qrX, qrY, qrSize, qrSize);
+      if (qrFactory) {
+        try {
+          const qr = qrFactory(0, "M");
+          qr.addData(verifyUrl);
+          qr.make();
+          const cnt = qr.getModuleCount();
+          const pad = 12;
+          const cell = (qrSize - pad * 2) / cnt;
+          ctx.fillStyle = "#0F172A";
+          for (let r = 0; r < cnt; r++) {
+            for (let col = 0; col < cnt; col++) {
+              if (qr.isDark(r, col)) {
+                ctx.fillRect(qrX + pad + col * cell, qrY + pad + r * cell, Math.ceil(cell), Math.ceil(cell));
+              }
             }
           }
-        }
-      } catch (e) {}
-    } else {
+        } catch (e) {}
+      } else {
+        ctx.fillStyle = "#142B47";
+        ctx.font = "700 18px monospace";
+        ctx.fillText("QR OFFLINE", qrX + 34, qrY + 105);
+      }
+
+      const tx = qrX + qrSize + 36;
       ctx.fillStyle = "#142B47";
-      ctx.font = "700 18px monospace";
-      ctx.fillText("QR OFFLINE", qrX + 34, qrY + 105);
+      ctx.font = "700 25px Inter, Arial, sans-serif";
+      ctx.fillText("Verificación criptográfica pública (HMAC-SHA256 · 0 PII)", tx, boxY + 56);
+
+      ctx.fillStyle = "#334155";
+      ctx.font = "400 20px Inter, Arial, sans-serif";
+      const vLines = wrapLines(ctx, "Escanea el código QR o abre el enlace para confirmar en vivo en el servidor de BIVEC Open Lab que esta evaluación existe, la cantidad real de consentimientos aceptados (no editable) y el marco normativo aplicado, sin exponer identidad de ningún participante.", W - tx - 130);
+      let vy = boxY + 92;
+      vLines.forEach(ln => { ctx.fillText(ln, tx, vy); vy += 27; });
+
+      ctx.fillStyle = "#0F172A";
+      ctx.font = "700 21px monospace";
+      ctx.fillText(`Sello: ${seal}`, tx, boxY + 194);
+      ctx.fillStyle = "#475569";
+      ctx.font = "500 17px monospace";
+      ctx.fillText(verifyUrl.slice(0, 84), tx, boxY + 224);
     }
-
-    const tx = qrX + qrSize + 36;
-    ctx.fillStyle = "#142B47";
-    ctx.font = "700 25px Inter, Arial, sans-serif";
-    ctx.fillText("Verificación criptográfica pública (HMAC-SHA256 · 0 PII)", tx, boxY + 56);
-
-    ctx.fillStyle = "#334155";
-    ctx.font = "400 20px Inter, Arial, sans-serif";
-    const vLines = wrapLines(ctx, "Escanea el código QR o abre el enlace para confirmar en vivo en el servidor de BIVEC Open Lab que este estudio existe, la cantidad de consentimientos registrados y el marco normativo aplicado, sin exponer identidad de ningún participante.", W - tx - 130);
-    let vy = boxY + 92;
-    vLines.forEach(ln => { ctx.fillText(ln, tx, vy); vy += 27; });
-
-    ctx.fillStyle = "#0F172A";
-    ctx.font = "700 21px monospace";
-    ctx.fillText(`Sello: ${seal}`, tx, boxY + 194);
-    ctx.fillStyle = "#475569";
-    ctx.font = "500 17px monospace";
-    ctx.fillText(verifyUrl.slice(0, 84), tx, boxY + 224);
 
     // Signature line + date at bottom
     const sigY = 2195;
@@ -570,27 +644,29 @@
     const verifyUrl = audit.verify_url || "";
     const c = getCountry(audit.jurisdiction || study.jurisdiction || "INT");
 
+    const isTplModal = Boolean(opts && opts.isTemplate);
     card.innerHTML = `
       <div class="bvcc-top">
         <div>
-          <span class="bvcc-kicker">Anexo oficial verificable · ${esc(c.name)}</span>
+          <span class="bvcc-kicker">${isTplModal ? "Modelo editable para anteproyecto (CEISH / IRB)" : "Anexo verificador oficial · " + esc(c.name)}</span>
           <h3 class="bvcc-h">Anexo de Consentimiento Informado</h3>
-          <p class="bvcc-sub">Listo para incluir en tesis, informes institucionales o comités de ética (CEISH / IRB). Sello: <span class="bvcc-seal">${esc(seal || "SERVIDOR")}</span></p>
+          <p class="bvcc-sub">${isTplModal ? "Borrador personalizado sin sello de recolección. Para obtener conteo real y QR verificable, crea tu evaluación en Mi cuenta." : `Conteo automático no editable del servidor. Sello: <span class="bvcc-seal">${esc(seal || "SERVIDOR")}</span>`}</p>
         </div>
         <button type="button" class="bvcc-x" id="bvccClose" aria-label="Cerrar">&times;</button>
       </div>
       <div id="bvccPrevWrap" class="bvcc-prev-wrap">
-        <div style="padding:2rem 1rem;font-size:.84rem;color:#64748B;">Generando vista previa de alta resolución con código QR...</div>
+        <div style="padding:2rem 1rem;font-size:.84rem;color:#64748B;">Generando vista previa de alta resolución...</div>
       </div>
       <div class="bvcc-acts">
         <button type="button" class="bvcc-btn" id="bvccDlPdf" disabled>Descargar Anexo PDF (A4)</button>
         <button type="button" class="bvcc-btn soft" id="bvccDlPng" disabled>Descargar Imagen PNG (HD)</button>
-        ${verifyUrl ? `<a class="bvcc-btn soft" href="${esc(verifyUrl)}" target="_blank" rel="noopener noreferrer" style="flex:0 1 auto;text-decoration:none;">Verificar QR ↗</a>` : ""}
+        ${(!isTplModal && verifyUrl) ? `<a class="bvcc-btn soft" href="${esc(verifyUrl)}" target="_blank" rel="noopener noreferrer" style="flex:0 1 auto;text-decoration:none;">Verificar QR ↗</a>` : ""}
       </div>
     `;
     bg.classList.add("open");
-    document.getElementById("bvccClose").onclick = closeModal;
-    bg.onclick = ev => { if (ev.target === bg) closeModal(); };
+    pushConsentHist();
+    document.getElementById("bvccClose").onclick = () => closeModal(false);
+    bg.onclick = ev => { if (ev.target === bg) closeModal(false); };
 
     try {
       const canvas = await renderAnexoCanvas(opts);

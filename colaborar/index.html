@@ -2032,8 +2032,11 @@ function openConstanciaPreview(rec, isSample) {
     bg = document.createElement("div");
     bg.id = "bivecCertModal";
     bg.style.cssText = "position:fixed;inset:0;z-index:10060;background:rgba(15,23,42,0.58);display:flex;align-items:center;justify-content:center;padding:1rem;";
-    bg.onclick = function (e) { if (e.target === bg) bg.remove(); };
+    bg.onclick = function (e) { if (e.target === bg) closeConstanciaModal(false); };
     document.body.appendChild(bg);
+  }
+  if (!window._bivecCertHistPushed) {
+    try { history.pushState({ bivecCert: true }, ""); window._bivecCertHistPushed = true; } catch (e) {}
   }
   const W = 1600, H = 1130;
   const c = document.createElement("canvas");
@@ -2100,7 +2103,7 @@ function openConstanciaPreview(rec, isSample) {
   card.style.cssText = "background:#fff;border-radius:14px;max-width:740px;width:100%;padding:1.25rem;box-shadow:0 20px 50px rgba(15,23,42,0.3);max-height:92vh;overflow:auto;";
   card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.8rem;">
     <strong style="font-size:1rem;color:#142B47;">${isSample ? "Vista previa de ejemplo · Constancia BIVEC" : "Tu Constancia Oficial · BIVEC Open Lab"}</strong>
-    <button type="button" onclick="document.getElementById('bivecCertModal')?.remove()" style="border:none;background:#F1F5F9;width:34px;height:34px;border-radius:9px;font-size:1.2rem;cursor:pointer;">×</button>
+    <button type="button" onclick="closeConstanciaModal(false)" style="border:none;background:#F1F5F9;width:34px;height:34px;border-radius:9px;font-size:1.2rem;cursor:pointer;">×</button>
   </div>
   <div id="bivecCertCanvasHost" style="background:#F1F5F9;border-radius:10px;padding:0.6rem;text-align:center;margin-bottom:0.9rem;"></div>
   <div style="display:flex;flex-wrap:wrap;gap:0.55rem;align-items:center;">
@@ -2134,6 +2137,27 @@ function openConstanciaPreview(rec, isSample) {
     };
   }
 }
+
+function closeConstanciaModal(fromPopState) {
+  const m = document.getElementById("bivecCertModal");
+  if (m) m.remove();
+  if (!fromPopState && window._bivecCertHistPushed) {
+    window._bivecCertHistPushed = false;
+    if (history.state && history.state.bivecCert) {
+      window._bivecCertHistIgnore = true;
+      try { history.back(); } catch (e) { window._bivecCertHistIgnore = false; }
+    }
+  } else {
+    window._bivecCertHistPushed = false;
+  }
+}
+window.addEventListener("popstate", function () {
+  if (window._bivecCertHistIgnore) { window._bivecCertHistIgnore = false; return; }
+  if (document.getElementById("bivecCertModal")) closeConstanciaModal(true);
+}, true);
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape" && document.getElementById("bivecCertModal")) closeConstanciaModal(false);
+});
 
 // Auto-abrir Tab 2 con codigo pre-llenado o restaurar último comprobante guardado localmente
 (function initFromUrl(){

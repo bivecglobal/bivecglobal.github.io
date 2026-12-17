@@ -449,6 +449,14 @@
     drw.querySelector("#bapaRisBtn").style.display = _state.tab === "references" ? "inline-block" : "none";
   }
 
+  var _bapaHistPushed = false;
+  var _bapaHistIgnore = false;
+
+  function isDrawerOpen() {
+    var drw = document.getElementById("bivecApaDrawer");
+    return Boolean(drw && drw.classList.contains("open"));
+  }
+
   function openDrawer(testId, stats, initialTab) {
     ensureUI();
     _state.testId = resolveKey(testId);
@@ -457,13 +465,36 @@
     renderDrawer();
     document.getElementById("bivecApaBackdrop").classList.add("open");
     document.getElementById("bivecApaDrawer").classList.add("open");
+    if (!_bapaHistPushed) {
+      try { history.pushState({ bapaDrawer: true }, ""); _bapaHistPushed = true; } catch (e) {}
+    }
   }
 
-  function closeDrawer() {
+  function closeDrawer(fromPopState) {
     var bg = document.getElementById("bivecApaBackdrop");
     var drw = document.getElementById("bivecApaDrawer");
     if (bg) bg.classList.remove("open");
     if (drw) drw.classList.remove("open");
+    if (!fromPopState && _bapaHistPushed) {
+      _bapaHistPushed = false;
+      if (history.state && history.state.bapaDrawer) {
+        _bapaHistIgnore = true;
+        try { history.back(); } catch (e) { _bapaHistIgnore = false; }
+      }
+    } else {
+      _bapaHistPushed = false;
+    }
+  }
+
+  if (!global.__bapaBackBound) {
+    global.__bapaBackBound = true;
+    global.addEventListener("popstate", function (ev) {
+      if (_bapaHistIgnore) { _bapaHistIgnore = false; return; }
+      if (isDrawerOpen()) {
+        closeDrawer(true);
+        if (ev && typeof ev.stopImmediatePropagation === "function") ev.stopImmediatePropagation();
+      }
+    }, true);
   }
 
   global.BivecApaCitation = {

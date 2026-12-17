@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" /></noscript>
-  <script defer src="../shared/bivec-apa-citation.js?v=20261217p2"></script>
+  <script defer src="../shared/bivec-apa-citation.js?v=20261217p3"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -629,6 +629,11 @@
           <input id="genResearcher" type="text" maxlength="80" class="gen-select" placeholder="Ej. Lic. Ana Morales / Tesista" oninput="saveGenProfile();renderThesisGenerator()" />
         </div>
       </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.45rem;margin:-0.25rem 0 0.85rem;font-size:0.77rem;color:var(--muted);">
+        <span>Relleno rápido del modelo previo (sin sello de recolección):</span>
+        <button type="button" class="btn btn-soft btn-sm" style="height:28px;padding:0 0.65rem;font-size:0.75rem;" onclick="fillSampleGenProfile()">Rellenar ejemplo</button>
+        <button type="button" class="btn btn-soft btn-sm" style="height:28px;padding:0 0.65rem;font-size:0.75rem;" onclick="clearGenProfile()">Limpiar campos</button>
+      </div>
 
       <div class="gen-tabs" role="tablist" aria-label="Documento generado">
         <button type="button" class="gen-tab active" data-gentab="apa" onclick="setGenTab('apa')">Instrumentos y procedimiento (APA 7)</button>
@@ -1039,6 +1044,24 @@ function printGeneratedConsent() {
   w.document.close();
 }
 
+function fillSampleGenProfile() {
+  const t = document.getElementById("genStudyTitle");
+  const o = document.getElementById("genInstitution");
+  const r = document.getElementById("genResearcher");
+  if (t) t.value = "Rasgos de personalidad y bienestar emocional en estudiantes universitarios (2026)";
+  if (o) o.value = "Facultad de Psicología · Universidad Nacional";
+  if (r) r.value = "Investigador/a responsable";
+  saveGenProfile();
+  renderThesisGenerator();
+}
+function clearGenProfile() {
+  ["genStudyTitle", "genInstitution", "genResearcher"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = "";
+  });
+  try { localStorage.removeItem("bivec_tesis_gen_v1"); } catch (e) {}
+  renderThesisGenerator();
+}
 function saveGenProfile() {
   try {
     localStorage.setItem("bivec_tesis_gen_v1", JSON.stringify({
@@ -1097,6 +1120,6 @@ function openGeneratedConsentAnexo() {
 
 renderThesisGenerator();
 </script>
-<script src="../shared/bivec-consent-legal.js?v=20261217p2" defer></script>
+<script src="../shared/bivec-consent-legal.js?v=20261217p3" defer></script>
 </body>
 </html>
