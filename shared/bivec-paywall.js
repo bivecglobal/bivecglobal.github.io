@@ -92,9 +92,9 @@
     if (_cfgCache && !force) return _cfgCache;
     if (_cfgPromise && !force) return _cfgPromise;
     _cfgPromise = fetch(`${API_BASE}/api/billing/config`, { cache: "no-store" })
-      .then(r => r.json())
+      .then(r => { if (!r.ok) throw new Error(); return r.json(); })
       .then(d => { _cfgCache = d; return d; })
-      .catch(() => ({ ok: false, enabled: false, environment: "production" }));
+      .catch(() => { _cfgPromise = null; return { ok: false, enabled: false, environment: "production" }; });
     return _cfgPromise;
   }
 
@@ -370,7 +370,7 @@
     const hasStudyTarget = _ctx.activePlan === "study_pass" && _ctx.studyCode;
     const targetLabel = hasStudyTarget ? "Grupo:" : (_ctx.activePlan === "study_pass" ? "Se aplicará a:" : "Espacio:");
     const targetValue = hasStudyTarget
-      ? (_ctx.studyTitle ? `${_ctx.studyTitle} (${_ctx.studyCode})` : _ctx.studyCode)
+      ? (_ctx.studyTitle || _ctx.studyCode)
       : (_ctx.activePlan === "study_pass"
           ? `Tu próximo grupo en ${_ctx.workspaceName || "Mi espacio"}`
           : (_ctx.workspaceName || "Mi espacio"));
@@ -471,6 +471,7 @@
       }
 
       const Paddle = await loadPaddleJs();
+      _ctx.isStudyCredit = data.custom_data?.target_scope === "study_credit";
       if (_paddleInitializedToken !== cfg.client_token) {
         if (cfg.environment === "sandbox" && Paddle.Environment) {
           Paddle.Environment.set("sandbox");
@@ -489,11 +490,12 @@
               }
             } else if (ev.name === "checkout.completed") {
               document.getElementById("bivecPaywallModal")?.classList.remove("bpw-behind");
+              if (!_ctx) return;
               const txId = ev?.data?.transaction_id || "";
               _ctx.view = "activating";
               _ctx.busy = true;
               render();
-              pollActivation(txId, data.custom_data?.target_scope === "study_credit");
+              pollActivation(txId, Boolean(_ctx.isStudyCredit));
             }
           }
         });
@@ -520,7 +522,8 @@
 
   async function pollActivation(txId, isCredit) {
     const delays = [0, 800, 1500, 2500, 4000, 6000, 8000];
-    const token = getActiveAuthToken();
+    const needsSession = _ctx?.activePlan === "pro_annual" || !_ctx?.studyCode;
+    const token = needsSession ? getSessionToken() : getActiveAuthToken();
     for (let i = 0; i < delays.length; i++) {
       if (delays[i] > 0) await new Promise(r => setTimeout(r, delays[i]));
       try {
@@ -667,6 +670,8 @@
           body: JSON.stringify({ code: _ctx.studyCode, admin_key: _ctx.authToken })
         }).catch(() => {});
       }
+      _ctx.authToken = d.token;
+      try { sessionStorage.removeItem("bivec:me_cache_v1"); } catch(e) {}
       _ctx.busy = false;
       _ctx.view = "offer";
       await _startCheckout();

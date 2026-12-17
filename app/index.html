@@ -1102,6 +1102,7 @@ async function createInlineFolder(btn) {
       state.projects = [data.project, ...(state.projects || [])];
       saveMeCache();
       renderSidebar();
+      renderMain();
       populateFolderCSelect("csEvProj", "csEvProjMenu", "csEvProjLbl", "evProj", data.project.id);
     }
   } catch (e) {
@@ -1844,10 +1845,15 @@ function renderMain() {
   // INICIO O PROYECTO ESPECÍFICO
   const proj = currentProjectId ? state.projects.find(p => p.id === currentProjectId) : null;
   const baseList = proj ? state.studies.filter(s => s.project_id === proj.id) : state.studies;
-  // Collapse Stage 2 companion studies from top-level counts when Stage 1 exists in the same workspace
+  // Collapse Stage 2 companion studies from top-level counts when Stage 1 exists in the current view (orphan Stage 2 stays visible)
   const allByCode = new Map((state.studies || []).map(x => [x.code, x]));
   const s2AllSet = new Set((state.studies || []).map(x => x.next_study_code).filter(Boolean));
-  const visBaseList = baseList.filter(s => !s2AllSet.has(s.code));
+  const visCodesInBase = new Set(baseList.map(x => x.code));
+  const visBaseList = baseList.filter(s => {
+    if (!s2AllSet.has(s.code)) return true;
+    const owner1 = (state.studies || []).find(x => x.next_study_code === s.code);
+    return !(owner1 && visCodesInBase.has(owner1.code));
+  });
   const totResp = visBaseList.reduce((a, s) => a + (s.total_n || 0), 0);
 
   const mobRailHtml = `
@@ -1858,7 +1864,7 @@ function renderMain() {
     </div>`;
 
   let bodyHtml = "";
-  const canAssignExisting = proj && (state.studies || []).some(s => s.project_id !== proj.id);
+  const canAssignExisting = proj && (state.studies || []).some(s => s.project_id !== proj.id && !s2AllSet.has(s.code));
   if (!baseList.length) {
     bodyHtml = `
       <div class="empty-card">
@@ -1932,7 +1938,7 @@ function renderMain() {
     </div>
     <div class="summary-strip">${visBaseList.length} ${visBaseList.length === 1 ? "evaluación" : "evaluaciones"} · ${totResp} ${totResp === 1 ? "respuesta" : "respuestas"}</div>
     ${bodyHtml}`;
-  if (visBaseList.length) renderEvalRows();
+  if (baseList.length) renderEvalRows();
 }
 
 function toggleDropById(ev, id) {
@@ -1992,6 +1998,8 @@ function openAddToFolderModal(projId) {
   document.getElementById("atfTitle").textContent = p ? `Agregar a "${p.name}"` : "Agregar a carpeta";
   document.getElementById("atfSearch").value = "";
   document.getElementById("atfErr").textContent = "";
+  const saveBtnReset = document.getElementById("atfSaveBtn");
+  if (saveBtnReset) { saveBtnReset.textContent = "Guardar en carpeta"; saveBtnReset.disabled = true; }
   renderAddToFolderList();
   openModal("addToFolderModal");
 }
@@ -2001,7 +2009,9 @@ function renderAddToFolderList() {
   if (!wrap || !state) return;
   const q = (document.getElementById("atfSearch")?.value || "").trim().toLowerCase();
   const projMap = Object.fromEntries((state.projects || []).map(p => [p.id, p]));
+  const s2SetAtf = new Set((state.studies || []).map(x => x.next_study_code).filter(Boolean));
   const items = (state.studies || []).filter(s => {
+    if (s2SetAtf.has(s.code)) return false;
     if (s.project_id === _atfProjId) return false;
     if (q && !(String(s.title || "").toLowerCase().includes(q) || String(s.code || "").toLowerCase().includes(q))) return false;
     return true;
@@ -2100,11 +2110,11 @@ function renderEvalRows() {
 
   let list = baseList.filter(s => {
     const isInd = /^IND-/i.test(s.code);
-    const isCompletedInd = isInd && (s.total_n || 0) > 0;
+    const s2 = s.next_study_code ? allByCode.get(s.next_study_code) : null;
+    const isCompletedInd = isInd && (s.total_n || 0) > 0 && (!s2 || (s2.total_n || 0) > 0);
     const isEffectivelyOpen = Boolean(s.is_open) && !isCompletedInd;
     if (statusFilter === "open" && !isEffectivelyOpen) return false;
     if (statusFilter === "paused" && isEffectivelyOpen) return false;
-    const s2 = s.next_study_code ? allByCode.get(s.next_study_code) : null;
     if (instFilter !== "all" && instMeta(s.instrument_id).family !== instFilter && (!s2 || instMeta(s2.instrument_id).family !== instFilter)) return false;
     if (q && !(String(s.title || "").toLowerCase().includes(q) || String(s.code || "").toLowerCase().includes(q) || (s2 && String(s2.title || "").toLowerCase().includes(q)))) return false;
     return true;
@@ -2165,7 +2175,7 @@ function renderEvalRows() {
       }
     } else {
       const capBtn = (!isPaidStudy && nTot >= Math.floor(maxCap * 0.8))
-        ? `<div><button type="button" onclick="openAppPaywall('study_cap',{studyCode:'${esc(s.code)}',studyTitle:'${esc(s.title)}',totalN:${nTot},maxRows:${maxCap}})" style="border:none;background:none;padding:0;font:inherit;font-size:0.72rem;color:var(--warn);font-weight:600;text-decoration:underline;cursor:pointer;">Cerca del cupo · Ampliar</button></div>`
+        ? `<div><button type="button" data-code="${esc(s.code)}" onclick="openStudyCapPaywall(this.dataset.code)" style="border:none;background:none;padding:0;font:inherit;font-size:0.72rem;color:var(--warn);font-weight:600;text-decoration:underline;cursor:pointer;">Cerca del cupo · Ampliar</button></div>`
         : "";
       if (hasBat) {
         const pct = nTot > 0 ? Math.min(100, Math.round((n2Tot / nTot) * 100)) : 0;
@@ -2313,7 +2323,12 @@ async function handleLogoUpload(inp) {
       ctx.drawImage(img, 0, 0, cw, ch);
       const dataUrl = c.toDataURL("image/png");
       if (dataUrl.length > 30000) { showToast("Logo muy pesado, usa un PNG o JPG más simple.", true); return; }
-      try { localStorage.setItem("bivec:report_logo_dataurl", dataUrl); } catch(e) {}
+      try {
+        localStorage.setItem("bivec:report_logo_dataurl", dataUrl);
+        const rd = JSON.parse(localStorage.getItem(DEF_KEY) || "{}") || {};
+        rd.logo = dataUrl;
+        localStorage.setItem(DEF_KEY, JSON.stringify(rd));
+      } catch(e) {}
       const imEl = document.getElementById("cfgLogoPreview");
       const icEl = document.getElementById("cfgLogoIcon");
       if (imEl) { imEl.src = dataUrl; imEl.style.display = "block"; }
@@ -2339,15 +2354,8 @@ async function handleLogoUpload(inp) {
 }
 
 async function clearReportLogo() {
-  try { localStorage.removeItem("bivec:report_logo_dataurl"); } catch(e) {}
-  const imEl = document.getElementById("cfgLogoPreview");
-  const icEl = document.getElementById("cfgLogoIcon");
-  const fiEl = document.getElementById("cfgLogoFile");
-  if (imEl) { imEl.src = ""; imEl.style.display = "none"; }
-  if (icEl) icEl.style.display = "flex";
-  if (fiEl) fiEl.value = "";
-  if (state?.active_workspace?.id) {
-    try {
+  try {
+    if (state?.active_workspace?.id) {
       await api(`/api/workspaces/${state.active_workspace.id}`, {
         method: "PATCH",
         body: JSON.stringify({ report_logo: "" })
@@ -2355,11 +2363,25 @@ async function clearReportLogo() {
       state.active_workspace.report_logo = "";
       const wsHit = (state.workspaces || []).find(w => w.id === state.active_workspace.id);
       if (wsHit) wsHit.report_logo = "";
-      saveMeCache();
-      renderMain();
-    } catch (e) {}
+    }
+    try {
+      localStorage.removeItem("bivec:report_logo_dataurl");
+      const rd = JSON.parse(localStorage.getItem(DEF_KEY) || "{}") || {};
+      rd.logo = "";
+      localStorage.setItem(DEF_KEY, JSON.stringify(rd));
+    } catch(e) {}
+    const imEl = document.getElementById("cfgLogoPreview");
+    const icEl = document.getElementById("cfgLogoIcon");
+    const fiEl = document.getElementById("cfgLogoFile");
+    if (imEl) { imEl.src = ""; imEl.style.display = "none"; }
+    if (icEl) icEl.style.display = "flex";
+    if (fiEl) fiEl.value = "";
+    saveMeCache();
+    renderMain();
+    showToast("Logo eliminado");
+  } catch (e) {
+    showToast(e.message || "No se pudo eliminar el logo", true);
   }
-  showToast("Logo eliminado");
 }
 
 let _lastSingleFamily = "bf-es";
@@ -2736,6 +2758,7 @@ async function createWorkspace(btn) {
     closeModal("wsModal");
     document.getElementById("newWsName").value = "";
     currentView = "inicio"; currentProjectId = null;
+    searchRaw = ""; statusFilter = "all"; instFilter = "all"; sortBy = "recent";
     clearMeCache();
     await loadMe();
     showToast("Espacio creado");
@@ -2747,6 +2770,7 @@ async function switchWorkspace(wsId) {
   try {
     await api("/api/workspaces/switch", { method: "PATCH", body: JSON.stringify({ workspace_id: wsId }) });
     currentView = "inicio"; currentProjectId = null;
+    searchRaw = ""; statusFilter = "all"; instFilter = "all"; sortBy = "recent";
     clearMeCache();
     await loadMe();
     showToast(`Cambiado a ${state?.active_workspace?.name || "espacio"}`);
@@ -2820,6 +2844,7 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") {
+    if (document.getElementById("appDialogModal")?.classList.contains("open")) resolveAppDialog(null);
     document.querySelectorAll(".modal-bg.open").forEach(m => m.classList.remove("open"));
     document.querySelectorAll(".cselect.open").forEach(x => x.classList.remove("open"));
     document.querySelectorAll(".help-wrap.open").forEach(x => x.classList.remove("open"));
@@ -2827,9 +2852,21 @@ document.addEventListener("keydown", e => {
     closeRowMenu();
     closeMobileSidebar();
     closeMobSheet();
+    if (typeof _ovReleaseHistory === "function") _ovReleaseHistory();
   }
 });
 window.addEventListener("scroll", closeRowMenu, true);
+
+function openStudyCapPaywall(code) {
+  const s = (state?.studies || []).find(x => x.code === code);
+  if (!s) return;
+  openAppPaywall("study_cap", {
+    studyCode: s.code,
+    studyTitle: s.title || s.code,
+    totalN: s.total_n || 0,
+    maxRows: s.max_export_rows || 200
+  });
+}
 
 function openRowMenu(ev, code) {
   ev.stopPropagation();
@@ -2854,7 +2891,7 @@ function openRowMenu(ev, code) {
   const nTot = s.total_n || 0;
   const isPaid = s.tier === "pro" || s.tier === "study_pass" || hasProPlan();
   const expandBtn = (!isInd && !isPaid)
-    ? `<button type="button" class="ctx-item" onclick="closeRowMenu();openAppPaywall('study_cap',{studyCode:'${esc(s.code)}',studyTitle:'${esc(s.title)}',totalN:${nTot},maxRows:${s.max_export_rows || 200}})">Ampliar a 500 personas ($29)</button>`
+    ? `<button type="button" class="ctx-item" data-code="${esc(s.code)}" onclick="closeRowMenu();openStudyCapPaywall(this.dataset.code)">Ampliar a 500 personas ($29)</button>`
     : "";
   const batLinks = s2 && im2
     ? `<a class="ctx-item" href="${panelUrl}">Ver Parte 1 (${esc(im.tag)})</a><a class="ctx-item" href="${panel2Url}">Ver Parte 2 (${esc(im2.tag)})</a>`
@@ -2904,18 +2941,21 @@ async function saveEvalEdits(btn) {
       show_results: document.getElementById("edShow").value === "1"
     };
     const sObj = (state?.studies || []).find(x => x.code === editingCode);
-    const reqs = [api(`/api/studies/${encodeURIComponent(editingCode)}`, { method: "PATCH", body: JSON.stringify(patch) })];
+    await api(`/api/studies/${encodeURIComponent(editingCode)}`, { method: "PATCH", body: JSON.stringify(patch) });
+    let p2Ok = false;
     if (sObj && sObj.next_study_code) {
       const p2Patch = { ...patch, title: `${title} (Parte 2)` };
-      reqs.push(api(`/api/studies/${encodeURIComponent(sObj.next_study_code)}`, { method: "PATCH", body: JSON.stringify(p2Patch) }).catch(() => {}));
+      try {
+        await api(`/api/studies/${encodeURIComponent(sObj.next_study_code)}`, { method: "PATCH", body: JSON.stringify(p2Patch) });
+        p2Ok = true;
+      } catch (e) {}
     }
-    await Promise.all(reqs);
     if (sObj) {
       sObj.title = patch.title;
       sObj.project_id = patch.project_id;
       sObj.is_open = patch.is_open ? 1 : 0;
       sObj.show_results = patch.show_results ? 1 : 0;
-      if (sObj.next_study_code) {
+      if (p2Ok && sObj.next_study_code) {
         const s2 = (state?.studies || []).find(x => x.code === sObj.next_study_code);
         if (s2) {
           s2.title = `${title} (Parte 2)`;

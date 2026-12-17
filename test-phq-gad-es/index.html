@@ -1217,7 +1217,7 @@
     <div id="pdfCanvasWrap" style="flex:1;overflow:auto;background:#f1f5f9;border-radius:8px;padding:0.75rem;display:flex;flex-direction:column;align-items:center;gap:0.85rem;"></div>
     <div id="pdfModalProBar" style="display:none;align-items:center;justify-content:space-between;gap:0.65rem;flex-wrap:wrap;padding:0.52rem 0.78rem;background:#F8FAFC;border:1px dashed #CBD5E1;border-radius:8px;font-size:0.78rem;color:#334155;">
       <span>¿Quieres este PDF con tu propio logo y sin marca BIVEC?</span>
-      <button type="button" class="link-btn" style="color:var(--accent);font-weight:700;text-decoration:underline;font-size:0.78rem;" onclick="closePdfPreview();openReportSettings();">Personalizar encabezado</button>
+      <button type="button" class="link-btn" style="color:var(--accent);font-weight:700;text-decoration:underline;font-size:0.78rem;" onclick="closePdfPreview();openStudyPaywall('report_logo');">Ver opciones Pro ›</button>
     </div>
   </div>
 </div>
@@ -1820,6 +1820,7 @@ async function saveSelfToAccount(btn) {
       })
     });
     if (!subRes.ok) throw new Error("No se pudieron guardar las respuestas.");
+    try { sessionStorage.removeItem("bivec:me_cache_v1"); } catch(e) {}
     btn.textContent = "Guardado en Mi cuenta ✓";
     showToast("Evaluación guardada en tu cuenta");
   } catch(e) {
@@ -2170,7 +2171,7 @@ function openStudyPaywall(trigger, afterCb) {
   const st = d.study || {};
   const k = d.kpi || {};
   const bc = d.billing_context || {};
-  let sessEmail = bc.email || "";
+  const sessEmail = bc.user_email || bc.email || "";
   if (!window.BivecPaywall) { showToast("Cargando opciones de pago..."); return; }
   window.BivecPaywall.open({
     trigger,
@@ -2179,13 +2180,26 @@ function openStudyPaywall(trigger, afterCb) {
     totalN: Number(k.total_n || 0),
     maxRows: Number(st.max_export_rows || 200),
     workspaceId: bc.workspace_id || st.workspace_id || "",
+    workspaceName: bc.workspace_name || (d.workspace_defaults && d.workspace_defaults.clinic) || "Mi espacio",
     workspacePlan: (d.workspace_defaults && d.workspace_defaults.plan) || (getReportDefaults().plan) || "free",
     userEmail: sessEmail,
     authToken: STATE.panelCode ? getPanelToken() : (localStorage.getItem("bivec:session") || ""),
     onSampleZip: trigger === "study_zip" ? () => downloadGroupIndividualZip(document.getElementById("grpZipBtn")) : null,
     onUnlocked: async (res) => {
+      try { sessionStorage.removeItem("bivec:me_cache_v1"); } catch(e) {}
       document.getElementById("zipProUpgradeBanner")?.remove();
-      if (STATE.panelCode) await loadPanelView({ silent: true });
+      if (STATE.panelCode) {
+        await loadPanelView({ silent: true });
+      } else {
+        const sTok = localStorage.getItem("bivec:session") || "";
+        if (sTok) {
+          try {
+            const mr = await fetch(`${API_BASE}/api/me`, { headers: { "Authorization": `Bearer ${sTok}` }, cache: "no-store" });
+            const mj = await mr.json().catch(() => null);
+            if (mj && mj.ok && mj.report_defaults) localStorage.setItem("bivec:report_defaults", JSON.stringify(mj.report_defaults));
+          } catch(e) {}
+        }
+      }
       if (typeof afterCb === "function") await afterCb(res);
       else if (trigger === "study_zip") {
         const b = document.getElementById("grpZipBtn");
@@ -2225,7 +2239,7 @@ function buildInlineLogoRowHtml(triggerSource) {
           <div style="font-size:0.74rem;color:var(--muted);">Sin marca BIVEC · Se ajusta solo</div>
         </div>
       </div>
-      <button type="button" class="btn btn-soft btn-sm" style="min-height:34px;font-size:0.76rem;" onclick="openStudyPaywall('${triggerSource}', () => openReportSettings())">Activar Pro</button>
+      <button type="button" class="btn btn-soft btn-sm" style="min-height:34px;font-size:0.76rem;" onclick="const fromPanel=Boolean(document.getElementById('panelSettingsModal')?.classList.contains('open'));closeReportSettings();closePanelSettings();openStudyPaywall('${triggerSource}', () => fromPanel ? openPanelSettings() : openReportSettings())">Ver opciones</button>
     </div>`;
 }
 async function handleInlineLogoUpload(inp) {
@@ -2243,7 +2257,12 @@ async function handleInlineLogoUpload(inp) {
       c.getContext("2d").drawImage(img, 0, 0, cw, ch);
       const dataUrl = c.toDataURL("image/png");
       if (dataUrl.length > 30000) { showToast("Logo muy pesado, usa un PNG o JPG más simple.", true); return; }
-      try { localStorage.setItem("bivec:report_logo_dataurl", dataUrl); } catch(e) {}
+      try {
+        localStorage.setItem("bivec:report_logo_dataurl", dataUrl);
+        const rd = getReportDefaults();
+        rd.logo = dataUrl;
+        localStorage.setItem("bivec:report_defaults", JSON.stringify(rd));
+      } catch(e) {}
       if (STATE.panelData && STATE.panelData.workspace_defaults) STATE.panelData.workspace_defaults.logo = dataUrl;
       const tok = localStorage.getItem("bivec:session") || "";
       if (tok) {
@@ -2262,7 +2281,12 @@ async function handleInlineLogoUpload(inp) {
   reader.readAsDataURL(file);
 }
 async function clearInlineLogo() {
-  try { localStorage.removeItem("bivec:report_logo_dataurl"); } catch(e) {}
+  try {
+    localStorage.removeItem("bivec:report_logo_dataurl");
+    const rd = getReportDefaults();
+    rd.logo = "";
+    localStorage.setItem("bivec:report_defaults", JSON.stringify(rd));
+  } catch(e) {}
   if (STATE.panelData && STATE.panelData.workspace_defaults) STATE.panelData.workspace_defaults.logo = "";
   const tok = localStorage.getItem("bivec:session") || "";
   if (tok) {
@@ -2344,30 +2368,38 @@ async function saveQuickEdit() {
         try { sessionStorage.removeItem("bivec:me_cache_v1"); } catch(e) {}
       }
     }
-    if (STATE.panelCode && /^IND-/i.test(STATE.panelCode)) {
+    if (STATE.panelCode) {
       const tok = getPanelToken();
       if (tok) {
-        await fetch(`${API_BASE}/api/studies/${encodeURIComponent(STATE.panelCode)}`, {
-          method: "PATCH",
-          headers: { "Content-Type":"application/json", "Authorization":`Bearer ${tok}` },
-          body: JSON.stringify({
-            institution: clinic,
-            report_evaluator: evaluatorRaw,
-            report_include_sig: includeSig
-          })
-        }).catch(() => {});
-        if (STATE.panelData && STATE.panelData.study) {
-          STATE.panelData.study.institution = clinic;
-          STATE.panelData.study.report_clinic_set = true;
-          STATE.panelData.study.report_evaluator = evaluatorRaw;
-          STATE.panelData.study.report_include_sig = includeSig;
+        if (/^IND-/i.test(STATE.panelCode)) {
+          await fetch(`${API_BASE}/api/studies/${encodeURIComponent(STATE.panelCode)}`, {
+            method: "PATCH",
+            headers: { "Content-Type":"application/json", "Authorization":`Bearer ${tok}` },
+            body: JSON.stringify({
+              institution: clinic,
+              report_evaluator: evaluatorRaw,
+              report_include_sig: includeSig
+            })
+          }).catch(() => {});
+          if (STATE.panelData && STATE.panelData.study) {
+            STATE.panelData.study.institution = clinic;
+            STATE.panelData.study.report_clinic_set = true;
+            STATE.panelData.study.report_evaluator = evaluatorRaw;
+            STATE.panelData.study.report_include_sig = includeSig;
+          }
+          try { sessionStorage.removeItem("bivec:me_cache_v1"); } catch(e) {}
         }
         if (STATE.lastReport._protoId && label !== "Anónimo") {
-          await fetch(`${API_BASE}/api/studies/${encodeURIComponent(STATE.panelCode)}/protocols/${STATE.lastReport._protoId}`, {
+          const pRes = await fetch(`${API_BASE}/api/studies/${encodeURIComponent(STATE.panelCode)}/protocols/${STATE.lastReport._protoId}`, {
             method: "PATCH",
             headers: { "Content-Type":"application/json", "Authorization":`Bearer ${tok}` },
             body: JSON.stringify({ participant_code: label })
-          }).catch(() => {});
+          }).catch(() => null);
+          if (pRes && pRes.ok && STATE.panelData && Array.isArray(STATE.panelData.recent)) {
+            const hit = STATE.panelData.recent.find(x => Number(x.id) === Number(STATE.lastReport._protoId));
+            if (hit) hit.participant_code = label;
+            STATE._panelDirty = true;
+          }
         }
       }
     }
@@ -2619,6 +2651,7 @@ async function downloadPDF(previewOnly) {
 }
 
 let _modalHistoryPushed = false;
+let _modalHistIgnore = false;
 function _pushModalHist() {
   if (!_modalHistoryPushed) {
     try { history.pushState({ bivecModal: true }, ""); _modalHistoryPushed = true; } catch(e) {}
@@ -2627,7 +2660,8 @@ function _pushModalHist() {
 function _popModalHist(fromPopState) {
   if (!fromPopState && _modalHistoryPushed) {
     _modalHistoryPushed = false;
-    try { history.back(); } catch(e) {}
+    _modalHistIgnore = true;
+    try { history.back(); } catch(e) { _modalHistIgnore = false; }
   } else {
     _modalHistoryPushed = false;
   }
@@ -2641,11 +2675,16 @@ function closeAnyOpenModal(fromPopState) {
   if (psM && psM.classList.contains("open")) { closePanelSettings(fromPopState); return true; }
   const cfM = document.getElementById("confirmModal");
   if (cfM && cfM.classList.contains("open")) { resolveConfirm(false, fromPopState); return true; }
+  const fiM = document.getElementById("fichaModal");
+  if (fiM && fiM.classList.contains("open")) { fiM.classList.remove("open"); _popModalHist(fromPopState); return true; }
   const etM = document.getElementById("ethicModal");
   if (etM && etM.classList.contains("open")) { etM.classList.remove("open"); _popModalHist(fromPopState); return true; }
   return false;
 }
-window.addEventListener("popstate", () => { closeAnyOpenModal(true); });
+window.addEventListener("popstate", () => {
+  if (_modalHistIgnore) { _modalHistIgnore = false; return; }
+  closeAnyOpenModal(true);
+});
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeAnyOpenModal(false); });
 
 async function sharePdfDoc(doc, fileName, titleTxt, isWhiteLabel) {
@@ -2778,6 +2817,7 @@ async function createQuickSingle() {
     const base = cleanBasePath();
     const panelUrl = tok ? `${base}?panel=${encodeURIComponent(data.code)}` : `${base}?panel=${encodeURIComponent(data.code)}#key=${encodeURIComponent(data.admin_key)}`;
     if (!tok) saveGuestPanel({ code: data.code, title: `Evaluación ${alias}`, adminKey: data.admin_key, panelUrl });
+    try { sessionStorage.removeItem("bivec:me_cache_v1"); } catch(e) {}
     location.href = panelUrl;
   } catch(e) { errEl.textContent = e.message || "Error de conexión."; }
   finally { STATE.isCreatingStudy = false; btn.disabled = false; btn.textContent = "Generar enlace para esta persona"; }
@@ -2809,6 +2849,7 @@ async function createRealStudy() {
     const base = cleanBasePath();
     const panelUrl = tok ? `${base}?panel=${encodeURIComponent(data.code)}` : `${base}?panel=${encodeURIComponent(data.code)}#key=${encodeURIComponent(data.admin_key)}`;
     if (!tok) saveGuestPanel({ code: data.code, title: raw, adminKey: data.admin_key, panelUrl });
+    try { sessionStorage.removeItem("bivec:me_cache_v1"); } catch(e) {}
     location.href = panelUrl;
   } catch(e) { errEl.textContent = e.message || "Error de conexión."; }
   finally { STATE.isCreatingStudy = false; btn.disabled = false; btn.textContent = "Crear estudio grupal y generar enlaces"; }
@@ -3013,6 +3054,33 @@ async function updateStudyField(payload, okMsg) {
       body: JSON.stringify(payload)
     });
     if (!res.ok) throw new Error();
+    if (STATE.panelData && STATE.panelData.study) Object.assign(STATE.panelData.study, payload);
+    const partnerCode = STATE.panelData?.battery?.partner_code;
+    if (partnerCode && (payload.title || typeof payload.is_open === "boolean" || typeof payload.show_results === "boolean")) {
+      let partnerTok = "";
+      try { partnerTok = localStorage.getItem("bivec:session") || ""; } catch(e) {}
+      partnerTok = partnerTok || tok;
+      const p2 = { ...payload };
+      if (p2.title) {
+        const cleanBase = String(p2.title).replace(/\s*\(Parte\s*2\)\s*$/i, "").trim();
+        p2.title = STATE.panelData?.battery?.role === "stage1" ? `${cleanBase} (Parte 2)` : cleanBase;
+      }
+      await fetch(`${API_BASE}/api/studies/${encodeURIComponent(partnerCode)}`, {
+        method:"PATCH", headers:{ "Content-Type":"application/json", "Authorization":`Bearer ${partnerTok}` },
+        body: JSON.stringify(p2)
+      }).catch(() => {});
+    }
+    try {
+      sessionStorage.removeItem("bivec:me_cache_v1");
+      if (payload.title && typeof K_GUEST_PHQ === "string") {
+        const gl = JSON.parse(localStorage.getItem(K_GUEST_PHQ) || "[]");
+        if (Array.isArray(gl)) {
+          let chg = false;
+          gl.forEach(x => { if (x && x.code === STATE.panelCode) { x.title = payload.title; chg = true; } });
+          if (chg) localStorage.setItem(K_GUEST_PHQ, JSON.stringify(gl));
+        }
+      }
+    } catch(e) {}
     await loadPanelView({ silent:true });
     if (okMsg) showToast(okMsg);
   } catch(e) { showToast("No se pudo actualizar", true); }
@@ -3043,7 +3111,24 @@ async function deleteStudy() {
       method:"DELETE", headers:{ "Authorization":`Bearer ${tok}` }
     });
     if (res.ok) {
-      let hasSuite = false; try { hasSuite = Boolean(localStorage.getItem("bivec:session")); } catch(e) {}
+      const partnerCode = STATE.panelData?.battery?.partner_code;
+      if (partnerCode) {
+        let partnerTok = "";
+        try { partnerTok = localStorage.getItem("bivec:session") || ""; } catch(e) {}
+        partnerTok = partnerTok || tok;
+        await fetch(`${API_BASE}/api/studies/${encodeURIComponent(partnerCode)}`, {
+          method:"DELETE", headers:{ "Authorization":`Bearer ${partnerTok}` }
+        }).catch(() => {});
+      }
+      let hasSuite = false;
+      try {
+        hasSuite = Boolean(localStorage.getItem("bivec:session"));
+        sessionStorage.removeItem("bivec:me_cache_v1");
+        if (typeof K_GUEST_PHQ === "string") {
+          const gl = JSON.parse(localStorage.getItem(K_GUEST_PHQ) || "[]");
+          if (Array.isArray(gl)) localStorage.setItem(K_GUEST_PHQ, JSON.stringify(gl.filter(x => x && x.code !== STATE.panelCode)));
+        }
+      } catch(e) {}
       location.href = hasSuite ? SUITE_URL_BASE : "./";
     } else throw new Error();
   } catch(e) { showToast("No se pudo eliminar", true); }
@@ -3067,6 +3152,17 @@ async function toggleStudyOpenPill(btn) {
       body: JSON.stringify({ is_open: nextOpen })
     });
     if (!res.ok) throw new Error();
+    const partnerCode = STATE.panelData?.battery?.partner_code;
+    if (partnerCode) {
+      let partnerTok = "";
+      try { partnerTok = localStorage.getItem("bivec:session") || ""; } catch(e) {}
+      partnerTok = partnerTok || tok;
+      await fetch(`${API_BASE}/api/studies/${encodeURIComponent(partnerCode)}`, {
+        method:"PATCH", headers:{ "Content-Type":"application/json", "Authorization":`Bearer ${partnerTok}` },
+        body: JSON.stringify({ is_open: nextOpen })
+      }).catch(() => {});
+    }
+    try { sessionStorage.removeItem("bivec:me_cache_v1"); } catch(e) {}
     showToast(nextOpen ? "Enlace activo" : "Enlace cerrado");
   } catch(e) {
     st.is_open = prevOpen ? 1 : 0;
@@ -3085,7 +3181,12 @@ async function manualRefreshPanel(btn) {
 }
 
 function returnToPanel() {
+  STATE.lastReport = null;
   showStage("view-panel");
+  if (STATE._panelDirty) {
+    STATE._panelDirty = false;
+    loadPanelView({ silent: true });
+  }
 }
 
 async function loadPanelView(opts) {
@@ -3112,9 +3213,14 @@ async function loadPanelView(opts) {
     el.innerHTML = `<div style="padding:2rem 0;text-align:center;color:var(--muted);font-size:0.9rem;">Cargando panel de evaluación...</div>`;
   }
 
+  const prevSearch = document.getElementById("respSearchInput")?.value || "";
+  const prevFilter = window._panelRespFilter || "all";
+  const wasInReport = document.getElementById("view-report")?.style.display === "block";
+
   try {
     const r = await fetch(`${API_BASE}/api/studies/${encodeURIComponent(STATE.panelCode)}/summary`, {
-      headers: { "Authorization": `Bearer ${tok}` }
+      headers: { "Authorization": `Bearer ${tok}` },
+      cache: "no-store"
     });
     const data = await r.json();
     if (!r.ok || !data.ok) throw new Error(data.error || "Acceso no autorizado");
@@ -3235,7 +3341,7 @@ async function loadPanelView(opts) {
             : `El informe PDF y el Excel se activan automáticamente en cuanto la persona termine.`
           }
         </div>`;
-      showStage("view-panel");
+      if (!(opts.silent && wasInReport)) showStage("view-panel");
       return;
     }
 
@@ -3450,9 +3556,13 @@ async function loadPanelView(opts) {
         <div id="respEmptyFilter" class="resp-empty-filter">No hay respuestas que coincidan con este filtro.</div>
       </div>
     `;
-    window._panelRespFilter = "all";
+    window._panelRespFilter = opts.silent ? prevFilter : "all";
+    const sInp = document.getElementById("respSearchInput");
+    if (opts.silent && sInp && prevSearch) sInp.value = prevSearch;
+    document.querySelectorAll("#view-panel .resp-tab").forEach(t => t.classList.toggle("active", t.dataset.rf === window._panelRespFilter));
+    if (typeof sortPanelRespDOM === "function") sortPanelRespDOM(window._panelRespSort || "newest");
     applyPanelRespFilters();
-    showStage("view-panel");
+    if (!(opts.silent && wasInReport)) showStage("view-panel");
   } catch(e) {
     if (!opts.silent) {
       showStage("view-panel");
@@ -3701,7 +3811,7 @@ async function downloadGroupIndividualZip(btn) {
         clinic: clinicZ,
         includeSig: includeSigZ,
         normKey: "gen",
-        scope: ({ clinica: "Clínico / Evaluación Psicológica", investigacion: "Académico / Investigación", tesis: "Académico / Investigación", organizaciones: "Organizacional / Bienestar", rrhh: "Organizacional / Bienestar", educacion: "Educativo / Docencia", educativo: "Educativo / Docencia", general: "Evaluación Psicológica" })[st.purpose] || "Evaluación Psicológica",
+        scope: ({ clinica: "Clínico / Evaluación Psicológica", investigacion: "Académico / Investigación", tesis: "Académico / Investigación", organizaciones: "Organizacional / Bienestar", rrhh: "Organizacional / Bienestar", educacion: "Educativo / Docencia", educativo: "Educativo / Docencia", general: "Evaluación Psicológica" })[stExp.purpose] || "Evaluación Psicológica",
         fecha: dt
       };
       const out = await downloadPDF("arraybuffer");
