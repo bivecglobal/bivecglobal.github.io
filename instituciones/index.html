@@ -78,7 +78,7 @@
             "name": "¿Por qué BIVEC sigue siendo gratis en Acceso Abierto si ofrece planes institucionales?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Los instrumentos públicos, la aplicación individual ilimitada, los grupos académicos de hasta 200 participantes, el resumen PDF/Excel, el espacio para firmar al final del PDF, la muestra ZIP de 5 informes y los manuales técnicos permanecen gratuitos para siempre. Los planes pagos financian el servidor para grupos más grandes, descarga masiva ZIP completa, logo propio sin marca BIVEC y baterías de 2 tests seguidos."
+              "text": "Los instrumentos públicos, las evaluaciones individuales 1 a 1 ilimitadas, los grupos ilimitados de hasta 200 personas, el Excel (SPSS/Jamovi), el PDF resumen del grupo, la descarga de PDFs individuales uno por uno con espacio para firma y los manuales técnicos son gratuitos para siempre. Los planes pagos ($29 pago único o $149/año) financian grupos más grandes, descarga masiva de todos los PDFs juntos en 1 clic (.zip), logo propio sin marca BIVEC, baterías de 2 tests seguidos y espacios separados."
             }
           },
           {
@@ -169,7 +169,7 @@
     .sec h2 { font-size:clamp(1.32rem, 2.4vw, 1.62rem); font-weight:600; letter-spacing:-0.025em; margin:0 0 0.45rem; color:var(--ink); }
     .sec-sub { color:var(--muted); font-size:0.93rem; margin:0 0 1.4rem; max-width:66ch; line-height:1.6; }
 
-    /* PLANES OPEN-CORE (3 TARJETAS LIMPIAS) */
+    /* PLANES (3 TARJETAS LIMPIAS) */
     .tiers-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:1rem; }
     .tier-card { display:flex; flex-direction:column; background:#fff; border:1px solid var(--line); border-radius:15px; padding:1.25rem 1.2rem; }
     .tier-card.featured { border:2px solid var(--brand); box-shadow:0 10px 26px -14px rgba(20,43,71,0.22); }
@@ -299,49 +299,49 @@
   <!-- BLOQUE 1: 3 NIVELES TRANSPARENTES -->
   <section id="planes" class="sec">
     <h2>Precios claros en USD, sin suscripciones mensuales ocultas</h2>
-    <p class="sec-sub">El mismo motor psicométrico y la misma privacidad anónima (sin pedir nombres ni correos de tus evaluados) en todos los planes. Sin comisiones por ítem ni pines por test.</p>
+    <p class="sec-sub">El mismo motor psicométrico y la misma privacidad anónima (sin pedir nombres ni correos de tus evaluados) en todos los planes. Sin pines ni cobros por persona evaluada.</p>
     <div class="tiers-grid">
       <article class="tier-card">
-        <span class="tier-kicker">Siempre gratis</span>
-        <h3>Acceso Abierto</h3>
+        <span class="tier-kicker">Para siempre · Sin tarjeta</span>
+        <h3>Gratis</h3>
         <div class="tier-price">$0 <small>USD · para siempre</small></div>
         <p class="tier-desc">Para consulta individual, docencia y tesis universitarias completas.</p>
         <ul class="tier-list">
           <li>Evaluaciones individuales (1 a 1) ilimitadas</li>
-          <li>Grupos de 1 a 200 personas por estudio</li>
+          <li>Grupos ilimitados (hasta <strong>200 personas</strong> por grupo)</li>
           <li>Excel listo para SPSS/Jamovi + PDF resumen del grupo</li>
-          <li>Ver y descargar cada informe individual uno por uno (+ prueba de 5 PDFs .zip)</li>
-          <li>Espacio para firmar y fechar al final del PDF, carpetas y Generador APA 7</li>
+          <li>Informes PDF individuales: descarga manual uno por uno (gratis)</li>
+          <li>Espacio para firmar y fechar al final del PDF, carpetas y cita APA 7</li>
         </ul>
         <a class="btn btn-soft btn-sm" href="../app/?mode=register">Usar gratis ahora</a>
       </article>
 
       <article class="tier-card featured">
-        <span class="tier-kicker">Pago único · Sin suscripción</span>
-        <h3>Este estudio (Pase de Estudio)</h3>
-        <div class="tier-price">$29 <small>USD · por 1 estudio</small></div>
-        <p class="tier-desc">Un solo pago para ese grupo (RR.HH., colegio, taller o posgrado). Incluye todo lo siguiente:</p>
+        <span class="tier-kicker">Pago único · Sin suscripción · Para 1 grupo</span>
+        <h3>Pase de Estudio</h3>
+        <div class="tier-price">$29 <small>USD · pago único</small></div>
+        <p class="tier-desc">Un solo pago para 1 grupo (RR.HH., colegio, taller o posgrado). Desbloquea todo en ese grupo:</p>
         <ul class="tier-list">
-          <li>Amplía ese estudio hasta <strong>500 personas</strong></li>
-          <li>Descarga <strong>1 PDF individual por evaluado en 1 clic (.zip)</strong></li>
-          <li>Pon <strong>tu propio logo</strong> en cada PDF (sin marca BIVEC)</li>
+          <li>Amplía ese grupo hasta <strong>500 personas</strong></li>
+          <li>Descarga <strong>todos los PDFs individuales de ese grupo en 1 solo .zip (1 clic)</strong></li>
+          <li>Pon <strong>tu propio logo</strong> en los PDFs de ese grupo (sin marca BIVEC)</li>
           <li>Une <strong>2 tests seguidos en 1 solo enlace</strong> (Big Five + PHQ-9/GAD-7)</li>
-          <li>Pago único sin renovaciones automáticas</li>
+          <li>Sin renovación automática · Factura y garantía de 14 días</li>
         </ul>
-        <button type="button" class="btn btn-sm" onclick="openProCheckout('evento_pro')">Pagar $29 y activar estudio</button>
+        <button type="button" class="btn btn-sm" onclick="openProCheckout('evento_pro')">Pagar $29 (Pase de Estudio)</button>
       </article>
 
       <article class="tier-card">
-        <span class="tier-kicker">Profesionales y organizaciones</span>
-        <h3>Todos tus estudios (BIVEC Pro Anual)</h3>
-        <div class="tier-price">$149 <small>USD / año · 1 pago</small></div>
+        <span class="tier-kicker">1 pago anual · Todo ilimitado</span>
+        <h3>BIVEC Pro</h3>
+        <div class="tier-price">$149 <small>USD / año · se amortiza en 5 grupos</small></div>
         <p class="tier-desc">Para psicólogos activos, consultoras de RR.HH., clínicas y colegios que evalúan todo el año.</p>
         <ul class="tier-list">
-          <li>Estudios ilimitados (hasta <strong>2.000 personas por grupo</strong>)</li>
-          <li>Descarga todos los informes juntos en 1 clic (.zip) siempre</li>
-          <li>Tu logo guardado en <strong>todos los PDFs presentes y futuros</strong></li>
-          <li>Unir 2 tests en 1 enlace y espacios de equipo ilimitados</li>
-          <li>1 sola factura anual deducible · Garantía de 14 días</li>
+          <li>Grupos ilimitados (hasta <strong>2.000 personas por grupo</strong>)</li>
+          <li>Descarga todos los PDFs individuales en 1 .zip en todos tus grupos</li>
+          <li>Tu logo en <strong>todos tus PDFs</strong> (1 a 1 y grupales, sin marca BIVEC)</li>
+          <li>Unir 2 tests seguidos ilimitados + <strong>espacios separados</strong> por clínica o cliente</li>
+          <li>Renovación anual (cancelas cuando quieras) · Factura y garantía de 14 días</li>
         </ul>
         <button type="button" class="btn btn-soft btn-sm" onclick="openProCheckout('pro_anual')">Pagar $149/año (BIVEC Pro)</button>
       </article>
@@ -358,9 +358,9 @@
         <thead>
           <tr>
             <th>Funcionalidad</th>
-            <th>Acceso Abierto<br><small style="font-weight:500;color:var(--muted);">$0 siempre</small></th>
+            <th>Gratis<br><small style="font-weight:500;color:var(--muted);">$0 siempre</small></th>
             <th class="hi-col">Pase de Estudio<br><small style="font-weight:500;color:var(--brand);">$29 pago único</small></th>
-            <th>BIVEC Pro Anual<br><small style="font-weight:500;color:var(--muted);">$149 / año</small></th>
+            <th>BIVEC Pro<br><small style="font-weight:500;color:var(--muted);">$149 / año</small></th>
           </tr>
         </thead>
         <tbody>
@@ -371,28 +371,28 @@
             <td><span class="cmp-yes">Ilimitadas</span></td>
           </tr>
           <tr>
-            <td><strong>Cupo por estudio grupal</strong> (enlace único por WhatsApp)</td>
-            <td>Hasta 200</td>
-            <td class="hi-col"><strong>Hasta 500</strong> (1 estudio)</td>
-            <td><strong>Hasta 2.000</strong> c/u (ilimitados)</td>
+            <td><strong>Estudios grupales</strong> (enlace único por WhatsApp)</td>
+            <td>Ilimitados · hasta 200 c/u</td>
+            <td class="hi-col"><strong>1 grupo de hasta 500</strong></td>
+            <td><strong>Ilimitados · hasta 2.000 c/u</strong></td>
           </tr>
           <tr>
-            <td><strong>Excel grupal (.xlsx) listo para SPSS / Jamovi</strong> y PDF grupal</td>
+            <td><strong>Excel grupal (.xlsx) listo para SPSS / Jamovi</strong> y PDF resumen</td>
             <td><span class="cmp-yes">Incluido</span></td>
             <td class="hi-col"><span class="cmp-yes">Incluido</span></td>
             <td><span class="cmp-yes">Incluido</span></td>
           </tr>
           <tr>
-            <td><strong>Descargar todos los informes individuales juntos (.zip en 1 clic)</strong></td>
-            <td>Uno por uno (gratis)</td>
-            <td class="hi-col"><span class="cmp-yes">Todos en 1 clic</span></td>
-            <td><span class="cmp-yes">Siempre incluido</span></td>
+            <td><strong>Informes PDF individuales de cada persona</strong></td>
+            <td>Gratis, uno por uno</td>
+            <td class="hi-col"><span class="cmp-yes">Todos juntos en 1 .zip</span></td>
+            <td><span class="cmp-yes">Todos en 1 .zip siempre</span></td>
           </tr>
           <tr>
             <td><strong>Tu propio logo en los PDFs (sin marca BIVEC)</strong></td>
             <td><span class="cmp-no">—</span></td>
-            <td class="hi-col"><span class="cmp-yes">En ese estudio</span></td>
-            <td><span class="cmp-yes">En todos tus informes</span></td>
+            <td class="hi-col"><span class="cmp-yes">En los PDFs de ese grupo</span></td>
+            <td><span class="cmp-yes">En todos tus PDFs</span></td>
           </tr>
           <tr>
             <td><strong>Espacio para firmar y fechar al final del PDF</strong></td>
@@ -402,15 +402,15 @@
           </tr>
           <tr>
             <td><strong>Aplicar 2 tests seguidos con un solo enlace</strong></td>
-            <td><span class="cmp-no">—</span></td>
-            <td class="hi-col"><span class="cmp-yes">Incluido</span></td>
-            <td><span class="cmp-yes">Ilimitado</span></td>
+            <td>Por separado (gratis)</td>
+            <td class="hi-col"><span class="cmp-yes">En ese grupo</span></td>
+            <td><span class="cmp-yes">Ilimitado (1 a 1 y grupos)</span></td>
           </tr>
           <tr>
-            <td><strong>Carpetas para organizar tus evaluaciones</strong></td>
-            <td><span class="cmp-yes">Gratis</span></td>
-            <td class="hi-col"><span class="cmp-yes">Gratis</span></td>
-            <td><span class="cmp-yes">Gratis + Espacios de equipo</span></td>
+            <td><strong>Organización: carpetas y espacios separados</strong></td>
+            <td>Carpetas gratis</td>
+            <td class="hi-col">Carpetas gratis</td>
+            <td><span class="cmp-yes">Carpetas + Espacios separados</span></td>
           </tr>
           <tr>
             <td><strong>Factura deducible y garantía de reembolso de 14 días</strong></td>
@@ -427,11 +427,11 @@
   <!-- BLOQUE 2: SIMULADOR INTERACTIVO DE CUPO Y AHORRO -->
   <section id="simulador" class="sec">
     <h2>Simulador de capacidad y ahorro estimado</h2>
-    <p class="sec-sub">Ajusta el número total de evaluaciones que aplicará tu estudio o institución y compara el costo frente a licencias comerciales por aplicación individual (~USD 12–18 por protocolo).</p>
+    <p class="sec-sub">Ajusta el tamaño de tu grupo o cohorte y compara el costo frente a licencias comerciales por aplicación (~USD 12–18 por persona). Evaluaciones 1 a 1 y múltiples grupos de hasta 200 personas son siempre $0.</p>
     <div class="sim-box">
       <div class="sim-top">
         <div class="sim-slider-wrap">
-          <label for="simN"><span>Evaluaciones planificadas</span><strong id="simNLabel">250 personas</strong></label>
+          <label for="simN"><span>Tamaño de tu grupo o cohorte</span><strong id="simNLabel">250 personas</strong></label>
           <input id="simN" type="range" min="50" max="5000" step="50" value="250" oninput="updateInstSimulator()">
         </div>
       </div>
@@ -441,21 +441,21 @@
           <strong id="simCommercial">USD 3.500</strong>
         </div>
         <div class="sim-kpi">
-          <span>Costo estimado en BIVEC Open-Core</span>
-          <strong id="simBivec">USD 39 (Pase Evento Pro)</strong>
+          <span>Costo en BIVEC</span>
+          <strong id="simBivec">USD 29 (Pase de Estudio)</strong>
         </div>
         <div class="sim-kpi ok">
           <span>Ahorro estimado frente a licencias</span>
-          <strong id="simSavings">USD 3.461 (98,9 %)</strong>
+          <strong id="simSavings">USD 3.471 (99,2 %)</strong>
         </div>
       </div>
       <div id="simRec" class="sim-rec"></div>
     </div>
   </section>
 
-  <!-- BLOQUE 3: ARQUITECTURA 0 PII -->
+  <!-- BLOQUE 3: PRIVACIDAD ANÓNIMA -->
   <section id="cumplimiento" class="sec">
-    <h2>Arquitectura 0 PII lista para comités legales y comités de ética</h2>
+    <h2>Privacidad anónima lista para comités legales y comités de ética</h2>
     <p class="sec-sub">Diseñada desde la base de datos para minimizar riesgo regulatorio en instituciones públicas y privadas de Iberoamérica y España.</p>
     <div class="comp-grid">
       <article class="comp-card">
@@ -478,12 +478,12 @@
     <h2>Preguntas frecuentes sobre licencias y activación</h2>
     <div class="faq-list">
       <details class="faq-item" open>
-        <summary>¿Por qué BIVEC sigue siendo gratis en Acceso Abierto si ofrece planes institucionales?</summary>
-        <p>Los instrumentos públicos, la aplicación individual 1:1, los grupos académicos de hasta 200 respuestas, el espacio para firmar al final del PDF, la muestra ZIP de 5 informes y los manuales técnicos permanecen gratuitos para siempre. Los planes pagos financian el servidor para grupos más grandes, descarga masiva ZIP completa, logo propio sin marca BIVEC y espacios de equipo.</p>
+        <summary>¿Por qué BIVEC sigue siendo gratis si ofrece planes de pago?</summary>
+        <p>Los instrumentos públicos, las evaluaciones 1 a 1 ilimitadas, los grupos ilimitados de hasta 200 personas, el Excel (SPSS/Jamovi), la descarga manual de PDFs uno por uno con espacio para firma y los manuales técnicos permanecen gratuitos para siempre. Los planes pagos ($29 o $149/año) financian grupos más grandes, descarga masiva de todos los PDFs juntos en 1 .zip, logo propio sin marca BIVEC y espacios separados por consultorio o cliente.</p>
       </details>
       <details class="faq-item">
-        <summary>Si ya recolecté datos con un estudio gratis y necesito pasar de 200 o descargar todo el ZIP, ¿pierdo mis respuestas?</summary>
-        <p>No. Nunca bloqueamos ni eliminamos respuestas ya recolectadas. Al activar Este estudio ($29) directamente desde tu panel de estudio o aquí arriba, se amplía el cupo a 500 personas y se desbloquea el ZIP completo sobre los mismos datos existentes.</p>
+        <summary>Si ya recolecté datos en un grupo gratis y necesito pasar de 200 o descargar todo el .zip, ¿pierdo mis respuestas?</summary>
+        <p>No. Nunca bloqueamos ni eliminamos respuestas ya recolectadas. Al activar el Pase de Estudio ($29 pago único) directamente desde tu panel de estudio o aquí arriba, se amplía el cupo a 500 personas y se desbloquea el .zip completo sobre los mismos datos existentes.</p>
       </details>
       <details class="faq-item">
         <summary>¿Cómo cumple BIVEC con LOPDP, Ley 1581, LFPDPPP, Ley 29733 y RGPD?</summary>
@@ -592,19 +592,23 @@ function updateInstSimulator() {
   const fmt = v => Number(v).toLocaleString("es-ES");
   document.getElementById("simNLabel").textContent = fmt(n) + " personas";
   const commercialUsd = n * 14;
-  let bivecUsd = 0, bivecLbl = "USD 0 (Acceso Abierto)", recTxt = "";
+  let bivecUsd = 0, bivecLbl = "USD 0 (Gratis)", recTxt = "";
   if (n <= 200) {
     bivecUsd = 0;
-    bivecLbl = "USD 0 (Acceso Abierto)";
-    recTxt = "Recomendación: con Acceso Abierto cubres este estudio gratis (hasta 200 respuestas y muestra ZIP de 5 PDFs). Si necesitas el ZIP con el 100 % de PDFs individuales, elige el Pase de Estudio ($29 pago único).";
+    bivecLbl = "USD 0 (Gratis)";
+    recTxt = "Recomendación: el plan Gratis ($0) cubre este grupo completo (grupos ilimitados de hasta 200 personas, Excel y PDFs uno por uno). Si quieres bajar todos los PDFs juntos en 1 .zip con tu logo, elige el Pase de Estudio ($29 pago único).";
   } else if (n <= 500) {
     bivecUsd = 29;
     bivecLbl = "USD 29 (Pase de Estudio)";
-    recTxt = "Recomendación: el Pase de Estudio ($29 USD pago único, sin suscripción) amplía tu cupo a 500 personas y desbloquea el ZIP completo de PDFs individuales sin marca BIVEC.";
+    recTxt = "Recomendación: el Pase de Estudio ($29 USD pago único, sin suscripción) amplía tu grupo a 500 personas y desbloquea todos los PDFs individuales en 1 solo .zip con tu propio logo.";
+  } else if (n <= 2000) {
+    bivecUsd = 149;
+    bivecLbl = "USD 149 / año (BIVEC Pro)";
+    recTxt = "Recomendación: BIVEC Pro ($149 USD/año) cubre grupos ilimitados de hasta 2.000 personas cada uno, descarga .zip siempre desbloqueada, logo propio y espacios separados.";
   } else {
     bivecUsd = 149;
-    bivecLbl = "USD 149 / año (BIVEC Pro Anual)";
-    recTxt = "Recomendación: BIVEC Pro Anual ($149 USD/año en 1 solo pago) cubre estudios ilimitados de hasta 2.000 personas cada uno, ZIP masivo siempre desbloqueado y marca blanca en todos los tests presentes y futuros.";
+    bivecLbl = "USD 149 / año (BIVEC Pro)";
+    recTxt = "Recomendación: con BIVEC Pro ($149 USD/año) divide tu cohorte en grupos de hasta 2.000 personas (ej. por sede, carrera o grado); todos los grupos quedan incluidos sin costo extra.";
   }
   const savings = Math.max(0, commercialUsd - bivecUsd);
   const pct = commercialUsd > 0 ? ((savings / commercialUsd) * 100).toFixed(1).replace(".", ",") : "0,0";

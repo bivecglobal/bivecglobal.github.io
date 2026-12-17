@@ -447,7 +447,7 @@
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
   </button>
   <div class="mob-top-right">
-    <button type="button" id="mobProPill" class="pro-nav-pill" style="display:none;" onclick="openAppPaywall('account_plan')"><span class="pro-lbl-long">Planes · </span>Pro</button>
+    <button type="button" id="mobProPill" class="pro-nav-pill" style="display:none;" onclick="openAppPaywall('account_plan')">Planes</button>
     <a href="../" class="mob-portal-link" aria-label="Ir al portal BIVEC Open Lab (sin cerrar sesión)">
       <span>Portal</span>
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
@@ -525,7 +525,7 @@
           <span style="font-size:0.92rem;font-weight:700;color:var(--accent);letter-spacing:-0.015em;">BIVEC <span style="font-weight:400;color:var(--muted);">Suite</span></span>
         </div>
         <div style="display:flex;align-items:center;gap:0.5rem;">
-          <button type="button" id="deskProPill" class="pro-nav-pill" style="display:none;" onclick="openAppPaywall('account_plan')">Planes · Pro</button>
+          <button type="button" id="deskProPill" class="pro-nav-pill" style="display:none;" onclick="openAppPaywall('account_plan')">Planes</button>
           <a href="../" target="_blank" rel="noopener noreferrer" class="desk-portal-link" title="Abrir el portal público BIVEC Open Lab">Portal <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
         </div>
       </div>
@@ -1266,7 +1266,7 @@ function openMobWsSheet() {
       </button>`).join("")}
     <div class="ctx-sep"></div>
     <button type="button" class="sheet-btn" onclick="closeMobSheet();goNav('config', null)">Configurar espacio actual</button>
-    <button type="button" class="sheet-btn" style="color:var(--accent);font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:0.4rem;" onclick="closeMobSheet();openNewWsModal()"><span>+ Espacio de equipo</span>${isPro ? "" : `<span class="pro-chip">${LOCK_SVG}Pro</span>`}</button>
+    <button type="button" class="sheet-btn" style="color:var(--accent);font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:0.4rem;" onclick="closeMobSheet();openNewWsModal()"><span>+ Espacio separado</span>${isPro ? "" : `<span class="pro-chip">${LOCK_SVG}Pro</span>`}</button>
   `);
 }
 function openMobAccountSheet() {
@@ -1655,7 +1655,7 @@ function renderSidebar() {
       </button>`).join("") + `
       <div class="ctx-sep"></div>
       <button type="button" class="ws-opt" onclick="document.getElementById('wsPop').classList.remove('open');goNav('config', null)">Configurar espacio</button>
-      <button type="button" class="ws-opt" style="color:var(--accent);font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:0.4rem;" onclick="openNewWsModal()"><span>+ Espacio de equipo</span>${isPro ? "" : `<span class="pro-chip">${LOCK_SVG}Pro</span>`}</button>`;
+      <button type="button" class="ws-opt" style="color:var(--accent);font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:0.4rem;" onclick="openNewWsModal()"><span>+ Espacio separado</span>${isPro ? "" : `<span class="pro-chip">${LOCK_SVG}Pro</span>`}</button>`;
   }
   const pb = document.getElementById("wsPlanBadge");
   if (pb) pb.textContent = act?.plan === "pro" ? "Pro" : "Gratis";
@@ -1807,9 +1807,9 @@ function renderMain() {
           </div>
           ${logoUnlocked ? "" : `
             <div id="logoInlinePop" class="logo-inline-pop">
-              <div style="font-size:0.77rem;color:#334155;line-height:1.38;"><strong>Agrega tu logo en cada informe</strong><br><span style="color:var(--muted);">Sin marca BIVEC · Disponible en Pro ($149/año) o al activar 1 estudio ($29)</span></div>
+              <div style="font-size:0.77rem;color:#334155;line-height:1.38;"><strong>Agrega tu logo en cada informe</strong><br><span style="color:var(--muted);">Sin marca BIVEC · Disponible con Pase de Estudio ($29) o BIVEC Pro ($149/año)</span></div>
               <div style="display:flex;align-items:center;gap:0.4rem;">
-                <button type="button" class="btn btn-sm" style="min-height:34px;font-size:0.77rem;" onclick="openAppPaywall('report_logo')">Activar Pro</button>
+                <button type="button" class="btn btn-sm" style="min-height:34px;font-size:0.77rem;" onclick="openAppPaywall('report_logo')">Ver opciones</button>
                 <button type="button" onclick="document.getElementById('logoInlinePop').classList.remove('open')" aria-label="Cerrar aviso" style="border:none;background:none;color:var(--muted);font-size:1.1rem;cursor:pointer;padding:0 0.25rem;">&times;</button>
               </div>
             </div>`}
@@ -1819,7 +1819,7 @@ function renderMain() {
           Agregar espacio para tu firma y fecha al final del PDF
         </label>
         <div style="font-size:0.8rem;color:var(--muted);margin-bottom:1rem;padding-top:0.75rem;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
-          <span>${isProWs ? "Plan actual: <strong>Pro</strong> (hasta 2.000 por grupo · estudios ilimitados)" : "Plan actual: <strong>Gratis</strong> (1 a 200 personas por grupo)"}</span>
+          <span>${isProWs ? "Plan actual: <strong>BIVEC Pro</strong> (grupos ilimitados · hasta 2.000 personas c/u)" : `Plan actual: <strong>Gratis</strong> (1 a 1 ilimitadas · grupos de hasta 200 personas)${(ws.study_pass_credits || 0) > 0 ? ` · <strong>+${ws.study_pass_credits} Pase(s)</strong>` : ""}`}</span>
           <button type="button" onclick="openAppPaywall('account_plan')" style="border:none;background:none;padding:0;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;">${isProWs ? "Ver detalles" : "Ver planes →"}</button>
         </div>
         <button class="btn btn-sm" style="min-height:42px;" onclick="saveWorkspaceConfig(this)">Guardar cambios</button>
@@ -2171,7 +2171,7 @@ function renderEvalRows() {
         const pct = nTot > 0 ? Math.min(100, Math.round((n2Tot / nTot) * 100)) : 0;
         respCell = `<strong>${nTot}</strong> → <strong>${n2Tot}</strong> <span style="color:var(--muted);font-size:0.75rem;">/ ${maxCap}</span>${nTot > 0 ? `<div style="font-size:0.71rem;color:var(--muted);">${pct}% completaron ambas</div>` : ""}${capBtn}`;
       } else {
-        respCell = `<strong>${nTot}</strong> <span style="color:var(--muted);font-size:0.78rem;">/ ${maxCap}</span>${s.tier === "pro" || s.tier === "study_pass" ? `<span class="tag ok" style="margin-left:0.3rem;">PRO</span>` : ""}${capBtn}`;
+        respCell = `<strong>${nTot}</strong> <span style="color:var(--muted);font-size:0.78rem;">/ ${maxCap}</span>${s.tier === "pro" ? `<span class="tag ok" style="margin-left:0.3rem;">PRO</span>` : (s.tier === "study_pass" ? `<span class="tag ok" style="margin-left:0.3rem;">PASE</span>` : "")}${capBtn}`;
       }
     }
 
@@ -2388,7 +2388,7 @@ function syncBatteryPayButton() {
   const btn = document.getElementById("evCreateBtn");
   if (!btn) return;
   if (isBat && !canBat) {
-    btn.textContent = "Activar 2 tests seguidos ($29)";
+    btn.textContent = evalTab === "one" ? "Ver opciones (2 tests seguidos)" : "Activar 2 tests seguidos ($29)";
   } else {
     btn.textContent = "Crear enlace";
   }
@@ -2515,6 +2515,7 @@ function setEvalTab(t) {
   document.getElementById("evNameLbl").textContent = t === "one" ? "Código o iniciales" : "Nombre del grupo";
   document.getElementById("evName").placeholder = t === "one" ? "Ej. PAC-01" : "Ej. Ventas-2026";
   syncEvalInstrument();
+  syncBatteryPayButton();
 }
 
 async function createSuiteStudy() {
@@ -2524,7 +2525,7 @@ async function createSuiteStudy() {
   const isBatChecked = Boolean(document.getElementById("evCombineChk")?.checked);
   if (isBatChecked && !canCreateBattery()) {
     // Keep evalModal open underneath BivecPaywall so user resumes without losing form input
-    openAppPaywall("battery_chain", {
+    openAppPaywall(evalTab === "one" ? "battery_one" : "battery_chain", {
       afterUnlock: async () => {
         syncBatteryPayButton();
         const rawCur = (document.getElementById("evName")?.value || "").trim();
