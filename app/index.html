@@ -608,13 +608,28 @@
           </span>
           <span class="pro-chip"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>PRO</span>
         </label>
-        <div id="evBatteryBanner" style="display:none;margin-top:0.45rem;background:#F8FAFC;border:1px solid var(--line);border-radius:10px;padding:0.65rem 0.8rem;">
-          <div style="display:flex;align-items:center;justify-content:center;gap:0.5rem;flex-wrap:wrap;font-size:0.79rem;font-weight:600;color:var(--ink);">
-            <span style="padding:0.28rem 0.65rem;border-radius:7px;background:#fff;border:1px solid #CBD5E1;">1. Big Five</span>
-            <svg width="26" height="14" viewBox="0 0 26 14" aria-hidden="true"><line x1="1" y1="7" x2="19" y2="7" stroke="#142B47" stroke-width="1.8" class="bat-line"/><polygon points="18,3 25,7 18,11" fill="#142B47"/></svg>
-            <span style="padding:0.28rem 0.65rem;border-radius:7px;background:#ECFDF5;border:1px solid #99F6E4;color:#0F766E;">2. PHQ-9 / GAD-7</span>
+        <div id="evBatteryBanner" style="display:none;margin-top:0.5rem;background:#F8FAFC;border:1px solid var(--line);border-radius:11px;padding:0.75rem 0.8rem;">
+          <div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:0.4rem;">
+            <div style="background:#fff;border:1px solid #CBD5E1;border-radius:8px;padding:0.38rem 0.45rem;">
+              <div style="font-size:0.65rem;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:0.15rem;">Test 1</div>
+              <select id="evBat1" onchange="syncBatteryPair(1)" style="width:100%;border:none;background:transparent;font:inherit;font-size:0.79rem;font-weight:600;color:var(--ink);padding:0;outline:none;cursor:pointer;">
+                <option value="bf-es">Big Five</option>
+                <option value="phq-gad">PHQ-9 / GAD-7</option>
+              </select>
+            </div>
+            <div style="width:24px;height:24px;border-radius:999px;background:#142B47;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:0.9rem;">+</div>
+            <div style="background:#fff;border:1px solid #CBD5E1;border-radius:8px;padding:0.38rem 0.45rem;">
+              <div style="font-size:0.65rem;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:0.15rem;">Test 2</div>
+              <select id="evBat2" onchange="syncBatteryPair(2)" style="width:100%;border:none;background:transparent;font:inherit;font-size:0.79rem;font-weight:600;color:var(--ink);padding:0;outline:none;cursor:pointer;">
+                <option value="phq-gad" selected>PHQ-9 / GAD-7</option>
+                <option value="bf-es">Big Five</option>
+              </select>
+            </div>
           </div>
-          <div style="text-align:center;font-size:0.73rem;color:var(--muted);margin-top:0.35rem;">1 solo enlace · El evaluado pasa automático al 2.º test con su mismo código.</div>
+          <div style="display:flex;align-items:center;justify-content:center;gap:0.4rem;margin-top:0.55rem;padding-top:0.5rem;border-top:1px dashed #CBD5E1;font-size:0.74rem;font-weight:600;color:#0F766E;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <span>= 1 solo enlace · Mismo código · 2 PDFs limpios</span>
+          </div>
         </div>
       </div>
       <div id="evPhqSubWrap" class="field" style="display:none;">
@@ -662,7 +677,7 @@
           </div>
           <input id="evPurposeOther" type="text" maxlength="80" placeholder="Especifica el ámbito (ej. Coaching, taller, peritaje)" style="display:none;margin-top:0.5rem;">
         </div>
-        <p style="margin:0 0 0.6rem;font-size:0.77rem;color:var(--muted);line-height:1.45;">Gratis hasta 200 personas (Excel grupal y PDF resumen). <button type="button" onclick="openModal('planModal')" style="border:none;background:none;padding:0;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;">Ver más capacidad</button></p>
+        <p style="margin:0 0 0.6rem;font-size:0.77rem;color:var(--muted);line-height:1.45;">Gratis hasta 200 personas. <button type="button" onclick="openModal('planModal', { studyFocus: true })" style="border:none;background:none;padding:0;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;">¿Necesitas hasta 500?</button></p>
         <details id="evAdvOpts" class="adv-disc">
           <summary id="evAdvSum">Opciones avanzadas</summary>
           <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.81rem;color:var(--ink);margin:0.55rem 0 0.25rem;cursor:pointer;min-height:32px;">
@@ -730,18 +745,18 @@
     </div>
     <p class="modal-sub" style="margin-bottom:0.85rem;">Acceso Abierto es gratis para siempre. Activa Pro solo cuando necesites grupos grandes, ZIP completo de PDFs o informes sin marca BIVEC.</p>
     <div class="plan-cards" style="display:flex;flex-direction:column;gap:0.65rem;margin-bottom:0.85rem;">
-      <div class="p-card" style="margin:0;">
+      <div id="pmCardFree" class="p-card" style="margin:0;">
         <h3 style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;"><span>Acceso Abierto · $0</span><span class="tag ok"><span class="dot"></span>Activo</span></h3>
-        <p style="margin:0.3rem 0 0;">• Evaluaciones 1 a 1 ilimitadas y carpetas gratis.<br>• Grupos de hasta <strong>200 personas</strong> (Excel para SPSS/Jamovi + PDF resumen).<br>• Ver y bajar cada informe individual uno por uno gratis.</p>
+        <p style="margin:0.3rem 0 0;">• 1 a 1 ilimitado y carpetas gratis.<br>• Grupos hasta <strong>200 personas</strong> (Excel grupal + PDF resumen + informes 1 por 1).</p>
       </div>
       <div class="p-card hi" style="margin:0;">
-        <h3 style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;"><span>Pase de Estudio · $29 USD</span><span class="tag">Pago único</span></h3>
-        <p style="margin:0.3rem 0 0.65rem;">Para <strong>1 estudio</strong>: amplía hasta <strong>500 personas</strong>, baja <strong>todos los informes individuales juntos en 1 clic (.zip)</strong>, pon <strong>tu logo y firma</strong> (sin marca BIVEC) y une 2 tests en 1 enlace.</p>
-        <a id="pmBtnEvento" class="btn btn-full btn-sm" href="../instituciones/?plan=evento_pro#planes" onclick="closeModal('planModal')">Activar Pase de Estudio ($29) →</a>
+        <h3 style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;"><span>Pase de Estudio · $29</span><span class="tag">Pago único</span></h3>
+        <p style="margin:0.3rem 0 0.65rem;">Para <strong>1 estudio</strong>: hasta <strong>500 personas</strong> · bajar todos los PDFs juntos · tu logo y firma · unir 2 tests en 1 enlace.</p>
+        <a id="pmBtnEvento" class="btn btn-full btn-sm" href="../instituciones/?plan=evento_pro#planes" onclick="closeModal('planModal')">Ampliar este estudio ($29) →</a>
       </div>
-      <div class="p-card" style="margin:0;">
-        <h3 style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;"><span>BIVEC Pro Anual · $149 USD/año</span><span class="tag">Todos los tests</span></h3>
-        <p style="margin:0.3rem 0 0.65rem;">Estudios ilimitados (hasta <strong>2.000 personas c/u</strong>), bajar todos los informes juntos siempre, tu logo guardado en todos los tests presentes y futuros y espacios de equipo.</p>
+      <div id="pmCardAnnual" class="p-card" style="margin:0;">
+        <h3 style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;"><span>BIVEC Pro Anual · $149/año</span><span class="tag">Ilimitado</span></h3>
+        <p style="margin:0.3rem 0 0.65rem;">Estudios ilimitados (hasta <strong>2.000 personas c/u</strong>) · logo guardado en la nube · todos los tests presentes y futuros.</p>
         <a id="pmBtnAnual" class="btn btn-soft btn-full btn-sm" href="../instituciones/?plan=institucional#planes" onclick="closeModal('planModal')">Ver BIVEC Pro Anual ($149/año) →</a>
       </div>
     </div>
@@ -1096,6 +1111,9 @@ function syncReportDefaultsToStorage() {
   try {
     localStorage.setItem(wsDefKey(), JSON.stringify(cloudDef));
     localStorage.setItem(DEF_KEY, JSON.stringify(cloudDef));
+    const wsLogo = state?.active_workspace?.report_logo || "";
+    if (wsLogo) localStorage.setItem("bivec:report_logo_dataurl", wsLogo);
+    else localStorage.removeItem("bivec:report_logo_dataurl");
   } catch(e) {}
 }
 
@@ -1701,18 +1719,22 @@ function renderMain() {
         <div class="field"><label for="cfgWsName">Nombre del espacio</label><input id="cfgWsName" value="${esc(ws.name)}"></div>
         <div class="field"><label for="cfgEval">Evaluador/a por defecto en tus informes</label><input id="cfgEval" value="${esc(rDef.evaluator || state.user.name || "")}" placeholder="Ej. Psic. Alexander Imbaquingo"></div>
         <div class="field"><label for="cfgBrand">Membrete opcional (consultorio, institución educativa o empresa)</label><input id="cfgBrand" value="${esc(rDef.clinic || "")}" placeholder="Dejar vacío para encabezado neutro estándar"></div>
-        <div class="field" style="padding:0.75rem 0.85rem;border:1px dashed #CBD5E1;border-radius:10px;background:#F8FAFC;">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.4rem;">
-            <label for="cfgLogoFile" style="margin:0;font-weight:600;color:var(--ink);">Logo en encabezados PDF (recorte automático)</label>
-            ${ws.plan === "pro" ? `<span class="tag ok">Activo</span>` : `<span class="pro-chip"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>PRO</span>`}
-          </div>
-          <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
-            <input id="cfgLogoFile" type="file" accept="image/png,image/jpeg,image/webp" onchange="handleLogoUpload(this)" style="font-size:0.78rem;max-width:240px;">
-            <button type="button" class="btn btn-ghost btn-sm" onclick="clearReportLogo()">Quitar logo</button>
-          </div>
-          <div id="cfgLogoPreviewWrap" style="margin-top:0.55rem;display:${(() => { try { return localStorage.getItem("bivec:report_logo_dataurl") ? "flex" : "none"; } catch(e) { return "none"; } })()};align-items:center;gap:0.6rem;">
-            <img id="cfgLogoPreview" src="${(() => { try { return localStorage.getItem("bivec:report_logo_dataurl") || ""; } catch(e) { return ""; } })()}" alt="Vista previa del logo" style="height:28px;max-width:140px;object-fit:contain;border:1px solid var(--line);border-radius:4px;background:#fff;padding:2px 6px;">
-            <span style="font-size:0.74rem;color:var(--muted);">${ws.plan === "pro" ? "Ajustado automáticamente al encabezado A4." : "Vista previa lista · Activa Pro para imprimir tu logo en PDFs."}</span>
+        <div class="field" style="display:flex;align-items:center;gap:0.95rem;padding:0.75rem 0.85rem;border:1px solid var(--line);border-radius:12px;background:#F8FAFC;">
+          <input id="cfgLogoFile" type="file" accept="image/png,image/jpeg,image/webp" onchange="handleLogoUpload(this)" style="display:none;">
+          <button type="button" onclick="onLogoCircleClick()" aria-label="Subir o cambiar logo de informes" style="position:relative;width:64px;height:64px;border-radius:50%;border:1.5px dashed ${ws.plan === "pro" ? "#142B47" : "#CBD5E1"};background:#fff;padding:4px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:visible;">
+            <img id="cfgLogoPreview" src="${esc(ws.report_logo || "")}" alt="Logo" style="width:100%;height:100%;border-radius:50%;object-fit:contain;display:${ws.report_logo ? "block" : "none"};">
+            <span id="cfgLogoIcon" style="color:#64748B;display:${ws.report_logo ? "none" : "flex"};align-items:center;justify-content:center;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </span>
+            ${ws.plan === "pro" ? "" : `<span style="position:absolute;right:-3px;bottom:-3px;width:22px;height:22px;border-radius:50%;background:#142B47;color:#fff;display:flex;align-items:center;justify-content:center;border:2px solid #fff;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>`}
+          </button>
+          <div style="min-width:0;flex:1;">
+            <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.2rem;">
+              <strong style="font-size:0.84rem;color:var(--ink);">Logo en informes PDF</strong>
+              ${ws.plan === "pro" ? `<span class="tag ok">Sincronizado</span>` : `<span class="pro-chip">PRO</span>`}
+            </div>
+            <div style="font-size:0.75rem;color:var(--muted);line-height:1.4;">${ws.plan === "pro" ? "Toca el círculo para subir tu logo. Se recorta solo y se sincroniza en todos tus dispositivos." : "Toca el círculo para activar Pro. Al subir tu logo se ajusta solo al encabezado A4."}</div>
+            ${ws.report_logo ? `<button type="button" onclick="clearReportLogo()" style="margin-top:0.35rem;border:none;background:none;padding:0;font:inherit;font-size:0.74rem;color:#B91C1C;font-weight:600;cursor:pointer;">Quitar logo</button>` : ""}
           </div>
         </div>
         <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.84rem;margin-bottom:1rem;cursor:pointer;min-height:36px;">
@@ -2106,7 +2128,7 @@ async function claimLocalStudy(btn) {
   }
 }
 
-function openModal(id) {
+function openModal(id, opts) {
   document.activeElement?.blur?.();
   document.querySelectorAll(".modal-bg.open").forEach(m => m.classList.remove("open"));
   closeMobileSidebar(true);
@@ -2114,6 +2136,8 @@ function openModal(id) {
   if (el) {
     if (id === "planModal") {
       const btnEv = document.getElementById("pmBtnEvento");
+      const freeCard = document.getElementById("pmCardFree");
+      if (freeCard) freeCard.style.display = (opts && opts.studyFocus) ? "none" : "block";
       if (btnEv) {
         const codeQ = window._lastCreatedCode ? `&estudio=${encodeURIComponent(window._lastCreatedCode)}` : "";
         btnEv.href = `../instituciones/?plan=evento_pro${codeQ}#planes`;
@@ -2128,14 +2152,32 @@ function closeModal(id, fromPop) {
   _ovReleaseHistory(fromPop);
 }
 
-function handleLogoUpload(inp) {
+function onLogoCircleClick() {
+  if (state?.active_workspace?.plan !== "pro") {
+    openModal("planModal");
+    return;
+  }
+  document.getElementById("cfgLogoFile")?.click();
+}
+
+function syncBatteryPair(changedIdx) {
+  const b1 = document.getElementById("evBat1");
+  const b2 = document.getElementById("evBat2");
+  if (!b1 || !b2) return;
+  if (b1.value === b2.value) {
+    if (changedIdx === 1) b2.value = b1.value === "bf-es" ? "phq-gad" : "bf-es";
+    else b1.value = b2.value === "bf-es" ? "phq-gad" : "bf-es";
+  }
+}
+
+async function handleLogoUpload(inp) {
   const file = inp && inp.files && inp.files[0];
   if (!file) return;
   const reader = new FileReader();
   reader.onload = () => {
     const img = new Image();
-    img.onload = () => {
-      const maxH = 64, maxW = 240;
+    img.onload = async () => {
+      const maxH = 64, maxW = 220;
       const scale = Math.min(maxW / img.width, maxH / img.height, 1);
       const cw = Math.max(1, Math.round(img.width * scale));
       const ch = Math.max(1, Math.round(img.height * scale));
@@ -2145,27 +2187,47 @@ function handleLogoUpload(inp) {
       ctx.clearRect(0, 0, cw, ch);
       ctx.drawImage(img, 0, 0, cw, ch);
       const dataUrl = c.toDataURL("image/png");
+      if (dataUrl.length > 30000) { showToast("Logo muy pesado, usa un PNG o JPG más simple.", true); return; }
       try { localStorage.setItem("bivec:report_logo_dataurl", dataUrl); } catch(e) {}
       const imEl = document.getElementById("cfgLogoPreview");
-      const wrEl = document.getElementById("cfgLogoPreviewWrap");
-      if (imEl) imEl.src = dataUrl;
-      if (wrEl) wrEl.style.display = "flex";
-      const isPro = Boolean(state?.active_workspace?.plan === "pro");
-      showToast(isPro ? "Logo ajustado y guardado para tus PDFs" : "Vista previa lista · Requiere Pro para imprimir en PDF");
+      const icEl = document.getElementById("cfgLogoIcon");
+      if (imEl) { imEl.src = dataUrl; imEl.style.display = "block"; }
+      if (icEl) icEl.style.display = "none";
+      if (state?.active_workspace?.id) {
+        try {
+          await api(`/api/workspaces/${state.active_workspace.id}`, {
+            method: "PATCH",
+            body: JSON.stringify({ report_logo: dataUrl })
+          });
+          state.active_workspace.report_logo = dataUrl;
+          clearMeCache();
+          showToast("Logo recortado y sincronizado en la nube");
+        } catch (e) { showToast("Logo guardado localmente", true); }
+      }
     };
     img.src = reader.result;
   };
   reader.readAsDataURL(file);
 }
 
-function clearReportLogo() {
+async function clearReportLogo() {
   try { localStorage.removeItem("bivec:report_logo_dataurl"); } catch(e) {}
   const imEl = document.getElementById("cfgLogoPreview");
-  const wrEl = document.getElementById("cfgLogoPreviewWrap");
+  const icEl = document.getElementById("cfgLogoIcon");
   const fiEl = document.getElementById("cfgLogoFile");
-  if (imEl) imEl.src = "";
-  if (wrEl) wrEl.style.display = "none";
+  if (imEl) { imEl.src = ""; imEl.style.display = "none"; }
+  if (icEl) icEl.style.display = "flex";
   if (fiEl) fiEl.value = "";
+  if (state?.active_workspace?.id) {
+    try {
+      await api(`/api/workspaces/${state.active_workspace.id}`, {
+        method: "PATCH",
+        body: JSON.stringify({ report_logo: "" })
+      });
+      state.active_workspace.report_logo = "";
+      clearMeCache();
+    } catch (e) {}
+  }
   showToast("Logo eliminado");
 }
 
