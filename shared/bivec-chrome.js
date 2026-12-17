@@ -96,7 +96,15 @@
       if (!drw.hidden) setOpen(false);
     }
   });
+  var mobAccs = Array.prototype.slice.call(drw.querySelectorAll(".bvc-mob-acc"));
+  mobAccs.forEach(function (acc) {
+    acc.addEventListener("toggle", function () {
+      if (!acc.open) return;
+      mobAccs.forEach(function (o) { if (o !== acc && o.open) o.open = false; });
+    });
+  });
+
   window.addEventListener("resize", function () {
-    if (window.innerWidth > 820 && !drw.hidden) setOpen(false);
+    if (window.innerWidth > 900 && !drw.hidden) setOpen(false);
   });
 })();

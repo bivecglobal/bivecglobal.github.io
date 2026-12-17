@@ -306,8 +306,8 @@
   @media (max-width:680px) { .audit-kpis { grid-template-columns:1fr 1fr; } }
 </style>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261217p0" />
-  <script src="/shared/bivec-chrome.js?v=20261217p0" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261217p2" />
+  <script src="/shared/bivec-chrome.js?v=20261217p2" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body>
@@ -369,6 +369,28 @@
         </div>
       </div>
 
+      <div class="bvc-nav-item" data-dd="herramientas">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTools">Herramientas <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdTools" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Herramientas gratuitas">
+          <a class="bvc-dd-a" href="/herramientas/">
+            <strong>Todas las herramientas</strong>
+            <span>Utilidades 100 % gratuitas en tu navegador</span>
+          </a>
+          <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/">
+            <strong>Tamaño de muestra (APA 7)</strong>
+            <span>Fórmula de Cochran + ajuste por pérdida</span>
+          </a>
+          <a class="bvc-dd-a" href="/herramientas/v-de-aiken/">
+            <strong>Calculadora V de Aiken (IC 95 %)</strong>
+            <span>Validez por jueces expertos + tabla APA 7</span>
+          </a>
+          <a class="bvc-dd-a is-active" aria-current="page" href="/colaborar/">
+            <strong>Auditor Excel gratis (α y ω)</strong>
+            <span>Cronbach, McDonald y limpieza SPSS/Jamovi</span>
+          </a>
+        </div>
+      </div>
+
       <a class="bvc-nav-link" href="/tesis/">Para tesis</a>
       <a class="bvc-nav-link" href="/instituciones/#planes">Planes</a>
 
@@ -415,9 +437,18 @@
       </div>
     </details>
 
+    <details class="bvc-mob-acc" name="bvc-mob">
+      <summary>Herramientas gratis <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <div class="bvc-mob-acc-body">
+        <a class="bvc-mob-a" href="/herramientas/">Ver todas las herramientas</a>
+        <a class="bvc-mob-a" href="/herramientas/tamano-muestral-tesis/">Tamaño de muestra (APA 7)</a>
+        <a class="bvc-mob-a" href="/herramientas/v-de-aiken/">V de Aiken (Jueces · IC 95 %)</a>
+        <a class="bvc-mob-a is-active" aria-current="page" href="/colaborar/">Auditor Excel (α y ω)</a>
+      </div>
+    </details>
+
     <a class="bvc-mob-a" href="/tesis/">Para tesis</a>
     <a class="bvc-mob-a" href="/instituciones/#planes">Planes</a>
-    <a class="bvc-mob-a is-active" aria-current="page" href="/colaborar/">Auditor gratis y colaborar</a>
 
     <details class="bvc-mob-acc">
       <summary>Más recursos <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
@@ -519,7 +550,7 @@
         <div id="recipBox" class="recip-box">
           <h3>Paso opcional: ayuda a mejorar los baremos de tu país</h3>
           <p class="recip-sub">¿Te sirvió esta auditoría? Si quieres, puedes compartir de forma voluntaria únicamente los puntajes numéricos anónimos. <strong>Privacidad garantizada:</strong> nunca se suben nombres ni correos, ni se comparten tus filas individuales; solo se usan para calcular promedios y percentiles actualizados de tu país.</p>
-          <div class="recip-perk"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>Al aportar recibes una <strong>constancia verificable descargable</strong> para anexos de tu tesis o CV (y si tienes sesión con N ≥ 100 filas limpias nuevas, se acredita +1 Pase de Estudio de 500 cupos).</span></div>
+          <div class="recip-perk"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>Al aportar recibes una <strong>constancia verificable descargable</strong> para anexos de tu tesis o CV (y si tienes sesión con N ≥ 100 filas limpias nuevas, se acredita +1 Pase de Estudio de 500 cupos). <button type="button" onclick="openConstanciaPreview(null, true)" style="border:none;background:none;padding:0;color:#142B47;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;">Ver ejemplo de constancia ›</button></span></div>
 
           <div class="form-grid">
             <div class="field">
@@ -572,7 +603,8 @@
         </div>
 
         <div class="receipt-acts">
-          <a id="gcalLink" class="btn btn-sm" href="#" target="_blank" rel="noopener noreferrer">Guardar en Google Calendar ↗</a>
+          <button type="button" class="btn btn-sm" onclick="openConstanciaPreview(lastReceipt, false)">Descargar Constancia (PNG / PDF)</button>
+          <a id="gcalLink" class="btn btn-soft btn-sm" href="#" target="_blank" rel="noopener noreferrer">Recordar en Google Calendar ↗</a>
           <button type="button" class="btn btn-soft btn-sm" onclick="downloadCalendarReminder()">Apple / Outlook (.ics)</button>
           <button type="button" class="btn btn-soft btn-sm" onclick="copyReceipt(this)">Copiar comprobante</button>
           <button type="button" class="btn btn-soft btn-sm" onclick="goRegisterWithCode()">Registrar mi tesis ahora →</button>
@@ -631,11 +663,11 @@
             <input id="tN" type="number" min="1" max="50000" placeholder="Ej. 180" required />
           </div>
           <div class="field">
-            <label for="tReceipt">Código comprobante de aporte (si enviaste datos)</label>
-            <input id="tReceipt" type="text" maxlength="60" placeholder="Ej. BIVEC-2026-XXXX" />
+            <label for="tReceipt">Código de aporte (opcional · si lo olvidaste, déjalo vacío)</label>
+            <input id="tReceipt" type="text" maxlength="60" placeholder="Se llena solo si aportaste en este equipo" />
           </div>
           <div class="field">
-            <label for="tAuthor">Autor/a para créditos públicos (opcional)</label>
+            <label for="tAuthor">Autor/a para constancia y registro (opcional)</label>
             <input id="tAuthor" type="text" maxlength="100" placeholder="Vacío = mostrar solo institución" />
           </div>
           <div class="field">
@@ -643,7 +675,10 @@
             <input id="tLink" type="url" maxlength="200" placeholder="https://..." />
           </div>
         </div>
-        <button type="submit" id="tSubmit" class="btn">Registrar estudio en créditos</button>
+        <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;">
+          <button type="submit" id="tSubmit" class="btn">Registrar tesis y obtener constancia</button>
+          <button type="button" class="btn btn-soft btn-sm" onclick="openConstanciaPreview(null, true)">Ver ejemplo de constancia</button>
+        </div>
         <div id="tMsg" class="msg-box" role="status" aria-live="polite"></div>
       </form>
     </div>
@@ -686,8 +721,9 @@
       <div class="bvc-ftr-col">
         <h4>Plataforma</h4>
         <a href="/app/">Mi cuenta</a>
+        <a href="/herramientas/">Herramientas gratis</a>
         <a href="/instituciones/#planes">Planes y capacidades</a>
-        <a href="/colaborar/">Auditor y colaborar</a>
+        <a href="/colaborar/">Auditor Excel y colaborar</a>
         <a href="/impacto/">Impacto abierto</a>
       </div>
 
@@ -1826,6 +1862,7 @@ document.getElementById("dataForm").addEventListener("submit", async (ev) => {
       code, instName: inst.name, accepted, totalSub, totalRej, totalDup,
       country: countryRaw, institution, hash: parsedHash, dateUtc, returnUrl
     };
+    try { localStorage.setItem("bivec_last_contrib_receipt_v1", JSON.stringify(lastReceipt)); } catch (e) {}
     updateCalendarLinks();
 
     const rewardBanner = rewardWon
@@ -1867,7 +1904,7 @@ document.getElementById("dataForm").addEventListener("submit", async (ev) => {
     errBox.className = "msg-box err";
     errBox.textContent = e.message || "Error de conexión al verificar el aporte.";
   } finally {
-    btn.disabled = false; btn.textContent = "Aportar vectores anónimos a baremos abiertos";
+    btn.disabled = false; btn.textContent = "Enviar puntajes anónimos y generar constancia";
   }
 });
 
@@ -1948,8 +1985,20 @@ document.getElementById("thesisForm").addEventListener("submit", async (ev) => {
     });
     const out = await res.json().catch(() => ({}));
     if (!res.ok || !out.ok) throw new Error(out.error || "No se pudo completar el registro.");
+    const savedThesisCert = {
+      type: "thesis",
+      code: receipt || ("TESIS-" + new Date().getFullYear() + "-" + Math.random().toString(36).slice(2, 6).toUpperCase()),
+      instName: (INSTRUMENTS[payload.instrument_code] || {}).name || payload.instrument_code,
+      accepted: payload.sample_n,
+      country: document.getElementById("tCountry").value.trim(),
+      institution: payload.institution,
+      author: author || payload.institution,
+      link: link,
+      dateUtc: new Date().toISOString().slice(0, 10)
+    };
+    window._lastThesisCert = savedThesisCert;
     msg.className = "msg-box ok";
-    msg.innerHTML = '<strong>✓ Estudio registrado con éxito.</strong> Recibido para revisión breve; tras validarse aparecerá públicamente en <a href="../impacto/" style="color:#065f46;text-decoration:underline;font-weight:700;">Impacto Abierto</a>.';
+    msg.innerHTML = '<strong>✓ Tesis / estudio registrado con éxito.</strong> Tras revisión breve aparecerá en <a href="../impacto/" style="color:#065f46;text-decoration:underline;font-weight:700;">Impacto Abierto</a>.<div style="margin-top:0.65rem;"><button type="button" class="btn btn-sm" onclick="openConstanciaPreview(window._lastThesisCert, false)">Descargar Constancia Oficial (PNG / PDF)</button></div>';
     document.getElementById("thesisForm").reset();
     const firstTBtn = document.querySelector('#cselThesisInst .csel-opt[data-val="bf-es-1.3"]');
     if (firstTBtn) pickCsel("cselThesisInst", "tInstCode", "bf-es-1.3", "Big Five (BF-ES · IPIP-NEO-120)", firstTBtn);
@@ -1962,12 +2011,141 @@ document.getElementById("thesisForm").addEventListener("submit", async (ev) => {
     msg.className = "msg-box err";
     msg.textContent = e.message || "Error al registrar el estudio.";
   } finally {
-    btn.disabled = false; btn.textContent = "Registrar estudio en créditos";
+    btn.disabled = false; btn.textContent = "Registrar tesis y obtener constancia";
   }
 });
 
-// Auto-abrir Tab 2 con codigo pre-llenado o pre-seleccionar instrumento (?inst=phq-gad-es-1.0)
+function openConstanciaPreview(rec, isSample) {
+  const d = rec || {
+    type: "sample",
+    code: "BIVEC-2026-EJEMPLO",
+    instName: "Big Five (BF-ES · IPIP-NEO-120)",
+    accepted: 185,
+    country: "Latinoamérica / España",
+    institution: "Universidad de ejemplo · Facultad de Psicología",
+    author: "Nombre del investigador / tesista",
+    dateUtc: new Date().toISOString().slice(0, 10),
+    hash: "9f86d081884c7d659a2feaa0c55ad015"
+  };
+  let bg = document.getElementById("bivecCertModal");
+  if (!bg) {
+    bg = document.createElement("div");
+    bg.id = "bivecCertModal";
+    bg.style.cssText = "position:fixed;inset:0;z-index:10060;background:rgba(15,23,42,0.58);display:flex;align-items:center;justify-content:center;padding:1rem;";
+    bg.onclick = function (e) { if (e.target === bg) bg.remove(); };
+    document.body.appendChild(bg);
+  }
+  const W = 1600, H = 1130;
+  const c = document.createElement("canvas");
+  c.width = W; c.height = H;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = "#CBD5E1"; ctx.lineWidth = 4; ctx.strokeRect(42, 42, W - 84, H - 84);
+  ctx.fillStyle = "#142B47"; ctx.fillRect(42, 42, W - 84, 178);
+  ctx.fillStyle = "#94A3B8"; ctx.font = "700 22px Inter, Arial, sans-serif";
+  ctx.fillText("BIVEC OPEN LAB · CIENCIA ABIERTA EN PSICOMETRÍA", 96, 104);
+  ctx.fillStyle = "#FFFFFF"; ctx.font = "700 44px Inter, Arial, sans-serif";
+  ctx.fillText(d.type === "thesis" ? "Constancia de Registro de Estudio Abierto" : "Constancia de Contribución a Baremos Abiertos", 96, 168);
+
+  if (isSample) {
+    ctx.fillStyle = "#B45309";
+    ctx.fillRect(W - 350, 82, 255, 48);
+    ctx.fillStyle = "#FFFFFF"; ctx.font = "700 20px Inter, Arial, sans-serif";
+    ctx.textAlign = "center"; ctx.fillText("VISTA DE EJEMPLO", W - 222, 113); ctx.textAlign = "left";
+  } else {
+    ctx.fillStyle = "#0F766E";
+    ctx.fillRect(W - 375, 82, 280, 48);
+    ctx.fillStyle = "#FFFFFF"; ctx.font = "700 20px Inter, Arial, sans-serif";
+    ctx.textAlign = "center"; ctx.fillText("REGISTRO VERIFICADO", W - 235, 113); ctx.textAlign = "left";
+  }
+
+  ctx.fillStyle = "#475569"; ctx.font = "500 25px Inter, Arial, sans-serif";
+  ctx.fillText("Se deja constancia de la participación voluntaria bajo estándares de ciencia abierta (0 datos personales):", 96, 286);
+
+  ctx.fillStyle = "#0F172A"; ctx.font = "700 38px Inter, Arial, sans-serif";
+  ctx.fillText((d.author || d.institution || "Investigador / Institución").slice(0, 62), 96, 360);
+  if (d.institution && d.author && d.institution !== d.author) {
+    ctx.fillStyle = "#475569"; ctx.font = "600 26px Inter, Arial, sans-serif";
+    ctx.fillText(d.institution.slice(0, 78), 96, 405);
+  }
+
+  ctx.fillStyle = "#F8FAFC"; ctx.fillRect(96, 450, W - 192, 340);
+  ctx.strokeStyle = "#E2E8F0"; ctx.lineWidth = 2; ctx.strokeRect(96, 450, W - 192, 340);
+  const rows = [
+    ["Instrumento", d.instName || "Instrumento BIVEC"],
+    ["Muestra validada", "N = " + (d.accepted || 0) + " protocolos anónimos (0 PII)"],
+    ["País / Región", d.country || "Hispanoamérica y España"],
+    ["Código de constancia", d.code || "BIVEC-2026"],
+    ["Fecha de emisión", d.dateUtc || new Date().toISOString().slice(0, 10)]
+  ];
+  let ry = 510;
+  rows.forEach(r => {
+    ctx.fillStyle = "#64748B"; ctx.font = "700 22px Inter, Arial, sans-serif";
+    ctx.fillText(r[0], 132, ry);
+    ctx.fillStyle = "#0F172A"; ctx.font = "600 24px Inter, Arial, sans-serif";
+    ctx.fillText(String(r[1]).slice(0, 68), 460, ry);
+    ry += 60;
+  });
+
+  ctx.fillStyle = "#475569"; ctx.font = "500 21px Inter, Arial, sans-serif";
+  ctx.fillText("Privacidad verificada: solo se procesan puntajes numéricos agregados, sin nombres, correos ni identificadores personales.", 96, 860);
+  ctx.fillStyle = "#142B47"; ctx.font = "700 22px Inter, Arial, sans-serif";
+  ctx.fillText("BIVEC Open Lab · somosbivec.com/impacto/", 96, 985);
+  if (d.hash) {
+    ctx.fillStyle = "#64748B"; ctx.font = "500 18px monospace";
+    ctx.fillText("Huella criptográfica SHA-256: " + String(d.hash).slice(0, 40), 96, 1022);
+  }
+
+  const card = document.createElement("div");
+  card.style.cssText = "background:#fff;border-radius:14px;max-width:740px;width:100%;padding:1.25rem;box-shadow:0 20px 50px rgba(15,23,42,0.3);max-height:92vh;overflow:auto;";
+  card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.8rem;">
+    <strong style="font-size:1rem;color:#142B47;">${isSample ? "Vista previa de ejemplo · Constancia BIVEC" : "Tu Constancia Oficial · BIVEC Open Lab"}</strong>
+    <button type="button" onclick="document.getElementById('bivecCertModal')?.remove()" style="border:none;background:#F1F5F9;width:34px;height:34px;border-radius:9px;font-size:1.2rem;cursor:pointer;">×</button>
+  </div>
+  <div id="bivecCertCanvasHost" style="background:#F1F5F9;border-radius:10px;padding:0.6rem;text-align:center;margin-bottom:0.9rem;"></div>
+  <div style="display:flex;flex-wrap:wrap;gap:0.55rem;align-items:center;">
+    ${isSample ? '<span style="font-size:0.82rem;color:#475569;">Esta constancia se genera con tus datos reales al enviar tu aporte o registrar tu tesis.</span>' : '<button type="button" id="bivecCertDlPng" class="btn btn-sm">Descargar Imagen PNG (HD)</button><button type="button" id="bivecCertDlPdf" class="btn btn-soft btn-sm">Descargar PDF (A4)</button>'}
+  </div>`;
+  bg.innerHTML = "";
+  bg.appendChild(card);
+  c.style.cssText = "max-width:100%;height:auto;border-radius:6px;box-shadow:0 2px 10px rgba(15,23,42,0.08);";
+  card.querySelector("#bivecCertCanvasHost").appendChild(c);
+  if (!isSample) {
+    const safe = String(d.code || "BIVEC").replace(/[^A-Za-z0-9_-]/g, "_");
+    card.querySelector("#bivecCertDlPng").onclick = () => {
+      const a = document.createElement("a");
+      a.href = c.toDataURL("image/png");
+      a.download = `Constancia_BIVEC_${safe}.png`;
+      a.click();
+    };
+    card.querySelector("#bivecCertDlPdf").onclick = async () => {
+      const getCtor = () => (window.jspdf && window.jspdf.jsPDF ? window.jspdf.jsPDF : null);
+      let Ctor = getCtor();
+      if (!Ctor) {
+        try {
+          await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+          Ctor = getCtor();
+        } catch (e) {}
+      }
+      if (!Ctor) { card.querySelector("#bivecCertDlPng").click(); return; }
+      const doc = new Ctor({ orientation: "landscape", unit: "mm", format: "a4" });
+      doc.addImage(c.toDataURL("image/jpeg", 0.94), "JPEG", 0, 0, 297, 210, undefined, "FAST");
+      doc.save(`Constancia_BIVEC_${safe}.pdf`);
+    };
+  }
+}
+
+// Auto-abrir Tab 2 con codigo pre-llenado o restaurar último comprobante guardado localmente
 (function initFromUrl(){
+  try {
+    const saved = JSON.parse(localStorage.getItem("bivec_last_contrib_receipt_v1") || "null");
+    if (saved && saved.code && !document.getElementById("tReceipt").value) {
+      document.getElementById("tReceipt").value = saved.code;
+      if (saved.country && !document.getElementById("tCountry").value) document.getElementById("tCountry").value = saved.country;
+      if (saved.institution && !document.getElementById("tInst").value) document.getElementById("tInst").value = saved.institution;
+      if (saved.accepted && !document.getElementById("tN").value) document.getElementById("tN").value = String(saved.accepted);
+    }
+  } catch (e) {}
   const params = new URLSearchParams(location.search);
   const instParam = params.get("inst");
   if (instParam && INSTRUMENTS[instParam]) {

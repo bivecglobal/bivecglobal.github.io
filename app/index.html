@@ -8,7 +8,7 @@
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://api.somosbivec.com" crossorigin>
-  <script src="../shared/bivec-paywall.js?v=20261217p0" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261217p2" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
@@ -2971,6 +2971,7 @@ function openRowMenu(ev, code) {
     ${addTestBtn}
     ${optInBtn}
     <a class="ctx-item" href="${waUrl}" target="_blank" rel="noopener noreferrer" onclick="closeRowMenu()">Enviar test por WhatsApp</a>
+    <button type="button" class="ctx-item" data-code="${esc(s.code)}" onclick="closeRowMenu();openConsentAnexoFromSuite(this.dataset.code)">Anexo Consentimiento (PNG / PDF)</button>
     ${expandBtn}
     <button type="button" class="ctx-item" onclick="closeRowMenu();openEditEvalModal('${esc(s.code)}')">Editar nombre y ajustes</button>
     <button type="button" class="ctx-item" onclick="closeRowMenu();quickToggleOpen('${esc(s.code)}', ${s.is_open ? 'false' : 'true'})">${s.is_open ? "Cerrar enlace" : "Reabrir enlace"}</button>
@@ -2984,6 +2985,37 @@ function openRowMenu(ev, code) {
   const top = (r.bottom + mh + 12 > window.innerHeight) ? Math.max(10, r.top - mh - 6) : r.bottom + 6;
   m.style.left = `${left}px`;
   m.style.top = `${top}px`;
+}
+
+async function openConsentAnexoFromSuite(code) {
+  const s = (state?.studies || []).find(x => x.code === code);
+  if (!s) return;
+  if (!window.BivecConsent || typeof window.BivecConsent.openAnexoModal !== "function") {
+    showToast("Cargando módulo de consentimiento...", true);
+    return;
+  }
+  showToast("Generando Anexo con datos actualizados...");
+  const ws = (state?.workspaces || []).find(w => w.id === state?.active_workspace_id) || {};
+  let panelStudy = s;
+  let audit = {
+    jurisdiction: s.jurisdiction || "INT",
+    total_n: Number(s.total_n || 0),
+    consented_n: Number(s.total_n || 0),
+    ceish_ref: s.ceish_ref || "",
+    ethics_contact: s.ethics_contact || ""
+  };
+  try {
+    const pData = await api(`/api/studies/${encodeURIComponent(code)}/summary`);
+    if (pData && pData.study) panelStudy = Object.assign({}, s, pData.study);
+    if (pData && pData.consent_audit) audit = Object.assign(audit, pData.consent_audit);
+    if (pData && pData.kpi && typeof pData.kpi.total_n === "number") audit.total_n = pData.kpi.total_n;
+  } catch (e) {}
+  window.BivecConsent.openAnexoModal({
+    study: panelStudy,
+    consentAudit: audit,
+    clinic: ws.default_clinic || panelStudy.institution || ws.name || "",
+    evaluator: ws.default_evaluator || state?.user?.name || ""
+  });
 }
 
 async function attachSecondTestFromSuite(code) {
@@ -3233,5 +3265,6 @@ loadMe();
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
 </button>
 <script>(function(){var t=document.getElementById("bivecTopBtn");if(!t)return;window.addEventListener("scroll",function(){t.classList.toggle("show",window.scrollY>420);},{passive:true});})();</script>
+<script src="../shared/bivec-consent-legal.js?v=20261217p2" defer></script>
 </body>
 </html>

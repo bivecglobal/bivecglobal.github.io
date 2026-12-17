@@ -119,7 +119,25 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://somosbivec.com/big-five/pdf/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/herramientas/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
     <loc>https://somosbivec.com/herramientas/tamano-muestral-tesis/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/herramientas/v-de-aiken/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>

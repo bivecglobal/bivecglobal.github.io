@@ -773,8 +773,8 @@
   }
 </style>
   <script src="../shared/bivec-apa-citation.js?v=20261217p0" defer></script>
-  <script src="../shared/bivec-paywall.js?v=20261217p0" defer></script>
-  <script src="../shared/bivec-consent-legal.js?v=20261217p0" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261217p2" defer></script>
+  <script src="../shared/bivec-consent-legal.js?v=20261217p2" defer></script>
   <script src="../shared/bivec-local-roster.js?v=20261217p0" defer></script>
 </head>
 <body>
@@ -3058,10 +3058,23 @@ function closeAnyOpenModal(fromPopState) {
   return false;
 }
 window.addEventListener("popstate", () => {
+  if (window.BivecPaywall && typeof window.BivecPaywall.isOpen === "function" && window.BivecPaywall.isOpen()) {
+    window.BivecPaywall.close(true);
+    return;
+  }
   if (_modalHistIgnore) { _modalHistIgnore = false; return; }
+  if (history.state && history.state.bivecModal) return;
   closeAnyOpenModal(true);
 });
-document.addEventListener("keydown", e => { if (e.key === "Escape") closeAnyOpenModal(false); });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    if (window.BivecPaywall && typeof window.BivecPaywall.isOpen === "function" && window.BivecPaywall.isOpen()) {
+      window.BivecPaywall.close(false);
+      return;
+    }
+    closeAnyOpenModal(false);
+  }
+});
 
 async function sharePdfDoc(doc, fileName, titleTxt, isWhiteLabel) {
   try {

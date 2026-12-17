@@ -87,7 +87,8 @@
     "phq-gad-es-1.0": "Tamizaje Clínico de Depresión y Ansiedad (PHQ-9 + GAD-7 · PHQ-ADS)",
     "phq9-es-1.0": "Cuestionario de Salud del Paciente — Depresión (PHQ-9)",
     "gad7-es-1.0": "Escala de Trastorno de Ansiedad Generalizada (GAD-7)",
-    "phq8-gad7-es-1.0": "Tamizaje Poblacional de Depresión y Ansiedad (PHQ-8 + GAD-7)"
+    "phq8-gad7-es-1.0": "Tamizaje Poblacional de Depresión y Ansiedad (PHQ-8 + GAD-7)",
+    "battery": "Batería combinada BF-ES (IPIP-NEO-120) + PHQ-9 / GAD-7 (2 etapas)"
   };
 
   function esc(s) {
@@ -338,7 +339,7 @@
     const c = getCountry(jur);
     const brandName = (opts?.clinic || study.institution || "").trim();
     const evalName = (opts?.evaluator || "").trim();
-    const instName = INST_NAMES[study.instrument_id] || study.instrument_id || "Instrumento BIVEC Open Lab";
+    const instName = INST_NAMES[study.instrument_id] || study.instrument_name || study.instrument_id || "Instrumento BIVEC Open Lab";
     const purpName = PURPOSE_LABELS[study.purpose] || PURPOSE_LABELS.investigacion;
     const verifyUrl = audit.verify_url || `https://api.somosbivec.com/api/verify/${encodeURIComponent(study.code || "")}`;
     const seal = audit.verify_seal || "VERIFICADO-SERVIDOR";
@@ -398,38 +399,45 @@
     }
 
     // Verification badge pill on top right
-    ctx.fillStyle = "#0F766E";
+    const isTpl = Boolean(opts && opts.isTemplate);
+    ctx.fillStyle = isTpl ? "#334155" : "#0F766E";
     ctx.beginPath();
-    ctx.roundRect(W - 418, 96, 314, 54, 27);
+    ctx.roundRect(W - 438, 96, 334, 54, 27);
     ctx.fill();
     ctx.fillStyle = "#FFFFFF";
-    ctx.font = "700 22px Inter, Arial, sans-serif";
+    ctx.font = "700 21px Inter, Arial, sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText("SELLO VERIFICABLE EN SERVIDOR", W - 261, 130);
+    ctx.fillText(isTpl ? "MODELO PARA ANTEPROYECTO (CEISH)" : "SELLO VERIFICABLE EN SERVIDOR", W - 271, 130);
     ctx.textAlign = "left";
 
-    // Study Summary Card
+    // Study Summary Card (2-pass dynamic height so long titles never overflow)
     let y = 286;
-    ctx.fillStyle = "#F8FAFC";
-    ctx.strokeStyle = "#E2E8F0";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.roundRect(104, y, W - 208, 355, 16);
-    ctx.fill();
-    ctx.stroke();
-
     const metaRows = [
       ["Estudio / Grupo", `${study.title || study.code || "Estudio"}  (Código: ${study.code || "—"})`],
       ["Institución / Responsable", [brandName, evalName].filter(Boolean).join(" · ") || "No especificada"],
       ["Instrumento aplicado", instName],
       ["Finalidad y ámbito", purpName],
       ["Jurisdicción y norma", c.fullLaw],
-      ["Cobertura de consentimiento", `${consN} de ${totalN} protocolos con aceptación electrónica explícita previa al Ítem 1 (Versión ${getConsentVersion(jur)})`],
-      ["Ventana temporal (UTC)", audit.first_consent_ts ? `${fmtUtcDate(audit.first_consent_ts)}  —  ${fmtUtcDate(audit.last_consent_ts)}` : `Estudio creado el ${fmtUtcDate(study.created_at)}`]
+      ["Cobertura de consentimiento", isTpl ? `Modelo oficial previo a recolección (aceptación electrónica obligatoria antes del Ítem 1 · Versión ${getConsentVersion(jur)})` : `${consN} de ${totalN} protocolos con aceptación electrónica explícita previa al Ítem 1 (Versión ${getConsentVersion(jur)})`],
+      ["Ventana temporal (UTC)", isTpl ? `Modelo generado el ${new Date().toISOString().slice(0, 10)} (se actualizará automáticamente al crear el estudio en Mi cuenta)` : (audit.first_consent_ts ? `${fmtUtcDate(audit.first_consent_ts)}  —  ${fmtUtcDate(audit.last_consent_ts)}` : `Estudio creado el ${fmtUtcDate(study.created_at)}`)]
     ];
     if (audit.ceish_ref || study.ceish_ref) {
       metaRows.push(["Aprobación ética (CEISH/IRB)", audit.ceish_ref || study.ceish_ref]);
     }
+    ctx.font = "600 21px Inter, Arial, sans-serif";
+    let estH = 56;
+    metaRows.forEach(r => {
+      const vl = wrapLines(ctx, r[1], W - 640);
+      estH += (vl[1] ? 67 : 40);
+    });
+    const cardH = Math.max(355, estH + 18);
+    ctx.fillStyle = "#F8FAFC";
+    ctx.strokeStyle = "#E2E8F0";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.roundRect(104, y, W - 208, cardH, 16);
+    ctx.fill();
+    ctx.stroke();
 
     let ry = y + 42;
     metaRows.forEach(r => {
@@ -447,7 +455,7 @@
       ry += 40;
     });
 
-    y = Math.max(y + 390, ry + 34);
+    y = Math.max(y + cardH + 34, ry + 34);
 
     // Legal clauses section
     ctx.fillStyle = "#142B47";
@@ -607,10 +615,26 @@
       }
       if (pdfBtn) {
         pdfBtn.disabled = false;
-        pdfBtn.onclick = () => {
-          const jsPdfCtor = global.jspdf && global.jspdf.jsPDF ? global.jspdf.jsPDF : (typeof global.jsPDF === "function" ? global.jsPDF : null);
+        pdfBtn.onclick = async () => {
+          const getCtor = () => (global.jspdf && global.jspdf.jsPDF ? global.jspdf.jsPDF : (typeof global.jsPDF === "function" ? global.jsPDF : null));
+          let jsPdfCtor = getCtor();
           if (!jsPdfCtor) {
-            // Fallback to PNG download if jsPDF not loaded on page
+            pdfBtn.textContent = "Preparando PDF...";
+            pdfBtn.disabled = true;
+            try {
+              await new Promise((resolve, reject) => {
+                const s = document.createElement("script");
+                s.src = "https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js";
+                s.onload = resolve;
+                s.onerror = reject;
+                document.head.appendChild(s);
+              });
+              jsPdfCtor = getCtor();
+            } catch (e) {}
+            pdfBtn.textContent = "Descargar Anexo PDF (A4)";
+            pdfBtn.disabled = false;
+          }
+          if (!jsPdfCtor) {
             if (pngBtn) pngBtn.click();
             return;
           }

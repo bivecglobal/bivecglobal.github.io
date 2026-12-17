@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" /></noscript>
-  <script defer src="../shared/bivec-apa-citation.js?v=20261217p0"></script>
+  <script defer src="../shared/bivec-apa-citation.js?v=20261217p2"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -304,8 +304,8 @@
     }
   </style>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261217p0" />
-  <script src="/shared/bivec-chrome.js?v=20261217p0" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261217p2" />
+  <script src="/shared/bivec-chrome.js?v=20261217p2" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body>
@@ -367,6 +367,28 @@
         </div>
       </div>
 
+      <div class="bvc-nav-item" data-dd="herramientas">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTools">Herramientas <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdTools" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Herramientas gratuitas">
+          <a class="bvc-dd-a" href="/herramientas/">
+            <strong>Todas las herramientas</strong>
+            <span>Utilidades 100 % gratuitas en tu navegador</span>
+          </a>
+          <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/">
+            <strong>Tamaño de muestra (APA 7)</strong>
+            <span>Fórmula de Cochran + ajuste por pérdida</span>
+          </a>
+          <a class="bvc-dd-a" href="/herramientas/v-de-aiken/">
+            <strong>Calculadora V de Aiken (IC 95 %)</strong>
+            <span>Validez por jueces expertos + tabla APA 7</span>
+          </a>
+          <a class="bvc-dd-a" href="/colaborar/">
+            <strong>Auditor Excel gratis (α y ω)</strong>
+            <span>Cronbach, McDonald y limpieza SPSS/Jamovi</span>
+          </a>
+        </div>
+      </div>
+
       <a class="bvc-nav-link is-active" aria-current="page" href="/tesis/">Para tesis</a>
       <a class="bvc-nav-link" href="/instituciones/#planes">Planes</a>
 
@@ -413,9 +435,18 @@
       </div>
     </details>
 
+    <details class="bvc-mob-acc" name="bvc-mob">
+      <summary>Herramientas gratis <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <div class="bvc-mob-acc-body">
+        <a class="bvc-mob-a" href="/herramientas/">Ver todas las herramientas</a>
+        <a class="bvc-mob-a" href="/herramientas/tamano-muestral-tesis/">Tamaño de muestra (APA 7)</a>
+        <a class="bvc-mob-a" href="/herramientas/v-de-aiken/">V de Aiken (Jueces · IC 95 %)</a>
+        <a class="bvc-mob-a" href="/colaborar/">Auditor Excel (α y ω)</a>
+      </div>
+    </details>
+
     <a class="bvc-mob-a is-active" aria-current="page" href="/tesis/">Para tesis</a>
     <a class="bvc-mob-a" href="/instituciones/#planes">Planes</a>
-    <a class="bvc-mob-a" href="/colaborar/">Auditor gratis y colaborar</a>
 
     <details class="bvc-mob-acc">
       <summary>Más recursos <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
@@ -584,6 +615,18 @@
             <option value="individual">Aplicación clínica / entrevista 1:1</option>
             <option value="offline">Cuadernillo impreso + hoja de puntuación</option>
           </select>
+        </div>
+        <div class="gen-field">
+          <label for="genStudyTitle">4. Título breve de tu tesis (opcional)</label>
+          <input id="genStudyTitle" type="text" maxlength="110" class="gen-select" placeholder="Ej. Personalidad y estrés académico 2026" oninput="saveGenProfile();renderThesisGenerator()" />
+        </div>
+        <div class="gen-field">
+          <label for="genInstitution">5. Universidad o institución (opcional)</label>
+          <input id="genInstitution" type="text" maxlength="90" class="gen-select" placeholder="Ej. UNAM, PUCE, UNMSM, UCM" oninput="saveGenProfile();renderThesisGenerator()" />
+        </div>
+        <div class="gen-field">
+          <label for="genResearcher">6. Investigador/a responsable (opcional)</label>
+          <input id="genResearcher" type="text" maxlength="80" class="gen-select" placeholder="Ej. Lic. Ana Morales / Tesista" oninput="saveGenProfile();renderThesisGenerator()" />
         </div>
       </div>
 
@@ -759,8 +802,9 @@
       <div class="bvc-ftr-col">
         <h4>Plataforma</h4>
         <a href="/app/">Mi cuenta</a>
+        <a href="/herramientas/">Herramientas gratis</a>
         <a href="/instituciones/#planes">Planes y capacidades</a>
-        <a href="/colaborar/">Auditor y colaborar</a>
+        <a href="/colaborar/">Auditor Excel y colaborar</a>
         <a href="/impacto/">Impacto abierto</a>
       </div>
 
@@ -924,7 +968,15 @@ function buildGeneratedTexts() {
     ? "\n\n5. PROTOCOLO DE SEGURIDAD Y LÍNEAS DE APOYO (" + cty.name.toUpperCase() + ")\nSi alguna pregunta le genera malestar emocional o responde afirmativamente sobre pensamientos de hacerse daño, la plataforma mostrará de manera automática e inmediata los canales gratuitos de asistencia de " + cty.name + ": " + cty.crisis + ". Este protocolo es de cribado académico y no sustituye valoración médica de urgencia."
     : "\n\n5. CONTACTO ANTE MALESTAR EMOCIONAL\nLa participación no conlleva riesgos físicos. Si experimenta malestar emocional durante el estudio en " + cty.name + ", puede acceder de forma gratuita y confidencial a " + cty.crisis + ".";
 
+  const studyTitle = (document.getElementById("genStudyTitle")?.value || "").trim();
+  const instOrg = (document.getElementById("genInstitution")?.value || "").trim();
+  const researcher = (document.getElementById("genResearcher")?.value || "").trim();
+  const headExtra = (studyTitle ? "Estudio: " + studyTitle + "\n" : "")
+    + (instOrg ? "Institución: " + instOrg + "\n" : "")
+    + (researcher ? "Investigador/a responsable: " + researcher + "\n" : "");
+
   const ceish = "CONSENTIMIENTO INFORMADO PARA PARTICIPACIÓN EN INVESTIGACIÓN PSICOLÓGICA\n"
+    + headExtra
     + "Marco ético y legal: " + cty.law + " (" + cty.name + ")\n"
     + "Instrumento(s): " + inst.label + "\n\n"
     + "1. PROPÓSITO DEL ESTUDIO\nSe le invita a participar voluntariamente en una investigación académica orientada a evaluar indicadores mediante instrumentos psicométricos validados en español.\n\n"
@@ -987,19 +1039,56 @@ function printGeneratedConsent() {
   w.document.close();
 }
 
+function saveGenProfile() {
+  try {
+    localStorage.setItem("bivec_tesis_gen_v1", JSON.stringify({
+      title: document.getElementById("genStudyTitle")?.value || "",
+      org: document.getElementById("genInstitution")?.value || "",
+      res: document.getElementById("genResearcher")?.value || ""
+    }));
+  } catch (e) {}
+}
+(function restoreGenProfile() {
+  try {
+    const d = JSON.parse(localStorage.getItem("bivec_tesis_gen_v1") || "null");
+    if (!d) return;
+    if (d.title && document.getElementById("genStudyTitle")) document.getElementById("genStudyTitle").value = d.title;
+    if (d.org && document.getElementById("genInstitution")) document.getElementById("genInstitution").value = d.org;
+    if (d.res && document.getElementById("genResearcher")) document.getElementById("genResearcher").value = d.res;
+  } catch (e) {}
+})();
+
 function openGeneratedConsentAnexo() {
   const res = buildGeneratedTexts();
+  const instKey = (document.getElementById("genInstrument") || {}).value || "bf-es";
   const countryKey = (document.getElementById("genCountry") || {}).value || "EC";
+  const studyTitle = (document.getElementById("genStudyTitle")?.value || "").trim();
+  const instOrg = (document.getElementById("genInstitution")?.value || "").trim();
+  const researcher = (document.getElementById("genResearcher")?.value || "").trim();
+  const instIdMap = {
+    "bf-es": "bf-es-1.3",
+    "phq-gad": "phq-gad-es-1.0",
+    "phq8-gad7": "phq8-gad7-es-1.0",
+    "battery": "bf-es-1.3"
+  };
   if (window.BivecConsent && typeof window.BivecConsent.openAnexoModal === "function") {
     window.BivecConsent.openAnexoModal({
-      country: countryKey,
-      instrument: res.inst.label,
-      studyTitle: "Anexo de Consentimiento Informado · " + res.inst.label,
-      studyCode: "MODELO-CEISH",
-      totalN: 0,
-      validN: 0,
-      legalFramework: res.cty.law,
-      isTemplate: true
+      isTemplate: true,
+      clinic: instOrg || "Universidad / Institución (editar antes de crear estudio)",
+      evaluator: researcher,
+      study: {
+        code: "ANTEPROYECTO",
+        title: studyTitle || ("Anteproyecto · " + res.inst.label),
+        institution: instOrg,
+        instrument_id: instIdMap[instKey] || "bf-es-1.3",
+        purpose: "tesis",
+        jurisdiction: countryKey
+      },
+      consentAudit: {
+        jurisdiction: countryKey,
+        verify_seal: "MODELO-CEISH",
+        verify_url: ""
+      }
     });
     return;
   }
@@ -1008,6 +1097,6 @@ function openGeneratedConsentAnexo() {
 
 renderThesisGenerator();
 </script>
-<script src="../shared/bivec-consent-legal.js?v=20261217p1" defer></script>
+<script src="../shared/bivec-consent-legal.js?v=20261217p2" defer></script>
 </body>
 </html>

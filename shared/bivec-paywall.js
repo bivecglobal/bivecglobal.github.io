@@ -751,22 +751,60 @@
     const bg = ensureModal();
     bg.classList.remove("bpw-behind");
     bg.classList.add("open");
+    if (!_bpwHistPushed) {
+      try { history.pushState({ bpwModal: true }, ""); _bpwHistPushed = true; } catch (e) {}
+    }
     render();
     // Warm up billing config in background while user reads the 3 bullets
     getBillingConfig(false).catch(() => {});
   }
 
-  function close() {
+  let _bpwHistPushed = false;
+  let _bpwHistIgnore = false;
+
+  function isOpen() {
+    const bg = document.getElementById("bivecPaywallModal");
+    return Boolean(bg && bg.classList.contains("open"));
+  }
+
+  function close(fromPopState) {
     const bg = document.getElementById("bivecPaywallModal");
     if (bg) {
       bg.classList.remove("open", "bpw-behind");
     }
     _ctx = null;
+    if (!fromPopState && _bpwHistPushed) {
+      _bpwHistPushed = false;
+      if (history.state && history.state.bpwModal) {
+        _bpwHistIgnore = true;
+        try { history.back(); } catch (e) { _bpwHistIgnore = false; }
+      }
+    } else {
+      _bpwHistPushed = false;
+    }
+  }
+
+  if (!global.__bpwListenersBound) {
+    global.__bpwListenersBound = true;
+    global.addEventListener("popstate", function (ev) {
+      if (_bpwHistIgnore) { _bpwHistIgnore = false; return; }
+      if (isOpen()) {
+        close(true);
+        if (ev && typeof ev.stopImmediatePropagation === "function") ev.stopImmediatePropagation();
+      }
+    }, true);
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && isOpen()) {
+        close(false);
+        if (typeof ev.stopImmediatePropagation === "function") ev.stopImmediatePropagation();
+      }
+    }, true);
   }
 
   global.BivecPaywall = {
     open,
     close,
+    isOpen,
     _startCheckout,
     _switchPlan,
     _backToOffer,

@@ -772,8 +772,8 @@
   @media (max-width:640px) { input, select, textarea { font-size:16px !important; } }
 </style>
   <script src="../shared/bivec-apa-citation.js?v=20261217p0" defer></script>
-  <script src="../shared/bivec-paywall.js?v=20261217p0" defer></script>
-  <script src="../shared/bivec-consent-legal.js?v=20261217p0" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261217p2" defer></script>
+  <script src="../shared/bivec-consent-legal.js?v=20261217p2" defer></script>
   <script src="../shared/bivec-local-roster.js?v=20261217p0" defer></script>
 </head>
 <body>
@@ -1730,8 +1730,13 @@ function _bfHasNonPdfModal() {
   });
 })();
 window.addEventListener("popstate", () => {
+  if (window.BivecPaywall && typeof window.BivecPaywall.isOpen === "function" && window.BivecPaywall.isOpen()) {
+    window.BivecPaywall.close(true);
+    return;
+  }
   if (bfOverlayHistIgnore) { bfOverlayHistIgnore = false; return; }
   if (document.getElementById("pdfModal").classList.contains("open")) {
+    if (history.state && history.state.pdfModal) return;
     closePdfPreview(true);
     return;
   }
