@@ -119,6 +119,12 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://somosbivec.com/terminos/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://somosbivec.com/big-five/pdf/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
