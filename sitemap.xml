@@ -143,6 +143,30 @@
     <priority>0.90</priority>
   </url>
   <url>
+    <loc>https://somosbivec.com/phq-9/pdf/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/gad-7/pdf/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/herramientas/alfa-cronbach-omega/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.92</priority>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/herramientas/calculadora-rci-cambio-clinico/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
     <loc>https://somosbivec.com/test-phq-gad-es/recursos.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>

@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Calculadora Alfa de Cronbach y Omega de McDonald Online Gratis | BIVEC</title>
+  <meta name="description" content="Calcula gratis el Alfa de Cronbach (α) y Omega de McDonald (ω) pegando directo desde Excel o CSV. Detecta automáticamente ítems inversos sin recodificar (causa del alfa negativo) y genera tabla APA 7." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://somosbivec.com/herramientas/alfa-cronbach-omega/" />
+  <link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/alfa-cronbach-omega/" />
+  <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/alfa-cronbach-omega/" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BIVEC Open Lab" />
+  <meta property="og:title" content="Calculadora Alfa de Cronbach y Omega de McDonald Gratis (Detector de Ítems Inversos)" />
+  <meta property="og:description" content="Pega tu matriz desde Excel: calcula α de Cronbach, ω de McDonald, correlación ítem-total, alfa si se elimina el ítem y alerta automática de ítems sin invertir." />
+  <meta property="og:url" content="https://somosbivec.com/herramientas/alfa-cronbach-omega/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Calculadora Universal de Alfa de Cronbach y Omega de McDonald — BIVEC Open Lab",
+    "url": "https://somosbivec.com/herramientas/alfa-cronbach-omega/",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "es",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/" }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- BIVEC:CHROME:START -->
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261217p2" />
+  <script src="/shared/bivec-chrome.js?v=20261217p2" defer></script>
+  <!-- BIVEC:CHROME:END -->
+  <style>
+    :root {
+      --bg:#FFFFFF; --subtle:#F8FAFC; --ink:#0F172A; --muted:#475569; --muted-2:#64748B;
+      --brand:#142B47; --brand-hover:#0F2138; --brand-soft:#EEF3F9; --ok:#0F766E; --ok-soft:#ECFDF5;
+      --warn:#92400E; --warn-soft:#FFFBEB; --err:#991B1B; --err-soft:#FEF2F2;
+      --line:#E2E8F0; --line-strong:#CBD5E1; --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    }
+    *, *::before, *::after { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); -webkit-font-smoothing:antialiased; line-height:1.58; }
+    a { color:inherit; text-decoration:none; }
+    main { max-width:1020px; margin:0 auto; padding:2.8rem 1.25rem 4.75rem; }
+    .eyebrow { display:inline-flex; align-items:center; gap:0.45rem; font-size:0.78rem; font-weight:600; color:var(--brand); background:var(--brand-soft); border:1px solid #D6E2F0; padding:0.28rem 0.78rem; border-radius:999px; margin-bottom:1rem; }
+    h1 { font-size:clamp(1.75rem, 3.6vw, 2.38rem); font-weight:700; letter-spacing:-0.03em; line-height:1.14; margin:0 0 0.7rem; }
+    .lead { font-size:0.98rem; color:var(--muted); max-width:66ch; margin:0 0 1.7rem; }
+    .grid-2 { display:grid; grid-template-columns:1fr 1.15fr; gap:1.25rem; align-items:start; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:15px; padding:1.35rem; box-shadow:0 1px 2px rgba(15,23,42,0.03); }
+    .card h2 { font-size:1.02rem; font-weight:650; margin:0 0 0.85rem; }
+    .field { margin-bottom:0.85rem; }
+    .field label { display:block; font-size:0.8rem; font-weight:600; color:var(--ink); margin-bottom:0.3rem; }
+    .field textarea { width:100%; min-height:200px; padding:0.65rem 0.75rem; border:1px solid var(--line-strong); border-radius:9px; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.82rem; line-height:1.48; resize:vertical; }
+    .kpi-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:0.6rem; margin-bottom:0.95rem; }
+    .kpi { background:var(--subtle); border:1px solid var(--line); border-radius:11px; padding:0.7rem 0.8rem; }
+    .kpi span { display:block; font-size:0.71rem; color:var(--muted-2); }
+    .kpi strong { display:block; font-size:1.28rem; font-weight:700; color:var(--brand); font-variant-numeric:tabular-nums; }
+    .alert-inv { display:none; margin-bottom:0.9rem; background:var(--warn-soft); border:1px solid #FDE68A; border-left:4px solid #D97706; border-radius:10px; padding:0.8rem 0.95rem; font-size:0.83rem; color:var(--warn); line-height:1.5; }
+    .tbl-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:10px; margin-bottom:0.95rem; max-height:290px; overflow-y:auto; }
+    table { width:100%; border-collapse:collapse; font-size:0.81rem; font-variant-numeric:tabular-nums; }
+    th, td { padding:0.5rem 0.6rem; border-bottom:1px solid var(--line); text-align:left; }
+    th { background:var(--subtle); font-weight:650; position:sticky; top:0; }
+    .pill-ok { display:inline-block; padding:0.1rem 0.45rem; border-radius:999px; background:var(--ok-soft); color:var(--ok); font-weight:650; font-size:0.71rem; }
+    .pill-err { display:inline-block; padding:0.1rem 0.45rem; border-radius:999px; background:var(--err-soft); color:var(--err); font-weight:650; font-size:0.71rem; }
+    .pill-warn { display:inline-block; padding:0.1rem 0.45rem; border-radius:999px; background:var(--warn-soft); color:var(--warn); font-weight:650; font-size:0.71rem; }
+    .apa-box { background:var(--subtle); border:1px solid var(--line); border-left:3px solid var(--brand); border-radius:10px; padding:0.9rem 1rem; font-size:0.82rem; color:#1E293B; line-height:1.58; white-space:pre-wrap; margin-bottom:0.8rem; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; height:39px; padding:0 0.95rem; border-radius:9px; border:1px solid var(--brand); background:var(--brand); color:#fff; font:inherit; font-size:0.83rem; font-weight:600; cursor:pointer; }
+    .btn:hover { background:var(--brand-hover); }
+    .btn-soft { background:#fff; color:var(--brand); border-color:var(--line-strong); }
+    .btn-soft:hover { background:var(--subtle); border-color:var(--brand); }
+    .bridge { margin-top:1rem; padding:1rem 1.1rem; border-radius:12px; background:var(--ok-soft); border:1px solid rgba(15,118,110,0.22); font-size:0.84rem; color:#134E4A; }
+    .bridge a { font-weight:700; color:var(--brand); text-decoration:underline; }
+    .st-msg { font-size:0.79rem; color:var(--ok); font-weight:600; }
+    @media (max-width:860px) { .grid-2 { grid-template-columns:1fr; } .kpi-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  </style>
+</head>
+<body>
+<!-- BIVEC:HEADER:START -->
+<header id="siteHeader" class="bvc-hdr">
+  <div class="bvc-hdr-in">
+    <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio">
+      <span class="bvc-brand-p">BIVEC</span>
+      <span class="bvc-brand-a">Open Lab</span>
+    </a>
+
+    <nav class="bvc-nav" aria-label="Navegación principal">
+      <div class="bvc-nav-item" data-dd="tests">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTests">Tests <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdTests" class="bvc-dd bvc-dd-wide" role="region" aria-label="Tests y documentación">
+          <div class="bvc-dd-col">
+            <div class="bvc-dd-label">Tests validados</div>
+            <a class="bvc-dd-a" href="/evaluacion/">
+              <strong>Ver catálogo completo</strong>
+              <span>Comparativa, modalidades y acceso directo</span>
+            </a>
+            <a class="bvc-dd-a" href="/big-five/">
+              <strong>Test Big Five (BF-ES)</strong>
+              <span>Personalidad · 120 ítems · 30 facetas</span>
+            </a>
+            <a class="bvc-dd-a" href="/phq-gad/">
+              <strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong>
+              <span>Tamizaje clínico combinado · 16 ítems · RCI</span>
+            </a>
+            <a class="bvc-dd-a" href="/phq-9/">
+              <strong>Test PHQ-9 (Depresión)</strong>
+              <span>9 ítems · baremos en español</span>
+            </a>
+            <a class="bvc-dd-a" href="/gad-7/">
+              <strong>Test GAD-7 (Ansiedad)</strong>
+              <span>7 ítems · severidad y seguimiento</span>
+            </a>
+          </div>
+          <div class="bvc-dd-col">
+            <div class="bvc-dd-label">Manuales y API</div>
+            <a class="bvc-dd-a" href="/test-big-five-es/recursos.html">
+              <strong>Manual y recursos Big Five</strong>
+              <span>PDF, baremos, Excel, SPSS, R y Python</span>
+            </a>
+            <a class="bvc-dd-a" href="/test-phq-gad-es/recursos.html">
+              <strong>Manual y recursos PHQ-9 / GAD-7</strong>
+              <span>PDF, baremos, Excel, SPSS, R y Python</span>
+            </a>
+            <a class="bvc-dd-a" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">
+              <strong>API REST y Remote MCP ↗</strong>
+              <span>OpenAPI 3.1, FHIR R4 y herramientas para IA</span>
+            </a>
+            <a class="bvc-dd-a" href="/llms.txt">
+              <strong>Índice para IA (llms.txt)</strong>
+              <span>Referencia verificada de instrumentos</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="bvc-nav-item" data-dd="herramientas">
+        <button type="button" class="bvc-nav-trigger is-active" aria-expanded="false" aria-controls="bvcDdTools">Herramientas <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdTools" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Herramientas gratuitas">
+          <a class="bvc-dd-a" href="/herramientas/">
+            <strong>Todas las herramientas</strong>
+            <span>Utilidades 100 % gratuitas en tu navegador</span>
+          </a>
+          <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/">
+            <strong>Tamaño de muestra (APA 7)</strong>
+            <span>Fórmula de Cochran + ajuste por pérdida</span>
+          </a>
+          <a class="bvc-dd-a" href="/herramientas/v-de-aiken/">
+            <strong>Calculadora V de Aiken (IC 95 %)</strong>
+            <span>Validez por jueces expertos + tabla APA 7</span>
+          </a>
+          <a class="bvc-dd-a is-active" aria-current="page" href="/herramientas/alfa-cronbach-omega/">
+            <strong>Alfa de Cronbach y Omega (α / ω)</strong>
+            <span>Detector de ítems inversos + tabla APA 7</span>
+          </a>
+          <a class="bvc-dd-a" href="/herramientas/calculadora-rci-cambio-clinico/">
+            <strong>Calculadora RCI (Evolución clínica)</strong>
+            <span>Cambio fiable T1→T2 para PHQ-9 y GAD-7</span>
+          </a>
+        </div>
+      </div>
+
+      <a class="bvc-nav-link" href="/tesis/">Para tesis</a>
+      <a class="bvc-nav-link" href="/instituciones/#planes">Planes</a>
+
+      <div class="bvc-nav-item" data-dd="comunidad">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdComm">Comunidad <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdComm" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Comunidad y transparencia">
+          <a class="bvc-dd-a" href="/colaborar/">
+            <strong>Colaborar y Auditor gratuito <span class="bvc-pill-tag">Nuevo</span></strong>
+            <span>Calcula α, ω y limpia tu Excel para tu tesis</span>
+          </a>
+          <a class="bvc-dd-a" href="/impacto/">
+            <strong>Impacto abierto</strong>
+            <span>Registro en vivo de uso y adopciones</span>
+          </a>
+          <a class="bvc-dd-a" href="/nosotros/">
+            <strong>Acerca de nosotros</strong>
+            <span>Misión, autoría y estándares éticos</span>
+          </a>
+          <a class="bvc-dd-a" href="/privacidad/">
+            <strong>Privacidad</strong>
+            <span>Sin datos personales y leyes LatAm</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="bvc-actions">
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/">Iniciar sesión</a>
+      <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="bvcMobDrawer">
+        <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
+  <nav class="bvc-mob-list" aria-label="Navegación móvil">
+    <details class="bvc-mob-acc">
+      <summary>Tests validados <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <div class="bvc-mob-acc-body">
+        <a class="bvc-mob-a" href="/evaluacion/">Catálogo completo</a>
+        <a class="bvc-mob-a" href="/big-five/">Test Big Five (BF-ES)</a>
+        <a class="bvc-mob-a" href="/phq-gad/">Depresión y Ansiedad (PHQ-9 / GAD-7)</a>
+      </div>
+    </details>
+
+    <details class="bvc-mob-acc" name="bvc-mob">
+      <summary>Herramientas gratis <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <div class="bvc-mob-acc-body">
+        <a class="bvc-mob-a" href="/herramientas/">Ver todas las herramientas</a>
+        <a class="bvc-mob-a" href="/herramientas/tamano-muestral-tesis/">Tamaño de muestra (APA 7)</a>
+        <a class="bvc-mob-a" href="/herramientas/v-de-aiken/">V de Aiken (Jueces · IC 95 %)</a>
+        <a class="bvc-mob-a is-active" aria-current="page" href="/herramientas/alfa-cronbach-omega/">Alfa de Cronbach y Omega</a>
+        <a class="bvc-mob-a" href="/herramientas/calculadora-rci-cambio-clinico/">Cambio Fiable (RCI clínico)</a>
+      </div>
+    </details>
+
+    <a class="bvc-mob-a" href="/tesis/">Para tesis</a>
+    <a class="bvc-mob-a" href="/instituciones/#planes">Planes</a>
+
+    <details class="bvc-mob-acc">
+      <summary>Más recursos <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <div class="bvc-mob-acc-body">
+        <a class="bvc-mob-a" href="/test-big-five-es/recursos.html">Manual Big Five (PDF, SPSS y R)</a>
+        <a class="bvc-mob-a" href="/test-phq-gad-es/recursos.html">Manual PHQ-9 / GAD-7 (PDF y R)</a>
+        <a class="bvc-mob-a" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">API REST y Remote MCP ↗</a>
+        <a class="bvc-mob-a" href="/impacto/">Impacto abierto</a>
+        <a class="bvc-mob-a" href="/nosotros/">Acerca de nosotros</a>
+        <a class="bvc-mob-a" href="/privacidad/">Privacidad</a>
+      </div>
+    </details>
+  </nav>
+</div>
+<div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
+<!-- BIVEC:HEADER:END -->
+
+<main>
+  <span class="eyebrow">Cualquier escala Likert · 100 % en tu navegador (0 PII)</span>
+  <h1>Calculadora de Alfa de Cronbach (α) y Omega de McDonald (ω)</h1>
+  <p class="lead">Pega tu matriz de respuestas directamente desde Excel, Google Sheets o carga un archivo CSV. Calcula al instante <strong>α de Cronbach</strong>, <strong>ω de McDonald</strong>, correlación ítem-total, <em>α si se elimina el ítem</em> y <strong>detecta automáticamente ítems inversos sin recodificar</strong> (la causa #1 del alfa negativo).</p>
+
+  <div class="grid-2">
+    <section class="card" aria-label="Entrada de datos Likert">
+      <h2>1. Pega tu matriz (1 fila = 1 participante · 1 columna = 1 ítem)</h2>
+      <div class="field">
+        <label for="inData">Datos desde Excel / Sheets (con o sin fila de encabezados)</label>
+        <textarea id="inData" oninput="calcRel()" spellcheck="false">Item1	Item2	Item3	Item4	Item5
+5	4	5	4	5
+4	4	4	3	4
+2	2	1	2	2
+3	3	3	4	3
+5	5	4	5	5
+1	2	2	1	2
+4	3	4	4	4
+3	2	3	3	2
+5	4	5	5	4
+2	1	2	2	1
+4	4	5	4	4
+3	3	2	3	3</textarea>
+      </div>
+      <div class="btn-row">
+        <label class="btn btn-soft" style="cursor:pointer;">Subir CSV<input type="file" accept=".csv,.tsv,.txt" style="display:none;" onchange="loadCsvFile(this)" /></label>
+        <button type="button" class="btn btn-soft" onclick="loadReverseDemo()">Probar detección de ítem sin invertir</button>
+        <button type="button" class="btn btn-soft" onclick="document.getElementById('inData').value='';calcRel()">Limpiar</button>
+      </div>
+      <p style="font-size:0.77rem;color:var(--muted-2);margin:0.75rem 0 0;">Privacidad: los cálculos ocurren 100 % dentro de tu navegador. Ningún dato sale de tu computadora. ¿Usaste Big Five o PHQ/GAD de BIVEC? Prueba también el <a href="/colaborar/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Auditor completo por instrumento</a>.</p>
+    </section>
+
+    <section class="card" aria-label="Resultados de confiabilidad">
+      <h2>2. Confiabilidad y diagnóstico por ítem</h2>
+      <div class="kpi-grid">
+        <div class="kpi"><span>α de Cronbach</span><strong id="kAlpha">—</strong></div>
+        <div class="kpi"><span>ω de McDonald</span><strong id="kOmega">—</strong></div>
+        <div class="kpi"><span>Casos válidos (n)</span><strong id="kN">—</strong></div>
+        <div class="kpi"><span>Ítems (k)</span><strong id="kK">—</strong></div>
+      </div>
+
+      <div id="invAlert" class="alert-inv" role="alert"></div>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Ítem</th><th>Media</th><th>DE</th><th>r ítem-total</th><th>α si se elimina</th><th>Estado</th></tr></thead>
+          <tbody id="relBody"></tbody>
+        </table>
+      </div>
+
+      <div id="apaRel" class="apa-box"></div>
+      <div class="btn-row">
+        <button type="button" class="btn" onclick="copyApaRel()">Copiar párrafo APA 7</button>
+        <button type="button" class="btn btn-soft" onclick="copyTsvRel()">Copiar tabla (Word/Excel)</button>
+        <span id="relMsg" class="st-msg" role="status"></span>
+      </div>
+
+      <div class="bridge">
+        <strong>¿Tu prueba piloto en Google Forms tuvo ítems sin invertir o respuestas al azar?</strong>
+        En <a href="/app/">BIVEC Open Lab</a> aplicas tests validados (α/ω &gt; 0,80) con inversión automática, detección de respuestas descuidadas y descarga limpia para SPSS o Jamovi (gratis hasta 200 personas; <a href="/instituciones/#planes">Pase de Estudio $29</a> hasta 500 + .zip).
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- BIVEC:FOOTER:START -->
+<footer class="bvc-ftr">
+  <div class="bvc-ftr-in">
+    <div class="bvc-ftr-grid">
+      <div class="bvc-ftr-about">
+        <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio">
+          <span class="bvc-brand-p">BIVEC</span>
+          <span class="bvc-brand-a">Open Lab</span>
+        </a>
+        <p>Psicometría abierta, validada y privada en español para Latinoamérica y España.</p>
+        <a class="bvc-ftr-mail" href="mailto:somosbivec@gmail.com">somosbivec@gmail.com</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <h4>Tests</h4>
+        <a href="/evaluacion/">Catálogo de tests</a>
+        <a href="/big-five/">Big Five (BF-ES)</a>
+        <a href="/phq-gad/">PHQ-9 y GAD-7</a>
+        <a href="/phq-9/">Test PHQ-9 (Depresión)</a>
+        <a href="/gad-7/">Test GAD-7 (Ansiedad)</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <h4>Manuales y API</h4>
+        <a href="/test-big-five-es/recursos.html">Manual Big Five (BF-ES)</a>
+        <a href="/test-phq-gad-es/recursos.html">Manual PHQ-9 / GAD-7</a>
+        <a href="/tesis/">Matriz para tesis</a>
+        <a href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">API REST y MCP ↗</a>
+        <a href="/llms.txt">Índice para IA (llms.txt)</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <h4>Plataforma</h4>
+        <a href="/app/">Mi cuenta</a>
+        <a href="/herramientas/">Herramientas gratis</a>
+        <a href="/instituciones/#planes">Planes y capacidades</a>
+        <a href="/colaborar/">Auditor Excel y colaborar</a>
+        <a href="/impacto/">Impacto abierto</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <h4>Laboratorio</h4>
+        <a href="/nosotros/">Acerca de nosotros</a>
+        <a href="/privacidad/">Privacidad</a>
+        <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub ↗</span></a>
+        <a href="https://zenodo.org/communities/psicometria-abierta" target="_blank" rel="noopener noreferrer">Zenodo ↗</a>
+        <a href="https://huggingface.co/bivec-open-lab" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="11" r="8"/><path d="M8.5 9.5c.3-.6 1.1-.6 1.4 0"/><path d="M14.1 9.5c.3-.6 1.1-.6 1.4 0"/><path d="M9.2 13.4c.8 1.1 2 1.6 2.8 1.6s2-.5 2.8-1.6"/><path d="M4.5 14.5c-1.2 1-1.3 2.7-.2 3.7 1 .9 2.5.7 3.7-.3l1.2-1.1"/><path d="M19.5 14.5c1.2 1 1.3 2.7.2 3.7-1 .9-2.5.7-3.7-.3l-1.2-1.1"/></svg><span>Hugging Face ↗</span></a>
+      </div>
+    </div>
+    <div class="bvc-ftr-bot">
+      <span>© 2026 BIVEC Open Lab · Ciencia abierta</span>
+      <span>Sin datos personales · Licencias CC BY / MIT según instrumento · AERA / APA / NCME e ITC</span>
+    </div>
+  </div>
+</footer>
+<!-- BIVEC:FOOTER:END -->
+
+<script>
+var _lastRelItems = [];
+function fmt(n, d) { return Number(n).toFixed(d == null ? 3 : d).replace(".", ","); }
+function loadReverseDemo() {
+  document.getElementById("inData").value = "P1\tP2\tP3_Inverso\tP4\tP5\n5\t4\t1\t5\t5\n4\t4\t2\t4\t4\n2\t2\t4\t2\t2\n3\t3\t3\t3\t3\n5\t5\t1\t5\t4\n1\t2\t5\t1\t2\n4\t3\t2\t4\t4\n2\t1\t5\t2\t1\n5\t4\t1\t5\t4\n3\t3\t3\t2\t3";
+  calcRel();
+}
+function loadCsvFile(input) {
+  var f = input.files && input.files[0];
+  if (!f) return;
+  var r = new FileReader();
+  r.onload = function () { document.getElementById("inData").value = String(r.result || ""); calcRel(); };
+  r.readAsText(f);
+}
+function parseMatrix(raw) {
+  var lines = raw.trim().split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+  if (lines.length < 3) return null;
+  var sep = lines[0].indexOf("\t") >= 0 ? "\t" : (lines[0].split(";").length > lines[0].split(",").length ? ";" : (lines[0].indexOf(",") >= 0 ? "," : /\s+/));
+  var splitRow = function (l) { return (typeof sep === "string" ? l.split(sep) : l.split(sep)).map(function (c) { return c.trim().replace(/^"|"$/g, ""); }); };
+  var first = splitRow(lines[0]);
+  var firstNums = first.filter(function (c) { return c !== "" && Number.isFinite(parseFloat(c.replace(",", "."))); }).length;
+  var hasHeader = firstNums < Math.ceil(first.length * 0.6);
+  var headers = hasHeader ? first : first.map(function (_, i) { return "Ítem " + (i + 1); });
+  var start = hasHeader ? 1 : 0;
+  var rows = [];
+  for (var i = start; i < lines.length; i++) {
+    var cols = splitRow(lines[i]);
+    if (cols.length < 2) continue;
+    var nums = cols.map(function (c) { return parseFloat(c.replace(",", ".")); });
+    if (nums.length >= headers.length) nums = nums.slice(0, headers.length);
+    if (nums.length === headers.length && nums.every(function (v) { return Number.isFinite(v); })) rows.push(nums);
+  }
+  return { headers: headers, rows: rows };
+}
+function cronbachAlpha(rows, colsIdx) {
+  var n = rows.length, k = colsIdx.length;
+  if (n < 2 || k < 2) return NaN;
+  var sumItemVar = 0;
+  for (var c = 0; c < k; c++) {
+    var ci = colsIdx[c], mean = 0;
+    for (var r = 0; r < n; r++) mean += rows[r][ci];
+    mean /= n;
+    var ss = 0;
+    for (var r = 0; r < n; r++) ss += Math.pow(rows[r][ci] - mean, 2);
+    sumItemVar += ss / (n - 1);
+  }
+  var totals = rows.map(function (row) { var s = 0; for (var c = 0; c < k; c++) s += row[colsIdx[c]]; return s; });
+  var tMean = totals.reduce(function (a, b) { return a + b; }, 0) / n;
+  var tVar = totals.reduce(function (a, b) { return a + Math.pow(b - tMean, 2); }, 0) / (n - 1);
+  if (tVar <= 1e-12) return 0;
+  return (k / (k - 1)) * (1 - (sumItemVar / tVar));
+}
+function mcdonaldOmega(cov) {
+  var k = cov.length;
+  if (k < 2) return NaN;
+  var totalCov = 0;
+  for (var i = 0; i < k; i++) for (var j = 0; j < k; j++) totalCov += cov[i][j];
+  if (totalCov <= 1e-12) return 0;
+  // Iterative 1-factor principal axis extraction on covariance matrix
+  var h2 = cov.map(function (row, i) {
+    var maxOff = 0;
+    for (var j = 0; j < k; j++) if (i !== j) maxOff = Math.max(maxOff, Math.abs(row[j]));
+    return Math.min(row[i] * 0.95, Math.max(row[i] * 0.2, maxOff));
+  });
+  var lambdas = new Array(k).fill(0);
+  for (var iter = 0; iter < 30; iter++) {
+    var R = cov.map(function (row, i) { return row.map(function (val, j) { return i === j ? h2[i] : val; }); });
+    var v = new Array(k).fill(1 / Math.sqrt(k));
+    var eig = 0;
+    for (var p = 0; p < 25; p++) {
+      var nv = new Array(k).fill(0);
+      for (var i = 0; i < k; i++) for (var j = 0; j < k; j++) nv[i] += R[i][j] * v[j];
+      var norm = Math.sqrt(nv.reduce(function (a, b) { return a + b * b; }, 0));
+      if (norm < 1e-12) break;
+      eig = norm;
+      v = nv.map(function (x) { return x / norm; });
+    }
+    var sumSign = v.reduce(function (a, b) { return a + b; }, 0);
+    if (sumSign < 0) v = v.map(function (x) { return -x; });
+    var scale = Math.sqrt(Math.max(0, eig));
+    lambdas = v.map(function (x, i) {
+      var l = x * scale;
+      var maxL = Math.sqrt(Math.max(0, cov[i][i]));
+      return Math.max(-maxL, Math.min(maxL, l));
+    });
+    h2 = lambdas.map(function (l, i) { return Math.min(cov[i][i] * 0.99, l * l); });
+  }
+  var sumL = lambdas.reduce(function (a, b) { return a + b; }, 0);
+  var sumErr = lambdas.reduce(function (a, l, i) { return a + Math.max(0, cov[i][i] - l * l); }, 0);
+  var denom = (sumL * sumL) + sumErr;
+  if (denom <= 1e-12) return 0;
+  return Math.max(0, Math.min(1, (sumL * sumL) / denom));
+}
+function calcRel() {
+  var raw = document.getElementById("inData").value || "";
+  var parsed = parseMatrix(raw);
+  var tbody = document.getElementById("relBody");
+  var invBox = document.getElementById("invAlert");
+  if (!parsed || parsed.rows.length < 3 || parsed.headers.length < 2) {
+    tbody.innerHTML = '<tr><td colspan="6" style="color:#64748B;">Pega al menos 3 filas de participantes y 2 columnas de ítems numéricos.</td></tr>';
+    document.getElementById("kAlpha").textContent = "—";
+    document.getElementById("kOmega").textContent = "—";
+    document.getElementById("kN").textContent = "—";
+    document.getElementById("kK").textContent = "—";
+    document.getElementById("apaRel").textContent = "";
+    invBox.style.display = "none";
+    _lastRelItems = [];
+    return;
+  }
+  var rows = parsed.rows, n = rows.length, k = parsed.headers.length;
+  var allIdx = parsed.headers.map(function (_, i) { return i; });
+  var alpha = cronbachAlpha(rows, allIdx);
+  var means = allIdx.map(function (c) { return rows.reduce(function (a, r) { return a + r[c]; }, 0) / n; });
+  var cov = allIdx.map(function (i) {
+    return allIdx.map(function (j) {
+      var s = 0;
+      for (var r = 0; r < n; r++) s += (rows[r][i] - means[i]) * (rows[r][j] - means[j]);
+      return s / (n - 1);
+    });
+  });
+  var omega = mcdonaldOmega(cov);
+  var totals = rows.map(function (r) { return r.reduce(function (a, b) { return a + b; }, 0); });
+
+  var items = [];
+  var negItems = [];
+  for (var c = 0; c < k; c++) {
+    var sd = Math.sqrt(Math.max(0, cov[c][c]));
+    var rest = rows.map(function (r, idx) { return totals[idx] - r[c]; });
+    var restM = rest.reduce(function (a, b) { return a + b; }, 0) / n;
+    var num = 0, d1 = 0, d2 = 0;
+    for (var r = 0; r < n; r++) {
+      var dx = rows[r][c] - means[c], dy = rest[r] - restM;
+      num += dx * dy; d1 += dx * dx; d2 += dy * dy;
+    }
+    var rit = (d1 > 1e-12 && d2 > 1e-12) ? (num / Math.sqrt(d1 * d2)) : 0;
+    var without = allIdx.filter(function (x) { return x !== c; });
+    var aDel = k > 2 ? cronbachAlpha(rows, without) : NaN;
+    if (rit < 0) negItems.push(parsed.headers[c]);
+    items.push({ name: parsed.headers[c], mean: means[c], sd: sd, rit: rit, aDel: aDel });
+  }
+  _lastRelItems = items;
+
+  document.getElementById("kAlpha").textContent = fmt(alpha, 3);
+  document.getElementById("kOmega").textContent = fmt(omega, 3);
+  document.getElementById("kN").textContent = String(n);
+  document.getElementById("kK").textContent = String(k);
+
+  if (negItems.length) {
+    invBox.style.display = "block";
+    invBox.innerHTML = "<strong>Alerta de ítem(s) inversos sin recodificar:</strong> " + negItems.map(function (s) { return "<code>" + s.replace(/</g, "&lt;") + "</code>"; }).join(", ") + " presenta(n) correlación ítem-total negativa (<em>r &lt; 0</em>). Invierte esos ítems antes de reportar tu confiabilidad (causa #1 del alfa negativo en tesis).";
+  } else {
+    invBox.style.display = "none";
+  }
+
+  tbody.innerHTML = items.map(function (it) {
+    var st = it.rit < 0
+      ? '<span class="pill-err">Invertir / Revisar</span>'
+      : (it.rit < 0.20 ? '<span class="pill-warn">r baja (&lt; 0,20)</span>' : '<span class="pill-ok">Adecuado</span>');
+    var escN = it.name.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    return "<tr><td><strong>" + escN + "</strong></td><td>" + fmt(it.mean, 2) + "</td><td>" + fmt(it.sd, 2) + "</td><td>" + fmt(it.rit, 3) + "</td><td>" + (Number.isFinite(it.aDel) ? fmt(it.aDel, 3) : "—") + "</td><td>" + st + "</td></tr>";
+  }).join("");
+
+  var qual = alpha >= 0.90 ? "excelente" : (alpha >= 0.80 ? "buena" : (alpha >= 0.70 ? "aceptable" : "baja (revisar ítems)"));
+  document.getElementById("apaRel").textContent = "Confiabilidad por consistencia interna\n"
+    + "En la muestra analizada (n = " + n + ", " + k + " ítems), la escala mostró una consistencia interna " + qual
+    + " con un coeficiente alfa de Cronbach de α = " + fmt(alpha, 3) + " y un coeficiente omega total de McDonald de ω = " + fmt(omega, 3) + "."
+    + (negItems.length ? " Nota metodológica: se detectaron correlaciones ítem-total negativas en " + negItems.join(", ") + ", por lo que se recomienda verificar la inversión de ítems antes del reporte definitivo." : "");
+}
+function showRelMsg(t) { var el = document.getElementById("relMsg"); el.textContent = t; setTimeout(function () { el.textContent = ""; }, 2200); }
+function copyApaRel() {
+  var txt = document.getElementById("apaRel").textContent;
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { showRelMsg("✓ Párrafo APA 7 copiado"); });
+}
+function copyTsvRel() {
+  if (!_lastRelItems.length) return;
+  var tsv = "Ítem\tMedia\tDE\tr ítem-total\tα si se elimina\n" + _lastRelItems.map(function (it) {
+    return [it.name, fmt(it.mean, 2), fmt(it.sd, 2), fmt(it.rit, 3), Number.isFinite(it.aDel) ? fmt(it.aDel, 3) : "—"].join("\t");
+  }).join("\n");
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(tsv).then(function () { showRelMsg("✓ Tabla copiada para Word/Excel"); });
+}
+calcRel();
+</script>
+</body>
+</html>
