@@ -4,10 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mi cuenta | BIVEC Open Lab</title>
-  <meta name="description" content="Guarda tus evaluaciones psicométricas de BIVEC Open Lab en la nube, organiza carpetas y descarga informes desde cualquier dispositivo.">
+  <meta name="description" content="Guarda tus evaluaciones psicométricas de BIVEC Open Lab y accede desde cualquier dispositivo.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://api.somosbivec.com" crossorigin>
+  <script src="../shared/bivec-paywall.js" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
@@ -20,7 +21,7 @@
     :root {
       --bg:#f8fafc; --surface:#ffffff; --subtle:#f1f5f9; --ink:#0f172a; --muted:#64748b;
       --line:#e2e8f0; --accent:#142B47; --accent-h:#0D1E33; --accent-soft:#eef2f7;
-      --ok:#0f766e; --warn:#b45309; --err:#b91c1c;
+      --ok:#0f766e; --ok-soft:#ecfdf5; --warn:#b45309; --err:#b91c1c;
     }
     *, *::before, *::after { box-sizing:border-box; -webkit-tap-highlight-color:transparent !important; }
     *:focus:not(:focus-visible) { outline:none !important; }
@@ -279,6 +280,10 @@
     @keyframes batDash { to { stroke-dashoffset:-16; } }
     .bat-line { stroke-dasharray:4 4; animation:batDash 1.1s linear infinite; }
     .pro-chip { display:inline-flex; align-items:center; gap:0.2rem; font-size:0.67rem; font-weight:700; padding:0.1rem 0.38rem; border-radius:4px; background:#F1F5F9; color:#334155; border:1px solid #CBD5E1; letter-spacing:0.02em; }
+    .pro-nav-pill { display:inline-flex; align-items:center; gap:0.28rem; border:1px solid #CBD5E1; background:#EEF2F7; color:#142B47; border-radius:999px; padding:0.26rem 0.62rem; font:inherit; font-size:0.75rem; font-weight:700; cursor:pointer; white-space:nowrap; }
+    .pro-nav-pill:hover { background:#E2E8F0; }
+    .logo-inline-pop { margin-top:0.55rem; background:#fff; border:1px solid #CBD5E1; border-radius:10px; padding:0.65rem 0.78rem; box-shadow:0 8px 20px rgba(15,23,42,0.08); display:none; align-items:center; justify-content:space-between; gap:0.6rem; flex-wrap:wrap; }
+    .logo-inline-pop.open { display:flex; }
     .modal-box { background:#fff; width:100%; max-width:490px; border-radius:14px; padding:1.45rem 1.5rem; border:1px solid rgba(15,23,42,0.08); max-height:90dvh; overflow-y:auto; box-shadow:0 20px 50px rgba(15,23,42,0.18); position:relative; transform:translateY(18px) scale(0.985); transition:transform 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
     .modal-bg.open .modal-box { transform:translateY(0) scale(1); }
     .modal-top { display:flex; justify-content:space-between; align-items:flex-start; gap:0.75rem; }
@@ -352,7 +357,7 @@
       <a href="../" style="display:inline-flex;align-items:center;gap:0.35rem;font-size:0.8rem;color:var(--muted);min-height:32px;">← BIVEC Open Lab</a>
     </div>
     <div class="auth-brand">BIVEC <span>Open Lab</span></div>
-    <p class="auth-sub">Guarda tus evaluaciones en la nube y accede desde cualquier dispositivo.</p>
+    <p class="auth-sub">Guarda tus evaluaciones y ábrelas desde cualquier dispositivo.</p>
 
     <div id="authTabsBox" class="auth-tabs">
       <button id="tabLogin" type="button" class="auth-tab active" onclick="setAuthMode('login')">Iniciar sesión</button>
@@ -424,7 +429,7 @@
     </form>
 
     <div style="margin-top:1.15rem;padding-top:0.9rem;border-top:1px solid var(--line);font-size:0.79rem;color:var(--muted);text-align:center;">
-      ¿Solo quieres aplicar un test rápido sin cuenta? <a href="../evaluacion/" style="color:var(--accent);text-decoration:underline;">Abrir catálogo gratuito</a>
+      ¿Solo quieres hacer un test rápido? <a href="../evaluacion/" style="color:var(--accent);text-decoration:underline;">Ver tests gratis</a>
     </div>
   </div>
 </div>
@@ -436,6 +441,7 @@
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
   </button>
   <div class="mob-top-right">
+    <button type="button" id="mobProPill" class="pro-nav-pill" style="display:none;" onclick="openAppPaywall('account_plan')">Mejorar a Pro</button>
     <a href="../" class="mob-portal-link" aria-label="Ir al portal BIVEC Open Lab (sin cerrar sesión)">
       <span>Portal</span>
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
@@ -481,8 +487,8 @@
 
     <div class="side-foot">
       <div style="display:flex;flex-direction:column;gap:0.15rem;margin-bottom:0.75rem;">
-        <button type="button" class="nav-btn" onclick="openModal('planModal')">
-          <span class="nav-l"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>Plan y capacidad</span>
+        <button type="button" class="nav-btn" onclick="openAppPaywall('account_plan')">
+          <span class="nav-l"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>Mi plan</span>
         </button>
         <a href="../" target="_blank" rel="noopener noreferrer" class="nav-btn" style="text-decoration:none;">
           <span class="nav-l"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Portal Open Lab</span>
@@ -512,6 +518,7 @@
           <span style="font-size:0.92rem;font-weight:700;color:var(--accent);letter-spacing:-0.015em;">BIVEC <span style="font-weight:400;color:var(--muted);">Suite</span></span>
         </div>
         <div style="display:flex;align-items:center;gap:0.5rem;">
+          <button type="button" id="deskProPill" class="pro-nav-pill" style="display:none;" onclick="openAppPaywall('account_plan')">Mejorar a Pro</button>
           <a href="../" target="_blank" rel="noopener noreferrer" class="desk-portal-link" title="Abrir el portal público BIVEC Open Lab">Portal <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
         </div>
       </div>
@@ -581,21 +588,21 @@
         <button id="evTabGrp" type="button" class="auth-tab" onclick="setEvalTab('group')">Grupo</button>
       </div>
       <div id="evSingleInstWrap" class="field">
-        <label>Instrumento</label>
+        <label>Test</label>
         <input id="evInstrument" type="hidden" value="bf-es-1.3">
         <input id="evInstFamily" type="hidden" value="bf-es">
         <input id="evPhqSub" type="hidden" value="phq-gad-es-1.0">
         <div id="csInstrument" class="cselect">
           <button type="button" class="cselect-btn" onclick="toggleCSelect(event,'csInstrument')">
-            <span id="csInstrumentLbl">Test Big Five (BF-ES · 120 ítems)</span>
+            <span id="csInstrumentLbl">Big Five · Personalidad (120 preguntas)</span>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
           <div class="cselect-menu">
             <button type="button" class="cselect-opt active" data-family="bf-es" onclick="pickEvalFamily('bf-es',this)">
-              <span><strong>Test Big Five</strong><small style="display:block;font-size:0.74rem;color:var(--muted);font-weight:400;">Personalidad · 120 ítems · 8–10 min</small></span>
+              <span><strong>Big Five · Personalidad</strong><small style="display:block;font-size:0.74rem;color:var(--muted);font-weight:400;">120 preguntas · 8–10 min</small></span>
             </button>
             <button type="button" class="cselect-opt" data-family="phq-gad" onclick="pickEvalFamily('phq-gad',this)">
-              <span><strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong><small style="display:block;font-size:0.74rem;color:var(--muted);font-weight:400;">Tamizaje clínico · 7 a 16 ítems · 1–3 min</small></span>
+              <span><strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong><small style="display:block;font-size:0.74rem;color:var(--muted);font-weight:400;">7 a 16 preguntas · 1–3 min</small></span>
             </button>
           </div>
         </div>
@@ -604,9 +611,9 @@
         <label style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;padding:0.55rem 0.72rem;border:1px dashed #CBD5E1;border-radius:9px;background:#F8FAFC;cursor:pointer;font-size:0.8rem;color:var(--ink);">
           <span style="display:flex;align-items:center;gap:0.45rem;">
             <input type="checkbox" id="evCombineChk" onchange="toggleCombineBattery(this.checked)" style="margin:0;width:15px;height:15px;">
-            <span>Unir 2 tests en 1 solo enlace</span>
+            <span>Aplicar 2 tests seguidos</span>
           </span>
-          <span class="pro-chip"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>PRO</span>
+          <span class="pro-chip"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Pro</span>
         </label>
         <div id="evBatteryBanner" style="display:none;margin-top:0.5rem;background:#F8FAFC;border:1px solid var(--line);border-radius:11px;padding:0.75rem 0.8rem;">
           <div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:0.4rem;">
@@ -617,7 +624,7 @@
                 <option value="phq-gad">PHQ-9 / GAD-7</option>
               </select>
             </div>
-            <div style="width:24px;height:24px;border-radius:999px;background:#142B47;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:0.9rem;">+</div>
+            <div style="width:24px;height:24px;border-radius:999px;background:#142B47;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:0.9rem;">→</div>
             <div style="background:#fff;border:1px solid #CBD5E1;border-radius:8px;padding:0.38rem 0.45rem;">
               <div style="font-size:0.65rem;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:0.15rem;">Test 2</div>
               <select id="evBat2" onchange="syncBatteryPair(2)" style="width:100%;border:none;background:transparent;font:inherit;font-size:0.79rem;font-weight:600;color:var(--ink);padding:0;outline:none;cursor:pointer;">
@@ -626,16 +633,25 @@
               </select>
             </div>
           </div>
+          <div style="margin-top:0.55rem;">
+            <div style="font-size:0.72rem;font-weight:600;color:var(--muted);margin-bottom:0.3rem;">En PHQ-9 / GAD-7 evaluar:</div>
+            <div id="evBatPhqGrid" class="seg-grid seg-3">
+              <button type="button" class="seg-opt active" data-v="phq-gad-es-1.0" onclick="pickPhqSub('phq-gad-es-1.0',this)" style="padding:0.36rem 0.25rem;font-size:0.74rem;">Ambos (16)</button>
+              <button type="button" class="seg-opt" data-v="phq9-es-1.0" onclick="pickPhqSub('phq9-es-1.0',this)" style="padding:0.36rem 0.25rem;font-size:0.74rem;">Depresión (9)</button>
+              <button type="button" class="seg-opt" data-v="gad7-es-1.0" onclick="pickPhqSub('gad7-es-1.0',this)" style="padding:0.36rem 0.25rem;font-size:0.74rem;">Ansiedad (7)</button>
+            </div>
+          </div>
           <div style="display:flex;align-items:center;justify-content:center;gap:0.4rem;margin-top:0.55rem;padding-top:0.5rem;border-top:1px dashed #CBD5E1;font-size:0.74rem;font-weight:600;color:#0F766E;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-            <span>= 1 solo enlace · Mismo código · 2 PDFs limpios</span>
+            <span>Envías 1 enlace · Recibes 2 informes</span>
           </div>
+          <div id="evBatCreditHint" style="display:none;margin-top:0.45rem;font-size:0.73rem;font-weight:600;color:#0F766E;text-align:center;">Tienes 1 pase de estudio disponible para activar esta evaluación</div>
         </div>
       </div>
       <div id="evPhqSubWrap" class="field" style="display:none;">
-        <label>Escala de cribado (Etapa 2 / individual)</label>
+        <label>¿Qué evaluar?</label>
         <div id="evPhqSubGrid" class="seg-grid seg-3">
-          <button type="button" class="seg-opt active" data-v="phq-gad-es-1.0" onclick="pickPhqSub('phq-gad-es-1.0',this)">Completo<small>PHQ-9 + GAD-7 · 16</small></button>
+          <button type="button" class="seg-opt active" data-v="phq-gad-es-1.0" onclick="pickPhqSub('phq-gad-es-1.0',this)">Ambos<small>PHQ-9 + GAD-7 · 16</small></button>
           <button type="button" class="seg-opt" data-v="phq9-es-1.0" onclick="pickPhqSub('phq9-es-1.0',this)">Depresión<small>Solo PHQ-9 · 9</small></button>
           <button type="button" class="seg-opt" data-v="gad7-es-1.0" onclick="pickPhqSub('gad7-es-1.0',this)">Ansiedad<small>Solo GAD-7 · 7</small></button>
         </div>
@@ -675,9 +691,8 @@
             <button type="button" class="seg-opt" data-v="clinica" onclick="pickSeg('evPurposeGrid','evPurpose',this)">Clínica</button>
             <button type="button" class="seg-opt" data-v="general" onclick="pickSeg('evPurposeGrid','evPurpose',this)">Otro</button>
           </div>
-          <input id="evPurposeOther" type="text" maxlength="80" placeholder="Especifica el ámbito (ej. Coaching, taller, peritaje)" style="display:none;margin-top:0.5rem;">
         </div>
-        <p style="margin:0 0 0.6rem;font-size:0.77rem;color:var(--muted);line-height:1.45;">Gratis hasta 200 personas. <button type="button" onclick="openModal('planModal', { studyFocus: true })" style="border:none;background:none;padding:0;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;">¿Necesitas hasta 500?</button></p>
+        <p style="margin:0 0 0.6rem;font-size:0.77rem;color:var(--muted);line-height:1.45;">Gratis: 1 a 200 personas · <button type="button" onclick="openAppPaywall('pre_create_cap')" style="border:none;background:none;padding:0;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;">¿Hasta 500 o 2.000?</button></p>
         <details id="evAdvOpts" class="adv-disc">
           <summary id="evAdvSum">Opciones avanzadas</summary>
           <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.81rem;color:var(--ink);margin:0.55rem 0 0.25rem;cursor:pointer;min-height:32px;">
@@ -686,9 +701,9 @@
           <div id="evShowResNote" style="font-size:0.74rem;color:var(--muted);line-height:1.4;">Recomendado solo para docencia o talleres.</div>
           <div id="evPhq8OptWrap" style="display:none;margin-top:0.65rem;padding-top:0.55rem;border-top:1px solid var(--line);">
             <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.81rem;color:var(--ink);margin:0 0 0.2rem;cursor:pointer;min-height:32px;">
-              <input type="checkbox" id="evPhq8Mode" onchange="syncEvalInstrument()"> Omitir ítem 9 (modo PHQ-8 + GAD-7 · 15 ítems)
+              <input type="checkbox" id="evPhq8Mode" onchange="syncEvalInstrument()"> Omitir pregunta 9 (autolesión · PHQ-8)
             </label>
-            <div style="font-size:0.74rem;color:var(--muted);line-height:1.4;">Solo para encuestas poblacionales o tesis sin seguimiento clínico directo. En evaluación clínica mantén el ítem 9 activo.</div>
+            <div style="font-size:0.74rem;color:var(--muted);line-height:1.4;">Solo para encuestas poblacionales o tesis sin seguimiento clínico directo. En evaluación clínica mantén la pregunta 9 activa.</div>
           </div>
         </details>
       </div>
@@ -719,50 +734,19 @@
       <h2>Traer una evaluación creada sin cuenta</h2>
       <button type="button" class="modal-x" aria-label="Cerrar" onclick="closeModal('claimModal')">×</button>
     </div>
-    <p class="modal-sub">Si creaste un enlace antes sin iniciar sesión, pega aquí tu enlace privado para guardarlo permanentemente en este espacio.</p>
+    <p class="modal-sub">Si creaste un enlace antes sin iniciar sesión, pega aquí tu enlace privado para guardarlo en este espacio.</p>
     <div class="field">
       <label for="claimInput">Pega el enlace privado que guardaste</label>
       <input id="claimInput" type="text" placeholder="https://... o código del estudio">
     </div>
     <div class="field">
-      <label for="claimKey">Clave privada (se llena sola al pegar el enlace)</label>
+      <label for="claimKey">Código de respaldo (se llena solo al pegar el enlace)</label>
       <input id="claimKey" type="text" placeholder="Se autocompleta al pegar el enlace">
     </div>
     <div id="claimErr" class="err-msg"></div>
     <div class="btn-row" style="justify-content:flex-end;">
       <button class="btn btn-ghost btn-sm" onclick="closeModal('claimModal')">Cancelar</button>
       <button class="btn btn-sm" onclick="submitClaim(this)">Guardar en mi espacio</button>
-    </div>
-  </div>
-</div>
-
-<!-- MODAL: PLANES Y DESBLOQUEO PRO (LIMPIO EN MÓVIL · LISTO PARA PADDLE) -->
-<div id="planModal" class="modal-bg" onclick="if(event.target===this)closeModal('planModal')">
-  <div class="modal-box" style="max-width:480px;max-height:90dvh;overflow-y:auto;">
-    <div class="modal-top" style="margin-bottom:0.45rem;">
-      <h2>Planes y capacidad</h2>
-      <button type="button" class="modal-x" aria-label="Cerrar" onclick="closeModal('planModal')">×</button>
-    </div>
-    <p class="modal-sub" style="margin-bottom:0.85rem;">Acceso Abierto es gratis para siempre. Activa Pro solo cuando necesites grupos grandes, ZIP completo de PDFs o informes sin marca BIVEC.</p>
-    <div class="plan-cards" style="display:flex;flex-direction:column;gap:0.65rem;margin-bottom:0.85rem;">
-      <div id="pmCardFree" class="p-card" style="margin:0;">
-        <h3 style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;"><span>Acceso Abierto · $0</span><span class="tag ok"><span class="dot"></span>Activo</span></h3>
-        <p style="margin:0.3rem 0 0;">• 1 a 1 ilimitado y carpetas gratis.<br>• Grupos hasta <strong>200 personas</strong> (Excel grupal + PDF resumen + informes 1 por 1).</p>
-      </div>
-      <div class="p-card hi" style="margin:0;">
-        <h3 style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;"><span>Pase de Estudio · $29</span><span class="tag">Pago único</span></h3>
-        <p style="margin:0.3rem 0 0.65rem;">Para <strong>1 estudio</strong>: hasta <strong>500 personas</strong> · bajar todos los PDFs juntos · tu logo y firma · unir 2 tests en 1 enlace.</p>
-        <a id="pmBtnEvento" class="btn btn-full btn-sm" href="../instituciones/?plan=evento_pro#planes" onclick="closeModal('planModal')">Ampliar este estudio ($29) →</a>
-      </div>
-      <div id="pmCardAnnual" class="p-card" style="margin:0;">
-        <h3 style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;"><span>BIVEC Pro Anual · $149/año</span><span class="tag">Ilimitado</span></h3>
-        <p style="margin:0.3rem 0 0.65rem;">Estudios ilimitados (hasta <strong>2.000 personas c/u</strong>) · logo guardado en la nube · todos los tests presentes y futuros.</p>
-        <a id="pmBtnAnual" class="btn btn-soft btn-full btn-sm" href="../instituciones/?plan=institucional#planes" onclick="closeModal('planModal')">Ver BIVEC Pro Anual ($149/año) →</a>
-      </div>
-    </div>
-    <div class="btn-row" style="justify-content:space-between;align-items:center;">
-      <a href="../instituciones/" style="font-size:0.79rem;font-weight:600;color:var(--accent);text-decoration:underline;">Comparar planes y reembolsos</a>
-      <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('planModal')">Cerrar</button>
     </div>
   </div>
 </div>
@@ -805,7 +789,7 @@
       <h2>Crear un nuevo espacio</h2>
       <button type="button" class="modal-x" aria-label="Cerrar" onclick="closeModal('wsModal')">×</button>
     </div>
-    <p class="modal-sub">Crea un espacio separado para un consultorio, centro educativo, universidad o empresa. Cada espacio mantiene aislados sus datos y el membrete de sus informes (Clínica y RR.HH. siempre van en espacios separados).</p>
+    <p class="modal-sub">Separa tu consultorio, colegio o empresa. Cada espacio guarda sus propios datos y logo.</p>
     <div class="field">
       <label for="newWsName">Nombre del consultorio, institución o empresa</label>
       <input id="newWsName" type="text" maxlength="80" placeholder="Ej. Consultorio Integral o Empresa X — RR.HH.">
@@ -911,11 +895,51 @@ function instMeta(id) {
     "phq-gad-es-1.0": { base: PHQGAD_URL, family: "phq-gad", tag: "PHQ+GAD", name: "Depresión y Ansiedad (PHQ-9 + GAD-7)", dur: "2–3 min", directParam: "applyHere=1", modeParam: "&mode=combined" },
     "phq9-es-1.0": { base: PHQGAD_URL, family: "phq-gad", tag: "PHQ-9", name: "Depresión (PHQ-9)", dur: "1–2 min", directParam: "applyHere=1", modeParam: "&mode=phq9" },
     "gad7-es-1.0": { base: PHQGAD_URL, family: "phq-gad", tag: "GAD-7", name: "Ansiedad (GAD-7)", dur: "1–2 min", directParam: "applyHere=1", modeParam: "&mode=gad7" },
-    "phq8-gad7-es-1.0": { base: PHQGAD_URL, family: "phq-gad", tag: "PHQ8+GAD", name: "Depresión y Ansiedad (PHQ-8 + GAD-7)", dur: "2–3 min", directParam: "applyHere=1", modeParam: "&mode=phq8_gad7" }
+    "phq8-gad7-es-1.0": { base: PHQGAD_URL, family: "phq-gad", tag: "PHQ8+GAD", name: "Depresión y Ansiedad (PHQ-8 + GAD-7)", dur: "2–3 min", directParam: "applyHere=1", modeParam: "&mode=phq8" }
   };
   return map[id] || map["bf-es-1.3"];
 }
 const SESS_KEY = "bivec:session";
+const LOCK_SVG = `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
+
+function hasProPlan() {
+  return Boolean((state?.workspaces || []).some(w => w.plan === "pro"));
+}
+function canUseReportLogo() {
+  const ws = state?.active_workspace;
+  return hasProPlan() || ws?.plan === "pro" || Boolean(ws?.has_paid_study);
+}
+function canCreateBattery() {
+  return hasProPlan() || state?.active_workspace?.plan === "pro" || (state?.active_workspace?.study_pass_credits || 0) > 0;
+}
+function openAppPaywall(trigger, extra = {}) {
+  const ws = state?.active_workspace;
+  const openFn = window.BivecPaywall && window.BivecPaywall.open;
+  if (typeof openFn !== "function") {
+    showToast("Cargando opciones de pago...");
+    return;
+  }
+  openFn({
+    trigger,
+    workspaceId: ws?.id || "",
+    workspaceName: ws?.name || "Mi espacio",
+    workspacePlan: hasProPlan() ? "pro" : (ws?.plan || "free"),
+    userEmail: state?.user?.email || "",
+    authToken: getToken(),
+    ...extra,
+    onUnlocked: async (res) => {
+      clearMeCache();
+      await loadMe();
+      if (typeof extra.afterUnlock === "function") await extra.afterUnlock(res);
+    }
+  });
+}
+window.addEventListener("storage", (e) => {
+  if (e.key === "bivec:billing_sync" && getToken()) {
+    clearMeCache();
+    loadMe().catch(() => {});
+  }
+});
 
 let authMode = "login";
 let evalTab = "one";
@@ -1001,20 +1025,14 @@ function toggleDesktopSidebar() {
   try { localStorage.setItem(SIDE_KEY, isCol ? "1" : "0"); } catch(e) {}
 }
 
-function syncEvPurposeOther(val) {
-  const oth = document.getElementById("evPurposeOther");
-  if (oth) oth.style.display = (val === "general" || val === "otro") ? "block" : "none";
-}
 function pickSeg(gridId, inputId, btn) {
   document.querySelectorAll(`#${gridId} .seg-opt`).forEach(b => b.classList.remove("active"));
   btn.classList.add("active");
   document.getElementById(inputId).value = btn.dataset.v;
-  if (inputId === "evPurpose") syncEvPurposeOther(btn.dataset.v);
 }
 function setSegVal(gridId, inputId, val) {
   document.getElementById(inputId).value = String(val);
   document.querySelectorAll(`#${gridId} .seg-opt`).forEach(b => b.classList.toggle("active", b.dataset.v === String(val)));
-  if (inputId === "evPurpose") syncEvPurposeOther(String(val));
 }
 
 function toggleCSelect(ev, id) {
@@ -1067,8 +1085,7 @@ async function createInlineFolder(btn) {
   errEl.textContent = "";
   btn.disabled = true;
   try {
-    const pMap = { org: "rrhh", docencia: "educativo", clinica: "clinica", tesis: "investigacion" };
-    const cat = evalTab === "one" ? "clinica" : (pMap[document.getElementById("evPurpose")?.value] || "investigacion");
+    const cat = evalTab === "one" ? "clinica" : (document.getElementById("evPurpose")?.value || "investigacion");
     const data = await api("/api/projects", { method: "POST", body: JSON.stringify({ name, category: cat }) });
     inp.value = "";
     document.getElementById("inlineFolderBox").style.display = "none";
@@ -1096,7 +1113,8 @@ function getReportDefaults() {
       evaluator: defEval || uName,
       clinic: hasCust ? wsBrand : ((wsBrand && wsBrand.toLowerCase() !== uName.toLowerCase()) ? wsBrand : ""),
       includeSig: ws.include_sig !== 0 && ws.include_sig !== false,
-      customized: hasCust
+      customized: hasCust,
+      plan: ws.plan || (hasProPlan() ? "pro" : "free")
     };
   }
   try {
@@ -1229,17 +1247,17 @@ function closeMobSheet(fromPop) {
 function openMobWsSheet() {
   if (!state) return;
   const act = state.active_workspace;
-  const wsQuota = act?.plan === "pro" ? "" : ` (${state.workspaces.length}/3)`;
+  const isPro = hasProPlan();
   openMobSheet(`
     <div class="sheet-title">Cambiar espacio</div>
     ${state.workspaces.map(w => `
       <button type="button" class="sheet-btn ${w.id === act?.id ? 'active' : ''}" onclick="closeMobSheet();${w.id === act?.id ? '' : `switchWorkspace('${esc(w.id)}')`}">
-        <span>${esc(w.name)}<div style="font-size:0.74rem;font-weight:400;color:var(--muted);">${w.type === "org" ? "Organización" : "Personal"}</div></span>
+        <span>${esc(w.name)}<div style="font-size:0.74rem;font-weight:400;color:var(--muted);">${w.type === "org" ? "Equipo" : "Personal"} · ${w.plan === "pro" ? "Pro" : "Gratis"}</div></span>
         ${w.id === act?.id ? CHECK_SVG : ""}
       </button>`).join("")}
     <div class="ctx-sep"></div>
     <button type="button" class="sheet-btn" onclick="closeMobSheet();goNav('config', null)">Configurar espacio actual</button>
-    <button type="button" class="sheet-btn" style="color:var(--accent);font-weight:600;" onclick="closeMobSheet();openNewWsModal()">+ Crear nuevo espacio${wsQuota}</button>
+    <button type="button" class="sheet-btn" style="color:var(--accent);font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:0.4rem;" onclick="closeMobSheet();openNewWsModal()"><span>+ Espacio de equipo</span>${isPro ? "" : `<span class="pro-chip">${LOCK_SVG}Pro</span>`}</button>
   `);
 }
 function openMobAccountSheet() {
@@ -1249,7 +1267,7 @@ function openMobAccountSheet() {
       <div style="font-weight:600;font-size:0.92rem;color:var(--ink);">${esc(state.user?.name || "Mi cuenta")}</div>
       <div style="font-size:0.78rem;color:var(--muted);">${esc(state.user?.email || "")}</div>
     </div>
-    <button type="button" class="sheet-btn" onclick="closeMobSheet();openModal('planModal')">Capacidad y opciones institucionales</button>
+    <button type="button" class="sheet-btn" onclick="closeMobSheet();openAppPaywall('account_plan')">Mi plan y límites</button>
     <a class="sheet-btn" href="../" target="_blank" rel="noopener noreferrer"><span>Portal BIVEC Open Lab<div style="font-size:0.72rem;font-weight:400;color:var(--muted);">Abrir sitio público (sin cerrar sesión)</div></span><span style="color:var(--muted);">↗</span></a>
     <div class="ctx-sep"></div>
     <button type="button" class="sheet-btn danger" onclick="closeMobSheet();logout()">Cerrar sesión</button>
@@ -1426,17 +1444,21 @@ async function submitAuth(e) {
 
 async function logout() {
   try { await api("/api/auth/logout", { method: "POST" }); } catch(e) {}
+  try { localStorage.removeItem(wsDefKey()); } catch(e) {}
+  try { localStorage.removeItem(DEF_KEY); } catch(e) {}
+  try { localStorage.removeItem("bivec:report_logo_dataurl"); } catch(e) {}
   setToken("");
   clearMeCache();
-  try { localStorage.removeItem(DEF_KEY); } catch(e) {}
   state = null;
   window.location.href = "../evaluacion/?logout=1";
 }
 
-// Captura ?claim=CODE#key=KEY y #reset=TOKEN al arrancar
+// Captura ?claim=CODE#key=KEY, ?mode=register y #reset=TOKEN al arrancar
 (function captureBootParams() {
   try {
-    const qClaim = (new URLSearchParams(location.search).get("claim") || "").trim();
+    const sp = new URLSearchParams(location.search);
+    if (sp.get("mode") === "register" && !getToken()) setAuthMode("register");
+    const qClaim = (sp.get("claim") || "").trim();
     const hKey = ((location.hash || "").match(/key=([^&]+)/) || [])[1] || "";
     if (qClaim && hKey) {
       sessionStorage.setItem("bivec:pending_claim", JSON.stringify({ code: qClaim, key: decodeURIComponent(hKey) }));
@@ -1487,6 +1509,7 @@ async function loadMe(opts = {}) {
     try {
       const pend = JSON.parse(sessionStorage.getItem("bivec:pending_claim") || "null");
       const gList = JSON.parse(localStorage.getItem("bfes_guest_studies_v1") || "[]");
+      const phqList = JSON.parse(localStorage.getItem("bivec_phq_guest_studies_v1") || "[]");
       const leg = JSON.parse(localStorage.getItem("bfes_last_study_v1") || "null");
       const tasks = [];
       const seen = new Set();
@@ -1499,6 +1522,15 @@ async function loadMe(opts = {}) {
           if (g && g.code && g.adminKey && !seen.has(g.code)) {
             seen.add(g.code);
             tasks.push({ src: "guest", code: g.code, key: g.adminKey });
+          }
+        });
+      }
+      if (Array.isArray(phqList)) {
+        phqList.forEach(g => {
+          const ak = g && (g.adminKey || g.key || "");
+          if (g && g.code && ak && !seen.has(g.code)) {
+            seen.add(g.code);
+            tasks.push({ src: "phq_guest", code: g.code, key: ak });
           }
         });
       }
@@ -1522,8 +1554,13 @@ async function loadMe(opts = {}) {
           if (remaining.length) localStorage.setItem("bfes_guest_studies_v1", JSON.stringify(remaining));
           else localStorage.removeItem("bfes_guest_studies_v1");
         }
+        if (Array.isArray(phqList) && phqList.length) {
+          const remainingPhq = phqList.filter(g => g && !doneCodes.has(g.code));
+          if (remainingPhq.length) localStorage.setItem("bivec_phq_guest_studies_v1", JSON.stringify(remainingPhq));
+          else localStorage.removeItem("bivec_phq_guest_studies_v1");
+        }
         if (syncedCount > 0 && !opts.fromAuth) {
-          showToast(syncedCount === 1 ? "Sincronizado: 1 evaluación guardada en la nube" : `Sincronizado: ${syncedCount} evaluaciones guardadas en la nube`);
+          showToast(syncedCount === 1 ? "1 evaluación guardada en tu cuenta" : `${syncedCount} evaluaciones guardadas en tu cuenta`);
         }
       }
     } catch(e) {}
@@ -1567,9 +1604,8 @@ function toggleWsMenu(ev) {
 }
 function openNewWsModal() {
   document.getElementById("wsPop")?.classList.remove("open");
-  if ((state?.workspaces?.length || 0) >= 3 && state?.active_workspace?.plan !== "pro") {
-    showToast("Límite de 3 espacios en Acceso abierto");
-    openModal("planModal");
+  if (!hasProPlan() && (state?.workspaces?.length || 0) >= 1) {
+    openAppPaywall("team_workspace", { afterUnlock: () => openModal("wsModal") });
     return;
   }
   openModal("wsModal");
@@ -1601,19 +1637,23 @@ function renderSidebar() {
   const mobWs = document.getElementById("mobWsName");
   if (mobWs) mobWs.textContent = act?.name || "Mi espacio";
   const pop = document.getElementById("wsPop");
+  const isPro = hasProPlan();
   if (pop) {
-    const wsQuota = act?.plan === "pro" ? "" : ` (${state.workspaces.length}/3)`;
     pop.innerHTML = state.workspaces.map(w => `
       <button type="button" class="ws-opt ${w.id === act?.id ? 'active' : ''}" onclick="document.getElementById('wsPop').classList.remove('open');${w.id === act?.id ? '' : `switchWorkspace('${esc(w.id)}')`}">
-        <span>${esc(w.name)}<div style="font-size:0.7rem;font-weight:400;color:var(--muted);">${w.type === "org" ? "Organización" : "Personal"} · ${w.plan === "pro" ? "Pro" : "Acceso abierto"}</div></span>
+        <span>${esc(w.name)}<div style="font-size:0.7rem;font-weight:400;color:var(--muted);">${w.type === "org" ? "Equipo" : "Personal"} · ${w.plan === "pro" ? "Pro" : "Gratis"}</div></span>
         ${w.id === act?.id ? CHECK_SVG : ""}
       </button>`).join("") + `
       <div class="ctx-sep"></div>
       <button type="button" class="ws-opt" onclick="document.getElementById('wsPop').classList.remove('open');goNav('config', null)">Configurar espacio</button>
-      <button type="button" class="ws-opt" style="color:var(--accent);font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:0.4rem;" onclick="openNewWsModal()"><span>+ Espacio de equipo${wsQuota}</span>${act?.plan === "pro" ? "" : `<span class="pro-chip"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>PRO</span>`}</button>`;
+      <button type="button" class="ws-opt" style="color:var(--accent);font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:0.4rem;" onclick="openNewWsModal()"><span>+ Espacio de equipo</span>${isPro ? "" : `<span class="pro-chip">${LOCK_SVG}Pro</span>`}</button>`;
   }
   const pb = document.getElementById("wsPlanBadge");
-  if (pb) pb.textContent = act?.plan === "pro" ? "Plan Profesional" : "Acceso abierto";
+  if (pb) pb.textContent = act?.plan === "pro" ? "Pro" : "Gratis";
+  const mobPro = document.getElementById("mobProPill");
+  if (mobPro) mobPro.style.display = isPro ? "none" : "inline-flex";
+  const deskPro = document.getElementById("deskProPill");
+  if (deskPro) deskPro.style.display = isPro ? "none" : "inline-flex";
   const uName = state.user.name || "Usuario";
   const nmEl = document.getElementById("sideUserName"); if (nmEl) nmEl.textContent = uName;
   const mlEl = document.getElementById("sideUserMail"); if (mlEl) mlEl.textContent = state.user.email || "";
@@ -1675,15 +1715,29 @@ function renderMain() {
         <div>
           <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.45rem;">
             <span class="tag ok"><span class="dot"></span>Disponible ahora</span>
-            <span class="tag">Tamizaje clínico</span>
-            <span class="tag">7 a 16 ítems · 2–3 min</span>
+            <span class="tag">Depresión y ansiedad</span>
+            <span class="tag">7 a 16 preguntas · 2–3 min</span>
           </div>
           <h3>Test de Depresión y Ansiedad (PHQ-9 y GAD-7)</h3>
-          <p>Evaluación y seguimiento longitudinal con baremos hispanos estratificados en 4 países (N = 275.908). Incluye aplicación 1 a 1 y grupal, PDF A4 editable, cambio fiable RCI y Excel listo para SPSS/Jamovi.</p>
+          <p>Evaluación y seguimiento longitudinal con baremos hispanos estratificados en 4 países (N = 275.908). Incluye aplicación 1 a 1 y grupal, PDF editable, cambio fiable RCI y Excel listo para SPSS/Jamovi.</p>
         </div>
         <div class="btn-row">
           <button class="btn btn-sm" style="min-height:40px;" onclick="openNewEvalModal(null,'phq-gad')">+ Crear evaluación</button>
           <a class="btn btn-ghost btn-sm" style="min-height:40px;" href="${PHQGAD_URL}recursos.html" target="_blank" rel="noopener noreferrer">Manual y ficha técnica ↗</a>
+        </div>
+      </div>
+      <div class="card" style="border-color:#CBD5E1;background:#F8FAFC;margin-bottom:1.35rem;">
+        <div>
+          <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.45rem;">
+            <span class="pro-chip">${LOCK_SVG}Pro</span>
+            <span class="tag">2 tests seguidos</span>
+            <span class="tag">10–13 min</span>
+          </div>
+          <h3>Big Five + Depresión y Ansiedad en 1 enlace</h3>
+          <p>Envías un solo enlace: al terminar el primero, la persona pasa automáticamente al segundo manteniendo el mismo código anónimo y recibes los 2 informes vinculados.</p>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-soft btn-sm" style="min-height:40px;" onclick="openNewEvalModal(null,'battery')">+ Crear 2 tests seguidos</button>
         </div>
       </div>
       <div style="font-size:0.74rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);margin:0 0 0.65rem;">Próximamente en BIVEC Open Lab</div>
@@ -1696,6 +1750,8 @@ function renderMain() {
 
   if (currentView === "config") {
     const rDef = getReportDefaults();
+    const logoUnlocked = canUseReportLogo();
+    const isProWs = ws.plan === "pro" || hasProPlan();
     const foldersCardHtml = `
       <div style="max-width:540px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:1.3rem;margin-bottom:1.15rem;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.75rem;">
@@ -1717,31 +1773,44 @@ function renderMain() {
       </div>
       <div style="max-width:540px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:1.3rem;margin-bottom:1.15rem;">
         <div class="field"><label for="cfgWsName">Nombre del espacio</label><input id="cfgWsName" value="${esc(ws.name)}"></div>
-        <div class="field"><label for="cfgEval">Evaluador/a por defecto en tus informes</label><input id="cfgEval" value="${esc(rDef.evaluator || state.user.name || "")}" placeholder="Ej. Psic. Alexander Imbaquingo"></div>
-        <div class="field"><label for="cfgBrand">Membrete opcional (consultorio, institución educativa o empresa)</label><input id="cfgBrand" value="${esc(rDef.clinic || "")}" placeholder="Dejar vacío para encabezado neutro estándar"></div>
-        <div class="field" style="display:flex;align-items:center;gap:0.95rem;padding:0.75rem 0.85rem;border:1px solid var(--line);border-radius:12px;background:#F8FAFC;">
-          <input id="cfgLogoFile" type="file" accept="image/png,image/jpeg,image/webp" onchange="handleLogoUpload(this)" style="display:none;">
-          <button type="button" onclick="onLogoCircleClick()" aria-label="Subir o cambiar logo de informes" style="position:relative;width:64px;height:64px;border-radius:50%;border:1.5px dashed ${ws.plan === "pro" ? "#142B47" : "#CBD5E1"};background:#fff;padding:4px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:visible;">
-            <img id="cfgLogoPreview" src="${esc(ws.report_logo || "")}" alt="Logo" style="width:100%;height:100%;border-radius:50%;object-fit:contain;display:${ws.report_logo ? "block" : "none"};">
-            <span id="cfgLogoIcon" style="color:#64748B;display:${ws.report_logo ? "none" : "flex"};align-items:center;justify-content:center;">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-            </span>
-            ${ws.plan === "pro" ? "" : `<span style="position:absolute;right:-3px;bottom:-3px;width:22px;height:22px;border-radius:50%;background:#142B47;color:#fff;display:flex;align-items:center;justify-content:center;border:2px solid #fff;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>`}
-          </button>
-          <div style="min-width:0;flex:1;">
-            <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.2rem;">
-              <strong style="font-size:0.84rem;color:var(--ink);">Logo en informes PDF</strong>
-              ${ws.plan === "pro" ? `<span class="tag ok">Sincronizado</span>` : `<span class="pro-chip">PRO</span>`}
+        <div class="field"><label for="cfgEval">Tu nombre en los PDFs</label><input id="cfgEval" value="${esc(rDef.evaluator || state.user.name || "")}" placeholder="Ej. Psic. Alexander Imbaquingo"></div>
+        <div class="field"><label for="cfgBrand">Nombre de tu centro o empresa (opcional)</label><input id="cfgBrand" value="${esc(rDef.clinic || "")}" placeholder="Ej. Clínica Norte (si lo dejas vacío, no aparece)"></div>
+        <div class="field" style="padding:0.75rem 0.85rem;border:1px solid var(--line);border-radius:12px;background:#F8FAFC;">
+          <div style="display:flex;align-items:center;gap:0.95rem;">
+            <input id="cfgLogoFile" type="file" accept="image/png,image/jpeg,image/webp" onchange="handleLogoUpload(this)" style="display:none;">
+            <button type="button" onclick="onLogoCircleClick()" aria-label="Subir o cambiar logo de informes" style="position:relative;width:64px;height:64px;border-radius:50%;border:1.5px dashed ${logoUnlocked ? "#142B47" : "#CBD5E1"};background:#fff;padding:4px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:visible;">
+              <img id="cfgLogoPreview" src="${esc(ws.report_logo || "")}" alt="Logo" style="width:100%;height:100%;border-radius:50%;object-fit:contain;display:${ws.report_logo ? "block" : "none"};">
+              <span id="cfgLogoIcon" style="color:#64748B;display:${ws.report_logo ? "none" : "flex"};align-items:center;justify-content:center;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              </span>
+              ${logoUnlocked ? "" : `<span style="position:absolute;right:-3px;bottom:-3px;width:22px;height:22px;border-radius:50%;background:#142B47;color:#fff;display:flex;align-items:center;justify-content:center;border:2px solid #fff;">${LOCK_SVG}</span>`}
+            </button>
+            <div style="min-width:0;flex:1;">
+              <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.2rem;">
+                <strong style="font-size:0.84rem;color:var(--ink);">Tu logo en cada PDF</strong>
+                ${logoUnlocked ? `<span class="tag ok">Activo</span>` : `<span class="pro-chip">${LOCK_SVG}Pro</span>`}
+              </div>
+              <div style="font-size:0.75rem;color:var(--muted);line-height:1.4;">${logoUnlocked ? "Toca el círculo para subir tu logo (PNG o JPG)." : "Sin marca BIVEC · Se ajusta solo en tus PDFs"}</div>
+              ${ws.report_logo ? `<button type="button" onclick="clearReportLogo()" style="margin-top:0.35rem;border:none;background:none;padding:0;font:inherit;font-size:0.74rem;color:#B91C1C;font-weight:600;cursor:pointer;">Quitar logo</button>` : ""}
             </div>
-            <div style="font-size:0.75rem;color:var(--muted);line-height:1.4;">${ws.plan === "pro" ? "Toca el círculo para subir tu logo. Se recorta solo y se sincroniza en todos tus dispositivos." : "Toca el círculo para activar Pro. Al subir tu logo se ajusta solo al encabezado A4."}</div>
-            ${ws.report_logo ? `<button type="button" onclick="clearReportLogo()" style="margin-top:0.35rem;border:none;background:none;padding:0;font:inherit;font-size:0.74rem;color:#B91C1C;font-weight:600;cursor:pointer;">Quitar logo</button>` : ""}
           </div>
+          ${logoUnlocked ? "" : `
+            <div id="logoInlinePop" class="logo-inline-pop">
+              <div style="font-size:0.77rem;color:#334155;line-height:1.38;"><strong>Agrega tu logo en cada informe</strong><br><span style="color:var(--muted);">Sin marca BIVEC · Disponible en Pro ($149/año) o al activar 1 estudio ($29)</span></div>
+              <div style="display:flex;align-items:center;gap:0.4rem;">
+                <button type="button" class="btn btn-sm" style="min-height:34px;font-size:0.77rem;" onclick="openAppPaywall('report_logo')">Activar Pro</button>
+                <button type="button" onclick="document.getElementById('logoInlinePop').classList.remove('open')" aria-label="Cerrar aviso" style="border:none;background:none;color:var(--muted);font-size:1.1rem;cursor:pointer;padding:0 0.25rem;">&times;</button>
+              </div>
+            </div>`}
         </div>
         <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.84rem;margin-bottom:1rem;cursor:pointer;min-height:36px;">
           <input type="checkbox" id="cfgSig" ${rDef.includeSig !== false ? "checked" : ""}>
-          Incluir línea de firma y fecha por defecto en el PDF
+          Agregar espacio para tu firma y fecha al final del PDF
         </label>
-        <div style="font-size:0.8rem;color:var(--muted);margin-bottom:1rem;padding-top:0.75rem;border-top:1px solid var(--line);">Modalidad actual: <strong>Acceso abierto</strong> (1 a 1 ilimitado · grupos hasta 200 respuestas).</div>
+        <div style="font-size:0.8rem;color:var(--muted);margin-bottom:1rem;padding-top:0.75rem;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
+          <span>${isProWs ? "Plan actual: <strong>Pro</strong> (hasta 2.000 por grupo · estudios ilimitados)" : "Plan actual: <strong>Gratis</strong> (1 a 200 personas por grupo)"}</span>
+          <button type="button" onclick="openAppPaywall('account_plan')" style="border:none;background:none;padding:0;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;">${isProWs ? "Ver detalles" : "Ver planes →"}</button>
+        </div>
         <button class="btn btn-sm" style="min-height:42px;" onclick="saveWorkspaceConfig(this)">Guardar cambios</button>
         <div id="cfgMsg" class="ok-msg"></div>
         <div id="cfgErr" class="err-msg"></div>
@@ -1764,7 +1833,11 @@ function renderMain() {
   // INICIO O PROYECTO ESPECÍFICO
   const proj = currentProjectId ? state.projects.find(p => p.id === currentProjectId) : null;
   const baseList = proj ? state.studies.filter(s => s.project_id === proj.id) : state.studies;
-  const totResp = baseList.reduce((a, s) => a + (s.total_n || 0), 0);
+  // Collapse Stage 2 companion studies from top-level counts when Stage 1 exists in the same workspace
+  const allByCode = new Map((state.studies || []).map(x => [x.code, x]));
+  const s2AllSet = new Set((state.studies || []).map(x => x.next_study_code).filter(Boolean));
+  const visBaseList = baseList.filter(s => !s2AllSet.has(s.code));
+  const totResp = visBaseList.reduce((a, s) => a + (s.total_n || 0), 0);
 
   const mobRailHtml = `
     <div class="mob-folder-rail" aria-label="Carpetas">
@@ -1846,9 +1919,9 @@ function renderMain() {
         Nueva evaluación
       </button>
     </div>
-    <div class="summary-strip">${baseList.length} ${baseList.length === 1 ? "evaluación" : "evaluaciones"} · ${totResp} ${totResp === 1 ? "respuesta" : "respuestas"}</div>
+    <div class="summary-strip">${visBaseList.length} ${visBaseList.length === 1 ? "evaluación" : "evaluaciones"} · ${totResp} ${totResp === 1 ? "respuesta" : "respuestas"}</div>
     ${bodyHtml}`;
-  if (baseList.length) renderEvalRows();
+  if (visBaseList.length) renderEvalRows();
 }
 
 function toggleDropById(ev, id) {
@@ -1955,8 +2028,15 @@ function toggleAtfCode(code, on) {
   }
 }
 async function submitAddToFolder(btn) {
-  const codes = [..._atfSelected];
-  if (!codes.length || !_atfProjId) return;
+  const baseCodes = [..._atfSelected];
+  if (!baseCodes.length || !_atfProjId) return;
+  const allCodes = new Set();
+  baseCodes.forEach(c => {
+    allCodes.add(c);
+    const sObj = (state?.studies || []).find(x => x.code === c);
+    if (sObj && sObj.next_study_code) allCodes.add(sObj.next_study_code);
+  });
+  const codes = [...allCodes];
   const err = document.getElementById("atfErr");
   err.textContent = "";
   btn.disabled = true; btn.textContent = "Guardando...";
@@ -1972,7 +2052,7 @@ async function submitAddToFolder(btn) {
     saveMeCache();
     closeModal("addToFolderModal");
     renderMain();
-    showToast(codes.length === 1 ? "1 evaluación agregada a la carpeta" : `${codes.length} evaluaciones agregadas a la carpeta`);
+    showToast(baseCodes.length === 1 ? "1 evaluación agregada a la carpeta" : `${baseCodes.length} evaluaciones agregadas a la carpeta`);
   } catch (e) {
     err.textContent = e.message || "No se pudieron mover las evaluaciones.";
   } finally {
@@ -1995,7 +2075,16 @@ function renderEvalRows() {
   if (!tbody || !mobList) return;
   const proj = currentProjectId ? state.projects.find(p => p.id === currentProjectId) : null;
   const projMap = Object.fromEntries((state.projects || []).map(p => [p.id, p]));
-  const baseList = proj ? state.studies.filter(s => s.project_id === proj.id) : state.studies;
+  const allByCode = new Map((state.studies || []).map(x => [x.code, x]));
+  const stage2Set = new Set((state.studies || []).map(x => x.next_study_code).filter(Boolean));
+  const rawBase = proj ? state.studies.filter(s => s.project_id === proj.id) : state.studies;
+  // Collapse Stage 2 companion rows into Stage 1 when Stage 1 exists in the current view (orphan Stage 2 stays visible)
+  const visibleCodesInBase = new Set(rawBase.map(s => s.code));
+  const baseList = rawBase.filter(s => {
+    if (!stage2Set.has(s.code)) return true;
+    const owner1 = (state.studies || []).find(x => x.next_study_code === s.code);
+    return !(owner1 && visibleCodesInBase.has(owner1.code));
+  });
   const q = searchRaw.trim().toLowerCase();
 
   let list = baseList.filter(s => {
@@ -2004,8 +2093,9 @@ function renderEvalRows() {
     const isEffectivelyOpen = Boolean(s.is_open) && !isCompletedInd;
     if (statusFilter === "open" && !isEffectivelyOpen) return false;
     if (statusFilter === "paused" && isEffectivelyOpen) return false;
-    if (instFilter !== "all" && instMeta(s.instrument_id).family !== instFilter) return false;
-    if (q && !(String(s.title || "").toLowerCase().includes(q) || String(s.code || "").toLowerCase().includes(q))) return false;
+    const s2 = s.next_study_code ? allByCode.get(s.next_study_code) : null;
+    if (instFilter !== "all" && instMeta(s.instrument_id).family !== instFilter && (!s2 || instMeta(s2.instrument_id).family !== instFilter)) return false;
+    if (q && !(String(s.title || "").toLowerCase().includes(q) || String(s.code || "").toLowerCase().includes(q) || (s2 && String(s2.title || "").toLowerCase().includes(q)))) return false;
     return true;
   });
 
@@ -2028,6 +2118,9 @@ function renderEvalRows() {
   let rowsHtml = "", cardsHtml = "";
   list.forEach(s => {
     const im = instMeta(s.instrument_id);
+    const s2 = s.next_study_code ? allByCode.get(s.next_study_code) : null;
+    const im2 = s2 ? instMeta(s2.instrument_id) : (s.next_instrument_id ? instMeta(s.next_instrument_id) : null);
+    const hasBat = Boolean(s.next_study_code && im2);
     const isInd = /^IND-/i.test(s.code);
     const pid = isInd ? s.code.replace(/^IND-/i, "") : "";
     const partUrl = isInd
@@ -2035,43 +2128,70 @@ function renderEvalRows() {
       : `${im.base}?estudio=${encodeURIComponent(s.code)}${im.modeParam}`;
     const directUrl = `${partUrl}&${im.directParam}`;
     const panelUrl = `${im.base}?panel=${encodeURIComponent(s.code)}`;
+    const panel2Url = s2 ? `${im2.base}?panel=${encodeURIComponent(s2.code)}` : "";
     const pObj = s.project_id ? projMap[s.project_id] : null;
     const nTot = s.total_n || 0;
     const nVal = s.valid_n || 0;
+    const n2Tot = s2 ? (s2.total_n || 0) : 0;
     const timeLabel = (nTot > 0 && s.last_response_at)
       ? `${isInd ? "Respondida" : "Última resp."} ${fmtSmartTime(s.last_response_at)}`
       : `Creada ${fmtSmartTime(s.created_at)}`;
     const exactTitle = `Creada: ${fmtDateTime(s.created_at)}${s.last_response_at ? " · Última resp.: " + fmtDateTime(s.last_response_at) : ""}`;
     const primaryUrl = isInd ? (nTot > 0 ? panelUrl : directUrl) : panelUrl;
 
-    const respCell = isInd
-      ? (nTot > 0
+    const isPaidStudy = s.tier === "pro" || s.tier === "study_pass" || hasProPlan();
+    const maxCap = s.max_export_rows || 200;
+    let respCell = "";
+    if (isInd) {
+      if (hasBat) {
+        const d1 = nTot > 0 ? `<span style="color:var(--ok);">✓ ${esc(im.tag)}</span>` : `<span style="color:var(--muted);">○ ${esc(im.tag)}</span>`;
+        const d2 = n2Tot > 0 ? `<span style="color:var(--ok);">✓ ${esc(im2.tag)}</span>` : `<span style="color:var(--muted);">○ ${esc(im2.tag)}</span>`;
+        respCell = `<span style="font-size:0.79rem;font-weight:600;display:inline-flex;align-items:center;gap:0.35rem;">${d1} · ${d2}</span>`;
+      } else {
+        respCell = nTot > 0
           ? `<span style="font-size:0.8rem;font-weight:500;color:${nVal > 0 ? 'var(--ok)' : 'var(--muted)'};">1 respuesta${nVal > 0 ? "" : " · Revisar"}</span>`
-          : `<span style="font-size:0.8rem;color:var(--muted);">Sin responder aún</span>`)
-      : `<strong>${nTot}</strong> <span style="color:var(--muted);font-size:0.78rem;">/ ${s.max_export_rows || 200}</span>${s.tier === "pro" ? `<span class="tag ok" style="margin-left:0.3rem;">PRO</span>` : (nTot >= Math.floor((s.max_export_rows || 200) * 0.8) ? `<div style="font-size:0.72rem;color:var(--warn);">Cerca del cupo</div>` : "")}`;
+          : `<span style="font-size:0.8rem;color:var(--muted);">Sin responder aún</span>`;
+      }
+    } else {
+      const capBtn = (!isPaidStudy && nTot >= Math.floor(maxCap * 0.8))
+        ? `<div><button type="button" onclick="openAppPaywall('study_cap',{studyCode:'${esc(s.code)}',studyTitle:'${esc(s.title)}',totalN:${nTot},maxRows:${maxCap}})" style="border:none;background:none;padding:0;font:inherit;font-size:0.72rem;color:var(--warn);font-weight:600;text-decoration:underline;cursor:pointer;">Cerca del cupo · Ampliar</button></div>`
+        : "";
+      if (hasBat) {
+        const pct = nTot > 0 ? Math.min(100, Math.round((n2Tot / nTot) * 100)) : 0;
+        respCell = `<strong>${nTot}</strong> → <strong>${n2Tot}</strong> <span style="color:var(--muted);font-size:0.75rem;">/ ${maxCap}</span>${nTot > 0 ? `<div style="font-size:0.71rem;color:var(--muted);">${pct}% completaron ambas</div>` : ""}${capBtn}`;
+      } else {
+        respCell = `<strong>${nTot}</strong> <span style="color:var(--muted);font-size:0.78rem;">/ ${maxCap}</span>${s.tier === "pro" || s.tier === "study_pass" ? `<span class="tag ok" style="margin-left:0.3rem;">PRO</span>` : ""}${capBtn}`;
+      }
+    }
 
-    const batteryChipHtml = s.next_study_code
-      ? ` · <span class="tag" title="Etapa 2 encadenada automáticamente">Batería 1→2 (${esc(s.next_study_code)})</span>`
+    const testTagHtml = hasBat
+      ? `<span class="tag">${esc(im.tag)} + ${esc(im2.tag)}</span>`
+      : `<span class="tag">${esc(im.tag)}</span>`;
+
+    const batteryChipHtml = hasBat
+      ? ` · <span class="tag">2 tests unidos</span>`
       : "";
 
-    const stateTag = (isInd && nTot > 0)
+    const stateTag = (isInd && nTot > 0 && (!hasBat || n2Tot > 0))
       ? `<span class="tag ok"><span class="dot"></span>Completada</span>`
-      : (s.is_open
-          ? (isInd
-              ? `<span class="tag pend"><span class="dot"></span>Pendiente</span>`
-              : `<span class="tag ok"><span class="dot"></span>Activa</span>`)
-          : `<span class="tag warn"><span class="dot"></span>Cerrada</span>`);
+      : (isInd && hasBat && nTot > 0 && n2Tot === 0)
+        ? `<span class="tag pend"><span class="dot"></span>Parte 2 pend.</span>`
+        : (s.is_open
+            ? (isInd
+                ? `<span class="tag pend"><span class="dot"></span>Pendiente</span>`
+                : `<span class="tag ok"><span class="dot"></span>Activa</span>`)
+            : `<span class="tag warn"><span class="dot"></span>Cerrada</span>`);
 
     const actionsTonal = isInd
       ? (nTot > 0
-          ? `<a class="btn btn-soft btn-sm" href="${panelUrl}">${docSvg}Abrir informe</a>`
+          ? `<a class="btn btn-soft btn-sm" href="${panelUrl}">${docSvg}Abrir informe</a>${hasBat && n2Tot > 0 ? `<a class="btn btn-ghost btn-sm" href="${panel2Url}">${esc(im2.tag)} ›</a>` : ""}`
           : `<a class="btn btn-soft btn-sm" title="Abrir directo en la Pregunta 1 para aplicar en persona" href="${directUrl}">${playSvg}Aplicar aquí</a><button class="btn btn-ghost btn-sm" title="Copiar enlace del test" onclick="copyText('${esc(partUrl)}', this)">Copiar</button>`)
-      : `<a class="btn btn-soft btn-sm" href="${panelUrl}">${grpSvg}Ver grupo</a><button class="btn btn-ghost btn-sm" title="Copiar enlace grupal" onclick="copyText('${esc(partUrl)}', this)">Copiar</button>`;
+      : `<a class="btn btn-soft btn-sm" href="${panelUrl}">${grpSvg}${hasBat ? "Ver batería" : "Ver grupo"}</a><button class="btn btn-ghost btn-sm" title="Copiar enlace" onclick="copyText('${esc(partUrl)}', this)">Copiar</button>`;
 
     const mobMetaHtml = [
-      `<span class="inst-chip">${esc(im.tag)}</span>`,
-      s.next_study_code ? `<span class="inst-chip">Batería 1→2</span>` : "",
-      isInd ? `<span>Individual</span>` : `<span>Grupo · <strong>${nTot} resp.</strong></span>`,
+      hasBat ? `<span class="inst-chip">${esc(im.tag)} + ${esc(im2.tag)}</span>` : `<span class="inst-chip">${esc(im.tag)}</span>`,
+      hasBat ? `<span class="inst-chip">2 tests unidos</span>` : "",
+      isInd ? `<span>Individual</span>` : `<span>Grupo · <strong>${hasBat ? `${nTot}→${n2Tot}` : `${nTot}`} resp.</strong></span>`,
       timeLabel ? `<span title="${esc(exactTitle)}">${esc(timeLabel)}</span>` : "",
       (!proj && pObj) ? `<span>${esc(pObj.name)}</span>` : ""
     ].filter(Boolean).join(" · ");
@@ -2084,7 +2204,7 @@ function renderEvalRows() {
           <a href="${primaryUrl}" style="font-weight:600;color:#0f172a;">${esc(s.title)}</a>
           <div style="font-size:0.74rem;color:var(--muted);margin-top:0.15rem;" title="${esc(exactTitle)}">${isInd ? "Individual" : "Grupo"}${timeLabel ? ` · ${esc(timeLabel)}` : ""}${!proj && pObj ? ` · <span class="tag">${esc(pObj.name)}</span>` : ""}${batteryChipHtml}</div>
         </td>
-        <td><span class="tag">${esc(im.tag)}</span></td>
+        <td>${testTagHtml}</td>
         <td>${respCell}</td>
         <td>${stateTag}</td>
         <td>
@@ -2134,15 +2254,6 @@ function openModal(id, opts) {
   closeMobileSidebar(true);
   const el = document.getElementById(id);
   if (el) {
-    if (id === "planModal") {
-      const btnEv = document.getElementById("pmBtnEvento");
-      const freeCard = document.getElementById("pmCardFree");
-      if (freeCard) freeCard.style.display = (opts && opts.studyFocus) ? "none" : "block";
-      if (btnEv) {
-        const codeQ = window._lastCreatedCode ? `&estudio=${encodeURIComponent(window._lastCreatedCode)}` : "";
-        btnEv.href = `../instituciones/?plan=evento_pro${codeQ}#planes`;
-      }
-    }
     el.classList.add("open");
     _ovEnsureHistory();
   }
@@ -2153,8 +2264,10 @@ function closeModal(id, fromPop) {
 }
 
 function onLogoCircleClick() {
-  if (state?.active_workspace?.plan !== "pro") {
-    openModal("planModal");
+  if (!canUseReportLogo()) {
+    const pop = document.getElementById("logoInlinePop");
+    if (pop) pop.classList.toggle("open");
+    else openAppPaywall("report_logo");
     return;
   }
   document.getElementById("cfgLogoFile")?.click();
@@ -2200,8 +2313,11 @@ async function handleLogoUpload(inp) {
             body: JSON.stringify({ report_logo: dataUrl })
           });
           state.active_workspace.report_logo = dataUrl;
-          clearMeCache();
-          showToast("Logo recortado y sincronizado en la nube");
+          const wsHit = (state.workspaces || []).find(w => w.id === state.active_workspace.id);
+          if (wsHit) wsHit.report_logo = dataUrl;
+          saveMeCache();
+          renderMain();
+          showToast("Logo guardado en tus informes");
         } catch (e) { showToast("Logo guardado localmente", true); }
       }
     };
@@ -2225,7 +2341,10 @@ async function clearReportLogo() {
         body: JSON.stringify({ report_logo: "" })
       });
       state.active_workspace.report_logo = "";
-      clearMeCache();
+      const wsHit = (state.workspaces || []).find(w => w.id === state.active_workspace.id);
+      if (wsHit) wsHit.report_logo = "";
+      saveMeCache();
+      renderMain();
     } catch (e) {}
   }
   showToast("Logo eliminado");
@@ -2248,11 +2367,14 @@ function toggleCombineBattery(on) {
 
 function syncBatteryPayButton() {
   const isBat = Boolean(document.getElementById("evCombineChk")?.checked);
-  const isProWs = Boolean(state?.active_workspace?.plan === "pro");
+  const canBat = canCreateBattery();
+  const hasCredit = !hasProPlan() && (state?.active_workspace?.study_pass_credits || 0) > 0;
+  const creditHint = document.getElementById("evBatCreditHint");
+  if (creditHint) creditHint.style.display = (isBat && hasCredit) ? "block" : "none";
   const btn = document.getElementById("evCreateBtn");
   if (!btn) return;
-  if (isBat && !isProWs) {
-    btn.textContent = "Activar Pro para unir 2 tests ($29 / $149)";
+  if (isBat && !canBat) {
+    btn.textContent = "Activar 2 tests seguidos ($29)";
   } else {
     btn.textContent = "Crear enlace";
   }
@@ -2264,19 +2386,19 @@ function pickEvalFamily(fam, btn) {
   const lbl = document.getElementById("csInstrumentLbl");
   if (lbl) {
     lbl.textContent = fam === "battery"
-      ? "Batería combinada (Big Five + PHQ-9 / GAD-7)"
-      : (fam === "phq-gad" ? "Depresión y Ansiedad (PHQ-9 / GAD-7)" : "Test Big Five (BF-ES · 120 ítems)");
+      ? "2 tests seguidos (Big Five + PHQ-9 / GAD-7)"
+      : (fam === "phq-gad" ? "Depresión y Ansiedad (PHQ-9 / GAD-7)" : "Big Five · Personalidad (120 preguntas)");
   }
   document.querySelectorAll("#csInstrument .cselect-opt").forEach(o => {
     o.classList.toggle("active", o.dataset.family === fam || (btn && o === btn));
   });
   document.getElementById("csInstrument")?.classList.remove("open");
   const subWrap = document.getElementById("evPhqSubWrap");
-  if (subWrap) subWrap.style.display = (fam === "phq-gad" || fam === "battery") ? "block" : "none";
+  if (subWrap) subWrap.style.display = (fam === "phq-gad") ? "block" : "none";
   syncEvalInstrument();
 }
 
-function getBatteryStage2Instrument() {
+function getBatteryPhqInstrument() {
   const fam = document.getElementById("evInstFamily")?.value || "bf-es";
   const sub = document.getElementById("evPhqSub")?.value || "phq-gad-es-1.0";
   const phq8Chk = document.getElementById("evPhq8Mode");
@@ -2287,7 +2409,7 @@ function getBatteryStage2Instrument() {
 function pickPhqSub(val, btn) {
   const subEl = document.getElementById("evPhqSub");
   if (subEl) subEl.value = val;
-  document.querySelectorAll("#evPhqSubGrid .seg-opt").forEach(b => b.classList.toggle("active", b.dataset.v === val || (btn && b === btn)));
+  document.querySelectorAll("#evPhqSubGrid .seg-opt, #evBatPhqGrid .seg-opt").forEach(b => b.classList.toggle("active", b.dataset.v === val));
   if (val !== "phq-gad-es-1.0") {
     const p8 = document.getElementById("evPhq8Mode");
     if (p8) p8.checked = false;
@@ -2306,6 +2428,9 @@ function syncEvalInstrument() {
   let finalId = "bf-es-1.3";
   if (fam === "phq-gad") {
     finalId = (allowPhq8 && phq8Chk && phq8Chk.checked) ? "phq8-gad7-es-1.0" : sub;
+  } else if (fam === "battery") {
+    const bat1 = document.getElementById("evBat1")?.value || "bf-es";
+    finalId = bat1 === "phq-gad" ? getBatteryPhqInstrument() : "bf-es-1.3";
   }
   const hid = document.getElementById("evInstrument");
   if (hid) hid.value = finalId;
@@ -2321,7 +2446,7 @@ function syncEvAdvLabel() {
   const p8On = Boolean(p8 && p8.checked && document.getElementById("evPhq8OptWrap")?.style.display !== "none");
   const tags = [];
   if (showOn) tags.push("resultados visibles");
-  if (p8On) tags.push("modo PHQ-8 sin ítem 9");
+  if (p8On) tags.push("sin pregunta 9");
   if (sum) sum.textContent = tags.length ? `Opciones avanzadas (${tags.join(" · ")})` : "Opciones avanzadas";
   if (note) note.style.color = showOn ? "#92400e" : "var(--muted)";
 }
@@ -2331,8 +2456,9 @@ function resetEvalModalForm(defaultFamily) {
   document.getElementById("evReadyStep").style.display = "none";
   document.getElementById("evErr").textContent = "";
   document.getElementById("evName").value = "";
-  const oth = document.getElementById("evPurposeOther");
-  if (oth) { oth.value = ""; oth.style.display = "none"; }
+  const b1 = document.getElementById("evBat1"), b2 = document.getElementById("evBat2");
+  if (b1) b1.value = "bf-es";
+  if (b2) b2.value = "phq-gad";
   document.getElementById("evShowRes").checked = false;
   const p8 = document.getElementById("evPhq8Mode");
   if (p8) p8.checked = false;
@@ -2375,10 +2501,19 @@ async function createSuiteStudy() {
   const err = document.getElementById("evErr");
   err.textContent = "";
   const isBatChecked = Boolean(document.getElementById("evCombineChk")?.checked);
-  const isProWs = Boolean(state?.active_workspace?.plan === "pro");
-  if (isBatChecked && !isProWs) {
-    closeModal("evalModal");
-    openModal("planModal");
+  if (isBatChecked && !canCreateBattery()) {
+    // Keep evalModal open underneath BivecPaywall so user resumes without losing form input
+    openAppPaywall("battery_chain", {
+      afterUnlock: async () => {
+        syncBatteryPayButton();
+        const rawCur = (document.getElementById("evName")?.value || "").trim();
+        if (rawCur.length >= (evalTab === "group" ? 3 : 2)) {
+          await createSuiteStudy();
+        } else {
+          showToast("¡Activado! Escribe un nombre y pulsa Crear enlace");
+        }
+      }
+    });
     return;
   }
   const raw = document.getElementById("evName").value.trim();
@@ -2389,45 +2524,67 @@ async function createSuiteStudy() {
     syncEvalInstrument();
     const project_id = document.getElementById("evProj").value || null;
     const fam = document.getElementById("evInstFamily")?.value || "bf-es";
-    const instrument_id = document.getElementById("evInstrument").value || "bf-es-1.3";
-    const im = instMeta(instrument_id);
     const rDef = getReportDefaults();
     const institution = (rDef.clinic || "").trim();
     const basePurpose = evalTab === "one" ? "clinica" : document.getElementById("evPurpose").value;
     const baseShowRes = evalTab === "one" ? false : document.getElementById("evShowRes").checked;
 
+    const phqInst = getBatteryPhqInstrument();
+    const bat1 = document.getElementById("evBat1")?.value || "bf-es";
+    const bat2 = document.getElementById("evBat2")?.value || "phq-gad";
+    const stage1Inst = fam === "battery"
+      ? (bat1 === "phq-gad" ? phqInst : "bf-es-1.3")
+      : (document.getElementById("evInstrument").value || "bf-es-1.3");
+    const im = instMeta(stage1Inst);
+
     let next_study_code = null;
     let next_instrument_id = null;
     let s2Meta = null;
+    let createdData = null;
+
     if (fam === "battery") {
-      const s2Inst = getBatteryStage2Instrument();
-      s2Meta = instMeta(s2Inst);
-      const cleanRaw = raw.replace(/\s+/g, "-").slice(0, 26);
+      const stage2Inst = bat2 === "phq-gad" ? phqInst : "bf-es-1.3";
+      s2Meta = instMeta(stage2Inst);
+      const cleanRaw = raw.replace(/\s+/g, "-").slice(0, 24);
+      const s2CodeCandidate = evalTab === "one" ? `IND-${cleanRaw}-P2` : `${cleanRaw}-P2`;
+
+      // Stage 1 consumes credit if not Pro, Stage 2 inherits Stage 1 tier via stage1_code!
+      const p1Payload = evalTab === "one"
+        ? { code: `IND-${cleanRaw}`, title: `Evaluación ${raw}`, institution, purpose: "clinica", show_results: false, project_id, instrument_id: stage1Inst, next_study_code: s2CodeCandidate, next_instrument_id: stage2Inst }
+        : { code: cleanRaw, title: raw, institution, purpose: basePurpose, show_results: baseShowRes, project_id, instrument_id: stage1Inst, next_study_code: s2CodeCandidate, next_instrument_id: stage2Inst };
+      createdData = await api("/api/studies", { method: "POST", body: JSON.stringify(p1Payload) });
+
       const p2Payload = evalTab === "one"
-        ? { code: `IND-${cleanRaw}-P2`, title: `Evaluación ${raw} (Etapa 2)`, institution, purpose: "clinica", show_results: false, project_id, instrument_id: s2Inst }
-        : { code: `${cleanRaw}-P2`, title: `${raw} (Etapa 2)`, institution, purpose: basePurpose, show_results: baseShowRes, project_id, instrument_id: s2Inst };
+        ? { code: s2CodeCandidate, title: `Evaluación ${raw} (Parte 2)`, institution, purpose: "clinica", show_results: false, project_id, instrument_id: stage2Inst, stage1_code: createdData.code }
+        : { code: s2CodeCandidate, title: `${raw} (Parte 2)`, institution, purpose: basePurpose, show_results: baseShowRes, project_id, instrument_id: stage2Inst, stage1_code: createdData.code };
       const data2 = await api("/api/studies", { method: "POST", body: JSON.stringify(p2Payload) });
       next_study_code = data2.code;
-      next_instrument_id = s2Inst;
+      next_instrument_id = stage2Inst;
+      if (data2.code !== createdData.next_study_code) {
+        // Rare code collision safeguard: keep Stage 1 pointer exact
+        await api(`/api/studies/${encodeURIComponent(createdData.code)}`, { method: "PATCH", body: JSON.stringify({ is_open: true }) }).catch(() => {});
+      }
+    } else {
+      const payload = evalTab === "one"
+        ? { code: `IND-${raw.replace(/\s+/g,"-")}`, title: `Evaluación ${raw}`, institution, purpose: "clinica", show_results: false, project_id, instrument_id: stage1Inst }
+        : { code: raw, title: raw, institution, purpose: basePurpose, show_results: baseShowRes, project_id, instrument_id: stage1Inst };
+      createdData = await api("/api/studies", { method: "POST", body: JSON.stringify(payload) });
     }
 
-    const payload = evalTab === "one"
-      ? { code: `IND-${raw.replace(/\s+/g,"-")}`, title: `Evaluación ${raw}`, institution, purpose: "clinica", show_results: false, project_id, instrument_id, next_study_code, next_instrument_id }
-      : { code: raw, title: raw, institution, purpose: basePurpose, show_results: baseShowRes, project_id, instrument_id, next_study_code, next_instrument_id };
-    const data = await api("/api/studies", { method: "POST", body: JSON.stringify(payload) });
+    const data = createdData;
     const cleanPid = evalTab === "one" ? data.code.replace(/^IND-/i, "") : "";
     const partUrl = evalTab === "one"
       ? `${im.base}?estudio=${encodeURIComponent(data.code)}&pid=${encodeURIComponent(cleanPid)}${im.modeParam}`
       : `${im.base}?estudio=${encodeURIComponent(data.code)}${im.modeParam}`;
     const panelUrl = `${im.base}?panel=${encodeURIComponent(data.code)}`;
-    const inviteName = fam === "battery" && s2Meta ? `Batería (${im.name} + ${s2Meta.name})` : im.name;
+    const inviteName = fam === "battery" && s2Meta ? `${im.name} + ${s2Meta.name}` : im.name;
     const inviteDur = fam === "battery" ? "10–13 min" : im.dur;
     const waUrl = `https://wa.me/?text=${encodeURIComponent(`Hola, te comparto el enlace para completar la evaluación de ${inviteName} (${inviteDur}, confidencial y anónima): ${partUrl}`)}`;
     document.getElementById("evCreatedUrl").textContent = partUrl;
     document.getElementById("evReadyTitle").textContent = data.title || raw;
     const actsEl = document.getElementById("evReadyActions");
     const batteryReadyNote = fam === "battery" && next_study_code && s2Meta
-      ? `<div style="background:var(--ok-soft);border:1px solid #99F6E4;color:#115E59;border-radius:8px;padding:0.55rem 0.7rem;font-size:0.78rem;line-height:1.45;text-align:left;margin-bottom:0.2rem;"><strong>Batería 2 etapas conectada (${esc(data.code)} → ${esc(next_study_code)}):</strong> comparte un solo enlace y el participante pasará automáticamente a ${esc(s2Meta.name)} al finalizar.</div>`
+      ? `<div style="background:var(--ok-soft);border:1px solid #99F6E4;color:#115E59;border-radius:8px;padding:0.55rem 0.7rem;font-size:0.78rem;line-height:1.45;text-align:left;margin-bottom:0.2rem;"><strong>2 tests unidos (${esc(im.tag)} → ${esc(s2Meta.tag)}):</strong> al terminar el primero, la persona sigue automáticamente al segundo con el mismo código.</div>`
       : "";
     if (evalTab === "one") {
       actsEl.innerHTML = `
@@ -2454,7 +2611,8 @@ async function createSuiteStudy() {
   } catch (e) {
     err.textContent = e.message;
   } finally {
-    btn.disabled = false; btn.textContent = "Crear enlace";
+    btn.disabled = false;
+    syncBatteryPayButton();
   }
 }
 
@@ -2596,7 +2754,7 @@ async function saveWorkspaceConfig(btn) {
     });
     clearMeCache();
     await loadMe();
-    showToast(brandName ? "Ajustes guardados y sincronizados" : "Guardado · Membrete vacío (formato neutro)");
+    showToast(brandName ? "Cambios guardados" : "Guardado sin nombre de centro");
   } catch (e) {
     if (err) err.textContent = e.message || "No se pudieron guardar los cambios.";
   } finally { btn.disabled = false; }
@@ -2657,19 +2815,32 @@ function openRowMenu(ev, code) {
   document.activeElement?.blur?.();
   const s = (state?.studies || []).find(x => x.code === code);
   if (!s) return;
+  const s2 = s.next_study_code ? (state?.studies || []).find(x => x.code === s.next_study_code) : null;
   const im = instMeta(s.instrument_id);
+  const im2 = s2 ? instMeta(s2.instrument_id) : null;
   const isInd = /^IND-/i.test(s.code);
   const pid = isInd ? s.code.replace(/^IND-/i, "") : "";
   const partUrl = isInd
-    ? `${im.base}?estudio=${encodeURIComponent(s.code)}&pid=${encodeURIComponent(pid)}`
-    : `${im.base}?estudio=${encodeURIComponent(s.code)}`;
+    ? `${im.base}?estudio=${encodeURIComponent(s.code)}&pid=${encodeURIComponent(pid)}${im.modeParam}`
+    : `${im.base}?estudio=${encodeURIComponent(s.code)}${im.modeParam}`;
   const panelUrl = `${im.base}?panel=${encodeURIComponent(s.code)}`;
-  const waUrl = `https://wa.me/?text=${encodeURIComponent(`Hola, te comparto el enlace para completar la evaluación de ${im.name} (${im.dur}, confidencial y anónima): ${partUrl}`)}`;
+  const panel2Url = s2 && im2 ? `${im2.base}?panel=${encodeURIComponent(s2.code)}` : "";
+  const inviteName = s2 && im2 ? `${im.name} + ${im2.name}` : im.name;
+  const inviteDur = s2 ? "10–13 min" : im.dur;
+  const waUrl = `https://wa.me/?text=${encodeURIComponent(`Hola, te comparto el enlace para completar la evaluación de ${inviteName} (${inviteDur}, confidencial y anónima): ${partUrl}`)}`;
   const m = document.getElementById("rowCtxMenu");
   const nTot = s.total_n || 0;
+  const isPaid = s.tier === "pro" || s.tier === "study_pass" || hasProPlan();
+  const expandBtn = (!isInd && !isPaid)
+    ? `<button type="button" class="ctx-item" onclick="closeRowMenu();openAppPaywall('study_cap',{studyCode:'${esc(s.code)}',studyTitle:'${esc(s.title)}',totalN:${nTot},maxRows:${s.max_export_rows || 200}})">Ampliar a 500 personas ($29)</button>`
+    : "";
+  const batLinks = s2 && im2
+    ? `<a class="ctx-item" href="${panelUrl}">Ver Parte 1 (${esc(im.tag)})</a><a class="ctx-item" href="${panel2Url}">Ver Parte 2 (${esc(im2.tag)})</a>`
+    : `<a class="ctx-item" href="${panelUrl}">${nTot > 0 ? "Ver resultados" : "Ver estado"}</a>`;
   m.innerHTML = `
-    <a class="ctx-item" href="${panelUrl}">${nTot > 0 ? "Ver resultados" : "Ver estado"}</a>
+    ${batLinks}
     <a class="ctx-item" href="${waUrl}" target="_blank" rel="noopener noreferrer" onclick="closeRowMenu()">Enviar test por WhatsApp</a>
+    ${expandBtn}
     <button type="button" class="ctx-item" onclick="closeRowMenu();openEditEvalModal('${esc(s.code)}')">Editar nombre y ajustes</button>
     <button type="button" class="ctx-item" onclick="closeRowMenu();quickToggleOpen('${esc(s.code)}', ${s.is_open ? 'false' : 'true'})">${s.is_open ? "Cerrar enlace" : "Reabrir enlace"}</button>
     <div class="ctx-sep"></div>
@@ -2677,7 +2848,7 @@ function openRowMenu(ev, code) {
   `;
   const r = ev.currentTarget.getBoundingClientRect();
   m.classList.add("open");
-  const mw = m.offsetWidth || 215, mh = m.offsetHeight || 190;
+  const mw = m.offsetWidth || 220, mh = m.offsetHeight || 210;
   const left = Math.max(10, Math.min(window.innerWidth - mw - 10, r.right - mw));
   const top = (r.bottom + mh + 12 > window.innerHeight) ? Math.max(10, r.top - mh - 6) : r.bottom + 6;
   m.style.left = `${left}px`;
@@ -2710,13 +2881,27 @@ async function saveEvalEdits(btn) {
       is_open: document.getElementById("edOpen").value === "1",
       show_results: document.getElementById("edShow").value === "1"
     };
-    await api(`/api/studies/${encodeURIComponent(editingCode)}`, { method: "PATCH", body: JSON.stringify(patch) });
     const sObj = (state?.studies || []).find(x => x.code === editingCode);
+    const reqs = [api(`/api/studies/${encodeURIComponent(editingCode)}`, { method: "PATCH", body: JSON.stringify(patch) })];
+    if (sObj && sObj.next_study_code) {
+      const p2Patch = { ...patch, title: `${title} (Parte 2)` };
+      reqs.push(api(`/api/studies/${encodeURIComponent(sObj.next_study_code)}`, { method: "PATCH", body: JSON.stringify(p2Patch) }).catch(() => {}));
+    }
+    await Promise.all(reqs);
     if (sObj) {
       sObj.title = patch.title;
       sObj.project_id = patch.project_id;
       sObj.is_open = patch.is_open ? 1 : 0;
       sObj.show_results = patch.show_results ? 1 : 0;
+      if (sObj.next_study_code) {
+        const s2 = (state?.studies || []).find(x => x.code === sObj.next_study_code);
+        if (s2) {
+          s2.title = `${title} (Parte 2)`;
+          s2.project_id = patch.project_id;
+          s2.is_open = patch.is_open ? 1 : 0;
+          s2.show_results = patch.show_results ? 1 : 0;
+        }
+      }
       saveMeCache();
     }
     closeModal("editEvalModal");
@@ -2728,12 +2913,20 @@ async function saveEvalEdits(btn) {
 
 async function quickToggleOpen(code, nextOpen) {
   try {
-    await api(`/api/studies/${encodeURIComponent(code)}`, {
-      method: "PATCH",
-      body: JSON.stringify({ is_open: nextOpen })
-    });
     const sObj = (state?.studies || []).find(x => x.code === code);
-    if (sObj) { sObj.is_open = nextOpen ? 1 : 0; saveMeCache(); }
+    const reqs = [api(`/api/studies/${encodeURIComponent(code)}`, { method: "PATCH", body: JSON.stringify({ is_open: nextOpen }) })];
+    if (sObj && sObj.next_study_code) {
+      reqs.push(api(`/api/studies/${encodeURIComponent(sObj.next_study_code)}`, { method: "PATCH", body: JSON.stringify({ is_open: nextOpen }) }).catch(() => {}));
+    }
+    await Promise.all(reqs);
+    if (sObj) {
+      sObj.is_open = nextOpen ? 1 : 0;
+      if (sObj.next_study_code) {
+        const s2 = (state?.studies || []).find(x => x.code === sObj.next_study_code);
+        if (s2) s2.is_open = nextOpen ? 1 : 0;
+      }
+      saveMeCache();
+    }
     renderMain();
     showToast(nextOpen ? "Enlace reabierto" : "Enlace cerrado");
   } catch (e) { showToast(e.message || "Error al actualizar", true); }
@@ -2741,16 +2934,21 @@ async function quickToggleOpen(code, nextOpen) {
 
 async function quickDeleteEval(code) {
   const sObj = (state?.studies || []).find(x => x.code === code);
+  const s2Code = sObj?.next_study_code || null;
   const ok = await appConfirm({
     title: "Eliminar evaluación",
-    message: `Se eliminará "${sObj?.title || code}" junto con sus respuestas. Esta acción no se puede deshacer.`,
+    message: s2Code
+      ? `Se eliminará "${sObj?.title || code}" (ambos tests unidos) junto con sus respuestas. Esta acción no se puede deshacer.`
+      : `Se eliminará "${sObj?.title || code}" junto con sus respuestas. Esta acción no se puede deshacer.`,
     okText: "Eliminar",
     danger: true
   });
   if (!ok) return;
   try {
-    await api(`/api/studies/${encodeURIComponent(code)}`, { method: "DELETE" });
-    if (state) { state.studies = (state.studies || []).filter(x => x.code !== code); saveMeCache(); }
+    const reqs = [api(`/api/studies/${encodeURIComponent(code)}`, { method: "DELETE" })];
+    if (s2Code) reqs.push(api(`/api/studies/${encodeURIComponent(s2Code)}`, { method: "DELETE" }).catch(() => {}));
+    await Promise.all(reqs);
+    if (state) { state.studies = (state.studies || []).filter(x => x.code !== code && x.code !== s2Code); saveMeCache(); }
     renderMain();
     showToast("Evaluación eliminada");
   } catch (e) { showToast(e.message || "No se pudo eliminar", true); }
@@ -2759,17 +2957,22 @@ async function quickDeleteEval(code) {
 async function deleteEvalFromModal(btn) {
   if (!editingCode) return;
   const sObj = (state?.studies || []).find(x => x.code === editingCode);
+  const s2Code = sObj?.next_study_code || null;
   const ok = await appConfirm({
     title: "Eliminar evaluación",
-    message: `Se eliminará "${sObj?.title || editingCode}" junto con sus respuestas. Esta acción no se puede deshacer.`,
+    message: s2Code
+      ? `Se eliminará "${sObj?.title || editingCode}" (ambos tests unidos) junto con sus respuestas. Esta acción no se puede deshacer.`
+      : `Se eliminará "${sObj?.title || editingCode}" junto con sus respuestas. Esta acción no se puede deshacer.`,
     okText: "Eliminar",
     danger: true
   });
   if (!ok) return;
   btn.disabled = true;
   try {
-    await api(`/api/studies/${encodeURIComponent(editingCode)}`, { method: "DELETE" });
-    if (state) { state.studies = (state.studies || []).filter(x => x.code !== editingCode); saveMeCache(); }
+    const reqs = [api(`/api/studies/${encodeURIComponent(editingCode)}`, { method: "DELETE" })];
+    if (s2Code) reqs.push(api(`/api/studies/${encodeURIComponent(s2Code)}`, { method: "DELETE" }).catch(() => {}));
+    await Promise.all(reqs);
+    if (state) { state.studies = (state.studies || []).filter(x => x.code !== editingCode && x.code !== s2Code); saveMeCache(); }
     closeModal("editEvalModal");
     renderMain();
     showToast("Evaluación eliminada");

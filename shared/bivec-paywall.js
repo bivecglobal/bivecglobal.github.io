@@ -1,0 +1,694 @@
+(function (global) {
+  "use strict";
+
+  const API_BASE = "https://api.somosbivec.com";
+  const SVG_LOCK = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
+  const SVG_CHECK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+
+  let _cfgCache = null;
+  let _cfgPromise = null;
+  let _paddleInitializedToken = null;
+  let _ctx = null;
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function injectStyles() {
+    if (document.getElementById("bpw-styles")) return;
+    const st = document.createElement("style");
+    st.id = "bpw-styles";
+    st.textContent = `
+      .bpw-bg{position:fixed;inset:0;background:rgba(15,23,42,.56);backdrop-filter:blur(3px);z-index:10050;display:none;align-items:center;justify-content:center;padding:1rem;}
+      .bpw-bg.open{display:flex;}
+      .bpw-bg.bpw-behind{z-index:900;opacity:.25;pointer-events:none;}
+      .bpw-card{width:100%;max-width:440px;background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 24px 60px rgba(15,23,42,.24);padding:1.35rem 1.4rem;color:#0F172A;font-family:inherit;position:relative;max-height:92vh;overflow-y:auto;}
+      .bpw-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem;margin-bottom:.65rem;}
+      .bpw-badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.71rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#142B47;background:#EEF2F7;padding:.24rem .6rem;border-radius:999px;}
+      .bpw-x{background:none;border:none;color:#64748B;cursor:pointer;width:32px;height:32px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:1.25rem;line-height:1;flex-shrink:0;}
+      .bpw-x:hover{background:#F1F5F9;color:#0F172A;}
+      .bpw-h{font-size:1.12rem;font-weight:700;line-height:1.28;color:#0F172A;margin:0 0 .3rem;}
+      .bpw-price-row{display:flex;align-items:baseline;gap:.45rem;margin:.35rem 0 .8rem;}
+      .bpw-price{font-size:1.55rem;font-weight:800;color:#142B47;letter-spacing:-.02em;}
+      .bpw-term{font-size:.81rem;color:#64748B;font-weight:500;}
+      .bpw-target{display:flex;align-items:center;gap:.45rem;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:9px;padding:.5rem .7rem;font-size:.79rem;color:#334155;margin-bottom:.85rem;}
+      .bpw-target strong{color:#0F172A;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+      .bpw-list{list-style:none;margin:0 0 1.05rem;padding:0;display:flex;flex-direction:column;gap:.5rem;}
+      .bpw-list li{display:flex;align-items:flex-start;gap:.5rem;font-size:.84rem;line-height:1.4;color:#1E293B;}
+      .bpw-list li svg{color:#0F766E;flex-shrink:0;margin-top:2px;}
+      .bpw-btn{width:100%;min-height:44px;border-radius:10px;border:1px solid transparent;font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;padding:.65rem 1rem;transition:background .15s,border-color .15s,opacity .15s;}
+      .bpw-btn-primary{background:#142B47;color:#fff;}
+      .bpw-btn-primary:hover{background:#0F2138;}
+      .bpw-btn-primary:disabled{opacity:.6;cursor:wait;}
+      .bpw-btn-ghost{background:#fff;color:#142B47;border-color:#CBD5E1;margin-top:.55rem;}
+      .bpw-btn-ghost:hover{background:#F8FAFC;border-color:#94A3B8;}
+      .bpw-switch{margin-top:.75rem;text-align:center;font-size:.78rem;color:#475569;}
+      .bpw-link{background:none;border:none;padding:0;color:#142B47;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
+      .bpw-trust{margin-top:.65rem;text-align:center;font-size:.73rem;color:#64748B;}
+      .bpw-box{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:.85rem;margin-top:.75rem;}
+      .bpw-field{margin-bottom:.6rem;}
+      .bpw-field label{display:block;font-size:.75rem;font-weight:600;color:#334155;margin-bottom:.25rem;}
+      .bpw-field input{width:100%;box-sizing:border-box;min-height:38px;border:1px solid #CBD5E1;border-radius:8px;padding:.45rem .65rem;font:inherit;font-size:.84rem;background:#fff;color:#0F172A;}
+      .bpw-err{background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;border-radius:8px;padding:.5rem .7rem;font-size:.78rem;margin-bottom:.75rem;}
+      .bpw-ok{text-align:center;padding:1.1rem .5rem;}
+      .bpw-ok-ic{width:44px;height:44px;border-radius:999px;background:#ECFDF5;color:#0F766E;display:inline-flex;align-items:center;justify-content:center;margin-bottom:.6rem;}
+      @media(max-width:600px){
+        .bpw-bg{padding:0;align-items:flex-end;}
+        .bpw-card{border-radius:18px 18px 0 0;max-width:100%;padding:1.15rem 1.15rem calc(1.25rem + env(safe-area-inset-bottom,0px));}
+      }
+    `;
+    document.head.appendChild(st);
+  }
+
+  function ensureModal() {
+    injectStyles();
+    let bg = document.getElementById("bivecPaywallModal");
+    if (bg) return bg;
+    bg = document.createElement("div");
+    bg.id = "bivecPaywallModal";
+    bg.className = "bpw-bg";
+    bg.setAttribute("role", "dialog");
+    bg.setAttribute("aria-modal", "true");
+    bg.innerHTML = '<div class="bpw-card" id="bivecPaywallCard"></div>';
+    bg.addEventListener("click", function (e) {
+      if (e.target === bg && !_ctx?.busy) close();
+    });
+    document.body.appendChild(bg);
+    return bg;
+  }
+
+  async function getBillingConfig(force) {
+    if (_cfgCache && !force) return _cfgCache;
+    if (_cfgPromise && !force) return _cfgPromise;
+    _cfgPromise = fetch(`${API_BASE}/api/billing/config`, { cache: "no-store" })
+      .then(r => r.json())
+      .then(d => { _cfgCache = d; return d; })
+      .catch(() => ({ ok: false, enabled: false, environment: "production" }));
+    return _cfgPromise;
+  }
+
+  function loadPaddleJs() {
+    if (global.Paddle) return Promise.resolve(global.Paddle);
+    return new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "https://cdn.paddle.com/paddle/v2/paddle.js";
+      s.async = true;
+      s.onload = () => resolve(global.Paddle);
+      s.onerror = () => reject(new Error("No se pudo conectar con la pasarela de pago."));
+      document.head.appendChild(s);
+    });
+  }
+
+  function getSessionToken() {
+    try { return localStorage.getItem("bivec:session") || ""; } catch (e) { return ""; }
+  }
+
+  function getActiveAuthToken() {
+    if (_ctx?.authToken) return _ctx.authToken;
+    return getSessionToken();
+  }
+
+  function planSpec(planKey) {
+    const c = _ctx || {};
+    const totalN = Number(c.totalN || 0);
+    if (planKey === "study_pass") {
+      if (c.trigger === "study_zip") {
+        return {
+          badge: "Este estudio · Pago único",
+          title: totalN > 0 ? `Descargar ${totalN} PDFs individuales (.zip)` : "Descargar todos los PDFs (.zip)",
+          price: "$29",
+          term: "pago único · solo este estudio",
+          cta: totalN > 0 ? `Bajar los ${totalN} ($29)` : "Activar este estudio ($29)",
+          bullets: [
+            totalN > 0 ? `Los ${totalN} informes PDF en 1 clic` : "Todos los informes individuales en 1 clic",
+            "Amplía este estudio hasta 500 personas",
+            "Tu logo en los PDFs de este estudio (sin marca BIVEC)"
+          ],
+          switchLabel: "¿Evalúas todo el año? Ver Pro anual ($149/año)",
+          switchTo: "pro_annual"
+        };
+      }
+      if (c.trigger === "battery_chain") {
+        return {
+          badge: "Este estudio · Pago único",
+          title: "Aplicar 2 tests seguidos en 1 enlace",
+          price: "$29",
+          term: "pago único · 1 estudio de hasta 500",
+          cta: "Activar 2 tests seguidos ($29)",
+          bullets: [
+            "Envías 1 enlace · Recibes 2 informes vinculados",
+            "Hasta 500 personas + descarga total en .zip",
+            "Tu logo en cada PDF (sin marca BIVEC)"
+          ],
+          switchLabel: "¿Aplicas varios al año? Ver Pro anual ($149/año)",
+          switchTo: "pro_annual"
+        };
+      }
+      if (c.trigger === "pre_create_cap") {
+        return {
+          badge: "Este estudio · Pago único",
+          title: "Evaluar más de 200 personas",
+          price: "$29",
+          term: "pago único · hasta 500 en 1 estudio",
+          cta: "Activar cupo de 500 ($29)",
+          bullets: [
+            "Hasta 500 respuestas en este estudio",
+            "Todos los PDFs individuales en 1 clic (.zip)",
+            "Tu logo en cada PDF (sin marca BIVEC)"
+          ],
+          switchLabel: "¿Necesitas hasta 2.000 por grupo? Ver Pro anual ($149/año)",
+          switchTo: "pro_annual"
+        };
+      }
+      return {
+        badge: "Este estudio · Pago único",
+        title: "Ampliar este estudio hasta 500 personas",
+        price: "$29",
+        term: "pago único · conserva tus respuestas",
+        cta: "Ampliar este estudio ($29)",
+        bullets: [
+          totalN > 0 ? `Conserva tus ${totalN} respuestas y sube el cupo a 500` : "Sube el cupo de 200 a 500 personas",
+          "1 PDF individual por evaluado en 1 clic (.zip)",
+          "Tu logo en los PDFs (sin marca BIVEC)"
+        ],
+        switchLabel: "¿Evalúas todo el año? Ver Pro anual ($149/año)",
+        switchTo: "pro_annual"
+      };
+    }
+
+    // pro_annual
+    let title = "Todos tus estudios sin límites";
+    if (c.trigger === "report_logo") title = "Tu logo en todos tus PDFs";
+    else if (c.trigger === "team_workspace") title = "Crear espacios de equipo";
+    else if (c.trigger === "battery_chain") title = "2 tests seguidos en todos tus estudios";
+    else if (c.trigger === "account_plan") title = "BIVEC Pro anual";
+
+    return {
+      badge: "Todos tus estudios · Anual",
+      title,
+      price: "$149",
+      term: "/ año · estudios ilimitados",
+      cta: "Activar Pro anual ($149/año)",
+      bullets: [
+        "Hasta 2.000 personas por grupo · Estudios ilimitados",
+        "Tu logo en todos tus PDFs (sin marca BIVEC)",
+        "2 tests seguidos + todos los PDFs en .zip + espacios de equipo",
+        "Todos los tests futuros incluidos"
+      ],
+      switchLabel: c.defaultPlan === "study_pass"
+        ? "← Volver a Este estudio ($29 pago único)"
+        : (c.studyCode ? "¿Solo 1 estudio? Activa Este estudio ($29)" : ""),
+      switchTo: c.defaultPlan === "study_pass" || c.studyCode ? "study_pass" : ""
+    };
+  }
+
+  function render() {
+    if (!_ctx) return;
+    const card = document.getElementById("bivecPaywallCard");
+    if (!card) return;
+
+    if (_ctx.view === "pro_active") {
+      card.innerHTML = `
+        <div class="bpw-top">
+          <span class="bpw-badge" style="background:#ECFDF5;color:#0F766E;">${SVG_CHECK} Pro activo</span>
+          <button type="button" class="bpw-x" onclick="BivecPaywall.close()" aria-label="Cerrar">&times;</button>
+        </div>
+        <h3 class="bpw-h">Tu espacio tiene BIVEC Pro activo</h3>
+        <div class="bpw-target"><span>Espacio:</span><strong>${esc(_ctx.workspaceName || "Mi espacio")}</strong></div>
+        <ul class="bpw-list">
+          <li>${SVG_CHECK}<span>Hasta 2.000 personas por grupo en estudios ilimitados</span></li>
+          <li>${SVG_CHECK}<span>Tu logo guardado en todos tus PDFs (sin marca BIVEC)</span></li>
+          <li>${SVG_CHECK}<span>2 tests seguidos, descargas .zip completas y espacios de equipo</span></li>
+        </ul>
+        <button type="button" class="bpw-btn bpw-btn-primary" onclick="BivecPaywall.close()">Entendido</button>
+        <div class="bpw-trust">¿Necesitas factura o ayuda? Escríbenos a somosbivec@gmail.com</div>
+      `;
+      return;
+    }
+
+    if (_ctx.view === "activating") {
+      card.innerHTML = `
+        <div class="bpw-ok">
+          <div class="bpw-ok-ic">${SVG_CHECK}</div>
+          <h3 class="bpw-h">Confirmando tu pago...</h3>
+          <p style="font-size:.84rem;color:#475569;margin:.3rem 0 0;">Estamos activando tu acceso automáticamente. Esto toma un par de segundos.</p>
+        </div>
+      `;
+      return;
+    }
+
+    if (_ctx.view === "unlocked") {
+      card.innerHTML = `
+        <div class="bpw-ok">
+          <div class="bpw-ok-ic">${SVG_CHECK}</div>
+          <h3 class="bpw-h">¡Listo, ya está activo!</h3>
+          <p style="font-size:.84rem;color:#475569;margin:.3rem 0 0;">Actualizando tus opciones ahora...</p>
+        </div>
+      `;
+      return;
+    }
+
+    if (_ctx.view === "request_sent") {
+      card.innerHTML = `
+        <div class="bpw-ok">
+          <div class="bpw-ok-ic">${SVG_CHECK}</div>
+          <h3 class="bpw-h">Solicitud recibida</h3>
+          <p style="font-size:.84rem;color:#334155;margin:.35rem 0 .75rem;">
+            Código de seguimiento: <strong>${esc(_ctx.requestCode || "")}</strong>.<br>
+            Te enviamos el enlace de pago directo a <strong>${esc(_ctx.reqEmail || "")}</strong> para activarlo en minutos.
+          </p>
+          <button type="button" class="bpw-btn bpw-btn-primary" onclick="BivecPaywall.close()">Continuar</button>
+        </div>
+      `;
+      return;
+    }
+
+    if (_ctx.view === "request_form") {
+      const targetTxt = _ctx.activePlan === "study_pass"
+        ? `Este estudio ($29 · hasta 500 personas)`
+        : `Pro anual ($149/año · hasta 2.000 por grupo)`;
+      card.innerHTML = `
+        <div class="bpw-top">
+          <span class="bpw-badge">${SVG_LOCK} Activación directa</span>
+          <button type="button" class="bpw-x" onclick="BivecPaywall.close()" aria-label="Cerrar">&times;</button>
+        </div>
+        <h3 class="bpw-h">Activar ${esc(targetTxt)}</h3>
+        <p style="font-size:.82rem;color:#475569;margin:0 0 .85rem;line-height:1.45;">
+          El pago automático con tarjeta estará disponible muy pronto. Déjanos tu correo para enviarte el enlace de pago hoy mismo y activarlo en minutos.
+        </p>
+        ${_ctx.error ? `<div class="bpw-err">${esc(_ctx.error)}</div>` : ""}
+        <div class="bpw-field">
+          <label for="bpwReqEmail">Tu correo electrónico</label>
+          <input id="bpwReqEmail" type="email" placeholder="nombre@institucion.com" value="${esc(_ctx.reqEmail || _ctx.userEmail || "")}">
+        </div>
+        <div class="bpw-field">
+          <label for="bpwReqOrg">Nombre, clínica, colegio o empresa</label>
+          <input id="bpwReqOrg" type="text" placeholder="Ej. Consultorio Norte / UCE" value="${esc(_ctx.reqOrg || _ctx.workspaceName || _ctx.studyTitle || "")}">
+        </div>
+        <button type="button" class="bpw-btn bpw-btn-primary" id="bpwReqBtn" onclick="BivecPaywall._submitManualRequest()">Enviar solicitud rápida</button>
+        <button type="button" class="bpw-btn bpw-btn-ghost" onclick="BivecPaywall._backToOffer()">← Volver</button>
+      `;
+      return;
+    }
+
+    if (_ctx.view === "guest_auth") {
+      card.innerHTML = `
+        <div class="bpw-top">
+          <span class="bpw-badge">${SVG_LOCK} Último paso (10 s)</span>
+          <button type="button" class="bpw-x" onclick="BivecPaywall.close()" aria-label="Cerrar">&times;</button>
+        </div>
+        <h3 class="bpw-h">Crea o abre tu cuenta para guardar tu Pro anual</h3>
+        <p style="font-size:.82rem;color:#475569;margin:0 0 .8rem;line-height:1.45;">
+          El plan Pro anual ($149/año) se guarda en tu cuenta para que funcione en todos tus estudios y dispositivos.
+        </p>
+        ${_ctx.error ? `<div class="bpw-err">${esc(_ctx.error)}</div>` : ""}
+        <div class="bpw-field">
+          <label for="bpwAuthEmail">Correo electrónico</label>
+          <input id="bpwAuthEmail" type="email" placeholder="tu@correo.com" value="${esc(_ctx.authEmail || "")}">
+        </div>
+        <div class="bpw-field">
+          <label for="bpwAuthPw">Contraseña (mín. 8 caracteres)</label>
+          <input id="bpwAuthPw" type="password" placeholder="••••••••">
+        </div>
+        <button type="button" class="bpw-btn bpw-btn-primary" id="bpwAuthBtn" onclick="BivecPaywall._submitGuestAuth()">Continuar al pago →</button>
+        <button type="button" class="bpw-btn bpw-btn-ghost" onclick="BivecPaywall._backToOffer()">← Volver</button>
+      `;
+      return;
+    }
+
+    // Default: contextual offer view
+    const spec = planSpec(_ctx.activePlan);
+    const hasStudyTarget = _ctx.activePlan === "study_pass" && _ctx.studyCode;
+    const targetLabel = hasStudyTarget ? "Estudio:" : "Espacio:";
+    const targetValue = hasStudyTarget
+      ? (_ctx.studyTitle ? `${_ctx.studyTitle} (${_ctx.studyCode})` : _ctx.studyCode)
+      : (_ctx.workspaceName || "Mi espacio");
+
+    const sampleBtnHtml = (_ctx.trigger === "study_zip" && _ctx.activePlan === "study_pass" && typeof _ctx.onSampleZip === "function" && Number(_ctx.totalN || 0) > 5)
+      ? `<button type="button" class="bpw-btn bpw-btn-ghost" onclick="BivecPaywall._runSampleZip()">Probar 5 PDFs gratis</button>`
+      : "";
+
+    const switchHtml = spec.switchLabel && spec.switchTo
+      ? `<div class="bpw-switch"><button type="button" class="bpw-link" onclick="BivecPaywall._switchPlan('${spec.switchTo}')">${esc(spec.switchLabel)}</button></div>`
+      : "";
+
+    card.innerHTML = `
+      <div class="bpw-top">
+        <span class="bpw-badge">${SVG_LOCK} ${esc(spec.badge)}</span>
+        <button type="button" class="bpw-x" onclick="BivecPaywall.close()" aria-label="Cerrar">&times;</button>
+      </div>
+      <h3 class="bpw-h">${esc(spec.title)}</h3>
+      <div class="bpw-price-row">
+        <span class="bpw-price">${esc(spec.price)}</span>
+        <span class="bpw-term">${esc(spec.term)}</span>
+      </div>
+      <div class="bpw-target"><span>${esc(targetLabel)}</span><strong>${esc(targetValue)}</strong></div>
+      ${_ctx.error ? `<div class="bpw-err">${esc(_ctx.error)}</div>` : ""}
+      <ul class="bpw-list">
+        ${spec.bullets.map(b => `<li>${SVG_CHECK}<span>${esc(b)}</span></li>`).join("")}
+      </ul>
+      <button type="button" class="bpw-btn bpw-btn-primary" id="bpwPayBtn" onclick="BivecPaywall._startCheckout()">${esc(spec.cta)}</button>
+      ${sampleBtnHtml}
+      ${switchHtml}
+      <div class="bpw-trust">Garantía de reembolso de 14 días · Cancelas cuando quieras</div>
+    `;
+  }
+
+  async function _startCheckout() {
+    if (!_ctx || _ctx.busy) return;
+    _ctx.error = "";
+    const btn = document.getElementById("bpwPayBtn");
+    if (btn) { btn.disabled = true; btn.textContent = "Preparando pago..."; }
+    _ctx.busy = true;
+
+    try {
+      const cfg = await getBillingConfig(false);
+      if (!cfg?.enabled) {
+        _ctx.busy = false;
+        _ctx.view = "request_form";
+        render();
+        return;
+      }
+
+      // If Pro Anual or Workspace study credit is chosen without a logged-in account, authenticate in-place first
+      const needsSession = _ctx.activePlan === "pro_annual" || (_ctx.activePlan === "study_pass" && !_ctx.studyCode);
+      if (needsSession && !getSessionToken()) {
+        _ctx.busy = false;
+        _ctx.view = "guest_auth";
+        render();
+        return;
+      }
+
+      const token = needsSession ? getSessionToken() : getActiveAuthToken();
+      const resp = await fetch(`${API_BASE}/api/billing/checkout-context`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { "Authorization": `Bearer ${token}` } : {})
+        },
+        body: JSON.stringify({
+          plan: _ctx.activePlan,
+          study_code: _ctx.studyCode || "",
+          workspace_id: _ctx.workspaceId || "",
+          trigger: _ctx.trigger || "unknown"
+        })
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (resp.status === 401 && data.require_auth) {
+        _ctx.busy = false;
+        _ctx.view = "guest_auth";
+        render();
+        return;
+      }
+      if (!resp.ok) throw new Error(data.error || "No se pudo iniciar el pago.");
+
+      if (data.already_active) {
+        _ctx.busy = false;
+        await handleUnlockSuccess(data);
+        return;
+      }
+
+      const Paddle = await loadPaddleJs();
+      if (_paddleInitializedToken !== cfg.client_token) {
+        if (cfg.environment === "sandbox" && Paddle.Environment) {
+          Paddle.Environment.set("sandbox");
+        }
+        Paddle.Initialize({
+          token: cfg.client_token,
+          eventCallback: function (ev) {
+            if (!ev) return;
+            if (ev.name === "checkout.loaded") {
+              document.getElementById("bivecPaywallModal")?.classList.add("bpw-behind");
+            } else if (ev.name === "checkout.closed") {
+              document.getElementById("bivecPaywallModal")?.classList.remove("bpw-behind");
+              if (_ctx && _ctx.view !== "activating" && _ctx.view !== "unlocked") {
+                _ctx.busy = false;
+                render();
+              }
+            } else if (ev.name === "checkout.completed") {
+              document.getElementById("bivecPaywallModal")?.classList.remove("bpw-behind");
+              const txId = ev?.data?.transaction_id || "";
+              _ctx.view = "activating";
+              _ctx.busy = true;
+              render();
+              pollActivation(txId, data.custom_data?.target_scope === "study_credit");
+            }
+          }
+        });
+        _paddleInitializedToken = cfg.client_token;
+      }
+
+      Paddle.Checkout.open({
+        items: [{ priceId: data.price_id, quantity: 1 }],
+        customer: data.customer,
+        customData: data.custom_data,
+        settings: {
+          displayMode: "overlay",
+          theme: "light",
+          locale: "es",
+          allowLogout: false
+        }
+      });
+    } catch (err) {
+      _ctx.busy = false;
+      _ctx.error = err?.message || "No se pudo abrir el pago.";
+      render();
+    }
+  }
+
+  async function pollActivation(txId, isCredit) {
+    const delays = [0, 800, 1500, 2500, 4000, 6000, 8000];
+    const token = getActiveAuthToken();
+    for (let i = 0; i < delays.length; i++) {
+      if (delays[i] > 0) await new Promise(r => setTimeout(r, delays[i]));
+      try {
+        const qs = new URLSearchParams();
+        if (txId) qs.set("tx_id", txId);
+        if (_ctx?.studyCode && _ctx.activePlan === "study_pass") qs.set("study_code", _ctx.studyCode);
+        else if (_ctx?.workspaceId) qs.set("workspace_id", _ctx.workspaceId);
+        if (isCredit) qs.set("credit", "1");
+        if (i >= 3) qs.set("verify", "1");
+        const r = await fetch(`${API_BASE}/api/billing/status?${qs.toString()}`, {
+          headers: token ? { "Authorization": `Bearer ${token}` } : {},
+          cache: "no-store"
+        });
+        const d = await r.json().catch(() => ({}));
+        if (d.activated) {
+          await handleUnlockSuccess(d);
+          return;
+        }
+      } catch (e) {}
+    }
+    if (_ctx) {
+      _ctx.busy = false;
+      _ctx.view = "offer";
+      _ctx.error = "Tu pago está procesándose. Recarga en unos segundos para ver el acceso activo.";
+      render();
+    }
+  }
+
+  async function handleUnlockSuccess(res) {
+    if (!_ctx) return;
+    _ctx.view = "unlocked";
+    _ctx.busy = false;
+    render();
+    try {
+      sessionStorage.removeItem("bivec:me_cache_v1");
+      localStorage.setItem("bivec:billing_sync", JSON.stringify({
+        ts: Date.now(),
+        studyCode: _ctx.studyCode || null,
+        workspaceId: _ctx.workspaceId || null
+      }));
+    } catch (e) {}
+    try {
+      global.dispatchEvent(new CustomEvent("bivec:entitlement-unlocked", { detail: res }));
+    } catch (e) {}
+    const cb = _ctx.onUnlocked;
+    setTimeout(async () => {
+      close();
+      if (typeof cb === "function") {
+        try { await cb(res); } catch (e) {}
+      }
+    }, 850);
+  }
+
+  async function _submitManualRequest() {
+    if (!_ctx || _ctx.busy) return;
+    const email = (document.getElementById("bpwReqEmail")?.value || "").trim();
+    const org = (document.getElementById("bpwReqOrg")?.value || "").trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      _ctx.error = "Ingresa un correo válido para enviarte el enlace.";
+      render(); return;
+    }
+    if (org.length < 2) {
+      _ctx.error = "Escribe tu nombre, clínica o institución.";
+      render(); return;
+    }
+    _ctx.reqEmail = email;
+    _ctx.reqOrg = org;
+    _ctx.error = "";
+    _ctx.busy = true;
+    const btn = document.getElementById("bpwReqBtn");
+    if (btn) { btn.disabled = true; btn.textContent = "Enviando..."; }
+
+    try {
+      const token = getSessionToken();
+      const r = await fetch(`${API_BASE}/api/institutional/request`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          ...(token ? { "Authorization": `Bearer ${token}` } : {})
+        },
+        body: JSON.stringify({
+          org_name: org,
+          org_type: "clinica",
+          contact_name: org,
+          contact_email: email,
+          plan_tier: _ctx.activePlan === "study_pass" ? "evento_pro" : "institucional",
+          estimated_n: _ctx.activePlan === "study_pass" ? 500 : 2000,
+          study_code: _ctx.studyCode || undefined,
+          notes: `Solicitud inline desde ${_ctx.trigger || "app"}`
+        })
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || "No se pudo enviar la solicitud.");
+      _ctx.busy = false;
+      _ctx.requestCode = d.request_code || "BIVEC-PRO";
+      _ctx.view = "request_sent";
+      render();
+    } catch (err) {
+      _ctx.busy = false;
+      _ctx.error = err?.message || "Error al enviar.";
+      render();
+    }
+  }
+
+  async function _submitGuestAuth() {
+    if (!_ctx || _ctx.busy) return;
+    const email = (document.getElementById("bpwAuthEmail")?.value || "").trim();
+    const pw = (document.getElementById("bpwAuthPw")?.value || "");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || pw.length < 8) {
+      _ctx.error = "Ingresa un correo válido y contraseña de al menos 8 caracteres.";
+      render(); return;
+    }
+    _ctx.authEmail = email;
+    _ctx.error = "";
+    _ctx.busy = true;
+    const btn = document.getElementById("bpwAuthBtn");
+    if (btn) { btn.disabled = true; btn.textContent = "Verificando..."; }
+
+    try {
+      let r = await fetch(`${API_BASE}/api/auth/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password: pw })
+      });
+      let d = await r.json().catch(() => ({}));
+      if (r.status === 401) {
+        r = await fetch(`${API_BASE}/api/auth/register`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password: pw, name: email.split("@")[0], workspace_name: "Mi espacio" })
+        });
+        d = await r.json().catch(() => ({}));
+      }
+      if (!r.ok || !d.token) throw new Error(d.error || "No se pudo iniciar sesión.");
+      localStorage.setItem("bivec:session", d.token);
+      if (d.active_workspace?.id) _ctx.workspaceId = d.active_workspace.id;
+      if (d.active_workspace?.name) _ctx.workspaceName = d.active_workspace.name;
+      _ctx.userEmail = d.user?.email || email;
+
+      if (_ctx.studyCode && _ctx.authToken && _ctx.authToken !== d.token) {
+        await fetch(`${API_BASE}/api/studies/claim`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": `Bearer ${d.token}` },
+          body: JSON.stringify({ code: _ctx.studyCode, admin_key: _ctx.authToken })
+        }).catch(() => {});
+      }
+      _ctx.busy = false;
+      _ctx.view = "offer";
+      await _startCheckout();
+    } catch (err) {
+      _ctx.busy = false;
+      _ctx.error = err?.message || "No se pudo autenticar.";
+      render();
+    }
+  }
+
+  function _switchPlan(nextPlan) {
+    if (!_ctx) return;
+    _ctx.activePlan = nextPlan === "pro_annual" ? "pro_annual" : "study_pass";
+    _ctx.error = "";
+    render();
+  }
+
+  function _backToOffer() {
+    if (!_ctx) return;
+    _ctx.view = "offer";
+    _ctx.error = "";
+    render();
+  }
+
+  function _runSampleZip() {
+    const fn = _ctx?.onSampleZip;
+    close();
+    if (typeof fn === "function") fn();
+  }
+
+  function open(opts) {
+    const o = opts || {};
+    const trigger = o.trigger || "account_plan";
+    const studyTriggers = new Set(["study_zip", "study_cap", "battery_chain", "pre_create_cap"]);
+    const defaultPlan = studyTriggers.has(trigger) ? "study_pass" : "pro_annual";
+
+    _ctx = {
+      trigger,
+      defaultPlan,
+      activePlan: o.workspacePlan === "pro" && trigger === "account_plan" ? "pro_annual" : defaultPlan,
+      view: (trigger === "account_plan" && o.workspacePlan === "pro") ? "pro_active" : "offer",
+      studyCode: o.studyCode || "",
+      studyTitle: o.studyTitle || "",
+      totalN: Number(o.totalN || 0),
+      maxRows: Number(o.maxRows || 200),
+      workspaceId: o.workspaceId || "",
+      workspaceName: o.workspaceName || "Mi espacio",
+      workspacePlan: o.workspacePlan || "free",
+      userEmail: o.userEmail || "",
+      authToken: o.authToken || "",
+      onSampleZip: o.onSampleZip || null,
+      onUnlocked: o.onUnlocked || null,
+      busy: false,
+      error: ""
+    };
+
+    const bg = ensureModal();
+    bg.classList.remove("bpw-behind");
+    bg.classList.add("open");
+    render();
+    // Warm up billing config in background while user reads the 3 bullets
+    getBillingConfig(false).catch(() => {});
+  }
+
+  function close() {
+    const bg = document.getElementById("bivecPaywallModal");
+    if (bg) {
+      bg.classList.remove("open", "bpw-behind");
+    }
+    _ctx = null;
+  }
+
+  global.BivecPaywall = {
+    open,
+    close,
+    _startCheckout,
+    _switchPlan,
+    _backToOffer,
+    _submitManualRequest,
+    _submitGuestAuth,
+    _runSampleZip
+  };
+})(window);

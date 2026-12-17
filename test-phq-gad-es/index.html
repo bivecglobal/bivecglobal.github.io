@@ -97,6 +97,7 @@
       --ink: #0F172A;
       --muted: #475569;
       --line: #E2E8F0;
+      --line-strong: #CBD5E1;
       --accent: #142B47;
       --accent-hover: #0D1E33;
       --accent-soft: #F1F5F9;
@@ -143,8 +144,16 @@
       .h-suite-pill:hover { background: #0D1E33; }
       .h-suite-pill.signed:hover { background: #E2E8F0; }
     }
-    body.panel-mode .h-pub-link, body.report-mode .h-pub-link, body.invite-mode .h-pub-link { display: none; }
-    body.panel-mode.has-sess #headerSuiteBtn, body.report-mode.has-sess #headerSuiteBtn, body.invite-mode #headerSuiteBtn { display: none !important; }
+    body.panel-mode .h-pub-link, body.report-mode .h-pub-link, body.invite-mode .h-pub-link, body.quiz-mode .h-pub-link { display: none; }
+    body.panel-mode.has-sess #headerSuiteBtn, body.report-mode.has-sess #headerSuiteBtn, body.invite-mode #headerSuiteBtn, body.quiz-mode #headerSuiteBtn { display: none !important; }
+    .bat-stage-bar { display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:0.7rem; padding:0.3rem; background:#F1F5F9; border:1px solid var(--line); border-radius:10px; width:fit-content; max-width:100%; }
+    .bat-stage-pill { display:inline-flex; align-items:center; gap:0.4rem; padding:0.42rem 0.78rem; border-radius:7px; font-size:0.8rem; font-weight:600; color:var(--muted); text-decoration:none; transition:background 0.14s, color 0.14s; }
+    .bat-stage-pill.active { background:#fff; color:var(--accent); box-shadow:0 1px 3px rgba(15,23,42,0.08); }
+    .bat-stage-pill:not(.active):hover { color:var(--ink); background:rgba(255,255,255,0.65); }
+    .bat-alert-tag { display:inline-flex; align-items:center; padding:0.08rem 0.42rem; border-radius:999px; background:#FEE2E2; color:#991B1B; font-size:0.69rem; font-weight:700; }
+    .bat-funnel-strip { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; background:#F8FAFC; border:1px solid var(--line); border-radius:10px; padding:0.58rem 0.85rem; margin-bottom:0.75rem; font-size:0.8rem; color:var(--ink); }
+    .solo-suite-card { margin-top:1.15rem; border:1px solid #CBD5E1; background:#F8FAFC; border-radius:12px; padding:1rem 1.15rem; display:flex; flex-direction:column; gap:0.55rem; }
+    .logo-set-row { display:flex; align-items:center; gap:0.8rem; padding:0.68rem 0.78rem; border:1px dashed #CBD5E1; border-radius:10px; background:#F8FAFC; margin:0.75rem 0; }
     @media (max-width: 720px) {
       header { padding: 0 0.95rem; }
       .h-left { font-size: 0.93rem; }
@@ -756,6 +765,7 @@
   }
 </style>
   <script src="../shared/bivec-apa-citation.js" defer></script>
+  <script src="../shared/bivec-paywall.js" defer></script>
 </head>
 <body>
 <div id="bivecToast" class="toast-pill no-print" role="status" aria-live="polite"></div>
@@ -775,9 +785,7 @@
     </div>
     <div id="headerCounter" class="h-mid"></div>
     <div class="h-right">
-      <a class="h-pub-link" href="../evaluacion/">Evaluación</a>
-      <a class="h-pub-link" href="./recursos.html">Documentación</a>
-      <a id="headerSuiteBtn" class="h-suite-pill" href="../app/">Iniciar sesión</a>
+      <a id="headerSuiteBtn" class="h-suite-pill" href="../app/?mode=register">Mi cuenta</a>
     </div>
   </div>
 </header>
@@ -797,6 +805,7 @@
       <div><strong id="metaQCount">16 preguntas</strong>Una por pantalla</div>
       <div><strong id="metaQTime">2–3 minutos</strong>Avance guardado</div>
       <div><strong>Privacidad total</strong>Sin nombre ni correo</div>
+      <div id="startFichaMeta" style="margin-left:auto;align-self:center;"><button type="button" class="btn btn-ghost btn-sm" style="height:34px;font-size:0.79rem;" onclick="document.getElementById('fichaModal').classList.add('open');_pushModalHist();">Ficha técnica</button></div>
     </div>
 
     <div id="modeSelectorWrap">
@@ -808,8 +817,9 @@
     </div>
 
     <div id="invitePidWrap" class="field" style="display:none;margin-bottom:1.1rem;">
-      <label for="invitePidInput">Iniciales o código identificador (opcional — para proteger tu privacidad, evita nombre completo y documento de identidad)</label>
+      <label for="invitePidInput">Iniciales o código identificador (opcional — evita nombre completo y documento de identidad)</label>
       <input id="invitePidInput" type="text" maxlength="28" placeholder="Ej. M.P. o P-014">
+      <div id="invitePidFixedBadge" style="display:none;padding:0.55rem 0.78rem;background:#F1F5F9;border:1px solid #CBD5E1;border-radius:8px;font-size:0.83rem;color:#0F172A;font-weight:600;"></div>
     </div>
 
     <div id="consentBox" class="consent-row">
@@ -832,10 +842,10 @@
       <label for="oneAliasInput">Código o iniciales de la persona (ej. PAC-01 o J.M.):</label>
       <div class="group-row" style="margin-bottom:0.65rem;">
         <input id="oneAliasInput" type="text" maxlength="28" placeholder="Ej. PAC-01 (no escribas nombre completo)">
-        <input id="oneClinicInput" type="text" maxlength="90" placeholder="Tu consultorio o institución (opcional, membrete PDF)">
+        <input id="oneClinicInput" type="text" maxlength="90" placeholder="Tu centro o empresa (opcional, aparece en el PDF)">
       </div>
       <div style="font-size:0.76rem;color:var(--muted);margin-bottom:0.75rem;">
-        La persona solo verá confirmación de envío (y líneas de ayuda si marca Ítem 9 ≥ 1). Tú recibirás su <strong>Informe Clínico PDF A4 editable de 2 páginas</strong> en tu panel privado.
+        La persona solo verá confirmación de envío (y líneas de ayuda si marca la pregunta 9). Tú recibirás su <strong>Informe PDF editable de 2 páginas</strong> en tu panel privado.
       </div>
       <div class="btn-row">
         <button id="btnCreateOne" class="btn btn-sm" onclick="createQuickSingle()">Generar enlace para esta persona</button>
@@ -955,7 +965,7 @@
   <!-- 3. PASO FINAL OPCIONAL (DATOS DEL INFORME, MEMBRETE Y FIRMA — IDÉNTICO A BIG FIVE) -->
   <section id="view-finish" class="stage" style="display:none;">
     <h2 id="finishTitle" style="font-size:1.55rem;font-weight:600;margin:0 0 0.45rem;">Evaluación completada</h2>
-    <p id="finishSub" class="start-sub" style="margin-bottom:1.35rem;">Último paso opcional (2 segundos): ajusta los datos locales para personalizar tu Informe PDF A4 con membrete y firma.</p>
+    <p id="finishSub" class="start-sub" style="margin-bottom:1.35rem;">Último paso opcional (2 segundos): ajusta los datos para personalizar tu informe PDF.</p>
 
     <div class="demo-grid">
       <div class="field" style="margin:0;">
@@ -983,12 +993,12 @@
         <input id="fEvaluator" type="text" placeholder="Ej. Psic. Ana Gómez o Autoadministrado">
       </div>
       <div class="field">
-        <label for="fClinic">Consultorio, universidad o institución (opcional — membrete del PDF)</label>
-        <input id="fClinic" type="text" placeholder="Dejar vacío para formato estándar neutro">
+        <label for="fClinic">Centro, clínica o institución (opcional — encabezado del PDF)</label>
+        <input id="fClinic" type="text" placeholder="Ej. Clínica Norte (si lo dejas vacío, no aparece)">
       </div>
       <label class="chk-inline">
         <input type="checkbox" id="fIncludeSig" checked>
-        Incluir línea de firma y fecha en el PDF A4
+        Agregar espacio para tu firma y fecha al final del PDF
       </label>
       <div class="field">
         <label for="fNorm">Baremo hispano de referencia</label>
@@ -1033,12 +1043,14 @@
 
     <!-- SOLO COMPROBANTE (si estudio grupal/clínico ocultó resultados al participante) -->
     <div id="receiptOnlyCard" style="display:none;border:1px solid var(--line);border-radius:14px;padding:1.6rem;background:#fff;">
-      <span class="study-tag" style="margin-bottom:0.65rem;">Respuestas registradas</span>
-      <h2 style="margin:0 0 0.45rem;font-size:1.4rem;">¡Gracias por completar la evaluación!</h2>
-      <p style="color:var(--muted);margin:0 0 0.9rem;font-size:0.92rem;">Tus respuestas fueron enviadas de forma segura al profesional o equipo responsable de este estudio.</p>
-      <div style="padding:0.85rem 1rem;background:var(--subtle);border:1px solid var(--line);border-radius:9px;font-size:0.88rem;">
+      <span id="receiptTag" class="study-tag" style="margin-bottom:0.65rem;">Respuestas registradas</span>
+      <h2 id="receiptTitle" style="margin:0 0 0.45rem;font-size:1.4rem;">¡Gracias por completar la evaluación!</h2>
+      <p id="receiptSub" style="color:var(--muted);margin:0 0 0.9rem;font-size:0.92rem;">Tus respuestas fueron enviadas de forma segura al profesional o equipo responsable de este estudio.</p>
+      <div id="receiptCodeBox" style="padding:0.85rem 1rem;background:var(--subtle);border:1px solid var(--line);border-radius:9px;font-size:0.88rem;">
         <strong>Código de comprobante:</strong> <code id="receiptCodeTxt" style="font-weight:700;color:var(--accent);"></code>
       </div>
+      <div id="receiptRetryWrap" style="display:none;margin-top:0.9rem;"></div>
+      <div id="batteryNextWrap" style="display:none;margin-top:1rem;"></div>
     </div>
 
     <!-- INFORME COMPLETO (PARIDAD 1:1 CON BIG FIVE) -->
@@ -1053,6 +1065,8 @@
           </button>
         </div>
       </div>
+      <div id="repProtoTabsWrap" style="display:none;margin-bottom:0.85rem;"></div>
+      <div id="repBatteryNextWrap" style="display:none;margin-bottom:1rem;"></div>
       <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.9rem;">
         <div>
           <span class="study-tag" id="repModeBadge">Informe de cribado · PHQ-9 y GAD-7</span>
@@ -1108,11 +1122,19 @@
         </div>
       </details>
 
-      <div class="btn-row" style="margin-top:1.15rem;">
+      <div id="repActionsFooter" class="btn-row" style="margin-top:1.15rem;">
         <button type="button" id="btnSaveSelfCloud" class="btn btn-soft btn-sm" style="display:none;" onclick="saveSelfToAccount(this)">Guardar en mi cuenta</button>
-        <button type="button" class="btn btn-ghost btn-sm" onclick="resetQuiz()">Nueva evaluación</button>
+        <button type="button" id="btnNewSelfEval" class="btn btn-ghost btn-sm" onclick="resetQuiz()">Nueva evaluación</button>
         <a id="backToSuiteLink" class="btn btn-ghost btn-sm" style="display:none;" href="../app/">← Volver a Mi cuenta</a>
-        <a class="btn btn-ghost btn-sm" href="./recursos.html">Manual técnico y Excel</a>
+        <a id="repManualFooterLink" class="btn btn-ghost btn-sm" href="./recursos.html" target="_blank" rel="noopener noreferrer">Manual técnico y Excel ↗</a>
+      </div>
+      <div id="soloSuiteBridge" class="solo-suite-card" style="display:none;">
+        <div style="font-weight:700;font-size:0.94rem;color:var(--ink);">¿Evalúas pacientes, alumnos o equipos?</div>
+        <div style="font-size:0.82rem;color:var(--muted);line-height:1.45;">Envía 1 enlace por WhatsApp (gratis hasta 200 personas) y recibe los PDFs + Excel listo para SPSS automáticamente en tu cuenta.</div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.15rem;">
+          <a class="btn btn-sm" href="../app/?mode=register">Crear cuenta gratis →</a>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="location.href='./#aplicar-grupo'">Probar aquí primero</button>
+        </div>
       </div>
     </div>
   </section>
@@ -1172,11 +1194,11 @@
   </div>
 </div>
 
-<!-- MODAL DE VISTA PREVIA PDF A4 (IDÉNTICO A BIG FIVE) -->
+<!-- MODAL DE VISTA PREVIA PDF (IDÉNTICO A BIG FIVE) -->
 <div id="pdfModal" class="modal-bg no-print" role="dialog" aria-modal="true" onclick="if(event.target===this)closePdfPreview()">
   <div class="modal-card" style="max-width:860px;height:90dvh;padding:1rem 1.15rem;display:flex;flex-direction:column;gap:0.75rem;">
     <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:0.55rem;gap:0.5rem;flex-wrap:wrap;">
-      <strong id="pdfModalTitle" style="font-size:0.94rem;color:var(--accent);">Vista previa del Informe PDF A4 (2 páginas)</strong>
+      <strong id="pdfModalTitle" style="font-size:0.94rem;color:var(--accent);">Vista previa del Informe PDF (2 páginas)</strong>
       <div style="display:flex;gap:0.45rem;align-items:center;">
         <button type="button" id="pdfModalShareBtn" class="btn btn-ghost btn-sm" style="display:none;padding:0 0.6rem;" title="Compartir PDF por WhatsApp / Drive" aria-label="Compartir PDF" onclick="shareCurrentPreviewPdf()">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
@@ -1186,6 +1208,29 @@
       </div>
     </div>
     <div id="pdfCanvasWrap" style="flex:1;overflow:auto;background:#f1f5f9;border-radius:8px;padding:0.75rem;display:flex;flex-direction:column;align-items:center;gap:0.85rem;"></div>
+    <div id="pdfModalProBar" style="display:none;align-items:center;justify-content:space-between;gap:0.65rem;flex-wrap:wrap;padding:0.52rem 0.78rem;background:#F8FAFC;border:1px dashed #CBD5E1;border-radius:8px;font-size:0.78rem;color:#334155;">
+      <span>¿Quieres este PDF con tu propio logo y sin marca BIVEC?</span>
+      <button type="button" class="link-btn" style="color:var(--accent);font-weight:700;text-decoration:underline;font-size:0.78rem;" onclick="closePdfPreview();openReportSettings();">Personalizar encabezado</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL FICHA TÉCNICA INLINE (SIN ABANDONAR EL TEST) -->
+<div id="fichaModal" class="modal-bg no-print" role="dialog" aria-modal="true" onclick="if(event.target===this)closeAnyOpenModal(false)">
+  <div class="modal-card" style="max-width:520px;height:auto;max-height:86dvh;padding:1.4rem;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.65rem;">
+      <h3 style="margin:0;font-size:1.04rem;color:var(--ink);">Ficha técnica · PHQ-9 y GAD-7 (BIVEC-MT-02)</h3>
+      <button type="button" class="icon-sq-btn" style="width:32px;height:32px;font-size:1.1rem;" onclick="closeAnyOpenModal(false)">×</button>
+    </div>
+    <ul style="margin:0 0 1rem;padding-left:1.15rem;font-size:0.84rem;color:var(--muted);line-height:1.58;">
+      <li style="margin-bottom:0.35rem;"><strong>Baremos hispanos auditados:</strong> N = 275.908 en 4 países + equivalencia PROMIS T y cambio fiable RCI.</li>
+      <li style="margin-bottom:0.35rem;"><strong>Uso libre comercial y académico:</strong> reactivos liberados por Pfizer Inc. (2010) sin permiso ni pago por hoja; Manual BIVEC-MT-02 (CC BY 4.0).</li>
+      <li style="margin-bottom:0.35rem;"><strong>Privacidad y seguridad:</strong> protocolo automático de líneas gratuitas 24/7 en 10 países y recolección anónima (sin nombres ni correos en servidor).</li>
+    </ul>
+    <div class="btn-row" style="justify-content:space-between;">
+      <a class="btn btn-soft btn-sm" href="./recursos.html" target="_blank" rel="noopener noreferrer">Abrir manual, Excel y SPSS ↗</a>
+      <button type="button" class="btn btn-sm" onclick="closeAnyOpenModal(false)">Volver al test</button>
+    </div>
   </div>
 </div>
 
@@ -1304,10 +1349,19 @@ function showStage(id) {
     const el = document.getElementById(v);
     if (el) el.style.display = (v === id) ? "block" : "none";
   });
+  document.body.classList.toggle("quiz-mode", id === "view-quiz");
+  document.body.classList.toggle("report-mode", id === "view-report");
   document.getElementById("bootLoader").style.display = "none";
   document.body.classList.remove("boot-hide");
   window.scrollTo({ top:0, behavior:"smooth" });
 }
+window.addEventListener("beforeunload", function (e) {
+  const qv = document.getElementById("view-quiz");
+  if (qv && qv.style.display === "block" && Object.keys(STATE.answers || {}).length > 0 && !STATE.studyCode) {
+    e.preventDefault();
+    e.returnValue = "";
+  }
+});
 
 function onConsentChange(el) {
   const box = document.getElementById("consentBox");
@@ -1488,9 +1542,9 @@ function openFinishStep() {
   const tot = STATE.questions.length;
   document.getElementById("finishTitle").textContent = `${tot} de ${tot} preguntas respondidas`;
   const rDef = getReportDefaults();
-  if (!document.getElementById("fEvaluator").value && rDef.evaluator) document.getElementById("fEvaluator").value = rDef.evaluator;
-  if (!document.getElementById("fClinic").value && rDef.clinic) document.getElementById("fClinic").value = rDef.clinic;
-  if (typeof rDef.includeSig === "boolean") document.getElementById("fIncludeSig").checked = rDef.includeSig;
+  document.getElementById("fEvaluator").value = rDef.evaluator || "";
+  document.getElementById("fClinic").value = rDef.clinic || "";
+  document.getElementById("fIncludeSig").checked = typeof rDef.includeSig === "boolean" ? rDef.includeSig : true;
   document.getElementById("openWebFields").style.display = STATE.studyCode && !STATE.applyHere ? "none" : "block";
   if (STATE.studyCode && !STATE.applyHere) {
     document.getElementById("btnGenerateReport").textContent = "Finalizar y enviar respuestas →";
@@ -1539,22 +1593,62 @@ function computeScores(ans, rts, mode, elapsedSec) {
   };
 }
 
+function genBatteryPidToken() {
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let s = "P-";
+  for (let i = 0; i < 4; i++) s += chars[Math.floor(Math.random() * chars.length)];
+  return s;
+}
+function buildBatteryNextUrl(label) {
+  const m = STATE.studyMeta;
+  if (!m || !m.next_study_code) return "";
+  const nextInst = m.next_instrument_id || "bf-es-1.3";
+  const base = nextInst === "bf-es-1.3" ? "../test-big-five-es/" : "./";
+  const q = [`estudio=${encodeURIComponent(m.next_study_code)}`];
+  if (label && label !== "Anónimo") q.push(`pid=${encodeURIComponent(label)}`);
+  if (STATE.applyHere) q.push(nextInst === "bf-es-1.3" ? "directo=1" : "applyHere=1");
+  return `${base}?${q.join("&")}`;
+}
+function renderBatteryNextBox(containerId, label) {
+  const box = document.getElementById(containerId);
+  if (!box) return;
+  const url = buildBatteryNextUrl(label);
+  if (!url) { box.style.display = "none"; box.innerHTML = ""; return; }
+  const n2Inst = STATE.studyMeta?.next_instrument_id || "bf-es-1.3";
+  const n2Name = n2Inst === "bf-es-1.3" ? "Personalidad (Big Five · 8–10 min)" : "Cuestionario complementario";
+  box.style.display = "block";
+  box.innerHTML = `
+    <div style="border:1.5px solid #0F766E;background:#F0FDFA;border-radius:12px;padding:1rem 1.15rem;">
+      <div style="font-size:0.74rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:#0F766E;margin-bottom:0.25rem;">Parte 1 de 2 lista</div>
+      <div style="font-size:0.88rem;color:#0F172A;line-height:1.48;margin-bottom:0.7rem;">Tus respuestas se guardaron. Falta el segundo cuestionario: <strong>${esc(n2Name)}</strong>.</div>
+      <a class="btn" style="width:100%;min-height:44px;" href="${esc(url)}">Continuar a la parte 2 →</a>
+    </div>`;
+}
+
 async function finalizeAndShowReport() {
   const elapsedSec = STATE.startedAt ? (Date.now() - STATE.startedAt) / 1000 : 90;
   const res = computeScores(STATE.answers, STATE.rts, STATE.mode, elapsedSec);
-  clearLocalProgress();
 
   const age = document.getElementById("fAge").value ? Number(document.getElementById("fAge").value) : null;
   const sex = getPillVal("sexPills", "N");
-  const label = (document.getElementById("fName").value || document.getElementById("invitePidInput").value || "").trim() || "Anónimo";
-  const evaluator = (document.getElementById("fEvaluator").value || "").trim() || "Autoadministrado";
-  const clinic = (document.getElementById("fClinic").value || "").trim();
-  const includeSig = Boolean(document.getElementById("fIncludeSig").checked);
+  let rawPid = (document.getElementById("fName").value || document.getElementById("invitePidInput").value || "").trim();
+  if (!rawPid && STATE.studyCode && STATE.studyMeta && STATE.studyMeta.next_study_code) {
+    rawPid = genBatteryPidToken();
+  }
+  const label = rawPid || "Anónimo";
+  const rDefNow = getReportDefaults();
+  const evaluator = (document.getElementById("fEvaluator").value || "").trim() || (STATE.studyCode ? (rDefNow.evaluator || "Autoadministrado") : "Autoadministrado");
+  const clinic = (document.getElementById("fClinic").value || "").trim() || (STATE.studyCode ? (rDefNow.clinic || "") : "");
+  const includeSig = STATE.studyCode && !STATE.applyHere
+    ? (typeof rDefNow.includeSig === "boolean" ? rDefNow.includeSig : true)
+    : Boolean(document.getElementById("fIncludeSig").checked);
   const normKey = document.getElementById("fNorm").value || "gen";
   const scope = document.getElementById("fScope").value || "Autoevaluación / Orientación";
   STATE.normStratum = normKey;
 
   let receiptCode = "";
+  let submitOk = true;
+  let submitErrMsg = "";
   const pStrAll = PHQ_ITEMS.map(x => (STATE.answers[x.code] !== undefined ? String(STATE.answers[x.code]) : "-")).join("");
   const gStrAll = GAD_ITEMS.map(x => (STATE.answers[x.code] !== undefined ? String(STATE.answers[x.code]) : "-")).join("");
   const resp17All = pStrAll + gStrAll + "-";
@@ -1563,6 +1657,9 @@ async function finalizeAndShowReport() {
   const anonConsent = Boolean(document.getElementById("fAnonNorms")?.checked);
 
   if (STATE.studyCode) {
+    const genBtn = document.getElementById("btnGenerateReport");
+    const genOrig = genBtn ? genBtn.textContent : "";
+    if (genBtn) { genBtn.disabled = true; genBtn.textContent = "Enviando..."; }
     try {
       const payload = {
         instrument_version: modeToInstrumentId(STATE.mode),
@@ -1581,34 +1678,47 @@ async function finalizeAndShowReport() {
         method: "POST", headers: { "Content-Type":"application/json" }, body: JSON.stringify(payload)
       });
       const d = await r.json().catch(() => ({}));
-      if (d.receipt_code) receiptCode = d.receipt_code;
-      if (d.country_iso) STATE.countryIso = d.country_iso;
-      showToast(d.ok ? "Evaluación enviada correctamente" : (d.error || "Guardado localmente"));
-    } catch(e) { showToast("Sin conexión; resultado calculado en tu dispositivo."); }
-  } else if (anonConsent) {
-    // Contribución 100% anónima (0 PII) segregada en 'open_web_helpseeking' para estadísticas abiertas de /impacto/
-    fetch(`${API_BASE}/api/submit`, {
-      method: "POST", headers: { "Content-Type":"application/json" },
-      body: JSON.stringify({
-        instrument_version: modeToInstrumentId(STATE.mode),
-        responses_17: resp17All,
-        study_code: null,
-        submission_id: STATE.submissionId,
-        participant_code: "",
-        age_yr: age,
-        sex_code: sex,
-        duration_sec: res.elapsedSec,
-        rt_median_ms: medRtAll,
-        rt_fast_pct: res.fastPct,
-        norm_consent: 1
-      })
-    }).then(r => r.json()).then(d => { if (d && d.country_iso) STATE.countryIso = d.country_iso; }).catch(() => {});
+      if (!r.ok || !d.ok) {
+        submitOk = false;
+        submitErrMsg = d.error || "No se pudieron enviar tus respuestas.";
+      } else {
+        if (d.receipt_code) receiptCode = d.receipt_code;
+        if (d.country_iso) STATE.countryIso = d.country_iso;
+        clearLocalProgress();
+        showToast("Evaluación enviada correctamente");
+      }
+    } catch(e) {
+      submitOk = false;
+      submitErrMsg = "Sin conexión con el servidor. Verifica tu internet e intenta reenviar.";
+    } finally {
+      if (genBtn) { genBtn.disabled = false; genBtn.textContent = genOrig; }
+    }
+  } else {
+    clearLocalProgress();
+    if (anonConsent) {
+      fetch(`${API_BASE}/api/submit`, {
+        method: "POST", headers: { "Content-Type":"application/json" },
+        body: JSON.stringify({
+          instrument_version: modeToInstrumentId(STATE.mode),
+          responses_17: resp17All,
+          study_code: null,
+          submission_id: STATE.submissionId,
+          participant_code: "",
+          age_yr: age,
+          sex_code: sex,
+          duration_sec: res.elapsedSec,
+          rt_median_ms: medRtAll,
+          rt_fast_pct: res.fastPct,
+          norm_consent: 1
+        })
+      }).then(r => r.json()).then(d => { if (d && d.country_iso) STATE.countryIso = d.country_iso; }).catch(() => {});
+    }
   }
 
   const fecha = new Date().toLocaleDateString("es-ES");
   STATE.lastReport = { res, answers: { ...STATE.answers }, questions: [...STATE.questions], label, evaluator, clinic, includeSig, normKey, scope, fecha, age, sex };
 
-  // Crisis card SIEMPRE visible si Ítem 9 >= 1 (incluso si solo comprobante)
+  // Crisis card SIEMPRE visible si Pregunta 9 >= 1 (incluso si solo comprobante)
   const cc = document.getElementById("crisisCard");
   if (res.item9Alert) {
     cc.style.display = "block";
@@ -1621,17 +1731,49 @@ async function finalizeAndShowReport() {
   document.getElementById("receiptOnlyCard").style.display = hideResults ? "block" : "none";
   document.getElementById("fullReportWrap").style.display = hideResults ? "none" : "block";
   if (hideResults) {
-    document.getElementById("receiptCodeTxt").textContent = receiptCode || "REGISTRADO";
+    const rTag = document.getElementById("receiptTag");
+    const rTit = document.getElementById("receiptTitle");
+    const rSub = document.getElementById("receiptSub");
+    const rCodeBox = document.getElementById("receiptCodeBox");
+    const rRetry = document.getElementById("receiptRetryWrap");
+    if (!submitOk) {
+      if (rTag) rTag.textContent = "Pendiente de envío";
+      if (rTit) rTit.textContent = "No pudimos enviar tus respuestas";
+      if (rSub) rSub.textContent = submitErrMsg;
+      if (rCodeBox) rCodeBox.style.display = "none";
+      if (rRetry) {
+        rRetry.style.display = "block";
+        rRetry.innerHTML = `<button type="button" class="btn btn-sm" onclick="finalizeAndShowReport()">Reintentar envío</button>`;
+      }
+      document.getElementById("batteryNextWrap").style.display = "none";
+    } else {
+      if (rTag) rTag.textContent = "Respuestas registradas";
+      if (rTit) rTit.textContent = "¡Gracias por completar la evaluación!";
+      if (rSub) rSub.textContent = "Tus respuestas fueron enviadas de forma segura al profesional o equipo responsable de este estudio.";
+      if (rCodeBox) rCodeBox.style.display = "block";
+      if (rRetry) rRetry.style.display = "none";
+      document.getElementById("receiptCodeTxt").textContent = receiptCode || "REGISTRADO";
+      renderBatteryNextBox("batteryNextWrap", label);
+    }
   } else {
     const hasSess = Boolean(localStorage.getItem("bivec:session"));
+    const isInvOnly = Boolean(STATE.studyCode && !STATE.panelCode);
     document.getElementById("reportBackBar").style.display = "none";
-    document.getElementById("backToSuiteLink").style.display = (hasSess || STATE.applyHere) ? "" : "none";
+    document.getElementById("repProtoTabsWrap").style.display = "none";
+    renderBatteryNextBox("repBatteryNextWrap", label);
+    document.getElementById("backToSuiteLink").style.display = (hasSess || STATE.applyHere) && !isInvOnly ? "" : "none";
+    const newBtn = document.getElementById("btnNewSelfEval");
+    const manLnk = document.getElementById("repManualFooterLink");
+    if (newBtn) newBtn.style.display = isInvOnly ? "none" : "";
+    if (manLnk) manLnk.style.display = isInvOnly ? "none" : "";
     const svBtn = document.getElementById("btnSaveSelfCloud");
     if (svBtn) {
-      svBtn.style.display = (hasSess && !STATE.studyCode) ? "" : "none";
+      svBtn.style.display = !STATE.studyCode ? "" : "none";
       svBtn.disabled = false;
-      svBtn.textContent = "Guardar en mi cuenta";
+      svBtn.textContent = hasSess ? "Guardar en mi cuenta" : "Guardar resultados gratis";
     }
+    const bridge = document.getElementById("soloSuiteBridge");
+    if (bridge) bridge.style.display = (!STATE.studyCode && !STATE.panelCode && !hasSess) ? "flex" : "none";
     renderReportView();
   }
   showStage("view-report");
@@ -1640,7 +1782,7 @@ async function finalizeAndShowReport() {
 async function saveSelfToAccount(btn) {
   if (!STATE.lastReport) return;
   let tok = ""; try { tok = localStorage.getItem("bivec:session") || ""; } catch(e) {}
-  if (!tok) { showToast("Inicia sesión para guardar en tu cuenta.", true); return; }
+  if (!tok) { location.href = "../app/?mode=register"; return; }
   btn.disabled = true; btn.textContent = "Guardando...";
   try {
     const { res, answers, label, clinic, age, sex } = STATE.lastReport;
@@ -1925,7 +2067,7 @@ function clearSelfHistory() {
 function renderSelfLongitudinalTracker() {
   const box = document.getElementById("selfLongitudinalCard");
   if (!box || !STATE.lastReport) return;
-  const isSelfOnly = STATE.lastReport.scope === "self" && !STATE.studyCode && !STATE.applyHere;
+  const isSelfOnly = !STATE.studyCode && !STATE.applyHere && !STATE.panelCode && STATE.lastReport.scope === "Autoevaluación / Orientación";
   if (!isSelfOnly) {
     box.style.display = "none";
     return;
@@ -1939,7 +2081,7 @@ function renderSelfLongitudinalTracker() {
   }
 
   let html = `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.45rem;">
-    <strong style="font-size:0.94rem;color:var(--ink);">Tu seguimiento personal en este dispositivo (0 PII)</strong>
+    <strong style="font-size:0.94rem;color:var(--ink);">Tu historial privado en este dispositivo</strong>
     <span style="font-size:0.74rem;color:var(--muted);background:var(--subtle);padding:0.18rem 0.55rem;border-radius:999px;">${history.length} ${history.length === 1 ? "registro (T1)" : "registros (T1 → T" + history.length + ")"}</span>
   </div>`;
 
@@ -1974,7 +2116,7 @@ function renderSelfLongitudinalTracker() {
   }
 
   html += `<div class="btn-row" style="margin:0;gap:0.5rem;">
-    <button type="button" class="btn btn-soft btn-sm" onclick="downloadFollowUpIcs()">Recordarme en 14 días (.ics)</button>
+    <button type="button" class="btn btn-soft btn-sm" onclick="downloadFollowUpIcs()">Agendar recordatorio (14 días)</button>
     <button type="button" class="btn btn-ghost btn-sm" onclick="clearSelfHistory()">Borrar historial de este dispositivo</button>
   </div>`;
 
@@ -2002,19 +2144,147 @@ function updateRciComparison() {
   document.getElementById("rciOutput").innerHTML = out.join("");
 }
 
-// MODAL DE AJUSTES DEL INFORME Y MEMBRETE (IDÉNTICO A BIG FIVE)
+const LOCK_ICON_SVG = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
+
+function isPanelPro(data) {
+  const d = data || STATE.panelData || {};
+  const st = d.study || {};
+  const ws = d.workspace_defaults || {};
+  const ent = d.entitlements || {};
+  return Boolean(ent.zip_bulk || st.tier === "pro" || st.tier === "study_pass" || ws.plan === "pro");
+}
+function canEvaluatorLogo() {
+  const d = STATE.panelData || {};
+  const rDef = getReportDefaults();
+  return isPanelPro(d) || rDef.plan === "pro";
+}
+function openStudyPaywall(trigger, afterCb) {
+  const d = STATE.panelData || {};
+  const st = d.study || {};
+  const k = d.kpi || {};
+  const bc = d.billing_context || {};
+  let sessEmail = bc.email || "";
+  if (!window.BivecPaywall) { showToast("Cargando opciones de pago..."); return; }
+  window.BivecPaywall.open({
+    trigger,
+    studyCode: STATE.panelCode || "",
+    studyTitle: st.title || STATE.panelCode || "",
+    totalN: Number(k.total_n || 0),
+    maxRows: Number(st.max_export_rows || 200),
+    workspaceId: bc.workspace_id || st.workspace_id || "",
+    workspacePlan: (d.workspace_defaults && d.workspace_defaults.plan) || (getReportDefaults().plan) || "free",
+    userEmail: sessEmail,
+    authToken: STATE.panelCode ? getPanelToken() : (localStorage.getItem("bivec:session") || ""),
+    onSampleZip: trigger === "study_zip" ? () => downloadGroupIndividualZip(document.getElementById("grpZipBtn")) : null,
+    onUnlocked: async (res) => {
+      document.getElementById("zipProUpgradeBanner")?.remove();
+      if (STATE.panelCode) await loadPanelView({ silent: true });
+      if (typeof afterCb === "function") await afterCb(res);
+      else if (trigger === "study_zip") {
+        const b = document.getElementById("grpZipBtn");
+        if (b) downloadGroupIndividualZip(b);
+      }
+      showToast("¡Activado correctamente!");
+    }
+  });
+}
+function buildInlineLogoRowHtml(triggerSource) {
+  const canLogo = canEvaluatorLogo();
+  const wsDef = (STATE.panelData && STATE.panelData.workspace_defaults) || getReportDefaults();
+  let curLogo = (wsDef && wsDef.logo) || "";
+  if (!curLogo) { try { curLogo = localStorage.getItem("bivec:report_logo_dataurl") || ""; } catch(e) {} }
+  const sessTok = localStorage.getItem("bivec:session") || "";
+  const canSaveCloud = Boolean(sessTok);
+  if (canLogo && canSaveCloud) {
+    return `
+      <div class="logo-set-row" style="border-style:solid;background:#F8FAFC;">
+        <input id="inlineLogoFile" type="file" accept="image/png,image/jpeg,image/webp" onchange="handleInlineLogoUpload(this)" style="display:none;">
+        <button type="button" onclick="document.getElementById('inlineLogoFile')?.click()" style="width:44px;height:44px;border-radius:50%;border:1.5px dashed #142B47;background:#fff;padding:3px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+          ${curLogo ? `<img src="${esc(curLogo)}" alt="Logo" style="width:100%;height:100%;border-radius:50%;object-fit:contain;">` : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`}
+        </button>
+        <div style="min-width:0;flex:1;">
+          <div style="font-size:0.81rem;font-weight:700;color:var(--ink);">Tu logo en cada PDF <span style="font-size:0.68rem;font-weight:700;color:#0F766E;background:#ECFDF5;padding:0.08rem 0.4rem;border-radius:4px;margin-left:0.25rem;">Activo</span></div>
+          <div style="font-size:0.74rem;color:var(--muted);">Toca el círculo para cambiar tu logo (PNG o JPG).</div>
+          ${curLogo ? `<button type="button" class="link-btn" style="font-size:0.73rem;color:#991B1B;font-weight:600;margin-top:0.2rem;" onclick="clearInlineLogo()">Quitar logo</button>` : ""}
+        </div>
+      </div>`;
+  }
+  return `
+    <div class="logo-set-row" style="justify-content:space-between;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:0.65rem;min-width:0;flex:1 1 180px;">
+        <span style="width:36px;height:36px;border-radius:50%;background:#fff;border:1px dashed #CBD5E1;display:inline-flex;align-items:center;justify-content:center;color:#475569;flex-shrink:0;">${LOCK_ICON_SVG}</span>
+        <div style="min-width:0;">
+          <div style="font-size:0.81rem;font-weight:700;color:var(--ink);">Tu logo en cada PDF</div>
+          <div style="font-size:0.74rem;color:var(--muted);">Sin marca BIVEC · Se ajusta solo</div>
+        </div>
+      </div>
+      <button type="button" class="btn btn-soft btn-sm" style="min-height:34px;font-size:0.76rem;" onclick="openStudyPaywall('${triggerSource}', () => openReportSettings())">Activar Pro</button>
+    </div>`;
+}
+async function handleInlineLogoUpload(inp) {
+  const file = inp && inp.files && inp.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = async () => {
+      const maxH = 64, maxW = 220;
+      const scale = Math.min(maxW / img.width, maxH / img.height, 1);
+      const cw = Math.max(1, Math.round(img.width * scale));
+      const ch = Math.max(1, Math.round(img.height * scale));
+      const c = document.createElement("canvas"); c.width = cw; c.height = ch;
+      c.getContext("2d").drawImage(img, 0, 0, cw, ch);
+      const dataUrl = c.toDataURL("image/png");
+      if (dataUrl.length > 30000) { showToast("Logo muy pesado, usa un PNG o JPG más simple.", true); return; }
+      try { localStorage.setItem("bivec:report_logo_dataurl", dataUrl); } catch(e) {}
+      if (STATE.panelData && STATE.panelData.workspace_defaults) STATE.panelData.workspace_defaults.logo = dataUrl;
+      const tok = localStorage.getItem("bivec:session") || "";
+      if (tok) {
+        await fetch(`${API_BASE}/api/account/report-defaults`, {
+          method:"PATCH", headers:{ "Content-Type":"application/json", "Authorization":`Bearer ${tok}` },
+          body: JSON.stringify({ report_logo: dataUrl })
+        }).catch(() => {});
+        try { sessionStorage.removeItem("bivec:me_cache_v1"); } catch(e) {}
+      }
+      showToast("Logo guardado en tus informes");
+      if (document.getElementById("reportSettingsModal")?.classList.contains("open")) openReportSettings();
+      if (document.getElementById("panelSettingsModal")?.classList.contains("open")) openPanelSettings();
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+async function clearInlineLogo() {
+  try { localStorage.removeItem("bivec:report_logo_dataurl"); } catch(e) {}
+  if (STATE.panelData && STATE.panelData.workspace_defaults) STATE.panelData.workspace_defaults.logo = "";
+  const tok = localStorage.getItem("bivec:session") || "";
+  if (tok) {
+    await fetch(`${API_BASE}/api/account/report-defaults`, {
+      method:"PATCH", headers:{ "Content-Type":"application/json", "Authorization":`Bearer ${tok}` },
+      body: JSON.stringify({ report_logo: "" })
+    }).catch(() => {});
+    try { sessionStorage.removeItem("bivec:me_cache_v1"); } catch(e) {}
+  }
+  showToast("Logo eliminado");
+  if (document.getElementById("reportSettingsModal")?.classList.contains("open")) openReportSettings();
+  if (document.getElementById("panelSettingsModal")?.classList.contains("open")) openPanelSettings();
+}
+
+// MODAL DE AJUSTES DEL INFORME Y FIRMA (IDÉNTICO A BIG FIVE)
 function openReportSettings() {
   if (!STATE.lastReport) return;
-  const { label, evaluator, clinic, includeSig, normKey, scope } = STATE.lastReport;
+  const { label, evaluator, clinic, includeSig, normKey } = STATE.lastReport;
+  const isEvalContext = Boolean(STATE.panelCode || localStorage.getItem("bivec:session")) && !(STATE.studyCode && !STATE.panelCode);
+  const isIndPanel = Boolean(STATE.panelCode && /^IND-/i.test(STATE.panelCode));
   document.getElementById("reportSettingsBody").innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.85rem;">
-      <strong style="font-size:1rem;color:var(--ink);">Ajustes del informe y firma</strong>
+      <strong style="font-size:1rem;color:var(--ink);">Encabezado y firma del PDF</strong>
       <button type="button" class="icon-sq-btn" style="width:32px;height:32px;font-size:1.1rem;" onclick="closeReportSettings()">×</button>
     </div>
-    <div class="qe-grid" style="margin-top:0;margin-bottom:0.85rem;">
+    <div class="qe-grid" style="margin-top:0;margin-bottom:0.75rem;">
       <div><label>Evaluado/a</label><input id="qeName" value="${esc(label==="Anónimo"?"":label)}" placeholder="Código o nombre"></div>
-      <div><label>Evaluador/a</label><input id="qeEval" value="${esc(evaluator==="Autoadministrado"?"":evaluator)}" placeholder="Ej. Psic. Ana Gómez"></div>
-      <div><label>Membrete opcional</label><input id="qeClinic" value="${esc(clinic||"")}" placeholder="Vacío = formato neutro"></div>
+      <div><label>Tu nombre en el PDF</label><input id="qeEval" value="${esc(evaluator==="Autoadministrado"?"":evaluator)}" placeholder="Ej. Psic. Ana Gómez"></div>
+      <div><label>Centro o empresa (opcional)</label><input id="qeClinic" value="${esc(clinic||"")}" placeholder="Ej. Clínica Norte"></div>
       <div><label>Baremo</label>
         <select id="qeNorm" style="width:100%;height:38px;border:1px solid #cbd5e1;border-radius:7px;padding:0 0.6rem;font:inherit;font-size:0.85rem;">
           <option value="gen" ${normKey==="gen"?"selected":""}>Adultos general (v1.0)</option>
@@ -2022,9 +2292,11 @@ function openReportSettings() {
         </select>
       </div>
     </div>
-    <label class="chk-inline" style="margin:0 0 0.45rem;width:100%;font-size:0.82rem;"><input type="checkbox" id="qeSig" ${includeSig?"checked":""}> Incluir línea de firma y fecha en el PDF</label>
-    <label class="chk-inline" style="margin:0 0 0.9rem;width:100%;font-size:0.78rem;color:var(--muted);"><input type="checkbox" id="qeSaveDef"> Guardar evaluador y membrete por defecto en mi cuenta</label>
-    <button type="button" class="btn" style="width:100%;min-height:44px;" onclick="saveQuickEdit()">Guardar ajustes</button>
+    ${isEvalContext ? buildInlineLogoRowHtml("report_logo") : ""}
+    <label class="chk-inline" style="margin:0 0 0.45rem;width:100%;font-size:0.82rem;"><input type="checkbox" id="qeSig" ${includeSig?"checked":""}> Agregar espacio para tu firma y fecha al final del PDF</label>
+    ${isEvalContext ? `<label class="chk-inline" style="margin:0 0 0.9rem;width:100%;font-size:0.78rem;color:var(--muted);"><input type="checkbox" id="qeSaveDef"> Guardar como predeterminado en mi cuenta</label>` : ""}
+    <button type="button" id="qeSaveBtn" class="btn" style="width:100%;min-height:44px;" onclick="saveQuickEdit()">Guardar ajustes</button>
+    ${isIndPanel ? `<div style="margin-top:0.65rem;text-align:center;"><button type="button" class="link-btn" style="font-size:0.8rem;color:var(--muted);text-decoration:underline;" onclick="closeReportSettings();openPanelSettings();">Ajustes de la evaluación ›</button></div>` : ""}
   `;
   document.getElementById("reportSettingsModal").classList.add("open");
   _pushModalHist();
@@ -2035,29 +2307,69 @@ function closeReportSettings(fromPopState) {
   m.classList.remove("open");
   _popModalHist(fromPopState);
 }
-function saveQuickEdit() {
+async function saveQuickEdit() {
   if (!STATE.lastReport) return;
   const label = (document.getElementById("qeName").value || "").trim() || "Anónimo";
-  const evaluator = (document.getElementById("qeEval").value || "").trim() || "Autoadministrado";
+  const evaluatorRaw = (document.getElementById("qeEval").value || "").trim();
+  const evaluator = evaluatorRaw || "Autoadministrado";
   const clinic = (document.getElementById("qeClinic").value || "").trim();
   const includeSig = Boolean(document.getElementById("qeSig").checked);
   const normKey = document.getElementById("qeNorm").value || "gen";
+  const saveDef = Boolean(document.getElementById("qeSaveDef")?.checked);
+  const btn = document.getElementById("qeSaveBtn");
+  if (btn) { btn.disabled = true; btn.textContent = "Guardando..."; }
+
   STATE.lastReport = { ...STATE.lastReport, label, evaluator, clinic, includeSig, normKey };
   STATE.normStratum = normKey;
-  if (document.getElementById("qeSaveDef").checked) {
-    const defObj = { evaluator: evaluator==="Autoadministrado"?"":evaluator, clinic, includeSig, customized:true };
-    try { localStorage.setItem("bivec:report_defaults", JSON.stringify(defObj)); } catch(e) {}
-    let sessTok = ""; try { sessTok = localStorage.getItem("bivec:session") || ""; } catch(e) {}
-    if (sessTok) {
-      fetch(`${API_BASE}/api/account/report-defaults`, {
-        method:"PATCH", headers:{ "Content-Type":"application/json", "Authorization":`Bearer ${sessTok}` },
-        body: JSON.stringify({ evaluator: defObj.evaluator, clinic: defObj.clinic, includeSig: defObj.includeSig })
-      }).catch(() => {});
+
+  try {
+    if (saveDef) {
+      const prevDef = getReportDefaults();
+      const defObj = { ...prevDef, evaluator: evaluatorRaw, clinic, includeSig, customized: true };
+      try { localStorage.setItem("bivec:report_defaults", JSON.stringify(defObj)); } catch(e) {}
+      if (STATE.panelData) STATE.panelData.workspace_defaults = { ...(STATE.panelData.workspace_defaults || {}), ...defObj };
+      let sessTok = ""; try { sessTok = localStorage.getItem("bivec:session") || ""; } catch(e) {}
+      if (sessTok) {
+        await fetch(`${API_BASE}/api/account/report-defaults`, {
+          method:"PATCH", headers:{ "Content-Type":"application/json", "Authorization":`Bearer ${sessTok}` },
+          body: JSON.stringify({ evaluator: evaluatorRaw, clinic, includeSig })
+        }).catch(() => {});
+        try { sessionStorage.removeItem("bivec:me_cache_v1"); } catch(e) {}
+      }
     }
+    if (STATE.panelCode && /^IND-/i.test(STATE.panelCode)) {
+      const tok = getPanelToken();
+      if (tok) {
+        await fetch(`${API_BASE}/api/studies/${encodeURIComponent(STATE.panelCode)}`, {
+          method: "PATCH",
+          headers: { "Content-Type":"application/json", "Authorization":`Bearer ${tok}` },
+          body: JSON.stringify({
+            institution: clinic,
+            report_evaluator: evaluatorRaw,
+            report_include_sig: includeSig
+          })
+        }).catch(() => {});
+        if (STATE.panelData && STATE.panelData.study) {
+          STATE.panelData.study.institution = clinic;
+          STATE.panelData.study.report_clinic_set = true;
+          STATE.panelData.study.report_evaluator = evaluatorRaw;
+          STATE.panelData.study.report_include_sig = includeSig;
+        }
+        if (STATE.lastReport._protoId && label !== "Anónimo") {
+          await fetch(`${API_BASE}/api/studies/${encodeURIComponent(STATE.panelCode)}/protocols/${STATE.lastReport._protoId}`, {
+            method: "PATCH",
+            headers: { "Content-Type":"application/json", "Authorization":`Bearer ${tok}` },
+            body: JSON.stringify({ participant_code: label })
+          }).catch(() => {});
+        }
+      }
+    }
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = "Guardar ajustes"; }
   }
   closeReportSettings();
   renderReportView();
-  showToast("Ajustes del informe actualizados");
+  showToast("Cambios guardados");
 }
 
 // CARGA BAJO DEMANDA DE jsPDF + autoTable + pdf.js (IDÉNTICO A BIG FIVE)
@@ -2096,7 +2408,7 @@ async function downloadPDF(previewOnly) {
   let _proLogoUrl = "";
   try {
     const wsDef = STATE.panelData && STATE.panelData.workspace_defaults;
-    const isProStudy = Boolean((STATE.panelData && STATE.panelData.study && STATE.panelData.study.tier === "pro") || (wsDef && wsDef.plan === "pro"));
+    const isProStudy = isPanelPro(STATE.panelData) || (wsDef && wsDef.plan === "pro") || (!STATE.studyCode && getReportDefaults().plan === "pro");
     if (isProStudy) _proLogoUrl = (wsDef && wsDef.logo) || localStorage.getItem("bivec:report_logo_dataurl") || "";
   } catch(e) {}
 
@@ -2275,10 +2587,10 @@ async function downloadPDF(previewOnly) {
   if (previewOnly === "share") {
     await sharePdfDoc(doc, fileName, "Informe de cribado PHQ-9 y GAD-7 · BIVEC Open Lab");
   } else if (previewOnly && window.pdfjsLib) {
-    await openPdfPreviewModal(doc, fileName, "Vista previa del Informe PDF A4 (2 páginas)");
+    await openPdfPreviewModal(doc, fileName, "Vista previa del PDF (2 páginas)");
   } else {
     doc.save(fileName);
-    showToast("Informe PDF A4 descargado");
+    showToast("PDF descargado");
   }
 }
 
@@ -2338,6 +2650,11 @@ async function openPdfPreviewModal(doc, fileName, titleTxt) {
   if (tEl) tEl.textContent = titleTxt || "Vista previa del Informe PDF A4";
   const shBtn = document.getElementById("pdfModalShareBtn");
   if (shBtn && typeof navigator.share === "function") shBtn.style.display = "inline-flex";
+  const proBar = document.getElementById("pdfModalProBar");
+  if (proBar) {
+    const isEv = Boolean(STATE.panelCode || localStorage.getItem("bivec:session")) && !(STATE.studyCode && !STATE.panelCode);
+    proBar.style.display = (isEv && !canEvaluatorLogo()) ? "flex" : "none";
+  }
   const ab = doc.output("arraybuffer");
   window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
   const pdf = await window.pdfjsLib.getDocument({ data: ab }).promise;
@@ -2359,7 +2676,7 @@ async function openPdfPreviewModal(doc, fileName, titleTxt) {
 function downloadCurrentPreviewPdf() {
   if (window._lastPreviewPdfDoc) {
     window._lastPreviewPdfDoc.save(window._lastPreviewPdfName || "Informe_BIVEC.pdf");
-    showToast("Informe PDF A4 descargado");
+    showToast("PDF descargado");
   } else {
     downloadPDF(false);
   }
@@ -2400,7 +2717,7 @@ function renderGuestPanels() {
   let list = []; try { list = JSON.parse(localStorage.getItem(K_GUEST_PHQ) || "[]"); } catch(e) {}
   if (!list.length) { box.style.display = "none"; return; }
   box.style.display = "block";
-  box.innerHTML = `<div style="font-size:0.76rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.45rem;">Evaluaciones creadas en este dispositivo</div>` +
+  box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.45rem;flex-wrap:wrap;"><span style="font-size:0.76rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.04em;">Evaluaciones creadas en este dispositivo</span><a href="../app/?mode=register" style="font-size:0.76rem;font-weight:600;color:var(--accent);text-decoration:underline;">Guardar en mi cuenta →</a></div>` +
     list.map(s => `<div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;padding:0.42rem 0;border-top:1px solid var(--line);font-size:0.83rem;">
       <span style="font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(s.title || s.code)}</span>
       <a class="btn btn-soft btn-sm" style="min-height:30px;padding:0 0.65rem;font-size:0.76rem;" href="${esc(s.panelUrl)}">Abrir panel →</a>
@@ -2436,7 +2753,7 @@ async function createQuickSingle() {
     if (!res.ok || !data.ok) throw new Error(data.error || "No se pudo generar el enlace.");
     const base = cleanBasePath();
     const panelUrl = tok ? `${base}?panel=${encodeURIComponent(data.code)}` : `${base}?panel=${encodeURIComponent(data.code)}#key=${encodeURIComponent(data.admin_key)}`;
-    if (!tok) saveGuestPanel({ code: data.code, title: `Evaluación ${alias}`, panelUrl });
+    if (!tok) saveGuestPanel({ code: data.code, title: `Evaluación ${alias}`, adminKey: data.admin_key, panelUrl });
     location.href = panelUrl;
   } catch(e) { errEl.textContent = e.message || "Error de conexión."; }
   finally { STATE.isCreatingStudy = false; btn.disabled = false; btn.textContent = "Generar enlace para esta persona"; }
@@ -2467,7 +2784,7 @@ async function createRealStudy() {
     if (!res.ok || !data.ok) throw new Error(data.error || "No se pudo crear el estudio.");
     const base = cleanBasePath();
     const panelUrl = tok ? `${base}?panel=${encodeURIComponent(data.code)}` : `${base}?panel=${encodeURIComponent(data.code)}#key=${encodeURIComponent(data.admin_key)}`;
-    if (!tok) saveGuestPanel({ code: data.code, title: raw, panelUrl });
+    if (!tok) saveGuestPanel({ code: data.code, title: raw, adminKey: data.admin_key, panelUrl });
     location.href = panelUrl;
   } catch(e) { errEl.textContent = e.message || "Error de conexión."; }
   finally { STATE.isCreatingStudy = false; btn.disabled = false; btn.textContent = "Crear estudio grupal y generar enlaces"; }
@@ -2488,6 +2805,7 @@ function phqConfirm({ title, message, okText = "Confirmar", danger = false }) {
   okBtn.style.background = danger ? "#991b1b" : "";
   okBtn.style.borderColor = danger ? "#991b1b" : "";
   document.getElementById("confirmModal").classList.add("open");
+  _pushModalHist();
   return new Promise(res => { _confirmResolver = res; });
 }
 function resolveConfirm(val, fromPopState) {
@@ -2630,28 +2948,29 @@ function openPanelSettings() {
     </div>
     ${!isIndividual ? `
     <div style="margin-bottom:0.9rem;padding:0.85rem;background:var(--subtle);border:1px solid var(--line);border-radius:10px;">
-      <div style="font-weight:600;font-size:0.82rem;color:var(--accent);margin-bottom:0.5rem;">Membrete y firma de informes</div>
+      <div style="font-weight:600;font-size:0.82rem;color:var(--accent);margin-bottom:0.5rem;">Encabezado y firma del PDF</div>
       <div class="qe-grid" style="margin-top:0;">
-        <div><label>Evaluador/a</label><input id="grpRepEval" value="${esc(grpEvalVal)}" placeholder="Ej. Psic. Ana Gómez"></div>
-        <div><label>Membrete opcional</label><input id="grpRepClinic" value="${esc(grpInstVal)}" placeholder="Vacío = formato neutro"></div>
+        <div><label>Tu nombre en los PDFs</label><input id="grpRepEval" value="${esc(grpEvalVal)}" placeholder="Ej. Psic. Ana Gómez"></div>
+        <div><label>Centro o empresa (opcional)</label><input id="grpRepClinic" value="${esc(grpInstVal)}" placeholder="Ej. Clínica Norte"></div>
       </div>
+      ${hasSuite ? buildInlineLogoRowHtml("report_logo") : ""}
       <label class="chk-inline" style="margin:0.65rem 0 0.65rem;background:#fff;font-size:0.8rem;width:100%;">
         <input type="checkbox" id="grpRepSig" ${grpSigVal ? "checked" : ""}>
-        Incluir firma y fecha en informes individuales
+        Agregar espacio para tu firma y fecha al final del PDF
       </label>
-      <button type="button" class="btn btn-sm" style="width:100%;min-height:40px;" onclick="saveGroupReportProfile()">Guardar membrete y firma</button>
+      <button type="button" class="btn btn-sm" style="width:100%;min-height:40px;" onclick="saveGroupReportProfile()">Guardar encabezado</button>
     </div>` : ""}
     <div style="margin-bottom:0.9rem;padding:0.8rem 0.9rem;background:#fff;border:1px solid var(--line);border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;">
       <div>
-        <div style="font-size:0.84rem;font-weight:600;color:var(--ink);">Resultados al participante</div>
-        <div style="font-size:0.75rem;color:var(--muted);">${st.show_results ? "Visibles al terminar" : "Solo comprobante (recomendado)"}</div>
+        <div style="font-size:0.84rem;font-weight:600;color:var(--ink);">¿Ven sus resultados al terminar?</div>
+        <div style="font-size:0.75rem;color:var(--muted);">${st.show_results ? "Sí · Ven sus puntajes" : "No · Solo ven \"Enviado\" (recomendado)"}</div>
       </div>
       <button type="button" class="btn btn-ghost btn-sm" style="min-height:36px;" onclick="updateStudyField({ show_results: ${st.show_results ? "false" : "true"} }, 'Visibilidad actualizada');closePanelSettings();">${st.show_results ? "Ocultar" : "Mostrar"}</button>
     </div>
     ${!hasSuite && STATE.panelKey ? `
     <div style="margin-bottom:0.9rem;padding:0.7rem 0.8rem;background:#fffbeb;border:1px solid #fde68a;border-radius:9px;font-size:0.78rem;color:#92400e;">
-      <strong>Respaldo privado (no compartir):</strong>
-      <button type="button" class="link-btn" style="text-decoration:underline;color:#92400e;font-weight:600;margin-left:0.25rem;" onclick="copySafe('${esc(guestPrivateUrl)}', this, 'Enlace privado copiado')">Copiar llave</button>
+      <strong>Tu enlace privado (no lo compartas):</strong>
+      <button type="button" class="link-btn" style="text-decoration:underline;color:#92400e;font-weight:600;margin-left:0.25rem;" onclick="copySafe('${esc(guestPrivateUrl)}', this, 'Enlace privado copiado')">Copiar</button>
     </div>` : ""}
     <div style="padding-top:0.75rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:0.6rem;">
       <span style="font-size:0.74rem;color:var(--muted);">Código: ${esc(st.code)}</span>
@@ -2684,8 +3003,7 @@ async function saveGroupReportProfile() {
   const evaluator = (document.getElementById("grpRepEval")?.value || "").trim();
   const clinic = (document.getElementById("grpRepClinic")?.value || "").trim();
   const includeSig = Boolean(document.getElementById("grpRepSig")?.checked);
-  try { localStorage.setItem("bivec:report_defaults", JSON.stringify({ evaluator, clinic, includeSig, customized:true })); } catch(e) {}
-  await updateStudyField({ institution: clinic, report_evaluator: evaluator, report_include_sig: includeSig }, "Membrete y firma guardados");
+  await updateStudyField({ institution: clinic, report_evaluator: evaluator, report_include_sig: includeSig }, "Encabezado guardado");
   closePanelSettings();
 }
 async function deleteStudy() {
@@ -2716,7 +3034,7 @@ async function toggleStudyOpenPill(btn) {
   st.is_open = nextOpen ? 1 : 0;
   btn.classList.toggle("is-open", nextOpen);
   btn.setAttribute("aria-checked", String(nextOpen));
-  const lbl = btn.querySelector(".ss-lbl"); if (lbl) lbl.textContent = nextOpen ? "Recolección activa" : "Recolección cerrada";
+  const lbl = btn.querySelector(".ss-lbl"); if (lbl) lbl.textContent = nextOpen ? "Enlace activo" : "Enlace cerrado";
   const strip = document.getElementById("panelLinkStrip"); if (strip) strip.style.display = nextOpen ? "flex" : "none";
   try {
     const tok = getPanelToken();
@@ -2725,12 +3043,12 @@ async function toggleStudyOpenPill(btn) {
       body: JSON.stringify({ is_open: nextOpen })
     });
     if (!res.ok) throw new Error();
-    showToast(nextOpen ? "Recolección activa" : "Recolección cerrada");
+    showToast(nextOpen ? "Enlace activo" : "Enlace cerrado");
   } catch(e) {
     st.is_open = prevOpen ? 1 : 0;
     btn.classList.toggle("is-open", prevOpen);
     btn.setAttribute("aria-checked", String(prevOpen));
-    if (lbl) lbl.textContent = prevOpen ? "Recolección activa" : "Recolección cerrada";
+    if (lbl) lbl.textContent = prevOpen ? "Enlace activo" : "Enlace cerrado";
     if (strip) strip.style.display = prevOpen ? "flex" : "none";
     showToast("No se pudo cambiar el estado", true);
   } finally { btn.dataset.busy = "0"; }
@@ -2753,10 +3071,10 @@ async function loadPanelView(opts) {
   if (!tok) {
     showStage("view-panel");
     el.innerHTML = `
-      <div class="rep-banner"><div><h2 class="rep-h1">Panel de evaluación — ${esc(STATE.panelCode)}</h2><p class="rep-sub">Introduce tu llave privada o inicia sesión en Mi cuenta para acceder a los resultados.</p></div></div>
+      <div class="rep-banner"><div><h2 class="rep-h1">Panel de evaluación — ${esc(STATE.panelCode)}</h2><p class="rep-sub">Introduce tu código de acceso o inicia sesión en Mi cuenta para acceder a los resultados.</p></div></div>
       <div class="field" style="max-width:460px;">
-        <label for="manualKeyInput">Llave privada</label>
-        <input id="manualKeyInput" type="password" placeholder="Pega aquí tu llave privada">
+        <label for="manualKeyInput">Código de acceso del panel</label>
+        <input id="manualKeyInput" type="password" placeholder="Pega aquí tu código de acceso">
       </div>
       <div class="btn-row">
         <button type="button" class="btn btn-sm" onclick="STATE.panelKey=document.getElementById('manualKeyInput').value.trim();loadPanelView();">Entrar al panel</button>
@@ -2803,7 +3121,7 @@ async function loadPanelView(opts) {
       <div class="panel-top-bar">
         ${hasSuite
           ? `<a class="panel-back-link" href="${SUITE_URL_BASE}">← Mis evaluaciones</a>`
-          : `<a class="btn btn-sm" style="min-height:36px;" href="${SUITE_URL_BASE}?claim=${encodeURIComponent(st.code || STATE.panelCode)}#key=${encodeURIComponent(STATE.panelKey || "")}">Guardar en la nube</a>`
+          : `<a class="btn btn-sm" style="min-height:36px;" href="${SUITE_URL_BASE}?claim=${encodeURIComponent(st.code || STATE.panelCode)}#key=${encodeURIComponent(STATE.panelKey || "")}">Guardar en mi cuenta</a>`
         }
         <div class="panel-top-icons">
           <button type="button" class="icon-sq-btn" title="Actualizar respuestas" aria-label="Actualizar respuestas" onclick="manualRefreshPanel(this)">${refreshSvg}</button>
@@ -2814,9 +3132,38 @@ async function loadPanelView(opts) {
     const statusPillHtml = `
       <button type="button" class="status-switch ${st.is_open ? "is-open" : ""}" role="switch" aria-checked="${st.is_open ? "true" : "false"}" onclick="toggleStudyOpenPill(this)">
         <span class="ss-dot"></span>
-        <span class="ss-lbl">${st.is_open ? "Recolección activa" : "Recolección cerrada"}</span>
+        <span class="ss-lbl">${st.is_open ? "Enlace activo" : "Enlace cerrado"}</span>
         <span class="ss-track" aria-hidden="true"><span class="ss-thumb"></span></span>
       </button>`;
+
+    const bat = data.battery || null;
+    const urlParamsNow = new URLSearchParams(location.search);
+    const deepTab = urlParamsNow.get("tab");
+    if (deepTab === "responses" && !opts.silent) _panelMainTab = "responses";
+    const partnerBase = (bat && bat.partner_instrument_id === "bf-es-1.3") ? "../test-big-five-es/" : "./";
+    const partnerLbl = (bat && bat.partner_instrument_id === "bf-es-1.3") ? "Big Five" : "PHQ-9 / GAD-7";
+    const batSwitchHtml = bat ? (
+      bat.role === "stage1"
+        ? `<div class="bat-stage-bar">
+             <span class="bat-stage-pill active">● Parte 1: PHQ-9 / GAD-7 (${k.total_n})</span>
+             <a class="bat-stage-pill" href="${partnerBase}?panel=${encodeURIComponent(bat.partner_code)}">Parte 2: ${esc(partnerLbl)} (${bat.partner_total_n || 0})</a>
+           </div>`
+        : `<div class="bat-stage-bar">
+             <a class="bat-stage-pill" href="${partnerBase}?panel=${encodeURIComponent(bat.partner_code)}">Parte 1: ${esc(partnerLbl)} (${bat.partner_total_n || 0})</a>
+             <span class="bat-stage-pill active">● Parte 2: PHQ-9 / GAD-7 (${k.total_n})</span>
+           </div>`
+    ) : "";
+    const deepProto = Number(urlParamsNow.get("proto") || 0);
+    if (deepProto > 0 && !window._phqDeepProtoOpened) {
+      window._phqDeepProtoOpened = true;
+      try {
+        urlParamsNow.delete("proto");
+        const cleanQ = urlParamsNow.toString();
+        history.replaceState(null, "", location.pathname + (cleanQ ? "?" + cleanQ : "") + (location.hash || ""));
+      } catch(e) {}
+      await openPanelRow(deepProto, isIndividual);
+      return;
+    }
 
     const instLbl = instHumanLabel(st.instrument_id);
     const firstProtoId = rows.length ? rows[0].id : null;
@@ -2860,7 +3207,7 @@ async function loadPanelView(opts) {
         </div>
         <div style="background:#fff;border:1px solid rgba(15,23,42,0.08);border-radius:13px;padding:1rem 1.15rem;font-size:0.83rem;color:var(--muted);line-height:1.5;box-shadow:0 1px 2px rgba(15,23,42,0.03), 0 4px 12px -2px rgba(15,23,42,0.03);">
           ${k.total_n > 0
-            ? `<strong style="color:var(--ink);">Protocolo recibido.</strong> Abre el informe para ver el PDF A4 de 2 páginas, descargar el Excel o editar membrete y firma.`
+            ? `<strong style="color:var(--ink);">Evaluación lista.</strong> Abre el informe para descargar el PDF o el Excel.`
             : `El informe PDF y el Excel se activan automáticamente en cuanto la persona termine.`
           }
         </div>`;
@@ -2889,6 +3236,13 @@ async function loadPanelView(opts) {
         const statusBadge = hasI9
           ? `<span class="kpi-band err" style="margin:0;">Alerta Ítem 9</span>`
           : (ok ? `<span class="badge-done">Completa</span>` : `<span class="badge-rev">Revisar</span>`);
+        const normP = String(row.participant_code || "").trim().toLowerCase();
+        const partnerMatch = (bat && bat.matches && normP) ? bat.matches[normP] : null;
+        const partnerBtn = bat ? (
+          partnerMatch
+            ? `<a class="btn btn-soft btn-sm" style="min-height:32px;padding:0 0.58rem;font-size:0.75rem;margin-left:0.35rem;" href="${partnerBase}?panel=${encodeURIComponent(bat.partner_code)}&proto=${partnerMatch.id}">${esc(partnerLbl)} ›</a>`
+            : `<span style="font-size:0.72rem;color:var(--muted);margin-left:0.35rem;">${esc(partnerLbl)} pend.</span>`
+        ) : "";
         rowsHtml += `
           <tr class="resp-item-row" data-valid="${ok?"1":"0"}" data-i9="${hasI9?"1":"0"}" data-q="${qSearch}" data-ts="${row.created_at||0}" data-pid="${pidSort}" data-dur="${row.duration_sec||0}">
             <td><strong>${pLabel}</strong></td>
@@ -2896,7 +3250,7 @@ async function loadPanelView(opts) {
             <td style="font-variant-numeric:tabular-nums;">${pVal!==null?fmtEs(pVal,pVal%1?1:0):"—"}</td>
             <td style="font-variant-numeric:tabular-nums;">${gVal!==null?fmtEs(gVal,gVal%1?1:0):"—"}</td>
             <td>${statusBadge}</td>
-            <td style="text-align:right;"><button type="button" class="btn btn-ghost btn-sm" style="min-height:32px;padding:0 0.65rem;font-size:0.78rem;" onclick="openPanelRow(${row.id}, false)">Informe ›</button></td>
+            <td style="text-align:right;white-space:nowrap;"><button type="button" class="btn btn-ghost btn-sm" style="min-height:32px;padding:0 0.65rem;font-size:0.78rem;" onclick="openPanelRow(${row.id}, false)">Informe ›</button>${partnerBtn}</td>
           </tr>`;
         mobRespHtml += `
           <button type="button" class="resp-card-tap resp-item-card" data-valid="${ok?"1":"0"}" data-i9="${hasI9?"1":"0"}" data-q="${qSearch}" data-ts="${row.created_at||0}" data-pid="${pidSort}" data-dur="${row.duration_sec||0}" onclick="openPanelRow(${row.id}, false)">
@@ -2904,6 +3258,7 @@ async function loadPanelView(opts) {
               <div style="display:flex;align-items:center;gap:0.45rem;margin-bottom:0.2rem;flex-wrap:wrap;">
                 <strong style="font-size:0.92rem;color:var(--ink);">${pLabel}</strong>
                 ${hasI9 ? `<span class="kpi-band err" style="margin:0;font-size:0.7rem;">Alerta Ítem 9</span>` : (ok ? "" : `<span class="badge-rev">Revisar</span>`)}
+                ${bat ? `<span style="font-size:0.7rem;font-weight:600;color:${partnerMatch ? "#0F766E" : "#64748B"};">${partnerMatch ? "✓ Ambas partes" : "Solo " + (bat.role === "stage1" ? "Parte 1" : "Parte 2")}</span>` : ""}
               </div>
               <div style="font-size:0.77rem;color:var(--muted);">${dt} · ${durTxt} · PHQ ${pVal!==null?fmtEs(pVal,0):"—"} · GAD ${gVal!==null?fmtEs(gVal,0):"—"}${aVal!==null?" · ADS "+fmtEs(aVal,0):""}</div>
             </div>
@@ -2921,9 +3276,12 @@ async function loadPanelView(opts) {
       const avg = arr => arr.length ? arr.reduce((a,b)=>a+b,0)/arr.length : null;
       const pctGe = (arr, cut) => arr.length ? Math.round(100 * arr.filter(v => v >= cut).length / arr.length) : 0;
       const bars = [];
+      const isPhq8Study = st.instrument_id === "phq8-gad7-es-1.0";
+      const phqMax = isPhq8Study ? 24 : 27;
+      const adsMax = isPhq8Study ? 45 : 48;
       if (pVals.length) {
         const m = avg(pVals);
-        bars.push(`<div class="snap-row"><div class="snap-head"><strong>Depresión · PHQ-9 (Media del grupo)</strong><span><strong style="color:var(--accent);">${fmtEs(m,1)} / 27</strong> <span style="color:var(--muted);">· ${pctGe(pVals,10)} % ≥ 10</span></span></div>${renderSegBar(m, 27, 10)}</div>`);
+        bars.push(`<div class="snap-row"><div class="snap-head"><strong>${isPhq8Study ? "Depresión · PHQ-8" : "Depresión · PHQ-9"} (Media del grupo)</strong><span><strong style="color:var(--accent);">${fmtEs(m,1)} / ${phqMax}</strong> <span style="color:var(--muted);">· ${pctGe(pVals,10)} % ≥ 10</span></span></div>${renderSegBar(m, phqMax, 10)}</div>`);
       }
       if (gVals.length) {
         const m = avg(gVals);
@@ -2931,13 +3289,13 @@ async function loadPanelView(opts) {
       }
       if (aVals.length) {
         const m = avg(aVals);
-        bars.push(`<div class="snap-row"><div class="snap-head"><strong>Carga combinada · PHQ-ADS (Media)</strong><span><strong style="color:var(--accent);">${fmtEs(m,1)} / 48</strong> <span style="color:var(--muted);">· ${pctGe(aVals,20)} % ≥ 20</span></span></div>${renderSegBar(m, 48, 20)}</div>`);
+        bars.push(`<div class="snap-row"><div class="snap-head"><strong>Carga combinada · PHQ-ADS (Media)</strong><span><strong style="color:var(--accent);">${fmtEs(m,1)} / ${adsMax}</strong> <span style="color:var(--muted);">· ${pctGe(aVals,20)} % ≥ 20</span></span></div>${renderSegBar(m, adsMax, 20)}</div>`);
       }
       snapHtml = `
         <div class="snap-card">
           <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0.35rem;margin-bottom:0.85rem;">
             <strong style="font-size:0.9rem;color:var(--ink);">Perfil del grupo (promedios y corte clínico)</strong>
-            <span style="font-size:0.75rem;color:var(--muted);">${rows.length} protocolos${i9Count ? " · " + i9Count + " alerta(s) Ítem 9" : ""}</span>
+            <span style="font-size:0.75rem;color:var(--muted);">${rows.length} ${rows.length === 1 ? "respuesta" : "respuestas"}${i9Count ? " · " + i9Count + " alerta(s) Ítem 9" : ""}</span>
           </div>
           ${bars.join("")}
         </div>`;
@@ -2951,6 +3309,13 @@ async function loadPanelView(opts) {
     const showFilters = (k.flagged_n > 0 || i9Count > 0) && k.total_n > 1;
     const showSearch = k.total_n > 3;
 
+    const proActive = isPanelPro(data);
+    const batFunnelHtml = bat ? `
+      <div class="bat-funnel-strip">
+        <span><strong>2 tests seguidos:</strong> ${bat.role === "stage1" ? `${k.total_n} completaron Parte 1 · ${bat.partner_total_n || 0} completaron Parte 2` : `${bat.partner_total_n || 0} en Parte 1 → ${k.total_n} completaron Parte 2`}</span>
+        <a href="${partnerBase}?panel=${encodeURIComponent(bat.partner_code)}" style="color:var(--accent);font-weight:700;text-decoration:underline;font-size:0.79rem;">Ver ${esc(partnerLbl)} →</a>
+      </div>` : "";
+
     el.innerHTML = `
       ${topBarHtml}
       <div class="rep-banner">
@@ -2960,43 +3325,38 @@ async function loadPanelView(opts) {
             <span class="inst-meta-pill">${esc(instLbl)}</span>
             ${statusPillHtml}
           </div>
+          ${batSwitchHtml}
           <div class="hero-kpi-line">
             <span class="hero-kpi-num">${k.total_n}</span>
-            <span class="hero-kpi-cap">${k.total_n === 1 ? "respuesta" : "respuestas"} / ${st.max_export_rows || 200}</span>
+            <span class="hero-kpi-cap">de ${st.max_export_rows || 200} personas</span>
+            ${!proActive ? `<button type="button" class="hero-flag-chip" style="background:#EEF2F7;color:#142B47;border-color:#CBD5E1;" onclick="openStudyPaywall('study_cap')">+ Ampliar a 500</button>` : ""}
             ${i9Count > 0 ? `<button type="button" class="hero-flag-chip" style="background:#fef2f2;color:#991b1b;border-color:#fecaca;" onclick="setPanelMainTab('responses','flagged')">${i9Count} alerta Ítem 9 ›</button>` : ""}
             ${k.flagged_n > 0 ? `<button type="button" class="hero-flag-chip" onclick="setPanelMainTab('responses','flagged')">${k.flagged_n} por revisar ›</button>` : ""}
           </div>
         </div>
         <div class="panel-actions ${k.total_n > 0 ? "rep-bar" : "pair-equal"}">
           ${k.total_n > 0
-            ? `<button id="grpPdfBtn" type="button" class="btn btn-primary-act" onclick="downloadGroupPDF(this, 'preview')">${iDocSvg}<span>Resumen PDF</span></button>
-               <button id="grpXlsBtn" type="button" class="btn btn-soft btn-sec-act" onclick="downloadGroupExcel(this, false)">${iXlsSvg}<span>Excel grupal</span></button>
-               <button type="button" class="btn btn-ghost btn-icon" title="Compartir Excel grupal" aria-label="Compartir Excel grupal" onclick="downloadGroupExcel(document.getElementById('grpXlsBtn'), true)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>`
+            ? `<button id="grpPdfBtn" type="button" class="btn btn-primary-act" onclick="downloadGroupPDF(this, 'preview')">${iDocSvg}<span>Resumen del grupo (PDF)</span></button>
+               <button id="grpXlsBtn" type="button" class="btn btn-soft btn-sec-act" onclick="downloadGroupExcel(this, false)">${iXlsSvg}<span>Excel del grupo</span></button>
+               <button type="button" class="btn btn-ghost btn-icon" title="Compartir Excel del grupo" aria-label="Compartir Excel del grupo" onclick="downloadGroupExcel(document.getElementById('grpXlsBtn'), true)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>`
             : `<a class="btn btn-primary-act" href="${waGrpUrl}" target="_blank" rel="noopener noreferrer">${iSendSvg}<span>WhatsApp</span></a>
                <button type="button" class="btn btn-soft btn-sec-act" onclick="copySafe('${esc(partUrl)}', this, 'Enlace copiado')">${iCopySvg}<span>Copiar enlace</span></button>
                <div class="locked-acts-row">
-                 <button type="button" class="btn btn-ghost btn-locked" disabled title="Disponible al recibir la primera respuesta">${iLockSvg}<span>Resumen PDF</span></button>
-                 <button type="button" class="btn btn-ghost btn-locked" disabled title="Disponible al recibir la primera respuesta">${iLockSvg}<span>Excel grupal</span></button>
+                 <button type="button" class="btn btn-ghost btn-locked" disabled title="Disponible al recibir la primera respuesta">${iLockSvg}<span>Resumen del grupo (PDF)</span></button>
+                 <button type="button" class="btn btn-ghost btn-locked" disabled title="Disponible al recibir la primera respuesta">${iLockSvg}<span>Excel del grupo</span></button>
                </div>
                <p class="locked-hint">El resumen PDF y el Excel se habilitan automáticamente al recibir la primera respuesta.</p>`
           }
         </div>
-        ${k.total_n >= 2 ? (st.tier === "pro"
+        ${k.total_n >= 2 ? (proActive
           ? `<div style="margin-top:0.65rem;width:100%;">
-               <button id="grpZipBtn" type="button" class="btn btn-soft btn-sm" style="width:100%;min-height:40px;" onclick="downloadGroupIndividualZip(this)">${iDocSvg}<span>Descargar los ${k.total_n} informes PDF juntos (.zip)</span></button>
+               <button id="grpZipBtn" type="button" class="btn btn-soft btn-sm" style="width:100%;min-height:40px;" onclick="downloadGroupIndividualZip(this)">${iDocSvg}<span>Descargar ${k.total_n} PDFs individuales (.zip)</span></button>
              </div>`
           : `<div style="margin-top:0.65rem;width:100%;">
-               <button id="grpZipBtn" type="button" onclick="const m=document.getElementById('zipProBox');if(m)m.style.display=m.style.display==='none'?'flex':'none';" style="width:100%;min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:0.5rem;padding:0.45rem 0.85rem;border-radius:10px;border:1px dashed #CBD5E1;background:#F8FAFC;color:#475569;font:inherit;font-size:0.81rem;font-weight:500;cursor:pointer;">
-                 <span style="display:inline-flex;align-items:center;gap:0.45rem;">${iLockSvg}<span>Descargar los ${k.total_n} informes PDF juntos (.zip)</span></span>
-                 <span style="font-size:0.69rem;font-weight:700;padding:0.12rem 0.42rem;border-radius:5px;background:#E2E8F0;color:#334155;white-space:nowrap;">PRO · $29</span>
+               <button id="grpZipBtn" type="button" onclick="openStudyPaywall('study_zip')" style="width:100%;min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:0.5rem;padding:0.45rem 0.85rem;border-radius:10px;border:1px dashed #CBD5E1;background:#F8FAFC;color:#475569;font:inherit;font-size:0.81rem;font-weight:500;cursor:pointer;">
+                 <span style="display:inline-flex;align-items:center;gap:0.45rem;">${iLockSvg}<span>1 PDF individual por persona (${k.total_n} en .zip)</span></span>
+                 <span style="font-size:0.69rem;font-weight:700;padding:0.12rem 0.42rem;border-radius:5px;background:#E2E8F0;color:#334155;white-space:nowrap;">Pro · $29</span>
                </button>
-               <div id="zipProBox" style="display:none;margin-top:0.45rem;background:#FFFFFF;border:1px solid var(--line);border-radius:10px;padding:0.72rem 0.85rem;align-items:center;justify-content:space-between;gap:0.65rem;flex-wrap:wrap;">
-                 <span style="font-size:0.78rem;color:var(--muted);flex:1 1 200px;">Descarga los <strong>${k.total_n} PDFs individuales</strong> en 1 clic sin marca BIVEC.</span>
-                 <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
-                   <button type="button" class="btn btn-ghost btn-sm" onclick="downloadGroupIndividualZip(this)">Probar 5 gratis</button>
-                   <a class="btn btn-sm" href="../instituciones/?plan=evento_pro&estudio=${encodeURIComponent(STATE.panelCode)}#planes">Desbloquear ($29)</a>
-                 </div>
-               </div>
              </div>`
         ) : ""}
       </div>
@@ -3016,6 +3376,7 @@ async function loadPanelView(opts) {
       </div>
 
       <div id="panelTabSummary" style="display:${_panelMainTab === "summary" ? "block" : "none"};">
+        ${batFunnelHtml}
         ${snapHtml}
         <details class="adv-disc" style="margin-top:0.75rem;padding:0.7rem 0.9rem;">
           <summary>Nota metodológica y ética para tesis (APA · CONSORT)</summary>
@@ -3091,24 +3452,59 @@ async function openPanelRow(protoId, fromIndividual) {
     for (let i=0; i<9; i++) if (resp17[i] >= "0" && resp17[i] <= "3") ans["PHQ"+(i+1)] = Number(resp17[i]);
     for (let i=0; i<7; i++) if (resp17[9+i] >= "0" && resp17[9+i] <= "3") ans["GAD"+(i+1)] = Number(resp17[9+i]);
     const qs = buildQuestions(mode);
-    const rDef = (STATE.panelData && STATE.panelData.workspace_defaults) || getReportDefaults();
+    const st = d.study || {};
+    if (STATE.panelData) {
+      if (d.workspace_defaults) STATE.panelData.workspace_defaults = d.workspace_defaults;
+      if (d.study) STATE.panelData.study = { ...(STATE.panelData.study || {}), ...d.study };
+      if (d.entitlements) STATE.panelData.entitlements = d.entitlements;
+    }
+    const rDef = d.workspace_defaults || (STATE.panelData && STATE.panelData.workspace_defaults) || getReportDefaults();
+    const hasCloudSig = st.report_include_sig !== null && st.report_include_sig !== undefined;
+    const includeSig = hasCloudSig ? Boolean(st.report_include_sig) : (typeof rDef.includeSig === "boolean" ? rDef.includeSig : true);
+    const clinic = st.report_clinic_set ? (st.institution || "") : ((st.institution || "").trim() || rDef.clinic || "");
+    const evaluator = (st.report_evaluator !== null && st.report_evaluator !== undefined)
+      ? (st.report_evaluator || "Autoadministrado")
+      : (rDef.evaluator || "Evaluador/a");
     const dt = d.protocol.created_at ? (typeof d.protocol.created_at === "number" ? new Date(d.protocol.created_at * 1000).toLocaleDateString("es-ES") : String(d.protocol.created_at).slice(0,10)) : new Date().toLocaleDateString("es-ES");
     STATE.lastReport = {
       res: computeScores(ans, {}, mode, d.protocol.duration_sec || 90),
       answers: ans, questions: qs,
       label: d.protocol.participant_code || ("ID-" + protoId),
-      evaluator: (d.study && d.study.report_evaluator) || rDef.evaluator || "Evaluador/a",
-      clinic: (d.study && d.study.institution) || rDef.clinic || "",
-      includeSig: typeof rDef.includeSig === "boolean" ? rDef.includeSig : true,
-      normKey: "gen", scope: "Evaluación registrada en BIVEC Suite", fecha: dt
+      evaluator, clinic, includeSig,
+      normKey: "gen", scope: "Evaluación registrada en BIVEC Suite", fecha: dt,
+      _protoId: protoId
     };
     document.getElementById("crisisCard").style.display = STATE.lastReport.res.item9Alert ? "block" : "none";
     if (STATE.lastReport.res.item9Alert) populateCrisisSelect();
     document.getElementById("receiptOnlyCard").style.display = "none";
     document.getElementById("fullReportWrap").style.display = "block";
+    document.getElementById("repBatteryNextWrap").style.display = "none";
+    document.getElementById("soloSuiteBridge").style.display = "none";
     document.getElementById("reportBackBar").style.display = fromIndividual ? "none" : "block";
     document.getElementById("btnSaveSelfCloud").style.display = "none";
     document.getElementById("backToSuiteLink").style.display = "";
+
+    // 2-test tab switcher when viewing a battery participant report
+    const protoTabs = document.getElementById("repProtoTabsWrap");
+    if (protoTabs && d.battery) {
+      const b = d.battery;
+      const pBase = b.partner_instrument_id === "bf-es-1.3" ? "../test-big-five-es/" : "./";
+      const pLbl = b.partner_instrument_id === "bf-es-1.3" ? "Big Five" : "PHQ-9 / GAD-7";
+      const curLbl = "PHQ-9 / GAD-7";
+      const partnerTab = b.partner_protocol_id
+        ? `<a class="bat-stage-pill" href="${pBase}?panel=${encodeURIComponent(b.partner_code)}&proto=${b.partner_protocol_id}">${esc(pLbl)} · Ver informe →</a>`
+        : `<span class="bat-stage-pill" style="opacity:0.7;">${esc(pLbl)} · Pendiente</span>`;
+      protoTabs.style.display = "block";
+      protoTabs.innerHTML = `<div class="bat-stage-bar" style="margin-top:0;">${
+        b.role === "stage1"
+          ? `<span class="bat-stage-pill active">● ${curLbl}</span>${partnerTab}`
+          : `${partnerTab}<span class="bat-stage-pill active">● ${curLbl}</span>`
+      }</div>`;
+    } else if (protoTabs) {
+      protoTabs.style.display = "none";
+      protoTabs.innerHTML = "";
+    }
+
     renderReportView();
     showStage("view-report");
   } catch(e) { showToast("Error de conexión al abrir protocolo.", true); }
@@ -3130,12 +3526,23 @@ async function downloadGroupPDF(btn, mode) {
     const { jsPDF } = window.jspdf;
     const doc = new jsPDF({ unit:"mm", format:"a4" });
     const st = d.study || (STATE.panelData && STATE.panelData.study) || {};
+    const wsDefG = d.workspace_defaults || (STATE.panelData && STATE.panelData.workspace_defaults) || {};
+    const isProGrp = isPanelPro(d);
+    let _grpLogoUrl = "";
+    if (isProGrp) {
+      try { _grpLogoUrl = wsDefG.logo || localStorage.getItem("bivec:report_logo_dataurl") || ""; } catch(e) {}
+    }
     const NAVY=[20,43,71], INK=[15,23,42], MUTED=[92,104,120], SOFT=[248,250,252], LINE=[220,226,234];
     const fecha = new Date().toLocaleDateString("es-ES");
     const instLbl = instHumanLabel(st.instrument_id);
 
     doc.setFont("helvetica","normal"); doc.setFontSize(7.5); doc.setTextColor(...MUTED);
-    doc.text(st.institution ? st.institution.toUpperCase() : "INFORME TÉCNICO GRUPAL · BIVEC OPEN LAB (BIVEC-MT-02 v1.0)", 14, 10);
+    if (_grpLogoUrl) {
+      try { doc.addImage(_grpLogoUrl, "PNG", 14, 4.2, 22, 6, undefined, "FAST"); } catch(e) {}
+      doc.text(st.institution ? st.institution.toUpperCase() : "INFORME TÉCNICO GRUPAL · PHQ-9 Y GAD-7", 39, 9.5);
+    } else {
+      doc.text(st.institution ? st.institution.toUpperCase() : "INFORME TÉCNICO GRUPAL · BIVEC OPEN LAB (BIVEC-MT-02 v1.0)", 14, 10);
+    }
     doc.text("Página 1 de 1", 196, 10, { align:"right" });
     doc.setDrawColor(...LINE); doc.setLineWidth(0.3); doc.line(14, 12, 196, 12);
 
@@ -3188,16 +3595,16 @@ async function downloadGroupPDF(btn, mode) {
 
     doc.setDrawColor(...LINE); doc.line(14, 283, 196, 283);
     doc.setFontSize(7.1); doc.setTextColor(...MUTED);
-    doc.text("BIVEC Open Lab · somosbivec.com/phq-gad/ · Reactivos de uso libre Pfizer Inc. (2010)", 14, 287.5);
+    doc.text(_grpLogoUrl ? (st.institution || "Informe grupal PHQ-9 y GAD-7 · Uso profesional") : "BIVEC Open Lab · somosbivec.com/phq-gad/ · Reactivos de uso libre Pfizer Inc. (2010)", 14, 287.5);
 
     const fname = `Informe_Grupal_${STATE.panelCode}_PHQ9_GAD7_BIVEC.pdf`;
     if (mode === "share") {
       await sharePdfDoc(doc, fname, `Informe Grupal · ${st.title || STATE.panelCode}`);
     } else if (mode === "preview" && window.pdfjsLib) {
-      await openPdfPreviewModal(doc, fname, "Vista previa del Informe Grupal PDF A4");
+      await openPdfPreviewModal(doc, fname, "Vista previa del Resumen del Grupo (PDF)");
     } else {
       doc.save(fname);
-      showToast("Informe grupal PDF descargado");
+      showToast("Resumen grupal PDF descargado");
     }
   } catch(e) { showToast(e.message || "No se pudo generar el PDF grupal", true); }
   finally { if (btn) { btn.disabled = false; btn.innerHTML = orig; } }
@@ -3221,14 +3628,23 @@ async function downloadGroupIndividualZip(btn) {
     const rows = d.rows || [];
     if (!d.ok || !rows.length) { showToast("Aún no hay respuestas para exportar.", true); return; }
 
-    const isPro = Boolean(d.study && d.study.tier === "pro");
+    const isPro = isPanelPro(d);
     const limit = isPro ? rows.length : Math.min(5, rows.length);
     const subset = rows.slice(0, limit);
     const zip = new window.JSZip();
-    const iv = (d.study && d.study.instrument_id) || (STATE.panelData && STATE.panelData.study && STATE.panelData.study.instrument_id) || "phq-gad-es-1.0";
+    const stExp = d.study || (STATE.panelData && STATE.panelData.study) || {};
+    const iv = stExp.instrument_id || "phq-gad-es-1.0";
     const mode = instrumentIdToMode(iv);
     const qs = buildQuestions(mode);
     const rDef = (d.workspace_defaults || (STATE.panelData && STATE.panelData.workspace_defaults) || getReportDefaults());
+    if (STATE.panelData && d.workspace_defaults) STATE.panelData.workspace_defaults = d.workspace_defaults;
+    if (STATE.panelData && d.study) STATE.panelData.study = { ...(STATE.panelData.study || {}), ...d.study };
+    const hasCloudSigZ = stExp.report_include_sig !== null && stExp.report_include_sig !== undefined;
+    const includeSigZ = hasCloudSigZ ? Boolean(stExp.report_include_sig) : (typeof rDef.includeSig === "boolean" ? rDef.includeSig : true);
+    const clinicZ = stExp.report_clinic_set ? (stExp.institution || "") : ((stExp.institution || "").trim() || rDef.clinic || "");
+    const evalZ = (stExp.report_evaluator !== null && stExp.report_evaluator !== undefined)
+      ? (stExp.report_evaluator || "Autoadministrado")
+      : (rDef.evaluator || "Evaluador/a");
     const usedNames = new Map();
 
     for (let idx = 0; idx < subset.length; idx++) {
@@ -3244,9 +3660,9 @@ async function downloadGroupIndividualZip(btn) {
         answers: ans,
         questions: qs,
         label: row.participant_code || ("ID-" + row.id),
-        evaluator: (d.study && d.study.report_evaluator) || rDef.evaluator || "Evaluador/a",
-        clinic: (d.study && d.study.institution) || rDef.clinic || "",
-        includeSig: typeof rDef.includeSig === "boolean" ? rDef.includeSig : true,
+        evaluator: evalZ,
+        clinic: clinicZ,
+        includeSig: includeSigZ,
         normKey: "gen",
         scope: "Evaluación registrada en BIVEC Suite",
         fecha: dt
@@ -3280,7 +3696,7 @@ async function downloadGroupIndividualZip(btn) {
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 400);
 
     if (!isPro && rows.length > 5) {
-      showToast(`ZIP con 5 PDFs gratis descargado. Desbloquea los ${rows.length} con Pase Estudio ($29).`);
+      showToast(`5 PDFs de prueba descargados · Bajar los ${rows.length} ($29)`);
       let ban = document.getElementById("zipProUpgradeBanner");
       if (!ban) {
         ban = document.createElement("div");
@@ -3289,7 +3705,7 @@ async function downloadGroupIndividualZip(btn) {
         const linkStrip = document.getElementById("panelLinkStrip") || document.querySelector(".rep-banner");
         if (linkStrip && linkStrip.parentNode) linkStrip.parentNode.insertBefore(ban, linkStrip.nextSibling);
       }
-      ban.innerHTML = `<span>Se descargó la muestra gratuita de <strong>5 PDFs individuales</strong> (de ${rows.length}). Activa <strong>Pase de Estudio ($29 pago único)</strong> para el ZIP completo.</span><a class="btn btn-sm" href="../instituciones/?plan=evento_pro&estudio=${encodeURIComponent(STATE.panelCode)}#planes">Desbloquear ZIP completo</a>`;
+      ban.innerHTML = `<span>Descargaste <strong>5 de ${rows.length} PDFs individuales</strong>.</span><button type="button" class="btn btn-sm" onclick="openStudyPaywall('study_zip')">Bajar los ${rows.length} en 1 clic ($29)</button>`;
     } else {
       showToast(`ZIP descargado (${subset.length} informes PDF)`);
     }
@@ -3377,7 +3793,7 @@ function openPanelApaDrawer() {
   if (!window.BivecApaCitation) { showToast("Cargando módulo de citas...", true); return; }
   const d = STATE.panelData || {};
   const st = d.study || {};
-  const k = d.kpis || {};
+  const k = d.kpi || {};
   const rec = d.recent || [];
   const tsList = rec.map(x => Number(x.created_at || 0)).filter(Boolean);
   window.BivecApaCitation.openDrawer(st.instrument_id || STATE.mode || "phq-gad", {
@@ -3444,19 +3860,37 @@ document.addEventListener("keydown", e => {
   if (p.get("panel")) {
     STATE.panelCode = p.get("panel");
     STATE.panelKey = hashKey || p.get("key") || "";
+    if (location.hash && /key=/.test(location.hash)) {
+      try { history.replaceState(null, "", location.pathname + location.search); } catch(e) {}
+    }
     await loadPanelView();
     return;
   }
   if (p.get("estudio")) {
     STATE.studyCode = p.get("estudio");
     STATE.applyHere = p.get("applyHere") === "1" || p.get("directo") === "1";
+    const hb = document.getElementById("headerBrandLink");
+    if (hb) {
+      hb.removeAttribute("href");
+      hb.innerHTML = '<span>PHQ-9 · GAD-7</span><span class="b-sub">Evaluación asignada</span>';
+    }
+    const sf = document.getElementById("startFoot");
+    if (sf) sf.style.display = "none";
     document.getElementById("modeSelectorWrap").style.display = "none";
     document.getElementById("researchOptBox").style.display = "none";
     document.getElementById("btnOneToggle").style.display = "none";
     document.getElementById("btnGroupToggle").style.display = "none";
     document.getElementById("phqSeoGuide").style.display = "none";
     document.getElementById("invitePidWrap").style.display = "block";
-    if (p.get("pid")) document.getElementById("invitePidInput").value = p.get("pid");
+    if (p.get("pid")) {
+      const pidVal = p.get("pid");
+      const pidInp = document.getElementById("invitePidInput");
+      if (pidInp) { pidInp.value = pidVal; pidInp.style.display = "none"; }
+      const pidLbl = document.querySelector("#invitePidWrap label");
+      if (pidLbl) pidLbl.style.display = "none";
+      const pidBadge = document.getElementById("invitePidFixedBadge");
+      if (pidBadge) { pidBadge.style.display = "block"; pidBadge.textContent = `Código vinculado: ${pidVal}`; }
+    }
     let isOpen = true;
     try {
       const r = await fetch(`${API_BASE}/api/studies/${encodeURIComponent(STATE.studyCode)}/meta`);
@@ -3471,7 +3905,7 @@ document.addEventListener("keydown", e => {
         if (st.is_open === false || st.is_open === 0) {
           isOpen = false;
           document.getElementById("btnStart").disabled = true;
-          document.getElementById("btnStartLbl").textContent = "Recolección cerrada";
+          document.getElementById("btnStartLbl").textContent = "Enlace cerrado";
         }
       }
     } catch(e) {}
@@ -3483,6 +3917,30 @@ document.addEventListener("keydown", e => {
     showStage("view-start");
     return;
   }
+  // Silent cloud report-defaults sync if signed in without visiting /app/
+  try {
+    const sessTok = localStorage.getItem("bivec:session") || "";
+    if (sessTok) {
+      fetch(`${API_BASE}/api/me`, { headers: { "Authorization": `Bearer ${sessTok}` } })
+        .then(r => r.ok ? r.json() : null)
+        .then(me => {
+          const ws = me && me.active_workspace;
+          if (!ws) return;
+          const uName = (me.user?.name || "").trim();
+          const wsBrand = (ws.brand_name || "").trim();
+          const defObj = {
+            evaluator: (ws.default_evaluator || "").trim() || uName,
+            clinic: ws.brand_customized ? wsBrand : ((wsBrand && wsBrand.toLowerCase() !== uName.toLowerCase()) ? wsBrand : ""),
+            includeSig: ws.include_sig !== 0 && ws.include_sig !== false,
+            customized: Boolean(ws.brand_customized),
+            plan: ws.plan || "free"
+          };
+          localStorage.setItem("bivec:report_defaults", JSON.stringify(defObj));
+          if (ws.report_logo) localStorage.setItem("bivec:report_logo_dataurl", ws.report_logo);
+          else localStorage.removeItem("bivec:report_logo_dataurl");
+        }).catch(() => {});
+    }
+  } catch(e) {}
   updateStartHint();
   renderGuestPanels();
   showStage("view-start");
