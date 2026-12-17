@@ -142,13 +142,13 @@
       if (c.trigger === "battery_chain") {
         return {
           badge: "Pase de Estudio · Pago único",
-          title: "Unir 2 tests seguidos en 1 enlace",
+          title: "Unir 2 tests seguidos en 1 grupo",
           price: "$29",
           term: "pago único · sin suscripción · 1 grupo",
           cta: "Activar Pase de Estudio ($29)",
           bullets: [
-            "Envías 1 solo enlace · Cada persona responde ambos tests seguidos",
-            "Amplía 1 grupo hasta 500 personas + todos los PDFs juntos en 1 .zip",
+            "Envías 1 solo enlace al grupo · Cada persona responde ambos tests seguidos",
+            "Amplía ese grupo hasta 500 personas + .zip (1 PDF unido por persona o 2 carpetas + CSV)",
             "Tu propio logo en los PDFs de ese grupo (sin marca BIVEC)"
           ],
           switchLabel: "¿Aplicas varios al año? Ver BIVEC Pro ($149/año)",
@@ -207,13 +207,21 @@
     // pro_annual
     let title = "BIVEC Pro (todos tus estudios)";
     let bullets = [
-      "Grupos ilimitados (hasta 2.000 personas por grupo)",
-      "Descarga todos los PDFs individuales en 1 .zip en todos tus grupos",
+      "Grupos ilimitados (hasta 2.000 personas) + .zip (1 PDF unido por persona o 2 carpetas)",
+      "PDFs de Evolución longitudinal (T1 → Tn con RCI y MCID) ilimitados y sin marca",
       "Tu propio logo en todos tus PDFs (1 a 1 y grupales, sin marca BIVEC)",
-      "Unir 2 tests seguidos ilimitados + espacios separados por centro o cliente"
+      "2 tests seguidos en grupos ilimitados + espacios separados por centro o cliente"
     ];
     if (c.trigger === "report_logo") {
       title = "Tu logo en todos tus PDFs";
+    } else if (c.trigger === "evolution_pdf") {
+      title = "PDFs de Evolución (T1 → Tn) ilimitados";
+      bullets = [
+        "Descarga PDFs de Evolución clínica (curva T1 → Tn, RCI 95 % y MCID) sin límite",
+        "Tu propio logo en todos tus informes individuales y grupales (sin marca BIVEC)",
+        "Grupos ilimitados (hasta 2.000 personas) + 2 tests en grupos + .zip completo",
+        "Espacios separados por consultorio, colegio o cliente (Carpetas gratis siempre)"
+      ];
     } else if (c.trigger === "team_workspace") {
       title = "Espacios separados por centro o cliente";
       bullets = [
@@ -411,7 +419,7 @@
       </ul>
       <button type="button" class="bpw-btn bpw-btn-primary" id="bpwPayBtn" onclick="BivecPaywall._startCheckout()">${esc(spec.cta)}</button>
       ${sampleBtnHtml}
-      <div class="bpw-free-note"><strong>Tu plan Gratis ($0) es para siempre:</strong> evaluaciones 1 a 1 ilimitadas, grupos ilimitados de hasta 200 personas, Excel y descarga de PDFs uno por uno siempre son gratis.</div>
+      <div class="bpw-free-note"><strong>Tu plan Gratis ($0) es para siempre:</strong> evaluaciones 1 a 1 ilimitadas (incluye unir 2 tests y seguimiento T1 → Tn en pantalla), grupos de hasta 200 personas, Excel y PDFs uno por uno siempre son gratis.</div>
       <div class="bpw-trust">${esc(trustLine)}</div>
     `;
   }
