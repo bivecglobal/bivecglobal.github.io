@@ -2093,14 +2093,25 @@ async function downloadPDF(previewOnly) {
   const strLbl = normKey === "uni" ? "Universitarios" : "Adultos general";
   const NAVY=[20,43,71], INK=[15,23,42], MUTED=[92,104,120], SOFT=[248,250,252], LINE=[220,226,234];
 
+  let _proLogoUrl = "";
+  try {
+    const isProStudy = Boolean(STATE.panelData && STATE.panelData.study && STATE.panelData.study.tier === "pro");
+    if (isProStudy) _proLogoUrl = localStorage.getItem("bivec:report_logo_dataurl") || "";
+  } catch(e) {}
+
   function drawHF(p, tot) {
     doc.setFont("helvetica","normal"); doc.setFontSize(7.5); doc.setTextColor(...MUTED);
-    doc.text(clinic ? clinic.toUpperCase() : "PROTOCOLO ESTANDARIZADO · PHQ-9 Y GAD-7 EN ESPAÑOL (BIVEC-MT-02 v1.0)", 14, 10);
+    if (_proLogoUrl) {
+      try { doc.addImage(_proLogoUrl, "PNG", 14, 4.2, 22, 6, undefined, "FAST"); } catch(e) {}
+      doc.text(clinic ? clinic.toUpperCase() : "INFORME DE CRIBADO · PHQ-9 Y GAD-7", 39, 9.5);
+    } else {
+      doc.text(clinic ? clinic.toUpperCase() : "PROTOCOLO ESTANDARIZADO · PHQ-9 Y GAD-7 EN ESPAÑOL (BIVEC-MT-02 v1.0)", 14, 10);
+    }
     doc.text(`Página ${p} de ${tot}`, 196, 10, { align:"right" });
     doc.setDrawColor(...LINE); doc.setLineWidth(0.3); doc.line(14, 12, 196, 12);
     doc.line(14, 283, 196, 283);
     doc.setFontSize(7.1);
-    doc.text("BIVEC Open Lab · Manual Técnico BIVEC-MT-02 v1.0 · somosbivec.com/phq-gad/ · Cribado (no diagnóstico)", 14, 287.5);
+    doc.text(_proLogoUrl ? (clinic || "Informe de cribado clínico PHQ-9 y GAD-7 · Uso profesional") : "BIVEC Open Lab · Manual Técnico BIVEC-MT-02 v1.0 · somosbivec.com/phq-gad/ · Cribado (no diagnóstico)", 14, 287.5);
     doc.text("Estándar AERA / APA / NCME · ITC", 196, 287.5, { align:"right" });
   }
 
@@ -2958,14 +2969,8 @@ async function loadPanelView(opts) {
         <div class="panel-actions pair-equal">
           ${k.total_n > 0
             ? `<button id="grpPdfBtn" type="button" class="btn btn-primary-act" onclick="downloadGroupPDF(this, 'preview')">${iDocSvg}<span>Resumen grupal (PDF)</span></button>
-               <button id="grpXlsBtn" type="button" class="btn btn-soft btn-sec-act" onclick="downloadGroupExcel(this)">${iXlsSvg}<span>Excel grupal</span></button>
-               <details class="more-drop">
-                 <summary>Más ▾</summary>
-                 <div class="more-drop-menu">
-                   <button type="button" onclick="this.closest('details').open=false;exportStudyCsv()">Exportar CSV (SPSS)</button>
-                   <button type="button" onclick="this.closest('details').open=false;openPanelApaDrawer()">Cita y método (APA 7)</button>
-                 </div>
-               </details>`
+               <button id="grpXlsBtn" type="button" class="btn btn-soft btn-sec-act" onclick="downloadGroupExcel(this, false)">${iXlsSvg}<span>Excel grupal</span></button>
+               <button type="button" class="btn btn-ghost btn-icon" title="Compartir Excel grupal" aria-label="Compartir Excel grupal" onclick="downloadGroupExcel(document.getElementById('grpXlsBtn'), true)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>`
             : `<a class="btn btn-primary-act" href="${waGrpUrl}" target="_blank" rel="noopener noreferrer">${iSendSvg}<span>WhatsApp</span></a>
                <button type="button" class="btn btn-soft btn-sec-act" onclick="copySafe('${esc(partUrl)}', this, 'Enlace copiado')">${iCopySvg}<span>Copiar enlace</span></button>
                <div class="locked-acts-row">
@@ -2977,15 +2982,15 @@ async function loadPanelView(opts) {
         </div>
         ${k.total_n > 0 ? (st.tier === "pro"
           ? `<div style="margin-top:0.65rem;width:100%;">
-               <button id="grpZipBtn" type="button" class="btn btn-soft btn-sm" style="width:100%;min-height:40px;" onclick="downloadGroupIndividualZip(this)">${iDocSvg}<span>Descargar todos los PDFs en un archivo (.zip)</span></button>
+               <button id="grpZipBtn" type="button" class="btn btn-soft btn-sm" style="width:100%;min-height:40px;" onclick="downloadGroupIndividualZip(this)">${iDocSvg}<span>Descargar todos los informes juntos (.zip)</span></button>
              </div>`
           : `<div style="margin-top:0.65rem;width:100%;">
                <button id="grpZipBtn" type="button" onclick="const m=document.getElementById('zipProBox');if(m)m.style.display=m.style.display==='none'?'flex':'none';" style="width:100%;min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:0.5rem;padding:0.45rem 0.85rem;border-radius:10px;border:1px dashed #CBD5E1;background:#F8FAFC;color:#475569;font:inherit;font-size:0.81rem;font-weight:500;cursor:pointer;">
-                 <span style="display:inline-flex;align-items:center;gap:0.45rem;">${iLockSvg}<span>Descargar todos los PDFs en un archivo (.zip)</span></span>
+                 <span style="display:inline-flex;align-items:center;gap:0.45rem;">${iLockSvg}<span>Descargar todos los informes juntos (.zip)</span></span>
                  <span style="font-size:0.69rem;font-weight:700;padding:0.12rem 0.42rem;border-radius:5px;background:#E2E8F0;color:#334155;white-space:nowrap;">PRO · $29</span>
                </button>
                <div id="zipProBox" style="display:none;margin-top:0.45rem;background:#FFFFFF;border:1px solid var(--line);border-radius:10px;padding:0.72rem 0.85rem;align-items:center;justify-content:space-between;gap:0.65rem;flex-wrap:wrap;">
-                 <span style="font-size:0.78rem;color:var(--muted);flex:1 1 200px;">Muestra gratuita: hasta <strong>5 PDFs</strong>. Desbloquea los <strong>${k.total_n}</strong> completos sin marca BIVEC con Pase de Estudio ($29 pago único).</span>
+                 <span style="font-size:0.78rem;color:var(--muted);flex:1 1 200px;">Para descargar los <strong>${k.total_n}</strong> informes individuales juntos en 1 clic (sin marca BIVEC).</span>
                  <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
                    <button type="button" class="btn btn-ghost btn-sm" onclick="downloadGroupIndividualZip(this)">Probar 5 gratis</button>
                    <a class="btn btn-sm" href="../instituciones/?plan=evento_pro&estudio=${encodeURIComponent(STATE.panelCode)}#planes">Desbloquear ($29)</a>
@@ -3018,6 +3023,7 @@ async function loadPanelView(opts) {
             <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.65rem;">
               <button type="button" class="btn btn-soft btn-sm" onclick="openPanelApaDrawer()">Abrir asistente APA 7 (3 bloques + .RIS)</button>
               <button type="button" class="btn btn-ghost btn-sm" onclick="copyTextValue('consortText', this)">Copiar resumen</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="exportStudyCsv()">Exportar CSV (SPSS)</button>
             </div>` : ""}
             <div style="color:var(--muted);font-size:0.77rem;">El PDF grupal y el Excel incluyen trazabilidad de consentimiento informado y cero nombres o documentos de identidad en servidor.</div>
           </div>
@@ -3294,7 +3300,7 @@ async function downloadGroupIndividualZip(btn) {
   }
 }
 
-async function downloadGroupExcel(btn) {
+async function downloadGroupExcel(btn, shareMode) {
   const orig = btn ? btn.innerHTML : "";
   if (btn) { btn.disabled = true; btn.textContent = "Generando Excel..."; }
   try {
@@ -3350,7 +3356,17 @@ async function downloadGroupExcel(btn) {
       wsApa["!cols"] = [{ wch: 36 }, { wch: 96 }];
       window.XLSX.utils.book_append_sheet(wb, wsApa, "Nota_APA7");
     }
-    window.XLSX.writeFile(wb, `BIVEC_${STATE.panelCode}_PHQ9_GAD7.xlsx`);
+    const xFname = `BIVEC_${STATE.panelCode}_PHQ9_GAD7.xlsx`;
+    if (shareMode && navigator.share && navigator.canShare) {
+      const xBuf = window.XLSX.write(wb, { bookType: "xlsx", type: "array" });
+      const xFile = new File([xBuf], xFname, { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+      if (navigator.canShare({ files: [xFile] })) {
+        await navigator.share({ files: [xFile], title: `Excel grupal · ${STATE.panelCode}` });
+        showToast("Excel compartido");
+        return;
+      }
+    }
+    window.XLSX.writeFile(wb, xFname);
     showToast("Excel descargado (incluye hoja Nota_APA7 con cita y depuración)");
   } catch(e) { showToast("No se pudo generar el Excel.", true); }
   finally { if (btn) { btn.disabled = false; btn.innerHTML = orig; } }
