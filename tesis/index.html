@@ -124,7 +124,7 @@
             "name": "¿Qué hago si mi muestra de tesis supera los 200 participantes?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "En Acceso Abierto puedes crear evaluaciones grupales gratuitas de hasta 200 participantes cada una sin costo; si tu estudio requiere 300 o 500 casos (por ejemplo, dos facultades o dos sedes), puedes crear enlaces separados por estrato/carpeta en BIVEC Suite y unir los Excel idénticos en SPSS/R, o solicitar ampliación puntual de cupo desde tu cuenta."
+              "text": "En Acceso Abierto puedes crear evaluaciones grupales gratuitas de hasta 200 participantes cada una sin costo; si tu estudio requiere 300 o 500 casos (por ejemplo, dos facultades o dos sedes), puedes crear enlaces separados por estrato/carpeta en Mi cuenta y unir los Excel idénticos en SPSS/R, o activar el Pase de Estudio ($29 pago único) para ampliar ese grupo hasta 500 personas."
             }
           },
           {
@@ -132,7 +132,7 @@
             "name": "¿Cuándo debo usar PHQ-8 en lugar de PHQ-9 en una tesis en línea?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Cuando realizas una encuesta poblacional o tesis masiva en línea donde el equipo investigador no dispone de protocolo de derivación o guardia clínica inmediata para responder ante el Ítem 9 (ideación de muerte o autolesión). En la Suite de BIVEC puedes activar el modo PHQ-8 (15 ítems con GAD-7) dentro de Opciones avanzadas para grupos; su correlación con el PHQ-9 es r = 0,996 (Wu et al., 2020)."
+              "text": "Cuando realizas una encuesta poblacional o tesis masiva en línea donde el equipo investigador no dispone de protocolo de derivación o guardia clínica inmediata para responder ante el Ítem 9 (ideación de muerte o autolesión). En Mi cuenta puedes activar el modo PHQ-8 (15 ítems con GAD-7) dentro de Opciones avanzadas para grupos; su correlación con el PHQ-9 es r = 0,996 (Wu et al., 2020)."
             }
           },
           {
@@ -304,42 +304,143 @@
     }
   </style>
   <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/app/*"}},{"not":{"href_matches":"/api/*"}},{"not":{"selector_matches":"[download]"}}]},"eagerness":"moderate"}]}</script>
+  <!-- BIVEC:CHROME:START -->
+  <link rel="stylesheet" href="/shared/bivec-chrome.css" />
+  <script src="/shared/bivec-chrome.js" defer></script>
+  <!-- BIVEC:CHROME:END -->
 </head>
 <body>
 
-<header id="siteHeader">
-  <div class="head-in">
-    <a class="brand" href="../" aria-label="BIVEC Open Lab, inicio">
-      <span class="brand-parent">BIVEC</span>
-      <span class="brand-arm">Open Lab</span>
+<!-- BIVEC:HEADER:START -->
+<header id="siteHeader" class="bvc-hdr">
+  <div class="bvc-hdr-in">
+    <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio">
+      <span class="bvc-brand-p">BIVEC</span>
+      <span class="bvc-brand-a">Open Lab</span>
     </a>
-    <nav class="desk-nav" aria-label="Navegación principal">
-      <a href="../evaluacion/">Tests</a>
-      <a class="active" href="./" aria-current="page">Para tesis</a>
-      <a href="../colaborar/">Colaborar</a>
-      <a href="../impacto/">Impacto</a>
-      <a href="../nosotros/">Nosotros</a>
+
+    <nav class="bvc-nav" aria-label="Navegación principal">
+      <div class="bvc-nav-item" data-dd="tests">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTests">Tests <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdTests" class="bvc-dd bvc-dd-wide" role="region" aria-label="Tests y documentación">
+          <div class="bvc-dd-col">
+            <div class="bvc-dd-label">Tests validados</div>
+            <a class="bvc-dd-a" href="/evaluacion/">
+              <strong>Ver catálogo completo</strong>
+              <span>Comparativa, modalidades y acceso directo</span>
+            </a>
+            <a class="bvc-dd-a" href="/big-five/">
+              <strong>Test Big Five (BF-ES)</strong>
+              <span>Personalidad · 120 ítems · 30 facetas</span>
+            </a>
+            <a class="bvc-dd-a" href="/phq-gad/">
+              <strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong>
+              <span>Tamizaje clínico combinado · 16 ítems · RCI</span>
+            </a>
+            <a class="bvc-dd-a" href="/phq-9/">
+              <strong>Test PHQ-9 (Depresión)</strong>
+              <span>9 ítems · baremos en español</span>
+            </a>
+            <a class="bvc-dd-a" href="/gad-7/">
+              <strong>Test GAD-7 (Ansiedad)</strong>
+              <span>7 ítems · severidad y seguimiento</span>
+            </a>
+          </div>
+          <div class="bvc-dd-col">
+            <div class="bvc-dd-label">Manuales y API</div>
+            <a class="bvc-dd-a" href="/test-big-five-es/recursos.html">
+              <strong>Manual y recursos Big Five</strong>
+              <span>PDF, baremos, Excel, SPSS, R y Python</span>
+            </a>
+            <a class="bvc-dd-a" href="/test-phq-gad-es/recursos.html">
+              <strong>Manual y recursos PHQ-9 / GAD-7</strong>
+              <span>PDF, baremos, Excel, SPSS, R y Python</span>
+            </a>
+            <a class="bvc-dd-a" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">
+              <strong>API REST y Remote MCP ↗</strong>
+              <span>OpenAPI 3.1, FHIR R4 y herramientas para IA</span>
+            </a>
+            <a class="bvc-dd-a" href="/llms.txt">
+              <strong>Índice para IA (llms.txt)</strong>
+              <span>Referencia verificada de instrumentos</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <a class="bvc-nav-link is-active" aria-current="page" href="/tesis/">Para tesis</a>
+      <a class="bvc-nav-link" href="/instituciones/">Planes</a>
+
+      <div class="bvc-nav-item" data-dd="comunidad">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdComm">Comunidad <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdComm" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Comunidad y transparencia">
+          <a class="bvc-dd-a" href="/colaborar/">
+            <strong>Colaborar y Auditor gratuito <span class="bvc-pill-tag">Nuevo</span></strong>
+            <span>Calcula α, ω y limpia tu Excel para tu tesis</span>
+          </a>
+          <a class="bvc-dd-a" href="/impacto/">
+            <strong>Impacto abierto</strong>
+            <span>Registro en vivo de uso y adopciones</span>
+          </a>
+          <a class="bvc-dd-a" href="/nosotros/">
+            <strong>Acerca de nosotros</strong>
+            <span>Misión, autoría y estándares éticos</span>
+          </a>
+          <a class="bvc-dd-a" href="/privacidad/">
+            <strong>Privacidad</strong>
+            <span>Sin datos personales y leyes LatAm</span>
+          </a>
+        </div>
+      </div>
     </nav>
-    <div class="head-actions">
-      <a id="navAccountBtn" class="nav-pill" href="../app/">Iniciar sesión</a>
-      <button type="button" id="mobMenuBtn" class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobDrawer">
-        <span class="menu-lines" aria-hidden="true"><span></span><span></span></span>
+
+    <div class="bvc-actions">
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/">Iniciar sesión</a>
+      <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="bvcMobDrawer">
+        <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
       </button>
     </div>
   </div>
-  <div id="mobDrawer" class="mob-drawer" hidden>
-    <nav class="mob-drawer-nav" aria-label="Navegación móvil">
-      <a href="../evaluacion/"><span>Tests</span><span class="mob-sub">Catálogo abierto</span></a>
-      <a class="active" href="./" aria-current="page"><span>Para tesis</span><span class="mob-sub">Matriz, SPSS y DSpace</span></a>
-      <a href="../colaborar/"><span>Colaborar</span><span class="mob-sub">Aportar datos y créditos</span></a>
-      <a href="../impacto/"><span>Impacto</span><span class="mob-sub">Registro en vivo</span></a>
-      <a href="../nosotros/"><span>Nosotros</span><span class="mob-sub">Misión y ética</span></a>
-      <a href="../privacidad/"><span>Privacidad</span><span class="mob-sub">Arquitectura 0 PII</span></a>
-    </nav>
-  </div>
 </header>
-<div id="mobBackdrop" class="mob-backdrop" hidden></div>
-<script>(function(){try{if(localStorage.getItem("bivec:session")){var b=document.getElementById("navAccountBtn");if(b){b.classList.add("signed");b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span>';}}}catch(e){}var btn=document.getElementById("mobMenuBtn"),drw=document.getElementById("mobDrawer"),bg=document.getElementById("mobBackdrop");if(!btn||!drw||!bg)return;var drwHist=false,drwIgn=false;function setOpen(on,fromPop){btn.setAttribute("aria-expanded",on?"true":"false");btn.setAttribute("aria-label",on?"Cerrar menú":"Abrir menú");drw.hidden=!on;bg.hidden=!on;if(on&&!drwHist){try{history.pushState({mobMenu:true},"");drwHist=true;}catch(e){}}else if(!on&&drwHist){drwHist=false;if(!fromPop&&history.state&&history.state.mobMenu){drwIgn=true;try{history.back();}catch(e){drwIgn=false;}}}}window.addEventListener("popstate",function(){if(drwIgn){drwIgn=false;return;}if(!drw.hidden){setOpen(false,true);}});btn.addEventListener("click",function(){setOpen(drw.hidden);});bg.addEventListener("click",function(){setOpen(false);});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!drw.hidden)setOpen(false);});window.addEventListener("resize",function(){if(window.innerWidth>720&&!drw.hidden)setOpen(false);});})();</script>
+
+<div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
+  <nav aria-label="Navegación móvil">
+    <div class="bvc-mob-sec">
+      <div class="bvc-mob-sec-t">Tests y recursos</div>
+      <a class="bvc-mob-a" href="/evaluacion/"><span>Catálogo de tests</span><span class="bvc-mob-sub">Todos los instrumentos</span></a>
+      <a class="bvc-mob-a" href="/big-five/"><span>Big Five (BF-ES)</span><span class="bvc-mob-sub">Personalidad · 120 ítems</span></a>
+      <a class="bvc-mob-a" href="/phq-gad/"><span>PHQ-9 y GAD-7</span><span class="bvc-mob-sub">Depresión y ansiedad</span></a>
+      <a class="bvc-mob-a" href="/phq-9/"><span>Test PHQ-9</span><span class="bvc-mob-sub">Depresión · 9 ítems</span></a>
+      <a class="bvc-mob-a" href="/gad-7/"><span>Test GAD-7</span><span class="bvc-mob-sub">Ansiedad · 7 ítems</span></a>
+      <details class="bvc-mob-acc">
+        <summary>Manuales técnicos y API <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+        <div class="bvc-mob-acc-body">
+          <a class="bvc-mob-a" href="/test-big-five-es/recursos.html"><span>Manual Big Five</span><span class="bvc-mob-sub">PDF, SPSS y R</span></a>
+          <a class="bvc-mob-a" href="/test-phq-gad-es/recursos.html"><span>Manual PHQ-9 / GAD-7</span><span class="bvc-mob-sub">PDF, SPSS y R</span></a>
+          <a class="bvc-mob-a" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer"><span>API REST y MCP ↗</span><span class="bvc-mob-sub">OpenAPI y FHIR R4</span></a>
+        </div>
+      </details>
+    </div>
+
+    <div class="bvc-mob-sec">
+      <div class="bvc-mob-sec-t">Para tu trabajo</div>
+      <a class="bvc-mob-a is-active" aria-current="page" href="/tesis/"><span>Para tesis</span><span class="bvc-mob-sub">Matriz, SPSS y APA 7</span></a>
+      <a class="bvc-mob-a" href="/instituciones/"><span>Planes y capacidades</span><span class="bvc-mob-sub">Gratis, $29 y Pro</span></a>
+    </div>
+
+    <div class="bvc-mob-sec">
+      <div class="bvc-mob-sec-t">Comunidad</div>
+      <a class="bvc-mob-a" href="/colaborar/"><span>Colaborar y Auditor</span><span class="bvc-mob-sub">α, ω y baremos</span></a>
+      <a class="bvc-mob-a" href="/impacto/"><span>Impacto abierto</span><span class="bvc-mob-sub">Registro en vivo</span></a>
+      <a class="bvc-mob-a" href="/nosotros/"><span>Nosotros</span><span class="bvc-mob-sub">Misión y ética</span></a>
+      <a class="bvc-mob-a" href="/privacidad/"><span>Privacidad</span><span class="bvc-mob-sub">Sin datos personales</span></a>
+    </div>
+
+    <a id="bvcMobAcctBtn" class="bvc-mob-cta" href="/app/">Iniciar sesión / Crear cuenta</a>
+  </nav>
+</div>
+<div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
+<!-- BIVEC:HEADER:END -->
 
 <main>
   <nav class="crumb" aria-label="Ruta de navegación"><a href="../">Inicio</a><span>/</span><span>Para tesis e investigación</span></nav>
@@ -488,7 +589,7 @@
         <div class="gen-field">
           <label for="genModality">3. Modalidad de aplicación</label>
           <select id="genModality" class="gen-select" onchange="renderThesisGenerator()">
-            <option value="group">Enlace grupal anónimo (0 PII · Suite BIVEC)</option>
+            <option value="group">Enlace grupal anónimo (sin datos personales · Mi cuenta)</option>
             <option value="individual">Aplicación clínica / entrevista 1:1</option>
             <option value="offline">Cuadernillo impreso + hoja de puntuación</option>
           </select>
@@ -508,7 +609,7 @@
         <button type="button" class="btn btn-sm" onclick="copyGeneratedDoc()">Copiar texto actual</button>
         <button type="button" class="btn btn-soft btn-sm" onclick="downloadGeneratedRis()">Descargar referencias (.ris)</button>
         <button type="button" class="btn btn-soft btn-sm" onclick="printGeneratedConsent()">Imprimir Consentimiento (A4)</button>
-        <a class="btn btn-soft btn-sm" href="../app/">Abrir enlace grupal en Suite →</a>
+        <a class="btn btn-soft btn-sm" href="../app/">Abrir enlace grupal en Mi cuenta →</a>
         <span id="genStatus" class="gen-status" role="status"></span>
       </div>
     </div>
@@ -589,7 +690,7 @@
       <div class="step-c">
         <div class="step-num">02</div>
         <h3>Crea un enlace grupal (0 PII)</h3>
-        <p>Desde <a href="../app/" style="color:var(--brand);text-decoration:underline;font-weight:600;">BIVEC Suite</a> genera un enlace anónimo para compartir por WhatsApp o aula virtual (hasta 200 respuestas gratis por grupo).</p>
+        <p>Desde <a href="../app/" style="color:var(--brand);text-decoration:underline;font-weight:600;">Mi cuenta</a> genera un enlace anónimo para compartir por WhatsApp o aula virtual (hasta 200 respuestas gratis por grupo).</p>
       </div>
       <div class="step-c">
         <div class="step-num">03</div>
@@ -614,7 +715,7 @@
       </div>
       <div class="play-c">
         <h3>Regla ética para encuestas masivas: cuándo elegir PHQ-8</h3>
-        <p>Si tu tesis mide síntomas depresivos en una encuesta abierta sin guardia clínica directa, los comités de ética suelen objetar la inclusión del Ítem 9 del PHQ-9 (ideación autolítica) sin seguimiento. En BIVEC Suite (<code>Opciones avanzadas</code> del modo Grupo) puedes activar <strong>PHQ-8 + GAD-7 (15 ítems)</strong>, con equivalencia demostrada (<em>r</em> = 0,996; <a href="https://doi.org/10.1017/S0033291719001314" target="_blank" rel="noopener noreferrer" style="color:var(--brand);text-decoration:underline;">Wu et al., 2020</a>).</p>
+        <p>Si tu tesis mide síntomas depresivos en una encuesta abierta sin guardia clínica directa, los comités de ética suelen objetar la inclusión del Ítem 9 del PHQ-9 (ideación autolítica) sin seguimiento. En tu panel de Mi cuenta (<code>Opciones avanzadas</code> del modo Grupo) puedes activar <strong>PHQ-8 + GAD-7 (15 ítems)</strong>, con equivalencia demostrada (<em>r</em> = 0,996; <a href="https://doi.org/10.1017/S0033291719001314" target="_blank" rel="noopener noreferrer" style="color:var(--brand);text-decoration:underline;">Wu et al., 2020</a>).</p>
       </div>
     </div>
   </section>
@@ -626,54 +727,67 @@
       <details class="faq-item"><summary>¿Los jurados y comités de tesis aceptan tests psicológicos de dominio público y acceso abierto?</summary><p>Sí. La validez científica no depende de pagar a una editorial, sino de la evidencia psicométrica documentada (confiabilidad α/ω, estructura factorial, baremos estratificados y fuente primaria). Tanto IPIP-NEO-120 (Consorcio IPIP / Johnson, 2014) como PHQ-9 y GAD-7 (Kroenke et al., 2001; Spitzer et al., 2006; liberados sin regalías por Pfizer en 2010) son estándares ampliamente publicados en revistas indexadas de psicología y medicina.</p></details>
 <details class="faq-item"><summary>¿Por qué evitar transcribir tests psicológicos a Google Forms en una tesis?</summary><p>Transcribir escalas a Google Forms introduce cinco riesgos frecuentes: (1) matrices largas difíciles de responder en celular, (2) exportaciones en texto que obligan a recodificar a mano en SPSS, (3) errores al olvidar o duplicar la inversión de ítems negativos (como los 55 ítems inversos del Big Five), (4) ausencia de filtros automáticos de respuestas aleatorias (LongString, IRV, tiempos acelerados), y (5) ausencia de alertas condicionales de seguridad ante riesgo en el Ítem 9 del PHQ-9.</p></details>
 <details class="faq-item"><summary>¿Es legal anexar el cuadernillo, la ficha técnica y los baremos en el repositorio universitario (DSpace)?</summary><p>Sí en BIVEC Open Lab, porque cada instrumento declara explícitamente su licencia abierta: CC0 1.0 / CC BY-SA 4.0 en Big Five BF-ES y liberación sin permiso ni regalías de Pfizer Inc. (2010) + CC BY 4.0 en PHQ-9/GAD-7. En cambio, las baterías comerciales cerradas (NEO-PI-R, BFQ, BDI-II) prohíben reproducir reactivos o baremos en anexos públicos de DSpace.</p></details>
-<details class="faq-item"><summary>¿Qué hago si mi muestra de tesis supera los 200 participantes?</summary><p>En Acceso Abierto puedes crear evaluaciones grupales gratuitas de hasta 200 participantes cada una sin costo; si tu estudio requiere 300 o 500 casos (por ejemplo, dos facultades o dos sedes), puedes crear enlaces separados por estrato/carpeta en BIVEC Suite y unir los Excel idénticos en SPSS/R, o solicitar ampliación puntual de cupo desde tu cuenta.</p></details>
-<details class="faq-item"><summary>¿Cuándo debo usar PHQ-8 en lugar de PHQ-9 en una tesis en línea?</summary><p>Cuando realizas una encuesta poblacional o tesis masiva en línea donde el equipo investigador no dispone de protocolo de derivación o guardia clínica inmediata para responder ante el Ítem 9 (ideación de muerte o autolesión). En la Suite de BIVEC puedes activar el modo PHQ-8 (15 ítems con GAD-7) dentro de Opciones avanzadas para grupos; su correlación con el PHQ-9 es r = 0,996 (Wu et al., 2020).</p></details>
+<details class="faq-item"><summary>¿Qué hago si mi muestra de tesis supera los 200 participantes?</summary><p>En Acceso Abierto puedes crear evaluaciones grupales gratuitas de hasta 200 participantes cada una sin costo; si tu estudio requiere 300 o 500 casos (por ejemplo, dos facultades o dos sedes), puedes crear enlaces separados por estrato/carpeta en Mi cuenta y unir los Excel idénticos en SPSS/R, o activar el Pase de Estudio ($29 pago único) para ampliar ese grupo hasta 500 personas.</p></details>
+<details class="faq-item"><summary>¿Cuándo debo usar PHQ-8 en lugar de PHQ-9 en una tesis en línea?</summary><p>Cuando realizas una encuesta poblacional o tesis masiva en línea donde el equipo investigador no dispone de protocolo de derivación o guardia clínica inmediata para responder ante el Ítem 9 (ideación de muerte o autolesión). En Mi cuenta puedes activar el modo PHQ-8 (15 ítems con GAD-7) dentro de Opciones avanzadas para grupos; su correlación con el PHQ-9 es r = 0,996 (Wu et al., 2020).</p></details>
     </div>
   </section>
 </main>
 
-<footer class="site-footer">
-  <div class="foot-in">
-    <div class="foot-grid">
-      <div class="foot-about">
-        <a class="brand" href="../" aria-label="BIVEC Open Lab, inicio">
-          <span class="brand-parent">BIVEC</span>
-          <span class="brand-arm">Open Lab</span>
+<!-- BIVEC:FOOTER:START -->
+<footer class="bvc-ftr">
+  <div class="bvc-ftr-in">
+    <div class="bvc-ftr-grid">
+      <div class="bvc-ftr-about">
+        <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio">
+          <span class="bvc-brand-p">BIVEC</span>
+          <span class="bvc-brand-a">Open Lab</span>
         </a>
         <p>Psicometría abierta, validada y privada en español para Latinoamérica y España.</p>
-        <a class="foot-mail" href="mailto:somosbivec@gmail.com">somosbivec@gmail.com</a>
+        <a class="bvc-ftr-mail" href="mailto:somosbivec@gmail.com">somosbivec@gmail.com</a>
       </div>
-      <div class="foot-col">
+
+      <div class="bvc-ftr-col">
+        <h4>Tests</h4>
+        <a href="/evaluacion/">Catálogo de tests</a>
+        <a href="/big-five/">Big Five (BF-ES)</a>
+        <a href="/phq-gad/">PHQ-9 y GAD-7</a>
+        <a href="/phq-9/">Test PHQ-9 (Depresión)</a>
+        <a href="/gad-7/">Test GAD-7 (Ansiedad)</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <h4>Manuales y API</h4>
+        <a href="/test-big-five-es/recursos.html">Manual Big Five (BF-ES)</a>
+        <a href="/test-phq-gad-es/recursos.html">Manual PHQ-9 / GAD-7</a>
+        <a href="/tesis/">Matriz para tesis</a>
+        <a href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">API REST y MCP ↗</a>
+        <a href="/llms.txt">Índice para IA (llms.txt)</a>
+      </div>
+
+      <div class="bvc-ftr-col">
         <h4>Plataforma</h4>
-        <a href="../evaluacion/">Catálogo de tests</a>
-        <a href="../big-five/">Big Five (BF-ES)</a>
-        <a href="../phq-gad/">Depresión y Ansiedad (PHQ-9 / GAD-7)</a>
-        <a href="../app/">Mi cuenta (Suite)</a>
-        <a href="../instituciones/">Planes e instituciones</a>
+        <a href="/app/">Mi cuenta</a>
+        <a href="/instituciones/">Planes y capacidades</a>
+        <a href="/colaborar/">Auditor y colaborar</a>
+        <a href="/impacto/">Impacto abierto</a>
       </div>
-      <div class="foot-col">
-        <h4>Comunidad</h4>
-        <a href="./" aria-current="page">Matriz para tesis</a>
-        <a href="../colaborar/">Colaborar y créditos</a>
-        <a href="../impacto/">Impacto abierto</a>
-        <a href="../nosotros/">Nosotros</a>
-        <a href="../privacidad/">Privacidad</a>
-      </div>
-      <div class="foot-col">
-        <h4>Código abierto</h4>
+
+      <div class="bvc-ftr-col">
+        <h4>Laboratorio</h4>
+        <a href="/nosotros/">Acerca de nosotros</a>
+        <a href="/privacidad/">Privacidad</a>
         <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub ↗</span></a>
-        <a href="../test-big-five-es/recursos.html">Documentación BF-ES</a>
-        <a href="../test-phq-gad-es/recursos.html">Documentación PHQ-9 / GAD-7</a>
-        <a href="https://zenodo.org/communities/psicometria-abierta" target="_blank" rel="noopener noreferrer">Comunidad Zenodo ↗</a>
+        <a href="https://zenodo.org/communities/psicometria-abierta" target="_blank" rel="noopener noreferrer">Zenodo ↗</a>
         <a href="https://huggingface.co/bivec-open-lab" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="11" r="8"/><path d="M8.5 9.5c.3-.6 1.1-.6 1.4 0"/><path d="M14.1 9.5c.3-.6 1.1-.6 1.4 0"/><path d="M9.2 13.4c.8 1.1 2 1.6 2.8 1.6s2-.5 2.8-1.6"/><path d="M4.5 14.5c-1.2 1-1.3 2.7-.2 3.7 1 .9 2.5.7 3.7-.3l1.2-1.1"/><path d="M19.5 14.5c1.2 1 1.3 2.7.2 3.7-1 .9-2.5.7-3.7-.3l-1.2-1.1"/></svg><span>Hugging Face ↗</span></a>
       </div>
     </div>
-    <div class="foot-bottom">
+    <div class="bvc-ftr-bot">
       <span>© 2026 BIVEC Open Lab · Ciencia abierta</span>
-      <span>Privacidad anónima · Licencias CC BY / MIT · AERA / APA / NCME e ITC</span>
+      <span>Sin datos personales · Licencias CC BY / MIT según instrumento · AERA / APA / NCME e ITC</span>
     </div>
   </div>
 </footer>
+<!-- BIVEC:FOOTER:END -->
 
 <button type="button" id="bivecTopBtn" class="bivec-top-btn" aria-label="Volver arriba" title="Volver arriba" onclick="window.scrollTo({top:0,behavior:'smooth'})">
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
@@ -711,7 +825,7 @@ function filterMatrix() {
 const GEN_INSTRUMENTS = {
   "bf-es": {
     label: "Big Five BF-ES (IPIP-NEO-120)",
-    method: "Para la evaluación de rasgos de personalidad se empleó la versión hispanohablante del International Personality Item Pool NEO-120 (IPIP-NEO-120; Johnson, 2014; Goldberg et al., 2006), instrumentada como Test de Personalidad Big Five en Español (BF-ES; Imbaquingo Castro, 2026) a través de la infraestructura abierta BIVEC Open Lab. El cuestionario consta de 120 reactivos en escala Likert de 5 puntos (1 = muy en desacuerdo a 5 = muy de acuerdo) distribuidos en 5 dominios y 30 facetas (4 ítems por faceta, con 54 ítems de puntuación inversa). La puntuación utiliza aritmética determinista (redondeo simétrico ROUND_HALF_UP) frente a baremos hispanohablantes de referencia estratificados por sexo y grupo etario.",
+    method: "Para la evaluación de rasgos de personalidad se empleó la versión hispanohablante del International Personality Item Pool NEO-120 (IPIP-NEO-120; Johnson, 2014; Goldberg et al., 2006), instrumentada como Test de Personalidad Big Five en Español (BF-ES; Imbaquingo Castro, 2026) a través de la infraestructura abierta BIVEC Open Lab. El cuestionario consta de 120 reactivos en escala Likert de 5 puntos (1 = muy en desacuerdo a 5 = muy de acuerdo) distribuidos en 5 dominios y 30 facetas (4 ítems por faceta, con 55 ítems de puntuación inversa). La puntuación utiliza aritmética determinista (redondeo simétrico ROUND_HALF_UP) frente a baremos hispanohablantes de referencia estratificados por sexo y grupo etario.",
     refs: [
       "Goldberg, L. R., Johnson, J. A., Eber, H. W., Hogan, R., Ashton, M. C., Cloninger, C. R., & Gough, H. G. (2006). The international personality item pool and the future of public-domain personality measures. Journal of Research in Personality, 40(1), 84–96. https://doi.org/10.1016/j.jrp.2005.08.007",
       "Imbaquingo Castro, J. A. (2026). Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 facetas, baremos hispanos y guía de interpretación). BIVEC Open Lab / Zenodo. https://doi.org/10.5281/zenodo.25072172",
@@ -734,7 +848,7 @@ const GEN_INSTRUMENTS = {
   },
   "phq8-gad7": {
     label: "PHQ-8 + GAD-7 (sin Ítem 9)",
-    method: "Para el cribado poblacional anónimo sin guardia clínica presencial se aplicó la versión PHQ-8 (omitiendo el ítem 9 sobre ideación autolesiva, con equivalencia diagnóstica r = 0,996 frente al PHQ-9; Wu et al., 2020) en conjunto con el GAD-7 (Spitzer et al., 2006), conformando 15 ítems en escala de 0 a 3 sobre las últimas dos semanas. Tanto PHQ-8 como GAD-7 se administraron en español bajo licencia abierta sin permiso requerido (copyright retenido por Pfizer Inc., 2010) y se procesaron mediante la Suite de BIVEC Open Lab (Imbaquingo Castro, 2026b).",
+    method: "Para el cribado poblacional anónimo sin guardia clínica presencial se aplicó la versión PHQ-8 (omitiendo el ítem 9 sobre ideación autolesiva, con equivalencia diagnóstica r = 0,996 frente al PHQ-9; Wu et al., 2020) en conjunto con el GAD-7 (Spitzer et al., 2006), conformando 15 ítems en escala de 0 a 3 sobre las últimas dos semanas. Tanto PHQ-8 como GAD-7 se administraron en español bajo licencia abierta sin permiso requerido (copyright retenido por Pfizer Inc., 2010) y se procesaron mediante la plataforma BIVEC Open Lab (Imbaquingo Castro, 2026b).",
     refs: [
       "Imbaquingo Castro, J. A. (2026b). Manual Técnico de PHQ-9, GAD-7, PHQ-8 y PHQ-ADS en Español (BIVEC-MT-02). BIVEC Open Lab. https://somosbivec.com/phq-gad/",
       "Spitzer, R. L., Kroenke, K., Williams, J. B. W., & Löwe, B. (2006). A brief measure for assessing generalized anxiety disorder: The GAD-7. Archives of Internal Medicine, 166(10), 1092–1097. https://doi.org/10.1001/archinte.166.10.1092",
@@ -772,7 +886,7 @@ const GEN_COUNTRIES = {
 };
 
 const GEN_MODALITIES = {
-  group: "La recolección de datos se realizó de forma telemática mediante enlace grupal abierto de la Suite BIVEC (https://somosbivec.com/app/) bajo arquitectura cero datos personales identificables (0 PII): no se solicitaron nombres, documentos de identidad, correos electrónicos ni direcciones IP, asignando códigos alfanuméricos pseudonimizados de sesión y registrando banderas automáticas de calidad psicométrica (latencia y patrones invariantes) antes de exportar la matriz estructurada.",
+  group: "La recolección de datos se realizó de forma telemática mediante enlace grupal anónimo de BIVEC Open Lab (https://somosbivec.com/app/) bajo arquitectura cero datos personales identificables (0 PII): no se solicitaron nombres, documentos de identidad, correos electrónicos ni direcciones IP, asignando códigos alfanuméricos pseudonimizados de sesión y registrando banderas automáticas de calidad psicométrica (latencia y patrones invariantes) antes de exportar la matriz estructurada.",
   individual: "La administración se realizó de manera individual (entrevista clínica o consulta asistida) registrando las respuestas en sesión aislada sin almacenamiento de identificadores civiles (0 PII), verificando las banderas de atención y obteniendo el perfil cuantitativo y latente de forma determinista.",
   offline: "La aplicación se efectuó en formato impreso (cuadernillo A4 sin registro nominal) utilizando códigos alfanuméricos de participante para su posterior tabulación y verificación de consistencia frente a los baremos abiertos."
 };

@@ -125,41 +125,142 @@
   @media (max-width:768px) { .bivec-top-btn { right:14px; bottom:calc(18px + env(safe-area-inset-bottom,0px)); width:38px; height:38px; } }
 </style>
   <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/app/*"}},{"not":{"href_matches":"/api/*"}},{"not":{"selector_matches":"[download]"}}]},"eagerness":"moderate"}]}</script>
+  <!-- BIVEC:CHROME:START -->
+  <link rel="stylesheet" href="/shared/bivec-chrome.css" />
+  <script src="/shared/bivec-chrome.js" defer></script>
+  <!-- BIVEC:CHROME:END -->
 </head>
 <body>
-<header id="siteHeader">
-  <div class="head-in">
-    <a class="brand" href="../" aria-label="BIVEC Open Lab, inicio">
-      <span class="brand-parent">BIVEC</span>
-      <span class="brand-arm">Open Lab</span>
+<!-- BIVEC:HEADER:START -->
+<header id="siteHeader" class="bvc-hdr">
+  <div class="bvc-hdr-in">
+    <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio">
+      <span class="bvc-brand-p">BIVEC</span>
+      <span class="bvc-brand-a">Open Lab</span>
     </a>
-    <nav class="desk-nav" aria-label="Navegación principal">
-      <a href="../evaluacion/">Tests</a>
-      <a href="../tesis/">Para tesis</a>
-      <a href="../colaborar/">Colaborar</a>
-      <a href="../impacto/">Impacto</a>
-      <a href="../nosotros/">Nosotros</a>
+
+    <nav class="bvc-nav" aria-label="Navegación principal">
+      <div class="bvc-nav-item" data-dd="tests">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTests">Tests <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdTests" class="bvc-dd bvc-dd-wide" role="region" aria-label="Tests y documentación">
+          <div class="bvc-dd-col">
+            <div class="bvc-dd-label">Tests validados</div>
+            <a class="bvc-dd-a" href="/evaluacion/">
+              <strong>Ver catálogo completo</strong>
+              <span>Comparativa, modalidades y acceso directo</span>
+            </a>
+            <a class="bvc-dd-a" href="/big-five/">
+              <strong>Test Big Five (BF-ES)</strong>
+              <span>Personalidad · 120 ítems · 30 facetas</span>
+            </a>
+            <a class="bvc-dd-a" href="/phq-gad/">
+              <strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong>
+              <span>Tamizaje clínico combinado · 16 ítems · RCI</span>
+            </a>
+            <a class="bvc-dd-a" href="/phq-9/">
+              <strong>Test PHQ-9 (Depresión)</strong>
+              <span>9 ítems · baremos en español</span>
+            </a>
+            <a class="bvc-dd-a" href="/gad-7/">
+              <strong>Test GAD-7 (Ansiedad)</strong>
+              <span>7 ítems · severidad y seguimiento</span>
+            </a>
+          </div>
+          <div class="bvc-dd-col">
+            <div class="bvc-dd-label">Manuales y API</div>
+            <a class="bvc-dd-a" href="/test-big-five-es/recursos.html">
+              <strong>Manual y recursos Big Five</strong>
+              <span>PDF, baremos, Excel, SPSS, R y Python</span>
+            </a>
+            <a class="bvc-dd-a" href="/test-phq-gad-es/recursos.html">
+              <strong>Manual y recursos PHQ-9 / GAD-7</strong>
+              <span>PDF, baremos, Excel, SPSS, R y Python</span>
+            </a>
+            <a class="bvc-dd-a" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">
+              <strong>API REST y Remote MCP ↗</strong>
+              <span>OpenAPI 3.1, FHIR R4 y herramientas para IA</span>
+            </a>
+            <a class="bvc-dd-a" href="/llms.txt">
+              <strong>Índice para IA (llms.txt)</strong>
+              <span>Referencia verificada de instrumentos</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <a class="bvc-nav-link" href="/tesis/">Para tesis</a>
+      <a class="bvc-nav-link" href="/instituciones/">Planes</a>
+
+      <div class="bvc-nav-item" data-dd="comunidad">
+        <button type="button" class="bvc-nav-trigger is-active" aria-expanded="false" aria-controls="bvcDdComm">Comunidad <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdComm" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Comunidad y transparencia">
+          <a class="bvc-dd-a" href="/colaborar/">
+            <strong>Colaborar y Auditor gratuito <span class="bvc-pill-tag">Nuevo</span></strong>
+            <span>Calcula α, ω y limpia tu Excel para tu tesis</span>
+          </a>
+          <a class="bvc-dd-a" href="/impacto/">
+            <strong>Impacto abierto</strong>
+            <span>Registro en vivo de uso y adopciones</span>
+          </a>
+          <a class="bvc-dd-a" href="/nosotros/">
+            <strong>Acerca de nosotros</strong>
+            <span>Misión, autoría y estándares éticos</span>
+          </a>
+          <a class="bvc-dd-a is-active" aria-current="page" href="/privacidad/">
+            <strong>Privacidad</strong>
+            <span>Sin datos personales y leyes LatAm</span>
+          </a>
+        </div>
+      </div>
     </nav>
-    <div class="head-actions">
-      <a id="navAccountBtn" class="nav-pill" href="../app/">Iniciar sesión</a>
-      <button type="button" id="mobMenuBtn" class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobDrawer">
-        <span class="menu-lines" aria-hidden="true"><span></span><span></span></span>
+
+    <div class="bvc-actions">
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/">Iniciar sesión</a>
+      <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="bvcMobDrawer">
+        <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
       </button>
     </div>
   </div>
-  <div id="mobDrawer" class="mob-drawer" hidden>
-    <nav class="mob-drawer-nav" aria-label="Navegación móvil">
-      <a href="../evaluacion/"><span>Tests</span><span class="mob-sub">Catálogo abierto</span></a>
-      <a href="../tesis/"><span>Para tesis</span><span class="mob-sub">Matriz, SPSS y DSpace</span></a>
-      <a href="../colaborar/"><span>Colaborar</span><span class="mob-sub">Aportar datos y créditos</span></a>
-      <a href="../impacto/"><span>Impacto</span><span class="mob-sub">Registro en vivo</span></a>
-      <a href="../nosotros/"><span>Nosotros</span><span class="mob-sub">Misión y ética</span></a>
-      <a class="active" href="./"><span>Privacidad</span><span class="mob-sub">Arquitectura 0 PII</span></a>
-    </nav>
-  </div>
 </header>
-<div id="mobBackdrop" class="mob-backdrop" hidden></div>
-<script>(function(){try{if(localStorage.getItem("bivec:session")){var b=document.getElementById("navAccountBtn");if(b){b.classList.add("signed");b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span>';}}}catch(e){}var btn=document.getElementById("mobMenuBtn"),drw=document.getElementById("mobDrawer"),bg=document.getElementById("mobBackdrop");if(!btn||!drw||!bg)return;btn.addEventListener("click",function(){var on=drw.hidden;btn.setAttribute("aria-expanded",on?"true":"false");drw.hidden=!on;bg.hidden=!on;});bg.addEventListener("click",function(){btn.setAttribute("aria-expanded","false");drw.hidden=true;bg.hidden=true;});})();</script>
+
+<div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
+  <nav aria-label="Navegación móvil">
+    <div class="bvc-mob-sec">
+      <div class="bvc-mob-sec-t">Tests y recursos</div>
+      <a class="bvc-mob-a" href="/evaluacion/"><span>Catálogo de tests</span><span class="bvc-mob-sub">Todos los instrumentos</span></a>
+      <a class="bvc-mob-a" href="/big-five/"><span>Big Five (BF-ES)</span><span class="bvc-mob-sub">Personalidad · 120 ítems</span></a>
+      <a class="bvc-mob-a" href="/phq-gad/"><span>PHQ-9 y GAD-7</span><span class="bvc-mob-sub">Depresión y ansiedad</span></a>
+      <a class="bvc-mob-a" href="/phq-9/"><span>Test PHQ-9</span><span class="bvc-mob-sub">Depresión · 9 ítems</span></a>
+      <a class="bvc-mob-a" href="/gad-7/"><span>Test GAD-7</span><span class="bvc-mob-sub">Ansiedad · 7 ítems</span></a>
+      <details class="bvc-mob-acc">
+        <summary>Manuales técnicos y API <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+        <div class="bvc-mob-acc-body">
+          <a class="bvc-mob-a" href="/test-big-five-es/recursos.html"><span>Manual Big Five</span><span class="bvc-mob-sub">PDF, SPSS y R</span></a>
+          <a class="bvc-mob-a" href="/test-phq-gad-es/recursos.html"><span>Manual PHQ-9 / GAD-7</span><span class="bvc-mob-sub">PDF, SPSS y R</span></a>
+          <a class="bvc-mob-a" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer"><span>API REST y MCP ↗</span><span class="bvc-mob-sub">OpenAPI y FHIR R4</span></a>
+        </div>
+      </details>
+    </div>
+
+    <div class="bvc-mob-sec">
+      <div class="bvc-mob-sec-t">Para tu trabajo</div>
+      <a class="bvc-mob-a" href="/tesis/"><span>Para tesis</span><span class="bvc-mob-sub">Matriz, SPSS y APA 7</span></a>
+      <a class="bvc-mob-a" href="/instituciones/"><span>Planes y capacidades</span><span class="bvc-mob-sub">Gratis, $29 y Pro</span></a>
+    </div>
+
+    <div class="bvc-mob-sec">
+      <div class="bvc-mob-sec-t">Comunidad</div>
+      <a class="bvc-mob-a" href="/colaborar/"><span>Colaborar y Auditor</span><span class="bvc-mob-sub">α, ω y baremos</span></a>
+      <a class="bvc-mob-a" href="/impacto/"><span>Impacto abierto</span><span class="bvc-mob-sub">Registro en vivo</span></a>
+      <a class="bvc-mob-a" href="/nosotros/"><span>Nosotros</span><span class="bvc-mob-sub">Misión y ética</span></a>
+      <a class="bvc-mob-a is-active" aria-current="page" href="/privacidad/"><span>Privacidad</span><span class="bvc-mob-sub">Sin datos personales</span></a>
+    </div>
+
+    <a id="bvcMobAcctBtn" class="bvc-mob-cta" href="/app/">Iniciar sesión / Crear cuenta</a>
+  </nav>
+</div>
+<div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
+<!-- BIVEC:HEADER:END -->
 
 <main>
   <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Última actualización: diciembre 2026</span>
@@ -177,19 +278,21 @@
   </section>
 
   <section class="card">
-    <h2>2. Enlaces compartidos (1 a 1 o grupos) y BIVEC Suite</h2>
-    <p>Cuando un psicólogo, docente o tesista crea un enlace de evaluación o utiliza su cuenta en BIVEC Suite (<a href="../app/">somosbivec.com/app/</a>):</p>
+    <h2>2. Enlaces compartidos (1 a 1 o grupos) y Mi cuenta</h2>
+    <p>Cuando un psicólogo, docente o tesista crea un enlace de evaluación o utiliza su panel en Mi cuenta (<a href="../app/">somosbivec.com/app/</a>):</p>
     <ul>
       <li>Las respuestas anonimizadas (con código o alias elegido por el evaluado, nunca documento oficial) se transmiten cifradas por <strong>HTTPS</strong> a nuestra infraestructura en Cloudflare (<code>api.somosbivec.com</code>) únicamente para que el evaluador autorizado descargue su informe PDF o base Excel/SPSS.</li>
-      <li>Las cuentas de evaluadores en la Suite almacenan únicamente nombre de perfil, correo electrónico y contraseña protegida mediante hash PBKDF2-SHA256 (100.000 iteraciones con sal única). Nunca vendemos ni compartimos correos con terceros.</li>
+      <li>Las cuentas de evaluadores almacenan únicamente nombre de perfil, correo electrónico y contraseña protegida mediante hash PBKDF2-SHA256 (100.000 iteraciones con sal única). Nunca vendemos ni compartimos correos con terceros.</li>
+      <li>El evaluador puede opcionalmente usar nuestra función de <strong>Nómina Local</strong> (100 % en la memoria del navegador) para mapear códigos anónimos a nombres reales al descargar informes, sin que ningún nombre salga jamás de su equipo.</li>
       <li>El evaluador es responsable de gestionar el consentimiento informado con sus participantes y de no introducir datos sensibles innecesarios en el alias.</li>
     </ul>
   </section>
 
   <section class="card">
-    <h2>3. Aportes anónimos, descargas y cookies</h2>
+    <h2>3. Aportes anónimos, descargas, pagos y cookies</h2>
     <ul>
-      <li><strong>Aportes en Colaborar:</strong> al subir un Excel o CSV en <a href="../colaborar/">somosbivec.com/colaborar/</a>, tu navegador extrae únicamente las columnas numéricas de respuestas y descarta nombres, correos o identificadores antes de enviar nada.</li>
+      <li><strong>Aportes en Colaborar:</strong> al subir un Excel o CSV en <a href="../colaborar/">somosbivec.com/colaborar/</a>, tu navegador audita los datos localmente y, solo si decides aportar voluntariamente, envía vectores numéricos anónimos descartando nombres, correos o identificadores.</li>
+      <li><strong>Pagos opcionales (Pase de Estudio y BIVEC Pro):</strong> cuando un usuario decide adquirir una ampliación de capacidad o suscripción anual en <a href="../instituciones/">Planes</a>, el cobro y la facturación fiscal son procesados por <strong>Paddle.com</strong> como Merchant of Record bajo estándares PCI-DSS. BIVEC Open Lab nunca recibe ni almacena números de tarjeta; únicamente registra el identificador de transacción para habilitar la capacidad en tu cuenta.</li>
       <li><strong>Sin cookies publicitarias ni rastreadores de terceros:</strong> no usamos píxeles de anuncios ni vendemos perfiles. Solo empleamos almacenamiento local técnico (<code>localStorage</code>) para conservar el progreso del test en tu equipo o mantener iniciada tu sesión si así lo eliges.</li>
       <li><strong>Conteo de descargas e impacto:</strong> las métricas de <a href="../impacto/">Impacto Abierto</a> registran únicamente totales agregados anónimos (evaluaciones, tests válidos, descargas por archivo y país a nivel macro, nunca ciudad ni IP).</li>
     </ul>
@@ -197,52 +300,65 @@
 
   <section class="card">
     <h2>4. Derechos de acceso, rectificación y eliminación</h2>
-    <p>Puedes eliminar cualquier estudio o evaluación creada desde tu panel en <a href="../app/">BIVEC Suite</a> en cualquier momento. Para solicitar la eliminación completa de tu cuenta de evaluador, corrección de un registro institucional en Impacto Abierto o consultas de comités de ética (CEISH / IRB), escribe a <a href="mailto:somosbivec@gmail.com">somosbivec@gmail.com</a> indicando el correo de tu cuenta o código de comprobante.</p>
+    <p>Puedes eliminar cualquier estudio o evaluación creada desde tu panel en <a href="../app/">Mi cuenta</a> en cualquier momento (lo que elimina sus protocolos y revierte automáticamente cualquier suma normativa asociada). Para solicitar la eliminación completa de tu cuenta de evaluador, corrección de un registro institucional en Impacto Abierto o consultas de comités de ética (CEISH / IRB), escribe a <a href="mailto:somosbivec@gmail.com">somosbivec@gmail.com</a> indicando el correo de tu cuenta o código de comprobante.</p>
   </section>
 </main>
 
-<footer class="site-footer">
-  <div class="foot-in">
-    <div class="foot-grid">
-      <div class="foot-about">
-        <a class="brand" href="../" aria-label="BIVEC Open Lab, inicio">
-          <span class="brand-parent">BIVEC</span>
-          <span class="brand-arm">Open Lab</span>
+<!-- BIVEC:FOOTER:START -->
+<footer class="bvc-ftr">
+  <div class="bvc-ftr-in">
+    <div class="bvc-ftr-grid">
+      <div class="bvc-ftr-about">
+        <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio">
+          <span class="bvc-brand-p">BIVEC</span>
+          <span class="bvc-brand-a">Open Lab</span>
         </a>
         <p>Psicometría abierta, validada y privada en español para Latinoamérica y España.</p>
-        <a class="foot-mail" href="mailto:somosbivec@gmail.com">somosbivec@gmail.com</a>
+        <a class="bvc-ftr-mail" href="mailto:somosbivec@gmail.com">somosbivec@gmail.com</a>
       </div>
-      <div class="foot-col">
+
+      <div class="bvc-ftr-col">
+        <h4>Tests</h4>
+        <a href="/evaluacion/">Catálogo de tests</a>
+        <a href="/big-five/">Big Five (BF-ES)</a>
+        <a href="/phq-gad/">PHQ-9 y GAD-7</a>
+        <a href="/phq-9/">Test PHQ-9 (Depresión)</a>
+        <a href="/gad-7/">Test GAD-7 (Ansiedad)</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <h4>Manuales y API</h4>
+        <a href="/test-big-five-es/recursos.html">Manual Big Five (BF-ES)</a>
+        <a href="/test-phq-gad-es/recursos.html">Manual PHQ-9 / GAD-7</a>
+        <a href="/tesis/">Matriz para tesis</a>
+        <a href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">API REST y MCP ↗</a>
+        <a href="/llms.txt">Índice para IA (llms.txt)</a>
+      </div>
+
+      <div class="bvc-ftr-col">
         <h4>Plataforma</h4>
-        <a href="../evaluacion/">Catálogo de tests</a>
-        <a href="../big-five/">Big Five (BF-ES)</a>
-        <a href="../phq-gad/">Depresión y Ansiedad (PHQ-9 / GAD-7)</a>
-        <a href="../app/">Mi cuenta (Suite)</a>
-        <a href="../instituciones/">Planes e instituciones</a>
+        <a href="/app/">Mi cuenta</a>
+        <a href="/instituciones/">Planes y capacidades</a>
+        <a href="/colaborar/">Auditor y colaborar</a>
+        <a href="/impacto/">Impacto abierto</a>
       </div>
-      <div class="foot-col">
-        <h4>Comunidad</h4>
-        <a href="../tesis/">Matriz para tesis</a>
-        <a href="../colaborar/">Colaborar y créditos</a>
-        <a href="../impacto/">Impacto abierto</a>
-        <a href="../nosotros/">Nosotros</a>
-        <a href="./">Privacidad</a>
-      </div>
-      <div class="foot-col">
-        <h4>Código abierto</h4>
+
+      <div class="bvc-ftr-col">
+        <h4>Laboratorio</h4>
+        <a href="/nosotros/">Acerca de nosotros</a>
+        <a href="/privacidad/">Privacidad</a>
         <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub ↗</span></a>
-        <a href="../test-big-five-es/recursos.html">Documentación BF-ES</a>
-        <a href="../test-phq-gad-es/recursos.html">Documentación PHQ-9 / GAD-7</a>
-        <a href="https://zenodo.org/communities/psicometria-abierta" target="_blank" rel="noopener noreferrer">Comunidad Zenodo ↗</a>
+        <a href="https://zenodo.org/communities/psicometria-abierta" target="_blank" rel="noopener noreferrer">Zenodo ↗</a>
         <a href="https://huggingface.co/bivec-open-lab" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="11" r="8"/><path d="M8.5 9.5c.3-.6 1.1-.6 1.4 0"/><path d="M14.1 9.5c.3-.6 1.1-.6 1.4 0"/><path d="M9.2 13.4c.8 1.1 2 1.6 2.8 1.6s2-.5 2.8-1.6"/><path d="M4.5 14.5c-1.2 1-1.3 2.7-.2 3.7 1 .9 2.5.7 3.7-.3l1.2-1.1"/><path d="M19.5 14.5c1.2 1 1.3 2.7.2 3.7-1 .9-2.5.7-3.7-.3l-1.2-1.1"/></svg><span>Hugging Face ↗</span></a>
       </div>
     </div>
-    <div class="foot-bottom">
+    <div class="bvc-ftr-bot">
       <span>© 2026 BIVEC Open Lab · Ciencia abierta</span>
-      <span>Privacidad anónima · Licencias CC BY / MIT · AERA / APA / NCME e ITC</span>
+      <span>Sin datos personales · Licencias CC BY / MIT según instrumento · AERA / APA / NCME e ITC</span>
     </div>
   </div>
 </footer>
+<!-- BIVEC:FOOTER:END -->
 
 <button type="button" id="bivecTopBtn" class="bivec-top-btn no-print" aria-label="Volver arriba" title="Volver arriba" onclick="window.scrollTo({top:0,behavior:'smooth'})">
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>

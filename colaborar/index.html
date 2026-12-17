@@ -285,68 +285,188 @@
   .bivec-top-btn.show { opacity:1; pointer-events:auto; transform:translateY(0); }
   @media (hover:hover) and (pointer:fine) { .bivec-top-btn:hover { border-color:#142B47; background:#F8FAFC; } }
   @media (max-width:768px) { .bivec-top-btn { right:14px; bottom:calc(18px + env(safe-area-inset-bottom,0px)); width:38px; height:38px; } }
+  .audit-panel { display:none; margin:1.15rem 0 1.25rem; border:1px solid #CBD5E1; border-radius:14px; background:#F8FAFC; padding:1.1rem 1.15rem; }
+  .audit-panel.show { display:block; }
+  .audit-head { display:flex; align-items:center; justify-content:space-between; gap:.65rem; flex-wrap:wrap; margin-bottom:.8rem; }
+  .audit-badge { display:inline-flex; align-items:center; gap:.35rem; font-size:.71rem; font-weight:700; padding:.2rem .58rem; border-radius:999px; background:#ECFDF5; color:#0F766E; border:1px solid #A7F3D0; }
+  .audit-kpis { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:.55rem; margin-bottom:.9rem; }
+  .audit-kpi { background:#fff; border:1px solid var(--line); border-radius:10px; padding:.65rem .72rem; }
+  .audit-kpi strong { display:block; font-size:1.12rem; color:var(--brand); font-variant-numeric:tabular-nums; }
+  .audit-kpi span { font-size:.73rem; color:var(--muted); }
+  .audit-tbl-wrap { overflow-x:auto; background:#fff; border:1px solid var(--line); border-radius:10px; margin-bottom:.85rem; }
+  .audit-tbl { width:100%; border-collapse:collapse; font-size:.8rem; }
+  .audit-tbl th { background:#F1F5F9; color:#334155; font-weight:700; text-align:left; padding:.5rem .65rem; border-bottom:1px solid var(--line); white-space:nowrap; }
+  .audit-tbl td { padding:.48rem .65rem; border-bottom:1px solid #F1F5F9; color:var(--ink); font-variant-numeric:tabular-nums; }
+  .audit-apa { background:#fff; border:1px solid var(--line); border-left:3px solid var(--brand); border-radius:9px; padding:.75rem .9rem; font-size:.8rem; color:#334155; line-height:1.55; margin-bottom:.8rem; }
+  .audit-acts { display:flex; flex-wrap:wrap; gap:.5rem; }
+  .recip-box { margin-top:1.1rem; border:1px solid #BFDBFE; background:#F8FBFF; border-radius:12px; padding:1rem 1.05rem; }
+  .recip-box h3 { margin:0 0 .25rem; font-size:.94rem; color:var(--brand); }
+  .recip-box p.recip-sub { margin:0 0 .85rem; font-size:.8rem; color:var(--muted); line-height:1.5; }
+  .recip-perk { display:inline-flex; align-items:center; gap:.35rem; font-size:.75rem; font-weight:600; color:#0F766E; background:#ECFDF5; border:1px solid #A7F3D0; border-radius:8px; padding:.32rem .6rem; margin-bottom:.8rem; }
+  @media (max-width:680px) { .audit-kpis { grid-template-columns:1fr 1fr; } }
 </style>
   <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/app/*"}},{"not":{"href_matches":"/api/*"}},{"not":{"selector_matches":"[download]"}}]},"eagerness":"moderate"}]}</script>
+  <!-- BIVEC:CHROME:START -->
+  <link rel="stylesheet" href="/shared/bivec-chrome.css" />
+  <script src="/shared/bivec-chrome.js" defer></script>
+  <!-- BIVEC:CHROME:END -->
 </head>
 <body>
 
-<header id="siteHeader">
-  <div class="head-in">
-    <a class="brand" href="../" aria-label="BIVEC Open Lab, inicio">
-      <span class="brand-parent">BIVEC</span>
-      <span class="brand-arm">Open Lab</span>
+<!-- BIVEC:HEADER:START -->
+<header id="siteHeader" class="bvc-hdr">
+  <div class="bvc-hdr-in">
+    <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio">
+      <span class="bvc-brand-p">BIVEC</span>
+      <span class="bvc-brand-a">Open Lab</span>
     </a>
-    <nav class="desk-nav" aria-label="Navegación principal">
-      <a href="../evaluacion/">Tests</a>
-      <a href="../tesis/">Para tesis</a>
-      <a class="active" href="./">Colaborar</a>
-      <a href="../impacto/">Impacto</a>
-      <a href="../nosotros/">Nosotros</a>
+
+    <nav class="bvc-nav" aria-label="Navegación principal">
+      <div class="bvc-nav-item" data-dd="tests">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTests">Tests <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdTests" class="bvc-dd bvc-dd-wide" role="region" aria-label="Tests y documentación">
+          <div class="bvc-dd-col">
+            <div class="bvc-dd-label">Tests validados</div>
+            <a class="bvc-dd-a" href="/evaluacion/">
+              <strong>Ver catálogo completo</strong>
+              <span>Comparativa, modalidades y acceso directo</span>
+            </a>
+            <a class="bvc-dd-a" href="/big-five/">
+              <strong>Test Big Five (BF-ES)</strong>
+              <span>Personalidad · 120 ítems · 30 facetas</span>
+            </a>
+            <a class="bvc-dd-a" href="/phq-gad/">
+              <strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong>
+              <span>Tamizaje clínico combinado · 16 ítems · RCI</span>
+            </a>
+            <a class="bvc-dd-a" href="/phq-9/">
+              <strong>Test PHQ-9 (Depresión)</strong>
+              <span>9 ítems · baremos en español</span>
+            </a>
+            <a class="bvc-dd-a" href="/gad-7/">
+              <strong>Test GAD-7 (Ansiedad)</strong>
+              <span>7 ítems · severidad y seguimiento</span>
+            </a>
+          </div>
+          <div class="bvc-dd-col">
+            <div class="bvc-dd-label">Manuales y API</div>
+            <a class="bvc-dd-a" href="/test-big-five-es/recursos.html">
+              <strong>Manual y recursos Big Five</strong>
+              <span>PDF, baremos, Excel, SPSS, R y Python</span>
+            </a>
+            <a class="bvc-dd-a" href="/test-phq-gad-es/recursos.html">
+              <strong>Manual y recursos PHQ-9 / GAD-7</strong>
+              <span>PDF, baremos, Excel, SPSS, R y Python</span>
+            </a>
+            <a class="bvc-dd-a" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">
+              <strong>API REST y Remote MCP ↗</strong>
+              <span>OpenAPI 3.1, FHIR R4 y herramientas para IA</span>
+            </a>
+            <a class="bvc-dd-a" href="/llms.txt">
+              <strong>Índice para IA (llms.txt)</strong>
+              <span>Referencia verificada de instrumentos</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <a class="bvc-nav-link" href="/tesis/">Para tesis</a>
+      <a class="bvc-nav-link" href="/instituciones/">Planes</a>
+
+      <div class="bvc-nav-item" data-dd="comunidad">
+        <button type="button" class="bvc-nav-trigger is-active" aria-expanded="false" aria-controls="bvcDdComm">Comunidad <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdComm" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Comunidad y transparencia">
+          <a class="bvc-dd-a is-active" aria-current="page" href="/colaborar/">
+            <strong>Colaborar y Auditor gratuito <span class="bvc-pill-tag">Nuevo</span></strong>
+            <span>Calcula α, ω y limpia tu Excel para tu tesis</span>
+          </a>
+          <a class="bvc-dd-a" href="/impacto/">
+            <strong>Impacto abierto</strong>
+            <span>Registro en vivo de uso y adopciones</span>
+          </a>
+          <a class="bvc-dd-a" href="/nosotros/">
+            <strong>Acerca de nosotros</strong>
+            <span>Misión, autoría y estándares éticos</span>
+          </a>
+          <a class="bvc-dd-a" href="/privacidad/">
+            <strong>Privacidad</strong>
+            <span>Sin datos personales y leyes LatAm</span>
+          </a>
+        </div>
+      </div>
     </nav>
-    <div class="head-actions">
-      <a id="navAccountBtn" class="nav-pill" href="../app/">Iniciar sesión</a>
-      <button type="button" id="mobMenuBtn" class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobDrawer">
-        <span class="menu-lines" aria-hidden="true"><span></span><span></span></span>
+
+    <div class="bvc-actions">
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/">Iniciar sesión</a>
+      <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="bvcMobDrawer">
+        <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
       </button>
     </div>
   </div>
-  <div id="mobDrawer" class="mob-drawer" hidden>
-    <nav class="mob-drawer-nav" aria-label="Navegación móvil">
-      <a href="../evaluacion/"><span>Tests</span><span class="mob-sub">Catálogo abierto</span></a>
-      <a href="../tesis/"><span>Para tesis</span><span class="mob-sub">Matriz, SPSS y DSpace</span></a>
-      <a class="active" href="./"><span>Colaborar</span><span class="mob-sub">Aportar datos y créditos</span></a>
-      <a href="../impacto/"><span>Impacto</span><span class="mob-sub">Registro en vivo</span></a>
-      <a href="../nosotros/"><span>Nosotros</span><span class="mob-sub">Misión y ética</span></a>
-      <a href="../privacidad/"><span>Privacidad</span><span class="mob-sub">Arquitectura 0 PII</span></a>
-    </nav>
-  </div>
 </header>
-<div id="mobBackdrop" class="mob-backdrop" hidden></div>
-<script>(function(){try{if(localStorage.getItem("bivec:session")){var b=document.getElementById("navAccountBtn");if(b){b.classList.add("signed");b.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span>';}}}catch(e){}var btn=document.getElementById("mobMenuBtn"),drw=document.getElementById("mobDrawer"),bg=document.getElementById("mobBackdrop");if(!btn||!drw||!bg)return;var drwHist=false,drwIgn=false;function setOpen(on,fromPop){btn.setAttribute("aria-expanded",on?"true":"false");btn.setAttribute("aria-label",on?"Cerrar menú":"Abrir menú");drw.hidden=!on;bg.hidden=!on;if(on&&!drwHist){try{history.pushState({mobMenu:true},"");drwHist=true;}catch(e){}}else if(!on&&drwHist){drwHist=false;if(!fromPop&&history.state&&history.state.mobMenu){drwIgn=true;try{history.back();}catch(e){drwIgn=false;}}}}window.addEventListener("popstate",function(){if(drwIgn){drwIgn=false;return;}if(!drw.hidden){setOpen(false,true);}});btn.addEventListener("click",function(){setOpen(drw.hidden);});bg.addEventListener("click",function(){setOpen(false);});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!drw.hidden)setOpen(false);});window.addEventListener("resize",function(){if(window.innerWidth>720&&!drw.hidden)setOpen(false);});})();</script>
+
+<div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
+  <nav aria-label="Navegación móvil">
+    <div class="bvc-mob-sec">
+      <div class="bvc-mob-sec-t">Tests y recursos</div>
+      <a class="bvc-mob-a" href="/evaluacion/"><span>Catálogo de tests</span><span class="bvc-mob-sub">Todos los instrumentos</span></a>
+      <a class="bvc-mob-a" href="/big-five/"><span>Big Five (BF-ES)</span><span class="bvc-mob-sub">Personalidad · 120 ítems</span></a>
+      <a class="bvc-mob-a" href="/phq-gad/"><span>PHQ-9 y GAD-7</span><span class="bvc-mob-sub">Depresión y ansiedad</span></a>
+      <a class="bvc-mob-a" href="/phq-9/"><span>Test PHQ-9</span><span class="bvc-mob-sub">Depresión · 9 ítems</span></a>
+      <a class="bvc-mob-a" href="/gad-7/"><span>Test GAD-7</span><span class="bvc-mob-sub">Ansiedad · 7 ítems</span></a>
+      <details class="bvc-mob-acc">
+        <summary>Manuales técnicos y API <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+        <div class="bvc-mob-acc-body">
+          <a class="bvc-mob-a" href="/test-big-five-es/recursos.html"><span>Manual Big Five</span><span class="bvc-mob-sub">PDF, SPSS y R</span></a>
+          <a class="bvc-mob-a" href="/test-phq-gad-es/recursos.html"><span>Manual PHQ-9 / GAD-7</span><span class="bvc-mob-sub">PDF, SPSS y R</span></a>
+          <a class="bvc-mob-a" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer"><span>API REST y MCP ↗</span><span class="bvc-mob-sub">OpenAPI y FHIR R4</span></a>
+        </div>
+      </details>
+    </div>
+
+    <div class="bvc-mob-sec">
+      <div class="bvc-mob-sec-t">Para tu trabajo</div>
+      <a class="bvc-mob-a" href="/tesis/"><span>Para tesis</span><span class="bvc-mob-sub">Matriz, SPSS y APA 7</span></a>
+      <a class="bvc-mob-a" href="/instituciones/"><span>Planes y capacidades</span><span class="bvc-mob-sub">Gratis, $29 y Pro</span></a>
+    </div>
+
+    <div class="bvc-mob-sec">
+      <div class="bvc-mob-sec-t">Comunidad</div>
+      <a class="bvc-mob-a is-active" aria-current="page" href="/colaborar/"><span>Colaborar y Auditor</span><span class="bvc-mob-sub">α, ω y baremos</span></a>
+      <a class="bvc-mob-a" href="/impacto/"><span>Impacto abierto</span><span class="bvc-mob-sub">Registro en vivo</span></a>
+      <a class="bvc-mob-a" href="/nosotros/"><span>Nosotros</span><span class="bvc-mob-sub">Misión y ética</span></a>
+      <a class="bvc-mob-a" href="/privacidad/"><span>Privacidad</span><span class="bvc-mob-sub">Sin datos personales</span></a>
+    </div>
+
+    <a id="bvcMobAcctBtn" class="bvc-mob-cta" href="/app/">Iniciar sesión / Crear cuenta</a>
+  </nav>
+</div>
+<div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
+<!-- BIVEC:HEADER:END -->
 
 <main>
-  <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Ciencia abierta colaborativa</span>
-  <h1>Aporta datos o registra tu tesis</h1>
-  <p class="lead">Sube tus respuestas anónimas hoy para fortalecer los baremos en español y guarda tu comprobante. Cuando defiendas tu tesis o publiques tu estudio, vuelve con ese código para aparecer en los créditos públicos.</p>
-  <p style="margin:-0.6rem 0 1.45rem;font-size:0.86rem;color:var(--muted);">¿Aún estás eligiendo instrumento o redactando el método de tu tesis? <a href="../tesis/" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Consulta la Matriz para tesis (sin Google Forms, DSpace y SPSS) →</a></p>
+  <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Auditor gratuito · 100 % en tu navegador (0 PII)</span>
+  <h1>Audita tu base para tesis o aporta a baremos abiertos</h1>
+  <p class="lead">Sube tu Excel o CSV y obtén al instante <strong>α de Cronbach, ω de McDonald</strong>, detección de respuestas descuidadas, tu base limpia para SPSS/Jamovi y el párrafo APA 7 / CONSORT — sin enviar ningún archivo a internet. Luego, solo si lo deseas, aporta los vectores anónimos para mejorar los baremos de tu país.</p>
+  <p style="margin:-0.6rem 0 1.45rem;font-size:0.85rem;color:var(--muted);">¿Recolectaste tus datos dentro de BIVEC? No necesitas subir Excel dos veces: actívalo en 1 clic desde <a href="../app/" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Mi cuenta</a> (menú ⋯ de tu estudio). ¿Redacta tu anteproyecto? <a href="../tesis/" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Matriz para tesis →</a></p>
 
   <div class="tabs" role="tablist" aria-label="Formas de colaborar">
-    <button type="button" id="tabBtnDatos" class="tab-btn active" role="tab" aria-selected="true" onclick="openTab('datos')">1. Aportar datos</button>
+    <button type="button" id="tabBtnDatos" class="tab-btn active" role="tab" aria-selected="true" onclick="openTab('datos')">1. Auditor gratuito y aportar</button>
     <button type="button" id="tabBtnTesis" class="tab-btn" role="tab" aria-selected="false" onclick="openTab('tesis')">2. Registrar mi tesis</button>
   </div>
 
-  <!-- TAB 1: APORTAR DATOS VERIFICADOS CON BLINDAJE DE 3 CAPAS -->
+  <!-- TAB 1: AUDITOR PSICOMÉTRICO GRATUITO (CLIENT-SIDE) + APORTE VOLUNTARIO POR RECIPROCIDAD -->
   <section id="tab-datos" class="tab-panel active">
     <div class="card">
-      <h2>Sube tu archivo Excel o CSV</h2>
-      <p id="cardSubData" class="card-sub">Tu navegador verifica el orden de las 120 respuestas numéricas (1–5) y descarta nombres, correos o documentos antes de enviar.</p>
+      <h2>Auditor psicométrico instantáneo (Excel / CSV)</h2>
+      <p id="cardSubData" class="card-sub">Tu navegador audita localmente tus respuestas numéricas, calcula confiabilidad (α y ω) y detecta respuestas al azar o repetitivas sin subir nombres, correos ni documentos.</p>
 
       <form id="dataForm">
         <input id="dHp" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true">
 
         <div class="inst-bar">
           <div class="inst-bar-head">
-            <label for="dInstBtn">Instrumento de tus datos</label>
+            <label for="dInstBtn">Instrumento de tu archivo</label>
             <button type="button" id="tplLinkBtn" class="tpl-link" onclick="downloadTemplateCSV()">Descargar plantilla CSV (i1–i120)</button>
           </div>
           <input type="hidden" id="dInst" value="bf-es-1.3" />
@@ -366,8 +486,8 @@
         </div>
 
         <label id="dropZone" class="dropzone" for="dFile">
-          <strong id="dzTitle" class="dz-title">Toca o arrastra tu archivo .xlsx o .csv</strong>
-          <span id="dzSub" class="dz-sub">Acepta Excel de BIVEC Suite, SPSS o Google Forms con columnas i1–i120 (máx. 5 MB)</span>
+          <strong id="dzTitle" class="dz-title">Toca o arrastra tu archivo .xlsx o .csv para auditar gratis</strong>
+          <span id="dzSub" class="dz-sub">Acepta Excel de BIVEC, SPSS o Google Forms con columnas i1–i120 (máx. 5 MB · 100 % local)</span>
           <input id="dFile" type="file" accept=".csv,.xlsx,.xls,text/csv" style="display:none;" />
         </label>
 
@@ -381,38 +501,68 @@
           </label>
         </div>
 
-        <div class="form-grid">
-          <div class="field">
-            <label for="dCountry">País de la muestra</label>
-            <input id="dCountry" list="countryList" type="text" placeholder="Ej. México, Colombia, Ecuador, España" required />
-            <datalist id="countryList">
-              <option value="México"></option><option value="Colombia"></option><option value="Ecuador"></option>
-              <option value="Perú"></option><option value="Argentina"></option><option value="Chile"></option>
-              <option value="España"></option><option value="Bolivia"></option><option value="Venezuela"></option>
-              <option value="Uruguay"></option><option value="Paraguay"></option><option value="Guatemala"></option>
-              <option value="Costa Rica"></option><option value="Panamá"></option><option value="Honduras"></option>
-              <option value="El Salvador"></option><option value="Nicaragua"></option><option value="Rep. Dominicana"></option>
-              <option value="Puerto Rico"></option><option value="Estados Unidos"></option>
-            </datalist>
+        <!-- AUDITOR PSICOMÉTRICO GRATUITO (RESULTADOS INMEDIATOS EN EL NAVEGADOR, SIN ENVIAR NADA) -->
+        <div id="auditPanel" class="audit-panel" aria-live="polite">
+          <div class="audit-head">
+            <div>
+              <strong style="font-size:.95rem;color:var(--brand);display:block;">Resultado de tu Auditoría Psicométrica (Capítulo 4)</strong>
+              <span id="auditSub" style="font-size:.76rem;color:var(--muted);">Calculado 100 % en tu dispositivo · Ningún dato salió de tu navegador</span>
+            </div>
+            <span class="audit-badge">100 % Local · Gratis</span>
           </div>
-          <div class="field">
-            <label for="dOrg">Universidad o institución (opcional)</label>
-            <input id="dOrg" type="text" maxlength="110" placeholder="Ej. UNAM, PUCE, UNMSM, UCM" />
+          <div id="auditKpis" class="audit-kpis"></div>
+          <div class="audit-tbl-wrap">
+            <table class="audit-tbl">
+              <thead><tr><th>Escala / Dominio</th><th>Ítems</th><th>Media</th><th>DE</th><th>α Cronbach</th><th>ω McDonald</th></tr></thead>
+              <tbody id="auditTbody"></tbody>
+            </table>
           </div>
-          <div class="field full">
-            <label for="dRef">Nombre breve del estudio o año (opcional)</label>
-            <input id="dRef" type="text" maxlength="100" placeholder="Ej. Tesis Psicología 2026" />
+          <div id="auditApaText" class="audit-apa"></div>
+          <div class="audit-acts">
+            <button type="button" class="btn btn-sm" onclick="downloadCleanedAuditExcel()">Descargar Excel limpio (SPSS/Jamovi)</button>
+            <button type="button" class="btn btn-soft btn-sm" onclick="copyAuditApa(this)">Copiar párrafo APA 7 / CONSORT</button>
+            <button type="button" class="btn btn-soft btn-sm" onclick="downloadAuditPdfCert(this)">Certificado PDF de Auditoría</button>
           </div>
         </div>
 
-        <label class="chk-row">
-          <input type="checkbox" id="dConsent" required />
-          <span>Confirmo que estas respuestas son anónimas, cuentan con consentimiento informado y autorizo su uso estadístico abierto (CC BY 4.0 / CC BY-SA 4.0 según instrumento).</span>
-        </label>
+        <div id="recipBox" class="recip-box">
+          <h3>Paso opcional: fortalece los baremos abiertos de tu país</h3>
+          <p class="recip-sub">¿Te sirvió esta auditoría? Puedes aportar voluntariamente los vectores numéricos anónimos. <strong>Garantía de privacidad:</strong> jamás redistribuimos tus filas crudas; solo alimentan estadísticas agregadas (medias, DE y percentiles) tras revisión técnica.</p>
+          <div class="recip-perk"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg><span>Beneficio recíproco: con sesión en Mi cuenta y N ≥ 100 filas limpias nuevas, recibes +1 Pase de Estudio gratis ($29 · cupo 500)</span></div>
 
-        <button type="submit" id="dSubmit" class="btn">Enviar datos anónimos</button>
-        <div id="dErr" class="msg-box"></div>
-        <p class="qa-note"><strong>¿Dónde se guarda tu aporte?</strong> Tus filas anónimas ingresan a la base normativa científica de BIVEC Open Lab (separada de tu cuenta privada en BIVEC Suite), pasan por auditoría estadística antes de actualizar los baremos y te generan un comprobante verificable para tus anexos.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="dCountry">País de la muestra</label>
+              <input id="dCountry" list="countryList" type="text" placeholder="Ej. México, Colombia, Ecuador, España" required />
+              <datalist id="countryList">
+                <option value="México"></option><option value="Colombia"></option><option value="Ecuador"></option>
+                <option value="Perú"></option><option value="Argentina"></option><option value="Chile"></option>
+                <option value="España"></option><option value="Bolivia"></option><option value="Venezuela"></option>
+                <option value="Uruguay"></option><option value="Paraguay"></option><option value="Guatemala"></option>
+                <option value="Costa Rica"></option><option value="Panamá"></option><option value="Honduras"></option>
+                <option value="El Salvador"></option><option value="Nicaragua"></option><option value="Rep. Dominicana"></option>
+                <option value="Puerto Rico"></option><option value="Estados Unidos"></option>
+              </datalist>
+            </div>
+            <div class="field">
+              <label for="dOrg">Universidad o institución (opcional)</label>
+              <input id="dOrg" type="text" maxlength="110" placeholder="Ej. UNAM, PUCE, UNMSM, UCM" />
+            </div>
+            <div class="field full">
+              <label for="dRef">Nombre breve del estudio o año (opcional)</label>
+              <input id="dRef" type="text" maxlength="100" placeholder="Ej. Tesis Psicología 2026" />
+            </div>
+          </div>
+
+          <label class="chk-row">
+            <input type="checkbox" id="dConsent" required />
+            <span>Confirmo que estas respuestas son anónimas, cuentan con consentimiento informado y autorizo su uso estadístico agregado para baremos abiertos (sin redistribución de filas crudas).</span>
+          </label>
+
+          <button type="submit" id="dSubmit" class="btn">Aportar vectores anónimos a baremos abiertos</button>
+          <div id="dErr" class="msg-box"></div>
+          <p class="qa-note"><strong>¿Dónde se guarda tu aporte?</strong> Tus vectores anónimos ingresan a la bóveda estadística de BIVEC Open Lab (separada de tu panel privado en Mi cuenta), pasan por auditoría antes de actualizar los baremos y te generan un comprobante verificable para tus anexos.</p>
+        </div>
       </form>
 
       <!-- COMPROBANTE VERIFICADO + RECORDATORIO 1-TOQUE EN GOOGLE CALENDAR / .ICS -->
@@ -511,48 +661,61 @@
   <p class="sub-foot-link">¿Buscas el manual o la cita APA 7 de un instrumento específico? Encuéntralos en el <a href="../evaluacion/">Catálogo de tests →</a></p>
 </main>
 
-<footer class="site-footer">
-  <div class="foot-in">
-    <div class="foot-grid">
-      <div class="foot-about">
-        <a class="brand" href="../" aria-label="BIVEC Open Lab, inicio">
-          <span class="brand-parent">BIVEC</span>
-          <span class="brand-arm">Open Lab</span>
+<!-- BIVEC:FOOTER:START -->
+<footer class="bvc-ftr">
+  <div class="bvc-ftr-in">
+    <div class="bvc-ftr-grid">
+      <div class="bvc-ftr-about">
+        <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio">
+          <span class="bvc-brand-p">BIVEC</span>
+          <span class="bvc-brand-a">Open Lab</span>
         </a>
         <p>Psicometría abierta, validada y privada en español para Latinoamérica y España.</p>
-        <a class="foot-mail" href="mailto:somosbivec@gmail.com">somosbivec@gmail.com</a>
+        <a class="bvc-ftr-mail" href="mailto:somosbivec@gmail.com">somosbivec@gmail.com</a>
       </div>
-      <div class="foot-col">
+
+      <div class="bvc-ftr-col">
+        <h4>Tests</h4>
+        <a href="/evaluacion/">Catálogo de tests</a>
+        <a href="/big-five/">Big Five (BF-ES)</a>
+        <a href="/phq-gad/">PHQ-9 y GAD-7</a>
+        <a href="/phq-9/">Test PHQ-9 (Depresión)</a>
+        <a href="/gad-7/">Test GAD-7 (Ansiedad)</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <h4>Manuales y API</h4>
+        <a href="/test-big-five-es/recursos.html">Manual Big Five (BF-ES)</a>
+        <a href="/test-phq-gad-es/recursos.html">Manual PHQ-9 / GAD-7</a>
+        <a href="/tesis/">Matriz para tesis</a>
+        <a href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">API REST y MCP ↗</a>
+        <a href="/llms.txt">Índice para IA (llms.txt)</a>
+      </div>
+
+      <div class="bvc-ftr-col">
         <h4>Plataforma</h4>
-        <a href="../evaluacion/">Catálogo de tests</a>
-        <a href="../big-five/">Big Five (BF-ES)</a>
-        <a href="../phq-gad/">Depresión y Ansiedad (PHQ-9 / GAD-7)</a>
-        <a href="../app/">Mi cuenta (Suite)</a>
-        <a href="../instituciones/">Planes e instituciones</a>
+        <a href="/app/">Mi cuenta</a>
+        <a href="/instituciones/">Planes y capacidades</a>
+        <a href="/colaborar/">Auditor y colaborar</a>
+        <a href="/impacto/">Impacto abierto</a>
       </div>
-      <div class="foot-col">
-        <h4>Comunidad</h4>
-        <a href="../tesis/">Matriz para tesis</a>
-        <a href="./">Colaborar y créditos</a>
-        <a href="../impacto/">Impacto abierto</a>
-        <a href="../nosotros/">Nosotros</a>
-        <a href="../privacidad/">Privacidad</a>
-      </div>
-      <div class="foot-col">
-        <h4>Código abierto</h4>
+
+      <div class="bvc-ftr-col">
+        <h4>Laboratorio</h4>
+        <a href="/nosotros/">Acerca de nosotros</a>
+        <a href="/privacidad/">Privacidad</a>
         <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub ↗</span></a>
-        <a href="../test-big-five-es/recursos.html">Documentación BF-ES</a>
-        <a href="../test-phq-gad-es/recursos.html">Documentación PHQ-9 / GAD-7</a>
-        <a href="https://zenodo.org/communities/psicometria-abierta" target="_blank" rel="noopener noreferrer">Comunidad Zenodo ↗</a>
+        <a href="https://zenodo.org/communities/psicometria-abierta" target="_blank" rel="noopener noreferrer">Zenodo ↗</a>
         <a href="https://huggingface.co/bivec-open-lab" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="11" r="8"/><path d="M8.5 9.5c.3-.6 1.1-.6 1.4 0"/><path d="M14.1 9.5c.3-.6 1.1-.6 1.4 0"/><path d="M9.2 13.4c.8 1.1 2 1.6 2.8 1.6s2-.5 2.8-1.6"/><path d="M4.5 14.5c-1.2 1-1.3 2.7-.2 3.7 1 .9 2.5.7 3.7-.3l1.2-1.1"/><path d="M19.5 14.5c1.2 1 1.3 2.7.2 3.7-1 .9-2.5.7-3.7-.3l-1.2-1.1"/></svg><span>Hugging Face ↗</span></a>
       </div>
     </div>
-    <div class="foot-bottom">
+    <div class="bvc-ftr-bot">
       <span>© 2026 BIVEC Open Lab · Ciencia abierta</span>
-      <span>Privacidad anónima · Licencias CC BY / MIT · AERA / APA / NCME e ITC</span>
+      <span>Sin datos personales · Licencias CC BY / MIT según instrumento · AERA / APA / NCME e ITC</span>
     </div>
   </div>
 </footer>
+<!-- BIVEC:FOOTER:END -->
 
 <script>
 const API = "https://api.somosbivec.com";
@@ -686,7 +849,10 @@ function pickCsel(cselId, hiddenId, val, label, btn) {
       `Tu navegador verifica el orden de las ${inst.items} respuestas numéricas (${inst.scaleLbl || "1–5"}) y descarta nombres, correos o documentos antes de enviar.`;
     const tplBtn = document.getElementById("tplLinkBtn");
     if (tplBtn) tplBtn.textContent = `Descargar plantilla CSV (${inst.colHint || "i1–i120"})`;
-    if (dzSub) dzSub.textContent = `Acepta Excel de BIVEC Suite, SPSS o Google Forms con columnas ${inst.colHint || "i1–i120"} (máx. 5 MB)`;
+    if (dzSub) dzSub.textContent = `Acepta Excel de BIVEC, SPSS o Google Forms con columnas ${inst.colHint || "i1–i120"} (máx. 5 MB · 100 % local)`;
+    const ap = document.getElementById("auditPanel");
+    if (ap) ap.classList.remove("show");
+    lastAudit = null;
     const pTitle = document.getElementById("previewTitle");
     const pDesc = document.getElementById("previewDesc");
     const pLbl = document.getElementById("previewConfirmLbl");
@@ -978,8 +1144,8 @@ function parseClinicalUpload(wb, inst) {
           if (detStart === -1) { detStart = st; firstVals = nums.slice(st, st + inst.items); }
           if (st === detStart) {
             const sl = nums.slice(st, st + inst.items);
-            const pStr = needPhq ? sl.slice(0, 9).join("") : "---------";
-            const gStr = needGad ? (needPhq ? sl.slice(9, 16).join("") : sl.slice(0, 7).join("")) : "-------";
+            const pStr = needPhq ? (sl.slice(0, needPhq).join("") + "-".repeat(9 - needPhq)) : "---------";
+            const gStr = needGad ? sl.slice(needPhq, needPhq + needGad).join("") : "-------";
             outPos.push({ responses_17: pStr + gStr + "-", age_yr: null, sex_code: "N" });
           }
           break;
@@ -1104,12 +1270,392 @@ const previewBox = document.getElementById("previewBox");
 const previewCols = document.getElementById("previewCols");
 const orderConfirmChk = document.getElementById("dOrderConfirm");
 
+let lastAudit = null;
+
+// ============================================================================
+// MOTOR DE AUDITORÍA PSICOMÉTRICA 100 % CLIENT-SIDE (α, ω, VALIDEZ, EXCEL, PDF)
+// ============================================================================
+function computeAlphaOmega(matrix) {
+  // matrix: array of N valid respondent vectors of length k
+  const n = matrix.length;
+  if (n < 3) return { alpha: null, omega: null, mean: null, sd: null, min: null, max: null };
+  const k = matrix[0].length;
+  if (k < 2) return { alpha: null, omega: null, mean: null, sd: null, min: null, max: null };
+
+  const totals = new Array(n);
+  const means = new Array(k).fill(0);
+  for (let i = 0; i < n; i++) {
+    let s = 0;
+    const row = matrix[i];
+    for (let j = 0; j < k; j++) { s += row[j]; means[j] += row[j]; }
+    totals[i] = s;
+  }
+  for (let j = 0; j < k; j++) means[j] /= n;
+  const meanTot = totals.reduce((a, b) => a + b, 0) / n;
+  let varTot = 0;
+  let minV = Infinity, maxV = -Infinity;
+  for (let i = 0; i < n; i++) {
+    varTot += (totals[i] - meanTot) ** 2;
+    if (totals[i] < minV) minV = totals[i];
+    if (totals[i] > maxV) maxV = totals[i];
+  }
+  varTot /= (n - 1);
+  const sdTot = Math.sqrt(Math.max(0, varTot));
+
+  // Sample covariance matrix S (k x k)
+  const S = Array.from({ length: k }, () => new Float64Array(k));
+  for (let i = 0; i < n; i++) {
+    const row = matrix[i];
+    for (let a = 0; a < k; a++) {
+      const da = row[a] - means[a];
+      for (let b = a; b < k; b++) {
+        S[a][b] += da * (row[b] - means[b]);
+      }
+    }
+  }
+  let sumItemVar = 0;
+  for (let a = 0; a < k; a++) {
+    for (let b = a; b < k; b++) {
+      const cov = S[a][b] / (n - 1);
+      S[a][b] = cov;
+      S[b][a] = cov;
+    }
+    sumItemVar += S[a][a];
+  }
+
+  // Exact Cronbach's alpha
+  const alpha = varTot > 1e-9 ? (k / (k - 1)) * (1 - sumItemVar / varTot) : null;
+
+  // Exact 1-factor Principal Axis McDonald's omega_total via iterated communalities
+  let omega = null;
+  if (varTot > 1e-9) {
+    const R = Array.from({ length: k }, (_, a) => {
+      const row = new Float64Array(k);
+      for (let b = 0; b < k; b++) row[b] = S[a][b];
+      return row;
+    });
+    // Initialize diagonal with max absolute off-diagonal covariance (PAF start)
+    for (let a = 0; a < k; a++) {
+      let mx = 0;
+      for (let b = 0; b < k; b++) if (a !== b) mx = Math.max(mx, Math.abs(S[a][b]));
+      R[a][a] = Math.min(S[a][a], Math.max(1e-6, mx));
+    }
+    let vec = new Float64Array(k).fill(1 / Math.sqrt(k));
+    let eig = 0;
+    for (let paf = 0; paf < 8; paf++) {
+      for (let it = 0; it < 20; it++) {
+        const nxt = new Float64Array(k);
+        for (let a = 0; a < k; a++) {
+          let acc = 0;
+          for (let b = 0; b < k; b++) acc += R[a][b] * vec[b];
+          nxt[a] = acc;
+        }
+        let norm = 0;
+        for (let a = 0; a < k; a++) norm += nxt[a] * nxt[a];
+        norm = Math.sqrt(norm);
+        if (norm < 1e-12) break;
+        eig = norm;
+        for (let a = 0; a < k; a++) vec[a] = nxt[a] / norm;
+      }
+      if (eig <= 0) break;
+      for (let a = 0; a < k; a++) {
+        const h2 = Math.min(S[a][a] * 0.999, eig * vec[a] * vec[a]);
+        R[a][a] = Math.max(1e-6, h2);
+      }
+    }
+    if (eig > 0) {
+      const loadings = Array.from(vec, v => Math.sqrt(eig) * v);
+      // Orient positive sum
+      const sumL = Math.abs(loadings.reduce((a, b) => a + b, 0));
+      let sumErr = 0;
+      for (let a = 0; a < k; a++) {
+        sumErr += Math.max(1e-5, S[a][a] - loadings[a] * loadings[a]);
+      }
+      omega = (sumL * sumL) / (sumL * sumL + sumErr);
+    }
+  }
+  return {
+    alpha: alpha !== null ? Math.max(-1, Math.min(1, alpha)) : null,
+    omega: omega !== null ? Math.max(0, Math.min(1, omega)) : null,
+    mean: meanTot,
+    sd: sdTot,
+    min: minV,
+    max: maxV
+  };
+}
+
+function runLocalPsychometricAudit(rows, inst, fileName) {
+  const audited = [];
+  let flaggedN = 0;
+  let item9Pos = 0;
+
+  if (inst.kind === "clinical") {
+    const needPhq = inst.needPhq || 0;
+    const needGad = inst.needGad || 0;
+    rows.forEach((r, idx) => {
+      const s = String(r.responses_17 || "");
+      const pVals = [];
+      for (let i = 0; i < needPhq; i++) pVals.push(Number(s[i]));
+      const gVals = [];
+      for (let i = 0; i < needGad; i++) gVals.push(Number(s[9 + i]));
+      const allAns = [...pVals, ...gVals];
+      let maxNz = 0, cur = 0, prev = null;
+      for (const x of allAns) {
+        if (x > 0 && x === prev) cur++; else if (x > 0) cur = 1; else cur = 0;
+        if (cur > maxNz) maxNz = cur;
+        prev = x;
+      }
+      const isFlagged = allAns.length >= 15 && maxNz >= 14;
+      if (isFlagged) flaggedN++;
+      if (needPhq === 9 && pVals[8] >= 1) item9Pos++;
+      audited.push({
+        idx: idx + 1,
+        valid: !isFlagged,
+        reason: isFlagged ? `Cadena idéntica no-cero (${maxNz})` : "Válido",
+        pVals, gVals,
+        phqTot: needPhq ? pVals.reduce((a, b) => a + b, 0) : null,
+        gadTot: needGad ? gVals.reduce((a, b) => a + b, 0) : null,
+        age_yr: r.age_yr, sex_code: r.sex_code
+      });
+    });
+
+    const validRows = audited.filter(x => x.valid);
+    const scales = [];
+    if (needPhq) {
+      const st = computeAlphaOmega(validRows.map(x => x.pVals));
+      scales.push({ name: needPhq === 8 ? "Depresión (PHQ-8)" : "Depresión (PHQ-9)", k: needPhq, ...st });
+    }
+    if (needGad) {
+      const st = computeAlphaOmega(validRows.map(x => x.gVals));
+      scales.push({ name: "Ansiedad (GAD-7)", k: needGad, ...st });
+    }
+    if (needPhq && needGad) {
+      const st = computeAlphaOmega(validRows.map(x => [...x.pVals, ...x.gVals]));
+      scales.push({ name: "Carga combinada (PHQ-ADS)", k: needPhq + needGad, ...st });
+    }
+    return { inst, fileName, totalN: rows.length, validN: validRows.length, flaggedN, item9Pos, scales, audited };
+  }
+
+  // Big Five BF-ES (120 items, 5 domains x 24 items)
+  const neg = inst.negItems;
+  rows.forEach((r, idx) => {
+    const raw = Array.from(r.responses_120, ch => ch.charCodeAt(0) - 48);
+    let maxRun = 1, cur = 1;
+    for (let i = 1; i < 120; i++) {
+      if (raw[i] === raw[i - 1]) { cur++; if (cur > maxRun) maxRun = cur; } else cur = 1;
+    }
+    const mean = raw.reduce((a, b) => a + b, 0) / 120;
+    const irv = Math.sqrt(raw.reduce((a, b) => a + (b - mean) ** 2, 0) / 119);
+    const proc = raw.map((v, i) => neg.has(i + 1) ? 6 - v : v);
+    const evens = [], odds = [];
+    for (let f = 0; f < 30; f++) {
+      evens.push(proc[f] + proc[f + 60]);
+      odds.push(proc[f + 30] + proc[f + 90]);
+    }
+    const rr = pearson(evens, odds);
+    const rPers = (2 * rr) / (1 + Math.abs(rr));
+    const reasons = [];
+    if (maxRun >= 12) reasons.push(`LongString=${maxRun}`);
+    if (irv < 0.45 || irv > 1.95) reasons.push(`IRV=${irv.toFixed(2)}`);
+    if (rPers < 0.30) reasons.push(`r_pers=${rPers.toFixed(2)}`);
+    const isFlagged = reasons.length > 0;
+    if (isFlagged) flaggedN++;
+    const domVecs = [0, 1, 2, 3, 4].map(d => {
+      const arr = [];
+      for (let i = d; i < 120; i += 5) arr.push(proc[i]);
+      return arr;
+    });
+    const domTots = domVecs.map(v => v.reduce((a, b) => a + b, 0));
+    audited.push({
+      idx: idx + 1, valid: !isFlagged, reason: isFlagged ? reasons.join("; ") : "Válido",
+      maxRun, irv, rPers, domVecs, domTots, raw,
+      age_yr: r.age_yr, sex_code: r.sex_code
+    });
+  });
+
+  const validRows = audited.filter(x => x.valid);
+  const domNames = ["Neuroticismo (N)", "Extraversión (E)", "Apertura (O)", "Amabilidad (A)", "Responsabilidad (C)"];
+  const scales = domNames.map((nm, dIdx) => {
+    const st = computeAlphaOmega(validRows.map(x => x.domVecs[dIdx]));
+    return { name: nm, k: 24, ...st };
+  });
+  return { inst, fileName, totalN: rows.length, validN: validRows.length, flaggedN, item9Pos: 0, scales, audited };
+}
+
+function renderAuditPanel(audit) {
+  lastAudit = audit;
+  const panel = document.getElementById("auditPanel");
+  if (!panel) return;
+  const fmt2 = v => (v === null || v === undefined || Number.isNaN(v)) ? "—" : v.toFixed(2).replace(".", ",");
+  const validPct = audit.totalN ? ((audit.validN / audit.totalN) * 100).toFixed(1).replace(".", ",") : "0,0";
+  const alphas = audit.scales.map(s => s.alpha).filter(v => v !== null);
+  const omegas = audit.scales.map(s => s.omega).filter(v => v !== null);
+  const meanA = alphas.length ? alphas.reduce((a, b) => a + b, 0) / alphas.length : null;
+  const meanO = omegas.length ? omegas.reduce((a, b) => a + b, 0) / omegas.length : null;
+
+  document.getElementById("auditKpis").innerHTML = `
+    <div class="audit-kpi"><strong>${audit.totalN}</strong><span>Filas analizadas (N)</span></div>
+    <div class="audit-kpi"><strong style="color:#0F766E;">${audit.validN} (${validPct} %)</strong><span>Muestra limpia válida</span></div>
+    <div class="audit-kpi"><strong style="color:${audit.flaggedN ? "#B45309" : "#0F766E"};">${audit.flaggedN}</strong><span>Descuidadas detectadas</span></div>
+    <div class="audit-kpi"><strong>α ${fmt2(meanA)} · ω ${fmt2(meanO)}</strong><span>Confiabilidad media</span></div>
+  `;
+  document.getElementById("auditTbody").innerHTML = audit.scales.map(s => `
+    <tr>
+      <td><strong>${esc(s.name)}</strong></td>
+      <td>${s.k}</td>
+      <td>${fmt2(s.mean)}</td>
+      <td>${fmt2(s.sd)}</td>
+      <td><strong>${fmt2(s.alpha)}</strong></td>
+      <td><strong>${fmt2(s.omega)}</strong></td>
+    </tr>
+  `).join("");
+
+  const scaleSummary = audit.scales.map(s => `${s.name} (M = ${fmt2(s.mean)}, DE = ${fmt2(s.sd)}, α = ${fmt2(s.alpha)}, ω = ${fmt2(s.omega)})`).join("; ");
+  const flagTxt = audit.flaggedN > 0
+    ? `Tras el control automático de calidad de respuesta (CONSORT), se excluyeron n = ${audit.flaggedN} protocolos con patrones descuidados, reteniendo una muestra analítica válida de n = ${audit.validN} (${validPct} %).`
+    : `El 100 % de los protocolos (n = ${audit.validN}) superó satisfactoriamente los criterios automáticos de calidad de respuesta.`;
+  const apaTxt = `Se auditaron N = ${audit.totalN} protocolos del instrumento ${audit.inst.name} mediante el Auditor Psicométrico Abierto de BIVEC Open Lab (somosbivec.com/colaborar/). ${flagTxt} En la muestra depurada se obtuvieron los siguientes estadísticos descriptivos y coeficientes de consistencia interna: ${scaleSummary}.`;
+  document.getElementById("auditApaText").textContent = apaTxt;
+  panel.classList.add("show");
+}
+
+function copyAuditApa(btn) {
+  const txt = document.getElementById("auditApaText")?.textContent || "";
+  if (!txt) return;
+  const done = () => { const o = btn.textContent; btn.textContent = "✓ Párrafo copiado"; setTimeout(() => btn.textContent = o, 1800); };
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(txt).then(done).catch(done); else done();
+}
+
+function downloadCleanedAuditExcel() {
+  if (!lastAudit || typeof XLSX === "undefined") return;
+  const a = lastAudit;
+  const wb = XLSX.utils.book_new();
+  if (a.inst.kind === "clinical") {
+    const rows = a.audited.map(r => {
+      const obj = {
+        Caso: r.idx, Incluir_Analisis: r.valid ? 1 : 0, Estado_Calidad: r.reason,
+        Edad: r.age_yr ?? "", Sexo: r.sex_code || "N",
+        PHQ_Total: r.phqTot ?? "", GAD7_Total: r.gadTot ?? ""
+      };
+      r.pVals.forEach((v, i) => obj["PHQ" + (i + 1)] = v);
+      r.gVals.forEach((v, i) => obj["GAD" + (i + 1)] = v);
+      return obj;
+    });
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), "Base_Limpia_SPSS");
+  } else {
+    const rows = a.audited.map(r => {
+      const obj = {
+        Caso: r.idx, Incluir_Analisis: r.valid ? 1 : 0, Estado_Calidad: r.reason,
+        LongString: r.maxRun, IRV: Number(r.irv.toFixed(2)), r_pers: Number(r.rPers.toFixed(2)),
+        Edad: r.age_yr ?? "", Sexo: r.sex_code || "N",
+        PD_N: r.domTots[0], PD_E: r.domTots[1], PD_O: r.domTots[2], PD_A: r.domTots[3], PD_C: r.domTots[4]
+      };
+      r.raw.forEach((v, i) => obj["i" + (i + 1)] = v);
+      return obj;
+    });
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), "Base_Limpia_SPSS");
+  }
+  const relRows = a.scales.map(s => ({
+    Escala: s.name, Items: s.k, N_Validos: a.validN,
+    Media: s.mean !== null ? Number(s.mean.toFixed(2)) : "",
+    DE: s.sd !== null ? Number(s.sd.toFixed(2)) : "",
+    Alpha_Cronbach: s.alpha !== null ? Number(s.alpha.toFixed(3)) : "",
+    Omega_McDonald: s.omega !== null ? Number(s.omega.toFixed(3)) : ""
+  }));
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(relRows), "Confiabilidad_APA");
+  XLSX.writeFile(wb, `BIVEC_Auditado_Limpio_${a.inst.code}.xlsx`);
+}
+
+function downloadAuditPdfCert(btn) {
+  if (!lastAudit) return;
+  const orig = btn.textContent;
+  btn.disabled = true; btn.textContent = "Generando PDF...";
+  const run = () => {
+    try {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ unit: "mm", format: "a4" });
+      const a = lastAudit;
+      const fmt2 = v => (v === null || v === undefined || Number.isNaN(v)) ? "—" : v.toFixed(2).replace(".", ",");
+      doc.setFillColor(20, 43, 71);
+      doc.rect(0, 0, 210, 32, "F");
+      doc.setTextColor(148, 163, 184); doc.setFont("helvetica", "bold"); doc.setFontSize(8.5);
+      doc.text("BIVEC OPEN LAB · CERTIFICADO DE AUDITORÍA PSICOMÉTRICA (100 % LOCAL · 0 PII)", 14, 12);
+      doc.setTextColor(255, 255, 255); doc.setFontSize(16);
+      doc.text("Informe de Confiabilidad y Calidad de Datos", 14, 21);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor(203, 213, 225);
+      doc.text(`Instrumento: ${a.inst.name}  ·  Archivo: ${a.fileName.slice(0, 42)}  ·  Fecha: ${new Date().toISOString().slice(0, 10)}`, 14, 27.5);
+
+      let y = 42;
+      doc.setTextColor(15, 23, 42); doc.setFont("helvetica", "bold"); doc.setFontSize(10.5);
+      doc.text("1. Resumen de Depuración (CONSORT / ITC)", 14, y);
+      y += 6;
+      doc.setFont("helvetica", "normal"); doc.setFontSize(9.2);
+      doc.text(`• Total de protocolos auditados: N = ${a.totalN}   |   Muestra válida retenida: n = ${a.validN} (${a.totalN ? ((a.validN/a.totalN)*100).toFixed(1) : "0"} %)   |   Descuidadas excluidas: ${a.flaggedN}`, 14, y, { maxWidth: 182 });
+      y += 10;
+
+      doc.setFont("helvetica", "bold"); doc.setFontSize(10.5);
+      doc.text("2. Tabla de Confiabilidad y Descriptivos (Muestra Válida)", 14, y);
+      y += 6;
+      doc.setFillColor(241, 245, 249); doc.rect(14, y, 182, 7.5, "F");
+      doc.setFontSize(8.5); doc.setTextColor(20, 43, 71);
+      doc.text("Escala / Dominio", 16, y + 5.2);
+      doc.text("Ítems", 96, y + 5.2);
+      doc.text("Media", 114, y + 5.2);
+      doc.text("DE", 134, y + 5.2);
+      doc.text("α Cronbach", 152, y + 5.2);
+      doc.text("ω McDonald", 174, y + 5.2);
+      y += 9.5;
+      doc.setFont("helvetica", "normal"); doc.setTextColor(15, 23, 42);
+      a.scales.forEach(s => {
+        doc.text(s.name, 16, y + 3.5);
+        doc.text(String(s.k), 96, y + 3.5);
+        doc.text(fmt2(s.mean), 114, y + 3.5);
+        doc.text(fmt2(s.sd), 134, y + 3.5);
+        doc.setFont("helvetica", "bold");
+        doc.text(fmt2(s.alpha), 152, y + 3.5);
+        doc.text(fmt2(s.omega), 174, y + 3.5);
+        doc.setFont("helvetica", "normal");
+        doc.setDrawColor(226, 232, 240); doc.line(14, y + 5.8, 196, y + 5.8);
+        y += 8;
+      });
+      y += 8;
+
+      doc.setFont("helvetica", "bold"); doc.setFontSize(10.5); doc.setTextColor(20, 43, 71);
+      doc.text("3. Párrafo Metodológico Sugerido (APA 7)", 14, y);
+      y += 6;
+      doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor(51, 65, 85);
+      const apaTxt = document.getElementById("auditApaText")?.textContent || "";
+      const lines = doc.splitTextToSize(apaTxt, 182);
+      doc.text(lines, 14, y);
+      y += lines.length * 4.8 + 10;
+
+      doc.setDrawColor(203, 213, 225); doc.line(14, 282, 196, 282);
+      doc.setFontSize(7.5); doc.setTextColor(100, 116, 139);
+      doc.text(`Procesado localmente en navegador · Huella SHA-256: ${(parsedHash || "").slice(0, 24)} · somosbivec.com/colaborar/`, 14, 287);
+      doc.save(`Certificado_Auditoria_Psicometrica_${a.inst.code}.pdf`);
+    } catch (e) {
+      alert("No se pudo generar el PDF de auditoría.");
+    } finally {
+      btn.disabled = false; btn.textContent = orig;
+    }
+  };
+  if (window.jspdf && window.jspdf.jsPDF) { run(); return; }
+  const s = document.createElement("script");
+  s.src = "https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js";
+  s.onload = run;
+  s.onerror = () => { btn.disabled = false; btn.textContent = orig; alert("No se pudo cargar el generador PDF."); };
+  document.head.appendChild(s);
+}
+
 async function handleFile(file) {
   parsedRows = [];
   parsedHash = "";
+  lastAudit = null;
   needsOrderConfirm = false;
   orderConfirmChk.checked = false;
   previewBox.classList.remove("show");
+  const apEl = document.getElementById("auditPanel");
+  if (apEl) apEl.classList.remove("show");
   dz.classList.remove("ready", "warn", "bad");
   if (!file) return;
 
@@ -1121,8 +1667,8 @@ async function handleFile(file) {
   }
 
   const inst = INSTRUMENTS[document.getElementById("dInst").value] || INSTRUMENTS["bf-es-1.3"];
-  dzTitle.textContent = "Verificando " + file.name + "...";
-  dzSub.textContent = "Comprobando encabezados, orden de ítems y polaridad psicométrica...";
+  dzTitle.textContent = "Auditando " + file.name + "...";
+  dzSub.textContent = "Calculando α de Cronbach, ω de McDonald, encabezados y calidad psicométrica en tu dispositivo...";
 
   try {
     const parsed = await parseUploadFile(file, inst);
@@ -1139,11 +1685,15 @@ async function handleFile(file) {
     parsedRows = parsed.rows;
     parsedHash = await sha256Hex(parsed.rows.map(r => r.responses_120 || r.responses_17 || "").join("\n"));
 
+    // Run instant 100% client-side psychometric audit & deliver free thesis value FIRST!
+    const audit = runLocalPsychometricAudit(parsed.rows, inst, file.name);
+    renderAuditPanel(audit);
+
     if (parsed.mode === "positional") {
       needsOrderConfirm = true;
       dz.classList.add("warn");
       dzTitle.textContent = file.name;
-      dzSub.innerHTML = `<span class="dz-warn">✓ ${parsed.rows.length} respuestas válidas · Confirma abajo el orden de columnas</span>`;
+      dzSub.innerHTML = `<span class="dz-warn">✓ ${parsed.rows.length} respuestas auditadas · Confirma abajo el orden de columnas si deseas aportar</span>`;
       previewCols.innerHTML = parsed.preview.map(x => `<span class="preview-chip">${esc(x)}</span>`).join("");
       previewBox.classList.add("show");
     } else {
@@ -1152,7 +1702,7 @@ async function handleFile(file) {
       const modeMsg = parsed.mode === "headers_reordered"
         ? `columnas ${inst.colHint} reordenadas automáticamente`
         : `formato oficial ${inst.colHint} verificado`;
-      dzSub.innerHTML = `<span class="dz-ok">✓ ${parsed.rows.length} respuestas válidas · ${modeMsg} · 0 datos personales</span>`;
+      dzSub.innerHTML = `<span class="dz-ok">✓ ${parsed.rows.length} respuestas auditadas · ${modeMsg} · 0 datos enviados</span>`;
     }
   } catch (e) {
     dz.classList.add("bad");
@@ -1247,12 +1797,16 @@ document.getElementById("dataForm").addEventListener("submit", async (ev) => {
     const website_url = document.getElementById("dHp").value;
 
     let totalSub = 0, totalGold = 0, totalSilver = 0, totalRej = 0, totalDup = 0;
+    let rewardWon = false, dupBatch = false;
     const receipts = [];
+    const sessTok = (() => { try { return localStorage.getItem("bivec:session") || ""; } catch (e) { return ""; } })();
+    const reqHeaders = { "Content-Type": "application/json" };
+    if (sessTok) reqHeaders["Authorization"] = `Bearer ${sessTok}`;
     for (let i = 0; i < parsedRows.length; i += 200) {
       const chunk = parsedRows.slice(i, i + 200);
       const res = await fetch(`${API}/api/contribute`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: reqHeaders,
         body: JSON.stringify({
           instrument_version: inst.code,
           instrument_code: inst.code,
@@ -1262,6 +1816,8 @@ document.getElementById("dataForm").addEventListener("submit", async (ev) => {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) throw new Error(data.error || "No se pudo registrar el aporte en el servidor.");
+      if (data.duplicate_batch) dupBatch = true;
+      if (data.reward_granted) rewardWon = true;
       totalSub += data.submitted_n || 0;
       totalGold += data.accepted_gold || 0;
       totalSilver += data.accepted_silver || 0;
@@ -1281,9 +1837,17 @@ document.getElementById("dataForm").addEventListener("submit", async (ev) => {
     };
     updateCalendarLinks();
 
+    const rewardBanner = rewardWon
+      ? `<div style="margin:.45rem 0;padding:.55rem .75rem;border-radius:8px;background:#DCFCE7;border:1px solid #86EFAC;color:#166534;font-weight:700;">✓ ¡Gracias! Se acreditó automáticamente +1 Pase de Estudio gratis ($29 · cupo 500) en tu cuenta.</div>`
+      : "";
+    const dupNote = dupBatch
+      ? `<strong>Archivo ya registrado previamente</strong> (0 duplicados agregados). Conserva tu comprobante original.<br>`
+      : `<strong>${accepted}</strong> protocolos aceptados de ${totalSub} procesados (${totalRej + totalDup} descartados por validez o duplicado).<br>`;
+
     document.getElementById("rcCode").textContent = code;
     document.getElementById("rcMeta").innerHTML =
-      `<strong>${accepted}</strong> protocolos aceptados de ${totalSub} procesados (${totalRej + totalDup} descartados por validez o duplicado).<br>` +
+      rewardBanner +
+      dupNote +
       `Instrumento: ${esc(inst.name)} · País: ${esc(countryRaw)}${institution ? " · " + esc(institution) : ""}<br>` +
       `Enlace directo para volver al defender tu tesis: <a href="${esc(returnUrl)}" style="color:#142B47;text-decoration:underline;font-weight:600;">${esc(returnUrl)}</a><br>` +
       `<span class="receipt-hash">Fecha: ${esc(dateUtc)} · Huella SHA-256: ${esc(parsedHash.slice(0, 32))}…</span>`;
@@ -1305,14 +1869,14 @@ document.getElementById("dataForm").addEventListener("submit", async (ev) => {
     if (keepBtn) pickCsel("cselDataInst", "dInst", keepCode, keepLbl, keepBtn);
     else {
       dz.classList.remove("ready", "warn", "bad");
-      dzTitle.textContent = "Toca o arrastra tu archivo .xlsx o .csv";
-      dzSub.textContent = `Acepta Excel de BIVEC Suite, SPSS o Google Forms con columnas ${inst.colHint || "i1–i120"} (máx. 5 MB)`;
+      dzTitle.textContent = "Toca o arrastra tu archivo .xlsx o .csv para auditar gratis";
+      dzSub.textContent = `Acepta Excel de BIVEC, SPSS o Google Forms con columnas ${inst.colHint || "i1–i120"} (máx. 5 MB · 100 % local)`;
     }
   } catch (e) {
     errBox.className = "msg-box err";
     errBox.textContent = e.message || "Error de conexión al verificar el aporte.";
   } finally {
-    btn.disabled = false; btn.textContent = "Enviar datos anónimos";
+    btn.disabled = false; btn.textContent = "Aportar vectores anónimos a baremos abiertos";
   }
 });
 

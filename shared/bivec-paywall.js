@@ -230,16 +230,8 @@
         "Incluye todo BIVEC Pro: hasta 2.000 por grupo, 2 tests seguidos y .zip siempre",
         "Nota: si solo quieres ordenar estudios dentro de este espacio, las Carpetas son gratis"
       ];
-    } else if (c.trigger === "battery_one") {
-      title = "2 tests seguidos en todos tus pacientes y grupos";
-      bullets = [
-        "Envía 1 solo enlace con 2 tests seguidos de forma ilimitada (1 a 1 y grupos)",
-        "Tu propio logo en todos tus PDFs (sin marca BIVEC)",
-        "Grupos de hasta 2.000 personas + todos los PDFs juntos en .zip + espacios separados",
-        "Tip: si solo evalúas 1 persona hoy, puedes enviar Big Five y PHQ-9 por separado gratis ($0)"
-      ];
     } else if (c.trigger === "battery_chain") {
-      title = "2 tests seguidos en todos tus estudios";
+      title = "2 tests seguidos en todos tus grupos";
     } else if (c.trigger === "account_plan") {
       title = "BIVEC Pro (todos tus estudios)";
     }

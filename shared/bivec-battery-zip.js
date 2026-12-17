@@ -640,8 +640,11 @@
     const zip = new global.JSZip();
     const { jsPDF } = global.jspdf;
     const usedNames = new Map();
+    const roster = global.BivecLocalRoster || null;
+    const hasRoster = Boolean(roster && typeof roster.count === "function" && roster.count() > 0);
     const csvLines = [
       [
+        ...(hasRoster ? ["Nombre_Local"] : []),
         "Codigo_Participante", "Estado_Bateria", "Fecha_BigFive", "Validez_BigFive",
         "T_Neuroticismo", "T_Extraversion", "T_Apertura", "T_Amabilidad", "T_Responsabilidad",
         "Fecha_PHQ_GAD", "PHQ_Total", "PHQ_Severidad", "GAD7_Total", "GAD7_Severidad",
@@ -659,11 +662,14 @@
     for (let i = 0; i < subset.length; i++) {
       if (onProgress) onProgress(`Generando informe ${i + 1} de ${subset.length}...`);
       const item = subset[i];
-      const safeId = safeFileCode(item.displayCode, `P${i + 1}`);
+      const realName = hasRoster ? roster.getName(item.displayCode) : "";
+      const safeId = realName
+        ? `${safeFileCode(realName, "Persona")}_${safeFileCode(item.displayCode, `P${i + 1}`)}`
+        : safeFileCode(item.displayCode, `P${i + 1}`);
       const bfScore = item.bf ? scoreBigFiveRow(item.bf) : null;
       const phqScore = item.phq ? scorePhqRow(item.phq, phqInstId) : null;
       if (phqScore?.item9Alert) alertCount++;
-      const meta = { ...metaBase, label: item.displayCode };
+      const meta = { ...metaBase, label: realName ? `${realName} (${item.displayCode})` : item.displayCode };
       const statusTxt = (bfScore && phqScore) ? "Completa (2 tests)" : (bfScore ? "Solo Big Five" : "Solo PHQ-9/GAD-7");
       const filesForRow = [];
 
@@ -711,6 +717,7 @@
 
       const dMap = bfScore ? Object.fromEntries(bfScore.domains.map(x => [x.code, Math.round(x.t)])) : {};
       csvLines.push([
+        ...(hasRoster ? [realName || ""] : []),
         item.displayCode,
         statusTxt,
         item.bf ? fmtIsoDate(item.bf.created_at) : "",
@@ -1064,9 +1071,16 @@
           <input type="radio" name="bbzLayout" value="folders" ${chosenLayout === "folders" ? "checked" : ""}>
           <div>
             <strong>2 carpetas separadas por test</strong>
-            <span>Carpeta <code>01_Big_Five/</code> y carpeta <code>02_PHQ9_GAD7/</code> por separado (útil para DECE o RR.HH.).</span>
+            <span>Carpeta <code>01_Big_Five/</code> y carpeta <code>02_PHQ9_GAD7/</code> por separado (útil para colegios o RR.HH.).</span>
           </div>
         </label>
+        ${global.BivecLocalRoster ? (() => {
+          const rn = global.BivecLocalRoster.count();
+          return `<div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;background:${rn ? "#ECFDF5" : "#F8FAFC"};border:1px solid ${rn ? "#A7F3D0" : "#E2E8F0"};border-radius:9px;padding:.52rem .72rem;font-size:.75rem;margin-bottom:.6rem;color:${rn ? "#065F46" : "#334155"};">
+            <span>${rn ? `<strong>Nómina local activa (${rn}):</strong> los PDFs saldrán con nombres reales.` : "<strong>¿Usaste Llave Privada Local?</strong> Estampa los nombres reales en memoria (0 PII)."}</span>
+            <button type="button" id="bbzRosterBtn" style="border:1px solid #CBD5E1;background:#fff;color:#142B47;border-radius:7px;padding:.24rem .55rem;font:inherit;font-size:.73rem;font-weight:600;cursor:pointer;white-space:nowrap;">${rn ? "Cambiar" : "Cargar .xlsx"}</button>
+          </div>`;
+        })() : ""}
         ${(!cfg.isPro && Number(cfg.totalN || 0) > 5) ? `<div style="background:#EFF6FF;border:1px solid #BFDBFE;color:#1E3A8A;border-radius:9px;padding:.55rem .7rem;font-size:.75rem;margin-bottom:.6rem;line-height:1.45;">Modo muestra gratuita: incluirá hasta <strong>5 personas</strong>. <button type="button" id="bbzUpgradeInline" style="border:none;background:none;padding:0;color:#142B47;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;">Desbloquear todas ($29)</button></div>` : ""}
         <div id="bbzProg" class="bbz-prog"></div>
         <button type="button" id="bbzGoBtn" class="bbz-btn">${(!cfg.isPro && Number(cfg.totalN || 0) > 5) ? "Descargar muestra (5 personas .zip)" : "Generar y descargar .zip"}</button>
@@ -1078,6 +1092,13 @@
           render();
         };
       });
+      const rBtn = document.getElementById("bbzRosterBtn");
+      if (rBtn && global.BivecLocalRoster) {
+        rBtn.onclick = () => {
+          if (bg.dataset.busy) return;
+          global.BivecLocalRoster.openLoadModal({ studyCode: cfg.studyCode, onLoaded: () => render() });
+        };
+      }
       const cl = document.getElementById("bbzCloseBtn");
       if (cl) cl.onclick = () => { if (!bg.dataset.busy) bg.classList.remove("open"); };
       const up = document.getElementById("bbzUpgradeInline");
