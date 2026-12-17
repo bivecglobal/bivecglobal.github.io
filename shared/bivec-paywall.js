@@ -32,6 +32,13 @@
       .bpw-x{background:none;border:none;color:#64748B;cursor:pointer;width:32px;height:32px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:1.25rem;line-height:1;flex-shrink:0;}
       .bpw-x:hover{background:#F1F5F9;color:#0F172A;}
       .bpw-h{font-size:1.12rem;font-weight:700;line-height:1.28;color:#0F172A;margin:0 0 .3rem;}
+      .bpw-tabs{display:grid;grid-template-columns:1fr 1fr;gap:.35rem;background:#F1F5F9;padding:.24rem;border-radius:10px;margin:0 0 .85rem;}
+      .bpw-tab{border:1px solid transparent;background:transparent;color:#475569;border-radius:8px;min-height:36px;padding:.35rem .5rem;font:inherit;font-size:.77rem;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;transition:all .14s;}
+      .bpw-tab small{font-size:.69rem;font-weight:500;color:#64748B;}
+      .bpw-tab.active{background:#fff;color:#142B47;border-color:#CBD5E1;box-shadow:0 1px 2px rgba(15,23,42,.06);}
+      .bpw-tab.active small{color:#0F766E;font-weight:600;}
+      .bpw-free-note{margin-top:.7rem;padding:.58rem .72rem;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:9px;font-size:.73rem;line-height:1.42;color:#475569;text-align:left;}
+      .bpw-free-note strong{color:#0F172A;}
       .bpw-price-row{display:flex;align-items:baseline;gap:.45rem;margin:.35rem 0 .8rem;}
       .bpw-price{font-size:1.55rem;font-weight:800;color:#142B47;letter-spacing:-.02em;}
       .bpw-term{font-size:.81rem;color:#64748B;font-weight:500;}
@@ -164,6 +171,23 @@
           switchTo: "pro_annual"
         };
       }
+      if (!c.studyCode && (c.trigger === "account_plan" || c.trigger === "report_logo" || c.trigger === "team_workspace")) {
+        return {
+          badge: "1 estudio · Pago único",
+          title: c.trigger === "report_logo" ? "Tu logo en 1 estudio puntual ($29)" : "Pase de Estudio (sin suscripción)",
+          price: "$29",
+          term: "pago único · 1 estudio hasta 500 personas",
+          cta: "Activar Pase de Estudio ($29)",
+          bullets: [
+            "1 estudio grupal de hasta 500 personas (sin renovación automática)",
+            "Descarga 1 PDF individual por evaluado en 1 clic (.zip)",
+            "Tu propio logo en cada PDF (sin marca BIVEC)",
+            "Une 2 tests seguidos en 1 solo enlace (Big Five + PHQ-9/GAD-7)"
+          ],
+          switchLabel: "¿Evalúas todo el año o necesitas espacios de equipo? Ver Pro ($149/año)",
+          switchTo: "pro_annual"
+        };
+      }
       return {
         badge: "Este estudio · Pago único",
         title: "Ampliar este estudio hasta 500 personas",
@@ -182,27 +206,46 @@
 
     // pro_annual
     let title = "Todos tus estudios sin límites";
-    if (c.trigger === "report_logo") title = "Tu logo en todos tus PDFs";
-    else if (c.trigger === "team_workspace") title = "Crear espacios de equipo";
-    else if (c.trigger === "battery_chain") title = "2 tests seguidos en todos tus estudios";
-    else if (c.trigger === "account_plan") title = "BIVEC Pro anual";
+    let bullets = [
+      "Hasta 2.000 personas por grupo · Estudios ilimitados",
+      "Tu logo en todos tus PDFs (sin marca BIVEC)",
+      "2 tests seguidos + todos los PDFs en .zip + espacios de equipo",
+      "Todos los tests futuros incluidos"
+    ];
+    if (c.trigger === "report_logo") {
+      title = "Tu logo en todos tus PDFs";
+    } else if (c.trigger === "team_workspace") {
+      title = "Espacios separados por centro o empresa";
+      bullets = [
+        "Separa consultorio, colegio o clientes: cada espacio guarda sus propios estudios e historial",
+        "Logo, evaluador y encabezado independientes en los PDFs de cada espacio",
+        "Incluye todo Pro: hasta 2.000 por grupo, 2 tests seguidos y descarga .zip completa",
+        "Nota: si solo quieres ordenar estudios dentro de este espacio, las Carpetas son gratis"
+      ];
+    } else if (c.trigger === "battery_chain") {
+      title = "2 tests seguidos en todos tus estudios";
+    } else if (c.trigger === "account_plan") {
+      title = "BIVEC Pro anual";
+    }
 
+    const canSwitchToPass = Boolean(
+      c.defaultPlan === "study_pass" ||
+      c.studyCode ||
+      c.trigger === "account_plan" ||
+      c.trigger === "report_logo" ||
+      c.trigger === "team_workspace"
+    );
     return {
       badge: "Todos tus estudios · Anual",
       title,
       price: "$149",
       term: "/ año · estudios ilimitados",
       cta: "Activar Pro anual ($149/año)",
-      bullets: [
-        "Hasta 2.000 personas por grupo · Estudios ilimitados",
-        "Tu logo en todos tus PDFs (sin marca BIVEC)",
-        "2 tests seguidos + todos los PDFs en .zip + espacios de equipo",
-        "Todos los tests futuros incluidos"
-      ],
+      bullets,
       switchLabel: c.defaultPlan === "study_pass"
         ? "← Volver a Este estudio ($29 pago único)"
-        : (c.studyCode ? "¿Solo 1 estudio? Activa Este estudio ($29)" : ""),
-      switchTo: c.defaultPlan === "study_pass" || c.studyCode ? "study_pass" : ""
+        : (canSwitchToPass ? "¿Solo 1 estudio puntual? Ver Pase de Estudio ($29 pago único)" : ""),
+      switchTo: canSwitchToPass ? "study_pass" : ""
     };
   }
 
@@ -323,7 +366,7 @@
     // Default: contextual offer view
     const spec = planSpec(_ctx.activePlan);
     const hasStudyTarget = _ctx.activePlan === "study_pass" && _ctx.studyCode;
-    const targetLabel = hasStudyTarget ? "Estudio:" : "Espacio:";
+    const targetLabel = hasStudyTarget ? "Estudio:" : (_ctx.activePlan === "study_pass" ? "Crédito en:" : "Espacio:");
     const targetValue = hasStudyTarget
       ? (_ctx.studyTitle ? `${_ctx.studyTitle} (${_ctx.studyCode})` : _ctx.studyCode)
       : (_ctx.workspaceName || "Mi espacio");
@@ -332,7 +375,18 @@
       ? `<button type="button" class="bpw-btn bpw-btn-ghost" onclick="BivecPaywall._runSampleZip()">Probar 5 PDFs gratis</button>`
       : "";
 
-    const switchHtml = spec.switchLabel && spec.switchTo
+    const showPlanTabs = Boolean(_ctx.trigger === "account_plan" || _ctx.trigger === "report_logo" || _ctx.trigger === "team_workspace" || _ctx.studyCode);
+    const planTabsHtml = showPlanTabs ? `
+      <div class="bpw-tabs" role="tablist">
+        <button type="button" class="bpw-tab ${_ctx.activePlan === "study_pass" ? "active" : ""}" onclick="BivecPaywall._switchPlan('study_pass')">
+          <span>1 estudio</span><small>$29 pago único</small>
+        </button>
+        <button type="button" class="bpw-tab ${_ctx.activePlan === "pro_annual" ? "active" : ""}" onclick="BivecPaywall._switchPlan('pro_annual')">
+          <span>Pro anual</span><small>$149 / año</small>
+        </button>
+      </div>` : "";
+
+    const switchHtml = (!showPlanTabs && spec.switchLabel && spec.switchTo)
       ? `<div class="bpw-switch"><button type="button" class="bpw-link" onclick="BivecPaywall._switchPlan('${spec.switchTo}')">${esc(spec.switchLabel)}</button></div>`
       : "";
 
@@ -341,6 +395,7 @@
         <span class="bpw-badge">${SVG_LOCK} ${esc(spec.badge)}</span>
         <button type="button" class="bpw-x" onclick="BivecPaywall.close()" aria-label="Cerrar">&times;</button>
       </div>
+      ${planTabsHtml}
       <h3 class="bpw-h">${esc(spec.title)}</h3>
       <div class="bpw-price-row">
         <span class="bpw-price">${esc(spec.price)}</span>
@@ -354,6 +409,7 @@
       <button type="button" class="bpw-btn bpw-btn-primary" id="bpwPayBtn" onclick="BivecPaywall._startCheckout()">${esc(spec.cta)}</button>
       ${sampleBtnHtml}
       ${switchHtml}
+      <div class="bpw-free-note"><strong>Tu plan Gratis ($0) es para siempre:</strong> evaluaciones 1 a 1 ilimitadas, grupos de hasta 200 personas, PDFs con espacio de firma y Excel nunca se bloquean ni piden tarjeta.</div>
       <div class="bpw-trust">Garantía de reembolso de 14 días · Cancelas cuando quieras</div>
     `;
   }

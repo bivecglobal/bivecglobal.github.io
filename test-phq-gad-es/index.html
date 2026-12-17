@@ -430,6 +430,8 @@
     .panel-actions .btn-primary-act { min-height: 44px; padding: 0 1.05rem; font-size: 0.86rem; }
     .panel-actions .btn-sec-act { min-height: 44px; padding: 0 0.95rem; font-size: 0.84rem; }
     .panel-actions .btn-icon { width: 44px; height: 44px; min-height: 44px; padding: 0; flex-shrink: 0; }
+    .panel-actions.grp-bar { display: flex; flex-wrap: nowrap; gap: 0.5rem; align-items: center; }
+    .panel-actions.grp-bar .btn-primary-act, .panel-actions.grp-bar .btn-sec-act { flex: 1 1 0; min-width: 0; }
     .locked-acts-row { display: inline-flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
     .btn-locked { height: 40px; min-height: 40px; padding: 0 0.85rem; font-size: 0.81rem; opacity: 0.56; background: var(--subtle) !important; border: 1px dashed #cbd5e1 !important; color: var(--muted) !important; cursor: not-allowed !important; }
     .locked-hint { width: 100%; font-size: 0.76rem; color: var(--muted); margin: 0.15rem 0 0; }
@@ -446,18 +448,23 @@
       #headerManualLink { display: none; }
       main { padding: 1.25rem 0.9rem 3.5rem; }
       .rep-card { padding: 1rem; border-radius: 11px; }
+      body.panel-mode .rep-banner { padding: 1rem; }
       .panel-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
       .panel-actions .btn-primary-act { grid-column: 1 / -1; min-height: 46px; width: 100%; }
       .panel-actions.pair-equal .btn-primary-act,
       .panel-actions.pair-equal .btn-sec-act { grid-column: auto; min-height: 44px; width: 100%; padding: 0 0.65rem; font-size: 0.82rem; }
       .panel-actions .btn-sec-act { width: 100%; min-height: 44px; }
-      .panel-actions .locked-acts-row { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; width: 100%; }
-      .panel-actions .locked-acts-row .btn-locked { width: 100%; padding: 0 0.55rem; font-size: 0.79rem; }
+      .panel-actions .locked-acts-row { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.5rem; width: 100%; }
+      .panel-actions .locked-acts-row .btn-locked { width: 100%; height: auto; min-height: 40px; padding: 0.42rem 0.55rem; font-size: 0.77rem; white-space: normal; line-height: 1.2; text-align: center; }
       .panel-actions .locked-hint { grid-column: 1 / -1; }
       .panel-actions .more-drop { grid-column: 1 / -1; }
       .panel-actions .more-drop summary { width: 100%; justify-content: center; min-height: 44px; }
-      .panel-actions.rep-bar { display: grid; grid-template-columns: 1fr 1fr 44px; gap: 0.45rem; }
-      .panel-actions.rep-bar .btn-primary-act, .panel-actions.rep-bar .btn-sec-act { grid-column: auto; min-height: 44px; width: 100%; padding: 0 0.5rem; }
+      .panel-actions.grp-bar { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 0.5rem; }
+      .panel-actions.grp-bar .btn-primary-act { grid-column: 1 / -1; width: 100%; min-height: 46px; }
+      .panel-actions.grp-bar .btn-sec-act { grid-column: 1; width: 100%; min-width: 0; min-height: 44px; padding: 0 0.75rem; }
+      .panel-actions.grp-bar .btn-icon { grid-column: 2; width: 44px; height: 44px; min-height: 44px; padding: 0; }
+      .panel-actions.rep-bar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px; gap: 0.45rem; }
+      .panel-actions.rep-bar .btn-primary-act, .panel-actions.rep-bar .btn-sec-act { grid-column: auto; min-width: 0; min-height: 44px; width: 100%; padding: 0 0.5rem; font-size: 0.81rem; }
       .panel-actions.rep-bar .btn-icon { width: 44px; min-height: 44px; padding: 0; }
       .more-drop-menu { left: 0; right: 0; }
       .btn-row { display: flex; flex-wrap: wrap; gap: 0.5rem; width: 100%; }
@@ -2405,26 +2412,40 @@ async function downloadPDF(previewOnly) {
   const strLbl = normKey === "uni" ? "Universitarios" : "Adultos general";
   const NAVY=[20,43,71], INK=[15,23,42], MUTED=[92,104,120], SOFT=[248,250,252], LINE=[220,226,234];
 
-  let _proLogoUrl = "";
+  function drawPdfHeaderLogo(d, dataUrl) {
+    try {
+      const fmt = /^data:image\/jpe?g/i.test(dataUrl) ? "JPEG" : (/^data:image\/webp/i.test(dataUrl) ? "WEBP" : "PNG");
+      const props = d.getImageProperties(dataUrl);
+      const ratio = (props && props.width && props.height) ? (props.width / props.height) : 2.5;
+      const maxW = 24, maxH = 6.5;
+      let w = maxH * ratio, h = maxH;
+      if (w > maxW) { w = maxW; h = maxW / ratio; }
+      const yTop = 4.2 + (maxH - h) / 2;
+      d.addImage(dataUrl, fmt, 14, yTop, w, h, undefined, "FAST");
+      return 14 + w + 3;
+    } catch(e) { return 14; }
+  }
+
+  let _isProPdf = false, _proLogoUrl = "";
   try {
     const wsDef = STATE.panelData && STATE.panelData.workspace_defaults;
-    const isProStudy = isPanelPro(STATE.panelData) || (wsDef && wsDef.plan === "pro") || (!STATE.studyCode && getReportDefaults().plan === "pro");
-    if (isProStudy) _proLogoUrl = (wsDef && wsDef.logo) || localStorage.getItem("bivec:report_logo_dataurl") || "";
+    _isProPdf = isPanelPro(STATE.panelData) || Boolean(wsDef && wsDef.plan === "pro") || (!STATE.studyCode && getReportDefaults().plan === "pro");
+    if (_isProPdf) _proLogoUrl = (wsDef && wsDef.logo) || getReportDefaults().logo || localStorage.getItem("bivec:report_logo_dataurl") || "";
   } catch(e) {}
 
   function drawHF(p, tot) {
     doc.setFont("helvetica","normal"); doc.setFontSize(7.5); doc.setTextColor(...MUTED);
     if (_proLogoUrl) {
-      try { doc.addImage(_proLogoUrl, "PNG", 14, 4.2, 22, 6, undefined, "FAST"); } catch(e) {}
-      doc.text(clinic ? clinic.toUpperCase() : "INFORME DE CRIBADO · PHQ-9 Y GAD-7", 39, 9.5);
+      const tx = drawPdfHeaderLogo(doc, _proLogoUrl);
+      doc.text(clinic ? clinic.toUpperCase() : "INFORME DE CRIBADO · PHQ-9 Y GAD-7", tx, 9.5);
     } else {
-      doc.text(clinic ? clinic.toUpperCase() : "PROTOCOLO ESTANDARIZADO · PHQ-9 Y GAD-7 EN ESPAÑOL (BIVEC-MT-02 v1.0)", 14, 10);
+      doc.text(clinic ? clinic.toUpperCase() : (_isProPdf ? "INFORME DE CRIBADO · PHQ-9 Y GAD-7" : "PROTOCOLO ESTANDARIZADO · PHQ-9 Y GAD-7 EN ESPAÑOL (BIVEC-MT-02 v1.0)"), 14, 10);
     }
     doc.text(`Página ${p} de ${tot}`, 196, 10, { align:"right" });
     doc.setDrawColor(...LINE); doc.setLineWidth(0.3); doc.line(14, 12, 196, 12);
     doc.line(14, 283, 196, 283);
     doc.setFontSize(7.1);
-    doc.text(_proLogoUrl ? (clinic || "Informe de cribado clínico PHQ-9 y GAD-7 · Uso profesional") : "BIVEC Open Lab · Manual Técnico BIVEC-MT-02 v1.0 · somosbivec.com/phq-gad/ · Cribado (no diagnóstico)", 14, 287.5);
+    doc.text(_isProPdf ? (clinic || "Informe de cribado clínico PHQ-9 y GAD-7 · Uso profesional") : "BIVEC Open Lab · somosbivec.com/phq-gad/ · Manual Técnico BIVEC-MT-02 v1.0 · Cribado (no diagnóstico)", 14, 287.5);
     doc.text("Estándar AERA / APA / NCME · ITC", 196, 287.5, { align:"right" });
   }
 
@@ -2577,15 +2598,18 @@ async function downloadPDF(previewOnly) {
   }
 
   doc.setFont("helvetica","normal"); doc.setFontSize(7.2); doc.setTextColor(...MUTED);
-  doc.text("Atribución oficial: Copyright © Pfizer Inc. All rights reserved. Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute. Cita técnica: Imbaquingo Castro, J. A. (2026). Manual Técnico BIVEC-MT-02 v1.0. BIVEC Open Lab. https://somosbivec.com/phq-gad/", 14, Math.min(266, y2 + 4), { maxWidth: 182, lineHeightFactor: 1.4 });
+  const attribTxt = _isProPdf
+    ? "Atribución oficial: Copyright © Pfizer Inc. All rights reserved. Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute."
+    : "Atribución oficial: Copyright © Pfizer Inc. All rights reserved. Developed by Drs. Robert L. Spitzer, Janet B.W. Williams, Kurt Kroenke and colleagues, with an educational grant from Pfizer Inc. No permission required to reproduce, translate, display or distribute. Cita técnica: Imbaquingo Castro, J. A. (2026). Manual Técnico BIVEC-MT-02 v1.0. BIVEC Open Lab. https://somosbivec.com/phq-gad/";
+  doc.text(attribTxt, 14, Math.min(266, y2 + 4), { maxWidth: 182, lineHeightFactor: 1.4 });
 
   const safeId = (label || "PART-001").replace(/[^a-zA-Z0-9\-_]/g, "_");
-  const fileName = `Informe_PHQ9_GAD7_${safeId}_BIVEC.pdf`;
+  const fileName = _isProPdf ? `Informe_PHQ9_GAD7_${safeId}.pdf` : `Informe_PHQ9_GAD7_${safeId}_BIVEC.pdf`;
   if (previewOnly === "arraybuffer") {
     return { fileName, buffer: doc.output("arraybuffer") };
   }
   if (previewOnly === "share") {
-    await sharePdfDoc(doc, fileName, "Informe de cribado PHQ-9 y GAD-7 · BIVEC Open Lab");
+    await sharePdfDoc(doc, fileName, _isProPdf ? "Informe de cribado PHQ-9 y GAD-7" : "Informe de cribado PHQ-9 y GAD-7 · BIVEC Open Lab", _isProPdf);
   } else if (previewOnly && window.pdfjsLib) {
     await openPdfPreviewModal(doc, fileName, "Vista previa del PDF (2 páginas)");
   } else {
@@ -2624,12 +2648,12 @@ function closeAnyOpenModal(fromPopState) {
 window.addEventListener("popstate", () => { closeAnyOpenModal(true); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeAnyOpenModal(false); });
 
-async function sharePdfDoc(doc, fileName, titleTxt) {
+async function sharePdfDoc(doc, fileName, titleTxt, isWhiteLabel) {
   try {
     const blob = doc.output("blob");
     const file = new File([blob], fileName, { type: "application/pdf" });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      await navigator.share({ files: [file], title: titleTxt || fileName, text: "Informe PDF generado en BIVEC Open Lab · somosbivec.com" });
+      await navigator.share({ files: [file], title: titleTxt || fileName, text: isWhiteLabel ? (titleTxt || "Informe PDF") : "Informe PDF generado en BIVEC Open Lab · somosbivec.com" });
       return;
     }
     doc.save(fileName);
@@ -3334,7 +3358,7 @@ async function loadPanelView(opts) {
             ${k.flagged_n > 0 ? `<button type="button" class="hero-flag-chip" onclick="setPanelMainTab('responses','flagged')">${k.flagged_n} por revisar ›</button>` : ""}
           </div>
         </div>
-        <div class="panel-actions ${k.total_n > 0 ? "rep-bar" : "pair-equal"}">
+        <div class="panel-actions ${k.total_n > 0 ? "grp-bar" : "pair-equal"}">
           ${k.total_n > 0
             ? `<button id="grpPdfBtn" type="button" class="btn btn-primary-act" onclick="downloadGroupPDF(this, 'preview')">${iDocSvg}<span>Resumen del grupo (PDF)</span></button>
                <button id="grpXlsBtn" type="button" class="btn btn-soft btn-sec-act" onclick="downloadGroupExcel(this, false)">${iXlsSvg}<span>Excel del grupo</span></button>
@@ -3465,13 +3489,14 @@ async function openPanelRow(protoId, fromIndividual) {
     const evaluator = (st.report_evaluator !== null && st.report_evaluator !== undefined)
       ? (st.report_evaluator || "Autoadministrado")
       : (rDef.evaluator || "Evaluador/a");
+    const phqScopeMap = { clinica: "Clínico / Evaluación Psicológica", investigacion: "Académico / Investigación", tesis: "Académico / Investigación", organizaciones: "Organizacional / Bienestar", rrhh: "Organizacional / Bienestar", educacion: "Educativo / Docencia", educativo: "Educativo / Docencia", general: "Evaluación Psicológica" };
     const dt = d.protocol.created_at ? (typeof d.protocol.created_at === "number" ? new Date(d.protocol.created_at * 1000).toLocaleDateString("es-ES") : String(d.protocol.created_at).slice(0,10)) : new Date().toLocaleDateString("es-ES");
     STATE.lastReport = {
       res: computeScores(ans, {}, mode, d.protocol.duration_sec || 90),
       answers: ans, questions: qs,
       label: d.protocol.participant_code || ("ID-" + protoId),
       evaluator, clinic, includeSig,
-      normKey: "gen", scope: "Evaluación registrada en BIVEC Suite", fecha: dt,
+      normKey: "gen", scope: phqScopeMap[st.purpose] || "Evaluación Psicológica", fecha: dt,
       _protoId: protoId
     };
     document.getElementById("crisisCard").style.display = STATE.lastReport.res.item9Alert ? "block" : "none";
@@ -3538,10 +3563,19 @@ async function downloadGroupPDF(btn, mode) {
 
     doc.setFont("helvetica","normal"); doc.setFontSize(7.5); doc.setTextColor(...MUTED);
     if (_grpLogoUrl) {
-      try { doc.addImage(_grpLogoUrl, "PNG", 14, 4.2, 22, 6, undefined, "FAST"); } catch(e) {}
-      doc.text(st.institution ? st.institution.toUpperCase() : "INFORME TÉCNICO GRUPAL · PHQ-9 Y GAD-7", 39, 9.5);
+      let tx = 14;
+      try {
+        const fmt = /^data:image\/jpe?g/i.test(_grpLogoUrl) ? "JPEG" : (/^data:image\/webp/i.test(_grpLogoUrl) ? "WEBP" : "PNG");
+        const props = doc.getImageProperties(_grpLogoUrl);
+        const ratio = (props && props.width && props.height) ? (props.width / props.height) : 2.5;
+        let w = 6.5 * ratio, h = 6.5;
+        if (w > 24) { w = 24; h = 24 / ratio; }
+        doc.addImage(_grpLogoUrl, fmt, 14, 4.2 + (6.5 - h) / 2, w, h, undefined, "FAST");
+        tx = 14 + w + 3;
+      } catch(e) {}
+      doc.text(st.institution ? st.institution.toUpperCase() : "INFORME TÉCNICO GRUPAL · PHQ-9 Y GAD-7", tx, 9.5);
     } else {
-      doc.text(st.institution ? st.institution.toUpperCase() : "INFORME TÉCNICO GRUPAL · BIVEC OPEN LAB (BIVEC-MT-02 v1.0)", 14, 10);
+      doc.text(st.institution ? st.institution.toUpperCase() : (isProGrp ? "INFORME TÉCNICO GRUPAL · PHQ-9 Y GAD-7" : "INFORME TÉCNICO GRUPAL · BIVEC OPEN LAB (BIVEC-MT-02 v1.0)"), 14, 10);
     }
     doc.text("Página 1 de 1", 196, 10, { align:"right" });
     doc.setDrawColor(...LINE); doc.setLineWidth(0.3); doc.line(14, 12, 196, 12);
@@ -3590,16 +3624,19 @@ async function downloadGroupPDF(btn, mode) {
     doc.text([
       `• Protocolos recibidos: N = ${rows.length} | Válidos según criterios de calidad: n = ${validN} (${Math.round(100*validN/rows.length)} %).`,
       `• Alertas prioritarias de seguridad (Ítem 9 >= 1): ${i9N} protocolo(s) requieren valoración directa.`,
-      `• Cita sugerida (APA 7): Imbaquingo Castro, J. A. (2026). Manual Técnico BIVEC-MT-02 v1.0. BIVEC Open Lab.`
+      isProGrp
+        ? `• Instrumentos: PHQ-9 (Kroenke et al., 2001) y GAD-7 (Spitzer et al., 2006) · Dominio público Pfizer Inc.`
+        : `• Cita sugerida (APA 7): Imbaquingo Castro, J. A. (2026). Manual Técnico BIVEC-MT-02 v1.0. BIVEC Open Lab.`
     ], 18, y + 6.5, { maxWidth:174, lineHeightFactor:1.45 });
 
     doc.setDrawColor(...LINE); doc.line(14, 283, 196, 283);
     doc.setFontSize(7.1); doc.setTextColor(...MUTED);
-    doc.text(_grpLogoUrl ? (st.institution || "Informe grupal PHQ-9 y GAD-7 · Uso profesional") : "BIVEC Open Lab · somosbivec.com/phq-gad/ · Reactivos de uso libre Pfizer Inc. (2010)", 14, 287.5);
+    doc.text(isProGrp ? (st.institution || "Informe grupal PHQ-9 y GAD-7 · Uso profesional") : "BIVEC Open Lab · somosbivec.com/phq-gad/ · Reactivos de uso libre Pfizer Inc. (2010)", 14, 287.5);
+    doc.text("Estándar AERA / APA / NCME · ITC", 196, 287.5, { align:"right" });
 
-    const fname = `Informe_Grupal_${STATE.panelCode}_PHQ9_GAD7_BIVEC.pdf`;
+    const fname = isProGrp ? `Informe_Grupal_${STATE.panelCode}_PHQ9_GAD7.pdf` : `Informe_Grupal_${STATE.panelCode}_PHQ9_GAD7_BIVEC.pdf`;
     if (mode === "share") {
-      await sharePdfDoc(doc, fname, `Informe Grupal · ${st.title || STATE.panelCode}`);
+      await sharePdfDoc(doc, fname, `Informe Grupal · ${st.title || STATE.panelCode}`, isProGrp);
     } else if (mode === "preview" && window.pdfjsLib) {
       await openPdfPreviewModal(doc, fname, "Vista previa del Resumen del Grupo (PDF)");
     } else {
@@ -3664,7 +3701,7 @@ async function downloadGroupIndividualZip(btn) {
         clinic: clinicZ,
         includeSig: includeSigZ,
         normKey: "gen",
-        scope: "Evaluación registrada en BIVEC Suite",
+        scope: ({ clinica: "Clínico / Evaluación Psicológica", investigacion: "Académico / Investigación", tesis: "Académico / Investigación", organizaciones: "Organizacional / Bienestar", rrhh: "Organizacional / Bienestar", educacion: "Educativo / Docencia", educativo: "Educativo / Docencia", general: "Evaluación Psicológica" })[st.purpose] || "Evaluación Psicológica",
         fecha: dt
       };
       const out = await downloadPDF("arraybuffer");
