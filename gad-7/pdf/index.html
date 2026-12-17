@@ -16,6 +16,53 @@
   <meta property="og:title" content="Test GAD-7 en Español PDF Gratis (Escala de Ansiedad + Calificador)" />
   <meta property="og:description" content="Descarga directa en 1 clic sin registro ni Scribd: GAD-7 imprimible en PDF, puntos de corte, baremos en español y calificador instantáneo." />
   <meta property="og:url" content="https://somosbivec.com/gad-7/pdf/" />
+  <meta property="og:image" content="https://somosbivec.com/gad-7/img/og-gad7.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Test GAD-7 en Español PDF Gratis (Ansiedad Imprimible, 7 Preguntas y Clave)",
+        "url": "https://somosbivec.com/gad-7/pdf/",
+        "inLanguage": "es",
+        "datePublished": "2026-12-17",
+        "dateModified": "2026-12-17",
+        "author": { "@type": "Person", "name": "Jaime Alexander Imbaquingo Castro", "sameAs": "https://orcid.org/0009-0001-3526-946X" },
+        "publisher": { "@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://somosbivec.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Escala GAD-7", "item": "https://somosbivec.com/gad-7/" },
+          { "@type": "ListItem", "position": 3, "name": "GAD-7 en PDF", "item": "https://somosbivec.com/gad-7/pdf/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Cómo se califica el cuestionario GAD-7 en papel?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Cada uno de los 7 ítems se responde de 0 (Ningún día) a 3 (Casi todos los días) sobre las últimas 2 semanas. No existen ítems inversos: la puntuación total es la suma directa de los 7 reactivos (rango 0 a 21). Un corte ≥ 10 indica ansiedad moderada o severa; en atención primaria también se utiliza ≥ 8 para maximizar sensibilidad." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿El GAD-7 en español es gratuito y de uso libre para tesis o consulta?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Sí. La escala GAD-7 (Spitzer, Kroenke, Williams y Löwe, 2006) es de acceso público sin costo ni permiso comercial previo (liberada por Pfizer Inc. en 2010), válida para clínica, atención primaria e investigación." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué es la versión corta GAD-2 y cómo se obtiene del PDF?",
+            "acceptedAnswer": { "@type": "Answer", "text": "El GAD-2 corresponde únicamente a la suma de los 2 primeros ítems del GAD-7 (rango 0 a 6). Un puntaje ≥ 3 sugiere aplicar la escala GAD-7 completa." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -63,6 +110,17 @@
     table { width:100%; border-collapse:collapse; font-size:0.84rem; }
     th, td { padding:0.65rem 0.85rem; border-bottom:1px solid var(--line); text-align:left; }
     th { background:var(--subtle); font-weight:650; }
+    .sec { margin-top:2rem; padding-top:1.7rem; border-top:1px solid var(--line); }
+    .sec h2 { font-size:1.18rem; margin:0 0 0.55rem; }
+    .sec p { font-size:0.89rem; color:var(--muted); max-width:74ch; }
+    .apa-cite { background:var(--subtle); border:1px solid var(--line); border-left:3px solid var(--brand); border-radius:10px; padding:0.9rem 1.05rem; font-size:0.84rem; color:#1E293B; line-height:1.58; margin-top:0.9rem; }
+    .faq-list { border-top:1px solid var(--line); margin-top:0.85rem; }
+    .faq-list details { border-bottom:1px solid var(--line); }
+    .faq-list summary { list-style:none; cursor:pointer; padding:0.88rem 0; font-size:0.91rem; font-weight:600; color:var(--ink); display:flex; justify-content:space-between; align-items:center; gap:0.75rem; }
+    .faq-list summary::-webkit-details-marker { display:none; }
+    .faq-list summary::after { content:"+"; color:var(--brand); font-family:ui-monospace,monospace; font-size:1.1rem; }
+    .faq-list details[open] summary::after { content:"−"; }
+    .faq-list .faq-a { padding:0 0 0.9rem; font-size:0.87rem; color:var(--muted); line-height:1.62; max-width:74ch; }
     @media (max-width:720px) { .dl-grid { grid-template-columns:1fr; } }
   </style>
 </head>
@@ -272,7 +330,15 @@
   <section class="scorer" aria-label="Calificador rápido GAD-7">
     <h2>Calificador rápido GAD-7 (para corregir respuestas en papel)</h2>
     <p class="scorer-sub">Marca del <strong>0</strong> (Nunca) al <strong>3</strong> (Casi todos los días) cada síntoma en las últimas 2 semanas:</p>
-    <div id="gadList"></div>
+    <div id="gadList">
+      <div class="q-item"><span class="q-lbl">1. Sentirse nervioso/a, ansioso/a o con los nervios de punta</span><div class="q-opts"><button type="button" class="q-btn active" onclick="setGad(0,0)">0</button><button type="button" class="q-btn" onclick="setGad(0,1)">1</button><button type="button" class="q-btn" onclick="setGad(0,2)">2</button><button type="button" class="q-btn" onclick="setGad(0,3)">3</button></div></div>
+      <div class="q-item"><span class="q-lbl">2. No poder dejar de preocuparse o no poder controlar la preocupación</span><div class="q-opts"><button type="button" class="q-btn active" onclick="setGad(1,0)">0</button><button type="button" class="q-btn" onclick="setGad(1,1)">1</button><button type="button" class="q-btn" onclick="setGad(1,2)">2</button><button type="button" class="q-btn" onclick="setGad(1,3)">3</button></div></div>
+      <div class="q-item"><span class="q-lbl">3. Preocuparse demasiado por diferentes cosas</span><div class="q-opts"><button type="button" class="q-btn active" onclick="setGad(2,0)">0</button><button type="button" class="q-btn" onclick="setGad(2,1)">1</button><button type="button" class="q-btn" onclick="setGad(2,2)">2</button><button type="button" class="q-btn" onclick="setGad(2,3)">3</button></div></div>
+      <div class="q-item"><span class="q-lbl">4. Dificultad para relajarse</span><div class="q-opts"><button type="button" class="q-btn active" onclick="setGad(3,0)">0</button><button type="button" class="q-btn" onclick="setGad(3,1)">1</button><button type="button" class="q-btn" onclick="setGad(3,2)">2</button><button type="button" class="q-btn" onclick="setGad(3,3)">3</button></div></div>
+      <div class="q-item"><span class="q-lbl">5. Estar tan inquieto/a que resulta difícil permanecer sentado/a</span><div class="q-opts"><button type="button" class="q-btn active" onclick="setGad(4,0)">0</button><button type="button" class="q-btn" onclick="setGad(4,1)">1</button><button type="button" class="q-btn" onclick="setGad(4,2)">2</button><button type="button" class="q-btn" onclick="setGad(4,3)">3</button></div></div>
+      <div class="q-item"><span class="q-lbl">6. Molestarse o irritarse fácilmente</span><div class="q-opts"><button type="button" class="q-btn active" onclick="setGad(5,0)">0</button><button type="button" class="q-btn" onclick="setGad(5,1)">1</button><button type="button" class="q-btn" onclick="setGad(5,2)">2</button><button type="button" class="q-btn" onclick="setGad(5,3)">3</button></div></div>
+      <div class="q-item"><span class="q-lbl">7. Sentir miedo como si algo terrible pudiera suceder</span><div class="q-opts"><button type="button" class="q-btn active" onclick="setGad(6,0)">0</button><button type="button" class="q-btn" onclick="setGad(6,1)">1</button><button type="button" class="q-btn" onclick="setGad(6,2)">2</button><button type="button" class="q-btn" onclick="setGad(6,3)">3</button></div></div>
+    </div>
     <div class="res-bar">
       <div>
         <div style="font-size:0.75rem;color:var(--muted-2);font-weight:600;text-transform:uppercase;">Puntaje total GAD-7</div>
@@ -301,7 +367,33 @@
         </tbody>
       </table>
     </div>
-    <p style="font-size:0.86rem;color:var(--muted);margin-top:1rem;">¿Buscas también depresión? Descarga el <a href="/phq-9/pdf/" style="color:var(--brand);font-weight:600;text-decoration:underline;">PHQ-9 en PDF gratis</a>, compara dos sesiones en nuestra <a href="/herramientas/calculadora-rci-cambio-clinico/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Calculadora RCI</a> o lee la <a href="/gad-7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Guía completa del GAD-7</a>.</p>
+    <p style="font-size:0.86rem;color:var(--muted);margin-top:1rem;">¿Buscas también depresión, calificación en SPSS o comparativa con BAI? Descarga el <a href="/phq-9/pdf/" style="color:var(--brand);font-weight:600;text-decoration:underline;">PHQ-9 en PDF gratis</a>, consulta <a href="/phq-gad/calificar-excel-spss-r/" style="color:var(--brand);font-weight:600;text-decoration:underline;">cómo calificar GAD-7 en Excel/SPSS y redactar el informe</a>, compara <a href="/phq-gad/comparativa-escalas/" style="color:var(--brand);font-weight:600;text-decoration:underline;">GAD-7 vs BAI</a> o lee la <a href="/gad-7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Guía técnica del GAD-7</a>.</p>
+  </section>
+
+  <section class="sec">
+    <h2>Aplicación en papel, cribado rápido GAD-2 y referencia APA 7</h2>
+    <p>El GAD-7 mide la frecuencia de síntomas nucleares del trastorno de ansiedad generalizada (y tamiza también pánico, ansiedad social y TEPT con buena sensibilidad) durante <strong>las últimas 2 semanas</strong>. Todos los ítems son directos (0 a 3, sin ítems inversos) y se suman para obtener un total de 0 a 21. En consulta masiva o atención primaria, sumar únicamente los <strong>ítems 1 y 2</strong> conforma el tamizaje ultrabreve <strong>GAD-2</strong> (rango 0–6; corte positivo ≥ 3).</p>
+    <div class="apa-cite">
+      <strong>Cómo citar el GAD-7 en normas APA 7:</strong><br>
+      Spitzer, R. L., Kroenke, K., Williams, J. B. W., &amp; Löwe, B. (2006). A brief measure for assessing generalized anxiety disorder: The GAD-7. <em>Archives of Internal Medicine</em>, 166(10), 1092–1097. https://doi.org/10.1001/archinte.166.10.1092<br>
+      <em>Adaptación española de referencia:</em> García-Campayo, J., Zamorano, E., Ruiz, M. A., Pardo, A., Pérez-Páramo, M., López-Gómez, V., Freire, O., &amp; Rejas, J. (2010). Cultural adaptation into Spanish of the generalized anxiety disorder-7 (GAD-7) scale as a screening tool. <em>Health and Quality of Life Outcomes</em>, 8, 8. https://doi.org/10.1186/1477-7525-8-8
+    </div>
+
+    <h3 style="font-size:1.04rem;margin:1.55rem 0 0.4rem;">Preguntas frecuentes</h3>
+    <div class="faq-list">
+      <details>
+        <summary>¿Cuándo usar punto de corte ≥ 8 frente a ≥ 10 en el GAD-7?</summary>
+        <div class="faq-a">El corte <strong>≥ 10</strong> es el estándar internacional para ansiedad moderada (mayor especificidad). El metaanálisis de Plummer et al. (2016) respalda además el corte <strong>≥ 8</strong> cuando se busca máxima sensibilidad en atención primaria o cribado de otros trastornos de ansiedad (pánico, fobia social, TEPT).</div>
+      </details>
+      <details>
+        <summary>¿Qué diferencia hay entre el GAD-7 y el Inventario de Ansiedad de Beck (BAI)?</summary>
+        <div class="faq-a">El GAD-7 prioriza síntomas <strong>cognitivos y de preocupación incontrolable</strong> en solo 7 ítems de dominio público; el BAI (21 ítems, licencia comercial Pearson) se centra mayormente en síntomas <strong>somáticos y autonómicos</strong> (palpitaciones, mareo, temblor). Consulta nuestra <a href="/phq-gad/comparativa-escalas/" style="color:var(--brand);font-weight:600;text-decoration:underline;">comparativa detallada GAD-7 vs BAI</a>.</div>
+      </details>
+      <details>
+        <summary>¿Cuántos puntos debe bajar el GAD-7 para evidenciar mejoría clínica?</summary>
+        <div class="faq-a">La diferencia mínima clínicamente importante (MCID) aceptada en literatura es de <strong>≥ 4 puntos</strong>, y el umbral de cambio fiable (RCI 95 %) oscila en ± 4,6 puntos. Puedes calcularlo al instante en la <a href="/herramientas/calculadora-rci-cambio-clinico/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Calculadora RCI</a>.</div>
+      </details>
+    </div>
   </section>
 </main>
 

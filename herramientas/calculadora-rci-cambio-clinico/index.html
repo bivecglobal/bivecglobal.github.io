@@ -16,18 +16,57 @@
   <meta property="og:title" content="Calculadora de Índice de Cambio Fiable (RCI) y Evolución PHQ-9 / GAD-7" />
   <meta property="og:description" content="Evalúa si la mejoría o deterioro entre dos sesiones (T1 vs. T2) supera el error de medición según Jacobson & Truax (1991). Con presets PHQ-9 y GAD-7 precargados." />
   <meta property="og:url" content="https://somosbivec.com/herramientas/calculadora-rci-cambio-clinico/" />
+  <meta property="og:image" content="https://somosbivec.com/og-bivec.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Calculadora de Índice de Cambio Fiable (RCI) — BIVEC Open Lab",
-    "url": "https://somosbivec.com/herramientas/calculadora-rci-cambio-clinico/",
-    "applicationCategory": "HealthApplication",
-    "operatingSystem": "Web",
-    "inLanguage": "es",
-    "isAccessibleForFree": true,
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "publisher": { "@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/" }
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Calculadora de Índice de Cambio Fiable (RCI) — BIVEC Open Lab",
+        "url": "https://somosbivec.com/herramientas/calculadora-rci-cambio-clinico/",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "es",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "publisher": { "@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://somosbivec.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Herramientas", "item": "https://somosbivec.com/herramientas/" },
+          { "@type": "ListItem", "position": 3, "name": "Índice de Cambio Fiable (RCI)", "item": "https://somosbivec.com/herramientas/calculadora-rci-cambio-clinico/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Qué es el Índice de Cambio Fiable (RCI) de Jacobson y Truax?",
+            "acceptedAnswer": { "@type": "Answer", "text": "El RCI (Reliable Change Index, Jacobson & Truax, 1991) es un estadístico clínico que evalúa si la diferencia entre una evaluación inicial (T1) y una de seguimiento (T2) es lo bastante grande como para descartar el error de medición del instrumento con un 95 % de confianza (|RCI| ≥ 1,96)." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cuántos puntos debe bajar el PHQ-9 o el GAD-7 para considerarse una mejoría fiable?",
+            "acceptedAnswer": { "@type": "Answer", "text": "En el PHQ-9 (r ≈ 0,86, DE ≈ 5,4) se requiere habitualmente un descenso de al menos 5 a 6 puntos (RCI ≥ 1,96; MCID clínica estándar = 5 puntos). En el GAD-7 (r ≈ 0,88, DE ≈ 4,8) el umbral fiable oscila alrededor de 4 a 5 puntos (MCID = 4 puntos)." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cuál es la diferencia entre mejoría fiable y recuperación clínica?",
+            "acceptedAnswer": { "@type": "Answer", "text": "La mejoría fiable ocurre cuando el cambio supera el error de medición (|RCI| ≥ 1,96), aunque el paciente siga por encima del corte clínico (por ejemplo, PHQ-9 de 22 a 14). La recuperación clínica exige doble criterio: lograr mejoría fiable Y además cruzar por debajo del punto de corte de remisión (por ejemplo, PHQ-9 de 16 a 8, por debajo de 10)." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Puedo usar esta calculadora con escalas distintas a PHQ-9 o GAD-7?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Sí. Selecciona 'Otra escala', ingresa la desviación estándar (DE) y la fiabilidad (α de Cronbach o test-retest) reportadas en el manual o validación de tu instrumento (como BDI-II, BAI, CORE-OM, DASS-21 o WHO-5) e indica si mejorar significa bajar o subir el puntaje." }
+          }
+        ]
+      }
+    ]
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -78,7 +117,30 @@
     .btn-soft { background:#fff; color:var(--brand); border-color:var(--line-strong); }
     .bridge { margin-top:1rem; padding:1rem 1.1rem; border-radius:12px; background:var(--brand-soft); border:1px solid #D6E2F0; font-size:0.84rem; color:#1E293B; }
     .bridge a { font-weight:700; color:var(--brand); text-decoration:underline; }
-    @media (max-width:820px) { .grid-2 { grid-template-columns:1fr; } }
+    .info-sec { margin-top:2.35rem; padding-top:1.85rem; border-top:1px solid var(--line); }
+    .info-sec h2 { font-size:1.22rem; font-weight:700; letter-spacing:-0.02em; margin:0 0 0.7rem; color:var(--ink); }
+    .info-sec h3 { font-size:0.98rem; font-weight:650; margin:1.35rem 0 0.45rem; color:var(--brand); }
+    .info-sec p, .info-sec li { font-size:0.9rem; color:var(--muted); max-width:76ch; line-height:1.65; }
+    .info-sec ul { margin:0.4rem 0 0.9rem; padding-left:1.25rem; }
+    .formula-box { background:var(--subtle); border:1px solid var(--line); border-left:3px solid var(--brand); border-radius:10px; padding:0.85rem 1.05rem; margin:0.85rem 0 1rem; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.84rem; color:var(--ink); overflow-x:auto; }
+    .guide-tbl-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:11px; margin:0.9rem 0 1.2rem; background:#fff; }
+    .guide-tbl { width:100%; border-collapse:collapse; font-size:0.84rem; min-width:500px; }
+    .guide-tbl th, .guide-tbl td { padding:0.62rem 0.78rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    .guide-tbl th { background:var(--subtle); color:var(--ink); font-weight:650; }
+    .guide-tbl tr:last-child td { border-bottom:none; }
+    .faq-list { border-top:1px solid var(--line); margin-top:0.85rem; }
+    .faq-list details { border-bottom:1px solid var(--line); }
+    .faq-list summary { list-style:none; cursor:pointer; padding:0.9rem 0; font-size:0.92rem; font-weight:600; color:var(--ink); display:flex; justify-content:space-between; align-items:center; gap:0.75rem; }
+    .faq-list summary::-webkit-details-marker { display:none; }
+    .faq-list summary::after { content:"+"; color:var(--brand); font-family:ui-monospace,monospace; font-size:1.1rem; }
+    .faq-list details[open] summary::after { content:"−"; }
+    .faq-list .faq-a { padding:0 0 0.95rem; font-size:0.88rem; color:var(--muted); line-height:1.64; max-width:74ch; }
+    .cross-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:0.75rem; margin-top:1rem; }
+    .cross-card { display:block; background:var(--subtle); border:1px solid var(--line); border-radius:11px; padding:0.88rem 1rem; transition:border-color 0.14s, background 0.14s; }
+    .cross-card:hover { border-color:var(--brand); background:#fff; }
+    .cross-card strong { display:block; font-size:0.87rem; color:var(--brand); margin-bottom:0.2rem; }
+    .cross-card span { display:block; font-size:0.79rem; color:var(--muted); line-height:1.45; }
+    @media (max-width:820px) { .grid-2 { grid-template-columns:1fr; } .cross-grid { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
@@ -319,6 +381,67 @@
       </div>
     </section>
   </div>
+
+  <article class="info-sec">
+    <h2>Guía clínica: cómo calcular e interpretar el Índice de Cambio Fiable (RCI) en psicoterapia</h2>
+    <p>En la monitorización rutinaria de resultados (<em>Routine Outcome Monitoring</em>, ROM), bajar 2 o 3 puntos en un cuestionario entre la sesión 1 y la sesión 6 puede deberse simplemente al azar o al error de medida del test. El método de <strong>Jacobson y Truax (1991)</strong> permite demostrar objetivamente —en clínica, ensayos controlados o estudios de caso único— si un cambio es estadísticamente fiable y clínicamente significativo.</p>
+
+    <div class="formula-box">SE_M = DE · √(1 − r) &nbsp;&nbsp;|&nbsp;&nbsp; S_diff = √(2 · SE_M²) &nbsp;&nbsp;|&nbsp;&nbsp; RCI = (T2 − T1) / S_diff</div>
+
+    <p>Cuando <strong>|RCI| ≥ 1,96</strong> (<em>p &lt; 0,05</em> bilateral), la diferencia supera el margen de error del instrumento con un 95 % de confianza. Multiplicando <code>1,96 × S_diff</code> se obtiene el <strong>umbral mínimo de cambio en puntos brutos</strong>.</p>
+
+    <h3>Las 4 categorías clínicas de Jacobson y Truax (1991)</h3>
+    <div class="guide-tbl-wrap">
+      <table class="guide-tbl">
+        <thead><tr><th>Categoría</th><th>Criterio estadístico (RCI)</th><th>Criterio clínico (Corte)</th><th>Interpretación para historia clínica o tesis</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Recuperación clínica</strong></td><td>Mejoría fiable (|RCI| ≥ 1,96)</td><td>Cruza por debajo del corte clínico</td><td>Doble criterio cumplido: el paciente redujo síntomas más allá del error de medida y regresó al rango normativo/subclínico.</td></tr>
+          <tr><td><strong>Mejoría fiable</strong></td><td>Mejoría fiable (|RCI| ≥ 1,96)</td><td>Permanece sobre el corte clínico</td><td>Progreso real y sólido (p. ej., PHQ-9 de 22 a 14), aunque todavía se recomienda sostener la intervención activa.</td></tr>
+          <tr><td><strong>Sin cambio fiable</strong></td><td>|RCI| &lt; 1,96</td><td>Indistinto</td><td>La variación cae dentro del error esperable del instrumento; sugiere revisar adherencia, alianza terapéutica o plan de tratamiento.</td></tr>
+          <tr><td><strong>Deterioro fiable</strong></td><td>Empeoramiento (|RCI| ≥ 1,96)</td><td>Aumenta severidad</td><td>Empeoramiento estadísticamente significativo: alerta prioritaria para reevaluar factores estresores, riesgo (Ítem 9) y derivación.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Parámetros de referencia precargados (PHQ-9, GAD-7 y PHQ-ADS)</h3>
+    <div class="guide-tbl-wrap">
+      <table class="guide-tbl">
+        <thead><tr><th>Escala</th><th>Rango</th><th>DE / Fiabilidad (r)</th><th>Umbral RCI aprox.</th><th>MCID clínica</th><th>Corte remisión</th></tr></thead>
+        <tbody>
+          <tr><td><strong>PHQ-9</strong> (Depresión)</td><td>0–27</td><td>DE = 5,40 · α = 0,86</td><td>± 5,6 puntos</td><td>≥ 5 puntos (o ↓ 50 %)</td><td>&lt; 10 (remisión estricta &lt; 5)</td></tr>
+          <tr><td><strong>GAD-7</strong> (Ansiedad)</td><td>0–21</td><td>DE = 4,80 · α = 0,88</td><td>± 4,6 puntos</td><td>≥ 4 puntos</td><td>&lt; 8 (corte estándar &lt; 10)</td></tr>
+          <tr><td><strong>PHQ-ADS</strong> (Combinado)</td><td>0–48</td><td>DE = 9,20 · α = 0,91</td><td>± 7,6 puntos</td><td>≥ 3–4 puntos (Kroenke, 2016)</td><td>&lt; 10 (leve–moderado &lt; 20)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Preguntas frecuentes sobre RCI y seguimiento terapéutico</h3>
+    <div class="faq-list">
+      <details>
+        <summary>¿Qué diferencia hay entre RCI, MCID y respuesta del 50 %?</summary>
+        <div class="faq-a">El <strong>RCI</strong> mide precisión psicométrica (que el cambio no sea ruido de medición). La <strong>MCID</strong> (<em>Diferencia Mínima Clínicamente Importante</em>, p. ej., 5 puntos en PHQ-9 o 4 en GAD-7) refleja el cambio mínimo percibido como útil por el paciente. La <strong>respuesta clínica</strong> suele definirse en ensayos como una reducción ≥ 50 % respecto a T1. Reportar RCI + corte clínico ofrece el estándar más riguroso.</div>
+      </details>
+      <details>
+        <summary>¿Qué fiabilidad (r) debo introducir si uso otra escala como BDI-II, BAI o CORE-OM?</summary>
+        <div class="faq-a">Lo ideal es usar la <strong>fiabilidad test-retest</strong> reportada en población hispanohablante; cuando no existe o el intervalo es largo, Jacobson y Truax y la literatura ROM aceptan emplear el <strong>Alfa de Cronbach (α)</strong> o el <strong>Omega de McDonald (ω)</strong> junto con la DE de la muestra normativa o basal del estudio.</div>
+      </details>
+      <details>
+        <summary>¿Cada cuántas semanas conviene reaplicar PHQ-9 y GAD-7?</summary>
+        <div class="faq-a">Dado que ambos instrumentos evalúan la frecuencia de síntomas durante <strong>las últimas 2 semanas</strong>, el intervalo clínico óptimo de seguimiento es cada <strong>2 a 4 semanas</strong> (o al inicio, mitad y cierre del proceso terapéutico).</div>
+      </details>
+      <details>
+        <summary>¿Los datos de mis pacientes quedan guardados en esta página?</summary>
+        <div class="faq-a">No. Los cálculos y la gráfica SVG se generan localmente en tu navegador sin enviar ningún puntaje ni nombre de paciente a internet.</div>
+      </details>
+    </div>
+
+    <h3>Guías y escalas relacionadas</h3>
+    <div class="cross-grid">
+      <a class="cross-card" href="/phq-gad/"><strong>Interpretar PHQ-9 y GAD-7 juntos</strong><span>Matriz 2×2 de comorbilidad, escala PHQ-ADS y baremos (N = 275.908).</span></a>
+      <a class="cross-card" href="/phq-gad/calificar-excel-spss-r/"><strong>Formato de informe y Excel/SPSS</strong><span>Cómo redactar resultados T1→T2 y calificar bases en SPSS y R.</span></a>
+      <a class="cross-card" href="/test-phq-gad-es/"><strong>Aplicar PHQ-9 y GAD-7 gratis</strong><span>Cuestionario online con informe PDF A4 editable en 2 minutos.</span></a>
+    </div>
+  </article>
 </main>
 
 <!-- BIVEC:FOOTER:START -->

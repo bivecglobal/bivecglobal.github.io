@@ -16,18 +16,57 @@
   <meta property="og:title" content="Calculadora Alfa de Cronbach y Omega de McDonald Gratis (Detector de Ítems Inversos)" />
   <meta property="og:description" content="Pega tu matriz desde Excel: calcula α de Cronbach, ω de McDonald, correlación ítem-total, alfa si se elimina el ítem y alerta automática de ítems sin invertir." />
   <meta property="og:url" content="https://somosbivec.com/herramientas/alfa-cronbach-omega/" />
+  <meta property="og:image" content="https://somosbivec.com/og-bivec.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Calculadora Universal de Alfa de Cronbach y Omega de McDonald — BIVEC Open Lab",
-    "url": "https://somosbivec.com/herramientas/alfa-cronbach-omega/",
-    "applicationCategory": "EducationalApplication",
-    "operatingSystem": "Web",
-    "inLanguage": "es",
-    "isAccessibleForFree": true,
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "publisher": { "@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/" }
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Calculadora Universal de Alfa de Cronbach y Omega de McDonald — BIVEC Open Lab",
+        "url": "https://somosbivec.com/herramientas/alfa-cronbach-omega/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "es",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "publisher": { "@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://somosbivec.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Herramientas", "item": "https://somosbivec.com/herramientas/" },
+          { "@type": "ListItem", "position": 3, "name": "Alfa de Cronbach y Omega de McDonald", "item": "https://somosbivec.com/herramientas/alfa-cronbach-omega/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Por qué me sale un Alfa de Cronbach negativo?",
+            "acceptedAnswer": { "@type": "Answer", "text": "La causa más frecuente (más del 90 % de los casos en tesis) es olvidar recodificar ítems redactados en sentido inverso antes de calcular la confiabilidad. Al correlacionar negativamente con el resto de la escala, la covarianza promedio cae por debajo de cero. Esta calculadora detecta automáticamente qué columna tiene correlación ítem-total negativa para que puedas invertirla con la fórmula (máximo + mínimo) − puntaje." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cuándo conviene reportar Omega de McDonald (ω) en lugar de Alfa de Cronbach (α)?",
+            "acceptedAnswer": { "@type": "Answer", "text": "En revistas científicas y tesis actuales en APA 7 se recomienda reportar ambos (α y ω) o priorizar ω de McDonald. El Alfa asume tau-equivalencia (que todos los ítems pesan exactamente igual en el factor), supuesto que rara vez se cumple en escalas Likert reales; el Omega de McDonald estima la consistencia interna a partir de cargas factoriales sin exigir pesos iguales." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué valor mínimo de Alfa de Cronbach u Omega se considera aceptable en una tesis?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Siguiendo a Nunnally y Bernstein (1994) y George y Mallery (2003), valores ≥ 0,70 se consideran aceptables para investigación básica o pruebas piloto, ≥ 0,80 buenos para la mayoría de escalas psicológicas y ≥ 0,90 excelentes (aunque por encima de 0,95 conviene revisar redundancia de ítems)." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Se suben mis datos de Excel a algún servidor al calcular la confiabilidad?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Todo el cálculo matricial (varianzas, covarianzas, α, ω y correlación ítem-total corregida) se ejecuta localmente en tu navegador mediante JavaScript (arquitectura 0-PII). Ninguna respuesta sale de tu computadora." }
+          }
+        ]
+      }
+    ]
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -78,7 +117,30 @@
     .bridge { margin-top:1rem; padding:1rem 1.1rem; border-radius:12px; background:var(--ok-soft); border:1px solid rgba(15,118,110,0.22); font-size:0.84rem; color:#134E4A; }
     .bridge a { font-weight:700; color:var(--brand); text-decoration:underline; }
     .st-msg { font-size:0.79rem; color:var(--ok); font-weight:600; }
-    @media (max-width:860px) { .grid-2 { grid-template-columns:1fr; } .kpi-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+    .info-sec { margin-top:2.35rem; padding-top:1.85rem; border-top:1px solid var(--line); }
+    .info-sec h2 { font-size:1.22rem; font-weight:700; letter-spacing:-0.02em; margin:0 0 0.7rem; color:var(--ink); }
+    .info-sec h3 { font-size:0.98rem; font-weight:650; margin:1.35rem 0 0.45rem; color:var(--brand); }
+    .info-sec p, .info-sec li { font-size:0.9rem; color:var(--muted); max-width:76ch; line-height:1.65; }
+    .info-sec ul { margin:0.4rem 0 0.9rem; padding-left:1.25rem; }
+    .formula-box { background:var(--subtle); border:1px solid var(--line); border-left:3px solid var(--brand); border-radius:10px; padding:0.85rem 1.05rem; margin:0.85rem 0 1rem; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.84rem; color:var(--ink); overflow-x:auto; }
+    .guide-tbl-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:11px; margin:0.9rem 0 1.2rem; background:#fff; }
+    .guide-tbl { width:100%; border-collapse:collapse; font-size:0.84rem; min-width:480px; }
+    .guide-tbl th, .guide-tbl td { padding:0.62rem 0.78rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    .guide-tbl th { background:var(--subtle); color:var(--ink); font-weight:650; }
+    .guide-tbl tr:last-child td { border-bottom:none; }
+    .faq-list { border-top:1px solid var(--line); margin-top:0.85rem; }
+    .faq-list details { border-bottom:1px solid var(--line); }
+    .faq-list summary { list-style:none; cursor:pointer; padding:0.9rem 0; font-size:0.92rem; font-weight:600; color:var(--ink); display:flex; justify-content:space-between; align-items:center; gap:0.75rem; }
+    .faq-list summary::-webkit-details-marker { display:none; }
+    .faq-list summary::after { content:"+"; color:var(--brand); font-family:ui-monospace,monospace; font-size:1.1rem; }
+    .faq-list details[open] summary::after { content:"−"; }
+    .faq-list .faq-a { padding:0 0 0.95rem; font-size:0.88rem; color:var(--muted); line-height:1.64; max-width:74ch; }
+    .cross-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:0.75rem; margin-top:1rem; }
+    .cross-card { display:block; background:var(--subtle); border:1px solid var(--line); border-radius:11px; padding:0.88rem 1rem; transition:border-color 0.14s, background 0.14s; }
+    .cross-card:hover { border-color:var(--brand); background:#fff; }
+    .cross-card strong { display:block; font-size:0.87rem; color:var(--brand); margin-bottom:0.2rem; }
+    .cross-card span { display:block; font-size:0.79rem; color:var(--muted); line-height:1.45; }
+    @media (max-width:860px) { .grid-2 { grid-template-columns:1fr; } .kpi-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } .cross-grid { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
@@ -304,6 +366,63 @@
       </div>
     </section>
   </div>
+
+  <article class="info-sec">
+    <h2>Guía técnica: cómo interpretar Alfa de Cronbach (α) y Omega de McDonald (ω) en tu tesis</h2>
+    <p>La <strong>consistencia interna</strong> estima hasta qué punto los ítems de una escala o subescala miden de forma coherente el mismo constructo psicológico. Aunque el <strong>Alfa de Cronbach</strong> sigue siendo el coeficiente más pedido en tesis de grado, los estándares psicométricos contemporáneos (Dunn et al., 2014; McNeish, 2018; Ventura-León y Caycho-Rodríguez, 2017) recomiendan reportar el <strong>Omega de McDonald (ω)</strong> en conjunto con α.</p>
+
+    <div class="formula-box">α = [k / (k − 1)] · [1 − (Σ sᵢ² / sₜ²)] &nbsp;&nbsp;|&nbsp;&nbsp; ω = (Σ λᵢ)² / [(Σ λᵢ)² + Σ (1 − λᵢ²)]</div>
+
+    <p>Donde <em>k</em> es el número de ítems, <em>sᵢ²</em> la varianza de cada ítem, <em>sₜ²</em> la varianza del puntaje total y <em>λᵢ</em> la carga factorial estandarizada de cada ítem en el factor unidimensional (estimada aquí sobre la matriz de correlaciones sin requerir software externo).</p>
+
+    <h3>Tabla de puntos de corte para reportar confiabilidad (APA 7)</h3>
+    <div class="guide-tbl-wrap">
+      <table class="guide-tbl">
+        <thead><tr><th>Rango de α u ω</th><th>Interpretación habitual</th><th>Recomendación práctica para tesis o clínica</th></tr></thead>
+        <tbody>
+          <tr><td><strong>≥ 0,90</strong></td><td>Excelente</td><td>Confiabilidad muy alta, apta incluso para decisiones individuales. Si supera 0,95, revisa si existen ítems redundantes casi idénticos.</td></tr>
+          <tr><td><strong>0,80 – 0,89</strong></td><td>Buena</td><td>Rango óptimo para escalas psicológicas consolidadas (como Big Five BF-ES, PHQ-9 o GAD-7).</td></tr>
+          <tr><td><strong>0,70 – 0,79</strong></td><td>Aceptable</td><td>Estándar mínimo recomendado por Nunnally y Bernstein (1994) para investigación básica y tesis universitarias.</td></tr>
+          <tr><td><strong>0,60 – 0,69</strong></td><td>Cuestionable / Piloto</td><td>Tolerable únicamente en subescalas muy breves (3–4 ítems) o estudios exploratorios; revisa la columna <em>α si se elimina</em>.</td></tr>
+          <tr><td><strong>&lt; 0,60 o negativo</strong></td><td>Inaceptable / Error de clave</td><td>Verifica primero si olvidaste recodificar <strong>ítems inversos</strong> o si mezclaste dos dimensiones distintas en una misma suma.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>¿Por qué sale Alfa de Cronbach negativo y cómo corregirlo en 1 minuto?</h3>
+    <p>Cuando un instrumento incluye afirmaciones redactadas en sentido contrario (por ejemplo, en el Big Five: <em>«Rara vez me siento triste»</em> frente a <em>«A menudo me siento triste»</em>), un puntaje alto significa lo opuesto. Si calculas α sin recodificar esas columnas, su correlación con el total (<em>r ítem-total corregida</em>) será negativa y hundirá el coeficiente incluso por debajo de cero.</p>
+    <ul>
+      <li><strong>Fórmula universal de inversión (Excel / Sheets):</strong> <code>= (Máximo + Mínimo) - Celda</code>. En una escala Likert de 1 a 5 usa <code>= 6 - B2</code>; en escalas de 0 a 3 usa <code>= 3 - B2</code>.</li>
+      <li><strong>Regla de oro de la columna <em>r ítem-total</em>:</strong> si un ítem presenta <em>r &lt; 0,00</em>, casi seguro es un ítem inverso sin recodificar; si presenta <em>r</em> entre 0,00 y 0,20 y al eliminarlo α sube notoriamente, evalúa depurarlo o revisarlo en el piloto.</li>
+    </ul>
+
+    <h3>Preguntas frecuentes</h3>
+    <div class="faq-list">
+      <details>
+        <summary>¿Por qué me sale un Alfa de Cronbach negativo?</summary>
+        <div class="faq-a">En más del 90 % de las tesis el alfa negativo se debe a ítems redactados en sentido inverso que no fueron recodificados antes de sumar la escala. Esta calculadora revisa cada columna y resalta en amarillo los ítems con correlación ítem-total negativa para que sepas exactamente cuál invertir.</div>
+      </details>
+      <details>
+        <summary>¿Cuándo conviene reportar Omega de McDonald (ω) en lugar de Alfa de Cronbach (α)?</summary>
+        <div class="faq-a">Lo ideal en normas APA 7 es reportar ambos valores (α y ω). El Alfa exige tau-equivalencia (que todos los ítems aporten el mismo peso al constructo), mientras que el Omega trabaja con cargas factoriales distintas y resulta más preciso en escalas ordinales tipo Likert.</div>
+      </details>
+      <details>
+        <summary>¿Cuántos participantes necesito como mínimo para calcular la confiabilidad piloto?</summary>
+        <div class="faq-a">Para una prueba piloto universitaria suele recomendarse al menos <strong>30 a 50 participantes</strong> (o entre 5 y 10 personas por ítem si luego realizarás análisis factorial). Evita calcular α en una sola matriz que mezcle subescalas independientes: calcúlalo por cada factor o dimensión por separado.</div>
+      </details>
+      <details>
+        <summary>¿Se suben mis datos de Excel a algún servidor?</summary>
+        <div class="faq-a">No. Todos los cálculos corren 100 % dentro de tu navegador (arquitectura Zero-PII). Si cierras la pestaña, ningún dato queda almacenado en internet.</div>
+      </details>
+    </div>
+
+    <h3>Herramientas y guías relacionadas</h3>
+    <div class="cross-grid">
+      <a class="cross-card" href="/herramientas/v-de-aiken/"><strong>Calculadora V de Aiken (IC 95 %)</strong><span>Validez de contenido por juicio de expertos con tabla APA 7 antes del piloto.</span></a>
+      <a class="cross-card" href="/big-five/calificar-spss-excel/"><strong>Calificar Big Five en SPSS y Excel</strong><span>Inversión automática de los 55 ítems negativos y sintaxis descargable.</span></a>
+      <a class="cross-card" href="/phq-gad/calificar-excel-spss-r/"><strong>Calificar PHQ-9 y GAD-7 en SPSS/Excel</strong><span>Fórmulas, manejo de datos perdidos y formato de informe clínico.</span></a>
+    </div>
+  </article>
 </main>
 
 <!-- BIVEC:FOOTER:START -->

@@ -16,6 +16,53 @@
   <meta property="og:title" content="Test PHQ-9 en Español PDF Gratis (Imprimible + Calificador Rápido)" />
   <meta property="og:description" content="Descarga directa en 1 clic sin Scribd ni registro: PHQ-9 en PDF de 1 página, puntos de corte, baremos en español y seguimiento clínico RCI." />
   <meta property="og:url" content="https://somosbivec.com/phq-9/pdf/" />
+  <meta property="og:image" content="https://somosbivec.com/phq-9/img/og-phq9.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Test PHQ-9 en Español PDF Gratis (Imprimible, 9 Preguntas y Calificador)",
+        "url": "https://somosbivec.com/phq-9/pdf/",
+        "inLanguage": "es",
+        "datePublished": "2026-12-17",
+        "dateModified": "2026-12-17",
+        "author": { "@type": "Person", "name": "Jaime Alexander Imbaquingo Castro", "sameAs": "https://orcid.org/0009-0001-3526-946X" },
+        "publisher": { "@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://somosbivec.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Escala PHQ-9", "item": "https://somosbivec.com/phq-9/" },
+          { "@type": "ListItem", "position": 3, "name": "PHQ-9 en PDF", "item": "https://somosbivec.com/phq-9/pdf/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿El cuestionario PHQ-9 en español es de uso libre o requiere licencia?",
+            "acceptedAnswer": { "@type": "Answer", "text": "El PHQ-9 (Kroenke, Spitzer y Williams, 2001) fue liberado por Pfizer Inc. en 2010 para uso clínico, educativo y de investigación sin costo ni permiso previo, siempre que se mantenga su atribución." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo se califica el PHQ-9 aplicado en papel?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Cada uno de los 9 ítems se puntúa de 0 (Ningún día) a 3 (Casi todos los días) respecto a las últimas 2 semanas. No tiene ítems inversos: la puntuación total es la suma directa de los 9 ítems (rango 0 a 27). Un puntaje ≥ 10 indica cribado positivo para depresión moderada o superior." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué hacer si un paciente marca 1, 2 o 3 en la pregunta 9 del PHQ-9?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Cualquier puntuación distinta de 0 en el Ítem 9 (pensamientos de estar mejor muerto/a o lastimarse) obliga a realizar una entrevista de evaluación de riesgo suicida inmediata (p. ej., C-SSRS y plan de seguridad), independientemente de que el puntaje total sea bajo." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -65,6 +112,17 @@
     table { width:100%; border-collapse:collapse; font-size:0.84rem; }
     th, td { padding:0.65rem 0.85rem; border-bottom:1px solid var(--line); text-align:left; }
     th { background:var(--subtle); font-weight:650; }
+    .sec { margin-top:2rem; padding-top:1.7rem; border-top:1px solid var(--line); }
+    .sec h2 { font-size:1.18rem; margin:0 0 0.55rem; }
+    .sec p { font-size:0.89rem; color:var(--muted); max-width:74ch; }
+    .apa-cite { background:var(--subtle); border:1px solid var(--line); border-left:3px solid var(--brand); border-radius:10px; padding:0.9rem 1.05rem; font-size:0.84rem; color:#1E293B; line-height:1.58; margin-top:0.9rem; }
+    .faq-list { border-top:1px solid var(--line); margin-top:0.85rem; }
+    .faq-list details { border-bottom:1px solid var(--line); }
+    .faq-list summary { list-style:none; cursor:pointer; padding:0.88rem 0; font-size:0.91rem; font-weight:600; color:var(--ink); display:flex; justify-content:space-between; align-items:center; gap:0.75rem; }
+    .faq-list summary::-webkit-details-marker { display:none; }
+    .faq-list summary::after { content:"+"; color:var(--brand); font-family:ui-monospace,monospace; font-size:1.1rem; }
+    .faq-list details[open] summary::after { content:"−"; }
+    .faq-list .faq-a { padding:0 0 0.9rem; font-size:0.87rem; color:var(--muted); line-height:1.62; max-width:74ch; }
     @media (max-width:720px) { .dl-grid { grid-template-columns:1fr; } }
   </style>
 </head>
@@ -274,7 +332,17 @@
   <section class="scorer" aria-label="Calificador rápido PHQ-9">
     <h2>Calificador rápido PHQ-9 (para corregir respuestas en papel)</h2>
     <p class="scorer-sub">Marca del <strong>0</strong> (Nunca) al <strong>3</strong> (Casi todos los días) cada ítem de las últimas 2 semanas para obtener el puntaje y la severidad al instante:</p>
-    <div id="phqList"></div>
+    <div id="phqList">
+      <div class="q-item"><span class="q-lbl">1. Poco interés o placer en hacer cosas</span><div class="q-opts"><button type="button" class="q-btn active" onclick="setPhq(0,0)">0</button><button type="button" class="q-btn" onclick="setPhq(0,1)">1</button><button type="button" class="q-btn" onclick="setPhq(0,2)">2</button><button type="button" class="q-btn" onclick="setPhq(0,3)">3</button></div></div>
+      <div class="q-item"><span class="q-lbl">2. Se ha sentido decaído/a, deprimido/a o sin esperanzas</span><div class="q-opts"><button type="button" class="q-btn active" onclick="setPhq(1,0)">0</button><button type="button" class="q-btn" onclick="setPhq(1,1)">1</button><button type="button" class="q-btn" onclick="setPhq(1,2)">2</button><button type="button" class="q-btn" onclick="setPhq(1,3)">3</button></div></div>
+      <div class="q-item"><span class="q-lbl">3. Dificultad para quedarse o permanecer dormido/a, o dormir demasiado</span><div class="q-opts"><button type="button" class="q-btn active" onclick="setPhq(2,0)">0</button><button type="button" class="q-btn" onclick="setPhq(2,1)">1</button><button type="button" class="q-btn" onclick="setPhq(2,2)">2</button><button type="button" class="q-btn" onclick="setPhq(2,3)">3</button></div></div>
+      <div class="q-item"><span class="q-lbl">4. Se ha sentido cansado/a o con poca energía</span><div class="q-opts"><button type="button" class="q-btn active" onclick="setPhq(3,0)">0</button><button type="button" class="q-btn" onclick="setPhq(3,1)">1</button><button type="button" class="q-btn" onclick="setPhq(3,2)">2</button><button type="button" class="q-btn" onclick="setPhq(3,3)">3</button></div></div>
+      <div class="q-item"><span class="q-lbl">5. Sin apetito o comer en exceso</span><div class="q-opts"><button type="button" class="q-btn active" onclick="setPhq(4,0)">0</button><button type="button" class="q-btn" onclick="setPhq(4,1)">1</button><button type="button" class="q-btn" onclick="setPhq(4,2)">2</button><button type="button" class="q-btn" onclick="setPhq(4,3)">3</button></div></div>
+      <div class="q-item"><span class="q-lbl">6. Sentirse mal consigo mismo/a o que es un fracaso o que ha quedado mal con usted mismo/a o con su familia</span><div class="q-opts"><button type="button" class="q-btn active" onclick="setPhq(5,0)">0</button><button type="button" class="q-btn" onclick="setPhq(5,1)">1</button><button type="button" class="q-btn" onclick="setPhq(5,2)">2</button><button type="button" class="q-btn" onclick="setPhq(5,3)">3</button></div></div>
+      <div class="q-item"><span class="q-lbl">7. Dificultad para concentrarse en cosas tales como leer el periódico o ver televisión</span><div class="q-opts"><button type="button" class="q-btn active" onclick="setPhq(6,0)">0</button><button type="button" class="q-btn" onclick="setPhq(6,1)">1</button><button type="button" class="q-btn" onclick="setPhq(6,2)">2</button><button type="button" class="q-btn" onclick="setPhq(6,3)">3</button></div></div>
+      <div class="q-item"><span class="q-lbl">8. ¿Se ha movido o hablado tan lento que otras personas podrían haberlo notado? O lo contrario: muy inquieto/a o agitado/a</span><div class="q-opts"><button type="button" class="q-btn active" onclick="setPhq(7,0)">0</button><button type="button" class="q-btn" onclick="setPhq(7,1)">1</button><button type="button" class="q-btn" onclick="setPhq(7,2)">2</button><button type="button" class="q-btn" onclick="setPhq(7,3)">3</button></div></div>
+      <div class="q-item"><span class="q-lbl">9. Pensamientos de que estaría mejor muerto/a o de lastimarse de alguna manera</span><div class="q-opts"><button type="button" class="q-btn active" onclick="setPhq(8,0)">0</button><button type="button" class="q-btn" onclick="setPhq(8,1)">1</button><button type="button" class="q-btn" onclick="setPhq(8,2)">2</button><button type="button" class="q-btn" onclick="setPhq(8,3)">3</button></div></div>
+    </div>
     <div class="res-bar">
       <div>
         <div style="font-size:0.75rem;color:var(--muted-2);font-weight:600;text-transform:uppercase;">Puntaje total PHQ-9</div>
@@ -307,7 +375,33 @@
         </tbody>
       </table>
     </div>
-    <p style="font-size:0.86rem;color:var(--muted);margin-top:1rem;">¿Necesitas también el cuestionario de ansiedad? Descarga el <a href="/gad-7/pdf/" style="color:var(--brand);font-weight:600;text-decoration:underline;">GAD-7 en PDF gratis</a>, calcula evolución entre sesiones en nuestra <a href="/herramientas/calculadora-rci-cambio-clinico/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Calculadora RCI</a> o consulta la <a href="/phq-9/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Guía completa del PHQ-9</a>.</p>
+    <p style="font-size:0.86rem;color:var(--muted);margin-top:1rem;">¿Necesitas también ansiedad, calificación masiva o elegir escala? Descarga el <a href="/gad-7/pdf/" style="color:var(--brand);font-weight:600;text-decoration:underline;">GAD-7 en PDF gratis</a>, revisa nuestra guía para <a href="/phq-gad/calificar-excel-spss-r/" style="color:var(--brand);font-weight:600;text-decoration:underline;">calificar PHQ-9 en Excel/SPSS y redactar el informe</a>, compara <a href="/phq-gad/comparativa-escalas/" style="color:var(--brand);font-weight:600;text-decoration:underline;">PHQ-9 vs BDI-II vs DASS-21</a> o consulta la <a href="/phq-9/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Guía técnica del PHQ-9</a>.</p>
+  </section>
+
+  <section class="sec">
+    <h2>Instrucciones de aplicación en papel, datos perdidos y cita APA 7</h2>
+    <p>El PHQ-9 evalúa los 9 criterios diagnósticos de episodio depresivo mayor durante <strong>las últimas 2 semanas</strong> (0 = Ningún día, 1 = Varios días, 2 = Más de la mitad de los días, 3 = Casi todos los días). No contiene ítems inversos: la calificación es la suma directa (0 a 27). Si en investigación falta 1 solo ítem (≤ 11 %), se permite prorratear la media de los 8 contestados multiplicada por 9; si faltan 2 o más ítems, el protocolo se considera inválido. En encuestas anónimas sin posibilidad de contención clínica, emplea la versión <strong>PHQ-8</strong> (sin el Ítem 9).</p>
+    <div class="apa-cite">
+      <strong>Cómo citar el PHQ-9 en normas APA 7:</strong><br>
+      Kroenke, K., Spitzer, R. L., &amp; Williams, J. B. W. (2001). The PHQ-9: Validity of a brief depression severity measure. <em>Journal of General Internal Medicine</em>, 16(9), 606–613. https://doi.org/10.1046/j.1525-1497.2001.016009606.x<br>
+      <em>Adaptación, cuadernillo PDF y baremos hispanos:</em> Imbaquingo Castro, J. A. (2026). <em>Manual técnico PHQ-9, GAD-7 y PHQ-ADS en español (N = 275.908)</em>. BIVEC Open Lab. https://somosbivec.com/phq-9/
+    </div>
+
+    <h3 style="font-size:1.04rem;margin:1.55rem 0 0.4rem;">Preguntas frecuentes</h3>
+    <div class="faq-list">
+      <details>
+        <summary>¿El cuestionario PHQ-9 en español es de uso libre o requiere licencia?</summary>
+        <div class="faq-a">Es de uso libre sin permiso ni regalías desde 2010 (copyright retenido por Pfizer Inc., sin costo para uso clínico, docente ni investigación). Puedes imprimir y aplicar el cuadernillo PDF libremente citando a los autores.</div>
+      </details>
+      <details>
+        <summary>¿El PHQ-9 entrega un diagnóstico de depresión?</summary>
+        <div class="faq-a">No. El PHQ-9 es un instrumento estandarizado de <strong>cribado y seguimiento de severidad</strong>. Una puntuación ≥ 10 orienta a realizar una entrevista clínica diagnóstica completa, pero nunca sustituye el criterio del profesional de la salud.</div>
+      </details>
+      <details>
+        <summary>¿Qué hacer si el Ítem 9 marca 1, 2 o 3?</summary>
+        <div class="faq-a">Activar de inmediato una valoración clínica de riesgo suicida (ideación pasiva vs. activa, plan, medios e intención), elaborar un plan de seguridad con contactos de apoyo y proveer las líneas gratuitas 24/7 del país correspondiente.</div>
+      </details>
+    </div>
   </section>
 </main>
 

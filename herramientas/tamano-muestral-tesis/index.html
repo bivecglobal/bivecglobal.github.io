@@ -16,18 +16,57 @@
   <meta property="og:title" content="Calculadora de Tamaño de Muestra para Tesis Gratis (con párrafo APA 7)" />
   <meta property="og:description" content="Calcula n para población finita o infinita (Cochran), ajusta por tasa de no respuesta y copia la redacción exacta para el capítulo de Metodología de tu tesis." />
   <meta property="og:url" content="https://somosbivec.com/herramientas/tamano-muestral-tesis/" />
+  <meta property="og:image" content="https://somosbivec.com/og-bivec.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Calculadora de Tamaño de Muestra para Tesis (APA 7) — BIVEC Open Lab",
-    "url": "https://somosbivec.com/herramientas/tamano-muestral-tesis/",
-    "applicationCategory": "EducationalApplication",
-    "operatingSystem": "Web",
-    "inLanguage": "es",
-    "isAccessibleForFree": true,
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "publisher": { "@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/" }
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Calculadora de Tamaño de Muestra para Tesis (APA 7) — BIVEC Open Lab",
+        "url": "https://somosbivec.com/herramientas/tamano-muestral-tesis/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "es",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "publisher": { "@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://somosbivec.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Herramientas", "item": "https://somosbivec.com/herramientas/" },
+          { "@type": "ListItem", "position": 3, "name": "Tamaño de Muestra para Tesis", "item": "https://somosbivec.com/herramientas/tamano-muestral-tesis/" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Cuándo usar la fórmula de población finita y cuándo la de población infinita?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Usa población finita cuando conoces el número exacto de personas que integran tu universo (por ejemplo, 450 estudiantes matriculados en una facultad o 280 trabajadores de una empresa). Usa población infinita cuando desconoces el tamaño exacto o supera los 100.000 sujetos (por ejemplo, adultos hispanohablantes de una ciudad grande)." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Por qué se recomienda dejar la proporción esperada en p = 0,5 (50 %)?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Porque p = 0,5 maximiza el producto p·(1 − p) = 0,25 y produce el tamaño de muestra más conservador (seguro) cuando no existe un estudio previo que indique la prevalencia exacta del fenómeno en tu población." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Es obligatorio añadir un porcentaje de ajuste por pérdida o no respuesta?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No es obligatorio en la fórmula pura, pero en encuestas online o tesis psicológicas es altamente recomendable sumar un 10 % a 15 % adicional para compensar formularios incompletos, rechazos de consentimiento informado o respuestas descuidadas que debas excluir en el control de calidad." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Sirve la fórmula de Cochran para tesis correlacionales o comparativas (t de Student, ANOVA)?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Cochran estima la muestra necesaria para estimar proporciones con un margen de error dado y es el estándar en la mayoría de tesis descriptivas o institucionales. Si tu diseño se centra en contrastar hipótesis con un tamaño del efecto específico (d de Cohen, r o f²) y potencia estadística (1 − β = 0,80), conviene complementar este cálculo con un análisis de potencia a priori (G*Power)." }
+          }
+        ]
+      }
+    ]
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -75,10 +114,30 @@
     .bridge strong { display:block; margin-bottom:0.25rem; color:#0F766E; }
     .bridge a { display:inline-block; margin-top:0.55rem; font-weight:700; color:var(--brand); text-decoration:underline; text-underline-offset:2px; }
     .info-sec { margin-top:2.2rem; padding-top:1.8rem; border-top:1px solid var(--line); }
-    .info-sec h2 { font-size:1.18rem; margin:0 0 0.65rem; }
-    .info-sec p { font-size:0.9rem; color:var(--muted); max-width:72ch; }
+    .info-sec h2 { font-size:1.22rem; font-weight:700; letter-spacing:-0.02em; margin:0 0 0.65rem; color:var(--ink); }
+    .info-sec h3 { font-size:0.98rem; font-weight:650; margin:1.35rem 0 0.45rem; color:var(--brand); }
+    .info-sec p, .info-sec li { font-size:0.9rem; color:var(--muted); max-width:74ch; line-height:1.65; }
+    .info-sec ul { margin:0.4rem 0 0.9rem; padding-left:1.25rem; }
+    .formula-box { background:var(--subtle); border:1px solid var(--line); border-left:3px solid var(--brand); border-radius:10px; padding:0.85rem 1.05rem; margin:0.85rem 0 1rem; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.84rem; color:var(--ink); overflow-x:auto; }
+    .guide-tbl-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:11px; margin:0.9rem 0 1.2rem; background:#fff; }
+    .guide-tbl { width:100%; border-collapse:collapse; font-size:0.84rem; min-width:480px; }
+    .guide-tbl th, .guide-tbl td { padding:0.62rem 0.78rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; font-variant-numeric:tabular-nums; }
+    .guide-tbl th { background:var(--subtle); color:var(--ink); font-weight:650; }
+    .guide-tbl tr:last-child td { border-bottom:none; }
+    .faq-list { border-top:1px solid var(--line); margin-top:0.85rem; }
+    .faq-list details { border-bottom:1px solid var(--line); }
+    .faq-list summary { list-style:none; cursor:pointer; padding:0.9rem 0; font-size:0.92rem; font-weight:600; color:var(--ink); display:flex; justify-content:space-between; align-items:center; gap:0.75rem; }
+    .faq-list summary::-webkit-details-marker { display:none; }
+    .faq-list summary::after { content:"+"; color:var(--brand); font-family:ui-monospace,monospace; font-size:1.1rem; }
+    .faq-list details[open] summary::after { content:"−"; }
+    .faq-list .faq-a { padding:0 0 0.95rem; font-size:0.88rem; color:var(--muted); line-height:1.64; max-width:74ch; }
+    .cross-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:0.75rem; margin-top:1rem; }
+    .cross-card { display:block; background:var(--subtle); border:1px solid var(--line); border-radius:11px; padding:0.88rem 1rem; transition:border-color 0.14s, background 0.14s; }
+    .cross-card:hover { border-color:var(--brand); background:#fff; }
+    .cross-card strong { display:block; font-size:0.87rem; color:var(--brand); margin-bottom:0.2rem; }
+    .cross-card span { display:block; font-size:0.79rem; color:var(--muted); line-height:1.45; }
     .status-msg { font-size:0.8rem; color:var(--ok); font-weight:600; }
-    @media (max-width:760px) { .calc-grid { grid-template-columns:1fr; } }
+    @media (max-width:760px) { .calc-grid { grid-template-columns:1fr; } .cross-grid { grid-template-columns:1fr; } }
   </style>
 </head>
 <body>
@@ -321,11 +380,61 @@
     </section>
   </div>
 
-  <section class="info-sec">
-    <h2>¿Qué fórmula utiliza esta calculadora?</h2>
-    <p>Se aplica la fórmula clásica de <strong>Cochran (1977)</strong> para proporciones en población infinita (<em>n₀ = Z² · p · (1 − p) / e²</em>) y su corrección exacta para población finita (<em>n = n₀ / [1 + (n₀ − 1) / N]</em>), redondeada siempre hacia arriba al entero superior. Cuando se incluye ajuste por tasa de pérdida (<em>r</em>), se aplica <em>n_ajustado = ⌈n / (1 − r)⌉</em>.</p>
-    <p style="margin-top:0.65rem;"><strong>Siguiente paso recomendado:</strong> Si vas a aplicar instrumentos psicológicos validados (Big Five, PHQ-9, GAD-7) evita transcribirlos manualmente a Google Forms; crea un enlace único en <a href="/app/" style="color:var(--brand);font-weight:600;text-decoration:underline;">BIVEC Open Lab</a> y descarga tu Excel ya invertido y calificado para SPSS o Jamovi.</p>
-  </section>
+  <article class="info-sec">
+    <h2>Guía metodológica: fórmula de Cochran y cómo justificar tu muestra en APA 7</h2>
+    <p>Para justificar el número de participantes ante un jurado de tesis o comité de ética (CEISH), esta herramienta aplica la fórmula clásica de <strong>Cochran (1977)</strong> para proporciones en población infinita y su corrección exacta para población finita, redondeando siempre hacia el entero superior para nunca quedar por debajo de la precisión declarada.</p>
+
+    <div class="formula-box">Infinita: n₀ = (Z² · p · q) / e² &nbsp;&nbsp;|&nbsp;&nbsp; Finita: n = n₀ / [1 + (n₀ − 1) / N] &nbsp;&nbsp;|&nbsp;&nbsp; Con pérdida (r): n_adj = ⌈n / (1 − r)⌉</div>
+
+    <h3>Tabla rápida de referencia (95 % de confianza, p = 0,50)</h3>
+    <div class="guide-tbl-wrap">
+      <table class="guide-tbl">
+        <thead><tr><th>Tamaño de población (N)</th><th>Margen e = 5 %</th><th>Con +15 % pérdida online</th><th>Margen e = 3 %</th></tr></thead>
+        <tbody>
+          <tr><td><strong>100</strong> personas</td><td>80</td><td>95</td><td>92</td></tr>
+          <tr><td><strong>250</strong> personas</td><td>152</td><td>179</td><td>203</td></tr>
+          <tr><td><strong>500</strong> personas</td><td>218</td><td>257</td><td>341</td></tr>
+          <tr><td><strong>1.000</strong> personas</td><td>278</td><td>328</td><td>517</td></tr>
+          <tr><td><strong>5.000</strong> personas</td><td>357</td><td>420</td><td>880</td></tr>
+          <tr><td><strong>Infinita / desconocida</strong></td><td>385</td><td>453</td><td>1.068</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Recomendaciones prácticas para evitar observaciones del jurado</h3>
+    <ul>
+      <li><strong>Declara si el muestreo es probabilístico o no probabilístico:</strong> Cochran calcula el tamaño óptimo bajo muestreo aleatorio simple; si recolectas por conveniencia o bola de nieve, indícalo transparentemente en el apartado de <em>Participantes</em> y cita la muestra calculada como meta mínima.</li>
+      <li><strong>Contempla exclusiones por control de calidad:</strong> en encuestas digitales suele perderse entre 10 % y 15 % por respuestas incompletas o patrones descuidados (como responder todo "3"). Prevé ese colchón desde el inicio.</li>
+      <li><strong>Cochran vs. potencia estadística (G*Power):</strong> usa Cochran para estudios descriptivos, de prevalencia o encuestas institucionales; para contrastes de hipótesis con tamaños del efecto pequeños (<em>r</em>, <em>d</em> de Cohen o regresión múltiple), complementa indicando la potencia estadística deseada (1 − β ≥ 0,80).</li>
+    </ul>
+
+    <h3>Preguntas frecuentes</h3>
+    <div class="faq-list">
+      <details>
+        <summary>¿Cuándo usar población finita y cuándo población infinita?</summary>
+        <div class="faq-a">Usa <strong>población finita</strong> cuando conoces el censo o matrícula exacta (p. ej., 420 alumnos de una carrera). Usa <strong>población infinita</strong> cuando desconoces el número exacto o supera los 100.000 individuos (a partir de ahí el resultado se estabiliza en 385 al 95 % / 5 %).</div>
+      </details>
+      <details>
+        <summary>¿Por qué se deja p = 0,50 (50 %) cuando no hay datos previos?</summary>
+        <div class="faq-a">Porque <em>p = 0,50</em> produce la máxima varianza posible (<em>p · q = 0,25</em>) y te garantiza el tamaño muestral más seguro sin subestimar la cantidad de participantes.</div>
+      </details>
+      <details>
+        <summary>¿Cómo aplicar mis tests a esa muestra sin errores de transcripción?</summary>
+        <div class="faq-a">En lugar de copiar manualmente escalas en Google Forms y arriesgarte a invertir mal los ítems, puedes generar un enlace único en <a href="/app/" style="color:var(--brand);font-weight:600;text-decoration:underline;">BIVEC Open Lab</a> (gratis hasta 200 respuestas) con consentimiento informado y descarga lista para SPSS o Jamovi.</div>
+      </details>
+      <details>
+        <summary>¿Qué valor de Z corresponde a cada nivel de confianza?</summary>
+        <div class="faq-a">90 % corresponde a <code>Z = 1,645</code>, 95 % (estándar en ciencias sociales y salud) a <code>Z = 1,96</code> y 99 % a <code>Z = 2,576</code>.</div>
+      </details>
+    </div>
+
+    <h3>Continúa tu flujo metodológico</h3>
+    <div class="cross-grid">
+      <a class="cross-card" href="/herramientas/v-de-aiken/"><strong>Calculadora V de Aiken (IC 95 %)</strong><span>Valida tus ítems con juicio de expertos y copia tu tabla APA 7.</span></a>
+      <a class="cross-card" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega (ω)</strong><span>Verifica la confiabilidad de tu piloto y detecta ítems inversos.</span></a>
+      <a class="cross-card" href="/tesis/"><strong>Matriz para tesis y CEISH</strong><span>Tests validados con baremos, citación APA 7 y protocolo ético.</span></a>
+    </div>
+  </article>
 </main>
 
 <script>
