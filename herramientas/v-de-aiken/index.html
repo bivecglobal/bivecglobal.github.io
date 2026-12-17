@@ -367,6 +367,7 @@
       <div class="btn-row">
         <button type="button" class="btn" onclick="copyText('apaOut')">Copiar párrafo APA 7</button>
         <button type="button" class="btn btn-soft" onclick="copyTsvTable()">Copiar tabla para Word / Excel</button>
+        <button type="button" class="btn btn-soft" onclick="downloadAikenExcel()">Descargar plantilla Excel (.csv) ↓</button>
         <span id="stMsg" class="st-msg" role="status"></span>
       </div>
 
@@ -385,6 +386,11 @@
     <div class="formula-box">V = (X̄ − l) / (h − l) &nbsp;&nbsp;|&nbsp;&nbsp; IC 95 % (Penfield &amp; Giacobbi, 2004): [L, U] con z = 1,96 y k = h − l</div>
 
     <p>Donde <em>X̄</em> es el promedio de las calificaciones de los <em>n</em> jueces en un ítem, <em>l</em> el puntaje mínimo de la rúbrica (por ejemplo, 1 en escala 1–4 o 0 en escala 0–3) y <em>h</em> el puntaje máximo. A diferencia de calculadoras básicas que solo muestran el valor puntual, los tribunales universitarios y revistas psicométricas actuales (Merino-Soto &amp; Livia, 2009) exigen reportar el <strong>intervalo de confianza asimétrico al 95 %</strong> porque respeta los límites [0, 1] incluso cuando todos los jueces califican con la nota máxima.</p>
+
+    <h2>Fórmula de la V de Aiken en Excel (lista para copiar) y comparativa con Lawshe / I-CVI</h2>
+    <p>Para calcular la <strong>V de Aiken en Excel</strong> con 5 jueces en las celdas <code>B2:F2</code>, colocando el mínimo de escala (<code>l</code>) en <code>$H$1</code> y el máximo (<code>h</code>) en <code>$H$2</code>, copia cualquiera de estas dos fórmulas equivalentes:</p>
+    <div class="formula-box">=(PROMEDIO(B2:F2)-$H$1)/($H$2-$H$1)<br>=(SUMA(B2:F2)-(CONTAR(B2:F2)*$H$1))/(CONTAR(B2:F2)*($H$2-$H$1))</div>
+    <p><strong>V de Aiken vs. CVR de Lawshe vs. I-CVI:</strong> usa <strong>V de Aiken</strong> cuando tus jueces califiquen en escala ordinal politómica (1–4, 1–5 o 0–3) y necesites IC 95 %; usa <strong>CVR de Lawshe</strong> para rúbricas de 3 categorías (<em>Esencial / Útil / No necesario</em>) o <strong>I-CVI</strong> para dicotomizar puntuaciones 3–4 frente a 1–2 en enfermería y salud.</p>
 
     <h3>Tabla de criterios de decisión para validez de contenido</h3>
     <div class="guide-tbl-wrap">
@@ -500,7 +506,26 @@ function loadExample() {
   document.getElementById("inMin").value = "1";
   document.getElementById("inMax").value = "4";
   document.getElementById("inMatrix").value = "Ítem 1\t4\t4\t4\t3\t4\nÍtem 2\t4\t4\t4\t4\t4\nÍtem 3\t3\t4\t3\t4\t3\nÍtem 4\t2\t3\t2\t3\t2\nÍtem 5\t4\t3\t4\t4\t4\nÍtem 6\t4\t4\t3\t4\t4";
-  calcAiken();
+  function downloadAikenExcel() {
+  var l = document.getElementById("inMin").value || "1";
+  var h = document.getElementById("inMax").value || "4";
+  var lines = [
+    "Item;Juez_1;Juez_2;Juez_3;Juez_4;Juez_5;Media;V_Aiken;Min_l;Max_h",
+    "Item 1;4;4;4;3;4;=PROMEDIO(B2:F2);=(G2-$I$2)/($J$2-$I$2);" + l + ";" + h,
+    "Item 2;4;3;4;4;4;=PROMEDIO(B3:F3);=(G3-$I$2)/($J$2-$I$2);;",
+    "Item 3;3;3;2;3;4;=PROMEDIO(B4:F4);=(G4-$I$2)/($J$2-$I$2);;",
+    "Item 4;4;4;4;4;4;=PROMEDIO(B5:F5);=(G5-$I$2)/($J$2-$I$2);;",
+    "Item 5;3;4;4;3;4;=PROMEDIO(B6:F6);=(G6-$I$2)/($J$2-$I$2);;"
+  ];
+  var blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "Plantilla_V_de_Aiken_BIVEC.csv";
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  showMsg("✓ Plantilla Excel (.csv con fórmulas) descargada");
+}
+calcAiken();
 }
 function calcAiken() {
   var l = parseFloat(document.getElementById("inMin").value);
@@ -576,7 +601,7 @@ function calcAiken() {
   }).join("");
 
   var apa = "Validez de contenido (Juicio de expertos)\n"
-    + "La validez basada en el contenido fue evaluada por " + maxJudges + " jueces expertos sobre una escala ordinal de " + l + " a " + h + " puntos, aplicando el coeficiente V de Aiken (1985) y sus intervalos de confianza asimétricos al 95 % según el método de Penfield y Giacobbi (2004). "
+    + "La validez basada en el contenido fue evaluada por " + maxJudges + " jueces expertos sobre una escala ordinal de " + l + " a " + h + " puntos, aplicando el coeficiente V de Aiken (1985) y sus intervalos de confianza asimétricos al 95 % según el método de Penfield y Giacobbi (2004), calculados mediante BIVEC Open Lab (https://somosbivec.com/herramientas/v-de-aiken/). "
     + "El conjunto de " + rows.length + " ítems obtuvo una validez global promedio de V = " + fmt(meanV) + " (rango: " + fmt(minV) + " a " + fmt(maxV) + "), cumpliendo " + passN + " de " + rows.length + " ítems con el criterio mínimo establecido (V ≥ " + fmt(cut) + ")."
     + "\n\nReferencias:\nAiken, L. R. (1985). Three coefficients for analyzing the reliability and validity of ratings. Educational and Psychological Measurement, 45(1), 131–142.\nPenfield, R. D., & Giacobbi, P. R. (2004). Applying a score confidence interval to Aiken's item content-relevance index. Measurement in Physical Education and Exercise Science, 8(4), 213–225.";
   document.getElementById("apaOut").textContent = apa;
@@ -601,6 +626,25 @@ function copyTsvTable() {
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(tsv).then(function () { showMsg("✓ Tabla copiada (pégala en Word/Excel)"); });
   }
+}
+function downloadAikenExcel() {
+  var l = document.getElementById("inMin").value || "1";
+  var h = document.getElementById("inMax").value || "4";
+  var lines = [
+    "Item;Juez_1;Juez_2;Juez_3;Juez_4;Juez_5;Media;V_Aiken;Min_l;Max_h",
+    "Item 1;4;4;4;3;4;=PROMEDIO(B2:F2);=(G2-$I$2)/($J$2-$I$2);" + l + ";" + h,
+    "Item 2;4;3;4;4;4;=PROMEDIO(B3:F3);=(G3-$I$2)/($J$2-$I$2);;",
+    "Item 3;3;3;2;3;4;=PROMEDIO(B4:F4);=(G4-$I$2)/($J$2-$I$2);;",
+    "Item 4;4;4;4;4;4;=PROMEDIO(B5:F5);=(G5-$I$2)/($J$2-$I$2);;",
+    "Item 5;3;4;4;3;4;=PROMEDIO(B6:F6);=(G6-$I$2)/($J$2-$I$2);;"
+  ];
+  var blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "Plantilla_V_de_Aiken_BIVEC.csv";
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  showMsg("✓ Plantilla Excel (.csv con fórmulas) descargada");
 }
 calcAiken();
 </script>

@@ -340,13 +340,40 @@
   </div>
 
   <section class="bridge">
-    <h3>Aplica PHQ-9, PHQ-8 o GAD-7 gratis ahora mismo</h3>
-    <p>Sin registro ni licencias comerciales: aplicación online 1 pregunta por pantalla, protocolo de seguridad en Ítem 9, informe PDF A4 editable y descarga limpia para SPSS, Jamovi o R.</p>
+    <h3>Justificación metodológica lista para copiar (Capítulo III · APA 7)</h3>
+    <p>Elige qué decisión metodológica necesitas sustentar ante tu jurado o comité de ética (CEISH / DSpace) y copia el párrafo redactado con referencias verificadas:</p>
+    <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.85rem;">
+      <button type="button" class="btn btn-soft" onclick="setJustif('phq_bdi', this)" style="height:36px;font-size:0.8rem;">Justificar PHQ-9 frente a BDI-II</button>
+      <button type="button" class="btn btn-soft" onclick="setJustif('gad_bai', this)" style="height:36px;font-size:0.8rem;">Justificar GAD-7 frente a BAI</button>
+      <button type="button" class="btn btn-soft" onclick="setJustif('ads_dass', this)" style="height:36px;font-size:0.8rem;">Justificar PHQ-9/GAD-7 frente a DASS-21</button>
+    </div>
+    <div id="justifOut" style="background:#fff;border:1px solid rgba(15,118,110,0.28);border-radius:10px;padding:0.9rem 1rem;font-size:0.84rem;color:#0F172A;line-height:1.62;margin-bottom:0.85rem;">Se seleccionó el Patient Health Questionnaire-9 (PHQ-9; Kroenke et al., 2001) frente al Inventario de Depresión de Beck (BDI-II; Beck et al., 1996) por cuatro criterios metodológicos y éticos: (1) operacionaliza de forma directa los nueve criterios diagnósticos de episodio depresivo mayor del DSM-5 en 9 ítems breves, (2) ofrece equivalencia métrica documentada con PROMIS y BDI-II (Choi et al., 2014), (3) cuenta con autorización de uso libre sin regalías (Pfizer Inc., 2010), permitiendo anexar legalmente el instrumento en repositorios universitarios (DSpace) sin infringir derechos editoriales de Pearson, y (4) dispone de baremos hispanohablantes estratificados y alta consistencia interna (α &gt; 0,85).</div>
     <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
-      <a class="btn" href="/test-phq-gad-es/">Aplicar PHQ-9 y GAD-7 gratis →</a>
-      <a class="btn btn-soft" href="/phq-gad/calificar-excel-spss-r/">Ver sintaxis SPSS, Excel e Informe</a>
+      <button type="button" class="btn" onclick="copyJustif(this)">Copiar párrafo APA 7</button>
+      <a class="btn btn-soft" href="/test-phq-gad-es/">Aplicar PHQ-9 y GAD-7 gratis →</a>
+      <a class="btn btn-soft" href="/phq-9/pdf/">Descargar PHQ-9 PDF</a>
+      <a class="btn btn-soft" href="/gad-7/pdf/">Descargar GAD-7 PDF</a>
     </div>
   </section>
+  <script>
+  const JUSTIF_MAP = {
+    phq_bdi: "Se seleccionó el Patient Health Questionnaire-9 (PHQ-9; Kroenke et al., 2001) frente al Inventario de Depresión de Beck (BDI-II; Beck et al., 1996) por cuatro criterios metodológicos y éticos: (1) operacionaliza de forma directa los nueve criterios diagnósticos de episodio depresivo mayor del DSM-5 en 9 ítems breves, (2) ofrece equivalencia métrica documentada con PROMIS y BDI-II (Choi et al., 2014), (3) cuenta con autorización de uso libre sin regalías (Pfizer Inc., 2010), permitiendo anexar legalmente el instrumento en repositorios universitarios (DSpace) sin infringir derechos editoriales de Pearson, y (4) dispone de baremos hispanohablantes estratificados y alta consistencia interna (α > 0,85).",
+    gad_bai: "Se optó por la escala Generalized Anxiety Disorder-7 (GAD-7; Spitzer et al., 2006; adaptación española de García-Campayo et al., 2010) en lugar del Inventario de Ansiedad de Beck (BAI; Beck et al., 1988) debido a que el GAD-7 focaliza la ansiedad cognitiva y la preocupación incontrolable con menor sesgo por síntomas somáticos o médicos concurrentes, requiere menos de dos minutos de aplicación, dispone de evidencia metaanalítica robusta en los cortes ≥ 8 y ≥ 10 (Plummer et al., 2016) y es de uso libre sin licencia comercial (Pfizer Inc., 2010).",
+    ads_dass: "Se empleó la batería combinada PHQ-9 + GAD-7 y su índice compuesto PHQ-ADS (Kroenke et al., 2016) frente al DASS-21 (Lovibond & Lovibond, 1995) porque cubre la ventana temporal diagnóstica de dos semanas exigida por el DSM-5/CIE-11 (en lugar de 7 días), incluye valoración explícita de deterioro funcional y riesgo en el Ítem 9 (o su variante ética PHQ-8 en encuestas anónimas; Wu et al., 2020) y dispone de umbrales clínicos validados de cambio fiable (RCI) y diferencia mínima clínicamente importante (MCID)."
+  };
+  function setJustif(k, btn) {
+    const el = document.getElementById("justifOut");
+    if (el && JUSTIF_MAP[k]) el.textContent = JUSTIF_MAP[k];
+  }
+  function copyJustif(btn) {
+    const el = document.getElementById("justifOut");
+    if (!el) return;
+    navigator.clipboard.writeText(el.textContent).then(() => {
+      const prev = btn.textContent; btn.textContent = "Párrafo copiado ✓";
+      setTimeout(() => btn.textContent = prev, 1800);
+    });
+  }
+  </script>
 
   <h2>Preguntas frecuentes</h2>
   <div class="faq-list">
@@ -367,8 +394,9 @@
   <h2>Guías relacionadas del cluster clínico</h2>
   <div class="silo-links">
     <a class="silo-card" href="/phq-gad/"><strong>Cómo interpretar PHQ-9 y GAD-7 juntos →</strong><span>Matriz 2×2 de comorbilidad, escala PHQ-ADS y baremos por país.</span></a>
-    <a class="silo-card" href="/phq-9/"><strong>Guía completa del PHQ-9 (Depresión) →</strong><span>9 criterios DSM-5, PHQ-8, protocolo Ítem 9 y validaciones hispanas.</span></a>
-    <a class="silo-card" href="/gad-7/"><strong>Guía completa del GAD-7 (Ansiedad) →</strong><span>Corte ≥ 8 vs ≥ 10, versión GAD-2 y calculadora PROMIS Anxiety T.</span></a>
+    <a class="silo-card" href="/phq-9/pdf/"><strong>Descargar PHQ-9 en PDF Gratis →</strong><span>Cuadernillo imprimible 9 ítems, calificador y cortes oficiales.</span></a>
+    <a class="silo-card" href="/gad-7/pdf/"><strong>Descargar GAD-7 en PDF Gratis →</strong><span>Cuadernillo imprimible 7 ítems, GAD-2 y calificador instantáneo.</span></a>
+    <a class="silo-card" href="/phq-gad/calificar-excel-spss-r/"><strong>Calificar en Excel, SPSS, R e Informe →</strong><span>Plantilla Excel automatizada, sintaxis y modelo de informe clínico.</span></a>
   </div>
 </main>
 

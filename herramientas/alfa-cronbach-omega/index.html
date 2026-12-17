@@ -367,6 +367,18 @@
     </section>
   </div>
 
+  <section class="card" style="margin-top:1.35rem;" aria-label="Calculadora Omega de McDonald y AVE desde cargas factoriales AFC">
+    <h2>Modo AFC: Calcular Omega de McDonald (ω) y AVE desde cargas factoriales (λ)</h2>
+    <p style="font-size:0.86rem;color:var(--muted);margin:0 0 0.7rem;">Si ya ejecutaste un Análisis Factorial Confirmatorio (AFC en Jamovi, JASP, R/lavaan o AMOS), pega tus cargas factoriales estandarizadas (una por línea o separadas por coma) para obtener <strong>ω de McDonald</strong> y la <strong>Varianza Media Extraída (AVE)</strong> al instante:</p>
+    <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:0.9rem;align-items:start;">
+      <textarea id="afcLoads" rows="3" style="width:100%;padding:0.65rem 0.8rem;border:1px solid var(--line-strong);border-radius:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:0.84rem;" oninput="calcAfcOmega()">0.78, 0.82, 0.74, 0.69, 0.85</textarea>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;">
+        <div class="kpi"><span>Omega AFC (ω)</span><strong id="kAfcOmega">0,884</strong></div>
+        <div class="kpi"><span>AVE (validez conv.)</span><strong id="kAfcAve">0,606</strong></div>
+      </div>
+    </div>
+  </section>
+
   <article class="info-sec">
     <h2>Guía técnica: cómo interpretar Alfa de Cronbach (α) y Omega de McDonald (ω) en tu tesis</h2>
     <p>La <strong>consistencia interna</strong> estima hasta qué punto los ítems de una escala o subescala miden de forma coherente el mismo constructo psicológico. Aunque el <strong>Alfa de Cronbach</strong> sigue siendo el coeficiente más pedido en tesis de grado, los estándares psicométricos contemporáneos (Dunn et al., 2014; McNeish, 2018; Ventura-León y Caycho-Rodríguez, 2017) recomiendan reportar el <strong>Omega de McDonald (ω)</strong> en conjunto con α.</p>
@@ -389,10 +401,11 @@
       </table>
     </div>
 
-    <h3>¿Por qué sale Alfa de Cronbach negativo y cómo corregirlo en 1 minuto?</h3>
-    <p>Cuando un instrumento incluye afirmaciones redactadas en sentido contrario (por ejemplo, en el Big Five: <em>«Rara vez me siento triste»</em> frente a <em>«A menudo me siento triste»</em>), un puntaje alto significa lo opuesto. Si calculas α sin recodificar esas columnas, su correlación con el total (<em>r ítem-total corregida</em>) será negativa y hundirá el coeficiente incluso por debajo de cero.</p>
+    <h2>¿Por qué sale un Alfa de Cronbach negativo y cómo solucionarlo en SPSS y Excel?</h2>
+    <p>Un <strong>Alfa de Cronbach negativo</strong> ocurre cuando existen ítems redactados en sentido inverso que no fueron recodificados antes de calcular la fiabilidad (o al mezclar subescalas opuestas), provocando varianza total menor que la suma de las varianzas individuales. Para corregirlo, invierte los ítems negativos y verifica que toda correlación ítem-total sea positiva.</p>
     <ul>
-      <li><strong>Fórmula universal de inversión (Excel / Sheets):</strong> <code>= (Máximo + Mínimo) - Celda</code>. En una escala Likert de 1 a 5 usa <code>= 6 - B2</code>; en escalas de 0 a 3 usa <code>= 3 - B2</code>.</li>
+      <li><strong>Fórmula de inversión en Excel / Sheets:</strong> <code>=(Máximo + Mínimo) - B2</code> (en Likert 1–5 usa <code>=6-B2</code>; en 0–3 usa <code>=3-B2</code>).</li>
+      <li><strong>Fórmula de Alfa de Cronbach en Excel:</strong> calcula la varianza de cada columna con <code>=VAR.S(B2:B51)</code>, súmalas, calcula la varianza de la columna Total con <code>=VAR.S(G2:G51)</code> y aplica <code>=(k/(k-1))*(1-(SumaVarItems/VarTotal))</code>.</li>
       <li><strong>Regla de oro de la columna <em>r ítem-total</em>:</strong> si un ítem presenta <em>r &lt; 0,00</em>, casi seguro es un ítem inverso sin recodificar; si presenta <em>r</em> entre 0,00 y 0,20 y al eliminarlo α sube notoriamente, evalúa depurarlo o revisarlo en el piloto.</li>
     </ul>
 
@@ -488,13 +501,43 @@ var _lastRelItems = [];
 function fmt(n, d) { return Number(n).toFixed(d == null ? 3 : d).replace(".", ","); }
 function loadReverseDemo() {
   document.getElementById("inData").value = "P1\tP2\tP3_Inverso\tP4\tP5\n5\t4\t1\t5\t5\n4\t4\t2\t4\t4\n2\t2\t4\t2\t2\n3\t3\t3\t3\t3\n5\t5\t1\t5\t4\n1\t2\t5\t1\t2\n4\t3\t2\t4\t4\n2\t1\t5\t2\t1\n5\t4\t1\t5\t4\n3\t3\t3\t2\t3";
-  calcRel();
+  function calcAfcOmega() {
+  var raw = (document.getElementById("afcLoads") || {}).value || "";
+  var vals = raw.split(/[\s,;]+/).map(function (s) { return parseFloat(s.replace(",", ".")); }).filter(function (x) { return Number.isFinite(x) && Math.abs(x) <= 1; });
+  var oEl = document.getElementById("kAfcOmega"), aEl = document.getElementById("kAfcAve");
+  if (!oEl || !aEl) return;
+  if (vals.length < 2) { oEl.textContent = "—"; aEl.textContent = "—"; return; }
+  var sumL = vals.reduce(function (a, x) { return a + x; }, 0);
+  var sumErr = vals.reduce(function (a, x) { return a + Math.max(0, 1 - x * x); }, 0);
+  var sumL2 = vals.reduce(function (a, x) { return a + x * x; }, 0);
+  var omega = (sumL * sumL) / ((sumL * sumL) + sumErr);
+  var ave = sumL2 / vals.length;
+  oEl.textContent = fmt(omega, 3);
+  aEl.textContent = fmt(ave, 3);
+}
+calcRel();
+calcAfcOmega();
 }
 function loadCsvFile(input) {
   var f = input.files && input.files[0];
   if (!f) return;
   var r = new FileReader();
-  r.onload = function () { document.getElementById("inData").value = String(r.result || ""); calcRel(); };
+  r.onload = function () { document.getElementById("inData").value = String(r.result || ""); function calcAfcOmega() {
+  var raw = (document.getElementById("afcLoads") || {}).value || "";
+  var vals = raw.split(/[\s,;]+/).map(function (s) { return parseFloat(s.replace(",", ".")); }).filter(function (x) { return Number.isFinite(x) && Math.abs(x) <= 1; });
+  var oEl = document.getElementById("kAfcOmega"), aEl = document.getElementById("kAfcAve");
+  if (!oEl || !aEl) return;
+  if (vals.length < 2) { oEl.textContent = "—"; aEl.textContent = "—"; return; }
+  var sumL = vals.reduce(function (a, x) { return a + x; }, 0);
+  var sumErr = vals.reduce(function (a, x) { return a + Math.max(0, 1 - x * x); }, 0);
+  var sumL2 = vals.reduce(function (a, x) { return a + x * x; }, 0);
+  var omega = (sumL * sumL) / ((sumL * sumL) + sumErr);
+  var ave = sumL2 / vals.length;
+  oEl.textContent = fmt(omega, 3);
+  aEl.textContent = fmt(ave, 3);
+}
+calcRel();
+calcAfcOmega(); };
   r.readAsText(f);
 }
 function parseMatrix(raw) {
@@ -648,7 +691,7 @@ function calcRel() {
   var qual = alpha >= 0.90 ? "excelente" : (alpha >= 0.80 ? "buena" : (alpha >= 0.70 ? "aceptable" : "baja (revisar ítems)"));
   document.getElementById("apaRel").textContent = "Confiabilidad por consistencia interna\n"
     + "En la muestra analizada (n = " + n + ", " + k + " ítems), la escala mostró una consistencia interna " + qual
-    + " con un coeficiente alfa de Cronbach de α = " + fmt(alpha, 3) + " y un coeficiente omega total de McDonald de ω = " + fmt(omega, 3) + "."
+    + " con un coeficiente alfa de Cronbach de α = " + fmt(alpha, 3) + " y un coeficiente omega total de McDonald de ω = " + fmt(omega, 3) + " (calculados mediante BIVEC Open Lab, https://somosbivec.com/herramientas/alfa-cronbach-omega/)."
     + (negItems.length ? " Nota metodológica: se detectaron correlaciones ítem-total negativas en " + negItems.join(", ") + ", por lo que se recomienda verificar la inversión de ítems antes del reporte definitivo." : "");
 }
 function showRelMsg(t) { var el = document.getElementById("relMsg"); el.textContent = t; setTimeout(function () { el.textContent = ""; }, 2200); }
@@ -663,7 +706,22 @@ function copyTsvRel() {
   }).join("\n");
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(tsv).then(function () { showRelMsg("✓ Tabla copiada para Word/Excel"); });
 }
+function calcAfcOmega() {
+  var raw = (document.getElementById("afcLoads") || {}).value || "";
+  var vals = raw.split(/[\s,;]+/).map(function (s) { return parseFloat(s.replace(",", ".")); }).filter(function (x) { return Number.isFinite(x) && Math.abs(x) <= 1; });
+  var oEl = document.getElementById("kAfcOmega"), aEl = document.getElementById("kAfcAve");
+  if (!oEl || !aEl) return;
+  if (vals.length < 2) { oEl.textContent = "—"; aEl.textContent = "—"; return; }
+  var sumL = vals.reduce(function (a, x) { return a + x; }, 0);
+  var sumErr = vals.reduce(function (a, x) { return a + Math.max(0, 1 - x * x); }, 0);
+  var sumL2 = vals.reduce(function (a, x) { return a + x * x; }, 0);
+  var omega = (sumL * sumL) / ((sumL * sumL) + sumErr);
+  var ave = sumL2 / vals.length;
+  oEl.textContent = fmt(omega, 3);
+  aEl.textContent = fmt(ave, 3);
+}
 calcRel();
+calcAfcOmega();
 </script>
 </body>
 </html>

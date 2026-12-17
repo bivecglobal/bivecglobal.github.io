@@ -381,12 +381,12 @@
   </div>
 
   <article class="info-sec">
-    <h2>Guía metodológica: fórmula de Cochran y cómo justificar tu muestra en APA 7</h2>
-    <p>Para justificar el número de participantes ante un jurado de tesis o comité de ética (CEISH), esta herramienta aplica la fórmula clásica de <strong>Cochran (1977)</strong> para proporciones en población infinita y su corrección exacta para población finita, redondeando siempre hacia el entero superior para nunca quedar por debajo de la precisión declarada.</p>
+    <h2>Guía metodológica: fórmula de Cochran y Hernández-Sampieri para población finita e infinita</h2>
+    <p>Para justificar el tamaño de muestra ante un jurado de tesis o comité de ética (CEISH), esta herramienta aplica la fórmula estándar de <strong>Cochran (1977)</strong> —recogida en los textos clásicos de metodología en español como <strong>Hernández-Sampieri y Mendoza (2018)</strong>— tanto para <strong>población infinita</strong> como para <strong>población finita</strong>, redondeando siempre hacia el entero superior para nunca quedar por debajo de la precisión declarada.</p>
 
     <div class="formula-box">Infinita: n₀ = (Z² · p · q) / e² &nbsp;&nbsp;|&nbsp;&nbsp; Finita: n = n₀ / [1 + (n₀ − 1) / N] &nbsp;&nbsp;|&nbsp;&nbsp; Con pérdida (r): n_adj = ⌈n / (1 − r)⌉</div>
 
-    <h3>Tabla rápida de referencia (95 % de confianza, p = 0,50)</h3>
+    <h2>Tabla rápida de tamaño de muestra (población finita e infinita, 95 % / 5 %)</h2>
     <div class="guide-tbl-wrap">
       <table class="guide-tbl">
         <thead><tr><th>Tamaño de población (N)</th><th>Margen e = 5 %</th><th>Con +15 % pérdida online</th><th>Margen e = 3 %</th></tr></thead>
@@ -475,11 +475,11 @@ function recalc() {
     : "";
 
   var apa = "Participantes y tamaño muestral\n"
-    + "El tamaño muestral se determinó mediante la fórmula de Cochran (1977) para " + popTxt
+    + "El tamaño muestral se determinó mediante la fórmula de Cochran (1977; cf. Hernández-Sampieri y Mendoza, 2018) para " + popTxt
     + ", asumiendo un nivel de confianza del " + confPct + " % (Z = " + Z.toString().replace(".", ",")
     + "), un margen de error máximo del " + ePct + " % y una proporción esperada conservadora de p = " + (p.toFixed(2).replace(".", ","))
-    + " (" + pPct + " %), lo que arrojó un mínimo requerido de n = " + nBase.toLocaleString("es-ES") + " participantes." + lossTxt
-    + "\n\nReferencia: Cochran, W. G. (1977). Sampling techniques (3rd ed.). John Wiley & Sons.";
+    + " (" + pPct + " %), lo que arrojó un mínimo requerido de n = " + nBase.toLocaleString("es-ES") + " participantes (calculado con BIVEC Open Lab, https://somosbivec.com/herramientas/tamano-muestral-tesis/)." + lossTxt
+    + "\n\nReferencias:\nCochran, W. G. (1977). Sampling techniques (3rd ed.). John Wiley & Sons.\nHernández-Sampieri, R., & Mendoza, C. (2018). Metodología de la investigación: Las rutas cuantitativa, cualitativa y mixta. McGraw-Hill.";
   document.getElementById("apaOut").textContent = apa;
 
   var bridge = document.getElementById("bivecBridge");
