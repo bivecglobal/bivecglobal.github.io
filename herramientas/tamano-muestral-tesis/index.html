@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Calculadora de Tamaño de Muestra para Tesis Gratis (APA 7) | BIVEC</title>
+  <meta name="description" content="Calcula gratis el tamaño de muestra para tu tesis (población finita o infinita, fórmula de Cochran) con ajuste por pérdida y párrafo listo para copiar en normas APA 7." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://somosbivec.com/herramientas/tamano-muestral-tesis/" />
+  <link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/tamano-muestral-tesis/" />
+  <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/tamano-muestral-tesis/" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BIVEC Open Lab" />
+  <meta property="og:title" content="Calculadora de Tamaño de Muestra para Tesis Gratis (con párrafo APA 7)" />
+  <meta property="og:description" content="Calcula n para población finita o infinita (Cochran), ajusta por tasa de no respuesta y copia la redacción exacta para el capítulo de Metodología de tu tesis." />
+  <meta property="og:url" content="https://somosbivec.com/herramientas/tamano-muestral-tesis/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Calculadora de Tamaño de Muestra para Tesis (APA 7) — BIVEC Open Lab",
+    "url": "https://somosbivec.com/herramientas/tamano-muestral-tesis/",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "es",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "publisher": { "@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/" }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261217p0" />
+  <script src="/shared/bivec-chrome.js?v=20261217p0" defer></script>
+  <style>
+    :root {
+      --bg:#FFFFFF; --surface:#FFFFFF; --subtle:#F8FAFC; --ink:#0F172A; --muted:#475569; --muted-2:#64748B;
+      --brand:#142B47; --brand-hover:#0F2138; --brand-soft:#EEF3F9; --ok:#0F766E; --ok-soft:#ECFDF5;
+      --line:#E2E8F0; --line-strong:#CBD5E1; --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    }
+    *, *::before, *::after { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); -webkit-font-smoothing:antialiased; line-height:1.58; }
+    a { color:inherit; text-decoration:none; }
+    main { max-width:920px; margin:0 auto; padding:2.8rem 1.25rem 4.5rem; }
+    .eyebrow { display:inline-flex; align-items:center; gap:0.45rem; font-size:0.78rem; font-weight:600; color:var(--brand); background:var(--brand-soft); border:1px solid #D6E2F0; padding:0.28rem 0.78rem; border-radius:999px; margin-bottom:1rem; }
+    h1 { font-size:clamp(1.75rem, 3.6vw, 2.35rem); font-weight:700; letter-spacing:-0.03em; line-height:1.14; margin:0 0 0.7rem; }
+    .lead { font-size:0.98rem; color:var(--muted); max-width:64ch; margin:0 0 1.75rem; }
+    .calc-grid { display:grid; grid-template-columns:1.05fr 0.95fr; gap:1.25rem; align-items:start; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:15px; padding:1.4rem; box-shadow:0 1px 2px rgba(15,23,42,0.03); }
+    .card h2 { font-size:1.02rem; font-weight:600; margin:0 0 0.9rem; letter-spacing:-0.015em; }
+    .field { margin-bottom:0.95rem; }
+    .field label { display:block; font-size:0.82rem; font-weight:600; color:var(--ink); margin-bottom:0.35rem; }
+    .field small { display:block; font-size:0.75rem; color:var(--muted-2); margin-top:0.24rem; }
+    .field input, .field select { width:100%; height:42px; padding:0 0.8rem; border:1px solid var(--line-strong); border-radius:9px; font:inherit; font-size:16px; color:var(--ink); background:#fff; }
+    .pill-row { display:flex; flex-wrap:wrap; gap:0.4rem; }
+    .pill { height:36px; padding:0 0.8rem; border-radius:9px; border:1px solid var(--line-strong); background:#fff; color:var(--muted); font:inherit; font-size:0.82rem; font-weight:600; cursor:pointer; }
+    .pill.active { background:var(--brand); border-color:var(--brand); color:#fff; }
+    .res-hero { background:var(--subtle); border:1px solid var(--line); border-radius:12px; padding:1.15rem; text-align:center; margin-bottom:1rem; }
+    .res-lbl { font-size:0.76rem; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted-2); }
+    .res-num { font-size:2.6rem; font-weight:700; color:var(--brand); letter-spacing:-0.03em; line-height:1.1; margin:0.25rem 0; font-variant-numeric:tabular-nums; }
+    .res-sub { font-size:0.82rem; color:var(--muted); }
+    .apa-box { background:#F8FAFC; border:1px solid var(--line); border-left:3px solid var(--brand); border-radius:10px; padding:0.95rem 1rem; font-size:0.84rem; color:#1E293B; line-height:1.6; white-space:pre-wrap; margin-bottom:0.8rem; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:0.55rem; align-items:center; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:0.4rem; height:40px; padding:0 1rem; border-radius:9px; border:1px solid var(--brand); background:var(--brand); color:#fff; font:inherit; font-size:0.84rem; font-weight:600; cursor:pointer; }
+    .btn:hover { background:var(--brand-hover); }
+    .btn-soft { background:#fff; color:var(--brand); border-color:var(--line-strong); }
+    .btn-soft:hover { background:var(--subtle); border-color:var(--brand); }
+    .bridge { margin-top:1.1rem; padding:1rem 1.1rem; border-radius:12px; background:var(--ok-soft); border:1px solid rgba(15,118,110,0.22); font-size:0.84rem; color:#134E4A; line-height:1.52; }
+    .bridge strong { display:block; margin-bottom:0.25rem; color:#0F766E; }
+    .bridge a { display:inline-block; margin-top:0.55rem; font-weight:700; color:var(--brand); text-decoration:underline; text-underline-offset:2px; }
+    .info-sec { margin-top:2.2rem; padding-top:1.8rem; border-top:1px solid var(--line); }
+    .info-sec h2 { font-size:1.18rem; margin:0 0 0.65rem; }
+    .info-sec p { font-size:0.9rem; color:var(--muted); max-width:72ch; }
+    .status-msg { font-size:0.8rem; color:var(--ok); font-weight:600; }
+    @media (max-width:760px) { .calc-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<header id="siteHeader" class="bvc-hdr">
+  <div class="bvc-hdr-in">
+    <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio">
+      <span class="bvc-brand-p">BIVEC</span>
+      <span class="bvc-brand-a">Open Lab</span>
+    </a>
+    <nav class="bvc-nav" aria-label="Navegación principal">
+      <a class="bvc-nav-link" href="/evaluacion/">Tests</a>
+      <a class="bvc-nav-link" href="/tesis/">Para tesis</a>
+      <a class="bvc-nav-link" href="/colaborar/">Auditor Excel</a>
+      <a class="bvc-nav-link" href="/instituciones/#planes">Planes</a>
+    </nav>
+    <div class="bvc-actions">
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/">Iniciar sesión</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <span class="eyebrow">Herramienta gratuita · 100 % en tu navegador</span>
+  <h1>Calculadora de tamaño de muestra para tesis (APA 7)</h1>
+  <p class="lead">Calcula cuántos participantes necesitas para tu tesis o encuesta psicológica (población finita o infinita según Cochran), ajusta por pérdida muestral y copia el párrafo metodológico listo en normas APA 7.</p>
+
+  <div class="calc-grid">
+    <section class="card" aria-label="Parámetros muestrales">
+      <h2>1. Configura tu estudio</h2>
+      <div class="field">
+        <label>Tipo de población</label>
+        <div class="pill-row" id="popTypePills">
+          <button type="button" class="pill active" data-v="finite" onclick="setPopType('finite', this)">Población finita (conozco N)</button>
+          <button type="button" class="pill" data-v="infinite" onclick="setPopType('infinite', this)">Población infinita / desconocida</button>
+        </div>
+      </div>
+
+      <div class="field" id="fieldPopN">
+        <label for="inN">Tamaño de la población (N)</label>
+        <input id="inN" type="number" min="10" max="100000000" value="400" oninput="recalc()" />
+        <small>Ej. total de estudiantes de una facultad, colegio o trabajadores de una empresa.</small>
+      </div>
+
+      <div class="field">
+        <label for="inConf">Nivel de confianza (1 − α)</label>
+        <select id="inConf" onchange="recalc()">
+          <option value="1.645|90">90 % (Z = 1,645)</option>
+          <option value="1.96|95" selected>95 % (Z = 1,96 · estándar en tesis)</option>
+          <option value="2.576|99">99 % (Z = 2,576 · alta precisión)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="inErr">Margen de error máximo aceptable (e)</label>
+        <select id="inErr" onchange="recalc()">
+          <option value="0.03">3 % (alta precisión)</option>
+          <option value="0.05" selected>5 % (estándar universitario)</option>
+          <option value="0.07">7 % (estudio exploratorio)</option>
+          <option value="0.10">10 % (piloto breve)</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="inP">Proporción esperada (p)</label>
+        <select id="inP" onchange="recalc()">
+          <option value="0.5" selected>50 % (p = 0,5 · máxima varianza recomendada)</option>
+          <option value="0.3">30 % (p = 0,3)</option>
+          <option value="0.2">20 % (p = 0,2)</option>
+        </select>
+      </div>
+
+      <div class="field" style="margin-bottom:0;">
+        <label for="inLoss">Ajuste opcional por pérdida o respuestas incompletas</label>
+        <select id="inLoss" onchange="recalc()">
+          <option value="0" selected>Sin ajuste (0 %)</option>
+          <option value="0.10">+10 % de margen de seguridad</option>
+          <option value="0.15">+15 % recomendado en encuestas online</option>
+          <option value="0.20">+20 % de margen de seguridad</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Resultado y redacción APA 7">
+      <h2>2. Resultado y redacción para tu tesis</h2>
+      <div class="res-hero">
+        <div class="res-lbl">Tamaño de muestra recomendado</div>
+        <div id="outN" class="res-num">197</div>
+        <div id="outSub" class="res-sub">participantes mínimos (fórmula de Cochran para N = 400)</div>
+      </div>
+
+      <div id="apaOut" class="apa-box"></div>
+      <div class="btn-row">
+        <button type="button" class="btn" onclick="copyApa()">Copiar párrafo APA 7</button>
+        <a class="btn btn-soft" href="/tesis/">Generador CEISH y referencias →</a>
+        <span id="copySt" class="status-msg" role="status"></span>
+      </div>
+
+      <div id="bivecBridge" class="bridge"></div>
+    </section>
+  </div>
+
+  <section class="info-sec">
+    <h2>¿Qué fórmula utiliza esta calculadora?</h2>
+    <p>Se aplica la fórmula clásica de <strong>Cochran (1977)</strong> para proporciones en población infinita (<em>n₀ = Z² · p · (1 − p) / e²</em>) y su corrección exacta para población finita (<em>n = n₀ / [1 + (n₀ − 1) / N]</em>), redondeada siempre hacia arriba al entero superior. Cuando se incluye ajuste por tasa de pérdida (<em>r</em>), se aplica <em>n_ajustado = ⌈n / (1 − r)⌉</em>.</p>
+    <p style="margin-top:0.65rem;"><strong>Siguiente paso recomendado:</strong> Si vas a aplicar instrumentos psicológicos validados (Big Five, PHQ-9, GAD-7) evita transcribirlos manualmente a Google Forms; crea un enlace único en <a href="/app/" style="color:var(--brand);font-weight:600;text-decoration:underline;">BIVEC Open Lab</a> y descarga tu Excel ya invertido y calificado para SPSS o Jamovi.</p>
+  </section>
+</main>
+
+<script>
+var _popType = "finite";
+function setPopType(t, btn) {
+  _popType = t;
+  document.querySelectorAll("#popTypePills .pill").forEach(function (b) { b.classList.toggle("active", b === btn); });
+  document.getElementById("fieldPopN").style.display = (t === "finite") ? "block" : "none";
+  recalc();
+}
+function recalc() {
+  var N = Math.max(10, parseInt(document.getElementById("inN").value || "400", 10) || 400);
+  var confParts = (document.getElementById("inConf").value || "1.96|95").split("|");
+  var Z = parseFloat(confParts[0]);
+  var confPct = confParts[1];
+  var e = parseFloat(document.getElementById("inErr").value || "0.05");
+  var p = parseFloat(document.getElementById("inP").value || "0.5");
+  var loss = parseFloat(document.getElementById("inLoss").value || "0");
+
+  var n0 = (Z * Z * p * (1 - p)) / (e * e);
+  var nBase = (_popType === "finite") ? Math.ceil(n0 / (1 + (n0 - 1) / N)) : Math.ceil(n0);
+  var nFinal = loss > 0 ? Math.ceil(nBase / (1 - loss)) : nBase;
+
+  document.getElementById("outN").textContent = nFinal.toLocaleString("es-ES");
+  document.getElementById("outSub").textContent = loss > 0
+    ? "participantes (n base = " + nBase.toLocaleString("es-ES") + " + ajuste " + Math.round(loss * 100) + " % por pérdida)"
+    : (_popType === "finite"
+        ? "participantes mínimos (fórmula de Cochran para N = " + N.toLocaleString("es-ES") + ")"
+        : "participantes mínimos (fórmula de Cochran para población infinita)");
+
+  var ePct = Math.round(e * 100);
+  var pPct = Math.round(p * 100);
+  var popTxt = _popType === "finite"
+    ? "una población finita de N = " + N.toLocaleString("es-ES") + " sujetos"
+    : "una población infinita o de tamaño desconocido";
+  var lossTxt = loss > 0
+    ? " Considerando una tasa estimada de no respuesta o descarte por control de validez del " + Math.round(loss * 100) + " %, se estableció una meta operativa final de n = " + nFinal.toLocaleString("es-ES") + " participantes."
+    : "";
+
+  var apa = "Participantes y tamaño muestral\n"
+    + "El tamaño muestral se determinó mediante la fórmula de Cochran (1977) para " + popTxt
+    + ", asumiendo un nivel de confianza del " + confPct + " % (Z = " + Z.toString().replace(".", ",")
+    + "), un margen de error máximo del " + ePct + " % y una proporción esperada conservadora de p = " + (p.toFixed(2).replace(".", ","))
+    + " (" + pPct + " %), lo que arrojó un mínimo requerido de n = " + nBase.toLocaleString("es-ES") + " participantes." + lossTxt
+    + "\n\nReferencia: Cochran, W. G. (1977). Sampling techniques (3rd ed.). John Wiley & Sons.";
+  document.getElementById("apaOut").textContent = apa;
+
+  var bridge = document.getElementById("bivecBridge");
+  if (nFinal <= 200) {
+    bridge.innerHTML = "<strong>Tu muestra (n = " + nFinal.toLocaleString("es-ES") + ") entra 100 % gratis en BIVEC</strong>"
+      + "Puedes enviar un solo enlace por WhatsApp para hasta 200 participantes gratis, con consentimiento informado automático, control de respuestas al azar y Excel listo para SPSS o Jamovi."
+      + "<br><a href=\"/app/\">Crear enlace grupal gratis en Mi cuenta →</a>";
+  } else {
+    bridge.innerHTML = "<strong>Tu muestra (n = " + nFinal.toLocaleString("es-ES") + ") supera el cupo gratuito de 200</strong>"
+      + "Puedes recolectar hasta 500 participantes en un solo enlace con el Pase de Estudio ($29 pago único) o hasta 2.000 con BIVEC Pro, descargando Excel SPSS y todos los PDFs juntos."
+      + "<br><a href=\"/instituciones/#planes\">Ver planes y capacidades →</a>";
+  }
+}
+function copyApa() {
+  var txt = document.getElementById("apaOut").textContent;
+  var st = document.getElementById("copySt");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(function () {
+      st.textContent = "✓ Copiado";
+      setTimeout(function () { st.textContent = ""; }, 2200);
+    });
+  }
+}
+recalc();
+</script>
+</body>
+</html>

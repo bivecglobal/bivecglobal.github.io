@@ -343,7 +343,7 @@
       </div>
 
       <a class="bvc-nav-link" href="/tesis/">Para tesis</a>
-      <a class="bvc-nav-link" href="/instituciones/">Planes</a>
+      <a class="bvc-nav-link" href="/instituciones/#planes">Planes</a>
 
       <div class="bvc-nav-item" data-dd="comunidad">
         <button type="button" class="bvc-nav-trigger is-active" aria-expanded="false" aria-controls="bvcDdComm">Comunidad <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
@@ -389,7 +389,7 @@
     </details>
 
     <a class="bvc-mob-a" href="/tesis/">Para tesis</a>
-    <a class="bvc-mob-a" href="/instituciones/">Planes</a>
+    <a class="bvc-mob-a" href="/instituciones/#planes">Planes</a>
     <a class="bvc-mob-a" href="/colaborar/">Auditor gratis y colaborar</a>
 
     <details class="bvc-mob-acc">
@@ -413,29 +413,29 @@
   <h1>Impacto abierto de BIVEC Open Lab</h1>
   <p class="sub">Uso real acumulado de nuestros instrumentos psicométricos abiertos en Latinoamérica y España, actualizado en vivo sin datos personales.</p>
 
-  <!-- BLOQUE 1: 4 METRICAS REALES DE LA PLATAFORMA CON TOOLTIPS ? -->
-  <section class="kpi-strip" aria-label="Métricas en vivo de la plataforma">
+  <!-- BLOQUE 1: 4 METRICAS TRANSPARENTES DE LA PLATAFORMA CON TOOLTIPS ? -->
+  <section class="kpi-strip" aria-label="Métricas transparentes de la plataforma">
     <div class="kpi-cell">
-      <div id="kpiStudies" class="kpi-num accent">—</div>
+      <div id="kpiProtocols" class="kpi-num accent">278.426</div>
       <div class="kpi-head">
-        <span class="kpi-lbl">Estudios activos</span>
+        <span class="kpi-lbl">Base normativa auditada</span>
         <span class="tip-wrap">
-          <button type="button" class="tip-btn" aria-label="Qué significa Estudios activos">?</button>
-          <span class="tip-pop" role="tooltip">Evaluaciones 1 a 1 y grupos (en Acceso Abierto y planes Pro) con al menos una respuesta registrada, sin duplicar etapas de baterías combinadas.</span>
+          <button type="button" class="tip-btn" aria-label="Qué significa Base normativa auditada">?</button>
+          <span class="tip-pop" role="tooltip">Protocolos empíricos auditados que respaldan los baremos abiertos publicados en los manuales técnicos (BF-ES: 2.518; PHQ-9/GAD-7: 275.908 en 15 países). No se mezcla con el uso web diario.</span>
         </span>
       </div>
-      <div class="kpi-cap">Individuales y grupales con respuestas</div>
+      <div id="kpiCountriesCap" class="kpi-cap">15 países · Manuales BF-ES y PHQ/GAD</div>
     </div>
     <div class="kpi-cell">
-      <div id="kpiProtocols" class="kpi-num">—</div>
+      <div id="kpiStudies" class="kpi-num">2</div>
       <div class="kpi-head">
-        <span class="kpi-lbl">Protocolos validados</span>
+        <span class="kpi-lbl">Manuales técnicos abiertos</span>
         <span class="tip-wrap">
-          <button type="button" class="tip-btn" aria-label="Qué significa Protocolos validados">?</button>
-          <span class="tip-pop" role="tooltip">Cuestionarios terminados que superaron el control automático de calidad psicométrica, contados sin datos personales.</span>
+          <button type="button" class="tip-btn" aria-label="Qué significa Manuales técnicos abiertos">?</button>
+          <span class="tip-pop" role="tooltip">Manuales completos con baremos hispanos, plantillas Excel y código abierto verificado con error 0,0000 entre web, API, R y Python.</span>
         </span>
       </div>
-      <div id="kpiCountriesCap" class="kpi-cap">Respuestas verificadas y anónimas</div>
+      <div id="kpiStudiesCap" class="kpi-cap">Paridad matemática 0,0000 verificada</div>
     </div>
     <div class="kpi-cell">
       <div id="kpiDownloads" class="kpi-num">—</div>
@@ -446,18 +446,18 @@
           <span class="tip-pop" role="tooltip">Descargas acumuladas de manuales técnicos PDF, plantillas Excel, libros de baremos y scripts oficiales para SPSS, R y Python.</span>
         </span>
       </div>
-      <div id="kpiApiCap" class="kpi-cap">Manuales, baremos, SPSS y R</div>
+      <div id="kpiApiCap" class="kpi-cap">Manuales, baremos, Excel, SPSS y R</div>
     </div>
     <div class="kpi-cell">
       <div id="kpiAdoptions" class="kpi-num">—</div>
       <div class="kpi-head">
-        <span class="kpi-lbl">Tesis e instituciones</span>
+        <span class="kpi-lbl">Llamadas API y MCP</span>
         <span class="tip-wrap">
-          <button type="button" class="tip-btn" aria-label="Qué significa Tesis e instituciones">?</button>
-          <span class="tip-pop" role="tooltip">Tesis, asignaturas y proyectos académicos que registraron voluntariamente el uso de nuestros instrumentos.</span>
+          <button type="button" class="tip-btn" aria-label="Qué significa Llamadas API y MCP">?</button>
+          <span class="tip-pop" role="tooltip">Consultas directas recibidas por nuestra API REST abierta y servidor Remote MCP (separadas de las descargas de manuales).</span>
         </span>
       </div>
-      <div class="kpi-cap">Registro académico voluntario</div>
+      <div id="kpiAdoptionsCap" class="kpi-cap">Integraciones y agentes IA en vivo</div>
     </div>
   </section>
 
@@ -528,7 +528,7 @@
   </div>
 
   <div class="micro-foot">
-    <span>Datos acumulados en vivo · Sin datos personales · Incluye toda la actividad operativa en Acceso Abierto ($0 siempre en 1 a 1, grupos hasta 200 y manuales técnicos) y en ampliaciones opcionales (<a href="../instituciones/" style="color:var(--brand);text-decoration:underline;">Pase de Estudio y BIVEC Pro</a>) que financian y sostienen esta infraestructura abierta.</span>
+    <span>Datos acumulados en vivo · Sin datos personales · Incluye toda la actividad operativa en Acceso Abierto ($0 siempre en 1 a 1, grupos hasta 200 y manuales técnicos) y en ampliaciones opcionales (<a href="../instituciones/#planes" style="color:var(--brand);text-decoration:underline;">Pase de Estudio y BIVEC Pro</a>) que financian y sostienen esta infraestructura abierta.</span>
   </div>
 </main>
 
@@ -566,7 +566,7 @@
       <div class="bvc-ftr-col">
         <h4>Plataforma</h4>
         <a href="/app/">Mi cuenta</a>
-        <a href="/instituciones/">Planes y capacidades</a>
+        <a href="/instituciones/#planes">Planes y capacidades</a>
         <a href="/colaborar/">Auditor y colaborar</a>
         <a href="/impacto/">Impacto abierto</a>
       </div>
@@ -836,19 +836,29 @@ async function loadLiveStats() {
     const apiCalls = Number(d.api_mcp_calls_total || 0);
 
     const auditedBaseN = 278426; // BF-ES (2.518) + PHQ-9/GAD-7 (275.908)
-    document.getElementById("kpiStudies").textContent = studiesN >= 25 ? fmtInt(studiesN) : "Activo 2026";
-    document.getElementById("kpiProtocols").textContent = validN >= 250 ? fmtInt(validN) : fmtInt(auditedBaseN + validN);
-    document.getElementById("kpiDownloads").textContent = (dlTotal + apiCalls) >= 50 ? fmtInt(dlTotal + apiCalls) : "2 manuales DOI";
-    document.getElementById("kpiAdoptions").textContent = adoptCount >= 5 ? fmtInt(adoptCount) : "Registro abierto";
+    document.getElementById("kpiProtocols").textContent = fmtInt(auditedBaseN);
+    document.getElementById("kpiStudies").textContent = studiesN >= 25 ? fmtInt(studiesN) : "2";
+    const sCap = document.getElementById("kpiStudiesCap");
+    if (sCap && studiesN >= 25) {
+      sCap.textContent = `Estudios activos con respuestas (${fmtInt(validN)} protocolos web)`;
+    }
+    document.getElementById("kpiDownloads").textContent = dlTotal > 0 ? fmtInt(dlTotal) : "Acceso libre";
+    document.getElementById("kpiAdoptions").textContent = fmtInt(apiCalls);
     const cCap = document.getElementById("kpiCountriesCap");
     if (cCap) {
       cCap.textContent = validN >= 250 && countriesN >= 1
-        ? `${countriesN} ${countriesN === 1 ? "país representado" : "países representados"}`
-        : `Base normativa auditada (15 países) + ${fmtInt(validN)} en vivo`;
+        ? `15 países en baremos · +${fmtInt(validN)} protocolos web (${countriesN} países)`
+        : `15 países · Manuales BF-ES y PHQ/GAD`;
     }
     const aCap = document.getElementById("kpiApiCap");
-    if (aCap && apiCalls > 0) {
-      aCap.textContent = `Manuales y scripts · ${fmtInt(apiCalls)} llamadas API/MCP`;
+    if (aCap) {
+      aCap.textContent = "Manuales, baremos, Excel, SPSS y R";
+    }
+    const adCap = document.getElementById("kpiAdoptionsCap");
+    if (adCap) {
+      adCap.textContent = adoptCount > 0
+        ? `API REST / MCP · ${fmtInt(adoptCount)} tesis registradas`
+        : `Consultas a api.somosbivec.com (REST y MCP)`;
     }
 
     if (Array.isArray(d.by_country) && d.by_country.length >= 1) {

@@ -368,7 +368,7 @@
       </div>
 
       <a class="bvc-nav-link is-active" aria-current="page" href="/tesis/">Para tesis</a>
-      <a class="bvc-nav-link" href="/instituciones/">Planes</a>
+      <a class="bvc-nav-link" href="/instituciones/#planes">Planes</a>
 
       <div class="bvc-nav-item" data-dd="comunidad">
         <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdComm">Comunidad <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
@@ -414,7 +414,7 @@
     </details>
 
     <a class="bvc-mob-a is-active" aria-current="page" href="/tesis/">Para tesis</a>
-    <a class="bvc-mob-a" href="/instituciones/">Planes</a>
+    <a class="bvc-mob-a" href="/instituciones/#planes">Planes</a>
     <a class="bvc-mob-a" href="/colaborar/">Auditor gratis y colaborar</a>
 
     <details class="bvc-mob-acc">
@@ -599,7 +599,8 @@
       <div class="gen-actions">
         <button type="button" class="btn btn-sm" onclick="copyGeneratedDoc()">Copiar texto actual</button>
         <button type="button" class="btn btn-soft btn-sm" onclick="downloadGeneratedRis()">Descargar referencias (.ris)</button>
-        <button type="button" class="btn btn-soft btn-sm" onclick="printGeneratedConsent()">Imprimir Consentimiento (A4)</button>
+        <button type="button" class="btn btn-soft btn-sm" onclick="openGeneratedConsentAnexo()">Descargar Anexo Consentimiento (PNG / PDF)</button>
+        <a class="btn btn-soft btn-sm" href="../herramientas/tamano-muestral-tesis/">Calcular tamaño de muestra (n) →</a>
         <a class="btn btn-soft btn-sm" href="../app/">Abrir enlace grupal en Mi cuenta →</a>
         <span id="genStatus" class="gen-status" role="status"></span>
       </div>
@@ -758,7 +759,7 @@
       <div class="bvc-ftr-col">
         <h4>Plataforma</h4>
         <a href="/app/">Mi cuenta</a>
-        <a href="/instituciones/">Planes y capacidades</a>
+        <a href="/instituciones/#planes">Planes y capacidades</a>
         <a href="/colaborar/">Auditor y colaborar</a>
         <a href="/impacto/">Impacto abierto</a>
       </div>
@@ -986,7 +987,27 @@ function printGeneratedConsent() {
   w.document.close();
 }
 
+function openGeneratedConsentAnexo() {
+  const res = buildGeneratedTexts();
+  const countryKey = (document.getElementById("genCountry") || {}).value || "EC";
+  if (window.BivecConsent && typeof window.BivecConsent.openAnexoModal === "function") {
+    window.BivecConsent.openAnexoModal({
+      country: countryKey,
+      instrument: res.inst.label,
+      studyTitle: "Anexo de Consentimiento Informado · " + res.inst.label,
+      studyCode: "MODELO-CEISH",
+      totalN: 0,
+      validN: 0,
+      legalFramework: res.cty.law,
+      isTemplate: true
+    });
+    return;
+  }
+  printGeneratedConsent();
+}
+
 renderThesisGenerator();
 </script>
+<script src="../shared/bivec-consent-legal.js?v=20261217p1" defer></script>
 </body>
 </html>

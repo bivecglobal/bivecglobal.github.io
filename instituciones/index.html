@@ -179,9 +179,9 @@
     .tier-price { font-size:1.42rem; font-weight:700; color:var(--ink); letter-spacing:-0.03em; margin:0.2rem 0 0.25rem; }
     .tier-price small { font-size:0.76rem; font-weight:500; color:var(--muted-2); }
     .tier-desc { font-size:0.81rem; color:var(--muted); line-height:1.5; margin:0 0 0.9rem; }
-    .tier-list { list-style:none; margin:0 0 1.15rem; padding:0; display:flex; flex-direction:column; gap:0.42rem; font-size:0.81rem; color:var(--ink); flex:1; }
-    .tier-list li { display:flex; align-items:flex-start; gap:0.45rem; line-height:1.42; }
-    .tier-list li::before { content:"✓"; color:var(--ok); font-weight:700; flex-shrink:0; }
+    .tier-list { list-style:none; margin:0 0 1.15rem; padding:0; display:flex; flex-direction:column; gap:0.48rem; font-size:0.82rem; color:var(--ink); flex:1; text-align:left; }
+    .tier-list li { position:relative; padding-left:1.25rem; line-height:1.48; display:block; text-align:left; }
+    .tier-list li::before { content:"✓"; position:absolute; left:0; top:0; color:var(--ok); font-weight:700; }
 
     /* SIMULADOR DE CUPO Y AHORRO */
     .sim-box { background:var(--subtle); border:1px solid var(--line); border-radius:15px; padding:1.35rem 1.4rem; }
@@ -315,7 +315,7 @@
       </div>
 
       <a class="bvc-nav-link" href="/tesis/">Para tesis</a>
-      <a class="bvc-nav-link is-active" aria-current="page" href="/instituciones/">Planes</a>
+      <a class="bvc-nav-link is-active" aria-current="page" href="/instituciones/#planes">Planes</a>
 
       <div class="bvc-nav-item" data-dd="comunidad">
         <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdComm">Comunidad <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
@@ -361,7 +361,7 @@
     </details>
 
     <a class="bvc-mob-a" href="/tesis/">Para tesis</a>
-    <a class="bvc-mob-a is-active" aria-current="page" href="/instituciones/">Planes</a>
+    <a class="bvc-mob-a is-active" aria-current="page" href="/instituciones/#planes">Planes</a>
     <a class="bvc-mob-a" href="/colaborar/">Auditor gratis y colaborar</a>
 
     <details class="bvc-mob-acc">
@@ -551,6 +551,47 @@
     </div>
   </section>
 
+  <!-- BLOQUE 2B: GENERADOR AUTOMÁTICO DE PROFORMA PDF PARA COMPRAS / TESORERÍA (0 LLAMADAS) -->
+  <section id="cotizar" class="sec">
+    <h2>Genera una proforma oficial al instante (para colegios, universidades o empresas)</h2>
+    <p class="sec-sub">¿Tu área administrativa o tesorería necesita una cotización formal con RUC, NIT, RFC, RUT o CIF antes de aprobar el pago? Genera tu proforma lista para imprimir o guardar en PDF en 10 segundos, sin agendar llamadas.</p>
+    <div class="sim-box">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0.8rem;margin-bottom:0.95rem;">
+        <div>
+          <label for="profOrg" style="display:block;font-size:0.8rem;font-weight:600;margin-bottom:0.3rem;color:var(--ink);">Institución o empresa</label>
+          <input id="profOrg" type="text" maxlength="110" placeholder="Ej. Unidad Educativa / Universidad / Clínica" style="width:100%;height:40px;padding:0 0.75rem;border:1px solid var(--line-strong);border-radius:8px;font:inherit;font-size:15px;background:#fff;" />
+        </div>
+        <div>
+          <label for="profTax" style="display:block;font-size:0.8rem;font-weight:600;margin-bottom:0.3rem;color:var(--ink);">RUC / NIT / RFC / RUT / CIF</label>
+          <input id="profTax" type="text" maxlength="40" placeholder="Ej. 1790012345001" style="width:100%;height:40px;padding:0 0.75rem;border:1px solid var(--line-strong);border-radius:8px;font:inherit;font-size:15px;background:#fff;" />
+        </div>
+        <div>
+          <label for="profPlan" style="display:block;font-size:0.8rem;font-weight:600;margin-bottom:0.3rem;color:var(--ink);">Plan a cotizar</label>
+          <select id="profPlan" style="width:100%;height:40px;padding:0 0.75rem;border:1px solid var(--line-strong);border-radius:8px;font:inherit;font-size:15px;background:#fff;">
+            <option value="29|Pase de Estudio (1 grupo hasta 500 personas · pago único)">Pase de Estudio — $29 USD (pago único)</option>
+            <option value="149|BIVEC Pro Anual (grupos ilimitados hasta 2.000 · logo propio · .zip)" selected>BIVEC Pro Anual — $149 USD / año</option>
+          </select>
+        </div>
+        <div>
+          <label for="profCountry" style="display:block;font-size:0.8rem;font-weight:600;margin-bottom:0.3rem;color:var(--ink);">País</label>
+          <select id="profCountry" style="width:100%;height:40px;padding:0 0.75rem;border:1px solid var(--line-strong);border-radius:8px;font:inherit;font-size:15px;background:#fff;">
+            <option value="Ecuador">Ecuador (PayPhone / Transferencia / Tarjeta)</option>
+            <option value="Colombia">Colombia (Tarjeta internacional / Paddle)</option>
+            <option value="México">México (Tarjeta internacional / Paddle)</option>
+            <option value="Perú">Perú (Tarjeta internacional / Paddle)</option>
+            <option value="Chile">Chile (Tarjeta internacional / Paddle)</option>
+            <option value="España">España (Tarjeta / PayPal / Factura Paddle)</option>
+            <option value="Otro país">Otro país (Tarjeta / PayPal / Factura Paddle)</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;">
+        <button type="button" class="btn btn-sm" onclick="generateOfficialProforma()">Generar Proforma Oficial (PDF / Imprimir)</button>
+        <span style="font-size:0.79rem;color:var(--muted);">Incluye código correlativo, cláusula de privacidad sin datos personales (0 PII) y garantía de 14 días.</span>
+      </div>
+    </div>
+  </section>
+
   <!-- BLOQUE 3: PRIVACIDAD ANÓNIMA -->
   <section id="cumplimiento" class="sec">
     <h2>Privacidad anónima lista para comités legales y comités de ética</h2>
@@ -629,7 +670,7 @@
       <div class="bvc-ftr-col">
         <h4>Plataforma</h4>
         <a href="/app/">Mi cuenta</a>
-        <a href="/instituciones/">Planes y capacidades</a>
+        <a href="/instituciones/#planes">Planes y capacidades</a>
         <a href="/colaborar/">Auditor y colaborar</a>
         <a href="/impacto/">Impacto abierto</a>
       </div>
@@ -721,6 +762,36 @@ function updateInstSimulator() {
         : ` <button type="button" onclick="openProCheckout('pro_anual')" style="border:none;background:none;padding:0;color:var(--brand);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;margin-left:0.35rem;">Activar BIVEC Pro ($149/año) →</button>`);
   recEl.innerHTML = recTxt + ctaHtml;
 }
+function generateOfficialProforma() {
+  const org = (document.getElementById("profOrg")?.value || "").trim() || "Institución solicitante";
+  const tax = (document.getElementById("profTax")?.value || "").trim() || "Por definir";
+  const cty = (document.getElementById("profCountry")?.value || "Latinoamérica");
+  const planParts = (document.getElementById("profPlan")?.value || "149|BIVEC Pro Anual").split("|");
+  const price = planParts[0];
+  const desc = planParts[1];
+  const today = new Date().toISOString().slice(0, 10);
+  const code = "PRO-" + today.slice(0, 4) + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+  const escH = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const payNote = cty === "Ecuador"
+    ? "Métodos en Ecuador: Tarjeta local vía PayPhone, transferencia bancaria o tarjeta internacional (Paddle). Factura electrónica SRI disponible previa solicitud a somosbivec@gmail.com."
+    : "Métodos internacionales: Tarjeta de crédito/débito o PayPal con factura automática deducible (Paddle Merchant of Record) en https://somosbivec.com/instituciones/#planes.";
+  const w = window.open("", "_blank", "width=840,height=920");
+  if (!w) return;
+  w.document.write("<!DOCTYPE html><html lang='es'><head><meta charset='UTF-8'><title>Proforma " + code + " — BIVEC Open Lab</title>"
+    + "<style>body{font-family:Inter,system-ui,sans-serif;color:#0F172A;margin:20mm;line-height:1.55;font-size:10.5pt;}h1{font-size:16pt;margin:0;color:#142B47;}.head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #142B47;padding-bottom:12px;margin-bottom:18px;}.meta{font-size:9.5pt;color:#475569;text-align:right;}table{width:100%;border-collapse:collapse;margin:16px 0;}th,td{border:1px solid #CBD5E1;padding:9px 11px;text-align:left;}th{background:#F8FAFC;color:#142B47;font-size:9.5pt;}.tot{font-size:12pt;font-weight:700;text-align:right;}.box{background:#F8FAFC;border:1px solid #E2E8F0;border-left:3px solid #142B47;padding:10px 13px;font-size:9.2pt;margin-top:14px;}@media print{body{margin:14mm;}}</style>"
+    + "</head><body>"
+    + "<div class='head'><div><h1>BIVEC Open Lab</h1><div style='font-size:9.5pt;color:#475569;'>Psicometría abierta y evaluación institucional · somosbivec.com</div></div>"
+    + "<div class='meta'><strong>PROFORMA N.º " + code + "</strong><br>Fecha: " + today + "<br>Validez: 30 días</div></div>"
+    + "<p><strong>Cliente / Institución:</strong> " + escH(org) + "<br><strong>Identificación fiscal (RUC/NIT/RFC/RUT/CIF):</strong> " + escH(tax) + "<br><strong>País:</strong> " + escH(cty) + "</p>"
+    + "<table><thead><tr><th>Concepto</th><th style='width:18%;text-align:center;'>Cantidad</th><th style='width:22%;text-align:right;'>Total (USD)</th></tr></thead>"
+    + "<tbody><tr><td>" + escH(desc) + "<br><small style='color:#475569;'>Acceso a plataforma somosbivec.com/app/, manuales técnicos con baremos hispanos, exportación Excel SPSS/Jamovi, PDFs con logo institucional y garantía de 14 días.</small></td><td style='text-align:center;'>1</td><td style='text-align:right;'><strong>USD " + escH(price) + ".00</strong></td></tr></tbody></table>"
+    + "<div class='tot'>TOTAL A PAGAR: USD " + escH(price) + ".00</div>"
+    + "<div class='box'><strong>Cumplimiento de privacidad (0 PII):</strong> BIVEC Open Lab opera sin solicitar nombres civiles, cédulas, correos ni direcciones IP de los participantes evaluados, facilitando el cumplimiento de LOPDP (EC), Ley 1581 (CO), LFPDPPP (MX), Ley 29733 (PE) y RGPD (ES).</div>"
+    + "<div class='box'><strong>Instrucciones de pago y activación:</strong> " + escH(payNote) + "</div>"
+    + "<script>window.onload=function(){window.print();};<\/script></body></html>");
+  w.document.close();
+}
+
 updateInstSimulator();
 </script>
 </body>

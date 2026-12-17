@@ -370,7 +370,7 @@
       </div>
 
       <a class="bvc-nav-link" href="/tesis/">Para tesis</a>
-      <a class="bvc-nav-link" href="/instituciones/">Planes</a>
+      <a class="bvc-nav-link" href="/instituciones/#planes">Planes</a>
 
       <div class="bvc-nav-item" data-dd="comunidad">
         <button type="button" class="bvc-nav-trigger is-active" aria-expanded="false" aria-controls="bvcDdComm">Comunidad <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
@@ -416,7 +416,7 @@
     </details>
 
     <a class="bvc-mob-a" href="/tesis/">Para tesis</a>
-    <a class="bvc-mob-a" href="/instituciones/">Planes</a>
+    <a class="bvc-mob-a" href="/instituciones/#planes">Planes</a>
     <a class="bvc-mob-a is-active" aria-current="page" href="/colaborar/">Auditor gratis y colaborar</a>
 
     <details class="bvc-mob-acc">
@@ -436,9 +436,9 @@
 <!-- BIVEC:HEADER:END -->
 
 <main>
-  <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Auditor gratuito · 100 % en tu navegador (0 PII)</span>
-  <h1>Audita tu base para tesis o aporta a baremos abiertos</h1>
-  <p class="lead">Sube tu Excel o CSV y obtén al instante <strong>α de Cronbach, ω de McDonald</strong>, detección de respuestas descuidadas, tu base limpia para SPSS/Jamovi y el párrafo APA 7 / CONSORT — sin enviar ningún archivo a internet. Luego, solo si lo deseas, aporta los vectores anónimos para mejorar los baremos de tu país.</p>
+  <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Auditor gratuito para tesis · 100 % en tu dispositivo</span>
+  <h1>Audita tu Excel gratis para tu tesis (Alfa de Cronbach y Omega)</h1>
+  <p class="lead">Sube tu Excel o CSV y obtén al instante <strong>α de Cronbach, ω de McDonald</strong>, detección de respuestas al azar o repetitivas, tu archivo limpio para SPSS/Jamovi y el párrafo listo en normas APA 7 — sin subir ningún dato a internet.</p>
   <p style="margin:-0.6rem 0 1.45rem;font-size:0.85rem;color:var(--muted);">¿Recolectaste tus datos dentro de BIVEC? No necesitas subir Excel dos veces: actívalo en 1 clic desde <a href="../app/" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Mi cuenta</a> (menú ⋯ de tu estudio). ¿Redacta tu anteproyecto? <a href="../tesis/" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Matriz para tesis →</a></p>
 
   <div class="tabs" role="tablist" aria-label="Formas de colaborar">
@@ -517,9 +517,9 @@
         </div>
 
         <div id="recipBox" class="recip-box">
-          <h3>Paso opcional: fortalece los baremos abiertos de tu país</h3>
-          <p class="recip-sub">¿Te sirvió esta auditoría? Puedes aportar voluntariamente los vectores numéricos anónimos. <strong>Garantía de privacidad:</strong> jamás redistribuimos tus filas crudas; solo alimentan estadísticas agregadas (medias, DE y percentiles) tras revisión técnica.</p>
-          <div class="recip-perk"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg><span>Beneficio recíproco: con sesión en Mi cuenta y N ≥ 100 filas limpias nuevas, recibes +1 Pase de Estudio gratis ($29 · cupo 500)</span></div>
+          <h3>Paso opcional: ayuda a mejorar los baremos de tu país</h3>
+          <p class="recip-sub">¿Te sirvió esta auditoría? Si quieres, puedes compartir de forma voluntaria únicamente los puntajes numéricos anónimos. <strong>Privacidad garantizada:</strong> nunca se suben nombres ni correos, ni se comparten tus filas individuales; solo se usan para calcular promedios y percentiles actualizados de tu país.</p>
+          <div class="recip-perk"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>Al aportar recibes una <strong>constancia verificable descargable</strong> para anexos de tu tesis o CV (y si tienes sesión con N ≥ 100 filas limpias nuevas, se acredita +1 Pase de Estudio de 500 cupos).</span></div>
 
           <div class="form-grid">
             <div class="field">
@@ -550,9 +550,9 @@
             <span>Confirmo que estas respuestas son anónimas, cuentan con consentimiento informado y autorizo su uso estadístico agregado para baremos abiertos (sin redistribución de filas crudas).</span>
           </label>
 
-          <button type="submit" id="dSubmit" class="btn">Aportar vectores anónimos a baremos abiertos</button>
+          <button type="submit" id="dSubmit" class="btn">Enviar puntajes anónimos y generar constancia</button>
           <div id="dErr" class="msg-box"></div>
-          <p class="qa-note"><strong>¿Dónde se guarda tu aporte?</strong> Tus vectores anónimos ingresan a la bóveda estadística de BIVEC Open Lab (separada de tu panel privado en Mi cuenta), pasan por auditoría antes de actualizar los baremos y te generan un comprobante verificable para tus anexos.</p>
+          <p class="qa-note"><strong>¿Dónde se guarda tu aporte?</strong> Solo se guardan los puntajes numéricos (sin nombres ni correos) separados de tu cuenta personal. Pasan por revisión técnica antes de actualizar los promedios por país y te generan un comprobante verificable para los anexos de tu tesis.</p>
         </div>
       </form>
 
@@ -585,7 +585,7 @@
   <section id="tab-tesis" class="tab-panel">
     <div class="card">
       <h2>Registra tu tesis o publicación</h2>
-      <p class="card-sub">Si ya defendiste o publicaste tu trabajo con un instrumento de BIVEC Open Lab, vincúlalo aquí para aparecer en Impacto Abierto y en los créditos de la próxima edición.</p>
+      <p class="card-sub">Si ya defendiste o publicaste tu trabajo con un instrumento de BIVEC Open Lab, regístralo aquí para sumarlo al directorio público de investigación abierta y darle visibilidad a tu estudio.</p>
 
       <form id="thesisForm">
         <input id="tHp" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true">
@@ -686,7 +686,7 @@
       <div class="bvc-ftr-col">
         <h4>Plataforma</h4>
         <a href="/app/">Mi cuenta</a>
-        <a href="/instituciones/">Planes y capacidades</a>
+        <a href="/instituciones/#planes">Planes y capacidades</a>
         <a href="/colaborar/">Auditor y colaborar</a>
         <a href="/impacto/">Impacto abierto</a>
       </div>

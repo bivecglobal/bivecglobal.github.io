@@ -1224,7 +1224,7 @@
     <div id="pdfCanvasWrap" style="flex:1;overflow:auto;background:#f1f5f9;border-radius:8px;padding:0.75rem;display:flex;flex-direction:column;align-items:center;gap:0.85rem;"></div>
     <div id="pdfModalProBar" style="display:none;align-items:center;justify-content:space-between;gap:0.65rem;flex-wrap:wrap;padding:0.52rem 0.78rem;background:#F8FAFC;border:1px dashed #CBD5E1;border-radius:8px;font-size:0.78rem;color:#334155;">
       <span>¿Quieres este PDF con tu propio logo y sin marca BIVEC?</span>
-      <button type="button" class="link-btn" style="color:var(--accent);font-weight:700;text-decoration:underline;font-size:0.78rem;" onclick="closePdfPreview();openStudyPaywall('report_logo');">Ver opciones Pro ›</button>
+      <button type="button" class="link-btn" style="color:var(--accent);font-weight:700;text-decoration:underline;font-size:0.78rem;" onclick="openStudyPaywall('report_logo');">Poner tu logo ($29 / Pro) ›</button>
     </div>
   </div>
 </div>
@@ -3898,15 +3898,17 @@ async function loadPanelView(opts) {
       <div id="panelTabSummary" style="display:${_panelMainTab === "summary" ? "block" : "none"};">
         ${batFunnelHtml}
         ${snapHtml}
-        <details class="adv-disc" style="margin-top:0.75rem;padding:0.7rem 0.9rem;">
-          <summary>Anexos éticos, Nómina Local (200 nombres) y cita APA 7</summary>
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.75rem;">
+          <button type="button" class="btn btn-soft btn-sm" onclick="openPanelConsentAnexo()">Anexo Consentimiento (PNG / PDF)</button>
+          <button type="button" class="btn btn-soft btn-sm" onclick="openPanelLocalRoster()">${window.BivecLocalRoster && window.BivecLocalRoster.count() > 0 ? `Nómina Local (${window.BivecLocalRoster.count()} en RAM)` : "Nómina Local (200 nombres · 0 PII)"}</button>
+          ${k.total_n > 0 ? `<button type="button" class="btn btn-ghost btn-sm" onclick="openPanelApaDrawer()">Cita APA 7 para tesis</button>` : ""}
+        </div>
+        <details class="adv-disc" style="margin-top:0.65rem;padding:0.7rem 0.9rem;">
+          <summary>Resumen metodológico (CONSORT) y opciones avanzadas</summary>
           <div style="margin-top:0.65rem;color:var(--ink);font-size:0.81rem;line-height:1.55;">
             ${k.total_n > 0 ? `<div id="consortText" style="margin-bottom:0.6rem;">${consortTxt}</div>` : ""}
             <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.65rem;">
-              <button type="button" class="btn btn-soft btn-sm" onclick="openPanelConsentAnexo()">Anexo Consentimiento (PDF / PNG)</button>
-              <button type="button" class="btn btn-soft btn-sm" onclick="openPanelLocalRoster()">${window.BivecLocalRoster && window.BivecLocalRoster.count() > 0 ? `Nómina Local (${window.BivecLocalRoster.count()} en RAM)` : "Nómina Local (200 nombres · 0 PII)"}</button>
-              ${k.total_n > 0 ? `<button type="button" class="btn btn-ghost btn-sm" onclick="openPanelApaDrawer()">Cita APA 7 para tesis</button>
-              <button type="button" class="btn btn-ghost btn-sm" onclick="copyTextValue('consortText', this)">Copiar resumen</button>
+              ${k.total_n > 0 ? `<button type="button" class="btn btn-ghost btn-sm" onclick="copyTextValue('consortText', this)">Copiar resumen</button>
               <button type="button" class="btn btn-ghost btn-sm" onclick="exportStudyCsv()">Exportar CSV (SPSS)</button>` : ""}
             </div>
             <div style="color:var(--muted);font-size:0.77rem;">El PDF grupal, el Anexo verificable con QR y el Excel incluyen trazabilidad de consentimiento informado (${esc(data.consent_audit?.legal_framework || "Marco ético internacional")}) y cero nombres o documentos de identidad en servidor.</div>
@@ -4625,5 +4627,6 @@ document.addEventListener("keydown", e => {
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
 </button>
 <script>(function(){var t=document.getElementById("bivecTopBtn");if(!t)return;function u(){var q=document.getElementById("view-quiz");var inQ=q&&q.style.display==="block";t.classList.toggle("show",window.scrollY>420&&!inQ);}window.addEventListener("scroll",u,{passive:true});})();</script>
+<script src="../shared/bivec-download.js?v=20261217p1" defer></script>
 </body>
 </html>
