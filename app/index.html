@@ -2,13 +2,13 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Mi cuenta | BIVEC Open Lab</title>
   <meta name="description" content="Guarda tus evaluaciones psicométricas de BIVEC Open Lab y accede desde cualquier dispositivo.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://api.somosbivec.com" crossorigin>
-  <script src="../shared/bivec-paywall.js" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261217p0" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
@@ -116,7 +116,7 @@
     .sheet-btn:hover { background:var(--subtle); color:var(--accent); }
     .sheet-btn.active { background:var(--accent-soft); color:var(--accent); font-weight:600; }
     .sheet-btn.danger { color:var(--err); }
-    .toast-pill { position:fixed; left:50%; bottom:calc(74px + env(safe-area-inset-bottom)); transform:translate(-50%, 16px); background:#0f172a; color:#f8fafc; padding:0.68rem 1.05rem; border-radius:999px; font-size:0.82rem; font-weight:500; box-shadow:0 10px 28px rgba(15,23,42,0.28); z-index:260; opacity:0; pointer-events:none; transition:opacity 0.18s ease, transform 0.18s ease; max-width:calc(100vw - 2rem); text-align:center; }
+    .toast-pill { position:fixed; left:50%; bottom:calc(132px + env(safe-area-inset-bottom)); transform:translate(-50%, 16px); background:#0f172a; color:#f8fafc; padding:0.68rem 1.05rem; border-radius:999px; font-size:0.82rem; font-weight:500; box-shadow:0 10px 28px rgba(15,23,42,0.28); z-index:260; opacity:0; pointer-events:none; transition:opacity 0.18s ease, transform 0.18s ease; max-width:calc(100vw - 2rem); text-align:center; }
     .toast-pill.show { opacity:1; transform:translate(-50%, 0); }
     .toast-pill.err { background:#991b1b; }
     @media (min-width: 821px) { .toast-pill { bottom:24px; } }
@@ -331,8 +331,13 @@
       .mob-folder-rail { display:flex; }
       .app-shell.active, body.has-sess #appShell { display:block; }
       body.has-sess .mob-top { display:flex; }
-      .mob-ws-pill { flex:0 1 auto; min-width:0; max-width:none; height:34px; min-height:34px; padding:0 0.7rem; }
+      .mob-ws-pill { flex:0 1 auto; min-width:0; max-width:calc(100vw - 92px); height:42px; min-height:42px; padding:0 0.85rem; }
       .mob-ws-pill svg { flex-shrink:0; }
+      .mob-icon-btn { min-width:44px; min-height:44px; }
+      .field input, .field select, .field textarea, .filter-bar input { font-size:16px !important; }
+      .modal-box { overscroll-behavior:contain; }
+      .modal-x { min-width:44px; min-height:44px; }
+      .bivec-top-btn { display:none !important; }
       body.has-sess .mob-nav { display:grid; }
       body.has-sess.show-fab .mob-fab { display:inline-flex; }
       .sidebar, .app-shell.collapsed .sidebar { display:none !important; }
@@ -354,7 +359,7 @@
   </style>
 </head>
 <body>
-<script>try{if(localStorage.getItem("bivec:session"))document.body.classList.add("has-sess");if(localStorage.getItem("bivec:side_collapsed")!=="0")document.documentElement.classList.add("side-collapsed");}catch(e){}</script>
+<script>try{if(localStorage.getItem("bivec:session"))document.body.classList.add("has-sess");if(localStorage.getItem("bivec:side_collapsed")==="1")document.documentElement.classList.add("side-collapsed");}catch(e){}</script>
 
 <!-- 1. PANTALLA DE ACCESO (INICIAR SESIÓN / CREAR CUENTA) -->
 <div id="authView" class="auth-shell">
@@ -440,19 +445,15 @@
   </div>
 </div>
 
-<!-- 2. BARRA MÓVIL LIMPIA (ESPACIO A LA IZQUIERDA + PORTAL Y PERFIL A LA DERECHA) -->
+<!-- 2. BARRA MÓVIL LIMPIA (SOLO 2 CONTROLES: ESPACIO + CUENTA) -->
 <div id="mobTop" class="mob-top">
   <button type="button" class="mob-ws-pill" onclick="openMobWsSheet()">
     <span id="mobWsName">Mi espacio</span>
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
   </button>
   <div class="mob-top-right">
-    <button type="button" id="mobProPill" class="pro-nav-pill" style="display:none;" onclick="openAppPaywall('account_plan')">Planes</button>
-    <a href="../" class="mob-portal-link" aria-label="Ir al portal BIVEC Open Lab (sin cerrar sesión)">
-      <span>Portal</span>
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
-    </a>
-    <button type="button" class="mob-icon-btn" aria-label="Mi cuenta" onclick="openMobAccountSheet()">
+    <button type="button" id="mobProPill" class="pro-nav-pill" style="display:none !important;" aria-hidden="true" onclick="openAppPaywall('account_plan')">Planes</button>
+    <button type="button" class="mob-icon-btn" aria-label="Mi cuenta y portal" onclick="openMobAccountSheet()">
       <span id="mobAva" class="user-ava" aria-hidden="true">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>
       </span>
@@ -2239,9 +2240,9 @@ function renderEvalRows() {
       : "";
     const actionsTonal = isInd
       ? (nTot > 0
-          ? `<a class="btn btn-soft btn-sm" href="${panelUrl}">${docSvg}Abrir informe</a>${hasBat ? (n2Tot > 0 ? `<a class="btn btn-ghost btn-sm" href="${panel2Url}">${esc(im2.tag)} ›</a>` : (part2Url ? `<button type="button" class="btn btn-ghost btn-sm" onclick="copyText('${esc(part2Url)}', this)">Copiar Parte 2</button>` : "")) : ""}`
-          : `<a class="btn btn-soft btn-sm" title="Abrir directo en la Pregunta 1 para aplicar en persona" href="${directUrl}">${playSvg}Aplicar aquí</a><button class="btn btn-ghost btn-sm" title="Copiar enlace del test" onclick="copyText('${esc(partUrl)}', this)">Copiar</button>`)
-      : `<a class="btn btn-soft btn-sm" href="${panelUrl}">${grpSvg}${hasBat ? "Ver batería" : "Ver grupo"}</a><button class="btn btn-ghost btn-sm" title="Copiar enlace" onclick="copyText('${esc(partUrl)}', this)">Copiar</button>`;
+          ? `<a class="btn btn-soft btn-sm" href="${panelUrl}">${docSvg}Abrir informe</a>${hasBat ? (n2Tot > 0 ? `<a class="btn btn-ghost btn-sm" href="${panel2Url}">${esc(im2.tag)} ›</a>` : (part2Url ? `<button type="button" class="btn btn-ghost btn-sm" data-copy-url="${esc(part2Url)}" onclick="copyText(this.dataset.copyUrl, this)">Copiar Parte 2</button>` : "")) : ""}`
+          : `<a class="btn btn-soft btn-sm" title="Abrir directo en la Pregunta 1 para aplicar en persona" href="${directUrl}">${playSvg}Aplicar aquí</a><button class="btn btn-ghost btn-sm" title="Copiar enlace del test" data-copy-url="${esc(partUrl)}" onclick="copyText(this.dataset.copyUrl, this)">Copiar</button>`)
+      : `<a class="btn btn-soft btn-sm" href="${panelUrl}">${grpSvg}${hasBat ? "Ver batería" : "Ver grupo"}</a><button class="btn btn-ghost btn-sm" title="Copiar enlace" data-copy-url="${esc(partUrl)}" onclick="copyText(this.dataset.copyUrl, this)">Copiar</button>`;
 
     const mobMetaHtml = [
       hasBat ? `<span class="inst-chip">${esc(im.tag)} + ${esc(im2.tag)}</span>` : `<span class="inst-chip">${esc(im.tag)}</span>`,

@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>BIVEC Open Lab | Psicometría abierta en español</title>
   <meta name="description" content="Tests psicológicos validados en español, informes PDF al instante y bases limpias para tesis, consulta psicológica, docencia y equipos en Latinoamérica y España." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
@@ -402,10 +402,9 @@
       .foot-bottom { flex-direction: column; align-items: flex-start; }
     }
   </style>
-  <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/app/*"}},{"not":{"href_matches":"/api/*"}},{"not":{"selector_matches":"[download]"}}]},"eagerness":"moderate"}]}</script>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css" />
-  <script src="/shared/bivec-chrome.js" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261217p0" />
+  <script src="/shared/bivec-chrome.js?v=20261217p0" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body>
@@ -503,39 +502,31 @@
 </header>
 
 <div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
-  <nav aria-label="Navegación móvil">
-    <div class="bvc-mob-sec">
-      <div class="bvc-mob-sec-t">Tests y recursos</div>
-      <a class="bvc-mob-a" href="/evaluacion/"><span>Catálogo de tests</span><span class="bvc-mob-sub">Todos los instrumentos</span></a>
-      <a class="bvc-mob-a" href="/big-five/"><span>Big Five (BF-ES)</span><span class="bvc-mob-sub">Personalidad · 120 ítems</span></a>
-      <a class="bvc-mob-a" href="/phq-gad/"><span>PHQ-9 y GAD-7</span><span class="bvc-mob-sub">Depresión y ansiedad</span></a>
-      <a class="bvc-mob-a" href="/phq-9/"><span>Test PHQ-9</span><span class="bvc-mob-sub">Depresión · 9 ítems</span></a>
-      <a class="bvc-mob-a" href="/gad-7/"><span>Test GAD-7</span><span class="bvc-mob-sub">Ansiedad · 7 ítems</span></a>
-      <details class="bvc-mob-acc">
-        <summary>Manuales técnicos y API <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
-        <div class="bvc-mob-acc-body">
-          <a class="bvc-mob-a" href="/test-big-five-es/recursos.html"><span>Manual Big Five</span><span class="bvc-mob-sub">PDF, SPSS y R</span></a>
-          <a class="bvc-mob-a" href="/test-phq-gad-es/recursos.html"><span>Manual PHQ-9 / GAD-7</span><span class="bvc-mob-sub">PDF, SPSS y R</span></a>
-          <a class="bvc-mob-a" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer"><span>API REST y MCP ↗</span><span class="bvc-mob-sub">OpenAPI y FHIR R4</span></a>
-        </div>
-      </details>
-    </div>
+  <nav class="bvc-mob-list" aria-label="Navegación móvil">
+    <details class="bvc-mob-acc">
+      <summary>Tests validados <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <div class="bvc-mob-acc-body">
+        <a class="bvc-mob-a" href="/evaluacion/">Catálogo completo</a>
+        <a class="bvc-mob-a" href="/big-five/">Test Big Five (BF-ES)</a>
+        <a class="bvc-mob-a" href="/phq-gad/">Depresión y Ansiedad (PHQ-9 / GAD-7)</a>
+      </div>
+    </details>
 
-    <div class="bvc-mob-sec">
-      <div class="bvc-mob-sec-t">Para tu trabajo</div>
-      <a class="bvc-mob-a" href="/tesis/"><span>Para tesis</span><span class="bvc-mob-sub">Matriz, SPSS y APA 7</span></a>
-      <a class="bvc-mob-a" href="/instituciones/"><span>Planes y capacidades</span><span class="bvc-mob-sub">Gratis, $29 y Pro</span></a>
-    </div>
+    <a class="bvc-mob-a" href="/tesis/">Para tesis</a>
+    <a class="bvc-mob-a" href="/instituciones/">Planes</a>
+    <a class="bvc-mob-a" href="/colaborar/">Auditor gratis y colaborar</a>
 
-    <div class="bvc-mob-sec">
-      <div class="bvc-mob-sec-t">Comunidad</div>
-      <a class="bvc-mob-a" href="/colaborar/"><span>Colaborar y Auditor</span><span class="bvc-mob-sub">α, ω y baremos</span></a>
-      <a class="bvc-mob-a" href="/impacto/"><span>Impacto abierto</span><span class="bvc-mob-sub">Registro en vivo</span></a>
-      <a class="bvc-mob-a" href="/nosotros/"><span>Nosotros</span><span class="bvc-mob-sub">Misión y ética</span></a>
-      <a class="bvc-mob-a" href="/privacidad/"><span>Privacidad</span><span class="bvc-mob-sub">Sin datos personales</span></a>
-    </div>
-
-    <a id="bvcMobAcctBtn" class="bvc-mob-cta" href="/app/">Iniciar sesión / Crear cuenta</a>
+    <details class="bvc-mob-acc">
+      <summary>Más recursos <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <div class="bvc-mob-acc-body">
+        <a class="bvc-mob-a" href="/test-big-five-es/recursos.html">Manual Big Five (PDF, SPSS y R)</a>
+        <a class="bvc-mob-a" href="/test-phq-gad-es/recursos.html">Manual PHQ-9 / GAD-7 (PDF y R)</a>
+        <a class="bvc-mob-a" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">API REST y Remote MCP ↗</a>
+        <a class="bvc-mob-a" href="/impacto/">Impacto abierto</a>
+        <a class="bvc-mob-a" href="/nosotros/">Acerca de nosotros</a>
+        <a class="bvc-mob-a" href="/privacidad/">Privacidad</a>
+      </div>
+    </details>
   </nav>
 </div>
 <div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
@@ -694,18 +685,18 @@
         <span class="bento-link">Abrir auditor gratuito →</span>
       </a>
 
-      <a class="bento-card" href="./impacto/">
+      <a class="bento-card" href="./tesis/">
         <div>
           <div class="bento-top">
             <span class="bento-ico ochre" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
             </span>
-            <span class="bento-kicker">Transparencia en vivo</span>
+            <span class="bento-kicker">Tesis y docencia</span>
           </div>
-          <h3>Impacto abierto en Latinoamérica y España</h3>
-          <p>Consulta los protocolos validados en tiempo real, los países representados, las descargas abiertas y las adopciones universitarias verificables.</p>
+          <h3>Matriz para tesis, APA 7 y comité CEISH/IRB</h3>
+          <p>Compara instrumentos de dominio público aptos para DSpace, genera tu redacción metodológica en 60 segundos y descarga consentimiento informado por país.</p>
         </div>
-        <span class="bento-link">Ver impacto abierto →</span>
+        <span class="bento-link">Abrir recursos para tesis →</span>
       </a>
     </div>
   </section>

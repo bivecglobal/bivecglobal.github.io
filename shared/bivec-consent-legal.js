@@ -384,6 +384,19 @@
     ctx.font = "500 23px Inter, Arial, sans-serif";
     ctx.fillText(`Marco legal: ${c.shortLaw}  ·  Arquitectura sin datos personales (0 PII)`, 104, 214);
 
+    // Safe roundRect polyfill for Safari < 15.4 and older Android WebViews
+    if (typeof ctx.roundRect !== "function") {
+      ctx.roundRect = function (x, y, w, h, r) {
+        const rr = Math.min(Number(r) || 0, w / 2, h / 2);
+        this.moveTo(x + rr, y);
+        this.arcTo(x + w, y, x + w, y + h, rr);
+        this.arcTo(x + w, y + h, x, y + h, rr);
+        this.arcTo(x, y + h, x, y, rr);
+        this.arcTo(x, y, x + w, y, rr);
+        this.closePath();
+      };
+    }
+
     // Verification badge pill on top right
     ctx.fillStyle = "#0F766E";
     ctx.beginPath();

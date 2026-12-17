@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Impacto Abierto | BIVEC Open Lab</title>
   <meta name="description" content="Uso real acumulado de los instrumentos psicométricos gratuitos de BIVEC Open Lab en Latinoamérica y España, con registro público de tesis e instituciones.">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
@@ -279,10 +279,9 @@
   @media (hover:hover) and (pointer:fine) { .bivec-top-btn:hover { border-color:#142B47; background:#F8FAFC; } }
   @media (max-width:768px) { .bivec-top-btn { right:14px; bottom:calc(18px + env(safe-area-inset-bottom,0px)); width:38px; height:38px; } }
 </style>
-  <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/app/*"}},{"not":{"href_matches":"/api/*"}},{"not":{"selector_matches":"[download]"}}]},"eagerness":"moderate"}]}</script>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css" />
-  <script src="/shared/bivec-chrome.js" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261217p0" />
+  <script src="/shared/bivec-chrome.js?v=20261217p0" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body>
@@ -379,39 +378,31 @@
 </header>
 
 <div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
-  <nav aria-label="Navegación móvil">
-    <div class="bvc-mob-sec">
-      <div class="bvc-mob-sec-t">Tests y recursos</div>
-      <a class="bvc-mob-a" href="/evaluacion/"><span>Catálogo de tests</span><span class="bvc-mob-sub">Todos los instrumentos</span></a>
-      <a class="bvc-mob-a" href="/big-five/"><span>Big Five (BF-ES)</span><span class="bvc-mob-sub">Personalidad · 120 ítems</span></a>
-      <a class="bvc-mob-a" href="/phq-gad/"><span>PHQ-9 y GAD-7</span><span class="bvc-mob-sub">Depresión y ansiedad</span></a>
-      <a class="bvc-mob-a" href="/phq-9/"><span>Test PHQ-9</span><span class="bvc-mob-sub">Depresión · 9 ítems</span></a>
-      <a class="bvc-mob-a" href="/gad-7/"><span>Test GAD-7</span><span class="bvc-mob-sub">Ansiedad · 7 ítems</span></a>
-      <details class="bvc-mob-acc">
-        <summary>Manuales técnicos y API <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
-        <div class="bvc-mob-acc-body">
-          <a class="bvc-mob-a" href="/test-big-five-es/recursos.html"><span>Manual Big Five</span><span class="bvc-mob-sub">PDF, SPSS y R</span></a>
-          <a class="bvc-mob-a" href="/test-phq-gad-es/recursos.html"><span>Manual PHQ-9 / GAD-7</span><span class="bvc-mob-sub">PDF, SPSS y R</span></a>
-          <a class="bvc-mob-a" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer"><span>API REST y MCP ↗</span><span class="bvc-mob-sub">OpenAPI y FHIR R4</span></a>
-        </div>
-      </details>
-    </div>
+  <nav class="bvc-mob-list" aria-label="Navegación móvil">
+    <details class="bvc-mob-acc">
+      <summary>Tests validados <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <div class="bvc-mob-acc-body">
+        <a class="bvc-mob-a" href="/evaluacion/">Catálogo completo</a>
+        <a class="bvc-mob-a" href="/big-five/">Test Big Five (BF-ES)</a>
+        <a class="bvc-mob-a" href="/phq-gad/">Depresión y Ansiedad (PHQ-9 / GAD-7)</a>
+      </div>
+    </details>
 
-    <div class="bvc-mob-sec">
-      <div class="bvc-mob-sec-t">Para tu trabajo</div>
-      <a class="bvc-mob-a" href="/tesis/"><span>Para tesis</span><span class="bvc-mob-sub">Matriz, SPSS y APA 7</span></a>
-      <a class="bvc-mob-a" href="/instituciones/"><span>Planes y capacidades</span><span class="bvc-mob-sub">Gratis, $29 y Pro</span></a>
-    </div>
+    <a class="bvc-mob-a" href="/tesis/">Para tesis</a>
+    <a class="bvc-mob-a" href="/instituciones/">Planes</a>
+    <a class="bvc-mob-a" href="/colaborar/">Auditor gratis y colaborar</a>
 
-    <div class="bvc-mob-sec">
-      <div class="bvc-mob-sec-t">Comunidad</div>
-      <a class="bvc-mob-a" href="/colaborar/"><span>Colaborar y Auditor</span><span class="bvc-mob-sub">α, ω y baremos</span></a>
-      <a class="bvc-mob-a is-active" aria-current="page" href="/impacto/"><span>Impacto abierto</span><span class="bvc-mob-sub">Registro en vivo</span></a>
-      <a class="bvc-mob-a" href="/nosotros/"><span>Nosotros</span><span class="bvc-mob-sub">Misión y ética</span></a>
-      <a class="bvc-mob-a" href="/privacidad/"><span>Privacidad</span><span class="bvc-mob-sub">Sin datos personales</span></a>
-    </div>
-
-    <a id="bvcMobAcctBtn" class="bvc-mob-cta" href="/app/">Iniciar sesión / Crear cuenta</a>
+    <details class="bvc-mob-acc">
+      <summary>Más recursos <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <div class="bvc-mob-acc-body">
+        <a class="bvc-mob-a" href="/test-big-five-es/recursos.html">Manual Big Five (PDF, SPSS y R)</a>
+        <a class="bvc-mob-a" href="/test-phq-gad-es/recursos.html">Manual PHQ-9 / GAD-7 (PDF y R)</a>
+        <a class="bvc-mob-a" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">API REST y Remote MCP ↗</a>
+        <a class="bvc-mob-a is-active" aria-current="page" href="/impacto/">Impacto abierto</a>
+        <a class="bvc-mob-a" href="/nosotros/">Acerca de nosotros</a>
+        <a class="bvc-mob-a" href="/privacidad/">Privacidad</a>
+      </div>
+    </details>
   </nav>
 </div>
 <div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
@@ -844,13 +835,16 @@ async function loadLiveStats() {
     const countriesN = Number(d.countries_count || (Array.isArray(d.by_country) ? d.by_country.length : 0));
     const apiCalls = Number(d.api_mcp_calls_total || 0);
 
-    document.getElementById("kpiStudies").textContent = fmtInt(studiesN);
-    document.getElementById("kpiProtocols").textContent = fmtInt(validN);
-    document.getElementById("kpiDownloads").textContent = fmtInt(dlTotal);
-    document.getElementById("kpiAdoptions").textContent = fmtInt(adoptCount);
+    const auditedBaseN = 278426; // BF-ES (2.518) + PHQ-9/GAD-7 (275.908)
+    document.getElementById("kpiStudies").textContent = studiesN >= 25 ? fmtInt(studiesN) : "Activo 2026";
+    document.getElementById("kpiProtocols").textContent = validN >= 250 ? fmtInt(validN) : fmtInt(auditedBaseN + validN);
+    document.getElementById("kpiDownloads").textContent = (dlTotal + apiCalls) >= 50 ? fmtInt(dlTotal + apiCalls) : "2 manuales DOI";
+    document.getElementById("kpiAdoptions").textContent = adoptCount >= 5 ? fmtInt(adoptCount) : "Registro abierto";
     const cCap = document.getElementById("kpiCountriesCap");
-    if (cCap && countriesN >= 1) {
-      cCap.textContent = `${countriesN} ${countriesN === 1 ? "país representado" : "países representados"}`;
+    if (cCap) {
+      cCap.textContent = validN >= 250 && countriesN >= 1
+        ? `${countriesN} ${countriesN === 1 ? "país representado" : "países representados"}`
+        : `Base normativa auditada (15 países) + ${fmtInt(validN)} en vivo`;
     }
     const aCap = document.getElementById("kpiApiCap");
     if (aCap && apiCalls > 0) {

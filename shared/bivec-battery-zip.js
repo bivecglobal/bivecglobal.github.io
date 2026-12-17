@@ -82,7 +82,7 @@
     { code:"GAD7", text:"Ha tenido miedo de que algo terrible fuera a pasar" }
   ];
   const OPT_LABELS = ["Ningún día", "Varios días", "Más de la mitad de los días", "Casi todos los días"];
-  const PHQ_CW = [[0,15,2,37.4,6.4],[1,35,6,42.7,5.3],[2,45,11,45.9,4.8],[3,55,18,48.3,4.7],[4,62,25,50.5,4.3],[5,68,33,52.5,4.0],[6,73,40,54.2,3.8],[7,77,47,55.8,3.7],[8,81,54,57.2,3.6],[9,84,60,58.6,3.5],[10,86,65,59.9,3.4],[11,88,70,61.1,3.3],[12,89,74,62.3,3.3],[13,91,78,63.4,3.2],[14,92,82,64.6,3.2],[15,93,84,65.8,3.2],[16,94,87,66.9,3.2],[17,95,90,68.0,3.1],[18,96,91,69.2,3.2],[19,97,93,70.3,3.2],[20,98,94,71.5,3.2],[21,98,96,72.7,3.3],[22,99,97,74.0,3.4],[23,99,98,75.3,3.5],[24,99,98,76.7,3.6],[25,99,99,78.3,3.7],[26,99,99,80.0,3.8],[27,99,99,82.3,3.8]];
+  const PHQ_CW = [[0,15,2,37.4,6.4],[1,35,6,42.7,5.3],[2,45,11,45.9,4.8],[3,55,18,48.3,4.7],[4,62,25,50.5,4.3],[5,68,33,52.5,4.0],[6,73,40,54.2,3.8],[7,77,47,55.8,3.7],[8,81,54,57.2,3.6],[9,84,60,58.6,3.5],[10,86,65,59.9,3.4],[11,88,70,61.1,3.3],[12,89,74,62.3,3.3],[13,91,78,63.5,3.2],[14,92,82,64.7,3.2],[15,93,84,65.8,3.2],[16,94,87,66.9,3.2],[17,95,90,68.0,3.1],[18,96,91,69.2,3.2],[19,97,93,70.3,3.2],[20,98,94,71.5,3.2],[21,98,96,72.7,3.3],[22,99,97,74.0,3.4],[23,99,98,75.3,3.5],[24,99,98,76.7,3.6],[25,99,99,78.3,3.7],[26,99,99,80.0,3.8],[27,99,99,82.3,3.8]];
   const GAD_CW = [[0,23,2,38.5,6.1],[1,51,6,44.5,4.6],[2,60,11,47.9,4.0],[3,66,18,50.4,3.7],[4,72,25,52.6,3.5],[5,77,34,54.6,3.4],[6,80,42,56.3,3.3],[7,83,52,57.9,3.3],[8,85,60,59.4,3.3],[9,87,66,60.9,3.2],[10,89,72,62.3,3.2],[11,90,76,63.7,3.2],[12,92,81,65.0,3.1],[13,93,84,66.4,3.1],[14,94,88,67.7,3.1],[15,95,90,69.0,3.1],[16,96,93,70.4,3.2],[17,97,95,71.9,3.3],[18,98,96,73.5,3.4],[19,98,98,75.3,3.6],[20,99,99,77.2,3.7],[21,99,99,80.1,4.1]];
 
   const CLINICAL_IDS = new Set(["phq-gad-es-1.0", "phq9-es-1.0", "gad7-es-1.0", "phq8-gad7-es-1.0"]);
@@ -117,7 +117,7 @@
   }
 
   function escHtml(s) {
-    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
 
   function fmtEs(n, d) {
@@ -154,7 +154,8 @@
   }
 
   function csvCell(v) {
-    const s = String(v == null ? "" : v);
+    let s = String(v == null ? "" : v);
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
     if (/[",\r\n]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
     return s;
   }
@@ -660,6 +661,7 @@
     };
 
     for (let i = 0; i < subset.length; i++) {
+      if (i > 0 && i % 4 === 0) await new Promise(r => setTimeout(r, 0));
       if (onProgress) onProgress(`Generando informe ${i + 1} de ${subset.length}...`);
       const item = subset[i];
       const realName = hasRoster ? roster.getName(item.displayCode) : "";
@@ -746,7 +748,7 @@
     }
 
     if (onProgress) onProgress("Empaquetando archivo .zip...");
-    const blob = await zip.generateAsync({ type: "blob" });
+    const blob = await zip.generateAsync({ type: "blob", compression: "STORE" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = `BIVEC_${safeFileCode(studyCode, "Grupo")}_${layout === "folders" ? "2Carpetas" : "Informes_Unidos"}.zip`;
