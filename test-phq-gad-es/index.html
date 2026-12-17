@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta id="metaThemeColor" name="theme-color" content="#FFFFFF">
   <title>Test de Depresión y Ansiedad Gratis (PHQ-9 y GAD-7) | BIVEC</title>
   <meta name="description" content="Aplica gratis el Test de Depresión y Ansiedad (PHQ-9 y GAD-7) en español en 2–3 minutos. Sin registro obligatorio, con percentiles hispanos (N = 275.908), barras visuales e informe PDF A4 editable.">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
@@ -258,8 +259,9 @@
     .sync-pill { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; padding: 0.32rem 0.7rem; border-radius: 999px; background: #ecfdf5; color: #166534; border: 1px solid #bbf7d0; margin-bottom: 1rem; }
     .sync-pill.warn { background: #fffbeb; color: #92400e; border-color: #fde68a; }
     .webview-bar { display:none; background:#fffbeb; color:#92400e; border-bottom:1px solid #fde68a; padding:0.55rem 1rem; font-size:0.79rem; text-align:center; line-height:1.4; }
-    .q-guide { font-size:0.82rem; color:var(--muted); background:var(--subtle); border-left:3px solid var(--accent); padding:0.55rem 0.8rem; border-radius:0 6px 6px 0; margin-bottom:1.25rem; line-height:1.45; transition:opacity 0.25s; }
-    .q-guide.subtle { opacity:0.62; font-size:0.76rem; padding:0.35rem 0.65rem; }
+    .q-guide { font-size:0.8rem; color:var(--q-muted, var(--muted)); background:var(--q-subtle, var(--subtle)); border:1px solid var(--q-border, var(--line)); padding:0.5rem 0.75rem; border-radius:10px; margin-bottom:0.95rem; line-height:1.42; text-align:center; }
+    .q-guide strong { color:var(--q-ink, var(--ink)); font-weight:600; }
+    .q-guide-sub.is-hidden { display:none; }
     .pill-group { display:flex; flex-wrap:wrap; gap:0.45rem; }
     .pill-btn { padding:0.42rem 0.85rem; border-radius:999px; border:1px solid #cbd5e1; background:#fff; color:var(--ink); font-size:0.82rem; font-family:inherit; cursor:pointer; transition:all 0.14s; }
     .pill-btn:hover { border-color:var(--accent); color:var(--accent); }
@@ -267,13 +269,12 @@
     .receipt-card { background:#fff; border:1px solid #bbf7d0; border-top:4px solid #166534; border-radius:10px; padding:1.6rem 1.4rem; box-shadow:0 4px 16px rgba(15,23,42,0.05); }
     .receipt-code { font-family:ui-monospace,Menlo,monospace; font-size:1.35rem; font-weight:700; color:var(--accent); background:var(--subtle); padding:0.5rem 0.85rem; border-radius:6px; display:inline-block; margin:0.5rem 0 0.85rem; letter-spacing:0.04em; }
     .consort-box { background:var(--subtle); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:6px; padding:0.9rem 1rem; margin:1.1rem 0 1.4rem; font-size:0.83rem; line-height:1.5; }
-    .swipe-hint { display:none; font-size:0.75rem; color:#8c97a8; }
+    .swipe-hint { display:none; font-size:0.75rem; color:var(--q-muted, #526072); }
     .demo-grid { display:grid; grid-template-columns:115px 1fr; gap:0.85rem; align-items:start; margin-bottom:1.15rem; }
     @media (max-width: 560px) {
       .demo-grid { grid-template-columns:1fr; gap:0.9rem; }
       .demo-grid #fAge { max-width:145px; }
     }
-    @media (max-width: 600px) { .swipe-hint { display:inline; } }
 
     .start-foot { margin-top: 1.65rem; font-size: 0.83rem; color: var(--muted); }
     .start-foot a { text-decoration: underline; text-underline-offset: 2px; color: var(--accent); }
@@ -496,43 +497,104 @@
       .modal-card-foot .btn { width: 100%; min-height: 44px; }
     }
 
-    /* 2. PREGUNTA ÚNICA (ENUNCIADO COMO FOCO ÚNICO + 5 CÍRCULOS ESTABLES) */
-    .q-wrap, #view-finish { background: #fff; border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 16px; padding: 1.95rem 1.85rem; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04); }
-    @media (max-width: 640px) { .q-wrap, #view-finish { padding: 1.35rem 1.05rem; border-radius: 14px; } }
-    .q-counter { font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; margin-bottom: 0.75rem; text-align: center; }
-    .q-text {
-      font-size: clamp(1.3rem, 3.6vw, 1.72rem);
-      font-weight: 600; letter-spacing: -0.02em; line-height: 1.32;
-      color: var(--ink);
-      margin: 0 auto 2rem; min-height: 4.8rem; max-width: 34ch;
-      display: flex; align-items: center; justify-content: center; text-align: center;
-      transition: opacity 0.16s ease, transform 0.16s ease;
+    /* 2. PREGUNTA ÚNICA — ERGONOMÍA VISUAL Y PROTECCIÓN OCULAR (PARIDAD CON BIG FIVE) */
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
     }
-    .q-text.fading { opacity: 0; transform: translateY(-4px); }
+    .q-theme-btn {
+      display: none; position: relative;
+      width: 36px; height: 36px; border-radius: 999px;
+      border: 1px solid var(--q-border, #E5E1D8);
+      background: var(--q-surface, #FCFBF8); color: var(--q-muted, #526072);
+      align-items: center; justify-content: center; cursor: pointer; padding: 0;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.1s ease;
+    }
+    .q-theme-btn::after { content: ""; position: absolute; inset: -4px; }
+    .q-theme-btn:active { transform: scale(0.94); }
+    .q-theme-btn .ic-sun { display: none; }
+    body.quiz-mode .q-theme-btn { display: inline-flex; }
+    body.quiz-mode.quiz-night .q-theme-btn .ic-moon { display: none; }
+    body.quiz-mode.quiz-night .q-theme-btn .ic-sun { display: block; }
 
-    .scale-row {
-      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start;
-      gap: 0.45rem; max-width: 480px; margin: 0 auto 2.15rem;
-      transition: opacity 0.16s ease;
+    body.quiz-mode {
+      --q-bg: #F6F5F1;
+      --q-surface: #FCFBF8;
+      --q-border: #E5E1D8;
+      --q-ink: #1E293B;
+      --q-muted: #526072;
+      --q-subtle: #EFECE5;
+      --q-key-bg: #FFFFFF;
+      --q-key-border: #D4CFC5;
+      --q-accent: #1E3A5F;
+      --q-accent-ink: #FFFFFF;
+      --q-accent-soft: #EBF1F8;
+      --q-accent-ring: rgba(30, 58, 95, 0.22);
+      --q-progress-track: #E5E1D8;
+      --q-progress-fill: #1E3A5F;
+      --q-header-bg: rgba(246, 245, 241, 0.94);
+      background: var(--q-bg);
+      color: var(--q-ink);
+      transition: background-color 0.22s ease, color 0.22s ease;
     }
-    .scale-row.cooling { pointer-events: none; opacity: 0.68; }
-    .scale-opt { display:grid; grid-template-rows: 54px auto; justify-items:center; align-items:center; row-gap:0.42rem; min-width:0; }
-    .scale-lbl { align-self:start; font-size:0.71rem; letter-spacing:-0.01em; color:var(--muted); text-align:center; line-height:1.18; user-select:none; transition: color 0.12s ease; max-width:100%; }
-    .scale-opt.is-picked .scale-lbl { color: var(--accent); font-weight: 600; }
-    .circle-btn {
-      width: 52px; height: 52px; padding: 0; line-height: 1; flex-shrink: 0;
-      font-variant-numeric: tabular-nums;
-      border-radius: 50%;
-      border: 2px solid #c3cddb;
-      background: #ffffff;
-      color: var(--muted);
-      font-size: 0.96rem; font-weight: 600; font-family: inherit;
-      cursor: pointer; outline: none;
-      display: inline-flex; align-items: center; justify-content: center;
-      transition: border-color 0.12s, background-color 0.12s, transform 0.1s, color 0.12s;
-      -webkit-tap-highlight-color: transparent;
+    body.quiz-mode.quiz-night {
+      --q-bg: #12161F;
+      --q-surface: #1A202C;
+      --q-border: #2B3445;
+      --q-ink: #E2E8F0;
+      --q-muted: #9BA6B8;
+      --q-subtle: #1E2634;
+      --q-key-bg: #202837;
+      --q-key-border: #334155;
+      --q-accent: #317A74;
+      --q-accent-ink: #FFFFFF;
+      --q-accent-soft: rgba(49, 122, 116, 0.22);
+      --q-accent-ring: rgba(73, 155, 148, 0.34);
+      --q-progress-track: #222B3A;
+      --q-progress-fill: #499B94;
+      --q-header-bg: rgba(18, 22, 31, 0.94);
     }
-    .circle-btn.sz-lg, .circle-btn.sz-md, .circle-btn.sz-sm { width: 52px; height: 52px; padding: 0; }
+    body.quiz-mode .top-progress { background: var(--q-progress-track); }
+    body.quiz-mode .top-progress-fill { background: var(--q-progress-fill); }
+    body.quiz-mode header { background: var(--q-header-bg); border-bottom-color: var(--q-border); }
+    body.quiz-mode .head-in { position: relative; }
+    body.quiz-mode .h-left { color: var(--q-ink); }
+    body.quiz-mode .h-left .b-sub { color: var(--q-muted); }
+    body.quiz-mode #headerCounter {
+      position: absolute; left: 50%; transform: translateX(-50%);
+      color: var(--q-muted); font-weight: 600; font-size: 0.84rem; letter-spacing: -0.01em;
+      pointer-events: none; white-space: nowrap;
+    }
+    body.quiz-mode .bivec-top-btn { display: none !important; }
+    body.quiz-mode.quiz-night #speedModal .modal-card {
+      background: var(--q-surface) !important; border-color: var(--q-border); color: var(--q-ink);
+    }
+    body.quiz-mode.quiz-night #speedModal h3 { color: var(--q-ink) !important; }
+    body.quiz-mode.quiz-night #speedModal p { color: var(--q-muted) !important; }
+    body.quiz-mode.quiz-night #speedModal .btn {
+      background: var(--q-accent); border-color: var(--q-accent); color: var(--q-accent-ink);
+    }
+
+    .q-wrap, #view-finish { background: #fff; border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 16px; padding: 1.95rem 1.85rem; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04); }
+    @media (max-width: 640px) { #view-finish { padding: 1.35rem 1.05rem; border-radius: 14px; } }
+    body.quiz-mode .q-wrap {
+      background: var(--q-surface); border-color: var(--q-border);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03), 0 8px 24px -14px rgba(15, 23, 42, 0.08);
+      transition: background-color 0.22s ease, border-color 0.22s ease;
+    }
+    .q-counter { font-size: 0.82rem; color: var(--q-muted, var(--muted)); font-variant-numeric: tabular-nums; margin-bottom: 0.75rem; text-align: center; }
+    .q-text {
+      font-size: clamp(1.16rem, 3.2vw, 1.52rem);
+      font-weight: 500; letter-spacing: -0.008em; line-height: 1.4;
+      color: var(--q-ink, var(--ink));
+      margin: 0 auto 1.5rem; min-height: 5.4rem; max-width: 36ch;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      text-wrap: balance;
+      will-change: opacity;
+      transition: opacity 0.11s ease;
+    }
+    .q-text.fading { opacity: 0.12; }
+
     .save-acct-btn { height: 38px; padding: 0 0.78rem; border-radius: 9px; border: 1px solid #cbd5e1; background: #fff; color: var(--ink); font: inherit; font-size: 0.79rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 0.36rem; white-space: nowrap; text-decoration: none; transition: border-color 0.14s, background 0.14s, color 0.14s; }
     .save-acct-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--subtle); }
     .save-acct-btn.saved { background: #ecfdf5; border-color: rgba(22,101,52,0.24); color: #166534; }
@@ -544,37 +606,16 @@
     .bf-v2-note { margin: 1rem 0 1.2rem; padding: 0.9rem 1.05rem; background: var(--subtle); border: 1px solid var(--line); border-radius: 10px; font-size: 0.82rem; color: var(--muted); line-height: 1.58; }
     .bf-v2-note strong { color: var(--ink); }
     .bf-v2-note a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
-    @media (hover: hover) and (pointer: fine) {
-      .circle-btn:hover { border-color: var(--accent); color: var(--accent); transform: scale(1.05); }
-    }
-    .circle-btn:focus:not(:focus-visible) { outline: none; box-shadow: none; }
-    .circle-btn:focus-visible { box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.22); border-color: var(--accent); }
-    .circle-btn.selected { background: var(--accent); border-color: var(--accent); color: #ffffff; transform: scale(0.96); }
-
-    .scale-poles {
-      display: grid; grid-template-columns: 1fr auto 1fr;
-      max-width: 470px; margin: 0 auto 2.3rem;
-      font-size: 0.8rem; color: var(--muted);
-    }
-    .scale-poles span:nth-child(2) { text-align: center; opacity: 0.8; }
-    .scale-poles span:nth-child(3) { text-align: right; }
 
     .q-nav {
       display: flex; justify-content: space-between; align-items: center;
-      padding-top: 1.2rem; border-top: 1px solid var(--line);
-      font-size: 0.84rem; color: var(--muted);
+      padding-top: 1rem; border-top: 1px solid var(--q-border, var(--line));
+      font-size: 0.84rem; color: var(--q-muted, var(--muted));
     }
-    .link-btn { background: none; border: none; padding: 0.4rem 0; font: inherit; color: var(--muted); cursor: pointer; }
-    .link-btn:hover:not(:disabled) { color: var(--accent); }
-    .link-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-    .kbd-hint { font-size: 0.78rem; color: #8c97a8; }
-    @media (max-width: 600px) {
-      .kbd-hint { display: none; }
-      .scale-row { gap: 0.28rem; }
-      .scale-opt { grid-template-rows: 48px auto; row-gap: 0.38rem; }
-      .circle-btn, .circle-btn.sz-lg, .circle-btn.sz-md, .circle-btn.sz-sm { width: 46px; height: 46px; font-size: 0.9rem; }
-      .scale-lbl { font-size: 0.66rem; line-height: 1.16; letter-spacing: -0.01em; }
-    }
+    .link-btn { background: none; border: none; padding: 0.5rem 0.2rem; min-height: 40px; font: inherit; color: var(--q-muted, var(--muted)); cursor: pointer; }
+    .link-btn:hover:not(:disabled) { color: var(--q-accent, var(--accent)); }
+    .link-btn:disabled { opacity: 0.34; cursor: not-allowed; }
+    .kbd-hint { font-size: 0.78rem; color: var(--q-muted, #526072); opacity: 0.8; }
 
     /* 3. PASO FINAL OPCIONAL */
     body.boot-hide #view-start { display: none !important; }
@@ -733,14 +774,16 @@
   @media (max-width:440px) { .mode-pills .mp-btn { font-size:0.72rem; padding:0.44rem 0.22rem; } }
   #researchOptBox summary { list-style:none; }
   #researchOptBox summary::-webkit-details-marker { display:none; }
-  .phq-scale-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:0.65rem; margin:1.35rem 0 1.45rem; }
-  .phq-opt { display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:0.45rem; min-height:92px; padding:0.95rem 0.55rem 0.75rem; border-radius:12px; border:1.5px solid #E2E8F0; background:#fff; color:var(--ink); cursor:pointer; font:inherit; text-align:center; transition:all 0.14s; }
-  .phq-opt:hover { border-color:var(--accent); background:var(--subtle); }
-  .phq-opt.selected { border-color:var(--accent); background:var(--accent-soft); box-shadow:0 0 0 2px rgba(20,43,71,0.12); }
-  .phq-opt .pn { width:34px; height:34px; flex:0 0 34px; border-radius:999px; background:var(--subtle); border:1px solid var(--line); display:inline-flex; align-items:center; justify-content:center; font-size:0.88rem; font-weight:700; color:var(--accent); }
-  .phq-opt.selected .pn { background:var(--accent); color:#fff; border-color:var(--accent); }
-  .phq-opt .pl { font-size:0.81rem; font-weight:500; color:var(--muted); line-height:1.28; }
-  .phq-opt.selected .pl { color:var(--ink); font-weight:600; }
+  .phq-scale-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:0.6rem; margin:1.2rem 0 1.35rem; }
+  .phq-scale-grid.cooling { pointer-events:none; }
+  .phq-opt { display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:0.45rem; min-height:92px; padding:0.9rem 0.55rem 0.75rem; border-radius:13px; border:1.5px solid var(--q-key-border, #CBD5E1); background:var(--q-key-bg, #fff); color:var(--q-ink, var(--ink)); cursor:pointer; font:inherit; text-align:center; touch-action:manipulation; transition:border-color 0.11s ease, background-color 0.11s ease, transform 0.1s ease, box-shadow 0.12s ease; }
+  @media (hover:hover) and (pointer:fine) { .phq-opt:hover { border-color:var(--q-accent, var(--accent)); background:var(--q-subtle, var(--subtle)); } }
+  .phq-opt:active { transform:scale(0.96); }
+  .phq-opt.selected { border-color:var(--q-accent, var(--accent)); background:var(--q-accent-soft, var(--accent-soft)); box-shadow:0 0 0 3px var(--q-accent-ring, rgba(30,58,95,0.18)); transform:scale(0.97); }
+  .phq-opt .pn { width:32px; height:32px; flex:0 0 32px; border-radius:999px; background:var(--q-surface, var(--subtle)); border:1.5px solid var(--q-key-border, var(--line)); display:inline-flex; align-items:center; justify-content:center; font-size:0.88rem; font-weight:700; color:var(--q-ink, var(--accent)); font-variant-numeric:tabular-nums; transition:background-color 0.11s ease, color 0.11s ease, border-color 0.11s ease; }
+  .phq-opt.selected .pn { background:var(--q-accent, var(--accent)); color:var(--q-accent-ink, #fff); border-color:var(--q-accent, var(--accent)); }
+  .phq-opt .pl { font-size:0.81rem; font-weight:500; color:var(--q-muted, var(--muted)); line-height:1.26; }
+  .phq-opt.selected .pl { color:var(--q-ink, var(--ink)); font-weight:600; }
   .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:0.85rem; margin:1.1rem 0 1.25rem; }
   .kpi-card { display:flex; flex-direction:column; align-items:flex-start; border:1px solid var(--line); border-radius:13px; padding:1.05rem 1.15rem; background:#fff; }
   .kpi-card > div[style*="position:relative"] { width:100%; }
@@ -766,10 +809,39 @@
   .res-tbl th, .res-tbl td { padding:0.55rem 0.65rem; border-bottom:1px solid var(--line); text-align:left; }
   .res-tbl th { font-size:0.74rem; color:var(--muted); font-weight:600; text-transform:uppercase; background:var(--subtle); }
   @media (max-width:640px) {
-    .phq-scale-grid { grid-template-columns:1fr; gap:0.48rem; }
-    .phq-opt { flex-direction:row; justify-content:flex-start; min-height:54px; padding:0.65rem 0.95rem; gap:0.75rem; text-align:left; }
-    .phq-opt .pl { font-size:0.88rem; }
+    body.quiz-mode header { height:48px; padding:0 0.85rem; }
+    body.quiz-mode .h-left .b-sub { display:none; }
+    body.quiz-mode main {
+      min-height:calc(100dvh - 48px);
+      justify-content:flex-start;
+      padding:clamp(1.15rem, 5dvh, 2.5rem) 1rem max(1.6rem, env(safe-area-inset-bottom));
+    }
+    body.quiz-mode .q-wrap {
+      background:transparent; border:none; box-shadow:none;
+      padding:0; border-radius:0;
+    }
+    .q-guide { font-size:0.76rem; padding:0.44rem 0.68rem; margin-bottom:0.85rem; text-align:left; }
+    .q-text {
+      font-size:clamp(1.08rem, 4.3vw, 1.32rem);
+      font-weight:500; letter-spacing:-0.005em; line-height:1.42;
+      min-height:5.4rem;
+      margin:0 0 0.95rem; max-width:100%;
+      justify-content:flex-start; align-items:flex-start; text-align:left;
+      text-wrap:pretty;
+    }
+    .phq-scale-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:0.5rem; margin:0 0 0.95rem; }
+    .phq-opt { flex-direction:column; align-items:flex-start; justify-content:space-between; min-height:78px; padding:0.68rem 0.78rem; gap:0.42rem; text-align:left; }
+    .phq-opt .pn { width:28px; height:28px; flex:0 0 28px; font-size:0.82rem; }
+    .phq-opt .pl { font-size:0.83rem; line-height:1.22; }
+    .kbd-hint { display:none; }
+    .swipe-hint { display:inline; }
+    .swipe-hint.is-hidden { display:none; }
+    .q-nav { padding-top:0.75rem; margin-top:0.35rem; }
     input, select, textarea { font-size:16px !important; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .q-text, .phq-opt, .phq-opt .pn, body.quiz-mode { transition:none !important; }
+    .phq-opt:active, .phq-opt.selected { transform:none !important; }
   }
 </style>
   <script src="../shared/bivec-apa-citation.js?v=20261217p3" defer></script>
@@ -793,8 +865,12 @@
       <a id="headerBrandLink" href="../" title="Ir a BIVEC Open Lab"><span>BIVEC</span><span class="b-sub">Open Lab</span></a>
       <span id="studyBadge" class="study-tag" style="display:none;"></span>
     </div>
-    <div id="headerCounter" class="h-mid"></div>
+    <div id="headerCounter" class="h-mid" aria-live="off"></div>
     <div class="h-right">
+      <button id="quizThemeBtn" type="button" class="q-theme-btn" onclick="toggleQuizTheme()" aria-label="Activar modo descanso visual nocturno" aria-pressed="false" title="Modo noche / descanso visual">
+        <svg class="ic-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="ic-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+      </button>
       <a id="headerSuiteBtn" class="h-suite-pill" href="../app/">Iniciar sesión</a>
     </div>
   </div>
@@ -953,22 +1029,22 @@
   <!-- 2. UNA PREGUNTA POR PANTALLA (SIN OMITIR ÍTEM · CON PAUSAR Y CONTROL DE VELOCIDAD) -->
   <section id="view-quiz" class="stage q-wrap" style="display:none;">
     <div id="qGuide" class="q-guide">
-      <strong>Durante las últimas 2 semanas, ¿con qué frecuencia le han molestado los siguientes problemas?</strong><br>
-      Responde con sinceridad según cómo te has sentido realmente; no hay respuestas buenas ni malas.
+      <strong>Durante las últimas 2 semanas</strong>, ¿con qué frecuencia le han molestado los siguientes problemas?<span id="qGuideSub" class="q-guide-sub"> Responde con sinceridad; no hay respuestas buenas ni malas.</span>
     </div>
-    <div id="qCounter" class="q-counter">Pregunta 1 de 16</div>
+    <div id="qCounter" class="q-counter sr-only">Pregunta 1 de 16</div>
     <div id="qText" class="q-text"></div>
 
     <div id="scaleRow" class="phq-scale-grid" role="radiogroup" aria-label="Frecuencia en las últimas 2 semanas (0 a 3)">
-      <button type="button" class="phq-opt" data-v="0" onclick="answer(0)"><span class="pn">0</span><span class="pl">Ningún día</span></button>
-      <button type="button" class="phq-opt" data-v="1" onclick="answer(1)"><span class="pn">1</span><span class="pl">Varios días</span></button>
-      <button type="button" class="phq-opt" data-v="2" onclick="answer(2)"><span class="pn">2</span><span class="pl">Más de la mitad de los días</span></button>
-      <button type="button" class="phq-opt" data-v="3" onclick="answer(3)"><span class="pn">3</span><span class="pl">Casi todos los días</span></button>
+      <button type="button" class="phq-opt" data-v="0" role="radio" aria-checked="false" onclick="answer(0)"><span class="pn">0</span><span class="pl">Ningún día</span></button>
+      <button type="button" class="phq-opt" data-v="1" role="radio" aria-checked="false" onclick="answer(1)"><span class="pn">1</span><span class="pl">Varios días</span></button>
+      <button type="button" class="phq-opt" data-v="2" role="radio" aria-checked="false" onclick="answer(2)"><span class="pn">2</span><span class="pl">Más de la mitad de los días</span></button>
+      <button type="button" class="phq-opt" data-v="3" role="radio" aria-checked="false" onclick="answer(3)"><span class="pn">3</span><span class="pl">Casi todos los días</span></button>
     </div>
 
     <div class="q-nav">
       <button id="btnBack" class="link-btn" onclick="goBack()">← Anterior</button>
       <span class="kbd-hint">Teclas 0–3 para responder</span>
+      <span id="swipeHint" class="swipe-hint">Desliza → para volver</span>
       <button class="link-btn" onclick="pauseQuiz()">Pausar</button>
     </div>
   </section>
@@ -1312,7 +1388,10 @@ const STATE = {
   submissionId: "phq_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8),
   lastReport: null,
   isCreatingStudy: false,
-  isAdvancing: false
+  isAdvancing: false,
+  advanceTimer: null,
+  cooldownTimer: null,
+  fadeTimer: null
 };
 
 // Detectar navegadores internos (WhatsApp, Instagram, TikTok, LinkedIn, Android WebView) solo si habrá descargas
@@ -1377,6 +1456,7 @@ function showStage(id) {
   });
   document.body.classList.toggle("quiz-mode", id === "view-quiz");
   document.body.classList.toggle("report-mode", id === "view-report");
+  if (typeof syncThemeColorMeta === "function") syncThemeColorMeta();
   document.getElementById("bootLoader").style.display = "none";
   document.body.classList.remove("boot-hide");
   window.scrollTo({ top:0, behavior:"smooth" });
@@ -1518,17 +1598,86 @@ function startQuiz() {
   renderQuestion();
 }
 
+const K_QTHEME = "bivec:quiz_theme";
+function syncThemeColorMeta() {
+  const m = document.getElementById("metaThemeColor");
+  if (!m) return;
+  if (!document.body.classList.contains("quiz-mode")) { m.content = "#FFFFFF"; return; }
+  m.content = document.body.classList.contains("quiz-night") ? "#12161F" : "#F6F5F1";
+}
+function applyQuizTheme(isNight) {
+  document.body.classList.toggle("quiz-night", Boolean(isNight));
+  const btn = document.getElementById("quizThemeBtn");
+  if (btn) {
+    btn.setAttribute("aria-pressed", isNight ? "true" : "false");
+    btn.setAttribute("aria-label", isNight ? "Cambiar a modo papel cálido" : "Activar modo descanso visual nocturno");
+    btn.title = isNight ? "Modo papel cálido" : "Modo noche / descanso visual";
+  }
+  syncThemeColorMeta();
+}
+function initQuizTheme() {
+  let saved = null;
+  try { saved = localStorage.getItem(K_QTHEME); } catch(e) {}
+  const preferDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  applyQuizTheme(saved ? (saved === "night") : preferDark);
+}
+function toggleQuizTheme() {
+  const next = !document.body.classList.contains("quiz-night");
+  applyQuizTheme(next);
+  try { localStorage.setItem(K_QTHEME, next ? "night" : "day"); } catch(e) {}
+}
+function clearQuizTimers() {
+  clearTimeout(STATE.advanceTimer);
+  clearTimeout(STATE.cooldownTimer);
+  clearTimeout(STATE.fadeTimer);
+  STATE.isAdvancing = false;
+  const sr = document.getElementById("scaleRow");
+  if (sr) sr.classList.remove("cooling");
+  const qt = document.getElementById("qText");
+  if (qt) qt.classList.remove("fading");
+}
+initQuizTheme();
+
+// Gesto táctil móvil: deslizar a la derecha para volver a la pregunta anterior (respetando borde nativo)
+(function bindQuizSwipe() {
+  const el = document.getElementById("view-quiz");
+  if (!el) return;
+  let sx = 0, sy = 0, tracking = false;
+  el.addEventListener("touchstart", e => {
+    const x0 = e.touches.length === 1 ? e.touches[0].clientX : -1;
+    if (e.touches.length === 1 && x0 >= 28 && x0 <= window.innerWidth - 28) {
+      tracking = true; sx = x0; sy = e.touches[0].clientY;
+    } else { tracking = false; }
+  }, { passive: true });
+  el.addEventListener("touchcancel", () => { tracking = false; }, { passive: true });
+  el.addEventListener("touchend", e => {
+    if (!tracking || e.changedTouches.length !== 1) { tracking = false; return; }
+    tracking = false;
+    const dx = e.changedTouches[0].clientX - sx;
+    const dy = Math.abs(e.changedTouches[0].clientY - sy);
+    if (dx > 65 && dy < 55 && STATE.qIdx > 0) goBack();
+  }, { passive: true });
+})();
+
 function renderQuestion() {
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   const q = STATE.questions[STATE.qIdx];
   const tot = STATE.questions.length;
   const pct = Math.round(((STATE.qIdx) / tot) * 100);
   document.getElementById("topBar").style.width = pct + "%";
-  document.getElementById("headerCounter").textContent = `${STATE.qIdx + 1} / ${tot}`;
+  document.getElementById("headerCounter").textContent = `${q.scale} · ${STATE.qIdx + 1} / ${tot}`;
   document.getElementById("qCounter").textContent = `${q.scale} · Pregunta ${STATE.qIdx + 1} de ${tot}`;
   document.getElementById("qText").textContent = q.text;
+  const gs = document.getElementById("qGuideSub");
+  if (gs) gs.classList.toggle("is-hidden", STATE.qIdx >= 2);
+  const sw = document.getElementById("swipeHint");
+  if (sw) sw.classList.toggle("is-hidden", STATE.qIdx === 0 || STATE.qIdx >= 4);
   const cur = STATE.answers[q.code];
   document.querySelectorAll("#scaleRow .phq-opt").forEach(b => {
-    b.classList.toggle("selected", cur !== undefined && Number(b.dataset.v) === cur);
+    const isSel = cur !== undefined && Number(b.dataset.v) === cur;
+    b.classList.toggle("selected", isSel);
+    b.setAttribute("aria-checked", isSel ? "true" : "false");
+    b.blur();
   });
   document.getElementById("btnBack").style.visibility = STATE.qIdx === 0 ? "hidden" : "visible";
   STATE.qShownAt = performance.now();
@@ -1539,14 +1688,21 @@ function answer(val) {
   const q = STATE.questions[STATE.qIdx];
   if (!q) return;
   STATE.isAdvancing = true;
+  clearTimeout(STATE.advanceTimer);
+  clearTimeout(STATE.cooldownTimer);
+  clearTimeout(STATE.fadeTimer);
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  if (navigator.vibrate) { try { navigator.vibrate(8); } catch(e) {} }
   const dt = Math.round(performance.now() - STATE.qShownAt);
   STATE.answers[q.code] = val;
   STATE.rts[q.code] = dt;
   saveLocalProgress();
 
-  // Resalta la opción seleccionada durante el cooldown anti-doble-toque (protege Ítem 9)
+  // Resalta la opción seleccionada durante el cooldown anti-doble-toque (protege Ítem 9 sin parpadeo)
   document.querySelectorAll("#scaleRow .phq-opt").forEach(b => {
-    b.classList.toggle("selected", Number(b.dataset.v) === val);
+    const isSel = Number(b.dataset.v) === val;
+    b.classList.toggle("selected", isSel);
+    b.setAttribute("aria-checked", isSel ? "true" : "false");
   });
 
   // Control suave anti-rapidez (igual filosofía que Big Five)
@@ -1561,16 +1717,25 @@ function answer(val) {
     STATE.fastStreak = 0;
   }
 
+  const qt = document.getElementById("qText");
+  const sr = document.getElementById("scaleRow");
+  if (sr) sr.classList.add("cooling");
+
   if (STATE.qIdx + 1 < STATE.questions.length) {
-    STATE.qIdx++;
-    setTimeout(() => {
+    STATE.fadeTimer = setTimeout(() => { if (qt) qt.classList.add("fading"); }, 40);
+    STATE.advanceTimer = setTimeout(() => {
+      STATE.qIdx++;
       renderQuestion();
-      setTimeout(() => { STATE.isAdvancing = false; }, 160);
-    }, 160);
+      if (qt) qt.classList.remove("fading");
+      STATE.cooldownTimer = setTimeout(() => {
+        STATE.isAdvancing = false;
+        if (sr) sr.classList.remove("cooling");
+      }, 170);
+    }, 155);
   } else {
+    clearQuizTimers();
     document.getElementById("topBar").style.width = "100%";
     document.getElementById("headerCounter").textContent = "";
-    STATE.isAdvancing = false;
     openFinishStep();
   }
 }
@@ -1581,10 +1746,12 @@ function closeSpeedModal() {
 }
 
 function goBack() {
+  clearQuizTimers();
   if (STATE.qIdx > 0) { STATE.qIdx--; renderQuestion(); }
 }
 
 function pauseQuiz() {
+  clearQuizTimers();
   saveLocalProgress();
   document.getElementById("headerCounter").textContent = "";
   updateStartHint();
