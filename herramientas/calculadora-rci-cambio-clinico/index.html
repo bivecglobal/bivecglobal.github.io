@@ -19,59 +19,151 @@
   <meta property="og:image" content="https://somosbivec.com/og-bivec.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebApplication",
-        "name": "Calculadora RCI / ICF de Índice de Cambio Fiable — BIVEC Open Lab",
-        "url": "https://somosbivec.com/herramientas/calculadora-rci-cambio-clinico/",
-        "applicationCategory": "HealthApplication",
-        "operatingSystem": "Web",
-        "inLanguage": "es",
-        "isAccessibleForFree": true,
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "publisher": { "@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/" }
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://somosbivec.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Herramientas", "item": "https://somosbivec.com/herramientas/" },
-          { "@type": "ListItem", "position": 3, "name": "Índice de Cambio Fiable (RCI)", "item": "https://somosbivec.com/herramientas/calculadora-rci-cambio-clinico/" }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "¿Qué es el Índice de Cambio Fiable (RCI / ICF) de Jacobson y Truax?",
-            "acceptedAnswer": { "@type": "Answer", "text": "El Índice de Cambio Fiable (RCI en inglés, ICF en español; Jacobson & Truax, 1991) es un estadístico clínico que evalúa el cambio clínico significativo entre una medición inicial (T1) y un seguimiento (T2), descartando el error de medida con 95 % de confianza cuando |RCI| ≥ 1,96." }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Cuántos puntos debe bajar el PHQ-9 o el GAD-7 para considerarse una mejoría fiable?",
-            "acceptedAnswer": { "@type": "Answer", "text": "En el PHQ-9 (r ≈ 0,86, DE ≈ 5,4) se requiere habitualmente un descenso de al menos 5 a 6 puntos (RCI ≥ 1,96; MCID clínica estándar = 5 puntos). En el GAD-7 (r ≈ 0,88, DE ≈ 4,8) el umbral fiable oscila alrededor de 4 a 5 puntos (MCID = 4 puntos)." }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Cuál es la diferencia entre mejoría fiable y recuperación clínica?",
-            "acceptedAnswer": { "@type": "Answer", "text": "La mejoría fiable ocurre cuando el cambio supera el error de medición (|RCI| ≥ 1,96), aunque el paciente siga por encima del corte clínico (por ejemplo, PHQ-9 de 22 a 14). La recuperación clínica exige doble criterio: lograr mejoría fiable Y además cruzar por debajo del punto de corte de remisión (por ejemplo, PHQ-9 de 16 a 8, por debajo de 10)." }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Puedo usar esta calculadora con escalas distintas a PHQ-9 o GAD-7?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Sí. Selecciona 'Otra escala', ingresa la desviación estándar (DE) y la fiabilidad (α de Cronbach o test-retest) reportadas en el manual o validación de tu instrumento (como BDI-II, BAI, CORE-OM, DASS-21 o WHO-5) e indica si mejorar significa bajar o subir el puntaje." }
-          }
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://somosbivec.com/#organization",
+      "name": "BIVEC Open Lab",
+      "url": "https://somosbivec.com/"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://alexandericastro.github.io/#person",
+      "name": "Jaime Alexander Imbaquingo Castro",
+      "url": "https://orcid.org/0009-0001-3526-946X",
+      "sameAs": [
+        "https://orcid.org/0009-0001-3526-946X"
+      ],
+      "affiliation": {
+        "@id": "https://somosbivec.com/#organization"
       }
-    ]
-  }
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Calculadora RCI / ICF de Índice de Cambio Fiable — BIVEC Open Lab",
+      "url": "https://somosbivec.com/herramientas/calculadora-rci-cambio-clinico/",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "es",
+      "isAccessibleForFree": true,
+      "datePublished": "2026-04-15",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@id": "https://alexandericastro.github.io/#person"
+      },
+      "publisher": {
+        "@id": "https://somosbivec.com/#organization"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "citation": [
+        "Jacobson, N. S., & Truax, P. (1991). Clinical significance: A statistical approach to defining meaningful change in psychotherapy research. Journal of Consulting and Clinical Psychology, 59(1), 12-19.",
+        "Kroenke, K., Wu, J., Yu, Z., Bair, M. J., Kean, J., Stump, T., & Monahan, P. O. (2016). Patient Health Questionnaire Anxiety and Depression Scale (PHQ-ADS): Initial validation in three clinical trials. Psychosomatic Medicine, 78(6), 716-727."
+      ],
+      "lastReviewed": "2026-12-18",
+      "reviewedBy": {
+        "@type": "Person",
+        "name": "Jaime Alexander Imbaquingo Castro",
+        "sameAs": "https://orcid.org/0009-0001-3526-946X"
+      },
+      "image": {
+        "@id": "https://somosbivec.com/herramientas/calculadora-rci-cambio-clinico/#img-formula"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://somosbivec.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Herramientas",
+          "item": "https://somosbivec.com/herramientas/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Índice de Cambio Fiable (RCI)",
+          "item": "https://somosbivec.com/herramientas/calculadora-rci-cambio-clinico/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Qué es el Índice de Cambio Fiable (RCI / ICF) de Jacobson y Truax?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El Índice de Cambio Fiable (RCI en inglés, ICF en español; Jacobson & Truax, 1991) es un estadístico clínico que evalúa el cambio clínico significativo entre una medición inicial (T1) y un seguimiento (T2), descartando el error de medida con 95 % de confianza cuando |RCI| ≥ 1,96."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuántos puntos debe bajar el PHQ-9 o el GAD-7 para considerarse una mejoría fiable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En el PHQ-9 (r ≈ 0,86, DE ≈ 5,4) se requiere habitualmente un descenso de al menos 5 a 6 puntos (RCI ≥ 1,96; MCID clínica estándar = 5 puntos). En el GAD-7 (r ≈ 0,88, DE ≈ 4,8) el umbral fiable oscila alrededor de 4 a 5 puntos (MCID = 4 puntos)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuál es la diferencia entre mejoría fiable y recuperación clínica?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La mejoría fiable ocurre cuando el cambio supera el error de medición (|RCI| ≥ 1,96), aunque el paciente siga por encima del corte clínico (por ejemplo, PHQ-9 de 22 a 14). La recuperación clínica exige doble criterio: lograr mejoría fiable Y además cruzar por debajo del punto de corte de remisión (por ejemplo, PHQ-9 de 16 a 8, por debajo de 10)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puedo usar esta calculadora con escalas distintas a PHQ-9 o GAD-7?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Selecciona 'Otra escala', ingresa la desviación estándar (DE) y la fiabilidad (α de Cronbach o test-retest) reportadas en el manual o validación de tu instrumento (como BDI-II, BAI, CORE-OM, DASS-21 o WHO-5) e indica si mejorar significa bajar o subir el puntaje."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://somosbivec.com/herramientas/calculadora-rci-cambio-clinico/#img-formula",
+      "name": "Fórmulas y clasificación clínica del Índice de Cambio Fiable RCI / ICF (Jacobson-Truax)",
+      "contentUrl": "https://somosbivec.com/herramientas/img/formula-rci-cambio-fiable-jacobson-truax.webp",
+      "url": "https://somosbivec.com/herramientas/img/formula-rci-cambio-fiable-jacobson-truax.webp",
+      "encodingFormat": "image/webp",
+      "width": 1200,
+      "height": 1500,
+      "inLanguage": "es",
+      "representativeOfPage": true,
+      "caption": "Fórmulas del Índice de Cambio Fiable (RCI / ICF, Jacobson & Truax, 1991), 4 categorías clínicas y umbrales para PHQ-9, GAD-7 y PHQ-ADS.",
+      "creator": {
+        "@type": "Organization",
+        "name": "BIVEC Open Lab"
+      },
+      "creditText": "BIVEC Open Lab",
+      "copyrightNotice": "© 2026 BIVEC Open Lab · CC BY 4.0",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "acquireLicensePage": "https://somosbivec.com/herramientas/calculadora-rci-cambio-clinico/"
+    }
+  ]
+}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript></noscript>
   <!-- BIVEC:CHROME:START -->
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261217p2" />
   <script src="/shared/bivec-chrome.js?v=20261217p2" defer></script>
@@ -93,6 +185,14 @@
     .grid-2 { display:grid; grid-template-columns:1fr 1.05fr; gap:1.25rem; align-items:start; }
     .card { background:#fff; border:1px solid var(--line); border-radius:15px; padding:1.35rem; box-shadow:0 1px 2px rgba(15,23,42,0.03); }
     .card h2 { font-size:1.02rem; font-weight:650; margin:0 0 0.85rem; }
+    .byline { display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem 0.7rem; font-size:0.78rem; color:var(--muted-2); margin:-0.3rem 0 1rem; }
+    .byline a { color:var(--brand); font-weight:600; text-decoration:underline; text-underline-offset:2px; }
+    .one-liner { background:#F8FAFC; border:1px solid var(--line); border-left:3px solid var(--ok); border-radius:10px; padding:0.72rem 0.95rem; margin:0 0 1.35rem; font-size:0.88rem; color:var(--ink); }
+    .one-liner strong { color:var(--ok); }
+    .adv-opt { border:1px solid var(--line); border-radius:10px; padding:0.65rem 0.85rem; margin-top:0.85rem; background:#F8FAFC; }
+    .adv-opt summary { font-size:0.81rem; font-weight:600; color:var(--brand); cursor:pointer; }
+    .adv-opt[open] summary { margin-bottom:0.75rem; }
+    caption { caption-side:top; text-align:left; font-size:0.78rem; font-weight:600; color:var(--muted); padding:0 0 0.45rem; }
     .preset-row { display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:1rem; }
     .pill { height:35px; padding:0 0.78rem; border-radius:9px; border:1px solid var(--line-strong); background:#fff; color:var(--muted); font:inherit; font-size:0.81rem; font-weight:600; cursor:pointer; }
     .pill.active { background:var(--brand); border-color:var(--brand); color:#fff; }
@@ -308,6 +408,13 @@
   <h1>Calculadora de Índice de Cambio Fiable (RCI / ICF) y Cambio Clínico Significativo</h1>
   <p class="lead">Calcula el <strong>Índice de Cambio Fiable (RCI / ICF de Jacobson y Truax, 1991)</strong> para determinar si el cambio entre dos mediciones (<strong>T1 → T2</strong>) constituye un <strong>cambio clínico significativo</strong> (recuperación clínica), mejoría fiable, estabilidad o deterioro — con presets hispanos para <strong>PHQ-9, GAD-7 y PHQ-ADS</strong> o cualquier escala.</p>
 
+  <div class="byline">
+    <span>Revisado por <strong>Jaime Alexander Imbaquingo Castro</strong> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer">ORCID 0009-0001-3526-946X</a> · BIVEC Open Lab)</span>
+    <span aria-hidden="true">·</span>
+    <time datetime="2026-12-18">Última revisión: 18 dic 2026</time>
+  </div>
+  <div class="one-liner"><strong>En 1 frase:</strong> Comprueba si el cambio de un paciente entre la sesión inicial (T1) y el seguimiento (T2) es una mejoría clínica real o solo margen de error del test.</div>
+
   <div class="grid-2">
     <section class="card" aria-label="Parámetros de evaluación RCI">
       <h2>1. Elige escala e ingresa T1 y T2</h2>
@@ -329,30 +436,33 @@
         </div>
       </div>
 
-      <div class="row-2">
-        <div class="field">
-          <label for="inSd">Desviación estándar (DE)</label>
-          <input id="inSd" type="number" step="0.01" min="0.1" value="5.40" oninput="calcRci()" />
+      <details id="rciAdvDetails" class="adv-opt">
+        <summary>Parámetros psicométricos de la escala (DE, fiabilidad y corte)</summary>
+        <div class="row-2">
+          <div class="field">
+            <label for="inSd">Desviación estándar (DE)</label>
+            <input id="inSd" type="number" step="0.01" min="0.1" value="5.40" oninput="calcRci()" />
+          </div>
+          <div class="field">
+            <label for="inRel">Fiabilidad (α o test-retest)</label>
+            <input id="inRel" type="number" step="0.01" min="0.05" max="0.99" value="0.86" oninput="calcRci()" />
+          </div>
         </div>
-        <div class="field">
-          <label for="inRel">Fiabilidad (α o test-retest)</label>
-          <input id="inRel" type="number" step="0.01" min="0.05" max="0.99" value="0.86" oninput="calcRci()" />
-        </div>
-      </div>
 
-      <div class="row-2">
-        <div class="field" style="margin-bottom:0;">
-          <label for="inCut">Corte clínico (remisión)</label>
-          <input id="inCut" type="number" step="0.1" value="10" oninput="calcRci()" />
+        <div class="row-2">
+          <div class="field" style="margin-bottom:0;">
+            <label for="inCut">Corte clínico (remisión)</label>
+            <input id="inCut" type="number" step="0.1" value="10" oninput="calcRci()" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label for="inDir">¿Qué indica mejoría?</label>
+            <select id="inDir" onchange="calcRci()">
+              <option value="lower" selected>Bajar puntaje (síntomas: PHQ/GAD)</option>
+              <option value="higher">Subir puntaje (bienestar: WHO-5)</option>
+            </select>
+          </div>
         </div>
-        <div class="field" style="margin-bottom:0;">
-          <label for="inDir">¿Qué indica mejoría?</label>
-          <select id="inDir" onchange="calcRci()">
-            <option value="lower" selected>Bajar puntaje (síntomas: PHQ/GAD)</option>
-            <option value="higher">Subir puntaje (bienestar: WHO-5)</option>
-          </select>
-        </div>
-      </div>
+      </details>
     </section>
 
     <section class="card" aria-label="Diagnóstico de cambio fiable">
@@ -393,7 +503,8 @@
     <h3>Las 4 categorías clínicas de Jacobson y Truax (1991)</h3>
     <div class="guide-tbl-wrap">
       <table class="guide-tbl">
-        <thead><tr><th>Categoría</th><th>Criterio estadístico (RCI)</th><th>Criterio clínico (Corte)</th><th>Interpretación para historia clínica o tesis</th></tr></thead>
+        <caption>Clasificación de cambio clínico significativo según Jacobson y Truax (1991)</caption>
+        <thead><tr><th scope="col">Categoría</th><th scope="col">Criterio estadístico (RCI)</th><th scope="col">Criterio clínico (Corte)</th><th scope="col">Interpretación para historia clínica o tesis</th></tr></thead>
         <tbody>
           <tr><td><strong>Recuperación clínica</strong></td><td>Mejoría fiable (|RCI| ≥ 1,96)</td><td>Cruza por debajo del corte clínico</td><td>Doble criterio cumplido: el paciente redujo síntomas más allá del error de medida y regresó al rango normativo/subclínico.</td></tr>
           <tr><td><strong>Mejoría fiable</strong></td><td>Mejoría fiable (|RCI| ≥ 1,96)</td><td>Permanece sobre el corte clínico</td><td>Progreso real y sólido (p. ej., PHQ-9 de 22 a 14), aunque todavía se recomienda sostener la intervención activa.</td></tr>
@@ -406,7 +517,8 @@
     <h3>Parámetros de referencia precargados (PHQ-9, GAD-7 y PHQ-ADS)</h3>
     <div class="guide-tbl-wrap">
       <table class="guide-tbl">
-        <thead><tr><th>Escala</th><th>Rango</th><th>DE / Fiabilidad (r)</th><th>Umbral RCI aprox.</th><th>MCID clínica</th><th>Corte remisión</th></tr></thead>
+        <caption>Parámetros normativos precargados para cálculo RCI / MCID en PHQ-9, GAD-7 y PHQ-ADS</caption>
+        <thead><tr><th scope="col">Escala</th><th scope="col">Rango</th><th scope="col">DE / Fiabilidad (r)</th><th scope="col">Umbral RCI aprox.</th><th scope="col">MCID clínica</th><th scope="col">Corte remisión</th></tr></thead>
         <tbody>
           <tr><td><strong>PHQ-9</strong> (Depresión)</td><td>0–27</td><td>DE = 5,40 · α = 0,86</td><td>± 5,6 puntos</td><td>≥ 5 puntos (o ↓ 50 %)</td><td>&lt; 10 (remisión estricta &lt; 5)</td></tr>
           <tr><td><strong>GAD-7</strong> (Ansiedad)</td><td>0–21</td><td>DE = 4,80 · α = 0,88</td><td>± 4,6 puntos</td><td>≥ 4 puntos</td><td>&lt; 8 (corte estándar &lt; 10)</td></tr>
@@ -505,8 +617,8 @@
 <script>
 var PRESETS = {
   phq9:   { name: "PHQ-9 (Depresión)", sd: 5.40, rel: 0.86, cut: 10, max: 27, dir: "lower", t1: 16, t2: 8 },
-  gad7:   { name: "GAD-7 (Ansiedad)", sd: 4.90, rel: 0.89, cut: 10, max: 21, dir: "lower", t1: 14, t2: 7 },
-  phqads: { name: "PHQ-ADS (Depresión + Ansiedad)", sd: 9.50, rel: 0.92, cut: 20, max: 48, dir: "lower", t1: 28, t2: 14 },
+  gad7:   { name: "GAD-7 (Ansiedad)", sd: 4.80, rel: 0.88, cut: 8, max: 21, dir: "lower", t1: 14, t2: 6 },
+  phqads: { name: "PHQ-ADS (Depresión + Ansiedad)", sd: 9.20, rel: 0.91, cut: 10, max: 48, dir: "lower", t1: 24, t2: 9 },
   custom: { name: "Escala personalizada", sd: 10.0, rel: 0.85, cut: 50, max: 100, dir: "lower", t1: 62, t2: 46 }
 };
 var _activePreset = "phq9";
@@ -521,6 +633,8 @@ function applyPreset(key, btn) {
   document.getElementById("inDir").value = p.dir;
   document.getElementById("inT1").value = p.t1;
   document.getElementById("inT2").value = p.t2;
+  var adv = document.getElementById("rciAdvDetails");
+  if (adv) adv.open = (key === "custom");
   calcRci();
 }
 function calcRci() {
@@ -545,7 +659,7 @@ function calcRci() {
   if (reliable && improvedDir && crossedCut) {
     cls = "ok";
     title = "Recuperación clínicamente significativa";
-    desc = "Cambio estadísticamente fiable (|RCI| ≥ 1,96) y cruce por debajo del punto de corte clínico (" + fmt(cut, 1) + ").";
+    desc = "Cambio estadísticamente fiable (|RCI| ≥ 1,96) y cruce " + (dir === "lower" ? "por debajo" : "por encima") + " del punto de corte clínico (" + fmt(cut, 1) + ").";
   } else if (reliable && improvedDir) {
     cls = "ok";
     title = "Mejoría estadísticamente fiable";

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Herramientas Gratuitas para Tesis y Psicometría (APA 7) | BIVEC</title>
-  <meta name="description" content="Calculadoras gratis sin registro para tesis y psicometría: tamaño de muestra APA 7, V de Aiken IC 95 %, Alfa de Cronbach / Omega y cambio fiable RCI/ICF." />
+  <title>Herramientas Gratuitas para Tesis y Encuestas (APA 7) | BIVEC</title>
+  <meta name="description" content="Calculadoras gratis sin registro para tesis de todas las carreras (Psicología, Enfermería, Medicina, Educación y Administración): tamaño de muestra APA 7, V de Aiken IC 95 %, Alfa de Cronbach / Omega y RCI." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://somosbivec.com/herramientas/" />
   <link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/" />
@@ -23,16 +23,36 @@
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "Organization",
+        "@id": "https://somosbivec.com/#organization",
+        "name": "BIVEC Open Lab",
+        "url": "https://somosbivec.com/"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://alexandericastro.github.io/#person",
+        "name": "Jaime Alexander Imbaquingo Castro",
+        "url": "https://alexandericastro.github.io/",
+        "sameAs": [
+          "https://orcid.org/0009-0001-3526-946X",
+          "https://scholar.google.com/citations?user=mNEt-mgAAAAJ"
+        ],
+        "affiliation": { "@id": "https://somosbivec.com/#organization" }
+      },
+      {
         "@type": "CollectionPage",
-        "name": "Herramientas gratuitas para tesis y psicometría — BIVEC Open Lab",
+        "name": "Herramientas gratuitas para tesis, encuestas y psicometría — BIVEC Open Lab",
         "url": "https://somosbivec.com/herramientas/",
         "inLanguage": "es",
-        "description": "Colección de calculadoras psicométricas y metodológicas gratuitas que se ejecutan en el navegador sin subir datos personales.",
-        "publisher": { "@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/" }
+        "datePublished": "2026-04-15",
+        "dateModified": "2026-12-18",
+        "author": { "@id": "https://alexandericastro.github.io/#person" },
+        "description": "Colección de calculadoras metodológicas y psicométricas gratuitas para tesis universitarias de todas las carreras, 100 % en el navegador sin subir datos personales.",
+        "publisher": { "@id": "https://somosbivec.com/#organization" }
       },
       {
         "@type": "ItemList",
-        "name": "Calculadoras gratuitas para tesis de psicología y psicometría",
+        "name": "Calculadoras gratuitas para tesis e investigación universitaria",
         "itemListElement": [
           { "@type": "ListItem", "position": 1, "name": "Calculadora de Tamaño de Muestra para Tesis (APA 7)", "url": "https://somosbivec.com/herramientas/tamano-muestral-tesis/" },
           { "@type": "ListItem", "position": 2, "name": "Calculadora V de Aiken con IC 95 %", "url": "https://somosbivec.com/herramientas/v-de-aiken/" },
@@ -52,7 +72,8 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261217p2" />
   <script src="/shared/bivec-chrome.js?v=20261217p2" defer></script>
@@ -70,6 +91,8 @@
     .eyebrow { display:inline-flex; align-items:center; gap:0.45rem; font-size:0.78rem; font-weight:600; color:var(--brand); background:var(--brand-soft); border:1px solid #D6E2F0; padding:0.28rem 0.78rem; border-radius:999px; margin-bottom:1rem; }
     h1 { font-size:clamp(1.85rem, 3.8vw, 2.55rem); font-weight:700; letter-spacing:-0.03em; line-height:1.12; margin:0 0 0.75rem; max-width:24ch; }
     .lead { font-size:1rem; color:var(--muted); max-width:64ch; margin:0 0 2.2rem; }
+    .byline { display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem 0.7rem; font-size:0.78rem; color:var(--muted-2); margin:-0.35rem 0 1rem; }
+    .byline a { color:var(--brand); font-weight:600; text-decoration:underline; text-underline-offset:2px; }
     .tools-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:1.1rem; }
     .tool-card { display:flex; flex-direction:column; justify-content:space-between; background:#fff; border:1px solid var(--line); border-radius:16px; padding:1.45rem 1.5rem; transition:border-color 0.16s, box-shadow 0.16s, transform 0.16s; }
     .tool-card:hover { border-color:#94A3B8; box-shadow:0 10px 26px -14px rgba(15,23,42,0.16); transform:translateY(-2px); }
@@ -247,9 +270,14 @@
 <!-- BIVEC:HEADER:END -->
 
 <main>
-  <span class="eyebrow">100 % gratis · En tu navegador · Sin datos personales</span>
-  <h1>Herramientas gratuitas para tesis e investigación psicológica</h1>
-  <p class="lead">Utilidades prácticas diseñadas para estudiantes, docentes y psicólogos de Latinoamérica y España. Todo se calcula en tu propio dispositivo con salidas listas para copiar en normas APA 7.</p>
+  <span class="eyebrow">100 % gratis · Para todas las carreras · En tu navegador · 0 PII</span>
+  <h1>Herramientas gratuitas para tesis, encuestas e investigación</h1>
+  <div class="byline">
+    <span>Elaborado por <strong>Jaime Alexander Imbaquingo Castro</strong> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer">ORCID 0009-0001-3526-946X</a> · BIVEC Open Lab)</span>
+    <span aria-hidden="true">·</span>
+    <time datetime="2026-12-18">Actualizado: 18 dic 2026</time>
+  </div>
+  <p class="lead">Calculadoras prácticas diseñadas para estudiantes, tesistas, docentes e investigadores de <strong>Psicología, Enfermería, Medicina, Educación, Administración, Marketing y Ciencias Sociales</strong> en Latinoamérica y España. Todo se ejecuta en tu dispositivo con tablas y párrafos listos en normas APA 7.</p>
 
   <section class="tools-grid" aria-label="Listado de herramientas gratuitas">
     <a class="tool-card" href="/herramientas/tamano-muestral-tesis/">

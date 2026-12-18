@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Calculadora V de Aiken Online Gratis (IC 95 % y Tabla APA 7) | BIVEC</title>
-  <meta name="description" content="Calcula gratis la V de Aiken por juicio de expertos para tu tesis con intervalos de confianza al 95 % (Penfield & Giacobbi, 2004), pegando directo desde Excel y con tabla APA 7 lista para copiar." />
+  <meta name="description" content="Calcula gratis la V de Aiken por juicio de expertos para tesis de cualquier carrera (Psicología, Enfermería, Medicina, Educación y Administración) con IC 95 % (Penfield & Giacobbi) y tabla APA 7." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://somosbivec.com/herramientas/v-de-aiken/" />
   <link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/v-de-aiken/" />
@@ -19,59 +19,146 @@
   <meta property="og:image" content="https://somosbivec.com/og-bivec.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebApplication",
-        "name": "Calculadora de V de Aiken (IC 95 % y APA 7) — BIVEC Open Lab",
-        "url": "https://somosbivec.com/herramientas/v-de-aiken/",
-        "applicationCategory": "EducationalApplication",
-        "operatingSystem": "Web",
-        "inLanguage": "es",
-        "isAccessibleForFree": true,
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "publisher": { "@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/" }
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://somosbivec.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Herramientas", "item": "https://somosbivec.com/herramientas/" },
-          { "@type": "ListItem", "position": 3, "name": "Calculadora V de Aiken", "item": "https://somosbivec.com/herramientas/v-de-aiken/" }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "¿Cuál es el punto de corte aceptable para la V de Aiken en una tesis?",
-            "acceptedAnswer": { "@type": "Answer", "text": "El criterio más extendido en metodología hispanohablante es V ≥ 0,70 como mínimo aceptable (Charter, 2003) y V ≥ 0,80 como estándar exigente. Además, Merino-Soto y Livia (2009) recomiendan comprobar que el límite inferior (Li) del intervalo de confianza al 95 % supere al menos 0,50 (criterio liberal) o 0,70 (criterio estricto)." }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Cuántos jueces expertos se necesitan para calcular la V de Aiken?",
-            "acceptedAnswer": { "@type": "Answer", "text": "En tesis de grado suelen utilizarse entre 5 y 7 jueces expertos (siempre un número impar ayuda a evitar empates conceptuales), aunque para intervalos de confianza más estrechos y publicaciones en revistas científicas se recomienda entre 7 y 10 jueces." }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Por qué conviene reportar el intervalo de confianza al 95 % de Penfield y Giacobbi (2004)?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Porque con pocos jueces (por ejemplo 3 o 5) un valor puntual de V = 0,80 tiene mucha incertidumbre muestral. El método de puntuación asimétrica de Penfield y Giacobbi (2004) muestra el rango real dentro del cual se ubica la validez poblacional del ítem sin salirse del intervalo [0, 1]." }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Qué hago si un ítem obtiene V de Aiken menor a 0,70?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No siempre es obligatorio borrarlo de inmediato: primero revisa las observaciones cualitativas de los jueces en cada criterio (claridad, coherencia, relevancia). Si falló solo en claridad, reformula la redacción; si falló en relevancia o suficiencia, elimínalo o sustitúyelo y documenta el ajuste en tu capítulo de Metodología." }
-          }
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://somosbivec.com/#organization",
+      "name": "BIVEC Open Lab",
+      "url": "https://somosbivec.com/"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://alexandericastro.github.io/#person",
+      "name": "Jaime Alexander Imbaquingo Castro",
+      "url": "https://orcid.org/0009-0001-3526-946X",
+      "sameAs": [
+        "https://orcid.org/0009-0001-3526-946X"
+      ],
+      "affiliation": {
+        "@id": "https://somosbivec.com/#organization"
       }
-    ]
-  }
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Calculadora de V de Aiken (IC 95 % y APA 7) — BIVEC Open Lab",
+      "url": "https://somosbivec.com/herramientas/v-de-aiken/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "es",
+      "isAccessibleForFree": true,
+      "datePublished": "2026-04-15",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@id": "https://alexandericastro.github.io/#person"
+      },
+      "publisher": {
+        "@id": "https://somosbivec.com/#organization"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "citation": [
+        "Aiken, L. R. (1985). Three coefficients for analyzing the reliability and validity of ratings. Educational and Psychological Measurement, 45(1), 131-142.",
+        "Penfield, R. D., & Giacobbi, P. R. (2004). Applying a score confidence interval to Aiken's item content-relevance index. Measurement in Physical Education and Exercise Science, 8(4), 213-225.",
+        "Merino-Soto, C., & Livia, J. (2009). Intervalos de confianza asimétricos para el índice la validez de contenido: Un programa Visual Basic para la V de Aiken. Anales de Psicología, 25(1), 169-171."
+      ],
+      "image": {
+        "@id": "https://somosbivec.com/herramientas/v-de-aiken/#img-formula"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://somosbivec.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Herramientas",
+          "item": "https://somosbivec.com/herramientas/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Calculadora V de Aiken",
+          "item": "https://somosbivec.com/herramientas/v-de-aiken/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cuál es el punto de corte aceptable para la V de Aiken en una tesis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El criterio más extendido en metodología hispanohablante es V ≥ 0,70 como mínimo aceptable (Charter, 2003) y V ≥ 0,80 como estándar exigente. Además, Merino-Soto y Livia (2009) recomiendan comprobar que el límite inferior (Li) del intervalo de confianza al 95 % supere al menos 0,50 (criterio liberal) o 0,70 (criterio estricto)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuántos jueces expertos se necesitan para calcular la V de Aiken?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En tesis de grado suelen utilizarse entre 5 y 7 jueces expertos (siempre un número impar ayuda a evitar empates conceptuales), aunque para intervalos de confianza más estrechos y publicaciones en revistas científicas se recomienda entre 7 y 10 jueces."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Por qué conviene reportar el intervalo de confianza al 95 % de Penfield y Giacobbi (2004)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Porque con pocos jueces (por ejemplo 3 o 5) un valor puntual de V = 0,80 tiene mucha incertidumbre muestral. El método de puntuación asimétrica de Penfield y Giacobbi (2004) muestra el rango real dentro del cual se ubica la validez poblacional del ítem sin salirse del intervalo [0, 1]."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué hago si un ítem obtiene V de Aiken menor a 0,70?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No siempre es obligatorio borrarlo de inmediato: primero revisa las observaciones cualitativas de los jueces en cada criterio (claridad, coherencia, relevancia). Si falló solo en claridad, reformula la redacción; si falló en relevancia o suficiencia, elimínalo o sustitúyelo y documenta el ajuste en tu capítulo de Metodología."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://somosbivec.com/herramientas/v-de-aiken/#img-formula",
+      "name": "Fórmula V de Aiken, Excel y criterios de decisión con IC 95 %",
+      "contentUrl": "https://somosbivec.com/herramientas/img/formula-v-de-aiken-ic95-criterios.webp",
+      "url": "https://somosbivec.com/herramientas/img/formula-v-de-aiken-ic95-criterios.webp",
+      "encodingFormat": "image/webp",
+      "width": 1200,
+      "height": 1500,
+      "inLanguage": "es",
+      "representativeOfPage": true,
+      "caption": "Fórmula de la V de Aiken (1985), fórmula en Excel e IC 95 % asimétrico de Penfield y Giacobbi (2004) con criterios de decisión.",
+      "creator": {
+        "@type": "Organization",
+        "name": "BIVEC Open Lab"
+      },
+      "creditText": "BIVEC Open Lab",
+      "copyrightNotice": "© 2026 BIVEC Open Lab · CC BY 4.0",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "acquireLicensePage": "https://somosbivec.com/herramientas/v-de-aiken/"
+    }
+  ]
+}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript></noscript>
   <!-- BIVEC:CHROME:START -->
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261217p2" />
   <script src="/shared/bivec-chrome.js?v=20261217p2" defer></script>
@@ -93,6 +180,18 @@
     .grid-2 { display:grid; grid-template-columns:1fr 1.15fr; gap:1.25rem; align-items:start; }
     .card { background:#fff; border:1px solid var(--line); border-radius:15px; padding:1.35rem; box-shadow:0 1px 2px rgba(15,23,42,0.03); }
     .card h2 { font-size:1.02rem; font-weight:650; margin:0 0 0.85rem; letter-spacing:-0.015em; }
+    .byline { display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem 0.7rem; font-size:0.78rem; color:var(--muted-2); margin:-0.3rem 0 1rem; }
+    .byline a { color:var(--brand); font-weight:600; text-decoration:underline; text-underline-offset:2px; }
+    .one-liner { background:#F8FAFC; border:1px solid var(--line); border-left:3px solid var(--ok); border-radius:10px; padding:0.72rem 0.95rem; margin:0 0 1.35rem; font-size:0.88rem; color:var(--ink); }
+    .one-liner strong { color:var(--ok); }
+    .preset-pills { display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.8rem; }
+    .preset-pill { border:1px solid var(--line-strong); background:#fff; color:var(--muted); border-radius:999px; padding:0.32rem 0.72rem; font:inherit; font-size:0.77rem; font-weight:600; cursor:pointer; }
+    .preset-pill.active { background:var(--brand); border-color:var(--brand); color:#fff; }
+    .adv-opt { border:1px solid var(--line); border-radius:10px; padding:0.55rem 0.8rem; margin-bottom:0.85rem; background:#F8FAFC; }
+    .adv-opt summary { font-size:0.8rem; font-weight:600; color:var(--brand); cursor:pointer; }
+    .adv-opt[open] summary { margin-bottom:0.65rem; }
+    .mini-guide { font-size:0.76rem; color:var(--muted); background:#EEF3F9; border-radius:8px; padding:0.45rem 0.7rem; margin-bottom:0.5rem; }
+    caption { caption-side:top; text-align:left; font-size:0.78rem; font-weight:600; color:var(--muted); padding:0 0 0.45rem; }
     .row-3 { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:0.65rem; margin-bottom:0.9rem; }
     .field { margin-bottom:0.85rem; }
     .field label { display:block; font-size:0.8rem; font-weight:600; color:var(--ink); margin-bottom:0.3rem; }
@@ -305,47 +404,65 @@
 <!-- BIVEC:HEADER:END -->
 
 <main>
-  <span class="eyebrow">Validez de contenido · 100 % en tu navegador (0 PII)</span>
+  <span class="eyebrow">Validez de contenido · Tesis de todas las carreras · 100 % en tu navegador</span>
   <h1>Calculadora de V de Aiken con IC 95 % (Juicio de Expertos)</h1>
-  <p class="lead">Pega las puntuaciones de tus jueces expertos directamente desde Excel o Google Sheets y calcula al instante la <strong>V de Aiken</strong> por ítem, los <strong>intervalos de confianza asimétricos al 95 % de Penfield &amp; Giacobbi (2004)</strong> y el párrafo listo para tu tesis en APA 7.</p>
+  <div class="byline">
+    <span>Elaborado por <strong>Jaime Alexander Imbaquingo Castro</strong> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer">ORCID 0009-0001-3526-946X</a> · BIVEC Open Lab)</span>
+    <span aria-hidden="true">·</span>
+    <time datetime="2026-12-18">Actualizado: 18 dic 2026</time>
+  </div>
+  <p class="lead">Pega las calificaciones de tus jueces expertos desde Excel o Google Sheets y calcula al instante la <strong>V de Aiken</strong> por ítem, el <strong>IC 95 % de Penfield &amp; Giacobbi (2004)</strong> y tu tabla lista en normas APA 7 — válida para tesis de <strong>Psicología, Enfermería, Medicina, Educación, Administración y Ciencias Sociales</strong>.</p>
+  <div class="one-liner"><strong>En 1 frase:</strong> Comprueba con respaldo estadístico si el panel de expertos aprobó las preguntas de tu encuesta o instrumento antes de aplicarlo a tu muestra.</div>
 
   <div class="grid-2">
     <section class="card" aria-label="Matriz de jueces expertos">
       <h2>1. Pega las calificaciones de tus jueces</h2>
-      <div class="row-3">
-        <div class="field" style="margin:0;">
-          <label for="inMin">Puntaje mínimo (l)</label>
-          <input id="inMin" type="number" value="1" oninput="calcAiken()" />
-        </div>
-        <div class="field" style="margin:0;">
-          <label for="inMax">Puntaje máximo (h)</label>
-          <input id="inMax" type="number" value="4" oninput="calcAiken()" />
-        </div>
-        <div class="field" style="margin:0;">
-          <label for="inCut">Corte mínimo V</label>
-          <select id="inCut" onchange="calcAiken()">
-            <option value="0.70">V ≥ 0,70 (estándar)</option>
-            <option value="0.75">V ≥ 0,75 (moderado)</option>
-            <option value="0.80" selected>V ≥ 0,80 (exigente)</option>
-          </select>
+      <div class="field" style="margin-bottom:0.65rem;">
+        <label>Escala que usaron tus jueces</label>
+        <div class="preset-pills" id="aikenScalePills">
+          <button type="button" class="preset-pill active" onclick="setAikenScale(1,4,this)">1 a 4 (Más común)</button>
+          <button type="button" class="preset-pill" onclick="setAikenScale(1,5,this)">1 a 5 (Likert)</button>
+          <button type="button" class="preset-pill" onclick="setAikenScale(0,1,this)">0 a 1 (Sí / No)</button>
         </div>
       </div>
 
+      <details class="adv-opt">
+        <summary>Ajustes avanzados (escala l–h y corte V ≥ 0,80)</summary>
+        <div class="row-3">
+          <div class="field" style="margin:0;">
+            <label for="inMin">Puntaje mínimo (l)</label>
+            <input id="inMin" type="number" value="1" oninput="calcAiken()" />
+          </div>
+          <div class="field" style="margin:0;">
+            <label for="inMax">Puntaje máximo (h)</label>
+            <input id="inMax" type="number" value="4" oninput="calcAiken()" />
+          </div>
+          <div class="field" style="margin:0;">
+            <label for="inCut">Corte mínimo V</label>
+            <select id="inCut" onchange="calcAiken()">
+              <option value="0.70">V ≥ 0,70 (estándar)</option>
+              <option value="0.75">V ≥ 0,75 (moderado)</option>
+              <option value="0.80" selected>V ≥ 0,80 (exigente)</option>
+            </select>
+          </div>
+        </div>
+      </details>
+
       <div class="field">
-        <label for="inMatrix">Matriz de jueces (1 fila = 1 ítem · columnas separadas por tabulador, coma o espacio)</label>
-        <textarea id="inMatrix" oninput="calcAiken()" spellcheck="false">4	4	4	3	4
-4	4	4	4	4
-3	4	3	4	3
-2	3	2	3	2
-4	3	4	4	4
-4	4	3	4	4</textarea>
+        <label for="inMatrix">Matriz de jueces (copia y pega desde Excel)</label>
+        <div class="mini-guide"><strong>Formato:</strong> 1 fila = 1 pregunta (ítem) · 1 columna = nota de 1 juez. Si la 1.ª columna dice <code>Ítem 1</code>, se conserva como etiqueta sin contarse como juez.</div>
+        <textarea id="inMatrix" oninput="calcAiken()" spellcheck="false">Ítem 1	4	4	4	3	4
+Ítem 2	4	4	4	4	4
+Ítem 3	3	4	3	4	3
+Ítem 4	2	3	2	3	2
+Ítem 5	4	3	4	4	4
+Ítem 6	4	4	3	4	4</textarea>
       </div>
 
       <div class="btn-row">
-        <button type="button" class="btn btn-soft" onclick="loadExample()">Cargar ejemplo (5 jueces, escala 1–4)</button>
+        <button type="button" class="btn btn-soft" onclick="loadExample()">Cargar ejemplo (5 jueces, 1–4)</button>
         <button type="button" class="btn btn-soft" onclick="document.getElementById('inMatrix').value='';calcAiken()">Limpiar</button>
       </div>
-      <p style="font-size:0.77rem;color:var(--muted-2);margin:0.75rem 0 0;">Tip: si la primera columna trae el nombre del ítem (ej. <code>Ítem 1</code>), la calculadora lo detecta automáticamente.</p>
     </section>
 
     <section class="card" aria-label="Resultados V de Aiken">
@@ -358,7 +475,8 @@
 
       <div class="tbl-wrap">
         <table>
-          <thead><tr><th>Ítem</th><th>Media</th><th>V de Aiken</th><th>IC 95 % [L, U]</th><th>Decisión</th></tr></thead>
+          <caption>Resultados por ítem: media de jueces, coeficiente V de Aiken e intervalo de confianza al 95 %</caption>
+          <thead><tr><th scope="col">Ítem</th><th scope="col">Media</th><th scope="col">V de Aiken</th><th scope="col">IC 95 % [L, U]</th><th scope="col">Decisión</th></tr></thead>
           <tbody id="resBody"></tbody>
         </table>
       </div>
@@ -367,7 +485,7 @@
       <div class="btn-row">
         <button type="button" class="btn" onclick="copyText('apaOut')">Copiar párrafo APA 7</button>
         <button type="button" class="btn btn-soft" onclick="copyTsvTable()">Copiar tabla para Word / Excel</button>
-        <button type="button" class="btn btn-soft" onclick="downloadAikenExcel()">Descargar plantilla Excel (.csv) ↓</button>
+        <button type="button" class="btn btn-soft" onclick="downloadAikenExcel()">Exportar resultados (.csv Excel) ↓</button>
         <span id="stMsg" class="st-msg" role="status"></span>
       </div>
 
@@ -395,12 +513,27 @@
     <h3>Tabla de criterios de decisión para validez de contenido</h3>
     <div class="guide-tbl-wrap">
       <table class="guide-tbl">
-        <thead><tr><th>Indicador</th><th>Umbral recomendado</th><th>Referencia</th><th>Decisión sobre el ítem</th></tr></thead>
+        <caption>Criterios normativos de interpretación de V de Aiken e intervalo inferior (Li)</caption>
+        <thead><tr><th scope="col">Indicador</th><th scope="col">Umbral recomendado</th><th scope="col">Referencia</th><th scope="col">Decisión sobre el ítem</th></tr></thead>
         <tbody>
           <tr><td><strong>V ≥ 0,80</strong> y <strong>Li ≥ 0,70</strong></td><td>Estándar exigente</td><td>Charter (2003); Merino-Soto (2009)</td><td>Ítem aprobado con evidencia sólida de validez de contenido.</td></tr>
           <tr><td><strong>V ≥ 0,70</strong> y <strong>Li ≥ 0,50</strong></td><td>Estándar aceptable</td><td>Charter (2003); Cicchetti (1994)</td><td>Ítem válido para tesis y estudios exploratorios; conservar revisando sugerencias de estilo.</td></tr>
           <tr><td><strong>V entre 0,50 y 0,69</strong></td><td>Validez limítrofe</td><td>Revisión editorial</td><td>Reescribir el ítem según las notas de los jueces (especialmente si falló en claridad) y reevaluar.</td></tr>
           <tr><td><strong>V &lt; 0,50</strong> o <strong>Li &lt; 0,50</strong></td><td>Insuficiente</td><td>Depuración recomendada</td><td>Eliminar o sustituir el ítem antes de pasar a la prueba piloto de confiabilidad.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Aplicaciones de la V de Aiken por carrera universitaria</h3>
+    <div class="guide-tbl-wrap">
+      <table class="guide-tbl">
+        <caption>Ejemplos de validez de contenido por juicio de expertos según área académica</caption>
+        <thead><tr><th scope="col">Área / Carrera</th><th scope="col">Instrumento típico validado</th><th scope="col">Panel habitual</th><th scope="col">Escala sugerida</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Psicología y Educación</strong></td><td>Escalas Likert, rúbricas docentes, guías de observación</td><td>5–7 metodólogos o docentes</td><td>1–4 (Claridad, Coherencia, Relevancia)</td></tr>
+          <tr><td><strong>Enfermería y Medicina</strong></td><td>Encuestas de conocimientos, adherencia y calidad de atención</td><td>5–9 especialistas clínicos</td><td>1–4 o 0–1 (Cumple / No cumple)</td></tr>
+          <tr><td><strong>Administración y Marketing</strong></td><td>Cuestionarios de clima laboral, satisfacción o intención de compra</td><td>5 expertos en gestión y estadística</td><td>1–5 (Grado de acuerdo)</td></tr>
+          <tr><td><strong>Ciencias Sociales y Derecho</strong></td><td>Encuestas de percepción ciudadana, guiones de entrevista estructurada</td><td>5–7 investigadores del área</td><td>1–4 (Pertinencia y suficiencia)</td></tr>
         </tbody>
       </table>
     </div>
@@ -502,30 +635,18 @@
 <script>
 var _lastRows = [];
 function fmt(n) { return Number(n).toFixed(2).replace(".", ","); }
+function setAikenScale(lVal, hVal, btn) {
+  document.getElementById("inMin").value = String(lVal);
+  document.getElementById("inMax").value = String(hVal);
+  document.querySelectorAll("#aikenScalePills .preset-pill").forEach(function (b) { b.classList.toggle("active", b === btn); });
+  calcAiken();
+}
 function loadExample() {
   document.getElementById("inMin").value = "1";
   document.getElementById("inMax").value = "4";
+  document.querySelectorAll("#aikenScalePills .preset-pill").forEach(function (b, idx) { b.classList.toggle("active", idx === 0); });
   document.getElementById("inMatrix").value = "Ítem 1\t4\t4\t4\t3\t4\nÍtem 2\t4\t4\t4\t4\t4\nÍtem 3\t3\t4\t3\t4\t3\nÍtem 4\t2\t3\t2\t3\t2\nÍtem 5\t4\t3\t4\t4\t4\nÍtem 6\t4\t4\t3\t4\t4";
-  function downloadAikenExcel() {
-  var l = document.getElementById("inMin").value || "1";
-  var h = document.getElementById("inMax").value || "4";
-  var lines = [
-    "Item;Juez_1;Juez_2;Juez_3;Juez_4;Juez_5;Media;V_Aiken;Min_l;Max_h",
-    "Item 1;4;4;4;3;4;=PROMEDIO(B2:F2);=(G2-$I$2)/($J$2-$I$2);" + l + ";" + h,
-    "Item 2;4;3;4;4;4;=PROMEDIO(B3:F3);=(G3-$I$2)/($J$2-$I$2);;",
-    "Item 3;3;3;2;3;4;=PROMEDIO(B4:F4);=(G4-$I$2)/($J$2-$I$2);;",
-    "Item 4;4;4;4;4;4;=PROMEDIO(B5:F5);=(G5-$I$2)/($J$2-$I$2);;",
-    "Item 5;3;4;4;3;4;=PROMEDIO(B6:F6);=(G6-$I$2)/($J$2-$I$2);;"
-  ];
-  var blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
-  var a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "Plantilla_V_de_Aiken_BIVEC.csv";
-  a.click();
-  setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
-  showMsg("✓ Plantilla Excel (.csv con fórmulas) descargada");
-}
-calcAiken();
+  calcAiken();
 }
 function calcAiken() {
   var l = parseFloat(document.getElementById("inMin").value);
@@ -549,20 +670,38 @@ function calcAiken() {
   var rows = [];
   var maxJudges = 0;
 
-  lines.forEach(function (line, idx) {
-    var parts = line.split(/[\t,; ]+/).map(function (p) { return p.trim(); }).filter(Boolean);
-    if (!parts.length) return;
+  lines.forEach(function (line) {
+    var parts;
     var label = "Ítem " + (rows.length + 1);
-    var firstNum = parseFloat(parts[0].replace(",", "."));
     var startIdx = 0;
-    if (!Number.isFinite(firstNum)) {
+    if (line.indexOf("\t") >= 0) {
+      parts = line.split("\t").map(function (p) { return p.trim(); }).filter(Boolean);
+    } else if (line.indexOf(";") >= 0) {
+      parts = line.split(";").map(function (p) { return p.trim(); }).filter(Boolean);
+    } else if (line.indexOf(",") >= 0 && line.split(",").length >= 3) {
+      parts = line.split(",").map(function (p) { return p.trim(); }).filter(Boolean);
+    } else {
+      var m = line.match(/^((?:[íi]tem|pregunta|reactivo|p|q)\s*\d+)\s*[:.-]?\s+(.+)$/i);
+      if (m) {
+        label = m[1].trim();
+        parts = m[2].trim().split(/\s+/).filter(Boolean);
+      } else {
+        parts = line.split(/\s+/).filter(Boolean);
+      }
+    }
+    if (!parts.length) return;
+    var firstToken = parts[0].replace(",", ".");
+    if (!/^-?\d+(?:\.\d+)?$/.test(firstToken)) {
       label = parts[0];
       startIdx = 1;
     }
     var nums = [];
     for (var i = startIdx; i < parts.length; i++) {
-      var val = parseFloat(parts[i].replace(",", "."));
-      if (Number.isFinite(val)) nums.push(Math.max(l, Math.min(h, val)));
+      var tok = parts[i].replace(",", ".");
+      if (/^-?\d+(?:\.\d+)?$/.test(tok)) {
+        var val = parseFloat(tok);
+        if (Number.isFinite(val)) nums.push(Math.max(l, Math.min(h, val)));
+      }
     }
     if (nums.length < 2) return;
     if (nums.length > maxJudges) maxJudges = nums.length;
@@ -576,7 +715,7 @@ function calcAiken() {
     lo = Math.max(0, Math.min(1, lo));
     hi = Math.max(0, Math.min(1, hi));
     var ok = v >= cut;
-    rows.push({ label: label, n: n, mean: mean, v: v, lo: lo, hi: hi, ok: ok });
+    rows.push({ label: label, n: n, mean: mean, v: v, lo: lo, hi: hi, ok: ok, nums: nums });
   });
 
   _lastRows = rows;
@@ -628,23 +767,25 @@ function copyTsvTable() {
   }
 }
 function downloadAikenExcel() {
-  var l = document.getElementById("inMin").value || "1";
-  var h = document.getElementById("inMax").value || "4";
-  var lines = [
-    "Item;Juez_1;Juez_2;Juez_3;Juez_4;Juez_5;Media;V_Aiken;Min_l;Max_h",
-    "Item 1;4;4;4;3;4;=PROMEDIO(B2:F2);=(G2-$I$2)/($J$2-$I$2);" + l + ";" + h,
-    "Item 2;4;3;4;4;4;=PROMEDIO(B3:F3);=(G3-$I$2)/($J$2-$I$2);;",
-    "Item 3;3;3;2;3;4;=PROMEDIO(B4:F4);=(G4-$I$2)/($J$2-$I$2);;",
-    "Item 4;4;4;4;4;4;=PROMEDIO(B5:F5);=(G5-$I$2)/($J$2-$I$2);;",
-    "Item 5;3;4;4;3;4;=PROMEDIO(B6:F6);=(G6-$I$2)/($J$2-$I$2);;"
-  ];
+  if (!_lastRows.length) return;
+  var maxJ = Math.max.apply(null, _lastRows.map(function (r) { return r.nums ? r.nums.length : r.n; }));
+  var judgeHdrs = [];
+  for (var j = 1; j <= maxJ; j++) judgeHdrs.push("Juez_" + j);
+  var header = ["Item"].concat(judgeHdrs, ["Media", "V_Aiken", "IC95_Inf", "IC95_Sup", "Decision"]).join(",");
+  var lines = [header];
+  _lastRows.forEach(function (r) {
+    var jVals = [];
+    for (var j = 0; j < maxJ; j++) jVals.push(r.nums && r.nums[j] !== undefined ? r.nums[j] : "");
+    var safeLbl = '"' + String(r.label).replace(/"/g, '""') + '"';
+    lines.push([safeLbl].concat(jVals, [r.mean.toFixed(3), r.v.toFixed(3), r.lo.toFixed(3), r.hi.toFixed(3), r.ok ? "Aceptado" : "Revisar"]).join(","));
+  });
   var blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "Plantilla_V_de_Aiken_BIVEC.csv";
+  a.download = "Resultados_V_de_Aiken_BIVEC.csv";
   a.click();
   setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
-  showMsg("✓ Plantilla Excel (.csv con fórmulas) descargada");
+  showMsg("✓ Resultados exportados en CSV compatible con Excel (todos los idiomas)");
 }
 calcAiken();
 </script>

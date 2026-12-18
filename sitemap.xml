@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://somosbivec.com/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -12,7 +12,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/big-five/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -27,7 +27,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/phq-gad/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -42,7 +42,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/phq-9/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -51,7 +51,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/gad-7/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
     <image:image>
@@ -60,146 +60,173 @@
   </url>
   <url>
     <loc>https://somosbivec.com/tesis/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://somosbivec.com/instituciones/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://somosbivec.com/test-phq-gad-es/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://somosbivec.com/evaluacion/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://somosbivec.com/test-big-five-es/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://somosbivec.com/test-big-five-es/recursos.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/big-five/img/manual-tecnico-big-five-bfes-portada.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/colaborar/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://somosbivec.com/impacto/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://somosbivec.com/nosotros/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://somosbivec.com/privacidad/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://somosbivec.com/terminos/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://somosbivec.com/big-five/pdf/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/big-five/img/cuadernillo-big-five-bfes-pdf-vista-previa.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/big-five/calificar-spss-excel/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
   </url>
   <url>
     <loc>https://somosbivec.com/big-five/seleccion-personal/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/tamano-muestral-tesis/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/herramientas/img/formula-tamano-muestral-cochran-apa7.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/v-de-aiken/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/herramientas/img/formula-v-de-aiken-ic95-criterios.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/phq-9/pdf/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/phq-9/img/cuadernillo-phq9-espanol-pdf-vista-previa.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/gad-7/pdf/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/gad-7/img/cuadernillo-gad7-espanol-pdf-vista-previa.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/alfa-cronbach-omega/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/herramientas/img/tabla-alfa-cronbach-omega-mcdonald.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/calculadora-rci-cambio-clinico/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/herramientas/img/formula-rci-cambio-fiable-jacobson-truax.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/phq-gad/calificar-excel-spss-r/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
   </url>
   <url>
     <loc>https://somosbivec.com/phq-gad/comparativa-escalas/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
   </url>
   <url>
     <loc>https://somosbivec.com/test-phq-gad-es/recursos.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/phq-gad/img/manual-tecnico-phq9-gad7-portada.webp</image:loc>
+    </image:image>
   </url>
 </urlset>

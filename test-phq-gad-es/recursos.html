@@ -30,7 +30,7 @@
   <meta name="citation_language" content="es">
   <meta name="citation_pdf_url" content="https://somosbivec.com/test-phq-gad-es/archivos/Manual_Tecnico_PHQ9_GAD7_PHQADS_ES_v1.0.pdf">
   <script type="application/ld+json">
-  {
+{
   "@context": "https://schema.org",
   "@graph": [
     {
@@ -61,21 +61,77 @@
         "url": "https://somosbivec.com/"
       },
       "datePublished": "2026-12-15",
+      "dateModified": "2026-12-18",
       "inLanguage": "es",
       "url": "https://somosbivec.com/test-phq-gad-es/recursos.html",
       "isAccessibleForFree": true,
-      "license": "https://creativecommons.org/licenses/by/4.0/deed.es"
-    },
-    {
-      "@type": "Dataset",
-      "name": "Baremos Hispanos Estratificados y Paquete Reproducible PHQ-9, PHQ-8, GAD-7 y PHQ-ADS v1.0",
-      "description": "Descarga gratis el Manual Técnico PDF (37 págs.) de las escalas de Depresión (PHQ-9) y Ansiedad (GAD-7) en español, baremos en 4 países (N = 275.908), Excel A4 automatizado, SPSS, R y Python.",
-      "url": "https://somosbivec.com/test-phq-gad-es/recursos.html",
       "license": "https://creativecommons.org/licenses/by/4.0/deed.es",
-      "creator": {
+      "lastReviewed": "2026-12-18",
+      "reviewedBy": {
         "@type": "Person",
         "name": "Jaime Alexander Imbaquingo Castro",
         "sameAs": "https://orcid.org/0009-0001-3526-946X"
+      },
+      "image": {
+        "@id": "https://somosbivec.com/test-phq-gad-es/recursos.html#img-manual"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://somosbivec.com/test-phq-gad-es/recursos.html#dataset",
+      "name": "Baremos Hispanos Estratificados y Paquete Reproducible PHQ-9, PHQ-8, GAD-7 y PHQ-ADS v1.0",
+      "alternateName": [
+        "BIVEC Open Norms PHQ-9 / GAD-7 / PHQ-ADS (N = 275,908)",
+        "open_norms_es.csv"
+      ],
+      "description": "Dataset abierto de baremos hispanohablantes estratificados (N = 275.908 en 4 países: Perú ENDES, España, Estados Unidos NHANES/HCHS, Colombia y México) para PHQ-9, PHQ-8, GAD-7 y PHQ-ADS con percentiles ponderados, crosswalk PROMIS T (PROsetta Stone), calibración IRT EAP theta, umbrales RCI/MCID y paquete reproducible en CSV, XLSX, SPSS, R y Python.",
+      "url": "https://somosbivec.com/test-phq-gad-es/recursos.html",
+      "sameAs": [
+        "https://huggingface.co/datasets/bivec-open-lab/bivec-psychometric-norms-es",
+        "https://zenodo.org/communities/psicometria-abierta",
+        "https://github.com/bivecglobal"
+      ],
+      "version": "1.0.0",
+      "inLanguage": "es",
+      "isAccessibleForFree": true,
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-18",
+      "temporalCoverage": "2015/2026",
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Perú, España, Estados Unidos (población hispana), Colombia y México"
+      },
+      "measurementTechnique": "Encuestas poblacionales nacionales ponderadas y protocolos psicométricos PHQ-9 (LOINC 44249-1), GAD-7 (LOINC 69737-5) y PHQ-ADS-16 con calibración IRT EAP, percentiles mid-rank y crosswalk PROMIS T.",
+      "variableMeasured": [
+        "scale (phq9, phq8, gad7, phq_ads)",
+        "stratum_id (país, sexo y grupo etario)",
+        "n_stratum",
+        "stratum_mean",
+        "stratum_sd",
+        "raw_score",
+        "percentile_midrank",
+        "promis_t_prosetta",
+        "eap_theta_hisp",
+        "eap_se_theta",
+        "T_hisp_eap"
+      ],
+      "keywords": [
+        "PHQ-9",
+        "GAD-7",
+        "PHQ-ADS",
+        "baremos hispanos",
+        "PROMIS T",
+        "RCI",
+        "depresión",
+        "ansiedad",
+        "psicometría abierta"
+      ],
+      "license": "https://creativecommons.org/licenses/by/4.0/deed.es",
+      "creator": {
+        "@id": "https://alexandericastro.github.io/#person"
+      },
+      "publisher": {
+        "@id": "https://somosbivec.com/#organization"
       },
       "distribution": [
         {
@@ -174,6 +230,27 @@
           "item": "https://somosbivec.com/test-phq-gad-es/recursos.html"
         }
       ]
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://somosbivec.com/test-phq-gad-es/recursos.html#img-manual",
+      "name": "Portada oficial del Manual Técnico PHQ-9, GAD-7 y PHQ-ADS en español",
+      "contentUrl": "https://somosbivec.com/phq-gad/img/manual-tecnico-phq9-gad7-portada.webp",
+      "url": "https://somosbivec.com/phq-gad/img/manual-tecnico-phq9-gad7-portada.webp",
+      "encodingFormat": "image/webp",
+      "width": 1200,
+      "height": 1600,
+      "inLanguage": "es",
+      "representativeOfPage": true,
+      "caption": "Portada del Manual Técnico Completo en español de PHQ-9, PHQ-8, GAD-7 y PHQ-ADS (37 páginas, N = 275.908 en 4 países).",
+      "creator": {
+        "@type": "Organization",
+        "name": "BIVEC Open Lab"
+      },
+      "creditText": "BIVEC Open Lab",
+      "copyrightNotice": "© 2026 BIVEC Open Lab · CC BY 4.0",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "acquireLicensePage": "https://somosbivec.com/test-phq-gad-es/recursos.html"
     }
   ]
 }
@@ -526,6 +603,11 @@
     <div>
       <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Documentación técnica abierta</span>
       <h1>Manual, baremos y calificación · Depresión (PHQ-9) y Ansiedad (GAD-7)</h1>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.45rem 0.7rem;font-size:0.78rem;color:var(--muted-2);margin:0 0 0.55rem;">
+        <span>Autor: <strong style="color:var(--ink);">Jaime Alexander Imbaquingo Castro</strong> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer" style="color:var(--brand);font-weight:600;text-decoration:underline;">ORCID 0009-0001-3526-946X</a>)</span>
+        <span aria-hidden="true">·</span>
+        <time datetime="2026-12-18">Actualizado: 18 dic 2026</time>
+      </div>
       <p class="sub" style="margin-bottom:0;">Paquete abierto reproducible para consulta clínica, tesis e investigación en Latinoamérica y España: <strong>PHQ-9</strong> (depresión, 9 ítems), <strong>GAD-7</strong> (ansiedad, 7 ítems), <strong>PHQ-8</strong> y carga combinada <strong>PHQ-ADS</strong> (N = 275.908).</p>
     </div>
     <a class="btn hero-open-btn" href="./">Abrir Test PHQ-9 y GAD-7 →</a>
@@ -658,10 +740,11 @@
 
   <div class="doc-card">
     
-  <h2>Propiedades psicométricas verificadas (N = 275.908 · 4 países)</h2>
+  <h2>Propiedades psicométricas y diccionario del dataset abierto (N = 275.908 · 4 países)</h2>
   <div class="tbl-wrap">
     <table>
-      <thead><tr><th>Instrumento</th><th>Constructo evaluado</th><th>Corte clínico</th><th>ω ordinal</th><th>RCI fiable (95 %)</th></tr></thead>
+      <caption>Propiedades psicométricas verificadas y umbrales RCI (95 %) de PHQ-9, PHQ-8, GAD-7 y PHQ-ADS-16</caption>
+      <thead><tr><th scope="col">Instrumento</th><th scope="col">Constructo evaluado</th><th scope="col">Corte clínico</th><th scope="col">ω ordinal</th><th scope="col">RCI fiable (95 %)</th></tr></thead>
       <tbody>
         <tr><td><strong>PHQ-9</strong> (9 ítems)</td><td>Síntomas depresivos (0–27)</td><td>≥ 10 pts (S = 85 %, E = 85 %)</td><td>0,92 – 0,95</td><td>≥ 7 puntos</td></tr>
         <tr><td><strong>PHQ-8</strong> (8 ítems)</td><td>Depresión sin ítem 9 (encuestas)</td><td>≥ 10 pts (r = 0,996 con PHQ-9)</td><td>0,92 – 0,94</td><td>≥ 7 puntos</td></tr>
@@ -670,6 +753,7 @@
       </tbody>
     </table>
   </div>
+  <p class="sub" style="margin:0.85rem 0 0;font-size:0.81rem;"><strong>Variables del dataset abierto (<code>open_norms_es.csv</code>):</strong> <code>scale</code>, <code>stratum_id</code> (país, sexo, edad), <code>weighted</code>, <code>n_stratum</code>, <code>stratum_mean</code>, <code>stratum_sd</code>, <code>raw_score</code>, <code>percentile_midrank</code>, <code>promis_t_prosetta</code>, <code>eap_theta_hisp</code>, <code>eap_se_theta</code>, <code>T_hisp_eap</code> · Espejo en <a href="https://huggingface.co/datasets/bivec-open-lab/bivec-psychometric-norms-es" target="_blank" rel="noopener noreferrer" style="color:var(--brand);font-weight:600;text-decoration:underline;">Hugging Face Datasets ↗</a>.</p>
   <div class="equiv-note">
     <p class="equiv-note-head">Anclajes de respuesta estandarizados (últimas 2 semanas)</p>
     <p class="equiv-note-sub">Tanto la aplicación web como los cuadernillos imprimibles y las plantillas de Excel conservan textualmente la escala oficial 0–3 en español:</p>

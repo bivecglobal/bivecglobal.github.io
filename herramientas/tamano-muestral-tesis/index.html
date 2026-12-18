@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Calculadora de Tamaño de Muestra para Tesis Gratis (APA 7) | BIVEC</title>
-  <meta name="description" content="Calcula gratis el tamaño de muestra para tu tesis (población finita o infinita, fórmula de Cochran) con ajuste por pérdida y párrafo listo para copiar en normas APA 7." />
+  <meta name="description" content="Calcula gratis el tamaño de muestra para tu tesis de cualquier carrera (Psicología, Enfermería, Medicina, Educación, Administración y Ciencias Sociales) con la fórmula de Cochran y párrafo APA 7." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://somosbivec.com/herramientas/tamano-muestral-tesis/" />
   <link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/tamano-muestral-tesis/" />
@@ -19,59 +19,145 @@
   <meta property="og:image" content="https://somosbivec.com/og-bivec.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebApplication",
-        "name": "Calculadora de Tamaño de Muestra para Tesis (APA 7) — BIVEC Open Lab",
-        "url": "https://somosbivec.com/herramientas/tamano-muestral-tesis/",
-        "applicationCategory": "EducationalApplication",
-        "operatingSystem": "Web",
-        "inLanguage": "es",
-        "isAccessibleForFree": true,
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "publisher": { "@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/" }
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://somosbivec.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Herramientas", "item": "https://somosbivec.com/herramientas/" },
-          { "@type": "ListItem", "position": 3, "name": "Tamaño de Muestra para Tesis", "item": "https://somosbivec.com/herramientas/tamano-muestral-tesis/" }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "¿Cuándo usar la fórmula de población finita y cuándo la de población infinita?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Usa población finita cuando conoces el número exacto de personas que integran tu universo (por ejemplo, 450 estudiantes matriculados en una facultad o 280 trabajadores de una empresa). Usa población infinita cuando desconoces el tamaño exacto o supera los 100.000 sujetos (por ejemplo, adultos hispanohablantes de una ciudad grande)." }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Por qué se recomienda dejar la proporción esperada en p = 0,5 (50 %)?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Porque p = 0,5 maximiza el producto p·(1 − p) = 0,25 y produce el tamaño de muestra más conservador (seguro) cuando no existe un estudio previo que indique la prevalencia exacta del fenómeno en tu población." }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Es obligatorio añadir un porcentaje de ajuste por pérdida o no respuesta?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No es obligatorio en la fórmula pura, pero en encuestas online o tesis psicológicas es altamente recomendable sumar un 10 % a 15 % adicional para compensar formularios incompletos, rechazos de consentimiento informado o respuestas descuidadas que debas excluir en el control de calidad." }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Sirve la fórmula de Cochran para tesis correlacionales o comparativas (t de Student, ANOVA)?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Cochran estima la muestra necesaria para estimar proporciones con un margen de error dado y es el estándar en la mayoría de tesis descriptivas o institucionales. Si tu diseño se centra en contrastar hipótesis con un tamaño del efecto específico (d de Cohen, r o f²) y potencia estadística (1 − β = 0,80), conviene complementar este cálculo con un análisis de potencia a priori (G*Power)." }
-          }
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://somosbivec.com/#organization",
+      "name": "BIVEC Open Lab",
+      "url": "https://somosbivec.com/"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://alexandericastro.github.io/#person",
+      "name": "Jaime Alexander Imbaquingo Castro",
+      "url": "https://orcid.org/0009-0001-3526-946X",
+      "sameAs": [
+        "https://orcid.org/0009-0001-3526-946X"
+      ],
+      "affiliation": {
+        "@id": "https://somosbivec.com/#organization"
       }
-    ]
-  }
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Calculadora de Tamaño de Muestra para Tesis (APA 7) — BIVEC Open Lab",
+      "url": "https://somosbivec.com/herramientas/tamano-muestral-tesis/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "es",
+      "isAccessibleForFree": true,
+      "datePublished": "2026-04-15",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@id": "https://alexandericastro.github.io/#person"
+      },
+      "publisher": {
+        "@id": "https://somosbivec.com/#organization"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "citation": [
+        "Cochran, W. G. (1977). Sampling techniques (3rd ed.). John Wiley & Sons.",
+        "Hernández-Sampieri, R., & Mendoza, C. P. (2018). Metodología de la investigación: Las rutas cuantitativa, cualitativa y mixta. McGraw-Hill."
+      ],
+      "image": {
+        "@id": "https://somosbivec.com/herramientas/tamano-muestral-tesis/#img-formula"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://somosbivec.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Herramientas",
+          "item": "https://somosbivec.com/herramientas/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Tamaño de Muestra para Tesis",
+          "item": "https://somosbivec.com/herramientas/tamano-muestral-tesis/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cuándo usar la fórmula de población finita y cuándo la de población infinita?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usa población finita cuando conoces el número exacto de personas que integran tu universo (por ejemplo, 450 estudiantes matriculados en una facultad o 280 trabajadores de una empresa). Usa población infinita cuando desconoces el tamaño exacto o supera los 100.000 sujetos (por ejemplo, adultos hispanohablantes de una ciudad grande)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Por qué se recomienda dejar la proporción esperada en p = 0,5 (50 %)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Porque p = 0,5 maximiza el producto p·(1 − p) = 0,25 y produce el tamaño de muestra más conservador (seguro) cuando no existe un estudio previo que indique la prevalencia exacta del fenómeno en tu población."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Es obligatorio añadir un porcentaje de ajuste por pérdida o no respuesta?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No es obligatorio en la fórmula pura, pero en encuestas online o tesis psicológicas es altamente recomendable sumar un 10 % a 15 % adicional para compensar formularios incompletos, rechazos de consentimiento informado o respuestas descuidadas que debas excluir en el control de calidad."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Sirve la fórmula de Cochran para tesis correlacionales o comparativas (t de Student, ANOVA)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cochran estima la muestra necesaria para estimar proporciones con un margen de error dado y es el estándar en la mayoría de tesis descriptivas o institucionales. Si tu diseño se centra en contrastar hipótesis con un tamaño del efecto específico (d de Cohen, r o f²) y potencia estadística (1 − β = 0,80), conviene complementar este cálculo con un análisis de potencia a priori (G*Power)."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://somosbivec.com/herramientas/tamano-muestral-tesis/#img-formula",
+      "name": "Fórmula de tamaño de muestra de Cochran y tabla rápida para tesis (APA 7)",
+      "contentUrl": "https://somosbivec.com/herramientas/img/formula-tamano-muestral-cochran-apa7.webp",
+      "url": "https://somosbivec.com/herramientas/img/formula-tamano-muestral-cochran-apa7.webp",
+      "encodingFormat": "image/webp",
+      "width": 1200,
+      "height": 1500,
+      "inLanguage": "es",
+      "representativeOfPage": true,
+      "caption": "Fórmulas oficiales de Cochran (1977) para población finita e infinita y tabla rápida de muestra mínima (95 % confianza, 5 % error).",
+      "creator": {
+        "@type": "Organization",
+        "name": "BIVEC Open Lab"
+      },
+      "creditText": "BIVEC Open Lab",
+      "copyrightNotice": "© 2026 BIVEC Open Lab · CC BY 4.0",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "acquireLicensePage": "https://somosbivec.com/herramientas/tamano-muestral-tesis/"
+    }
+  ]
+}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript></noscript>
   <!-- BIVEC:CHROME:START -->
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261217p2" />
   <script src="/shared/bivec-chrome.js?v=20261217p2" defer></script>
@@ -93,6 +179,14 @@
     .calc-grid { display:grid; grid-template-columns:1.05fr 0.95fr; gap:1.25rem; align-items:start; }
     .card { background:#fff; border:1px solid var(--line); border-radius:15px; padding:1.4rem; box-shadow:0 1px 2px rgba(15,23,42,0.03); }
     .card h2 { font-size:1.02rem; font-weight:600; margin:0 0 0.9rem; letter-spacing:-0.015em; }
+    .byline { display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem 0.7rem; font-size:0.78rem; color:var(--muted-2); margin:-0.3rem 0 1rem; }
+    .byline a { color:var(--brand); font-weight:600; text-decoration:underline; text-underline-offset:2px; }
+    .one-liner { background:#F8FAFC; border:1px solid var(--line); border-left:3px solid var(--ok); border-radius:10px; padding:0.72rem 0.95rem; margin:0 0 1.35rem; font-size:0.88rem; color:var(--ink); }
+    .one-liner strong { color:var(--ok); }
+    .adv-opt { border:1px solid var(--line); border-radius:10px; padding:0.65rem 0.85rem; margin-top:0.85rem; background:#F8FAFC; }
+    .adv-opt summary { font-size:0.81rem; font-weight:600; color:var(--brand); cursor:pointer; }
+    .adv-opt[open] summary { margin-bottom:0.75rem; }
+    caption { caption-side:top; text-align:left; font-size:0.78rem; font-weight:600; color:var(--muted); padding:0 0 0.45rem; }
     .field { margin-bottom:0.95rem; }
     .field label { display:block; font-size:0.82rem; font-weight:600; color:var(--ink); margin-bottom:0.35rem; }
     .field small { display:block; font-size:0.75rem; color:var(--muted-2); margin-top:0.24rem; }
@@ -301,9 +395,15 @@
 <!-- BIVEC:HEADER:END -->
 
 <main>
-  <span class="eyebrow">Herramienta gratuita · 100 % en tu navegador</span>
+  <span class="eyebrow">Herramienta gratuita · Tesis de todas las carreras · 100 % en tu navegador</span>
   <h1>Calculadora de tamaño de muestra para tesis (APA 7)</h1>
-  <p class="lead">Calcula cuántos participantes necesitas para tu tesis o encuesta psicológica (población finita o infinita según Cochran), ajusta por pérdida muestral y copia el párrafo metodológico listo en normas APA 7.</p>
+  <div class="byline">
+    <span>Elaborado por <strong>Jaime Alexander Imbaquingo Castro</strong> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer">ORCID 0009-0001-3526-946X</a> · BIVEC Open Lab)</span>
+    <span aria-hidden="true">·</span>
+    <time datetime="2026-12-18">Actualizado: 18 dic 2026</time>
+  </div>
+  <p class="lead">Calcula cuántos participantes necesitas para tu tesis o encuesta en <strong>Psicología, Enfermería, Medicina, Educación, Administración, Marketing o Ciencias Sociales</strong> (fórmula de Cochran y Hernández-Sampieri), ajusta por pérdida muestral y copia el párrafo metodológico listo en normas APA 7.</p>
+  <div class="one-liner"><strong>En 1 frase:</strong> Te dice exactamente a cuántas personas debes encuestar para que los resultados de tu investigación sean representativos y aprobados por tu jurado.</div>
 
   <div class="calc-grid">
     <section class="card" aria-label="Parámetros muestrales">
@@ -319,39 +419,11 @@
       <div class="field" id="fieldPopN">
         <label for="inN">Tamaño de la población (N)</label>
         <input id="inN" type="number" min="10" max="100000000" value="400" oninput="recalc()" />
-        <small>Ej. total de estudiantes de una facultad, colegio o trabajadores de una empresa.</small>
-      </div>
-
-      <div class="field">
-        <label for="inConf">Nivel de confianza (1 − α)</label>
-        <select id="inConf" onchange="recalc()">
-          <option value="1.645|90">90 % (Z = 1,645)</option>
-          <option value="1.96|95" selected>95 % (Z = 1,96 · estándar en tesis)</option>
-          <option value="2.576|99">99 % (Z = 2,576 · alta precisión)</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="inErr">Margen de error máximo aceptable (e)</label>
-        <select id="inErr" onchange="recalc()">
-          <option value="0.03">3 % (alta precisión)</option>
-          <option value="0.05" selected>5 % (estándar universitario)</option>
-          <option value="0.07">7 % (estudio exploratorio)</option>
-          <option value="0.10">10 % (piloto breve)</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label for="inP">Proporción esperada (p)</label>
-        <select id="inP" onchange="recalc()">
-          <option value="0.5" selected>50 % (p = 0,5 · máxima varianza recomendada)</option>
-          <option value="0.3">30 % (p = 0,3)</option>
-          <option value="0.2">20 % (p = 0,2)</option>
-        </select>
+        <small>Ej. total de estudiantes de una facultad, pacientes de un hospital o empleados de una empresa.</small>
       </div>
 
       <div class="field" style="margin-bottom:0;">
-        <label for="inLoss">Ajuste opcional por pérdida o respuestas incompletas</label>
+        <label for="inLoss">Margen extra por respuestas incompletas o pérdida</label>
         <select id="inLoss" onchange="recalc()">
           <option value="0" selected>Sin ajuste (0 %)</option>
           <option value="0.10">+10 % de margen de seguridad</option>
@@ -359,6 +431,37 @@
           <option value="0.20">+20 % de margen de seguridad</option>
         </select>
       </div>
+
+      <details class="adv-opt">
+        <summary>Ajustes estadísticos avanzados (95 % confianza · 5 % error · p = 0,50)</summary>
+        <div class="field">
+          <label for="inConf">Nivel de confianza (1 − α)</label>
+          <select id="inConf" onchange="recalc()">
+            <option value="1.645|90">90 % (Z = 1,645)</option>
+            <option value="1.96|95" selected>95 % (Z = 1,96 · estándar en tesis)</option>
+            <option value="2.576|99">99 % (Z = 2,576 · alta precisión)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="inErr">Margen de error máximo aceptable (e)</label>
+          <select id="inErr" onchange="recalc()">
+            <option value="0.03">3 % (alta precisión)</option>
+            <option value="0.05" selected>5 % (estándar universitario)</option>
+            <option value="0.07">7 % (estudio exploratorio)</option>
+            <option value="0.10">10 % (piloto breve)</option>
+          </select>
+        </div>
+
+        <div class="field" style="margin-bottom:0;">
+          <label for="inP">Proporción esperada (p)</label>
+          <select id="inP" onchange="recalc()">
+            <option value="0.5" selected>50 % (p = 0,5 · máxima varianza recomendada)</option>
+            <option value="0.3">30 % (p = 0,3)</option>
+            <option value="0.2">20 % (p = 0,2)</option>
+          </select>
+        </div>
+      </details>
     </section>
 
     <section class="card" aria-label="Resultado y redacción APA 7">
@@ -389,7 +492,8 @@
     <h2>Tabla rápida de tamaño de muestra (población finita e infinita, 95 % / 5 %)</h2>
     <div class="guide-tbl-wrap">
       <table class="guide-tbl">
-        <thead><tr><th>Tamaño de población (N)</th><th>Margen e = 5 %</th><th>Con +15 % pérdida online</th><th>Margen e = 3 %</th></tr></thead>
+        <caption>Tamaño de muestra mínimo según población N (confianza 95 %, p = 0,50, fórmula de Cochran)</caption>
+        <thead><tr><th scope="col">Tamaño de población (N)</th><th scope="col">Margen e = 5 %</th><th scope="col">Con +15 % pérdida online</th><th scope="col">Margen e = 3 %</th></tr></thead>
         <tbody>
           <tr><td><strong>100</strong> personas</td><td>80</td><td>95</td><td>92</td></tr>
           <tr><td><strong>250</strong> personas</td><td>152</td><td>179</td><td>203</td></tr>
@@ -397,6 +501,20 @@
           <tr><td><strong>1.000</strong> personas</td><td>278</td><td>328</td><td>517</td></tr>
           <tr><td><strong>5.000</strong> personas</td><td>357</td><td>420</td><td>880</td></tr>
           <tr><td><strong>Infinita / desconocida</strong></td><td>385</td><td>453</td><td>1.068</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Ejemplos de cálculo muestral por carrera universitaria</h3>
+    <div class="guide-tbl-wrap">
+      <table class="guide-tbl">
+        <caption>Casos típicos de tamaño de muestra (fórmula de Cochran al 95 % / 5 %) por facultad</caption>
+        <thead><tr><th scope="col">Carrera / Área</th><th scope="col">Población habitual (N)</th><th scope="col">Muestra recomendada (n)</th><th scope="col">Nota práctica</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Enfermería y Medicina</strong></td><td>Pacientes de consulta externa (N = 320)</td><td>n = 175 (+10 % = 195)</td><td>Si N &lt; 100 suele convenir censo poblacional completo.</td></tr>
+          <tr><td><strong>Psicología y Educación</strong></td><td>Estudiantes de una institución (N = 650)</td><td>n = 242 (+15 % = 285)</td><td>Prevé bajas por consentimiento informado o respuestas al azar.</td></tr>
+          <tr><td><strong>Administración y Marketing</strong></td><td>Consumidores de una ciudad (N &gt; 100.000)</td><td>n = 385 (+10 % = 428)</td><td>Aplica población infinita con estratificación por edad o zona.</td></tr>
+          <tr><td><strong>Ciencias Sociales</strong></td><td>Hogares de un municipio (N = 4.500)</td><td>n = 355</td><td>Combina muestreo por conglomerados con fórmula finita.</td></tr>
         </tbody>
       </table>
     </div>
@@ -456,23 +574,29 @@ function recalc() {
 
   var n0 = (Z * Z * p * (1 - p)) / (e * e);
   var nBase = (_popType === "finite") ? Math.ceil(n0 / (1 + (n0 - 1) / N)) : Math.ceil(n0);
-  var nFinal = loss > 0 ? Math.ceil(nBase / (1 - loss)) : nBase;
+  var nFinalRaw = loss > 0 ? Math.ceil(nBase / (1 - loss)) : nBase;
+  var cappedAtN = (_popType === "finite" && nFinalRaw > N);
+  var nFinal = cappedAtN ? N : nFinalRaw;
 
   document.getElementById("outN").textContent = nFinal.toLocaleString("es-ES");
-  document.getElementById("outSub").textContent = loss > 0
-    ? "participantes (n base = " + nBase.toLocaleString("es-ES") + " + ajuste " + Math.round(loss * 100) + " % por pérdida)"
-    : (_popType === "finite"
-        ? "participantes mínimos (fórmula de Cochran para N = " + N.toLocaleString("es-ES") + ")"
-        : "participantes mínimos (fórmula de Cochran para población infinita)");
+  document.getElementById("outSub").textContent = cappedAtN
+    ? "participantes (censo completo: el ajuste +" + Math.round(loss * 100) + " % sobre n = " + nBase.toLocaleString("es-ES") + " supera N = " + N.toLocaleString("es-ES") + ")"
+    : (loss > 0
+      ? "participantes (n base = " + nBase.toLocaleString("es-ES") + " + ajuste " + Math.round(loss * 100) + " % por pérdida)"
+      : (_popType === "finite"
+          ? "participantes mínimos (fórmula de Cochran para N = " + N.toLocaleString("es-ES") + ")"
+          : "participantes mínimos (fórmula de Cochran para población infinita)"));
 
   var ePct = Math.round(e * 100);
   var pPct = Math.round(p * 100);
   var popTxt = _popType === "finite"
     ? "una población finita de N = " + N.toLocaleString("es-ES") + " sujetos"
     : "una población infinita o de tamaño desconocido";
-  var lossTxt = loss > 0
-    ? " Considerando una tasa estimada de no respuesta o descarte por control de validez del " + Math.round(loss * 100) + " %, se estableció una meta operativa final de n = " + nFinal.toLocaleString("es-ES") + " participantes."
-    : "";
+  var lossTxt = cappedAtN
+    ? " Al contemplar una tasa esperada de no respuesta del " + Math.round(loss * 100) + " % (que superaría el universo disponible), se optó por evaluar el censo poblacional completo de N = " + N.toLocaleString("es-ES") + " participantes."
+    : (loss > 0
+      ? " Considerando una tasa estimada de no respuesta o descarte por control de validez del " + Math.round(loss * 100) + " %, se estableció una meta operativa final de n = " + nFinal.toLocaleString("es-ES") + " participantes."
+      : "");
 
   var apa = "Participantes y tamaño muestral\n"
     + "El tamaño muestral se determinó mediante la fórmula de Cochran (1977; cf. Hernández-Sampieri y Mendoza, 2018) para " + popTxt

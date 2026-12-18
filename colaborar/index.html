@@ -42,7 +42,7 @@
             "name": "¿Cómo se verifica que mi archivo corresponde al instrumento correcto?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "El navegador detecta encabezados oficiales (por ejemplo i1 a i120), reordena columnas automáticamente si vienen desordenadas y ejecuta una prueba de polaridad psicométrica sobre ítems directos e inversos antes de enviar. Además, el servidor coloca los aportes externos en revisión de calidad antes de actualizar los baremos."
+              "text": "El navegador detecta encabezados oficiales (por ejemplo i1 a i120), reordena columnas automáticamente si vienen desordenadas y ejecuta una prueba de polaridad psicométrica sobre ítems directos e inversos de forma 100 % local en tu dispositivo. Nada sale de tu equipo salvo que decidas voluntariamente aportar los puntajes anónimos al finalizar la auditoría."
             }
           },
           {
@@ -540,7 +540,8 @@
           <div id="auditKpis" class="audit-kpis"></div>
           <div class="audit-tbl-wrap">
             <table class="audit-tbl">
-              <thead><tr><th>Escala / Dominio</th><th>Ítems</th><th>Media</th><th>DE</th><th>α Cronbach</th><th>ω McDonald</th></tr></thead>
+<caption style="caption-side:top;text-align:left;font-size:0.77rem;font-weight:600;color:#64748B;padding:0 0 0.45rem;">Auditor psicométrico instantáneo (Excel / CSV)</caption>
+              <thead><tr><th scope="col">Escala / Dominio</th><th scope="col">Ítems</th><th scope="col">Media</th><th scope="col">DE</th><th scope="col">α Cronbach</th><th scope="col">ω McDonald</th></tr></thead>
               <tbody id="auditTbody"></tbody>
             </table>
           </div>
@@ -552,7 +553,7 @@
           </div>
         </div>
 
-        <div id="recipBox" class="recip-box">
+        <div id="recipBox" class="recip-box" style="display:none;">
           <h3>Paso opcional: ayuda a mejorar los baremos de tu país</h3>
           <p class="recip-sub">¿Te sirvió esta auditoría? Si quieres, puedes compartir de forma voluntaria únicamente los puntajes numéricos anónimos. <strong>Privacidad garantizada:</strong> nunca se suben nombres ni correos, ni se comparten tus filas individuales; solo se usan para calcular promedios y percentiles actualizados de tu país.</p>
           <div class="recip-perk"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>Al aportar recibes una <strong>constancia verificable descargable</strong> para anexos de tu tesis o CV (y si tienes sesión con N ≥ 100 filas limpias nuevas, se acredita +1 Pase de Estudio de 500 cupos). <button type="button" onclick="openConstanciaPreview(null, true)" style="border:none;background:none;padding:0;color:#142B47;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;">Ver ejemplo de constancia ›</button></span></div>
@@ -586,7 +587,7 @@
             <span>Confirmo que estas respuestas son anónimas, cuentan con consentimiento informado y autorizo su uso estadístico agregado para baremos abiertos (sin redistribución de filas crudas).</span>
           </label>
 
-          <button type="submit" id="dSubmit" class="btn">Enviar puntajes anónimos y generar constancia</button>
+          <button type="submit" id="dSubmit" class="btn btn-soft">Enviar puntajes anónimos y generar constancia</button>
           <div id="dErr" class="msg-box"></div>
           <p class="qa-note"><strong>¿Dónde se guarda tu aporte?</strong> Solo se guardan los puntajes numéricos (sin nombres ni correos) separados de tu cuenta personal. Pasan por revisión técnica antes de actualizar los promedios por país y te generan un comprobante verificable para los anexos de tu tesis.</p>
         </div>
@@ -879,12 +880,14 @@ function pickCsel(cselId, hiddenId, val, label, btn) {
   if (hiddenId === "dInst") {
     const inst = INSTRUMENTS[val] || INSTRUMENTS["bf-es-1.3"];
     document.getElementById("cardSubData").textContent =
-      `Tu navegador verifica el orden de las ${inst.items} respuestas numéricas (${inst.scaleLbl || "1–5"}) y descarta nombres, correos o documentos antes de enviar.`;
+      `Tu navegador audita localmente las ${inst.items} respuestas numéricas (${inst.scaleLbl || "1–5"}), calcula confiabilidad (α y ω) e ignora nombres, correos o documentos. Nada sale de tu equipo salvo que al final decidas aportar.`;
     const tplBtn = document.getElementById("tplLinkBtn");
     if (tplBtn) tplBtn.textContent = `Descargar plantilla CSV (${inst.colHint || "i1–i120"})`;
     if (dzSub) dzSub.textContent = `Acepta Excel de BIVEC, SPSS o Google Forms con columnas ${inst.colHint || "i1–i120"} (máx. 5 MB · 100 % local)`;
     const ap = document.getElementById("auditPanel");
     if (ap) ap.classList.remove("show");
+    const rb = document.getElementById("recipBox");
+    if (rb) rb.style.display = "none";
     lastAudit = null;
     const pTitle = document.getElementById("previewTitle");
     const pDesc = document.getElementById("previewDesc");
@@ -898,7 +901,7 @@ function pickCsel(cselId, hiddenId, val, label, btn) {
     needsOrderConfirm = false;
     if (previewBox) previewBox.classList.remove("show");
     if (dz) dz.classList.remove("ready", "warn", "bad");
-    if (dzTitle) dzTitle.textContent = "Toca o arrastra tu archivo .xlsx o .csv";
+    if (dzTitle) dzTitle.textContent = "Toca o arrastra tu archivo .xlsx o .csv para auditar gratis";
   }
 }
 
@@ -1550,6 +1553,8 @@ function renderAuditPanel(audit) {
   const apaTxt = `Se auditaron N = ${audit.totalN} protocolos del instrumento ${audit.inst.name} mediante el Auditor Psicométrico Abierto de BIVEC Open Lab (somosbivec.com/colaborar/). ${flagTxt} En la muestra depurada se obtuvieron los siguientes estadísticos descriptivos y coeficientes de consistencia interna: ${scaleSummary}.`;
   document.getElementById("auditApaText").textContent = apaTxt;
   panel.classList.add("show");
+  const rb = document.getElementById("recipBox");
+  if (rb) rb.style.display = "block";
 }
 
 function copyAuditApa(btn) {
@@ -1608,22 +1613,30 @@ function downloadAuditPdfCert(btn) {
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF({ unit: "mm", format: "a4" });
       const a = lastAudit;
-      const fmt2 = v => (v === null || v === undefined || Number.isNaN(v)) ? "—" : v.toFixed(2).replace(".", ",");
+      const pdfSafe = s => String(s ?? "")
+        .replace(/α/g, "Alfa")
+        .replace(/ω/g, "Omega")
+        .replace(/≥/g, ">=")
+        .replace(/≤/g, "<=")
+        .replace(/•/g, "-")
+        .replace(/[—–]/g, "-")
+        .replace(/·/g, "|");
+      const fmt2 = v => (v === null || v === undefined || Number.isNaN(v)) ? "-" : v.toFixed(2).replace(".", ",");
       doc.setFillColor(20, 43, 71);
       doc.rect(0, 0, 210, 32, "F");
       doc.setTextColor(148, 163, 184); doc.setFont("helvetica", "bold"); doc.setFontSize(8.5);
-      doc.text("BIVEC OPEN LAB · CERTIFICADO DE AUDITORÍA PSICOMÉTRICA (100 % LOCAL · 0 PII)", 14, 12);
+      doc.text(pdfSafe("BIVEC OPEN LAB | CERTIFICADO DE AUDITORÍA PSICOMÉTRICA (100 % LOCAL | 0 PII)"), 14, 12);
       doc.setTextColor(255, 255, 255); doc.setFontSize(16);
       doc.text("Informe de Confiabilidad y Calidad de Datos", 14, 21);
       doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor(203, 213, 225);
-      doc.text(`Instrumento: ${a.inst.name}  ·  Archivo: ${a.fileName.slice(0, 42)}  ·  Fecha: ${new Date().toISOString().slice(0, 10)}`, 14, 27.5);
+      doc.text(pdfSafe(`Instrumento: ${a.inst.name}  |  Archivo: ${a.fileName.slice(0, 42)}  |  Fecha: ${new Date().toISOString().slice(0, 10)}`), 14, 27.5);
 
       let y = 42;
       doc.setTextColor(15, 23, 42); doc.setFont("helvetica", "bold"); doc.setFontSize(10.5);
       doc.text("1. Resumen de Depuración (CONSORT / ITC)", 14, y);
       y += 6;
       doc.setFont("helvetica", "normal"); doc.setFontSize(9.2);
-      doc.text(`• Total de protocolos auditados: N = ${a.totalN}   |   Muestra válida retenida: n = ${a.validN} (${a.totalN ? ((a.validN/a.totalN)*100).toFixed(1) : "0"} %)   |   Descuidadas excluidas: ${a.flaggedN}`, 14, y, { maxWidth: 182 });
+      doc.text(pdfSafe(`- Total de protocolos auditados: N = ${a.totalN}   |   Muestra válida retenida: n = ${a.validN} (${a.totalN ? ((a.validN/a.totalN)*100).toFixed(1) : "0"} %)   |   Descuidadas excluidas: ${a.flaggedN}`), 14, y, { maxWidth: 182 });
       y += 10;
 
       doc.setFont("helvetica", "bold"); doc.setFontSize(10.5);
@@ -1635,17 +1648,17 @@ function downloadAuditPdfCert(btn) {
       doc.text("Ítems", 96, y + 5.2);
       doc.text("Media", 114, y + 5.2);
       doc.text("DE", 134, y + 5.2);
-      doc.text("α Cronbach", 152, y + 5.2);
-      doc.text("ω McDonald", 174, y + 5.2);
+      doc.text("Alfa Cronbach", 150, y + 5.2);
+      doc.text("Omega McD.", 174, y + 5.2);
       y += 9.5;
       doc.setFont("helvetica", "normal"); doc.setTextColor(15, 23, 42);
       a.scales.forEach(s => {
-        doc.text(s.name, 16, y + 3.5);
+        doc.text(pdfSafe(s.name), 16, y + 3.5);
         doc.text(String(s.k), 96, y + 3.5);
         doc.text(fmt2(s.mean), 114, y + 3.5);
         doc.text(fmt2(s.sd), 134, y + 3.5);
         doc.setFont("helvetica", "bold");
-        doc.text(fmt2(s.alpha), 152, y + 3.5);
+        doc.text(fmt2(s.alpha), 150, y + 3.5);
         doc.text(fmt2(s.omega), 174, y + 3.5);
         doc.setFont("helvetica", "normal");
         doc.setDrawColor(226, 232, 240); doc.line(14, y + 5.8, 196, y + 5.8);
@@ -1657,14 +1670,14 @@ function downloadAuditPdfCert(btn) {
       doc.text("3. Párrafo Metodológico Sugerido (APA 7)", 14, y);
       y += 6;
       doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor(51, 65, 85);
-      const apaTxt = document.getElementById("auditApaText")?.textContent || "";
+      const apaTxt = pdfSafe(document.getElementById("auditApaText")?.textContent || "");
       const lines = doc.splitTextToSize(apaTxt, 182);
       doc.text(lines, 14, y);
       y += lines.length * 4.8 + 10;
 
       doc.setDrawColor(203, 213, 225); doc.line(14, 282, 196, 282);
       doc.setFontSize(7.5); doc.setTextColor(100, 116, 139);
-      doc.text(`Procesado localmente en navegador · Huella SHA-256: ${(parsedHash || "").slice(0, 24)} · somosbivec.com/colaborar/`, 14, 287);
+      doc.text(pdfSafe(`Procesado localmente en navegador | Huella SHA-256: ${(parsedHash || "").slice(0, 24)} | somosbivec.com/colaborar/`), 14, 287);
       doc.save(`Certificado_Auditoria_Psicometrica_${a.inst.code}.pdf`);
     } catch (e) {
       alert("No se pudo generar el PDF de auditoría.");
@@ -1689,6 +1702,8 @@ async function handleFile(file) {
   previewBox.classList.remove("show");
   const apEl = document.getElementById("auditPanel");
   if (apEl) apEl.classList.remove("show");
+  const rbEl = document.getElementById("recipBox");
+  if (rbEl) rbEl.style.display = "none";
   dz.classList.remove("ready", "warn", "bad");
   if (!file) return;
 
@@ -1751,21 +1766,47 @@ dz.addEventListener("drop", e => { const f = e.dataTransfer?.files?.[0]; if (f) 
 
 function downloadTemplateCSV() {
   const inst = INSTRUMENTS[document.getElementById("dInst").value] || INSTRUMENTS["bf-es-1.3"];
-  let headers, sample;
+  const demoMeta = [
+    ["21", "F"], ["25", "M"], ["19", "F"], ["32", "M"],
+    ["28", "F"], ["23", "M"], ["36", "F"], ["20", "M"]
+  ];
+  let headers, rows;
   if (inst.kind === "clinical") {
     const phqCols = inst.needPhq ? Array.from({ length: inst.needPhq }, (_, k) => "PHQ" + (k + 1)) : [];
     const gadCols = inst.needGad ? Array.from({ length: 7 }, (_, k) => "GAD" + (k + 1)) : [];
     headers = ["edad", "sexo", ...phqCols, ...gadCols];
-    sample = ["24", "F", ...Array.from({ length: phqCols.length + gadCols.length }, (_, k) => String(k % 3))];
+    const baseSev = [0, 1, 2, 1, 3, 0, 2, 1];
+    rows = demoMeta.map(([age, sex], r) => {
+      const vals = Array.from({ length: phqCols.length + gadCols.length }, (_, k) => {
+        const jitter = ((r * 3 + k) % 3) - 1;
+        const v = Math.max(0, Math.min(3, baseSev[r] + (k % 2 === 0 ? 0 : jitter)));
+        return String(v);
+      });
+      return [age, sex, ...vals].join(",");
+    });
   } else {
     headers = ["edad", "sexo", ...Array.from({ length: inst.items }, (_, k) => "i" + (k + 1))];
-    sample = ["22", "F", ...Array.from({ length: inst.items }, () => "3")];
+    // 8 perfiles variados por dominio [N, E, O, A, C] respetando la polaridad oficial de BF-ES
+    const domProfiles = [
+      [2, 4, 4, 5, 4], [4, 2, 3, 2, 2], [3, 5, 5, 4, 3], [1, 3, 2, 4, 5],
+      [5, 2, 4, 3, 2], [2, 4, 2, 5, 4], [4, 3, 5, 2, 3], [3, 1, 3, 4, 5]
+    ];
+    rows = demoMeta.map(([age, sex], r) => {
+      const vals = Array.from({ length: inst.items }, (_, i) => {
+        const d = i % 5;
+        const jitter = ((r + Math.floor(i / 5)) % 3 === 0) ? 0 : (((r + i) % 2 === 0) ? 1 : -1);
+        const proc = Math.max(1, Math.min(5, domProfiles[r][d] + (i % 4 === 0 ? jitter : 0)));
+        const raw = inst.negItems && inst.negItems.has(i + 1) ? (6 - proc) : proc;
+        return String(raw);
+      });
+      return [age, sex, ...vals].join(",");
+    });
   }
-  const csv = "\uFEFF" + headers.join(",") + "\n" + sample.join(",") + "\n";
+  const csv = "\uFEFF" + headers.join(",") + "\n" + rows.join("\n") + "\n";
   const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = `Plantilla_${inst.code.toUpperCase()}_Anonima.csv`;
+  a.download = `Plantilla_${inst.code.toUpperCase()}_Ejemplo_8Filas.csv`;
   a.click();
 }
 

@@ -56,3 +56,4 @@ Allow: /
 # https://somosbivec.com/llms-full.txt
 # https://somosbivec.com/instruments.json
 Sitemap: https://somosbivec.com/sitemap.xml
+Sitemap: https://somosbivec.com/sitemap-docs.xml
