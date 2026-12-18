@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Calificar PHQ-9 y GAD-7 en Excel y SPSS (+ Informe Clínico)</title>
-  <meta name="description" content="Descarga gratis la plantilla Excel (.xlsx), fórmulas, sintaxis SPSS (.sps), script R y formato de informe psicológico clínico del PHQ-9 y GAD-7 en español." />
+  <meta name="description" content="Aprende a corregir, puntuar y calificar PHQ-9 y GAD-7 en español: descarga gratis plantilla Excel (.xlsx), sintaxis SPSS (.sps), script R y formato de informe psicológico clínico." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://somosbivec.com/phq-gad/calificar-excel-spss-r/" />
   <link rel="alternate" hreflang="es" href="https://somosbivec.com/phq-gad/calificar-excel-spss-r/" />
@@ -19,53 +19,89 @@
   <meta property="og:image" content="https://somosbivec.com/phq-gad/img/og-phq-gad.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "TechArticle",
-        "headline": "Cómo calificar PHQ-9 y GAD-7 en Excel, SPSS y R + Formato de informe psicológico clínico en español",
-        "url": "https://somosbivec.com/phq-gad/calificar-excel-spss-r/",
-        "inLanguage": "es",
-        "datePublished": "2026-12-17",
-        "dateModified": "2026-12-17",
-        "author": { "@type": "Person", "name": "Jaime Alexander Imbaquingo Castro", "sameAs": "https://orcid.org/0009-0001-3526-946X" },
-        "publisher": { "@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/" }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Cómo calificar PHQ-9 y GAD-7 en Excel, SPSS y R + Formato de informe psicológico clínico en español",
+      "url": "https://somosbivec.com/phq-gad/calificar-excel-spss-r/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "author": {
+        "@type": "Person",
+        "name": "Jaime Alexander Imbaquingo Castro",
+        "sameAs": "https://orcid.org/0009-0001-3526-946X",
+        "@id": "https://alexandericastro.github.io/#person",
+        "url": "https://somosbivec.com/nosotros/"
       },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://somosbivec.com/" },
-          { "@type": "ListItem", "position": 2, "name": "PHQ-9 y GAD-7", "item": "https://somosbivec.com/phq-gad/" },
-          { "@type": "ListItem", "position": 3, "name": "Calificar en Excel, SPSS, R e Informe", "item": "https://somosbivec.com/phq-gad/calificar-excel-spss-r/" }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "¿El PHQ-9 o el GAD-7 tienen ítems inversos al calificar en Excel o SPSS?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. Tanto los 9 ítems del PHQ-9 como los 7 ítems del GAD-7 se puntúan en sentido directo de 0 (Ningún día) a 3 (Casi todos los días). Si tus datos de Google Forms bajaron codificados del 1 al 4, recuerda restar 1 a cada ítem antes de sumar." }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Cómo manejar datos perdidos al calificar PHQ-9 y GAD-7 en SPSS o R?",
-            "acceptedAnswer": { "@type": "Answer", "text": "La regla psicométrica estándar permite prorratear únicamente si falta 1 solo ítem en PHQ-9 (MEAN.8 * 9) o 1 solo ítem en GAD-7 (MEAN.6 * 7). Si faltan 2 o más ítems la escala queda inválida. El Ítem 9 de ideación autolítica nunca debe prorratearse ni imputarse en consulta clínica." }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Qué apartados debe incluir un formato de informe psicológico del PHQ-9 y GAD-7?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Un informe profesional claro debe incluir: datos generales y motivo de cribado, tabla de puntuaciones brutas/severidad/percentil normativo, observación específica del Ítem 9 y deterioro funcional, evolución respecto a evaluaciones previas (RCI/MCID), nota ética aclarando que el cribado no equivale a diagnóstico y firma del profesional." }
-          }
-        ]
+      "publisher": {
+        "@type": "Organization",
+        "name": "BIVEC Open Lab",
+        "url": "https://somosbivec.com/",
+        "@id": "https://somosbivec.com/#organization"
       }
-    ]
-  }
-  </script>
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://somosbivec.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "PHQ-9 y GAD-7",
+          "item": "https://somosbivec.com/phq-gad/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Calificar en Excel, SPSS, R e Informe",
+          "item": "https://somosbivec.com/phq-gad/calificar-excel-spss-r/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿El PHQ-9 o el GAD-7 tienen ítems inversos al calificar en Excel o SPSS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Tanto los 9 ítems del PHQ-9 como los 7 ítems del GAD-7 se puntúan en sentido directo de 0 (Ningún día) a 3 (Casi todos los días). Si tus datos de Google Forms bajaron codificados del 1 al 4, recuerda restar 1 a cada ítem antes de sumar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo manejar datos perdidos al calificar PHQ-9 y GAD-7 en SPSS o R?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La regla psicométrica estándar permite prorratear únicamente si falta 1 solo ítem en PHQ-9 (MEAN.8 * 9) o 1 solo ítem en GAD-7 (MEAN.6 * 7). Si faltan 2 o más ítems la escala queda inválida. El Ítem 9 de ideación autolítica nunca debe prorratearse ni imputarse en consulta clínica."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué apartados debe incluir un formato de informe psicológico del PHQ-9 y GAD-7?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un informe profesional claro debe incluir: datos generales y motivo de cribado, tabla de puntuaciones brutas/severidad/percentil normativo, observación específica del Ítem 9 y deterioro funcional, evolución respecto a evaluaciones previas (RCI/MCID), nota ética aclarando que el cribado no equivale a diagnóstico y firma del profesional."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261217p2" />
   <script src="/shared/bivec-chrome.js?v=20261217p2" defer></script>
@@ -281,10 +317,10 @@
 
 <main>
   <nav class="crumb" aria-label="Ruta de navegación"><a href="/">Inicio</a> › <a href="/phq-gad/">PHQ-9 y GAD-7</a> › Calificar en Excel, SPSS, R e Informe</nav>
-  <p class="meta-fresh">Revisado: 17 de diciembre de 2026 · Autoría técnica: Jaime Alexander Imbaquingo Castro (ORCID 0009-0001-3526-946X) · Licencia MIT / CC BY 4.0</p>
+  <p class="meta-fresh">Revisado: 18 de diciembre de 2026 · Autoría técnica: <a href="/nosotros/" style="color:#0F172A;font-weight:600;text-decoration:underline;text-underline-offset:2px;">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer" style="color:#142B47;text-decoration:underline;">ORCID 0009-0001-3526-946X</a>) · Licencia MIT / CC BY 4.0</p>
   <h1>Cómo calificar PHQ-9 y GAD-7 en Excel, SPSS y R (+ Formato de Informe Psicológico)</h1>
   <div class="geo-cap">
-    <strong>Regla base (0 ítems inversos):</strong> Tanto el <strong>PHQ-9</strong> (9 ítems, rango 0–27) como el <strong>GAD-7</strong> (7 ítems, rango 0–21) se codifican en sentido directo de <strong>0 = Ningún día</strong> a <strong>3 = Casi todos los días</strong>. El error #1 en Google Forms es exportar del 1 al 4 sin restar 1 (lo que infla artificialmente +9 puntos el PHQ-9 y +7 el GAD-7). Abajo tienes las fórmulas exactas para Excel, sintaxis SPSS/R con manejo de datos perdidos y un formato de informe clínico listo para copiar.
+    <strong>Regla base (0 ítems inversos):</strong> Tanto el <strong>PHQ-9</strong> (9 ítems, rango 0–27) como el <strong>GAD-7</strong> (7 ítems, rango 0–21) se codifican en sentido directo de <strong>0 = Ningún día</strong> a <strong>3 = Casi todos los días</strong>. El error #1 en Google Forms es exportar del 1 al 4 sin restar 1 (lo que infla artificialmente +9 puntos el PHQ-9 y +7 el GAD-7). Abajo tienes las fórmulas exactas para corregir, puntuar y calificar en Excel, sintaxis SPSS/R con manejo de datos perdidos y un formato de informe clínico listo para copiar.
   </div>
 
   <div style="background:#F8FAFC;border:1.5px solid #142B47;border-radius:14px;padding:1.1rem 1.25rem;margin:0 0 1.65rem;">

@@ -24,59 +24,106 @@
   <meta name="twitter:description" content="Aplica el Test Big Five (BF-ES) y Depresión/Ansiedad (PHQ-9 y GAD-7) gratis con informe PDF A4 editable, Excel y sintaxis SPSS." />
   <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "CollectionPage",
-        "name": "Tests Psicométricos Online Gratis en Español | BIVEC Open Lab",
-        "url": "https://somosbivec.com/evaluacion/",
-        "inLanguage": "es",
-        "description": "Catálogo abierto de instrumentos psicométricos en español desarrollados por BIVEC Open Lab para investigación, docencia y práctica profesional."
-      },
-      {
-        "@type": "ItemList",
-        "name": "Instrumentos psicométricos abiertos en español",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Test de Personalidad Big Five (BF-ES)", "url": "https://somosbivec.com/test-big-five-es/" },
-          { "@type": "ListItem", "position": 2, "name": "PHQ-9 y GAD-7 en Español (con PHQ-ADS y PHQ-8)", "url": "https://somosbivec.com/test-phq-gad-es/" }
-        ]
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://somosbivec.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Tests", "item": "https://somosbivec.com/evaluacion/" }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "¿Cómo funciona la aplicación 1 a 1 o grupal por WhatsApp?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Puedes aplicar el test directamente en tu equipo o generar un enlace único para enviarlo por WhatsApp o correo a una persona o a un grupo de hasta 200 participantes, recibiendo las respuestas en tiempo real en tu panel privado." }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Es necesario crear una cuenta o registrarse para aplicar un test?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No es obligatorio. Puedes completar el test o crear enlaces sin registro. Si deseas organizar carpetas, guardar tus estudios en la nube y acceder desde cualquier dispositivo, puedes crear una cuenta gratuita." }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Qué incluye el informe PDF y la base descargable en Excel?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Cada instrumento entrega un informe individual PDF A4 editable con indicadores de validez y perfil gráfico (3 páginas con 5 factores y 30 facetas en Big Five; 2 páginas con cortes clínicos, seguimiento RCI y protocolo de seguridad Ítem 9 en PHQ-9/GAD-7). El Excel incluye tablas limpias para SPSS, Jamovi o R y constancia ética." }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Qué otros instrumentos psicométricos en español están disponibles y en desarrollo?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Actualmente están activos el Test Big Five (BF-ES · 120 ítems) y el paquete PHQ-9 + GAD-7 / PHQ-ADS (cribado y seguimiento de depresión y ansiedad). En preparación se encuentran CBI-19-ES (Burnout Ocupacional) y O*NET RIASEC-ES (orientación vocacional)." }
-          }
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://somosbivec.com/#organization",
+      "name": "BIVEC Open Lab",
+      "url": "https://somosbivec.com/",
+      "sameAs": [
+        "https://github.com/bivecglobal",
+        "https://huggingface.co/bivec-open-lab",
+        "https://zenodo.org/communities/psicometria-abierta",
+        "https://api.somosbivec.com/"
+      ]
+    },
+    {
+      "@type": "CollectionPage",
+      "name": "Tests Psicométricos Online Gratis en Español | BIVEC Open Lab",
+      "url": "https://somosbivec.com/evaluacion/",
+      "inLanguage": "es",
+      "description": "Catálogo abierto de instrumentos psicométricos en español desarrollados por BIVEC Open Lab para investigación, docencia y práctica profesional.",
+      "publisher": {
+        "@id": "https://somosbivec.com/#organization"
       }
-    ]
-  }
-  </script>
+    },
+    {
+      "@type": "ItemList",
+      "name": "Instrumentos psicométricos abiertos en español",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Test de Personalidad Big Five (BF-ES)",
+          "url": "https://somosbivec.com/test-big-five-es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "PHQ-9 y GAD-7 en Español (con PHQ-ADS y PHQ-8)",
+          "url": "https://somosbivec.com/test-phq-gad-es/"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://somosbivec.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tests",
+          "item": "https://somosbivec.com/evaluacion/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cómo funciona la aplicación 1 a 1 o grupal por WhatsApp?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Puedes aplicar el test directamente en tu equipo o generar un enlace único para enviarlo por WhatsApp o correo a una persona o a un grupo de hasta 200 participantes, recibiendo las respuestas en tiempo real en tu panel privado."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Es necesario crear una cuenta o registrarse para aplicar un test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No es obligatorio. Puedes completar el test o crear enlaces sin registro. Si deseas organizar carpetas, guardar tus estudios en la nube y acceder desde cualquier dispositivo, puedes crear una cuenta gratuita."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué incluye el informe PDF y la base descargable en Excel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cada instrumento entrega un informe individual PDF A4 editable con indicadores de validez y perfil gráfico (3 páginas con 5 factores y 30 facetas en Big Five; 2 páginas con cortes clínicos, seguimiento RCI y protocolo de seguridad Ítem 9 en PHQ-9/GAD-7). El Excel incluye tablas limpias para SPSS, Jamovi o R y constancia ética."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué otros instrumentos psicométricos en español están disponibles y en desarrollo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Actualmente están activos el Test Big Five (BF-ES · 120 ítems) y el paquete PHQ-9 + GAD-7 / PHQ-ADS (cribado y seguimiento de depresión y ansiedad). En preparación se encuentran CBI-19-ES (Burnout Ocupacional) y O*NET RIASEC-ES (orientación vocacional)."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
@@ -480,7 +527,7 @@
 <main>
   <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Catálogo abierto</span>
   <h1>Tests psicológicos en español</h1>
-  <p class="lead">Instrumentos de acceso abierto para aplicación individual o grupal, sin registro obligatorio y con informe inmediato en PDF y Excel listo para SPSS.</p>
+  <p class="lead">Instrumentos psicométricos y pruebas psicotécnicas de acceso abierto para aplicación individual o grupal, tesis, TFG o consulta, con informe inmediato en PDF y Excel listo para SPSS.</p>
 
   <div class="filter-bar" role="tablist" aria-label="Filtrar por área">
     <button type="button" class="f-btn active" onclick="filterInst('all', this)">Todos</button>

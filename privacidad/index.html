@@ -7,6 +7,8 @@
   <meta name="description" content="Política transparente de privacidad y protección de datos sin datos personales identificables (0 PII) de BIVEC Open Lab, alineada con LOPDP Ecuador, LFPDPPP, RGPD e ITC." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://somosbivec.com/privacidad/" />
+  <link rel="alternate" hreflang="es" href="https://somosbivec.com/privacidad/" />
+  <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/privacidad/" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <meta name="theme-color" content="#FFFFFF" />
   <meta property="og:type" content="website" />
@@ -22,34 +24,64 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" /></noscript>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": "https://somosbivec.com/#website",
-        "name": "BIVEC Open Lab",
-        "url": "https://somosbivec.com/",
-        "inLanguage": "es"
-      },
-      {
-        "@type": "WebPage",
-        "@id": "https://somosbivec.com/privacidad/#webpage",
-        "name": "Privacidad y Ética de Datos (0 PII) | BIVEC Open Lab",
-        "url": "https://somosbivec.com/privacidad/",
-        "inLanguage": "es",
-        "isPartOf": { "@id": "https://somosbivec.com/#website" }
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://somosbivec.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Privacidad", "item": "https://somosbivec.com/privacidad/" }
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://somosbivec.com/#organization",
+      "name": "BIVEC Open Lab",
+      "url": "https://somosbivec.com/",
+      "sameAs": [
+        "https://github.com/bivecglobal",
+        "https://huggingface.co/bivec-open-lab",
+        "https://zenodo.org/communities/psicometria-abierta",
+        "https://api.somosbivec.com/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://somosbivec.com/#website",
+      "name": "BIVEC Open Lab",
+      "url": "https://somosbivec.com/",
+      "inLanguage": "es",
+      "publisher": {
+        "@id": "https://somosbivec.com/#organization"
       }
-    ]
-  }
-  </script>
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://somosbivec.com/privacidad/#webpage",
+      "name": "Privacidad y Ética de Datos (0 PII) | BIVEC Open Lab",
+      "url": "https://somosbivec.com/privacidad/",
+      "inLanguage": "es",
+      "isPartOf": {
+        "@id": "https://somosbivec.com/#website"
+      },
+      "publisher": {
+        "@id": "https://somosbivec.com/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://somosbivec.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Privacidad",
+          "item": "https://somosbivec.com/privacidad/"
+        }
+      ]
+    }
+  ]
+}
+</script>
   <style>
     @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
     @media (prefers-reduced-motion:no-preference) {

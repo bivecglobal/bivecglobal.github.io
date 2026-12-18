@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Colaborar y registrar tesis | BIVEC Open Lab</title>
-  <meta name="description" content="Aporta bases psicométricas anónimas con validación automática de columnas y polaridad, o registra tu tesis terminada en BIVEC Open Lab." />
+  <meta name="description" content="Audita gratis tu Excel para tesis, TFG, TFM o trabajo de grado (Alfa de Cronbach y Omega), aporta bases anónimas o registra tu estudio en BIVEC Open Lab." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://somosbivec.com/colaborar/" />
   <link rel="alternate" hreflang="es" href="https://somosbivec.com/colaborar/" />
@@ -24,47 +24,72 @@
   <meta name="twitter:description" content="Aporta datos anónimos verificados o registra tu tesis en BIVEC Open Lab." />
   <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebPage",
-        "name": "Colaborar con BIVEC Open Lab",
-        "url": "https://somosbivec.com/colaborar/",
-        "inLanguage": "es",
-        "description": "Portal multi-instrumento para aportar datos psicométricos anónimos con verificación automática de orden y polaridad, y registrar tesis o investigaciones."
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "¿Cómo se verifica que mi archivo corresponde al instrumento correcto?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "El navegador detecta encabezados oficiales (por ejemplo i1 a i120), reordena columnas automáticamente si vienen desordenadas y ejecuta una prueba de polaridad psicométrica sobre ítems directos e inversos de forma 100 % local en tu dispositivo. Nada sale de tu equipo salvo que decidas voluntariamente aportar los puntajes anónimos al finalizar la auditoría."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Qué ocurre si mi archivo contiene columnas con nombres o correos?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Tu navegador extrae únicamente las respuestas numéricas del instrumento (y opcionalmente edad y sexo). Ningún nombre, correo ni documento sale de tu dispositivo."
-            }
-          }
-        ]
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://somosbivec.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Colaborar", "item": "https://somosbivec.com/colaborar/" }
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://somosbivec.com/#organization",
+      "name": "BIVEC Open Lab",
+      "url": "https://somosbivec.com/",
+      "sameAs": [
+        "https://github.com/bivecglobal",
+        "https://huggingface.co/bivec-open-lab",
+        "https://zenodo.org/communities/psicometria-abierta",
+        "https://api.somosbivec.com/"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "name": "Colaborar con BIVEC Open Lab",
+      "url": "https://somosbivec.com/colaborar/",
+      "inLanguage": "es",
+      "description": "Portal multi-instrumento para aportar datos psicométricos anónimos con verificación automática de orden y polaridad, y registrar tesis o investigaciones.",
+      "publisher": {
+        "@id": "https://somosbivec.com/#organization"
       }
-    ]
-  }
-  </script>
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cómo se verifica que mi archivo corresponde al instrumento correcto?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El navegador detecta encabezados oficiales (por ejemplo i1 a i120), reordena columnas automáticamente si vienen desordenadas y ejecuta una prueba de polaridad psicométrica sobre ítems directos e inversos de forma 100 % local en tu dispositivo. Nada sale de tu equipo salvo que decidas voluntariamente aportar los puntajes anónimos al finalizar la auditoría."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué ocurre si mi archivo contiene columnas con nombres o correos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tu navegador extrae únicamente las respuestas numéricas del instrumento (y opcionalmente edad y sexo). Ningún nombre, correo ni documento sale de tu dispositivo."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://somosbivec.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Colaborar",
+          "item": "https://somosbivec.com/colaborar/"
+        }
+      ]
+    }
+  ]
+}
+</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
@@ -474,7 +499,7 @@
 <main>
   <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Auditor gratuito para tesis · 100 % en tu dispositivo</span>
   <h1>Audita tu Excel gratis para tu tesis (Alfa de Cronbach y Omega)</h1>
-  <p class="lead">Sube tu Excel o CSV y obtén al instante <strong>α de Cronbach, ω de McDonald</strong>, detección de respuestas al azar o repetitivas, tu archivo limpio para SPSS/Jamovi y el párrafo listo en normas APA 7 — sin subir ningún dato a internet.</p>
+  <p class="lead">Sube tu Excel o CSV y obtén al instante <strong>α de Cronbach, ω de McDonald</strong>, detección de respuestas al azar o repetitivas, tu archivo limpio para SPSS/Jamovi y el párrafo listo en normas APA 7 para tesis, TFG, TFM o trabajo de grado — sin subir ningún dato a internet.</p>
   <p style="margin:-0.6rem 0 1.45rem;font-size:0.85rem;color:var(--muted);">¿Recolectaste tus datos dentro de BIVEC? No necesitas subir Excel dos veces: actívalo en 1 clic desde <a href="../app/" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Mi cuenta</a> (menú ⋯ de tu estudio). ¿Redacta tu anteproyecto? <a href="../tesis/" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Matriz para tesis →</a></p>
 
   <div class="tabs" role="tablist" aria-label="Formas de colaborar">

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Manual, Baremos, Excel y SPSS — Depresión (PHQ-9) y Ansiedad (GAD-7) | BIVEC</title>
+  <title>Manual, Baremos y Excel PHQ-9 y GAD-7 (N = 275.908) | BIVEC</title>
   <meta name="description" content="Descarga gratis el Manual Técnico PDF (37 págs.) de las escalas de Depresión (PHQ-9) y Ansiedad (GAD-7) en español, baremos en 4 países (N = 275.908), Excel A4 automatizado, SPSS, R y Python.">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://somosbivec.com/test-phq-gad-es/recursos.html">
@@ -51,7 +51,8 @@
           "https://scholar.google.com/citations?user=mNEt-mgAAAAJ",
           "https://www.researchgate.net/profile/Jaime-Alexander-Imbaquingo-Castro",
           "https://www.linkedin.com/in/jaimealexanderimbaquingocastro/",
-          "https://github.com/alexandericastro"
+          "https://github.com/alexandericastro",
+          "https://alexandericastro.github.io/"
         ]
       },
       "publisher": {
@@ -70,7 +71,9 @@
       "reviewedBy": {
         "@type": "Person",
         "name": "Jaime Alexander Imbaquingo Castro",
-        "sameAs": "https://orcid.org/0009-0001-3526-946X"
+        "sameAs": "https://orcid.org/0009-0001-3526-946X",
+        "@id": "https://alexandericastro.github.io/#person",
+        "url": "https://somosbivec.com/nosotros/"
       },
       "image": {
         "@id": "https://somosbivec.com/test-phq-gad-es/recursos.html#img-manual"
@@ -87,7 +90,7 @@
       "description": "Dataset abierto de baremos hispanohablantes estratificados (N = 275.908 en 4 países: Perú ENDES, España, Estados Unidos NHANES/HCHS, Colombia y México) para PHQ-9, PHQ-8, GAD-7 y PHQ-ADS con percentiles ponderados, crosswalk PROMIS T (PROsetta Stone), calibración IRT EAP theta, umbrales RCI/MCID y paquete reproducible en CSV, XLSX, SPSS, R y Python.",
       "url": "https://somosbivec.com/test-phq-gad-es/recursos.html",
       "sameAs": [
-        "https://huggingface.co/datasets/bivec-open-lab/bivec-psychometric-norms-es",
+        "https://huggingface.co/datasets/bivec/open-norms-es",
         "https://zenodo.org/communities/psicometria-abierta",
         "https://github.com/bivecglobal"
       ],
@@ -245,7 +248,9 @@
       "caption": "Portada del Manual Técnico Completo en español de PHQ-9, PHQ-8, GAD-7 y PHQ-ADS (37 páginas, N = 275.908 en 4 países).",
       "creator": {
         "@type": "Organization",
-        "name": "BIVEC Open Lab"
+        "name": "BIVEC Open Lab",
+        "@id": "https://somosbivec.com/#organization",
+        "url": "https://somosbivec.com/"
       },
       "creditText": "BIVEC Open Lab",
       "copyrightNotice": "© 2026 BIVEC Open Lab · CC BY 4.0",
@@ -254,7 +259,7 @@
     }
   ]
 }
-  </script>
+</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
@@ -613,7 +618,15 @@
     <a class="btn hero-open-btn" href="./">Abrir Test PHQ-9 y GAD-7 →</a>
   </div>
 
-  <div class="doc-card">
+  
+  <figure class="doc-card" style="display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;margin:0 0 1.25rem;">
+    <img src="/phq-gad/img/manual-tecnico-phq9-gad7-portada.webp" width="1200" height="1600" loading="eager" decoding="async" alt="Portada del Manual Técnico en español de las escalas PHQ-9, GAD-7 y PHQ-ADS con baremos estratificados N = 275.908" style="width:170px;max-width:100%;height:auto;border-radius:10px;border:1px solid #E2E8F0;flex-shrink:0;" />
+    <figcaption style="flex:1 1 280px;font-size:0.86rem;color:#475569;line-height:1.58;">
+      <strong style="display:block;font-size:0.98rem;color:#0F172A;margin-bottom:0.35rem;">Manual Técnico BIVEC-MT-02 v1.0 (37 páginas · N = 275.908)</strong>
+      Reúne guía clínica DSM-5, baremos hispanos en 4 países (Perú, España, EE. UU., Colombia y México), crosswalk PROMIS T, umbrales RCI/MCID, protocolo Ítem 9, cuadernillo imprimible A4 y código reproducible en Excel, SPSS, R y Python.
+    </figcaption>
+  </figure>
+<div class="doc-card">
     <h2>Descargas oficiales y vista previa</h2>
   <div style="background:#F8FAFC;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:0.85rem 1rem;margin:0 0 0.95rem;display:flex;align-items:center;justify-content:space-between;gap:0.85rem;flex-wrap:wrap;">
     <div style="flex:1 1 240px;">
@@ -753,7 +766,7 @@
       </tbody>
     </table>
   </div>
-  <p class="sub" style="margin:0.85rem 0 0;font-size:0.81rem;"><strong>Variables del dataset abierto (<code>open_norms_es.csv</code>):</strong> <code>scale</code>, <code>stratum_id</code> (país, sexo, edad), <code>weighted</code>, <code>n_stratum</code>, <code>stratum_mean</code>, <code>stratum_sd</code>, <code>raw_score</code>, <code>percentile_midrank</code>, <code>promis_t_prosetta</code>, <code>eap_theta_hisp</code>, <code>eap_se_theta</code>, <code>T_hisp_eap</code> · Espejo en <a href="https://huggingface.co/datasets/bivec-open-lab/bivec-psychometric-norms-es" target="_blank" rel="noopener noreferrer" style="color:var(--brand);font-weight:600;text-decoration:underline;">Hugging Face Datasets ↗</a>.</p>
+  <p class="sub" style="margin:0.85rem 0 0;font-size:0.81rem;"><strong>Variables del dataset abierto (<code>open_norms_es.csv</code>):</strong> <code>scale</code>, <code>stratum_id</code> (país, sexo, edad), <code>weighted</code>, <code>n_stratum</code>, <code>stratum_mean</code>, <code>stratum_sd</code>, <code>raw_score</code>, <code>percentile_midrank</code>, <code>promis_t_prosetta</code>, <code>eap_theta_hisp</code>, <code>eap_se_theta</code>, <code>T_hisp_eap</code> · Espejo en <a href="https://huggingface.co/datasets/bivec/open-norms-es" target="_blank" rel="noopener noreferrer" style="color:var(--brand);font-weight:600;text-decoration:underline;">Hugging Face Datasets ↗</a>.</p>
   <div class="equiv-note">
     <p class="equiv-note-head">Anclajes de respuesta estandarizados (últimas 2 semanas)</p>
     <p class="equiv-note-sub">Tanto la aplicación web como los cuadernillos imprimibles y las plantillas de Excel conservan textualmente la escala oficial 0–3 en español:</p>

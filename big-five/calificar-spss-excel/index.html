@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Test Big Five Excel Mecanizado (Descarga) y SPSS | BIVEC</title>
-  <meta name="description" content="Descarga gratis el Test Big Five mecanizado en Excel (.xlsx sin macros ni registro) + claves de 55 ítems inversos y sintaxis lista para SPSS, Jamovi y R." />
+  <meta name="description" content="Descarga gratis el Test Big Five mecanizado en Excel (.xlsx sin macros) para corregir, puntuar y calificar los 120 ítems (55 inversos) con sintaxis lista para SPSS, Jamovi y R." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://somosbivec.com/big-five/calificar-spss-excel/" />
   <link rel="alternate" hreflang="es" href="https://somosbivec.com/big-five/calificar-spss-excel/" />
@@ -19,67 +19,121 @@
   <meta property="og:image" content="https://somosbivec.com/big-five/img/og-big-five.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "TechArticle",
-        "headline": "Test Big Five en Excel Mecanizado (Descarga Gratis) y Calificación en SPSS, Jamovi y R",
-        "url": "https://somosbivec.com/big-five/calificar-spss-excel/",
-        "inLanguage": "es",
-        "datePublished": "2026-12-17",
-        "dateModified": "2026-12-17",
-        "author": { "@type": "Person", "name": "Jaime Alexander Imbaquingo Castro", "sameAs": "https://orcid.org/0009-0001-3526-946X" },
-        "publisher": { "@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/" }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Test Big Five en Excel Mecanizado (Descarga Gratis) y Calificación en SPSS, Jamovi y R",
+      "url": "https://somosbivec.com/big-five/calificar-spss-excel/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "author": {
+        "@type": "Person",
+        "name": "Jaime Alexander Imbaquingo Castro",
+        "sameAs": "https://orcid.org/0009-0001-3526-946X",
+        "@id": "https://alexandericastro.github.io/#person",
+        "url": "https://somosbivec.com/nosotros/"
       },
-      {
-        "@type": "Dataset",
-        "name": "Plantilla Excel Mecanizada y Scripts SPSS/R del Test Big Five (BF-ES · IPIP-NEO-120)",
-        "description": "Hoja de cálculo automatizada en Excel (.xlsx sin macros), sintaxis oficial SPSS (.sps) y script R (.R) para invertir los 55 ítems negativos y baremar las 30 facetas del Big Five en español.",
-        "url": "https://somosbivec.com/big-five/calificar-spss-excel/",
-        "license": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "isAccessibleForFree": true,
-        "creator": { "@type": "Person", "name": "Jaime Alexander Imbaquingo Castro", "sameAs": "https://orcid.org/0009-0001-3526-946X" },
-        "distribution": [
-          { "@type": "DataDownload", "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "contentUrl": "https://somosbivec.com/test-big-five-es/archivos/BF-ES_Test-Big-Five-ES-Automatizado-Excel_v1.3.xlsx" },
-          { "@type": "DataDownload", "encodingFormat": "text/plain", "contentUrl": "https://somosbivec.com/test-big-five-es/archivos/BF-ES_Calificador_SPSS.sps" },
-          { "@type": "DataDownload", "encodingFormat": "text/plain", "contentUrl": "https://somosbivec.com/test-big-five-es/archivos/BF-ES_Calificador_R.R" }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "¿Cómo funciona la plantilla Excel mecanizada del Test Big Five sin macros?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Es una hoja de cálculo estándar (.xlsx) compatible con Excel, LibreOffice y Google Sheets que utiliza fórmulas nativas sin macros bloqueadas: al digitar las respuestas del 1 al 5, invierte automáticamente los 55 ítems negativos y calcula los 5 factores, las 30 facetas, puntuaciones T y percentiles hispanohablantes." }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Por qué aparece un Alfa de Cronbach negativo al calificar el Big Five en SPSS o Excel?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Un Alfa de Cronbach negativo indica que olvidaste invertir los reactivos de polaridad negativa (55 ítems en IPIP-NEO-120, 16 en BFI-44 o 30 en BFI-2). Aplica la fórmula 6 menos la respuesta antes de sumar o usa nuestra sintaxis oficial." }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Esta plantilla Excel mecanizada sirve para el BFQ de TEA Ediciones?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. El BFQ de Caprara (TEA Ediciones) tiene 132 ítems con copyright comercial y 10 subdimensiones. Esta plantilla gratuita implementa el inventario abierto IPIP-NEO-120 (BF-ES, 120 ítems y 30 facetas), que evalúa los mismos cinco grandes factores de personalidad de forma 100 % legal y sin pago por licencia." }
-          }
-        ]
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://somosbivec.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Modelo Big Five", "item": "https://somosbivec.com/big-five/" },
-          { "@type": "ListItem", "position": 3, "name": "Calificar en SPSS, Jamovi y Excel", "item": "https://somosbivec.com/big-five/calificar-spss-excel/" }
-        ]
+      "publisher": {
+        "@type": "Organization",
+        "name": "BIVEC Open Lab",
+        "url": "https://somosbivec.com/",
+        "@id": "https://somosbivec.com/#organization"
       }
-    ]
-  }
-  </script>
+    },
+    {
+      "@type": "Dataset",
+      "name": "Plantilla Excel Mecanizada y Scripts SPSS/R del Test Big Five (BF-ES · IPIP-NEO-120)",
+      "description": "Hoja de cálculo automatizada en Excel (.xlsx sin macros), sintaxis oficial SPSS (.sps) y script R (.R) para invertir los 55 ítems negativos y baremar las 30 facetas del Big Five en español.",
+      "url": "https://somosbivec.com/big-five/calificar-spss-excel/",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "isAccessibleForFree": true,
+      "creator": {
+        "@type": "Person",
+        "name": "Jaime Alexander Imbaquingo Castro",
+        "sameAs": "https://orcid.org/0009-0001-3526-946X",
+        "@id": "https://alexandericastro.github.io/#person",
+        "url": "https://somosbivec.com/nosotros/"
+      },
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "contentUrl": "https://somosbivec.com/test-big-five-es/archivos/BF-ES_Test-Big-Five-ES-Automatizado-Excel_v1.3.xlsx"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "text/plain",
+          "contentUrl": "https://somosbivec.com/test-big-five-es/archivos/BF-ES_Calificador_SPSS.sps"
+        },
+        {
+          "@type": "DataDownload",
+          "encodingFormat": "text/plain",
+          "contentUrl": "https://somosbivec.com/test-big-five-es/archivos/BF-ES_Calificador_R.R"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cómo funciona la plantilla Excel mecanizada del Test Big Five sin macros?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Es una hoja de cálculo estándar (.xlsx) compatible con Excel, LibreOffice y Google Sheets que utiliza fórmulas nativas sin macros bloqueadas: al digitar las respuestas del 1 al 5, invierte automáticamente los 55 ítems negativos y calcula los 5 factores, las 30 facetas, puntuaciones T y percentiles hispanohablantes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Por qué aparece un Alfa de Cronbach negativo al calificar el Big Five en SPSS o Excel?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un Alfa de Cronbach negativo indica que olvidaste invertir los reactivos de polaridad negativa (55 ítems en IPIP-NEO-120, 16 en BFI-44 o 30 en BFI-2). Aplica la fórmula 6 menos la respuesta antes de sumar o usa nuestra sintaxis oficial."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Esta plantilla Excel mecanizada sirve para el BFQ de TEA Ediciones?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. El BFQ de Caprara (TEA Ediciones) tiene 132 ítems con copyright comercial y 10 subdimensiones. Esta plantilla gratuita implementa el inventario abierto IPIP-NEO-120 (BF-ES, 120 ítems y 30 facetas), que evalúa los mismos cinco grandes factores de personalidad de forma 100 % legal y sin pago por licencia."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://somosbivec.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Modelo Big Five",
+          "item": "https://somosbivec.com/big-five/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Calificar en SPSS, Jamovi y Excel",
+          "item": "https://somosbivec.com/big-five/calificar-spss-excel/"
+        }
+      ]
+    }
+  ]
+}
+</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261217p2" />
   <script src="/shared/bivec-chrome.js?v=20261217p2" defer></script>
@@ -286,7 +340,7 @@
 <main>
   <nav class="crumb" aria-label="Ruta"><a href="/">Inicio</a> › <a href="/big-five/">Test Big Five (BF-ES)</a> › Excel mecanizado y calificación SPSS/R</nav>
   <h1>Test Big Five en Excel Mecanizado (Descarga Gratis) y Calificación en SPSS, Jamovi y R</h1>
-  <p class="meta-fresh">Descarga directa sin cuenta ni muro de pago · <time datetime="2026-12-17">Actualizado: 17 dic 2026</time> · BIVEC Open Lab</p>
+  <p class="meta-fresh">Guía para corregir y puntuar sin cuenta ni muro de pago · Por <a href="/nosotros/" style="color:#0F172A;font-weight:600;text-decoration:underline;text-underline-offset:2px;">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer" style="color:#142B47;text-decoration:underline;">ORCID 0009-0001-3526-946X</a>) · <time datetime="2026-12-18">18 dic 2026</time></p>
 
   <div class="geo-cap">
     Descarga gratis la <strong>plantilla Excel mecanizada del Test Big Five (BF-ES / IPIP-NEO-120, sin macros)</strong> o califica tus datos en <strong>SPSS, Jamovi y R</strong> en dos pasos: primero <strong>invierte los ítems negativos (R)</strong> con <code>(máximo + mínimo) − respuesta</code> (<code>6 − x</code> en escalas 1–5; <code>8 − x</code> en TIPI 1–7) y luego calcula cada uno de los cinco factores por separado. En el Big Five <strong>no existe un puntaje total global único</strong>.

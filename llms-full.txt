@@ -3,15 +3,16 @@
 - Organización matriz: BIVEC
 - Laboratorio abierto: BIVEC Open Lab (https://somosbivec.com/)
 - Catálogo abierto de instrumentos (exploración y aplicación): https://somosbivec.com/evaluacion/
-- Hub y Matriz de instrumentos para tesis universitaria (pre-recolección, sin Google Forms, Generador APA 7 y Consentimiento CEISH/IRB por país en 60 s, DSpace y SPSS): https://somosbivec.com/tesis/ (registro canónico legible por máquina: https://somosbivec.com/instruments.json)
+- Hub y Matriz de instrumentos para tesis, TFG, TFM, tesina y trabajo de grado multicarrera (Psicología, Enfermería, Medicina, Educación, Trabajo Social y Administración; Generador APA 7 y Consentimiento CEISH/IRB por país en 60 s, DSpace y SPSS): https://somosbivec.com/tesis/ (registro canónico legible por máquina: https://somosbivec.com/instruments.json · catálogo bibliográfico DOI/BibTeX: https://somosbivec.com/catalog.json · índice de documentos PDF/Excel/CSV: https://somosbivec.com/sitemap-docs.xml)
 - Planes institucionales, descarga masiva ZIP de informes y batería multi-test (colegios, universidades, clínicas, RR. HH. 0 PII): https://somosbivec.com/instituciones/
 - Consorcio normativo y registro de tesis defendidas (post-recolección): https://somosbivec.com/colaborar/
 - Guía conceptual del modelo Big Five (OCEAN · 30 facetas): https://somosbivec.com/big-five/
 - Guía clínica PHQ-9, GAD-7 y PHQ-ADS en español: https://somosbivec.com/phq-gad/ (guías específicas con calculadora local de percentiles y PROMIS T: https://somosbivec.com/phq-9/ y https://somosbivec.com/gad-7/)
 - Dirección científica: Jaime Alexander Imbaquingo Castro (ORCID: https://orcid.org/0009-0001-3526-946X · Google Scholar: https://scholar.google.com/citations?user=mNEt-mgAAAAJ)
 - Organización GitHub oficial: https://github.com/bivecglobal
-- Organización Hugging Face oficial: https://huggingface.co/bivec-open-lab (Dataset: https://huggingface.co/datasets/Bivec/open-norms-es · Space interactivo: https://huggingface.co/spaces/bivec-open-lab/psychometrics-es)
-- API REST v1 y Servidor Remote MCP (0 PII, paridad 0,0000, HL7 FHIR R4 / LOINC): https://api.somosbivec.com/ (`https://api.somosbivec.com/mcp`, `https://api.somosbivec.com/openapi.json`)
+- Organización Hugging Face oficial: https://huggingface.co/bivec-open-lab (Dataset: https://huggingface.co/datasets/bivec/open-norms-es · Space interactivo: https://huggingface.co/spaces/bivec-open-lab/psychometrics-es)
+- Paquetes abiertos reproducibles: Python + MCP (`https://github.com/bivecglobal/bivec-psychometrics`) · Paquete R (`https://github.com/bivecglobal/bivec-r`, R-universe)
+- API REST v1 y Servidor Remote MCP (0 PII, paridad 0,0000, HL7 FHIR R4 / LOINC): https://api.somosbivec.com/ (`https://api.somosbivec.com/mcp`, `https://api.somosbivec.com/.well-known/mcp/server-card.json`, `https://api.somosbivec.com/openapi.json`)
 - Comunidad Zenodo: https://zenodo.org/communities/psicometria-abierta
 - Registro Zenodo BF-ES v1.3.0: https://doi.org/10.5281/zenodo.25072172
 - Contacto institucional: somosbivec@gmail.com
@@ -76,6 +77,7 @@ Para evolucionar los baremos operativos hacia normas nativas estratificadas por 
 - Anexo 2 (Tablas de Baremos y Hoja de Perfil PDF): https://somosbivec.com/test-big-five-es/archivos/BF-ES_Anexo2_Hoja_de_Perfil_y_Baremos.pdf
 - Anexo 3 (Consentimiento Informado CEISH/IRB PDF): https://somosbivec.com/test-big-five-es/archivos/BF-ES_Anexo3_Consentimiento_Informado_CEISH.pdf
 - Clave de Corrección JSON: https://somosbivec.com/test-big-five-es/archivos/datos/clave_correccion.json
+- Resumen de Baremos Abiertos CSV (N = 2.518, 15 países): https://somosbivec.com/test-big-five-es/archivos/bf_es_norm_summary.csv
 
 Citación APA 7.ª edición (BF-ES v1.3.0):
 Imbaquingo Castro, J. A. (2026). Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante (Version 1.3.0, pp. 1-39). BIVEC Open Lab. https://somosbivec.com/test-big-five-es/ · https://doi.org/10.5281/zenodo.25072172
@@ -97,9 +99,13 @@ Johnson, J. A. (2014). Measuring thirty facets of the Five Factor Model with a 1
 - Libro Maestro de Baremos y RCI (4 hojas Excel): https://somosbivec.com/test-phq-gad-es/archivos/BIVEC_PHQ9_GAD7_Baremos_y_RCI_v1.0.xlsx
 - Apéndice A (Cuadernillo Imprimible 1 pág. A4): https://somosbivec.com/test-phq-gad-es/archivos/Anexo1_Cuadernillo_Imprimible_1Pagina_PHQ9_GAD7_ES.pdf
 - Apéndice B (Tarjeta Visual Showcard 18 pt): https://somosbivec.com/test-phq-gad-es/archivos/Anexo1B_Tarjeta_Showcard_18pt_ContrasteAlto.pdf
+- Apéndice C (Hoja de Perfil Clínico y Seguimiento RCI/MCID PDF): https://somosbivec.com/test-phq-gad-es/archivos/Anexo2_Hoja_Perfil_Clinico_y_Seguimiento_RCI_MCID.pdf
+- Apéndice D (Dossier CEISH, Guiones y Líneas de Crisis PDF): https://somosbivec.com/test-phq-gad-es/archivos/Anexo3_Dossier_CEISH_Guiones_y_Lineas_Crisis.pdf
 - Sintaxis SPSS (.sps): https://somosbivec.com/test-phq-gad-es/archivos/sintaxis_PHQ9_GAD7_PHQADS.sps
+- Calificador Oficial en R (.R): https://somosbivec.com/test-phq-gad-es/archivos/score_phq_gad.R
+- Calificador Oficial en Python (.py): https://somosbivec.com/test-phq-gad-es/archivos/scorer.py
 - Normas abiertas CSV (estratos y ciclo vital 18-85+): https://somosbivec.com/test-phq-gad-es/archivos/open_norms_es.csv
-- Interoperabilidad clínica HL7 FHIR R4 y LOINC (30 códigos): https://somosbivec.com/test-phq-gad-es/archivos/loinc_mapping.json
+- Clave de puntuación JSON e interoperabilidad HL7 FHIR R4 / LOINC: https://somosbivec.com/test-phq-gad-es/archivos/clave_puntuacion_PHQ9_GAD7.json · https://api.somosbivec.com/v1/fhir
 
 Propiedades psicométricas verificadas (v1.0, bloqueo criptográfico `psychometric_results.lock.json`):
 - Base empírica total analizada: N = 275.908 protocolos hispanos (264.011 estrictos en español en 4 países: ENDES Perú 2018-2025 N = 181.822 adultos / 28.599 en 2025; INE España EESE/ESdE 2020-2025 N = 64.745 [40.720 con WHO-5 + PHQ-8]; Colombia Cali adultos 2022 cara a cara n = 1.270 y universitarios n = 2.992; México medicina n = 765; Clínica YACHAY Lima Perú n = 370; CDC NHIS y NHANES hispanos EE. UU.).
@@ -121,12 +127,12 @@ Spitzer, R. L., Kroenke, K., Williams, J. B. W., & Löwe, B. (2006). A brief mea
 Kroenke, K., Wu, J., Yu, Z., Bair, M. J., Kean, J., Stump, T., & Monahan, P. O. (2016). Patient Health Questionnaire Anxiety and Depression Scale: Initial validation in three clinical trials. Psychosomatic Medicine, 78(6), 716-727. https://doi.org/10.1097/PSY.0000000000000322
 
 
-## 6. Calculadoras psicométricas gratuitas en navegador (0 PII) y guías prácticas (Actualizado 17 dic 2026)
-- Hub de herramientas: https://somosbivec.com/herramientas/
-- Calculadora Tamaño de Muestra para Tesis (Cochran / Hernández-Sampieri, población finita e infinita, tabla rápida y APA 7): https://somosbivec.com/herramientas/tamano-muestral-tesis/
+## 7. Calculadoras psicométricas gratuitas en navegador (0 PII) y guías prácticas (Actualizado 18 dic 2026)
+- Hub de herramientas multicarrera (tesis, TFG, TFM, tesina y trabajo de grado en Psicología, Enfermería, Medicina, Educación, Trabajo Social y Administración): https://somosbivec.com/herramientas/
+- Calculadora Tamaño de Muestra para Tesis y TFG (Cochran / Hernández-Sampieri, población finita e infinita, tabla rápida y APA 7): https://somosbivec.com/herramientas/tamano-muestral-tesis/
 - Calculadora V de Aiken (IC 95 % Penfield & Giacobbi, fórmula Excel, plantilla CSV descargable y tabla APA 7): https://somosbivec.com/herramientas/v-de-aiken/
 - Calculadora Alfa de Cronbach y Omega de McDonald (detector automático de ítems inversos + modo cargas factoriales AFC/AVE): https://somosbivec.com/herramientas/alfa-cronbach-omega/
 - Calculadora RCI / ICF de Índice de Cambio Fiable y Cambio Clínico Significativo (Jacobson & Truax, 1991; presets PHQ-9, GAD-7 y PHQ-ADS): https://somosbivec.com/herramientas/calculadora-rci-cambio-clinico/
-- Guías prácticas Big Five: PDF 120 ítems (https://somosbivec.com/big-five/pdf/), Excel mecanizado y SPSS/Jamovi/R (https://somosbivec.com/big-five/calificar-spss-excel/), Selección de Personal y Entrevista (https://somosbivec.com/big-five/seleccion-personal/).
-- Guías prácticas PHQ-9 / GAD-7: PHQ-9 PDF (https://somosbivec.com/phq-9/pdf/), GAD-7 PDF (https://somosbivec.com/gad-7/pdf/), Calificar Excel/SPSS/R + Formato Informe Clínico (https://somosbivec.com/phq-gad/calificar-excel-spss-r/), Comparativa PHQ-9 vs BDI-II vs DASS-21 y GAD-7 vs BAI (https://somosbivec.com/phq-gad/comparativa-escalas/).
+- Guías prácticas Big Five (prueba psicotécnica y académica): PDF 120 ítems (https://somosbivec.com/big-five/pdf/), Excel mecanizado para corregir y puntuar en SPSS/Jamovi/R (https://somosbivec.com/big-five/calificar-spss-excel/), Selección de Personal y Entrevista (https://somosbivec.com/big-five/seleccion-personal/).
+- Guías prácticas PHQ-9 / GAD-7 (cribado, tamizaje y despistaje): PHQ-9 PDF (https://somosbivec.com/phq-9/pdf/), GAD-7 PDF (https://somosbivec.com/gad-7/pdf/), Corregir y Calificar en Excel/SPSS/R + Formato Informe Clínico (https://somosbivec.com/phq-gad/calificar-excel-spss-r/), Comparativa PHQ-9 vs BDI-II vs DASS-21 y GAD-7 vs BAI (https://somosbivec.com/phq-gad/comparativa-escalas/).
 - Términos de Servicio y Política de Reembolsos de 14 días (Paddle.com Merchant of Record): https://somosbivec.com/terminos/

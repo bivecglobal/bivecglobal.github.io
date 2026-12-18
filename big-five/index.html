@@ -39,279 +39,296 @@
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" /></noscript>
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebSite",
-        "@id": "https://somosbivec.com/#website",
-        "name": "BIVEC Open Lab",
-        "url": "https://somosbivec.com/",
-        "inLanguage": "es"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://somosbivec.com/#website",
+      "name": "BIVEC Open Lab",
+      "url": "https://somosbivec.com/",
+      "inLanguage": "es"
+    },
+    {
+      "@type": "ResearchOrganization",
+      "@id": "https://somosbivec.com/#organization",
+      "name": "BIVEC Open Lab",
+      "url": "https://somosbivec.com/",
+      "logo": "https://somosbivec.com/og-bivec.png",
+      "sameAs": [
+        "https://github.com/bivecglobal",
+        "https://huggingface.co/bivec-open-lab",
+        "https://zenodo.org/communities/psicometria-abierta",
+        "https://api.somosbivec.com/"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://alexandericastro.github.io/#person",
+      "name": "Jaime Alexander Imbaquingo Castro",
+      "alternateName": [
+        "Alexander Imbaquingo",
+        "J. A. Imbaquingo Castro"
+      ],
+      "url": "https://alexandericastro.github.io/",
+      "sameAs": [
+        "https://orcid.org/0009-0001-3526-946X",
+        "https://scholar.google.com/citations?user=mNEt-mgAAAAJ",
+        "https://www.researchgate.net/profile/Jaime-Alexander-Imbaquingo-Castro",
+        "https://www.linkedin.com/in/jaimealexanderimbaquingocastro/",
+        "https://github.com/alexandericastro",
+        "https://alexandericastro.github.io/"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://somosbivec.com/big-five/#article",
+      "headline": "Modelo Big Five (OCEAN): Qué Es, 30 Facetas y Test Gratis en Español",
+      "description": "Guía técnica y divulgativa en español sobre el modelo de personalidad de los Cinco Grandes (OCEAN), sus 30 facetas, interpretación en puntuaciones T, baremos hispanohablantes (N = 2.518) y equivalencia abierta frente al NEO-PI-R y 16Personalities.",
+      "url": "https://somosbivec.com/big-five/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-14",
+      "dateModified": "2026-12-18",
+      "isPartOf": {
+        "@id": "https://somosbivec.com/#website"
       },
-      {
-        "@type": "ResearchOrganization",
+      "publisher": {
+        "@id": "https://somosbivec.com/#organization"
+      },
+      "author": {
+        "@id": "https://alexandericastro.github.io/#person"
+      },
+      "about": {
+        "@id": "https://somosbivec.com/big-five/#ocean-terms"
+      },
+      "mentions": {
+        "@type": "SoftwareApplication",
+        "@id": "https://somosbivec.com/test-big-five-es/#app",
+        "name": "Test de Personalidad Big Five (BF-ES · IPIP-NEO-120)",
+        "url": "https://somosbivec.com/test-big-five-es/"
+      },
+      "citation": [
+        "https://doi.org/10.5281/zenodo.25072172",
+        "https://doi.org/10.1016/j.jrp.2014.05.003",
+        "https://doi.org/10.1016/j.jrp.2005.08.007"
+      ],
+      "image": [
+        {
+          "@id": "https://somosbivec.com/big-five/#img-ocean"
+        },
+        {
+          "@id": "https://somosbivec.com/big-five/#img-tscore"
+        },
+        {
+          "@id": "https://somosbivec.com/big-five/#img-pdf"
+        }
+      ],
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/"
+    },
+    {
+      "@type": "DefinedTermSet",
+      "@id": "https://somosbivec.com/big-five/#ocean-terms",
+      "name": "Modelo de los Cinco Grandes Factores de Personalidad (OCEAN)",
+      "sameAs": [
+        "https://www.wikidata.org/wiki/Q378132",
+        "https://en.wikipedia.org/wiki/Big_Five_personality_traits"
+      ],
+      "inLanguage": "es",
+      "hasDefinedTerm": [
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://somosbivec.com/big-five/#term-O",
+          "termCode": "O",
+          "name": "Apertura a la Experiencia",
+          "alternateName": "Apertura Mental (BFQ)",
+          "sameAs": "https://www.wikidata.org/wiki/Q2015673",
+          "description": "Dimensión del modelo Big Five que evalúa curiosidad intelectual, imaginación, sensibilidad estética, apertura emocional, disposición a nuevas experiencias y flexibilidad ante ideas."
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://somosbivec.com/big-five/#term-C",
+          "termCode": "C",
+          "name": "Responsabilidad",
+          "alternateName": "Tesón (BFQ)",
+          "sameAs": "https://www.wikidata.org/wiki/Q1307067",
+          "description": "Dimensión del modelo Big Five que mide autoeficacia, orden, sentido del deber, orientación al logro, autodisciplina y cautela antes de actuar."
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://somosbivec.com/big-five/#term-E",
+          "termCode": "E",
+          "name": "Extraversión",
+          "alternateName": "Energía (BFQ)",
+          "sameAs": "https://www.wikidata.org/wiki/Q127588",
+          "description": "Dimensión del modelo Big Five relacionada con cordialidad, gregarismo, asertividad, nivel de actividad, búsqueda de estimulación y afecto positivo."
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://somosbivec.com/big-five/#term-A",
+          "termCode": "A",
+          "name": "Amabilidad",
+          "alternateName": "Afabilidad (BFQ)",
+          "sameAs": "https://www.wikidata.org/wiki/Q380358",
+          "description": "Dimensión del modelo Big Five que evalúa confianza interpersonal, moralidad, altruismo, cooperación, modestia y empatía."
+        },
+        {
+          "@type": "DefinedTerm",
+          "@id": "https://somosbivec.com/big-five/#term-N",
+          "termCode": "N",
+          "name": "Neuroticismo",
+          "alternateName": "Estabilidad Emocional inversa (BFQ)",
+          "sameAs": "https://www.wikidata.org/wiki/Q1540168",
+          "description": "Dimensión del modelo Big Five que refleja la tendencia a experimentar reactividad emocional ante el estrés, abarcando ansiedad, enojo, depresión, autoconsciencia, inmoderación y vulnerabilidad."
+        }
+      ]
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://somosbivec.com/big-five/#img-ocean",
+      "name": "Modelo Big Five (OCEAN): 5 factores y 30 facetas en español",
+      "contentUrl": "https://somosbivec.com/big-five/img/modelo-big-five-ocean-30-facetas.webp",
+      "url": "https://somosbivec.com/big-five/img/modelo-big-five-ocean-30-facetas.webp",
+      "encodingFormat": "image/webp",
+      "width": 1600,
+      "height": 900,
+      "inLanguage": "es",
+      "representativeOfPage": true,
+      "caption": "Diagrama jerárquico del modelo Big Five OCEAN con sus 5 factores y 30 facetas en español (IPIP-NEO-120 · BF-ES v1.3.0).",
+      "creator": {
+        "@type": "Organization",
+        "name": "BIVEC Open Lab",
         "@id": "https://somosbivec.com/#organization",
+        "url": "https://somosbivec.com/"
+      },
+      "creditText": "BIVEC Open Lab",
+      "copyrightNotice": "© 2026 BIVEC Open Lab · CC BY-SA 4.0",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "acquireLicensePage": "https://somosbivec.com/test-big-five-es/recursos.html"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://somosbivec.com/big-five/#img-tscore",
+      "name": "Curva normal de puntuaciones T del Test Big Five BF-ES",
+      "contentUrl": "https://somosbivec.com/big-five/img/curva-puntuaciones-t-big-five-bfes.webp",
+      "url": "https://somosbivec.com/big-five/img/curva-puntuaciones-t-big-five-bfes.webp",
+      "encodingFormat": "image/webp",
+      "width": 1400,
+      "height": 840,
+      "inLanguage": "es",
+      "caption": "Curva normal de puntuaciones T (media 50, desviación estándar 10) y percentiles del baremo hispanohablante BF-ES (N = 2.518).",
+      "creator": {
+        "@type": "Organization",
         "name": "BIVEC Open Lab",
-        "url": "https://somosbivec.com/",
-        "logo": "https://somosbivec.com/og-bivec.png",
-        "sameAs": [
-          "https://github.com/bivecglobal",
-          "https://huggingface.co/bivec-open-lab",
-          "https://zenodo.org/communities/psicometria-abierta"
-        ]
+        "@id": "https://somosbivec.com/#organization",
+        "url": "https://somosbivec.com/"
       },
-      {
-        "@type": "Person",
-        "@id": "https://alexandericastro.github.io/#person",
-        "name": "Jaime Alexander Imbaquingo Castro",
-        "alternateName": [
-          "Alexander Imbaquingo",
-          "J. A. Imbaquingo Castro"
-        ],
-        "url": "https://alexandericastro.github.io/",
-        "sameAs": [
-          "https://orcid.org/0009-0001-3526-946X",
-          "https://scholar.google.com/citations?user=mNEt-mgAAAAJ",
-          "https://www.researchgate.net/profile/Jaime-Alexander-Imbaquingo-Castro",
-          "https://www.linkedin.com/in/jaimealexanderimbaquingocastro/",
-          "https://github.com/alexandericastro"
-        ]
+      "creditText": "BIVEC Open Lab",
+      "copyrightNotice": "© 2026 BIVEC Open Lab · CC BY-SA 4.0",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "acquireLicensePage": "https://somosbivec.com/test-big-five-es/recursos.html"
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://somosbivec.com/big-five/#img-pdf",
+      "name": "Ejemplo de informe PDF gratuito del Test Big Five BF-ES",
+      "contentUrl": "https://somosbivec.com/big-five/img/informe-pdf-test-big-five-bfes.webp",
+      "url": "https://somosbivec.com/big-five/img/informe-pdf-test-big-five-bfes.webp",
+      "encodingFormat": "image/webp",
+      "width": 1400,
+      "height": 900,
+      "inLanguage": "es",
+      "caption": "Vista previa del informe psicométrico PDF A4 gratuito del Test Big Five BF-ES con perfil OCEAN, 30 facetas y control automático de validez.",
+      "creator": {
+        "@type": "Organization",
+        "name": "BIVEC Open Lab",
+        "@id": "https://somosbivec.com/#organization",
+        "url": "https://somosbivec.com/"
       },
-      {
-        "@type": "Article",
-        "@id": "https://somosbivec.com/big-five/#article",
-        "headline": "Modelo Big Five (OCEAN): Qué Es, 30 Facetas y Test Gratis en Español",
-        "description": "Guía técnica y divulgativa en español sobre el modelo de personalidad de los Cinco Grandes (OCEAN), sus 30 facetas, interpretación en puntuaciones T, baremos hispanohablantes (N = 2.518) y equivalencia abierta frente al NEO-PI-R y 16Personalities.",
-        "url": "https://somosbivec.com/big-five/",
-        "inLanguage": "es",
-        "datePublished": "2026-12-14",
-        "dateModified": "2026-12-18",
-        "isPartOf": {
-          "@id": "https://somosbivec.com/#website"
-        },
-        "publisher": {
-          "@id": "https://somosbivec.com/#organization"
-        },
-        "author": {
-          "@id": "https://alexandericastro.github.io/#person"
-        },
-        "about": {
-          "@id": "https://somosbivec.com/big-five/#ocean-terms"
-        },
-        "mentions": {
-          "@type": "SoftwareApplication",
-          "@id": "https://somosbivec.com/test-big-five-es/#app",
-          "name": "Test de Personalidad Big Five (BF-ES · IPIP-NEO-120)",
-          "url": "https://somosbivec.com/test-big-five-es/"
-        },
-        "citation": [
-          "https://doi.org/10.5281/zenodo.25072172",
-          "https://doi.org/10.1016/j.jrp.2014.05.003",
-          "https://doi.org/10.1016/j.jrp.2005.08.007"
-        ],
-        "image": [
-          {
-            "@id": "https://somosbivec.com/big-five/#img-ocean"
-          },
-          {
-            "@id": "https://somosbivec.com/big-five/#img-tscore"
-          },
-          {
-            "@id": "https://somosbivec.com/big-five/#img-pdf"
+      "creditText": "BIVEC Open Lab",
+      "copyrightNotice": "© 2026 BIVEC Open Lab · CC BY-SA 4.0",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "acquireLicensePage": "https://somosbivec.com/test-big-five-es/recursos.html"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://somosbivec.com/big-five/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cuál es la diferencia entre el modelo Big Five y 16Personalities o MBTI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El modelo Big Five mide rasgos continuos respaldados por décadas de investigación empírica y análisis factorial en 5 dominios y 30 facetas. En cambio, MBTI y 16Personalities agrupan a las personas en 16 etiquetas categóricas fijas con menor estabilidad test-retest y sin estructura jerárquica de 30 facetas."
           }
-        ],
-        "license": "https://creativecommons.org/licenses/by-sa/4.0/"
-      },
-      {
-        "@type": "DefinedTermSet",
-        "@id": "https://somosbivec.com/big-five/#ocean-terms",
-        "name": "Modelo de los Cinco Grandes Factores de Personalidad (OCEAN)",
-        "sameAs": [
-          "https://www.wikidata.org/wiki/Q378132",
-          "https://en.wikipedia.org/wiki/Big_Five_personality_traits"
-        ],
-        "inLanguage": "es",
-        "hasDefinedTerm": [
-          {
-            "@type": "DefinedTerm",
-            "@id": "https://somosbivec.com/big-five/#term-O",
-            "termCode": "O",
-            "name": "Apertura a la Experiencia",
-            "alternateName": "Apertura Mental (BFQ)",
-            "sameAs": "https://www.wikidata.org/wiki/Q2015673",
-            "description": "Dimensión del modelo Big Five que evalúa curiosidad intelectual, imaginación, sensibilidad estética, apertura emocional, disposición a nuevas experiencias y flexibilidad ante ideas."
-          },
-          {
-            "@type": "DefinedTerm",
-            "@id": "https://somosbivec.com/big-five/#term-C",
-            "termCode": "C",
-            "name": "Responsabilidad",
-            "alternateName": "Tesón (BFQ)",
-            "sameAs": "https://www.wikidata.org/wiki/Q1307067",
-            "description": "Dimensión del modelo Big Five que mide autoeficacia, orden, sentido del deber, orientación al logro, autodisciplina y cautela antes de actuar."
-          },
-          {
-            "@type": "DefinedTerm",
-            "@id": "https://somosbivec.com/big-five/#term-E",
-            "termCode": "E",
-            "name": "Extraversión",
-            "alternateName": "Energía (BFQ)",
-            "sameAs": "https://www.wikidata.org/wiki/Q127588",
-            "description": "Dimensión del modelo Big Five relacionada con cordialidad, gregarismo, asertividad, nivel de actividad, búsqueda de estimulación y afecto positivo."
-          },
-          {
-            "@type": "DefinedTerm",
-            "@id": "https://somosbivec.com/big-five/#term-A",
-            "termCode": "A",
-            "name": "Amabilidad",
-            "alternateName": "Afabilidad (BFQ)",
-            "sameAs": "https://www.wikidata.org/wiki/Q380358",
-            "description": "Dimensión del modelo Big Five que evalúa confianza interpersonal, moralidad, altruismo, cooperación, modestia y empatía."
-          },
-          {
-            "@type": "DefinedTerm",
-            "@id": "https://somosbivec.com/big-five/#term-N",
-            "termCode": "N",
-            "name": "Neuroticismo",
-            "alternateName": "Estabilidad Emocional inversa (BFQ)",
-            "sameAs": "https://www.wikidata.org/wiki/Q1540168",
-            "description": "Dimensión del modelo Big Five que refleja la tendencia a experimentar reactividad emocional ante el estrés, abarcando ansiedad, enojo, depresión, autoconsciencia, inmoderación y vulnerabilidad."
+        },
+        {
+          "@type": "Question",
+          "name": "¿El Test Big Five BF-ES es una alternativa legal al NEO-PI-R?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. BF-ES no reproduce ítems con copyright del NEO-PI-R comercial, sino que adapta al español el inventario de dominio público IPIP-NEO-120 (Johnson, 2014; Consorcio IPIP de Lewis R. Goldberg), diseñado para evaluar los mismos 5 factores y 30 facetas bajo licencia abierta CC0 1.0 y CC BY-SA 4.0."
           }
-        ]
-      },
-      {
-        "@type": "ImageObject",
-        "@id": "https://somosbivec.com/big-five/#img-ocean",
-        "name": "Modelo Big Five (OCEAN): 5 factores y 30 facetas en español",
-        "contentUrl": "https://somosbivec.com/big-five/img/modelo-big-five-ocean-30-facetas.webp",
-        "url": "https://somosbivec.com/big-five/img/modelo-big-five-ocean-30-facetas.webp",
-        "encodingFormat": "image/webp",
-        "width": 1600,
-        "height": 900,
-        "inLanguage": "es",
-        "representativeOfPage": true,
-        "caption": "Diagrama jerárquico del modelo Big Five OCEAN con sus 5 factores y 30 facetas en español (IPIP-NEO-120 · BF-ES v1.3.0).",
-        "creator": { "@type": "Organization", "name": "BIVEC Open Lab" },
-        "creditText": "BIVEC Open Lab",
-        "copyrightNotice": "© 2026 BIVEC Open Lab · CC BY-SA 4.0",
-        "license": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "acquireLicensePage": "https://somosbivec.com/test-big-five-es/recursos.html"
-      },
-      {
-        "@type": "ImageObject",
-        "@id": "https://somosbivec.com/big-five/#img-tscore",
-        "name": "Curva normal de puntuaciones T del Test Big Five BF-ES",
-        "contentUrl": "https://somosbivec.com/big-five/img/curva-puntuaciones-t-big-five-bfes.webp",
-        "url": "https://somosbivec.com/big-five/img/curva-puntuaciones-t-big-five-bfes.webp",
-        "encodingFormat": "image/webp",
-        "width": 1400,
-        "height": 840,
-        "inLanguage": "es",
-        "caption": "Curva normal de puntuaciones T (media 50, desviación estándar 10) y percentiles del baremo hispanohablante BF-ES (N = 2.518).",
-        "creator": { "@type": "Organization", "name": "BIVEC Open Lab" },
-        "creditText": "BIVEC Open Lab",
-        "copyrightNotice": "© 2026 BIVEC Open Lab · CC BY-SA 4.0",
-        "license": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "acquireLicensePage": "https://somosbivec.com/test-big-five-es/recursos.html"
-      },
-      {
-        "@type": "ImageObject",
-        "@id": "https://somosbivec.com/big-five/#img-pdf",
-        "name": "Ejemplo de informe PDF gratuito del Test Big Five BF-ES",
-        "contentUrl": "https://somosbivec.com/big-five/img/informe-pdf-test-big-five-bfes.webp",
-        "url": "https://somosbivec.com/big-five/img/informe-pdf-test-big-five-bfes.webp",
-        "encodingFormat": "image/webp",
-        "width": 1400,
-        "height": 900,
-        "inLanguage": "es",
-        "caption": "Vista previa del informe psicométrico PDF A4 gratuito del Test Big Five BF-ES con perfil OCEAN, 30 facetas y control automático de validez.",
-        "creator": { "@type": "Organization", "name": "BIVEC Open Lab" },
-        "creditText": "BIVEC Open Lab",
-        "copyrightNotice": "© 2026 BIVEC Open Lab · CC BY-SA 4.0",
-        "license": "https://creativecommons.org/licenses/by-sa/4.0/",
-        "acquireLicensePage": "https://somosbivec.com/test-big-five-es/recursos.html"
-      },
-      {
-        "@type": "FAQPage",
-        "@id": "https://somosbivec.com/big-five/#faq",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "¿Cuál es la diferencia entre el modelo Big Five y 16Personalities o MBTI?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "El modelo Big Five mide rasgos continuos respaldados por décadas de investigación empírica y análisis factorial en 5 dominios y 30 facetas. En cambio, MBTI y 16Personalities agrupan a las personas en 16 etiquetas categóricas fijas con menor estabilidad test-retest y sin estructura jerárquica de 30 facetas."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "¿El Test Big Five BF-ES es una alternativa legal al NEO-PI-R?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Sí. BF-ES no reproduce ítems con copyright del NEO-PI-R comercial, sino que adapta al español el inventario de dominio público IPIP-NEO-120 (Johnson, 2014; Consorcio IPIP de Lewis R. Goldberg), diseñado para evaluar los mismos 5 factores y 30 facetas bajo licencia abierta CC0 1.0 y CC BY-SA 4.0."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Por qué conviene evaluar 30 facetas y no solo los 5 factores generales?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Dos personas pueden obtener la misma puntuación media en Extraversión por motivos opuestos: una por alta cordialidad y alegría, y otra por alta asertividad y búsqueda de emociones. Las 30 facetas desglosan cada factor en 6 componentes específicos y evitan interpretaciones simplistas."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Qué significa una puntuación T en los resultados del Big Five?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Una puntuación T estandariza el resultado frente a la muestra normativa hispanohablante (N = 2.518) con media 50 y desviación estándar 10. Valores entre 45 y 55 corresponden al rango promedio, por debajo de 45 indican niveles bajos y por encima de 55 niveles altos; ningún polo es inherentemente bueno ni malo."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Pueden psicólogos clínicos, equipos de RR. HH. y colegios usar el BF-ES profesionalmente?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Sí. El BF-ES (IPIP-NEO-120) es de dominio público y legalmente apto para consulta clínica (formulación de caso y estilo interpersonal), selección y desarrollo laboral, orientación vocacional escolar, docencia y tesis universitarias (con autorización expresa para DSpace y exportación a Excel, SPSS, Jamovi, R y Python). Conforme a los estándares AERA/APA/NCME e ITC, debe interpretarse integrado con entrevista estructurada, historia y otras fuentes."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Sirve el modelo Big Five BF-ES para diagnóstico clínico o peritaje forense?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Ningún inventario Big Five (abierto ni comercial como el NEO-PI-R o BFQ) emite un diagnóstico psiquiátrico DSM-5/CIE-11 por sí solo, pues evalúa rasgos normales de personalidad. En clínica apoya la conceptualización del caso junto a entrevista y escalas sintomáticas (como PHQ-9 y GAD-7); en ámbitos forenses solo debe utilizarse como insumo complementario dentro de una batería multimétodo que incluya control específico de validez y verificación de pertinencia normativa."
-            }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Por qué conviene evaluar 30 facetas y no solo los 5 factores generales?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dos personas pueden obtener la misma puntuación media en Extraversión por motivos opuestos: una por alta cordialidad y alegría, y otra por alta asertividad y búsqueda de emociones. Las 30 facetas desglosan cada factor en 6 componentes específicos y evitan interpretaciones simplistas."
           }
-        ]
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Inicio",
-            "item": "https://somosbivec.com/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Tests",
-            "item": "https://somosbivec.com/evaluacion/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "Modelo Big Five (OCEAN)",
-            "item": "https://somosbivec.com/big-five/"
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué significa una puntuación T en los resultados del Big Five?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Una puntuación T estandariza el resultado frente a la muestra normativa hispanohablante (N = 2.518) con media 50 y desviación estándar 10. Valores entre 45 y 55 corresponden al rango promedio, por debajo de 45 indican niveles bajos y por encima de 55 niveles altos; ningún polo es inherentemente bueno ni malo."
           }
-        ]
-      }
-    ]
-  }
-  </script>
+        },
+        {
+          "@type": "Question",
+          "name": "¿Pueden psicólogos clínicos, equipos de RR. HH. y colegios usar el BF-ES profesionalmente?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. El BF-ES (IPIP-NEO-120) es de dominio público y legalmente apto para consulta clínica (formulación de caso y estilo interpersonal), selección y desarrollo laboral, orientación vocacional escolar, docencia y tesis universitarias (con autorización expresa para DSpace y exportación a Excel, SPSS, Jamovi, R y Python). Conforme a los estándares AERA/APA/NCME e ITC, debe interpretarse integrado con entrevista estructurada, historia y otras fuentes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Sirve el modelo Big Five BF-ES para diagnóstico clínico o peritaje forense?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ningún inventario Big Five (abierto ni comercial como el NEO-PI-R o BFQ) emite un diagnóstico psiquiátrico DSM-5/CIE-11 por sí solo, pues evalúa rasgos normales de personalidad. En clínica apoya la conceptualización del caso junto a entrevista y escalas sintomáticas (como PHQ-9 y GAD-7); en ámbitos forenses solo debe utilizarse como insumo complementario dentro de una batería multimétodo que incluya control específico de validez y verificación de pertinencia normativa."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://somosbivec.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tests",
+          "item": "https://somosbivec.com/evaluacion/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Modelo Big Five (OCEAN)",
+          "item": "https://somosbivec.com/big-five/"
+        }
+      ]
+    }
+  ]
+}
+</script>
 
   <style>
     @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
@@ -784,7 +801,7 @@
       <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Gratis · 30 facetas · Informe PDF · Sin registro ni datos personales</span>
       <h1>Modelo Big Five (OCEAN): 5 Factores, 30 Facetas y Baremos en Español</h1>
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.45rem 0.7rem;font-size:0.78rem;color:#64748B;margin:-0.25rem 0 0.85rem;">
-        <span>Elaborado y revisado por <strong style="color:#0F172A;">Jaime Alexander Imbaquingo Castro</strong> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer" style="color:#142B47;font-weight:600;text-decoration:underline;text-underline-offset:2px;">ORCID 0009-0001-3526-946X</a> · BIVEC Open Lab)</span>
+        <span>Elaborado y revisado por <a href="/nosotros/" style="color:#0F172A;font-weight:700;text-decoration:underline;text-underline-offset:2px;">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer" style="color:#142B47;font-weight:600;text-decoration:underline;text-underline-offset:2px;">ORCID 0009-0001-3526-946X</a> · BIVEC Open Lab)</span>
         <span aria-hidden="true">·</span>
         <time datetime="2026-12-18">Última revisión: 18 dic 2026</time>
       </div>
