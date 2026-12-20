@@ -1,13 +1,15 @@
-/* BIVEC Open Lab — Pure Browser APA 7 Word (.docx) Generator + Master DOI Citation + Zero-Cookie Telemetry */
+/* BIVEC Open Lab — Pure Browser APA 7 Word (.docx) Generator (Clickable Hyperlinks + Embedded PNG Annexes + Zero-Cookie Telemetry) */
 (function (global) {
   "use strict";
 
   var API_BASE = "https://api.somosbivec.com";
-  var MASTER_DOI = "https://doi.org/10.5281/zenodo.25072172";
-  var MASTER_CITATION =
-    "Imbaquingo Castro, J. A. (2026). BIVEC Open Lab: Infraestructura abierta de psicometría y estadística computacional en español (v1.5) [Software]. BIVEC Open Lab. " +
-    MASTER_DOI +
-    " · https://somosbivec.com/";
+  var BFES_DOI = "https://doi.org/10.5281/zenodo.25072172";
+  var SOFTWARE_URL = "https://somosbivec.com/herramientas/";
+  var SOFTWARE_CITATION =
+    "Imbaquingo Castro, J. A. (2026). BIVEC Open Lab: Infraestructura abierta de psicometría y estadística computacional en español [Software web]. BIVEC Open Lab. https://somosbivec.com/";
+  var BFES_CITATION =
+    "Imbaquingo Castro, J. A. (2026). Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante (v1.3). BIVEC Open Lab. " +
+    BFES_DOI;
 
   /* Zero-cookie, 0-PII 4-event funnel counter (view | calc | export_click | upgrade_click) */
   function track(eventName, toolSlug) {
@@ -56,6 +58,15 @@
 
   function strBytes(str) {
     return new TextEncoder().encode(str);
+  }
+
+  function dataUrlToBytes(dataUrl) {
+    var comma = String(dataUrl || "").indexOf(",");
+    var b64 = comma >= 0 ? dataUrl.slice(comma + 1) : String(dataUrl || "");
+    var bin = atob(b64);
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
   }
 
   function buildZipBlob(entries) {
@@ -129,7 +140,104 @@
     });
   }
 
-  function buildParagraphXml(text, opts) {
+  /* Relationship registry for clickable Word hyperlinks & embedded PNG images */
+  function createRelRegistry() {
+    var rels = [];
+    var urlMap = {};
+    var nextId = 1;
+    return {
+      addHyperlink: function (url) {
+        var clean = String(url || "").trim();
+        if (!clean) return null;
+        if (urlMap[clean]) return urlMap[clean];
+        var id = "rId" + (nextId++);
+        urlMap[clean] = id;
+        rels.push({
+          id: id,
+          type: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+          target: clean,
+          external: true
+        });
+        return id;
+      },
+      addImage: function (targetPath) {
+        var id = "rId" + (nextId++);
+        rels.push({
+          id: id,
+          type: "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image",
+          target: targetPath,
+          external: false
+        });
+        return id;
+      },
+      toXml: function () {
+        var items = rels.map(function (r) {
+          return '<Relationship Id="' + r.id + '" Type="' + r.type + '" Target="' + xmlEsc(r.target) + '"' +
+            (r.external ? ' TargetMode="External"' : '') + '/>';
+        }).join('');
+        return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+          '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+          items +
+          '</Relationships>';
+      }
+    };
+  }
+
+  function buildRunPr(opts) {
+    var rPr = '<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>';
+    if (opts.bold) rPr += '<w:b/>';
+    if (opts.italic) rPr += '<w:i/>';
+    if (opts.color) rPr += '<w:color w:val="' + opts.color + '"/>';
+    if (opts.underline) rPr += '<w:u w:val="single"/>';
+    rPr += '<w:sz w:val="' + (opts.size || 24) + '"/><w:szCs w:val="' + (opts.size || 24) + '"/></w:rPr>';
+    return rPr;
+  }
+
+  /**
+   * Splits text into normal runs and clickable <w:hyperlink> runs automatically for every https:// URL!
+   */
+  function buildLinkedRuns(text, opts, relReg) {
+    var str = String(text == null ? "" : text);
+    if (!relReg || str.indexOf("https://") === -1) {
+      return '<w:r>' + buildRunPr(opts) + '<w:t xml:space="preserve">' + xmlEsc(str) + '</w:t></w:r>';
+    }
+    var urlRe = /(https:\/\/[^\s<>)"']+)/g;
+    var out = "";
+    var lastIdx = 0;
+    var m;
+    while ((m = urlRe.exec(str)) !== null) {
+      var rawUrl = m[1];
+      var trail = "";
+      while (rawUrl.length > 8 && /[.,;:!?)]$/.test(rawUrl)) {
+        trail = rawUrl.slice(-1) + trail;
+        rawUrl = rawUrl.slice(0, -1);
+      }
+      if (m.index > lastIdx) {
+        out += '<w:r>' + buildRunPr(opts) + '<w:t xml:space="preserve">' + xmlEsc(str.slice(lastIdx, m.index)) + '</w:t></w:r>';
+      }
+      var rId = relReg.addHyperlink(rawUrl);
+      var linkOpts = {
+        bold: opts.bold,
+        italic: opts.italic,
+        size: opts.size || 24,
+        color: "1E3A5F",
+        underline: true
+      };
+      var displayTxt = opts.linkLabelFor && opts.linkLabelFor[rawUrl] ? opts.linkLabelFor[rawUrl] : rawUrl;
+      out += '<w:hyperlink r:id="' + rId + '" w:history="1"><w:r>' + buildRunPr(linkOpts) +
+        '<w:t xml:space="preserve">' + xmlEsc(displayTxt) + '</w:t></w:r></w:hyperlink>';
+      if (trail) {
+        out += '<w:r>' + buildRunPr(opts) + '<w:t xml:space="preserve">' + xmlEsc(trail) + '</w:t></w:r>';
+      }
+      lastIdx = m.index + m[0].length;
+    }
+    if (lastIdx < str.length) {
+      out += '<w:r>' + buildRunPr(opts) + '<w:t xml:space="preserve">' + xmlEsc(str.slice(lastIdx)) + '</w:t></w:r>';
+    }
+    return out;
+  }
+
+  function buildParagraphXml(text, opts, relReg) {
     opts = opts || {};
     var pPr = '<w:pPr>';
     if (opts.spaceBefore != null || opts.spaceAfter != null || opts.line != null) {
@@ -143,22 +251,44 @@
     if (opts.hanging) pPr += '<w:ind w:left="720" w:hanging="720"/>';
     pPr += '</w:pPr>';
 
-    var rPr = '<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>';
-    if (opts.bold) rPr += '<w:b/>';
-    if (opts.italic) rPr += '<w:i/>';
-    if (opts.color) rPr += '<w:color w:val="' + opts.color + '"/>';
-    rPr += '<w:sz w:val="' + (opts.size || 24) + '"/><w:szCs w:val="' + (opts.size || 24) + '"/></w:rPr>';
-
     if (opts.prefixItalic) {
-      var pRpr = '<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:i/><w:sz w:val="' + (opts.size || 20) + '"/><w:szCs w:val="' + (opts.size || 20) + '"/></w:rPr>';
-      var nRpr = '<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:sz w:val="' + (opts.size || 20) + '"/><w:szCs w:val="' + (opts.size || 20) + '"/></w:rPr>';
+      var prefOpts = { italic: true, size: opts.size || 20, color: opts.color };
+      var bodyOpts = { size: opts.size || 20, color: opts.color, linkLabelFor: opts.linkLabelFor };
       return '<w:p>' + pPr +
-        '<w:r>' + pRpr + '<w:t xml:space="preserve">' + xmlEsc(opts.prefixItalic) + '</w:t></w:r>' +
-        '<w:r>' + nRpr + '<w:t xml:space="preserve">' + xmlEsc(text) + '</w:t></w:r>' +
+        '<w:r>' + buildRunPr(prefOpts) + '<w:t xml:space="preserve">' + xmlEsc(opts.prefixItalic) + '</w:t></w:r>' +
+        buildLinkedRuns(text, bodyOpts, relReg) +
         '</w:p>';
     }
 
-    return '<w:p>' + pPr + '<w:r>' + rPr + '<w:t xml:space="preserve">' + xmlEsc(text) + '</w:t></w:r></w:p>';
+    return '<w:p>' + pPr + buildLinkedRuns(text, opts, relReg) + '</w:p>';
+  }
+
+  function buildInlineImageParagraphXml(rId, cxEmu, cyEmu, altName) {
+    var safeAlt = xmlEsc(altName || "Anexo Oficial BIVEC Open Lab");
+    return '<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="120"/></w:pPr>' +
+      '<w:r><w:drawing>' +
+        '<wp:inline distT="0" distB="0" distL="0" distR="0">' +
+          '<wp:extent cx="' + cxEmu + '" cy="' + cyEmu + '"/>' +
+          '<wp:effectExtent l="0" t="0" r="0" b="0"/>' +
+          '<wp:docPr id="1" name="' + safeAlt + '" descr="' + safeAlt + '"/>' +
+          '<wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr>' +
+          '<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">' +
+            '<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+              '<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+                '<pic:nvPicPr><pic:cNvPr id="0" name="anexo_bivec.png"/><pic:cNvPicPr/></pic:nvPicPr>' +
+                '<pic:blipFill>' +
+                  '<a:blip r:embed="' + rId + '"/>' +
+                  '<a:stretch><a:fillRect/></a:stretch>' +
+                '</pic:blipFill>' +
+                '<pic:spPr>' +
+                  '<a:xfrm><a:off x="0" y="0"/><a:ext cx="' + cxEmu + '" cy="' + cyEmu + '"/></a:xfrm>' +
+                  '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>' +
+                '</pic:spPr>' +
+              '</pic:pic>' +
+            '</a:graphicData>' +
+          '</a:graphic>' +
+        '</wp:inline>' +
+      '</w:drawing></w:r></w:p>';
   }
 
   /**
@@ -166,9 +296,9 @@
    * - Horizontal rules ONLY: top of header, bottom of header, bottom of last row
    * - ZERO vertical borders, ZERO heavy grid shading
    */
-  function buildApaTableXml(headers, rows, alignments) {
+  function buildApaTableXml(headers, rows, alignments, relReg) {
     var colCount = headers.length || 1;
-    var totalTwips = 9360; // 6.5 in printable width on A4/Letter with 1 in margins
+    var totalTwips = 9360;
     var colW = Math.floor(totalTwips / colCount);
     var grid = '<w:tblGrid>' + headers.map(function () { return '<w:gridCol w:w="' + colW + '"/>'; }).join('') + '</w:tblGrid>';
     var tblPr =
@@ -189,7 +319,7 @@
         '<w:top w:val="single" w:sz="8" w:space="0" w:color="000000"/>' +
         '<w:bottom w:val="single" w:sz="6" w:space="0" w:color="000000"/>' +
         '<w:left w:val="none"/><w:right w:val="none"/></w:tcBorders></w:tcPr>' +
-        buildParagraphXml(h, { bold: true, size: 20, align: al, spaceBefore: 0, spaceAfter: 0 }) +
+        buildParagraphXml(h, { bold: true, size: 20, align: al, spaceBefore: 0, spaceAfter: 0 }, relReg) +
         '</w:tc>';
     }).join('');
     var trXml = '<w:tr><w:trPr><w:tblHeader/><w:cantSplit/></w:trPr>' + headCells + '</w:tr>';
@@ -201,7 +331,7 @@
         var al = (alignments && alignments[ci]) || (ci === 0 ? "left" : "center");
         var btm = isLast ? '<w:bottom w:val="single" w:sz="8" w:space="0" w:color="000000"/>' : '<w:bottom w:val="none"/>';
         return '<w:tc><w:tcPr><w:tcBorders><w:top w:val="none"/>' + btm + '<w:left w:val="none"/><w:right w:val="none"/></w:tcBorders></w:tcPr>' +
-          buildParagraphXml(val, { size: 20, align: al, spaceBefore: 0, spaceAfter: 0 }) +
+          buildParagraphXml(val, { size: 20, align: al, spaceBefore: 0, spaceAfter: 0 }, relReg) +
           '</w:tc>';
       }).join('');
       trXml += '<w:tr><w:trPr><w:cantSplit/></w:trPr>' + cells + '</w:tr>';
@@ -210,12 +340,84 @@
     return '<w:tbl>' + tblPr + grid + trXml + '</w:tbl>';
   }
 
+  function packageAndDownloadDocx(opts) {
+    var nowIso = opts.nowIso || new Date().toISOString().slice(0, 10);
+    var isLandscape = Boolean(opts.landscape);
+    var pgW = isLandscape ? 16838 : 11906;
+    var pgH = isLandscape ? 11906 : 16838;
+    var mar = opts.marginTwips != null ? opts.marginTwips : 1440;
+    var orientAttr = isLandscape ? ' w:orient="landscape"' : '';
+
+    var docXml =
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" ' +
+        'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" ' +
+        'xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing">' +
+        '<w:body>' +
+          opts.bodyParts.join('') +
+          '<w:sectPr>' +
+            '<w:pgSz w:w="' + pgW + '" w:h="' + pgH + '"' + orientAttr + '/>' +
+            '<w:pgMar w:top="' + mar + '" w:right="' + mar + '" w:bottom="' + mar + '" w:left="' + mar + '" w:header="720" w:footer="720" w:gutter="0"/>' +
+          '</w:sectPr>' +
+        '</w:body>' +
+      '</w:document>';
+
+    var contentTypes =
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+        '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+        '<Default Extension="xml" ContentType="application/xml"/>' +
+        (opts.pngBytes ? '<Default Extension="png" ContentType="image/png"/>' : '') +
+        '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+        '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>' +
+      '</Types>';
+
+    var rootRels =
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
+        '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>' +
+      '</Relationships>';
+
+    var coreXml =
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">' +
+        '<dc:title>' + xmlEsc(opts.title || "BIVEC Open Lab") + '</dc:title>' +
+        '<dc:creator>BIVEC Open Lab (somosbivec.com)</dc:creator>' +
+        '<dcterms:created xsi:type="dcterms:W3CDTF">' + nowIso + 'T00:00:00Z</dcterms:created>' +
+        '<dcterms:modified xsi:type="dcterms:W3CDTF">' + nowIso + 'T00:00:00Z</dcterms:modified>' +
+      '</cp:coreProperties>';
+
+    var entries = [
+      { name: "[Content_Types].xml", content: contentTypes },
+      { name: "_rels/.rels", content: rootRels },
+      { name: "docProps/core.xml", content: coreXml },
+      { name: "word/document.xml", content: docXml },
+      { name: "word/_rels/document.xml.rels", content: opts.relReg.toXml() }
+    ];
+    if (opts.pngBytes) {
+      entries.push({ name: "word/media/image1.png", content: opts.pngBytes });
+    }
+
+    var blob = buildZipBlob(entries);
+    if (opts.returnBlob) return blob;
+
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    var fname = opts.filename || "BIVEC_Documento_APA7.docx";
+    a.download = fname.endsWith(".docx") ? fname : (fname + ".docx");
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }, 800);
+    return blob;
+  }
+
   /**
-   * Downloads a native APA 7th Edition .docx file containing:
-   *  - Table number (bold) + Table title (italic)
-   *  - Strictly formatted APA 7 table (3 horizontal borders only)
-   *  - APA 7 Note + Methodological interpretation paragraphs
-   *  - Reference block pointing to BIVEC's Master DOI + source tool URL
+   * Downloads a native APA 7th Edition .docx file with REAL clickable Word hyperlinks!
    */
   function downloadTableDocx(opts) {
     opts = opts || {};
@@ -229,104 +431,130 @@
     var paragraphs = Array.isArray(opts.paragraphs) ? opts.paragraphs : [];
     var extraRefs = Array.isArray(opts.references) ? opts.references : [];
     var toolSlug = opts.toolSlug || "tool";
+    var isBfes = Boolean(opts.instrumentId && /^bf-es/i.test(opts.instrumentId));
+    var toolUrl = opts.toolUrl || ("https://somosbivec.com/herramientas/" + toolSlug + "/");
     var nowIso = new Date().toISOString().slice(0, 10);
 
+    var relReg = createRelRegistry();
     var bodyParts = [];
     bodyParts.push(buildParagraphXml("BIVEC OPEN LAB · SALIDA LISTA EN FORMATO APA 7 (CÁLCULO LOCAL 0 PII)", {
       bold: true, size: 18, color: "475569", spaceBefore: 0, spaceAfter: 180
-    }));
-    bodyParts.push(buildParagraphXml(tableNumber, { bold: true, size: 24, spaceBefore: 60, spaceAfter: 80 }));
-    bodyParts.push(buildParagraphXml(tableTitle, { italic: true, size: 24, spaceBefore: 0, spaceAfter: 160 }));
+    }, relReg));
+    bodyParts.push(buildParagraphXml(tableNumber, { bold: true, size: 24, spaceBefore: 60, spaceAfter: 80 }, relReg));
+    bodyParts.push(buildParagraphXml(tableTitle, { italic: true, size: 24, spaceBefore: 0, spaceAfter: 160 }, relReg));
     if (headers.length && rows.length) {
-      bodyParts.push(buildApaTableXml(headers, rows, alignments));
+      bodyParts.push(buildApaTableXml(headers, rows, alignments, relReg));
     }
     if (note) {
-      bodyParts.push(buildParagraphXml(note, { prefixItalic: "Nota. ", size: 20, spaceBefore: 120, spaceAfter: 200, line: 276 }));
+      bodyParts.push(buildParagraphXml(note, { prefixItalic: "Nota. ", size: 20, spaceBefore: 120, spaceAfter: 200, line: 276 }, relReg));
     }
     if (paragraphs.length) {
       bodyParts.push(buildParagraphXml("Redacción sugerida para el capítulo de Resultados / Metodología", {
         bold: true, size: 24, spaceBefore: 240, spaceAfter: 120
-      }));
+      }, relReg));
       paragraphs.forEach(function (p) {
-        bodyParts.push(buildParagraphXml(p, { size: 24, spaceBefore: 0, spaceAfter: 160, line: 360 }));
+        bodyParts.push(buildParagraphXml(p, { size: 24, spaceBefore: 0, spaceAfter: 160, line: 360 }, relReg));
       });
     }
     bodyParts.push(buildParagraphXml("Referencias sugeridas (APA 7)", {
       bold: true, size: 24, spaceBefore: 240, spaceAfter: 120
-    }));
+    }, relReg));
     extraRefs.forEach(function (ref) {
-      bodyParts.push(buildParagraphXml(ref, { size: 22, hanging: true, spaceBefore: 0, spaceAfter: 120, line: 276 }));
+      bodyParts.push(buildParagraphXml(ref, { size: 22, hanging: true, spaceBefore: 0, spaceAfter: 120, line: 276 }, relReg));
     });
-    bodyParts.push(buildParagraphXml(MASTER_CITATION, { size: 22, hanging: true, spaceBefore: 0, spaceAfter: 160, line: 276 }));
+    if (isBfes) {
+      bodyParts.push(buildParagraphXml(BFES_CITATION, { size: 22, hanging: true, spaceBefore: 0, spaceAfter: 120, line: 276 }, relReg));
+    }
+    var swCitation = "Imbaquingo Castro, J. A. (2026). BIVEC Open Lab: Suite abierta de psicometría y estadística computacional en español [Software web]. BIVEC Open Lab. " + toolUrl;
+    bodyParts.push(buildParagraphXml(swCitation, { size: 22, hanging: true, spaceBefore: 0, spaceAfter: 160, line: 276 }, relReg));
     bodyParts.push(buildParagraphXml(
-      "Generado localmente el " + nowIso + " en https://somosbivec.com/herramientas/" + toolSlug + "/ · Cero datos enviados a servidor · Verificación abierta: https://somosbivec.com/permanencia/",
-      { italic: true, size: 18, color: "64748B", spaceBefore: 140, spaceAfter: 0 }
+      "Generado localmente el " + nowIso + " en " + toolUrl + " · Cero datos enviados a servidor · Verificación abierta: https://somosbivec.com/permanencia/",
+      { italic: true, size: 18, color: "64748B", spaceBefore: 140, spaceAfter: 0 },
+      relReg
     ));
 
-    var docXml =
-      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-      '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
-        '<w:body>' +
-          bodyParts.join('') +
-          '<w:sectPr>' +
-            '<w:pgSz w:w="11906" w:h="16838"/>' +
-            '<w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="720" w:footer="720" w:gutter="0"/>' +
-          '</w:sectPr>' +
-        '</w:body>' +
-      '</w:document>';
-
-    var contentTypes =
-      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
-        '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
-        '<Default Extension="xml" ContentType="application/xml"/>' +
-        '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
-        '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>' +
-      '</Types>';
-
-    var rels =
-      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
-        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
-        '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>' +
-      '</Relationships>';
-
-    var coreXml =
-      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-      '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">' +
-        '<dc:title>' + xmlEsc(tableTitle) + '</dc:title>' +
-        '<dc:creator>BIVEC Open Lab (somosbivec.com)</dc:creator>' +
-        '<dcterms:created xsi:type="dcterms:W3CDTF">' + nowIso + 'T00:00:00Z</dcterms:created>' +
-        '<dcterms:modified xsi:type="dcterms:W3CDTF">' + nowIso + 'T00:00:00Z</dcterms:modified>' +
-      '</cp:coreProperties>';
-
-    var blob = buildZipBlob([
-      { name: "[Content_Types].xml", content: contentTypes },
-      { name: "_rels/.rels", content: rels },
-      { name: "docProps/core.xml", content: coreXml },
-      { name: "word/document.xml", content: docXml }
-    ]);
-
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement("a");
-    a.href = url;
-    a.download = filename.endsWith(".docx") ? filename : (filename + ".docx");
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(function () {
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    }, 800);
-
-    track("export_click", toolSlug);
+    var blob = packageAndDownloadDocx({
+      filename: filename,
+      title: tableTitle,
+      nowIso: nowIso,
+      bodyParts: bodyParts,
+      relReg: relReg,
+      returnBlob: Boolean(opts.returnBlob)
+    });
+    if (!opts.returnBlob) track("export_click", toolSlug);
+    return blob;
   }
 
   /**
-   * Downloads a standalone 2-page Methodology & Consent Annex (.docx) for thesis / CEISH juries
-   * embedding the permanent offline ECDSA P-256 verification URL!
+   * Downloads a thesis-ready 1-page Word (.docx) Annex embedding the exact high-res BIVEC editorial PNG image
+   * PLUS an automatic APA 7 Note right underneath with a REAL clickable hyperlink (zero manual copy-paste!).
+   */
+  function downloadImageAnnexDocx(opts) {
+    opts = opts || {};
+    var nowIso = new Date().toISOString().slice(0, 10);
+    var pngBytes = opts.pngBytes || dataUrlToBytes(opts.pngDataUrl || "");
+    var isLandscape = Boolean(opts.landscape || (opts.widthPx && opts.heightPx && opts.widthPx > opts.heightPx));
+    var wPx = Number(opts.widthPx) || (isLandscape ? 1600 : 1654);
+    var hPx = Number(opts.heightPx) || (isLandscape ? 1130 : 2339);
+
+    // Fit crisp onto 1 A4 page leaving clean room at bottom for the APA 7 clickable Note!
+    // 1 mm = 36000 EMU. Margins = 15 mm (850 twips).
+    var maxW = isLandscape ? 9288000 : 6264000; // 258 mm landscape, 174 mm portrait
+    var maxH = isLandscape ? 5580000 : 8424000; // 155 mm landscape, 234 mm portrait
+    var scale = Math.min(maxW / wPx, maxH / hPx);
+    var cxEmu = Math.round(wPx * scale);
+    var cyEmu = Math.round(hPx * scale);
+
+    var relReg = createRelRegistry();
+    var imgRelId = relReg.addImage("media/image1.png");
+    var bodyParts = [];
+
+    if (opts.annexHeading) {
+      bodyParts.push(buildParagraphXml(opts.annexHeading, { bold: true, size: 22, spaceBefore: 0, spaceAfter: 60 }, relReg));
+    }
+    if (opts.annexSubtitle) {
+      bodyParts.push(buildParagraphXml(opts.annexSubtitle, { italic: true, size: 20, color: "334155", spaceBefore: 0, spaceAfter: 100 }, relReg));
+    }
+    bodyParts.push(buildInlineImageParagraphXml(imgRelId, cxEmu, cyEmu, opts.annexHeading || "Anexo Oficial BIVEC Open Lab"));
+
+    var verifyUrl = String(opts.verifyUrl || "https://somosbivec.com/v/").trim();
+    var linkLabelFor = {};
+    if (verifyUrl && verifyUrl.length > 72 && verifyUrl.indexOf("somosbivec.com/v/#") !== -1) {
+      linkLabelFor[verifyUrl] = "https://somosbivec.com/v/ (abrir verificación criptográfica directa)";
+    }
+    var captionTxt = opts.captionText ||
+      ("Constancia emitida automáticamente por BIVEC Open Lab (0 datos personales). Verificación pública y criptográfica: " + verifyUrl + ".");
+    bodyParts.push(buildParagraphXml(captionTxt, {
+      prefixItalic: "Nota. ",
+      size: 18,
+      color: "334155",
+      spaceBefore: 60,
+      spaceAfter: 0,
+      line: 252,
+      linkLabelFor: linkLabelFor
+    }, relReg));
+
+    var blob = packageAndDownloadDocx({
+      filename: opts.filename || "BIVEC_Anexo_Oficial.docx",
+      title: opts.annexHeading || "Anexo Oficial BIVEC Open Lab",
+      nowIso: nowIso,
+      landscape: isLandscape,
+      marginTwips: 850,
+      bodyParts: bodyParts,
+      relReg: relReg,
+      pngBytes: pngBytes,
+      returnBlob: Boolean(opts.returnBlob)
+    });
+    if (!opts.returnBlob) track("export_click", opts.toolSlug || "anexo-word");
+    return blob;
+  }
+
+  /**
+   * Backward-compatible structured methodology & consent table annex (.docx) with clickable offline verify URL
    */
   function downloadStudyAnnexDocx(info) {
     info = info || {};
+    var verifyHref = info.offlineVerifyUrl || info.verifyUrl || "https://somosbivec.com/v/";
     var rows = [
       ["Código de estudio", info.studyCode || "—"],
       ["Instrumento validado", info.instrumentName || "Instrumento abierto BIVEC"],
@@ -336,31 +564,39 @@
       ["Protocolos recibidos (N)", String(info.totalN || 0)],
       ["Protocolos válidos (n)", String(info.validN || 0)],
       ["Cobertura de consentimiento", (info.consentedN || 0) + " / " + (info.totalN || 0) + " (previo al Ítem 1)"],
-      ["Ventana temporal (UTC)", info.windowUtc || "—"],
+      ["Fecha del primer registro (UTC)", info.firstRecordUtc || "—"],
+      ["Fecha del último registro (UTC)", info.lastRecordUtc || "—"],
       ["Sello criptográfico", info.verifySeal || "—"],
-      ["Verificación perpetua offline", info.offlineVerifyUrl || info.verifyUrl || "https://somosbivec.com/v/"]
+      ["Verificación criptográfica", verifyHref]
     ];
-    downloadTableDocx({
-      filename: "BIVEC_Anexo_Metodologico_" + String(info.studyCode || "Estudio").replace(/[^A-Za-z0-9_-]/g, "") + ".docx",
-      tableNumber: "Anexo Metodológico Oficial",
-      tableTitle: "Constancia de recolección psicométrica sin datos personales (0 PII) y verificación de integridad",
+    return downloadTableDocx({
+      filename: "BIVEC_Constancia_Aplicacion_" + String(info.studyCode || "Estudio").replace(/[^A-Za-z0-9_-]/g, "") + ".docx",
+      tableNumber: "Anexo Metodológico",
+      tableTitle: "Constancia técnica de aplicación digital y verificación de datos (0 PII)",
       headers: ["Parámetro auditable", "Registro verificado"],
       rows: rows,
       alignments: ["left", "left"],
-      note: "Esta constancia certifica únicamente métricas agregadas de recolección sin almacenar nombres, correos ni identificadores personales. Cualquier miembro del tribunal o comité de ética puede comprobar su autenticidad escaneando o abriendo el enlace de verificación perpetua offline en https://somosbivec.com/v/.",
+      instrumentId: info.instrumentId || "",
+      toolUrl: "https://somosbivec.com/v/",
+      note: "Esta constancia certifica únicamente métricas agregadas de recolección sin almacenar nombres, correos ni identificadores personales. Cualquier miembro del tribunal o comité de ética puede comprobar su autenticidad en " + verifyHref + ".",
       paragraphs: [
-        "La recolección de datos se realizó mediante la infraestructura abierta BIVEC Open Lab (somosbivec.com) bajo arquitectura de cero datos personales identificables (0 PII), con aceptación electrónica obligatoria del consentimiento informado previa al primer ítem y control automático de calidad de respuesta.",
-        "De los " + (info.totalN || 0) + " protocolos recibidos en el estudio " + (info.studyCode || "") + ", " + (info.validN || 0) + " superaron los criterios psicométricos de validez temporal y consistencia interna (" + Math.max(0, (info.totalN || 0) - (info.validN || 0)) + " marcados para revisión). La integridad del registro puede verificarse de forma independiente y permanente en " + (info.offlineVerifyUrl || info.verifyUrl || "https://somosbivec.com/v/") + "."
+        "La recolección de datos se realizó mediante la infraestructura abierta BIVEC Open Lab (https://somosbivec.com/) bajo arquitectura de cero datos personales identificables (0 PII), con aceptación electrónica obligatoria del consentimiento informado previa al primer ítem y control automático de calidad psicométrica.",
+        "De los " + (info.totalN || 0) + " protocolos recibidos en el estudio " + (info.studyCode || "") + ", " + (info.validN || 0) + " superaron los criterios psicométricos de validez temporal y consistencia interna (" + Math.max(0, (info.totalN || 0) - (info.validN || 0)) + " marcados para revisión). Ventana registrada: primer registro " + (info.firstRecordUtc || "—") + ", último registro " + (info.lastRecordUtc || "—") + ". Verificación permanente: " + verifyHref + "."
       ],
-      toolSlug: "anexo-metodologico"
+      toolSlug: "anexo-metodologico",
+      returnBlob: Boolean(info.returnBlob)
     });
   }
 
   global.BivecDocxApa7 = {
-    MASTER_DOI: MASTER_DOI,
-    MASTER_CITATION: MASTER_CITATION,
+    MASTER_DOI: BFES_DOI,
+    BFES_DOI: BFES_DOI,
+    MASTER_CITATION: SOFTWARE_CITATION,
+    SOFTWARE_CITATION: SOFTWARE_CITATION,
+    BFES_CITATION: BFES_CITATION,
     track: track,
     downloadTableDocx: downloadTableDocx,
+    downloadImageAnnexDocx: downloadImageAnnexDocx,
     downloadStudyAnnexDocx: downloadStudyAnnexDocx
   };
 })(window);

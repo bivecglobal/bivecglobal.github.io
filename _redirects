@@ -1,0 +1,14 @@
+# Clean 301 redirects from legacy Blogger corporate paths to BIVEC Open Lab
+/p/* / 301
+/2020/* / 301
+/2021/* / 301
+/2022/* / 301
+/2023/* / 301
+/2024/* / 301
+/2025/* / 301
+/search /evaluacion/ 301
+/search/* /evaluacion/ 301
+/que-es-bivec /nosotros/ 301
+/que-es-bivec/ /nosotros/ 301
+/diagnostico /evaluacion/ 301
+/diagnostico/ /evaluacion/ 301

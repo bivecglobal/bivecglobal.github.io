@@ -1767,7 +1767,13 @@ async function handleFile(file) {
     }
 
     parsedRows = parsed.rows;
-    parsedHash = await sha256Hex(parsed.rows.map(r => r.responses_120 || r.responses_17 || "").join("\n"));
+    try {
+      const fBuf = await file.arrayBuffer();
+      const fDig = await crypto.subtle.digest("SHA-256", fBuf);
+      parsedHash = Array.from(new Uint8Array(fDig)).map(b => b.toString(16).padStart(2, "0")).join("");
+    } catch (e) {
+      parsedHash = await sha256Hex(parsed.rows.map(r => r.responses_120 || r.responses_17 || "").join("\n"));
+    }
 
     // Run instant 100% client-side psychometric audit & deliver free thesis value FIRST!
     const audit = runLocalPsychometricAudit(parsed.rows, inst, file.name);
@@ -1907,7 +1913,7 @@ document.getElementById("dataForm").addEventListener("submit", async (ev) => {
     const website_url = document.getElementById("dHp").value;
 
     let totalSub = 0, totalGold = 0, totalSilver = 0, totalRej = 0, totalDup = 0;
-    let rewardWon = false, dupBatch = false;
+    let rewardWon = false, dupBatch = false, offlineVerifyUrl = "";
     const receipts = [];
     const sessTok = (() => { try { return localStorage.getItem("bivec:session") || ""; } catch (e) { return ""; } })();
     const reqHeaders = { "Content-Type": "application/json" };
@@ -1934,6 +1940,7 @@ document.getElementById("dataForm").addEventListener("submit", async (ev) => {
       totalRej += data.rejected_n || 0;
       totalDup += data.duplicate_n || 0;
       if (data.receipt_code) receipts.push(data.receipt_code);
+      if (data.offline_verify_url && !offlineVerifyUrl) offlineVerifyUrl = data.offline_verify_url;
     }
 
     const code = receipts[0] || ("BIVEC-" + new Date().getFullYear() + "-" + parsedHash.slice(0, 6).toUpperCase());
@@ -1943,7 +1950,8 @@ document.getElementById("dataForm").addEventListener("submit", async (ev) => {
 
     lastReceipt = {
       code, instName: inst.name, accepted, totalSub, totalRej, totalDup,
-      country: countryRaw, institution, hash: parsedHash, dateUtc, returnUrl
+      country: countryRaw, institution, hash: parsedHash, dateUtc, returnUrl,
+      offlineVerifyUrl: offlineVerifyUrl || "https://somosbivec.com/v/"
     };
     try { localStorage.setItem("bivec_last_contrib_receipt_v1", JSON.stringify(lastReceipt)); } catch (e) {}
     updateCalendarLinks();
@@ -1961,7 +1969,8 @@ document.getElementById("dataForm").addEventListener("submit", async (ev) => {
       dupNote +
       `Instrumento: ${esc(inst.name)} · País: ${esc(countryRaw)}${institution ? " · " + esc(institution) : ""}<br>` +
       `Enlace directo para volver al defender tu tesis: <a href="${esc(returnUrl)}" style="color:#142B47;text-decoration:underline;font-weight:600;">${esc(returnUrl)}</a><br>` +
-      `<span class="receipt-hash">Fecha: ${esc(dateUtc)} · Huella SHA-256: ${esc(parsedHash.slice(0, 32))}…</span>`;
+      (offlineVerifyUrl ? `Verificación criptográfica perpetua (0 PII): <a href="${esc(offlineVerifyUrl)}" target="_blank" rel="noopener noreferrer" style="color:#1E3A5F;text-decoration:underline;font-weight:600;">Abrir sello en somosbivec.com/v/ ↗</a><br>` : "") +
+      `<span class="receipt-hash">Fecha: ${esc(dateUtc)} · Huella SHA-256 del archivo: ${esc(parsedHash.slice(0, 32))}…</span>`;
     rcCard.classList.add("show");
 
     document.getElementById("tReceipt").value = code;
@@ -2098,7 +2107,7 @@ document.getElementById("thesisForm").addEventListener("submit", async (ev) => {
   }
 });
 
-function openConstanciaPreview(rec, isSample) {
+async function openConstanciaPreview(rec, isSample) {
   const d = rec || {
     type: "sample",
     code: "BIVEC-2026-EJEMPLO",
@@ -2108,7 +2117,8 @@ function openConstanciaPreview(rec, isSample) {
     institution: "Universidad de ejemplo · Facultad de Psicología",
     author: "Nombre del investigador / tesista",
     dateUtc: new Date().toISOString().slice(0, 10),
-    hash: "9f86d081884c7d659a2feaa0c55ad015"
+    hash: "9f86d081884c7d659a2feaa0c55ad015",
+    offlineVerifyUrl: "https://somosbivec.com/v/"
   };
   let bg = document.getElementById("bivecCertModal");
   if (!bg) {
@@ -2121,80 +2131,171 @@ function openConstanciaPreview(rec, isSample) {
   if (!window._bivecCertHistPushed) {
     try { history.pushState({ bivecCert: true }, ""); window._bivecCertHistPushed = true; } catch (e) {}
   }
-  const W = 1600, H = 1130;
+
+  // Lazy-load QR generator for clean scannable seal
+  if (typeof window.qrcode !== "function") {
+    try {
+      await new Promise((res, rej) => {
+        const s = document.createElement("script");
+        s.src = "https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js";
+        s.onload = res; s.onerror = rej; document.head.appendChild(s);
+      });
+    } catch (e) {}
+  }
+
+  const verifyHref = d.offlineVerifyUrl || "https://somosbivec.com/v/";
+  const qrPayload = d.offlineVerifyUrl && d.offlineVerifyUrl.length <= 260 ? d.offlineVerifyUrl : "https://somosbivec.com/v/";
+  const W = 1600, H = 1130, M = 88;
   const c = document.createElement("canvas");
   c.width = W; c.height = H;
   const ctx = c.getContext("2d");
+  if (typeof ctx.roundRect !== "function") {
+    ctx.roundRect = function (x, y, w, h, r) {
+      const rr = Math.min(Number(r) || 0, w / 2, h / 2);
+      this.moveTo(x + rr, y); this.arcTo(x + w, y, x + w, y + h, rr);
+      this.arcTo(x + w, y + h, x, y + h, rr); this.arcTo(x, y + h, x, y, rr);
+      this.arcTo(x, y, x + w, y, rr); this.closePath();
+    };
+  }
+
+  // Pure white scientific sheet (exact Big Five editorial line: #1E3A5F / #1B2430 / #5C6878 / #F4F7FA / #DAE1EA)
   ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, W, H);
-  ctx.strokeStyle = "#CBD5E1"; ctx.lineWidth = 4; ctx.strokeRect(42, 42, W - 84, H - 84);
-  ctx.fillStyle = "#142B47"; ctx.fillRect(42, 42, W - 84, 178);
-  ctx.fillStyle = "#94A3B8"; ctx.font = "700 22px Inter, Arial, sans-serif";
-  ctx.fillText("BIVEC OPEN LAB · CIENCIA ABIERTA EN PSICOMETRÍA", 96, 104);
-  ctx.fillStyle = "#FFFFFF"; ctx.font = "700 44px Inter, Arial, sans-serif";
-  ctx.fillText(d.type === "thesis" ? "Constancia de Registro de Estudio Abierto" : "Constancia de Contribución a Baremos Abiertos", 96, 168);
 
-  if (isSample) {
-    ctx.fillStyle = "#B45309";
-    ctx.fillRect(W - 350, 82, 255, 48);
-    ctx.fillStyle = "#FFFFFF"; ctx.font = "700 20px Inter, Arial, sans-serif";
-    ctx.textAlign = "center"; ctx.fillText("VISTA DE EJEMPLO", W - 222, 113); ctx.textAlign = "left";
-  } else {
-    ctx.fillStyle = "#0F766E";
-    ctx.fillRect(W - 375, 82, 280, 48);
-    ctx.fillStyle = "#FFFFFF"; ctx.font = "700 20px Inter, Arial, sans-serif";
-    ctx.textAlign = "center"; ctx.fillText("REGISTRO VERIFICADO", W - 235, 113); ctx.textAlign = "left";
-  }
+  // Geometric BIVEC monogram (favicon.svg 1:1)
+  (function drawMono(x, y, sz) {
+    const s = sz / 32;
+    ctx.save(); ctx.translate(x, y);
+    ctx.fillStyle = "#102033"; ctx.beginPath(); ctx.roundRect(0, 0, sz, sz, 7 * s); ctx.fill();
+    ctx.strokeStyle = "#FAF9F6"; ctx.lineWidth = 2.1 * s; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.beginPath(); ctx.moveTo(9.5 * s, 22.5 * s); ctx.lineTo(16 * s, 9.5 * s); ctx.lineTo(22.5 * s, 22.5 * s); ctx.stroke();
+    ctx.strokeStyle = "#0F766E"; ctx.beginPath(); ctx.moveTo(12.2 * s, 18.2 * s); ctx.lineTo(19.8 * s, 18.2 * s); ctx.stroke();
+    ctx.fillStyle = "#0F766E"; ctx.beginPath(); ctx.arc(16 * s, 9.5 * s, 2.6 * s, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#FAF9F6"; ctx.beginPath(); ctx.arc(9.5 * s, 22.5 * s, 2.2 * s, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#6C94B5"; ctx.beginPath(); ctx.arc(22.5 * s, 22.5 * s, 2.2 * s, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  })(M, 58, 48);
 
-  ctx.fillStyle = "#475569"; ctx.font = "500 25px Inter, Arial, sans-serif";
-  ctx.fillText("Se deja constancia de la participación voluntaria bajo estándares de ciencia abierta (0 datos personales):", 96, 286);
+  ctx.fillStyle = "#5C6878"; ctx.font = "700 18px Inter, Arial, sans-serif";
+  ctx.fillText("BIVEC OPEN LAB · CIENCIA ABIERTA EN PSICOMETRÍA (0 PII)", M + 66, 78);
+  ctx.font = "500 17px Inter, Arial, sans-serif";
+  ctx.fillText("somosbivec.com · Registro público de contribuciones e impacto científico", M + 66, 102);
 
-  ctx.fillStyle = "#0F172A"; ctx.font = "700 38px Inter, Arial, sans-serif";
-  ctx.fillText((d.author || d.institution || "Investigador / Institución").slice(0, 62), 96, 360);
+  // Subtle rectangular editorial stamp (no neon pill)
+  const stTxt = isSample ? "VISTA DE EJEMPLO" : "REGISTRO VERIFICADO · 0 PII";
+  ctx.font = "700 16px Inter, Arial, sans-serif";
+  const stW = Math.ceil(ctx.measureText(stTxt).width + 30);
+  ctx.fillStyle = isSample ? "#F4F7FA" : "#EEF6F4";
+  ctx.strokeStyle = isSample ? "#DAE1EA" : "#B7DFD4";
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect(W - M - stW, 64, stW, 38, 6); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = isSample ? "#5C6878" : "#0F5132";
+  ctx.textAlign = "center"; ctx.fillText(stTxt, W - M - stW / 2, 89); ctx.textAlign = "left";
+
+  ctx.strokeStyle = "#DAE1EA"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(M, 126); ctx.lineTo(W - M, 126); ctx.stroke();
+
+  const certHeading = d.type === "thesis"
+    ? "CONSTANCIA DE REGISTRO DE ESTUDIO EN CIENCIA ABIERTA"
+    : "CONSTANCIA DE CONTRIBUCIÓN A BAREMOS ABIERTOS";
+  ctx.fillStyle = "#1E3A5F"; ctx.font = "700 34px Inter, Arial, sans-serif";
+  ctx.fillText(certHeading, M, 184);
+  ctx.fillStyle = "#5C6878"; ctx.font = "500 20px Inter, Arial, sans-serif";
+  ctx.fillText("Acreditación metodológica bajo principios FAIR, CRediT (Data Curation) y privacidad sin datos personales (0 PII)", M, 218);
+
+  ctx.strokeStyle = "#1E3A5F"; ctx.lineWidth = 3.5;
+  ctx.beginPath(); ctx.moveTo(M, 240); ctx.lineTo(W - M, 240); ctx.stroke();
+
+  ctx.fillStyle = "#5C6878"; ctx.font = "500 20px Inter, Arial, sans-serif";
+  ctx.fillText("Se otorga la presente constancia verificable a:", M, 286);
+  ctx.fillStyle = "#1B2430"; ctx.font = "700 36px Inter, Arial, sans-serif";
+  ctx.fillText((d.author || d.institution || "Investigador / Institución").slice(0, 62), M, 336);
   if (d.institution && d.author && d.institution !== d.author) {
-    ctx.fillStyle = "#475569"; ctx.font = "600 26px Inter, Arial, sans-serif";
-    ctx.fillText(d.institution.slice(0, 78), 96, 405);
+    ctx.fillStyle = "#5C6878"; ctx.font = "600 22px Inter, Arial, sans-serif";
+    ctx.fillText(d.institution.slice(0, 80), M, 372);
   }
 
-  ctx.fillStyle = "#F8FAFC"; ctx.fillRect(96, 450, W - 192, 340);
-  ctx.strokeStyle = "#E2E8F0"; ctx.lineWidth = 2; ctx.strokeRect(96, 450, W - 192, 340);
+  // Big-Five-style clean filiation table (#F4F7FA, hairline #DAE1EA)
+  const cardY = 408, cardH = 336;
+  ctx.fillStyle = "#F4F7FA"; ctx.strokeStyle = "#DAE1EA"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect(M, cardY, W - M * 2, cardH, 8); ctx.fill(); ctx.stroke();
   const rows = [
-    ["Instrumento", d.instName || "Instrumento BIVEC"],
-    ["Muestra validada", "N = " + (d.accepted || 0) + " protocolos anónimos (0 PII)"],
+    ["Instrumento aplicado", d.instName || "Instrumento BIVEC"],
+    ["Muestra validada", "n = " + (d.accepted || 0) + " protocolos anónimos (0 datos personales)"],
     ["País / Región", d.country || "Hispanoamérica y España"],
     ["Código de constancia", d.code || "BIVEC-2026"],
-    ["Fecha de emisión", d.dateUtc || new Date().toISOString().slice(0, 10)]
+    ["Fecha de emisión (UTC)", d.dateUtc || new Date().toISOString().slice(0, 10)]
   ];
-  let ry = 510;
-  rows.forEach(r => {
-    ctx.fillStyle = "#64748B"; ctx.font = "700 22px Inter, Arial, sans-serif";
-    ctx.fillText(r[0], 132, ry);
-    ctx.fillStyle = "#0F172A"; ctx.font = "600 24px Inter, Arial, sans-serif";
-    ctx.fillText(String(r[1]).slice(0, 68), 460, ry);
-    ry += 60;
+  let ry = cardY + 52;
+  rows.forEach((r, idx) => {
+    if (idx > 0) {
+      ctx.strokeStyle = "#E6EBF1"; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(M + 24, ry - 34); ctx.lineTo(W - M - 24, ry - 34); ctx.stroke();
+    }
+    ctx.fillStyle = "#5C6878"; ctx.font = "700 20px Inter, Arial, sans-serif";
+    ctx.fillText(r[0], M + 32, ry);
+    ctx.fillStyle = idx === 3 ? "#1E3A5F" : "#1B2430"; ctx.font = (idx === 3 ? "700" : "600") + " 21px Inter, Arial, sans-serif";
+    ctx.fillText(String(r[1]).slice(0, 70), M + 360, ry);
+    ry += 62;
   });
 
-  ctx.fillStyle = "#475569"; ctx.font = "500 21px Inter, Arial, sans-serif";
-  ctx.fillText("Privacidad verificada: solo se procesan puntajes numéricos agregados, sin nombres, correos ni identificadores personales.", 96, 860);
-  ctx.fillStyle = "#142B47"; ctx.font = "700 22px Inter, Arial, sans-serif";
-  ctx.fillText("BIVEC Open Lab · somosbivec.com/impacto/", 96, 985);
-  if (d.hash) {
-    ctx.fillStyle = "#64748B"; ctx.font = "500 18px monospace";
-    ctx.fillText("Huella criptográfica SHA-256: " + String(d.hash).slice(0, 40), 96, 1022);
+  // Bottom verification block with crisp QR + Navy left accent
+  const boxY = 782, boxH = 224;
+  ctx.fillStyle = "#F4F7FA"; ctx.strokeStyle = "#DAE1EA"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect(M, boxY, W - M * 2, boxH, 6); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = "#1E3A5F"; ctx.fillRect(M, boxY, 7, boxH);
+
+  const qrSize = 176, qrX = M + 28, qrY = boxY + 24;
+  ctx.fillStyle = "#FFFFFF"; ctx.fillRect(qrX, qrY, qrSize, qrSize);
+  ctx.strokeStyle = "#DAE1EA"; ctx.lineWidth = 2; ctx.strokeRect(qrX, qrY, qrSize, qrSize);
+  if (typeof window.qrcode === "function") {
+    try {
+      const qr = window.qrcode(0, "M");
+      qr.addData(qrPayload); qr.make();
+      const cnt = qr.getModuleCount(), pad = 10, cell = (qrSize - pad * 2) / cnt;
+      ctx.fillStyle = "#1B2430";
+      for (let rr = 0; rr < cnt; rr++) for (let cc = 0; cc < cnt; cc++) {
+        if (qr.isDark(rr, cc)) ctx.fillRect(qrX + pad + cc * cell, qrY + pad + rr * cell, Math.ceil(cell), Math.ceil(cell));
+      }
+    } catch (e) {}
   }
 
+  const tx = qrX + qrSize + 36;
+  ctx.fillStyle = "#1E3A5F"; ctx.font = "700 22px Inter, Arial, sans-serif";
+  ctx.fillText("Verificación criptográfica independiente (ECDSA P-256 · SHA-256)", tx, boxY + 52);
+  ctx.fillStyle = "#1B2430"; ctx.font = "400 18.5px Inter, Arial, sans-serif";
+  ctx.fillText("Privacidad verificada: solo se procesan puntajes numéricos agregados sin nombres ni correos.", tx, boxY + 88);
+  ctx.fillText("Comprueba la integridad del archivo o la firma en somosbivec.com/v/ o somosbivec.com/impacto/.", tx, boxY + 116);
+  if (d.hash) {
+    ctx.fillStyle = "#1E3A5F"; ctx.font = "700 17px ui-monospace, Menlo, Consolas, monospace";
+    ctx.fillText("SHA-256 archivo: " + String(d.hash).slice(0, 48) + "...", tx, boxY + 158);
+  }
+  ctx.fillStyle = "#5C6878"; ctx.font = "600 17px ui-monospace, Menlo, Consolas, monospace";
+  ctx.fillText("Verificador oficial: somosbivec.com/v/  ·  Código: " + String(d.code || "BIVEC"), tx, boxY + 190);
+
+  // Running footer hairline (Big Five 1:1)
+  ctx.strokeStyle = "#DAE1EA"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(M, H - 78); ctx.lineTo(W - M, H - 78); ctx.stroke();
+  ctx.fillStyle = "#5C6878"; ctx.font = "500 17px Inter, Arial, sans-serif";
+  ctx.fillText("BIVEC Open Lab · somosbivec.com/impacto/ · Ciencia Abierta en Psicometría", M, H - 44);
+  ctx.textAlign = "right";
+  ctx.fillText("Estándar AERA / APA / NCME · ITC · 0 PII", W - M, H - 44);
+  ctx.textAlign = "left";
+
   const card = document.createElement("div");
-  card.style.cssText = "background:#fff;border-radius:14px;max-width:740px;width:100%;padding:1.25rem;box-shadow:0 20px 50px rgba(15,23,42,0.3);max-height:92vh;overflow:auto;";
+  card.style.cssText = "background:#fff;border-radius:14px;max-width:780px;width:100%;padding:1.25rem;box-shadow:0 20px 50px rgba(15,23,42,0.3);max-height:92vh;overflow:auto;";
   card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.8rem;">
-    <strong style="font-size:1rem;color:#142B47;">${isSample ? "Vista previa de ejemplo · Constancia BIVEC" : "Tu Constancia Oficial · BIVEC Open Lab"}</strong>
+    <strong style="font-size:1rem;color:#1E3A5F;">${isSample ? "Vista previa · Constancia BIVEC Open Lab" : "Constancia Oficial · BIVEC Open Lab"}</strong>
     <button type="button" onclick="closeConstanciaModal(false)" style="border:none;background:#F1F5F9;width:34px;height:34px;border-radius:9px;font-size:1.2rem;cursor:pointer;">×</button>
   </div>
-  <div id="bivecCertCanvasHost" style="background:#F1F5F9;border-radius:10px;padding:0.6rem;text-align:center;margin-bottom:0.9rem;"></div>
+  <div id="bivecCertCanvasHost" style="background:#F4F7FA;border:1px solid #DAE1EA;border-radius:8px;padding:0.6rem;text-align:center;margin-bottom:0.9rem;"></div>
   <div style="display:flex;flex-wrap:wrap;gap:0.55rem;align-items:center;">
-    ${isSample ? '<span style="font-size:0.82rem;color:#475569;">Esta constancia se genera con tus datos reales al enviar tu aporte o registrar tu tesis.</span>' : '<button type="button" id="bivecCertDlPng" class="btn btn-sm">Descargar Imagen PNG (HD)</button><button type="button" id="bivecCertDlPdf" class="btn btn-soft btn-sm">Descargar PDF (A4)</button>'}
+    ${isSample
+      ? '<span style="font-size:0.82rem;color:#475569;">Esta constancia se genera con tus datos reales y código QR al enviar tu aporte o registrar tu tesis.</span>'
+      : '<button type="button" id="bivecCertDlPng" class="btn btn-sm">Descargar Imagen Oficial (PNG HD)</button><button type="button" id="bivecCertDlDocx" class="btn btn-soft btn-sm">Anexo en Word (.docx)</button><button type="button" id="bivecCertDlPdf" class="btn btn-soft btn-sm">PDF A4 (texto real)</button>' + (d.offlineVerifyUrl ? `<a class="btn btn-soft btn-sm" href="${esc(d.offlineVerifyUrl)}" target="_blank" rel="noopener noreferrer">Verificar firma ↗</a>` : '')}
   </div>`;
   bg.innerHTML = "";
   bg.appendChild(card);
-  c.style.cssText = "max-width:100%;height:auto;border-radius:6px;box-shadow:0 2px 10px rgba(15,23,42,0.08);";
+  c.style.cssText = "max-width:100%;height:auto;border-radius:4px;box-shadow:0 2px 10px rgba(15,23,42,0.08);";
   card.querySelector("#bivecCertCanvasHost").appendChild(c);
   if (!isSample) {
     const safe = String(d.code || "BIVEC").replace(/[^A-Za-z0-9_-]/g, "_");
@@ -2203,6 +2304,27 @@ function openConstanciaPreview(rec, isSample) {
       a.href = c.toDataURL("image/png");
       a.download = `Constancia_BIVEC_${safe}.png`;
       a.click();
+    };
+    card.querySelector("#bivecCertDlDocx").onclick = async () => {
+      if (!window.BivecDocxApa7 || !window.BivecDocxApa7.downloadImageAnnexDocx) {
+        try {
+          await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "/shared/bivec-docx-apa7.js?v=20261220v2"; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+        } catch (e) {}
+      }
+      if (window.BivecDocxApa7 && window.BivecDocxApa7.downloadImageAnnexDocx) {
+        window.BivecDocxApa7.downloadImageAnnexDocx({
+          filename: `Constancia_BIVEC_${safe}.docx`,
+          annexHeading: certHeading,
+          annexSubtitle: `${d.instName || "BIVEC Open Lab"} · Código ${d.code || ""}`,
+          pngDataUrl: c.toDataURL("image/png"),
+          widthPx: W,
+          heightPx: H,
+          landscape: true,
+          verifyUrl: verifyHref,
+          captionText: `Constancia oficial emitida por BIVEC Open Lab (código ${d.code || ""}; n = ${d.accepted || 0}; fecha ${d.dateUtc || ""}). Verificación criptográfica independiente: ${verifyHref}.`,
+          toolSlug: "constancia-colaborar-word"
+        });
+      }
     };
     card.querySelector("#bivecCertDlPdf").onclick = async () => {
       const getCtor = () => (window.jspdf && window.jspdf.jsPDF ? window.jspdf.jsPDF : null);
@@ -2215,7 +2337,73 @@ function openConstanciaPreview(rec, isSample) {
       }
       if (!Ctor) { card.querySelector("#bivecCertDlPng").click(); return; }
       const doc = new Ctor({ orientation: "landscape", unit: "mm", format: "a4" });
-      doc.addImage(c.toDataURL("image/jpeg", 0.94), "JPEG", 0, 0, 297, 210, undefined, "FAST");
+      const PM = 16, PW = 297, CW = PW - PM * 2;
+      // Vector Big Five editorial header
+      doc.setFillColor(16, 32, 51); doc.roundedRect(PM, 11, 7, 7, 1.4, 1.4, "F");
+      doc.setFont("helvetica", "bold"); doc.setFontSize(8); doc.setTextColor(92, 104, 120);
+      doc.text("BIVEC OPEN LAB · CIENCIA ABIERTA EN PSICOMETRÍA (0 PII)", PM + 10, 15.6);
+      doc.setTextColor(30, 58, 95); doc.text(`CÓDIGO: ${d.code || "BIVEC"}`, PW - PM, 15.6, { align: "right" });
+      doc.setDrawColor(218, 225, 234); doc.setLineWidth(0.35); doc.line(PM, 21, PW - PM, 21);
+
+      doc.setFont("helvetica", "bold"); doc.setFontSize(15); doc.setTextColor(30, 58, 95);
+      doc.text(certHeading, PM, 32);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor(92, 104, 120);
+      doc.text("Acreditación metodológica bajo principios FAIR, CRediT (Data Curation) y privacidad sin datos personales (0 PII)", PM, 38);
+      doc.setDrawColor(30, 58, 95); doc.setLineWidth(0.6); doc.line(PM, 41.5, PW - PM, 41.5);
+
+      doc.setFontSize(9); doc.setTextColor(92, 104, 120);
+      doc.text("Se otorga la presente constancia verificable a:", PM, 50);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(16); doc.setTextColor(27, 36, 48);
+      doc.text(String(d.author || d.institution || "Investigador / Institución").slice(0, 70), PM, 59);
+      if (d.institution && d.author && d.institution !== d.author) {
+        doc.setFont("helvetica", "normal"); doc.setFontSize(10.5); doc.setTextColor(92, 104, 120);
+        doc.text(String(d.institution).slice(0, 88), PM, 65.5);
+      }
+
+      const fy = 74;
+      doc.setFillColor(244, 247, 250); doc.setDrawColor(218, 225, 234); doc.setLineWidth(0.3);
+      doc.roundedRect(PM, fy, CW, 56, 1.5, 1.5, "FD");
+      let py = fy + 9;
+      rows.forEach(([rk, rv]) => {
+        doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor(92, 104, 120);
+        doc.text(rk + ":", PM + 6, py);
+        doc.setFont("helvetica", "normal"); doc.setTextColor(27, 36, 48);
+        doc.text(String(rv).slice(0, 82), PM + 62, py);
+        py += 10.2;
+      });
+
+      const by = 140;
+      doc.setFillColor(244, 247, 250); doc.setDrawColor(218, 225, 234);
+      doc.roundedRect(PM, by, CW, 42, 1.2, 1.2, "FD");
+      doc.setFillColor(30, 58, 95); doc.rect(PM, by, 1.4, 42, "F");
+      if (typeof window.qrcode === "function") {
+        try {
+          const qr = window.qrcode(0, "M"); qr.addData(qrPayload); qr.make();
+          const cnt = qr.getModuleCount(), qSz = 32, pad = 2, cell = (qSz - pad * 2) / cnt;
+          doc.setFillColor(255, 255, 255); doc.rect(PM + 5, by + 5, qSz, qSz, "F");
+          doc.setFillColor(27, 36, 48);
+          for (let rr = 0; rr < cnt; rr++) for (let cc = 0; cc < cnt; cc++) {
+            if (qr.isDark(rr, cc)) doc.rect(PM + 5 + pad + cc * cell, by + 5 + pad + rr * cell, cell + 0.04, cell + 0.04, "F");
+          }
+        } catch (e) {}
+      }
+      const btx = PM + 43;
+      doc.setFont("helvetica", "bold"); doc.setFontSize(9.8); doc.setTextColor(30, 58, 95);
+      doc.text("Verificación criptográfica independiente (ECDSA P-256 · SHA-256)", btx, by + 10);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(8.5); doc.setTextColor(27, 36, 48);
+      doc.text("Solo se procesan puntajes numéricos agregados (0 PII). Verifica la firma digital o la huella del archivo en línea:", btx, by + 16.5);
+      if (d.hash) {
+        doc.setFont("courier", "bold"); doc.setFontSize(8); doc.setTextColor(30, 58, 95);
+        doc.text("SHA-256 archivo: " + String(d.hash).slice(0, 64), btx, by + 25);
+      }
+      doc.setFont("helvetica", "bold"); doc.setFontSize(8.6); doc.setTextColor(30, 58, 95);
+      doc.text("Abrir verificador criptográfico oficial (somosbivec.com/v/) ->", btx, by + 33.5);
+      doc.link(btx, by + 29.5, 115, 6, { url: verifyHref });
+
+      doc.setDrawColor(218, 225, 234); doc.line(PM, 193, PW - PM, 193);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(7.8); doc.setTextColor(92, 104, 120);
+      doc.text("BIVEC Open Lab · somosbivec.com/impacto/ · Ciencia Abierta en Psicometría", PM, 198.5);
+      doc.text("Estándar AERA / APA / NCME · ITC · 0 PII", PW - PM, 198.5, { align: "right" });
       doc.save(`Constancia_BIVEC_${safe}.pdf`);
     };
   }
