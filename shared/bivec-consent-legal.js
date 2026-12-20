@@ -165,30 +165,38 @@
     const st = document.createElement("style");
     st.id = "bvcConsentStyles";
     st.textContent = `
-      .bvcc-bg{position:fixed;inset:0;background:rgba(15,23,42,.56);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:1rem;z-index:9998;font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
+      .bvcc-bg,.bvcc-bg *{box-sizing:border-box;}
+      .bvcc-bg{position:fixed;inset:0;background:rgba(15,23,42,.58);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:12px;z-index:9998;font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-x:hidden;}
       .bvcc-bg.open{display:flex;}
-      .bvcc-card{background:#fff;border:1px solid #E2E8F0;border-radius:16px;width:100%;max-width:600px;max-height:90dvh;overflow-y:auto;padding:1.35rem 1.45rem;box-shadow:0 24px 60px rgba(15,23,42,.24);color:#0F172A;text-align:left;}
-      .bvcc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:.75rem;margin-bottom:.75rem;}
-      .bvcc-kicker{display:inline-flex;align-items:center;gap:.35rem;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#0F766E;background:#ECFDF5;border:1px solid #A7F3D0;padding:.2rem .55rem;border-radius:999px;}
-      .bvcc-x{width:32px;height:32px;border-radius:8px;border:1px solid #E2E8F0;background:#fff;color:#475569;font-size:1.15rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;}
-      .bvcc-x:hover{background:#F8FAFC;color:#0F172A;}
-      .bvcc-h{margin:.35rem 0 .25rem;font-size:1.08rem;font-weight:700;letter-spacing:-.015em;color:#0F172A;}
-      .bvcc-sub{margin:0 0 .9rem;font-size:.82rem;color:#475569;line-height:1.5;}
+      .bvcc-card{background:#fff;border:1px solid #DAE1EA;border-radius:14px;width:100%;max-width:640px;max-height:92dvh;overflow-y:auto;overflow-x:hidden;padding:1.15rem 1.2rem;box-shadow:0 24px 60px rgba(15,23,42,.26);color:#1B2430;text-align:left;}
+      .bvcc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:.65rem;margin-bottom:.75rem;}
+      .bvcc-top>div{min-width:0;flex:1;}
+      .bvcc-kicker{display:inline-flex;align-items:center;gap:.35rem;font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#1E3A5F;background:#F4F7FA;border:1px solid #DAE1EA;padding:.2rem .55rem;border-radius:5px;max-width:100%;white-space:normal;line-height:1.3;}
+      .bvcc-x{width:34px;height:34px;border-radius:8px;border:1px solid #DAE1EA;background:#fff;color:#475569;font-size:1.15rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;}
+      .bvcc-x:hover{background:#F4F7FA;color:#0F172A;}
+      .bvcc-h{margin:.4rem 0 .25rem;font-size:1.02rem;font-weight:700;letter-spacing:-.015em;color:#1E3A5F;line-height:1.25;word-break:break-word;}
+      .bvcc-sub{margin:0 0 .85rem;font-size:.8rem;color:#5C6878;line-height:1.48;word-break:break-word;}
       .bvcc-cl{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:.75rem .9rem;margin-bottom:.55rem;}
       .bvcc-cl strong{display:block;font-size:.81rem;color:#142B47;margin-bottom:.2rem;}
       .bvcc-cl p{margin:0;font-size:.79rem;color:#334155;line-height:1.52;}
       .bvcc-chk{display:flex;align-items:flex-start;gap:.58rem;padding:.75rem .85rem;border:1.5px solid #CBD5E1;border-radius:10px;background:#fff;cursor:pointer;margin:.85rem 0;font-size:.83rem;color:#0F172A;line-height:1.45;}
       .bvcc-chk.err{border-color:#DC2626;background:#FEF2F2;}
       .bvcc-chk input{margin-top:.18rem;width:17px;height:17px;accent-color:#142B47;flex-shrink:0;}
-      .bvcc-acts{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.9rem;}
-      .bvcc-btn{flex:1 1 170px;min-height:42px;border-radius:10px;border:1px solid #142B47;background:#142B47;color:#fff;font:inherit;font-size:.85rem;font-weight:600;cursor:pointer;padding:.55rem .95rem;display:inline-flex;align-items:center;justify-content:center;gap:.4rem;}
-      .bvcc-btn:hover{background:#0D1E33;}
-      .bvcc-btn.soft{background:#fff;color:#142B47;border-color:#CBD5E1;}
-      .bvcc-btn.soft:hover{background:#F8FAFC;border-color:#142B47;}
+      .bvcc-acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-top:.85rem;width:100%;}
+      .bvcc-btn{width:100%;min-height:42px;border-radius:9px;border:1px solid #1E3A5F;background:#1E3A5F;color:#fff;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;padding:.55rem .8rem;display:inline-flex;align-items:center;justify-content:center;gap:.35rem;text-align:center;line-height:1.25;text-decoration:none;}
+      .bvcc-btn.primary-full{grid-column:1 / -1;min-height:44px;font-size:.86rem;}
+      .bvcc-btn:hover{background:#142B47;}
+      .bvcc-btn.soft{background:#fff;color:#1E3A5F;border-color:#CBD5E1;}
+      .bvcc-btn.soft:hover{background:#F4F7FA;border-color:#1E3A5F;}
       .bvcc-btn:disabled{opacity:.6;cursor:wait;}
-      .bvcc-prev-wrap{border:1px solid #E2E8F0;border-radius:12px;background:#F8FAFC;padding:.65rem;margin:.75rem 0;text-align:center;}
-      .bvcc-prev-wrap canvas{max-width:100%;height:auto;border-radius:6px;box-shadow:0 4px 16px rgba(15,23,42,.08);background:#fff;}
-      .bvcc-seal{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.76rem;color:#142B47;background:#EEF2F7;padding:.2rem .5rem;border-radius:6px;font-weight:700;}
+      .bvcc-prev-wrap{border:1px solid #DAE1EA;border-radius:10px;background:#F4F7FA;padding:.55rem;margin:.7rem 0;text-align:center;overflow:hidden;}
+      .bvcc-prev-wrap canvas{display:block;margin:0 auto;max-width:100% !important;width:auto !important;max-height:360px;height:auto !important;border-radius:4px;box-shadow:0 4px 16px rgba(15,23,42,.1);background:#fff;}
+      .bvcc-seal{display:inline-block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.73rem;color:#1E3A5F;background:#EEF2F7;padding:.14rem .45rem;border-radius:5px;font-weight:700;word-break:break-all;}
+      @media(max-width:520px){
+        .bvcc-card{padding:.95rem .95rem;border-radius:12px;}
+        .bvcc-acts{grid-template-columns:1fr;}
+        .bvcc-prev-wrap canvas{max-height:290px;}
+      }
     `;
     document.head.appendChild(st);
   }
@@ -578,7 +586,10 @@
     const lastTs = audit.last_response_ts || audit.last_consent_ts || null;
     const seal = audit.verify_seal || "VERIFICADO-SERVIDOR";
     const verifyUrl = audit.verify_url || (study.code ? `https://api.somosbivec.com/api/verify/${encodeURIComponent(study.code)}` : "https://somosbivec.com/v/");
-    const offlineVerifyUrl = audit.offline_verify_url || verifyUrl;
+    const qrVerifyUrl = (!isTpl && study.code)
+      ? `https://somosbivec.com/v/?c=${encodeURIComponent(study.code)}${audit.verify_seal ? `&s=${encodeURIComponent(audit.verify_seal)}` : ""}`
+      : "https://somosbivec.com/v/";
+    const offlineVerifyUrl = audit.offline_verify_url || qrVerifyUrl;
     const datasetSha = audit.dataset_sha256 || "";
     const ceishRef = audit.ceish_ref || study.ceish_ref || "";
     const ethicsContact = audit.ethics_contact || study.ethics_contact || "";
@@ -587,8 +598,65 @@
     return {
       study, audit, c, jur, isTpl, isIndividual, brandName, evalName, instId, instName, purpName,
       totalN, validN, flaggedN, consN, firstTs, lastTs, firstRecordUtc, lastRecordUtc,
-      seal, verifyUrl, offlineVerifyUrl, datasetSha, ceishRef, ethicsContact
+      seal, verifyUrl, qrVerifyUrl, offlineVerifyUrl, datasetSha, ceishRef, ethicsContact
     };
+  }
+
+  /**
+   * Draws a precision geometric Swiss-style institutional seal (zero clipart, pure vector math)
+   * reinforcing authority and authenticity on printed/PNG thesis annexes.
+   */
+  function drawOfficialSealCanvas(ctx, cx, cy, r, isVerified) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    const ringCol = isVerified ? "#1E3A5F" : "#64748B";
+    const accentCol = isVerified ? "#0F766E" : "#64748B";
+
+    // Subtle concentric guilloché rings
+    ctx.strokeStyle = ringCol;
+    ctx.globalAlpha = 0.22;
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.stroke();
+
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(0, 0, r - 9, 0, Math.PI * 2); ctx.stroke();
+
+    // 36 precision radial ticks between outer and inner ring
+    for (let i = 0; i < 36; i++) {
+      const ang = (i * Math.PI * 2) / 36;
+      const len = i % 3 === 0 ? 7 : 3.5;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(ang) * (r - 9), Math.sin(ang) * (r - 9));
+      ctx.lineTo(Math.cos(ang) * (r - 9 - len), Math.sin(ang) * (r - 9 - len));
+      ctx.stroke();
+    }
+
+    ctx.beginPath(); ctx.arc(0, 0, r - 24, 0, Math.PI * 2); ctx.stroke();
+
+    // Center subtle BIVEC mark & verified check
+    ctx.globalAlpha = 0.92;
+    ctx.fillStyle = isVerified ? "#EEF6F4" : "#F4F7FA";
+    ctx.beginPath(); ctx.arc(0, 0, r - 27, 0, Math.PI * 2); ctx.fill();
+
+    // Crisp vector check + BIVEC label inside seal
+    ctx.strokeStyle = accentCol;
+    ctx.lineWidth = 5;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(-18, -8);
+    ctx.lineTo(-5, 6);
+    ctx.lineTo(20, -20);
+    ctx.stroke();
+
+    ctx.fillStyle = ringCol;
+    ctx.font = "800 13px Inter, Arial, sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("BIVEC OPEN LAB", 0, 26);
+    ctx.fillStyle = accentCol;
+    ctx.font = "700 11.5px ui-monospace, Menlo, Consolas, monospace";
+    ctx.fillText(isVerified ? "VERIFICADO · 0 PII" : "MODELO PREVIO", 0, 42);
+    ctx.restore();
   }
 
   /**
@@ -602,62 +670,63 @@
 
     // Subtle crisp print margin top running bar (matches Big Five PDF 1:1)
     const M = 110;
-    drawBivecMonogram(ctx, M, 68, 46);
+    drawBivecMonogram(ctx, M, 66, 50);
 
+    ctx.fillStyle = BF_PALETTE.navy;
+    ctx.font = "700 18.5px Inter, Arial, sans-serif";
+    ctx.fillText(cfg.topLeft || "PROTOCOLO ESTANDARIZADO · BIVEC OPEN LAB", M + 66, 87);
     ctx.fillStyle = BF_PALETTE.muted;
-    ctx.font = "700 18px Inter, Arial, sans-serif";
-    ctx.fillText(cfg.topLeft || "PROTOCOLO ESTANDARIZADO · BIVEC OPEN LAB", M + 62, 88);
     ctx.font = "500 17px Inter, Arial, sans-serif";
-    ctx.fillText("somosbivec.com · Ciencia abierta y psicometría sin datos personales (0 PII)", M + 62, 111);
+    ctx.fillText("somosbivec.com · Infraestructura abierta de psicometría (0 datos personales)", M + 66, 112);
 
+    // Right side of running bar: Code + Stamp neatly stacked ABOVE hairline (ZERO collision with title!)
     ctx.textAlign = "right";
     ctx.fillStyle = BF_PALETTE.navy;
-    ctx.font = "700 18px Inter, Arial, sans-serif";
-    ctx.fillText(cfg.topRight || "ANEXO OFICIAL", W - M, 98);
+    ctx.font = "700 18px ui-monospace, Menlo, Consolas, monospace";
+    ctx.fillText(cfg.topRight || "ANEXO OFICIAL", W - M, 84);
     ctx.textAlign = "left";
+
+    if (cfg.stampText) {
+      ctx.font = "700 14.5px Inter, Arial, sans-serif";
+      const stW = Math.ceil(ctx.measureText(cfg.stampText).width + 26);
+      const stX = W - M - stW;
+      const stY = 93;
+      ctx.fillStyle = cfg.stampOk ? BF_PALETTE.okBg : BF_PALETTE.soft;
+      ctx.strokeStyle = cfg.stampOk ? BF_PALETTE.okBorder : BF_PALETTE.line;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.roundRect(stX, stY, stW, 30, 5);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = cfg.stampOk ? BF_PALETTE.okText : BF_PALETTE.muted;
+      ctx.textAlign = "center";
+      ctx.fillText(cfg.stampText, stX + stW / 2, stY + 20.5);
+      ctx.textAlign = "left";
+    }
 
     // Crisp hairline divider
     ctx.strokeStyle = BF_PALETTE.line;
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(M, 134);
-    ctx.lineTo(W - M, 134);
+    ctx.moveTo(M, 138);
+    ctx.lineTo(W - M, 138);
     ctx.stroke();
 
-    // Main editorial Navy title on pure white paper
+    // Main editorial Navy title on pure white paper (full width — NEVER collides with anything!)
     ctx.fillStyle = BF_PALETTE.navy;
-    ctx.font = "700 34px Inter, Arial, sans-serif";
-    ctx.fillText(cfg.title, M, 196);
+    ctx.font = "700 35px Inter, Arial, sans-serif";
+    ctx.fillText(cfg.title, M, 198);
 
     ctx.fillStyle = BF_PALETTE.muted;
     ctx.font = "500 21px Inter, Arial, sans-serif";
-    ctx.fillText(cfg.subtitle, M, 232);
-
-    // Subtle rectangular editorial stamp on top-right (NO neon green AI pill!)
-    if (cfg.stampText) {
-      ctx.font = "700 16px Inter, Arial, sans-serif";
-      const stW = Math.ceil(ctx.measureText(cfg.stampText).width + 30);
-      const stX = W - M - stW;
-      const stY = 160;
-      ctx.fillStyle = cfg.stampOk ? BF_PALETTE.okBg : BF_PALETTE.soft;
-      ctx.strokeStyle = cfg.stampOk ? BF_PALETTE.okBorder : BF_PALETTE.line;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.roundRect(stX, stY, stW, 38, 6);
-      ctx.fill();
-      ctx.stroke();
-      ctx.fillStyle = cfg.stampOk ? BF_PALETTE.okText : BF_PALETTE.muted;
-      ctx.textAlign = "center";
-      ctx.fillText(cfg.stampText, stX + stW / 2, stY + 25);
-      ctx.textAlign = "left";
-    }
+    ctx.fillText(cfg.subtitle, M, 234);
 
     // Thick Navy editorial underline under masthead (exact Big Five .rep-banner DNA!)
     ctx.strokeStyle = BF_PALETTE.navy;
     ctx.lineWidth = 3.5;
     ctx.beginPath();
-    ctx.moveTo(M, 256);
-    ctx.lineTo(W - M, 256);
+    ctx.moveTo(M, 258);
+    ctx.lineTo(W - M, 258);
     ctx.stroke();
 
     // Bottom running footer hairline (exact Big Five footer DNA)
@@ -782,93 +851,96 @@
 
     let y = drawFiliationCard(ctx, M, W, 282, metaRows) + 42;
 
-    // Section I: Legal Clauses
-    const boxY = 1836;
+    // Section I: Legal Clauses (generous readable editorial typography filling A4 with balanced whitespace)
+    const boxY = 1796;
     ctx.fillStyle = BF_PALETTE.navy;
-    ctx.font = "700 22px Inter, Arial, sans-serif";
+    ctx.font = "700 23px Inter, Arial, sans-serif";
     ctx.fillText("I. TEXTO DEL CONSENTIMIENTO INFORMADO EXHIBIDO A CADA PARTICIPANTE", M, y);
-    y += 14;
+    y += 16;
     ctx.strokeStyle = BF_PALETTE.line;
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(M, y);
     ctx.lineTo(W - M, y);
     ctx.stroke();
-    y += 32;
+    y += 38;
 
     for (const cl of clauses) {
-      ctx.font = "400 19px Inter, Arial, sans-serif";
+      ctx.font = "400 21px Inter, Arial, sans-serif";
       const lines = wrapLines(ctx, cl.body, W - M * 2);
-      const blockH = 26 + (lines.length * 25.5) + 16;
-      if (y + blockH > boxY - 34) break;
+      const blockH = 30 + (lines.length * 30) + 26;
+      if (y + blockH > boxY - 40) break;
       ctx.fillStyle = BF_PALETTE.navy;
-      ctx.font = "700 20px Inter, Arial, sans-serif";
+      ctx.font = "700 22px Inter, Arial, sans-serif";
       ctx.fillText(cl.title, M, y);
-      y += 26;
+      y += 30;
       ctx.fillStyle = BF_PALETTE.ink;
-      ctx.font = "400 19px Inter, Arial, sans-serif";
+      ctx.font = "400 21px Inter, Arial, sans-serif";
       for (const ln of lines) {
         ctx.fillText(ln, M, y);
-        y += 25.5;
+        y += 30;
       }
-      y += 16;
+      y += 26;
     }
 
-    // Section II: Verification Strip (Big Five editorial left-accent callout)
+    // Section II: Verification Strip (Big Five editorial left-accent callout + Precision Circular Seal!)
     ctx.fillStyle = BF_PALETTE.navy;
-    ctx.font = "700 20px Inter, Arial, sans-serif";
-    ctx.fillText("II. TRAZABILIDAD Y VERIFICACIÓN PÚBLICA DEL CONSENTIMIENTO", M, boxY - 14);
+    ctx.font = "700 22px Inter, Arial, sans-serif";
+    ctx.fillText("II. TRAZABILIDAD Y VERIFICACIÓN PÚBLICA DEL CONSENTIMIENTO", M, boxY - 16);
 
     ctx.fillStyle = BF_PALETTE.soft;
     ctx.strokeStyle = BF_PALETTE.line;
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.roundRect(M, boxY, W - M * 2, 240, 6);
+    ctx.roundRect(M, boxY, W - M * 2, 268, 6);
     ctx.fill();
     ctx.stroke();
-    // Crisp 6px Navy left accent bar (matches Big Five .synth-box!)
     ctx.fillStyle = BF_PALETTE.navy;
-    ctx.fillRect(M, boxY, 7, 240);
+    ctx.fillRect(M, boxY, 7, 268);
 
     if (m.isTpl) {
       ctx.fillStyle = BF_PALETTE.navy;
-      ctx.font = "700 23px Inter, Arial, sans-serif";
-      ctx.fillText("Documento modelo previo a recolección (sin sello de servidor)", M + 36, boxY + 54);
+      ctx.font = "700 24px Inter, Arial, sans-serif";
+      ctx.fillText("Documento modelo previo a recolección (sin sello de servidor)", M + 36, boxY + 58);
       ctx.fillStyle = BF_PALETTE.ink;
-      ctx.font = "400 19.5px Inter, Arial, sans-serif";
+      ctx.font = "400 20px Inter, Arial, sans-serif";
       const mLines = wrapLines(
         ctx,
-        "Este documento sirve como anexo de anteproyecto para comités de ética (CEISH / CIEI / CEI / CEC). No certifica respuestas recolectadas. Al crear tu evaluación real en Mi cuenta (somosbivec.com/app/), el sistema genera automáticamente el Anexo oficial con conteo no editable, fecha del último registro y código QR verificable.",
-        W - M * 2 - 72
+        "Este documento respalda anteproyectos ante comités de ética (CEISH / CIEI / CEI / CEC). No certifica respuestas recolectadas. Al crear tu evaluación real en Mi cuenta (somosbivec.com/app/), el sistema genera automáticamente el Anexo oficial con conteo no editable, fecha del último registro y código QR verificable.",
+        W - M * 2 - 260
       );
-      let my = boxY + 94;
-      mLines.forEach(ln => { ctx.fillText(ln, M + 36, my); my += 28; });
+      let my = boxY + 100;
+      mLines.forEach(ln => { ctx.fillText(ln, M + 36, my); my += 29; });
+      drawOfficialSealCanvas(ctx, W - M - 115, boxY + 134, 88, false);
     } else {
-      const qrSize = 188;
-      const qrX = M + 28, qrY = boxY + 26;
-      drawQrCanvas(ctx, qrFactory, m.verifyUrl, qrX, qrY, qrSize);
+      const qrSize = 208;
+      const qrX = M + 28, qrY = boxY + 30;
+      drawQrCanvas(ctx, qrFactory, m.qrVerifyUrl, qrX, qrY, qrSize);
 
       const tx = qrX + qrSize + 34;
+      const textMaxW = (W - M - 225) - tx;
       ctx.fillStyle = BF_PALETTE.navy;
-      ctx.font = "700 22px Inter, Arial, sans-serif";
-      ctx.fillText("Verificación independiente para tribunales y comités de ética", tx, boxY + 52);
+      ctx.font = "700 23px Inter, Arial, sans-serif";
+      ctx.fillText("Verificación pública y criptográfica (0 PII)", tx, boxY + 56);
 
       ctx.fillStyle = BF_PALETTE.ink;
-      ctx.font = "400 18.5px Inter, Arial, sans-serif";
+      ctx.font = "400 19px Inter, Arial, sans-serif";
       const vLines = wrapLines(
         ctx,
-        "Escanea el código QR con cualquier teléfono o ingresa a somosbivec.com/v/ para comprobar la existencia del estudio, el número real de consentimientos electrónicos aceptados (no editable) y las fechas exactas de recolección, sin exponer identidad civil de ningún participante.",
-        W - M - tx - 26
+        "Escanea el código QR con cualquier celular o ingresa el código del estudio en somosbivec.com/v/ para confirmar el conteo real no editable de consentimientos y las fechas exactas de campo.",
+        textMaxW
       );
-      let vy = boxY + 86;
-      vLines.forEach(ln => { ctx.fillText(ln, tx, vy); vy += 25; });
+      let vy = boxY + 92;
+      vLines.forEach(ln => { ctx.fillText(ln, tx, vy); vy += 27; });
 
       ctx.fillStyle = BF_PALETTE.navy;
       ctx.font = "700 19.5px ui-monospace, Menlo, Consolas, monospace";
-      ctx.fillText(`Sello: ${m.seal}   ·   Verificador: somosbivec.com/v/`, tx, boxY + 188);
+      ctx.fillText(`Código: ${m.study.code || "—"}   ·   Sello: ${m.seal}`, tx, boxY + 206);
       ctx.fillStyle = BF_PALETTE.muted;
-      ctx.font = "500 15.5px ui-monospace, Menlo, Consolas, monospace";
-      ctx.fillText(m.verifyUrl.slice(0, 82), tx, boxY + 216);
+      ctx.font = "600 17px ui-monospace, Menlo, Consolas, monospace";
+      ctx.fillText(`Verifica en: somosbivec.com/v/?c=${m.study.code || ""}`, tx, boxY + 238);
+
+      drawOfficialSealCanvas(ctx, W - M - 112, boxY + 134, 88, true);
     }
 
     // Signature line above running footer
@@ -986,7 +1058,7 @@
       doc.setFont("helvetica", "normal"); doc.setFontSize(8); doc.setTextColor(...BF_PALETTE.inkRgb);
       doc.text(doc.splitTextToSize("Este modelo respalda anteproyectos ante comités de ética (CEISH / CIEI / CEI). Al crear tu estudio real en somosbivec.com/app/, se emitirá el anexo con conteo no editable, fecha del último registro y QR verificable.", CW - 10), M + 5, boxY + 14);
     } else {
-      drawQrPdf(doc, qrFactory, m.verifyUrl, M + 4, boxY + 3.5, 27);
+      drawQrPdf(doc, qrFactory, m.qrVerifyUrl, M + 4, boxY + 3.5, 27);
       const tx = M + 35;
       doc.setFont("helvetica", "bold"); doc.setFontSize(8.8); doc.setTextColor(...BF_PALETTE.navyRgb);
       doc.text("Verificación pública y criptográfica (0 PII)", tx, boxY + 8);
@@ -1047,16 +1119,53 @@
     ];
     if (m.ceishRef) metaRows.push(["Referencia CEISH / IRB", m.ceishRef]);
 
-    let y = drawFiliationCard(ctx, M, W, 282, metaRows) + 48;
+    let y = drawFiliationCard(ctx, M, W, 282, metaRows) + 34;
+
+    // 4-Tile Executive KPI Summary Strip (gives immediate academic gravitas & fills A4 harmoniously!)
+    const validPct = m.totalN > 0 ? ((m.validN / m.totalN) * 100).toFixed(1).replace(".", ",") + " %" : "—";
+    const consPct = m.totalN > 0 ? ((m.consN / m.totalN) * 100).toFixed(1).replace(".", ",") + " %" : "—";
+    const lastShortDate = m.lastTs ? new Date(Number(m.lastTs) * 1000).toISOString().slice(0, 10) : "—";
+    const kpiTiles = [
+      ["PROTOCOLOS RECIBIDOS", String(m.totalN), "Registro íntegro en servidor"],
+      ["PROTOCOLOS VÁLIDOS", `${m.validN} (${validPct})`, `${m.flaggedN} marcados para revisión`],
+      ["CONSENTIMIENTO PREVIO", `${m.consN} / ${m.totalN}`, `${consPct} previo al Ítem 1`],
+      ["CORTE ÚLTIMO REGISTRO", lastShortDate, m.lastTs ? fmtUtcDate(m.lastTs).slice(11) : "Sin registros aún"]
+    ];
+    const kGap = 18;
+    const kW = (W - M * 2 - kGap * 3) / 4;
+    const kH = 122;
+    kpiTiles.forEach((kt, idx) => {
+      const kx = M + idx * (kW + kGap);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.strokeStyle = BF_PALETTE.line;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(kx, y, kW, kH, 6);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = idx === 1 ? BF_PALETTE.teal : BF_PALETTE.navy;
+      ctx.fillRect(kx, y, kW, 5);
+
+      ctx.fillStyle = BF_PALETTE.muted;
+      ctx.font = "700 14px Inter, Arial, sans-serif";
+      ctx.fillText(kt[0], kx + 18, y + 32);
+
+      ctx.fillStyle = BF_PALETTE.navy;
+      ctx.font = "800 26px Inter, Arial, sans-serif";
+      ctx.fillText(kt[1], kx + 18, y + 73);
+
+      ctx.fillStyle = BF_PALETTE.muted;
+      ctx.font = "500 15.5px Inter, Arial, sans-serif";
+      ctx.fillText(kt[2], kx + 18, y + 102);
+    });
+    y += kH + 44;
 
     // SECTION I: CRONOLOGÍA DE RECOLECCIÓN Y COBERTURA DE MUESTRA (Big Five grid table style!)
     ctx.fillStyle = BF_PALETTE.navy;
-    ctx.font = "700 22px Inter, Arial, sans-serif";
+    ctx.font = "700 23px Inter, Arial, sans-serif";
     ctx.fillText("I. CRONOLOGÍA DE RECOLECCIÓN Y AUDITORÍA DE CALIDAD PSICOMÉTRICA", M, y);
     y += 18;
 
-    const validPct = m.totalN > 0 ? ((m.validN / m.totalN) * 100).toFixed(1).replace(".", ",") + " %" : "—";
-    const consPct = m.totalN > 0 ? ((m.consN / m.totalN) * 100).toFixed(1).replace(".", ",") + " %" : "—";
     const tblRows = [
       ["Protocolos totales recibidos (N)", String(m.totalN), "Registro electrónico íntegro en servidor BIVEC"],
       ["Protocolos psicométricamente válidos (n)", `${m.validN}  (${validPct})`, "Superan control de tiempo activo, varianza e ítems"],
@@ -1066,19 +1175,19 @@
       ["Fecha del último registro (UTC)", m.lastRecordUtc, "Marca temporal de corte del último protocolo recibido"]
     ];
 
-    const col1W = 490, col2W = 340, col3W = W - M * 2 - col1W - col2W;
-    const headH = 54;
+    const col1W = 500, col2W = 350, col3W = W - M * 2 - col1W - col2W;
+    const headH = 56;
     ctx.fillStyle = BF_PALETTE.navy;
     ctx.fillRect(M, y, W - M * 2, headH);
     ctx.fillStyle = "#FFFFFF";
     ctx.font = "700 19px Inter, Arial, sans-serif";
-    ctx.fillText("Indicador auditable", M + 20, y + 34);
-    ctx.fillText("Registro verificado", M + col1W + 20, y + 34);
-    ctx.fillText("Criterio técnico / trazabilidad", M + col1W + col2W + 20, y + 34);
+    ctx.fillText("Indicador auditable", M + 20, y + 35);
+    ctx.fillText("Registro verificado", M + col1W + 20, y + 35);
+    ctx.fillText("Criterio técnico / trazabilidad", M + col1W + col2W + 20, y + 35);
     y += headH;
 
     tblRows.forEach((r, idx) => {
-      const rh = 62;
+      const rh = 66;
       ctx.fillStyle = idx % 2 === 1 ? BF_PALETTE.soft : "#FFFFFF";
       ctx.fillRect(M, y, W - M * 2, rh);
       ctx.strokeStyle = BF_PALETTE.line;
@@ -1088,29 +1197,30 @@
       const isHighlight = idx === 1 || idx === 5;
       ctx.fillStyle = BF_PALETTE.ink;
       ctx.font = (isHighlight ? "700" : "600") + " 18.5px Inter, Arial, sans-serif";
-      ctx.fillText(r[0], M + 20, y + 38);
+      ctx.fillText(r[0], M + 20, y + 40);
 
       ctx.fillStyle = isHighlight ? BF_PALETTE.navy : BF_PALETTE.ink;
       ctx.font = "700 19px Inter, Arial, sans-serif";
-      ctx.fillText(r[1], M + col1W + 20, y + 38);
+      ctx.fillText(r[1], M + col1W + 20, y + 40);
 
       ctx.fillStyle = BF_PALETTE.muted;
       ctx.font = "400 17.5px Inter, Arial, sans-serif";
       const noteLines = wrapLines(ctx, r[2], col3W - 32).slice(0, 2);
       if (noteLines.length === 1) {
-        ctx.fillText(noteLines[0], M + col1W + col2W + 20, y + 38);
+        ctx.fillText(noteLines[0], M + col1W + col2W + 20, y + 40);
       } else {
-        ctx.fillText(noteLines[0], M + col1W + col2W + 20, y + 27);
-        ctx.fillText(noteLines[1], M + col1W + col2W + 20, y + 48);
+        ctx.fillText(noteLines[0], M + col1W + col2W + 20, y + 29);
+        ctx.fillText(noteLines[1], M + col1W + col2W + 20, y + 50);
       }
       y += rh;
     });
 
-    y += 50;
+    y += 46;
 
     // SECTION II: GARANTÍA DE INTEGRIDAD, PRIVACIDAD Y ALCANCE METODOLÓGICO
+    const boxY = 1796;
     ctx.fillStyle = BF_PALETTE.navy;
-    ctx.font = "700 22px Inter, Arial, sans-serif";
+    ctx.font = "700 23px Inter, Arial, sans-serif";
     ctx.fillText("II. CONTROLES DE INTEGRIDAD, PRIVACIDAD (0 PII) Y ALCANCE", M, y);
     y += 14;
     ctx.strokeStyle = BF_PALETTE.line;
@@ -1119,7 +1229,7 @@
     ctx.moveTo(M, y);
     ctx.lineTo(W - M, y);
     ctx.stroke();
-    y += 32;
+    y += 34;
 
     const guarantees = [
       ["Privacidad por diseño (0 datos personales):", "La infraestructura de BIVEC Open Lab no solicita ni almacena nombres civiles, documentos de identidad, correos electrónicos ni direcciones IP asociadas a las respuestas psicométricas."],
@@ -1127,19 +1237,20 @@
       ["Alcance de esta constancia:", "Certifica únicamente la existencia digital de la recolección, las marcas temporales del primer y último registro, las métricas agregadas de calidad y la no alteración del certificado desde su emisión. No reemplaza cartas de autorización firmadas por centros anfitriones ni avala de forma clínica la identidad física de los participantes."]
     ];
     guarantees.forEach(([gt, gb]) => {
-      ctx.fillStyle = BF_PALETTE.navy;
-      ctx.font = "700 19.5px Inter, Arial, sans-serif";
-      ctx.fillText(gt, M, y);
-      y += 26;
-      ctx.fillStyle = BF_PALETTE.ink;
-      ctx.font = "400 18.5px Inter, Arial, sans-serif";
+      ctx.font = "400 19.5px Inter, Arial, sans-serif";
       const glines = wrapLines(ctx, gb, W - M * 2);
-      glines.forEach(ln => { ctx.fillText(ln, M, y); y += 26; });
-      y += 18;
+      if (y + 28 + glines.length * 27 > boxY - 38) return;
+      ctx.fillStyle = BF_PALETTE.navy;
+      ctx.font = "700 20.5px Inter, Arial, sans-serif";
+      ctx.fillText(gt, M, y);
+      y += 28;
+      ctx.fillStyle = BF_PALETTE.ink;
+      ctx.font = "400 19.5px Inter, Arial, sans-serif";
+      glines.forEach(ln => { ctx.fillText(ln, M, y); y += 27; });
+      y += 20;
     });
 
-    // SECTION III: SELLO CRIPTOGRÁFICO DE VERIFICACIÓN INDEPENDIENTE
-    const boxY = 1796;
+    // SECTION III: SELLO CRIPTOGRÁFICO DE VERIFICACIÓN INDEPENDIENTE + CIRCULAR INSTITUTIONAL SEAL
     ctx.fillStyle = BF_PALETTE.navy;
     ctx.font = "700 22px Inter, Arial, sans-serif";
     ctx.fillText("III. VERIFICACIÓN CRIPTOGRÁFICA INDEPENDIENTE (TRIBUNALES Y JURADOS)", M, boxY - 16);
@@ -1156,34 +1267,37 @@
 
     const qrSize = 212;
     const qrX = M + 30, qrY = boxY + 30;
-    drawQrCanvas(ctx, qrFactory, m.verifyUrl, qrX, qrY, qrSize);
+    drawQrCanvas(ctx, qrFactory, m.qrVerifyUrl, qrX, qrY, qrSize);
 
-    const tx = qrX + qrSize + 36;
+    const tx = qrX + qrSize + 34;
+    const textMaxW = (W - M - 225) - tx;
     ctx.fillStyle = BF_PALETTE.navy;
-    ctx.font = "700 22px Inter, Arial, sans-serif";
+    ctx.font = "700 23px Inter, Arial, sans-serif";
     ctx.fillText("Verificación en vivo y firma perpetua ECDSA P-256", tx, boxY + 54);
 
     ctx.fillStyle = BF_PALETTE.ink;
     ctx.font = "400 18.5px Inter, Arial, sans-serif";
     const vLines = wrapLines(
       ctx,
-      "Escanea el código QR desde la hoja impresa o pantalla para contrastar las cifras y fechas de este estudio directamente contra el registro inmutable de BIVEC Open Lab, o comprueba el archivo Excel/CSV bit a bit en somosbivec.com/v/.",
-      W - M - tx - 28
+      "Escanea el código QR desde papel o pantalla para abrir el dossier oficial verificado en somosbivec.com/v/, o comprueba el archivo Excel/CSV bit a bit mediante su huella SHA-256.",
+      textMaxW
     );
     let vy = boxY + 88;
     vLines.forEach(ln => { ctx.fillText(ln, tx, vy); vy += 26; });
 
     ctx.fillStyle = BF_PALETTE.navy;
     ctx.font = "700 19.5px ui-monospace, Menlo, Consolas, monospace";
-    ctx.fillText(`Sello oficial: ${m.seal}`, tx, boxY + 186);
+    ctx.fillText(`Código: ${m.study.code || "—"}   ·   Sello: ${m.seal}`, tx, boxY + 186);
     if (m.datasetSha) {
       ctx.fillStyle = BF_PALETTE.ink;
-      ctx.font = "600 16px ui-monospace, Menlo, Consolas, monospace";
-      ctx.fillText(`SHA-256 base: ${m.datasetSha.slice(0, 44)}...`, tx, boxY + 216);
+      ctx.font = "600 15.5px ui-monospace, Menlo, Consolas, monospace";
+      ctx.fillText(`SHA-256 base: ${m.datasetSha.slice(0, 38)}...`, tx, boxY + 216);
     }
     ctx.fillStyle = BF_PALETTE.muted;
     ctx.font = "600 17px ui-monospace, Menlo, Consolas, monospace";
-    ctx.fillText("Verificador permanente: somosbivec.com/v/", tx, boxY + 246);
+    ctx.fillText(`Verifica en: somosbivec.com/v/?c=${m.study.code || ""}`, tx, boxY + 246);
+
+    drawOfficialSealCanvas(ctx, W - M - 112, boxY + 136, 88, m.totalN > 0);
 
     // Signature line
     const sigY = 2164;
@@ -1314,7 +1428,7 @@
     doc.roundedRect(M, boxY, CW, 40, 1.2, 1.2, "FD");
     doc.setFillColor(...BF_PALETTE.navyRgb); doc.rect(M, boxY, 1.2, 40, "F");
 
-    drawQrPdf(doc, qrFactory, m.verifyUrl, M + 4, boxY + 4, 32);
+    drawQrPdf(doc, qrFactory, m.qrVerifyUrl, M + 4, boxY + 4, 32);
     const tx = M + 40;
     doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor(...BF_PALETTE.navyRgb);
     doc.text("Verificación pública y firma perpetua ECDSA P-256", tx, boxY + 8.5);
@@ -1361,10 +1475,10 @@
         <div style="padding:2rem 1rem;font-size:.84rem;color:#64748B;">Generando vista previa editorial de alta resolución...</div>
       </div>
       <div class="bvcc-acts">
-        <button type="button" class="bvcc-btn" id="bvccDlPng" disabled>Descargar Imagen Oficial (PNG HD)</button>
-        <button type="button" class="bvcc-btn soft" id="bvccDlDocx" disabled>Anexo listo en Word (.docx)</button>
+        <button type="button" class="bvcc-btn primary-full" id="bvccDlPng" disabled>Descargar Imagen Oficial (PNG HD)</button>
+        <button type="button" class="bvcc-btn soft" id="bvccDlDocx" disabled>Anexo en Word (.docx)</button>
         <button type="button" class="bvcc-btn soft" id="bvccDlPdf" disabled>PDF A4 (texto real)</button>
-        ${(!m.isTpl && m.verifyUrl) ? `<a class="bvcc-btn soft" href="${esc(m.offlineVerifyUrl || m.verifyUrl)}" target="_blank" rel="noopener noreferrer" style="flex:0 1 auto;text-decoration:none;">Verificar ↗</a>` : ""}
+        ${(!m.isTpl && m.qrVerifyUrl) ? `<a class="bvcc-btn soft primary-full" href="${esc(m.qrVerifyUrl)}" target="_blank" rel="noopener noreferrer">Abrir página de verificación oficial ↗</a>` : ""}
       </div>
     `;
     bg.classList.add("open");
@@ -1377,8 +1491,6 @@
       const wrap = document.getElementById("bvccPrevWrap");
       if (wrap) {
         wrap.innerHTML = "";
-        canvas.style.maxHeight = "370px";
-        canvas.style.width = "auto";
         wrap.appendChild(canvas);
       }
       const safeCode = String(m.study.code || "ESTUDIO").replace(/[^A-Za-z0-9_-]/g, "_");
@@ -1420,7 +1532,7 @@
             }
           } finally {
             docxBtn.disabled = false;
-            docxBtn.textContent = "Anexo listo en Word (.docx)";
+            docxBtn.textContent = "Anexo en Word (.docx)";
           }
         };
       }
@@ -1463,10 +1575,10 @@
         <div style="padding:2rem 1rem;font-size:.84rem;color:#64748B;">Generando constancia oficial de alta resolución...</div>
       </div>
       <div class="bvcc-acts">
-        <button type="button" class="bvcc-btn" id="bvccV2Png" disabled>Descargar Imagen Oficial (PNG HD)</button>
-        <button type="button" class="bvcc-btn soft" id="bvccV2Docx" disabled>Anexo listo en Word (.docx)</button>
+        <button type="button" class="bvcc-btn primary-full" id="bvccV2Png" disabled>Descargar Imagen Oficial (PNG HD)</button>
+        <button type="button" class="bvcc-btn soft" id="bvccV2Docx" disabled>Anexo en Word (.docx)</button>
         <button type="button" class="bvcc-btn soft" id="bvccV2Pdf" disabled>PDF A4 (texto real)</button>
-        <a class="bvcc-btn soft" href="${esc(m.offlineVerifyUrl || m.verifyUrl)}" target="_blank" rel="noopener noreferrer" style="flex:0 1 auto;text-decoration:none;">Verificar ↗</a>
+        <a class="bvcc-btn soft primary-full" href="${esc(m.qrVerifyUrl)}" target="_blank" rel="noopener noreferrer">Abrir página de verificación oficial ↗</a>
       </div>
     `;
     bg.classList.add("open");
@@ -1479,8 +1591,6 @@
       const wrap = document.getElementById("bvccPrevWrap");
       if (wrap) {
         wrap.innerHTML = "";
-        canvas.style.maxHeight = "370px";
-        canvas.style.width = "auto";
         wrap.appendChild(canvas);
       }
       const safeCode = String(m.study.code || "ESTUDIO").replace(/[^A-Za-z0-9_-]/g, "_");
@@ -1520,7 +1630,7 @@
             }
           } finally {
             docxBtn.disabled = false;
-            docxBtn.textContent = "Anexo listo en Word (.docx)";
+            docxBtn.textContent = "Anexo en Word (.docx)";
           }
         };
       }

@@ -2282,16 +2282,16 @@ async function openConstanciaPreview(rec, isSample) {
   ctx.textAlign = "left";
 
   const card = document.createElement("div");
-  card.style.cssText = "background:#fff;border-radius:14px;max-width:780px;width:100%;padding:1.25rem;box-shadow:0 20px 50px rgba(15,23,42,0.3);max-height:92vh;overflow:auto;";
-  card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.8rem;">
-    <strong style="font-size:1rem;color:#1E3A5F;">${isSample ? "Vista previa · Constancia BIVEC Open Lab" : "Constancia Oficial · BIVEC Open Lab"}</strong>
-    <button type="button" onclick="closeConstanciaModal(false)" style="border:none;background:#F1F5F9;width:34px;height:34px;border-radius:9px;font-size:1.2rem;cursor:pointer;">×</button>
+  card.style.cssText = "box-sizing:border-box;background:#fff;border-radius:14px;max-width:780px;width:100%;padding:1.1rem;box-shadow:0 20px 50px rgba(15,23,42,0.3);max-height:92vh;overflow-y:auto;overflow-x:hidden;";
+  card.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:0.6rem;margin-bottom:0.8rem;">
+    <strong style="font-size:0.98rem;color:#1E3A5F;min-width:0;">${isSample ? "Vista previa · Constancia BIVEC Open Lab" : "Constancia Oficial · BIVEC Open Lab"}</strong>
+    <button type="button" onclick="closeConstanciaModal(false)" aria-label="Cerrar" style="border:1px solid #DAE1EA;background:#F4F7FA;width:34px;height:34px;border-radius:8px;font-size:1.2rem;cursor:pointer;flex-shrink:0;">×</button>
   </div>
-  <div id="bivecCertCanvasHost" style="background:#F4F7FA;border:1px solid #DAE1EA;border-radius:8px;padding:0.6rem;text-align:center;margin-bottom:0.9rem;"></div>
-  <div style="display:flex;flex-wrap:wrap;gap:0.55rem;align-items:center;">
+  <div id="bivecCertCanvasHost" style="background:#F4F7FA;border:1px solid #DAE1EA;border-radius:8px;padding:0.5rem;text-align:center;margin-bottom:0.85rem;overflow:hidden;"></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:0.5rem;width:100%;">
     ${isSample
-      ? '<span style="font-size:0.82rem;color:#475569;">Esta constancia se genera con tus datos reales y código QR al enviar tu aporte o registrar tu tesis.</span>'
-      : '<button type="button" id="bivecCertDlPng" class="btn btn-sm">Descargar Imagen Oficial (PNG HD)</button><button type="button" id="bivecCertDlDocx" class="btn btn-soft btn-sm">Anexo en Word (.docx)</button><button type="button" id="bivecCertDlPdf" class="btn btn-soft btn-sm">PDF A4 (texto real)</button>' + (d.offlineVerifyUrl ? `<a class="btn btn-soft btn-sm" href="${esc(d.offlineVerifyUrl)}" target="_blank" rel="noopener noreferrer">Verificar firma ↗</a>` : '')}
+      ? '<span style="grid-column:1/-1;font-size:0.82rem;color:#475569;line-height:1.5;">Esta constancia se genera con tus datos reales y código QR verificable al enviar tu aporte o registrar tu tesis.</span>'
+      : '<button type="button" id="bivecCertDlPng" class="btn btn-sm" style="width:100%;justify-content:center;">Descargar Imagen (PNG HD)</button><button type="button" id="bivecCertDlDocx" class="btn btn-soft btn-sm" style="width:100%;justify-content:center;">Anexo en Word (.docx)</button><button type="button" id="bivecCertDlPdf" class="btn btn-soft btn-sm" style="width:100%;justify-content:center;">PDF A4 (texto real)</button>' + (d.offlineVerifyUrl ? `<a class="btn btn-soft btn-sm" href="${esc(d.offlineVerifyUrl)}" target="_blank" rel="noopener noreferrer" style="width:100%;justify-content:center;">Verificar firma ↗</a>` : '')}
   </div>`;
   bg.innerHTML = "";
   bg.appendChild(card);
