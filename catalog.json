@@ -1,7 +1,7 @@
 {
   "organization": "BIVEC Open Lab",
   "parent_brand": "BIVEC",
-  "updated": "2026-12-18",
+  "updated": "2026-12-20",
   "orcid": "https://orcid.org/0009-0001-3526-946X",
   "github": "https://github.com/bivecglobal",
   "zenodo_community": "https://zenodo.org/communities/psicometria-abierta",
@@ -302,6 +302,66 @@
         "fhir",
         "loinc",
         "salud mental"
+      ]
+    },
+    {
+      "id": "vocacional-holland-manual",
+      "code": "BIVEC-MT-03 · v1.0",
+      "year": "2026",
+      "date": "2026-12-20",
+      "line": "Psicometría Abierta",
+      "line_key": "psicometria",
+      "type": "Manual Técnico",
+      "title": "Orientación Vocacional de Holland en Español (O*NET® Mini-IP), Matriz Big Five y Crosswalk Laboral Hispano",
+      "short_summary": "Infraestructura vocacional abierta (0 PII) que cruza los 30 reactivos oficiales en español de Holland (r = 0,95–0,96 vs. 60 ítems) con Personalidad Big Five y salarios oficiales de 6 países (MX, ES, PE, CO, EC y CL). Incluye Modo Aula seguro para menores (<18), Word editable (.docx), Excel sin macros y SPSS.",
+      "authors": "Imbaquingo Castro, Jaime Alexander",
+      "affiliation": "BIVEC Open Lab",
+      "metrics": "30 ítems · α = 0,74–0,81 · MDS RSQ = 0,99 · 24 familias CINE-F · 6 países · 0 PII",
+      "license": "O*NET Tools Developer License / CC BY-ND 4.0 (ítems USDOL/ETA) · CC BY 4.0 (Manual/Crosswalk) · MIT (Software)",
+      "doi": "",
+      "doi_url": "https://somosbivec.com/orientacion-vocacional/",
+      "primary_label": "Abrir test vocacional gratis",
+      "primary_url": "https://somosbivec.com/orientacion-vocacional/",
+      "links": [
+        {
+          "label": "Test Vocacional Gratis (Sin Registro)",
+          "url": "https://somosbivec.com/orientacion-vocacional/"
+        },
+        {
+          "label": "Manual Técnico BIVEC-MT-03 PDF",
+          "url": "https://somosbivec.com/orientacion-vocacional/archivos/Manual_Tecnico_Orientacion_Vocacional_Holland_BigFive_ES_v1.0.pdf"
+        },
+        {
+          "label": "Cuadernillo Imprimible A4 (30 ítems)",
+          "url": "https://somosbivec.com/orientacion-vocacional/archivos/Test_de_Holland_RIASEC_30_Items_BIVEC_A4.pdf"
+        },
+        {
+          "label": "Excel Auto-Calificable (sin macros)",
+          "url": "https://somosbivec.com/orientacion-vocacional/archivos/Test_de_Holland_RIASEC_Auto_Calificable_BIVEC.xlsx"
+        },
+        {
+          "label": "Modelo Informe Word Editable (.docx)",
+          "url": "https://somosbivec.com/orientacion-vocacional/archivos/Modelo_Informe_Orientacion_Vocacional_Editable_BIVEC.docx"
+        },
+        {
+          "label": "Sintaxis SPSS (.sps)",
+          "url": "https://somosbivec.com/orientacion-vocacional/archivos/BIVEC_Sintaxis_Holland_RIASEC_SPSS.sps"
+        }
+      ],
+      "apa": "Imbaquingo Castro, J. A. (2026). Orientación Vocacional de Holland en Español (O*NET® Mini-IP), Matriz Personalidad Big Five y Crosswalk Laboral Hispano (Manual Técnico BIVEC-MT-03, Versión 1.0). BIVEC Open Lab. https://somosbivec.com/orientacion-vocacional/",
+      "bibtex": "@misc{imbaquingo_castro_2026_bivec_mt03,\n  author    = {Imbaquingo Castro, Jaime Alexander},\n  title     = {Orientación Vocacional de Holland en Español (O*NET Mini-IP), Matriz Big Five y Crosswalk Laboral Hispano},\n  month     = dec,\n  year      = 2026,\n  publisher = {BIVEC Open Lab},\n  version   = {1.0.0},\n  url       = {https://somosbivec.com/orientacion-vocacional/}\n}",
+      "keywords": [
+        "orientacion vocacional",
+        "holland",
+        "riasec",
+        "onet",
+        "chaside",
+        "kuder",
+        "ippr",
+        "salarios carreras",
+        "colegios",
+        "dece",
+        "informe word"
       ]
     }
   ],

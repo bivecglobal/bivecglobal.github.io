@@ -151,3 +151,20 @@ Kroenke, K., Wu, J., Yu, Z., Bair, M. J., Kean, J., Stump, T., & Monahan, P. O. 
 - Llave Pública Inmutable (JSON): https://somosbivec.com/.well-known/bivec-pubkey.json
 - Diccionario REDCap PHQ-9 + GAD-7 (18 columnas CSV): https://somosbivec.com/test-phq-gad-es/archivos/BIVEC_REDCap_PHQ9_GAD7_ES_v1.0.csv
 - Diccionario REDCap Big Five BF-ES (18 columnas CSV): https://somosbivec.com/test-big-five-es/archivos/BIVEC_REDCap_BF_ES_120_v1.3.csv
+
+## 8. Orientación Vocacional en Español (BIVEC-MT-03 v1.0 — O*NET® Mini-IP × Big Five × Crosswalk Laboral Hispano)
+- **Instrumento oficial:** O*NET® Mini Interest Profiler en español (30 reactivos textuales oficiales *Mi Próximo Paso*, USDOL/ETA, escala 0–4, rango 0–20 por área RIASEC). Propiedades de validación (Rounds et al., 2016, N = 575): α = 0,81 (R), 0,80 (I), 0,81 (A), 0,79 (S), 0,74 (E), 0,79 (C); r = 0,95–0,96 frente a la forma de 60 ítems; concordancia de código principal κ = 0,73; ajuste circumplejo Kruskal MDS STRESS = 0,02, RSQ = 0,99.
+- **Licencias y atribución obligatoria:** Ítems bajo O*NET® Tools Developer License / CC BY-ND 4.0 (USDOL/ETA, https://www.onetcenter.org/license_tools.html); Manual Técnico y Crosswalk bajo CC BY 4.0; motor y API/MCP bajo Licencia MIT.
+- **Crosswalk abierto (`BIVEC/hispanic-career-crosswalk-v1`):** Puente O*NET-SOC 2019 ↔ ESCO/ISCO-08 ↔ UNESCO CINE-F 2013 (24 familias profesionales hispanas) con fuentes gubernamentales auditadas: México (STPS OLA / INEGI ENOE Libre Uso MX), España (SIIU/QEDU Ley 37/2007 RISP CC BY 4.0), Perú (MTPE Mi Carrera Datos Abiertos), Colombia (MEN OLE/PILA Datos Abiertos), Ecuador (INEC ENEMDU 2025 + SENESCYT ODC-By) y Chile (MINEDUC SIES / MiFuturo.cl con bandera `license_nc=true` restringida exclusivamente a rutas gratuitas).
+- **Blindaje legal de menores (<18):** En Modo Aula 0-PII todo se calcula localmente en navegador; en backend `POST /api/submit` aplica un interruptor físico (`classroom_mode=1` o `age_yr < 18`) que fuerza `norm_consent=0`, `consent_hf=0`, bloquea escrituras en `protocol_paradata` y devuelve `X-BIVEC-Minor-Safe: true`.
+- **URLs canónicas:**
+  - Hub interactivo: https://somosbivec.com/orientacion-vocacional/
+  - Adultos / Cambio de carrera: https://somosbivec.com/orientacion-vocacional/adultos/
+  - Colegios, DECE y Orientadores: https://somosbivec.com/orientacion-vocacional/orientadores-colegios/
+  - Test de Holland PDF/Excel/SPSS: https://somosbivec.com/orientacion-vocacional/test-de-holland-pdf-excel/
+  - Modelo Informe Word editable: https://somosbivec.com/orientacion-vocacional/modelo-informe-orientacion-vocacional-word/
+  - Guía CHASIDE PDF/Excel: https://somosbivec.com/orientacion-vocacional/test-chaside-pdf-excel/
+  - Holland vs. CHASIDE (Tesis): https://somosbivec.com/orientacion-vocacional/holland-vs-chaside/
+  - Alternativa legal a Kuder e IPP-R: https://somosbivec.com/orientacion-vocacional/alternativa-kuder-ippr/
+  - Manual Técnico BIVEC-MT-03 PDF: https://somosbivec.com/orientacion-vocacional/archivos/Manual_Tecnico_Orientacion_Vocacional_Holland_BigFive_ES_v1.0.pdf
+  - Endpoint API/MCP: `POST https://api.somosbivec.com/v1/career-match` · `match_riasec_bigfive_labor` · `score_vocational_holland` · `bivec://vocational/hispanic-career-crosswalk`.

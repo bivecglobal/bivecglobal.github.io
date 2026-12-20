@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "organization": "BIVEC Open Lab",
-  "updated": "2026-12-18",
+  "updated": "2026-12-20",
   "instruments": [
     {
       "id": "bf-es-1.3",
@@ -76,38 +76,38 @@
       "norms_csv": "https://somosbivec.com/test-phq-gad-es/archivos/open_norms_es.csv"
     },
     {
+      "id": "onet-mini-ip-es-1.0",
+      "status": "active",
+      "area_key": "vocacional",
+      "area_label": "Orientación vocacional",
+      "name": "Orientación Vocacional de Holland (O*NET® Mini-IP en Español)",
+      "short_name": "Orientación Vocacional (Holland)",
+      "items_label": "30 ítems · 3–4 min",
+      "construct": "Intereses vocacionales hexágono de Holland (RIASEC) cruzados con personalidad Big Five y salarios oficiales de 6 países hispanos",
+      "norms_label": "O*NET® Mini-IP oficial (r = 0,95–0,96 vs 60 ítems; α = 0,74–0,81; MDS RSQ = 0,99) · Crosswalk ESCO/ISCO-08 + CINE-F",
+      "license_dspace": "O*NET Tools Developer License / CC BY-ND 4.0 (USDOL/ETA) · Crosswalk CC BY 4.0",
+      "formats": "Web sin registro · Word (.docx) editable · PDF A4 · Excel · SPSS · JSON · MCP",
+      "apply_url": "https://somosbivec.com/orientacion-vocacional/",
+      "guide_url": "https://somosbivec.com/orientacion-vocacional/holland-vs-chaside/",
+      "docs_url": "https://somosbivec.com/orientacion-vocacional/test-de-holland-pdf-excel/",
+      "keywords": "orientacion vocacional holland riasec chaside kuder ippr carreras salarios adultos colegios dece informe word excel pdf"
+    },
+    {
       "id": "cbi-19-es",
       "status": "planned",
       "area_key": "ocupacional",
       "area_label": "Bienestar laboral",
       "name": "Copenhagen Burnout Inventory (CBI-19-ES)",
       "short_name": "CBI-19-ES (Burnout)",
-      "items_label": "19 ítems · En preparación",
+      "items_label": "19 ítems · En evaluación",
       "construct": "Desgaste laboral en 3 dimensiones (burnout personal, laboral y relacionado con clientes/usuarios)",
-      "norms_label": "En validación hispanohablante (Serie #3)",
+      "norms_label": "En evaluación de prioridad",
       "license_dspace": "Dominio público comercial (alternativa legal abierta al MBI)",
       "formats": "PDF A4 · Excel · SPSS · R · Python",
       "apply_url": "https://somosbivec.com/evaluacion/",
       "guide_url": "",
       "docs_url": "",
       "keywords": "burnout desgaste laboral cbi-19 mbi estres ocupacional organizacional"
-    },
-    {
-      "id": "riasec-es",
-      "status": "planned",
-      "area_key": "vocacional",
-      "area_label": "Vocacional",
-      "name": "Intereses Vocacionales O*NET RIASEC-ES",
-      "short_name": "O*NET RIASEC-ES",
-      "items_label": "60 ítems · Planificado",
-      "construct": "Perfil vocacional hexágono de Holland (Realista, Investigador, Artístico, Social, Emprendedor, Convencional)",
-      "norms_label": "En preparación (Serie #4)",
-      "license_dspace": "CC BY 4.0 (O*NET Interest Profiler abierto)",
-      "formats": "PDF A4 · Excel · SPSS · R · Python",
-      "apply_url": "https://somosbivec.com/evaluacion/",
-      "guide_url": "",
-      "docs_url": "",
-      "keywords": "vocacional orientacion profesional intereses holland riasec carrera educacion"
     }
   ],
   "organization_id": "https://somosbivec.com/#organization",

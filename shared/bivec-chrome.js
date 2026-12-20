@@ -14,6 +14,30 @@
 
   // 1. Canonical Spanish Dropdowns, Mobile Drawer & Footer hydration (preserves /en/* untouched)
   if (!isEn) {
+    var ddTests = document.getElementById("bvcDdTests");
+    if (ddTests && !ddTests.querySelector('a[href="/orientacion-vocacional/"]')) {
+      var firstCol = ddTests.querySelector(".bvc-dd-col");
+      if (firstCol) {
+        var vocA = document.createElement("a");
+        vocA.className = "bvc-dd-a";
+        vocA.href = "/orientacion-vocacional/";
+        vocA.innerHTML = '<strong>Orientación vocacional (Holland)</strong><span>30 ítems gratis · salarios 6 países · Word editable</span>';
+        var catLink = firstCol.querySelector('a[href="/evaluacion/"]');
+        if (catLink && catLink.nextSibling) firstCol.insertBefore(vocA, catLink.nextSibling);
+        else firstCol.appendChild(vocA);
+      }
+      var colsT = ddTests.querySelectorAll(".bvc-dd-col");
+      if (colsT.length >= 2 && !colsT[1].querySelector('a[href="/orientacion-vocacional/test-de-holland-pdf-excel/"]')) {
+        var vocManA = document.createElement("a");
+        vocManA.className = "bvc-dd-a";
+        vocManA.href = "/orientacion-vocacional/test-de-holland-pdf-excel/";
+        vocManA.innerHTML = '<strong>Manual y Excel Vocacional</strong><span>PDF A4, Excel sin macros, Word y SPSS</span>';
+        var manLbl = colsT[1].querySelector(".bvc-dd-label");
+        if (manLbl && manLbl.nextSibling) colsT[1].insertBefore(vocManA, manLbl.nextSibling);
+        else colsT[1].appendChild(vocManA);
+      }
+    }
+
     var ddTools = document.getElementById("bvcDdTools");
     if (ddTools) {
       ddTools.className = "bvc-dd bvc-dd-wide";
@@ -52,6 +76,7 @@
       mobNav.innerHTML =
         '<details class="bvc-mob-acc"><summary>Tests ' + chev + '</summary><div class="bvc-mob-acc-body">'
         + '<a class="bvc-mob-a" href="/evaluacion/">Catálogo de tests</a>'
+        + '<a class="bvc-mob-a" href="/orientacion-vocacional/">Orientación vocacional (Holland · gratis)</a>'
         + '<a class="bvc-mob-a" href="/big-five/">Big Five (Personalidad · BF-ES)</a>'
         + '<a class="bvc-mob-a" href="/phq-gad/">PHQ-9 y GAD-7 (Depresión y ansiedad)</a>'
         + '<a class="bvc-mob-a" href="/phq-9/">Solo PHQ-9 (Depresión)</a>'
