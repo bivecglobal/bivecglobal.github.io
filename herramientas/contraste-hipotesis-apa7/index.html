@@ -90,9 +90,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u1" />
-  <script src="/shared/bivec-chrome.js?v=20261221u1" defer></script>
-  <script src="/shared/bivec-docx-apa7.js?v=20261220v2" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u2" />
+  <script src="/shared/bivec-chrome.js?v=20261221u2" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261221u2" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--muted-2:#64748B;--brand:#142B47;--brand-hover:#0F2138;--brand-soft:#EEF3F9;--ok:#0F766E;--ok-soft:#ECFDF5;--warn:#92400E;--warn-soft:#FFFBEB;--line:#E2E8F0;--line-strong:#CBD5E1;--font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -352,7 +352,8 @@
       <div id="apaHypOut" class="apa-box"></div>
       <div class="btn-row">
         <button type="button" class="btn btn-ok" onclick="downloadHypDocx()">Descargar Word APA 7 (.docx) ↓</button>
-        <button type="button" class="btn btn-soft" onclick="copyHypApa()">Copiar párrafo APA 7</button>
+        <button type="button" class="btn btn-soft" onclick="copyHypApa(this)">Copiar párrafo APA 7</button>
+        <button type="button" class="btn btn-soft" onclick="copyHypTsv(this)">Copiar tabla (Word/Excel)</button>
         <span id="hStatus" class="st-msg" role="status"></span>
       </div>
 
@@ -404,14 +405,13 @@
         <a href="/colaborar/">Auditor Excel y colaborar</a>
         <a href="/impacto/">Impacto abierto</a>
         <a href="/v/">Verificador de constancias</a>
-        <a href="/v/">Verificador criptográfico</a>
-        <a href="/permanencia/">Pacto de permanencia</a>
       </div>
 
       <div class="bvc-ftr-col">
         <h4>Laboratorio</h4>
         <a href="/nosotros/">Acerca de nosotros</a>
         <a href="/privacidad/">Privacidad</a>
+        <a href="/permanencia/">Pacto de permanencia</a>
         <a href="/terminos/">Términos y reembolsos</a>
         <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub ↗</span></a>
         <a href="https://zenodo.org/communities/psicometria-abierta" target="_blank" rel="noopener noreferrer">Zenodo ↗</a>
@@ -577,7 +577,7 @@
 
   window.setHypMode = function (m, btn) {
     MODE = m;
-    document.querySelectorAll(".tab").forEach(function (b) { b.classList.toggle("active", b === btn || b.dataset.mode === m); });
+    document.querySelectorAll(".tab").forEach(function (b) { b.classList.toggle("active", b === btn || b.dataset.m === m); });
     document.getElementById("inHeading").textContent = META[m][0];
     document.getElementById("inGuide").textContent = META[m][1];
     var inp = document.getElementById("hypInput");
@@ -944,13 +944,20 @@
   };
 
   function showHMsg(t) { var e = document.getElementById("hStatus"); e.textContent = t; setTimeout(function () { e.textContent = ""; }, 2400); }
-  window.copyHypApa = function () {
+  window.copyHypApa = function (btn) {
     var txt = document.getElementById("apaHypOut").textContent;
     if (!txt) return;
     if (txt.indexOf("somosbivec.com") === -1) {
       txt = txt.trim() + " Los cálculos se ejecutaron mediante BIVEC Open Lab (https://somosbivec.com/herramientas/contraste-hipotesis-apa7/).";
     }
-    if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { showHMsg("✓ Párrafo APA 7 con referencia BIVEC copiado"); });
+    if (window.BivecCopy) window.BivecCopy(txt, btn, "✓ Copiado", function (ok) { if (ok) showHMsg("✓ Párrafo APA 7 con referencia BIVEC copiado"); });
+    else if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { showHMsg("✓ Párrafo APA 7 con referencia BIVEC copiado"); });
+  };
+  window.copyHypTsv = function (btn) {
+    if (!LAST_DOCX || !LAST_DOCX.headers || !LAST_DOCX.rows) return;
+    var tsv = LAST_DOCX.headers.join("\t") + "\n" + LAST_DOCX.rows.map(function (r) { return r.join("\t"); }).join("\n");
+    if (window.BivecCopy) window.BivecCopy(tsv, btn, "✓ Tabla copiada", function (ok) { if (ok) showHMsg("✓ Tabla copiada para Word / Excel"); });
+    else if (navigator.clipboard) navigator.clipboard.writeText(tsv).then(function () { showHMsg("✓ Tabla copiada para Word / Excel"); });
   };
   window.downloadHypDocx = function () {
     if (!LAST_DOCX || !window.BivecDocxApa7) return;
@@ -969,7 +976,7 @@
   if (piped && piped.raw && piped.raw.trim()) {
     document.getElementById("hypInput").value = piped.raw;
     var initMode = (piped.colCount >= 3) ? "kw" : "corr";
-    var tabBtn = document.querySelector(".tab[data-mode='" + initMode + "']") || document.querySelectorAll(".tab")[initMode === "kw" ? 4 : 0];
+    var tabBtn = document.querySelector(".tab[data-m='" + initMode + "']") || document.querySelectorAll(".tab")[initMode === "kw" ? 4 : 0];
     MODE = initMode;
     document.querySelectorAll(".tab").forEach(function (b) { b.classList.toggle("active", b === tabBtn); });
     document.getElementById("inHeading").textContent = META[initMode][0];

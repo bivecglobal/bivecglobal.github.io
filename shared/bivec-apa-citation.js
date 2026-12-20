@@ -163,15 +163,34 @@
     instrumentHtml:
       "Para la evaluación poblacional de sintomatología depresiva y ansiosa sin ítem de autolesión se aplicaron el <em>Patient Health Questionnaire-8</em> (PHQ-8; Kroenke et al., 2009) y el <em>Generalized Anxiety Disorder-7</em> (GAD-7; Spitzer et al., 2006), con 8 y 7 reactivos respectivamente en formato Likert de 4 puntos (0 a 3). La administración digital, puntuación determinística y verificación de calidad de respuesta siguieron el protocolo estandarizado del manual técnico <code>BIVEC-MT-02 v1.0</code> (Imbaquingo Castro, 2026).",
     instrumentPlain:
-      "Para la evaluación poblacional de sintomatología depresiva y ansiosa sin ítem de autolesión se aplicaron el Patient Health Questionnaire-8 (PHQ-8; Kroenke et al., 2009) y el Generalized Anxiety Disorder-7 (GAD-7; Spitzer et al., 2006), con 8 y 7 reactivos respectivamente en formato Likert de 4 puntos (0 a 3). La administración digital, puntuación determinística y verificación de calidad de respuesta siguieron el protocolo estandarizado del manual técnico BIVEC-MT-02 v1.0 (Imbaquingo Castro, 2026)."
+      "Para la evaluación poblacional de sintomatología depresiva y ansiosa sin ítem de autolesión se aplicaron el Patient Health Questionnaire-8 (PHQ-8; Kroenke et al., 2009) y el Generalized Anxiety Disorder-7 (GAD-7; Spitzer et al., 2006), con 8 y 7 reactivos respectivamente en formato Likert de 4 puntos (0 a 3). La administración digital, puntuación determinística y verificación de calidad de respuesta siguieron el protocolo estandarizado del manual técnico BIVEC-MT-02 v1.0 (Imbaquingo Castro, 2026).",
+    references: [
+      TEST_CITATIONS["phq-gad"].references[0],
+      {
+        type: "JOUR",
+        sortKey: "kroenke2009",
+        authors: ["Kroenke, K.", "Strine, T. W.", "Spitzer, R. L.", "Williams, J. B. W.", "Berry, J. T.", "Mokdad, A. H."],
+        year: 2009,
+        title: "The PHQ-8 as a measure of current depression in the general population",
+        journal: "Journal of Affective Disorders",
+        volume: "114",
+        issue: "1-3",
+        pages: "163-173",
+        doi: "10.1016/j.jad.2008.06.026",
+        html: "Kroenke, K., Strine, T. W., Spitzer, R. L., Williams, J. B. W., Berry, J. T., &amp; Mokdad, A. H. (2009). The PHQ-8 as a measure of current depression in the general population. <em>Journal of Affective Disorders</em>, <em>114</em>(1–3), 163–173. https://doi.org/10.1016/j.jad.2008.06.026",
+        plain: "Kroenke, K., Strine, T. W., Spitzer, R. L., Williams, J. B. W., Berry, J. T., & Mokdad, A. H. (2009). The PHQ-8 as a measure of current depression in the general population. Journal of Affective Disorders, 114(1-3), 163-173. https://doi.org/10.1016/j.jad.2008.06.026"
+      },
+      TEST_CITATIONS["phq-gad"].references[3]
+    ]
   });
 
   function resolveKey(testId) {
-    var k = String(testId || "bf-es").toLowerCase();
-    if (k.indexOf("bf") !== -1 || k.indexOf("big") !== -1) return "bf-es";
-    if (k === "phq9" || k.indexOf("phq-9-only") !== -1 || k.indexOf("phq9-es") !== -1) return "phq9";
-    if (k === "gad7" || k.indexOf("gad-7-only") !== -1 || k.indexOf("gad7-es") !== -1) return "gad7";
-    if (k === "phq8" || k.indexOf("phq8") !== -1) return "phq8";
+    var k = String(testId || "bf-es").trim().toLowerCase();
+    var flat = k.replace(/[\s_-]+/g, "");
+    if (k.indexOf("bf") !== -1 || k.indexOf("big") !== -1 || k.indexOf("ipip") !== -1) return "bf-es";
+    if (flat === "phq8" || k.indexOf("phq8") !== -1 || k.indexOf("phq-8") !== -1) return "phq8";
+    if (flat === "phq9" || k === "phq-9" || k.indexOf("phq-9-only") !== -1 || k.indexOf("phq9-es") !== -1) return "phq9";
+    if (flat === "gad7" || k === "gad-7" || k.indexOf("gad-7-only") !== -1 || k.indexOf("gad7-es") !== -1) return "gad7";
     return "phq-gad";
   }
 
@@ -246,8 +265,16 @@
       (r.authors || []).forEach(function (a) { lines.push("AU  - " + a); });
       lines.push("PY  - " + r.year);
       lines.push("TI  - " + r.title);
-      if (r.journal) lines.push("JO  - " + r.journal);
+      if (r.journal) {
+        lines.push("T2  - " + r.journal);
+        lines.push("JO  - " + r.journal);
+      }
       if (r.publisher) lines.push("PB  - " + r.publisher);
+      if (r.type === "RPRT" && cfg.code) {
+        lines.push("M1  - " + cfg.code);
+        lines.push("ET  - " + cfg.version);
+        lines.push("LA  - es");
+      }
       if (r.volume) lines.push("VL  - " + r.volume);
       if (r.issue) lines.push("IS  - " + r.issue);
       if (r.pages) {
@@ -260,6 +287,51 @@
       lines.push("ER  - ");
       return lines.join("\r\n");
     }).join("\r\n\r\n") + "\r\n";
+  }
+
+  function braceAcronyms(str) {
+    return String(str || "").replace(/\b(BIVEC|BF-ES|IPIP-NEO-120|PHQ-9|PHQ-8|GAD-7|PHQ-ADS|OCEAN|Big Five|Five Factor Model)\b/g, "{$1}");
+  }
+
+  function buildBibtexFile(testId) {
+    var cfg = TEST_CITATIONS[resolveKey(testId)];
+    var refs = cfg.references.slice().sort(function (a, b) {
+      return a.sortKey.localeCompare(b.sortKey);
+    });
+    return refs.map(function (r) {
+      var entryType = r.type === "JOUR" ? "article" : "techreport";
+      var citeKey = (r.sortKey || "ref") + "_" + r.year + (r.type === "RPRT" ? "_" + cfg.code.toLowerCase().replace(/[^a-z0-9]/g, "") : "");
+      var fields = [
+        "  author  = {" + (r.authors || []).join(" and ") + "}",
+        "  year    = {" + r.year + "}",
+        "  title   = {" + braceAcronyms(r.title) + "}"
+      ];
+      if (r.journal) fields.push("  journal = {" + r.journal + "}");
+      if (r.type === "RPRT") {
+        fields.push("  institution = {{" + (r.publisher || "BIVEC Open Lab") + "}}");
+        if (cfg.code) fields.push("  number  = {" + cfg.code + "}");
+      }
+      if (r.volume) fields.push("  volume  = {" + r.volume + "}");
+      if (r.issue) fields.push("  number  = {" + r.issue + "}");
+      if (r.pages) fields.push("  pages   = {" + r.pages.replace("-", "--") + "}");
+      if (r.doi) fields.push("  doi     = {" + r.doi + "}");
+      if (r.url) fields.push("  url     = {" + r.url + "}");
+      return "@" + entryType + "{" + citeKey + ",\n" + fields.join(",\n") + "\n}";
+    }).join("\n\n") + "\n";
+  }
+
+  function downloadBibtex(testId) {
+    var key = resolveKey(testId);
+    var cfg = TEST_CITATIONS[key];
+    var bib = buildBibtexFile(key);
+    var blob = new Blob([bib], { type: "application/x-bibtex;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "BIVEC_" + cfg.code.replace(/[^A-Za-z0-9_-]/g, "") + "_APA7.bib";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
   }
 
   function downloadRis(testId) {
@@ -311,12 +383,15 @@
     } catch (e) {}
     var ta = document.createElement("textarea");
     ta.value = plain;
+    ta.setAttribute("readonly", "");
     ta.style.cssText = "position:fixed;opacity:0;left:-9999px;";
     document.body.appendChild(ta);
+    ta.focus();
     ta.select();
-    try { document.execCommand("copy"); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
     ta.remove();
-    return true;
+    return Boolean(ok);
   }
 
   var _injected = false;
@@ -383,7 +458,10 @@
       '<div class="bapa-foot">' +
         '<button type="button" id="bapaCopyOne" class="bapa-btn">Copiar esta sección</button>' +
         '<button type="button" id="bapaCopyAll" class="bapa-btn soft">Copiar los 3 bloques</button>' +
-        '<button type="button" id="bapaRisBtn" class="bapa-ris" style="display:none;">Descargar .RIS (Zotero / Mendeley)</button>' +
+        '<button type="button" id="bapaCopyBib" class="bapa-btn soft" style="display:none;">Copiar BibTeX</button>' +
+        '<button type="button" id="bapaCopyDoi" class="bapa-btn soft" style="display:none;">Copiar DOI</button>' +
+        '<button type="button" id="bapaBibDlBtn" class="bapa-ris" style="display:none;">.BIB</button>' +
+        '<button type="button" id="bapaRisBtn" class="bapa-ris" style="display:none;">.RIS (Zotero / Mendeley)</button>' +
       '</div>';
 
     document.body.appendChild(bg);
@@ -398,19 +476,40 @@
     });
 
     drw.querySelector("#bapaCopyOne").addEventListener("click", async function (e) {
+      var btn = e.currentTarget;
       var blk = getActiveBlock();
-      await copyRich(blk.html, blk.plain);
-      flashBtn(e.currentTarget, "Copiado ✓");
+      var ok = await copyRich(blk.html, blk.plain);
+      flashBtn(btn, ok ? "Copiado ✓" : "Copia manual (Ctrl+C)");
     });
 
     drw.querySelector("#bapaCopyAll").addEventListener("click", async function (e) {
+      var btn = e.currentTarget;
       var b1 = buildInstrumentBlock(_state.testId);
       var b2 = buildProcedureBlock(_state.testId, _state.stats);
       var b3 = buildReferencesBlock(_state.testId);
       var html = "<h4>Instrumento</h4>" + b1.html + "<h4>Procedimiento</h4>" + b2.html + "<h4>Referencias</h4>" + b3.html;
       var plain = "INSTRUMENTO\n" + b1.plain + "\n\nPROCEDIMIENTO\n" + b2.plain + "\n\nREFERENCIAS (APA 7)\n" + b3.plain;
-      await copyRich(html, plain);
-      flashBtn(e.currentTarget, "3 bloques copiados ✓");
+      var ok = await copyRich(html, plain);
+      flashBtn(btn, ok ? "3 bloques copiados ✓" : "Copia manual (Ctrl+C)");
+    });
+
+    drw.querySelector("#bapaCopyBib").addEventListener("click", async function (e) {
+      var btn = e.currentTarget;
+      var bib = buildBibtexFile(_state.testId);
+      var ok = await copyRich("<pre>" + bib + "</pre>", bib);
+      flashBtn(btn, ok ? "BibTeX copiado ✓" : "Copia manual");
+    });
+
+    drw.querySelector("#bapaCopyDoi").addEventListener("click", async function (e) {
+      var btn = e.currentTarget;
+      var cfg = TEST_CITATIONS[resolveKey(_state.testId)];
+      var target = cfg.doi ? ("https://doi.org/" + cfg.doi) : cfg.url;
+      var ok = await copyRich(target, target);
+      flashBtn(btn, ok ? (cfg.doi ? "DOI copiado ✓" : "URL copiada ✓") : "Copia manual");
+    });
+
+    drw.querySelector("#bapaBibDlBtn").addEventListener("click", function () {
+      downloadBibtex(_state.testId);
     });
 
     drw.querySelector("#bapaRisBtn").addEventListener("click", function () {
@@ -450,7 +549,14 @@
       b.setAttribute("aria-selected", active ? "true" : "false");
     });
     drw.querySelector("#bapaPreview").innerHTML = getActiveBlock().html;
-    drw.querySelector("#bapaRisBtn").style.display = _state.tab === "references" ? "inline-block" : "none";
+    var isRefs = _state.tab === "references";
+    drw.querySelector("#bapaCopyBib").style.display = isRefs ? "inline-flex" : "none";
+    var doiBtn = drw.querySelector("#bapaCopyDoi");
+    doiBtn.style.display = isRefs ? "inline-flex" : "none";
+    doiBtn.dataset.origTxt = cfg.doi ? "Copiar DOI" : "Copiar URL";
+    doiBtn.textContent = cfg.doi ? "Copiar DOI" : "Copiar URL";
+    drw.querySelector("#bapaBibDlBtn").style.display = isRefs ? "inline-block" : "none";
+    drw.querySelector("#bapaRisBtn").style.display = isRefs ? "inline-block" : "none";
   }
 
   var _bapaHistPushed = false;
@@ -511,6 +617,8 @@
     buildInstrumentBlock: buildInstrumentBlock,
     buildProcedureBlock: buildProcedureBlock,
     buildReferencesBlock: buildReferencesBlock,
+    buildBibtexFile: buildBibtexFile,
+    downloadBibtex: downloadBibtex,
     buildRisFile: buildRisFile,
     downloadRis: downloadRis,
     buildExcelRows: buildExcelRows,

@@ -1813,12 +1813,21 @@
         <button type="button" class="bvcc-btn primary-full" id="bvccDlPng" disabled>Descargar Imagen para Anexo (.png)</button>
         <button type="button" class="bvcc-btn soft" id="bvccDlDocx" disabled>Anexo listo en Word (.docx)</button>
         <button type="button" class="bvcc-btn soft" id="bvccDlPdf" disabled>Descargar PDF A4</button>
-        ${(!m.isTpl && m.qrVerifyUrl) ? `<a class="bvcc-btn soft primary-full" href="${esc(m.qrVerifyUrl)}" target="_blank" rel="noopener noreferrer">Abrir página de verificación oficial ↗</a>` : ""}
+        ${(!m.isTpl && m.qrVerifyUrl) ? `<button type="button" class="bvcc-btn soft" id="bvccCopyUrl">Copiar enlace /v/</button><a class="bvcc-btn soft" href="${esc(m.qrVerifyUrl)}" target="_blank" rel="noopener noreferrer">Abrir verificación ↗</a>` : ""}
       </div>
     `;
     bg.classList.add("open");
     pushConsentHist();
     document.getElementById("bvccClose").onclick = () => closeModal(false);
+    const copyUrlBtn1 = document.getElementById("bvccCopyUrl");
+    if (copyUrlBtn1 && m.qrVerifyUrl) {
+      copyUrlBtn1.onclick = () => {
+        if (window.BivecCopy) window.BivecCopy(m.qrVerifyUrl, copyUrlBtn1, "✓ Enlace copiado");
+        else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(m.qrVerifyUrl).then(() => { copyUrlBtn1.textContent = "✓ Enlace copiado"; setTimeout(() => { copyUrlBtn1.textContent = "Copiar enlace /v/"; }, 1800); });
+        }
+      };
+    }
     bg.onclick = ev => { if (ev.target === bg) closeModal(false); };
 
     try {
@@ -1907,12 +1916,22 @@
         <button type="button" class="bvcc-btn primary-full" id="bvccV2Png" disabled>Descargar Imagen para Anexo (.png)</button>
         <button type="button" class="bvcc-btn soft" id="bvccV2Docx" disabled>Anexo listo en Word (.docx)</button>
         <button type="button" class="bvcc-btn soft" id="bvccV2Pdf" disabled>Descargar PDF A4</button>
-        <a class="bvcc-btn soft primary-full" href="${esc(m.qrVerifyUrl)}" target="_blank" rel="noopener noreferrer">Abrir página de verificación oficial ↗</a>
+        <button type="button" class="bvcc-btn soft" id="bvccV2CopyUrl">Copiar enlace /v/</button>
+        <a class="bvcc-btn soft" href="${esc(m.qrVerifyUrl)}" target="_blank" rel="noopener noreferrer">Abrir verificación ↗</a>
       </div>
     `;
     bg.classList.add("open");
     pushConsentHist();
     document.getElementById("bvccClose").onclick = () => closeModal(false);
+    const copyUrlBtn2 = document.getElementById("bvccV2CopyUrl");
+    if (copyUrlBtn2 && m.qrVerifyUrl) {
+      copyUrlBtn2.onclick = () => {
+        if (window.BivecCopy) window.BivecCopy(m.qrVerifyUrl, copyUrlBtn2, "✓ Enlace copiado");
+        else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(m.qrVerifyUrl).then(() => { copyUrlBtn2.textContent = "✓ Enlace copiado"; setTimeout(() => { copyUrlBtn2.textContent = "Copiar enlace /v/"; }, 1800); });
+        }
+      };
+    }
     bg.onclick = ev => { if (ev.target === bg) closeModal(false); };
 
     try {

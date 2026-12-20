@@ -149,9 +149,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u1" />
-  <script src="/shared/bivec-chrome.js?v=20261221u1" defer></script>
-  <script src="/shared/bivec-docx-apa7.js?v=20261220v2" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u2" />
+  <script src="/shared/bivec-chrome.js?v=20261221u2" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261221u2" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -443,8 +443,8 @@
 
       <div class="btn-row">
         <button type="button" class="btn" onclick="downloadNormDocx()">Descargar Word APA 7 (.docx) ↓</button>
-        <button type="button" class="btn btn-soft" onclick="copyNormApa()">Copiar texto APA 7</button>
-        <button type="button" class="btn btn-soft" onclick="copyNormTsv()">Copiar baremo (Word/Excel)</button>
+        <button type="button" class="btn btn-soft" onclick="copyNormApa(this)">Copiar texto APA 7</button>
+        <button type="button" class="btn btn-soft" onclick="copyNormTsv(this)">Copiar baremo (Word/Excel)</button>
         <button type="button" class="btn btn-soft" onclick="downloadNormTableCsv()">Descargar baremo (.csv) ↓</button>
         <button type="button" class="btn btn-soft" onclick="downloadScoredCasesCsv()">Descargar casos clasificados (.csv) ↓</button>
         <span id="bStatus" class="st-msg" role="status"></span>
@@ -809,20 +809,23 @@ function showBStatus(msg) {
   setTimeout(function () { el.textContent = ""; }, 2500);
 }
 
-function copyNormApa() {
+function copyNormApa(btn) {
   var txt = document.getElementById("apaNormOut").textContent;
-  if (txt && navigator.clipboard && navigator.clipboard.writeText) {
+  if (!txt) return;
+  if (window.BivecCopy) window.BivecCopy(txt, btn, "✓ Copiado", function (ok) { if (ok) showBStatus("✓ Texto APA 7 copiado"); });
+  else if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(txt).then(function () { showBStatus("✓ Texto APA 7 copiado"); });
   }
 }
 
-function copyNormTsv() {
+function copyNormTsv(btn) {
   if (!_lastNormState) return;
   var tsv = "Puntaje\tPercentil\tZ\tT\tEstanino\tNivel\n"
     + _lastNormState.normRows.map(function (r) {
       return [r.x, fmt1(r.pc), fmt2(r.z), fmt1(r.t), r.stanine, r.level].join("\t");
     }).join("\n");
-  if (navigator.clipboard && navigator.clipboard.writeText) {
+  if (window.BivecCopy) window.BivecCopy(tsv, btn, "✓ Copiado", function (ok) { if (ok) showBStatus("✓ Baremo copiado para Word/Excel"); });
+  else if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(tsv).then(function () { showBStatus("✓ Baremo copiado para Word/Excel"); });
   }
 }

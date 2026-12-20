@@ -162,8 +162,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u1" />
-  <script src="/shared/bivec-chrome.js?v=20261221u1" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u2" />
+  <script src="/shared/bivec-chrome.js?v=20261221u2" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -236,6 +236,7 @@
     .status-msg { font-size:0.8rem; color:var(--ok); font-weight:600; }
     @media (max-width:760px) { .calc-grid { grid-template-columns:1fr; } .cross-grid { grid-template-columns:1fr; } }
   </style>
+  <script src="/shared/bivec-docx-apa7.js?v=20261221u2" defer></script>
 </head>
 <body data-bvc-tool="1">
 <!-- BIVEC:HEADER:START -->
@@ -475,7 +476,8 @@
 
       <div id="apaOut" class="apa-box"></div>
       <div class="btn-row">
-        <button type="button" class="btn" onclick="copyApa()">Copiar párrafo APA 7</button>
+        <button type="button" class="btn" onclick="copyApa(this)">Copiar párrafo APA 7</button>
+        <button type="button" class="btn btn-soft" onclick="exportSampleDocx()">Descargar Word APA 7 (.docx) ↓</button>
         <a class="btn btn-soft" href="/tesis/">Generador CEISH y referencias →</a>
         <span id="copySt" class="status-msg" role="status"></span>
       </div>
@@ -569,6 +571,7 @@ function setPopType(t, btn) {
   document.getElementById("fieldPopN").style.display = (t === "finite") ? "block" : "none";
   recalc();
 }
+var _lastSampleRes = null;
 function recalc() {
   var rawN = String(document.getElementById("inN").value || "400").trim();
   var cleanN = rawN.replace(/[.\s,](?=\d{3}(?:\b|\D))/g, "").replace(/[^\d]/g, "");
@@ -614,6 +617,15 @@ function recalc() {
     + "\n\nReferencias:\nCochran, W. G. (1977). Sampling techniques (3rd ed.). John Wiley & Sons.\nHernández-Sampieri, R., & Mendoza, C. (2018). Metodología de la investigación: Las rutas cuantitativa, cualitativa y mixta. McGraw-Hill.";
   document.getElementById("apaOut").textContent = apa;
 
+  _lastSampleRes = {
+    popType: _popType, N: N, Z: Z, confPct: confPct, ePct: ePct, p: p, lossPct: Math.round(loss * 100),
+    nBase: nBase, nFinal: nFinal, cappedAtN: cappedAtN,
+    narrative: "El tamaño muestral se determinó mediante la fórmula de Cochran (1977; cf. Hernández-Sampieri y Mendoza, 2018) para " + popTxt
+      + ", asumiendo un nivel de confianza del " + confPct + " % (Z = " + Z.toString().replace(".", ",")
+      + "), un margen de error máximo del " + ePct + " % y una proporción esperada de p = " + (p.toFixed(2).replace(".", ","))
+      + " (" + pPct + " %), obteniendo un mínimo de n = " + nBase.toLocaleString("es-ES") + " participantes." + lossTxt
+  };
+
   var bridge = document.getElementById("bivecBridge");
   if (nFinal <= 200) {
     bridge.innerHTML = "<strong>Tu muestra (n = " + nFinal.toLocaleString("es-ES") + ") entra 100 % gratis en BIVEC</strong>"
@@ -625,15 +637,48 @@ function recalc() {
       + "<br><a href=\"/instituciones/#planes\">Ver planes y capacidades →</a>";
   }
 }
-function copyApa() {
+function copyApa(btn) {
   var txt = document.getElementById("apaOut").textContent;
   var st = document.getElementById("copySt");
-  if (navigator.clipboard && navigator.clipboard.writeText) {
+  if (window.BivecCopy) {
+    window.BivecCopy(txt, btn, "✓ Copiado", function (ok) {
+      if (st) { st.textContent = ok ? "✓ Copiado" : "Selecciona y copia manualmente"; setTimeout(function () { st.textContent = ""; }, 2200); }
+    });
+  } else if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(txt).then(function () {
-      st.textContent = "✓ Copiado";
-      setTimeout(function () { st.textContent = ""; }, 2200);
+      if (st) { st.textContent = "✓ Copiado"; setTimeout(function () { st.textContent = ""; }, 2200); }
     });
   }
+}
+function exportSampleDocx() {
+  if (!_lastSampleRes) recalc();
+  if (!window.BivecDocxApa7 || !window.BivecDocxApa7.downloadTableDocx) return;
+  var r = _lastSampleRes;
+  var rows = [
+    ["Tipo de población", r.popType === "finite" ? "Finita (N = " + r.N.toLocaleString("es-ES") + ")" : "Infinita / desconocida"],
+    ["Nivel de confianza (1 − α)", r.confPct + " % (Z = " + r.Z.toString().replace(".", ",") + ")"],
+    ["Margen de error máximo (e)", r.ePct + " %"],
+    ["Proporción esperada (p)", r.p.toFixed(2).replace(".", ",") + " (q = " + (1 - r.p).toFixed(2).replace(".", ",") + ")"],
+    ["Tamaño muestral mínimo (n)", String(r.nBase.toLocaleString("es-ES"))],
+    ["Ajuste por pérdida / no respuesta", r.lossPct > 0 ? ("+" + r.lossPct + " %" + (r.cappedAtN ? " (tope censo N)" : "")) : "0 % (sin ajuste)"],
+    ["Meta muestral final recomendada", String(r.nFinal.toLocaleString("es-ES")) + " participantes"]
+  ];
+  window.BivecDocxApa7.downloadTableDocx({
+    filename: "BIVEC_Tamano_Muestral_Cochran_APA7.docx",
+    tableNumber: "Tabla 1",
+    tableTitle: "Parámetros y cálculo del tamaño muestral (fórmula de Cochran)",
+    headers: ["Parámetro estadístico", "Valor aplicado"],
+    rows: rows,
+    alignments: ["left", "right"],
+    note: "Cálculo realizado mediante la fórmula de Cochran (1977) con redondeo al entero superior para garantizar la precisión declarada.",
+    paragraphs: [r.narrative],
+    references: [
+      "Cochran, W. G. (1977). *Sampling techniques* (3rd ed.). John Wiley & Sons.",
+      "Hernández-Sampieri, R., & Mendoza, C. (2018). *Metodología de la investigación: Las rutas cuantitativa, cualitativa y mixta*. McGraw-Hill."
+    ],
+    toolSlug: "tamano-muestral-tesis",
+    toolUrl: "https://somosbivec.com/herramientas/tamano-muestral-tesis/"
+  });
 }
 (function applyUrlParams() {
   try {

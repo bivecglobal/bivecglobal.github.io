@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Pacto de Permanencia Abierta y Llave Pública | BIVEC</title>
-  <meta name="description" content="Garantías verificables de permanencia científica de BIVEC Open Lab: licencias irrevocables, archivo perpetuo en Zenodo (CERN) y Software Heritage (UNESCO), llave pública ECDSA y anclajes Merkle diarios." />
+  <meta name="description" content="Garantías verificables de permanencia científica de BIVEC Open Lab: licencias abiertas irrevocables, registro multi-DOI en Zenodo (CERN), citación APA 7/BibTeX/RIS por artefacto y llave pública ECDSA P-256." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://somosbivec.com/permanencia/" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
@@ -48,8 +48,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u1" />
-  <script src="/shared/bivec-chrome.js?v=20261221u1" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u2" />
+  <script src="/shared/bivec-chrome.js?v=20261221u2" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--brand:#142B47;--ok:#0F766E;--line:#E2E8F0;--font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -63,12 +63,25 @@
     .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.4rem;margin-bottom:1rem}
     .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-bottom:1rem}
     pre,code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.81rem;background:#F1F5F9;border-radius:8px}
-    pre{padding:.9rem;overflow-x:auto;border:1px solid var(--line);margin:.5rem 0 0}
-    code{padding:.12rem .35rem}
-    table{width:100%;border-collapse:collapse;font-size:.87rem}
-    th,td{padding:.55rem .5rem;border-bottom:1px solid var(--line);text-align:left}
-    th{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.03em}
-    .btn{display:inline-flex;align-items:center;gap:.4rem;padding:.52rem .9rem;border-radius:9px;background:var(--brand);color:#fff;font-size:.84rem;font-weight:600;text-decoration:none;border:none;cursor:pointer}
+    pre{padding:.9rem;overflow-x:auto;border:1px solid var(--line);margin:.5rem 0 0;max-width:100%}
+    pre.wrap-pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;line-height:1.55;font-family:var(--font);font-size:.87rem;background:#F8FAFC;color:var(--ink)}
+    pre.bib-pre{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;line-height:1.48;font-size:.78rem;background:#0F172A;color:#E2E8F0;border-color:#1E293B}
+    code{padding:.12rem .35rem;overflow-wrap:anywhere}
+    .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:.6rem 0 0}
+    table{width:100%;border-collapse:collapse;font-size:.85rem}
+    th,td{padding:.55rem .6rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+    tr:last-child td{border-bottom:none}
+    th{background:#F8FAFC;color:var(--muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.03em}
+    .tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0 .75rem}
+    .tab{appearance:none;border:1px solid #CBD5E1;background:#FFFFFF;color:var(--muted);padding:.44rem .78rem;border-radius:9px;font:inherit;font-size:.81rem;font-weight:600;cursor:pointer;transition:all .14s}
+    .tab:hover{border-color:var(--brand);color:var(--brand)}
+    .tab.active{background:var(--brand);border-color:var(--brand);color:#FFFFFF}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:38px;padding:.45rem .88rem;border-radius:9px;background:var(--brand);color:#fff;font-size:.83rem;font-weight:600;text-decoration:none;border:1px solid var(--brand);cursor:pointer}
+    .btn:hover{background:#0D1E33}
+    .btn-soft{background:#FFFFFF;color:var(--brand);border:1px solid #CBD5E1}
+    .btn-soft:hover{background:#F8FAFC;border-color:var(--brand)}
+    .btn-xs{min-height:30px;padding:.24rem .6rem;font-size:.74rem;border-radius:7px}
+    .cite-lbl{font-size:.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:.8rem 0 .25rem}
   </style>
 </head>
 <body>
@@ -259,31 +272,61 @@
     </article>
 
     <article class="card">
-      <h2>2. Triángulo Inmortal de Archivo</h2>
-      <p style="font-size:.89rem;color:var(--muted);margin:0;">Cada versión congelada se replica automáticamente en infraestructuras públicas científicas:</p>
-      <ul style="font-size:.87rem;padding-left:1.15rem;margin:.55rem 0 0;color:#334155;">
-        <li><strong>Código fuente:</strong> <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer">GitHub (bivecglobal)</a></li>
-        <li><strong>DOI Permanente (CERN):</strong> <a href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener noreferrer">doi.org/10.5281/zenodo.25072172</a></li>
-        <li><strong>Código perpetuo (UNESCO):</strong> Software Heritage (SWHID criptográfico)</li>
-        <li><strong>Datasets abiertos:</strong> <a href="https://huggingface.co/datasets/bivec/open-norms-es" target="_blank" rel="noopener noreferrer">Hugging Face Open Norms</a></li>
+      <h2>2. Registro Multi-DOI y Repositorios Públicos</h2>
+      <p style="font-size:.89rem;color:var(--muted);margin:0;">Según estándares <strong>DataCite 4.5</strong> y <strong>FORCE11</strong>, cada obra intelectual distinta lleva su propio identificador persistente (nunca se reutiliza el DOI de un manual sobre otro instrumento o software):</p>
+      <ul style="font-size:.85rem;padding-left:1.15rem;margin:.55rem 0 0;color:#334155;">
+        <li><strong>Manual Big Five (BF-ES v1.3.0):</strong> <a href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">10.5281/zenodo.25072172</a> <span style="color:var(--muted);">(Concept DOI: 25072171)</span></li>
+        <li><strong>Preprint Piloto EMP-01 (N = 277):</strong> <a href="https://doi.org/10.5281/zenodo.24758894" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">10.5281/zenodo.24758894</a> <span style="color:var(--muted);">(Concept DOI: 24615508)</span></li>
+        <li><strong>Código fuente abierto (MIT + CITATION.cff):</strong> <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">GitHub (bivecglobal)</a></li>
+        <li><strong>Datasets abiertos (Croissant 1.0):</strong> <a href="/en/datasets/" style="text-decoration:underline;">somosbivec.com/en/datasets/</a> · <a href="https://huggingface.co/datasets/bivec/open-norms-es" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">Hugging Face</a></li>
       </ul>
     </article>
   </div>
 
   <section class="card">
-    <h2>3. Cita Maestra Única (APA 7 y BibTeX)</h2>
-    <p style="font-size:.88rem;color:var(--muted);margin:0 0 .5rem;">Utiliza esta referencia unificada cuando reportes resultados obtenidos con las herramientas estadísticas o instrumentos abiertos de BIVEC Open Lab:</p>
-    <pre id="masterCite">Imbaquingo Castro, J. A. (2026). BIVEC Open Lab: Infraestructura abierta de psicometría y estadística computacional en español (v1.5) [Software]. BIVEC Open Lab. https://doi.org/10.5281/zenodo.25072172</pre>
-    <div style="margin-top:.65rem;display:flex;gap:.5rem;flex-wrap:wrap;">
-      <button type="button" class="btn" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('masterCite').textContent)">Copiar cita APA 7</button>
-      <a class="btn" style="background:#FFFFFF;color:var(--brand);border:1px solid #CBD5E1;" href="/v/">Abrir verificador oficial (/v/) →</a>
+    <h2>3. Citas Oficiales por Artefacto (APA 7, BibTeX, .bib y .ris)</h2>
+    <p style="font-size:.88rem;color:var(--muted);margin:0 0 .45rem;">Selecciona exactamente el recurso de BIVEC que utilizaste en tu tesis, artículo o informe para copiar su referencia verificada sin mezclar DOIs:</p>
+
+    <div class="tabs" role="tablist" aria-label="Selector de artefacto a citar">
+      <button type="button" class="tab active" data-art="platform" onclick="selectCiteArt('platform', this)">Plataforma y Calculadoras (v1.5)</button>
+      <button type="button" class="tab" data-art="bfes" onclick="selectCiteArt('bfes', this)">Manual Big Five (BF-ES v1.3.0)</button>
+      <button type="button" class="tab" data-art="phqgad" onclick="selectCiteArt('phqgad', this)">Manual PHQ-9 / GAD-7 (v1.0)</button>
+      <button type="button" class="tab" data-art="datasets" onclick="selectCiteArt('datasets', this)">Datasets Open Norms</button>
+    </div>
+
+    <div id="artScopeNote" style="font-size:.8rem;color:var(--muted);margin-bottom:.35rem;"></div>
+    <div class="cite-lbl">Referencia APA 7</div>
+    <pre id="masterCite" class="wrap-pre"></pre>
+    <div class="cite-lbl">BibTeX (LaTeX / Overleaf / Zotero)</div>
+    <pre id="bibtexCite" class="bib-pre"></pre>
+
+    <div style="margin-top:.75rem;display:flex;gap:.5rem;flex-wrap:wrap;">
+      <button type="button" class="btn" onclick="copyCurrentApa(this)">Copiar APA 7</button>
+      <button type="button" class="btn btn-soft" onclick="copyCurrentBib(this)">Copiar BibTeX</button>
+      <button type="button" id="btnCopyDoi" class="btn btn-soft" onclick="copyCurrentDoi(this)">Copiar identificador</button>
+      <button type="button" class="btn btn-soft" onclick="downloadCurrentBib()">Descargar .bib ↓</button>
+      <button type="button" class="btn btn-soft" onclick="downloadCurrentRis()">Descargar .ris ↓</button>
+      <a class="btn btn-soft" href="/v/">Abrir verificador oficial (/v/) →</a>
+    </div>
+
+    <div class="tbl-wrap" style="margin-top:1.1rem;">
+      <table>
+        <thead><tr><th>Artefacto</th><th>Versión</th><th>Licencia</th><th>Identificador persistente</th><th>Acción</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Manual Big Five (BF-ES · BIVEC-MT-01)</strong></td><td>v1.3.0</td><td>CC BY-SA 4.0</td><td><a href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">10.5281/zenodo.25072172</a></td><td><button type="button" class="btn btn-soft btn-xs" onclick="BivecCopy('https://doi.org/10.5281/zenodo.25072172', this)">Copiar DOI</button></td></tr>
+          <tr><td><strong>Preprint Piloto EMP-01 (N = 277)</strong></td><td>v1.0</td><td>CC BY 4.0</td><td><a href="https://doi.org/10.5281/zenodo.24758894" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">10.5281/zenodo.24758894</a></td><td><button type="button" class="btn btn-soft btn-xs" onclick="BivecCopy('https://doi.org/10.5281/zenodo.24758894', this)">Copiar DOI</button></td></tr>
+          <tr><td><strong>Manual PHQ-9 / PHQ-8 / GAD-7 (BIVEC-MT-02)</strong></td><td>v1.0</td><td>CC BY 4.0</td><td>URL canónica (DOI Zenodo independiente en preparación)</td><td><button type="button" class="btn btn-soft btn-xs" onclick="BivecCopy('https://somosbivec.com/phq-gad/', this)">Copiar URL</button></td></tr>
+          <tr><td><strong>Plataforma y 8 Calculadoras APA 7</strong></td><td>v1.5.0</td><td>MIT</td><td>GitHub + CITATION.cff (DOI Zenodo de software en preparación)</td><td><button type="button" class="btn btn-soft btn-xs" onclick="BivecCopy('https://somosbivec.com/', this)">Copiar URL</button></td></tr>
+          <tr><td><strong>Datasets Open Norms ES (Croissant 1.0)</strong></td><td>v1.0.0</td><td>CC BY 4.0 / BY-SA 4.0</td><td><code>somosbivec.com/en/datasets/</code> + Hugging Face</td><td><button type="button" class="btn btn-soft btn-xs" onclick="BivecCopy('https://somosbivec.com/en/datasets/', this)">Copiar URL</button></td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
   <section class="card">
     <h2>4. Llave Pública Oficial (ECDSA P-256) y Anclajes Merkle Diarios</h2>
-    <p style="font-size:.88rem;color:var(--muted);margin:0 0 .5rem;">Cualquier auditor externo puede verificar las constancias QR de BIVEC de forma completamente offline utilizando esta llave pública (también publicada en <a href="/.well-known/bivec-pubkey.json">/.well-known/bivec-pubkey.json</a> y <a href="https://api.somosbivec.com/.well-known/bivec-pubkey.json" target="_blank" rel="noopener noreferrer">api.somosbivec.com/.well-known/bivec-pubkey.json</a>):</p>
-    <pre>{
+    <p style="font-size:.88rem;color:var(--muted);margin:0 0 .5rem;">Cualquier auditor externo puede verificar las constancias QR de BIVEC de forma completamente offline utilizando esta llave pública (también publicada en <a href="/.well-known/bivec-pubkey.json" style="text-decoration:underline;">/.well-known/bivec-pubkey.json</a> y <a href="https://api.somosbivec.com/.well-known/bivec-pubkey.json" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">api.somosbivec.com/.well-known/bivec-pubkey.json</a>):</p>
+    <pre id="pubkeyPre" style="white-space:pre-wrap;overflow-wrap:anywhere;">{
   "kid": "bivec-es256-2026-v1",
   "alg": "ES256",
   "crv": "P-256",
@@ -295,6 +338,10 @@
     "ext": true
   }
 }</pre>
+    <div style="margin-top:.65rem;display:flex;gap:.5rem;flex-wrap:wrap;">
+      <button type="button" class="btn btn-soft" onclick="BivecCopy(document.getElementById('pubkeyPre').textContent, this, '✓ Llave copiada')">Copiar llave pública (JWK)</button>
+      <a class="btn btn-soft" href="/.well-known/bivec-pubkey.json" target="_blank" rel="noopener noreferrer">Abrir JSON oficial ↗</a>
+    </div>
     <h3 style="font-size:.96rem;margin:1.15rem 0 .45rem;">Últimos anclajes criptográficos diarios (Árbol Merkle · 0 PII)</h3>
     <div id="anchorsBox" style="font-size:.85rem;color:var(--muted);">Cargando registro público de anclajes diarios...</div>
   </section>
@@ -340,14 +387,13 @@
         <a href="/colaborar/">Auditor Excel y colaborar</a>
         <a href="/impacto/">Impacto abierto</a>
         <a href="/v/">Verificador de constancias</a>
-        <a href="/v/">Verificador criptográfico</a>
-        <a href="/permanencia/">Pacto de permanencia</a>
       </div>
 
       <div class="bvc-ftr-col">
         <h4>Laboratorio</h4>
         <a href="/nosotros/">Acerca de nosotros</a>
         <a href="/privacidad/">Privacidad</a>
+        <a href="/permanencia/">Pacto de permanencia</a>
         <a href="/terminos/">Términos y reembolsos</a>
         <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub ↗</span></a>
         <a href="https://zenodo.org/communities/psicometria-abierta" target="_blank" rel="noopener noreferrer">Zenodo ↗</a>
@@ -363,23 +409,114 @@
 <!-- BIVEC:FOOTER:END -->
 
 <script>
-fetch("https://api.somosbivec.com/api/notary/anchors")
-  .then(function (r) { return r.json(); })
-  .then(function (d) {
-    var box = document.getElementById("anchorsBox");
-    var list = (d && d.anchors) || [];
-    if (!list.length) {
-      box.innerHTML = "El cron diario automático (03:15 UTC) publicará la primera raíz Merkle diaria de protocolos anónimos en el próximo cierre UTC.";
-      return;
+(function () {
+  var ARTIFACTS = {
+    platform: {
+      note: "Usa esta cita cuando emplees las 8 calculadoras APA 7, el verificador (/v/) o la infraestructura web general de BIVEC Open Lab.",
+      apa: "Imbaquingo Castro, J. A. (2026). BIVEC Open Lab: Infraestructura abierta de psicometría y estadística computacional en español (Versión 1.5.0) [Software web]. BIVEC Open Lab. https://somosbivec.com/",
+      idLabel: "Copiar URL canónica",
+      idValue: "https://somosbivec.com/",
+      fileBase: "BIVEC_Open_Lab_Software_v1.5",
+      bibtex: "@software{imbaquingo_castro_2026_bivec_platform,\n  author    = {Imbaquingo Castro, Jaime Alexander},\n  title     = {{BIVEC} Open Lab: Infraestructura abierta de psicometría y estadística computacional en español},\n  version   = {1.5.0},\n  year      = {2026},\n  publisher = {{BIVEC} Open Lab},\n  url       = {https://somosbivec.com/}\n}",
+      ris: "TY  - COMP\r\nAU  - Imbaquingo Castro, Jaime Alexander\r\nPY  - 2026\r\nTI  - BIVEC Open Lab: Infraestructura abierta de psicometría y estadística computacional en español\r\nET  - 1.5.0\r\nPB  - BIVEC Open Lab\r\nLA  - es\r\nUR  - https://somosbivec.com/\r\nER  - \r\n"
+    },
+    bfes: {
+      note: "DOI verificado en Zenodo (CERN) exclusivo del Manual Técnico Big Five BF-ES v1.3.0 (Concept DOI para todas las versiones: 10.5281/zenodo.25072171). Co-citar siempre a Goldberg et al. (2006) y Johnson (2014).",
+      apa: "Imbaquingo Castro, J. A. (2026). Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante (Versión 1.3.0, pp. 1–39). BIVEC Open Lab. https://doi.org/10.5281/zenodo.25072172",
+      idLabel: "Copiar DOI Zenodo",
+      idValue: "https://doi.org/10.5281/zenodo.25072172",
+      fileBase: "BIVEC_Manual_BigFive_BFES_v1.3",
+      bibtex: "@techreport{imbaquingo_castro_2026_bfes,\n  author      = {Imbaquingo Castro, Jaime Alexander},\n  title       = {Test de Personalidad {Big Five} ({BF-ES}): Manual del Cuestionario de los Cinco Factores (30 Facetas · {IPIP-NEO-120}). Edición Hispanohablante},\n  institution = {{BIVEC} Open Lab},\n  number      = {BIVEC-MT-01},\n  version     = {1.3.0},\n  year        = {2026},\n  doi         = {10.5281/zenodo.25072172},\n  url         = {https://doi.org/10.5281/zenodo.25072172}\n}",
+      ris: "TY  - RPRT\r\nAU  - Imbaquingo Castro, Jaime Alexander\r\nPY  - 2026\r\nTI  - Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante\r\nM1  - BIVEC-MT-01\r\nET  - 1.3.0\r\nPB  - BIVEC Open Lab\r\nLA  - es\r\nDO  - 10.5281/zenodo.25072172\r\nUR  - https://doi.org/10.5281/zenodo.25072172\r\nER  - \r\n"
+    },
+    phqgad: {
+      note: "Guía clínica y baremos hispanos de PHQ-9, PHQ-8, GAD-7 y PHQ-ADS (N = 275.908). Co-citar siempre a Kroenke et al. (2001, 2009, 2016) y Spitzer et al. (2006).",
+      apa: "Imbaquingo Castro, J. A. (2026). Escalas de Depresión y Ansiedad en Español (PHQ-9, PHQ-8, GAD-7 y PHQ-ADS): Guía Clínica, Baremos Hispanos (N = 275.908) y Protocolo de Seguimiento (BIVEC-MT-02, Versión 1.0, pp. 1–37). BIVEC Open Lab. https://somosbivec.com/phq-gad/",
+      idLabel: "Copiar URL canónica",
+      idValue: "https://somosbivec.com/phq-gad/",
+      fileBase: "BIVEC_Manual_PHQ9_GAD7_v1.0",
+      bibtex: "@techreport{imbaquingo_castro_2026_phqgad,\n  author      = {Imbaquingo Castro, Jaime Alexander},\n  title       = {Escalas de Depresión y Ansiedad en Español ({PHQ-9}, {PHQ-8}, {GAD-7} y {PHQ-ADS}): Guía Clínica, Baremos Hispanos ({N} = 275.908) y Protocolo de Seguimiento},\n  institution = {{BIVEC} Open Lab},\n  number      = {BIVEC-MT-02},\n  version     = {1.0},\n  year        = {2026},\n  url         = {https://somosbivec.com/phq-gad/}\n}",
+      ris: "TY  - RPRT\r\nAU  - Imbaquingo Castro, Jaime Alexander\r\nPY  - 2026\r\nTI  - Escalas de Depresión y Ansiedad en Español (PHQ-9, PHQ-8, GAD-7 y PHQ-ADS): Guía Clínica, Baremos Hispanos (N = 275.908) y Protocolo de Seguimiento\r\nM1  - BIVEC-MT-02\r\nET  - 1.0\r\nPB  - BIVEC Open Lab\r\nLA  - es\r\nUR  - https://somosbivec.com/phq-gad/\r\nER  - \r\n"
+    },
+    datasets: {
+      note: "Tablas normativas agregadas 0 PII con metadatos MLCommons Croissant 1.0 (open_norms_es.csv bajo CC BY 4.0; bf_es_norm_summary.csv bajo CC BY-SA 4.0).",
+      apa: "Imbaquingo Castro, J. A. (2026). Open Spanish Psychometric Reference Norms: PHQ-9, PHQ-8, GAD-7, PHQ-ADS (N = 275,908) and Big Five BF-ES (N = 2,518) (Versión 1.0.0) [Conjunto de datos]. BIVEC Open Lab. https://somosbivec.com/en/datasets/",
+      idLabel: "Copiar URL dataset",
+      idValue: "https://somosbivec.com/en/datasets/",
+      fileBase: "BIVEC_Open_Norms_Datasets_v1.0",
+      bibtex: "@dataset{imbaquingo_castro_2026_open_norms,\n  author    = {Imbaquingo Castro, Jaime Alexander},\n  title     = {Open Spanish Psychometric Reference Norms: {PHQ-9}, {PHQ-8}, {GAD-7}, {PHQ-ADS} ({N} = 275,908) and {Big Five} {BF-ES} ({N} = 2,518)},\n  version   = {1.0.0},\n  year      = {2026},\n  publisher = {{BIVEC} Open Lab},\n  url       = {https://somosbivec.com/en/datasets/}\n}",
+      ris: "TY  - DATA\r\nAU  - Imbaquingo Castro, Jaime Alexander\r\nPY  - 2026\r\nTI  - Open Spanish Psychometric Reference Norms: PHQ-9, PHQ-8, GAD-7, PHQ-ADS (N = 275,908) and Big Five BF-ES (N = 2,518)\r\nET  - 1.0.0\r\nPB  - BIVEC Open Lab\r\nLA  - es\r\nUR  - https://somosbivec.com/en/datasets/\r\nER  - \r\n"
     }
-    box.innerHTML = "<table><thead><tr><th>Día UTC</th><th>Protocolos sellados</th><th>Raíz Merkle (SHA-256)</th></tr></thead><tbody>" +
-      list.slice(0, 10).map(function (a) {
-        return "<tr><td><strong>" + a.utc_day + "</strong></td><td>" + a.leaf_count + "</td><td><code>" + String(a.merkle_root || "").slice(0, 32) + "…</code></td></tr>";
-      }).join("") + "</tbody></table>";
-  })
-  .catch(function () {
-    document.getElementById("anchorsBox").textContent = "Registro disponible en https://api.somosbivec.com/api/notary/anchors";
-  });
+  };
+  var CUR_ART = "platform";
+
+  window.selectCiteArt = function (key, btn) {
+    var art = ARTIFACTS[key] || ARTIFACTS.platform;
+    CUR_ART = key in ARTIFACTS ? key : "platform";
+    document.querySelectorAll(".tab[data-art]").forEach(function (b) {
+      b.classList.toggle("active", b === btn || b.getAttribute("data-art") === CUR_ART);
+    });
+    document.getElementById("artScopeNote").textContent = art.note;
+    document.getElementById("masterCite").textContent = art.apa;
+    document.getElementById("bibtexCite").textContent = art.bibtex;
+    var doiBtn = document.getElementById("btnCopyDoi");
+    if (doiBtn) {
+      doiBtn.dataset.bvcOrigText = art.idLabel;
+      doiBtn.textContent = art.idLabel;
+    }
+  };
+  window.copyCurrentApa = function (btn) {
+    var art = ARTIFACTS[CUR_ART];
+    if (window.BivecCopy) window.BivecCopy(art.apa, btn, "✓ APA 7 copiado");
+  };
+  window.copyCurrentBib = function (btn) {
+    var art = ARTIFACTS[CUR_ART];
+    if (window.BivecCopy) window.BivecCopy(art.bibtex, btn, "✓ BibTeX copiado");
+  };
+  window.copyCurrentDoi = function (btn) {
+    var art = ARTIFACTS[CUR_ART];
+    if (window.BivecCopy) window.BivecCopy(art.idValue, btn, "✓ Copiado");
+  };
+  function dlText(filename, content, mime) {
+    var blob = new Blob([content], { type: mime });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+  window.downloadCurrentBib = function () {
+    var art = ARTIFACTS[CUR_ART];
+    dlText(art.fileBase + ".bib", art.bibtex + "\n", "application/x-bibtex;charset=utf-8");
+  };
+  window.downloadCurrentRis = function () {
+    var art = ARTIFACTS[CUR_ART];
+    dlText(art.fileBase + ".ris", art.ris, "application/x-research-info-systems;charset=utf-8");
+  };
+
+  window.selectCiteArt("platform");
+
+  fetch("https://api.somosbivec.com/api/notary/anchors")
+    .then(function (r) { return r.json(); })
+    .then(function (d) {
+      var box = document.getElementById("anchorsBox");
+      var list = (d && d.anchors) || [];
+      if (!list.length) {
+        box.innerHTML = "Aún no hay cierres diarios publicados en esta instancia. El cron automático (03:15 UTC) sella una raíz Merkle SHA-256 al cierre de cada día UTC con nuevos protocolos anónimos registrados.";
+        return;
+      }
+      box.innerHTML = '<div class="tbl-wrap"><table><thead><tr><th>Día UTC</th><th>Protocolos</th><th>Raíz Merkle (SHA-256)</th><th>Acción</th></tr></thead><tbody>' +
+        list.slice(0, 10).map(function (a) {
+          var fullHash = String(a.merkle_root || "").replace(/[^a-fA-F0-9]/g, "");
+          return "<tr><td><strong>" + String(a.utc_day || "").replace(/</g, "&lt;") + "</strong></td><td>" + Number(a.leaf_count || 0) + "</td><td><code>" + fullHash.slice(0, 24) + "…</code></td><td><button type=\"button\" class=\"btn btn-soft btn-xs\" onclick=\"BivecCopy('" + fullHash + "', this, '✓ Hash copiado')\">Copiar SHA-256</button></td></tr>";
+        }).join("") + "</tbody></table></div>";
+    })
+    .catch(function () {
+      document.getElementById("anchorsBox").textContent = "Registro disponible en https://api.somosbivec.com/api/notary/anchors";
+    });
+})();
 </script>
 </body>
 </html>

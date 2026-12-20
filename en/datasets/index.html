@@ -51,8 +51,7 @@
   "isAccessibleForFree": true,
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "sameAs": [
-    "https://huggingface.co/datasets/bivec/open-norms-es",
-    "https://doi.org/10.5281/zenodo.25072172"
+    "https://huggingface.co/datasets/bivec/open-norms-es"
   ],
   "keywords": [
     "PHQ-9", "PHQ-8", "GAD-7", "PHQ-ADS", "Big Five", "IPIP-NEO-120",
@@ -81,7 +80,7 @@
       "https://api.somosbivec.com/"
     ]
   },
-  "citeAs": "Imbaquingo Castro, J. A. (2026). Open Spanish Psychometric Reference Norms: PHQ-9, PHQ-8, GAD-7, PHQ-ADS (N = 275,908) and Big Five BF-ES (N = 2,518). BIVEC Open Lab. https://somosbivec.com/en/datasets/ · https://doi.org/10.5281/zenodo.25072172",
+  "citeAs": "Imbaquingo Castro, J. A. (2026). Open Spanish Psychometric Reference Norms: PHQ-9, PHQ-8, GAD-7, PHQ-ADS (N = 275,908) and Big Five BF-ES (N = 2,518) (Version 1.0.0) [Data set]. BIVEC Open Lab. https://somosbivec.com/en/datasets/",
   "distribution": [
     {
       "@type": "cr:FileObject",
@@ -139,7 +138,8 @@
         { "@type": "cr:Field", "@id": "bf_es_norms/sd", "name": "sd", "dataType": "sc:Float", "source": { "fileObject": { "@id": "bf_es_norm_summary.csv" }, "extract": { "column": "sd" } } },
         { "@type": "cr:Field", "@id": "bf_es_norms/cronbach_alpha", "name": "cronbach_alpha", "dataType": "sc:Float", "source": { "fileObject": { "@id": "bf_es_norm_summary.csv" }, "extract": { "column": "cronbach_alpha" } } },
         { "@type": "cr:Field", "@id": "bf_es_norms/mcdonald_omega", "name": "mcdonald_omega", "dataType": "sc:Float", "source": { "fileObject": { "@id": "bf_es_norm_summary.csv" }, "extract": { "column": "mcdonald_omega" } } },
-        { "@type": "cr:Field", "@id": "bf_es_norms/sem", "name": "sem", "dataType": "sc:Float", "source": { "fileObject": { "@id": "bf_es_norm_summary.csv" }, "extract": { "column": "sem" } } }
+        { "@type": "cr:Field", "@id": "bf_es_norms/sem", "name": "sem", "dataType": "sc:Float", "source": { "fileObject": { "@id": "bf_es_norm_summary.csv" }, "extract": { "column": "sem" } } },
+        { "@type": "cr:Field", "@id": "bf_es_norms/sample_provenance", "name": "sample_provenance", "dataType": "sc:Text", "source": { "fileObject": { "@id": "bf_es_norm_summary.csv" }, "extract": { "column": "sample_provenance" } } }
       ]
     }
   ]
@@ -150,8 +150,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u1" />
-  <script src="/shared/bivec-chrome.js?v=20261221u1" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u2" />
+  <script src="/shared/bivec-chrome.js?v=20261221u2" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -182,7 +182,7 @@
     th, td { padding:0.55rem 0.72rem; border-bottom:1px solid var(--line); text-align:left; }
     th { background:var(--subtle); font-weight:650; }
     tr:last-child td { border-bottom:none; }
-    .code-box { background:#0F172A; color:#E2E8F0; border-radius:10px; padding:0.95rem 1.1rem; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.81rem; overflow-x:auto; line-height:1.55; }
+    .code-box { background:#0F172A; color:#E2E8F0; border-radius:10px; padding:0.95rem 1.1rem; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.81rem; overflow-x:auto; line-height:1.55; white-space:pre; margin:0.65rem 0 0.75rem; }
   </style>
 </head>
 <body>
@@ -216,7 +216,7 @@
 <!-- BIVEC:HEADER:END -->
 
 <main>
-  <span class="eyebrow">MLCommons Croissant 1.0 · SHA-256 Verified · CC BY 4.0 · 0 PII</span>
+  <span class="eyebrow">MLCommons Croissant 1.0 · SHA-256 Verified · CC BY 4.0 / CC BY-SA 4.0 · 0 PII</span>
   <h1>Open Spanish Psychometric Reference Norms Datasets</h1>
   <div class="byline">
     <span>Curated by <a href="/nosotros/">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer">ORCID 0009-0001-3526-946X</a> · BIVEC Open Lab)</span>
@@ -231,6 +231,7 @@
     <div class="sha">File: open_norms_es.csv · Size: 56,101 B · SHA-256: 23fea5bde3edeaedfa6807dccc1ab75e145c41664da624345ad33484a14307e1</div>
     <div class="btn-row">
       <a class="btn" href="/test-phq-gad-es/archivos/open_norms_es.csv" download>Download open_norms_es.csv ↓</a>
+      <button type="button" class="btn btn-soft" onclick="BivecCopy('23fea5bde3edeaedfa6807dccc1ab75e145c41664da624345ad33484a14307e1', this, '✓ SHA-256 copied')">Copy SHA-256</button>
       <a class="btn btn-soft" href="https://huggingface.co/datasets/bivec/open-norms-es" target="_blank" rel="noopener noreferrer">Hugging Face Parquet Mirror ↗</a>
       <a class="btn btn-soft" href="/test-phq-gad-es/recursos.html">Spanish Technical Manual (37 pp.) →</a>
     </div>
@@ -238,11 +239,12 @@
 
   <section class="card">
     <h2>Dataset 2: Big Five BF-ES (IPIP-NEO-120) Pan-Hispanic Domain Norms (N = 2,518)</h2>
-    <p>Operational reference norms across 15 Spanish-speaking countries (general, female, and male strata) for Neuroticism, Extraversion, Openness, Agreeableness, and Conscientiousness, including Cronbach's α (0.78–0.89), McDonald's ω (0.79–0.89), and SEM.</p>
+    <p>Operational reference norms across 15 Spanish-speaking countries (general, female, and male strata) for Neuroticism, Extraversion, Openness, Agreeableness, and Conscientiousness, including Cronbach's α (0.78–0.89), McDonald's ω (0.79–0.89), and SEM. License: <strong>CC BY-SA 4.0</strong> (aligned with IPIP-NEO-120 Spanish adaptation).</p>
     <div class="sha">File: bf_es_norm_summary.csv · Size: 1,517 B · SHA-256: 331fc96c904985558511a8bf6b6f202cb43f1fae0be547d9ce4deb3e53d4967b</div>
     <div class="btn-row">
       <a class="btn" href="/test-big-five-es/archivos/bf_es_norm_summary.csv" download>Download bf_es_norm_summary.csv ↓</a>
-      <a class="btn btn-soft" href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener noreferrer">Zenodo DOI 10.5281/zenodo.25072172 ↗</a>
+      <button type="button" class="btn btn-soft" onclick="BivecCopy('331fc96c904985558511a8bf6b6f202cb43f1fae0be547d9ce4deb3e53d4967b', this, '✓ SHA-256 copied')">Copy SHA-256</button>
+      <a class="btn btn-soft" href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener noreferrer">BF-ES Manual DOI ↗</a>
       <a class="btn btn-soft" href="/test-big-five-es/recursos.html">Spanish Technical Manual (39 pp.) →</a>
     </div>
   </section>
@@ -259,14 +261,18 @@
   </div>
 
   <h2 style="font-size:1.18rem;margin:1.5rem 0 0.6rem;">Load Directly in Python or R</h2>
-  <div class="code-box"># Python (pandas)
+  <pre class="code-box"><code id="codePyR"># Python (pandas)
 import pandas as pd
 df_phq = pd.read_csv("https://somosbivec.com/test-phq-gad-es/archivos/open_norms_es.csv")
 df_bf  = pd.read_csv("https://somosbivec.com/test-big-five-es/archivos/bf_es_norm_summary.csv")
 
 # R (Base R)
 df_phq &lt;- read.csv("https://somosbivec.com/test-phq-gad-es/archivos/open_norms_es.csv")
-df_bf  &lt;- read.csv("https://somosbivec.com/test-big-five-es/archivos/bf_es_norm_summary.csv")</div>
+df_bf  &lt;- read.csv("https://somosbivec.com/test-big-five-es/archivos/bf_es_norm_summary.csv")</code></pre>
+  <div class="btn-row" style="margin-bottom:1.25rem;">
+    <button type="button" class="btn btn-soft" onclick="BivecCopy(document.getElementById('codePyR').textContent, this, '✓ Code copied')">Copy Python / R snippet</button>
+    <button type="button" class="btn btn-soft" onclick="BivecCopy('Imbaquingo Castro, J. A. (2026). Open Spanish Psychometric Reference Norms: PHQ-9, PHQ-8, GAD-7, PHQ-ADS (N = 275,908) and Big Five BF-ES (N = 2,518) (Version 1.0.0) [Data set]. BIVEC Open Lab. https://somosbivec.com/en/datasets/', this, '✓ Citation copied')">Copy Dataset Citation (APA 7)</button>
+  </div>
 </main>
 
 <!-- BIVEC:FOOTER:START -->

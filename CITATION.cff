@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+title: "BIVEC Open Lab: Infraestructura abierta de psicometría y estadística computacional en español"
+message: "If you use the BIVEC Open Lab web platform, calculators, API/MCP, or cryptographic verification protocol in your research or thesis, please cite the software using these metadata. For specific psychometric instruments, cite the corresponding technical manual and primary validation authors."
+type: software
+version: "1.5.0"
+date-released: "2026-12-20"
+license: MIT
+url: "https://somosbivec.com/"
+repository-code: "https://github.com/bivecglobal/bivecglobal.github.io"
+authors:
+  - family-names: "Imbaquingo Castro"
+    given-names: "Jaime Alexander"
+    orcid: "https://orcid.org/0009-0001-3526-946X"
+    affiliation: "BIVEC Open Lab"
+    email: "somosbivec@gmail.com"
+keywords:
+  - psychometrics
+  - open science
+  - Spanish
+  - Big Five
+  - IPIP-NEO-120
+  - PHQ-9
+  - GAD-7
+  - PHQ-ADS
+  - APA 7
+  - IRT
+  - RCI
+  - zero-PII
+references:
+  - type: manual
+    title: "Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante"
+    authors:
+      - family-names: "Imbaquingo Castro"
+        given-names: "Jaime Alexander"
+        orcid: "https://orcid.org/0009-0001-3526-946X"
+    year: 2026
+    version: "1.3.0"
+    doi: "10.5281/zenodo.25072172"
+    url: "https://somosbivec.com/big-five/"
+  - type: report
+    title: "Manual Técnico de PHQ-9, GAD-7, PHQ-8 y PHQ-ADS en Español (BIVEC-MT-02)"
+    authors:
+      - family-names: "Imbaquingo Castro"
+        given-names: "Jaime Alexander"
+        orcid: "https://orcid.org/0009-0001-3526-946X"
+    year: 2026
+    version: "1.0.0"
+    url: "https://somosbivec.com/phq-gad/"

@@ -88,8 +88,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u1" />
-  <script src="/shared/bivec-chrome.js?v=20261221u1" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u2" />
+  <script src="/shared/bivec-chrome.js?v=20261221u2" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -130,7 +130,7 @@
     th, td { padding:0.62rem 0.78rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
     th { background:var(--subtle); font-weight:650; color:var(--ink); }
     tr:last-child td { border-bottom:none; }
-    .code-box { background:#0F172A; color:#E2E8F0; border-radius:11px; padding:1rem 1.15rem; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.82rem; overflow-x:auto; line-height:1.55; margin:0.8rem 0 1.2rem; }
+    .code-box { background:#0F172A; color:#E2E8F0; border-radius:11px; padding:1rem 1.15rem; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.82rem; overflow-x:auto; line-height:1.55; white-space:pre; margin:0.8rem 0 0.75rem; }
     .cite-box { background:var(--subtle); border:1px solid var(--line); border-left:3px solid var(--ok); border-radius:10px; padding:0.95rem 1.1rem; font-size:0.84rem; color:#1E293B; line-height:1.62; }
     @media (max-width:780px) { .kpi-strip { grid-template-columns:repeat(2, 1fr); } .grid-2 { grid-template-columns:1fr; } }
   </style>
@@ -209,7 +209,7 @@
       <ul>
         <li><strong>Remote MCP Streamable HTTP:</strong> <code>https://api.somosbivec.com/mcp</code> (8 read-only tools, 4 resources, 2 prompts, <code>/.well-known/mcp/server-card.json</code>).</li>
         <li><strong>HL7 FHIR R4 / LOINC:</strong> Native Observation Bundles (PHQ-9 <code>44261-6</code>, PHQ-8 <code>94328-2</code>, GAD-7 <code>70274-6</code>, DetectedIssue <code>44260-8</code> when Item 9 ≥ 1).</li>
-        <li><strong>Python &amp; Base-R packages:</strong> Zero runtime dependencies (<code>bivec-psychometrics</code> on GitHub + <code>bivec-r</code> for R-universe).</li>
+        <li><strong>Open Python, R &amp; SPSS scoring scripts:</strong> Zero runtime dependencies (<a href="https://github.com/bivecglobal/bivec-psychometrics" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;"><code>bivec-psychometrics</code></a> on GitHub + auditable Base-R &amp; SPSS scripts).</li>
       </ul>
       <div class="btn-row">
         <a class="btn" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">Open API Playground ↗</a>
@@ -219,7 +219,7 @@
   </div>
 
   <h2 class="sec-t">Quick MCP &amp; REST Discovery Endpoints</h2>
-  <div class="code-box"># MCP Server Card (SEP-2127 · Streamable HTTP 2025-03-26)
+  <pre class="code-box"><code id="codeMcpEn"># MCP Server Card (SEP-2127 · Streamable HTTP 2025-03-26)
 GET https://api.somosbivec.com/.well-known/mcp/server-card.json
 
 # OpenAPI 3.1.0 Specification
@@ -228,18 +228,24 @@ GET https://api.somosbivec.com/openapi.json
 # Deterministic Zero-PII Scoring (PHQ-9 + GAD-7 + HL7 FHIR R4)
 POST https://api.somosbivec.com/v1/score
 Content-Type: application/json
-{"instrument":"phq-gad","phq":[2,2,1,2,1,1,1,0,0],"gad":[2,2,2,1,1,2,1],"country_iso":"EC","include_fhir":true}</div>
+{"instrument":"phq-gad","phq":[2,2,1,2,1,1,1,0,0],"gad":[2,2,2,1,1,2,1],"country_iso":"EC","include_fhir":true}</code></pre>
+  <div class="btn-row" style="margin-bottom:1.15rem;">
+    <button type="button" class="btn btn-soft" onclick="BivecCopy(document.getElementById('codeMcpEn').textContent, this, '✓ Snippets copied')">Copy API / MCP snippet</button>
+    <button type="button" class="btn btn-soft" onclick="BivecCopy('https://api.somosbivec.com/mcp', this, '✓ MCP URL copied')">Copy MCP endpoint URL</button>
+  </div>
 
-  <h2 class="sec-t">Browser-Local Open Thesis &amp; Psychometrics Suite (Spanish UI · 0 PII)</h2>
+  <h2 class="sec-t">Browser-Local Open Thesis &amp; Psychometrics Suite (8 Tools · Spanish UI · 0 PII)</h2>
   <div class="tbl-wrap">
     <table>
       <thead><tr><th>Tool / Resource</th><th>Core Statistical / Ethical Method</th><th>Direct Link</th></tr></thead>
       <tbody>
         <tr><td><strong>Sample Size Calculator</strong></td><td>Cochran finite/infinite formula + attrition adjustment + APA 7 paragraph</td><td><a href="/herramientas/tamano-muestral-tesis/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Open tool (ES) →</a></td></tr>
         <tr><td><strong>Aiken's V Calculator + Word Rubric</strong></td><td>Content validity + Penfield &amp; Giacobbi (2004) 95 % score CI + editable <code>.docx</code></td><td><a href="/herramientas/v-de-aiken/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Open tool (ES) →</a></td></tr>
-        <tr><td><strong>Cronbach's α &amp; McDonald's ω</strong></td><td>Reverse-item auto-detector + CFA loadings / AVE mode + CSV export</td><td><a href="/herramientas/alfa-cronbach-omega/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Open tool (ES) →</a></td></tr>
+        <tr><td><strong>CEISH / IRB Consent Generator</strong></td><td>22 Hispanic legal frameworks (21 Latin American countries + Spain GDPR) → <code>.docx</code>/PDF</td><td><a href="/herramientas/consentimiento-informado-tesis/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Open tool (ES) →</a></td></tr>
+        <tr><td><strong>Cronbach's α, McDonald's ω &amp; KR-20</strong></td><td>Reverse-item auto-detector + CFA loadings / AVE mode + APA 7 Word export</td><td><a href="/herramientas/alfa-cronbach-omega/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Open tool (ES) →</a></td></tr>
+        <tr><td><strong>Normality Test (Shapiro-Wilk &amp; K-S)</strong></td><td>Exact Royston AS R94 (n ≤ 50) &amp; Lilliefors (n &gt; 50) + parametric decision</td><td><a href="/herramientas/prueba-normalidad-shapiro-wilk/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Open tool (ES) →</a></td></tr>
+        <tr><td><strong>Hypothesis Testing Suite (APA 7)</strong></td><td>Spearman, Pearson, Chi² + Cramér's V, Mann-Whitney, Welch t, Wilcoxon, Kruskal-Wallis</td><td><a href="/herramientas/contraste-hipotesis-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Open tool (ES) →</a></td></tr>
         <tr><td><strong>Norms &amp; Percentiles Generator</strong></td><td>Mid-rank percentiles, Z, T (50+10z), Stanines (1–9), Stanones + case-level CSV</td><td><a href="/herramientas/generador-baremos-percentiles/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Open tool (ES) →</a></td></tr>
-        <tr><td><strong>CEISH / IRB Consent Generator</strong></td><td>7 Hispanic legal frameworks (LOPDP, Ley 29733, Ley 1581, LFPDPPP, GDPR) → <code>.docx</code>/PDF</td><td><a href="/herramientas/consentimiento-informado-tesis/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Open tool (ES) →</a></td></tr>
         <tr><td><strong>Jacobson-Truax RCI Calculator</strong></td><td>Reliable Change Index &amp; MCID (≥ 20 %) with Hispanic PHQ-9 / GAD-7 presets</td><td><a href="/herramientas/calculadora-rci-cambio-clinico/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Open tool (ES) →</a></td></tr>
       </tbody>
     </table>
@@ -250,6 +256,10 @@ Content-Type: application/json
     <strong>BF-ES v1.3.0 (Zenodo DOI):</strong> Imbaquingo Castro, J. A. (2026). <em>Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante</em> (Version 1.3.0, pp. 1–39). BIVEC Open Lab. <a href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">https://doi.org/10.5281/zenodo.25072172</a><br><br>
     <strong>PHQ-GAD-ES v1.0 (BIVEC-MT-02):</strong> Imbaquingo Castro, J. A. (2026). <em>Escalas de Depresión y Ansiedad en Español (PHQ-9, PHQ-8, GAD-7 y PHQ-ADS): Guía Clínica, Baremos Hispanos (N = 275.908) y Protocolo de Seguimiento</em> (BIVEC-MT-02, v1.0, pp. 1–37). BIVEC Open Lab. <a href="https://somosbivec.com/phq-gad/" style="text-decoration:underline;">https://somosbivec.com/phq-gad/</a><br><br>
     <strong>Scope &amp; Transparency:</strong> All instruments are designed for academic research, teaching, and standardized screening; they do not replace comprehensive clinical evaluation or psychiatric diagnosis. Primary scale authors (Goldberg IPIP / Johnson, 2014; Kroenke et al., 2001, 2016; Spitzer et al., 2006) must always be co-cited.
+  </div>
+  <div class="btn-row" style="margin-top:0.65rem;">
+    <button type="button" class="btn btn-soft" onclick="BivecCopy('Imbaquingo Castro, J. A. (2026). Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante (Version 1.3.0, pp. 1–39). BIVEC Open Lab. https://doi.org/10.5281/zenodo.25072172', this, '✓ BF-ES citation copied')">Copy BF-ES Citation</button>
+    <button type="button" class="btn btn-soft" onclick="BivecCopy('Imbaquingo Castro, J. A. (2026). Escalas de Depresión y Ansiedad en Español (PHQ-9, PHQ-8, GAD-7 y PHQ-ADS): Guía Clínica, Baremos Hispanos (N = 275.908) y Protocolo de Seguimiento (BIVEC-MT-02, v1.0, pp. 1–37). BIVEC Open Lab. https://somosbivec.com/phq-gad/', this, '✓ PHQ-GAD citation copied')">Copy PHQ-GAD Citation</button>
   </div>
 </main>
 

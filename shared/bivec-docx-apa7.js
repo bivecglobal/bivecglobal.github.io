@@ -4,11 +4,12 @@
 
   var API_BASE = "https://api.somosbivec.com";
   var BFES_DOI = "https://doi.org/10.5281/zenodo.25072172";
+  var BFES_CONCEPT_DOI = "https://doi.org/10.5281/zenodo.25072171";
   var SOFTWARE_URL = "https://somosbivec.com/herramientas/";
   var SOFTWARE_CITATION =
-    "Imbaquingo Castro, J. A. (2026). BIVEC Open Lab: Infraestructura abierta de psicometría y estadística computacional en español [Software web]. BIVEC Open Lab. https://somosbivec.com/";
+    "Imbaquingo Castro, J. A. (2026). *BIVEC Open Lab: Infraestructura abierta de psicometría y estadística computacional en español* (Versión 1.5.0) [Software web]. BIVEC Open Lab. https://somosbivec.com/";
   var BFES_CITATION =
-    "Imbaquingo Castro, J. A. (2026). Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante (v1.3). BIVEC Open Lab. " +
+    "Imbaquingo Castro, J. A. (2026). *Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante* (Versión 1.3.0). BIVEC Open Lab. " +
     BFES_DOI;
 
   /* Zero-cookie, 0-PII 4-event funnel counter (view | calc | export_click | upgrade_click) */
@@ -195,13 +196,35 @@
     return rPr;
   }
 
+  /* Render plain text runs supporting inline *italic* spans for APA 7 compliance */
+  function buildStyledRuns(chunk, opts) {
+    var s = String(chunk == null ? "" : chunk);
+    if (!s) return "";
+    if (opts.italic || s.indexOf("*") === -1) {
+      return '<w:r>' + buildRunPr(opts) + '<w:t xml:space="preserve">' + xmlEsc(s) + '</w:t></w:r>';
+    }
+    var parts = s.split(/(\*[^*\n]+\*)/g);
+    var xml = "";
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i];
+      if (!p) continue;
+      if (p.length > 2 && p.charAt(0) === "*" && p.charAt(p.length - 1) === "*") {
+        var itOpts = Object.assign({}, opts, { italic: true });
+        xml += '<w:r>' + buildRunPr(itOpts) + '<w:t xml:space="preserve">' + xmlEsc(p.slice(1, -1)) + '</w:t></w:r>';
+      } else {
+        xml += '<w:r>' + buildRunPr(opts) + '<w:t xml:space="preserve">' + xmlEsc(p) + '</w:t></w:r>';
+      }
+    }
+    return xml;
+  }
+
   /**
-   * Splits text into normal runs and clickable <w:hyperlink> runs automatically for every https:// URL!
+   * Splits text into normal runs (with inline *italic* support) and clickable <w:hyperlink> runs automatically for every https:// URL!
    */
   function buildLinkedRuns(text, opts, relReg) {
     var str = String(text == null ? "" : text);
     if (!relReg || str.indexOf("https://") === -1) {
-      return '<w:r>' + buildRunPr(opts) + '<w:t xml:space="preserve">' + xmlEsc(str) + '</w:t></w:r>';
+      return buildStyledRuns(str, opts);
     }
     var urlRe = /(https:\/\/[^\s<>)"']+)/g;
     var out = "";
@@ -215,7 +238,7 @@
         rawUrl = rawUrl.slice(0, -1);
       }
       if (m.index > lastIdx) {
-        out += '<w:r>' + buildRunPr(opts) + '<w:t xml:space="preserve">' + xmlEsc(str.slice(lastIdx, m.index)) + '</w:t></w:r>';
+        out += buildStyledRuns(str.slice(lastIdx, m.index), opts);
       }
       var rId = relReg.addHyperlink(rawUrl);
       var linkOpts = {
@@ -472,7 +495,7 @@
     if (isBfes) {
       bodyParts.push(buildParagraphXml(BFES_CITATION, { size: 22, hanging: true, spaceBefore: 0, spaceAfter: 120, line: 276 }, relReg));
     }
-    var swCitation = "Imbaquingo Castro, J. A. (2026). BIVEC Open Lab: Suite abierta de psicometría y estadística computacional en español [Software web]. BIVEC Open Lab. " + toolUrl;
+    var swCitation = "Imbaquingo Castro, J. A. (2026). *BIVEC Open Lab: Infraestructura abierta de psicometría y estadística computacional en español* (Versión 1.5.0) [Software web]. BIVEC Open Lab. " + toolUrl;
     bodyParts.push(buildParagraphXml(swCitation, { size: 22, hanging: true, spaceBefore: 0, spaceAfter: 160, line: 276 }, relReg));
     bodyParts.push(buildParagraphXml(
       "Generado localmente el " + nowIso + " en " + toolUrl + " · Cero datos enviados a servidor · Verificación abierta: https://somosbivec.com/permanencia/",
@@ -614,11 +637,10 @@
   }
 
   global.BivecDocxApa7 = {
-    MASTER_DOI: BFES_DOI,
     BFES_DOI: BFES_DOI,
-    MASTER_CITATION: SOFTWARE_CITATION,
-    SOFTWARE_CITATION: SOFTWARE_CITATION,
-    BFES_CITATION: BFES_CITATION,
+    BFES_CONCEPT_DOI: BFES_CONCEPT_DOI,
+    SOFTWARE_CITATION: SOFTWARE_CITATION.replace(/\*/g, ""),
+    BFES_CITATION: BFES_CITATION.replace(/\*/g, ""),
     track: track,
     downloadTableDocx: downloadTableDocx,
     downloadImageAnnexDocx: downloadImageAnnexDocx,

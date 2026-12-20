@@ -88,7 +88,7 @@
         "BIVEC Open Norms PHQ-9 / GAD-7 / PHQ-ADS (N = 275,908)",
         "open_norms_es.csv"
       ],
-      "description": "Dataset abierto de baremos hispanohablantes estratificados (N = 275.908 en 4 países: Perú ENDES, España, Estados Unidos NHANES/HCHS, Colombia y México) para PHQ-9, PHQ-8, GAD-7 y PHQ-ADS con percentiles ponderados, crosswalk PROMIS T (PROsetta Stone), calibración IRT EAP theta, umbrales RCI/MCID y paquete reproducible en CSV, XLSX, SPSS, R y Python.",
+      "description": "Dataset abierto de baremos hispanohablantes estratificados (N = 275.908 en 5 países: Perú ENDES, España, Estados Unidos NHANES/NHIS, Colombia y México) para PHQ-9, PHQ-8, GAD-7 y PHQ-ADS con percentiles ponderados, crosswalk PROMIS T (PROsetta Stone), calibración IRT EAP theta, umbrales RCI/MCID y paquete reproducible en CSV, XLSX, SPSS, R y Python.",
       "url": "https://somosbivec.com/test-phq-gad-es/recursos.html",
       "sameAs": [
         "https://huggingface.co/datasets/bivec/open-norms-es",
@@ -403,8 +403,8 @@
       main { padding:2rem 1rem 3.25rem; }
       .doc-card { padding:1.25rem; }
       .dl-list li { flex-direction:column; align-items:stretch; gap:0.55rem; }
-      .dl-actions { width:100%; }
-      .dl-actions .btn { flex:1; }
+      .dl-actions { width:100%; flex-wrap:wrap; }
+      .dl-actions .btn { flex:1 1 140px; white-space:normal; text-align:center; line-height:1.25; padding:0.45rem 0.7rem; }
       .cite-acts { flex-direction:column; align-items:stretch; }
       .cite-acts .btn { width:100%; min-height:42px; }
       .hero-open-btn { width:100%; min-height:42px; }
@@ -423,8 +423,8 @@
     @media (max-width:720px) { .bivec-top-btn { right:14px; bottom:calc(18px + env(safe-area-inset-bottom,0px)); width:38px; height:38px; } }
   </style>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u1" />
-  <script src="/shared/bivec-chrome.js?v=20261221u1" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u2" />
+  <script src="/shared/bivec-chrome.js?v=20261221u2" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body>
@@ -869,6 +869,7 @@
         <button type="button" id="pvShareBtn" class="btn btn-ghost btn-sm" style="display:none;padding:0 0.6rem;" title="Compartir o guardar en WhatsApp / Drive" aria-label="Compartir archivo" onclick="shareCurrentPreview(this)">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
         </button>
+        <button type="button" id="pvCopyBtn" class="btn btn-soft btn-sm" style="display:none;" onclick="copyCurrentPreview(this)">Copiar código</button>
         <button type="button" id="pvDlBtn" class="btn btn-sm" onclick="downloadCurrentPreview(this)">Descargar</button>
         <button type="button" class="btn btn-ghost btn-sm" onclick="closePreview()">Cerrar</button>
       </div>
@@ -918,6 +919,7 @@ function rawUrl(relPath) { return RAW_BASE + relPath; }
 function fileNameOf(relPath) { return relPath.split("/").pop(); }
 
 function copyTextSafe(txt, btn, origLbl) {
+  if (window.BivecCopy) { window.BivecCopy(txt, btn, "✓ Copiado"); return; }
   const done = () => { if (btn) { btn.textContent = "Copiado ✓"; setTimeout(() => { btn.textContent = origLbl; }, 1700); } };
   if (navigator.clipboard?.writeText) navigator.clipboard.writeText(txt).then(done).catch(() => fallbackCopy(txt, done));
   else fallbackCopy(txt, done);
@@ -1013,10 +1015,20 @@ if (pvBodyEl) {
   }, { passive: true });
 }
 
+let currentPreviewText = "";
+function copyCurrentPreview(btn) {
+  if (!currentPreviewText) return;
+  if (window.BivecCopy) window.BivecCopy(currentPreviewText, btn, "✓ Código copiado");
+  else copyTextSafe(currentPreviewText, btn, "Copiar código");
+}
+
 // Historial móvil (deslizar Atrás cierra el visor sin salir de la página)
 let pvModalHistoryPushed = false;
 function openModal(title, relPath) {
   currentRelPath = relPath;
+  currentPreviewText = "";
+  const cBtn = document.getElementById("pvCopyBtn");
+  if (cBtn) cBtn.style.display = "none";
   document.getElementById("pvTitle").textContent = title;
   document.getElementById("pvBody").classList.remove("is-pdf");
   document.getElementById("pdfBar").classList.remove("show");
@@ -1158,6 +1170,9 @@ async function previewText(title, relPath) {
     const res = await fetch(rawUrl(relPath));
     if (!res.ok) throw new Error("HTTP " + res.status);
     const txt = await res.text();
+    currentPreviewText = txt;
+    const cBtn = document.getElementById("pvCopyBtn");
+    if (cBtn) cBtn.style.display = "inline-flex";
     previewBlobCache.set(relPath, new Blob([txt], { type: mimeOf(relPath) }));
     const pre = document.createElement("pre");
     pre.className = "modal-code"; pre.textContent = txt;

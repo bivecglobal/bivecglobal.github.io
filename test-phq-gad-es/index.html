@@ -878,10 +878,10 @@
     .phq-opt:active, .phq-opt.selected { transform:none !important; }
   }
 </style>
-  <script src="../shared/bivec-apa-citation.js?v=20261217p3" defer></script>
+  <script src="../shared/bivec-apa-citation.js?v=20261221u2" defer></script>
   <script src="../shared/bivec-paywall.js?v=20261217p2" defer></script>
-  <script src="../shared/bivec-consent-legal.js?v=20261220v4"></script>
-  <script src="../shared/bivec-docx-apa7.js?v=20261220v2" defer></script>
+  <script src="../shared/bivec-consent-legal.js?v=20261221u2"></script>
+  <script src="../shared/bivec-docx-apa7.js?v=20261221u2" defer></script>
   <script src="../shared/bivec-local-roster.js?v=20261220v4" defer></script>
 </head>
 <body>
@@ -1105,6 +1105,60 @@
       </div>
     </div>
 
+    <div class="field" style="margin-top:0.85rem;">
+      <label for="fCountry">País de residencia (opcional — para baremos hispanohablantes)</label>
+      <select id="fCountry" style="width:100%;height:40px;padding:0 0.75rem;border:1px solid var(--line-strong);border-radius:8px;font:inherit;font-size:0.88rem;background:#fff;">
+        <option value="">Prefiero no decir</option>
+        <option value="AR">Argentina</option>
+        <option value="BO">Bolivia</option>
+        <option value="CL">Chile</option>
+        <option value="CO">Colombia</option>
+        <option value="CR">Costa Rica</option>
+        <option value="CU">Cuba</option>
+        <option value="DO">República Dominicana</option>
+        <option value="EC">Ecuador</option>
+        <option value="ES">España</option>
+        <option value="GT">Guatemala</option>
+        <option value="HN">Honduras</option>
+        <option value="MX">México</option>
+        <option value="NI">Nicaragua</option>
+        <option value="PA">Panamá</option>
+        <option value="PE">Perú</option>
+        <option value="PR">Puerto Rico</option>
+        <option value="PY">Paraguay</option>
+        <option value="SV">El Salvador</option>
+        <option value="US">Estados Unidos (Hispano)</option>
+        <option value="UY">Uruguay</option>
+        <option value="VE">Venezuela</option>
+      </select>
+    </div>
+
+    <div class="field" style="margin-top:0.85rem;">
+      <label>En general, ¿cómo describirías tu malestar emocional en las últimas 2 semanas? (1 toque · opcional)</label>
+      <div id="pgiPills" class="pill-group">
+        <button type="button" class="pill-btn" data-val="1" onclick="toggleOptPill('pgiPills', this)">1 · Ninguno</button>
+        <button type="button" class="pill-btn" data-val="2" onclick="toggleOptPill('pgiPills', this)">2 · Leve</button>
+        <button type="button" class="pill-btn" data-val="3" onclick="toggleOptPill('pgiPills', this)">3 · Moderado</button>
+        <button type="button" class="pill-btn" data-val="4" onclick="toggleOptPill('pgiPills', this)">4 · Alto</button>
+        <button type="button" class="pill-btn" data-val="5" onclick="toggleOptPill('pgiPills', this)">5 · Muy alto</button>
+      </div>
+    </div>
+
+    <div class="field" style="margin-top:0.75rem;">
+      <label>Contexto principal de esta semana (opcional · hasta 3)</label>
+      <div id="ctxTagsPills" class="pill-group">
+        <button type="button" class="pill-btn" data-val="trabajo" onclick="toggleCtxTag(this)">Trabajo</button>
+        <button type="button" class="pill-btn" data-val="estudios" onclick="toggleCtxTag(this)">Estudios</button>
+        <button type="button" class="pill-btn" data-val="familia" onclick="toggleCtxTag(this)">Familia</button>
+        <button type="button" class="pill-btn" data-val="salud" onclick="toggleCtxTag(this)">Salud</button>
+        <button type="button" class="pill-btn" data-val="sueno" onclick="toggleCtxTag(this)">Sueño</button>
+        <button type="button" class="pill-btn" data-val="economia" onclick="toggleCtxTag(this)">Economía</button>
+        <button type="button" class="pill-btn" data-val="relacion" onclick="toggleCtxTag(this)">Relaciones</button>
+        <button type="button" class="pill-btn" data-val="duelo" onclick="toggleCtxTag(this)">Duelo</button>
+        <button type="button" class="pill-btn" data-val="ninguno" onclick="toggleCtxTag(this)">Ninguno</button>
+      </div>
+    </div>
+
     <div id="openWebFields">
       <div class="field">
         <label for="fName">Código o nombre del evaluado/a (opcional — solo para tu PDF local)</label>
@@ -1138,11 +1192,12 @@
           <option value="Salud ocupacional / Bienestar">Salud ocupacional / Bienestar</option>
         </select>
       </div>
-      <label class="chk-inline" style="margin-top:0.35rem;font-size:0.8rem;color:var(--muted);">
-        <input type="checkbox" id="fAnonNorms">
-        Contribuir de forma 100 % anónima (opcional) a las estadísticas y baremos abiertos de BIVEC (0 datos personales: sin nombre, correo ni IP).
-      </label>
     </div>
+
+    <label id="anonNormsWrap" class="chk-inline" style="margin:0.55rem 0 0.9rem;padding:0.7rem 0.85rem;background:#F8FAFC;border:1px solid var(--line);border-radius:10px;font-size:0.8rem;color:var(--muted);line-height:1.45;">
+      <input type="checkbox" id="fAnonNorms">
+      <span><strong style="color:var(--ink);">Opcional: contribuir de forma 100 % anónima</strong> a las estadísticas y baremos abiertos de BIVEC (0 datos personales: sin nombre, correo ni IP).</span>
+    </label>
 
     <div class="btn-row">
       <button id="btnGenerateReport" class="btn" onclick="finalizeAndShowReport()">Ver resultados e informe PDF →</button>
@@ -1168,8 +1223,9 @@
       <span id="receiptTag" class="study-tag" style="margin-bottom:0.65rem;">Respuestas registradas</span>
       <h2 id="receiptTitle" style="margin:0 0 0.45rem;font-size:1.4rem;">¡Gracias por completar la evaluación!</h2>
       <p id="receiptSub" style="color:var(--muted);margin:0 0 0.9rem;font-size:0.92rem;">Tus respuestas fueron enviadas de forma segura al profesional o equipo responsable de este estudio.</p>
-      <div id="receiptCodeBox" style="padding:0.85rem 1rem;background:var(--subtle);border:1px solid var(--line);border-radius:9px;font-size:0.88rem;">
-        <strong>Código de comprobante:</strong> <code id="receiptCodeTxt" style="font-weight:700;color:var(--accent);"></code>
+      <div id="receiptCodeBox" style="padding:0.85rem 1rem;background:var(--subtle);border:1px solid var(--line);border-radius:9px;font-size:0.88rem;display:flex;align-items:center;justify-content:space-between;gap:0.65rem;flex-wrap:wrap;">
+        <span><strong>Código de comprobante:</strong> <code id="receiptCodeTxt" style="font-weight:700;color:var(--accent);"></code></span>
+        <button type="button" class="btn btn-soft btn-sm" onclick="copySafe(document.getElementById('receiptCodeTxt').textContent, this, '✓ Comprobante copiado')">Copiar comprobante</button>
       </div>
       <div id="receiptRetryWrap" style="display:none;margin-top:0.9rem;"></div>
       <div id="batteryNextWrap" style="display:none;margin-top:1rem;"></div>
@@ -1348,9 +1404,9 @@
       <button type="button" class="icon-sq-btn" style="width:32px;height:32px;font-size:1.1rem;" onclick="closeAnyOpenModal(false)">×</button>
     </div>
     <ul style="margin:0 0 1rem;padding-left:1.15rem;font-size:0.84rem;color:var(--muted);line-height:1.58;">
-      <li style="margin-bottom:0.35rem;"><strong>Baremos hispanos auditados:</strong> N = 275.908 en 4 países + equivalencia PROMIS T y cambio fiable RCI.</li>
+      <li style="margin-bottom:0.35rem;"><strong>Baremos hispanos auditados:</strong> N = 275.908 en 5 países (Perú, España, Colombia, México y EE. UU. hispano) + equivalencia PROMIS T y cambio fiable RCI.</li>
       <li style="margin-bottom:0.35rem;"><strong>Uso libre comercial y académico:</strong> reactivos liberados por Pfizer Inc. (2010) sin permiso ni pago por hoja; Manual BIVEC-MT-02 (CC BY 4.0).</li>
-      <li style="margin-bottom:0.35rem;"><strong>Privacidad y seguridad:</strong> protocolo automático de líneas gratuitas 24/7 en 10 países y recolección anónima (sin nombres ni correos en servidor).</li>
+      <li style="margin-bottom:0.35rem;"><strong>Privacidad y seguridad:</strong> protocolo automático de líneas gratuitas 24/7 en 22 jurisdicciones hispanohablantes y recolección anónima (sin nombres ni correos en servidor).</li>
     </ul>
     <div class="btn-row" style="justify-content:space-between;">
       <a class="btn btn-soft btn-sm" href="./recursos.html" target="_blank" rel="noopener noreferrer">Abrir manual, Excel y SPSS ↗</a>
@@ -1563,6 +1619,39 @@ function getPillVal(groupId, fallback) {
   return a ? a.dataset.val : fallback;
 }
 
+function toggleOptPill(groupId, btn) {
+  const wasActive = btn.classList.contains("active");
+  document.querySelectorAll(`#${groupId} .pill-btn`).forEach(b => b.classList.remove("active"));
+  if (!wasActive) btn.classList.add("active");
+}
+function toggleCtxTag(btn) {
+  const val = btn.dataset.val;
+  if (val === "ninguno") {
+    const was = btn.classList.contains("active");
+    document.querySelectorAll("#ctxTagsPills .pill-btn").forEach(b => b.classList.remove("active"));
+    if (!was) btn.classList.add("active");
+    return;
+  }
+  const ningBtn = document.querySelector("#ctxTagsPills .pill-btn[data-val='ninguno']");
+  if (ningBtn) ningBtn.classList.remove("active");
+  if (btn.classList.contains("active")) {
+    btn.classList.remove("active");
+  } else {
+    const actives = document.querySelectorAll("#ctxTagsPills .pill-btn.active");
+    if (actives.length >= 3) { showToast("Puedes elegir hasta 3 etiquetas de contexto."); return; }
+    btn.classList.add("active");
+  }
+}
+function getSelectedCtxTags() {
+  return [...document.querySelectorAll("#ctxTagsPills .pill-btn.active")].map(b => b.dataset.val).filter(Boolean).slice(0, 3);
+}
+function detectDeviceClass() {
+  const w = window.innerWidth || 1024;
+  if (w <= 640) return "mobile";
+  if (w <= 1024) return "tablet";
+  return "desktop";
+}
+
 function _progressStore() {
   return STATE.studyCode ? sessionStorage : localStorage;
 }
@@ -1570,7 +1659,7 @@ function _progressKey() {
   return STATE.studyCode ? `${LS_SAVE}_${STATE.studyCode}` : LS_SAVE;
 }
 function saveLocalProgress() {
-  try { _progressStore().setItem(_progressKey(), JSON.stringify({ mode:STATE.mode, answers:STATE.answers, rts:STATE.rts, qIdx:STATE.qIdx, startedAt:STATE.startedAt })); } catch(e) {}
+  try { _progressStore().setItem(_progressKey(), JSON.stringify({ mode:STATE.mode, answers:STATE.answers, rts:STATE.rts, paradata:STATE.paradata || {}, nudgeCount:STATE.nudgeCount || 0, qIdx:STATE.qIdx, startedAt:STATE.startedAt })); } catch(e) {}
 }
 function clearLocalProgress() {
   try { _progressStore().removeItem(_progressKey()); } catch(e) {}
@@ -1625,12 +1714,14 @@ function startQuiz() {
       STATE.mode = STATE.studyCode ? STATE.mode : (saved.mode || STATE.mode);
       STATE.answers = saved.answers || {};
       STATE.rts = saved.rts || {};
+      STATE.paradata = saved.paradata && typeof saved.paradata === "object" ? saved.paradata : {};
+      STATE.nudgeCount = Number(saved.nudgeCount || 0);
       STATE.qIdx = saved.qIdx || 0;
       STATE.startedAt = saved.startedAt || Date.now();
     } else {
-      STATE.answers = {}; STATE.rts = {}; STATE.qIdx = 0; STATE.startedAt = Date.now();
+      STATE.answers = {}; STATE.rts = {}; STATE.paradata = {}; STATE.nudgeCount = 0; STATE.qIdx = 0; STATE.startedAt = Date.now();
     }
-  } catch(e) { STATE.answers = {}; STATE.rts = {}; STATE.qIdx = 0; STATE.startedAt = Date.now(); }
+  } catch(e) { STATE.answers = {}; STATE.rts = {}; STATE.paradata = {}; STATE.nudgeCount = 0; STATE.qIdx = 0; STATE.startedAt = Date.now(); }
   STATE.questions = buildQuestions(STATE.mode);
   if (STATE.qIdx >= STATE.questions.length) STATE.qIdx = STATE.questions.length - 1;
   STATE.fastStreak = 0;
@@ -1781,17 +1872,23 @@ function answer(val) {
     b.setAttribute("aria-checked", isSel ? "true" : "false");
   });
 
-  // Control suave anti-rapidez (igual filosofía que Big Five)
-  if (dt < 850) {
+  // Control anti-rapidez sin sesgo asintomático: nunca dispara sobre respuestas "0 · Ningún día" y detiene el avance mientras el aviso esté abierto
+  let openedSpeedModal = false;
+  if (dt < 850 && val > 0) {
     STATE.fastStreak++;
     if (STATE.fastStreak >= 4 && !STATE.speedWarned && STATE.qIdx < STATE.questions.length - 2) {
       STATE.speedWarned = true;
       STATE.fastStreak = 0;
+      STATE.nudgeCount = (STATE.nudgeCount || 0) + 1;
+      STATE.pendingAdvanceAfterSpeed = true;
+      STATE.isAdvancing = false;
+      openedSpeedModal = true;
       document.getElementById("speedModal").classList.add("open");
     }
   } else {
     STATE.fastStreak = 0;
   }
+  if (openedSpeedModal) return;
 
   const qt = document.getElementById("qText");
   const sr = document.getElementById("scaleRow");
@@ -1818,6 +1915,16 @@ function answer(val) {
 
 function closeSpeedModal() {
   document.getElementById("speedModal").classList.remove("open");
+  if (STATE.pendingAdvanceAfterSpeed) {
+    STATE.pendingAdvanceAfterSpeed = false;
+    if (STATE.qIdx + 1 < STATE.questions.length) {
+      STATE.qIdx++;
+      renderQuestion();
+    } else {
+      openFinishStep();
+    }
+    return;
+  }
   STATE.qShownAt = performance.now();
 }
 
@@ -1838,7 +1945,7 @@ function pauseQuiz() {
 
 function resetQuiz() {
   clearLocalProgress();
-  STATE.answers = {}; STATE.rts = {}; STATE.qIdx = 0; STATE.speedWarned = false;
+  STATE.answers = {}; STATE.rts = {}; STATE.paradata = {}; STATE.nudgeCount = 0; STATE.pendingAdvanceAfterSpeed = false; STATE.qIdx = 0; STATE.speedWarned = false;
   document.getElementById("topBar").style.width = "0%";
   document.getElementById("headerCounter").textContent = "";
   updateStartHint();
@@ -1864,6 +1971,16 @@ function openFinishStep() {
   document.getElementById("fClinic").value = rDef.clinic || "";
   document.getElementById("fIncludeSig").checked = typeof rDef.includeSig === "boolean" ? rDef.includeSig : true;
   document.getElementById("openWebFields").style.display = STATE.studyCode ? "none" : "block";
+  const anonWrap = document.getElementById("anonNormsWrap");
+  if (anonWrap) {
+    const showAnon = !STATE.studyCode || Boolean(STATE.studyMeta && STATE.studyMeta.norm_opt_in);
+    anonWrap.style.display = showAnon ? "flex" : "none";
+  }
+  const cSel = document.getElementById("fCountry");
+  if (cSel && !cSel.value && STATE.countryIso) {
+    const opt = cSel.querySelector(`option[value="${STATE.countryIso}"]`);
+    if (opt) cSel.value = STATE.countryIso;
+  }
   if (STATE.studyCode) {
     document.getElementById("btnGenerateReport").textContent = "Finalizar y enviar respuestas →";
   } else {
@@ -1891,8 +2008,17 @@ function computeScores(ans, rts, mode, elapsedSec) {
   const i9 = ans["PHQ9"] !== undefined ? ans["PHQ9"] : null;
 
   const allVals = Object.values(ans);
-  let maxRun = 1, cur = 1;
-  for (let i=1;i<allVals.length;i++) { if (allVals[i]===allVals[i-1]) { cur++; if (cur>maxRun) maxRun=cur; } else cur=1; }
+  let maxRun = 1, cur = 1, maxNzRun = 0, curNz = 0, prevNz = null;
+  for (let i=0;i<allVals.length;i++) {
+    const v = allVals[i];
+    if (i > 0) { if (v===allVals[i-1]) { cur++; if (cur>maxRun) maxRun=cur; } else cur=1; }
+    if (v > 0 && v === prevNz) curNz++;
+    else if (v > 0) curNz = 1;
+    else curNz = 0;
+    if (curNz > maxNzRun) maxNzRun = curNz;
+    prevNz = v;
+  }
+  const isAsymptomatic = allVals.length > 0 && allVals.every(v => v === 0);
   const mean = allVals.length ? allVals.reduce((a,b)=>a+b,0)/allVals.length : 0;
   const irv = allVals.length > 1 ? Math.sqrt(allVals.reduce((a,b)=>a+Math.pow(b-mean,2),0)/(allVals.length-1)) : 0;
   const rtArr = Object.values(rts || {});
@@ -1906,7 +2032,7 @@ function computeScores(ans, rts, mode, elapsedSec) {
     gad7_band: gad7 !== null ? gadBand(gad7) : null,
     ads16_band: ads16 !== null ? adsBand(ads16) : null,
     ads15_band: ads15 !== null ? adsBand(ads15) : null,
-    maxRun, irv, fastPct, elapsedSec: Math.max(1, Math.round(elapsedSec || 60)),
+    maxRun, maxNzRun, isAsymptomatic, irv, fastPct, elapsedSec: Math.max(1, Math.round(elapsedSec || 60)),
     nItems: allVals.length
   };
 }
@@ -1945,11 +2071,18 @@ function renderBatteryNextBox(containerId, label) {
 }
 
 async function finalizeAndShowReport() {
-  const elapsedSec = STATE.startedAt ? (Date.now() - STATE.startedAt) / 1000 : 90;
+  const rtValsActive = Object.values(STATE.rts || {}).filter(x => typeof x === "number" && x > 0);
+  const activeSecSum = rtValsActive.length ? Math.round(rtValsActive.reduce((s, ms) => s + Math.min(ms, 30000), 0) / 1000) : 0;
+  const elapsedSec = activeSecSum > 0 ? activeSecSum : (STATE.startedAt ? (Date.now() - STATE.startedAt) / 1000 : 90);
   const res = computeScores(STATE.answers, STATE.rts, STATE.mode, elapsedSec);
 
   const age = document.getElementById("fAge").value ? Number(document.getElementById("fAge").value) : null;
   const sex = getPillVal("sexPills", "N");
+  const pickedCountry = (document.getElementById("fCountry")?.value || "").trim().toUpperCase();
+  if (/^[A-Z]{2}$/.test(pickedCountry)) STATE.countryIso = pickedCountry;
+  const pgiRaw = Number(getPillVal("pgiPills", "0"));
+  const pgiVal = (Number.isInteger(pgiRaw) && pgiRaw >= 1 && pgiRaw <= 5) ? pgiRaw : null;
+  const ctxTags = getSelectedCtxTags();
   let rawPid = (document.getElementById("fName").value || document.getElementById("invitePidInput").value || "").trim();
   if (!rawPid && STATE.studyCode && STATE.studyMeta && STATE.studyMeta.next_study_code) {
     rawPid = genBatteryPidToken();
@@ -1977,14 +2110,24 @@ async function finalizeAndShowReport() {
 
   const clinPd = (() => {
     const qs = STATE.questions || [];
-    if (!qs.length || !Object.keys(STATE.paradata || {}).length) return undefined;
+    const hasItems = qs.length && Object.keys(STATE.paradata || {}).length > 0;
+    if (!hasItems && pgiVal === null && !ctxTags.length) return undefined;
     return {
-      items: qs.map((q, i) => {
+      unit: "q50",
+      items: hasItems ? qs.map((q, i) => {
         const p = STATE.paradata[q.code];
         if (p) return [p.rf, p.rc, p.rev, p.fv, p.pos, p.blur, p.idle];
         const t = Math.max(0, Math.min(12000, Math.round((STATE.rts[q.code] || 0) / 50)));
         return [t, t, 0, STATE.answers[q.code] ?? 0, i + 1, 0, 0];
-      })
+      }) : [],
+      pgi_s: pgiVal,
+      context_tags: ctxTags,
+      meta: {
+        hour_local: new Date().getHours(),
+        device_type: detectDeviceClass(),
+        input_mode: STATE.inputMode || (window.matchMedia && window.matchMedia("(pointer: coarse)").matches ? "touch" : "mouse"),
+        nudge_count: STATE.nudgeCount || 0
+      }
     };
   })();
 
@@ -2000,6 +2143,7 @@ async function finalizeAndShowReport() {
         study_code: STATE.studyCode,
         submission_id: STATE.submissionId,
         participant_code: label === "Anónimo" ? "" : label.slice(0, 32),
+        country_iso: pickedCountry || STATE.countryIso || undefined,
         age_yr: age,
         sex_code: sex,
         duration_sec: res.elapsedSec,
@@ -2050,6 +2194,7 @@ async function finalizeAndShowReport() {
           study_code: null,
           submission_id: STATE.submissionId,
           participant_code: "",
+          country_iso: pickedCountry || STATE.countryIso || undefined,
           age_yr: age,
           sex_code: sex,
           duration_sec: res.elapsedSec,
@@ -2066,7 +2211,7 @@ async function finalizeAndShowReport() {
   }
 
   const fecha = new Date().toLocaleDateString("es-ES");
-  STATE.lastReport = { res, answers: { ...STATE.answers }, questions: [...STATE.questions], label, evaluator, clinic, includeSig, normKey, scope, fecha, age, sex };
+  STATE.lastReport = { res, answers: { ...STATE.answers }, questions: [...STATE.questions], label, evaluator, clinic, includeSig, normKey, scope, fecha, age, sex, medRtAll, clinPd };
 
   // Crisis card SIEMPRE visible si Pregunta 9 >= 1 (incluso si solo comprobante)
   const cc = document.getElementById("crisisCard");
@@ -2141,7 +2286,7 @@ async function saveSelfToAccount(btn) {
   if (!tok) { location.href = "../app/?mode=register"; return; }
   btn.disabled = true; btn.textContent = "Guardando...";
   try {
-    const { res, answers, label, clinic, age, sex } = STATE.lastReport;
+    const { res, answers, label, clinic, age, sex, medRtAll, clinPd } = STATE.lastReport;
     const rawLbl = (label && label !== "Anónimo") ? label : `AUTO-${new Date().toISOString().slice(2,10).replace(/-/g,"")}`;
     const code = `IND-${rawLbl.replace(/[^a-zA-Z0-9\-_]/g,"-").slice(0,20)}`;
     const stRes = await fetch(`${API_BASE}/api/studies`, {
@@ -2160,12 +2305,17 @@ async function saveSelfToAccount(btn) {
         study_code: stData.code,
         submission_id: "self_" + Date.now().toString(36),
         participant_code: rawLbl.slice(0,32),
+        country_iso: STATE.countryIso || undefined,
         age_yr: age || null,
         sex_code: sex || "N",
         duration_sec: res.elapsedSec || 60,
-        rt_median_ms: 0,
+        rt_median_ms: medRtAll || 0,
         rt_fast_pct: res.fastPct || 0,
-        norm_consent: 0
+        consent_accepted: true,
+        consent_ver: STATE.consentVer || "2.0-INT",
+        consent_ts: STATE.consentTs || Math.floor(Date.now() / 1000),
+        norm_consent: 0,
+        paradata_v1: clinPd
       })
     });
     if (!subRes.ok) throw new Error("No se pudieron guardar las respuestas.");
@@ -2798,6 +2948,10 @@ function renderSelfLongitudinalTracker() {
       const lbl = d <= -6 ? "Mejoría fiable (RCI)" : (d >= 6 ? "Incremento relevante" : (pct >= 20 ? "Descenso ≥ 20 % (MCID)" : "Estable (variación normal)"));
       badges.push(`<span style="display:inline-block;padding:0.2rem 0.55rem;border-radius:6px;background:#F0FDFA;color:#0F766E;font-size:0.78rem;font-weight:600;">GAD-7: ${prev.gad} → ${curr.gad} (${d > 0 ? "+" + d : d} pts · ${lbl})</span>`);
     }
+    const daysGap = (prev.ts && curr.ts) ? Math.max(0, Math.round((curr.ts - prev.ts) / 86400000)) : null;
+    if (daysGap !== null && daysGap <= 7) {
+      html += `<div style="background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;border-radius:8px;padding:0.45rem 0.65rem;font-size:0.76rem;margin-bottom:0.5rem;line-height:1.45;"><strong>Nota metodológica (${daysGap} d):</strong> pasaron ≤ 7 días entre mediciones; variaciones rápidas iniciales pueden reflejar habituación al cuestionario (efecto Shrout).</div>`;
+    }
     html += `<div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.35rem;">${badges.join("")}</div>`;
     html += buildSelfEvolutionSvg(history);
     html += `<div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.65rem;"><span style="color:#1E3A8A;font-weight:600;">● PHQ-9/8</span> &nbsp;·&nbsp; <span style="color:#0F766E;font-weight:600;">● GAD-7</span> &nbsp;·&nbsp; <span style="color:#B45309;">--- Umbral orientativo (10)</span></div>`;
@@ -3214,6 +3368,13 @@ async function downloadPDF(previewOnly) {
   doc.text("I. INDICADORES DE CONSISTENCIA Y CALIDAD DEL PROTOCOLO", 14, y);
   y += 2.5;
   const mins = Math.floor(res.elapsedSec/60), secs = res.elapsedSec%60;
+  const pdfBaseMinSec = questions.length >= 15 ? 25 : (questions.length >= 9 ? 14 : 11);
+  const pdfEffMinSec = res.isAsymptomatic ? Math.round(pdfBaseMinSec * 0.5) : pdfBaseMinSec;
+  const nzRunVal = typeof res.maxNzRun === "number" ? res.maxNzRun : (res.isAsymptomatic ? 0 : res.maxRun);
+  const nzLim = questions.length >= 15 ? 14 : questions.length;
+  const timeStatus = res.elapsedSec >= pdfEffMinSec ? "Conforme" : "Revisar ritmo";
+  const lsStatus = res.isAsymptomatic ? "Conforme (asintomático)" : (nzRunVal < nzLim ? "Conforme" : "Revisar patrón");
+  const irvStatus = res.isAsymptomatic ? "Conforme (asintomático)" : (res.irv > 0 ? "Conforme" : "Revisar");
   doc.autoTable({
     startY: y, margin: { left:14, right:14 }, theme: "grid",
     styles: { font:"helvetica", fontSize:8, cellPadding:2.2, textColor:INK, lineColor:LINE, lineWidth:0.25 },
@@ -3222,9 +3383,9 @@ async function downloadPDF(previewOnly) {
     head: [["Indicador psicométrico", "Valor", "Criterio normativo", "Estado"]],
     body: [
       ["Ítems completados", `${res.nItems} / ${questions.length}`, "Protocolo completo", "Conforme"],
-      ["Tiempo activo de respuesta", `${mins} min ${secs} s`, ">= 45 segundos", res.elapsedSec >= 45 ? "Conforme" : "Revisar ritmo"],
-      ["Racha máxima idéntica (LongString)", String(res.maxRun), "Variación esperada", res.maxRun < questions.length ? "Conforme" : "Revisar patrón"],
-      ["Variabilidad intra-sujeto (IRV)", fmtEs(res.irv, 2), "> 0,00 (sin patrón plano)", res.irv > 0 ? "Conforme" : "Revisar"]
+      ["Tiempo activo de respuesta", `${mins} min ${secs} s`, `>= ${pdfEffMinSec} segundos`, timeStatus],
+      ["Cadena repetitiva no-cero", String(nzRunVal), `< ${nzLim} ítems (cero es válido)`, lsStatus],
+      ["Variabilidad intra-sujeto (IRV)", fmtEs(res.irv, 2), "Asintomático (0) válido; > 0 en síntomas", irvStatus]
     ]
   });
   y = doc.lastAutoTable.finalY + 8;
@@ -3611,12 +3772,21 @@ function resolveConfirm(val, fromPopState) {
 }
 
 function copySafe(text, btn, toastMsg) {
-  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).catch(() => {});
-  else {
-    const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select();
-    try { document.execCommand("copy"); } catch(e) {} ta.remove();
+  if (window.BivecCopy) {
+    window.BivecCopy(text, btn, "✓ Copiado", (ok) => {
+      if (ok) showToast(toastMsg || "Copiado");
+      else showToast("No se pudo copiar automáticamente; selecciona el texto");
+    });
+    return;
   }
-  showToast(toastMsg || "Copiado");
+  const fb = () => {
+    const ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;top:-9999px;opacity:0;";
+    document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch(e) {} ta.remove();
+    showToast(ok ? (toastMsg || "Copiado") : "Selecciona y copia manualmente");
+  };
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(() => showToast(toastMsg || "Copiado")).catch(fb);
+  else fb();
 }
 function copyTextValue(elId, btn) {
   const t = document.getElementById(elId)?.innerText || "";
@@ -4278,7 +4448,7 @@ async function loadPanelView(opts) {
           <button type="button" class="btn btn-soft btn-sm" onclick="openPanelConsentAnexo()">Consentimiento informado</button>
           <button type="button" class="btn btn-soft btn-sm" ${k.total_n === 0 ? `disabled style="opacity:0.5;cursor:not-allowed;" title="Disponible al recibir la primera respuesta"` : `onclick="openPanelVerificationAnexo()"`}>Certificado de aplicación</button>
           <button type="button" class="btn btn-soft btn-sm" onclick="openPanelLocalRoster()">${window.BivecLocalRoster && window.BivecLocalRoster.count() > 0 ? `Lista de nombres (${window.BivecLocalRoster.count()} cargados)` : "Lista de nombres (privada)"}</button>
-          ${k.total_n > 0 ? `<button type="button" class="btn btn-ghost btn-sm" onclick="openPanelApaDrawer()">Cita APA 7 para tesis</button>` : ""}
+          <button type="button" class="btn btn-ghost btn-sm" onclick="openPanelApaDrawer()">Cita APA 7 para tesis</button>
         </div>
         <details class="adv-disc" style="margin-top:0.65rem;padding:0.7rem 0.9rem;">
           <summary>Texto para tesis y descargas extra</summary>
@@ -4728,9 +4898,10 @@ async function downloadGroupExcel(btn, shareMode) {
     const wb = window.XLSX.utils.book_new();
     const ws1 = window.XLSX.utils.json_to_sheet(dataRows);
     window.XLSX.utils.book_append_sheet(wb, ws1, "Base_PHQ_GAD_SPSS");
-    if (d.partner_export && Array.isArray(d.partner_export.rows) && d.partner_export.rows.length) {
+    const partnerExport = d.partner || d.partner_export;
+    if (partnerExport && Array.isArray(partnerExport.rows) && partnerExport.rows.length) {
       const pMap = new Map();
-      d.partner_export.rows.forEach(pr => {
+      partnerExport.rows.forEach(pr => {
         const kPid = String(pr.participant_code || "").trim().toLowerCase();
         if (kPid && !pMap.has(kPid)) pMap.set(kPid, pr);
       });

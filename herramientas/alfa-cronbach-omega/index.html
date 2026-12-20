@@ -164,9 +164,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u1" />
-  <script src="/shared/bivec-chrome.js?v=20261221u1" defer></script>
-  <script src="/shared/bivec-docx-apa7.js?v=20261220v2" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u2" />
+  <script src="/shared/bivec-chrome.js?v=20261221u2" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261221u2" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -472,8 +472,8 @@
       <div id="apaRel" class="apa-box"></div>
       <div class="btn-row">
         <button type="button" class="btn" onclick="downloadRelDocx()">Descargar Word APA 7 (.docx) ↓</button>
-        <button type="button" class="btn btn-soft" onclick="copyApaRel()">Copiar párrafo APA 7</button>
-        <button type="button" class="btn btn-soft" onclick="copyTsvRel()">Copiar tabla (Word/Excel)</button>
+        <button type="button" class="btn btn-soft" onclick="copyApaRel(this)">Copiar párrafo APA 7</button>
+        <button type="button" class="btn btn-soft" onclick="copyTsvRel(this)">Copiar tabla (Word/Excel)</button>
         <span id="relMsg" class="st-msg" role="status"></span>
       </div>
 
@@ -493,6 +493,9 @@
         <div class="kpi"><span>Omega AFC (ω)</span><strong id="kAfcOmega">0,884</strong></div>
         <div class="kpi"><span>AVE (validez conv.)</span><strong id="kAfcAve">0,606</strong></div>
       </div>
+    </div>
+    <div class="btn-row" style="margin-top:0.65rem;">
+      <button type="button" class="btn btn-soft" onclick="copyAfcApa(this)">Copiar resultado ω + AVE (APA 7)</button>
     </div>
   </details>
 
@@ -541,8 +544,8 @@
     <h2>¿Por qué sale un Alfa de Cronbach negativo y cómo solucionarlo en SPSS y Excel?</h2>
     <p>Un <strong>Alfa de Cronbach negativo</strong> ocurre cuando existen ítems redactados en sentido inverso que no fueron recodificados antes de calcular la fiabilidad (o al mezclar subescalas opuestas), provocando varianza total menor que la suma de las varianzas individuales. Para corregirlo, invierte los ítems negativos y verifica que toda correlación ítem-total sea positiva.</p>
     <ul>
-      <li><strong>Fórmula de inversión en Excel / Sheets:</strong> <code>=(Máximo + Mínimo) - B2</code> (en Likert 1–5 usa <code>=6-B2</code>; en 0–3 usa <code>=3-B2</code>).</li>
-      <li><strong>Fórmula de Alfa de Cronbach en Excel:</strong> calcula la varianza de cada columna con <code>=VAR.S(B2:B51)</code>, súmalas, calcula la varianza de la columna Total con <code>=VAR.S(G2:G51)</code> y aplica <code>=(k/(k-1))*(1-(SumaVarItems/VarTotal))</code>.</li>
+      <li><strong>Fórmula de inversión en Excel / Sheets:</strong> <code>=(Máximo + Mínimo) - B2</code> (en Likert 1–5 usa <code>=6-B2</code>; en 0–3 usa <code>=3-B2</code>). <button type="button" class="btn btn-soft" style="min-height:28px;padding:0.2rem 0.55rem;font-size:0.74rem;margin-left:0.3rem;" onclick="BivecCopy('=6-B2', this, '✓ Copiada')">Copiar =6-B2</button></li>
+      <li><strong>Fórmula de Alfa de Cronbach en Excel:</strong> calcula la varianza de cada columna con <code>=VAR.S(B2:B51)</code>, súmalas, calcula la varianza de la columna Total con <code>=VAR.S(G2:G51)</code> y aplica <code>=(k/(k-1))*(1-(SumaVarItems/VarTotal))</code>. <button type="button" class="btn btn-soft" style="min-height:28px;padding:0.2rem 0.55rem;font-size:0.74rem;margin-left:0.3rem;" onclick="BivecCopy('=(5/(5-1))*(1-(SUMA(B52:F52)/G52))', this, '✓ Copiada')">Copiar ejemplo 5 ítems</button></li>
       <li><strong>Regla de oro de la columna <em>r ítem-total</em>:</strong> si un ítem presenta <em>r &lt; 0,00</em>, casi seguro es un ítem inverso sin recodificar; si presenta <em>r</em> entre 0,00 y 0,20 y al eliminarlo α sube notoriamente, evalúa depurarlo o revisarlo en el piloto.</li>
     </ul>
 
@@ -641,17 +644,7 @@ var _lastRelItems = [];
 function fmt(n, d) { return Number(n).toFixed(d == null ? 3 : d).replace(".", ","); }
 function loadReverseDemo() {
   document.getElementById("inData").value = "P1\tP2\tP3_Inverso\tP4\tP5\n5\t4\t1\t5\t5\n4\t4\t2\t4\t4\n2\t2\t4\t2\t2\n3\t3\t3\t3\t3\n5\t5\t1\t5\t4\n1\t2\t5\t1\t2\n4\t3\t2\t4\t4\n2\t1\t5\t2\t1\n5\t4\t1\t5\t4\n3\t3\t3\t2\t3";
-  function bvcPasteTo(id, calcFn, msgFn) {
-  var el = document.getElementById(id);
-  if (!el) return;
-  if (navigator.clipboard && navigator.clipboard.readText) {
-    navigator.clipboard.readText().then(function (txt) {
-      if (txt && txt.trim()) { el.value = txt; calcFn(); if (msgFn) msgFn("✓ Datos pegados desde tu portapapeles"); }
-      else { el.focus(); if (msgFn) msgFn("Copia tus columnas en Excel primero (Ctrl+C)."); }
-    }).catch(function () { el.focus(); el.select(); if (msgFn) msgFn("Pulsa Ctrl+V (o Mantener → Pegar) en el cuadro."); });
-  } else { el.focus(); if (msgFn) msgFn("Pulsa Ctrl+V (o Mantener → Pegar) en el cuadro."); }
-}
-calcRel();
+  calcRel();
 }
 function loadCsvFile(input) {
   var f = input.files && input.files[0];
@@ -889,16 +882,26 @@ function calcRel() {
     + (negItems.length ? " Nota metodológica: se detectaron correlaciones ítem-total negativas en " + negItems.join(", ") + ", por lo que se recomienda verificar la clave o inversión de ítems antes del reporte definitivo." : "");
 }
 function showRelMsg(t) { var el = document.getElementById("relMsg"); el.textContent = t; setTimeout(function () { el.textContent = ""; }, 2200); }
-function copyApaRel() {
+function copyApaRel(btn) {
   var txt = document.getElementById("apaRel").textContent;
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { showRelMsg("✓ Párrafo APA 7 copiado"); });
+  if (!txt) return;
+  if (window.BivecCopy) window.BivecCopy(txt, btn, "✓ Copiado", function (ok) { if (ok) showRelMsg("✓ Párrafo APA 7 copiado"); });
+  else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { showRelMsg("✓ Párrafo APA 7 copiado"); });
 }
-function copyTsvRel() {
+function copyTsvRel(btn) {
   if (!_lastRelItems.length) return;
   var tsv = "Ítem\tMedia\tDE\tr ítem-total\tα si se elimina\n" + _lastRelItems.map(function (it) {
     return [it.name, fmt(it.mean, 2), fmt(it.sd, 2), fmt(it.rit, 3), Number.isFinite(it.aDel) ? fmt(it.aDel, 3) : "—"].join("\t");
   }).join("\n");
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(tsv).then(function () { showRelMsg("✓ Tabla copiada para Word/Excel"); });
+  if (window.BivecCopy) window.BivecCopy(tsv, btn, "✓ Tabla copiada", function (ok) { if (ok) showRelMsg("✓ Tabla copiada para Word/Excel"); });
+  else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(tsv).then(function () { showRelMsg("✓ Tabla copiada para Word/Excel"); });
+}
+function copyAfcApa(btn) {
+  var om = (document.getElementById("kAfcOmega") || {}).textContent || "—";
+  var av = (document.getElementById("kAfcAve") || {}).textContent || "—";
+  if (om === "—") return;
+  var txt = "A partir de las cargas factoriales estandarizadas del análisis factorial confirmatorio, la fiabilidad compuesta de McDonald fue ω = " + om + " y la varianza media extraída fue AVE = " + av + " (calculado con BIVEC Open Lab, https://somosbivec.com/herramientas/alfa-cronbach-omega/).";
+  if (window.BivecCopy) window.BivecCopy(txt, btn, "✓ Copiado");
 }
 function invertNegativeItems() {
   var st = window._lastNegRel;

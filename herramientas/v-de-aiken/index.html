@@ -163,9 +163,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u1" />
-  <script src="/shared/bivec-chrome.js?v=20261221u1" defer></script>
-  <script src="/shared/bivec-docx-apa7.js?v=20261220v2" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u2" />
+  <script src="/shared/bivec-chrome.js?v=20261221u2" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261221u2" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -488,8 +488,8 @@
       <div id="apaOut" class="apa-box"></div>
       <div class="btn-row">
         <button type="button" class="btn" onclick="downloadAikenDocx()">Descargar Word APA 7 (.docx) ↓</button>
-        <button type="button" class="btn btn-soft" onclick="copyText('apaOut')">Copiar párrafo APA 7</button>
-        <button type="button" class="btn btn-soft" onclick="copyTsvTable()">Copiar tabla para Word / Excel</button>
+        <button type="button" class="btn btn-soft" onclick="copyText('apaOut', this)">Copiar párrafo APA 7</button>
+        <button type="button" class="btn btn-soft" onclick="copyTsvTable(this)">Copiar tabla para Word / Excel</button>
         <button type="button" class="btn btn-soft" onclick="downloadAikenExcel()">Exportar resultados (.csv Excel) ↓</button>
         <span id="stMsg" class="st-msg" role="status"></span>
       </div>
@@ -517,7 +517,13 @@
 
     <h2>Fórmula de la V de Aiken en Excel (lista para copiar) y comparativa con Lawshe / I-CVI</h2>
     <p>Para calcular la <strong>V de Aiken en Excel</strong> con 5 jueces en las celdas <code>B2:F2</code>, colocando el mínimo de escala (<code>l</code>) en <code>$H$1</code> y el máximo (<code>h</code>) en <code>$H$2</code>, copia cualquiera de estas dos fórmulas equivalentes:</p>
-    <div class="formula-box">=(PROMEDIO(B2:F2)-$H$1)/($H$2-$H$1)<br>=(SUMA(B2:F2)-(CONTAR(B2:F2)*$H$1))/(CONTAR(B2:F2)*($H$2-$H$1))</div>
+    <div class="formula-box" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;">
+      <span><code>=(PROMEDIO(B2:F2)-$H$1)/($H$2-$H$1)</code><br><code>=(SUMA(B2:F2)-(CONTAR(B2:F2)*$H$1))/(CONTAR(B2:F2)*($H$2-$H$1))</code></span>
+      <span style="display:inline-flex;gap:0.4rem;flex-wrap:wrap;">
+        <button type="button" class="btn btn-soft" onclick="BivecCopy('=(PROMEDIO(B2:F2)-$H$1)/($H$2-$H$1)', this, '✓ Fórmula ES copiada')">Copiar fórmula (Excel ES)</button>
+        <button type="button" class="btn btn-soft" onclick="BivecCopy('=(AVERAGE(B2:F2)-$H$1)/($H$2-$H$1)', this, '✓ Fórmula EN copiada')">Copiar (Excel EN)</button>
+      </span>
+    </div>
     <p><strong>V de Aiken vs. CVR de Lawshe vs. I-CVI:</strong> usa <strong>V de Aiken</strong> cuando tus jueces califiquen en escala ordinal politómica (1–4, 1–5 o 0–3) y necesites IC 95 %; usa <strong>CVR de Lawshe</strong> para rúbricas de 3 categorías (<em>Esencial / Útil / No necesario</em>) o <strong>I-CVI</strong> para dicotomizar puntuaciones 3–4 frente a 1–2 en enfermería y salud.</p>
 
     <h3>Tabla de criterios de decisión para validez de contenido</h3>
@@ -659,17 +665,7 @@ function setAikenScale(lVal, hVal, btn) {
   document.getElementById("inMin").value = String(lVal);
   document.getElementById("inMax").value = String(hVal);
   document.querySelectorAll("#aikenScalePills .preset-pill").forEach(function (b) { b.classList.toggle("active", b === btn); });
-  function bvcPasteTo(id, calcFn, msgFn) {
-  var el = document.getElementById(id);
-  if (!el) return;
-  if (navigator.clipboard && navigator.clipboard.readText) {
-    navigator.clipboard.readText().then(function (txt) {
-      if (txt && txt.trim()) { el.value = txt; calcFn(); if (msgFn) msgFn("✓ Datos pegados desde tu portapapeles"); }
-      else { el.focus(); if (msgFn) msgFn("Copia tus columnas en Excel primero (Ctrl+C)."); }
-    }).catch(function () { el.focus(); el.select(); if (msgFn) msgFn("Pulsa Ctrl+V (o Mantener → Pegar) en el cuadro."); });
-  } else { el.focus(); if (msgFn) msgFn("Pulsa Ctrl+V (o Mantener → Pegar) en el cuadro."); }
-}
-calcAiken();
+  calcAiken();
 }
 function loadExample() {
   document.getElementById("inMin").value = "1";
@@ -820,21 +816,20 @@ function showMsg(t) {
   el.textContent = t;
   setTimeout(function () { el.textContent = ""; }, 2200);
 }
-function copyText(id) {
+function copyText(id, btn) {
   var txt = document.getElementById(id).textContent;
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(txt).then(function () { showMsg("✓ Párrafo APA 7 copiado"); });
-  }
+  if (!txt) return;
+  if (window.BivecCopy) window.BivecCopy(txt, btn, "✓ Copiado", function (ok) { if (ok) showMsg("✓ Párrafo APA 7 copiado"); });
+  else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { showMsg("✓ Párrafo APA 7 copiado"); });
 }
-function copyTsvTable() {
+function copyTsvTable(btn) {
   if (!_lastRows.length) return;
   var tsv = "Ítem\tMedia\tV de Aiken\tIC 95 % Inf.\tIC 95 % Sup.\tDecisión\n"
     + _lastRows.map(function (r) {
       return [r.label, fmt(r.mean), fmt(r.v), fmt(r.lo), fmt(r.hi), r.ok ? "Aceptado" : "Revisar"].join("\t");
     }).join("\n");
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(tsv).then(function () { showMsg("✓ Tabla copiada (pégala en Word/Excel)"); });
-  }
+  if (window.BivecCopy) window.BivecCopy(tsv, btn, "✓ Tabla copiada", function (ok) { if (ok) showMsg("✓ Tabla copiada (pégala en Word/Excel)"); });
+  else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(tsv).then(function () { showMsg("✓ Tabla copiada (pégala en Word/Excel)"); });
 }
 function downloadAikenExcel() {
   if (!_lastRows.length) return;

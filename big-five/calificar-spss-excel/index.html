@@ -161,8 +161,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u1" />
-  <script src="/shared/bivec-chrome.js?v=20261221u1" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u2" />
+  <script src="/shared/bivec-chrome.js?v=20261221u2" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -447,11 +447,12 @@
   </div>
 
   <h2>2. Fórmula lista para calificar el Big Five en Excel</h2>
-  <p>Para invertir una columna en Excel sin convertir celdas vacías en números falsos, utiliza esta fórmula segura (cambia <code>6</code> por <code>8</code> si utilizas TIPI 1–7):</p>
-  <pre id="codeExcel">=SI(ESBLANCO(B2); ""; 6 - B2)
-/* En Excel en inglés: =IF(ISBLANK(B2), "", 6 - B2) */</pre>
+  <p>Para invertir una columna en Excel sin convertir celdas vacías en números falsos, copia y pega directamente esta fórmula en la celda destino (cambia <code>6</code> por <code>8</code> si utilizas TIPI 1–7):</p>
+  <pre id="codeExcel">=SI(ESBLANCO(B2); ""; 6 - B2)</pre>
+  <p style="font-size:0.84rem;color:var(--muted);margin-top:-0.35rem;">Si tu Excel está configurado en inglés, usa: <code>=IF(ISBLANK(B2), "", 6 - B2)</code></p>
   <div class="copy-row">
-    <button type="button" class="btn btn-soft" onclick="copyPre('codeExcel', this)">Copiar fórmula Excel</button>
+    <button type="button" class="btn btn-soft" onclick="BivecCopy('=SI(ESBLANCO(B2); &quot;&quot;; 6 - B2)', this, '✓ Fórmula ES copiada')">Copiar fórmula (Excel ES)</button>
+    <button type="button" class="btn btn-soft" onclick="BivecCopy('=IF(ISBLANK(B2), &quot;&quot;, 6 - B2)', this, '✓ Fórmula EN copiada')">Copiar fórmula (Excel EN)</button>
     <a class="btn" href="/test-big-five-es/archivos/BF-ES_Test-Big-Five-ES-Automatizado-Excel_v1.3.xlsx" download>Descargar Excel Automatizado BF-ES (.xlsx) ↓</a>
   </div>
 
@@ -598,6 +599,7 @@ EXECUTE.</pre>
 <script>
 function copyPre(id, btn) {
   var txt = document.getElementById(id).textContent;
+  if (window.BivecCopy) { window.BivecCopy(txt, btn, "✓ Copiado"); return; }
   if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(txt).then(function () {
       var orig = btn.textContent;

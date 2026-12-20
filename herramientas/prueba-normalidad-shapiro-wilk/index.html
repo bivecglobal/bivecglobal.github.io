@@ -91,9 +91,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u1" />
-  <script src="/shared/bivec-chrome.js?v=20261221u1" defer></script>
-  <script src="/shared/bivec-docx-apa7.js?v=20261220v2" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u2" />
+  <script src="/shared/bivec-chrome.js?v=20261221u2" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261221u2" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--muted-2:#64748B;--brand:#142B47;--brand-hover:#0F2138;--brand-soft:#EEF3F9;--ok:#0F766E;--ok-soft:#ECFDF5;--warn:#92400E;--warn-soft:#FFFBEB;--line:#E2E8F0;--line-strong:#CBD5E1;--font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -372,8 +372,8 @@
       <div id="apaNormalityOut" class="apa-box"></div>
       <div class="btn-row">
         <button type="button" class="btn btn-ok" onclick="downloadNormalityDocx()">Descargar Word APA 7 (.docx) ↓</button>
-        <button type="button" class="btn btn-soft" onclick="copyNormalityApa()">Copiar párrafo APA 7</button>
-        <button type="button" class="btn btn-soft" onclick="copyNormalityTsv()">Copiar tabla (Excel/Word)</button>
+        <button type="button" class="btn btn-soft" onclick="copyNormalityApa(this)">Copiar párrafo APA 7</button>
+        <button type="button" class="btn btn-soft" onclick="copyNormalityTsv(this)">Copiar tabla (Excel/Word)</button>
         <span id="nStatus" class="st-msg" role="status"></span>
       </div>
 
@@ -435,14 +435,13 @@
         <a href="/colaborar/">Auditor Excel y colaborar</a>
         <a href="/impacto/">Impacto abierto</a>
         <a href="/v/">Verificador de constancias</a>
-        <a href="/v/">Verificador criptográfico</a>
-        <a href="/permanencia/">Pacto de permanencia</a>
       </div>
 
       <div class="bvc-ftr-col">
         <h4>Laboratorio</h4>
         <a href="/nosotros/">Acerca de nosotros</a>
         <a href="/privacidad/">Privacidad</a>
+        <a href="/permanencia/">Pacto de permanencia</a>
         <a href="/terminos/">Términos y reembolsos</a>
         <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub ↗</span></a>
         <a href="https://zenodo.org/communities/psicometria-abierta" target="_blank" rel="noopener noreferrer">Zenodo ↗</a>
@@ -721,7 +720,14 @@
 
   window.loadNormalSample = function () {
     document.getElementById("normInput").value = "Estres_Laboral\tSatisfaccion\n42\t68\n45\t64\n48\t61\n50\t59\n51\t58\n52\t57\n53\t55\n54\t56\n55\t54\n56\t52\n57\t53\n58\t50\n59\t49\n60\t48\n61\t46\n63\t44\n65\t42\n66\t41\n69\t39\n72\t36\n49\t60\n53\t54\n56\t51\n58\t47\n62\t45";
-    window.pasteNormClipboard = function () {
+    window.calcNormality();
+  };
+
+  window.pasteNormClipboard = function () {
+    if (window.bvcPasteTo) {
+      window.bvcPasteTo("normInput", window.calcNormality, showNMsg);
+      return;
+    }
     var el = document.getElementById("normInput");
     if (!el) return;
     if (navigator.clipboard && navigator.clipboard.readText) {
@@ -731,6 +737,7 @@
       }).catch(function () { el.focus(); el.select(); showNMsg("Pulsa Ctrl+V (o Mantener → Pegar) en el cuadro."); });
     } else { el.focus(); showNMsg("Pulsa Ctrl+V (o Mantener → Pegar) en el cuadro."); }
   };
+
   window.sendNormToHyp = function () {
     try {
       var raw = document.getElementById("normInput").value || "";
@@ -745,9 +752,6 @@
     window.location.href = "/herramientas/contraste-hipotesis-apa7/?from=normalidad";
   };
 
-  window.calcNormality();
-  };
-
   window.loadSkewedSample = function () {
     var rows = ["Ansiedad_Puntaje"];
     var base = [0,0,0,1,1,1,1,2,2,2,2,3,3,3,4,4,4,5,5,6,6,7,8,9,10,12,14,16,19,21];
@@ -757,16 +761,19 @@
   };
 
   function showNMsg(t) { var e = document.getElementById("nStatus"); e.textContent = t; setTimeout(function () { e.textContent = ""; }, 2400); }
-  window.copyNormalityApa = function () {
+  window.copyNormalityApa = function (btn) {
     var txt = document.getElementById("apaNormalityOut").textContent;
-    if (txt && navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { showNMsg("✓ Párrafo APA 7 copiado"); });
+    if (!txt) return;
+    if (window.BivecCopy) window.BivecCopy(txt, btn, "✓ Copiado", function (ok) { if (ok) showNMsg("✓ Párrafo APA 7 copiado"); });
+    else if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { showNMsg("✓ Párrafo APA 7 copiado"); });
   };
-  window.copyNormalityTsv = function () {
+  window.copyNormalityTsv = function (btn) {
     if (!_lastResults.length) return;
     var tsv = "Variable\tn\tPrueba\tEstadístico\tp\tAsimetría\tDistribución\n" + _lastResults.map(function (r) {
       return [r.name, r.n, r.testName, fmt(r.stat, 3), fmtP(r.p), fmt(r.skew, 2), r.isNormal ? "Normal" : "No normal"].join("\t");
     }).join("\n");
-    if (navigator.clipboard) navigator.clipboard.writeText(tsv).then(function () { showNMsg("✓ Tabla copiada"); });
+    if (window.BivecCopy) window.BivecCopy(tsv, btn, "✓ Tabla copiada", function (ok) { if (ok) showNMsg("✓ Tabla copiada"); });
+    else if (navigator.clipboard) navigator.clipboard.writeText(tsv).then(function () { showNMsg("✓ Tabla copiada"); });
   };
   window.downloadNormalityDocx = function () {
     if (!_lastResults.length || !window.BivecDocxApa7) return;

@@ -491,8 +491,8 @@
     }
   </style>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u1" />
-  <script src="/shared/bivec-chrome.js?v=20261221u1" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u2" />
+  <script src="/shared/bivec-chrome.js?v=20261221u2" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body>
@@ -832,7 +832,7 @@
         <h3>Transparencia metodológica, asistencia con IA (COPE / ICMJE) y verificación abierta</h3>
         <p><strong>Rol de infraestructura científica abierta:</strong> BIVEC Open Lab opera como infraestructura técnica de implementación determinística de reactivos de dominio público, herramientas con arquitectura 0 PII (utilidad de calificación y exportación, no historia clínica) y análisis reproducibles sobre microdatos públicos abiertos.</p>
         <p><strong>Declaración de uso de IA (COPE / ICMJE):</strong> Se emplean herramientas de inteligencia artificial como apoyo en desarrollo de software, pruebas automatizadas y maquetación técnica. Ningún sistema de IA figura como autor; toda fórmula, clave de inversión, baremo y referencia primaria se verifica contra código determinístico abierto bajo responsabilidad íntegra de la dirección técnica.</p>
-        <p><strong>Niveles de verificación pública:</strong> Cada instrumento distingue explícitamente entre <em>Nivel 1</em> (código y datos 100 % auditables en GitHub/Zenodo/Figshare), <em>Nivel 2</em> (verificación computacional independiente o auditoría externa abierta) y <em>Nivel 3</em> (artículos revisados por pares). La auditoría abierta está permanentemente habilitada en <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer" style="color:var(--brand);text-decoration:underline;">GitHub</a>.</p>
+        <p><strong>Niveles de verificación pública:</strong> Cada instrumento distingue explícitamente entre <em>Nivel 1</em> (código y datos 100 % auditables en GitHub y Zenodo), <em>Nivel 2</em> (verificación computacional independiente o auditoría externa abierta) y <em>Nivel 3</em> (artículos revisados por pares). La auditoría abierta está permanentemente habilitada en <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer" style="color:var(--brand);text-decoration:underline;">GitHub</a>.</p>
       </div>
       <div class="scope-note">
         <strong>Alcance profesional:</strong> Los instrumentos de BIVEC Open Lab están concebidos para investigación académica, docencia universitaria, orientación, autoconocimiento y apoyo técnico profesional. Sus puntuaciones reflejan autoinformes estandarizados y <strong>no sustituyen una evaluación clínica integral ni constituyen un diagnóstico médico o psicológico</strong>.
@@ -953,6 +953,7 @@
 <script>
 function copyInstitutionalMail(btn){
   var m="somosbivec@gmail.com";
+  if(window.BivecCopy){ window.BivecCopy(m,btn,"✓ Copiado"); return; }
   var done=function(){if(!btn)return;var orig=btn.textContent;btn.textContent="✓ Copiado";setTimeout(function(){btn.textContent=orig;},1800);};
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(m).then(done).catch(done);}else{done();}
 }

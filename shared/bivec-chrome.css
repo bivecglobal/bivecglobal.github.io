@@ -464,9 +464,27 @@ footer.bvc-ftr {
   color: var(--bvc-muted);
 }
 
-/* Global grid safety (prevents 1fr min-content blowout on all viewports) */
+/* Global grid & citation wrap safety (prevents 1fr min-content blowout & mobile citation clipping) */
 .grid-2 > *, .calc-grid > *, .tools-grid > *, .row-2 > *, .card, .tbl-wrap, .guide-tbl-wrap, .cmp-wrap, main {
   min-width: 0;
+}
+.apa-box, .gen-out, .preview-paper, .tpl-box, .apa-cite, #masterCite, .cite-txt, .cite-box {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.code-box {
+  white-space: pre;
+  overflow-x: auto;
+  max-width: 100%;
+}
+.bvc-copied {
+  border-color: var(--bvc-ok) !important;
+  color: var(--bvc-ok) !important;
+}
+.btn.bvc-copied:not(.btn-soft) {
+  background: var(--bvc-ok) !important;
+  border-color: var(--bvc-ok) !important;
+  color: #FFFFFF !important;
 }
 .tbl-wrap, .guide-tbl-wrap, .cmp-wrap {
   max-width: 100%;

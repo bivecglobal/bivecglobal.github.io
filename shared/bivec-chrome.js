@@ -243,4 +243,90 @@
   window.addEventListener("resize", function () {
     if (window.innerWidth > 900 && !drw.hidden) setOpen(false);
   });
+
+  // 5. Universal clipboard copy (Clipboard API + hardened execCommand fallback for mobile WebViews)
+  window.BivecCopy = function (text, btn, okLabel, onDone) {
+    var payload = String(text == null ? "" : text);
+    if (!payload) return Promise.resolve(false);
+
+    function finish(ok) {
+      if (btn && btn.nodeType === 1) {
+        if (!btn.dataset.bvcOrigText) btn.dataset.bvcOrigText = btn.textContent;
+        if (!btn.dataset.bvcOrigW) {
+          var rect = btn.getBoundingClientRect ? btn.getBoundingClientRect() : null;
+          if (rect && rect.width > 40) btn.style.minWidth = Math.ceil(rect.width) + "px";
+          btn.dataset.bvcOrigW = "1";
+        }
+        if (btn.__bvcCopyTimer) clearTimeout(btn.__bvcCopyTimer);
+        btn.textContent = ok
+          ? (okLabel || (isEn ? "✓ Copied" : "✓ Copiado"))
+          : (isEn ? "Copy manually" : "Copia manual (Ctrl+C)");
+        btn.classList.toggle("bvc-copied", Boolean(ok));
+        btn.__bvcCopyTimer = setTimeout(function () {
+          btn.textContent = btn.dataset.bvcOrigText || btn.textContent;
+          btn.classList.remove("bvc-copied");
+          btn.__bvcCopyTimer = null;
+        }, 1800);
+      }
+      if (typeof onDone === "function") {
+        try { onDone(Boolean(ok)); } catch (e) {}
+      }
+      return Boolean(ok);
+    }
+
+    function legacyFallback() {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = payload;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-9999px";
+        ta.style.left = "-9999px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, payload.length);
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        return finish(ok);
+      } catch (e) {
+        return finish(false);
+      }
+    }
+
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function" && window.isSecureContext !== false) {
+      return navigator.clipboard.writeText(payload).then(
+        function () { return finish(true); },
+        function () { return legacyFallback(); }
+      );
+    }
+    return Promise.resolve(legacyFallback());
+  };
+
+  // 6. Universal clipboard paste helper for thesis calculators
+  window.bvcPasteTo = function (id, calcFn, msgFn) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    if (navigator.clipboard && typeof navigator.clipboard.readText === "function") {
+      navigator.clipboard.readText().then(function (txt) {
+        if (txt && txt.trim()) {
+          el.value = txt;
+          if (typeof calcFn === "function") calcFn();
+          if (typeof msgFn === "function") msgFn("✓ Datos pegados desde tu portapapeles");
+        } else {
+          el.focus();
+          if (typeof msgFn === "function") msgFn("Copia tus columnas en Excel primero (Ctrl+C).");
+        }
+      }).catch(function () {
+        el.focus();
+        try { el.select(); } catch (e) {}
+        if (typeof msgFn === "function") msgFn("Pulsa Ctrl+V (o Mantener → Pegar) en el cuadro.");
+      });
+    } else {
+      el.focus();
+      if (typeof msgFn === "function") msgFn("Pulsa Ctrl+V (o Mantener → Pegar) en el cuadro.");
+    }
+  };
 })();

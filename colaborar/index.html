@@ -331,8 +331,8 @@
   @media (max-width:680px) { .audit-kpis { grid-template-columns:1fr 1fr; } }
 </style>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u1" />
-  <script src="/shared/bivec-chrome.js?v=20261221u1" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u2" />
+  <script src="/shared/bivec-chrome.js?v=20261221u2" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body>
@@ -1589,6 +1589,7 @@ function renderAuditPanel(audit) {
 function copyAuditApa(btn) {
   const txt = document.getElementById("auditApaText")?.textContent || "";
   if (!txt) return;
+  if (window.BivecCopy) { window.BivecCopy(txt, btn, "✓ Párrafo copiado"); return; }
   const done = () => { const o = btn.textContent; btn.textContent = "✓ Párrafo copiado"; setTimeout(() => btn.textContent = o, 1800); };
   if (navigator.clipboard?.writeText) navigator.clipboard.writeText(txt).then(done).catch(done); else done();
 }
@@ -2057,6 +2058,7 @@ function copyReceipt(btn) {
     `Fecha: ${lastReceipt.dateUtc}\n` +
     `Huella SHA-256: ${lastReceipt.hash}\n` +
     `Registrar tesis al defender: ${lastReceipt.returnUrl}`;
+  if (window.BivecCopy) { window.BivecCopy(txt, btn, "✓ Copiado"); return; }
   const done = () => { const o = btn.textContent; btn.textContent = "✓ Copiado"; setTimeout(() => btn.textContent = o, 1800); };
   if (navigator.clipboard?.writeText) navigator.clipboard.writeText(txt).then(done).catch(done); else done();
 }
@@ -2345,7 +2347,7 @@ async function openConstanciaPreview(rec, isSample) {
     card.querySelector("#bivecCertDlDocx").onclick = async () => {
       if (!window.BivecDocxApa7 || !window.BivecDocxApa7.downloadImageAnnexDocx) {
         try {
-          await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "/shared/bivec-docx-apa7.js?v=20261220v2"; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+          await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "/shared/bivec-docx-apa7.js?v=20261221u2"; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
         } catch (e) {}
       }
       if (window.BivecDocxApa7 && window.BivecDocxApa7.downloadImageAnnexDocx) {

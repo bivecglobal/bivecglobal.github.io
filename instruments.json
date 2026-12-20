@@ -30,7 +30,7 @@
       "short_name": "PHQ-9 + GAD-7 (PHQ-ADS)",
       "items_label": "16 ítems · 2–3 min",
       "construct": "Sintomatología depresiva, ansiosa y carga afectiva global (incluye modo PHQ-8 sin ítem 9 para encuestas masivas)",
-      "norms_label": "Adultos ≥ 18 (4 países) · N = 275.908 · ω ordinal = 0,92–0,97 · RCI",
+      "norms_label": "Adultos ≥ 18 (5 países: PE, ES, CO, MX, EE. UU. hispano) · N = 275.908 · ω ordinal = 0,92–0,97 · RCI",
       "license_dspace": "Pfizer 2010 (libre sin regalías) · CC BY 4.0 / MIT (Apto DSpace)",
       "formats": "PDF A4 · Excel A4 · SPSS · R · Python · Jamovi · FHIR/LOINC",
       "apply_url": "https://somosbivec.com/test-phq-gad-es/",

@@ -129,8 +129,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u1" />
-  <script src="/shared/bivec-chrome.js?v=20261221u1" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u2" />
+  <script src="/shared/bivec-chrome.js?v=20261221u2" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -376,28 +376,24 @@
     </table>
   </div>
 
-  <h2>2. Fórmulas listas para Excel y Google Sheets</h2>
-  <p>Asumiendo que una fila (fila 2) contiene <code>phq1..phq9</code> en las columnas <strong>B2:J2</strong> y <code>gad1..gad7</code> en <strong>K2:Q2</strong> (ya codificados de 0 a 3):</p>
-  <pre id="codeExcel"><code>* Total PHQ-9 con control de datos perdidos (máx. 1 omisión) en R2:
-=SI(CONTAR(B2:J2)&lt;8; ""; REDONDEAR(PROMEDIO(B2:J2)*9; 0))
-
-* Severidad PHQ-9 en S2:
-=SI(R2=""; ""; SI(R2&gt;=20; "Grave"; SI(R2&gt;=15; "Moderadamente grave"; SI(R2&gt;=10; "Moderada"; SI(R2&gt;=5; "Leve"; "Mínima")))))
-
-* Alerta prioritaria Ítem 9 (columna J2) en T2:
-=SI(J2&gt;=1; "ALERTA ÍTEM 9 — Valorar riesgo"; "Sin alerta")
-
-* Total GAD-7 con control de omisiones (máx. 1) en U2:
-=SI(CONTAR(K2:Q2)&lt;6; ""; REDONDEAR(PROMEDIO(K2:Q2)*7; 0))
-
-* Severidad GAD-7 en V2:
-=SI(U2=""; ""; SI(U2&gt;=15; "Severa"; SI(U2&gt;=10; "Moderada"; SI(U2&gt;=5; "Leve"; "Mínima"))))
-
-* Índice combinado PHQ-ADS (0-48) en W2:
-=SI(O(R2=""; U2=""); ""; R2+U2)</code></pre>
+  <h2>2. Fórmulas listas para Excel y Google Sheets (1 clic por celda)</h2>
+  <p>Asumiendo que la fila 2 contiene <code>phq1..phq9</code> en <strong>B2:J2</strong> y <code>gad1..gad7</code> en <strong>K2:Q2</strong> (ya codificados de 0 a 3), copia cada fórmula limpia sin comentarios directamente en la celda indicada:</p>
+  <div class="tbl-wrap">
+    <table>
+      <caption>Tabla 2. Fórmulas exactas de calificación PHQ-9, GAD-7 y PHQ-ADS para Excel en español (copiar y pegar)</caption>
+      <thead><tr><th scope="col">Celda</th><th scope="col">Qué calcula</th><th scope="col">Fórmula lista para Excel</th><th scope="col">Acción</th></tr></thead>
+      <tbody>
+        <tr><td><strong>R2</strong></td><td>Total PHQ-9 (prorrateo máx. 1 omisión)</td><td><code>=SI(CONTAR(B2:J2)&lt;8; ""; REDONDEAR(PROMEDIO(B2:J2)*9; 0))</code></td><td><button type="button" class="btn btn-soft" style="min-height:32px;padding:0.25rem 0.65rem;font-size:0.76rem;" onclick="BivecCopy('=SI(CONTAR(B2:J2)<8; &quot;&quot;; REDONDEAR(PROMEDIO(B2:J2)*9; 0))', this)">Copiar</button></td></tr>
+        <tr><td><strong>S2</strong></td><td>Severidad PHQ-9</td><td><code>=SI(R2=""; ""; SI(R2&gt;=20; "Grave"; SI(R2&gt;=15; "Moderadamente grave"; SI(R2&gt;=10; "Moderada"; SI(R2&gt;=5; "Leve"; "Mínima")))))</code></td><td><button type="button" class="btn btn-soft" style="min-height:32px;padding:0.25rem 0.65rem;font-size:0.76rem;" onclick="BivecCopy('=SI(R2=&quot;&quot;; &quot;&quot;; SI(R2>=20; &quot;Grave&quot;; SI(R2>=15; &quot;Moderadamente grave&quot;; SI(R2>=10; &quot;Moderada&quot;; SI(R2>=5; &quot;Leve&quot;; &quot;Mínima&quot;)))))', this)">Copiar</button></td></tr>
+        <tr><td><strong>T2</strong></td><td>Alerta prioritaria Ítem 9 (J2)</td><td><code>=SI(J2&gt;=1; "ALERTA ÍTEM 9 — Valorar riesgo"; "Sin alerta")</code></td><td><button type="button" class="btn btn-soft" style="min-height:32px;padding:0.25rem 0.65rem;font-size:0.76rem;" onclick="BivecCopy('=SI(J2>=1; &quot;ALERTA ÍTEM 9 — Valorar riesgo&quot;; &quot;Sin alerta&quot;)', this)">Copiar</button></td></tr>
+        <tr><td><strong>U2</strong></td><td>Total GAD-7 (prorrateo máx. 1 omisión)</td><td><code>=SI(CONTAR(K2:Q2)&lt;6; ""; REDONDEAR(PROMEDIO(K2:Q2)*7; 0))</code></td><td><button type="button" class="btn btn-soft" style="min-height:32px;padding:0.25rem 0.65rem;font-size:0.76rem;" onclick="BivecCopy('=SI(CONTAR(K2:Q2)<6; &quot;&quot;; REDONDEAR(PROMEDIO(K2:Q2)*7; 0))', this)">Copiar</button></td></tr>
+        <tr><td><strong>V2</strong></td><td>Severidad GAD-7</td><td><code>=SI(U2=""; ""; SI(U2&gt;=15; "Severa"; SI(U2&gt;=10; "Moderada"; SI(U2&gt;=5; "Leve"; "Mínima"))))</code></td><td><button type="button" class="btn btn-soft" style="min-height:32px;padding:0.25rem 0.65rem;font-size:0.76rem;" onclick="BivecCopy('=SI(U2=&quot;&quot;; &quot;&quot;; SI(U2>=15; &quot;Severa&quot;; SI(U2>=10; &quot;Moderada&quot;; SI(U2>=5; &quot;Leve&quot;; &quot;Mínima&quot;))))', this)">Copiar</button></td></tr>
+        <tr><td><strong>W2</strong></td><td>Índice combinado PHQ-ADS (0–48)</td><td><code>=SI(O(R2=""; U2=""); ""; R2+U2)</code></td><td><button type="button" class="btn btn-soft" style="min-height:32px;padding:0.25rem 0.65rem;font-size:0.76rem;" onclick="BivecCopy('=SI(O(R2=&quot;&quot;; U2=&quot;&quot;); &quot;&quot;; R2+U2)', this)">Copiar</button></td></tr>
+      </tbody>
+    </table>
+  </div>
   <div class="copy-row">
-    <button type="button" class="btn" onclick="copyPre('codeExcel', this)">Copiar fórmulas Excel</button>
-    <a class="btn btn-soft" href="/test-phq-gad-es/archivos/BIVEC_PHQ9_GAD7_Automatizado_v1.0.xlsx" download>Descargar Plantilla Excel Automatizada (.xlsx) ↓</a>
+    <a class="btn" href="/test-phq-gad-es/archivos/BIVEC_PHQ9_GAD7_Automatizado_v1.0.xlsx" download>Descargar Plantilla Excel Automatizada (.xlsx) ↓</a>
   </div>
 
   <h2>3. Sintaxis SPSS (.sps) lista para copiar (con datos perdidos y alertas)</h2>

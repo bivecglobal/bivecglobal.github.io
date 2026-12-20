@@ -170,8 +170,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u1" />
-  <script src="/shared/bivec-chrome.js?v=20261221u1" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u2" />
+  <script src="/shared/bivec-chrome.js?v=20261221u2" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -247,6 +247,7 @@
     .cross-card span { display:block; font-size:0.79rem; color:var(--muted); line-height:1.45; }
     @media (max-width:820px) { .grid-2 { grid-template-columns:1fr; } .cross-grid { grid-template-columns:1fr; } }
   </style>
+  <script src="/shared/bivec-docx-apa7.js?v=20261221u2" defer></script>
 </head>
 <body data-bvc-tool="1">
 <!-- BIVEC:HEADER:START -->
@@ -485,7 +486,8 @@
 
       <div id="noteOut" class="note-box"></div>
       <div class="btn-row">
-        <button type="button" class="btn" onclick="copyRciNote()">Copiar nota de evolución clínica</button>
+        <button type="button" class="btn" onclick="copyRciNote(this)">Copiar nota de evolución clínica</button>
+        <button type="button" class="btn btn-soft" onclick="exportRciDocx()">Descargar Word APA 7 (.docx) ↓</button>
         <span id="rciMsg" style="font-size:0.8rem;color:var(--ok);font-weight:600;" role="status"></span>
       </div>
 
@@ -648,6 +650,7 @@ function applyPreset(key, btn) {
   if (adv) adv.open = (key === "custom");
   calcRci();
 }
+var _lastRciRes = null;
 function calcRci() {
   var t1 = parseFloat(document.getElementById("inT1").value);
   var t2 = parseFloat(document.getElementById("inT2").value);
@@ -656,6 +659,7 @@ function calcRci() {
   var cut = parseFloat(document.getElementById("inCut").value);
   var dir = document.getElementById("inDir").value;
   if (![t1, t2, sd, rel].every(Number.isFinite) || sd <= 0 || rel <= 0 || rel >= 1) {
+    _lastRciRes = null;
     var vb0 = document.getElementById("verdictBox");
     if (vb0) vb0.className = "verdict warn";
     document.getElementById("verdictTitle").textContent = "Completa los parámetros numéricos";
@@ -719,20 +723,55 @@ function calcRci() {
     + '</svg>';
 
   var pName = PRESETS[_activePreset].name;
-  document.getElementById("noteOut").textContent = "Seguimiento psicométrico (" + pName + ")\n"
-    + "Entre la medición basal (T1 = " + t1 + ") y el seguimiento (T2 = " + t2 + "), se observó una variación de Δ = " + (diff > 0 ? "+" : "") + fmt(diff, 1)
+  var noteTxt = "Entre la medición basal (T1 = " + t1 + ") y el seguimiento (T2 = " + t2 + "), se observó una variación de Δ = " + (diff > 0 ? "+" : "") + fmt(diff, 1)
     + " puntos (SEm = " + fmt(sem, 2) + "; Sdiff = " + fmt(sdiff, 2) + "; RCI = " + (rci > 0 ? "+" : "") + fmt(rci, 2) + ", umbral 95 % = ±" + fmt(thresh, 1)
     + " pts), clasificada según Jacobson y Truax (1991) como: " + title + ".";
+  document.getElementById("noteOut").textContent = "Seguimiento psicométrico (" + pName + ")\n" + noteTxt;
+  _lastRciRes = { pName: pName, t1: t1, t2: t2, sd: sd, rel: rel, cut: cut, sem: sem, sdiff: sdiff, diff: diff, rci: rci, thresh: thresh, title: title, noteTxt: noteTxt };
 }
-function copyRciNote() {
+function copyRciNote(btn) {
   var txt = document.getElementById("noteOut").textContent;
-  if (navigator.clipboard && navigator.clipboard.writeText) {
+  var m = document.getElementById("rciMsg");
+  if (window.BivecCopy) {
+    window.BivecCopy(txt, btn, "✓ Copiado", function (ok) {
+      if (m) { m.textContent = ok ? "✓ Nota copiada" : "Selecciona y copia manualmente"; setTimeout(function () { m.textContent = ""; }, 2200); }
+    });
+  } else if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(txt).then(function () {
-      var m = document.getElementById("rciMsg");
-      m.textContent = "✓ Nota copiada";
-      setTimeout(function () { m.textContent = ""; }, 2200);
+      if (m) { m.textContent = "✓ Nota copiada"; setTimeout(function () { m.textContent = ""; }, 2200); }
     });
   }
+}
+function exportRciDocx() {
+  if (!_lastRciRes) calcRci();
+  if (!_lastRciRes || !window.BivecDocxApa7 || !window.BivecDocxApa7.downloadTableDocx) return;
+  var r = _lastRciRes;
+  var rows = [
+    ["Instrumento / Escala", r.pName],
+    ["Puntuación basal (T1)", fmt(r.t1, 1)],
+    ["Puntuación seguimiento (T2)", fmt(r.t2, 1)],
+    ["Cambio bruto (Δ = T2 − T1)", (r.diff > 0 ? "+" : "") + fmt(r.diff, 1)],
+    ["Parámetros normativos (DE · r)", "DE = " + fmt(r.sd, 2) + " · r = " + fmt(r.rel, 2)],
+    ["Error estándar (SEm / Sdiff)", "SEm = " + fmt(r.sem, 2) + " · Sdiff = " + fmt(r.sdiff, 2)],
+    ["Índice de Cambio Fiable (RCI / ICF)", (r.rci > 0 ? "+" : "") + fmt(r.rci, 2) + " (umbral 95 % = ±" + fmt(r.thresh, 1) + " pts)"],
+    ["Punto de corte clínico", Number.isFinite(r.cut) ? fmt(r.cut, 1) : "No especificado"],
+    ["Clasificación (Jacobson & Truax, 1991)", r.title]
+  ];
+  window.BivecDocxApa7.downloadTableDocx({
+    filename: "BIVEC_Cambio_Clinico_RCI_APA7.docx",
+    tableNumber: "Tabla 1",
+    tableTitle: "Evaluación de cambio clínico fiable (RCI / ICF) entre T1 y T2 (" + r.pName + ")",
+    headers: ["Indicador psicométrico", "Resultado"],
+    rows: rows,
+    alignments: ["left", "right"],
+    note: "Un |RCI| ≥ 1,96 (p < 0,05 bilateral) indica cambio estadísticamente superior al error de medida del instrumento.",
+    paragraphs: [r.noteTxt],
+    references: [
+      "Jacobson, N. S., & Truax, P. (1991). Clinical significance: A statistical approach to defining meaningful change in psychotherapy research. *Journal of Consulting and Clinical Psychology*, *59*(1), 12–19. https://doi.org/10.1037/0022-006X.59.1.12"
+    ],
+    toolSlug: "calculadora-rci-cambio-clinico",
+    toolUrl: "https://somosbivec.com/herramientas/calculadora-rci-cambio-clinico/"
+  });
 }
 (function applyRciParams() {
   try {

@@ -11,7 +11,7 @@
 - Dirección científica: Jaime Alexander Imbaquingo Castro (ORCID: https://orcid.org/0009-0001-3526-946X · Google Scholar: https://scholar.google.com/citations?user=mNEt-mgAAAAJ)
 - Organización GitHub oficial: https://github.com/bivecglobal
 - Organización Hugging Face oficial: https://huggingface.co/bivec-open-lab (Dataset: https://huggingface.co/datasets/bivec/open-norms-es · Space interactivo: https://huggingface.co/spaces/bivec-open-lab/psychometrics-es)
-- Paquetes abiertos reproducibles: Python + MCP (`https://github.com/bivecglobal/bivec-psychometrics`) · Paquete R (`https://github.com/bivecglobal/bivec-r`, R-universe)
+- Código abierto reproducible: Python + MCP (`https://github.com/bivecglobal/bivec-psychometrics`) · Scripts Base-R y SPSS auditables en `https://github.com/bivecglobal`
 - API REST v1 y Servidor Remote MCP (0 PII, paridad 0,0000, HL7 FHIR R4 / LOINC): https://api.somosbivec.com/ (`https://api.somosbivec.com/mcp`, `https://api.somosbivec.com/.well-known/mcp/server-card.json`, `https://api.somosbivec.com/openapi.json`)
 - Comunidad Zenodo: https://zenodo.org/communities/psicometria-abierta
 - Registro Zenodo BF-ES v1.3.0: https://doi.org/10.5281/zenodo.25072172
@@ -80,7 +80,7 @@ Para evolucionar los baremos operativos hacia normas nativas estratificadas por 
 - Resumen de Baremos Abiertos CSV (N = 2.518, 15 países): https://somosbivec.com/test-big-five-es/archivos/bf_es_norm_summary.csv
 
 Citación APA 7.ª edición (BF-ES v1.3.0):
-Imbaquingo Castro, J. A. (2026). Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante (Version 1.3.0, pp. 1-39). BIVEC Open Lab. https://somosbivec.com/test-big-five-es/ · https://doi.org/10.5281/zenodo.25072172
+Imbaquingo Castro, J. A. (2026). Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante (Versión 1.3.0, pp. 1–39). BIVEC Open Lab. https://doi.org/10.5281/zenodo.25072172
 
 Fuente original del inventario (citar conjuntamente):
 Johnson, J. A. (2014). Measuring thirty facets of the Five Factor Model with a 120-item public domain inventory: Development of the IPIP-NEO-120. Journal of Research in Personality, 51, 78-89. https://doi.org/10.1016/j.jrp.2014.05.003

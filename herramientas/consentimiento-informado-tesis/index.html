@@ -149,8 +149,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u1" />
-  <script src="/shared/bivec-chrome.js?v=20261221u1" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u2" />
+  <script src="/shared/bivec-chrome.js?v=20261221u2" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -455,7 +455,7 @@
       <div class="btn-row">
         <button type="button" class="btn" onclick="downloadCustomDocx()">Descargar Word editable (.docx) ↓</button>
         <button type="button" class="btn btn-soft" onclick="printConsentPdf()">Imprimir / Guardar PDF A4</button>
-        <button type="button" class="btn btn-soft" onclick="copyCurrentConsent()">Copiar texto</button>
+        <button type="button" class="btn btn-soft" onclick="copyCurrentConsent(this)">Copiar texto</button>
         <span id="cStatus" class="st-msg" role="status"></span>
       </div>
 
@@ -579,7 +579,7 @@
 </footer>
 <!-- BIVEC:FOOTER:END -->
 
-<script src="/shared/bivec-consent-legal.js?v=20261220v4"></script>
+<script src="/shared/bivec-consent-legal.js?v=20261221u2"></script>
 <script>
 var CONSENT_LAWS = {
   EC: { name: "Ecuador", comite: "Comité de Ética de Investigación en Seres Humanos (CEISH)", law: "Ley Orgánica de Protección de Datos Personales (LOPDP, 2021) y lineamientos CEISH del MSP", crisis: "Línea 171 opción 6 (MSP Ecuador) · Emergencias 911" },
@@ -704,10 +704,11 @@ function showConsentMsg(msg) {
   setTimeout(function () { el.textContent = ""; }, 2600);
 }
 
-function copyCurrentConsent() {
+function copyCurrentConsent(btn) {
   var d = getConsentData();
   var txt = _cTab === "apa" ? d.apaText : d.docText;
-  if (navigator.clipboard && navigator.clipboard.writeText) {
+  if (window.BivecCopy) window.BivecCopy(txt, btn, "✓ Copiado", function (ok) { if (ok) showConsentMsg("✓ Copiado al portapapeles"); });
+  else if (navigator.clipboard && navigator.clipboard.writeText) {
     navigator.clipboard.writeText(txt).then(function () { showConsentMsg("✓ Copiado al portapapeles"); });
   }
 }

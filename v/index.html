@@ -52,9 +52,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u1" />
-  <script src="/shared/bivec-chrome.js?v=20261221u1" defer></script>
-  <script src="/shared/bivec-consent-legal.js?v=20261220v4"></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u2" />
+  <script src="/shared/bivec-chrome.js?v=20261221u2" defer></script>
+  <script src="/shared/bivec-consent-legal.js?v=20261221u2"></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -401,7 +401,7 @@
       <div id="directLookupWrap" class="no-print" style="margin-bottom:1.15rem;">
         <label for="manualTokenInput" style="display:block;font-size:.82rem;font-weight:700;color:var(--ink-deep);margin-bottom:.4rem;">Ingresa un código de estudio (ej. EST-2026-01), enlace QR o firma digital:</label>
         <div class="input-row">
-          <input id="manualTokenInput" type="text" placeholder="Ej.: EST-2026-01  ó  https://somosbivec.com/v/#..." aria-label="Código de estudio o enlace firmado" />
+          <input id="manualTokenInput" type="text" placeholder="Ej.: EST-2026-01  ó  https://somosbivec.com/v/#..." aria-label="Código de estudio o enlace firmado" onkeydown="if(event.key==='Enter'){event.preventDefault();verifyManualInput();}" />
           <button type="button" class="btn" onclick="verifyManualInput()">Verificar ahora</button>
           <button type="button" class="btn btn-soft" onclick="loadDemoVerification()">Ver ejemplo</button>
         </div>
@@ -413,7 +413,9 @@
 
       <div id="verifiedActions" class="act-grid no-print" style="display:none;">
         <button type="button" class="btn" onclick="window.print()">Imprimir / Guardar respaldo PDF</button>
-        <button type="button" class="btn btn-soft" id="copyMinutesBtn" onclick="copyTribunalSummary()">Copiar resumen de verificación</button>
+        <button type="button" class="btn btn-soft" id="copyMinutesBtn" onclick="copyTribunalSummary(this)">Copiar resumen de verificación</button>
+        <button type="button" class="btn btn-soft" id="copyVerifyLinkBtn" onclick="copyVerifyLink(this)">Copiar enlace /v/</button>
+        <button type="button" class="btn btn-soft" id="copySealBtn" style="display:none;" onclick="copyVerifiedSeal(this)">Copiar código / sello</button>
       </div>
     </div>
   </section>
@@ -423,7 +425,7 @@
     <summary>Verificar otro código de estudio o enlace firmado</summary>
     <div class="tool-body">
       <div class="input-row">
-        <input id="altTokenInput" type="text" placeholder="Ej.: EST-2026-01  ó  enlace somosbivec.com/v/..." aria-label="Otro código o enlace de verificación" />
+        <input id="altTokenInput" type="text" placeholder="Ej.: EST-2026-01  ó  enlace somosbivec.com/v/..." aria-label="Otro código o enlace de verificación" onkeydown="if(event.key==='Enter'){event.preventDefault();verifyAltInput();}" />
         <button type="button" class="btn" onclick="verifyAltInput()">Comprobar</button>
       </div>
     </div>
@@ -498,14 +500,13 @@
         <a href="/colaborar/">Auditor Excel y colaborar</a>
         <a href="/impacto/">Impacto abierto</a>
         <a href="/v/">Verificador de constancias</a>
-        <a href="/v/">Verificador criptográfico</a>
-        <a href="/permanencia/">Pacto de permanencia</a>
       </div>
 
       <div class="bvc-ftr-col">
         <h4>Laboratorio</h4>
         <a href="/nosotros/">Acerca de nosotros</a>
         <a href="/privacidad/">Privacidad</a>
+        <a href="/permanencia/">Pacto de permanencia</a>
         <a href="/terminos/">Términos y reembolsos</a>
         <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub ↗</span></a>
         <a href="https://zenodo.org/communities/psicometria-abierta" target="_blank" rel="noopener noreferrer">Zenodo ↗</a>
@@ -605,6 +606,8 @@
   }
 
   var LAST_VERIFIED_SUMMARY = "";
+  var LAST_VERIFIED_SEAL = "";
+  var LAST_VERIFIED_HASH = "";
 
   function setIdleState() {
     var card = document.getElementById("dossierCard");
@@ -689,6 +692,14 @@
 
     document.getElementById("verifiedActions").style.display = "grid";
     document.getElementById("copyMinutesBtn").textContent = rec.isIndividual ? "Copiar resumen de constancia" : "Copiar resumen para acta del tribunal";
+    LAST_VERIFIED_SEAL = rec.seal ? (rec.code ? (rec.code + " · " + rec.seal) : rec.seal) : (rec.code || "");
+    LAST_VERIFIED_HASH = rec.fileHash || "";
+    var sealBtn = document.getElementById("copySealBtn");
+    if (sealBtn) {
+      sealBtn.style.display = LAST_VERIFIED_SEAL ? "inline-flex" : "none";
+      sealBtn.dataset.bvcOrigText = rec.seal ? "Copiar código y sello" : "Copiar código";
+      sealBtn.textContent = sealBtn.dataset.bvcOrigText;
+    }
     document.getElementById("directLookupWrap").style.display = "none";
     document.getElementById("altLookupBox").style.display = "block";
     document.getElementById("altLookupBox").open = false;
@@ -1010,12 +1021,26 @@
 
   window.verifyManualInput = function () { routeUserInput(document.getElementById("manualTokenInput").value); };
   window.verifyAltInput = function () { routeUserInput(document.getElementById("altTokenInput").value); };
-  window.copyTribunalSummary = function () {
-    if (!LAST_VERIFIED_SUMMARY || !navigator.clipboard) return;
-    var btn = document.getElementById("copyMinutesBtn");
-    navigator.clipboard.writeText(LAST_VERIFIED_SUMMARY).then(function () {
-      if (btn) { var o = btn.textContent; btn.textContent = "✓ Resumen copiado"; setTimeout(function () { btn.textContent = o; }, 2200); }
-    });
+  window.copyTribunalSummary = function (btn) {
+    if (!LAST_VERIFIED_SUMMARY) return;
+    btn = btn || document.getElementById("copyMinutesBtn");
+    if (window.BivecCopy) window.BivecCopy(LAST_VERIFIED_SUMMARY, btn, "✓ Resumen copiado");
+    else if (navigator.clipboard) navigator.clipboard.writeText(LAST_VERIFIED_SUMMARY);
+  };
+  window.copyVerifyLink = function (btn) {
+    if (window.BivecCopy) window.BivecCopy(location.href, btn, "✓ Enlace copiado");
+    else if (navigator.clipboard) navigator.clipboard.writeText(location.href);
+  };
+  window.copyVerifiedSeal = function (btn) {
+    if (!LAST_VERIFIED_SEAL) return;
+    if (window.BivecCopy) window.BivecCopy(LAST_VERIFIED_SEAL, btn, "✓ Sello copiado");
+    else if (navigator.clipboard) navigator.clipboard.writeText(LAST_VERIFIED_SEAL);
+  };
+  window.prefillExpectedSha = function (hex) {
+    var box = document.getElementById("shaToolBox");
+    var inp = document.getElementById("expectedHash");
+    if (box) box.open = true;
+    if (inp) { inp.value = String(hex || "").trim(); window.compareHash(); inp.scrollIntoView({ behavior: "smooth", block: "center" }); }
   };
 
   window.loadDemoVerification = function () {
@@ -1081,7 +1106,11 @@
     var out = document.getElementById("hashOut");
     out.style.display = "block";
     out.innerHTML = '<div><strong>Archivo analizado:</strong> ' + esc(file.name) + ' (' + (file.size / 1024).toFixed(1) + ' KB)</div>' +
-      '<div style="margin-top:.35rem;"><strong>SHA-256 calculado localmente:</strong><br><code style="font-family:var(--mono);font-size:.78rem;">' + hex + '</code></div>' +
+      '<div style="margin-top:.35rem;"><strong>SHA-256 calculado localmente:</strong><br><code style="font-family:var(--mono);font-size:.78rem;word-break:break-all;">' + hex + '</code></div>' +
+      '<div style="margin-top:.55rem;display:flex;flex-wrap:wrap;gap:.45rem;">' +
+        '<button type="button" class="btn btn-soft" style="min-height:32px;padding:.25rem .65rem;font-size:.76rem;" onclick="BivecCopy(\'' + hex + '\', this, \'✓ SHA-256 copiado\')">Copiar SHA-256</button>' +
+        '<button type="button" class="btn btn-soft" style="min-height:32px;padding:.25rem .65rem;font-size:.76rem;" onclick="prefillExpectedSha(\'' + hex + '\')">Usar como huella de referencia</button>' +
+      '</div>' +
       '<div id="hashMatchMsg" style="margin-top:.55rem;"></div>';
     window.compareHash();
   }

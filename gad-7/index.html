@@ -531,8 +531,8 @@
   @media (max-width:640px) { .sub-links-bar { grid-template-columns:1fr; } }
 </style>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u1" />
-  <script src="/shared/bivec-chrome.js?v=20261221u1" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u2" />
+  <script src="/shared/bivec-chrome.js?v=20261221u2" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body>
@@ -1020,6 +1020,7 @@
 <script>
 function copyCite(btn){
   const t=document.getElementById("apaCiteMain")?.innerText||"";
+  if(window.BivecCopy){ window.BivecCopy(t,btn,"✓ Cita copiada"); return; }
   if(navigator.clipboard?.writeText) navigator.clipboard.writeText(t);
   const o=btn.textContent; btn.textContent="Cita copiada ✓"; setTimeout(()=>btn.textContent=o,1600);
 }
