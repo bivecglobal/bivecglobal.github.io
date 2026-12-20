@@ -151,6 +151,7 @@
   <!-- BIVEC:CHROME:START -->
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261217p2" />
   <script src="/shared/bivec-chrome.js?v=20261217p2" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261220" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -433,6 +434,7 @@
       <div class="btn-row">
         <button type="button" class="btn" onclick="copyNormApa()">Copiar texto APA 7</button>
         <button type="button" class="btn btn-soft" onclick="copyNormTsv()">Copiar baremo (Word/Excel)</button>
+        <button type="button" class="btn" style="background:#0F766E;" onclick="downloadNormDocx()">Descargar Word APA 7 (.docx) ↓</button>
         <button type="button" class="btn btn-soft" onclick="downloadNormTableCsv()">Descargar baremo (.csv) ↓</button>
         <button type="button" class="btn btn-soft" onclick="downloadScoredCasesCsv()">Descargar casos clasificados (.csv) ↓</button>
         <span id="bStatus" class="st-msg" role="status"></span>
@@ -821,7 +823,25 @@ function downloadScoredCasesCsv() {
   showBStatus("✓ Casos clasificados (.csv) descargados");
 }
 
+function downloadNormDocx() {
+  if (!_lastNormState || !window.BivecDocxApa7) return;
+  var st = _lastNormState;
+  var cutRows = st.cuts.map(function (c) { return [c.level, c.range, String(c.count), fmt1(c.pct) + " %"]; });
+  var apaTxt = (document.getElementById("apaNormOut").textContent || "").replace(/^Baremación[^\n]+\n/, "");
+  window.BivecDocxApa7.downloadTableDocx({
+    filename: "BIVEC_Baremos_Stanones_APA7.docx",
+    tableNumber: "Tabla 1",
+    tableTitle: "Baremos y distribución de niveles para " + st.varName + " (n = " + st.n + ")",
+    headers: ["Nivel", "Rango de puntaje", "Frecuencia (n)", "Porcentaje (%)"],
+    rows: cutRows,
+    note: "n = " + st.n + "; M = " + fmt2(st.mean) + ", DE = " + fmt2(st.sd) + "; Me = " + fmt1(st.med) + ", RIC = " + fmt1(st.iqr) + "; asimetría g₁ = " + fmt2(st.skew) + ". Generado localmente sin subir datos.",
+    paragraphs: [apaTxt],
+    toolSlug: "generador-baremos-percentiles"
+  });
+  showBStatus("✓ Tabla Word APA 7 (.docx) descargada");
+}
 calcNorms();
+setTimeout(function () { if (window.BivecDocxApa7) window.BivecDocxApa7.track("view", "generador-baremos-percentiles"); }, 1200);
 </script>
 </body>
 </html>

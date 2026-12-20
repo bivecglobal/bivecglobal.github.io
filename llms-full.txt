@@ -139,3 +139,13 @@ Kroenke, K., Wu, J., Yu, Z., Bair, M. J., Kean, J., Stump, T., & Monahan, P. O. 
 - Guías prácticas PHQ-9 / GAD-7 (cribado, tamizaje y despistaje): PHQ-9 PDF (https://somosbivec.com/phq-9/pdf/), GAD-7 PDF (https://somosbivec.com/gad-7/pdf/), Corregir y Calificar en Excel/SPSS/R + Formato Informe Clínico (https://somosbivec.com/phq-gad/calificar-excel-spss-r/), Comparativa PHQ-9 vs BDI-II vs DASS-21 y GAD-7 vs BAI (https://somosbivec.com/phq-gad/comparativa-escalas/).
 - Puente Bilingüe Técnico en Inglés y Datasets MLCommons Croissant 1.0: https://somosbivec.com/en/ · https://somosbivec.com/en/datasets/
 - Términos de Servicio y Política de Reembolsos de 14 días (Paddle.com Merchant of Record): https://somosbivec.com/terminos/
+
+## Herramientas estadísticas APA 7 y Permanencia Criptográfica (2026)
+- Prueba de Normalidad (Shapiro-Wilk Royston AS R94 + Kolmogorov-Smirnov Lilliefors + Word APA 7): https://somosbivec.com/herramientas/prueba-normalidad-shapiro-wilk/
+- Contraste de Hipótesis APA 7 (Spearman, Pearson, Chi-cuadrado + V de Cramér, Mann-Whitney, t Welch, Wilcoxon, Kruskal-Wallis + Word .docx): https://somosbivec.com/herramientas/contraste-hipotesis-apa7/
+- Alfa de Cronbach, Omega de McDonald y KR-20 (Word .docx APA 7): https://somosbivec.com/herramientas/alfa-cronbach-omega/
+- Verificador Criptográfico Perpetuo Offline (ECDSA P-256 + SHA-256 local): https://somosbivec.com/v/
+- Pacto de Permanencia Abierta, Llave Pública y Anclajes Merkle: https://somosbivec.com/permanencia/
+- Llave Pública Inmutable (JSON): https://somosbivec.com/.well-known/bivec-pubkey.json
+- Diccionario REDCap PHQ-9 + GAD-7 (18 columnas CSV): https://somosbivec.com/test-phq-gad-es/archivos/BIVEC_REDCap_PHQ9_GAD7_ES_v1.0.csv
+- Diccionario REDCap Big Five BF-ES (18 columnas CSV): https://somosbivec.com/test-big-five-es/archivos/BIVEC_REDCap_BF_ES_120_v1.3.csv

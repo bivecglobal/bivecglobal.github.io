@@ -1,0 +1,15 @@
+{
+  "issuer": "BIVEC Open Lab (https://somosbivec.com)",
+  "kid": "bivec-es256-2026-v1",
+  "alg": "ES256",
+  "crv": "P-256",
+  "created_utc": "2026-12-20",
+  "purpose": "Offline zero-PII verification of BIVEC study integrity certificates, contribution receipts, and daily Merkle anchors",
+  "jwk": {
+    "kty": "EC",
+    "crv": "P-256",
+    "x": "ObOKc--_RV5kkLQcMw4Q1j1irA3EjNMXqRwjOrU4W7c",
+    "y": "k3I4bs7qq_2NjSsv3mUUQzgLdaFuEDZSQfg1Hndn_rg",
+    "ext": true
+  }
+}

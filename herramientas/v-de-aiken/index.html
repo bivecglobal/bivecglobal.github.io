@@ -165,6 +165,7 @@
   <!-- BIVEC:CHROME:START -->
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261217p2" />
   <script src="/shared/bivec-chrome.js?v=20261217p2" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261220" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -499,6 +500,7 @@
       <div class="btn-row">
         <button type="button" class="btn" onclick="copyText('apaOut')">Copiar párrafo APA 7</button>
         <button type="button" class="btn btn-soft" onclick="copyTsvTable()">Copiar tabla para Word / Excel</button>
+        <button type="button" class="btn" style="background:#0F766E;" onclick="downloadAikenDocx()">Descargar Word APA 7 (.docx) ↓</button>
         <button type="button" class="btn btn-soft" onclick="downloadAikenExcel()">Exportar resultados (.csv Excel) ↓</button>
         <span id="stMsg" class="st-msg" role="status"></span>
       </div>
@@ -814,7 +816,34 @@ function downloadAikenExcel() {
   setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   showMsg("✓ Resultados exportados en CSV compatible con Excel (todos los idiomas)");
 }
+function downloadAikenDocx() {
+  if (!_lastRows.length || !window.BivecDocxApa7) return;
+  var l = parseFloat(document.getElementById("inMin").value);
+  var h = parseFloat(document.getElementById("inMax").value);
+  var cut = parseFloat(document.getElementById("inCut").value || "0.80");
+  var maxJ = Math.max.apply(null, _lastRows.map(function (r) { return r.n; }));
+  var bodyRows = _lastRows.map(function (r) {
+    return [r.label, fmt(r.mean), fmt(r.v), "[" + fmt(r.lo) + ", " + fmt(r.hi) + "]", r.ok ? "Aceptado" : "Revisar"];
+  });
+  var apaTxt = (document.getElementById("apaOut").textContent || "").split("\n\nReferencias:")[0];
+  window.BivecDocxApa7.downloadTableDocx({
+    filename: "BIVEC_Tabla_V_de_Aiken_APA7.docx",
+    tableNumber: "Tabla 1",
+    tableTitle: "Coeficientes de validez de contenido V de Aiken e intervalos de confianza al 95 % (" + maxJ + " jueces expertos)",
+    headers: ["Ítem", "Media", "V de Aiken", "IC 95 % [Li, Ls]", "Decisión"],
+    rows: bodyRows,
+    note: "Escala de evaluación de " + l + " a " + h + " puntos. Intervalos de confianza asimétricos calculados mediante el método de puntuación de Penfield y Giacobbi (2004). Criterio mínimo de aceptación: V ≥ " + fmt(cut) + ".",
+    paragraphs: [apaTxt.replace(/^Validez de contenido \(Juicio de expertos\)\n/, "")],
+    references: [
+      "Aiken, L. R. (1985). Three coefficients for analyzing the reliability and validity of ratings. Educational and Psychological Measurement, 45(1), 131–142. https://doi.org/10.1177/0013164485451012",
+      "Penfield, R. D., & Giacobbi, P. R. (2004). Applying a score confidence interval to Aiken's item content-relevance index. Measurement in Physical Education and Exercise Science, 8(4), 213–225. https://doi.org/10.1207/s15327841mpee0804_3"
+    ],
+    toolSlug: "v-de-aiken"
+  });
+  showMsg("✓ Tabla Word APA 7 (.docx) descargada");
+}
 calcAiken();
+setTimeout(function () { if (window.BivecDocxApa7) window.BivecDocxApa7.track("view", "v-de-aiken"); }, 1200);
 </script>
 </body>
 </html>

@@ -1841,7 +1841,10 @@ function renderMain() {
         </label>
         <div style="font-size:0.8rem;color:var(--muted);margin-bottom:1rem;padding-top:0.75rem;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
           <span>${isProWs ? "Plan actual: <strong>BIVEC Pro</strong> (grupos ilimitados · hasta 2.000 personas c/u)" : `Plan actual: <strong>Gratis</strong> (1 a 1 ilimitadas · grupos de hasta 200 personas)${(ws.study_pass_credits || 0) > 0 ? ` · <strong>+${ws.study_pass_credits} Pase(s)</strong>` : ""}`}</span>
-          <button type="button" onclick="openAppPaywall('account_plan')" style="border:none;background:none;padding:0;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;">${isProWs ? "Ver detalles" : "Ver planes →"}</button>
+          <span style="display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap;">
+            <button type="button" onclick="openAppPaywall('account_plan')" style="border:none;background:none;padding:0;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;">${isProWs ? "Ver detalles" : "Ver planes →"}</button>
+            <button type="button" onclick="openBillingPortal(this)" style="border:none;background:none;padding:0;color:var(--muted);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;">Facturas y suscripción</button>
+          </span>
         </div>
         <button class="btn btn-sm" style="min-height:42px;" onclick="saveWorkspaceConfig(this)">Guardar cambios</button>
         <div id="cfgMsg" class="ok-msg"></div>
@@ -2830,6 +2833,20 @@ async function switchWorkspace(wsId) {
     await loadMe();
     showToast(`Cambiado a ${state?.active_workspace?.name || "espacio"}`);
   } catch (e) { showToast(e.message || "No se pudo cambiar de espacio", true); }
+}
+
+async function openBillingPortal(btn) {
+  const orig = btn ? btn.textContent : "";
+  if (btn) { btn.disabled = true; btn.textContent = "Abriendo..."; }
+  try {
+    const r = await api("/api/billing/portal-session", { method: "POST", body: JSON.stringify({ workspace_id: state.activeWorkspaceId || "" }) });
+    if (r && r.portal_url) { window.open(r.portal_url, "_blank", "noopener"); }
+    else { toast("Aún no tienes facturas con Paddle en este espacio.", true); }
+  } catch (e) {
+    toast(e?.message || "Aún no hay facturas registradas en este espacio.", true);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = orig; }
+  }
 }
 
 async function saveWorkspaceConfig(btn) {

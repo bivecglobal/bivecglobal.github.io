@@ -1398,6 +1398,7 @@ const HELPLINES = [
   { iso:"AR", country:"Argentina", name:"Línea 135 / Salud Mental Nacional", phone:"135 / 0800-345-1435", tel:"135", schedule:"24/7 gratuita y confidencial" },
   { iso:"UY", country:"Uruguay", name:"Línea Prevención Suicidio (MSP)", phone:"0800 0767 / *0767", tel:"08000767", schedule:"24/7 gratuita y confidencial" },
   { iso:"CR", country:"Costa Rica", name:"Línea Aquí Estoy / 9-1-1", phone:"800-273-7869 / 911", tel:"8002737869", schedule:"L-V 14–22h, Sáb 9–16h / 911 24/7" },
+  { iso:"BO", country:"Bolivia", name:"Línea Gratuita de Apoyo Psicológico", phone:"800 11 3040 / 110", tel:"800113040", schedule:"Gratuita nacional / emergencias 110 · 911" },
   { iso:"US", country:"Estados Unidos (Español)", name:"Línea 988 de Crisis (Español)", phone:"988", tel:"988", schedule:"24/7 gratuita en español" }
 ];
 
@@ -1406,6 +1407,9 @@ const STATE = {
   questions: [],
   answers: {},
   rts: {},
+  paradata: {},
+  itemActiveMs: 0,
+  curItemBlurs: 0,
   qIdx: 0,
   qShownAt: 0,
   startedAt: 0,
@@ -1715,6 +1719,25 @@ function renderQuestion() {
   });
   document.getElementById("btnBack").style.visibility = STATE.qIdx === 0 ? "hidden" : "visible";
   STATE.qShownAt = performance.now();
+  STATE.itemActiveMs = 0;
+  STATE.curItemBlurs = 0;
+}
+
+if (!window.__bivecPhqVisBound) {
+  window.__bivecPhqVisBound = true;
+  document.addEventListener("visibilitychange", () => {
+    const qv = document.getElementById("view-quiz");
+    if (!qv || qv.style.display === "none" || getComputedStyle(qv).display === "none") return;
+    if (document.hidden) {
+      if (STATE.qShownAt) {
+        STATE.itemActiveMs = Math.min(60000, (STATE.itemActiveMs || 0) + Math.max(0, performance.now() - STATE.qShownAt));
+        STATE.qShownAt = 0;
+      }
+      STATE.curItemBlurs = Math.min(15, (STATE.curItemBlurs || 0) + 1);
+    } else {
+      STATE.qShownAt = performance.now();
+    }
+  });
 }
 
 function answer(val) {
@@ -1727,9 +1750,23 @@ function answer(val) {
   clearTimeout(STATE.fadeTimer);
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   if (navigator.vibrate) { try { navigator.vibrate(8); } catch(e) {} }
-  const dt = Math.round(performance.now() - STATE.qShownAt);
+  const segMs = (STATE.itemActiveMs || 0) + (STATE.qShownAt ? Math.max(0, performance.now() - STATE.qShownAt) : 0);
+  const dt = Math.max(50, Math.min(60000, Math.round(segMs)));
+  STATE.itemActiveMs = 0;
+  const prevAns = STATE.answers[q.code];
   STATE.answers[q.code] = val;
-  STATE.rts[q.code] = dt;
+  STATE.rts[q.code] = STATE.rts[q.code] ? Math.min(60000, STATE.rts[q.code] + dt) : dt;
+  const rtTick = Math.max(1, Math.min(12000, Math.round((STATE.rts[q.code] || dt) / 50)));
+  const idleFlag = segMs >= 30000 ? 1 : 0;
+  if (!STATE.paradata[q.code]) {
+    STATE.paradata[q.code] = { rf: rtTick, rc: rtTick, rev: 0, fv: val, pos: STATE.qIdx + 1, blur: STATE.curItemBlurs || 0, idle: idleFlag };
+  } else {
+    if (prevAns !== undefined && prevAns !== val) STATE.paradata[q.code].rev = Math.min(15, (STATE.paradata[q.code].rev || 0) + 1);
+    STATE.paradata[q.code].rc = Math.max(STATE.paradata[q.code].rf, rtTick);
+    STATE.paradata[q.code].blur = Math.min(15, (STATE.paradata[q.code].blur || 0) + (STATE.curItemBlurs || 0));
+    if (idleFlag) STATE.paradata[q.code].idle = 1;
+  }
+  STATE.curItemBlurs = 0;
   saveLocalProgress();
 
   // Resalta la opción seleccionada durante el cooldown anti-doble-toque (protege Ítem 9 sin parpadeo)
@@ -1933,6 +1970,19 @@ async function finalizeAndShowReport() {
   const medRtAll = rtArrAll.length ? rtArrAll[Math.floor(rtArrAll.length / 2)] : 0;
   const anonConsent = Boolean(document.getElementById("fAnonNorms")?.checked);
 
+  const clinPd = (() => {
+    const qs = STATE.questions || [];
+    if (!qs.length || !Object.keys(STATE.paradata || {}).length) return undefined;
+    return {
+      items: qs.map((q, i) => {
+        const p = STATE.paradata[q.code];
+        if (p) return [p.rf, p.rc, p.rev, p.fv, p.pos, p.blur, p.idle];
+        const t = Math.max(0, Math.min(12000, Math.round((STATE.rts[q.code] || 0) / 50)));
+        return [t, t, 0, STATE.answers[q.code] ?? 0, i + 1, 0, 0];
+      })
+    };
+  })();
+
   if (STATE.studyCode) {
     const genBtn = document.getElementById("btnGenerateReport");
     const genOrig = genBtn ? genBtn.textContent : "";
@@ -1953,7 +2003,8 @@ async function finalizeAndShowReport() {
         consent_accepted: true,
         consent_ver: jurVer,
         consent_ts: STATE.consentTs || Math.floor(Date.now() / 1000),
-        norm_consent: 0
+        norm_consent: Boolean(STATE.studyMeta && STATE.studyMeta.norm_opt_in && anonConsent),
+        paradata_v1: clinPd
       };
       const r = await fetch(`${API_BASE}/api/submit`, {
         method: "POST", headers: { "Content-Type":"application/json" }, body: JSON.stringify(payload)
@@ -1993,7 +2044,8 @@ async function finalizeAndShowReport() {
           consent_accepted: true,
           consent_ver: STATE.consentVer || "2.0-INT",
           consent_ts: STATE.consentTs || Math.floor(Date.now() / 1000),
-          norm_consent: 1
+          norm_consent: 1,
+          paradata_v1: clinPd
         })
       }).then(r => r.json()).then(d => { if (d && d.country_iso) STATE.countryIso = d.country_iso; }).catch(() => {});
     }
@@ -4538,13 +4590,14 @@ async function downloadGroupExcel(btn, shareMode) {
     const d = await r.json().catch(() => ({}));
     const rows = d.rows || [];
     if (!d.ok || !rows.length) { showToast("Aún no hay respuestas para exportar.", true); return; }
+    const safeExcelCell = v => { const s = String(v ?? ""); return /^[=+\-@\t\r]/.test(s) ? ("'" + s) : s; };
     const hasRosterX = Boolean(window.BivecLocalRoster && window.BivecLocalRoster.count() > 0);
     const dataRows = rows.map(x => {
       const s = String(x.responses_120 || "-----------------");
       const out = {
         ID: x.id,
-        ...(hasRosterX ? { Nombre_Local: window.BivecLocalRoster.getName(x.participant_code || "") || "" } : {}),
-        Codigo: x.participant_code || "", Fecha: x.created_at ? new Date(x.created_at*1000).toISOString().slice(0,10) : "",
+        ...(hasRosterX ? { Nombre_Local: safeExcelCell(window.BivecLocalRoster.getName(x.participant_code || "") || "") } : {}),
+        Codigo: safeExcelCell(x.participant_code || ""), Fecha: x.created_at ? new Date(x.created_at*1000).toISOString().slice(0,10) : "",
         Edad: x.age_yr ?? "", Sexo: x.sex_code || "", Pais: x.country_iso || "",
         PHQ_Total: x.t_n >= 0 ? x.t_n/10 : "", GAD7_Total: x.t_e >= 0 ? x.t_e/10 : "",
         PHQ_ADS: x.t_o >= 0 ? x.t_o/10 : "", Alerta_Item9: (x.validity_flags & 16) ? 1 : 0,
@@ -4559,20 +4612,23 @@ async function downloadGroupExcel(btn, shareMode) {
     const wb = window.XLSX.utils.book_new();
     const ws1 = window.XLSX.utils.json_to_sheet(dataRows);
     window.XLSX.utils.book_append_sheet(wb, ws1, "Base_PHQ_GAD_SPSS");
-    const pVals = rows.map(x => x.t_n >= 0 ? x.t_n/10 : null).filter(v => v !== null);
-    const gVals = rows.map(x => x.t_e >= 0 ? x.t_e/10 : null).filter(v => v !== null);
+    const validRows = rows.filter(x => x.normative_tier !== "quarantine");
+    const pVals = validRows.map(x => x.t_n >= 0 ? x.t_n/10 : null).filter(v => v !== null);
+    const gVals = validRows.map(x => x.t_e >= 0 ? x.t_e/10 : null).filter(v => v !== null);
     const avg = a => a.length ? Number((a.reduce((x,y)=>x+y,0)/a.length).toFixed(2)) : "";
     const caXls = d.consent_audit || STATE.panelData?.consent_audit || {};
     const ws2 = window.XLSX.utils.json_to_sheet([
       { Indicador:"Estudio", Valor: STATE.panelCode },
       { Indicador:"Protocolos recibidos (N)", Valor: rows.length },
-      { Indicador:"Media PHQ-9 / PHQ-8", Valor: avg(pVals) },
-      { Indicador:"Media GAD-7", Valor: avg(gVals) },
+      { Indicador:"Protocolos válidos (n)", Valor: validRows.length },
+      { Indicador:"Media PHQ-9 / PHQ-8 (válidos)", Valor: avg(pVals) },
+      { Indicador:"Media GAD-7 (válidos)", Valor: avg(gVals) },
       { Indicador:"Alertas Ítem 9 (>=1)", Valor: rows.filter(x => Boolean(x.validity_flags & 16)).length },
       { Indicador:"Marco legal de consentimiento", Valor: caXls.legal_framework || "Helsinki / CIOMS" },
       { Indicador:"Consentimientos registrados", Valor: `${caXls.consented_n ?? rows.length} / ${rows.length}` },
       { Indicador:"Sello de verificación (0 PII)", Valor: caXls.verify_seal || "—" },
-      { Indicador:"URL de verificación pública", Valor: caXls.verify_url || "" }
+      { Indicador:"URL de verificación pública", Valor: caXls.verify_url || "" },
+      { Indicador:"Verificación perpetua offline (ES256)", Valor: caXls.offline_verify_url || "https://somosbivec.com/v/" }
     ]);
     window.XLSX.utils.book_append_sheet(wb, ws2, "Resumen_Grupo");
     if (window.BivecApaCitation) {

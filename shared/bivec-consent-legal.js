@@ -25,8 +25,8 @@
     MX: {
       code: "MX",
       name: "México",
-      shortLaw: "LFPDPPP y Reglamento LGS en Investigación",
-      fullLaw: "Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP) y Reglamento de la Ley General de Salud en Materia de Investigación para la Salud.",
+      shortLaw: "LFPDPPP (2025 · SABG) y Reglamento LGS en Investigación",
+      fullLaw: "Nueva Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP, DOF 20 mar. 2025 · autoridad SABG) y Reglamento de la Ley General de Salud en Materia de Investigación para la Salud.",
       rights: "Participación voluntaria, abandono libre sin perjuicio y ejercicio de derechos ARCO (Acceso, Rectificación, Cancelación y Oposición) respecto a su código anónimo ante el responsable del estudio.",
       crisis: "Línea de la Vida 800 911 2000 (24/7) · 911"
     },
@@ -41,8 +41,8 @@
     CL: {
       code: "CL",
       name: "Chile",
-      shortLaw: "Ley N.° 21.719 (LPDP) y Ley N.° 20.120",
-      fullLaw: "Ley N.° 21.719 sobre Protección de Datos Personales (reforma a Ley 19.628) y Ley N.° 20.120 sobre investigación científica en el ser humano.",
+      shortLaw: "Ley N.° 21.719 (vigencia oct. 2027 · Ley 21.855) y Ley N.° 20.120",
+      fullLaw: "Ley N.° 19.628 vigente y reforma de la Ley N.° 21.719 sobre Protección de Datos Personales (vigencia diferida al 15 oct. 2027 por Ley N.° 21.855) junto con la Ley N.° 20.120 sobre investigación científica en el ser humano.",
       rights: "Consentimiento libre e informado, revocación sin consecuencias y derechos de acceso, rectificación, supresión y oposición sobre su registro anónimo.",
       crisis: "Línea *4141 (Prevención del Suicidio MINSAL)"
     },

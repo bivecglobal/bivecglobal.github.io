@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Pacto de Permanencia Abierta y Llave Pública | BIVEC</title>
+  <meta name="description" content="Garantías verificables de permanencia científica de BIVEC Open Lab: licencias irrevocables, archivo perpetuo en Zenodo (CERN) y Software Heritage (UNESCO), llave pública ECDSA y anclajes Merkle diarios." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://somosbivec.com/permanencia/" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://somosbivec.com/#organization",
+        "name": "BIVEC Open Lab",
+        "url": "https://somosbivec.com/"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://alexandericastro.github.io/#person",
+        "name": "Jaime Alexander Imbaquingo Castro",
+        "url": "https://somosbivec.com/nosotros/",
+        "sameAs": [
+          "https://orcid.org/0009-0001-3526-946X",
+          "https://scholar.google.com/citations?user=mNEt-mgAAAAJ"
+        ],
+        "affiliation": { "@id": "https://somosbivec.com/#organization" }
+      },
+      {
+        "@type": "WebPage",
+        "name": "Pacto de Permanencia Abierta — BIVEC Open Lab",
+        "url": "https://somosbivec.com/permanencia/",
+        "inLanguage": "es",
+        "datePublished": "2026-12-20",
+        "dateModified": "2026-12-20",
+        "publisher": { "@id": "https://somosbivec.com/#organization" },
+        "author": { "@id": "https://alexandericastro.github.io/#person" }
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+  <!-- BIVEC:CHROME:START -->
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261217p2" />
+  <script src="/shared/bivec-chrome.js?v=20261217p2" defer></script>
+  <!-- BIVEC:CHROME:END -->
+  <style>
+    :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--brand:#142B47;--ok:#0F766E;--line:#E2E8F0;--font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:var(--font);color:var(--ink);background:var(--subtle);line-height:1.65}
+    main{max-width:860px;margin:0 auto;padding:2.4rem 1.2rem 3.8rem}
+    .hero{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.8rem;margin-bottom:1.25rem}
+    .eyebrow{display:inline-block;font-size:.76rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--brand);background:#EEF3F9;padding:.28rem .68rem;border-radius:999px;margin-bottom:.75rem}
+    h1{font-size:1.7rem;line-height:1.22;margin:0 0 .55rem}
+    h2{font-size:1.15rem;margin:0 0 .55rem;color:var(--brand)}
+    .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.4rem;margin-bottom:1rem}
+    .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-bottom:1rem}
+    pre,code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.81rem;background:#F1F5F9;border-radius:8px}
+    pre{padding:.9rem;overflow-x:auto;border:1px solid var(--line);margin:.5rem 0 0}
+    code{padding:.12rem .35rem}
+    table{width:100%;border-collapse:collapse;font-size:.87rem}
+    th,td{padding:.55rem .5rem;border-bottom:1px solid var(--line);text-align:left}
+    th{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.03em}
+    .btn{display:inline-flex;align-items:center;gap:.4rem;padding:.52rem .9rem;border-radius:9px;background:var(--brand);color:#fff;font-size:.84rem;font-weight:600;text-decoration:none;border:none;cursor:pointer}
+  </style>
+</head>
+<body>
+<!-- BIVEC:HEADER:START -->
+<header class="bvc-hdr">
+  <div class="bvc-hdr-in">
+    <a class="bvc-brand" href="/"><span class="bvc-brand-p">BIVEC</span><span class="bvc-brand-a">Open Lab</span></a>
+    <nav class="bvc-nav" aria-label="Navegación principal">
+      <a class="bvc-nav-a" href="/evaluacion/">Tests</a>
+      <a class="bvc-nav-a" href="/herramientas/">Herramientas</a>
+      <a class="bvc-nav-a" href="/tesis/">Para tesis</a>
+      <a class="bvc-nav-a" href="/v/">Verificar QR</a>
+      <a class="bvc-nav-a" href="/instituciones/#planes">Planes</a>
+    </nav>
+    <div class="bvc-hdr-r">
+      <a class="bvc-acct" id="navAccountBtn" href="/app/">Iniciar sesión</a>
+    </div>
+  </div>
+</header>
+<!-- BIVEC:HEADER:END -->
+
+<main>
+  <section class="hero">
+    <span class="eyebrow">Pacto de Longevidad 2050 · Protocolo Autónomo Abierto</span>
+    <h1>Permanencia Científica Verificable (Sin Dependencia de Un Solo Servidor)</h1>
+    <p style="color:var(--muted);margin:0;">Cualquier universidad, comité de ética (CEISH/IRB) o revista científica necesita certeza mecánica de que los instrumentos, las reglas de puntuación y las constancias de recolección citadas hoy seguirán siendo verificables dentro de 10 o 25 años — incluso si el dominio web cambiara algún día. Estas son las <strong>4 garantías técnicas irrevocables</strong> de BIVEC Open Lab.</p>
+  </section>
+
+  <div class="grid-2">
+    <article class="card">
+      <h2>1. Licencias Irrevocables</h2>
+      <p style="font-size:.89rem;color:var(--muted);margin:0;">Ninguna persona (ni siquiera el fundador) puede cerrar el acceso a una versión ya publicada:</p>
+      <ul style="font-size:.87rem;padding-left:1.15rem;margin:.55rem 0 0;color:#334155;">
+        <li><strong>Ítems y escalas:</strong> Dominio público / CC0 1.0 (IPIP-NEO-120; Pfizer 2010 sin regalías).</li>
+        <li><strong>Código y calculadoras:</strong> Licencia abierta MIT (100 % ejecutable offline en navegador, Python y R).</li>
+        <li><strong>Manuales y baremos:</strong> CC BY 4.0 / CC BY-SA 4.0 (aptos para anexos en repositorios universitarios DSpace).</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <h2>2. Triángulo Inmortal de Archivo</h2>
+      <p style="font-size:.89rem;color:var(--muted);margin:0;">Cada versión congelada se replica automáticamente en infraestructuras públicas científicas:</p>
+      <ul style="font-size:.87rem;padding-left:1.15rem;margin:.55rem 0 0;color:#334155;">
+        <li><strong>Código fuente:</strong> <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer">GitHub (bivecglobal)</a></li>
+        <li><strong>DOI Permanente (CERN):</strong> <a href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener noreferrer">doi.org/10.5281/zenodo.25072172</a></li>
+        <li><strong>Código perpetuo (UNESCO):</strong> Software Heritage (SWHID criptográfico)</li>
+        <li><strong>Datasets abiertos:</strong> <a href="https://huggingface.co/datasets/bivec/open-norms-es" target="_blank" rel="noopener noreferrer">Hugging Face Open Norms</a></li>
+      </ul>
+    </article>
+  </div>
+
+  <section class="card">
+    <h2>3. Cita Maestra Única (APA 7 y BibTeX)</h2>
+    <p style="font-size:.88rem;color:var(--muted);margin:0 0 .5rem;">Utiliza esta referencia unificada cuando reportes resultados obtenidos con las herramientas estadísticas o instrumentos abiertos de BIVEC Open Lab:</p>
+    <pre id="masterCite">Imbaquingo Castro, J. A. (2026). BIVEC Open Lab: Infraestructura abierta de psicometría y estadística computacional en español (v1.5) [Software]. BIVEC Open Lab. https://doi.org/10.5281/zenodo.25072172</pre>
+    <div style="margin-top:.65rem;display:flex;gap:.5rem;flex-wrap:wrap;">
+      <button type="button" class="btn" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('masterCite').textContent)">Copiar cita APA 7</button>
+      <a class="btn" style="background:#0F766E;" href="/v/">Abrir verificador offline (/v/) →</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>4. Llave Pública Oficial (ECDSA P-256) y Anclajes Merkle Diarios</h2>
+    <p style="font-size:.88rem;color:var(--muted);margin:0 0 .5rem;">Cualquier auditor externo puede verificar las constancias QR de BIVEC de forma completamente offline utilizando esta llave pública (también publicada en <a href="/.well-known/bivec-pubkey.json">/.well-known/bivec-pubkey.json</a> y <a href="https://api.somosbivec.com/.well-known/bivec-pubkey.json" target="_blank" rel="noopener noreferrer">api.somosbivec.com/.well-known/bivec-pubkey.json</a>):</p>
+    <pre>{
+  "kid": "bivec-es256-2026-v1",
+  "alg": "ES256",
+  "crv": "P-256",
+  "jwk": {
+    "kty": "EC",
+    "crv": "P-256",
+    "x": "ObOKc--_RV5kkLQcMw4Q1j1irA3EjNMXqRwjOrU4W7c",
+    "y": "k3I4bs7qq_2NjSsv3mUUQzgLdaFuEDZSQfg1Hndn_rg",
+    "ext": true
+  }
+}</pre>
+    <h3 style="font-size:.96rem;margin:1.15rem 0 .45rem;">Últimos anclajes criptográficos diarios (Árbol Merkle · 0 PII)</h3>
+    <div id="anchorsBox" style="font-size:.85rem;color:var(--muted);">Cargando registro público de anclajes diarios...</div>
+  </section>
+</main>
+
+<script>
+fetch("https://api.somosbivec.com/api/notary/anchors")
+  .then(function (r) { return r.json(); })
+  .then(function (d) {
+    var box = document.getElementById("anchorsBox");
+    var list = (d && d.anchors) || [];
+    if (!list.length) {
+      box.innerHTML = "El cron diario automático (03:15 UTC) publicará la primera raíz Merkle diaria de protocolos anónimos en el próximo cierre UTC.";
+      return;
+    }
+    box.innerHTML = "<table><thead><tr><th>Día UTC</th><th>Protocolos sellados</th><th>Raíz Merkle (SHA-256)</th></tr></thead><tbody>" +
+      list.slice(0, 10).map(function (a) {
+        return "<tr><td><strong>" + a.utc_day + "</strong></td><td>" + a.leaf_count + "</td><td><code>" + String(a.merkle_root || "").slice(0, 32) + "…</code></td></tr>";
+      }).join("") + "</tbody></table>";
+  })
+  .catch(function () {
+    document.getElementById("anchorsBox").textContent = "Registro disponible en https://api.somosbivec.com/api/notary/anchors";
+  });
+</script>
+</body>
+</html>

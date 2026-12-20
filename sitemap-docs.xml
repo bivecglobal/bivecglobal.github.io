@@ -25,7 +25,7 @@
     <loc>https://somosbivec.com/test-big-five-es/archivos/BF-ES_Manual_Tecnico_Completo_v1.3.pdf</loc>
     <lastmod>2026-12-18</lastmod>
   </url>
-  <!-- Tier 3: Plantillas Excel (.xlsx) y Datasets Abiertos (.csv) -->
+  <!-- Tier 3: Plantillas Excel (.xlsx) -->
   <url>
     <loc>https://somosbivec.com/test-big-five-es/archivos/BF-ES_Test-Big-Five-ES-Automatizado-Excel_v1.3.xlsx</loc>
     <lastmod>2026-12-18</lastmod>
@@ -40,14 +40,6 @@
   </url>
   <url>
     <loc>https://somosbivec.com/test-phq-gad-es/archivos/BIVEC_PHQ9_GAD7_Baremos_y_RCI_v1.0.xlsx</loc>
-    <lastmod>2026-12-18</lastmod>
-  </url>
-  <url>
-    <loc>https://somosbivec.com/test-big-five-es/archivos/bf_es_norm_summary.csv</loc>
-    <lastmod>2026-12-18</lastmod>
-  </url>
-  <url>
-    <loc>https://somosbivec.com/test-phq-gad-es/archivos/open_norms_es.csv</loc>
     <lastmod>2026-12-18</lastmod>
   </url>
   <!-- Tier 3b: Plantillas Académicas Editables en Word (.docx) -->

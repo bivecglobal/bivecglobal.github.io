@@ -166,6 +166,7 @@
   <!-- BIVEC:CHROME:START -->
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261217p2" />
   <script src="/shared/bivec-chrome.js?v=20261217p2" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261220" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -420,13 +421,13 @@
 
 <main>
   <span class="eyebrow">Cualquier encuesta o escala Likert · Todas las carreras · 100 % en tu navegador</span>
-  <h1>Calculadora de Alfa de Cronbach (α) y Omega de McDonald (ω)</h1>
+  <h1>Calculadora de Alfa de Cronbach (α), Omega (ω) y KR-20</h1>
   <div class="byline">
     <span>Elaborado por <a href="/nosotros/" style="color:#0F172A;font-weight:700;text-decoration:underline;text-underline-offset:2px;">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer">ORCID 0009-0001-3526-946X</a> · BIVEC Open Lab)</span>
     <span aria-hidden="true">·</span>
     <time datetime="2026-12-18">Actualizado: 18 dic 2026</time>
   </div>
-  <p class="lead">Pega tu matriz de respuestas desde Excel, Google Sheets o CSV y obtén al instante <strong>α de Cronbach</strong>, <strong>ω de McDonald</strong>, correlación ítem-total y <strong>detección automática de ítems inversos sin recodificar</strong> (causa #1 del alfa negativo) — útil para tesis, TFG, TFM, tesinas y trabajos de grado de <strong>Psicología, Enfermería, Medicina, Educación, Administración y Ciencias Sociales</strong>.</p>
+  <p class="lead">Pega tu matriz de respuestas desde Excel, Google Sheets o CSV y obtén al instante <strong>α de Cronbach</strong>, <strong>ω de McDonald</strong>, <strong>KR-20 (Kuder-Richardson)</strong> para pruebas dicotómicas 0/1, correlación ítem-total y <strong>detección automática de ítems inversos sin recodificar</strong> (causa #1 del alfa negativo) — útil para tesis, TFG, TFM, tesinas y trabajos de grado de <strong>Psicología, Enfermería, Medicina, Educación, Administración y Ciencias Sociales</strong>.</p>
   <div class="one-liner"><strong>En 1 frase:</strong> Comprueba si las preguntas de tu cuestionario miden de forma consistente antes de redactar tus resultados, sin necesitar SPSS ni Jamovi.</div>
 
   <div class="grid-2">
@@ -481,6 +482,7 @@
       <div id="apaRel" class="apa-box"></div>
       <div class="btn-row">
         <button type="button" class="btn" onclick="copyApaRel()">Copiar párrafo APA 7</button>
+        <button type="button" class="btn" style="background:#0F766E;" onclick="downloadRelDocx()">Descargar Word APA 7 (.docx) ↓</button>
         <button type="button" class="btn btn-soft" onclick="copyTsvRel()">Copiar tabla (Word/Excel)</button>
         <span id="relMsg" class="st-msg" role="status"></span>
       </div>
@@ -790,6 +792,7 @@ function calcRel() {
   }
   var rows = parsed.rows, n = rows.length, k = parsed.headers.length;
   var allIdx = parsed.headers.map(function (_, i) { return i; });
+  var isBinary = rows.every(function (r) { return r.every(function (v) { return v === 0 || v === 1; }); });
   var alpha = cronbachAlpha(rows, allIdx);
   var means = allIdx.map(function (c) { return rows.reduce(function (a, r) { return a + r[c]; }, 0) / n; });
   var cov = allIdx.map(function (i) {
@@ -861,10 +864,17 @@ function calcRel() {
   }).join("");
 
   var qual = alpha >= 0.90 ? "excelente" : (alpha >= 0.80 ? "buena" : (alpha >= 0.70 ? "aceptable" : "baja (revisar ítems)"));
-  document.getElementById("apaRel").textContent = "Confiabilidad por consistencia interna\n"
-    + "En la muestra analizada (n = " + n + ", " + k + " ítems), la escala mostró una consistencia interna " + qual
-    + " con un coeficiente alfa de Cronbach de α = " + fmt(alpha, 3) + " y un coeficiente omega total de McDonald de ω = " + fmt(omega, 3) + " (calculados mediante BIVEC Open Lab, https://somosbivec.com/herramientas/alfa-cronbach-omega/)."
-    + (negItems.length ? " Nota metodológica: se detectaron correlaciones ítem-total negativas en " + negItems.join(", ") + ", por lo que se recomienda verificar la inversión de ítems antes del reporte definitivo." : "");
+  window._lastRelMeta = { n: n, k: k, alpha: alpha, omega: omega, isBinary: isBinary, qual: qual };
+  if (isBinary && vBox) {
+    vBox.textContent = "✓ Matriz dicotómica (0/1) detectada — KR-20 = " + fmt(alpha, 3) + " · " + vBox.textContent;
+  }
+  var coefLabel = isBinary
+    ? "un coeficiente de Kuder-Richardson 20 de KR-20 = " + fmt(alpha, 3) + " (equivalente a α en ítems dicotómicos 0/1) y ω de McDonald = " + fmt(omega, 3)
+    : "un coeficiente alfa de Cronbach de α = " + fmt(alpha, 3) + " y un coeficiente omega total de McDonald de ω = " + fmt(omega, 3);
+  document.getElementById("apaRel").textContent = "Confiabilidad por consistencia interna" + (isBinary ? " (KR-20)" : "") + "\n"
+    + "En la muestra analizada (n = " + n + ", " + k + " ítems), el instrumento mostró una consistencia interna " + qual
+    + " con " + coefLabel + " (calculados mediante BIVEC Open Lab, https://somosbivec.com/herramientas/alfa-cronbach-omega/)."
+    + (negItems.length ? " Nota metodológica: se detectaron correlaciones ítem-total negativas en " + negItems.join(", ") + ", por lo que se recomienda verificar la clave o inversión de ítems antes del reporte definitivo." : "");
 }
 function showRelMsg(t) { var el = document.getElementById("relMsg"); el.textContent = t; setTimeout(function () { el.textContent = ""; }, 2200); }
 function copyApaRel() {
@@ -892,8 +902,34 @@ function calcAfcOmega() {
   oEl.textContent = fmt(omega, 3);
   aEl.textContent = fmt(ave, 3);
 }
+function loadKr20Sample() {
+  document.getElementById("inData").value = "P1\tP2\tP3\tP4\tP5\tP6\n1\t1\t1\t1\t1\t1\n1\t1\t1\t1\t0\t1\n1\t1\t0\t1\t1\t0\n0\t0\t0\t0\t0\t0\n0\t1\t0\t0\t0\t0\n1\t1\t1\t0\t1\t1\n0\t0\t1\t0\t0\t0\n1\t1\t1\t1\t1\t0\n0\t0\t0\t1\t0\t0\n1\t0\t1\t1\t1\t1\n0\t0\t0\t0\t1\t0\n1\t1\t1\t1\t1\t1";
+  calcRel();
+}
+function downloadRelDocx() {
+  if (!_lastRelItems.length || !window.BivecDocxApa7) return;
+  var m = window._lastRelMeta || {};
+  var coefName = m.isBinary ? "KR-20" : "α de Cronbach";
+  var rows = _lastRelItems.map(function (it) {
+    var st = it.rit < 0 ? "Invertir / Revisar" : (it.rit < 0.20 ? "r baja (< 0,20)" : "Adecuado");
+    return [it.name, fmt(it.mean, 2), fmt(it.sd, 2), fmt(it.rit, 3), Number.isFinite(it.aDel) ? fmt(it.aDel, 3) : "—", st];
+  });
+  var apaTxt = (document.getElementById("apaRel").textContent || "").replace(/^Confiabilidad[^\n]+\n/, "");
+  window.BivecDocxApa7.downloadTableDocx({
+    filename: m.isBinary ? "BIVEC_Confiabilidad_KR20_APA7.docx" : "BIVEC_Alfa_Cronbach_Omega_APA7.docx",
+    tableNumber: "Tabla 1",
+    tableTitle: "Análisis de confiabilidad por ítem (" + coefName + " = " + fmt(m.alpha, 3) + "; ω = " + fmt(m.omega, 3) + "; n = " + m.n + ")",
+    headers: ["Ítem", m.isBinary ? "Dificultad (p)" : "Media", "DE", "r ítem-total", coefName + " si se elimina", "Estado"],
+    rows: rows,
+    note: "n = " + m.n + ", k = " + m.k + " ítems. " + coefName + " = " + fmt(m.alpha, 3) + "; ω de McDonald = " + fmt(m.omega, 3) + ". Calculado localmente sin subir datos.",
+    paragraphs: [apaTxt],
+    toolSlug: "alfa-cronbach-omega"
+  });
+  showRelMsg("✓ Tabla Word APA 7 (.docx) descargada");
+}
 calcRel();
 calcAfcOmega();
+setTimeout(function () { if (window.BivecDocxApa7) window.BivecDocxApa7.track("view", "alfa-cronbach-omega"); }, 1200);
 </script>
 </body>
 </html>
