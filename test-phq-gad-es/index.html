@@ -878,7 +878,7 @@
     .phq-opt:active, .phq-opt.selected { transform:none !important; }
   }
 </style>
-  <script src="../shared/bivec-apa-citation.js?v=20261221u3" defer></script>
+  <script src="../shared/bivec-apa-citation.js?v=20261221u4" defer></script>
   <script src="../shared/bivec-paywall.js?v=20261217p2" defer></script>
   <script src="../shared/bivec-consent-legal.js?v=20261221u3"></script>
   <script src="../shared/bivec-docx-apa7.js?v=20261221u3" defer></script>
@@ -1046,7 +1046,7 @@
       </div>
 
       <footer class="bf-seo-foot">
-        <span><strong>BIVEC Open Lab</strong> · Manual BIVEC-MT-02 (CC BY 4.0) · Reactivos de uso libre (Pfizer Inc., 2010)</span>
+        <span><strong>BIVEC Open Lab</strong> · Manual BIVEC-MT-02 (CC BY 4.0 · DOI <a href="https://doi.org/10.6084/m9.figshare.35444722" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">10.6084/m9.figshare.35444722</a>) · Reactivos de uso libre (Pfizer Inc., 2010)</span>
         <span style="display:flex;gap:0.9rem;flex-wrap:wrap;">
           <a href="../">Inicio</a>
           <a href="../evaluacion/">Tests</a>
@@ -1419,7 +1419,7 @@
     </div>
     <ul style="margin:0 0 1rem;padding-left:1.15rem;font-size:0.84rem;color:var(--muted);line-height:1.58;">
       <li style="margin-bottom:0.35rem;"><strong>Baremos hispanos auditados:</strong> N = 275.908 en 5 países (Perú, España, Colombia, México y EE. UU. hispano) + equivalencia PROMIS T y cambio fiable RCI.</li>
-      <li style="margin-bottom:0.35rem;"><strong>Uso libre comercial y académico:</strong> reactivos liberados por Pfizer Inc. (2010) sin permiso ni pago por hoja; Manual BIVEC-MT-02 (CC BY 4.0).</li>
+      <li style="margin-bottom:0.35rem;"><strong>Uso libre comercial y académico:</strong> reactivos liberados por Pfizer Inc. (2010) sin permiso ni pago por hoja; Manual BIVEC-MT-02 (CC BY 4.0 · DOI <a href="https://doi.org/10.6084/m9.figshare.35444722" target="_blank" rel="noopener noreferrer" style="color:var(--brand);text-decoration:underline;">10.6084/m9.figshare.35444722</a>).</li>
       <li style="margin-bottom:0.35rem;"><strong>Privacidad y seguridad:</strong> protocolo automático de líneas gratuitas 24/7 en 22 jurisdicciones hispanohablantes y recolección anónima (sin nombres ni correos en servidor).</li>
     </ul>
     <div class="btn-row" style="justify-content:space-between;">
@@ -4754,7 +4754,7 @@ async function downloadGroupPDF(btn, mode) {
       `• Trazabilidad ética (0 PII): consentimiento informado electrónico previo al Ítem 1 en ${consCov} protocolos (${caPdf.legal_framework || "Helsinki / CIOMS"}${sealBit}).`,
       isProGrp
         ? `• Instrumentos: PHQ-9 (Kroenke et al., 2001) y GAD-7 (Spitzer et al., 2006) · Dominio público Pfizer Inc.`
-        : `• Cita sugerida (APA 7): Imbaquingo Castro, J. A. (2026). Manual Técnico BIVEC-MT-02 v1.0. BIVEC Open Lab.`
+        : `• Cita sugerida (APA 7): Imbaquingo Castro, J. A. (2026). Manual Técnico BIVEC-MT-02 v1.0. BIVEC Open Lab. https://doi.org/10.6084/m9.figshare.35444722`
     ], 18, y + 6, { maxWidth:174, lineHeightFactor:1.42 });
 
     doc.setDrawColor(...LINE); doc.line(14, 283, 196, 283);

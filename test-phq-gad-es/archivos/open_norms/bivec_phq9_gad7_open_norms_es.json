@@ -1,7 +1,8 @@
 {
   "spec_version": "1.0",
   "manual_id": "bivec-manual-02-phq9-gad7-es",
-  "citation": "Imbaquingo Castro, J. A. (2026). Manual Técnico PHQ-9, GAD-7 y PHQ-ADS en Español (v1.0). BIVEC Open Lab.",
+  "doi": "10.6084/m9.figshare.35444722",
+  "citation": "Imbaquingo Castro, J. A. (2026). Escalas de Depresión y Ansiedad en Español (PHQ-9, PHQ-8, GAD-7 y PHQ-ADS): Manual Técnico, Baremos Hispanos (N = 275.908) y Seguimiento Longitudinal RCI/MCID (BIVEC-MT-02 v1.0). BIVEC Open Lab. https://doi.org/10.6084/m9.figshare.35444722",
   "pool_totals": {
     "total_native_spanish_strict": 8370,
     "total_hispanic_extended": 17713,

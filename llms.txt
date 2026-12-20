@@ -1,6 +1,6 @@
 # BIVEC Open Lab · Psicometría Abierta en Español
 
-> Laboratorio de ciencia abierta de BIVEC (https://somosbivec.com/) dedicado a instrumentos psicométricos de dominio público adaptados al español para Latinoamérica y España, con manuales técnicos citables (archivo abierto en Zenodo/CERN y GitHub), arquitectura sin datos personales (0 PII), motor determinista API/MCP y exportación directa a Excel, SPSS, Jamovi, R y Python.
+> Laboratorio de ciencia abierta de BIVEC (https://somosbivec.com/) dedicado a instrumentos psicométricos de dominio público adaptados al español para Latinoamérica y España, con manuales técnicos citables con DOI DataCite (Zenodo/CERN y Figshare), arquitectura sin datos personales (0 PII), motor determinista API/MCP y exportación directa a Excel, SPSS, Jamovi, R y Python.
 
 ## Páginas públicas principales
 - [Portada BIVEC Open Lab](https://somosbivec.com/): Acceso a instrumentos validados gratuitos, informes PDF A4 editables y matrices limpias para tesis, consulta clínica, docencia y equipos.
@@ -39,7 +39,7 @@
 
 ## Citación, ecosistema reproducible y transparencia (COPE / ICMJE)
 - BF-ES v1.3.0 (39 págs.): https://somosbivec.com/test-big-five-es/ · Manual PDF: https://somosbivec.com/test-big-five-es/archivos/BF-ES_Manual_Tecnico_Completo_v1.3.pdf · DOI Zenodo: https://doi.org/10.5281/zenodo.25072172 · GitHub: https://github.com/bivecglobal/test-big-five-es · Licencias: Ítems CC0 1.0, Manual/baremos CC BY-SA 4.0, código MIT.
-- PHQ-9 / PHQ-8 / GAD-7 / PHQ-ADS v1.0 (37 págs.): https://somosbivec.com/test-phq-gad-es/ · Manual PDF: https://somosbivec.com/test-phq-gad-es/archivos/Manual_Tecnico_PHQ9_GAD7_PHQADS_ES_v1.0.pdf · Recursos: https://somosbivec.com/test-phq-gad-es/recursos.html · GitHub: https://github.com/bivecglobal/bivec-phq-ads-es · Licencias: Ítems Pfizer Inc. (2010, uso libre sin regalías), Manual/baremos CC BY 4.0, código/plantillas MIT.
+- PHQ-9 / PHQ-8 / GAD-7 / PHQ-ADS v1.0 (37 págs.): https://somosbivec.com/test-phq-gad-es/ · Manual PDF: https://somosbivec.com/test-phq-gad-es/archivos/Manual_Tecnico_PHQ9_GAD7_PHQADS_ES_v1.0.pdf · DOI Figshare: https://doi.org/10.6084/m9.figshare.35444722 · Recursos: https://somosbivec.com/test-phq-gad-es/recursos.html · Licencias: Ítems Pfizer Inc. (2010, uso libre sin regalías), Manual/baremos CC BY 4.0, código/plantillas MIT.
 - Paquete Python + Servidor MCP abierto (Model Context Protocol, 0 PII, determinístico): `bivec-psychometrics` (`https://github.com/bivecglobal/bivec-psychometrics`) · Remote MCP HTTP: `https://api.somosbivec.com/mcp` · MCP Server Card: `https://api.somosbivec.com/.well-known/mcp/server-card.json` · Scripts reproducibles Base-R y SPSS en `https://github.com/bivecglobal` · Hugging Face: `https://huggingface.co/bivec-open-lab` (`https://huggingface.co/bivec-open-lab` dataset y `https://huggingface.co/spaces/bivec-open-lab/psychometrics-es` Space).
 - Transparencia (COPE / ICMJE): Infraestructura abierta independiente (Nivel 1: código y baremos 100 % auditables). La IA se declara como asistencia en programación/edición bajo verificación determinística y autoría humana exclusiva (ORCID 0009-0001-3526-946X).
 - Alcance: Investigación académica, docencia, tamizaje estandarizado y apoyo técnico profesional (utilidad sin historia clínica; no sustituye evaluación clínica integral ni diagnóstico médico o psiquiátrico).

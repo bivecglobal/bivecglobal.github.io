@@ -15,6 +15,7 @@
 - API REST v1 y Servidor Remote MCP (0 PII, paridad 0,0000, HL7 FHIR R4 / LOINC): https://api.somosbivec.com/ (`https://api.somosbivec.com/mcp`, `https://api.somosbivec.com/.well-known/mcp/server-card.json`, `https://api.somosbivec.com/openapi.json`)
 - Comunidad Zenodo: https://zenodo.org/communities/psicometria-abierta
 - Registro Zenodo BF-ES v1.3.0: https://doi.org/10.5281/zenodo.25072172
+- Registro Figshare / DataCite PHQ-GAD-ES (BIVEC-MT-02 v1.0): https://doi.org/10.6084/m9.figshare.35444722
 - Contacto institucional: somosbivec@gmail.com
 
 ---
@@ -92,8 +93,8 @@ Johnson, J. A. (2014). Measuring thirty facets of the Five Factor Model with a 1
 - Guía clínica principal: https://somosbivec.com/phq-gad/
 - Guías por escala: https://somosbivec.com/phq-9/ (depresión) y https://somosbivec.com/gad-7/ (ansiedad)
 - Aplicador web gratuito (individual, grupal, PHQ-8 y seguimiento RCI): https://somosbivec.com/test-phq-gad-es/
+- DOI oficial (Figshare / DataCite): https://doi.org/10.6084/m9.figshare.35444722
 - Documentación técnica, vista previa y descargas: https://somosbivec.com/test-phq-gad-es/recursos.html
-- Repositorio GitHub reproducible: https://github.com/bivecglobal/bivec-phq-ads-es
 - Manual Técnico Completo PDF (37 págs., apéndices A–D): https://somosbivec.com/test-phq-gad-es/archivos/Manual_Tecnico_PHQ9_GAD7_PHQADS_ES_v1.0.pdf
 - Plantilla Excel Automatizada (A4 individual + 200 casos grupal, sin macros): https://somosbivec.com/test-phq-gad-es/archivos/BIVEC_PHQ9_GAD7_Automatizado_v1.0.xlsx
 - Libro Maestro de Baremos y RCI (4 hojas Excel): https://somosbivec.com/test-phq-gad-es/archivos/BIVEC_PHQ9_GAD7_Baremos_y_RCI_v1.0.xlsx
@@ -119,7 +120,7 @@ Propiedades psicométricas verificadas (v1.0, bloqueo criptográfico `psychometr
 - Restricción etaria: Baremos calibrados exclusivamente para adultos ≥ 18 años (no usar en niños ni adolescentes menores de 18 años).
 
 Citación APA 7.ª edición (PHQ-GAD-ES v1.0):
-Imbaquingo Castro, J. A. (2026). Escalas de Depresión y Ansiedad en Español (PHQ-9, PHQ-8, GAD-7 y PHQ-ADS): Guía Clínica, Baremos Hispanos (N = 275.908) y Protocolo de Seguimiento (BIVEC-MT-02, Versión 1.0, pp. 1-37). BIVEC Open Lab. https://somosbivec.com/phq-gad/
+Imbaquingo Castro, J. A. (2026). Escalas de Depresión y Ansiedad en Español (PHQ-9, PHQ-8, GAD-7 y PHQ-ADS): Manual Técnico, Baremos Hispanos (N = 275.908) y Seguimiento Longitudinal RCI/MCID (BIVEC-MT-02, Versión 1.0, pp. 1-37). BIVEC Open Lab. https://doi.org/10.6084/m9.figshare.35444722
 
 Fuentes originales de las escalas (citar conjuntamente):
 Kroenke, K., Spitzer, R. L., & Williams, J. B. W. (2001). The PHQ-9: Validity of a brief depression severity measure. Journal of General Internal Medicine, 16(9), 606-613. https://doi.org/10.1046/j.1525-1497.2001.016009606.x
