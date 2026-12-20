@@ -205,8 +205,8 @@
   function buildInstrumentBlock(testId) {
     var cfg = TEST_CITATIONS[resolveKey(testId)];
     return {
-      html: "<p>" + cfg.instrumentHtml + "</p><p style=\"color:#64748B;font-size:0.8rem;margin-top:0.5rem;\"><em>[Sugerencia: agregue aquí la consistencia interna (&alpha; o &omega;) obtenida en su propia muestra tras el análisis estadístico.]</em></p>",
-      plain: cfg.instrumentPlain + " [Nota: agregue aquí la consistencia interna (alfa o omega) obtenida en su propia muestra tras el análisis estadístico.]"
+      html: "<p>" + cfg.instrumentHtml + "</p><p style=\"color:#475569;font-size:0.8rem;margin-top:0.5rem;\"><em>[Sugerencia: agrega aquí la consistencia interna (&alpha; o &omega;) obtenida en tu propia muestra tras el análisis estadístico.]</em></p>",
+      plain: cfg.instrumentPlain + " [Nota: agrega aquí la consistencia interna (alfa o omega) obtenida en tu propia muestra tras el análisis estadístico.]"
     };
   }
 

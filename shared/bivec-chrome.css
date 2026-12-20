@@ -1,4 +1,5 @@
 /* BIVEC Open Lab — Unified Design System, Anti-Drift Chrome, Mobile Zero-Overflow Shield & Print Rules */
+@font-face { font-family: "InterFallback"; src: local("Arial"); size-adjust: 107%; ascent-override: 90%; descent-override: 22%; line-gap-override: 0%; }
 :root {
   --bvc-bg: #FFFFFF;
   --bvc-subtle: #F8FAFC;
@@ -11,11 +12,11 @@
   --bvc-brand-h: #0D1E33;
   --bvc-ok: #0F766E;
   --bvc-err: #991B1B;
-  --bvc-soft: #F1F5F9;
+  --bvc-soft: #EEF3F9;
 }
 
 html { scroll-padding-top: 76px; }
-body { overflow-x: clip; }
+body { overflow-x: clip; -webkit-font-smoothing: antialiased; }
 *:focus:not(:focus-visible) { outline: none; }
 *:focus-visible { outline: 2px solid var(--bvc-brand); outline-offset: 2px; }
 ::placeholder { color: #64748B; opacity: 1; }
@@ -242,7 +243,7 @@ nav.bvc-nav {
   line-height: 1.32;
 }
 .bvc-dd-a.is-active {
-  background: #EFF6FF;
+  background: #EEF3F9;
 }
 .bvc-dd-a.is-active strong {
   color: var(--bvc-brand);
@@ -556,8 +557,9 @@ footer.bvc-ftr {
   .row-2 { grid-template-columns: minmax(0, 1fr) !important; }
 }
 
+.bvc-ftr-bot:first-child { border-top: none; padding-top: 0; }
 @media print {
-  header.bvc-hdr, footer.bvc-ftr, .bvc-mob-drw, .bvc-mob-bg, .bivec-top-btn, .bvc-crumb, .bvc-app-bridge, .no-print {
+  header.bvc-hdr, footer.bvc-ftr, .bvc-mob-drw, .bvc-mob-bg, .bivec-top-btn, .bvc-crumb, .crumb, .bvc-app-bridge, .no-print {
     display: none !important;
   }
   body { background: #FFFFFF !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }

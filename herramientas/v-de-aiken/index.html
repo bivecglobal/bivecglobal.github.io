@@ -30,9 +30,9 @@
     },
     {
       "@type": "Person",
-      "@id": "https://alexandericastro.github.io/#person",
+      "@id": "https://somosbivec.com/nosotros/#person",
       "name": "Jaime Alexander Imbaquingo Castro",
-      "url": "https://orcid.org/0009-0001-3526-946X",
+      "url": "https://somosbivec.com/nosotros/",
       "sameAs": [
         "https://orcid.org/0009-0001-3526-946X",
         "https://scholar.google.com/citations?user=mNEt-mgAAAAJ",
@@ -53,7 +53,7 @@
       "datePublished": "2026-12-16",
       "dateModified": "2026-12-18",
       "author": {
-        "@id": "https://alexandericastro.github.io/#person"
+        "@id": "https://somosbivec.com/nosotros/#person"
       },
       "publisher": {
         "@id": "https://somosbivec.com/#organization"
@@ -163,16 +163,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u2" />
-  <script src="/shared/bivec-chrome.js?v=20261221u2" defer></script>
-  <script src="/shared/bivec-docx-apa7.js?v=20261221u2" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u3" />
+  <script src="/shared/bivec-chrome.js?v=20261221u3" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261221u3" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
-      --bg:#FFFFFF; --subtle:#F8FAFC; --ink:#0F172A; --muted:#475569; --muted-2:#64748B;
+      --bg:#FFFFFF; --subtle:#F8FAFC; --ink:#0F172A; --muted:#475569; --muted-2:#475569;
       --brand:#142B47; --brand-hover:#0F2138; --brand-soft:#EEF3F9; --ok:#0F766E; --ok-soft:#ECFDF5;
       --warn:#92400E; --warn-soft:#FFFBEB; --line:#E2E8F0; --line-strong:#CBD5E1;
-      --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+      --font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
     }
     *, *::before, *::after { box-sizing:border-box; }
     body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); -webkit-font-smoothing:antialiased; line-height:1.58; }
@@ -183,7 +183,7 @@
     .lead { font-size:0.98rem; color:var(--muted); max-width:66ch; margin:0 0 1.7rem; }
     .grid-2 { display:grid; grid-template-columns:1fr 1.15fr; gap:1.25rem; align-items:start; }
     .card { background:#fff; border:1px solid var(--line); border-radius:15px; padding:1.35rem; box-shadow:0 1px 2px rgba(15,23,42,0.03); }
-    .card h2 { font-size:1.02rem; font-weight:650; margin:0 0 0.85rem; letter-spacing:-0.015em; }
+    .card h2 { font-size:1.02rem; font-weight:600; margin:0 0 0.85rem; letter-spacing:-0.015em; }
     .byline { display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem 0.7rem; font-size:0.78rem; color:var(--muted-2); margin:-0.3rem 0 1rem; }
     .byline a { color:var(--brand); font-weight:600; text-decoration:underline; text-underline-offset:2px; }
     .one-liner { background:#F8FAFC; border:1px solid var(--line); border-left:3px solid var(--ok); border-radius:10px; padding:0.72rem 0.95rem; margin:0 0 1.35rem; font-size:0.88rem; color:var(--ink); }
@@ -208,9 +208,9 @@
     .tbl-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:10px; margin-bottom:1rem; max-height:300px; overflow-y:auto; }
     table { width:100%; border-collapse:collapse; font-size:0.82rem; font-variant-numeric:tabular-nums; }
     th, td { padding:0.52rem 0.65rem; border-bottom:1px solid var(--line); text-align:left; }
-    th { background:var(--subtle); font-weight:650; color:var(--ink); position:sticky; top:0; }
-    .pill-ok { display:inline-block; padding:0.12rem 0.48rem; border-radius:999px; background:var(--ok-soft); color:var(--ok); font-weight:650; font-size:0.72rem; }
-    .pill-warn { display:inline-block; padding:0.12rem 0.48rem; border-radius:999px; background:var(--warn-soft); color:var(--warn); font-weight:650; font-size:0.72rem; }
+    th { background:var(--subtle); font-weight:600; color:var(--ink); position:sticky; top:0; }
+    .pill-ok { display:inline-block; padding:0.12rem 0.48rem; border-radius:999px; background:var(--ok-soft); color:var(--ok); font-weight:600; font-size:0.72rem; }
+    .pill-warn { display:inline-block; padding:0.12rem 0.48rem; border-radius:999px; background:var(--warn-soft); color:var(--warn); font-weight:600; font-size:0.72rem; }
     .apa-box { background:var(--subtle); border:1px solid var(--line); border-left:3px solid var(--brand); border-radius:10px; padding:0.9rem 1rem; font-size:0.83rem; color:#1E293B; line-height:1.6; white-space:pre-wrap; margin-bottom:0.8rem; }
     .btn-row { display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; }
     .btn { display:inline-flex; align-items:center; justify-content:center; height:39px; padding:0 0.95rem; border-radius:9px; border:1px solid var(--brand); background:var(--brand); color:#fff; font:inherit; font-size:0.83rem; font-weight:600; cursor:pointer; }
@@ -222,14 +222,14 @@
     .bridge a { display:inline-block; margin-top:0.45rem; font-weight:700; color:var(--brand); text-decoration:underline; }
     .info-sec { margin-top:2.2rem; padding-top:1.75rem; border-top:1px solid var(--line); }
     .info-sec h2 { font-size:1.22rem; font-weight:700; letter-spacing:-0.02em; margin:0 0 0.65rem; color:var(--ink); }
-    .info-sec h3 { font-size:0.98rem; font-weight:650; margin:1.35rem 0 0.45rem; color:var(--brand); }
+    .info-sec h3 { font-size:0.98rem; font-weight:600; margin:1.35rem 0 0.45rem; color:var(--brand); }
     .info-sec p, .info-sec li { font-size:0.9rem; color:var(--muted); max-width:76ch; line-height:1.65; }
     .info-sec ul { margin:0.4rem 0 0.9rem; padding-left:1.25rem; }
     .formula-box { background:var(--subtle); border:1px solid var(--line); border-left:3px solid var(--brand); border-radius:10px; padding:0.85rem 1.05rem; margin:0.85rem 0 1rem; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.84rem; color:var(--ink); overflow-x:auto; }
     .guide-tbl-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:11px; margin:0.9rem 0 1.2rem; background:#fff; }
     .guide-tbl { width:100%; border-collapse:collapse; font-size:0.84rem; min-width:480px; }
     .guide-tbl th, .guide-tbl td { padding:0.62rem 0.78rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
-    .guide-tbl th { background:var(--subtle); color:var(--ink); font-weight:650; }
+    .guide-tbl th { background:var(--subtle); color:var(--ink); font-weight:600; }
     .guide-tbl tr:last-child td { border-bottom:none; }
     .faq-list { border-top:1px solid var(--line); margin-top:0.85rem; }
     .faq-list details { border-bottom:1px solid var(--line); }
@@ -346,7 +346,7 @@
           </a>
           <a class="bvc-dd-a" href="/privacidad/">
             <strong>Privacidad</strong>
-            <span>Sin datos personales y leyes LatAm</span>
+            <span>Seguridad y marco legal en 22 jurisdicciones</span>
           </a>
         </div>
       </div>
@@ -592,7 +592,7 @@
     <div class="cross-grid">
       <a class="cross-card" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega (ω)</strong><span>Calcula la confiabilidad de tu piloto y detecta ítems inversos automáticamente.</span></a>
       <a class="cross-card" href="/herramientas/tamano-muestral-tesis/"><strong>Tamaño de muestra (APA 7)</strong><span>Fórmula de Cochran finita/infinita con ajuste por pérdida muestral.</span></a>
-      <a class="cross-card" href="/tesis/"><strong>Matriz para tesis y Consentimiento</strong><span>Instrumentos ya validados + acta CEISH y datos listos para SPSS.</span></a>
+      <a class="cross-card" href="/tesis/"><strong>Matriz para tesis y Consentimiento</strong><span>Instrumentos ya validados + acta de comité de ética y datos listos para SPSS.</span></a>
     </div>
   </article>
 </main>

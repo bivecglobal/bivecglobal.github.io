@@ -94,7 +94,7 @@
       .btn:active, .btn-primary:active, .btn-secondary:active, .btn-soft:active, .nav-pill:active, .seg-btn:active, .tpill:active, .likert-btn:active { transform:scale(0.98); }
     }
     :root {
-      --bg:#FFFFFF; --surface:#FFFFFF; --subtle:#F8FAFC; --ink:#0F172A; --muted:#475569; --muted-2:#64748B;
+      --bg:#FFFFFF; --surface:#FFFFFF; --subtle:#F8FAFC; --ink:#0F172A; --muted:#475569; --muted-2:#475569;
       --line:#E2E8F0; --line-strong:#CBD5E1;
       --brand:#142B47; --brand-h:#0D1E33; --brand-soft:#F1F5F9;
       --ok:#0F766E; --ok-soft:#ECFDF5;
@@ -190,7 +190,7 @@
     .bento-ico { width:32px; height:32px; margin-top:2px; border-radius:9px; flex-shrink:0; display:inline-flex; align-items:center; justify-content:center; }
     .bento-ico.navy { background:#E9EFF6; color:#142B47; }
     .bento-ico.teal { background:#E6F4F1; color:#0F766E; }
-    .bento-ico.blue { background:#EAF1FB; color:#1D4ED8; }
+    .bento-ico.blue { background:#EAF1FB; color:#142B47; }
 
     /* BANNER DE COSTO EVITADO (SOLO SE ACTIVA AL SUPERAR 1.000 APLICACIONES Y 5 INSTITUCIONES) */
     .savings-pill {
@@ -310,8 +310,8 @@
   @media (max-width:768px) { .bivec-top-btn { right:14px; bottom:calc(18px + env(safe-area-inset-bottom,0px)); width:38px; height:38px; } }
 </style>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u2" />
-  <script src="/shared/bivec-chrome.js?v=20261221u2" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u3" />
+  <script src="/shared/bivec-chrome.js?v=20261221u3" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body>
@@ -413,7 +413,7 @@
           </a>
           <a class="bvc-dd-a" href="/privacidad/">
             <strong>Privacidad</strong>
-            <span>Sin datos personales y leyes LatAm</span>
+            <span>Seguridad y marco legal en 22 jurisdicciones</span>
           </a>
         </div>
       </div>
@@ -492,7 +492,7 @@
     <div class="kpi-cell">
       <div id="kpiStudies" class="kpi-num">2</div>
       <div class="kpi-head">
-        <span class="kpi-lbl">Manuales técnicos abiertos</span>
+        <span id="kpiStudiesLbl" class="kpi-lbl">Manuales técnicos abiertos</span>
         <span class="tip-wrap">
           <button type="button" class="tip-btn" aria-label="Qué significa Manuales técnicos abiertos">?</button>
           <span class="tip-pop" role="tooltip">Manuales completos con baremos hispanos, plantillas Excel y código abierto verificado con error 0,0000 entre web, API, R y Python.</span>
@@ -696,15 +696,21 @@ const DL_LABELS = {
   "phq-gad-r-script": "Script R PHQ-9/GAD-7",
   "phq-gad-python-script": "Script Python PHQ-9/GAD-7",
   "phq-gad-anexo1-cuadernillo": "Cuadernillo PHQ-9/GAD-7 PDF",
+  "phq-gad-anexo1b-showcard": "Tarjeta Showcard 18 pt PHQ/GAD PDF",
   "phq-gad-anexo2-baremos": "Hoja RCI PHQ-9/GAD-7 PDF",
-  "phq-gad-anexo3-consentimiento": "Protocolo CEISH/Crisis PDF",
+  "phq-gad-anexo3-consentimiento": "Dossier Ético y Crisis PDF",
   "phq-gad-clave-json": "Clave JSON PHQ-9/GAD-7",
   "phq-gad-open-norms-json": "Open Norms JSON PHQ-9/GAD-7",
   "phq-gad-open-norms-csv": "Baremos CSV PHQ-9/GAD-7",
+  "phq-gad-redcap-csv": "Diccionario REDCap PHQ-9/GAD-7",
   "bf-es-anexo1-cuadernillo": "Cuadernillo impreso Big Five",
   "bf-es-anexo2-baremos": "Anexo de baremos Big Five",
   "bf-es-anexo3-consentimiento": "Consentimiento ético Big Five",
-  "bf-es-clave-json": "Clave abierta Big Five (JSON)"
+  "bf-es-clave-json": "Clave abierta Big Five (JSON)",
+  "bf-es-open-norms-csv": "Baremos CSV Big Five",
+  "bf-es-redcap-csv": "Diccionario REDCap Big Five",
+  "herramienta-consentimiento-docx": "Plantilla Consentimiento Word (.docx)",
+  "herramienta-v-aiken-docx": "Ficha V de Aiken Word (.docx)"
 };
 const MONTH_SHORT = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
 
@@ -862,7 +868,7 @@ function renderAdoptions(rows) {
   if (!rows || !rows.length) {
     if (headBtn) headBtn.style.display = "none";
     box.innerHTML = `<div class="empty-state">
-      <p>¿Utilizas un instrumento de BIVEC Open Lab en tu tesis, asignatura o investigación? Registra tu estudio para recibir crédito público verificable.</p>
+      <p>¿Utilizas un instrumento de BIVEC Open Lab en tu tesis, TFG, TFM, asignatura o investigación? Registra tu estudio para recibir crédito público verificable.</p>
       <a class="btn btn-soft btn-sm" href="../colaborar/#tesis">Registrar tesis o institución →</a>
     </div>`;
     return;
@@ -904,11 +910,14 @@ async function loadLiveStats() {
     const apiCalls = Number(d.api_mcp_calls_total || 0);
 
     const auditedBaseN = 278426; // BF-ES (2.518) + PHQ-9/GAD-7 (275.908)
+    const docxExports = Number(d.docx_exports_total || 0);
     document.getElementById("kpiProtocols").textContent = fmtInt(auditedBaseN);
     document.getElementById("kpiStudies").textContent = studiesN >= 25 ? fmtInt(studiesN) : "2";
+    const sLbl = document.getElementById("kpiStudiesLbl");
+    if (sLbl && studiesN >= 25) sLbl.textContent = "Estudios activos en plataforma";
     const sCap = document.getElementById("kpiStudiesCap");
     if (sCap && studiesN >= 25) {
-      sCap.textContent = `Estudios activos con respuestas (${fmtInt(validN)} protocolos web)`;
+      sCap.textContent = `Grupos y trabajos de investigación (${fmtInt(validN)} protocolos web)`;
     }
     document.getElementById("kpiDownloads").textContent = dlTotal > 0 ? fmtInt(dlTotal) : "Acceso libre";
     document.getElementById("kpiAdoptions").textContent = fmtInt(apiCalls);
@@ -920,12 +929,14 @@ async function loadLiveStats() {
     }
     const aCap = document.getElementById("kpiApiCap");
     if (aCap) {
-      aCap.textContent = "Manuales, baremos, Excel, SPSS y R";
+      aCap.textContent = docxExports > 0
+        ? `Manuales, Excel/SPSS y ${fmtInt(docxExports)} tablas Word APA 7`
+        : "Manuales, baremos, Excel, SPSS, R y Word APA 7";
     }
     const adCap = document.getElementById("kpiAdoptionsCap");
     if (adCap) {
       adCap.textContent = adoptCount > 0
-        ? `API REST / MCP · ${fmtInt(adoptCount)} tesis registradas`
+        ? `API REST / MCP · ${fmtInt(adoptCount)} tesis / TFG registrados`
         : `Consultas a api.somosbivec.com (REST y MCP)`;
     }
 
@@ -937,6 +948,10 @@ async function loadLiveStats() {
     renderPulse(d);
     renderAdoptions(d.recent_adoptions || []);
   } catch (e) {
+    const dlEl = document.getElementById("kpiDownloads");
+    if (dlEl && dlEl.textContent === "—") dlEl.textContent = "Acceso libre";
+    const adEl = document.getElementById("kpiAdoptions");
+    if (adEl && adEl.textContent === "—") adEl.textContent = "Activa 24/7";
     renderByInstrument();
     renderPulse(null);
     renderAdoptions([]);

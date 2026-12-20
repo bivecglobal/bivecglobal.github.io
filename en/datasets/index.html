@@ -8,7 +8,7 @@
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://somosbivec.com/en/datasets/" />
   <link rel="alternate" hreflang="en" href="https://somosbivec.com/en/datasets/" />
-  <link rel="alternate" hreflang="es" href="https://somosbivec.com/test-phq-gad-es/recursos.html" />
+  <link rel="alternate" hreflang="es" href="https://somosbivec.com/permanencia/" />
   <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/test-phq-gad-es/recursos.html" />
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
   <meta name="theme-color" content="#FFFFFF" />
@@ -28,8 +28,14 @@
     "column": "cr:column",
     "conformsTo": "dct:conformsTo",
     "cr": "http://mlcommons.org/croissant/",
-    "data": { "@id": "cr:data", "@type": "@json" },
-    "dataType": { "@id": "cr:dataType", "@type": "@vocab" },
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
     "dct": "http://purl.org/dc/terms/",
     "extract": "cr:extract",
     "field": "cr:field",
@@ -47,19 +53,32 @@
   "version": "1.0.0",
   "datePublished": "2026-12-18",
   "dateModified": "2026-12-20",
-  "inLanguage": ["es", "en"],
+  "inLanguage": [
+    "es",
+    "en"
+  ],
   "isAccessibleForFree": true,
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "sameAs": [
-    "https://huggingface.co/datasets/bivec/open-norms-es"
+    "https://huggingface.co/bivec-open-lab"
   ],
   "keywords": [
-    "PHQ-9", "PHQ-8", "GAD-7", "PHQ-ADS", "Big Five", "IPIP-NEO-120",
-    "Spanish psychometrics", "Hispanic norms", "PROMIS T", "IRT-EAP", "Reliable Change Index", "open science"
+    "PHQ-9",
+    "PHQ-8",
+    "GAD-7",
+    "PHQ-ADS",
+    "Big Five",
+    "IPIP-NEO-120",
+    "Spanish psychometrics",
+    "Hispanic norms",
+    "PROMIS T",
+    "IRT-EAP",
+    "Reliable Change Index",
+    "open science"
   ],
   "creator": {
     "@type": "sc:Person",
-    "@id": "https://alexandericastro.github.io/#person",
+    "@id": "https://somosbivec.com/nosotros/#person",
     "name": "Jaime Alexander Imbaquingo Castro",
     "url": "https://somosbivec.com/nosotros/",
     "sameAs": [
@@ -110,18 +129,174 @@
       "name": "phq_gad_norms",
       "description": "Raw-to-norm lookup rows across 27 verified Hispanic strata for PHQ-9, PHQ-8, GAD-7, and PHQ-ADS.",
       "field": [
-        { "@type": "cr:Field", "@id": "phq_gad_norms/scale", "name": "scale", "dataType": "sc:Text", "source": { "fileObject": { "@id": "open_norms_es.csv" }, "extract": { "column": "scale" } } },
-        { "@type": "cr:Field", "@id": "phq_gad_norms/stratum_id", "name": "stratum_id", "dataType": "sc:Text", "source": { "fileObject": { "@id": "open_norms_es.csv" }, "extract": { "column": "stratum_id" } } },
-        { "@type": "cr:Field", "@id": "phq_gad_norms/weighted", "name": "weighted", "dataType": "sc:Boolean", "source": { "fileObject": { "@id": "open_norms_es.csv" }, "extract": { "column": "weighted" } } },
-        { "@type": "cr:Field", "@id": "phq_gad_norms/n_stratum", "name": "n_stratum", "dataType": "sc:Integer", "source": { "fileObject": { "@id": "open_norms_es.csv" }, "extract": { "column": "n_stratum" } } },
-        { "@type": "cr:Field", "@id": "phq_gad_norms/stratum_mean", "name": "stratum_mean", "dataType": "sc:Float", "source": { "fileObject": { "@id": "open_norms_es.csv" }, "extract": { "column": "stratum_mean" } } },
-        { "@type": "cr:Field", "@id": "phq_gad_norms/stratum_sd", "name": "stratum_sd", "dataType": "sc:Float", "source": { "fileObject": { "@id": "open_norms_es.csv" }, "extract": { "column": "stratum_sd" } } },
-        { "@type": "cr:Field", "@id": "phq_gad_norms/raw_score", "name": "raw_score", "dataType": "sc:Integer", "source": { "fileObject": { "@id": "open_norms_es.csv" }, "extract": { "column": "raw_score" } } },
-        { "@type": "cr:Field", "@id": "phq_gad_norms/percentile_midrank", "name": "percentile_midrank", "dataType": "sc:Float", "source": { "fileObject": { "@id": "open_norms_es.csv" }, "extract": { "column": "percentile_midrank" } } },
-        { "@type": "cr:Field", "@id": "phq_gad_norms/promis_t_prosetta", "name": "promis_t_prosetta", "dataType": "sc:Float", "source": { "fileObject": { "@id": "open_norms_es.csv" }, "extract": { "column": "promis_t_prosetta" } } },
-        { "@type": "cr:Field", "@id": "phq_gad_norms/eap_theta_hisp", "name": "eap_theta_hisp", "dataType": "sc:Float", "source": { "fileObject": { "@id": "open_norms_es.csv" }, "extract": { "column": "eap_theta_hisp" } } },
-        { "@type": "cr:Field", "@id": "phq_gad_norms/eap_se_theta", "name": "eap_se_theta", "dataType": "sc:Float", "source": { "fileObject": { "@id": "open_norms_es.csv" }, "extract": { "column": "eap_se_theta" } } },
-        { "@type": "cr:Field", "@id": "phq_gad_norms/T_hisp_eap", "name": "T_hisp_eap", "dataType": "sc:Float", "source": { "fileObject": { "@id": "open_norms_es.csv" }, "extract": { "column": "T_hisp_eap" } } }
+        {
+          "@type": "cr:Field",
+          "@id": "phq_gad_norms/scale",
+          "name": "scale",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "open_norms_es.csv"
+            },
+            "extract": {
+              "column": "scale"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "phq_gad_norms/stratum_id",
+          "name": "stratum_id",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "open_norms_es.csv"
+            },
+            "extract": {
+              "column": "stratum_id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "phq_gad_norms/weighted",
+          "name": "weighted",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "open_norms_es.csv"
+            },
+            "extract": {
+              "column": "weighted"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "phq_gad_norms/n_stratum",
+          "name": "n_stratum",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "open_norms_es.csv"
+            },
+            "extract": {
+              "column": "n_stratum"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "phq_gad_norms/stratum_mean",
+          "name": "stratum_mean",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "open_norms_es.csv"
+            },
+            "extract": {
+              "column": "stratum_mean"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "phq_gad_norms/stratum_sd",
+          "name": "stratum_sd",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "open_norms_es.csv"
+            },
+            "extract": {
+              "column": "stratum_sd"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "phq_gad_norms/raw_score",
+          "name": "raw_score",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "open_norms_es.csv"
+            },
+            "extract": {
+              "column": "raw_score"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "phq_gad_norms/percentile_midrank",
+          "name": "percentile_midrank",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "open_norms_es.csv"
+            },
+            "extract": {
+              "column": "percentile_midrank"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "phq_gad_norms/promis_t_prosetta",
+          "name": "promis_t_prosetta",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "open_norms_es.csv"
+            },
+            "extract": {
+              "column": "promis_t_prosetta"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "phq_gad_norms/eap_theta_hisp",
+          "name": "eap_theta_hisp",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "open_norms_es.csv"
+            },
+            "extract": {
+              "column": "eap_theta_hisp"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "phq_gad_norms/eap_se_theta",
+          "name": "eap_se_theta",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "open_norms_es.csv"
+            },
+            "extract": {
+              "column": "eap_se_theta"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "phq_gad_norms/T_hisp_eap",
+          "name": "T_hisp_eap",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "open_norms_es.csv"
+            },
+            "extract": {
+              "column": "T_hisp_eap"
+            }
+          }
+        }
       ]
     },
     {
@@ -130,16 +305,146 @@
       "name": "bf_es_norms",
       "description": "Big Five BF-ES domain reliability and norm summary rows (general, female, male strata).",
       "field": [
-        { "@type": "cr:Field", "@id": "bf_es_norms/stratum", "name": "stratum", "dataType": "sc:Text", "source": { "fileObject": { "@id": "bf_es_norm_summary.csv" }, "extract": { "column": "stratum" } } },
-        { "@type": "cr:Field", "@id": "bf_es_norms/domain_code", "name": "domain_code", "dataType": "sc:Text", "source": { "fileObject": { "@id": "bf_es_norm_summary.csv" }, "extract": { "column": "domain_code" } } },
-        { "@type": "cr:Field", "@id": "bf_es_norms/domain_name", "name": "domain_name", "dataType": "sc:Text", "source": { "fileObject": { "@id": "bf_es_norm_summary.csv" }, "extract": { "column": "domain_name" } } },
-        { "@type": "cr:Field", "@id": "bf_es_norms/total_sample_n", "name": "total_sample_n", "dataType": "sc:Integer", "source": { "fileObject": { "@id": "bf_es_norm_summary.csv" }, "extract": { "column": "total_sample_n" } } },
-        { "@type": "cr:Field", "@id": "bf_es_norms/mean", "name": "mean", "dataType": "sc:Float", "source": { "fileObject": { "@id": "bf_es_norm_summary.csv" }, "extract": { "column": "mean" } } },
-        { "@type": "cr:Field", "@id": "bf_es_norms/sd", "name": "sd", "dataType": "sc:Float", "source": { "fileObject": { "@id": "bf_es_norm_summary.csv" }, "extract": { "column": "sd" } } },
-        { "@type": "cr:Field", "@id": "bf_es_norms/cronbach_alpha", "name": "cronbach_alpha", "dataType": "sc:Float", "source": { "fileObject": { "@id": "bf_es_norm_summary.csv" }, "extract": { "column": "cronbach_alpha" } } },
-        { "@type": "cr:Field", "@id": "bf_es_norms/mcdonald_omega", "name": "mcdonald_omega", "dataType": "sc:Float", "source": { "fileObject": { "@id": "bf_es_norm_summary.csv" }, "extract": { "column": "mcdonald_omega" } } },
-        { "@type": "cr:Field", "@id": "bf_es_norms/sem", "name": "sem", "dataType": "sc:Float", "source": { "fileObject": { "@id": "bf_es_norm_summary.csv" }, "extract": { "column": "sem" } } },
-        { "@type": "cr:Field", "@id": "bf_es_norms/sample_provenance", "name": "sample_provenance", "dataType": "sc:Text", "source": { "fileObject": { "@id": "bf_es_norm_summary.csv" }, "extract": { "column": "sample_provenance" } } }
+        {
+          "@type": "cr:Field",
+          "@id": "bf_es_norms/stratum",
+          "name": "stratum",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "bf_es_norm_summary.csv"
+            },
+            "extract": {
+              "column": "stratum"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "bf_es_norms/domain_code",
+          "name": "domain_code",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "bf_es_norm_summary.csv"
+            },
+            "extract": {
+              "column": "domain_code"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "bf_es_norms/domain_name",
+          "name": "domain_name",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "bf_es_norm_summary.csv"
+            },
+            "extract": {
+              "column": "domain_name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "bf_es_norms/total_sample_n",
+          "name": "total_sample_n",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "bf_es_norm_summary.csv"
+            },
+            "extract": {
+              "column": "total_sample_n"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "bf_es_norms/mean",
+          "name": "mean",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "bf_es_norm_summary.csv"
+            },
+            "extract": {
+              "column": "mean"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "bf_es_norms/sd",
+          "name": "sd",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "bf_es_norm_summary.csv"
+            },
+            "extract": {
+              "column": "sd"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "bf_es_norms/cronbach_alpha",
+          "name": "cronbach_alpha",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "bf_es_norm_summary.csv"
+            },
+            "extract": {
+              "column": "cronbach_alpha"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "bf_es_norms/mcdonald_omega",
+          "name": "mcdonald_omega",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "bf_es_norm_summary.csv"
+            },
+            "extract": {
+              "column": "mcdonald_omega"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "bf_es_norms/sem",
+          "name": "sem",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "bf_es_norm_summary.csv"
+            },
+            "extract": {
+              "column": "sem"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "bf_es_norms/sample_provenance",
+          "name": "sample_provenance",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "bf_es_norm_summary.csv"
+            },
+            "extract": {
+              "column": "sample_provenance"
+            }
+          }
+        }
       ]
     }
   ]
@@ -150,14 +455,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u2" />
-  <script src="/shared/bivec-chrome.js?v=20261221u2" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u3" />
+  <script src="/shared/bivec-chrome.js?v=20261221u3" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
-      --bg:#FFFFFF; --subtle:#F8FAFC; --ink:#0F172A; --muted:#475569; --muted-2:#64748B;
+      --bg:#FFFFFF; --subtle:#F8FAFC; --ink:#0F172A; --muted:#475569; --muted-2:#475569;
       --brand:#142B47; --brand-hover:#0F2138; --brand-soft:#EEF3F9; --ok:#0F766E; --ok-soft:#ECFDF5;
-      --line:#E2E8F0; --line-strong:#CBD5E1; --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+      --line:#E2E8F0; --line-strong:#CBD5E1; --font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
     }
     *, *::before, *::after { box-sizing:border-box; }
     body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); -webkit-font-smoothing:antialiased; line-height:1.6; }
@@ -180,7 +485,7 @@
     .tbl-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:11px; margin:0.9rem 0 1.35rem; }
     table { width:100%; border-collapse:collapse; font-size:0.83rem; min-width:520px; }
     th, td { padding:0.55rem 0.72rem; border-bottom:1px solid var(--line); text-align:left; }
-    th { background:var(--subtle); font-weight:650; }
+    th { background:var(--subtle); font-weight:600; }
     tr:last-child td { border-bottom:none; }
     .code-box { background:#0F172A; color:#E2E8F0; border-radius:10px; padding:0.95rem 1.1rem; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.81rem; overflow-x:auto; line-height:1.55; white-space:pre; margin:0.65rem 0 0.75rem; }
   </style>
@@ -226,13 +531,13 @@
   <p class="lead">Machine-readable, aggregate-only Spanish psychometric norm tables (0 PII) published with embedded <strong>MLCommons Croissant 1.0 JSON-LD</strong> for Google Dataset Search, Hugging Face, R, Python, and reproducible research.</p>
 
   <section class="card">
-    <h2>Dataset 1: Hispanic PHQ-9, PHQ-8, GAD-7 &amp; PHQ-ADS Empirical Norms (N = 275,908)</h2>
-    <p>27 verified empirical norm strata across Peru (ENDES 2018–2025, N = 181,822), Spain (INE EESE/ESdE 2020–2025, N = 64,745), Colombia (Cali face-to-face and university cohorts), Mexico (medical students), Peru outpatient clinical audit (YACHAY), and US Hispanic (CDC NHIS/NHANES). Includes mid-rank percentiles, PROsetta Stone PROMIS T crosswalks, and Hispanic IRT-GRM EAP theta/T scores.</p>
+    <h2>Dataset 1: Hispanic PHQ-9, PHQ-8, GAD-7 &amp; PHQ-ADS Empirical Norms (Manual N = 275,908)</h2>
+    <p>Machine-readable empirical norm strata in <code>open_norms_es.csv</code> covering 4 countries (Peru ENDES 2018–2025, Colombia Cali face-to-face and university cohorts, Mexico medical students, Peru YACHAY outpatient clinic, and US Hispanic CDC NHIS/NHANES), accompanied by Spain INE EESE/ESdE (N = 64,745) analyses in the 37-page technical manual. Includes mid-rank percentiles, PROsetta Stone PROMIS T equivalences, and Hispanic IRT-GRM EAP theta/T scores.</p>
     <div class="sha">File: open_norms_es.csv · Size: 56,101 B · SHA-256: 23fea5bde3edeaedfa6807dccc1ab75e145c41664da624345ad33484a14307e1</div>
     <div class="btn-row">
       <a class="btn" href="/test-phq-gad-es/archivos/open_norms_es.csv" download>Download open_norms_es.csv ↓</a>
       <button type="button" class="btn btn-soft" onclick="BivecCopy('23fea5bde3edeaedfa6807dccc1ab75e145c41664da624345ad33484a14307e1', this, '✓ SHA-256 copied')">Copy SHA-256</button>
-      <a class="btn btn-soft" href="https://huggingface.co/datasets/bivec/open-norms-es" target="_blank" rel="noopener noreferrer">Hugging Face Parquet Mirror ↗</a>
+      <a class="btn btn-soft" href="https://huggingface.co/bivec-open-lab" target="_blank" rel="noopener noreferrer">Hugging Face Organization ↗</a>
       <a class="btn btn-soft" href="/test-phq-gad-es/recursos.html">Spanish Technical Manual (37 pp.) →</a>
     </div>
   </section>

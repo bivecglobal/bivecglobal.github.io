@@ -30,9 +30,9 @@
     },
     {
       "@type": "Person",
-      "@id": "https://alexandericastro.github.io/#person",
+      "@id": "https://somosbivec.com/nosotros/#person",
       "name": "Jaime Alexander Imbaquingo Castro",
-      "url": "https://orcid.org/0009-0001-3526-946X",
+      "url": "https://somosbivec.com/nosotros/",
       "sameAs": [
         "https://orcid.org/0009-0001-3526-946X",
         "https://scholar.google.com/citations?user=mNEt-mgAAAAJ",
@@ -53,7 +53,7 @@
       "datePublished": "2026-12-16",
       "dateModified": "2026-12-18",
       "author": {
-        "@id": "https://alexandericastro.github.io/#person"
+        "@id": "https://somosbivec.com/nosotros/#person"
       },
       "publisher": {
         "@id": "https://somosbivec.com/#organization"
@@ -162,14 +162,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u2" />
-  <script src="/shared/bivec-chrome.js?v=20261221u2" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u3" />
+  <script src="/shared/bivec-chrome.js?v=20261221u3" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
-      --bg:#FFFFFF; --surface:#FFFFFF; --subtle:#F8FAFC; --ink:#0F172A; --muted:#475569; --muted-2:#64748B;
+      --bg:#FFFFFF; --surface:#FFFFFF; --subtle:#F8FAFC; --ink:#0F172A; --muted:#475569; --muted-2:#475569;
       --brand:#142B47; --brand-hover:#0F2138; --brand-soft:#EEF3F9; --ok:#0F766E; --ok-soft:#ECFDF5;
-      --line:#E2E8F0; --line-strong:#CBD5E1; --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+      --line:#E2E8F0; --line-strong:#CBD5E1; --font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
     }
     *, *::before, *::after { box-sizing:border-box; }
     html { scroll-behavior:smooth; }
@@ -212,14 +212,14 @@
     .bridge a { display:inline-block; margin-top:0.55rem; font-weight:700; color:var(--brand); text-decoration:underline; text-underline-offset:2px; }
     .info-sec { margin-top:2.2rem; padding-top:1.8rem; border-top:1px solid var(--line); }
     .info-sec h2 { font-size:1.22rem; font-weight:700; letter-spacing:-0.02em; margin:0 0 0.65rem; color:var(--ink); }
-    .info-sec h3 { font-size:0.98rem; font-weight:650; margin:1.35rem 0 0.45rem; color:var(--brand); }
+    .info-sec h3 { font-size:0.98rem; font-weight:600; margin:1.35rem 0 0.45rem; color:var(--brand); }
     .info-sec p, .info-sec li { font-size:0.9rem; color:var(--muted); max-width:74ch; line-height:1.65; }
     .info-sec ul { margin:0.4rem 0 0.9rem; padding-left:1.25rem; }
     .formula-box { background:var(--subtle); border:1px solid var(--line); border-left:3px solid var(--brand); border-radius:10px; padding:0.85rem 1.05rem; margin:0.85rem 0 1rem; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.84rem; color:var(--ink); overflow-x:auto; }
     .guide-tbl-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:11px; margin:0.9rem 0 1.2rem; background:#fff; }
     .guide-tbl { width:100%; border-collapse:collapse; font-size:0.84rem; min-width:480px; }
     .guide-tbl th, .guide-tbl td { padding:0.62rem 0.78rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; font-variant-numeric:tabular-nums; }
-    .guide-tbl th { background:var(--subtle); color:var(--ink); font-weight:650; }
+    .guide-tbl th { background:var(--subtle); color:var(--ink); font-weight:600; }
     .guide-tbl tr:last-child td { border-bottom:none; }
     .faq-list { border-top:1px solid var(--line); margin-top:0.85rem; }
     .faq-list details { border-bottom:1px solid var(--line); }
@@ -236,7 +236,7 @@
     .status-msg { font-size:0.8rem; color:var(--ok); font-weight:600; }
     @media (max-width:760px) { .calc-grid { grid-template-columns:1fr; } .cross-grid { grid-template-columns:1fr; } }
   </style>
-  <script src="/shared/bivec-docx-apa7.js?v=20261221u2" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261221u3" defer></script>
 </head>
 <body data-bvc-tool="1">
 <!-- BIVEC:HEADER:START -->
@@ -337,7 +337,7 @@
           </a>
           <a class="bvc-dd-a" href="/privacidad/">
             <strong>Privacidad</strong>
-            <span>Sin datos personales y leyes LatAm</span>
+            <span>Seguridad y marco legal en 22 jurisdicciones</span>
           </a>
         </div>
       </div>
@@ -478,7 +478,7 @@
       <div class="btn-row">
         <button type="button" class="btn" onclick="copyApa(this)">Copiar párrafo APA 7</button>
         <button type="button" class="btn btn-soft" onclick="exportSampleDocx()">Descargar Word APA 7 (.docx) ↓</button>
-        <a class="btn btn-soft" href="/tesis/">Generador CEISH y referencias →</a>
+        <a class="btn btn-soft" href="/tesis/">Generador APA 7 y referencias →</a>
         <span id="copySt" class="status-msg" role="status"></span>
       </div>
 
@@ -493,7 +493,7 @@
   </figure>
 
     <h2>Guía metodológica: fórmula de Cochran y Hernández-Sampieri para población finita e infinita</h2>
-    <p>Para justificar el tamaño de muestra ante un jurado de tesis o comité de ética (CEISH), esta herramienta aplica la fórmula estándar de <strong>Cochran (1977)</strong> —recogida en los textos clásicos de metodología en español como <strong>Hernández-Sampieri y Mendoza (2018)</strong>— tanto para <strong>población infinita</strong> como para <strong>población finita</strong>, redondeando siempre hacia el entero superior para nunca quedar por debajo de la precisión declarada.</p>
+    <p>Para justificar el tamaño de muestra ante un jurado de tesis o comité de ética (CEI / CIEI / CEISH / IRB), esta herramienta aplica la fórmula estándar de <strong>Cochran (1977)</strong> —recogida en los textos clásicos de metodología en español como <strong>Hernández-Sampieri y Mendoza (2018)</strong>— tanto para <strong>población infinita</strong> como para <strong>población finita</strong>, redondeando siempre hacia el entero superior para nunca quedar por debajo de la precisión declarada.</p>
 
     <div class="formula-box">Infinita: n₀ = (Z² · p · q) / e² &nbsp;&nbsp;|&nbsp;&nbsp; Finita: n = n₀ / [1 + (n₀ − 1) / N] &nbsp;&nbsp;|&nbsp;&nbsp; Con pérdida (r): n_adj = ⌈n / (1 − r)⌉</div>
 

@@ -19,87 +19,112 @@
   <meta property="og:image" content="https://somosbivec.com/og-bivec.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://somosbivec.com/#organization",
-        "name": "BIVEC Open Lab",
-        "url": "https://somosbivec.com/"
-      },
-      {
-        "@type": "Person",
-        "@id": "https://alexandericastro.github.io/#person",
-        "name": "Jaime Alexander Imbaquingo Castro",
-        "url": "https://somosbivec.com/nosotros/",
-        "sameAs": [
-          "https://orcid.org/0009-0001-3526-946X",
-          "https://scholar.google.com/citations?user=mNEt-mgAAAAJ",
-          "https://alexandericastro.github.io/"
-        ],
-        "affiliation": { "@id": "https://somosbivec.com/#organization" }
-      },
-      {
-        "@type": "WebApplication",
-        "name": "Calculadora de Prueba de Normalidad Shapiro-Wilk y Kolmogorov-Smirnov — BIVEC Open Lab",
-        "url": "https://somosbivec.com/herramientas/prueba-normalidad-shapiro-wilk/",
-        "applicationCategory": "EducationalApplication",
-        "operatingSystem": "Web",
-        "inLanguage": "es",
-        "isAccessibleForFree": true,
-        "datePublished": "2026-12-20",
-        "dateModified": "2026-12-20",
-        "author": { "@id": "https://alexandericastro.github.io/#person" },
-        "publisher": { "@id": "https://somosbivec.com/#organization" },
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://somosbivec.com/" },
-          { "@type": "ListItem", "position": 2, "name": "Herramientas", "item": "https://somosbivec.com/herramientas/" },
-          { "@type": "ListItem", "position": 3, "name": "Prueba de Normalidad (Shapiro-Wilk y K-S)", "item": "https://somosbivec.com/herramientas/prueba-normalidad-shapiro-wilk/" }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "¿Cuándo usar Shapiro-Wilk y cuándo usar Kolmogorov-Smirnov en una tesis?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Por convención extendida en SPSS y universidades latinoamericanas, se reporta Shapiro-Wilk cuando la muestra tiene 50 o menos participantes (n ≤ 50) y Kolmogorov-Smirnov con corrección de Lilliefors cuando supera los 50 casos (n > 50), aunque el algoritmo de Royston permite calcular Shapiro-Wilk con alta precisión hasta n = 5.000."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Cómo se interpreta el valor p en la prueba de normalidad?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "La hipótesis nula (H₀) establece que los datos siguen una distribución normal. Si p ≥ 0,05, se conserva H₀ (distribución normal → usar pruebas paramétricas como r de Pearson o t de Student). Si p < 0,05, se rechaza H₀ (distribución no normal → usar pruebas no paramétricas como Rho de Spearman, U de Mann-Whitney, Wilcoxon o Kruskal-Wallis)."
-            }
-          }
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://somosbivec.com/#organization",
+      "name": "BIVEC Open Lab",
+      "url": "https://somosbivec.com/"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://somosbivec.com/nosotros/#person",
+      "name": "Jaime Alexander Imbaquingo Castro",
+      "url": "https://somosbivec.com/nosotros/",
+      "sameAs": [
+        "https://orcid.org/0009-0001-3526-946X",
+        "https://scholar.google.com/citations?user=mNEt-mgAAAAJ",
+        "https://alexandericastro.github.io/"
+      ],
+      "affiliation": {
+        "@id": "https://somosbivec.com/#organization"
       }
-    ]
-  }
-  </script>
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Calculadora de Prueba de Normalidad Shapiro-Wilk y Kolmogorov-Smirnov — BIVEC Open Lab",
+      "url": "https://somosbivec.com/herramientas/prueba-normalidad-shapiro-wilk/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "es",
+      "isAccessibleForFree": true,
+      "datePublished": "2026-12-20",
+      "dateModified": "2026-12-20",
+      "author": {
+        "@id": "https://somosbivec.com/nosotros/#person"
+      },
+      "publisher": {
+        "@id": "https://somosbivec.com/#organization"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://somosbivec.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Herramientas",
+          "item": "https://somosbivec.com/herramientas/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Prueba de Normalidad (Shapiro-Wilk y K-S)",
+          "item": "https://somosbivec.com/herramientas/prueba-normalidad-shapiro-wilk/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cuándo usar Shapiro-Wilk y cuándo usar Kolmogorov-Smirnov en una tesis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Por convención extendida en SPSS y universidades latinoamericanas, se reporta Shapiro-Wilk cuando la muestra tiene 50 o menos participantes (n ≤ 50) y Kolmogorov-Smirnov con corrección de Lilliefors cuando supera los 50 casos (n > 50), aunque el algoritmo de Royston permite calcular Shapiro-Wilk con alta precisión hasta n = 5.000."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo se interpreta el valor p en la prueba de normalidad?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La hipótesis nula (H₀) establece que los datos siguen una distribución normal. Si p ≥ 0,05, se conserva H₀ (distribución normal → usar pruebas paramétricas como r de Pearson o t de Student). Si p < 0,05, se rechaza H₀ (distribución no normal → usar pruebas no paramétricas como Rho de Spearman, U de Mann-Whitney, Wilcoxon o Kruskal-Wallis)."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u2" />
-  <script src="/shared/bivec-chrome.js?v=20261221u2" defer></script>
-  <script src="/shared/bivec-docx-apa7.js?v=20261221u2" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u3" />
+  <script src="/shared/bivec-chrome.js?v=20261221u3" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261221u3" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
-    :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--muted-2:#64748B;--brand:#142B47;--brand-hover:#0F2138;--brand-soft:#EEF3F9;--ok:#0F766E;--ok-soft:#ECFDF5;--warn:#92400E;--warn-soft:#FFFBEB;--line:#E2E8F0;--line-strong:#CBD5E1;--font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+    :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--muted-2:#475569;--brand:#142B47;--brand-hover:#0F2138;--brand-soft:#EEF3F9;--ok:#0F766E;--ok-soft:#ECFDF5;--warn:#92400E;--warn-soft:#FFFBEB;--line:#E2E8F0;--line-strong:#CBD5E1;--font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
     *,*::before,*::after{box-sizing:border-box}
     body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.58}
-    main{max-width:1080px;margin:0 auto;padding:2.4rem 1.25rem 4.2rem}
+    main{max-width:1020px;margin:0 auto;padding:2.4rem 1.25rem 4.2rem}
     .crumb{font-size:.8rem;color:var(--muted-2);margin-bottom:.75rem;display:flex;gap:.45rem;flex-wrap:wrap}
     .crumb a{color:var(--muted);text-decoration:none}
     .eyebrow{display:inline-flex;align-items:center;font-size:.76rem;font-weight:600;color:var(--brand);background:var(--brand-soft);border:1px solid #D6E2F0;padding:.26rem .72rem;border-radius:999px;margin-bottom:.7rem}
@@ -225,7 +250,7 @@
         <div id="bvcDdComm" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Comunidad y transparencia">
           <a class="bvc-dd-a" href="/colaborar/">
             <strong>Colaborar y Auditor gratuito <span class="bvc-pill-tag">Nuevo</span></strong>
-            <span>Calcula α, ω y limpia tu Excel para tu tesis</span>
+            <span>Calcula α, ω y limpia tu Excel para tu tesis, TFG o TFM</span>
           </a>
           <a class="bvc-dd-a" href="/impacto/">
             <strong>Impacto abierto</strong>
@@ -245,7 +270,7 @@
           </a>
           <a class="bvc-dd-a" href="/privacidad/">
             <strong>Privacidad</strong>
-            <span>Sin datos personales y leyes LatAm</span>
+            <span>Seguridad y marco legal en 22 jurisdicciones</span>
           </a>
         </div>
       </div>
@@ -308,7 +333,7 @@
 <!-- BIVEC:HEADER:END -->
 
 <main>
-  <nav class="crumb" aria-label="Ruta de navegación">
+  <nav class="bvc-crumb" aria-label="Ruta de navegación">
     <a href="/">Inicio</a><span>›</span><a href="/herramientas/">Herramientas</a><span>›</span><span>Prueba de Normalidad</span>
   </nav>
   <span class="eyebrow">Capítulo IV · Todas las carreras · 100 % en tu navegador (0 PII)</span>

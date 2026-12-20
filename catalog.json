@@ -300,6 +300,6 @@
       ]
     }
   ],
-  "huggingface_dataset": "https://huggingface.co/datasets/bivec/open-norms-es",
+  "huggingface_dataset": "https://huggingface.co/bivec-open-lab",
   "python_mcp_package": "https://github.com/bivecglobal/bivec-psychometrics"
 }

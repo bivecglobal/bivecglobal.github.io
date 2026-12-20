@@ -329,4 +329,66 @@
       if (typeof msgFn === "function") msgFn("Pulsa Ctrl+V (o Mantener → Pegar) en el cuadro.");
     }
   };
+
+  // 7. Universal zero-PII download telemetry for all direct asset links across the portal
+  var BVC_DL_FILE_MAP = {
+    "BF-ES_Manual_Tecnico_Completo_v1.3.pdf": "bf-es-manual-pdf",
+    "BF-ES_Test-Big-Five-ES-Automatizado-Excel_v1.3.xlsx": "bf-es-excel-auto",
+    "BF-ES_Tablas_Baremos_y_Calificador_v1.3.xlsx": "bf-es-baremos-xlsx",
+    "BF-ES_Calificador_SPSS.sps": "bf-es-spss-sps",
+    "BF-ES_Calificador_R.R": "bf-es-r-script",
+    "BF-ES_Calificador_Python.py": "bf-es-python-script",
+    "BF-ES_Anexo1_Cuadernillo_y_Respuestas.pdf": "bf-es-anexo1-cuadernillo",
+    "BF-ES_Anexo2_Hoja_de_Perfil_y_Baremos.pdf": "bf-es-anexo2-baremos",
+    "BF-ES_Anexo3_Consentimiento_Informado_CEISH.pdf": "bf-es-anexo3-consentimiento",
+    "clave_correccion.json": "bf-es-clave-json",
+    "bf_es_norm_summary.csv": "bf-es-open-norms-csv",
+    "BIVEC_REDCap_BF_ES_120_v1.3.csv": "bf-es-redcap-csv",
+    "Manual_Tecnico_PHQ9_GAD7_PHQADS_ES_v1.0.pdf": "phq-gad-manual-pdf",
+    "BIVEC_PHQ9_GAD7_Automatizado_v1.0.xlsx": "phq-gad-excel-auto",
+    "BIVEC_PHQ9_GAD7_Baremos_y_RCI_v1.0.xlsx": "phq-gad-baremos-xlsx",
+    "sintaxis_PHQ9_GAD7_PHQADS.sps": "phq-gad-spss-sps",
+    "score_phq_gad.R": "phq-gad-r-script",
+    "scorer.py": "phq-gad-python-script",
+    "Anexo1_Cuadernillo_Imprimible_1Pagina_PHQ9_GAD7_ES.pdf": "phq-gad-anexo1-cuadernillo",
+    "Anexo1B_Tarjeta_Showcard_18pt_ContrasteAlto.pdf": "phq-gad-anexo1b-showcard",
+    "Anexo2_Hoja_Perfil_Clinico_y_Seguimiento_RCI_MCID.pdf": "phq-gad-anexo2-baremos",
+    "Anexo3_Dossier_CEISH_Guiones_y_Lineas_Crisis.pdf": "phq-gad-anexo3-consentimiento",
+    "clave_puntuacion_PHQ9_GAD7.json": "phq-gad-clave-json",
+    "open_norms_es.csv": "phq-gad-open-norms-csv",
+    "BIVEC_REDCap_PHQ9_GAD7_ES_v1.0.csv": "phq-gad-redcap-csv",
+    "BIVEC_Plantilla_Consentimiento_Informado_CEISH_Tesis.docx": "herramienta-consentimiento-docx",
+    "BIVEC_Ficha_Juicio_Expertos_V_Aiken_APA7.docx": "herramienta-v-aiken-docx"
+  };
+
+  window.BivecTrackDownload = function (slugOrFile) {
+    if (!slugOrFile) return;
+    var key = String(slugOrFile).split("?")[0].split("#")[0].split("/").pop();
+    var slug = BVC_DL_FILE_MAP[key] || ( /^[a-z0-9-]+$/.test(slugOrFile) ? slugOrFile : "" );
+    if (!slug) return;
+    try {
+      var payload = JSON.stringify({ file: slug });
+      var url = "https://api.somosbivec.com/api/track/download";
+      var sent = false;
+      if (navigator.sendBeacon) {
+        sent = navigator.sendBeacon(url, new Blob([payload], { type: "text/plain" }));
+      }
+      if (!sent && typeof fetch === "function") {
+        fetch(url, { method: "POST", headers: { "Content-Type": "text/plain" }, body: payload, credentials: "omit", keepalive: true }).catch(function () {});
+      }
+    } catch (e) {}
+  };
+
+  document.addEventListener("click", function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+    if (!a) return;
+    var oc = a.getAttribute("onclick") || "";
+    if (oc.indexOf("directDownload") >= 0 || a.getAttribute("data-bvc-tracked") === "1") return;
+    var href = a.getAttribute("href") || "";
+    if (!href || href.charAt(0) === "#" || href.indexOf("javascript:") === 0) return;
+    var fname = href.split("?")[0].split("#")[0].split("/").pop();
+    if (fname && BVC_DL_FILE_MAP[fname]) {
+      window.BivecTrackDownload(BVC_DL_FILE_MAP[fname]);
+    }
+  }, true);
 })();

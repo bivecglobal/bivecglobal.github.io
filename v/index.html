@@ -10,60 +10,68 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <meta name="theme-color" content="#FFFFFF" />
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://somosbivec.com/#organization",
-        "name": "BIVEC Open Lab",
-        "url": "https://somosbivec.com/"
-      },
-      {
-        "@type": "WebApplication",
-        "name": "Verificador Oficial de Constancias — BIVEC Open Lab",
-        "url": "https://somosbivec.com/v/",
-        "applicationCategory": "UtilityApplication",
-        "operatingSystem": "Web",
-        "inLanguage": "es",
-        "isAccessibleForFree": true,
-        "publisher": { "@id": "https://somosbivec.com/#organization" }
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "¿Cómo verifica un jurado o comité de ética una constancia de BIVEC Open Lab?",
-            "acceptedAnswer": { "@type": "Answer", "text": "Escaneando el código QR del anexo o ingresando el código del estudio en somosbivec.com/v/. El verificador consulta el registro oficial en vivo o comprueba la firma digital ECDSA P-256 sin necesidad de crear cuenta." }
-          },
-          {
-            "@type": "Question",
-            "name": "¿Esta verificación expone nombres o respuestas privadas de los participantes?",
-            "acceptedAnswer": { "@type": "Answer", "text": "No. BIVEC Open Lab opera bajo arquitectura 0 PII: la constancia pública muestra únicamente métricas agregadas (tamaño muestral, tasa de validez, consentimiento previo y fecha de corte), nunca nombres ni respuestas individuales." }
-          }
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://somosbivec.com/#organization",
+      "name": "BIVEC Open Lab",
+      "url": "https://somosbivec.com/"
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Verificador Oficial de Constancias — BIVEC Open Lab",
+      "url": "https://somosbivec.com/v/",
+      "applicationCategory": "UtilityApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "es",
+      "isAccessibleForFree": true,
+      "publisher": {
+        "@id": "https://somosbivec.com/#organization"
       }
-    ]
-  }
-  </script>
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cómo verifica un jurado o comité de ética una constancia de BIVEC Open Lab?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Escaneando el código QR del anexo o ingresando el código del estudio en somosbivec.com/v/. El verificador consulta el registro oficial en vivo o comprueba la firma digital ECDSA P-256 sin necesidad de crear cuenta."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Esta verificación expone nombres o respuestas privadas de los participantes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. BIVEC Open Lab opera bajo arquitectura 0 PII: la constancia pública muestra únicamente métricas agregadas (tamaño muestral, tasa de validez, consentimiento previo y fecha de corte), nunca nombres ni respuestas individuales."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u2" />
-  <script src="/shared/bivec-chrome.js?v=20261221u2" defer></script>
-  <script src="/shared/bivec-consent-legal.js?v=20261221u2"></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u3" />
+  <script src="/shared/bivec-chrome.js?v=20261221u3" defer></script>
+  <script src="/shared/bivec-consent-legal.js?v=20261221u3"></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
       --bg:#FFFFFF; --subtle:#F8FAFC; --ink:#0F172A; --ink-deep:#142B47;
-      --navy:#142B47; --slate:#475569; --micro:#475569; --teal:#0F766E;
-      --ok:#0F5132; --ok-soft:#EEF6F4; --ok-line:#B7DFD4;
+      --navy:#0D1E33; --slate:#475569; --micro:#475569; --teal:#0F766E;
+      --ok:#0F766E; --ok-soft:#ECFDF5; --ok-line:#99F6E4;
       --err:#991B1B; --err-soft:#FEF2F2; --err-line:#FECACA;
       --rule-strong:#CBD5E1; --rule-soft:#E2E8F0;
-      --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+      --font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
       --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
     }
     *,*::before,*::after{box-sizing:border-box}
@@ -316,7 +324,7 @@
           </a>
           <a class="bvc-dd-a" href="/privacidad/">
             <strong>Privacidad</strong>
-            <span>Sin datos personales y leyes LatAm</span>
+            <span>Seguridad y marco legal en 22 jurisdicciones</span>
           </a>
         </div>
       </div>

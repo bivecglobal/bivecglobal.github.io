@@ -29,7 +29,9 @@
       "name": "BIVEC Open Lab",
       "url": "https://somosbivec.com/",
       "description": "Independent open-science psychometrics laboratory providing public-domain Spanish psychological instruments, stratified Hispanic norms, zero-PII deterministic scoring API/MCP, and open educational tools.",
-      "founder": { "@id": "https://alexandericastro.github.io/#person" },
+      "founder": {
+        "@id": "https://somosbivec.com/nosotros/#person"
+      },
       "sameAs": [
         "https://github.com/bivecglobal",
         "https://huggingface.co/bivec-open-lab",
@@ -39,7 +41,7 @@
     },
     {
       "@type": "Person",
-      "@id": "https://alexandericastro.github.io/#person",
+      "@id": "https://somosbivec.com/nosotros/#person",
       "name": "Jaime Alexander Imbaquingo Castro",
       "url": "https://somosbivec.com/nosotros/",
       "sameAs": [
@@ -47,7 +49,9 @@
         "https://scholar.google.com/citations?user=mNEt-mgAAAAJ",
         "https://alexandericastro.github.io/"
       ],
-      "affiliation": { "@id": "https://somosbivec.com/#organization" }
+      "affiliation": {
+        "@id": "https://somosbivec.com/#organization"
+      }
     },
     {
       "@type": "WebPage",
@@ -57,8 +61,12 @@
       "inLanguage": "en",
       "datePublished": "2026-12-20",
       "dateModified": "2026-12-20",
-      "publisher": { "@id": "https://somosbivec.com/#organization" },
-      "author": { "@id": "https://alexandericastro.github.io/#person" }
+      "publisher": {
+        "@id": "https://somosbivec.com/#organization"
+      },
+      "author": {
+        "@id": "https://somosbivec.com/nosotros/#person"
+      }
     },
     {
       "@type": "SoftwareApplication",
@@ -69,15 +77,33 @@
       "softwareVersion": "1.0.0",
       "license": "https://opensource.org/licenses/MIT",
       "isAccessibleForFree": true,
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "author": { "@id": "https://alexandericastro.github.io/#person" },
-      "publisher": { "@id": "https://somosbivec.com/#organization" }
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@id": "https://somosbivec.com/nosotros/#person"
+      },
+      "publisher": {
+        "@id": "https://somosbivec.com/#organization"
+      }
     },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "BIVEC Open Lab (ES)", "item": "https://somosbivec.com/" },
-        { "@type": "ListItem", "position": 2, "name": "English Overview", "item": "https://somosbivec.com/en/" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BIVEC Open Lab (ES)",
+          "item": "https://somosbivec.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "English Overview",
+          "item": "https://somosbivec.com/en/"
+        }
       ]
     }
   ]
@@ -88,14 +114,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u2" />
-  <script src="/shared/bivec-chrome.js?v=20261221u2" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u3" />
+  <script src="/shared/bivec-chrome.js?v=20261221u3" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
-      --bg:#FFFFFF; --subtle:#F8FAFC; --ink:#0F172A; --muted:#475569; --muted-2:#64748B;
+      --bg:#FFFFFF; --subtle:#F8FAFC; --ink:#0F172A; --muted:#475569; --muted-2:#475569;
       --brand:#142B47; --brand-hover:#0F2138; --brand-soft:#EEF3F9; --ok:#0F766E; --ok-soft:#ECFDF5;
-      --line:#E2E8F0; --line-strong:#CBD5E1; --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+      --line:#E2E8F0; --line-strong:#CBD5E1; --font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
     }
     *, *::before, *::after { box-sizing:border-box; }
     body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); -webkit-font-smoothing:antialiased; line-height:1.6; }
@@ -128,7 +154,7 @@
     .tbl-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:12px; margin:0.85rem 0 1.4rem; }
     table { width:100%; border-collapse:collapse; font-size:0.84rem; min-width:540px; }
     th, td { padding:0.62rem 0.78rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
-    th { background:var(--subtle); font-weight:650; color:var(--ink); }
+    th { background:var(--subtle); font-weight:600; color:var(--ink); }
     tr:last-child td { border-bottom:none; }
     .code-box { background:#0F172A; color:#E2E8F0; border-radius:11px; padding:1rem 1.15rem; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.82rem; overflow-x:auto; line-height:1.55; white-space:pre; margin:0.8rem 0 0.75rem; }
     .cite-box { background:var(--subtle); border:1px solid var(--line); border-left:3px solid var(--ok); border-radius:10px; padding:0.95rem 1.1rem; font-size:0.84rem; color:#1E293B; line-height:1.62; }
@@ -194,12 +220,12 @@
       <h2>1. Open Spanish Psychometric Manuals &amp; Datasets</h2>
       <p>Fully documented, DSpace-ready technical manuals and machine-readable empirical norms in CSV and Croissant 1.0 JSON-LD:</p>
       <ul>
-        <li><strong>PHQ-9, PHQ-8, GAD-7 &amp; PHQ-ADS (BIVEC-MT-02 v1.0):</strong> 37-page manual, ordinal ω = 0.92–0.97, Bifactor (S-1), PROsetta Stone PROMIS T crosswalks, IRT-EAP RCI/MCID, and mandatory non-imputed Item-9 safety routing across 10 Spanish-speaking countries.</li>
+        <li><strong>PHQ-9, PHQ-8, GAD-7 &amp; PHQ-ADS (BIVEC-MT-02 v1.0):</strong> 37-page manual, ordinal ω = 0.92–0.97, Bifactor (S-1), PROsetta Stone PROMIS T equivalences, IRT-EAP RCI/MCID, and mandatory non-imputed Item-9 safety routing across 22 Spanish-speaking jurisdictions.</li>
         <li><strong>Big Five BF-ES (IPIP-NEO-120 v1.3.0):</strong> 39-page manual (DOI <a href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">10.5281/zenodo.25072172</a>), 120 items (55 reverse-keyed), 5 domains, 30 facets, α = 0.78–0.89, automatic LongString &amp; IRV response-quality flags.</li>
       </ul>
       <div class="btn-row">
         <a class="btn" href="/en/datasets/">Explore Croissant Datasets →</a>
-        <a class="btn btn-soft" href="https://huggingface.co/datasets/bivec/open-norms-es" target="_blank" rel="noopener noreferrer">Hugging Face Dataset ↗</a>
+        <a class="btn btn-soft" href="https://huggingface.co/bivec-open-lab" target="_blank" rel="noopener noreferrer">Hugging Face Organization ↗</a>
       </div>
     </section>
 
@@ -228,7 +254,7 @@ GET https://api.somosbivec.com/openapi.json
 # Deterministic Zero-PII Scoring (PHQ-9 + GAD-7 + HL7 FHIR R4)
 POST https://api.somosbivec.com/v1/score
 Content-Type: application/json
-{"instrument":"phq-gad","phq":[2,2,1,2,1,1,1,0,0],"gad":[2,2,2,1,1,2,1],"country_iso":"EC","include_fhir":true}</code></pre>
+{"instrument":"phq-gad","phq":[2,2,1,2,1,1,1,0,0],"gad":[2,2,2,1,1,2,1],"country_iso":"MX","include_fhir":true}</code></pre>
   <div class="btn-row" style="margin-bottom:1.15rem;">
     <button type="button" class="btn btn-soft" onclick="BivecCopy(document.getElementById('codeMcpEn').textContent, this, '✓ Snippets copied')">Copy API / MCP snippet</button>
     <button type="button" class="btn btn-soft" onclick="BivecCopy('https://api.somosbivec.com/mcp', this, '✓ MCP URL copied')">Copy MCP endpoint URL</button>
@@ -240,13 +266,13 @@ Content-Type: application/json
       <thead><tr><th>Tool / Resource</th><th>Core Statistical / Ethical Method</th><th>Direct Link</th></tr></thead>
       <tbody>
         <tr><td><strong>Sample Size Calculator</strong></td><td>Cochran finite/infinite formula + attrition adjustment + APA 7 paragraph</td><td><a href="/herramientas/tamano-muestral-tesis/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Open tool (ES) →</a></td></tr>
-        <tr><td><strong>Aiken's V Calculator + Word Rubric</strong></td><td>Content validity + Penfield &amp; Giacobbi (2004) 95 % score CI + editable <code>.docx</code></td><td><a href="/herramientas/v-de-aiken/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Open tool (ES) →</a></td></tr>
-        <tr><td><strong>CEISH / IRB Consent Generator</strong></td><td>22 Hispanic legal frameworks (21 Latin American countries + Spain GDPR) → <code>.docx</code>/PDF</td><td><a href="/herramientas/consentimiento-informado-tesis/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Open tool (ES) →</a></td></tr>
+        <tr><td><strong>Aiken's V Calculator + Word Rubric</strong></td><td>Content validity + Penfield &amp; Giacobbi (2004) 95% score CI + editable <code>.docx</code></td><td><a href="/herramientas/v-de-aiken/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Open tool (ES) →</a></td></tr>
+        <tr><td><strong>Ethics Committee / IRB Consent Generator</strong></td><td>22 legal frameworks (21 Spanish-speaking countries/territories + international Helsinki/CIOMS) → <code>.docx</code>/PDF</td><td><a href="/herramientas/consentimiento-informado-tesis/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Open tool (ES) →</a></td></tr>
         <tr><td><strong>Cronbach's α, McDonald's ω &amp; KR-20</strong></td><td>Reverse-item auto-detector + CFA loadings / AVE mode + APA 7 Word export</td><td><a href="/herramientas/alfa-cronbach-omega/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Open tool (ES) →</a></td></tr>
         <tr><td><strong>Normality Test (Shapiro-Wilk &amp; K-S)</strong></td><td>Exact Royston AS R94 (n ≤ 50) &amp; Lilliefors (n &gt; 50) + parametric decision</td><td><a href="/herramientas/prueba-normalidad-shapiro-wilk/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Open tool (ES) →</a></td></tr>
         <tr><td><strong>Hypothesis Testing Suite (APA 7)</strong></td><td>Spearman, Pearson, Chi² + Cramér's V, Mann-Whitney, Welch t, Wilcoxon, Kruskal-Wallis</td><td><a href="/herramientas/contraste-hipotesis-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Open tool (ES) →</a></td></tr>
         <tr><td><strong>Norms &amp; Percentiles Generator</strong></td><td>Mid-rank percentiles, Z, T (50+10z), Stanines (1–9), Stanones + case-level CSV</td><td><a href="/herramientas/generador-baremos-percentiles/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Open tool (ES) →</a></td></tr>
-        <tr><td><strong>Jacobson-Truax RCI Calculator</strong></td><td>Reliable Change Index &amp; MCID (≥ 20 %) with Hispanic PHQ-9 / GAD-7 presets</td><td><a href="/herramientas/calculadora-rci-cambio-clinico/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Open tool (ES) →</a></td></tr>
+        <tr><td><strong>Jacobson-Truax RCI Calculator</strong></td><td>Reliable Change Index &amp; MCID (≥ 20%) with Hispanic PHQ-9 / GAD-7 presets</td><td><a href="/herramientas/calculadora-rci-cambio-clinico/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Open tool (ES) →</a></td></tr>
       </tbody>
     </table>
   </div>

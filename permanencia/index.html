@@ -10,55 +10,61 @@
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <meta name="theme-color" content="#FFFFFF" />
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://somosbivec.com/#organization",
-        "name": "BIVEC Open Lab",
-        "url": "https://somosbivec.com/"
-      },
-      {
-        "@type": "Person",
-        "@id": "https://alexandericastro.github.io/#person",
-        "name": "Jaime Alexander Imbaquingo Castro",
-        "url": "https://somosbivec.com/nosotros/",
-        "sameAs": [
-          "https://orcid.org/0009-0001-3526-946X",
-          "https://scholar.google.com/citations?user=mNEt-mgAAAAJ"
-        ],
-        "affiliation": { "@id": "https://somosbivec.com/#organization" }
-      },
-      {
-        "@type": "WebPage",
-        "name": "Pacto de Permanencia Abierta — BIVEC Open Lab",
-        "url": "https://somosbivec.com/permanencia/",
-        "inLanguage": "es",
-        "datePublished": "2026-12-20",
-        "dateModified": "2026-12-20",
-        "publisher": { "@id": "https://somosbivec.com/#organization" },
-        "author": { "@id": "https://alexandericastro.github.io/#person" }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://somosbivec.com/#organization",
+      "name": "BIVEC Open Lab",
+      "url": "https://somosbivec.com/"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://somosbivec.com/nosotros/#person",
+      "name": "Jaime Alexander Imbaquingo Castro",
+      "url": "https://somosbivec.com/nosotros/",
+      "sameAs": [
+        "https://orcid.org/0009-0001-3526-946X",
+        "https://scholar.google.com/citations?user=mNEt-mgAAAAJ"
+      ],
+      "affiliation": {
+        "@id": "https://somosbivec.com/#organization"
       }
-    ]
-  }
-  </script>
+    },
+    {
+      "@type": "WebPage",
+      "name": "Pacto de Permanencia Abierta — BIVEC Open Lab",
+      "url": "https://somosbivec.com/permanencia/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-20",
+      "dateModified": "2026-12-20",
+      "publisher": {
+        "@id": "https://somosbivec.com/#organization"
+      },
+      "author": {
+        "@id": "https://somosbivec.com/nosotros/#person"
+      }
+    }
+  ]
+}
+</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u2" />
-  <script src="/shared/bivec-chrome.js?v=20261221u2" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u3" />
+  <script src="/shared/bivec-chrome.js?v=20261221u3" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
-    :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--brand:#142B47;--ok:#0F766E;--line:#E2E8F0;--font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+    :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--brand:#142B47;--ok:#0F766E;--line:#E2E8F0;--font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
     *{box-sizing:border-box}
-    body{margin:0;font-family:var(--font);color:var(--ink);background:#FFFFFF;line-height:1.65}
+    body{margin:0;font-family:var(--font);color:var(--ink);background:#FFFFFF;line-height:1.65;-webkit-font-smoothing:antialiased}
     main{max-width:860px;margin:0 auto;padding:2.4rem 1.2rem 3.8rem}
     .hero{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.8rem;margin-bottom:1.25rem}
     .eyebrow{display:inline-block;font-size:.76rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--brand);background:#EEF3F9;padding:.28rem .68rem;border-radius:999px;margin-bottom:.75rem}
-    h1{font-size:1.7rem;line-height:1.22;margin:0 0 .55rem}
+    h1{font-size:clamp(1.65rem,3.2vw,2.2rem);letter-spacing:-0.025em;line-height:1.18;margin:0 0 .55rem}
     h2{font-size:1.15rem;margin:0 0 .55rem;color:var(--brand)}
     .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.4rem;margin-bottom:1rem}
     .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-bottom:1rem}
@@ -191,7 +197,7 @@
           </a>
           <a class="bvc-dd-a" href="/privacidad/">
             <strong>Privacidad</strong>
-            <span>Sin datos personales y leyes LatAm</span>
+            <span>Seguridad y marco legal en 22 jurisdicciones</span>
           </a>
         </div>
       </div>
@@ -255,9 +261,9 @@
 
 <main>
   <section class="hero">
-    <span class="eyebrow">Pacto de Longevidad 2050 · Protocolo Autónomo Abierto</span>
-    <h1>Permanencia Científica Verificable (Sin Dependencia de Un Solo Servidor)</h1>
-    <p style="color:var(--muted);margin:0;">Cualquier universidad, comité de ética (CEISH/IRB) o revista científica necesita certeza mecánica de que los instrumentos, las reglas de puntuación y las constancias de recolección citadas hoy seguirán siendo verificables dentro de 10 o 25 años — incluso si el dominio web cambiara algún día. Estas son las <strong>4 garantías técnicas irrevocables</strong> de BIVEC Open Lab.</p>
+    <span class="eyebrow">Pacto de permanencia · Protocolo abierto verificable</span>
+    <h1>Permanencia científica verificable sin dependencia de un solo servidor</h1>
+    <p style="color:var(--muted);margin:0;">Cualquier universidad, comité de ética (CEI / CIEI / CEISH / IRB) o revista científica necesita comprobar que los instrumentos, las reglas de puntuación y las constancias de recolección citadas hoy seguirán siendo verificables en el futuro — incluso si el dominio web cambiara algún día. Estas son las <strong>4 garantías técnicas abiertas</strong> de BIVEC Open Lab.</p>
   </section>
 
   <div class="grid-2">
@@ -278,7 +284,7 @@
         <li><strong>Manual Big Five (BF-ES v1.3.0):</strong> <a href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">10.5281/zenodo.25072172</a> <span style="color:var(--muted);">(Concept DOI: 25072171)</span></li>
         <li><strong>Preprint Piloto EMP-01 (N = 277):</strong> <a href="https://doi.org/10.5281/zenodo.24758894" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">10.5281/zenodo.24758894</a> <span style="color:var(--muted);">(Concept DOI: 24615508)</span></li>
         <li><strong>Código fuente abierto (MIT + CITATION.cff):</strong> <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">GitHub (bivecglobal)</a></li>
-        <li><strong>Datasets abiertos (Croissant 1.0):</strong> <a href="/en/datasets/" style="text-decoration:underline;">somosbivec.com/en/datasets/</a> · <a href="https://huggingface.co/datasets/bivec/open-norms-es" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">Hugging Face</a></li>
+        <li><strong>Datasets abiertos (Croissant 1.0):</strong> <a href="/en/datasets/" style="text-decoration:underline;">somosbivec.com/en/datasets/</a> · <a href="https://huggingface.co/bivec-open-lab" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">Hugging Face</a></li>
       </ul>
     </article>
   </div>

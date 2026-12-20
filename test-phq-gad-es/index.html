@@ -44,7 +44,7 @@
       },
       "author": {
         "@type": "Person",
-        "@id": "https://alexandericastro.github.io/#person",
+        "@id": "https://somosbivec.com/nosotros/#person",
         "name": "Jaime Alexander Imbaquingo Castro",
         "sameAs": "https://orcid.org/0009-0001-3526-946X",
         "url": "https://somosbivec.com/nosotros/"
@@ -137,11 +137,11 @@
       --accent-hover: #0D1E33;
       --accent-soft: #F1F5F9;
       --signal: #0F766E;
-      --signal-soft: #FDF3EC;
+      --signal-soft:#ECFDF5;
       --ok: #0F766E;
       --warn: #475569;
       --review: #475569;
-      --review-bg: #F3F1EC;
+      --review-bg:#F8FAFC;
     }
     *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent !important; }
     *:focus:not(:focus-visible) { outline: none !important; }
@@ -208,7 +208,7 @@
     body.invite-mode #phqSeoGuide, body.panel-mode #phqSeoGuide, body.report-mode #phqSeoGuide { display: none !important; }
     .bf-seo-guide { margin-top: 2.2rem; padding-top: 1.8rem; border-top: 1px solid var(--line); }
     .bf-seo-guide h2 { font-size: 1.15rem; font-weight: 700; color: var(--ink); margin: 0 0 0.5rem; letter-spacing: -0.018em; }
-    .bf-seo-guide h3 { font-size: 0.92rem; font-weight: 650; color: var(--accent); margin: 1.15rem 0 0.35rem; }
+    .bf-seo-guide h3 { font-size: 0.92rem; font-weight:600; color: var(--accent); margin: 1.15rem 0 0.35rem; }
     .bf-seo-guide p { font-size: 0.86rem; color: var(--muted); line-height: 1.62; margin: 0 0 0.75rem; }
     .bf-seo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.7rem; margin: 0.85rem 0 1.2rem; }
     .bf-seo-item { background: var(--subtle); border: 1px solid var(--line); border-radius: 10px; padding: 0.75rem 0.88rem; font-size: 0.81rem; color: var(--muted); line-height: 1.48; }
@@ -290,7 +290,7 @@
     .kpi-card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 0.95rem 1.05rem; display: flex; flex-direction: column; justify-content: space-between; min-height: 88px; box-shadow: 0 1px 2px rgba(15,23,42,0.03); }
     .kpi-val { font-size: 1.5rem; font-weight: 700; color: var(--accent); line-height: 1.15; font-variant-numeric: tabular-nums; }
     .kpi-lbl { font-size: 0.78rem; color: var(--muted); margin-top: 0.35rem; display: flex; align-items: center; gap: 0.2rem; }
-    .sync-pill { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; padding: 0.32rem 0.7rem; border-radius: 999px; background: #ecfdf5; color: #166534; border: 1px solid #bbf7d0; margin-bottom: 1rem; }
+    .sync-pill { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8rem; padding: 0.32rem 0.7rem; border-radius: 999px; background: #ecfdf5; color: #0F766E; border: 1px solid #99F6E4; margin-bottom: 1rem; }
     .sync-pill.warn { background: #fffbeb; color: #92400e; border-color: #fde68a; }
     .webview-bar { display:none; background:#fffbeb; color:#92400e; border-bottom:1px solid #fde68a; padding:0.55rem 1rem; font-size:0.79rem; text-align:center; line-height:1.4; }
     .q-guide { font-size:0.8rem; color:var(--q-muted, var(--muted)); background:var(--q-subtle, var(--subtle)); border:1px solid var(--q-border, var(--line)); padding:0.5rem 0.75rem; border-radius:10px; margin-bottom:0.95rem; line-height:1.42; text-align:center; }
@@ -300,7 +300,7 @@
     .pill-btn { padding:0.42rem 0.85rem; border-radius:999px; border:1px solid #cbd5e1; background:#fff; color:var(--ink); font-size:0.82rem; font-family:inherit; cursor:pointer; transition:all 0.14s; }
     .pill-btn:hover { border-color:var(--accent); color:var(--accent); }
     .pill-btn.active { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:500; }
-    .receipt-card { background:#fff; border:1px solid #bbf7d0; border-top:4px solid #166534; border-radius:10px; padding:1.6rem 1.4rem; box-shadow:0 4px 16px rgba(15,23,42,0.05); }
+    .receipt-card { background:#fff; border:1px solid #99F6E4; border-top:4px solid #0F766E; border-radius:10px; padding:1.6rem 1.4rem; box-shadow:0 4px 16px rgba(15,23,42,0.05); }
     .receipt-code { font-family:ui-monospace,Menlo,monospace; font-size:1.35rem; font-weight:700; color:var(--accent); background:var(--subtle); padding:0.5rem 0.85rem; border-radius:6px; display:inline-block; margin:0.5rem 0 0.85rem; letter-spacing:0.04em; }
     .consort-box { background:var(--subtle); border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:6px; padding:0.9rem 1rem; margin:1.1rem 0 1.4rem; font-size:0.83rem; line-height:1.5; }
     .swipe-hint { display:none; font-size:0.75rem; color:var(--q-muted, #526072); }
@@ -369,9 +369,9 @@
     .status-switch .ss-dot { width: 7px; height: 7px; border-radius: 50%; background: #94a3b8; flex-shrink: 0; }
     .status-switch .ss-track { width: 28px; height: 16px; border-radius: 999px; background: #cbd5e1; position: relative; transition: background 0.16s ease; flex-shrink: 0; }
     .status-switch .ss-thumb { position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(15,23,42,0.25); transition: transform 0.16s ease; }
-    .status-switch.is-open { background: #ecfdf5; border-color: rgba(22,101,52,0.22); color: #166534; }
-    .status-switch.is-open .ss-dot { background: #16a34a; }
-    .status-switch.is-open .ss-track { background: #16a34a; }
+    .status-switch.is-open { background: #ecfdf5; border-color: rgba(22,101,52,0.22); color: #0F766E; }
+    .status-switch.is-open .ss-dot { background: #0F766E; }
+    .status-switch.is-open .ss-track { background: #0F766E; }
     .status-switch.is-open .ss-thumb { transform: translateX(12px); }
     .inst-meta-pill { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.24rem 0.62rem; border-radius: 999px; background: #F1F5F9; border: 1px solid #E2E8F0; color: #334155; font-size: 0.75rem; font-weight: 600; letter-spacing: -0.01em; }
     .csort { position: relative; display: inline-block; }
@@ -411,7 +411,7 @@
     .resp-card-tap:hover { border-color: rgba(30,58,95,0.22); background: #fcfdff; }
     .resp-card-tap:active { transform: scale(0.985); }
     .badge-rev { display: inline-flex; align-items: center; padding: 0.12rem 0.48rem; border-radius: 999px; background: #fffbeb; color: #b45309; border: 1px solid #fde68a; font-size: 0.71rem; font-weight: 600; }
-    .badge-done { display: inline-flex; align-items: center; padding: 0.12rem 0.48rem; border-radius: 999px; background: #ecfdf5; color: #166534; font-size: 0.71rem; font-weight: 600; }
+    .badge-done { display: inline-flex; align-items: center; padding: 0.12rem 0.48rem; border-radius: 999px; background: #ecfdf5; color: #0F766E; font-size: 0.71rem; font-weight: 600; }
 
     .adv-disc { margin: 0.15rem 0 0.85rem; border: 1px solid var(--line); border-radius: 8px; background: #fff; padding: 0.52rem 0.75rem; font-size: 0.8rem; color: var(--muted); }
     .adv-disc summary { cursor: pointer; font-weight: 600; color: #475569; list-style: none; display: flex; align-items: center; justify-content: space-between; }
@@ -452,13 +452,13 @@
     .rep-synth-item:first-child { padding-top: 0; }
     .rep-synth-item:last-child { border-bottom: none; padding-bottom: 0; }
     .rep-synth-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.3rem; flex-wrap: wrap; }
-    .rep-synth-head strong { font-size: 0.92rem; color: var(--ink); font-weight: 650; }
+    .rep-synth-head strong { font-size: 0.92rem; color: var(--ink); font-weight:600; }
     .rep-band-pill { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.74rem; font-weight: 600; padding: 0.14rem 0.55rem; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-variant-numeric: tabular-nums; }
     .rep-synth-item p { margin: 0; font-size: 0.85rem; color: #334155; line-height: 1.58; }
     .rep-combined-box { margin-top: 0.95rem; background: #f8fafc; border: 1px solid rgba(15,23,42,0.08); border-left: 3px solid var(--accent); border-radius: 10px; padding: 0.9rem 1rem; font-size: 0.85rem; color: #334155; line-height: 1.58; }
     .rep-combined-box strong { display: block; color: var(--accent); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.3rem; }
     .card-kicker { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.9rem; }
-    .card-kicker strong { font-size: 0.93rem; font-weight: 650; color: var(--ink); letter-spacing: -0.01em; }
+    .card-kicker strong { font-size: 0.93rem; font-weight:600; color: var(--ink); letter-spacing: -0.01em; }
     .card-kicker span { font-size: 0.76rem; color: var(--muted); }
     .panel-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; width: 100%; margin-top: 0.65rem; }
     .rep-banner .panel-actions { margin-top: 0; }
@@ -631,7 +631,7 @@
 
     .save-acct-btn { height: 38px; padding: 0 0.78rem; border-radius: 9px; border: 1px solid #cbd5e1; background: #fff; color: var(--ink); font: inherit; font-size: 0.79rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 0.36rem; white-space: nowrap; text-decoration: none; transition: border-color 0.14s, background 0.14s, color 0.14s; }
     .save-acct-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--subtle); }
-    .save-acct-btn.saved { background: #ecfdf5; border-color: rgba(22,101,52,0.24); color: #166534; }
+    .save-acct-btn.saved { background: #ecfdf5; border-color: rgba(22,101,52,0.24); color: #0F766E; }
     .bf-cmp-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; margin: 1.15rem 0 1.25rem; background: #fff; }
     .bf-cmp-tbl { width: 100%; border-collapse: collapse; font-size: 0.79rem; min-width: 520px; }
     .bf-cmp-tbl th, .bf-cmp-tbl td { padding: 0.56rem 0.68rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
@@ -878,10 +878,10 @@
     .phq-opt:active, .phq-opt.selected { transform:none !important; }
   }
 </style>
-  <script src="../shared/bivec-apa-citation.js?v=20261221u2" defer></script>
+  <script src="../shared/bivec-apa-citation.js?v=20261221u3" defer></script>
   <script src="../shared/bivec-paywall.js?v=20261217p2" defer></script>
-  <script src="../shared/bivec-consent-legal.js?v=20261221u2"></script>
-  <script src="../shared/bivec-docx-apa7.js?v=20261221u2" defer></script>
+  <script src="../shared/bivec-consent-legal.js?v=20261221u3"></script>
+  <script src="../shared/bivec-docx-apa7.js?v=20261221u3" defer></script>
   <script src="../shared/bivec-local-roster.js?v=20261220v4" defer></script>
 </head>
 <body>
@@ -1107,8 +1107,8 @@
 
     <div class="field" style="margin-top:0.85rem;">
       <label for="fCountry">País de residencia (opcional — para baremos hispanohablantes)</label>
-      <select id="fCountry" style="width:100%;height:40px;padding:0 0.75rem;border:1px solid var(--line-strong);border-radius:8px;font:inherit;font-size:0.88rem;background:#fff;">
-        <option value="">Prefiero no decir</option>
+      <select id="fCountry" onchange="STATE.countryTouched = true; STATE.countrySource = this.value === 'NA' ? 'declined' : 'self_reported';" style="width:100%;height:40px;padding:0 0.75rem;border:1px solid var(--line-strong);border-radius:8px;font:inherit;font-size:0.88rem;background:#fff;">
+        <option value="NA">Prefiero no decir</option>
         <option value="AR">Argentina</option>
         <option value="BO">Bolivia</option>
         <option value="CL">Chile</option>
@@ -1131,6 +1131,16 @@
         <option value="UY">Uruguay</option>
         <option value="VE">Venezuela</option>
       </select>
+    </div>
+
+    <div id="phq10Wrap" class="field" style="margin-top:0.85rem;display:none;">
+      <label>Impacto funcional (ítem 10): si marcaste algún problema, ¿qué tan difícil te ha resultado hacer tu trabajo, tareas del hogar o llevarte bien con otras personas? (opcional)</label>
+      <div id="impPills" class="pill-group">
+        <button type="button" class="pill-btn" data-val="0" onclick="toggleOptPill('impPills', this)">Nada difícil</button>
+        <button type="button" class="pill-btn" data-val="1" onclick="toggleOptPill('impPills', this)">Un poco difícil</button>
+        <button type="button" class="pill-btn" data-val="2" onclick="toggleOptPill('impPills', this)">Muy difícil</button>
+        <button type="button" class="pill-btn" data-val="3" onclick="toggleOptPill('impPills', this)">Extremadamente difícil</button>
+      </div>
     </div>
 
     <div class="field" style="margin-top:0.85rem;">
@@ -1194,9 +1204,13 @@
       </div>
     </div>
 
-    <label id="anonNormsWrap" class="chk-inline" style="margin:0.55rem 0 0.9rem;padding:0.7rem 0.85rem;background:#F8FAFC;border:1px solid var(--line);border-radius:10px;font-size:0.8rem;color:var(--muted);line-height:1.45;">
-      <input type="checkbox" id="fAnonNorms">
+    <label id="anonNormsWrap" class="chk-inline" style="margin:0.55rem 0 0.45rem;padding:0.7rem 0.85rem;background:#F8FAFC;border:1px solid var(--line);border-radius:10px;font-size:0.8rem;color:var(--muted);line-height:1.45;">
+      <input type="checkbox" id="fAnonNorms" onchange="syncHfConsentVisibility()">
       <span><strong style="color:var(--ink);">Opcional: contribuir de forma 100 % anónima</strong> a las estadísticas y baremos abiertos de BIVEC (0 datos personales: sin nombre, correo ni IP).</span>
+    </label>
+    <label id="hfConsentWrap" class="chk-inline" style="display:none;margin:0 0 0.9rem;padding:0.65rem 0.85rem;background:#ECFDF5;border:1px solid #99F6E4;border-radius:10px;font-size:0.78rem;color:#0F172A;line-height:1.45;">
+      <input type="checkbox" id="fConsentHf">
+      <span><strong>Opcional (ciencia abierta · solo mayores de 18 años):</strong> autorizo incluir esta respuesta anónima (tiempos por ítem, país y contexto, con edad agrupada y sin identificadores) en datasets abiertos de investigación y Hugging Face. Declaro tener 18 años o más.</span>
     </label>
 
     <div class="btn-row">
@@ -1963,6 +1977,33 @@ function getReportDefaults() {
   try { return JSON.parse(localStorage.getItem("bivec:report_defaults") || "{}"); } catch(e) { return {}; }
 }
 
+function syncHfConsentVisibility() {
+  const cb = document.getElementById("fAnonNorms");
+  const w = document.getElementById("hfConsentWrap");
+  const hf = document.getElementById("fConsentHf");
+  if (!w) return;
+  const show = Boolean(cb && cb.checked);
+  w.style.display = show ? "flex" : "none";
+  if (!show && hf) hf.checked = false;
+}
+(function wireInputModalityClin() {
+  let sawKey = false, sawPtr = "";
+  const update = () => {
+    if (sawKey && sawPtr) STATE.inputMode = "mixed";
+    else if (sawKey) STATE.inputMode = "keyboard";
+    else if (sawPtr) STATE.inputMode = sawPtr;
+  };
+  document.addEventListener("keydown", (e) => {
+    if (document.getElementById("view-quiz")?.style.display !== "none" && /^[0-3]$/.test(e.key)) { sawKey = true; update(); }
+  }, { passive: true });
+  document.addEventListener("pointerdown", (e) => {
+    if (document.getElementById("view-quiz")?.style.display !== "none") {
+      sawPtr = (e.pointerType === "touch" || e.pointerType === "pen") ? "touch" : "mouse";
+      update();
+    }
+  }, { passive: true });
+})();
+
 function openFinishStep() {
   const tot = STATE.questions.length;
   document.getElementById("finishTitle").textContent = `${tot} de ${tot} preguntas respondidas`;
@@ -1976,10 +2017,17 @@ function openFinishStep() {
     const showAnon = !STATE.studyCode || Boolean(STATE.studyMeta && STATE.studyMeta.norm_opt_in);
     anonWrap.style.display = showAnon ? "flex" : "none";
   }
+  syncHfConsentVisibility();
+  // Show standard PHQ-10 functional impairment item (LOINC 69722-7) when any PHQ or GAD symptom > 0
+  const phq10El = document.getElementById("phq10Wrap");
+  if (phq10El) {
+    const anySym = Object.values(STATE.answers || {}).some(v => Number(v) > 0);
+    phq10El.style.display = anySym ? "block" : "none";
+  }
   const cSel = document.getElementById("fCountry");
-  if (cSel && !cSel.value && STATE.countryIso) {
+  if (cSel && !STATE.countryTouched && STATE.countryIso) {
     const opt = cSel.querySelector(`option[value="${STATE.countryIso}"]`);
-    if (opt) cSel.value = STATE.countryIso;
+    if (opt) { cSel.value = STATE.countryIso; STATE.countrySource = "ip_geo"; }
   }
   if (STATE.studyCode) {
     document.getElementById("btnGenerateReport").textContent = "Finalizar y enviar respuestas →";
@@ -2103,10 +2151,15 @@ async function finalizeAndShowReport() {
   let submitErrMsg = "";
   const pStrAll = PHQ_ITEMS.map(x => (STATE.answers[x.code] !== undefined ? String(STATE.answers[x.code]) : "-")).join("");
   const gStrAll = GAD_ITEMS.map(x => (STATE.answers[x.code] !== undefined ? String(STATE.answers[x.code]) : "-")).join("");
-  const resp17All = pStrAll + gStrAll + "-";
+  const impSel = document.querySelector("#impPills .pill-btn.active");
+  const impChar = (impSel && /^[0-3]$/.test(impSel.dataset.val || "")) ? impSel.dataset.val : "-";
+  const resp17All = pStrAll + gStrAll + impChar;
   const rtArrAll = Object.values(STATE.rts || {}).sort((a,b)=>a-b);
   const medRtAll = rtArrAll.length ? rtArrAll[Math.floor(rtArrAll.length / 2)] : 0;
   const anonConsent = Boolean(document.getElementById("fAnonNorms")?.checked);
+  const hfConsent = Boolean(anonConsent && document.getElementById("fConsentHf")?.checked);
+  const effectiveCountry = pickedCountry === "NA" ? "NA" : (pickedCountry || (STATE.countryTouched ? "NA" : (STATE.countryIso || "NA")));
+  const effectiveCountrySrc = pickedCountry === "NA" ? "declined" : (STATE.countrySource || (pickedCountry ? "self_reported" : "declined"));
 
   const clinPd = (() => {
     const qs = STATE.questions || [];
@@ -2126,6 +2179,7 @@ async function finalizeAndShowReport() {
         hour_local: new Date().getHours(),
         device_type: detectDeviceClass(),
         input_mode: STATE.inputMode || (window.matchMedia && window.matchMedia("(pointer: coarse)").matches ? "touch" : "mouse"),
+        country_source: effectiveCountrySrc,
         nudge_count: STATE.nudgeCount || 0
       }
     };
@@ -2143,7 +2197,7 @@ async function finalizeAndShowReport() {
         study_code: STATE.studyCode,
         submission_id: STATE.submissionId,
         participant_code: label === "Anónimo" ? "" : label.slice(0, 32),
-        country_iso: pickedCountry || STATE.countryIso || undefined,
+        country_iso: effectiveCountry,
         age_yr: age,
         sex_code: sex,
         duration_sec: res.elapsedSec,
@@ -2153,6 +2207,8 @@ async function finalizeAndShowReport() {
         consent_ver: jurVer,
         consent_ts: STATE.consentTs || Math.floor(Date.now() / 1000),
         norm_consent: Boolean(STATE.studyMeta && STATE.studyMeta.norm_opt_in && anonConsent),
+        consent_hf: Boolean(STATE.studyMeta && STATE.studyMeta.norm_opt_in && hfConsent),
+        adult_attested: hfConsent,
         paradata_v1: clinPd
       };
       const r = await fetch(`${API_BASE}/api/submit`, {
@@ -2194,7 +2250,7 @@ async function finalizeAndShowReport() {
           study_code: null,
           submission_id: STATE.submissionId,
           participant_code: "",
-          country_iso: pickedCountry || STATE.countryIso || undefined,
+          country_iso: effectiveCountry,
           age_yr: age,
           sex_code: sex,
           duration_sec: res.elapsedSec,
@@ -2204,6 +2260,8 @@ async function finalizeAndShowReport() {
           consent_ver: STATE.consentVer || "2.0-INT",
           consent_ts: STATE.consentTs || Math.floor(Date.now() / 1000),
           norm_consent: 1,
+          consent_hf: hfConsent,
+          adult_attested: hfConsent,
           paradata_v1: clinPd
         })
       }).then(r => r.json()).then(d => { if (d && d.country_iso) STATE.countryIso = d.country_iso; }).catch(() => {});
@@ -2211,7 +2269,7 @@ async function finalizeAndShowReport() {
   }
 
   const fecha = new Date().toLocaleDateString("es-ES");
-  STATE.lastReport = { res, answers: { ...STATE.answers }, questions: [...STATE.questions], label, evaluator, clinic, includeSig, normKey, scope, fecha, age, sex, medRtAll, clinPd };
+  STATE.lastReport = { res, answers: { ...STATE.answers }, questions: [...STATE.questions], label, evaluator, clinic, includeSig, normKey, scope, fecha, age, sex, medRtAll, clinPd, impChar };
 
   // Crisis card SIEMPRE visible si Pregunta 9 >= 1 (incluso si solo comprobante)
   const cc = document.getElementById("crisisCard");
@@ -2301,7 +2359,7 @@ async function saveSelfToAccount(btn) {
       method:"POST", headers:{ "Content-Type":"application/json" },
       body: JSON.stringify({
         instrument_version: modeToInstrumentId(res.mode || STATE.mode),
-        responses_17: pStr + gStr + "-",
+        responses_17: pStr + gStr + (STATE.lastReport?.impChar || "-"),
         study_code: stData.code,
         submission_id: "self_" + Date.now().toString(36),
         participant_code: rawLbl.slice(0,32),
@@ -2387,7 +2445,7 @@ function renderSegBar(val, mx, cutVal) {
   return `<div style="position:relative;margin:0.6rem 0 0.45rem;width:100%;">
     <div style="position:relative;height:20px;display:flex;align-items:center;" role="img" aria-label="Puntaje ${fmtEs(val,1)} de ${mx}">
       <div style="display:flex;width:100%;height:8px;border-radius:999px;overflow:hidden;">
-        <span style="width:${w1}%;background:#BBF7D0;"></span>
+        <span style="width:${w1}%;background:#99F6E4;"></span>
         <span style="width:${w2}%;background:#FDE68A;"></span>
         <span style="width:${w3}%;background:#FDBA74;"></span>
         <span style="width:${w4}%;background:#FCA5A5;"></span>
@@ -2559,7 +2617,7 @@ function renderClinicalLongitudinalCard() {
     ? "background:#ECFDF5;color:#065F46;border:1px solid #A7F3D0;"
     : (sc === "deteriorated"
         ? "background:#FEF2F2;color:#991B1B;border:1px solid #FECACA;"
-        : (sc === "mcid" ? "background:#EFF6FF;color:#1E3A8A;border:1px solid #BFDBFE;" : "background:#F8FAFC;color:#334155;border:1px solid #E2E8F0;"));
+        : (sc === "mcid" ? "background:#EEF3F9;color:#1E3A8A;border:1px solid #BFDBFE;" : "background:#F8FAFC;color:#334155;border:1px solid #E2E8F0;"));
 
   const badges = [];
   if (chg.phq) {
@@ -2940,7 +2998,7 @@ function renderSelfLongitudinalTracker() {
       const d = curr.phq - prev.phq;
       const pct = prev.phq > 0 ? Math.round(((prev.phq - curr.phq) / prev.phq) * 100) : 0;
       const lbl = d <= -7 ? "Mejoría fiable (RCI)" : (d >= 7 ? "Incremento relevante" : (pct >= 20 ? "Descenso ≥ 20 % (MCID)" : "Estable (variación normal)"));
-      badges.push(`<span style="display:inline-block;padding:0.2rem 0.55rem;border-radius:6px;background:#EFF6FF;color:#1E3A8A;font-size:0.78rem;font-weight:600;">PHQ: ${prev.phq} → ${curr.phq} (${d > 0 ? "+" + d : d} pts · ${lbl})</span>`);
+      badges.push(`<span style="display:inline-block;padding:0.2rem 0.55rem;border-radius:6px;background:#EEF3F9;color:#1E3A8A;font-size:0.78rem;font-weight:600;">PHQ: ${prev.phq} → ${curr.phq} (${d > 0 ? "+" + d : d} pts · ${lbl})</span>`);
     }
     if (prev.gad !== null && curr.gad !== null) {
       const d = curr.gad - prev.gad;
@@ -4299,7 +4357,7 @@ async function loadPanelView(opts) {
           : (ok ? `<span class="badge-done">Completa</span>` : `<span class="badge-rev">Revisar</span>`);
         const normP = String(row.participant_code || "").trim().toLowerCase();
         const repCnt = (data.repeat_participants && normP) ? (data.repeat_participants[normP] || 0) : 0;
-        const repPill = repCnt >= 2 ? ` <span style="display:inline-block;font-size:0.68rem;font-weight:700;padding:0.06rem 0.38rem;border-radius:999px;background:#EFF6FF;color:#1E3A8A;border:1px solid #BFDBFE;margin-left:0.2rem;">T1–T${repCnt}</span>` : "";
+        const repPill = repCnt >= 2 ? ` <span style="display:inline-block;font-size:0.68rem;font-weight:700;padding:0.06rem 0.38rem;border-radius:999px;background:#EEF3F9;color:#1E3A8A;border:1px solid #BFDBFE;margin-left:0.2rem;">T1–T${repCnt}</span>` : "";
         const partnerMatch = (bat && bat.matches && normP) ? bat.matches[normP] : null;
         const partnerBtn = bat ? (
           partnerMatch
@@ -4847,7 +4905,7 @@ async function downloadGroupIndividualZip(btn) {
       if (!ban) {
         ban = document.createElement("div");
         ban.id = "zipProUpgradeBanner";
-        ban.style.cssText = "background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:10px;padding:0.75rem 0.95rem;margin-bottom:0.85rem;font-size:0.82rem;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;";
+        ban.style.cssText = "background:#EEF3F9;border:1px solid #bfdbfe;color:#1e3a8a;border-radius:10px;padding:0.75rem 0.95rem;margin-bottom:0.85rem;font-size:0.82rem;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;";
         const linkStrip = document.getElementById("panelLinkStrip") || document.querySelector(".rep-banner");
         if (linkStrip && linkStrip.parentNode) linkStrip.parentNode.insertBefore(ban, linkStrip.nextSibling);
       }

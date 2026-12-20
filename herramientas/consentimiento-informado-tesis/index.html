@@ -36,7 +36,7 @@
     },
     {
       "@type": "Person",
-      "@id": "https://alexandericastro.github.io/#person",
+      "@id": "https://somosbivec.com/nosotros/#person",
       "name": "Jaime Alexander Imbaquingo Castro",
       "url": "https://somosbivec.com/nosotros/",
       "sameAs": [
@@ -59,7 +59,7 @@
       "datePublished": "2026-12-20",
       "dateModified": "2026-12-20",
       "author": {
-        "@id": "https://alexandericastro.github.io/#person"
+        "@id": "https://somosbivec.com/nosotros/#person"
       },
       "publisher": {
         "@id": "https://somosbivec.com/#organization"
@@ -76,9 +76,24 @@
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://somosbivec.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Herramientas", "item": "https://somosbivec.com/herramientas/" },
-        { "@type": "ListItem", "position": 3, "name": "Generador de Consentimiento Informado", "item": "https://somosbivec.com/herramientas/consentimiento-informado-tesis/" }
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://somosbivec.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Herramientas",
+          "item": "https://somosbivec.com/herramientas/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Generador de Consentimiento Informado",
+          "item": "https://somosbivec.com/herramientas/consentimiento-informado-tesis/"
+        }
       ]
     },
     {
@@ -121,7 +136,7 @@
     {
       "@type": "ImageObject",
       "@id": "https://somosbivec.com/herramientas/consentimiento-informado-tesis/#img-checklist",
-      "name": "Checklist de Consentimiento Informado CEISH/IRB y leyes de datos en 7 países",
+      "name": "Checklist de Consentimiento Informado CEISH/IRB y leyes de datos en 22 jurisdicciones",
       "contentUrl": "https://somosbivec.com/herramientas/img/checklist-consentimiento-informado-ceish-latam.webp",
       "url": "https://somosbivec.com/herramientas/img/checklist-consentimiento-informado-ceish-latam.webp",
       "encodingFormat": "image/webp",
@@ -149,15 +164,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u2" />
-  <script src="/shared/bivec-chrome.js?v=20261221u2" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u3" />
+  <script src="/shared/bivec-chrome.js?v=20261221u3" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
-      --bg:#FFFFFF; --subtle:#F8FAFC; --ink:#0F172A; --muted:#475569; --muted-2:#64748B;
+      --bg:#FFFFFF; --subtle:#F8FAFC; --ink:#0F172A; --muted:#475569; --muted-2:#475569;
       --brand:#142B47; --brand-hover:#0F2138; --brand-soft:#EEF3F9; --ok:#0F766E; --ok-soft:#ECFDF5;
       --warn:#92400E; --warn-soft:#FFFBEB; --line:#E2E8F0; --line-strong:#CBD5E1;
-      --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+      --font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
     }
     *, *::before, *::after { box-sizing:border-box; }
     body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); -webkit-font-smoothing:antialiased; line-height:1.58; }
@@ -172,7 +187,7 @@
     .one-liner strong { color:var(--ok); }
     .grid-2 { display:grid; grid-template-columns:1fr 1.18fr; gap:1.25rem; align-items:start; }
     .card { background:#fff; border:1px solid var(--line); border-radius:15px; padding:1.35rem; box-shadow:0 1px 2px rgba(15,23,42,0.03); }
-    .card h2 { font-size:1.02rem; font-weight:650; margin:0 0 0.85rem; letter-spacing:-0.015em; }
+    .card h2 { font-size:1.02rem; font-weight:600; margin:0 0 0.85rem; letter-spacing:-0.015em; }
     .row-2 { display:grid; grid-template-columns:1fr 1fr; gap:0.7rem; }
     .field { margin-bottom:0.82rem; }
     .field label { display:block; font-size:0.79rem; font-weight:600; color:var(--ink); margin-bottom:0.28rem; }
@@ -194,13 +209,13 @@
     .bridge a { display:inline-block; margin-top:0.4rem; font-weight:700; color:var(--brand); text-decoration:underline; }
     .info-sec { margin-top:2.2rem; padding-top:1.75rem; border-top:1px solid var(--line); }
     .info-sec h2 { font-size:1.22rem; font-weight:700; letter-spacing:-0.02em; margin:0 0 0.65rem; color:var(--ink); }
-    .info-sec h3 { font-size:0.98rem; font-weight:650; margin:1.35rem 0 0.45rem; color:var(--brand); }
+    .info-sec h3 { font-size:0.98rem; font-weight:600; margin:1.35rem 0 0.45rem; color:var(--brand); }
     .info-sec p, .info-sec li { font-size:0.9rem; color:var(--muted); max-width:78ch; line-height:1.65; }
     .info-sec ul { margin:0.4rem 0 0.9rem; padding-left:1.25rem; }
     .guide-tbl-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:11px; margin:0.9rem 0 1.2rem; background:#fff; }
     .guide-tbl { width:100%; border-collapse:collapse; font-size:0.84rem; min-width:520px; }
     .guide-tbl th, .guide-tbl td { padding:0.62rem 0.78rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
-    .guide-tbl th { background:var(--subtle); color:var(--ink); font-weight:650; }
+    .guide-tbl th { background:var(--subtle); color:var(--ink); font-weight:600; }
     .guide-tbl tr:last-child td { border-bottom:none; }
     .faq-list { border-top:1px solid var(--line); margin-top:0.85rem; }
     .faq-list details { border-bottom:1px solid var(--line); }
@@ -274,7 +289,7 @@
           <a class="bvc-dd-a" href="/colaborar/"><strong>Colaborar y Auditor gratuito <span class="bvc-pill-tag">Nuevo</span></strong><span>Calcula α, ω y limpia tu Excel para tu tesis</span></a>
           <a class="bvc-dd-a" href="/impacto/"><strong>Impacto abierto</strong><span>Registro en vivo de uso y adopciones</span></a>
           <a class="bvc-dd-a" href="/nosotros/"><strong>Acerca de nosotros</strong><span>Misión, autoría y estándares éticos</span></a>
-          <a class="bvc-dd-a" href="/privacidad/"><strong>Privacidad</strong><span>Sin datos personales y leyes LatAm</span></a>
+          <a class="bvc-dd-a" href="/privacidad/"><strong>Privacidad</strong><span>Seguridad y marco legal en 22 jurisdicciones</span></a>
         </div>
       </div>
     </nav>
@@ -363,7 +378,7 @@
             <option value="PA">Panamá (Ley N.° 81 · CBI)</option>
             <option value="PE">Perú (Ley N.° 29733 · CIEI)</option>
             <option value="PR">Puerto Rico (IRB / 45 CFR 46)</option>
-            <option value="PY">Paraguay (Ley N.° 6534 · CEI)</option>
+            <option value="PY">Paraguay (Ley N.° 7.593/2025)</option>
             <option value="SV">El Salvador (Ley de Protección de Datos · CNEIS)</option>
             <option value="US">Estados Unidos (IRB / Common Rule)</option>
             <option value="UY">Uruguay (Ley N.° 18.331 · CEI)</option>
@@ -470,7 +485,7 @@
   <article class="info-sec">
     <figure style="margin:1.35rem 0 1.75rem;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:16px;padding:1rem;text-align:center;">
       <img src="/herramientas/img/checklist-consentimiento-informado-ceish-latam.webp" width="1200" height="1500" loading="eager" decoding="async" alt="Checklist de los 8 requisitos obligatorios de un consentimiento informado CEISH, CIEI o IRB y las leyes de protección de datos en Ecuador, Perú, Colombia, México, España, Chile y Argentina" style="width:100%;max-width:540px;height:auto;border-radius:10px;border:1px solid #E2E8F0;display:block;margin:0 auto;" />
-      <figcaption style="margin-top:0.7rem;font-size:0.82rem;color:#475569;max-width:66ch;margin-left:auto;margin-right:auto;">Guía visual rápida: los <strong>8 elementos obligatorios</strong> que revisan los comités de ética (CEISH / CIEI / IRB) y el marco legal vigente en 7 países hispanohablantes.</figcaption>
+      <figcaption style="margin-top:0.7rem;font-size:0.82rem;color:#475569;max-width:66ch;margin-left:auto;margin-right:auto;">Guía visual rápida: los <strong>8 elementos obligatorios</strong> que revisan los comités de ética (CEISH / CIEI / IRB) y el marco legal vigente en 22 jurisdicciones hispanohablantes.</figcaption>
     </figure>
 
     <h2>Qué exige un Comité de Ética (CEISH, CIEI o IRB) en tu tesis, TFG o TFM</h2>
@@ -494,7 +509,7 @@
     </div>
 
     <h3>Regla especial para menores de 18 años: Consentimiento vs. Asentimiento</h3>
-    <p>Si tu tesis o TFG evalúa estudiantes de colegio o adolescentes menores de edad, no basta con su aceptación: debes incluir dos secciones diferenciadas (que este generador crea automáticamente al elegir la modalidad <em>Menores de 18 años</em>): (1) <strong>Consentimiento informado</strong> firmado por padre, madre o representante legal, y (2) <strong>Asentimiento informado</strong> redactado en lenguaje claro donde el menor expresa su deseo libre de participar.</p>
+    <p>Si tu tesis o TFG evalúa estudiantes escolares o de secundaria o adolescentes menores de edad, no basta con su aceptación: debes incluir dos secciones diferenciadas (que este generador crea automáticamente al elegir la modalidad <em>Menores de 18 años</em>): (1) <strong>Consentimiento informado</strong> firmado por padre, madre o representante legal, y (2) <strong>Asentimiento informado</strong> redactado en lenguaje claro donde el menor expresa su deseo libre de participar.</p>
 
     <h3>Preguntas frecuentes</h3>
     <div class="faq-list">
@@ -579,7 +594,7 @@
 </footer>
 <!-- BIVEC:FOOTER:END -->
 
-<script src="/shared/bivec-consent-legal.js?v=20261221u2"></script>
+<script src="/shared/bivec-consent-legal.js?v=20261221u3"></script>
 <script>
 var CONSENT_LAWS = {
   EC: { name: "Ecuador", comite: "Comité de Ética de Investigación en Seres Humanos (CEISH)", law: "Ley Orgánica de Protección de Datos Personales (LOPDP, 2021) y lineamientos CEISH del MSP", crisis: "Línea 171 opción 6 (MSP Ecuador) · Emergencias 911" },
@@ -901,6 +916,10 @@ function downloadCustomDocx() {
   document.body.appendChild(a);
   a.click();
   setTimeout(function () { try { a.remove(); } catch(e){} URL.revokeObjectURL(a.href); }, 1500);
+  try {
+    var evp = JSON.stringify({ event: "export_click", tool: "consentimiento-informado-tesis" });
+    if (navigator.sendBeacon) navigator.sendBeacon("https://api.somosbivec.com/api/telemetry/event", new Blob([evp], { type: "text/plain" }));
+  } catch (e) {}
   showConsentMsg("✓ Word editable (.docx) descargado");
 }
 
