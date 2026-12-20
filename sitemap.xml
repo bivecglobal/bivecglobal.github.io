@@ -141,12 +141,18 @@
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/big-five/img/guia-calificar-big-five-excel-spss-55-inversos.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/big-five/seleccion-personal/</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/big-five/img/matriz-big-five-seleccion-personal-rrhh.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/</loc>
@@ -213,12 +219,18 @@
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/phq-gad/img/calificar-phq9-gad7-excel-spss-error-1a4.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/phq-gad/comparativa-escalas/</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/phq-gad/img/comparativa-phq9-bdi-dass21-gad7-bai.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/test-phq-gad-es/recursos.html</loc>
@@ -228,5 +240,35 @@
     <image:image>
       <image:loc>https://somosbivec.com/phq-gad/img/manual-tecnico-phq9-gad7-portada.webp</image:loc>
     </image:image>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/herramientas/consentimiento-informado-tesis/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/herramientas/img/checklist-consentimiento-informado-ceish-latam.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/herramientas/generador-baremos-percentiles/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.92</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/herramientas/img/guia-baremos-percentiles-z-t-estaninos.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/en/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/en/datasets/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
   </url>
 </urlset>

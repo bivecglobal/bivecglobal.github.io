@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Generador de Baremos y Percentiles Online Gratis | BIVEC</title>
+  <meta name="description" content="Crea baremos gratis para tu tesis, TFG o TFM pegando desde Excel: calcula percentiles, puntuaciones Z, T, estaninos y niveles (Stanones o terciles) con tabla APA 7 y descarga CSV." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://somosbivec.com/herramientas/generador-baremos-percentiles/" />
+  <link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/generador-baremos-percentiles/" />
+  <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/generador-baremos-percentiles/" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BIVEC Open Lab" />
+  <meta property="og:title" content="Generador Online de Baremos y Percentiles para Tesis (Z, T, Stanones y APA 7)" />
+  <meta property="og:description" content="Pega tus puntajes desde Excel o SPSS y construye baremos al instante: rangos Bajo/Medio/Alto (Percentiles o Stanones), puntuaciones Z, T, estaninos y exportación para SPSS sin subir datos." />
+  <meta property="og:url" content="https://somosbivec.com/herramientas/generador-baremos-percentiles/" />
+  <meta property="og:image" content="https://somosbivec.com/herramientas/img/guia-baremos-percentiles-z-t-estaninos.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://somosbivec.com/#organization",
+      "name": "BIVEC Open Lab",
+      "url": "https://somosbivec.com/",
+      "sameAs": [
+        "https://github.com/bivecglobal",
+        "https://huggingface.co/bivec-open-lab",
+        "https://zenodo.org/communities/psicometria-abierta",
+        "https://api.somosbivec.com/"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://alexandericastro.github.io/#person",
+      "name": "Jaime Alexander Imbaquingo Castro",
+      "url": "https://somosbivec.com/nosotros/",
+      "sameAs": [
+        "https://orcid.org/0009-0001-3526-946X",
+        "https://scholar.google.com/citations?user=mNEt-mgAAAAJ",
+        "https://alexandericastro.github.io/"
+      ],
+      "affiliation": {
+        "@id": "https://somosbivec.com/#organization"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Generador Online de Baremos, Percentiles, Z, T y Stanones — BIVEC Open Lab",
+      "url": "https://somosbivec.com/herramientas/generador-baremos-percentiles/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "es",
+      "isAccessibleForFree": true,
+      "datePublished": "2026-12-20",
+      "dateModified": "2026-12-20",
+      "author": {
+        "@id": "https://alexandericastro.github.io/#person"
+      },
+      "publisher": {
+        "@id": "https://somosbivec.com/#organization"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "image": {
+        "@id": "https://somosbivec.com/herramientas/generador-baremos-percentiles/#img-baremos"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://somosbivec.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Herramientas", "item": "https://somosbivec.com/herramientas/" },
+        { "@type": "ListItem", "position": 3, "name": "Generador de Baremos y Percentiles", "item": "https://somosbivec.com/herramientas/generador-baremos-percentiles/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cuándo usar percentiles y cuándo usar la Escala de Stanones (Media ± 0,75 DE) para baremar una tesis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usa la Escala de Stanones (a = Media − 0,75×DE y b = Media + 0,75×DE) o puntuaciones Z/T cuando los puntajes de tu muestra siguen una distribución aproximadamente simétrica y normal (asimetría y curtosis cercanas a 0). Si tus datos son asimétricos, ordinales o tienen efecto techo/suelo, usa baremos por percentiles empíricos (terciles P33/P67 o 5 niveles P10/P25/P75/P90), ya que no asumen normalidad."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuántos participantes necesito como mínimo para construir un baremo local en mi tesis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Para baremos descriptivos locales en una tesis de grado suelen emplearse al menos 100 a 200 casos; para baremos normativos estandarizados por sexo o edad con estabilidad en los extremos (P5 y P95), las directrices psicométricas recomiendan entre 300 y 500 participantes por estrato."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo se calcula la Puntuación T y los Estaninos a partir del puntaje directo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Primero se calcula la puntuación típica z = (X − Media) / DE. Luego la puntuación T se obtiene con T = 50 + (10 × z), de modo que la media vale 50 y la desviación estándar vale 10. Los estaninos (1 a 9) dividen la escala normal en 9 bandas de media 5 y desviación estándar 2, donde 1–3 equivale a Bajo, 4–6 a Medio y 7–9 a Alto."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puedo exportar cada caso de mi muestra ya clasificado en Bajo, Medio o Alto para SPSS o Jamovi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. El botón Exportar casos baremados (.csv) descarga una hoja lista para abrir en Excel, SPSS o Jamovi con el puntaje original de cada participante más su Percentil, Z, T, Estanino y Nivel asignado — todo calculado localmente sin subir tus datos a internet."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://somosbivec.com/herramientas/generador-baremos-percentiles/#img-baremos",
+      "name": "Guía visual de Baremos: Percentiles, Puntuaciones Z, T, Estaninos y Stanones",
+      "contentUrl": "https://somosbivec.com/herramientas/img/guia-baremos-percentiles-z-t-estaninos.webp",
+      "url": "https://somosbivec.com/herramientas/img/guia-baremos-percentiles-z-t-estaninos.webp",
+      "encodingFormat": "image/webp",
+      "width": 1200,
+      "height": 1500,
+      "inLanguage": "es",
+      "representativeOfPage": true,
+      "caption": "Equivalencia visual entre percentiles, puntuaciones Z, puntuaciones T (M = 50, DE = 10), estaninos (1–9) y puntos de corte Stanones para baremar encuestas y tesis.",
+      "creator": {
+        "@type": "Organization",
+        "name": "BIVEC Open Lab",
+        "@id": "https://somosbivec.com/#organization",
+        "url": "https://somosbivec.com/"
+      },
+      "creditText": "BIVEC Open Lab",
+      "copyrightNotice": "© 2026 BIVEC Open Lab · CC BY 4.0",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "acquireLicensePage": "https://somosbivec.com/herramientas/generador-baremos-percentiles/"
+    }
+  ]
+}
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+  <!-- BIVEC:CHROME:START -->
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261217p2" />
+  <script src="/shared/bivec-chrome.js?v=20261217p2" defer></script>
+  <!-- BIVEC:CHROME:END -->
+  <style>
+    :root {
+      --bg:#FFFFFF; --subtle:#F8FAFC; --ink:#0F172A; --muted:#475569; --muted-2:#64748B;
+      --brand:#142B47; --brand-hover:#0F2138; --brand-soft:#EEF3F9; --ok:#0F766E; --ok-soft:#ECFDF5;
+      --warn:#92400E; --warn-soft:#FFFBEB; --line:#E2E8F0; --line-strong:#CBD5E1;
+      --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    }
+    *, *::before, *::after { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); -webkit-font-smoothing:antialiased; line-height:1.58; }
+    a { color:inherit; text-decoration:none; }
+    main { max-width:1020px; margin:0 auto; padding:2.8rem 1.25rem 4.75rem; }
+    .eyebrow { display:inline-flex; align-items:center; gap:0.45rem; font-size:0.78rem; font-weight:600; color:var(--brand); background:var(--brand-soft); border:1px solid #D6E2F0; padding:0.28rem 0.78rem; border-radius:999px; margin-bottom:1rem; }
+    h1 { font-size:clamp(1.75rem, 3.6vw, 2.38rem); font-weight:700; letter-spacing:-0.03em; line-height:1.14; margin:0 0 0.7rem; }
+    .lead { font-size:0.98rem; color:var(--muted); max-width:68ch; margin:0 0 1.45rem; }
+    .byline { display:flex; flex-wrap:wrap; align-items:center; gap:0.45rem 0.7rem; font-size:0.78rem; color:var(--muted-2); margin:-0.3rem 0 1rem; }
+    .byline a { color:var(--brand); font-weight:600; text-decoration:underline; text-underline-offset:2px; }
+    .one-liner { background:#F8FAFC; border:1px solid var(--line); border-left:3px solid var(--ok); border-radius:10px; padding:0.72rem 0.95rem; margin:0 0 1.4rem; font-size:0.88rem; color:var(--ink); }
+    .one-liner strong { color:var(--ok); }
+    .grid-2 { display:grid; grid-template-columns:1fr 1.2fr; gap:1.25rem; align-items:start; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:15px; padding:1.35rem; box-shadow:0 1px 2px rgba(15,23,42,0.03); }
+    .card h2 { font-size:1.02rem; font-weight:650; margin:0 0 0.85rem; letter-spacing:-0.015em; }
+    .preset-pills { display:flex; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.85rem; }
+    .preset-pill { border:1px solid var(--line-strong); background:#fff; color:var(--muted); border-radius:999px; padding:0.32rem 0.72rem; font:inherit; font-size:0.77rem; font-weight:600; cursor:pointer; }
+    .preset-pill.active { background:var(--brand); border-color:var(--brand); color:#fff; }
+    .field { margin-bottom:0.85rem; }
+    .field label { display:block; font-size:0.8rem; font-weight:600; color:var(--ink); margin-bottom:0.3rem; }
+    .field input, .field select, .field textarea { width:100%; padding:0.55rem 0.72rem; border:1px solid var(--line-strong); border-radius:9px; font:inherit; font-size:14.5px; color:var(--ink); background:#fff; }
+    .field textarea { min-height:200px; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.84rem; line-height:1.48; resize:vertical; }
+    .mini-guide { font-size:0.76rem; color:var(--muted); background:#EEF3F9; border-radius:8px; padding:0.45rem 0.7rem; margin-bottom:0.5rem; }
+    .kpi-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:0.55rem; margin-bottom:0.85rem; }
+    .kpi { background:var(--subtle); border:1px solid var(--line); border-radius:11px; padding:0.65rem 0.75rem; }
+    .kpi span { display:block; font-size:0.71rem; color:var(--muted-2); }
+    .kpi strong { display:block; font-size:1.15rem; font-weight:700; color:var(--brand); font-variant-numeric:tabular-nums; }
+    .dist-note { font-size:0.8rem; border-radius:9px; padding:0.55rem 0.75rem; margin-bottom:0.9rem; line-height:1.48; }
+    .dist-ok { background:var(--ok-soft); border:1px solid rgba(15,118,110,0.22); color:#134E4A; }
+    .dist-warn { background:var(--warn-soft); border:1px solid rgba(146,64,14,0.22); color:#78350F; }
+    .tbl-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:10px; margin-bottom:0.95rem; max-height:280px; overflow-y:auto; }
+    table { width:100%; border-collapse:collapse; font-size:0.81rem; font-variant-numeric:tabular-nums; }
+    caption { caption-side:top; text-align:left; font-size:0.77rem; font-weight:600; color:var(--muted); padding:0.45rem 0.65rem; background:#fff; border-bottom:1px solid var(--line); }
+    th, td { padding:0.48rem 0.6rem; border-bottom:1px solid var(--line); text-align:left; }
+    th { background:var(--subtle); font-weight:650; color:var(--ink); position:sticky; top:0; }
+    .pill-lv { display:inline-block; padding:0.1rem 0.45rem; border-radius:999px; font-weight:650; font-size:0.71rem; }
+    .lv-low { background:#EEF3F9; color:#142B47; }
+    .lv-mid { background:#ECFDF5; color:#0F766E; }
+    .lv-high { background:#FFFBEB; color:#92400E; }
+    .apa-box { background:var(--subtle); border:1px solid var(--line); border-left:3px solid var(--brand); border-radius:10px; padding:0.85rem 1rem; font-size:0.82rem; color:#1E293B; line-height:1.6; white-space:pre-wrap; margin-bottom:0.8rem; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:0.48rem; align-items:center; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; height:38px; padding:0 0.9rem; border-radius:9px; border:1px solid var(--brand); background:var(--brand); color:#fff; font:inherit; font-size:0.82rem; font-weight:600; cursor:pointer; }
+    .btn:hover { background:var(--brand-hover); }
+    .btn-soft { background:#fff; color:var(--brand); border-color:var(--line-strong); }
+    .btn-soft:hover { background:var(--subtle); border-color:var(--brand); }
+    .st-msg { font-size:0.79rem; color:var(--ok); font-weight:600; }
+    .info-sec { margin-top:2.2rem; padding-top:1.75rem; border-top:1px solid var(--line); }
+    .info-sec h2 { font-size:1.22rem; font-weight:700; letter-spacing:-0.02em; margin:0 0 0.65rem; color:var(--ink); }
+    .info-sec h3 { font-size:0.98rem; font-weight:650; margin:1.35rem 0 0.45rem; color:var(--brand); }
+    .info-sec p, .info-sec li { font-size:0.9rem; color:var(--muted); max-width:78ch; line-height:1.65; }
+    .formula-box { background:var(--subtle); border:1px solid var(--line); border-left:3px solid var(--brand); border-radius:10px; padding:0.85rem 1.05rem; margin:0.85rem 0 1rem; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:0.84rem; color:var(--ink); overflow-x:auto; }
+    .guide-tbl-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:11px; margin:0.9rem 0 1.2rem; background:#fff; }
+    .guide-tbl { width:100%; border-collapse:collapse; font-size:0.84rem; min-width:500px; }
+    .guide-tbl th, .guide-tbl td { padding:0.62rem 0.78rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    .guide-tbl th { background:var(--subtle); color:var(--ink); font-weight:650; }
+    .guide-tbl tr:last-child td { border-bottom:none; }
+    .faq-list { border-top:1px solid var(--line); margin-top:0.85rem; }
+    .faq-list details { border-bottom:1px solid var(--line); }
+    .faq-list summary { list-style:none; cursor:pointer; padding:0.9rem 0; font-size:0.92rem; font-weight:600; color:var(--ink); display:flex; justify-content:space-between; align-items:center; gap:0.75rem; }
+    .faq-list summary::-webkit-details-marker { display:none; }
+    .faq-list summary::after { content:"+"; color:var(--brand); font-family:ui-monospace,monospace; font-size:1.1rem; }
+    .faq-list details[open] summary::after { content:"−"; }
+    .faq-list .faq-a { padding:0 0 0.95rem; font-size:0.88rem; color:var(--muted); line-height:1.64; max-width:74ch; }
+    .cross-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:0.75rem; margin-top:1rem; }
+    .cross-card { display:block; background:var(--subtle); border:1px solid var(--line); border-radius:11px; padding:0.88rem 1rem; transition:border-color 0.14s, background 0.14s; }
+    .cross-card:hover { border-color:var(--brand); background:#fff; }
+    .cross-card strong { display:block; font-size:0.87rem; color:var(--brand); margin-bottom:0.2rem; }
+    .cross-card span { display:block; font-size:0.79rem; color:var(--muted); line-height:1.45; }
+    @media (max-width:860px) { .grid-2 { grid-template-columns:1fr; } .kpi-grid { grid-template-columns:repeat(2, 1fr); } .cross-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<!-- BIVEC:HEADER:START -->
+<header id="siteHeader" class="bvc-hdr">
+  <div class="bvc-hdr-in">
+    <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio"><span class="bvc-brand-p">BIVEC</span><span class="bvc-brand-a">Open Lab</span></a>
+    <nav class="bvc-nav" aria-label="Navegación principal">
+      <div class="bvc-nav-item" data-dd="tests">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTests">Tests <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdTests" class="bvc-dd bvc-dd-wide" role="region" aria-label="Tests y documentación">
+          <div class="bvc-dd-col">
+            <div class="bvc-dd-label">Tests validados</div>
+            <a class="bvc-dd-a" href="/evaluacion/"><strong>Ver catálogo completo</strong><span>Comparativa, modalidades y acceso directo</span></a>
+            <a class="bvc-dd-a" href="/big-five/"><strong>Test Big Five (BF-ES)</strong><span>Personalidad · 120 ítems · 30 facetas</span></a>
+            <a class="bvc-dd-a" href="/phq-gad/"><strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong><span>Tamizaje clínico combinado · 16 ítems · RCI</span></a>
+            <a class="bvc-dd-a" href="/phq-9/"><strong>Test PHQ-9 (Depresión)</strong><span>9 ítems · baremos en español</span></a>
+            <a class="bvc-dd-a" href="/gad-7/"><strong>Test GAD-7 (Ansiedad)</strong><span>7 ítems · severidad y seguimiento</span></a>
+          </div>
+          <div class="bvc-dd-col">
+            <div class="bvc-dd-label">Manuales y API</div>
+            <a class="bvc-dd-a" href="/test-big-five-es/recursos.html"><strong>Manual y recursos Big Five</strong><span>PDF, baremos, Excel, SPSS, R y Python</span></a>
+            <a class="bvc-dd-a" href="/test-phq-gad-es/recursos.html"><strong>Manual y recursos PHQ-9 / GAD-7</strong><span>PDF, baremos, Excel, SPSS, R y Python</span></a>
+            <a class="bvc-dd-a" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer"><strong>API REST y Remote MCP ↗</strong><span>OpenAPI 3.1, FHIR R4 y herramientas para IA</span></a>
+            <a class="bvc-dd-a" href="/llms.txt"><strong>Índice para IA (llms.txt)</strong><span>Referencia verificada de instrumentos</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="bvc-nav-item" data-dd="herramientas">
+        <button type="button" class="bvc-nav-trigger is-active" aria-expanded="false" aria-controls="bvcDdTools">Herramientas <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdTools" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Herramientas gratuitas">
+          <a class="bvc-dd-a" href="/herramientas/"><strong>Todas las herramientas</strong><span>Utilidades 100 % gratuitas en tu navegador</span></a>
+          <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/"><strong>Tamaño de muestra (APA 7)</strong><span>Fórmula de Cochran + ajuste por pérdida</span></a>
+          <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>Calculadora V de Aiken (IC 95 %)</strong><span>Validez por jueces expertos + ficha Word</span></a>
+          <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega (α / ω)</strong><span>Detector de ítems inversos + tabla APA 7</span></a>
+          <a class="bvc-dd-a is-active" aria-current="page" href="/herramientas/generador-baremos-percentiles/"><strong>Generador de Baremos y Percentiles</strong><span>Percentiles, Z, T, Estaninos y niveles</span></a>
+          <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento Informado (Word/PDF)</strong><span>Formato CEISH / IRB por país (0 PII)</span></a>
+          <a class="bvc-dd-a" href="/herramientas/calculadora-rci-cambio-clinico/"><strong>Calculadora RCI (Evolución clínica)</strong><span>Cambio fiable T1→T2 para PHQ-9 y GAD-7</span></a>
+        </div>
+      </div>
+      <a class="bvc-nav-link" href="/tesis/">Para tesis</a>
+      <a class="bvc-nav-link" href="/instituciones/#planes">Planes</a>
+      <div class="bvc-nav-item" data-dd="comunidad">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdComm">Comunidad <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdComm" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Comunidad y transparencia">
+          <a class="bvc-dd-a" href="/colaborar/"><strong>Colaborar y Auditor gratuito <span class="bvc-pill-tag">Nuevo</span></strong><span>Calcula α, ω y limpia tu Excel para tu tesis</span></a>
+          <a class="bvc-dd-a" href="/impacto/"><strong>Impacto abierto</strong><span>Registro en vivo de uso y adopciones</span></a>
+          <a class="bvc-dd-a" href="/nosotros/"><strong>Acerca de nosotros</strong><span>Misión, autoría y estándares éticos</span></a>
+          <a class="bvc-dd-a" href="/privacidad/"><strong>Privacidad</strong><span>Sin datos personales y leyes LatAm</span></a>
+        </div>
+      </div>
+    </nav>
+    <div class="bvc-actions">
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/">Iniciar sesión</a>
+      <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="bvcMobDrawer">
+        <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
+  <nav class="bvc-mob-list" aria-label="Navegación móvil">
+    <details class="bvc-mob-acc">
+      <summary>Tests validados <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <div class="bvc-mob-acc-body">
+        <a class="bvc-mob-a" href="/evaluacion/">Catálogo completo</a>
+        <a class="bvc-mob-a" href="/big-five/">Test Big Five (BF-ES)</a>
+        <a class="bvc-mob-a" href="/phq-gad/">Depresión y Ansiedad (PHQ-9 / GAD-7)</a>
+      </div>
+    </details>
+    <details class="bvc-mob-acc" name="bvc-mob">
+      <summary>Herramientas gratis <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <div class="bvc-mob-acc-body">
+        <a class="bvc-mob-a" href="/herramientas/">Ver todas las herramientas</a>
+        <a class="bvc-mob-a" href="/herramientas/tamano-muestral-tesis/">Tamaño de muestra (APA 7)</a>
+        <a class="bvc-mob-a" href="/herramientas/v-de-aiken/">V de Aiken (Jueces · IC 95 %)</a>
+        <a class="bvc-mob-a" href="/herramientas/alfa-cronbach-omega/">Alfa de Cronbach y Omega</a>
+        <a class="bvc-mob-a" href="/herramientas/generador-baremos-percentiles/">Generador de Baremos y Percentiles</a>
+        <a class="bvc-mob-a" href="/herramientas/consentimiento-informado-tesis/">Consentimiento Informado (Word/PDF)</a>
+        <a class="bvc-mob-a is-active" aria-current="page" href="/herramientas/generador-baremos-percentiles/">Generador de Baremos y Percentiles</a>
+        <a class="bvc-mob-a" href="/herramientas/consentimiento-informado-tesis/">Consentimiento Informado (Word/PDF)</a>
+        <a class="bvc-mob-a" href="/herramientas/calculadora-rci-cambio-clinico/">Cambio Fiable (RCI clínico)</a>
+      </div>
+    </details>
+    <a class="bvc-mob-a" href="/tesis/">Para tesis</a>
+    <a class="bvc-mob-a" href="/instituciones/#planes">Planes</a>
+    <details class="bvc-mob-acc">
+      <summary>Más recursos <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <div class="bvc-mob-acc-body">
+        <a class="bvc-mob-a" href="/test-big-five-es/recursos.html">Manual Big Five (PDF, SPSS y R)</a>
+        <a class="bvc-mob-a" href="/test-phq-gad-es/recursos.html">Manual PHQ-9 / GAD-7 (PDF y R)</a>
+        <a class="bvc-mob-a" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">API REST y Remote MCP ↗</a>
+        <a class="bvc-mob-a" href="/impacto/">Impacto abierto</a>
+        <a class="bvc-mob-a" href="/nosotros/">Acerca de nosotros</a>
+        <a class="bvc-mob-a" href="/privacidad/">Privacidad</a>
+      </div>
+    </details>
+  </nav>
+</div>
+<div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
+<!-- BIVEC:HEADER:END -->
+
+<main>
+  <span class="eyebrow">Baremo local para tesis · Percentiles, Z, T, Estaninos y Stanones · 0 PII</span>
+  <h1>Generador Online de Baremos y Percentiles para Tesis, TFG y TFM</h1>
+  <div class="byline">
+    <span>Elaborado por <a href="/nosotros/" style="color:#0F172A;font-weight:700;text-decoration:underline;text-underline-offset:2px;">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer">ORCID 0009-0001-3526-946X</a> · BIVEC Open Lab)</span>
+    <span aria-hidden="true">·</span>
+    <time datetime="2026-12-20">Actualizado: 20 dic 2026</time>
+  </div>
+  <p class="lead">Pega la columna de puntajes totales de tu encuesta desde Excel, Google Sheets o SPSS y obtén al instante tus <strong>rangos de niveles (Bajo / Medio / Alto o 5 categorías)</strong>, la tabla completa de <strong>Percentiles, Puntuaciones Z, Puntuaciones T (M = 50, DE = 10) y Estaninos (1–9)</strong>, el diagnóstico de normalidad y la exportación lista en CSV y formato APA 7 — válido para tesis, TFG, TFM y trabajos de grado en <strong>Psicología, Enfermería, Medicina, Educación y Administración</strong>.</p>
+  <div class="one-liner"><strong>En 1 frase:</strong> Convierte los puntajes crudos de tu escala o cuestionario en un baremo formal listo para tu capítulo de Resultados (y descarga tu base caso por caso ya clasificada para SPSS).</div>
+
+  <div class="grid-2">
+    <section class="card" aria-label="Entrada de puntajes para baremar">
+      <h2>1. Pega los puntajes totales desde Excel</h2>
+
+      <div class="field">
+        <label for="bVarName">Nombre de la variable o escala</label>
+        <input id="bVarName" type="text" value="Clima Organizacional (Puntaje total)" oninput="calcNorms()" />
+      </div>
+
+      <div class="field" style="margin-bottom:0.65rem;">
+        <label>Método de categorización de niveles</label>
+        <div class="preset-pills" id="bMethodPills">
+          <button type="button" class="preset-pill active" onclick="setNormMethod('terciles',this)">Percentiles (Bajo / Medio / Alto)</button>
+          <button type="button" class="preset-pill" onclick="setNormMethod('stanones',this)">Stanones (M ± 0,75 DE)</button>
+          <button type="button" class="preset-pill" onclick="setNormMethod('five',this)">5 niveles (P10·P25·P75·P90)</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="bScores">Columna de puntajes (1 participante por fila, o separados por comas)</label>
+        <div class="mini-guide"><strong>Formato:</strong> copia la columna <code>Total</code> de Excel/SPSS y pégala aquí. Si la primera fila tiene título (p. ej., <code>Puntaje</code>), se omite automáticamente.</div>
+        <textarea id="bScores" oninput="calcNorms()" spellcheck="false">Puntaje_Total
+42
+45
+48
+50
+51
+53
+54
+55
+56
+56
+57
+58
+58
+59
+60
+60
+61
+62
+62
+63
+64
+64
+65
+66
+67
+68
+70
+72
+75
+79</textarea>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-soft" onclick="loadNormSample()">Cargar muestra de ejemplo (n = 30)</button>
+        <button type="button" class="btn btn-soft" onclick="document.getElementById('bScores').value='';calcNorms()">Limpiar</button>
+      </div>
+    </section>
+
+    <section class="card" aria-label="Resultados de baremos y percentiles">
+      <h2>2. Baremos, cortes de nivel y exportación</h2>
+
+      <div class="kpi-grid">
+        <div class="kpi"><span>Muestra (n)</span><strong id="kN">—</strong></div>
+        <div class="kpi"><span>Media (DE)</span><strong id="kMean">—</strong></div>
+        <div class="kpi"><span>Mediana (RIC)</span><strong id="kMed">—</strong></div>
+        <div class="kpi"><span>Asimetría (g₁)</span><strong id="kSkew">—</strong></div>
+      </div>
+
+      <div id="distNote" class="dist-note dist-ok"></div>
+
+      <div class="tbl-wrap" style="max-height:200px;">
+        <table>
+          <caption>Tabla 1. Puntos de corte y distribución de niveles en tu muestra</caption>
+          <thead><tr><th scope="col">Nivel</th><th scope="col">Rango de puntaje</th><th scope="col">Frecuencia (n)</th><th scope="col">Porcentaje (%)</th></tr></thead>
+          <tbody id="cutBody"></tbody>
+        </table>
+      </div>
+
+      <div class="tbl-wrap">
+        <table>
+          <caption>Tabla 2. Baremo completo por puntaje directo (Percentil, Z, T y Estanino)</caption>
+          <thead><tr><th scope="col">Puntaje (X)</th><th scope="col">Percentil (Pc)</th><th scope="col">Z</th><th scope="col">T (50+10z)</th><th scope="col">Estanino</th><th scope="col">Nivel</th></tr></thead>
+          <tbody id="normBody"></tbody>
+        </table>
+      </div>
+
+      <div id="apaNormOut" class="apa-box"></div>
+
+      <div class="btn-row">
+        <button type="button" class="btn" onclick="copyNormApa()">Copiar texto APA 7</button>
+        <button type="button" class="btn btn-soft" onclick="copyNormTsv()">Copiar baremo (Word/Excel)</button>
+        <button type="button" class="btn btn-soft" onclick="downloadNormTableCsv()">Descargar baremo (.csv) ↓</button>
+        <button type="button" class="btn btn-soft" onclick="downloadScoredCasesCsv()">Descargar casos clasificados (.csv) ↓</button>
+        <span id="bStatus" class="st-msg" role="status"></span>
+      </div>
+    </section>
+  </div>
+
+  <article class="info-sec">
+    <figure style="margin:1.35rem 0 1.75rem;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:16px;padding:1rem;text-align:center;">
+      <img src="/herramientas/img/guia-baremos-percentiles-z-t-estaninos.webp" width="1200" height="1500" loading="eager" decoding="async" alt="Infografía de equivalencia entre percentiles, puntuaciones Z, puntuaciones T, estaninos del 1 al 9 y puntos de corte Stanones para baremar encuestas y tesis" style="width:100%;max-width:540px;height:auto;border-radius:10px;border:1px solid #E2E8F0;display:block;margin:0 auto;" />
+      <figcaption style="margin-top:0.7rem;font-size:0.82rem;color:#475569;max-width:66ch;margin-left:auto;margin-right:auto;">Guía visual de referencia: equivalencia entre <strong>Percentiles, Puntuaciones Z, Puntuaciones T, Estaninos y Escala de Stanones (M ± 0,75 DE)</strong> para interpretar puntajes en tesis y psicometría.</figcaption>
+    </figure>
+
+    <h2>Cómo crear baremos en tu tesis: Percentiles vs. Escala de Stanones vs. Puntuaciones T</h2>
+    <p>Un <strong>baremo</strong> traduce un puntaje crudo (por ejemplo, 58 puntos en una encuesta de clima laboral o ansiedad) en una posición interpretable respecto a un grupo de referencia. En tesis universitarias de Latinoamérica y España predominan tres sistemas:</p>
+
+    <div class="formula-box">Z = (X − M) / DE &nbsp;&nbsp;|&nbsp;&nbsp; T = 50 + 10·Z &nbsp;&nbsp;|&nbsp;&nbsp; Stanones: a = M − 0,75·DE , b = M + 0,75·DE</div>
+
+    <div class="guide-tbl-wrap">
+      <table class="guide-tbl">
+        <caption>Comparativa práctica: qué método de baremación elegir según la distribución de tus datos</caption>
+        <thead><tr><th scope="col">Método</th><th scope="col">Regla de corte</th><th scope="col">Cuándo usarlo</th><th scope="col">Fórmula en Excel</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Percentiles (Terciles)</strong></td><td>Bajo ≤ P33 · Medio P34–P66 · Alto ≥ P67</td><td>Datos asimétricos, escalas Likert ordinales o cuando falla Shapiro-Wilk/Kolmogorov-Smirnov.</td><td><code>=PERCENTIL.INC(A2:A200;0.333)</code></td></tr>
+          <tr><td><strong>Escala de Stanones</strong></td><td>Bajo &lt; M − 0,75·DE · Medio · Alto &gt; M + 0,75·DE</td><td>Distribuciones aproximadamente normales (<code>|g₁| ≤ 1</code>) en tesis con 3 niveles (Bajo/Medio/Alto).</td><td><code>=PROMEDIO(A2:A200)-0.75*DESVEST.M(A2:A200)</code></td></tr>
+          <tr><td><strong>5 Niveles (Percentiles)</strong></td><td>Muy bajo ≤ P10 · Bajo P25 · Medio · Alto P75 · Muy alto ≥ P90</td><td>Informes psicométricos detallados, educación y evaluación clínica o laboral.</td><td><code>=PERCENTIL.INC(A2:A200;0.90)</code></td></tr>
+          <tr><td><strong>Puntuaciones T y Estaninos</strong></td><td>T (M = 50, DE = 10) · Estanino (1 a 9)</td><td>Comparar varias dimensiones con distinto número de ítems en una misma escala común.</td><td><code>=50+10*NORMALIZACION(A2;M;DE)</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Preguntas frecuentes</h3>
+    <div class="faq-list">
+      <details>
+        <summary>¿Cuándo usar percentiles y cuándo usar la Escala de Stanones (M ± 0,75 DE)?</summary>
+        <div class="faq-a">Usa <strong>Stanones</strong> solo cuando tus puntajes sean aproximadamente simétricos (asimetría entre −1 y +1). Si los datos están muy sesgados (por ejemplo, muchos puntajes cercanos a cero en escalas clínicas), usa <strong>Percentiles</strong> porque no dependen de la normalidad.</div>
+      </details>
+      <details>
+        <summary>¿Cómo se calcula el percentil empírico de cada puntaje?</summary>
+        <div class="faq-a">Esta calculadora aplica el rango percentil clásico en psicometría (<em>mid-rank</em>): <code>Pc = ((F_inferior + 0,5 × f_exacta) / n) × 100</code>, que evita sesgar hacia arriba o hacia abajo cuando muchos participantes obtienen exactamente el mismo puntaje.</div>
+      </details>
+      <details>
+        <summary>¿Cómo paso estos niveles a SPSS o Jamovi para hacer tablas cruzadas o Chi-cuadrado?</summary>
+        <div class="faq-a">Haz clic en <strong>Descargar casos clasificados (.csv)</strong>: obtendrás el archivo en el mismo orden exacto en que pegaste tus puntajes, con columnas listas (<code>Percentil</code>, <code>Z</code>, <code>T</code>, <code>Estanino</code> y <code>Nivel</code>) para importar directo a SPSS, Jamovi, R o Excel.</div>
+      </details>
+      <details>
+        <summary>¿Los datos de mi muestra se envían a internet?</summary>
+        <div class="faq-a">No. Todo el cálculo estadístico y la generación de archivos CSV ocurren 100 % en la memoria local de tu navegador (arquitectura 0 PII).</div>
+      </details>
+    </div>
+
+    <h3>Siguiente paso en tu metodología de tesis</h3>
+    <div class="cross-grid">
+      <a class="cross-card" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega (ω)</strong><span>Comprueba la confiabilidad de tu escala antes de construir los baremos.</span></a>
+      <a class="cross-card" href="/herramientas/v-de-aiken/"><strong>V de Aiken + Ficha Word jueces</strong><span>Valida el contenido de tus ítems con IC 95 % y tabla APA 7.</span></a>
+      <a class="cross-card" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento Informado (Word/PDF)</strong><span>Genera tu acta ética CEISH/CIEI/IRB por país en 60 segundos.</span></a>
+    </div>
+  </article>
+</main>
+
+<!-- BIVEC:FOOTER:START -->
+<footer class="bvc-ftr">
+  <div class="bvc-ftr-in">
+    <div class="bvc-ftr-grid">
+      <div class="bvc-ftr-about">
+        <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio"><span class="bvc-brand-p">BIVEC</span><span class="bvc-brand-a">Open Lab</span></a>
+        <p>Psicometría abierta, validada y privada en español para Latinoamérica y España.</p>
+        <a class="bvc-ftr-mail" href="mailto:somosbivec@gmail.com">somosbivec@gmail.com</a>
+      </div>
+      <div class="bvc-ftr-col">
+        <h4>Tests</h4>
+        <a href="/evaluacion/">Catálogo de tests</a>
+        <a href="/big-five/">Big Five (BF-ES)</a>
+        <a href="/phq-gad/">PHQ-9 y GAD-7</a>
+        <a href="/phq-9/">Test PHQ-9 (Depresión)</a>
+        <a href="/gad-7/">Test GAD-7 (Ansiedad)</a>
+      </div>
+      <div class="bvc-ftr-col">
+        <h4>Manuales y API</h4>
+        <a href="/test-big-five-es/recursos.html">Manual Big Five (BF-ES)</a>
+        <a href="/test-phq-gad-es/recursos.html">Manual PHQ-9 / GAD-7</a>
+        <a href="/tesis/">Matriz para tesis</a>
+        <a href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">API REST y MCP ↗</a>
+        <a href="/llms.txt">Índice para IA (llms.txt)</a>
+        <a href="/en/" hreflang="en">English &amp; Open Datasets (EN)</a>
+      </div>
+      <div class="bvc-ftr-col">
+        <h4>Plataforma</h4>
+        <a href="/app/">Mi cuenta</a>
+        <a href="/herramientas/">Herramientas gratis</a>
+        <a href="/instituciones/#planes">Planes y capacidades</a>
+        <a href="/colaborar/">Auditor Excel y colaborar</a>
+        <a href="/impacto/">Impacto abierto</a>
+      </div>
+      <div class="bvc-ftr-col">
+        <h4>Laboratorio</h4>
+        <a href="/nosotros/">Acerca de nosotros</a>
+        <a href="/privacidad/">Privacidad</a>
+        <a href="/terminos/">Términos y reembolsos</a>
+        <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://zenodo.org/communities/psicometria-abierta" target="_blank" rel="noopener noreferrer">Zenodo ↗</a>
+        <a href="https://huggingface.co/bivec-open-lab" target="_blank" rel="noopener noreferrer">Hugging Face ↗</a>
+      </div>
+    </div>
+    <div class="bvc-ftr-bot">
+      <span>© 2026 BIVEC Open Lab · Ciencia abierta</span>
+      <span>Sin datos personales · Licencias CC BY / MIT según instrumento · AERA / APA / NCME e ITC</span>
+    </div>
+  </div>
+</footer>
+<!-- BIVEC:FOOTER:END -->
+
+<script>
+var _normMethod = "terciles";
+var _lastNormState = null;
+
+function fmt2(n) { return Number(n).toFixed(2).replace(".", ","); }
+function fmt1(n) { return Number(n).toFixed(1).replace(".", ","); }
+
+function setNormMethod(m, btn) {
+  _normMethod = m;
+  document.querySelectorAll("#bMethodPills .preset-pill").forEach(function (b) {
+    b.classList.toggle("active", b === btn);
+  });
+  calcNorms();
+}
+
+function loadNormSample() {
+  document.getElementById("bVarName").value = "Clima Organizacional (Puntaje total)";
+  document.getElementById("bScores").value = "Puntaje_Total\n42\n45\n48\n50\n51\n53\n54\n55\n56\n56\n57\n58\n58\n59\n60\n60\n61\n62\n62\n63\n64\n64\n65\n66\n67\n68\n70\n72\n75\n79";
+  calcNorms();
+}
+
+function parseScores(raw) {
+  var tokens = String(raw || "").split(/[\r\n\t;]+/);
+  var vals = [];
+  tokens.forEach(function (tok) {
+    var trimmed = tok.trim();
+    if (!trimmed) return;
+    if (trimmed.indexOf(",") >= 0 && trimmed.split(",").length > 2) {
+      trimmed.split(",").forEach(function (sub) {
+        var n = parseFloat(sub.trim());
+        if (Number.isFinite(n)) vals.push(n);
+      });
+      return;
+    }
+    var cleaned = trimmed.replace(",", ".");
+    if (/^-?\d+(?:\.\d+)?$/.test(cleaned)) {
+      var n = parseFloat(cleaned);
+      if (Number.isFinite(n)) vals.push(n);
+    }
+  });
+  return vals;
+}
+
+function quantileInc(sorted, p) {
+  var n = sorted.length;
+  if (n === 0) return NaN;
+  if (n === 1) return sorted[0];
+  var pos = p * (n - 1);
+  var lo = Math.floor(pos);
+  var hi = Math.ceil(pos);
+  if (lo === hi) return sorted[lo];
+  return sorted[lo] + (pos - lo) * (sorted[hi] - sorted[lo]);
+}
+
+function stanineFromZ(z) {
+  if (z < -1.75) return 1;
+  if (z < -1.25) return 2;
+  if (z < -0.75) return 3;
+  if (z < -0.25) return 4;
+  if (z < 0.25) return 5;
+  if (z < 0.75) return 6;
+  if (z < 1.25) return 7;
+  if (z < 1.75) return 8;
+  return 9;
+}
+
+function computeNormsCore(vals, method) {
+  var n = vals.length;
+  var sorted = vals.slice().sort(function (a, b) { return a - b; });
+  var mean = vals.reduce(function (a, b) { return a + b; }, 0) / n;
+  var variance = n > 1 ? vals.reduce(function (a, x) { return a + (x - mean) * (x - mean); }, 0) / (n - 1) : 0;
+  var sd = Math.sqrt(variance);
+  var q25 = quantileInc(sorted, 0.25);
+  var med = quantileInc(sorted, 0.50);
+  var q75 = quantileInc(sorted, 0.75);
+  var iqr = q75 - q25;
+
+  var skew = 0;
+  if (n >= 3 && sd > 0) {
+    var m3 = vals.reduce(function (a, x) { return a + Math.pow((x - mean) / sd, 3); }, 0);
+    skew = (n / ((n - 1) * (n - 2))) * m3;
+  }
+
+  var p10 = quantileInc(sorted, 0.10);
+  var p25 = q25;
+  var p33 = quantileInc(sorted, 1 / 3);
+  var p67 = quantileInc(sorted, 2 / 3);
+  var p75 = q75;
+  var p90 = quantileInc(sorted, 0.90);
+  var stA = mean - 0.75 * sd;
+  var stB = mean + 0.75 * sd;
+
+  function classify(x) {
+    if (method === "stanones") {
+      if (x < stA) return { label: "Bajo", cls: "lv-low" };
+      if (x <= stB) return { label: "Medio", cls: "lv-mid" };
+      return { label: "Alto", cls: "lv-high" };
+    }
+    if (method === "five") {
+      if (x <= p10) return { label: "Muy bajo", cls: "lv-low" };
+      if (x <= p25) return { label: "Bajo", cls: "lv-low" };
+      if (x <= p75) return { label: "Medio", cls: "lv-mid" };
+      if (x <= p90) return { label: "Alto", cls: "lv-high" };
+      return { label: "Muy alto", cls: "lv-high" };
+    }
+    if (x <= p33) return { label: "Bajo", cls: "lv-low" };
+    if (x <= p67) return { label: "Medio", cls: "lv-mid" };
+    return { label: "Alto", cls: "lv-high" };
+  }
+
+  // Unique sorted scores with mid-rank percentile
+  var freq = {};
+  sorted.forEach(function (x) {
+    var k = String(x);
+    freq[k] = (freq[k] || 0) + 1;
+  });
+  var unique = Object.keys(freq).map(Number).sort(function (a, b) { return a - b; });
+  var cumBelow = 0;
+  var normRows = [];
+  var lookup = {};
+  unique.forEach(function (x) {
+    var f = freq[String(x)];
+    var pc = ((cumBelow + 0.5 * f) / n) * 100;
+    cumBelow += f;
+    var z = sd > 0 ? (x - mean) / sd : 0;
+    var tScore = 50 + 10 * z;
+    var stanine = stanineFromZ(z);
+    var lv = classify(x);
+    var row = { x: x, freq: f, pc: pc, z: z, t: tScore, stanine: stanine, level: lv.label, cls: lv.cls };
+    normRows.push(row);
+    lookup[String(x)] = row;
+  });
+
+  // Cut summaries
+  var levelOrder = method === "five"
+    ? ["Muy bajo", "Bajo", "Medio", "Alto", "Muy alto"]
+    : ["Bajo", "Medio", "Alto"];
+  var cuts = levelOrder.map(function (lvName) {
+    var matching = vals.filter(function (x) { return classify(x).label === lvName; });
+    var count = matching.length;
+    var pct = (count / n) * 100;
+    var rangeTxt = "—";
+    if (method === "stanones") {
+      if (lvName === "Bajo") rangeTxt = "< " + fmt2(stA);
+      else if (lvName === "Medio") rangeTxt = fmt2(stA) + " a " + fmt2(stB);
+      else rangeTxt = "> " + fmt2(stB);
+    } else if (method === "five") {
+      if (lvName === "Muy bajo") rangeTxt = "≤ " + fmt2(p10) + " (≤ P10)";
+      else if (lvName === "Bajo") rangeTxt = "> " + fmt2(p10) + " a " + fmt2(p25) + " (P11–P25)";
+      else if (lvName === "Medio") rangeTxt = "> " + fmt2(p25) + " a " + fmt2(p75) + " (P26–P75)";
+      else if (lvName === "Alto") rangeTxt = "> " + fmt2(p75) + " a " + fmt2(p90) + " (P76–P90)";
+      else rangeTxt = "> " + fmt2(p90) + " (> P90)";
+    } else {
+      if (lvName === "Bajo") rangeTxt = "≤ " + fmt2(p33) + " (≤ P33)";
+      else if (lvName === "Medio") rangeTxt = "> " + fmt2(p33) + " a " + fmt2(p67) + " (P34–P67)";
+      else rangeTxt = "> " + fmt2(p67) + " (> P67)";
+    }
+    return { level: lvName, range: rangeTxt, count: count, pct: pct };
+  });
+
+  return { n: n, mean: mean, sd: sd, med: med, iqr: iqr, skew: skew, min: sorted[0], max: sorted[n - 1], stA: stA, stB: stB, p33: p33, p67: p67, normRows: normRows, cuts: cuts, lookup: lookup, vals: vals };
+}
+
+function calcNorms() {
+  var vals = parseScores(document.getElementById("bScores").value);
+  var varName = (document.getElementById("bVarName").value || "").trim() || "la escala evaluada";
+  if (vals.length < 5) {
+    document.getElementById("kN").textContent = String(vals.length);
+    document.getElementById("kMean").textContent = "—";
+    document.getElementById("kMed").textContent = "—";
+    document.getElementById("kSkew").textContent = "—";
+    document.getElementById("distNote").textContent = "Pega al menos 5 puntajes numéricos para construir el baremo.";
+    document.getElementById("cutBody").innerHTML = '<tr><td colspan="4" style="color:#64748B;">Esperando al menos 5 puntajes...</td></tr>';
+    document.getElementById("normBody").innerHTML = '<tr><td colspan="6" style="color:#64748B;">Esperando datos...</td></tr>';
+    document.getElementById("apaNormOut").textContent = "";
+    _lastNormState = null;
+    return;
+  }
+
+  var st = computeNormsCore(vals, _normMethod);
+  st.varName = varName;
+  st.method = _normMethod;
+  _lastNormState = st;
+
+  document.getElementById("kN").textContent = String(st.n);
+  document.getElementById("kMean").textContent = fmt2(st.mean) + " (" + fmt2(st.sd) + ")";
+  document.getElementById("kMed").textContent = fmt1(st.med) + " (" + fmt1(st.iqr) + ")";
+  document.getElementById("kSkew").textContent = fmt2(st.skew);
+
+  var noteEl = document.getElementById("distNote");
+  if (Math.abs(st.skew) <= 1.0) {
+    noteEl.className = "dist-note dist-ok";
+    noteEl.textContent = "Distribución aproximadamente simétrica (|g₁| = " + fmt2(Math.abs(st.skew)) + " ≤ 1,00): tanto los Percentiles como la Escala de Stanones (M ± 0,75 DE) y las Puntuaciones T son metodológicamente apropiados.";
+  } else {
+    noteEl.className = "dist-note dist-warn";
+    noteEl.textContent = "Distribución asimétrica detectada (g₁ = " + fmt2(st.skew) + "): se recomienda preferir los baremos por Percentiles (Terciles o 5 niveles) en lugar de Stanones paramétricos.";
+  }
+
+  document.getElementById("cutBody").innerHTML = st.cuts.map(function (c) {
+    return "<tr><td><strong>" + c.level + "</strong></td><td>" + c.range + "</td><td>" + c.count + "</td><td>" + fmt1(c.pct) + " %</td></tr>";
+  }).join("");
+
+  document.getElementById("normBody").innerHTML = st.normRows.map(function (r) {
+    return "<tr><td><strong>" + r.x + "</strong></td><td>" + fmt1(r.pc) + "</td><td>" + fmt2(r.z) + "</td><td>" + fmt1(r.t) + "</td><td>" + r.stanine + "</td><td><span class=\"pill-lv " + r.cls + "\">" + r.level + "</span></td></tr>";
+  }).join("");
+
+  var methodDesc = _normMethod === "stanones"
+    ? "la Escala de Stanones (M ± 0,75 DE; cortes a = " + fmt2(st.stA) + " y b = " + fmt2(st.stB) + ")"
+    : _normMethod === "five"
+    ? "percentiles empíricos en cinco categorías normativas (P10, P25, P75 y P90)"
+    : "percentiles empíricos por terciles (P33 = " + fmt2(st.p33) + " y P67 = " + fmt2(st.p67) + ")";
+
+  var distSummary = st.cuts.map(function (c) {
+    return c.level + " (" + c.count + "; " + fmt1(c.pct) + " %)";
+  }).join(", ");
+
+  var apa = "Baremación y niveles de " + varName + " (APA 7)\n"
+    + "Con el fin de establecer niveles interpretativos para " + varName + " (n = " + st.n + "; M = " + fmt2(st.mean) + ", DE = " + fmt2(st.sd) + "; Me = " + fmt1(st.med) + ", RIC = " + fmt1(st.iqr) + "; rango observado = " + st.min + "–" + st.max + "; g₁ = " + fmt2(st.skew) + "), se construyó un baremo local mediante " + methodDesc + " empleando la herramienta abierta de BIVEC Open Lab (https://somosbivec.com/herramientas/generador-baremos-percentiles/). "
+    + "La distribución de participantes por categorías fue la siguiente: " + distSummary + ".";
+  document.getElementById("apaNormOut").textContent = apa;
+}
+
+function showBStatus(msg) {
+  var el = document.getElementById("bStatus");
+  el.textContent = msg;
+  setTimeout(function () { el.textContent = ""; }, 2500);
+}
+
+function copyNormApa() {
+  var txt = document.getElementById("apaNormOut").textContent;
+  if (txt && navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(function () { showBStatus("✓ Texto APA 7 copiado"); });
+  }
+}
+
+function copyNormTsv() {
+  if (!_lastNormState) return;
+  var tsv = "Puntaje\tPercentil\tZ\tT\tEstanino\tNivel\n"
+    + _lastNormState.normRows.map(function (r) {
+      return [r.x, fmt1(r.pc), fmt2(r.z), fmt1(r.t), r.stanine, r.level].join("\t");
+    }).join("\n");
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(tsv).then(function () { showBStatus("✓ Baremo copiado para Word/Excel"); });
+  }
+}
+
+function triggerCsv(filename, lines) {
+  var blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+}
+
+function downloadNormTableCsv() {
+  if (!_lastNormState) return;
+  var lines = ["Puntaje_Directo,Frecuencia,Percentil,Puntuacion_Z,Puntuacion_T,Estanino,Nivel"];
+  _lastNormState.normRows.forEach(function (r) {
+    lines.push([r.x, r.freq, r.pc.toFixed(2), r.z.toFixed(3), r.t.toFixed(2), r.stanine, '"' + r.level + '"'].join(","));
+  });
+  triggerCsv("Baremo_Tabla_BIVEC.csv", lines);
+  showBStatus("✓ Tabla de baremo (.csv) descargada");
+}
+
+function downloadScoredCasesCsv() {
+  if (!_lastNormState) return;
+  var lines = ["Caso,Puntaje_Directo,Percentil,Puntuacion_Z,Puntuacion_T,Estanino,Nivel"];
+  _lastNormState.vals.forEach(function (x, i) {
+    var r = _lastNormState.lookup[String(x)];
+    lines.push([i + 1, x, r.pc.toFixed(2), r.z.toFixed(3), r.t.toFixed(2), r.stanine, '"' + r.level + '"'].join(","));
+  });
+  triggerCsv("Casos_Baremados_SPSS_BIVEC.csv", lines);
+  showBStatus("✓ Casos clasificados (.csv) descargados");
+}
+
+calcNorms();
+</script>
+</body>
+</html>

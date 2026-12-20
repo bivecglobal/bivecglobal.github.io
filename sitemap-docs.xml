@@ -50,4 +50,13 @@
     <loc>https://somosbivec.com/test-phq-gad-es/archivos/open_norms_es.csv</loc>
     <lastmod>2026-12-18</lastmod>
   </url>
+  <!-- Tier 3b: Plantillas Académicas Editables en Word (.docx) -->
+  <url>
+    <loc>https://somosbivec.com/herramientas/archivos/BIVEC_Ficha_Juicio_Expertos_V_Aiken_APA7.docx</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/herramientas/archivos/BIVEC_Plantilla_Consentimiento_Informado_CEISH_Tesis.docx</loc>
+    <lastmod>2026-12-20</lastmod>
+  </url>
 </urlset>
