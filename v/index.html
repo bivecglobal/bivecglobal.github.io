@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Verificador Oficial de Constancias (0 PII) | BIVEC</title>
-  <meta name="description" content="Verifica al instante la autenticidad de códigos de estudio, sellos QR, firmas criptográficas ECDSA P-256 y archivos Excel/CSV de BIVEC Open Lab sin exponer datos personales." />
+  <meta name="description" content="Verifica al instante la autenticidad de códigos de estudio, sellos QR y constancias emitidas por BIVEC Open Lab en los 21 países hispanohablantes y España, sin datos personales." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://somosbivec.com/v/" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
@@ -21,7 +21,7 @@
       },
       {
         "@type": "WebApplication",
-        "name": "Verificador Oficial de Constancias y Datos — BIVEC Open Lab",
+        "name": "Verificador Oficial de Constancias — BIVEC Open Lab",
         "url": "https://somosbivec.com/v/",
         "applicationCategory": "UtilityApplication",
         "operatingSystem": "Web",
@@ -39,108 +39,150 @@
   <!-- BIVEC:CHROME:START -->
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261217p2" />
   <script src="/shared/bivec-chrome.js?v=20261217p2" defer></script>
+  <script src="/shared/bivec-consent-legal.js?v=20261220v4"></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
-      --bg:#FFFFFF; --subtle:#F4F7FA; --ink:#1B2430; --muted:#5C6878; --muted-2:#64748B;
-      --navy:#1E3A5F; --navy-dark:#102033; --teal:#0F766E;
+      --bg:#FFFFFF; --subtle:#F8FAFC; --ink:#1B2430; --ink-deep:#102033;
+      --navy:#1E3A5F; --slate:#475569; --micro:#64748B; --teal:#0F766E;
       --ok:#0F5132; --ok-soft:#EEF6F4; --ok-line:#B7DFD4;
       --err:#991B1B; --err-soft:#FEF2F2; --err-line:#FECACA;
-      --line:#DAE1EA; --line-strong:#CBD5E1;
+      --rule-strong:#CBD5E1; --rule-soft:#E2E8F0;
       --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
       --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
     }
     *,*::before,*::after{box-sizing:border-box}
-    body{margin:0;font-family:var(--font);color:var(--ink);background:var(--subtle);line-height:1.58;-webkit-font-smoothing:antialiased}
+    body{margin:0;font-family:var(--font);color:var(--ink);background:#F1F5F9;line-height:1.58;-webkit-font-smoothing:antialiased}
     main{max-width:860px;margin:0 auto;padding:2rem 1rem 3.5rem}
 
-    /* Institutional Verification Dossier Card (Exact Big Five editorial DNA) */
-    .dossier{background:#fff;border:1px solid var(--line);border-top:4px solid var(--navy);border-radius:12px;box-shadow:0 10px 30px rgba(16,32,51,.05);overflow:hidden;margin-bottom:1.15rem}
+    /* Swiss Architectural Verification Dossier (0 tentative icons, hairline precision) */
+    .dossier{background:#fff;border:1px solid var(--rule-strong);border-top:3px solid var(--ink-deep);border-radius:4px;box-shadow:0 8px 26px rgba(16,32,51,.05);overflow:hidden;margin-bottom:1.1rem}
     .dossier.state-ok{border-top-color:var(--ok)}
     .dossier.state-err{border-top-color:var(--err)}
 
-    .dos-top-bar{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.75rem 1.5rem;background:#FAFBFD;border-bottom:1px solid var(--line);font-size:.73rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);flex-wrap:wrap}
-    .dos-top-brand{display:inline-flex;align-items:center;gap:.5rem;color:var(--navy)}
+    .dos-top-bar{display:flex;align-items:center;justify-content:space-between;gap:.65rem;padding:.65rem 1.5rem;background:#FAFBFD;border-bottom:1px solid var(--rule-soft);min-height:42px}
+    .dos-wm{display:inline-flex;align-items:center;gap:.55rem;white-space:nowrap}
+    .dos-wm strong{font-weight:800;font-size:.86rem;letter-spacing:-.02em;color:var(--ink-deep)}
+    .dos-wm-pipe{width:1px;height:13px;background:var(--rule-strong);display:inline-block}
+    .dos-wm span{font-weight:600;font-size:.69rem;letter-spacing:.15em;color:var(--slate);text-transform:uppercase}
+    .dos-top-r{font-size:.68rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--micro);white-space:nowrap}
     .dos-body{padding:1.5rem 1.65rem 1.65rem}
 
-    /* Hero Seal + Status Block */
-    .seal-hero{display:flex;align-items:center;gap:1.35rem;padding-bottom:1.35rem;border-bottom:1.5px solid var(--line);margin-bottom:1.3rem}
-    .seal-svg-wrap{flex-shrink:0;width:104px;height:104px;display:flex;align-items:center;justify-content:center}
-    .seal-copy{min-width:0;flex:1}
-    .seal-kicker{display:inline-flex;align-items:center;gap:.4rem;font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:.24rem .62rem;border-radius:5px;margin-bottom:.45rem}
-    .seal-kicker.ok{background:var(--ok-soft);color:var(--ok);border:1px solid var(--ok-line)}
-    .seal-kicker.err{background:var(--err-soft);color:var(--err);border:1px solid var(--err-line)}
-    .seal-kicker.idle{background:var(--subtle);color:var(--navy);border:1px solid var(--line)}
-    .seal-dot{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block}
-    .dos-title{margin:0 0 .35rem;font-size:1.42rem;font-weight:800;letter-spacing:-.02em;color:var(--navy);line-height:1.2}
-    .dossier.state-ok .dos-title{color:var(--ok)}
+    /* Editorial Hero + Right-Anchored Architectural Double-Rule Seal */
+    .seal-hero{display:grid;grid-template-columns:minmax(0,1fr) 236px;gap:1.5rem;align-items:start;padding-bottom:1.35rem;border-bottom:1.5px solid var(--rule-strong);margin-bottom:1.35rem}
+    .seal-copy{min-width:0}
+    .seal-kicker{display:inline-flex;align-items:center;gap:.45rem;font-size:.71rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin-bottom:.42rem;color:var(--navy)}
+    .seal-kicker.ok{color:var(--ok)}
+    .seal-kicker.err{color:var(--err)}
+    .seal-sq{width:7px;height:7px;background:currentColor;display:inline-block;flex-shrink:0}
+    .dos-title{margin:0 0 .38rem;font-size:1.48rem;font-weight:800;letter-spacing:-.022em;color:var(--ink-deep);line-height:1.18}
     .dossier.state-err .dos-title{color:var(--err)}
-    .dos-sub{margin:0;font-size:.88rem;color:var(--muted);line-height:1.52}
-    .seal-codes{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.75rem}
-    .code-chip{display:inline-flex;align-items:center;gap:.35rem;background:var(--subtle);border:1px solid var(--line);border-radius:6px;padding:.25rem .6rem;font-family:var(--mono);font-size:.78rem;color:var(--navy);font-weight:700;word-break:break-all}
-    .code-chip span{font-family:var(--font);font-weight:600;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.03em}
+    .dos-sub{margin:0;font-size:.88rem;color:var(--slate);line-height:1.55;max-width:56ch}
 
-    /* 4-Tile Executive Metrics Strip */
-    .kpi-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;margin-bottom:1.35rem}
-    .kpi-tile{background:#FAFBFD;border:1px solid var(--line);border-top:3px solid var(--navy);border-radius:8px;padding:.72rem .8rem}
-    .kpi-tile.ok{border-top-color:var(--teal)}
-    .kpi-lbl{font-size:.67rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
-    .kpi-val{font-size:1.15rem;font-weight:800;color:var(--navy);line-height:1.18;font-variant-numeric:tabular-nums}
-    .kpi-note{font-size:.73rem;color:var(--muted);margin-top:.2rem;line-height:1.3}
+    /* Hairline Identifier Strip (replaces rounded web filter chips) */
+    .id-strip{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.1rem;margin-top:.95rem;padding:.55rem .85rem;background:var(--subtle);border-top:1px solid var(--rule-soft);border-bottom:1px solid var(--rule-soft)}
+    .id-item{display:inline-flex;align-items:baseline;gap:.38rem;font-family:var(--mono);font-size:.79rem;font-weight:700;color:var(--ink-deep);word-break:break-all}
+    .id-item span{font-family:var(--font);font-size:.66rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--micro)}
+    .id-item.ok{color:var(--ok)}
 
-    /* Registry Table (Big Five DNA) */
-    .sec-h{font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--navy);margin:0 0 .55rem;padding-bottom:.3rem;border-bottom:1px solid var(--line)}
-    .reg-tbl{width:100%;border-collapse:collapse;font-size:.86rem;margin-bottom:1.15rem}
+    /* SWISS ARCHITECTURAL DOUBLE-RULE NOTARIAL SEAL (Desktop 236px · Mobile 48px bar) */
+    .bvc-arch-stamp{background:#fff;border:2px solid var(--navy);padding:4px;border-radius:0;width:100%;user-select:none}
+    .bvc-arch-stamp.is-ok{border-color:var(--ok)}
+    .bvc-arch-stamp.is-err{border-color:var(--err)}
+    .bvc-arch-inner{border:1px solid rgba(30,58,95,.42);text-align:center}
+    .bvc-arch-stamp.is-ok .bvc-arch-inner{border-color:rgba(15,81,50,.42)}
+    .bvc-arch-stamp.is-err .bvc-arch-inner{border-color:rgba(153,27,27,.42)}
+    .bvc-arch-hdr{background:var(--navy);color:#fff;font-size:.62rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:.34rem .4rem;line-height:1.1}
+    .bvc-arch-stamp.is-ok .bvc-arch-hdr{background:var(--ok)}
+    .bvc-arch-stamp.is-err .bvc-arch-hdr{background:var(--err)}
+    .bvc-arch-body{padding:.62rem .55rem .58rem}
+    .bvc-arch-verdict{font-size:1.05rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--navy);line-height:1.15}
+    .bvc-arch-stamp.is-ok .bvc-arch-verdict{color:var(--ok)}
+    .bvc-arch-stamp.is-err .bvc-arch-verdict{color:var(--err)}
+    .bvc-arch-sub{font-family:var(--mono);font-size:.63rem;font-weight:700;color:var(--teal);margin-top:.22rem}
+    .bvc-arch-stamp.is-err .bvc-arch-sub{color:var(--err)}
+    .bvc-arch-rule{height:1px;background:rgba(16,32,51,.16);margin:.48rem .4rem}
+    .bvc-arch-meta{font-family:var(--mono);font-size:.64rem;line-height:1.45;color:var(--ink-deep);font-weight:700;word-break:break-all}
+    .bvc-arch-meta span{display:block;font-weight:500;color:var(--slate)}
+
+    /* Hairline Architectural KPI Ledger (replaces 4 SaaS cards) */
+    .kpi-ledger{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#FAFBFD;border-top:2px solid var(--ink-deep);border-bottom:1px solid var(--rule-strong);margin-bottom:1.4rem}
+    .kpi-cell{padding:.75rem .85rem;border-right:1px solid var(--rule-soft)}
+    .kpi-cell:last-child{border-right:none}
+    .kpi-lbl{font-size:.65rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--micro);margin-bottom:.25rem}
+    .kpi-val{font-size:1.14rem;font-weight:800;color:var(--ink-deep);line-height:1.18;font-variant-numeric:tabular-nums}
+    .kpi-cell.ok .kpi-val{color:var(--ok)}
+    .kpi-note{font-size:.72rem;color:var(--slate);margin-top:.2rem;line-height:1.3}
+
+    /* Open APA 7 / Swiss Verified Registry Table */
+    .sec-h{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-deep);margin:0 0 .5rem}
+    .reg-tbl{width:100%;border-collapse:collapse;font-size:.86rem;margin-bottom:1.15rem;border-top:1.5px solid var(--ink-deep);border-bottom:1.5px solid var(--ink-deep);font-variant-numeric:tabular-nums}
     .reg-tbl tr:nth-child(even) td{background:#FAFBFD}
-    .reg-tbl td{padding:.62rem .65rem;border-bottom:1px solid #E6EBF1;vertical-align:top;word-break:break-word}
-    .reg-tbl td:first-child{color:var(--muted);width:38%;font-weight:600}
-    .reg-tbl code{font-family:var(--mono);font-size:.78rem;background:#EEF2F7;color:var(--navy);padding:.12rem .38rem;border-radius:4px;word-break:break-all}
+    .reg-tbl td{padding:.62rem .6rem;border-bottom:1px solid var(--rule-soft);vertical-align:top;word-break:break-word}
+    .reg-tbl tr:last-child td{border-bottom:none}
+    .reg-tbl td:first-child{color:var(--micro);width:36%;font-weight:600;font-size:.78rem}
+    .reg-tbl code{font-family:var(--mono);font-size:.77rem;background:var(--subtle);border:1px solid var(--rule-soft);color:var(--ink-deep);padding:.1rem .36rem;border-radius:3px;word-break:break-all}
 
-    .privacy-callout{background:var(--subtle);border:1px solid var(--line);border-left:3.5px solid var(--navy);border-radius:6px;padding:.85rem 1rem;font-size:.8rem;color:var(--muted);line-height:1.55;margin-bottom:1.1rem}
-    .privacy-callout strong{color:var(--ink)}
+    .privacy-callout{background:var(--subtle);border:1px solid var(--rule-soft);border-left:3.5px solid var(--ink-deep);padding:.85rem 1rem;font-size:.8rem;color:var(--slate);line-height:1.55;margin-bottom:1.15rem}
+    .privacy-callout strong{color:var(--ink-deep)}
 
     /* Clean Non-Overlapping Action Buttons */
     .act-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:42px;padding:.58rem .95rem;border-radius:8px;border:1px solid var(--navy);background:var(--navy);color:#fff;font:inherit;font-size:.84rem;font-weight:600;cursor:pointer;text-decoration:none;text-align:center;line-height:1.25;transition:background .14s,border-color .14s}
-    .btn:hover{background:var(--navy-dark)}
-    .btn-soft{background:#fff;color:var(--navy);border-color:var(--line-strong)}
-    .btn-soft:hover{background:var(--subtle);border-color:var(--navy)}
-    .btn-full{grid-column:1 / -1}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:42px;padding:.58rem .95rem;border-radius:6px;border:1px solid var(--ink-deep);background:var(--ink-deep);color:#fff;font:inherit;font-size:.84rem;font-weight:600;cursor:pointer;text-decoration:none;text-align:center;line-height:1.25;transition:background .14s,border-color .14s}
+    .btn:hover{background:var(--navy);border-color:var(--navy)}
+    .btn-soft{background:#fff;color:var(--ink-deep);border-color:var(--rule-strong)}
+    .btn-soft:hover{background:var(--subtle);border-color:var(--ink-deep)}
 
-    /* Manual lookup & SHA-256 panels */
-    .tool-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1.2rem 1.35rem;margin-bottom:1rem}
-    .tool-card summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:.75rem;font-weight:700;font-size:.92rem;color:var(--navy)}
+    /* Manual Lookup & Local SHA-256 Accordions */
+    .tool-card{background:#fff;border:1px solid var(--rule-strong);border-radius:4px;padding:1.05rem 1.3rem;margin-bottom:.9rem}
+    .tool-card summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:.75rem;font-weight:700;font-size:.88rem;color:var(--ink-deep)}
     .tool-card summary::-webkit-details-marker{display:none}
-    .tool-card summary::after{content:"+";font-family:var(--mono);font-size:1.15rem;color:var(--navy)}
+    .tool-card summary::after{content:"+";font-family:var(--mono);font-size:1.1rem;color:var(--navy)}
     .tool-card[open] summary::after{content:"−"}
-    .tool-body{margin-top:.85rem;padding-top:.85rem;border-top:1px solid #EEF2F7}
+    .tool-body{margin-top:.85rem;padding-top:.85rem;border-top:1px solid var(--rule-soft)}
     .input-row{display:flex;gap:.55rem;flex-wrap:wrap}
-    .input-row input{flex:1 1 240px;min-width:0;min-height:42px;padding:.55rem .8rem;border:1px solid var(--line-strong);border-radius:8px;font:inherit;font-size:.85rem;color:var(--ink);background:#fff}
-    .input-row input:focus{outline:2px solid var(--navy);outline-offset:1px}
-    .drop-zone{border:2px dashed var(--line-strong);border-radius:10px;padding:1.25rem 1rem;text-align:center;background:#FAFBFD;cursor:pointer;transition:border-color .15s,background .15s}
-    .drop-zone.over,.drop-zone:hover{border-color:var(--navy);background:#EEF3F9}
-    .hash-res{margin-top:.85rem;padding:.8rem .95rem;background:var(--subtle);border:1px solid var(--line);border-radius:8px;font-size:.82rem;word-break:break-all}
+    .input-row input{flex:1 1 240px;min-width:0;min-height:42px;padding:.55rem .8rem;border:1px solid var(--rule-strong);border-radius:6px;font:inherit;font-size:.85rem;color:var(--ink);background:#fff}
+    .input-row input:focus{outline:2px solid var(--ink-deep);outline-offset:1px}
+    .drop-zone{border:1.5px dashed var(--rule-strong);border-radius:6px;padding:1.2rem 1rem;text-align:center;background:#FAFBFD;cursor:pointer;transition:border-color .15s,background .15s}
+    .drop-zone.over,.drop-zone:hover{border-color:var(--ink-deep);background:#EEF3F9}
+    .hash-res{margin-top:.85rem;padding:.8rem .95rem;background:var(--subtle);border:1px solid var(--rule-soft);border-radius:4px;font-size:.82rem;word-break:break-all}
 
-    /* Juror / Faculty Institutional Box */
-    .juror-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1.25rem 1.4rem;margin-top:1rem}
-    .juror-card h2{margin:0 0 .35rem;font-size:1rem;font-weight:700;color:var(--navy)}
-    .juror-card p{margin:0 0 .9rem;font-size:.85rem;color:var(--muted);line-height:1.52}
+    .juror-card{background:#fff;border:1px solid var(--rule-strong);border-radius:4px;padding:1.2rem 1.4rem;margin-top:.95rem}
+    .juror-card h2{margin:0 0 .35rem;font-size:.98rem;font-weight:700;color:var(--ink-deep)}
+    .juror-card p{margin:0 0 .9rem;font-size:.84rem;color:var(--slate);line-height:1.52}
     .juror-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}
 
     @media(max-width:720px){
-      .kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .kpi-ledger{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .kpi-cell:nth-child(2){border-right:none}
+      .kpi-cell:nth-child(1),.kpi-cell:nth-child(2){border-bottom:1px solid var(--rule-soft)}
       .juror-btns{grid-template-columns:1fr}
     }
-    @media(max-width:560px){
-      main{padding:1.15rem .75rem 2.5rem}
-      .dos-top-bar{padding:.65rem 1rem}
-      .dos-body{padding:1.1rem 1rem 1.2rem}
-      .seal-hero{flex-direction:column;align-items:flex-start;gap:.85rem}
-      .seal-svg-wrap{width:82px;height:82px}
+    @media(max-width:640px){
+      main{padding:1rem .7rem 2.5rem}
+      .dos-top-bar{padding:.55rem .9rem;flex-wrap:wrap;gap:.2rem .55rem}
+      .dos-top-r{font-size:.61rem;letter-spacing:.04em;white-space:normal}
+      .dos-body{padding:1rem .95rem 1.15rem}
+      .seal-hero{grid-template-columns:1fr;gap:.85rem;padding-bottom:1rem;margin-bottom:1rem}
+      /* Compact 54px horizontal double-rule stamp band on 390px smartphones! */
+      .bvc-arch-stamp{order:-1;padding:3px}
+      .bvc-arch-inner{display:flex;align-items:stretch;text-align:left}
+      .bvc-arch-hdr{display:none}
+      .bvc-arch-body{display:flex;align-items:center;gap:.65rem;padding:0;width:100%}
+      .bvc-arch-verdict{background:var(--navy);color:#fff !important;font-size:.7rem;letter-spacing:.10em;padding:.65rem .72rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;white-space:nowrap}
+      .bvc-arch-stamp.is-ok .bvc-arch-verdict{background:var(--ok)}
+      .bvc-arch-stamp.is-err .bvc-arch-verdict{background:var(--err)}
+      .bvc-arch-mob-meta{padding:.38rem .55rem .38rem 0;min-width:0;flex:1}
+      .bvc-arch-sub{margin:0;font-size:.62rem;color:var(--ink-deep)}
+      .bvc-arch-rule{display:none}
+      .bvc-arch-meta{font-size:.63rem;color:var(--slate);font-weight:600;margin-top:.14rem;line-height:1.38;word-break:normal}
+      .bvc-arch-meta span{display:block}
       .dos-title{font-size:1.18rem}
-      .reg-tbl td{display:block;width:100% !important;padding:.35rem .5rem}
-      .reg-tbl td:first-child{border-bottom:none;padding-bottom:.1rem;font-size:.76rem;text-transform:uppercase;letter-spacing:.03em}
-      .reg-tbl td:last-child{padding-top:.1rem;padding-bottom:.6rem}
+      .kpi-cell{padding:.62rem .7rem}
+      .kpi-val{font-size:1.02rem}
+      .reg-tbl td{display:block;width:100% !important;padding:.32rem .45rem}
+      .reg-tbl td:first-child{border-bottom:none;padding-bottom:.05rem;font-size:.7rem;text-transform:uppercase;letter-spacing:.04em}
+      .reg-tbl td:last-child{padding-top:.08rem;padding-bottom:.55rem}
       .act-grid{grid-template-columns:1fr}
       .input-row .btn{width:100%}
     }
@@ -343,89 +385,79 @@
 <!-- BIVEC:HEADER:END -->
 
 <main>
-  <!-- MAIN INSTITUTIONAL VERIFICATION DOSSIER -->
+  <!-- MAIN SWISS INSTITUTIONAL VERIFICATION DOSSIER -->
   <section id="dossierCard" class="dossier" aria-live="polite" aria-label="Resultado de verificación oficial">
     <div class="dos-top-bar">
-      <span class="dos-top-brand">
-        <svg width="20" height="20" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect width="32" height="32" rx="7" fill="#102033"/>
-          <path d="M9.5 22.5L16 9.5L22.5 22.5" stroke="#FAF9F6" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M12.2 18.2H19.8" stroke="#0F766E" stroke-width="2.1" stroke-linecap="round"/>
-          <circle cx="16" cy="9.5" r="2.6" fill="#0F766E"/>
-          <circle cx="9.5" cy="22.5" r="2.2" fill="#FAF9F6"/>
-          <circle cx="22.5" cy="22.5" r="2.2" fill="#6C94B5"/>
-        </svg>
-        BIVEC Open Lab · Registro Público de Verificación
-      </span>
-      <span id="dosTopRight">Estándar ECDSA P-256 · 0 PII</span>
+      <span class="dos-wm"><strong>BIVEC</strong><i class="dos-wm-pipe" aria-hidden="true"></i><span>OPEN LAB</span></span>
+      <span id="dosTopRight" class="dos-top-r">ECDSA P-256 · SIN DATOS PERSONALES</span>
     </div>
 
     <div class="dos-body">
       <div class="seal-hero">
-        <div id="sealIconHost" class="seal-svg-wrap" aria-hidden="true"></div>
         <div class="seal-copy">
-          <div id="certKicker" class="seal-kicker idle"><span class="seal-dot"></span> Portal Oficial de Verificación</div>
-          <h1 id="certHeadline" class="dos-title">Verificador Oficial de Constancias y Datos</h1>
-          <p id="certLead" class="dos-sub">Comprueba la autenticidad de cualquier código de estudio, QR de anexo o constancia criptográfica emitida por BIVEC Open Lab — sin crear cuenta y sin exponer datos personales.</p>
-          <div id="sealCodes" class="seal-codes"></div>
+          <div id="certKicker" class="seal-kicker"><span class="seal-sq"></span> Registro Público de Verificación</div>
+          <h1 id="certHeadline" class="dos-title">Verificador Oficial de Constancias</h1>
+          <p id="certLead" class="dos-sub">Comprueba la autenticidad de cualquier código de estudio, QR de anexo o constancia emitida por BIVEC Open Lab — sin crear cuenta y sin exponer datos personales.</p>
+          <div id="sealCodes"></div>
         </div>
+        <div id="sealStampHost"></div>
       </div>
 
       <!-- Direct lookup box shown prominently ONLY when arriving without QR/token -->
       <div id="directLookupWrap" class="no-print" style="margin-bottom:1.15rem;">
-        <label for="manualTokenInput" style="display:block;font-size:.82rem;font-weight:700;color:var(--navy);margin-bottom:.4rem;">Ingresa un código de estudio (ej. EST-2026-EC), enlace QR o firma digital:</label>
+        <label for="manualTokenInput" style="display:block;font-size:.82rem;font-weight:700;color:var(--ink-deep);margin-bottom:.4rem;">Ingresa un código de estudio (ej. EST-2026-01), enlace QR o firma digital:</label>
         <div class="input-row">
-          <input id="manualTokenInput" type="text" placeholder="Ej.: EST-2026-EC  ó  https://somosbivec.com/v/#..." aria-label="Código de estudio o enlace firmado" />
+          <input id="manualTokenInput" type="text" placeholder="Ej.: EST-2026-01  ó  https://somosbivec.com/v/#..." aria-label="Código de estudio o enlace firmado" />
           <button type="button" class="btn" onclick="verifyManualInput()">Verificar ahora</button>
         </div>
       </div>
 
-      <!-- Dynamic Verified KPIs & Official Registry Table -->
+      <!-- Dynamic Hairline KPI Ledger & Open APA 7 Registry Table -->
       <div id="kpiStripHost"></div>
       <div id="certDetails"></div>
 
       <div id="verifiedActions" class="act-grid no-print" style="display:none;">
         <button type="button" class="btn" onclick="window.print()">Imprimir / Guardar respaldo PDF</button>
-        <button type="button" class="btn btn-soft" id="copyMinutesBtn" onclick="copyTribunalSummary()">Copiar resumen para acta del tribunal</button>
+        <button type="button" class="btn btn-soft" id="copyMinutesBtn" onclick="copyTribunalSummary()">Copiar resumen de verificación</button>
       </div>
     </div>
   </section>
 
-  <!-- Secondary Manual Lookup (shown collapsed when a valid record is ALREADY displayed!) -->
+  <!-- Secondary Manual Lookup (collapsed when a valid record is displayed) -->
   <details id="altLookupBox" class="tool-card no-print" style="display:none;">
     <summary>Verificar otro código de estudio o enlace firmado</summary>
     <div class="tool-body">
       <div class="input-row">
-        <input id="altTokenInput" type="text" placeholder="Pega otro código (ej. EST-2026-EC) o enlace somosbivec.com/v/..." aria-label="Otro código o enlace de verificación" />
+        <input id="altTokenInput" type="text" placeholder="Ej.: EST-2026-01  ó  enlace somosbivec.com/v/..." aria-label="Otro código o enlace de verificación" />
         <button type="button" class="btn" onclick="verifyAltInput()">Comprobar</button>
       </div>
     </div>
   </details>
 
-  <!-- Local Bit-by-Bit SHA-256 File Integrity Verifier -->
-  <details id="shaToolBox" class="tool-card no-print" open>
-    <summary>Comprobar integridad bit a bit de un archivo Excel / CSV (SHA-256 local)</summary>
+  <!-- Local Bit-by-Bit SHA-256 File Integrity Verifier (collapsed by default on verified dossier!) -->
+  <details id="shaToolBox" class="tool-card no-print">
+    <summary>Comprobar huella criptográfica (SHA-256 local) de un archivo recibido</summary>
     <div class="tool-body">
-      <p style="margin:0 0 .8rem;font-size:.84rem;color:var(--muted);line-height:1.52;">Arrastra el archivo <code>.xlsx</code> o <code>.csv</code> entregado por el investigador para calcular su huella SHA-256 <strong>100 % dentro de tu navegador</strong> (el archivo nunca sale de tu dispositivo) y confirmar que no fue alterado.</p>
+      <p style="margin:0 0 .8rem;font-size:.83rem;color:var(--slate);line-height:1.52;">Arrastra un archivo (<code>.csv</code>, <code>.xlsx</code>, <code>.pdf</code>) para calcular su huella SHA-256 exacta <strong>100 % dentro de tu navegador</strong> (el archivo nunca se sube a ningún servidor) y compararla contra una huella de archivo de referencia.</p>
       <div id="fileDrop" class="drop-zone" onclick="document.getElementById('fileInput').click()">
-        <strong style="color:var(--navy);font-size:.88rem;">Toca o arrastra aquí un archivo (.xlsx, .csv, .pdf, .docx)</strong>
-        <div style="font-size:.77rem;color:var(--muted);margin-top:.25rem;">Cálculo criptográfico local vía Web Crypto API · 0 subida a servidor</div>
+        <strong style="color:var(--ink-deep);font-size:.86rem;">Toca o arrastra aquí un archivo para calcular su SHA-256 local</strong>
+        <div style="font-size:.76rem;color:var(--micro);margin-top:.25rem;">Procesamiento local vía Web Crypto API · Sin subida a servidor</div>
         <input id="fileInput" type="file" hidden />
       </div>
       <div id="hashOut" class="hash-res" style="display:none;"></div>
       <div class="input-row" style="margin-top:.75rem;">
-        <input id="expectedHash" type="text" placeholder="Opcional: pega aquí la huella SHA-256 de referencia para comparar" aria-label="Huella SHA-256 de referencia" oninput="compareHash()" />
+        <input id="expectedHash" type="text" placeholder="Opcional: pega aquí la huella SHA-256 de archivo de referencia" aria-label="Huella SHA-256 de referencia" oninput="compareHash()" />
       </div>
     </div>
   </details>
 
-  <!-- Faculty / Thesis Jury Institutional Conversion Panel -->
+  <!-- Faculty / Thesis Jury Institutional Panel -->
   <section class="juror-card no-print" aria-label="Información para docentes y tribunales">
-    <h2>¿Eres docente, director de tesis o miembro de un tribunal?</h2>
-    <p>BIVEC Open Lab ofrece tests psicométricos validados en español (Big Five BF-ES, PHQ-9, GAD-7) con anexos verificables, y calculadoras estadísticas APA 7 gratuitas listas en 30 segundos — sin convenios previos ni captura de datos personales.</p>
+    <h2>¿Eres docente, director de tesis o profesional evaluador?</h2>
+    <p>BIVEC Open Lab ofrece tests psicológicos validados en español (Big Five BF-ES, PHQ-9, GAD-7) con constancias verificables para los 21 países hispanohablantes y España, más calculadoras estadísticas APA 7 gratuitas listas en 30 segundos.</p>
     <div class="juror-btns">
-      <a class="btn" href="/evaluacion/">Aplicar tests gratis a mis estudiantes →</a>
-      <a class="btn btn-soft" href="/herramientas/">Usar calculadoras APA 7 →</a>
+      <a class="btn" href="/evaluacion/">Aplicar tests gratis →</a>
+      <a class="btn btn-soft" href="/herramientas/">Calculadoras APA 7 →</a>
       <a class="btn btn-soft" href="/permanencia/">Llave pública y permanencia →</a>
     </div>
   </section>
@@ -512,52 +544,19 @@
     "gad7-es-1.0": "Escala de Ansiedad GAD-7 (v1.0)"
   };
 
-  var JUR_NAMES = {
-    EC: "Ecuador · LOPDP (2021) y lineamientos CEISH-MSP",
-    CO: "Colombia · Ley 1581 de 2012 y Res. 8430 de 1993",
-    MX: "México · LFPDPPP (2025 · SABG) y Reglamento LGS",
-    PE: "Perú · Ley N.° 29733 y lineamientos CIEI",
-    CL: "Chile · Ley N.° 21.719 (vigencia oct. 2027) y Ley 20.120",
-    AR: "Argentina · Ley N.° 25.326 y Res. 1480/2011",
-    ES: "España · RGPD (UE 2016/679) y LOPDGDD",
-    INT: "Marco Internacional · Declaración de Helsinki / CIOMS / ITC"
+  var SHORT_INST = {
+    "bf-es-1.3": "Big Five (BF-ES)",
+    "phq-gad-es-1.0": "PHQ-9 + GAD-7",
+    "phq8-gad7-es-1.0": "PHQ-8 + GAD-7",
+    "phq9-es-1.0": "PHQ-9",
+    "gad7-es-1.0": "GAD-7"
   };
 
-  /* Precision Swiss-style inline SVG Institutional Seals (0 cost, Razor-sharp Retina) */
-  function buildSealSvg(mode) {
-    var outer = mode === "ok" ? "#0F5132" : (mode === "err" ? "#991B1B" : "#1E3A5F");
-    var fill = mode === "ok" ? "#EEF6F4" : (mode === "err" ? "#FEF2F2" : "#F4F7FA");
-    var ticks = "";
-    for (var i = 0; i < 36; i++) {
-      var a = (i * Math.PI * 2) / 36;
-      var r1 = 44, r2 = (i % 3 === 0) ? 39 : 41.5;
-      ticks += '<line x1="' + (52 + Math.cos(a) * r1).toFixed(1) + '" y1="' + (52 + Math.sin(a) * r1).toFixed(1) +
-        '" x2="' + (52 + Math.cos(a) * r2).toFixed(1) + '" y2="' + (52 + Math.sin(a) * r2).toFixed(1) +
-        '" stroke="' + outer + '" stroke-opacity="0.32" stroke-width="' + (i % 3 === 0 ? "1.3" : "0.8") + '"/>';
+  function getCountryInfo(code) {
+    if (window.BivecConsent && window.BivecConsent.getCountry) {
+      return window.BivecConsent.getCountry(code);
     }
-    var centerGlyph = "";
-    if (mode === "ok") {
-      centerGlyph =
-        '<path d="M52 24 L70 31 V49 C70 62 62 71.5 52 76 C42 71.5 34 62 34 49 V31 Z" fill="#FFFFFF" stroke="' + outer + '" stroke-width="2.2"/>' +
-        '<path d="M43 50.5 L49.5 57 L62 43.5" fill="none" stroke="#0F766E" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>';
-    } else if (mode === "err") {
-      centerGlyph =
-        '<path d="M52 24 L70 31 V49 C70 62 62 71.5 52 76 C42 71.5 34 62 34 49 V31 Z" fill="#FFFFFF" stroke="' + outer + '" stroke-width="2.2"/>' +
-        '<path d="M44 43 L60 59 M60 43 L44 59" fill="none" stroke="#991B1B" stroke-width="3.4" stroke-linecap="round"/>';
-    } else {
-      centerGlyph =
-        '<path d="M52 24 L70 31 V49 C70 62 62 71.5 52 76 C42 71.5 34 62 34 49 V31 Z" fill="#FFFFFF" stroke="' + outer + '" stroke-width="2"/>' +
-        '<path d="M43 59 L52 39 L61 59" fill="none" stroke="#1E3A5F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' +
-        '<path d="M46.5 52.5 H57.5" stroke="#0F766E" stroke-width="2.5" stroke-linecap="round"/>' +
-        '<circle cx="52" cy="39" r="2.8" fill="#0F766E"/>';
-    }
-    return '<svg viewBox="0 0 104 104" width="100%" height="100%" role="img" aria-label="Sello institucional BIVEC">' +
-      '<circle cx="52" cy="52" r="49" fill="' + fill + '" stroke="' + outer + '" stroke-width="2" stroke-opacity="0.45"/>' +
-      '<circle cx="52" cy="52" r="44.5" fill="none" stroke="' + outer + '" stroke-width="1" stroke-opacity="0.35"/>' +
-      ticks +
-      '<circle cx="52" cy="52" r="36" fill="none" stroke="' + outer + '" stroke-width="1" stroke-opacity="0.25"/>' +
-      centerGlyph +
-      '</svg>';
+    return { code: code || "INT", name: "Internacional / Multi-país", committeeAcronym: "Comité de Ética / IRB", shortLaw: "Declaración de Helsinki, CIOMS/OMS e ITC" };
   }
 
   function esc(s) {
@@ -586,37 +585,64 @@
     catch (e) { return "—"; }
   }
 
+  /* Swiss Architectural Double-Rule Stamp (100% pure CSS/HTML, zero SVG clipart, 1:1 with PNG/PDF!) */
+  function buildOfficialStampHtml(mode, cfg) {
+    cfg = cfg || {};
+    var cls = mode === "ok" ? "is-ok" : (mode === "err" ? "is-err" : "");
+    var verdict = cfg.verdict || (mode === "ok" ? "VERIFICADO" : (mode === "err" ? "NO VÁLIDO" : "REGISTRO"));
+    var sub = cfg.sub || (mode === "err" ? "ALERTA DE INTEGRIDAD" : "ECDSA P-256 · 0 PII");
+    var m1 = cfg.line1 || (mode === "err" ? "FIRMA O CÓDIGO ALTERADO" : "VERIFICACIÓN PÚBLICA");
+    var m2 = cfg.line2 || "somosbivec.com/v/";
+    return '<div class="bvc-arch-stamp ' + cls + '" role="img" aria-label="Sello oficial BIVEC: ' + esc(verdict) + '">' +
+      '<div class="bvc-arch-inner">' +
+        '<div class="bvc-arch-hdr">BIVEC &nbsp;|&nbsp; OPEN LAB</div>' +
+        '<div class="bvc-arch-body">' +
+          '<div class="bvc-arch-verdict">' + esc(verdict) + '</div>' +
+          '<div class="bvc-arch-mob-meta">' +
+            '<div class="bvc-arch-sub">' + esc(sub) + '</div>' +
+            '<div class="bvc-arch-rule"></div>' +
+            '<div class="bvc-arch-meta">' + esc(m1) + ' <span>' + esc(m2) + '</span></div>' +
+          '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
   var LAST_VERIFIED_SUMMARY = "";
 
   function setIdleState() {
     var card = document.getElementById("dossierCard");
     card.className = "dossier";
-    document.getElementById("sealIconHost").innerHTML = buildSealSvg("idle");
-    document.getElementById("dosTopRight").textContent = "Estándar ECDSA P-256 · 0 PII";
-    document.getElementById("certKicker").className = "seal-kicker idle";
-    document.getElementById("certKicker").innerHTML = '<span class="seal-dot"></span> Portal Oficial de Verificación';
-    document.getElementById("certHeadline").textContent = "Verificador Oficial de Constancias y Datos";
-    document.getElementById("certLead").textContent = "Escanea el código QR de cualquier anexo de BIVEC Open Lab o ingresa abajo el código único del estudio o enlace firmado para verificar su autenticidad sin exponer datos personales.";
+    document.getElementById("dosTopRight").textContent = "ECDSA P-256 · SIN DATOS PERSONALES";
+    document.getElementById("sealStampHost").innerHTML = buildOfficialStampHtml("idle", {
+      verdict: "REGISTRO", sub: "ECDSA P-256 · 0 PII", line1: "CONSULTA PÚBLICA", line2: "21 países y España"
+    });
+    document.getElementById("certKicker").className = "seal-kicker";
+    document.getElementById("certKicker").innerHTML = '<span class="seal-sq"></span> Registro Público de Verificación';
+    document.getElementById("certHeadline").textContent = "Verificador Oficial de Constancias";
+    document.getElementById("certLead").textContent = "Escanea el QR de cualquier documento emitido por BIVEC Open Lab o ingresa abajo el código de estudio o enlace firmado para confirmar su autenticidad sin exponer datos personales.";
     document.getElementById("sealCodes").innerHTML = "";
     document.getElementById("kpiStripHost").innerHTML = "";
     document.getElementById("certDetails").innerHTML = "";
     document.getElementById("verifiedActions").style.display = "none";
     document.getElementById("directLookupWrap").style.display = "block";
     document.getElementById("altLookupBox").style.display = "none";
-    document.getElementById("shaToolBox").open = true;
+    document.getElementById("shaToolBox").open = false;
     LAST_VERIFIED_SUMMARY = "";
   }
 
   function setErrorState(title, detail, codeShown) {
     var card = document.getElementById("dossierCard");
     card.className = "dossier state-err";
-    document.getElementById("sealIconHost").innerHTML = buildSealSvg("err");
     document.getElementById("dosTopRight").textContent = "ALERTA DE INTEGRIDAD";
+    document.getElementById("sealStampHost").innerHTML = buildOfficialStampHtml("err", {
+      verdict: "NO VÁLIDO", sub: "VERIFICACIÓN FALLIDA", line1: codeShown ? ("ID: " + codeShown.slice(0, 18)) : "CÓDIGO NO HALLADO", line2: "Registro no auténtico"
+    });
     document.getElementById("certKicker").className = "seal-kicker err";
-    document.getElementById("certKicker").innerHTML = '<span class="seal-dot"></span> Verificación fallida';
+    document.getElementById("certKicker").innerHTML = '<span class="seal-sq"></span> Verificación fallida';
     document.getElementById("certHeadline").textContent = title || "Constancia No Válida o Alterada";
-    document.getElementById("certLead").textContent = detail || "El código o la firma criptográfica no coinciden con ningún registro auténtico emitido por BIVEC Open Lab.";
-    document.getElementById("sealCodes").innerHTML = codeShown ? '<span class="code-chip"><span>Consultado</span> ' + esc(codeShown) + '</span>' : "";
+    document.getElementById("certLead").textContent = detail || "El código o la firma digital no coinciden con ningún registro auténtico emitido por BIVEC Open Lab.";
+    document.getElementById("sealCodes").innerHTML = codeShown ? '<div class="id-strip"><span class="id-item"><span>Consultado</span> ' + esc(codeShown) + '</span></div>' : "";
     document.getElementById("kpiStripHost").innerHTML = "";
     document.getElementById("certDetails").innerHTML = "";
     document.getElementById("verifiedActions").style.display = "none";
@@ -628,22 +654,27 @@
   function renderVerifiedDossier(rec) {
     var card = document.getElementById("dossierCard");
     card.className = "dossier state-ok";
-    document.getElementById("sealIconHost").innerHTML = buildSealSvg("ok");
     document.getElementById("dosTopRight").textContent = rec.modeTag || "VERIFICADO · ECDSA P-256";
+    document.getElementById("sealStampHost").innerHTML = buildOfficialStampHtml("ok", {
+      verdict: "VERIFICADO",
+      sub: rec.cryptoOk ? "ECDSA P-256 · 0 PII" : "SERVIDOR OFICIAL · 0 PII",
+      line1: rec.seal ? ("SELLO: " + String(rec.seal).slice(0, 16)) : ("CÓDIGO: " + String(rec.code || "").slice(0, 16)),
+      line2: rec.cutShort ? ("CORTE: " + rec.cutShort + " UTC") : "Sin datos personales"
+    });
     document.getElementById("certKicker").className = "seal-kicker ok";
-    document.getElementById("certKicker").innerHTML = '<span class="seal-dot"></span> ' + esc(rec.kickerText || "Constancia Auténtica Verificada");
+    document.getElementById("certKicker").innerHTML = '<span class="seal-sq"></span> ' + esc(rec.kickerText || "Constancia Auténtica Verificada");
     document.getElementById("certHeadline").textContent = rec.headline || "Constancia Auténtica Verificada";
     document.getElementById("certLead").textContent = rec.leadText || "";
 
-    var chips = [];
-    if (rec.code) chips.push('<span class="code-chip"><span>Código</span> ' + esc(rec.code) + '</span>');
-    if (rec.seal) chips.push('<span class="code-chip"><span>Sello</span> ' + esc(rec.seal) + '</span>');
-    if (rec.cryptoOk) chips.push('<span class="code-chip" style="color:var(--ok);border-color:var(--ok-line);background:var(--ok-soft);">ECDSA P-256 ✓</span>');
-    document.getElementById("sealCodes").innerHTML = chips.join("");
+    var idItems = [];
+    if (rec.code) idItems.push('<span class="id-item"><span>Código</span> ' + esc(rec.code) + '</span>');
+    if (rec.seal) idItems.push('<span class="id-item ok"><span>Sello</span> ' + esc(rec.seal) + '</span>');
+    if (rec.cryptoOk) idItems.push('<span class="id-item ok"><span>Firma</span> ECDSA P-256 ✓</span>');
+    document.getElementById("sealCodes").innerHTML = idItems.length ? '<div class="id-strip">' + idItems.join("") + '</div>' : "";
 
     if (rec.kpis && rec.kpis.length) {
-      document.getElementById("kpiStripHost").innerHTML = '<div class="kpi-strip">' + rec.kpis.map(function (k) {
-        return '<div class="kpi-tile' + (k.ok ? ' ok' : '') + '">' +
+      document.getElementById("kpiStripHost").innerHTML = '<div class="kpi-ledger">' + rec.kpis.map(function (k) {
+        return '<div class="kpi-cell' + (k.ok ? ' ok' : '') + '">' +
           '<div class="kpi-lbl">' + esc(k.label) + '</div>' +
           '<div class="kpi-val">' + esc(k.val) + '</div>' +
           '<div class="kpi-note">' + esc(k.note || '') + '</div>' +
@@ -657,24 +688,20 @@
       '<table class="reg-tbl">' + rec.rows.map(function (r) {
         return '<tr><td>' + esc(r[0]) + '</td><td>' + r[1] + '</td></tr>';
       }).join("") + '</table>' +
-      '<div class="privacy-callout"><strong>Garantía de privacidad y alcance (0 PII):</strong> Esta verificación certifica únicamente métricas agregadas, marcas temporales y firmas criptográficas registradas en BIVEC Open Lab. No se almacenan nombres civiles, cédulas, correos ni datos personales identificables de los participantes.</div>';
+      '<div class="privacy-callout"><strong>Garantía de privacidad y alcance (sin datos personales):</strong> Esta verificación certifica únicamente métricas agregadas, marcas temporales y firmas criptográficas registradas en BIVEC Open Lab. No se almacenan nombres civiles, documentos de identidad, correos ni datos personales identificables de los participantes.</div>';
     document.getElementById("certDetails").innerHTML = tblHtml;
 
     document.getElementById("verifiedActions").style.display = "grid";
+    document.getElementById("copyMinutesBtn").textContent = rec.isIndividual ? "Copiar resumen de constancia" : "Copiar resumen para acta del tribunal";
     document.getElementById("directLookupWrap").style.display = "none";
     document.getElementById("altLookupBox").style.display = "block";
     document.getElementById("altLookupBox").open = false;
-    document.getElementById("shaToolBox").open = Boolean(rec.datasetHash);
-
-    if (rec.datasetHash) {
-      var expEl = document.getElementById("expectedHash");
-      if (expEl && !expEl.value) expEl.value = rec.datasetHash;
-    }
+    document.getElementById("shaToolBox").open = false;
 
     LAST_VERIFIED_SUMMARY =
-      "VERIFICACIÓN OFICIAL — BIVEC OPEN LAB (0 PII)\n" +
+      "VERIFICACIÓN OFICIAL — BIVEC OPEN LAB (SIN DATOS PERSONALES)\n" +
       "Estado: AUTÉNTICO Y VERIFICADO (" + (rec.modeTag || "ECDSA P-256") + ")\n" +
-      "Código de estudio / recibo: " + (rec.code || "—") + (rec.seal ? " · Sello: " + rec.seal : "") + "\n" +
+      "Código: " + (rec.code || "—") + (rec.seal ? " · Sello: " + rec.seal : "") + "\n" +
       (rec.title ? "Estudio: " + rec.title + "\n" : "") +
       "Instrumento: " + (rec.instrument || "—") + "\n" +
       (rec.summaryLine ? rec.summaryLine + "\n" : "") +
@@ -703,41 +730,44 @@
     var res = await verifyEcdsaTokenRaw(clean);
     if (!res.ok) {
       setErrorState(
-        res.reason === "sig" ? "Firma Criptográfica No Válida" : "Enlace o Código Incompleto",
+        res.reason === "sig" ? "Firma Digital No Válida" : "Enlace o Código Incompleto",
         res.reason === "sig"
-          ? "La firma digital ECDSA P-256 NO coincide con la llave pública oficial de BIVEC Open Lab. Los datos del enlace fueron modificados o no fueron emitidos por el sistema."
+          ? "La firma digital ECDSA P-256 NO coincide con la llave pública oficial de BIVEC Open Lab. Los datos fueron modificados o no fueron emitidos por el sistema."
           : "El texto ingresado no corresponde a un código de estudio válido ni a una firma digital completa de BIVEC.",
         clean.slice(0, 32)
       );
       return;
     }
     var p = res.payload;
+    var cInfo = getCountryInfo(p.j);
     var instLbl = INST_NAMES[p.i] || p.i || "Instrumento BIVEC Open Lab";
+
     if (p.t === "contrib") {
       var cRows = [
         ["Tipo de constancia", "Aporte científico anónimo a baremos abiertos (CRediT: Data Curation)"],
         ["Código de constancia", "<strong>" + esc(p.c) + "</strong>"],
         ["Instrumento aplicado", esc(instLbl)],
         ["Protocolos válidos certificados", "<strong>n = " + esc(p.n) + " protocolos anónimos</strong>"],
-        ["País de origen", esc(p.j || "Hispanoamérica / España")]
+        ["País / Marco", esc(cInfo.name)]
       ];
       if (p.nm) cRows.push(["Colaborador acreditado", "<strong>" + esc(p.nm) + "</strong>"]);
       if (p.or) cRows.push(["ORCID verificado", '<a href="' + esc(p.or) + '" target="_blank" rel="noopener noreferrer" style="color:var(--navy);text-decoration:underline;font-weight:600;">' + esc(p.or) + '</a>']);
       cRows.push(["Fecha de emisión y firma (UTC)", esc(fmtUtc(p.ts))]);
-      cRows.push(["Llave pública verificada", "<code>bivec-es256-2026-v1</code> (ECDSA P-256 · 100 % offline)"]);
+      cRows.push(["Llave pública verificada", "<code>bivec-es256-2026-v1</code> (ECDSA P-256 · verificación offline)"]);
       renderVerifiedDossier({
         modeTag: "VERIFICADO OFFLINE · ECDSA P-256",
         kickerText: "Constancia de Ciencia Abierta Verificada",
         headline: "Contribución Científica Auténtica",
-        leadText: "Firma digital ECDSA P-256 comprobada matemáticamente dentro de tu navegador contra la llave pública inmutable de BIVEC Open Lab (sin necesidad de servidor).",
+        leadText: "Firma digital comprobada matemáticamente dentro de tu navegador contra la llave pública inmutable de BIVEC Open Lab (sin necesidad de servidor).",
         code: p.c,
+        cutShort: fmtShortDate(p.ts),
         cryptoOk: true,
         instrument: instLbl,
         kpis: [
           { label: "Muestra validada", val: "n = " + p.n, note: "Protocolos anónimos", ok: true },
-          { label: "País / Región", val: p.j || "LatAm", note: "Cobertura normativa" },
+          { label: "País / Región", val: cInfo.name, note: "Cobertura normativa" },
           { label: "Emisión (UTC)", val: fmtShortDate(p.ts), note: "Firma inmutable" },
-          { label: "Privacidad", val: "0 PII", note: "Sin datos personales", ok: true }
+          { label: "Privacidad", val: "Sin PII", note: "Sin datos personales", ok: true }
         ],
         rows: cRows,
         summaryLine: "Protocolos válidos certificados: n = " + p.n + " · Emitido: " + fmtUtc(p.ts)
@@ -745,45 +775,82 @@
       return;
     }
 
+    var isInd = /^IND-/i.test(String(p.c || ""));
+    var bat = p.b || null;
+    if (bat && bat.i) {
+      var s1 = SHORT_INST[bat.r === 2 ? bat.i : p.i] || p.i;
+      var s2 = SHORT_INST[bat.r === 2 ? p.i : bat.i] || bat.i;
+      instLbl = "Batería combinada (2 etapas): " + s1 + " + " + s2;
+    }
     var totalN = Number(p.n || 0);
     var validN = p.vn !== undefined ? Number(p.vn) : totalN;
     var consN = p.cn !== undefined ? Number(p.cn) : totalN;
     var validPct = totalN > 0 ? ((validN / totalN) * 100).toFixed(1).replace(".", ",") + " %" : "—";
     var consPct = totalN > 0 ? ((consN / totalN) * 100).toFixed(1).replace(".", ",") + " %" : "—";
+
     var sRows = [];
-    if (p.tt) sRows.push(["Título del estudio", "<strong>" + esc(p.tt) + "</strong>"]);
+    if (p.tt) sRows.push([isInd ? "Referencia de evaluación" : "Título del estudio", "<strong>" + esc(p.tt) + "</strong>"]);
     if (p.in) sRows.push(["Institución declarada", esc(p.in)]);
-    sRows.push(["Código único de estudio", "<strong>" + esc(p.c) + "</strong>"]);
+    sRows.push([isInd ? "Código de evaluación" : "Código único de estudio", "<strong>" + esc(p.c) + "</strong>"]);
     sRows.push(["Instrumento aplicado", esc(instLbl)]);
-    sRows.push(["Marco normativo aplicado", esc(JUR_NAMES[p.j] || p.j || JUR_NAMES.INT)]);
-    if (p.ce) sRows.push(["Referencia CEISH / IRB", "<strong>" + esc(p.ce) + "</strong>"]);
-    sRows.push(["Protocolos recibidos / válidos", "<strong>" + totalN + " recibidos · " + validN + " válidos (" + validPct + ")</strong>"]);
-    sRows.push(["Consentimiento previo al Ítem 1", "<strong>" + consN + " / " + totalN + " (" + consPct + ")</strong>"]);
-    sRows.push(["Fecha del primer registro (UTC)", esc(fmtUtc(p.f))]);
-    sRows.push(["Fecha del último registro (UTC)", "<strong>" + esc(fmtUtc(p.l)) + "</strong>"]);
-    if (p.h) sRows.push(["Huella SHA-256 de la base", "<code>" + esc(p.h) + "</code>"]);
+    sRows.push(["Marco normativo aplicado", esc(cInfo.name + " · " + cInfo.shortLaw)]);
+    if (p.ce) sRows.push(["Referencia ética (" + cInfo.committeeAcronym + ")", "<strong>" + esc(p.ce) + "</strong>"]);
+    if (isInd) {
+      sRows.push(["Consentimiento informado", "<strong>" + (totalN > 0 ? ("Confirmado antes del Ítem 1 (" + consN + " sesión" + (consN === 1 ? "" : "es") + ")") : "Pendiente de respuesta") + "</strong>"]);
+      sRows.push(["Fecha de registro (UTC)", "<strong>" + esc(fmtUtc(p.l || p.f)) + "</strong>"]);
+    } else if (bat) {
+      var n1 = bat.r === 2 ? bat.n : totalN, v1 = bat.r === 2 ? bat.vn : validN;
+      var n2 = bat.r === 2 ? totalN : bat.n, v2 = bat.r === 2 ? validN : bat.vn;
+      sRows.push(["Etapa 1 · Participantes", "<strong>" + n1 + " recibidos · " + v1 + " válidos</strong>"]);
+      sRows.push(["Etapa 2 · Participantes", "<strong>" + n2 + " recibidos · " + v2 + " válidos</strong>"]);
+      sRows.push(["Emparejados completos (ambas etapas)", "<strong>" + (bat.pn || 0) + " participantes</strong>"]);
+      sRows.push(["Consentimiento previo al Ítem 1", "<strong>" + consN + " / " + totalN + " (" + consPct + ")</strong>"]);
+      sRows.push(["Fecha del primer registro (UTC)", esc(fmtUtc(p.f))]);
+      sRows.push(["Fecha del último registro (UTC)", "<strong>" + esc(fmtUtc(p.l)) + "</strong>"]);
+    } else {
+      sRows.push(["Protocolos recibidos / válidos", "<strong>" + totalN + " recibidos · " + validN + " válidos (" + validPct + ")</strong>"]);
+      sRows.push(["Consentimiento previo al Ítem 1", "<strong>" + consN + " / " + totalN + " (" + consPct + ")</strong>"]);
+      sRows.push(["Fecha del primer registro (UTC)", esc(fmtUtc(p.f))]);
+      sRows.push(["Fecha del último registro (UTC)", "<strong>" + esc(fmtUtc(p.l)) + "</strong>"]);
+    }
+    if (p.h) sRows.push(["Huella de respuestas exportadas", "<code>" + esc(p.h) + "</code> (SHA-256 canónico)"]);
     sRows.push(["Emisión de firma (UTC)", esc(fmtUtc(p.ts))]);
     sRows.push(["Llave pública verificada", "<code>bivec-es256-2026-v1</code> (ECDSA P-256 · verificación perpetua offline)"]);
 
+    var kpis = isInd ? [
+      { label: "Modalidad", val: bat ? "2 Tests" : "Individual", note: "Evaluación 1 a 1" },
+      { label: "Consentimiento", val: totalN > 0 ? "Confirmado" : "Pendiente", note: "Previo al Ítem 1", ok: totalN > 0 },
+      { label: "Marco legal", val: cInfo.code, note: cInfo.name },
+      { label: "Último registro", val: fmtShortDate(p.l), note: fmtUtc(p.l).slice(11) || "UTC" }
+    ] : (bat ? [
+      { label: "Etapa 1", val: String(bat.r === 2 ? bat.n : totalN), note: "Protocolos recibidos" },
+      { label: "Etapa 2", val: String(bat.r === 2 ? totalN : bat.n), note: "Protocolos recibidos" },
+      { label: "Emparejados", val: String(bat.pn || 0), note: "Completaron ambas partes", ok: true },
+      { label: "Último registro", val: fmtShortDate(p.l), note: fmtUtc(p.l).slice(11) || "UTC" }
+    ] : [
+      { label: "Recibidos", val: String(totalN), note: "Confirmado al corte" },
+      { label: "Válidos", val: validN + " (" + validPct + ")", note: Math.max(0, totalN - validN) + " para revisión", ok: true },
+      { label: "Consentimiento", val: consN + " / " + totalN, note: consPct + " previo al Ítem 1", ok: true },
+      { label: "Último registro", val: fmtShortDate(p.l), note: fmtUtc(p.l).slice(11) || "UTC" }
+    ]);
+
     renderVerifiedDossier({
       modeTag: "VERIFICADO OFFLINE · ECDSA P-256",
-      kickerText: "Constancia Criptográfica Auténtica",
-      headline: "Constancia de Estudio Verificada",
-      leadText: "Firma digital ECDSA P-256 comprobada matemáticamente en tu navegador contra la llave pública oficial de BIVEC Open Lab, sin alteraciones.",
+      kickerText: isInd ? "Constancia Individual Verificada" : "Constancia Criptográfica Auténtica",
+      headline: isInd ? "Evaluación Individual Verificada" : "Constancia Auténtica Verificada",
+      leadText: "Firma digital comprobada matemáticamente dentro de tu navegador contra la llave pública oficial de BIVEC Open Lab, sin alteraciones.",
       code: p.c,
       seal: p.s || "",
+      cutShort: fmtShortDate(p.l || p.ts),
       title: p.tt || "",
       instrument: instLbl,
+      isIndividual: isInd,
       cryptoOk: true,
-      datasetHash: p.h || "",
-      kpis: [
-        { label: "Protocolos recibidos", val: String(totalN), note: "Total recolectado" },
-        { label: "Protocolos válidos", val: validN + " (" + validPct + ")", note: Math.max(0, totalN - validN) + " para revisión", ok: true },
-        { label: "Consentimiento", val: consN + " / " + totalN, note: consPct + " previo al Ítem 1", ok: true },
-        { label: "Último registro", val: fmtShortDate(p.l), note: fmtUtc(p.l).slice(11) || "UTC" }
-      ],
+      kpis: kpis,
       rows: sRows,
-      summaryLine: "Muestra: " + validN + " válidos de " + totalN + " · Consentimiento: " + consN + "/" + totalN + " · Último registro: " + fmtUtc(p.l)
+      summaryLine: isInd
+        ? ("Evaluación individual verificada · Consentimiento confirmado · Registro: " + fmtUtc(p.l))
+        : ("Muestra: " + validN + " válidos de " + totalN + " · Consentimiento: " + consN + "/" + totalN + " · Último registro: " + fmtUtc(p.l))
     });
   }
 
@@ -792,11 +859,13 @@
     var cleanSeal = String(seal || "").trim().toUpperCase();
     if (!cleanCode) { setIdleState(); return; }
 
-    document.getElementById("sealIconHost").innerHTML = buildSealSvg("idle");
-    document.getElementById("certKicker").className = "seal-kicker idle";
-    document.getElementById("certKicker").innerHTML = '<span class="seal-dot"></span> Consultando registro oficial...';
+    document.getElementById("sealStampHost").innerHTML = buildOfficialStampHtml("idle", {
+      verdict: "VERIFICANDO", sub: "CONSULTANDO REGISTRO", line1: cleanCode, line2: "Un momento..."
+    });
+    document.getElementById("certKicker").className = "seal-kicker";
+    document.getElementById("certKicker").innerHTML = '<span class="seal-sq"></span> Consultando registro oficial...';
     document.getElementById("certHeadline").textContent = "Verificando código " + cleanCode + "...";
-    document.getElementById("certLead").textContent = "Contrastando el código y sello criptográfico contra el registro inmutable de BIVEC Open Lab.";
+    document.getElementById("certLead").textContent = "Contrastando el código y el sello contra el registro oficial de BIVEC Open Lab.";
 
     try {
       var qUrl = API_BASE + "/api/verify/" + encodeURIComponent(cleanCode) + "?format=json" + (cleanSeal ? "&s=" + encodeURIComponent(cleanSeal) : "");
@@ -812,20 +881,22 @@
       }
       if (d.seal_checked && d.seal_valid === false) {
         setErrorState(
-          "Sello Criptográfico NO Coincide (Posible Alteración)",
-          "El código de estudio existe, pero el sello criptográfico suministrado NO corresponde al documento original emitido por BIVEC Open Lab.",
+          "Sello NO Coincide (Posible Alteración)",
+          "El código existe en BIVEC, pero el sello suministrado NO corresponde al documento original emitido por el sistema.",
           cleanCode + " · " + cleanSeal
         );
         return;
       }
 
-      // Double-verify the fresh ECDSA P-256 signature returned by the server locally in Web Crypto!
       var cryptoOk = false;
       if (d.offline_verify_url && d.offline_verify_url.indexOf("#") >= 0) {
         var tokCheck = await verifyEcdsaTokenRaw(d.offline_verify_url.slice(d.offline_verify_url.indexOf("#") + 1));
         cryptoOk = Boolean(tokCheck.ok);
       }
 
+      var isInd = /^IND-/i.test(String(d.study_code || cleanCode));
+      var cInfo = getCountryInfo(d.jurisdiction);
+      var bat = d.battery_audit || null;
       var totalN = Number(d.total_protocols || 0);
       var validN = d.valid_protocols !== undefined ? Number(d.valid_protocols) : totalN;
       var flaggedN = d.flagged_protocols !== undefined ? Number(d.flagged_protocols) : Math.max(0, totalN - validN);
@@ -833,44 +904,80 @@
       var validPct = totalN > 0 ? ((validN / totalN) * 100).toFixed(1).replace(".", ",") + " %" : "—";
       var consPct = totalN > 0 ? ((consN / totalN) * 100).toFixed(1).replace(".", ",") + " %" : "—";
       var instLbl = INST_NAMES[d.instrument_id] || d.instrument_id || "Instrumento BIVEC Open Lab";
+      if (bat && bat.partner_instrument_id) {
+        var s1 = SHORT_INST[bat.role === "stage2" ? bat.partner_instrument_id : d.instrument_id] || d.instrument_id;
+        var s2 = SHORT_INST[bat.role === "stage2" ? d.instrument_id : bat.partner_instrument_id] || bat.partner_instrument_id;
+        instLbl = "Batería combinada (2 etapas): " + s1 + " + " + s2;
+      }
       var firstUtc = d.first_response_utc || d.first_consent_utc || null;
       var lastUtc = d.last_response_utc || d.last_consent_utc || null;
 
       var rows = [
-        ["Título del estudio", "<strong>" + esc(d.title || cleanCode) + "</strong>"],
+        [isInd ? "Referencia de evaluación" : "Título del estudio", "<strong>" + esc(d.title || cleanCode) + "</strong>"],
         ["Institución declarada", esc(d.institution || "No especificada")],
-        ["Código único de estudio", "<strong>" + esc(d.study_code || cleanCode) + "</strong>"],
+        [isInd ? "Código de evaluación" : "Código único de estudio", "<strong>" + esc(d.study_code || cleanCode) + "</strong>"],
         ["Instrumento aplicado", esc(instLbl)],
-        ["Marco normativo aplicado", esc(d.legal_framework || JUR_NAMES[d.jurisdiction] || JUR_NAMES.INT)]
+        ["Marco normativo aplicado", esc(d.legal_framework || (cInfo.name + " · " + cInfo.shortLaw))]
       ];
-      if (d.ceish_ref) rows.push(["Referencia CEISH / IRB", "<strong>" + esc(d.ceish_ref) + "</strong>"]);
-      rows.push(["Protocolos recibidos / válidos", "<strong>" + totalN + " recibidos · " + validN + " válidos (" + validPct + ")</strong> · " + flaggedN + " marcados para revisión"]);
-      rows.push(["Consentimiento previo al Ítem 1", "<strong>" + consN + " / " + totalN + " (" + consPct + ")</strong>"]);
-      rows.push(["Fecha del primer registro (UTC)", esc(fmtUtc(firstUtc))]);
-      rows.push(["Fecha del último registro (UTC)", "<strong>" + esc(fmtUtc(lastUtc)) + "</strong>"]);
-      rows.push(["Versiones de consentimiento", esc((d.consent_versions && d.consent_versions.length) ? d.consent_versions.join(", ") : ("2.0-" + (d.jurisdiction || "INT")))]);
-      rows.push(["Verificación criptográfica", "<code>bivec-es256-2026-v1</code> · " + (d.seal_valid ? "Sello HMAC + Firma ECDSA P-256 confirmados en vivo" : "Registro en vivo + Firma ECDSA P-256 confirmados")]);
+      if (d.ceish_ref) rows.push(["Referencia ética (" + (d.committee_acronym || cInfo.committeeAcronym) + ")", "<strong>" + esc(d.ceish_ref) + "</strong>"]);
+
+      if (isInd) {
+        rows.push(["Consentimiento informado", "<strong>" + (totalN > 0 ? ("Confirmado electrónicamente antes del Ítem 1 (" + consN + " sesión" + (consN === 1 ? "" : "es") + ")") : "Pendiente de respuesta") + "</strong>"]);
+        rows.push(["Fecha de registro (UTC)", "<strong>" + esc(fmtUtc(lastUtc || firstUtc)) + "</strong>"]);
+      } else if (bat) {
+        var n1 = bat.role === "stage2" ? bat.partner_total_n : totalN, v1 = bat.role === "stage2" ? bat.partner_valid_n : validN;
+        var n2 = bat.role === "stage2" ? totalN : bat.partner_total_n, v2 = bat.role === "stage2" ? validN : bat.partner_valid_n;
+        rows.push(["Etapa 1 · Participantes", "<strong>" + n1 + " recibidos · " + v1 + " válidos</strong>"]);
+        rows.push(["Etapa 2 · Participantes", "<strong>" + n2 + " recibidos · " + v2 + " válidos</strong>"]);
+        rows.push(["Emparejados completos (ambas etapas)", "<strong>" + (bat.paired_n || 0) + " participantes</strong>"]);
+        rows.push(["Consentimiento previo al Ítem 1", "<strong>" + consN + " / " + totalN + " (" + consPct + ")</strong>"]);
+        rows.push(["Fecha del primer registro (UTC)", esc(fmtUtc(firstUtc))]);
+        rows.push(["Fecha del último registro (UTC)", "<strong>" + esc(fmtUtc(lastUtc)) + "</strong>"]);
+      } else {
+        rows.push(["Protocolos recibidos / válidos", "<strong>" + totalN + " recibidos · " + validN + " válidos (" + validPct + ")</strong> · " + flaggedN + " marcados para revisión"]);
+        rows.push(["Consentimiento previo al Ítem 1", "<strong>" + consN + " / " + totalN + " (" + consPct + ")</strong>"]);
+        rows.push(["Fecha del primer registro (UTC)", esc(fmtUtc(firstUtc))]);
+        rows.push(["Fecha del último registro (UTC)", "<strong>" + esc(fmtUtc(lastUtc)) + "</strong>"]);
+      }
+      rows.push(["Versión de consentimiento", esc((d.consent_versions && d.consent_versions.length) ? d.consent_versions.join(", ") : ("2.0-" + cInfo.code))]);
+      rows.push(["Integridad criptográfica", "<code>bivec-es256-2026-v1</code> · " + (d.seal_valid ? "Sello y firma digital confirmados en vivo" : "Registro oficial y firma digital confirmados")]);
+
+      var kpis = isInd ? [
+        { label: "Modalidad", val: bat ? "2 Tests" : "Individual", note: "Evaluación 1 a 1" },
+        { label: "Consentimiento", val: totalN > 0 ? "Confirmado" : "Pendiente", note: "Previo al Ítem 1", ok: totalN > 0 },
+        { label: "Marco legal", val: cInfo.code, note: cInfo.name },
+        { label: "Último registro", val: fmtShortDate(lastUtc), note: lastUtc ? fmtUtc(lastUtc).slice(11) : "Sin registros" }
+      ] : (bat ? [
+        { label: "Etapa 1", val: String(bat.role === "stage2" ? bat.partner_total_n : totalN), note: "Confirmado en servidor" },
+        { label: "Etapa 2", val: String(bat.role === "stage2" ? totalN : bat.partner_total_n), note: "Confirmado en servidor" },
+        { label: "Emparejados", val: String(bat.paired_n || 0), note: "Completaron ambas partes", ok: true },
+        { label: "Último registro", val: fmtShortDate(lastUtc), note: lastUtc ? fmtUtc(lastUtc).slice(11) : "Sin registros" }
+      ] : [
+        { label: "Protocolos recibidos", val: String(totalN), note: "Confirmado en servidor oficial" },
+        { label: "Protocolos válidos", val: validN + " (" + validPct + ")", note: flaggedN + " para revisión", ok: true },
+        { label: "Consentimiento", val: consN + " / " + totalN, note: consPct + " previo al Ítem 1", ok: true },
+        { label: "Último registro", val: fmtShortDate(lastUtc), note: lastUtc ? fmtUtc(lastUtc).slice(11) : "Sin registros" }
+      ]);
 
       renderVerifiedDossier({
-        modeTag: d.seal_valid ? "DOBLE VERIFICACIÓN EN VIVO + ECDSA" : "VERIFICADO EN VIVO · SERVIDOR BIVEC",
-        kickerText: d.seal_valid ? "Sello Criptográfico Verificado en Vivo" : "Registro Verificado en Servidor Oficial",
-        headline: "Constancia Auténtica Verificada",
+        modeTag: d.seal_valid ? "VERIFICACIÓN EN VIVO · ECDSA P-256" : "VERIFICADO EN SERVIDOR OFICIAL",
+        kickerText: isInd ? "Evaluación Individual Verificada en Vivo" : (d.seal_valid ? "Sello Verificado en Vivo" : "Registro Verificado en Servidor Oficial"),
+        headline: isInd ? "Evaluación Individual Verificada" : "Constancia Auténtica Verificada",
         leadText: d.seal_valid
-          ? "Este código y su sello criptográfico coinciden al 100 % con el registro oficial en vivo de BIVEC Open Lab y con su firma digital ECDSA P-256."
-          : "Este código de estudio existe en el registro oficial en vivo de BIVEC Open Lab con métricas agregadas no editables.",
+          ? "Este código y su sello coinciden al 100 % con el registro oficial en vivo de BIVEC Open Lab y con su firma digital inmutable."
+          : "Este código existe en el registro oficial en vivo de BIVEC Open Lab con métricas agregadas no editables.",
         code: d.study_code || cleanCode,
         seal: cleanSeal || "",
+        cutShort: fmtShortDate(lastUtc || firstUtc),
         title: d.title || "",
         instrument: instLbl,
+        isIndividual: isInd,
         cryptoOk: cryptoOk,
-        kpis: [
-          { label: "Protocolos recibidos", val: String(totalN), note: "Registro en vivo D1" },
-          { label: "Protocolos válidos", val: validN + " (" + validPct + ")", note: flaggedN + " para revisión", ok: true },
-          { label: "Consentimiento", val: consN + " / " + totalN, note: consPct + " previo al Ítem 1", ok: true },
-          { label: "Último registro", val: fmtShortDate(lastUtc), note: lastUtc ? fmtUtc(lastUtc).slice(11) : "Sin registros aún" }
-        ],
+        kpis: kpis,
         rows: rows,
-        summaryLine: "Muestra verificada en vivo: " + validN + " válidos de " + totalN + " · Consentimiento: " + consN + "/" + totalN + " · Último registro: " + fmtUtc(lastUtc)
+        summaryLine: isInd
+          ? ("Evaluación individual verificada · Consentimiento confirmado · Registro: " + fmtUtc(lastUtc || firstUtc))
+          : ("Muestra verificada en vivo: " + validN + " válidos de " + totalN + " · Consentimiento: " + consN + "/" + totalN + " · Último registro: " + fmtUtc(lastUtc))
       });
     } catch (e) {
       setErrorState(
@@ -884,7 +991,6 @@
   function routeUserInput(raw) {
     var s = String(raw || "").trim();
     if (!s) { setIdleState(); return; }
-    // Case 1: Full URL containing ?c=CODE&s=SEAL
     if (s.indexOf("?c=") >= 0 || s.indexOf("&c=") >= 0) {
       try {
         var u = new URL(s.startsWith("http") ? s : ("https://somosbivec.com/v/" + s));
@@ -893,33 +999,26 @@
         if (cParam) { verifyLiveStudyCode(cParam, sParam); return; }
       } catch (e) {}
     }
-    // Case 2: Old live API verify URL (api.somosbivec.com/api/verify/CODE?s=SEAL)
     var mApi = s.match(/\/api\/verify\/([A-Za-z0-9\-_]+)(?:\?[^#]*?s=([A-Za-z0-9\-_]+))?/i);
     if (mApi) { verifyLiveStudyCode(mApi[1], mApi[2] || ""); return; }
-    // Case 3: Offline signed ECDSA token (contains dot or #)
     if (s.indexOf("#") >= 0 || (s.indexOf(".") >= 0 && s.length > 40)) {
       verifyOfflineToken(s);
       return;
     }
-    // Case 4: Direct short study code typed from printed thesis (e.g. EST-2026-EC)
     if (/^[A-Za-z0-9][A-Za-z0-9\-_]{2,32}$/.test(s)) {
       verifyLiveStudyCode(s, "");
       return;
     }
-    setErrorState("Formato no reconocido", "Ingresa un código de estudio (ej. EST-2026-EC), un enlace QR o un enlace de verificación offline (#token).", s.slice(0, 32));
+    setErrorState("Formato no reconocido", "Ingresa un código de estudio (ej. EST-2026-01), un enlace QR o un enlace de verificación offline (#token).", s.slice(0, 32));
   }
 
-  window.verifyManualInput = function () {
-    routeUserInput(document.getElementById("manualTokenInput").value);
-  };
-  window.verifyAltInput = function () {
-    routeUserInput(document.getElementById("altTokenInput").value);
-  };
+  window.verifyManualInput = function () { routeUserInput(document.getElementById("manualTokenInput").value); };
+  window.verifyAltInput = function () { routeUserInput(document.getElementById("altTokenInput").value); };
   window.copyTribunalSummary = function () {
     if (!LAST_VERIFIED_SUMMARY || !navigator.clipboard) return;
     var btn = document.getElementById("copyMinutesBtn");
     navigator.clipboard.writeText(LAST_VERIFIED_SUMMARY).then(function () {
-      if (btn) { var o = btn.textContent; btn.textContent = "✓ Resumen copiado para acta"; setTimeout(function () { btn.textContent = o; }, 2200); }
+      if (btn) { var o = btn.textContent; btn.textContent = "✓ Resumen copiado"; setTimeout(function () { btn.textContent = o; }, 2200); }
     });
   };
 
@@ -938,7 +1037,7 @@
   window.addEventListener("hashchange", bootFromLocation);
   bootFromLocation();
 
-  // Client-side SHA-256 file integrity checker
+  // Local raw-file SHA-256 integrity checker (100% browser-only)
   var lastComputedHash = "";
   async function hashFile(file) {
     if (!file) return;
@@ -960,9 +1059,9 @@
     var exp = (document.getElementById("expectedHash").value || "").trim().toLowerCase();
     if (!exp) { msg.innerHTML = ""; return; }
     if (exp === lastComputedHash || (exp.length >= 32 && lastComputedHash.startsWith(exp))) {
-      msg.innerHTML = '<span class="seal-kicker ok" style="margin:0;">✓ ÍNTEGRO: el archivo coincide bit a bit con la huella de referencia</span>';
+      msg.innerHTML = '<span class="seal-kicker ok" style="margin:0;"><span class="seal-sq"></span> ÍNTEGRO: el archivo coincide bit a bit con la huella de referencia</span>';
     } else {
-      msg.innerHTML = '<span class="seal-kicker err" style="margin:0;">✕ NO COINCIDE: el archivo fue modificado o no corresponde a esa huella</span>';
+      msg.innerHTML = '<span class="seal-kicker err" style="margin:0;"><span class="seal-sq"></span> NO COINCIDE: el archivo fue modificado o no corresponde a esa huella</span>';
     }
   };
 

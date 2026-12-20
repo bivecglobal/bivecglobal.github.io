@@ -2161,24 +2161,15 @@ async function openConstanciaPreview(rec, isSample) {
   // Pure white scientific sheet (exact Big Five editorial line: #1E3A5F / #1B2430 / #5C6878 / #F4F7FA / #DAE1EA)
   ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, W, H);
 
-  // Geometric BIVEC monogram (favicon.svg 1:1)
-  (function drawMono(x, y, sz) {
-    const s = sz / 32;
-    ctx.save(); ctx.translate(x, y);
-    ctx.fillStyle = "#102033"; ctx.beginPath(); ctx.roundRect(0, 0, sz, sz, 7 * s); ctx.fill();
-    ctx.strokeStyle = "#FAF9F6"; ctx.lineWidth = 2.1 * s; ctx.lineCap = "round"; ctx.lineJoin = "round";
-    ctx.beginPath(); ctx.moveTo(9.5 * s, 22.5 * s); ctx.lineTo(16 * s, 9.5 * s); ctx.lineTo(22.5 * s, 22.5 * s); ctx.stroke();
-    ctx.strokeStyle = "#0F766E"; ctx.beginPath(); ctx.moveTo(12.2 * s, 18.2 * s); ctx.lineTo(19.8 * s, 18.2 * s); ctx.stroke();
-    ctx.fillStyle = "#0F766E"; ctx.beginPath(); ctx.arc(16 * s, 9.5 * s, 2.6 * s, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#FAF9F6"; ctx.beginPath(); ctx.arc(9.5 * s, 22.5 * s, 2.2 * s, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#6C94B5"; ctx.beginPath(); ctx.arc(22.5 * s, 22.5 * s, 2.2 * s, 0, Math.PI * 2); ctx.fill();
-    ctx.restore();
-  })(M, 58, 48);
-
-  ctx.fillStyle = "#5C6878"; ctx.font = "700 18px Inter, Arial, sans-serif";
-  ctx.fillText("BIVEC OPEN LAB · CIENCIA ABIERTA EN PSICOMETRÍA (0 PII)", M + 66, 78);
-  ctx.font = "500 17px Inter, Arial, sans-serif";
-  ctx.fillText("somosbivec.com · Registro público de contribuciones e impacto científico", M + 66, 102);
+  // Pure Typographic Swiss Wordmark (BIVEC | OPEN LAB — zero tentative icon!)
+  ctx.fillStyle = "#102033"; ctx.font = "800 28px Inter, Arial, sans-serif";
+  ctx.fillText("BIVEC", M, 84);
+  const _bw = ctx.measureText("BIVEC").width;
+  ctx.fillStyle = "#CBD5E1"; ctx.fillRect(M + _bw + 14, 60, 2, 28);
+  ctx.fillStyle = "#475569"; ctx.font = "600 18px Inter, Arial, sans-serif";
+  ctx.fillText("O P E N   L A B", M + _bw + 30, 83);
+  ctx.fillStyle = "#64748B"; ctx.font = "400 16px Inter, Arial, sans-serif";
+  ctx.fillText("somosbivec.com · Registro público de contribuciones e impacto científico (sin datos personales)", M, 108);
 
   // Subtle rectangular editorial stamp (no neon pill)
   const stTxt = isSample ? "VISTA DE EJEMPLO" : "REGISTRO VERIFICADO · 0 PII";
@@ -2339,9 +2330,10 @@ async function openConstanciaPreview(rec, isSample) {
       const doc = new Ctor({ orientation: "landscape", unit: "mm", format: "a4" });
       const PM = 16, PW = 297, CW = PW - PM * 2;
       // Vector Big Five editorial header
-      doc.setFillColor(16, 32, 51); doc.roundedRect(PM, 11, 7, 7, 1.4, 1.4, "F");
-      doc.setFont("helvetica", "bold"); doc.setFontSize(8); doc.setTextColor(92, 104, 120);
-      doc.text("BIVEC OPEN LAB · CIENCIA ABIERTA EN PSICOMETRÍA (0 PII)", PM + 10, 15.6);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(11); doc.setTextColor(16, 32, 51);
+      doc.text("BIVEC", PM, 15.6);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(8); doc.setTextColor(71, 85, 105);
+      doc.text("|  OPEN LAB  ·  CIENCIA ABIERTA EN PSICOMETRÍA", PM + 16, 15.6);
       doc.setTextColor(30, 58, 95); doc.text(`CÓDIGO: ${d.code || "BIVEC"}`, PW - PM, 15.6, { align: "right" });
       doc.setDrawColor(218, 225, 234); doc.setLineWidth(0.35); doc.line(PM, 21, PW - PM, 21);
 

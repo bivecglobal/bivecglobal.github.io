@@ -6,9 +6,22 @@
 (function (global) {
   if (global.BivecLocalRoster) return;
 
-  // Strictly volatile RAM-only map: normalized code -> real name (never persisted to disk or sent over network)
+  // Strictly tab-scoped in-memory map (hydrated via sessionStorage so Stage 1 <-> Stage 2 tabs keep loaded names; erased on tab close; never sent to server)
+  const ROSTER_SS_KEY = "bivec:local_roster_v1";
   let _map = new Map();
   let _studyCode = "";
+  try {
+    const raw = sessionStorage.getItem(ROSTER_SS_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.entries)) {
+        _studyCode = String(parsed.studyCode || "");
+        for (const pair of parsed.entries) {
+          if (Array.isArray(pair) && pair[0] && pair[1]) _map.set(String(pair[0]), String(pair[1]));
+        }
+      }
+    }
+  } catch (e) {}
 
   function esc(s) {
     return String(s ?? "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
@@ -39,6 +52,7 @@
   function clear() {
     _map.clear();
     _studyCode = "";
+    try { sessionStorage.removeItem(ROSTER_SS_KEY); } catch (e) {}
   }
 
   function setMap(entries, studyCode) {
@@ -49,6 +63,9 @@
       const nv = String(v || "").trim().slice(0, 100);
       if (nk && nv) _map.set(nk, nv);
     }
+    try {
+      sessionStorage.setItem(ROSTER_SS_KEY, JSON.stringify({ studyCode: _studyCode, entries: [..._map.entries()] }));
+    } catch (e) {}
     return _map.size;
   }
 
@@ -281,9 +298,9 @@
     card.innerHTML = `
       <div class="bvcr-top">
         <div>
-          <span class="bvcr-tag">100 % Local · 0 PII en servidor</span>
-          <h3 class="bvcr-h">Nómina Local: asignar códigos y enlaces a tu lista</h3>
-          <p class="bvcr-sub">Pega tu lista de participantes o sube un Excel/CSV. Tu navegador genera códigos anónimos (<code>EST-001</code>…) y descarga tu <strong>Llave Privada Local</strong> sin enviar ningún nombre a internet.</p>
+          <span class="bvcr-tag">Solo en tu dispositivo · Sin nombres en servidor</span>
+          <h3 class="bvcr-h">Lista privada de códigos y nombres</h3>
+          <p class="bvcr-sub">Pega tu lista de participantes o sube un Excel/CSV. Tu navegador genera códigos anónimos (<code>EST-001</code>…) y descarga un <strong>Excel privado con códigos y enlaces</strong> sin enviar ningún nombre a internet.</p>
         </div>
         <button type="button" class="bvcr-x" id="bvcrClose" aria-label="Cerrar">&times;</button>
       </div>
@@ -304,7 +321,7 @@
       <div id="bvcrPrevBox" style="display:none;">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-top:.55rem;font-size:.78rem;color:#334155;">
           <strong id="bvcrCntLbl">0 participantes</strong>
-          <span style="color:#0F766E;font-weight:600;">Listo para descargar Llave Local</span>
+          <span style="color:#0F766E;font-weight:600;">Listo para descargar tu Excel privado</span>
         </div>
         <div class="bvcr-tbl-wrap">
           <table class="bvcr-tbl">
@@ -314,11 +331,11 @@
         </div>
       </div>
       <div class="bvcr-note">
-        <strong>Privacidad garantizada:</strong> ningún nombre se sube ni se guarda en BIVEC. Después de aplicar el test, carga tu archivo <code>Llave_Privada_LOCAL</code> aquí mismo para que tus PDFs y tu <code>.zip</code> salgan con nombres reales en 1 clic.
+        <strong>Privacidad garantizada:</strong> ningún nombre se sube ni se guarda en BIVEC. Después de aplicar el test, vuelve aquí y carga este mismo Excel para que tus PDFs y descargas salgan con nombres reales automáticamente.
       </div>
       <div class="bvcr-acts">
-        <button type="button" class="bvcr-btn" id="bvcrDlBtn" disabled>Descargar Llave_Privada_LOCAL.xlsx</button>
-        <button type="button" class="bvcr-btn soft" id="bvcrSwitchLoad" style="flex:0 1 auto;">Ya tengo mi Llave → Cargar</button>
+        <button type="button" class="bvcr-btn" id="bvcrDlBtn" disabled>Descargar Excel de códigos y nombres (.xlsx)</button>
+        <button type="button" class="bvcr-btn soft" id="bvcrSwitchLoad" style="flex:0 1 auto;">Ya tengo mi lista → Cargar</button>
       </div>
     `;
     bg.classList.add("open");
@@ -374,21 +391,21 @@
     card.innerHTML = `
       <div class="bvcr-top">
         <div>
-          <span class="bvcr-tag">Solo en memoria RAM · 0 PII en servidor</span>
-          <h3 class="bvcr-h">Personalizar informes con tu Llave Privada Local</h3>
-          <p class="bvcr-sub">Carga tu archivo <code>Llave_Privada_LOCAL.xlsx</code> (o cualquier Excel/CSV con columnas <strong>Codigo</strong> y <strong>Nombre</strong>) para ver nombres reales en este panel y estamparlos en tus PDFs y descargas <code>.zip</code>.</p>
+          <span class="bvcr-tag">Solo en esta pestaña · Sin nombres en servidor</span>
+          <h3 class="bvcr-h">Ver nombres reales en el panel y en los PDFs</h3>
+          <p class="bvcr-sub">Carga tu Excel de códigos y nombres (o cualquier Excel/CSV con columnas <strong>Codigo</strong> y <strong>Nombre</strong>) para ver nombres reales en este panel y estamparlos en tus PDFs y descargas <code>.zip</code>.</p>
         </div>
         <button type="button" class="bvcr-x" id="bvcrClose" aria-label="Cerrar">&times;</button>
       </div>
-      ${curN > 0 ? `<div class="bvcr-note" style="display:flex;justify-content:space-between;align-items:center;gap:.6rem;"><span><strong>Activa en memoria:</strong> ${curN} nombres cargados solo en esta pestaña.</span><button type="button" class="bvcr-btn soft" id="bvcrClearBtn" style="flex:0 0 auto;min-height:32px;padding:.25rem .65rem;font-size:.76rem;">Limpiar memoria</button></div>` : ""}
+      ${curN > 0 ? `<div class="bvcr-note" style="display:flex;justify-content:space-between;align-items:center;gap:.6rem;"><span><strong>Lista activa:</strong> ${curN} nombres cargados solo en esta pestaña.</span><button type="button" class="bvcr-btn soft" id="bvcrClearBtn" style="flex:0 0 auto;min-height:32px;padding:.25rem .65rem;font-size:.76rem;">Quitar lista</button></div>` : ""}
       <label class="bvcr-dz" for="bvcrLoadInput">
-        <strong style="display:block;font-size:.88rem;color:#142B47;margin-bottom:.25rem;">Haz clic para seleccionar tu Llave_Privada_LOCAL (.xlsx o .csv)</strong>
-        <span style="font-size:.77rem;color:#64748B;">Se procesa instantáneamente en tu navegador y se borra automáticamente al cerrar la pestaña.</span>
+        <strong style="display:block;font-size:.88rem;color:#142B47;margin-bottom:.25rem;">Haz clic para seleccionar tu Excel o CSV de códigos y nombres</strong>
+        <span style="font-size:.77rem;color:#64748B;">Se procesa al instante en tu navegador y se borra automáticamente al cerrar la pestaña.</span>
         <input id="bvcrLoadInput" type="file" accept=".xlsx,.xls,.csv,.txt" style="display:none;">
       </label>
       <div id="bvcrLoadStatus" style="margin-top:.65rem;font-size:.8rem;color:#0F766E;font-weight:600;"></div>
       <div class="bvcr-acts">
-        <button type="button" class="bvcr-btn soft" id="bvcrGoPrep">Crear nueva Nómina Local (200+ códigos)</button>
+        <button type="button" class="bvcr-btn soft" id="bvcrGoPrep">Crear nueva lista de códigos (200+ personas)</button>
         <button type="button" class="bvcr-btn" id="bvcrDoneBtn" style="flex:0 1 auto;">Listo</button>
       </div>
     `;
@@ -419,7 +436,7 @@
         }
         const n = setMap(entries, opts?.studyCode || "");
         stEl.style.color = "#0F766E";
-        stEl.textContent = `✓ ${n} nombres cargados en memoria RAM (0 datos enviados al servidor).`;
+        stEl.textContent = `✓ ${n} nombres cargados solo en esta pestaña (ningún nombre sale de tu equipo).`;
         if (typeof opts?.onLoaded === "function") opts.onLoaded(n);
         setTimeout(closeModal, 750);
       } catch (e) {

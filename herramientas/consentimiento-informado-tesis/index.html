@@ -554,6 +554,7 @@
 </footer>
 <!-- BIVEC:FOOTER:END -->
 
+<script src="/shared/bivec-consent-legal.js?v=20261220v4"></script>
 <script>
 var CONSENT_LAWS = {
   EC: { name: "Ecuador", comite: "Comité de Ética de Investigación en Seres Humanos (CEISH)", law: "Ley Orgánica de Protección de Datos Personales (LOPDP, 2021) y lineamientos CEISH del MSP", crisis: "Línea 171 opción 6 (MSP Ecuador) · Emergencias 911" },
@@ -584,8 +585,16 @@ function setCTab(tab) {
   renderConsent();
 }
 
+function resolveConsentToolCountry(code) {
+  if (window.BivecConsent && window.BivecConsent.COUNTRIES && window.BivecConsent.COUNTRIES[code]) {
+    var c = window.BivecConsent.COUNTRIES[code];
+    return { code: c.code, name: c.name, comite: "Comité de Ética (" + c.committeeAcronym + ")", acronym: c.committeeAcronym, law: c.fullLaw, crisis: c.crisis };
+  }
+  var fb = CONSENT_LAWS[code] || CONSENT_LAWS.INT;
+  return { code: code || "INT", name: fb.name, comite: fb.comite, acronym: "CEI", law: fb.law, crisis: fb.crisis };
+}
 function getConsentData() {
-  var cKey = document.getElementById("cCountry").value || "EC";
+  var cKey = document.getElementById("cCountry").value || "INT";
   var careerKey = document.getElementById("cCareer").value || "psico";
   var modKey = document.getElementById("cModality").value || "anon_web";
   var riskKey = document.getElementById("cRisk").value || "none";
@@ -595,7 +604,7 @@ function getConsentData() {
   var email = (document.getElementById("cEmail").value || "").trim() || "[correo@universidad.edu]";
   var duration = (document.getElementById("cDuration").value || "").trim() || "10 a 15 minutos";
   var instruments = (document.getElementById("cInstruments").value || "").trim() || "[Instrumento(s) o cuestionario estructurado]";
-  var cty = CONSENT_LAWS[cKey] || CONSENT_LAWS.EC;
+  var cty = resolveConsentToolCountry(cKey);
   var area = CAREER_LABELS[careerKey] || CAREER_LABELS.otra;
 
   var procTxt = modKey === "anon_web"
@@ -860,13 +869,21 @@ function downloadCustomDocx() {
   ]);
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "Consentimiento_Informado_CEISH_" + document.getElementById("cCountry").value + "_BIVEC.docx";
+  var acClean = String(d.cty.acronym || "CEI").replace(/[^A-Za-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+  a.download = "Consentimiento_Informado_" + acClean + "_" + document.getElementById("cCountry").value + "_BIVEC.docx";
   a.click();
   setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   showConsentMsg("✓ Word editable (.docx) descargado");
 }
 
-renderConsent();
+(function initConsentTool22() {
+  var sel = document.getElementById("cCountry");
+  if (sel && window.BivecConsent) {
+    var defIso = window.BivecConsent.resolveDefaultJurisdiction("");
+    window.BivecConsent.populateJurisdictionSelect(sel, defIso, { includeLaw: true });
+  }
+  renderConsent();
+})();
 </script>
 </body>
 </html>

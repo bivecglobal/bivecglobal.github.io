@@ -9,6 +9,7 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://api.somosbivec.com" crossorigin>
   <script src="../shared/bivec-paywall.js?v=20261217p2" defer></script>
+  <script src="../shared/bivec-consent-legal.js?v=20261220v4"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
@@ -690,6 +691,11 @@
           </div>
         </div>
       </div>
+      <div class="field" style="margin-bottom:0.85rem;">
+        <label for="evJurisdiction">País (consentimiento legal y líneas de apoyo)</label>
+        <select id="evJurisdiction" onchange="onEvJurisdictionChange(this)" style="width:100%;height:39px;padding:0 0.65rem;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:0.83rem;color:var(--ink);"></select>
+        <div id="evJurisdictionHint" style="font-size:0.72rem;color:var(--muted);margin-top:0.25rem;line-height:1.35;">Se detecta según tu ubicación y puedes cambiarlo en 1 clic (21 países hispanohablantes + Internacional).</div>
+      </div>
       <div id="evGrpOpts" style="display:none;">
         <div class="field">
           <label>Ámbito</label>
@@ -716,22 +722,12 @@
             <div style="font-size:0.74rem;color:var(--muted);line-height:1.4;">Solo para encuestas poblacionales o tesis sin seguimiento clínico directo. En evaluación clínica mantén la pregunta 9 activa.</div>
           </div>
           <div style="margin-top:0.65rem;padding-top:0.55rem;border-top:1px solid var(--line);">
-            <label for="evJurisdiction" style="display:block;font-size:0.77rem;font-weight:600;color:var(--ink);margin-bottom:0.28rem;">Marco legal del consentimiento informado</label>
-            <select id="evJurisdiction" style="width:100%;height:36px;padding:0 0.6rem;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:0.79rem;color:var(--ink);">
-              <option value="INT">Internacional / LatAm (Helsinki y CIOMS)</option>
-              <option value="EC">Ecuador (LOPDP 2021 · CEISH)</option>
-              <option value="CO">Colombia (Ley 1581 · Res. 8430)</option>
-              <option value="MX">México (LFPDPPP · LGS)</option>
-              <option value="PE">Perú (Ley N.° 29733 · CIEI)</option>
-              <option value="CL">Chile (Ley N.° 21.719 · Ley 20.120)</option>
-              <option value="AR">Argentina (Ley N.° 25.326)</option>
-              <option value="ES">España (RGPD UE / LOPDGDD)</option>
-            </select>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.45rem;margin-top:0.45rem;">
-              <input id="evCeishRef" type="text" maxlength="80" placeholder="Código CEISH / IRB (opcional)" style="height:34px;font-size:0.77rem;">
-              <input id="evEthicsContact" type="text" maxlength="140" placeholder="Correo/contacto ético (opcional)" style="height:34px;font-size:0.77rem;">
+            <label style="display:block;font-size:0.77rem;font-weight:600;color:var(--ink);margin-bottom:0.28rem;">Datos para comité de ética (opcional)</label>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.45rem;">
+              <input id="evCeishRef" type="text" maxlength="80" placeholder="Código comité de ética (opcional)" style="height:34px;font-size:0.77rem;">
+              <input id="evEthicsContact" type="text" maxlength="140" placeholder="Correo o contacto ético (opcional)" style="height:34px;font-size:0.77rem;">
             </div>
-            <div style="font-size:0.72rem;color:var(--muted);margin-top:0.3rem;line-height:1.38;">Se mostrará en la pantalla de consentimiento y en tu Anexo verificable PDF/PNG.</div>
+            <div style="font-size:0.72rem;color:var(--muted);margin-top:0.3rem;line-height:1.38;">Aparecen en el consentimiento del participante y en el anexo descargable.</div>
           </div>
         </details>
       </div>
@@ -878,6 +874,14 @@
         <button type="button" class="seg-opt active" data-v="0" onclick="pickSeg('edShowGrid','edShow',this)">Ocultar resultados<small>Solo visible para ti</small></button>
         <button type="button" class="seg-opt" data-v="1" onclick="pickSeg('edShowGrid','edShow',this)">Mostrar resultados<small>La persona evaluada ve su informe</small></button>
       </div>
+    </div>
+    <div class="field">
+      <label for="edJurisdiction">País y marco legal del consentimiento</label>
+      <select id="edJurisdiction" onchange="syncEdCommitteePlaceholder()" style="width:100%;height:38px;padding:0 0.65rem;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:0.82rem;color:var(--ink);"></select>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.45rem;margin-bottom:0.85rem;">
+      <input id="edCeishRef" type="text" maxlength="80" placeholder="Código comité de ética (opcional)" style="height:36px;font-size:0.79rem;">
+      <input id="edEthicsContact" type="text" maxlength="140" placeholder="Correo / contacto ético (opcional)" style="height:36px;font-size:0.79rem;">
     </div>
     <div id="edErr" class="err-msg"></div>
     <div class="btn-row" style="justify-content:space-between;margin-top:0.5rem;">
@@ -2210,7 +2214,7 @@ function renderEvalRows() {
         : "";
       if (hasBat) {
         const pct = nTot > 0 ? Math.min(100, Math.round((n2Tot / nTot) * 100)) : 0;
-        respCell = `<strong>${nTot}</strong> → <strong>${n2Tot}</strong> <span style="color:var(--muted);font-size:0.75rem;">/ ${maxCap}</span>${nTot > 0 ? `<div style="font-size:0.71rem;color:var(--muted);">${pct}% completaron ambas</div>` : ""}${capBtn}`;
+        respCell = `<strong>${nTot}</strong> <span style="color:var(--muted);font-size:0.74rem;">en Test 1</span> · <strong>${n2Tot}</strong> <span style="color:var(--muted);font-size:0.74rem;">en Test 2 / ${maxCap}</span>${nTot > 0 ? `<div style="font-size:0.71rem;color:var(--muted);">${pct} % completaron ambos tests</div>` : ""}${capBtn}`;
       } else {
         respCell = `<strong>${nTot}</strong> <span style="color:var(--muted);font-size:0.78rem;">/ ${maxCap}</span>${s.tier === "pro" ? `<span class="tag ok" style="margin-left:0.3rem;">PRO</span>` : (s.tier === "study_pass" ? `<span class="tag ok" style="margin-left:0.3rem;">PASE</span>` : "")}${capBtn}`;
       }
@@ -2245,7 +2249,7 @@ function renderEvalRows() {
       ? (nTot > 0
           ? `<a class="btn btn-soft btn-sm" href="${panelUrl}">${docSvg}Abrir informe</a>${hasBat ? (n2Tot > 0 ? `<a class="btn btn-ghost btn-sm" href="${panel2Url}">${esc(im2.tag)} ›</a>` : (part2Url ? `<button type="button" class="btn btn-ghost btn-sm" data-copy-url="${esc(part2Url)}" onclick="copyText(this.dataset.copyUrl, this)">Copiar Parte 2</button>` : "")) : ""}`
           : `<a class="btn btn-soft btn-sm" title="Abrir directo en la Pregunta 1 para aplicar en persona" href="${directUrl}">${playSvg}Aplicar aquí</a><button class="btn btn-ghost btn-sm" title="Copiar enlace del test" data-copy-url="${esc(partUrl)}" onclick="copyText(this.dataset.copyUrl, this)">Copiar</button>`)
-      : `<a class="btn btn-soft btn-sm" href="${panelUrl}">${grpSvg}${hasBat ? "Ver batería" : "Ver grupo"}</a><button class="btn btn-ghost btn-sm" title="Copiar enlace" data-copy-url="${esc(partUrl)}" onclick="copyText(this.dataset.copyUrl, this)">Copiar</button>`;
+      : `<a class="btn btn-soft btn-sm" href="${panelUrl}">${grpSvg}${hasBat ? "Ver grupo (2 tests)" : "Ver grupo"}</a><button class="btn btn-ghost btn-sm" title="Copiar enlace" data-copy-url="${esc(partUrl)}" onclick="copyText(this.dataset.copyUrl, this)">Copiar</button>`;
 
     const mobMetaHtml = [
       hasBat ? `<span class="inst-chip">${esc(im.tag)} + ${esc(im2.tag)}</span>` : `<span class="inst-chip">${esc(im.tag)}</span>`,
@@ -2589,7 +2593,7 @@ function setEvalTab(t) {
   document.getElementById("evTabGrp").classList.toggle("active", t === "group");
   document.getElementById("evGrpOpts").style.display = t === "group" ? "block" : "none";
   document.getElementById("evErr").textContent = "";
-  document.getElementById("evNameLbl").textContent = t === "one" ? "Código o iniciales" : "Nombre del grupo";
+  document.getElementById("evNameLbl").textContent = t === "one" ? "Código o iniciales (sin nombre completo)" : "Nombre del grupo";
   document.getElementById("evName").placeholder = t === "one" ? "Ej. PAC-01" : "Ej. Ventas-2026";
   syncEvalInstrument();
   syncBatteryPayButton();
@@ -2839,11 +2843,11 @@ async function openBillingPortal(btn) {
   const orig = btn ? btn.textContent : "";
   if (btn) { btn.disabled = true; btn.textContent = "Abriendo..."; }
   try {
-    const r = await api("/api/billing/portal-session", { method: "POST", body: JSON.stringify({ workspace_id: state.activeWorkspaceId || "" }) });
+    const r = await api("/api/billing/portal-session", { method: "POST", body: JSON.stringify({ workspace_id: state?.active_workspace?.id || "" }) });
     if (r && r.portal_url) { window.open(r.portal_url, "_blank", "noopener"); }
-    else { toast("Aún no tienes facturas con Paddle en este espacio.", true); }
+    else { showToast("Aún no tienes facturas registradas en este espacio.", true); }
   } catch (e) {
-    toast(e?.message || "Aún no hay facturas registradas en este espacio.", true);
+    showToast(e?.message || "Aún no hay facturas registradas en este espacio.", true);
   } finally {
     if (btn) { btn.disabled = false; btn.textContent = orig; }
   }
@@ -2980,7 +2984,12 @@ function openRowMenu(ev, code) {
     ? `<a class="ctx-item" href="${panelUrl}">Ver Parte 1 (${esc(im.tag)})</a><a class="ctx-item" href="${panel2Url}">Ver Parte 2 (${esc(im2.tag)})</a>`
     : `<a class="ctx-item" href="${panelUrl}">${nTot > 0 ? "Ver resultados" : "Ver estado"}</a>`;
   const optInBtn = (!isInd && ["investigacion", "tesis"].includes(s.purpose || "") && nTot >= 1 && !s.norm_opt_in)
-    ? `<button type="button" class="ctx-item" style="color:#0F766E;font-weight:600;" data-code="${esc(s.code)}" onclick="closeRowMenu();optInStudyNorms(this.dataset.code)">Aportar a baremos abiertos${nTot >= 100 ? " (+1 Pase gratis)" : ""}</button>`
+    ? `<button type="button" class="ctx-item" style="color:#0F766E;font-weight:600;" data-code="${esc(s.code)}" onclick="closeRowMenu();optInStudyNorms(this.dataset.code)">Compartir datos anónimos para baremos${nTot >= 100 ? " (+1 Pase gratis)" : ""}</button>`
+    : "";
+  const verifBtn = !isInd
+    ? (nTot > 0
+        ? `<button type="button" class="ctx-item" data-code="${esc(s.code)}" onclick="closeRowMenu();openVerificationAnexoFromSuite(this.dataset.code)">Certificado de aplicación (anexo)</button>`
+        : `<button type="button" class="ctx-item" disabled style="opacity:0.48;cursor:not-allowed;" title="Se habilita al recibir la primera respuesta">Certificado de aplicación (esperando respuestas)</button>`)
     : "";
   m.innerHTML = `
     ${batLinks}
@@ -2988,7 +2997,8 @@ function openRowMenu(ev, code) {
     ${addTestBtn}
     ${optInBtn}
     <a class="ctx-item" href="${waUrl}" target="_blank" rel="noopener noreferrer" onclick="closeRowMenu()">Enviar test por WhatsApp</a>
-    <button type="button" class="ctx-item" data-code="${esc(s.code)}" onclick="closeRowMenu();openConsentAnexoFromSuite(this.dataset.code)">Anexo Consentimiento (PNG / PDF)</button>
+    <button type="button" class="ctx-item" data-code="${esc(s.code)}" onclick="closeRowMenu();openConsentAnexoFromSuite(this.dataset.code)">Consentimiento informado (anexo)</button>
+    ${verifBtn}
     ${expandBtn}
     <button type="button" class="ctx-item" onclick="closeRowMenu();openEditEvalModal('${esc(s.code)}')">Editar nombre y ajustes</button>
     <button type="button" class="ctx-item" onclick="closeRowMenu();quickToggleOpen('${esc(s.code)}', ${s.is_open ? 'false' : 'true'})">${s.is_open ? "Cerrar enlace" : "Reabrir enlace"}</button>
@@ -3004,16 +3014,13 @@ function openRowMenu(ev, code) {
   m.style.top = `${top}px`;
 }
 
-async function openConsentAnexoFromSuite(code) {
+async function fetchSuiteAnnexContext(code) {
   const s = (state?.studies || []).find(x => x.code === code);
-  if (!s) return;
-  if (!window.BivecConsent || typeof window.BivecConsent.openAnexoModal !== "function") {
-    showToast("Cargando módulo de consentimiento...", true);
-    return;
-  }
-  showToast("Generando Anexo con datos actualizados...");
-  const ws = (state?.workspaces || []).find(w => w.id === state?.active_workspace_id) || {};
+  if (!s) return null;
+  const ws = state?.active_workspace || (state?.workspaces || []).find(w => w.id === state?.active_workspace?.id) || {};
   let panelStudy = s;
+  let battery = null;
+  let kpi = { total_n: Number(s.total_n || 0), valid_n: Number(s.valid_n || 0), flagged_n: Number(s.flagged_n || 0) };
   let audit = {
     jurisdiction: s.jurisdiction || "INT",
     total_n: Number(s.total_n || 0),
@@ -3025,14 +3032,39 @@ async function openConsentAnexoFromSuite(code) {
     const pData = await api(`/api/studies/${encodeURIComponent(code)}/summary`);
     if (pData && pData.study) panelStudy = Object.assign({}, s, pData.study);
     if (pData && pData.consent_audit) audit = Object.assign(audit, pData.consent_audit);
-    if (pData && pData.kpi && typeof pData.kpi.total_n === "number") audit.total_n = pData.kpi.total_n;
+    if (pData && pData.kpi) kpi = Object.assign(kpi, pData.kpi);
+    if (pData && pData.battery) battery = pData.battery;
   } catch (e) {}
-  window.BivecConsent.openAnexoModal({
+  return {
     study: panelStudy,
     consentAudit: audit,
-    clinic: ws.default_clinic || panelStudy.institution || ws.name || "",
-    evaluator: ws.default_evaluator || state?.user?.name || ""
-  });
+    kpi,
+    battery,
+    clinic: panelStudy.institution || ws.brand_name || "",
+    evaluator: panelStudy.report_evaluator || ws.default_evaluator || state?.user?.name || "",
+    totalN: Number(kpi.total_n || 0),
+    validN: Number(kpi.valid_n || 0)
+  };
+}
+async function openConsentAnexoFromSuite(code) {
+  if (!window.BivecConsent || typeof window.BivecConsent.openAnexoModal !== "function") {
+    showToast("Cargando módulo de consentimiento...", true);
+    return;
+  }
+  showToast("Preparando consentimiento informado...");
+  const ctx = await fetchSuiteAnnexContext(code);
+  if (!ctx) return;
+  window.BivecConsent.openAnexoModal(ctx);
+}
+async function openVerificationAnexoFromSuite(code) {
+  if (!window.BivecConsent || typeof window.BivecConsent.openVerificationAnnexModal !== "function") {
+    showToast("Cargando módulo de verificación...", true);
+    return;
+  }
+  showToast("Preparando certificado de aplicación...");
+  const ctx = await fetchSuiteAnnexContext(code);
+  if (!ctx) return;
+  window.BivecConsent.openVerificationAnnexModal(ctx);
 }
 
 async function attachSecondTestFromSuite(code) {
@@ -3114,6 +3146,13 @@ async function startFollowupFromSuite(code) {
   }
 }
 
+function syncEdCommitteePlaceholder() {
+  const sel = document.getElementById("edJurisdiction");
+  const inp = document.getElementById("edCeishRef");
+  if (!sel || !inp || !window.BivecConsent) return;
+  const c = window.BivecConsent.getCountry(sel.value);
+  inp.placeholder = `Código ${c.committeeAcronym} / comité de ética (opcional)`;
+}
 function openEditEvalModal(code) {
   const s = (state?.studies || []).find(x => x.code === code);
   if (!s) return;
@@ -3123,6 +3162,15 @@ function openEditEvalModal(code) {
   populateFolderCSelect("csEdProj", "csEdProjMenu", "csEdProjLbl", "edProj", s.project_id || "");
   setSegVal("edOpenGrid", "edOpen", s.is_open ? "1" : "0");
   setSegVal("edShowGrid", "edShow", s.show_results ? "1" : "0");
+  const edJur = document.getElementById("edJurisdiction");
+  if (edJur && window.BivecConsent) {
+    window.BivecConsent.populateJurisdictionSelect(edJur, s.jurisdiction || "INT", { includeLaw: true });
+    syncEdCommitteePlaceholder();
+  }
+  const edRef = document.getElementById("edCeishRef");
+  if (edRef) edRef.value = s.ceish_ref || "";
+  const edCon = document.getElementById("edEthicsContact");
+  if (edCon) edCon.value = s.ethics_contact || "";
   document.getElementById("edErr").textContent = "";
   document.querySelectorAll("#editEvalModal .help-wrap.open").forEach(el => el.classList.remove("open"));
   openModal("editEvalModal");
@@ -3138,7 +3186,10 @@ async function saveEvalEdits(btn) {
       title,
       project_id: document.getElementById("edProj").value || null,
       is_open: document.getElementById("edOpen").value === "1",
-      show_results: document.getElementById("edShow").value === "1"
+      show_results: document.getElementById("edShow").value === "1",
+      jurisdiction: document.getElementById("edJurisdiction")?.value || "INT",
+      ceish_ref: (document.getElementById("edCeishRef")?.value || "").trim(),
+      ethics_contact: (document.getElementById("edEthicsContact")?.value || "").trim()
     };
     const sObj = (state?.studies || []).find(x => x.code === editingCode);
     await api(`/api/studies/${encodeURIComponent(editingCode)}`, { method: "PATCH", body: JSON.stringify(patch) });
@@ -3155,6 +3206,9 @@ async function saveEvalEdits(btn) {
       sObj.project_id = patch.project_id;
       sObj.is_open = patch.is_open ? 1 : 0;
       sObj.show_results = patch.show_results ? 1 : 0;
+      sObj.jurisdiction = patch.jurisdiction;
+      sObj.ceish_ref = patch.ceish_ref;
+      sObj.ethics_contact = patch.ethics_contact;
       if (p2Ok && sObj.next_study_code) {
         const s2 = (state?.studies || []).find(x => x.code === sObj.next_study_code);
         if (s2) {
@@ -3162,6 +3216,9 @@ async function saveEvalEdits(btn) {
           s2.project_id = patch.project_id;
           s2.is_open = patch.is_open ? 1 : 0;
           s2.show_results = patch.show_results ? 1 : 0;
+          s2.jurisdiction = patch.jurisdiction;
+          s2.ceish_ref = patch.ceish_ref;
+          s2.ethics_contact = patch.ethics_contact;
         }
       }
       saveMeCache();
@@ -3247,9 +3304,9 @@ async function optInStudyNorms(code) {
   if (!sObj) return;
   const nTot = Number(sObj.total_n || 0);
   const ok = await appConfirm({
-    title: "Aportar vectores anónimos a baremos abiertos",
-    message: `Solo se compartirán estadísticas numéricas agregadas y vectores anónimos de "${sObj.title || code}" (0 datos personales; nunca se redistribuyen filas crudas ni códigos).${nTot >= 100 ? " Como tu estudio supera 100 respuestas válidas, recibirás automáticamente +1 Pase de Estudio gratis ($29 · cupo 500)." : ""}`,
-    okText: "Sí, aportar sin subir Excel"
+    title: "Compartir datos anónimos para baremos del país",
+    message: `Solo se usarán los promedios y respuestas anónimas de "${sObj.title || code}" para mejorar los baremos de tu país (sin nombres ni datos individuales).${nTot >= 100 ? " Como tu estudio supera 100 respuestas válidas, recibirás automáticamente +1 Pase de Estudio gratis ($29 · hasta 500 personas)." : ""}`,
+    okText: "Sí, compartir de forma anónima"
   });
   if (!ok) return;
   try {
@@ -3264,15 +3321,39 @@ async function optInStudyNorms(code) {
   }
 }
 
-(async function autoSelectGeoJurisdiction() {
+function syncEvCommitteePlaceholder() {
+  const sel = document.getElementById("evJurisdiction");
+  const inp = document.getElementById("evCeishRef");
+  const hint = document.getElementById("evJurisdictionHint");
+  if (!sel || !window.BivecConsent) return;
+  const c = window.BivecConsent.getCountry(sel.value);
+  if (inp) inp.placeholder = `Código ${c.committeeAcronym} / comité de ética (opcional)`;
+  if (hint) hint.textContent = `Marco activo: ${c.shortLaw} · Comité: ${c.committeeAcronym}. Puedes cambiarlo antes o después.`;
+}
+function onEvJurisdictionChange(sel) {
+  try { if (sel && sel.value) localStorage.setItem("bivec:jurisdiction", sel.value); } catch (e) {}
+  syncEvCommitteePlaceholder();
+}
+(async function initEvJurisdiction22() {
+  const sel = document.getElementById("evJurisdiction");
+  if (!sel || !window.BivecConsent) return;
+  const initIso = window.BivecConsent.resolveDefaultJurisdiction("");
+  window.BivecConsent.populateJurisdictionSelect(sel, initIso, { includeLaw: true });
+  syncEvCommitteePlaceholder();
   try {
-    const sel = document.getElementById("evJurisdiction");
-    if (!sel) return;
-    const r = await fetch(`${API}/api/geo`);
-    if (!r.ok) return;
-    const d = await r.json();
-    const iso = String(d?.country_iso || "").toUpperCase();
-    if ([...sel.options].some(o => o.value === iso)) sel.value = iso;
+    let saved = "";
+    try { saved = localStorage.getItem("bivec:jurisdiction") || ""; } catch (e) {}
+    if (!saved) {
+      const r = await fetch(`${API}/api/geo`);
+      if (r.ok) {
+        const d = await r.json();
+        const geoIso = String(d?.country_iso || "").toUpperCase();
+        if (geoIso && window.BivecConsent.COUNTRIES[geoIso]) {
+          sel.value = geoIso;
+          syncEvCommitteePlaceholder();
+        }
+      }
+    }
   } catch (e) {}
 })();
 
@@ -3282,6 +3363,5 @@ loadMe();
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
 </button>
 <script>(function(){var t=document.getElementById("bivecTopBtn");if(!t)return;window.addEventListener("scroll",function(){t.classList.toggle("show",window.scrollY>420);},{passive:true});})();</script>
-<script src="../shared/bivec-consent-legal.js?v=20261220v3" defer></script>
 </body>
 </html>
