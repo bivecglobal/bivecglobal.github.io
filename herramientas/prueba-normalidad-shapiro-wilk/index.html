@@ -88,11 +88,11 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261217p2" />
-  <script src="/shared/bivec-chrome.js?v=20261217p2" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u1" />
+  <script src="/shared/bivec-chrome.js?v=20261221u1" defer></script>
   <script src="/shared/bivec-docx-apa7.js?v=20261220v2" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
@@ -122,7 +122,8 @@
     .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-bottom:1rem}
     table{width:100%;border-collapse:collapse;font-size:.82rem}
     caption{text-align:left;padding:.55rem .75rem;font-size:.78rem;color:var(--muted);background:var(--subtle);border-bottom:1px solid var(--line);font-weight:600}
-    th,td{padding:.55rem .6rem;border-bottom:1px solid #F1F5F9;text-align:center;white-space:nowrap}
+    th{padding:.55rem .6rem;border-bottom:1px solid #F1F5F9;text-align:center;white-space:nowrap}
+    td{padding:.55rem .6rem;border-bottom:1px solid #F1F5F9;text-align:center}
     th:first-child,td:first-child{text-align:left}
     th{background:#F8FAFC;color:var(--muted);font-size:.75rem;font-weight:700}
     .pill-ok{display:inline-block;padding:.15rem .52rem;border-radius:999px;background:var(--ok-soft);color:var(--ok);font-weight:700;font-size:.74rem}
@@ -134,10 +135,10 @@
     .info-sec{margin-top:2.4rem;max-width:840px}
     .info-sec h2{font-size:1.25rem;margin:1.6rem 0 .5rem;color:var(--brand)}
     .info-sec p,.info-sec li{font-size:.93rem;color:#334155}
-    @media(max-width:860px){.grid-2{grid-template-columns:1fr}}
+    @media(max-width:860px){.grid-2{grid-template-columns:minmax(0,1fr)}}
   </style>
 </head>
-<body>
+<body data-bvc-tool="1">
 <!-- BIVEC:HEADER:START -->
 <header id="siteHeader" class="bvc-hdr">
   <div class="bvc-hdr-in">
@@ -197,43 +198,22 @@
 
       <div class="bvc-nav-item" data-dd="herramientas">
         <button type="button" class="bvc-nav-trigger is-active" aria-expanded="false" aria-controls="bvcDdTools">Herramientas <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-        <div id="bvcDdTools" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Herramientas gratuitas">
-          <a class="bvc-dd-a" href="/herramientas/">
-            <strong>Todas las herramientas</strong>
-            <span>Utilidades 100 % gratuitas en tu navegador</span>
-          </a>
-          <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/">
-            <strong>Tamaño de muestra (APA 7)</strong>
-            <span>Fórmula de Cochran + ajuste por pérdida</span>
-          </a>
-          <a class="bvc-dd-a" href="/herramientas/v-de-aiken/">
-            <strong>Calculadora V de Aiken (IC 95 %)</strong>
-            <span>Validez por jueces expertos + tabla APA 7</span>
-          </a>
-          <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/">
-            <strong>Alfa de Cronbach y Omega (α / ω)</strong>
-            <span>Detector de ítems inversos + tabla APA 7</span>
-          </a>
-          <a class="bvc-dd-a" href="/herramientas/generador-baremos-percentiles/">
-            <strong>Generador de Baremos y Percentiles</strong>
-            <span>Percentiles, Z, T, Estaninos y Stanones</span>
-          </a>
-          <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/">
-            <strong>Consentimiento Informado (Word/PDF)</strong>
-            <span>Formato CEISH / IRB por país (0 PII)</span>
-          </a>
-          <a class="bvc-dd-a" href="/herramientas/calculadora-rci-cambio-clinico/">
-            <strong>Calculadora RCI (Evolución clínica)</strong>
-            <span>Cambio fiable T1→T2 para PHQ-9 y GAD-7</span>
-          </a>
-          <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/">
-            <strong>Normalidad (Shapiro-Wilk / K-S)</strong>
-            <span>Tabla APA 7 en Word + decisión paramétrica</span>
-          </a>
-          <a class="bvc-dd-a" href="/herramientas/contraste-hipotesis-apa7/">
-            <strong>Contraste de Hipótesis (APA 7)</strong>
-            <span>Spearman, Pearson, Chi², Mann-Whitney, t, Kruskal</span>
-          </a>
+        <div id="bvcDdTools" class="bvc-dd bvc-dd-wide" role="region" aria-label="Herramientas gratuitas">
+          <div class="bvc-dd-col">
+            <div class="bvc-dd-label">Calculadoras APA 7 gratis</div>
+            <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach, Omega y KR-20</strong><span>Confiabilidad + detección de ítems inversos</span></a>
+            <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/"><strong>Tamaño muestral (Cochran)</strong><span>Población finita/infinita + párrafo APA 7</span></a>
+            <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken (IC 95 %)</strong><span>Validez por juicio de expertos + Word</span></a>
+            <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk / K-S)</strong><span>Semáforo paramétrica vs. no paramétrica</span></a>
+          </div>
+          <div class="bvc-dd-col">
+            <div class="bvc-dd-label">Análisis, ética y verificación</div>
+            <a class="bvc-dd-a" href="/herramientas/contraste-hipotesis-apa7/"><strong>Contraste de hipótesis APA 7</strong><span>Spearman, Pearson, Chi², Mann-Whitney, Wilcoxon</span></a>
+            <a class="bvc-dd-a" href="/herramientas/generador-baremos-percentiles/"><strong>Generador de baremos y percentiles</strong><span>Terciles, estanones, puntos T y tabla Word</span></a>
+            <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado (22 países)</strong><span>Editable .docx y PDF según normativa local</span></a>
+            <a class="bvc-dd-a" href="/herramientas/calculadora-rci-cambio-clinico/"><strong>Cambio clínico fiable (RCI / ICF)</strong><span>Seguimiento T1 → T2 en consulta clínica</span></a>
+            <a class="bvc-dd-a" href="/herramientas/"><strong>Ver todas las herramientas →</strong><span>8 calculadoras + auditor Excel + verificador</span></a>
+          </div>
         </div>
       </div>
 
@@ -366,6 +346,7 @@
 58	47
 62	45</textarea>
       <div class="btn-row">
+        <button type="button" class="btn btn-soft" onclick="pasteNormClipboard()">Pegar desde Excel</button>
         <button type="button" class="btn btn-soft" onclick="loadNormalSample()">Ejemplo normal (n = 25)</button>
         <button type="button" class="btn btn-soft" onclick="loadSkewedSample()">Ejemplo no normal (n = 60)</button>
         <button type="button" class="btn btn-soft" onclick="document.getElementById('normInput').value='';calcNormality()">Limpiar</button>
@@ -391,14 +372,14 @@
       <div id="apaNormalityOut" class="apa-box"></div>
       <div class="btn-row">
         <button type="button" class="btn btn-ok" onclick="downloadNormalityDocx()">Descargar Word APA 7 (.docx) ↓</button>
-        <button type="button" class="btn" onclick="copyNormalityApa()">Copiar párrafo APA 7</button>
+        <button type="button" class="btn btn-soft" onclick="copyNormalityApa()">Copiar párrafo APA 7</button>
         <button type="button" class="btn btn-soft" onclick="copyNormalityTsv()">Copiar tabla (Excel/Word)</button>
         <span id="nStatus" class="st-msg" role="status"></span>
       </div>
 
       <div class="bridge">
         <strong>Siguiente paso de tu Capítulo IV:</strong> Ya sabes si tus variables son normales o no normales. Ejecuta ahora tu correlación o comparación de grupos en 1 clic:
-        <br><a href="/herramientas/contraste-hipotesis-apa7/">Ir a Contraste de Hipótesis APA 7 (Spearman, Pearson, Chi², Mann-Whitney, Wilcoxon) →</a>
+        <div style="margin:0.55rem 0 0.45rem;"><button type="button" class="btn btn-sm" style="min-height:38px;" onclick="sendNormToHyp()">Pasar estos datos a Contraste de Hipótesis →</button></div><a href="/herramientas/contraste-hipotesis-apa7/">Abrir Contraste de Hipótesis en blanco →</a>
         <br><span style="font-size:.8rem;color:#475569;">¿Aún estás recolectando muestra de personalidad, depresión o ansiedad? <a href="/evaluacion/">Aplica tests validados gratis en BIVEC →</a></span>
       </div>
     </section>
@@ -453,6 +434,7 @@
         <a href="/instituciones/#planes">Planes y capacidades</a>
         <a href="/colaborar/">Auditor Excel y colaborar</a>
         <a href="/impacto/">Impacto abierto</a>
+        <a href="/v/">Verificador de constancias</a>
         <a href="/v/">Verificador criptográfico</a>
         <a href="/permanencia/">Pacto de permanencia</a>
       </div>
@@ -546,19 +528,23 @@
     summ2 *= 2;
     var ssumm2 = Math.sqrt(summ2);
     var rsn = 1 / Math.sqrt(n);
-    var a1 = poly(c1, 6, rsn) - a[1] / ssumm2;
-    var fac, i1;
-    if (n > 5) {
-      i1 = 3;
-      var a2 = -a[2] / ssumm2 + poly(c2, 6, rsn);
-      fac = Math.sqrt((summ2 - 2 * a[1] * a[1] - 2 * a[2] * a[2]) / (1 - 2 * a1 * a1 - 2 * a2 * a2));
-      a[2] = a2;
+    if (n === 3) {
+      a[1] = Math.SQRT1_2;
     } else {
-      i1 = 2;
-      fac = Math.sqrt((summ2 - 2 * a[1] * a[1]) / (1 - 2 * a1 * a1));
+      var a1 = poly(c1, 6, rsn) - a[1] / ssumm2;
+      var fac, i1;
+      if (n > 5) {
+        i1 = 3;
+        var a2 = -a[2] / ssumm2 + poly(c2, 6, rsn);
+        fac = Math.sqrt((summ2 - 2 * a[1] * a[1] - 2 * a[2] * a[2]) / (1 - 2 * a1 * a1 - 2 * a2 * a2));
+        a[2] = a2;
+      } else {
+        i1 = 2;
+        fac = Math.sqrt((summ2 - 2 * a[1] * a[1]) / (1 - 2 * a1 * a1));
+      }
+      a[1] = a1;
+      for (var j = i1; j <= nn2; j++) a[j] = -a[j] / fac;
     }
-    a[1] = a1;
-    for (var j = i1; j <= nn2; j++) a[j] = -a[j] / fac;
 
     // Normalize x for numerical stability
     var xMean = x.reduce(function (s, v) { return s + v; }, 0) / n;
@@ -634,9 +620,12 @@
   }
 
   function parseColumns(raw) {
-    var lines = raw.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+    var lines = raw.split(/\r?\n/).map(function (s) { return s.replace(/\r$/, ""); }).filter(function (s) { return s.trim() !== ""; });
     if (!lines.length) return [];
-    var sep = lines[0].indexOf("\t") >= 0 ? "\t" : (lines[0].indexOf(";") >= 0 ? ";" : (lines[0].indexOf(",") >= 0 && lines[0].split(",").length > 1 && isNaN(Number(lines[0].replace(",", "."))) ? "," : /\s+/));
+    var hasTab = lines.some(function (l) { return l.indexOf("\t") >= 0; });
+    var hasSemi = !hasTab && lines.some(function (l) { return l.indexOf(";") >= 0; });
+    var sep = hasTab ? "\t" : (hasSemi ? ";" : (lines[0].indexOf(",") >= 0 && lines[0].split(",").length > 1 && isNaN(Number(lines[0].trim().replace(",", "."))) ? "," : /\s+/));
+    if (sep instanceof RegExp) lines = lines.map(function (s) { return s.trim(); });
     var firstTokens = lines[0].split(sep).map(function (t) { return t.trim(); });
     var hasHeader = firstTokens.some(function (t) { return !/^-?\d+(?:[.,]\d+)?$/.test(t); });
     var startRow = hasHeader ? 1 : 0;
@@ -732,7 +721,31 @@
 
   window.loadNormalSample = function () {
     document.getElementById("normInput").value = "Estres_Laboral\tSatisfaccion\n42\t68\n45\t64\n48\t61\n50\t59\n51\t58\n52\t57\n53\t55\n54\t56\n55\t54\n56\t52\n57\t53\n58\t50\n59\t49\n60\t48\n61\t46\n63\t44\n65\t42\n66\t41\n69\t39\n72\t36\n49\t60\n53\t54\n56\t51\n58\t47\n62\t45";
-    window.calcNormality();
+    window.pasteNormClipboard = function () {
+    var el = document.getElementById("normInput");
+    if (!el) return;
+    if (navigator.clipboard && navigator.clipboard.readText) {
+      navigator.clipboard.readText().then(function (txt) {
+        if (txt && txt.trim()) { el.value = txt; window.calcNormality(); showNMsg("✓ Datos pegados desde tu portapapeles"); }
+        else { el.focus(); showNMsg("Copia tus columnas en Excel primero (Ctrl+C)."); }
+      }).catch(function () { el.focus(); el.select(); showNMsg("Pulsa Ctrl+V (o Mantener → Pegar) en el cuadro."); });
+    } else { el.focus(); showNMsg("Pulsa Ctrl+V (o Mantener → Pegar) en el cuadro."); }
+  };
+  window.sendNormToHyp = function () {
+    try {
+      var raw = document.getElementById("normInput").value || "";
+      var allNormal = _lastResults.length ? _lastResults.every(function (r) { return r.isNormal; }) : false;
+      sessionStorage.setItem("bivec:norm_to_hyp", JSON.stringify({
+        raw: raw,
+        allNormal: allNormal,
+        colCount: _lastResults.length,
+        at: Date.now()
+      }));
+    } catch (e) {}
+    window.location.href = "/herramientas/contraste-hipotesis-apa7/?from=normalidad";
+  };
+
+  window.calcNormality();
   };
 
   window.loadSkewedSample = function () {

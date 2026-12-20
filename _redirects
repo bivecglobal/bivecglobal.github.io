@@ -12,3 +12,7 @@
 /que-es-bivec/ /nosotros/ 301
 /diagnostico /evaluacion/ 301
 /diagnostico/ /evaluacion/ 301
+/planes /instituciones/#planes 301
+/planes/ /instituciones/#planes 301
+/planes/* /instituciones/#planes 301
+/.well-known/mcp/server-card.json https://api.somosbivec.com/.well-known/mcp/server-card.json 301

@@ -17,13 +17,14 @@
       if (!eventName || !toolSlug) return;
       var payload = JSON.stringify({ event: String(eventName), tool: String(toolSlug) });
       if (navigator.sendBeacon) {
-        var blob = new Blob([payload], { type: "application/json" });
+        var blob = new Blob([payload], { type: "text/plain;charset=UTF-8" });
         navigator.sendBeacon(API_BASE + "/api/telemetry/event", blob);
       } else {
         fetch(API_BASE + "/api/telemetry/event", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "text/plain;charset=UTF-8" },
           body: payload,
+          credentials: "omit",
           keepalive: true
         }).catch(function () {});
       }
@@ -32,6 +33,7 @@
 
   function xmlEsc(s) {
     return String(s == null ? "" : s)
+      .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
@@ -298,7 +300,7 @@
    */
   function buildApaTableXml(headers, rows, alignments, relReg) {
     var colCount = headers.length || 1;
-    var totalTwips = 9360;
+    var totalTwips = 9026;
     var colW = Math.floor(totalTwips / colCount);
     var grid = '<w:tblGrid>' + headers.map(function () { return '<w:gridCol w:w="' + colW + '"/>'; }).join('') + '</w:tblGrid>';
     var tblPr =
@@ -402,17 +404,22 @@
     var blob = buildZipBlob(entries);
     if (opts.returnBlob) return blob;
 
+    var fname = opts.filename || "BIVEC_Documento_APA7.docx";
+    if (!fname.endsWith(".docx")) fname += ".docx";
+    if (global.BivecDownload && typeof global.BivecDownload.smartDownload === "function") {
+      global.BivecDownload.smartDownload(blob, fname);
+      return blob;
+    }
     var url = URL.createObjectURL(blob);
     var a = document.createElement("a");
     a.href = url;
-    var fname = opts.filename || "BIVEC_Documento_APA7.docx";
-    a.download = fname.endsWith(".docx") ? fname : (fname + ".docx");
+    a.download = fname;
     document.body.appendChild(a);
     a.click();
     setTimeout(function () {
-      document.body.removeChild(a);
+      if (a.parentNode) a.parentNode.removeChild(a);
       URL.revokeObjectURL(url);
-    }, 800);
+    }, 4500);
     return blob;
   }
 
@@ -481,8 +488,26 @@
       relReg: relReg,
       returnBlob: Boolean(opts.returnBlob)
     });
-    if (!opts.returnBlob) track("export_click", toolSlug);
+    if (!opts.returnBlob) {
+      track("export_click", toolSlug);
+      try { showPostExportToast(); } catch (e) {}
+    }
     return blob;
+  }
+
+  function showPostExportToast() {
+    if (typeof document === "undefined" || !document.body) return;
+    if (location.pathname.indexOf("/app/") === 0 || location.pathname.indexOf("/test-") === 0) return;
+    var existing = document.getElementById("bvcPostDocxTip");
+    if (existing) existing.remove();
+    var bar = document.createElement("div");
+    bar.id = "bvcPostDocxTip";
+    bar.setAttribute("role", "status");
+    bar.style.cssText = "position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9990;background:#142B47;color:#fff;padding:0.7rem 1rem;border-radius:12px;box-shadow:0 12px 32px rgba(15,23,42,.26);display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;max-width:min(540px,calc(100vw - 24px));font:500 0.82rem/1.4 Inter,-apple-system,sans-serif;";
+    bar.innerHTML = '<span>✓ <strong>Word APA 7 listo.</strong> ¿Aplicas Big Five o PHQ-9/GAD-7 a tu muestra? Recolecta online gratis (hasta 200 personas).</span><a href="/app/?mode=register&nueva=group" style="color:#99F6E4;font-weight:700;text-decoration:underline;white-space:nowrap;">Crear enlace gratis →</a><button type="button" aria-label="Cerrar aviso" style="background:none;border:none;color:#CBD5E1;font-size:1.1rem;cursor:pointer;padding:0 2px;margin-left:auto;">×</button>';
+    bar.querySelector("button").onclick = function () { bar.remove(); };
+    document.body.appendChild(bar);
+    setTimeout(function () { if (bar.parentNode) bar.remove(); }, 11000);
   }
 
   /**
@@ -560,7 +585,7 @@
       ["Instrumento validado", info.instrumentName || "Instrumento abierto BIVEC"],
       ["Institución / contexto", info.institution || "No especificada"],
       ["Marco ético y legal", info.legalFramework || "Helsinki / CIOMS · 0 PII"],
-      ["Referencia CEISH / IRB", info.ceishRef || "No declarada"],
+      ["Referencia comité de ética", info.ceishRef || "No declarada"],
       ["Protocolos recibidos (N)", String(info.totalN || 0)],
       ["Protocolos válidos (n)", String(info.validN || 0)],
       ["Cobertura de consentimiento", (info.consentedN || 0) + " / " + (info.totalN || 0) + " (previo al Ítem 1)"],

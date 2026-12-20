@@ -48,7 +48,7 @@
       "url": "https://somosbivec.com/herramientas/",
       "inLanguage": "es",
       "datePublished": "2026-12-16",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-21",
       "author": {
         "@id": "https://alexandericastro.github.io/#person"
       },
@@ -94,8 +94,32 @@
         {
           "@type": "ListItem",
           "position": 6,
-          "name": "Generador de Consentimiento Informado CEISH/IRB (Word .docx y PDF A4)",
+          "name": "Generador de Consentimiento Informado para 22 Países (Word .docx y PDF A4)",
           "url": "https://somosbivec.com/herramientas/consentimiento-informado-tesis/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "Prueba de Normalidad Online (Shapiro-Wilk y Kolmogorov-Smirnov Lilliefors)",
+          "url": "https://somosbivec.com/herramientas/prueba-normalidad-shapiro-wilk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "Contraste de Hipótesis APA 7 (Spearman, Pearson, Chi², Mann-Whitney, Wilcoxon, Kruskal-Wallis)",
+          "url": "https://somosbivec.com/herramientas/contraste-hipotesis-apa7/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "Verificador Oficial de Constancias y Huella SHA-256 (0 PII)",
+          "url": "https://somosbivec.com/v/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "name": "Auditor Excel Psicométrico Gratuito (Alfa de Cronbach, Omega y Limpieza SPSS)",
+          "url": "https://somosbivec.com/colaborar/"
         }
       ]
     },
@@ -121,11 +145,11 @@
 </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261217p2" />
-  <script src="/shared/bivec-chrome.js?v=20261217p2" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u1" />
+  <script src="/shared/bivec-chrome.js?v=20261221u1" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -218,27 +242,22 @@
 
       <div class="bvc-nav-item" data-dd="herramientas">
         <button type="button" class="bvc-nav-trigger is-active" aria-expanded="false" aria-controls="bvcDdTools">Herramientas <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-        <div id="bvcDdTools" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Herramientas gratuitas">
-          <a class="bvc-dd-a is-active" aria-current="page" href="/herramientas/">
-            <strong>Todas las herramientas</strong>
-            <span>Utilidades 100 % gratuitas en tu navegador</span>
-          </a>
-          <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/">
-            <strong>Tamaño de muestra (APA 7)</strong>
-            <span>Fórmula de Cochran + ajuste por pérdida</span>
-          </a>
-          <a class="bvc-dd-a" href="/herramientas/v-de-aiken/">
-            <strong>Calculadora V de Aiken (IC 95 %)</strong>
-            <span>Validez por jueces expertos + tabla APA 7</span>
-          </a>
-          <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/">
-            <strong>Alfa de Cronbach y Omega (α / ω)</strong>
-            <span>Detector de ítems inversos + tabla APA 7</span>
-          </a>
-          <a class="bvc-dd-a" href="/herramientas/calculadora-rci-cambio-clinico/">
-            <strong>Calculadora RCI (Evolución clínica)</strong>
-            <span>Cambio fiable T1→T2 para PHQ-9 y GAD-7</span>
-          </a>
+        <div id="bvcDdTools" class="bvc-dd bvc-dd-wide" role="region" aria-label="Herramientas gratuitas">
+          <div class="bvc-dd-col">
+            <div class="bvc-dd-label">Calculadoras APA 7 gratis</div>
+            <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach, Omega y KR-20</strong><span>Confiabilidad + detección de ítems inversos</span></a>
+            <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/"><strong>Tamaño muestral (Cochran)</strong><span>Población finita/infinita + párrafo APA 7</span></a>
+            <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken (IC 95 %)</strong><span>Validez por juicio de expertos + Word</span></a>
+            <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk / K-S)</strong><span>Semáforo paramétrica vs. no paramétrica</span></a>
+          </div>
+          <div class="bvc-dd-col">
+            <div class="bvc-dd-label">Análisis, ética y verificación</div>
+            <a class="bvc-dd-a" href="/herramientas/contraste-hipotesis-apa7/"><strong>Contraste de hipótesis APA 7</strong><span>Spearman, Pearson, Chi², Mann-Whitney, Wilcoxon</span></a>
+            <a class="bvc-dd-a" href="/herramientas/generador-baremos-percentiles/"><strong>Generador de baremos y percentiles</strong><span>Terciles, estanones, puntos T y tabla Word</span></a>
+            <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado (22 países)</strong><span>Editable .docx y PDF según normativa local</span></a>
+            <a class="bvc-dd-a" href="/herramientas/calculadora-rci-cambio-clinico/"><strong>Cambio clínico fiable (RCI / ICF)</strong><span>Seguimiento T1 → T2 en consulta clínica</span></a>
+            <a class="bvc-dd-a" href="/herramientas/"><strong>Ver todas las herramientas →</strong><span>8 calculadoras + auditor Excel + verificador</span></a>
+          </div>
         </div>
       </div>
 
@@ -359,7 +378,7 @@
       <div>
         <div class="tool-top">
           <span class="tool-tag">Cualquier encuesta</span>
-          <span class="tool-stage">Paso 3 · Fiabilidad</span>
+          <span class="tool-stage">Paso 4 · Fiabilidad</span>
         </div>
         <h2>Calculadora Alfa de Cronbach (α), Omega (ω) y KR-20</h2>
         <p>Pega tu matriz Likert desde Excel o CSV: calcula α y ω, correlación ítem-total, alfa si se elimina el ítem y detecta automáticamente ítems inversos sin recodificar.</p>
@@ -370,7 +389,7 @@
       <div>
         <div class="tool-top">
           <span class="tool-tag">Resultados · SPSS</span>
-          <span class="tool-stage">Paso 4 · Baremación</span>
+          <span class="tool-stage">Paso 7 · Baremación</span>
         </div>
         <h2>Generador de Baremos y Percentiles (Z, T y Stanones)</h2>
         <p>Pega los puntajes totales de tu encuesta desde Excel y obtén cortes Bajo/Medio/Alto (Percentiles o Stanones), puntuaciones Z, T, estaninos y tu base clasificada lista para SPSS.</p>
@@ -394,12 +413,12 @@
       <div>
         <div class="tool-top">
           <span class="tool-tag">Comité de ética</span>
-          <span class="tool-stage">Paso 3 · CEISH / IRB</span>
+          <span class="tool-stage">Paso 3 · Ética (22 países)</span>
         </div>
         <h2>Generador de Consentimiento Informado (Word .docx / PDF)</h2>
-        <p>Personaliza tu tesis, TFG o TFM según la ley de datos de tu país (EC, PE, CO, MX, ES, CL, AR) y descarga tu acta CEISH/CIEI/IRB en Word editable (.docx) o PDF A4 + párrafo APA 7.</p>
+        <p>Personaliza tu tesis, TFG o TFM según la ley de datos de los 21 países hispanohablantes y España y descarga tu acta ética en Word editable (.docx) o PDF A4 + párrafo APA 7.</p>
       </div>
-      <span class="tool-cta">Abrir generador CEISH / APA 7 →</span>
+      <span class="tool-cta">Abrir generador de consentimiento →</span>
     </a>
 
         <a class="tool-card" href="/herramientas/prueba-normalidad-shapiro-wilk/">
@@ -442,7 +461,7 @@
       <div>
         <div class="tool-top">
           <span class="tool-tag">Resultados</span>
-          <span class="tool-stage">Paso 4 · Confiabilidad</span>
+          <span class="tool-stage">Auditor SPSS / Excel</span>
         </div>
         <h2>Auditor Excel gratuito (Alfa de Cronbach y Omega)</h2>
         <p>Sube tu Excel o CSV (sin enviarlo a internet) para calcular α de Cronbach y ω de McDonald, detectar respuestas descuidadas, limpiar tu matriz para SPSS/Jamovi y generar tu párrafo APA 7.</p>
@@ -456,7 +475,7 @@
       <h3>¿Vas a recolectar tu muestra con tests psicológicos validados?</h3>
       <p>Evita transcribir escalas a Google Forms o invertir decenas de ítems a mano. Aplica Big Five, PHQ-9 o GAD-7 gratis hasta 200 personas por grupo en Mi cuenta.</p>
     </div>
-    <a class="btn" href="/app/">Crear enlace gratuito →</a>
+    <a class="btn" href="/app/?mode=register&nueva=group">Crear enlace grupal gratis →</a>
   </section>
 </main>
 
@@ -499,12 +518,14 @@
         <a href="/instituciones/#planes">Planes y capacidades</a>
         <a href="/colaborar/">Auditor Excel y colaborar</a>
         <a href="/impacto/">Impacto abierto</a>
+        <a href="/v/">Verificador de constancias</a>
       </div>
 
       <div class="bvc-ftr-col">
         <h4>Laboratorio</h4>
         <a href="/nosotros/">Acerca de nosotros</a>
         <a href="/privacidad/">Privacidad</a>
+        <a href="/permanencia/">Pacto de permanencia</a>
         <a href="/terminos/">Términos y reembolsos</a>
         <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub ↗</span></a>
         <a href="https://zenodo.org/communities/psicometria-abierta" target="_blank" rel="noopener noreferrer">Zenodo ↗</a>

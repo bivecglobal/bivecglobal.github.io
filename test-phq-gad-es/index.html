@@ -119,8 +119,8 @@
 </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"></noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"></noscript>
   <style>
     @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
     @media (prefers-reduced-motion:no-preference) {
@@ -800,7 +800,7 @@
   @media (max-width:768px) { .bivec-top-btn { right:14px; bottom:calc(18px + env(safe-area-inset-bottom,0px)); width:38px; height:38px; } }
 </style>
   <style>
-  html, body { max-width:100%; overflow-x:hidden; }
+  html, body { max-width:100%; overflow-x:clip; }
   .mode-pills { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:4px; width:100%; margin-bottom:1rem; background:var(--subtle); border:1px solid var(--line); border-radius:10px; padding:4px; }
   .stratum-pills { display:inline-flex; gap:4px; background:var(--subtle); border:1px solid var(--line); border-radius:10px; padding:4px; }
   .mp-btn { border:none; background:transparent; padding:0.46rem 0.5rem; border-radius:7px; font:inherit; font-size:0.8rem; font-weight:600; color:var(--muted); cursor:pointer; transition:all 0.14s; text-align:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -1158,7 +1158,7 @@
       <p>Señalaste que en las últimas dos semanas has tenido pensamientos de muerte o de hacerte daño. No tienes que atravesar esto en soledad: puedes hablar gratis y con total confidencialidad con un profesional de apoyo inmediato.</p>
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.65rem;margin-bottom:0.5rem;">
         <a id="crisisTelLink" class="crisis-phone" href="tel:911"></a>
-        <select id="crisisCountrySel" style="height:36px;padding:0 0.65rem;border-radius:8px;border:1px solid #FDBA74;background:#fff;font:inherit;font-size:0.82rem;" onchange="renderCrisisCountry(this.value)"></select>
+        <select id="crisisCountrySel" aria-label="Seleccionar país para líneas de apoyo" style="height:36px;padding:0 0.65rem;border-radius:8px;border:1px solid #FDBA74;background:#fff;font:inherit;font-size:0.82rem;" onchange="renderCrisisCountry(this.value)"></select>
       </div>
       <div id="crisisDetails" style="font-size:0.8rem;color:#7C2D12;"></div>
     </div>
@@ -1258,7 +1258,7 @@
         <div style="font-size:0.82rem;color:var(--muted);line-height:1.45;">Envía 1 enlace por WhatsApp (gratis hasta 200 personas) y recibe los PDFs + Excel listo para SPSS automáticamente en tu cuenta.</div>
         <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.15rem;">
           <a class="btn btn-sm" href="../app/?mode=register">Crear cuenta gratis →</a>
-          <button type="button" class="btn btn-ghost btn-sm" onclick="location.href='./#aplicar-grupo'">Probar aquí primero</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="location.href='../app/?mode=register&nueva=group'">Probar aquí primero</button>
         </div>
       </div>
     </div>
@@ -1634,6 +1634,9 @@ function startQuiz() {
   STATE.questions = buildQuestions(STATE.mode);
   if (STATE.qIdx >= STATE.questions.length) STATE.qIdx = STATE.questions.length - 1;
   STATE.fastStreak = 0;
+  if (!_quizHistPushed) {
+    try { history.pushState({ phqQuiz: true }, ""); _quizHistPushed = true; } catch(e) {}
+  }
   showStage("view-quiz");
   renderQuestion();
 }
@@ -2328,7 +2331,7 @@ function renderReportView() {
 
 async function ensureBatteryZipLib() {
   if (!window.BivecBatteryZip) {
-    await loadScript("../shared/bivec-battery-zip.js");
+    await loadScript("../shared/bivec-battery-zip.js?v=20261221s0");
   }
 }
 
@@ -2873,7 +2876,17 @@ function openStudyPaywall(trigger, afterCb) {
           try {
             const mr = await fetch(`${API_BASE}/api/me`, { headers: { "Authorization": `Bearer ${sTok}` }, cache: "no-store" });
             const mj = await mr.json().catch(() => null);
-            if (mj && mj.ok && mj.report_defaults) localStorage.setItem("bivec:report_defaults", JSON.stringify(mj.report_defaults));
+            const _aw = mj && mj.ok && (mj.active_workspace || (mj.workspaces && mj.workspaces[0]));
+            if (_aw) {
+              const _rd = _aw.report_defaults || {};
+              localStorage.setItem("bivec:report_defaults", JSON.stringify({
+                plan: _aw.plan || "free",
+                logo: _aw.report_logo || _rd.logo || "",
+                evaluator: _rd.evaluator || "",
+                clinic: _rd.clinic || "",
+                includeSig: Boolean(_rd.includeSig)
+              }));
+            }
           } catch(e) {}
         }
       }
@@ -2916,7 +2929,7 @@ function buildInlineLogoRowHtml(triggerSource) {
           <div style="font-size:0.74rem;color:var(--muted);">Sin marca BIVEC · Se ajusta solo</div>
         </div>
       </div>
-      <button type="button" class="btn btn-soft btn-sm" style="min-height:34px;font-size:0.76rem;" onclick="const fromPanel=Boolean(document.getElementById('panelSettingsModal')?.classList.contains('open'));closeReportSettings();closePanelSettings();openStudyPaywall('${triggerSource}', () => fromPanel ? openPanelSettings() : openReportSettings())">Ver opciones</button>
+      <button type="button" class="btn btn-soft btn-sm" style="min-height:34px;font-size:0.76rem;" onclick="const fromPanel=Boolean(document.getElementById('panelSettingsModal')?.classList.contains('open'));closeReportSettings(true);closePanelSettings(true);openStudyPaywall('${triggerSource}', () => fromPanel ? openPanelSettings() : openReportSettings())">Ver opciones</button>
     </div>`;
 }
 async function handleInlineLogoUpload(inp) {
@@ -2942,14 +2955,18 @@ async function handleInlineLogoUpload(inp) {
       } catch(e) {}
       if (STATE.panelData && STATE.panelData.workspace_defaults) STATE.panelData.workspace_defaults.logo = dataUrl;
       const tok = localStorage.getItem("bivec:session") || "";
+      let cloudOk = true;
       if (tok) {
-        await fetch(`${API_BASE}/api/account/report-defaults`, {
-          method:"PATCH", headers:{ "Content-Type":"application/json", "Authorization":`Bearer ${tok}` },
-          body: JSON.stringify({ report_logo: dataUrl })
-        }).catch(() => {});
+        try {
+          const pr = await fetch(`${API_BASE}/api/account/report-defaults`, {
+            method:"PATCH", headers:{ "Content-Type":"application/json", "Authorization":`Bearer ${tok}` },
+            body: JSON.stringify({ report_logo: dataUrl })
+          });
+          if (!pr.ok) cloudOk = false;
+        } catch(e) { cloudOk = false; }
         try { sessionStorage.removeItem("bivec:me_cache_v1"); } catch(e) {}
       }
-      showToast("Logo guardado en tus informes");
+      showToast(cloudOk ? "Logo guardado en tus informes" : "Logo guardado localmente (reintenta sincronizar)", !cloudOk);
       if (document.getElementById("reportSettingsModal")?.classList.contains("open")) openReportSettings();
       if (document.getElementById("panelSettingsModal")?.classList.contains("open")) openPanelSettings();
     };
@@ -2966,14 +2983,18 @@ async function clearInlineLogo() {
   } catch(e) {}
   if (STATE.panelData && STATE.panelData.workspace_defaults) STATE.panelData.workspace_defaults.logo = "";
   const tok = localStorage.getItem("bivec:session") || "";
+  let cloudOk = true;
   if (tok) {
-    await fetch(`${API_BASE}/api/account/report-defaults`, {
-      method:"PATCH", headers:{ "Content-Type":"application/json", "Authorization":`Bearer ${tok}` },
-      body: JSON.stringify({ report_logo: "" })
-    }).catch(() => {});
+    try {
+      const pr = await fetch(`${API_BASE}/api/account/report-defaults`, {
+        method:"PATCH", headers:{ "Content-Type":"application/json", "Authorization":`Bearer ${tok}` },
+        body: JSON.stringify({ report_logo: "" })
+      });
+      if (!pr.ok) cloudOk = false;
+    } catch(e) { cloudOk = false; }
     try { sessionStorage.removeItem("bivec:me_cache_v1"); } catch(e) {}
   }
-  showToast("Logo eliminado");
+  showToast(cloudOk ? "Logo eliminado" : "Logo eliminado localmente (error al sincronizar)", !cloudOk);
   if (document.getElementById("reportSettingsModal")?.classList.contains("open")) openReportSettings();
   if (document.getElementById("panelSettingsModal")?.classList.contains("open")) openPanelSettings();
 }
@@ -3004,7 +3025,7 @@ function openReportSettings() {
     <label class="chk-inline" style="margin:0 0 0.45rem;width:100%;font-size:0.82rem;"><input type="checkbox" id="qeSig" ${includeSig?"checked":""}> Agregar espacio para tu firma y fecha al final del PDF</label>
     ${isEvalContext ? `<label class="chk-inline" style="margin:0 0 0.9rem;width:100%;font-size:0.78rem;color:var(--muted);"><input type="checkbox" id="qeSaveDef"> Guardar como predeterminado en mi cuenta</label>` : ""}
     <button type="button" id="qeSaveBtn" class="btn" style="width:100%;min-height:44px;" onclick="saveQuickEdit()">Guardar ajustes</button>
-    ${isIndPanel ? `<div style="margin-top:0.65rem;text-align:center;"><button type="button" class="link-btn" style="font-size:0.8rem;color:var(--muted);text-decoration:underline;" onclick="closeReportSettings();openPanelSettings();">Ajustes de la evaluación ›</button></div>` : ""}
+    ${isIndPanel ? `<div style="margin-top:0.65rem;text-align:center;"><button type="button" class="link-btn" style="font-size:0.8rem;color:var(--muted);text-decoration:underline;" onclick="closeReportSettings(true);openPanelSettings();">Ajustes de la evaluación ›</button></div>` : ""}
   `;
   document.getElementById("reportSettingsModal").classList.add("open");
   _pushModalHist();
@@ -3089,16 +3110,21 @@ async function saveQuickEdit() {
 }
 
 // CARGA BAJO DEMANDA DE jsPDF + autoTable + pdf.js (IDÉNTICO A BIG FIVE)
+const _loadedScripts = {};
 function loadScript(src) {
-  return new Promise((res, rej) => {
-    if (document.querySelector(`script[src="${src}"]`)) return res();
-    const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = () => rej(new Error("No se pudo cargar " + src));
+  if (_loadedScripts[src]) return _loadedScripts[src];
+  _loadedScripts[src] = new Promise((res, rej) => {
+    const s = document.createElement("script");
+    s.src = src; s.async = true;
+    s.onload = () => res();
+    s.onerror = () => { try { s.remove(); } catch(e){} delete _loadedScripts[src]; rej(new Error("No se pudo cargar " + src)); };
     document.head.appendChild(s);
   });
+  return _loadedScripts[src];
 }
 async function ensurePdfLibs(needPreview) {
   await loadScript("https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js");
-  await loadScript("https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js");
+  await loadScript("https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js");
   if (needPreview) await loadScript("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");
 }
 function closePdfPreview(fromPopState) {
@@ -3329,6 +3355,7 @@ async function downloadPDF(previewOnly) {
 
 let _modalHistoryPushed = false;
 let _modalHistIgnore = false;
+let _quizHistPushed = false;
 function _pushModalHist() {
   if (!_modalHistoryPushed) {
     try { history.pushState({ bivecModal: true }, ""); _modalHistoryPushed = true; } catch(e) {}
@@ -3356,16 +3383,29 @@ function closeAnyOpenModal(fromPopState) {
   if (fiM && fiM.classList.contains("open")) { fiM.classList.remove("open"); _popModalHist(fromPopState); return true; }
   const etM = document.getElementById("ethicModal");
   if (etM && etM.classList.contains("open")) { etM.classList.remove("open"); _popModalHist(fromPopState); return true; }
+  const spM = document.getElementById("speedModal");
+  if (spM && spM.classList.contains("open")) { if (typeof closeSpeedModal === "function") closeSpeedModal(); else spM.classList.remove("open"); _popModalHist(fromPopState); return true; }
   return false;
 }
-window.addEventListener("popstate", () => {
+window.addEventListener("popstate", (ev) => {
   if (window.BivecPaywall && typeof window.BivecPaywall.isOpen === "function" && window.BivecPaywall.isOpen()) {
     window.BivecPaywall.close(true);
     return;
   }
-  if (_modalHistIgnore) { _modalHistIgnore = false; return; }
+  if (_modalHistIgnore) { _modalHistIgnore = false; ev.stopImmediatePropagation(); return; }
   if (history.state && history.state.bivecModal) return;
-  closeAnyOpenModal(true);
+  if (closeAnyOpenModal(true)) return;
+  const qv = document.getElementById("view-quiz");
+  if (qv && qv.style.display === "block") {
+    if (STATE.qIdx > 0) {
+      goBack();
+      try { history.pushState({ phqQuiz: true }, ""); } catch(e) {}
+    } else {
+      _quizHistPushed = false;
+      clearQuizTimers();
+      showStage("view-start");
+    }
+  }
 });
 document.addEventListener("keydown", e => {
   if (e.key === "Escape") {

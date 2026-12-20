@@ -1,0 +1,240 @@
+{
+  "$schema": "https://somosbivec.com/tools.json",
+  "version": "1.2.0",
+  "updated": "2026-12-21",
+  "organization": "BIVEC Open Lab",
+  "base_url": "https://somosbivec.com",
+  "privacy_architecture": "0 PII — 100% local browser execution (zero upload to server)",
+  "license": "MIT",
+  "languages": [
+    "es"
+  ],
+  "jurisdictions_supported": 22,
+  "mcp_endpoint": "https://api.somosbivec.com/mcp",
+  "mcp_server_card": "https://api.somosbivec.com/.well-known/mcp/server-card.json",
+  "pricing_usd": {
+    "calculators": 0,
+    "individual_tests": 0,
+    "group_studies_up_to_200": 0,
+    "study_pass_one_time_up_to_500_zip_logo": 29,
+    "pro_annual_unlimited_up_to_2000": 149
+  },
+  "tools": [
+    {
+      "slug": "tamano-muestral-tesis",
+      "name": "Calculadora de Tamaño de Muestra para Tesis (Cochran / Hernández-Sampieri)",
+      "url": "https://somosbivec.com/herramientas/tamano-muestral-tesis/",
+      "step": 1,
+      "algorithms": [
+        "Cochran (1977) finite population",
+        "Cochran infinite population",
+        "Loss/non-response adjustment"
+      ],
+      "url_params": {
+        "N": "Population size (integer, e.g. 500)",
+        "type": "finite | infinite",
+        "conf": "90 | 95 | 99",
+        "e": "Margin of error (0.01 to 0.10, e.g. 0.05)",
+        "p": "Expected proportion (e.g. 0.5)",
+        "loss": "Expected non-response rate (0 to 0.30, e.g. 0.10)"
+      },
+      "example_url": "https://somosbivec.com/herramientas/tamano-muestral-tesis/?N=500&conf=95&e=0.05&loss=0.10",
+      "outputs": [
+        "Minimum n",
+        "Adjusted n",
+        "APA 7 Methodology paragraph"
+      ]
+    },
+    {
+      "slug": "v-de-aiken",
+      "name": "Calculadora V de Aiken con IC 95 % (Juicio de Expertos)",
+      "url": "https://somosbivec.com/herramientas/v-de-aiken/",
+      "step": 2,
+      "algorithms": [
+        "Aiken (1985) V",
+        "Penfield & Giacobbi (2004) asymmetric 95% score CI",
+        "Auto-detect scale 0-1 / 1-4 / 1-5"
+      ],
+      "url_params": {
+        "min": "Minimum rubric score l (0 or 1)",
+        "max": "Maximum rubric score h (1, 4, or 5)",
+        "cut": "Minimum V threshold (0.70, 0.75, 0.80)"
+      },
+      "example_url": "https://somosbivec.com/herramientas/v-de-aiken/?min=1&max=5&cut=0.80",
+      "outputs": [
+        "Item V and 95% CI table",
+        "APA 7 Word (.docx)",
+        "CSV Excel",
+        "Editable expert judge form (.docx)"
+      ]
+    },
+    {
+      "slug": "consentimiento-informado-tesis",
+      "name": "Generador de Consentimiento Informado (22 Jurisdicciones Hispanohablantes)",
+      "url": "https://somosbivec.com/herramientas/consentimiento-informado-tesis/",
+      "step": 3,
+      "algorithms": [
+        "Helsinki / CIOMS compliance",
+        "22 Pan-Hispanic data-protection & ethics committee frameworks",
+        "Client-side OpenXML .docx generator"
+      ],
+      "url_params": {
+        "country": "ISO code (AR, BO, CL, CO, CR, CU, DO, EC, ES, GT, HN, INT, MX, NI, PA, PE, PR, PY, SV, US, UY, VE)",
+        "career": "psico | salud | edu | admin | social | otra",
+        "modality": "anon_web | conf_code | paper | minors",
+        "risk": "none | emotional"
+      },
+      "example_url": "https://somosbivec.com/herramientas/consentimiento-informado-tesis/?country=PE&career=psico&modality=anon_web",
+      "outputs": [
+        "Editable Word (.docx)",
+        "A4 PDF",
+        "APA 7 ethics paragraph"
+      ]
+    },
+    {
+      "slug": "alfa-cronbach-omega",
+      "name": "Calculadora Alfa de Cronbach (α), Omega de McDonald (ω) y KR-20",
+      "url": "https://somosbivec.com/herramientas/alfa-cronbach-omega/",
+      "step": 4,
+      "algorithms": [
+        "Cronbach alpha",
+        "McDonald total omega (1-factor PAF)",
+        "Kuder-Richardson 20 (binary 0/1)",
+        "AFC Omega & AVE from loadings",
+        "1-click reverse-item recoding"
+      ],
+      "url_params": {},
+      "example_url": "https://somosbivec.com/herramientas/alfa-cronbach-omega/",
+      "outputs": [
+        "Item-total diagnostics",
+        "APA 7 Word (.docx)",
+        "TSV table",
+        "1-click inverted matrix"
+      ]
+    },
+    {
+      "slug": "prueba-normalidad-shapiro-wilk",
+      "name": "Prueba de Normalidad (Shapiro-Wilk y Kolmogorov-Smirnov Lilliefors)",
+      "url": "https://somosbivec.com/herramientas/prueba-normalidad-shapiro-wilk/",
+      "step": 5,
+      "algorithms": [
+        "Royston AS R94 Shapiro-Wilk (3 <= n <= 50)",
+        "Dallal-Wilkinson Kolmogorov-Smirnov Lilliefors (n > 50)",
+        "1-click sessionStorage pipe to Contraste de Hipótesis"
+      ],
+      "url_params": {},
+      "example_url": "https://somosbivec.com/herramientas/prueba-normalidad-shapiro-wilk/",
+      "outputs": [
+        "Parametric vs non-parametric traffic light",
+        "APA 7 Word (.docx)",
+        "APA 7 paragraph"
+      ]
+    },
+    {
+      "slug": "contraste-hipotesis-apa7",
+      "name": "Motor de Contraste de Hipótesis APA 7 (7 Pruebas Inferenciales)",
+      "url": "https://somosbivec.com/herramientas/contraste-hipotesis-apa7/",
+      "step": 6,
+      "algorithms": [
+        "Spearman rho & Pearson r",
+        "Pearson Chi-square + Cramer V (with auto-crosstab)",
+        "Mann-Whitney U & Welch t-test",
+        "Wilcoxon signed-rank & paired t-test",
+        "Kruskal-Wallis H & eta-squared H"
+      ],
+      "url_params": {
+        "tab": "corr | chi2 | ind2 | pair | kw"
+      },
+      "example_url": "https://somosbivec.com/herramientas/contraste-hipotesis-apa7/?tab=corr",
+      "outputs": [
+        "Test statistics & effect sizes",
+        "APA 7 Word (.docx)",
+        "APA 7 interpretation paragraph"
+      ]
+    },
+    {
+      "slug": "generador-baremos-percentiles",
+      "name": "Generador de Baremos y Percentiles (Z, T, Estaninos y Stanones)",
+      "url": "https://somosbivec.com/herramientas/generador-baremos-percentiles/",
+      "step": 7,
+      "algorithms": [
+        "Mid-rank empirical percentiles",
+        "Z-scores, T-scores (50+10Z), Stanines 1-9",
+        "Terciles, Stanones (M +/- 0.75 SD), 5-level cutoffs"
+      ],
+      "url_params": {
+        "method": "terciles | stanones | five"
+      },
+      "example_url": "https://somosbivec.com/herramientas/generador-baremos-percentiles/?method=terciles",
+      "outputs": [
+        "Norm table",
+        "Case-by-case classified CSV for SPSS/Jamovi",
+        "APA 7 Word (.docx)"
+      ]
+    },
+    {
+      "slug": "calculadora-rci-cambio-clinico",
+      "name": "Calculadora de Cambio Clínico Fiable (RCI / ICF Jacobson & Truax)",
+      "url": "https://somosbivec.com/herramientas/calculadora-rci-cambio-clinico/",
+      "step": 8,
+      "algorithms": [
+        "Jacobson & Truax (1991) RCI",
+        "Clinical cutoff crossing (recovery vs reliable improvement vs deterioration)"
+      ],
+      "url_params": {
+        "scale": "phq9 | gad7 | phqads | custom",
+        "t1": "Baseline score T1",
+        "t2": "Follow-up score T2",
+        "sd": "Reference SD (custom)",
+        "rel": "Reliability coefficient (custom)",
+        "cut": "Clinical cutoff (custom)"
+      },
+      "example_url": "https://somosbivec.com/herramientas/calculadora-rci-cambio-clinico/?scale=phq9&t1=16&t2=8",
+      "outputs": [
+        "RCI z-score",
+        "SVG trajectory chart",
+        "Clinical progress note"
+      ]
+    },
+    {
+      "slug": "verificador-constancias",
+      "name": "Verificador Oficial de Constancias y Huella SHA-256 (0 PII)",
+      "url": "https://somosbivec.com/v/",
+      "step": 9,
+      "algorithms": [
+        "ECDSA P-256 offline verification",
+        "Live study-code verification API",
+        "Web Crypto local SHA-256 file verifier"
+      ],
+      "url_params": {
+        "c": "Study code (e.g. EST-2026-01)",
+        "s": "Cryptographic seal token"
+      },
+      "example_url": "https://somosbivec.com/v/",
+      "outputs": [
+        "Verified Swiss dossier",
+        "Printable PDF backup",
+        "Jury summary"
+      ]
+    },
+    {
+      "slug": "auditor-excel-colaborar",
+      "name": "Auditor Psicométrico Local de Excel/CSV (BF-ES y PHQ-9/GAD-7)",
+      "url": "https://somosbivec.com/colaborar/",
+      "step": 10,
+      "algorithms": [
+        "Cronbach alpha & McDonald omega per subscale",
+        "Careless responding detection (LongString, IRV)",
+        "SPSS/Jamovi cleaned Excel export",
+        "PDF Audit Certificate"
+      ],
+      "url_params": {},
+      "example_url": "https://somosbivec.com/colaborar/",
+      "outputs": [
+        "Cleaned SPSS/Jamovi Excel",
+        "APA 7/CONSORT paragraph",
+        "PDF certificate"
+      ]
+    }
+  ]
+}

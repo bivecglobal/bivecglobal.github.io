@@ -146,11 +146,11 @@
 </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261217p2" />
-  <script src="/shared/bivec-chrome.js?v=20261217p2" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u1" />
+  <script src="/shared/bivec-chrome.js?v=20261221u1" defer></script>
   <script src="/shared/bivec-docx-apa7.js?v=20261220v2" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
@@ -227,10 +227,10 @@
     .cross-card:hover { border-color:var(--brand); background:#fff; }
     .cross-card strong { display:block; font-size:0.87rem; color:var(--brand); margin-bottom:0.2rem; }
     .cross-card span { display:block; font-size:0.79rem; color:var(--muted); line-height:1.45; }
-    @media (max-width:860px) { .grid-2 { grid-template-columns:1fr; } .kpi-grid { grid-template-columns:repeat(2, 1fr); } .cross-grid { grid-template-columns:1fr; } }
+    @media (max-width:860px) { .grid-2{grid-template-columns:minmax(0,1fr)} .kpi-grid { grid-template-columns:repeat(2, 1fr); } .cross-grid { grid-template-columns:1fr; } }
   </style>
 </head>
-<body>
+<body data-bvc-tool="1">
 <!-- BIVEC:HEADER:START -->
 <header id="siteHeader" class="bvc-hdr">
   <div class="bvc-hdr-in">
@@ -258,14 +258,22 @@
       </div>
       <div class="bvc-nav-item" data-dd="herramientas">
         <button type="button" class="bvc-nav-trigger is-active" aria-expanded="false" aria-controls="bvcDdTools">Herramientas <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-        <div id="bvcDdTools" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Herramientas gratuitas">
-          <a class="bvc-dd-a" href="/herramientas/"><strong>Todas las herramientas</strong><span>Utilidades 100 % gratuitas en tu navegador</span></a>
-          <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/"><strong>Tamaño de muestra (APA 7)</strong><span>Fórmula de Cochran + ajuste por pérdida</span></a>
-          <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>Calculadora V de Aiken (IC 95 %)</strong><span>Validez por jueces expertos + ficha Word</span></a>
-          <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega (α / ω)</strong><span>Detector de ítems inversos + tabla APA 7</span></a>
-          <a class="bvc-dd-a is-active" aria-current="page" href="/herramientas/generador-baremos-percentiles/"><strong>Generador de Baremos y Percentiles</strong><span>Percentiles, Z, T, Estaninos y niveles</span></a>
-          <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento Informado (Word/PDF)</strong><span>Formato CEISH / IRB por país (0 PII)</span></a>
-          <a class="bvc-dd-a" href="/herramientas/calculadora-rci-cambio-clinico/"><strong>Calculadora RCI (Evolución clínica)</strong><span>Cambio fiable T1→T2 para PHQ-9 y GAD-7</span></a>
+        <div id="bvcDdTools" class="bvc-dd bvc-dd-wide" role="region" aria-label="Herramientas gratuitas">
+          <div class="bvc-dd-col">
+            <div class="bvc-dd-label">Calculadoras APA 7 gratis</div>
+            <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach, Omega y KR-20</strong><span>Confiabilidad + detección de ítems inversos</span></a>
+            <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/"><strong>Tamaño muestral (Cochran)</strong><span>Población finita/infinita + párrafo APA 7</span></a>
+            <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken (IC 95 %)</strong><span>Validez por juicio de expertos + Word</span></a>
+            <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk / K-S)</strong><span>Semáforo paramétrica vs. no paramétrica</span></a>
+          </div>
+          <div class="bvc-dd-col">
+            <div class="bvc-dd-label">Análisis, ética y verificación</div>
+            <a class="bvc-dd-a" href="/herramientas/contraste-hipotesis-apa7/"><strong>Contraste de hipótesis APA 7</strong><span>Spearman, Pearson, Chi², Mann-Whitney, Wilcoxon</span></a>
+            <a class="bvc-dd-a" href="/herramientas/generador-baremos-percentiles/"><strong>Generador de baremos y percentiles</strong><span>Terciles, estanones, puntos T y tabla Word</span></a>
+            <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado (22 países)</strong><span>Editable .docx y PDF según normativa local</span></a>
+            <a class="bvc-dd-a" href="/herramientas/calculadora-rci-cambio-clinico/"><strong>Cambio clínico fiable (RCI / ICF)</strong><span>Seguimiento T1 → T2 en consulta clínica</span></a>
+            <a class="bvc-dd-a" href="/herramientas/"><strong>Ver todas las herramientas →</strong><span>8 calculadoras + auditor Excel + verificador</span></a>
+          </div>
         </div>
       </div>
       <a class="bvc-nav-link" href="/tesis/">Para tesis</a>
@@ -331,6 +339,7 @@
 <!-- BIVEC:HEADER:END -->
 
 <main>
+  <nav class="bvc-crumb" aria-label="Ruta de navegación"><a href="/herramientas/">← Herramientas gratis</a><span aria-hidden="true">/</span><span aria-current="page">Generador de Baremos y Percentiles</span></nav>
   <span class="eyebrow">Baremo local para tesis · Percentiles, Z, T, Estaninos y Stanones · 0 PII</span>
   <h1>Generador Online de Baremos y Percentiles para Tesis, TFG y TFM</h1>
   <div class="byline">
@@ -396,6 +405,7 @@
       </div>
 
       <div class="btn-row">
+        <button type="button" class="btn btn-soft" onclick="bvcPasteTo('bScores', calcNorms, showBStatus)">Pegar desde Excel</button>
         <button type="button" class="btn btn-soft" onclick="loadNormSample()">Cargar muestra de ejemplo (n = 30)</button>
         <button type="button" class="btn btn-soft" onclick="document.getElementById('bScores').value='';calcNorms()">Limpiar</button>
       </div>
@@ -432,9 +442,9 @@
       <div id="apaNormOut" class="apa-box"></div>
 
       <div class="btn-row">
-        <button type="button" class="btn" onclick="copyNormApa()">Copiar texto APA 7</button>
+        <button type="button" class="btn" onclick="downloadNormDocx()">Descargar Word APA 7 (.docx) ↓</button>
+        <button type="button" class="btn btn-soft" onclick="copyNormApa()">Copiar texto APA 7</button>
         <button type="button" class="btn btn-soft" onclick="copyNormTsv()">Copiar baremo (Word/Excel)</button>
-        <button type="button" class="btn" style="background:#0F766E;" onclick="downloadNormDocx()">Descargar Word APA 7 (.docx) ↓</button>
         <button type="button" class="btn btn-soft" onclick="downloadNormTableCsv()">Descargar baremo (.csv) ↓</button>
         <button type="button" class="btn btn-soft" onclick="downloadScoredCasesCsv()">Descargar casos clasificados (.csv) ↓</button>
         <span id="bStatus" class="st-msg" role="status"></span>
@@ -528,11 +538,13 @@
         <a href="/instituciones/#planes">Planes y capacidades</a>
         <a href="/colaborar/">Auditor Excel y colaborar</a>
         <a href="/impacto/">Impacto abierto</a>
+        <a href="/v/">Verificador de constancias</a>
       </div>
       <div class="bvc-ftr-col">
         <h4>Laboratorio</h4>
         <a href="/nosotros/">Acerca de nosotros</a>
         <a href="/privacidad/">Privacidad</a>
+        <a href="/permanencia/">Pacto de permanencia</a>
         <a href="/terminos/">Términos y reembolsos</a>
         <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         <a href="https://zenodo.org/communities/psicometria-abierta" target="_blank" rel="noopener noreferrer">Zenodo ↗</a>
@@ -562,6 +574,16 @@ function setNormMethod(m, btn) {
   calcNorms();
 }
 
+function bvcPasteTo(id, calcFn, msgFn) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  if (navigator.clipboard && navigator.clipboard.readText) {
+    navigator.clipboard.readText().then(function (txt) {
+      if (txt && txt.trim()) { el.value = txt; calcFn(); if (msgFn) msgFn("✓ Datos pegados desde tu portapapeles"); }
+      else { el.focus(); if (msgFn) msgFn("Copia tu columna en Excel primero (Ctrl+C)."); }
+    }).catch(function () { el.focus(); el.select(); if (msgFn) msgFn("Pulsa Ctrl+V (o Mantener → Pegar) en el cuadro."); });
+  } else { el.focus(); if (msgFn) msgFn("Pulsa Ctrl+V (o Mantener → Pegar) en el cuadro."); }
+}
 function loadNormSample() {
   document.getElementById("bVarName").value = "Clima Organizacional (Puntaje total)";
   document.getElementById("bScores").value = "Puntaje_Total\n42\n45\n48\n50\n51\n53\n54\n55\n56\n56\n57\n58\n58\n59\n60\n60\n61\n62\n62\n63\n64\n64\n65\n66\n67\n68\n70\n72\n75\n79";
@@ -569,22 +591,34 @@ function loadNormSample() {
 }
 
 function parseScores(raw) {
-  var tokens = String(raw || "").split(/[\r\n\t;]+/);
+  var lines = String(raw || "").split(/\r?\n/);
   var vals = [];
-  tokens.forEach(function (tok) {
-    var trimmed = tok.trim();
+  lines.forEach(function (line) {
+    var trimmed = line.trim();
     if (!trimmed) return;
-    if (trimmed.indexOf(",") >= 0 && trimmed.split(",").length > 2) {
-      trimmed.split(",").forEach(function (sub) {
-        var n = parseFloat(sub.trim());
-        if (Number.isFinite(n)) vals.push(n);
-      });
+    // Tab or semicolon rows (e.g. "PAC-01\t54" or "42\t45\t48")
+    if (trimmed.indexOf("\t") >= 0 || trimmed.indexOf(";") >= 0) {
+      var parts = trimmed.split(/[\t;]+/).map(function (p) { return p.trim(); }).filter(Boolean);
+      var start = (parts.length === 2 && !/^-?\d+(?:[.,]\d+)?$/.test(parts[0])) ? 1 : 0;
+      for (var i = start; i < parts.length; i++) {
+        var c = parts[i].replace(",", ".");
+        if (/^-?\d+(?:\.\d+)?$/.test(c)) {
+          var v = parseFloat(c);
+          if (Number.isFinite(v)) vals.push(v);
+        }
+      }
       return;
     }
-    var cleaned = trimmed.replace(",", ".");
-    if (/^-?\d+(?:\.\d+)?$/.test(cleaned)) {
-      var n = parseFloat(cleaned);
-      if (Number.isFinite(n)) vals.push(n);
+    // Space-separated or comma-separated numbers (preserving LATAM decimal comma like "3,5 4,0")
+    var hasCommaList = /, +/.test(trimmed) || trimmed.split(",").length > 2;
+    var norm = hasCommaList ? trimmed.replace(/,/g, " ") : trimmed.replace(/(\d),(\d)/g, "$1.$2");
+    var toks = norm.split(/[\s,]+/).filter(Boolean);
+    var start2 = (toks.length === 2 && !/^-?\d+(?:\.\d+)?$/.test(toks[0])) ? 1 : 0;
+    for (var j = start2; j < toks.length; j++) {
+      if (/^-?\d+(?:\.\d+)?$/.test(toks[j])) {
+        var v2 = parseFloat(toks[j]);
+        if (Number.isFinite(v2)) vals.push(v2);
+      }
     }
   });
   return vals;
@@ -840,7 +874,17 @@ function downloadNormDocx() {
   });
   showBStatus("✓ Tabla Word APA 7 (.docx) descargada");
 }
-calcNorms();
+(function applyBaremosParams() {
+  try {
+    var m = (new URLSearchParams(location.search).get("method") || "").toLowerCase();
+    var idx = ["terciles", "stanones", "five"].indexOf(m);
+    if (idx >= 0) {
+      var btn = document.querySelectorAll("#bMethodPills .preset-pill")[idx];
+      if (btn) { setNormMethod(m, btn); return; }
+    }
+  } catch (e) {}
+  calcNorms();
+})();
 setTimeout(function () { if (window.BivecDocxApa7) window.BivecDocxApa7.track("view", "generador-baremos-percentiles"); }, 1200);
 </script>
 </body>

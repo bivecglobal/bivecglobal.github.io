@@ -35,7 +35,7 @@
       .bpw-h{font-size:1.12rem;font-weight:700;line-height:1.28;color:#0F172A;margin:0 0 .3rem;}
       .bpw-tabs{display:grid;grid-template-columns:1fr 1fr;gap:.35rem;background:#F1F5F9;padding:.24rem;border-radius:10px;margin:0 0 .85rem;}
       .bpw-tab{border:1px solid transparent;background:transparent;color:#475569;border-radius:8px;min-height:36px;padding:.35rem .5rem;font:inherit;font-size:.77rem;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;transition:all .14s;}
-      .bpw-tab small{font-size:.69rem;font-weight:500;color:#64748B;}
+      .bpw-tab small{font-size:.69rem;font-weight:500;color:#475569;}
       .bpw-tab.active{background:#fff;color:#142B47;border-color:#CBD5E1;box-shadow:0 1px 2px rgba(15,23,42,.06);}
       .bpw-tab.active small{color:#0F766E;font-weight:600;}
       .bpw-free-note{margin-top:.7rem;padding:.58rem .72rem;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:9px;font-size:.73rem;line-height:1.42;color:#475569;text-align:left;}
@@ -134,15 +134,15 @@
         return {
           badge: "Pase de Estudio · Pago único",
           title: totalN > 0 ? `Descargar los ${totalN} PDFs juntos (.zip)` : "Descargar todos los PDFs juntos (.zip)",
-          price: "$29",
+          price: "$29 USD",
           term: "pago único · sin suscripción · 1 grupo",
-          cta: totalN > 0 ? `Descargar los ${totalN} PDFs ($29)` : "Activar Pase de Estudio ($29)",
+          cta: totalN > 0 ? `Descargar los ${totalN} PDFs ($29 USD)` : "Activar Pase de Estudio ($29 USD)",
           bullets: [
             totalN > 0 ? `Descarga todos los ${totalN} PDFs individuales de este grupo en 1 solo .zip` : "Descarga todos los PDFs individuales de este grupo en 1 solo .zip (1 clic)",
             "Amplía este grupo hasta 500 personas (conserva tus respuestas)",
             "Tu propio logo en los PDFs de este grupo (sin marca BIVEC)"
           ],
-          switchLabel: "¿Evalúas todo el año? Ver BIVEC Pro ($149/año)",
+          switchLabel: "¿Evalúas todo el año? Ver BIVEC Pro ($149 USD/año)",
           switchTo: "pro_annual"
         };
       }
@@ -150,15 +150,15 @@
         return {
           badge: "Pase de Estudio · Pago único",
           title: "Unir 2 tests seguidos en 1 grupo",
-          price: "$29",
+          price: "$29 USD",
           term: "pago único · sin suscripción · 1 grupo",
-          cta: "Activar Pase de Estudio ($29)",
+          cta: "Activar Pase de Estudio ($29 USD)",
           bullets: [
             "Envías 1 solo enlace al grupo · Cada persona responde ambos tests seguidos",
             "Amplía ese grupo hasta 500 personas + .zip (1 PDF unido por persona o 2 carpetas + CSV)",
             "Tu propio logo en los PDFs de ese grupo (sin marca BIVEC)"
           ],
-          switchLabel: "¿Aplicas varios al año? Ver BIVEC Pro ($149/año)",
+          switchLabel: "¿Aplicas varios al año? Ver BIVEC Pro ($149 USD/año)",
           switchTo: "pro_annual"
         };
       }
@@ -166,47 +166,47 @@
         return {
           badge: "Pase de Estudio · Pago único",
           title: "Evaluar más de 200 personas en 1 grupo",
-          price: "$29",
+          price: "$29 USD",
           term: "pago único · sin suscripción · hasta 500",
-          cta: "Activar cupo de 500 ($29)",
+          cta: "Activar cupo de 500 ($29 USD)",
           bullets: [
             "1 grupo de hasta 500 personas (sin renovación automática)",
             "Descarga todos los PDFs individuales de ese grupo en 1 solo .zip (1 clic)",
             "Tu propio logo en los PDFs de ese grupo (sin marca BIVEC)"
           ],
-          switchLabel: "¿Necesitas hasta 2.000 por grupo? Ver BIVEC Pro ($149/año)",
+          switchLabel: "¿Necesitas hasta 2.000 por grupo? Ver BIVEC Pro ($149 USD/año)",
           switchTo: "pro_annual"
         };
       }
       if (!c.studyCode && (c.trigger === "study_pass" || c.trigger === "account_plan" || c.trigger === "report_logo" || c.trigger === "team_workspace" || c.trigger === "battery_one")) {
         return {
           badge: "Pase de Estudio · Pago único",
-          title: c.trigger === "report_logo" ? "Tu logo en 1 grupo puntual ($29)" : "Pase de Estudio (para 1 grupo)",
-          price: "$29",
+          title: c.trigger === "report_logo" ? "Tu logo en 1 grupo puntual ($29 USD)" : "Pase de Estudio (para 1 grupo)",
+          price: "$29 USD",
           term: "pago único · sin suscripción · hasta 500 personas",
-          cta: "Activar Pase de Estudio ($29)",
+          cta: "Activar Pase de Estudio ($29 USD)",
           bullets: [
             "Amplía 1 grupo hasta 500 personas (sin renovación automática)",
             "Descarga todos los PDFs individuales de ese grupo en 1 solo .zip (1 clic)",
             "Tu propio logo en los PDFs de ese grupo (sin marca BIVEC)",
             "Une 2 tests seguidos en 1 solo enlace (Big Five + PHQ-9/GAD-7)"
           ],
-          switchLabel: "¿Evalúas todo el año o necesitas espacios separados? Ver BIVEC Pro ($149/año)",
+          switchLabel: "¿Evalúas todo el año o necesitas espacios separados? Ver BIVEC Pro ($149 USD/año)",
           switchTo: "pro_annual"
         };
       }
       return {
         badge: "Pase de Estudio · Pago único",
         title: "Ampliar este grupo hasta 500 personas",
-        price: "$29",
+        price: "$29 USD",
         term: "pago único · sin suscripción · conserva tus respuestas",
-        cta: "Ampliar este grupo ($29)",
+        cta: "Ampliar este grupo ($29 USD)",
         bullets: [
           totalN > 0 ? `Conserva tus ${totalN} respuestas y amplía el cupo hasta 500 personas` : "Amplía el cupo de 200 a 500 personas en este grupo",
           "Descarga todos los PDFs individuales de este grupo en 1 solo .zip (1 clic)",
           "Tu propio logo en los PDFs de este grupo (sin marca BIVEC)"
         ],
-        switchLabel: "¿Evalúas todo el año? Ver BIVEC Pro ($149/año)",
+        switchLabel: "¿Evalúas todo el año? Ver BIVEC Pro ($149 USD/año)",
         switchTo: "pro_annual"
       };
     }
@@ -246,11 +246,11 @@
     return {
       badge: "BIVEC Pro · Plan anual",
       title,
-      price: "$149",
+      price: "$149 USD",
       term: "/ año · 1 pago anual (se amortiza en 5 grupos)",
-      cta: "Activar BIVEC Pro ($149/año)",
+      cta: "Activar BIVEC Pro ($149 USD/año)",
       bullets,
-      switchLabel: "¿Solo 1 grupo puntual? Ver Pase de Estudio ($29 pago único)",
+      switchLabel: "¿Solo 1 grupo puntual? Ver Pase de Estudio ($29 USD pago único)",
       switchTo: "study_pass"
     };
   }
@@ -318,8 +318,8 @@
 
     if (_ctx.view === "request_form") {
       const targetTxt = _ctx.activePlan === "study_pass"
-        ? (_ctx.studyCode ? `Este grupo ($29 · hasta 500 personas)` : `Pase de Estudio ($29 pago único · hasta 500 personas)`)
-        : `BIVEC Pro anual ($149/año · hasta 2.000 por grupo)`;
+        ? (_ctx.studyCode ? `Este grupo ($29 USD · hasta 500 personas)` : `Pase de Estudio ($29 USD pago único · hasta 500 personas)`)
+        : `BIVEC Pro anual ($149 USD/año · hasta 2.000 por grupo)`;
       card.innerHTML = `
         <div class="bpw-top">
           <span class="bpw-badge">${SVG_LOCK} Activación directa</span>
@@ -336,7 +336,7 @@
         </div>
         <div class="bpw-field">
           <label for="bpwReqOrg">Nombre, clínica, colegio o empresa</label>
-          <input id="bpwReqOrg" type="text" placeholder="Ej. Consultorio Norte / UCE" value="${esc(_ctx.reqOrg || _ctx.workspaceName || _ctx.studyTitle || "")}">
+          <input id="bpwReqOrg" type="text" placeholder="Ej. Clínica Norte / Universidad Nacional" value="${esc(_ctx.reqOrg || _ctx.workspaceName || _ctx.studyTitle || "")}">
         </div>
         <button type="button" class="bpw-btn bpw-btn-primary" id="bpwReqBtn" onclick="BivecPaywall._submitManualRequest()">Enviar solicitud rápida</button>
         <button type="button" class="bpw-btn bpw-btn-ghost" onclick="BivecPaywall._backToOffer()">← Volver</button>
@@ -354,8 +354,8 @@
         <h3 class="bpw-h">${isPassAuth ? "Crea o abre tu cuenta para guardar tu Pase de Estudio" : "Crea o abre tu cuenta para guardar BIVEC Pro"}</h3>
         <p style="font-size:.82rem;color:#475569;margin:0 0 .8rem;line-height:1.45;">
           ${isPassAuth
-            ? "Tu Pase de Estudio ($29 pago único, sin suscripción) se guarda en tu cuenta para aplicarlo a tu grupo desde cualquier dispositivo."
-            : "BIVEC Pro ($149/año) se guarda en tu cuenta para que funcione en todos tus estudios y dispositivos."}
+            ? "Tu Pase de Estudio ($29 USD pago único, sin suscripción) se guarda en tu cuenta para aplicarlo a tu grupo desde cualquier dispositivo."
+            : "BIVEC Pro ($149 USD/año) se guarda en tu cuenta para que funcione en todos tus estudios y dispositivos."}
         </p>
         ${_ctx.error ? `<div class="bpw-err">${esc(_ctx.error)}</div>` : ""}
         <div class="bpw-field">
@@ -390,10 +390,10 @@
     const planTabsHtml = _ctx.lockPlan ? "" : `
       <div class="bpw-tabs" role="tablist">
         <button type="button" class="bpw-tab ${_ctx.activePlan === "study_pass" ? "active" : ""}" onclick="BivecPaywall._switchPlan('study_pass')">
-          <span>Pase de Estudio</span><small>$29 pago único</small>
+          <span>Pase de Estudio</span><small>$29 USD pago único</small>
         </button>
         <button type="button" class="bpw-tab ${_ctx.activePlan === "pro_annual" ? "active" : ""}" onclick="BivecPaywall._switchPlan('pro_annual')">
-          <span>BIVEC Pro</span><small>$149 / año</small>
+          <span>BIVEC Pro</span><small>$149 USD / año</small>
         </button>
       </div>`;
 
@@ -402,8 +402,8 @@
       : "";
 
     const trustLine = _ctx.activePlan === "study_pass"
-      ? "Pago único · Sin suscripción ni renovación · Factura y garantía de 14 días"
-      : "Suscripción anual (1 pago al año) · Cancelas cuando quieras · Factura y garantía de 14 días";
+      ? "Pago único en USD vía Paddle (Tarjeta/PayPal) · Sin suscripción · Factura comercial internacional y garantía de 14 días"
+      : "Pago anual en USD vía Paddle (Tarjeta/PayPal) · Cancelas cuando quieras · Factura comercial internacional y garantía de 14 días";
 
     card.innerHTML = `
       <div class="bpw-top">
@@ -665,7 +665,7 @@
         const regR = await fetch(`${API_BASE}/api/auth/register`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email, password: pw, name: email.split("@")[0], workspace_name: "Mi espacio" })
+          body: JSON.stringify({ email, password: pw, name: (email.split("@")[0] || "Usuario").padEnd(2, "_"), workspace_name: "Mi espacio" })
         });
         const regD = await regR.json().catch(() => ({}));
         if (regR.status === 409) {
@@ -676,7 +676,7 @@
       }
       if (!r.ok || !d.token) throw new Error(d.error || "No se pudo iniciar sesión.");
       localStorage.setItem("bivec:session", d.token);
-      if (d.active_workspace?.id) _ctx.workspaceId = d.active_workspace.id;
+      if (d.active_workspace?.id || d.active_workspace_id) _ctx.workspaceId = d.active_workspace?.id || d.active_workspace_id;
       if (d.active_workspace?.name) _ctx.workspaceName = d.active_workspace.name;
       _ctx.userEmail = d.user?.email || email;
 
@@ -787,14 +787,18 @@
   if (!global.__bpwListenersBound) {
     global.__bpwListenersBound = true;
     global.addEventListener("popstate", function (ev) {
-      if (_bpwHistIgnore) { _bpwHistIgnore = false; return; }
+      if (_bpwHistIgnore) {
+        _bpwHistIgnore = false;
+        if (ev && typeof ev.stopImmediatePropagation === "function") ev.stopImmediatePropagation();
+        return;
+      }
       if (isOpen()) {
         close(true);
         if (ev && typeof ev.stopImmediatePropagation === "function") ev.stopImmediatePropagation();
       }
     }, true);
     document.addEventListener("keydown", function (ev) {
-      if (ev.key === "Escape" && isOpen()) {
+      if (ev.key === "Escape" && isOpen() && !_ctx?.busy) {
         close(false);
         if (typeof ev.stopImmediatePropagation === "function") ev.stopImmediatePropagation();
       }

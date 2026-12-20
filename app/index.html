@@ -12,8 +12,8 @@
   <script src="../shared/bivec-consent-legal.js?v=20261220v4"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" /></noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" /></noscript>
   <style>
     @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
     @media (prefers-reduced-motion:no-preference) {
@@ -183,7 +183,7 @@
     .ready-check { width:44px; height:44px; border-radius:50%; background:#ecfdf5; color:var(--ok); display:inline-flex; align-items:center; justify-content:center; margin-bottom:0.65rem; }
 
     /* APP WORKSPACE SHELL */
-    .app-shell { display:none; min-height:100dvh; grid-template-columns:258px 1fr; }
+    .app-shell { display:none; min-height:100dvh; grid-template-columns:258px minmax(0,1fr); }
     body.ui-ready .app-shell { transition:grid-template-columns 0.18s ease; }
     .app-shell.active { display:grid; }
     html.side-collapsed .app-shell, .app-shell.collapsed { grid-template-columns:0px 1fr; }
@@ -499,6 +499,10 @@
           <span class="nav-l"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>Planes</span>
           <span id="sideProChip" class="pro-chip" style="display:none;">Pro</span>
         </button>
+        <a href="../herramientas/" target="_blank" rel="noopener noreferrer" class="nav-btn" style="text-decoration:none;">
+          <span class="nav-l"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>Herramientas gratis</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.55;"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </a>
         <a href="../" target="_blank" rel="noopener noreferrer" class="nav-btn" style="text-decoration:none;">
           <span class="nav-l"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>Portal Open Lab</span>
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.55;"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
@@ -575,7 +579,7 @@
     <h2 id="dlgTitle" style="margin:0 0 0.35rem;font-size:1.05rem;">Confirmar</h2>
     <p id="dlgMsg" style="margin:0 0 1rem;font-size:0.85rem;color:var(--muted);line-height:1.5;"></p>
     <div id="dlgInputWrap" class="field" style="display:none;margin-bottom:1rem;">
-      <input id="dlgInput" type="text" maxlength="80" placeholder="">
+      <input id="dlgInput" type="text" maxlength="80" placeholder="" aria-label="Texto de confirmación">
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.55rem;">
       <button type="button" class="btn btn-ghost" style="min-height:44px;" onclick="resolveAppDialog(null)">Cancelar</button>
@@ -630,7 +634,7 @@
           <div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:0.4rem;">
             <div style="background:#fff;border:1px solid #CBD5E1;border-radius:8px;padding:0.38rem 0.45rem;">
               <div style="font-size:0.65rem;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:0.15rem;">Test 1</div>
-              <select id="evBat1" onchange="syncBatteryPair(1)" style="width:100%;border:none;background:transparent;font:inherit;font-size:0.79rem;font-weight:600;color:var(--ink);padding:0;outline:none;cursor:pointer;">
+              <select id="evBat1" aria-label="Primer test de la batería" onchange="syncBatteryPair(1)" style="width:100%;border:none;background:transparent;font:inherit;font-size:0.79rem;font-weight:600;color:var(--ink);padding:0;outline:none;cursor:pointer;">
                 <option value="bf-es">Big Five</option>
                 <option value="phq-gad">PHQ-9 / GAD-7</option>
               </select>
@@ -638,7 +642,7 @@
             <div style="width:24px;height:24px;border-radius:999px;background:#142B47;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:0.9rem;">→</div>
             <div style="background:#fff;border:1px solid #CBD5E1;border-radius:8px;padding:0.38rem 0.45rem;">
               <div style="font-size:0.65rem;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:0.15rem;">Test 2</div>
-              <select id="evBat2" onchange="syncBatteryPair(2)" style="width:100%;border:none;background:transparent;font:inherit;font-size:0.79rem;font-weight:600;color:var(--ink);padding:0;outline:none;cursor:pointer;">
+              <select id="evBat2" aria-label="Segundo test de la batería" onchange="syncBatteryPair(2)" style="width:100%;border:none;background:transparent;font:inherit;font-size:0.79rem;font-weight:600;color:var(--ink);padding:0;outline:none;cursor:pointer;">
                 <option value="phq-gad" selected>PHQ-9 / GAD-7</option>
                 <option value="bf-es">Big Five</option>
               </select>
@@ -686,7 +690,7 @@
         </div>
         <div id="inlineFolderBox" style="display:none;margin-top:0.5rem;padding:0.65rem;background:var(--bg);border:1px solid var(--line);border-radius:8px;">
           <div style="display:flex;gap:0.45rem;align-items:center;">
-            <input id="inlineFolderName" type="text" maxlength="60" placeholder="Nombre (ej. Pacientes 2026)" style="height:36px;flex:1;">
+            <input id="inlineFolderName" type="text" maxlength="60" aria-label="Nombre de la nueva carpeta" placeholder="Nombre (ej. Pacientes 2026)" style="height:36px;flex:1;">
             <button type="button" class="btn btn-sm" onclick="createInlineFolder(this)">Crear</button>
           </div>
         </div>
@@ -724,8 +728,8 @@
           <div style="margin-top:0.65rem;padding-top:0.55rem;border-top:1px solid var(--line);">
             <label style="display:block;font-size:0.77rem;font-weight:600;color:var(--ink);margin-bottom:0.28rem;">Datos para comité de ética (opcional)</label>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.45rem;">
-              <input id="evCeishRef" type="text" maxlength="80" placeholder="Código comité de ética (opcional)" style="height:34px;font-size:0.77rem;">
-              <input id="evEthicsContact" type="text" maxlength="140" placeholder="Correo o contacto ético (opcional)" style="height:34px;font-size:0.77rem;">
+              <input id="evCeishRef" type="text" maxlength="80" aria-label="Código comité de ética" placeholder="Código comité de ética (opcional)" style="height:34px;font-size:0.77rem;">
+              <input id="evEthicsContact" type="text" maxlength="140" aria-label="Correo o contacto ético" placeholder="Correo o contacto ético (opcional)" style="height:34px;font-size:0.77rem;">
             </div>
             <div style="font-size:0.72rem;color:var(--muted);margin-top:0.3rem;line-height:1.38;">Aparecen en el consentimiento del participante y en el anexo descargable.</div>
           </div>
@@ -880,8 +884,8 @@
       <select id="edJurisdiction" onchange="syncEdCommitteePlaceholder()" style="width:100%;height:38px;padding:0 0.65rem;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:0.82rem;color:var(--ink);"></select>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.45rem;margin-bottom:0.85rem;">
-      <input id="edCeishRef" type="text" maxlength="80" placeholder="Código comité de ética (opcional)" style="height:36px;font-size:0.79rem;">
-      <input id="edEthicsContact" type="text" maxlength="140" placeholder="Correo / contacto ético (opcional)" style="height:36px;font-size:0.79rem;">
+      <input id="edCeishRef" type="text" maxlength="80" aria-label="Código comité de ética" placeholder="Código comité de ética (opcional)" style="height:36px;font-size:0.79rem;">
+      <input id="edEthicsContact" type="text" maxlength="140" aria-label="Correo o contacto ético" placeholder="Correo / contacto ético (opcional)" style="height:36px;font-size:0.79rem;">
     </div>
     <div id="edErr" class="err-msg"></div>
     <div class="btn-row" style="justify-content:space-between;margin-top:0.5rem;">
@@ -903,7 +907,7 @@
     </div>
     <p class="modal-sub">Elige qué evaluaciones mover aquí.</p>
     <div class="field" style="margin-bottom:0.45rem;">
-      <input id="atfSearch" type="search" placeholder="Buscar por nombre o código..." oninput="renderAddToFolderList()">
+      <input id="atfSearch" type="search" aria-label="Buscar evaluaciones por nombre o código" placeholder="Buscar por nombre o código..." oninput="renderAddToFolderList()">
     </div>
     <div id="atfList" class="pick-list"></div>
     <div id="atfErr" class="err-msg"></div>
@@ -1290,7 +1294,7 @@ function openMobWsSheet() {
       </button>`).join("")}
     <div class="ctx-sep"></div>
     <button type="button" class="sheet-btn" onclick="closeMobSheet();goNav('config', null)">Configurar espacio actual</button>
-    <button type="button" class="sheet-btn" style="color:var(--accent);font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:0.4rem;" onclick="closeMobSheet();openNewWsModal()"><span>+ Espacio separado</span>${isPro ? "" : `<span class="pro-chip">${LOCK_SVG}Pro</span>`}</button>
+    <button type="button" class="sheet-btn" style="color:var(--accent);font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:0.4rem;" onclick="closeMobSheet(true);openNewWsModal()"><span>+ Espacio separado</span>${isPro ? "" : `<span class="pro-chip">${LOCK_SVG}Pro</span>`}</button>
   `);
 }
 function openMobAccountSheet() {
@@ -1300,7 +1304,7 @@ function openMobAccountSheet() {
       <div style="font-weight:600;font-size:0.92rem;color:var(--ink);">${esc(state.user?.name || "Mi cuenta")}</div>
       <div style="font-size:0.78rem;color:var(--muted);">${esc(state.user?.email || "")}</div>
     </div>
-    <button type="button" class="sheet-btn" onclick="closeMobSheet();openAppPaywall('account_plan')">Mi plan y límites</button>
+    <button type="button" class="sheet-btn" onclick="closeMobSheet(true);openAppPaywall('account_plan')">Mi plan y límites</button>
     <a class="sheet-btn" href="../" target="_blank" rel="noopener noreferrer"><span>Portal BIVEC Open Lab<div style="font-size:0.72rem;font-weight:400;color:var(--muted);">Abrir sitio público (sin cerrar sesión)</div></span><span style="color:var(--muted);">↗</span></a>
     <div class="ctx-sep"></div>
     <button type="button" class="sheet-btn danger" onclick="closeMobSheet();logout()">Cerrar sesión</button>
@@ -1311,9 +1315,9 @@ function openMobFolderSheet(id) {
   if (!p) return;
   openMobSheet(`
     <div class="sheet-title">Carpeta: ${esc(p.name)}</div>
-    <button type="button" class="sheet-btn" onclick="closeMobSheet();openAddToFolderModal('${esc(id)}')">Agregar evaluaciones existentes</button>
-    <button type="button" class="sheet-btn" onclick="closeMobSheet();renameProject('${esc(id)}')">Renombrar carpeta</button>
-    <button type="button" class="sheet-btn danger" onclick="closeMobSheet();deleteProject('${esc(id)}')">Eliminar carpeta</button>
+    <button type="button" class="sheet-btn" onclick="closeMobSheet(true);openAddToFolderModal('${esc(id)}')">Agregar evaluaciones existentes</button>
+    <button type="button" class="sheet-btn" onclick="closeMobSheet(true);renameProject('${esc(id)}')">Renombrar carpeta</button>
+    <button type="button" class="sheet-btn danger" onclick="closeMobSheet(true);deleteProject('${esc(id)}')">Eliminar carpeta</button>
   `);
 }
 
@@ -1501,6 +1505,8 @@ async function logout() {
     if (hReset) {
       pendingResetToken = decodeURIComponent(hReset);
       history.replaceState(null, "", location.pathname);
+    } else if ((location.hash || "").toLowerCase() === "#forgot" && !getToken()) {
+      showForgotView();
     }
   } catch(e) {}
 })();
@@ -1922,7 +1928,7 @@ function renderMain() {
           </div>` : "";
     bodyHtml = `
       <div class="filter-bar">
-        <input id="evalSearchInp" type="search" value="${esc(searchRaw)}" placeholder="Buscar evaluación..." oninput="searchRaw=this.value;renderEvalRows();">
+        <input id="evalSearchInp" type="search" aria-label="Buscar evaluación" value="${esc(searchRaw)}" placeholder="Buscar evaluación..." oninput="searchRaw=this.value;renderEvalRows();">
         <div class="btn-row">
           <button class="pill-sm ${statusFilter==='all'?'active':''}" onclick="setEvalStatusFilter('all', this)">Todas</button>
           <button class="pill-sm ${statusFilter==='open'?'active':''}" onclick="setEvalStatusFilter('open', this)">Activas</button>

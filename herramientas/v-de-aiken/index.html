@@ -160,11 +160,11 @@
 </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261217p2" />
-  <script src="/shared/bivec-chrome.js?v=20261217p2" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u1" />
+  <script src="/shared/bivec-chrome.js?v=20261221u1" defer></script>
   <script src="/shared/bivec-docx-apa7.js?v=20261220v2" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
@@ -244,10 +244,10 @@
     .cross-card strong { display:block; font-size:0.87rem; color:var(--brand); margin-bottom:0.2rem; }
     .cross-card span { display:block; font-size:0.79rem; color:var(--muted); line-height:1.45; }
     .st-msg { font-size:0.79rem; color:var(--ok); font-weight:600; }
-    @media (max-width:820px) { .grid-2 { grid-template-columns:1fr; } .row-3 { grid-template-columns:1fr 1fr; } .cross-grid { grid-template-columns:1fr; } }
+    @media (max-width:820px) { .grid-2{grid-template-columns:minmax(0,1fr)} .row-3 { grid-template-columns:1fr 1fr; } .cross-grid { grid-template-columns:1fr; } }
   </style>
 </head>
-<body>
+<body data-bvc-tool="1">
 <!-- BIVEC:HEADER:START -->
 <header id="siteHeader" class="bvc-hdr">
   <div class="bvc-hdr-in">
@@ -307,35 +307,22 @@
 
       <div class="bvc-nav-item" data-dd="herramientas">
         <button type="button" class="bvc-nav-trigger is-active" aria-expanded="false" aria-controls="bvcDdTools">Herramientas <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-        <div id="bvcDdTools" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Herramientas gratuitas">
-          <a class="bvc-dd-a" href="/herramientas/">
-            <strong>Todas las herramientas</strong>
-            <span>Utilidades 100 % gratuitas en tu navegador</span>
-          </a>
-          <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/">
-            <strong>Tamaño de muestra (APA 7)</strong>
-            <span>Fórmula de Cochran + ajuste por pérdida</span>
-          </a>
-          <a class="bvc-dd-a is-active" aria-current="page" href="/herramientas/v-de-aiken/">
-            <strong>Calculadora V de Aiken (IC 95 %)</strong>
-            <span>Validez por jueces expertos + tabla APA 7</span>
-          </a>
-          <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/">
-            <strong>Alfa de Cronbach y Omega (α / ω)</strong>
-            <span>Detector de ítems inversos + tabla APA 7</span>
-          </a>
-          <a class="bvc-dd-a" href="/herramientas/generador-baremos-percentiles/">
-            <strong>Generador de Baremos y Percentiles</strong>
-            <span>Percentiles, Z, T, Estaninos y Stanones</span>
-          </a>
-          <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/">
-            <strong>Consentimiento Informado (Word/PDF)</strong>
-            <span>Formato CEISH / IRB por país (0 PII)</span>
-          </a>
-          <a class="bvc-dd-a" href="/herramientas/calculadora-rci-cambio-clinico/">
-            <strong>Calculadora RCI (Evolución clínica)</strong>
-            <span>Cambio fiable T1→T2 para PHQ-9 y GAD-7</span>
-          </a>
+        <div id="bvcDdTools" class="bvc-dd bvc-dd-wide" role="region" aria-label="Herramientas gratuitas">
+          <div class="bvc-dd-col">
+            <div class="bvc-dd-label">Calculadoras APA 7 gratis</div>
+            <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach, Omega y KR-20</strong><span>Confiabilidad + detección de ítems inversos</span></a>
+            <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/"><strong>Tamaño muestral (Cochran)</strong><span>Población finita/infinita + párrafo APA 7</span></a>
+            <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken (IC 95 %)</strong><span>Validez por juicio de expertos + Word</span></a>
+            <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk / K-S)</strong><span>Semáforo paramétrica vs. no paramétrica</span></a>
+          </div>
+          <div class="bvc-dd-col">
+            <div class="bvc-dd-label">Análisis, ética y verificación</div>
+            <a class="bvc-dd-a" href="/herramientas/contraste-hipotesis-apa7/"><strong>Contraste de hipótesis APA 7</strong><span>Spearman, Pearson, Chi², Mann-Whitney, Wilcoxon</span></a>
+            <a class="bvc-dd-a" href="/herramientas/generador-baremos-percentiles/"><strong>Generador de baremos y percentiles</strong><span>Terciles, estanones, puntos T y tabla Word</span></a>
+            <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado (22 países)</strong><span>Editable .docx y PDF según normativa local</span></a>
+            <a class="bvc-dd-a" href="/herramientas/calculadora-rci-cambio-clinico/"><strong>Cambio clínico fiable (RCI / ICF)</strong><span>Seguimiento T1 → T2 en consulta clínica</span></a>
+            <a class="bvc-dd-a" href="/herramientas/"><strong>Ver todas las herramientas →</strong><span>8 calculadoras + auditor Excel + verificador</span></a>
+          </div>
         </div>
       </div>
 
@@ -418,6 +405,7 @@
 <!-- BIVEC:HEADER:END -->
 
 <main>
+  <nav class="bvc-crumb" aria-label="Ruta de navegación"><a href="/herramientas/">← Herramientas gratis</a><span aria-hidden="true">/</span><span aria-current="page">V de Aiken (IC 95 %)</span></nav>
   <span class="eyebrow">Validez de contenido · Tesis de todas las carreras · 100 % en tu navegador</span>
   <h1>Calculadora de V de Aiken con IC 95 % (Juicio de Expertos)</h1>
   <div class="byline">
@@ -474,6 +462,7 @@
       </div>
 
       <div class="btn-row">
+        <button type="button" class="btn btn-soft" onclick="bvcPasteTo('inMatrix', calcAiken, showMsg)">Pegar desde Excel</button>
         <button type="button" class="btn btn-soft" onclick="loadExample()">Cargar ejemplo (5 jueces, 1–4)</button>
         <button type="button" class="btn btn-soft" onclick="document.getElementById('inMatrix').value='';calcAiken()">Limpiar</button>
         <a class="btn btn-soft" href="../archivos/BIVEC_Ficha_Juicio_Expertos_V_Aiken_APA7.docx" download style="text-decoration:none;">Descargar ficha jueces (.docx Word) ↓</a>
@@ -498,17 +487,17 @@
 
       <div id="apaOut" class="apa-box"></div>
       <div class="btn-row">
-        <button type="button" class="btn" onclick="copyText('apaOut')">Copiar párrafo APA 7</button>
+        <button type="button" class="btn" onclick="downloadAikenDocx()">Descargar Word APA 7 (.docx) ↓</button>
+        <button type="button" class="btn btn-soft" onclick="copyText('apaOut')">Copiar párrafo APA 7</button>
         <button type="button" class="btn btn-soft" onclick="copyTsvTable()">Copiar tabla para Word / Excel</button>
-        <button type="button" class="btn" style="background:#0F766E;" onclick="downloadAikenDocx()">Descargar Word APA 7 (.docx) ↓</button>
         <button type="button" class="btn btn-soft" onclick="downloadAikenExcel()">Exportar resultados (.csv Excel) ↓</button>
         <span id="stMsg" class="st-msg" role="status"></span>
       </div>
 
       <div class="bridge">
         <strong>¿Tu instrumento o batería ya quedó validado por jueces?</strong>
-        Evita los errores de Google Forms al recolectar tu muestra: en BIVEC aplicas escalas validadas (Big Five, PHQ-9, GAD-7) con consentimiento CEISH automático y descargas tu Excel limpio listo para SPSS o Jamovi (gratis hasta 200 participantes por grupo).
-        <br><a href="/tesis/">Ir a Matriz para tesis y Consentimiento CEISH →</a> · <a href="/app/">Crear enlace en Mi cuenta →</a>
+        Evita los errores de Google Forms al recolectar tu muestra: en BIVEC aplicas escalas validadas (Big Five, PHQ-9, GAD-7) con consentimiento informado legal automático (22 países) y descargas tu Excel limpio listo para SPSS o Jamovi (gratis hasta 200 participantes).
+        <br><a href="/herramientas/consentimiento-informado-tesis/">Generar Consentimiento Informado (22 países) →</a> · <a href="/app/?mode=register&nueva=group">Crear enlace grupal gratis →</a>
       </div>
     </section>
   </div>
@@ -641,12 +630,14 @@
         <a href="/instituciones/#planes">Planes y capacidades</a>
         <a href="/colaborar/">Auditor Excel y colaborar</a>
         <a href="/impacto/">Impacto abierto</a>
+        <a href="/v/">Verificador de constancias</a>
       </div>
 
       <div class="bvc-ftr-col">
         <h4>Laboratorio</h4>
         <a href="/nosotros/">Acerca de nosotros</a>
         <a href="/privacidad/">Privacidad</a>
+        <a href="/permanencia/">Pacto de permanencia</a>
         <a href="/terminos/">Términos y reembolsos</a>
         <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub ↗</span></a>
         <a href="https://zenodo.org/communities/psicometria-abierta" target="_blank" rel="noopener noreferrer">Zenodo ↗</a>
@@ -668,7 +659,17 @@ function setAikenScale(lVal, hVal, btn) {
   document.getElementById("inMin").value = String(lVal);
   document.getElementById("inMax").value = String(hVal);
   document.querySelectorAll("#aikenScalePills .preset-pill").forEach(function (b) { b.classList.toggle("active", b === btn); });
-  calcAiken();
+  function bvcPasteTo(id, calcFn, msgFn) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  if (navigator.clipboard && navigator.clipboard.readText) {
+    navigator.clipboard.readText().then(function (txt) {
+      if (txt && txt.trim()) { el.value = txt; calcFn(); if (msgFn) msgFn("✓ Datos pegados desde tu portapapeles"); }
+      else { el.focus(); if (msgFn) msgFn("Copia tus columnas en Excel primero (Ctrl+C)."); }
+    }).catch(function () { el.focus(); el.select(); if (msgFn) msgFn("Pulsa Ctrl+V (o Mantener → Pegar) en el cuadro."); });
+  } else { el.focus(); if (msgFn) msgFn("Pulsa Ctrl+V (o Mantener → Pegar) en el cuadro."); }
+}
+calcAiken();
 }
 function loadExample() {
   document.getElementById("inMin").value = "1";
@@ -692,14 +693,47 @@ function calcAiken() {
     _lastRows = [];
     return;
   }
+  var lines = raw.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+  // Auto-detect Likert scale (0-1, 1-4, 1-5) so pasted 1-5 scores are never silently clamped to 4
+  var scanMin = Infinity, scanMax = -Infinity;
+  lines.forEach(function (ln, li) {
+    var sp = ln.indexOf("\t") >= 0 ? ln.split("\t") : (ln.indexOf(";") >= 0 ? ln.split(";") : (ln.indexOf(",") >= 0 && ln.split(",").length >= 3 ? ln.split(",") : ln.split(/\s+/)));
+    var tokNums = [];
+    for (var si = 0; si < sp.length; si++) {
+      var tk = sp[si].trim().replace(",", ".");
+      if (/^-?\d+(?:\.\d+)?$/.test(tk)) tokNums.push(parseFloat(tk));
+    }
+    if (li === 0 && tokNums.length >= 3 && tokNums.every(function (v, idx) { return v === idx + 1; })) return;
+    var stI = (sp.length && !/^-?\d+(?:\.\d+)?$/.test(sp[0].trim().replace(",", "."))) ? 1 : 0;
+    for (var si2 = stI; si2 < sp.length; si2++) {
+      var tk2 = sp[si2].trim().replace(",", ".");
+      if (/^-?\d+(?:\.\d+)?$/.test(tk2)) {
+        var v2 = parseFloat(tk2);
+        if (v2 < scanMin) scanMin = v2;
+        if (v2 > scanMax) scanMax = v2;
+      }
+    }
+  });
+  var scaleAdjustedMsg = "";
+  if (Number.isFinite(scanMax) && scanMax > h && scanMax <= 5 && scanMin >= 1 && l === 1 && h === 4) {
+    h = 5;
+    document.getElementById("inMax").value = "5";
+    document.querySelectorAll("#aikenScalePills .preset-pill").forEach(function (b, idx) { b.classList.toggle("active", idx === 1); });
+    scaleAdjustedMsg = "Escala ajustada automáticamente a 1–5 según tus datos.";
+  } else if (Number.isFinite(scanMax) && scanMin === 0 && scanMax === 1 && (l !== 0 || h !== 1)) {
+    l = 0; h = 1;
+    document.getElementById("inMin").value = "0";
+    document.getElementById("inMax").value = "1";
+    document.querySelectorAll("#aikenScalePills .preset-pill").forEach(function (b, idx) { b.classList.toggle("active", idx === 2); });
+    scaleAdjustedMsg = "Escala dicotómica 0–1 detectada automáticamente.";
+  }
   var k = h - l;
   var z = 1.959964;
   var z2 = z * z;
-  var lines = raw.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
   var rows = [];
   var maxJudges = 0;
 
-  lines.forEach(function (line) {
+  lines.forEach(function (line, lineIdx) {
     var parts;
     var label = "Ítem " + (rows.length + 1);
     var startIdx = 0;
@@ -733,6 +767,8 @@ function calcAiken() {
       }
     }
     if (nums.length < 2) return;
+    // Skip judge header row like "Ítem\t1\t2\t3\t4\t5"
+    if (lineIdx === 0 && /^(?:[íi]tem|reactivo|pregunta|criterio|juez|jueces|id|#)$/i.test(label) && nums.length >= 3 && nums.every(function (v, idx) { return v === idx + 1; })) return;
     if (nums.length > maxJudges) maxJudges = nums.length;
     var n = nums.length;
     var mean = nums.reduce(function (a, b) { return a + b; }, 0) / n;
@@ -750,8 +786,13 @@ function calcAiken() {
   _lastRows = rows;
   if (!rows.length) {
     tbody.innerHTML = '<tr><td colspan="5" style="color:#64748B;">No se detectaron filas con al menos 2 calificaciones numéricas.</td></tr>';
+    document.getElementById("kMeanV").textContent = "—";
+    document.getElementById("kPass").textContent = "—";
+    document.getElementById("kJudges").textContent = "—";
+    document.getElementById("apaOut").textContent = "";
     return;
   }
+  if (scaleAdjustedMsg) showMsg("✓ " + scaleAdjustedMsg);
 
   var meanV = rows.reduce(function (a, r) { return a + r.v; }, 0) / rows.length;
   var minV = Math.min.apply(null, rows.map(function (r) { return r.v; }));
@@ -842,7 +883,15 @@ function downloadAikenDocx() {
   });
   showMsg("✓ Tabla Word APA 7 (.docx) descargada");
 }
-calcAiken();
+(function applyAikenParams() {
+  try {
+    var sp = new URLSearchParams(location.search);
+    if (sp.has("min")) document.getElementById("inMin").value = sp.get("min");
+    if (sp.has("max")) document.getElementById("inMax").value = sp.get("max");
+    if (sp.has("cut")) document.getElementById("inCut").value = sp.get("cut");
+  } catch (e) {}
+  calcAiken();
+})();
 setTimeout(function () { if (window.BivecDocxApa7) window.BivecDocxApa7.track("view", "v-de-aiken"); }, 1200);
 </script>
 </body>

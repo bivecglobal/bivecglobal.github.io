@@ -28,6 +28,21 @@
         "inLanguage": "es",
         "isAccessibleForFree": true,
         "publisher": { "@id": "https://somosbivec.com/#organization" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Cómo verifica un jurado o comité de ética una constancia de BIVEC Open Lab?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Escaneando el código QR del anexo o ingresando el código del estudio en somosbivec.com/v/. El verificador consulta el registro oficial en vivo o comprueba la firma digital ECDSA P-256 sin necesidad de crear cuenta." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Esta verificación expone nombres o respuestas privadas de los participantes?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. BIVEC Open Lab opera bajo arquitectura 0 PII: la constancia pública muestra únicamente métricas agregadas (tamaño muestral, tasa de validez, consentimiento previo y fecha de corte), nunca nombres ni respuestas individuales." }
+          }
+        ]
       }
     ]
   }
@@ -37,14 +52,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261217p2" />
-  <script src="/shared/bivec-chrome.js?v=20261217p2" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u1" />
+  <script src="/shared/bivec-chrome.js?v=20261221u1" defer></script>
   <script src="/shared/bivec-consent-legal.js?v=20261220v4"></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
-      --bg:#FFFFFF; --subtle:#F8FAFC; --ink:#1B2430; --ink-deep:#102033;
-      --navy:#1E3A5F; --slate:#475569; --micro:#64748B; --teal:#0F766E;
+      --bg:#FFFFFF; --subtle:#F8FAFC; --ink:#0F172A; --ink-deep:#142B47;
+      --navy:#142B47; --slate:#475569; --micro:#475569; --teal:#0F766E;
       --ok:#0F5132; --ok-soft:#EEF6F4; --ok-line:#B7DFD4;
       --err:#991B1B; --err-soft:#FEF2F2; --err-line:#FECACA;
       --rule-strong:#CBD5E1; --rule-soft:#E2E8F0;
@@ -52,7 +67,7 @@
       --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
     }
     *,*::before,*::after{box-sizing:border-box}
-    body{margin:0;font-family:var(--font);color:var(--ink);background:#F1F5F9;line-height:1.58;-webkit-font-smoothing:antialiased}
+    body{margin:0;font-family:var(--font);color:var(--ink);background:#F8FAFC;line-height:1.58;-webkit-font-smoothing:antialiased}
     main{max-width:860px;margin:0 auto;padding:2rem 1rem 3.5rem}
 
     /* Swiss Architectural Verification Dossier (0 tentative icons, hairline precision) */
@@ -254,43 +269,22 @@
 
       <div class="bvc-nav-item" data-dd="herramientas">
         <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTools">Herramientas <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-        <div id="bvcDdTools" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Herramientas gratuitas">
-          <a class="bvc-dd-a" href="/herramientas/">
-            <strong>Todas las herramientas</strong>
-            <span>Utilidades 100 % gratuitas en tu navegador</span>
-          </a>
-          <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/">
-            <strong>Tamaño de muestra (APA 7)</strong>
-            <span>Fórmula de Cochran + ajuste por pérdida</span>
-          </a>
-          <a class="bvc-dd-a" href="/herramientas/v-de-aiken/">
-            <strong>Calculadora V de Aiken (IC 95 %)</strong>
-            <span>Validez por jueces expertos + tabla APA 7</span>
-          </a>
-          <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/">
-            <strong>Alfa de Cronbach y Omega (α / ω)</strong>
-            <span>Detector de ítems inversos + tabla APA 7</span>
-          </a>
-          <a class="bvc-dd-a" href="/herramientas/generador-baremos-percentiles/">
-            <strong>Generador de Baremos y Percentiles</strong>
-            <span>Percentiles, Z, T, Estaninos y Stanones</span>
-          </a>
-          <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/">
-            <strong>Consentimiento Informado (Word/PDF)</strong>
-            <span>Formato CEISH / IRB por país (0 PII)</span>
-          </a>
-          <a class="bvc-dd-a" href="/herramientas/calculadora-rci-cambio-clinico/">
-            <strong>Calculadora RCI (Evolución clínica)</strong>
-            <span>Cambio fiable T1→T2 para PHQ-9 y GAD-7</span>
-          </a>
-          <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/">
-            <strong>Normalidad (Shapiro-Wilk / K-S)</strong>
-            <span>Tabla APA 7 en Word + decisión paramétrica</span>
-          </a>
-          <a class="bvc-dd-a" href="/herramientas/contraste-hipotesis-apa7/">
-            <strong>Contraste de Hipótesis (APA 7)</strong>
-            <span>Spearman, Pearson, Chi², Mann-Whitney, t, Kruskal</span>
-          </a>
+        <div id="bvcDdTools" class="bvc-dd bvc-dd-wide" role="region" aria-label="Herramientas gratuitas">
+          <div class="bvc-dd-col">
+            <div class="bvc-dd-label">Calculadoras APA 7 gratis</div>
+            <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach, Omega y KR-20</strong><span>Confiabilidad + detección de ítems inversos</span></a>
+            <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/"><strong>Tamaño muestral (Cochran)</strong><span>Población finita/infinita + párrafo APA 7</span></a>
+            <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken (IC 95 %)</strong><span>Validez por juicio de expertos + Word</span></a>
+            <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk / K-S)</strong><span>Semáforo paramétrica vs. no paramétrica</span></a>
+          </div>
+          <div class="bvc-dd-col">
+            <div class="bvc-dd-label">Análisis, ética y verificación</div>
+            <a class="bvc-dd-a" href="/herramientas/contraste-hipotesis-apa7/"><strong>Contraste de hipótesis APA 7</strong><span>Spearman, Pearson, Chi², Mann-Whitney, Wilcoxon</span></a>
+            <a class="bvc-dd-a" href="/herramientas/generador-baremos-percentiles/"><strong>Generador de baremos y percentiles</strong><span>Terciles, estanones, puntos T y tabla Word</span></a>
+            <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado (22 países)</strong><span>Editable .docx y PDF según normativa local</span></a>
+            <a class="bvc-dd-a" href="/herramientas/calculadora-rci-cambio-clinico/"><strong>Cambio clínico fiable (RCI / ICF)</strong><span>Seguimiento T1 → T2 en consulta clínica</span></a>
+            <a class="bvc-dd-a" href="/herramientas/"><strong>Ver todas las herramientas →</strong><span>8 calculadoras + auditor Excel + verificador</span></a>
+          </div>
         </div>
       </div>
 
@@ -409,6 +403,7 @@
         <div class="input-row">
           <input id="manualTokenInput" type="text" placeholder="Ej.: EST-2026-01  ó  https://somosbivec.com/v/#..." aria-label="Código de estudio o enlace firmado" />
           <button type="button" class="btn" onclick="verifyManualInput()">Verificar ahora</button>
+          <button type="button" class="btn btn-soft" onclick="loadDemoVerification()">Ver ejemplo</button>
         </div>
       </div>
 
@@ -439,11 +434,11 @@
     <summary>Comprobar huella criptográfica (SHA-256 local) de un archivo recibido</summary>
     <div class="tool-body">
       <p style="margin:0 0 .8rem;font-size:.83rem;color:var(--slate);line-height:1.52;">Arrastra un archivo (<code>.csv</code>, <code>.xlsx</code>, <code>.pdf</code>) para calcular su huella SHA-256 exacta <strong>100 % dentro de tu navegador</strong> (el archivo nunca se sube a ningún servidor) y compararla contra una huella de archivo de referencia.</p>
-      <div id="fileDrop" class="drop-zone" onclick="document.getElementById('fileInput').click()">
+      <label id="fileDrop" for="fileInput" class="drop-zone" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('fileInput').click();}" style="display:block;">
         <strong style="color:var(--ink-deep);font-size:.86rem;">Toca o arrastra aquí un archivo para calcular su SHA-256 local</strong>
         <div style="font-size:.76rem;color:var(--micro);margin-top:.25rem;">Procesamiento local vía Web Crypto API · Sin subida a servidor</div>
         <input id="fileInput" type="file" hidden />
-      </div>
+      </label>
       <div id="hashOut" class="hash-res" style="display:none;"></div>
       <div class="input-row" style="margin-top:.75rem;">
         <input id="expectedHash" type="text" placeholder="Opcional: pega aquí la huella SHA-256 de archivo de referencia" aria-label="Huella SHA-256 de referencia" oninput="compareHash()" />
@@ -502,6 +497,7 @@
         <a href="/instituciones/#planes">Planes y capacidades</a>
         <a href="/colaborar/">Auditor Excel y colaborar</a>
         <a href="/impacto/">Impacto abierto</a>
+        <a href="/v/">Verificador de constancias</a>
         <a href="/v/">Verificador criptográfico</a>
         <a href="/permanencia/">Pacto de permanencia</a>
       </div>
@@ -1022,13 +1018,50 @@
     });
   };
 
+  window.loadDemoVerification = function () {
+    renderVerifiedDossier({
+      modeTag: "EJEMPLO ILUSTRATIVO · ECDSA P-256",
+      kickerText: "Demostración · Así ve un tribunal tu constancia QR",
+      headline: "Constancia de Demostración Verificada",
+      leadText: "Este ejemplo muestra los indicadores agregados (0 PII) que ve un jurado o comité de ética al escanear el QR de un anexo real generado en BIVEC Open Lab.",
+      code: "DEMO-TESIS-2026",
+      seal: "BVC-DEMO-94A2",
+      cutShort: "20 dic 2026",
+      title: "Personalidad y bienestar emocional en estudiantes universitarios (Ejemplo)",
+      instrument: "Batería combinada (2 etapas): Big Five (BF-ES) + PHQ-9 / GAD-7",
+      isIndividual: false,
+      cryptoOk: true,
+      kpis: [
+        { label: "Protocolos recibidos", val: "184", note: "Confirmado en servidor oficial" },
+        { label: "Protocolos válidos", val: "178 (96,7 %)", note: "6 marcados para revisión", ok: true },
+        { label: "Consentimiento", val: "184 / 184", note: "100,0 % previo al Ítem 1", ok: true },
+        { label: "Último registro", val: "20 dic 2026", note: "14:22 UTC" }
+      ],
+      rows: [
+        ["Título del estudio", "<strong>Personalidad y bienestar emocional en estudiantes universitarios (Ejemplo)</strong>"],
+        ["Institución declarada", "Facultad de Psicología · Universidad Nacional (Ejemplo)"],
+        ["Código único de estudio", "<strong>DEMO-TESIS-2026</strong>"],
+        ["Instrumento aplicado", "Batería combinada (2 etapas): Big Five (BF-ES) + PHQ-9 / GAD-7"],
+        ["Marco normativo aplicado", "Estándar internacional · Declaración de Helsinki / CIOMS (22 jurisdicciones)"],
+        ["Protocolos recibidos / válidos", "<strong>184 recibidos · 178 válidos (96,7 %)</strong> · 6 marcados para revisión"],
+        ["Consentimiento previo al Ítem 1", "<strong>184 / 184 (100,0 %)</strong>"],
+        ["Integridad criptográfica", "<code>bivec-es256-2026-v1</code> · Ejemplo demostrativo de sello y firma digital"]
+      ],
+      summaryLine: "Ejemplo demostrativo BIVEC Open Lab · DEMO-TESIS-2026 · 178 válidos de 184 · 0 PII"
+    });
+  };
+
   function bootFromLocation() {
     var sp = new URLSearchParams(location.search);
     var cParam = sp.get("c");
     var sParam = sp.get("s") || "";
     if (cParam) {
+      var dlw = document.getElementById("directLookupWrap");
+      if (dlw) dlw.style.display = "none";
       verifyLiveStudyCode(cParam, sParam);
     } else if (location.hash && location.hash.length > 2) {
+      var dlw2 = document.getElementById("directLookupWrap");
+      if (dlw2) dlw2.style.display = "none";
       verifyOfflineToken(location.hash);
     } else {
       setIdleState();

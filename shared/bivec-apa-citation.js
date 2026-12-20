@@ -359,7 +359,7 @@
 
     var bg = document.createElement("div");
     bg.id = "bivecApaBackdrop";
-    bg.addEventListener("click", closeDrawer);
+    bg.addEventListener("click", function () { closeDrawer(false); });
 
     var drw = document.createElement("aside");
     drw.id = "bivecApaDrawer";
@@ -389,7 +389,7 @@
     document.body.appendChild(bg);
     document.body.appendChild(drw);
 
-    drw.querySelector("#bapaClose").addEventListener("click", closeDrawer);
+    drw.querySelector("#bapaClose").addEventListener("click", function () { closeDrawer(false); });
     Array.prototype.forEach.call(drw.querySelectorAll(".bapa-tab"), function (btn) {
       btn.addEventListener("click", function () {
         _state.tab = btn.getAttribute("data-btab");
@@ -418,14 +418,18 @@
     });
 
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") closeDrawer();
-    });
+      if (e.key === "Escape" && isDrawerOpen()) {
+        closeDrawer(false);
+        if (typeof e.stopImmediatePropagation === "function") e.stopImmediatePropagation();
+      }
+    }, true);
   }
 
   function flashBtn(btn, msg) {
-    var orig = btn.textContent;
+    if (!btn.dataset.origTxt) btn.dataset.origTxt = btn.textContent;
     btn.textContent = msg;
-    setTimeout(function () { btn.textContent = orig; }, 1800);
+    clearTimeout(btn._flashTmr);
+    btn._flashTmr = setTimeout(function () { btn.textContent = btn.dataset.origTxt || btn.textContent; }, 1800);
   }
 
   function getActiveBlock() {
@@ -489,7 +493,11 @@
   if (!global.__bapaBackBound) {
     global.__bapaBackBound = true;
     global.addEventListener("popstate", function (ev) {
-      if (_bapaHistIgnore) { _bapaHistIgnore = false; return; }
+      if (_bapaHistIgnore) {
+        _bapaHistIgnore = false;
+        if (ev && typeof ev.stopImmediatePropagation === "function") ev.stopImmediatePropagation();
+        return;
+      }
       if (isDrawerOpen()) {
         closeDrawer(true);
         if (ev && typeof ev.stopImmediatePropagation === "function") ev.stopImmediatePropagation();

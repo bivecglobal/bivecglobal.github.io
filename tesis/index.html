@@ -26,9 +26,9 @@
   <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" /></noscript>
-  <script defer src="../shared/bivec-apa-citation.js?v=20261217p2"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" /></noscript>
+  <script defer src="../shared/bivec-apa-citation.js?v=20261221s0"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -140,7 +140,7 @@
           "name": "¿Qué hago si mi muestra de tesis supera los 200 participantes?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "En Acceso Abierto puedes crear grupos gratuitos de hasta 200 participantes con Excel limpio para SPSS/Jamovi y PDFs uno por uno. Si tu muestra requiere entre 201 y 500 casos en un solo enlace con descarga masiva en .zip, puedes activar el Pase de Estudio ($29 pago único, sin suscripción), o BIVEC Pro ($149/año) para cohortes de hasta 2.000 personas por grupo."
+            "text": "En Acceso Abierto puedes crear grupos gratuitos de hasta 200 participantes con Excel limpio para SPSS/Jamovi y PDFs uno por uno. Si tu muestra requiere entre 201 y 500 casos en un solo enlace con descarga masiva en .zip, puedes activar el Pase de Estudio ($29 pago único, sin suscripción), o BIVEC Pro ($149 USD/año) para cohortes de hasta 2.000 personas por grupo."
           }
         },
         {
@@ -320,8 +320,8 @@
     }
   </style>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261217p2" />
-  <script src="/shared/bivec-chrome.js?v=20261217p2" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u1" />
+  <script src="/shared/bivec-chrome.js?v=20261221u1" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body>
@@ -509,7 +509,7 @@
   <div class="cta-row">
     <a class="btn" href="#matriz">Explorar matriz de instrumentos ↓</a>
     <a class="btn btn-soft" href="#generador-apa-ceish">Generador APA 7 + CEISH (60s)</a>
-    <a class="btn btn-soft" href="../app/">Crear enlace grupal gratis</a>
+    <a class="btn btn-soft" href="../app/?mode=register&nueva=group">Crear enlace grupal gratis</a>
   </div>
   <p class="hero-post-link">¿Ya recogiste datos o defendiste tu tesis? <a href="../colaborar/">Aporta tu matriz o registra tu tesis en Colaborar →</a></p>
 
@@ -635,14 +635,28 @@
         <div class="gen-field">
           <label for="genCountry">2. País y marco legal CEISH/IRB</label>
           <select id="genCountry" class="gen-select" onchange="renderThesisGenerator()">
-            <option value="EC">Ecuador (LOPDP · MSP 171 opc. 6)</option>
-            <option value="PE">Perú (Ley N.° 29733 · MINSA 113 opc. 5)</option>
-            <option value="CO">Colombia (Ley 1581 · Línea 106 / 192 opc. 4)</option>
-            <option value="MX">México (LFPDPPP 2025 · SABG · 800 911 2000)</option>
-            <option value="ES">España (RGPD / LOPDGDD · Línea 024)</option>
+            <option value="INT">Internacional / Multi-país (Helsinki y CIOMS/OMS)</option>
+            <option value="AR">Argentina (Ley N.° 25.326 · Línea 135)</option>
+            <option value="BO">Bolivia (Normativa ética · CEI)</option>
             <option value="CL">Chile (Ley 19.628 / 21.719 · MINSAL *4141)</option>
-            <option value="AR">Argentina (Ley 25.326 · Línea 135 / 0800 345 1435)</option>
-            <option value="INT">Internacional / Otros (Helsinki y CIOMS/OMS)</option>
+            <option value="CO">Colombia (Ley 1581 · Línea 106 / 192)</option>
+            <option value="CR">Costa Rica (Ley N.° 8968 · 911)</option>
+            <option value="CU">Cuba (Ley N.° 149 · 103)</option>
+            <option value="DO">República Dominicana (Ley 172-13 · *462)</option>
+            <option value="EC">Ecuador (LOPDP · MSP 171 opc. 6)</option>
+            <option value="ES">España (RGPD / LOPDGDD · Línea 024)</option>
+            <option value="GT">Guatemala (Normativa ética · 1554)</option>
+            <option value="HN">Honduras (Normativa ética · 911)</option>
+            <option value="MX">México (LFPDPPP 2025 · 800 911 2000)</option>
+            <option value="NI">Nicaragua (Ley N.° 787 · CEI)</option>
+            <option value="PA">Panamá (Ley N.° 81 · 169)</option>
+            <option value="PE">Perú (Ley N.° 29733 · MINSA 113 opc. 5)</option>
+            <option value="PR">Puerto Rico (IRB · Línea PAS 988)</option>
+            <option value="PY">Paraguay (Ley N.° 6534 · 155)</option>
+            <option value="SV">El Salvador (Protección de Datos · 131)</option>
+            <option value="US">Estados Unidos (IRB · 988 en español)</option>
+            <option value="UY">Uruguay (Ley N.° 18.331 · *0767)</option>
+            <option value="VE">Venezuela (Normativa ética · 0212-416-3116)</option>
           </select>
         </div>
         <div class="gen-field">
@@ -820,8 +834,8 @@
       </div>
       <div class="step-c">
         <div class="step-num">7 · Ética</div>
-        <h3><a href="../herramientas/consentimiento-informado-tesis/" style="color:var(--brand);text-decoration:underline;">Consentimiento Informado CEISH</a></h3>
-        <p>Genera el documento editable en Word (.docx) y PDF adaptado a la ley de tu país (Ecuador, Perú, Colombia, México, Chile, Argentina, España).</p>
+        <h3><a href="../herramientas/consentimiento-informado-tesis/" style="color:var(--brand);text-decoration:underline;">Consentimiento Informado (22 países)</a></h3>
+        <p>Genera el documento editable en Word (.docx) y PDF adaptado a la ley de tu país (21 países hispanohablantes y España).</p>
       </div>
       <div class="step-c">
         <div class="step-num">8 · Pre–Post</div>
@@ -837,7 +851,7 @@
     <div class="play-grid">
       <div class="play-c">
         <h3>Arquitectura 0 PII y consentimiento CEISH / IRB</h3>
-        <p>Ningún participante debe crear cuenta ni ingresar nombre completo, cédula o correo electrónico. El consentimiento informado voluntario aparece antes del primer ítem y cada página de documentación (<a href="../test-big-five-es/recursos.html" style="color:var(--brand);text-decoration:underline;">BF-ES</a> · <a href="../test-phq-gad-es/recursos.html" style="color:var(--brand);text-decoration:underline;">PHQ-9/GAD-7</a>) incluye un párrafo listo para copiar dentro del formulario oficial de tu comité de ética (alineado con Helsinki, LOPDP, LFPDPPP y RGPD).</p>
+        <p>Ningún participante debe crear cuenta ni ingresar nombre completo, documento de identidad o correo electrónico. El consentimiento informado voluntario aparece antes del primer ítem y cada página de documentación (<a href="../test-big-five-es/recursos.html" style="color:var(--brand);text-decoration:underline;">BF-ES</a> · <a href="../test-phq-gad-es/recursos.html" style="color:var(--brand);text-decoration:underline;">PHQ-9/GAD-7</a>) incluye un párrafo listo para copiar dentro del formulario oficial de tu comité de ética (alineado con Helsinki, LOPDP, LFPDPPP y RGPD).</p>
       </div>
       <div class="play-c">
         <h3>Regla ética para encuestas masivas: cuándo elegir PHQ-8</h3>
@@ -898,12 +912,14 @@
         <a href="/instituciones/#planes">Planes y capacidades</a>
         <a href="/colaborar/">Auditor Excel y colaborar</a>
         <a href="/impacto/">Impacto abierto</a>
+        <a href="/v/">Verificador de constancias</a>
       </div>
 
       <div class="bvc-ftr-col">
         <h4>Laboratorio</h4>
         <a href="/nosotros/">Acerca de nosotros</a>
         <a href="/privacidad/">Privacidad</a>
+        <a href="/permanencia/">Pacto de permanencia</a>
         <a href="/terminos/">Términos y reembolsos</a>
         <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub ↗</span></a>
         <a href="https://zenodo.org/communities/psicometria-abierta" target="_blank" rel="noopener noreferrer">Zenodo ↗</a>

@@ -113,7 +113,7 @@
       .bvcr-btn:disabled{opacity:.55;cursor:not-allowed;}
       .bvcr-dz{border:1.5px dashed #94A3B8;border-radius:12px;background:#F8FAFC;padding:1.25rem 1rem;text-align:center;cursor:pointer;transition:border-color .14s,background .14s;}
       .bvcr-dz:hover{border-color:#142B47;background:#F1F5F9;}
-      @media(max-width:520px){.bvcr-row{grid-template-columns:1fr;}}
+      @media(max-width:520px){.bvcr-row{grid-template-columns:minmax(0,1fr);}.bvcr-fld input,.bvcr-fld textarea{font-size:16px !important;}}
     `;
     document.head.appendChild(st);
   }
@@ -162,7 +162,11 @@
   if (!global.__bvcrBackBound) {
     global.__bvcrBackBound = true;
     global.addEventListener("popstate", function (ev) {
-      if (_bvcrHistIgnore) { _bvcrHistIgnore = false; return; }
+      if (_bvcrHistIgnore) {
+        _bvcrHistIgnore = false;
+        if (ev && typeof ev.stopImmediatePropagation === "function") ev.stopImmediatePropagation();
+        return;
+      }
       if (isModalOpen()) {
         closeModal(true);
         if (ev && typeof ev.stopImmediatePropagation === "function") ev.stopImmediatePropagation();

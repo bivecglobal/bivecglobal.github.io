@@ -266,19 +266,35 @@
   }
 
   let _geoCachePromise = null;
+  let _geoIsoCache = null;
   function fetchGeoJurisdiction() {
     if (_geoCachePromise) return _geoCachePromise;
     _geoCachePromise = fetch("https://api.somosbivec.com/api/geo")
       .then(r => r.ok ? r.json() : {})
       .then(d => {
         const iso = String(d?.country_iso || "").trim().toUpperCase().slice(0, 2);
-        return (iso && COUNTRIES[iso] && iso !== "INT") ? iso : null;
+        _geoIsoCache = (iso && COUNTRIES[iso] && iso !== "INT") ? iso : null;
+        return _geoIsoCache;
       })
       .catch(() => null);
     return _geoCachePromise;
   }
 
-  async function resolveDefaultJurisdiction(workspaceDefault) {
+  // Synchronous deterministic resolver (NEVER returns a Promise object to sync callers!)
+  function resolveDefaultJurisdiction(workspaceDefault) {
+    const ws = String(workspaceDefault || "").trim().toUpperCase().slice(0, 3);
+    if (ws && COUNTRIES[ws]) return ws;
+    try {
+      const saved = String(localStorage.getItem("bivec:jurisdiction") || "").trim().toUpperCase().slice(0, 3);
+      if (saved && COUNTRIES[saved]) return saved;
+    } catch (e) {}
+    if (_geoIsoCache && COUNTRIES[_geoIsoCache]) return _geoIsoCache;
+    const browserIso = detectBrowserJurisdiction();
+    if (browserIso) return browserIso;
+    return "INT";
+  }
+
+  async function resolveDefaultJurisdictionAsync(workspaceDefault) {
     const ws = String(workspaceDefault || "").trim().toUpperCase().slice(0, 3);
     if (ws && COUNTRIES[ws]) return ws;
     try {
@@ -292,11 +308,18 @@
     return "INT";
   }
 
-  function populateJurisdictionSelect(selectEl, opts) {
+  // Backward & forward compatible: accepts (el, {selected, includeLawHint}) OR (el, "PE", {includeLaw})
+  function populateJurisdictionSelect(selectEl, optsOrSelected, extraOpts) {
     if (!selectEl) return;
-    opts = opts || {};
-    const selected = String(opts.selected || "INT").toUpperCase();
-    const includeHint = opts.includeLawHint !== false;
+    let opts = {};
+    if (typeof optsOrSelected === "string") {
+      opts = Object.assign({}, extraOpts || {}, { selected: optsOrSelected });
+    } else if (optsOrSelected && typeof optsOrSelected === "object") {
+      opts = optsOrSelected;
+    }
+    const rawSel = String(opts.selected || "INT").trim().toUpperCase();
+    const selected = COUNTRIES[rawSel] ? rawSel : "INT";
+    const includeHint = (opts.includeLawHint !== false) && (opts.includeLaw !== false);
     const frag = document.createDocumentFragment();
     const g1 = document.createElement("optgroup");
     g1.label = "Países hispanohablantes (21)";
@@ -464,9 +487,16 @@
     }
   }
 
+  let _pendingGateResolve = null;
+
   function closeModal(fromPopState) {
     const bg = document.getElementById("bvcConsentModal");
     if (bg) bg.classList.remove("open");
+    if (_pendingGateResolve) {
+      const fn = _pendingGateResolve;
+      _pendingGateResolve = null;
+      fn({ accepted: false });
+    }
     if (!fromPopState && _bvccHistPushed) {
       _bvccHistPushed = false;
       if (history.state && history.state.bvccModal) {
@@ -481,7 +511,11 @@
   if (!global.__bvccBackBound) {
     global.__bvccBackBound = true;
     global.addEventListener("popstate", function (ev) {
-      if (_bvccHistIgnore) { _bvccHistIgnore = false; return; }
+      if (_bvccHistIgnore) {
+        _bvccHistIgnore = false;
+        if (ev && typeof ev.stopImmediatePropagation === "function") ev.stopImmediatePropagation();
+        return;
+      }
       if (isModalOpen()) {
         closeModal(true);
         if (ev && typeof ev.stopImmediatePropagation === "function") ev.stopImmediatePropagation();
@@ -550,6 +584,7 @@
           <button type="button" class="bvcc-btn soft" id="bvccGateCancel">Cancelar</button>
         </div>
       `;
+      _pendingGateResolve = resolve;
       bg.classList.add("open");
       pushConsentHist();
       bg.onclick = null;
@@ -561,12 +596,13 @@
           if (er) er.style.display = "block";
           return;
         }
+        const fn = _pendingGateResolve;
+        _pendingGateResolve = null;
         closeModal(false);
-        resolve({ accepted: true, consent_ver: getConsentVersion(c.code), consent_ts: Math.floor(Date.now() / 1000) });
+        if (fn) fn({ accepted: true, consent_ver: getConsentVersion(c.code), consent_ts: Math.floor(Date.now() / 1000) });
       };
       document.getElementById("bvccGateCancel").onclick = () => {
         closeModal(false);
-        resolve({ accepted: false });
       };
     });
   }
@@ -579,7 +615,7 @@
       const s = document.createElement("script");
       s.src = "https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js";
       s.onload = () => resolve(typeof global.qrcode === "function" ? global.qrcode : null);
-      s.onerror = () => resolve(null);
+      s.onerror = () => { _qrLoader = null; try { s.remove(); } catch (e) {} resolve(null); };
       document.head.appendChild(s);
     });
     return _qrLoader;
@@ -1947,7 +1983,9 @@
     getCountry,
     getConsentVersion,
     detectBrowserJurisdiction,
+    fetchGeoJurisdiction,
     resolveDefaultJurisdiction,
+    resolveDefaultJurisdictionAsync,
     populateJurisdictionSelect,
     getCrisisHelpline,
     formatInstrumentLabel,

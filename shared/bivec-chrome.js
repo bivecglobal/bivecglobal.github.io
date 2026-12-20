@@ -1,23 +1,150 @@
-/* BIVEC Open Lab — Unified Header Dropdowns, Auth CTA & Mobile Drawer Controller */
+/* BIVEC Open Lab — Single-Source Header, Mobile Drawer, Footer, Auth CTA & Back-Button Controller */
 (function () {
   if (window.__bivecChromeInit) return;
   window.__bivecChromeInit = true;
 
-  // 1. Update Account CTA when session exists
-  try {
-    if (localStorage.getItem("bivec:session")) {
-      var b = document.getElementById("navAccountBtn");
-      if (b) {
-        b.classList.add("signed");
-        b.innerHTML =
-          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span>';
-      }
-      var mb = document.getElementById("bvcMobAcctBtn");
-      if (mb) mb.textContent = "Ir a Mi cuenta";
+  var isEn = /^en\b/i.test(document.documentElement.lang || "") || /^\/en(\/|$)/.test(location.pathname);
+
+  function normPath(p) {
+    var s = String(p || "/").split("#")[0].split("?")[0];
+    if (!s.endsWith("/") && !/\.[a-z0-9]+$/i.test(s)) s += "/";
+    return s;
+  }
+  var curPath = normPath(location.pathname);
+
+  // 1. Canonical Spanish Dropdowns, Mobile Drawer & Footer hydration (preserves /en/* untouched)
+  if (!isEn) {
+    var ddTools = document.getElementById("bvcDdTools");
+    if (ddTools) {
+      ddTools.className = "bvc-dd bvc-dd-wide";
+      ddTools.innerHTML =
+        '<div class="bvc-dd-col">'
+        + '<div class="bvc-dd-label">Calculadoras APA 7 gratis</div>'
+        + '<a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach, Omega y KR-20</strong><span>Confiabilidad + detección de ítems inversos</span></a>'
+        + '<a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/"><strong>Tamaño muestral (Cochran)</strong><span>Población finita/infinita + párrafo APA 7</span></a>'
+        + '<a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken (IC 95 %)</strong><span>Validez por juicio de expertos + Word</span></a>'
+        + '<a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk / K-S)</strong><span>Semáforo paramétrica vs. no paramétrica</span></a>'
+        + '</div>'
+        + '<div class="bvc-dd-col">'
+        + '<div class="bvc-dd-label">Análisis, ética y verificación</div>'
+        + '<a class="bvc-dd-a" href="/herramientas/contraste-hipotesis-apa7/"><strong>Contraste de hipótesis APA 7</strong><span>Spearman, Pearson, Chi², Mann-Whitney, Wilcoxon</span></a>'
+        + '<a class="bvc-dd-a" href="/herramientas/generador-baremos-percentiles/"><strong>Generador de baremos y percentiles</strong><span>Terciles, estanones, puntos T y tabla Word</span></a>'
+        + '<a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado (22 países)</strong><span>Editable .docx y PDF según normativa local</span></a>'
+        + '<a class="bvc-dd-a" href="/herramientas/calculadora-rci-cambio-clinico/"><strong>Cambio clínico fiable (RCI / ICF)</strong><span>Seguimiento T1 → T2 en consulta clínica</span></a>'
+        + '<a class="bvc-dd-a" href="/herramientas/"><strong>Ver todas las herramientas →</strong><span>8 calculadoras + auditor Excel + verificador</span></a>'
+        + '</div>';
     }
+
+    var ddComm = document.getElementById("bvcDdComm");
+    if (ddComm) {
+      ddComm.innerHTML =
+        '<a class="bvc-dd-a" href="/v/"><strong>Verificador de constancias (QR)</strong><span>Comprueba códigos de estudio y sellos 0 PII</span></a>'
+        + '<a class="bvc-dd-a" href="/colaborar/"><strong>Auditar Excel y colaborar</strong><span>Valida tus bases y aporta a baremos abiertos</span></a>'
+        + '<a class="bvc-dd-a" href="/impacto/"><strong>Impacto abierto</strong><span>Métricas en vivo y registro público de tesis</span></a>'
+        + '<a class="bvc-dd-a" href="/permanencia/"><strong>Pacto de permanencia</strong><span>Zenodo, llave pública y preservación abierta</span></a>'
+        + '<a class="bvc-dd-a" href="/nosotros/"><strong>Acerca de nosotros</strong><span>Equipo, gobernanza y contacto</span></a>'
+        + '<a class="bvc-dd-a" href="/privacidad/"><strong>Privacidad y 0 PII</strong><span>Seguridad y marco legal en 22 jurisdicciones</span></a>';
+    }
+
+    var mobNav = document.querySelector("#bvcMobDrawer .bvc-mob-list");
+    if (mobNav) {
+      var chev = '<svg class="bvc-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
+      mobNav.innerHTML =
+        '<details class="bvc-mob-acc"><summary>Tests ' + chev + '</summary><div class="bvc-mob-acc-body">'
+        + '<a class="bvc-mob-a" href="/evaluacion/">Catálogo de tests</a>'
+        + '<a class="bvc-mob-a" href="/big-five/">Big Five (Personalidad · BF-ES)</a>'
+        + '<a class="bvc-mob-a" href="/phq-gad/">PHQ-9 y GAD-7 (Depresión y ansiedad)</a>'
+        + '<a class="bvc-mob-a" href="/phq-9/">Solo PHQ-9 (Depresión)</a>'
+        + '<a class="bvc-mob-a" href="/gad-7/">Solo GAD-7 (Ansiedad)</a>'
+        + '</div></details>'
+        + '<details class="bvc-mob-acc"><summary>Herramientas gratis ' + chev + '</summary><div class="bvc-mob-acc-body">'
+        + '<a class="bvc-mob-a" href="/herramientas/">Ver las 8 calculadoras gratis</a>'
+        + '<a class="bvc-mob-a" href="/herramientas/alfa-cronbach-omega/">Alfa de Cronbach, Omega y KR-20</a>'
+        + '<a class="bvc-mob-a" href="/herramientas/tamano-muestral-tesis/">Tamaño muestral (Cochran)</a>'
+        + '<a class="bvc-mob-a" href="/herramientas/v-de-aiken/">V de Aiken (juicio de expertos)</a>'
+        + '<a class="bvc-mob-a" href="/herramientas/prueba-normalidad-shapiro-wilk/">Normalidad (Shapiro-Wilk / K-S)</a>'
+        + '<a class="bvc-mob-a" href="/herramientas/contraste-hipotesis-apa7/">Contraste de hipótesis APA 7</a>'
+        + '<a class="bvc-mob-a" href="/herramientas/generador-baremos-percentiles/">Generador de baremos y percentiles</a>'
+        + '<a class="bvc-mob-a" href="/herramientas/consentimiento-informado-tesis/">Consentimiento informado (22 países)</a>'
+        + '<a class="bvc-mob-a" href="/herramientas/calculadora-rci-cambio-clinico/">Cambio clínico fiable (RCI)</a>'
+        + '</div></details>'
+        + '<a class="bvc-mob-a" href="/tesis/">Para tesis</a>'
+        + '<a class="bvc-mob-a" href="/instituciones/#planes">Planes y precios</a>'
+        + '<details class="bvc-mob-acc"><summary>Comunidad ' + chev + '</summary><div class="bvc-mob-acc-body">'
+        + '<a class="bvc-mob-a" href="/v/">Verificador de constancias (QR)</a>'
+        + '<a class="bvc-mob-a" href="/colaborar/">Auditar Excel y colaborar</a>'
+        + '<a class="bvc-mob-a" href="/impacto/">Impacto abierto</a>'
+        + '<a class="bvc-mob-a" href="/permanencia/">Pacto de permanencia</a>'
+        + '<a class="bvc-mob-a" href="/nosotros/">Acerca de nosotros</a>'
+        + '<a class="bvc-mob-a" href="/privacidad/">Privacidad</a>'
+        + '</div></details>';
+    }
+
+    // Ensure footer includes /v/ and /permanencia/ on every Spanish page
+    var ftrCols = document.querySelectorAll("footer.bvc-ftr .bvc-ftr-col");
+    if (ftrCols.length >= 4) {
+      var platCol = ftrCols[2];
+      if (platCol && !platCol.querySelector('a[href="/v/"]')) {
+        var va = document.createElement("a");
+        va.href = "/v/";
+        va.textContent = "Verificador de constancias";
+        platCol.appendChild(va);
+      }
+      var labCol = ftrCols[3];
+      if (labCol && !labCol.querySelector('a[href="/permanencia/"]')) {
+        var pa = document.createElement("a");
+        pa.href = "/permanencia/";
+        pa.textContent = "Pacto de permanencia";
+        var privA = labCol.querySelector('a[href="/privacidad/"]');
+        if (privA && privA.nextSibling) labCol.insertBefore(pa, privA.nextSibling);
+        else labCol.appendChild(pa);
+      }
+    }
+  }
+
+  // Highlight active links cleanly
+  try {
+    document.querySelectorAll(".bvc-nav a[href], .bvc-mob-drw a[href]").forEach(function (a) {
+      var href = a.getAttribute("href") || "";
+      if (!href.startsWith("/")) return;
+      var np = normPath(href);
+      if (np === curPath) {
+        a.classList.add("is-active");
+        a.setAttribute("aria-current", "page");
+        var parentDd = a.closest(".bvc-nav-item[data-dd]");
+        if (parentDd) {
+          var trig = parentDd.querySelector(".bvc-nav-trigger");
+          if (trig) trig.classList.add("is-active");
+        }
+      }
+    });
   } catch (e) {}
 
-  // 2. Desktop accessible dropdowns (hover on pointer:fine + click + keyboard)
+  // 2. Sync Account CTA (respecting ES / EN + live cross-tab logout)
+  var USER_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>';
+  function syncAuthCta() {
+    try {
+      var signed = Boolean(localStorage.getItem("bivec:session"));
+      var b = document.getElementById("navAccountBtn");
+      if (b) {
+        if (signed) {
+          b.classList.add("signed");
+          b.innerHTML = USER_SVG + "<span>" + (isEn ? "My account" : "Mi cuenta") + "</span>";
+        } else {
+          b.classList.remove("signed");
+          b.textContent = isEn ? "Portal" : "Iniciar sesión";
+        }
+      }
+      var mb = document.getElementById("bvcMobAcctBtn");
+      if (mb) mb.textContent = signed ? (isEn ? "My account" : "Ir a Mi cuenta") : (isEn ? "Sign in" : "Iniciar sesión");
+    } catch (e) {}
+  }
+  syncAuthCta();
+  window.addEventListener("storage", function (ev) {
+    if (!ev || ev.key === "bivec:session" || ev.key === null) syncAuthCta();
+  });
+
+  // 3. Desktop accessible dropdowns (hover on pointer:fine + click + keyboard)
   var navItems = Array.prototype.slice.call(document.querySelectorAll(".bvc-nav-item[data-dd]"));
   var closeTimer = null;
   function closeAllDd(except) {
@@ -60,7 +187,7 @@
     }
   });
 
-  // 3. Mobile 3-section drawer with history-back & Escape handling
+  // 4. Mobile drawer with history-back, anchor-link close, bfcache reset & Escape handling
   var btn = document.getElementById("mobMenuBtn");
   var drw = document.getElementById("bvcMobDrawer");
   var bg = document.getElementById("bvcMobBackdrop");
@@ -70,7 +197,7 @@
   var drwIgn = false;
   function setOpen(on, fromPop) {
     btn.setAttribute("aria-expanded", on ? "true" : "false");
-    btn.setAttribute("aria-label", on ? "Cerrar menú" : "Abrir menú");
+    btn.setAttribute("aria-label", on ? (isEn ? "Close menu" : "Cerrar menú") : (isEn ? "Open menu" : "Abrir menú"));
     drw.hidden = !on;
     bg.hidden = !on;
     document.body.style.overflow = on ? "hidden" : "";
@@ -84,12 +211,21 @@
       }
     }
   }
-  window.addEventListener("popstate", function () {
-    if (drwIgn) { drwIgn = false; return; }
+  window.addEventListener("popstate", function (ev) {
+    if (drwIgn) { drwIgn = false; ev.stopImmediatePropagation(); return; }
     if (!drw.hidden) setOpen(false, true);
+  });
+  window.addEventListener("pageshow", function () {
+    syncAuthCta();
+    if (!drw.hidden) setOpen(false, true);
+    else document.body.style.overflow = "";
   });
   btn.addEventListener("click", function () { setOpen(drw.hidden); });
   bg.addEventListener("click", function () { setOpen(false); });
+  drw.addEventListener("click", function (ev) {
+    var link = ev.target && ev.target.closest && ev.target.closest("a[href]");
+    if (link) setOpen(false, true);
+  });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
       closeAllDd(null);

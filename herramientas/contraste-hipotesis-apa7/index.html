@@ -61,17 +61,37 @@
           { "@type": "ListItem", "position": 2, "name": "Herramientas", "item": "https://somosbivec.com/herramientas/" },
           { "@type": "ListItem", "position": 3, "name": "Contraste de Hipótesis APA 7", "item": "https://somosbivec.com/herramientas/contraste-hipotesis-apa7/" }
         ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Cuándo usar Rho de Spearman en lugar de r de Pearson?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Usa Rho de Spearman cuando tus datos sean ordinales (escalas Likert) o no sigan distribución normal (p < 0,05 en Shapiro-Wilk o K-S). Esta herramienta calcula ambos coeficientes simultáneamente junto con p bilateral y tamaño del efecto." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué prueba uso para comparar 2 grupos independientes o Pre-Post?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Para dos grupos independientes usa U de Mann-Whitney (no paramétrica) o t de Welch (paramétrica). Para el mismo grupo medido antes y después (Pre-Post) usa Wilcoxon o t pareada. Para 3 o más grupos independientes usa H de Kruskal-Wallis con tamaño del efecto η²_H." }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Se suben mis datos de Excel o SPSS a un servidor?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Todos los cálculos y la generación de la tabla Word (.docx) en formato APA 7 se ejecutan 100 % localmente en tu navegador (arquitectura 0 PII)." }
+          }
+        ]
       }
     ]
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261217p2" />
-  <script src="/shared/bivec-chrome.js?v=20261217p2" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u1" />
+  <script src="/shared/bivec-chrome.js?v=20261221u1" defer></script>
   <script src="/shared/bivec-docx-apa7.js?v=20261220v2" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
@@ -113,10 +133,10 @@
     .st-msg{font-size:.8rem;color:var(--ok);font-weight:600}
     .bridge{margin-top:1rem;padding:.95rem 1.05rem;background:var(--brand-soft);border:1px solid #D6E2F0;border-radius:12px;font-size:.84rem;color:#1E293B}
     .bridge a{color:var(--brand);font-weight:700;text-decoration:underline}
-    @media(max-width:860px){.grid-2{grid-template-columns:1fr}.kpi-grid{grid-template-columns:1fr}}
+    @media(max-width:860px){.grid-2{grid-template-columns:minmax(0,1fr)}.kpi-grid{grid-template-columns:1fr}}
   </style>
 </head>
-<body>
+<body data-bvc-tool="1">
 <!-- BIVEC:HEADER:START -->
 <header id="siteHeader" class="bvc-hdr">
   <div class="bvc-hdr-in">
@@ -176,43 +196,22 @@
 
       <div class="bvc-nav-item" data-dd="herramientas">
         <button type="button" class="bvc-nav-trigger is-active" aria-expanded="false" aria-controls="bvcDdTools">Herramientas <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-        <div id="bvcDdTools" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Herramientas gratuitas">
-          <a class="bvc-dd-a" href="/herramientas/">
-            <strong>Todas las herramientas</strong>
-            <span>Utilidades 100 % gratuitas en tu navegador</span>
-          </a>
-          <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/">
-            <strong>Tamaño de muestra (APA 7)</strong>
-            <span>Fórmula de Cochran + ajuste por pérdida</span>
-          </a>
-          <a class="bvc-dd-a" href="/herramientas/v-de-aiken/">
-            <strong>Calculadora V de Aiken (IC 95 %)</strong>
-            <span>Validez por jueces expertos + tabla APA 7</span>
-          </a>
-          <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/">
-            <strong>Alfa de Cronbach y Omega (α / ω)</strong>
-            <span>Detector de ítems inversos + tabla APA 7</span>
-          </a>
-          <a class="bvc-dd-a" href="/herramientas/generador-baremos-percentiles/">
-            <strong>Generador de Baremos y Percentiles</strong>
-            <span>Percentiles, Z, T, Estaninos y Stanones</span>
-          </a>
-          <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/">
-            <strong>Consentimiento Informado (Word/PDF)</strong>
-            <span>Formato CEISH / IRB por país (0 PII)</span>
-          </a>
-          <a class="bvc-dd-a" href="/herramientas/calculadora-rci-cambio-clinico/">
-            <strong>Calculadora RCI (Evolución clínica)</strong>
-            <span>Cambio fiable T1→T2 para PHQ-9 y GAD-7</span>
-          </a>
-          <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/">
-            <strong>Normalidad (Shapiro-Wilk / K-S)</strong>
-            <span>Tabla APA 7 en Word + decisión paramétrica</span>
-          </a>
-          <a class="bvc-dd-a" href="/herramientas/contraste-hipotesis-apa7/">
-            <strong>Contraste de Hipótesis (APA 7)</strong>
-            <span>Spearman, Pearson, Chi², Mann-Whitney, t, Kruskal</span>
-          </a>
+        <div id="bvcDdTools" class="bvc-dd bvc-dd-wide" role="region" aria-label="Herramientas gratuitas">
+          <div class="bvc-dd-col">
+            <div class="bvc-dd-label">Calculadoras APA 7 gratis</div>
+            <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach, Omega y KR-20</strong><span>Confiabilidad + detección de ítems inversos</span></a>
+            <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/"><strong>Tamaño muestral (Cochran)</strong><span>Población finita/infinita + párrafo APA 7</span></a>
+            <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken (IC 95 %)</strong><span>Validez por juicio de expertos + Word</span></a>
+            <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk / K-S)</strong><span>Semáforo paramétrica vs. no paramétrica</span></a>
+          </div>
+          <div class="bvc-dd-col">
+            <div class="bvc-dd-label">Análisis, ética y verificación</div>
+            <a class="bvc-dd-a" href="/herramientas/contraste-hipotesis-apa7/"><strong>Contraste de hipótesis APA 7</strong><span>Spearman, Pearson, Chi², Mann-Whitney, Wilcoxon</span></a>
+            <a class="bvc-dd-a" href="/herramientas/generador-baremos-percentiles/"><strong>Generador de baremos y percentiles</strong><span>Terciles, estanones, puntos T y tabla Word</span></a>
+            <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado (22 países)</strong><span>Editable .docx y PDF según normativa local</span></a>
+            <a class="bvc-dd-a" href="/herramientas/calculadora-rci-cambio-clinico/"><strong>Cambio clínico fiable (RCI / ICF)</strong><span>Seguimiento T1 → T2 en consulta clínica</span></a>
+            <a class="bvc-dd-a" href="/herramientas/"><strong>Ver todas las herramientas →</strong><span>8 calculadoras + auditor Excel + verificador</span></a>
+          </div>
         </div>
       </div>
 
@@ -328,6 +327,7 @@
       <div id="inGuide" class="mini-guide">1 fila = 1 participante. Separa con tabulación (copiado desde Excel), coma o punto y coma. Puedes incluir encabezados en la primera fila.</div>
       <textarea id="hypInput" oninput="calcHyp()" spellcheck="false"></textarea>
       <div class="btn-row">
+        <button type="button" class="btn btn-soft" onclick="pasteHypClipboard()">Pegar desde Excel</button>
         <button type="button" class="btn btn-soft" onclick="loadCurrentExample()">Cargar ejemplo</button>
         <button type="button" class="btn btn-soft" onclick="document.getElementById('hypInput').value='';calcHyp()">Limpiar</button>
       </div>
@@ -352,7 +352,7 @@
       <div id="apaHypOut" class="apa-box"></div>
       <div class="btn-row">
         <button type="button" class="btn btn-ok" onclick="downloadHypDocx()">Descargar Word APA 7 (.docx) ↓</button>
-        <button type="button" class="btn" onclick="copyHypApa()">Copiar párrafo APA 7</button>
+        <button type="button" class="btn btn-soft" onclick="copyHypApa()">Copiar párrafo APA 7</button>
         <span id="hStatus" class="st-msg" role="status"></span>
       </div>
 
@@ -403,6 +403,7 @@
         <a href="/instituciones/#planes">Planes y capacidades</a>
         <a href="/colaborar/">Auditor Excel y colaborar</a>
         <a href="/impacto/">Impacto abierto</a>
+        <a href="/v/">Verificador de constancias</a>
         <a href="/v/">Verificador criptográfico</a>
         <a href="/permanencia/">Pacto de permanencia</a>
       </div>
@@ -552,16 +553,46 @@
     chi2: ["1. Pega tu tabla de contingencia (frecuencias observadas)", "1.ª fila = nombres de columnas · 1.ª columna = categorías de fila · celdas = conteos enteros (ej. Bajo / Medio / Alto × Sí / No)."],
     ind2: ["1. Pega 2 columnas (Grupo 1 y Grupo 2 independientes)", "Los grupos pueden tener distinto tamaño (n₁ ≠ n₂). Calcula U de Mann-Whitney (no paramétrica) y t de Student Welch (paramétrica)."],
     pair: ["1. Pega 2 columnas pareadas (Pretest y Postest)", "Cada fila es la misma persona medida en T1 (antes) y T2 (después). Calcula Wilcoxon (no paramétrica) y t pareada."],
-    kw: ["1. Pega de 3 a 6 columnas (3 o más grupos independientes)", "Cada columna es un grupo distinto (ej. carreras, turnos, sedes). Calcula H de Kruskal-Wallis con corrección por empates y ε²."]
+    kw: ["1. Pega de 3 a 6 columnas (3 o más grupos independientes)", "Cada columna es un grupo distinto (ej. carreras, turnos, sedes). Calcula H de Kruskal-Wallis con corrección por empates y η²_H."]
   };
+
+  function escH(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function isBuiltInExample(val) {
+    var v = String(val || "").trim();
+    if (!v) return true;
+    return Object.keys(EXAMPLES).some(function (k) { return EXAMPLES[k].trim() === v; });
+  }
+  function renderInvalid(msg) {
+    document.getElementById("k1Val").textContent = "—";
+    document.getElementById("k2Val").textContent = "—";
+    document.getElementById("k3Val").textContent = "—";
+    var v = document.getElementById("hypVerdict");
+    v.className = "verdict v-warn";
+    v.textContent = msg;
+    document.getElementById("hypHead").innerHTML = "";
+    document.getElementById("hypBody").innerHTML = "";
+    document.getElementById("apaHypOut").textContent = "";
+    LAST_DOCX = null;
+  }
 
   window.setHypMode = function (m, btn) {
     MODE = m;
-    document.querySelectorAll(".tab").forEach(function (b) { b.classList.toggle("active", b === btn); });
+    document.querySelectorAll(".tab").forEach(function (b) { b.classList.toggle("active", b === btn || b.dataset.mode === m); });
     document.getElementById("inHeading").textContent = META[m][0];
     document.getElementById("inGuide").textContent = META[m][1];
-    document.getElementById("hypInput").value = EXAMPLES[m];
+    var inp = document.getElementById("hypInput");
+    if (isBuiltInExample(inp.value)) inp.value = EXAMPLES[m];
     window.calcHyp();
+  };
+  window.pasteHypClipboard = function () {
+    var el = document.getElementById("hypInput");
+    if (!el) return;
+    if (navigator.clipboard && navigator.clipboard.readText) {
+      navigator.clipboard.readText().then(function (txt) {
+        if (txt && txt.trim()) { el.value = txt; window.calcHyp(); showHMsg("✓ Datos pegados desde tu portapapeles"); }
+        else { el.focus(); showHMsg("Copia tus columnas en Excel primero (Ctrl+C)."); }
+      }).catch(function () { el.focus(); el.select(); showHMsg("Pulsa Ctrl+V (o Mantener → Pegar) en el cuadro."); });
+    } else { el.focus(); showHMsg("Pulsa Ctrl+V (o Mantener → Pegar) en el cuadro."); }
   };
   window.loadCurrentExample = function () {
     document.getElementById("hypInput").value = EXAMPLES[MODE];
@@ -569,9 +600,12 @@
   };
 
   function parseTable(raw) {
-    var lines = raw.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+    var lines = raw.split(/\r?\n/).map(function (s) { return s.replace(/\r$/, ""); }).filter(function (s) { return s.trim() !== ""; });
     if (!lines.length) return { headers: [], rows: [] };
-    var sep = lines[0].indexOf("\t") >= 0 ? "\t" : (lines[0].indexOf(";") >= 0 ? ";" : (lines[0].indexOf(",") >= 0 ? "," : /\s+/));
+    var hasTab = lines.some(function (l) { return l.indexOf("\t") >= 0; });
+    var hasSemi = !hasTab && lines.some(function (l) { return l.indexOf(";") >= 0; });
+    var sep = hasTab ? "\t" : (hasSemi ? ";" : (lines[0].indexOf(",") >= 0 && lines[0].split(",").length > 1 && isNaN(Number(lines[0].trim().replace(",", "."))) ? "," : /\s+/));
+    if (sep instanceof RegExp) lines = lines.map(function (s) { return s.trim(); });
     var rows = lines.map(function (l) { return l.split(sep).map(function (c) { return c.trim(); }); });
     var firstIsHeader = rows[0].some(function (t) { return !/^-?\d+(?:[.,]\d+)?$/.test(t); });
     var headers = firstIsHeader ? rows[0] : rows[0].map(function (_, i) { return "Columna " + (i + 1); });
@@ -585,9 +619,9 @@
     var v = document.getElementById("hypVerdict");
     v.className = "verdict " + (cfg.sig ? "v-ok" : "v-warn");
     v.innerHTML = cfg.verdictHtml;
-    document.getElementById("hypHead").innerHTML = "<tr>" + cfg.headers.map(function (h) { return "<th>" + h + "</th>"; }).join("") + "</tr>";
+    document.getElementById("hypHead").innerHTML = "<tr>" + cfg.headers.map(function (h) { return "<th>" + escH(h) + "</th>"; }).join("") + "</tr>";
     document.getElementById("hypBody").innerHTML = cfg.rows.map(function (r) {
-      return "<tr>" + r.map(function (c, i) { return i === 0 ? "<td><strong>" + c + "</strong></td>" : "<td>" + c + "</td>"; }).join("") + "</tr>";
+      return "<tr>" + r.map(function (c, i) { return i === 0 ? "<td><strong>" + escH(c) + "</strong></td>" : "<td>" + escH(c) + "</td>"; }).join("") + "</tr>";
     }).join("");
     document.getElementById("apaHypOut").textContent = cfg.apaText;
     LAST_DOCX = cfg.docx;
@@ -611,7 +645,7 @@
           if (Number.isFinite(a) && Number.isFinite(b)) { x.push(a); y.push(b); }
         }
       });
-      if (x.length < 4) return;
+      if (x.length < 4) { renderInvalid("Se requieren al menos 4 pares numéricos válidos (2 columnas X e Y) para calcular correlación."); return; }
       var n = x.length, df = n - 2;
       var rP = pearsonCore(x, y);
       var tP = Math.abs(rP) >= 1 ? 1e9 : rP * Math.sqrt(df / (1 - rP * rP));
@@ -639,7 +673,7 @@
         k3: ["Varianza compartida (ρ²)", fmt(rho * rho * 100, 1) + " %"],
         sig: sig,
         verdictHtml: sig
-          ? "<strong>Se rechaza H₀ (p &lt; 0,05):</strong> Existe correlación significativa, " + dir + " y de magnitud <strong>" + mag + "</strong> entre " + v1 + " y " + v2 + "."
+          ? "<strong>Se rechaza H₀ (p &lt; 0,05):</strong> Existe correlación significativa, " + dir + " y de magnitud <strong>" + mag + "</strong> entre " + escH(v1) + " y " + escH(v2) + "."
           : "<strong>No se rechaza H₀ (p ≥ 0,05):</strong> No existe evidencia estadística de correlación lineal/monótona significativa.",
         headers: ["Prueba", "n", "Coeficiente", "Sig. (p)", "r² / ρ²", "Decisión (α = 0,05)"],
         rows: rows,
@@ -665,8 +699,24 @@
           mat.push(nums);
         }
       });
+      // Auto-crosstab if user pasted 2 raw categorical columns (e.g. Nivel \t Resultado)
+      if (mat.length < 2 && parsed.rows.length >= 4 && parsed.rows[0].length === 2) {
+        var rKeys = [], cKeys = [], counts = {};
+        parsed.rows.forEach(function (r) {
+          var a = (r[0] || "").trim(), b = (r[1] || "").trim();
+          if (!a || !b) return;
+          if (rKeys.indexOf(a) === -1) rKeys.push(a);
+          if (cKeys.indexOf(b) === -1) cKeys.push(b);
+          var k = a + "|||" + b;
+          counts[k] = (counts[k] || 0) + 1;
+        });
+        if (rKeys.length >= 2 && cKeys.length >= 2 && rKeys.length <= 20 && cKeys.length <= 20) {
+          rowLabels = rKeys;
+          mat = rKeys.map(function (rk) { return cKeys.map(function (ck) { return counts[rk + "|||" + ck] || 0; }); });
+        }
+      }
       var R = mat.length, C = R ? Math.min.apply(null, mat.map(function (r) { return r.length; })) : 0;
-      if (R < 2 || C < 2) return;
+      if (R < 2 || C < 2) { renderInvalid("Pega una tabla de contingencia (mínimo 2 filas × 2 columnas de frecuencias) o 2 columnas categóricas crudas desde Excel."); return; }
       var rowSum = mat.map(function (r) { return r.slice(0, C).reduce(function (a, b) { return a + b; }, 0); });
       var colSum = new Array(C).fill(0);
       var N = 0;
@@ -722,7 +772,7 @@
         if (r[0] !== undefined && r[0] !== "") { var a = parseFloat(r[0].replace(",", ".")); if (Number.isFinite(a)) g1.push(a); }
         if (r[1] !== undefined && r[1] !== "") { var b = parseFloat(r[1].replace(",", ".")); if (Number.isFinite(b)) g2.push(b); }
       });
-      if (g1.length < 3 || g2.length < 3) return;
+      if (g1.length < 3 || g2.length < 3) { renderInvalid("Se requieren al menos 3 valores numéricos en cada columna (Grupo 1 y Grupo 2)."); return; }
       var n1 = g1.length, n2 = g2.length, N = n1 + n2;
       var pooled = g1.concat(g2);
       var rm = rankMid(pooled);
@@ -738,9 +788,9 @@
       // Welch t-test
       var m1 = mean(g1), m2 = mean(g2), v1 = variance(g1), v2 = variance(g2);
       var se = Math.sqrt(v1 / n1 + v2 / n2);
-      var tW = se > 0 ? (m1 - m2) / se : 0;
+      var tW = se > 0 ? (m1 - m2) / se : (Math.abs(m1 - m2) > 1e-12 ? (m1 > m2 ? 1e9 : -1e9) : 0);
       var dfW = se > 0 ? Math.pow(v1 / n1 + v2 / n2, 2) / (Math.pow(v1 / n1, 2) / (n1 - 1) + Math.pow(v2 / n2, 2) / (n2 - 1)) : (N - 2);
-      var pT = tPval2(tW, dfW);
+      var pT = se > 0 ? tPval2(tW, dfW) : (Math.abs(m1 - m2) > 1e-12 ? 0 : 1);
       var sp = Math.sqrt(((n1 - 1) * v1 + (n2 - 1) * v2) / (N - 2));
       var dCohen = sp > 0 ? Math.abs(m1 - m2) / sp : 0;
       var nm1 = parsed.headers[0] || "Grupo 1", nm2 = parsed.headers[1] || "Grupo 2";
@@ -759,7 +809,7 @@
         k3: ["Efecto (r_rb / d)", fmt(rRb, 2) + " / " + fmt(dCohen, 2)],
         sig: sig,
         verdictHtml: sig
-          ? "<strong>Se rechaza H₀ (p &lt; 0,05):</strong> Existen diferencias significativas entre " + nm1 + " y " + nm2 + "."
+          ? "<strong>Se rechaza H₀ (p &lt; 0,05):</strong> Existen diferencias significativas entre " + escH(nm1) + " y " + escH(nm2) + "."
           : "<strong>No se rechaza H₀ (p ≥ 0,05):</strong> No se hallaron diferencias significativas entre ambos grupos.",
         headers: ["Prueba", "Estadístico", "Sig. (p)", "Tamaño del efecto"],
         rows: rows,
@@ -783,7 +833,7 @@
           if (Number.isFinite(a) && Number.isFinite(b)) { pre.push(a); post.push(b); }
         }
       });
-      if (pre.length < 4) return;
+      if (pre.length < 4) { renderInvalid("Se requieren al menos 4 pares numéricos completos (Pretest y Postest)."); return; }
       var n = pre.length;
       var diffs = pre.map(function (v, i) { return post[i] - v; });
       var nz = diffs.filter(function (d) { return Math.abs(d) > 1e-12; });
@@ -800,8 +850,8 @@
       var rEff = nr > 0 ? Math.abs(Z) / Math.sqrt(nr) : 0;
       // Paired t-test
       var mD = mean(diffs), sdD = Math.sqrt(variance(diffs));
-      var tP = sdD > 0 ? mD / (sdD / Math.sqrt(n)) : 0;
-      var pT = tPval2(tP, n - 1);
+      var tP = sdD > 0 ? mD / (sdD / Math.sqrt(n)) : (Math.abs(mD) > 1e-12 ? (mD > 0 ? 1e9 : -1e9) : 0);
+      var pT = sdD > 0 ? tPval2(tP, n - 1) : (Math.abs(mD) > 1e-12 ? 0 : 1);
       var dz = sdD > 0 ? Math.abs(mD) / sdD : 0;
       var sig = pW < 0.05;
       var nm1 = parsed.headers[0] || "Pretest", nm2 = parsed.headers[1] || "Postest";
@@ -819,7 +869,7 @@
         k3: ["Tamaño del efecto (r)", fmt(rEff, 3)],
         sig: sig,
         verdictHtml: sig
-          ? "<strong>Se rechaza H₀ (p &lt; 0,05):</strong> Existe un cambio estadísticamente significativo entre " + nm1 + " y " + nm2 + "."
+          ? "<strong>Se rechaza H₀ (p &lt; 0,05):</strong> Existe un cambio estadísticamente significativo entre " + escH(nm1) + " y " + escH(nm2) + "."
           : "<strong>No se rechaza H₀ (p ≥ 0,05):</strong> No se halló un cambio significativo entre ambas mediciones.",
         headers: ["Prueba", "Estadístico", "Sig. (p)", "Tamaño del efecto"],
         rows: rows,
@@ -845,7 +895,7 @@
         });
         if (arr.length >= 2) groups.push({ name: parsed.headers[c] || ("Grupo " + (c + 1)), vals: arr });
       }
-      if (groups.length < 3) return;
+      if (groups.length < 3) { renderInvalid("Se requieren al menos 3 columnas numéricas (3 o más grupos independientes) con mínimo 2 datos cada una."); return; }
       var all = [], idxMap = [];
       groups.forEach(function (g, gi) { g.vals.forEach(function (v) { all.push(v); idxMap.push(gi); }); });
       var N = all.length, k = groups.length;
@@ -863,7 +913,7 @@
       var sig = p < 0.05;
       var grpSummary = groups.map(function (g, gi) { return g.name + " (n = " + g.vals.length + ", Me = " + fmt(median(g.vals), 2) + ")"; }).join("; ");
       var apa = "Prueba H de Kruskal-Wallis para múltiples grupos (APA 7)\n"
-        + "Al comparar " + k + " grupos independientes (N = " + N + ": " + grpSummary + "), la prueba de Kruskal-Wallis registró H(" + df + ") = " + fmt(H, 3) + ", p " + (p < 0.001 ? "< 0,001" : "= " + fmt(p, 3)) + ", con un tamaño del efecto épsilon cuadrado ε² = " + fmt(eps2, 3) + ". "
+        + "Al comparar " + k + " grupos independientes (N = " + N + ": " + grpSummary + "), la prueba de Kruskal-Wallis registró H(" + df + ") = " + fmt(H, 3) + ", p " + (p < 0.001 ? "< 0,001" : "= " + fmt(p, 3)) + ", con un tamaño del efecto eta cuadrado de Kruskal-Wallis η²_H = " + fmt(eps2, 3) + ". "
         + (sig ? "Dado que p < 0,05, se rechaza H₀ y se concluye que al menos uno de los grupos difiere significativamente." : "Dado que p ≥ 0,05, no existen diferencias estadísticamente significativas entre los grupos.");
       var rows = groups.map(function (g, gi) {
         return [g.name, String(g.vals.length), fmt(median(g.vals), 2), fmt(rSums[gi] / g.vals.length, 2)];
@@ -871,10 +921,10 @@
       renderResult({
         k1: ["H de Kruskal-Wallis", fmt(H, 3)],
         k2: ["Sig. asintótica (p)", fmtP(p)],
-        k3: ["Efecto (ε²)", fmt(eps2, 3)],
+        k3: ["Efecto (η²_H)", fmt(eps2, 3)],
         sig: sig,
         verdictHtml: sig
-          ? "<strong>Se rechaza H₀ (p &lt; 0,05):</strong> Existen diferencias significativas entre los " + k + " grupos (H = " + fmt(H, 3) + ", gl = " + df + ", ε² = " + fmt(eps2, 3) + ")."
+          ? "<strong>Se rechaza H₀ (p &lt; 0,05):</strong> Existen diferencias significativas entre los " + k + " grupos (H = " + fmt(H, 3) + ", gl = " + df + ", η²_H = " + fmt(eps2, 3) + ")."
           : "<strong>No se rechaza H₀ (p ≥ 0,05):</strong> No se encontraron diferencias significativas entre los grupos.",
         headers: ["Grupo", "n", "Mediana (Me)", "Rango promedio"],
         rows: rows,
@@ -885,7 +935,7 @@
           tableTitle: "Comparación de " + k + " grupos independientes mediante H de Kruskal-Wallis (N = " + N + ")",
           headers: ["Grupo", "n", "Mediana (Me)", "Rango promedio"],
           rows: rows,
-          note: "H(" + df + ") = " + fmt(H, 3) + ", p " + (p < 0.001 ? "< 0,001" : "= " + fmt(p, 3)) + ", ε² = " + fmt(eps2, 3) + ". Nivel de significancia α = 0,05.",
+          note: "H(" + df + ") = " + fmt(H, 3) + ", p " + (p < 0.001 ? "< 0,001" : "= " + fmt(p, 3)) + ", η²_H = " + fmt(eps2, 3) + ". Nivel de significancia α = 0,05.",
           paragraphs: [apa.replace(/^Prueba[^\n]+\n/, "")],
           toolSlug: "contraste-hipotesis-apa7"
         }
@@ -908,8 +958,36 @@
     showHMsg("✓ Tabla Word APA 7 (.docx) descargada");
   };
 
-  document.getElementById("hypInput").value = EXAMPLES.corr;
-  window.calcHyp();
+  var piped = null;
+  try {
+    var rawPipe = sessionStorage.getItem("bivec:norm_to_hyp");
+    if (rawPipe) {
+      piped = JSON.parse(rawPipe);
+      sessionStorage.removeItem("bivec:norm_to_hyp");
+    }
+  } catch (e) {}
+  if (piped && piped.raw && piped.raw.trim()) {
+    document.getElementById("hypInput").value = piped.raw;
+    var initMode = (piped.colCount >= 3) ? "kw" : "corr";
+    var tabBtn = document.querySelector(".tab[data-mode='" + initMode + "']") || document.querySelectorAll(".tab")[initMode === "kw" ? 4 : 0];
+    MODE = initMode;
+    document.querySelectorAll(".tab").forEach(function (b) { b.classList.toggle("active", b === tabBtn); });
+    document.getElementById("inHeading").textContent = META[initMode][0];
+    document.getElementById("inGuide").textContent = META[initMode][1];
+    window.calcHyp();
+    showHMsg(piped.allNormal ? "✓ Datos recibidos de Normalidad (p ≥ 0,05: usa referencia paramétrica)" : "✓ Datos recibidos de Normalidad (p < 0,05: usa prueba no paramétrica)");
+  } else {
+    var qTab = (new URLSearchParams(location.search).get("tab") || "").toLowerCase();
+    var validTabs = ["corr", "chi2", "ind2", "pair", "kw"];
+    var startMode = validTabs.indexOf(qTab) >= 0 ? qTab : "corr";
+    var startBtn = document.querySelectorAll(".tab")[validTabs.indexOf(startMode)];
+    if (startMode !== "corr" && startBtn) {
+      window.setHypMode(startMode, startBtn);
+    } else {
+      document.getElementById("hypInput").value = EXAMPLES.corr;
+      window.calcHyp();
+    }
+  }
   setTimeout(function () { if (window.BivecDocxApa7) window.BivecDocxApa7.track("view", "contraste-hipotesis-apa7"); }, 1200);
 })();
 </script>

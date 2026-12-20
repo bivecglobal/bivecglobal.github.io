@@ -1016,7 +1016,7 @@
     const s = document.createElement("style");
     s.id = "bbz-styles";
     s.textContent = `
-      .bbz-bg{position:fixed;inset:0;background:rgba(15,23,42,.52);backdrop-filter:blur(3px);z-index:10020;display:none;align-items:center;justify-content:center;padding:1rem;}
+      .bbz-bg{position:fixed;inset:0;background:rgba(15,23,42,.52);backdrop-filter:blur(3px);z-index:9990;display:none;align-items:center;justify-content:center;padding:1rem;}
       .bbz-bg.open{display:flex;}
       .bbz-card{width:100%;max-width:440px;background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 24px 60px rgba(15,23,42,.22);padding:1.3rem 1.35rem;color:#0F172A;font-family:inherit;}
       .bbz-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.5rem;}
@@ -1048,8 +1048,43 @@
       bg.setAttribute("role", "dialog");
       bg.setAttribute("aria-modal", "true");
       bg.innerHTML = `<div class="bbz-card" id="bivecBatZipCard"></div>`;
-      bg.addEventListener("click", (e) => { if (e.target === bg && !bg.dataset.busy) bg.classList.remove("open"); });
+      bg.addEventListener("click", (e) => { if (e.target === bg && !bg.dataset.busy) closeZipModal(false); });
       document.body.appendChild(bg);
+    }
+    if (!global.__bbzBackBound) {
+      global.__bbzBackBound = true;
+      global.addEventListener("popstate", (ev) => {
+        if (global.__bbzHistIgnore) {
+          global.__bbzHistIgnore = false;
+          if (ev && typeof ev.stopImmediatePropagation === "function") ev.stopImmediatePropagation();
+          return;
+        }
+        const m = document.getElementById("bivecBatZipModal");
+        if (m && m.classList.contains("open") && !m.dataset.busy) {
+          closeZipModal(true);
+          if (ev && typeof ev.stopImmediatePropagation === "function") ev.stopImmediatePropagation();
+        }
+      }, true);
+      document.addEventListener("keydown", (ev) => {
+        const m = document.getElementById("bivecBatZipModal");
+        if (ev.key === "Escape" && m && m.classList.contains("open") && !m.dataset.busy) {
+          closeZipModal(false);
+          if (typeof ev.stopImmediatePropagation === "function") ev.stopImmediatePropagation();
+        }
+      }, true);
+    }
+    function closeZipModal(fromPop) {
+      const m = document.getElementById("bivecBatZipModal");
+      if (m) m.classList.remove("open");
+      if (!fromPop && global.__bbzHistPushed) {
+        global.__bbzHistPushed = false;
+        if (history.state && history.state.bbzModal) {
+          global.__bbzHistIgnore = true;
+          try { history.back(); } catch (e) { global.__bbzHistIgnore = false; }
+        }
+      } else {
+        global.__bbzHistPushed = false;
+      }
     }
     const card = document.getElementById("bivecBatZipCard");
     let chosenLayout = "merged";
@@ -1079,11 +1114,11 @@
         ${global.BivecLocalRoster ? (() => {
           const rn = global.BivecLocalRoster.count();
           return `<div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;background:${rn ? "#ECFDF5" : "#F8FAFC"};border:1px solid ${rn ? "#A7F3D0" : "#E2E8F0"};border-radius:9px;padding:.52rem .72rem;font-size:.75rem;margin-bottom:.6rem;color:${rn ? "#065F46" : "#334155"};">
-            <span>${rn ? `<strong>Nómina local activa (${rn}):</strong> los PDFs saldrán con nombres reales.` : "<strong>¿Usaste Llave Privada Local?</strong> Estampa los nombres reales en memoria (0 PII)."}</span>
-            <button type="button" id="bbzRosterBtn" style="border:1px solid #CBD5E1;background:#fff;color:#142B47;border-radius:7px;padding:.24rem .55rem;font:inherit;font-size:.73rem;font-weight:600;cursor:pointer;white-space:nowrap;">${rn ? "Cambiar" : "Cargar .xlsx"}</button>
+            <span>${rn ? `<strong>Lista privada activa (${rn}):</strong> los PDFs saldrán con nombres reales.` : "<strong>¿Tienes lista de nombres en Excel?</strong> Cárgala aquí solo en tu navegador."}</span>
+            <button type="button" id="bbzRosterBtn" style="border:1px solid #CBD5E1;background:#fff;color:#142B47;border-radius:7px;padding:.35rem .65rem;min-height:36px;font:inherit;font-size:.75rem;font-weight:600;cursor:pointer;white-space:nowrap;">${rn ? "Cambiar" : "Cargar .xlsx"}</button>
           </div>`;
         })() : ""}
-        ${(!cfg.isPro && Number(cfg.totalN || 0) > 5) ? `<div style="background:#EFF6FF;border:1px solid #BFDBFE;color:#1E3A8A;border-radius:9px;padding:.55rem .7rem;font-size:.75rem;margin-bottom:.6rem;line-height:1.45;">Modo muestra gratuita: incluirá hasta <strong>5 personas</strong>. <button type="button" id="bbzUpgradeInline" style="border:none;background:none;padding:0;color:#142B47;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;">Desbloquear todas ($29)</button></div>` : ""}
+        ${(!cfg.isPro && Number(cfg.totalN || 0) > 5) ? `<div style="background:#EFF6FF;border:1px solid #BFDBFE;color:#1E3A8A;border-radius:9px;padding:.55rem .7rem;font-size:.75rem;margin-bottom:.6rem;line-height:1.45;">Modo muestra gratuita: incluirá hasta <strong>5 personas</strong>. <button type="button" id="bbzUpgradeInline" style="border:none;background:none;padding:0;color:#142B47;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;">Desbloquear todas ($29 USD)</button></div>` : ""}
         <div id="bbzProg" class="bbz-prog"></div>
         <button type="button" id="bbzGoBtn" class="bbz-btn">${(!cfg.isPro && Number(cfg.totalN || 0) > 5) ? "Descargar muestra (5 personas .zip)" : "Generar y descargar .zip"}</button>
       `;
@@ -1102,10 +1137,10 @@
         };
       }
       const cl = document.getElementById("bbzCloseBtn");
-      if (cl) cl.onclick = () => { if (!bg.dataset.busy) bg.classList.remove("open"); };
+      if (cl) cl.onclick = () => { if (!bg.dataset.busy) closeZipModal(false); };
       const up = document.getElementById("bbzUpgradeInline");
       if (up && typeof cfg.onUpgrade === "function") {
-        up.onclick = () => { bg.classList.remove("open"); cfg.onUpgrade(); };
+        up.onclick = () => { closeZipModal(true); cfg.onUpgrade(); };
       }
       const go = document.getElementById("bbzGoBtn");
       if (go) {
@@ -1136,6 +1171,9 @@
     };
     render();
     bg.classList.add("open");
+    if (!global.__bbzHistPushed) {
+      try { history.pushState({ bbzModal: true }, ""); global.__bbzHistPushed = true; } catch (e) {}
+    }
   }
 
   global.BivecBatteryZip = {
