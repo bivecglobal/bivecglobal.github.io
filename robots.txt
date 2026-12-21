@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /app/
+Disallow: /api/
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
 # Buscadores tradicionales y asistentes IA en tiempo real (Search & Fetchers)

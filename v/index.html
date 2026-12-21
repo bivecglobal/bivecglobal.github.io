@@ -21,7 +21,7 @@
     },
     {
       "@type": "WebApplication",
-      "name": "Verificador Oficial de Constancias — BIVEC Open Lab",
+      "name": "Verificador Oficial de Constancias: BIVEC Open Lab",
       "url": "https://somosbivec.com/v/",
       "applicationCategory": "UtilityApplication",
       "operatingSystem": "Web",
@@ -60,9 +60,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u6" />
-  <script src="/shared/bivec-chrome.js?v=20261221u6" defer></script>
-  <script src="/shared/bivec-consent-legal.js?v=20261221u6"></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u7" />
+  <script src="/shared/bivec-chrome.js?v=20261221u7" defer></script>
+  <script src="/shared/bivec-consent-legal.js?v=20261221u7"></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -246,7 +246,7 @@
             </a>
             <a class="bvc-dd-a" href="/orientacion-vocacional/">
               <strong>Orientación Vocacional (Holland)</strong>
-              <span>30/60 ítems O*NET · 22 países · Word con gráficos</span>
+              <span>30 ítems O*NET · 22 países · Word con gráficos</span>
             </a>
             <a class="bvc-dd-a" href="/phq-9/">
               <strong>Test PHQ-9 (Depresión)</strong>
@@ -266,6 +266,10 @@
             <a class="bvc-dd-a" href="/test-phq-gad-es/recursos.html">
               <strong>Manual y recursos PHQ-9 / GAD-7</strong>
               <span>PDF, baremos, Excel, SPSS, R y Python</span>
+            </a>
+            <a class="bvc-dd-a" href="/test-orientacion-vocacional/recursos.html">
+              <strong>Manual y recursos Vocacional</strong>
+              <span>PDF, Excel sin macros, Word editable y SPSS</span>
             </a>
             <a class="bvc-dd-a" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">
               <strong>API REST y Remote MCP ↗</strong>
@@ -304,32 +308,14 @@
       <a class="bvc-nav-link" href="/instituciones/#planes">Planes</a>
 
       <div class="bvc-nav-item" data-dd="comunidad">
-        <button type="button" class="bvc-nav-trigger is-active" aria-expanded="false" aria-controls="bvcDdComm">Comunidad <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdComm">Comunidad <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
         <div id="bvcDdComm" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Comunidad y transparencia">
-          <a class="bvc-dd-a" href="/colaborar/">
-            <strong>Colaborar y Auditor gratuito <span class="bvc-pill-tag">Nuevo</span></strong>
-            <span>Calcula α, ω y limpia tu Excel para tu tesis</span>
-          </a>
-          <a class="bvc-dd-a" href="/impacto/">
-            <strong>Impacto abierto</strong>
-            <span>Registro en vivo de uso y adopciones</span>
-          </a>
-          <a class="bvc-dd-a" href="/nosotros/">
-            <strong>Acerca de nosotros</strong>
-            <span>Misión, autoría y estándares éticos</span>
-          </a>
-          <a class="bvc-dd-a" href="/v/">
-            <strong>Verificador criptográfico (/v/)</strong>
-            <span>Comprueba constancias y archivos SHA-256 offline</span>
-          </a>
-          <a class="bvc-dd-a" href="/permanencia/">
-            <strong>Pacto de permanencia</strong>
-            <span>Llave pública ECDSA P-256 y transparencia</span>
-          </a>
-          <a class="bvc-dd-a" href="/privacidad/">
-            <strong>Privacidad</strong>
-            <span>Seguridad y marco legal en 22 jurisdicciones</span>
-          </a>
+          <a class="bvc-dd-a" href="/v/"><strong>Verificador de constancias (QR)</strong><span>Comprueba códigos de estudio y sellos 0 PII</span></a>
+          <a class="bvc-dd-a" href="/colaborar/"><strong>Auditar Excel y colaborar</strong><span>Valida tus bases y aporta a baremos abiertos</span></a>
+          <a class="bvc-dd-a" href="/impacto/"><strong>Impacto abierto</strong><span>Métricas en vivo y registro público de tesis</span></a>
+          <a class="bvc-dd-a" href="/permanencia/"><strong>Pacto de permanencia</strong><span>Zenodo, llave pública y preservación abierta</span></a>
+          <a class="bvc-dd-a" href="/nosotros/"><strong>Acerca de nosotros</strong><span>Misión, autoría y estándares éticos</span></a>
+          <a class="bvc-dd-a" href="/privacidad/"><strong>Privacidad y 0 PII</strong><span>Seguridad y marco legal en 22 jurisdicciones</span></a>
         </div>
       </div>
     </nav>
@@ -352,21 +338,23 @@
         <a class="bvc-mob-a" href="/big-five/">Test Big Five (BF-ES)</a>
         <a class="bvc-mob-a" href="/phq-gad/">Depresión y Ansiedad (PHQ-9 / GAD-7)</a>
         <a class="bvc-mob-a" href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
+        <a class="bvc-mob-a" href="/phq-9/">Solo PHQ-9 (Depresión)</a>
+        <a class="bvc-mob-a" href="/gad-7/">Solo GAD-7 (Ansiedad)</a>
       </div>
     </details>
 
-    <details class="bvc-mob-acc" name="bvc-mob">
+    <details class="bvc-mob-acc">
       <summary>Herramientas gratis <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
       <div class="bvc-mob-acc-body">
-        <a class="bvc-mob-a" href="/herramientas/">Ver todas las herramientas</a>
-        <a class="bvc-mob-a" href="/herramientas/tamano-muestral-tesis/">Tamaño de muestra (APA 7)</a>
-        <a class="bvc-mob-a" href="/herramientas/v-de-aiken/">V de Aiken (Jueces · IC 95 %)</a>
-        <a class="bvc-mob-a" href="/herramientas/alfa-cronbach-omega/">Alfa de Cronbach y Omega</a>
-        <a class="bvc-mob-a" href="/herramientas/generador-baremos-percentiles/">Generador de Baremos y Percentiles</a>
-        <a class="bvc-mob-a" href="/herramientas/consentimiento-informado-tesis/">Consentimiento Informado (Word/PDF)</a>
-        <a class="bvc-mob-a" href="/herramientas/calculadora-rci-cambio-clinico/">Cambio Fiable (RCI clínico)</a>
+        <a class="bvc-mob-a" href="/herramientas/">Ver las 8 calculadoras gratis</a>
+        <a class="bvc-mob-a" href="/herramientas/alfa-cronbach-omega/">Alfa de Cronbach, Omega y KR-20</a>
+        <a class="bvc-mob-a" href="/herramientas/tamano-muestral-tesis/">Tamaño de muestra (Cochran)</a>
+        <a class="bvc-mob-a" href="/herramientas/v-de-aiken/">V de Aiken (Juicio de expertos)</a>
         <a class="bvc-mob-a" href="/herramientas/prueba-normalidad-shapiro-wilk/">Normalidad (Shapiro-Wilk / K-S)</a>
-        <a class="bvc-mob-a" href="/herramientas/contraste-hipotesis-apa7/">Contraste de Hipótesis (APA 7)</a>
+        <a class="bvc-mob-a" href="/herramientas/contraste-hipotesis-apa7/">Contraste de hipótesis APA 7</a>
+        <a class="bvc-mob-a" href="/herramientas/generador-baremos-percentiles/">Generador de baremos y percentiles</a>
+        <a class="bvc-mob-a" href="/herramientas/consentimiento-informado-tesis/">Consentimiento informado (22 países)</a>
+        <a class="bvc-mob-a" href="/herramientas/calculadora-rci-cambio-clinico/">Cambio clínico fiable (RCI)</a>
       </div>
     </details>
 
@@ -374,15 +362,15 @@
     <a class="bvc-mob-a" href="/instituciones/#planes">Planes</a>
 
     <details class="bvc-mob-acc">
-      <summary>Más recursos <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <summary>Manuales y comunidad <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
       <div class="bvc-mob-acc-body">
-        <a class="bvc-mob-a" href="/test-big-five-es/recursos.html">Manual Big Five (PDF, SPSS y R)</a>
+        <a class="bvc-mob-a" href="/test-big-five-es/recursos.html">Manual Big Five (PDF, Excel y SPSS)</a>
         <a class="bvc-mob-a" href="/test-phq-gad-es/recursos.html">Manual PHQ-9 / GAD-7 (PDF y R)</a>
-        <a class="bvc-mob-a" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">API REST y Remote MCP ↗</a>
+        <a class="bvc-mob-a" href="/test-orientacion-vocacional/recursos.html">Manual Vocacional (PDF, Word y Excel)</a>
+        <a class="bvc-mob-a" href="/colaborar/">Auditar Excel y colaborar</a>
+        <a class="bvc-mob-a" href="/v/">Verificador de constancias (QR)</a>
         <a class="bvc-mob-a" href="/impacto/">Impacto abierto</a>
         <a class="bvc-mob-a" href="/nosotros/">Acerca de nosotros</a>
-        <a class="bvc-mob-a" href="/v/">Verificador criptográfico (/v/)</a>
-        <a class="bvc-mob-a" href="/permanencia/">Pacto de permanencia</a>
         <a class="bvc-mob-a" href="/privacidad/">Privacidad</a>
       </div>
     </details>
@@ -404,7 +392,7 @@
         <div class="seal-copy">
           <div id="certKicker" class="seal-kicker"><span class="seal-sq"></span> Registro Público de Verificación</div>
           <h1 id="certHeadline" class="dos-title">Verificador Oficial de Constancias</h1>
-          <p id="certLead" class="dos-sub">Comprueba la autenticidad de cualquier código de estudio, QR de anexo o constancia emitida por BIVEC Open Lab — sin crear cuenta y sin exponer datos personales.</p>
+          <p id="certLead" class="dos-sub">Comprueba la autenticidad de cualquier código de estudio, QR de anexo o constancia emitida por BIVEC Open Lab, sin crear cuenta y sin exponer datos personales.</p>
           <div id="sealCodes"></div>
         </div>
         <div id="sealStampHost"></div>
@@ -500,6 +488,7 @@
         <h4>Manuales y API</h4>
         <a href="/test-big-five-es/recursos.html">Manual Big Five (BF-ES)</a>
         <a href="/test-phq-gad-es/recursos.html">Manual PHQ-9 / GAD-7</a>
+        <a href="/test-orientacion-vocacional/recursos.html">Manual Vocacional (Holland)</a>
         <a href="/tesis/">Matriz para tesis</a>
         <a href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">API REST y MCP ↗</a>
         <a href="/llms.txt">Índice para IA (llms.txt)</a>
@@ -586,14 +575,14 @@
     if (!ts) return "Sin registros aún";
     if (typeof ts === "string" && ts.indexOf("T") > 0) return ts.replace("T", " ").slice(0, 16) + " UTC";
     try { return new Date(Number(ts) * 1000).toISOString().replace("T", " ").slice(0, 16) + " UTC"; }
-    catch (e) { return "—"; }
+    catch (e) { return "--"; }
   }
 
   function fmtShortDate(ts) {
-    if (!ts) return "—";
+    if (!ts) return "--";
     if (typeof ts === "string" && ts.length >= 10) return ts.slice(0, 10);
     try { return new Date(Number(ts) * 1000).toISOString().slice(0, 10); }
-    catch (e) { return "—"; }
+    catch (e) { return "--"; }
   }
 
   /* Swiss Architectural Double-Rule Stamp (100% pure CSS/HTML, zero SVG clipart, 1:1 with PNG/PDF!) */
@@ -720,11 +709,11 @@
     document.getElementById("shaToolBox").open = false;
 
     LAST_VERIFIED_SUMMARY =
-      "VERIFICACIÓN OFICIAL — BIVEC OPEN LAB (SIN DATOS PERSONALES)\n" +
+      "VERIFICACIÓN OFICIAL: BIVEC OPEN LAB (SIN DATOS PERSONALES)\n" +
       "Estado: AUTÉNTICO Y VERIFICADO (" + (rec.modeTag || "ECDSA P-256") + ")\n" +
-      "Código: " + (rec.code || "—") + (rec.seal ? " · Sello: " + rec.seal : "") + "\n" +
+      "Código: " + (rec.code || "--") + (rec.seal ? " · Sello: " + rec.seal : "") + "\n" +
       (rec.title ? "Estudio: " + rec.title + "\n" : "") +
-      "Instrumento: " + (rec.instrument || "—") + "\n" +
+      "Instrumento: " + (rec.instrument || "--") + "\n" +
       (rec.summaryLine ? rec.summaryLine + "\n" : "") +
       "Verificado en: " + location.href;
   }
@@ -806,8 +795,8 @@
     var totalN = Number(p.n || 0);
     var validN = p.vn !== undefined ? Number(p.vn) : totalN;
     var consN = p.cn !== undefined ? Number(p.cn) : totalN;
-    var validPct = totalN > 0 ? ((validN / totalN) * 100).toFixed(1).replace(".", ",") + " %" : "—";
-    var consPct = totalN > 0 ? ((consN / totalN) * 100).toFixed(1).replace(".", ",") + " %" : "—";
+    var validPct = totalN > 0 ? ((validN / totalN) * 100).toFixed(1).replace(".", ",") + " %" : "--";
+    var consPct = totalN > 0 ? ((consN / totalN) * 100).toFixed(1).replace(".", ",") + " %" : "--";
 
     var sRows = [];
     if (p.tt) sRows.push([isInd ? "Referencia de evaluación" : "Título del estudio", "<strong>" + esc(p.tt) + "</strong>"]);
@@ -922,8 +911,8 @@
       var validN = d.valid_protocols !== undefined ? Number(d.valid_protocols) : totalN;
       var flaggedN = d.flagged_protocols !== undefined ? Number(d.flagged_protocols) : Math.max(0, totalN - validN);
       var consN = Number(d.consented_protocols || 0);
-      var validPct = totalN > 0 ? ((validN / totalN) * 100).toFixed(1).replace(".", ",") + " %" : "—";
-      var consPct = totalN > 0 ? ((consN / totalN) * 100).toFixed(1).replace(".", ",") + " %" : "—";
+      var validPct = totalN > 0 ? ((validN / totalN) * 100).toFixed(1).replace(".", ",") + " %" : "--";
+      var consPct = totalN > 0 ? ((consN / totalN) * 100).toFixed(1).replace(".", ",") + " %" : "--";
       var instLbl = INST_NAMES[d.instrument_id] || d.instrument_id || "Instrumento BIVEC Open Lab";
       if (bat && bat.partner_instrument_id) {
         var s1 = SHORT_INST[bat.role === "stage2" ? bat.partner_instrument_id : d.instrument_id] || d.instrument_id;

@@ -531,7 +531,7 @@
       .modal-card-foot .btn { width: 100%; min-height: 44px; }
     }
 
-    /* 2. PREGUNTA ÚNICA — ERGONOMÍA VISUAL Y PROTECCIÓN OCULAR (PARIDAD CON BIG FIVE) */
+    /* 2. PREGUNTA ÚNICA - ERGONOMÍA VISUAL Y PROTECCIÓN OCULAR (PARIDAD CON BIG FIVE) */
     .sr-only {
       position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
       overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
@@ -878,10 +878,10 @@
     .phq-opt:active, .phq-opt.selected { transform:none !important; }
   }
 </style>
-  <script src="../shared/bivec-apa-citation.js?v=20261221u6" defer></script>
+  <script src="../shared/bivec-apa-citation.js?v=20261221u7" defer></script>
   <script src="../shared/bivec-paywall.js?v=20261217p2" defer></script>
-  <script src="../shared/bivec-consent-legal.js?v=20261221u6"></script>
-  <script src="../shared/bivec-docx-apa7.js?v=20261221u6" defer></script>
+  <script src="../shared/bivec-consent-legal.js?v=20261221u7"></script>
+  <script src="../shared/bivec-docx-apa7.js?v=20261221u7" defer></script>
   <script src="../shared/bivec-local-roster.js?v=20261220v4" defer></script>
 </head>
 <body>
@@ -938,7 +938,7 @@
     </div>
 
     <div id="invitePidWrap" class="field" style="display:none;margin-bottom:1.1rem;">
-      <label for="invitePidInput">Iniciales o código identificador (opcional — evita nombre completo y documento de identidad)</label>
+      <label for="invitePidInput">Iniciales o código identificador (opcional, evita nombre completo y documento de identidad)</label>
       <input id="invitePidInput" type="text" maxlength="28" placeholder="Ej. M.P. o P-014">
       <div id="invitePidFixedBadge" style="display:none;padding:0.55rem 0.78rem;background:#F1F5F9;border:1px solid #CBD5E1;border-radius:8px;font-size:0.83rem;color:#0F172A;font-weight:600;"></div>
     </div>
@@ -1017,7 +1017,7 @@
       </label>
     </details>
 
-    <!-- PANELES CREADOS RECIENTEMENTE EN ESTE DISPOSITIVO (SIN SESIÓN — IDÉNTICO A BIG FIVE) -->
+    <!-- PANELES CREADOS RECIENTEMENTE EN ESTE DISPOSITIVO (SIN SESIÓN, IDÉNTICO A BIG FIVE) -->
     <div id="guestPanelsBox" style="display:none;margin-top:1.1rem;padding:0.9rem 1.05rem;border:1px solid var(--line);border-radius:11px;background:var(--subtle);"></div>
 
     <p id="startFoot" class="start-foot">Documentación para tesis e investigación: <a href="./recursos.html">Manual PDF, baremos, Excel, sintaxis SPSS y cita APA&nbsp;7</a> · <a href="../phq-gad/">Ver guía clínica</a>.</p>
@@ -1084,7 +1084,7 @@
     </div>
   </section>
 
-  <!-- 3. PASO FINAL OPCIONAL (DATOS DEL INFORME, MEMBRETE Y FIRMA — IDÉNTICO A BIG FIVE) -->
+  <!-- 3. PASO FINAL OPCIONAL (DATOS DEL INFORME, MEMBRETE Y FIRMA, IDÉNTICO A BIG FIVE) -->
   <section id="view-finish" class="stage" style="display:none;">
     <h2 id="finishTitle" style="font-size:1.55rem;font-weight:600;margin:0 0 0.45rem;">Evaluación completada</h2>
     <p id="finishSub" class="start-sub" style="margin-bottom:1.35rem;">Último paso opcional (2 segundos): ajusta los datos para personalizar tu informe PDF.</p>
@@ -1106,7 +1106,7 @@
     </div>
 
     <div class="field" style="margin-top:0.85rem;">
-      <label for="fCountry">País de residencia (opcional — para baremos hispanohablantes)</label>
+      <label for="fCountry">País de residencia (opcional, para baremos hispanohablantes)</label>
       <select id="fCountry" onchange="STATE.countryTouched = true; STATE.countrySource = this.value === 'NA' ? 'declined' : 'self_reported';" style="width:100%;height:40px;padding:0 0.75rem;border:1px solid var(--line-strong);border-radius:8px;font:inherit;font-size:0.88rem;background:#fff;">
         <option value="NA">Prefiero no decir</option>
         <option value="AR">Argentina</option>
@@ -1134,7 +1134,7 @@
     </div>
 
     <div class="field" style="margin-top:0.85rem;">
-      <label>Nivel educativo actual o alcanzado (opcional — para equilibrar baremos nacionales)</label>
+      <label>Nivel educativo actual o alcanzado (opcional, para equilibrar baremos nacionales)</label>
       <div id="eduPills" class="pill-group">
         <button type="button" class="pill-btn" data-val="sec" onclick="toggleOptPill('eduPills', this)">Secundaria o menos</button>
         <button type="button" class="pill-btn" data-val="univ" onclick="toggleOptPill('eduPills', this)">Técnico / Universitario</button>
@@ -1180,7 +1180,7 @@
 
     <div id="openWebFields">
       <div class="field">
-        <label for="fName">Código o nombre del evaluado/a (opcional — solo para tu PDF local)</label>
+        <label for="fName">Código o nombre del evaluado/a (opcional, solo para tu PDF local)</label>
         <input id="fName" type="text" placeholder="Ej. PAC-014 o Anónimo">
       </div>
       <div class="field">
@@ -1188,7 +1188,7 @@
         <input id="fEvaluator" type="text" placeholder="Ej. Psic. Ana Gómez o Autoadministrado">
       </div>
       <div class="field">
-        <label for="fClinic">Centro, clínica o institución (opcional — encabezado del PDF)</label>
+        <label for="fClinic">Centro, clínica o institución (opcional, encabezado del PDF)</label>
         <input id="fClinic" type="text" placeholder="Ej. Clínica Norte (si lo dejas vacío, no aparece)">
       </div>
       <label class="chk-inline">
@@ -1343,7 +1343,7 @@
     </div>
   </section>
 
-  <!-- 5. PANEL EVALUADOR DE ESTUDIO (?panel=CODE#key=...) — PARIDAD 1:1 CON BIG FIVE -->
+  <!-- 5. PANEL EVALUADOR DE ESTUDIO (?panel=CODE#key=...), PARIDAD 1:1 CON BIG FIVE -->
   <section id="view-panel" class="stage-wide report" style="display:none;"></section>
 </main>
 
@@ -1623,9 +1623,23 @@ function toggleModePanel(kind) {
   if (kind === "one") {
     grp.classList.remove("open");
     one.classList.toggle("open");
+    if (one.classList.contains("open")) {
+      setTimeout(() => {
+        const y = one.getBoundingClientRect().top + window.scrollY - 76;
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+        try { document.getElementById("oneAliasInput")?.focus({ preventScroll: true }); } catch(e) {}
+      }, 35);
+    }
   } else {
     one.classList.remove("open");
     grp.classList.toggle("open");
+    if (grp.classList.contains("open")) {
+      setTimeout(() => {
+        const y = grp.getBoundingClientRect().top + window.scrollY - 76;
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+        try { document.getElementById("groupCodeInput")?.focus({ preventScroll: true }); } catch(e) {}
+      }, 35);
+    }
   }
 }
 
@@ -2107,7 +2121,7 @@ function buildBatteryNextUrl(label) {
   const nextInst = m.next_instrument_id || "bf-es-1.3";
   const base = nextInst === "bf-es-1.3"
     ? "../test-big-five-es/"
-    : (nextInst === "onet-mini-ip-es-1.0" ? "../orientacion-vocacional/" : "./");
+    : (nextInst === "onet-mini-ip-es-1.0" ? "../test-orientacion-vocacional/" : "./");
   const q = [`estudio=${encodeURIComponent(m.next_study_code)}`];
   if (label && label !== "Anónimo") q.push(`pid=${encodeURIComponent(label)}`);
   if (STATE.applyHere) q.push((nextInst === "bf-es-1.3" || nextInst === "onet-mini-ip-es-1.0") ? "directo=1" : "applyHere=1");
@@ -2356,14 +2370,15 @@ async function finalizeAndShowReport() {
 async function saveSelfToAccount(btn) {
   if (!STATE.lastReport) return;
   let tok = ""; try { tok = localStorage.getItem("bivec:session") || ""; } catch(e) {}
-  if (!tok) { location.href = "../app/?mode=register"; return; }
   btn.disabled = true; btn.textContent = "Guardando...";
   try {
     const { res, answers, label, clinic, age, sex, medRtAll, clinPd } = STATE.lastReport;
     const rawLbl = (label && label !== "Anónimo") ? label : `AUTO-${new Date().toISOString().slice(2,10).replace(/-/g,"")}`;
     const code = `IND-${rawLbl.replace(/[^a-zA-Z0-9\-_]/g,"-").slice(0,20)}`;
+    const stHdr = { "Content-Type":"application/json" };
+    if (tok) stHdr["Authorization"] = `Bearer ${tok}`;
     const stRes = await fetch(`${API_BASE}/api/studies`, {
-      method:"POST", headers:{ "Content-Type":"application/json", "Authorization":`Bearer ${tok}` },
+      method:"POST", headers: stHdr,
       body: JSON.stringify({ code, title:`Evaluación ${rawLbl}`, institution: clinic || "", purpose:"clinica", instrument_id: modeToInstrumentId(res.mode || STATE.mode), show_results:false, jurisdiction: window.BivecConsent ? window.BivecConsent.resolveDefaultJurisdiction(STATE.countryIso) : "INT" })
     });
     const stData = await stRes.json().catch(() => ({}));
@@ -2393,6 +2408,7 @@ async function saveSelfToAccount(btn) {
     });
     if (!subRes.ok) throw new Error("No se pudieron guardar las respuestas.");
     try { sessionStorage.removeItem("bivec:me_cache_v1"); } catch(e) {}
+    if (!tok && stData.admin_key) { try { const gl = JSON.parse(localStorage.getItem("bivec_phq_guest_studies_v1") || "[]"); gl.unshift({ code: stData.code, adminKey: stData.admin_key, title: `Evaluación ${rawLbl}` }); localStorage.setItem("bivec_phq_guest_studies_v1", JSON.stringify(gl.slice(0, 15))); } catch(e){} location.href = `../app/?mode=register&claim=${encodeURIComponent(stData.code)}#key=${encodeURIComponent(stData.admin_key)}`; return; }
     btn.textContent = "Guardado en Mi cuenta ✓";
     showToast("Evaluación guardada en tu cuenta");
   } catch(e) {
@@ -2542,7 +2558,7 @@ function renderReportView() {
   document.getElementById("validitySummaryBox").innerHTML = `<strong>Calidad del protocolo:</strong> ${res.nItems} reactivos completados · Tiempo activo: ${mins} min ${secs} s · Racha máxima idéntica: ${res.maxRun} · Variabilidad (IRV): ${fmtEs(res.irv, 2)}`;
   document.getElementById("itemDetailBody").innerHTML = STATE.lastReport.questions.map(q => {
     const v = STATE.lastReport.answers[q.code];
-    return `<tr><td><strong>${q.code}</strong></td><td>${esc(q.text)}</td><td>${v !== undefined ? OPT_LABELS[v] : "—"}</td><td><strong>${v !== undefined ? v : "—"}</strong></td></tr>`;
+    return `<tr><td><strong>${q.code}</strong></td><td>${esc(q.text)}</td><td>${v !== undefined ? OPT_LABELS[v] : "--"}</td><td><strong>${v !== undefined ? v : "--"}</strong></td></tr>`;
   }).join("");
 
   document.getElementById("rciPhqWrap").style.display = (res.phq9 !== null || res.phq8 !== null) ? "" : "none";
@@ -3047,13 +3063,13 @@ function updateRciComparison() {
   if (pPrev !== "" && (r.phq9 !== null || r.phq8 !== null)) {
     const cur = r.phq9 !== null ? r.phq9 : r.phq8;
     const d = cur - Number(pPrev);
-    const st = d <= -7 ? (Number(pPrev) >= 10 && cur < 10 ? "Recuperación fiable (RCI + bajo umbral)" : "Mejora clínicamente fiable") : (d >= 7 ? "Incremento fiable — revisar en consulta" : "Sin cambio fiable (dentro del margen de medida)");
+    const st = d <= -7 ? (Number(pPrev) >= 10 && cur < 10 ? "Recuperación fiable (RCI + bajo umbral)" : "Mejora clínicamente fiable") : (d >= 7 ? "Incremento fiable: revisar en consulta" : "Sin cambio fiable (dentro del margen de medida)");
     out.push(`<div><strong>Depresión (T1=${pPrev} → T2=${cur}):</strong> Δ = ${d > 0 ? "+"+d : d} pts · ${st}</div>`);
   }
   const gPrev = document.getElementById("rciPrevGad").value;
   if (gPrev !== "" && r.gad7 !== null) {
     const d = r.gad7 - Number(gPrev);
-    const st = d <= -6 ? (Number(gPrev) >= 10 && r.gad7 < 10 ? "Recuperación fiable (RCI + bajo umbral)" : "Mejora clínicamente fiable") : (d >= 6 ? "Incremento fiable — revisar en consulta" : "Sin cambio fiable (dentro del margen de medida)");
+    const st = d <= -6 ? (Number(gPrev) >= 10 && r.gad7 < 10 ? "Recuperación fiable (RCI + bajo umbral)" : "Mejora clínicamente fiable") : (d >= 6 ? "Incremento fiable: revisar en consulta" : "Sin cambio fiable (dentro del margen de medida)");
     out.push(`<div><strong>Ansiedad (T1=${gPrev} → T2=${r.gad7}):</strong> Δ = ${d > 0 ? "+"+d : d} pts · ${st}</div>`);
   }
   document.getElementById("rciOutput").innerHTML = out.join("");
@@ -3517,7 +3533,7 @@ async function downloadPDF(previewOnly) {
     doc.setFillColor(255,247,237); doc.setDrawColor(194,65,12); doc.setLineWidth(0.4);
     doc.roundedRect(14, y, 182, 18, 2, 2, "FD");
     doc.setFont("helvetica","bold"); doc.setFontSize(8.5); doc.setTextColor(124,45,18);
-    doc.text(`PRIORIDAD CLÍNICA — Ítem 9 marcado (${res.item9} / 3)`, 18, y + 6);
+    doc.text(`PRIORIDAD CLÍNICA: Ítem 9 marcado (${res.item9} / 3)`, 18, y + 6);
     doc.setFont("helvetica","normal"); doc.setFontSize(7.9);
     doc.text("Se requiere valoración directa de seguridad y acompañamiento. Líneas gratuitas 24/7: Ecuador 171 opc. 6, España 024, México 800 911 2000, Perú 113 opc. 5, Colombia 106, Chile *4141, EE. UU. 988.", 18, y + 11.2, { maxWidth: 174 });
     y += 22;
@@ -3550,7 +3566,7 @@ async function downloadPDF(previewOnly) {
     alternateRowStyles: { fillColor:SOFT },
     columnStyles: { 0: { cellWidth:16, fontStyle:"bold" }, 1: { cellWidth:106 }, 2: { cellWidth:44 }, 3: { cellWidth:16, halign:"center", fontStyle:"bold" } },
     head: [["Código", "Síntoma evaluado", "Respuesta", "Pts"]],
-    body: questions.map(q => [q.code, q.text, answers[q.code] !== undefined ? OPT_LABELS[answers[q.code]] : "—", answers[q.code] !== undefined ? String(answers[q.code]) : "—"])
+    body: questions.map(q => [q.code, q.text, answers[q.code] !== undefined ? OPT_LABELS[answers[q.code]] : "--", answers[q.code] !== undefined ? String(answers[q.code]) : "--"])
   });
   y2 = doc.lastAutoTable.finalY + 10;
 
@@ -3821,7 +3837,7 @@ async function createRealStudy() {
 }
 
 // ============================================================================
-// PANEL DE ESTUDIO (?panel=CODE#key=...) — PARIDAD 1:1 CON BIG FIVE SUITE
+// PANEL DE ESTUDIO (?panel=CODE#key=...): PARIDAD 1:1 CON BIG FIVE SUITE
 // ============================================================================
 const SUITE_URL_BASE = "../app/";
 let _panelMainTab = "summary";
@@ -3866,14 +3882,14 @@ function copyTextValue(elId, btn) {
   copySafe(t, btn, "Párrafo APA copiado");
 }
 function fmtDateTime(ts) {
-  if (!ts) return "—";
+  if (!ts) return "--";
   const d = typeof ts === "number" ? new Date(ts * 1000) : new Date(ts);
   if (isNaN(d.getTime())) return String(ts).slice(0,10);
   return d.toLocaleDateString("es-ES", { day:"2-digit", month:"short" }) + " " + d.toLocaleTimeString("es-ES", { hour:"2-digit", minute:"2-digit" });
 }
 function fmtDur(sec) {
   const s = Math.max(0, Number(sec || 0));
-  if (!s) return "—";
+  if (!s) return "--";
   const m = Math.floor(s / 60), r = s % 60;
   return m ? `${m}m ${r}s` : `${r}s`;
 }
@@ -4188,7 +4204,7 @@ async function loadPanelView(opts) {
   if (!tok) {
     showStage("view-panel");
     el.innerHTML = `
-      <div class="rep-banner"><div><h2 class="rep-h1">Panel de evaluación — ${esc(STATE.panelCode)}</h2><p class="rep-sub">Introduce tu código de acceso o inicia sesión en Mi cuenta para acceder a los resultados.</p></div></div>
+      <div class="rep-banner"><div><h2 class="rep-h1">Panel de evaluación: ${esc(STATE.panelCode)}</h2><p class="rep-sub">Introduce tu código de acceso o inicia sesión en Mi cuenta para acceder a los resultados.</p></div></div>
       <div class="field" style="max-width:460px;">
         <label for="manualKeyInput">Código de acceso del panel</label>
         <input id="manualKeyInput" type="password" placeholder="Pega aquí tu código de acceso">
@@ -4267,7 +4283,7 @@ async function loadPanelView(opts) {
     if (deepTab === "responses" && !opts.silent) _panelMainTab = "responses";
     const partnerBase = (bat && bat.partner_instrument_id === "bf-es-1.3")
       ? "../test-big-five-es/"
-      : ((bat && bat.partner_instrument_id === "onet-mini-ip-es-1.0") ? "../orientacion-vocacional/" : "./");
+      : ((bat && bat.partner_instrument_id === "onet-mini-ip-es-1.0") ? "../test-orientacion-vocacional/" : "./");
     const partnerLbl = (bat && bat.partner_instrument_id === "bf-es-1.3")
       ? "Big Five"
       : ((bat && bat.partner_instrument_id === "onet-mini-ip-es-1.0") ? "Orientación Vocacional" : "PHQ-9 / GAD-7");
@@ -4305,7 +4321,7 @@ async function loadPanelView(opts) {
     const iXlsSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>`;
     const iLockSvg = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
 
-    // 1. VISTA DEDICADA PARA EVALUACIÓN INDIVIDUAL (1 PERSONA — IDÉNTICA A BIG FIVE)
+    // 1. VISTA DEDICADA PARA EVALUACIÓN INDIVIDUAL (1 PERSONA: IDÉNTICA A BIG FIVE)
     if (isIndividual) {
       if (k.total_n > 0 && firstProtoId && !window._indAutoOpened && !opts.silent) {
         window._indAutoOpened = true;
@@ -4387,8 +4403,8 @@ async function loadPanelView(opts) {
           <tr class="resp-item-row" data-valid="${ok?"1":"0"}" data-i9="${hasI9?"1":"0"}" data-q="${qSearch}" data-ts="${row.created_at||0}" data-pid="${pidSort}" data-dur="${row.duration_sec||0}">
             <td><strong>${pLabel}</strong>${repPill}</td>
             <td style="white-space:nowrap;color:var(--muted);">${dt}</td>
-            <td style="font-variant-numeric:tabular-nums;">${pVal!==null?fmtEs(pVal,pVal%1?1:0):"—"}</td>
-            <td style="font-variant-numeric:tabular-nums;">${gVal!==null?fmtEs(gVal,gVal%1?1:0):"—"}</td>
+            <td style="font-variant-numeric:tabular-nums;">${pVal!==null?fmtEs(pVal,pVal%1?1:0):"--"}</td>
+            <td style="font-variant-numeric:tabular-nums;">${gVal!==null?fmtEs(gVal,gVal%1?1:0):"--"}</td>
             <td>${statusBadge}</td>
             <td style="text-align:right;white-space:nowrap;"><button type="button" class="btn btn-ghost btn-sm" style="min-height:32px;padding:0 0.65rem;font-size:0.78rem;" onclick="openPanelRow(${row.id}, false)">Informe ›</button>${partnerBtn}</td>
           </tr>`;
@@ -4400,7 +4416,7 @@ async function loadPanelView(opts) {
                 ${hasI9 ? `<span class="kpi-band err" style="margin:0;font-size:0.7rem;">Alerta Ítem 9</span>` : (ok ? "" : `<span class="badge-rev">Revisar</span>`)}
                 ${bat ? `<span style="font-size:0.7rem;font-weight:600;color:${partnerMatch ? "#0F766E" : "#64748B"};">${partnerMatch ? "✓ Ambas partes" : "Solo " + (bat.role === "stage1" ? "Parte 1" : "Parte 2")}</span>` : ""}
               </div>
-              <div style="font-size:0.77rem;color:var(--muted);">${dt} · ${durTxt} · PHQ ${pVal!==null?fmtEs(pVal,0):"—"} · GAD ${gVal!==null?fmtEs(gVal,0):"—"}${aVal!==null?" · ADS "+fmtEs(aVal,0):""}</div>
+              <div style="font-size:0.77rem;color:var(--muted);">${dt} · ${durTxt} · PHQ ${pVal!==null?fmtEs(pVal,0):"--"} · GAD ${gVal!==null?fmtEs(gVal,0):"--"}${aVal!==null?" · ADS "+fmtEs(aVal,0):""}</div>
             </div>
             <span style="color:#94a3b8;font-size:1.25rem;line-height:1;flex-shrink:0;">›</span>
           </button>`;
@@ -4645,7 +4661,7 @@ async function openPanelRow(protoId, fromIndividual) {
       const b = d.battery;
       const pBase = b.partner_instrument_id === "bf-es-1.3"
         ? "../test-big-five-es/"
-        : (b.partner_instrument_id === "onet-mini-ip-es-1.0" ? "../orientacion-vocacional/" : "./");
+        : (b.partner_instrument_id === "onet-mini-ip-es-1.0" ? "../test-orientacion-vocacional/" : "./");
       const pLbl = b.partner_instrument_id === "bf-es-1.3"
         ? "Big Five"
         : (b.partner_instrument_id === "onet-mini-ip-es-1.0" ? "Orientación Vocacional" : "PHQ-9 / GAD-7");
@@ -4906,7 +4922,7 @@ async function downloadGroupIndividualZip(btn) {
     if (!isPro && rows.length > 5) {
       const upUrl = `https://somosbivec.com/instituciones/?plan=evento_pro&estudio=${encodeURIComponent(STATE.panelCode)}#planes`;
       zip.file("LEEME_AMPLIAR_CUPO_PRO.txt",
-        `BIVEC Open Lab — Muestra gratuita de PDFs individuales\r\n` +
+        `BIVEC Open Lab: Muestra gratuita de PDFs individuales\r\n` +
         `Estudio: ${STATE.panelCode}\r\n` +
         `Este archivo ZIP incluye los primeros 5 informes PDF individuales de ${rows.length} respuestas totales.\r\n` +
         `Para habilitar la descarga masiva ZIP completa (y ampliar el cupo hasta 500 respuestas) con Pase de Estudio ($29 pago único):\r\n` +
@@ -5024,7 +5040,7 @@ async function downloadGroupExcel(btn, shareMode) {
       { Indicador:"Alertas Ítem 9 (>=1)", Valor: rows.filter(x => Boolean(x.validity_flags & 16)).length },
       { Indicador:"Marco legal de consentimiento", Valor: caXls.legal_framework || "Helsinki / CIOMS" },
       { Indicador:"Consentimientos registrados", Valor: `${caXls.consented_n ?? rows.length} / ${rows.length}` },
-      { Indicador:"Sello de verificación (0 PII)", Valor: caXls.verify_seal || "—" },
+      { Indicador:"Sello de verificación (0 PII)", Valor: caXls.verify_seal || "--" },
       { Indicador:"URL de verificación pública", Valor: caXls.verify_url || "" },
       { Indicador:"Verificación perpetua offline (ES256)", Valor: caXls.offline_verify_url || "https://somosbivec.com/v/" }
     ]);

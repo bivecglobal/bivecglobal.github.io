@@ -44,7 +44,7 @@
     },
     {
       "@type": "WebApplication",
-      "name": "Motor de Contraste de Hipótesis APA 7 — BIVEC Open Lab",
+      "name": "Motor de Contraste de Hipótesis APA 7: BIVEC Open Lab",
       "url": "https://somosbivec.com/herramientas/contraste-hipotesis-apa7/",
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "Web",
@@ -124,9 +124,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u6" />
-  <script src="/shared/bivec-chrome.js?v=20261221u6" defer></script>
-  <script src="/shared/bivec-docx-apa7.js?v=20261221u6" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u7" />
+  <script src="/shared/bivec-chrome.js?v=20261221u7" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261221u7" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--muted-2:#475569;--brand:#142B47;--brand-hover:#0F2138;--brand-soft:#EEF3F9;--ok:#0F766E;--ok-soft:#ECFDF5;--warn:#92400E;--warn-soft:#FFFBEB;--line:#E2E8F0;--line-strong:#CBD5E1;--font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -202,7 +202,7 @@
             </a>
             <a class="bvc-dd-a" href="/orientacion-vocacional/">
               <strong>Orientación Vocacional (Holland)</strong>
-              <span>30/60 ítems O*NET · 22 países · Word con gráficos</span>
+              <span>30 ítems O*NET · 22 países · Word con gráficos</span>
             </a>
             <a class="bvc-dd-a" href="/phq-9/">
               <strong>Test PHQ-9 (Depresión)</strong>
@@ -223,6 +223,10 @@
               <strong>Manual y recursos PHQ-9 / GAD-7</strong>
               <span>PDF, baremos, Excel, SPSS, R y Python</span>
             </a>
+            <a class="bvc-dd-a" href="/test-orientacion-vocacional/recursos.html">
+              <strong>Manual y recursos Vocacional</strong>
+              <span>PDF, Excel sin macros, Word editable y SPSS</span>
+            </a>
             <a class="bvc-dd-a" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">
               <strong>API REST y Remote MCP ↗</strong>
               <span>OpenAPI 3.1, FHIR R4 y herramientas para IA</span>
@@ -236,7 +240,7 @@
       </div>
 
       <div class="bvc-nav-item" data-dd="herramientas">
-        <button type="button" class="bvc-nav-trigger is-active" aria-expanded="false" aria-controls="bvcDdTools">Herramientas <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTools">Herramientas <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
         <div id="bvcDdTools" class="bvc-dd bvc-dd-wide" role="region" aria-label="Herramientas gratuitas">
           <div class="bvc-dd-col">
             <div class="bvc-dd-label">Calculadoras APA 7 gratis</div>
@@ -262,30 +266,12 @@
       <div class="bvc-nav-item" data-dd="comunidad">
         <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdComm">Comunidad <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
         <div id="bvcDdComm" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Comunidad y transparencia">
-          <a class="bvc-dd-a" href="/colaborar/">
-            <strong>Colaborar y Auditor gratuito <span class="bvc-pill-tag">Nuevo</span></strong>
-            <span>Calcula α, ω y limpia tu Excel para tu tesis, TFG o TFM</span>
-          </a>
-          <a class="bvc-dd-a" href="/impacto/">
-            <strong>Impacto abierto</strong>
-            <span>Registro en vivo de uso y adopciones</span>
-          </a>
-          <a class="bvc-dd-a" href="/nosotros/">
-            <strong>Acerca de nosotros</strong>
-            <span>Misión, autoría y estándares éticos</span>
-          </a>
-          <a class="bvc-dd-a" href="/v/">
-            <strong>Verificador criptográfico (/v/)</strong>
-            <span>Comprueba constancias y archivos SHA-256 offline</span>
-          </a>
-          <a class="bvc-dd-a" href="/permanencia/">
-            <strong>Pacto de permanencia</strong>
-            <span>Llave pública ECDSA P-256 y transparencia</span>
-          </a>
-          <a class="bvc-dd-a" href="/privacidad/">
-            <strong>Privacidad</strong>
-            <span>Seguridad y marco legal en 22 jurisdicciones</span>
-          </a>
+          <a class="bvc-dd-a" href="/v/"><strong>Verificador de constancias (QR)</strong><span>Comprueba códigos de estudio y sellos 0 PII</span></a>
+          <a class="bvc-dd-a" href="/colaborar/"><strong>Auditar Excel y colaborar</strong><span>Valida tus bases y aporta a baremos abiertos</span></a>
+          <a class="bvc-dd-a" href="/impacto/"><strong>Impacto abierto</strong><span>Métricas en vivo y registro público de tesis</span></a>
+          <a class="bvc-dd-a" href="/permanencia/"><strong>Pacto de permanencia</strong><span>Zenodo, llave pública y preservación abierta</span></a>
+          <a class="bvc-dd-a" href="/nosotros/"><strong>Acerca de nosotros</strong><span>Misión, autoría y estándares éticos</span></a>
+          <a class="bvc-dd-a" href="/privacidad/"><strong>Privacidad y 0 PII</strong><span>Seguridad y marco legal en 22 jurisdicciones</span></a>
         </div>
       </div>
     </nav>
@@ -308,21 +294,23 @@
         <a class="bvc-mob-a" href="/big-five/">Test Big Five (BF-ES)</a>
         <a class="bvc-mob-a" href="/phq-gad/">Depresión y Ansiedad (PHQ-9 / GAD-7)</a>
         <a class="bvc-mob-a" href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
+        <a class="bvc-mob-a" href="/phq-9/">Solo PHQ-9 (Depresión)</a>
+        <a class="bvc-mob-a" href="/gad-7/">Solo GAD-7 (Ansiedad)</a>
       </div>
     </details>
 
-    <details class="bvc-mob-acc" name="bvc-mob">
+    <details class="bvc-mob-acc">
       <summary>Herramientas gratis <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
       <div class="bvc-mob-acc-body">
-        <a class="bvc-mob-a" href="/herramientas/">Ver todas las herramientas</a>
-        <a class="bvc-mob-a" href="/herramientas/tamano-muestral-tesis/">Tamaño de muestra (APA 7)</a>
-        <a class="bvc-mob-a" href="/herramientas/v-de-aiken/">V de Aiken (Jueces · IC 95 %)</a>
-        <a class="bvc-mob-a" href="/herramientas/alfa-cronbach-omega/">Alfa de Cronbach y Omega</a>
-        <a class="bvc-mob-a" href="/herramientas/generador-baremos-percentiles/">Generador de Baremos y Percentiles</a>
-        <a class="bvc-mob-a" href="/herramientas/consentimiento-informado-tesis/">Consentimiento Informado (Word/PDF)</a>
-        <a class="bvc-mob-a" href="/herramientas/calculadora-rci-cambio-clinico/">Cambio Fiable (RCI clínico)</a>
+        <a class="bvc-mob-a" href="/herramientas/">Ver las 8 calculadoras gratis</a>
+        <a class="bvc-mob-a" href="/herramientas/alfa-cronbach-omega/">Alfa de Cronbach, Omega y KR-20</a>
+        <a class="bvc-mob-a" href="/herramientas/tamano-muestral-tesis/">Tamaño de muestra (Cochran)</a>
+        <a class="bvc-mob-a" href="/herramientas/v-de-aiken/">V de Aiken (Juicio de expertos)</a>
         <a class="bvc-mob-a" href="/herramientas/prueba-normalidad-shapiro-wilk/">Normalidad (Shapiro-Wilk / K-S)</a>
-        <a class="bvc-mob-a" href="/herramientas/contraste-hipotesis-apa7/">Contraste de Hipótesis (APA 7)</a>
+        <a class="bvc-mob-a" href="/herramientas/contraste-hipotesis-apa7/">Contraste de hipótesis APA 7</a>
+        <a class="bvc-mob-a" href="/herramientas/generador-baremos-percentiles/">Generador de baremos y percentiles</a>
+        <a class="bvc-mob-a" href="/herramientas/consentimiento-informado-tesis/">Consentimiento informado (22 países)</a>
+        <a class="bvc-mob-a" href="/herramientas/calculadora-rci-cambio-clinico/">Cambio clínico fiable (RCI)</a>
       </div>
     </details>
 
@@ -330,15 +318,15 @@
     <a class="bvc-mob-a" href="/instituciones/#planes">Planes</a>
 
     <details class="bvc-mob-acc">
-      <summary>Más recursos <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <summary>Manuales y comunidad <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
       <div class="bvc-mob-acc-body">
-        <a class="bvc-mob-a" href="/test-big-five-es/recursos.html">Manual Big Five (PDF, SPSS y R)</a>
+        <a class="bvc-mob-a" href="/test-big-five-es/recursos.html">Manual Big Five (PDF, Excel y SPSS)</a>
         <a class="bvc-mob-a" href="/test-phq-gad-es/recursos.html">Manual PHQ-9 / GAD-7 (PDF y R)</a>
-        <a class="bvc-mob-a" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">API REST y Remote MCP ↗</a>
+        <a class="bvc-mob-a" href="/test-orientacion-vocacional/recursos.html">Manual Vocacional (PDF, Word y Excel)</a>
+        <a class="bvc-mob-a" href="/colaborar/">Auditar Excel y colaborar</a>
+        <a class="bvc-mob-a" href="/v/">Verificador de constancias (QR)</a>
         <a class="bvc-mob-a" href="/impacto/">Impacto abierto</a>
         <a class="bvc-mob-a" href="/nosotros/">Acerca de nosotros</a>
-        <a class="bvc-mob-a" href="/v/">Verificador criptográfico (/v/)</a>
-        <a class="bvc-mob-a" href="/permanencia/">Pacto de permanencia</a>
         <a class="bvc-mob-a" href="/privacidad/">Privacidad</a>
       </div>
     </details>
@@ -384,9 +372,9 @@
 
       <div id="resWrap" style="display:none;">
         <div class="kpi-grid">
-          <div class="kpi"><span id="k1Lbl">Resultado</span><strong id="k1Val">—</strong></div>
-          <div class="kpi"><span id="k2Lbl">Valor p</span><strong id="k2Val">—</strong></div>
-          <div class="kpi"><span id="k3Lbl">Fuerza del efecto</span><strong id="k3Val">—</strong></div>
+          <div class="kpi"><span id="k1Lbl">Resultado</span><strong id="k1Val">--</strong></div>
+          <div class="kpi"><span id="k2Lbl">Valor p</span><strong id="k2Val">--</strong></div>
+          <div class="kpi"><span id="k3Lbl">Fuerza del efecto</span><strong id="k3Val">--</strong></div>
         </div>
         <div id="hypVerdict" class="verdict v-ok"></div>
 
@@ -442,6 +430,7 @@
         <h4>Manuales y API</h4>
         <a href="/test-big-five-es/recursos.html">Manual Big Five (BF-ES)</a>
         <a href="/test-phq-gad-es/recursos.html">Manual PHQ-9 / GAD-7</a>
+        <a href="/test-orientacion-vocacional/recursos.html">Manual Vocacional (Holland)</a>
         <a href="/tesis/">Matriz para tesis</a>
         <a href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">API REST y MCP ↗</a>
         <a href="/llms.txt">Índice para IA (llms.txt)</a>
@@ -585,8 +574,8 @@
     return Math.max(-1, Math.min(1, num / Math.sqrt(dx2 * dy2)));
   }
 
-  function fmt(x, d) { return Number.isFinite(x) ? x.toFixed(d).replace(".", ",") : "—"; }
-  function fmtP(p) { return !Number.isFinite(p) ? "—" : (p < 0.001 ? "< 0,001" : p.toFixed(3).replace(".", ",")); }
+  function fmt(x, d) { return Number.isFinite(x) ? x.toFixed(d).replace(".", ",") : "--"; }
+  function fmtP(p) { return !Number.isFinite(p) ? "--" : (p < 0.001 ? "< 0,001" : p.toFixed(3).replace(".", ",")); }
 
   var MODE = "corr";
   var LAST_DOCX = null;
@@ -622,9 +611,9 @@
     return Object.keys(EXAMPLES).some(function (k) { return EXAMPLES[k].trim() === v; });
   }
   function renderInvalid(msg) {
-    document.getElementById("k1Val").textContent = "—";
-    document.getElementById("k2Val").textContent = "—";
-    document.getElementById("k3Val").textContent = "—";
+    document.getElementById("k1Val").textContent = "--";
+    document.getElementById("k2Val").textContent = "--";
+    document.getElementById("k3Val").textContent = "--";
     var v = document.getElementById("hypVerdict");
     v.className = "verdict v-warn";
     v.textContent = msg;
@@ -804,8 +793,8 @@
         + (lowPct > 20 ? " Advertencia de Cochran: el " + fmt(lowPct, 1) + " % de celdas presentó frecuencia esperada menor a 5 (considerar prueba exacta de Fisher o agrupar categorías)." : "");
       var rows = [
         ["Chi-cuadrado de Pearson (χ²)", fmt(chi2, 3), String(df), fmtP(p)],
-        ["V de Cramér (tamaño del efecto)", fmt(cramerV, 3), "—", "—"],
-        ["Celdas con frecuencia esperada < 5", lowExp + " / " + (R * C) + " (" + fmt(lowPct, 1) + " %)", "—", lowPct <= 20 ? "Cumple Cochran" : "Revisar (< 20 %)"]
+        ["V de Cramér (tamaño del efecto)", fmt(cramerV, 3), "--", "--"],
+        ["Celdas con frecuencia esperada < 5", lowExp + " / " + (R * C) + " (" + fmt(lowPct, 1) + " %)", "--", lowPct <= 20 ? "Cumple Cochran" : "Revisar (< 20 %)"]
       ];
       renderResult({
         k1: ["Chi-cuadrado (χ²)", fmt(chi2, 3)],

@@ -1,5 +1,5 @@
 /*!
- * BIVEC Open Lab — Motor Compartido de Cita y Reporte Metodológico APA 7
+ * BIVEC Open Lab: Motor Compartido de Cita y Reporte Metodológico APA 7
  * https://somosbivec.com/shared/bivec-apa-citation.js
  * Licencia: MIT · Arquitectura escalable (1 entrada por test -> Drawer + Excel Nota_APA7 + .RIS)
  */
@@ -141,7 +141,7 @@
       version: "1.0",
       year: 2026,
       doi: "",
-      url: "https://somosbivec.com/orientacion-vocacional/",
+      url: "https://somosbivec.com/test-orientacion-vocacional/recursos.html",
       instrumentName: "Perfil de Intereses Vocacionales de Holland en Español (O*NET® Mini Interest Profiler, 30 ítems)",
       instrumentHtml:
         "Para la evaluación de intereses vocacionales se aplicó el <em>O*NET® Mini Interest Profiler</em> en su versión oficial en español (Rounds et al., 2016), fundamentado en el modelo tipológico hexagonal de Holland (1997; dimensiones Realista, Investigativa, Artística, Social, Empresarial y Convencional), compuesto por 30 reactivos (5 por dimensión) en escala Likert de 5 puntos (0 = <em>me disgusta mucho</em> a 4 = <em>me gusta mucho</em>). La calificación determinística (rango 0–20 por escala), el mapeo ocupacional CINE-F/CIUO-08 y los controles de calidad de respuesta siguieron el protocolo abierto del manual técnico <code>BIVEC-MT-03 v1.0</code> (Imbaquingo Castro, 2026).",
@@ -166,9 +166,9 @@
           year: 2026,
           title: "Orientación Vocacional de Holland en Español (O*NET Mini-IP, 30 ítems), Matriz Personalidad Big Five y Crosswalk Laboral en 22 Países (Manual Técnico BIVEC-MT-03 v1.0)",
           publisher: "BIVEC Open Lab",
-          url: "https://somosbivec.com/orientacion-vocacional/",
-          html: "Imbaquingo Castro, J. A. (2026). <em>Orientación Vocacional de Holland en Español (O*NET® Mini-IP, 30 ítems), Matriz Personalidad Big Five y Crosswalk Laboral en 22 Países</em> (Manual Técnico BIVEC-MT-03, Versión 1.0) [Manual técnico y aplicación web]. BIVEC Open Lab. https://somosbivec.com/orientacion-vocacional/",
-          plain: "Imbaquingo Castro, J. A. (2026). Orientación Vocacional de Holland en Español (O*NET Mini-IP, 30 ítems), Matriz Personalidad Big Five y Crosswalk Laboral en 22 Países (Manual Técnico BIVEC-MT-03, Versión 1.0) [Manual técnico y aplicación web]. BIVEC Open Lab. https://somosbivec.com/orientacion-vocacional/"
+          url: "https://somosbivec.com/test-orientacion-vocacional/recursos.html",
+          html: "Imbaquingo Castro, J. A. (2026). <em>Orientación Vocacional de Holland en Español (O*NET® Mini-IP, 30 ítems), Matriz Personalidad Big Five y Crosswalk Laboral en 22 Países</em> (Manual Técnico BIVEC-MT-03, Versión 1.0) [Manual técnico y aplicación web]. BIVEC Open Lab. https://somosbivec.com/test-orientacion-vocacional/recursos.html",
+          plain: "Imbaquingo Castro, J. A. (2026). Orientación Vocacional de Holland en Español (O*NET Mini-IP, 30 ítems), Matriz Personalidad Big Five y Crosswalk Laboral en 22 Países (Manual Técnico BIVEC-MT-03, Versión 1.0) [Manual técnico y aplicación web]. BIVEC Open Lab. https://somosbivec.com/test-orientacion-vocacional/recursos.html"
         },
         {
           type: "RPRT",

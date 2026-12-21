@@ -1,4 +1,4 @@
-/* BIVEC Open Lab — Single-Source Header, Mobile Drawer, Footer, Auth CTA & Back-Button Controller */
+/* BIVEC Open Lab: Single-Source Header, Mobile Drawer, Footer, Auth CTA & Back-Button Controller */
 (function () {
   if (window.__bivecChromeInit) return;
   window.__bivecChromeInit = true;
@@ -27,11 +27,11 @@
         else firstCol.appendChild(vocA);
       }
       var colsT = ddTests.querySelectorAll(".bvc-dd-col");
-      if (colsT.length >= 2 && !colsT[1].querySelector('a[href="/orientacion-vocacional/test-de-holland-pdf-excel/"]')) {
+      if (colsT.length >= 2 && !colsT[1].querySelector('a[href="/test-orientacion-vocacional/recursos.html"]')) {
         var vocManA = document.createElement("a");
         vocManA.className = "bvc-dd-a";
-        vocManA.href = "/orientacion-vocacional/test-de-holland-pdf-excel/";
-        vocManA.innerHTML = '<strong>Manual y Excel Vocacional</strong><span>PDF A4, Excel sin macros, Word y SPSS</span>';
+        vocManA.href = "/test-orientacion-vocacional/recursos.html";
+        vocManA.innerHTML = '<strong>Manual y recursos Vocacional</strong><span>PDF A4, Excel sin macros, Word y SPSS</span>';
         var manLbl = colsT[1].querySelector(".bvc-dd-label");
         if (manLbl && manLbl.nextSibling) colsT[1].insertBefore(vocManA, manLbl.nextSibling);
         else colsT[1].appendChild(vocManA);
@@ -402,7 +402,9 @@
     "Test_de_Holland_RIASEC_30_Items_BIVEC_A4.pdf": "voc-holland-cuadernillo-pdf",
     "Modelo_Informe_Orientacion_Vocacional_Editable_BIVEC.docx": "voc-informe-orientacion-docx",
     "Consentimiento_Parental_Orientacion_Vocacional_Menores_BIVEC.docx": "voc-consentimiento-menores-docx",
-    "Guia_Comparativa_Holland_vs_CHASIDE_BIVEC.pdf": "voc-chaside-guia-pdf"
+    "Guia_Comparativa_Holland_vs_CHASIDE_BIVEC.pdf": "voc-chaside-guia-pdf",
+    "hispanic_career_crosswalk_v1.csv": "voc-career-crosswalk-csv",
+    "onet_mini_ip_30_clave.json": "voc-clave-json"
   };
 
   window.BivecTrackDownload = function (slugOrFile) {
@@ -435,4 +437,195 @@
       window.BivecTrackDownload(BVC_DL_FILE_MAP[fname]);
     }
   }, true);
+
+  // 8. Universal Tap-to-Zoom Image Lightbox across all editorial & calculator pages
+  function initUniversalLightbox() {
+    if (document.getElementById("vizLb") || document.getElementById("bvcAutoLb")) return;
+    var figs = Array.prototype.slice.call(document.querySelectorAll("main figure"));
+    var items = [];
+    figs.forEach(function (fig) {
+      if (fig.closest("a")) return;
+      var img = fig.querySelector("img");
+      if (!img || !img.getAttribute("src")) return;
+      var stage = fig.querySelector(".fig-stage");
+      var host = stage || fig;
+      if (!stage) {
+        host.classList.add("bvc-zoom-host");
+        if (!host.querySelector(".zoom-pill, .bvc-zoom-pill")) {
+          var pill = document.createElement("span");
+          pill.className = "bvc-zoom-pill no-print";
+          pill.setAttribute("aria-hidden", "true");
+          pill.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>';
+          host.appendChild(pill);
+        }
+      }
+      var capEl = fig.querySelector("figcaption");
+      var idx = items.length;
+      items.push({
+        img: img,
+        src: img.currentSrc || img.src,
+        alt: img.alt || "",
+        cap: capEl ? capEl.textContent.trim() : (img.alt || "")
+      });
+      host.addEventListener("click", function (ev) {
+        if (ev.target && ev.target.closest && ev.target.closest("a, button")) return;
+        openLb(idx);
+      });
+    });
+    if (!items.length) return;
+
+    var lb = document.createElement("div");
+    lb.id = "bvcAutoLb";
+    lb.className = "bvc-lb no-print";
+    lb.setAttribute("role", "dialog");
+    lb.setAttribute("aria-modal", "true");
+    lb.setAttribute("aria-label", isEn ? "Image viewer" : "Visor de imagen ampliada");
+    lb.innerHTML =
+      '<div class="bvc-lb-top">'
+      + '<span id="bvcLbCount">1 / 1</span>'
+      + '<div class="bvc-lb-acts">'
+      + '<button type="button" class="bvc-lb-btn" id="bvcLbZoomBtn">2×</button>'
+      + '<a class="bvc-lb-btn" id="bvcLbDlBtn" href="#" download>' + (isEn ? 'Download' : 'Descargar') + '</a>'
+      + '<button type="button" class="bvc-lb-btn" id="bvcLbCloseBtn" aria-label="Cerrar">✕</button>'
+      + '</div></div>'
+      + '<div class="bvc-lb-vp" id="bvcLbVp">'
+      + '<button type="button" class="bvc-lb-nav bvc-lb-prev" id="bvcLbPrev" aria-label="Anterior">‹</button>'
+      + '<img id="bvcLbImg" src="" alt="" />'
+      + '<button type="button" class="bvc-lb-nav bvc-lb-next" id="bvcLbNext" aria-label="Siguiente">›</button>'
+      + '</div>'
+      + '<div class="bvc-lb-foot" id="bvcLbCap"></div>';
+    document.body.appendChild(lb);
+
+    var vp = document.getElementById("bvcLbVp");
+    var lbImg = document.getElementById("bvcLbImg");
+    var cntEl = document.getElementById("bvcLbCount");
+    var capOut = document.getElementById("bvcLbCap");
+    var dlBtn = document.getElementById("bvcLbDlBtn");
+    var zmBtn = document.getElementById("bvcLbZoomBtn");
+    var prevB = document.getElementById("bvcLbPrev");
+    var nextB = document.getElementById("bvcLbNext");
+
+    var cur = 0, scale = 1, tx = 0, ty = 0, dragging = false, sx = 0, sy = 0, pinchDist = 0, pinchScale = 1, lbHist = false;
+
+    function applyTx() {
+      if (scale <= 1.01) { scale = 1; tx = 0; ty = 0; }
+      lbImg.style.transform = "translate3d(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px,0) scale(" + scale.toFixed(3) + ")";
+      vp.classList.toggle("zoomed", scale > 1.02);
+      zmBtn.textContent = scale > 1.02 ? "1×" : "2×";
+    }
+    function showIdx(i) {
+      cur = (i + items.length) % items.length;
+      var it = items[cur];
+      var src = it.img.currentSrc || it.img.src || it.src;
+      lbImg.src = src;
+      lbImg.alt = it.alt;
+      dlBtn.href = src;
+      dlBtn.setAttribute("download", (src.split("/").pop() || "grafico-bivec.webp").split("?")[0]);
+      cntEl.textContent = (cur + 1) + " / " + items.length;
+      capOut.textContent = it.cap;
+      prevB.style.display = items.length > 1 ? "inline-flex" : "none";
+      nextB.style.display = items.length > 1 ? "inline-flex" : "none";
+      scale = 1; tx = 0; ty = 0; applyTx();
+    }
+    function openLb(i) {
+      showIdx(i);
+      lb.classList.add("open");
+      document.body.style.overflow = "hidden";
+      if (!lbHist) {
+        try { history.pushState({ bvcLb: true }, ""); lbHist = true; } catch (e) {}
+      }
+    }
+    function closeLb(fromPop) {
+      if (!lb.classList.contains("open")) return;
+      lb.classList.remove("open");
+      document.body.style.overflow = "";
+      if (lbHist) {
+        lbHist = false;
+        if (!fromPop && history.state && history.state.bvcLb) {
+          try { history.back(); } catch (e) {}
+        }
+      }
+    }
+
+    document.getElementById("bvcLbCloseBtn").addEventListener("click", function () { closeLb(false); });
+    zmBtn.addEventListener("click", function () {
+      scale = scale > 1.05 ? 1 : 2.2;
+      tx = 0; ty = 0; applyTx();
+    });
+    prevB.addEventListener("click", function (e) { e.stopPropagation(); showIdx(cur - 1); });
+    nextB.addEventListener("click", function (e) { e.stopPropagation(); showIdx(cur + 1); });
+    vp.addEventListener("click", function (e) {
+      if (e.target === vp) closeLb(false);
+    });
+    lbImg.addEventListener("dblclick", function (e) {
+      e.preventDefault();
+      scale = scale > 1.05 ? 1 : 2.2;
+      tx = 0; ty = 0; applyTx();
+    });
+    vp.addEventListener("wheel", function (e) {
+      if (!lb.classList.contains("open")) return;
+      e.preventDefault();
+      var delta = e.deltaY < 0 ? 0.22 : -0.22;
+      scale = Math.max(1, Math.min(4, scale + delta));
+      applyTx();
+    }, { passive: false });
+
+    lbImg.addEventListener("mousedown", function (e) {
+      if (scale <= 1.02) return;
+      e.preventDefault();
+      dragging = true; sx = e.clientX - tx; sy = e.clientY - ty;
+      vp.classList.add("dragging");
+    });
+    window.addEventListener("mousemove", function (e) {
+      if (!dragging) return;
+      tx = e.clientX - sx; ty = e.clientY - sy; applyTx();
+    });
+    window.addEventListener("mouseup", function () {
+      if (dragging) { dragging = false; vp.classList.remove("dragging"); }
+    });
+
+    vp.addEventListener("touchstart", function (e) {
+      if (e.touches.length === 2) {
+        var dx = e.touches[0].clientX - e.touches[1].clientX;
+        var dy = e.touches[0].clientY - e.touches[1].clientY;
+        pinchDist = Math.hypot(dx, dy);
+        pinchScale = scale;
+      } else if (e.touches.length === 1 && scale > 1.02) {
+        dragging = true;
+        sx = e.touches[0].clientX - tx;
+        sy = e.touches[0].clientY - ty;
+        vp.classList.add("dragging");
+      }
+    }, { passive: true });
+    vp.addEventListener("touchmove", function (e) {
+      if (e.touches.length === 2 && pinchDist > 0) {
+        e.preventDefault();
+        var dx = e.touches[0].clientX - e.touches[1].clientX;
+        var dy = e.touches[0].clientY - e.touches[1].clientY;
+        scale = Math.max(1, Math.min(4, pinchScale * (Math.hypot(dx, dy) / pinchDist)));
+        applyTx();
+      } else if (e.touches.length === 1 && dragging && scale > 1.02) {
+        e.preventDefault();
+        tx = e.touches[0].clientX - sx;
+        ty = e.touches[0].clientY - sy;
+        applyTx();
+      }
+    }, { passive: false });
+    vp.addEventListener("touchend", function () {
+      dragging = false; pinchDist = 0; vp.classList.remove("dragging");
+    }, { passive: true });
+
+    window.addEventListener("keydown", function (e) {
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") closeLb(false);
+      else if (e.key === "ArrowLeft" && items.length > 1) showIdx(cur - 1);
+      else if (e.key === "ArrowRight" && items.length > 1) showIdx(cur + 1);
+    });
+    window.addEventListener("popstate", function () {
+      if (lb.classList.contains("open")) closeLb(true);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initUniversalLightbox);
+  else initUniversalLightbox();
+
 })();

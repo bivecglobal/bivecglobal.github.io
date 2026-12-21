@@ -1,4 +1,4 @@
-/* BIVEC Open Lab — Pure Browser Editable Word (.docx) Vocational Report (with Embedded Charts!) & Bulk Group/Classroom ZIP Exporter
+/* BIVEC Open Lab: Pure Browser Editable Word (.docx) Vocational Report (with Embedded Charts!) & Bulk Group/Classroom ZIP Exporter
  * Zero external dependencies · 100% client-side (0 PII) · Compatible with Word, Google Docs & LibreOffice
  * Embeds crisp high-DPI PNG charts (Holland Hexagon + 6-Area Score Bars & Group Distribution Charts) inside .docx via OpenXML DrawingML.
  * Enforces Chile CC BY-NC guard on commercial/white-label exports + includes mandatory USDOL/ETA attribution & APA 7 citation.
@@ -105,7 +105,7 @@
       ctx.font = "700 22px " + fontSans;
       ctx.fillText("Perfil Gráfico de Intereses Vocacionales (Hexágono de Holland · 0 a 20 pts)", 34, 44);
 
-      var badgeTxt = "Código: " + (res.holland_code_3 || "—");
+      var badgeTxt = "Código: " + (res.holland_code_3 || "-");
       ctx.font = "700 20px " + fontSans;
       var bw = Math.max(170, ctx.measureText(badgeTxt).width + 36);
       roundRectPath(ctx, 1286 - bw, 18, bw, 36, 10);
@@ -606,7 +606,7 @@
     var coreXml =
       '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
       '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">' +
-      "<dc:title>" + xmlEsc(docTitle || "Informe de Orientación Vocacional — BIVEC Open Lab") + "</dc:title>" +
+      "<dc:title>" + xmlEsc(docTitle || "Informe de Orientación Vocacional: BIVEC Open Lab") + "</dc:title>" +
       "<dc:creator>BIVEC Open Lab</dc:creator>" +
       '<dcterms:created xsi:type="dcterms:W3CDTF">' + nowIso + "</dcterms:created>" +
       "</cp:coreProperties>";
@@ -651,7 +651,7 @@
         ["Evaluado / Código anónimo", participantLabel],
         ["Fecha de emisión", today],
         ["Responsable / Modalidad", counselor],
-        ["Instrumento base", "Intereses de Holland — O*NET® Mini Interest Profiler en Español (30 ítems · BIVEC-MT-03 v1.0)"],
+        ["Instrumento base", "Intereses de Holland: O*NET® Mini Interest Profiler en Español (30 ítems · BIVEC-MT-03 v1.0)"],
         ["Código vocacional dominante", res.holland_code_3 + (res.flat_profile ? " (Perfil indiferenciado: rango ≤ 2 pts, explorar en entrevista)" : "")],
         ["País de referencia laboral", (opts.sourceMeta && opts.sourceMeta.country ? opts.sourceMeta.country : country) + " · " + (opts.sourceMeta ? opts.sourceMeta.source_name : "Fuentes oficiales")]
       ],
@@ -669,7 +669,7 @@
 
     var areaRows = (res.ranked_areas || []).map(function (a) {
       var level = a.score >= 15 ? "Muy alto" : (a.score >= 11 ? "Alto" : (a.score >= 6 ? "Moderado" : "Bajo"));
-      return [a.rank + ".°", a.code + " — " + a.name_es, a.score + " / 20 (" + a.pct + "%)", level];
+      return [a.rank + ".°", a.code + ": " + a.name_es, a.score + " / 20 (" + a.pct + "%)", level];
     });
     parts.push(tableXml(["Orden", "Área vocacional", "Puntaje", "Intensidad"], areaRows, [900, 3960, 2300, 2200]));
     parts.push(pXml("Nota metodológica: Los intereses vocacionales reflejan preferencia y motivación intrínseca hacia actividades laborales; NO miden aptitud cognitiva ni rendimiento académico previo.", { italic: true, size: 18, color: "475569", before: 60, after: 110 }));
@@ -691,7 +691,7 @@
     var careerRows = (res.top_career_matches || []).slice(0, 6).map(function (m, idx) {
       var lm = (m.labor_markets && (m.labor_markets[country] || m.labor_markets.INT)) || null;
       var salTxt = "Consultar fuente nacional";
-      var empTxt = "—";
+      var empTxt = "-";
       if (lm) {
         if (lm.license_nc && commercialMode) {
           salTxt = "Ver mifuturo.cl (licencia SIES CC BY-NC omitida en versión comercial)";
@@ -735,7 +735,7 @@
       parts.push(pXml("Cita APA 7: Imbaquingo Castro, J. A. (2026). Orientación Vocacional de Holland en Español (O*NET® Mini-IP, 30 ítems), Matriz Personalidad Big Five y Crosswalk Laboral en 22 Países (Manual Técnico BIVEC-MT-03, v1.0). BIVEC Open Lab. https://somosbivec.com/orientacion-vocacional/", { size: 16, color: "475569", before: 15, after: 30 }));
     }
 
-    return wrapDocxBytes(parts, "Informe Vocacional Editable — " + participantLabel, mediaList);
+    return wrapDocxBytes(parts, "Informe Vocacional Editable: " + participantLabel, mediaList);
   }
 
   function downloadVocationalReportDocx(opts) {
@@ -826,7 +826,7 @@
       var cnt = stats.domCounts[k] || 0;
       var pct = stats.validN > 0 ? ((cnt / stats.validN) * 100).toFixed(1).replace(".", ",") + "%" : "0,0%";
       return [
-        k + " — " + RIASEC_NAMES[k],
+        k + ": " + RIASEC_NAMES[k],
         stats.means[k].toFixed(2).replace(".", ",") + " / 20",
         stats.sds[k].toFixed(2).replace(".", ","),
         cnt + " (" + pct + ")"
@@ -844,11 +844,11 @@
 
     parts.push(pXml("3. Listado Consolidado de Participantes (Códigos Anónimos 0-PII)", { bold: true, size: 22, color: "142B47", before: 150, after: 60 }));
     var rosterRows = records.slice(0, 250).map(function (rec, i) {
-      var top1 = (rec.result && rec.result.top_career_matches && rec.result.top_career_matches[0]) ? rec.result.top_career_matches[0] : { name_es: "—", fit_pct: 0 };
+      var top1 = (rec.result && rec.result.top_career_matches && rec.result.top_career_matches[0]) ? rec.result.top_career_matches[0] : { name_es: "-", fit_pct: 0 };
       var sc = (rec.result && rec.result.scores) || { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
       return [
         String(rec.alias || ("P-" + (i + 1))),
-        (rec.result ? rec.result.holland_code_3 : "—") + (rec.quarantine ? " *" : ""),
+        (rec.result ? rec.result.holland_code_3 : "-") + (rec.quarantine ? " *" : ""),
         sc.R + "-" + sc.I + "-" + sc.A + "-" + sc.S + "-" + sc.E + "-" + sc.C,
         top1.name_es + " (" + top1.fit_pct + "%)"
       ];
@@ -859,7 +859,7 @@
     parts.push(pXml("Para la evaluación de intereses vocacionales se aplicó el O*NET® Mini Interest Profiler en español (30 reactivos, escala Likert 0–4; Rounds et al., 2016), fundamentado en el modelo hexagonal de Holland (1997), bajo el protocolo abierto BIVEC-MT-03 v1.0 (Imbaquingo Castro, 2026). Se evaluaron N = " + stats.totalN + " participantes, obteniéndose n = " + stats.validN + " protocolos válidos tras el control automático de calidad de respuesta.", { italic: true, size: 18, color: "334155", before: 20, after: 70, leftAccent: true, shade: "F8FAFC" }));
     parts.push(pXml("Referencias APA 7: Holland, J. L. (1997). Making vocational choices (3rd ed.). PAR. | Rounds, J., et al. (2016). Development of an O*NET Mini Interest Profiler (Mini-IP). USDOL/ETA. | Imbaquingo Castro, J. A. (2026). Orientación Vocacional de Holland en Español (Manual Técnico BIVEC-MT-03, v1.0). BIVEC Open Lab. https://somosbivec.com/orientacion-vocacional/", { size: 16, color: "475569", before: 20, after: 40 }));
 
-    return wrapDocxBytes(parts, "Informe Grupal Vocacional — " + groupTitle, mediaList);
+    return wrapDocxBytes(parts, "Informe Grupal Vocacional: " + groupTitle, mediaList);
   }
 
   function downloadGroupExecutiveDocx(opts) {
@@ -944,7 +944,7 @@
     entries.push({
       name: "BIVEC_Sintaxis_Holland_MiniIP_SPSS.sps",
       content:
-        "* BIVEC Open Lab — Sintaxis SPSS para O*NET Mini-IP en Español (30 ítems, 0-4).\r\n" +
+        "* BIVEC Open Lab: Sintaxis SPSS para O*NET Mini-IP en Español (30 ítems, 0-4).\r\n" +
         "* Fuente oficial de ítems: USDOL/ETA (O*NET Tools Developer License) · Protocolo BIVEC-MT-03 v1.0.\r\n" +
         "COMPUTE R_Realista = SUM.4(IP01, IP07, IP13, IP19, IP25).\r\n" +
         "COMPUTE I_Investigativo = SUM.4(IP02, IP08, IP14, IP20, IP26).\r\n" +
@@ -966,7 +966,7 @@
     entries.push({
       name: "Nota_Metodologica_y_Cita_APA7.txt",
       content:
-        "NOTA METODOLOGICA Y REFERENCIAS APA 7 — BIVEC OPEN LAB (BIVEC-MT-03 v1.0)\r\n" +
+        "NOTA METODOLOGICA Y REFERENCIAS APA 7: BIVEC OPEN LAB (BIVEC-MT-03 v1.0)\r\n" +
         "=========================================================================\r\n\r\n" +
         "1. INSTRUMENTO (PARA CAPITULO DE METODO):\r\n" +
         "Para la evaluacion de intereses vocacionales se aplico el O*NET Mini Interest Profiler en su version oficial en espanol (Rounds et al., 2016), fundamentado en el modelo hexagonal de Holland (1997; dimensiones Realista, Investigativa, Artistica, Social, Empresarial y Convencional), compuesto por 30 reactivos en escala Likert de 5 puntos (0 a 4). La calificacion deterministica (0-20 por escala), el mapeo ocupacional CINE-F/CIUO-08 y los controles de calidad de respuesta siguieron el manual tecnico BIVEC-MT-03 v1.0 (Imbaquingo Castro, 2026).\r\n\r\n" +
@@ -993,11 +993,11 @@
       MX: { unit: "Departamento de Orientación Educativa y Tutoría", law: "Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP DOF 2025 · SABG)" },
       ES: { unit: "Departamento de Orientación Educativa", law: "Reglamento General de Protección de Datos (RGPD Art. 8) y LOPDGDD (LO 3/2018, Art. 7)" },
       US: { unit: "School Counseling & Career Guidance Office", law: "Family Educational Rights and Privacy Act (FERPA, 20 U.S.C. § 1232g), PPRA y estándares éticos APA/ASCA" },
-      CO: { unit: "Servicio de Orientación Escolar / Psicoorientación", law: "Ley Estatutaria 1581 de 2012 (Art. 7) y Decreto 1377 de 2013 (Art. 12 — interés superior del menor)" },
+      CO: { unit: "Servicio de Orientación Escolar / Psicoorientación", law: "Ley Estatutaria 1581 de 2012 (Art. 7) y Decreto 1377 de 2013 (Art. 12: interés superior del menor)" },
       PE: { unit: "Departamento Psicopedagógico / Tutoría y Orientación Educativa (TOE)", law: "Ley N.° 29733 de Protección de Datos Personales y Reglamento D.S. 016-2024-JUS" },
       CL: { unit: "Unidad de Orientación Vocacional y Convivencia Escolar", law: "Ley N.° 19.628 y reforma Ley N.° 21.719 de Protección de Datos Personales" },
       AR: { unit: "Equipo de Orientación Escolar (EOE) / Gabinete Psicopedagógico", law: "Ley N.° 25.326 de Protección de los Datos Personales y Ley N.° 26.061 de Protección Integral" },
-      EC: { unit: "Departamento de Orientación Estudiantil / DECE", law: "Ley Orgánica de Protección de Datos Personales (LOPDP, Art. 21 — datos de niñas, niños y adolescentes)" },
+      EC: { unit: "Departamento de Orientación Estudiantil / DECE", law: "Ley Orgánica de Protección de Datos Personales (LOPDP, Art. 21: datos de niñas, niños y adolescentes)" },
       UY: { unit: "Departamento de Orientación Vocacional y Psicopedagógica", law: "Ley N.° 18.331 de Protección de Datos Personales (URCDP)" },
       CR: { unit: "Departamento de Orientación Educativa y Vocacional", law: "Ley N.° 8968 de Protección de la Persona frente al Tratamiento de sus Datos Personales (PRODHAB)" },
       PA: { unit: "Gabinete Psicopedagógico y de Orientación", law: "Ley N.° 81 de 2019 sobre Protección de Datos Personales (ANTAI)" },

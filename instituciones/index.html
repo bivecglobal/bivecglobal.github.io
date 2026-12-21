@@ -264,8 +264,8 @@
     }
   </style>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u6" />
-  <script src="/shared/bivec-chrome.js?v=20261221u6" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u7" />
+  <script src="/shared/bivec-chrome.js?v=20261221u7" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body>
@@ -297,7 +297,7 @@
             </a>
             <a class="bvc-dd-a" href="/orientacion-vocacional/">
               <strong>Orientación Vocacional (Holland)</strong>
-              <span>30/60 ítems O*NET · 22 países · Word con gráficos</span>
+              <span>30 ítems O*NET · 22 países · Word con gráficos</span>
             </a>
             <a class="bvc-dd-a" href="/phq-9/">
               <strong>Test PHQ-9 (Depresión)</strong>
@@ -317,6 +317,10 @@
             <a class="bvc-dd-a" href="/test-phq-gad-es/recursos.html">
               <strong>Manual y recursos PHQ-9 / GAD-7</strong>
               <span>PDF, baremos, Excel, SPSS, R y Python</span>
+            </a>
+            <a class="bvc-dd-a" href="/test-orientacion-vocacional/recursos.html">
+              <strong>Manual y recursos Vocacional</strong>
+              <span>PDF, Excel sin macros, Word editable y SPSS</span>
             </a>
             <a class="bvc-dd-a" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">
               <strong>API REST y Remote MCP ↗</strong>
@@ -352,27 +356,17 @@
       </div>
 
       <a class="bvc-nav-link" href="/tesis/">Para tesis</a>
-      <a class="bvc-nav-link is-active" aria-current="page" href="/instituciones/#planes">Planes</a>
+      <a class="bvc-nav-link" href="/instituciones/#planes">Planes</a>
 
       <div class="bvc-nav-item" data-dd="comunidad">
         <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdComm">Comunidad <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
         <div id="bvcDdComm" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Comunidad y transparencia">
-          <a class="bvc-dd-a" href="/colaborar/">
-            <strong>Colaborar y Auditor gratuito <span class="bvc-pill-tag">Nuevo</span></strong>
-            <span>Calcula α, ω y limpia tu Excel para tu tesis</span>
-          </a>
-          <a class="bvc-dd-a" href="/impacto/">
-            <strong>Impacto abierto</strong>
-            <span>Registro en vivo de uso y adopciones</span>
-          </a>
-          <a class="bvc-dd-a" href="/nosotros/">
-            <strong>Acerca de nosotros</strong>
-            <span>Misión, autoría y estándares éticos</span>
-          </a>
-          <a class="bvc-dd-a" href="/privacidad/">
-            <strong>Privacidad</strong>
-            <span>Seguridad y marco legal en 22 jurisdicciones</span>
-          </a>
+          <a class="bvc-dd-a" href="/v/"><strong>Verificador de constancias (QR)</strong><span>Comprueba códigos de estudio y sellos 0 PII</span></a>
+          <a class="bvc-dd-a" href="/colaborar/"><strong>Auditar Excel y colaborar</strong><span>Valida tus bases y aporta a baremos abiertos</span></a>
+          <a class="bvc-dd-a" href="/impacto/"><strong>Impacto abierto</strong><span>Métricas en vivo y registro público de tesis</span></a>
+          <a class="bvc-dd-a" href="/permanencia/"><strong>Pacto de permanencia</strong><span>Zenodo, llave pública y preservación abierta</span></a>
+          <a class="bvc-dd-a" href="/nosotros/"><strong>Acerca de nosotros</strong><span>Misión, autoría y estándares éticos</span></a>
+          <a class="bvc-dd-a" href="/privacidad/"><strong>Privacidad y 0 PII</strong><span>Seguridad y marco legal en 22 jurisdicciones</span></a>
         </div>
       </div>
     </nav>
@@ -395,31 +389,37 @@
         <a class="bvc-mob-a" href="/big-five/">Test Big Five (BF-ES)</a>
         <a class="bvc-mob-a" href="/phq-gad/">Depresión y Ansiedad (PHQ-9 / GAD-7)</a>
         <a class="bvc-mob-a" href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
+        <a class="bvc-mob-a" href="/phq-9/">Solo PHQ-9 (Depresión)</a>
+        <a class="bvc-mob-a" href="/gad-7/">Solo GAD-7 (Ansiedad)</a>
       </div>
     </details>
 
-    <details class="bvc-mob-acc" name="bvc-mob">
+    <details class="bvc-mob-acc">
       <summary>Herramientas gratis <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
       <div class="bvc-mob-acc-body">
-        <a class="bvc-mob-a" href="/herramientas/">Ver todas las herramientas</a>
-        <a class="bvc-mob-a" href="/herramientas/tamano-muestral-tesis/">Tamaño de muestra (APA 7)</a>
-        <a class="bvc-mob-a" href="/herramientas/v-de-aiken/">V de Aiken (Jueces · IC 95 %)</a>
-        <a class="bvc-mob-a" href="/herramientas/alfa-cronbach-omega/">Alfa de Cronbach y Omega</a>
-        <a class="bvc-mob-a" href="/herramientas/generador-baremos-percentiles/">Generador de Baremos y Percentiles</a>
-        <a class="bvc-mob-a" href="/herramientas/consentimiento-informado-tesis/">Consentimiento Informado (Word/PDF)</a>
-        <a class="bvc-mob-a" href="/herramientas/calculadora-rci-cambio-clinico/">Cambio Fiable (RCI clínico)</a>
+        <a class="bvc-mob-a" href="/herramientas/">Ver las 8 calculadoras gratis</a>
+        <a class="bvc-mob-a" href="/herramientas/alfa-cronbach-omega/">Alfa de Cronbach, Omega y KR-20</a>
+        <a class="bvc-mob-a" href="/herramientas/tamano-muestral-tesis/">Tamaño de muestra (Cochran)</a>
+        <a class="bvc-mob-a" href="/herramientas/v-de-aiken/">V de Aiken (Juicio de expertos)</a>
+        <a class="bvc-mob-a" href="/herramientas/prueba-normalidad-shapiro-wilk/">Normalidad (Shapiro-Wilk / K-S)</a>
+        <a class="bvc-mob-a" href="/herramientas/contraste-hipotesis-apa7/">Contraste de hipótesis APA 7</a>
+        <a class="bvc-mob-a" href="/herramientas/generador-baremos-percentiles/">Generador de baremos y percentiles</a>
+        <a class="bvc-mob-a" href="/herramientas/consentimiento-informado-tesis/">Consentimiento informado (22 países)</a>
+        <a class="bvc-mob-a" href="/herramientas/calculadora-rci-cambio-clinico/">Cambio clínico fiable (RCI)</a>
       </div>
     </details>
 
     <a class="bvc-mob-a" href="/tesis/">Para tesis</a>
-    <a class="bvc-mob-a is-active" aria-current="page" href="/instituciones/#planes">Planes</a>
+    <a class="bvc-mob-a" href="/instituciones/#planes">Planes</a>
 
     <details class="bvc-mob-acc">
-      <summary>Más recursos <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <summary>Manuales y comunidad <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
       <div class="bvc-mob-acc-body">
-        <a class="bvc-mob-a" href="/test-big-five-es/recursos.html">Manual Big Five (PDF, SPSS y R)</a>
+        <a class="bvc-mob-a" href="/test-big-five-es/recursos.html">Manual Big Five (PDF, Excel y SPSS)</a>
         <a class="bvc-mob-a" href="/test-phq-gad-es/recursos.html">Manual PHQ-9 / GAD-7 (PDF y R)</a>
-        <a class="bvc-mob-a" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">API REST y Remote MCP ↗</a>
+        <a class="bvc-mob-a" href="/test-orientacion-vocacional/recursos.html">Manual Vocacional (PDF, Word y Excel)</a>
+        <a class="bvc-mob-a" href="/colaborar/">Auditar Excel y colaborar</a>
+        <a class="bvc-mob-a" href="/v/">Verificador de constancias (QR)</a>
         <a class="bvc-mob-a" href="/impacto/">Impacto abierto</a>
         <a class="bvc-mob-a" href="/nosotros/">Acerca de nosotros</a>
         <a class="bvc-mob-a" href="/privacidad/">Privacidad</a>
@@ -534,7 +534,7 @@
           </tr>
           <tr>
             <td><strong>Tu propio logo en los PDFs (sin marca BIVEC)</strong></td>
-            <td><span class="cmp-no">—</span></td>
+            <td><span class="cmp-no">--</span></td>
             <td class="hi-col"><span class="cmp-yes">En los PDFs de ese grupo</span></td>
             <td><span class="cmp-yes">En todos tus PDFs</span></td>
           </tr>
@@ -564,7 +564,7 @@
           </tr>
           <tr>
             <td><strong>Factura deducible y garantía de reembolso de 14 días</strong></td>
-            <td><span class="cmp-no">—</span></td>
+            <td><span class="cmp-no">--</span></td>
             <td class="hi-col"><span class="cmp-yes">Incluido</span></td>
             <td><span class="cmp-yes">Incluido</span></td>
           </tr>
@@ -620,8 +620,8 @@
         <div>
           <label for="profPlan" style="display:block;font-size:0.8rem;font-weight:600;margin-bottom:0.3rem;color:var(--ink);">Plan a cotizar</label>
           <select id="profPlan" style="width:100%;height:40px;padding:0 0.75rem;border:1px solid var(--line-strong);border-radius:8px;font:inherit;font-size:15px;background:#fff;">
-            <option value="29|Pase de Estudio (1 grupo hasta 500 personas · pago único)">Pase de Estudio — $29 USD (pago único)</option>
-            <option value="149|BIVEC Pro Anual (grupos ilimitados hasta 2.000 · logo propio · .zip)" selected>BIVEC Pro Anual — $149 USD / año</option>
+            <option value="29|Pase de Estudio (1 grupo hasta 500 personas · pago único)">Pase de Estudio, $29 USD (pago único)</option>
+            <option value="149|BIVEC Pro Anual (grupos ilimitados hasta 2.000 · logo propio · .zip)" selected>BIVEC Pro Anual, $149 USD / año</option>
           </select>
         </div>
         <div>
@@ -729,6 +729,7 @@
         <h4>Manuales y API</h4>
         <a href="/test-big-five-es/recursos.html">Manual Big Five (BF-ES)</a>
         <a href="/test-phq-gad-es/recursos.html">Manual PHQ-9 / GAD-7</a>
+        <a href="/test-orientacion-vocacional/recursos.html">Manual Vocacional (Holland)</a>
         <a href="/tesis/">Matriz para tesis</a>
         <a href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">API REST y MCP ↗</a>
         <a href="/llms.txt">Índice para IA (llms.txt)</a>
@@ -796,7 +797,7 @@ function openProCheckout(tier) {
   const planName = tier === "pro_anual" ? "BIVEC Pro Anual ($149 USD/año)" : "Pase de Estudio ($29 USD pago único)";
   if (box) {
     box.style.display = "block";
-    box.innerHTML = `<strong>${planName}${est ? " · Estudio " + est.replace(/</g, "&lt;") : ""}</strong> — Escríbenos a <a href="mailto:somosbivec@gmail.com?subject=${encodeURIComponent("Activación " + planName + (est ? " (" + est + ")" : ""))}" style="color:var(--brand);font-weight:600;text-decoration:underline;">somosbivec@gmail.com</a> o inicia sesión en <a href="../app/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Mi cuenta</a>.`;
+    box.innerHTML = `<strong>${planName}${est ? " · Estudio " + est.replace(/</g, "&lt;") : ""}</strong>: Escríbenos a <a href="mailto:somosbivec@gmail.com?subject=${encodeURIComponent("Activación " + planName + (est ? " (" + est + ")" : ""))}" style="color:var(--brand);font-weight:600;text-decoration:underline;">somosbivec@gmail.com</a> o inicia sesión en <a href="../app/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Mi cuenta</a>.`;
     box.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 }
@@ -850,7 +851,7 @@ function generateOfficialProforma() {
   const payNote = "Pago seguro con tarjeta de crédito/débito o PayPal con factura comercial internacional emitida automáticamente por Paddle (Merchant of Record) en https://somosbivec.com/instituciones/#planes. Garantía de reembolso de 14 días.";
   const w = window.open("", "_blank", "width=840,height=920");
   if (!w) return;
-  w.document.write("<!DOCTYPE html><html lang='es'><head><meta charset='UTF-8'><title>Proforma " + code + " — BIVEC Open Lab</title>"
+  w.document.write("<!DOCTYPE html><html lang='es'><head><meta charset='UTF-8'><title>Proforma " + code + ": BIVEC Open Lab</title>"
     + "<style>body{font-family:Inter,system-ui,sans-serif;color:#0F172A;margin:20mm;line-height:1.55;font-size:10.5pt;}h1{font-size:16pt;margin:0;color:#142B47;}.head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #142B47;padding-bottom:12px;margin-bottom:18px;}.meta{font-size:9.5pt;color:#475569;text-align:right;}table{width:100%;border-collapse:collapse;margin:16px 0;}th,td{border:1px solid #CBD5E1;padding:9px 11px;text-align:left;}th{background:#F8FAFC;color:#142B47;font-size:9.5pt;}.tot{font-size:12pt;font-weight:700;text-align:right;}.box{background:#F8FAFC;border:1px solid #E2E8F0;border-left:3px solid #142B47;padding:10px 13px;font-size:9.2pt;margin-top:14px;}@media print{body{margin:14mm;}}</style>"
     + "</head><body>"
     + "<div class='head'><div><h1>BIVEC Open Lab</h1><div style='font-size:9.5pt;color:#475569;'>Psicometría abierta y evaluación institucional · somosbivec.com</div></div>"

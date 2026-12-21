@@ -96,10 +96,11 @@
       "norms_label": "O*NET® Mini-IP oficial (r = 0,95–0,96 vs 60 ítems; α = 0,74–0,81; MDS RSQ = 0,99) · Crosswalk ESCO/ISCO-08 + CINE-F",
       "license_dspace": "O*NET Tools Developer License / CC BY-ND 4.0 (USDOL/ETA) · Crosswalk CC BY 4.0",
       "formats": "Web sin registro · Word (.docx) con gráficos · PDF A4 · Excel · SPSS · JSON · MCP",
-      "apply_url": "https://somosbivec.com/orientacion-vocacional/",
-      "guide_url": "https://somosbivec.com/orientacion-vocacional/holland-vs-chaside/",
-      "docs_url": "https://somosbivec.com/orientacion-vocacional/test-de-holland-pdf-excel/",
-      "keywords": "orientacion vocacional holland riasec chaside kuder ippr carreras salarios adultos colegios orientadores universidades informe word excel pdf"
+      "apply_url": "https://somosbivec.com/test-orientacion-vocacional/",
+      "guide_url": "https://somosbivec.com/orientacion-vocacional/",
+      "docs_url": "https://somosbivec.com/test-orientacion-vocacional/recursos.html",
+      "keywords": "orientacion vocacional holland riasec chaside kuder ippr carreras salarios adultos colegios orientadores universidades informe word excel pdf",
+      "norms_csv": "https://somosbivec.com/test-orientacion-vocacional/archivos/hispanic_career_crosswalk_v1.csv"
     },
     {
       "id": "cbi-19-es",

@@ -311,8 +311,8 @@
     }
   </style>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u6" />
-  <script src="/shared/bivec-chrome.js?v=20261221u6" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u7" />
+  <script src="/shared/bivec-chrome.js?v=20261221u7" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body>
@@ -345,7 +345,7 @@
             </a>
             <a class="bvc-dd-a" href="/orientacion-vocacional/">
               <strong>Orientación Vocacional (Holland)</strong>
-              <span>30/60 ítems O*NET · 22 países · Word con gráficos</span>
+              <span>30 ítems O*NET · 22 países · Word con gráficos</span>
             </a>
             <a class="bvc-dd-a" href="/phq-9/">
               <strong>Test PHQ-9 (Depresión)</strong>
@@ -366,6 +366,10 @@
               <strong>Manual y recursos PHQ-9 / GAD-7</strong>
               <span>PDF, baremos, Excel, SPSS, R y Python</span>
             </a>
+            <a class="bvc-dd-a" href="/test-orientacion-vocacional/recursos.html">
+              <strong>Manual y recursos Vocacional</strong>
+              <span>PDF, Excel sin macros, Word editable y SPSS</span>
+            </a>
             <a class="bvc-dd-a" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">
               <strong>API REST y Remote MCP ↗</strong>
               <span>OpenAPI 3.1, FHIR R4 y herramientas para IA</span>
@@ -380,60 +384,37 @@
 
       <div class="bvc-nav-item" data-dd="herramientas">
         <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTools">Herramientas <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-        <div id="bvcDdTools" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Herramientas gratuitas">
-          <a class="bvc-dd-a" href="/herramientas/">
-            <strong>Todas las herramientas</strong>
-            <span>Utilidades 100 % gratuitas en tu navegador</span>
-          </a>
-          <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/">
-            <strong>Tamaño de muestra (APA 7)</strong>
-            <span>Fórmula de Cochran + ajuste por pérdida</span>
-          </a>
-          <a class="bvc-dd-a" href="/herramientas/v-de-aiken/">
-            <strong>Calculadora V de Aiken (IC 95 %)</strong>
-            <span>Validez por jueces expertos + tabla APA 7</span>
-          </a>
-          <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/">
-            <strong>Alfa de Cronbach y Omega (α / ω)</strong>
-            <span>Detector de ítems inversos + tabla APA 7</span>
-          </a>
-          <a class="bvc-dd-a" href="/herramientas/generador-baremos-percentiles/">
-            <strong>Generador de Baremos y Percentiles</strong>
-            <span>Percentiles, Z, T, Estaninos y Stanones</span>
-          </a>
-          <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/">
-            <strong>Consentimiento Informado (Word/PDF)</strong>
-            <span>Formato CEISH / IRB por país (0 PII)</span>
-          </a>
-          <a class="bvc-dd-a" href="/herramientas/calculadora-rci-cambio-clinico/">
-            <strong>Calculadora RCI (Evolución clínica)</strong>
-            <span>Cambio fiable T1→T2 para PHQ-9 y GAD-7</span>
-          </a>
+        <div id="bvcDdTools" class="bvc-dd bvc-dd-wide" role="region" aria-label="Herramientas gratuitas">
+          <div class="bvc-dd-col">
+            <div class="bvc-dd-label">Calculadoras APA 7 gratis</div>
+            <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach, Omega y KR-20</strong><span>Confiabilidad + detección de ítems inversos</span></a>
+            <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/"><strong>Tamaño muestral (Cochran)</strong><span>Población finita/infinita + párrafo APA 7</span></a>
+            <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken (IC 95 %)</strong><span>Validez por juicio de expertos + Word</span></a>
+            <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk / K-S)</strong><span>Semáforo paramétrica vs. no paramétrica</span></a>
+          </div>
+          <div class="bvc-dd-col">
+            <div class="bvc-dd-label">Análisis, ética y verificación</div>
+            <a class="bvc-dd-a" href="/herramientas/contraste-hipotesis-apa7/"><strong>Contraste de hipótesis APA 7</strong><span>Spearman, Pearson, Chi², Mann-Whitney, Wilcoxon</span></a>
+            <a class="bvc-dd-a" href="/herramientas/generador-baremos-percentiles/"><strong>Generador de baremos y percentiles</strong><span>Terciles, estanones, puntos T y tabla Word</span></a>
+            <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado (22 países)</strong><span>Editable .docx y PDF según normativa local</span></a>
+            <a class="bvc-dd-a" href="/herramientas/calculadora-rci-cambio-clinico/"><strong>Cambio clínico fiable (RCI / ICF)</strong><span>Seguimiento T1 → T2 en consulta clínica</span></a>
+            <a class="bvc-dd-a" href="/herramientas/"><strong>Ver todas las herramientas →</strong><span>8 calculadoras + auditor Excel + verificador</span></a>
+          </div>
         </div>
       </div>
 
-      <a class="bvc-nav-link is-active" aria-current="page" href="/tesis/">Para tesis</a>
+      <a class="bvc-nav-link" href="/tesis/">Para tesis</a>
       <a class="bvc-nav-link" href="/instituciones/#planes">Planes</a>
 
       <div class="bvc-nav-item" data-dd="comunidad">
         <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdComm">Comunidad <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
         <div id="bvcDdComm" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Comunidad y transparencia">
-          <a class="bvc-dd-a" href="/colaborar/">
-            <strong>Colaborar y Auditor gratuito <span class="bvc-pill-tag">Nuevo</span></strong>
-            <span>Calcula α, ω y limpia tu Excel para tu tesis</span>
-          </a>
-          <a class="bvc-dd-a" href="/impacto/">
-            <strong>Impacto abierto</strong>
-            <span>Registro en vivo de uso y adopciones</span>
-          </a>
-          <a class="bvc-dd-a" href="/nosotros/">
-            <strong>Acerca de nosotros</strong>
-            <span>Misión, autoría y estándares éticos</span>
-          </a>
-          <a class="bvc-dd-a" href="/privacidad/">
-            <strong>Privacidad</strong>
-            <span>Seguridad y marco legal en 22 jurisdicciones</span>
-          </a>
+          <a class="bvc-dd-a" href="/v/"><strong>Verificador de constancias (QR)</strong><span>Comprueba códigos de estudio y sellos 0 PII</span></a>
+          <a class="bvc-dd-a" href="/colaborar/"><strong>Auditar Excel y colaborar</strong><span>Valida tus bases y aporta a baremos abiertos</span></a>
+          <a class="bvc-dd-a" href="/impacto/"><strong>Impacto abierto</strong><span>Métricas en vivo y registro público de tesis</span></a>
+          <a class="bvc-dd-a" href="/permanencia/"><strong>Pacto de permanencia</strong><span>Zenodo, llave pública y preservación abierta</span></a>
+          <a class="bvc-dd-a" href="/nosotros/"><strong>Acerca de nosotros</strong><span>Misión, autoría y estándares éticos</span></a>
+          <a class="bvc-dd-a" href="/privacidad/"><strong>Privacidad y 0 PII</strong><span>Seguridad y marco legal en 22 jurisdicciones</span></a>
         </div>
       </div>
     </nav>
@@ -456,31 +437,37 @@
         <a class="bvc-mob-a" href="/big-five/">Test Big Five (BF-ES)</a>
         <a class="bvc-mob-a" href="/phq-gad/">Depresión y Ansiedad (PHQ-9 / GAD-7)</a>
         <a class="bvc-mob-a" href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
+        <a class="bvc-mob-a" href="/phq-9/">Solo PHQ-9 (Depresión)</a>
+        <a class="bvc-mob-a" href="/gad-7/">Solo GAD-7 (Ansiedad)</a>
       </div>
     </details>
 
-    <details class="bvc-mob-acc" name="bvc-mob">
+    <details class="bvc-mob-acc">
       <summary>Herramientas gratis <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
       <div class="bvc-mob-acc-body">
-        <a class="bvc-mob-a" href="/herramientas/">Ver todas las herramientas</a>
-        <a class="bvc-mob-a" href="/herramientas/tamano-muestral-tesis/">Tamaño de muestra (APA 7)</a>
-        <a class="bvc-mob-a" href="/herramientas/v-de-aiken/">V de Aiken (Jueces · IC 95 %)</a>
-        <a class="bvc-mob-a" href="/herramientas/alfa-cronbach-omega/">Alfa de Cronbach y Omega</a>
-        <a class="bvc-mob-a" href="/herramientas/generador-baremos-percentiles/">Generador de Baremos y Percentiles</a>
-        <a class="bvc-mob-a" href="/herramientas/consentimiento-informado-tesis/">Consentimiento Informado (Word/PDF)</a>
-        <a class="bvc-mob-a" href="/herramientas/calculadora-rci-cambio-clinico/">Cambio Fiable (RCI clínico)</a>
+        <a class="bvc-mob-a" href="/herramientas/">Ver las 8 calculadoras gratis</a>
+        <a class="bvc-mob-a" href="/herramientas/alfa-cronbach-omega/">Alfa de Cronbach, Omega y KR-20</a>
+        <a class="bvc-mob-a" href="/herramientas/tamano-muestral-tesis/">Tamaño de muestra (Cochran)</a>
+        <a class="bvc-mob-a" href="/herramientas/v-de-aiken/">V de Aiken (Juicio de expertos)</a>
+        <a class="bvc-mob-a" href="/herramientas/prueba-normalidad-shapiro-wilk/">Normalidad (Shapiro-Wilk / K-S)</a>
+        <a class="bvc-mob-a" href="/herramientas/contraste-hipotesis-apa7/">Contraste de hipótesis APA 7</a>
+        <a class="bvc-mob-a" href="/herramientas/generador-baremos-percentiles/">Generador de baremos y percentiles</a>
+        <a class="bvc-mob-a" href="/herramientas/consentimiento-informado-tesis/">Consentimiento informado (22 países)</a>
+        <a class="bvc-mob-a" href="/herramientas/calculadora-rci-cambio-clinico/">Cambio clínico fiable (RCI)</a>
       </div>
     </details>
 
-    <a class="bvc-mob-a is-active" aria-current="page" href="/tesis/">Para tesis</a>
+    <a class="bvc-mob-a" href="/tesis/">Para tesis</a>
     <a class="bvc-mob-a" href="/instituciones/#planes">Planes</a>
 
     <details class="bvc-mob-acc">
-      <summary>Más recursos <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <summary>Manuales y comunidad <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
       <div class="bvc-mob-acc-body">
-        <a class="bvc-mob-a" href="/test-big-five-es/recursos.html">Manual Big Five (PDF, SPSS y R)</a>
+        <a class="bvc-mob-a" href="/test-big-five-es/recursos.html">Manual Big Five (PDF, Excel y SPSS)</a>
         <a class="bvc-mob-a" href="/test-phq-gad-es/recursos.html">Manual PHQ-9 / GAD-7 (PDF y R)</a>
-        <a class="bvc-mob-a" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">API REST y Remote MCP ↗</a>
+        <a class="bvc-mob-a" href="/test-orientacion-vocacional/recursos.html">Manual Vocacional (PDF, Word y Excel)</a>
+        <a class="bvc-mob-a" href="/colaborar/">Auditar Excel y colaborar</a>
+        <a class="bvc-mob-a" href="/v/">Verificador de constancias (QR)</a>
         <a class="bvc-mob-a" href="/impacto/">Impacto abierto</a>
         <a class="bvc-mob-a" href="/nosotros/">Acerca de nosotros</a>
         <a class="bvc-mob-a" href="/privacidad/">Privacidad</a>
@@ -762,7 +749,7 @@
   <!-- BLOQUE 3B: CALCULADORAS GRATUITAS PARA EL CAPÍTULO METODOLÓGICO -->
   <section id="calculadoras-tesis" class="sec">
     <h2>8 herramientas gratuitas para tu Capítulo III y IV (tablas APA 7 listas para Word)</h2>
-    <p class="sec-sub">Además de aplicar tus instrumentos sin registro, resuelve en segundos los cálculos psicométricos que exigen los jurados universitarios — 100 % gratis en tu navegador (<a href="../herramientas/" style="color:var(--brand);font-weight:600;text-decoration:underline;">ver todas las herramientas →</a>):</p>
+    <p class="sec-sub">Además de aplicar tus instrumentos sin registro, resuelve en segundos los cálculos psicométricos que exigen los jurados universitarios, 100 % gratis en tu navegador (<a href="../herramientas/" style="color:var(--brand);font-weight:600;text-decoration:underline;">ver todas las herramientas →</a>):</p>
     <div class="steps-grid">
       <div class="step-c">
         <div class="step-num">1 · Muestra</div>
@@ -814,7 +801,7 @@
       <details class="faq-item"><summary>¿Los jurados y comités de tesis aceptan tests psicológicos de dominio público y acceso abierto?</summary><p>Sí. La validez científica no depende de pagar a una editorial, sino de la evidencia psicométrica documentada (confiabilidad α/ω, estructura factorial, baremos estratificados y fuente primaria). Tanto IPIP-NEO-120 (Consorcio IPIP / Johnson, 2014) como PHQ-9 y GAD-7 (Kroenke et al., 2001; Spitzer et al., 2006; liberados sin regalías por Pfizer en 2010) son estándares ampliamente publicados en revistas indexadas de psicología y medicina.</p></details>
 <details class="faq-item"><summary>¿Por qué evitar transcribir tests psicológicos a Google Forms en una tesis?</summary><p>Transcribir escalas a Google Forms introduce cinco riesgos frecuentes: (1) matrices largas difíciles de responder en celular, (2) exportaciones en texto que obligan a recodificar a mano en SPSS, (3) errores al olvidar o duplicar la inversión de ítems negativos (como los 55 ítems inversos del Big Five), (4) ausencia de filtros automáticos de respuestas aleatorias (LongString, IRV, tiempos acelerados), y (5) ausencia de alertas condicionales de seguridad ante riesgo en el Ítem 9 del PHQ-9.</p></details>
 <details class="faq-item"><summary>¿Es legal anexar el cuadernillo, la ficha técnica y los baremos en el repositorio universitario (DSpace)?</summary><p>Sí en BIVEC Open Lab, porque cada instrumento declara explícitamente su licencia abierta: CC0 1.0 / CC BY-SA 4.0 en Big Five BF-ES y liberación sin permiso ni regalías de Pfizer Inc. (2010) + CC BY 4.0 en PHQ-9/GAD-7. En cambio, las baterías comerciales cerradas (NEO-PI-R, BFQ, BDI-II) prohíben reproducir reactivos o baremos en anexos públicos de DSpace.</p></details>
-<details class="faq-item"><summary>¿Qué hago si mi muestra de tesis supera los 200 participantes?</summary><p>En Acceso Abierto dispones de grupos gratuitos de hasta 200 participantes con Excel limpio para SPSS/Jamovi y PDFs individuales uno por uno. Si tu estudio requiere entre 201 y 500 casos en un solo enlace sin tener que unir bases manualmente —y además quieres descargar todos los PDFs juntos en 1 archivo <code>.zip</code>— puedes activar el <a href="../instituciones/#planes" style="color:var(--brand);font-weight:600;text-decoration:underline;">Pase de Estudio ($29 USD pago único, sin suscripción)</a> o BIVEC Pro ($149/año) para grupos de hasta 2.000 personas.</p></details>
+<details class="faq-item"><summary>¿Qué hago si mi muestra de tesis supera los 200 participantes?</summary><p>En Acceso Abierto dispones de grupos gratuitos de hasta 200 participantes con Excel limpio para SPSS/Jamovi y PDFs individuales uno por uno. Si tu estudio requiere entre 201 y 500 casos en un solo enlace sin tener que unir bases manualmente: y además quieres descargar todos los PDFs juntos en 1 archivo <code>.zip</code>- puedes activar el <a href="../instituciones/#planes" style="color:var(--brand);font-weight:600;text-decoration:underline;">Pase de Estudio ($29 USD pago único, sin suscripción)</a> o BIVEC Pro ($149/año) para grupos de hasta 2.000 personas.</p></details>
 <details class="faq-item"><summary>¿Cuándo debo usar PHQ-8 en lugar de PHQ-9 en una tesis en línea?</summary><p>Cuando realizas una encuesta poblacional o tesis masiva en línea donde el equipo investigador no dispone de protocolo de derivación o guardia clínica inmediata para responder ante el Ítem 9 (ideación de muerte o autolesión). En Mi cuenta puedes activar el modo PHQ-8 (15 ítems con GAD-7) dentro de Opciones avanzadas para grupos; su correlación con el PHQ-9 es r = 0,996 (Wu et al., 2020).</p></details>
     </div>
   </section>
@@ -847,6 +834,7 @@
         <h4>Manuales y API</h4>
         <a href="/test-big-five-es/recursos.html">Manual Big Five (BF-ES)</a>
         <a href="/test-phq-gad-es/recursos.html">Manual PHQ-9 / GAD-7</a>
+        <a href="/test-orientacion-vocacional/recursos.html">Manual Vocacional (Holland)</a>
         <a href="/tesis/">Matriz para tesis</a>
         <a href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">API REST y MCP ↗</a>
         <a href="/llms.txt">Índice para IA (llms.txt)</a>
@@ -885,7 +873,7 @@
 <button type="button" id="bivecTopBtn" class="bivec-top-btn" aria-label="Volver arriba" title="Volver arriba" onclick="window.scrollTo({top:0,behavior:'smooth'})">
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
 </button>
-<script src="../shared/bivec-consent-legal.js?v=20261221u6"></script>
+<script src="../shared/bivec-consent-legal.js?v=20261221u7"></script>
 <script>
 let _mxArea = "all";
 function setMxArea(a, btn) {

@@ -1,7 +1,7 @@
 /**
- * BIVEC Open Lab — Single Source of Truth for 22 Pan-Hispanic Jurisdictions, Informed Consent,
+ * BIVEC Open Lab: Single Source of Truth for 22 Pan-Hispanic Jurisdictions, Informed Consent,
  * Mandatory Gate & Swiss Editorial Annexes (PNG HD + Word .docx + Vector PDF A4)
- * Pure Typographic Wordmark (BIVEC | OPEN LAB — zero tentative icon) · 4-Mode & 2-Test Battery Aware · 0 PII
+ * Pure Typographic Wordmark (BIVEC | OPEN LAB: zero tentative icon) · 4-Mode & 2-Test Battery Aware · 0 PII
  */
 (function (global) {
   if (global.BivecConsent && global.BivecConsent.__v === "2026.12.20-swiss22") return;
@@ -206,7 +206,7 @@
   const INST_NAMES = {
     "bf-es-1.3": "Test de Personalidad Big Five en Español (BF-ES · IPIP-NEO-120)",
     "phq-gad-es-1.0": "Tamizaje Clínico de Depresión y Ansiedad (PHQ-9 + GAD-7 · PHQ-ADS)",
-    "phq9-es-1.0": "Cuestionario de Salud del Paciente — Depresión (PHQ-9)",
+    "phq9-es-1.0": "Cuestionario de Salud del Paciente: Depresión (PHQ-9)",
     "gad7-es-1.0": "Escala de Trastorno de Ansiedad Generalizada (GAD-7)",
     "phq8-gad7-es-1.0": "Tamizaje Poblacional de Depresión y Ansiedad (PHQ-8 + GAD-7)",
     "onet-mini-ip-es-1.0": "Perfil de Intereses Vocacionales de Holland en Español (O*NET® Mini-IP · 30 ítems)"
@@ -329,7 +329,7 @@
       const c = COUNTRIES[code];
       const o = document.createElement("option");
       o.value = c.code;
-      o.textContent = includeHint ? `${c.name} — ${c.shortLaw}` : c.name;
+      o.textContent = includeHint ? `${c.name}: ${c.shortLaw}` : c.name;
       if (c.code === selected) o.selected = true;
       g1.appendChild(o);
     });
@@ -337,7 +337,7 @@
     g2.label = "Estudios multi-país u otros";
     const oInt = document.createElement("option");
     oInt.value = "INT";
-    oInt.textContent = includeHint ? `${COUNTRIES.INT.name} — ${COUNTRIES.INT.shortLaw}` : COUNTRIES.INT.name;
+    oInt.textContent = includeHint ? `${COUNTRIES.INT.name}: ${COUNTRIES.INT.shortLaw}` : COUNTRIES.INT.name;
     if (selected === "INT" || !COUNTRIES[selected]) oInt.selected = true;
     g2.appendChild(oInt);
     frag.appendChild(g1);
@@ -676,7 +676,7 @@
   function fmtUtcDate(ts) {
     if (!ts) return "Sin registros aún";
     const d = new Date(Number(ts) * 1000);
-    if (Number.isNaN(d.getTime())) return "—";
+    if (Number.isNaN(d.getTime())) return "-";
     return d.toISOString().replace("T", " ").slice(0, 16) + " UTC";
   }
 
@@ -991,7 +991,7 @@
     ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.moveTo(M, 148); ctx.lineTo(W - M, 148); ctx.stroke();
 
-    // Main Editorial Title (full A4 width — NEVER collides!)
+    // Main Editorial Title (full A4 width: NEVER collides!)
     ctx.fillStyle = SWISS.inkDeep;
     ctx.font = "800 32.5px Inter, Arial, sans-serif";
     ctx.fillText(cfg.title, M, 204);
@@ -1028,7 +1028,7 @@
     ctx.font = "600 18.5px Inter, Arial, sans-serif";
     const measured = metaRows.map(r => {
       const vl = wrapLines(ctx, r[1], valMaxW).slice(0, 2);
-      return { lbl: r[0].toUpperCase(), lines: vl.length ? vl : ["—"], accent: r[2] || "" };
+      return { lbl: r[0].toUpperCase(), lines: vl.length ? vl : ["-"], accent: r[2] || "" };
     });
 
     let curY = y;
@@ -1131,13 +1131,13 @@
     ctx.fillStyle = SWISS.micro; ctx.font = "700 11.5px Inter, Arial, sans-serif";
     drawTrackedText(ctx, "CÓDIGO", tx, rowY1, 1.0, "left");
     ctx.fillStyle = SWISS.inkDeep; ctx.font = "700 17px ui-monospace, Menlo, Consolas, monospace";
-    ctx.fillText(String(m.study.code || "—").slice(0, 22), tx + 100, rowY1);
+    ctx.fillText(String(m.study.code || "-").slice(0, 22), tx + 100, rowY1);
 
     const rowY2 = boxY + 196;
     ctx.fillStyle = SWISS.micro; ctx.font = "700 11.5px Inter, Arial, sans-serif";
     drawTrackedText(ctx, "SELLO", tx, rowY2, 1.0, "left");
     ctx.fillStyle = SWISS.sealOk; ctx.font = "700 16.5px ui-monospace, Menlo, Consolas, monospace";
-    ctx.fillText(String(m.seal || "—").slice(0, 28), tx + 100, rowY2);
+    ctx.fillText(String(m.seal || "-").slice(0, 28), tx + 100, rowY2);
 
     const rowY3 = boxY + 230;
     ctx.fillStyle = SWISS.micro; ctx.font = "700 11.5px Inter, Arial, sans-serif";
@@ -1168,7 +1168,7 @@
 
     ctx.textAlign = "right";
     ctx.fillStyle = SWISS.inkDeep; ctx.font = "600 17px Inter, Arial, sans-serif";
-    ctx.fillText("Emisión electrónica verificable — BIVEC Open Lab", W - M, sigY + 28);
+    ctx.fillText("Emisión electrónica verificable: BIVEC Open Lab", W - M, sigY + 28);
     ctx.fillStyle = SWISS.micro; ctx.font = "500 15.5px Inter, Arial, sans-serif";
     ctx.fillText(`Último registro: ${m.lastRecordUtc}  ·  v${getConsentVersion(m.jur)}`, W - M, sigY + 52);
     ctx.textAlign = "left";
@@ -1211,7 +1211,7 @@
 
     const studyLbl = m.isTpl ? "Anteproyecto / Estudio" : (m.isIndividual ? "Evaluación individual" : (m.bat ? "Estudio grupal (2 tests)" : "Estudio grupal"));
     const metaRows = [
-      [studyLbl, m.isTpl ? (m.study.title || "Anteproyecto de investigación") : `${m.study.title || m.study.code || "Estudio"}  (${m.study.code || "—"})`, "deep"],
+      [studyLbl, m.isTpl ? (m.study.title || "Anteproyecto de investigación") : `${m.study.title || m.study.code || "Estudio"}  (${m.study.code || "-"})`, "deep"],
       ["Institución / Responsable", [m.brandName, m.evalName].filter(Boolean).join(" · ") || "Por definir"],
       ["Instrumento aplicado", m.instName],
       ["Finalidad y jurisdicción", `${m.purpName} · ${m.c.name} (${m.c.shortLaw})`],
@@ -1223,7 +1223,7 @@
 
     let y = drawSwissFiliationTable(ctx, M, W, 286, metaRows) + 42;
 
-    // Section I: 2-Column Swiss Clauses Grid (68-84 chars/line — zero wall of text, zero empty A4 chasm!)
+    // Section I: 2-Column Swiss Clauses Grid (68-84 chars/line: zero wall of text, zero empty A4 chasm!)
     const gateBoxY = 1468;
     ctx.fillStyle = SWISS.inkDeep;
     ctx.font = "700 17.5px Inter, Arial, sans-serif";
@@ -1353,7 +1353,7 @@
     y += 4;
 
     const meta = [
-      [m.isIndividual ? "EVALUACIÓN:" : "ESTUDIO:", m.isTpl ? (m.study.title || "Anteproyecto") : `${m.study.title || m.study.code || "Estudio"} (${m.study.code || "—"})`],
+      [m.isIndividual ? "EVALUACIÓN:" : "ESTUDIO:", m.isTpl ? (m.study.title || "Anteproyecto") : `${m.study.title || m.study.code || "Estudio"} (${m.study.code || "-"})`],
       ["RESPONSABLE:", [m.brandName, m.evalName].filter(Boolean).join(" · ") || "Por definir"],
       ["INSTRUMENTO:", m.instName],
       ["MARCO LEGAL:", `${m.purpName} · ${m.c.name}`],
@@ -1474,7 +1474,7 @@
     });
 
     const metaRows = [
-      ["Estudio / Investigación", `${m.study.title || m.study.code || "Estudio"}  (${m.study.code || "—"})`, "deep"],
+      ["Estudio / Investigación", `${m.study.title || m.study.code || "Estudio"}  (${m.study.code || "-"})`, "deep"],
       ["Institución / Responsable", [m.brandName, m.evalName].filter(Boolean).join(" · ") || "No especificada"],
       ["Instrumento aplicado", m.instName],
       ["Finalidad y jurisdicción", `${m.purpName} · ${m.c.name} (${m.c.shortLaw})`]
@@ -1484,8 +1484,8 @@
     let y = drawSwissFiliationTable(ctx, M, W, 286, metaRows) + 32;
 
     // Hairline Executive Metric Ledger (NO rounded SaaS cards, NO clipped top bars!)
-    const validPct = m.totalN > 0 ? ((m.validN / m.totalN) * 100).toFixed(1).replace(".", ",") + " %" : "—";
-    const consPct = m.totalN > 0 ? ((m.consN / m.totalN) * 100).toFixed(1).replace(".", ",") + " %" : "—";
+    const validPct = m.totalN > 0 ? ((m.validN / m.totalN) * 100).toFixed(1).replace(".", ",") + " %" : "-";
+    const consPct = m.totalN > 0 ? ((m.consN / m.totalN) * 100).toFixed(1).replace(".", ",") + " %" : "-";
     const LEDGER_INST = {
       "bf-es-1.3": "Big Five (BF-ES)",
       "phq-gad-es-1.0": "PHQ-9 + GAD-7",
@@ -1672,7 +1672,7 @@
     y += 4;
 
     const meta = [
-      ["ESTUDIO:", `${m.study.title || m.study.code || "Estudio"} (${m.study.code || "—"})`],
+      ["ESTUDIO:", `${m.study.title || m.study.code || "Estudio"} (${m.study.code || "-"})`],
       ["RESPONSABLE:", [m.brandName, m.evalName].filter(Boolean).join(" · ") || "No especificada"],
       ["INSTRUMENTO:", m.instName],
       ["MARCO LEGAL:", `${m.purpName} · ${m.c.name} (${m.c.shortLaw})`]
@@ -1696,8 +1696,8 @@
     doc.text("I. CRONOLOGÍA DE RECOLECCIÓN Y AUDITORÍA DE CALIDAD PSICOMÉTRICA", M, y);
     y += 3;
 
-    const validPct = m.totalN > 0 ? ((m.validN / m.totalN) * 100).toFixed(1).replace(".", ",") + " %" : "—";
-    const consPct = m.totalN > 0 ? ((m.consN / m.totalN) * 100).toFixed(1).replace(".", ",") + " %" : "—";
+    const validPct = m.totalN > 0 ? ((m.validN / m.totalN) * 100).toFixed(1).replace(".", ",") + " %" : "-";
+    const consPct = m.totalN > 0 ? ((m.consN / m.totalN) * 100).toFixed(1).replace(".", ",") + " %" : "-";
     const tblRows = m.bat ? [
       [`Etapa 1 (${SHORT_INST_NAMES[m.isStage2 ? m.partnerInstId : m.instId] || "Parte 1"})`, `${m.isStage2 ? m.bat.partner_total_n : m.totalN} (${m.isStage2 ? m.bat.partner_valid_n : m.validN} vál.)`, `Código ${m.isStage2 ? m.bat.partner_code : m.study.code}`],
       [`Etapa 2 (${SHORT_INST_NAMES[m.isStage2 ? m.instId : m.partnerInstId] || "Parte 2"})`, `${m.isStage2 ? m.totalN : m.bat.partner_total_n} (${m.isStage2 ? m.validN : m.bat.partner_valid_n} vál.)`, `Código ${m.isStage2 ? m.study.code : m.bat.partner_code}`],

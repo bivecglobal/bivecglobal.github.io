@@ -124,7 +124,7 @@
           "name": "¿Pueden psicólogos clínicos, equipos de RR. HH. y colegios usar el BF-ES profesionalmente?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sí. El BF-ES (IPIP-NEO-120) es una herramienta psicométrica de apoyo profesional para formulación clínica, selección y desarrollo laboral, orientación vocacional e investigación académica. Como todo inventario Big Five (abierto o comercial), describe rasgos normales de personalidad —no diagnósticos psiquiátricos— y debe interpretarse junto con entrevista y criterio profesional."
+            "text": "Sí. El BF-ES (IPIP-NEO-120) es una herramienta psicométrica de apoyo profesional para formulación clínica, selección y desarrollo laboral, orientación vocacional e investigación académica. Como todo inventario Big Five (abierto o comercial), describe rasgos normales de personalidad (no diagnósticos psiquiátricos) y debe interpretarse junto con entrevista y criterio profesional."
           }
         }
       ]
@@ -553,7 +553,7 @@
       .modal-card-foot .btn { width: 100%; min-height: 44px; }
     }
 
-    /* 2. PREGUNTA ÚNICA — ERGONOMÍA VISUAL Y ZONA TÁCTIL DE UNA SOLA FILA */
+    /* 2. PREGUNTA ÚNICA - ERGONOMÍA VISUAL Y ZONA TÁCTIL DE UNA SOLA FILA */
     .sr-only {
       position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
       overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
@@ -954,10 +954,10 @@
   .btn-pro-zip:hover { border-color:var(--accent); background:#F1F5F9; color:var(--accent); }
   @media (max-width:640px) { input, select, textarea { font-size:16px !important; } }
 </style>
-  <script src="../shared/bivec-apa-citation.js?v=20261221u6" defer></script>
+  <script src="../shared/bivec-apa-citation.js?v=20261221u7" defer></script>
   <script src="../shared/bivec-paywall.js?v=20261217p2" defer></script>
-  <script src="../shared/bivec-consent-legal.js?v=20261221u6"></script>
-  <script src="../shared/bivec-docx-apa7.js?v=20261221u6" defer></script>
+  <script src="../shared/bivec-consent-legal.js?v=20261221u7"></script>
+  <script src="../shared/bivec-docx-apa7.js?v=20261221u7" defer></script>
   <script src="../shared/bivec-local-roster.js?v=20261220v4" defer></script>
 </head>
 <body>
@@ -1007,7 +1007,7 @@
     </div>
 
     <div id="invitePidWrap" class="field" style="display:none;margin-bottom:1.1rem;">
-      <label for="invitePidInput">Iniciales o código identificador (opcional — para proteger tu privacidad, evita nombre completo y documento de identidad)</label>
+      <label for="invitePidInput">Iniciales o código identificador (opcional, para proteger tu privacidad, evita nombre completo y documento de identidad)</label>
       <input id="invitePidInput" type="text" maxlength="28" placeholder="Ej. M.P. o P-014">
       <div id="invitePidFixedBadge" style="display:none;padding:0.55rem 0.78rem;border:1px solid var(--line);background:var(--subtle);border-radius:8px;font-size:0.84rem;color:var(--ink);"></div>
     </div>
@@ -1092,7 +1092,7 @@
         </div>
       </div>
       <div class="share-box">
-        <strong>2. Tu panel privado de resultados (solo para ti — no compartir):</strong>
+        <strong>2. Tu panel privado de resultados (solo para ti, no compartir):</strong>
         <p id="shareSuiteNote" style="margin:0.3rem 0 0.65rem;font-size:0.8rem;color:var(--muted);">Guarda esta evaluación en tu cuenta (gratis) para acceder desde cualquier dispositivo sin depender de enlaces largos.</p>
         <div class="btn-row">
           <a id="claimSuiteLink" class="btn btn-sm" href="../app/?mode=register">Guardar en mi cuenta</a>
@@ -1165,7 +1165,7 @@
         </details>
         <details>
           <summary>¿Sirve el BF-ES para consulta clínica, RR. HH. y orientación profesional?</summary>
-          <div class="faq-a">Sí. Es un instrumento profesional de apoyo para formulación clínica, selección y desarrollo de talento, orientación educativa e investigación. Como todo inventario Big Five (abierto o comercial), evalúa rasgos normales de personalidad —no diagnósticos psiquiátricos DSM-5/CIE-11— y debe integrarse con entrevista y criterio del profesional responsable.</div>
+          <div class="faq-a">Sí. Es un instrumento profesional de apoyo para formulación clínica, selección y desarrollo de talento, orientación educativa e investigación. Como todo inventario Big Five (abierto o comercial), evalúa rasgos normales de personalidad (no diagnósticos psiquiátricos DSM-5/CIE-11) y debe integrarse con entrevista y criterio del profesional responsable.</div>
         </details>
         <details>
           <summary>Ver ficha técnica, fiabilidad (α/ω), DOI y respaldo científico</summary>
@@ -1251,7 +1251,7 @@
     </div>
 
     <div class="field" style="margin-top:0.85rem;">
-      <label for="fCountry">País de residencia (opcional — para baremos regionales)</label>
+      <label for="fCountry">País de residencia (opcional, para baremos regionales)</label>
       <select id="fCountry" onchange="bfCountryTouched = true; bfCountrySource = this.value === 'NA' ? 'declined' : 'self_reported';" style="width:100%;height:40px;padding:0 0.75rem;border:1px solid var(--line-strong);border-radius:8px;font:inherit;font-size:0.88rem;background:#fff;">
         <option value="NA">Prefiero no decir</option>
         <option value="AR">Argentina</option>
@@ -1279,7 +1279,7 @@
     </div>
 
     <div class="field" style="margin-top:0.85rem;">
-      <label>Nivel educativo actual o alcanzado (opcional — para equilibrar baremos nacionales)</label>
+      <label>Nivel educativo actual o alcanzado (opcional, para equilibrar baremos nacionales)</label>
       <div id="eduPills" class="pill-group">
         <button type="button" class="pill-btn" data-val="sec" onclick="toggleOptPillBf('eduPills', this)">Secundaria o menos</button>
         <button type="button" class="pill-btn" data-val="univ" onclick="toggleOptPillBf('eduPills', this)">Técnico / Universitario</button>
@@ -1315,7 +1315,7 @@
 
     <div id="openWebFields">
       <div class="field">
-        <label for="fName">Tu nombre o código de participante (opcional — solo para tu PDF local)</label>
+        <label for="fName">Tu nombre o código de participante (opcional, solo para tu PDF local)</label>
         <input id="fName" type="text" placeholder="Ej. María Pérez o PART-001">
       </div>
       <div class="field">
@@ -1323,7 +1323,7 @@
         <input id="fEvaluator" type="text" placeholder="Ej. Psic. Ana Gómez o Autoadministrado">
       </div>
       <div class="field">
-        <label for="fClinic">Consultorio, universidad o institución (opcional — aparece en el encabezado del PDF)</label>
+        <label for="fClinic">Consultorio, universidad o institución (opcional, aparece en el encabezado del PDF)</label>
         <input id="fClinic" type="text" placeholder="Dejar vacío para encabezado limpio">
       </div>
       <label class="chk-inline">
@@ -1726,7 +1726,7 @@ function cleanBasePath() {
 }
 function fmtDur(sec) {
   const s = Math.max(0, Math.round(Number(sec) || 0));
-  if (!s) return "—";
+  if (!s) return "--";
   if (s < 60) return `${s}s`;
   const m = Math.floor(s / 60), r = s % 60;
   return `${m}m ${String(r).padStart(2, "0")}s`;
@@ -2344,20 +2344,28 @@ function clearSavedStudy() {
 }
 
 function toggleModePanel(mode) {
-  let hasSess = false;
-  try { hasSess = Boolean(localStorage.getItem("bivec:session")); } catch(e) {}
-  if (hasSess) {
-    window.location.href = `${SUITE_URL_BASE}?nueva=${mode === "one" ? "one" : "group"}`;
-    return;
-  }
   const one = document.getElementById("onePanel");
   const grp = document.getElementById("groupPanel");
   if (mode === "one") {
     grp.classList.remove("open");
     one.classList.toggle("open");
+    if (one.classList.contains("open")) {
+      setTimeout(() => {
+        const y = one.getBoundingClientRect().top + window.scrollY - 76;
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+        try { document.getElementById("oneAliasInput")?.focus({ preventScroll: true }); } catch(e) {}
+      }, 35);
+    }
   } else {
     one.classList.remove("open");
     grp.classList.toggle("open");
+    if (grp.classList.contains("open")) {
+      setTimeout(() => {
+        const y = grp.getBoundingClientRect().top + window.scrollY - 76;
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+        try { document.getElementById("groupCodeInput")?.focus({ preventScroll: true }); } catch(e) {}
+      }, 35);
+    }
   }
 }
 
@@ -2456,7 +2464,7 @@ function downloadKeyTxt() {
   if (!lastCreatedStudy) return;
   const s = lastCreatedStudy;
   const txt = [
-    "BIVEC OPEN LAB — ACCESO PRIVADO DE ESTUDIO (BF-ES v1.3.0)",
+    "BIVEC OPEN LAB: ACCESO PRIVADO DE ESTUDIO (BF-ES v1.3.0)",
     "========================================================",
     `Código de estudio: ${s.code}`,
     `Título: ${s.title}`,
@@ -2483,7 +2491,7 @@ function syncStartUI() {
   const b1 = document.getElementById("btnStart");
   const b2 = document.getElementById("btnReset");
   const playIcon = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>`;
-  if (n > 0 && n < 120) { b1.innerHTML = `${playIcon}<span>Continuar (${n}/120)</span>`; b2.style.display = "inline-flex"; }
+  if (n > 0 && n < 120) { b1.innerHTML = `${playIcon}<span>Continuar (${n} de 120)</span>`; b2.style.display = "inline-flex"; }
   else if (n === 120) { b1.innerHTML = `${playIcon}<span>${STUDY_CODE ? "Finalizar y enviar" : "Ver informe"}</span>`; b2.style.display = "inline-flex"; }
   else { b1.innerHTML = `${playIcon}<span>${STUDY_CODE ? "Iniciar evaluación" : "Aplicar para mí"}</span>`; b2.style.display = "none"; }
   document.getElementById("topBar").style.width = `${Math.round((n / 120) * 100)}%`;
@@ -2500,7 +2508,7 @@ function syncStartUI() {
   if (sh) {
     if (n > 0) {
       sh.style.display = "block";
-      sh.textContent = `Progreso guardado automáticamente en este dispositivo (${n}/120).`;
+      sh.textContent = `Progreso guardado automáticamente en este dispositivo (${n} de 120).`;
     } else if (hasSuite && !STUDY_CODE) {
       sh.style.display = "block";
       sh.innerHTML = `● Sesión activa · Las evaluaciones a 1 persona o grupos se guardarán directo en <a href="${SUITE_URL_BASE}" style="text-decoration:underline;">Mi cuenta</a>.`;
@@ -3075,7 +3083,7 @@ function renderReport(useStd, opts = {}) {
       const pCode = bat.partner_code || bat.partner_study_code;
       const isStage2 = bat.role === "stage2";
       const isPartnerVoc = bat.partner_instrument_id === "onet-mini-ip-es-1.0";
-      const pBaseDir = isPartnerVoc ? "../orientacion-vocacional/" : "../test-phq-gad-es/";
+      const pBaseDir = isPartnerVoc ? "../test-orientacion-vocacional/" : "../test-phq-gad-es/";
       const pTitleLbl = isPartnerVoc ? "Orientación Vocacional" : "Depresión / Ansiedad";
       const partnerUrl = bat.partner_protocol_id
         ? `${pBaseDir}?panel=${encodeURIComponent(pCode)}&proto=${encodeURIComponent(bat.partner_protocol_id)}&tab=responses`
@@ -3524,7 +3532,7 @@ function buildBatteryNextUrl(labelTxt) {
   const pidParam = pidClean ? `&pid=${encodeURIComponent(pidClean)}` : "";
   if (nextInst === "onet-mini-ip-es-1.0") {
     const dirVoc = (typeof DIRECT_MODE !== "undefined" && DIRECT_MODE) ? "&directo=1" : "";
-    return `../orientacion-vocacional/?estudio=${encodeURIComponent(nextCode)}${pidParam}${dirVoc}`;
+    return `../test-orientacion-vocacional/?estudio=${encodeURIComponent(nextCode)}${pidParam}${dirVoc}`;
   }
   const modeMap = {
     "phq9-es-1.0": "phq9",
@@ -3567,7 +3575,7 @@ function renderThanksReceipt(done) {
       <div style="font-size:0.78rem;font-weight:600;color:#0F766E;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.35rem;">Evaluación enviada</div>
       <h2 style="font-size:1.5rem;margin:0 0 0.45rem;color:var(--ink);">¡Gracias por participar!</h2>
       <p style="color:var(--muted);font-size:0.9rem;margin:0 0 1rem;">Tus respuestas fueron registradas correctamente de forma anónima para <strong>${esc(titleTxt)}</strong>${instTxt ? " · " + esc(instTxt) : ""}. Quien coordina esta evaluación recibirá tu protocolo directamente en su panel.</p>
-      <div style="font-size:0.78rem;color:var(--muted);">Código verificable de confirmación (sin puntajes — puedes enviar captura si te lo piden):</div>
+      <div style="font-size:0.78rem;color:var(--muted);">Código verificable de confirmación (sin puntajes: puedes enviar captura si te lo piden):</div>
       <div class="receipt-code">${esc(code)}</div>
       <div style="font-size:0.8rem;color:var(--muted);margin-bottom:1.1rem;">Estudio: <strong>${esc(STUDY_CODE)}</strong> · Participante: <strong>${esc(labelTxt)}</strong> · ${esc(nowTxt)}</div>
       ${buildBatteryNextUrl(labelTxt) ? `
@@ -3748,7 +3756,6 @@ async function saveSelfToSuite(btn) {
   if (window._savedSelfStudyCode) { location.href = `?panel=${encodeURIComponent(window._savedSelfStudyCode)}`; return; }
   let tok = "";
   try { tok = localStorage.getItem("bivec:session") || ""; } catch(e) {}
-  if (!tok) { location.href = `${SUITE_URL_BASE}?mode=register`; return; }
   const resp120 = answers.map(v => (v >= 1 && v <= 5) ? String(v) : "").join("");
   if (resp120.length !== 120) { showToast("No se encontraron las 120 respuestas.", true); return; }
   if (btn) { btn.disabled = true; btn.innerHTML = "<span>Guardando...</span>"; }
@@ -3757,9 +3764,11 @@ async function saveSelfToSuite(btn) {
     const rnd = Math.random().toString(36).slice(2, 6).toUpperCase();
     const slug = rawLbl.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 18).toUpperCase() || "AUTO";
     const code = `IND-${slug}-${rnd}`;
+    const stHeaders = { "Content-Type": "application/json" };
+    if (tok) stHeaders["Authorization"] = `Bearer ${tok}`;
     const stRes = await fetch(`${API_BASE}/api/studies`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", "Authorization": `Bearer ${tok}` },
+      headers: stHeaders,
       body: JSON.stringify({ code, title: rawLbl, institution: (lastReportData?.clinic || "").trim(), purpose: "clinica", show_results: true })
     });
     const stData = await stRes.json().catch(() => ({}));
@@ -3801,6 +3810,7 @@ async function saveSelfToSuite(btn) {
     if (!subRes.ok) throw new Error("Se creó el registro pero no se pudieron subir las respuestas.");
     window._savedSelfStudyCode = stData.code;
     try { sessionStorage.removeItem("bivec:me_cache_v1"); } catch(e) {}
+    if (!tok && stData.admin_key) { saveGuestStudy({ code: stData.code, title: rawLbl, adminKey: stData.admin_key }); location.href = `${SUITE_URL_BASE}?mode=register&claim=${encodeURIComponent(stData.code)}#key=${encodeURIComponent(stData.admin_key)}`; return; }
     if (btn) {
       const a = document.createElement("a");
       a.className = "save-acct-btn saved";
@@ -4542,7 +4552,7 @@ async function downloadExcel() {
     const ws1 = wb.addWorksheet("Informe_Dominios");
     ws1.columns = [{width:28},{width:14},{width:11},{width:14},{width:12},{width:12},{width:13},{width:58}];
     ws1.mergeCells("A1:H1");
-    ws1.getCell("A1").value = clinic ? `${clinic.toUpperCase()} — INFORME BIG FIVE (BF-ES)` : "INFORME PSICOMÉTRICO — TEST BIG FIVE (BF-ES · IPIP-NEO-120)";
+    ws1.getCell("A1").value = clinic ? `${clinic.toUpperCase()}: INFORME BIG FIVE (BF-ES)` : "INFORME PSICOMÉTRICO: TEST BIG FIVE (BF-ES · IPIP-NEO-120)";
     ws1.getCell("A1").font = { name:"Calibri", size:13, bold:true, color:{argb:"FFFFFFFF"} };
     ws1.getCell("A1").fill = navyFill;
     ws1.getCell("A1").alignment = { vertical:"middle", horizontal:"left", indent:1 };
@@ -4853,7 +4863,7 @@ async function loadEvaluatorPanel(opts) {
   if (!PANEL_KEY) {
     show("view-panel");
     el.innerHTML = `
-      <div class="rep-banner"><div><h2 class="rep-h1">Panel de evaluación — ${esc(PANEL_CODE)}</h2><p class="rep-sub">Introduce tu código de acceso o inicia sesión en Mi cuenta para ver los resultados.</p></div></div>
+      <div class="rep-banner"><div><h2 class="rep-h1">Panel de evaluación: ${esc(PANEL_CODE)}</h2><p class="rep-sub">Introduce tu código de acceso o inicia sesión en Mi cuenta para ver los resultados.</p></div></div>
       <div class="field" style="max-width:460px;">
         <label for="manualKeyInput">Código de acceso</label>
         <input id="manualKeyInput" type="password" placeholder="Pega aquí tu código de acceso">
@@ -4970,7 +4980,7 @@ async function loadEvaluatorPanel(opts) {
       const indBat = data.battery || null;
       const indPartnerCode = indBat ? (indBat.partner_code || indBat.partner_study_code || "") : "";
       const indIsVoc = indBat && indBat.partner_instrument_id === "onet-mini-ip-es-1.0";
-      const indPBase = indIsVoc ? "../orientacion-vocacional/" : "../test-phq-gad-es/";
+      const indPBase = indIsVoc ? "../test-orientacion-vocacional/" : "../test-phq-gad-es/";
       const indPLbl = indIsVoc ? "Orientación Vocacional" : "Depresión y Ansiedad";
       const waIndUrl = `https://wa.me/?text=${encodeURIComponent(`Hola, te comparto tu enlace para completar la evaluación ${indPartnerCode ? `Big Five + ${indPLbl}` : "Big Five (BF-ES)"}: ${partUrl}`)}`;
       const directIndUrl = `${partUrl}&directo=1`;
@@ -5028,7 +5038,7 @@ async function loadEvaluatorPanel(opts) {
     const batPartnerTotal = bat ? Number(bat.partner_total_n ?? bat.partner_n ?? 0) : 0;
     const batIsStage2 = bat?.role === "stage2";
     const batIsVoc = bat && bat.partner_instrument_id === "onet-mini-ip-es-1.0";
-    const batPBase = batIsVoc ? "../orientacion-vocacional/" : "../test-phq-gad-es/";
+    const batPBase = batIsVoc ? "../test-orientacion-vocacional/" : "../test-phq-gad-es/";
     const batPLbl = batIsVoc ? "Orientación Vocacional" : "Depresión / Ansiedad";
     const batSwitcherHtml = batPartnerCode
       ? `<div class="bat-stage-bar">
@@ -5589,8 +5599,8 @@ async function downloadGroupPDF(btn, mode) {
       alternateRowStyles: { fillColor: SOFT },
       head: [["Macrodominio", "Media T", "DE", "Rango (Mín–Máx)", "% Bajo (<45)", "% Prom. (45–55)", "% Alto (>55)"]],
       body: domStats.map(d => [
-        `${d.name} (${d.code})`, d.mean.toFixed(1), isSingle ? "—" : d.sd.toFixed(1),
-        isSingle ? "—" : `${d.min.toFixed(0)} – ${d.max.toFixed(0)}`, `${d.pLo} %`, `${d.pMid} %`, `${d.pHi} %`
+        `${d.name} (${d.code})`, d.mean.toFixed(1), isSingle ? "--" : d.sd.toFixed(1),
+        isSingle ? "--" : `${d.min.toFixed(0)} – ${d.max.toFixed(0)}`, `${d.pLo} %`, `${d.pMid} %`, `${d.pHi} %`
       ])
     });
 
@@ -5958,7 +5968,7 @@ async function downloadGroupIndividualZip(btn) {
     if (!isPro && rows.length > 5) {
       const upUrl = `https://somosbivec.com/instituciones/?plan=evento_pro&estudio=${encodeURIComponent(PANEL_CODE)}#planes`;
       zip.file("LEEME_AMPLIAR_CUPO_PRO.txt",
-        `BIVEC Open Lab — Muestra gratuita de PDFs individuales BF-ES\r\n` +
+        `BIVEC Open Lab: Muestra gratuita de PDFs individuales BF-ES\r\n` +
         `Estudio: ${PANEL_CODE}\r\n` +
         `Este archivo ZIP incluye los primeros 5 informes PDF individuales de ${rows.length} respuestas totales.\r\n` +
         `Para habilitar la descarga masiva ZIP completa (y ampliar el cupo hasta 500 respuestas) con Pase de Estudio ($29 pago único):\r\n` +
@@ -6317,7 +6327,7 @@ async function downloadGroupExcel(btn, shareMode, onlyValid) {
     ws1.columns = [{width:26},{width:18},{width:14},{width:14},{width:14},{width:14},{width:14},{width:14},{width:36}];
     ws1.mergeCells("A1:I1");
     const headerOrg = (data.study.institution || "").trim() || "BIVEC Open Lab";
-    ws1.getCell("A1").value = `${headerOrg.toUpperCase()} — BASE GRUPAL TEST BIG FIVE (BF-ES · ${data.study.code}${onlyValid ? " · SOLO VÁLIDAS" : ""})`;
+    ws1.getCell("A1").value = `${headerOrg.toUpperCase()}: BASE GRUPAL TEST BIG FIVE (BF-ES · ${data.study.code}${onlyValid ? " · SOLO VÁLIDAS" : ""})`;
     ws1.getCell("A1").font = { name:"Calibri", size:13, bold:true, color:{argb:"FFFFFFFF"} };
     ws1.getCell("A1").fill = navyFill;
     ws1.getRow(1).height = 28;
@@ -6430,7 +6440,7 @@ async function downloadGroupExcel(btn, shareMode, onlyValid) {
       ["Marco ético y legal aplicado", caXls.legal_framework || "Declaración de Helsinki · Pautas CIOMS / OMS · Anonimización por diseño (0 PII)"],
       ["Código comité de ética (CEISH/IRB)", caXls.ceish_ref || data.study.ceish_ref || "No especificado"],
       ["Cobertura de consentimiento", `${caXls.consented_n ?? data.rows.length} / ${data.rows.length} protocolos con aceptación electrónica previa al Ítem 1`],
-      ["Sello criptográfico verificable", caXls.verify_seal || "—"],
+      ["Sello criptográfico verificable", caXls.verify_seal || "--"],
       ["Enlace público de verificación (0 PII)", caXls.verify_url || ""],
       ["Verificación perpetua offline (ES256)", caXls.offline_verify_url || "https://somosbivec.com/v/"],
       ["Total de protocolos recibidos", data.rows.length],
