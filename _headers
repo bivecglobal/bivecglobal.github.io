@@ -11,8 +11,16 @@ https://:branch.:project.pages.dev/*
   Referrer-Policy: strict-origin-when-cross-origin
   Cache-Control: public, max-age=0, must-revalidate
 
-# Caché optimizado para imágenes y recursos compartidos
-/img/*
+# Caché optimizado para imágenes en cualquier subcarpeta (7 días) y recursos compartidos
+/*.webp
+  ! Cache-Control
+  Cache-Control: public, max-age=604800
+
+/*.png
+  ! Cache-Control
+  Cache-Control: public, max-age=604800
+
+/*.svg
   ! Cache-Control
   Cache-Control: public, max-age=604800
 
