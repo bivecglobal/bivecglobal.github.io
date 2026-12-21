@@ -164,9 +164,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u3" />
-  <script src="/shared/bivec-chrome.js?v=20261221u3" defer></script>
-  <script src="/shared/bivec-docx-apa7.js?v=20261221u3" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u6" />
+  <script src="/shared/bivec-chrome.js?v=20261221u6" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261221u6" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -242,6 +242,9 @@
     .cross-card:hover { border-color:var(--brand); background:#fff; }
     .cross-card strong { display:block; font-size:0.87rem; color:var(--brand); margin-bottom:0.2rem; }
     .cross-card span { display:block; font-size:0.79rem; color:var(--muted); line-height:1.45; }
+    .empty-ready { background:var(--subtle); border:1.5px dashed var(--line-strong); border-radius:14px; padding:1.8rem 1.35rem; text-align:center; }
+    .empty-ready strong { display:block; font-size:1rem; font-weight:700; color:var(--ink); margin-bottom:0.35rem; }
+    .empty-ready p { margin:0 auto 1rem; font-size:0.87rem; color:var(--muted); max-width:42ch; line-height:1.54; }
     @media (max-width:860px) { .grid-2{grid-template-columns:minmax(0,1fr)} .kpi-grid { grid-template-columns:repeat(2, 1fr); } .cross-grid { grid-template-columns:1fr; } }
   </style>
 </head>
@@ -259,6 +262,10 @@
             <a class="bvc-dd-a" href="/evaluacion/"><strong>Ver catálogo completo</strong><span>Comparativa, modalidades y acceso directo</span></a>
             <a class="bvc-dd-a" href="/big-five/"><strong>Test Big Five (BF-ES)</strong><span>Personalidad · 120 ítems · 30 facetas</span></a>
             <a class="bvc-dd-a" href="/phq-gad/"><strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong><span>Tamizaje clínico combinado · 16 ítems · RCI</span></a>
+            <a class="bvc-dd-a" href="/orientacion-vocacional/">
+              <strong>Orientación Vocacional (Holland)</strong>
+              <span>30/60 ítems O*NET · 22 países · Word con gráficos</span>
+            </a>
             <a class="bvc-dd-a" href="/phq-9/"><strong>Test PHQ-9 (Depresión)</strong><span>9 ítems · baremos en español</span></a>
             <a class="bvc-dd-a" href="/gad-7/"><strong>Test GAD-7 (Ansiedad)</strong><span>7 ítems · severidad y seguimiento</span></a>
           </div>
@@ -319,6 +326,7 @@
         <a class="bvc-mob-a" href="/evaluacion/">Catálogo completo</a>
         <a class="bvc-mob-a" href="/big-five/">Test Big Five (BF-ES)</a>
         <a class="bvc-mob-a" href="/phq-gad/">Depresión y Ansiedad (PHQ-9 / GAD-7)</a>
+        <a class="bvc-mob-a" href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
       </div>
     </details>
     <details class="bvc-mob-acc" name="bvc-mob">
@@ -328,8 +336,6 @@
         <a class="bvc-mob-a" href="/herramientas/tamano-muestral-tesis/">Tamaño de muestra (APA 7)</a>
         <a class="bvc-mob-a" href="/herramientas/v-de-aiken/">V de Aiken (Jueces · IC 95 %)</a>
         <a class="bvc-mob-a" href="/herramientas/alfa-cronbach-omega/">Alfa de Cronbach y Omega</a>
-        <a class="bvc-mob-a" href="/herramientas/generador-baremos-percentiles/">Generador de Baremos y Percentiles</a>
-        <a class="bvc-mob-a" href="/herramientas/consentimiento-informado-tesis/">Consentimiento Informado (Word/PDF)</a>
         <a class="bvc-mob-a is-active" aria-current="page" href="/herramientas/generador-baremos-percentiles/">Generador de Baremos y Percentiles</a>
         <a class="bvc-mob-a" href="/herramientas/consentimiento-informado-tesis/">Consentimiento Informado (Word/PDF)</a>
         <a class="bvc-mob-a" href="/herramientas/calculadora-rci-cambio-clinico/">Cambio Fiable (RCI clínico)</a>
@@ -354,115 +360,83 @@
 <!-- BIVEC:HEADER:END -->
 
 <main>
-  <nav class="bvc-crumb" aria-label="Ruta de navegación"><a href="/herramientas/">← Herramientas gratis</a><span aria-hidden="true">/</span><span aria-current="page">Generador de Baremos y Percentiles</span></nav>
-  <span class="eyebrow">Baremo local para tesis · Percentiles, Z, T, Estaninos y Stanones · 0 PII</span>
-  <h1>Generador Online de Baremos y Percentiles para Tesis, TFG y TFM</h1>
-  <div class="byline">
-    <span>Elaborado por <a href="/nosotros/" style="color:#0F172A;font-weight:700;text-decoration:underline;text-underline-offset:2px;">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer">ORCID 0009-0001-3526-946X</a> · BIVEC Open Lab)</span>
-    <span aria-hidden="true">·</span>
-    <time datetime="2026-12-20">Actualizado: 20 dic 2026</time>
-  </div>
-  <p class="lead">Pega la columna de puntajes totales de tu encuesta desde Excel, Google Sheets o SPSS y obtén al instante tus <strong>rangos de niveles (Bajo / Medio / Alto o 5 categorías)</strong>, la tabla completa de <strong>Percentiles, Puntuaciones Z, Puntuaciones T (M = 50, DE = 10) y Estaninos (1–9)</strong>, el diagnóstico de normalidad y la exportación lista en CSV y formato APA 7 — válido para tesis, TFG, TFM y trabajos de grado en <strong>Psicología, Enfermería, Medicina, Educación y Administración</strong>.</p>
-  <div class="one-liner"><strong>En 1 frase:</strong> Convierte los puntajes crudos de tu escala o cuestionario en un baremo formal listo para tu capítulo de Resultados (y descarga tu base caso por caso ya clasificada para SPSS).</div>
+  <nav class="bvc-crumb" aria-label="Ruta de navegación"><a href="/herramientas/">← Herramientas gratis</a><span aria-hidden="true">/</span><span aria-current="page">Baremos y niveles</span></nav>
+  <h1>Generador de Baremos y Niveles (Bajo, Medio y Alto)</h1>
+  <p class="lead" style="margin:0 0 1.25rem;">Pega la columna de puntajes totales de tu encuesta desde Excel para crear tus rangos interpretativos y descargar tu tabla en Word y tu base clasificada.</p>
 
   <div class="grid-2">
     <section class="card" aria-label="Entrada de puntajes para baremar">
-      <h2>1. Pega los puntajes totales desde Excel</h2>
+      <h2>1. Pega tu columna de puntajes totales</h2>
 
       <div class="field">
-        <label for="bVarName">Nombre de la variable o escala</label>
-        <input id="bVarName" type="text" value="Clima Organizacional (Puntaje total)" oninput="calcNorms()" />
+        <label for="bVarName">Nombre de tu encuesta o variable (opcional)</label>
+        <input id="bVarName" type="text" placeholder="Ej. Clima Organizacional" oninput="calcNorms()" />
       </div>
 
       <div class="field" style="margin-bottom:0.65rem;">
-        <label>Método de categorización de niveles</label>
+        <label>¿En cuántos niveles quieres clasificar?</label>
         <div class="preset-pills" id="bMethodPills">
-          <button type="button" class="preset-pill active" onclick="setNormMethod('terciles',this)">Percentiles (Bajo / Medio / Alto)</button>
-          <button type="button" class="preset-pill" onclick="setNormMethod('stanones',this)">Stanones (M ± 0,75 DE)</button>
-          <button type="button" class="preset-pill" onclick="setNormMethod('five',this)">5 niveles (P10·P25·P75·P90)</button>
+          <button type="button" class="preset-pill active" onclick="setNormMethod('terciles',this)">3 niveles (Percentiles)</button>
+          <button type="button" class="preset-pill" onclick="setNormMethod('stanones',this)">3 niveles (Stanones)</button>
+          <button type="button" class="preset-pill" onclick="setNormMethod('five',this)">5 niveles (Muy bajo a Muy alto)</button>
         </div>
       </div>
 
       <div class="field">
-        <label for="bScores">Columna de puntajes (1 participante por fila, o separados por comas)</label>
-        <div class="mini-guide"><strong>Formato:</strong> copia la columna <code>Total</code> de Excel/SPSS y pégala aquí. Si la primera fila tiene título (p. ej., <code>Puntaje</code>), se omite automáticamente.</div>
-        <textarea id="bScores" oninput="calcNorms()" spellcheck="false">Puntaje_Total
-42
-45
-48
-50
-51
-53
-54
-55
-56
-56
-57
-58
-58
-59
-60
-60
-61
-62
-62
-63
-64
-64
-65
-66
-67
-68
-70
-72
-75
-79</textarea>
+        <div class="mini-guide">Copia la columna <code>Total</code> de Excel y pégala aquí (1 puntaje por fila).</div>
+        <textarea id="bScores" oninput="calcNorms()" spellcheck="false" placeholder="Copia tu columna de puntajes en Excel y pégala aquí. Ejemplo:&#10;Puntaje_Total&#10;42&#10;48&#10;55&#10;61&#10;68"></textarea>
       </div>
 
       <div class="btn-row">
-        <button type="button" class="btn btn-soft" onclick="bvcPasteTo('bScores', calcNorms, showBStatus)">Pegar desde Excel</button>
-        <button type="button" class="btn btn-soft" onclick="loadNormSample()">Cargar muestra de ejemplo (n = 30)</button>
+        <button type="button" class="btn" onclick="bvcPasteTo('bScores', calcNorms, showBStatus)">Pegar desde Excel</button>
+        <button type="button" class="btn btn-soft" onclick="loadNormSample()">Probar con un ejemplo</button>
         <button type="button" class="btn btn-soft" onclick="document.getElementById('bScores').value='';calcNorms()">Limpiar</button>
       </div>
     </section>
 
     <section class="card" aria-label="Resultados de baremos y percentiles">
-      <h2>2. Baremos, cortes de nivel y exportación</h2>
-
-      <div class="kpi-grid">
-        <div class="kpi"><span>Muestra (n)</span><strong id="kN">—</strong></div>
-        <div class="kpi"><span>Media (DE)</span><strong id="kMean">—</strong></div>
-        <div class="kpi"><span>Mediana (RIC)</span><strong id="kMed">—</strong></div>
-        <div class="kpi"><span>Asimetría (g₁)</span><strong id="kSkew">—</strong></div>
+      <h2>2. Tus niveles, baremo y archivos listos</h2>
+      <div id="emptyReady" class="empty-ready">
+        <strong>Tus baremos aparecerán aquí al instante</strong>
+        <p>Copia la columna de puntajes totales en Excel y pulsa <strong>Pegar desde Excel</strong>, o mira un ejemplo con 30 personas.</p>
+        <button type="button" class="btn btn-soft" onclick="loadNormSample()">Ver un ejemplo ahora →</button>
       </div>
 
-      <div id="distNote" class="dist-note dist-ok"></div>
+      <div id="resWrap" style="display:none;">
+        <div class="kpi-grid">
+          <div class="kpi"><span>Personas (n)</span><strong id="kN">—</strong></div>
+          <div class="kpi"><span>Promedio (DE)</span><strong id="kMean">—</strong></div>
+          <div class="kpi"><span>Mediana (RIC)</span><strong id="kMed">—</strong></div>
+          <div class="kpi"><span>Asimetría</span><strong id="kSkew">—</strong></div>
+        </div>
 
-      <div class="tbl-wrap" style="max-height:200px;">
-        <table>
-          <caption>Tabla 1. Puntos de corte y distribución de niveles en tu muestra</caption>
-          <thead><tr><th scope="col">Nivel</th><th scope="col">Rango de puntaje</th><th scope="col">Frecuencia (n)</th><th scope="col">Porcentaje (%)</th></tr></thead>
-          <tbody id="cutBody"></tbody>
-        </table>
-      </div>
+        <div id="distNote" class="dist-note dist-ok"></div>
 
-      <div class="tbl-wrap">
-        <table>
-          <caption>Tabla 2. Baremo completo por puntaje directo (Percentil, Z, T y Estanino)</caption>
-          <thead><tr><th scope="col">Puntaje (X)</th><th scope="col">Percentil (Pc)</th><th scope="col">Z</th><th scope="col">T (50+10z)</th><th scope="col">Estanino</th><th scope="col">Nivel</th></tr></thead>
-          <tbody id="normBody"></tbody>
-        </table>
-      </div>
+        <div class="tbl-wrap" style="max-height:200px;">
+          <table>
+            <caption>Tabla 1. Rangos de cada nivel y cantidad de personas</caption>
+            <thead><tr><th scope="col">Nivel</th><th scope="col">Rango de puntaje</th><th scope="col">Personas (n)</th><th scope="col">Porcentaje (%)</th></tr></thead>
+            <tbody id="cutBody"></tbody>
+          </table>
+        </div>
 
-      <div id="apaNormOut" class="apa-box"></div>
+        <div class="tbl-wrap">
+          <table>
+            <caption>Tabla 2. Equivalencia completa por cada puntaje (Percentil, Z, T y Estanino)</caption>
+            <thead><tr><th scope="col">Puntaje</th><th scope="col">Percentil</th><th scope="col">Z</th><th scope="col">T</th><th scope="col">Estanino</th><th scope="col">Nivel</th></tr></thead>
+            <tbody id="normBody"></tbody>
+          </table>
+        </div>
 
-      <div class="btn-row">
-        <button type="button" class="btn" onclick="downloadNormDocx()">Descargar Word APA 7 (.docx) ↓</button>
-        <button type="button" class="btn btn-soft" onclick="copyNormApa(this)">Copiar texto APA 7</button>
-        <button type="button" class="btn btn-soft" onclick="copyNormTsv(this)">Copiar baremo (Word/Excel)</button>
-        <button type="button" class="btn btn-soft" onclick="downloadNormTableCsv()">Descargar baremo (.csv) ↓</button>
-        <button type="button" class="btn btn-soft" onclick="downloadScoredCasesCsv()">Descargar casos clasificados (.csv) ↓</button>
-        <span id="bStatus" class="st-msg" role="status"></span>
+        <div id="apaNormOut" class="apa-box"></div>
+
+        <div class="btn-row">
+          <button type="button" class="btn" onclick="downloadNormDocx()">Descargar en Word (.docx) ↓</button>
+          <button type="button" class="btn btn-soft" onclick="downloadScoredCasesCsv()">Descargar personas clasificadas (.csv) ↓</button>
+          <button type="button" class="btn btn-soft" onclick="copyNormApa(this)">Copiar texto APA 7</button>
+          <button type="button" class="btn btn-soft" onclick="copyNormTsv(this)">Copiar tabla</button>
+          <span id="bStatus" class="st-msg" role="status"></span>
+        </div>
       </div>
     </section>
   </div>
@@ -517,6 +491,9 @@
       <a class="cross-card" href="/herramientas/v-de-aiken/"><strong>V de Aiken + Ficha Word jueces</strong><span>Valida el contenido de tus ítems con IC 95 % y tabla APA 7.</span></a>
       <a class="cross-card" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento Informado (Word/PDF)</strong><span>Genera tu acta ética CEISH/CIEI/IRB por país en 60 segundos.</span></a>
     </div>
+    <div class="byline" style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--line);">
+      <span>Autoría metodológica: <a href="/nosotros/">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer">ORCID 0009-0001-3526-946X</a> · BIVEC Open Lab)</span>
+    </div>
   </article>
 </main>
 
@@ -526,7 +503,7 @@
     <div class="bvc-ftr-grid">
       <div class="bvc-ftr-about">
         <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio"><span class="bvc-brand-p">BIVEC</span><span class="bvc-brand-a">Open Lab</span></a>
-        <p>Psicometría abierta, validada y privada en español para Latinoamérica y España.</p>
+        <p>Psicometría abierta, validada y privada en español para 22 países (Latinoamérica, España y Estados Unidos).</p>
         <a class="bvc-ftr-mail" href="mailto:somosbivec@gmail.com">somosbivec@gmail.com</a>
       </div>
       <div class="bvc-ftr-col">
@@ -534,6 +511,7 @@
         <a href="/evaluacion/">Catálogo de tests</a>
         <a href="/big-five/">Big Five (BF-ES)</a>
         <a href="/phq-gad/">PHQ-9 y GAD-7</a>
+        <a href="/orientacion-vocacional/">Orientación Vocacional</a>
         <a href="/phq-9/">Test PHQ-9 (Depresión)</a>
         <a href="/gad-7/">Test GAD-7 (Ansiedad)</a>
       </div>
@@ -760,7 +738,18 @@ function computeNormsCore(vals, method) {
 }
 
 function calcNorms() {
-  var vals = parseScores(document.getElementById("bScores").value);
+  var rawScores = document.getElementById("bScores").value || "";
+  var emptyEl = document.getElementById("emptyReady");
+  var wrapEl = document.getElementById("resWrap");
+  if (!rawScores.trim()) {
+    if (emptyEl) emptyEl.style.display = "block";
+    if (wrapEl) wrapEl.style.display = "none";
+    _lastNormState = null;
+    return;
+  }
+  if (emptyEl) emptyEl.style.display = "none";
+  if (wrapEl) wrapEl.style.display = "block";
+  var vals = parseScores(rawScores);
   var varName = (document.getElementById("bVarName").value || "").trim() || "la escala evaluada";
   if (vals.length < 5) {
     document.getElementById("kN").textContent = String(vals.length);

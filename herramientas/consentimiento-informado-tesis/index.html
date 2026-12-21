@@ -164,8 +164,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u3" />
-  <script src="/shared/bivec-chrome.js?v=20261221u3" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u6" />
+  <script src="/shared/bivec-chrome.js?v=20261221u6" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -229,6 +229,9 @@
     .cross-card:hover { border-color:var(--brand); background:#fff; }
     .cross-card strong { display:block; font-size:0.87rem; color:var(--brand); margin-bottom:0.2rem; }
     .cross-card span { display:block; font-size:0.79rem; color:var(--muted); line-height:1.45; }
+    .adv-opt { border:1px solid var(--line); border-radius:10px; padding:0.65rem 0.85rem; margin:0.35rem 0 0.9rem; background:#F8FAFC; }
+    .adv-opt summary { font-size:0.81rem; font-weight:600; color:var(--brand); cursor:pointer; }
+    .adv-opt[open] summary { margin-bottom:0.75rem; }
     @media (max-width:860px) { .grid-2 { grid-template-columns:1fr; } .row-2 { grid-template-columns:1fr; } .cross-grid { grid-template-columns:1fr; } }
   </style>
 </head>
@@ -249,6 +252,10 @@
             <a class="bvc-dd-a" href="/evaluacion/"><strong>Ver catálogo completo</strong><span>Comparativa, modalidades y acceso directo</span></a>
             <a class="bvc-dd-a" href="/big-five/"><strong>Test Big Five (BF-ES)</strong><span>Personalidad · 120 ítems · 30 facetas</span></a>
             <a class="bvc-dd-a" href="/phq-gad/"><strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong><span>Tamizaje clínico combinado · 16 ítems · RCI</span></a>
+            <a class="bvc-dd-a" href="/orientacion-vocacional/">
+              <strong>Orientación Vocacional (Holland)</strong>
+              <span>30/60 ítems O*NET · 22 países · Word con gráficos</span>
+            </a>
             <a class="bvc-dd-a" href="/phq-9/"><strong>Test PHQ-9 (Depresión)</strong><span>9 ítems · baremos en español</span></a>
             <a class="bvc-dd-a" href="/gad-7/"><strong>Test GAD-7 (Ansiedad)</strong><span>7 ítems · severidad y seguimiento</span></a>
           </div>
@@ -309,6 +316,7 @@
         <a class="bvc-mob-a" href="/evaluacion/">Catálogo completo</a>
         <a class="bvc-mob-a" href="/big-five/">Test Big Five (BF-ES)</a>
         <a class="bvc-mob-a" href="/phq-gad/">Depresión y Ansiedad (PHQ-9 / GAD-7)</a>
+        <a class="bvc-mob-a" href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
       </div>
     </details>
     <details class="bvc-mob-acc" name="bvc-mob">
@@ -342,24 +350,17 @@
 <!-- BIVEC:HEADER:END -->
 
 <main>
-  <nav class="bvc-crumb" aria-label="Ruta de navegación"><a href="/herramientas/">← Herramientas gratis</a><span aria-hidden="true">/</span><span aria-current="page">Consentimiento Informado (22 países)</span></nav>
-  <span class="eyebrow">Ética CEISH · CIEI · IRB · Todas las carreras · 100 % en tu navegador (0 PII)</span>
-  <h1>Generador de Consentimiento Informado para Tesis, TFG y TFM (Word y PDF)</h1>
-  <div class="byline">
-    <span>Elaborado por <a href="/nosotros/" style="color:#0F172A;font-weight:700;text-decoration:underline;text-underline-offset:2px;">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer">ORCID 0009-0001-3526-946X</a> · BIVEC Open Lab)</span>
-    <span aria-hidden="true">·</span>
-    <time datetime="2026-12-20">Actualizado: 20 dic 2026</time>
-  </div>
-  <p class="lead">Redacta en 60 segundos tu <strong>consentimiento informado listo para comités de ética (CEISH, CIEI, IRB)</strong> adaptado a la ley de protección de datos de tu país y a tu carrera (Psicología, Enfermería, Medicina, Educación, Trabajo Social, Administración o Ciencias Sociales). Descárgalo gratis en <strong>Word editable (.docx)</strong> o imprímelo en <strong>PDF A4</strong> — sin subir ningún dato personal.</p>
-  <div class="one-liner"><strong>En 1 frase:</strong> Elige tu país, modalidad y datos de tu tesis o TFG para generar al instante el consentimiento informado legalmente redactado + el párrafo ético APA 7 para tu Capítulo III.</div>
+  <nav class="bvc-crumb" aria-label="Ruta de navegación"><a href="/herramientas/">← Herramientas gratis</a><span aria-hidden="true">/</span><span aria-current="page">Consentimiento informado</span></nav>
+  <h1>Generador de Consentimiento Informado en Word y PDF</h1>
+  <p class="lead" style="margin:0 0 1.25rem;">Elige tu país y escribe el título de tu estudio para descargar tu carta ética lista en Word editable (.docx) o PDF A4.</p>
 
   <div class="grid-2">
     <section class="card" aria-label="Configuración del consentimiento informado">
-      <h2>1. Configura tu estudio y país</h2>
+      <h2>1. Datos básicos de tu estudio</h2>
 
       <div class="row-2">
         <div class="field">
-          <label for="cCountry">País / Marco legal de datos</label>
+          <label for="cCountry">País del estudio</label>
           <select id="cCountry" onchange="renderConsent()">
             <option value="INT">Internacional / Multi-país (Helsinki / CIOMS)</option>
             <option value="AR">Argentina (Ley N.° 25.326 · CEI)</option>
@@ -386,90 +387,92 @@
           </select>
         </div>
         <div class="field">
-          <label for="cCareer">Área / Carrera académica</label>
-          <select id="cCareer" onchange="renderConsent()">
-            <option value="psico">Psicología / Salud Mental</option>
-            <option value="salud">Enfermería / Medicina / Ciencias de la Salud</option>
-            <option value="edu">Educación / Pedagogía</option>
-            <option value="admin">Administración / RR.HH. / Marketing</option>
-            <option value="social">Trabajo Social / Ciencias Sociales</option>
-            <option value="otra">Otra carrera universitaria</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="row-2">
-        <div class="field">
-          <label for="cModality">Modalidad y tipo de participantes</label>
+          <label for="cModality">¿A quién y cómo vas a evaluar?</label>
           <select id="cModality" onchange="renderConsent()">
-            <option value="anon_web">Encuesta online anónima (0 PII · Adultos ≥ 18)</option>
-            <option value="conf_code">Confidencial con código / entrevista (Adultos ≥ 18)</option>
-            <option value="paper">Presencial en papel con firma (Adultos ≥ 18)</option>
-            <option value="minors">Menores de 18 años (Autorización padres + Asentimiento)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="cRisk">Nivel de riesgo / Módulo emocional</label>
-          <select id="cRisk" onchange="renderConsent()">
-            <option value="none">Sin riesgo / Encuesta académica estándar</option>
-            <option value="emotional">Riesgo mínimo con cribado emocional (PHQ-9 / GAD-7 + líneas crisis)</option>
+            <option value="anon_web">Adultos por internet (anónimo)</option>
+            <option value="conf_code">Adultos con código o entrevista</option>
+            <option value="paper">Adultos en papel con firma</option>
+            <option value="minors">Menores de 18 años (padres + menor)</option>
           </select>
         </div>
       </div>
 
       <div class="field">
-        <label for="cTitle">Título de tu tesis, TFG, TFM o trabajo de grado</label>
-        <input id="cTitle" type="text" placeholder="Ej. Relación entre rasgos de personalidad y bienestar emocional en estudiantes universitarios" oninput="renderConsent()" />
+        <label for="cTitle">Título de tu tesis o estudio</label>
+        <input id="cTitle" type="text" placeholder="Ej. Relación entre personalidad y bienestar en estudiantes universitarios" oninput="renderConsent()" />
       </div>
 
       <div class="row-2">
         <div class="field">
-          <label for="cUni">Universidad / Institución y Facultad</label>
-          <input id="cUni" type="text" placeholder="Ej. Facultad de Psicología · Universidad Nacional" oninput="renderConsent()" />
+          <label for="cUni">Universidad o institución</label>
+          <input id="cUni" type="text" placeholder="Ej. Universidad Nacional · Facultad de Psicología" oninput="renderConsent()" />
         </div>
         <div class="field">
-          <label for="cResearcher">Investigador(a) responsable</label>
-          <input id="cResearcher" type="text" placeholder="Ej. Nombre y apellido del tesista" oninput="renderConsent()" />
+          <label for="cResearcher">Tu nombre (investigador/a)</label>
+          <input id="cResearcher" type="text" placeholder="Ej. María Fernanda López" oninput="renderConsent()" />
         </div>
       </div>
 
-      <div class="row-2">
-        <div class="field">
-          <label for="cEmail">Correo institucional de contacto</label>
-          <input id="cEmail" type="email" placeholder="Ej. investigador@universidad.edu" oninput="renderConsent()" />
+      <details class="adv-opt">
+        <summary>Más detalles opcionales (carrera, correo, duración, cuestionarios)</summary>
+        <div class="row-2">
+          <div class="field">
+            <label for="cCareer">Carrera o área</label>
+            <select id="cCareer" onchange="renderConsent()">
+              <option value="psico">Psicología / Salud Mental</option>
+              <option value="salud">Enfermería / Medicina / Salud</option>
+              <option value="edu">Educación / Pedagogía</option>
+              <option value="admin">Administración / RR.HH. / Marketing</option>
+              <option value="social">Trabajo Social / Ciencias Sociales</option>
+              <option value="otra">Otra carrera universitaria</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cEmail">Correo de contacto</label>
+            <input id="cEmail" type="email" placeholder="Ej. investigador@universidad.edu" oninput="renderConsent()" />
+          </div>
         </div>
-        <div class="field">
-          <label for="cDuration">Duración aproximada</label>
-          <input id="cDuration" type="text" value="10 a 15 minutos" oninput="renderConsent()" />
-        </div>
-      </div>
 
-      <div class="field">
-        <label for="cInstruments">Instrumento(s) o cuestionario a aplicar</label>
-        <input id="cInstruments" type="text" placeholder="Ej. Cuestionario Big Five BF-ES (120 ítems) y escala de bienestar" oninput="renderConsent()" />
-      </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="cDuration">Tiempo que toma responder</label>
+            <input id="cDuration" type="text" value="10 a 15 minutos" oninput="renderConsent()" />
+          </div>
+          <div class="field">
+            <label for="cRisk">¿Incluye preguntas emocionales?</label>
+            <select id="cRisk" onchange="renderConsent()">
+              <option value="none">Encuesta estándar (sin riesgo)</option>
+              <option value="emotional">Sí, incluye líneas de ayuda del país</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom:0;">
+          <label for="cInstruments">Nombre del cuestionario o test</label>
+          <input id="cInstruments" type="text" placeholder="Ej. Cuestionario Big Five BF-ES y escala de bienestar" oninput="renderConsent()" />
+        </div>
+      </details>
 
       <div class="btn-row">
-        <button type="button" class="btn btn-soft" onclick="fillExampleConsent()">Rellenar ejemplo rápido</button>
-        <button type="button" class="btn btn-soft" onclick="clearConsent()">Limpiar campos</button>
-        <a class="btn btn-soft" href="../archivos/BIVEC_Plantilla_Consentimiento_Informado_CEISH_Tesis.docx" download style="text-decoration:none;">Plantilla base vacía (.docx) ↓</a>
+        <button type="button" class="btn btn-soft" onclick="fillExampleConsent()">Probar con un ejemplo</button>
+        <button type="button" class="btn btn-soft" onclick="clearConsent()">Limpiar</button>
       </div>
     </section>
 
     <section class="card" aria-label="Vista previa y descarga del consentimiento informado">
-      <h2>2. Vista previa y exportación inmediata</h2>
+      <h2>2. Tu documento listo para descargar</h2>
       <div id="cLawBadge" class="law-chip"></div>
 
       <div class="tab-row">
-        <button type="button" class="tab-btn active" data-ctab="doc" onclick="setCTab('doc')">Acta de Consentimiento Informado</button>
-        <button type="button" class="tab-btn" data-ctab="apa" onclick="setCTab('apa')">Párrafo Ética para Tesis (APA 7)</button>
+        <button type="button" class="tab-btn active" data-ctab="doc" onclick="setCTab('doc')">Carta de Consentimiento</button>
+        <button type="button" class="tab-btn" data-ctab="apa" onclick="setCTab('apa')">Párrafo ético para tu tesis (APA 7)</button>
       </div>
 
       <div id="cPreview" class="preview-paper"></div>
 
       <div class="btn-row">
-        <button type="button" class="btn" onclick="downloadCustomDocx()">Descargar Word editable (.docx) ↓</button>
-        <button type="button" class="btn btn-soft" onclick="printConsentPdf()">Imprimir / Guardar PDF A4</button>
+        <button type="button" class="btn" onclick="downloadCustomDocx()">Descargar Word (.docx) ↓</button>
+        <button type="button" class="btn btn-soft" onclick="printConsentPdf()">Guardar PDF A4</button>
         <button type="button" class="btn btn-soft" onclick="copyCurrentConsent(this)">Copiar texto</button>
         <span id="cStatus" class="st-msg" role="status"></span>
       </div>
@@ -537,6 +540,9 @@
       <a class="cross-card" href="/herramientas/v-de-aiken/"><strong>V de Aiken + Ficha Word jueces</strong><span>Descarga la ficha de jueces expertos y calcula el IC 95 % al instante.</span></a>
       <a class="cross-card" href="/herramientas/generador-baremos-percentiles/"><strong>Generador de Baremos y Percentiles</strong><span>Convierte tus puntajes de tesis a percentiles, Z, T, estaninos y niveles.</span></a>
     </div>
+    <div class="byline" style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--line);">
+      <span>Autoría metodológica: <a href="/nosotros/">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer">ORCID 0009-0001-3526-946X</a> · BIVEC Open Lab)</span>
+    </div>
   </article>
 </main>
 
@@ -546,7 +552,7 @@
     <div class="bvc-ftr-grid">
       <div class="bvc-ftr-about">
         <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio"><span class="bvc-brand-p">BIVEC</span><span class="bvc-brand-a">Open Lab</span></a>
-        <p>Psicometría abierta, validada y privada en español para Latinoamérica y España.</p>
+        <p>Psicometría abierta, validada y privada en español para 22 países (Latinoamérica, España y Estados Unidos).</p>
         <a class="bvc-ftr-mail" href="mailto:somosbivec@gmail.com">somosbivec@gmail.com</a>
       </div>
       <div class="bvc-ftr-col">
@@ -554,6 +560,7 @@
         <a href="/evaluacion/">Catálogo de tests</a>
         <a href="/big-five/">Big Five (BF-ES)</a>
         <a href="/phq-gad/">PHQ-9 y GAD-7</a>
+        <a href="/orientacion-vocacional/">Orientación Vocacional</a>
         <a href="/phq-9/">Test PHQ-9 (Depresión)</a>
         <a href="/gad-7/">Test GAD-7 (Ansiedad)</a>
       </div>
@@ -594,7 +601,7 @@
 </footer>
 <!-- BIVEC:FOOTER:END -->
 
-<script src="/shared/bivec-consent-legal.js?v=20261221u3"></script>
+<script src="/shared/bivec-consent-legal.js?v=20261221u6"></script>
 <script>
 var CONSENT_LAWS = {
   EC: { name: "Ecuador", comite: "Comité de Ética de Investigación en Seres Humanos (CEISH)", law: "Ley Orgánica de Protección de Datos Personales (LOPDP, 2021) y lineamientos CEISH del MSP", crisis: "Línea 171 opción 6 (MSP Ecuador) · Emergencias 911" },

@@ -162,8 +162,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u3" />
-  <script src="/shared/bivec-chrome.js?v=20261221u3" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u6" />
+  <script src="/shared/bivec-chrome.js?v=20261221u6" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -236,7 +236,7 @@
     .status-msg { font-size:0.8rem; color:var(--ok); font-weight:600; }
     @media (max-width:760px) { .calc-grid { grid-template-columns:1fr; } .cross-grid { grid-template-columns:1fr; } }
   </style>
-  <script src="/shared/bivec-docx-apa7.js?v=20261221u3" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261221u6" defer></script>
 </head>
 <body data-bvc-tool="1">
 <!-- BIVEC:HEADER:START -->
@@ -264,6 +264,10 @@
             <a class="bvc-dd-a" href="/phq-gad/">
               <strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong>
               <span>Tamizaje clínico combinado · 16 ítems · RCI</span>
+            </a>
+            <a class="bvc-dd-a" href="/orientacion-vocacional/">
+              <strong>Orientación Vocacional (Holland)</strong>
+              <span>30/60 ítems O*NET · 22 países · Word con gráficos</span>
             </a>
             <a class="bvc-dd-a" href="/phq-9/">
               <strong>Test PHQ-9 (Depresión)</strong>
@@ -360,6 +364,7 @@
         <a class="bvc-mob-a" href="/evaluacion/">Catálogo completo</a>
         <a class="bvc-mob-a" href="/big-five/">Test Big Five (BF-ES)</a>
         <a class="bvc-mob-a" href="/phq-gad/">Depresión y Ansiedad (PHQ-9 / GAD-7)</a>
+        <a class="bvc-mob-a" href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
       </div>
     </details>
 
@@ -396,89 +401,81 @@
 <!-- BIVEC:HEADER:END -->
 
 <main>
-  <nav class="bvc-crumb" aria-label="Ruta de navegación"><a href="/herramientas/">← Herramientas gratis</a><span aria-hidden="true">/</span><span aria-current="page">Tamaño de Muestra (Cochran)</span></nav>
-  <span class="eyebrow">Herramienta gratuita · Tesis de todas las carreras · 100 % en tu navegador</span>
-  <h1>Calculadora de tamaño de muestra para tesis (APA 7)</h1>
-  <div class="byline">
-    <span>Elaborado por <a href="/nosotros/" style="color:#0F172A;font-weight:700;text-decoration:underline;text-underline-offset:2px;">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer">ORCID 0009-0001-3526-946X</a> · BIVEC Open Lab)</span>
-    <span aria-hidden="true">·</span>
-    <time datetime="2026-12-18">Actualizado: 18 dic 2026</time>
-  </div>
-  <p class="lead">Calcula cuántos participantes necesitas para tu tesis, TFG, TFM, trabajo de grado, tesina o encuesta en <strong>Psicología, Enfermería, Medicina, Educación, Administración, Marketing o Ciencias Sociales</strong> (fórmula de Cochran y Hernández-Sampieri), ajusta por pérdida muestral y copia el párrafo metodológico listo en normas APA 7.</p>
-  <div class="one-liner"><strong>En 1 frase:</strong> Te dice exactamente a cuántas personas debes encuestar para que los resultados de tu investigación sean representativos y aprobados por tu jurado.</div>
+  <nav class="bvc-crumb" aria-label="Ruta de navegación"><a href="/herramientas/">← Herramientas gratis</a><span aria-hidden="true">/</span><span aria-current="page">Tamaño de muestra</span></nav>
+  <h1>Calculadora de tamaño de muestra para tesis</h1>
+  <p class="lead" style="margin:0 0 1.25rem;">Descubre en 1 clic a cuántas personas debes encuestar y descarga tu tabla y párrafo listos en Word (APA 7).</p>
 
   <div class="calc-grid">
     <section class="card" aria-label="Parámetros muestrales">
-      <h2>1. Configura tu estudio</h2>
+      <h2>1. Datos de tu estudio</h2>
       <div class="field">
-        <label>Tipo de población</label>
+        <label>¿Sabes cuántas personas hay en total en el lugar?</label>
         <div class="pill-row" id="popTypePills">
-          <button type="button" class="pill active" data-v="finite" onclick="setPopType('finite', this)">Población finita (conozco N)</button>
-          <button type="button" class="pill" data-v="infinite" onclick="setPopType('infinite', this)">Población infinita / desconocida</button>
+          <button type="button" class="pill active" data-v="finite" onclick="setPopType('finite', this)">Sí, sé el total</button>
+          <button type="button" class="pill" data-v="infinite" onclick="setPopType('infinite', this)">No lo sé / Es muy grande</button>
         </div>
       </div>
 
       <div class="field" id="fieldPopN">
-        <label for="inN">Tamaño de la población (N)</label>
+        <label for="inN">Total de personas en el lugar (N)</label>
         <input id="inN" type="number" min="10" max="100000000" value="400" oninput="recalc()" />
-        <small>Ej. total de estudiantes de una facultad, pacientes de un hospital o empleados de una empresa.</small>
+        <small>Ejemplo: total de alumnos matriculados, pacientes atendidos o trabajadores de la empresa.</small>
       </div>
 
       <div class="field" style="margin-bottom:0;">
-        <label for="inLoss">Margen extra por respuestas incompletas o pérdida</label>
+        <label for="inLoss">Margen extra por encuestas incompletas (opcional)</label>
         <select id="inLoss" onchange="recalc()">
-          <option value="0" selected>Sin ajuste (0 %)</option>
-          <option value="0.10">+10 % de margen de seguridad</option>
-          <option value="0.15">+15 % recomendado en encuestas online</option>
-          <option value="0.20">+20 % de margen de seguridad</option>
+          <option value="0" selected>Sin margen extra (0 %)</option>
+          <option value="0.10">+10 % recomendado por seguridad</option>
+          <option value="0.15">+15 % recomendado en encuestas por internet</option>
+          <option value="0.20">+20 % de margen extra</option>
         </select>
       </div>
 
       <details class="adv-opt">
-        <summary>Ajustes estadísticos avanzados (95 % confianza · 5 % error · p = 0,50)</summary>
+        <summary>Opciones técnicas (95 % confianza · 5 % margen de error)</summary>
         <div class="field">
-          <label for="inConf">Nivel de confianza (1 − α)</label>
+          <label for="inConf">Nivel de confianza</label>
           <select id="inConf" onchange="recalc()">
             <option value="1.645|90">90 % (Z = 1,645)</option>
-            <option value="1.96|95" selected>95 % (Z = 1,96 · estándar en tesis)</option>
-            <option value="2.576|99">99 % (Z = 2,576 · alta precisión)</option>
+            <option value="1.96|95" selected>95 % (Estándar universitario)</option>
+            <option value="2.576|99">99 % (Alta precisión)</option>
           </select>
         </div>
 
         <div class="field">
-          <label for="inErr">Margen de error máximo aceptable (e)</label>
+          <label for="inErr">Margen de error máximo</label>
           <select id="inErr" onchange="recalc()">
-            <option value="0.03">3 % (alta precisión)</option>
-            <option value="0.05" selected>5 % (estándar universitario)</option>
-            <option value="0.07">7 % (estudio exploratorio)</option>
-            <option value="0.10">10 % (piloto breve)</option>
+            <option value="0.03">3 % (Alta precisión)</option>
+            <option value="0.05" selected>5 % (Estándar universitario)</option>
+            <option value="0.07">7 % (Estudio exploratorio)</option>
+            <option value="0.10">10 % (Piloto breve)</option>
           </select>
         </div>
 
         <div class="field" style="margin-bottom:0;">
           <label for="inP">Proporción esperada (p)</label>
           <select id="inP" onchange="recalc()">
-            <option value="0.5" selected>50 % (p = 0,5 · máxima varianza recomendada)</option>
-            <option value="0.3">30 % (p = 0,3)</option>
-            <option value="0.2">20 % (p = 0,2)</option>
+            <option value="0.5" selected>50 % (Estándar más seguro)</option>
+            <option value="0.3">30 % (p = 0,30)</option>
+            <option value="0.2">20 % (p = 0,20)</option>
           </select>
         </div>
       </details>
     </section>
 
     <section class="card" aria-label="Resultado y redacción APA 7">
-      <h2>2. Resultado y redacción para tu tesis</h2>
+      <h2>2. Personas a encuestar y texto para Word</h2>
       <div class="res-hero">
-        <div class="res-lbl">Tamaño de muestra recomendado</div>
+        <div class="res-lbl">Debes encuestar como mínimo a</div>
         <div id="outN" class="res-num">197</div>
         <div id="outSub" class="res-sub">participantes mínimos (fórmula de Cochran para N = 400)</div>
       </div>
 
       <div id="apaOut" class="apa-box"></div>
       <div class="btn-row">
-        <button type="button" class="btn" onclick="copyApa(this)">Copiar párrafo APA 7</button>
-        <button type="button" class="btn btn-soft" onclick="exportSampleDocx()">Descargar Word APA 7 (.docx) ↓</button>
-        <a class="btn btn-soft" href="/tesis/">Generador APA 7 y referencias →</a>
+        <button type="button" class="btn" onclick="exportSampleDocx()">Descargar en Word (.docx) ↓</button>
+        <button type="button" class="btn btn-soft" onclick="copyApa(this)">Copiar párrafo APA 7</button>
         <span id="copySt" class="status-msg" role="status"></span>
       </div>
 
@@ -559,6 +556,9 @@
       <a class="cross-card" href="/herramientas/v-de-aiken/"><strong>Calculadora V de Aiken (IC 95 %)</strong><span>Valida tus ítems con juicio de expertos y copia tu tabla APA 7.</span></a>
       <a class="cross-card" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega (ω)</strong><span>Verifica la confiabilidad de tu piloto y detecta ítems inversos.</span></a>
       <a class="cross-card" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento Informado (22 países)</strong><span>Genera tu acta ética editable en Word (.docx) y PDF según la ley de tu país.</span></a>
+    </div>
+    <div class="byline" style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--line);">
+      <span>Autoría metodológica: <a href="/nosotros/">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer">ORCID 0009-0001-3526-946X</a> · BIVEC Open Lab)</span>
     </div>
   </article>
 </main>
@@ -708,7 +708,7 @@ function exportSampleDocx() {
           <span class="bvc-brand-p">BIVEC</span>
           <span class="bvc-brand-a">Open Lab</span>
         </a>
-        <p>Psicometría abierta, validada y privada en español para Latinoamérica y España.</p>
+        <p>Psicometría abierta, validada y privada en español para 22 países (Latinoamérica, España y Estados Unidos).</p>
         <a class="bvc-ftr-mail" href="mailto:somosbivec@gmail.com">somosbivec@gmail.com</a>
       </div>
 
@@ -717,6 +717,7 @@ function exportSampleDocx() {
         <a href="/evaluacion/">Catálogo de tests</a>
         <a href="/big-five/">Big Five (BF-ES)</a>
         <a href="/phq-gad/">PHQ-9 y GAD-7</a>
+        <a href="/orientacion-vocacional/">Orientación Vocacional</a>
         <a href="/phq-9/">Test PHQ-9 (Depresión)</a>
         <a href="/gad-7/">Test GAD-7 (Ansiedad)</a>
       </div>

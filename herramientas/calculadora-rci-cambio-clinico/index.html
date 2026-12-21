@@ -162,8 +162,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u3" />
-  <script src="/shared/bivec-chrome.js?v=20261221u3" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u6" />
+  <script src="/shared/bivec-chrome.js?v=20261221u6" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -239,7 +239,7 @@
     .cross-card span { display:block; font-size:0.79rem; color:var(--muted); line-height:1.45; }
     @media (max-width:820px) { .grid-2 { grid-template-columns:1fr; } .cross-grid { grid-template-columns:1fr; } }
   </style>
-  <script src="/shared/bivec-docx-apa7.js?v=20261221u3" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261221u6" defer></script>
 </head>
 <body data-bvc-tool="1">
 <!-- BIVEC:HEADER:START -->
@@ -267,6 +267,10 @@
             <a class="bvc-dd-a" href="/phq-gad/">
               <strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong>
               <span>Tamizaje clínico combinado · 16 ítems · RCI</span>
+            </a>
+            <a class="bvc-dd-a" href="/orientacion-vocacional/">
+              <strong>Orientación Vocacional (Holland)</strong>
+              <span>30/60 ítems O*NET · 22 países · Word con gráficos</span>
             </a>
             <a class="bvc-dd-a" href="/phq-9/">
               <strong>Test PHQ-9 (Depresión)</strong>
@@ -363,6 +367,7 @@
         <a class="bvc-mob-a" href="/evaluacion/">Catálogo completo</a>
         <a class="bvc-mob-a" href="/big-five/">Test Big Five (BF-ES)</a>
         <a class="bvc-mob-a" href="/phq-gad/">Depresión y Ansiedad (PHQ-9 / GAD-7)</a>
+        <a class="bvc-mob-a" href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
       </div>
     </details>
 
@@ -399,62 +404,54 @@
 <!-- BIVEC:HEADER:END -->
 
 <main>
-  <nav class="bvc-crumb" aria-label="Ruta de navegación"><a href="/herramientas/">← Herramientas gratis</a><span aria-hidden="true">/</span><span aria-current="page">Cambio Clínico Fiable (RCI / ICF)</span></nav>
-  <span class="eyebrow">Seguimiento clínico · Jacobson &amp; Truax (1991) · 0 PII</span>
-  <h1>Calculadora de Índice de Cambio Fiable (RCI / ICF) y Cambio Clínico Significativo</h1>
-  <p class="lead">Calcula el <strong>Índice de Cambio Fiable (RCI / ICF de Jacobson y Truax, 1991)</strong> para determinar si el cambio entre dos mediciones (<strong>T1 → T2</strong>) constituye un <strong>cambio clínico significativo</strong> (recuperación clínica), mejoría fiable, estabilidad o deterioro — con presets hispanos para <strong>PHQ-9, GAD-7 y PHQ-ADS</strong> o cualquier escala.</p>
-
-  <div class="byline">
-    <span>Elaborado por <strong>Jaime Alexander Imbaquingo Castro</strong> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer">ORCID 0009-0001-3526-946X</a> · BIVEC Open Lab)</span>
-    <span aria-hidden="true">·</span>
-    <time datetime="2026-12-18">Última revisión: 18 dic 2026</time>
-  </div>
-  <div class="one-liner"><strong>En 1 frase:</strong> Comprueba si el cambio de un paciente entre la sesión inicial (T1) y el seguimiento (T2) es una mejoría clínica real o solo margen de error del test.</div>
+  <nav class="bvc-crumb" aria-label="Ruta de navegación"><a href="/herramientas/">← Herramientas gratis</a><span aria-hidden="true">/</span><span aria-current="page">Cambio entre sesiones (RCI)</span></nav>
+  <h1>Calculadora de cambio clínico entre dos sesiones (RCI)</h1>
+  <p class="lead" style="margin:0 0 1.25rem;">Compara el puntaje antes y después para saber al instante si tu paciente mejoró de verdad o si el cambio entra en el margen normal del test.</p>
 
   <div class="grid-2">
     <section class="card" aria-label="Parámetros de evaluación RCI">
-      <h2>1. Elige escala e ingresa T1 y T2</h2>
+      <h2>1. Elige el test y escribe los dos puntajes</h2>
       <div class="preset-row" id="presetPills">
         <button type="button" class="pill active" onclick="applyPreset('phq9', this)">PHQ-9 (Depresión)</button>
         <button type="button" class="pill" onclick="applyPreset('gad7', this)">GAD-7 (Ansiedad)</button>
         <button type="button" class="pill" onclick="applyPreset('phqads', this)">PHQ-ADS (Combinado)</button>
-        <button type="button" class="pill" onclick="applyPreset('custom', this)">Otra escala</button>
+        <button type="button" class="pill" onclick="applyPreset('custom', this)">Otro test</button>
       </div>
 
       <div class="row-2">
         <div class="field">
-          <label for="inT1">Puntaje inicial (T1)</label>
+          <label for="inT1">Puntaje 1.ª sesión (Antes)</label>
           <input id="inT1" type="number" step="0.1" value="16" oninput="calcRci()" />
         </div>
         <div class="field">
-          <label for="inT2">Puntaje seguimiento (T2)</label>
+          <label for="inT2">Puntaje 2.ª sesión (Después)</label>
           <input id="inT2" type="number" step="0.1" value="8" oninput="calcRci()" />
         </div>
       </div>
 
       <details id="rciAdvDetails" class="adv-opt">
-        <summary>Parámetros psicométricos de la escala (DE, fiabilidad y corte)</summary>
+        <summary>Ajustes técnicos del test (DE, confiabilidad y corte)</summary>
         <div class="row-2">
           <div class="field">
             <label for="inSd">Desviación estándar (DE)</label>
             <input id="inSd" type="number" step="0.01" min="0.1" value="5.40" oninput="calcRci()" />
           </div>
           <div class="field">
-            <label for="inRel">Fiabilidad (α o test-retest)</label>
+            <label for="inRel">Confiabilidad (0 a 0,99)</label>
             <input id="inRel" type="number" step="0.01" min="0.05" max="0.99" value="0.86" oninput="calcRci()" />
           </div>
         </div>
 
         <div class="row-2">
           <div class="field" style="margin-bottom:0;">
-            <label for="inCut">Corte clínico (remisión)</label>
+            <label for="inCut">Puntaje de corte clínico</label>
             <input id="inCut" type="number" step="0.1" value="10" oninput="calcRci()" />
           </div>
           <div class="field" style="margin-bottom:0;">
-            <label for="inDir">¿Qué indica mejoría?</label>
+            <label for="inDir">¿Qué significa mejorar?</label>
             <select id="inDir" onchange="calcRci()">
-              <option value="lower" selected>Bajar puntaje (síntomas: PHQ/GAD)</option>
-              <option value="higher">Subir puntaje (bienestar: WHO-5)</option>
+              <option value="lower" selected>Que baje el puntaje (síntomas)</option>
+              <option value="higher">Que suba el puntaje (bienestar)</option>
             </select>
           </div>
         </div>
@@ -462,24 +459,24 @@
     </section>
 
     <section class="card" aria-label="Diagnóstico de cambio fiable">
-      <h2>2. Resultado clínico (IC 95 %)</h2>
+      <h2>2. Resultado y nota lista para copiar o Word</h2>
       <div id="verdictBox" class="verdict ok">
         <div id="verdictTitle" class="verdict-title">—</div>
         <div id="verdictDesc" style="font-size:0.84rem;">—</div>
       </div>
 
       <div class="kpi-row">
-        <div class="kpi"><span>Cambio (Δ T2 − T1)</span><strong id="kDiff">—</strong></div>
+        <div class="kpi"><span>Diferencia de puntos</span><strong id="kDiff">—</strong></div>
         <div class="kpi"><span>Índice RCI</span><strong id="kRci">—</strong></div>
-        <div class="kpi"><span>Umbral fiable (±)</span><strong id="kThresh">—</strong></div>
+        <div class="kpi"><span>Cambio mínimo real</span><strong id="kThresh">—</strong></div>
       </div>
 
       <div class="chart-box" id="chartBox"></div>
 
       <div id="noteOut" class="note-box"></div>
       <div class="btn-row">
-        <button type="button" class="btn" onclick="copyRciNote(this)">Copiar nota de evolución clínica</button>
-        <button type="button" class="btn btn-soft" onclick="exportRciDocx()">Descargar Word APA 7 (.docx) ↓</button>
+        <button type="button" class="btn" onclick="exportRciDocx()">Descargar en Word (.docx) ↓</button>
+        <button type="button" class="btn btn-soft" onclick="copyRciNote(this)">Copiar nota clínica</button>
         <span id="rciMsg" style="font-size:0.8rem;color:var(--ok);font-weight:600;" role="status"></span>
       </div>
 
@@ -555,6 +552,9 @@
       <a class="cross-card" href="/phq-gad/calificar-excel-spss-r/"><strong>Formato de informe y Excel/SPSS</strong><span>Cómo redactar resultados T1→T2 y calificar bases en SPSS y R.</span></a>
       <a class="cross-card" href="/test-phq-gad-es/"><strong>Aplicar PHQ-9 y GAD-7 gratis</strong><span>Cuestionario online con informe PDF A4 editable en 2 minutos.</span></a>
     </div>
+    <div class="byline" style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--line);">
+      <span>Autoría metodológica: <a href="/nosotros/">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer">ORCID 0009-0001-3526-946X</a> · BIVEC Open Lab)</span>
+    </div>
   </article>
 </main>
 
@@ -567,7 +567,7 @@
           <span class="bvc-brand-p">BIVEC</span>
           <span class="bvc-brand-a">Open Lab</span>
         </a>
-        <p>Psicometría abierta, validada y privada en español para Latinoamérica y España.</p>
+        <p>Psicometría abierta, validada y privada en español para 22 países (Latinoamérica, España y Estados Unidos).</p>
         <a class="bvc-ftr-mail" href="mailto:somosbivec@gmail.com">somosbivec@gmail.com</a>
       </div>
 
@@ -576,6 +576,7 @@
         <a href="/evaluacion/">Catálogo de tests</a>
         <a href="/big-five/">Big Five (BF-ES)</a>
         <a href="/phq-gad/">PHQ-9 y GAD-7</a>
+        <a href="/orientacion-vocacional/">Orientación Vocacional</a>
         <a href="/phq-9/">Test PHQ-9 (Depresión)</a>
         <a href="/gad-7/">Test GAD-7 (Ansiedad)</a>
       </div>

@@ -878,10 +878,10 @@
     .phq-opt:active, .phq-opt.selected { transform:none !important; }
   }
 </style>
-  <script src="../shared/bivec-apa-citation.js?v=20261221u4" defer></script>
+  <script src="../shared/bivec-apa-citation.js?v=20261221u6" defer></script>
   <script src="../shared/bivec-paywall.js?v=20261217p2" defer></script>
-  <script src="../shared/bivec-consent-legal.js?v=20261221u3"></script>
-  <script src="../shared/bivec-docx-apa7.js?v=20261221u3" defer></script>
+  <script src="../shared/bivec-consent-legal.js?v=20261221u6"></script>
+  <script src="../shared/bivec-docx-apa7.js?v=20261221u6" defer></script>
   <script src="../shared/bivec-local-roster.js?v=20261220v4" defer></script>
 </head>
 <body>
@@ -1131,6 +1131,15 @@
         <option value="UY">Uruguay</option>
         <option value="VE">Venezuela</option>
       </select>
+    </div>
+
+    <div class="field" style="margin-top:0.85rem;">
+      <label>Nivel educativo actual o alcanzado (opcional — para equilibrar baremos nacionales)</label>
+      <div id="eduPills" class="pill-group">
+        <button type="button" class="pill-btn" data-val="sec" onclick="toggleOptPill('eduPills', this)">Secundaria o menos</button>
+        <button type="button" class="pill-btn" data-val="univ" onclick="toggleOptPill('eduPills', this)">Técnico / Universitario</button>
+        <button type="button" class="pill-btn" data-val="posgrado" onclick="toggleOptPill('eduPills', this)">Posgrado</button>
+      </div>
     </div>
 
     <div id="phq10Wrap" class="field" style="margin-top:0.85rem;display:none;">
@@ -2096,10 +2105,12 @@ function buildBatteryNextUrl(label) {
   const m = STATE.studyMeta;
   if (!m || !m.next_study_code) return "";
   const nextInst = m.next_instrument_id || "bf-es-1.3";
-  const base = nextInst === "bf-es-1.3" ? "../test-big-five-es/" : "./";
+  const base = nextInst === "bf-es-1.3"
+    ? "../test-big-five-es/"
+    : (nextInst === "onet-mini-ip-es-1.0" ? "../orientacion-vocacional/" : "./");
   const q = [`estudio=${encodeURIComponent(m.next_study_code)}`];
   if (label && label !== "Anónimo") q.push(`pid=${encodeURIComponent(label)}`);
-  if (STATE.applyHere) q.push(nextInst === "bf-es-1.3" ? "directo=1" : "applyHere=1");
+  if (STATE.applyHere) q.push((nextInst === "bf-es-1.3" || nextInst === "onet-mini-ip-es-1.0") ? "directo=1" : "applyHere=1");
   return `${base}?${q.join("&")}`;
 }
 function renderBatteryNextBox(containerId, label) {
@@ -2108,7 +2119,9 @@ function renderBatteryNextBox(containerId, label) {
   const url = buildBatteryNextUrl(label);
   if (!url) { box.style.display = "none"; box.innerHTML = ""; return; }
   const n2Inst = STATE.studyMeta?.next_instrument_id || "bf-es-1.3";
-  const n2Name = n2Inst === "bf-es-1.3" ? "Personalidad (Big Five · 8–12 min)" : "Cuestionario complementario";
+  const n2Name = n2Inst === "bf-es-1.3"
+    ? "Personalidad (Big Five · 8–12 min)"
+    : (n2Inst === "onet-mini-ip-es-1.0" ? "Orientación Vocacional (Holland · 3–4 min)" : "Cuestionario complementario");
   box.style.display = "block";
   box.innerHTML = `
     <div style="border:1.5px solid #0F766E;background:#F0FDFA;border-radius:12px;padding:1rem 1.15rem;">
@@ -2161,10 +2174,11 @@ async function finalizeAndShowReport() {
   const effectiveCountry = pickedCountry === "NA" ? "NA" : (pickedCountry || (STATE.countryTouched ? "NA" : (STATE.countryIso || "NA")));
   const effectiveCountrySrc = pickedCountry === "NA" ? "declined" : (STATE.countrySource || (pickedCountry ? "self_reported" : "declined"));
 
+  const eduLevel = getPillVal("eduPills", "");
   const clinPd = (() => {
     const qs = STATE.questions || [];
     const hasItems = qs.length && Object.keys(STATE.paradata || {}).length > 0;
-    if (!hasItems && pgiVal === null && !ctxTags.length) return undefined;
+    if (!hasItems && pgiVal === null && !ctxTags.length && !eduLevel) return undefined;
     return {
       unit: "q50",
       items: hasItems ? qs.map((q, i) => {
@@ -2180,6 +2194,7 @@ async function finalizeAndShowReport() {
         device_type: detectDeviceClass(),
         input_mode: STATE.inputMode || (window.matchMedia && window.matchMedia("(pointer: coarse)").matches ? "touch" : "mouse"),
         country_source: effectiveCountrySrc,
+        education_level: eduLevel || undefined,
         nudge_count: STATE.nudgeCount || 0
       }
     };
@@ -4250,8 +4265,12 @@ async function loadPanelView(opts) {
     const urlParamsNow = new URLSearchParams(location.search);
     const deepTab = urlParamsNow.get("tab");
     if (deepTab === "responses" && !opts.silent) _panelMainTab = "responses";
-    const partnerBase = (bat && bat.partner_instrument_id === "bf-es-1.3") ? "../test-big-five-es/" : "./";
-    const partnerLbl = (bat && bat.partner_instrument_id === "bf-es-1.3") ? "Big Five" : "PHQ-9 / GAD-7";
+    const partnerBase = (bat && bat.partner_instrument_id === "bf-es-1.3")
+      ? "../test-big-five-es/"
+      : ((bat && bat.partner_instrument_id === "onet-mini-ip-es-1.0") ? "../orientacion-vocacional/" : "./");
+    const partnerLbl = (bat && bat.partner_instrument_id === "bf-es-1.3")
+      ? "Big Five"
+      : ((bat && bat.partner_instrument_id === "onet-mini-ip-es-1.0") ? "Orientación Vocacional" : "PHQ-9 / GAD-7");
     const batSwitchHtml = bat ? (
       bat.role === "stage1"
         ? `<div class="bat-stage-bar">
@@ -4624,13 +4643,17 @@ async function openPanelRow(protoId, fromIndividual) {
     const protoTabs = document.getElementById("repProtoTabsWrap");
     if (protoTabs && d.battery) {
       const b = d.battery;
-      const pBase = b.partner_instrument_id === "bf-es-1.3" ? "../test-big-five-es/" : "./";
-      const pLbl = b.partner_instrument_id === "bf-es-1.3" ? "Big Five" : "PHQ-9 / GAD-7";
+      const pBase = b.partner_instrument_id === "bf-es-1.3"
+        ? "../test-big-five-es/"
+        : (b.partner_instrument_id === "onet-mini-ip-es-1.0" ? "../orientacion-vocacional/" : "./");
+      const pLbl = b.partner_instrument_id === "bf-es-1.3"
+        ? "Big Five"
+        : (b.partner_instrument_id === "onet-mini-ip-es-1.0" ? "Orientación Vocacional" : "PHQ-9 / GAD-7");
       const curLbl = "PHQ-9 / GAD-7";
       const partnerTab = b.partner_protocol_id
         ? `<a class="bat-stage-pill" href="${pBase}?panel=${encodeURIComponent(b.partner_code)}&proto=${b.partner_protocol_id}">${esc(pLbl)} · Ver informe →</a>`
         : `<a class="bat-stage-pill" href="${pBase}?panel=${encodeURIComponent(b.partner_code)}">${esc(pLbl)} · Pendiente (abrir) ›</a>`;
-      const combBtn = b.partner_protocol_id
+      const combBtn = (b.partner_protocol_id && b.partner_instrument_id === "bf-es-1.3")
         ? `<button type="button" class="btn btn-soft btn-sm" style="margin-left:auto;min-height:32px;font-size:0.75rem;" onclick="downloadCombinedSinglePdfPhq(this)">Descargar ambos en 1 PDF</button>`
         : "";
       const indConsBtn = fromIndividual ? `<button type="button" class="btn btn-ghost btn-sm" style="min-height:32px;font-size:0.75rem;" onclick="openPanelConsentAnexo()">Consentimiento</button>` : "";

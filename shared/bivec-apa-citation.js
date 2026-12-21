@@ -133,6 +133,55 @@
           plain: "Spitzer, R. L., Kroenke, K., Williams, J. B. W., & Löwe, B. (2006). A brief measure for assessing generalized anxiety disorder: The GAD-7. Archives of Internal Medicine, 166(10), 1092-1097. https://doi.org/10.1001/archinte.166.10.1092"
         }
       ]
+    },
+
+    "vocacional": {
+      code: "BIVEC-MT-03",
+      shortCode: "Holland O*NET Mini-IP",
+      version: "1.0",
+      year: 2026,
+      doi: "",
+      url: "https://somosbivec.com/orientacion-vocacional/",
+      instrumentName: "Perfil de Intereses Vocacionales de Holland en Español (O*NET® Mini Interest Profiler, 30 ítems)",
+      instrumentHtml:
+        "Para la evaluación de intereses vocacionales se aplicó el <em>O*NET® Mini Interest Profiler</em> en su versión oficial en español (Rounds et al., 2016), fundamentado en el modelo tipológico hexagonal de Holland (1997; dimensiones Realista, Investigativa, Artística, Social, Empresarial y Convencional), compuesto por 30 reactivos (5 por dimensión) en escala Likert de 5 puntos (0 = <em>me disgusta mucho</em> a 4 = <em>me gusta mucho</em>). La calificación determinística (rango 0–20 por escala), el mapeo ocupacional CINE-F/CIUO-08 y los controles de calidad de respuesta siguieron el protocolo abierto del manual técnico <code>BIVEC-MT-03 v1.0</code> (Imbaquingo Castro, 2026).",
+      instrumentPlain:
+        "Para la evaluación de intereses vocacionales se aplicó el O*NET Mini Interest Profiler en su versión oficial en español (Rounds et al., 2016), fundamentado en el modelo tipológico hexagonal de Holland (1997; dimensiones Realista, Investigativa, Artística, Social, Empresarial y Convencional), compuesto por 30 reactivos (5 por dimensión) en escala Likert de 5 puntos (0 = me disgusta mucho a 4 = me gusta mucho). La calificación determinística (rango 0-20 por escala), el mapeo ocupacional CINE-F/CIUO-08 y los controles de calidad de respuesta siguieron el protocolo abierto del manual técnico BIVEC-MT-03 v1.0 (Imbaquingo Castro, 2026).",
+      validityChecksLabel: "control de tiempo mínimo de respuesta (< 45 s), detección de patrones invariantes (LongString ≥ 18) y diferenciación de perfil (rango ≤ 2 puntos)",
+      references: [
+        {
+          type: "BOOK",
+          sortKey: "holland1997",
+          authors: ["Holland, J. L."],
+          year: 1997,
+          title: "Making vocational choices: A theory of vocational personalities and work environments (3rd ed.)",
+          publisher: "Psychological Assessment Resources",
+          html: "Holland, J. L. (1997). <em>Making vocational choices: A theory of vocational personalities and work environments</em> (3.ª ed.). Psychological Assessment Resources.",
+          plain: "Holland, J. L. (1997). Making vocational choices: A theory of vocational personalities and work environments (3rd ed.). Psychological Assessment Resources."
+        },
+        {
+          type: "RPRT",
+          sortKey: "imbaquingo2026mt03",
+          authors: ["Imbaquingo Castro, J. A."],
+          year: 2026,
+          title: "Orientación Vocacional de Holland en Español (O*NET Mini-IP, 30 ítems), Matriz Personalidad Big Five y Crosswalk Laboral en 22 Países (Manual Técnico BIVEC-MT-03 v1.0)",
+          publisher: "BIVEC Open Lab",
+          url: "https://somosbivec.com/orientacion-vocacional/",
+          html: "Imbaquingo Castro, J. A. (2026). <em>Orientación Vocacional de Holland en Español (O*NET® Mini-IP, 30 ítems), Matriz Personalidad Big Five y Crosswalk Laboral en 22 Países</em> (Manual Técnico BIVEC-MT-03, Versión 1.0) [Manual técnico y aplicación web]. BIVEC Open Lab. https://somosbivec.com/orientacion-vocacional/",
+          plain: "Imbaquingo Castro, J. A. (2026). Orientación Vocacional de Holland en Español (O*NET Mini-IP, 30 ítems), Matriz Personalidad Big Five y Crosswalk Laboral en 22 Países (Manual Técnico BIVEC-MT-03, Versión 1.0) [Manual técnico y aplicación web]. BIVEC Open Lab. https://somosbivec.com/orientacion-vocacional/"
+        },
+        {
+          type: "RPRT",
+          sortKey: "rounds2016",
+          authors: ["Rounds, J.", "Wee, C. J. M.", "Cao, M.", "Song, Q. C.", "Lewis, P."],
+          year: 2016,
+          title: "Development of an O*NET Mini Interest Profiler (Mini-IP) for mobile devices: Psychometric characteristics",
+          publisher: "National Center for O*NET Development, U.S. Department of Labor (USDOL/ETA)",
+          url: "https://www.onetcenter.org/reports/Mini-IP.html",
+          html: "Rounds, J., Wee, C. J. M., Cao, M., Song, Q. C., &amp; Lewis, P. (2016). <em>Development of an O*NET® Mini Interest Profiler (Mini-IP) for mobile devices: Psychometric characteristics</em>. National Center for O*NET Development, U.S. Department of Labor. https://www.onetcenter.org/reports/Mini-IP.html",
+          plain: "Rounds, J., Wee, C. J. M., Cao, M., Song, Q. C., & Lewis, P. (2016). Development of an O*NET Mini Interest Profiler (Mini-IP) for mobile devices: Psychometric characteristics. National Center for O*NET Development, U.S. Department of Labor. https://www.onetcenter.org/reports/Mini-IP.html"
+        }
+      ]
     }
   };
 
@@ -188,6 +237,7 @@
   function resolveKey(testId) {
     var k = String(testId || "bf-es").trim().toLowerCase();
     var flat = k.replace(/[\s_-]+/g, "");
+    if (k.indexOf("voc") !== -1 || k.indexOf("onet") !== -1 || k.indexOf("holland") !== -1 || k.indexOf("riasec") !== -1 || k.indexOf("mt-03") !== -1 || flat.indexOf("mt03") !== -1) return "vocacional";
     if (k.indexOf("bf") !== -1 || k.indexOf("big") !== -1 || k.indexOf("ipip") !== -1) return "bf-es";
     if (flat === "phq8" || k.indexOf("phq8") !== -1 || k.indexOf("phq-8") !== -1) return "phq8";
     if (flat === "phq9" || k === "phq-9" || k.indexOf("phq-9-only") !== -1 || k.indexOf("phq9-es") !== -1) return "phq9";
@@ -291,7 +341,7 @@
   }
 
   function braceAcronyms(str) {
-    return String(str || "").replace(/\b(BIVEC|BF-ES|IPIP-NEO-120|PHQ-9|PHQ-8|GAD-7|PHQ-ADS|OCEAN|Big Five|Five Factor Model)\b/g, "{$1}");
+    return String(str || "").replace(/\b(BIVEC|BF-ES|IPIP-NEO-120|PHQ-9|PHQ-8|GAD-7|PHQ-ADS|OCEAN|Big Five|Five Factor Model|RIASEC|Holland|CINE-F|ESCO)\b/g, "{$1}");
   }
 
   function buildBibtexFile(testId) {

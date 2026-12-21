@@ -21,7 +21,7 @@
         var vocA = document.createElement("a");
         vocA.className = "bvc-dd-a";
         vocA.href = "/orientacion-vocacional/";
-        vocA.innerHTML = '<strong>Orientación vocacional (Holland)</strong><span>30 ítems gratis · salarios 6 países · Word editable</span>';
+        vocA.innerHTML = '<strong>Orientación vocacional (Holland)</strong><span>30 ítems gratis · 22 países (LATAM, España y EE. UU.) · Word con gráficos</span>';
         var catLink = firstCol.querySelector('a[href="/evaluacion/"]');
         if (catLink && catLink.nextSibling) firstCol.insertBefore(vocA, catLink.nextSibling);
         else firstCol.appendChild(vocA);
@@ -105,17 +105,28 @@
         + '</div></details>';
     }
 
-    // Ensure footer includes /v/ and /permanencia/ on every Spanish page
+    // Ensure footer includes /orientacion-vocacional/, /v/ and /permanencia/ on every Spanish page
     var ftrCols = document.querySelectorAll("footer.bvc-ftr .bvc-ftr-col");
-    if (ftrCols.length >= 4) {
-      var platCol = ftrCols[2];
+    if (ftrCols.length >= 1) {
+      var testCol = ftrCols[0];
+      if (testCol && !testCol.querySelector('a[href="/orientacion-vocacional/"]')) {
+        var vocF = document.createElement("a");
+        vocF.href = "/orientacion-vocacional/";
+        vocF.textContent = "Orientación vocacional (Holland)";
+        var catF = testCol.querySelector('a[href="/evaluacion/"]');
+        if (catF && catF.nextSibling) testCol.insertBefore(vocF, catF.nextSibling);
+        else testCol.appendChild(vocF);
+      }
+    }
+    if (ftrCols.length >= 3) {
+      var platCol = ftrCols.length >= 4 ? ftrCols[2] : ftrCols[1];
       if (platCol && !platCol.querySelector('a[href="/v/"]')) {
         var va = document.createElement("a");
         va.href = "/v/";
         va.textContent = "Verificador de constancias";
         platCol.appendChild(va);
       }
-      var labCol = ftrCols[3];
+      var labCol = ftrCols[ftrCols.length - 1];
       if (labCol && !labCol.querySelector('a[href="/permanencia/"]')) {
         var pa = document.createElement("a");
         pa.href = "/permanencia/";
@@ -213,61 +224,63 @@
   });
 
   // 4. Mobile drawer with history-back, anchor-link close, bfcache reset & Escape handling
-  var btn = document.getElementById("mobMenuBtn");
+  var btn = document.getElementById("mobMenuBtn") || document.getElementById("bvcMobBtn");
   var drw = document.getElementById("bvcMobDrawer");
-  var bg = document.getElementById("bvcMobBackdrop");
-  if (!btn || !drw || !bg) return;
-
-  var drwHist = false;
-  var drwIgn = false;
-  function setOpen(on, fromPop) {
-    btn.setAttribute("aria-expanded", on ? "true" : "false");
-    btn.setAttribute("aria-label", on ? (isEn ? "Close menu" : "Cerrar menú") : (isEn ? "Open menu" : "Abrir menú"));
-    drw.hidden = !on;
-    bg.hidden = !on;
-    document.body.style.overflow = on ? "hidden" : "";
-    if (on && !drwHist) {
-      try { history.pushState({ bvcMobMenu: true }, ""); drwHist = true; } catch (e) {}
-    } else if (!on && drwHist) {
-      drwHist = false;
-      if (!fromPop && history.state && history.state.bvcMobMenu) {
-        drwIgn = true;
-        try { history.back(); } catch (e) { drwIgn = false; }
+  var bg = document.getElementById("bvcMobBackdrop") || document.getElementById("bvcMobBg");
+  var clsBtn = document.getElementById("bvcMobClose");
+  if (btn && drw && bg) {
+    var drwHist = false;
+    var drwIgn = false;
+    function setOpen(on, fromPop) {
+      btn.setAttribute("aria-expanded", on ? "true" : "false");
+      btn.setAttribute("aria-label", on ? (isEn ? "Close menu" : "Cerrar menú") : (isEn ? "Open menu" : "Abrir menú"));
+      drw.hidden = !on;
+      bg.hidden = !on;
+      document.body.style.overflow = on ? "hidden" : "";
+      if (on && !drwHist) {
+        try { history.pushState({ bvcMobMenu: true }, ""); drwHist = true; } catch (e) {}
+      } else if (!on && drwHist) {
+        drwHist = false;
+        if (!fromPop && history.state && history.state.bvcMobMenu) {
+          drwIgn = true;
+          try { history.back(); } catch (e) { drwIgn = false; }
+        }
       }
     }
-  }
-  window.addEventListener("popstate", function (ev) {
-    if (drwIgn) { drwIgn = false; ev.stopImmediatePropagation(); return; }
-    if (!drw.hidden) setOpen(false, true);
-  });
-  window.addEventListener("pageshow", function () {
-    syncAuthCta();
-    if (!drw.hidden) setOpen(false, true);
-    else document.body.style.overflow = "";
-  });
-  btn.addEventListener("click", function () { setOpen(drw.hidden); });
-  bg.addEventListener("click", function () { setOpen(false); });
-  drw.addEventListener("click", function (ev) {
-    var link = ev.target && ev.target.closest && ev.target.closest("a[href]");
-    if (link) setOpen(false, true);
-  });
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") {
-      closeAllDd(null);
-      if (!drw.hidden) setOpen(false);
-    }
-  });
-  var mobAccs = Array.prototype.slice.call(drw.querySelectorAll(".bvc-mob-acc"));
-  mobAccs.forEach(function (acc) {
-    acc.addEventListener("toggle", function () {
-      if (!acc.open) return;
-      mobAccs.forEach(function (o) { if (o !== acc && o.open) o.open = false; });
+    window.addEventListener("popstate", function (ev) {
+      if (drwIgn) { drwIgn = false; ev.stopImmediatePropagation(); return; }
+      if (!drw.hidden) setOpen(false, true);
     });
-  });
+    window.addEventListener("pageshow", function () {
+      syncAuthCta();
+      if (!drw.hidden) setOpen(false, true);
+      else document.body.style.overflow = "";
+    });
+    btn.addEventListener("click", function () { setOpen(drw.hidden); });
+    bg.addEventListener("click", function () { setOpen(false); });
+    if (clsBtn) clsBtn.addEventListener("click", function () { setOpen(false); });
+    drw.addEventListener("click", function (ev) {
+      var link = ev.target && ev.target.closest && ev.target.closest("a[href]");
+      if (link) setOpen(false, true);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        closeAllDd(null);
+        if (!drw.hidden) setOpen(false);
+      }
+    });
+    var mobAccs = Array.prototype.slice.call(drw.querySelectorAll(".bvc-mob-acc"));
+    mobAccs.forEach(function (acc) {
+      acc.addEventListener("toggle", function () {
+        if (!acc.open) return;
+        mobAccs.forEach(function (o) { if (o !== acc && o.open) o.open = false; });
+      });
+    });
 
-  window.addEventListener("resize", function () {
-    if (window.innerWidth > 900 && !drw.hidden) setOpen(false);
-  });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 900 && !drw.hidden) setOpen(false);
+    });
+  }
 
   // 5. Universal clipboard copy (Clipboard API + hardened execCommand fallback for mobile WebViews)
   window.BivecCopy = function (text, btn, okLabel, onDone) {
@@ -383,7 +396,13 @@
     "open_norms_es.csv": "phq-gad-open-norms-csv",
     "BIVEC_REDCap_PHQ9_GAD7_ES_v1.0.csv": "phq-gad-redcap-csv",
     "BIVEC_Plantilla_Consentimiento_Informado_CEISH_Tesis.docx": "herramienta-consentimiento-docx",
-    "BIVEC_Ficha_Juicio_Expertos_V_Aiken_APA7.docx": "herramienta-v-aiken-docx"
+    "BIVEC_Ficha_Juicio_Expertos_V_Aiken_APA7.docx": "herramienta-v-aiken-docx",
+    "Manual_Tecnico_Orientacion_Vocacional_Holland_BigFive_ES_v1.0.pdf": "voc-holland-manual-pdf",
+    "Test_de_Holland_RIASEC_Auto_Calificable_BIVEC.xlsx": "voc-holland-excel-auto",
+    "Test_de_Holland_RIASEC_30_Items_BIVEC_A4.pdf": "voc-holland-cuadernillo-pdf",
+    "Modelo_Informe_Orientacion_Vocacional_Editable_BIVEC.docx": "voc-informe-orientacion-docx",
+    "Consentimiento_Parental_Orientacion_Vocacional_Menores_BIVEC.docx": "voc-consentimiento-menores-docx",
+    "Guia_Comparativa_Holland_vs_CHASIDE_BIVEC.pdf": "voc-chaside-guia-pdf"
   };
 
   window.BivecTrackDownload = function (slugOrFile) {

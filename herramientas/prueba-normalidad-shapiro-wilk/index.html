@@ -116,9 +116,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u3" />
-  <script src="/shared/bivec-chrome.js?v=20261221u3" defer></script>
-  <script src="/shared/bivec-docx-apa7.js?v=20261221u3" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u6" />
+  <script src="/shared/bivec-chrome.js?v=20261221u6" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261221u6" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--muted-2:#475569;--brand:#142B47;--brand-hover:#0F2138;--brand-soft:#EEF3F9;--ok:#0F766E;--ok-soft:#ECFDF5;--warn:#92400E;--warn-soft:#FFFBEB;--line:#E2E8F0;--line-strong:#CBD5E1;--font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -160,6 +160,9 @@
     .info-sec{margin-top:2.4rem;max-width:840px}
     .info-sec h2{font-size:1.25rem;margin:1.6rem 0 .5rem;color:var(--brand)}
     .info-sec p,.info-sec li{font-size:.93rem;color:#334155}
+    .empty-ready{background:var(--subtle);border:1.5px dashed var(--line-strong);border-radius:14px;padding:1.8rem 1.35rem;text-align:center}
+    .empty-ready strong{display:block;font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:.35rem}
+    .empty-ready p{margin:0 auto 1rem;font-size:.87rem;color:var(--muted);max-width:42ch;line-height:1.54}
     @media(max-width:860px){.grid-2{grid-template-columns:minmax(0,1fr)}}
   </style>
 </head>
@@ -189,6 +192,10 @@
             <a class="bvc-dd-a" href="/phq-gad/">
               <strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong>
               <span>Tamizaje clínico combinado · 16 ítems · RCI</span>
+            </a>
+            <a class="bvc-dd-a" href="/orientacion-vocacional/">
+              <strong>Orientación Vocacional (Holland)</strong>
+              <span>30/60 ítems O*NET · 22 países · Word con gráficos</span>
             </a>
             <a class="bvc-dd-a" href="/phq-9/">
               <strong>Test PHQ-9 (Depresión)</strong>
@@ -293,6 +300,7 @@
         <a class="bvc-mob-a" href="/evaluacion/">Catálogo completo</a>
         <a class="bvc-mob-a" href="/big-five/">Test Big Five (BF-ES)</a>
         <a class="bvc-mob-a" href="/phq-gad/">Depresión y Ansiedad (PHQ-9 / GAD-7)</a>
+        <a class="bvc-mob-a" href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
       </div>
     </details>
 
@@ -334,78 +342,59 @@
 
 <main>
   <nav class="bvc-crumb" aria-label="Ruta de navegación">
-    <a href="/">Inicio</a><span>›</span><a href="/herramientas/">Herramientas</a><span>›</span><span>Prueba de Normalidad</span>
+    <a href="/herramientas/">← Herramientas gratis</a><span>/</span><span aria-current="page">Prueba de Normalidad</span>
   </nav>
-  <span class="eyebrow">Capítulo IV · Todas las carreras · 100 % en tu navegador (0 PII)</span>
-  <h1>Prueba de Normalidad Online: Shapiro-Wilk y Kolmogorov-Smirnov (APA 7)</h1>
-  <p class="lead">Pega una o varias columnas de puntajes directamente desde Excel o Google Forms y comprueba en 1 segundo si tus datos siguen una <strong>distribución normal</strong>. Calcula <strong>Shapiro-Wilk (algoritmo exacto de Royston AS R94, igual que R y SPSS)</strong> para muestras <em>n</em> ≤ 50, <strong>Kolmogorov-Smirnov con corrección de Lilliefors</strong> para <em>n</em> &gt; 50, asimetría, curtosis y tabla descargable en <strong>Word (<code>.docx</code>) APA 7</strong>.</p>
+  <h1>Prueba de Normalidad (Shapiro-Wilk y Kolmogorov-Smirnov)</h1>
+  <p class="lead" style="margin:0 0 1.25rem;">Pega una o varias columnas de números desde Excel y un semáforo te dirá al instante si tus datos son normales y qué prueba estadística debes usar.</p>
 
   <div class="grid-2">
     <section class="card" aria-label="Ingreso de variables">
-      <h2>1. Pega tus variables desde Excel</h2>
-      <div class="mini-guide"><strong>Formato:</strong> 1 o más columnas (con o sin encabezados en la primera fila). Puedes pegar directo desde Excel, SPSS, Jamovi o Google Sheets. Tus datos <strong>nunca salen de tu computadora</strong>.</div>
-      <textarea id="normInput" oninput="calcNormality()" spellcheck="false">Estres_Laboral	Satisfaccion
-42	68
-45	64
-48	61
-50	59
-51	58
-52	57
-53	55
-54	56
-55	54
-56	52
-57	53
-58	50
-59	49
-60	48
-61	46
-63	44
-65	42
-66	41
-69	39
-72	36
-49	60
-53	54
-56	51
-58	47
-62	45</textarea>
+      <h2>1. Pega tus columnas de Excel</h2>
+      <div class="mini-guide">Puedes pegar 1 o varias columnas de puntajes (con o sin título en la primera fila). Tus datos nunca salen de tu dispositivo.</div>
+      <textarea id="normInput" oninput="calcNormality()" spellcheck="false" placeholder="Copia tus columnas en Excel y pégalas aquí. Ejemplo:&#10;Estres   Satisfaccion&#10;42       68&#10;48       61&#10;53       55&#10;59       49"></textarea>
       <div class="btn-row">
-        <button type="button" class="btn btn-soft" onclick="pasteNormClipboard()">Pegar desde Excel</button>
-        <button type="button" class="btn btn-soft" onclick="loadNormalSample()">Ejemplo normal (n = 25)</button>
-        <button type="button" class="btn btn-soft" onclick="loadSkewedSample()">Ejemplo no normal (n = 60)</button>
+        <button type="button" class="btn" onclick="pasteNormClipboard()">Pegar desde Excel</button>
+        <button type="button" class="btn btn-soft" onclick="loadNormalSample()">Probar con un ejemplo</button>
+        <button type="button" class="btn btn-soft" onclick="loadSkewedSample()">Ejemplo no normal</button>
         <button type="button" class="btn btn-soft" onclick="document.getElementById('normInput').value='';calcNormality()">Limpiar</button>
       </div>
     </section>
 
     <section class="card" aria-label="Resultados de normalidad">
-      <h2>2. Semáforo de decisión y tabla APA 7</h2>
-      <div id="normVerdict" class="verdict v-ok">Calculando prueba de normalidad...</div>
-
-      <div class="tbl-wrap">
-        <table>
-          <caption>Tabla 1. Pruebas de normalidad (Shapiro-Wilk y Kolmogorov-Smirnov Lilliefors)</caption>
-          <thead>
-            <tr>
-              <th>Variable</th><th>n</th><th>Prueba principal</th><th>Estadístico</th><th>Sig. (p)</th><th>Asimetría (g₁)</th><th>Decisión (α = 0,05)</th>
-            </tr>
-          </thead>
-          <tbody id="normBody"></tbody>
-        </table>
+      <h2>2. Semáforo de decisión y tabla Word</h2>
+      <div id="emptyReady" class="empty-ready">
+        <strong>Tus resultados aparecerán aquí al instante</strong>
+        <p>Copia tus columnas de puntajes en Excel y pulsa <strong>Pegar desde Excel</strong>, o mira un ejemplo listo en 1 clic.</p>
+        <button type="button" class="btn btn-soft" onclick="loadNormalSample()">Ver un ejemplo ahora →</button>
       </div>
 
-      <div id="apaNormalityOut" class="apa-box"></div>
-      <div class="btn-row">
-        <button type="button" class="btn btn-ok" onclick="downloadNormalityDocx()">Descargar Word APA 7 (.docx) ↓</button>
-        <button type="button" class="btn btn-soft" onclick="copyNormalityApa(this)">Copiar párrafo APA 7</button>
-        <button type="button" class="btn btn-soft" onclick="copyNormalityTsv(this)">Copiar tabla (Excel/Word)</button>
-        <span id="nStatus" class="st-msg" role="status"></span>
-      </div>
+      <div id="resWrap" style="display:none;">
+        <div id="normVerdict" class="verdict v-ok"></div>
 
-      <div class="bridge">
-        <strong>Siguiente paso de tu Capítulo IV:</strong> Ya sabes si tus variables son normales o no normales. Ejecuta ahora tu correlación o comparación de grupos en 1 clic:
-        <div style="margin:0.55rem 0 0.45rem;"><button type="button" class="btn btn-sm" style="min-height:38px;" onclick="sendNormToHyp()">Pasar estos datos a Contraste de Hipótesis →</button></div><a href="/herramientas/contraste-hipotesis-apa7/">Abrir Contraste de Hipótesis en blanco →</a>
-        <br><span style="font-size:.8rem;color:#475569;">¿Aún estás recolectando muestra de personalidad, depresión o ansiedad? <a href="/evaluacion/">Aplica tests validados gratis en BIVEC →</a></span>
+        <div class="tbl-wrap">
+          <table>
+            <caption>Tabla 1. Prueba de normalidad por variable</caption>
+            <thead>
+              <tr>
+                <th>Variable</th><th>n</th><th>Prueba usada</th><th>Valor</th><th>p</th><th>Asimetría</th><th>Qué usar</th>
+              </tr>
+            </thead>
+            <tbody id="normBody"></tbody>
+          </table>
+        </div>
+
+        <div id="apaNormalityOut" class="apa-box"></div>
+        <div class="btn-row">
+          <button type="button" class="btn" onclick="downloadNormalityDocx()">Descargar en Word (.docx) ↓</button>
+          <button type="button" class="btn btn-soft" onclick="copyNormalityApa(this)">Copiar párrafo APA 7</button>
+          <button type="button" class="btn btn-soft" onclick="copyNormalityTsv(this)">Copiar tabla</button>
+          <span id="nStatus" class="st-msg" role="status"></span>
+        </div>
+
+        <div class="bridge">
+          <strong>Siguiente paso:</strong> Lleva estos mismos datos en 1 clic para calcular tu correlación o comparar tus grupos:
+          <div style="margin:0.55rem 0 0.3rem;"><button type="button" class="btn" style="min-height:38px;" onclick="sendNormToHyp()">Analizar correlación o grupos con estos datos →</button></div>
+        </div>
       </div>
     </section>
   </div>
@@ -417,6 +406,7 @@
       <li><strong>Si p ≥ 0,05 (Distribución normal):</strong> Conservas la hipótesis nula de normalidad → utiliza pruebas <strong>paramétricas</strong> (<em>r de Pearson</em>, <em>t de Student</em>, <em>ANOVA</em>) y reporta Media (M) y Desviación Estándar (DE).</li>
       <li><strong>Si p &lt; 0,05 (Distribución no normal):</strong> Rechazas la hipótesis de normalidad → utiliza pruebas <strong>no paramétricas</strong> (<em>Rho de Spearman</em>, <em>U de Mann-Whitney</em>, <em>Wilcoxon</em>, <em>Kruskal-Wallis</em>) y reporta Mediana (Me) y Rango Intercuartílico (RIC).</li>
     </ul>
+    <p style="margin-top:1.3rem;padding-top:0.9rem;border-top:1px solid var(--line);font-size:0.8rem;color:var(--muted);">Autoría metodológica: <a href="/nosotros/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer" style="color:var(--brand);font-weight:600;text-decoration:underline;">ORCID 0009-0001-3526-946X</a> · BIVEC Open Lab)</p>
   </article>
 </main>
 
@@ -429,7 +419,7 @@
           <span class="bvc-brand-p">BIVEC</span>
           <span class="bvc-brand-a">Open Lab</span>
         </a>
-        <p>Psicometría abierta, validada y privada en español para Latinoamérica y España.</p>
+        <p>Psicometría abierta, validada y privada en español para 22 países (Latinoamérica, España y Estados Unidos).</p>
         <a class="bvc-ftr-mail" href="mailto:somosbivec@gmail.com">somosbivec@gmail.com</a>
       </div>
 
@@ -438,6 +428,7 @@
         <a href="/evaluacion/">Catálogo de tests</a>
         <a href="/big-five/">Big Five (BF-ES)</a>
         <a href="/phq-gad/">PHQ-9 y GAD-7</a>
+        <a href="/orientacion-vocacional/">Orientación Vocacional</a>
         <a href="/phq-9/">Test PHQ-9 (Depresión)</a>
         <a href="/gad-7/">Test GAD-7 (Ansiedad)</a>
       </div>
@@ -677,7 +668,18 @@
   var _lastResults = [];
 
   window.calcNormality = function () {
-    var cols = parseColumns(document.getElementById("normInput").value || "");
+    var rawTxt = document.getElementById("normInput").value || "";
+    var emptyEl = document.getElementById("emptyReady");
+    var wrapEl = document.getElementById("resWrap");
+    if (!rawTxt.trim()) {
+      if (emptyEl) emptyEl.style.display = "block";
+      if (wrapEl) wrapEl.style.display = "none";
+      _lastResults = [];
+      return;
+    }
+    if (emptyEl) emptyEl.style.display = "none";
+    if (wrapEl) wrapEl.style.display = "block";
+    var cols = parseColumns(rawTxt);
     var tbody = document.getElementById("normBody");
     var verd = document.getElementById("normVerdict");
     var apa = document.getElementById("apaNormalityOut");

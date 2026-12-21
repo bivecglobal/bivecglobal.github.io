@@ -106,9 +106,10 @@
   ]
 }
   </script>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u5" />
-  <link rel="stylesheet" href="/orientacion-vocacional/vocational.css?v=20261221u5" />
-  <script src="/shared/bivec-chrome.js?v=20261221u5" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u6" />
+  <link rel="stylesheet" href="/orientacion-vocacional/vocational.css?v=20261221u6" />
+  <script src="/shared/bivec-chrome.js?v=20261221u6" defer></script>
+  <script src="/shared/bivec-apa-citation.js?v=20261221u6" defer></script>
 
 </head>
 <body>
@@ -126,7 +127,7 @@
           <div class="bvc-dd-col">
             <div class="bvc-dd-label">Tests validados</div>
             <a class="bvc-dd-a" href="/evaluacion/"><strong>Ver catálogo completo</strong><span>Comparativa, modalidades y acceso directo</span></a>
-            <a class="bvc-dd-a" href="/orientacion-vocacional/"><strong>Orientación vocacional (Holland)</strong><span>30 ítems gratis · salarios 6 países · Word editable</span></a>
+            <a class="bvc-dd-a" href="/orientacion-vocacional/"><strong>Orientación vocacional (Holland)</strong><span>30 ítems gratis · 22 países (LATAM, España y EE. UU.) · Word con gráficos</span></a>
             <a class="bvc-dd-a" href="/big-five/"><strong>Test Big Five (BF-ES)</strong><span>Personalidad · 120 ítems · 30 facetas</span></a>
             <a class="bvc-dd-a" href="/phq-gad/"><strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong><span>Tamizaje clínico combinado · 16 ítems · RCI</span></a>
           </div>
@@ -152,27 +153,23 @@
     </nav>
     <div class="bvc-actions">
       <a id="navAccountBtn" class="bvc-acct-btn" href="/app/">Iniciar sesión</a>
-      <button type="button" id="bvcMobBtn" class="bvc-mob-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="bvcMobDrawer">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="bvcMobDrawer">
+        <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
       </button>
     </div>
   </div>
 </header>
-<div id="bvcMobBg" class="bvc-mob-bg" hidden></div>
-<aside id="bvcMobDrawer" class="bvc-mob-drw" hidden aria-label="Menú móvil">
-  <div class="bvc-mob-top">
-    <span class="bvc-brand"><span class="bvc-brand-p">BIVEC</span> <span class="bvc-brand-a">Open Lab</span></span>
-    <button type="button" id="bvcMobClose" class="bvc-mob-close" aria-label="Cerrar menú">✕</button>
-  </div>
-  <nav class="bvc-mob-list"></nav>
-  <div class="bvc-mob-cta"><a id="bvcMobAcctBtn" class="bvc-acct-btn" href="/app/">Iniciar sesión</a></div>
-</aside>
+<div id="bvcMobDrawer" class="bvc-mob-drw" hidden aria-label="Menú móvil">
+  <nav class="bvc-mob-list" aria-label="Navegación móvil"></nav>
+  <div class="bvc-mob-cta" style="padding:0.75rem 1rem;"><a id="bvcMobAcctBtn" class="bvc-acct-btn" href="/app/">Iniciar sesión</a></div>
+</div>
+<div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
 <!-- BIVEC:HEADER:END -->
 <main class="voc-main">
 
 <nav class="bvc-crumb" aria-label="Ruta de navegación"><a href="/">Inicio</a> › <a href="/orientacion-vocacional/">Orientación vocacional</a> › <span aria-current="page">Colegios y orientadores</span></nav>
 <section class="voc-hero">
-  <span class="voc-kicker">DECE · Orientación Educativa · Psicopedagogía · 0 PII</span>
+  <span class="voc-kicker">Orientación Educativa · Psicopedagogía · Universidades · 0 PII</span>
   <h1>Plataforma de Orientación Vocacional para Colegios y Orientadores</h1>
   <p class="voc-lead">Jubila las macros Excel bloqueadas, los pines caros por alumno y los PDF cerrados que no puedes editar. Evalúa cursos enteros bajo arquitectura <strong>0-PII segura para menores (&lt;18)</strong> y genera <strong>informes Word (.docx) editables marca blanca</strong> en segundos.</p>
   <div class="voc-cta-row">
@@ -198,7 +195,7 @@
 </section>
 
 <section class="voc-sec">
-  <h2>Los 3 problemas reales que resuelve para DECE, orientadores y psicopedagogos privados</h2>
+  <h2>Los 3 problemas reales que resuelve para orientadores educativos, universidades y psicopedagogos en LATAM, España y EE. UU.</h2>
   <div class="voc-grid-3">
     <div class="voc-panel"><h3>1. Informe Word editable (.docx)</h3><p class="voc-muted-sm">Si cobras por orientación vocacional privada o entregas devoluciones a familias, necesitas insertar tu logo y las notas de entrevista clínica. Cada informe sale listo para abrir en Word o Google Docs.</p></div>
     <div class="voc-panel"><h3>2. ZIP masivo por salón en 1 clic</h3><p class="voc-muted-sm">Exporta en una sola descarga todos los informes individuales `.docx` del curso + la base consolidada para Excel/Jamovi + la sintaxis SPSS lista para reportes institucionales.</p></div>
@@ -210,13 +207,24 @@
   </div>
 </section>
 
+<section class="voc-apa-card no-print" aria-label="Cómo citar en APA 7">
+  <h2 style="margin:0 0 0.25rem;font-size:1.12rem;color:#142B47;">Cómo citar en tu tesis, informe o artículo (APA 7.ª edición)</h2>
+  <div class="voc-apa-quote">
+    Imbaquingo Castro, J. A. (2026). <em>Orientación Vocacional de Holland en Español (O*NET® Mini-IP, 30 ítems), Matriz Personalidad Big Five y Crosswalk Laboral en 22 Países</em> (Manual Técnico BIVEC-MT-03, Versión 1.0) [Manual técnico y aplicación web]. BIVEC Open Lab. https://somosbivec.com/orientacion-vocacional/
+  </div>
+  <div class="voc-cta-row" style="margin-top:0;">
+    <button type="button" class="bvc-btn-pri" onclick="window.BivecCopy && window.BivecCopy('Imbaquingo Castro, J. A. (2026). Orientación Vocacional de Holland en Español (O*NET® Mini-IP, 30 ítems), Matriz Personalidad Big Five y Crosswalk Laboral en 22 Países (Manual Técnico BIVEC-MT-03, Versión 1.0) [Manual técnico y aplicación web]. BIVEC Open Lab. https://somosbivec.com/orientacion-vocacional/', this, '✓ Cita APA 7 copiada')">Copiar cita APA 7</button>
+    <button type="button" class="bvc-btn-sec" onclick="window.BivecApaCitation && window.BivecApaCitation.openDrawer('vocacional', {}, 'instrument')">Párrafo de Método, BibTeX y Zotero (.RIS)</button>
+  </div>
+</section>
+
 <section class="voc-sec" aria-label="Guías y descargas de orientación vocacional">
   <h2>Más recursos gratuitos de orientación vocacional</h2>
   <div class="voc-grid-3">
     <a class="voc-card-link" href="/orientacion-vocacional/">
       <span class="voc-card-tag">Test gratis sin registro</span>
       <strong>Test de Orientación Vocacional Online</strong>
-      <span>30 preguntas oficiales de Holland + Big Five + salarios en 6 países.</span>
+      <span>30 preguntas oficiales de Holland + Big Five + salarios en 22 países (LATAM, España y EE. UU.).</span>
     </a>
     <a class="voc-card-link" href="/orientacion-vocacional/adultos/">
       <span class="voc-card-tag">Todo el año</span>
@@ -224,7 +232,7 @@
       <span>Pensado para profesionales de 20 a 50 años evaluando transición laboral.</span>
     </a>
     <a class="voc-card-link" href="/orientacion-vocacional/orientadores-colegios/">
-      <span class="voc-card-tag">Colegios y DECE · 0 PII</span>
+      <span class="voc-card-tag">Colegios y orientadores · 0 PII</span>
       <strong>Plataforma para Colegios y Orientadores</strong>
       <span>Informes Word editables, ZIP por curso y consentimiento parental 22 países.</span>
     </a>
@@ -255,29 +263,48 @@
   <div class="bvc-ftr-in">
     <div class="bvc-ftr-grid">
       <div class="bvc-ftr-about">
-        <a class="bvc-brand" href="/"><span class="bvc-brand-p">BIVEC</span> <span class="bvc-brand-a">Open Lab</span></a>
-        <p>Infraestructura abierta de evaluación psicológica, orientación vocacional y psicometría en español sin recolección obligatoria de datos personales (0 PII).</p>
+        <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio">
+          <span class="bvc-brand-p">BIVEC</span>
+          <span class="bvc-brand-a">Open Lab</span>
+        </a>
+        <p>Psicometría abierta, validada y privada en español para Latinoamérica, España y Estados Unidos.</p>
+        <a class="bvc-ftr-mail" href="mailto:somosbivec@gmail.com">somosbivec@gmail.com</a>
       </div>
       <div class="bvc-ftr-col">
-        <h4>Evaluación</h4>
-        <a href="/orientacion-vocacional/">Orientación vocacional</a>
-        <a href="/big-five/">Test Big Five (BF-ES)</a>
+        <h4>Tests</h4>
+        <a href="/evaluacion/">Catálogo de tests</a>
+        <a href="/orientacion-vocacional/">Orientación vocacional (Holland)</a>
+        <a href="/big-five/">Big Five (BF-ES)</a>
         <a href="/phq-gad/">PHQ-9 y GAD-7</a>
-        <a href="/evaluacion/">Catálogo completo</a>
+        <a href="/phq-9/">Test PHQ-9 (Depresión)</a>
+        <a href="/gad-7/">Test GAD-7 (Ansiedad)</a>
+      </div>
+      <div class="bvc-ftr-col">
+        <h4>Manuales y API</h4>
+        <a href="/orientacion-vocacional/test-de-holland-pdf-excel/">Manual y Excel Vocacional</a>
+        <a href="/test-big-five-es/recursos.html">Manual Big Five (BF-ES)</a>
+        <a href="/test-phq-gad-es/recursos.html">Manual PHQ-9 / GAD-7</a>
+        <a href="/tesis/">Matriz para tesis</a>
+        <a href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">API REST y MCP ↗</a>
+        <a href="/llms.txt">Índice para IA (llms.txt)</a>
       </div>
       <div class="bvc-ftr-col">
         <h4>Plataforma</h4>
-        <a href="/orientacion-vocacional/orientadores-colegios/">Para colegios y orientadores</a>
-        <a href="/herramientas/">Herramientas gratis APA 7</a>
-        <a href="/tesis/">Kit para tesis</a>
-        <a href="/instituciones/#planes">Planes y precios</a>
+        <a href="/app/">Mi cuenta</a>
+        <a href="/herramientas/">Herramientas gratis</a>
+        <a href="/instituciones/#planes">Planes y capacidades</a>
+        <a href="/colaborar/">Auditor Excel y colaborar</a>
+        <a href="/impacto/">Impacto abierto</a>
+        <a href="/v/">Verificador de constancias</a>
       </div>
       <div class="bvc-ftr-col">
-        <h4>Ciencia abierta</h4>
-        <a href="/impacto/">Impacto abierto</a>
+        <h4>Laboratorio</h4>
         <a href="/nosotros/">Acerca de nosotros</a>
-        <a href="/privacidad/">Privacidad y 0 PII</a>
+        <a href="/privacidad/">Privacidad</a>
         <a href="/permanencia/">Pacto de permanencia</a>
+        <a href="/terminos/">Términos y reembolsos</a>
+        <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="https://huggingface.co/bivec-open-lab" target="_blank" rel="noopener noreferrer">Hugging Face ↗</a>
       </div>
     </div>
     <div class="bvc-ftr-bot">

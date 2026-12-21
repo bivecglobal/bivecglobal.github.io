@@ -1,9 +1,20 @@
-/* BIVEC Open Lab — Pure Browser Editable Word (.docx) Vocational Report & Bulk Classroom ZIP Exporter
+/* BIVEC Open Lab — Pure Browser Editable Word (.docx) Vocational Report (with Embedded Charts!) & Bulk Group/Classroom ZIP Exporter
  * Zero external dependencies · 100% client-side (0 PII) · Compatible with Word, Google Docs & LibreOffice
- * Enforces Chile CC BY-NC guard on commercial/white-label exports + includes mandatory USDOL/ETA attribution.
+ * Embeds crisp high-DPI PNG charts (Holland Hexagon + 6-Area Score Bars & Group Distribution Charts) inside .docx via OpenXML DrawingML.
+ * Enforces Chile CC BY-NC guard on commercial/white-label exports + includes mandatory USDOL/ETA attribution & APA 7 citation.
  */
 (function (global) {
   "use strict";
+
+  var RIASEC_ORDER = ["R", "I", "A", "S", "E", "C"];
+  var RIASEC_NAMES = {
+    R: "Realista",
+    I: "Investigativo",
+    A: "Artístico",
+    S: "Social",
+    E: "Empresarial",
+    C: "Convencional"
+  };
 
   var CRC_TABLE = (function () {
     var t = new Uint32Array(256);
@@ -33,6 +44,356 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&apos;");
+  }
+
+  function dataUrlToUint8(dataUrl) {
+    if (!dataUrl || typeof dataUrl !== "string" || dataUrl.indexOf(",") === -1) return null;
+    try {
+      var b64 = dataUrl.split(",")[1];
+      var bin = atob(b64);
+      var out = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function roundRectPath(ctx, x, y, w, h, r) {
+    var rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.lineTo(x + w - rr, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
+    ctx.lineTo(x + w, y + h - rr);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+    ctx.lineTo(x + rr, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
+    ctx.lineTo(x, y + rr);
+    ctx.quadraticCurveTo(x, y, x + rr, y);
+    ctx.closePath();
+  }
+
+  /**
+   * Renders a crisp 1320x540 PNG combining:
+   * - Left: Geometric Holland Hexagon (R-I-A-S-E-C)
+   * - Right: Ranked 6-Area Horizontal Score Bars (0..20) + optional Big Five T-score strip
+   */
+  function renderIndividualChartPngBytes(res, b5) {
+    if (typeof document === "undefined" || !res || !res.scores) return null;
+    try {
+      var canvas = document.createElement("canvas");
+      canvas.width = 1320;
+      canvas.height = 540;
+      var ctx = canvas.getContext("2d");
+      if (!ctx) return null;
+
+      var fontSans = '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif';
+
+      // Card background + crisp border
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, 1320, 540);
+      roundRectPath(ctx, 4, 4, 1312, 532, 18);
+      ctx.fillStyle = "#F8FAFC";
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "#CBD5E1";
+      ctx.stroke();
+
+      // Top title strip
+      ctx.fillStyle = "#142B47";
+      ctx.font = "700 22px " + fontSans;
+      ctx.fillText("Perfil Gráfico de Intereses Vocacionales (Hexágono de Holland · 0 a 20 pts)", 34, 44);
+
+      var badgeTxt = "Código: " + (res.holland_code_3 || "—");
+      ctx.font = "700 20px " + fontSans;
+      var bw = Math.max(170, ctx.measureText(badgeTxt).width + 36);
+      roundRectPath(ctx, 1286 - bw, 18, bw, 36, 10);
+      ctx.fillStyle = "#142B47";
+      ctx.fill();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.textAlign = "center";
+      ctx.fillText(badgeTxt, 1286 - bw / 2, 43);
+      ctx.textAlign = "left";
+
+      // Divider line
+      ctx.beginPath();
+      ctx.moveTo(30, 66);
+      ctx.lineTo(1290, 66);
+      ctx.strokeStyle = "#E2E8F0";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // LEFT PANEL: White card for Hexagon
+      roundRectPath(ctx, 30, 84, 520, 426, 14);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fill();
+      ctx.strokeStyle = "#E2E8F0";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      var cx = 290, cy = 300, rMax = 136;
+      var angles = [-150, -90, -30, 30, 90, 150]; // R, I, A, S, E, C
+      function pt(deg, frac) {
+        var rad = (deg * Math.PI) / 180;
+        return [cx + rMax * frac * Math.cos(rad), cy + rMax * frac * Math.sin(rad)];
+      }
+
+      ctx.fillStyle = "#475569";
+      ctx.font = "600 16px " + fontSans;
+      ctx.textAlign = "center";
+      ctx.fillText("Estructura Hexagonal RIASEC", cx, 114);
+
+      // Rings (25%, 50%, 75%, 100%)
+      [0.25, 0.5, 0.75, 1.0].forEach(function (f) {
+        ctx.beginPath();
+        angles.forEach(function (a, i) {
+          var p = pt(a, f);
+          if (i === 0) ctx.moveTo(p[0], p[1]);
+          else ctx.lineTo(p[0], p[1]);
+        });
+        ctx.closePath();
+        ctx.strokeStyle = f === 1.0 ? "#94A3B8" : "#E2E8F0";
+        ctx.lineWidth = f === 1.0 ? 1.6 : 1.2;
+        ctx.stroke();
+      });
+
+      // Radial axes
+      angles.forEach(function (a) {
+        var p = pt(a, 1.0);
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(p[0], p[1]);
+        ctx.strokeStyle = "#E2E8F0";
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+      });
+
+      // Score polygon
+      ctx.beginPath();
+      RIASEC_ORDER.forEach(function (k, idx) {
+        var frac = Math.max(0.07, Math.min(1, (Number(res.scores[k]) || 0) / 20));
+        var p = pt(angles[idx], frac);
+        if (idx === 0) ctx.moveTo(p[0], p[1]);
+        else ctx.lineTo(p[0], p[1]);
+      });
+      ctx.closePath();
+      ctx.fillStyle = "rgba(15, 118, 110, 0.22)";
+      ctx.fill();
+      ctx.strokeStyle = "#0F766E";
+      ctx.lineWidth = 3.2;
+      ctx.stroke();
+
+      // Vertices & Labels
+      RIASEC_ORDER.forEach(function (k, idx) {
+        var sc = Number(res.scores[k]) || 0;
+        var frac = Math.max(0.07, Math.min(1, sc / 20));
+        var p = pt(angles[idx], frac);
+        ctx.beginPath();
+        ctx.arc(p[0], p[1], 6.5, 0, Math.PI * 2);
+        ctx.fillStyle = "#142B47";
+        ctx.fill();
+        ctx.strokeStyle = "#FFFFFF";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        var lp = pt(angles[idx], 1.25);
+        ctx.font = "700 15px " + fontSans;
+        ctx.fillStyle = "#0F172A";
+        if (idx === 1 || idx === 4) ctx.textAlign = "center";
+        else if (lp[0] < cx) ctx.textAlign = "right";
+        else ctx.textAlign = "left";
+        ctx.fillText(k + " · " + RIASEC_NAMES[k] + " (" + sc + ")", lp[0], lp[1] + 5);
+      });
+      ctx.textAlign = "left";
+
+      // RIGHT PANEL: Ranked Horizontal Bars
+      roundRectPath(ctx, 570, 84, 720, 426, 14);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fill();
+      ctx.strokeStyle = "#E2E8F0";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.fillStyle = "#142B47";
+      ctx.font = "700 17px " + fontSans;
+      ctx.fillText("Intensidad por Área Vocacional (Orden de Dominancia)", 596, 116);
+
+      var areas = (res.ranked_areas && res.ranked_areas.length === 6)
+        ? res.ranked_areas
+        : RIASEC_ORDER.map(function (k, i) {
+            var s = Number(res.scores[k]) || 0;
+            return { rank: i + 1, code: k, name_es: RIASEC_NAMES[k], score: s, pct: Math.round((s / 20) * 100) };
+          });
+
+      var startY = 142;
+      var rowH = b5 ? 52 : 58;
+      areas.forEach(function (a, idx) {
+        var y = startY + idx * rowH;
+        var isTop3 = idx < 3 && !res.flat_profile;
+        var level = a.score >= 15 ? "Muy alto" : (a.score >= 11 ? "Alto" : (a.score >= 6 ? "Moderado" : "Bajo"));
+
+        ctx.fillStyle = isTop3 ? "#0F172A" : "#334155";
+        ctx.font = (isTop3 ? "700 " : "600 ") + "15px " + fontSans;
+        ctx.fillText((idx + 1) + ".°  " + a.name_es + " (" + a.code + ")", 596, y);
+
+        ctx.textAlign = "right";
+        ctx.fillStyle = isTop3 ? "#142B47" : "#475569";
+        ctx.font = "700 15px " + fontSans;
+        ctx.fillText(a.score + " / 20  ·  " + level, 1264, y);
+        ctx.textAlign = "left";
+
+        // Bar track
+        var bx = 596, by = y + 9, bwTrack = 668, bh = 16;
+        roundRectPath(ctx, bx, by, bwTrack, bh, 8);
+        ctx.fillStyle = "#E2E8F0";
+        ctx.fill();
+
+        var fillW = Math.max(10, Math.round((Math.min(20, Math.max(0, a.score)) / 20) * bwTrack));
+        if (a.score > 0) {
+          roundRectPath(ctx, bx, by, fillW, bh, 8);
+          ctx.fillStyle = idx === 0 ? "#142B47" : (isTop3 ? "#0F766E" : "#64748B");
+          ctx.fill();
+        }
+      });
+
+      if (b5 && Number.isFinite(Number(b5.C))) {
+        roundRectPath(ctx, 596, 456, 668, 38, 9);
+        ctx.fillStyle = "#F0FDFA";
+        ctx.fill();
+        ctx.strokeStyle = "#99F6E4";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+        ctx.fillStyle = "#134E4A";
+        ctx.font = "600 14px " + fontSans;
+        ctx.fillText(
+          "Big Five vinculado (Puntajes T, media 50):   Responsabilidad C=" + b5.C +
+          "   ·   Neuroticismo N=" + b5.N +
+          "   ·   Apertura O=" + b5.O +
+          "   ·   Extraversión E=" + b5.E +
+          "   ·   Amabilidad A=" + b5.A,
+          610,
+          480
+        );
+      }
+
+      return dataUrlToUint8(canvas.toDataURL("image/png"));
+    } catch (e) {
+      return null;
+    }
+  }
+
+  /**
+   * Renders a crisp 1320x500 PNG for Group / Cohort Executive Word Reports:
+   * - Left: Group Mean Score per Holland Area (0..20)
+   * - Right: Dominant Area Distribution across Participants (n & %)
+   */
+  function renderGroupChartPngBytes(stats, groupTitle) {
+    if (typeof document === "undefined" || !stats) return null;
+    try {
+      var canvas = document.createElement("canvas");
+      canvas.width = 1320;
+      canvas.height = 500;
+      var ctx = canvas.getContext("2d");
+      if (!ctx) return null;
+      var fontSans = '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif';
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, 1320, 500);
+      roundRectPath(ctx, 4, 4, 1312, 492, 18);
+      ctx.fillStyle = "#F8FAFC";
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "#CBD5E1";
+      ctx.stroke();
+
+      ctx.fillStyle = "#142B47";
+      ctx.font = "700 21px " + fontSans;
+      var ttl = "Resumen Gráfico del Grupo: " + String(groupTitle || "Cohorte Vocacional").slice(0, 48) + " (N = " + (stats.validN || 0) + ")";
+      ctx.fillText(ttl, 34, 44);
+
+      ctx.beginPath();
+      ctx.moveTo(30, 64);
+      ctx.lineTo(1290, 64);
+      ctx.strokeStyle = "#E2E8F0";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Left Card: Means (0..20)
+      roundRectPath(ctx, 30, 82, 615, 390, 14);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fill();
+      ctx.strokeStyle = "#E2E8F0";
+      ctx.stroke();
+
+      ctx.fillStyle = "#142B47";
+      ctx.font = "700 17px " + fontSans;
+      ctx.fillText("Promedio Grupal por Área (Escala 0 a 20)", 54, 114);
+
+      // Right Card: Primary Area Counts
+      roundRectPath(ctx, 675, 82, 615, 390, 14);
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fill();
+      ctx.strokeStyle = "#E2E8F0";
+      ctx.stroke();
+
+      ctx.fillStyle = "#0F766E";
+      ctx.font = "700 17px " + fontSans;
+      ctx.fillText("Distribución del Área Dominante (#1 por persona)", 699, 114);
+
+      var tot = Math.max(1, stats.validN || 1);
+      RIASEC_ORDER.forEach(function (k, idx) {
+        var y = 148 + idx * 54;
+        var m = Number((stats.means && stats.means[k]) || 0);
+        var sd = Number((stats.sds && stats.sds[k]) || 0);
+        var cnt = Number((stats.domCounts && stats.domCounts[k]) || 0);
+        var pctDom = Math.round((cnt / tot) * 100);
+
+        // Left bar
+        ctx.fillStyle = "#0F172A";
+        ctx.font = "600 15px " + fontSans;
+        ctx.fillText(k + " · " + RIASEC_NAMES[k], 54, y);
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#142B47";
+        ctx.font = "700 15px " + fontSans;
+        ctx.fillText("M = " + m.toFixed(1) + " (DE " + sd.toFixed(1) + ")", 620, y);
+        ctx.textAlign = "left";
+
+        roundRectPath(ctx, 54, y + 8, 566, 15, 7);
+        ctx.fillStyle = "#E2E8F0";
+        ctx.fill();
+        var mw = Math.max(8, Math.round((Math.min(20, Math.max(0, m)) / 20) * 566));
+        if (m > 0) {
+          roundRectPath(ctx, 54, y + 8, mw, 15, 7);
+          ctx.fillStyle = "#142B47";
+          ctx.fill();
+        }
+
+        // Right bar
+        ctx.fillStyle = "#0F172A";
+        ctx.font = "600 15px " + fontSans;
+        ctx.fillText(k + " · " + RIASEC_NAMES[k], 699, y);
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#0F766E";
+        ctx.font = "700 15px " + fontSans;
+        ctx.fillText(cnt + " pers. (" + pctDom + "%)", 1265, y);
+        ctx.textAlign = "left";
+
+        roundRectPath(ctx, 699, y + 8, 566, 15, 7);
+        ctx.fillStyle = "#E2E8F0";
+        ctx.fill();
+        var cw = Math.max(8, Math.round((pctDom / 100) * 566));
+        if (cnt > 0) {
+          roundRectPath(ctx, 699, y + 8, cw, 15, 7);
+          ctx.fillStyle = "#0F766E";
+          ctx.fill();
+        }
+      });
+
+      return dataUrlToUint8(canvas.toDataURL("image/png"));
+    } catch (e) {
+      return null;
+    }
   }
 
   function buildZipUint8(entries) {
@@ -140,8 +501,31 @@
       ? '<w:pBdr><w:bottom w:val="single" w:sz="8" w:space="4" w:color="142B47"/></w:pBdr>'
       : (opts.leftAccent ? '<w:pBdr><w:left w:val="single" w:sz="18" w:space="8" w:color="0F766E"/></w:pBdr>' : "");
     var shd = opts.shade ? '<w:shd w:val="clear" w:color="auto" w:fill="' + opts.shade + '"/>' : "";
-    var pPr = '<w:pPr>' + pBdr + shd + '<w:spacing w:before="' + sb + '" w:after="' + sa + '" w:line="264" w:lineRule="auto"/></w:pPr>';
+    var jc = opts.align ? '<w:jc w:val="' + opts.align + '"/>' : "";
+    var pPr = '<w:pPr>' + jc + pBdr + shd + '<w:spacing w:before="' + sb + '" w:after="' + sa + '" w:line="264" w:lineRule="auto"/></w:pPr>';
     return "<w:p>" + pPr + "<w:r>" + rPr + '<w:t xml:space="preserve">' + xmlEsc(text) + "</w:t></w:r></w:p>";
+  }
+
+  function imageXml(relId, cxEmu, cyEmu, altText, imgId) {
+    var idNum = imgId || 1;
+    return (
+      '<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="80" w:after="120"/></w:pPr>' +
+      '<w:r><w:drawing>' +
+      '<wp:inline distT="0" distB="0" distL="0" distR="0">' +
+      '<wp:extent cx="' + cxEmu + '" cy="' + cyEmu + '"/>' +
+      '<wp:effectExtent l="0" t="0" r="0" b="0"/>' +
+      '<wp:docPr id="' + idNum + '" name="GraficoBIVEC' + idNum + '" descr="' + xmlEsc(altText || "Gráfico vocacional BIVEC") + '"/>' +
+      '<wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>' +
+      '<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+      '<pic:pic>' +
+      '<pic:nvPicPr><pic:cNvPr id="' + idNum + '" name="chart' + idNum + '.png"/><pic:cNvPicPr/></pic:nvPicPr>' +
+      '<pic:blipFill><a:blip r:embed="' + relId + '"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>' +
+      '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + cxEmu + '" cy="' + cyEmu + '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>' +
+      '</pic:pic>' +
+      '</a:graphicData></a:graphic>' +
+      '</wp:inline>' +
+      '</w:drawing></w:r></w:p>'
+    );
   }
 
   function tableXml(headers, rows, colWidths) {
@@ -166,7 +550,7 @@
         '</w:tcPr><w:p><w:pPr><w:spacing w:before="20" w:after="20"/></w:pPr><w:r>' +
         '<w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/>' +
         (isHdr ? "<w:b/>" : "") +
-        '<w:color w:val="' + (isHdr ? "142B47" : "0F172A") + '"/><w:sz w:val="' + (isHdr ? 18 : 18) + '"/></w:rPr>' +
+        '<w:color w:val="' + (isHdr ? "142B47" : "0F172A") + '"/><w:sz w:val="18"/></w:rPr>' +
         '<w:t xml:space="preserve">' + xmlEsc(txt) + "</w:t></w:r></w:p></w:tc>"
       );
     }
@@ -179,14 +563,19 @@
     return "<w:tbl>" + tblPr + grid + trs.join("") + "</w:tbl>";
   }
 
-  function wrapDocxBytes(bodyParts, docTitle) {
+  function wrapDocxBytes(bodyParts, docTitle, mediaList) {
+    mediaList = mediaList || [];
     var nowIso = new Date().toISOString().slice(0, 10) + "T12:00:00Z";
     var docXml =
       '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-      '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+      '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" ' +
+      'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" ' +
+      'xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" ' +
+      'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" ' +
+      'xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
       "<w:body>" +
       bodyParts.join("") +
-      '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1270" w:bottom="1134" w:left="1270"/></w:sectPr>' +
+      '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1080" w:right="1220" w:bottom="1080" w:left="1220"/></w:sectPr>' +
       "</w:body></w:document>";
 
     var contentTypes =
@@ -194,6 +583,7 @@
       '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
       '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
       '<Default Extension="xml" ContentType="application/xml"/>' +
+      '<Default Extension="png" ContentType="image/png"/>' +
       '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
       '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>' +
       "</Types>";
@@ -205,9 +595,13 @@
       '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>' +
       "</Relationships>";
 
+    var relItems = mediaList.map(function (m) {
+      return '<Relationship Id="' + m.relId + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="' + m.relTarget + '"/>';
+    }).join("");
+
     var docRels =
       '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
-      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"></Relationships>';
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + relItems + '</Relationships>';
 
     var coreXml =
       '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
@@ -217,69 +611,85 @@
       '<dcterms:created xsi:type="dcterms:W3CDTF">' + nowIso + "</dcterms:created>" +
       "</cp:coreProperties>";
 
-    return buildZipUint8([
+    var zipEntries = [
       { name: "[Content_Types].xml", content: contentTypes },
       { name: "_rels/.rels", content: rootRels },
       { name: "word/document.xml", content: docXml },
       { name: "word/_rels/document.xml.rels", content: docRels },
       { name: "docProps/core.xml", content: coreXml }
-    ]);
+    ];
+    for (var i = 0; i < mediaList.length; i++) {
+      zipEntries.push({ name: "word/" + mediaList[i].relTarget, content: mediaList[i].bytes });
+    }
+    return buildZipUint8(zipEntries);
   }
 
   /**
-   * Build editable Word (.docx) Vocational Counseling Report (brandable white-label for clinicians/orientadores)
-   * Returns Uint8Array bytes (so it can either be downloaded directly OR packed into a bulk classroom ZIP!).
+   * Build editable Word (.docx) Individual Vocational Counseling Report with embedded visual chart!
    */
   function buildVocationalReportDocxBytes(opts) {
     opts = opts || {};
     var res = opts.result;
     var country = opts.country || "MX";
     var commercialMode = Boolean(opts.commercialMode);
-    var headerOrg = (opts.orgName || "[ESCRIBA AQUÍ SU CONSULTORIO, COLEGIO O DEPARTAMENTO DE ORIENTACIÓN / DECE]").trim();
-    var counselor = (opts.counselorName || "[Nombre del profesional orientador · Cédula / Colegiado]").trim();
-    var participantLabel = (opts.participantAlias || "Código anónimo / Alias: [Completar localmente]").trim();
-    var today = new Date().toLocaleDateString("es-ES", { year: "numeric", month: "long", day: "numeric" });
+    var headerOrg = (opts.orgName || "").trim() || (commercialMode ? "[NOMBRE DE SU CONSULTORIO, COLEGIO O UNIVERSIDAD]" : "BIVEC Open Lab · Orientación Vocacional");
+    var counselor = (opts.counselorName || "").trim() || "Autoadministrado / Profesional orientador";
+    var participantLabel = (opts.participantAlias || "").trim() || "Anónimo (0 PII)";
+    var includeSig = opts.includeSig !== false;
+    var today = opts.dateLabel || new Date().toLocaleDateString("es-ES", { year: "numeric", month: "long", day: "numeric" });
 
     var parts = [];
+    var mediaList = [];
+
     parts.push(pXml(headerOrg.toUpperCase(), { bold: true, size: 18, color: "475569", before: 0, after: 40 }));
     parts.push(pXml("INFORME DE ORIENTACIÓN VOCACIONAL Y EXPLORACIÓN DE CARRERAS", { bold: true, size: 28, color: "142B47", before: 20, after: 80, bottomBorder: true }));
-    parts.push(pXml("Documento editable (.docx) preparado para entrega a familias, estudiantes o adultos en transición profesional. Puede modificar textos, añadir su logotipo e incorporar observaciones de entrevista.", { italic: true, size: 18, color: "475569", before: 40, after: 120 }));
+    parts.push(pXml("Documento editable (.docx) preparado para entrega a estudiantes, familias, universidades o adultos en transición profesional. Incluye gráfico hexagonal y barras de intensidad, referencias salariales en 22 países y espacio editable de entrevista.", { italic: true, size: 18, color: "475569", before: 40, after: 110 }));
 
     parts.push(tableXml(
-      ["Campo de identificación (0 PII en nube)", "Registro editable"],
+      ["Ficha de evaluación (0 PII)", "Detalle"],
       [
         ["Evaluado / Código anónimo", participantLabel],
         ["Fecha de emisión", today],
-        ["Profesional responsable", counselor],
-        ["Instrumento base", "Intereses de Holland — O*NET® Mini Interest Profiler en Español (30 ítems)"],
-        ["Código vocacional de 3 letras", res.holland_code_3 + (res.flat_profile ? " (Perfil indiferenciado: requiere entrevista ampliada)" : "")],
-        ["Mercado laboral de referencia", (opts.sourceMeta && opts.sourceMeta.country ? opts.sourceMeta.country : country) + " · " + (opts.sourceMeta ? opts.sourceMeta.source_name : "Fuentes oficiales")]
+        ["Responsable / Modalidad", counselor],
+        ["Instrumento base", "Intereses de Holland — O*NET® Mini Interest Profiler en Español (30 ítems · BIVEC-MT-03 v1.0)"],
+        ["Código vocacional dominante", res.holland_code_3 + (res.flat_profile ? " (Perfil indiferenciado: rango ≤ 2 pts, explorar en entrevista)" : "")],
+        ["País de referencia laboral", (opts.sourceMeta && opts.sourceMeta.country ? opts.sourceMeta.country : country) + " · " + (opts.sourceMeta ? opts.sourceMeta.source_name : "Fuentes oficiales")]
       ],
-      [3400, 5960]
+      [3300, 6060]
     ));
 
-    parts.push(pXml("1. Perfil de Intereses Vocacionales (Hexágono de Holland · 0 a 20 puntos)", { bold: true, size: 22, color: "142B47", before: 180, after: 80 }));
-    var areaRows = res.ranked_areas.map(function (a) {
+    parts.push(pXml("1. Perfil Gráfico y Puntajes de Intereses Vocacionales (Hexágono de Holland · 0 a 20 puntos)", { bold: true, size: 22, color: "142B47", before: 160, after: 60 }));
+
+    var chartPng = renderIndividualChartPngBytes(res, opts.big5T || null);
+    if (chartPng && chartPng.length > 0) {
+      mediaList.push({ relId: "rIdImg1", relTarget: "media/chart1.png", bytes: chartPng });
+      // 16.2 cm x 6.62 cm -> 5832000 x 2385800 EMUs
+      parts.push(imageXml("rIdImg1", 5832000, 2385800, "Hexágono de Holland y barras de puntaje vocacional", 1));
+    }
+
+    var areaRows = (res.ranked_areas || []).map(function (a) {
       var level = a.score >= 15 ? "Muy alto" : (a.score >= 11 ? "Alto" : (a.score >= 6 ? "Moderado" : "Bajo"));
       return [a.rank + ".°", a.code + " — " + a.name_es, a.score + " / 20 (" + a.pct + "%)", level];
     });
     parts.push(tableXml(["Orden", "Área vocacional", "Puntaje", "Intensidad"], areaRows, [900, 3960, 2300, 2200]));
-    parts.push(pXml("Nota metodológica: Los intereses vocacionales reflejan preferencia y motivación intrínseca hacia actividades laborales; NO miden cociente intelectual ni rendimiento académico previo.", { italic: true, size: 18, color: "475569", before: 60, after: 120 }));
+    parts.push(pXml("Nota metodológica: Los intereses vocacionales reflejan preferencia y motivación intrínseca hacia actividades laborales; NO miden aptitud cognitiva ni rendimiento académico previo.", { italic: true, size: 18, color: "475569", before: 60, after: 110 }));
 
     // Big Five Cross-Matrix section
-    parts.push(pXml("2. Cruce Personalidad Big Five × Intereses (Persistencia y Riesgo de Desgaste)", { bold: true, size: 22, color: "142B47", before: 140, after: 80 }));
+    parts.push(pXml("2. Cruce Personalidad Big Five × Intereses (Persistencia y Riesgo de Desgaste)", { bold: true, size: 22, color: "142B47", before: 130, after: 70 }));
     if (res.big5_friction_diagnostics && res.big5_friction_diagnostics.length > 0) {
       res.big5_friction_diagnostics.forEach(function (d) {
-        parts.push(pXml((d.type === "watch" ? "[ALERTA DE CUIDADO] " : "[FORTALEZA] ") + d.pair + ": " + d.message, { size: 19, color: "0F172A", before: 40, after: 80, leftAccent: true, shade: "F8FAFC" }));
+        parts.push(pXml((d.type === "watch" ? "[PUNTO DE CUIDADO] " : "[FORTALEZA] ") + d.pair + ": " + d.message, { size: 19, color: "0F172A", before: 40, after: 80, leftAccent: true, shade: "F8FAFC" }));
       });
+    } else if (opts.big5T) {
+      parts.push(pXml("Puntajes Big Five vinculados (T, media 50): Responsabilidad C=" + opts.big5T.C + ", Reactividad Emocional N=" + opts.big5T.N + ", Apertura O=" + opts.big5T.O + ", Extraversión E=" + opts.big5T.E + ", Amabilidad A=" + opts.big5T.A + ". Perfil equilibrado sin alertas críticas de fricción con el código " + res.holland_code_3 + ".", { size: 19, color: "0F172A", before: 40, after: 90, leftAccent: true, shade: "F8FAFC" }));
     } else {
-      parts.push(pXml("No se incorporaron puntajes Big Five (BF-ES) en este corte. Recomendación: aplicar el Test Big Five (https://somosbivec.com/test-big-five-es/) para evaluar Responsabilidad (factor protector contra deserción universitaria) y Reactividad Emocional de forma independiente a los intereses (Rounds et al., 2016).", { size: 19, color: "334155", before: 40, after: 100 }));
+      parts.push(pXml("No se vincularon puntajes Big Five (BF-ES) en esta evaluación. Recomendación opcional: aplicar en conjunto el Test Big Five (https://somosbivec.com/test-big-five-es/) para valorar Responsabilidad (factor protector contra deserción universitaria) y Estabilidad Emocional (Rounds et al., 2016).", { size: 19, color: "334155", before: 40, after: 100 }));
     }
 
     // Top career matches & official labor market data
-    parts.push(pXml("3. Familias de Carreras con Mayor Afinidad y Panorama Laboral Oficial", { bold: true, size: 22, color: "142B47", before: 140, after: 80 }));
+    parts.push(pXml("3. Familias de Carreras con Mayor Afinidad y Panorama Laboral", { bold: true, size: 22, color: "142B47", before: 130, after: 70 }));
     var careerRows = (res.top_career_matches || []).slice(0, 6).map(function (m, idx) {
-      var lm = (m.labor_markets && m.labor_markets[country]) || null;
+      var lm = (m.labor_markets && (m.labor_markets[country] || m.labor_markets.INT)) || null;
       var salTxt = "Consultar fuente nacional";
       var empTxt = "—";
       if (lm) {
@@ -298,87 +708,244 @@
         empTxt
       ];
     });
-    parts.push(tableXml(["Familia profesional / carrera", "Afinidad", "Referencia salarial oficial", "Empleabilidad / demanda"], careerRows, [3200, 1460, 2400, 2300]));
+    parts.push(tableXml(["Familia profesional / carrera", "Afinidad", "Referencia salarial", "Empleabilidad / demanda"], careerRows, [3200, 1460, 2400, 2300]));
 
     if (opts.sourceMeta) {
-      parts.push(pXml("Fuente laboral oficial (" + opts.sourceMeta.country + "): " + opts.sourceMeta.source_name + " (" + opts.sourceMeta.reference_year + "). " + opts.sourceMeta.caveat + " URL: " + opts.sourceMeta.source_url, { italic: true, size: 17, color: "475569", before: 60, after: 120 }));
+      parts.push(pXml("Fuente laboral (" + opts.sourceMeta.country + "): " + opts.sourceMeta.source_name + " (" + opts.sourceMeta.reference_year + "). " + opts.sourceMeta.caveat + " URL: " + opts.sourceMeta.source_url, { italic: true, size: 17, color: "475569", before: 60, after: 110 }));
     }
 
-    // Editable clinician interview & action plan section (THE #1 requested deliverable by private counselors!)
-    parts.push(pXml("4. Síntesis de Entrevista Clínica / Psicopedagógica (Espacio Editable)", { bold: true, size: 22, color: "142B47", before: 140, after: 80 }));
-    parts.push(pXml("• Expectativas familiares y viabilidad económica/becas: [Completar tras la entrevista con estudiante y familia]", { size: 19, before: 30, after: 60 }));
-    parts.push(pXml("• Materias de mayor rendimiento y hábitos de estudio observados: [Completar]", { size: 19, before: 30, after: 60 }));
-    parts.push(pXml("• Plan de exploración recomendado (próximos 30 días): [1. Revisar mallas curriculares de las 3 carreras principales; 2. Entrevistar a 1 profesional en ejercicio; 3. Contrastar acceso universitario o técnico superior]", { size: 19, before: 30, after: 120 }));
+    // Editable clinician interview & action plan section
+    parts.push(pXml("4. Síntesis de Entrevista y Plan de Exploración (Espacio Editable)", { bold: true, size: 22, color: "142B47", before: 130, after: 70 }));
+    parts.push(pXml("• Viabilidad económica, becas y preferencias geográficas: [Completar tras la entrevista]", { size: 19, before: 30, after: 55 }));
+    parts.push(pXml("• Fortalezas académicas, experiencia previa y hábitos de estudio: [Completar]", { size: 19, before: 30, after: 55 }));
+    parts.push(pXml("• Plan de acción recomendado (próximos 30 días): [1. Comparar mallas curriculares de las 3 carreras principales; 2. Conversar con 1 profesional en ejercicio; 3. Evaluar modalidad universitaria o técnica superior]", { size: 19, before: 30, after: 110 }));
 
-    parts.push(pXml("Firma del profesional orientador: ______________________________    Fecha: " + today, { size: 19, color: "142B47", before: 120, after: 140 }));
+    if (includeSig) {
+      parts.push(pXml("Firma del profesional / responsable: ______________________________    Fecha: " + today, { size: 19, color: "142B47", before: 110, after: 130 }));
+    }
 
     // Mandatory USDOL/ETA Attribution & APA 7
-    parts.push(pXml("Atribución oficial y licencia (USDOL/ETA & BIVEC Open Lab)", { bold: true, size: 18, color: "475569", before: 120, after: 40 }));
-    parts.push(pXml(res.usdol_attribution || "Esta herramienta incluye información de las O*NET® Career Exploration Tools del U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), utilizada bajo la O*NET Tools Developer License (https://www.onetcenter.org/license_tools.html). O*NET® es una marca registrada de USDOL/ETA. USDOL/ETA no ha aprobado ni respaldado las extensiones de BIVEC Open Lab.", { size: 16, color: "475569", before: 20, after: 50 }));
-    parts.push(pXml("Cita APA 7 sugerida: Imbaquingo Castro, J. A. (2026). Orientación Vocacional de Holland en Español (O*NET® Mini-IP), Matriz Personalidad Big Five y Crosswalk Laboral Hispano (Manual Técnico BIVEC-MT-03, v1.0). BIVEC Open Lab. https://somosbivec.com/orientacion-vocacional/", { size: 16, color: "475569", before: 20, after: 40 }));
+    if (!commercialMode) {
+      parts.push(pXml("Atribución oficial y cita APA 7 (USDOL/ETA & BIVEC Open Lab)", { bold: true, size: 18, color: "475569", before: 100, after: 40 }));
+    } else {
+      parts.push(pXml("Atribución de licencia obligatoria (USDOL/ETA)", { bold: true, size: 18, color: "475569", before: 100, after: 40 }));
+    }
+    parts.push(pXml(res.usdol_attribution || "Esta herramienta incluye información de las O*NET® Career Exploration Tools del U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), utilizada bajo la O*NET Tools Developer License (https://www.onetcenter.org/license_tools.html). O*NET® es una marca registrada de USDOL/ETA. USDOL/ETA no ha aprobado ni respaldado las extensiones de BIVEC Open Lab.", { size: 16, color: "475569", before: 20, after: 45 }));
+    if (!commercialMode) {
+      parts.push(pXml("Cita APA 7: Imbaquingo Castro, J. A. (2026). Orientación Vocacional de Holland en Español (O*NET® Mini-IP, 30 ítems), Matriz Personalidad Big Five y Crosswalk Laboral en 22 Países (Manual Técnico BIVEC-MT-03, v1.0). BIVEC Open Lab. https://somosbivec.com/orientacion-vocacional/", { size: 16, color: "475569", before: 15, after: 30 }));
+    }
 
-    return wrapDocxBytes(parts, "Informe Vocacional Editable — " + participantLabel);
+    return wrapDocxBytes(parts, "Informe Vocacional Editable — " + participantLabel, mediaList);
   }
 
   function downloadVocationalReportDocx(opts) {
     var bytes = buildVocationalReportDocxBytes(opts);
     var safeAlias = String(opts.participantAlias || "Individual").replace(/[^A-Za-z0-9_-]/g, "_").slice(0, 32) || "Individual";
-    triggerDownload(bytes, "Informe_Vocacional_Editable_" + safeAlias + "_BIVEC.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+    triggerDownload(bytes, "Informe_Vocacional_" + safeAlias + "_BIVEC.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+  }
+
+  function computeCohortStats(records) {
+    var valid = (records || []).filter(function (r) { return !r.quarantine; });
+    var useList = valid.length ? valid : (records || []);
+    var n = useList.length;
+    var means = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
+    var sds = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
+    var domCounts = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
+    var careerCounts = {};
+
+    if (n > 0) {
+      RIASEC_ORDER.forEach(function (k) {
+        var vals = useList.map(function (r) { return Number((r.result && r.result.scores && r.result.scores[k]) || 0); });
+        var m = vals.reduce(function (a, b) { return a + b; }, 0) / n;
+        var v = n > 1 ? vals.reduce(function (a, b) { return a + (b - m) * (b - m); }, 0) / (n - 1) : 0;
+        means[k] = m;
+        sds[k] = Math.sqrt(Math.max(0, v));
+      });
+      useList.forEach(function (r) {
+        var pa = r.result && r.result.primary_area;
+        if (pa && domCounts[pa] != null) domCounts[pa]++;
+        var top1 = (r.result && r.result.top_career_matches && r.result.top_career_matches[0]) ? r.result.top_career_matches[0].name_es : "";
+        if (top1) careerCounts[top1] = (careerCounts[top1] || 0) + 1;
+      });
+    }
+    var topCareers = Object.keys(careerCounts).map(function (name) {
+      return { name: name, count: careerCounts[name], pct: n > 0 ? Math.round((careerCounts[name] / n) * 100) : 0 };
+    }).sort(function (a, b) { return b.count - a.count; }).slice(0, 6);
+
+    return {
+      totalN: (records || []).length,
+      validN: valid.length || n,
+      flaggedN: Math.max(0, (records || []).length - valid.length),
+      means: means,
+      sds: sds,
+      domCounts: domCounts,
+      topCareers: topCareers
+    };
   }
 
   /**
-   * Build 1-click Bulk Classroom ZIP:
-   *  - Cohort summary CSV (UTF-8 BOM for Excel + Jamovi)
+   * Build Group / Cohort Executive Word Report (.docx) with embedded Group Chart PNG!
+   */
+  function buildGroupExecutiveDocxBytes(opts) {
+    opts = opts || {};
+    var records = opts.records || [];
+    var stats = computeCohortStats(records);
+    var groupTitle = (opts.groupTitle || opts.courseCode || "Evaluación Grupal Vocacional").trim();
+    var orgName = (opts.orgName || "").trim() || "BIVEC Open Lab · Informe Grupal Vocacional";
+    var counselor = (opts.counselorName || "").trim() || "Coordinación / Orientación";
+    var country = opts.country || "MX";
+    var today = new Date().toLocaleDateString("es-ES", { year: "numeric", month: "long", day: "numeric" });
+
+    var parts = [];
+    var mediaList = [];
+
+    parts.push(pXml(orgName.toUpperCase(), { bold: true, size: 18, color: "475569", before: 0, after: 40 }));
+    parts.push(pXml("INFORME EJECUTIVO GRUPAL DE ORIENTACIÓN VOCACIONAL (HOLLAND RIASEC)", { bold: true, size: 26, color: "142B47", before: 20, after: 80, bottomBorder: true }));
+
+    parts.push(tableXml(
+      ["Indicador del estudio / cohorte", "Registro"],
+      [
+        ["Grupo / Estudio", groupTitle],
+        ["Responsable", counselor],
+        ["Fecha de corte", today],
+        ["Participantes evaluados", stats.totalN + " totales · " + stats.validN + " protocolos válidos" + (stats.flaggedN > 0 ? " (" + stats.flaggedN + " con alerta de revisión)" : " (100% válidos)")],
+        ["Instrumento", "O*NET® Mini Interest Profiler en Español (30 ítems, escala 0–4 · BIVEC-MT-03 v1.0)"],
+        ["País de referencia laboral", (opts.sourceMeta && opts.sourceMeta.country ? opts.sourceMeta.country : country)]
+      ],
+      [3300, 6060]
+    ));
+
+    parts.push(pXml("1. Distribución Gráfica Grupal por Área de Holland", { bold: true, size: 22, color: "142B47", before: 150, after: 60 }));
+    var grpPng = renderGroupChartPngBytes(stats, groupTitle);
+    if (grpPng && grpPng.length > 0) {
+      mediaList.push({ relId: "rIdImg1", relTarget: "media/group_chart1.png", bytes: grpPng });
+      parts.push(imageXml("rIdImg1", 5832000, 2209000, "Gráfico grupal de promedios y áreas dominantes de Holland", 1));
+    }
+
+    var statRows = RIASEC_ORDER.map(function (k) {
+      var cnt = stats.domCounts[k] || 0;
+      var pct = stats.validN > 0 ? ((cnt / stats.validN) * 100).toFixed(1).replace(".", ",") + "%" : "0,0%";
+      return [
+        k + " — " + RIASEC_NAMES[k],
+        stats.means[k].toFixed(2).replace(".", ",") + " / 20",
+        stats.sds[k].toFixed(2).replace(".", ","),
+        cnt + " (" + pct + ")"
+      ];
+    });
+    parts.push(tableXml(["Área vocacional (RIASEC)", "Media grupal (M)", "Desv. Estándar (DE)", "Área #1 dominante (n y %)"], statRows, [2960, 2000, 2000, 2400]));
+
+    if (stats.topCareers.length > 0) {
+      parts.push(pXml("2. Familias Profesionales con Mayor Frecuencia como Opción #1 en el Grupo", { bold: true, size: 22, color: "142B47", before: 150, after: 60 }));
+      var topCarRows = stats.topCareers.map(function (c, i) {
+        return [(i + 1) + ".°", c.name, c.count + " participantes", c.pct + "% del grupo"];
+      });
+      parts.push(tableXml(["Orden", "Familia de carreras (CINE-F)", "Frecuencia", "Porcentaje"], topCarRows, [900, 4660, 1900, 1900]));
+    }
+
+    parts.push(pXml("3. Listado Consolidado de Participantes (Códigos Anónimos 0-PII)", { bold: true, size: 22, color: "142B47", before: 150, after: 60 }));
+    var rosterRows = records.slice(0, 250).map(function (rec, i) {
+      var top1 = (rec.result && rec.result.top_career_matches && rec.result.top_career_matches[0]) ? rec.result.top_career_matches[0] : { name_es: "—", fit_pct: 0 };
+      var sc = (rec.result && rec.result.scores) || { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
+      return [
+        String(rec.alias || ("P-" + (i + 1))),
+        (rec.result ? rec.result.holland_code_3 : "—") + (rec.quarantine ? " *" : ""),
+        sc.R + "-" + sc.I + "-" + sc.A + "-" + sc.S + "-" + sc.E + "-" + sc.C,
+        top1.name_es + " (" + top1.fit_pct + "%)"
+      ];
+    });
+    parts.push(tableXml(["Código / Alias", "Holland", "R-I-A-S-E-C", "Familia profesional #1"], rosterRows, [1800, 1460, 2100, 4000]));
+
+    parts.push(pXml("4. Nota Metodológica y Cita APA 7 Lista para Tesis o Memoria Institucional", { bold: true, size: 20, color: "142B47", before: 140, after: 50 }));
+    parts.push(pXml("Para la evaluación de intereses vocacionales se aplicó el O*NET® Mini Interest Profiler en español (30 reactivos, escala Likert 0–4; Rounds et al., 2016), fundamentado en el modelo hexagonal de Holland (1997), bajo el protocolo abierto BIVEC-MT-03 v1.0 (Imbaquingo Castro, 2026). Se evaluaron N = " + stats.totalN + " participantes, obteniéndose n = " + stats.validN + " protocolos válidos tras el control automático de calidad de respuesta.", { italic: true, size: 18, color: "334155", before: 20, after: 70, leftAccent: true, shade: "F8FAFC" }));
+    parts.push(pXml("Referencias APA 7: Holland, J. L. (1997). Making vocational choices (3rd ed.). PAR. | Rounds, J., et al. (2016). Development of an O*NET Mini Interest Profiler (Mini-IP). USDOL/ETA. | Imbaquingo Castro, J. A. (2026). Orientación Vocacional de Holland en Español (Manual Técnico BIVEC-MT-03, v1.0). BIVEC Open Lab. https://somosbivec.com/orientacion-vocacional/", { size: 16, color: "475569", before: 20, after: 40 }));
+
+    return wrapDocxBytes(parts, "Informe Grupal Vocacional — " + groupTitle, mediaList);
+  }
+
+  function downloadGroupExecutiveDocx(opts) {
+    var bytes = buildGroupExecutiveDocxBytes(opts);
+    var safeCode = String(opts.courseCode || opts.groupTitle || "Grupo").replace(/[^A-Za-z0-9_-]/g, "_").slice(0, 32) || "Grupo";
+    triggerDownload(bytes, "Informe_Grupal_Vocacional_" + safeCode + "_BIVEC.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+  }
+
+  /**
+   * Build 1-click Bulk Group / Classroom ZIP:
+   *  - 00_Informe_Grupal_Ejecutivo.docx (with embedded group charts!)
+   *  - Cohort summary CSV (UTF-8 BOM for Excel + Jamovi + R)
+   *  - Nota_Metodologica_y_Cita_APA7.txt
    *  - SPSS scoring syntax (.sps)
-   *  - Individual editable .docx report for EVERY student in the anonymous classroom cohort!
+   *  - Individual editable .docx report (with embedded Holland Hexagon + Bars chart!) for EVERY participant!
    */
   function downloadClassroomBulkZip(opts) {
     opts = opts || {};
     var records = opts.records || [];
     if (!records.length) return;
-    var courseCode = String(opts.courseCode || "AULA_0PII").replace(/[^A-Za-z0-9_-]/g, "_");
+    var courseCode = String(opts.courseCode || "GRUPO_0PII").replace(/[^A-Za-z0-9_-]/g, "_");
     var country = opts.country || "MX";
     var entries = [];
 
+    // 0. Group Executive Word Report (.docx with embedded group chart!)
+    var execBytes = buildGroupExecutiveDocxBytes({
+      records: records,
+      courseCode: courseCode,
+      groupTitle: opts.groupTitle || courseCode,
+      country: country,
+      orgName: opts.orgName,
+      counselorName: opts.counselorName,
+      sourceMeta: opts.sourceMeta
+    });
+    entries.push({ name: "00_Informe_Grupal_Ejecutivo_" + courseCode + ".docx", content: execBytes });
+
     // 1. Cohort CSV (UTF-8 BOM)
-    var csvHeaders = ["course_code", "alias_anonimo", "fecha_utc", "codigo_holland_3", "R", "I", "A", "S", "E", "C", "perfil_plano", "carrera_top_1", "afinidad_1_pct"];
+    var hasBig5 = records.some(function (r) { return r && r.big5T; });
+    var csvHeaders = ["estudio_curso", "codigo_participante", "fecha_utc", "estado_validez", "duracion_seg", "codigo_holland_3", "R", "I", "A", "S", "E", "C", "perfil_plano", "carrera_top_1", "afinidad_1_pct"];
+    if (hasBig5) csvHeaders = csvHeaders.concat(["BigFive_T_N", "BigFive_T_E", "BigFive_T_O", "BigFive_T_A", "BigFive_T_C"]);
     for (var q = 1; q <= 30; q++) csvHeaders.push("IP" + (q < 10 ? "0" + q : q));
     var csvLines = [csvHeaders.join(",")];
-    records.forEach(function (rec) {
+
+    records.forEach(function (rec, idx) {
       var top1 = (rec.result.top_career_matches && rec.result.top_career_matches[0]) ? rec.result.top_career_matches[0] : { name_es: "", fit_pct: 0 };
       var row = [
         courseCode,
-        rec.alias,
-        rec.ts,
+        '"' + String(rec.alias || ("P-" + (idx + 1))).replace(/"/g, '""') + '"',
+        rec.ts || "",
+        rec.quarantine ? "revisar" : "valido",
+        rec.duration_sec != null ? rec.duration_sec : (rec.result.duration_sec || ""),
         rec.result.holland_code_3,
         rec.result.scores.R, rec.result.scores.I, rec.result.scores.A,
         rec.result.scores.S, rec.result.scores.E, rec.result.scores.C,
         rec.result.flat_profile ? 1 : 0,
         '"' + String(top1.name_es || "").replace(/"/g, '""') + '"',
         top1.fit_pct
-      ].concat(rec.responses || []);
+      ];
+      if (hasBig5) {
+        var b = rec.big5T;
+        row = row.concat(b ? [b.N, b.E, b.O, b.A, b.C] : ["", "", "", "", ""]);
+      }
+      row = row.concat(rec.responses || []);
       csvLines.push(row.join(","));
 
-      // Individual editable .docx inside informes_word/
+      // Individual editable .docx with embedded chart inside informes_word_editables/
       var docBytes = buildVocationalReportDocxBytes({
         result: rec.result,
+        big5T: rec.big5T || null,
         country: country,
         commercialMode: Boolean(opts.commercialMode),
         orgName: opts.orgName,
         counselorName: opts.counselorName,
-        participantAlias: rec.alias + " (Curso: " + courseCode + ")",
+        participantAlias: (rec.alias || ("P-" + (idx + 1))) + " (" + courseCode + ")",
         sourceMeta: opts.sourceMeta
       });
-      var safeA = String(rec.alias || "EST").replace(/[^A-Za-z0-9_-]/g, "_");
-      entries.push({ name: "informes_word_editables/Informe_" + safeA + ".docx", content: docBytes });
+      var safeA = String(rec.alias || ("P_" + (idx + 1))).replace(/[^A-Za-z0-9_-]/g, "_") || ("P_" + (idx + 1));
+      entries.push({ name: "informes_word_editables/Informe_" + (idx + 1) + "_" + safeA + ".docx", content: docBytes });
     });
 
-    entries.unshift({ name: "Cohorte_" + courseCode + "_Excel_Jamovi.csv", content: "\uFEFF" + csvLines.join("\r\n") });
+    entries.splice(1, 0, { name: "Base_Datos_" + courseCode + "_Excel_SPSS_Jamovi.csv", content: "\uFEFF" + csvLines.join("\r\n") });
     entries.push({
       name: "BIVEC_Sintaxis_Holland_MiniIP_SPSS.sps",
       content:
         "* BIVEC Open Lab — Sintaxis SPSS para O*NET Mini-IP en Español (30 ítems, 0-4).\r\n" +
-        "* Fuente oficial de ítems: USDOL/ETA (O*NET Tools Developer License).\r\n" +
+        "* Fuente oficial de ítems: USDOL/ETA (O*NET Tools Developer License) · Protocolo BIVEC-MT-03 v1.0.\r\n" +
         "COMPUTE R_Realista = SUM.4(IP01, IP07, IP13, IP19, IP25).\r\n" +
         "COMPUTE I_Investigativo = SUM.4(IP02, IP08, IP14, IP20, IP26).\r\n" +
         "COMPUTE A_Artistico = SUM.4(IP03, IP09, IP15, IP21, IP27).\r\n" +
@@ -394,37 +961,59 @@
         "RELIABILITY /VARIABLES=IP05 IP11 IP17 IP23 IP29 /MODEL=ALPHA.\r\n" +
         "RELIABILITY /VARIABLES=IP06 IP12 IP18 IP24 IP30 /MODEL=ALPHA.\r\n"
     });
+
+    var stats = computeCohortStats(records);
     entries.push({
-      name: "LEEME_PRIVACIDAD_0PII_Y_LICENCIA.txt",
+      name: "Nota_Metodologica_y_Cita_APA7.txt",
       content:
-        "PAQUETE DE ORIENTACION VOCACIONAL 0-PII — BIVEC OPEN LAB (https://somosbivec.com/orientacion-vocacional/)\r\n" +
-        "======================================================================================================\r\n" +
-        "Curso: " + courseCode + " | Registros: " + records.length + "\r\n" +
-        "Privacidad menores (<18): Procesado 100% en su navegador. Ningun nombre, correo ni dato personal fue enviado a servidores.\r\n" +
-        "Atribucion USDOL/ETA: Contiene informacion de O*NET Career Exploration Tools (USDOL/ETA) bajo O*NET Tools Developer License.\r\n"
+        "NOTA METODOLOGICA Y REFERENCIAS APA 7 — BIVEC OPEN LAB (BIVEC-MT-03 v1.0)\r\n" +
+        "=========================================================================\r\n\r\n" +
+        "1. INSTRUMENTO (PARA CAPITULO DE METODO):\r\n" +
+        "Para la evaluacion de intereses vocacionales se aplico el O*NET Mini Interest Profiler en su version oficial en espanol (Rounds et al., 2016), fundamentado en el modelo hexagonal de Holland (1997; dimensiones Realista, Investigativa, Artistica, Social, Empresarial y Convencional), compuesto por 30 reactivos en escala Likert de 5 puntos (0 a 4). La calificacion deterministica (0-20 por escala), el mapeo ocupacional CINE-F/CIUO-08 y los controles de calidad de respuesta siguieron el manual tecnico BIVEC-MT-03 v1.0 (Imbaquingo Castro, 2026).\r\n\r\n" +
+        "2. MUESTRA DEPURADA:\r\n" +
+        "Participantes registrados: N = " + stats.totalN + " | Protocolos validos: n = " + stats.validN + " | Alertas de validez: k = " + stats.flaggedN + "\r\n\r\n" +
+        "3. REFERENCIAS (APA 7):\r\n" +
+        "- Holland, J. L. (1997). Making vocational choices: A theory of vocational personalities and work environments (3rd ed.). Psychological Assessment Resources.\r\n" +
+        "- Imbaquingo Castro, J. A. (2026). Orientacion Vocacional de Holland en Espanol (O*NET Mini-IP, 30 items), Matriz Personalidad Big Five y Crosswalk Laboral en 22 Paises (Manual Tecnico BIVEC-MT-03, Version 1.0). BIVEC Open Lab. https://somosbivec.com/orientacion-vocacional/\r\n" +
+        "- Rounds, J., Wee, C. J. M., Cao, M., Song, Q. C., & Lewis, P. (2016). Development of an O*NET Mini Interest Profiler (Mini-IP) for mobile devices: Psychometric characteristics. National Center for O*NET Development, U.S. Department of Labor.\r\n"
     });
 
     var zipBytes = buildZipUint8(entries);
-    triggerDownload(zipBytes, "BIVEC_Curso_" + courseCode + "_Informes_y_Base.zip", "application/zip");
+    triggerDownload(zipBytes, "BIVEC_Vocacional_" + courseCode + "_Informes_Word_y_Base.zip", "application/zip");
   }
 
   /**
-   * Turnkey Parental Consent + Minor Assent .docx for Schools / DECE / Orientadores (22 jurisdictions)
+   * Turnkey Parental Consent + Minor Assent .docx for Schools & Counselors across ALL 22 jurisdictions
    */
   function downloadMinorConsentDocx(opts) {
     opts = opts || {};
-    var countryCode = opts.country || "EC";
-    var orgName = (opts.orgName || "[NOMBRE DEL CENTRO EDUCATIVO / COLEGIO / PREPARATORIA]").trim();
+    var countryCode = String(opts.country || "MX").toUpperCase();
+    var orgName = (opts.orgName || "[NOMBRE DE LA INSTITUCIÓN EDUCATIVA / COLEGIO / PREPARATORIA]").trim();
     var unitMap = {
-      EC: { unit: "Departamento de Consejería Estudiantil (DECE)", law: "Ley Orgánica de Protección de Datos Personales (LOPDP, Art. 21 — datos de niñas, niños y adolescentes) y LOEI" },
+      MX: { unit: "Departamento de Orientación Educativa y Tutoría", law: "Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP DOF 2025 · SABG)" },
       ES: { unit: "Departamento de Orientación Educativa", law: "Reglamento General de Protección de Datos (RGPD Art. 8) y LOPDGDD (LO 3/2018, Art. 7)" },
-      CO: { unit: "Servicio de Orientación Escolar / Psicoorientación", law: "Ley Estatutaria 1581 de 2012 (Art. 7) y Decreto 1377 de 2013 (Art. 12 — interés superior y opinión del menor)" },
-      MX: { unit: "Departamento de Orientación Educativa y Tutoría", law: "Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP DOF 2025 · Secretaría Anticorrupción y Buen Gobierno — SABG)" },
-      PE: { unit: "Departamento Psicopedagógico / Tutoría y Orientación Educativa (TOE)", law: "Ley N.° 29733 de Protección de Datos Personales y D.S. 016-2024-JUS" },
-      CL: { unit: "Unidad de Orientación Vocacional y Convivencia Escolar", law: "Ley N.° 19.628 y reforma Ley N.° 21.719 de Protección de Datos Personales" }
+      US: { unit: "School Counseling & Career Guidance Office", law: "Family Educational Rights and Privacy Act (FERPA, 20 U.S.C. § 1232g), PPRA y estándares éticos APA/ASCA" },
+      CO: { unit: "Servicio de Orientación Escolar / Psicoorientación", law: "Ley Estatutaria 1581 de 2012 (Art. 7) y Decreto 1377 de 2013 (Art. 12 — interés superior del menor)" },
+      PE: { unit: "Departamento Psicopedagógico / Tutoría y Orientación Educativa (TOE)", law: "Ley N.° 29733 de Protección de Datos Personales y Reglamento D.S. 016-2024-JUS" },
+      CL: { unit: "Unidad de Orientación Vocacional y Convivencia Escolar", law: "Ley N.° 19.628 y reforma Ley N.° 21.719 de Protección de Datos Personales" },
+      AR: { unit: "Equipo de Orientación Escolar (EOE) / Gabinete Psicopedagógico", law: "Ley N.° 25.326 de Protección de los Datos Personales y Ley N.° 26.061 de Protección Integral" },
+      EC: { unit: "Departamento de Orientación Estudiantil / DECE", law: "Ley Orgánica de Protección de Datos Personales (LOPDP, Art. 21 — datos de niñas, niños y adolescentes)" },
+      UY: { unit: "Departamento de Orientación Vocacional y Psicopedagógica", law: "Ley N.° 18.331 de Protección de Datos Personales (URCDP)" },
+      CR: { unit: "Departamento de Orientación Educativa y Vocacional", law: "Ley N.° 8968 de Protección de la Persona frente al Tratamiento de sus Datos Personales (PRODHAB)" },
+      PA: { unit: "Gabinete Psicopedagógico y de Orientación", law: "Ley N.° 81 de 2019 sobre Protección de Datos Personales (ANTAI)" },
+      PR: { unit: "Oficina de Consejería Escolar y Orientación Vocacional", law: "FERPA (20 U.S.C. § 1232g), PPRA y normativa del Departamento de Educación" },
+      DO: { unit: "Unidad de Orientación y Psicología", law: "Ley N.° 172-13 sobre Protección de Datos de Carácter Personal y Código del Menor (Ley 136-03)" },
+      GT: { unit: "Departamento de Orientación Vocacional y Psicopedagogía", law: "Ley de Protección Integral de la Niñez y Adolescencia (Dto. 27-2003) y principios de privacidad educativa" },
+      SV: { unit: "Unidad de Orientación Educativa y Vocacional", law: "Ley de Protección de Datos Personales (2024) y Ley Crecer Juntos" },
+      HN: { unit: "Departamento de Orientación Educativa", law: "Código de la Niñez y la Adolescencia y garantías constitucionales de habeas data" },
+      NI: { unit: "Consejería Escolar y Orientación Vocacional", law: "Ley N.° 787 de Protección de Datos Personales" },
+      BO: { unit: "Gabinete de Orientación Vocacional y Psicopedagogía", law: "Código Niña, Niño y Adolescente (Ley N.° 548) y garantías de confidencialidad educativa" },
+      PY: { unit: "Servicio de Orientación Educacional y Vocacional", law: "Ley N.° 6534/20 de Protección de Datos y Código de la Niñez y la Adolescencia" },
+      VE: { unit: "Servicio de Orientación Escolar y Vocacional", law: "LOPNNA y principios éticos internacionales de confidencialidad psicopedagógica" },
+      CU: { unit: "Gabinete de Orientación Profesional y Psicopedagógica", law: "Ley N.° 149 de Protección de Datos Personales" }
     };
     var meta = unitMap[countryCode] || {
-      unit: "Departamento de Orientación Vocacional / Psicopedagogía",
+      unit: "Departamento de Orientación Vocacional y Psicopedagogía",
       law: "normativa nacional de protección de datos de menores, Declaración de Helsinki y pautas éticas ITC"
     };
 
@@ -432,7 +1021,7 @@
       pXml(orgName.toUpperCase(), { bold: true, size: 18, color: "475569", before: 0, after: 40 }),
       pXml("CONSENTIMIENTO INFORMADO DE REPRESENTANTES LEGALES Y ASENTIMIENTO DEL ESTUDIANTE", { bold: true, size: 24, color: "142B47", before: 20, after: 80, bottomBorder: true }),
       pXml("Actividad: Orientación Vocacional y Exploración Profesional (Modo Aula 0-PII)", { bold: true, size: 20, color: "0F766E", before: 40, after: 100 }),
-      pXml("1. Propósito de la actividad: El " + meta.unit + " aplicará el Perfil de Intereses Vocacionales de Holland (versión oficial en español O*NET® Mini-IP, 30 preguntas sobre preferencias de actividades, duración aproximada de 4 minutos) como apoyo educativo para orientar la elección de bachillerato, formación técnica o carrera universitaria. Esta actividad NO es un diagnóstico clínico, médico ni de inteligencia.", { size: 19, before: 40, after: 90 }),
+      pXml("1. Propósito de la actividad: El " + meta.unit + " aplicará el Perfil de Intereses Vocacionales de Holland (versión oficial en español O*NET® Mini-IP, 30 preguntas sobre preferencias de actividades, duración aproximada de 4 minutos) como apoyo educativo para orientar la elección de formación técnica o carrera universitaria. Esta actividad NO es un diagnóstico clínico, médico ni de inteligencia.", { size: 19, before: 40, after: 90 }),
       pXml("2. Protección reforzada de privacidad (Arquitectura 0-PII): La plataforma BIVEC Open Lab opera en Modo Aula 100 % local en el navegador del dispositivo. NO solicita ni almacena nombres, apellidos, correos electrónicos, números de identidad ni direcciones IP del estudiante. Los protocolos escolares están bloqueados técnicamente frente a bases de datos abiertas de investigación (encabezado de seguridad X-BIVEC-Minor-Safe). La correspondencia entre el código anónimo del estudiante (ej. EST-014) y su identidad real permanece exclusivamente bajo custodia interna del centro educativo.", { size: 19, before: 40, after: 90 }),
       pXml("3. Marco normativo aplicable: " + meta.law + ".", { size: 19, before: 40, after: 90 }),
       pXml("4. Participación voluntaria: La participación es completamente voluntaria; el estudiante o su representante legal pueden retirarse en cualquier momento sin ninguna consecuencia académica.", { size: 19, before: 40, after: 120 }),
@@ -450,8 +1039,12 @@
   }
 
   global.BivecVocationalExport = {
+    renderIndividualChartPngBytes: renderIndividualChartPngBytes,
+    renderGroupChartPngBytes: renderGroupChartPngBytes,
     buildVocationalReportDocxBytes: buildVocationalReportDocxBytes,
     downloadVocationalReportDocx: downloadVocationalReportDocx,
+    buildGroupExecutiveDocxBytes: buildGroupExecutiveDocxBytes,
+    downloadGroupExecutiveDocx: downloadGroupExecutiveDocx,
     downloadClassroomBulkZip: downloadClassroomBulkZip,
     downloadMinorConsentDocx: downloadMinorConsentDocx
   };

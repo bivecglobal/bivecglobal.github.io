@@ -124,9 +124,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u3" />
-  <script src="/shared/bivec-chrome.js?v=20261221u3" defer></script>
-  <script src="/shared/bivec-docx-apa7.js?v=20261221u3" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u6" />
+  <script src="/shared/bivec-chrome.js?v=20261221u6" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261221u6" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--muted-2:#475569;--brand:#142B47;--brand-hover:#0F2138;--brand-soft:#EEF3F9;--ok:#0F766E;--ok-soft:#ECFDF5;--warn:#92400E;--warn-soft:#FFFBEB;--line:#E2E8F0;--line-strong:#CBD5E1;--font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -167,6 +167,9 @@
     .st-msg{font-size:.8rem;color:var(--ok);font-weight:600}
     .bridge{margin-top:1rem;padding:.95rem 1.05rem;background:var(--brand-soft);border:1px solid #D6E2F0;border-radius:12px;font-size:.84rem;color:#1E293B}
     .bridge a{color:var(--brand);font-weight:700;text-decoration:underline}
+    .empty-ready{background:var(--subtle);border:1.5px dashed var(--line-strong);border-radius:14px;padding:1.8rem 1.35rem;text-align:center}
+    .empty-ready strong{display:block;font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:.35rem}
+    .empty-ready p{margin:0 auto 1rem;font-size:.87rem;color:var(--muted);max-width:42ch;line-height:1.54}
     @media(max-width:860px){.grid-2{grid-template-columns:minmax(0,1fr)}.kpi-grid{grid-template-columns:1fr}}
   </style>
 </head>
@@ -196,6 +199,10 @@
             <a class="bvc-dd-a" href="/phq-gad/">
               <strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong>
               <span>Tamizaje clínico combinado · 16 ítems · RCI</span>
+            </a>
+            <a class="bvc-dd-a" href="/orientacion-vocacional/">
+              <strong>Orientación Vocacional (Holland)</strong>
+              <span>30/60 ítems O*NET · 22 países · Word con gráficos</span>
             </a>
             <a class="bvc-dd-a" href="/phq-9/">
               <strong>Test PHQ-9 (Depresión)</strong>
@@ -300,6 +307,7 @@
         <a class="bvc-mob-a" href="/evaluacion/">Catálogo completo</a>
         <a class="bvc-mob-a" href="/big-five/">Test Big Five (BF-ES)</a>
         <a class="bvc-mob-a" href="/phq-gad/">Depresión y Ansiedad (PHQ-9 / GAD-7)</a>
+        <a class="bvc-mob-a" href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
       </div>
     </details>
 
@@ -341,62 +349,70 @@
 
 <main>
   <nav class="bvc-crumb" aria-label="Ruta de navegación">
-    <a href="/">Inicio</a><span>›</span><a href="/herramientas/">Herramientas</a><span>›</span><span>Contraste de Hipótesis APA 7</span>
+    <a href="/herramientas/">← Herramientas gratis</a><span>/</span><span aria-current="page">Correlación y comparación de grupos</span>
   </nav>
-  <span class="eyebrow">Motor Capítulo IV · Sin SPSS · 100 % en tu navegador (0 PII)</span>
-  <h1>Contraste de Hipótesis Online con Tablas Word APA 7</h1>
-  <p class="lead">Ejecuta las <strong>7 pruebas inferenciales más exigidas en tesis de todas las carreras</strong> pegando tus columnas desde Excel: <strong>Rho de Spearman</strong>, <strong>r de Pearson</strong>, <strong>Chi-cuadrado + V de Cramér</strong>, <strong>U de Mann-Whitney</strong>, <strong>t de Student (Welch)</strong>, <strong>Wilcoxon (Pre–Post)</strong> y <strong>Kruskal-Wallis</strong> — con descarga directa en <strong>Word (<code>.docx</code>) formato APA 7</strong>.</p>
+  <h1>Correlación y Comparación de Grupos (Word APA 7)</h1>
+  <p class="lead" style="margin:0 0 1.15rem;">Elige qué necesitas calcular arriba, pega tus columnas de Excel y descarga tu resultado explicado junto con la tabla lista en Word.</p>
 
   <div class="tabs" role="tablist" aria-label="Selector de prueba estadística">
-    <button type="button" class="tab active" data-m="corr" onclick="setHypMode('corr',this)">1. Correlación (Spearman / Pearson)</button>
-    <button type="button" class="tab" data-m="chi2" onclick="setHypMode('chi2',this)">2. Chi-cuadrado + V de Cramér</button>
-    <button type="button" class="tab" data-m="ind2" onclick="setHypMode('ind2',this)">3. 2 Grupos (Mann-Whitney / t)</button>
-    <button type="button" class="tab" data-m="pair" onclick="setHypMode('pair',this)">4. Pre–Post (Wilcoxon / t pareada)</button>
-    <button type="button" class="tab" data-m="kw" onclick="setHypMode('kw',this)">5. 3+ Grupos (Kruskal-Wallis)</button>
+    <button type="button" class="tab active" data-m="corr" onclick="setHypMode('corr',this)">1. Relacionar 2 variables (Spearman / Pearson)</button>
+    <button type="button" class="tab" data-m="chi2" onclick="setHypMode('chi2',this)">2. Cruzar categorías (Chi-cuadrado)</button>
+    <button type="button" class="tab" data-m="ind2" onclick="setHypMode('ind2',this)">3. Comparar 2 grupos (Mann-Whitney / t)</button>
+    <button type="button" class="tab" data-m="pair" onclick="setHypMode('pair',this)">4. Antes vs. Después (Wilcoxon / t)</button>
+    <button type="button" class="tab" data-m="kw" onclick="setHypMode('kw',this)">5. Comparar 3+ grupos (Kruskal-Wallis)</button>
   </div>
 
   <div class="grid-2">
     <section class="card" aria-label="Entrada de datos">
-      <h2 id="inHeading">1. Pega 2 columnas desde Excel (Variable X y Variable Y)</h2>
-      <div id="inGuide" class="mini-guide">1 fila = 1 participante. Separa con tabulación (copiado desde Excel), coma o punto y coma. Puedes incluir encabezados en la primera fila.</div>
-      <textarea id="hypInput" oninput="calcHyp()" spellcheck="false"></textarea>
+      <h2 id="inHeading">1. Pega 2 columnas desde Excel (Variable 1 y Variable 2)</h2>
+      <div id="inGuide" class="mini-guide">Cada fila es una misma persona. Puedes incluir los nombres de las columnas arriba.</div>
+      <textarea id="hypInput" oninput="calcHyp()" spellcheck="false" placeholder="Copia tus 2 columnas en Excel y pégalas aquí. Ejemplo:&#10;Estres   Rendimiento&#10;78       12&#10;65       15&#10;52       17&#10;41       19"></textarea>
       <div class="btn-row">
-        <button type="button" class="btn btn-soft" onclick="pasteHypClipboard()">Pegar desde Excel</button>
-        <button type="button" class="btn btn-soft" onclick="loadCurrentExample()">Cargar ejemplo</button>
+        <button type="button" class="btn" onclick="pasteHypClipboard()">Pegar desde Excel</button>
+        <button type="button" class="btn btn-soft" onclick="loadCurrentExample()">Probar con un ejemplo</button>
         <button type="button" class="btn btn-soft" onclick="document.getElementById('hypInput').value='';calcHyp()">Limpiar</button>
       </div>
     </section>
 
     <section class="card" aria-label="Resultados inferenciales">
-      <h2>2. Decisión estadística (H₀ vs H₁) y tabla APA 7</h2>
-      <div class="kpi-grid">
-        <div class="kpi"><span id="k1Lbl">Estadístico</span><strong id="k1Val">—</strong></div>
-        <div class="kpi"><span id="k2Lbl">Valor p (bilateral)</span><strong id="k2Val">—</strong></div>
-        <div class="kpi"><span id="k3Lbl">Tamaño del efecto</span><strong id="k3Val">—</strong></div>
-      </div>
-      <div id="hypVerdict" class="verdict v-ok">Calculando...</div>
-
-      <div class="tbl-wrap">
-        <table>
-          <thead id="hypHead"></thead>
-          <tbody id="hypBody"></tbody>
-        </table>
+      <h2>2. Conclusión clara y tabla para Word</h2>
+      <div id="emptyReady" class="empty-ready">
+        <strong>Tus resultados aparecerán aquí al instante</strong>
+        <p>Elige arriba el análisis que buscas, pega tus columnas de Excel o pulsa <strong>Ver un ejemplo ahora</strong>.</p>
+        <button type="button" class="btn btn-soft" onclick="loadCurrentExample()">Ver un ejemplo ahora →</button>
       </div>
 
-      <div id="apaHypOut" class="apa-box"></div>
-      <div class="btn-row">
-        <button type="button" class="btn btn-ok" onclick="downloadHypDocx()">Descargar Word APA 7 (.docx) ↓</button>
-        <button type="button" class="btn btn-soft" onclick="copyHypApa(this)">Copiar párrafo APA 7</button>
-        <button type="button" class="btn btn-soft" onclick="copyHypTsv(this)">Copiar tabla (Word/Excel)</button>
-        <span id="hStatus" class="st-msg" role="status"></span>
-      </div>
+      <div id="resWrap" style="display:none;">
+        <div class="kpi-grid">
+          <div class="kpi"><span id="k1Lbl">Resultado</span><strong id="k1Val">—</strong></div>
+          <div class="kpi"><span id="k2Lbl">Valor p</span><strong id="k2Val">—</strong></div>
+          <div class="kpi"><span id="k3Lbl">Fuerza del efecto</span><strong id="k3Val">—</strong></div>
+        </div>
+        <div id="hypVerdict" class="verdict v-ok"></div>
 
-      <div class="bridge">
-        <strong>¿Aún no comprobaste si tus datos son normales?</strong>
-        Antes de elegir Spearman vs. Pearson o Mann-Whitney vs. t de Student, ejecuta la <a href="/herramientas/prueba-normalidad-shapiro-wilk/">Prueba de Normalidad (Shapiro-Wilk y Kolmogorov-Smirnov) →</a> · <a href="/evaluacion/">Tests psicométricos gratis para tesis →</a>
+        <div class="tbl-wrap">
+          <table>
+            <thead id="hypHead"></thead>
+            <tbody id="hypBody"></tbody>
+          </table>
+        </div>
+
+        <div id="apaHypOut" class="apa-box"></div>
+        <div class="btn-row">
+          <button type="button" class="btn" onclick="downloadHypDocx()">Descargar en Word (.docx) ↓</button>
+          <button type="button" class="btn btn-soft" onclick="copyHypApa(this)">Copiar párrafo APA 7</button>
+          <button type="button" class="btn btn-soft" onclick="copyHypTsv(this)">Copiar tabla</button>
+          <span id="hStatus" class="st-msg" role="status"></span>
+        </div>
+
+        <div class="bridge">
+          <strong>¿No sabes si elegir la fila paramétrica o no paramétrica?</strong>
+          Pásalos primero por el semáforo de <a href="/herramientas/prueba-normalidad-shapiro-wilk/">Prueba de Normalidad →</a>
+        </div>
       </div>
     </section>
   </div>
+  <p style="margin-top:1.75rem;padding-top:1rem;border-top:1px solid var(--line);font-size:0.8rem;color:var(--muted);">Autoría metodológica: <a href="/nosotros/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer" style="color:var(--brand);font-weight:600;text-decoration:underline;">ORCID 0009-0001-3526-946X</a> · BIVEC Open Lab)</p>
 </main>
 
 <!-- BIVEC:FOOTER:START -->
@@ -408,7 +424,7 @@
           <span class="bvc-brand-p">BIVEC</span>
           <span class="bvc-brand-a">Open Lab</span>
         </a>
-        <p>Psicometría abierta, validada y privada en español para Latinoamérica y España.</p>
+        <p>Psicometría abierta, validada y privada en español para 22 países (Latinoamérica, España y Estados Unidos).</p>
         <a class="bvc-ftr-mail" href="mailto:somosbivec@gmail.com">somosbivec@gmail.com</a>
       </div>
 
@@ -417,6 +433,7 @@
         <a href="/evaluacion/">Catálogo de tests</a>
         <a href="/big-five/">Big Five (BF-ES)</a>
         <a href="/phq-gad/">PHQ-9 y GAD-7</a>
+        <a href="/orientacion-vocacional/">Orientación Vocacional</a>
         <a href="/phq-9/">Test PHQ-9 (Depresión)</a>
         <a href="/gad-7/">Test GAD-7 (Ansiedad)</a>
       </div>
@@ -590,10 +607,18 @@
     kw: ["1. Pega de 3 a 6 columnas (3 o más grupos independientes)", "Cada columna es un grupo distinto (ej. carreras, turnos, sedes). Calcula H de Kruskal-Wallis con corrección por empates y η²_H."]
   };
 
+  var PLACEHOLDERS = {
+    corr: "Copia tus 2 columnas en Excel y pégalas aquí. Ejemplo:\nEstres   Rendimiento\n78       12\n65       15\n52       17\n41       19",
+    chi2: "Copia tu tabla de conteos en Excel y pégala aquí. Ejemplo:\nNivel   Si   No\nBajo    4    36\nMedio   14   28\nAlto    26   12",
+    ind2: "Copia los 2 grupos en Excel y pégalos aquí. Ejemplo:\nGrupo_A   Grupo_B\n48        62\n51        65\n45        68",
+    pair: "Copia Antes y Después en Excel y pégalos aquí. Ejemplo:\nAntes   Despues\n18      11\n16      10\n15      9\n19      12",
+    kw: "Copia 3 o más grupos en Excel y pégalos aquí. Ejemplo:\nManana   Tarde   Noche\n72       65      54\n75       62      58\n78       68      51"
+  };
+
   function escH(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function isBuiltInExample(val) {
     var v = String(val || "").trim();
-    if (!v) return true;
+    if (!v) return false;
     return Object.keys(EXAMPLES).some(function (k) { return EXAMPLES[k].trim() === v; });
   }
   function renderInvalid(msg) {
@@ -615,6 +640,7 @@
     document.getElementById("inHeading").textContent = META[m][0];
     document.getElementById("inGuide").textContent = META[m][1];
     var inp = document.getElementById("hypInput");
+    inp.placeholder = PLACEHOLDERS[m] || PLACEHOLDERS.corr;
     if (isBuiltInExample(inp.value)) inp.value = EXAMPLES[m];
     window.calcHyp();
   };
@@ -663,13 +689,16 @@
 
   window.calcHyp = function () {
     var raw = (document.getElementById("hypInput").value || "").trim();
+    var emptyEl = document.getElementById("emptyReady");
+    var wrapEl = document.getElementById("resWrap");
     if (!raw) {
-      document.getElementById("hypVerdict").textContent = "Pega tus datos desde Excel para calcular.";
-      document.getElementById("hypBody").innerHTML = "";
-      document.getElementById("apaHypOut").textContent = "";
+      if (emptyEl) emptyEl.style.display = "block";
+      if (wrapEl) wrapEl.style.display = "none";
       LAST_DOCX = null;
       return;
     }
+    if (emptyEl) emptyEl.style.display = "none";
+    if (wrapEl) wrapEl.style.display = "block";
     var parsed = parseTable(raw);
     if (MODE === "corr") {
       var x = [], y = [];
@@ -1025,7 +1054,6 @@
     if (startMode !== "corr" && startBtn) {
       window.setHypMode(startMode, startBtn);
     } else {
-      document.getElementById("hypInput").value = EXAMPLES.corr;
       window.calcHyp();
     }
   }

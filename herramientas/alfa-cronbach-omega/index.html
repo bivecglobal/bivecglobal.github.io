@@ -164,9 +164,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u3" />
-  <script src="/shared/bivec-chrome.js?v=20261221u3" defer></script>
-  <script src="/shared/bivec-docx-apa7.js?v=20261221u3" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u6" />
+  <script src="/shared/bivec-chrome.js?v=20261221u6" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261221u6" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -246,6 +246,9 @@
     .cross-card:hover { border-color:var(--brand); background:#fff; }
     .cross-card strong { display:block; font-size:0.87rem; color:var(--brand); margin-bottom:0.2rem; }
     .cross-card span { display:block; font-size:0.79rem; color:var(--muted); line-height:1.45; }
+    .empty-ready { background:var(--subtle); border:1.5px dashed var(--line-strong); border-radius:14px; padding:1.8rem 1.35rem; text-align:center; }
+    .empty-ready strong { display:block; font-size:1rem; font-weight:700; color:var(--ink); margin-bottom:0.35rem; }
+    .empty-ready p { margin:0 auto 1rem; font-size:0.87rem; color:var(--muted); max-width:42ch; line-height:1.54; }
     @media (max-width:860px) { .grid-2 { grid-template-columns:1fr; } .kpi-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } .cross-grid { grid-template-columns:1fr; } }
   </style>
 </head>
@@ -275,6 +278,10 @@
             <a class="bvc-dd-a" href="/phq-gad/">
               <strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong>
               <span>Tamizaje clínico combinado · 16 ítems · RCI</span>
+            </a>
+            <a class="bvc-dd-a" href="/orientacion-vocacional/">
+              <strong>Orientación Vocacional (Holland)</strong>
+              <span>30/60 ítems O*NET · 22 países · Word con gráficos</span>
             </a>
             <a class="bvc-dd-a" href="/phq-9/">
               <strong>Test PHQ-9 (Depresión)</strong>
@@ -371,6 +378,7 @@
         <a class="bvc-mob-a" href="/evaluacion/">Catálogo completo</a>
         <a class="bvc-mob-a" href="/big-five/">Test Big Five (BF-ES)</a>
         <a class="bvc-mob-a" href="/phq-gad/">Depresión y Ansiedad (PHQ-9 / GAD-7)</a>
+        <a class="bvc-mob-a" href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
       </div>
     </details>
 
@@ -408,94 +416,89 @@
 
 <main>
   <nav class="bvc-crumb" aria-label="Ruta de navegación"><a href="/herramientas/">← Herramientas gratis</a><span aria-hidden="true">/</span><span aria-current="page">Alfa de Cronbach, Omega y KR-20</span></nav>
-  <span class="eyebrow">Cualquier encuesta o escala Likert · Todas las carreras · 100 % en tu navegador</span>
-  <h1>Calculadora de Alfa de Cronbach (α), Omega (ω) y KR-20</h1>
-  <div class="byline">
-    <span>Elaborado por <a href="/nosotros/" style="color:#0F172A;font-weight:700;text-decoration:underline;text-underline-offset:2px;">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer">ORCID 0009-0001-3526-946X</a> · BIVEC Open Lab)</span>
-    <span aria-hidden="true">·</span>
-    <time datetime="2026-12-18">Actualizado: 18 dic 2026</time>
-  </div>
-  <p class="lead">Pega tu matriz de respuestas desde Excel, Google Sheets o CSV y obtén al instante <strong>α de Cronbach</strong>, <strong>ω de McDonald</strong>, <strong>KR-20 (Kuder-Richardson)</strong> para pruebas dicotómicas 0/1, correlación ítem-total y <strong>detección automática de ítems inversos sin recodificar</strong> (causa #1 del alfa negativo) — útil para tesis, TFG, TFM, tesinas y trabajos de grado de <strong>Psicología, Enfermería, Medicina, Educación, Administración y Ciencias Sociales</strong>.</p>
-  <div class="one-liner"><strong>En 1 frase:</strong> Comprueba si las preguntas de tu cuestionario miden de forma consistente antes de redactar tus resultados, sin necesitar SPSS ni Jamovi.</div>
+  <h1>Calculadora de Alfa de Cronbach, Omega y KR-20</h1>
+  <p class="lead" style="margin:0 0 1.25rem;">Pega las respuestas de tu encuesta desde Excel para saber si es confiable, detectar preguntas inversas y descargar tu tabla en Word (APA 7).</p>
 
   <div class="grid-2">
     <section class="card" aria-label="Entrada de datos Likert">
-      <h2>1. Pega tu matriz desde Excel</h2>
+      <h2>1. Pega las respuestas de tu encuesta</h2>
       <div class="field">
-        <label for="inData">Datos desde Excel / Sheets (con o sin encabezados)</label>
-        <div class="mini-guide"><strong>Formato:</strong> 1 fila = 1 persona encuestada · 1 columna = 1 pregunta (ítem). Si incluyes una columna inicial de ID (ej. <code>Sujeto 1</code> o <code>1, 2, 3...</code>), se omite automáticamente.</div>
-        <textarea id="inData" oninput="calcRel()" spellcheck="false">Item1	Item2	Item3	Item4	Item5
-5	4	5	4	5
-4	4	4	3	4
-2	2	1	2	2
-3	3	3	4	3
-5	5	4	5	5
-1	2	2	1	2
-4	3	4	4	4
-3	2	3	3	2
-5	4	5	5	4
-2	1	2	2	1
-4	4	5	4	4
-3	3	2	3	3</textarea>
+        <div class="mini-guide">1 fila = 1 persona · 1 columna = 1 pregunta (con o sin títulos). Si la primera columna es un código o número de persona, se ignora sola.</div>
+        <textarea id="inData" oninput="calcRel()" spellcheck="false" placeholder="Copia tus celdas en Excel y pégalas aquí. Ejemplo:&#10;Pregunta1   Pregunta2   Pregunta3   Pregunta4&#10;5           4           5           4&#10;3           4           3           3&#10;2           1           2           2"></textarea>
       </div>
       <div class="btn-row">
-        <button type="button" class="btn btn-soft" onclick="bvcPasteTo('inData', calcRel, showRelMsg)">Pegar desde Excel</button>
-        <label class="btn btn-soft" style="cursor:pointer;">Subir CSV<input type="file" accept=".csv,.tsv,.txt" style="display:none;" onchange="loadCsvFile(this)" /></label>
-        <button type="button" class="btn btn-soft" onclick="loadReverseDemo()">Probar ítem sin invertir</button>
-        <button type="button" class="btn btn-soft" onclick="loadKr20Sample()">Ejemplo KR-20 (0/1)</button>
+        <button type="button" class="btn" onclick="bvcPasteTo('inData', calcRel, showRelMsg)">Pegar desde Excel</button>
+        <button type="button" class="btn btn-soft" onclick="loadLikertSample()">Probar con un ejemplo</button>
         <button type="button" class="btn btn-soft" onclick="document.getElementById('inData').value='';calcRel()">Limpiar</button>
       </div>
-      <p style="font-size:0.77rem;color:var(--muted-2);margin:0.75rem 0 0;">Privacidad: los cálculos ocurren 100 % dentro de tu navegador. Ningún dato sale de tu computadora. ¿Usaste Big Five o PHQ/GAD de BIVEC? Prueba también el <a href="/colaborar/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Auditor completo por instrumento</a>.</p>
+      <details style="margin-top:0.75rem;font-size:0.8rem;color:var(--muted);">
+        <summary style="cursor:pointer;font-weight:600;color:var(--brand);">Más opciones: subir archivo CSV o probar otros ejemplos</summary>
+        <div class="btn-row" style="margin-top:0.55rem;">
+          <label class="btn btn-soft" style="cursor:pointer;height:34px;font-size:0.78rem;">Subir archivo CSV<input type="file" accept=".csv,.tsv,.txt" style="display:none;" onchange="loadCsvFile(this)" /></label>
+          <button type="button" class="btn btn-soft" style="height:34px;font-size:0.78rem;" onclick="loadReverseDemo()">Ejemplo con pregunta inversa</button>
+          <button type="button" class="btn btn-soft" style="height:34px;font-size:0.78rem;" onclick="loadKr20Sample()">Ejemplo Sí/No (0 y 1 · KR-20)</button>
+        </div>
+      </details>
+      <p style="font-size:0.77rem;color:var(--muted-2);margin:0.75rem 0 0;">Tus datos nunca salen de tu dispositivo. ¿Tienes un archivo completo de Excel? Usa el <a href="/colaborar/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Auditor de Excel</a>.</p>
     </section>
 
     <section class="card" aria-label="Resultados de confiabilidad">
-      <h2>2. Confiabilidad y diagnóstico por ítem</h2>
-      <div class="kpi-grid">
-        <div class="kpi"><span>α de Cronbach</span><strong id="kAlpha">—</strong></div>
-        <div class="kpi"><span>ω de McDonald</span><strong id="kOmega">—</strong></div>
-        <div class="kpi"><span>Casos válidos (n)</span><strong id="kN">—</strong></div>
-        <div class="kpi"><span>Ítems (k)</span><strong id="kK">—</strong></div>
+      <h2>2. Resultado y tabla para Word</h2>
+      <div id="emptyReady" class="empty-ready">
+        <strong>Tus resultados aparecerán aquí al instante</strong>
+        <p>Copia las columnas de respuestas en Excel y pulsa <strong>Pegar desde Excel</strong>, o mira cómo funciona con datos de muestra.</p>
+        <button type="button" class="btn btn-soft" onclick="loadLikertSample()">Ver un ejemplo ahora →</button>
       </div>
 
-      <div id="relVerdict" class="rel-verdict" role="status">Veredicto: esperando datos...</div>
-      <div id="idDropNote" class="id-note" role="status"></div>
-      <div id="invAlert" class="alert-inv" role="alert"></div>
+      <div id="resWrap" style="display:none;">
+        <div class="kpi-grid">
+          <div class="kpi"><span>Alfa (α)</span><strong id="kAlpha">—</strong></div>
+          <div class="kpi"><span>Omega (ω)</span><strong id="kOmega">—</strong></div>
+          <div class="kpi"><span>Personas (n)</span><strong id="kN">—</strong></div>
+          <div class="kpi"><span>Preguntas (k)</span><strong id="kK">—</strong></div>
+        </div>
 
-      <div class="tbl-wrap">
-        <table>
-          <caption>Diagnóstico por ítem: media, desviación estándar, correlación ítem-total corregida y alfa si se elimina</caption>
-          <thead><tr><th scope="col">Ítem</th><th scope="col">Media</th><th scope="col">DE</th><th scope="col">r ítem-total</th><th scope="col">α si se elimina</th><th scope="col">Estado</th></tr></thead>
-          <tbody id="relBody"></tbody>
-        </table>
-      </div>
+        <div id="relVerdict" class="rel-verdict" role="status">Veredicto: esperando datos...</div>
+        <div id="idDropNote" class="id-note" role="status"></div>
+        <div id="invAlert" class="alert-inv" role="alert"></div>
 
-      <div id="apaRel" class="apa-box"></div>
-      <div class="btn-row">
-        <button type="button" class="btn" onclick="downloadRelDocx()">Descargar Word APA 7 (.docx) ↓</button>
-        <button type="button" class="btn btn-soft" onclick="copyApaRel(this)">Copiar párrafo APA 7</button>
-        <button type="button" class="btn btn-soft" onclick="copyTsvRel(this)">Copiar tabla (Word/Excel)</button>
-        <span id="relMsg" class="st-msg" role="status"></span>
-      </div>
+        <div class="tbl-wrap">
+          <table>
+            <caption>Detalle pregunta por pregunta</caption>
+            <thead><tr><th scope="col">Pregunta</th><th scope="col">Promedio</th><th scope="col">DE</th><th scope="col">Relación con total</th><th scope="col">α si se quita</th><th scope="col">Estado</th></tr></thead>
+            <tbody id="relBody"></tbody>
+          </table>
+        </div>
 
-      <div class="bridge">
-        <strong>¿Tu prueba piloto en Google Forms tuvo ítems sin invertir o respuestas al azar?</strong>
-        En <a href="/app/?mode=register&nueva=group">BIVEC Open Lab</a> aplicas tests validados (α/ω &gt; 0,80) con inversión automática, detección de respuestas descuidadas y descarga limpia para SPSS o Jamovi (gratis hasta 200 personas; <a href="/instituciones/#planes">Pase de Estudio $29 USD</a> hasta 500 + .zip).
+        <div id="apaRel" class="apa-box"></div>
+        <div class="btn-row">
+          <button type="button" class="btn" onclick="downloadRelDocx()">Descargar en Word (.docx) ↓</button>
+          <button type="button" class="btn btn-soft" onclick="copyApaRel(this)">Copiar párrafo APA 7</button>
+          <button type="button" class="btn btn-soft" onclick="copyTsvRel(this)">Copiar tabla</button>
+          <span id="relMsg" class="st-msg" role="status"></span>
+        </div>
+
+        <div class="bridge">
+          <strong>¿Vas a recolectar respuestas con tests psicológicos?</strong>
+          En <a href="/app/">BIVEC Open Lab</a> aplicas tests ya validados por enlace (gratis hasta 200 personas) con inversión automática de preguntas y Excel listo para SPSS o Jamovi.
+        </div>
       </div>
     </section>
   </div>
 
   <details class="adv-card" aria-label="Calculadora Omega de McDonald y AVE desde cargas factoriales AFC">
-    <summary>Opción avanzada (AFC): Calcular Omega de McDonald (ω) y AVE desde cargas factoriales (λ)</summary>
-    <p style="font-size:0.86rem;color:var(--muted);margin:0 0 0.7rem;">Si ya ejecutaste un Análisis Factorial Confirmatorio (AFC en Jamovi, JASP, R/lavaan o AMOS), pega tus cargas factoriales estandarizadas (una por línea o separadas por coma) para obtener <strong>ω de McDonald</strong> y la <strong>Varianza Media Extraída (AVE)</strong> al instante:</p>
+    <summary>Opción avanzada: Calcular Omega (ω) y AVE si ya tienes cargas factoriales</summary>
+    <p style="font-size:0.86rem;color:var(--muted);margin:0 0 0.7rem;">Si ya hiciste un análisis factorial en Jamovi, JASP, R o AMOS, pega aquí tus cargas factoriales separadas por coma:</p>
     <div class="afc-grid" style="display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0.9rem;align-items:start;">
-      <textarea id="afcLoads" rows="3" style="width:100%;padding:0.65rem 0.8rem;border:1px solid var(--line-strong);border-radius:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:0.84rem;" oninput="calcAfcOmega()">0.78, 0.82, 0.74, 0.69, 0.85</textarea>
+      <textarea id="afcLoads" rows="3" placeholder="Ejemplo: 0.78, 0.82, 0.74, 0.69, 0.85" style="width:100%;padding:0.65rem 0.8rem;border:1px solid var(--line-strong);border-radius:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:0.84rem;" oninput="calcAfcOmega()"></textarea>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;">
-        <div class="kpi"><span>Omega AFC (ω)</span><strong id="kAfcOmega">0,884</strong></div>
-        <div class="kpi"><span>AVE (validez conv.)</span><strong id="kAfcAve">0,606</strong></div>
+        <div class="kpi"><span>Omega AFC (ω)</span><strong id="kAfcOmega">—</strong></div>
+        <div class="kpi"><span>AVE</span><strong id="kAfcAve">—</strong></div>
       </div>
     </div>
     <div class="btn-row" style="margin-top:0.65rem;">
-      <button type="button" class="btn btn-soft" onclick="copyAfcApa(this)">Copiar resultado ω + AVE (APA 7)</button>
+      <button type="button" class="btn btn-soft" onclick="document.getElementById('afcLoads').value='0.78, 0.82, 0.74, 0.69, 0.85';calcAfcOmega()">Probar ejemplo</button>
+      <button type="button" class="btn btn-soft" onclick="copyAfcApa(this)">Copiar texto APA 7</button>
     </div>
   </details>
 
@@ -575,6 +578,9 @@
       <a class="cross-card" href="/herramientas/contraste-hipotesis-apa7/"><strong>Contraste de Hipótesis APA 7</strong><span>Ejecuta Spearman, Pearson, Chi², Mann-Whitney o Wilcoxon con Word .docx.</span></a>
       <a class="cross-card" href="/herramientas/generador-baremos-percentiles/"><strong>Generador de Baremos y Percentiles</strong><span>Crea puntos de corte Bajo/Medio/Alto, Z, T y estaninos para tu escala.</span></a>
     </div>
+    <div class="byline" style="margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--line);">
+      <span>Autoría metodológica: <a href="/nosotros/">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer">ORCID 0009-0001-3526-946X</a> · BIVEC Open Lab)</span>
+    </div>
   </article>
 </main>
 
@@ -587,7 +593,7 @@
           <span class="bvc-brand-p">BIVEC</span>
           <span class="bvc-brand-a">Open Lab</span>
         </a>
-        <p>Psicometría abierta, validada y privada en español para Latinoamérica y España.</p>
+        <p>Psicometría abierta, validada y privada en español para 22 países (Latinoamérica, España y Estados Unidos).</p>
         <a class="bvc-ftr-mail" href="mailto:somosbivec@gmail.com">somosbivec@gmail.com</a>
       </div>
 
@@ -596,6 +602,7 @@
         <a href="/evaluacion/">Catálogo de tests</a>
         <a href="/big-five/">Big Five (BF-ES)</a>
         <a href="/phq-gad/">PHQ-9 y GAD-7</a>
+        <a href="/orientacion-vocacional/">Orientación Vocacional</a>
         <a href="/phq-9/">Test PHQ-9 (Depresión)</a>
         <a href="/gad-7/">Test GAD-7 (Ansiedad)</a>
       </div>
@@ -642,6 +649,10 @@
 <script>
 var _lastRelItems = [];
 function fmt(n, d) { return Number(n).toFixed(d == null ? 3 : d).replace(".", ","); }
+function loadLikertSample() {
+  document.getElementById("inData").value = "Pregunta1\tPregunta2\tPregunta3\tPregunta4\tPregunta5\n5\t4\t5\t4\t5\n4\t4\t4\t3\t4\n2\t2\t1\t2\t2\n3\t3\t3\t4\t3\n5\t5\t4\t5\t5\n1\t2\t2\t1\t2\n4\t3\t4\t4\t4\n3\t2\t3\t3\t2\n5\t4\t5\t5\t4\n2\t1\t2\t2\t1\n4\t4\t5\t4\t4\n3\t3\t2\t3\t3";
+  calcRel();
+}
 function loadReverseDemo() {
   document.getElementById("inData").value = "P1\tP2\tP3_Inverso\tP4\tP5\n5\t4\t1\t5\t5\n4\t4\t2\t4\t4\n2\t2\t4\t2\t2\n3\t3\t3\t3\t3\n5\t5\t1\t5\t4\n1\t2\t5\t1\t2\n4\t3\t2\t4\t4\n2\t1\t5\t2\t1\n5\t4\t1\t5\t4\n3\t3\t3\t2\t3";
   calcRel();
@@ -774,6 +785,16 @@ function mcdonaldOmega(cov) {
 }
 function calcRel() {
   var raw = document.getElementById("inData").value || "";
+  var emptyEl = document.getElementById("emptyReady");
+  var wrapEl = document.getElementById("resWrap");
+  if (!raw.trim()) {
+    if (emptyEl) emptyEl.style.display = "block";
+    if (wrapEl) wrapEl.style.display = "none";
+    _lastRelItems = [];
+    return;
+  }
+  if (emptyEl) emptyEl.style.display = "none";
+  if (wrapEl) wrapEl.style.display = "block";
   var parsed = parseMatrix(raw);
   var tbody = document.getElementById("relBody");
   var invBox = document.getElementById("invAlert");

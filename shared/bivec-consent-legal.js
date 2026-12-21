@@ -208,7 +208,8 @@
     "phq-gad-es-1.0": "Tamizaje Clínico de Depresión y Ansiedad (PHQ-9 + GAD-7 · PHQ-ADS)",
     "phq9-es-1.0": "Cuestionario de Salud del Paciente — Depresión (PHQ-9)",
     "gad7-es-1.0": "Escala de Trastorno de Ansiedad Generalizada (GAD-7)",
-    "phq8-gad7-es-1.0": "Tamizaje Poblacional de Depresión y Ansiedad (PHQ-8 + GAD-7)"
+    "phq8-gad7-es-1.0": "Tamizaje Poblacional de Depresión y Ansiedad (PHQ-8 + GAD-7)",
+    "onet-mini-ip-es-1.0": "Perfil de Intereses Vocacionales de Holland en Español (O*NET® Mini-IP · 30 ítems)"
   };
 
   const SHORT_INST_NAMES = {
@@ -216,7 +217,8 @@
     "phq-gad-es-1.0": "PHQ-9 + GAD-7 (Depresión y Ansiedad)",
     "phq9-es-1.0": "PHQ-9 (Depresión)",
     "gad7-es-1.0": "GAD-7 (Ansiedad)",
-    "phq8-gad7-es-1.0": "PHQ-8 + GAD-7 (Poblacional)"
+    "phq8-gad7-es-1.0": "PHQ-8 + GAD-7 (Poblacional)",
+    "onet-mini-ip-es-1.0": "Orientación Vocacional (Holland · 30 ítems)"
   };
 
   const SWISS = {
@@ -1489,7 +1491,8 @@
       "phq-gad-es-1.0": "PHQ-9 + GAD-7",
       "phq8-gad7-es-1.0": "PHQ-8 + GAD-7",
       "phq9-es-1.0": "PHQ-9 (Depresión)",
-      "gad7-es-1.0": "GAD-7 (Ansiedad)"
+      "gad7-es-1.0": "GAD-7 (Ansiedad)",
+      "onet-mini-ip-es-1.0": "Vocacional (Holland)"
     };
     const ledgerCols = m.bat ? [
       ["PROTOCOLOS ETAPA 1", String(m.isStage2 ? m.bat.partner_total_n : m.totalN), LEDGER_INST[m.isStage2 ? m.partnerInstId : m.instId] || "Parte 1", false],

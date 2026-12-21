@@ -954,10 +954,10 @@
   .btn-pro-zip:hover { border-color:var(--accent); background:#F1F5F9; color:var(--accent); }
   @media (max-width:640px) { input, select, textarea { font-size:16px !important; } }
 </style>
-  <script src="../shared/bivec-apa-citation.js?v=20261221u4" defer></script>
+  <script src="../shared/bivec-apa-citation.js?v=20261221u6" defer></script>
   <script src="../shared/bivec-paywall.js?v=20261217p2" defer></script>
-  <script src="../shared/bivec-consent-legal.js?v=20261221u3"></script>
-  <script src="../shared/bivec-docx-apa7.js?v=20261221u3" defer></script>
+  <script src="../shared/bivec-consent-legal.js?v=20261221u6"></script>
+  <script src="../shared/bivec-docx-apa7.js?v=20261221u6" defer></script>
   <script src="../shared/bivec-local-roster.js?v=20261220v4" defer></script>
 </head>
 <body>
@@ -1276,6 +1276,15 @@
         <option value="UY">Uruguay</option>
         <option value="VE">Venezuela</option>
       </select>
+    </div>
+
+    <div class="field" style="margin-top:0.85rem;">
+      <label>Nivel educativo actual o alcanzado (opcional — para equilibrar baremos nacionales)</label>
+      <div id="eduPills" class="pill-group">
+        <button type="button" class="pill-btn" data-val="sec" onclick="toggleOptPillBf('eduPills', this)">Secundaria o menos</button>
+        <button type="button" class="pill-btn" data-val="univ" onclick="toggleOptPillBf('eduPills', this)">Técnico / Universitario</button>
+        <button type="button" class="pill-btn" data-val="posgrado" onclick="toggleOptPillBf('eduPills', this)">Posgrado</button>
+      </div>
     </div>
 
     <div class="field" style="margin-top:0.85rem;">
@@ -1957,9 +1966,10 @@ function toggleCtxTagBf(btn) {
 function buildBfParadataPayload(useStd) {
   const pgiRaw = Number(getPillVal("pgiPills", "0"));
   const pgiS = (Number.isInteger(pgiRaw) && pgiRaw >= 1 && pgiRaw <= 5) ? pgiRaw : null;
+  const eduLevel = !useStd ? getPillVal("eduPills", "") : "";
   const ctxTags = [...document.querySelectorAll("#ctxTagsPills .pill-btn.active")].map(b => b.dataset.val).filter(Boolean).slice(0, 3);
   const hasItems = itemPd.some(Boolean);
-  if (!hasItems && pgiS === null && !ctxTags.length) return undefined;
+  if (!hasItems && pgiS === null && !ctxTags.length && !eduLevel) return undefined;
   const w = window.innerWidth || 1024;
   return {
     unit: "q50",
@@ -1973,6 +1983,7 @@ function buildBfParadataPayload(useStd) {
       device_type: w <= 640 ? "mobile" : (w <= 1024 ? "tablet" : "desktop"),
       input_mode: bfInputMode,
       country_source: bfCountrySource,
+      education_level: eduLevel || undefined,
       nudge_count: speedNudgeCount || 0
     }
   };
@@ -2936,6 +2947,14 @@ function score(nums, normKey) {
     const desc = buildDomainNarrative(d, band, facets);
     return { ...d, pd, pomp, t, icLow, icHigh, band, desc, facets };
   });
+  const scNow = score(answers, normKey);
+  if (scNow && scNow.domains) {
+    try {
+      const tMap = {};
+      scNow.domains.forEach(d => { tMap[d.code] = Math.round(d.t); });
+      localStorage.setItem("bivec:bfes_last_result", JSON.stringify({ t: tMap, ts: Date.now() }));
+    } catch (e) {}
+  }
   const rtSt = computeRtStats();
   const effSec = rtSt.activeSec || elapsedSec || 0;
   const speeding = (effSec > 0 && effSec < 180) || rtSt.fastPct >= 25 || rtSt.fastStreak >= 20;
@@ -2957,6 +2976,13 @@ function renderReport(useStd, opts = {}) {
   const pillSex = !useStd ? getPillVal("sexPills", "N") : "N";
   const sexCode = opts.sexCode || (pillSex !== "N" ? pillSex : (normKey === "varones" ? "M" : (normKey === "mujeres" ? "F" : "N")));
   const res = score(answers, normKey);
+  if (!viewingFromPanel && res && res.domains) {
+    try {
+      const tMap = {};
+      res.domains.forEach(d => { tMap[d.code] = Math.round(d.t); });
+      localStorage.setItem("bivec:bfes_last_result", JSON.stringify({ t: tMap, ts: Date.now() }));
+    } catch (e) {}
+  }
   const fecha = opts.fecha || new Date().toLocaleDateString("es-EC");
   const dur = res.effSec ? fmtDur(res.effSec) : "No registrada";
   lastReportData = { res, normKey, label: label || "Anónimo", evaluator: evaluator || "Autoadministrado", clinic, includeSig, scope, fecha, dur, ageYr, sexCode };
@@ -3048,15 +3074,18 @@ function renderReport(useStd, opts = {}) {
       const bat = window._bfesProtoBattery;
       const pCode = bat.partner_code || bat.partner_study_code;
       const isStage2 = bat.role === "stage2";
+      const isPartnerVoc = bat.partner_instrument_id === "onet-mini-ip-es-1.0";
+      const pBaseDir = isPartnerVoc ? "../orientacion-vocacional/" : "../test-phq-gad-es/";
+      const pTitleLbl = isPartnerVoc ? "Orientación Vocacional" : "Depresión / Ansiedad";
       const partnerUrl = bat.partner_protocol_id
-        ? `../test-phq-gad-es/?panel=${encodeURIComponent(pCode)}&proto=${encodeURIComponent(bat.partner_protocol_id)}&tab=responses`
-        : `../test-phq-gad-es/?panel=${encodeURIComponent(pCode)}&tab=responses`;
-      const hasAlert = Boolean(bat.partner_item9_alert || Number(bat.partner_alert_n || 0) > 0);
+        ? `${pBaseDir}?panel=${encodeURIComponent(pCode)}&proto=${encodeURIComponent(bat.partner_protocol_id)}&tab=responses`
+        : `${pBaseDir}?panel=${encodeURIComponent(pCode)}&tab=responses`;
+      const hasAlert = !isPartnerVoc && Boolean(bat.partner_item9_alert || Number(bat.partner_alert_n || 0) > 0);
       return `
       <div id="repProtoTabsWrap" class="bat-stage-bar no-print">
         <span class="bat-stage-btn active"><span>${isStage2 ? "2" : "1"}. Big Five</span><span class="bat-stage-tag">Viendo</span></span>
-        <a class="bat-stage-btn" href="${partnerUrl}"><span>${isStage2 ? "1" : "2"}. Depresión / Ansiedad</span>${hasAlert ? `<span class="bat-alert-tag">⚠ Alerta Preg. 9</span>` : `<span class="bat-stage-tag">${bat.partner_protocol_id ? (isStage2 ? "Ver parte 1 ›" : "Ver parte 2 ›") : (/^IND-/i.test(PANEL_CODE || "") ? "Pendiente · Abrir ›" : "Abrir grupo ›")}</span>`}</a>
-        ${bat.partner_protocol_id ? `<button type="button" class="btn btn-soft btn-sm" style="margin-left:auto;min-height:34px;font-size:0.76rem;" onclick="downloadCombinedSinglePdfBf(this)">Descargar ambos en 1 PDF</button>` : ""}
+        <a class="bat-stage-btn" href="${partnerUrl}"><span>${isStage2 ? "1" : "2"}. ${pTitleLbl}</span>${hasAlert ? `<span class="bat-alert-tag">⚠ Alerta Preg. 9</span>` : `<span class="bat-stage-tag">${bat.partner_protocol_id ? (isStage2 ? "Ver parte 1 ›" : "Ver parte 2 ›") : (/^IND-/i.test(PANEL_CODE || "") ? "Pendiente · Abrir ›" : "Abrir grupo ›")}</span>`}</a>
+        ${(bat.partner_protocol_id && !isPartnerVoc) ? `<button type="button" class="btn btn-soft btn-sm" style="margin-left:auto;min-height:34px;font-size:0.76rem;" onclick="downloadCombinedSinglePdfBf(this)">Descargar ambos en 1 PDF</button>` : ""}
         ${/^IND-/i.test(PANEL_CODE || "") ? `<button type="button" class="btn btn-ghost btn-sm" style="min-height:34px;font-size:0.76rem;" onclick="openPanelConsentAnexo()">Consentimiento</button>` : ""}
       </div>`;
     })() : ""}
@@ -3491,6 +3520,12 @@ function buildBatteryNextUrl(labelTxt) {
   const nextCode = typeof STUDY_META !== "undefined" && STUDY_META && STUDY_META.next_study_code;
   if (!nextCode) return "";
   const nextInst = String(STUDY_META.next_instrument_id || "phq-gad-es-1.0");
+  const pidClean = (labelTxt && labelTxt !== "Anónimo") ? labelTxt : (typeof URL_PID !== "undefined" ? URL_PID : "");
+  const pidParam = pidClean ? `&pid=${encodeURIComponent(pidClean)}` : "";
+  if (nextInst === "onet-mini-ip-es-1.0") {
+    const dirVoc = (typeof DIRECT_MODE !== "undefined" && DIRECT_MODE) ? "&directo=1" : "";
+    return `../orientacion-vocacional/?estudio=${encodeURIComponent(nextCode)}${pidParam}${dirVoc}`;
+  }
   const modeMap = {
     "phq9-es-1.0": "phq9",
     "gad7-es-1.0": "gad7",
@@ -3498,8 +3533,6 @@ function buildBatteryNextUrl(labelTxt) {
     "phq-gad-es-1.0": "combined"
   };
   const m = modeMap[nextInst] || "combined";
-  const pidClean = (labelTxt && labelTxt !== "Anónimo") ? labelTxt : (typeof URL_PID !== "undefined" ? URL_PID : "");
-  const pidParam = pidClean ? `&pid=${encodeURIComponent(pidClean)}` : "";
   const dirParam = (typeof DIRECT_MODE !== "undefined" && DIRECT_MODE) ? "&directo=1&applyHere=1" : "";
   return `../test-phq-gad-es/?estudio=${encodeURIComponent(nextCode)}&mode=${m}${pidParam}${dirParam}`;
 }
@@ -3614,6 +3647,14 @@ async function submitProtocolToDB(normKey, label, useStd) {
   const sig = `${resp120}|${STUDY_CODE || "OPEN"}|${submissionId}`;
   if (submittedSignature === sig) return null;
 
+  const scNow = score(answers, normKey);
+  if (scNow && scNow.domains) {
+    try {
+      const tMap = {};
+      scNow.domains.forEach(d => { tMap[d.code] = Math.round(d.t); });
+      localStorage.setItem("bivec:bfes_last_result", JSON.stringify({ t: tMap, ts: Date.now() }));
+    } catch (e) {}
+  }
   const rtSt = computeRtStats();
   const ageRaw = !useStd && document.getElementById("fAge") ? parseInt(document.getElementById("fAge").value, 10) : NaN;
   const ageYr = (!isNaN(ageRaw) && ageRaw >= 14 && ageRaw <= 99) ? ageRaw : null;
@@ -3723,7 +3764,15 @@ async function saveSelfToSuite(btn) {
     });
     const stData = await stRes.json().catch(() => ({}));
     if (!stRes.ok || !stData.code) throw new Error(stData.error || "No se pudo crear el registro en tu cuenta.");
-    const rtSt = computeRtStats();
+    const scNow = score(answers, normKey);
+  if (scNow && scNow.domains) {
+    try {
+      const tMap = {};
+      scNow.domains.forEach(d => { tMap[d.code] = Math.round(d.t); });
+      localStorage.setItem("bivec:bfes_last_result", JSON.stringify({ t: tMap, ts: Date.now() }));
+    } catch (e) {}
+  }
+  const rtSt = computeRtStats();
     const subRes = await fetch(`${API_BASE}/api/submit`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -4920,7 +4969,10 @@ async function loadEvaluatorPanel(opts) {
       }
       const indBat = data.battery || null;
       const indPartnerCode = indBat ? (indBat.partner_code || indBat.partner_study_code || "") : "";
-      const waIndUrl = `https://wa.me/?text=${encodeURIComponent(`Hola, te comparto tu enlace para completar la evaluación ${indPartnerCode ? "Big Five + Depresión y Ansiedad" : "Big Five (BF-ES)"}: ${partUrl}`)}`;
+      const indIsVoc = indBat && indBat.partner_instrument_id === "onet-mini-ip-es-1.0";
+      const indPBase = indIsVoc ? "../orientacion-vocacional/" : "../test-phq-gad-es/";
+      const indPLbl = indIsVoc ? "Orientación Vocacional" : "Depresión y Ansiedad";
+      const waIndUrl = `https://wa.me/?text=${encodeURIComponent(`Hola, te comparto tu enlace para completar la evaluación ${indPartnerCode ? `Big Five + ${indPLbl}` : "Big Five (BF-ES)"}: ${partUrl}`)}`;
       const directIndUrl = `${partUrl}&directo=1`;
       const iPlaySvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>`;
       const iSendSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>`;
@@ -4928,12 +4980,12 @@ async function loadEvaluatorPanel(opts) {
       const iDocSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`;
       el.innerHTML = `
         ${topBarHtml}
-        ${indPartnerCode ? `<div class="bat-stage-bar"><span class="bat-stage-btn active"><span>${indBat.role === "stage2" ? "2" : "1"}. Big Five</span><span class="bat-stage-tag">${k.total_n}</span></span><a class="bat-stage-btn" href="../test-phq-gad-es/?panel=${encodeURIComponent(indPartnerCode)}"><span>${indBat.role === "stage2" ? "1" : "2"}. Depresión / Ansiedad</span><span class="bat-stage-tag">${Number(indBat.partner_total_n || 0)}</span></a></div>` : ""}
+        ${indPartnerCode ? `<div class="bat-stage-bar"><span class="bat-stage-btn active"><span>${indBat.role === "stage2" ? "2" : "1"}. Big Five</span><span class="bat-stage-tag">${k.total_n}</span></span><a class="bat-stage-btn" href="${indPBase}?panel=${encodeURIComponent(indPartnerCode)}"><span>${indBat.role === "stage2" ? "1" : "2"}. ${indPLbl}</span><span class="bat-stage-tag">${Number(indBat.partner_total_n || 0)}</span></a></div>` : ""}
         <div class="rep-banner">
           <div style="width:100%;">
             <h2 class="rep-h1">${esc(st.title)}</h2>
             <div style="display:flex;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-top:0.45rem;">
-              <span class="inst-meta-pill">${indPartnerCode ? "2 tests unidos · BF-ES + PHQ/GAD" : "Big Five · BF-ES"}</span>
+              <span class="inst-meta-pill">${indPartnerCode ? `2 tests unidos · BF-ES + ${indIsVoc ? "HOLLAND" : "PHQ/GAD"}` : "Big Five · BF-ES"}</span>
               ${statusPillHtml}
               <span style="font-size:0.8rem;color:${k.total_n > 0 ? "var(--ok)" : "var(--muted)"};font-weight:600;">${k.total_n > 0 ? "● Completada" : "Pendiente"}</span>
             </div>
@@ -4975,10 +5027,13 @@ async function loadEvaluatorPanel(opts) {
     const batMatches = (bat && bat.matches && typeof bat.matches === "object") ? bat.matches : {};
     const batPartnerTotal = bat ? Number(bat.partner_total_n ?? bat.partner_n ?? 0) : 0;
     const batIsStage2 = bat?.role === "stage2";
+    const batIsVoc = bat && bat.partner_instrument_id === "onet-mini-ip-es-1.0";
+    const batPBase = batIsVoc ? "../orientacion-vocacional/" : "../test-phq-gad-es/";
+    const batPLbl = batIsVoc ? "Orientación Vocacional" : "Depresión / Ansiedad";
     const batSwitcherHtml = batPartnerCode
       ? `<div class="bat-stage-bar">
            <span class="bat-stage-btn active"><span>${batIsStage2 ? "2" : "1"}. Big Five</span><span class="bat-stage-tag">${k.total_n}</span></span>
-           <a class="bat-stage-btn" href="../test-phq-gad-es/?panel=${encodeURIComponent(batPartnerCode)}"><span>${batIsStage2 ? "1" : "2"}. Depresión / Ansiedad</span><span class="bat-stage-tag">${batPartnerTotal}</span>${Number(bat.partner_alert_n || 0) > 0 ? `<span class="bat-alert-tag">⚠ ${bat.partner_alert_n} alerta Preg. 9</span>` : ""}</a>
+           <a class="bat-stage-btn" href="${batPBase}?panel=${encodeURIComponent(batPartnerCode)}"><span>${batIsStage2 ? "1" : "2"}. ${batPLbl}</span><span class="bat-stage-tag">${batPartnerTotal}</span>${(!batIsVoc && Number(bat.partner_alert_n || 0) > 0) ? `<span class="bat-alert-tag">⚠ ${bat.partner_alert_n} alerta Preg. 9</span>` : ""}</a>
          </div>`
       : "";
     const isProPanel = isPanelPro(data);
@@ -5003,7 +5058,7 @@ async function loadEvaluatorPanel(opts) {
         const batDone = Boolean(partnerMatch);
         const batBadge = batPartnerCode
           ? (batDone
-              ? ` <a class="resp-bat-pill" style="text-decoration:none;" href="../test-phq-gad-es/?panel=${encodeURIComponent(batPartnerCode)}&proto=${encodeURIComponent(partnerMatch.id)}&tab=responses" onclick="event.stopPropagation()">${batIsStage2 ? "Parte 1 ✓" : "Parte 2 ✓"}${partnerMatch.item9 ? " · ⚠" : ""}</a>`
+              ? ` <a class="resp-bat-pill" style="text-decoration:none;" href="${batPBase}?panel=${encodeURIComponent(batPartnerCode)}&proto=${encodeURIComponent(partnerMatch.id)}&tab=responses" onclick="event.stopPropagation()">${batIsStage2 ? "Parte 1 ✓" : "Parte 2 ✓"}${(!batIsVoc && partnerMatch.item9) ? " · ⚠" : ""}</a>`
               : ` <span style="font-size:0.71rem;color:var(--muted);">· ${batIsStage2 ? "Falta parte 1" : "Falta parte 2"}</span>`)
           : "";
         const qSearch = esc((`${rosterNm} ${r.participant_code || "Anónimo"} ${hReason}`).toLowerCase());
