@@ -982,7 +982,7 @@
   <script src="../shared/bivec-consent-legal.js?v=20261221u7"></script>
   <script src="../shared/bivec-docx-apa7.js?v=20261221u7" defer></script>
   <script src="../orientacion-vocacional/vocational-export.js?v=20261221u7" defer></script>
-  <script src="./vocational-standalone.js?v=20261221u8" defer></script>
+  <script src="./vocational-standalone.js?v=20261221u9" defer></script>
 </head>
 <body>
 <div id="bivecToast" class="toast-pill no-print" role="status" aria-live="polite"></div>
@@ -1254,6 +1254,7 @@
       </div>
       <div class="panel-actions rep-bar no-print" style="flex:0 1 auto;width:auto;">
         <button type="button" class="btn btn-primary-act" onclick="window.VocApp&&window.VocApp.downloadIndividualDocx()">Descargar Word (.docx) con gráficos</button>
+        <button type="button" id="btnVocShareCard" class="btn btn-soft btn-sec-act" onclick="window.VocApp&&window.VocApp.openShareCard()">Tarjeta para compartir</button>
         <button type="button" id="btnSaveSelfAcct" class="save-acct-btn" onclick="window.VocApp&&window.VocApp.saveSelfToSuite(this)">Guardar en mi cuenta</button>
         <button type="button" class="btn btn-ghost btn-sec-act" onclick="window.print()">Imprimir / PDF A4</button>
         <button type="button" id="btnRetakeReport" class="btn btn-ghost btn-sec-act" onclick="window.VocApp&&window.VocApp.resetQuiz()">Repetir test</button>
@@ -1371,11 +1372,12 @@
             <div><label for="vocAdultStage">Etapa actual</label><select id="vocAdultStage"><option value="university_student">Estudiante técnico / universitario</option><option value="career_switcher">Cambio o reconversión laboral</option><option value="employed_adult">Profesional en ejercicio</option><option value="other_adult">Otra etapa adulta</option></select></div>
           </div>
           <div style="margin-bottom:0.65rem;">
-            <label style="display:block;font-size:0.78rem;font-weight:600;margin-bottom:0.3rem;">Escolaridad alcanzada (opcional)</label>
+            <label style="display:block;font-size:0.78rem;font-weight:600;margin-bottom:0.3rem;">Escolaridad alcanzada (opcional · 4 niveles censales)</label>
             <div id="vocAdultEduPills" class="pill-group">
-              <button type="button" class="pill-btn" data-val="sec">Secundaria o menos</button>
-              <button type="button" class="pill-btn" data-val="univ">Técnico / Universitario</button>
-              <button type="button" class="pill-btn" data-val="posgrado">Posgrado</button>
+              <button type="button" class="pill-btn" data-val="basica">Básica / Primaria</button>
+              <button type="button" class="pill-btn" data-val="secundaria">Secundaria / Bachillerato</button>
+              <button type="button" class="pill-btn" data-val="tecnica">Técnica / Tecnológica</button>
+              <button type="button" class="pill-btn" data-val="superior">Universitaria / Posgrado</button>
             </div>
           </div>
           <div style="margin-bottom:0.65rem;">

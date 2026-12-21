@@ -1279,39 +1279,43 @@
     </div>
 
     <div class="field" style="margin-top:0.85rem;">
-      <label>Nivel educativo actual o alcanzado (opcional, para equilibrar baremos nacionales)</label>
+      <label>Escolaridad o nivel educativo alcanzado (opcional · 4 niveles censales)</label>
       <div id="eduPills" class="pill-group">
-        <button type="button" class="pill-btn" data-val="sec" onclick="toggleOptPillBf('eduPills', this)">Secundaria o menos</button>
-        <button type="button" class="pill-btn" data-val="univ" onclick="toggleOptPillBf('eduPills', this)">Técnico / Universitario</button>
-        <button type="button" class="pill-btn" data-val="posgrado" onclick="toggleOptPillBf('eduPills', this)">Posgrado</button>
+        <button type="button" class="pill-btn" data-val="basica" onclick="toggleOptPillBf('eduPills', this)">Básica / Primaria</button>
+        <button type="button" class="pill-btn" data-val="secundaria" onclick="toggleOptPillBf('eduPills', this)">Secundaria / Bachillerato</button>
+        <button type="button" class="pill-btn" data-val="tecnica" onclick="toggleOptPillBf('eduPills', this)">Técnica / Tecnológica</button>
+        <button type="button" class="pill-btn" data-val="superior" onclick="toggleOptPillBf('eduPills', this)">Universitaria / Posgrado</button>
       </div>
     </div>
 
-    <div class="field" style="margin-top:0.85rem;">
-      <label>¿Cómo describirías tu nivel general de tensión o malestar esta semana? (1 toque · opcional)</label>
-      <div id="pgiPills" class="pill-group">
-        <button type="button" class="pill-btn" data-val="1" onclick="toggleOptPillBf('pgiPills', this)">1 · Ninguno</button>
-        <button type="button" class="pill-btn" data-val="2" onclick="toggleOptPillBf('pgiPills', this)">2 · Leve</button>
-        <button type="button" class="pill-btn" data-val="3" onclick="toggleOptPillBf('pgiPills', this)">3 · Moderado</button>
-        <button type="button" class="pill-btn" data-val="4" onclick="toggleOptPillBf('pgiPills', this)">4 · Alto</button>
-        <button type="button" class="pill-btn" data-val="5" onclick="toggleOptPillBf('pgiPills', this)">5 · Muy alto</button>
+    <details style="margin:0.85rem 0 1rem;border:1px solid var(--line);border-radius:10px;padding:0.65rem 0.85rem;background:var(--subtle);">
+      <summary style="cursor:pointer;font-size:0.81rem;font-weight:600;color:var(--muted);">Opcional: contexto de esta semana (tensión 1–5 y etiquetas)</summary>
+      <div class="field" style="margin-top:0.75rem;">
+        <label>¿Cómo describirías tu nivel general de tensión o malestar esta semana? (1 toque · opcional)</label>
+        <div id="pgiPills" class="pill-group">
+          <button type="button" class="pill-btn" data-val="1" onclick="toggleOptPillBf('pgiPills', this)">1 · Ninguno</button>
+          <button type="button" class="pill-btn" data-val="2" onclick="toggleOptPillBf('pgiPills', this)">2 · Leve</button>
+          <button type="button" class="pill-btn" data-val="3" onclick="toggleOptPillBf('pgiPills', this)">3 · Moderado</button>
+          <button type="button" class="pill-btn" data-val="4" onclick="toggleOptPillBf('pgiPills', this)">4 · Alto</button>
+          <button type="button" class="pill-btn" data-val="5" onclick="toggleOptPillBf('pgiPills', this)">5 · Muy alto</button>
+        </div>
       </div>
-    </div>
 
-    <div class="field" style="margin-top:0.75rem;">
-      <label>Contexto principal de esta semana (opcional · hasta 3)</label>
-      <div id="ctxTagsPills" class="pill-group">
-        <button type="button" class="pill-btn" data-val="trabajo" onclick="toggleCtxTagBf(this)">Trabajo</button>
-        <button type="button" class="pill-btn" data-val="estudios" onclick="toggleCtxTagBf(this)">Estudios</button>
-        <button type="button" class="pill-btn" data-val="familia" onclick="toggleCtxTagBf(this)">Familia</button>
-        <button type="button" class="pill-btn" data-val="salud" onclick="toggleCtxTagBf(this)">Salud</button>
-        <button type="button" class="pill-btn" data-val="sueno" onclick="toggleCtxTagBf(this)">Sueño</button>
-        <button type="button" class="pill-btn" data-val="economia" onclick="toggleCtxTagBf(this)">Economía</button>
-        <button type="button" class="pill-btn" data-val="relacion" onclick="toggleCtxTagBf(this)">Relaciones</button>
-        <button type="button" class="pill-btn" data-val="duelo" onclick="toggleCtxTagBf(this)">Duelo</button>
-        <button type="button" class="pill-btn" data-val="ninguno" onclick="toggleCtxTagBf(this)">Ninguno</button>
+      <div class="field" style="margin-top:0.75rem;margin-bottom:0;">
+        <label>Contexto principal de esta semana (opcional · hasta 3)</label>
+        <div id="ctxTagsPills" class="pill-group">
+          <button type="button" class="pill-btn" data-val="trabajo" onclick="toggleCtxTagBf(this)">Trabajo</button>
+          <button type="button" class="pill-btn" data-val="estudios" onclick="toggleCtxTagBf(this)">Estudios</button>
+          <button type="button" class="pill-btn" data-val="familia" onclick="toggleCtxTagBf(this)">Familia</button>
+          <button type="button" class="pill-btn" data-val="salud" onclick="toggleCtxTagBf(this)">Salud</button>
+          <button type="button" class="pill-btn" data-val="sueno" onclick="toggleCtxTagBf(this)">Sueño</button>
+          <button type="button" class="pill-btn" data-val="economia" onclick="toggleCtxTagBf(this)">Economía</button>
+          <button type="button" class="pill-btn" data-val="relacion" onclick="toggleCtxTagBf(this)">Relaciones</button>
+          <button type="button" class="pill-btn" data-val="duelo" onclick="toggleCtxTagBf(this)">Duelo</button>
+          <button type="button" class="pill-btn" data-val="ninguno" onclick="toggleCtxTagBf(this)">Ninguno</button>
+        </div>
       </div>
-    </div>
+    </details>
 
     <div id="openWebFields">
       <div class="field">
@@ -1963,10 +1967,19 @@ function toggleCtxTagBf(btn) {
     btn.classList.add("active");
   }
 }
+function getBivecBatterySid() {
+  try {
+    const raw = JSON.parse(localStorage.getItem("bivec:battery_sid_v1") || "null");
+    if (raw && raw.id && (Date.now() - Number(raw.ts || 0)) < 86400000) return raw.id;
+    const id = "bs_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10);
+    localStorage.setItem("bivec:battery_sid_v1", JSON.stringify({ id, ts: Date.now() }));
+    return id;
+  } catch (e) { return null; }
+}
 function buildBfParadataPayload(useStd) {
   const pgiRaw = Number(getPillVal("pgiPills", "0"));
   const pgiS = (Number.isInteger(pgiRaw) && pgiRaw >= 1 && pgiRaw <= 5) ? pgiRaw : null;
-  const eduLevel = !useStd ? getPillVal("eduPills", "") : "";
+  const eduLevel = getPillVal("eduPills", "");
   const ctxTags = [...document.querySelectorAll("#ctxTagsPills .pill-btn.active")].map(b => b.dataset.val).filter(Boolean).slice(0, 3);
   const hasItems = itemPd.some(Boolean);
   if (!hasItems && pgiS === null && !ctxTags.length && !eduLevel) return undefined;
@@ -3224,9 +3237,20 @@ function renderReport(useStd, opts = {}) {
 
       <div class="rep-foot" style="margin-top:0.5rem;">
         <strong>Alcance psicométrico (AERA / APA / NCME e ITC):</strong> Este informe describe rasgos dimensionales de personalidad mediante el protocolo estandarizado BF-ES (IPIP-NEO-120). En contextos clínicos, educativos u organizacionales, sus resultados deben interpretarse integrados a la entrevista y al criterio profesional correspondiente.<br>
-        <strong>Referencia oficial:</strong> Imbaquingo Castro, J. A. (2026). <em>Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante</em> (Version 1.3.0). BIVEC Open Lab. https://doi.org/10.5281/zenodo.25072172
+        <strong>Referencia oficial:</strong> Imbaquingo Castro, J. A. (2026). <em>Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante</em> (Version 1.3.0). BIVEC Open Lab. https://doi.org/10.5281/zenodo.19598581
       </div>
     </div>
+
+    ${(!STUDY_CODE && !viewingFromPanel) ? `<div class="solo-suite-card no-print" style="margin-top:0.9rem;">
+      <div style="flex:1 1 240px;">
+        <strong style="font-size:0.86rem;color:var(--ink);">¿Quieres completar tu perfil en 3 minutos?</strong>
+        <p>Cruza automáticamente tu perfil Big Five con intereses vocacionales (Holland + salarios en 22 países) o bienestar emocional (PHQ-9 / GAD-7) con total anonimato.</p>
+      </div>
+      <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+        <a class="btn btn-sm" href="../test-orientacion-vocacional/">Cruzar con Test Vocacional →</a>
+        <a class="btn btn-soft btn-sm" href="../test-phq-gad-es/">Tamizaje PHQ-9 / GAD-7</a>
+      </div>
+    </div>` : ""}
 
     <div class="btn-row no-print" style="margin-top:1rem;">
       ${(!STUDY_CODE && !viewingFromPanel) ? `<button class="btn btn-ghost btn-sm" onclick="resetQuiz()">Nueva aplicación</button>` : ""}
@@ -3699,6 +3723,8 @@ async function submitProtocolToDB(normKey, label, useStd) {
         country_iso: pickedCountry,
         age_yr: ageYr,
         sex_code: sexCode,
+        edu_isced: getPillVal("eduPills", "") || undefined,
+        battery_session_id: getBivecBatterySid() || undefined,
         study_code: STUDY_CODE || null,
         participant_code: STUDY_CODE ? (label || "Anónimo").slice(0, 32) : "",
         submission_id: submissionId || "",
@@ -3793,6 +3819,8 @@ async function saveSelfToSuite(btn) {
         rt_fast_streak: rtSt.fastStreak,
         age_yr: lastReportData?.ageYr ?? null,
         sex_code: lastReportData?.sexCode || "N",
+        edu_isced: getPillVal("eduPills", "") || undefined,
+        battery_session_id: getBivecBatterySid() || undefined,
         study_code: stData.code,
         participant_code: rawLbl.slice(0, 32),
         consent_accepted: true,

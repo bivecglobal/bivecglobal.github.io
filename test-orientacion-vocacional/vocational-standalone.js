@@ -130,6 +130,16 @@
     try { return localStorage.getItem(SESS_KEY) || ""; } catch (e) { return ""; }
   }
 
+  function getBivecBatterySid() {
+    try {
+      var raw = JSON.parse(localStorage.getItem("bivec:battery_sid_v1") || "null");
+      if (raw && raw.id && (Date.now() - Number(raw.ts || 0)) < 86400000) return raw.id;
+      var id = "bs_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10);
+      localStorage.setItem("bivec:battery_sid_v1", JSON.stringify({ id: id, ts: Date.now() }));
+      return id;
+    } catch (e) { return null; }
+  }
+
   function getGuestStudies() {
     try {
       var arr = JSON.parse(localStorage.getItem(GUEST_STUDIES_KEY) || "[]");
@@ -923,6 +933,8 @@
             submission_id: "self_" + Date.now() + "_" + rnd,
             participant_code: alias.slice(0, 32),
             country_iso: state.country,
+            edu_isced: state.adultEdu || undefined,
+            battery_session_id: getBivecBatterySid() || undefined,
             duration_sec: state.lastResult.duration_sec,
             consent_accepted: true,
             consent_ts: Math.floor(Date.now() / 1000),
@@ -1220,6 +1232,7 @@
       submission_id: state.submissionId,
       participant_code: label === "Anónimo" ? "" : label.slice(0, 32),
       country_iso: state.country,
+      battery_session_id: getBivecBatterySid() || undefined,
       duration_sec: state.lastResult.duration_sec,
       rt_median_ms: rtMed,
       rt_fast_pct: rts.length ? Math.round((fastCnt / rts.length) * 100) : 0,
@@ -1806,7 +1819,9 @@
         sex_code: el("vocAdultSex")?.value || "N",
         country_iso: state.country,
         career_stage: stageVal,
+        edu_isced: state.adultEdu || undefined,
         education_level: state.adultEdu || undefined,
+        battery_session_id: getBivecBatterySid() || undefined,
         duration_sec: state.lastResult.duration_sec,
         rt_median_ms: rtMed,
         rt_fast_pct: rts.length ? Math.round((fastCnt / rts.length) * 100) : 0,
@@ -1948,6 +1963,285 @@
     });
   }
 
+  // =========================================================================
+  // SPOTIFY-STYLE SHAREABLE VISUAL CARD (9:16, 4:5, 1:1 PNG · 0 PII)
+  // =========================================================================
+  var vocCardState = { format: "9x16", theme: "dark" };
+  var lastVocShareCanvas = null;
+
+  function renderVocShareCanvas(res, format, theme) {
+    var dims = format === "9x16" ? { W: 1080, H: 1920 } : (format === "1x1" ? { W: 1080, H: 1080 } : { W: 1080, H: 1350 });
+    var W = dims.W, H = dims.H;
+    var dark = theme === "dark";
+    var cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    var g = cv.getContext("2d");
+
+    if (dark) {
+      var grad = g.createLinearGradient(0, 0, W, H);
+      grad.addColorStop(0, "#0B172A");
+      grad.addColorStop(0.55, "#142B47");
+      grad.addColorStop(1, "#0E2238");
+      g.fillStyle = grad;
+      g.fillRect(0, 0, W, H);
+      g.fillStyle = "rgba(20, 184, 166, 0.11)";
+      g.beginPath(); g.arc(W - 110, 190, 300, 0, Math.PI * 2); g.fill();
+      g.fillStyle = "rgba(59, 130, 246, 0.08)";
+      g.beginPath(); g.arc(140, H - 240, 260, 0, Math.PI * 2); g.fill();
+    } else {
+      g.fillStyle = "#FFFFFF";
+      g.fillRect(0, 0, W, H);
+      g.fillStyle = "#142B47";
+      g.fillRect(0, 0, W, 16);
+    }
+
+    var ink = dark ? "#F8FAFC" : "#0F172A";
+    var muted = dark ? "#94A3B8" : "#64748B";
+    var cardBg = dark ? "rgba(255,255,255,0.06)" : "#F8FAFC";
+    var cardBd = dark ? "rgba(255,255,255,0.13)" : "#E2E8F0";
+    var pillBg = dark ? "rgba(20,184,166,0.16)" : "#E6F4F1";
+    var pillFg = dark ? "#5EEAD4" : "#0F766E";
+    var trackBg = dark ? "rgba(255,255,255,0.14)" : "#E2E8F0";
+    var accent = dark ? "#2DD4BF" : "#0F766E";
+
+    var isSq = format === "1x1";
+    var isStory = format === "9x16";
+    var padX = 72;
+    var y = isStory ? 160 : (isSq ? 62 : 82);
+
+    // Header
+    g.fillStyle = ink; g.font = "700 32px Inter, Segoe UI, Arial, sans-serif";
+    g.fillText("BIVEC", padX, y);
+    g.fillStyle = muted; g.font = "400 32px Inter, Segoe UI, Arial, sans-serif";
+    g.fillText("Open Lab", padX + 112, y);
+
+    var bTxt = "HOLLAND RIASEC · O*NET";
+    g.font = "600 20px Inter, Segoe UI, Arial, sans-serif";
+    var bw = g.measureText(bTxt).width + 38;
+    g.fillStyle = pillBg;
+    g.beginPath(); g.roundRect(W - padX - bw, y - 30, bw, 40, 20); g.fill();
+    g.fillStyle = pillFg;
+    g.fillText(bTxt, W - padX - bw + 19, y - 3);
+
+    // Code hero
+    y += isStory ? 108 : (isSq ? 66 : 84);
+    g.fillStyle = pillFg; g.font = "600 21px Inter, Segoe UI, Arial, sans-serif";
+    g.fillText("MI CÓDIGO VOCACIONAL DE HOLLAND", padX, y);
+
+    var top3 = res.ranked_areas.slice(0, 3);
+    var codeDisp = res.flat_profile ? "EXPLORACIÓN AMPLIA" : top3.map(function (a) { return a.code; }).join(" · ");
+    y += isSq ? 74 : 92;
+    g.fillStyle = ink; g.font = "800 " + (res.flat_profile ? (isSq ? 48 : 56) : (isSq ? 76 : 92)) + "px Inter, Segoe UI, Arial, sans-serif";
+    g.fillText(codeDisp, padX, y);
+
+    y += isSq ? 38 : 46;
+    var subDesc = top3.map(function (a) { return a.name_es; }).join(" · ");
+    g.fillStyle = muted; g.font = "500 " + (isSq ? 24 : 27) + "px Inter, Segoe UI, Arial, sans-serif";
+    g.fillText(subDesc, padX, y);
+
+    // Hexagon Radar + Top 3 Bars Card
+    y += isStory ? 60 : (isSq ? 28 : 40);
+    var boxH = isStory ? 600 : (isSq ? 370 : 480);
+    g.fillStyle = cardBg;
+    g.beginPath(); g.roundRect(padX, y, W - padX * 2, boxH, 24); g.fill();
+    g.strokeStyle = cardBd; g.lineWidth = 2; g.stroke();
+
+    // Draw Hexagon on left/top
+    var hexCx = isStory ? W / 2 : (padX + (isSq ? 205 : 230));
+    var hexCy = isStory ? (y + 215) : (y + boxH / 2);
+    var hexR = isStory ? 148 : (isSq ? 112 : 134);
+    var angles = [-150, -90, -30, 30, 90, 150];
+    var hLabels = ["R", "I", "A", "S", "E", "C"];
+    function hPt(deg, frac) {
+      var rad = (deg * Math.PI) / 180;
+      return { x: hexCx + Math.cos(rad) * hexR * frac, y: hexCy + Math.sin(rad) * hexR * frac };
+    }
+    [0.33, 0.66, 1.0].forEach(function (f) {
+      g.beginPath();
+      angles.forEach(function (a, i) {
+        var p = hPt(a, f);
+        if (i === 0) g.moveTo(p.x, p.y); else g.lineTo(p.x, p.y);
+      });
+      g.closePath();
+      g.strokeStyle = dark ? "rgba(148,163,184,0.28)" : "#CBD5E1";
+      g.lineWidth = 2; g.stroke();
+    });
+    // Data polygon
+    g.beginPath();
+    RIASEC_ORDER.forEach(function (code, i) {
+      var frac = Math.max(0.12, (res.scores[code] || 0) / 20);
+      var p = hPt(angles[i], frac);
+      if (i === 0) g.moveTo(p.x, p.y); else g.lineTo(p.x, p.y);
+    });
+    g.closePath();
+    g.fillStyle = dark ? "rgba(45,212,191,0.26)" : "rgba(15,118,110,0.20)";
+    g.fill();
+    g.strokeStyle = accent; g.lineWidth = 4; g.stroke();
+
+    g.font = "700 24px Inter, Segoe UI, Arial, sans-serif";
+    g.textAlign = "center";
+    angles.forEach(function (a, i) {
+      var p = hPt(a, 1.24);
+      g.fillStyle = top3.some(function (t) { return t.code === hLabels[i]; }) ? pillFg : muted;
+      g.fillText(hLabels[i], p.x, p.y + 8);
+    });
+    g.textAlign = "left";
+
+    // Top 3 Area Bars
+    var barX = isStory ? (padX + 42) : (padX + (isSq ? 410 : 460));
+    var barW = isStory ? (W - padX * 2 - 84) : (W - padX - 42 - barX);
+    var barY = isStory ? (y + 408) : (y + (isSq ? 58 : 88));
+    var barStep = isStory ? 60 : (isSq ? 96 : 114);
+    var barCols = dark ? ["#2DD4BF", "#60A5FA", "#F59E0B"] : ["#0F766E", "#1D4ED8", "#B45309"];
+    top3.forEach(function (a, idx) {
+      g.fillStyle = ink; g.font = "700 " + (isSq ? 23 : 26) + "px Inter, Segoe UI, Arial, sans-serif";
+      g.fillText((idx + 1) + ". " + a.name_es + " (" + a.code + ")", barX, barY);
+      var pctTxt = a.pct + " %";
+      g.fillStyle = barCols[idx];
+      var pw = g.measureText(pctTxt).width;
+      g.fillText(pctTxt, barX + barW - pw, barY);
+      var ty = barY + 14;
+      g.fillStyle = trackBg; g.beginPath(); g.roundRect(barX, ty, barW, 16, 8); g.fill();
+      g.fillStyle = barCols[idx]; g.beginPath(); g.roundRect(barX, ty, Math.max(24, barW * (a.pct / 100)), 16, 8); g.fill();
+      barY += barStep;
+    });
+
+    // Top 3 Matched Careers
+    y += boxH + (isStory ? 54 : (isSq ? 26 : 36));
+    g.fillStyle = pillFg; g.font = "600 20px Inter, Segoe UI, Arial, sans-serif";
+    g.fillText("ÁREAS PROFESIONALES MÁS AFINES", padX, y);
+    y += 24;
+    var matches = (res.matches || []).slice(0, 3);
+    var cH = isStory ? 118 : (isSq ? 66 : 82);
+    var cGap = isStory ? 18 : 12;
+    matches.forEach(function (m, i) {
+      g.fillStyle = cardBg;
+      g.beginPath(); g.roundRect(padX, y, W - padX * 2, cH, 16); g.fill();
+      g.strokeStyle = cardBd; g.lineWidth = 2; g.stroke();
+      g.fillStyle = ink; g.font = "700 " + (isSq ? 22 : 26) + "px Inter, Segoe UI, Arial, sans-serif";
+      var nm = m.name_es.length > 44 ? (m.name_es.slice(0, 42) + "…") : m.name_es;
+      g.fillText((i + 1) + ". " + nm, padX + 26, y + (isSq ? 42 : (isStory ? 56 : 48)));
+      var fTxt = m.fit_pct + " % afinidad";
+      g.fillStyle = pillFg; g.font = "700 " + (isSq ? 21 : 24) + "px Inter, Segoe UI, Arial, sans-serif";
+      var fw = g.measureText(fTxt).width;
+      g.fillText(fTxt, W - padX - 26 - fw, y + (isSq ? 42 : (isStory ? 56 : 48)));
+      if (isStory) {
+        g.fillStyle = muted; g.font = "500 20px Inter, Segoe UI, Arial, sans-serif";
+        g.fillText("Código " + m.riasec_primary + " · " + m.fit_band, padX + 26, y + 92);
+      }
+      y += cH + cGap;
+    });
+
+    // Footer
+    var fy = H - (isStory ? 165 : (isSq ? 74 : 98));
+    g.strokeStyle = cardBd; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(padX, fy - 30); g.lineTo(W - padX, fy - 30); g.stroke();
+    g.fillStyle = ink; g.font = "700 " + (isSq ? 24 : 28) + "px Inter, Segoe UI, Arial, sans-serif";
+    g.fillText("Descubre tu código en somosbivec.com/orientacion-vocacional/", padX, fy + 8);
+    g.fillStyle = muted; g.font = "400 " + (isSq ? 18 : 20) + "px Inter, Segoe UI, Arial, sans-serif";
+    g.fillText("Test de Holland (30 ítems) · Salarios en 22 países · Gratis y sin datos personales", padX, fy + 40);
+    return cv;
+  }
+
+  function ensureVocShareModal() {
+    if (el("vocCardModal")) return;
+    var st = document.createElement("style");
+    st.textContent =
+      "#vocCardModal{position:fixed;inset:0;z-index:210;background:rgba(15,23,42,0.55);display:none;align-items:center;justify-content:center;padding:1rem;}" +
+      "#vocCardModal.open{display:flex;}" +
+      ".vc-box{background:#fff;width:min(460px,100%);max-height:92dvh;border-radius:16px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(15,23,42,0.28);}" +
+      ".vc-head{display:flex;align-items:center;justify-content:space-between;padding:0.9rem 1.1rem;border-bottom:1px solid #E2E8F0;}" +
+      ".vc-head h3{margin:0;font-size:0.98rem;font-weight:600;color:#0F172A;}" +
+      ".vc-x{width:32px;height:32px;border-radius:8px;border:1px solid #E2E8F0;background:#fff;color:#475569;cursor:pointer;font-size:1rem;}" +
+      ".vc-ctrl{display:flex;flex-wrap:wrap;gap:0.4rem;padding:0.75rem 1.1rem 0.55rem;background:#F8FAFC;border-bottom:1px solid #E2E8F0;justify-content:space-between;align-items:center;}" +
+      ".vc-pills{display:inline-flex;gap:0.3rem;flex-wrap:wrap;}" +
+      ".vc-pill{height:30px;padding:0 0.68rem;border-radius:999px;border:1px solid #CBD5E1;background:#fff;color:#475569;font:inherit;font-size:0.76rem;font-weight:600;cursor:pointer;}" +
+      ".vc-pill.active{background:#142B47;border-color:#142B47;color:#fff;}" +
+      ".vc-prev{flex:1;min-height:0;overflow:auto;background:#E2E8F0;padding:0.9rem;display:flex;align-items:center;justify-content:center;}" +
+      ".vc-prev img{max-width:100%;max-height:54dvh;width:auto;height:auto;border-radius:12px;box-shadow:0 10px 28px rgba(15,23,42,0.22);display:block;}" +
+      ".vc-foot{padding:0.85rem 1.1rem;border-top:1px solid #E2E8F0;display:flex;gap:0.55rem;flex-wrap:wrap;}" +
+      ".vc-foot button{flex:1 1 140px;}";
+    document.head.appendChild(st);
+
+    var m = document.createElement("div");
+    m.id = "vocCardModal";
+    m.setAttribute("role", "dialog");
+    m.setAttribute("aria-modal", "true");
+    m.innerHTML =
+      '<div class="vc-box">' +
+        '<div class="vc-head"><h3>Tarjeta vocacional para compartir</h3><button type="button" class="vc-x" id="vcClose" aria-label="Cerrar">✕</button></div>' +
+        '<div class="vc-ctrl">' +
+          '<div class="vc-pills" role="group" aria-label="Formato">' +
+            '<button type="button" class="vc-pill active" data-vfmt="9x16">Story 9:16</button>' +
+            '<button type="button" class="vc-pill" data-vfmt="4x5">Post 4:5</button>' +
+            '<button type="button" class="vc-pill" data-vfmt="1x1">Cuadrada 1:1</button>' +
+          '</div>' +
+          '<div class="vc-pills" role="group" aria-label="Estilo">' +
+            '<button type="button" class="vc-pill active" data-vthm="dark">Noche</button>' +
+            '<button type="button" class="vc-pill" data-vthm="light">Claro</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="vc-prev"><img id="vcPreviewImg" alt="Vista previa de tarjeta vocacional Holland" /></div>' +
+        '<div class="vc-foot">' +
+          '<button type="button" id="vcShareBtn" class="btn">Compartir ahora</button>' +
+          '<button type="button" id="vcDlBtn" class="btn btn-soft">Descargar PNG</button>' +
+        '</div>' +
+      '</div>';
+    m.addEventListener("click", function (e) { if (e.target === m) m.classList.remove("open"); });
+    document.body.appendChild(m);
+    m.querySelector("#vcClose").onclick = function () { m.classList.remove("open"); };
+    m.querySelectorAll("[data-vfmt]").forEach(function (b) {
+      b.onclick = function () { vocCardState.format = b.getAttribute("data-vfmt"); refreshVocSharePreview(); };
+    });
+    m.querySelectorAll("[data-vthm]").forEach(function (b) {
+      b.onclick = function () { vocCardState.theme = b.getAttribute("data-vthm"); refreshVocSharePreview(); };
+    });
+    m.querySelector("#vcShareBtn").onclick = function () { exportVocShareCard(true); };
+    m.querySelector("#vcDlBtn").onclick = function () { exportVocShareCard(false); };
+  }
+
+  function refreshVocSharePreview() {
+    var res = state.lastResult;
+    var m = el("vocCardModal");
+    if (!res || !m) return;
+    m.querySelectorAll("[data-vfmt]").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-vfmt") === vocCardState.format); });
+    m.querySelectorAll("[data-vthm]").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-vthm") === vocCardState.theme); });
+    lastVocShareCanvas = renderVocShareCanvas(res, vocCardState.format, vocCardState.theme);
+    el("vcPreviewImg").src = lastVocShareCanvas.toDataURL("image/png");
+  }
+
+  function exportVocShareCard(useShare) {
+    var cv = lastVocShareCanvas || renderVocShareCanvas(state.lastResult, vocCardState.format, vocCardState.theme);
+    cv.toBlob(function (blob) {
+      if (!blob) return;
+      var fname = "BIVEC_Vocacional_Holland_" + vocCardState.format + ".png";
+      if (useShare && navigator.share && navigator.canShare) {
+        var file = new File([blob], fname, { type: "image/png" });
+        if (navigator.canShare({ files: [file] })) {
+          navigator.share({
+            title: "Mi código vocacional de Holland · BIVEC Open Lab",
+            text: "Mi código vocacional de Holland (" + (state.lastResult?.holland_code_3 || "RIASEC") + ") en BIVEC Open Lab · somosbivec.com/orientacion-vocacional/",
+            files: [file]
+          }).catch(function () {});
+          return;
+        }
+      }
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = fname;
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      showToast("Tarjeta PNG descargada (" + vocCardState.format.replace("x", ":") + ")");
+    }, "image/png");
+  }
+
+  function openShareCard() {
+    if (!state.lastResult) return;
+    ensureVocShareModal();
+    refreshVocSharePreview();
+    el("vocCardModal").classList.add("open");
+  }
+
   window.VocApp = {
     startQuiz: startQuiz,
     pauseQuiz: pauseQuiz,
@@ -1964,6 +2258,7 @@
     createQuickStudy: createQuickStudy,
     copyElemText: copyElemText,
     downloadIndividualDocx: downloadIndividualDocx,
+    openShareCard: openShareCard,
     saveSelfToSuite: saveSelfToSuite,
     applyManualB5: applyManualB5,
     jumpToCombinedCreator: jumpToCombinedCreator,

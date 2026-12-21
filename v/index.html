@@ -449,10 +449,19 @@
     </div>
   </details>
 
+  <!-- Honest Scientific Scope of ES256 & External Timestamping -->
+  <details class="tool-card no-print">
+    <summary>Alcance metodológico y límites de la verificación ECDSA P-256 + OpenTimestamps</summary>
+    <div class="tool-body" style="font-size:.83rem;color:var(--slate);line-height:1.58;">
+      <p style="margin:0 0 .55rem;"><strong>Qué SÍ demuestra esta constancia:</strong> (1) que el resumen y la huella SHA-256 de la matriz exportada no fueron alterados tras su emisión por BIVEC Open Lab; (2) que la recolección quedó anclada en raíces diarias encadenadas con testigo externo (OpenTimestamps) para prevenir edición retroactiva; y (3) cuántos protocolos superaron los controles automáticos de tiempos por ítem (50 ms) y consistencia psicométrica sin almacenar datos personales (0 PII).</p>
+      <p style="margin:0;"><strong>Qué NO demuestra por sí sola:</strong> ninguna firma criptográfica prueba la identidad civil de los participantes ni sustituye el diseño muestral, la aprobación del comité de ética (CEISH/IRB) ni el depósito abierto de la base y el prerregistro en repositorios independientes como <strong>OSF</strong>.</p>
+    </div>
+  </details>
+
   <!-- Faculty / Thesis Jury Institutional Panel -->
   <section class="juror-card no-print" aria-label="Información para docentes y tribunales">
     <h2>¿Eres docente, director de tesis o profesional evaluador?</h2>
-    <p>BIVEC Open Lab ofrece tests psicológicos validados en español (Big Five BF-ES, PHQ-9, GAD-7) con constancias verificables para los 21 países hispanohablantes y España, más calculadoras estadísticas APA 7 gratuitas listas en 30 segundos.</p>
+    <p>BIVEC Open Lab ofrece tests psicológicos validados en español (Big Five BF-ES, PHQ-9, GAD-7 y Orientación Vocacional Holland) con constancias verificables para 22 países hispanohablantes, más calculadoras estadísticas APA 7 gratuitas listas en 30 segundos.</p>
     <div class="juror-btns">
       <a class="btn" href="/evaluacion/">Aplicar tests gratis →</a>
       <a class="btn btn-soft" href="/herramientas/">Calculadoras APA 7 →</a>
@@ -541,7 +550,8 @@
     "phq-gad-es-1.0": "Depresión y Ansiedad (PHQ-9 + GAD-7 / PHQ-ADS · v1.0)",
     "phq8-gad7-es-1.0": "Depresión PHQ-8 + Ansiedad GAD-7 (Modo poblacional · v1.0)",
     "phq9-es-1.0": "Escala de Depresión PHQ-9 (v1.0)",
-    "gad7-es-1.0": "Escala de Ansiedad GAD-7 (v1.0)"
+    "gad7-es-1.0": "Escala de Ansiedad GAD-7 (v1.0)",
+    "onet-mini-ip-es-1.0": "Orientación Vocacional de Holland (O*NET Mini-IP · 30 ítems · v1.0)"
   };
 
   var SHORT_INST = {
@@ -549,7 +559,8 @@
     "phq-gad-es-1.0": "PHQ-9 + GAD-7",
     "phq8-gad7-es-1.0": "PHQ-8 + GAD-7",
     "phq9-es-1.0": "PHQ-9",
-    "gad7-es-1.0": "GAD-7"
+    "gad7-es-1.0": "GAD-7",
+    "onet-mini-ip-es-1.0": "Orientación Vocacional (Holland)"
   };
 
   function getCountryInfo(code) {

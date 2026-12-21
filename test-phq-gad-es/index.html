@@ -1134,11 +1134,12 @@
     </div>
 
     <div class="field" style="margin-top:0.85rem;">
-      <label>Nivel educativo actual o alcanzado (opcional, para equilibrar baremos nacionales)</label>
+      <label>Escolaridad o nivel educativo alcanzado (opcional · 4 niveles censales)</label>
       <div id="eduPills" class="pill-group">
-        <button type="button" class="pill-btn" data-val="sec" onclick="toggleOptPill('eduPills', this)">Secundaria o menos</button>
-        <button type="button" class="pill-btn" data-val="univ" onclick="toggleOptPill('eduPills', this)">Técnico / Universitario</button>
-        <button type="button" class="pill-btn" data-val="posgrado" onclick="toggleOptPill('eduPills', this)">Posgrado</button>
+        <button type="button" class="pill-btn" data-val="basica" onclick="toggleOptPill('eduPills', this)">Básica / Primaria</button>
+        <button type="button" class="pill-btn" data-val="secundaria" onclick="toggleOptPill('eduPills', this)">Secundaria / Bachillerato</button>
+        <button type="button" class="pill-btn" data-val="tecnica" onclick="toggleOptPill('eduPills', this)">Técnica / Tecnológica</button>
+        <button type="button" class="pill-btn" data-val="superior" onclick="toggleOptPill('eduPills', this)">Universitaria / Posgrado</button>
       </div>
     </div>
 
@@ -2188,6 +2189,16 @@ async function finalizeAndShowReport() {
   const effectiveCountry = pickedCountry === "NA" ? "NA" : (pickedCountry || (STATE.countryTouched ? "NA" : (STATE.countryIso || "NA")));
   const effectiveCountrySrc = pickedCountry === "NA" ? "declined" : (STATE.countrySource || (pickedCountry ? "self_reported" : "declined"));
 
+  const getBivecBatterySid = () => {
+    try {
+      const raw = JSON.parse(localStorage.getItem("bivec:battery_sid_v1") || "null");
+      if (raw && raw.id && (Date.now() - Number(raw.ts || 0)) < 86400000) return raw.id;
+      const id = "bs_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10);
+      localStorage.setItem("bivec:battery_sid_v1", JSON.stringify({ id, ts: Date.now() }));
+      return id;
+    } catch (e) { return null; }
+  };
+  const bivecBatSid = getBivecBatterySid();
   const eduLevel = getPillVal("eduPills", "");
   const clinPd = (() => {
     const qs = STATE.questions || [];
@@ -2229,6 +2240,8 @@ async function finalizeAndShowReport() {
         country_iso: effectiveCountry,
         age_yr: age,
         sex_code: sex,
+        edu_isced: eduLevel || undefined,
+        battery_session_id: bivecBatSid || undefined,
         duration_sec: res.elapsedSec,
         rt_median_ms: medRtAll,
         rt_fast_pct: res.fastPct,
@@ -2282,6 +2295,8 @@ async function finalizeAndShowReport() {
           country_iso: effectiveCountry,
           age_yr: age,
           sex_code: sex,
+          edu_isced: eduLevel || undefined,
+          battery_session_id: bivecBatSid || undefined,
           duration_sec: res.elapsedSec,
           rt_median_ms: medRtAll,
           rt_fast_pct: res.fastPct,
@@ -2396,6 +2411,8 @@ async function saveSelfToAccount(btn) {
         country_iso: STATE.countryIso || undefined,
         age_yr: age || null,
         sex_code: sex || "N",
+        edu_isced: getPillVal("eduPills", "") || undefined,
+        battery_session_id: (() => { try { const r = JSON.parse(localStorage.getItem("bivec:battery_sid_v1") || "null"); return (r && r.id) ? r.id : undefined; } catch(e) { return undefined; } })(),
         duration_sec: res.elapsedSec || 60,
         rt_median_ms: medRtAll || 0,
         rt_fast_pct: res.fastPct || 0,
