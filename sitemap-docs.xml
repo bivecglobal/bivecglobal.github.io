@@ -1,91 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Tier 1: Cuadernillos, Hojas de Perfil y Manuales Técnicos PDF canónicos -->
+  <!-- Documentos PDF canónicos (Manuales Técnicos, Cuadernillos A4 y Anexos) con metadatos completos -->
   <url>
     <loc>https://somosbivec.com/test-phq-gad-es/archivos/Anexo1_Cuadernillo_Imprimible_1Pagina_PHQ9_GAD7_ES.pdf</loc>
-    <lastmod>2026-12-18</lastmod>
-  </url>
-  <url>
-    <loc>https://somosbivec.com/test-phq-gad-es/archivos/Anexo2_Hoja_Perfil_Clinico_y_Seguimiento_RCI_MCID.pdf</loc>
-    <lastmod>2026-12-18</lastmod>
-  </url>
-  <url>
-    <loc>https://somosbivec.com/test-phq-gad-es/archivos/Manual_Tecnico_PHQ9_GAD7_PHQADS_ES_v1.0.pdf</loc>
-    <lastmod>2026-12-18</lastmod>
-  </url>
-  <url>
-    <loc>https://somosbivec.com/test-big-five-es/archivos/BF-ES_Anexo1_Cuadernillo_y_Respuestas.pdf</loc>
-    <lastmod>2026-12-18</lastmod>
-  </url>
-  <url>
-    <loc>https://somosbivec.com/test-big-five-es/archivos/BF-ES_Anexo2_Hoja_de_Perfil_y_Baremos.pdf</loc>
-    <lastmod>2026-12-18</lastmod>
-  </url>
-  <url>
-    <loc>https://somosbivec.com/test-big-five-es/archivos/BF-ES_Manual_Tecnico_Completo_v1.3.pdf</loc>
-    <lastmod>2026-12-18</lastmod>
-  </url>
-  <url>
-    <loc>https://somosbivec.com/test-big-five-es/archivos/BF-ES_Anexo3_Consentimiento_Informado_CEISH.pdf</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://somosbivec.com/test-phq-gad-es/archivos/Anexo1B_Tarjeta_Showcard_18pt_ContrasteAlto.pdf</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/test-phq-gad-es/archivos/Anexo2_Hoja_Perfil_Clinico_y_Seguimiento_RCI_MCID.pdf</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://somosbivec.com/test-phq-gad-es/archivos/Anexo3_Dossier_CEISH_Guiones_y_Lineas_Crisis.pdf</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <!-- Tier 3: Plantillas Excel (.xlsx) -->
-  <url>
-    <loc>https://somosbivec.com/test-big-five-es/archivos/BF-ES_Test-Big-Five-ES-Automatizado-Excel_v1.3.xlsx</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
-    <loc>https://somosbivec.com/test-big-five-es/archivos/BF-ES_Tablas_Baremos_y_Calificador_v1.3.xlsx</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://somosbivec.com/test-phq-gad-es/archivos/Manual_Tecnico_PHQ9_GAD7_PHQADS_ES_v1.0.pdf</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
-    <loc>https://somosbivec.com/test-phq-gad-es/archivos/BIVEC_PHQ9_GAD7_Automatizado_v1.0.xlsx</loc>
-    <lastmod>2026-12-18</lastmod>
+    <loc>https://somosbivec.com/test-big-five-es/archivos/BF-ES_Anexo1_Cuadernillo_y_Respuestas.pdf</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
-    <loc>https://somosbivec.com/test-phq-gad-es/archivos/BIVEC_PHQ9_GAD7_Baremos_y_RCI_v1.0.xlsx</loc>
-    <lastmod>2026-12-18</lastmod>
-  </url>
-  <!-- Tier 3b: Plantillas Académicas Editables en Word (.docx) -->
-  <url>
-    <loc>https://somosbivec.com/herramientas/archivos/BIVEC_Ficha_Juicio_Expertos_V_Aiken_APA7.docx</loc>
-    <lastmod>2026-12-20</lastmod>
+    <loc>https://somosbivec.com/test-big-five-es/archivos/BF-ES_Anexo2_Hoja_de_Perfil_y_Baremos.pdf</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
-    <loc>https://somosbivec.com/herramientas/archivos/BIVEC_Plantilla_Consentimiento_Informado_CEISH_Tesis.docx</loc>
-    <lastmod>2026-12-20</lastmod>
+    <loc>https://somosbivec.com/test-big-five-es/archivos/BF-ES_Anexo3_Consentimiento_Informado_CEISH.pdf</loc>
+    <lastmod>2026-12-21</lastmod>
   </url>
-  <!-- Serie BIVEC-MT-03: Orientación Vocacional Holland + Big Five (PDF, Excel sin macros, Word editable) -->
+  <url>
+    <loc>https://somosbivec.com/test-big-five-es/archivos/BF-ES_Manual_Tecnico_Completo_v1.3.pdf</loc>
+    <lastmod>2026-12-21</lastmod>
+  </url>
   <url>
     <loc>https://somosbivec.com/test-orientacion-vocacional/archivos/Manual_Tecnico_Orientacion_Vocacional_Holland_BigFive_ES_v1.0.pdf</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://somosbivec.com/test-orientacion-vocacional/archivos/Test_de_Holland_RIASEC_30_Items_BIVEC_A4.pdf</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
   <url>
     <loc>https://somosbivec.com/test-orientacion-vocacional/archivos/Guia_Comparativa_Holland_vs_CHASIDE_BIVEC.pdf</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://somosbivec.com/test-orientacion-vocacional/archivos/Test_de_Holland_RIASEC_Auto_Calificable_BIVEC.xlsx</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://somosbivec.com/test-orientacion-vocacional/archivos/Modelo_Informe_Orientacion_Vocacional_Editable_BIVEC.docx</loc>
-    <lastmod>2026-12-20</lastmod>
-  </url>
-  <url>
-    <loc>https://somosbivec.com/test-orientacion-vocacional/archivos/Consentimiento_Parental_Orientacion_Vocacional_Menores_BIVEC.docx</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-21</lastmod>
   </url>
 </urlset>

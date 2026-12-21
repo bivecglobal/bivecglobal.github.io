@@ -1,178 +1,55 @@
+# Evitar indexación duplicada en subdominios temporales *.pages.dev
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+https://:branch.:project.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
+
+# Cabeceras base de seguridad y actualización inmediata en páginas HTML
 /*
-  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  X-Frame-Options: SAMEORIGIN
-  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Cache-Control: public, max-age=0, must-revalidate
 
-# Public scientific PDFs: display inline and explicitly allow indexing
-/test-big-five-es/archivos/BF-ES_Manual_Tecnico_Completo_v1.3.pdf
-  Content-Disposition: inline
-  X-Robots-Tag: index, follow
+# Caché optimizado para imágenes y recursos compartidos
+/img/*
+  ! Cache-Control
   Cache-Control: public, max-age=604800
 
-/test-big-five-es/archivos/BF-ES_Anexo1_Cuadernillo_y_Respuestas.pdf
-  Content-Disposition: inline
-  X-Robots-Tag: index, follow
-  Cache-Control: public, max-age=604800
-
-/test-big-five-es/archivos/BF-ES_Anexo2_Hoja_de_Perfil_y_Baremos.pdf
-  Content-Disposition: inline
-  X-Robots-Tag: index, follow
-  Cache-Control: public, max-age=604800
-
-/test-big-five-es/archivos/BF-ES_Anexo3_Consentimiento_Informado_CEISH.pdf
-  Content-Disposition: inline
-  X-Robots-Tag: index, follow
-  Cache-Control: public, max-age=604800
-
-/test-phq-gad-es/archivos/Manual_Tecnico_PHQ9_GAD7_PHQADS_ES_v1.0.pdf
-  Content-Disposition: inline
-  X-Robots-Tag: index, follow
-  Cache-Control: public, max-age=604800
-
-/test-phq-gad-es/archivos/Anexo1_Cuadernillo_Imprimible_1Pagina_PHQ9_GAD7_ES.pdf
-  Content-Disposition: inline
-  X-Robots-Tag: index, follow
-  Cache-Control: public, max-age=604800
-
-/test-phq-gad-es/archivos/Anexo1B_Tarjeta_Showcard_18pt_ContrasteAlto.pdf
-  Content-Disposition: inline
-  X-Robots-Tag: index, follow
-  Cache-Control: public, max-age=604800
-
-/test-phq-gad-es/archivos/Anexo2_Hoja_Perfil_Clinico_y_Seguimiento_RCI_MCID.pdf
-  Content-Disposition: inline
-  X-Robots-Tag: index, follow
-  Cache-Control: public, max-age=604800
-
-/test-phq-gad-es/archivos/Anexo3_Dossier_CEISH_Guiones_y_Lineas_Crisis.pdf
-  Content-Disposition: inline
-  X-Robots-Tag: index, follow
-  Cache-Control: public, max-age=604800
-
-# Spreadsheets & Word templates: allow indexing and cache cleanly
-/test-big-five-es/archivos/BF-ES_Test-Big-Five-ES-Automatizado-Excel_v1.3.xlsx
-  X-Robots-Tag: index, follow
-  Cache-Control: public, max-age=604800
-
-/test-big-five-es/archivos/BF-ES_Tablas_Baremos_y_Calificador_v1.3.xlsx
-  X-Robots-Tag: index, follow
-  Cache-Control: public, max-age=604800
-
-/test-phq-gad-es/archivos/BIVEC_PHQ9_GAD7_Automatizado_v1.0.xlsx
-  X-Robots-Tag: index, follow
-  Cache-Control: public, max-age=604800
-
-/test-phq-gad-es/archivos/BIVEC_PHQ9_GAD7_Baremos_y_RCI_v1.0.xlsx
-  X-Robots-Tag: index, follow
-  Cache-Control: public, max-age=604800
-
-# Internal scoring code and raw machine CSV/JSON tables: keep out of web SERP clutter
-/test-big-five-es/archivos/BF-ES_Calificador_SPSS.sps
-  X-Robots-Tag: noindex, follow
-
-/test-big-five-es/archivos/BF-ES_Calificador_R.R
-  X-Robots-Tag: noindex, follow
-
-/test-big-five-es/archivos/BF-ES_Calificador_Python.py
-  X-Robots-Tag: noindex, follow
-
-/test-big-five-es/archivos/bf_es_norm_summary.csv
-  X-Robots-Tag: noindex, follow
-
-/test-big-five-es/archivos/BIVEC_REDCap_BF_ES_120_v1.3.csv
-  X-Robots-Tag: noindex, follow
-
-/test-big-five-es/archivos/datos/*
-  X-Robots-Tag: noindex, follow
-
-/test-phq-gad-es/archivos/sintaxis_PHQ9_GAD7_PHQADS.sps
-  X-Robots-Tag: noindex, follow
-
-/test-phq-gad-es/archivos/sintaxis_PHQ9_GAD7_PHQADS_SPSS.sps
-  X-Robots-Tag: noindex, follow
-
-/test-phq-gad-es/archivos/script_PHQ9_GAD7_PHQADS_R.R
-  X-Robots-Tag: noindex, follow
-
-/test-phq-gad-es/archivos/score_phq_gad.R
-  X-Robots-Tag: noindex, follow
-
-/test-phq-gad-es/archivos/script_PHQ9_GAD7_PHQADS_Python.py
-  X-Robots-Tag: noindex, follow
-
-/test-phq-gad-es/archivos/scorer.py
-  X-Robots-Tag: noindex, follow
-
-/test-phq-gad-es/archivos/clave_puntuacion_PHQ9_GAD7.json
-  X-Robots-Tag: noindex, follow
-
-/test-phq-gad-es/archivos/open_norms_es.csv
-  X-Robots-Tag: noindex, follow
-
-/test-phq-gad-es/archivos/BIVEC_REDCap_PHQ9_GAD7_ES_v1.0.csv
-  X-Robots-Tag: noindex, follow
-
-/test-phq-gad-es/archivos/datos/*
-  X-Robots-Tag: noindex, follow
-
-# Static versioned shared scripts, styles & infographics: long immutable edge cache
 /shared/*
-  Cache-Control: public, max-age=31536000, immutable
+  ! Cache-Control
+  Cache-Control: public, max-age=300, must-revalidate
 
-/herramientas/img/*
-  Cache-Control: public, max-age=2592000
+# Panel privado y ruta heredada de archivos vocacionales (no indexar en Google)
+/app/*
+  X-Robots-Tag: noindex, nofollow
 
-/big-five/img/*
-  Cache-Control: public, max-age=2592000
+/orientacion-vocacional/archivos/*
+  X-Robots-Tag: noindex, nofollow
 
-/phq-gad/img/*
-  Cache-Control: public, max-age=2592000
+# Excluir archivos crudos de los resultados de Google Search (se siguen descargando 200 OK)
+# Así Google muestra las páginas HTML completas y los 12 PDF canónicos con título y descripción limpia
+/*.csv
+  X-Robots-Tag: noindex, nofollow
 
-/phq-9/img/*
-  Cache-Control: public, max-age=2592000
+/*.xlsx
+  X-Robots-Tag: noindex, nofollow
 
-/gad-7/img/*
-  Cache-Control: public, max-age=2592000
+/*.docx
+  X-Robots-Tag: noindex, nofollow
 
-/assets/*
-  Cache-Control: public, max-age=2592000
+/*.sps
+  X-Robots-Tag: noindex, nofollow
 
-/hero-human.webp
-  Cache-Control: public, max-age=2592000
+/*.R
+  X-Robots-Tag: noindex, nofollow
 
-/og-bivec.png
-  Cache-Control: public, max-age=2592000
+/*.r
+  X-Robots-Tag: noindex, nofollow
 
-/favicon.svg
-  Cache-Control: public, max-age=2592000
+/*.py
+  X-Robots-Tag: noindex, nofollow
 
-# Public cryptographic key, open norms & AI discovery manifests: CORS-open
-/.well-known/*
+/*.json
+  X-Robots-Tag: noindex, nofollow
   Access-Control-Allow-Origin: *
-  Cache-Control: public, max-age=86400
-
-/tools.json
-  Access-Control-Allow-Origin: *
-  Cache-Control: public, max-age=3600
-
-/instruments.json
-  Access-Control-Allow-Origin: *
-  Cache-Control: public, max-age=3600
-
-/catalog.json
-  Access-Control-Allow-Origin: *
-  Cache-Control: public, max-age=3600
-
-/llms.txt
-  Access-Control-Allow-Origin: *
-  Cache-Control: public, max-age=3600
-
-/llms-full.txt
-  Access-Control-Allow-Origin: *
-  Cache-Control: public, max-age=3600
-
-/open_norms/*
-  Access-Control-Allow-Origin: *
-  Cache-Control: public, max-age=86400

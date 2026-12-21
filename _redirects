@@ -1,9 +1,2 @@
-# Clean 301 redirects for equivalent paths (unrelated legacy Blogger /p/* and /2020-2025/* URLs return clean 404/410 to prevent Soft 404 confusion)
-/que-es-bivec /nosotros/ 301
-/que-es-bivec/ /nosotros/ 301
-/diagnostico /evaluacion/ 301
-/diagnostico/ /evaluacion/ 301
-/planes /instituciones/#planes 301
-/planes/ /instituciones/#planes 301
-/planes/* /instituciones/#planes 301
-/.well-known/mcp/server-card.json https://api.somosbivec.com/.well-known/mcp/server-card.json 301
+# Consolidar archivos vocacionales hacia la ruta canónica /test-orientacion-vocacional/archivos/
+/orientacion-vocacional/archivos/* /test-orientacion-vocacional/archivos/:splat 301
