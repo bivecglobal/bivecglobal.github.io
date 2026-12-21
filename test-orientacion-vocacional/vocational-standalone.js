@@ -65,6 +65,12 @@
     blurCounts: new Array(30).fill(0),
     inputMode: (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) ? "touch" : "mouse",
     cooling: false,
+    fastStreak: 0,
+    speedNudgeCount: 0,
+    speedLastNudgeIdx: -15,
+    speedModalOpen: false,
+    pendingAdvanceAfterSpeed: false,
+    speedBtnTimer: null,
     big5Enabled: false,
     big5Source: "",
     big5T: { N: 50, E: 50, O: 50, A: 50, C: 50 },
@@ -390,6 +396,11 @@
     state.answers = new Array(30).fill(null);
     state.paradata = [];
     state.blurCounts = new Array(30).fill(0);
+    state.fastStreak = 0;
+    state.speedNudgeCount = 0;
+    state.speedLastNudgeIdx = -15;
+    state.speedModalOpen = false;
+    state.pendingAdvanceAfterSpeed = false;
     state.curIdx = 0;
     state.lastResult = null;
     state.savedSelfCode = "";
@@ -434,38 +445,88 @@
       ex.rt_commit_ms = Math.min(180000, ex.rt_commit_ms + elapsed);
       ex.blur_count = state.blurCounts[idx] || 0;
     }
+    return elapsed;
+  }
+
+  function advanceAfterAnswer() {
+    if (state.curIdx < 29) {
+      state.curIdx++;
+      renderCurrentQuestion();
+    } else {
+      var missing = state.answers.findIndex(function (v) { return v === null; });
+      if (missing >= 0) {
+        state.curIdx = missing;
+        renderCurrentQuestion();
+      } else {
+        completeQuiz();
+      }
+    }
+  }
+
+  function openSpeedModal() {
+    state.speedModalOpen = true;
+    state.speedNudgeCount++;
+    state.speedLastNudgeIdx = state.curIdx;
+    state.fastStreak = 0;
+    state.pendingAdvanceAfterSpeed = true;
+    var modal = el("speedModal");
+    var btn = el("speedModalBtn");
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "Espera un momento...";
+    }
+    if (modal) modal.classList.add("open");
+    clearTimeout(state.speedBtnTimer);
+    state.speedBtnTimer = setTimeout(function () {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = "Continuar con calma";
+      }
+    }, 2500);
+  }
+
+  function closeSpeedModal() {
+    var btn = el("speedModalBtn");
+    if (btn && btn.disabled) return;
+    state.speedModalOpen = false;
+    var modal = el("speedModal");
+    if (modal) modal.classList.remove("open");
+    if (state.pendingAdvanceAfterSpeed) {
+      state.pendingAdvanceAfterSpeed = false;
+      advanceAfterAnswer();
+    }
   }
 
   function answer(btnVal1to5) {
-    if (state.cooling || !state.ipData) return;
+    if (state.cooling || state.speedModalOpen || !state.ipData) return;
     var val0to4 = Math.max(0, Math.min(4, Number(btnVal1to5) - 1));
-    recordTiming(state.curIdx, val0to4);
+    var elapsed = recordTiming(state.curIdx, val0to4);
     state.answers[state.curIdx] = val0to4;
     saveOpenProgress();
 
-    state.cooling = true;
-    var row = el("scaleRow");
-    if (row) row.classList.add("cooling");
     document.querySelectorAll("#scaleRow .scale-opt").forEach(function (btn) {
       var v = Number(btn.getAttribute("data-v"));
       btn.classList.toggle("is-picked", v === btnVal1to5);
     });
 
+    if (elapsed < 900) {
+      state.fastStreak++;
+      if (state.fastStreak >= 4 && state.speedNudgeCount < 2 && (state.curIdx - state.speedLastNudgeIdx) >= 10 && state.curIdx < 28) {
+        openSpeedModal();
+        return;
+      }
+    } else {
+      state.fastStreak = 0;
+    }
+
+    state.cooling = true;
+    var row = el("scaleRow");
+    if (row) row.classList.add("cooling");
+
     setTimeout(function () {
       state.cooling = false;
       if (row) row.classList.remove("cooling");
-      if (state.curIdx < 29) {
-        state.curIdx++;
-        renderCurrentQuestion();
-      } else {
-        var missing = state.answers.findIndex(function (v) { return v === null; });
-        if (missing >= 0) {
-          state.curIdx = missing;
-          renderCurrentQuestion();
-        } else {
-          completeQuiz();
-        }
-      }
+      advanceAfterAnswer();
     }, 125);
   }
 
@@ -619,6 +680,7 @@
         device_type: window.innerWidth <= 640 ? "mobile" : (window.innerWidth <= 1024 ? "tablet" : "desktop"),
         input_mode: state.inputMode,
         country_source: state.countryTouched ? "self_reported" : "ip_geo",
+        nudge_count: state.speedNudgeCount || 0,
         education_level: extraObj.education_level || undefined,
         career_stage: extraObj.career_stage || undefined
       }
@@ -1668,6 +1730,12 @@
   function nextClassroomStudent() {
     state.answers = new Array(30).fill(null);
     state.paradata = [];
+    state.blurCounts = new Array(30).fill(0);
+    state.fastStreak = 0;
+    state.speedNudgeCount = 0;
+    state.speedLastNudgeIdx = -15;
+    state.speedModalOpen = false;
+    state.pendingAdvanceAfterSpeed = false;
     state.curIdx = 0;
     state.lastResult = null;
     state.startedAt = Date.now();
@@ -1828,7 +1896,7 @@
     // Keyboard shortcuts 1..5 in quiz-mode
     window.addEventListener("keydown", function (e) {
       state.inputMode = "keyboard";
-      if (!document.body.classList.contains("quiz-mode")) return;
+      if (!document.body.classList.contains("quiz-mode") || state.speedModalOpen) return;
       if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
       if (e.key >= "1" && e.key <= "5") { e.preventDefault(); answer(Number(e.key)); }
       else if (e.key === "ArrowLeft") { e.preventDefault(); goBack(); }
@@ -1885,6 +1953,7 @@
     pauseQuiz: pauseQuiz,
     resetQuiz: resetQuiz,
     answer: answer,
+    closeSpeedModal: closeSpeedModal,
     goBack: goBack,
     toggleQuizTheme: toggleQuizTheme,
     onConsentChange: onConsentChange,

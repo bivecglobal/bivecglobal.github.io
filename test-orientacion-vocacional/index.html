@@ -941,7 +941,7 @@
   /* Extensiones limpias de Orientación Vocacional sobre el sistema visual Big Five */
   .voc-top-bar-row { display:flex; align-items:center; justify-content:space-between; gap:0.65rem; flex-wrap:wrap; margin-bottom:1.1rem; padding:0.62rem 0.85rem; background:var(--subtle); border:1px solid var(--line); border-radius:10px; font-size:0.82rem; }
   .voc-top-bar-row label { font-weight:600; color:var(--ink); display:inline-flex; align-items:center; gap:0.45rem; }
-  .voc-top-bar-row select { height:36px; padding:0 2rem 0 0.7rem; border:1px solid #cbd5e1; border-radius:8px; background:#fff; color:var(--ink); font:inherit; font-size:0.82rem; max-width:250px; }
+  .voc-top-bar-row select { height:38px; padding:0 2rem 0 0.7rem; border:1px solid #cbd5e1; border-radius:8px; background-color:#fff; color:var(--ink); font:inherit; font-size:0.82rem; min-width:210px; max-width:100%; }
   .voc-aula-chip { display:inline-flex; align-items:center; gap:0.35rem; height:34px; padding:0 0.75rem; border-radius:999px; border:1px solid #cbd5e1; background:#fff; color:var(--muted); font:inherit; font-size:0.78rem; font-weight:600; cursor:pointer; }
   .voc-aula-chip.active { background:#ECFDF5; border-color:#99F6E4; color:#0F766E; }
   .voc-aula-note { display:none; margin:0 0 1.1rem; padding:0.72rem 0.9rem; background:#ECFDF5; border:1px solid #99F6E4; border-left:3px solid #0F766E; border-radius:9px; font-size:0.81rem; color:#134E4A; line-height:1.48; }
@@ -969,6 +969,12 @@
   .voc-src-banner { margin-top:0.65rem; padding:0.62rem 0.82rem; background:var(--subtle); border:1px solid var(--line); border-radius:8px; font-size:0.78rem; color:var(--muted); line-height:1.48; }
   .voc-src-banner a { color:var(--accent); text-decoration:underline; font-weight:600; }
   .voc-nc-banner { margin-top:0.65rem; padding:0.62rem 0.82rem; background:#FFFBEB; border:1px solid #FDE68A; border-radius:8px; font-size:0.78rem; color:#92400E; line-height:1.45; }
+  .speed-card { background:#fff; max-width:400px; width:100%; border-radius:14px; padding:1.5rem 1.4rem; border:1px solid rgba(15,23,42,0.08); box-shadow:0 20px 50px rgba(15,23,42,0.22); }
+  .speed-card h3 { margin:0 0 0.5rem; font-size:1.04rem; font-weight:600; color:var(--ink); letter-spacing:-0.015em; }
+  .speed-card p { margin:0 0 1.2rem; font-size:0.88rem; color:var(--muted); line-height:1.55; }
+  body.quiz-mode.quiz-night #speedModal .speed-card { background:#111B29; border-color:rgba(255,255,255,0.12); }
+  body.quiz-mode.quiz-night #speedModal h3 { color:#F1F5F9; }
+  body.quiz-mode.quiz-night #speedModal p { color:#94A3B8; }
 
   </style>
   <script src="../shared/bivec-apa-citation.js?v=20261221u7" defer></script>
@@ -976,7 +982,7 @@
   <script src="../shared/bivec-consent-legal.js?v=20261221u7"></script>
   <script src="../shared/bivec-docx-apa7.js?v=20261221u7" defer></script>
   <script src="../orientacion-vocacional/vocational-export.js?v=20261221u7" defer></script>
-  <script src="./vocational-standalone.js?v=20261221u7" defer></script>
+  <script src="./vocational-standalone.js?v=20261221u8" defer></script>
 </head>
 <body>
 <div id="bivecToast" class="toast-pill no-print" role="status" aria-live="polite"></div>
@@ -1416,12 +1422,20 @@
     </div>
     <p><strong>Instrumento base:</strong> O*NET® Mini Interest Profiler (30 reactivos oficiales en español, 5 por cada dimensión RIASEC de John Holland; Rounds et al., 2016).</p>
     <p><strong>Confiabilidad y validez:</strong> Consistencia interna α = 0,74 a 0,81; estabilidad test-retest r = 0,73 a 0,81; convergencia con la forma de 60 ítems r = 0,95 a 0,96; ajuste estructural hexagonal circumplejo RSQ = 0,99 (N = 1.135).</p>
-    <p><strong>Integración Big Five y 22 países:</strong> Vinculación empírica con puntuaciones T de personalidad (BF-ES, DOI <code>10.5281/zenodo.25072172</code>) y pasarela abierta hacia 24 familias profesionales UNESCO CINE-F con referencias salariales oficiales en 22 países.</p>
+    <p><strong>Integración Big Five y 22 países:</strong> Vinculación empírica con puntuaciones T de personalidad (BF-ES, DOI <code>10.5281/zenodo.19598581</code>) y pasarela abierta hacia 24 familias profesionales UNESCO CINE-F con referencias salariales oficiales en 22 países.</p>
     <p><strong>Licencia:</strong> O*NET Tools Developer License (USDOL/ETA; reactivos en español bajo CC BY-ND 4.0) y código/documentación BIVEC-MT-03 bajo CC BY 4.0 / MIT.</p>
     <div class="modal-card-foot" style="gap:0.5rem;">
       <a class="btn btn-soft btn-sm" href="./recursos.html">Abrir Manual, Excel y SPSS</a>
       <button type="button" class="btn btn-sm" onclick="document.getElementById('fichaModal').classList.remove('open')">Entendido</button>
     </div>
+  </div>
+</div>
+<!-- MODAL CONTROL DE VELOCIDAD (IDÉNTICO A BIG FIVE Y PHQ/GAD) -->
+<div id="speedModal" class="modal-bg no-print" role="dialog" aria-modal="true" aria-labelledby="speedModalTitle">
+  <div class="speed-card">
+    <h3 id="speedModalTitle">Tómate un momento en cada actividad</h3>
+    <p id="speedModalBody">Estás avanzando muy rápido. Leer cada actividad con calma ayuda a que tu perfil vocacional refleje con precisión tus intereses reales.</p>
+    <button id="speedModalBtn" type="button" class="btn" style="width:100%;min-height:46px;" disabled onclick="window.VocApp&&window.VocApp.closeSpeedModal()">Continuar con calma</button>
   </div>
 </div>
 </body>
