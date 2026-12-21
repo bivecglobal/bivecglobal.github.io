@@ -402,6 +402,7 @@
     "Test_de_Holland_RIASEC_30_Items_BIVEC_A4.pdf": "voc-holland-cuadernillo-pdf",
     "Modelo_Informe_Orientacion_Vocacional_Editable_BIVEC.docx": "voc-informe-orientacion-docx",
     "Consentimiento_Parental_Orientacion_Vocacional_Menores_BIVEC.docx": "voc-consentimiento-menores-docx",
+    "BIVEC_Sintaxis_Holland_RIASEC_SPSS.sps": "voc-holland-spss-sps",
     "Guia_Comparativa_Holland_vs_CHASIDE_BIVEC.pdf": "voc-chaside-guia-pdf",
     "hispanic_career_crosswalk_v1.csv": "voc-career-crosswalk-csv",
     "onet_mini_ip_30_clave.json": "voc-clave-json"
