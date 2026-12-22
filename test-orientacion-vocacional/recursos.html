@@ -65,7 +65,7 @@
       "@type": "Dataset",
       "@id": "https://somosbivec.com/test-orientacion-vocacional/recursos#dataset",
       "name": "Pasarela Vocacional Abierta O*NET-SOC 2019 (RIASEC), UNESCO CINE-F e Inserción Laboral Hispana v1.1",
-      "description": "Conjunto de datos abierto (0 PII, CC BY 4.0) que vincula los vectores ocupacionales RIASEC de O*NET-SOC 2019 con 24 familias de carreras UNESCO CINE-F 2013, códigos CIUO-08 / ISCO-08, sinergias de personalidad Big Five y referencias oficiales de salarios y empleabilidad en 21 jurisdicciones de habla hispana y Estados Unidos.",
+      "description": "Conjunto de datos abierto (0 PII, CC BY 4.0) que vincula los vectores ocupacionales RIASEC de O*NET-SOC 2019 con 24 familias de carreras UNESCO CINE-F 2013, códigos CIUO-08 / ISCO-08, sinergias de personalidad Big Five y referencias laborales en 22 jurisdicciones hispanohablantes (paquete CSV CC BY 4.0 de 504 filas con 20 países más síntesis internacional; Chile en ruta web no comercial y Guinea Ecuatorial como referencia regional OIT).",
       "url": "https://somosbivec.com/test-orientacion-vocacional/recursos",
       "sameAs": [
         "https://huggingface.co/datasets/bivec-open-lab/open-norms-es"
@@ -319,7 +319,6 @@
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261222u2" />
   <script src="/shared/bivec-chrome.js?v=20261222u2" defer></script>
   <!-- BIVEC:CHROME:END -->
-  <script defer src="../shared/bivec-chrome.js?v=20261222u2"></script>
   <script defer src="../shared/bivec-apa-citation.js?v=20261221u7"></script>
 </head>
 <body>
@@ -393,7 +392,7 @@
         <div id="bvcDdTools" class="bvc-dd bvc-dd-wide" role="region" aria-label="Herramientas gratuitas">
           <div class="bvc-dd-col">
             <div class="bvc-dd-label">Calculadoras APA 7 gratis</div>
-            <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach, Omega y KR-20</strong><span>Confiabilidad + detección de ítems inversos</span></a>
+            <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach, Omega y KR-20</strong><span>Fiabilidad + detección de ítems inversos</span></a>
             <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/"><strong>Tamaño muestral (Cochran)</strong><span>Población finita/infinita + párrafo APA 7</span></a>
             <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken (IC 95 %)</strong><span>Validez por juicio de expertos + Word</span></a>
             <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk / K-S)</strong><span>Semáforo paramétrica vs. no paramétrica</span></a>
@@ -555,7 +554,7 @@
         </div>
       </li>
       <li>
-        <div class="dl-info"><span class="dl-title">Pasarela Abierta de Carreras y Salarios Hispanos (hispanic_career_crosswalk_v1.csv)</span><span class="dl-meta">CSV · 24 familias CINE-F × vectores O*NET × 21 jurisdicciones abiertas (CC BY 4.0) lista para R, Python y Jamovi</span></div>
+        <div class="dl-info"><span class="dl-title">Pasarela Abierta de Carreras y Salarios Hispanos (hispanic_career_crosswalk_v1.csv)</span><span class="dl-meta">CSV · 504 filas (24 familias CINE-F × 20 países abiertos + síntesis internacional bajo CC BY 4.0; Chile en ruta web no comercial)</span></div>
         <div class="dl-actions">
           <button class="btn btn-ghost btn-sm" onclick="previewText('Pasarela Vocacional Abierta (CSV)','hispanic_career_crosswalk_v1.csv')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Vista previa</span></button>
           <a class="btn btn-soft btn-sm" href="https://somosbivec.com/test-orientacion-vocacional/archivos/hispanic_career_crosswalk_v1.csv" download onclick="directDownload('hispanic_career_crosswalk_v1.csv', this); return false;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Descargar Crosswalk CSV</span></a>
@@ -592,6 +591,14 @@
         <div style="display:flex;flex-wrap:wrap;gap:0.55rem;align-items:center;margin-bottom:0.75rem;">
           <button type="button" class="btn btn-ghost btn-sm" onclick="downloadSampleVocCsv()">Descargar plantilla CSV de ejemplo (30 ítems)</button>
         </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.55rem;align-items:center;margin-bottom:0.65rem;">
+          <label for="vocCsvScale" style="font-size:0.8rem;font-weight:600;color:var(--ink);">Escala del archivo:</label>
+          <select id="vocCsvScale" style="height:38px;padding:0 0.7rem;border:1px solid #cbd5e1;border-radius:8px;font-size:0.83rem;background:#fff;">
+            <option value="auto" selected>Autodetectar segura (0-4 vs. 1-5)</option>
+            <option value="0_4">Forzar 0 a 4 (estándar manual)</option>
+            <option value="1_5">Forzar 1 a 5 (Google Forms / web)</option>
+          </select>
+        </div>
         <input type="file" id="batchFile" accept=".csv,text/csv">
         <button class="btn" onclick="runVocBatch()">Calificar archivo y descargar CSV</button>
         <p id="batchMsg" class="sub" style="margin-top:0.6rem;margin-bottom:0;"></p>
@@ -604,18 +611,18 @@
     <div class="tbl-wrap">
       <table>
         <caption>Estructura, ítems, consistencia interna y convergencia con la forma de 60 reactivos y con Personalidad Big Five</caption>
-        <thead><tr><th scope="col">Área de Holland</th><th scope="col">Ítems (ciclo 1 a 30)</th><th scope="col">Alfa (α)</th><th scope="col">Test-retest / r vs. 60 ítems</th><th scope="col">Convergencia Big Five</th></tr></thead>
+        <thead><tr><th scope="col">Área de Holland</th><th scope="col">Ítems (ciclo 1 a 30)</th><th scope="col">Alfa (α)</th><th scope="col">r vs. 60 ítems / Test-retest 60 ít.*</th><th scope="col">Convergencia Big Five (Rounds et al., 2016)</th></tr></thead>
         <tbody>
-          <tr><td>Realista (R)</td><td>1, 7, 13, 19, 25</td><td>0,81</td><td>0,81 / 0,96</td><td>Práctico-técnico (independiente de E/A)</td></tr>
-          <tr><td>Investigativo (I)</td><td>2, 8, 14, 20, 26</td><td>0,80</td><td>0,78 / 0,96</td><td>Apertura intelectual O (r = 0,24)</td></tr>
-          <tr><td>Artístico (A)</td><td>3, 9, 15, 21, 27</td><td>0,80</td><td>0,81 / 0,96</td><td>Apertura a la experiencia O (r = 0,35)</td></tr>
-          <tr><td>Social (S)</td><td>4, 10, 16, 22, 28</td><td>0,78</td><td>0,76 / 0,95</td><td>Amabilidad A (r = 0,40) y Extraversión E (r = 0,28)</td></tr>
-          <tr><td>Empresarial (E)</td><td>5, 11, 17, 23, 29</td><td>0,74</td><td>0,73 / 0,95</td><td>Extraversión E (r = 0,34) y Responsabilidad C</td></tr>
-          <tr><td>Convencional (C)</td><td>6, 12, 18, 24, 30</td><td>0,76</td><td>0,74 / 0,95</td><td>Responsabilidad C (orden, precisión y constancia)</td></tr>
+          <tr><td>Realista (R)</td><td>1, 7, 13, 19, 25</td><td>0,81</td><td>0,95 / 0,79</td><td>Ortogonal a Big Five (r entre −0,04 y +0,06)</td></tr>
+          <tr><td>Investigativo (I)</td><td>2, 8, 14, 20, 26</td><td>0,80</td><td>0,96 / 0,78</td><td>Apertura O (r = +0,15 en Mini-IP; r = 0,28 en Larson et al., 2002)</td></tr>
+          <tr><td>Artístico (A)</td><td>3, 9, 15, 21, 27</td><td>0,81</td><td>0,96 / 0,82</td><td>Apertura O (r = +0,35) y Amabilidad A (r = +0,21)</td></tr>
+          <tr><td>Social (S)</td><td>4, 10, 16, 22, 28</td><td>0,79</td><td>0,95 / 0,85</td><td>Amabilidad A (r = +0,40) y Extraversión E (r = +0,28)</td></tr>
+          <tr><td>Empresarial (E)</td><td>5, 11, 17, 23, 29</td><td>0,74</td><td>0,95 / 0,82</td><td>Extraversión E (r = +0,34) y Responsabilidad C (r = +0,10)</td></tr>
+          <tr><td>Convencional (C)</td><td>6, 12, 18, 24, 30</td><td>0,79</td><td>0,95 / 0,86</td><td>Ortogonal a Responsabilidad C en Mini-IP (r = 0,00; ρ = 0,25 en Barrick et al., 2003)</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="sub" style="margin:0.85rem 0 0;font-size:0.81rem;"><strong>Ajuste hexagonal comprobado:</strong> <code>RSQ = 0,99</code> en análisis multidimensional del modelo de Holland (Rounds et al., 2016, <em>N</em> = 1.135; submuestra Big Five <em>N</em> = 575). La pasarela abierta en CSV está espejada en <a href="https://huggingface.co/datasets/bivec-open-lab/open-norms-es" target="_blank" rel="noopener noreferrer" style="color:var(--brand);font-weight:600;text-decoration:underline;">Hugging Face Datasets (bivec-open-lab/open-norms-es) ↗</a>.</p>
+    <p class="sub" style="margin:0.85rem 0 0;font-size:0.81rem;"><strong>Ajuste hexagonal comprobado:</strong> <code>STRESS &lt; 0,01</code> y <code>RSQ = 0,99</code> en validación independiente (Rounds et al., 2016, Estudio 2 <em>N</em> = 575; Estudio 1 desarrollo <em>N</em> = 1.061, STRESS = 0,04, RSQ = 0,98). *La estabilidad test-retest corresponde a la forma breve de 60 ítems (Rounds et al., 2010, <em>N</em> = 125). La pasarela abierta en CSV está espejada en <a href="https://huggingface.co/datasets/bivec-open-lab/open-norms-es" target="_blank" rel="noopener noreferrer" style="color:var(--brand);font-weight:600;text-decoration:underline;">Hugging Face Datasets (bivec-open-lab/open-norms-es) ↗</a>.</p>
     <div class="equiv-note">
       <p class="equiv-note-head">Anclajes oficiales de respuesta y puntuación (0 a 20 por escala)</p>
       <p class="equiv-note-sub">Cada reactivo se presenta con 5 niveles de agrado hacia la actividad (sumando 0 a 4 puntos por ítem, rango 0 a 20 por cada una de las 6 áreas RIASEC):</p>
@@ -1123,25 +1130,66 @@ function runVocBatch() {
     const lines = String(reader.result || "").trim().split(/\r?\n/).filter(Boolean);
     if (lines.length < 2) { msg.textContent = "El archivo CSV debe incluir encabezado y al menos 1 fila."; return; }
     const sep = lines[0].includes(";") && !lines[0].includes(",") ? ";" : ",";
-    const out = [["ID","R_0_20","I_0_20","A_0_20","S_0_20","E_0_20","C_0_20","Codigo_Holland_3","Diferenciacion","Perfil_Plano"].join(",")];
-    let okRows = 0;
+    const order = ["R","I","A","S","E","C"];
+    // Exact O*NET Mini-IP hexagonal tie-break matching onet_mini_ip_30_es.json
+    const tieBreak = {
+      R: ["C","I","E","A","S"], I: ["R","A","C","S","E"], A: ["I","S","R","E","C"],
+      S: ["A","E","I","C","R"], E: ["S","C","A","R","I"], C: ["E","R","S","I","A"]
+    };
+    const hdrCols = lines[0].split(sep).map(s => s.trim().replace(/^"|"$/g, ""));
+    const hdrHasId = hdrCols.length >= 31 && (/^(id|codigo|código|alias|participante|caso|alumno|estudiante|sujeto|folio)$/i.test(hdrCols[0]) || !/^(ip|i|item|p)?0?1$/i.test(hdrCols[0]));
+    const parsedRows = [];
+    let cnt0 = 0, cnt5 = 0;
     for (let r = 1; r < lines.length; r++) {
       const cols = lines[r].split(sep).map(s => s.trim().replace(/^"|"$/g, ""));
       if (cols.length < 30) continue;
-      const hasId = cols.length >= 31 && isNaN(Number(cols[0]));
+      const hasId = (cols.length >= 31) && (hdrHasId || isNaN(Number(cols[0])));
       const id = hasId ? cols[0] : ("FILA-" + r);
-      const nums = (hasId ? cols.slice(1, 31) : cols.slice(0, 30)).map(Number);
-      if (nums.length !== 30 || nums.some(v => !Number.isFinite(v))) continue;
-      const is1to5 = nums.some(v => v === 5) || nums.every(v => v >= 1 && v <= 5);
-      const pts = nums.map(v => is1to5 ? Math.max(0, Math.min(4, v - 1)) : Math.max(0, Math.min(4, v)));
-      const sc = { R:0, I:0, A:0, S:0, E:0, C:0 };
-      const order = ["R","I","A","S","E","C"];
-      for (let i = 0; i < 30; i++) sc[order[i % 6]] += pts[i];
-      const vals = order.map(k => sc[k]);
-      const spread = Math.max(...vals) - Math.min(...vals);
-      const ranked = order.slice().sort((a, b) => sc[b] - sc[a]);
-      const code3 = spread <= 2 ? "INDIFERENCIADO" : ranked.slice(0, 3).join("");
-      out.push([id, sc.R, sc.I, sc.A, sc.S, sc.E, sc.C, code3, spread, spread <= 2 ? 1 : 0].join(","));
+      const rawSlice = hasId ? cols.slice(1, 31) : cols.slice(0, 30);
+      const vals30 = rawSlice.map(v => {
+        if (v === "" || v == null || /^na$/i.test(v)) return null;
+        const n = Number(v);
+        if (!Number.isFinite(n) || !Number.isInteger(n)) return null;
+        if (n === 0) cnt0++;
+        if (n === 5) cnt5++;
+        return n;
+      });
+      parsedRows.push({ id, vals30 });
+    }
+    const selScale = (document.getElementById("vocCsvScale") && document.getElementById("vocCsvScale").value) || "auto";
+    const fileHas5 = selScale === "1_5" ? true : (selScale === "0_4" ? false : (cnt5 > cnt0));
+    const out = [["ID","Escala_Aplicada","R_0_20","I_0_20","A_0_20","S_0_20","E_0_20","C_0_20","Codigo_Holland_3","Diferenciacion","Perfil_Plano","Escalas_Invalidas"].join(",")];
+    let okRows = 0;
+    for (const row of parsedRows) {
+      const sc = { R:null, I:null, A:null, S:null, E:null, C:null };
+      let invalidScales = 0;
+      for (let d = 0; d < 6; d++) {
+        const k = order[d];
+        const validPts = [];
+        for (let m = 0; m < 5; m++) {
+          const raw = row.vals30[m * 6 + d];
+          if (raw === null) continue;
+          const v = fileHas5 ? (raw >= 1 && raw <= 5 ? raw - 1 : null) : (raw >= 0 && raw <= 4 ? raw : null);
+          if (v !== null) validPts.push(v);
+        }
+        if (validPts.length >= 4) {
+          const sum = validPts.reduce((a, b) => a + b, 0);
+          sc[k] = validPts.length === 5 ? sum : Math.floor((sum * 5 / 4) + 0.5 + 1e-12);
+        } else {
+          invalidScales++;
+        }
+      }
+      if (invalidScales > 0) {
+        out.push([row.id, fileHas5?"1_5":"0_4", sc.R??"NA", sc.I??"NA", sc.A??"NA", sc.S??"NA", sc.E??"NA", sc.C??"NA", "INCOMPLETO", "NA", "NA", invalidScales].join(","));
+      } else {
+        const vals = order.map(k => sc[k]);
+        const spread = Math.max(...vals) - Math.min(...vals);
+        const primary = order.slice().sort((a, b) => sc[b] - sc[a] || order.indexOf(a) - order.indexOf(b))[0];
+        const tb = tieBreak[primary];
+        const ranked = [primary].concat(order.filter(k => k !== primary).sort((a, b) => sc[b] - sc[a] || tb.indexOf(a) - tb.indexOf(b)));
+        const code3 = spread <= 2 ? "INDIFERENCIADO" : ranked.slice(0, 3).join("");
+        out.push([row.id, fileHas5?"1_5":"0_4", sc.R, sc.I, sc.A, sc.S, sc.E, sc.C, code3, spread, spread <= 2 ? 1 : 0, 0].join(","));
+      }
       okRows++;
     }
     if (!okRows) { msg.textContent = "No se detectaron filas válidas con 30 respuestas numéricas."; return; }

@@ -1,5 +1,5 @@
 * ============================================================================
-* BIVEC Open Lab — Sintaxis SPSS para Orientación Vocacional (Holland / O*NET Mini-IP)
+* BIVEC Open Lab : Sintaxis SPSS para Orientación Vocacional (Holland / O*NET Mini-IP)
 * 30 reactivos oficiales en español (escala 0..4), 6 escalas RIASEC (rango 0..20)
 * Fuente ítems: USDOL/ETA O*NET Career Exploration Tools (O*NET Tools Developer License)
 * Documentación y versión online: https://somosbivec.com/orientacion-vocacional/

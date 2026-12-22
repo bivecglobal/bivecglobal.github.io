@@ -36,6 +36,7 @@
     { iso: "NI", label: "Nicaragua (CEPAL / OIT)" },
     { iso: "VE", label: "Venezuela (Ref. privado / OIT)" },
     { iso: "CU", label: "Cuba (Tramo CINE-F)" },
+    { iso: "GQ", label: "Guinea Ecuatorial (Ref. OIT)" },
     { iso: "INT", label: "Internacional (Comparativo global)" }
   ];
   var VALID_ISOS = new Set(COUNTRIES_22.map(function (c) { return c.iso; }));
@@ -54,6 +55,17 @@
   var state = {
     ipData: null,
     cwData: null,
+    extData: null,
+    itemMode: "onet",
+    trackFilter: "both",
+    valuesMap: { est: null, aut: null, imp: null, inn: null },
+    indecisionMap: { ind1: null, ind2: null, ind3: null, ind4: null },
+    bf20Answers: {},
+    bf20Result: null,
+    enrichedMatches: null,
+    lastTriage: null,
+    classroomTriageFilter: "ALL",
+    panelTriageFilter: "ALL",
     country: "INT",
     countryTouched: false,
     classroomMode: false,
@@ -247,10 +259,52 @@
     return false;
   }
 
+  function getOpenAnsKey() {
+    return OPEN_ANS_KEY + (state.itemMode === "bivec_beta" ? "_beta" : "");
+  }
+
+  function getActiveItems() {
+    if (state.itemMode === "bivec_beta") {
+      if (state.extData && state.extData.bivec_ip_30_beta && Array.isArray(state.extData.bivec_ip_30_beta.items)) {
+        return state.extData.bivec_ip_30_beta.items;
+      }
+      return [];
+    }
+    return state.ipData ? state.ipData.items : [];
+  }
+
+  function setItemMode(mode) {
+    var next = (mode === "bivec_beta") ? "bivec_beta" : "onet";
+    if (next === "bivec_beta" && (!state.extData || !state.extData.bivec_ip_30_beta || !Array.isArray(state.extData.bivec_ip_30_beta.items))) {
+      showToast("No se pudo cargar el banco BIVEC-IP-30 beta; manteniendo O*NET® Mini-IP.", true);
+      next = "onet";
+    }
+    if (next === state.itemMode && el("vocModeBtnOnet")) {
+      el("vocModeBtnOnet").classList.toggle("active", next === "onet");
+      el("vocModeBtnOnet").setAttribute("aria-checked", next === "onet" ? "true" : "false");
+      el("vocModeBtnBeta")?.classList.toggle("active", next === "bivec_beta");
+      el("vocModeBtnBeta")?.setAttribute("aria-checked", next === "bivec_beta" ? "true" : "false");
+      el("vocBetaBanner")?.classList.toggle("open", next === "bivec_beta");
+      return;
+    }
+    state.itemMode = next;
+    state.answers = new Array(30).fill(null);
+    state.curIdx = 0;
+    state.paradata = [];
+    state.blurCounts = new Array(30).fill(0);
+    loadOpenProgress();
+    el("vocModeBtnOnet")?.classList.toggle("active", next === "onet");
+    el("vocModeBtnOnet")?.setAttribute("aria-checked", next === "onet" ? "true" : "false");
+    el("vocModeBtnBeta")?.classList.toggle("active", next === "bivec_beta");
+    el("vocModeBtnBeta")?.setAttribute("aria-checked", next === "bivec_beta" ? "true" : "false");
+    el("vocBetaBanner")?.classList.toggle("open", next === "bivec_beta");
+    syncStartScreenState();
+  }
+
   function loadOpenProgress() {
     if (STUDY_CODE || PANEL_CODE) return;
     try {
-      var saved = JSON.parse(localStorage.getItem(OPEN_ANS_KEY) || "null");
+      var saved = JSON.parse(localStorage.getItem(getOpenAnsKey()) || "null");
       if (Array.isArray(saved) && saved.length === 30) {
         state.answers = saved.map(function (v) { return (v >= 0 && v <= 4) ? Number(v) : null; });
       }
@@ -259,7 +313,7 @@
 
   function saveOpenProgress() {
     if (STUDY_CODE || PANEL_CODE) return;
-    try { localStorage.setItem(OPEN_ANS_KEY, JSON.stringify(state.answers)); } catch (e) {}
+    try { localStorage.setItem(getOpenAnsKey(), JSON.stringify(state.answers)); } catch (e) {}
   }
 
   function countAnswered() {
@@ -330,12 +384,13 @@
   function openConsentSheet() {
     if (window.BivecConsent && window.BivecConsent.openFullSheet) {
       var st = state.studyMeta || {};
+      var isBeta = state.itemMode === "bivec_beta";
       window.BivecConsent.openFullSheet({
-        title: st.title || "Consentimiento informado · Orientación Vocacional (Holland)",
+        title: st.title || (isBeta ? "Consentimiento informado · Orientación Vocacional (BIVEC-IP-30 v2.0-beta)" : "Consentimiento informado · Orientación Vocacional (Holland)"),
         institution: st.institution || "",
         purpose: st.purpose || "educacion",
         jurisdiction: st.jurisdiction || state.country || "INT",
-        instrument_id: "onet-mini-ip-es-1.0",
+        instrument_id: isBeta ? "bivec-ip30-beta-2.0" : "onet-mini-ip-es-1.0",
         partner_instrument_id: st.next_instrument_id || "",
         is_clinical: /phq|gad/i.test(String(st.next_instrument_id || ""))
       });
@@ -348,10 +403,7 @@
     el("aulaBanner")?.classList.toggle("open", state.classroomMode);
     var card = el("classroomCohortCard");
     if (card) card.style.display = (state.classroomMode || state.classroomRecords.length > 0) ? "block" : "none";
-    if (state.classroomMode) {
-      var chk = el("chkConsent");
-      if (chk) chk.checked = true;
-    }
+    // Consentimiento siempre explícito por el usuario/orientador (nunca auto-marcado)
     syncStartScreenState();
     renderClassroomCohortList();
   }
@@ -379,6 +431,10 @@
 
   function startQuiz() {
     if (!state.ipData) return;
+    if (!getActiveItems().length) {
+      showToast("No se cargaron los reactivos del banco seleccionado. Recarga la página.", true);
+      return;
+    }
     var chk = el("chkConsent");
     if (chk && !chk.checked) {
       var box = el("consentBox");
@@ -415,16 +471,23 @@
     state.lastResult = null;
     state.savedSelfCode = "";
     state.startedAt = 0;
+    state.valuesMap = { est: null, aut: null, imp: null, inn: null };
+    state.indecisionMap = { ind1: null, ind2: null, ind3: null, ind4: null };
+    state.bf20Answers = {};
+    state.bf20Result = null;
+    state.enrichedMatches = null;
+    state.lastTriage = null;
     state.submissionId = "voc_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
-    try { localStorage.removeItem(OPEN_ANS_KEY); } catch (e) {}
+    try { localStorage.removeItem(getOpenAnsKey()); } catch (e) {}
     showView("view-start");
     syncStartScreenState();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function renderCurrentQuestion() {
-    if (!state.ipData) return;
-    var item = state.ipData.items[state.curIdx];
+    var items = getActiveItems();
+    if (!items || !items.length) return;
+    var item = items[state.curIdx];
     var curScore = state.answers[state.curIdx]; // 0..4 or null
     var curBtnVal = (curScore === null) ? null : (curScore + 1); // 1..5
     var answered = countAnswered();
@@ -531,13 +594,18 @@
 
     state.cooling = true;
     var row = el("scaleRow");
+    var qt = el("qText");
     if (row) row.classList.add("cooling");
+    if (qt) qt.classList.add("fading");
 
     setTimeout(function () {
-      state.cooling = false;
-      if (row) row.classList.remove("cooling");
       advanceAfterAnswer();
-    }, 125);
+      if (qt) qt.classList.remove("fading");
+      setTimeout(function () {
+        state.cooling = false;
+        if (row) row.classList.remove("cooling");
+      }, 240);
+    }, 180);
   }
 
   function goBack() {
@@ -646,9 +714,11 @@
 
     var useB5On = optBig5Enabled != null ? optBig5Enabled : state.big5Enabled;
     var useB5T = optBig5T || state.big5T;
+    var isBeta = state.itemMode === "bivec_beta";
 
     return {
-      instrument_id: state.ipData.instrument_id,
+      instrument_id: isBeta ? "bivec-ip30-beta-2.0" : state.ipData.instrument_id,
+      item_mode: state.itemMode,
       scores: scores,
       ranked_areas: rankedAreas,
       holland_code_3: flatProfile ? "INDIFERENCIADO" : ranked.slice(0, 3).join(""),
@@ -658,8 +728,8 @@
       duration_sec: durationSec || 90,
       big5_friction_diagnostics: buildBigFiveDiagnostics(ranked, useB5T, useB5On),
       top_career_matches: matches,
-      usdol_attribution: state.ipData.license.required_attribution_es,
-      usdol_license_url: state.ipData.license.url
+      usdol_attribution: isBeta ? "" : state.ipData.license.required_attribution_es,
+      usdol_license_url: isBeta ? "https://creativecommons.org/licenses/by/4.0/" : state.ipData.license.url
     };
   }
 
@@ -701,7 +771,7 @@
     var dur = state.startedAt ? Math.max(1, Math.round((Date.now() - state.startedAt) / 1000)) : 90;
     state.lastResult = scoreAnswersArray(state.answers, dur, state.big5T, state.big5Enabled);
     if (!STUDY_CODE) {
-      try { localStorage.removeItem(OPEN_ANS_KEY); } catch (e) {}
+      try { localStorage.removeItem(getOpenAnsKey()); } catch (e) {}
     }
     if (STUDY_CODE) {
       submitStudyParticipantProtocol();
@@ -711,7 +781,7 @@
   }
 
   function renderHexagonSvg(scores) {
-    var cx = 148, cy = 136, rMax = 88;
+    var cx = 190, cy = 148, rMax = 82;
     var angles = [-150, -90, -30, 30, 90, 150];
     var labels = ["R · Realista", "I · Investig.", "A · Artístico", "S · Social", "E · Empres.", "C · Convenc."];
     function pt(deg, frac) {
@@ -740,7 +810,7 @@
         + '<text x="' + lp[0].toFixed(1) + '" y="' + (lp[1] + 4).toFixed(1) + '" text-anchor="' + anchor + '" font-size="10.5" font-weight="600" fill="#0F172A">' + labels[idx] + ' (' + scores[k] + ')</text>';
     }).join("");
 
-    return '<svg viewBox="0 0 296 272" width="296" height="272" role="img" aria-label="Hexágono de intereses vocacionales de Holland" style="max-width:100%;height:auto;display:block;margin:0 auto;">'
+    return '<svg viewBox="0 0 380 296" width="380" height="296" role="img" aria-label="Hexágono de intereses vocacionales de Holland" style="max-width:100%;height:auto;display:block;margin:0 auto;">'
       + rings + axes
       + '<polygon points="' + dataPts + '" fill="rgba(15,118,110,0.22)" stroke="#0F766E" stroke-width="2.2"/>'
       + dots + '</svg>';
@@ -774,7 +844,7 @@
     } else {
       if (backBtn) backBtn.style.display = "none";
       if (retakeBtn) retakeBtn.style.display = STUDY_CODE ? "none" : "inline-flex";
-      if (saveBtn) saveBtn.style.display = (STUDY_CODE || state.classroomMode) ? "none" : "inline-flex";
+      if (saveBtn) saveBtn.style.display = (STUDY_CODE || state.classroomMode || res.item_mode === "bivec_beta") ? "none" : "inline-flex";
     }
 
     el("vocResCode").textContent = res.holland_code_3;
@@ -798,7 +868,7 @@
     if (b5Badge) {
       b5Badge.textContent = state.big5Enabled
         ? (state.big5Source === "battery" ? "✓ Big Five vinculado desde esta batería" : (state.big5Source === "local" ? "✓ Big Five importado de tu dispositivo" : "✓ Big Five activo"))
-        : "";
+        : (state.bf20Result ? "✓ Módulo breve BF-ES-20 activo" : "");
     }
     if (b5Connect) b5Connect.style.display = state.big5Enabled ? "none" : "flex";
     if (b5Diag) {
@@ -815,37 +885,275 @@
       }
     }
 
-    // Careers & Labor Meta across 22 Countries
-    var ncHtml = state.country === "CL"
-      ? '<div class="voc-nc-banner">Aviso licencia Chile: Datos de MINEDUC SIES / MiFuturo.cl bajo CC BY-NC mostrados únicamente en esta consulta gratuita (se omiten automáticamente en reportes comerciales).</div>'
-      : '';
-    var srcHtml = srcMeta
-      ? '<div class="voc-src-banner"><strong>Fuente laboral (' + esc(srcMeta.country) + '):</strong> ' + esc(srcMeta.source_name) + ' (' + esc(srcMeta.reference_year) + '). ' + esc(srcMeta.caveat) + ' <a href="' + esc(srcMeta.source_url) + '" target="_blank" rel="noopener noreferrer">Ver fuente oficial ↗</a></div>'
-      : '';
-    el("vocLaborMeta").innerHTML = ncHtml + srcHtml;
+    // Strict Dual-Mode isolation on Report Header, Banner & Footer
+    var isBeta = res.item_mode === "bivec_beta";
+    el("vocReportBetaBanner")?.classList.toggle("open", isBeta);
+    if (el("repMetaLine")) {
+      el("repMetaLine").textContent = isBeta
+        ? "BIVEC-IP-30 v2.0-beta (30 actividades 2026 · FASE DE CALIBRACIÓN · CC BY 4.0) · Ruta dual Universidad + FP/Técnico"
+        : "O*NET® Mini Interest Profiler (30 reactivos) · Ruta dual Universidad + FP/Técnico en 22 países";
+    }
+    if (el("vocRepFoot")) {
+      el("vocRepFoot").innerHTML = isBeta
+        ? '<strong>Nota técnica y licencia abierta (BIVEC-IP-30 v2.0-beta):</strong> Banco exploratorio original de BIVEC Open Lab bajo licencia <strong>CC BY 4.0 / CC0 1.0</strong>. <strong>[FASE DE CALIBRACIÓN · SIN BAREMOS EMPÍRICOS PROPIOS]</strong>. No hereda propiedades psicométricas ni atribución de O*NET® Mini-IP. Los puntajes (0 a 20 por área) son orientativos y deben integrarse con entrevista vocacional.'
+        : '<strong>Nota técnica y atribución oficial:</strong> Incluye información de las <em>O*NET® Career Exploration Tools</em> (USDOL/ETA) bajo O*NET Tools Developer License (ítems en español bajo CC BY-ND 4.0). Las extensiones v2.0 (Valores, Indecisión, BF-ES-20 CC0, rutas duales Universidad/FP y Horizonte IA OIT) son desarrollos abiertos de BIVEC Open Lab no avalados por USDOL/ETA. Cita APA 7: Imbaquingo Castro, J. A. (2026). <em>Manual Técnico BIVEC-MT-03</em>. BIVEC Open Lab.';
+    }
 
-    el("vocCareersGrid").innerHTML = res.top_career_matches.slice(0, 6).map(function (m, idx) {
-      var lm = (m.labor_markets && (m.labor_markets[state.country] || m.labor_markets.INT)) || {};
-      var roles = (m.onet_anchors || []).slice(0, 3).map(function (a) { return a.title_es; }).join(", ");
-      return '<article class="voc-c-card">'
-        + '<div class="voc-c-head"><span class="voc-c-rank">#' + (idx + 1) + ' · ' + m.fit_pct + '% afinidad</span><span class="voc-c-code">' + esc(m.riasec_primary) + ' · CINE-F ' + esc(m.cine_f_2013) + '</span></div>'
-        + '<h4>' + esc(m.name_es) + '</h4>'
-        + '<div class="voc-c-kpis">'
-        + '<div><small>Referencia salarial (' + esc(state.country) + ')</small><strong>' + esc(lm.salary_display || "Ver fuente oficial") + '</strong></div>'
-        + '<div><small>Empleabilidad / demanda</small><strong>' + esc(lm.employability || "Demanda formal") + '</strong></div>'
-        + '</div>'
-        + '<p class="voc-c-sub"><strong>Roles O*NET®:</strong> ' + esc(roles) + ' (' + esc(m.job_zone_range) + ')</p>'
-        + '<p class="voc-c-sub"><strong>Clave Big Five:</strong> ' + esc(m.big5_synergy) + '</p>'
-        + '</article>';
-    }).join("");
+    // Recompute v2.0 Enrichment (Integrated Fit + DECE Triage) & render interactive enricher + dual careers
+    recomputeV2Enrichment();
+    renderV2EnricherControls();
+    renderTriageAndCareers(srcMeta);
 
     var classBox = el("vocClassroomSaveBox");
     if (classBox) classBox.style.display = (state.classroomMode && !STUDY_CODE && !state.viewingPanelProto) ? "block" : "none";
 
     var adultBox = el("vocAdultOpenScienceBox");
-    if (adultBox) adultBox.style.display = (state.classroomMode || STUDY_CODE || state.viewingPanelProto) ? "none" : "block";
+    if (adultBox) adultBox.style.display = (state.classroomMode || STUDY_CODE || state.viewingPanelProto || isBeta) ? "none" : "block";
 
     if (!skipScroll) window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function recomputeV2Enrichment() {
+    if (!state.lastResult || !window.BivecVocV2) return;
+    var res = state.lastResult;
+    state.bf20Result = window.BivecVocV2.scoreBfEs20(state.bf20Answers, state.extData);
+    var b5Norm = null;
+    if (state.big5Enabled) b5Norm = window.BivecVocV2.big5TToNorm(state.big5T);
+    else if (state.bf20Result) b5Norm = state.bf20Result.norm;
+
+    state.enrichedMatches = window.BivecVocV2.computeIntegratedMatches(
+      res.top_career_matches,
+      state.extData,
+      { flatProfile: res.flat_profile, valuesMap: state.valuesMap, b5Norm: b5Norm }
+    );
+    state.lastTriage = window.BivecVocV2.computeDeceTriage({
+      scores: res.scores,
+      rankedCodes: res.ranked_areas.map(function (a) { return a.code; }),
+      indecision: state.indecisionMap,
+      matches: state.enrichedMatches,
+      answers: state.answers,
+      durationSec: res.duration_sec,
+      bf20: state.bf20Result,
+      big5T: state.big5T,
+      big5Enabled: state.big5Enabled
+    });
+  }
+
+  function renderV2EnricherControls() {
+    if (!state.extData) return;
+    var vSlot = el("vocValuesSlot");
+    if (vSlot && Array.isArray(state.extData.work_values_4)) {
+      vSlot.innerHTML = state.extData.work_values_4.map(function (v) {
+        var cur = state.valuesMap[v.id];
+        var dots = [1, 2, 3, 4, 5].map(function (n) {
+          return '<button type="button" class="voc-v2-dot' + (cur === n ? ' active' : '') + '" onclick="window.VocApp&&window.VocApp.setV2Value(\'' + v.id + '\',' + n + ')" aria-label="' + esc(v.label) + ' ' + n + '">' + n + '</button>';
+        }).join("");
+        return '<div class="voc-v2-likert-row"><div class="voc-v2-likert-txt"><strong>' + esc(v.label) + '</strong><small>' + esc(v.desc || v.question_es || "") + '</small></div><div class="voc-v2-scale">' + dots + '</div></div>';
+      }).join("");
+    }
+    var iSlot = el("vocIndecisionSlot");
+    var indList = state.extData.indecision_cddq_4 || state.extData.indecision_4;
+    if (iSlot && Array.isArray(indList)) {
+      iSlot.innerHTML = indList.map(function (q) {
+        var cur = state.indecisionMap[q.id];
+        var dots = [1, 2, 3, 4, 5].map(function (n) {
+          return '<button type="button" class="voc-v2-dot' + (cur === n ? ' active' : '') + '" onclick="window.VocApp&&window.VocApp.setV2Indecision(\'' + q.id + '\',' + n + ')" aria-label="' + esc(q.label || q.tag || q.id) + ' ' + n + '">' + n + '</button>';
+        }).join("");
+        return '<div class="voc-v2-likert-row"><div class="voc-v2-likert-txt"><strong>' + esc(q.label || q.tag || q.id) + '</strong><small>' + esc(q.text_es) + '</small></div><div class="voc-v2-scale">' + dots + '</div></div>';
+      }).join("");
+    }
+    var bfSlot = el("vocBf20Slot");
+    if (bfSlot && state.extData.bf_es_20 && Array.isArray(state.extData.bf_es_20.items)) {
+      var ansCnt = Object.keys(state.bf20Answers).length;
+      if (el("vocBf20CountLbl")) el("vocBf20CountLbl").textContent = ansCnt + " / 20";
+      bfSlot.innerHTML = state.extData.bf_es_20.items.map(function (it, idx) {
+        var cur = state.bf20Answers[it.bf_id];
+        var dots = [1, 2, 3, 4, 5].map(function (n) {
+          return '<button type="button" class="voc-v2-dot' + (cur === n ? ' active' : '') + '" onclick="window.VocApp&&window.VocApp.setV2Bf20(\'' + it.bf_id + '\',' + n + ')">' + n + '</button>';
+        }).join("");
+        return '<div class="voc-v2-likert-row"><div class="voc-v2-likert-txt">' + (idx + 1) + '. ' + esc(it.text_es) + '</div><div class="voc-v2-scale">' + dots + '</div></div>';
+      }).join("");
+      var sumEl = el("vocBf20Summary");
+      if (sumEl) {
+        if (state.bf20Result) {
+          var m = state.bf20Result.means;
+          sumEl.textContent = "✓ BF-ES-20 integrado (escala directa 1–5): O=" + m.O + " · C=" + m.C + " · E=" + m.E + " · A=" + m.A + " · N=" + m.N + (state.big5Enabled ? " (se prioriza BF-ES-120 completo vinculado)" : "");
+        } else {
+          sumEl.textContent = ansCnt > 0 ? ("Responde al menos 3 ítems por dominio para activar el ajuste Big Five (" + ansCnt + " de 20 completados).") : "";
+        }
+      }
+    }
+  }
+
+  function renderTriageAndCareers(srcMeta) {
+    if (!state.lastResult) return;
+    var res = state.lastResult;
+    var matches = state.enrichedMatches || res.top_career_matches || [];
+    var tri = state.lastTriage;
+    srcMeta = srcMeta || (state.cwData && (state.cwData.labor_sources[state.country] || state.cwData.labor_sources.INT));
+
+    // 1. DECE Triage Card
+    var tCard = el("vocDeceTriageCard");
+    if (tCard && tri) {
+      tCard.className = "rep-card voc-triage-card tri-" + tri.level;
+      var tBadge = el("vocTriageBadge");
+      if (tBadge) {
+        tBadge.className = "voc-triage-pill " + tri.level;
+        tBadge.textContent = tri.badge;
+      }
+      var st = tri.structure;
+      var strip = el("vocStructStrip");
+      if (strip) {
+        strip.innerHTML =
+          '<div class="voc-struct-cell"><small>Diferenciación (D)</small><strong>' + st.differentiation + ' pts <span style="font-weight:400;font-size:0.75rem;color:var(--muted);">(Iachan ' + String(st.iachan_d).replace(".", ",") + ')</span></strong></div>'
+          + '<div class="voc-struct-cell"><small>Consistencia hexagonal</small><strong>' + (st.consistency === 3 ? "Alta (3/3)" : (st.consistency === 2 ? "Media (2/3)" : "Baja (1/3)")) + '</strong></div>'
+          + '<div class="voc-struct-cell"><small>Elevación media</small><strong>' + String(st.elevation_mean).replace(".", ",") + ' / 20</strong></div>'
+          + '<div class="voc-struct-cell"><small>Indecisión / Tensión</small><strong>' + (tri.indecision_sum != null ? ("I_ind " + tri.indecision_sum + "/20") : "Opcional") + (tri.delta_vi != null ? (" · Δ_VI " + tri.delta_vi.toFixed(2).replace(".", ",")) : "") + '</strong></div>';
+      }
+      if (el("vocTriageReasons")) {
+        el("vocTriageReasons").innerHTML = tri.reasons.map(function (r) { return '<div>• ' + esc(r) + '</div>'; }).join("");
+      }
+      if (el("vocTriageAction")) {
+        el("vocTriageAction").innerHTML = '<strong>Siguiente paso recomendado:</strong> ' + esc(tri.action);
+      }
+    }
+
+    // 2. Formula Transparency Banner
+    var fLbl = (matches[0] && matches[0].formula_label) ? matches[0].formula_label : "100 % RIASEC puro";
+    if (el("vocV2FormulaChip")) el("vocV2FormulaChip").textContent = fLbl;
+    if (el("vocFitFormulaBanner")) {
+      el("vocFitFormulaBanner").innerHTML = (matches[0] && matches[0].has_integrated)
+        ? '<strong>Fórmula abierta activa:</strong> <code>' + esc(fLbl) + '</code>. Cada tarjeta muestra lado a lado el <strong>Ajuste Integral v2.0</strong> y el <strong>Ajuste Puro RIASEC</strong> para transparencia total.'
+        : '<strong>Fórmula abierta activa:</strong> <code>100 % RIASEC puro</code>. Completa opcionalmente los 4 Valores Laborales o el módulo BF-ES-20 arriba para activar el ajuste compuesto <code>0,60·RIASEC + 0,25·Valores + 0,15·Big Five</code>.';
+    }
+
+    // 3. Labor Source & Verified Live Official Country Portals
+    var ncHtml = state.country === "CL"
+      ? '<div class="voc-nc-banner">Aviso licencia Chile: Datos de MINEDUC SIES / MiFuturo.cl bajo CC BY-NC mostrados únicamente en esta consulta gratuita (se omiten automáticamente en reportes comerciales).</div>'
+      : '';
+    var srcHtml = srcMeta
+      ? '<div class="voc-src-banner"><strong>Fuente laboral (' + esc(srcMeta.country) + '):</strong> ' + esc((srcMeta.coverage_badge_es ? (srcMeta.coverage_badge_es + " · ") : "") + srcMeta.source_name) + ' (' + esc(srcMeta.reference_year) + '). ' + esc(srcMeta.caveat) + ' <a href="' + esc(srcMeta.source_url) + '" target="_blank" rel="noopener noreferrer">Ver fuente oficial ↗</a></div>'
+      : '';
+    if (el("vocLaborMeta")) el("vocLaborMeta").innerHTML = ncHtml + srcHtml;
+
+    var portBox = el("vocOfficialPortalsBox");
+    if (portBox && state.extData && state.extData.official_portals) {
+      var isBetaRep = res.item_mode === "bivec_beta";
+      var rawPlist = state.extData.official_portals[state.country] || state.extData.official_portals.INT || [];
+      var plist = isBetaRep
+        ? rawPlist.filter(function (p) { return !/o\*net|miproximopaso\.org/i.test((p.name || "") + " " + (p.url || "")); })
+        : rawPlist;
+      portBox.innerHTML = plist.length
+        ? '<div style="margin-top:0.6rem;font-size:0.78rem;color:var(--muted);"><strong>Portales públicos oficiales verificados (' + esc(state.country) + '):</strong><div class="voc-portal-chips">'
+          + plist.map(function (p) {
+              return '<a class="voc-portal-chip" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">' + esc(p.name) + ' ↗</a>';
+            }).join("")
+          + '</div></div>'
+        : "";
+    }
+
+    // 4. Dual University + Técnico Superior / FP Career Cards + 3-Tier AI Complementarity
+    var showUniv = state.trackFilter === "both" || state.trackFilter === "univ";
+    var showFp = state.trackFilter === "both" || state.trackFilter === "fp";
+
+    if (el("vocCareersGrid")) {
+      el("vocCareersGrid").innerHTML = matches.slice(0, 6).map(function (m, idx) {
+        var lm = (m.labor_markets && (m.labor_markets[state.country] || m.labor_markets.INT)) || {};
+        var isBeta = res.item_mode === "bivec_beta";
+        var roles = (m.onet_anchors || []).slice(0, 3).map(function (a) { return a.title_es; }).join(", ");
+        var fitHtml = m.has_integrated
+          ? '<div class="voc-fit-badges"><span class="voc-c-rank">#' + (idx + 1) + ' · Integral ' + m.fit_total_pct + ' %</span><span class="voc-fit-pure">RIASEC puro ' + m.fit_riasec_pct + ' %</span></div>'
+          : '<span class="voc-c-rank">#' + (idx + 1) + ' · ' + m.fit_pct + ' % afinidad</span>';
+
+        var univHtml = (showUniv && m.university_tracks && m.university_tracks.length)
+          ? '<div class="voc-route-block"><strong>Ruta Universitaria (4–6 años)</strong>' + esc(m.university_tracks.join(" · ")) + '</div>'
+          : "";
+        var fpHtml = (showFp && m.fp_technical_tracks && m.fp_technical_tracks.length)
+          ? '<div class="voc-route-block fp"><strong>Ruta Técnico Superior / FP (2–3 años)</strong>' + esc(m.fp_technical_tracks.join(" · ")) + '</div>'
+          : "";
+        var aiHtml = (m.ai_tier_obj)
+          ? '<div style="margin-top:0.15rem;"><span class="voc-ai-pill ' + esc(m.ai_tier) + '">' + esc(m.ai_tier_obj.badge || m.ai_tier_obj.short) + '</span>'
+            + '<p class="voc-c-sub" style="margin-top:0.28rem;">' + esc(m.ai_note_es || m.ai_tier_obj.detail || "") + '</p></div>'
+          : "";
+
+        return '<article class="voc-c-card">'
+          + '<div class="voc-c-head">' + fitHtml + '<span class="voc-c-code">' + esc(m.riasec_primary) + ' · CINE-F ' + esc(m.cine_f_2013) + '</span></div>'
+          + '<h4>' + esc(m.name_es) + '</h4>'
+          + univHtml + fpHtml + aiHtml
+          + '<div class="voc-c-kpis">'
+          + '<div><small>Referencia salarial (' + esc(state.country) + ')</small><strong>' + esc(lm.salary_display || "Ver fuente oficial") + '</strong></div>'
+          + '<div><small>Empleabilidad / demanda</small><strong>' + esc(lm.employability || "Demanda formal") + '</strong></div>'
+          + '</div>'
+          + (!isBeta && roles ? '<p class="voc-c-sub"><strong>Roles O*NET®:</strong> ' + esc(roles) + ' (' + esc(m.job_zone_range) + ')</p>' : '')
+          + '<p class="voc-c-sub"><strong>Clave Big Five:</strong> ' + esc(m.big5_synergy) + '</p>'
+          + '</article>';
+      }).join("");
+    }
+  }
+
+  function setV2Value(key, val) {
+    state.valuesMap[key] = (state.valuesMap[key] === val) ? null : val;
+    recomputeV2Enrichment();
+    renderV2EnricherControls();
+    renderTriageAndCareers();
+  }
+
+  function setV2Indecision(key, val) {
+    state.indecisionMap[key] = (state.indecisionMap[key] === val) ? null : val;
+    recomputeV2Enrichment();
+    renderV2EnricherControls();
+    renderTriageAndCareers();
+  }
+
+  function setV2Bf20(bfId, val) {
+    if (state.bf20Answers[bfId] === val) delete state.bf20Answers[bfId];
+    else state.bf20Answers[bfId] = val;
+    recomputeV2Enrichment();
+    renderV2EnricherControls();
+    renderTriageAndCareers();
+  }
+
+  function setTrackFilter(mode, btn) {
+    state.trackFilter = mode || "both";
+    document.querySelectorAll("#vocTrackFilterRow .pill-btn").forEach(function (b) {
+      b.classList.toggle("active", b === btn || b.getAttribute("data-track") === state.trackFilter);
+    });
+    renderTriageAndCareers();
+  }
+
+  function downloadParentSummary(recIdx) {
+    if (!window.BivecVocV2) return;
+    var rec = (typeof recIdx === "number" && state.classroomRecords[recIdx]) ? state.classroomRecords[recIdx] : null;
+    var res = rec ? rec.result : state.lastResult;
+    if (!res) return;
+    var portals = (state.extData && state.extData.official_portals && (state.extData.official_portals[state.country] || state.extData.official_portals.INT)) || [];
+    window.BivecVocV2.downloadParentSummaryDocx({
+      result: res,
+      enrichedMatches: rec ? (rec.enrichedMatches || res.top_career_matches) : (state.enrichedMatches || res.top_career_matches),
+      triage: rec ? rec.triage : state.lastTriage,
+      valuesMap: rec ? rec.valuesMap : state.valuesMap,
+      extData: state.extData,
+      portals: portals,
+      itemMode: rec ? (rec.itemMode || res.item_mode || "onet") : (res.item_mode || state.itemMode),
+      alias: rec ? rec.alias : (el("vocAliasInp")?.value || "Estudiante (0 PII)"),
+      orgName: el("vocOrgNameInp")?.value || ""
+    });
+  }
+
+  function downloadDeceScript(recIdx) {
+    if (!window.BivecVocV2) return;
+    var rec = (typeof recIdx === "number" && state.classroomRecords[recIdx]) ? state.classroomRecords[recIdx] : null;
+    var res = rec ? rec.result : state.lastResult;
+    if (!res) return;
+    window.BivecVocV2.downloadDeceInterviewScriptDocx({
+      result: res,
+      enrichedMatches: rec ? (rec.enrichedMatches || res.top_career_matches) : (state.enrichedMatches || res.top_career_matches),
+      triage: rec ? rec.triage : state.lastTriage,
+      itemMode: rec ? (rec.itemMode || res.item_mode || "onet") : (res.item_mode || state.itemMode),
+      alias: rec ? rec.alias : (el("vocAliasInp")?.value || "Estudiante (0 PII)"),
+      orgName: el("vocOrgNameInp")?.value || "",
+      counselorName: el("vocCounselorInp")?.value || ""
+    });
   }
 
   function applyManualB5(enable) {
@@ -876,6 +1184,8 @@
     if (!state.lastResult || !window.BivecVocationalExport) return;
     window.BivecVocationalExport.downloadVocationalReportDocx({
       result: state.lastResult,
+      enrichedMatches: state.enrichedMatches || null,
+      itemMode: state.lastResult.item_mode || state.itemMode,
       big5T: state.big5Enabled ? state.big5T : null,
       country: state.country,
       commercialMode: Boolean(el("vocCommercialExportChk")?.checked),
@@ -936,7 +1246,7 @@
             edu_isced: state.adultEdu || undefined,
             battery_session_id: getBivecBatterySid() || undefined,
             duration_sec: state.lastResult.duration_sec,
-            consent_accepted: true,
+            consent_accepted: Boolean(el("chkConsent") && el("chkConsent").checked),
             consent_ts: Math.floor(Date.now() / 1000),
             norm_consent: false,
             paradata_v1: buildParadataV1Payload({})
@@ -1138,6 +1448,9 @@
       el("studyBadge").textContent = STUDY_CODE;
     }
     if (el("vocTopConfigRow")) el("vocTopConfigRow").style.display = "none";
+    if (el("vocBankSelectorBox")) el("vocBankSelectorBox").style.display = "none";
+    if (el("vocBetaBanner")) el("vocBetaBanner").classList.remove("open");
+    state.itemMode = "onet";
     if (el("btnOneToggle")) el("btnOneToggle").style.display = "none";
     if (el("btnGroupToggle")) el("btnGroupToggle").style.display = "none";
     if (el("startFoot")) el("startFoot").style.display = "none";
@@ -1171,10 +1484,7 @@
       }
     } catch (e) {}
 
-    if (DIRECT_MODE) {
-      if (el("chkConsent")) el("chkConsent").checked = true;
-      state.consentTs = Math.floor(Date.now() / 1000);
-    }
+    // DIRECT_MODE muestra la pantalla inicial con la casilla de consentimiento desmarcada por cumplimiento RGPD/LOPDP
 
     resolveAdminHeaders(STUDY_CODE);
 
@@ -1202,7 +1512,7 @@
           + "30 actividades breves sobre intereses laborales (3 a 4 minutos)."
           + (m.next_study_code ? " Parte 1 de 2 cuestionarios." : "");
 
-        if (DIRECT_MODE || inheritedConsent) {
+        if (inheritedConsent) {
           startQuiz();
         } else {
           showView("view-start");
@@ -1236,7 +1546,7 @@
       duration_sec: state.lastResult.duration_sec,
       rt_median_ms: rtMed,
       rt_fast_pct: rts.length ? Math.round((fastCnt / rts.length) * 100) : 0,
-      consent_accepted: true,
+      consent_accepted: Boolean(el("chkConsent") && el("chkConsent").checked),
       consent_ver: state.consentVer || ("2.0-" + jur),
       consent_ts: state.consentTs || Math.floor(Date.now() / 1000),
       norm_consent: false,
@@ -1446,26 +1756,91 @@
 
     var recent = d.recent || [];
     var batMatches = (bat && bat.matches) ? bat.matches : {};
-    var mobCards = !recent.length
-      ? '<div class="rep-card" style="text-align:center;color:var(--muted);font-size:0.86rem;">Aún no hay respuestas registradas. Comparte el enlace del grupo para empezar.</div>'
-      : recent.map(function (r) {
-          var sc = { R: Number(r.t_n || 0), I: Number(r.t_e || 0), A: Number(r.t_o || 0), S: Number(r.t_a || 0), E: Number(r.t_c || 0), C: Number(r.irv_x100 || 0) };
-          var sorted = RIASEC_ORDER.slice().sort(function (a, b) { return sc[b] - sc[a]; });
-          var code3 = (sc[sorted[0]] - sc[sorted[5]]) <= 2 ? "INDIF." : sorted.slice(0, 3).join("");
+  function rankCodesWithTieBreak(sc) {
+    var primary = RIASEC_ORDER.slice().sort(function (a, b) {
+      return sc[b] - sc[a] || RIASEC_ORDER.indexOf(a) - RIASEC_ORDER.indexOf(b);
+    })[0];
+    var tbMap = (state.ipData && state.ipData.scoring_rule && state.ipData.scoring_rule.tie_break_order) || {
+      R:["C","I","E","A","S"], I:["R","A","C","S","E"], A:["I","S","R","E","C"],
+      S:["A","E","I","C","R"], E:["S","C","A","R","I"], C:["E","R","S","I","A"]
+    };
+    var tb = tbMap[primary] || RIASEC_ORDER;
+    return [primary].concat(
+      RIASEC_ORDER.filter(function (k) { return k !== primary; }).sort(function (a, b) {
+        return sc[b] - sc[a] || tb.indexOf(a) - tb.indexOf(b);
+      })
+    );
+  }
+  function computeCode3WithTieBreak(sc) {
+    var vals = RIASEC_ORDER.map(function (k) { return sc[k]; });
+    var spread = Math.max.apply(null, vals) - Math.min.apply(null, vals);
+    if (spread <= 2) return "INDIF.";
+    return rankCodesWithTieBreak(sc).slice(0, 3).join("");
+  }
+
+    // Compute DECE Triage & Longitudinal T1->T2 across server group records
+    var panelEnrichedRows = recent.map(function (r) {
+      var sc = { R: Number(r.t_n || 0), I: Number(r.t_e || 0), A: Number(r.t_o || 0), S: Number(r.t_a || 0), E: Number(r.t_c || 0), C: Number(r.irv_x100 || 0) };
+      var rankedCodes = rankCodesWithTieBreak(sc);
+      var code3 = computeCode3WithTieBreak(sc);
+      var tri = window.BivecVocV2
+        ? window.BivecVocV2.computeDeceTriage({ scores: sc, rankedCodes: rankedCodes, durationSec: r.duration_sec != null ? Number(r.duration_sec) : 90, quarantined: r.normative_tier === "quarantine" })
+        : { level: "VERDE", badge: "○ Verde", structure: { differentiation: Math.max.apply(null, RIASEC_ORDER.map(function (k) { return sc[k]; })) - Math.min.apply(null, RIASEC_ORDER.map(function (k) { return sc[k]; })) } };
+      return { raw: r, sc: sc, code3: code3, rankedCodes: rankedCodes, tri: tri };
+    });
+
+    var triCounts = { ALL: panelEnrichedRows.length, ROJO: 0, AMARILLO: 0, VERDE: 0 };
+    panelEnrichedRows.forEach(function (x) { if (triCounts[x.tri.level] != null) triCounts[x.tri.level]++; });
+    var filteredPanelRows = panelEnrichedRows.filter(function (x) {
+      return state.panelTriageFilter === "ALL" || x.tri.level === state.panelTriageFilter;
+    });
+
+    var panelTriageBar = panelEnrichedRows.length
+      ? '<div class="rep-card" style="padding:0.9rem 1.05rem;">'
+        + '<div class="card-kicker" style="margin-bottom:0.55rem;"><strong>Triaje DECE de la cohorte (prioridad de entrevista)</strong><span>Filtra por nivel de atención</span></div>'
+        + '<div class="pill-group">'
+        + '<button type="button" class="pill-btn voc-ptri-btn' + (state.panelTriageFilter === "ALL" ? " active" : "") + '" data-tri="ALL">Todos (' + triCounts.ALL + ')</button>'
+        + '<button type="button" class="pill-btn voc-ptri-btn' + (state.panelTriageFilter === "ROJO" ? " active" : "") + '" data-tri="ROJO">● Rojo (' + triCounts.ROJO + ')</button>'
+        + '<button type="button" class="pill-btn voc-ptri-btn' + (state.panelTriageFilter === "AMARILLO" ? " active" : "") + '" data-tri="AMARILLO">◐ Amarillo (' + triCounts.AMARILLO + ')</button>'
+        + '<button type="button" class="pill-btn voc-ptri-btn' + (state.panelTriageFilter === "VERDE" ? " active" : "") + '" data-tri="VERDE">○ Verde (' + triCounts.VERDE + ')</button>'
+        + '</div></div>'
+      : '';
+
+    var panelLongHtml = "";
+    if (window.BivecVocV2 && panelEnrichedRows.length >= 2) {
+      var longInput = panelEnrichedRows.slice().reverse().filter(function (x) { return (x.raw.participant_code || "").trim(); }).map(function (x) {
+        var epochMs = x.raw.created_at ? Number(x.raw.created_at) * 1000 : NaN;
+        return {
+          alias: x.raw.participant_code,
+          id: Number(x.raw.id),
+          ts_epoch: epochMs,
+          ts: Number.isFinite(epochMs) ? new Date(epochMs).toISOString() : "",
+          triage: x.tri,
+          result: { scores: x.sc, holland_code_3: x.code3, primary_area: x.rankedCodes[0], differentiation_spread: x.tri.structure.differentiation }
+        };
+      });
+      var longRes = window.BivecVocV2.computeLongitudinalT1T2(longInput);
+      if (longRes.nPairs > 0) {
+        panelLongHtml = renderLongitudinalCardHtml(longRes, "Seguimiento longitudinal T1 → T2 detectado en este grupo");
+      }
+    }
+
+    var mobCards = !filteredPanelRows.length
+      ? '<div class="rep-card" style="text-align:center;color:var(--muted);font-size:0.86rem;">' + (recent.length ? "Ningún participante coincide con este filtro de triaje." : "Aún no hay respuestas registradas. Comparte el enlace del grupo para empezar.") + '</div>'
+      : filteredPanelRows.map(function (item) {
+          var r = item.raw, code3 = item.code3, tri = item.tri;
           var ok = r.normative_tier !== "quarantine";
           var pidTxt = (r.participant_code || "").trim() || "Anónimo";
           return '<button type="button" class="resp-card-tap voc-open-proto" data-proto="' + r.id + '">'
-            + '<div><strong style="font-size:0.9rem;color:var(--ink);">' + esc(pidTxt) + '</strong><div style="font-size:0.78rem;color:var(--muted);margin-top:2px;">Código Holland: <strong>' + esc(code3) + '</strong> · ' + (r.duration_sec || 0) + ' s</div></div>'
+            + '<div><strong style="font-size:0.9rem;color:var(--ink);">' + esc(pidTxt) + '</strong> <span class="voc-triage-pill ' + tri.level + '" style="font-size:0.68rem;padding:0.1rem 0.45rem;">' + tri.level + '</span><div style="font-size:0.78rem;color:var(--muted);margin-top:2px;">Holland: <strong>' + esc(code3) + '</strong> · D=' + tri.structure.differentiation + ' · ' + (r.duration_sec || 0) + ' s</div></div>'
             + '<span class="' + (ok ? 'badge-done' : 'badge-rev') + '">' + (ok ? 'Ver informe ›' : 'Revisar ›') + '</span>'
             + '</button>';
         }).join("");
 
-    var tblRows = !recent.length
-      ? '<tr><td colspan="6" style="text-align:center;padding:1.4rem;color:var(--muted);">Aún no hay respuestas registradas. Comparte el enlace del grupo para comenzar.</td></tr>'
-      : recent.map(function (r) {
-          var sc = { R: Number(r.t_n || 0), I: Number(r.t_e || 0), A: Number(r.t_o || 0), S: Number(r.t_a || 0), E: Number(r.t_c || 0), C: Number(r.irv_x100 || 0) };
-          var sorted = RIASEC_ORDER.slice().sort(function (a, b) { return sc[b] - sc[a]; });
-          var code3 = (sc[sorted[0]] - sc[sorted[5]]) <= 2 ? "INDIF." : sorted.slice(0, 3).join("");
+    var tblRows = !filteredPanelRows.length
+      ? '<tr><td colspan="7" style="text-align:center;padding:1.4rem;color:var(--muted);">' + (recent.length ? "Ningún participante coincide con este filtro de triaje." : "Aún no hay respuestas registradas. Comparte el enlace del grupo para comenzar.") + '</td></tr>'
+      : filteredPanelRows.map(function (item) {
+          var r = item.raw, sc = item.sc, code3 = item.code3, tri = item.tri;
           var ok = r.normative_tier !== "quarantine";
           var pidTxt = (r.participant_code || "").trim() || "Anónimo";
           var pHit = (bat && bat.partner_code && pidTxt !== "Anónimo") ? batMatches[pidTxt.toLowerCase()] : null;
@@ -1475,6 +1850,7 @@
           var dt = r.created_at ? new Date(r.created_at * 1000).toLocaleDateString("es-ES", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
           return '<tr><td><strong>' + esc(pidTxt) + '</strong>' + batChip + '</td>'
             + '<td><strong>' + esc(code3) + '</strong> <span style="color:var(--muted);font-size:0.76rem;">(' + sc.R + '-' + sc.I + '-' + sc.A + '-' + sc.S + '-' + sc.E + '-' + sc.C + ')</span></td>'
+            + '<td><span class="voc-triage-pill ' + tri.level + '" style="font-size:0.7rem;padding:0.12rem 0.5rem;">' + tri.level + ' (D=' + tri.structure.differentiation + ')</span></td>'
             + '<td>' + (r.duration_sec || 0) + ' s</td>'
             + '<td><span class="' + (ok ? 'badge-done' : 'badge-rev') + '">' + (ok ? 'Válido' : 'Revisar') + '</span></td>'
             + '<td>' + esc(dt) + '</td>'
@@ -1489,17 +1865,25 @@
       + '<div class="link-strip" style="margin-top:0.75rem;"><div class="link-strip-txt">Enlace público del grupo<span class="link-strip-sub">' + esc(partUrl) + '</span></div>'
       + '<div class="link-strip-acts"><button type="button" class="btn btn-soft btn-sm" id="vocPanelCopyBtn">Copiar enlace</button><a class="btn btn-sm" href="' + esc(waUrl) + '" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></div>'
       + '<div class="btn-row">'
-      + '<button type="button" class="btn btn-sm" id="vocDlZipBtn"' + ((kpi.total_n || 0) === 0 ? ' disabled' : '') + '>Descargar Paquete ZIP (Informe Grupal + Todos los Word + Excel/SPSS)</button>'
+      + '<button type="button" class="btn btn-sm" id="vocDlZipBtn"' + ((kpi.total_n || 0) === 0 ? ' disabled' : '') + '>Descargar ZIP del curso (Word + Excel/SPSS)</button>'
       + '<button type="button" class="btn btn-soft btn-sm" id="vocDlExecBtn"' + ((kpi.total_n || 0) === 0 ? ' disabled' : '') + '>Solo Informe Grupal Word (.docx)</button>'
       + '<button type="button" class="btn btn-ghost btn-sm" id="vocPanelApaBtn">Nota metodológica y cita APA 7</button>'
       + '<button type="button" class="btn btn-ghost btn-sm" id="vocPanelConsentBtn">Consentimiento (Anexo)</button>'
       + ((kpi.total_n || 0) > 0 ? '<button type="button" class="btn btn-ghost btn-sm" id="vocPanelCertBtn">Certificado QR (Anexo)</button>' : '')
       + '</div></div>'
       + groupBars
+      + panelTriageBar
+      + panelLongHtml
       + '<div class="mob-resp-list">' + mobCards + '</div>'
-      + '<div class="tbl-wrap panel-tbl-wrap"><table><thead><tr><th>Participante</th><th>Código Holland</th><th>Duración</th><th>Validez</th><th>Fecha</th><th></th></tr></thead><tbody>' + tblRows + '</tbody></table></div>';
+      + '<div class="tbl-wrap panel-tbl-wrap"><table><thead><tr><th>Participante</th><th>Código Holland</th><th>Triaje DECE</th><th>Duración</th><th>Validez</th><th>Fecha</th><th></th></tr></thead><tbody>' + tblRows + '</tbody></table></div>';
 
     wirePanelButtons(partUrl, st);
+    panelSec.querySelectorAll(".voc-ptri-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.panelTriageFilter = b.getAttribute("data-tri") || "ALL";
+        renderPanelDashboard();
+      });
+    });
     panelSec.querySelectorAll(".voc-open-proto").forEach(function (b) {
       b.addEventListener("click", function () { openPanelProtocol(Number(b.getAttribute("data-proto"))); });
     });
@@ -1645,14 +2029,34 @@
           var arr = s30.split("").map(Number);
           var pid = (row.participant_code || "").trim() || ("P-" + (idx + 1));
           var bfMatch = partnerBfMap[pid.toLowerCase()] || null;
+          var durVal = row.duration_sec != null ? Number(row.duration_sec) : 90;
+          var scored = scoreAnswersArray(arr, durVal, bfMatch, Boolean(bfMatch));
+          var b5Norm = (bfMatch && window.BivecVocV2) ? window.BivecVocV2.big5TToNorm(bfMatch) : null;
+          var enrM = window.BivecVocV2
+            ? window.BivecVocV2.computeIntegratedMatches(scored.top_career_matches, state.extData, { flatProfile: scored.flat_profile, b5Norm: b5Norm })
+            : scored.top_career_matches;
+          var tri = window.BivecVocV2
+            ? window.BivecVocV2.computeDeceTriage({
+                scores: scored.scores,
+                rankedCodes: scored.ranked_areas.map(function (a) { return a.code; }),
+                matches: enrM,
+                answers: arr,
+                durationSec: durVal,
+                quarantined: row.normative_tier === "quarantine",
+                big5T: bfMatch,
+                big5Enabled: Boolean(bfMatch)
+              })
+            : null;
           recs.push({
             alias: pid,
             ts: row.created_at ? new Date(row.created_at * 1000).toISOString().slice(0, 16) + "Z" : "",
-            duration_sec: row.duration_sec || 0,
+            duration_sec: durVal,
             quarantine: row.normative_tier === "quarantine",
             responses: arr,
             big5T: bfMatch,
-            result: scoreAnswersArray(arr, row.duration_sec || 90, bfMatch, Boolean(bfMatch))
+            enrichedMatches: enrM,
+            triage: tri,
+            result: scored
           });
         });
         var st = d.study || {};
@@ -1699,10 +2103,33 @@
     } catch (e) {}
   }
 
+  function renderLongitudinalCardHtml(longRes, heading) {
+    if (!longRes || !longRes.nPairs) return "";
+    var m = longRes.migrationMatrix;
+    return '<div class="voc-t1t2-box">'
+      + '<strong style="font-size:0.86rem;color:var(--accent);display:block;margin-bottom:0.45rem;">' + esc(heading || "Seguimiento Longitudinal T1 → T2 (0 PII)") + '</strong>'
+      + '<div class="voc-struct-strip" style="margin:0.45rem 0 0.65rem;">'
+      + '<div class="voc-struct-cell"><small>Pares T1 → T2</small><strong>' + longRes.nPairs + '</strong></div>'
+      + '<div class="voc-struct-cell"><small>Estabilidad r (T1-T2)</small><strong>' + (longRes.meanR != null ? String(longRes.meanR).replace(".", ",") : "ND") + '</strong></div>'
+      + '<div class="voc-struct-cell"><small>1.ª letra estable</small><strong>' + (longRes.firstLetterStablePct != null ? (String(longRes.firstLetterStablePct).replace(".", ",") + " %") : "ND") + '</strong></div>'
+      + '<div class="voc-struct-cell"><small>Δ Diferenciación (D)</small><strong>' + (longRes.meanDeltaD != null ? ((longRes.meanDeltaD >= 0 ? "+" : "") + String(longRes.meanDeltaD).replace(".", ",")) : "ND") + '</strong></div>'
+      + '</div>'
+      + '<div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.25rem;"><strong>Matriz de migración de Triaje DECE (3×3 · Filas = T1 · Columnas = T2):</strong>'
+      + (longRes.flatT1Count > 0 ? (' · Perfiles planos resueltos: ' + longRes.flatResolvedCount + '/' + longRes.flatT1Count + ' (' + String(longRes.flatResolvedPct).replace(".", ",") + ' %)') : '')
+      + '</div>'
+      + '<div class="tbl-wrap" style="margin-bottom:0;"><table class="voc-mig-tbl"><thead><tr><th>T1 ↓ / T2 →</th><th>● Rojo</th><th>◐ Amarillo</th><th>○ Verde</th></tr></thead><tbody>'
+      + '<tr><th>● Rojo T1</th><td>' + m.ROJO.ROJO + '</td><td>' + m.ROJO.AMARILLO + '</td><td><strong>' + m.ROJO.VERDE + '</strong></td></tr>'
+      + '<tr><th>◐ Amarillo T1</th><td>' + m.AMARILLO.ROJO + '</td><td>' + m.AMARILLO.AMARILLO + '</td><td><strong>' + m.AMARILLO.VERDE + '</strong></td></tr>'
+      + '<tr><th>○ Verde T1</th><td>' + m.VERDE.ROJO + '</td><td>' + m.VERDE.AMARILLO + '</td><td>' + m.VERDE.VERDE + '</td></tr>'
+      + '</tbody></table></div></div>';
+  }
+
   function renderClassroomCohortList() {
     var cnt = el("vocClassCount");
     var zipB = el("vocClassZipBtn");
     var box = el("vocClassroomList");
+    var triBar = el("vocClassroomTriageBar");
+    var longBox = el("vocClassroomLongitudinal");
     var card = el("classroomCohortCard");
     if (cnt) cnt.textContent = String(state.classroomRecords.length);
     if (zipB) zipB.disabled = state.classroomRecords.length === 0;
@@ -1711,13 +2138,96 @@
     }
     if (!box) return;
     if (!state.classroomRecords.length) {
-      box.innerHTML = '<div style="font-size:0.79rem;color:var(--muted);">Aún no hay alumnos guardados en este dispositivo.</div>';
+      if (triBar) triBar.innerHTML = "";
+      if (longBox) longBox.innerHTML = "";
+      box.innerHTML = '<div style="font-size:0.79rem;color:var(--muted);">Aún no hay alumnos guardados en este dispositivo. Activa Modo Aula, evalúa a cada alumno (T1 y luego T2 con el mismo alias anónimo) para ver el Triaje DECE y la matriz longitudinal 3×3.</div>';
       return;
     }
-    box.innerHTML = state.classroomRecords.map(function (r) {
-      var top1 = (r.result?.top_career_matches && r.result.top_career_matches[0]) ? r.result.top_career_matches[0].name_es : "";
-      return '<div class="guest-row"><span><strong>' + esc(r.alias) + '</strong> · ' + esc(r.result?.holland_code_3 || "") + ' <small style="color:var(--muted);">(' + esc(top1) + ')</small></span></div>';
-    }).join("");
+
+    // Ensure every legacy record has computed triage
+    var counts = { ALL: state.classroomRecords.length, ROJO: 0, AMARILLO: 0, VERDE: 0 };
+    state.classroomRecords.forEach(function (r) {
+      if (!r.triage && window.BivecVocV2 && r.result) {
+        r.triage = window.BivecVocV2.computeDeceTriage({
+          scores: r.result.scores,
+          rankedCodes: (r.result.ranked_areas || []).map(function (a) { return a.code; }),
+          answers: r.responses || [],
+          durationSec: r.result.duration_sec || 90
+        });
+      }
+      var lv = (r.triage && r.triage.level) ? r.triage.level : "VERDE";
+      if (counts[lv] != null) counts[lv]++;
+    });
+
+    if (triBar) {
+      triBar.innerHTML = '<div class="pill-group" style="margin-bottom:0.6rem;">'
+        + '<button type="button" class="pill-btn' + (state.classroomTriageFilter === "ALL" ? " active" : "") + '" onclick="window.VocApp&&window.VocApp.setClassroomTriageFilter(\'ALL\')">Todos (' + counts.ALL + ')</button>'
+        + '<button type="button" class="pill-btn' + (state.classroomTriageFilter === "ROJO" ? " active" : "") + '" onclick="window.VocApp&&window.VocApp.setClassroomTriageFilter(\'ROJO\')">● Rojo (' + counts.ROJO + ')</button>'
+        + '<button type="button" class="pill-btn' + (state.classroomTriageFilter === "AMARILLO" ? " active" : "") + '" onclick="window.VocApp&&window.VocApp.setClassroomTriageFilter(\'AMARILLO\')">◐ Amarillo (' + counts.AMARILLO + ')</button>'
+        + '<button type="button" class="pill-btn' + (state.classroomTriageFilter === "VERDE" ? " active" : "") + '" onclick="window.VocApp&&window.VocApp.setClassroomTriageFilter(\'VERDE\')">○ Verde (' + counts.VERDE + ')</button>'
+        + '</div>';
+    }
+
+    var rowsHtml = [];
+    state.classroomRecords.forEach(function (r, idx) {
+      var lv = (r.triage && r.triage.level) ? r.triage.level : "VERDE";
+      if (state.classroomTriageFilter !== "ALL" && lv !== state.classroomTriageFilter) return;
+      var top1 = (r.enrichedMatches && r.enrichedMatches[0]) ? r.enrichedMatches[0].name_es : ((r.result?.top_career_matches && r.result.top_career_matches[0]) ? r.result.top_career_matches[0].name_es : "");
+      var wTag = r.wave || "T1";
+      var dVal = (r.triage && r.triage.structure) ? r.triage.structure.differentiation : (r.result ? r.result.differentiation_spread : "-");
+      rowsHtml.push(
+        '<div class="guest-row" style="gap:0.45rem;flex-wrap:wrap;">'
+        + '<span><strong>' + esc(r.alias) + '</strong> <small style="color:var(--muted);">[' + esc(wTag) + ']</small> · ' + esc(r.result?.holland_code_3 || "") + ' <span class="voc-triage-pill ' + lv + '" style="font-size:0.68rem;padding:0.08rem 0.42rem;">' + lv + ' (D=' + dVal + ')</span> <small style="color:var(--muted);">(' + esc(top1) + ')</small></span>'
+        + '<span style="display:inline-flex;gap:0.3rem;flex-wrap:wrap;">'
+        + '<button type="button" class="btn btn-ghost btn-sm" style="height:28px;font-size:0.73rem;padding:0 0.55rem;" onclick="window.VocApp&&window.VocApp.downloadParentSummary(' + idx + ')">Familias .docx</button>'
+        + '<button type="button" class="btn btn-ghost btn-sm" style="height:28px;font-size:0.73rem;padding:0 0.55rem;" onclick="window.VocApp&&window.VocApp.downloadDeceScript(' + idx + ')">Guion 15m .docx</button>'
+        + '</span></div>'
+      );
+    });
+    box.innerHTML = rowsHtml.length ? rowsHtml.join("") : '<div style="font-size:0.79rem;color:var(--muted);">Sin alumnos en este nivel de triaje.</div>';
+
+    if (longBox && window.BivecVocV2) {
+      var lRes = window.BivecVocV2.computeLongitudinalT1T2(state.classroomRecords);
+      longBox.innerHTML = lRes.nPairs > 0 ? renderLongitudinalCardHtml(lRes, "Seguimiento Longitudinal T1 → T2 de esta cohorte local") : "";
+    }
+  }
+
+  function setClassroomTriageFilter(lvl) {
+    state.classroomTriageFilter = lvl || "ALL";
+    renderClassroomCohortList();
+  }
+
+  function exportClassroomJson() {
+    if (!state.classroomRecords.length) { showToast("No hay registros locales para respaldar.", true); return; }
+    var blob = new Blob([JSON.stringify({ version: "2.0", courseCode: state.courseCode, exportedAt: new Date().toISOString(), records: state.classroomRecords }, null, 2)], { type: "application/json" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = "BIVEC_Cohorte_ModoAula_" + (state.courseCode || "0PII").replace(/[^A-Za-z0-9_-]/g, "_") + ".json";
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1200);
+    showToast("Respaldo JSON 0-PII descargado");
+  }
+
+  function importClassroomJson(input) {
+    var file = input && input.files && input.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var parsed = JSON.parse(String(reader.result || "{}"));
+        var recs = Array.isArray(parsed.records) ? parsed.records : (Array.isArray(parsed) ? parsed : null);
+        if (!recs) throw new Error("Formato JSON inválido.");
+        state.classroomRecords = recs;
+        if (parsed.courseCode) state.courseCode = String(parsed.courseCode);
+        saveClassroomStorage();
+        renderClassroomCohortList();
+        showToast("Cohorte cargada (" + recs.length + " registros 0-PII)");
+      } catch (e) {
+        showToast("No se pudo leer el archivo JSON de cohorte.", true);
+      }
+      if (input) input.value = "";
+    };
+    reader.readAsText(file);
   }
 
   function saveCurrentToClassroom() {
@@ -1725,19 +2235,27 @@
     var n = state.classroomRecords.length + 1;
     var defAlias = "EST-" + (n < 10 ? "00" + n : (n < 100 ? "0" + n : String(n)));
     var alias = (el("vocClassAliasInp")?.value || "").trim() || defAlias;
+    var wave = (el("vocClassWaveSel")?.value || "T1").toUpperCase();
     state.courseCode = (el("vocCourseCodeInp")?.value || "CURSO-2026").trim();
     state.classroomRecords.push({
       alias: alias,
+      wave: wave,
+      itemMode: state.lastResult.item_mode || state.itemMode,
       ts: new Date().toISOString().slice(0, 16) + "Z",
       responses: state.answers.slice(),
       big5T: state.big5Enabled ? Object.assign({}, state.big5T) : null,
+      valuesMap: Object.assign({}, state.valuesMap),
+      indecisionMap: Object.assign({}, state.indecisionMap),
+      bf20Result: state.bf20Result ? Object.assign({}, state.bf20Result) : null,
+      enrichedMatches: state.enrichedMatches ? state.enrichedMatches.slice(0, 6) : null,
+      triage: state.lastTriage ? Object.assign({}, state.lastTriage) : null,
       result: state.lastResult
     });
     saveClassroomStorage();
     renderClassroomCohortList();
     if (el("vocClassAliasInp")) el("vocClassAliasInp").value = "";
-    if (el("vocClassSavedMsg")) el("vocClassSavedMsg").textContent = "✓ Guardado localmente como " + alias + " (0 PII).";
-    showToast("Guardado en cohorte local: " + alias);
+    if (el("vocClassSavedMsg")) el("vocClassSavedMsg").textContent = "✓ Guardado localmente como " + alias + " [" + wave + "] (0 PII).";
+    showToast("Guardado en cohorte local: " + alias + " (" + wave + ")");
   }
 
   function nextClassroomStudent() {
@@ -1751,6 +2269,12 @@
     state.pendingAdvanceAfterSpeed = false;
     state.curIdx = 0;
     state.lastResult = null;
+    state.valuesMap = { est: null, aut: null, imp: null, inn: null };
+    state.indecisionMap = { ind1: null, ind2: null, ind3: null, ind4: null };
+    state.bf20Answers = {};
+    state.bf20Result = null;
+    state.enrichedMatches = null;
+    state.lastTriage = null;
     state.startedAt = Date.now();
     if (el("vocClassSavedMsg")) el("vocClassSavedMsg").textContent = "";
     showView("view-quiz");
@@ -1761,6 +2285,7 @@
     if (!window.BivecVocationalExport || !state.classroomRecords.length) return;
     window.BivecVocationalExport.downloadClassroomBulkZip({
       records: state.classroomRecords,
+      itemMode: state.itemMode,
       courseCode: el("vocCourseCodeInp")?.value || state.courseCode,
       country: state.country,
       commercialMode: Boolean(el("vocCommercialExportChk")?.checked),
@@ -1774,7 +2299,8 @@
     if (!window.BivecVocationalExport) return;
     window.BivecVocationalExport.downloadMinorConsentDocx({
       country: state.country,
-      orgName: el("vocOrgNameInp")?.value || ""
+      orgName: el("vocOrgNameInp")?.value || "",
+      itemMode: state.itemMode
     });
   }
 
@@ -1827,7 +2353,7 @@
         rt_fast_pct: rts.length ? Math.round((fastCnt / rts.length) * 100) : 0,
         norm_consent: true,
         consent_hf: Boolean(el("vocAdultHfConsent")?.checked),
-        consent_accepted: true,
+        consent_accepted: Boolean(el("chkConsent") && el("chkConsent").checked),
         consent_ts: Math.floor(Date.now() / 1000),
         paradata_v1: buildParadataV1Payload({
           pgi_s: state.adultPgi,
@@ -1937,10 +2463,12 @@
 
     Promise.all([
       fetch("../orientacion-vocacional/data/onet_mini_ip_es_v1.json").then(function (r) { return r.json(); }),
-      fetch("../orientacion-vocacional/data/hispanic_career_crosswalk_v1.json").then(function (r) { return r.json(); })
+      fetch("../orientacion-vocacional/data/hispanic_career_crosswalk_v1.json").then(function (r) { return r.json(); }),
+      fetch("../orientacion-vocacional/data/vocacional_v2_extensions.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     ]).then(function (arr) {
       state.ipData = arr[0];
       state.cwData = arr[1];
+      state.extData = arr[2];
 
       if (PANEL_CODE) {
         loadEvaluatorPanel();
@@ -1971,6 +2499,18 @@
   // =========================================================================
   var vocCardState = { format: "9x16", theme: "dark" };
   var lastVocShareCanvas = null;
+
+  function drawRoundRect(g, x, y, w, h, r) {
+    if (typeof g.roundRect === "function") { g.beginPath(); g.roundRect(x, y, w, h, r); return; }
+    var rad = Math.min(r, w / 2, h / 2);
+    g.beginPath();
+    g.moveTo(x + rad, y);
+    g.arcTo(x + w, y, x + w, y + h, rad);
+    g.arcTo(x + w, y + h, x, y + h, rad);
+    g.arcTo(x, y + h, x, y, rad);
+    g.arcTo(x, y, x + w, y, rad);
+    g.closePath();
+  }
 
   function renderVocShareCanvas(res, format, theme) {
     var dims = format === "9x16" ? { W: 1080, H: 1920 } : (format === "1x1" ? { W: 1080, H: 1080 } : { W: 1080, H: 1350 });
@@ -2018,11 +2558,11 @@
     g.fillStyle = muted; g.font = "400 32px Inter, Segoe UI, Arial, sans-serif";
     g.fillText("Open Lab", padX + 112, y);
 
-    var bTxt = "HOLLAND RIASEC · O*NET";
+    var bTxt = (res.item_mode === "bivec_beta") ? "BIVEC-IP-30 BETA · SIN BAREMOS" : "HOLLAND RIASEC · O*NET";
     g.font = "600 20px Inter, Segoe UI, Arial, sans-serif";
     var bw = g.measureText(bTxt).width + 38;
     g.fillStyle = pillBg;
-    g.beginPath(); g.roundRect(W - padX - bw, y - 30, bw, 40, 20); g.fill();
+    drawRoundRect(g, W - padX - bw, y - 30, bw, 40, 20); g.fill();
     g.fillStyle = pillFg;
     g.fillText(bTxt, W - padX - bw + 19, y - 3);
 
@@ -2046,13 +2586,13 @@
     y += isStory ? 60 : (isSq ? 28 : 40);
     var boxH = isStory ? 600 : (isSq ? 370 : 480);
     g.fillStyle = cardBg;
-    g.beginPath(); g.roundRect(padX, y, W - padX * 2, boxH, 24); g.fill();
+    drawRoundRect(g, padX, y, W - padX * 2, boxH, 24); g.fill();
     g.strokeStyle = cardBd; g.lineWidth = 2; g.stroke();
 
     // Draw Hexagon on left/top
     var hexCx = isStory ? W / 2 : (padX + (isSq ? 205 : 230));
-    var hexCy = isStory ? (y + 215) : (y + boxH / 2);
-    var hexR = isStory ? 148 : (isSq ? 112 : 134);
+    var hexCy = isStory ? (y + 188) : (y + boxH / 2);
+    var hexR = isStory ? 128 : (isSq ? 110 : 130);
     var angles = [-150, -90, -30, 30, 90, 150];
     var hLabels = ["R", "I", "A", "S", "E", "C"];
     function hPt(deg, frac) {
@@ -2093,7 +2633,7 @@
     // Top 3 Area Bars
     var barX = isStory ? (padX + 42) : (padX + (isSq ? 410 : 460));
     var barW = isStory ? (W - padX * 2 - 84) : (W - padX - 42 - barX);
-    var barY = isStory ? (y + 408) : (y + (isSq ? 58 : 88));
+    var barY = isStory ? (y + 412) : (y + (isSq ? 58 : 88));
     var barStep = isStory ? 60 : (isSq ? 96 : 114);
     var barCols = dark ? ["#2DD4BF", "#60A5FA", "#F59E0B"] : ["#0F766E", "#1D4ED8", "#B45309"];
     top3.forEach(function (a, idx) {
@@ -2104,8 +2644,8 @@
       var pw = g.measureText(pctTxt).width;
       g.fillText(pctTxt, barX + barW - pw, barY);
       var ty = barY + 14;
-      g.fillStyle = trackBg; g.beginPath(); g.roundRect(barX, ty, barW, 16, 8); g.fill();
-      g.fillStyle = barCols[idx]; g.beginPath(); g.roundRect(barX, ty, Math.max(24, barW * (a.pct / 100)), 16, 8); g.fill();
+      g.fillStyle = trackBg; drawRoundRect(g, barX, ty, barW, 16, 8); g.fill();
+      g.fillStyle = barCols[idx]; drawRoundRect(g, barX, ty, Math.max(24, barW * (a.pct / 100)), 16, 8); g.fill();
       barY += barStep;
     });
 
@@ -2114,23 +2654,24 @@
     g.fillStyle = pillFg; g.font = "600 20px Inter, Segoe UI, Arial, sans-serif";
     g.fillText("ÁREAS PROFESIONALES MÁS AFINES", padX, y);
     y += 24;
-    var matches = (res.matches || []).slice(0, 3);
+    var matches = (state.enrichedMatches || res.top_career_matches || res.matches || []).slice(0, 3);
     var cH = isStory ? 118 : (isSq ? 66 : 82);
     var cGap = isStory ? 18 : 12;
     matches.forEach(function (m, i) {
       g.fillStyle = cardBg;
-      g.beginPath(); g.roundRect(padX, y, W - padX * 2, cH, 16); g.fill();
+      drawRoundRect(g, padX, y, W - padX * 2, cH, 16); g.fill();
       g.strokeStyle = cardBd; g.lineWidth = 2; g.stroke();
       g.fillStyle = ink; g.font = "700 " + (isSq ? 22 : 26) + "px Inter, Segoe UI, Arial, sans-serif";
       var nm = m.name_es.length > 44 ? (m.name_es.slice(0, 42) + "…") : m.name_es;
       g.fillText((i + 1) + ". " + nm, padX + 26, y + (isSq ? 42 : (isStory ? 56 : 48)));
-      var fTxt = m.fit_pct + " % afinidad";
+      var fPct = (m.fit_total_pct != null) ? m.fit_total_pct : m.fit_pct;
+      var fTxt = fPct + " % " + (m.has_integrated ? "integral" : "afinidad");
       g.fillStyle = pillFg; g.font = "700 " + (isSq ? 21 : 24) + "px Inter, Segoe UI, Arial, sans-serif";
       var fw = g.measureText(fTxt).width;
       g.fillText(fTxt, W - padX - 26 - fw, y + (isSq ? 42 : (isStory ? 56 : 48)));
       if (isStory) {
         g.fillStyle = muted; g.font = "500 20px Inter, Segoe UI, Arial, sans-serif";
-        g.fillText("Código " + m.riasec_primary + " · " + m.fit_band, padX + 26, y + 92);
+        g.fillText("Código " + m.riasec_primary + " · " + (m.has_integrated ? ("RIASEC " + m.fit_riasec_pct + " % · " + m.fit_band) : m.fit_band), padX + 26, y + 92);
       }
       y += cH + cGap;
     });
@@ -2141,8 +2682,8 @@
     g.beginPath(); g.moveTo(padX, fy - 30); g.lineTo(W - padX, fy - 30); g.stroke();
     g.fillStyle = ink; g.font = "700 " + (isSq ? 24 : 28) + "px Inter, Segoe UI, Arial, sans-serif";
     g.fillText("Descubre tu código en somosbivec.com/orientacion-vocacional/", padX, fy + 8);
-    g.fillStyle = muted; g.font = "400 " + (isSq ? 18 : 20) + "px Inter, Segoe UI, Arial, sans-serif";
-    g.fillText("Test de Holland (30 ítems) · Salarios en 22 países · Gratis y sin datos personales", padX, fy + 40);
+    g.fillStyle = muted; g.font = "400 " + (isSq ? 16 : 18) + "px Inter, Segoe UI, Arial, sans-serif";
+    g.fillText(res.item_mode === "bivec_beta" ? "BIVEC-IP-30 v2.0-beta [FASE DE CALIBRACIÓN · SIN BAREMOS EMPÍRICOS PROPIOS] · 0 PII" : "Test de Holland (30 ítems) · Salarios en 22 países · Gratis y sin datos personales", padX, fy + 40);
     return cv;
   }
 
@@ -2217,13 +2758,14 @@
     var cv = lastVocShareCanvas || renderVocShareCanvas(state.lastResult, vocCardState.format, vocCardState.theme);
     cv.toBlob(function (blob) {
       if (!blob) return;
-      var fname = "BIVEC_Vocacional_Holland_" + vocCardState.format + ".png";
+      var isBetaCard = state.lastResult && state.lastResult.item_mode === "bivec_beta";
+      var fname = (isBetaCard ? "BIVEC_IP30_Beta_" : "BIVEC_Vocacional_Holland_") + vocCardState.format + ".png";
       if (useShare && navigator.share && navigator.canShare) {
         var file = new File([blob], fname, { type: "image/png" });
         if (navigator.canShare({ files: [file] })) {
           navigator.share({
-            title: "Mi código vocacional de Holland · BIVEC Open Lab",
-            text: "Mi código vocacional de Holland (" + (state.lastResult?.holland_code_3 || "RIASEC") + ") en BIVEC Open Lab · somosbivec.com/orientacion-vocacional/",
+            title: isBetaCard ? "Mi perfil exploratorio BIVEC-IP-30 beta · BIVEC Open Lab" : "Mi código vocacional de Holland · BIVEC Open Lab",
+            text: (isBetaCard ? "Mi perfil exploratorio BIVEC-IP-30 v2.0-beta (" : "Mi código vocacional de Holland (") + (state.lastResult?.holland_code_3 || "RIASEC") + ") en BIVEC Open Lab · somosbivec.com/orientacion-vocacional/",
             files: [file]
           }).catch(function () {});
           return;
@@ -2242,8 +2784,29 @@
     if (!state.lastResult) return;
     ensureVocShareModal();
     refreshVocSharePreview();
-    el("vocCardModal").classList.add("open");
+    el("vocCardModal").classList.add("open"); try { history.pushState({ bvcVocModal: 1 }, ""); } catch (e) {}
   }
+
+    // Swipe-right back (mobile single-touch guarded) & popstate modal close
+  (function bindMobileNavGuards(){
+    var sx = 0, sy = 0, st = 0;
+    document.addEventListener("touchstart", function(e){
+      if(!e.touches || e.touches.length !== 1) return;
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now();
+    }, {passive:true});
+    document.addEventListener("touchend", function(e){
+      var vq = el("view-quiz");
+      if(!vq || vq.style.display === "none" || !e.changedTouches || !e.changedTouches[0]) return;
+      var dx = e.changedTouches[0].clientX - sx;
+      var dy = Math.abs(e.changedTouches[0].clientY - sy);
+      if(dx > 65 && dy < 55 && (Date.now() - st) < 550) goBack();
+    }, {passive:true});
+    window.addEventListener("popstate", function(){
+      ["fichaModal","vocCardModal"].forEach(function(id){
+        var m = el(id); if(m && m.classList.contains("open")) m.classList.remove("open");
+      });
+    });
+  })();
 
   window.VocApp = {
     startQuiz: startQuiz,
@@ -2270,7 +2833,17 @@
     downloadClassroomZip: downloadClassroomZip,
     downloadParentalDocx: downloadParentalDocx,
     clearClassroomCohort: clearClassroomCohort,
-    submitAdultOpenScience: submitAdultOpenScience
+    submitAdultOpenScience: submitAdultOpenScience,
+    setItemMode: setItemMode,
+    setV2Value: setV2Value,
+    setV2Indecision: setV2Indecision,
+    setV2Bf20: setV2Bf20,
+    setTrackFilter: setTrackFilter,
+    downloadParentSummary: downloadParentSummary,
+    downloadDeceScript: downloadDeceScript,
+    setClassroomTriageFilter: setClassroomTriageFilter,
+    exportClassroomJson: exportClassroomJson,
+    importClassroomJson: importClassroomJson
   };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

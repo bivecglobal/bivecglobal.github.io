@@ -1,1 +1,433 @@
-{"instrument_id":"onet-mini-ip-es-1.0","manual_code":"BIVEC-MT-03","title_es":"Perfil de Intereses Vocacionales de Holland (O*NET® Mini-IP en Español)","short_label":"Orientación Vocacional (Holland RIASEC)","source_instrument":"O*NET® Mini Interest Profiler (Mini-IP, 30 ítems) — Versión oficial en español (Mi Próximo Paso, USDOL/ETA)","item_count":30,"scales":[{"code":"R","key":"realistic","name_es":"Realista","subtitle_es":"Práctico, técnico, manual y trabajo con objetos/entorno real","involves_es":"Diseñar, construir, operar o reparar equipos, máquinas, dispositivos electrónicos o estructuras; actividad práctica o al aire libre.","work_with_es":"Máquinas, herramientas, electrónica, laboratorios técnicos, plantas, animales o materiales tangibles.","items":[1,7,13,19,25],"alpha_usdol":0.81,"r_short60":0.95,"gender_d":0.6},{"code":"I","key":"investigative","name_es":"Investigativo","subtitle_es":"Analítico, científico, lógico y resolución de problemas complejos","involves_es":"Estudiar, analizar datos, investigar fenómenos biológicos, físicos, tecnológicos o del comportamiento humano.","work_with_es":"Ciencia, datos, ideas abstractas, laboratorios, software, medicina o evidencia empírica.","items":[2,8,14,20,26],"alpha_usdol":0.8,"r_short60":0.96,"gender_d":0.19},{"code":"A","key":"artistic","name_es":"Artístico","subtitle_es":"Creativo, expresivo, diseño original e innovación estética","involves_es":"Crear obras visuales, música, escritura, diseño gráfico/digital, arquitectura, gastronomía o contenidos originales.","work_with_es":"Arte, diseño, medios digitales, escritura, música, escenografía y comunicación creativa.","items":[3,9,15,21,27],"alpha_usdol":0.81,"r_short60":0.96,"gender_d":-0.34},{"code":"S","key":"social","name_es":"Social","subtitle_es":"Servicio, enseñanza, salud, psicología y acompañamiento humano","involves_es":"Ayudar, enseñar, orientar, rehabilitar, cuidar la salud o facilitar el bienestar y desarrollo de otras personas.","work_with_es":"Personas, educación, salud, psicoterapia, orientación, trabajo comunitario y comunicación interpersonal.","items":[4,10,16,22,28],"alpha_usdol":0.79,"r_short60":0.95,"gender_d":-0.41},{"code":"E","key":"enterprising","name_es":"Empresarial","subtitle_es":"Liderazgo, negociación, emprendimiento, ventas y dirección","involves_es":"Gestionar equipos, iniciar negocios, negociar acuerdos, liderar proyectos, comercializar productos o asesorar en derecho/política.","work_with_es":"Equipos, clientes, empresas, mercados, proyectos estratégicos, derecho y finanzas.","items":[5,11,17,23,29],"alpha_usdol":0.74,"r_short60":0.95,"gender_d":-0.03},{"code":"C","key":"conventional","name_es":"Convencional","subtitle_es":"Organizado, metódico, datos estructurados, finanzas y procesos","involves_es":"Organizar información, auditar registros, operar sistemas, gestionar presupuestos y aplicar procedimientos claros.","work_with_es":"Datos estructurados, contabilidad, sistemas informáticos, normativa, auditoría y gestión administrativa.","items":[6,12,18,24,30],"alpha_usdol":0.79,"r_short60":0.95,"gender_d":0.0}],"likert_anchors":[{"value":0,"code":"sDis","label_es":"Me disgusta mucho"},{"value":1,"code":"dis","label_es":"Me disgusta"},{"value":2,"code":"uns","label_es":"No estoy seguro"},{"value":3,"code":"lik","label_es":"Me gusta"},{"value":4,"code":"sLik","label_es":"Me gusta mucho"}],"scoring_rule":{"scale_min":0,"scale_max":20,"items_per_scale":5,"tie_break_order":{"R":["C","I","E","A","S"],"I":["R","A","C","S","E"],"A":["I","S","R","E","C"],"S":["A","E","I","C","R"],"E":["S","C","A","R","I"],"C":["E","R","S","I","A"]},"profile_match_formula":"Pearson correlation r = (1/6) * sum(z_user[k] * z_occ[k]), matching USDOL O*NET Interest Profiler algorithm.","flat_profile_rule":"max(scores) - min(scores) <= 2 or std == 0 -> Indiferenciación vocacional (requiere exploración ampliada)."},"psychometrics_usdol_2016":{"citation":"Rounds, J., Wee, C. J. M., Cao, M., Song, C., & Lewis, P. (2016). Development of an O*NET® Mini Interest Profiler (Mini-IP) for Mobile Devices: Psychometric Characteristics. National Center for O*NET Development / USDOL-ETA.","validation_n":575,"high_point_kappa_vs_60":0.73,"mds_stress":0.02,"mds_rsq":0.99,"big5_riasec_correlations_n575":{"E":{"R":-0.02,"I":0.08,"A":0.07,"S":0.28,"E":0.34,"C":-0.12},"A":{"R":-0.04,"I":0.06,"A":0.21,"S":0.4,"E":0.08,"C":-0.01},"C":{"R":-0.01,"I":-0.07,"A":-0.05,"S":-0.05,"E":0.1,"C":0.0},"N":{"R":-0.04,"I":-0.02,"A":0.04,"S":-0.01,"E":-0.13,"C":0.06},"O":{"R":0.06,"I":0.15,"A":0.35,"S":0.16,"E":0.1,"C":-0.05}}},"license":{"name":"O*NET Tools Developer License (integración y extensión) / CC BY-ND 4.0 (ítems textuales oficiales)","url":"https://www.onetcenter.org/license_tools.html","required_attribution_es":"Esta herramienta incluye información de las O*NET® Career Exploration Tools del U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), utilizada bajo la O*NET Tools Developer License. O*NET® es una marca registrada de USDOL/ETA. BIVEC Open Lab ha extendido esta información integrando perfiles Big Five y datos laborales oficiales de países hispanohablantes; USDOL/ETA no ha aprobado, respaldado ni probado dichas extensiones.","required_attribution_en":"This page includes information from the O*NET® Career Exploration Tools by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the O*NET Tools Developer License. O*NET® is a trademark of USDOL/ETA. BIVEC Open Lab has modified or extended all or some of this information. USDOL/ETA has not approved, endorsed, or tested these modifications."},"items":[{"index":1,"area_code":"R","area_key":"realistic","text_es":"Construir gabinetes para cocinas"},{"index":2,"area_code":"I","area_key":"investigative","text_es":"Elaborar nueva medicina"},{"index":3,"area_code":"A","area_key":"artistic","text_es":"Escribir libros u obras de teatro"},{"index":4,"area_code":"S","area_key":"social","text_es":"Ayudar a personas con problemas personales o emocionales"},{"index":5,"area_code":"E","area_key":"enterprising","text_es":"Administrar un departamento en una compañía grande"},{"index":6,"area_code":"C","area_key":"conventional","text_es":"Instala software en las computadoras en una gran red"},{"index":7,"area_code":"R","area_key":"realistic","text_es":"Reparar electrodomésticos"},{"index":8,"area_code":"I","area_key":"investigative","text_es":"Estudiar maneras para reducir la contaminación del agua"},{"index":9,"area_code":"A","area_key":"artistic","text_es":"Componer y hacer arreglos musicales"},{"index":10,"area_code":"S","area_key":"social","text_es":"Orientar a las personas sobre carreras"},{"index":11,"area_code":"E","area_key":"enterprising","text_es":"Comenzar su propio negocio"},{"index":12,"area_code":"C","area_key":"conventional","text_es":"Operar una calculadora"},{"index":13,"area_code":"R","area_key":"realistic","text_es":"Ensamblar partes electrónicas"},{"index":14,"area_code":"I","area_key":"investigative","text_es":"Realizar experimentos químicos"},{"index":15,"area_code":"A","area_key":"artistic","text_es":"Crear efectos especiales para películas"},{"index":16,"area_code":"S","area_key":"social","text_es":"Realizar terapia de rehabilitación"},{"index":17,"area_code":"E","area_key":"enterprising","text_es":"Negociar contratos comerciales"},{"index":18,"area_code":"C","area_key":"conventional","text_es":"Mantener registros de envíos y recepción"},{"index":19,"area_code":"R","area_key":"realistic","text_es":"Manejar un camión para entregar paquetes a oficinas y hogares"},{"index":20,"area_code":"I","area_key":"investigative","text_es":"Examinar muestras de sangre con el uso de un microscopio"},{"index":21,"area_code":"A","area_key":"artistic","text_es":"Pintar escenografías para obras de teatro"},{"index":22,"area_code":"S","area_key":"social","text_es":"Hacer trabajo voluntario en organizaciones sin fines de lucro"},{"index":23,"area_code":"E","area_key":"enterprising","text_es":"Comercializar una nueva línea de ropa"},{"index":24,"area_code":"C","area_key":"conventional","text_es":"Identificar el inventario de suministros con una computadora de mano"},{"index":25,"area_code":"R","area_key":"realistic","text_es":"Probar la calidad de las partes antes de un envío"},{"index":26,"area_code":"I","area_key":"investigative","text_es":"Desarrollar una mejor manera de predecir el estado del tiempo o clima"},{"index":27,"area_code":"A","area_key":"artistic","text_es":"Escribir libretos para películas o programas de televisión"},{"index":28,"area_code":"S","area_key":"social","text_es":"Enseñar una clase de high school"},{"index":29,"area_code":"E","area_key":"enterprising","text_es":"Vender mercancía en una tienda por departamentos"},{"index":30,"area_code":"C","area_key":"conventional","text_es":"Colocar sellos, separar y repartir correo para una organización"}]}
+{
+  "instrument_id": "onet-mini-ip-es-1.0",
+  "manual_code": "BIVEC-MT-03",
+  "title_es": "Perfil de Intereses Vocacionales de Holland (O*NET® Mini-IP en Español)",
+  "short_label": "Orientación Vocacional (Holland RIASEC)",
+  "source_instrument": "O*NET® Mini Interest Profiler (Mini-IP, 30 ítems) : Versión oficial en español (Mi Próximo Paso, USDOL/ETA)",
+  "item_count": 30,
+  "scales": [
+    {
+      "code": "R",
+      "key": "realistic",
+      "name_es": "Realista",
+      "subtitle_es": "Práctico, técnico, manual y trabajo con objetos/entorno real",
+      "involves_es": "Diseñar, construir, operar o reparar equipos, máquinas, dispositivos electrónicos o estructuras; actividad práctica o al aire libre.",
+      "work_with_es": "Máquinas, herramientas, electrónica, laboratorios técnicos, plantas, animales o materiales tangibles.",
+      "items": [
+        1,
+        7,
+        13,
+        19,
+        25
+      ],
+      "alpha_usdol": 0.81,
+      "r_short60": 0.95,
+      "gender_d": 0.6
+    },
+    {
+      "code": "I",
+      "key": "investigative",
+      "name_es": "Investigativo",
+      "subtitle_es": "Analítico, científico, lógico y resolución de problemas complejos",
+      "involves_es": "Estudiar, analizar datos, investigar fenómenos biológicos, físicos, tecnológicos o del comportamiento humano.",
+      "work_with_es": "Ciencia, datos, ideas abstractas, laboratorios, software, medicina o evidencia empírica.",
+      "items": [
+        2,
+        8,
+        14,
+        20,
+        26
+      ],
+      "alpha_usdol": 0.8,
+      "r_short60": 0.96,
+      "gender_d": 0.19
+    },
+    {
+      "code": "A",
+      "key": "artistic",
+      "name_es": "Artístico",
+      "subtitle_es": "Creativo, expresivo, diseño original e innovación estética",
+      "involves_es": "Crear obras visuales, música, escritura, diseño gráfico/digital, arquitectura, gastronomía o contenidos originales.",
+      "work_with_es": "Arte, diseño, medios digitales, escritura, música, escenografía y comunicación creativa.",
+      "items": [
+        3,
+        9,
+        15,
+        21,
+        27
+      ],
+      "alpha_usdol": 0.81,
+      "r_short60": 0.96,
+      "gender_d": -0.34
+    },
+    {
+      "code": "S",
+      "key": "social",
+      "name_es": "Social",
+      "subtitle_es": "Servicio, enseñanza, salud, psicología y acompañamiento humano",
+      "involves_es": "Ayudar, enseñar, orientar, rehabilitar, cuidar la salud o facilitar el bienestar y desarrollo de otras personas.",
+      "work_with_es": "Personas, educación, salud, psicoterapia, orientación, trabajo comunitario y comunicación interpersonal.",
+      "items": [
+        4,
+        10,
+        16,
+        22,
+        28
+      ],
+      "alpha_usdol": 0.79,
+      "r_short60": 0.95,
+      "gender_d": -0.41
+    },
+    {
+      "code": "E",
+      "key": "enterprising",
+      "name_es": "Empresarial",
+      "subtitle_es": "Liderazgo, negociación, emprendimiento, ventas y dirección",
+      "involves_es": "Gestionar equipos, iniciar negocios, negociar acuerdos, liderar proyectos, comercializar productos o asesorar en derecho/política.",
+      "work_with_es": "Equipos, clientes, empresas, mercados, proyectos estratégicos, derecho y finanzas.",
+      "items": [
+        5,
+        11,
+        17,
+        23,
+        29
+      ],
+      "alpha_usdol": 0.74,
+      "r_short60": 0.95,
+      "gender_d": -0.03
+    },
+    {
+      "code": "C",
+      "key": "conventional",
+      "name_es": "Convencional",
+      "subtitle_es": "Organizado, metódico, datos estructurados, finanzas y procesos",
+      "involves_es": "Organizar información, auditar registros, operar sistemas, gestionar presupuestos y aplicar procedimientos claros.",
+      "work_with_es": "Datos estructurados, contabilidad, sistemas informáticos, normativa, auditoría y gestión administrativa.",
+      "items": [
+        6,
+        12,
+        18,
+        24,
+        30
+      ],
+      "alpha_usdol": 0.79,
+      "r_short60": 0.95,
+      "gender_d": 0.0
+    }
+  ],
+  "likert_anchors": [
+    {
+      "value": 0,
+      "code": "sDis",
+      "label_es": "Me disgusta mucho"
+    },
+    {
+      "value": 1,
+      "code": "dis",
+      "label_es": "Me disgusta"
+    },
+    {
+      "value": 2,
+      "code": "uns",
+      "label_es": "No estoy seguro"
+    },
+    {
+      "value": 3,
+      "code": "lik",
+      "label_es": "Me gusta"
+    },
+    {
+      "value": 4,
+      "code": "sLik",
+      "label_es": "Me gusta mucho"
+    }
+  ],
+  "scoring_rule": {
+    "scale_min": 0,
+    "scale_max": 20,
+    "items_per_scale": 5,
+    "tie_break_order": {
+      "R": [
+        "C",
+        "I",
+        "E",
+        "A",
+        "S"
+      ],
+      "I": [
+        "R",
+        "A",
+        "C",
+        "S",
+        "E"
+      ],
+      "A": [
+        "I",
+        "S",
+        "R",
+        "E",
+        "C"
+      ],
+      "S": [
+        "A",
+        "E",
+        "I",
+        "C",
+        "R"
+      ],
+      "E": [
+        "S",
+        "C",
+        "A",
+        "R",
+        "I"
+      ],
+      "C": [
+        "E",
+        "R",
+        "S",
+        "I",
+        "A"
+      ]
+    },
+    "profile_match_formula": "Pearson correlation r = (1/6) * sum(z_user[k] * z_occ[k]), matching USDOL O*NET Interest Profiler algorithm.",
+    "flat_profile_rule": "max(scores) - min(scores) <= 2 or std == 0 -> Indiferenciación vocacional (requiere exploración ampliada)."
+  },
+  "psychometrics_usdol_2016": {
+    "citation": "Rounds, J., Wee, C. J. M., Cao, M., Song, C., & Lewis, P. (2016). Development of an O*NET® Mini Interest Profiler (Mini-IP) for Mobile Devices: Psychometric Characteristics. National Center for O*NET Development / USDOL-ETA.",
+    "validation_n": 575,
+    "high_point_kappa_vs_60": 0.73,
+    "mds_stress": 0.02,
+    "mds_rsq": 0.99,
+    "big5_riasec_correlations_n575": {
+      "E": {
+        "R": -0.02,
+        "I": 0.08,
+        "A": 0.07,
+        "S": 0.28,
+        "E": 0.34,
+        "C": -0.12
+      },
+      "A": {
+        "R": -0.04,
+        "I": 0.06,
+        "A": 0.21,
+        "S": 0.4,
+        "E": 0.08,
+        "C": -0.01
+      },
+      "C": {
+        "R": -0.01,
+        "I": -0.07,
+        "A": -0.05,
+        "S": -0.05,
+        "E": 0.1,
+        "C": 0.0
+      },
+      "N": {
+        "R": -0.04,
+        "I": -0.02,
+        "A": 0.04,
+        "S": -0.01,
+        "E": -0.13,
+        "C": 0.06
+      },
+      "O": {
+        "R": 0.06,
+        "I": 0.15,
+        "A": 0.35,
+        "S": 0.16,
+        "E": 0.1,
+        "C": -0.05
+      }
+    }
+  },
+  "license": {
+    "name": "O*NET Tools Developer License (integración y extensión) / CC BY-ND 4.0 (ítems textuales oficiales)",
+    "url": "https://www.onetcenter.org/license_tools.html",
+    "required_attribution_es": "Esta herramienta incluye información de las O*NET® Career Exploration Tools del U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), utilizada bajo la O*NET Tools Developer License. O*NET® es una marca registrada de USDOL/ETA. BIVEC Open Lab ha extendido esta información integrando perfiles Big Five y datos laborales oficiales de países hispanohablantes; USDOL/ETA no ha aprobado, respaldado ni probado dichas extensiones.",
+    "required_attribution_en": "This page includes information from the O*NET® Career Exploration Tools by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the O*NET Tools Developer License. O*NET® is a trademark of USDOL/ETA. BIVEC Open Lab has modified or extended all or some of this information. USDOL/ETA has not approved, endorsed, or tested these modifications."
+  },
+  "items": [
+    {
+      "index": 1,
+      "area_code": "R",
+      "area_key": "realistic",
+      "text_es": "Construir gabinetes para cocinas"
+    },
+    {
+      "index": 2,
+      "area_code": "I",
+      "area_key": "investigative",
+      "text_es": "Elaborar nueva medicina"
+    },
+    {
+      "index": 3,
+      "area_code": "A",
+      "area_key": "artistic",
+      "text_es": "Escribir libros u obras de teatro"
+    },
+    {
+      "index": 4,
+      "area_code": "S",
+      "area_key": "social",
+      "text_es": "Ayudar a personas con problemas personales o emocionales"
+    },
+    {
+      "index": 5,
+      "area_code": "E",
+      "area_key": "enterprising",
+      "text_es": "Administrar un departamento en una compañía grande"
+    },
+    {
+      "index": 6,
+      "area_code": "C",
+      "area_key": "conventional",
+      "text_es": "Instala software en las computadoras en una gran red"
+    },
+    {
+      "index": 7,
+      "area_code": "R",
+      "area_key": "realistic",
+      "text_es": "Reparar electrodomésticos"
+    },
+    {
+      "index": 8,
+      "area_code": "I",
+      "area_key": "investigative",
+      "text_es": "Estudiar maneras para reducir la contaminación del agua"
+    },
+    {
+      "index": 9,
+      "area_code": "A",
+      "area_key": "artistic",
+      "text_es": "Componer y hacer arreglos musicales"
+    },
+    {
+      "index": 10,
+      "area_code": "S",
+      "area_key": "social",
+      "text_es": "Orientar a las personas sobre carreras"
+    },
+    {
+      "index": 11,
+      "area_code": "E",
+      "area_key": "enterprising",
+      "text_es": "Comenzar su propio negocio"
+    },
+    {
+      "index": 12,
+      "area_code": "C",
+      "area_key": "conventional",
+      "text_es": "Operar una calculadora"
+    },
+    {
+      "index": 13,
+      "area_code": "R",
+      "area_key": "realistic",
+      "text_es": "Ensamblar partes electrónicas"
+    },
+    {
+      "index": 14,
+      "area_code": "I",
+      "area_key": "investigative",
+      "text_es": "Realizar experimentos químicos"
+    },
+    {
+      "index": 15,
+      "area_code": "A",
+      "area_key": "artistic",
+      "text_es": "Crear efectos especiales para películas"
+    },
+    {
+      "index": 16,
+      "area_code": "S",
+      "area_key": "social",
+      "text_es": "Realizar terapia de rehabilitación"
+    },
+    {
+      "index": 17,
+      "area_code": "E",
+      "area_key": "enterprising",
+      "text_es": "Negociar contratos comerciales"
+    },
+    {
+      "index": 18,
+      "area_code": "C",
+      "area_key": "conventional",
+      "text_es": "Mantener registros de envíos y recepción"
+    },
+    {
+      "index": 19,
+      "area_code": "R",
+      "area_key": "realistic",
+      "text_es": "Manejar un camión para entregar paquetes a oficinas y hogares"
+    },
+    {
+      "index": 20,
+      "area_code": "I",
+      "area_key": "investigative",
+      "text_es": "Examinar muestras de sangre con el uso de un microscopio"
+    },
+    {
+      "index": 21,
+      "area_code": "A",
+      "area_key": "artistic",
+      "text_es": "Pintar escenografías para obras de teatro"
+    },
+    {
+      "index": 22,
+      "area_code": "S",
+      "area_key": "social",
+      "text_es": "Hacer trabajo voluntario en organizaciones sin fines de lucro"
+    },
+    {
+      "index": 23,
+      "area_code": "E",
+      "area_key": "enterprising",
+      "text_es": "Comercializar una nueva línea de ropa"
+    },
+    {
+      "index": 24,
+      "area_code": "C",
+      "area_key": "conventional",
+      "text_es": "Identificar el inventario de suministros con una computadora de mano"
+    },
+    {
+      "index": 25,
+      "area_code": "R",
+      "area_key": "realistic",
+      "text_es": "Probar la calidad de las partes antes de un envío"
+    },
+    {
+      "index": 26,
+      "area_code": "I",
+      "area_key": "investigative",
+      "text_es": "Desarrollar una mejor manera de predecir el estado del tiempo o clima"
+    },
+    {
+      "index": 27,
+      "area_code": "A",
+      "area_key": "artistic",
+      "text_es": "Escribir libretos para películas o programas de televisión"
+    },
+    {
+      "index": 28,
+      "area_code": "S",
+      "area_key": "social",
+      "text_es": "Enseñar una clase de high school"
+    },
+    {
+      "index": 29,
+      "area_code": "E",
+      "area_key": "enterprising",
+      "text_es": "Vender mercancía en una tienda por departamentos"
+    },
+    {
+      "index": 30,
+      "area_code": "C",
+      "area_key": "conventional",
+      "text_es": "Colocar sellos, separar y repartir correo para una organización"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 468" width="640" height="468" style="font-family:'IBM Plex Sans',Inter,Arial,sans-serif;">
+<rect width="640" height="468" fill="#FFFFFF"/>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#111827"/></marker></defs>
+<rect x="10" y="14" width="32" height="114" rx="3" fill="#F8F9FA" stroke="#D1D5DB" stroke-width="1"/>
+<text x="26" y="71.0" text-anchor="middle" font-size="8.5" font-weight="700" fill="#52525B" letter-spacing="1.2" transform="rotate(-90 26 71.0)">IDENTIFICACIÓN</text>
+<rect x="10" y="138" width="32" height="206" rx="3" fill="#F8F9FA" stroke="#D1D5DB" stroke-width="1"/>
+<text x="26" y="241.0" text-anchor="middle" font-size="8.5" font-weight="700" fill="#52525B" letter-spacing="1.2" transform="rotate(-90 26 241.0)">CRIBADO</text>
+<rect x="10" y="354" width="32" height="100" rx="3" fill="#F8F9FA" stroke="#D1D5DB" stroke-width="1"/>
+<text x="26" y="404.0" text-anchor="middle" font-size="8.5" font-weight="700" fill="#52525B" letter-spacing="1.2" transform="rotate(-90 26 404.0)">INCLUSIÓN</text>
+<rect x="56" y="14" width="290" height="114" rx="4" fill="#FFFFFF" stroke="#111827" stroke-width="1.1"/>
+<text x="66" y="32" font-size="10.2" font-weight="700" fill="#111827">Registros identificados (n = 676)</text>
+<text x="66" y="48" font-size="9.2" fill="#374151">PubMed / MEDLINE: n = 20</text>
+<text x="66" y="62" font-size="9.2" fill="#374151">Europe PMC (texto completo): n = 71</text>
+<text x="66" y="76" font-size="9.2" fill="#374151">OpenAlex (título/resumen ES): n = 36</text>
+<text x="66" y="90" font-size="9.2" fill="#374151">OpenAlex (citas y texto completo ES): n = 509</text>
+<text x="66" y="104" font-size="9.2" fill="#374151">SciELO / Redalyc / DSpace (búsqueda manual): n = 40</text>
+<rect x="384" y="30" width="244" height="74" rx="4" fill="#F8F9FA" stroke="#52525B" stroke-width="0.9"/>
+<text x="394" y="48" font-size="10.2" font-weight="700" fill="#111827">Registros eliminados antes del cribado</text>
+<text x="394" y="64" font-size="9.2" fill="#374151">Duplicados entre bases y citas: n = 296</text>
+<text x="394" y="78" font-size="9.2" fill="#374151">(conservación exacta: 676 − 296 = 380)</text>
+<line x1="346" y1="67" x2="381" y2="67" stroke="#111827" stroke-width="1.1" marker-end="url(#arr)"/>
+<line x1="201" y1="128" x2="201" y2="144" stroke="#111827" stroke-width="1.1" marker-end="url(#arr)"/>
+<rect x="56" y="148" width="290" height="62" rx="4" fill="#FFFFFF" stroke="#111827" stroke-width="1.1"/>
+<text x="66" y="166" font-size="10.2" font-weight="700" fill="#111827">Registros cribados por título y resumen (n = 380)</text>
+<text x="66" y="182" font-size="9.2" fill="#374151">Cribado sistemático en población hispanohablante</text>
+<text x="66" y="196" font-size="9.2" fill="#374151">Instrumento objetivo: CBI-19 (Kristensen et al., 2005)</text>
+<rect x="384" y="148" width="244" height="62" rx="4" fill="#F8F9FA" stroke="#52525B" stroke-width="0.9"/>
+<text x="394" y="166" font-size="10.2" font-weight="700" fill="#111827">Registros excluidos (n = 314)</text>
+<text x="394" y="182" font-size="9.2" fill="#374151">CBI citado solo en introducción/discusión,</text>
+<text x="394" y="196" font-size="9.2" fill="#374151">sin datos primarios o población no hispana</text>
+<line x1="346" y1="179" x2="381" y2="179" stroke="#111827" stroke-width="1.1" marker-end="url(#arr)"/>
+<line x1="201" y1="210" x2="201" y2="228" stroke="#111827" stroke-width="1.1" marker-end="url(#arr)"/>
+<rect x="56" y="232" width="290" height="112" rx="4" fill="#FFFFFF" stroke="#111827" stroke-width="1.1"/>
+<text x="66" y="250" font-size="10.2" font-weight="700" fill="#111827">Informes evaluados a texto completo (n = 66)</text>
+<text x="66" y="266" font-size="9.2" fill="#374151">Verificación directa de escala (0-100 vs. 1-5),</text>
+<text x="66" y="280" font-size="9.2" fill="#374151">tamaño muestral, α/ω muestral y deduplicación</text>
+<text x="66" y="294" font-size="9.2" fill="#374151">de cohortes compartidas (Chile y Colombia).</text>
+<text x="66" y="308" font-size="9.2" fill="#374151">Conservación: 66 − 44 excluidos = 22 incluidos.</text>
+<rect x="384" y="232" width="244" height="112" rx="4" fill="#F8F9FA" stroke="#52525B" stroke-width="0.9"/>
+<text x="394" y="250" font-size="10.2" font-weight="700" fill="#111827">Informes excluidos con motivo (n = 44)</text>
+<text x="394" y="266" font-size="9.2" fill="#374151">Otra escala (MBI, CESQT, OLBI, BAT): n = 21</text>
+<text x="394" y="280" font-size="9.2" fill="#374151">Muestra no hispanohablante: n = 12</text>
+<text x="394" y="294" font-size="9.2" fill="#374151">Revisiones o protocolos sin datos: n = 10</text>
+<text x="394" y="308" font-size="9.2" fill="#374151">App/software sin psicometría: n = 1</text>
+<line x1="346" y1="288" x2="381" y2="288" stroke="#111827" stroke-width="1.1" marker-end="url(#arr)"/>
+<line x1="201" y1="344" x2="201" y2="354" stroke="#111827" stroke-width="1.1" marker-end="url(#arr)"/>
+<rect x="56" y="358" width="572" height="98" rx="4" fill="#FFFFFF" stroke="#111827" stroke-width="1.1"/>
+<text x="66" y="376" font-size="10.2" font-weight="700" fill="#111827">Estudios incluidos en síntesis cualitativa y cuantitativa (22 informes · 21 cohortes únicas)</text>
+<text x="66" y="392" font-size="9.2" fill="#374151">• REGEMA (α muestral exacto, Bonett/REML): PB k = 6 (N = 1.556) · WB k = 6 (N = 1.826) · CB k = 6 (N = 1.601)</text>
+<text x="66" y="406" font-size="9.2" fill="#374151">• Referencias 0-100 (REML + KH): PB k = 10 (N = 1.880) · WB k = 10 (N = 1.842) · CB k = 9 (N = 1.658)</text>
+<text x="66" y="420" font-size="9.2" fill="#374151">• Inducción de fiabilidad: 11 de 21 cohortes (52,4 %) omitieron o indujeron α.</text>
+</svg>

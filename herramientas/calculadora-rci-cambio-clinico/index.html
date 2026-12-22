@@ -312,7 +312,7 @@
         <div id="bvcDdTools" class="bvc-dd bvc-dd-wide" role="region" aria-label="Herramientas gratuitas">
           <div class="bvc-dd-col">
             <div class="bvc-dd-label">Calculadoras APA 7 gratis</div>
-            <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach, Omega y KR-20</strong><span>Confiabilidad + detección de ítems inversos</span></a>
+            <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach, Omega y KR-20</strong><span>Fiabilidad + detección de ítems inversos</span></a>
             <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/"><strong>Tamaño muestral (Cochran)</strong><span>Población finita/infinita + párrafo APA 7</span></a>
             <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken (IC 95 %)</strong><span>Validez por juicio de expertos + Word</span></a>
             <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk / K-S)</strong><span>Semáforo paramétrica vs. no paramétrica</span></a>
@@ -430,14 +430,14 @@
       </div>
 
       <details id="rciAdvDetails" class="adv-opt">
-        <summary>Ajustes técnicos del test (DE, confiabilidad y corte)</summary>
+        <summary>Ajustes técnicos del test (DE, fiabilidad y corte)</summary>
         <div class="row-2">
           <div class="field">
             <label for="inSd">Desviación estándar (DE)</label>
             <input id="inSd" type="number" step="0.01" min="0.1" value="5.40" oninput="calcRci()" />
           </div>
           <div class="field">
-            <label for="inRel">Confiabilidad (0 a 0,99)</label>
+            <label for="inRel">Fiabilidad (0 a 0,99)</label>
             <input id="inRel" type="number" step="0.01" min="0.05" max="0.99" value="0.86" oninput="calcRci()" />
           </div>
         </div>
@@ -657,7 +657,7 @@ function calcRci() {
     var vb0 = document.getElementById("verdictBox");
     if (vb0) vb0.className = "verdict warn";
     document.getElementById("verdictTitle").textContent = "Completa los parámetros numéricos";
-    document.getElementById("verdictDesc").textContent = "Ingresa T1, T2, una DE > 0 y una confiabilidad entre 0,01 y 0,99.";
+    document.getElementById("verdictDesc").textContent = "Ingresa T1, T2, una DE > 0 y una fiabilidad entre 0,01 y 0,99.";
     document.getElementById("kDiff").textContent = "--";
     document.getElementById("kRci").textContent = "--";
     document.getElementById("kThresh").textContent = "--";

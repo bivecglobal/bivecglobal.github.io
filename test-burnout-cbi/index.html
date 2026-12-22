@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Test de Burnout Laboral Online Gratis (CBI-19) | BIVEC</title>
-  <meta name="description" content="Aplica gratis el Test de Burnout Laboral CBI-19 en español en 3 minutos (13 o 19 ítems). Sin registro, con 3 subescalas independientes (0 a 100), informe PDF A4 editable, Excel y modo grupal." />
+  <meta name="description" content="Aplica gratis el Test de Burnout Laboral CBI-19 en español en 3 minutos (13 o 19 ítems). Sin registro, con 3 subescalas independientes (0 a 100), informe PDF A4, Excel (.xlsx) y modo grupal." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://somosbivec.com/test-burnout-cbi/" />
   <link rel="alternate" hreflang="es" href="https://somosbivec.com/test-burnout-cbi/" />
@@ -15,7 +15,7 @@
   <meta property="og:locale" content="es_ES" />
   <meta property="og:site_name" content="BIVEC Open Lab" />
   <meta property="og:title" content="Test de Burnout Laboral Online Gratis (CBI-19 en Español) | BIVEC" />
-  <meta property="og:description" content="Evalúa Desgaste Personal, Laboral y con Clientes en 3 minutos sin registro, con informe PDF A4, Excel y seguridad clínica PB >= 75." />
+  <meta property="og:description" content="Evalúa Desgaste Personal, Laboral y con Clientes en 3 minutos sin registro, con informe PDF A4, Excel y seguridad clínica PB ≥ 75." />
   <meta property="og:url" content="https://somosbivec.com/test-burnout-cbi/" />
   <meta property="og:image" content="https://somosbivec.com/burnout-laboral/img/og-burnout-cbi19.png" />
   <meta property="og:image:width" content="1200" />
@@ -90,16 +90,17 @@
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261222u2" />
   <script src="/shared/bivec-chrome.js?v=20261222u2" defer></script>
   <!-- BIVEC:CHROME:END -->
+  <script src="/test-burnout-cbi/cbi-b2b-v2.js?v=20261222v3"></script>
   <style>
     @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
     :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--muted-2:#64748B;--brand:#142B47;--brand-h:#0D1E33;--brand-soft:#EEF3F9;--ok:#0F766E;--ok-soft:#ECFDF5;--warn:#92400E;--warn-soft:#FFFBEB;--err:#991B1B;--err-soft:#FEF2F2;--line:#E2E8F0;--line-strong:#CBD5E1;--font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
     *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent !important}
     *:focus:not(:focus-visible){outline:none !important}
     *:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-    body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.58;-webkit-font-smoothing:antialiased}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.58;-webkit-font-smoothing:antialiased;overflow-x:clip}
     a{color:inherit;text-decoration:none}
     button,a,label,select,input{touch-action:manipulation}
-    .top-prog{position:fixed;top:0;left:0;right:0;height:3px;background:var(--line);z-index:60}
+    .top-prog{position:fixed;top:0;left:0;right:0;height:3px;background:var(--line);z-index:75}
     .top-prog-fill{height:100%;width:0%;background:var(--brand);transition:width .22s ease}
     main{max-width:780px;margin:0 auto;padding:2rem 1.25rem 4.5rem}
     .screen{display:none}
@@ -125,14 +126,16 @@
     .btn:disabled{opacity:.55;cursor:not-allowed}
     .btn-soft{background:#F1F5F9;color:var(--brand) !important;border-color:var(--line-strong)}
     .btn-ghost{background:#fff;color:var(--ink) !important;border-color:var(--line-strong)}
-    .btn-ok{background:var(--ok);border-color:var(--ok);color:#fff !important}
-    .btn-sm{min-height:38px;padding:.4rem .9rem;font-size:.82rem}
+    .btn-teal{background:var(--ok) !important;border-color:var(--ok) !important;color:#fff !important}
+    .btn-sm{min-height:44px;padding:.45rem .95rem;font-size:.84rem}
     @media(hover:hover) and (pointer:fine){.btn:hover:not(:disabled){background:var(--brand-h)}.btn-soft:hover:not(:disabled){background:#E2E8F0}.btn-ghost:hover:not(:disabled){background:var(--subtle);border-color:var(--brand)}}
     /* Runner */
     .q-meta{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--muted);margin-bottom:.85rem;gap:.5rem;flex-wrap:wrap}
     .q-badge{font-weight:700;color:var(--brand);background:var(--brand-soft);padding:.2rem .65rem;border-radius:999px;font-size:.75rem}
     .q-anchor-tag{font-size:.75rem;color:var(--ok);font-weight:700}
-    .q-text{font-size:clamp(1.22rem,3vw,1.52rem);font-weight:700;line-height:1.34;color:var(--ink);margin:0 0 1.35rem;min-height:3.6rem}
+    .q-text{font-size:clamp(1.22rem,3vw,1.52rem);font-weight:700;line-height:1.34;color:var(--ink);margin:0 0 1.35rem;min-height:3.6rem;transition:opacity .16s ease}
+    .q-text.fading{opacity:.25}
+    .opts.cooling{pointer-events:none;opacity:.72}
     .opts{display:flex;flex-direction:column;gap:.58rem}
     .opt-btn{display:flex;align-items:center;justify-content:space-between;gap:.75rem;width:100%;min-height:52px;padding:.78rem 1rem;border:1.5px solid var(--line-strong);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:.94rem;font-weight:600;text-align:left;cursor:pointer;transition:border-color .12s,background .12s}
     .opt-btn .opt-k{font-size:.76rem;color:var(--muted-2);font-weight:700;background:var(--subtle);border:1px solid var(--line);border-radius:6px;padding:.12rem .45rem;flex-shrink:0}
@@ -160,7 +163,11 @@
     .safety-box p{margin:0 0 .65rem;font-size:.88rem;color:#7C2D12}
     .help-pill{display:inline-flex;align-items:center;gap:.45rem;background:#fff;border:1px solid #FDBA74;border-radius:10px;padding:.5rem .85rem;font-size:.86rem;font-weight:700;color:#9A3412;margin-bottom:.65rem}
     .chart-wrap{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem;margin:1rem 0}
-    .chart-wrap canvas{display:block;width:100%;height:220px}
+    .chart-wrap canvas{display:block;width:100%;height:auto;aspect-ratio:720 / 220}
+    .val-warn{display:none;background:#FFFBEB;border:1px solid #FDE68A;border-left:4px solid #92400E;border-radius:12px;padding:.9rem 1.05rem;margin:0 0 1rem;font-size:.85rem;color:#78350F}
+    .val-warn.show{display:block}
+    .study-consent-box{display:none;background:#F8FAFC;border:1px solid var(--line-strong);border-radius:12px;padding:.8rem .95rem;margin:.6rem 0 .85rem}
+    .study-consent-box.show{display:block}
     .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin:.85rem 0}
     table{width:100%;border-collapse:collapse;font-size:.83rem;min-width:460px;font-variant-numeric:tabular-nums}
     th,td{padding:.55rem .7rem;border-bottom:1px solid #F1F5F9;text-align:left}
@@ -169,7 +176,40 @@
     .bridge a{color:var(--brand);font-weight:700;text-decoration:underline}
     .study-banner{display:none;background:var(--ok-soft);border:1px solid #A7F3D0;border-radius:12px;padding:.85rem 1rem;margin-bottom:1rem;font-size:.87rem;color:#065F46}
     .study-banner.show{display:block}
-    @media(max-width:700px){.seg-grid,.grid-2,.grid-3,.kpi-3,.edu-pills{grid-template-columns:minmax(0,1fr)}}
+    @media(max-width:860px){.field input,.field select{font-size:16px !important}}
+    @media(max-width:700px){.seg-grid,.grid-2,.grid-3,.kpi-3,.edu-pills{grid-template-columns:minmax(0,1fr)}.card{padding:1.15rem 1.05rem}}
+    /* Phase 2A: B2B Executive Suite v2.0 Tokens (Visual QA Rubric 3.1) */
+    main.wide-b2b{max-width:1040px}
+    .mode-tabs{display:inline-grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem;background:var(--subtle);border:1px solid var(--line);border-radius:12px;padding:.28rem;margin:0 0 1.25rem;width:100%;max-width:540px}
+    .mode-tab{min-height:42px;padding:.45rem .85rem;border:0;border-radius:9px;background:transparent;color:var(--muted);font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;transition:background .14s,color .14s}
+    .mode-tab.active{background:var(--brand);color:#fff}
+    .reg-pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:.35rem 0 .45rem}
+    .reg-btn{min-height:42px;padding:.4rem .55rem;border:1.5px solid var(--line-strong);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:.8rem;font-weight:600;cursor:pointer}
+    .reg-btn.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+    .itc-note{font-size:.76rem;color:var(--muted);background:var(--subtle);border:1px solid var(--line);border-radius:9px;padding:.5rem .7rem;margin:0 0 .85rem}
+    .b2b-kpi-bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid #0F172A;border-bottom:1px solid #0F172A;background:#fff;margin:1rem 0 1.25rem}
+    .b2b-kpi-cell{padding:.9rem .85rem;border-right:1px solid var(--line);min-width:0}
+    .b2b-kpi-cell:last-child{border-right:0}
+    .b2b-kpi-cell .bk-lbl{font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+    .b2b-kpi-cell .bk-val{font-size:1.5rem;font-weight:800;color:#0F172A;font-variant-numeric:tabular-nums;margin:.2rem 0}
+    .b2b-kpi-cell .bk-sub{font-size:.75rem;color:var(--muted-2);line-height:1.35}
+    .hm-tile{display:inline-block;padding:.16rem .45rem;border-radius:6px;font-weight:700;font-variant-numeric:tabular-nums;font-size:.8rem}
+    .hm-low{background:#F8FAFC;color:#0F766E;border:1px solid #E2E8F0}
+    .hm-mod{background:#FFFBEB;color:#92400E;border:1px solid #FDE68A}
+    .hm-high{background:#FEF2F2;color:#991B1B;border:1px solid #FECACA;border-left:3px solid #0F172A}
+    .hm-sup-cell{background:repeating-linear-gradient(-45deg,#F8FAFC 0 4px,#E2E8F0 4px 5px);text-align:center !important;color:#475569;font-style:italic;font-size:.77rem}
+    .hm-sup-pill{display:inline-block;background:#fff;border:1px solid #CBD5E1;border-radius:999px;padding:.14rem .6rem;font-style:normal;font-weight:600;color:#475569;font-size:.74rem}
+    .tbl-hint{display:none;font-size:.75rem;color:var(--muted-2);margin:.25rem 0 .35rem;text-align:right}
+    .jdr-item-row{padding:.75rem 0;border-bottom:1px solid #F1F5F9}
+    .jdr-item-row:last-child{border-bottom:0}
+    .jdr-scale-5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.35rem;margin-top:.45rem}
+    .jdr-opt{min-height:44px;padding:.35rem .25rem;border:1px solid var(--line-strong);border-radius:8px;background:#fff;font:inherit;font-size:.76rem;font-weight:600;color:var(--ink);cursor:pointer;text-align:center}
+    .jdr-opt.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+    .jdr-scale-legend{display:none;font-size:.72rem;color:var(--muted-2);margin:.2rem 0 .25rem}
+    .sgic-box{background:var(--subtle);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;margin:.75rem 0}
+    .sgic-badge{font-family:ui-monospace,Consolas,monospace;font-size:.78rem;background:#fff;border:1px solid var(--line-strong);border-radius:6px;padding:.2rem .5rem;color:var(--brand);font-weight:700}
+    @media(max-width:860px){.b2b-kpi-bar{grid-template-columns:repeat(2,minmax(0,1fr))}.b2b-kpi-cell:nth-child(2){border-right:0}.b2b-kpi-cell:nth-child(1),.b2b-kpi-cell:nth-child(2){border-bottom:1px solid var(--line)}}
+    @media(max-width:720px){.tbl-hint{display:block}.reg-pills{grid-template-columns:minmax(0,1fr)}.mode-tabs{grid-template-columns:minmax(0,1fr)}.jdr-scale-legend{display:block}.jdr-scale-5{gap:.3rem}.jdr-opt{font-size:.86rem;font-weight:700;padding:.35rem .2rem}.jdr-opt .jdr-lbl-txt{display:none}}
   </style>
 </head>
 <body>
@@ -244,7 +284,7 @@
         <div id="bvcDdTools" class="bvc-dd bvc-dd-wide" role="region" aria-label="Herramientas gratuitas">
           <div class="bvc-dd-col">
             <div class="bvc-dd-label">Calculadoras APA 7 gratis</div>
-            <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach, Omega y KR-20</strong><span>Confiabilidad + detección de ítems inversos</span></a>
+            <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach, Omega y KR-20</strong><span>Fiabilidad + detección de ítems inversos</span></a>
             <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/"><strong>Tamaño muestral (Cochran)</strong><span>Población finita/infinita + párrafo APA 7</span></a>
             <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken (IC 95 %)</strong><span>Validez por juicio de expertos + Word</span></a>
             <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk / K-S)</strong><span>Semáforo paramétrica vs. no paramétrica</span></a>
@@ -334,7 +374,11 @@
 </div>
 <div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
 <!-- BIVEC:HEADER:END -->
-<main>
+<main id="cbiMain">
+  <div class="mode-tabs" role="tablist" aria-label="Modalidad del módulo Burnout CBI-19">
+    <button type="button" class="mode-tab active" id="tabModeInd" role="tab" aria-selected="true" onclick="switchCbiAppTab('ind')">Evaluación Individual / Estudio</button>
+    <button type="button" class="mode-tab" id="tabModeB2B" role="tab" aria-selected="false" onclick="switchCbiAppTab('b2b')">Panel Ejecutivo de Equipo (B2B v2.0)</button>
+  </div>
   <!-- SCREEN 1: INTRO -->
   <section id="scrIntro" class="screen active">
     <div class="eyebrow"><span class="eyebrow-dot"></span> COPENHAGEN BURNOUT INVENTORY · BIVEC-MT-04 (0 PII)</div>
@@ -365,6 +409,21 @@
           <option value="beneficiarios">Beneficiarios o ciudadanos (trabajo social / sector público)</option>
         </select>
       </div>
+
+            <div class="field">
+        <label>2. Registro lingüístico en español (Directrices ITC, 2018)</label>
+        <div class="reg-pills">
+          <button type="button" class="reg-btn active" data-reg="tu" onclick="pickRegister('tu',this)">Tú (Base Molinero, 2013)</button>
+          <button type="button" class="reg-btn" data-reg="usted" onclick="pickRegister('usted',this)">Usted (Corporativo LATAM)</button>
+          <button type="button" class="reg-btn" data-reg="vos" onclick="pickRegister('vos',this)">Vos (Río de la Plata)</button>
+        </div>
+        <p class="itc-note" id="regItcNote">Registro base publicado en Molinero Ruiz et al. (2013, Rev. Esp. Salud Pública) con glosa panhispánica en wb2.</p>
+      </div>
+
+      <label style="display:flex;gap:.55rem;align-items:flex-start;font-size:.83rem;color:#0F172A;margin:0 0 .9rem;cursor:pointer;background:var(--subtle);border:1px solid var(--line);border-radius:10px;padding:.65rem .8rem;">
+        <input type="checkbox" id="chkIncludeJdr" style="margin-top:2px;width:18px;height:18px;accent-color:var(--brand);flex-shrink:0;" />
+        <span><strong>Incluir 6 preguntas breves de causas laborales (Drivers JD-R · +45 s):</strong> evalúa carga, autonomía, jefatura, desconexión digital, claridad de rol y reconocimiento para orientar acciones concretas.</span>
+      </label>
 
       <div id="studyCodeWrap" style="display:none;" class="field">
         <label for="inpPartCode">Código anónimo o alias (sin tu nombre real ni correo)</label>
@@ -423,7 +482,7 @@
             <option value="AR">Argentina</option><option value="BO">Bolivia</option><option value="CL">Chile</option>
             <option value="CO">Colombia</option><option value="CR">Costa Rica</option><option value="CU">Cuba</option>
             <option value="DO">República Dominicana</option><option value="EC">Ecuador</option><option value="ES">España</option>
-            <option value="GT">Guatemala</option><option value="HN">Honduras</option><option value="MX">México</option>
+            <option value="GQ">Guinea Ecuatorial</option><option value="GT">Guatemala</option><option value="HN">Honduras</option><option value="MX">México</option>
             <option value="NI">Nicaragua</option><option value="PA">Panamá</option><option value="PE">Perú</option>
             <option value="PR">Puerto Rico</option><option value="PY">Paraguay</option><option value="SV">El Salvador</option>
             <option value="US">Estados Unidos (Español)</option><option value="UY">Uruguay</option><option value="VE">Venezuela</option>
@@ -453,6 +512,32 @@
         </div>
       </div>
 
+      <div id="jdrFinishWrap" style="display:none;margin-bottom:1rem;padding:1rem;background:var(--subtle);border:1px solid var(--line);border-radius:12px;">
+        <div style="font-size:.84rem;font-weight:700;color:var(--brand);margin-bottom:.25rem;">Factores causales laborales (6 indicadores JD-R · 1 = Muy en desacuerdo a 5 = Muy de acuerdo)</div>
+        <p style="font-size:.76rem;color:var(--muted);margin:0 0 .5rem;">Indicadores diagnósticos internos de 1 ítem basados en Bakker &amp; Demerouti (2023) y Sonnentag &amp; Fritz (2007); no son subescalas psicométricas multi-ítem.</p>
+        <div id="jdrQuestionsHost"></div>
+      </div>
+
+      <details class="sgic-box">
+        <summary style="cursor:pointer;font-weight:700;font-size:.83rem;color:var(--brand);">Contexto de equipo y código anónimo longitudinal T1 → T2 (SGIC 0-PII · opcional)</summary>
+        <div class="grid-3" style="margin-top:.75rem;">
+          <div class="field" style="margin:0;"><label for="inpOrgArea">Área / Departamento</label><input id="inpOrgArea" type="text" maxlength="48" placeholder="Ej. Operaciones" /></div>
+          <div class="field" style="margin:0;"><label for="selOrgSede">Modalidad / Sede</label><select id="selOrgSede"><option value="">Sin especificar</option><option value="Presencial">Presencial</option><option value="Hibrido">Híbrido</option><option value="Remoto">Remoto</option></select></div>
+          <div class="field" style="margin:0;"><label for="selOrgTenure">Antigüedad</label><select id="selOrgTenure"><option value="">Sin especificar</option><option value="lt1">&lt; 1 año</option><option value="1_3">1 a 3 años</option><option value="3_5">3 a 5 años</option><option value="gt5">&gt; 5 años</option></select></div>
+        </div>
+        <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid var(--line);">
+          <div style="font-size:.79rem;font-weight:700;color:var(--ink);margin-bottom:.35rem;">Código autogenerado 0-PII para emparejar pulsos T1 → T2 (SHA-256 local; nunca se envían respuestas en claro)</div>
+          <div class="grid-3">
+            <div class="field" style="margin:0;"><label for="sgicMes">Mes nacimiento (01-12)</label><input id="sgicMes" type="number" min="1" max="12" placeholder="Ej. 07" oninput="refreshSgicPreview()" /></div>
+            <div class="field" style="margin:0;"><label for="sgicDia">Día nacimiento (01-31)</label><input id="sgicDia" type="number" min="1" max="31" placeholder="Ej. 19" oninput="refreshSgicPreview()" /></div>
+            <div class="field" style="margin:0;"><label for="sgicMadre">2 letras nombre madre</label><input id="sgicMadre" type="text" maxlength="2" placeholder="Ej. MA" oninput="refreshSgicPreview()" /></div>
+            <div class="field" style="margin:0;"><label for="sgicHerm">N.° hermanos mayores</label><input id="sgicHerm" type="number" min="0" max="9" placeholder="0 a 9" oninput="refreshSgicPreview()" /></div>
+            <div class="field" style="margin:0;"><label for="sgicCiudad">2 letras ciudad nac.</label><input id="sgicCiudad" type="text" maxlength="2" placeholder="Ej. QU" oninput="refreshSgicPreview()" /></div>
+            <div class="field" style="margin:0;display:flex;flex-direction:column;justify-content:flex-end;"><span style="font-size:.74rem;color:var(--muted);margin-bottom:.25rem;">Token SHA-256 local:</span><span id="sgicPreviewHash" class="sgic-badge">Sin generar</span></div>
+          </div>
+        </div>
+      </details>
+
       <div class="field">
         <label for="selSector">Sector laboral principal (opcional)</label>
         <select id="selSector">
@@ -467,9 +552,17 @@
         </select>
       </div>
 
+      <div id="studyConsentBox" class="study-consent-box">
+        <label style="display:flex;gap:.55rem;align-items:flex-start;font-size:.84rem;color:#0F172A;cursor:pointer;">
+          <input type="checkbox" id="chkStudyConsent" style="margin-top:3px;width:18px;height:18px;accent-color:var(--brand);flex-shrink:0;" />
+          <span><strong>Participación voluntaria en estudio grupal (0 PII):</strong> Acepto enviar mis respuestas de forma anónima al estudio indicado arriba. No se registran nombres, correos ni IP.</span>
+        </label>
+        <div id="studyConsentErr" style="display:none;color:#991B1B;font-size:.79rem;font-weight:700;margin-top:.35rem;">Marca esta casilla para autorizar el envío anónimo al estudio.</div>
+      </div>
+
       <label style="display:flex;gap:.55rem;align-items:flex-start;font-size:.83rem;color:#334155;margin:.6rem 0 1rem;cursor:pointer;">
-        <input type="checkbox" id="chkNormConsent" checked style="margin-top:3px;width:16px;height:16px;accent-color:var(--brand);flex-shrink:0;" />
-        <span>Autorizo aportar mis respuestas <strong>100 % anónimas (0 PII)</strong> al protocolo abierto de baremación hispanohablante del CBI-19 (Edición v2.0, BIVEC Open Lab).</span>
+        <input type="checkbox" id="chkNormConsent" style="margin-top:3px;width:18px;height:18px;accent-color:var(--brand);flex-shrink:0;" />
+        <span>Opcional: autorizo aportar mis respuestas <strong>100 % anónimas (0 PII)</strong> al protocolo abierto de baremación hispanohablante del CBI-19 (Edición v2.0, BIVEC Open Lab).</span>
       </label>
 
       <div style="display:flex;gap:.65rem;flex-wrap:wrap;align-items:center;">
@@ -486,6 +579,7 @@
     <p id="resSubline" style="font-size:.86rem;color:var(--muted);margin:0 0 .9rem;"></p>
 
     <div id="receiptBanner" class="study-banner"></div>
+    <div id="validityAlert" class="val-warn" role="alert"></div>
 
     <div class="kpi-3">
       <div class="kpi-card">
@@ -514,7 +608,7 @@
       <div id="localHelpline"></div>
       <div style="display:flex;gap:.55rem;flex-wrap:wrap;margin-top:.55rem;">
         <a class="btn btn-sm" href="/test-phq-gad-es/">Realizar tamizaje PHQ-9 / GAD-7 gratis →</a>
-        <button type="button" class="btn btn-sm btn-ghost" onclick="var el=document.getElementById('allHelplines');el.style.display=el.style.display==='none'?'block':'none';">Ver líneas gratuitas en 11 países</button>
+        <button type="button" class="btn btn-sm btn-ghost" onclick="var el=document.getElementById('allHelplines');el.style.display=el.style.display==='none'?'block':'none';">Ver líneas gratuitas en 22 jurisdicciones</button>
       </div>
       <div id="allHelplines" style="display:none;margin-top:.75rem;"></div>
     </div>
@@ -524,6 +618,12 @@
       <canvas id="cbiChart" width="720" height="220"></canvas>
     </div>
 
+    <div class="card" id="resJdrCard" style="display:none;">
+      <h3 style="margin:0 0 .45rem;font-size:1rem;">Drivers causales JD-R y código anónimo longitudinal (0 PII)</h3>
+      <div id="resSgicMeta" style="font-size:.82rem;color:var(--muted);margin-bottom:.6rem;"></div>
+      <div id="resJdrTblWrap"></div>
+    </div>
+
     <div class="card">
       <h3 style="margin:0 0 .5rem;font-size:1rem;">Exportar informe oficial y base de datos</h3>
       <div class="grid-2" style="margin-bottom:.75rem;">
@@ -531,8 +631,9 @@
         <div class="field" style="margin:0;"><label for="repEval">Evaluador / código anónimo (opcional)</label><input id="repEval" type="text" maxlength="80" placeholder="Ej. Informe anónimo / Psic. ..." /></div>
       </div>
       <div style="display:flex;gap:.55rem;flex-wrap:wrap;">
-        <button type="button" class="btn" id="btnPdf" onclick="downloadCbiPdf()">Descargar informe PDF A4</button>
-        <button type="button" class="btn btn-ok" id="btnXlsx" onclick="downloadCbiExcel()">Descargar Excel (.xlsx · 3 hojas)</button>
+        <button type="button" class="btn" id="btnDocx" onclick="downloadCbiDocx()">Descargar informe Word (.docx)</button>
+        <button type="button" class="btn btn-soft" id="btnPdf" onclick="downloadCbiPdf()">Descargar PDF A4</button>
+        <button type="button" class="btn btn-teal" id="btnXlsx" onclick="downloadCbiExcel()">Descargar Excel (.xlsx · 4 hojas)</button>
         <button type="button" class="btn btn-soft" onclick="restartTest()">Aplicar nuevamente</button>
       </div>
       <span id="expStatus" style="display:block;font-size:.8rem;color:var(--ok);font-weight:600;margin-top:.45rem;"></span>
@@ -545,7 +646,7 @@
         <table>
           <thead><tr><th>Cohorte publicada</th><th>N</th><th>PB (M ± DE)</th><th>WB (M ± DE)</th><th>CB (M ± DE)</th></tr></thead>
           <tbody>
-            <tr><td><strong>España · Multisector (Molinero Ruiz et al., 2013)</strong></td><td>377</td><td>32,2 ± 18,6</td><td>29,4 ± 17,1</td><td>34,5 (n=265)</td></tr>
+            <tr><td><strong>España · Multisector (Molinero Ruiz et al., 2013)</strong></td><td>377 (de 479)</td><td>32,2 ± 18,6</td><td>29,4 ± 17,1</td><td>34,5 (n = 265)</td></tr>
             <tr><td><strong>Perú · Línea ayuda PUCP (Hernández Breña et al., 2022)</strong></td><td>160</td><td>29,7 ± 14,8</td><td>27,8 ± 16,1</td><td>16,1 ± 13,4</td></tr>
             <tr><td><strong>Dinamarca · PUMA (Kristensen et al., 2005)</strong></td><td>1.914</td><td>35,9 ± 16,5</td><td>33,0 ± 17,7</td><td>30,9 ± 17,6</td></tr>
           </tbody>
@@ -559,6 +660,87 @@
       <a href="/herramientas/alfa-cronbach-omega/">Alfa y Omega</a> ·
       <a href="/herramientas/correlacion-spearman-apa7/">Correlación de Spearman</a> ·
       <a href="/herramientas/calculadora-rci-cambio-clinico/">Cambio Fiable (RCI)</a>.
+    </div>
+  </section>
+
+  <!-- SCREEN 5: B2B EXECUTIVE TEAM ANALYTICS & REPORT BUILDER (v2.0) -->
+  <section id="scrTeamB2B" class="screen">
+    <div class="eyebrow"><span class="eyebrow-dot"></span> SUITE EJECUTIVA B2B · SUPRESIÓN k ≥ 10 · PARETO JD-R · LONGITUDINAL T1 → T2</div>
+    <h1 style="font-size:clamp(1.55rem,3.2vw,2.05rem);">Informe Ejecutivo de Burnout Organizacional (CBI-19 v2.0)</h1>
+    <p class="lead">Sube el CSV anónimo de tu pulso grupal (T1 y opcionalmente T2 con código SGIC 0-PII) o prueba al instante con la empresa demostrativa (<em>N</em> = 148, 6 áreas). Todo el procesamiento corre <strong>100 % local en tu navegador</strong> con supresión primaria y secundaria anti-resta (<em>k</em> ≥ 10).</p>
+
+    <div class="card">
+      <div class="grid-3">
+        <div class="field" style="margin:0;">
+          <label for="b2bOrgName">Nombre de la organización / cliente</label>
+          <input id="b2bOrgName" type="text" maxlength="80" value="Empresa Demostrativa Hispanoamérica" placeholder="Ej. Clínica Central / Empresa S.A." />
+        </div>
+        <div class="field" style="margin:0;">
+          <label for="b2bWaveTitle">Etiqueta de oleada / periodo</label>
+          <input id="b2bWaveTitle" type="text" maxlength="50" value="Pulso Q1 → Q2 2026" placeholder="Ej. Pulso Semestral T1-T2" />
+        </div>
+        <div class="field" style="margin:0;">
+          <label for="b2bRegCountry">Puente regulatorio del informe</label>
+          <select id="b2bRegCountry" onchange="renderB2bRegulatoryNote()">
+            <option value="INT">Iberoamérica · Estándar ISO 45003:2021</option>
+            <option value="EC">Ecuador · D.E. 255/2024 y Acuerdos MDT</option>
+            <option value="MX">México · NOM-035-STPS-2018 (complementario)</option>
+            <option value="CO">Colombia · Res. 2646/2008 y Res. 2764/2022</option>
+            <option value="ES">España · Ley 31/1995 PRL y CT 104/2021 ITSS</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:1rem;">
+        <button type="button" class="btn" onclick="loadB2bDemo()">Cargar empresa demo (N = 148 · T1 + T2)</button>
+        <label class="btn btn-soft" style="margin:0;cursor:pointer;">
+          Subir CSV propio (T1 / T2)
+          <input type="file" id="b2bCsvInput" accept=".csv,text/csv" style="display:none;" onchange="handleB2bCsvUpload(this)" />
+        </label>
+        <button type="button" class="btn btn-ghost" onclick="window.BivecCbiV2&&window.BivecCbiV2.downloadDemoCsv()">Descargar CSV plantilla T1+T2</button>
+        <button type="button" class="btn btn-teal" id="btnB2bDocx" disabled onclick="downloadB2bExecutiveDocx()">Descargar Informe Ejecutivo Word (.docx)</button>
+      </div>
+      <div id="b2bStatusMsg" style="font-size:.82rem;color:var(--ok);font-weight:600;margin-top:.55rem;"></div>
+    </div>
+
+    <div id="b2bDashboardHost" style="display:none;">
+      <div id="b2bPrivacyLock" class="val-warn" role="alert"></div>
+      <div id="b2bDutyBanner" class="val-warn" role="alert"></div>
+      <div id="b2bKpiBar" class="b2b-kpi-bar"></div>
+
+      <div class="card" id="b2bHeatmapCard">
+        <h2 id="b2bHdrHeatmap" style="margin:0 0 .3rem;font-size:1.1rem;">1. Mapa de Calor por Área (Supresión Primaria y Secundaria k ≥ 10)</h2>
+        <p style="font-size:.82rem;color:var(--muted);margin:0 0 .6rem;">Cualquier unidad o subescala con <em>n</em> &lt; 10 se oculta con trama diagonal; si solo 1 unidad o subescala queda bajo umbral, se aplica supresión secundaria anti-resta. Doble codificación apta para impresión B/N: ○ Bajo (&lt; 50) · ◐ Moderado (50-74,9) · ● Alto (≥ 75).</p>
+        <div class="tbl-hint">← Desliza la tabla lateralmente →</div>
+        <div class="tbl-wrap" id="b2bHeatmapHost"></div>
+      </div>
+
+      <div class="card" id="b2bParetoCard">
+        <h2 id="b2bHdrPareto" style="margin:0 0 .3rem;font-size:1.1rem;">2. Diagnóstico Causal: Pareto de 6 Factores JD-R</h2>
+        <p style="font-size:.82rem;color:var(--muted);margin:0 0 .6rem;">Porcentaje del equipo en exposición desfavorable (1 o 2 en escala 1-5) y correlación empírica <em>r</em> con Desgaste Laboral (WB). Los 3 drivers prioritarios se resaltan en azul marino y alimentan la matriz 30-60-90.</p>
+        <div class="tbl-hint">← Desliza el gráfico si usas móvil →</div>
+        <div class="tbl-wrap" id="b2bParetoHost" style="padding:.5rem;"></div>
+      </div>
+
+      <div class="card" id="b2bLongitCard" style="display:none;">
+        <h2 id="b2bHdrLongit" style="margin:0 0 .3rem;font-size:1.1rem;">3. Seguimiento Longitudinal T1 → T2 (SGIC 0-PII · MID y RCI 95 %)</h2>
+        <p id="b2bLongitMeta" style="font-size:.82rem;color:var(--muted);margin:0 0 .6rem;"></p>
+        <div class="tbl-wrap" id="b2bDumbbellHost" style="padding:.5rem;"></div>
+        <div class="tbl-wrap" id="b2bLongitTblHost" style="margin-top:.75rem;"></div>
+        <div id="b2bRciBox" style="font-size:.82rem;color:#334155;background:var(--subtle);border:1px solid var(--line);border-radius:10px;padding:.75rem .9rem;margin-top:.75rem;display:none;"></div>
+      </div>
+
+      <div class="card" id="b2bActionCard">
+        <h2 id="b2bHdrAction" style="margin:0 0 .3rem;font-size:1.1rem;">4. Matriz de Acción Organizacional 30-60-90 Días (ISO 45003:2021)</h2>
+        <p id="b2bActionSub" style="font-size:.82rem;color:var(--muted);margin:0 0 .6rem;">Generada automáticamente según los 3 drivers Pareto más críticos de tu organización (rediseño estructural del trabajo, no paliativos individuales).</p>
+        <div class="tbl-hint">← Desliza la tabla lateralmente →</div>
+        <div class="tbl-wrap" id="b2bActionHost"></div>
+      </div>
+
+      <div class="card" style="background:var(--subtle);">
+        <h3 style="margin:0 0 .35rem;font-size:.95rem;">Alcance regulatorio y transparencia legal</h3>
+        <p id="b2bRegNoteTxt" style="font-size:.83rem;color:#334155;margin:0;"></p>
+      </div>
     </div>
   </section>
 </main>
@@ -655,18 +837,30 @@
     {id:"cb6", sub:"CB", subLbl:"Parte 3 · Desgaste con {N}", anc:"freq", rev:false, t:"¿A veces te preguntas cuánto tiempo podrás continuar trabajando con {N}?"}
   ];
   var HELPLINES = [
-    {iso:"EC", c:"Ecuador", n:"Línea 171 (Opción 6) · MSP / ECU 911", p:"171 opc. 6 / 911", t:"171", s:"Gratuita nacional / 24/7 emergencias"},
-    {iso:"ES", c:"España", n:"Línea 024 (Ministerio de Sanidad)", p:"024", t:"024", s:"24/7 gratuita y confidencial"},
-    {iso:"MX", c:"México", n:"Línea de la Vida (CONASAMA)", p:"800 911 2000", t:"8009112000", s:"24/7 gratuita y confidencial"},
-    {iso:"CO", c:"Colombia", n:"Línea 106 / Línea 192 (Opc. 4)", p:"106 / 192", t:"106", s:"24/7 gratuita"},
-    {iso:"PE", c:"Perú", n:"Línea 113 Salud (Opc. 5, MINSA)", p:"113 opc. 5", t:"113", s:"24/7 gratuita (WhatsApp: 955 557 000)"},
-    {iso:"CL", c:"Chile", n:"Línea Prevención Suicidio (MINSAL)", p:"*4141", t:"*4141", s:"24/7 gratuita desde celulares"},
-    {iso:"AR", c:"Argentina", n:"Línea 135 / Salud Mental Nacional", p:"135 / 0800-345-1435", t:"135", s:"24/7 gratuita y confidencial"},
-    {iso:"UY", c:"Uruguay", n:"Línea Prevención Suicidio (MSP)", p:"0800 0767 / *0767", t:"08000767", s:"24/7 gratuita y confidencial"},
-    {iso:"CR", c:"Costa Rica", n:"Línea Aquí Estoy / 9-1-1", p:"800-273-7869 / 911", t:"8002737869", s:"L-V 14-22h / 911 24/7"},
-    {iso:"BO", c:"Bolivia", n:"Línea Gratuita Apoyo Psicológico", p:"800 11 3040 / 110", t:"800113040", s:"Gratuita nacional / emergencias 110"},
-    {iso:"US", c:"Estados Unidos (Español)", n:"Línea 988 de Crisis (Español)", p:"988", t:"988", s:"24/7 gratuita en español"}
+    {iso:"AR", c:"Argentina", n:"Línea Nacional Salud Mental (Min. Salud) / CAS", p:"0800-999-0091 / 135", t:"08009990091", e:"911 / 107", s:"0800-999-0091 opera 24/7 en todo el país"},
+    {iso:"BO", c:"Bolivia", n:"Familia Segura (UNICEF / red nacional)", p:"800 11 3040", t:"800113040", e:"110 / 911", s:"Gratuita todos los días · WhatsApp +591 77797667"},
+    {iso:"CL", c:"Chile", n:"Línea Prevención del Suicidio (MINSAL)", p:"*4141", t:"*4141", e:"131 / 133", s:"24/7 gratuita desde celulares y fijos"},
+    {iso:"CO", c:"Colombia", n:"Línea 106 de Salud Mental (MinSalud / territorial)", p:"106", t:"106", e:"123", s:"24/7 gratuita (Bogotá WhatsApp 300 754 8933)"},
+    {iso:"CR", c:"Costa Rica", n:"Línea Aquí Estoy (CPPCR) / 9-1-1", p:"800-273-7869", t:"8002737869", e:"911", s:"L-V 14:00-22:00, Sáb 09:00-16:00 · 911 opera 24/7"},
+    {iso:"CU", c:"Cuba", n:"Línea Confidencial 103 (MINSAP / Prosalud)", p:"103", t:"103", e:"106 / 105", s:"Nacional, confidencial y anónima"},
+    {iso:"DO", c:"República Dominicana", n:"Cuida tu Salud Mental (MSP / OGTIC)", p:"*811 / 809-200-1400", t:"8092001400", e:"911", s:"24/7 gratuita y confidencial"},
+    {iso:"EC", c:"Ecuador", n:"Línea 171 (Opción 6) · MSP / ECU 911", p:"171 opc. 6", t:"171", e:"911", s:"Gratuita nacional · respaldo 24/7 ECU 911"},
+    {iso:"ES", c:"España", n:"Línea 024 de Conducta Suicida (Min. Sanidad)", p:"024", t:"024", e:"112", s:"24/7 gratuita, confidencial y chat"},
+    {iso:"GQ", c:"Guinea Ecuatorial", n:"Sin línea nacional 24/7 dedicada (OMS)", p:"Emergencias 112", t:"112", e:"112 / 114", s:"Acudir a urgencias (Hosp. Regional) o findahelpline.com"},
+    {iso:"GT", c:"Guatemala", n:"Línea 1582 Te Escucha (FUNDEGUA) / Cruz Roja 125", p:"1582 / 125", t:"1582", e:"110 / 122 / 123", s:"Gratuita · WhatsApp 3007-1582 (24/7)"},
+    {iso:"HN", c:"Honduras", n:"Teléfono de la Esperanza (Línea 150)", p:"150", t:"150", e:"911", s:"Gratuita L-S 08:00-20:00 · fuera de horario 911"},
+    {iso:"MX", c:"México", n:"Línea de la Vida (CONASAMA / Sec. Salud)", p:"800 911 2000", t:"8009112000", e:"911", s:"24/7 gratuita y confidencial"},
+    {iso:"NI", c:"Nicaragua", n:"Sin línea nacional 24/7 estatal (red CAPS / MINSA)", p:"Urgencias 118 / 128", t:"118", e:"118 / 128 / 911", s:"Atención gratuita presencial en CAPS o chat aquiestoy.chat"},
+    {iso:"PA", c:"Panamá", n:"Línea 147 (MIDES) y Línea 169 (MINSA/INSAM)", p:"147 / 169", t:"147", e:"911", s:"147 opera 24/7 gratuita (llamada y chat)"},
+    {iso:"PE", c:"Perú", n:"Línea 113 Salud, Opción 5 (MINSA)", p:"113 opc. 5", t:"113", e:"106 / 911", s:"24/7 gratuita · WhatsApp 955 557 000"},
+    {iso:"PR", c:"Puerto Rico", n:"Línea PAS (ASSMCA) y Línea 988", p:"988 / 1-800-981-0023", t:"988", e:"911", s:"24/7 gratuita, confidencial y chat"},
+    {iso:"PY", c:"Paraguay", n:"Línea 155 de Salud Mental (MSPBS)", p:"155", t:"155", e:"911", s:"24/7 gratuita y confidencial"},
+    {iso:"SV", c:"El Salvador", n:"Línea 131 (MINSAL) y Te Escucho (ISSS)", p:"131 / 7071-1302", t:"131", e:"911", s:"24/7 gratuita abierta a toda la población"},
+    {iso:"US", c:"Estados Unidos (Español)", n:"Línea 988 de Prevención y Crisis (Opc. 2)", p:"988 (opc. 2)", t:"988", e:"911", s:"24/7 gratuita en español · SMS AYUDA al 988"},
+    {iso:"UY", c:"Uruguay", n:"Línea Vida (ASSE / MSP) y Apoyo 0800 1920", p:"0800 0767 / *0767", t:"08000767", e:"911 / 105", s:"24/7 gratuita y universal"},
+    {iso:"VE", c:"Venezuela", n:"Línea LAPSI (Fed. Psicólogos de Venezuela)", p:"+58 424-2907338", t:"+584242907338", e:"911 / 171", s:"Voluntaria (V-D) · emergencias 24/7 VEN 911"}
   ];
+  var PHONE_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
 
   var ST = {
     includeClient: true,
@@ -720,16 +914,20 @@
       var sp = new URLSearchParams(location.search);
       var est = (sp.get("estudio") || sp.get("study") || "").trim().toUpperCase();
       if(sp.has("applyHere") || sp.has("panel")) document.getElementById("proWrap").style.display = "block";
+      function escHtml(s){ return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+      window._bvcEsc = escHtml;
       if(est){
         ST.studyCode = est;
         document.getElementById("studyCodeWrap").style.display = "block";
+        var scb = document.getElementById("studyConsentBox"); if(scb) scb.classList.add("show");
         var b = document.getElementById("studyBanner");
         b.classList.add("show");
-        b.innerHTML = "<strong>Modo evaluación grupal activo:</strong> Estudio <code>" + est + "</code>. Tus respuestas se enviarán de forma anónima (0 PII) al panel del investigador o institución.";
-        fetch(API_BASE + "/api/study/" + encodeURIComponent(est)).then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
-          if(d && d.ok && d.study){
-            ST.studyMeta = d.study;
-            b.innerHTML = "<strong>Estudio activo:</strong> " + String(d.study.title || est).replace(/</g,"&lt;") + " (código <code>" + est + "</code> · arquitectura 0 PII).";
+        b.innerHTML = "<strong>Modo evaluación grupal activo:</strong> Estudio <code>" + escHtml(est) + "</code>. Tus respuestas se enviarán de forma anónima (0 PII) al panel del investigador o institución.";
+        fetch(API_BASE + "/api/studies/" + encodeURIComponent(est) + "/meta").then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
+          if(d && d.found){
+            ST.studyMeta = d;
+            var titleSafe = escHtml(d.title || est);
+            b.innerHTML = "<strong>Estudio activo:</strong> " + titleSafe + " (código <code>" + escHtml(est) + "</code> · arquitectura 0 PII).";
           }
         }).catch(function(){});
       }
@@ -790,10 +988,16 @@
     document.querySelectorAll("#qOpts .opt-btn").forEach(function(b){ b.classList.remove("selected"); });
     if(btnEl) btnEl.classList.add("selected");
     ST.lockedUntil = now + 420;
+    var qOptsEl = document.getElementById("qOpts");
+    var qTextEl = document.getElementById("qText");
+    if(qOptsEl) qOptsEl.classList.add("cooling");
+    if(qTextEl) qTextEl.classList.add("fading");
     setTimeout(function(){
+      if(qOptsEl) qOptsEl.classList.remove("cooling");
+      if(qTextEl) qTextEl.classList.remove("fading");
       if(ST.idx + 1 < ST.activeItems.length){ ST.idx++; renderQ(); }
       else { setProg(95); showScreen("scrFinish"); }
-    }, 170);
+    }, 180);
   }
 
   window.prevQ = function(){ if(ST.idx > 0){ ST.idx--; renderQ(); } };
@@ -837,13 +1041,23 @@
     var rts = Object.keys(ST.para).map(function(k){ return ST.para[k].tc * 50; }).sort(function(a,b){ return a-b; });
     var medRt = rts.length ? rts[Math.floor(rts.length/2)] : 0;
     var fastPct = rts.length ? Math.round((rts.filter(function(x){ return x < 1200; }).length / rts.length) * 100) : 0;
-    return {PB:pb, WB:wb, CB:cb, elapsedSec:elapsedSec, medRt:medRt, fastPct:fastPct, alertPB75:(pb.score!==null && pb.score>=75)};
+    var answeredRaw = Object.keys(ST.answers).map(function(k){ return ST.answers[k]; }).filter(function(v){ return v !== undefined && v !== null; });
+    var uniqueRaw = answeredRaw.filter(function(v, i, a){ return a.indexOf(v) === i; }).length;
+    var straightlining = answeredRaw.length >= 10 && uniqueRaw <= 1;
+    var rushed = elapsedSec < 25 || (rts.length >= 10 && fastPct >= 50);
+    var qualityFlags = [];
+    if(straightlining) qualityFlags.push("Patrón de respuesta idéntica en todos los ítems (incluido el ítem invertido wb7)");
+    if(rushed) qualityFlags.push("Tiempo total o por reactivo muy rápido (" + elapsedSec + " s; " + fastPct + " % < 1,2 s)");
+    return {PB:pb, WB:wb, CB:cb, elapsedSec:elapsedSec, medRt:medRt, fastPct:fastPct, straightlining:straightlining, rushed:rushed, qualityFlags:qualityFlags, alertPB75:(pb.score!==null && pb.score>=75)};
   }
 
   function drawChart(res){
     var cv = document.getElementById("cbiChart");
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = 720, H = 220;
+    cv.width = W * dpr; cv.height = H * dpr;
     var ctx = cv.getContext("2d");
-    var W = cv.width, H = cv.height;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
     ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, W, H);
     var padL = 175, padR = 64, padT = 26, padB = 34, chartW = W - padL - padR;
@@ -896,27 +1110,49 @@
     var sex = document.getElementById("selSex").value || undefined;
     var sector = document.getElementById("selSector").value || undefined;
     var normOk = document.getElementById("chkNormConsent").checked;
+    var studyChk = document.getElementById("chkStudyConsent");
+    var studyErr = document.getElementById("studyConsentErr");
+    if(ST.studyCode && studyChk && !studyChk.checked){
+      if(studyErr) studyErr.style.display = "block";
+      btn.disabled = false; btn.textContent = "Ver mis resultados ahora →";
+      return;
+    }
+    if(studyErr) studyErr.style.display = "none";
+    ST.lastCountry = country;
     var partCode = (document.getElementById("inpPartCode") && document.getElementById("inpPartCode").value || "").trim().slice(0,32);
+    ST.orgContext = {
+      area: (document.getElementById("inpOrgArea") && document.getElementById("inpOrgArea").value || "").trim().slice(0,48),
+      sede: (document.getElementById("selOrgSede") && document.getElementById("selOrgSede").value || "").trim(),
+      tenure: (document.getElementById("selOrgTenure") && document.getElementById("selOrgTenure").value || "").trim()
+    };
 
     // Pre-fill white-label fields from intro if set
     var ic = document.getElementById("inpCenter"), ip = document.getElementById("inpProf");
     if(ic && ic.value) document.getElementById("repCenter").value = ic.value;
     if(ip && ip.value) document.getElementById("repEval").value = ip.value;
 
-    // Submit anonymously to Worker if in studyCode mode OR user consented to open norming v2.0
+    // Submit anonymously to Worker ONLY with explicit consent
     var receiptBanner = document.getElementById("receiptBanner");
     receiptBanner.classList.remove("show");
-    if(ST.studyCode || normOk){
+    var studyConsentOk = Boolean(ST.studyCode && studyChk && studyChk.checked);
+    if(studyConsentOk || normOk){
       try {
         var resp19 = ITEMS_BASE.map(function(it){ return ST.answers[it.id] !== undefined ? ST.answers[it.id] : null; });
         var payload = {
-          instrument_version: "cbi19_v1",
+          instrument_version: "cbi19_v2",
+          register_es: ST.register || "tu",
           responses_19: resp19,
           include_client: ST.includeClient,
           target_noun: ST.targetNoun,
           study_code: ST.studyCode || undefined,
           submission_id: ST.subId,
           participant_code: partCode || undefined,
+          sgic_hash: (ST.sgicObj && ST.sgicObj.sgic_hash) ? ST.sgicObj.sgic_hash : undefined,
+          sgic_loo: (ST.sgicObj && ST.sgicObj.sgic_loo) ? ST.sgicObj.sgic_loo : undefined,
+          org_area: ST.orgContext.area || undefined,
+          org_sede: ST.orgContext.sede || undefined,
+          org_tenure: ST.orgContext.tenure || undefined,
+          jdr_answers: (ST.includeJdr && Object.keys(ST.jdrAnswers || {}).length) ? ST.jdrAnswers : undefined,
           country_iso: country,
           age_yr: age,
           sex_code: sex,
@@ -925,7 +1161,7 @@
           duration_sec: res.elapsedSec,
           rt_median_ms: res.medRt,
           rt_fast_pct: res.fastPct,
-          consent_accepted: true,
+          consent_accepted: Boolean(studyConsentOk || normOk),
           norm_consent: Boolean(normOk),
           paradata_v1: {
             q_ms: 50,
@@ -942,7 +1178,8 @@
         var d = await r.json().catch(function(){ return {}; });
         if(ST.studyCode && r.ok && d.ok){
           receiptBanner.classList.add("show");
-          receiptBanner.innerHTML = "<strong>✓ Protocolo enviado correctamente al estudio " + ST.studyCode + ".</strong>" + (d.receipt_code ? " Comprobante 0 PII: <code>" + d.receipt_code + "</code>." : "");
+          var _e = window._bvcEsc || function(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");};
+          receiptBanner.innerHTML = "<strong>✓ Protocolo enviado correctamente al estudio " + _e(ST.studyCode) + ".</strong>" + (d.receipt_code ? " Comprobante 0 PII: <code>" + _e(d.receipt_code) + "</code>." : "");
         }
       } catch(e){}
     }
@@ -961,19 +1198,74 @@
     document.getElementById("metaCB").textContent = res.CB.omitted ? "Subescala omitida por el puesto" : (res.CB.answered + " / 6 ítems (" + ST.targetNoun + ")");
 
     var nowStr = new Date().toLocaleDateString("es-ES", {year:"numeric",month:"long",day:"numeric"});
-    document.getElementById("resSubline").textContent = "Evaluación completada el " + nowStr + " en " + res.elapsedSec + " segundos · Redondeo ROUND_HALF_UP · 3 subescalas independientes.";
+    var regLbl = (window.BivecCbiV2 && window.BivecCbiV2.REGISTERS[ST.register]) ? window.BivecCbiV2.REGISTERS[ST.register].label : "Tú (Molinero Ruiz, 2013)";
+    document.getElementById("resSubline").textContent = "Evaluación completada el " + nowStr + " en " + res.elapsedSec + " s · Registro: " + regLbl + " · 3 subescalas independientes.";
 
-    // Clinical safety PB >= 75
+    // Render individual JD-R + SGIC + org context card when populated
+    var jCard = document.getElementById("resJdrCard");
+    if(jCard){
+      var hasJdr = ST.includeJdr && Object.keys(ST.jdrAnswers || {}).length > 0 && window.BivecCbiV2;
+      var hasSgic = Boolean(ST.sgicObj && ST.sgicObj.sgic_hash);
+      var hasOrg = Boolean(ST.orgContext && (ST.orgContext.area || ST.orgContext.sede || ST.orgContext.tenure));
+      if(hasJdr || hasSgic || hasOrg){
+        var _e2 = window.BivecCbiV2 ? window.BivecCbiV2.esc : function(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;");};
+        var metaBits = [];
+        if(hasSgic) metaBits.push("Token anónimo SGIC (SHA-256 local): <span class=\"sgic-badge\">" + _e2(ST.sgicObj.sgic_hash) + "</span>");
+        if(hasOrg){
+          var oBits = [];
+          if(ST.orgContext.area) oBits.push("Área: " + _e2(ST.orgContext.area));
+          if(ST.orgContext.sede) oBits.push("Modalidad: " + _e2(ST.orgContext.sede));
+          if(ST.orgContext.tenure) oBits.push("Antigüedad: " + _e2(ST.orgContext.tenure));
+          metaBits.push(oBits.join(" · "));
+        }
+        document.getElementById("resSgicMeta").innerHTML = metaBits.join("<br />");
+        if(hasJdr){
+          var rowsH = window.BivecCbiV2.JDR_DRIVERS.map(function(d){
+            var v = ST.jdrAnswers[d.id];
+            var stTxt = v == null ? "Omitido" : (v <= 2 ? "Prioridad de ajuste" : (v === 3 ? "Intermedio" : "Factor protector"));
+            return "<tr><td><strong>" + _e2(d.shortLabel) + "</strong></td><td>" + (v == null ? "NA" : (v + " / 5")) + "</td><td>" + stTxt + "</td></tr>";
+          }).join("");
+          document.getElementById("resJdrTblWrap").innerHTML = '<div class="tbl-wrap"><table><thead><tr><th>Factor causal JD-R (1 ítem)</th><th>Puntuación</th><th>Lectura operativa</th></tr></thead><tbody>' + rowsH + '</tbody></table></div>';
+        } else {
+          document.getElementById("resJdrTblWrap").innerHTML = "";
+        }
+        jCard.style.display = "block";
+      } else {
+        jCard.style.display = "none";
+      }
+    }
+
+    // Protocol validity warning (straightlining / rushed speed)
+    var valBox = document.getElementById("validityAlert");
+    if(valBox){
+      if(res.qualityFlags && res.qualityFlags.length){
+        valBox.classList.add("show");
+        valBox.innerHTML = '<strong>Aviso de calidad del protocolo (paradata):</strong> ' + res.qualityFlags.join(" · ") + '. Interpreta estas puntuaciones con cautela o repite la evaluación leyendo cada reactivo con pausa.';
+      } else {
+        valBox.classList.remove("show");
+        valBox.innerHTML = "";
+      }
+    }
+
+    // Clinical safety PB >= 75 (all 22 verified jurisdictions; ZERO fallback to Ecuador)
     var sCard = document.getElementById("safetyCard");
     if(res.alertPB75){
       sCard.style.display = "block";
-      var hl = HELPLINES.find(function(x){ return x.iso === country; }) || HELPLINES[0];
-      document.getElementById("localHelpline").innerHTML = '<a class="help-pill" href="tel:'+hl.t+'">📞 '+hl.c+': '+hl.n+' · '+hl.p+' ('+hl.s+')</a>';
-      document.getElementById("allHelplines").innerHTML = '<div class="tbl-wrap"><table><thead><tr><th>País</th><th>Servicio gratuito</th><th>Teléfono</th></tr></thead><tbody>'
-        + HELPLINES.map(function(h){ return '<tr><td><strong>'+h.c+'</strong></td><td>'+h.n+'</td><td><a href="tel:'+h.t+'" style="font-weight:700;color:#9A3412;">'+h.p+'</a></td></tr>'; }).join("")
+      var hl = HELPLINES.find(function(x){ return x.iso === country; }) || null;
+      ST.lastHelpline = hl;
+      if(hl){
+        document.getElementById("localHelpline").innerHTML =
+          '<a class="help-pill" href="tel:'+hl.t+'">' + PHONE_SVG + ' <span>' + hl.c + ': ' + hl.n + ' · ' + hl.p + ' · Emergencias ' + hl.e + ' (' + hl.s + ')</span></a>';
+      } else {
+        document.getElementById("localHelpline").innerHTML =
+          '<a class="help-pill" href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer">' + PHONE_SVG + ' <span>Directorio internacional gratuito (Find A Helpline) · Emergencias locales 911 / 112</span></a>';
+      }
+      document.getElementById("allHelplines").innerHTML = '<div class="tbl-wrap"><table><thead><tr><th>País</th><th>Servicio verificado</th><th>Teléfono / Emergencias</th><th>Horario y canal</th></tr></thead><tbody>'
+        + HELPLINES.map(function(h){ return '<tr><td><strong>'+h.c+'</strong></td><td>'+h.n+'</td><td><a href="tel:'+h.t+'" style="font-weight:700;color:#9A3412;">'+h.p+'</a> <span style="color:#64748B;">(Urg: '+h.e+')</span></td><td>'+h.s+'</td></tr>'; }).join("")
         + '</tbody></table></div>';
     } else {
       sCard.style.display = "none";
+      ST.lastHelpline = null;
     }
 
     setProg(100);
@@ -982,7 +1274,20 @@
     btn.disabled = false; btn.textContent = "Ver mis resultados ahora →";
   };
 
-  window.restartTest = function(){ setProg(0); showScreen("scrIntro"); };
+  window.restartTest = function(){
+    setProg(0);
+    ST.answers = {}; ST.para = {}; ST.jdrAnswers = {}; ST.sgicObj = null; ST.edu = ""; ST.orgContext = null; ST.lastRes = null;
+    ["sgicMes","sgicDia","sgicMadre","sgicHerm","sgicCiudad","inpOrgArea","selOrgSede","selOrgTenure","inpAge","selSex","selSector","inpPartCode"].forEach(function(id){
+      var el = document.getElementById(id); if(el) el.value = "";
+    });
+    ["chkStudyConsent","chkNormConsent"].forEach(function(id){ var el = document.getElementById(id); if(el) el.checked = false; });
+    document.querySelectorAll(".edu-btn").forEach(function(b){ b.classList.remove("active"); });
+    var sp = document.getElementById("sgicPreviewHash"); if(sp) sp.textContent = "Sin generar";
+    var ex = document.getElementById("expStatus"); if(ex) ex.textContent = "";
+    var ah = document.getElementById("allHelplines"); if(ah){ ah.style.display = "none"; ah.innerHTML = ""; }
+    var jc = document.getElementById("resJdrCard"); if(jc) jc.style.display = "none";
+    showScreen("scrIntro");
+  };
 
   // Lazy CDN Loader
   var _cdn = {};
@@ -992,6 +1297,12 @@
       var s=document.createElement("script"); s.src=u; s.async=true; s.onload=res; s.onerror=rej; document.head.appendChild(s);
     });
     return _cdn[u];
+  }
+
+  function pdfSafe(s){
+    return String(s || "")
+      .replace(/≥/g, ">=").replace(/≤/g, "<=").replace(/±/g, "+/-")
+      .replace(/\u2014/g, "-").replace(/\u2013/g, "-").replace(/\u2192/g, "->").replace(/\u00b7/g, "|");
   }
 
   window.downloadCbiPdf = async function(){
@@ -1004,70 +1315,128 @@
       var center = (document.getElementById("repCenter").value || "").trim() || "BIVEC Open Lab";
       var evalr = (document.getElementById("repEval").value || "").trim() || "Evaluación anónima (0 PII)";
       var r = ST.lastRes;
-      doc.setDrawColor(17,24,39); doc.setLineWidth(0.7); doc.line(18, 16, 192, 16);
-      doc.setFont("helvetica","bold"); doc.setFontSize(9); doc.setTextColor(82,82,91);
-      doc.text(center.toUpperCase() + "  ·  INFORME PSICOMÉTRICO CBI-19", 18, 22);
-      doc.setFontSize(16); doc.setTextColor(17,24,39);
-      doc.text("Informe de Desgaste Ocupacional (Burnout CBI-19)", 18, 30);
-      doc.setFont("helvetica","normal"); doc.setFontSize(9.5); doc.setTextColor(71,85,105);
-      doc.text("Referencia: " + evalr + "  |  Fecha: " + new Date().toLocaleDateString("es-ES") + "  |  Manual BIVEC-MT-04 v1.0", 18, 36);
-      doc.setLineWidth(0.3); doc.setDrawColor(209,213,219); doc.line(18, 39, 192, 39);
+      doc.setDrawColor(17,24,39); doc.setLineWidth(0.8); doc.line(18, 16, 192, 16);
+      doc.setFont("helvetica","bold"); doc.setFontSize(8.5); doc.setTextColor(82,82,91);
+      doc.text(pdfSafe(center.toUpperCase() + "  |  INFORME PSICOMÉTRICO CBI-19"), 18, 22);
+      doc.setFontSize(15.5); doc.setTextColor(17,24,39);
+      doc.text("Informe de Desgaste Ocupacional (Burnout CBI-19)", 18, 29.5);
+      doc.setFont("helvetica","normal"); doc.setFontSize(8.8); doc.setTextColor(55,65,81);
+      var regLabelPdf = (window.BivecCbiV2 && window.BivecCbiV2.REGISTERS[ST.register]) ? window.BivecCbiV2.REGISTERS[ST.register].label : "Tú (Molinero Ruiz, 2013)";
+      var metaPdf = "Referencia: " + evalr + "  |  Fecha: " + new Date().toLocaleDateString("es-ES") + "  |  Registro: " + regLabelPdf + "  |  BIVEC-MT-04 v2.0";
+      if(ST.sgicObj && ST.sgicObj.sgic_hash) metaPdf += "  |  SGIC: " + ST.sgicObj.sgic_hash;
+      if(ST.orgContext && (ST.orgContext.area || ST.orgContext.sede || ST.orgContext.tenure)){
+        var oc = [];
+        if(ST.orgContext.area) oc.push("Área: " + ST.orgContext.area);
+        if(ST.orgContext.sede) oc.push("Modalidad: " + ST.orgContext.sede);
+        if(ST.orgContext.tenure) oc.push("Antigüedad: " + ST.orgContext.tenure);
+        metaPdf += "  |  " + oc.join(" | ");
+      }
+      var metaLines = doc.splitTextToSize(pdfSafe(metaPdf), 174);
+      doc.text(metaLines, 18, 34.5);
+      var ruleY = 34.5 + metaLines.length * 4.1 + 1.5;
+      doc.setLineWidth(0.35); doc.setDrawColor(209,213,219); doc.line(18, ruleY, 192, ruleY);
 
-      // Summary Table
-      var y = 47;
+      var y = ruleY + 6.5;
+      if(r.qualityFlags && r.qualityFlags.length){
+        var qLines = doc.splitTextToSize(pdfSafe("AVISO DE CALIDAD DEL PROTOCOLO: " + r.qualityFlags.join(" | ") + ". Interpretar con cautela o reaplicar con pausa."), 166);
+        var qH = qLines.length * 4.4 + 6;
+        doc.setFillColor(248,249,250); doc.setDrawColor(17,24,39);
+        doc.rect(18, y-3.5, 174, qH, "F");
+        doc.setLineWidth(1.2); doc.line(18, y-3.5, 18, y-3.5+qH);
+        doc.setFont("helvetica","bold"); doc.setFontSize(8.5); doc.setTextColor(17,24,39);
+        doc.text(qLines, 22, y+1.5);
+        y += qH + 4;
+      }
+
+      // Summary Table (Booktabs monochrome, wrapped cells, zero overlap)
       doc.setFont("helvetica","bold"); doc.setFontSize(10); doc.setTextColor(17,24,39);
-      doc.text("1. Puntuaciones por subescala independiente (métrica 0 a 100 · sin puntaje global)", 18, y);
-      y += 6;
+      doc.text("1. Puntuaciones por subescala independiente (escala 0 a 100 | sin suma global)", 18, y);
+      y += 5.5;
+      doc.setDrawColor(17,24,39); doc.setLineWidth(0.6); doc.line(18, y, 192, y);
+      y += 5;
+      var colX = [19, 88, 111, 134];
+      var colW = [66, 21, 21, 57];
       var tbl = [
-        ["Subescala", "Válidos", "Media (0-100)", "Nivel (Borritz / Creedy)"],
-        ["PB · Desgaste Personal", r.PB.answered + " / 6", fmt1(r.PB.score), r.PB.band.lbl],
-        ["WB · Desgaste Laboral (wb7 inv.)", r.WB.answered + " / 7", fmt1(r.WB.score), r.WB.band.lbl],
-        ["CB · Desgaste Clientes (" + ST.targetNoun + ")", r.CB.omitted ? "Omitida" : (r.CB.answered + " / 6"), r.CB.omitted ? "N/A" : fmt1(r.CB.score), r.CB.band.lbl]
+        ["Subescala", "Válidos", "Media", "Nivel (Borritz / Creedy)"],
+        ["PB - Desgaste Personal", r.PB.answered + " / 6", fmt1(r.PB.score), pdfSafe(r.PB.band.lbl)],
+        ["WB - Desgaste Laboral (wb7 inv.)", r.WB.answered + " / 7", fmt1(r.WB.score), pdfSafe(r.WB.band.lbl)],
+        ["CB - Clientes (" + ST.targetNoun + ")", r.CB.omitted ? "Omitida" : (r.CB.answered + " / 6"), r.CB.omitted ? "N/A" : fmt1(r.CB.score), pdfSafe(r.CB.band.lbl)]
       ];
       tbl.forEach(function(row, ri){
         doc.setFont("helvetica", ri===0 ? "bold" : "normal");
-        doc.setFontSize(9);
-        if(ri===0){ doc.setFillColor(243,244,246); doc.rect(18, y-4.5, 174, 7, "F"); }
-        doc.text(row[0], 20, y); doc.text(row[1], 92, y); doc.text(row[2], 116, y); doc.text(row[3], 142, y);
-        y += 7;
+        doc.setFontSize(8.6); doc.setTextColor(17,24,39);
+        var wrapped = row.map(function(cell, ci){ return doc.splitTextToSize(pdfSafe(cell), colW[ci]); });
+        var maxLines = Math.max.apply(null, wrapped.map(function(w){ return w.length; }));
+        var rowH = maxLines * 4.2 + 3.2;
+        if(ri===0){ doc.setFillColor(248,249,250); doc.rect(18, y-4.2, 174, rowH, "F"); }
+        wrapped.forEach(function(lines, ci){ doc.text(lines, colX[ci], y); });
+        y += rowH;
+        doc.setDrawColor(ri===0 ? 17 : 209, ri===0 ? 24 : 213, ri===0 ? 39 : 219);
+        doc.setLineWidth(ri===0 ? 0.45 : 0.25);
+        doc.line(18, y-3.6, 192, y-3.6);
       });
-      doc.line(18, y-3, 192, y-3);
+      doc.setDrawColor(17,24,39); doc.setLineWidth(0.6); doc.line(18, y-3.6, 192, y-3.6);
 
       // Chart Image
-      y += 5;
-      doc.setFont("helvetica","bold"); doc.setFontSize(10);
-      doc.text("2. Perfil gráfico (líneas de corte: riesgo >= 50 y prioridad >= 75)", 18, y);
+      y += 4;
+      doc.setFont("helvetica","bold"); doc.setFontSize(10); doc.setTextColor(17,24,39);
+      doc.text("2. Perfil gráfico (umbrales: riesgo >= 50 y prioridad >= 75)", 18, y);
       var imgData = document.getElementById("cbiChart").toDataURL("image/png");
       doc.addImage(imgData, "PNG", 18, y + 3, 174, 53);
-      y += 62;
+      y += 61;
 
       if(r.alertPB75){
-        doc.setFillColor(255,247,237); doc.setDrawColor(194,65,12);
-        doc.rect(18, y, 174, 18, "FD");
-        doc.setFont("helvetica","bold"); doc.setFontSize(9.5); doc.setTextColor(154,52,18);
-        doc.text("Aviso preventivo (PB >= 75): Alta convergencia con síntomas depresivos/ansiosos.", 22, y+6);
-        doc.setFont("helvetica","normal"); doc.setFontSize(8.8);
-        doc.text("Se recomienda valoración profesional voluntaria y tamizaje PHQ-9/GAD-7 (somosbivec.com/test-phq-gad-es/).", 22, y+12.5);
-        y += 24;
+        var hl = ST.lastHelpline;
+        var hlTxt = hl
+          ? ("Línea gratuita en " + hl.c + ": " + hl.n + " - Tel. " + hl.p + " | Emergencias: " + hl.e + " (" + hl.s + ").")
+          : "Directorio gratuito internacional: https://findahelpline.com/ | Emergencias locales: 911 / 112.";
+        var sLines1 = doc.splitTextToSize(pdfSafe("AVISO PREVENTIVO DE CUIDADO EMOCIONAL (PB >= 75): El desgaste personal elevado converge con síntomas depresivos/ansiosos. Se recomienda valoración profesional voluntaria y tamizaje PHQ-9/GAD-7 (somosbivec.com/test-phq-gad-es/)."), 166);
+        var sLines2 = doc.splitTextToSize(pdfSafe(hlTxt), 166);
+        var boxH = (sLines1.length + sLines2.length) * 4.3 + 8;
+        doc.setFillColor(248,249,250); doc.setDrawColor(17,24,39);
+        doc.rect(18, y, 174, boxH, "F");
+        doc.setLineWidth(1.4); doc.line(18, y, 18, y + boxH);
+        doc.setFont("helvetica","bold"); doc.setFontSize(8.6); doc.setTextColor(17,24,39);
+        doc.text(sLines1, 22, y + 5);
+        doc.setFont("helvetica","normal"); doc.setFontSize(8.4); doc.setTextColor(55,65,81);
+        doc.text(sLines2, 22, y + 5 + sLines1.length * 4.3 + 1.5);
+        y += boxH + 5;
       }
 
+      var secPdf = 3;
+      if(ST.includeJdr && Object.keys(ST.jdrAnswers || {}).length && window.BivecCbiV2){
+        if(y > 225){ doc.addPage(); y = 22; }
+        doc.setTextColor(17,24,39); doc.setFont("helvetica","bold"); doc.setFontSize(10);
+        doc.text(pdfSafe((secPdf++) + ". Drivers causales JD-R (indicadores operativos de 1 ítem | escala 1 a 5)"), 18, y);
+        y += 5;
+        doc.setFont("helvetica","normal"); doc.setFontSize(8.3); doc.setTextColor(55,65,81);
+        window.BivecCbiV2.JDR_DRIVERS.forEach(function(d){
+          var v = ST.jdrAnswers[d.id];
+          var lbl = v == null ? "Omitido" : (v + "/5 (" + (v <= 2 ? "Prioridad de ajuste" : (v === 3 ? "Intermedio" : "Factor protector")) + ")");
+          doc.text(pdfSafe("- " + d.shortLabel + ": " + lbl), 20, y);
+          y += 4.3;
+        });
+        y += 3;
+      }
+
+      if(y > 245){ doc.addPage(); y = 22; }
       doc.setTextColor(17,24,39); doc.setFont("helvetica","bold"); doc.setFontSize(10);
-      doc.text("3. Reglas interpretativas y referencias primarias", 18, y);
-      y += 6;
-      doc.setFont("helvetica","normal"); doc.setFontSize(8.7); doc.setTextColor(55,65,81);
+      doc.text((secPdf++) + ". Reglas interpretativas y referencias primarias", 18, y);
+      y += 5.5;
+      doc.setFont("helvetica","normal"); doc.setFontSize(8.5); doc.setTextColor(55,65,81);
       var notes = [
-        "• Umbrales: 0-49,9 Bajo | 50-74,9 Moderado (riesgo predictivo Borritz et al., 2006) | 75-99,9 Alto | 100 Severo (Creedy et al., 2017).",
-        "• Seguimiento: >= 5,0 pts indican cambio relevante en equipos (MID); a nivel individual se requieren +/-16,3 pts (PB) o +/-19,5 pts (WB) (RCI 95 %).",
-        "• Alcance: El burnout es un fenómeno ocupacional (CIE-11 QD85), no un diagnóstico psiquiátrico ni sustituye normativa estatal obligatoria.",
-        "• Cita: Kristensen et al. (2005, Work & Stress); Molinero Ruiz et al. (2013, Rev. Esp. Salud Pública); BIVEC-MT-04 v1.0 (somosbivec.com/burnout-laboral/)."
+        "- Umbrales: 0-49,9 Bajo | 50,0-74,9 Moderado (riesgo predictivo Borritz et al., 2006b) | 75,0-99,9 Alto | 100,0 Severo (Creedy et al., 2017).",
+        "- Seguimiento: >= 5,0 pts indican cambio relevante en equipos (MID); a nivel individual se requieren +/-16,3 pts (PB) o +/-19,5 pts (WB) (RCI 95 %).",
+        "- Alcance: El burnout es un fenómeno ocupacional (CIE-11 QD85), no un diagnóstico psiquiátrico ni sustituye normativa estatal obligatoria.",
+        "- Referencias: Kristensen et al. (2005, Work & Stress); Molinero Ruiz et al. (2013, Rev. Esp. Salud Pública); Manual BIVEC-MT-04 v2.0 (somosbivec.com/burnout-laboral/)."
       ];
       notes.forEach(function(ln){
-        var split = doc.splitTextToSize(ln, 174);
+        var split = doc.splitTextToSize(pdfSafe(ln), 174);
         doc.text(split, 18, y);
-        y += split.length * 4.6 + 1.5;
+        y += split.length * 4.4 + 1.2;
       });
       doc.save("Informe_Burnout_CBI19_BIVEC.pdf");
-      st.textContent = "✓ Informe PDF A4 descargado.";
+      st.textContent = "Informe PDF A4 descargado correctamente.";
     } catch(e){ st.textContent = "No se pudo generar el PDF (verifica tu conexión)."; }
   };
 
@@ -1079,12 +1448,13 @@
       if(typeof XLSX === "undefined") await loadCdn("https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js");
       var r = ST.lastRes;
       var wb = XLSX.utils.book_new();
+      var qFlagTxt = (r.qualityFlags && r.qualityFlags.length) ? r.qualityFlags.join(" | ") : "OK";
       var s1 = XLSX.utils.aoa_to_sheet([
-        ["BIVEC Open Lab · Resultados Burnout Laboral CBI-19 (BIVEC-MT-04 v1.0)"],
-        ["Subescala","Respondidos","Media_0_100","Nivel","Alerta_PB75"],
-        ["PB · Desgaste Personal", r.PB.answered+"/6", r.PB.score===null?"NA":r.PB.score, r.PB.band.lbl, r.alertPB75?1:0],
-        ["WB · Desgaste Laboral", r.WB.answered+"/7", r.WB.score===null?"NA":r.WB.score, r.WB.band.lbl, ""],
-        ["CB · Desgaste Clientes", r.CB.omitted?"Omitida":(r.CB.answered+"/6"), r.CB.score===null?"NA":r.CB.score, r.CB.band.lbl, ""]
+        ["BIVEC Open Lab · Resultados Burnout Laboral CBI-19 (BIVEC-MT-04 v2.0)"],
+        ["Subescala","Respondidos","Media_0_100","Nivel","Alerta_PB75","Alerta_Calidad_Paradata"],
+        ["PB · Desgaste Personal", r.PB.answered+"/6", r.PB.score===null?"NA":r.PB.score, r.PB.band.lbl, r.alertPB75?1:0, qFlagTxt],
+        ["WB · Desgaste Laboral", r.WB.answered+"/7", r.WB.score===null?"NA":r.WB.score, r.WB.band.lbl, "", qFlagTxt],
+        ["CB · Desgaste Clientes", r.CB.omitted?"Omitida":(r.CB.answered+"/6"), r.CB.score===null?"NA":r.CB.score, r.CB.band.lbl, "", qFlagTxt]
       ]);
       var s2Rows = [["N","ID","Subescala","Anclaje","Invertido","Respuesta_0_4","Puntaje_0_100","Reactivo"]];
       ITEMS_BASE.forEach(function(it, idx){
@@ -1096,16 +1466,333 @@
       var s3 = XLSX.utils.aoa_to_sheet([
         ["Cohorte publicada (referencia, no baremo nacional)","N","PB_M","PB_DE","WB_M","WB_DE","CB_M","Fuente"],
         ["Dinamarca PUMA",1914,35.9,16.5,33.0,17.7,30.9,"Kristensen et al. (2005)"],
-        ["España Multisector",377,32.2,18.6,29.4,17.1,34.5,"Molinero Ruiz et al. (2013)"],
+        ["España Multisector (377 de 479)",377,32.2,18.6,29.4,17.1,34.5,"Molinero Ruiz et al. (2013)"],
         ["Perú PUCP",160,29.7,14.8,27.8,16.1,16.1,"Hernández Breña et al. (2022)"]
       ]);
       XLSX.utils.book_append_sheet(wb, s1, "Resumen_CBI19");
       XLSX.utils.book_append_sheet(wb, s2, "Respuestas_19_Items");
       XLSX.utils.book_append_sheet(wb, s3, "Referencia_Cohortes");
+      var s4Rows = [
+        ["Campo","Valor"],
+        ["Registro_Linguistico", ST.register || "tu"],
+        ["SGIC_Hash_0PII", (ST.sgicObj && ST.sgicObj.sgic_hash) ? ST.sgicObj.sgic_hash : "NA"],
+        ["SGIC_LOO_Hashes", (ST.sgicObj && ST.sgicObj.sgic_loo) ? ST.sgicObj.sgic_loo.join("|") : "NA"],
+        ["Area_Organizacional", (ST.orgContext && ST.orgContext.area) || ""],
+        ["Modalidad_Sede", (ST.orgContext && ST.orgContext.sede) || ""],
+        ["Antiguedad", (ST.orgContext && ST.orgContext.tenure) || ""]
+      ];
+      if(ST.includeJdr && window.BivecCbiV2){
+        window.BivecCbiV2.JDR_DRIVERS.forEach(function(d){
+          var v = ST.jdrAnswers[d.id];
+          s4Rows.push([d.id + " (" + d.shortLabel + ")", v == null ? "NA" : v]);
+        });
+      }
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(s4Rows), "Contexto_SGIC_JDR");
       XLSX.writeFile(wb, "Resultados_Burnout_CBI19_BIVEC.xlsx");
-      st.textContent = "✓ Excel de 3 hojas descargado.";
+      st.textContent = "✓ Excel de 4 hojas descargado (incluye registro, SGIC y drivers JD-R).";
     } catch(e){ st.textContent = "No se pudo generar el Excel."; }
   };
+
+  // =========================================================================
+  // PHASE 2A: REGISTER SELECTOR, 6 JD-R DRIVERS, SGIC 0-PII, DOCX & B2B SUITE
+  // =========================================================================
+  ST.register = "tu";
+  ST.includeJdr = false;
+  ST.jdrAnswers = {};
+  ST.sgicObj = null;
+  ST.b2bAnalysis = null;
+
+  window.switchCbiAppTab = function(tab){
+    var isB2B = tab === "b2b";
+    setProg(0);
+    document.getElementById("tabModeInd").classList.toggle("active", !isB2B);
+    document.getElementById("tabModeInd").setAttribute("aria-selected", String(!isB2B));
+    document.getElementById("tabModeB2B").classList.toggle("active", isB2B);
+    document.getElementById("tabModeB2B").setAttribute("aria-selected", String(isB2B));
+    document.getElementById("cbiMain").classList.toggle("wide-b2b", isB2B);
+    ["scrIntro","scrRun","scrFinish","scrResult","scrTeamB2B"].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) el.classList.toggle("active", isB2B ? (id === "scrTeamB2B") : (id === "scrIntro"));
+    });
+    if(isB2B && !ST.b2bAnalysis){
+      if(window.BivecCbiV2) loadB2bDemo();
+      else { var sm = document.getElementById("b2bStatusMsg"); if(sm) sm.textContent = "El módulo B2B no cargó; recarga la página."; }
+    }
+    window.scrollTo({top:0, behavior:"instant"});
+  };
+
+  window.pickRegister = function(regCode, btn){
+    ST.register = regCode || "tu";
+    document.querySelectorAll(".reg-btn").forEach(function(b){ b.classList.toggle("active", b.dataset.reg === ST.register); });
+    var regMeta = window.BivecCbiV2 && window.BivecCbiV2.REGISTERS[ST.register];
+    var noteEl = document.getElementById("regItcNote");
+    if(noteEl && regMeta) noteEl.textContent = regMeta.itcNote;
+  };
+
+  // Patch startTest to apply selected Spanish register & render JD-R optional block on finish
+  var _origStartTest = window.startTest;
+  window.startTest = function(){
+    ST.includeJdr = Boolean(document.getElementById("chkIncludeJdr") && document.getElementById("chkIncludeJdr").checked);
+    ST.jdrAnswers = {};
+    var regMap = window.BivecCbiV2 && window.BivecCbiV2.REGISTERS[ST.register];
+    if(regMap && regMap.items){
+      ITEMS_BASE.forEach(function(it){ if(regMap.items[it.id]) it.t = regMap.items[it.id]; });
+    }
+    var jWrap = document.getElementById("jdrFinishWrap");
+    var jHost = document.getElementById("jdrQuestionsHost");
+    if(jWrap && jHost && window.BivecCbiV2){
+      jWrap.style.display = ST.includeJdr ? "block" : "none";
+      if(ST.includeJdr){
+        var labels5 = ["Muy desac.", "Desac.", "Neutral", "De ac.", "Muy de ac."];
+        jHost.innerHTML = window.BivecCbiV2.JDR_DRIVERS.map(function(d, idx){
+          return '<div class="jdr-item-row"><div style="font-size:.83rem;font-weight:600;color:#0F172A;">' + (idx+1) + '. ' + d.text + '</div>'
+            + '<div class="jdr-scale-legend">1 = Muy en desacuerdo · 5 = Muy de acuerdo</div>'
+            + '<div class="jdr-scale-5">'
+            + labels5.map(function(lb, vi){
+                var num = vi + 1;
+                return '<button type="button" class="jdr-opt" data-jdr="'+d.id+'" data-v="'+num+'" aria-label="'+num+' '+lb+'" onclick="pickJdr(this.dataset.jdr,'+num+',this)">' + num + '<span class="jdr-lbl-txt"> · ' + lb + '</span></button>';
+              }).join("")
+            + '</div></div>';
+        }).join("");
+      }
+    }
+    _origStartTest();
+  };
+
+  window.pickJdr = function(id, v, btn){
+    ST.jdrAnswers[id] = v;
+    document.querySelectorAll('.jdr-opt[data-jdr="'+id+'"]').forEach(function(b){ b.classList.toggle("active", Number(b.dataset.v) === v); });
+  };
+
+  window.refreshSgicPreview = async function(){
+    if(!window.BivecCbiV2) return;
+    var m = ((document.getElementById("sgicMes")||{}).value || "").trim();
+    var d = ((document.getElementById("sgicDia")||{}).value || "").trim();
+    var ma = ((document.getElementById("sgicMadre")||{}).value || "").trim();
+    var h = ((document.getElementById("sgicHerm")||{}).value || "").trim();
+    var ci = ((document.getElementById("sgicCiudad")||{}).value || "").trim();
+    var out = document.getElementById("sgicPreviewHash");
+    var filled = [m, d, ma, h, ci].filter(Boolean).length;
+    if(filled === 0){ ST.sgicObj = null; if(out) out.textContent = "Sin generar"; return; }
+    if(filled < 3){ ST.sgicObj = null; if(out) out.textContent = "Completa ≥ 3 de 5 campos"; return; }
+    ST.sgicObj = await window.BivecCbiV2.buildSgicHashes({birthMonth:m, birthDay:d, mother2:ma, olderSibs:h, city2:ci}, ST.studyCode || "BIVEC2026");
+    if(out) out.textContent = ST.sgicObj.sgic_hash;
+  };
+
+  window.downloadCbiDocx = function(){
+    var st = document.getElementById("expStatus");
+    if(!ST.lastRes) return;
+    if(!window.BivecCbiV2){ if(st) st.textContent = "No se pudo cargar el generador Word (.docx); recarga la página."; return; }
+    var regMeta = window.BivecCbiV2.REGISTERS[ST.register];
+    window.BivecCbiV2.downloadIndividualCbiDocx({
+      res: ST.lastRes,
+      center: (document.getElementById("repCenter")||{}).value || "BIVEC Open Lab",
+      evaluator: (document.getElementById("repEval")||{}).value || "Evaluación anónima (0 PII)",
+      targetNoun: ST.targetNoun,
+      registerLabel: regMeta ? regMeta.label : "Tú (Molinero Ruiz, 2013)",
+      sgicHash: (ST.sgicObj && ST.sgicObj.sgic_hash) ? ST.sgicObj.sgic_hash : null,
+      orgContext: ST.orgContext || null,
+      chartCanvas: document.getElementById("cbiChart"),
+      jdrAnswers: ST.includeJdr ? ST.jdrAnswers : null,
+      helpline: ST.lastHelpline
+    });
+    if(st) st.textContent = "Informe editable Word (.docx) descargado correctamente.";
+  };
+
+  // B2B Executive Team Dashboard Rendering
+  window.renderB2bRegulatoryNote = function(){
+    if(!window.BivecCbiV2) return;
+    var sel = document.getElementById("b2bRegCountry");
+    var code = sel ? sel.value : "INT";
+    var reg = window.BivecCbiV2.REGULATORY_BRIDGES[code] || window.BivecCbiV2.REGULATORY_BRIDGES.INT;
+    var el = document.getElementById("b2bRegNoteTxt");
+    if(el) el.innerHTML = "<strong>" + window.BivecCbiV2.esc(reg.country) + " (" + window.BivecCbiV2.esc(reg.law) + "):</strong> " + window.BivecCbiV2.esc(reg.clause);
+  };
+
+  function renderB2bDashboard(analysis){
+    ST.b2bAnalysis = analysis;
+    var V2 = window.BivecCbiV2;
+    document.getElementById("b2bDashboardHost").style.display = "block";
+    renderB2bRegulatoryNote();
+
+    var ov = analysis.overall;
+    var lockEl = document.getElementById("b2bPrivacyLock");
+    var duty = document.getElementById("b2bDutyBanner");
+    var hmCard = document.getElementById("b2bHeatmapCard");
+    var parCard = document.getElementById("b2bParetoCard");
+    var lCard = document.getElementById("b2bLongitCard");
+    var actCard = document.getElementById("b2bActionCard");
+
+    if(ov.suppressed){
+      document.getElementById("btnB2bDocx").disabled = true;
+      duty.classList.remove("show");
+      lockEl.classList.add("show");
+      lockEl.innerHTML = "<strong>Protección estricta de privacidad k ≥ " + analysis.kThreshold + " activa:</strong> la oleada " + V2.esc(ov.waveLabel) + " tiene menos de " + analysis.kThreshold + " protocolos válidos. Todas las medias, porcentajes por área, drivers JD-R y comparativas longitudinales se suprimen para impedir cualquier reidentificación individual.";
+      document.getElementById("b2bKpiBar").innerHTML =
+        '<div class="b2b-kpi-cell"><div class="bk-lbl">PB · Personal</div><div class="bk-val" style="font-size:1rem;">Protegido (&lt; 10)</div><div class="bk-sub">Privacidad 0 PII</div></div>'
+        + '<div class="b2b-kpi-cell"><div class="bk-lbl">WB · Laboral</div><div class="bk-val" style="font-size:1rem;">Protegido (&lt; 10)</div><div class="bk-sub">Privacidad 0 PII</div></div>'
+        + '<div class="b2b-kpi-cell"><div class="bk-lbl">CB · Clientes</div><div class="bk-val" style="font-size:1rem;">Protegido (&lt; 10)</div><div class="bk-sub">Privacidad 0 PII</div></div>'
+        + '<div class="b2b-kpi-cell"><div class="bk-lbl">Cobertura</div><div class="bk-val">&lt; ' + analysis.kThreshold + '</div><div class="bk-sub">Se requieren ≥ ' + analysis.kThreshold + ' válidos</div></div>';
+      hmCard.style.display = "none";
+      parCard.style.display = "none";
+      lCard.style.display = "none";
+      actCard.style.display = "none";
+      return;
+    }
+
+    lockEl.classList.remove("show");
+    document.getElementById("btnB2bDocx").disabled = false;
+    hmCard.style.display = "block";
+    actCard.style.display = "block";
+
+    if(ov.dutyOfCareTrigger){
+      duty.classList.add("show");
+      duty.innerHTML = "<strong>Protocolo Duty-of-Care activado (PB ≥ 75 supera el 15 %):</strong> " + V2.fmtPct(ov.pbGe75) + " de la plantilla válida se ubica en desgaste personal alto. Difundir canales gratuitos confidenciales a toda la organización (0 PII) y priorizar intervención en áreas críticas.";
+    } else {
+      duty.classList.remove("show");
+    }
+
+    var gapTxt = ov.attributionGap !== null ? ((ov.attributionGap > 0 ? "+" : "") + V2.fmt1(ov.attributionGap) + " pts") : "NA";
+    var pbValHtml = ov.pbSuppressed ? '<span style="font-size:1rem;">Protegido (&lt; 10)</span>' : V2.fmt1(ov.pbMean);
+    var wbValHtml = ov.wbSuppressed ? '<span style="font-size:1rem;">Protegido (&lt; 10)</span>' : V2.fmt1(ov.wbMean);
+    var cbValHtml = ov.cbSuppressed ? '<span style="font-size:1rem;">Protegido (&lt; 10)</span>' : (ov.cbMean !== null ? V2.fmt1(ov.cbMean) : "N/A");
+    var cbSubHtml = ov.cbSuppressed ? "Privacidad 0 PII activa" : (ov.cbN >= analysis.kThreshold ? ("n = " + ov.cbN + " · ≥ 50: " + V2.fmtPct(ov.cbGe50)) : "Sin puestos con atención directa");
+
+    document.getElementById("b2bKpiBar").innerHTML =
+      '<div class="b2b-kpi-cell"><div class="bk-lbl">PB · Desgaste Personal</div><div class="bk-val">' + pbValHtml + '</div><div class="bk-sub">' + (ov.pbSuppressed ? 'Privacidad 0 PII' : ('≥ 50: ' + V2.fmtPct(ov.pbGe50) + ' · ≥ 75: ' + V2.fmtPct(ov.pbGe75))) + '</div></div>'
+      + '<div class="b2b-kpi-cell"><div class="bk-lbl">WB · Desgaste Laboral</div><div class="bk-val">' + wbValHtml + '</div><div class="bk-sub">' + (ov.wbSuppressed ? 'Privacidad 0 PII' : ('≥ 50: ' + V2.fmtPct(ov.wbGe50) + ' · WB−PB: ' + gapTxt + ' (' + V2.attributionLabel(ov.attributionGap) + ')')) + '</div></div>'
+      + '<div class="b2b-kpi-cell"><div class="bk-lbl">CB · Clientes / Usuarios</div><div class="bk-val">' + cbValHtml + '</div><div class="bk-sub">' + cbSubHtml + '</div></div>'
+      + '<div class="b2b-kpi-cell"><div class="bk-lbl">Cobertura y Validez</div><div class="bk-val">' + ov.n + ' / ' + ov.totalReceived + '</div><div class="bk-sub">' + ov.excludedQuality + ' excluidos por paradata · Oleada ' + V2.esc(ov.waveLabel) + '</div></div>';
+
+    var secIdx = 1;
+    document.getElementById("b2bHdrHeatmap").textContent = (secIdx++) + ". Mapa de Calor por Área (Supresión Primaria y Secundaria k ≥ " + analysis.kThreshold + ")";
+
+    function tile(v, sup){
+      if(sup) return '<span class="hm-sup-pill">Protegido (&lt; ' + analysis.kThreshold + ')</span>';
+      if(v === null || v === undefined) return '<span style="color:#64748B;">N/A</span>';
+      var cls = v >= 75 ? "hm-high" : (v >= 50 ? "hm-mod" : "hm-low");
+      var mk = v >= 75 ? "● " : (v >= 50 ? "◐ " : "○ ");
+      return '<span class="hm-tile ' + cls + '">' + mk + V2.fmt1(v) + '</span>';
+    }
+    var hmRowsHtml = analysis.areas.map(function(a){
+      if(a.suppressed){
+        var isSec = a.suppressionReason === "secondary";
+        var why = isSec ? "Supresión secundaria anti-resta · 0 PII" : ("Protegido · n &lt; " + analysis.kThreshold + " · 0 PII");
+        var nMask = isSec ? "Proteg." : ("&lt; " + analysis.kThreshold);
+        return '<tr><td><strong>' + V2.esc(a.name) + '</strong></td><td>' + nMask + '</td><td colspan="5" class="hm-sup-cell"><span class="hm-sup-pill">' + why + '</span></td></tr>';
+      }
+      var pr = V2.priorityTier(a);
+      var lpBadge = a.lowPrecision ? ' <span style="font-size:.7rem;color:#64748B;" title="Precisión estadística moderada (ISTAS-21: ideal n ≥ 25)">(n&lt;25)</span>' : '';
+      return '<tr><td><strong>' + V2.esc(a.name) + '</strong>' + lpBadge + '</td><td>' + a.n + '</td><td>' + tile(a.pbMean, a.pbSuppressed) + '</td><td>' + tile(a.wbMean, a.wbSuppressed) + '</td><td>' + tile(a.cbMean, a.cbSuppressed) + '</td><td>' + (a.wbSuppressed ? '<span class="hm-sup-pill">Proteg.</span>' : V2.fmtPct(a.wbGe50)) + '</td><td><strong>' + pr.label + '</strong></td></tr>';
+    }).join("");
+    if(analysis.suppressedRollup){
+      var sr = analysis.suppressedRollup;
+      hmRowsHtml += '<tr style="background:#F8FAFC;"><td><em>' + V2.esc(sr.name) + '</em></td><td>' + sr.n + '</td><td>' + tile(sr.pbMean, sr.pbSuppressed) + '</td><td>' + tile(sr.wbMean, sr.wbSuppressed) + '</td><td>' + tile(sr.cbMean, sr.cbSuppressed) + '</td><td>' + (sr.wbSuppressed ? '<span class="hm-sup-pill">Proteg.</span>' : V2.fmtPct(sr.wbGe50)) + '</td><td>Agregado seguro</td></tr>';
+    }
+    document.getElementById("b2bHeatmapHost").innerHTML = '<table><thead><tr><th>Área / Unidad</th><th>n</th><th>PB</th><th>WB</th><th>CB</th><th>% WB ≥ 50</th><th>Prioridad</th></tr></thead><tbody>' + hmRowsHtml + '</tbody></table>';
+
+    var hasJdrStats = Boolean(analysis.jdrStats && analysis.jdrStats.length);
+    if(hasJdrStats){
+      parCard.style.display = "block";
+      document.getElementById("b2bHdrPareto").textContent = (secIdx++) + ". Diagnóstico Causal: Pareto de 6 Factores JD-R";
+      document.getElementById("b2bParetoHost").innerHTML = V2.renderParetoSvg(analysis.jdrStats);
+    } else {
+      parCard.style.display = "none";
+    }
+
+    if(analysis.longitudinal && !analysis.longitudinal.suppressed){
+      var lg = analysis.longitudinal;
+      var w1 = lg.baseWaveLabel || "T1", w2 = lg.primaryWaveLabel || "T2";
+      lCard.style.display = "block";
+      document.getElementById("b2bHdrLongit").textContent = (secIdx++) + ". Seguimiento Longitudinal " + w1 + " → " + w2 + " (SGIC 0-PII · MID y RCI 95 %)";
+      document.getElementById("b2bLongitMeta").innerHTML = "Comparativa grupal " + V2.esc(w1) + " (<em>n</em> = " + lg.t1.n + ") frente a " + V2.esc(w2) + " (<em>n</em> = " + lg.t2.n + ") · <strong>" + lg.pairedCount + " pares anónimos SGIC</strong> (" + lg.pairedExactCount + " exactos + " + lg.pairedFuzzyCount + " LOO tolerante a 1 error) · MID grupal ≥ 5,0 pts.";
+      document.getElementById("b2bDumbbellHost").innerHTML = V2.renderDumbbellSvg(lg);
+      function midTxt(d){ return d===null?("N/A o &lt; " + analysis.kThreshold):(d<=-5?"Mejoría relevante (MID ≤ −5,0)":(d>=5?"Deterioro relevante (MID ≥ +5,0)":"Sin cambio relevante (|Δ| < 5,0)")); }
+      function mSdHtml(m, sd, sup){ return sup ? ('<span class="hm-sup-pill">Protegido (&lt; ' + analysis.kThreshold + ')</span>') : (m !== null ? (V2.fmt1(m) + ' ± ' + V2.fmt1(sd)) : 'N/A'); }
+      document.getElementById("b2bLongitTblHost").innerHTML = '<table><thead><tr><th>Subescala</th><th>' + V2.esc(w1) + ' (M ± DE)</th><th>' + V2.esc(w2) + ' (M ± DE)</th><th>Δ (' + V2.esc(w2) + ' − ' + V2.esc(w1) + ')</th><th>Lectura MID (≥ 5,0 pts)</th></tr></thead><tbody>'
+        + '<tr><td><strong>PB · Personal</strong></td><td>' + mSdHtml(lg.t1.pbMean, lg.t1.pbSd, lg.t1.pbSuppressed) + '</td><td>' + mSdHtml(lg.t2.pbMean, lg.t2.pbSd, lg.t2.pbSuppressed) + '</td><td><strong>' + (lg.deltaPB!==null?((lg.deltaPB>0?"+":"") + V2.fmt1(lg.deltaPB)):"N/A") + '</strong></td><td>' + midTxt(lg.deltaPB) + '</td></tr>'
+        + '<tr><td><strong>WB · Laboral</strong></td><td>' + mSdHtml(lg.t1.wbMean, lg.t1.wbSd, lg.t1.wbSuppressed) + '</td><td>' + mSdHtml(lg.t2.wbMean, lg.t2.wbSd, lg.t2.wbSuppressed) + '</td><td><strong>' + (lg.deltaWB!==null?((lg.deltaWB>0?"+":"") + V2.fmt1(lg.deltaWB)):"N/A") + '</strong></td><td>' + midTxt(lg.deltaWB) + '</td></tr>'
+        + '<tr><td><strong>CB · Clientes</strong></td><td>' + mSdHtml(lg.t1.cbMean, lg.t1.cbSd, lg.t1.cbSuppressed) + '</td><td>' + mSdHtml(lg.t2.cbMean, lg.t2.cbSd, lg.t2.cbSuppressed) + '</td><td><strong>' + (lg.deltaCB!==null?((lg.deltaCB>0?"+":"") + V2.fmt1(lg.deltaCB)):"N/A") + '</strong></td><td>' + midTxt(lg.deltaCB) + '</td></tr>'
+        + '</tbody></table>';
+      var rciBox = document.getElementById("b2bRciBox");
+      var rciLines = [];
+      if(lg.rciPB && !lg.rciPB.suppressed && lg.rciPB.nPairs >= analysis.kThreshold){
+        rciLines.push("<strong>PB (RCI ±16,3 pts · n = " + lg.rciPB.nPairs + "):</strong> " + lg.rciPB.improved + " mejoría fiable · " + lg.rciPB.unchanged + " estables · " + lg.rciPB.worsened + " deterioro fiable (d<sub>z</sub> = " + (lg.rciPB.dz != null ? String(lg.rciPB.dz).replace(".", ",") : "NA") + ")");
+      }
+      if(lg.rciWB && !lg.rciWB.suppressed && lg.rciWB.nPairs >= analysis.kThreshold){
+        rciLines.push("<strong>WB (RCI ±19,5 pts · n = " + lg.rciWB.nPairs + "):</strong> " + lg.rciWB.improved + " mejoría fiable · " + lg.rciWB.unchanged + " estables · " + lg.rciWB.worsened + " deterioro fiable (d<sub>z</sub> = " + (lg.rciWB.dz != null ? String(lg.rciWB.dz).replace(".", ",") : "NA") + ")");
+      }
+      if(rciLines.length){
+        rciBox.innerHTML = "<strong>Cambio individual fiable pareado (Jacobson &amp; Truax, 1991 · 0 PII):</strong><br />" + rciLines.join("<br />");
+        rciBox.style.display = "block";
+      } else {
+        rciBox.style.display = "none";
+      }
+    } else {
+      lCard.style.display = "none";
+    }
+
+    document.getElementById("b2bHdrAction").textContent = (secIdx++) + ". Matriz de Acción Organizacional 30-60-90 Días (ISO 45003:2021)";
+    document.getElementById("b2bActionSub").textContent = hasJdrStats
+      ? "Generada automáticamente según los 3 drivers Pareto más críticos de tu organización (rediseño estructural del trabajo, no paliativos individuales)."
+      : "La base cargada no incluyó indicadores JD-R con al menos 10 protocolos válidos; se muestran los 3 dominios base recomendados por ISO 45003:2021.";
+    var top3 = hasJdrStats ? analysis.jdrStats.slice(0, 3) : V2.JDR_DRIVERS.slice(0, 3);
+    var actRows = [];
+    top3.forEach(function(d, i){
+      actRows.push('<tr><td><strong>0-30 días</strong></td><td>#' + (i+1) + ' ' + V2.esc(d.shortLabel) + '</td><td>' + V2.esc(d.plan30) + '</td><td>' + V2.esc(d.owner) + '</td><td>' + V2.esc(d.kpi) + '</td></tr>');
+      actRows.push('<tr><td><strong>31-60 días</strong></td><td>#' + (i+1) + ' ' + V2.esc(d.shortLabel) + '</td><td>' + V2.esc(d.plan60) + '</td><td>' + V2.esc(d.owner) + '</td><td>' + V2.esc(d.kpi) + '</td></tr>');
+    });
+    actRows.push('<tr><td><strong>61-90 días</strong></td><td>Re-pulso longitudinal</td><td>Aplicar pulso siguiente con emparejamiento SGIC 0-PII y verificar caída MID (≥ 5,0 pts) y RCI individual.</td><td>Talento Humano / SST</td><td>Participación ≥ 70 % y ΔWB ≤ −5,0 pts</td></tr>');
+    document.getElementById("b2bActionHost").innerHTML = '<table><thead><tr><th>Horizonte</th><th>Driver Pareto</th><th>Intervención estructural (ISO 45003)</th><th>Responsable</th><th>KPI verificable</th></tr></thead><tbody>' + actRows.join("") + '</tbody></table>';
+  }
+
+  window.loadB2bDemo = function(){
+    var sm = document.getElementById("b2bStatusMsg");
+    if(!window.BivecCbiV2){ if(sm) sm.textContent = "No se pudo cargar el módulo B2B; recarga la página."; return; }
+    var rows = window.BivecCbiV2.generateDemoRows();
+    var an = window.BivecCbiV2.analyzeTeamCohort(rows, 10);
+    renderB2bDashboard(an);
+    if(sm) sm.textContent = "Empresa demostrativa cargada (T1: 148 casos · T2: 136 casos · 6 áreas · supresión k ≥ 10 y LOO SGIC activos).";
+  };
+
+  window.handleB2bCsvUpload = function(inp){
+    var sm = document.getElementById("b2bStatusMsg");
+    if(!inp.files || !inp.files[0]) return;
+    if(!window.BivecCbiV2){ if(sm) sm.textContent = "No se pudo cargar el módulo B2B; recarga la página."; inp.value = ""; return; }
+    var rd = new FileReader();
+    rd.onload = function(){
+      var rows = window.BivecCbiV2.parseTeamCsv(rd.result, "T1");
+      inp.value = "";
+      if(!rows.length){ if(sm) sm.textContent = "No se detectaron filas válidas en el CSV."; return; }
+      var an = window.BivecCbiV2.analyzeTeamCohort(rows, 10);
+      renderB2bDashboard(an);
+      if(sm) sm.textContent = an.overall.suppressed
+        ? "CSV procesado localmente: menos de 10 protocolos válidos (supresión total k ≥ 10 activada)."
+        : ("CSV procesado localmente (0 bytes subidos): " + an.overall.n + " protocolos válidos en " + an.areas.length + " áreas.");
+    };
+    rd.readAsText(inp.files[0], "utf-8");
+  };
+
+  window.downloadB2bExecutiveDocx = function(){
+    var sm = document.getElementById("b2bStatusMsg");
+    if(!ST.b2bAnalysis || !window.BivecCbiV2){ if(sm) sm.textContent = "Carga una base con ≥ 10 protocolos válidos antes de descargar."; return; }
+    if(ST.b2bAnalysis.overall && ST.b2bAnalysis.overall.suppressed){ if(sm) sm.textContent = "Informe bloqueado: se requieren ≥ 10 protocolos válidos (privacidad 0 PII)."; return; }
+    window.BivecCbiV2.downloadExecutiveTeamDocx(ST.b2bAnalysis, {
+      orgName: (document.getElementById("b2bOrgName")||{}).value || "Organización Evaluada",
+      waveTitle: (document.getElementById("b2bWaveTitle")||{}).value || "Pulso Organizacional",
+      regCountry: (document.getElementById("b2bRegCountry")||{}).value || "INT"
+    });
+    if(sm) sm.textContent = "Informe Ejecutivo de Equipo (.docx) descargado con gráficos embebidos y trama de privacidad k ≥ 10.";
+  };
+
+  // Auto-open B2B Team Suite if ?vista=equipo or ?tab=equipo is in URL
+  window.addEventListener("DOMContentLoaded", function(){
+    try {
+      var sp2 = new URLSearchParams(location.search);
+      var vista = (sp2.get("vista") || sp2.get("tab") || "").toLowerCase();
+      if(vista === "equipo" || vista === "b2b" || vista === "empresa") switchCbiAppTab("b2b");
+    } catch(e){}
+  });
 })();
 </script>
 </body>

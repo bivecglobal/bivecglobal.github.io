@@ -44,7 +44,7 @@
     },
     {
       "@type": "WebApplication",
-      "name": "Calculadora de Confiabilidad KR-20 (Kuder-Richardson 20): BIVEC Open Lab",
+      "name": "Calculadora de Fiabilidad KR-20 (Kuder-Richardson 20): BIVEC Open Lab",
       "url": "https://somosbivec.com/herramientas/calculadora-kr20/",
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "Web",
@@ -101,7 +101,7 @@
           "name": "¿Cuál es el valor mínimo aceptable de KR-20 en una tesis?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "El estándar habitual es KR-20 ≥ 0,70 como mínimo aceptable y ≥ 0,80 como confiabilidad buena. En pruebas cortas de conocimiento (10–15 preguntas) valores entre 0,65 y 0,70 se revisan ítem por ítem."
+            "text": "El estándar habitual es KR-20 ≥ 0,70 como mínimo aceptable y ≥ 0,80 como fiabilidad buena. En pruebas cortas de conocimiento (10–15 preguntas) valores entre 0,65 y 0,70 se revisan ítem por ítem."
           }
         },
         {
@@ -309,7 +309,7 @@
         <div id="bvcDdTools" class="bvc-dd bvc-dd-wide" role="region" aria-label="Herramientas gratuitas">
           <div class="bvc-dd-col">
             <div class="bvc-dd-label">Calculadoras APA 7 gratis</div>
-            <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach, Omega y KR-20</strong><span>Confiabilidad + detección de ítems inversos</span></a>
+            <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach, Omega y KR-20</strong><span>Fiabilidad + detección de ítems inversos</span></a>
             <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/"><strong>Tamaño muestral (Cochran)</strong><span>Población finita/infinita + párrafo APA 7</span></a>
             <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken (IC 95 %)</strong><span>Validez por juicio de expertos + Word</span></a>
             <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk / K-S)</strong><span>Semáforo paramétrica vs. no paramétrica</span></a>
@@ -403,8 +403,8 @@
   <nav class="crumb" aria-label="Ruta de navegación">
     <a href="/">Inicio</a> <span>/</span> <a href="/herramientas/">Herramientas</a> <span>/</span> <span>Calculadora KR-20</span>
   </nav>
-  <div class="eyebrow">Confiabilidad Dicotómica · 0/1 o Sí/No · Word APA 7</div>
-  <h1>Calculadora de Confiabilidad KR-20 (Kuder-Richardson 20) desde Excel</h1>
+  <div class="eyebrow">Fiabilidad Dicotómica · 0/1 o Sí/No · Word APA 7</div>
+  <h1>Calculadora de Fiabilidad KR-20 (Kuder-Richardson 20) desde Excel</h1>
   <p class="lead">Pega tus respuestas de exámenes, listas de cotejo o encuestas Sí/No desde Excel y obtén KR-20, índice de dificultad por pregunta y tabla Word APA 7.</p>
   <div class="when-box"><div><strong>¿Cuándo usar esta calculadora?</strong> Úsala en lugar de Alfa de Cronbach cuando tus preguntas tienen solo 2 respuestas posibles: Correcto/Incorrecto (1/0), Sí/No o Verdadero/Falso (muy común en tesis de enfermería, medicina y educación).</div></div>
 
@@ -465,7 +465,7 @@
 
     <h3>Preguntas frecuentes</h3>
     <div class="faq-list">
-      <details><summary>¿Cuál es el valor mínimo aceptable de KR-20 en una tesis?</summary><div class="faq-a">El estándar habitual es KR-20 ≥ 0,70 como mínimo aceptable y ≥ 0,80 como confiabilidad buena. En pruebas cortas de conocimiento (10–15 preguntas) valores entre 0,65 y 0,70 se revisan ítem por ítem.</div></details>
+      <details><summary>¿Cuál es el valor mínimo aceptable de KR-20 en una tesis?</summary><div class="faq-a">El estándar habitual es KR-20 ≥ 0,70 como mínimo aceptable y ≥ 0,80 como fiabilidad buena. En pruebas cortas de conocimiento (10–15 preguntas) valores entre 0,65 y 0,70 se revisan ítem por ítem.</div></details>
       <details><summary>¿Puedo pegar respuestas escritas como Sí y No?</summary><div class="faq-a">Sí. Esta calculadora convierte automáticamente Sí/No, V/F y True/False a 1 y 0 localmente en tu navegador.</div></details>
       <details><summary>¿Por qué SPSS saca el mismo número en Alfa de Cronbach que en KR-20?</summary><div class="faq-a">Porque Alfa de Cronbach es la generalización matemática exacta de KR-20 para escalas de más de 2 opciones. En datos 0/1 el valor numérico es idéntico al cuarto decimal.</div></details>
       <details><summary>¿Qué diferencia hay entre KR-20 y KR-21?</summary><div class="faq-a">KR-20 usa la dificultad real (pⱼ) de cada pregunta y es siempre el coeficiente recomendado; KR-21 es una aproximación que asume que todas las preguntas tienen la misma dificultad.</div></details>
@@ -594,7 +594,7 @@
     var qual = res.kr20 >= 0.90 ? "excelente" : (res.kr20 >= 0.80 ? "buena" : (res.kr20 >= 0.70 ? "aceptable" : (res.kr20 >= 0.60 ? "cuestionable" : "baja")));
     var v = document.getElementById("verdict");
     v.className = "verdict " + (res.kr20 >= 0.70 ? "v-ok" : (res.kr20 >= 0.60 ? "v-warn" : "v-err"));
-    v.innerHTML = "<strong>Confiabilidad " + qual + " (KR-20 = " + S.fmt(res.kr20, 3) + "):</strong> "
+    v.innerHTML = "<strong>Fiabilidad " + qual + " (KR-20 = " + S.fmt(res.kr20, 3) + "):</strong> "
       + (res.kr20 >= 0.70 ? "Cumple el estándar mínimo universitario (≥ 0,70)." : "Por debajo de 0,70: revisa los ítems marcados en la tabla.")
       + (res.zeroVarItems.length ? " Alerta: varianza cero en " + S.escH(res.zeroVarItems.join(", ")) + "." : "");
     var tRows = res.items.map(function(it){
@@ -608,7 +608,7 @@
     }).join("");
     var apa = "La consistencia interna de los " + res.k + " ítems dicotómicos (n = " + res.n + ") se evaluó mediante el coeficiente de Kuder-Richardson 20, obteniéndose KR-20 = " + S.fmt(res.kr20, 3) + " (consistencia interna " + qual + "; dificultad promedio p = " + S.fmt(res.avgDifficulty, 2) + "; KR-21 = " + S.fmt(res.kr21, 3) + "). Calculado con BIVEC Open Lab (https://somosbivec.com/herramientas/calculadora-kr20/).";
     document.getElementById("apaOut").textContent = apa;
-    LAST = { filename: "BIVEC_Confiabilidad_KR20_APA7.docx", tableNumber: "Tabla 1", tableTitle: "Análisis de confiabilidad dicotómica KR-20 por ítem (n = " + res.n + ", KR-20 = " + S.fmt(res.kr20, 3) + ")", headers: ["Ítem", "Dificultad (p)", "p·q", "r ítem-total", "KR-20 si se quita", "Estado"], rows: tRows.map(function(o){return o.cells;}), note: "KR-20 = " + S.fmt(res.kr20, 3) + "; KR-21 = " + S.fmt(res.kr21, 3) + "; Σ p·q = " + S.fmt(res.sumPQ, 3) + ".", paragraphs: [apa], toolSlug: "calculadora-kr20" };
+    LAST = { filename: "BIVEC_Fiabilidad_KR20_APA7.docx", tableNumber: "Tabla 1", tableTitle: "Análisis de fiabilidad dicotómica KR-20 por ítem (n = " + res.n + ", KR-20 = " + S.fmt(res.kr20, 3) + ")", headers: ["Ítem", "Dificultad (p)", "p·q", "r ítem-total", "KR-20 si se quita", "Estado"], rows: tRows.map(function(o){return o.cells;}), note: "KR-20 = " + S.fmt(res.kr20, 3) + "; KR-21 = " + S.fmt(res.kr21, 3) + "; Σ p·q = " + S.fmt(res.sumPQ, 3) + ".", paragraphs: [apa], toolSlug: "calculadora-kr20" };
   };
   window.dlDocx = function(){ if(LAST && window.BivecDocxApa7){ window.BivecDocxApa7.downloadTableDocx(LAST); msg("✓ Word APA 7 descargado"); } };
   window.copyApa = function(btn){ var t=document.getElementById("apaOut").textContent; if(!t)return; if(window.BivecCopy) window.BivecCopy(t,btn,"✓ Copiado",function(ok){if(ok)msg("✓ Párrafo APA 7 copiado");}); };

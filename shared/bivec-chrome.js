@@ -81,8 +81,8 @@
       ddTools.innerHTML =
         '<div class="bvc-dd-col">'
         + '<div class="bvc-dd-label">Fiabilidad y validez (APA 7)</div>'
-        + '<a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega (ω)</strong><span>Confiabilidad + detección de ítems inversos</span></a>'
-        + '<a class="bvc-dd-a" href="/herramientas/calculadora-kr20/"><strong>KR-20 (ítems dicotómicos 0/1)</strong><span>Confiabilidad de pruebas Sí/No y exámenes</span></a>'
+        + '<a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega (ω)</strong><span>Fiabilidad + detección de ítems inversos</span></a>'
+        + '<a class="bvc-dd-a" href="/herramientas/calculadora-kr20/"><strong>KR-20 (ítems dicotómicos 0/1)</strong><span>Fiabilidad de pruebas Sí/No y exámenes</span></a>'
         + '<a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken (IC 95 %)</strong><span>Validez por juicio de expertos + Word</span></a>'
         + '<a class="bvc-dd-a" href="/herramientas/indice-de-lawshe-cvr/"><strong>Índice de Lawshe (CVR / Tristán)</strong><span>Validez de contenido por panel de jueces</span></a>'
         + '<a class="bvc-dd-a" href="/herramientas/ave-fiabilidad-compuesta/"><strong>AVE y Fiabilidad Compuesta (CR)</strong><span>Validez convergente y Fornell-Larcker (SEM)</span></a>'
@@ -472,7 +472,12 @@
     "CBI19_Calificador_Python.py": "cbi19-python-script",
     "CBI19_Clave_Correccion_v1.0.json": "cbi19-clave-json",
     "BIVEC_n8n_Pulso_Burnout_CBI19.json": "cbi19-n8n-json",
-    "BIVEC_Make_Pulso_Burnout_CBI19.json": "cbi19-make-json"
+    "BIVEC_Make_Pulso_Burnout_CBI19.json": "cbi19-make-json",
+    "Meta_Analisis_REGEMA_CBI19_Espanol_BIVEC_v1.5.pdf": "cbi19-regema-pdf",
+    "BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv": "cbi19-regema-csv",
+    "BIVEC_CBI19_REGEMA_metafor_v1.5.R": "cbi19-regema-r-script",
+    "CBI19_CFA_Invarianza_lavaan_v2.R": "cbi19-cfa-invarianza-r",
+    "BIVEC_CBI19_Plantilla_Pulso_B2B_T1_T2.csv": "cbi19-pulso-b2b-csv"
   };
 
   window.BivecTrackDownload = function (slugOrFile) {

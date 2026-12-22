@@ -1,0 +1,362 @@
+{
+  "schema_version": "2.0.0",
+  "updated_at": "2026-12-22",
+  "license_bivec_extensions": "CC BY 4.0 Internacional (ítems BIVEC-IP-30 beta y BF-ES-20 bajo CC0 1.0)",
+  "bivec_ip_30_beta": {
+    "instrument_id": "bivec-ip-30-beta-2.0",
+    "title_es": "Inventario Pan-Hispánico Abierto de Intereses Vocacionales (BIVEC-IP-30 v2.0-beta)",
+    "status": "calibration_beta",
+    "badge_es": "FASE DE CALIBRACIÓN · SIN BAREMOS EMPÍRICOS PROPIOS",
+    "borrowed_alphas": null,
+    "disclaimer_es": "Banco 100 % original de acceso abierto (CC BY 4.0 / ítems CC0 1.0) basado en la teoría hexagonal RIASEC de Holland para exploración vocacional contemporánea (2026) sin anacronismos. Actualmente en fase de validación psicométrica (AFE/AFC/TRI); NO hereda los coeficientes alfa de O*NET® Mini-IP. Para tesis de grado o estudios que exijan fiabilidad publicada previa, utiliza el Modo Estándar Validado O*NET® Mini-IP 30.",
+    "items": [
+      { "index": 1,  "area_code": "R", "area_key": "realistic",     "text_es": "Instalar y calibrar paneles solares o sistemas de energía renovable" },
+      { "index": 2,  "area_code": "I", "area_key": "investigative", "text_es": "Analizar bases de datos para descubrir patrones y tendencias ocultas" },
+      { "index": 3,  "area_code": "A", "area_key": "artistic",      "text_es": "Diseñar interfaces visuales y experiencias interactivas para aplicaciones" },
+      { "index": 4,  "area_code": "S", "area_key": "social",        "text_es": "Acompañar a adolescentes o adultos en orientación emocional y proyecto de vida" },
+      { "index": 5,  "area_code": "E", "area_key": "enterprising",  "text_es": "Lanzar un emprendimiento digital y conseguir los primeros clientes" },
+      { "index": 6,  "area_code": "C", "area_key": "conventional",  "text_es": "Auditar presupuestos, facturas y reportes financieros en sistemas ERP" },
+      { "index": 7,  "area_code": "R", "area_key": "realistic",     "text_es": "Programar y dar mantenimiento a robots industriales o drones técnicos" },
+      { "index": 8,  "area_code": "I", "area_key": "investigative", "text_es": "Investigar tratamientos clínicos o pruebas diagnósticas en laboratorio" },
+      { "index": 9,  "area_code": "A", "area_key": "artistic",      "text_es": "Producir piezas audiovisuales, animación 3D o guiones narrativos" },
+      { "index": 10, "area_code": "S", "area_key": "social",        "text_es": "Diseñar clases dinámicas para enseñar conceptos difíciles a otras personas" },
+      { "index": 11, "area_code": "E", "area_key": "enterprising",  "text_es": "Dirigir un equipo multidisciplinario para cumplir metas comerciales" },
+      { "index": 12, "area_code": "C", "area_key": "conventional",  "text_es": "Organizar inventarios, rutas y procesos logísticos en una cadena de suministro" },
+      { "index": 13, "area_code": "R", "area_key": "realistic",     "text_es": "Reparar equipos médicos, maquinaria de precisión o sistemas de climatización" },
+      { "index": 14, "area_code": "I", "area_key": "investigative", "text_es": "Evaluar vulnerabilidades de ciberseguridad y arquitectura de software" },
+      { "index": 15, "area_code": "A", "area_key": "artistic",      "text_es": "Proyectar espacios arquitectónicos sostenibles o diseño industrial de objetos" },
+      { "index": 16, "area_code": "S", "area_key": "social",        "text_es": "Brindar cuidados de salud preventiva, rehabilitación física o atención comunitaria" },
+      { "index": 17, "area_code": "E", "area_key": "enterprising",  "text_es": "Negociar acuerdos estratégicos, alianzas corporativas o contratos legales" },
+      { "index": 18, "area_code": "C", "area_key": "conventional",  "text_es": "Verificar el cumplimiento de normas técnicas ISO, auditorías y protocolos de calidad" },
+      { "index": 19, "area_code": "R", "area_key": "realistic",     "text_es": "Supervisar en campo obras de infraestructura, topografía o producción agrícola" },
+      { "index": 20, "area_code": "I", "area_key": "investigative", "text_es": "Modelar el impacto del cambio climático en ecosistemas y recursos hídricos" },
+      { "index": 21, "area_code": "A", "area_key": "artistic",      "text_es": "Componer música, diseño sonoro o crear identidad visual para marcas y proyectos" },
+      { "index": 22, "area_code": "S", "area_key": "social",        "text_es": "Mediar en conflictos escolares, familiares o laborales para construir acuerdos" },
+      { "index": 23, "area_code": "E", "area_key": "enterprising",  "text_es": "Planificar campañas de posicionamiento de mercado y crecimiento de ventas" },
+      { "index": 24, "area_code": "C", "area_key": "conventional",  "text_es": "Estructurar y depurar bases de datos administrativas con cero errores" },
+      { "index": 25, "area_code": "R", "area_key": "realistic",     "text_es": "Configurar cableado estructurado, servidores físicos y redes de telecomunicaciones" },
+      { "index": 26, "area_code": "I", "area_key": "investigative", "text_es": "Diseñar experimentos científicos para comprender el comportamiento humano" },
+      { "index": 27, "area_code": "A", "area_key": "artistic",      "text_es": "Crear propuestas gastronómicas de autor, ilustración o comunicación cultural" },
+      { "index": 28, "area_code": "S", "area_key": "social",        "text_es": "Coordinar programas de inclusión educativa y bienestar en comunidades vulnerables" },
+      { "index": 29, "area_code": "E", "area_key": "enterprising",  "text_es": "Defender causas ante clientes, inversores o audiencias públicas con persuasión" },
+      { "index": 30, "area_code": "C", "area_key": "conventional",  "text_es": "Documentar declaraciones tributarias, nóminas y controles normativos internos" }
+    ]
+  },
+  "bf_es_20": {
+    "title_es": "Módulo Breve de Personalidad BF-ES-20 (Subconjunto CC0 de IPIP-NEO-120)",
+    "note_es": "20 ítems directos e inversos seleccionados de BIVEC BF-ES (DOI 10.5281/zenodo.25072172; CC0 1.0). Reporta medias de dominio en escala 1 a 5 (0 a 100 %) para el cálculo de Ajuste Integral v2.0; para baremos T completos con 30 facetas (N = 2.518), vincula el Test Big Five completo.",
+    "items": [
+      { "bf_id": 1,   "dom": "N", "rev": false, "text_es": "Me preocupo por las cosas." },
+      { "bf_id": 2,   "dom": "E", "rev": false, "text_es": "Hago amigos con facilidad." },
+      { "bf_id": 3,   "dom": "O", "rev": false, "text_es": "Tengo una imaginación vívida." },
+      { "bf_id": 14,  "dom": "A", "rev": false, "text_es": "Me encanta ayudar a los demás." },
+      { "bf_id": 10,  "dom": "C", "rev": false, "text_es": "Me gusta ordenar y mantener las cosas en su lugar." },
+      { "bf_id": 91,  "dom": "N", "rev": false, "text_es": "Me estreso con facilidad." },
+      { "bf_id": 37,  "dom": "E", "rev": false, "text_es": "Converso con muchas personas diferentes en las reuniones." },
+      { "bf_id": 8,   "dom": "O", "rev": false, "text_es": "Creo en la importancia del arte." },
+      { "bf_id": 44,  "dom": "A", "rev": false, "text_es": "Me preocupo genuinamente por los demás." },
+      { "bf_id": 55,  "dom": "C", "rev": false, "text_es": "Llevo a cabo mis planes hasta concluirlos." },
+      { "bf_id": 101, "dom": "N", "rev": true,  "text_es": "Me siento cómodo conmigo mismo." },
+      { "bf_id": 62,  "dom": "E", "rev": true,  "text_es": "Evito el contacto con otras personas." },
+      { "bf_id": 83,  "dom": "O", "rev": true,  "text_es": "Tengo dificultad para comprender ideas abstractas." },
+      { "bf_id": 74,  "dom": "A", "rev": true,  "text_es": "Soy indiferente a los sentimientos de los demás." },
+      { "bf_id": 40,  "dom": "C", "rev": true,  "text_es": "A menudo olvido devolver las cosas a su sitio." },
+      { "bf_id": 116, "dom": "N", "rev": true,  "text_es": "Mantengo la calma bajo presión." },
+      { "bf_id": 67,  "dom": "E", "rev": true,  "text_es": "Prefiero estar solo." },
+      { "bf_id": 113, "dom": "O", "rev": true,  "text_es": "No me interesan los debates teóricos o abstractos." },
+      { "bf_id": 89,  "dom": "A", "rev": true,  "text_es": "No me interesan los problemas de los demás." },
+      { "bf_id": 85,  "dom": "C", "rev": true,  "text_es": "Pierdo el tiempo con facilidad." }
+    ]
+  },
+  "work_values_4": [
+    { "id": "est", "label": "Estabilidad e ingreso predecible", "desc": "Empleo formal, salario estable y seguridad financiera en el corto y mediano plazo." },
+    { "id": "aut", "label": "Autonomía, flexibilidad y remoto", "desc": "Margen para organizar horarios, trabajar de forma remota o ejercer independientemente." },
+    { "id": "imp", "label": "Impacto social y servicio humano", "desc": "Contribuir directamente al bienestar, la salud, la educación o la comunidad." },
+    { "id": "inn", "label": "Innovación y reto intelectual", "desc": "Resolver problemas nuevos, aprender tecnología o explorar ideas creativas continuamente." }
+  ],
+  "indecision_cddq_4": [
+    { "id": "ind1", "domain": "info_gap",        "label": "Falta de información ocupacional",  "text_es": "Siento que no conozco bien qué hace realmente en su día a día alguien que estudia las carreras que me llaman la atención." },
+    { "id": "ind2", "domain": "fobo_paralysis",  "label": "Parálisis por opciones (FOBO)",     "text_es": "Me paraliza elegir una carrera por miedo a equivocarme o a que exista una opción 'perfecta' que todavía no he visto." },
+    { "id": "ind3", "domain": "family_pressure", "label": "Presión externa / familiar",        "text_es": "Siento presión de mi familia o entorno para estudiar una carrera distinta a la que a mí me gustaría." },
+    { "id": "ind4", "domain": "economic_anxiety","label": "Incertidumbre económica y empleo",  "text_es": "Me angustia no saber si la carrera que me interesa me permitirá conseguir empleo formal o sostenerme económicamente." }
+  ],
+  "ai_tiers": {
+    "tier1_human": {
+      "code": "tier1_human",
+      "short": "Alta complementariedad humana",
+      "badge": "○ IA Nivel 1 · Alta complementariedad humana",
+      "detail": "Baja sustitución física o relacional (OIT WP 140 grados 0-1; Eloundou et al., 2024; WEF 2025). Requiere destreza en campo, criterio clínico o vínculo humano directo."
+    },
+    "tier2_augmented": {
+      "code": "tier2_augmented",
+      "short": "Transformación aumentada por IA",
+      "badge": "◐ IA Nivel 2 · Aumentada por IA (copilotos)",
+      "detail": "Alta complementariedad digital (OIT WP 140 grados 2-3; OCDE 2024; WEF 2025): la IA automatiza tareas repetitivas y multiplica la demanda de quienes dominan herramientas y criterio experto."
+    },
+    "tier3_routine": {
+      "code": "tier3_routine",
+      "short": "Alta exposición rutinaria · Reconversión",
+      "badge": "● IA Nivel 3 · Exposición rutinaria (reconvertir)",
+      "detail": "Mayor exposición a automatización de tareas administrativas o rutinarias (OIT WP 140 grado 4; WEF 2025). Conviene orientarse hacia supervisión, auditoría, criterio normativo o analítica."
+    }
+  },
+  "official_portals": {
+    "ES": [
+      { "name": "TodoFP (FP Grado Medio/Superior · Min. Educación)", "url": "https://www.todofp.es/inicio.html" },
+      { "name": "QEDU (Carreras e Inserción · Min. Ciencia y Univ.)", "url": "https://siiu.universidades.gob.es/QEDU/" }
+    ],
+    "MX": [
+      { "name": "IMCO Compara Carreras (ROI, salarios y TSU)", "url": "https://comparacarreras.imco.org.mx/" },
+      { "name": "Observatorio Laboral STPS (OLA)", "url": "https://www.observatoriolaboral.gob.mx/" }
+    ],
+    "CO": [
+      { "name": "SNIES (Programas acreditados MinEducación)", "url": "https://snies.mineducacion.gov.co/portal/" },
+      { "name": "OLE (Observatorio Laboral para la Educación)", "url": "https://ole.mineducacion.gov.co/portal/" },
+      { "name": "SENA Betowa (Técnicos y Tecnólogos gratis)", "url": "https://betowa.sena.edu.co/oferta" }
+    ],
+    "CL": [
+      { "name": "MiFuturo.cl (MINEDUC SIES · Univ., IP y CFT · CC BY-NC)", "url": "https://www.mifuturo.cl/" }
+    ],
+    "PE": [
+      { "name": "Mi Carrera (MTPE / MINEDU · Univ. y Técnicos)", "url": "https://micarrera.trabajo.gob.pe/" }
+    ],
+    "EC": [
+      { "name": "Educación Superior Ecuador (Univ. e IST públicos)", "url": "https://educacion.gob.ec/edusuperior/" },
+      { "name": "INEC ENEMDU Anual (Ingresos laborales oficiales)", "url": "https://www.ecuadorencifras.gob.ec/enemdu-anual/" }
+    ],
+    "AR": [
+      { "name": "Guía de Carreras Universitarias (SIU)", "url": "https://guiadecarreras.siu.edu.ar/" },
+      { "name": "INET (Educación Técnico Profesional)", "url": "https://www.inet.edu.ar/" }
+    ],
+    "UY": [
+      { "name": "UTU · ANEP (Carreras técnicas y terciarias)", "url": "https://www.utu.edu.uy/" },
+      { "name": "INE Uruguay (Estadísticas de empleo)", "url": "https://www.gub.uy/instituto-nacional-estadistica/" }
+    ],
+    "US": [
+      { "name": "Mi Próximo Paso (O*NET® Español)", "url": "https://www.miproximopaso.org/" },
+      { "name": "U.S. BLS Occupational Outlook Handbook", "url": "https://www.bls.gov/ooh/" }
+    ],
+    "INT": [
+      { "name": "Mi Próximo Paso (O*NET® · 900+ ocupaciones)", "url": "https://www.miproximopaso.org/" },
+      { "name": "OIT · Informe IA Generativa y Empleo (WP 140)", "url": "https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure" }
+    ]
+  },
+  "cluster_v2_meta": {
+    "software_ti": {
+      "values_vec": [0.85, 0.95, 0.45, 0.95],
+      "b5_profile": { "O": 0.78, "C": 0.75, "E": 0.45, "A": 0.50, "ES": 0.65 },
+      "b5_weights": { "O": 0.25, "C": 0.30, "E": 0.10, "A": 0.10, "ES": 0.25 },
+      "ai_tier": "tier2_augmented",
+      "ai_note_es": "Los copilotos de código automatizan sintaxis básica; crece la demanda en arquitectura, ciberseguridad, pruebas y sistemas en producción.",
+      "university_tracks": ["Ingeniería de Software / Sistemas", "Ingeniería en Ciberseguridad", "Ciencias de la Computación"],
+      "fp_technical_tracks": ["Técnico Superior en Desarrollo Web y Cloud (FP)", "Tecnólogo en Administración de Redes y Ciberseguridad", "Especialista en Soporte DevOps y QA"]
+    },
+    "datos_matematicas": {
+      "values_vec": [0.85, 0.85, 0.50, 0.95],
+      "b5_profile": { "O": 0.82, "C": 0.80, "E": 0.42, "A": 0.48, "ES": 0.65 },
+      "b5_weights": { "O": 0.30, "C": 0.30, "E": 0.10, "A": 0.10, "ES": 0.20 },
+      "ai_tier": "tier2_augmented",
+      "ai_note_es": "Alta demanda para validar modelos, gobernanza de datos y estadística aplicada donde los LLM requieren supervisión matemática rigurosa.",
+      "university_tracks": ["Ciencia de Datos e IA", "Estadística Aplicada", "Matemática / Actuaría"],
+      "fp_technical_tracks": ["Técnico Superior en Analítica de Datos y BI", "Tecnólogo en Gestión de Bases de Datos", "Técnico en Estadística y Control de Procesos"]
+    },
+    "medicina": {
+      "values_vec": [0.90, 0.35, 0.98, 0.80],
+      "b5_profile": { "O": 0.68, "C": 0.88, "E": 0.55, "A": 0.78, "ES": 0.82 },
+      "b5_weights": { "O": 0.15, "C": 0.30, "E": 0.10, "A": 0.20, "ES": 0.25 },
+      "ai_tier": "tier1_human",
+      "ai_note_es": "La IA apoya el diagnóstico por imagen, pero el juicio clínico, los procedimientos presenciales y la relación médico-paciente siguen siendo insustituibles.",
+      "university_tracks": ["Medicina Humana (Grado + Especialidad)", "Medicina Familiar y Comunitaria", "Cirugía / Medicina Interna"],
+      "fp_technical_tracks": ["Técnico Superior en Imagen para el Diagnóstico", "Técnico en Emergencias Médicas / Paramédico", "Tecnólogo en Laboratorio Clínico"]
+    },
+    "enfermeria_salud": {
+      "values_vec": [0.82, 0.30, 0.98, 0.55],
+      "b5_profile": { "O": 0.52, "C": 0.82, "E": 0.60, "A": 0.85, "ES": 0.78 },
+      "b5_weights": { "O": 0.10, "C": 0.25, "E": 0.15, "A": 0.25, "ES": 0.25 },
+      "ai_tier": "tier1_human",
+      "ai_note_es": "Una de las ocupaciones con mayor déficit de personal en Iberoamérica y Europa y mínima exposición a sustitución automatizada.",
+      "university_tracks": ["Licenciatura en Enfermería", "Fisioterapia y Rehabilitación", "Obstetricia / Terapia Ocupacional"],
+      "fp_technical_tracks": ["Técnico Superior en Enfermería / Cuidados Auxiliares", "Técnico en Atención Sociosanitaria y Geriatría", "Tecnólogo en Rehabilitación Física"]
+    },
+    "odontologia": {
+      "values_vec": [0.80, 0.60, 0.82, 0.65],
+      "b5_profile": { "O": 0.55, "C": 0.82, "E": 0.55, "A": 0.70, "ES": 0.75 },
+      "b5_weights": { "O": 0.10, "C": 0.30, "E": 0.15, "A": 0.20, "ES": 0.25 },
+      "ai_tier": "tier1_human",
+      "ai_note_es": "Trabajo manual de alta precisión en paciente real; el escaneo 3D y CAD/CAM complementan sin sustituir la intervención clínica.",
+      "university_tracks": ["Odontología / Estomatología", "Ortodoncia y Cirugía Maxilofacial"],
+      "fp_technical_tracks": ["Técnico Superior en Prótesis Dental (CAD/CAM)", "Técnico Superior en Higiene Bucodental"]
+    },
+    "ing_industrial_ops": {
+      "values_vec": [0.82, 0.60, 0.55, 0.75],
+      "b5_profile": { "O": 0.65, "C": 0.82, "E": 0.68, "A": 0.55, "ES": 0.68 },
+      "b5_weights": { "O": 0.15, "C": 0.30, "E": 0.20, "A": 0.15, "ES": 0.20 },
+      "ai_tier": "tier2_augmented",
+      "ai_note_es": "La optimización de inventarios y rutas se apoya en software inteligente, aumentando el valor de ingenieros que lideran operaciones reales.",
+      "university_tracks": ["Ingeniería Industrial", "Ingeniería en Logística y Cadena de Suministro", "Ingeniería en Seguridad y Salud Ocupacional"],
+      "fp_technical_tracks": ["Técnico Superior en Transporte y Logística", "Tecnólogo en Control de Calidad y Producción Lean", "Técnico Superior en Prevención de Riesgos Laborales"]
+    },
+    "ing_electronica_mec": {
+      "values_vec": [0.82, 0.55, 0.50, 0.88],
+      "b5_profile": { "O": 0.72, "C": 0.80, "E": 0.45, "A": 0.48, "ES": 0.68 },
+      "b5_weights": { "O": 0.25, "C": 0.30, "E": 0.10, "A": 0.10, "ES": 0.25 },
+      "ai_tier": "tier1_human",
+      "ai_note_es": "Fuerte demanda por transición energética, automatización industrial y mantenimiento electromecánico presencial en planta.",
+      "university_tracks": ["Ingeniería Electrónica / Mecatrónica", "Ingeniería Eléctrica y Energías Renovables", "Ingeniería en Telecomunicaciones"],
+      "fp_technical_tracks": ["Técnico Superior en Automatización y Robótica Industrial", "Técnico en Instalaciones Solares Fotovoltaicas", "Tecnólogo en Mantenimiento Electromecánico y HVAC"]
+    },
+    "ing_civil_construccion": {
+      "values_vec": [0.78, 0.45, 0.65, 0.65],
+      "b5_profile": { "O": 0.58, "C": 0.82, "E": 0.62, "A": 0.52, "ES": 0.72 },
+      "b5_weights": { "O": 0.15, "C": 0.30, "E": 0.20, "A": 0.10, "ES": 0.25 },
+      "ai_tier": "tier1_human",
+      "ai_note_es": "La supervisión de obra, geotecnia e infraestructura requieren presencia física; herramientas BIM elevan la productividad técnica.",
+      "university_tracks": ["Ingeniería Civil", "Ingeniería Geológica / Minas", "Ingeniería Ambiental e Hidráulica"],
+      "fp_technical_tracks": ["Técnico Superior en Obras Civiles y Modelado BIM", "Tecnólogo en Topografía y Geodesia", "Maestro Técnico en Instalaciones Sanitarias y Estructurales"]
+    },
+    "finanzas_economia": {
+      "values_vec": [0.82, 0.70, 0.40, 0.75],
+      "b5_profile": { "O": 0.65, "C": 0.82, "E": 0.65, "A": 0.45, "ES": 0.72 },
+      "b5_weights": { "O": 0.20, "C": 0.30, "E": 0.20, "A": 0.10, "ES": 0.20 },
+      "ai_tier": "tier2_augmented",
+      "ai_note_es": "Los análisis descriptivos se automatizan; crecen las finanzas cuantitativas, evaluación de riesgo y asesoría patrimonial estratégica.",
+      "university_tracks": ["Finanzas y Banca", "Economía", "Comercio Internacional y Negocios"],
+      "fp_technical_tracks": ["Técnico Superior en Administración y Finanzas", "Tecnólogo en Comercio Exterior y Aduanas"]
+    },
+    "contabilidad_auditoria": {
+      "values_vec": [0.85, 0.65, 0.40, 0.45],
+      "b5_profile": { "O": 0.42, "C": 0.88, "E": 0.48, "A": 0.55, "ES": 0.68 },
+      "b5_weights": { "O": 0.10, "C": 0.40, "E": 0.10, "A": 0.15, "ES": 0.25 },
+      "ai_tier": "tier3_routine",
+      "ai_note_es": "Ruta de reconversión sugerida: el registro contable mecánico tiene alta automatización (OIT WP 140); especialízate en auditoría forense, tributación compleja, ERP y analítica BI.",
+      "university_tracks": ["Contabilidad y Auditoría (enfoque forense/fiscal)", "Gestión Tributaria y Control Interno"],
+      "fp_technical_tracks": ["Técnico en Gestión Contable con ERP y Facturación Electrónica", "Tecnólogo en Control Presupuestario y Nómina"]
+    },
+    "administracion_negocios": {
+      "values_vec": [0.72, 0.70, 0.52, 0.68],
+      "b5_profile": { "O": 0.60, "C": 0.76, "E": 0.75, "A": 0.60, "ES": 0.70 },
+      "b5_weights": { "O": 0.15, "C": 0.25, "E": 0.25, "A": 0.15, "ES": 0.20 },
+      "ai_tier": "tier3_routine",
+      "ai_note_es": "Ruta de reconversión sugerida: la administración genérica de oficina está altamente expuesta; diferénciate en dirección de proyectos (PMO), operaciones, ventas B2B o gestión de talento.",
+      "university_tracks": ["Administración de Empresas (enfoque Operaciones/PMO)", "Gestión del Talento Humano", "Emprendimiento e Innovación"],
+      "fp_technical_tracks": ["Técnico Superior en Gestión Comercial y Ventas", "Tecnólogo en Administración de Pymes y Procesos"]
+    },
+    "derecho_juridicas": {
+      "values_vec": [0.75, 0.60, 0.72, 0.68],
+      "b5_profile": { "O": 0.65, "C": 0.82, "E": 0.72, "A": 0.48, "ES": 0.74 },
+      "b5_weights": { "O": 0.15, "C": 0.30, "E": 0.25, "A": 0.10, "ES": 0.20 },
+      "ai_tier": "tier2_augmented",
+      "ai_note_es": "La IA redacta borradores y resume jurisprudencia, mientras que la estrategia procesal, el litigio oral, la negociación y el compliance crecen en valor.",
+      "university_tracks": ["Derecho / Ciencias Jurídicas", "Derecho Digital, Protección de Datos y Compliance"],
+      "fp_technical_tracks": ["Técnico Superior en Gestión Jurídica y Notarial", "Especialista en Cumplimiento Normativo y Mediación"]
+    },
+    "psicologia": {
+      "values_vec": [0.65, 0.75, 0.96, 0.72],
+      "b5_profile": { "O": 0.76, "C": 0.74, "E": 0.60, "A": 0.84, "ES": 0.78 },
+      "b5_weights": { "O": 0.20, "C": 0.20, "E": 0.15, "A": 0.25, "ES": 0.20 },
+      "ai_tier": "tier1_human",
+      "ai_note_es": "La psicoterapia, evaluación clínica, orientación escolar y liderazgo psicosocial dependen de la alianza terapéutica y el criterio ético humano.",
+      "university_tracks": ["Psicología Clínica / de la Salud", "Psicología Educativa y Psicopedagogía", "Psicología Organizacional y Psicometría"],
+      "fp_technical_tracks": ["Técnico Superior en Integración Social", "Técnico en Acompañamiento Educativo y Mediación"]
+    },
+    "educacion_pedagogia": {
+      "values_vec": [0.72, 0.55, 0.96, 0.68],
+      "b5_profile": { "O": 0.72, "C": 0.76, "E": 0.72, "A": 0.84, "ES": 0.72 },
+      "b5_weights": { "O": 0.20, "C": 0.20, "E": 0.20, "A": 0.25, "ES": 0.15 },
+      "ai_tier": "tier1_human",
+      "ai_note_es": "El acompañamiento formativo, la educación inicial/especial y el diseño instruccional humano se enriquecen con IA sin perder centralidad docente.",
+      "university_tracks": ["Educación Inicial / Primaria / Secundaria", "Educación Especial e Inclusiva", "Pedagogía y Tecnología Educativa"],
+      "fp_technical_tracks": ["Técnico Superior en Educación Infantil", "Técnico en Diseño Instruccional y E-Learning"]
+    },
+    "arquitectura_diseno": {
+      "values_vec": [0.58, 0.82, 0.60, 0.95],
+      "b5_profile": { "O": 0.90, "C": 0.72, "E": 0.55, "A": 0.58, "ES": 0.62 },
+      "b5_weights": { "O": 0.35, "C": 0.25, "E": 0.15, "A": 0.10, "ES": 0.15 },
+      "ai_tier": "tier2_augmented",
+      "ai_note_es": "La generación de renders se acelera con IA; sobresalen quienes integran diseño UX centrado en usuarios, normativa constructiva BIM y dirección de arte.",
+      "university_tracks": ["Arquitectura y Urbanismo", "Diseño de Experiencia de Usuario (UX/UI)", "Diseño Industrial / Gráfico"],
+      "fp_technical_tracks": ["Técnico Superior en Diseño de Producto y Modelado 3D", "Tecnólogo en Diseño Web y Prototipado Digital", "Técnico en Proyectos de Edificación BIM"]
+    },
+    "marketing_comunicacion": {
+      "values_vec": [0.62, 0.85, 0.55, 0.82],
+      "b5_profile": { "O": 0.78, "C": 0.68, "E": 0.80, "A": 0.62, "ES": 0.65 },
+      "b5_weights": { "O": 0.25, "C": 0.20, "E": 0.30, "A": 0.10, "ES": 0.15 },
+      "ai_tier": "tier2_augmented",
+      "ai_note_es": "El texto básico se automatiza; crecen el marketing basado en datos, estrategia de marca, crecimiento comercial y comunicación de crisis.",
+      "university_tracks": ["Marketing Digital y Analítica", "Comunicación Estratégica y Relaciones Públicas", "Publicidad y Dirección de Marca"],
+      "fp_technical_tracks": ["Técnico Superior en Marketing y Publicidad", "Tecnólogo en Comercio Electrónico y Gestión de Medios"]
+    },
+    "biologia_quimica_farma": {
+      "values_vec": [0.78, 0.45, 0.76, 0.90],
+      "b5_profile": { "O": 0.78, "C": 0.84, "E": 0.42, "A": 0.58, "ES": 0.68 },
+      "b5_weights": { "O": 0.25, "C": 0.35, "E": 0.10, "A": 0.10, "ES": 0.20 },
+      "ai_tier": "tier2_augmented",
+      "ai_note_es": "La IA acelera el descubrimiento de moléculas, pero la experimentación húmeda en laboratorio, el control sanitario y la bioseguridad requieren científicos presenciales.",
+      "university_tracks": ["Química y Farmacia", "Biotecnología / Bioquímica", "Biología y Genética"],
+      "fp_technical_tracks": ["Técnico Superior en Laboratorio de Análisis y Control de Calidad", "Técnico en Farmacia y Parafarmacia"]
+    },
+    "ciencias_sociales_politicas": {
+      "values_vec": [0.58, 0.65, 0.85, 0.78],
+      "b5_profile": { "O": 0.80, "C": 0.70, "E": 0.70, "A": 0.64, "ES": 0.66 },
+      "b5_weights": { "O": 0.30, "C": 0.20, "E": 0.25, "A": 0.10, "ES": 0.15 },
+      "ai_tier": "tier2_augmented",
+      "ai_note_es": "Añadir métodos cuantitativos, evaluación de políticas públicas y ciencia de datos sociales multiplica la empleabilidad en organismos públicos y privados.",
+      "university_tracks": ["Ciencias Políticas y Políticas Públicas", "Relaciones Internacionales", "Sociología / Antropología Aplicada"],
+      "fp_technical_tracks": ["Técnico en Gestión Pública y Proyectos Sociales", "Especialista en Investigación de Mercados y Opinión"]
+    },
+    "trabajo_social": {
+      "values_vec": [0.68, 0.45, 0.98, 0.55],
+      "b5_profile": { "O": 0.65, "C": 0.74, "E": 0.68, "A": 0.88, "ES": 0.74 },
+      "b5_weights": { "O": 0.15, "C": 0.20, "E": 0.15, "A": 0.30, "ES": 0.20 },
+      "ai_tier": "tier1_human",
+      "ai_note_es": "Intervención territorial, protección de derechos y acompañamiento familiar con altísima centralidad humana y mínima automatización.",
+      "university_tracks": ["Trabajo Social", "Desarrollo Comunitario y Gestión Social"],
+      "fp_technical_tracks": ["Técnico Superior en Animación Sociocultural", "Técnico Superior en Promoción de Igualdad e Inclusión"]
+    },
+    "agro_vet_ambiente": {
+      "values_vec": [0.70, 0.55, 0.78, 0.72],
+      "b5_profile": { "O": 0.64, "C": 0.76, "E": 0.50, "A": 0.68, "ES": 0.70 },
+      "b5_weights": { "O": 0.15, "C": 0.25, "E": 0.10, "A": 0.25, "ES": 0.25 },
+      "ai_tier": "tier1_human",
+      "ai_note_es": "Seguridad alimentaria, clínica veterinaria y agricultura de precisión en terreno mantienen alta demanda y complementariedad física.",
+      "university_tracks": ["Medicina Veterinaria y Zootecnia", "Ingeniería Agronómica / Agroindustrial", "Ingeniería Ambiental"],
+      "fp_technical_tracks": ["Técnico Superior en Agroecología y Producción Agraria", "Tecnólogo en Auxiliar Veterinario y Sanidad Animal", "Técnico en Gestión Forestal y Medio Natural"]
+    },
+    "artes_audiovisual_musica": {
+      "values_vec": [0.42, 0.88, 0.62, 0.96],
+      "b5_profile": { "O": 0.92, "C": 0.64, "E": 0.62, "A": 0.58, "ES": 0.60 },
+      "b5_weights": { "O": 0.40, "C": 0.20, "E": 0.15, "A": 0.10, "ES": 0.15 },
+      "ai_tier": "tier2_augmented",
+      "ai_note_es": "La producción genérica se abarata con IA; ganan valor la dirección creativa, producción en vivo, identidad autoral y dominio técnico audiovisual.",
+      "university_tracks": ["Producción Audiovisual y Cine", "Artes Visuales / Animación Digital", "Música y Producción Sonora"],
+      "fp_technical_tracks": ["Técnico Superior en Realización Audiovisual y Espectáculos", "Tecnólogo en Sonido para Audiovisuales y Directo", "Técnico en Animación 3D y Entornos Interactivos"]
+    },
+    "nutricion_dietetica": {
+      "values_vec": [0.72, 0.68, 0.90, 0.62],
+      "b5_profile": { "O": 0.60, "C": 0.78, "E": 0.58, "A": 0.78, "ES": 0.70 },
+      "b5_weights": { "O": 0.15, "C": 0.25, "E": 0.15, "A": 0.25, "ES": 0.20 },
+      "ai_tier": "tier1_human",
+      "ai_note_es": "La adherencia alimentaria, la nutrición clínica personalizada y la inocuidad en industria requieren criterio sanitario y acompañamiento continuo.",
+      "university_tracks": ["Nutrición Humana y Dietética", "Ingeniería en Alimentos y Biotecnología"],
+      "fp_technical_tracks": ["Técnico Superior en Dietética", "Tecnólogo en Procesamiento e Inocuidad de Alimentos"]
+    },
+    "gastronomia_turismo": {
+      "values_vec": [0.62, 0.52, 0.68, 0.70],
+      "b5_profile": { "O": 0.70, "C": 0.72, "E": 0.74, "A": 0.72, "ES": 0.70 },
+      "b5_weights": { "O": 0.20, "C": 0.25, "E": 0.20, "A": 0.15, "ES": 0.20 },
+      "ai_tier": "tier1_human",
+      "ai_note_es": "Experiencia culinaria presencial, hospitalidad y gestión de operaciones turísticas con baja automatización directa.",
+      "university_tracks": ["Licenciatura en Gastronomía y Artes Culinarias", "Gestión Hotelera y Turismo Sostenible"],
+      "fp_technical_tracks": ["Técnico Superior en Dirección de Cocina y Pastelería", "Técnico Superior en Alojamientos Turísticos y Eventos"]
+    },
+    "tecnico_fp_industrial": {
+      "values_vec": [0.86, 0.52, 0.52, 0.76],
+      "b5_profile": { "O": 0.58, "C": 0.80, "E": 0.45, "A": 0.52, "ES": 0.72 },
+      "b5_weights": { "O": 0.15, "C": 0.35, "E": 0.10, "A": 0.15, "ES": 0.25 },
+      "ai_tier": "tier1_human",
+      "ai_note_es": "Rutas técnicas cortas (2 a 3 años) con inserción laboral muy rápida en mantenimiento industrial, PLC, energía, refrigeración y redes físicas.",
+      "university_tracks": ["Ingeniería en Mantenimiento Industrial (continuidad opcional)", "Ingeniería en Automatización y Control"],
+      "fp_technical_tracks": ["Técnico Superior en Mecatrónica y PLC Industrial", "Técnico Superior en Mantenimiento de Equipos Biomédicos", "Técnico Especialista en Refrigeración Industrial, HVAC y Redes"]
+    }
+  }
+}

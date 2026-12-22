@@ -502,17 +502,21 @@
       .panel-actions.grp-bar .btn-primary-act { grid-column: 1 / -1; width: 100%; min-height: 46px; }
       .panel-actions.grp-bar .btn-sec-act { grid-column: 1; width: 100%; min-width: 0; min-height: 44px; padding: 0 0.75rem; }
       .panel-actions.grp-bar .btn-icon { grid-column: 2; width: 44px; height: 44px; min-height: 44px; padding: 0; }
-      .panel-actions.rep-bar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px; gap: 0.45rem; }
-      .panel-actions.rep-bar .btn-primary-act, .panel-actions.rep-bar .btn-sec-act { grid-column: auto; min-width: 0; min-height: 44px; width: 100%; padding: 0 0.5rem; font-size: 0.81rem; }
-      .panel-actions.rep-bar .btn-card-share { grid-column: 1 / -1; order: 4; }
-      .panel-actions.rep-bar .btn-icon { width: 44px; min-height: 44px; padding: 0; }
+      .panel-actions.rep-bar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.5rem; width: 100%; }
+      .panel-actions.rep-bar .btn-primary-act { grid-column: 1 / -1; min-height: 46px; width: 100%; white-space: normal; line-height: 1.25; }
+      .panel-actions.rep-bar .btn-sec-act, .panel-actions.rep-bar .more-drop { grid-column: auto; min-width: 0; min-height: 44px; width: 100%; }
+      .panel-actions.rep-bar .btn-sec-act { padding: 0.45rem 0.65rem; font-size: 0.82rem; white-space: normal; line-height: 1.2; }
+      .panel-actions.rep-bar .more-drop summary { width: 100%; min-height: 44px; justify-content: center; }
       .more-drop-menu { left: 0; right: 0; }
+      .panel-actions.rep-bar .more-drop-menu { left: auto; right: 0; min-width: 215px; max-width: calc(100vw - 2rem); }
       .btn-row { display: flex; flex-wrap: wrap; gap: 0.5rem; width: 100%; }
       .btn-row .btn, .btn-row a.btn { flex: 1 1 calc(50% - 0.25rem); min-height: 44px; height: auto; padding: 0.55rem 0.7rem; text-align: center; justify-content: center; font-size: 0.83rem; }
       .btn-row .btn-icon { flex: 0 0 44px !important; width: 44px; min-height: 44px; padding: 0 !important; }
       .start-wrap > .btn-row .btn:first-child { flex: 1 1 100%; }
     }
 
+    .more-drop-item { display: flex; align-items: center; gap: 0.45rem; width: 100%; text-align: left; }
+    .more-drop-item.saved { color: #0F766E !important; font-weight: 700; }
     .modal-bg { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); display: flex; align-items: center; justify-content: center; z-index: 80; padding: 1rem; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.18s ease, visibility 0.18s ease; }
     .modal-bg.open { opacity: 1; visibility: visible; pointer-events: auto; }
     .modal-bg > div { transform: translateY(14px) scale(0.985); transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -976,13 +980,61 @@
   body.quiz-mode.quiz-night #speedModal h3 { color:#F1F5F9; }
   body.quiz-mode.quiz-night #speedModal p { color:#94A3B8; }
 
+  /* VOCACIONAL v2.0 (Dual-Mode Bank, Enricher, Dual Univ/FP, AI Tiers, DECE Triage, T1->T2) */
+  .voc-bank-box { margin:0 0 1.05rem; padding:0.78rem 0.9rem; background:var(--subtle); border:1px solid var(--line); border-radius:11px; }
+  .voc-bank-head { display:flex; align-items:center; justify-content:space-between; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.5rem; font-size:0.78rem; font-weight:700; color:var(--ink); }
+  .voc-bank-grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:0.55rem; }
+  @media (max-width:600px) { .voc-bank-grid { grid-template-columns:1fr; } }
+  .voc-bank-opt { text-align:left; border:1.5px solid #CBD5E1; background:#fff; border-radius:9px; padding:0.62rem 0.78rem; cursor:pointer; font-family:inherit; display:flex; flex-direction:column; gap:0.18rem; transition:border-color 0.14s, background 0.14s; }
+  .voc-bank-opt strong { font-size:0.83rem; color:var(--ink); line-height:1.25; }
+  .voc-bank-opt span { font-size:0.74rem; color:var(--muted); line-height:1.38; }
+  .voc-bank-opt.active { border-color:var(--accent); background:#EEF3F9; box-shadow:0 0 0 1px var(--accent); }
+  .voc-beta-banner { display:none; margin:0 0 1.05rem; padding:0.75rem 0.92rem; background:#FFFBEB; border:1px solid #FDE68A; border-left:3.5px solid #B45309; border-radius:9px; font-size:0.8rem; color:#78350F; line-height:1.48; }
+  .voc-beta-banner.open { display:block; }
+  .voc-v2-likert-row { display:flex; align-items:center; justify-content:space-between; gap:0.65rem; padding:0.55rem 0; border-bottom:1px solid #F1F5F9; flex-wrap:wrap; }
+  .voc-v2-likert-row:last-child { border-bottom:none; }
+  .voc-v2-likert-txt { flex:1 1 260px; font-size:0.83rem; color:var(--ink); line-height:1.42; }
+  .voc-v2-likert-txt small { display:block; font-size:0.74rem; color:var(--muted); margin-top:2px; }
+  .voc-v2-scale { display:inline-flex; gap:0.28rem; flex-shrink:0; }
+  .voc-v2-dot { width:34px; height:34px; border-radius:8px; border:1px solid #CBD5E1; background:#fff; color:var(--ink); font:inherit; font-size:0.8rem; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
+  .voc-v2-dot:hover { border-color:var(--accent); color:var(--accent); }
+  .voc-v2-dot.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .voc-triage-card { border-left:4px solid #0F766E; }
+  .voc-triage-card.tri-ROJO { border-left-color:#991B1B; background:#FFFDFD; }
+  .voc-triage-card.tri-AMARILLO { border-left-color:#B45309; background:#FFFDF7; }
+  .voc-triage-pill { display:inline-flex; align-items:center; gap:0.32rem; padding:0.22rem 0.68rem; border-radius:999px; font-size:0.76rem; font-weight:700; }
+  .voc-triage-pill.ROJO { background:#FEF2F2; color:#991B1B; border:1px solid #FECACA; }
+  .voc-triage-pill.AMARILLO { background:#FFFBEB; color:#92400E; border:1px solid #FDE68A; }
+  .voc-triage-pill.VERDE { background:#ECFDF5; color:#0F766E; border:1px solid #99F6E4; }
+  .voc-struct-strip { display:grid; grid-template-columns:repeat(auto-fit, minmax(135px, 1fr)); gap:0.55rem; margin:0.75rem 0; }
+  .voc-struct-cell { background:var(--subtle); border:1px solid var(--line); border-radius:8px; padding:0.55rem 0.7rem; }
+  .voc-struct-cell small { display:block; font-size:0.7rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.03em; }
+  .voc-struct-cell strong { font-size:0.9rem; color:var(--ink); font-variant-numeric:tabular-nums; }
+  .voc-route-block { background:var(--subtle); border:1px solid var(--line); border-radius:8px; padding:0.52rem 0.68rem; font-size:0.78rem; color:var(--ink); line-height:1.45; }
+  .voc-route-block strong { display:block; font-size:0.71rem; text-transform:uppercase; letter-spacing:0.03em; color:var(--accent); margin-bottom:2px; }
+  .voc-route-block.fp strong { color:#0F766E; }
+  .voc-ai-pill { display:inline-flex; align-items:center; gap:0.28rem; font-size:0.71rem; font-weight:700; padding:0.16rem 0.54rem; border-radius:999px; border:1px solid var(--line-strong); background:#F8FAFC; color:#334155; }
+  .voc-ai-pill.tier1_human { background:#ECFDF5; border-color:#99F6E4; color:#0F766E; }
+  .voc-ai-pill.tier2_augmented { background:#EEF3F9; border-color:#BFDBFE; color:#1E3A8A; }
+  .voc-ai-pill.tier3_routine { background:#FFFBEB; border-color:#FDE68A; color:#92400E; }
+  .voc-fit-badges { display:flex; flex-wrap:wrap; gap:0.35rem; align-items:center; }
+  .voc-fit-pure { font-size:0.71rem; font-weight:600; padding:0.14rem 0.48rem; border-radius:999px; background:#F1F5F9; color:#334155; border:1px solid #CBD5E1; }
+  .voc-portal-chips { display:flex; flex-wrap:wrap; gap:0.45rem; margin-top:0.55rem; }
+  .voc-portal-chip { display:inline-flex; align-items:center; gap:0.3rem; font-size:0.77rem; font-weight:600; color:var(--accent); background:#fff; border:1px solid #CBD5E1; border-radius:8px; padding:0.32rem 0.65rem; text-decoration:none; }
+  .voc-portal-chip:hover { border-color:var(--accent); background:#EEF3F9; }
+  .voc-t1t2-box { margin-top:0.9rem; padding:0.9rem 1rem; background:#fff; border:1px solid var(--line); border-radius:11px; }
+  .voc-mig-tbl { width:100%; border-collapse:collapse; font-size:0.78rem; min-width:300px; margin-top:0.5rem; }
+  .voc-mig-tbl th, .voc-mig-tbl td { padding:0.4rem 0.55rem; border:1px solid var(--line); text-align:center; }
+  .voc-mig-tbl th { background:var(--subtle); font-weight:700; }
+
   </style>
   <script src="../shared/bivec-apa-citation.js?v=20261221u7" defer></script>
   <script src="../shared/bivec-paywall.js?v=20261217p2" defer></script>
   <script src="../shared/bivec-consent-legal.js?v=20261221u7"></script>
   <script src="../shared/bivec-docx-apa7.js?v=20261221u7" defer></script>
-  <script src="../orientacion-vocacional/vocational-export.js?v=20261221u7" defer></script>
-  <script src="./vocational-standalone.js?v=20261222u1" defer></script>
+  <script src="./vocational-v2-engine.js?v=20261222v3"></script>
+  <script src="../orientacion-vocacional/vocational-export.js?v=20261222v3" defer></script>
+  <script src="./vocational-standalone.js?v=20261222v3" defer></script>
 </head>
 <body>
 <div id="bivecToast" class="toast-pill no-print" role="status" aria-live="polite"></div>
@@ -1026,7 +1078,7 @@
       <div><strong>30 preguntas</strong>Una por pantalla</div>
       <div><strong>3 a 4 minutos</strong>Avance guardado</div>
       <div><strong>Privacidad total</strong>Sin nombre ni correo</div>
-      <div><strong>Ficha técnica</strong><button type="button" class="link-btn" style="padding:0;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:2px;font-size:inherit;min-height:auto;" onclick="document.getElementById('fichaModal').classList.add('open')">Ver fiabilidad y licencia ›</button></div>
+      <div><strong>Ficha técnica</strong><button type="button" class="link-btn" style="padding:0;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:2px;font-size:inherit;min-height:auto;" onclick="document.getElementById('fichaModal').classList.add('open');try{history.pushState({bvcVocModal:1},'')}catch(e){}">Ver fiabilidad y licencia ›</button></div>
     </div>
 
     <div id="vocTopConfigRow" class="voc-top-bar-row">
@@ -1034,6 +1086,27 @@
         <select id="startCountrySel" class="voc-country-sel" aria-label="País de referencia salarial"></select>
       </label>
       <button type="button" id="aulaToggleChip" class="voc-aula-chip" onclick="window.VocApp&&window.VocApp.toggleClassroomMode()">Modo Aula (&lt;18 · 0 PII local)</button>
+    </div>
+
+    <div id="vocBankSelectorBox" class="voc-bank-box">
+      <div class="voc-bank-head">
+        <span>Banco de 30 actividades RIASEC</span>
+        <span style="font-weight:500;color:var(--muted);">Elige el modo antes de comenzar</span>
+      </div>
+      <div class="voc-bank-grid" role="radiogroup" aria-label="Selección de banco vocacional">
+        <button type="button" id="vocModeBtnOnet" class="voc-bank-opt active" role="radio" aria-checked="true" onclick="window.VocApp&&window.VocApp.setItemMode('onet')">
+          <strong>Modo Estándar Validado · O*NET® Mini-IP 30</strong>
+          <span>Predeterminado · 30 ítems oficiales literales (α = 0,74 a 0,81; RSQ = 0,99 · CC BY-ND 4.0)</span>
+        </button>
+        <button type="button" id="vocModeBtnBeta" class="voc-bank-opt" role="radio" aria-checked="false" onclick="window.VocApp&&window.VocApp.setItemMode('bivec_beta')">
+          <strong>Modo Moderno 2026 · BIVEC-IP-30 v2.0-beta</strong>
+          <span>30 actividades actuales (IA, UX, energías limpias · CC BY 4.0 · Fase de calibración)</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="vocBetaBanner" class="voc-beta-banner">
+      <strong>[FASE DE CALIBRACIÓN · SIN BAREMOS EMPÍRICOS PROPIOS]</strong> El banco original <strong>BIVEC-IP-30 v2.0-beta</strong> (CC BY 4.0 / CC0 1.0) incorpora ocupaciones contemporáneas de Hispanoamérica 2026–2035. Aún se encuentra en calibración psicométrica abierta, no cuenta con coeficientes alfa propios y <strong>no hereda las propiedades ni la atribución de O*NET® Mini-IP</strong>.
     </div>
 
     <div id="aulaBanner" class="voc-aula-note">
@@ -1143,17 +1216,22 @@
 
     <div id="guestStudiesBox" class="guest-box" style="display:none;"></div>
 
-    <!-- PANEL LOCAL MODO AULA (<18) -->
+    <!-- PANEL LOCAL MODO AULA (<18) CON TRIAJE DECE Y SEGUIMIENTO T1 -> T2 -->
     <div id="classroomCohortCard" class="guest-box" style="display:none;border-color:#99F6E4;background:#F8FAFC;">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:0.6rem;flex-wrap:wrap;margin-bottom:0.55rem;">
-        <strong style="color:#0F766E;">Cohorte local Modo Aula (<span id="vocClassCount">0</span> alumnos 0-PII)</strong>
+        <strong style="color:#0F766E;">Cohorte local Modo Aula (<span id="vocClassCount">0</span> registros 0-PII)</strong>
         <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
           <button type="button" id="vocClassZipBtn" class="btn btn-sm" disabled onclick="window.VocApp&&window.VocApp.downloadClassroomZip()">Descargar ZIP del curso</button>
           <button type="button" class="btn btn-ghost btn-sm" onclick="window.VocApp&&window.VocApp.downloadParentalDocx()">Consentimiento parental (.docx)</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="window.VocApp&&window.VocApp.exportClassroomJson()">Respaldar JSON</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="document.getElementById('vocClassImportInp').click()">Cargar JSON</button>
+          <input type="file" id="vocClassImportInp" accept=".json" style="display:none;" onchange="window.VocApp&&window.VocApp.importClassroomJson(this)">
           <button type="button" class="btn btn-ghost btn-sm" onclick="window.VocApp&&window.VocApp.clearClassroomCohort()">Limpiar</button>
         </div>
       </div>
+      <div id="vocClassroomTriageBar"></div>
       <div id="vocClassroomList"></div>
+      <div id="vocClassroomLongitudinal"></div>
     </div>
 
     <p id="startFoot" class="start-foot">Documentación y descargas: <a href="../orientacion-vocacional/">Guía vocacional y 22 países</a> · <a href="../orientacion-vocacional/test-de-holland-pdf-excel/">Cuadernillo PDF y Excel</a> · <a href="../orientacion-vocacional/modelo-informe-orientacion-vocacional-word/">Modelo de informe Word</a> · <a href="./recursos">Manual completo y recursos</a>.</p>
@@ -1163,7 +1241,7 @@
       <p>Evalúa las <strong>6 dimensiones del hexágono vocacional de John Holland</strong> mediante 30 actividades laborales en español, correlaciona tu perfil con <strong>24 familias de carreras UNESCO CINE-F</strong> en 22 países y lo integra con el modelo <strong>Big Five</strong> de personalidad.</p>
 
       <div class="bf-seo-grid">
-        <div class="bf-seo-item"><strong>Realista (R) y Investigativo (I)</strong>Trabajo práctico, ingeniería, tecnología, ciencia, medicina, análisis de datos e investigación.</div>
+        <div class="bf-seo-item"><strong>Realista (R) e Investigativo (I)</strong>Trabajo práctico, ingeniería, tecnología, ciencia, medicina, análisis de datos e investigación.</div>
         <div class="bf-seo-item"><strong>Artístico (A) y Social (S)</strong>Diseño, arquitectura, comunicación, psicoterapia, docencia, enfermería e impacto comunitario.</div>
         <div class="bf-seo-item" style="grid-column:1 / -1;"><strong>Empresarial (E) y Convencional (C)</strong>Dirección de proyectos, derecho, negocios, finanzas, auditoría, logística y gestión estructurada.</div>
       </div>
@@ -1173,7 +1251,7 @@
         <table class="bf-cmp-tbl">
           <thead><tr><th>Criterio auditable</th><th>CHASIDE (98 ítems Sí/No)</th><th>Tests comerciales cerrados</th><th>BIVEC Vocacional (O*NET + Big Five)</th></tr></thead>
           <tbody>
-            <tr><td><strong>Evidencia psicométrica</strong></td><td>Sin autor verificado; fallos CFA (2018, 2026)</td><td>Baremos propietarios de pago</td><td><strong>α = 0,74 a 0,81 · RSQ hexagonal = 0,99 (Rounds et al., 2016)</strong></td></tr>
+            <tr><td><strong>Evidencia psicométrica</strong></td><td>Sin autor verificado; sin manual oficial ni pasarela internacional (estudios 2018 y 2026)</td><td>Baremos propietarios de pago</td><td><strong>α = 0,74 a 0,81 · RSQ hexagonal = 0,99 (Rounds et al., 2016)</strong></td></tr>
             <tr><td><strong>Uso en tesis (DSpace) y aula</strong></td><td>Cuestionado por jurados académicos</td><td>Prohibido reproducir ítems</td><td><strong>Autorizado (O*NET Tools Developer License · 0 PII)</strong></td></tr>
             <tr><td><strong>Informes y cruce laboral</strong></td><td>Lista estática sin salarios ni gráficos</td><td>Cobro por pin individual</td><td><strong>Word (.docx) con gráficos + salarios en 22 países (USD 0 hasta 200)</strong></td></tr>
           </tbody>
@@ -1211,7 +1289,7 @@
       <button type="button" class="q-guide-x" onclick="document.getElementById('qGuide').classList.add('is-collapsed')" aria-label="Ocultar indicación">×</button>
     </div>
     <div id="qCounter" class="q-counter sr-only">Pregunta 1 de 30</div>
-    <div id="qText" class="q-text">Construir gabinetes de cocina</div>
+    <div id="qText" class="q-text">Construir gabinetes para cocinas</div>
 
     <div class="scale-poles-mob" aria-hidden="true">
       <span>← Me disgusta mucho</span>
@@ -1252,13 +1330,22 @@
         <h2 class="rep-h1" id="repTitle">Informe de Orientación Vocacional (Holland + Big Five)</h2>
         <p class="rep-sub" id="repMetaLine">O*NET® Mini Interest Profiler (30 reactivos) · Pasarela laboral en 22 países</p>
       </div>
-      <div class="panel-actions rep-bar no-print" style="flex:0 1 auto;width:auto;">
+      <div class="panel-actions rep-bar no-print" style="flex:0 1 auto;">
         <button type="button" class="btn btn-primary-act" onclick="window.VocApp&&window.VocApp.downloadIndividualDocx()">Descargar Word (.docx) con gráficos</button>
         <button type="button" id="btnVocShareCard" class="btn btn-soft btn-sec-act" onclick="window.VocApp&&window.VocApp.openShareCard()">Tarjeta para compartir</button>
-        <button type="button" id="btnSaveSelfAcct" class="save-acct-btn" onclick="window.VocApp&&window.VocApp.saveSelfToSuite(this)">Guardar en mi cuenta</button>
-        <button type="button" class="btn btn-ghost btn-sec-act" onclick="window.print()">Imprimir / PDF A4</button>
-        <button type="button" id="btnRetakeReport" class="btn btn-ghost btn-sec-act" onclick="window.VocApp&&window.VocApp.resetQuiz()">Repetir test</button>
+        <details class="more-drop">
+          <summary class="btn btn-ghost btn-sec-act">Más acciones ▾</summary>
+          <div class="more-drop-menu">
+            <button type="button" id="btnSaveSelfAcct" class="more-drop-item" onclick="window.VocApp&&window.VocApp.saveSelfToSuite(this)">Guardar en mi cuenta</button>
+            <button type="button" class="more-drop-item" onclick="window.print()">Imprimir / PDF A4</button>
+            <button type="button" id="btnRetakeReport" class="more-drop-item" onclick="window.VocApp&&window.VocApp.resetQuiz()">Repetir test</button>
+          </div>
+        </details>
       </div>
+    </div>
+
+    <div id="vocReportBetaBanner" class="voc-beta-banner">
+      <strong>[FASE DE CALIBRACIÓN · SIN BAREMOS EMPÍRICOS PROPIOS]</strong> Resultados generados con el banco exploratorio <strong>BIVEC-IP-30 v2.0-beta</strong> (CC BY 4.0 / CC0 1.0). Uso estrictamente exploratorio; no atribuir coeficientes psicométricos ni normas del O*NET® Mini-IP.
     </div>
 
     <div class="voc-res-two">
@@ -1272,6 +1359,48 @@
         <div class="card-kicker"><strong>Intensidad por área vocacional</strong><span>Escala de 0 a 20 puntos</span></div>
         <div id="vocBarsSlot"></div>
       </div>
+    </div>
+
+    <!-- TRIAJE DECE + ARTEFACTOS WORD PARA FAMILIAS Y ORIENTADORES -->
+    <div id="vocDeceTriageCard" class="rep-card voc-triage-card">
+      <div class="card-kicker">
+        <strong>Triaje de Madurez Vocacional y Estructura Hexagonal (DECE / Orientación)</strong>
+        <span id="vocTriageBadge" class="voc-triage-pill VERDE">○ Verde · Exploración Guiada</span>
+      </div>
+      <div id="vocStructStrip" class="voc-struct-strip"></div>
+      <div id="vocTriageReasons" style="font-size:0.83rem;color:var(--ink);line-height:1.52;margin-bottom:0.65rem;"></div>
+      <div id="vocTriageAction" style="font-size:0.81rem;color:var(--muted);background:var(--subtle);border:1px solid var(--line);border-radius:8px;padding:0.55rem 0.78rem;margin-bottom:0.8rem;"></div>
+      <div class="btn-row no-print">
+        <button type="button" class="btn btn-soft btn-sm" onclick="window.VocApp&&window.VocApp.downloadParentSummary()">Resumen para Familias (1 pág. .docx)</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="window.VocApp&&window.VocApp.downloadDeceScript()">Guion Entrevista DECE 15 min (.docx)</button>
+      </div>
+    </div>
+
+    <!-- ENRIQUECEDOR INTEGRAL v2.0 (VALORES + INDECISIÓN CDDQ/FOBO + BF-ES-20 INTEGRADO) -->
+    <div id="vocV2EnricherCard" class="rep-card no-print">
+      <div class="card-kicker">
+        <strong>Ajuste Integral v2.0 (Opcional · 60 s): Valores Laborales + Indecisión + Personalidad BF-ES-20</strong>
+        <span id="vocV2FormulaChip" style="color:var(--accent);font-weight:700;">100 % RIASEC puro</span>
+      </div>
+      <p style="margin:0 0 0.7rem;font-size:0.83rem;color:var(--muted);line-height:1.52;">Combina tus intereses de Holland con tus <strong>4 valores laborales</strong>, el tamiz breve de <strong>indecisión/FOBO (4 ítems)</strong> y el módulo <strong>BF-ES-20 (CC0)</strong> mediante fórmula transparente abierta (<code>0,60·RIASEC + 0,25·Valores + 0,15·Big Five</code>). Siempre conservamos visible el ajuste puro RIASEC.</p>
+
+      <details class="adv-disc" open>
+        <summary>1. Tus 4 Valores Laborales Prioritarios (1 = Nada importante · 5 = Imprescindible)</summary>
+        <div id="vocValuesSlot" style="margin-top:0.5rem;"></div>
+      </details>
+
+      <details class="adv-disc">
+        <summary>2. Tamiz Breve de Indecisión Vocacional, FOBO y Presión Externa (4 ítems · actualiza Triaje DECE)</summary>
+        <div id="vocIndecisionSlot" style="margin-top:0.5rem;"></div>
+        <div style="font-size:0.75rem;color:var(--muted);margin-top:0.45rem;">Privacidad ética: el reactivo de presión familiar es estrictamente confidencial para orientación y <strong>nunca</strong> se muestra en el Resumen para Familias.</div>
+      </details>
+
+      <details class="adv-disc" style="margin-bottom:0;">
+        <summary>3. Módulo Breve Integrado Big Five (BF-ES-20 · 20 ítems CC0 · <span id="vocBf20CountLbl">0 / 20</span>)</summary>
+        <div style="font-size:0.77rem;color:var(--muted);margin:0.45rem 0 0.5rem;">Versión breve en dominio público (4 ítems por dominio O/C/E/A/N; puntaje en escala directa 1 a 5 y 0 a 100 %, sin baremos T fabricados). Para puntuaciones T normativas completas en español (N = 2.518 en 15 países), usa el Test Big Five de 120 ítems.</div>
+        <div id="vocBf20Slot"></div>
+        <div id="vocBf20Summary" style="margin-top:0.55rem;font-size:0.8rem;color:#0F766E;font-weight:600;"></div>
+      </details>
     </div>
 
     <!-- CRUCE AUTOMÁTICO CON BIG FIVE -->
@@ -1308,24 +1437,31 @@
       </details>
     </div>
 
-    <!-- TOP 6 FAMILIAS DE CARRERAS EN 22 PAÍSES -->
+    <!-- TOP 6 FAMILIAS DE CARRERAS EN 22 PAÍSES (RUTA DUAL UNIVERSIDAD + TÉCNICO SUPERIOR / FP + IA OIT) -->
     <div class="rep-card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap;">
         <div>
-          <strong style="font-size:0.96rem;color:var(--ink);">Tus 6 familias de carreras más afines y panorama laboral</strong>
-          <span style="display:block;font-size:0.78rem;color:var(--muted);">Correlación vectorial O*NET-SOC × clasificación internacional UNESCO CINE-F</span>
+          <strong style="font-size:0.96rem;color:var(--ink);">Tus 6 familias de carreras más afines: Ruta Universitaria, Técnico Superior / FP y Horizonte IA</strong>
+          <span style="display:block;font-size:0.78rem;color:var(--muted);">Correlación vectorial O*NET-SOC × UNESCO CINE-F · Complementariedad IA (OIT WP 140 / WEF 2025)</span>
         </div>
         <label class="no-print" style="font-size:0.8rem;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:0.4rem;max-width:100%;min-width:0;flex-wrap:wrap;">
           País:
           <select id="repCountrySel" class="voc-country-sel" style="height:36px;padding:0 2rem 0 0.65rem;border:1px solid #cbd5e1;border-radius:8px;font-size:0.82rem;background:#fff;width:min(240px,100%);max-width:100%;min-width:0;text-overflow:ellipsis;"></select>
         </label>
       </div>
+      <div id="vocFitFormulaBanner" class="voc-src-banner" style="margin-top:0.65rem;border-left:3px solid var(--accent);"></div>
+      <div id="vocTrackFilterRow" class="pill-group no-print" style="margin-top:0.7rem;">
+        <button type="button" class="pill-btn active" data-track="both" onclick="window.VocApp&&window.VocApp.setTrackFilter('both', this)">Ambas rutas (Univ. + FP)</button>
+        <button type="button" class="pill-btn" data-track="univ" onclick="window.VocApp&&window.VocApp.setTrackFilter('univ', this)">Solo Universidad (4–6 años)</button>
+        <button type="button" class="pill-btn" data-track="fp" onclick="window.VocApp&&window.VocApp.setTrackFilter('fp', this)">Solo Técnico Superior / FP (2–3 años)</button>
+      </div>
       <div id="vocLaborMeta"></div>
+      <div id="vocOfficialPortalsBox"></div>
       <div id="vocCareersGrid" class="voc-career-grid"></div>
     </div>
 
     <!-- PERSONALIZAR INFORME WORD (.DOCX) CON GRÁFICOS EMBEBIDOS -->
-    <details class="quick-edit no-print" open>
+    <details class="quick-edit no-print">
       <summary>Personalizar encabezado del Informe Word (.docx) con gráficos</summary>
       <div class="qe-grid">
         <div><label for="vocOrgNameInp">Institución, colegio o consultorio</label><input id="vocOrgNameInp" type="text" placeholder="Ej. Dpto. de Orientación"></div>
@@ -1348,6 +1484,13 @@
       <div class="qe-grid" style="margin-bottom:0.75rem;">
         <div><label for="vocCourseCodeInp">Código del curso</label><input id="vocCourseCodeInp" type="text" value="CURSO-2026"></div>
         <div><label for="vocClassAliasInp">Alias anónimo (sin nombre real)</label><input id="vocClassAliasInp" type="text" placeholder="Vacío = EST-001 automático"></div>
+        <div>
+          <label for="vocClassWaveSel">Ola longitudinal (T1 → T2)</label>
+          <select id="vocClassWaveSel">
+            <option value="T1">T1 · Diagnóstico inicial (Pre)</option>
+            <option value="T2">T2 · Seguimiento (Post-orientación)</option>
+          </select>
+        </div>
       </div>
       <div class="btn-row">
         <button type="button" class="btn btn-sm" onclick="window.VocApp&&window.VocApp.saveCurrentToClassroom()">Guardar en cohorte local</button>
@@ -1406,7 +1549,7 @@
       </details>
     </div>
 
-    <div class="rep-foot">
+    <div id="vocRepFoot" class="rep-foot">
       <strong>Nota técnica y atribución oficial:</strong> Incluye información de las <em>O*NET® Career Exploration Tools</em> (USDOL/ETA) bajo O*NET Tools Developer License. Los puntajes reflejan intereses vocacionales autoinformados (0 a 20 por área) y deben integrarse con entrevista y exploración académica. Cita APA 7: Imbaquingo Castro, J. A. (2026). <em>Manual Técnico BIVEC-MT-03 (v1.0)</em>. BIVEC Open Lab.
     </div>
   </section>
@@ -1423,8 +1566,8 @@
       <button type="button" class="icon-sq-btn" onclick="document.getElementById('fichaModal').classList.remove('open')" aria-label="Cerrar">✕</button>
     </div>
     <p><strong>Instrumento base:</strong> O*NET® Mini Interest Profiler (30 reactivos oficiales en español, 5 por cada dimensión RIASEC de John Holland; Rounds et al., 2016).</p>
-    <p><strong>Confiabilidad y validez:</strong> Consistencia interna α = 0,74 a 0,81; estabilidad test-retest r = 0,73 a 0,81; convergencia con la forma de 60 ítems r = 0,95 a 0,96; ajuste estructural hexagonal circumplejo RSQ = 0,99 (N = 1.135).</p>
-    <p><strong>Integración Big Five y 22 países:</strong> Vinculación empírica con puntuaciones T de personalidad (BF-ES, DOI <code>10.5281/zenodo.19598581</code>) y pasarela abierta hacia 24 familias profesionales UNESCO CINE-F con referencias salariales oficiales en 22 países.</p>
+    <p><strong>Fiabilidad y validez:</strong> Consistencia interna del Mini-IP (30 ítems) α = 0,74 a 0,81; convergencia con la forma de 60 ítems r = 0,95 a 0,96; concordancia de letra dominante κ = 0,73; ajuste estructural hexagonal circumplejo Kruskal MDS STRESS &lt; 0,01 y RSQ = 0,99 (Rounds et al., 2016: Estudio 1 desarrollo N = 1.061; Estudio 2 validación independiente N = 575). Estabilidad test-retest de la forma breve de 60 ítems: r = 0,78 a 0,86 (Rounds et al., 2010, N = 125).</p>
+    <p><strong>Integración Big Five y 22 países:</strong> Vinculación empírica con puntuaciones T de personalidad (BF-ES, DOI <code>10.5281/zenodo.25072172</code>) y pasarela abierta hacia 24 familias profesionales UNESCO CINE-F con referencias salariales oficiales en 22 países.</p>
     <p><strong>Licencia:</strong> O*NET Tools Developer License (USDOL/ETA; reactivos en español bajo CC BY-ND 4.0) y código/documentación BIVEC-MT-03 bajo CC BY 4.0 / MIT.</p>
     <div class="modal-card-foot" style="gap:0.5rem;">
       <a class="btn btn-soft btn-sm" href="./recursos">Abrir Manual, Excel y SPSS</a>

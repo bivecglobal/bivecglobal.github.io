@@ -116,14 +116,14 @@
     {
       "@type": "ImageObject",
       "@id": "https://somosbivec.com/burnout-laboral/#img-cortes",
-      "name": "Puntos de corte CBI-19 (Borritz y Creedy), RCI individual y seguridad PB >= 75",
+      "name": "Puntos de corte CBI-19 (Borritz y Creedy), RCI individual y seguridad PB ≥ 75",
       "contentUrl": "https://somosbivec.com/burnout-laboral/img/interpretacion-cortes-cbi19-borritz-creedy.webp",
       "url": "https://somosbivec.com/burnout-laboral/img/interpretacion-cortes-cbi19-borritz-creedy.webp",
       "encodingFormat": "image/webp",
       "width": 1200,
       "height": 1500,
       "inLanguage": "es",
-      "caption": "Interpretación continua de 0 a 100, diferencia entre MID grupal (5 pts) y RCI individual (±16,3 / ±19,5 pts), y alerta de seguridad PB >= 75.",
+      "caption": "Interpretación continua de 0 a 100, diferencia entre MID grupal (5 pts) y RCI individual (±16,3 / ±19,5 pts), y alerta de seguridad PB ≥ 75.",
       "creator": {
         "@type": "Organization",
         "@id": "https://somosbivec.com/#organization",
@@ -249,7 +249,9 @@
     th,td{padding:.65rem .8rem;border-bottom:1px solid #F1F5F9;text-align:left;vertical-align:top}
     th{background:var(--subtle);color:var(--ink);font-weight:700;font-size:.79rem}
     figure{margin:1.35rem 0;background:var(--subtle);border:1px solid var(--line);border-radius:16px;padding:1rem;text-align:center}
-    figure img{display:block;width:100%;max-width:740px;height:auto;margin:0 auto;border-radius:10px;border:1px solid var(--line);cursor:zoom-in}
+    figure img{display:block;width:100%;max-width:740px;max-height:560px;object-fit:contain;height:auto;margin:0 auto;border-radius:10px;border:1px solid var(--line);cursor:zoom-in}
+    .tbl-hint{display:none;font-size:.75rem;color:var(--muted-2);text-align:right;margin:.2rem 0 .35rem}
+    @media(max-width:720px){.tbl-hint{display:block}}
     figcaption{margin-top:.7rem;font-size:.82rem;color:var(--muted);max-width:74ch;margin-left:auto;margin-right:auto}
     .code-box{position:relative;background:#0F172A;color:#E2E8F0;border-radius:12px;padding:1rem 1.15rem;overflow-x:auto;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;line-height:1.52;margin:.8rem 0 1.1rem}
     .code-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.5rem;font-family:var(--font);font-size:.78rem;color:#94A3B8}
@@ -347,7 +349,7 @@
         <div id="bvcDdTools" class="bvc-dd bvc-dd-wide" role="region" aria-label="Herramientas gratuitas">
           <div class="bvc-dd-col">
             <div class="bvc-dd-label">Calculadoras APA 7 gratis</div>
-            <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach, Omega y KR-20</strong><span>Confiabilidad + detección de ítems inversos</span></a>
+            <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach, Omega y KR-20</strong><span>Fiabilidad + detección de ítems inversos</span></a>
             <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/"><strong>Tamaño muestral (Cochran)</strong><span>Población finita/infinita + párrafo APA 7</span></a>
             <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken (IC 95 %)</strong><span>Validez por juicio de expertos + Word</span></a>
             <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk / K-S)</strong><span>Semáforo paramétrica vs. no paramétrica</span></a>
@@ -504,13 +506,14 @@
 </div>
 
 <figure>
-  <img src="/burnout-laboral/img/interpretacion-cortes-cbi19-borritz-creedy.webp" width="1200" height="1500" loading="lazy" alt="Tabla visual de puntos de corte CBI-19 (Borritz y Creedy), cambio grupal MID, cambio individual RCI y seguridad clínica PB >= 75" />
+  <img src="/burnout-laboral/img/interpretacion-cortes-cbi19-borritz-creedy.webp" width="1200" height="1500" loading="lazy" alt="Tabla visual de puntos de corte CBI-19 (Borritz y Creedy), cambio grupal MID, cambio individual RCI y seguridad clínica PB ≥ 75" />
   <figcaption>Figura 2. Bandas interpretativas continuas (0-49 Bajo, 50-74 Moderado, 75-99 Alto, 100 Severo), regla de seguimiento longitudinal y protocolo de seguridad clínica. Toca para ampliar.</figcaption>
 </figure>
 
 <h2>3. Evidencia psicométrica y cohortes ocupacionales publicadas</h2>
 <p>Las siguientes cifras proceden de estudios revisados por pares en Dinamarca e Iberoamérica. Son <strong>cohortes ocupacionales de referencia</strong> (no baremos poblacionales generales representativos por país) útiles para contextualizar resultados en tu capítulo de Metodología o Discusión:</p>
 
+<div class="tbl-hint">← Desliza la tabla lateralmente →</div>
 <div class="tbl-wrap">
   <table>
     <thead>
@@ -518,10 +521,10 @@
     </thead>
     <tbody>
       <tr><td><strong>Kristensen et al. (2005)</strong></td><td>Dinamarca · PUMA</td><td>1.914</td><td>35,9 ± 16,5</td><td>33,0 ± 17,7</td><td>30,9 ± 17,6</td><td>α = 0,85 a 0,87; predice bajas laborales.</td></tr>
-      <tr><td><strong>Molinero Ruiz et al. (2013)</strong></td><td>España · Multisector</td><td>377</td><td>32,2 ± 18,6</td><td>29,4 ± 17,1</td><td>34,5 (n=265)</td><td>α = 0,82 a 0,90; adaptación española base.</td></tr>
+      <tr><td><strong>Molinero Ruiz et al. (2013)</strong></td><td>España · Multisector</td><td>377 (de 479)</td><td>32,2 ± 18,6</td><td>29,4 ± 17,1</td><td>34,5 (n=265)</td><td>α = 0,82 a 0,90; adaptación española base.</td></tr>
       <tr><td><strong>Hernández Breña et al. (2022)</strong></td><td>Perú · PUCP</td><td>160</td><td>29,7 ± 14,8</td><td>27,8 ± 16,1</td><td>16,1 ± 13,4</td><td>ω = 0,91 a 0,92; test-retest ICC &gt; 0,66.</td></tr>
       <tr><td><strong>Cordero-Franco et al. (2022)</strong></td><td>México · Residentes</td><td>525</td><td>ND</td><td>ND</td><td>ND</td><td>α = 0,93 a 0,95; AFC 3 factores (CFI = 0,95).</td></tr>
-      <tr><td><strong>Amaya-Arias et al. (2025)</strong></td><td>Colombia · Salud</td><td>510</td><td>ND</td><td>ND</td><td>ND</td><td>ω = 0,89 a 0,92; señala efecto de método en <code>wb7</code>.</td></tr>
+      <tr><td><strong>Amaya-Arias (2026)</strong></td><td>Colombia · Salud</td><td>510</td><td>ND</td><td>ND</td><td>ND</td><td>ω = 0,89 a 0,92; señala efecto de método en <code>wb7</code>.</td></tr>
       <tr><td><strong>Cumming et al. (2024)</strong></td><td>Chile · Adultos</td><td>1.970</td><td>Estratificado</td><td>Estratificado</td><td>ND</td><td>PB moderado OR = 5,07 y alto OR = 10,26 en ideación suicida.</td></tr>
     </tbody>
   </table>
@@ -544,8 +547,33 @@
 </div>
 
 <section>
+  <h2>Comparativa objetiva en español: CBI-19 vs. MBI vs. OLBI vs. BAT-12</h2>
+  <p>Antes de elegir una escala de burnout para tesis o evaluación organizacional, conviene contrastar su licencia real, modelo teórico y alcance operativo:</p>
+  <div class="tbl-hint">← Desliza la tabla lateralmente →</div>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Instrumento</th><th>Ítems y dimensiones</th><th>Licencia académica / comercial</th><th>Ventaja y límite principal</th></tr></thead>
+      <tbody>
+        <tr><td><strong>CBI-19</strong> (Kristensen et al., 2005)</td><td>19 ítems · 3 escalas independientes (PB, WB, CB opcional)</td><td><strong>Abierta y gratuita</strong> en academia y empresas con cita (NFA/AMI)</td><td>Apto para cualquier puesto y anexos DSpace; mide fatiga nuclear (no evalúa deterioro cognitivo).</td></tr>
+        <tr><td><strong>MBI</strong> (Maslach &amp; Jackson)</td><td>22 ítems (HSS/ES) o 16 (GS) · 3 escalas</td><td>Comercial estricta (~2,75 USD/copia; mín. 50 copias Mind Garden)</td><td>Mayor volumen histórico de citas, pero prohíbe publicar el cuestionario completo en repositorios DSpace abiertos.</td></tr>
+        <tr><td><strong>OLBI</strong> (Demerouti et al., 2003)</td><td>16 ítems · Agotamiento y Desvinculación</td><td>Uso académico abierto con cita (verificar uso comercial)</td><td>Equilibra ítems positivos y negativos; menor estandarización de puntos de corte en RR. HH. LATAM.</td></tr>
+        <tr><td><strong>BAT-12 / BAT-23</strong> (Schaufeli et al., 2020)</td><td>12 o 23 ítems · Agotamiento, distancia mental, deterioro cognitivo y emocional</td><td>Libre investigación académica; <strong>uso comercial regulado</strong> por KU Leuven</td><td>Modelo contemporáneo más amplio; requiere autorización comercial expresa para consultoría o empresas.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section>
   <h2>Guías y herramientas del ecosistema Burnout CBI-19</h2>
   <div class="cluster-grid">
+    <a class="cluster-card" href="/burnout-laboral/meta-analisis-regema/">
+      <strong>Meta-análisis REGEMA v1.5 (PRISMA 2020) →</strong>
+      <span>22 informes hispanohablantes, fiabilidad combinada α = 0,87 a 0,91, referencias sectoriales, PDF y R.</span>
+    </a>
+    <a class="cluster-card" href="/test-burnout-cbi/?vista=equipo">
+      <strong>Panel Ejecutivo de Equipo B2B (v2.0) →</strong>
+      <span>Heatmap k ≥ 10 anti-resta, 6 drivers JD-R, T1 → T2 SGIC e Informe Ejecutivo Word (.docx).</span>
+    </a>
     <a class="cluster-card" href="/test-burnout-cbi/">
       <strong>Aplicar Test de Burnout online gratis →</strong>
       <span>13 o 19 ítems en 3 minutos, informe PDF A4, Excel y modo grupal hasta 200 casos.</span>
@@ -560,7 +588,7 @@
     </a>
     <a class="cluster-card" href="/burnout-laboral/empresas-equipos/">
       <strong>Burnout en empresas, RR. HH. y n8n/Make</strong>
-      <span>Pulsos 0 PII para equipos, API REST v1 y cumplimiento frente a NOM-035, Res. 2646 y MDT.</span>
+      <span>Pulsos 0 PII para equipos, API REST v1 y alcance frente a NOM-035, Res. 2646 y MDT.</span>
     </a>
     <a class="cluster-card" href="/test-burnout-cbi/recursos">
       <strong>Centro de descargas y Manual BIVEC-MT-04</strong>
@@ -641,7 +669,7 @@
 function cbiBand(v){
   if(v>=100) return {lbl:"Severo / Extremo (100)", cls:"p-high"};
   if(v>=75) return {lbl:"Alto · prioridad (75 a 99,9)", cls:"p-high"};
-  if(v>=50) return {lbl:"Moderado · riesgo >= 50", cls:"p-mod"};
+  if(v>=50) return {lbl:"Moderado · riesgo ≥ 50", cls:"p-mod"};
   return {lbl:"Bajo (< 50)", cls:"p-low"};
 }
 function updCbiSim(){

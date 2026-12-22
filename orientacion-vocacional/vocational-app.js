@@ -1,4 +1,4 @@
-/* BIVEC Open Lab — Unified Vocational Engine & Suite Controller (O*NET® Mini-IP 30 items + Connected Big Five + 22 Countries + ?estudio= + ?panel=)
+/* BIVEC Open Lab : Unified Vocational Engine & Suite Controller (O*NET® Mini-IP 30 items + Connected Big Five + 22 Countries + ?estudio= + ?panel=)
  * 100% client-side scoring, real embedded charts in Word (.docx), full BIVEC Account (/app/) integration, 2-test battery chaining & 0-PII Classroom Mode.
  */
 (function () {
@@ -705,7 +705,7 @@
         + '<h4>' + esc(m.name_es) + '</h4>'
         + '<div class="voc-labor-kpi">'
         + '<div><small>Referencia salarial (' + esc(state.country) + ')</small><strong>' + esc(lm.salary_display || "Ver fuente oficial") + '</strong></div>'
-        + '<div><small>Empleabilidad / demanda</small><strong>' + esc(lm.employability || "—") + '</strong></div>'
+        + '<div><small>Empleabilidad / demanda</small><strong>' + esc(lm.employability || ":") + '</strong></div>'
         + '</div>'
         + '<p class="voc-career-sub"><strong>Roles afines (O*NET®):</strong> ' + esc(anchors) + ' · <em>' + esc(m.job_zone_range) + '</em></p>'
         + '<p class="voc-career-b5"><strong>Clave Big Five:</strong> ' + esc(m.big5_synergy) + ' <span class="voc-watch-txt">' + esc(m.big5_watch) + '</span></p>'
@@ -884,7 +884,7 @@
     }).join("") + '</div>';
 
     var rows = state.classroomRecords.map(function (r, idx) {
-      var top1 = (r.result.top_career_matches && r.result.top_career_matches[0]) ? r.result.top_career_matches[0].name_es : "—";
+      var top1 = (r.result.top_career_matches && r.result.top_career_matches[0]) ? r.result.top_career_matches[0].name_es : ":";
       return '<tr><td><strong>' + esc(r.alias) + '</strong></td><td>' + esc(r.result.holland_code_3) + '</td><td>' + esc(top1) + '</td><td><button type="button" class="voc-del-row" data-i="' + idx + '" aria-label="Eliminar">✕</button></td></tr>';
     }).join("");
 
@@ -1166,7 +1166,7 @@
   }
 
   // =========================================================================
-  // EVALUATOR PANEL MODE (?panel=CODE) — FULL 1-ON-1 & GROUP SUITE DASHBOARD
+  // EVALUATOR PANEL MODE (?panel=CODE) : FULL 1-ON-1 & GROUP SUITE DASHBOARD
   // =========================================================================
   function partnerBaseFor(instId) {
     if (instId === "bf-es-1.3") return "/test-big-five-es/";
@@ -1320,7 +1320,7 @@
                 ? ' <a class="voc-rank-pill" style="text-decoration:none;" href="' + esc(partnerBaseFor(bat.partner_instrument_id) + '?panel=' + encodeURIComponent(bat.partner_code) + '&proto=' + encodeURIComponent(pHit.id)) + '">Big Five ✓</a>'
                 : ' <span style="font-size:0.73rem;color:#64748B;">· Pend. 2.°</span>')
             : '';
-          var dt = r.created_at ? new Date(r.created_at * 1000).toLocaleDateString("es-ES", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "—";
+          var dt = r.created_at ? new Date(r.created_at * 1000).toLocaleDateString("es-ES", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : ":";
           return '<tr>'
             + '<td><strong>' + esc(pidTxt) + '</strong>' + batPill + '</td>'
             + '<td><strong>' + esc(code3) + '</strong> <span style="color:#64748B;font-size:0.76rem;">(' + scoresRow.R + '-' + scoresRow.I + '-' + scoresRow.A + '-' + scoresRow.S + '-' + scoresRow.E + '-' + scoresRow.C + ')</span></td>'

@@ -34,13 +34,18 @@ def classify_band(score: Optional[float]) -> Optional[str]:
 
 def score_cbi19(items: Dict[str, Any], scale_mode: str = "0_4", include_client: bool = True) -> Dict[str, Any]:
     """Calcula las tres subescalas independientes del CBI-19 sin suma global."""
+    if scale_mode not in ("0_4", "0_100"):
+        raise ValueError("scale_mode debe ser '0_4' o '0_100'")
     def conv(item_id: str) -> Optional[int]:
         raw = items.get(item_id)
-        if raw is None or raw == "":
+        if raw is None or raw == "" or isinstance(raw, bool):
             return None
         try:
-            num = int(raw)
-        except (TypeError, ValueError):
+            dec = Decimal(str(raw).strip())
+            if dec != int(dec):
+                return None
+            num = int(dec)
+        except Exception:
             return None
         is_rev = (item_id == "wb7")
         if scale_mode == "0_4":
