@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <script>try{var _sp=new URLSearchParams(location.search);if(_sp.has("estudio")||_sp.has("panel")||_sp.has("modo")||_sp.has("directo")||_sp.has("applyHere"))location.replace("/test-orientacion-vocacional/"+location.search+location.hash);}catch(e){}</script>
-  <title>Test de Orientación Vocacional Holland y Big Five | BIVEC</title>
+  <title>Test de Orientación Vocacional Holland y Big Five | BIVEC Open Lab</title>
   <meta name="description" content="Guía completa del Test de Orientación Vocacional de Holland en español (O*NET Mini-IP, 30 ítems + cruce Big Five): 6 áreas RIASEC, salarios en 22 países, informe Word con gráficos, PDF y Excel." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://somosbivec.com/orientacion-vocacional/" />
@@ -80,7 +80,7 @@
       "creditText": "BIVEC Open Lab",
       "copyrightNotice": "© 2026 BIVEC Open Lab · CC BY 4.0",
       "license": "https://creativecommons.org/licenses/by/4.0/",
-      "acquireLicensePage": "https://somosbivec.com/test-orientacion-vocacional/recursos.html"
+      "acquireLicensePage": "https://somosbivec.com/test-orientacion-vocacional/recursos"
     },
     {
       "@type": "ImageObject",
@@ -97,7 +97,7 @@
       "creditText": "BIVEC Open Lab",
       "copyrightNotice": "© 2026 BIVEC Open Lab · CC BY 4.0",
       "license": "https://creativecommons.org/licenses/by/4.0/",
-      "acquireLicensePage": "https://somosbivec.com/test-orientacion-vocacional/recursos.html"
+      "acquireLicensePage": "https://somosbivec.com/test-orientacion-vocacional/recursos"
     },
     {
       "@type": "FAQPage",
@@ -250,17 +250,17 @@
     figure.viz-fig figcaption { padding:0.78rem 1.15rem; background:var(--subtle); border-top:1px solid var(--line); font-size:0.8rem; color:var(--muted); line-height:1.5; }
 
     /* HERRAMIENTAS INTERACTIVAS (CALCULADORA T + GENERADOR APA 7) */
-    .tools-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.1rem; }
-    .tool-card { background:var(--subtle); border:1px solid var(--line); border-radius:15px; padding:1.35rem 1.4rem; display:flex; flex-direction:column; gap:0.85rem; }
+    .tools-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:1.1rem; }
+    .tool-card { background:var(--subtle); border:1px solid var(--line); border-radius:15px; padding:1.35rem 1.4rem; display:flex; flex-direction:column; gap:0.85rem; min-width:0; }
     .tool-card h3 { margin:0; font-size:1rem; font-weight:700; color:var(--ink); letter-spacing:-0.015em; }
     .tool-sub { margin:-0.45rem 0 0; font-size:0.82rem; color:var(--muted); line-height:1.5; }
     .tpill-row { display:flex; flex-wrap:wrap; gap:0.35rem; }
     .tpill { height:32px; padding:0 0.68rem; border-radius:8px; border:1px solid var(--line-strong); background:#fff; color:var(--muted); font:inherit; font-size:0.78rem; font-weight:600; cursor:pointer; }
     .tpill.active { background:var(--brand); border-color:var(--brand); color:#fff; }
-    .t-in-row { display:grid; grid-template-columns:1fr 1fr; gap:0.65rem; }
-    .t-field { display:flex; flex-direction:column; gap:0.28rem; }
+    .t-in-row { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:0.65rem; }
+    .t-field { display:flex; flex-direction:column; gap:0.28rem; min-width:0; }
     .t-field label { font-size:0.77rem; font-weight:600; color:var(--ink); }
-    .t-field input { height:38px; padding:0 0.75rem; border:1px solid var(--line-strong); border-radius:8px; font:inherit; font-size:0.85rem; color:var(--ink); background:#fff; }
+    .t-field input, .t-field select { width:100%; max-width:100%; min-width:0; height:38px; padding:0 0.75rem; border:1px solid var(--line-strong); border-radius:8px; font:inherit; font-size:0.85rem; color:var(--ink); background:#fff; text-overflow:ellipsis; }
     .t-out { display:grid; grid-template-columns:repeat(3,1fr); gap:0.5rem; background:#fff; border:1px solid var(--line); border-radius:11px; padding:0.78rem 0.85rem; }
     .t-out-k { font-size:0.71rem; color:var(--muted-2); font-weight:600; }
     .t-out-v { font-size:1.15rem; font-weight:700; color:var(--brand); font-variant-numeric:tabular-nums; margin-top:2px; }
@@ -436,8 +436,8 @@
   @media (max-width:768px) { .bivec-top-btn { right:14px; bottom:calc(82px + env(safe-area-inset-bottom,0px)); width:38px; height:38px; } }
 </style>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261221u7" />
-  <script src="/shared/bivec-chrome.js?v=20261221u7" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261222u1" />
+  <script src="/shared/bivec-chrome.js?v=20261222u1" defer></script>
   <!-- BIVEC:CHROME:END -->
   <script src="/shared/bivec-apa-citation.js?v=20261221u7" defer></script>
 </head>
@@ -483,15 +483,15 @@
           </div>
           <div class="bvc-dd-col">
             <div class="bvc-dd-label">Manuales y API</div>
-            <a class="bvc-dd-a" href="/test-big-five-es/recursos.html">
+            <a class="bvc-dd-a" href="/test-big-five-es/recursos">
               <strong>Manual y recursos Big Five</strong>
               <span>PDF, baremos, Excel, SPSS, R y Python</span>
             </a>
-            <a class="bvc-dd-a" href="/test-phq-gad-es/recursos.html">
+            <a class="bvc-dd-a" href="/test-phq-gad-es/recursos">
               <strong>Manual y recursos PHQ-9 / GAD-7</strong>
               <span>PDF, baremos, Excel, SPSS, R y Python</span>
             </a>
-            <a class="bvc-dd-a" href="/test-orientacion-vocacional/recursos.html">
+            <a class="bvc-dd-a" href="/test-orientacion-vocacional/recursos">
               <strong>Manual y recursos Vocacional</strong>
               <span>PDF, Excel sin macros, Word editable y SPSS</span>
             </a>
@@ -588,9 +588,9 @@
     <details class="bvc-mob-acc">
       <summary>Manuales y comunidad <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
       <div class="bvc-mob-acc-body">
-        <a class="bvc-mob-a" href="/test-big-five-es/recursos.html">Manual Big Five (PDF, Excel y SPSS)</a>
-        <a class="bvc-mob-a" href="/test-phq-gad-es/recursos.html">Manual PHQ-9 / GAD-7 (PDF y R)</a>
-        <a class="bvc-mob-a" href="/test-orientacion-vocacional/recursos.html">Manual Vocacional (PDF, Word y Excel)</a>
+        <a class="bvc-mob-a" href="/test-big-five-es/recursos">Manual Big Five (PDF, Excel y SPSS)</a>
+        <a class="bvc-mob-a" href="/test-phq-gad-es/recursos">Manual PHQ-9 / GAD-7 (PDF y R)</a>
+        <a class="bvc-mob-a" href="/test-orientacion-vocacional/recursos">Manual Vocacional (PDF, Word y Excel)</a>
         <a class="bvc-mob-a" href="/colaborar/">Auditar Excel y colaborar</a>
         <a class="bvc-mob-a" href="/v/">Verificador de constancias (QR)</a>
         <a class="bvc-mob-a" href="/impacto/">Impacto abierto</a>
@@ -617,7 +617,7 @@
       <p class="lead">Explora intereses profesionales con el modelo hexagonal <strong>RIASEC de John Holland</strong> (30 actividades oficiales en español), vincúlalo automáticamente con <strong>personalidad Big Five</strong> y consulta referencias salariales oficiales en <strong>22 países</strong>, con informes <strong>Word (.docx) editables con gráficos</strong>, PDF, Excel y SPSS.</p>
       <div class="cta-row">
         <a class="btn" href="/test-orientacion-vocacional/">Hacer el test gratis →</a>
-        <a class="btn btn-soft" href="/test-orientacion-vocacional/recursos.html">Manual PDF, Excel y SPSS</a>
+        <a class="btn btn-soft" href="/test-orientacion-vocacional/recursos">Manual PDF, Excel y SPSS</a>
       </div>
     </div>
 
@@ -658,7 +658,7 @@
         <img src="/orientacion-vocacional/img/hexagono-holland-bigfive-bivec.webp" alt="Hexágono vocacional de John Holland (RIASEC) y correlaciones empíricas con el modelo de personalidad Big Five" width="1600" height="900" loading="lazy" />
         <span class="zoom-pill" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg></span>
       </div>
-      <figcaption><strong>Figura 1.</strong> Estructura hexagonal circumpleja RIASEC (<code>RSQ = 0,99</code>) y matriz de convergencia empírica con personalidad Big Five (Rounds et al., 2016, <em>N</em> = 575). Toca la imagen para ampliarla.</figcaption>
+      <figcaption><strong>Figura 1.</strong> Estructura hexagonal de intereses RIASEC (<code>RSQ = 0,99</code>) y relación empírica con los rasgos de personalidad Big Five (Rounds et al., 2016, <em>N</em> = 575). Toca la imagen para ampliarla.</figcaption>
     </figure>
   </section>
 
@@ -748,11 +748,11 @@
         <div class="t-in-row">
           <div class="t-field">
             <label for="expCountry">País (22 jurisdicciones)</label>
-            <select id="expCountry" style="height:38px;padding:0 0.65rem;border:1px solid var(--line-strong);border-radius:8px;background:#fff;font:inherit;font-size:0.84rem;"></select>
+            <select id="expCountry" style="width:100%;max-width:100%;min-width:0;height:38px;padding:0 0.65rem;border:1px solid var(--line-strong);border-radius:8px;background:#fff;font:inherit;font-size:0.84rem;text-overflow:ellipsis;"></select>
           </div>
           <div class="t-field">
             <label for="expCluster">Familia profesional (CINE-F)</label>
-            <select id="expCluster" style="height:38px;padding:0 0.65rem;border:1px solid var(--line-strong);border-radius:8px;background:#fff;font:inherit;font-size:0.84rem;"></select>
+            <select id="expCluster" style="width:100%;max-width:100%;min-width:0;height:38px;padding:0 0.65rem;border:1px solid var(--line-strong);border-radius:8px;background:#fff;font:inherit;font-size:0.84rem;text-overflow:ellipsis;"></select>
           </div>
         </div>
         <div id="expOut" class="apa-out">Cargando observatorios laborales...</div>
@@ -761,7 +761,7 @@
       <div class="tool-card">
         <h3>Cómo citar en tesis o informe institucional (APA 7)</h3>
         <p class="tool-sub">Referencia técnica lista para copiar en capítulos de Metodología, informes de colegios o artículos:</p>
-        <div id="hubApaBox" class="apa-out">Imbaquingo Castro, J. A. (2026). Orientación Vocacional de Holland en Español (O*NET® Mini-IP, 30 ítems), Matriz Personalidad Big Five y Crosswalk Laboral en 22 Países (Manual Técnico BIVEC-MT-03, Versión 1.0). BIVEC Open Lab. https://somosbivec.com/test-orientacion-vocacional/recursos.html</div>
+        <div id="hubApaBox" class="apa-out">Imbaquingo Castro, J. A. (2026). Orientación Vocacional de Holland en Español (O*NET® Mini-IP, 30 ítems), Matriz Personalidad Big Five y Crosswalk Laboral en 22 Países (Manual Técnico BIVEC-MT-03, Versión 1.0). BIVEC Open Lab. https://somosbivec.com/test-orientacion-vocacional/recursos</div>
         <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
           <button type="button" class="btn btn-sm" onclick="if(window.BivecCopy)window.BivecCopy(document.getElementById('hubApaBox').textContent,this,'✓ Cita APA 7 copiada')">Copiar cita APA 7</button>
           <button type="button" class="btn btn-soft btn-sm" onclick="if(window.BivecApaCitation)window.BivecApaCitation.openDrawer('vocacional',{},'references')">Párrafo de Método y BibTeX</button>
@@ -780,7 +780,7 @@
 
   <section id="comparativa" class="sec">
     <h2>Comparativa técnica: O*NET Mini-IP + Big Five frente a CHASIDE, Kuder y SDS</h2>
-    <p class="geo-ans">Muchos departamentos de orientación y tesistas siguen utilizando cuestionarios fotocopiados sin respaldo factorial o restringidos por derechos comerciales. Esta tabla resume las diferencias verificables para comités académicos:</p>
+    <p class="geo-ans">Muchos departamentos de orientación y tesistas siguen utilizando cuestionarios fotocopiados sin respaldo científico comprobado o protegidos por derechos comerciales cerrados. Esta tabla resume las diferencias verificables para comités académicos:</p>
     <p class="tbl-hint">← Desliza la tabla lateralmente para ver todas las columnas →</p>
     <div class="tbl-wrap">
       <table>
@@ -794,8 +794,8 @@
           </tr>
         </thead>
         <tbody>
-          <tr><td><strong>Tiempo y formato</strong></td><td>15 a 20 min (dicotómico)</td><td>25 a 45 min</td><td>20 a 30 min</td><td class="hl"><strong>3 a 4 min (30 ítems Likert 1 a 5)</strong></td></tr>
-          <tr><td><strong>Validez estructural</strong></td><td>Fallo de convergencia CFA (2018, 2026)</td><td>Baremos propietarios</td><td>Modelo RIASEC clásico</td><td class="hl"><span class="ok-mk">✓</span> <strong>RSQ = 0,99 · α = 0,74 a 0,81 (Rounds, 2016)</strong></td></tr>
+          <tr><td><strong>Tiempo y formato</strong></td><td>15 a 20 min (solo Sí/No)</td><td>25 a 45 min</td><td>20 a 30 min</td><td class="hl"><strong>3 a 4 min (30 ítems escala 1 a 5)</strong></td></tr>
+          <tr><td><strong>Validez científica</strong></td><td>No confirma sus 14 áreas (estudios 2018 y 2026)</td><td>Baremos propietarios</td><td>Modelo RIASEC clásico</td><td class="hl"><span class="ok-mk">✓</span> <strong>Ajuste hexagonal RSQ = 0,99 · α = 0,74 a 0,81 (Rounds, 2016)</strong></td></tr>
           <tr><td><strong>Licencia para tesis (DSpace)</strong></td><td>Sin autoría original verificable</td><td>Copyright comercial cerrado</td><td>Pago por ejemplar (PAR)</td><td class="hl"><span class="ok-mk">✓</span> <strong>Legal y abierta (O*NET Tools License)</strong></td></tr>
           <tr><td><strong>Cruce personalidad + salarios</strong></td><td>No incluye</td><td>No incluye</td><td>No incluye</td><td class="hl"><span class="ok-mk">✓</span> <strong>Big Five automático + 22 países</strong></td></tr>
           <tr><td><strong>Entregables descargables</strong></td><td>Suma manual</td><td>Informe cerrado</td><td>Hoja impresa</td><td class="hl"><span class="ok-mk">✓</span> <strong>Word (.docx) con gráficos, Excel, SPSS y ZIP</strong></td></tr>
@@ -808,7 +808,7 @@
     <h2>Guías específicas, plantillas descargables y comparativas para tesis</h2>
     <p class="geo-ans">Accede directamente a la documentación adaptada a tu perfil (orientación escolar, cambio de carrera en adultos, descarga de plantillas o sustento metodológico de tesis):</p>
     <div class="factor-grid">
-      <a class="f-card" href="/test-orientacion-vocacional/recursos.html" style="display:block;border-color:var(--brand);">
+      <a class="f-card" href="/test-orientacion-vocacional/recursos" style="display:block;border-color:var(--brand);">
         <div class="f-top"><span class="bento-ico navy">PDF</span><div><h3>Manual Técnico, Excel, Word y SPSS</h3><span class="f-equiv">Página oficial de descargas y vista previa</span></div></div>
         <p class="f-desc" style="margin:0;">Descarga el Manual BIVEC-MT-03, cuadernillo A4, Excel autocalificable sin macros, informe Word, consentimiento parental y sintaxis SPSS.</p>
       </a>
@@ -840,7 +840,7 @@
     <div class="faq-list">
       <details class="faq-item">
         <summary>¿Por qué usar el modelo RIASEC de Holland (O*NET Mini-IP) en lugar de CHASIDE?</summary>
-        <p>CHASIDE (98 preguntas Sí/No) carece de autoría psicométrica original verificada y análisis factoriales confirmatorios recientes en población latinoamericana (2018 y 2026) reportaron falta de convergencia en su modelo de 14 factores. O*NET Mini-IP mide las 6 dimensiones de Holland en 30 reactivos con alfa de 0,74 a 0,81, ajuste hexagonal RSQ = 0,99 y correlación de 0,95 a 0,96 con la forma extensa de 60 reactivos.</p>
+        <p>CHASIDE (98 preguntas de solo Sí o No) no tiene autor original verificable y estudios recientes en Latinoamérica (2018 y 2026) comprobaron que sus preguntas no logran separar realmente las 14 áreas que promete. En cambio, O*NET Mini-IP mide las 6 áreas de Holland en solo 30 actividades (α = 0,74 a 0,81; ajuste hexagonal RSQ = 0,99) y coincide al 95 % con la versión larga de 60 ítems.</p>
       </details>
       <details class="faq-item">
         <summary>¿Qué aporta unir intereses vocacionales de Holland con personalidad Big Five?</summary>
@@ -854,10 +854,10 @@
 
     <div id="citar" class="cite-box">
       <h3>Cita recomendada en APA 7.ª edición</h3>
-      <p class="cite-txt" id="apaBottomTxt">Imbaquingo Castro, J. A. (2026). Orientación Vocacional de Holland en Español (O*NET® Mini-IP, 30 ítems), Matriz Personalidad Big Five y Crosswalk Laboral en 22 Países (Manual Técnico BIVEC-MT-03, Versión 1.0). BIVEC Open Lab. https://somosbivec.com/test-orientacion-vocacional/recursos.html</p>
+      <p class="cite-txt" id="apaBottomTxt">Imbaquingo Castro, J. A. (2026). Orientación Vocacional de Holland en Español (O*NET® Mini-IP, 30 ítems), Matriz Personalidad Big Five y Crosswalk Laboral en 22 Países (Manual Técnico BIVEC-MT-03, Versión 1.0). BIVEC Open Lab. https://somosbivec.com/test-orientacion-vocacional/recursos</p>
       <div style="display:flex;flex-wrap:wrap;gap:0.55rem;">
         <button type="button" class="btn btn-sm" onclick="if(window.BivecCopy)window.BivecCopy(document.getElementById('apaBottomTxt').textContent,this,'✓ Cita copiada')">Copiar cita APA 7</button>
-        <a class="btn btn-soft btn-sm" href="/test-orientacion-vocacional/recursos.html">Descargar Manual PDF y Excel →</a>
+        <a class="btn btn-soft btn-sm" href="/test-orientacion-vocacional/recursos">Descargar Manual PDF y Excel →</a>
       </div>
     </div>
 
@@ -869,7 +869,7 @@
 
 <div id="mobSticky" class="mob-sticky" aria-label="Acceso rápido al test">
   <a class="btn ms-main" href="/test-orientacion-vocacional/">Hacer test gratis →</a>
-  <a class="btn btn-soft" href="/test-orientacion-vocacional/recursos.html">Manual PDF</a>
+  <a class="btn btn-soft" href="/test-orientacion-vocacional/recursos">Manual PDF</a>
 </div>
 
 <!-- VISOR LIGHTBOX TACTIL CON SWIPE, ZOOM, DESCARGA Y COMPARTIR -->
@@ -925,9 +925,9 @@
 
       <div class="bvc-ftr-col">
         <h4>Manuales y API</h4>
-        <a href="/test-big-five-es/recursos.html">Manual Big Five (BF-ES)</a>
-        <a href="/test-phq-gad-es/recursos.html">Manual PHQ-9 / GAD-7</a>
-        <a href="/test-orientacion-vocacional/recursos.html">Manual Vocacional (Holland)</a>
+        <a href="/test-big-five-es/recursos">Manual Big Five (BF-ES)</a>
+        <a href="/test-phq-gad-es/recursos">Manual PHQ-9 / GAD-7</a>
+        <a href="/test-orientacion-vocacional/recursos">Manual Vocacional (Holland)</a>
         <a href="/tesis/">Matriz para tesis</a>
         <a href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">API REST y MCP ↗</a>
         <a href="/llms.txt">Índice para IA (llms.txt)</a>
@@ -985,8 +985,9 @@
       try {
         const saved = (localStorage.getItem("bivec:jurisdiction") || "").toUpperCase();
         if (cw.labor_sources[saved]) cSel.value = saved;
-        else if (cw.labor_sources.EC) cSel.value = "EC";
+        else if (cw.labor_sources.INT) cSel.value = "INT";
       } catch(e) {}
+      let expCountryTouched = false;
       fSel.innerHTML = cw.career_clusters.map(function(cl, i) {
         return '<option value="' + i + '">' + cl.name_es + ' (' + cl.riasec_primary + ')</option>';
       }).join("");
@@ -999,9 +1000,22 @@
           + '<strong>Referencia salarial (' + sm.country + '):</strong> ' + (lm.salary_display || 'Ver fuente') + ' · <strong>Inserción:</strong> ' + (lm.employability || '') + '<br>'
           + '<span style="font-size:0.76rem;color:#475569;">Fuente: ' + sm.source_name + ' (' + sm.reference_year + '). ' + cl.big5_synergy + '</span>';
       }
-      cSel.addEventListener("change", upd);
+      cSel.addEventListener("change", function() {
+        expCountryTouched = true;
+        try { localStorage.setItem("bivec:jurisdiction", cSel.value); } catch(e) {}
+        upd();
+      });
       fSel.addEventListener("change", upd);
       upd();
+      if (!localStorage.getItem("bivec:jurisdiction")) {
+        const applyGeoIso = function(iso) {
+          if (expCountryTouched) return;
+          const pick = (iso && cw.labor_sources[iso]) ? iso : (cw.labor_sources.INT ? "INT" : cSel.value);
+          if (cSel.value !== pick) { cSel.value = pick; upd(); }
+        };
+        if (window.BivecGeo && window.BivecGeo.resolve) window.BivecGeo.resolve().then(applyGeoIso);
+        else fetch("https://api.somosbivec.com/api/geo").then(function(r){ return r.ok ? r.json() : null; }).then(function(g){ applyGeoIso(g && g.country_iso); }).catch(function(){});
+      }
     }).catch(function() {});
 
   // Lightbox táctil unificado 1:1 con Big Five (swipe 1 dedo, pinch 2 dedos, arrastre con zoom, teclado e historial)

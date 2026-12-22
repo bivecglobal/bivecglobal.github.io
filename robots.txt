@@ -1,60 +1,12 @@
+# BIVEC Open Lab — Directiva unificada RFC 9309 para Google, Bing e IA
+# Nota: /app/ utiliza X-Robots-Tag + <meta name="robots" content="noindex, nofollow"> sin bloqueo robots.txt
+# para que todos los rastreadores (Googlebot, Bingbot, Applebot, DuckDuckBot) lean el noindex limpiamente.
 User-agent: *
 Allow: /
-Disallow: /app/
 Disallow: /api/
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
-# Buscadores tradicionales y asistentes IA en tiempo real (Search & Fetchers)
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: GPTBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Perplexity-User
-Allow: /
-
-User-agent: Meta-ExternalFetcher
-Allow: /
-
-User-agent: Meta-WebIndexer
-Allow: /
-
-User-agent: meta-externalagent
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: Claude-SearchBot
-Allow: /
-
-User-agent: Claude-User
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
-User-agent: Applebot-Extended
-Allow: /
-
-User-agent: DuckAssistBot
-Allow: /
-
-# Nota: /app/ utiliza <meta name="robots" content="noindex, nofollow"> para desindexación limpia sin bloqueos robots.txt.
-# Documentación estructurada para motores de búsqueda e IA:
+# Recursos estructurados para motores de búsqueda e IA:
 # https://somosbivec.com/llms.txt
 # https://somosbivec.com/llms-full.txt
 # https://somosbivec.com/instruments.json

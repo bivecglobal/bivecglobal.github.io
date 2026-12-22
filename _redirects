@@ -1,2 +1,6 @@
 # Consolidar archivos vocacionales hacia la ruta canónica /test-orientacion-vocacional/archivos/
 /orientacion-vocacional/archivos/* /test-orientacion-vocacional/archivos/:splat 301
+
+# Redirecciones limpias de rutas heredadas de consultoría hacia BIVEC Open Lab
+/acerca-de /nosotros/ 301
+/acerca-de/* /nosotros/ 301

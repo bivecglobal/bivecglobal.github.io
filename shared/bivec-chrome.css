@@ -17,6 +17,8 @@
 
 html { scroll-padding-top: 76px; }
 body { overflow-x: clip; -webkit-font-smoothing: antialiased; }
+select { max-width: 100%; min-width: 0; }
+.tool-card, .t-field, .dl-card { min-width: 0; }
 *:focus:not(:focus-visible) { outline: none; }
 *:focus-visible { outline: 2px solid var(--bvc-brand); outline-offset: 2px; }
 ::placeholder { color: #64748B; opacity: 1; }

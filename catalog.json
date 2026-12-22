@@ -31,7 +31,7 @@
         },
         {
           "label": "Documentación y Vista Previa",
-          "url": "https://somosbivec.com/test-big-five-es/recursos.html"
+          "url": "https://somosbivec.com/test-big-five-es/recursos"
         },
         {
           "label": "Manual Técnico PDF (39 págs.)",
@@ -104,7 +104,7 @@
         },
         {
           "label": "Documentación y Vista Previa",
-          "url": "https://somosbivec.com/test-phq-gad-es/recursos.html"
+          "url": "https://somosbivec.com/test-phq-gad-es/recursos"
         },
         {
           "label": "Manual Técnico PDF (37 págs.)",
@@ -205,7 +205,7 @@
       "license": "MIT",
       "doi": "",
       "related_manual_doi": "10.5281/zenodo.25072172",
-      "doi_url": "https://somosbivec.com/test-big-five-es/recursos.html",
+      "doi_url": "https://somosbivec.com/test-big-five-es/recursos",
       "primary_label": "Abrir herramienta",
       "primary_url": "https://somosbivec.com/test-big-five-es/",
       "links": [
@@ -261,7 +261,7 @@
       "metrics": "28/28 Vectores de Oro · Excel A4 sin macros · SPSS · R · Python · Jamovi · HL7 FHIR R4",
       "license": "MIT",
       "doi": "",
-      "doi_url": "https://somosbivec.com/test-phq-gad-es/recursos.html",
+      "doi_url": "https://somosbivec.com/test-phq-gad-es/recursos",
       "primary_label": "Abrir herramienta",
       "primary_url": "https://somosbivec.com/test-phq-gad-es/",
       "links": [
@@ -271,7 +271,7 @@
         },
         {
           "label": "Documentación y Vista Previa",
-          "url": "https://somosbivec.com/test-phq-gad-es/recursos.html"
+          "url": "https://somosbivec.com/test-phq-gad-es/recursos"
         },
         {
           "label": "Excel Automatizado A4 + Grupal",

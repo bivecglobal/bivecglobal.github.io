@@ -1,41 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Documentos PDF canónicos (Manuales Técnicos, Cuadernillos A4 y Anexos) con metadatos completos -->
+  <!-- 6 PDFs estrella canónicos (3 Manuales Técnicos + 3 Cuadernillos A4 Imprimibles) sin canibalizar guías HTML -->
   <url>
-    <loc>https://somosbivec.com/test-phq-gad-es/archivos/Anexo1_Cuadernillo_Imprimible_1Pagina_PHQ9_GAD7_ES.pdf</loc>
-    <lastmod>2026-12-21</lastmod>
-  </url>
-  <url>
-    <loc>https://somosbivec.com/test-phq-gad-es/archivos/Anexo1B_Tarjeta_Showcard_18pt_ContrasteAlto.pdf</loc>
-    <lastmod>2026-12-21</lastmod>
-  </url>
-  <url>
-    <loc>https://somosbivec.com/test-phq-gad-es/archivos/Anexo2_Hoja_Perfil_Clinico_y_Seguimiento_RCI_MCID.pdf</loc>
-    <lastmod>2026-12-21</lastmod>
-  </url>
-  <url>
-    <loc>https://somosbivec.com/test-phq-gad-es/archivos/Anexo3_Dossier_CEISH_Guiones_y_Lineas_Crisis.pdf</loc>
-    <lastmod>2026-12-21</lastmod>
-  </url>
-  <url>
-    <loc>https://somosbivec.com/test-phq-gad-es/archivos/Manual_Tecnico_PHQ9_GAD7_PHQADS_ES_v1.0.pdf</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://somosbivec.com/test-big-five-es/archivos/BF-ES_Manual_Tecnico_Completo_v1.3.pdf</loc>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://somosbivec.com/test-big-five-es/archivos/BF-ES_Anexo1_Cuadernillo_y_Respuestas.pdf</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
-    <loc>https://somosbivec.com/test-big-five-es/archivos/BF-ES_Anexo2_Hoja_de_Perfil_y_Baremos.pdf</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://somosbivec.com/test-phq-gad-es/archivos/Manual_Tecnico_PHQ9_GAD7_PHQADS_ES_v1.0.pdf</loc>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
-    <loc>https://somosbivec.com/test-big-five-es/archivos/BF-ES_Anexo3_Consentimiento_Informado_CEISH.pdf</loc>
-    <lastmod>2026-12-21</lastmod>
-  </url>
-  <url>
-    <loc>https://somosbivec.com/test-big-five-es/archivos/BF-ES_Manual_Tecnico_Completo_v1.3.pdf</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://somosbivec.com/test-phq-gad-es/archivos/Anexo1_Cuadernillo_Imprimible_1Pagina_PHQ9_GAD7_ES.pdf</loc>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://somosbivec.com/test-orientacion-vocacional/archivos/Manual_Tecnico_Orientacion_Vocacional_Holland_BigFive_ES_v1.0.pdf</loc>
@@ -43,10 +23,6 @@
   </url>
   <url>
     <loc>https://somosbivec.com/test-orientacion-vocacional/archivos/Test_de_Holland_RIASEC_30_Items_BIVEC_A4.pdf</loc>
-    <lastmod>2026-12-22</lastmod>
-  </url>
-  <url>
-    <loc>https://somosbivec.com/test-orientacion-vocacional/archivos/Guia_Comparativa_Holland_vs_CHASIDE_BIVEC.pdf</loc>
     <lastmod>2026-12-22</lastmod>
   </url>
 </urlset>

@@ -89,7 +89,7 @@
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://somosbivec.com/test-big-five-es/recursos.html</loc>
+    <loc>https://somosbivec.com/test-big-five-es/recursos</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
@@ -233,7 +233,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://somosbivec.com/test-phq-gad-es/recursos.html</loc>
+    <loc>https://somosbivec.com/test-phq-gad-es/recursos</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
@@ -356,7 +356,7 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://somosbivec.com/test-orientacion-vocacional/recursos.html</loc>
+    <loc>https://somosbivec.com/test-orientacion-vocacional/recursos</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>

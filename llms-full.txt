@@ -66,7 +66,7 @@ Para evolucionar los baremos operativos hacia normas nativas estratificadas por 
 
 ## 5. Archivos oficiales BF-ES alojados en somosbivec.com y citación APA 7
 
-- Documentación y vista previa: https://somosbivec.com/test-big-five-es/recursos.html
+- Documentación y vista previa: https://somosbivec.com/test-big-five-es/recursos
 - Repositorio GitHub oficial: https://github.com/bivecglobal/test-big-five-es
 - Manual Técnico Completo PDF (39 págs.): https://somosbivec.com/test-big-five-es/archivos/BF-ES_Manual_Tecnico_Completo_v1.3.pdf
 - Test Automatizado en Excel (sin macros): https://somosbivec.com/test-big-five-es/archivos/BF-ES_Test-Big-Five-ES-Automatizado-Excel_v1.3.xlsx
@@ -94,7 +94,7 @@ Johnson, J. A. (2014). Measuring thirty facets of the Five Factor Model with a 1
 - Guías por escala: https://somosbivec.com/phq-9/ (depresión) y https://somosbivec.com/gad-7/ (ansiedad)
 - Aplicador web gratuito (individual, grupal, PHQ-8 y seguimiento RCI): https://somosbivec.com/test-phq-gad-es/
 - DOI oficial (Figshare / DataCite): https://doi.org/10.6084/m9.figshare.35444722
-- Documentación técnica, vista previa y descargas: https://somosbivec.com/test-phq-gad-es/recursos.html
+- Documentación técnica, vista previa y descargas: https://somosbivec.com/test-phq-gad-es/recursos
 - Manual Técnico Completo PDF (37 págs., apéndices A–D): https://somosbivec.com/test-phq-gad-es/archivos/Manual_Tecnico_PHQ9_GAD7_PHQADS_ES_v1.0.pdf
 - Plantilla Excel Automatizada (A4 individual + 200 casos grupal, sin macros): https://somosbivec.com/test-phq-gad-es/archivos/BIVEC_PHQ9_GAD7_Automatizado_v1.0.xlsx
 - Libro Maestro de Baremos y RCI (4 hojas Excel): https://somosbivec.com/test-phq-gad-es/archivos/BIVEC_PHQ9_GAD7_Baremos_y_RCI_v1.0.xlsx

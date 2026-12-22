@@ -940,8 +940,8 @@
   
   /* Extensiones limpias de Orientación Vocacional sobre el sistema visual Big Five */
   .voc-top-bar-row { display:flex; align-items:center; justify-content:space-between; gap:0.65rem; flex-wrap:wrap; margin-bottom:1.1rem; padding:0.62rem 0.85rem; background:var(--subtle); border:1px solid var(--line); border-radius:10px; font-size:0.82rem; }
-  .voc-top-bar-row label { font-weight:600; color:var(--ink); display:inline-flex; align-items:center; gap:0.45rem; }
-  .voc-top-bar-row select { height:38px; padding:0 2rem 0 0.7rem; border:1px solid #cbd5e1; border-radius:8px; background-color:#fff; color:var(--ink); font:inherit; font-size:0.82rem; min-width:210px; max-width:100%; }
+  .voc-top-bar-row label { font-weight:600; color:var(--ink); display:flex; align-items:center; gap:0.45rem; flex:1 1 240px; min-width:0; max-width:100%; flex-wrap:wrap; }
+  .voc-top-bar-row select { height:38px; padding:0 2rem 0 0.7rem; border:1px solid #cbd5e1; border-radius:8px; background-color:#fff; color:var(--ink); font:inherit; font-size:0.82rem; width:min(265px, 100%); max-width:100%; min-width:0; flex:1 1 180px; text-overflow:ellipsis; }
   .voc-aula-chip { display:inline-flex; align-items:center; gap:0.35rem; height:34px; padding:0 0.75rem; border-radius:999px; border:1px solid #cbd5e1; background:#fff; color:var(--muted); font:inherit; font-size:0.78rem; font-weight:600; cursor:pointer; }
   .voc-aula-chip.active { background:#ECFDF5; border-color:#99F6E4; color:#0F766E; }
   .voc-aula-note { display:none; margin:0 0 1.1rem; padding:0.72rem 0.9rem; background:#ECFDF5; border:1px solid #99F6E4; border-left:3px solid #0F766E; border-radius:9px; font-size:0.81rem; color:#134E4A; line-height:1.48; }
@@ -982,7 +982,7 @@
   <script src="../shared/bivec-consent-legal.js?v=20261221u7"></script>
   <script src="../shared/bivec-docx-apa7.js?v=20261221u7" defer></script>
   <script src="../orientacion-vocacional/vocational-export.js?v=20261221u7" defer></script>
-  <script src="./vocational-standalone.js?v=20261221u9" defer></script>
+  <script src="./vocational-standalone.js?v=20261222u1" defer></script>
 </head>
 <body>
 <div id="bivecToast" class="toast-pill no-print" role="status" aria-live="polite"></div>
@@ -1156,7 +1156,7 @@
       <div id="vocClassroomList"></div>
     </div>
 
-    <p id="startFoot" class="start-foot">Documentación y descargas: <a href="../orientacion-vocacional/">Guía vocacional y 22 países</a> · <a href="../orientacion-vocacional/test-de-holland-pdf-excel/">Cuadernillo PDF y Excel</a> · <a href="../orientacion-vocacional/modelo-informe-orientacion-vocacional-word/">Modelo de informe Word</a> · <a href="./recursos.html">Manual completo y recursos</a>.</p>
+    <p id="startFoot" class="start-foot">Documentación y descargas: <a href="../orientacion-vocacional/">Guía vocacional y 22 países</a> · <a href="../orientacion-vocacional/test-de-holland-pdf-excel/">Cuadernillo PDF y Excel</a> · <a href="../orientacion-vocacional/modelo-informe-orientacion-vocacional-word/">Modelo de informe Word</a> · <a href="./recursos">Manual completo y recursos</a>.</p>
 
     <div id="bfSeoGuide" class="bf-seo-guide" style="margin-top:2.8rem;">
       <h2>¿Qué mide el Test de Orientación Vocacional de Holland (O*NET Mini-IP)?</h2>
@@ -1181,7 +1181,7 @@
       </div>
 
       <div class="bf-v2-note">
-        <strong>Cómo citar en APA 7.ª edición:</strong> Imbaquingo Castro, J. A. (2026). <em>Orientación Vocacional de Holland en Español (O*NET® Mini-IP, 30 ítems), Matriz Personalidad Big Five y Crosswalk Laboral en 22 Países</em> (Manual Técnico BIVEC-MT-03, Versión 1.0). BIVEC Open Lab. <a href="https://somosbivec.com/test-orientacion-vocacional/recursos.html">https://somosbivec.com/test-orientacion-vocacional/recursos.html</a>
+        <strong>Cómo citar en APA 7.ª edición:</strong> Imbaquingo Castro, J. A. (2026). <em>Orientación Vocacional de Holland en Español (O*NET® Mini-IP, 30 ítems), Matriz Personalidad Big Five y Crosswalk Laboral en 22 Países</em> (Manual Técnico BIVEC-MT-03, Versión 1.0). BIVEC Open Lab. <a href="https://somosbivec.com/test-orientacion-vocacional/recursos">https://somosbivec.com/test-orientacion-vocacional/recursos</a>
       </div>
 
       <div class="bf-seo-ymyl">
@@ -1194,7 +1194,7 @@
           <a href="../">Inicio</a>
           <a href="../orientacion-vocacional/">Guía vocacional</a>
           <a href="../orientacion-vocacional/test-de-holland-pdf-excel/">PDF y Excel</a>
-          <a href="./recursos.html">Manual y recursos</a>
+          <a href="./recursos">Manual y recursos</a>
           <a href="../evaluacion/">Tests</a>
           <a href="../herramientas/">Calculadoras</a>
           <a href="../tesis/">Para tesis</a>
@@ -1315,9 +1315,9 @@
           <strong style="font-size:0.96rem;color:var(--ink);">Tus 6 familias de carreras más afines y panorama laboral</strong>
           <span style="display:block;font-size:0.78rem;color:var(--muted);">Correlación vectorial O*NET-SOC × clasificación internacional UNESCO CINE-F</span>
         </div>
-        <label class="no-print" style="font-size:0.8rem;font-weight:600;color:var(--ink);display:inline-flex;align-items:center;gap:0.4rem;">
+        <label class="no-print" style="font-size:0.8rem;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:0.4rem;max-width:100%;min-width:0;flex-wrap:wrap;">
           País:
-          <select id="repCountrySel" class="voc-country-sel" style="height:36px;padding:0 2rem 0 0.65rem;border:1px solid #cbd5e1;border-radius:8px;font-size:0.82rem;background:#fff;"></select>
+          <select id="repCountrySel" class="voc-country-sel" style="height:36px;padding:0 2rem 0 0.65rem;border:1px solid #cbd5e1;border-radius:8px;font-size:0.82rem;background:#fff;width:min(240px,100%);max-width:100%;min-width:0;text-overflow:ellipsis;"></select>
         </label>
       </div>
       <div id="vocLaborMeta"></div>
@@ -1338,7 +1338,7 @@
       </label>
       <div class="btn-row">
         <button type="button" class="btn btn-sm" onclick="window.VocApp&&window.VocApp.downloadIndividualDocx()">Descargar Informe Word (.docx) con gráficos</button>
-        <a class="btn btn-ghost btn-sm" href="./recursos.html">Manual, Excel y SPSS →</a>
+        <a class="btn btn-ghost btn-sm" href="./recursos">Manual, Excel y SPSS →</a>
       </div>
     </details>
 
@@ -1427,7 +1427,7 @@
     <p><strong>Integración Big Five y 22 países:</strong> Vinculación empírica con puntuaciones T de personalidad (BF-ES, DOI <code>10.5281/zenodo.19598581</code>) y pasarela abierta hacia 24 familias profesionales UNESCO CINE-F con referencias salariales oficiales en 22 países.</p>
     <p><strong>Licencia:</strong> O*NET Tools Developer License (USDOL/ETA; reactivos en español bajo CC BY-ND 4.0) y código/documentación BIVEC-MT-03 bajo CC BY 4.0 / MIT.</p>
     <div class="modal-card-foot" style="gap:0.5rem;">
-      <a class="btn btn-soft btn-sm" href="./recursos.html">Abrir Manual, Excel y SPSS</a>
+      <a class="btn btn-soft btn-sm" href="./recursos">Abrir Manual, Excel y SPSS</a>
       <button type="button" class="btn btn-sm" onclick="document.getElementById('fichaModal').classList.remove('open')">Entendido</button>
     </div>
   </div>

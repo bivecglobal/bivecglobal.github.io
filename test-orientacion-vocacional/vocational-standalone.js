@@ -54,7 +54,7 @@
   var state = {
     ipData: null,
     cwData: null,
-    country: "EC",
+    country: "INT",
     countryTouched: false,
     classroomMode: false,
     curIdx: 0,
@@ -197,7 +197,7 @@
       var parts = lang.split("-");
       if (parts[1] && VALID_ISOS.has(parts[1])) return parts[1];
     } catch (e) {}
-    return "EC";
+    return "INT";
   }
 
   function populateCountrySelects() {
@@ -1922,12 +1922,15 @@
       }
     });
 
-    // Silent geo refinement
+    // Silent geo refinement (auto-selects visitor country or INT Global if outside the 22 countries)
     try {
       if (!localStorage.getItem("bivec:jurisdiction") && !sp.get("pais")) {
         fetch(API_BASE + "/api/geo").then(function (r) { return r.ok ? r.json() : null; }).then(function (g) {
           var iso = String(g && g.country_iso || "").toUpperCase();
-          if (iso && VALID_ISOS.has(iso) && !state.countryTouched) setCountry(iso, false);
+          if (!state.countryTouched) {
+            if (iso && VALID_ISOS.has(iso)) setCountry(iso, false);
+            else setCountry("INT", false);
+          }
         }).catch(function () {});
       }
     } catch (e) {}

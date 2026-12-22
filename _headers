@@ -11,7 +11,7 @@ https://:branch.:project.pages.dev/*
   Referrer-Policy: strict-origin-when-cross-origin
   Cache-Control: public, max-age=0, must-revalidate
 
-# Caché optimizado para imágenes en cualquier subcarpeta (7 días) y recursos compartidos
+# Caché optimizado para imágenes, PDFs y recursos compartidos
 /*.webp
   ! Cache-Control
   Cache-Control: public, max-age=604800
@@ -24,19 +24,44 @@ https://:branch.:project.pages.dev/*
   ! Cache-Control
   Cache-Control: public, max-age=604800
 
+/*.pdf
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
+
 /shared/*
   ! Cache-Control
   Cache-Control: public, max-age=300, must-revalidate
 
-# Panel privado y ruta heredada de archivos vocacionales (no indexar en Google)
+# Panel privado, rutas API y ruta heredada de archivos vocacionales
 /app/*
+  X-Robots-Tag: noindex, nofollow
+
+/api/*
   X-Robots-Tag: noindex, nofollow
 
 /orientacion-vocacional/archivos/*
   X-Robots-Tag: noindex, nofollow
 
-# Excluir archivos crudos de los resultados de Google Search (se siguen descargando 200 OK)
-# Así Google muestra las páginas HTML completas y los 12 PDF canónicos con título y descripción limpia
+# PDFs anexos/espejo secundarios: noindex, follow (evita canibalizar guías HTML en Google y Bing, conserva autoridad)
+/test-orientacion-vocacional/archivos/Guia_Comparativa_Holland_vs_CHASIDE_BIVEC.pdf
+  X-Robots-Tag: noindex, follow
+
+/test-phq-gad-es/archivos/Anexo1B_Tarjeta_Showcard_18pt_ContrasteAlto.pdf
+  X-Robots-Tag: noindex, follow
+
+/test-phq-gad-es/archivos/Anexo2_Hoja_Perfil_Clinico_y_Seguimiento_RCI_MCID.pdf
+  X-Robots-Tag: noindex, follow
+
+/test-phq-gad-es/archivos/Anexo3_Dossier_CEISH_Guiones_y_Lineas_Crisis.pdf
+  X-Robots-Tag: noindex, follow
+
+/test-big-five-es/archivos/BF-ES_Anexo2_Hoja_de_Perfil_y_Baremos.pdf
+  X-Robots-Tag: noindex, follow
+
+/test-big-five-es/archivos/BF-ES_Anexo3_Consentimiento_Informado_CEISH.pdf
+  X-Robots-Tag: noindex, follow
+
+# Excluir archivos crudos de resultados de búsqueda (siguen descargándose 200 OK)
 /*.csv
   X-Robots-Tag: noindex, nofollow
 

@@ -27,10 +27,10 @@
         else firstCol.appendChild(vocA);
       }
       var colsT = ddTests.querySelectorAll(".bvc-dd-col");
-      if (colsT.length >= 2 && !colsT[1].querySelector('a[href="/test-orientacion-vocacional/recursos.html"]')) {
+      if (colsT.length >= 2 && !colsT[1].querySelector('a[href="/test-orientacion-vocacional/recursos"]')) {
         var vocManA = document.createElement("a");
         vocManA.className = "bvc-dd-a";
-        vocManA.href = "/test-orientacion-vocacional/recursos.html";
+        vocManA.href = "/test-orientacion-vocacional/recursos";
         vocManA.innerHTML = '<strong>Manual y recursos Vocacional</strong><span>PDF A4, Excel sin macros, Word y SPSS</span>';
         var manLbl = colsT[1].querySelector(".bvc-dd-label");
         if (manLbl && manLbl.nextSibling) colsT[1].insertBefore(vocManA, manLbl.nextSibling);
@@ -628,5 +628,74 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initUniversalLightbox);
   else initUniversalLightbox();
+
+  // Universal Zero-PII Country Auto-Detection via Cloudflare Edge (/api/geo)
+  // Auto-selects visitor's country across all country dropdowns, or Global (INT / Otro país) if outside the 22 Hispanic jurisdictions.
+  var _geoPromise = null;
+  var ISO_TO_NAME = {
+    AR: "Argentina", BO: "Bolivia", CL: "Chile", CO: "Colombia", CR: "Costa Rica",
+    CU: "Cuba", DO: "República Dominicana", EC: "Ecuador", ES: "España", GT: "Guatemala",
+    HN: "Honduras", MX: "México", NI: "Nicaragua", PA: "Panamá", PE: "Perú",
+    PR: "Puerto Rico", PY: "Paraguay", SV: "El Salvador", US: "Estados Unidos",
+    UY: "Uruguay", VE: "Venezuela"
+  };
+  window.BivecGeo = {
+    resolve: function () {
+      try {
+        var saved = (localStorage.getItem("bivec:jurisdiction") || "").trim().toUpperCase();
+        if (/^[A-Z]{2,3}$/.test(saved)) return Promise.resolve(saved);
+        var cached = (sessionStorage.getItem("bivec:geo_iso") || "").trim().toUpperCase();
+        if (cached) return Promise.resolve(cached === "NONE" ? null : cached);
+      } catch (e) {}
+      if (_geoPromise) return _geoPromise;
+      _geoPromise = fetch("https://api.somosbivec.com/api/geo")
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          var iso = String(d && d.country_iso || "").trim().toUpperCase();
+          var clean = /^[A-Z]{2}$/.test(iso) ? iso : null;
+          try { sessionStorage.setItem("bivec:geo_iso", clean || "NONE"); } catch (e) {}
+          return clean;
+        })
+        .catch(function () { return null; });
+      return _geoPromise;
+    },
+    pickForSelect: function (sel, iso, fallbackVal) {
+      if (!sel) return false;
+      var opts = Array.prototype.slice.call(sel.options || []);
+      if (iso) {
+        var direct = opts.find(function (o) { return String(o.value || "").toUpperCase() === iso; });
+        if (direct) { sel.value = direct.value; return true; }
+        var nm = ISO_TO_NAME[iso];
+        if (nm) {
+          var byName = opts.find(function (o) { return String(o.value || "").toLowerCase() === nm.toLowerCase(); });
+          if (byName) { sel.value = byName.value; return true; }
+        }
+      }
+      if (fallbackVal != null) {
+        var fb = opts.find(function (o) { return o.value === fallbackVal; });
+        if (fb) { sel.value = fb.value; return true; }
+      }
+      return false;
+    },
+    hydrateSelect: function (sel, opts) {
+      if (!sel) return;
+      opts = opts || {};
+      var touched = false;
+      sel.addEventListener("change", function () {
+        touched = true;
+        var v = String(sel.value || "").trim().toUpperCase();
+        if (/^[A-Z]{2,3}$/.test(v)) {
+          try { localStorage.setItem("bivec:jurisdiction", v); } catch (e) {}
+        }
+      });
+      if (opts.skipIfQuery) return;
+      window.BivecGeo.resolve().then(function (iso) {
+        if (touched) return;
+        var prev = sel.value;
+        var ok = window.BivecGeo.pickForSelect(sel, iso, opts.fallback || "INT");
+        if (ok && sel.value !== prev && typeof opts.onUpdate === "function") opts.onUpdate(sel.value);
+      });
+    }
+  };
 
 })();

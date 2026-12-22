@@ -19,7 +19,7 @@
       "formats": "PDF A4 · Excel · SPSS (.sps) · R · Python · JSON",
       "apply_url": "https://somosbivec.com/test-big-five-es/",
       "guide_url": "https://somosbivec.com/big-five/",
-      "docs_url": "https://somosbivec.com/test-big-five-es/recursos.html",
+      "docs_url": "https://somosbivec.com/test-big-five-es/recursos",
       "keywords": "big five ocean personalidad 30 facetas ipip-neo-120 neo-pi-r bfq bfi-44 55 inversos tfg tfm trabajo de grado tesina prueba psicotecnica corregir puntuar",
       "norms_csv": "https://somosbivec.com/test-big-five-es/archivos/bf_es_norm_summary.csv"
     },
@@ -39,7 +39,7 @@
       "formats": "PDF A4 · Excel A4 · SPSS · R · Python · Jamovi · FHIR/LOINC",
       "apply_url": "https://somosbivec.com/test-phq-gad-es/",
       "guide_url": "https://somosbivec.com/phq-gad/",
-      "docs_url": "https://somosbivec.com/test-phq-gad-es/recursos.html",
+      "docs_url": "https://somosbivec.com/test-phq-gad-es/recursos",
       "keywords": "phq-9 phq-8 gad-7 phq-ads depresion ansiedad tamizaje clinico rci mcid item 9 cribado despistaje tfg tfm trabajo de grado corregir puntuar",
       "norms_csv": "https://somosbivec.com/test-phq-gad-es/archivos/open_norms_es.csv"
     },
@@ -59,7 +59,7 @@
       "formats": "PDF A4 · Excel A4 · SPSS · R · Python · Jamovi",
       "apply_url": "https://somosbivec.com/test-phq-gad-es/?mode=phq9",
       "guide_url": "https://somosbivec.com/phq-9/",
-      "docs_url": "https://somosbivec.com/test-phq-gad-es/recursos.html",
+      "docs_url": "https://somosbivec.com/test-phq-gad-es/recursos",
       "keywords": "phq-9 phq-8 phq-2 depresion bdi-ii promis dsm-5 cribado despistaje tfg tfm trabajo de grado corregir puntuar",
       "norms_csv": "https://somosbivec.com/test-phq-gad-es/archivos/open_norms_es.csv"
     },
@@ -79,7 +79,7 @@
       "formats": "PDF A4 · Excel A4 · SPSS · R · Python · Jamovi",
       "apply_url": "https://somosbivec.com/test-phq-gad-es/?mode=gad7",
       "guide_url": "https://somosbivec.com/gad-7/",
-      "docs_url": "https://somosbivec.com/test-phq-gad-es/recursos.html",
+      "docs_url": "https://somosbivec.com/test-phq-gad-es/recursos",
       "keywords": "gad-7 gad-2 ansiedad bai stai promis plummer cribado despistaje tfg tfm trabajo de grado corregir puntuar",
       "norms_csv": "https://somosbivec.com/test-phq-gad-es/archivos/open_norms_es.csv"
     },
@@ -98,7 +98,7 @@
       "formats": "Web sin registro · Word (.docx) con gráficos · PDF A4 · Excel · SPSS · JSON · MCP",
       "apply_url": "https://somosbivec.com/test-orientacion-vocacional/",
       "guide_url": "https://somosbivec.com/orientacion-vocacional/",
-      "docs_url": "https://somosbivec.com/test-orientacion-vocacional/recursos.html",
+      "docs_url": "https://somosbivec.com/test-orientacion-vocacional/recursos",
       "keywords": "orientacion vocacional holland riasec chaside kuder ippr carreras salarios adultos colegios orientadores universidades informe word excel pdf",
       "norms_csv": "https://somosbivec.com/test-orientacion-vocacional/archivos/hispanic_career_crosswalk_v1.csv"
     },
