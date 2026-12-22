@@ -70,6 +70,12 @@
           "position": 3,
           "name": "Test de Orientación Vocacional de Holland (O*NET Mini-IP + Big Five)",
           "url": "https://somosbivec.com/test-orientacion-vocacional/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Test de Burnout Laboral Abierto (CBI-19 en Español)",
+          "url": "https://somosbivec.com/test-burnout-cbi/"
         }
       ]
     },
@@ -122,7 +128,7 @@
           "name": "¿Qué otros instrumentos psicométricos en español están disponibles y en desarrollo?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Actualmente están activos el Test Big Five (BF-ES · 120 ítems), el paquete PHQ-9 + GAD-7 / PHQ-ADS (cribado y seguimiento de depresión y ansiedad) y el Test de Orientación Vocacional de Holland (O*NET Mini-IP · 30 ítems + referencias laborales en 22 países). En preparación se encuentra CBI-19-ES (Burnout Ocupacional)."
+            "text": "Actualmente están activos 4 instrumentos abiertos en español: el Test Big Five (BF-ES · 120 ítems), el paquete PHQ-9 + GAD-7 / PHQ-ADS (cribado y seguimiento de depresión y ansiedad), el Test de Orientación Vocacional de Holland (O*NET Mini-IP · 30 ítems + referencias laborales en 22 países) y el Test de Burnout Laboral Abierto (CBI-19, 13 o 19 ítems, alternativa legal al Maslach MBI). En próxima serie se prepara PCL-5 (Trauma DSM-5)."
           }
         }
       ]
@@ -365,8 +371,8 @@
     }
   </style>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261222u1" />
-  <script src="/shared/bivec-chrome.js?v=20261222u1" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261222u2" />
+  <script src="/shared/bivec-chrome.js?v=20261222u2" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body>
@@ -644,6 +650,36 @@
     </div>
   </article>
 
+  <!-- BURNOUT LABORAL CBI-19 (ACTIVO) -->
+  <article class="live-card inst-card" data-cat="ocupacional">
+    <div class="live-head">
+      <div class="live-head-l">
+        <span class="inst-ico" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        </span>
+        <span class="status-pill"><span class="dot" aria-hidden="true"></span>Disponible ahora</span>
+      </div>
+      <span class="live-meta">Bienestar laboral · 13 o 19 ítems · 3 min</span>
+    </div>
+    <div class="live-body">
+      <h2>Test de Burnout Laboral Abierto (CBI-19 en Español)</h2>
+      <p>Alternativa 100 % legal y libre de regalías frente al Maslach (MBI) para tesis DSpace, clínica y empresas. Evalúa tres subescalas independientes de 0 a 100 (Desgaste Personal, Laboral y con Clientes opcional), incluye inversión automática en <code>wb7</code>, alerta preventiva <code>PB ≥ 75</code>, informe PDF A4, Excel sin macros, sintaxis SPSS/R/Python y flujos n8n/Make.</p>
+      <p style="margin-top:0.55rem;font-size:0.83rem;">Guías y descargas: <a href="../burnout-laboral/cbi-vs-maslach-mbi/" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">CBI-19 vs. Maslach (MBI)</a> · <a href="../burnout-laboral/pdf-excel-spss/" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Calificar PDF, Excel y SPSS</a> · <a href="../burnout-laboral/empresas-equipos/" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Empresas, 0 PII y n8n/Make</a></p>
+    </div>
+    <div class="live-foot">
+      <div class="live-specs">
+        <span>3 subescalas (0 a 100)</span>
+        <span>Apto tesis DSpace (NFA/AMI)</span>
+        <span>PDF A4 · Excel · SPSS · API</span>
+      </div>
+      <div class="btn-row">
+        <a class="btn-primary" href="../test-burnout-cbi/">Aplicar instrumento</a>
+        <a class="btn-secondary" href="../burnout-laboral/">Ficha técnica y simulador</a>
+        <a class="btn-secondary" href="../test-burnout-cbi/recursos">Manual, Excel y SPSS</a>
+      </div>
+    </div>
+  </article>
+
   <!-- EN PREPARACIÓN -->
   <section class="road-wrap" id="secRoadWrap">
     <div class="sec-bar">
@@ -651,16 +687,16 @@
       <span class="sec-note">Próximos instrumentos abiertos de dominio público</span>
     </div>
     <div class="road-grid">
-      <article class="road-card inst-card" data-cat="ocupacional">
+      <article class="road-card inst-card" data-cat="tamizaje">
         <div>
           <div class="road-top">
-            <span class="road-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span>
-            <span class="road-state">En evaluación</span>
+            <span class="road-ico" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+            <span class="road-state">Próxima serie</span>
           </div>
-          <h3>CBI-19-ES (Inventario de Burnout de Copenhague)</h3>
-          <p>Evaluación abierta de desgaste personal, laboral y en atención a usuarios para universidades y salud ocupacional.</p>
+          <h3>PCL-5 + LEC-5 (Estrés Postraumático DSM-5)</h3>
+          <p>Evaluación abierta de síntomas de trauma en 4 clústeres DSM-5 (Dominio Público EE. UU. / National Center for PTSD).</p>
         </div>
-        <div class="road-meta">19 ítems · Bienestar laboral · Dominio público comercial</div>
+        <div class="road-meta">20 ítems · Tamizaje clínico · Dominio público</div>
       </article>
     </div>
   </section>
@@ -710,7 +746,7 @@
       </details>
       <details class="faq-item">
         <summary>¿Qué otros instrumentos psicométricos en español están en desarrollo?</summary>
-        <div class="faq-body">Actualmente ya se encuentran activos el Big Five (BF-ES, 120 ítems), el paquete integrado PHQ-9 y GAD-7 en español (con PHQ-8 y PHQ-ADS) y el Test de Orientación Vocacional de Holland (O*NET Mini-IP + Big Five, 30 ítems). En preparación sigue el Inventario de Burnout CBI-19-ES.</div>
+        <div class="faq-body">Actualmente ya se encuentran activos 4 instrumentos: Big Five (BF-ES, 120 ítems), el paquete integrado PHQ-9 y GAD-7 en español (con PHQ-8 y PHQ-ADS), Orientación Vocacional de Holland (O*NET Mini-IP + Big Five, 30 ítems) y Burnout Laboral Abierto (CBI-19, 13 o 19 ítems). En próxima serie se prepara PCL-5 (Trauma DSM-5).</div>
       </details>
     </div>
 

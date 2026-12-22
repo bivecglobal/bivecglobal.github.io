@@ -18,6 +18,15 @@
     if (ddTests && !ddTests.querySelector('a[href="/orientacion-vocacional/"]')) {
       var firstCol = ddTests.querySelector(".bvc-dd-col");
       if (firstCol) {
+        if (!firstCol.querySelector('a[href="/burnout-laboral/"]')) {
+          var cbiA = document.createElement("a");
+          cbiA.className = "bvc-dd-a";
+          cbiA.href = "/burnout-laboral/";
+          cbiA.innerHTML = '<strong>Burnout laboral (CBI-19 · gratis)</strong><span>13 o 19 ítems · Alternativa legal al Maslach (MBI) · PDF y Excel</span>';
+          var catLinkC = firstCol.querySelector('a[href="/evaluacion/"]');
+          if (catLinkC && catLinkC.nextSibling) firstCol.insertBefore(cbiA, catLinkC.nextSibling);
+          else firstCol.appendChild(cbiA);
+        }
         var vocA = document.createElement("a");
         vocA.className = "bvc-dd-a";
         vocA.href = "/orientacion-vocacional/";
@@ -27,14 +36,42 @@
         else firstCol.appendChild(vocA);
       }
       var colsT = ddTests.querySelectorAll(".bvc-dd-col");
-      if (colsT.length >= 2 && !colsT[1].querySelector('a[href="/test-orientacion-vocacional/recursos"]')) {
-        var vocManA = document.createElement("a");
-        vocManA.className = "bvc-dd-a";
-        vocManA.href = "/test-orientacion-vocacional/recursos";
-        vocManA.innerHTML = '<strong>Manual y recursos Vocacional</strong><span>PDF A4, Excel sin macros, Word y SPSS</span>';
-        var manLbl = colsT[1].querySelector(".bvc-dd-label");
-        if (manLbl && manLbl.nextSibling) colsT[1].insertBefore(vocManA, manLbl.nextSibling);
-        else colsT[1].appendChild(vocManA);
+      if (colsT.length >= 2) {
+        if (!colsT[1].querySelector('a[href="/test-burnout-cbi/recursos"]')) {
+          var cbiManA = document.createElement("a");
+          cbiManA.className = "bvc-dd-a";
+          cbiManA.href = "/test-burnout-cbi/recursos";
+          cbiManA.innerHTML = '<strong>Manual y recursos Burnout CBI-19</strong><span>Manual BIVEC-MT-04, PDF A4, Excel, SPSS y n8n</span>';
+          var manLblC = colsT[1].querySelector(".bvc-dd-label");
+          if (manLblC && manLblC.nextSibling) colsT[1].insertBefore(cbiManA, manLblC.nextSibling);
+          else colsT[1].appendChild(cbiManA);
+        }
+        if (!colsT[1].querySelector('a[href="/test-orientacion-vocacional/recursos"]')) {
+          var vocManA = document.createElement("a");
+          vocManA.className = "bvc-dd-a";
+          vocManA.href = "/test-orientacion-vocacional/recursos";
+          vocManA.innerHTML = '<strong>Manual y recursos Vocacional</strong><span>PDF A4, Excel sin macros, Word y SPSS</span>';
+          var manLbl = colsT[1].querySelector(".bvc-dd-label");
+          if (manLbl && manLbl.nextSibling) colsT[1].insertBefore(vocManA, manLbl.nextSibling);
+          else colsT[1].appendChild(vocManA);
+        }
+      }
+    } else if (ddTests && !ddTests.querySelector('a[href="/burnout-laboral/"]')) {
+      var fc2 = ddTests.querySelector(".bvc-dd-col");
+      if (fc2) {
+        var cbiA2 = document.createElement("a");
+        cbiA2.className = "bvc-dd-a";
+        cbiA2.href = "/burnout-laboral/";
+        cbiA2.innerHTML = '<strong>Burnout laboral (CBI-19 · gratis)</strong><span>13 o 19 ítems · Alternativa legal al Maslach (MBI) · PDF y Excel</span>';
+        fc2.appendChild(cbiA2);
+      }
+      var colsT2 = ddTests.querySelectorAll(".bvc-dd-col");
+      if (colsT2.length >= 2 && !colsT2[1].querySelector('a[href="/test-burnout-cbi/recursos"]')) {
+        var cbiManA2 = document.createElement("a");
+        cbiManA2.className = "bvc-dd-a";
+        cbiManA2.href = "/test-burnout-cbi/recursos";
+        cbiManA2.innerHTML = '<strong>Manual y recursos Burnout CBI-19</strong><span>Manual BIVEC-MT-04, PDF A4, Excel, SPSS y n8n</span>';
+        colsT2[1].appendChild(cbiManA2);
       }
     }
 
@@ -43,19 +80,22 @@
       ddTools.className = "bvc-dd bvc-dd-wide";
       ddTools.innerHTML =
         '<div class="bvc-dd-col">'
-        + '<div class="bvc-dd-label">Calculadoras APA 7 gratis</div>'
-        + '<a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach, Omega y KR-20</strong><span>Confiabilidad + detección de ítems inversos</span></a>'
-        + '<a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/"><strong>Tamaño muestral (Cochran)</strong><span>Población finita/infinita + párrafo APA 7</span></a>'
+        + '<div class="bvc-dd-label">Fiabilidad y validez (APA 7)</div>'
+        + '<a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega (ω)</strong><span>Confiabilidad + detección de ítems inversos</span></a>'
+        + '<a class="bvc-dd-a" href="/herramientas/calculadora-kr20/"><strong>KR-20 (ítems dicotómicos 0/1)</strong><span>Confiabilidad de pruebas Sí/No y exámenes</span></a>'
         + '<a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken (IC 95 %)</strong><span>Validez por juicio de expertos + Word</span></a>'
-        + '<a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk / K-S)</strong><span>Semáforo paramétrica vs. no paramétrica</span></a>'
+        + '<a class="bvc-dd-a" href="/herramientas/indice-de-lawshe-cvr/"><strong>Índice de Lawshe (CVR / Tristán)</strong><span>Validez de contenido por panel de jueces</span></a>'
+        + '<a class="bvc-dd-a" href="/herramientas/ave-fiabilidad-compuesta/"><strong>AVE y Fiabilidad Compuesta (CR)</strong><span>Validez convergente y Fornell-Larcker (SEM)</span></a>'
+        + '<a class="bvc-dd-a" href="/herramientas/kappa-cohen-fleiss/"><strong>Kappa de Cohen y Fleiss</strong><span>Acuerdo interjueces con IC 95 %</span></a>'
         + '</div>'
         + '<div class="bvc-dd-col">'
-        + '<div class="bvc-dd-label">Análisis, ética y verificación</div>'
-        + '<a class="bvc-dd-a" href="/herramientas/contraste-hipotesis-apa7/"><strong>Contraste de hipótesis APA 7</strong><span>Spearman, Pearson, Chi², Mann-Whitney, Wilcoxon</span></a>'
-        + '<a class="bvc-dd-a" href="/herramientas/generador-baremos-percentiles/"><strong>Generador de baremos y percentiles</strong><span>Terciles, estanones, puntos T y tabla Word</span></a>'
-        + '<a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado (22 países)</strong><span>Editable .docx y PDF según normativa local</span></a>'
-        + '<a class="bvc-dd-a" href="/herramientas/calculadora-rci-cambio-clinico/"><strong>Cambio clínico fiable (RCI / ICF)</strong><span>Seguimiento T1 → T2 en consulta clínica</span></a>'
-        + '<a class="bvc-dd-a" href="/herramientas/"><strong>Ver todas las herramientas →</strong><span>8 calculadoras + auditor Excel + verificador</span></a>'
+        + '<div class="bvc-dd-label">Pruebas, efecto y tesis</div>'
+        + '<a class="bvc-dd-a" href="/herramientas/correlacion-spearman-apa7/"><strong>Correlación de Spearman y Pearson</strong><span>ρ de Spearman + r de Pearson + Word APA 7</span></a>'
+        + '<a class="bvc-dd-a" href="/herramientas/chi-cuadrado-apa7/"><strong>Chi-cuadrado (χ²) y V de Cramér</strong><span>Tablas de contingencia + Fisher exacto 2×2</span></a>'
+        + '<a class="bvc-dd-a" href="/herramientas/u-de-mann-whitney-apa7/"><strong>U de Mann-Whitney y t de Welch</strong><span>Comparación de 2 grupos + r biserial</span></a>'
+        + '<a class="bvc-dd-a" href="/herramientas/tamano-efecto-d-cohen/"><strong>Tamaño del efecto (d de Cohen / g)</strong><span>Cálculo + conversor d, r, η² y Odds Ratio</span></a>'
+        + '<a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/"><strong>Tamaño muestral y normalidad</strong><span>Cochran, Shapiro-Wilk, baremos y RCI</span></a>'
+        + '<a class="bvc-dd-a" href="/herramientas/"><strong>Ver las 17 calculadoras gratis →</strong><span>Todas con Word APA 7 + auditor Excel</span></a>'
         + '</div>';
     }
 
@@ -76,6 +116,7 @@
       mobNav.innerHTML =
         '<details class="bvc-mob-acc"><summary>Tests ' + chev + '</summary><div class="bvc-mob-acc-body">'
         + '<a class="bvc-mob-a" href="/evaluacion/">Catálogo de tests</a>'
+        + '<a class="bvc-mob-a" href="/burnout-laboral/">Burnout laboral (CBI-19 · gratis)</a>'
         + '<a class="bvc-mob-a" href="/orientacion-vocacional/">Orientación vocacional (Holland · gratis)</a>'
         + '<a class="bvc-mob-a" href="/big-five/">Big Five (Personalidad · BF-ES)</a>'
         + '<a class="bvc-mob-a" href="/phq-gad/">PHQ-9 y GAD-7 (Depresión y ansiedad)</a>'
@@ -83,12 +124,20 @@
         + '<a class="bvc-mob-a" href="/gad-7/">Solo GAD-7 (Ansiedad)</a>'
         + '</div></details>'
         + '<details class="bvc-mob-acc"><summary>Herramientas gratis ' + chev + '</summary><div class="bvc-mob-acc-body">'
-        + '<a class="bvc-mob-a" href="/herramientas/">Ver las 8 calculadoras gratis</a>'
-        + '<a class="bvc-mob-a" href="/herramientas/alfa-cronbach-omega/">Alfa de Cronbach, Omega y KR-20</a>'
-        + '<a class="bvc-mob-a" href="/herramientas/tamano-muestral-tesis/">Tamaño muestral (Cochran)</a>'
+        + '<a class="bvc-mob-a" href="/herramientas/">Ver las 17 calculadoras gratis</a>'
+        + '<a class="bvc-mob-a" href="/herramientas/correlacion-spearman-apa7/">Correlación de Spearman y Pearson</a>'
+        + '<a class="bvc-mob-a" href="/herramientas/chi-cuadrado-apa7/">Chi-cuadrado y V de Cramér</a>'
+        + '<a class="bvc-mob-a" href="/herramientas/u-de-mann-whitney-apa7/">U de Mann-Whitney y Welch</a>'
+        + '<a class="bvc-mob-a" href="/herramientas/alfa-cronbach-omega/">Alfa de Cronbach y Omega (ω)</a>'
+        + '<a class="bvc-mob-a" href="/herramientas/calculadora-kr20/">KR-20 (ítems binarios 0/1)</a>'
+        + '<a class="bvc-mob-a" href="/herramientas/ave-fiabilidad-compuesta/">AVE y Fiabilidad Compuesta (CR)</a>'
         + '<a class="bvc-mob-a" href="/herramientas/v-de-aiken/">V de Aiken (juicio de expertos)</a>'
+        + '<a class="bvc-mob-a" href="/herramientas/indice-de-lawshe-cvr/">Índice de Lawshe (CVR / Tristán)</a>'
+        + '<a class="bvc-mob-a" href="/herramientas/kappa-cohen-fleiss/">Kappa de Cohen y Fleiss</a>'
+        + '<a class="bvc-mob-a" href="/herramientas/tamano-efecto-d-cohen/">Tamaño del efecto (d de Cohen / g)</a>'
+        + '<a class="bvc-mob-a" href="/herramientas/conversor-tamano-efecto/">Conversor d ↔ r ↔ η² ↔ OR</a>'
+        + '<a class="bvc-mob-a" href="/herramientas/tamano-muestral-tesis/">Tamaño muestral (Cochran)</a>'
         + '<a class="bvc-mob-a" href="/herramientas/prueba-normalidad-shapiro-wilk/">Normalidad (Shapiro-Wilk / K-S)</a>'
-        + '<a class="bvc-mob-a" href="/herramientas/contraste-hipotesis-apa7/">Contraste de hipótesis APA 7</a>'
         + '<a class="bvc-mob-a" href="/herramientas/generador-baremos-percentiles/">Generador de baremos y percentiles</a>'
         + '<a class="bvc-mob-a" href="/herramientas/consentimiento-informado-tesis/">Consentimiento informado (22 países)</a>'
         + '<a class="bvc-mob-a" href="/herramientas/calculadora-rci-cambio-clinico/">Cambio clínico fiable (RCI)</a>'
@@ -109,6 +158,14 @@
     var ftrCols = document.querySelectorAll("footer.bvc-ftr .bvc-ftr-col");
     if (ftrCols.length >= 1) {
       var testCol = ftrCols[0];
+      if (testCol && !testCol.querySelector('a[href="/burnout-laboral/"]')) {
+        var cbiF = document.createElement("a");
+        cbiF.href = "/burnout-laboral/";
+        cbiF.textContent = "Burnout laboral (CBI-19)";
+        var catF0 = testCol.querySelector('a[href="/evaluacion/"]');
+        if (catF0 && catF0.nextSibling) testCol.insertBefore(cbiF, catF0.nextSibling);
+        else testCol.appendChild(cbiF);
+      }
       if (testCol && !testCol.querySelector('a[href="/orientacion-vocacional/"]')) {
         var vocF = document.createElement("a");
         vocF.href = "/orientacion-vocacional/";
@@ -405,7 +462,17 @@
     "BIVEC_Sintaxis_Holland_RIASEC_SPSS.sps": "voc-holland-spss-sps",
     "Guia_Comparativa_Holland_vs_CHASIDE_BIVEC.pdf": "voc-chaside-guia-pdf",
     "hispanic_career_crosswalk_v1.csv": "voc-career-crosswalk-csv",
-    "onet_mini_ip_30_clave.json": "voc-clave-json"
+    "onet_mini_ip_30_clave.json": "voc-clave-json",
+    "Manual_Tecnico_Burnout_CBI19_ES_v1.0.pdf": "cbi19-manual-pdf",
+    "Cuadernillo_Burnout_CBI19_BIVEC_A4.pdf": "cbi19-cuadernillo-pdf",
+    "CBI19_Test_Automatizado_Excel_v1.0.xlsx": "cbi19-excel-auto",
+    "Consentimiento_Informado_Burnout_CBI19_BIVEC.docx": "cbi19-consentimiento-docx",
+    "CBI19_Calificador_SPSS.sps": "cbi19-spss-sps",
+    "CBI19_Calificador_R.R": "cbi19-r-script",
+    "CBI19_Calificador_Python.py": "cbi19-python-script",
+    "CBI19_Clave_Correccion_v1.0.json": "cbi19-clave-json",
+    "BIVEC_n8n_Pulso_Burnout_CBI19.json": "cbi19-n8n-json",
+    "BIVEC_Make_Pulso_Burnout_CBI19.json": "cbi19-make-json"
   };
 
   window.BivecTrackDownload = function (slugOrFile) {

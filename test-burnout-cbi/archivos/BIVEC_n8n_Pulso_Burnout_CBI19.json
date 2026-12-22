@@ -1,0 +1,196 @@
+{
+  "name": "BIVEC Open Lab: Pulso Anonimo de Burnout CBI-19 (API Determinista)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "bivec-cbi19-pulso",
+        "responseMode": "lastNode"
+      },
+      "id": "webhook-cbi19-in",
+      "name": "1. Recibir respuestas (Webhook / Typeform / Tally / Forms)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.somosbivec.com/v1/score",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ instrument: 'cbi19', scale_mode: '0_4', include_client: true, items: $json.body.items || $json.items }) }}"
+      },
+      "id": "http-bivec-score",
+      "name": "2. Calificar CBI-19 en API BIVEC (0 PII)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{ $json.result.subscales.PB.score }}",
+              "operation": "largerEqual",
+              "value2": 75
+            }
+          ]
+        }
+      },
+      "id": "if-alerta-pb75",
+      "name": "3. Verificar umbral PB >= 75 (Alerta Preventiva)",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        740,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "mensaje_preventivo",
+              "value": "Desgaste Personal alto detectado (PB >= 75). Se sugiere tamizaje complementario PHQ-9/GAD-7 en https://somosbivec.com/test-phq-gad-es/ y activacion de protocolo de bienestar.",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "pb_score",
+              "value": "={{ $json.result.subscales.PB.score }}",
+              "type": "number"
+            },
+            {
+              "id": "a3",
+              "name": "wb_score",
+              "value": "={{ $json.result.subscales.WB.score }}",
+              "type": "number"
+            },
+            {
+              "id": "a4",
+              "name": "cb_score",
+              "value": "={{ $json.result.subscales.CB.score }}",
+              "type": "number"
+            }
+          ]
+        }
+      },
+      "id": "set-alerta-out",
+      "name": "4A. Preparar registro con alerta preventiva (conectar a Sheets/Slack)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1010,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b1",
+              "name": "pb_score",
+              "value": "={{ $json.result.subscales.PB.score }}",
+              "type": "number"
+            },
+            {
+              "id": "b2",
+              "name": "wb_score",
+              "value": "={{ $json.result.subscales.WB.score }}",
+              "type": "number"
+            },
+            {
+              "id": "b3",
+              "name": "cb_score",
+              "value": "={{ $json.result.subscales.CB.score }}",
+              "type": "number"
+            },
+            {
+              "id": "b4",
+              "name": "pb_banda",
+              "value": "={{ $json.result.subscales.PB.band }}",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "id": "set-normal-out",
+      "name": "4B. Preparar fila anonima de pulso (conectar a Google Sheets/Airtable)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1010,
+        410
+      ]
+    }
+  ],
+  "connections": {
+    "1. Recibir respuestas (Webhook / Typeform / Tally / Forms)": {
+      "main": [
+        [
+          {
+            "node": "2. Calificar CBI-19 en API BIVEC (0 PII)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2. Calificar CBI-19 en API BIVEC (0 PII)": {
+      "main": [
+        [
+          {
+            "node": "3. Verificar umbral PB >= 75 (Alerta Preventiva)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3. Verificar umbral PB >= 75 (Alerta Preventiva)": {
+      "main": [
+        [
+          {
+            "node": "4A. Preparar registro con alerta preventiva (conectar a Sheets/Slack)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "4B. Preparar fila anonima de pulso (conectar a Google Sheets/Airtable)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "meta": {
+    "bivec_source": "https://somosbivec.com/burnout-laboral/empresas-equipos/",
+    "license": "CC BY 4.0 Internacional",
+    "privacy": "0 PII: no enviar nombres, correos ni documentos de identidad al endpoint /v1/score."
+  }
+}

@@ -1,0 +1,362 @@
+{
+  "instrument_id": "cbi19",
+  "code": "BIVEC-MT-04",
+  "name_es": "Copenhagen Burnout Inventory en Español (CBI-19)",
+  "version": "1.0.0",
+  "doi_status": "Registro DOI en curso (pre-edicion lista para Zenodo/PsyArXiv)",
+  "license": {
+    "items_origin": "Kristensen, Borritz, Villadsen, & Christensen (2005), Work & Stress, 19(3), 192-207 (DOI: 10.1080/02678370500297720). Uso libre academico y comercial con cita bajo politica publica NFA/AMI Dinamarca.",
+    "spanish_adaptation": "Molinero Ruiz, Basart Gomez-Quintero, & Moncada Lluis (2013), Revista Espanola de Salud Publica, 87(2), 165-179 (DOI: 10.4321/S1135-57272013000200006). Registro neutro panhispanico BIVEC (glosa en wb2).",
+    "bivec_kit_license": "CC BY 4.0 Internacional"
+  },
+  "scoring_rules": {
+    "global_sum_prohibited": true,
+    "subscale_range": [
+      0,
+      100
+    ],
+    "raw_coding_0_to_4": {
+      "0": 0,
+      "1": 25,
+      "2": 50,
+      "3": 75,
+      "4": 100
+    },
+    "reverse_items": [
+      "wb7"
+    ],
+    "reverse_formula_0_to_4": "(4 - raw) * 25",
+    "reverse_formula_0_to_100": "100 - val",
+    "rounding": "ROUND_HALF_UP (1 decimal en reporte clinico, 2 decimales en auditoria)",
+    "minimum_answered_items": {
+      "PB": 3,
+      "WB": 4,
+      "CB": 3
+    },
+    "cb_optional_for_non_client_roles": true,
+    "cb_target_noun_adaptable": [
+      "clientes o usuarios",
+      "pacientes",
+      "estudiantes",
+      "beneficiarios"
+    ]
+  },
+  "anchors": {
+    "frequency": [
+      {
+        "raw": 0,
+        "score_direct": 0,
+        "score_reverse": 100,
+        "label": "Nunca"
+      },
+      {
+        "raw": 1,
+        "score_direct": 25,
+        "score_reverse": 75,
+        "label": "Solo alguna vez"
+      },
+      {
+        "raw": 2,
+        "score_direct": 50,
+        "score_reverse": 50,
+        "label": "Algunas veces"
+      },
+      {
+        "raw": 3,
+        "score_direct": 75,
+        "score_reverse": 25,
+        "label": "Muchas veces"
+      },
+      {
+        "raw": 4,
+        "score_direct": 100,
+        "score_reverse": 0,
+        "label": "Siempre"
+      }
+    ],
+    "intensity": [
+      {
+        "raw": 0,
+        "score_direct": 0,
+        "label": "En muy bajo grado"
+      },
+      {
+        "raw": 1,
+        "score_direct": 25,
+        "label": "En bajo grado"
+      },
+      {
+        "raw": 2,
+        "score_direct": 50,
+        "label": "Algo"
+      },
+      {
+        "raw": 3,
+        "score_direct": 75,
+        "label": "En alto grado"
+      },
+      {
+        "raw": 4,
+        "score_direct": 100,
+        "label": "En muy alto grado"
+      }
+    ]
+  },
+  "cutoffs_published": {
+    "borritz_2006_high_risk_threshold": 50.0,
+    "creedy_2017_bands": [
+      {
+        "min": 0.0,
+        "max": 49.99,
+        "label": "Bajo / Sin indicios relevantes",
+        "level": "low"
+      },
+      {
+        "min": 50.0,
+        "max": 74.99,
+        "label": "Moderado (riesgo elevado)",
+        "level": "moderate"
+      },
+      {
+        "min": 75.0,
+        "max": 99.99,
+        "label": "Alto (prioridad de intervencion)",
+        "level": "high"
+      },
+      {
+        "min": 100.0,
+        "max": 100.0,
+        "label": "Severo / Extremo",
+        "level": "severe"
+      }
+    ],
+    "group_mid_points": 5.0,
+    "individual_rci_95": {
+      "PB": 16.3,
+      "WB": 19.5
+    },
+    "clinical_safety_trigger": {
+      "subscale": "PB",
+      "gte": 75.0,
+      "recommended_screen": "/test-phq-gad-es/"
+    }
+  },
+  "subscales": [
+    {
+      "code": "PB",
+      "name_es": "Desgaste Personal",
+      "items": [
+        "pb1",
+        "pb2",
+        "pb3",
+        "pb4",
+        "pb5",
+        "pb6"
+      ],
+      "min_answered": 3,
+      "optional": false
+    },
+    {
+      "code": "WB",
+      "name_es": "Desgaste Relacionado con el Trabajo",
+      "items": [
+        "wb1",
+        "wb2",
+        "wb3",
+        "wb4",
+        "wb5",
+        "wb6",
+        "wb7"
+      ],
+      "min_answered": 4,
+      "optional": false
+    },
+    {
+      "code": "CB",
+      "name_es": "Desgaste Relacionado con Clientes / Usuarios",
+      "items": [
+        "cb1",
+        "cb2",
+        "cb3",
+        "cb4",
+        "cb5",
+        "cb6"
+      ],
+      "min_answered": 3,
+      "optional": true
+    }
+  ],
+  "items": [
+    {
+      "id": "pb1",
+      "num": 1,
+      "subscale": "PB",
+      "anchor": "frequency",
+      "reverse": false,
+      "molinero_id": "P1",
+      "text": "¿Con qué frecuencia te sientes cansado/a?"
+    },
+    {
+      "id": "pb2",
+      "num": 2,
+      "subscale": "PB",
+      "anchor": "frequency",
+      "reverse": false,
+      "molinero_id": "P2",
+      "text": "¿Con qué frecuencia estás físicamente agotado/a?"
+    },
+    {
+      "id": "pb3",
+      "num": 3,
+      "subscale": "PB",
+      "anchor": "frequency",
+      "reverse": false,
+      "molinero_id": "P3",
+      "text": "¿Con qué frecuencia estás psicológicamente agotado/a?"
+    },
+    {
+      "id": "pb4",
+      "num": 4,
+      "subscale": "PB",
+      "anchor": "frequency",
+      "reverse": false,
+      "molinero_id": "P4",
+      "text": "¿Con qué frecuencia piensas «no puedo más»?"
+    },
+    {
+      "id": "pb5",
+      "num": 5,
+      "subscale": "PB",
+      "anchor": "frequency",
+      "reverse": false,
+      "molinero_id": "P5",
+      "text": "¿Con qué frecuencia te sientes agotado/a?"
+    },
+    {
+      "id": "pb6",
+      "num": 6,
+      "subscale": "PB",
+      "anchor": "frequency",
+      "reverse": false,
+      "molinero_id": "P6",
+      "text": "¿Con qué frecuencia te sientes débil y susceptible de enfermar?"
+    },
+    {
+      "id": "wb1",
+      "num": 7,
+      "subscale": "WB",
+      "anchor": "intensity",
+      "reverse": false,
+      "molinero_id": "P7",
+      "text": "¿Tu trabajo es emocionalmente agotador?"
+    },
+    {
+      "id": "wb2",
+      "num": 8,
+      "subscale": "WB",
+      "anchor": "intensity",
+      "reverse": false,
+      "molinero_id": "P8",
+      "text": "¿Te sientes quemado/a o desgastado/a por tu trabajo?"
+    },
+    {
+      "id": "wb3",
+      "num": 9,
+      "subscale": "WB",
+      "anchor": "intensity",
+      "reverse": false,
+      "molinero_id": "P9",
+      "text": "¿Te sientes frustrado/a por tu trabajo?"
+    },
+    {
+      "id": "wb4",
+      "num": 10,
+      "subscale": "WB",
+      "anchor": "frequency",
+      "reverse": false,
+      "molinero_id": "P10",
+      "text": "¿Te sientes agotado/a al final de tu jornada laboral?"
+    },
+    {
+      "id": "wb5",
+      "num": 11,
+      "subscale": "WB",
+      "anchor": "frequency",
+      "reverse": false,
+      "molinero_id": "P11",
+      "text": "¿Por la mañana te agota pensar en otro día de trabajo?"
+    },
+    {
+      "id": "wb6",
+      "num": 12,
+      "subscale": "WB",
+      "anchor": "frequency",
+      "reverse": false,
+      "molinero_id": "P12",
+      "text": "¿Sientes que cada hora de trabajo es agotadora?"
+    },
+    {
+      "id": "wb7",
+      "num": 13,
+      "subscale": "WB",
+      "anchor": "frequency",
+      "reverse": true,
+      "molinero_id": "P12v",
+      "text": "¿Tienes suficiente energía para la familia y los amigos durante el tiempo libre?"
+    },
+    {
+      "id": "cb1",
+      "num": 14,
+      "subscale": "CB",
+      "anchor": "intensity",
+      "reverse": false,
+      "molinero_id": "P14",
+      "text": "¿Es duro trabajar con clientes o usuarios?"
+    },
+    {
+      "id": "cb2",
+      "num": 15,
+      "subscale": "CB",
+      "anchor": "intensity",
+      "reverse": false,
+      "molinero_id": "P15",
+      "text": "¿Trabajar con clientes o usuarios consume tu energía?"
+    },
+    {
+      "id": "cb3",
+      "num": 16,
+      "subscale": "CB",
+      "anchor": "intensity",
+      "reverse": false,
+      "molinero_id": "P16",
+      "text": "¿Es frustrante trabajar con clientes o usuarios?"
+    },
+    {
+      "id": "cb4",
+      "num": 17,
+      "subscale": "CB",
+      "anchor": "intensity",
+      "reverse": false,
+      "molinero_id": "P17",
+      "text": "¿Sientes que das más de lo que recibes cuando trabajas con clientes o usuarios?"
+    },
+    {
+      "id": "cb5",
+      "num": 18,
+      "subscale": "CB",
+      "anchor": "frequency",
+      "reverse": false,
+      "molinero_id": "P18",
+      "text": "¿Estás cansado/a de trabajar con clientes o usuarios?"
+    },
+    {
+      "id": "cb6",
+      "num": 19,
+      "subscale": "CB",
+      "anchor": "frequency",
+      "reverse": false,
+      "molinero_id": "P19",
+      "text": "¿A veces te preguntas cuánto tiempo podrás continuar trabajando con clientes o usuarios?"
+    }
+  ]
+}

@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Calculadora d de Cohen y g de Hedges (IC 95% APA 7) | BIVEC</title>
+  <meta name="description" content="Calcula gratis d de Cohen, g de Hedges (corrección exacta), Delta de Glass, IC 95 % y CLES desde medias/DE o columnas de Excel con descarga directa en Word APA 7." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://somosbivec.com/herramientas/tamano-efecto-d-cohen/" />
+  <link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/tamano-efecto-d-cohen/" />
+  <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/tamano-efecto-d-cohen/" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BIVEC Open Lab" />
+  <meta property="og:title" content="Calculadora d de Cohen y g de Hedges (IC 95% APA 7) | BIVEC" />
+  <meta property="og:description" content="Calcula gratis d de Cohen, g de Hedges (corrección exacta), Delta de Glass, IC 95 % y CLES desde medias/DE o columnas de Excel con descarga directa en Word APA 7." />
+  <meta property="og:url" content="https://somosbivec.com/herramientas/tamano-efecto-d-cohen/" />
+  <meta property="og:image" content="https://somosbivec.com/herramientas/img/guia-tamano-efecto-d-cohen-hedges.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://somosbivec.com/#organization",
+      "name": "BIVEC Open Lab",
+      "url": "https://somosbivec.com/"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://somosbivec.com/nosotros/#person",
+      "name": "Jaime Alexander Imbaquingo Castro",
+      "url": "https://somosbivec.com/nosotros/",
+      "sameAs": [
+        "https://orcid.org/0009-0001-3526-946X",
+        "https://scholar.google.com/citations?user=mNEt-mgAAAAJ",
+        "https://alexandericastro.github.io/"
+      ],
+      "affiliation": {
+        "@id": "https://somosbivec.com/#organization"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Calculadora de Tamaño del Efecto d de Cohen, g de Hedges y Delta de Glass: BIVEC Open Lab",
+      "url": "https://somosbivec.com/herramientas/tamano-efecto-d-cohen/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "es",
+      "isAccessibleForFree": true,
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-22",
+      "author": {
+        "@id": "https://somosbivec.com/nosotros/#person"
+      },
+      "publisher": {
+        "@id": "https://somosbivec.com/#organization"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "citation": [
+        "Cohen, J. (1988). Statistical power analysis for the behavioral sciences (2nd ed.). Lawrence Erlbaum Associates.",
+        "Hedges, L. V. (1981). Distribution theory for Glass's estimator of effect size and related estimators. Journal of Educational Statistics, 6(2), 107-128."
+      ],
+      "image": {
+        "@id": "https://somosbivec.com/herramientas/tamano-efecto-d-cohen/#img-formula"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://somosbivec.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Herramientas",
+          "item": "https://somosbivec.com/herramientas/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "d de Cohen y g de Hedges",
+          "item": "https://somosbivec.com/herramientas/tamano-efecto-d-cohen/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Qué significa un d de Cohen de 0,80 en palabras sencillas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Significa que la diferencia entre las medias de ambos grupos equivale a 0,80 desviaciones estándar (efecto grande). En términos de CLES, existe un 71,4 % de probabilidad de que una persona elegida al azar del grupo mayor supere a una del grupo menor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Por qué g de Hedges es ligeramente menor que d de Cohen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Porque corrige el sesgo positivo que ocurre en muestras finitas. Con muestras grandes (n > 50 por grupo), d y g son prácticamente idénticos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué significa el signo negativo en d o g?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Solo indica que la media del Grupo 1 fue menor que la del Grupo 2. La magnitud se interpreta siempre usando el valor absoluto |d|."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puedo convertir este d de Cohen a r o Odds Ratio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí: la calculadora ya muestra r equivalente y puedes usar nuestro Conversor de Tamaño del Efecto para pasar entre d, r, η², f y OR."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://somosbivec.com/herramientas/tamano-efecto-d-cohen/#img-formula",
+      "name": "Fórmulas y puntos de corte de d de Cohen, g de Hedges y CLES en APA 7",
+      "contentUrl": "https://somosbivec.com/herramientas/img/guia-tamano-efecto-d-cohen-hedges.webp",
+      "url": "https://somosbivec.com/herramientas/img/guia-tamano-efecto-d-cohen-hedges.webp",
+      "encodingFormat": "image/webp",
+      "width": 1200,
+      "height": 1500,
+      "inLanguage": "es",
+      "representativeOfPage": true,
+      "caption": "Guía visual rápida: ecuaciones de <strong>d de Cohen</strong>, <strong>g de Hedges</strong> y probabilidad de superioridad (CLES).",
+      "creator": {
+        "@id": "https://somosbivec.com/#organization"
+      },
+      "creditText": "BIVEC Open Lab",
+      "copyrightNotice": "© 2026 BIVEC Open Lab · CC BY 4.0",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "acquireLicensePage": "https://somosbivec.com/herramientas/tamano-efecto-d-cohen/"
+    }
+  ]
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+  <!-- BIVEC:CHROME:START -->
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261222u2" />
+  <script src="/shared/bivec-chrome.js?v=20261222u2" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261221u7" defer></script>
+  <script src="/shared/bivec-stats-core.js?v=20261222u1"></script>
+  <!-- BIVEC:CHROME:END -->
+  <style>
+    :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--muted-2:#64748B;--brand:#142B47;--brand-hover:#0F2138;--brand-soft:#EEF3F9;--ok:#0F766E;--ok-soft:#ECFDF5;--warn:#92400E;--warn-soft:#FFFBEB;--err:#991B1B;--err-soft:#FEF2F2;--line:#E2E8F0;--line-strong:#CBD5E1;--font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.58;-webkit-font-smoothing:antialiased}
+    main{max-width:1040px;margin:0 auto;padding:2.2rem 1.25rem 4.2rem}
+    .crumb{font-size:.8rem;color:var(--muted-2);margin-bottom:.75rem;display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
+    .crumb a{color:var(--muted);text-decoration:none}
+    .crumb a:hover{color:var(--brand);text-decoration:underline}
+    .eyebrow{display:inline-flex;align-items:center;font-size:.75rem;font-weight:700;color:var(--brand);background:var(--brand-soft);border:1px solid #D6E2F0;padding:.24rem .72rem;border-radius:999px;margin-bottom:.65rem}
+    h1{font-size:clamp(1.62rem,3.3vw,2.25rem);font-weight:800;letter-spacing:-.025em;line-height:1.15;margin:0 0 .55rem;color:var(--ink)}
+    .lead{font-size:.98rem;color:var(--muted);max-width:74ch;margin:0 0 1rem}
+    .when-box{display:flex;gap:.75rem;align-items:flex-start;background:var(--brand-soft);border:1px solid #D6E2F0;border-left:4px solid var(--brand);border-radius:12px;padding:.85rem 1rem;margin-bottom:1.35rem;font-size:.89rem;color:#1E293B}
+    .when-box strong{color:var(--brand)}
+    .grid-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1.25rem;align-items:start}
+    .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.35rem 1.4rem;min-width:0}
+    .card h2{font-size:1.05rem;font-weight:700;margin:0 0 .7rem;color:var(--ink)}
+    .mini-guide{font-size:.81rem;color:var(--muted);background:var(--subtle);border:1px solid var(--line);border-radius:10px;padding:.6rem .78rem;margin-bottom:.75rem}
+    textarea,input[type="number"],input[type="text"],select{width:100%;max-width:100%;padding:.68rem .82rem;border:1px solid var(--line-strong);border-radius:10px;font-family:inherit;font-size:.88rem;color:var(--ink);background:#fff}
+    textarea{min-height:220px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;line-height:1.45;resize:vertical}
+    .in-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin-bottom:.75rem}
+    .in-row-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin-bottom:.75rem}
+    .field label{display:block;font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:.3rem}
+    .mode-pills{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.9rem}
+    .mpill{padding:.48rem .88rem;border-radius:10px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
+    .mpill.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+    .kpi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-bottom:.9rem}
+    .kpi-grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.55rem;margin-bottom:.9rem}
+    .kpi{background:var(--subtle);border:1px solid var(--line);border-radius:11px;padding:.7rem .78rem}
+    .kpi span{display:block;font-size:.72rem;color:var(--muted-2);font-weight:600}
+    .kpi strong{font-size:1.12rem;color:var(--brand);font-variant-numeric:tabular-nums}
+    .verdict{border-radius:12px;padding:.85rem .98rem;font-size:.87rem;margin-bottom:.9rem;border:1px solid var(--line);line-height:1.5}
+    .v-ok{background:var(--ok-soft);color:#065F46;border-color:#A7F3D0}
+    .v-warn{background:var(--warn-soft);color:var(--warn);border-color:#FDE68A}
+    .v-err{background:var(--err-soft);color:var(--err);border-color:#FECACA}
+    .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-bottom:.95rem}
+    table{width:100%;border-collapse:collapse;font-size:.83rem;font-variant-numeric:tabular-nums}
+    th,td{padding:.55rem .65rem;border-bottom:1px solid #F1F5F9;text-align:center}
+    th:first-child,td:first-child{text-align:left}
+    th{background:#F8FAFC;color:var(--muted);font-size:.75rem;font-weight:700}
+    .pill-ok{display:inline-block;padding:.14rem .55rem;border-radius:999px;font-size:.73rem;font-weight:700;background:var(--ok-soft);color:var(--ok)}
+    .pill-warn{display:inline-block;padding:.14rem .55rem;border-radius:999px;font-size:.73rem;font-weight:700;background:var(--warn-soft);color:var(--warn)}
+    .pill-err{display:inline-block;padding:.14rem .55rem;border-radius:999px;font-size:.73rem;font-weight:700;background:var(--err-soft);color:var(--err)}
+    .apa-box{background:var(--subtle);border:1px solid var(--line);border-radius:11px;padding:.85rem .95rem;font-size:.83rem;white-space:pre-wrap;line-height:1.55;color:#1E293B}
+    .btn-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem;align-items:center}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:42px;padding:.52rem 1rem;border-radius:10px;border:none;background:var(--brand);color:#fff;font:inherit;font-size:.84rem;font-weight:600;cursor:pointer;text-decoration:none;line-height:1.3}
+    .btn:hover{background:var(--brand-hover)}
+    .btn-ok{background:var(--ok)}
+    .btn-soft{background:#F1F5F9;color:var(--ink);border:1px solid var(--line-strong)}
+    .btn-soft:hover{background:#E2E8F0}
+    .st-msg{font-size:.8rem;color:var(--ok);font-weight:600}
+    .bridge{margin-top:1rem;padding:.95rem 1.05rem;background:var(--brand-soft);border:1px solid #D6E2F0;border-radius:12px;font-size:.84rem;color:#1E293B;line-height:1.55}
+    .bridge a{color:var(--brand);font-weight:700;text-decoration:underline}
+    .empty-ready{background:var(--subtle);border:1.5px dashed var(--line-strong);border-radius:14px;padding:1.85rem 1.35rem;text-align:center}
+    .empty-ready strong{display:block;font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:.35rem}
+    .empty-ready p{margin:0 auto 1rem;font-size:.87rem;color:var(--muted);max-width:44ch;line-height:1.55}
+    .info-sec{margin-top:2.2rem;padding-top:1.8rem;border-top:1px solid var(--line)}
+    .info-sec h2{font-size:1.32rem;font-weight:800;margin:0 0 .7rem;color:var(--ink);letter-spacing:-.015em}
+    .info-sec h3{font-size:1.05rem;font-weight:700;margin:1.5rem 0 .55rem;color:var(--brand)}
+    .info-sec p{font-size:.93rem;color:#334155;margin:0 0 .85rem;max-width:78ch}
+    .tech-det{margin:1rem 0;background:var(--subtle);border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem}
+    .tech-det summary{cursor:pointer;font-weight:700;font-size:.88rem;color:var(--brand)}
+    .formula-box{margin:.75rem 0;padding:.85rem 1rem;background:#fff;border:1px solid var(--line);border-radius:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.84rem;color:var(--ink);overflow-x:auto}
+    .faq-list details{border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;margin-bottom:.6rem;background:#fff}
+    .faq-list summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--ink)}
+    .faq-a{margin-top:.55rem;font-size:.88rem;color:#334155;line-height:1.6}
+    .cross-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem;margin-top:.85rem}
+    .cross-card{display:flex;flex-direction:column;gap:.25rem;padding:1rem 1.05rem;background:var(--subtle);border:1px solid var(--line);border-radius:13px;text-decoration:none;transition:border-color .15s}
+    .cross-card:hover{border-color:var(--brand)}
+    .cross-card strong{font-size:.88rem;color:var(--brand)}
+    .cross-card span{font-size:.8rem;color:var(--muted)}
+    .byline{margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
+    .byline a{color:var(--brand);font-weight:600;text-decoration:underline}
+    @media(max-width:860px){.grid-2,.cross-grid,.kpi-grid,.kpi-grid-4,.in-row,.in-row-3{grid-template-columns:minmax(0,1fr)}}
+  </style>
+</head>
+<body data-bvc-tool="1">
+<!-- BIVEC:HEADER:START -->
+<header id="siteHeader" class="bvc-hdr">
+  <div class="bvc-hdr-in">
+    <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio">
+      <span class="bvc-brand-p">BIVEC</span>
+      <span class="bvc-brand-a">Open Lab</span>
+    </a>
+
+    <nav class="bvc-nav" aria-label="Navegación principal">
+      <div class="bvc-nav-item" data-dd="tests">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTests">Tests <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdTests" class="bvc-dd bvc-dd-wide" role="region" aria-label="Tests y documentación">
+          <div class="bvc-dd-col">
+            <div class="bvc-dd-label">Tests validados</div>
+            <a class="bvc-dd-a" href="/evaluacion/">
+              <strong>Ver catálogo completo</strong>
+              <span>Comparativa, modalidades y acceso directo</span>
+            </a>
+            <a class="bvc-dd-a" href="/big-five/">
+              <strong>Test Big Five (BF-ES)</strong>
+              <span>Personalidad · 120 ítems · 30 facetas</span>
+            </a>
+            <a class="bvc-dd-a" href="/phq-gad/">
+              <strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong>
+              <span>Tamizaje clínico combinado · 16 ítems · RCI</span>
+            </a>
+            <a class="bvc-dd-a" href="/orientacion-vocacional/">
+              <strong>Orientación Vocacional (Holland)</strong>
+              <span>30 ítems O*NET · 22 países · Word con gráficos</span>
+            </a>
+            <a class="bvc-dd-a" href="/phq-9/">
+              <strong>Test PHQ-9 (Depresión)</strong>
+              <span>9 ítems · baremos en español</span>
+            </a>
+            <a class="bvc-dd-a" href="/gad-7/">
+              <strong>Test GAD-7 (Ansiedad)</strong>
+              <span>7 ítems · severidad y seguimiento</span>
+            </a>
+          </div>
+          <div class="bvc-dd-col">
+            <div class="bvc-dd-label">Manuales y API</div>
+            <a class="bvc-dd-a" href="/test-big-five-es/recursos">
+              <strong>Manual y recursos Big Five</strong>
+              <span>PDF, baremos, Excel, SPSS, R y Python</span>
+            </a>
+            <a class="bvc-dd-a" href="/test-phq-gad-es/recursos">
+              <strong>Manual y recursos PHQ-9 / GAD-7</strong>
+              <span>PDF, baremos, Excel, SPSS, R y Python</span>
+            </a>
+            <a class="bvc-dd-a" href="/test-orientacion-vocacional/recursos">
+              <strong>Manual y recursos Vocacional</strong>
+              <span>PDF, Excel sin macros, Word editable y SPSS</span>
+            </a>
+            <a class="bvc-dd-a" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">
+              <strong>API REST y Remote MCP ↗</strong>
+              <span>OpenAPI 3.1, FHIR R4 y herramientas para IA</span>
+            </a>
+            <a class="bvc-dd-a" href="/llms.txt">
+              <strong>Índice para IA (llms.txt)</strong>
+              <span>Referencia verificada de instrumentos</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="bvc-nav-item" data-dd="herramientas">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTools">Herramientas <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdTools" class="bvc-dd bvc-dd-wide" role="region" aria-label="Herramientas gratuitas">
+          <div class="bvc-dd-col">
+            <div class="bvc-dd-label">Calculadoras APA 7 gratis</div>
+            <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach, Omega y KR-20</strong><span>Confiabilidad + detección de ítems inversos</span></a>
+            <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/"><strong>Tamaño muestral (Cochran)</strong><span>Población finita/infinita + párrafo APA 7</span></a>
+            <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken (IC 95 %)</strong><span>Validez por juicio de expertos + Word</span></a>
+            <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk / K-S)</strong><span>Semáforo paramétrica vs. no paramétrica</span></a>
+          </div>
+          <div class="bvc-dd-col">
+            <div class="bvc-dd-label">Análisis, ética y verificación</div>
+            <a class="bvc-dd-a" href="/herramientas/contraste-hipotesis-apa7/"><strong>Contraste de hipótesis APA 7</strong><span>Spearman, Pearson, Chi², Mann-Whitney, Wilcoxon</span></a>
+            <a class="bvc-dd-a" href="/herramientas/generador-baremos-percentiles/"><strong>Generador de baremos y percentiles</strong><span>Terciles, estanones, puntos T y tabla Word</span></a>
+            <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado (22 países)</strong><span>Editable .docx y PDF según normativa local</span></a>
+            <a class="bvc-dd-a" href="/herramientas/calculadora-rci-cambio-clinico/"><strong>Cambio clínico fiable (RCI / ICF)</strong><span>Seguimiento T1 → T2 en consulta clínica</span></a>
+            <a class="bvc-dd-a" href="/herramientas/"><strong>Ver todas las herramientas →</strong><span>8 calculadoras + auditor Excel + verificador</span></a>
+          </div>
+        </div>
+      </div>
+
+      <a class="bvc-nav-link" href="/tesis/">Para tesis</a>
+      <a class="bvc-nav-link" href="/instituciones/#planes">Planes</a>
+
+      <div class="bvc-nav-item" data-dd="comunidad">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdComm">Comunidad <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdComm" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Comunidad y transparencia">
+          <a class="bvc-dd-a" href="/v/"><strong>Verificador de constancias (QR)</strong><span>Comprueba códigos de estudio y sellos 0 PII</span></a>
+          <a class="bvc-dd-a" href="/colaborar/"><strong>Auditar Excel y colaborar</strong><span>Valida tus bases y aporta a baremos abiertos</span></a>
+          <a class="bvc-dd-a" href="/impacto/"><strong>Impacto abierto</strong><span>Métricas en vivo y registro público de tesis</span></a>
+          <a class="bvc-dd-a" href="/permanencia/"><strong>Pacto de permanencia</strong><span>Zenodo, llave pública y preservación abierta</span></a>
+          <a class="bvc-dd-a" href="/nosotros/"><strong>Acerca de nosotros</strong><span>Misión, autoría y estándares éticos</span></a>
+          <a class="bvc-dd-a" href="/privacidad/"><strong>Privacidad y 0 PII</strong><span>Seguridad y marco legal en 22 jurisdicciones</span></a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="bvc-actions">
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/">Iniciar sesión</a>
+      <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="bvcMobDrawer">
+        <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
+  <nav class="bvc-mob-list" aria-label="Navegación móvil">
+    <details class="bvc-mob-acc">
+      <summary>Tests validados <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <div class="bvc-mob-acc-body">
+        <a class="bvc-mob-a" href="/evaluacion/">Catálogo completo</a>
+        <a class="bvc-mob-a" href="/big-five/">Test Big Five (BF-ES)</a>
+        <a class="bvc-mob-a" href="/phq-gad/">Depresión y Ansiedad (PHQ-9 / GAD-7)</a>
+        <a class="bvc-mob-a" href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
+        <a class="bvc-mob-a" href="/phq-9/">Solo PHQ-9 (Depresión)</a>
+        <a class="bvc-mob-a" href="/gad-7/">Solo GAD-7 (Ansiedad)</a>
+      </div>
+    </details>
+
+    <details class="bvc-mob-acc">
+      <summary>Herramientas gratis <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <div class="bvc-mob-acc-body">
+        <a class="bvc-mob-a" href="/herramientas/">Ver las 8 calculadoras gratis</a>
+        <a class="bvc-mob-a" href="/herramientas/alfa-cronbach-omega/">Alfa de Cronbach, Omega y KR-20</a>
+        <a class="bvc-mob-a" href="/herramientas/tamano-muestral-tesis/">Tamaño de muestra (Cochran)</a>
+        <a class="bvc-mob-a" href="/herramientas/v-de-aiken/">V de Aiken (Juicio de expertos)</a>
+        <a class="bvc-mob-a" href="/herramientas/prueba-normalidad-shapiro-wilk/">Normalidad (Shapiro-Wilk / K-S)</a>
+        <a class="bvc-mob-a" href="/herramientas/contraste-hipotesis-apa7/">Contraste de hipótesis APA 7</a>
+        <a class="bvc-mob-a" href="/herramientas/generador-baremos-percentiles/">Generador de baremos y percentiles</a>
+        <a class="bvc-mob-a" href="/herramientas/consentimiento-informado-tesis/">Consentimiento informado (22 países)</a>
+        <a class="bvc-mob-a" href="/herramientas/calculadora-rci-cambio-clinico/">Cambio clínico fiable (RCI)</a>
+      </div>
+    </details>
+
+    <a class="bvc-mob-a" href="/tesis/">Para tesis</a>
+    <a class="bvc-mob-a" href="/instituciones/#planes">Planes</a>
+
+    <details class="bvc-mob-acc">
+      <summary>Manuales y comunidad <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <div class="bvc-mob-acc-body">
+        <a class="bvc-mob-a" href="/test-big-five-es/recursos">Manual Big Five (PDF, Excel y SPSS)</a>
+        <a class="bvc-mob-a" href="/test-phq-gad-es/recursos">Manual PHQ-9 / GAD-7 (PDF y R)</a>
+        <a class="bvc-mob-a" href="/test-orientacion-vocacional/recursos">Manual Vocacional (PDF, Word y Excel)</a>
+        <a class="bvc-mob-a" href="/colaborar/">Auditar Excel y colaborar</a>
+        <a class="bvc-mob-a" href="/v/">Verificador de constancias (QR)</a>
+        <a class="bvc-mob-a" href="/impacto/">Impacto abierto</a>
+        <a class="bvc-mob-a" href="/nosotros/">Acerca de nosotros</a>
+        <a class="bvc-mob-a" href="/privacidad/">Privacidad</a>
+      </div>
+    </details>
+  </nav>
+</div>
+<div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
+<!-- BIVEC:HEADER:END -->
+<main>
+  <nav class="crumb" aria-label="Ruta de navegación">
+    <a href="/">Inicio</a> <span>/</span> <a href="/herramientas/">Herramientas</a> <span>/</span> <span>d de Cohen y g de Hedges</span>
+  </nav>
+  <div class="eyebrow">Tamaño del Efecto · IC 95 % · Word APA 7</div>
+  <h1>Calculadora de Tamaño del Efecto: d de Cohen y g de Hedges (APA 7)</h1>
+  <p class="lead">Ingresa las medias, desviaciones estándar y tamaños de tus dos grupos (o pega los datos crudos de Excel) para reportar la magnitud real de la diferencia.</p>
+  <div class="when-box"><div><strong>¿Cuándo usar esta calculadora?</strong> Úsala siempre que reportes una comparación entre dos grupos (prueba t o intervención clínica/educativa): las normas APA 7 exigen acompañar el valor p con d de Cohen o g de Hedges y su intervalo de confianza al 95 %.</div></div>
+
+  
+  <div class="grid-2">
+    <section class="card" aria-label="Entrada d de Cohen y g de Hedges">
+      <h2>1. Ingresa los datos de tus 2 grupos</h2>
+      <div class="mode-pills">
+        <button type="button" class="mpill active" id="mSum" onclick="setMode('summary')">Resumen (Media, DE y n)</button>
+        <button type="button" class="mpill" id="mRaw" onclick="setMode('raw')">Pegar 2 columnas de Excel</button>
+      </div>
+      <div id="boxSum">
+        <div class="mini-guide">Copia Media (M), Desviación Estándar (DE) y tamaño muestral (n) directamente desde tu tabla de SPSS, Jamovi o un artículo.</div>
+        <div class="in-row-3">
+          <div class="field"><label for="m1">Media Grupo 1 (M₁)</label><input type="number" id="m1" step="any" placeholder="Ej.: 65.4" oninput="runCalc()" /></div>
+          <div class="field"><label for="sd1">DE Grupo 1 (s₁)</label><input type="number" id="sd1" step="any" min="0" placeholder="Ej.: 8.2" oninput="runCalc()" /></div>
+          <div class="field"><label for="n1">Tamaño Grupo 1 (n₁)</label><input type="number" id="n1" step="1" min="2" placeholder="Ej.: 30" oninput="runCalc()" /></div>
+        </div>
+        <div class="in-row-3">
+          <div class="field"><label for="m2">Media Grupo 2 (M₂)</label><input type="number" id="m2" step="any" placeholder="Ej.: 58.1" oninput="runCalc()" /></div>
+          <div class="field"><label for="sd2">DE Grupo 2 (s₂)</label><input type="number" id="sd2" step="any" min="0" placeholder="Ej.: 7.6" oninput="runCalc()" /></div>
+          <div class="field"><label for="n2">Tamaño Grupo 2 (n₂)</label><input type="number" id="n2" step="1" min="2" placeholder="Ej.: 28" oninput="runCalc()" /></div>
+        </div>
+      </div>
+      <div id="boxRaw" style="display:none;">
+        <div class="mini-guide">Pega 2 columnas desde Excel (Grupo 1 y Grupo 2; pueden tener distinto número de filas).</div>
+        <textarea id="inData" style="min-height:175px;" oninput="runCalc()" spellcheck="false" placeholder="Intervencion   Control&#10;65             58&#10;71             55&#10;62             60"></textarea>
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-soft" onclick="loadExample()">Probar ejemplo real</button>
+        <button type="button" class="btn btn-soft" onclick="clearBox()">Limpiar</button>
+      </div>
+    </section>
+    <section class="card" aria-label="Resultados d de Cohen APA 7">
+      <h2>2. Tamaño del efecto, IC 95 % y tabla Word</h2>
+      <div id="emptyReady" class="empty-ready">
+        <strong>Tu tamaño del efecto aparecerá aquí</strong>
+        <p>Ingresa Media, DE y n de cada grupo (o pega las 2 columnas de Excel) para obtener d de Cohen, g de Hedges exacto, Δ de Glass y CLES.</p>
+        <button type="button" class="btn btn-soft" onclick="loadExample()">Ver ejemplo ahora →</button>
+      </div>
+      <div id="resWrap" style="display:none;">
+        <div class="kpi-grid-4">
+          <div class="kpi"><span>d de Cohen</span><strong id="k1">--</strong></div>
+          <div class="kpi"><span>g de Hedges</span><strong id="k2">--</strong></div>
+          <div class="kpi"><span>Δ de Glass</span><strong id="k3">--</strong></div>
+          <div class="kpi"><span>CLES</span><strong id="k4">--</strong></div>
+        </div>
+        <div id="verdict" class="verdict" role="status"></div>
+        <div class="tbl-wrap"><table><thead><tr><th>Indicador</th><th>Estimación</th><th>IC 95 %</th><th>Interpretación</th></tr></thead><tbody id="resBody"></tbody></table></div>
+        <div id="apaOut" class="apa-box"></div>
+        <div class="btn-row">
+          <button type="button" class="btn" onclick="dlDocx()">Descargar en Word (.docx) ↓</button>
+          <button type="button" class="btn btn-soft" onclick="copyApa(this)">Copiar párrafo APA 7</button>
+          <button type="button" class="btn btn-soft" onclick="copyTsv(this)">Copiar tabla</button>
+          <span id="stMsg" class="st-msg" role="status"></span>
+        </div>
+        <div class="bridge"><strong>¿Aún recolectas encuestas en Google Forms?</strong> Aplica gratis (hasta 200 personas) <a href="/burnout-laboral/">Burnout CBI-19</a>, <a href="/phq-gad/">PHQ-9 y GAD-7</a> o <a href="/big-five/">Big Five (BF-ES)</a> y descarga tu Excel limpio listo para pegar aquí. ¿Tu tesis supera 200 casos o necesitas logo y constancia verificable? Conoce el <a href="/instituciones/#planes">Pase de Estudio ($29)</a>.</div>
+      </div>
+    </section>
+  </div>
+
+  <article class="info-sec">
+    <figure style="margin:0 0 1.65rem;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:16px;padding:1rem;text-align:center;">
+      <img src="/herramientas/img/guia-tamano-efecto-d-cohen-hedges.webp" width="1200" height="1500" loading="lazy" decoding="async" alt="Fórmulas y puntos de corte de d de Cohen, g de Hedges y CLES en APA 7" style="width:100%;max-width:520px;height:auto;border-radius:10px;border:1px solid #E2E8F0;display:block;margin:0 auto;" />
+      <figcaption style="margin-top:.7rem;font-size:.82rem;color:#475569;max-width:66ch;margin-left:auto;margin-right:auto;">Guía visual rápida: ecuaciones de <strong>d de Cohen</strong>, <strong>g de Hedges</strong> y probabilidad de superioridad (CLES).</figcaption>
+    </figure>
+
+    <h2>Cuándo reportar g de Hedges en lugar de d de Cohen</h2>
+    
+    <p>Tanto <strong>d de Cohen</strong> como <strong>g de Hedges</strong> expresan la diferencia entre dos medias en unidades de desviación estándar. Cuando los grupos son pequeños (<em>n</em> &lt; 20 por grupo), <em>d</em> sobreestima levemente el efecto poblacional; por eso <strong>g de Hedges</strong> aplica el factor de corrección exacto <em>J(gl)</em> mediante la función Gamma.</p>
+    <details class="tech-det"><summary>Ver fórmulas exactas de d, g (Gamma), Δ de Glass y CLES</summary>
+      <div class="formula-box">d = (M₁ - M₂) / s_p  ·  g = J(gl) · d  ·  Δ = (M₁ - M₂) / s₂  ·  CLES = Φ(|d| / √2)</div>
+      <p><strong>Δ de Glass</strong> resulta preferible cuando las varianzas de los dos grupos son muy distintas y el Grupo 2 actúa como grupo control de referencia.</p>
+    </details>
+
+    <h3>Preguntas frecuentes</h3>
+    <div class="faq-list">
+      <details><summary>¿Qué significa un d de Cohen de 0,80 en palabras sencillas?</summary><div class="faq-a">Significa que la diferencia entre las medias de ambos grupos equivale a 0,80 desviaciones estándar (efecto grande). En términos de CLES, existe un 71,4 % de probabilidad de que una persona elegida al azar del grupo mayor supere a una del grupo menor.</div></details>
+      <details><summary>¿Por qué g de Hedges es ligeramente menor que d de Cohen?</summary><div class="faq-a">Porque corrige el sesgo positivo que ocurre en muestras finitas. Con muestras grandes (n > 50 por grupo), d y g son prácticamente idénticos.</div></details>
+      <details><summary>¿Qué significa el signo negativo en d o g?</summary><div class="faq-a">Solo indica que la media del Grupo 1 fue menor que la del Grupo 2. La magnitud se interpreta siempre usando el valor absoluto |d|.</div></details>
+      <details><summary>¿Puedo convertir este d de Cohen a r o Odds Ratio?</summary><div class="faq-a">Sí: la calculadora ya muestra r equivalente y puedes usar nuestro Conversor de Tamaño del Efecto para pasar entre d, r, η², f y OR.</div></details>
+    </div>
+
+    <h3>Herramientas y tests relacionados</h3>
+    <div class="cross-grid">
+      <a class="cross-card" href="/herramientas/conversor-tamano-efecto/"><strong>Conversor d ↔ r ↔ η² ↔ OR</strong><span>Convierte entre métricas para discusión y metaanálisis.</span></a>
+      <a class="cross-card" href="/herramientas/u-de-mann-whitney-apa7/"><strong>U de Mann-Whitney y t de Welch</strong><span>Calcula el contraste inferencial completo entre 2 grupos.</span></a>
+      <a class="cross-card" href="/herramientas/calculadora-rci-cambio-clinico/"><strong>Cambio Clínico Fiable (RCI)</strong><span>Evalúa si un paciente individual cambió de forma real entre T1 y T2.</span></a>
+    </div>
+    <div class="byline">
+      <span>Autoría metodológica: <a href="/nosotros/">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer">ORCID 0009-0001-3526-946X</a> · BIVEC Open Lab · 100 % local, sin subir datos)</span>
+    </div>
+  </article>
+</main>
+<!-- BIVEC:FOOTER:START -->
+<footer class="bvc-ftr">
+  <div class="bvc-ftr-in">
+    <div class="bvc-ftr-grid">
+      <div class="bvc-ftr-about">
+        <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio">
+          <span class="bvc-brand-p">BIVEC</span>
+          <span class="bvc-brand-a">Open Lab</span>
+        </a>
+        <p>Psicometría abierta, validada y privada en español para 22 países (Latinoamérica, España y Estados Unidos).</p>
+        <a class="bvc-ftr-mail" href="mailto:somosbivec@gmail.com">somosbivec@gmail.com</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <h4>Tests</h4>
+        <a href="/evaluacion/">Catálogo de tests</a>
+        <a href="/big-five/">Big Five (BF-ES)</a>
+        <a href="/phq-gad/">PHQ-9 y GAD-7</a>
+        <a href="/orientacion-vocacional/">Orientación Vocacional</a>
+        <a href="/phq-9/">Test PHQ-9 (Depresión)</a>
+        <a href="/gad-7/">Test GAD-7 (Ansiedad)</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <h4>Manuales y API</h4>
+        <a href="/test-big-five-es/recursos">Manual Big Five (BF-ES)</a>
+        <a href="/test-phq-gad-es/recursos">Manual PHQ-9 / GAD-7</a>
+        <a href="/test-orientacion-vocacional/recursos">Manual Vocacional (Holland)</a>
+        <a href="/tesis/">Matriz para tesis</a>
+        <a href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">API REST y MCP ↗</a>
+        <a href="/llms.txt">Índice para IA (llms.txt)</a>
+        <a href="/en/" hreflang="en">English &amp; Open Datasets (EN)</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <h4>Plataforma</h4>
+        <a href="/app/">Mi cuenta</a>
+        <a href="/herramientas/">Herramientas gratis</a>
+        <a href="/instituciones/#planes">Planes y capacidades</a>
+        <a href="/colaborar/">Auditor Excel y colaborar</a>
+        <a href="/impacto/">Impacto abierto</a>
+        <a href="/v/">Verificador de constancias</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <h4>Laboratorio</h4>
+        <a href="/nosotros/">Acerca de nosotros</a>
+        <a href="/privacidad/">Privacidad</a>
+        <a href="/permanencia/">Pacto de permanencia</a>
+        <a href="/terminos/">Términos y reembolsos</a>
+        <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub ↗</span></a>
+        <a href="https://zenodo.org/communities/psicometria-abierta" target="_blank" rel="noopener noreferrer">Zenodo ↗</a>
+        <a href="https://huggingface.co/bivec-open-lab" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="11" r="8"/><path d="M8.5 9.5c.3-.6 1.1-.6 1.4 0"/><path d="M14.1 9.5c.3-.6 1.1-.6 1.4 0"/><path d="M9.2 13.4c.8 1.1 2 1.6 2.8 1.6s2-.5 2.8-1.6"/><path d="M4.5 14.5c-1.2 1-1.3 2.7-.2 3.7 1 .9 2.5.7 3.7-.3l1.2-1.1"/><path d="M19.5 14.5c1.2 1 1.3 2.7.2 3.7-1 .9-2.5.7-3.7-.3l-1.2-1.1"/></svg><span>Hugging Face ↗</span></a>
+      </div>
+    </div>
+    <div class="bvc-ftr-bot">
+      <span>© 2026 BIVEC Open Lab · Ciencia abierta</span>
+      <span>Sin datos personales · Licencias CC BY / MIT según instrumento · AERA / APA / NCME e ITC</span>
+    </div>
+  </div>
+</footer>
+<!-- BIVEC:FOOTER:END -->
+<script>
+(function(){
+  var S = window.BivecStatsCore, LAST = null, MODE = "summary";
+  var RAW_EX = "Intervencion\tControl\n65\t58\n71\t55\n62\t60\n68\t56\n64\t59\n70\t54\n66\t61\n63\t57\n69\t58\n67\t60";
+  function msg(t){ var e=document.getElementById("stMsg"); if(!e)return; e.textContent=t; setTimeout(function(){e.textContent="";},2400); }
+  window.setMode = function(m){
+    MODE = m;
+    document.getElementById("mSum").classList.toggle("active", m === "summary");
+    document.getElementById("mRaw").classList.toggle("active", m === "raw");
+    document.getElementById("boxSum").style.display = m === "summary" ? "block" : "none";
+    document.getElementById("boxRaw").style.display = m === "raw" ? "block" : "none";
+    window.runCalc();
+  };
+  window.loadExample = function(){
+    if (MODE === "summary") {
+      document.getElementById("m1").value = "65.4"; document.getElementById("sd1").value = "8.2"; document.getElementById("n1").value = "30";
+      document.getElementById("m2").value = "58.1"; document.getElementById("sd2").value = "7.6"; document.getElementById("n2").value = "28";
+    } else {
+      document.getElementById("inData").value = RAW_EX;
+    }
+    window.runCalc();
+  };
+  window.clearBox = function(){
+    ["m1","sd1","n1","m2","sd2","n2"].forEach(function(id){ document.getElementById(id).value=""; });
+    document.getElementById("inData").value = "";
+    window.runCalc();
+  };
+  window.runCalc = function(){
+    var m1, sd1, n1, m2, sd2, n2, hasInput = false;
+    if (MODE === "summary") {
+      var vals = ["m1","sd1","n1","m2","sd2","n2"].map(function(id){ return document.getElementById(id).value; });
+      hasInput = vals.some(function(v){ return v !== ""; });
+      m1 = parseFloat(vals[0]); sd1 = parseFloat(vals[1]); n1 = parseInt(vals[2], 10);
+      m2 = parseFloat(vals[3]); sd2 = parseFloat(vals[4]); n2 = parseInt(vals[5], 10);
+    } else {
+      var raw = (document.getElementById("inData").value||"").trim();
+      hasInput = !!raw;
+      if (raw) {
+        var p = S.parseTable(raw), g1 = [], g2 = [];
+        p.rows.forEach(function(r){
+          if (r[0] !== undefined && r[0] !== "") { var a=parseFloat(r[0].replace(",",".")); if(Number.isFinite(a)) g1.push(a); }
+          if (r[1] !== undefined && r[1] !== "") { var b=parseFloat(r[1].replace(",",".")); if(Number.isFinite(b)) g2.push(b); }
+        });
+        if (g1.length >= 2 && g2.length >= 2) {
+          m1 = S.mean(g1); sd1 = Math.sqrt(S.variance(g1)); n1 = g1.length;
+          m2 = S.mean(g2); sd2 = Math.sqrt(S.variance(g2)); n2 = g2.length;
+        }
+      }
+    }
+    document.getElementById("emptyReady").style.display = hasInput ? "none" : "block";
+    document.getElementById("resWrap").style.display = hasInput ? "block" : "none";
+    if (!hasInput) { LAST = null; return; }
+    var res = S.calcEffectSizeD(m1, sd1, n1, m2, sd2, n2);
+    if (res.error) {
+      ["k1","k2","k3","k4"].forEach(function(id){ document.getElementById(id).textContent="--"; });
+      var v0=document.getElementById("verdict"); v0.className="verdict v-warn"; v0.textContent=res.error;
+      document.getElementById("resBody").innerHTML=""; document.getElementById("apaOut").textContent=""; LAST=null; return;
+    }
+    document.getElementById("k1").textContent = S.fmt(res.d, 3);
+    document.getElementById("k2").textContent = S.fmt(res.g, 3);
+    document.getElementById("k3").textContent = S.fmt(res.glassDelta, 3);
+    document.getElementById("k4").textContent = S.fmt(res.cles * 100, 1) + " %";
+    var v = document.getElementById("verdict");
+    v.className = "verdict " + (Math.abs(res.d) >= 0.50 ? "v-ok" : "v-warn");
+    v.innerHTML = "<strong>Efecto de magnitud " + res.magnitude + " (d = " + S.fmt(res.d, 3) + ", g = " + S.fmt(res.g, 3) + "):</strong> Existe un <strong>" + S.fmt(res.cles * 100, 1) + " %</strong> de probabilidad (CLES) de que una persona al azar del grupo mayor supere a una del grupo menor.";
+    var rows = [
+      ["d de Cohen (DE combinada)", S.fmt(res.d, 3), "[" + S.fmt(res.ciD[0], 3) + "; " + S.fmt(res.ciD[1], 3) + "]", "Efecto " + res.magnitude],
+      ["g de Hedges (corrección exacta J)", S.fmt(res.g, 3), "[" + S.fmt(res.ciG[0], 3) + "; " + S.fmt(res.ciG[1], 3) + "]", "Recomendado si n < 20"],
+      ["Delta de Glass (DE control s₂)", S.fmt(res.glassDelta, 3), "--", "Útil si varianzas difieren"],
+      ["r equivalente / CLES", "r = " + S.fmt(res.rEquiv, 3), "--", "CLES = " + S.fmt(res.cles * 100, 1) + " %"]
+    ];
+    document.getElementById("resBody").innerHTML = rows.map(function(r){ return "<tr><td><strong>"+S.escH(r[0])+"</strong></td><td>"+r[1]+"</td><td>"+r[2]+"</td><td>"+r[3]+"</td></tr>"; }).join("");
+    var apa = "El tamaño del efecto de la diferencia entre el Grupo 1 (n₁ = " + n1 + ", M = " + S.fmt(m1, 2) + ", DE = " + S.fmt(sd1, 2) + ") y el Grupo 2 (n₂ = " + n2 + ", M = " + S.fmt(m2, 2) + ", DE = " + S.fmt(sd2, 2) + ") fue d de Cohen = " + S.fmt(res.d, 3) + ", IC 95 % [" + S.fmt(res.ciD[0], 3) + "; " + S.fmt(res.ciD[1], 3) + "] (g de Hedges = " + S.fmt(res.g, 3) + ", IC 95 % [" + S.fmt(res.ciG[0], 3) + "; " + S.fmt(res.ciG[1], 3) + "]; Δ de Glass = " + S.fmt(res.glassDelta, 3) + "), correspondiente a una magnitud " + res.magnitude + " (CLES = " + S.fmt(res.cles * 100, 1) + " %). Calculado con BIVEC Open Lab (https://somosbivec.com/herramientas/tamano-efecto-d-cohen/).";
+    document.getElementById("apaOut").textContent = apa;
+    LAST = { filename: "BIVEC_Tamano_Efecto_d_Cohen_Hedges_APA7.docx", tableNumber: "Tabla 1", tableTitle: "Estimación del tamaño del efecto entre dos grupos (n₁ = " + n1 + ", n₂ = " + n2 + ")", headers: ["Indicador", "Estimación", "IC 95 %", "Interpretación"], rows: rows, note: "DE combinada s_p = " + S.fmt(res.sp, 3) + "; factor exacto de Hedges J(" + res.df + ") = " + S.fmt(res.J, 4) + ".", paragraphs: [apa], toolSlug: "tamano-efecto-d-cohen" };
+  };
+  window.dlDocx = function(){ if(LAST && window.BivecDocxApa7){ window.BivecDocxApa7.downloadTableDocx(LAST); msg("✓ Word APA 7 descargado"); } };
+  window.copyApa = function(btn){ var t=document.getElementById("apaOut").textContent; if(!t)return; if(window.BivecCopy) window.BivecCopy(t,btn,"✓ Copiado",function(ok){if(ok)msg("✓ Párrafo APA 7 copiado");}); };
+  window.copyTsv = function(btn){ if(!LAST)return; var t=LAST.headers.join("\t")+"\n"+LAST.rows.map(function(r){return r.join("\t");}).join("\n"); if(window.BivecCopy) window.BivecCopy(t,btn,"✓ Copiada",function(ok){if(ok)msg("✓ Tabla copiada");}); };
+  setTimeout(function(){ if(window.BivecDocxApa7) window.BivecDocxApa7.track("view","tamano-efecto-d-cohen"); }, 1200);
+})();
+</script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "organization": "BIVEC Open Lab",
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "instruments": [
     {
       "id": "bf-es-1.3",
@@ -103,21 +103,23 @@
       "norms_csv": "https://somosbivec.com/test-orientacion-vocacional/archivos/hispanic_career_crosswalk_v1.csv"
     },
     {
-      "id": "cbi-19-es",
-      "status": "planned",
+      "id": "cbi-19-es-1.0",
+      "status": "active",
+      "code": "BIVEC-MT-04",
+      "doi": "",
       "area_key": "ocupacional",
       "area_label": "Bienestar laboral",
-      "name": "Copenhagen Burnout Inventory (CBI-19-ES)",
-      "short_name": "CBI-19-ES (Burnout)",
-      "items_label": "19 ítems · En preparación",
-      "construct": "Desgaste laboral en 3 dimensiones (burnout personal, laboral y relacionado con clientes/usuarios)",
-      "norms_label": "En preparación (Serie BIVEC)",
-      "license_dspace": "Dominio público comercial (alternativa legal abierta al MBI)",
-      "formats": "PDF A4 · Excel · SPSS · R · Python",
-      "apply_url": "https://somosbivec.com/evaluacion/",
-      "guide_url": "",
-      "docs_url": "",
-      "keywords": "burnout desgaste laboral cbi-19 mbi estres ocupacional organizacional"
+      "name": "Burnout Laboral Abierto (CBI-19 en Español)",
+      "short_name": "Burnout Laboral (CBI-19)",
+      "items_label": "13 o 19 ítems · 3 min",
+      "construct": "Desgaste ocupacional en 3 subescalas independientes (0 a 100): Desgaste Personal (PB), Laboral (WB) y con Clientes/Usuarios (CB opcional)",
+      "norms_label": "Métrica continua 0-100 · Cortes Borritz (>=50) / Creedy · Cohortes España (n=377), Perú (n=160), Dinamarca (N=1.914) · Baremos abiertos v2.0 en recolección",
+      "license_dspace": "NFA/AMI Dinamarca uso libre académico y comercial con cita · Manual y kit CC BY 4.0 (Apto DSpace)",
+      "formats": "Web sin registro · PDF A4 · Excel sin macros · SPSS · R · Python · JSON · n8n/Make · MCP",
+      "apply_url": "https://somosbivec.com/test-burnout-cbi/",
+      "guide_url": "https://somosbivec.com/burnout-laboral/",
+      "docs_url": "https://somosbivec.com/test-burnout-cbi/recursos",
+      "keywords": "burnout desgaste laboral cbi-19 copenhagen burnout inventory alternativa maslach mbi dspace estres ocupacional empresas rrhh n8n make"
     }
   ],
   "organization_id": "https://somosbivec.com/#organization",

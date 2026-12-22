@@ -164,8 +164,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261222u1" />
-  <script src="/shared/bivec-chrome.js?v=20261222u1" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261222u2" />
+  <script src="/shared/bivec-chrome.js?v=20261222u2" defer></script>
   <script src="/shared/bivec-docx-apa7.js?v=20261221u7" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
@@ -415,8 +415,8 @@
 <!-- BIVEC:HEADER:END -->
 
 <main>
-  <nav class="bvc-crumb" aria-label="Ruta de navegación"><a href="/herramientas/">← Herramientas gratis</a><span aria-hidden="true">/</span><span aria-current="page">Alfa de Cronbach, Omega y KR-20</span></nav>
-  <h1>Calculadora de Alfa de Cronbach, Omega y KR-20</h1>
+  <nav class="bvc-crumb" aria-label="Ruta de navegación"><a href="/herramientas/">← Herramientas gratis</a><span aria-hidden="true">/</span><span aria-current="page">Alfa de Cronbach y Omega</span></nav>
+  <h1>Calculadora de Alfa de Cronbach (α) y Omega de McDonald (ω) APA 7</h1>
   <p class="lead" style="margin:0 0 1.25rem;">Pega las respuestas de tu encuesta desde Excel para saber si es confiable, detectar preguntas inversas y descargar tu tabla en Word (APA 7).</p>
 
   <div class="grid-2">
@@ -483,7 +483,18 @@
     </section>
   </div>
 
-  <details class="adv-card" aria-label="Calculadora Omega de McDonald y AVE desde cargas factoriales AFC">
+  <section style="margin-top:1.35rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.85rem;" aria-label="Calculadoras especializadas de confiabilidad y AFC">
+    <a href="/herramientas/calculadora-kr20/" style="display:block;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:1rem 1.15rem;text-decoration:none;">
+      <strong style="display:block;color:#142B47;font-size:.94rem;margin-bottom:.25rem;">¿Tu prueba es Sí/No o 0/1? Usa la Calculadora KR-20 →</strong>
+      <span style="font-size:.82rem;color:#475569;">Página dedicada para Kuder-Richardson 20 (KR-20), KR-21, dificultad pⱼ y Word APA 7.</span>
+    </a>
+    <a href="/herramientas/ave-fiabilidad-compuesta/" style="display:block;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;padding:1rem 1.15rem;text-decoration:none;">
+      <strong style="display:block;color:#142B47;font-size:.94rem;margin-bottom:.25rem;">¿Tienes cargas de AFC? Usa la Calculadora AVE y CR →</strong>
+      <span style="font-size:.82rem;color:#475569;">Calcula Varianza Media Extraída (AVE), √AVE (Fornell-Larcker) y Fiabilidad Compuesta (CR / ω).</span>
+    </a>
+  </section>
+
+  <details class="adv-card" aria-label="Cálculo rápido Omega AFC y AVE">
     <summary>Opción avanzada: Calcular Omega (ω) y AVE si ya tienes cargas factoriales</summary>
     <p style="font-size:0.86rem;color:var(--muted);margin:0 0 0.7rem;">Si ya hiciste un análisis factorial en Jamovi, JASP, R o AMOS, pega aquí tus cargas factoriales separadas por coma:</p>
     <div class="afc-grid" style="display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0.9rem;align-items:start;">
@@ -890,7 +901,7 @@ function calcRel() {
   var qual = alpha >= 0.90 ? "excelente" : (alpha >= 0.80 ? "buena" : (alpha >= 0.70 ? "aceptable" : "baja (revisar ítems)"));
   window._lastRelMeta = { n: n, k: k, alpha: alpha, omega: omega, isBinary: isBinary, qual: qual };
   if (isBinary && vBox) {
-    vBox.textContent = "✓ Matriz dicotómica (0/1) detectada: KR-20 = " + fmt(alpha, 3) + " · " + vBox.textContent;
+    vBox.innerHTML = '✓ Matriz dicotómica (0/1) detectada: KR-20 = ' + fmt(alpha, 3) + ' · <a href="/herramientas/calculadora-kr20/" style="color:#0F766E;font-weight:700;text-decoration:underline;">Abrir Calculadora KR-20 dedicada →</a>';
   }
   var coefLabel = isBinary
     ? "un coeficiente de Kuder-Richardson 20 de KR-20 = " + fmt(alpha, 3) + " (equivalente a α en ítems dicotómicos 0/1) y ω de McDonald = " + fmt(omega, 3)

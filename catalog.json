@@ -1,7 +1,7 @@
 {
   "organization": "BIVEC Open Lab",
   "parent_brand": "BIVEC",
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "orcid": "https://orcid.org/0009-0001-3526-946X",
   "github": "https://github.com/bivecglobal",
   "zenodo_community": "https://zenodo.org/communities/psicometria-abierta",
@@ -150,6 +150,36 @@
         "fhir",
         "loinc"
       ]
+    },
+    {
+      "id": "cbi19-manual",
+      "code": "BIVEC-MT-04 · v1.0",
+      "year": "2026",
+      "date": "2026-12-22",
+      "line": "Psicometría Abierta",
+      "line_key": "psicometria",
+      "type": "Manual Técnico",
+      "title": "Copenhagen Burnout Inventory en Español (CBI-19): Manual Técnico, Calificación Determinista y Evidencia Iberoamericana",
+      "short_summary": "Alternativa abierta y gratuita al Maslach (MBI) para tesis DSpace y organizaciones: 3 subescalas independientes (0 a 100), inversión única wb7, anclajes mixtos, seguridad PB >= 75, Excel sin macros, SPSS/R/Python y flujos n8n/Make.",
+      "authors": "Imbaquingo Castro, Jaime Alexander",
+      "affiliation": "BIVEC Open Lab",
+      "metrics": "13 o 19 ítems · 3 subescalas (0-100) · 30/30 Vectores de Oro · Paridad 0,0000",
+      "license": "NFA/AMI Dinamarca uso abierto comercial y académico · Manual y kit CC BY 4.0 (Autorizado DSpace)",
+      "doi": "",
+      "doi_url": "https://somosbivec.com/burnout-laboral/",
+      "primary_label": "Abrir test online",
+      "primary_url": "https://somosbivec.com/test-burnout-cbi/",
+      "links": [
+        { "label": "Aplicación Web (13 o 19 ítems · 0 PII)", "url": "https://somosbivec.com/test-burnout-cbi/" },
+        { "label": "Guía Técnica Burnout CBI-19", "url": "https://somosbivec.com/burnout-laboral/" },
+        { "label": "Centro de Descargas y Vista Previa", "url": "https://somosbivec.com/test-burnout-cbi/recursos" },
+        { "label": "Manual Técnico PDF (9 págs.)", "url": "https://somosbivec.com/test-burnout-cbi/archivos/Manual_Tecnico_Burnout_CBI19_ES_v1.0.pdf" },
+        { "label": "Cuadernillo Imprimible A4 (PDF)", "url": "https://somosbivec.com/test-burnout-cbi/archivos/Cuadernillo_Burnout_CBI19_BIVEC_A4.pdf" },
+        { "label": "Excel Automatizado sin Macros (.xlsx)", "url": "https://somosbivec.com/test-burnout-cbi/archivos/CBI19_Test_Automatizado_Excel_v1.0.xlsx" }
+      ],
+      "apa": "Imbaquingo Castro, J. A. (2026). Copenhagen Burnout Inventory en Español (CBI-19): Manual Técnico, Calificación Determinista y Evidencia Iberoamericana (Manual Técnico BIVEC-MT-04, Versión 1.0). BIVEC Open Lab. https://somosbivec.com/burnout-laboral/",
+      "bibtex": "@book{imbaquingo_castro_2026_cbi19_es,\n  author    = {{Imbaquingo Castro}, Jaime Alexander},\n  title     = {Copenhagen Burnout Inventory en Español (CBI-19): Manual Técnico, Calificación Determinista y Evidencia Iberoamericana (BIVEC-MT-04 v1.0)},\n  publisher = {BIVEC Open Lab},\n  year      = {2026},\n  url       = {https://somosbivec.com/burnout-laboral/}\n}",
+      "keywords": ["burnout", "cbi-19", "copenhagen burnout inventory", "maslach", "mbi", "desgaste laboral", "manual", "pdf", "excel", "spss", "dspace", "n8n"]
     },
     {
       "id": "reanalisis-ansiedad-n277",

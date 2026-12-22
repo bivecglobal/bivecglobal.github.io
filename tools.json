@@ -1,9 +1,9 @@
 {
-  "version": "1.2.0",
-  "updated": "2026-12-21",
+  "version": "1.3.0",
+  "updated": "2026-12-22",
   "organization": "BIVEC Open Lab",
   "base_url": "https://somosbivec.com",
-  "privacy_architecture": "0 PII — 100% local browser execution (zero upload to server)",
+  "privacy_architecture": "0 PII: 100% local browser execution (zero upload to server)",
   "license": "MIT",
   "languages": [
     "es"
@@ -233,6 +233,137 @@
         "Cleaned SPSS/Jamovi Excel",
         "APA 7/CONSORT paragraph",
         "PDF certificate"
+      ]
+    },
+    {
+      "slug": "indice-de-lawshe-cvr",
+      "name": "Calculadora Índice de Lawshe (CVR y Tristán-López CVR')",
+      "url": "https://somosbivec.com/herramientas/indice-de-lawshe-cvr/",
+      "step": 3,
+      "algorithms": [
+        "Lawshe (1975) CVR",
+        "Tristan-Lopez (2008) CVR' > 0.5823",
+        "Wilson et al. (2012) critical values",
+        "Global CVI"
+      ],
+      "outputs": [
+        "Item CVR / CVR' table",
+        "APA 7 Word (.docx)"
+      ]
+    },
+    {
+      "slug": "kappa-cohen-fleiss",
+      "name": "Calculadora Kappa de Cohen (Simple/Ponderado) y Fleiss",
+      "url": "https://somosbivec.com/herramientas/kappa-cohen-fleiss/",
+      "step": 3,
+      "algorithms": [
+        "Cohen (1960) unweighted & linear/quadratic weighted kappa",
+        "Fleiss, Cohen & Everitt (1969) SE/CI",
+        "Fleiss (1971) multi-rater kappa"
+      ],
+      "outputs": [
+        "Kappa + 95% CI table",
+        "APA 7 Word (.docx)"
+      ]
+    },
+    {
+      "slug": "calculadora-kr20",
+      "name": "Calculadora KR-20 (Kuder-Richardson 20) y KR-21",
+      "url": "https://somosbivec.com/herramientas/calculadora-kr20/",
+      "step": 4,
+      "algorithms": [
+        "Kuder-Richardson 20 (dichotomous 0/1 or Si/No)",
+        "KR-21",
+        "Item difficulty p_j & point-biserial"
+      ],
+      "outputs": [
+        "Per-item diagnostic table",
+        "APA 7 Word (.docx)"
+      ]
+    },
+    {
+      "slug": "ave-fiabilidad-compuesta",
+      "name": "Calculadora AVE y Fiabilidad Compuesta (CR / Omega AFC)",
+      "url": "https://somosbivec.com/herramientas/ave-fiabilidad-compuesta/",
+      "step": 4,
+      "algorithms": [
+        "Fornell & Larcker (1981) AVE & sqrt(AVE)",
+        "Composite Reliability (CR / Omega CFA)"
+      ],
+      "outputs": [
+        "Convergent & discriminant validity table",
+        "APA 7 Word (.docx)"
+      ]
+    },
+    {
+      "slug": "correlacion-spearman-apa7",
+      "name": "Calculadora Correlación de Spearman (Rho) y Pearson APA 7",
+      "url": "https://somosbivec.com/herramientas/correlacion-spearman-apa7/",
+      "step": 6,
+      "algorithms": [
+        "Spearman rank correlation with exact midranks",
+        "Bonett & Wright (2000) Fisher-z 95% CI",
+        "Pearson r"
+      ],
+      "outputs": [
+        "Correlation APA 7 Word (.docx)"
+      ]
+    },
+    {
+      "slug": "chi-cuadrado-apa7",
+      "name": "Calculadora Chi-Cuadrado (χ²), V de Cramér y Fisher 2x2",
+      "url": "https://somosbivec.com/herramientas/chi-cuadrado-apa7/",
+      "step": 6,
+      "algorithms": [
+        "Pearson chi-square",
+        "Cramer's V",
+        "Cochran expected-cell check",
+        "Exact 2x2 Fisher hypergeometric test"
+      ],
+      "outputs": [
+        "Contingency test APA 7 Word (.docx)"
+      ]
+    },
+    {
+      "slug": "u-de-mann-whitney-apa7",
+      "name": "Calculadora U de Mann-Whitney y t de Welch APA 7",
+      "url": "https://somosbivec.com/herramientas/u-de-mann-whitney-apa7/",
+      "step": 6,
+      "algorithms": [
+        "Mann-Whitney U with tie correction",
+        "Rank-biserial correlation r_rb",
+        "Welch t-test & Hedges g"
+      ],
+      "outputs": [
+        "Two-group comparison APA 7 Word (.docx)"
+      ]
+    },
+    {
+      "slug": "tamano-efecto-d-cohen",
+      "name": "Calculadora d de Cohen, g de Hedges y Delta de Glass (IC 95%)",
+      "url": "https://somosbivec.com/herramientas/tamano-efecto-d-cohen/",
+      "step": 6,
+      "algorithms": [
+        "Cohen's d (pooled SD)",
+        "Exact Gamma-corrected Hedges' g",
+        "Glass's Delta",
+        "CLES superiority probability"
+      ],
+      "outputs": [
+        "Effect size + 95% CI Word (.docx)"
+      ]
+    },
+    {
+      "slug": "conversor-tamano-efecto",
+      "name": "Conversor Bidireccional de Tamaño del Efecto (d, r, η², f, OR)",
+      "url": "https://somosbivec.com/herramientas/conversor-tamano-efecto/",
+      "step": 6,
+      "algorithms": [
+        "Borenstein et al. (2009) d <-> r <-> eta2 <-> f",
+        "Chinn (2000) log-odds OR <-> d"
+      ],
+      "outputs": [
+        "Equivalences APA 7 Word (.docx)"
       ]
     }
   ]

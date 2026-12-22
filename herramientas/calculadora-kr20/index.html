@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Calculadora KR-20 Online (Kuder-Richardson 20) APA 7 | BIVEC</title>
+  <meta name="description" content="Calcula gratis el coeficiente KR-20 (Kuder-Richardson 20) y KR-21 desde Excel en pruebas Sí/No o 0/1 con dificultad por ítem, diagnóstico y tabla Word APA 7." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://somosbivec.com/herramientas/calculadora-kr20/" />
+  <link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/calculadora-kr20/" />
+  <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/calculadora-kr20/" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BIVEC Open Lab" />
+  <meta property="og:title" content="Calculadora KR-20 Online (Kuder-Richardson 20) APA 7 | BIVEC" />
+  <meta property="og:description" content="Calcula gratis el coeficiente KR-20 (Kuder-Richardson 20) y KR-21 desde Excel en pruebas Sí/No o 0/1 con dificultad por ítem, diagnóstico y tabla Word APA 7." />
+  <meta property="og:url" content="https://somosbivec.com/herramientas/calculadora-kr20/" />
+  <meta property="og:image" content="https://somosbivec.com/herramientas/img/guia-calculadora-kr20-apa7.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://somosbivec.com/#organization",
+      "name": "BIVEC Open Lab",
+      "url": "https://somosbivec.com/"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://somosbivec.com/nosotros/#person",
+      "name": "Jaime Alexander Imbaquingo Castro",
+      "url": "https://somosbivec.com/nosotros/",
+      "sameAs": [
+        "https://orcid.org/0009-0001-3526-946X",
+        "https://scholar.google.com/citations?user=mNEt-mgAAAAJ",
+        "https://alexandericastro.github.io/"
+      ],
+      "affiliation": {
+        "@id": "https://somosbivec.com/#organization"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Calculadora de Confiabilidad KR-20 (Kuder-Richardson 20): BIVEC Open Lab",
+      "url": "https://somosbivec.com/herramientas/calculadora-kr20/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "es",
+      "isAccessibleForFree": true,
+      "datePublished": "2026-12-22",
+      "dateModified": "2026-12-22",
+      "author": {
+        "@id": "https://somosbivec.com/nosotros/#person"
+      },
+      "publisher": {
+        "@id": "https://somosbivec.com/#organization"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "citation": [
+        "Kuder, G. F., & Richardson, M. W. (1937). The theory of the estimation of test reliability. Psychometrika, 2(3), 151-160."
+      ],
+      "image": {
+        "@id": "https://somosbivec.com/herramientas/calculadora-kr20/#img-formula"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://somosbivec.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Herramientas",
+          "item": "https://somosbivec.com/herramientas/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Calculadora KR-20",
+          "item": "https://somosbivec.com/herramientas/calculadora-kr20/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cuál es el valor mínimo aceptable de KR-20 en una tesis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El estándar habitual es KR-20 ≥ 0,70 como mínimo aceptable y ≥ 0,80 como confiabilidad buena. En pruebas cortas de conocimiento (10–15 preguntas) valores entre 0,65 y 0,70 se revisan ítem por ítem."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puedo pegar respuestas escritas como Sí y No?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Esta calculadora convierte automáticamente Sí/No, V/F y True/False a 1 y 0 localmente en tu navegador."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Por qué SPSS saca el mismo número en Alfa de Cronbach que en KR-20?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Porque Alfa de Cronbach es la generalización matemática exacta de KR-20 para escalas de más de 2 opciones. En datos 0/1 el valor numérico es idéntico al cuarto decimal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué diferencia hay entre KR-20 y KR-21?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "KR-20 usa la dificultad real (pⱼ) de cada pregunta y es siempre el coeficiente recomendado; KR-21 es una aproximación que asume que todas las preguntas tienen la misma dificultad."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "ImageObject",
+      "@id": "https://somosbivec.com/herramientas/calculadora-kr20/#img-formula",
+      "name": "Fórmula exacta y criterios de interpretación del coeficiente KR-20 (Kuder-Richardson 20)",
+      "contentUrl": "https://somosbivec.com/herramientas/img/guia-calculadora-kr20-apa7.webp",
+      "url": "https://somosbivec.com/herramientas/img/guia-calculadora-kr20-apa7.webp",
+      "encodingFormat": "image/webp",
+      "width": 1200,
+      "height": 1500,
+      "inLanguage": "es",
+      "representativeOfPage": true,
+      "caption": "Guía visual rápida: fórmula de <strong>KR-20</strong>, dificultad por ítem (pⱼ) y alertas de ítems con varianza cero.",
+      "creator": {
+        "@id": "https://somosbivec.com/#organization"
+      },
+      "creditText": "BIVEC Open Lab",
+      "copyrightNotice": "© 2026 BIVEC Open Lab · CC BY 4.0",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "acquireLicensePage": "https://somosbivec.com/herramientas/calculadora-kr20/"
+    }
+  ]
+}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
+  <!-- BIVEC:CHROME:START -->
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261222u2" />
+  <script src="/shared/bivec-chrome.js?v=20261222u2" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261221u7" defer></script>
+  <script src="/shared/bivec-stats-core.js?v=20261222u1"></script>
+  <!-- BIVEC:CHROME:END -->
+  <style>
+    :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--muted-2:#64748B;--brand:#142B47;--brand-hover:#0F2138;--brand-soft:#EEF3F9;--ok:#0F766E;--ok-soft:#ECFDF5;--warn:#92400E;--warn-soft:#FFFBEB;--err:#991B1B;--err-soft:#FEF2F2;--line:#E2E8F0;--line-strong:#CBD5E1;--font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.58;-webkit-font-smoothing:antialiased}
+    main{max-width:1040px;margin:0 auto;padding:2.2rem 1.25rem 4.2rem}
+    .crumb{font-size:.8rem;color:var(--muted-2);margin-bottom:.75rem;display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
+    .crumb a{color:var(--muted);text-decoration:none}
+    .crumb a:hover{color:var(--brand);text-decoration:underline}
+    .eyebrow{display:inline-flex;align-items:center;font-size:.75rem;font-weight:700;color:var(--brand);background:var(--brand-soft);border:1px solid #D6E2F0;padding:.24rem .72rem;border-radius:999px;margin-bottom:.65rem}
+    h1{font-size:clamp(1.62rem,3.3vw,2.25rem);font-weight:800;letter-spacing:-.025em;line-height:1.15;margin:0 0 .55rem;color:var(--ink)}
+    .lead{font-size:.98rem;color:var(--muted);max-width:74ch;margin:0 0 1rem}
+    .when-box{display:flex;gap:.75rem;align-items:flex-start;background:var(--brand-soft);border:1px solid #D6E2F0;border-left:4px solid var(--brand);border-radius:12px;padding:.85rem 1rem;margin-bottom:1.35rem;font-size:.89rem;color:#1E293B}
+    .when-box strong{color:var(--brand)}
+    .grid-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1.25rem;align-items:start}
+    .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.35rem 1.4rem;min-width:0}
+    .card h2{font-size:1.05rem;font-weight:700;margin:0 0 .7rem;color:var(--ink)}
+    .mini-guide{font-size:.81rem;color:var(--muted);background:var(--subtle);border:1px solid var(--line);border-radius:10px;padding:.6rem .78rem;margin-bottom:.75rem}
+    textarea,input[type="number"],input[type="text"],select{width:100%;max-width:100%;padding:.68rem .82rem;border:1px solid var(--line-strong);border-radius:10px;font-family:inherit;font-size:.88rem;color:var(--ink);background:#fff}
+    textarea{min-height:220px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;line-height:1.45;resize:vertical}
+    .in-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin-bottom:.75rem}
+    .in-row-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin-bottom:.75rem}
+    .field label{display:block;font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:.3rem}
+    .mode-pills{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.9rem}
+    .mpill{padding:.48rem .88rem;border-radius:10px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
+    .mpill.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+    .kpi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-bottom:.9rem}
+    .kpi-grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.55rem;margin-bottom:.9rem}
+    .kpi{background:var(--subtle);border:1px solid var(--line);border-radius:11px;padding:.7rem .78rem}
+    .kpi span{display:block;font-size:.72rem;color:var(--muted-2);font-weight:600}
+    .kpi strong{font-size:1.12rem;color:var(--brand);font-variant-numeric:tabular-nums}
+    .verdict{border-radius:12px;padding:.85rem .98rem;font-size:.87rem;margin-bottom:.9rem;border:1px solid var(--line);line-height:1.5}
+    .v-ok{background:var(--ok-soft);color:#065F46;border-color:#A7F3D0}
+    .v-warn{background:var(--warn-soft);color:var(--warn);border-color:#FDE68A}
+    .v-err{background:var(--err-soft);color:var(--err);border-color:#FECACA}
+    .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-bottom:.95rem}
+    table{width:100%;border-collapse:collapse;font-size:.83rem;font-variant-numeric:tabular-nums}
+    th,td{padding:.55rem .65rem;border-bottom:1px solid #F1F5F9;text-align:center}
+    th:first-child,td:first-child{text-align:left}
+    th{background:#F8FAFC;color:var(--muted);font-size:.75rem;font-weight:700}
+    .pill-ok{display:inline-block;padding:.14rem .55rem;border-radius:999px;font-size:.73rem;font-weight:700;background:var(--ok-soft);color:var(--ok)}
+    .pill-warn{display:inline-block;padding:.14rem .55rem;border-radius:999px;font-size:.73rem;font-weight:700;background:var(--warn-soft);color:var(--warn)}
+    .pill-err{display:inline-block;padding:.14rem .55rem;border-radius:999px;font-size:.73rem;font-weight:700;background:var(--err-soft);color:var(--err)}
+    .apa-box{background:var(--subtle);border:1px solid var(--line);border-radius:11px;padding:.85rem .95rem;font-size:.83rem;white-space:pre-wrap;line-height:1.55;color:#1E293B}
+    .btn-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem;align-items:center}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:42px;padding:.52rem 1rem;border-radius:10px;border:none;background:var(--brand);color:#fff;font:inherit;font-size:.84rem;font-weight:600;cursor:pointer;text-decoration:none;line-height:1.3}
+    .btn:hover{background:var(--brand-hover)}
+    .btn-ok{background:var(--ok)}
+    .btn-soft{background:#F1F5F9;color:var(--ink);border:1px solid var(--line-strong)}
+    .btn-soft:hover{background:#E2E8F0}
+    .st-msg{font-size:.8rem;color:var(--ok);font-weight:600}
+    .bridge{margin-top:1rem;padding:.95rem 1.05rem;background:var(--brand-soft);border:1px solid #D6E2F0;border-radius:12px;font-size:.84rem;color:#1E293B;line-height:1.55}
+    .bridge a{color:var(--brand);font-weight:700;text-decoration:underline}
+    .empty-ready{background:var(--subtle);border:1.5px dashed var(--line-strong);border-radius:14px;padding:1.85rem 1.35rem;text-align:center}
+    .empty-ready strong{display:block;font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:.35rem}
+    .empty-ready p{margin:0 auto 1rem;font-size:.87rem;color:var(--muted);max-width:44ch;line-height:1.55}
+    .info-sec{margin-top:2.2rem;padding-top:1.8rem;border-top:1px solid var(--line)}
+    .info-sec h2{font-size:1.32rem;font-weight:800;margin:0 0 .7rem;color:var(--ink);letter-spacing:-.015em}
+    .info-sec h3{font-size:1.05rem;font-weight:700;margin:1.5rem 0 .55rem;color:var(--brand)}
+    .info-sec p{font-size:.93rem;color:#334155;margin:0 0 .85rem;max-width:78ch}
+    .tech-det{margin:1rem 0;background:var(--subtle);border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem}
+    .tech-det summary{cursor:pointer;font-weight:700;font-size:.88rem;color:var(--brand)}
+    .formula-box{margin:.75rem 0;padding:.85rem 1rem;background:#fff;border:1px solid var(--line);border-radius:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.84rem;color:var(--ink);overflow-x:auto}
+    .faq-list details{border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;margin-bottom:.6rem;background:#fff}
+    .faq-list summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--ink)}
+    .faq-a{margin-top:.55rem;font-size:.88rem;color:#334155;line-height:1.6}
+    .cross-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem;margin-top:.85rem}
+    .cross-card{display:flex;flex-direction:column;gap:.25rem;padding:1rem 1.05rem;background:var(--subtle);border:1px solid var(--line);border-radius:13px;text-decoration:none;transition:border-color .15s}
+    .cross-card:hover{border-color:var(--brand)}
+    .cross-card strong{font-size:.88rem;color:var(--brand)}
+    .cross-card span{font-size:.8rem;color:var(--muted)}
+    .byline{margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
+    .byline a{color:var(--brand);font-weight:600;text-decoration:underline}
+    @media(max-width:860px){.grid-2,.cross-grid,.kpi-grid,.kpi-grid-4,.in-row,.in-row-3{grid-template-columns:minmax(0,1fr)}}
+  </style>
+</head>
+<body data-bvc-tool="1">
+<!-- BIVEC:HEADER:START -->
+<header id="siteHeader" class="bvc-hdr">
+  <div class="bvc-hdr-in">
+    <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio">
+      <span class="bvc-brand-p">BIVEC</span>
+      <span class="bvc-brand-a">Open Lab</span>
+    </a>
+
+    <nav class="bvc-nav" aria-label="Navegación principal">
+      <div class="bvc-nav-item" data-dd="tests">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTests">Tests <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdTests" class="bvc-dd bvc-dd-wide" role="region" aria-label="Tests y documentación">
+          <div class="bvc-dd-col">
+            <div class="bvc-dd-label">Tests validados</div>
+            <a class="bvc-dd-a" href="/evaluacion/">
+              <strong>Ver catálogo completo</strong>
+              <span>Comparativa, modalidades y acceso directo</span>
+            </a>
+            <a class="bvc-dd-a" href="/big-five/">
+              <strong>Test Big Five (BF-ES)</strong>
+              <span>Personalidad · 120 ítems · 30 facetas</span>
+            </a>
+            <a class="bvc-dd-a" href="/phq-gad/">
+              <strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong>
+              <span>Tamizaje clínico combinado · 16 ítems · RCI</span>
+            </a>
+            <a class="bvc-dd-a" href="/orientacion-vocacional/">
+              <strong>Orientación Vocacional (Holland)</strong>
+              <span>30 ítems O*NET · 22 países · Word con gráficos</span>
+            </a>
+            <a class="bvc-dd-a" href="/phq-9/">
+              <strong>Test PHQ-9 (Depresión)</strong>
+              <span>9 ítems · baremos en español</span>
+            </a>
+            <a class="bvc-dd-a" href="/gad-7/">
+              <strong>Test GAD-7 (Ansiedad)</strong>
+              <span>7 ítems · severidad y seguimiento</span>
+            </a>
+          </div>
+          <div class="bvc-dd-col">
+            <div class="bvc-dd-label">Manuales y API</div>
+            <a class="bvc-dd-a" href="/test-big-five-es/recursos">
+              <strong>Manual y recursos Big Five</strong>
+              <span>PDF, baremos, Excel, SPSS, R y Python</span>
+            </a>
+            <a class="bvc-dd-a" href="/test-phq-gad-es/recursos">
+              <strong>Manual y recursos PHQ-9 / GAD-7</strong>
+              <span>PDF, baremos, Excel, SPSS, R y Python</span>
+            </a>
+            <a class="bvc-dd-a" href="/test-orientacion-vocacional/recursos">
+              <strong>Manual y recursos Vocacional</strong>
+              <span>PDF, Excel sin macros, Word editable y SPSS</span>
+            </a>
+            <a class="bvc-dd-a" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">
+              <strong>API REST y Remote MCP ↗</strong>
+              <span>OpenAPI 3.1, FHIR R4 y herramientas para IA</span>
+            </a>
+            <a class="bvc-dd-a" href="/llms.txt">
+              <strong>Índice para IA (llms.txt)</strong>
+              <span>Referencia verificada de instrumentos</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="bvc-nav-item" data-dd="herramientas">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTools">Herramientas <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdTools" class="bvc-dd bvc-dd-wide" role="region" aria-label="Herramientas gratuitas">
+          <div class="bvc-dd-col">
+            <div class="bvc-dd-label">Calculadoras APA 7 gratis</div>
+            <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach, Omega y KR-20</strong><span>Confiabilidad + detección de ítems inversos</span></a>
+            <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/"><strong>Tamaño muestral (Cochran)</strong><span>Población finita/infinita + párrafo APA 7</span></a>
+            <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken (IC 95 %)</strong><span>Validez por juicio de expertos + Word</span></a>
+            <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk / K-S)</strong><span>Semáforo paramétrica vs. no paramétrica</span></a>
+          </div>
+          <div class="bvc-dd-col">
+            <div class="bvc-dd-label">Análisis, ética y verificación</div>
+            <a class="bvc-dd-a" href="/herramientas/contraste-hipotesis-apa7/"><strong>Contraste de hipótesis APA 7</strong><span>Spearman, Pearson, Chi², Mann-Whitney, Wilcoxon</span></a>
+            <a class="bvc-dd-a" href="/herramientas/generador-baremos-percentiles/"><strong>Generador de baremos y percentiles</strong><span>Terciles, estanones, puntos T y tabla Word</span></a>
+            <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado (22 países)</strong><span>Editable .docx y PDF según normativa local</span></a>
+            <a class="bvc-dd-a" href="/herramientas/calculadora-rci-cambio-clinico/"><strong>Cambio clínico fiable (RCI / ICF)</strong><span>Seguimiento T1 → T2 en consulta clínica</span></a>
+            <a class="bvc-dd-a" href="/herramientas/"><strong>Ver todas las herramientas →</strong><span>8 calculadoras + auditor Excel + verificador</span></a>
+          </div>
+        </div>
+      </div>
+
+      <a class="bvc-nav-link" href="/tesis/">Para tesis</a>
+      <a class="bvc-nav-link" href="/instituciones/#planes">Planes</a>
+
+      <div class="bvc-nav-item" data-dd="comunidad">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdComm">Comunidad <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdComm" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Comunidad y transparencia">
+          <a class="bvc-dd-a" href="/v/"><strong>Verificador de constancias (QR)</strong><span>Comprueba códigos de estudio y sellos 0 PII</span></a>
+          <a class="bvc-dd-a" href="/colaborar/"><strong>Auditar Excel y colaborar</strong><span>Valida tus bases y aporta a baremos abiertos</span></a>
+          <a class="bvc-dd-a" href="/impacto/"><strong>Impacto abierto</strong><span>Métricas en vivo y registro público de tesis</span></a>
+          <a class="bvc-dd-a" href="/permanencia/"><strong>Pacto de permanencia</strong><span>Zenodo, llave pública y preservación abierta</span></a>
+          <a class="bvc-dd-a" href="/nosotros/"><strong>Acerca de nosotros</strong><span>Misión, autoría y estándares éticos</span></a>
+          <a class="bvc-dd-a" href="/privacidad/"><strong>Privacidad y 0 PII</strong><span>Seguridad y marco legal en 22 jurisdicciones</span></a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="bvc-actions">
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/">Iniciar sesión</a>
+      <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="bvcMobDrawer">
+        <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
+  <nav class="bvc-mob-list" aria-label="Navegación móvil">
+    <details class="bvc-mob-acc">
+      <summary>Tests validados <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <div class="bvc-mob-acc-body">
+        <a class="bvc-mob-a" href="/evaluacion/">Catálogo completo</a>
+        <a class="bvc-mob-a" href="/big-five/">Test Big Five (BF-ES)</a>
+        <a class="bvc-mob-a" href="/phq-gad/">Depresión y Ansiedad (PHQ-9 / GAD-7)</a>
+        <a class="bvc-mob-a" href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
+        <a class="bvc-mob-a" href="/phq-9/">Solo PHQ-9 (Depresión)</a>
+        <a class="bvc-mob-a" href="/gad-7/">Solo GAD-7 (Ansiedad)</a>
+      </div>
+    </details>
+
+    <details class="bvc-mob-acc">
+      <summary>Herramientas gratis <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <div class="bvc-mob-acc-body">
+        <a class="bvc-mob-a" href="/herramientas/">Ver las 8 calculadoras gratis</a>
+        <a class="bvc-mob-a" href="/herramientas/alfa-cronbach-omega/">Alfa de Cronbach, Omega y KR-20</a>
+        <a class="bvc-mob-a" href="/herramientas/tamano-muestral-tesis/">Tamaño de muestra (Cochran)</a>
+        <a class="bvc-mob-a" href="/herramientas/v-de-aiken/">V de Aiken (Juicio de expertos)</a>
+        <a class="bvc-mob-a" href="/herramientas/prueba-normalidad-shapiro-wilk/">Normalidad (Shapiro-Wilk / K-S)</a>
+        <a class="bvc-mob-a" href="/herramientas/contraste-hipotesis-apa7/">Contraste de hipótesis APA 7</a>
+        <a class="bvc-mob-a" href="/herramientas/generador-baremos-percentiles/">Generador de baremos y percentiles</a>
+        <a class="bvc-mob-a" href="/herramientas/consentimiento-informado-tesis/">Consentimiento informado (22 países)</a>
+        <a class="bvc-mob-a" href="/herramientas/calculadora-rci-cambio-clinico/">Cambio clínico fiable (RCI)</a>
+      </div>
+    </details>
+
+    <a class="bvc-mob-a" href="/tesis/">Para tesis</a>
+    <a class="bvc-mob-a" href="/instituciones/#planes">Planes</a>
+
+    <details class="bvc-mob-acc">
+      <summary>Manuales y comunidad <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <div class="bvc-mob-acc-body">
+        <a class="bvc-mob-a" href="/test-big-five-es/recursos">Manual Big Five (PDF, Excel y SPSS)</a>
+        <a class="bvc-mob-a" href="/test-phq-gad-es/recursos">Manual PHQ-9 / GAD-7 (PDF y R)</a>
+        <a class="bvc-mob-a" href="/test-orientacion-vocacional/recursos">Manual Vocacional (PDF, Word y Excel)</a>
+        <a class="bvc-mob-a" href="/colaborar/">Auditar Excel y colaborar</a>
+        <a class="bvc-mob-a" href="/v/">Verificador de constancias (QR)</a>
+        <a class="bvc-mob-a" href="/impacto/">Impacto abierto</a>
+        <a class="bvc-mob-a" href="/nosotros/">Acerca de nosotros</a>
+        <a class="bvc-mob-a" href="/privacidad/">Privacidad</a>
+      </div>
+    </details>
+  </nav>
+</div>
+<div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
+<!-- BIVEC:HEADER:END -->
+<main>
+  <nav class="crumb" aria-label="Ruta de navegación">
+    <a href="/">Inicio</a> <span>/</span> <a href="/herramientas/">Herramientas</a> <span>/</span> <span>Calculadora KR-20</span>
+  </nav>
+  <div class="eyebrow">Confiabilidad Dicotómica · 0/1 o Sí/No · Word APA 7</div>
+  <h1>Calculadora de Confiabilidad KR-20 (Kuder-Richardson 20) desde Excel</h1>
+  <p class="lead">Pega tus respuestas de exámenes, listas de cotejo o encuestas Sí/No desde Excel y obtén KR-20, índice de dificultad por pregunta y tabla Word APA 7.</p>
+  <div class="when-box"><div><strong>¿Cuándo usar esta calculadora?</strong> Úsala en lugar de Alfa de Cronbach cuando tus preguntas tienen solo 2 respuestas posibles: Correcto/Incorrecto (1/0), Sí/No o Verdadero/Falso (muy común en tesis de enfermería, medicina y educación).</div></div>
+
+  
+  <div class="grid-2">
+    <section class="card" aria-label="Entrada KR-20">
+      <h2>1. Pega tu matriz dicotómica (0/1 o Sí/No)</h2>
+      <div class="mini-guide">1 fila = 1 persona · 1 columna = 1 pregunta. Acepta automáticamente <strong>0 y 1</strong>, <strong>Sí y No</strong> o <strong>V y F</strong> (ignora la columna ID si la incluiste).</div>
+      <textarea id="inData" oninput="runCalc()" spellcheck="false" placeholder="P1   P2   P3   P4   P5   P6&#10;1    1    1    1    1    1&#10;1    1    0    1    0    1&#10;0    0    0    0    0    0"></textarea>
+      <div class="btn-row">
+        <button type="button" class="btn" onclick="pasteBox()">Pegar desde Excel</button>
+        <button type="button" class="btn btn-soft" onclick="loadExample()">Probar ejemplo (Examen 0/1)</button>
+        <button type="button" class="btn btn-soft" onclick="loadSiNo()">Ejemplo Sí / No</button>
+        <label class="btn btn-soft" style="cursor:pointer;">Subir CSV<input type="file" accept=".csv,.tsv,.txt" style="display:none;" onchange="loadCsv(this)" /></label>
+      </div>
+    </section>
+    <section class="card" aria-label="Resultados KR-20 APA 7">
+      <h2>2. Resultado KR-20 y tabla por ítem (APA 7)</h2>
+      <div id="emptyReady" class="empty-ready">
+        <strong>Tu análisis KR-20 aparecerá aquí al instante</strong>
+        <p>Pega tu tabla de 0 y 1 (o Sí / No) desde Excel para calcular KR-20, KR-21, dificultad pⱼ y detectar preguntas que nadie acierta o que todos aciertan.</p>
+        <button type="button" class="btn btn-soft" onclick="loadExample()">Ver ejemplo ahora →</button>
+      </div>
+      <div id="resWrap" style="display:none;">
+        <div class="kpi-grid-4">
+          <div class="kpi"><span>KR-20</span><strong id="k1">--</strong></div>
+          <div class="kpi"><span>KR-21</span><strong id="k2">--</strong></div>
+          <div class="kpi"><span>Personas (n)</span><strong id="k3">--</strong></div>
+          <div class="kpi"><span>Ítems (k)</span><strong id="k4">--</strong></div>
+        </div>
+        <div id="verdict" class="verdict" role="status"></div>
+        <div class="tbl-wrap"><table><thead><tr><th>Ítem</th><th>Dificultad (pⱼ)</th><th>pⱼ·qⱼ</th><th>r ítem-total</th><th>KR-20 si se quita</th><th>Estado</th></tr></thead><tbody id="resBody"></tbody></table></div>
+        <div id="apaOut" class="apa-box"></div>
+        <div class="btn-row">
+          <button type="button" class="btn" onclick="dlDocx()">Descargar en Word (.docx) ↓</button>
+          <button type="button" class="btn btn-soft" onclick="copyApa(this)">Copiar párrafo APA 7</button>
+          <button type="button" class="btn btn-soft" onclick="copyTsv(this)">Copiar tabla</button>
+          <span id="stMsg" class="st-msg" role="status"></span>
+        </div>
+        <div class="bridge"><strong>¿Aún recolectas encuestas en Google Forms?</strong> Aplica gratis (hasta 200 personas) <a href="/burnout-laboral/">Burnout CBI-19</a>, <a href="/phq-gad/">PHQ-9 y GAD-7</a> o <a href="/big-five/">Big Five (BF-ES)</a> y descarga tu Excel limpio listo para pegar aquí. ¿Tu tesis supera 200 casos o necesitas logo y constancia verificable? Conoce el <a href="/instituciones/#planes">Pase de Estudio ($29)</a>.</div>
+      </div>
+    </section>
+  </div>
+
+  <article class="info-sec">
+    <figure style="margin:0 0 1.65rem;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:16px;padding:1rem;text-align:center;">
+      <img src="/herramientas/img/guia-calculadora-kr20-apa7.webp" width="1200" height="1500" loading="lazy" decoding="async" alt="Fórmula exacta y criterios de interpretación del coeficiente KR-20 (Kuder-Richardson 20)" style="width:100%;max-width:520px;height:auto;border-radius:10px;border:1px solid #E2E8F0;display:block;margin:0 auto;" />
+      <figcaption style="margin-top:.7rem;font-size:.82rem;color:#475569;max-width:66ch;margin-left:auto;margin-right:auto;">Guía visual rápida: fórmula de <strong>KR-20</strong>, dificultad por ítem (pⱼ) y alertas de ítems con varianza cero.</figcaption>
+    </figure>
+
+    <h2>Cuándo usar KR-20 frente a Alfa de Cronbach y KR-21</h2>
+    
+    <p>El coeficiente <strong>KR-20 (Kuder-Richardson 20)</strong> evalúa la consistencia interna de cuestionarios de respuesta binaria (0 = error/no, 1 = acierto/sí). Matemáticamente coincide exactamente con el Alfa de Cronbach aplicado a datos dicotómicos, pero en tesis de ciencias de la salud y educación los jurados solicitan reportarlo explícitamente como <strong>KR-20</strong> junto al índice de dificultad <em>pⱼ</em>.</p>
+    <details class="tech-det"><summary>Ver fórmula exacta de KR-20 y diferencia con KR-21</summary>
+      <div class="formula-box">KR-20 = [k / (k - 1)] · [1 - (Σ pⱼ·qⱼ / σₜ²)]   |   KR-21 asume dificultad igual en todos los ítems (suele subestimar)</div>
+      <p>Si un ítem presenta <em>pⱼ = 1,00</em> (todos respondieron 1) o <em>pⱼ = 0,00</em> (todos respondieron 0), su varianza <em>pⱼ·qⱼ</em> es cero: no discrimina entre participantes y conviene revisarlo en la prueba piloto.</p>
+    </details>
+
+    <h3>Preguntas frecuentes</h3>
+    <div class="faq-list">
+      <details><summary>¿Cuál es el valor mínimo aceptable de KR-20 en una tesis?</summary><div class="faq-a">El estándar habitual es KR-20 ≥ 0,70 como mínimo aceptable y ≥ 0,80 como confiabilidad buena. En pruebas cortas de conocimiento (10–15 preguntas) valores entre 0,65 y 0,70 se revisan ítem por ítem.</div></details>
+      <details><summary>¿Puedo pegar respuestas escritas como Sí y No?</summary><div class="faq-a">Sí. Esta calculadora convierte automáticamente Sí/No, V/F y True/False a 1 y 0 localmente en tu navegador.</div></details>
+      <details><summary>¿Por qué SPSS saca el mismo número en Alfa de Cronbach que en KR-20?</summary><div class="faq-a">Porque Alfa de Cronbach es la generalización matemática exacta de KR-20 para escalas de más de 2 opciones. En datos 0/1 el valor numérico es idéntico al cuarto decimal.</div></details>
+      <details><summary>¿Qué diferencia hay entre KR-20 y KR-21?</summary><div class="faq-a">KR-20 usa la dificultad real (pⱼ) de cada pregunta y es siempre el coeficiente recomendado; KR-21 es una aproximación que asume que todas las preguntas tienen la misma dificultad.</div></details>
+    </div>
+
+    <h3>Herramientas y tests relacionados</h3>
+    <div class="cross-grid">
+      <a class="cross-card" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega (Likert)</strong><span>Si tu cuestionario tiene 3, 4 o 5 opciones tipo Likert.</span></a>
+      <a class="cross-card" href="/herramientas/indice-de-lawshe-cvr/"><strong>Índice de Lawshe (CVR / Tristán)</strong><span>Valida el contenido de tus ítems con expertos antes del piloto.</span></a>
+      <a class="cross-card" href="/herramientas/v-de-aiken/"><strong>V de Aiken (IC 95 %)</strong><span>Alternativa de validez de contenido con intervalo de confianza.</span></a>
+    </div>
+    <div class="byline">
+      <span>Autoría metodológica: <a href="/nosotros/">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer">ORCID 0009-0001-3526-946X</a> · BIVEC Open Lab · 100 % local, sin subir datos)</span>
+    </div>
+  </article>
+</main>
+<!-- BIVEC:FOOTER:START -->
+<footer class="bvc-ftr">
+  <div class="bvc-ftr-in">
+    <div class="bvc-ftr-grid">
+      <div class="bvc-ftr-about">
+        <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio">
+          <span class="bvc-brand-p">BIVEC</span>
+          <span class="bvc-brand-a">Open Lab</span>
+        </a>
+        <p>Psicometría abierta, validada y privada en español para 22 países (Latinoamérica, España y Estados Unidos).</p>
+        <a class="bvc-ftr-mail" href="mailto:somosbivec@gmail.com">somosbivec@gmail.com</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <h4>Tests</h4>
+        <a href="/evaluacion/">Catálogo de tests</a>
+        <a href="/big-five/">Big Five (BF-ES)</a>
+        <a href="/phq-gad/">PHQ-9 y GAD-7</a>
+        <a href="/orientacion-vocacional/">Orientación Vocacional</a>
+        <a href="/phq-9/">Test PHQ-9 (Depresión)</a>
+        <a href="/gad-7/">Test GAD-7 (Ansiedad)</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <h4>Manuales y API</h4>
+        <a href="/test-big-five-es/recursos">Manual Big Five (BF-ES)</a>
+        <a href="/test-phq-gad-es/recursos">Manual PHQ-9 / GAD-7</a>
+        <a href="/test-orientacion-vocacional/recursos">Manual Vocacional (Holland)</a>
+        <a href="/tesis/">Matriz para tesis</a>
+        <a href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">API REST y MCP ↗</a>
+        <a href="/llms.txt">Índice para IA (llms.txt)</a>
+        <a href="/en/" hreflang="en">English &amp; Open Datasets (EN)</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <h4>Plataforma</h4>
+        <a href="/app/">Mi cuenta</a>
+        <a href="/herramientas/">Herramientas gratis</a>
+        <a href="/instituciones/#planes">Planes y capacidades</a>
+        <a href="/colaborar/">Auditor Excel y colaborar</a>
+        <a href="/impacto/">Impacto abierto</a>
+        <a href="/v/">Verificador de constancias</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <h4>Laboratorio</h4>
+        <a href="/nosotros/">Acerca de nosotros</a>
+        <a href="/privacidad/">Privacidad</a>
+        <a href="/permanencia/">Pacto de permanencia</a>
+        <a href="/terminos/">Términos y reembolsos</a>
+        <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub ↗</span></a>
+        <a href="https://zenodo.org/communities/psicometria-abierta" target="_blank" rel="noopener noreferrer">Zenodo ↗</a>
+        <a href="https://huggingface.co/bivec-open-lab" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="11" r="8"/><path d="M8.5 9.5c.3-.6 1.1-.6 1.4 0"/><path d="M14.1 9.5c.3-.6 1.1-.6 1.4 0"/><path d="M9.2 13.4c.8 1.1 2 1.6 2.8 1.6s2-.5 2.8-1.6"/><path d="M4.5 14.5c-1.2 1-1.3 2.7-.2 3.7 1 .9 2.5.7 3.7-.3l1.2-1.1"/><path d="M19.5 14.5c1.2 1 1.3 2.7.2 3.7-1 .9-2.5.7-3.7-.3l-1.2-1.1"/></svg><span>Hugging Face ↗</span></a>
+      </div>
+    </div>
+    <div class="bvc-ftr-bot">
+      <span>© 2026 BIVEC Open Lab · Ciencia abierta</span>
+      <span>Sin datos personales · Licencias CC BY / MIT según instrumento · AERA / APA / NCME e ITC</span>
+    </div>
+  </div>
+</footer>
+<!-- BIVEC:FOOTER:END -->
+<script>
+(function(){
+  var S = window.BivecStatsCore, LAST = null;
+  var SAMPLE01 = "P1\tP2\tP3\tP4\tP5\tP6\n1\t1\t1\t1\t1\t1\n1\t1\t1\t1\t0\t1\n1\t1\t0\t1\t1\t0\n0\t0\t0\t0\t0\t0\n0\t1\t0\t0\t0\t0\n1\t1\t1\t0\t1\t1\n0\t0\t1\t0\t0\t0\n1\t1\t1\t1\t1\t0\n0\t0\t0\t1\t0\t0\n1\t0\t1\t1\t1\t1\n0\t0\t0\t0\t1\t0\n1\t1\t1\t1\t1\t1";
+  var SAMPLESN = "ID\tItem1\tItem2\tItem3\tItem4\tItem5\nE01\tSí\tSí\tSí\tSí\tSí\nE02\tSí\tSí\tNo\tSí\tSí\nE03\tNo\tNo\tNo\tNo\tNo\nE04\tSí\tNo\tSí\tSí\tNo\nE05\tNo\tSí\tNo\tNo\tNo\nE06\tSí\tSí\tSí\tSí\tNo\nE07\tNo\tNo\tNo\tSí\tNo\nE08\tSí\tSí\tSí\tNo\tSí\nE09\tNo\tNo\tSí\tNo\tNo\nE10\tSí\tSí\tSí\tSí\tSí";
+  function msg(t){ var e=document.getElementById("stMsg"); if(!e)return; e.textContent=t; setTimeout(function(){e.textContent="";},2400); }
+  window.loadExample = function(){ document.getElementById("inData").value = SAMPLE01; window.runCalc(); };
+  window.loadSiNo = function(){ document.getElementById("inData").value = SAMPLESN; window.runCalc(); };
+  window.pasteBox = function(){
+    var el = document.getElementById("inData");
+    if (navigator.clipboard && navigator.clipboard.readText) {
+      navigator.clipboard.readText().then(function(t){ if(t&&t.trim()){ el.value=t; window.runCalc(); msg("✓ Matriz pegada"); } else { el.focus(); msg("Copia tu matriz 0/1 o Sí/No en Excel."); } }).catch(function(){ el.focus(); msg("Pulsa Ctrl+V en el cuadro."); });
+    } else { el.focus(); msg("Pulsa Ctrl+V en el cuadro."); }
+  };
+  window.loadCsv = function(inp){ var f=inp.files&&inp.files[0]; if(!f)return; var r=new FileReader(); r.onload=function(){ document.getElementById("inData").value=String(r.result||""); window.runCalc(); }; r.readAsText(f); };
+  window.runCalc = function(){
+    var raw = (document.getElementById("inData").value||"").trim();
+    document.getElementById("emptyReady").style.display = raw ? "none" : "block";
+    document.getElementById("resWrap").style.display = raw ? "block" : "none";
+    if (!raw) { LAST = null; return; }
+    var parsed = S.parseTable(raw);
+    var headers = parsed.headers.slice(), rawRows = parsed.rows.slice();
+    // Drop ID column if col 0 is not binary
+    if (headers.length >= 3 && rawRows.length >= 3) {
+      var col0Bin = rawRows.filter(function(r){ return Number.isFinite(S.normalizeBinaryCell(r[0])); }).length;
+      if (col0Bin < Math.ceil(rawRows.length * 0.6)) {
+        headers = headers.slice(1);
+        rawRows = rawRows.map(function(r){ return r.slice(1); });
+      }
+    }
+    var rows = [];
+    rawRows.forEach(function(r){
+      if (r.length >= headers.length) {
+        var nums = r.slice(0, headers.length).map(S.normalizeBinaryCell);
+        if (nums.every(function(v){ return v === 0 || v === 1; })) rows.push(nums);
+      }
+    });
+    var res = S.calcKr20(rows, headers);
+    if (res.error) {
+      ["k1","k2","k3","k4"].forEach(function(id){ document.getElementById(id).textContent="--"; });
+      var v0=document.getElementById("verdict"); v0.className="verdict v-warn"; v0.textContent=res.error;
+      document.getElementById("resBody").innerHTML=""; document.getElementById("apaOut").textContent=""; LAST=null; return;
+    }
+    document.getElementById("k1").textContent = S.fmt(res.kr20, 3);
+    document.getElementById("k2").textContent = S.fmt(res.kr21, 3);
+    document.getElementById("k3").textContent = String(res.n);
+    document.getElementById("k4").textContent = String(res.k);
+    var qual = res.kr20 >= 0.90 ? "excelente" : (res.kr20 >= 0.80 ? "buena" : (res.kr20 >= 0.70 ? "aceptable" : (res.kr20 >= 0.60 ? "cuestionable" : "baja")));
+    var v = document.getElementById("verdict");
+    v.className = "verdict " + (res.kr20 >= 0.70 ? "v-ok" : (res.kr20 >= 0.60 ? "v-warn" : "v-err"));
+    v.innerHTML = "<strong>Confiabilidad " + qual + " (KR-20 = " + S.fmt(res.kr20, 3) + "):</strong> "
+      + (res.kr20 >= 0.70 ? "Cumple el estándar mínimo universitario (≥ 0,70)." : "Por debajo de 0,70: revisa los ítems marcados en la tabla.")
+      + (res.zeroVarItems.length ? " Alerta: varianza cero en " + S.escH(res.zeroVarItems.join(", ")) + "." : "");
+    var tRows = res.items.map(function(it){
+      var stTxt = it.pq <= 1e-12 ? "Varianza cero" : (it.rit < 0 ? "Revisar clave" : (it.rit < 0.20 ? "Discriminación baja" : "Adecuado"));
+      var cls = it.pq <= 1e-12 || it.rit < 0 ? "pill-err" : (it.rit < 0.20 ? "pill-warn" : "pill-ok");
+      return { cells: [it.name, S.fmt(it.p, 2), S.fmt(it.pq, 3), S.fmt(it.rit, 3), Number.isFinite(it.krDel) ? S.fmt(it.krDel, 3) : "--", stTxt], cls: cls };
+    });
+    document.getElementById("resBody").innerHTML = tRows.map(function(o){
+      var r = o.cells;
+      return "<tr><td><strong>"+S.escH(r[0])+"</strong></td><td>"+r[1]+"</td><td>"+r[2]+"</td><td>"+r[3]+"</td><td>"+r[4]+"</td><td><span class='"+o.cls+"'>"+r[5]+"</span></td></tr>";
+    }).join("");
+    var apa = "La consistencia interna de los " + res.k + " ítems dicotómicos (n = " + res.n + ") se evaluó mediante el coeficiente de Kuder-Richardson 20, obteniéndose KR-20 = " + S.fmt(res.kr20, 3) + " (consistencia interna " + qual + "; dificultad promedio p = " + S.fmt(res.avgDifficulty, 2) + "; KR-21 = " + S.fmt(res.kr21, 3) + "). Calculado con BIVEC Open Lab (https://somosbivec.com/herramientas/calculadora-kr20/).";
+    document.getElementById("apaOut").textContent = apa;
+    LAST = { filename: "BIVEC_Confiabilidad_KR20_APA7.docx", tableNumber: "Tabla 1", tableTitle: "Análisis de confiabilidad dicotómica KR-20 por ítem (n = " + res.n + ", KR-20 = " + S.fmt(res.kr20, 3) + ")", headers: ["Ítem", "Dificultad (p)", "p·q", "r ítem-total", "KR-20 si se quita", "Estado"], rows: tRows.map(function(o){return o.cells;}), note: "KR-20 = " + S.fmt(res.kr20, 3) + "; KR-21 = " + S.fmt(res.kr21, 3) + "; Σ p·q = " + S.fmt(res.sumPQ, 3) + ".", paragraphs: [apa], toolSlug: "calculadora-kr20" };
+  };
+  window.dlDocx = function(){ if(LAST && window.BivecDocxApa7){ window.BivecDocxApa7.downloadTableDocx(LAST); msg("✓ Word APA 7 descargado"); } };
+  window.copyApa = function(btn){ var t=document.getElementById("apaOut").textContent; if(!t)return; if(window.BivecCopy) window.BivecCopy(t,btn,"✓ Copiado",function(ok){if(ok)msg("✓ Párrafo APA 7 copiado");}); };
+  window.copyTsv = function(btn){ if(!LAST)return; var t=LAST.headers.join("\t")+"\n"+LAST.rows.map(function(r){return r.join("\t");}).join("\n"); if(window.BivecCopy) window.BivecCopy(t,btn,"✓ Copiada",function(ok){if(ok)msg("✓ Tabla copiada");}); };
+  setTimeout(function(){ if(window.BivecDocxApa7) window.BivecDocxApa7.track("view","calculadora-kr20"); }, 1200);
+})();
+</script>
+</body>
+</html>

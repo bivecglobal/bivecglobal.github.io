@@ -623,6 +623,10 @@
               <span><strong>Orientación Vocacional (Holland)</strong><small style="display:block;font-size:0.74rem;color:var(--muted);font-weight:400;">30 preguntas · 3–4 min · 22 países</small></span>
               <span class="cs-chk" style="display:none;color:var(--accent);flex-shrink:0;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
             </button>
+            <button type="button" class="cselect-opt" data-family="burnout" onclick="pickEvalFamily('burnout',this)">
+              <span><strong>Burnout Laboral (CBI-19)</strong><small style="display:block;font-size:0.74rem;color:var(--muted);font-weight:400;">13 o 19 preguntas · 3 min · 3 subescalas</small></span>
+              <span class="cs-chk" style="display:none;color:var(--accent);flex-shrink:0;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            </button>
           </div>
         </div>
       </div>
@@ -642,6 +646,7 @@
                 <option value="bf-es">Big Five</option>
                 <option value="vocacional">Vocacional (Holland)</option>
                 <option value="phq-gad">PHQ-9 / GAD-7</option>
+                <option value="burnout">Burnout (CBI-19)</option>
               </select>
             </div>
             <div style="width:24px;height:24px;border-radius:999px;background:#142B47;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:0.9rem;">→</div>
@@ -651,6 +656,7 @@
                 <option value="vocacional" selected>Vocacional (Holland)</option>
                 <option value="phq-gad">PHQ-9 / GAD-7</option>
                 <option value="bf-es">Big Five</option>
+                <option value="burnout">Burnout (CBI-19)</option>
               </select>
             </div>
           </div>
@@ -932,6 +938,7 @@ const API = "https://api.somosbivec.com";
 const BFES_URL = `${location.origin}/test-big-five-es/`;
 const PHQGAD_URL = `${location.origin}/test-phq-gad-es/`;
 const VOC_URL = `${location.origin}/test-orientacion-vocacional/`;
+const CBI_URL = `${location.origin}/test-burnout-cbi/`;
 function instMeta(id) {
   const map = {
     "bf-es-1.3": { base: BFES_URL, family: "bf-es", tag: "BF-ES", name: "Big Five (BF-ES)", dur: "8–12 min", directParam: "directo=1", modeParam: "" },
@@ -939,7 +946,8 @@ function instMeta(id) {
     "phq9-es-1.0": { base: PHQGAD_URL, family: "phq-gad", tag: "PHQ-9", name: "Depresión (PHQ-9)", dur: "1–2 min", directParam: "applyHere=1", modeParam: "&mode=phq9" },
     "gad7-es-1.0": { base: PHQGAD_URL, family: "phq-gad", tag: "GAD-7", name: "Ansiedad (GAD-7)", dur: "1–2 min", directParam: "applyHere=1", modeParam: "&mode=gad7" },
     "phq8-gad7-es-1.0": { base: PHQGAD_URL, family: "phq-gad", tag: "PHQ8+GAD", name: "Depresión y Ansiedad (PHQ-8 + GAD-7)", dur: "2–3 min", directParam: "applyHere=1", modeParam: "&mode=phq8" },
-    "onet-mini-ip-es-1.0": { base: VOC_URL, family: "vocacional", tag: "HOLLAND", name: "Orientación Vocacional (Holland)", dur: "3–4 min", directParam: "directo=1", modeParam: "" }
+    "onet-mini-ip-es-1.0": { base: VOC_URL, family: "vocacional", tag: "HOLLAND", name: "Orientación Vocacional (Holland)", dur: "3–4 min", directParam: "directo=1", modeParam: "" },
+    "cbi-19-es-1.0": { base: CBI_URL, family: "burnout", tag: "CBI-19", name: "Burnout Laboral (CBI-19)", dur: "3 min", directParam: "applyHere=1", modeParam: "" }
   };
   return map[id] || map["bf-es-1.3"];
 }
@@ -1802,6 +1810,21 @@ function renderMain() {
           <a class="btn btn-ghost btn-sm" style="min-height:40px;" href="${VOC_URL}recursos.html" target="_blank" rel="noopener noreferrer">Manual, PDF y Excel ↗</a>
         </div>
       </div>
+      <div class="card" style="border-color:#b8c7dc;background:#fcfdff;margin-bottom:1.35rem;">
+        <div>
+          <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.45rem;">
+            <span class="tag ok"><span class="dot"></span>Disponible ahora</span>
+            <span class="tag">Bienestar laboral</span>
+            <span class="tag">13 o 19 preguntas · 3 min</span>
+          </div>
+          <h3>Test de Burnout Laboral Abierto (CBI-19 en Español)</h3>
+          <p>Alternativa legal libre de regalías frente al Maslach (MBI) para tesis DSpace y equipos: 3 subescalas independientes (Personal, Laboral y Clientes opcional) en escala 0 a 100, alerta de seguridad PB ≥ 75, PDF A4, Excel y SPSS.</p>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-sm" style="min-height:40px;" onclick="openNewEvalModal(null,'burnout')">+ Crear evaluación</button>
+          <a class="btn btn-ghost btn-sm" style="min-height:40px;" href="${CBI_URL}recursos" target="_blank" rel="noopener noreferrer">Manual BIVEC-MT-04 y Excel ↗</a>
+        </div>
+      </div>
       <div class="card" style="border-color:#CBD5E1;background:#F8FAFC;margin-bottom:1.35rem;">
         <div>
           <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.45rem;">
@@ -1809,17 +1832,13 @@ function renderMain() {
             <span class="pro-chip">${LOCK_SVG}Grupos: Pro / $29</span>
             <span class="tag">10–15 min</span>
           </div>
-          <h3>Batería de 2 Tests en 1 Enlace (Big Five + Vocacional o PHQ-9 / GAD-7)</h3>
-          <p>Envías un solo enlace: al terminar el primero, la persona pasa automáticamente al segundo manteniendo el mismo código anónimo y recibes los 2 informes vinculados (con cruce automático Big Five × Holland).</p>
+          <h3>Batería de 2 Tests en 1 Enlace (Big Five, Vocacional, PHQ/GAD o Burnout CBI-19)</h3>
+          <p>Envías un solo enlace: al terminar el primero, la persona pasa automáticamente al segundo manteniendo el mismo código anónimo y recibes los 2 informes vinculados.</p>
         </div>
         <div class="btn-row">
           <button class="btn btn-soft btn-sm" style="min-height:40px;" onclick="openNewEvalModal('one','battery')">+ Crear para 1 persona (Gratis)</button>
           <button class="btn btn-ghost btn-sm" style="min-height:40px;" onclick="openNewEvalModal('group','battery')">Para un grupo</button>
         </div>
-      </div>
-      <div style="font-size:0.74rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);margin:0 0 0.65rem;">Próximamente en BIVEC Open Lab</div>
-      <div class="card-grid">
-        <div class="card"><div><span class="tag">En preparación</span><h3 style="margin-top:0.5rem;">CBI-19-ES (Burnout)</h3><p>Bienestar laboral · Inventario abierto de desgaste ocupacional (19 ítems, dominio público comercial).</p></div><span style="font-size:0.76rem;color:var(--muted);">Serie #4</span></div>
       </div>`;
     return;
   }
@@ -1945,7 +1964,7 @@ function renderMain() {
       </div>`;
   } else {
     const sortLblMap = { recent: "Recientes", responses: "Respuestas", name: "A–Z" };
-    const instLblMap = { all: "Todos los tests", "bf-es": "Big Five", "phq-gad": "Depresión y Ansiedad", vocacional: "Orientación Vocacional" };
+    const instLblMap = { all: "Todos los tests", "bf-es": "Big Five", "phq-gad": "Depresión y Ansiedad", vocacional: "Orientación Vocacional", burnout: "Burnout (CBI-19)" };
     const fams = new Set(baseList.map(s => instMeta(s.instrument_id).family));
     if (fams.size < 2 && instFilter !== "all") instFilter = "all";
     const instDropHtml = fams.size >= 2 ? `
@@ -1959,6 +1978,7 @@ function renderMain() {
               <button type="button" class="csort-opt ${instFilter==='bf-es'?'active':''}" onclick="pickEvalInst('bf-es')"><span>Big Five (BF-ES)</span>${instFilter==='bf-es'?'<span>✓</span>':''}</button>
               <button type="button" class="csort-opt ${instFilter==='phq-gad'?'active':''}" onclick="pickEvalInst('phq-gad')"><span>Depresión y Ansiedad</span>${instFilter==='phq-gad'?'<span>✓</span>':''}</button>
               <button type="button" class="csort-opt ${instFilter==='vocacional'?'active':''}" onclick="pickEvalInst('vocacional')"><span>Orientación Vocacional</span>${instFilter==='vocacional'?'<span>✓</span>':''}</button>
+              <button type="button" class="csort-opt ${instFilter==='burnout'?'active':''}" onclick="pickEvalInst('burnout')"><span>Burnout (CBI-19)</span>${instFilter==='burnout'?'<span>✓</span>':''}</button>
             </div>
           </div>` : "";
     bodyHtml = `
@@ -2528,7 +2548,9 @@ function pickEvalFamily(fam, btn) {
           ? "Depresión y Ansiedad (PHQ-9 / GAD-7)"
           : (fam === "vocacional"
               ? "Orientación Vocacional (Holland · 30 preguntas)"
-              : "Big Five · Personalidad (120 preguntas)"));
+              : (fam === "burnout"
+                  ? "Burnout Laboral (CBI-19 · 13 o 19 preguntas)"
+                  : "Big Five · Personalidad (120 preguntas)")));
   }
   document.querySelectorAll("#csInstrument .cselect-opt").forEach(o => {
     const on = o.dataset.family === fam || (btn && o === btn);
@@ -2563,6 +2585,7 @@ function pickPhqSub(val, btn) {
 
 function familyToInstrumentId(famName) {
   if (famName === "vocacional") return "onet-mini-ip-es-1.0";
+  if (famName === "burnout") return "cbi-19-es-1.0";
   if (famName === "phq-gad") return getBatteryPhqInstrument();
   return "bf-es-1.3";
 }
@@ -2585,6 +2608,8 @@ function syncEvalInstrument() {
     finalId = (allowPhq8 && phq8Chk && phq8Chk.checked) ? "phq8-gad7-es-1.0" : sub;
   } else if (fam === "vocacional") {
     finalId = "onet-mini-ip-es-1.0";
+  } else if (fam === "burnout") {
+    finalId = "cbi-19-es-1.0";
   } else if (fam === "battery") {
     finalId = familyToInstrumentId(bat1);
   }

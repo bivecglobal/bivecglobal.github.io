@@ -1,0 +1,116 @@
+{
+  "name": "BIVEC Open Lab: Pulso Anonimo de Burnout CBI-19 (Make.com Blueprint)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "gateway:CustomWebHook",
+      "version": 1,
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "parameters": {
+        "note": "Recibe objeto JSON { items: { pb1..pb6, wb1..wb7, cb1..cb6 } } sin PII desde Tally, Typeform o formulario interno."
+      }
+    },
+    {
+      "id": 2,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        }
+      },
+      "mapper": {
+        "url": "https://api.somosbivec.com/v1/score",
+        "method": "post",
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "parseResponse": true,
+        "data": "{\"instrument\":\"cbi19\",\"scale_mode\":\"0_4\",\"include_client\":true,\"items\":{\"pb1\":{{1.pb1}},\"pb2\":{{1.pb2}},\"pb3\":{{1.pb3}},\"pb4\":{{1.pb4}},\"pb5\":{{1.pb5}},\"pb6\":{{1.pb6}},\"wb1\":{{1.wb1}},\"wb2\":{{1.wb2}},\"wb3\":{{1.wb3}},\"wb4\":{{1.wb4}},\"wb5\":{{1.wb5}},\"wb6\":{{1.wb6}},\"wb7\":{{1.wb7}},\"cb1\":{{1.cb1}},\"cb2\":{{1.cb2}},\"cb3\":{{1.cb3}},\"cb4\":{{1.cb4}},\"cb5\":{{1.cb5}},\"cb6\":{{1.cb6}}}}"
+      }
+    },
+    {
+      "id": 3,
+      "module": "builtin:BasicRouter",
+      "version": 1,
+      "metadata": {
+        "designer": {
+          "x": 600,
+          "y": 0
+        }
+      },
+      "routes": [
+        {
+          "flow": [
+            {
+              "id": 4,
+              "module": "util:SetVariables",
+              "version": 1,
+              "filter": {
+                "name": "Alerta PB >= 75",
+                "conditions": [
+                  [
+                    {
+                      "a": "{{2.data.result.subscales.PB.score}}",
+                      "b": "75",
+                      "o": "number:greaterOrEqual"
+                    }
+                  ]
+                ]
+              },
+              "mapper": {
+                "variables": [
+                  {
+                    "name": "accion",
+                    "value": "Derivar enlace anonimo PHQ-9/GAD-7 (https://somosbivec.com/test-phq-gad-es/) y registrar alerta agregada."
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "flow": [
+            {
+              "id": 5,
+              "module": "util:SetVariables",
+              "version": 1,
+              "mapper": {
+                "variables": [
+                  {
+                    "name": "PB_score",
+                    "value": "{{2.data.result.subscales.PB.score}}"
+                  },
+                  {
+                    "name": "WB_score",
+                    "value": "{{2.data.result.subscales.WB.score}}"
+                  },
+                  {
+                    "name": "CB_score",
+                    "value": "{{2.data.result.subscales.CB.score}}"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "version": 1,
+    "bivec_docs": "https://somosbivec.com/burnout-laboral/empresas-equipos/",
+    "license": "CC BY 4.0 Internacional"
+  }
+}
