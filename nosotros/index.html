@@ -65,6 +65,8 @@
       "founder": {
         "@id": "https://somosbivec.com/nosotros/#person"
       },
+      "publishingPrinciples": "https://somosbivec.com/nosotros/#politica-editorial-clinica",
+      "correctionsPolicy": "https://somosbivec.com/nosotros/#politica-editorial-clinica",
       "sameAs": [
         "https://github.com/bivecglobal",
         "https://huggingface.co/bivec-open-lab",
@@ -81,7 +83,28 @@
         "J. A. Imbaquingo Castro"
       ],
       "url": "https://somosbivec.com/nosotros/",
-      "jobTitle": "Fundador y director científico",
+      "jobTitle": "Psicólogo clínico (Mgtr.) · Fundador y director científico",
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "degree",
+          "name": "Maestría en Psicología Clínica, mención Emergencias y Desastres",
+          "recognizedBy": {
+            "@type": "CollegeOrUniversity",
+            "name": "Universidad Estatal de Milagro (UNEMI)"
+          }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "degree",
+          "name": "Licenciatura en Psicología",
+          "recognizedBy": {
+            "@type": "CollegeOrUniversity",
+            "name": "Universidad Técnica del Norte (UTN)",
+            "sameAs": "https://ror.org/03f0t8b71"
+          }
+        }
+      ],
       "affiliation": {
         "@id": "https://somosbivec.com/#organization"
       },
@@ -452,6 +475,7 @@
     .foot-bottom { padding-top: 1.25rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.65rem; font-size: 0.78rem; color: var(--muted-2); }
 
     /* BOTON SUBIR DISCRETO */
+    #bivecTopBtn {
       position: fixed; right: 18px; bottom: 20px; width: 40px; height: 40px; border-radius: 999px;
       border: 1px solid var(--line-strong); background: rgba(255,255,255,0.95); color: var(--brand);
       box-shadow: 0 8px 20px rgba(15,23,42,0.12); display: inline-flex; align-items: center; justify-content: center;
@@ -805,21 +829,22 @@
     </div>
   </section>
 
-  <section class="sec">
+  <section id="politica-editorial-clinica" class="sec">
     <div class="sec-head">
-      <div class="sec-kicker">Estándares éticos y alcance</div>
-      <h2>Marco ético y límites de uso</h2>
+      <div class="sec-kicker">Política editorial clínica y estándares éticos</div>
+      <h2>Marco ético, verificación primaria y límites de uso</h2>
     </div>
     <div class="sec-body">
-      <p>BIVEC Open Lab diseña sus protocolos digitales, procesos de consentimiento informado y reportes de resultados bajo los <strong>Estándares para Pruebas Educativas y Psicológicas (AERA, APA y NCME)</strong>, las <strong>Directrices de la Comisión Internacional de Tests (ITC)</strong> sobre evaluación informatizada y los principios éticos de la <strong>Declaración de Helsinki</strong>.</p>
+      <p>BIVEC Open Lab diseña sus protocolos digitales, procesos de consentimiento informado y guías de salud mental bajo los <strong>Estándares para Pruebas Educativas y Psicológicas (AERA, APA y NCME)</strong>, las <strong>Directrices de la Comisión Internacional de Tests (ITC)</strong> sobre evaluación informatizada y los principios éticos de la <strong>Declaración de Helsinki</strong>.</p>
       <div class="region-box" style="margin-top:1.1rem;margin-bottom:1.15rem;">
-        <h3>Transparencia metodológica, asistencia con IA (COPE / ICMJE) y verificación abierta</h3>
-        <p><strong>Rol de infraestructura científica abierta:</strong> BIVEC Open Lab opera como infraestructura técnica de implementación determinística de reactivos de dominio público, herramientas con arquitectura 0 PII (utilidad de calificación y exportación, no historia clínica) y análisis reproducibles sobre microdatos públicos abiertos.</p>
-        <p><strong>Declaración de uso de IA (COPE / ICMJE):</strong> Se emplean herramientas de inteligencia artificial como apoyo en desarrollo de software, pruebas automatizadas y maquetación técnica. Ningún sistema de IA figura como autor; toda fórmula, clave de inversión, baremo y referencia primaria se verifica contra código determinístico abierto bajo responsabilidad íntegra de la dirección técnica.</p>
-        <p><strong>Niveles de verificación pública:</strong> Cada instrumento distingue explícitamente entre <em>Nivel 1</em> (código y datos 100 % auditables en GitHub y Zenodo), <em>Nivel 2</em> (verificación computacional independiente o auditoría externa abierta) y <em>Nivel 3</em> (artículos revisados por pares). La auditoría abierta está permanentemente habilitada en <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer" style="color:var(--brand);text-decoration:underline;">GitHub</a>.</p>
+        <h3>Política editorial clínica y verificación contra fuentes primarias</h3>
+        <p><strong>Autoría clínica verificable:</strong> Todas las guías de cribado (PHQ-9, GAD-7, PHQ-ADS y CBI-19) son elaboradas y revisadas por <strong>Jaime Alexander Imbaquingo Castro</strong> (Lic. en Psicología, UTN; Mgtr. en Psicología Clínica, mención Emergencias y Desastres, UNEMI; ORCID <a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer" style="color:var(--brand);text-decoration:underline;">0009-0001-3526-946X</a>). BIVEC no declara comités médicos ficticios: la autoridad clínica de cada protocolo descansa directamente en sus <strong>publicaciones primarias revisadas por pares</strong> (Kroenke et al., 2001; Spitzer et al., 2006; Kroenke et al., 2016; Negeri et al., 2021; Plummer et al., 2016; Kristensen et al., 2005; Molinero Ruiz et al., 2013; OMS CIE-11 QD85).</p>
+        <p><strong>Paridad matemática auditable (0,0000):</strong> Cada algoritmo de calificación, ítem inverso, punto de corte y conversión a puntuaciones T se valida mediante pruebas automatizadas determinísticas y código fuente público en <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer" style="color:var(--brand);text-decoration:underline;">GitHub</a> y archivos permanentes con DOI en Zenodo y Figshare.</p>
+        <p><strong>Protocolo automático de seguridad en crisis (0 PII):</strong> En el aplicador PHQ-9, cualquier respuesta ≥ 1 en el Ítem 9 (ideación autolesiva) activa de inmediato un panel de apoyo con líneas oficiales y gratuitas de ayuda en <strong>22 jurisdicciones hispanohablantes</strong> sin capturar nombre, correo ni identidad. En el Burnout CBI-19, puntuaciones extremas en Desgaste Personal (PB ≥ 75) muestran una alerta preventiva de derivación profesional.</p>
+        <p><strong>Declaración de uso de IA (COPE / ICMJE) y política de correcciones:</strong> Se emplean herramientas de inteligencia artificial únicamente como apoyo en desarrollo de software, pruebas automatizadas y maquetación técnica; ningún sistema de IA figura como autor ni sustituye la verificación contra literatura primaria. Cualquier clínico, docente o investigador puede auditar los algoritmos o reportar correcciones vía <a href="mailto:lab@somosbivec.com" style="color:var(--brand);text-decoration:underline;">lab@somosbivec.com</a> o GitHub Issues; cada actualización queda reflejada en la fecha de verificación (<code>lastReviewed</code>) y el control de versiones público.</p>
       </div>
       <div class="scope-note">
-        <strong>Alcance profesional:</strong> Los instrumentos de BIVEC Open Lab están concebidos para investigación académica, docencia universitaria, orientación, autoconocimiento y apoyo técnico profesional. Sus puntuaciones reflejan autoinformes estandarizados y <strong>no sustituyen una evaluación clínica integral ni constituyen un diagnóstico médico o psicológico</strong>.
+        <strong>Alcance profesional y límite clínico:</strong> Los instrumentos de BIVEC Open Lab son herramientas estandarizadas de cribado, investigación académica, docencia universitaria y apoyo técnico profesional. Sus puntuaciones reflejan autoinformes estandarizados y <strong>no sustituyen una evaluación clínica integral, no constituyen un diagnóstico médico o psiquiátrico ni reemplazan la atención de urgencias</strong>.
       </div>
     </div>
   </section>
