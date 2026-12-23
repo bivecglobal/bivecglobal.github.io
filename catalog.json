@@ -1,7 +1,7 @@
 {
   "organization": "BIVEC Open Lab",
   "parent_brand": "BIVEC",
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "orcid": "https://orcid.org/0009-0001-3526-946X",
   "github": "https://github.com/bivecglobal",
   "zenodo_community": "https://zenodo.org/communities/psicometria-abierta",
@@ -170,17 +170,51 @@
       "primary_label": "Abrir test online",
       "primary_url": "https://somosbivec.com/test-burnout-cbi/",
       "links": [
-        { "label": "Aplicación Web y Suite B2B v2.0 (0 PII)", "url": "https://somosbivec.com/test-burnout-cbi/" },
-        { "label": "Guía Técnica Burnout CBI-19", "url": "https://somosbivec.com/burnout-laboral/" },
-        { "label": "Meta-análisis PRISMA 2020 + REGEMA v1.5", "url": "https://somosbivec.com/burnout-laboral/meta-analisis-regema/" },
-        { "label": "Centro de Descargas y Vista Previa (15 archivos)", "url": "https://somosbivec.com/test-burnout-cbi/recursos" },
-        { "label": "Manual Técnico PDF", "url": "https://somosbivec.com/test-burnout-cbi/archivos/Manual_Tecnico_Burnout_CBI19_ES_v1.0.pdf" },
-        { "label": "Cuadernillo Imprimible A4 (PDF)", "url": "https://somosbivec.com/test-burnout-cbi/archivos/Cuadernillo_Burnout_CBI19_BIVEC_A4.pdf" },
-        { "label": "Excel Automatizado sin Macros (.xlsx)", "url": "https://somosbivec.com/test-burnout-cbi/archivos/CBI19_Test_Automatizado_Excel_v1.0.xlsx" }
+        {
+          "label": "Aplicación Web y Suite B2B v2.0 (0 PII)",
+          "url": "https://somosbivec.com/test-burnout-cbi/"
+        },
+        {
+          "label": "Guía Técnica Burnout CBI-19",
+          "url": "https://somosbivec.com/burnout-laboral/"
+        },
+        {
+          "label": "Meta-análisis PRISMA 2020 + REGEMA v1.5",
+          "url": "https://somosbivec.com/burnout-laboral/meta-analisis-regema/"
+        },
+        {
+          "label": "Centro de Descargas y Vista Previa (15 archivos)",
+          "url": "https://somosbivec.com/test-burnout-cbi/recursos"
+        },
+        {
+          "label": "Manual Técnico PDF",
+          "url": "https://somosbivec.com/test-burnout-cbi/archivos/Manual_Tecnico_Burnout_CBI19_ES_v1.0.pdf"
+        },
+        {
+          "label": "Cuadernillo Imprimible A4 (PDF)",
+          "url": "https://somosbivec.com/test-burnout-cbi/archivos/Cuadernillo_Burnout_CBI19_BIVEC_A4.pdf"
+        },
+        {
+          "label": "Excel Automatizado sin Macros (.xlsx)",
+          "url": "https://somosbivec.com/test-burnout-cbi/archivos/CBI19_Test_Automatizado_Excel_v1.0.xlsx"
+        }
       ],
       "apa": "Imbaquingo Castro, J. A. (2026). Copenhagen Burnout Inventory en Español (CBI-19): Manual Técnico, Calificación Determinista y Evidencia Iberoamericana (Manual Técnico BIVEC-MT-04, Versión 2.0). BIVEC Open Lab. https://somosbivec.com/burnout-laboral/",
       "bibtex": "@book{imbaquingo_castro_2026_cbi19_es,\n  author    = {{Imbaquingo Castro}, Jaime Alexander},\n  title     = {Copenhagen Burnout Inventory en Español (CBI-19): Manual Técnico, Calificación Determinista y Evidencia Iberoamericana (BIVEC-MT-04 v2.0)},\n  publisher = {BIVEC Open Lab},\n  year      = {2026},\n  url       = {https://somosbivec.com/burnout-laboral/}\n}",
-      "keywords": ["burnout", "cbi-19", "copenhagen burnout inventory", "maslach", "mbi", "desgaste laboral", "manual", "pdf", "excel", "spss", "dspace", "n8n"]
+      "keywords": [
+        "burnout",
+        "cbi-19",
+        "copenhagen burnout inventory",
+        "maslach",
+        "mbi",
+        "desgaste laboral",
+        "manual",
+        "pdf",
+        "excel",
+        "spss",
+        "dspace",
+        "n8n"
+      ]
     },
     {
       "id": "cbi19-regema",
@@ -201,14 +235,36 @@
       "primary_label": "Ver meta-análisis REGEMA",
       "primary_url": "https://somosbivec.com/burnout-laboral/meta-analisis-regema/",
       "links": [
-        { "label": "Página técnica y gráficos PRISMA/Forest", "url": "https://somosbivec.com/burnout-laboral/meta-analisis-regema/" },
-        { "label": "Manuscrito Técnico PDF (v1.5)", "url": "https://somosbivec.com/test-burnout-cbi/archivos/Meta_Analisis_REGEMA_CBI19_Espanol_BIVEC_v1.5.pdf" },
-        { "label": "Base Maestra Abierta CSV (CC BY 4.0)", "url": "https://somosbivec.com/test-burnout-cbi/archivos/BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv" },
-        { "label": "Código Reproducible R / metafor (.R)", "url": "https://somosbivec.com/test-burnout-cbi/archivos/BIVEC_CBI19_REGEMA_metafor_v1.5.R" }
+        {
+          "label": "Página técnica y gráficos PRISMA/Forest",
+          "url": "https://somosbivec.com/burnout-laboral/meta-analisis-regema/"
+        },
+        {
+          "label": "Manuscrito Técnico PDF (v1.5)",
+          "url": "https://somosbivec.com/test-burnout-cbi/archivos/Meta_Analisis_REGEMA_CBI19_Espanol_BIVEC_v1.5.pdf"
+        },
+        {
+          "label": "Base Maestra Abierta CSV (CC BY 4.0)",
+          "url": "https://somosbivec.com/test-burnout-cbi/archivos/BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv"
+        },
+        {
+          "label": "Código Reproducible R / metafor (.R)",
+          "url": "https://somosbivec.com/test-burnout-cbi/archivos/BIVEC_CBI19_REGEMA_metafor_v1.5.R"
+        }
       ],
       "apa": "Imbaquingo Castro, J. A. (2026). Generalización de la fiabilidad (REGEMA) y valores de referencia del Copenhagen Burnout Inventory (CBI-19) en población hispanohablante: Revisión sistemática PRISMA 2020 y meta-análisis de efectos aleatorios (Documento Técnico BIVEC-WP-04, Versión 1.5). BIVEC Open Lab. https://somosbivec.com/burnout-laboral/meta-analisis-regema/",
       "bibtex": "@article{imbaquingo_castro_2026_regema_cbi19,\n  author    = {{Imbaquingo Castro}, Jaime Alexander},\n  title     = {Generalización de la fiabilidad (REGEMA) y valores de referencia del Copenhagen Burnout Inventory (CBI-19) en población hispanohablante (BIVEC-WP-04 v1.5)},\n  publisher = {BIVEC Open Lab},\n  year      = {2026},\n  url       = {https://somosbivec.com/burnout-laboral/meta-analisis-regema/}\n}",
-      "keywords": ["regema", "prisma 2020", "meta-analisis", "cbi-19", "burnout", "fiabilidad", "metafor", "bonett", "reml"]
+      "keywords": [
+        "regema",
+        "prisma 2020",
+        "meta-analisis",
+        "cbi-19",
+        "burnout",
+        "fiabilidad",
+        "metafor",
+        "bonett",
+        "reml"
+      ]
     },
     {
       "id": "reanalisis-ansiedad-n277",

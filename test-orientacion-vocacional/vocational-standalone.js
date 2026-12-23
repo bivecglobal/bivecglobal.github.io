@@ -3259,7 +3259,7 @@
     g.fillStyle = ink; g.font = "700 " + (isSq ? 24 : 28) + "px Inter, Segoe UI, Arial, sans-serif";
     g.fillText("Descubre tu código en somosbivec.com/orientacion-vocacional/", padX, fy + 8);
     g.fillStyle = muted; g.font = "400 " + (isSq ? 16 : 18) + "px Inter, Segoe UI, Arial, sans-serif";
-    g.fillText(res.item_mode === "bivec_beta" ? "BIVEC-IP-30 v2.0-beta [FASE DE CALIBRACIÓN · SIN BAREMOS EMPÍRICOS PROPIOS] · 0 PII" : "Test de Holland (30 ítems) · Salarios en 22 países · Gratis y sin datos personales", padX, fy + 40);
+    g.fillText(res.item_mode === "bivec_beta" ? "BIVEC-IP-30 v2.0-beta [FASE DE CALIBRACIÓN · SIN BAREMOS EMPÍRICOS PROPIOS] · 0 PII" : "Test de Holland (30 ítems) · Pasarela CINE-F (22 jurisdicciones) · Salarios oficiales (6 mercados) · Gratis y sin datos personales", padX, fy + 40);
     return cv;
   }
 

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "organization": "BIVEC Open Lab",
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "instruments": [
     {
       "id": "bf-es-1.3",
@@ -92,21 +92,22 @@
       "name": "Orientación Vocacional de Holland v2.0 (O*NET® Mini-IP + BIVEC-IP-30 beta)",
       "short_name": "Orientación Vocacional (Holland)",
       "items_label": "30 ítems · 3–4 min",
-      "construct": "Intereses vocacionales de Holland (RIASEC) con ruta dual Universidad + Técnico Superior/FP, Horizonte IA, Triaje DECE, BF-ES-20 opcional y salarios en 22 países",
+      "construct": "Intereses vocacionales de Holland (RIASEC) con ruta dual Universidad + Técnico Superior/FP, Horizonte IA, Triaje DECE, BF-ES-20 opcional, referencias salariales oficiales en 6 mercados (MX, ES, PE, CO, EC, CL) y pasarela educativa CINE-F para 22 jurisdicciones",
       "norms_label": "O*NET® Mini-IP oficial (r = 0,95–0,96 vs 60 ítems; α = 0,74–0,81; MDS RSQ = 0,99) · Crosswalk ESCO/ISCO-08 + CINE-F",
-      "license_dspace": "O*NET Tools Developer License / CC BY-ND 4.0 (USDOL/ETA) · Crosswalk CC BY 4.0",
+      "license_dspace": "O*NET Tools Developer License / CC BY-ND 4.0 (USDOL/ETA) · Crosswalk CC BY 4.0 (DOI 10.6084/m9.figshare.35481298)",
       "formats": "Web sin registro · Word (.docx) con gráficos · PDF A4 · Excel · SPSS · JSON · MCP",
       "apply_url": "https://somosbivec.com/test-orientacion-vocacional/",
       "guide_url": "https://somosbivec.com/orientacion-vocacional/",
       "docs_url": "https://somosbivec.com/test-orientacion-vocacional/recursos",
       "keywords": "orientacion vocacional holland riasec chaside kuder ippr carreras salarios adultos colegios orientadores universidades informe word excel pdf",
-      "norms_csv": "https://somosbivec.com/test-orientacion-vocacional/archivos/hispanic_career_crosswalk_v1.csv"
+      "norms_csv": "https://somosbivec.com/test-orientacion-vocacional/archivos/hispanic_career_crosswalk_v1.csv",
+      "doi": "10.6084/m9.figshare.35481298"
     },
     {
       "id": "cbi-19-es-1.0",
       "status": "active",
       "code": "BIVEC-MT-04 v2.0",
-      "doi": "",
+      "doi": "10.6084/m9.figshare.35481310",
       "area_key": "ocupacional",
       "area_label": "Bienestar laboral",
       "name": "Burnout Laboral Abierto v2.0 (CBI-19 en Español + Meta-análisis REGEMA)",
@@ -114,7 +115,7 @@
       "items_label": "13 o 19 ítems · 3 min",
       "construct": "Desgaste ocupacional en 3 subescalas independientes (0 a 100): Desgaste Personal (PB), Laboral (WB) y con Clientes/Usuarios (CB opcional), 3 registros (Tú/Usted/Vos), 6 drivers JD-R y Suite B2B k >= 10",
       "norms_label": "Meta-análisis REGEMA v1.5 (22 informes, 21 cohortes): α PB=0,908, WB=0,873, CB=0,870 · Cortes Borritz (>=50) / Creedy · Baremos abiertos v2.0 en recolección",
-      "license_dspace": "NFA/AMI Dinamarca uso libre académico y comercial con cita · Manual y kit CC BY 4.0 (Apto DSpace)",
+      "license_dspace": "NFA/AMI Dinamarca uso libre académico y comercial con cita · Manual y kit CC BY 4.0 (Apto DSpace · DOI 10.6084/m9.figshare.35481310)",
       "formats": "Web sin registro · Word (.docx) · PDF A4 · Excel · SPSS · R · Python · JSON · n8n/Make · MCP",
       "apply_url": "https://somosbivec.com/test-burnout-cbi/",
       "guide_url": "https://somosbivec.com/burnout-laboral/",

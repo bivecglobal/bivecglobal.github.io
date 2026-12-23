@@ -140,8 +140,8 @@
       shortCode: "Holland O*NET Mini-IP",
       version: "2.0",
       year: 2026,
-      doi: "",
-      url: "https://somosbivec.com/test-orientacion-vocacional/recursos",
+      doi: "10.6084/m9.figshare.35481298",
+      url: "https://doi.org/10.6084/m9.figshare.35481298",
       instrumentName: "Perfil de Intereses Vocacionales de Holland en Español (O*NET® Mini Interest Profiler, 30 ítems)",
       instrumentHtml:
         "Para la evaluación de intereses vocacionales se aplicó el <em>O*NET® Mini Interest Profiler</em> en su versión oficial en español (Rounds et al., 2016), fundamentado en el modelo tipológico hexagonal de Holland (1997; dimensiones Realista, Investigativa, Artística, Social, Empresarial y Convencional), compuesto por 30 reactivos (5 por dimensión) en escala Likert de 5 puntos (0 = <em>me disgusta mucho</em> a 4 = <em>me gusta mucho</em>). La calificación determinística (rango 0–20 por escala), el mapeo ocupacional CINE-F/CIUO-08 y los controles de calidad de respuesta siguieron el protocolo abierto del manual técnico <code>BIVEC-MT-03 v2.0</code> (Imbaquingo Castro, 2026).",
@@ -164,11 +164,12 @@
           sortKey: "imbaquingo2026mt03",
           authors: ["Imbaquingo Castro, J. A."],
           year: 2026,
-          title: "Orientación Vocacional de Holland en Español (O*NET Mini-IP, 30 ítems), Matriz Personalidad Big Five y Crosswalk Laboral en 22 Países (Manual Técnico BIVEC-MT-03 v1.0)",
+          title: "Orientación Vocacional de Holland en Español (O*NET Mini-IP, 30 ítems RIASEC), Integración Big Five y Pasarela Ocupacional Hispana (Manual Técnico BIVEC-MT-03 v1.0)",
           publisher: "BIVEC Open Lab",
-          url: "https://somosbivec.com/test-orientacion-vocacional/recursos",
-          html: "Imbaquingo Castro, J. A. (2026). <em>Orientación Vocacional de Holland en Español (O*NET® Mini-IP, 30 ítems), Matriz Personalidad Big Five y Crosswalk Laboral en 22 Países</em> (Manual Técnico BIVEC-MT-03, Versión 1.0) [Manual técnico y aplicación web]. BIVEC Open Lab. https://somosbivec.com/test-orientacion-vocacional/recursos",
-          plain: "Imbaquingo Castro, J. A. (2026). Orientación Vocacional de Holland en Español (O*NET Mini-IP, 30 ítems), Matriz Personalidad Big Five y Crosswalk Laboral en 22 Países (Manual Técnico BIVEC-MT-03, Versión 1.0) [Manual técnico y aplicación web]. BIVEC Open Lab. https://somosbivec.com/test-orientacion-vocacional/recursos"
+          doi: "10.6084/m9.figshare.35481298",
+          url: "https://doi.org/10.6084/m9.figshare.35481298",
+          html: "Imbaquingo Castro, J. A. (2026). <em>Orientación Vocacional de Holland en Español (O*NET® Mini-IP, 30 ítems RIASEC), Integración Big Five y Pasarela Ocupacional Hispana</em> (Manual Técnico BIVEC-MT-03, Versión 1.0) [Manual técnico y aplicación web]. BIVEC Open Lab. https://doi.org/10.6084/m9.figshare.35481298",
+          plain: "Imbaquingo Castro, J. A. (2026). Orientación Vocacional de Holland en Español (O*NET Mini-IP, 30 ítems RIASEC), Integración Big Five y Pasarela Ocupacional Hispana (Manual Técnico BIVEC-MT-03, Versión 1.0) [Manual técnico y aplicación web]. BIVEC Open Lab. https://doi.org/10.6084/m9.figshare.35481298"
         },
         {
           type: "RPRT",
@@ -188,8 +189,8 @@
       shortCode: "CBI-19",
       version: "2.0",
       year: 2026,
-      doi: "",
-      url: "https://somosbivec.com/test-burnout-cbi/recursos",
+      doi: "10.6084/m9.figshare.35481310",
+      url: "https://doi.org/10.6084/m9.figshare.35481310",
       manualCode: "BIVEC-MT-04 v2.0",
       portalUrl: "https://somosbivec.com/burnout-laboral/",
       instrumentName: "Copenhagen Burnout Inventory en Español (CBI-19, 19 ítems)",
@@ -204,11 +205,12 @@
           sortKey: "imbaquingo_cbi",
           authors: ["Imbaquingo Castro, J. A."],
           year: 2026,
-          title: "Manual Técnico del Copenhagen Burnout Inventory en Español (CBI-19, BIVEC-MT-04 v2.0) y Meta-Análisis REGEMA en Español (BIVEC-WP-04 v1.5)",
+          title: "Copenhagen Burnout Inventory en Español (CBI-19): Manual Técnico, Meta-Análisis REGEMA de Generalización de Fiabilidad (21 Cohortes) y Kit Determinista (BIVEC-MT-04 v1.0)",
           publisher: "BIVEC Open Lab",
-          url: "https://somosbivec.com/burnout-laboral/",
-          html: "Imbaquingo Castro, J. A. (2026). <em>Manual Técnico del Copenhagen Burnout Inventory en Español (CBI-19, BIVEC-MT-04 v2.0) y Meta-Análisis REGEMA (BIVEC-WP-04 v1.5)</em>. BIVEC Open Lab. https://somosbivec.com/burnout-laboral/",
-          plain: "Imbaquingo Castro, J. A. (2026). Manual Técnico del Copenhagen Burnout Inventory en Español (CBI-19, BIVEC-MT-04 v2.0) y Meta-Análisis REGEMA (BIVEC-WP-04 v1.5). BIVEC Open Lab. https://somosbivec.com/burnout-laboral/"
+          doi: "10.6084/m9.figshare.35481310",
+          url: "https://doi.org/10.6084/m9.figshare.35481310",
+          html: "Imbaquingo Castro, J. A. (2026). <em>Copenhagen Burnout Inventory en Español (CBI-19): Manual Técnico, Meta-Análisis REGEMA de Generalización de Fiabilidad (21 Cohortes) y Kit Determinista</em> (Manual Técnico BIVEC-MT-04, Versión 1.0) [Manual técnico y conjunto de datos]. BIVEC Open Lab. https://doi.org/10.6084/m9.figshare.35481310",
+          plain: "Imbaquingo Castro, J. A. (2026). Copenhagen Burnout Inventory en Español (CBI-19): Manual Técnico, Meta-Análisis REGEMA de Generalización de Fiabilidad (21 Cohortes) y Kit Determinista (Manual Técnico BIVEC-MT-04, Versión 1.0) [Manual técnico y conjunto de datos]. BIVEC Open Lab. https://doi.org/10.6084/m9.figshare.35481310"
         },
         {
           type: "JOUR",
@@ -358,7 +360,8 @@
       return a.sortKey.localeCompare(b.sortKey);
     });
     var html = refs.map(function (r) {
-      return "<p class=\"bapa-ref\" style=\"padding-left:2em;text-indent:-2em;margin:0 0 0.65em;\">" + r.html + "</p>";
+      var linked = String(r.html || "").replace(/(https:\/\/doi\.org\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer" style="color:#142B47;text-decoration:underline;">$1</a>');
+      return "<p class=\"bapa-ref\" style=\"padding-left:2em;text-indent:-2em;margin:0 0 0.65em;\">" + linked + "</p>";
     }).join("");
     var plain = refs.map(function (r) { return r.plain; }).join("\n\n");
     return { html: html, plain: plain };
@@ -399,7 +402,7 @@
   }
 
   function braceAcronyms(str) {
-    return String(str || "").replace(/\b(BIVEC|BF-ES|IPIP-NEO-120|PHQ-9|PHQ-8|GAD-7|PHQ-ADS|OCEAN|Big Five|Five Factor Model|RIASEC|Holland|CINE-F|ESCO)\b/g, "{$1}");
+    return String(str || "").replace(/\b(BIVEC|BF-ES|IPIP-NEO-120|PHQ-9|PHQ-8|GAD-7|PHQ-ADS|OCEAN|Big Five|Five Factor Model|RIASEC|Holland|CINE-F|ESCO|CBI-19|REGEMA|PRISMA)\b/g, "{$1}");
   }
 
   function buildBibtexFile(testId) {
