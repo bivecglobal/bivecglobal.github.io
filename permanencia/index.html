@@ -257,6 +257,8 @@
       <ul style="font-size:.85rem;padding-left:1.15rem;margin:.55rem 0 0;color:#334155;">
         <li><strong>Manual Big Five (BF-ES v1.3.0):</strong> <a href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">10.5281/zenodo.25072172</a> <span style="color:var(--muted);">(Zenodo · Concept DOI: 25072171)</span></li>
         <li><strong>Manual PHQ-9 / PHQ-8 / GAD-7 (BIVEC-MT-02 v1.0):</strong> <a href="https://doi.org/10.6084/m9.figshare.35444722" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">10.6084/m9.figshare.35444722</a> <span style="color:var(--muted);">(Figshare / DataCite)</span></li>
+        <li><strong>Manual Orientación Vocacional Holland (BIVEC-MT-03 v1.0):</strong> <a href="https://doi.org/10.6084/m9.figshare.35481298" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">10.6084/m9.figshare.35481298</a> <span style="color:var(--muted);">(Figshare / DataCite)</span></li>
+        <li><strong>Manual Burnout CBI-19 + REGEMA (BIVEC-MT-04 v1.0):</strong> <a href="https://doi.org/10.6084/m9.figshare.35481310" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">10.6084/m9.figshare.35481310</a> <span style="color:var(--muted);">(Figshare / DataCite)</span></li>
         <li><strong>Preprint Piloto EMP-01 (N = 277):</strong> <a href="https://doi.org/10.5281/zenodo.24758894" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">10.5281/zenodo.24758894</a> <span style="color:var(--muted);">(Concept DOI: 24615508)</span></li>
         <li><strong>Código fuente abierto (MIT + CITATION.cff):</strong> <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">GitHub (bivecglobal)</a></li>
         <li><strong>Datasets abiertos (Croissant 1.0):</strong> <a href="/en/datasets/" style="text-decoration:underline;">somosbivec.com/en/datasets/</a> · <a href="https://huggingface.co/bivec-open-lab" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">Hugging Face</a></li>
@@ -269,10 +271,12 @@
     <p style="font-size:.88rem;color:var(--muted);margin:0 0 .45rem;">Selecciona exactamente el recurso de BIVEC que utilizaste en tu tesis, artículo o informe para copiar su referencia verificada sin mezclar DOIs:</p>
 
     <div class="tabs" role="tablist" aria-label="Selector de artefacto a citar">
-      <button type="button" class="tab active" data-art="platform" onclick="selectCiteArt('platform', this)">Plataforma y Calculadoras (v1.5)</button>
-      <button type="button" class="tab" data-art="bfes" onclick="selectCiteArt('bfes', this)">Manual Big Five (BF-ES v1.3.0)</button>
-      <button type="button" class="tab" data-art="phqgad" onclick="selectCiteArt('phqgad', this)">Manual PHQ-9 / GAD-7 (v1.0)</button>
-      <button type="button" class="tab" data-art="datasets" onclick="selectCiteArt('datasets', this)">Datasets Open Norms</button>
+      <button type="button" class="tab active" data-art="platform" onclick="selectCiteArt('platform', this)">Plataforma y Calculadoras (v1.7)</button>
+      <button type="button" class="tab" data-art="bfes" onclick="selectCiteArt('bfes', this)">Manual Big Five (BF-ES)</button>
+      <button type="button" class="tab" data-art="phqgad" onclick="selectCiteArt('phqgad', this)">Manual PHQ-9 / GAD-7</button>
+      <button type="button" class="tab" data-art="vocacional" onclick="selectCiteArt('vocacional', this)">Manual Vocacional (Holland)</button>
+      <button type="button" class="tab" data-art="burnout" onclick="selectCiteArt('burnout', this)">Manual Burnout (CBI-19)</button>
+      <button type="button" class="tab" data-art="datasets" onclick="selectCiteArt('datasets', this)">Datasets Open Norms (v1.1)</button>
     </div>
 
     <div id="artScopeNote" style="font-size:.8rem;color:var(--muted);margin-bottom:.35rem;"></div>
@@ -297,9 +301,9 @@
           <tr><td><strong>Manual Big Five (BF-ES · BIVEC-MT-01)</strong></td><td>v1.3.0</td><td>CC BY-SA 4.0</td><td><a href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">10.5281/zenodo.25072172</a></td><td><button type="button" class="btn btn-soft btn-xs" onclick="BivecCopy('https://doi.org/10.5281/zenodo.25072172', this)">Copiar DOI</button></td></tr>
           <tr><td><strong>Preprint Piloto EMP-01 (N = 277)</strong></td><td>v1.0</td><td>CC BY 4.0</td><td><a href="https://doi.org/10.5281/zenodo.24758894" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">10.5281/zenodo.24758894</a></td><td><button type="button" class="btn btn-soft btn-xs" onclick="BivecCopy('https://doi.org/10.5281/zenodo.24758894', this)">Copiar DOI</button></td></tr>
           <tr><td><strong>Manual PHQ-9 / PHQ-8 / GAD-7 (BIVEC-MT-02)</strong></td><td>v1.0</td><td>CC BY 4.0</td><td><a href="https://doi.org/10.6084/m9.figshare.35444722" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">10.6084/m9.figshare.35444722</a></td><td><button type="button" class="btn btn-soft btn-xs" onclick="BivecCopy('https://doi.org/10.6084/m9.figshare.35444722', this)">Copiar DOI</button></td></tr>
-          <tr><td><strong>Manual Orientación Vocacional Holland (BIVEC-MT-03)</strong></td><td>v2.0</td><td>O*NET / CC BY 4.0</td><td><code>somosbivec.com/orientacion-vocacional/</code> (DOI en depósito)</td><td><button type="button" class="btn btn-soft btn-xs" onclick="BivecCopy('https://somosbivec.com/orientacion-vocacional/', this)">Copiar URL</button></td></tr>
-          <tr><td><strong>Manual Burnout Laboral CBI-19 (BIVEC-MT-04) + REGEMA (WP-04)</strong></td><td>v2.0 / v1.5</td><td>CC BY 4.0</td><td><code>somosbivec.com/burnout-laboral/</code> (DOI en depósito)</td><td><button type="button" class="btn btn-soft btn-xs" onclick="BivecCopy('https://somosbivec.com/burnout-laboral/', this)">Copiar URL</button></td></tr>
-          <tr><td><strong>Plataforma y 17 Calculadoras APA 7</strong></td><td>v1.6.0</td><td>MIT</td><td>GitHub + CITATION.cff (DOI Zenodo de software en preparación)</td><td><button type="button" class="btn btn-soft btn-xs" onclick="BivecCopy('https://somosbivec.com/', this)">Copiar URL</button></td></tr>
+          <tr><td><strong>Manual Orientación Vocacional Holland (BIVEC-MT-03)</strong></td><td>v1.0</td><td>O*NET / CC BY 4.0</td><td><a href="https://doi.org/10.6084/m9.figshare.35481298" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">10.6084/m9.figshare.35481298</a></td><td><button type="button" class="btn btn-soft btn-xs" onclick="BivecCopy('https://doi.org/10.6084/m9.figshare.35481298', this)">Copiar DOI</button></td></tr>
+          <tr><td><strong>Manual Burnout Laboral CBI-19 (BIVEC-MT-04) + REGEMA (WP-04)</strong></td><td>v1.0 / v1.5</td><td>CC BY 4.0</td><td><a href="https://doi.org/10.6084/m9.figshare.35481310" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">10.6084/m9.figshare.35481310</a></td><td><button type="button" class="btn btn-soft btn-xs" onclick="BivecCopy('https://doi.org/10.6084/m9.figshare.35481310', this)">Copiar DOI</button></td></tr>
+          <tr><td><strong>Plataforma y 17 Calculadoras APA 7</strong></td><td>v1.7.0</td><td>MIT</td><td>GitHub + CITATION.cff</td><td><button type="button" class="btn btn-soft btn-xs" onclick="BivecCopy('https://somosbivec.com/', this)">Copiar URL</button></td></tr>
           <tr><td><strong>Datasets Open Norms ES (Croissant 1.0)</strong></td><td>v1.1.0</td><td>CC BY 4.0 / BY-SA 4.0</td><td><code>somosbivec.com/en/datasets/</code> + Hugging Face</td><td><button type="button" class="btn btn-soft btn-xs" onclick="BivecCopy('https://somosbivec.com/en/datasets/', this)">Copiar URL</button></td></tr>
         </tbody>
       </table>
@@ -401,12 +405,12 @@
   var ARTIFACTS = {
     platform: {
       note: "Usa esta cita cuando emplees las 17 calculadoras APA 7, el verificador (/v/) o la infraestructura web general de BIVEC Open Lab.",
-      apa: "Imbaquingo Castro, J. A. (2026). BIVEC Open Lab: Infraestructura abierta de psicometría y estadística computacional en español (Versión 1.6.0) [Software web]. BIVEC Open Lab. https://somosbivec.com/",
+      apa: "Imbaquingo Castro, J. A. (2026). BIVEC Open Lab: Infraestructura abierta de psicometría y estadística computacional en español (Versión 1.7.0) [Software web]. BIVEC Open Lab. https://somosbivec.com/",
       idLabel: "Copiar URL canónica",
       idValue: "https://somosbivec.com/",
-      fileBase: "BIVEC_Open_Lab_Software_v1.6",
-      bibtex: "@software{imbaquingo_castro_2026_bivec_platform,\n  author    = {Imbaquingo Castro, Jaime Alexander},\n  title     = {{BIVEC} Open Lab: Infraestructura abierta de psicometría y estadística computacional en español},\n  version   = {1.6.0},\n  year      = {2026},\n  publisher = {{BIVEC} Open Lab},\n  url       = {https://somosbivec.com/}\n}",
-      ris: "TY  - COMP\r\nAU  - Imbaquingo Castro, Jaime Alexander\r\nPY  - 2026\r\nTI  - BIVEC Open Lab: Infraestructura abierta de psicometría y estadística computacional en español\r\nET  - 1.6.0\r\nPB  - BIVEC Open Lab\r\nLA  - es\r\nUR  - https://somosbivec.com/\r\nER  - \r\n"
+      fileBase: "BIVEC_Open_Lab_Software_v1.7",
+      bibtex: "@software{imbaquingo_castro_2026_bivec_platform,\n  author    = {Imbaquingo Castro, Jaime Alexander},\n  title     = {{BIVEC} Open Lab: Infraestructura abierta de psicometría y estadística computacional en español},\n  version   = {1.7.0},\n  year      = {2026},\n  publisher = {{BIVEC} Open Lab},\n  url       = {https://somosbivec.com/}\n}",
+      ris: "TY  - COMP\r\nAU  - Imbaquingo Castro, Jaime Alexander\r\nPY  - 2026\r\nTI  - BIVEC Open Lab: Infraestructura abierta de psicometría y estadística computacional en español\r\nET  - 1.7.0\r\nPB  - BIVEC Open Lab\r\nLA  - es\r\nUR  - https://somosbivec.com/\r\nER  - \r\n"
     },
     bfes: {
       note: "DOI verificado en Zenodo (CERN) exclusivo del Manual Técnico Big Five BF-ES v1.3.0 (Concept DOI para todas las versiones: 10.5281/zenodo.25072171). Co-citar siempre a Goldberg et al. (2006) y Johnson (2014).",
@@ -426,14 +430,32 @@
       bibtex: "@book{imbaquingo_castro_2026_phqgad,\n  author    = {{Imbaquingo Castro}, Jaime Alexander},\n  title     = {Escalas de Depresión y Ansiedad en Español ({PHQ-9}, {PHQ-8}, {GAD-7} y {PHQ-ADS}): Manual Técnico, Baremos Hispanos ({N} = 275.908) y Seguimiento Longitudinal {RCI}/{MCID} ({BIVEC-MT-02} v1.0)},\n  publisher = {{BIVEC} Open Lab},\n  year      = {2026},\n  doi       = {10.6084/m9.figshare.35444722},\n  url       = {https://doi.org/10.6084/m9.figshare.35444722}\n}",
       ris: "TY  - BOOK\r\nAU  - Imbaquingo Castro, Jaime Alexander\r\nPY  - 2026\r\nTI  - Escalas de Depresión y Ansiedad en Español (PHQ-9, PHQ-8, GAD-7 y PHQ-ADS): Manual Técnico, Baremos Hispanos (N = 275.908) y Seguimiento Longitudinal RCI/MCID (BIVEC-MT-02 v1.0)\r\nET  - 1.0\r\nPB  - BIVEC Open Lab\r\nLA  - es\r\nDO  - 10.6084/m9.figshare.35444722\r\nUR  - https://doi.org/10.6084/m9.figshare.35444722\r\nER  - \r\n"
     },
+    vocacional: {
+      note: "DOI oficial en Figshare / DataCite exclusivo del Manual Técnico de Orientación Vocacional Holland (BIVEC-MT-03 v1.0). Co-citar siempre a Holland (1997) y Rounds et al. (2016).",
+      apa: "Imbaquingo Castro, J. A. (2026). Orientación Vocacional de Holland en Español (O*NET® Mini-IP, 30 ítems RIASEC), Integración Big Five y Pasarela Ocupacional Hispana (Manual Técnico BIVEC-MT-03, Versión 1.0). BIVEC Open Lab. https://doi.org/10.6084/m9.figshare.35481298",
+      idLabel: "Copiar DOI Figshare",
+      idValue: "https://doi.org/10.6084/m9.figshare.35481298",
+      fileBase: "BIVEC_Manual_Vocacional_Holland_v1.0",
+      bibtex: "@techreport{imbaquingo_castro_2026_vocacional,\n  author      = {Imbaquingo Castro, Jaime Alexander},\n  title       = {Orientación Vocacional de {Holland} en Español ({O*NET} Mini-IP, 30 ítems {RIASEC}), Integración {Big Five} y Pasarela Ocupacional Hispana},\n  institution = {{BIVEC} Open Lab},\n  number      = {BIVEC-MT-03},\n  version     = {1.0},\n  year        = {2026},\n  doi         = {10.6084/m9.figshare.35481298},\n  url         = {https://doi.org/10.6084/m9.figshare.35481298}\n}",
+      ris: "TY  - RPRT\r\nAU  - Imbaquingo Castro, Jaime Alexander\r\nPY  - 2026\r\nTI  - Orientación Vocacional de Holland en Español (O*NET Mini-IP, 30 ítems RIASEC), Integración Big Five y Pasarela Ocupacional Hispana\r\nM1  - BIVEC-MT-03\r\nET  - 1.0\r\nPB  - BIVEC Open Lab\r\nLA  - es\r\nDO  - 10.6084/m9.figshare.35481298\r\nUR  - https://doi.org/10.6084/m9.figshare.35481298\r\nER  - \r\n"
+    },
+    burnout: {
+      note: "DOI oficial en Figshare / DataCite exclusivo del Manual Técnico Burnout CBI-19 y Meta-análisis REGEMA v1.5 (BIVEC-MT-04 v1.0). Co-citar siempre a Kristensen et al. (2005) y Molinero Ruiz et al. (2013).",
+      apa: "Imbaquingo Castro, J. A. (2026). Copenhagen Burnout Inventory en Español (CBI-19): Manual Técnico, Meta-Análisis REGEMA de Generalización de Fiabilidad (21 Cohortes) y Kit Determinista (Manual Técnico BIVEC-MT-04, Versión 1.0). BIVEC Open Lab. https://doi.org/10.6084/m9.figshare.35481310",
+      idLabel: "Copiar DOI Figshare",
+      idValue: "https://doi.org/10.6084/m9.figshare.35481310",
+      fileBase: "BIVEC_Manual_Burnout_CBI19_REGEMA_v1.0",
+      bibtex: "@techreport{imbaquingo_castro_2026_cbi19,\n  author      = {Imbaquingo Castro, Jaime Alexander},\n  title       = {Copenhagen Burnout Inventory en Español ({CBI-19}): Manual Técnico, Meta-Análisis {REGEMA} de Generalización de Fiabilidad (21 Cohortes) y Kit Determinista},\n  institution = {{BIVEC} Open Lab},\n  number      = {BIVEC-MT-04},\n  version     = {1.0},\n  year        = {2026},\n  doi         = {10.6084/m9.figshare.35481310},\n  url         = {https://doi.org/10.6084/m9.figshare.35481310}\n}",
+      ris: "TY  - RPRT\r\nAU  - Imbaquingo Castro, Jaime Alexander\r\nPY  - 2026\r\nTI  - Copenhagen Burnout Inventory en Español (CBI-19): Manual Técnico, Meta-Análisis REGEMA de Generalización de Fiabilidad (21 Cohortes) y Kit Determinista\r\nM1  - BIVEC-MT-04\r\nET  - 1.0\r\nPB  - BIVEC Open Lab\r\nLA  - es\r\nDO  - 10.6084/m9.figshare.35481310\r\nUR  - https://doi.org/10.6084/m9.figshare.35481310\r\nER  - \r\n"
+    },
     datasets: {
-      note: "Tablas normativas agregadas 0 PII con metadatos MLCommons Croissant 1.0 (open_norms_es.csv bajo CC BY 4.0; bf_es_norm_summary.csv bajo CC BY-SA 4.0).",
-      apa: "Imbaquingo Castro, J. A. (2026). Open Spanish Psychometric Reference Norms: PHQ-9, PHQ-8, GAD-7, PHQ-ADS (N = 275,908) and Big Five BF-ES (N = 2,518) (Versión 1.0.0) [Conjunto de datos]. BIVEC Open Lab. https://somosbivec.com/en/datasets/",
+      note: "4 tablas normativas agregadas 0 PII con metadatos MLCommons Croissant 1.0 (PHQ-9/GAD-7, Big Five BF-ES, pasarela vocacional RIASEC y REGEMA CBI-19).",
+      apa: "Imbaquingo Castro, J. A. (2026). Open Spanish Psychometric Reference Norms: PHQ-9/GAD-7 (N = 275,908), Big Five BF-ES (N = 2,518), Hispanic RIASEC Crosswalk and Spanish CBI-19 REGEMA (Versión 1.1.0) [Conjunto de datos]. BIVEC Open Lab. https://somosbivec.com/en/datasets/",
       idLabel: "Copiar URL dataset",
       idValue: "https://somosbivec.com/en/datasets/",
-      fileBase: "BIVEC_Open_Norms_Datasets_v1.0",
-      bibtex: "@dataset{imbaquingo_castro_2026_open_norms,\n  author    = {Imbaquingo Castro, Jaime Alexander},\n  title     = {Open Spanish Psychometric Reference Norms: {PHQ-9}, {PHQ-8}, {GAD-7}, {PHQ-ADS} ({N} = 275,908) and {Big Five} {BF-ES} ({N} = 2,518)},\n  version   = {1.0.0},\n  year      = {2026},\n  publisher = {{BIVEC} Open Lab},\n  url       = {https://somosbivec.com/en/datasets/}\n}",
-      ris: "TY  - DATA\r\nAU  - Imbaquingo Castro, Jaime Alexander\r\nPY  - 2026\r\nTI  - Open Spanish Psychometric Reference Norms: PHQ-9, PHQ-8, GAD-7, PHQ-ADS (N = 275,908) and Big Five BF-ES (N = 2,518)\r\nET  - 1.0.0\r\nPB  - BIVEC Open Lab\r\nLA  - es\r\nUR  - https://somosbivec.com/en/datasets/\r\nER  - \r\n"
+      fileBase: "BIVEC_Open_Norms_Datasets_v1.1",
+      bibtex: "@dataset{imbaquingo_castro_2026_open_norms,\n  author    = {Imbaquingo Castro, Jaime Alexander},\n  title     = {Open Spanish Psychometric Reference Norms: {PHQ-9}/{GAD-7} ({N} = 275,908), {Big Five} {BF-ES} ({N} = 2,518), Hispanic {RIASEC} Crosswalk and Spanish {CBI-19} {REGEMA}},\n  version   = {1.1.0},\n  year      = {2026},\n  publisher = {{BIVEC} Open Lab},\n  url       = {https://somosbivec.com/en/datasets/}\n}",
+      ris: "TY  - DATA\r\nAU  - Imbaquingo Castro, Jaime Alexander\r\nPY  - 2026\r\nTI  - Open Spanish Psychometric Reference Norms: PHQ-9/GAD-7 (N = 275,908), Big Five BF-ES (N = 2,518), Hispanic RIASEC Crosswalk and Spanish CBI-19 REGEMA\r\nET  - 1.1.0\r\nPB  - BIVEC Open Lab\r\nLA  - es\r\nUR  - https://somosbivec.com/en/datasets/\r\nER  - \r\n"
     }
   };
   var CUR_ART = "platform";

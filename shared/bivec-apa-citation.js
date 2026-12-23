@@ -141,7 +141,7 @@
       version: "2.0",
       year: 2026,
       doi: "10.6084/m9.figshare.35481298",
-      url: "https://doi.org/10.6084/m9.figshare.35481298 (Aplicación web: https://somosbivec.com/orientacion-vocacional/)",
+      url: "https://somosbivec.com/orientacion-vocacional/",
       instrumentName: "Perfil de Intereses Vocacionales de Holland en Español (O*NET® Mini Interest Profiler, 30 ítems)",
       instrumentHtml:
         "Para la evaluación de intereses vocacionales se aplicó el <em>O*NET® Mini Interest Profiler</em> en su versión oficial en español (Rounds et al., 2016), fundamentado en el modelo tipológico hexagonal de Holland (1997; dimensiones Realista, Investigativa, Artística, Social, Empresarial y Convencional), compuesto por 30 reactivos (5 por dimensión) en escala Likert de 5 puntos (0 = <em>me disgusta mucho</em> a 4 = <em>me gusta mucho</em>). La calificación determinística (rango 0–20 por escala), el mapeo ocupacional CINE-F/CIUO-08 y los controles de calidad de respuesta siguieron el protocolo abierto del manual técnico <code>BIVEC-MT-03 v2.0</code> (Imbaquingo Castro, 2026).",
@@ -167,7 +167,7 @@
           title: "Orientación Vocacional de Holland en Español (O*NET Mini-IP, 30 ítems RIASEC), Integración Big Five y Pasarela Ocupacional Hispana (Manual Técnico BIVEC-MT-03 v1.0)",
           publisher: "BIVEC Open Lab",
           doi: "10.6084/m9.figshare.35481298",
-          url: "https://doi.org/10.6084/m9.figshare.35481298 (Aplicación web: https://somosbivec.com/orientacion-vocacional/)",
+          url: "https://somosbivec.com/orientacion-vocacional/",
           html: "Imbaquingo Castro, J. A. (2026). <em>Orientación Vocacional de Holland en Español (O*NET® Mini-IP, 30 ítems RIASEC), Integración Big Five y Pasarela Ocupacional Hispana</em> (Manual Técnico BIVEC-MT-03, Versión 1.0) [Manual técnico y aplicación web]. BIVEC Open Lab. https://doi.org/10.6084/m9.figshare.35481298 (Aplicación web: https://somosbivec.com/orientacion-vocacional/)",
           plain: "Imbaquingo Castro, J. A. (2026). Orientación Vocacional de Holland en Español (O*NET Mini-IP, 30 ítems RIASEC), Integración Big Five y Pasarela Ocupacional Hispana (Manual Técnico BIVEC-MT-03, Versión 1.0) [Manual técnico y aplicación web]. BIVEC Open Lab. https://doi.org/10.6084/m9.figshare.35481298 (Aplicación web: https://somosbivec.com/orientacion-vocacional/)"
         },
@@ -190,7 +190,7 @@
       version: "2.0",
       year: 2026,
       doi: "10.6084/m9.figshare.35481310",
-      url: "https://doi.org/10.6084/m9.figshare.35481310 (Aplicación web: https://somosbivec.com/burnout-laboral/)",
+      url: "https://somosbivec.com/burnout-laboral/",
       manualCode: "BIVEC-MT-04 v2.0",
       portalUrl: "https://somosbivec.com/burnout-laboral/",
       instrumentName: "Copenhagen Burnout Inventory en Español (CBI-19, 19 ítems)",
@@ -208,7 +208,7 @@
           title: "Copenhagen Burnout Inventory en Español (CBI-19): Manual Técnico, Meta-Análisis REGEMA de Generalización de Fiabilidad (21 Cohortes) y Kit Determinista (BIVEC-MT-04 v1.0)",
           publisher: "BIVEC Open Lab",
           doi: "10.6084/m9.figshare.35481310",
-          url: "https://doi.org/10.6084/m9.figshare.35481310 (Aplicación web: https://somosbivec.com/burnout-laboral/)",
+          url: "https://somosbivec.com/burnout-laboral/",
           html: "Imbaquingo Castro, J. A. (2026). <em>Copenhagen Burnout Inventory en Español (CBI-19): Manual Técnico, Meta-Análisis REGEMA de Generalización de Fiabilidad (21 Cohortes) y Kit Determinista</em> (Manual Técnico BIVEC-MT-04, Versión 1.0) [Manual técnico y conjunto de datos]. BIVEC Open Lab. https://doi.org/10.6084/m9.figshare.35481310 (Aplicación web: https://somosbivec.com/burnout-laboral/)",
           plain: "Imbaquingo Castro, J. A. (2026). Copenhagen Burnout Inventory en Español (CBI-19): Manual Técnico, Meta-Análisis REGEMA de Generalización de Fiabilidad (21 Cohortes) y Kit Determinista (Manual Técnico BIVEC-MT-04, Versión 1.0) [Manual técnico y conjunto de datos]. BIVEC Open Lab. https://doi.org/10.6084/m9.figshare.35481310 (Aplicación web: https://somosbivec.com/burnout-laboral/)"
         },
@@ -411,7 +411,7 @@
       return a.sortKey.localeCompare(b.sortKey);
     });
     return refs.map(function (r) {
-      var entryType = r.type === "JOUR" ? "article" : "techreport";
+      var entryType = r.type === "JOUR" ? "article" : (r.type === "BOOK" ? "book" : "techreport");
       var citeKey = (r.sortKey || "ref") + "_" + r.year + (r.type === "RPRT" ? "_" + cfg.code.toLowerCase().replace(/[^a-z0-9]/g, "") : "");
       var fields = [
         "  author  = {" + (r.authors || []).join(" and ") + "}",
@@ -419,7 +419,9 @@
         "  title   = {" + braceAcronyms(r.title) + "}"
       ];
       if (r.journal) fields.push("  journal = {" + r.journal + "}");
-      if (r.type === "RPRT") {
+      if (r.type === "BOOK" && r.publisher) {
+        fields.push("  publisher = {{" + r.publisher + "}}");
+      } else if (r.type === "RPRT") {
         fields.push("  institution = {{" + (r.publisher || "BIVEC Open Lab") + "}}");
         if (cfg.code) fields.push("  number  = {" + cfg.code + "}");
       }

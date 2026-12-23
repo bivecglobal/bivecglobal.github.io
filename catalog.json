@@ -87,7 +87,7 @@
       "short_summary": "Manual técnico reproducible de 37 páginas en español (4 países, N = 275.908). Incluye guía clínica, Bifactor S-1, invarianza categórica, TRI-MRG, RCI/MCID, protocolo Ítem 9, cuadernillo imprimible A4, Excel, SPSS, R, Python, Jamovi y FHIR/LOINC.",
       "authors": "Imbaquingo Castro, Jaime Alexander",
       "affiliation": "BIVEC Open Lab",
-      "metrics": "7 a 16 ítems · N = 275.908 (4 países) · ω ordinal = 0,92–0,97 · 28/28 Vectores de Oro",
+      "metrics": "7 a 16 ítems · N = 275.908 (5 países) · ω ordinal = 0,92–0,97 · 28/28 Vectores de Oro",
       "license": "CC BY 4.0 (Manual) · MIT (Código) · Pfizer 2010 sin regalías (Ítems)",
       "doi": "10.6084/m9.figshare.35444722",
       "doi_url": "https://doi.org/10.6084/m9.figshare.35444722",
@@ -165,8 +165,8 @@
       "affiliation": "BIVEC Open Lab",
       "metrics": "13 o 19 ítems · 3 subescalas (0-100) · 30/30 Vectores de Oro · Suite B2B k >= 10",
       "license": "NFA/AMI Dinamarca uso abierto comercial y académico · Manual y kit CC BY 4.0 (Autorizado DSpace)",
-      "doi": "",
-      "doi_url": "https://somosbivec.com/burnout-laboral/",
+      "doi": "10.6084/m9.figshare.35481310",
+      "doi_url": "https://doi.org/10.6084/m9.figshare.35481310",
       "primary_label": "Abrir test online",
       "primary_url": "https://somosbivec.com/test-burnout-cbi/",
       "links": [
@@ -199,8 +199,8 @@
           "url": "https://somosbivec.com/test-burnout-cbi/archivos/CBI19_Test_Automatizado_Excel_v1.0.xlsx"
         }
       ],
-      "apa": "Imbaquingo Castro, J. A. (2026). Copenhagen Burnout Inventory en Español (CBI-19): Manual Técnico, Calificación Determinista y Evidencia Iberoamericana (Manual Técnico BIVEC-MT-04, Versión 2.0). BIVEC Open Lab. https://somosbivec.com/burnout-laboral/",
-      "bibtex": "@book{imbaquingo_castro_2026_cbi19_es,\n  author    = {{Imbaquingo Castro}, Jaime Alexander},\n  title     = {Copenhagen Burnout Inventory en Español (CBI-19): Manual Técnico, Calificación Determinista y Evidencia Iberoamericana (BIVEC-MT-04 v2.0)},\n  publisher = {BIVEC Open Lab},\n  year      = {2026},\n  url       = {https://somosbivec.com/burnout-laboral/}\n}",
+      "apa": "Imbaquingo Castro, J. A. (2026). Copenhagen Burnout Inventory en Español (CBI-19): Manual Técnico, Calificación Determinista y Evidencia Iberoamericana (Manual Técnico BIVEC-MT-04, Versión 2.0). BIVEC Open Lab. https://doi.org/10.6084/m9.figshare.35481310",
+      "bibtex": "@techreport{imbaquingo_castro_2026_cbi19_es,\n  author      = {{Imbaquingo Castro}, Jaime Alexander},\n  title       = {Copenhagen Burnout Inventory en Español ({CBI-19}): Manual Técnico, Calificación Determinista y Evidencia Iberoamericana ({BIVEC-MT-04} v2.0)},\n  institution = {{BIVEC} Open Lab},\n  year        = {2026},\n  doi         = {10.6084/m9.figshare.35481310},\n  url         = {https://doi.org/10.6084/m9.figshare.35481310}\n}",
       "keywords": [
         "burnout",
         "cbi-19",
@@ -230,8 +230,8 @@
       "affiliation": "BIVEC Open Lab",
       "metrics": "22 informes · 21 cohortes · PB α = 0,908 · WB α = 0,873 · CB α = 0,870 · CSV + R metafor",
       "license": "CC BY 4.0 Internacional",
-      "doi": "",
-      "doi_url": "https://somosbivec.com/burnout-laboral/meta-analisis-regema/",
+      "doi": "10.6084/m9.figshare.35481310",
+      "doi_url": "https://doi.org/10.6084/m9.figshare.35481310",
       "primary_label": "Ver meta-análisis REGEMA",
       "primary_url": "https://somosbivec.com/burnout-laboral/meta-analisis-regema/",
       "links": [
@@ -252,8 +252,8 @@
           "url": "https://somosbivec.com/test-burnout-cbi/archivos/BIVEC_CBI19_REGEMA_metafor_v1.5.R"
         }
       ],
-      "apa": "Imbaquingo Castro, J. A. (2026). Generalización de la fiabilidad (REGEMA) y valores de referencia del Copenhagen Burnout Inventory (CBI-19) en población hispanohablante: Revisión sistemática PRISMA 2020 y meta-análisis de efectos aleatorios (Documento Técnico BIVEC-WP-04, Versión 1.5). BIVEC Open Lab. https://somosbivec.com/burnout-laboral/meta-analisis-regema/",
-      "bibtex": "@article{imbaquingo_castro_2026_regema_cbi19,\n  author    = {{Imbaquingo Castro}, Jaime Alexander},\n  title     = {Generalización de la fiabilidad (REGEMA) y valores de referencia del Copenhagen Burnout Inventory (CBI-19) en población hispanohablante (BIVEC-WP-04 v1.5)},\n  publisher = {BIVEC Open Lab},\n  year      = {2026},\n  url       = {https://somosbivec.com/burnout-laboral/meta-analisis-regema/}\n}",
+      "apa": "Imbaquingo Castro, J. A. (2026). Generalización de la fiabilidad (REGEMA) y valores de referencia del Copenhagen Burnout Inventory (CBI-19) en población hispanohablante: Revisión sistemática PRISMA 2020 y meta-análisis de efectos aleatorios (Documento Técnico BIVEC-WP-04, Versión 1.5). BIVEC Open Lab. https://doi.org/10.6084/m9.figshare.35481310",
+      "bibtex": "@techreport{imbaquingo_castro_2026_regema_cbi19,\n  author      = {{Imbaquingo Castro}, Jaime Alexander},\n  title       = {Generalización de la fiabilidad ({REGEMA}) y valores de referencia del Copenhagen Burnout Inventory ({CBI-19}) en población hispanohablante ({BIVEC-WP-04} v1.5)},\n  institution = {{BIVEC} Open Lab},\n  year        = {2026},\n  doi         = {10.6084/m9.figshare.35481310},\n  url         = {https://doi.org/10.6084/m9.figshare.35481310}\n}",
       "keywords": [
         "regema",
         "prisma 2020",
@@ -433,10 +433,10 @@
       "affiliation": "BIVEC Open Lab",
       "metrics": "30 o 60 ítems · α = 0,74–0,88 · MDS RSQ = 0,99 · 24 familias CINE-F · 22 países · 0 PII",
       "license": "O*NET Tools Developer License / CC BY-ND 4.0 (ítems USDOL/ETA) · CC BY 4.0 (Manual/Crosswalk) · MIT (Software)",
-      "doi": "",
-      "doi_url": "https://somosbivec.com/orientacion-vocacional/",
+      "doi": "10.6084/m9.figshare.35481298",
+      "doi_url": "https://doi.org/10.6084/m9.figshare.35481298",
       "primary_label": "Abrir test vocacional gratis",
-      "primary_url": "https://somosbivec.com/orientacion-vocacional/",
+      "primary_url": "https://somosbivec.com/test-orientacion-vocacional/",
       "links": [
         {
           "label": "Test Vocacional Gratis (Sin Registro)",
