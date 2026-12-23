@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Generador de Baremos y Percentiles Online Gratis | BIVEC</title>
-  <meta name="description" content="Crea baremos gratis para tu tesis, TFG o TFM pegando desde Excel: calcula percentiles, puntuaciones Z, T, estaninos y niveles (Stanones o terciles) con tabla APA 7 y descarga CSV." />
+  <meta name="description" content="Crea baremos gratis para tesis pegando desde Excel: calcula percentiles, puntuaciones Z, T, estaninos y niveles en tabla APA 7 y CSV." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://somosbivec.com/herramientas/generador-baremos-percentiles/" />
   <link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/generador-baremos-percentiles/" />
@@ -101,34 +101,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "¿Cuándo usar percentiles y cuándo usar la Escala de Stanones (Media ± 0,75 DE) para baremar una tesis?",
+          "name": "¿Cuándo usar percentiles y cuándo usar la Escala de Stanones (M ± 0,75 DE)?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Usa la Escala de Stanones (a = Media − 0,75×DE y b = Media + 0,75×DE) o puntuaciones Z/T cuando los puntajes de tu muestra siguen una distribución aproximadamente simétrica y normal (asimetría y curtosis cercanas a 0). Si tus datos son asimétricos, ordinales o tienen efecto techo/suelo, usa baremos por percentiles empíricos (terciles P33/P67 o 5 niveles P10/P25/P75/P90), ya que no asumen normalidad."
+            "text": "Usa Stanones solo cuando tus puntajes sean aproximadamente simétricos (asimetría entre −1 y +1). Si los datos están muy sesgados (por ejemplo, muchos puntajes cercanos a cero en escalas clínicas), usa Percentiles porque no dependen de la normalidad."
           }
         },
         {
           "@type": "Question",
-          "name": "¿Cuántos participantes necesito como mínimo para construir un baremo local en mi tesis?",
+          "name": "¿Cómo se calcula el percentil empírico de cada puntaje?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Para baremos descriptivos locales en una tesis de grado suelen emplearse al menos 100 a 200 casos; para baremos normativos estandarizados por sexo o edad con estabilidad en los extremos (P5 y P95), las directrices psicométricas recomiendan entre 300 y 500 participantes por estrato."
+            "text": "Esta calculadora aplica el rango percentil clásico en psicometría ( mid-rank ): Pc = ((F_inferior + 0,5 × f_exacta) / n) × 100 , que evita sesgar hacia arriba o hacia abajo cuando muchos participantes obtienen exactamente el mismo puntaje."
           }
         },
         {
           "@type": "Question",
-          "name": "¿Cómo se calcula la Puntuación T y los Estaninos a partir del puntaje directo?",
+          "name": "¿Cómo paso estos niveles a SPSS o Jamovi para hacer tablas cruzadas o Chi-cuadrado?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Primero se calcula la puntuación típica z = (X − Media) / DE. Luego la puntuación T se obtiene con T = 50 + (10 × z), de modo que la media vale 50 y la desviación estándar vale 10. Los estaninos (1 a 9) dividen la escala normal en 9 bandas de media 5 y desviación estándar 2, donde 1–3 equivale a Bajo, 4–6 a Medio y 7–9 a Alto."
+            "text": "Haz clic en Descargar casos clasificados (.csv) : obtendrás el archivo en el mismo orden exacto en que pegaste tus puntajes, con columnas listas ( Percentil , Z , T , Estanino y Nivel ) para importar directo a SPSS, Jamovi, R o Excel."
           }
         },
         {
           "@type": "Question",
-          "name": "¿Puedo exportar cada caso de mi muestra ya clasificado en Bajo, Medio o Alto para SPSS o Jamovi?",
+          "name": "¿Los datos de mi muestra se envían a internet?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sí. El botón Exportar casos baremados (.csv) descarga una hoja lista para abrir en Excel, SPSS o Jamovi con el puntaje original de cada participante más su Percentil, Z, T, Estanino y Nivel asignado: todo calculado localmente sin subir tus datos a internet."
+            "text": "No. Todo el cálculo estadístico y la generación de archivos CSV ocurren 100 % en la memoria local de tu navegador (arquitectura 0 PII)."
           }
         }
       ]
@@ -162,7 +162,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v8" />
   <script src="/shared/bivec-chrome.js?v=20261223v8" defer></script>
@@ -392,7 +391,7 @@
     </nav>
 
     <div class="bvc-actions">
-      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/">Iniciar sesión</a>
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow">Iniciar sesión</a>
       <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="bvcMobDrawer">
         <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
       </button>
@@ -401,63 +400,7 @@
 </header>
 
 <div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
-  <nav class="bvc-mob-list" aria-label="Navegación móvil">
-    <details class="bvc-mob-acc">
-      <summary>Tests validados (4) <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
-      <div class="bvc-mob-acc-body">
-        <a class="bvc-mob-a" href="/evaluacion/">Catálogo completo</a>
-        <a class="bvc-mob-a" href="/big-five/">Test Big Five (BF-ES)</a>
-        <a class="bvc-mob-a" href="/phq-gad/">Depresión y Ansiedad (PHQ-9 / GAD-7)</a>
-        <a class="bvc-mob-a" href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
-        <a class="bvc-mob-a" href="/burnout-laboral/">Burnout Laboral (CBI-19)</a>
-        <a class="bvc-mob-a" href="/phq-9/">Solo PHQ-9 (Depresión)</a>
-        <a class="bvc-mob-a" href="/gad-7/">Solo GAD-7 (Ansiedad)</a>
-      </div>
-    </details>
-
-    <details class="bvc-mob-acc">
-      <summary>17 calculadoras gratis <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
-      <div class="bvc-mob-acc-body">
-        <a class="bvc-mob-a" href="/herramientas/">Ver las 17 calculadoras APA 7</a>
-        <a class="bvc-mob-a" href="/herramientas/alfa-cronbach-omega/">Alfa de Cronbach y Omega (ω)</a>
-        <a class="bvc-mob-a" href="/herramientas/calculadora-kr20/">Calculadora KR-20 y KR-21</a>
-        <a class="bvc-mob-a" href="/herramientas/ave-fiabilidad-compuesta/">AVE y Fiabilidad Compuesta (CR)</a>
-        <a class="bvc-mob-a" href="/herramientas/v-de-aiken/">V de Aiken (Juicio de expertos)</a>
-        <a class="bvc-mob-a" href="/herramientas/indice-de-lawshe-cvr/">Índice de Lawshe (CVR / Tristán)</a>
-        <a class="bvc-mob-a" href="/herramientas/kappa-cohen-fleiss/">Kappa de Cohen y Fleiss</a>
-        <a class="bvc-mob-a" href="/herramientas/tamano-muestral-tesis/">Tamaño de muestra (Cochran)</a>
-        <a class="bvc-mob-a" href="/herramientas/prueba-normalidad-shapiro-wilk/">Normalidad (Shapiro-Wilk / K-S)</a>
-        <a class="bvc-mob-a" href="/herramientas/correlacion-spearman-apa7/">Correlación de Spearman y Pearson</a>
-        <a class="bvc-mob-a" href="/herramientas/u-de-mann-whitney-apa7/">U de Mann-Whitney y t de Welch</a>
-        <a class="bvc-mob-a" href="/herramientas/chi-cuadrado-apa7/">Chi-cuadrado, V de Cramér y Fisher</a>
-        <a class="bvc-mob-a" href="/herramientas/contraste-hipotesis-apa7/">Motor Contraste de Hipótesis APA 7</a>
-        <a class="bvc-mob-a" href="/herramientas/tamano-efecto-d-cohen/">Tamaño del efecto (d / g / Glass)</a>
-        <a class="bvc-mob-a" href="/herramientas/conversor-tamano-efecto/">Conversor de tamaños del efecto</a>
-        <a class="bvc-mob-a" href="/herramientas/generador-baremos-percentiles/">Generador de baremos y percentiles</a>
-        <a class="bvc-mob-a" href="/herramientas/consentimiento-informado-tesis/">Consentimiento informado (22 países)</a>
-        <a class="bvc-mob-a" href="/herramientas/calculadora-rci-cambio-clinico/">Cambio clínico fiable (RCI / ICF)</a>
-      </div>
-    </details>
-
-    <a class="bvc-mob-a" href="/tesis/">Para tesis</a>
-    <a class="bvc-mob-a" href="/instituciones/#planes">Planes</a>
-
-    <details class="bvc-mob-acc">
-      <summary>Manuales y comunidad <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
-      <div class="bvc-mob-acc-body">
-        <a class="bvc-mob-a" href="/test-big-five-es/recursos">Manual Big Five (PDF, Excel y SPSS)</a>
-        <a class="bvc-mob-a" href="/test-phq-gad-es/recursos">Manual PHQ-9 / GAD-7 (PDF y R)</a>
-        <a class="bvc-mob-a" href="/test-orientacion-vocacional/recursos">Manual Vocacional (PDF, Word y Excel)</a>
-        <a class="bvc-mob-a" href="/test-burnout-cbi/recursos">Manual Burnout CBI-19 (15 archivos)</a>
-        <a class="bvc-mob-a" href="/burnout-laboral/meta-analisis-regema/">Meta-análisis REGEMA v1.5 (PRISMA)</a>
-        <a class="bvc-mob-a" href="/colaborar/">Auditar Excel y colaborar</a>
-        <a class="bvc-mob-a" href="/v/">Verificador de constancias (QR)</a>
-        <a class="bvc-mob-a" href="/impacto/">Impacto abierto</a>
-        <a class="bvc-mob-a" href="/nosotros/">Acerca de nosotros</a>
-        <a class="bvc-mob-a" href="/privacidad/">Privacidad</a>
-      </div>
-    </details>
-  </nav>
+  <nav class="bvc-mob-list" aria-label="Navegación móvil"></nav>
 </div>
 <div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
 <!-- BIVEC:HEADER:END -->
@@ -621,7 +564,7 @@
       </a>
     </div>
     <div class="bvc-br-foot">
-      <span>¿Trabajas en tesis, consultorio o colegio? <a href="/app/">Crea tu enlace grupal gratis (Mi cuenta)</a> · <a href="/tesis/">Ver Matriz APA 7 para tesis</a> · <a href="/herramientas/">Ver las 17 calculadoras</a></span>
+      <span>¿Trabajas en tesis, consultorio o colegio? <a href="/app/" rel="nofollow">Crea tu enlace grupal gratis (Mi cuenta)</a> · <a href="/tesis/">Ver Matriz APA 7 para tesis</a> · <a href="/herramientas/">Ver las 17 calculadoras</a></span>
     </div>
   </section>
 
@@ -637,7 +580,7 @@
           <span class="bvc-brand-a">Open Lab</span>
         </a>
         <p>Psicometría abierta, validada y privada en español para 22 países (Latinoamérica, España y Estados Unidos).</p>
-        <a class="bvc-ftr-mail" href="mailto:somosbivec@gmail.com">somosbivec@gmail.com</a>
+        <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
       </div>
 
       <div class="bvc-ftr-col">
@@ -666,7 +609,7 @@
 
       <div class="bvc-ftr-col">
         <h4>Plataforma</h4>
-        <a href="/app/">Mi cuenta</a>
+        <a href="/app/" rel="nofollow">Mi cuenta</a>
         <a href="/herramientas/">17 calculadoras APA 7</a>
         <a href="/instituciones/#planes">Planes y capacidades</a>
         <a href="/colaborar/">Auditor Excel y colaborar</a>

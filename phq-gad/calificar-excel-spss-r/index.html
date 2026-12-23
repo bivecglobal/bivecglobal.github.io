@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Calificar PHQ-9 y GAD-7 en Excel y SPSS (+ Informe Clínico)</title>
-  <meta name="description" content="Aprende a corregir, puntuar y calificar PHQ-9 y GAD-7 en español: descarga gratis plantilla Excel (.xlsx), sintaxis SPSS (.sps), script R y formato de informe psicológico clínico." />
+  <meta name="description" content="Aprende a corregir PHQ-9 y GAD-7 en español: descarga gratis Excel (.xlsx), sintaxis SPSS (.sps), script R y modelo de informe clínico." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://somosbivec.com/phq-gad/calificar-excel-spss-r/" />
   <link rel="alternate" hreflang="es" href="https://somosbivec.com/phq-gad/calificar-excel-spss-r/" />
@@ -74,26 +74,26 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "¿El PHQ-9 o el GAD-7 tienen ítems inversos al calificar en Excel o SPSS?",
+          "name": "¿El PHQ-9 o el GAD-7 tienen ítems inversos?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. Tanto los 9 ítems del PHQ-9 como los 7 ítems del GAD-7 se puntúan en sentido directo de 0 (Ningún día) a 3 (Casi todos los días). Si tus datos de Google Forms bajaron codificados del 1 al 4, recuerda restar 1 a cada ítem antes de sumar."
+            "text": "No. Todos los ítems se puntúan de 0 a 3 en sentido directo. El único error habitual ocurre cuando se usa Google Forms con etiquetas del 1 al 4: en ese caso debes restar 1 a cada ítem antes de calcular el total."
           }
         },
         {
           "@type": "Question",
-          "name": "¿Cómo manejar datos perdidos al calificar PHQ-9 y GAD-7 en SPSS o R?",
+          "name": "¿Cómo puedo comprobar si mi base de PHQ-9 o GAD-7 tiene buena fiabilidad para mi tesis?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "La regla psicométrica estándar permite prorratear únicamente si falta 1 solo ítem en PHQ-9 (MEAN.8 * 9) o 1 solo ítem en GAD-7 (MEAN.6 * 7). Si faltan 2 o más ítems la escala queda inválida. El Ítem 9 de ideación autolítica nunca debe prorratearse ni imputarse en consulta clínica."
+            "text": "Pega tus columnas directamente en nuestra Calculadora de Alfa de Cronbach y Omega de McDonald (100 % local en tu navegador, sin subir datos). En muestras hispanas el PHQ-9 suele arrojar α = 0,85–0,90 y el GAD-7 α = 0,88–0,92."
           }
         },
         {
           "@type": "Question",
-          "name": "¿Qué apartados debe incluir un formato de informe psicológico del PHQ-9 y GAD-7?",
+          "name": "¿Se puede usar este formato de informe en consulta privada o prácticas universitarias?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Un informe profesional claro debe incluir: datos generales y motivo de cribado, tabla de puntuaciones brutas/severidad/percentil normativo, observación específica del Ítem 9 y deterioro funcional, evolución respecto a evaluaciones previas (RCI/MCID), nota ética aclarando que el cribado no equivale a diagnóstico y firma del profesional."
+            "text": "Sí. Es una plantilla de acceso abierto (CC BY 4.0) que puedes copiar, adaptar al membrete de tu consultorio o universidad y complementar con la gráfica T1→T2 de nuestra calculadora RCI."
           }
         }
       ]
@@ -127,7 +127,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v8" />
   <script src="/shared/bivec-chrome.js?v=20261223v8" defer></script>
@@ -311,7 +310,7 @@
     </nav>
 
     <div class="bvc-actions">
-      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/">Iniciar sesión</a>
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow">Iniciar sesión</a>
       <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="bvcMobDrawer">
         <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
       </button>
@@ -320,63 +319,7 @@
 </header>
 
 <div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
-  <nav class="bvc-mob-list" aria-label="Navegación móvil">
-    <details class="bvc-mob-acc">
-      <summary>Tests validados (4) <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
-      <div class="bvc-mob-acc-body">
-        <a class="bvc-mob-a" href="/evaluacion/">Catálogo completo</a>
-        <a class="bvc-mob-a" href="/big-five/">Test Big Five (BF-ES)</a>
-        <a class="bvc-mob-a" href="/phq-gad/">Depresión y Ansiedad (PHQ-9 / GAD-7)</a>
-        <a class="bvc-mob-a" href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
-        <a class="bvc-mob-a" href="/burnout-laboral/">Burnout Laboral (CBI-19)</a>
-        <a class="bvc-mob-a" href="/phq-9/">Solo PHQ-9 (Depresión)</a>
-        <a class="bvc-mob-a" href="/gad-7/">Solo GAD-7 (Ansiedad)</a>
-      </div>
-    </details>
-
-    <details class="bvc-mob-acc">
-      <summary>17 calculadoras gratis <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
-      <div class="bvc-mob-acc-body">
-        <a class="bvc-mob-a" href="/herramientas/">Ver las 17 calculadoras APA 7</a>
-        <a class="bvc-mob-a" href="/herramientas/alfa-cronbach-omega/">Alfa de Cronbach y Omega (ω)</a>
-        <a class="bvc-mob-a" href="/herramientas/calculadora-kr20/">Calculadora KR-20 y KR-21</a>
-        <a class="bvc-mob-a" href="/herramientas/ave-fiabilidad-compuesta/">AVE y Fiabilidad Compuesta (CR)</a>
-        <a class="bvc-mob-a" href="/herramientas/v-de-aiken/">V de Aiken (Juicio de expertos)</a>
-        <a class="bvc-mob-a" href="/herramientas/indice-de-lawshe-cvr/">Índice de Lawshe (CVR / Tristán)</a>
-        <a class="bvc-mob-a" href="/herramientas/kappa-cohen-fleiss/">Kappa de Cohen y Fleiss</a>
-        <a class="bvc-mob-a" href="/herramientas/tamano-muestral-tesis/">Tamaño de muestra (Cochran)</a>
-        <a class="bvc-mob-a" href="/herramientas/prueba-normalidad-shapiro-wilk/">Normalidad (Shapiro-Wilk / K-S)</a>
-        <a class="bvc-mob-a" href="/herramientas/correlacion-spearman-apa7/">Correlación de Spearman y Pearson</a>
-        <a class="bvc-mob-a" href="/herramientas/u-de-mann-whitney-apa7/">U de Mann-Whitney y t de Welch</a>
-        <a class="bvc-mob-a" href="/herramientas/chi-cuadrado-apa7/">Chi-cuadrado, V de Cramér y Fisher</a>
-        <a class="bvc-mob-a" href="/herramientas/contraste-hipotesis-apa7/">Motor Contraste de Hipótesis APA 7</a>
-        <a class="bvc-mob-a" href="/herramientas/tamano-efecto-d-cohen/">Tamaño del efecto (d / g / Glass)</a>
-        <a class="bvc-mob-a" href="/herramientas/conversor-tamano-efecto/">Conversor de tamaños del efecto</a>
-        <a class="bvc-mob-a" href="/herramientas/generador-baremos-percentiles/">Generador de baremos y percentiles</a>
-        <a class="bvc-mob-a" href="/herramientas/consentimiento-informado-tesis/">Consentimiento informado (22 países)</a>
-        <a class="bvc-mob-a" href="/herramientas/calculadora-rci-cambio-clinico/">Cambio clínico fiable (RCI / ICF)</a>
-      </div>
-    </details>
-
-    <a class="bvc-mob-a" href="/tesis/">Para tesis</a>
-    <a class="bvc-mob-a" href="/instituciones/#planes">Planes</a>
-
-    <details class="bvc-mob-acc">
-      <summary>Manuales y comunidad <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
-      <div class="bvc-mob-acc-body">
-        <a class="bvc-mob-a" href="/test-big-five-es/recursos">Manual Big Five (PDF, Excel y SPSS)</a>
-        <a class="bvc-mob-a" href="/test-phq-gad-es/recursos">Manual PHQ-9 / GAD-7 (PDF y R)</a>
-        <a class="bvc-mob-a" href="/test-orientacion-vocacional/recursos">Manual Vocacional (PDF, Word y Excel)</a>
-        <a class="bvc-mob-a" href="/test-burnout-cbi/recursos">Manual Burnout CBI-19 (15 archivos)</a>
-        <a class="bvc-mob-a" href="/burnout-laboral/meta-analisis-regema/">Meta-análisis REGEMA v1.5 (PRISMA)</a>
-        <a class="bvc-mob-a" href="/colaborar/">Auditar Excel y colaborar</a>
-        <a class="bvc-mob-a" href="/v/">Verificador de constancias (QR)</a>
-        <a class="bvc-mob-a" href="/impacto/">Impacto abierto</a>
-        <a class="bvc-mob-a" href="/nosotros/">Acerca de nosotros</a>
-        <a class="bvc-mob-a" href="/privacidad/">Privacidad</a>
-      </div>
-    </details>
-  </nav>
+  <nav class="bvc-mob-list" aria-label="Navegación móvil"></nav>
 </div>
 <div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
 <!-- BIVEC:HEADER:END -->
@@ -537,7 +480,7 @@ Kroenke, K., Wu, J., Yu, Z., Bair, M. J., Kean, J., Stump, T., &amp; Monahan, P.
     <h3>¿Prefieres que el informe PDF A4 y el Excel limpio salgan automáticamente en 1 clic?</h3>
     <p>En <strong>Mi cuenta de BIVEC Open Lab</strong> creas un enlace gratuito (1 a 1 o grupos hasta 200 personas): el evaluado responde desde el celular, el sistema alerta al instante si el Ítem 9 es positivo, genera el informe PDF A4 editable con tu firma y exporta tu Excel listo para SPSS/Jamovi.</p>
     <div style="display:flex;flex-wrap:wrap;gap:0.6rem;">
-      <a class="btn" href="/app/">Crear enlace gratuito en Mi cuenta →</a>
+      <a class="btn" href="/app/" rel="nofollow">Crear enlace gratuito en Mi cuenta →</a>
       <a class="btn btn-soft" href="/herramientas/alfa-cronbach-omega/">Calcular Alfa y Omega de mi base</a>
     </div>
   </section>
@@ -576,7 +519,7 @@ Kroenke, K., Wu, J., Yu, Z., Bair, M. J., Kean, J., Stump, T., &amp; Monahan, P.
           <span class="bvc-brand-a">Open Lab</span>
         </a>
         <p>Psicometría abierta, validada y privada en español para 22 países (Latinoamérica, España y Estados Unidos).</p>
-        <a class="bvc-ftr-mail" href="mailto:somosbivec@gmail.com">somosbivec@gmail.com</a>
+        <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
       </div>
 
       <div class="bvc-ftr-col">
@@ -605,7 +548,7 @@ Kroenke, K., Wu, J., Yu, Z., Bair, M. J., Kean, J., Stump, T., &amp; Monahan, P.
 
       <div class="bvc-ftr-col">
         <h4>Plataforma</h4>
-        <a href="/app/">Mi cuenta</a>
+        <a href="/app/" rel="nofollow">Mi cuenta</a>
         <a href="/herramientas/">17 calculadoras APA 7</a>
         <a href="/instituciones/#planes">Planes y capacidades</a>
         <a href="/colaborar/">Auditor Excel y colaborar</a>

@@ -306,7 +306,7 @@
           <li>${SVG_CHECK}<span>2 tests seguidos, descargas .zip completas y espacios separados</span></li>
         </ul>
         <button type="button" class="bpw-btn bpw-btn-primary" onclick="BivecPaywall.close()">Entendido</button>
-        <div class="bpw-trust">¿Necesitas factura o ayuda? Escríbenos a somosbivec@gmail.com</div>
+        <div class="bpw-trust">¿Necesitas factura o ayuda? Escríbenos a lab@somosbivec.com</div>
       `;
       return;
     }

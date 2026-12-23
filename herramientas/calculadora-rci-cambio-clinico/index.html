@@ -99,34 +99,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "¿Qué es el Índice de Cambio Fiable (RCI / ICF) de Jacobson y Truax?",
+          "name": "¿Qué diferencia hay entre RCI, MCID y respuesta del 50 %?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "El Índice de Cambio Fiable (RCI en inglés, ICF en español; Jacobson & Truax, 1991) es un estadístico clínico que evalúa el cambio clínico significativo entre una medición inicial (T1) y un seguimiento (T2), descartando el error de medida con 95 % de confianza cuando |RCI| ≥ 1,96."
+            "text": "El RCI mide precisión psicométrica (que el cambio no sea ruido de medición). La MCID ( Diferencia Mínima Clínicamente Importante , p. ej., 5 puntos en PHQ-9 o 4 en GAD-7) refleja el cambio mínimo percibido como útil por el paciente. La respuesta clínica suele definirse en ensayos como una reducción ≥ 50 % respecto a T1. Reportar RCI + corte clínico ofrece el estándar más riguroso."
           }
         },
         {
           "@type": "Question",
-          "name": "¿Cuántos puntos debe bajar el PHQ-9 o el GAD-7 para considerarse una mejoría fiable?",
+          "name": "¿Qué fiabilidad (r) debo introducir si uso otra escala como BDI-II, BAI o CORE-OM?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "En el PHQ-9 (r ≈ 0,86, DE ≈ 5,4) se requiere habitualmente un descenso de al menos 5 a 6 puntos (RCI ≥ 1,96; MCID clínica estándar = 5 puntos). En el GAD-7 (r ≈ 0,88, DE ≈ 4,8) el umbral fiable oscila alrededor de 4 a 5 puntos (MCID = 4 puntos)."
+            "text": "Lo ideal es usar la fiabilidad test-retest reportada en población hispanohablante; cuando no existe o el intervalo es largo, Jacobson y Truax y la literatura ROM aceptan emplear el Alfa de Cronbach (α) o el Omega de McDonald (ω) junto con la DE de la muestra normativa o basal del estudio."
           }
         },
         {
           "@type": "Question",
-          "name": "¿Cuál es la diferencia entre mejoría fiable y recuperación clínica?",
+          "name": "¿Cada cuántas semanas conviene reaplicar PHQ-9 y GAD-7?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "La mejoría fiable ocurre cuando el cambio supera el error de medición (|RCI| ≥ 1,96), aunque el paciente siga por encima del corte clínico (por ejemplo, PHQ-9 de 22 a 14). La recuperación clínica exige doble criterio: lograr mejoría fiable Y además cruzar por debajo del punto de corte de remisión (por ejemplo, PHQ-9 de 16 a 8, por debajo de 10)."
+            "text": "Dado que ambos instrumentos evalúan la frecuencia de síntomas durante las últimas 2 semanas , el intervalo clínico óptimo de seguimiento es cada 2 a 4 semanas (o al inicio, mitad y cierre del proceso terapéutico)."
           }
         },
         {
           "@type": "Question",
-          "name": "¿Puedo usar esta calculadora con escalas distintas a PHQ-9 o GAD-7?",
+          "name": "¿Los datos de mis pacientes quedan guardados en esta página?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sí. Selecciona 'Otra escala', ingresa la desviación estándar (DE) y la fiabilidad (α de Cronbach o test-retest) reportadas en el manual o validación de tu instrumento (como BDI-II, BAI, CORE-OM, DASS-21 o WHO-5) e indica si mejorar significa bajar o subir el puntaje."
+            "text": "No. Los cálculos y la gráfica SVG se generan localmente en tu navegador sin enviar ningún puntaje ni nombre de paciente a internet."
           }
         }
       ]
@@ -160,7 +160,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v8" />
   <script src="/shared/bivec-chrome.js?v=20261223v8" defer></script>
@@ -385,7 +384,7 @@
     </nav>
 
     <div class="bvc-actions">
-      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/">Iniciar sesión</a>
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow">Iniciar sesión</a>
       <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="bvcMobDrawer">
         <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
       </button>
@@ -394,63 +393,7 @@
 </header>
 
 <div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
-  <nav class="bvc-mob-list" aria-label="Navegación móvil">
-    <details class="bvc-mob-acc">
-      <summary>Tests validados (4) <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
-      <div class="bvc-mob-acc-body">
-        <a class="bvc-mob-a" href="/evaluacion/">Catálogo completo</a>
-        <a class="bvc-mob-a" href="/big-five/">Test Big Five (BF-ES)</a>
-        <a class="bvc-mob-a" href="/phq-gad/">Depresión y Ansiedad (PHQ-9 / GAD-7)</a>
-        <a class="bvc-mob-a" href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
-        <a class="bvc-mob-a" href="/burnout-laboral/">Burnout Laboral (CBI-19)</a>
-        <a class="bvc-mob-a" href="/phq-9/">Solo PHQ-9 (Depresión)</a>
-        <a class="bvc-mob-a" href="/gad-7/">Solo GAD-7 (Ansiedad)</a>
-      </div>
-    </details>
-
-    <details class="bvc-mob-acc">
-      <summary>17 calculadoras gratis <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
-      <div class="bvc-mob-acc-body">
-        <a class="bvc-mob-a" href="/herramientas/">Ver las 17 calculadoras APA 7</a>
-        <a class="bvc-mob-a" href="/herramientas/alfa-cronbach-omega/">Alfa de Cronbach y Omega (ω)</a>
-        <a class="bvc-mob-a" href="/herramientas/calculadora-kr20/">Calculadora KR-20 y KR-21</a>
-        <a class="bvc-mob-a" href="/herramientas/ave-fiabilidad-compuesta/">AVE y Fiabilidad Compuesta (CR)</a>
-        <a class="bvc-mob-a" href="/herramientas/v-de-aiken/">V de Aiken (Juicio de expertos)</a>
-        <a class="bvc-mob-a" href="/herramientas/indice-de-lawshe-cvr/">Índice de Lawshe (CVR / Tristán)</a>
-        <a class="bvc-mob-a" href="/herramientas/kappa-cohen-fleiss/">Kappa de Cohen y Fleiss</a>
-        <a class="bvc-mob-a" href="/herramientas/tamano-muestral-tesis/">Tamaño de muestra (Cochran)</a>
-        <a class="bvc-mob-a" href="/herramientas/prueba-normalidad-shapiro-wilk/">Normalidad (Shapiro-Wilk / K-S)</a>
-        <a class="bvc-mob-a" href="/herramientas/correlacion-spearman-apa7/">Correlación de Spearman y Pearson</a>
-        <a class="bvc-mob-a" href="/herramientas/u-de-mann-whitney-apa7/">U de Mann-Whitney y t de Welch</a>
-        <a class="bvc-mob-a" href="/herramientas/chi-cuadrado-apa7/">Chi-cuadrado, V de Cramér y Fisher</a>
-        <a class="bvc-mob-a" href="/herramientas/contraste-hipotesis-apa7/">Motor Contraste de Hipótesis APA 7</a>
-        <a class="bvc-mob-a" href="/herramientas/tamano-efecto-d-cohen/">Tamaño del efecto (d / g / Glass)</a>
-        <a class="bvc-mob-a" href="/herramientas/conversor-tamano-efecto/">Conversor de tamaños del efecto</a>
-        <a class="bvc-mob-a" href="/herramientas/generador-baremos-percentiles/">Generador de baremos y percentiles</a>
-        <a class="bvc-mob-a" href="/herramientas/consentimiento-informado-tesis/">Consentimiento informado (22 países)</a>
-        <a class="bvc-mob-a" href="/herramientas/calculadora-rci-cambio-clinico/">Cambio clínico fiable (RCI / ICF)</a>
-      </div>
-    </details>
-
-    <a class="bvc-mob-a" href="/tesis/">Para tesis</a>
-    <a class="bvc-mob-a" href="/instituciones/#planes">Planes</a>
-
-    <details class="bvc-mob-acc">
-      <summary>Manuales y comunidad <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
-      <div class="bvc-mob-acc-body">
-        <a class="bvc-mob-a" href="/test-big-five-es/recursos">Manual Big Five (PDF, Excel y SPSS)</a>
-        <a class="bvc-mob-a" href="/test-phq-gad-es/recursos">Manual PHQ-9 / GAD-7 (PDF y R)</a>
-        <a class="bvc-mob-a" href="/test-orientacion-vocacional/recursos">Manual Vocacional (PDF, Word y Excel)</a>
-        <a class="bvc-mob-a" href="/test-burnout-cbi/recursos">Manual Burnout CBI-19 (15 archivos)</a>
-        <a class="bvc-mob-a" href="/burnout-laboral/meta-analisis-regema/">Meta-análisis REGEMA v1.5 (PRISMA)</a>
-        <a class="bvc-mob-a" href="/colaborar/">Auditar Excel y colaborar</a>
-        <a class="bvc-mob-a" href="/v/">Verificador de constancias (QR)</a>
-        <a class="bvc-mob-a" href="/impacto/">Impacto abierto</a>
-        <a class="bvc-mob-a" href="/nosotros/">Acerca de nosotros</a>
-        <a class="bvc-mob-a" href="/privacidad/">Privacidad</a>
-      </div>
-    </details>
-  </nav>
+  <nav class="bvc-mob-list" aria-label="Navegación móvil"></nav>
 </div>
 <div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
 <!-- BIVEC:HEADER:END -->
@@ -515,19 +458,19 @@
     <section class="card" aria-label="Diagnóstico de cambio fiable">
       <h2>2. Resultado y nota lista para copiar o Word</h2>
       <div id="verdictBox" class="verdict ok">
-        <div id="verdictTitle" class="verdict-title">--</div>
-        <div id="verdictDesc" style="font-size:0.84rem;">--</div>
+        <div id="verdictTitle" class="verdict-title">Recuperación clínica (ejemplo precargado PHQ-9)</div>
+        <div id="verdictDesc" style="font-size:0.84rem;">El puntaje bajó 8,0 puntos (de 16 a 8), superando el cambio mínimo fiable (± 5,60 pts) y cruzando bajo el corte clínico (&lt; 10).</div>
       </div>
 
       <div class="kpi-row">
-        <div class="kpi"><span>Diferencia de puntos</span><strong id="kDiff">--</strong></div>
-        <div class="kpi"><span>Índice RCI</span><strong id="kRci">--</strong></div>
-        <div class="kpi"><span>Cambio mínimo real</span><strong id="kThresh">--</strong></div>
+        <div class="kpi"><span>Diferencia de puntos</span><strong id="kDiff">-8,0 pts</strong></div>
+        <div class="kpi"><span>Índice RCI</span><strong id="kRci">-2,80</strong></div>
+        <div class="kpi"><span>Cambio mínimo real</span><strong id="kThresh">± 5,60 pts</strong></div>
       </div>
 
       <div class="chart-box" id="chartBox"></div>
 
-      <div id="noteOut" class="note-box"></div>
+      <div id="noteOut" class="note-box">Ejemplo resuelto PHQ-9 (DE = 5,40; α = 0,86): SE_M = 2,02; S_diff = 2,86; RCI = (8 − 16) / 2,86 = −2,80 (|RCI| ≥ 1,96, p &lt; 0,05). Clasificación Jacobson y Truax (1991): Recuperación clínica (cruza el corte &lt; 10).</div>
       <div class="btn-row">
         <button type="button" class="btn" onclick="exportRciDocx()">Descargar en Word (.docx) ↓</button>
         <button type="button" class="btn btn-soft" onclick="copyRciNote(this)">Copiar nota clínica</button>
@@ -535,7 +478,7 @@
       </div>
 
       <div class="bridge">
-        <strong>¿Calculas esto a mano con cada paciente?</strong> En <a href="/app/">Mi cuenta</a> envías el enlace antes de sesión y <a href="/instituciones/#planes">BIVEC Pro ($149/año)</a> genera automáticamente el <strong>PDF de Evolución Longitudinal (T1 → Tn con curva RCI 95 %, MCID y tu propio logo)</strong>.
+        <strong>¿Calculas esto a mano con cada paciente?</strong> En <a href="/app/" rel="nofollow">Mi cuenta</a> envías el enlace antes de sesión y <a href="/instituciones/#planes">BIVEC Pro ($149/año)</a> genera automáticamente el <strong>PDF de Evolución Longitudinal (T1 → Tn con curva RCI 95 %, MCID y tu propio logo)</strong>.
       </div>
     </section>
   </div>
@@ -635,7 +578,7 @@
       </a>
     </div>
     <div class="bvc-br-foot">
-      <span>¿Trabajas en tesis, consultorio o colegio? <a href="/app/">Crea tu enlace grupal gratis (Mi cuenta)</a> · <a href="/tesis/">Ver Matriz APA 7 para tesis</a> · <a href="/herramientas/">Ver las 17 calculadoras</a></span>
+      <span>¿Trabajas en tesis, consultorio o colegio? <a href="/app/" rel="nofollow">Crea tu enlace grupal gratis (Mi cuenta)</a> · <a href="/tesis/">Ver Matriz APA 7 para tesis</a> · <a href="/herramientas/">Ver las 17 calculadoras</a></span>
     </div>
   </section>
 
@@ -651,7 +594,7 @@
           <span class="bvc-brand-a">Open Lab</span>
         </a>
         <p>Psicometría abierta, validada y privada en español para 22 países (Latinoamérica, España y Estados Unidos).</p>
-        <a class="bvc-ftr-mail" href="mailto:somosbivec@gmail.com">somosbivec@gmail.com</a>
+        <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
       </div>
 
       <div class="bvc-ftr-col">
@@ -680,7 +623,7 @@
 
       <div class="bvc-ftr-col">
         <h4>Plataforma</h4>
-        <a href="/app/">Mi cuenta</a>
+        <a href="/app/" rel="nofollow">Mi cuenta</a>
         <a href="/herramientas/">17 calculadoras APA 7</a>
         <a href="/instituciones/#planes">Planes y capacidades</a>
         <a href="/colaborar/">Auditor Excel y colaborar</a>

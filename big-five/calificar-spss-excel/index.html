@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Test Big Five Excel Mecanizado (Descarga) y SPSS | BIVEC</title>
-  <meta name="description" content="Descarga gratis el Test Big Five mecanizado en Excel (.xlsx sin macros) para corregir, puntuar y calificar los 120 ítems (55 inversos) con sintaxis lista para SPSS, Jamovi y R." />
+  <meta name="description" content="Descarga gratis el Test Big Five en Excel sin macros para puntuar 120 ítems (55 inversos) con sintaxis lista para SPSS, Jamovi y R." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://somosbivec.com/big-five/calificar-spss-excel/" />
   <link rel="alternate" hreflang="es" href="https://somosbivec.com/big-five/calificar-spss-excel/" />
@@ -79,35 +79,6 @@
       ]
     },
     {
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "¿Cómo funciona la plantilla Excel mecanizada del Test Big Five sin macros?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Es una hoja de cálculo estándar (.xlsx) compatible con Excel, LibreOffice y Google Sheets que utiliza fórmulas nativas sin macros bloqueadas: al digitar las respuestas del 1 al 5, invierte automáticamente los 55 ítems negativos y calcula los 5 factores, las 30 facetas, puntuaciones T y percentiles hispanohablantes."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Por qué aparece un Alfa de Cronbach negativo al calificar el Big Five en SPSS o Excel?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Un Alfa de Cronbach negativo indica que olvidaste invertir los reactivos de polaridad negativa (55 ítems en IPIP-NEO-120, 16 en BFI-44 o 30 en BFI-2). Aplica la fórmula 6 menos la respuesta antes de sumar o usa nuestra sintaxis oficial."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Esta plantilla Excel mecanizada sirve para el BFQ de TEA Ediciones?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. El BFQ de Caprara (TEA Ediciones) tiene 132 ítems con copyright comercial y 10 subdimensiones. Esta plantilla gratuita implementa el inventario abierto IPIP-NEO-120 (BF-ES, 120 ítems y 30 facetas), que evalúa los mismos cinco grandes factores de personalidad de forma 100 % legal y sin pago por licencia."
-          }
-        }
-      ]
-    },
-    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -159,7 +130,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v8" />
   <script src="/shared/bivec-chrome.js?v=20261223v8" defer></script>
@@ -333,7 +303,7 @@
     </nav>
 
     <div class="bvc-actions">
-      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/">Iniciar sesión</a>
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow">Iniciar sesión</a>
       <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="bvcMobDrawer">
         <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
       </button>
@@ -342,63 +312,7 @@
 </header>
 
 <div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
-  <nav class="bvc-mob-list" aria-label="Navegación móvil">
-    <details class="bvc-mob-acc">
-      <summary>Tests validados (4) <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
-      <div class="bvc-mob-acc-body">
-        <a class="bvc-mob-a" href="/evaluacion/">Catálogo completo</a>
-        <a class="bvc-mob-a" href="/big-five/">Test Big Five (BF-ES)</a>
-        <a class="bvc-mob-a" href="/phq-gad/">Depresión y Ansiedad (PHQ-9 / GAD-7)</a>
-        <a class="bvc-mob-a" href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
-        <a class="bvc-mob-a" href="/burnout-laboral/">Burnout Laboral (CBI-19)</a>
-        <a class="bvc-mob-a" href="/phq-9/">Solo PHQ-9 (Depresión)</a>
-        <a class="bvc-mob-a" href="/gad-7/">Solo GAD-7 (Ansiedad)</a>
-      </div>
-    </details>
-
-    <details class="bvc-mob-acc">
-      <summary>17 calculadoras gratis <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
-      <div class="bvc-mob-acc-body">
-        <a class="bvc-mob-a" href="/herramientas/">Ver las 17 calculadoras APA 7</a>
-        <a class="bvc-mob-a" href="/herramientas/alfa-cronbach-omega/">Alfa de Cronbach y Omega (ω)</a>
-        <a class="bvc-mob-a" href="/herramientas/calculadora-kr20/">Calculadora KR-20 y KR-21</a>
-        <a class="bvc-mob-a" href="/herramientas/ave-fiabilidad-compuesta/">AVE y Fiabilidad Compuesta (CR)</a>
-        <a class="bvc-mob-a" href="/herramientas/v-de-aiken/">V de Aiken (Juicio de expertos)</a>
-        <a class="bvc-mob-a" href="/herramientas/indice-de-lawshe-cvr/">Índice de Lawshe (CVR / Tristán)</a>
-        <a class="bvc-mob-a" href="/herramientas/kappa-cohen-fleiss/">Kappa de Cohen y Fleiss</a>
-        <a class="bvc-mob-a" href="/herramientas/tamano-muestral-tesis/">Tamaño de muestra (Cochran)</a>
-        <a class="bvc-mob-a" href="/herramientas/prueba-normalidad-shapiro-wilk/">Normalidad (Shapiro-Wilk / K-S)</a>
-        <a class="bvc-mob-a" href="/herramientas/correlacion-spearman-apa7/">Correlación de Spearman y Pearson</a>
-        <a class="bvc-mob-a" href="/herramientas/u-de-mann-whitney-apa7/">U de Mann-Whitney y t de Welch</a>
-        <a class="bvc-mob-a" href="/herramientas/chi-cuadrado-apa7/">Chi-cuadrado, V de Cramér y Fisher</a>
-        <a class="bvc-mob-a" href="/herramientas/contraste-hipotesis-apa7/">Motor Contraste de Hipótesis APA 7</a>
-        <a class="bvc-mob-a" href="/herramientas/tamano-efecto-d-cohen/">Tamaño del efecto (d / g / Glass)</a>
-        <a class="bvc-mob-a" href="/herramientas/conversor-tamano-efecto/">Conversor de tamaños del efecto</a>
-        <a class="bvc-mob-a" href="/herramientas/generador-baremos-percentiles/">Generador de baremos y percentiles</a>
-        <a class="bvc-mob-a" href="/herramientas/consentimiento-informado-tesis/">Consentimiento informado (22 países)</a>
-        <a class="bvc-mob-a" href="/herramientas/calculadora-rci-cambio-clinico/">Cambio clínico fiable (RCI / ICF)</a>
-      </div>
-    </details>
-
-    <a class="bvc-mob-a" href="/tesis/">Para tesis</a>
-    <a class="bvc-mob-a" href="/instituciones/#planes">Planes</a>
-
-    <details class="bvc-mob-acc">
-      <summary>Manuales y comunidad <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
-      <div class="bvc-mob-acc-body">
-        <a class="bvc-mob-a" href="/test-big-five-es/recursos">Manual Big Five (PDF, Excel y SPSS)</a>
-        <a class="bvc-mob-a" href="/test-phq-gad-es/recursos">Manual PHQ-9 / GAD-7 (PDF y R)</a>
-        <a class="bvc-mob-a" href="/test-orientacion-vocacional/recursos">Manual Vocacional (PDF, Word y Excel)</a>
-        <a class="bvc-mob-a" href="/test-burnout-cbi/recursos">Manual Burnout CBI-19 (15 archivos)</a>
-        <a class="bvc-mob-a" href="/burnout-laboral/meta-analisis-regema/">Meta-análisis REGEMA v1.5 (PRISMA)</a>
-        <a class="bvc-mob-a" href="/colaborar/">Auditar Excel y colaborar</a>
-        <a class="bvc-mob-a" href="/v/">Verificador de constancias (QR)</a>
-        <a class="bvc-mob-a" href="/impacto/">Impacto abierto</a>
-        <a class="bvc-mob-a" href="/nosotros/">Acerca de nosotros</a>
-        <a class="bvc-mob-a" href="/privacidad/">Privacidad</a>
-      </div>
-    </details>
-  </nav>
+  <nav class="bvc-mob-list" aria-label="Navegación móvil"></nav>
 </div>
 <div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
 <!-- BIVEC:HEADER:END -->
@@ -532,7 +446,7 @@ EXECUTE.</pre>
     <h3>¿Para qué invertir 55 ítems a mano en Google Forms o Excel?</h3>
     <p>Si todavía vas a recolectar tus datos, crea un enlace grupal en <strong>BIVEC Open Lab</strong>: los participantes responden en su celular en 8–10 minutos, el sistema invierte automáticamente los 55 ítems, filtra respuestas al azar y te entrega el <strong>Excel ya calificado y listo para abrir en SPSS o Jamovi</strong> (gratis hasta 200 personas por grupo; Pase de Estudio $29 hasta 500 + .zip).</p>
     <div class="copy-row" style="margin:0;">
-      <a class="btn" href="/app/">Crear enlace grupal gratis en Mi cuenta →</a>
+      <a class="btn" href="/app/" rel="nofollow">Crear enlace grupal gratis en Mi cuenta →</a>
       <a class="btn btn-soft" href="/herramientas/alfa-cronbach-omega/">Verificar si olvidé invertir algún ítem (α/ω)</a>
     </div>
   </section>
@@ -596,7 +510,7 @@ EXECUTE.</pre>
           <span class="bvc-brand-a">Open Lab</span>
         </a>
         <p>Psicometría abierta, validada y privada en español para 22 países (Latinoamérica, España y Estados Unidos).</p>
-        <a class="bvc-ftr-mail" href="mailto:somosbivec@gmail.com">somosbivec@gmail.com</a>
+        <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
       </div>
 
       <div class="bvc-ftr-col">
@@ -625,7 +539,7 @@ EXECUTE.</pre>
 
       <div class="bvc-ftr-col">
         <h4>Plataforma</h4>
-        <a href="/app/">Mi cuenta</a>
+        <a href="/app/" rel="nofollow">Mi cuenta</a>
         <a href="/herramientas/">17 calculadoras APA 7</a>
         <a href="/instituciones/#planes">Planes y capacidades</a>
         <a href="/colaborar/">Auditor Excel y colaborar</a>

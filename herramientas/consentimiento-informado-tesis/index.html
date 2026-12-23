@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Generador Consentimiento Informado Tesis (Word/PDF) | BIVEC</title>
-  <meta name="description" content="Genera gratis tu consentimiento informado para tesis, TFG, TFM o trabajo de grado adaptado por país (LOPDP, Ley 1581, LFPDPPP, Ley 29733, RGPD). Descarga en Word (.docx) o PDF A4 sin registro." />
+  <meta name="description" content="Genera gratis tu consentimiento informado para tesis adaptado por país (LOPDP, Ley 1581, LFPDPPP, Ley 29733, RGPD) en Word (.docx) o PDF." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://somosbivec.com/herramientas/consentimiento-informado-tesis/" />
   <link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/consentimiento-informado-tesis/" />
@@ -104,31 +104,31 @@
           "name": "¿Qué debe incluir un consentimiento informado para ser aprobado por un comité de ética (CEISH / CIEI / IRB)?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Todo consentimiento informado académico debe incluir ocho elementos esenciales según la Declaración de Helsinki y las pautas CIOMS: (1) propósito del estudio en lenguaje comprensible, (2) procedimiento y duración estimada, (3) riesgos y medidas de mitigación, (4) beneficios y ausencia de costos, (5) confidencialidad y ley nacional de protección de datos, (6) participación voluntaria y derecho de retiro sin perjuicio, (7) datos de contacto del investigador y del comité de ética, y (8) declaración explícita de aceptación."
+            "text": "Debe incluir los 8 bloques esenciales: propósito del estudio, procedimiento y tiempo estimado, riesgos y mitigación, beneficios y gratuidad, confidencialidad/protección de datos según ley nacional, voluntariedad y retiro sin perjuicio, contacto del investigador y declaración explícita de aceptación."
           }
         },
         {
           "@type": "Question",
-          "name": "¿Sirve este formato para tesis de carreras distintas a Psicología (Enfermería, Medicina, Educación, Administración)?",
+          "name": "¿Sirve este formato para carreras distintas a Psicología?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sí. El generador adapta automáticamente la redacción para encuestas y estudios de Psicología, Enfermería, Medicina, Educación, Trabajo Social, Administración, Marketing y Ciencias Sociales, permitiendo elegir modalidad anónima digital (0 PII), confidencial con código, presencial en papel o asentimiento para menores con autorización de representante legal."
+            "text": "Sí. Puedes adaptarlo en 1 clic a Enfermería, Medicina, Educación, Administración, Marketing, Trabajo Social y cualquier otra carrera universitaria que recopile encuestas o entrevistas."
           }
         },
         {
           "@type": "Question",
-          "name": "¿Puedo descargar el consentimiento informado directamente en Word (.docx) editable?",
+          "name": "¿El archivo Word (.docx) que descarga esta página se guarda en algún servidor?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Sí. El botón Descargar Word (.docx) genera al instante en tu propio navegador (sin enviar datos a internet) un documento Word A4 con tus datos rellenados, listo para añadir el membrete de tu universidad o anexar a tu anteproyecto de tesis, TFG o TFM."
+            "text": "No. El archivo .docx se construye íntegramente dentro de la memoria de tu navegador (0 PII). Ningún título de tesis, correo ni nombre se envía a internet."
           }
         },
         {
           "@type": "Question",
-          "name": "¿Qué normativa legal se cita según el país de la investigación?",
+          "name": "¿Qué diferencia hay entre una encuesta anónima y una confidencial con código?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "El generador ajusta automáticamente el marco legal: LOPDP (2021) y lineamientos CEISH en Ecuador; Ley N.° 29733 y CIEI en Perú; Ley Estatutaria 1581 de 2012 y Resolución 8430 de 1993 en Colombia; LFPDPPP y Reglamento de la LGS en México; RGPD (UE 2016/679) y LOPDGDD en España; Ley 21.719 y Ley 20.120 en Chile; y Ley 25.326 y Resolución 1480/2011 en Argentina."
+            "text": "En una encuesta anónima (0 PII) ni siquiera el investigador conoce a quién pertenece cada respuesta (no hay nombres ni correos); en un estudio confidencial con código (por ejemplo seguimiento longitudinal T1→T2 o entrevista) existe una clave separada para vincular sesiones sin exponer la identidad civil en la base estadística."
           }
         }
       ]
@@ -162,7 +162,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v8" />
   <script src="/shared/bivec-chrome.js?v=20261223v8" defer></script>
@@ -379,7 +378,7 @@
     </nav>
 
     <div class="bvc-actions">
-      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/">Iniciar sesión</a>
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow">Iniciar sesión</a>
       <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="bvcMobDrawer">
         <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
       </button>
@@ -388,63 +387,7 @@
 </header>
 
 <div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
-  <nav class="bvc-mob-list" aria-label="Navegación móvil">
-    <details class="bvc-mob-acc">
-      <summary>Tests validados (4) <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
-      <div class="bvc-mob-acc-body">
-        <a class="bvc-mob-a" href="/evaluacion/">Catálogo completo</a>
-        <a class="bvc-mob-a" href="/big-five/">Test Big Five (BF-ES)</a>
-        <a class="bvc-mob-a" href="/phq-gad/">Depresión y Ansiedad (PHQ-9 / GAD-7)</a>
-        <a class="bvc-mob-a" href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
-        <a class="bvc-mob-a" href="/burnout-laboral/">Burnout Laboral (CBI-19)</a>
-        <a class="bvc-mob-a" href="/phq-9/">Solo PHQ-9 (Depresión)</a>
-        <a class="bvc-mob-a" href="/gad-7/">Solo GAD-7 (Ansiedad)</a>
-      </div>
-    </details>
-
-    <details class="bvc-mob-acc">
-      <summary>17 calculadoras gratis <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
-      <div class="bvc-mob-acc-body">
-        <a class="bvc-mob-a" href="/herramientas/">Ver las 17 calculadoras APA 7</a>
-        <a class="bvc-mob-a" href="/herramientas/alfa-cronbach-omega/">Alfa de Cronbach y Omega (ω)</a>
-        <a class="bvc-mob-a" href="/herramientas/calculadora-kr20/">Calculadora KR-20 y KR-21</a>
-        <a class="bvc-mob-a" href="/herramientas/ave-fiabilidad-compuesta/">AVE y Fiabilidad Compuesta (CR)</a>
-        <a class="bvc-mob-a" href="/herramientas/v-de-aiken/">V de Aiken (Juicio de expertos)</a>
-        <a class="bvc-mob-a" href="/herramientas/indice-de-lawshe-cvr/">Índice de Lawshe (CVR / Tristán)</a>
-        <a class="bvc-mob-a" href="/herramientas/kappa-cohen-fleiss/">Kappa de Cohen y Fleiss</a>
-        <a class="bvc-mob-a" href="/herramientas/tamano-muestral-tesis/">Tamaño de muestra (Cochran)</a>
-        <a class="bvc-mob-a" href="/herramientas/prueba-normalidad-shapiro-wilk/">Normalidad (Shapiro-Wilk / K-S)</a>
-        <a class="bvc-mob-a" href="/herramientas/correlacion-spearman-apa7/">Correlación de Spearman y Pearson</a>
-        <a class="bvc-mob-a" href="/herramientas/u-de-mann-whitney-apa7/">U de Mann-Whitney y t de Welch</a>
-        <a class="bvc-mob-a" href="/herramientas/chi-cuadrado-apa7/">Chi-cuadrado, V de Cramér y Fisher</a>
-        <a class="bvc-mob-a" href="/herramientas/contraste-hipotesis-apa7/">Motor Contraste de Hipótesis APA 7</a>
-        <a class="bvc-mob-a" href="/herramientas/tamano-efecto-d-cohen/">Tamaño del efecto (d / g / Glass)</a>
-        <a class="bvc-mob-a" href="/herramientas/conversor-tamano-efecto/">Conversor de tamaños del efecto</a>
-        <a class="bvc-mob-a" href="/herramientas/generador-baremos-percentiles/">Generador de baremos y percentiles</a>
-        <a class="bvc-mob-a" href="/herramientas/consentimiento-informado-tesis/">Consentimiento informado (22 países)</a>
-        <a class="bvc-mob-a" href="/herramientas/calculadora-rci-cambio-clinico/">Cambio clínico fiable (RCI / ICF)</a>
-      </div>
-    </details>
-
-    <a class="bvc-mob-a" href="/tesis/">Para tesis</a>
-    <a class="bvc-mob-a" href="/instituciones/#planes">Planes</a>
-
-    <details class="bvc-mob-acc">
-      <summary>Manuales y comunidad <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
-      <div class="bvc-mob-acc-body">
-        <a class="bvc-mob-a" href="/test-big-five-es/recursos">Manual Big Five (PDF, Excel y SPSS)</a>
-        <a class="bvc-mob-a" href="/test-phq-gad-es/recursos">Manual PHQ-9 / GAD-7 (PDF y R)</a>
-        <a class="bvc-mob-a" href="/test-orientacion-vocacional/recursos">Manual Vocacional (PDF, Word y Excel)</a>
-        <a class="bvc-mob-a" href="/test-burnout-cbi/recursos">Manual Burnout CBI-19 (15 archivos)</a>
-        <a class="bvc-mob-a" href="/burnout-laboral/meta-analisis-regema/">Meta-análisis REGEMA v1.5 (PRISMA)</a>
-        <a class="bvc-mob-a" href="/colaborar/">Auditar Excel y colaborar</a>
-        <a class="bvc-mob-a" href="/v/">Verificador de constancias (QR)</a>
-        <a class="bvc-mob-a" href="/impacto/">Impacto abierto</a>
-        <a class="bvc-mob-a" href="/nosotros/">Acerca de nosotros</a>
-        <a class="bvc-mob-a" href="/privacidad/">Privacidad</a>
-      </div>
-    </details>
-  </nav>
+  <nav class="bvc-mob-list" aria-label="Navegación móvil"></nav>
 </div>
 <div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
 <!-- BIVEC:HEADER:END -->
@@ -663,7 +606,7 @@
       </a>
     </div>
     <div class="bvc-br-foot">
-      <span>¿Trabajas en tesis, consultorio o colegio? <a href="/app/">Crea tu enlace grupal gratis (Mi cuenta)</a> · <a href="/tesis/">Ver Matriz APA 7 para tesis</a> · <a href="/herramientas/">Ver las 17 calculadoras</a></span>
+      <span>¿Trabajas en tesis, consultorio o colegio? <a href="/app/" rel="nofollow">Crea tu enlace grupal gratis (Mi cuenta)</a> · <a href="/tesis/">Ver Matriz APA 7 para tesis</a> · <a href="/herramientas/">Ver las 17 calculadoras</a></span>
     </div>
   </section>
 
@@ -679,7 +622,7 @@
           <span class="bvc-brand-a">Open Lab</span>
         </a>
         <p>Psicometría abierta, validada y privada en español para 22 países (Latinoamérica, España y Estados Unidos).</p>
-        <a class="bvc-ftr-mail" href="mailto:somosbivec@gmail.com">somosbivec@gmail.com</a>
+        <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
       </div>
 
       <div class="bvc-ftr-col">
@@ -708,7 +651,7 @@
 
       <div class="bvc-ftr-col">
         <h4>Plataforma</h4>
-        <a href="/app/">Mi cuenta</a>
+        <a href="/app/" rel="nofollow">Mi cuenta</a>
         <a href="/herramientas/">17 calculadoras APA 7</a>
         <a href="/instituciones/#planes">Planes y capacidades</a>
         <a href="/colaborar/">Auditor Excel y colaborar</a>

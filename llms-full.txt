@@ -16,7 +16,7 @@
 - Comunidad Zenodo: https://zenodo.org/communities/psicometria-abierta
 - Registro Zenodo BF-ES v1.3.0: https://doi.org/10.5281/zenodo.25072172
 - Registro Figshare / DataCite PHQ-GAD-ES (BIVEC-MT-02 v1.0): https://doi.org/10.6084/m9.figshare.35444722
-- Contacto institucional: somosbivec@gmail.com
+- Contacto institucional: lab@somosbivec.com
 
 ---
 

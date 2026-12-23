@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Calculadora Tamaño de Muestra Tesis y TFG (APA 7) | BIVEC</title>
-  <meta name="description" content="Calcula gratis el tamaño de muestra para tu tesis, TFG, TFM o trabajo de grado de cualquier carrera (Psicología, Enfermería, Medicina, Educación y Administración) con fórmula de Cochran y párrafo APA 7." />
+  <meta name="description" content="Calcula gratis el tamaño de muestra para tu tesis, TFG o TFM (población finita o infinita) con fórmula de Cochran y párrafo Word APA 7." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://somosbivec.com/herramientas/tamano-muestral-tesis/" />
   <link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/tamano-muestral-tesis/" />
@@ -99,34 +99,34 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "¿Cuándo usar la fórmula de población finita y cuándo la de población infinita?",
+          "name": "¿Cuándo usar población finita y cuándo población infinita?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Usa población finita cuando conoces el número exacto de personas que integran tu universo (por ejemplo, 450 estudiantes matriculados en una facultad o 280 trabajadores de una empresa). Usa población infinita cuando desconoces el tamaño exacto o supera los 100.000 sujetos (por ejemplo, adultos hispanohablantes de una ciudad grande)."
+            "text": "Usa población finita cuando conoces el censo o matrícula exacta (p. ej., 420 alumnos de una carrera). Usa población infinita cuando desconoces el número exacto o supera los 100.000 individuos (a partir de ahí el resultado se estabiliza en 385 al 95 % / 5 %)."
           }
         },
         {
           "@type": "Question",
-          "name": "¿Por qué se recomienda dejar la proporción esperada en p = 0,5 (50 %)?",
+          "name": "¿Por qué se deja p = 0,50 (50 %) cuando no hay datos previos?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Porque p = 0,5 maximiza el producto p·(1 − p) = 0,25 y produce el tamaño de muestra más conservador (seguro) cuando no existe un estudio previo que indique la prevalencia exacta del fenómeno en tu población."
+            "text": "Porque p = 0,50 produce la máxima varianza posible ( p · q = 0,25 ) y te garantiza el tamaño muestral más seguro sin subestimar la cantidad de participantes."
           }
         },
         {
           "@type": "Question",
-          "name": "¿Es obligatorio añadir un porcentaje de ajuste por pérdida o no respuesta?",
+          "name": "¿Cómo aplicar mis tests a esa muestra sin errores de transcripción?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No es obligatorio en la fórmula pura, pero en encuestas online o tesis psicológicas es altamente recomendable sumar un 10 % a 15 % adicional para compensar formularios incompletos, rechazos de consentimiento informado o respuestas descuidadas que debas excluir en el control de calidad."
+            "text": "Si aplicas una encuesta propia en Google Forms o Microsoft Forms, al cerrar la recolección puedes limpiar filas descuidadas y verificar consistencia interna gratis en nuestro Auditor de Excel . Y si tu investigación evalúa personalidad Big Five, depresión/ansiedad (PHQ-9/GAD-7) u orientación vocacional, puedes aplicar nuestros 3 tests validados por enlace ."
           }
         },
         {
           "@type": "Question",
-          "name": "¿Sirve la fórmula de Cochran para tesis correlacionales o comparativas (t de Student, ANOVA)?",
+          "name": "¿Qué valor de Z corresponde a cada nivel de confianza?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Cochran estima la muestra necesaria para estimar proporciones con un margen de error dado y es el estándar en la mayoría de tesis descriptivas o institucionales. Si tu diseño se centra en contrastar hipótesis con un tamaño del efecto específico (d de Cohen, r o f²) y potencia estadística (1 − β = 0,80), conviene complementar este cálculo con un análisis de potencia a priori (G*Power)."
+            "text": "90 % corresponde a Z = 1,645 , 95 % (estándar en ciencias sociales y salud) a Z = 1,96 y 99 % a Z = 2,576 ."
           }
         }
       ]
@@ -160,7 +160,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v8" />
   <script src="/shared/bivec-chrome.js?v=20261223v8" defer></script>
@@ -382,7 +381,7 @@
     </nav>
 
     <div class="bvc-actions">
-      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/">Iniciar sesión</a>
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow">Iniciar sesión</a>
       <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="bvcMobDrawer">
         <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
       </button>
@@ -391,63 +390,7 @@
 </header>
 
 <div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
-  <nav class="bvc-mob-list" aria-label="Navegación móvil">
-    <details class="bvc-mob-acc">
-      <summary>Tests validados (4) <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
-      <div class="bvc-mob-acc-body">
-        <a class="bvc-mob-a" href="/evaluacion/">Catálogo completo</a>
-        <a class="bvc-mob-a" href="/big-five/">Test Big Five (BF-ES)</a>
-        <a class="bvc-mob-a" href="/phq-gad/">Depresión y Ansiedad (PHQ-9 / GAD-7)</a>
-        <a class="bvc-mob-a" href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
-        <a class="bvc-mob-a" href="/burnout-laboral/">Burnout Laboral (CBI-19)</a>
-        <a class="bvc-mob-a" href="/phq-9/">Solo PHQ-9 (Depresión)</a>
-        <a class="bvc-mob-a" href="/gad-7/">Solo GAD-7 (Ansiedad)</a>
-      </div>
-    </details>
-
-    <details class="bvc-mob-acc">
-      <summary>17 calculadoras gratis <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
-      <div class="bvc-mob-acc-body">
-        <a class="bvc-mob-a" href="/herramientas/">Ver las 17 calculadoras APA 7</a>
-        <a class="bvc-mob-a" href="/herramientas/alfa-cronbach-omega/">Alfa de Cronbach y Omega (ω)</a>
-        <a class="bvc-mob-a" href="/herramientas/calculadora-kr20/">Calculadora KR-20 y KR-21</a>
-        <a class="bvc-mob-a" href="/herramientas/ave-fiabilidad-compuesta/">AVE y Fiabilidad Compuesta (CR)</a>
-        <a class="bvc-mob-a" href="/herramientas/v-de-aiken/">V de Aiken (Juicio de expertos)</a>
-        <a class="bvc-mob-a" href="/herramientas/indice-de-lawshe-cvr/">Índice de Lawshe (CVR / Tristán)</a>
-        <a class="bvc-mob-a" href="/herramientas/kappa-cohen-fleiss/">Kappa de Cohen y Fleiss</a>
-        <a class="bvc-mob-a" href="/herramientas/tamano-muestral-tesis/">Tamaño de muestra (Cochran)</a>
-        <a class="bvc-mob-a" href="/herramientas/prueba-normalidad-shapiro-wilk/">Normalidad (Shapiro-Wilk / K-S)</a>
-        <a class="bvc-mob-a" href="/herramientas/correlacion-spearman-apa7/">Correlación de Spearman y Pearson</a>
-        <a class="bvc-mob-a" href="/herramientas/u-de-mann-whitney-apa7/">U de Mann-Whitney y t de Welch</a>
-        <a class="bvc-mob-a" href="/herramientas/chi-cuadrado-apa7/">Chi-cuadrado, V de Cramér y Fisher</a>
-        <a class="bvc-mob-a" href="/herramientas/contraste-hipotesis-apa7/">Motor Contraste de Hipótesis APA 7</a>
-        <a class="bvc-mob-a" href="/herramientas/tamano-efecto-d-cohen/">Tamaño del efecto (d / g / Glass)</a>
-        <a class="bvc-mob-a" href="/herramientas/conversor-tamano-efecto/">Conversor de tamaños del efecto</a>
-        <a class="bvc-mob-a" href="/herramientas/generador-baremos-percentiles/">Generador de baremos y percentiles</a>
-        <a class="bvc-mob-a" href="/herramientas/consentimiento-informado-tesis/">Consentimiento informado (22 países)</a>
-        <a class="bvc-mob-a" href="/herramientas/calculadora-rci-cambio-clinico/">Cambio clínico fiable (RCI / ICF)</a>
-      </div>
-    </details>
-
-    <a class="bvc-mob-a" href="/tesis/">Para tesis</a>
-    <a class="bvc-mob-a" href="/instituciones/#planes">Planes</a>
-
-    <details class="bvc-mob-acc">
-      <summary>Manuales y comunidad <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
-      <div class="bvc-mob-acc-body">
-        <a class="bvc-mob-a" href="/test-big-five-es/recursos">Manual Big Five (PDF, Excel y SPSS)</a>
-        <a class="bvc-mob-a" href="/test-phq-gad-es/recursos">Manual PHQ-9 / GAD-7 (PDF y R)</a>
-        <a class="bvc-mob-a" href="/test-orientacion-vocacional/recursos">Manual Vocacional (PDF, Word y Excel)</a>
-        <a class="bvc-mob-a" href="/test-burnout-cbi/recursos">Manual Burnout CBI-19 (15 archivos)</a>
-        <a class="bvc-mob-a" href="/burnout-laboral/meta-analisis-regema/">Meta-análisis REGEMA v1.5 (PRISMA)</a>
-        <a class="bvc-mob-a" href="/colaborar/">Auditar Excel y colaborar</a>
-        <a class="bvc-mob-a" href="/v/">Verificador de constancias (QR)</a>
-        <a class="bvc-mob-a" href="/impacto/">Impacto abierto</a>
-        <a class="bvc-mob-a" href="/nosotros/">Acerca de nosotros</a>
-        <a class="bvc-mob-a" href="/privacidad/">Privacidad</a>
-      </div>
-    </details>
-  </nav>
+  <nav class="bvc-mob-list" aria-label="Navegación móvil"></nav>
 </div>
 <div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
 <!-- BIVEC:HEADER:END -->
@@ -636,7 +579,7 @@
       </a>
     </div>
     <div class="bvc-br-foot">
-      <span>¿Trabajas en tesis, consultorio o colegio? <a href="/app/">Crea tu enlace grupal gratis (Mi cuenta)</a> · <a href="/tesis/">Ver Matriz APA 7 para tesis</a> · <a href="/herramientas/">Ver las 17 calculadoras</a></span>
+      <span>¿Trabajas en tesis, consultorio o colegio? <a href="/app/" rel="nofollow">Crea tu enlace grupal gratis (Mi cuenta)</a> · <a href="/tesis/">Ver Matriz APA 7 para tesis</a> · <a href="/herramientas/">Ver las 17 calculadoras</a></span>
     </div>
   </section>
 
@@ -783,7 +726,7 @@ function exportSampleDocx() {
           <span class="bvc-brand-a">Open Lab</span>
         </a>
         <p>Psicometría abierta, validada y privada en español para 22 países (Latinoamérica, España y Estados Unidos).</p>
-        <a class="bvc-ftr-mail" href="mailto:somosbivec@gmail.com">somosbivec@gmail.com</a>
+        <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
       </div>
 
       <div class="bvc-ftr-col">
@@ -812,7 +755,7 @@ function exportSampleDocx() {
 
       <div class="bvc-ftr-col">
         <h4>Plataforma</h4>
-        <a href="/app/">Mi cuenta</a>
+        <a href="/app/" rel="nofollow">Mi cuenta</a>
         <a href="/herramientas/">17 calculadoras APA 7</a>
         <a href="/instituciones/#planes">Planes y capacidades</a>
         <a href="/colaborar/">Auditor Excel y colaborar</a>

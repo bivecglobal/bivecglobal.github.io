@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Planes para Profesionales e Instituciones | BIVEC Open Lab</title>
-  <meta name="description" content="Planes transparentes de BIVEC Open Lab: Acceso Abierto gratuito ($0 hasta 200 personas), Pase de Estudio pago único ($29 USD hasta 500 personas y ZIP completo) y BIVEC Pro Anual ($149 USD/año) sin nombres ni correos de evaluados." />
+  <meta name="description" content="Planes de BIVEC Open Lab: Acceso Abierto gratis ($0 hasta 200 casos), Pase de Estudio ($29 pago único, 500 casos) y Pro Anual ($149/año)." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://somosbivec.com/instituciones/" />
   <link rel="alternate" hreflang="es" href="https://somosbivec.com/instituciones/" />
@@ -27,7 +27,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" /></noscript>
   <script src="../shared/bivec-paywall.js?v=20261223v7" defer></script>
   <script type="application/ld+json">
 {
@@ -46,13 +45,18 @@
       "name": "BIVEC Open Lab",
       "url": "https://somosbivec.com/",
       "logo": "https://somosbivec.com/og-bivec.png",
-      "email": "somosbivec@gmail.com",
+      "email": "lab@somosbivec.com",
       "sameAs": [
         "https://github.com/bivecglobal",
         "https://huggingface.co/bivec-open-lab",
         "https://zenodo.org/communities/psicometria-abierta",
         "https://api.somosbivec.com/"
-      ]
+      ],
+      "author": {
+        "@type": "Person",
+        "name": "Jaime Alexander Imbaquingo Castro",
+        "sameAs": "https://orcid.org/0009-0001-3526-946X"
+      }
     },
     {
       "@type": "WebPage",
@@ -63,6 +67,12 @@
       "description": "Planes claros para psicólogos, docentes, colegios y equipos: Acceso Abierto gratuito ($0 hasta 200 personas), Pase de Estudio ($29 pago único hasta 500 personas) y BIVEC Pro Anual ($149/año hasta 2.000 por grupo).",
       "isPartOf": {
         "@id": "https://somosbivec.com/#website"
+      },
+      "dateModified": "2026-12-23",
+      "author": {
+        "@type": "Person",
+        "name": "Jaime Alexander Imbaquingo Castro",
+        "sameAs": "https://orcid.org/0009-0001-3526-946X"
       }
     },
     {
@@ -87,18 +97,18 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "¿Por qué BIVEC sigue siendo gratis en Acceso Abierto si ofrece planes institucionales?",
+          "name": "¿Por qué BIVEC sigue siendo gratis si ofrece planes de pago?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Los instrumentos públicos, las evaluaciones individuales 1 a 1 ilimitadas, los grupos ilimitados de hasta 200 personas, el Excel (SPSS/Jamovi), el PDF resumen del grupo, la descarga de PDFs individuales uno por uno con espacio para firma y los manuales técnicos son gratuitos para siempre. Los planes pagos ($29 pago único o $149/año) financian grupos más grandes, descarga masiva de todos los PDFs juntos en 1 clic (.zip), logo propio sin marca BIVEC, baterías de 2 tests seguidos y espacios separados."
+            "text": "Los instrumentos públicos, las evaluaciones 1 a 1 ilimitadas, los grupos ilimitados de hasta 200 personas, el Excel (SPSS/Jamovi), la descarga manual de PDFs uno por uno con espacio para firma y los manuales técnicos permanecen gratuitos para siempre. Los planes pagos ($29 o $149/año) financian grupos más grandes, descarga masiva de todos los PDFs juntos en 1 .zip, logo propio sin marca BIVEC y espacios separados por consultorio o cliente."
           }
         },
         {
           "@type": "Question",
-          "name": "¿Qué incluye el Pase de Estudio de $29 USD?",
+          "name": "Si ya recolecté datos en un grupo gratis y necesito pasar de 200 o descargar todo el .zip, ¿pierdo mis respuestas?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Es un pago único por estudio (sin suscripción) que amplía el cupo hasta 500 respuestas, habilita la descarga masiva en un solo ZIP del 100 % de los PDFs individuales, permite batería combinada y elimina la marca BIVEC en los informes."
+            "text": "No. Nunca bloqueamos ni eliminamos respuestas ya recolectadas. Al activar el Pase de Estudio ($29 pago único) directamente desde tu panel de estudio o aquí arriba, se amplía el cupo a 500 personas y se desbloquea el .zip completo sobre los mismos datos existentes."
           }
         },
         {
@@ -106,7 +116,7 @@
           "name": "¿Cómo cumple BIVEC con LOPDP, Ley 1581, LFPDPPP, Ley 29733 y RGPD?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "La arquitectura de datos opera con cero recolección de datos personales identificables (0 PII) en servidor: no exige nombres, documentos de identidad, correos ni IPs de participantes, funcionando mediante códigos alfanuméricos pseudonimizados bajo control local del investigador o institución."
+            "text": "Nuestra arquitectura de privacidad anónima evita almacenar nombres civiles, documentos de identidad, correos ni direcciones IP de los evaluados junto a las respuestas clínicas o de personalidad, operando mediante códigos alfanuméricos pseudonimizados bajo control exclusivo del equipo evaluador."
           }
         }
       ]
@@ -396,7 +406,7 @@
     </nav>
 
     <div class="bvc-actions">
-      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/">Iniciar sesión</a>
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow">Iniciar sesión</a>
       <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="bvcMobDrawer">
         <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
       </button>
@@ -405,63 +415,7 @@
 </header>
 
 <div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
-  <nav class="bvc-mob-list" aria-label="Navegación móvil">
-    <details class="bvc-mob-acc">
-      <summary>Tests validados (4) <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
-      <div class="bvc-mob-acc-body">
-        <a class="bvc-mob-a" href="/evaluacion/">Catálogo completo</a>
-        <a class="bvc-mob-a" href="/big-five/">Test Big Five (BF-ES)</a>
-        <a class="bvc-mob-a" href="/phq-gad/">Depresión y Ansiedad (PHQ-9 / GAD-7)</a>
-        <a class="bvc-mob-a" href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
-        <a class="bvc-mob-a" href="/burnout-laboral/">Burnout Laboral (CBI-19)</a>
-        <a class="bvc-mob-a" href="/phq-9/">Solo PHQ-9 (Depresión)</a>
-        <a class="bvc-mob-a" href="/gad-7/">Solo GAD-7 (Ansiedad)</a>
-      </div>
-    </details>
-
-    <details class="bvc-mob-acc">
-      <summary>17 calculadoras gratis <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
-      <div class="bvc-mob-acc-body">
-        <a class="bvc-mob-a" href="/herramientas/">Ver las 17 calculadoras APA 7</a>
-        <a class="bvc-mob-a" href="/herramientas/alfa-cronbach-omega/">Alfa de Cronbach y Omega (ω)</a>
-        <a class="bvc-mob-a" href="/herramientas/calculadora-kr20/">Calculadora KR-20 y KR-21</a>
-        <a class="bvc-mob-a" href="/herramientas/ave-fiabilidad-compuesta/">AVE y Fiabilidad Compuesta (CR)</a>
-        <a class="bvc-mob-a" href="/herramientas/v-de-aiken/">V de Aiken (Juicio de expertos)</a>
-        <a class="bvc-mob-a" href="/herramientas/indice-de-lawshe-cvr/">Índice de Lawshe (CVR / Tristán)</a>
-        <a class="bvc-mob-a" href="/herramientas/kappa-cohen-fleiss/">Kappa de Cohen y Fleiss</a>
-        <a class="bvc-mob-a" href="/herramientas/tamano-muestral-tesis/">Tamaño de muestra (Cochran)</a>
-        <a class="bvc-mob-a" href="/herramientas/prueba-normalidad-shapiro-wilk/">Normalidad (Shapiro-Wilk / K-S)</a>
-        <a class="bvc-mob-a" href="/herramientas/correlacion-spearman-apa7/">Correlación de Spearman y Pearson</a>
-        <a class="bvc-mob-a" href="/herramientas/u-de-mann-whitney-apa7/">U de Mann-Whitney y t de Welch</a>
-        <a class="bvc-mob-a" href="/herramientas/chi-cuadrado-apa7/">Chi-cuadrado, V de Cramér y Fisher</a>
-        <a class="bvc-mob-a" href="/herramientas/contraste-hipotesis-apa7/">Motor Contraste de Hipótesis APA 7</a>
-        <a class="bvc-mob-a" href="/herramientas/tamano-efecto-d-cohen/">Tamaño del efecto (d / g / Glass)</a>
-        <a class="bvc-mob-a" href="/herramientas/conversor-tamano-efecto/">Conversor de tamaños del efecto</a>
-        <a class="bvc-mob-a" href="/herramientas/generador-baremos-percentiles/">Generador de baremos y percentiles</a>
-        <a class="bvc-mob-a" href="/herramientas/consentimiento-informado-tesis/">Consentimiento informado (22 países)</a>
-        <a class="bvc-mob-a" href="/herramientas/calculadora-rci-cambio-clinico/">Cambio clínico fiable (RCI / ICF)</a>
-      </div>
-    </details>
-
-    <a class="bvc-mob-a" href="/tesis/">Para tesis</a>
-    <a class="bvc-mob-a" href="/instituciones/#planes">Planes</a>
-
-    <details class="bvc-mob-acc">
-      <summary>Manuales y comunidad <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
-      <div class="bvc-mob-acc-body">
-        <a class="bvc-mob-a" href="/test-big-five-es/recursos">Manual Big Five (PDF, Excel y SPSS)</a>
-        <a class="bvc-mob-a" href="/test-phq-gad-es/recursos">Manual PHQ-9 / GAD-7 (PDF y R)</a>
-        <a class="bvc-mob-a" href="/test-orientacion-vocacional/recursos">Manual Vocacional (PDF, Word y Excel)</a>
-        <a class="bvc-mob-a" href="/test-burnout-cbi/recursos">Manual Burnout CBI-19 (15 archivos)</a>
-        <a class="bvc-mob-a" href="/burnout-laboral/meta-analisis-regema/">Meta-análisis REGEMA v1.5 (PRISMA)</a>
-        <a class="bvc-mob-a" href="/colaborar/">Auditar Excel y colaborar</a>
-        <a class="bvc-mob-a" href="/v/">Verificador de constancias (QR)</a>
-        <a class="bvc-mob-a" href="/impacto/">Impacto abierto</a>
-        <a class="bvc-mob-a" href="/nosotros/">Acerca de nosotros</a>
-        <a class="bvc-mob-a" href="/privacidad/">Privacidad</a>
-      </div>
-    </details>
-  </nav>
+  <nav class="bvc-mob-list" aria-label="Navegación móvil"></nav>
 </div>
 <div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
 <!-- BIVEC:HEADER:END --><main>
@@ -471,7 +425,7 @@
   <div class="cta-row">
     <a class="btn" href="#planes">Ver planes y precios ↓</a>
     <a class="btn btn-soft" href="#comparativa">Comparar beneficios</a>
-    <a class="btn btn-soft" href="../app/?mode=register">Entrar gratis a Mi cuenta</a>
+    <a class="btn btn-soft" href="../app/?mode=register" rel="nofollow">Entrar gratis a Mi cuenta</a>
   </div>
 
   <!-- BLOQUE 1: 3 NIVELES TRANSPARENTES -->
@@ -491,7 +445,7 @@
           <li>Excel listo para SPSS/Jamovi + PDF resumen del grupo + informes individuales uno por uno (<strong>+ ZIP de muestra de 5 gratis</strong>)</li>
           <li>Espacio para firmar y fechar al final del PDF, carpetas y cita APA 7</li>
         </ul>
-        <a class="btn btn-soft btn-sm" href="../app/?mode=register">Usar gratis ahora</a>
+        <a class="btn btn-soft btn-sm" href="../app/?mode=register" rel="nofollow">Usar gratis ahora</a>
       </article>
 
       <article class="tier-card featured">
@@ -745,7 +699,7 @@
       </details>
       <details class="faq-item">
         <summary>Política de facturación, cancelación y reembolso (14 días)</summary>
-        <p>Todos los precios se expresan en dólares estadounidenses (USD). El Pase de Estudio ($29) es un pago único sin renovación automática. BIVEC Pro Anual ($149/año) puede cancelarse en cualquier momento antes de su renovación. Ofrecemos reembolso completo dentro de los 14 días naturales posteriores a la compra si el servicio no cumple lo descrito escribiendo a somosbivec@gmail.com.</p>
+        <p>Todos los precios se expresan en dólares estadounidenses (USD). El Pase de Estudio ($29) es un pago único sin renovación automática. BIVEC Pro Anual ($149/año) puede cancelarse en cualquier momento antes de su renovación. Ofrecemos reembolso completo dentro de los 14 días naturales posteriores a la compra si el servicio no cumple lo descrito escribiendo a lab@somosbivec.com.</p>
       </details>
     </div>
   </section>
@@ -761,7 +715,7 @@
           <span class="bvc-brand-a">Open Lab</span>
         </a>
         <p>Psicometría abierta, validada y privada en español para 22 países (Latinoamérica, España y Estados Unidos).</p>
-        <a class="bvc-ftr-mail" href="mailto:somosbivec@gmail.com">somosbivec@gmail.com</a>
+        <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
       </div>
 
       <div class="bvc-ftr-col">
@@ -790,7 +744,7 @@
 
       <div class="bvc-ftr-col">
         <h4>Plataforma</h4>
-        <a href="/app/">Mi cuenta</a>
+        <a href="/app/" rel="nofollow">Mi cuenta</a>
         <a href="/herramientas/">17 calculadoras APA 7</a>
         <a href="/instituciones/#planes">Planes y capacidades</a>
         <a href="/colaborar/">Auditor Excel y colaborar</a>
@@ -840,7 +794,7 @@ function openProCheckout(tier) {
   const planName = tier === "pro_anual" ? "BIVEC Pro Anual ($149 USD/año)" : "Pase de Estudio ($29 USD pago único)";
   if (box) {
     box.style.display = "block";
-    box.innerHTML = `<strong>${planName}${est ? " · Estudio " + est.replace(/</g, "&lt;") : ""}</strong>: Escríbenos a <a href="mailto:somosbivec@gmail.com?subject=${encodeURIComponent("Activación " + planName + (est ? " (" + est + ")" : ""))}" style="color:var(--brand);font-weight:600;text-decoration:underline;">somosbivec@gmail.com</a> o inicia sesión en <a href="../app/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Mi cuenta</a>.`;
+    box.innerHTML = `<strong>${planName}${est ? " · Estudio " + est.replace(/</g, "&lt;") : ""}</strong>: Escríbenos a <a href="mailto:lab@somosbivec.com?subject=${encodeURIComponent("Activación " + planName + (est ? " (" + est + ")" : ""))}" style="color:var(--brand);font-weight:600;text-decoration:underline;">lab@somosbivec.com</a> o inicia sesión en <a href="../app/" style="color:var(--brand);font-weight:600;text-decoration:underline;" rel="nofollow">Mi cuenta</a>.`;
     box.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 }
@@ -875,7 +829,7 @@ function updateInstSimulator() {
   document.getElementById("simSavings").textContent = `Tarifa fija · sin cobro por persona`;
   const recEl = document.getElementById("simRec");
   const ctaHtml = n <= 200
-    ? ` <a href="../app/?mode=register" style="color:var(--brand);font-weight:700;text-decoration:underline;margin-left:0.35rem;">Empezar gratis →</a>`
+    ? ` <a href="../app/?mode=register" style="color:var(--brand);font-weight:700;text-decoration:underline;margin-left:0.35rem;" rel="nofollow">Empezar gratis →</a>`
     : (n <= 500
         ? ` <button type="button" onclick="openProCheckout('evento_pro')" style="border:none;background:none;padding:0;color:var(--brand);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;margin-left:0.35rem;">Activar Pase ($29) →</button>`
         : ` <button type="button" onclick="openProCheckout('pro_anual')" style="border:none;background:none;padding:0;color:var(--brand);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;margin-left:0.35rem;">Activar BIVEC Pro ($149/año) →</button>`);

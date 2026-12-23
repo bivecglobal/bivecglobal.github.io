@@ -44,8 +44,8 @@
           publisher: "BIVEC Open Lab",
           doi: "10.5281/zenodo.25072172",
           url: "https://somosbivec.com/test-big-five-es/",
-          html: "Imbaquingo Castro, J. A. (2026). <em>Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante</em> (Versión 1.3.0, pp. 1–39) [Manual técnico y aplicación web]. BIVEC Open Lab. https://doi.org/10.5281/zenodo.25072172",
-          plain: "Imbaquingo Castro, J. A. (2026). Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante (Versión 1.3.0, pp. 1-39) [Manual técnico y aplicación web]. BIVEC Open Lab. https://doi.org/10.5281/zenodo.25072172"
+          html: "Imbaquingo Castro, J. A. (2026). <em>Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante</em> (Versión 1.3.0, pp. 1–39) [Manual técnico y aplicación web]. BIVEC Open Lab. https://doi.org/10.5281/zenodo.25072172 (Aplicación web: https://somosbivec.com/test-big-five-es/)",
+          plain: "Imbaquingo Castro, J. A. (2026). Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante (Versión 1.3.0, pp. 1-39) [Manual técnico y aplicación web]. BIVEC Open Lab. https://doi.org/10.5281/zenodo.25072172 (Aplicación web: https://somosbivec.com/test-big-five-es/)"
         },
         {
           type: "JOUR",
@@ -87,8 +87,8 @@
           publisher: "BIVEC Open Lab",
           doi: "10.6084/m9.figshare.35444722",
           url: "https://somosbivec.com/phq-gad/",
-          html: "Imbaquingo Castro, J. A. (2026). <em>Escalas de Depresión y Ansiedad en Español (PHQ-9, PHQ-8, GAD-7 y PHQ-ADS): Manual Técnico, Baremos Hispanos (N = 275.908) y Seguimiento Longitudinal RCI/MCID</em> (Manual Técnico BIVEC-MT-02, Versión 1.0, pp. 1–37) [Manual técnico y aplicación web]. BIVEC Open Lab. https://doi.org/10.6084/m9.figshare.35444722",
-          plain: "Imbaquingo Castro, J. A. (2026). Escalas de Depresión y Ansiedad en Español (PHQ-9, PHQ-8, GAD-7 y PHQ-ADS): Manual Técnico, Baremos Hispanos (N = 275.908) y Seguimiento Longitudinal RCI/MCID (Manual Técnico BIVEC-MT-02, Versión 1.0, pp. 1-37) [Manual técnico y aplicación web]. BIVEC Open Lab. https://doi.org/10.6084/m9.figshare.35444722"
+          html: "Imbaquingo Castro, J. A. (2026). <em>Escalas de Depresión y Ansiedad en Español (PHQ-9, PHQ-8, GAD-7 y PHQ-ADS): Manual Técnico, Baremos Hispanos (N = 275.908) y Seguimiento Longitudinal RCI/MCID</em> (Manual Técnico BIVEC-MT-02, Versión 1.0, pp. 1–37) [Manual técnico y aplicación web]. BIVEC Open Lab. https://doi.org/10.6084/m9.figshare.35444722 (Aplicación web: https://somosbivec.com/phq-gad/)",
+          plain: "Imbaquingo Castro, J. A. (2026). Escalas de Depresión y Ansiedad en Español (PHQ-9, PHQ-8, GAD-7 y PHQ-ADS): Manual Técnico, Baremos Hispanos (N = 275.908) y Seguimiento Longitudinal RCI/MCID (Manual Técnico BIVEC-MT-02, Versión 1.0, pp. 1-37) [Manual técnico y aplicación web]. BIVEC Open Lab. https://doi.org/10.6084/m9.figshare.35444722 (Aplicación web: https://somosbivec.com/phq-gad/)"
         },
         {
           type: "JOUR",
@@ -141,7 +141,7 @@
       version: "2.0",
       year: 2026,
       doi: "10.6084/m9.figshare.35481298",
-      url: "https://doi.org/10.6084/m9.figshare.35481298",
+      url: "https://doi.org/10.6084/m9.figshare.35481298 (Aplicación web: https://somosbivec.com/orientacion-vocacional/)",
       instrumentName: "Perfil de Intereses Vocacionales de Holland en Español (O*NET® Mini Interest Profiler, 30 ítems)",
       instrumentHtml:
         "Para la evaluación de intereses vocacionales se aplicó el <em>O*NET® Mini Interest Profiler</em> en su versión oficial en español (Rounds et al., 2016), fundamentado en el modelo tipológico hexagonal de Holland (1997; dimensiones Realista, Investigativa, Artística, Social, Empresarial y Convencional), compuesto por 30 reactivos (5 por dimensión) en escala Likert de 5 puntos (0 = <em>me disgusta mucho</em> a 4 = <em>me gusta mucho</em>). La calificación determinística (rango 0–20 por escala), el mapeo ocupacional CINE-F/CIUO-08 y los controles de calidad de respuesta siguieron el protocolo abierto del manual técnico <code>BIVEC-MT-03 v2.0</code> (Imbaquingo Castro, 2026).",
@@ -167,9 +167,9 @@
           title: "Orientación Vocacional de Holland en Español (O*NET Mini-IP, 30 ítems RIASEC), Integración Big Five y Pasarela Ocupacional Hispana (Manual Técnico BIVEC-MT-03 v1.0)",
           publisher: "BIVEC Open Lab",
           doi: "10.6084/m9.figshare.35481298",
-          url: "https://doi.org/10.6084/m9.figshare.35481298",
-          html: "Imbaquingo Castro, J. A. (2026). <em>Orientación Vocacional de Holland en Español (O*NET® Mini-IP, 30 ítems RIASEC), Integración Big Five y Pasarela Ocupacional Hispana</em> (Manual Técnico BIVEC-MT-03, Versión 1.0) [Manual técnico y aplicación web]. BIVEC Open Lab. https://doi.org/10.6084/m9.figshare.35481298",
-          plain: "Imbaquingo Castro, J. A. (2026). Orientación Vocacional de Holland en Español (O*NET Mini-IP, 30 ítems RIASEC), Integración Big Five y Pasarela Ocupacional Hispana (Manual Técnico BIVEC-MT-03, Versión 1.0) [Manual técnico y aplicación web]. BIVEC Open Lab. https://doi.org/10.6084/m9.figshare.35481298"
+          url: "https://doi.org/10.6084/m9.figshare.35481298 (Aplicación web: https://somosbivec.com/orientacion-vocacional/)",
+          html: "Imbaquingo Castro, J. A. (2026). <em>Orientación Vocacional de Holland en Español (O*NET® Mini-IP, 30 ítems RIASEC), Integración Big Five y Pasarela Ocupacional Hispana</em> (Manual Técnico BIVEC-MT-03, Versión 1.0) [Manual técnico y aplicación web]. BIVEC Open Lab. https://doi.org/10.6084/m9.figshare.35481298 (Aplicación web: https://somosbivec.com/orientacion-vocacional/)",
+          plain: "Imbaquingo Castro, J. A. (2026). Orientación Vocacional de Holland en Español (O*NET Mini-IP, 30 ítems RIASEC), Integración Big Five y Pasarela Ocupacional Hispana (Manual Técnico BIVEC-MT-03, Versión 1.0) [Manual técnico y aplicación web]. BIVEC Open Lab. https://doi.org/10.6084/m9.figshare.35481298 (Aplicación web: https://somosbivec.com/orientacion-vocacional/)"
         },
         {
           type: "RPRT",
@@ -190,7 +190,7 @@
       version: "2.0",
       year: 2026,
       doi: "10.6084/m9.figshare.35481310",
-      url: "https://doi.org/10.6084/m9.figshare.35481310",
+      url: "https://doi.org/10.6084/m9.figshare.35481310 (Aplicación web: https://somosbivec.com/burnout-laboral/)",
       manualCode: "BIVEC-MT-04 v2.0",
       portalUrl: "https://somosbivec.com/burnout-laboral/",
       instrumentName: "Copenhagen Burnout Inventory en Español (CBI-19, 19 ítems)",
@@ -208,9 +208,9 @@
           title: "Copenhagen Burnout Inventory en Español (CBI-19): Manual Técnico, Meta-Análisis REGEMA de Generalización de Fiabilidad (21 Cohortes) y Kit Determinista (BIVEC-MT-04 v1.0)",
           publisher: "BIVEC Open Lab",
           doi: "10.6084/m9.figshare.35481310",
-          url: "https://doi.org/10.6084/m9.figshare.35481310",
-          html: "Imbaquingo Castro, J. A. (2026). <em>Copenhagen Burnout Inventory en Español (CBI-19): Manual Técnico, Meta-Análisis REGEMA de Generalización de Fiabilidad (21 Cohortes) y Kit Determinista</em> (Manual Técnico BIVEC-MT-04, Versión 1.0) [Manual técnico y conjunto de datos]. BIVEC Open Lab. https://doi.org/10.6084/m9.figshare.35481310",
-          plain: "Imbaquingo Castro, J. A. (2026). Copenhagen Burnout Inventory en Español (CBI-19): Manual Técnico, Meta-Análisis REGEMA de Generalización de Fiabilidad (21 Cohortes) y Kit Determinista (Manual Técnico BIVEC-MT-04, Versión 1.0) [Manual técnico y conjunto de datos]. BIVEC Open Lab. https://doi.org/10.6084/m9.figshare.35481310"
+          url: "https://doi.org/10.6084/m9.figshare.35481310 (Aplicación web: https://somosbivec.com/burnout-laboral/)",
+          html: "Imbaquingo Castro, J. A. (2026). <em>Copenhagen Burnout Inventory en Español (CBI-19): Manual Técnico, Meta-Análisis REGEMA de Generalización de Fiabilidad (21 Cohortes) y Kit Determinista</em> (Manual Técnico BIVEC-MT-04, Versión 1.0) [Manual técnico y conjunto de datos]. BIVEC Open Lab. https://doi.org/10.6084/m9.figshare.35481310 (Aplicación web: https://somosbivec.com/burnout-laboral/)",
+          plain: "Imbaquingo Castro, J. A. (2026). Copenhagen Burnout Inventory en Español (CBI-19): Manual Técnico, Meta-Análisis REGEMA de Generalización de Fiabilidad (21 Cohortes) y Kit Determinista (Manual Técnico BIVEC-MT-04, Versión 1.0) [Manual técnico y conjunto de datos]. BIVEC Open Lab. https://doi.org/10.6084/m9.figshare.35481310 (Aplicación web: https://somosbivec.com/burnout-laboral/)"
         },
         {
           type: "JOUR",
@@ -360,7 +360,7 @@
       return a.sortKey.localeCompare(b.sortKey);
     });
     var html = refs.map(function (r) {
-      var linked = String(r.html || "").replace(/(https:\/\/doi\.org\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer" style="color:#142B47;text-decoration:underline;">$1</a>');
+      var linked = String(r.html || "").replace(/(https:\/\/(?:doi\.org|somosbivec\.com)\/[^\s<)]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer" style="color:#142B47;text-decoration:underline;">$1</a>');
       return "<p class=\"bapa-ref\" style=\"padding-left:2em;text-indent:-2em;margin:0 0 0.65em;\">" + linked + "</p>";
     }).join("");
     var plain = refs.map(function (r) { return r.plain; }).join("\n\n");
