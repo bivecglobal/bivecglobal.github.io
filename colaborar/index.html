@@ -327,8 +327,8 @@
   @media (max-width:680px) { .audit-kpis { grid-template-columns:1fr 1fr; } }
 </style>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v6" />
-  <script src="/shared/bivec-chrome.js?v=20261223v6" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v7" />
+  <script src="/shared/bivec-chrome.js?v=20261223v7" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body>
@@ -2785,7 +2785,7 @@ async function openConstanciaPreview(rec, isSample) {
     card.querySelector("#bivecCertDlDocx").onclick = async () => {
       if (!window.BivecDocxApa7 || !window.BivecDocxApa7.downloadImageAnnexDocx) {
         try {
-          await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "/shared/bivec-docx-apa7.js?v=20261223v6"; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+          await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "/shared/bivec-docx-apa7.js?v=20261223v7"; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
         } catch (e) {}
       }
       if (window.BivecDocxApa7 && window.BivecDocxApa7.downloadImageAnnexDocx) {

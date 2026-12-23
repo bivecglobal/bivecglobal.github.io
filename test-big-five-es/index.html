@@ -954,11 +954,12 @@
   .btn-pro-zip:hover { border-color:var(--accent); background:#F1F5F9; color:var(--accent); }
   @media (max-width:640px) { input, select, textarea { font-size:16px !important; } }
 </style>
-  <script src="../shared/bivec-apa-citation.js?v=20261223v6" defer></script>
-  <script src="../shared/bivec-paywall.js?v=20261223v6" defer></script>
-  <script src="../shared/bivec-consent-legal.js?v=20261223v6" defer></script>
-  <script src="../shared/bivec-docx-apa7.js?v=20261223v6" defer></script>
-  <script src="../shared/bivec-local-roster.js?v=20261223v6" defer></script>
+  <script src="../shared/bivec-apa-citation.js?v=20261223v7" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261223v7" defer></script>
+  <script src="../shared/bivec-consent-legal.js?v=20261223v7" defer></script>
+  <script src="../shared/bivec-docx-apa7.js?v=20261223v7" defer></script>
+  <script src="../shared/bivec-local-roster.js?v=20261223v7" defer></script>
+  <script src="../shared/bivec-panel-partner.js?v=20261223v7" defer></script>
 </head>
 <body>
 <!-- NOTIFICACIÓN TOAST GLOBAL -->
@@ -1704,7 +1705,7 @@ async function ensurePdfLibs(needViewer) {
 }
 async function ensureBatteryZipLib() {
   if (!window.BivecBatteryZip) {
-    await loadScriptOnce("../shared/bivec-battery-zip.js?v=20261223v6");
+    await loadScriptOnce("../shared/bivec-battery-zip.js?v=20261223v7");
   }
 }
 async function ensureExcelLib() {
@@ -2987,14 +2988,6 @@ function score(nums, normKey) {
     const desc = buildDomainNarrative(d, band, facets);
     return { ...d, pd, pomp, t, icLow, icHigh, band, desc, facets };
   });
-  const scNow = score(answers, normKey);
-  if (scNow && scNow.domains) {
-    try {
-      const tMap = {};
-      scNow.domains.forEach(d => { tMap[d.code] = Math.round(d.t); });
-      localStorage.setItem("bivec:bfes_last_result", JSON.stringify({ t: tMap, ts: Date.now() }));
-    } catch (e) {}
-  }
   const rtSt = computeRtStats();
   const effSec = rtSt.activeSec || elapsedSec || 0;
   const speeding = (effSec > 0 && effSec < 180) || rtSt.fastPct >= 25 || rtSt.fastStreak >= 20;
@@ -3114,18 +3107,19 @@ function renderReport(useStd, opts = {}) {
       const bat = window._bfesProtoBattery;
       const pCode = bat.partner_code || bat.partner_study_code;
       const isStage2 = bat.role === "stage2";
-      const isPartnerVoc = bat.partner_instrument_id === "onet-mini-ip-es-1.0";
-      const pBaseDir = isPartnerVoc ? "../test-orientacion-vocacional/" : "../test-phq-gad-es/";
-      const pTitleLbl = isPartnerVoc ? "Orientación Vocacional" : "Depresión / Ansiedad";
+      const pMeta = window.BivecPanelPartner ? window.BivecPanelPartner.meta(bat.partner_instrument_id) : null;
+      const isPartnerClinical = Boolean(!pMeta || pMeta.family === "phq-gad");
+      const pBaseDir = pMeta ? (".." + pMeta.base) : (bat.partner_instrument_id === "onet-mini-ip-es-1.0" ? "../test-orientacion-vocacional/" : (bat.partner_instrument_id === "cbi-19-es-1.0" ? "../test-burnout-cbi/" : "../test-phq-gad-es/"));
+      const pTitleLbl = pMeta ? pMeta.short : (bat.partner_instrument_id === "onet-mini-ip-es-1.0" ? "Orientación Vocacional" : (bat.partner_instrument_id === "cbi-19-es-1.0" ? "Burnout CBI-19" : "Depresión / Ansiedad"));
       const partnerUrl = bat.partner_protocol_id
         ? `${pBaseDir}?panel=${encodeURIComponent(pCode)}&proto=${encodeURIComponent(bat.partner_protocol_id)}&tab=responses`
         : `${pBaseDir}?panel=${encodeURIComponent(pCode)}&tab=responses`;
-      const hasAlert = !isPartnerVoc && Boolean(bat.partner_item9_alert || Number(bat.partner_alert_n || 0) > 0);
+      const hasAlert = isPartnerClinical && Boolean(bat.partner_item9_alert || Number(bat.partner_alert_n || 0) > 0);
       return `
       <div id="repProtoTabsWrap" class="bat-stage-bar no-print">
         <span class="bat-stage-btn active"><span>${isStage2 ? "2" : "1"}. Big Five</span><span class="bat-stage-tag">Viendo</span></span>
         <a class="bat-stage-btn" href="${partnerUrl}"><span>${isStage2 ? "1" : "2"}. ${pTitleLbl}</span>${hasAlert ? `<span class="bat-alert-tag">⚠ Alerta Preg. 9</span>` : `<span class="bat-stage-tag">${bat.partner_protocol_id ? (isStage2 ? "Ver parte 1 ›" : "Ver parte 2 ›") : (/^IND-/i.test(PANEL_CODE || "") ? "Pendiente · Abrir ›" : "Abrir grupo ›")}</span>`}</a>
-        ${(bat.partner_protocol_id && !isPartnerVoc) ? `<button type="button" class="btn btn-soft btn-sm" style="margin-left:auto;min-height:34px;font-size:0.76rem;" onclick="downloadCombinedSinglePdfBf(this)">Descargar ambos en 1 PDF</button>` : ""}
+        ${(bat.partner_protocol_id && isPartnerClinical) ? `<button type="button" class="btn btn-soft btn-sm" style="margin-left:auto;min-height:34px;font-size:0.76rem;" onclick="downloadCombinedSinglePdfBf(this)">Descargar ambos en 1 PDF</button>` : ""}
         ${/^IND-/i.test(PANEL_CODE || "") ? `<button type="button" class="btn btn-ghost btn-sm" style="min-height:34px;font-size:0.76rem;" onclick="openPanelConsentAnexo()">Consentimiento</button>` : ""}
       </div>`;
     })() : ""}
@@ -3165,10 +3159,10 @@ function renderReport(useStd, opts = {}) {
       </div>
       ${(viewingFromPanel && _isIndPanel && !(window._bfesProtoBattery && (window._bfesProtoBattery.partner_code || window._bfesProtoBattery.partner_study_code))) ? `
       <div class="no-print" style="margin-top:0.75rem;padding-top:0.75rem;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:0.65rem;flex-wrap:wrap;">
-        <span style="font-size:0.78rem;color:var(--muted);">¿Quieres evaluar también <strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong> en esta persona?</span>
+        <span style="font-size:0.78rem;color:var(--muted);">¿Quieres aplicar también <strong>otro instrumento</strong> (Vocacional, PHQ/GAD o Burnout) a esta persona?</span>
         <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
           <button type="button" class="btn btn-ghost btn-sm" style="min-height:34px;font-size:0.77rem;" onclick="openPanelConsentAnexo()">Consentimiento informado</button>
-          <button type="button" class="btn btn-soft btn-sm" style="min-height:34px;font-size:0.77rem;" onclick="attachPhqToIndividualBf(this)">+ Agregar PHQ-9 / GAD-7 (Gratis)</button>
+          <button type="button" class="btn btn-soft btn-sm" style="min-height:34px;font-size:0.77rem;" onclick="attachPhqToIndividualBf(this)">+ Agregar otro test (Gratis)</button>
         </div>
       </div>` : ""}
     </div>
@@ -3702,14 +3696,6 @@ async function submitProtocolToDB(normKey, label, useStd) {
   const sig = `${resp120}|${STUDY_CODE || "OPEN"}|${submissionId}`;
   if (submittedSignature === sig) return null;
 
-  const scNow = score(answers, normKey);
-  if (scNow && scNow.domains) {
-    try {
-      const tMap = {};
-      scNow.domains.forEach(d => { tMap[d.code] = Math.round(d.t); });
-      localStorage.setItem("bivec:bfes_last_result", JSON.stringify({ t: tMap, ts: Date.now() }));
-    } catch (e) {}
-  }
   const rtSt = computeRtStats();
   const ageRaw = !useStd && document.getElementById("fAge") ? parseInt(document.getElementById("fAge").value, 10) : NaN;
   const ageYr = (!isNaN(ageRaw) && ageRaw >= 14 && ageRaw <= 99) ? ageRaw : null;
@@ -3822,15 +3808,7 @@ async function saveSelfToSuite(btn) {
     });
     const stData = await stRes.json().catch(() => ({}));
     if (!stRes.ok || !stData.code) throw new Error(stData.error || "No se pudo crear el registro en tu cuenta.");
-    const scNow = score(answers, normKey);
-  if (scNow && scNow.domains) {
-    try {
-      const tMap = {};
-      scNow.domains.forEach(d => { tMap[d.code] = Math.round(d.t); });
-      localStorage.setItem("bivec:bfes_last_result", JSON.stringify({ t: tMap, ts: Date.now() }));
-    } catch (e) {}
-  }
-  const rtSt = computeRtStats();
+    const rtSt = computeRtStats();
     const subRes = await fetch(`${API_BASE}/api/submit`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -4970,7 +4948,8 @@ async function loadEvaluatorPanel(opts) {
     const baseClean = cleanBasePath();
     const _batShare = data.battery || null;
     const _shareCode = (_batShare && _batShare.role === "stage2" && (_batShare.partner_code || _batShare.partner_study_code)) ? (_batShare.partner_code || _batShare.partner_study_code) : st.code;
-    const _shareBase = (_batShare && _batShare.role === "stage2" && /phq|gad/i.test(String(_batShare.partner_instrument_id || ""))) ? `${location.origin}/test-phq-gad-es/` : baseClean;
+    const _sharePM = (_batShare && _batShare.role === "stage2" && window.BivecPanelPartner) ? window.BivecPanelPartner.meta(_batShare.partner_instrument_id) : null;
+    const _shareBase = _sharePM ? `${location.origin}${_sharePM.base}` : ((_batShare && _batShare.role === "stage2" && /phq|gad/i.test(String(_batShare.partner_instrument_id || ""))) ? `${location.origin}/test-phq-gad-es/` : baseClean);
     const partUrl = isIndividual
       ? `${_shareBase}?estudio=${encodeURIComponent(_shareCode)}&pid=${encodeURIComponent(indPid)}`
       : `${_shareBase}?estudio=${encodeURIComponent(_shareCode)}`;
@@ -5030,9 +5009,10 @@ async function loadEvaluatorPanel(opts) {
       }
       const indBat = data.battery || null;
       const indPartnerCode = indBat ? (indBat.partner_code || indBat.partner_study_code || "") : "";
-      const indIsVoc = indBat && indBat.partner_instrument_id === "onet-mini-ip-es-1.0";
-      const indPBase = indIsVoc ? "../test-orientacion-vocacional/" : "../test-phq-gad-es/";
-      const indPLbl = indIsVoc ? "Orientación Vocacional" : "Depresión y Ansiedad";
+      const indPMeta = (indBat && window.BivecPanelPartner) ? window.BivecPanelPartner.meta(indBat.partner_instrument_id) : null;
+      const indPBase = indPMeta ? (".." + indPMeta.base) : (indBat && indBat.partner_instrument_id === "onet-mini-ip-es-1.0" ? "../test-orientacion-vocacional/" : (indBat && indBat.partner_instrument_id === "cbi-19-es-1.0" ? "../test-burnout-cbi/" : "../test-phq-gad-es/"));
+      const indPLbl = indPMeta ? indPMeta.short : (indBat && indBat.partner_instrument_id === "onet-mini-ip-es-1.0" ? "Orientación Vocacional" : (indBat && indBat.partner_instrument_id === "cbi-19-es-1.0" ? "Burnout CBI-19" : "Depresión y Ansiedad"));
+      const indPTag = indPMeta ? indPMeta.tag : (indBat && indBat.partner_instrument_id === "onet-mini-ip-es-1.0" ? "HOLLAND" : (indBat && indBat.partner_instrument_id === "cbi-19-es-1.0" ? "CBI-19" : "PHQ/GAD"));
       const waIndUrl = `https://wa.me/?text=${encodeURIComponent(`Hola, te comparto tu enlace para completar la evaluación ${indPartnerCode ? `Big Five + ${indPLbl}` : "Big Five (BF-ES)"}: ${partUrl}`)}`;
       const directIndUrl = `${partUrl}&directo=1`;
       const iPlaySvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>`;
@@ -5046,7 +5026,7 @@ async function loadEvaluatorPanel(opts) {
           <div style="width:100%;">
             <h2 class="rep-h1">${esc(st.title)}</h2>
             <div style="display:flex;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-top:0.45rem;">
-              <span class="inst-meta-pill">${indPartnerCode ? `2 tests unidos · BF-ES + ${indIsVoc ? "HOLLAND" : "PHQ/GAD"}` : "Big Five · BF-ES"}</span>
+              <span class="inst-meta-pill">${indPartnerCode ? `2 tests unidos · BF-ES + ${indPTag}` : "Big Five · BF-ES"}</span>
               ${statusPillHtml}
               <span style="font-size:0.8rem;color:${k.total_n > 0 ? "var(--ok)" : "var(--muted)"};font-weight:600;">${k.total_n > 0 ? "● Completada" : "Pendiente"}</span>
             </div>
@@ -5061,14 +5041,14 @@ async function loadEvaluatorPanel(opts) {
           </div>
           ${!indPartnerCode ? `
           <div style="margin-top:0.7rem;padding-top:0.7rem;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:0.55rem;flex-wrap:wrap;width:100%;">
-            <span style="font-size:0.78rem;color:var(--muted);">¿Aplicar también <strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong> a esta persona?</span>
+            <span style="font-size:0.78rem;color:var(--muted);">¿Aplicar también <strong>otro instrumento</strong> (Vocacional, PHQ/GAD o Burnout) a esta persona?</span>
             <button type="button" class="btn btn-soft btn-sm" style="min-height:34px;font-size:0.76rem;" onclick="attachPhqToIndividualBf(this)">+ Agregar otro test (Gratis)</button>
           </div>` : ""}
         </div>
         <div style="background:#fff;border:1px solid rgba(15,23,42,0.08);border-radius:13px;padding:1rem 1.15rem;font-size:0.83rem;color:var(--muted);line-height:1.5;box-shadow:0 1px 2px rgba(15,23,42,0.03), 0 4px 12px -2px rgba(15,23,42,0.03);">
           ${k.total_n > 0
             ? `<strong style="color:var(--ink);">Respuestas listas.</strong> Abre el informe para ver el PDF de 3 páginas, descargar el Excel o editar encabezado y firma.`
-            : (indPartnerCode ? `Este enlace ya une ambos tests seguidos: al terminar Big Five, la persona pasa directo a PHQ-9 / GAD-7 con el mismo código.` : `El informe PDF y el Excel se activan automáticamente en cuanto la persona termine.`)
+            : (indPartnerCode ? `Este enlace ya une ambos tests seguidos: al terminar Big Five, la persona pasa directo a ${esc(indPLbl)} con el mismo código.` : `El informe PDF y el Excel se activan automáticamente en cuanto la persona termine.`)
           }
         </div>
       `;
@@ -5088,13 +5068,14 @@ async function loadEvaluatorPanel(opts) {
     const batMatches = (bat && bat.matches && typeof bat.matches === "object") ? bat.matches : {};
     const batPartnerTotal = bat ? Number(bat.partner_total_n ?? bat.partner_n ?? 0) : 0;
     const batIsStage2 = bat?.role === "stage2";
-    const batIsVoc = bat && bat.partner_instrument_id === "onet-mini-ip-es-1.0";
-    const batPBase = batIsVoc ? "../test-orientacion-vocacional/" : "../test-phq-gad-es/";
-    const batPLbl = batIsVoc ? "Orientación Vocacional" : "Depresión / Ansiedad";
+    const batPMeta = (bat && window.BivecPanelPartner) ? window.BivecPanelPartner.meta(bat.partner_instrument_id) : null;
+    const batIsClinical = Boolean(!batPMeta || batPMeta.family === "phq-gad");
+    const batPBase = batPMeta ? (".." + batPMeta.base) : (bat && bat.partner_instrument_id === "onet-mini-ip-es-1.0" ? "../test-orientacion-vocacional/" : (bat && bat.partner_instrument_id === "cbi-19-es-1.0" ? "../test-burnout-cbi/" : "../test-phq-gad-es/"));
+    const batPLbl = batPMeta ? batPMeta.short : (bat && bat.partner_instrument_id === "onet-mini-ip-es-1.0" ? "Orientación Vocacional" : (bat && bat.partner_instrument_id === "cbi-19-es-1.0" ? "Burnout CBI-19" : "Depresión / Ansiedad"));
     const batSwitcherHtml = batPartnerCode
       ? `<div class="bat-stage-bar">
            <span class="bat-stage-btn active"><span>${batIsStage2 ? "2" : "1"}. Big Five</span><span class="bat-stage-tag">${k.total_n}</span></span>
-           <a class="bat-stage-btn" href="${batPBase}?panel=${encodeURIComponent(batPartnerCode)}"><span>${batIsStage2 ? "1" : "2"}. ${batPLbl}</span><span class="bat-stage-tag">${batPartnerTotal}</span>${(!batIsVoc && Number(bat.partner_alert_n || 0) > 0) ? `<span class="bat-alert-tag">⚠ ${bat.partner_alert_n} alerta Preg. 9</span>` : ""}</a>
+           <a class="bat-stage-btn" href="${batPBase}?panel=${encodeURIComponent(batPartnerCode)}"><span>${batIsStage2 ? "1" : "2"}. ${batPLbl}</span><span class="bat-stage-tag">${batPartnerTotal}</span>${(batIsClinical && Number(bat.partner_alert_n || 0) > 0) ? `<span class="bat-alert-tag">⚠ ${bat.partner_alert_n} alerta Preg. 9</span>` : ""}</a>
          </div>`
       : "";
     const isProPanel = isPanelPro(data);
@@ -5119,7 +5100,7 @@ async function loadEvaluatorPanel(opts) {
         const batDone = Boolean(partnerMatch);
         const batBadge = batPartnerCode
           ? (batDone
-              ? ` <a class="resp-bat-pill" style="text-decoration:none;" href="${batPBase}?panel=${encodeURIComponent(batPartnerCode)}&proto=${encodeURIComponent(partnerMatch.id)}&tab=responses" onclick="event.stopPropagation()">${batIsStage2 ? "Parte 1 ✓" : "Parte 2 ✓"}${(!batIsVoc && partnerMatch.item9) ? " · ⚠" : ""}</a>`
+              ? ` <a class="resp-bat-pill" style="text-decoration:none;" href="${batPBase}?panel=${encodeURIComponent(batPartnerCode)}&proto=${encodeURIComponent(partnerMatch.id)}&tab=responses" onclick="event.stopPropagation()">${batIsStage2 ? "Parte 1 ✓" : "Parte 2 ✓"}${(batIsClinical && partnerMatch.item9) ? " · ⚠" : ""}</a>`
               : ` <span style="font-size:0.71rem;color:var(--muted);">· ${batIsStage2 ? "Falta parte 1" : "Falta parte 2"}</span>`)
           : "";
         const qSearch = esc((`${rosterNm} ${r.participant_code || "Anónimo"} ${hReason}`).toLowerCase());
@@ -5826,6 +5807,29 @@ async function downloadGroupPDF(btn, mode) {
 
 async function attachPhqToIndividualBf(btn) {
   if (!PANEL_CODE || !PANEL_KEY) return;
+  if (window.BivecPanelPartner) {
+    const pid = (lastReportData?.label && lastReportData.label !== "Anónimo")
+      ? lastReportData.label
+      : PANEL_CODE.replace(/^IND-/i, "");
+    const stage1Done = Boolean(viewingFromPanel || (_panelLastData?.kpi?.total_n || 0) > 0);
+    window.BivecPanelPartner.openAttachModal({
+      currentInstrumentId: "bf-es-1.3",
+      studyCode: PANEL_CODE,
+      authToken: PANEL_KEY,
+      apiBase: API_BASE,
+      isCompleted: stage1Done,
+      participantCode: pid,
+      onToast: (m, isErr) => showToast(m, isErr),
+      onAttached: async (d) => {
+        await loadEvaluatorPanel({ silent: true });
+        if (window._bfesProtoBattery === null && viewingFromPanel) {
+          window._bfesProtoBattery = { role: "stage1", partner_code: d.next_study_code, partner_instrument_id: d.next_instrument_id, partner_protocol_id: null };
+        }
+        if (viewingFromPanel && currentProtoId) openParticipantReport(currentProtoId);
+      }
+    });
+    return;
+  }
   const orig = btn ? btn.innerHTML : "";
   if (btn) { btn.disabled = true; btn.textContent = "Vinculando PHQ-9 / GAD-7..."; }
   try {
@@ -6632,6 +6636,6 @@ if (PANEL_CODE) {
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
 </button>
 <script>(function(){var t=document.getElementById("bivecTopBtn");if(!t)return;function u(){t.classList.toggle("show",window.scrollY > 420 && !(document.getElementById("view-quiz") && document.getElementById("view-quiz").style.display === "block"));}window.addEventListener("scroll",u,{passive:true});})();</script>
-<script src="../shared/bivec-download.js?v=20261223v6" defer></script>
+<script src="../shared/bivec-download.js?v=20261223v7" defer></script>
 </body>
 </html>

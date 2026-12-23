@@ -97,6 +97,9 @@
     consentVer: "",
     panelKey: "",
     panelData: null,
+    panelMainTab: "summary",
+    panelSearch: "",
+    currentProtoId: 0,
     viewingPanelProto: false,
     savedSelfCode: "",
     groupPurpose: "educacion"
@@ -894,14 +897,18 @@
     var saveBtn = el("btnSaveSelfAcct");
     var retakeBtn = el("btnRetakeReport");
     var backBtn = el("repBackPanelBtn");
+    var repTopBar = el("vocRepTopBar");
+    var repIndAttach = el("vocRepIndAttachRow");
 
     if (state.viewingPanelProto) {
       if (saveBtn) saveBtn.style.display = "none";
       if (retakeBtn) retakeBtn.style.display = "none";
+      if (repTopBar) repTopBar.style.display = "flex";
+      var isInd = /^IND-/i.test(PANEL_CODE);
       if (backBtn) {
         backBtn.style.display = "inline-flex";
-        var isInd = /^IND-/i.test(PANEL_CODE);
         backBtn.textContent = isInd ? "← Mis evaluaciones" : "← Volver al panel grupal";
+        backBtn.href = isInd ? "../app/" : "#";
         backBtn.onclick = function (e) {
           if (!isInd) {
             e.preventDefault();
@@ -910,7 +917,13 @@
           }
         };
       }
+      if (repIndAttach) {
+        var hasPartnerBat = Boolean(state.panelData && state.panelData.battery && state.panelData.battery.partner_code);
+        repIndAttach.style.display = (isInd && !hasPartnerBat) ? "flex" : "none";
+      }
     } else {
+      if (repTopBar) repTopBar.style.display = "none";
+      if (repIndAttach) repIndAttach.style.display = "none";
       if (backBtn) backBtn.style.display = "none";
       if (retakeBtn) retakeBtn.style.display = STUDY_CODE ? "none" : "inline-flex";
       if (saveBtn) saveBtn.style.display = (STUDY_CODE || state.classroomMode || res.item_mode === "bivec_beta") ? "none" : "inline-flex";
@@ -1731,39 +1744,137 @@
   }
 
   // =========================================================================
-  // ?panel=CODE EVALUATOR PANEL (1-ON-1 & GROUP, CONNECTED TO /app/)
+  // ?panel=CODE EVALUATOR PANEL (1:1 PARITY WITH BIG FIVE & PHQ/GAD)
   // =========================================================================
   function partnerBaseFor(instId) {
+    if (window.BivecPanelPartner) return window.BivecPanelPartner.meta(instId).base;
     if (instId === "bf-es-1.3") return "/test-big-five-es/";
     if (instId === "onet-mini-ip-es-1.0") return "/test-orientacion-vocacional/";
     if (instId === "cbi-19-es-1.0") return "/test-burnout-cbi/";
     return "/test-phq-gad-es/";
   }
   function partnerLabelFor(instId) {
-    if (instId === "bf-es-1.3") return "Big Five (Personalidad)";
+    if (window.BivecPanelPartner) return window.BivecPanelPartner.meta(instId).short;
+    if (instId === "bf-es-1.3") return "Big Five";
     if (instId === "onet-mini-ip-es-1.0") return "Orientación Vocacional";
-    if (instId === "cbi-19-es-1.0") return "Burnout Laboral (CBI-19)";
-    return "PHQ-9 / GAD-7";
+    if (instId === "cbi-19-es-1.0") return "Burnout CBI-19";
+    return "Depresión / Ansiedad";
+  }
+  function partnerTagFor(instId) {
+    if (window.BivecPanelPartner) return window.BivecPanelPartner.meta(instId).tag;
+    if (instId === "bf-es-1.3") return "BF-ES";
+    if (instId === "cbi-19-es-1.0") return "CBI-19";
+    return "PHQ/GAD";
+  }
+  function isVocPanelPro(data) {
+    var d = data || state.panelData || {};
+    var st = d.study || {};
+    var ws = d.workspace_defaults || {};
+    var ent = d.entitlements || {};
+    return Boolean(ent.custom_logo || ent.zip_bulk || st.tier === "pro" || st.tier === "study_pass" || ws.plan === "pro");
+  }
+  function openVocPaywall(trigger) {
+    if (!window.BivecPaywall || typeof window.BivecPaywall.open !== "function") {
+      showToast("Cargando opciones de ampliación...", true);
+      return;
+    }
+    var d = state.panelData || {};
+    var st = d.study || {};
+    var k = d.kpi || {};
+    var ws = d.workspace_defaults || {};
+    var bc = d.billing_context || {};
+    var tok = state.panelKey || getSessionToken() || "";
+    window.BivecPaywall.open({
+      trigger: trigger || "study_cap",
+      studyCode: PANEL_CODE || st.code || "",
+      studyTitle: st.title || "",
+      totalN: Number(k.total_n || 0),
+      maxRows: Number(st.max_export_rows || 200),
+      workspaceId: bc.workspace_id || st.workspace_id || "",
+      workspaceName: bc.workspace_name || ws.clinic || "Mi espacio",
+      workspacePlan: ws.plan || (isVocPanelPro(d) ? "pro" : "free"),
+      userEmail: bc.email || bc.user_email || "",
+      authToken: tok,
+      onUnlocked: function () {
+        try { sessionStorage.removeItem("bivec:me_cache_v1"); } catch (e) {}
+        loadEvaluatorPanel({ silent: true, userTriggered: true });
+      }
+    });
+  }
+  function openAttachPartner() {
+    if (!PANEL_CODE || !window.BivecPanelPartner) return;
+    var d = state.panelData || {};
+    var k = d.kpi || {};
+    var tok = state.panelKey || getSessionToken() || "";
+    var isIndNow = /^IND-/i.test(PANEL_CODE);
+    var pid = (el("vocAliasInp")?.value || "").trim() || PANEL_CODE.replace(/^IND-/i, "");
+    window.BivecPanelPartner.openAttachModal({
+      currentInstrumentId: "onet-mini-ip-es-1.0",
+      studyCode: PANEL_CODE,
+      authToken: tok,
+      apiBase: API_BASE,
+      isCompleted: Boolean(isIndNow && (state.viewingPanelProto || (k.total_n || 0) > 0)),
+      isGroup: !isIndNow,
+      isPro: isVocPanelPro(d),
+      onProRequired: function () { openVocPaywall("study_cap"); },
+      participantCode: pid,
+      onToast: showToast,
+      onAttached: function () {
+        loadEvaluatorPanel({ silent: true });
+        if (state.viewingPanelProto && state.currentProtoId) openPanelProtocol(state.currentProtoId);
+      }
+    });
+  }
+  function openConsentAnexo() {
+    var d = state.panelData || {};
+    var st = d.study || {};
+    var kpi = d.kpi || {};
+    if (window.BivecConsent && window.BivecConsent.openAnexoModal) {
+      window.BivecConsent.openAnexoModal({
+        study: st, consentAudit: d.consent_audit || {}, kpi: kpi, battery: d.battery || null,
+        clinic: st.institution || "", evaluator: st.report_evaluator || "",
+        totalN: kpi.total_n || 0, validN: kpi.valid_n || 0
+      });
+    }
+  }
+  function refreshCurrentReport(btn) {
+    if (!state.currentProtoId) return;
+    if (btn) btn.classList.add("spinning");
+    openPanelProtocol(state.currentProtoId);
+    showToast("Informe actualizado");
+    if (btn) setTimeout(function () { btn.classList.remove("spinning"); }, 560);
+  }
+  function renderVocPanelSkeleton() {
+    return '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.9rem;">'
+      + '<div class="skel" style="width:130px;height:22px;"></div>'
+      + '<div style="display:flex;gap:0.4rem;"><div class="skel" style="width:38px;height:38px;"></div><div class="skel" style="width:38px;height:38px;"></div></div></div>'
+      + '<div class="rep-banner"><div style="width:100%;"><div class="skel" style="width:62%;height:26px;margin-bottom:0.6rem;"></div>'
+      + '<div class="skel" style="width:42%;height:22px;margin-bottom:0.85rem;"></div>'
+      + '<div style="display:flex;gap:0.5rem;"><div class="skel" style="flex:1;height:44px;"></div><div class="skel" style="flex:1;height:44px;"></div></div></div></div>';
   }
 
-  function loadEvaluatorPanel() {
-    if (el("studyBadge")) {
-      el("studyBadge").style.display = "inline-flex";
-      el("studyBadge").textContent = PANEL_CODE;
-    }
+  function loadEvaluatorPanel(opts) {
+    opts = opts || {};
+    if (el("studyBadge")) el("studyBadge").style.display = "none";
+    var hBrand = el("headerBrandLink");
+    var hasTok = Boolean(getSessionToken());
+    if (hBrand) hBrand.href = hasTok ? "../app/" : "../";
     var panelSec = el("view-panel");
-    showView("view-panel");
-    panelSec.innerHTML = '<div class="rep-card"><p style="margin:0;color:var(--muted);">Cargando panel del evaluador...</p></div>';
+    if (!opts.silent) {
+      showView("view-panel");
+      panelSec.innerHTML = renderVocPanelSkeleton();
+    }
 
     var headers = resolveAdminHeaders(PANEL_CODE);
-    fetch(API_BASE + "/api/studies/" + encodeURIComponent(PANEL_CODE) + "/summary", { headers: headers })
+    fetch(API_BASE + "/api/studies/" + encodeURIComponent(PANEL_CODE) + "/summary", { headers: headers, cache: "no-store" })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (res) {
         if (!res.ok || !res.d.ok) {
-          panelSec.innerHTML = '<div class="rep-card" style="border-left:4px solid #991B1B;">'
-            + '<h3 style="margin:0 0 0.4rem;">Acceso restringido a este panel</h3>'
-            + '<p style="font-size:0.86rem;color:var(--muted);margin:0 0 0.9rem;">' + esc(res.d?.error || "Inicia sesión en Mi cuenta o abre el enlace privado con tu llave (#key=...).") + '</p>'
-            + '<div class="btn-row"><a class="btn btn-sm" href="../app/">Iniciar sesión en Mi cuenta →</a><a class="btn btn-ghost btn-sm" href="./">Ir al test público</a></div></div>';
+          showView("view-panel");
+          panelSec.innerHTML = '<div class="rep-banner"><div style="width:100%;">'
+            + '<h2 class="rep-h1">Acceso restringido a este panel</h2>'
+            + '<p class="rep-sub">' + esc(res.d?.error || "Inicia sesión en Mi cuenta o abre el enlace privado con tu llave (#key=...).") + '</p>'
+            + '<div class="btn-row"><a class="btn btn-sm" href="../app/">Iniciar sesión en Mi cuenta →</a><a class="btn btn-ghost btn-sm" href="./">Ir al test público</a></div></div></div>';
           return;
         }
         state.panelData = res.d;
@@ -1773,20 +1884,26 @@
         if (el("vocOrgNameInp") && (st.institution || wsDef.clinic)) el("vocOrgNameInp").value = st.institution || wsDef.clinic || "";
         if (el("vocCounselorInp") && (st.report_evaluator || wsDef.evaluator)) el("vocCounselorInp").value = st.report_evaluator || wsDef.evaluator || "";
 
+        if (opts.userTriggered) showToast("Actualizado");
         var isInd = /^IND-/i.test(st.code);
         var recent = res.d.recent || [];
-        if (URL_PROTO > 0 && recent.some(function (r) { return Number(r.id) === URL_PROTO; })) {
+        if (URL_PROTO > 0 && !state._urlProtoOpened && recent.some(function (r) { return Number(r.id) === URL_PROTO; })) {
+          state._urlProtoOpened = true;
           openPanelProtocol(URL_PROTO);
           return;
         }
-        if (isInd && recent.length > 0) {
+        if (isInd && recent.length > 0 && !opts.silent && !state._indAutoOpened) {
+          state._indAutoOpened = true;
           openPanelProtocol(recent[0].id);
           return;
         }
-        renderPanelDashboard();
+        if (!(opts.silent && state.viewingPanelProto)) renderPanelDashboard();
       })
       .catch(function () {
-        panelSec.innerHTML = '<div class="rep-card"><h3>Sin conexión</h3><p style="font-size:0.85rem;color:var(--muted);">No se pudo conectar con api.somosbivec.com. Recarga la página.</p></div>';
+        if (!opts.silent) {
+          showView("view-panel");
+          panelSec.innerHTML = '<div class="rep-banner"><div><h2 class="rep-h1">Sin conexión</h2><p class="rep-sub">No se pudo conectar con api.somosbivec.com. Recarga la página.</p></div></div>';
+        }
       });
   }
 
@@ -1801,85 +1918,122 @@
     var bat = d.battery || null;
     var isInd = /^IND-/i.test(st.code);
     var hasTok = Boolean(getSessionToken());
+    var isPro = isVocPanelPro(d);
     var pid = isInd ? st.code.replace(/^IND-/i, "") : "";
-    var base = location.origin + "/test-orientacion-vocacional/";
-    var partUrl = base + "?estudio=" + encodeURIComponent(st.code) + (pid ? ("&pid=" + encodeURIComponent(pid)) : "");
+    var shareCode = (bat && bat.role === "stage2" && bat.partner_code) ? bat.partner_code : st.code;
+    var shareBase = (bat && bat.role === "stage2" && bat.partner_instrument_id)
+      ? (location.origin + partnerBaseFor(bat.partner_instrument_id))
+      : (location.origin + "/test-orientacion-vocacional/");
+    var partUrl = shareBase + "?estudio=" + encodeURIComponent(shareCode) + (pid ? ("&pid=" + encodeURIComponent(pid)) : "");
     var directUrl = partUrl + "&directo=1";
-    var waUrl = "https://wa.me/?text=" + encodeURIComponent("Hola, te comparto el enlace para completar la evaluación de Orientación Vocacional (3 a 4 min): " + partUrl);
+    var waUrl = "https://wa.me/?text=" + encodeURIComponent("Hola, te comparto el enlace para completar la evaluación " + (bat && bat.partner_code ? ("Orientación Vocacional + " + partnerLabelFor(bat.partner_instrument_id)) : "de Orientación Vocacional (Holland · 3 a 4 min)") + ": " + partUrl);
+
+    var refreshSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>';
+    var gearSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
+    var iPlaySvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>';
+    var iSendSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>';
+    var iCopySvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+    var iDocSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>';
+    var iXlsSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>';
+    var iLockSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
 
     var topBar =
       '<div class="panel-top-bar">'
       + (hasTok
           ? '<a class="panel-back-link" href="../app/">← Mis evaluaciones</a>'
-          : '<a class="btn btn-sm" href="../app/?mode=register&claim=' + encodeURIComponent(st.code) + (state.panelKey ? ('#key=' + encodeURIComponent(state.panelKey)) : '') + '">Guardar este panel en Mi cuenta</a>')
+          : '<a class="btn btn-sm" style="min-height:36px;" href="../app/?mode=register&claim=' + encodeURIComponent(st.code) + (state.panelKey ? ('#key=' + encodeURIComponent(state.panelKey)) : '') + '">Guardar en mi cuenta</a>')
       + '<div class="panel-top-icons">'
-      + '<button type="button" class="status-switch' + (st.is_open ? ' is-open' : '') + '" id="vocToggleOpenBtn"><span class="ss-dot"></span><span>' + (st.is_open ? 'Abierto' : 'Cerrado') + '</span><span class="ss-track"><span class="ss-thumb"></span></span></button>'
-      + '<button type="button" class="icon-sq-btn" id="vocPanelSettingsBtn" title="Configuración del estudio" aria-label="Configuración del estudio"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>'
-      + '<button type="button" class="icon-sq-btn" id="vocRefreshPanelBtn" title="Actualizar" aria-label="Actualizar">↻</button>'
+      + '<button type="button" class="icon-sq-btn" id="vocRefreshPanelBtn" title="Actualizar respuestas" aria-label="Actualizar respuestas">' + refreshSvg + '</button>'
+      + '<button type="button" class="icon-sq-btn" id="vocPanelSettingsBtn" title="Ajustes de evaluación" aria-label="Ajustes de evaluación">' + gearSvg + '</button>'
       + '</div></div>';
+
+    var statusPillHtml =
+      '<button type="button" class="status-switch' + (st.is_open ? ' is-open' : '') + '" id="vocToggleOpenBtn" role="switch" aria-checked="' + (st.is_open ? 'true' : 'false') + '">'
+      + '<span class="ss-dot"></span><span class="ss-lbl">' + (st.is_open ? 'Enlace activo' : 'Enlace cerrado') + '</span>'
+      + '<span class="ss-track" aria-hidden="true"><span class="ss-thumb"></span></span></button>';
 
     var batBar = "";
     if (bat && bat.partner_code) {
       var pHref = partnerBaseFor(bat.partner_instrument_id) + "?panel=" + encodeURIComponent(bat.partner_code);
       batBar = '<div class="bat-stage-bar">'
-        + '<span class="bat-stage-btn active">' + (bat.role === "stage2" ? "2" : "1") + '. Orientación Vocacional <span class="bat-stage-tag">' + (kpi.total_n || 0) + '</span></span>'
-        + '<a class="bat-stage-btn" href="' + esc(pHref) + '">' + (bat.role === "stage2" ? "1" : "2") + '. ' + esc(partnerLabelFor(bat.partner_instrument_id)) + ' <span class="bat-stage-tag">' + (bat.partner_total_n || 0) + '</span> →</a>'
+        + '<span class="bat-stage-btn active"><span>' + (bat.role === "stage2" ? "2" : "1") + '. Orientación Vocacional</span><span class="bat-stage-tag">' + (kpi.total_n || 0) + '</span></span>'
+        + '<a class="bat-stage-btn" href="' + esc(pHref) + '"><span>' + (bat.role === "stage2" ? "1" : "2") + '. ' + esc(partnerLabelFor(bat.partner_instrument_id)) + '</span><span class="bat-stage-tag">' + (bat.partner_total_n || 0) + '</span></a>'
         + '</div>';
     }
 
+    var recent = d.recent || [];
+    var firstProtoId = recent.length ? recent[0].id : null;
+    var totalN = Number(kpi.total_n || 0);
+    var validN = Number(kpi.valid_n || 0);
+    var flaggedN = Number(kpi.flagged_n || 0);
+
+    // 1. VISTA DEDICADA PARA EVALUACIÓN INDIVIDUAL (IDÉNTICA 1:1 A BIG FIVE)
     if (isInd) {
+      var indMetaTxt = (bat && bat.partner_code)
+        ? ('2 tests unidos · HOLLAND + ' + partnerTagFor(bat.partner_instrument_id))
+        : 'Orientación Vocacional · Holland';
       panelSec.innerHTML = topBar + batBar
-        + '<div class="rep-card">'
-        + '<span class="inst-meta-pill" style="margin-bottom:0.55rem;">Evaluación individual · Esperando respuesta</span>'
-        + '<h2 style="margin:0 0 0.35rem;font-size:1.3rem;">' + esc(st.title || st.code) + '</h2>'
-        + '<p style="margin:0 0 1rem;font-size:0.86rem;color:var(--muted);line-height:1.55;">Cuando la persona complete las 30 actividades, aquí se abrirá automáticamente su perfil hexagonal, las carreras en 22 países y su <strong>Informe Word (.docx) editable con gráficos</strong>.</p>'
-        + '<div class="link-strip"><div class="link-strip-txt">Enlace para el evaluado<span class="link-strip-sub">' + esc(partUrl) + '</span></div>'
-        + '<div class="link-strip-acts"><button type="button" class="btn btn-soft btn-sm" id="vocPanelCopyBtn">Copiar enlace</button><a class="btn btn-sm" href="' + esc(waUrl) + '" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></div>'
-        + '<div class="btn-row">'
-        + '<a class="btn btn-sm" href="' + esc(directUrl) + '">Aplicar aquí ahora →</a>'
-        + (!bat ? '<button type="button" class="btn btn-soft btn-sm" id="vocAttachBfBtn">+ Agregar Big Five en el mismo enlace (Gratis)</button>' : '')
-        + '</div></div>';
+        + '<div class="rep-banner">'
+        + '<div style="width:100%;">'
+        + '<h2 class="rep-h1">' + esc(st.title || st.code) + '</h2>'
+        + '<div style="display:flex;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-top:0.45rem;">'
+        + '<span class="inst-meta-pill">' + esc(indMetaTxt) + '</span>'
+        + statusPillHtml
+        + '<span style="font-size:0.8rem;color:' + (totalN > 0 ? 'var(--ok)' : 'var(--muted)') + ';font-weight:600;">' + (totalN > 0 ? '● Completada' : 'Pendiente') + '</span>'
+        + '</div></div>'
+        + '<div class="panel-actions">'
+        + (totalN > 0 && firstProtoId
+            ? '<button type="button" class="btn btn-primary-act" id="vocOpenIndRepBtn">' + iDocSvg + '<span>Abrir informe (Word y carreras)</span></button>'
+            : '<a class="btn btn-primary-act" href="' + esc(directUrl) + '">' + iPlaySvg + '<span>Aplicar aquí</span></a>'
+              + '<a class="btn btn-soft btn-sec-act" href="' + esc(waUrl) + '" target="_blank" rel="noopener noreferrer">' + iSendSvg + '<span>WhatsApp</span></a>'
+              + '<button type="button" class="btn btn-ghost btn-sec-act" id="vocPanelCopyBtn">' + iCopySvg + '<span>Copiar enlace</span></button>')
+        + '</div>'
+        + (!bat
+            ? '<div style="margin-top:0.7rem;padding-top:0.7rem;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:0.55rem;flex-wrap:wrap;width:100%;">'
+              + '<span style="font-size:0.78rem;color:var(--muted);">¿Aplicar también <strong>otro instrumento</strong> (Big Five, PHQ/GAD o Burnout) a esta persona?</span>'
+              + '<button type="button" class="btn btn-soft btn-sm" style="min-height:34px;font-size:0.76rem;" id="vocAttachPartnerBtn">+ Agregar otro test (Gratis)</button>'
+              + '</div>'
+            : '')
+        + '</div>'
+        + '<div style="background:#fff;border:1px solid rgba(15,23,42,0.08);border-radius:13px;padding:1rem 1.15rem;font-size:0.83rem;color:var(--muted);line-height:1.5;box-shadow:0 1px 2px rgba(15,23,42,0.03), 0 4px 12px -2px rgba(15,23,42,0.03);">'
+        + (totalN > 0
+            ? '<strong style="color:var(--ink);">Respuestas listas.</strong> Abre el informe para ver el perfil hexagonal, las carreras en 22 países y descargar el Word editable con gráficos.'
+            : (bat && bat.partner_code
+                ? ('Este enlace ya une ambos tests seguidos: al terminar, la persona pasa directo a ' + esc(partnerLabelFor(bat.partner_instrument_id)) + ' con el mismo código.')
+                : 'El perfil hexagonal, las carreras en 22 países y el informe Word (.docx) se activan automáticamente en cuanto la persona termine.'))
+        + '</div>';
       wirePanelButtons(partUrl, st);
+      el("vocOpenIndRepBtn")?.addEventListener("click", function () { openPanelProtocol(firstProtoId); });
       return;
     }
 
+    // 2. VISTA GRUPAL MINIMALISTA (IDÉNTICA 1:1 A BIG FIVE)
     var means = kpi.means_riasec || { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };
     var areaNames = { R: "Realista", I: "Investigativo", A: "Artístico", S: "Social", E: "Empresarial", C: "Convencional" };
-    var groupBars = (kpi.valid_n > 0)
-      ? '<div class="rep-card"><div class="card-kicker"><strong>Promedio grupal por área de Holland</strong><span>n válido = ' + (kpi.valid_n || 0) + ' (escala 0 a 20)</span></div>'
-        + RIASEC_ORDER.map(function (k) {
-            var mv = Number(means[k] || 0);
-            var pct = Math.round((mv / 20) * 100);
-            return '<div class="dom-row" style="margin-bottom:0.65rem;"><div class="dom-head"><span class="dom-name">' + k + ' · ' + areaNames[k] + '</span><span class="dom-nums"><strong>' + mv.toFixed(1) + ' / 20</strong></span></div><div class="bar-bg"><div class="bar-fg" style="width:' + pct + '%"></div></div></div>';
-          }).join("")
-        + '</div>'
-      : '';
-
-    var recent = d.recent || [];
     var batMatches = (bat && bat.matches) ? bat.matches : {};
-  function rankCodesWithTieBreak(sc) {
-    var primary = RIASEC_ORDER.slice().sort(function (a, b) {
-      return sc[b] - sc[a] || RIASEC_ORDER.indexOf(a) - RIASEC_ORDER.indexOf(b);
-    })[0];
-    var tbMap = (state.ipData && state.ipData.scoring_rule && state.ipData.scoring_rule.tie_break_order) || {
-      R:["C","I","E","A","S"], I:["R","A","C","S","E"], A:["I","S","R","E","C"],
-      S:["A","E","I","C","R"], E:["S","C","A","R","I"], C:["E","R","S","I","A"]
-    };
-    var tb = tbMap[primary] || RIASEC_ORDER;
-    return [primary].concat(
-      RIASEC_ORDER.filter(function (k) { return k !== primary; }).sort(function (a, b) {
-        return sc[b] - sc[a] || tb.indexOf(a) - tb.indexOf(b);
-      })
-    );
-  }
-  function computeCode3WithTieBreak(sc) {
-    var vals = RIASEC_ORDER.map(function (k) { return sc[k]; });
-    var spread = Math.max.apply(null, vals) - Math.min.apply(null, vals);
-    if (spread <= 2) return "INDIF.";
-    return rankCodesWithTieBreak(sc).slice(0, 3).join("");
-  }
 
-    // Compute DECE Triage & Longitudinal T1->T2 across server group records
+    function rankCodesWithTieBreak(sc) {
+      var primary = RIASEC_ORDER.slice().sort(function (a, b) {
+        return sc[b] - sc[a] || RIASEC_ORDER.indexOf(a) - RIASEC_ORDER.indexOf(b);
+      })[0];
+      var tbMap = (state.ipData && state.ipData.scoring_rule && state.ipData.scoring_rule.tie_break_order) || {
+        R:["C","I","E","A","S"], I:["R","A","C","S","E"], A:["I","S","R","E","C"],
+        S:["A","E","I","C","R"], E:["S","C","A","R","I"], C:["E","R","S","I","A"]
+      };
+      var tb = tbMap[primary] || RIASEC_ORDER;
+      return [primary].concat(
+        RIASEC_ORDER.filter(function (k) { return k !== primary; }).sort(function (a, b) {
+          return sc[b] - sc[a] || tb.indexOf(a) - tb.indexOf(b);
+        })
+      );
+    }
+    function computeCode3WithTieBreak(sc) {
+      var vals = RIASEC_ORDER.map(function (k) { return sc[k]; });
+      var spread = Math.max.apply(null, vals) - Math.min.apply(null, vals);
+      if (spread <= 2) return "INDIF.";
+      return rankCodesWithTieBreak(sc).slice(0, 3).join("");
+    }
+
     var panelEnrichedRows = recent.map(function (r) {
       var sj = null;
       if (r.scores_json) { try { sj = typeof r.scores_json === "string" ? JSON.parse(r.scores_json) : r.scores_json; } catch (e) {} }
@@ -1902,55 +2056,64 @@
 
     var triCounts = { ALL: panelEnrichedRows.length, ROJO: 0, AMARILLO: 0, VERDE: 0 };
     panelEnrichedRows.forEach(function (x) { if (triCounts[x.tri.level] != null) triCounts[x.tri.level]++; });
+    var qNorm = (state.panelSearch || "").trim().toLowerCase();
     var filteredPanelRows = panelEnrichedRows.filter(function (x) {
-      return state.panelTriageFilter === "ALL" || x.tri.level === state.panelTriageFilter;
+      var okTri = state.panelTriageFilter === "ALL" || x.tri.level === state.panelTriageFilter;
+      if (!okTri) return false;
+      if (!qNorm) return true;
+      var pidTxt = (x.raw.participant_code || "anónimo").toLowerCase();
+      var rNm = (window.BivecLocalRoster ? window.BivecLocalRoster.getName(x.raw.participant_code || "") : "").toLowerCase();
+      return (pidTxt + " " + rNm + " " + x.code3.toLowerCase()).indexOf(qNorm) !== -1;
     });
 
-    var panelTriageBar = panelEnrichedRows.length
-      ? '<div class="rep-card" style="padding:0.9rem 1.05rem;">'
-        + '<div class="card-kicker" style="margin-bottom:0.55rem;"><strong>Triaje DECE de la cohorte (prioridad de entrevista)</strong><span>Filtra por nivel de atención</span></div>'
-        + '<div class="pill-group">'
-        + '<button type="button" class="pill-btn voc-ptri-btn' + (state.panelTriageFilter === "ALL" ? " active" : "") + '" data-tri="ALL">Todos (' + triCounts.ALL + ')</button>'
-        + '<button type="button" class="pill-btn voc-ptri-btn' + (state.panelTriageFilter === "ROJO" ? " active" : "") + '" data-tri="ROJO">● Rojo (' + triCounts.ROJO + ')</button>'
-        + '<button type="button" class="pill-btn voc-ptri-btn' + (state.panelTriageFilter === "AMARILLO" ? " active" : "") + '" data-tri="AMARILLO">◐ Amarillo (' + triCounts.AMARILLO + ')</button>'
-        + '<button type="button" class="pill-btn voc-ptri-btn' + (state.panelTriageFilter === "VERDE" ? " active" : "") + '" data-tri="VERDE">○ Verde (' + triCounts.VERDE + ')</button>'
-        + '</div></div>'
-      : '';
+    var snapHtml = totalN > 0
+      ? '<div class="snap-card">'
+        + '<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0.35rem;margin-bottom:0.85rem;">'
+        + '<strong style="font-size:0.9rem;color:var(--ink);">Perfil del grupo (6 áreas de Holland)</strong>'
+        + '<span style="font-size:0.75rem;color:var(--muted);">n válido = ' + validN + ' · escala 0 a 20</span></div>'
+        + RIASEC_ORDER.map(function (k) {
+            var mv = Number(means[k] || 0);
+            var pct = Math.max(2, Math.min(100, Math.round((mv / 20) * 100)));
+            return '<div class="snap-row">'
+              + '<div class="snap-head"><strong>' + k + ' · ' + areaNames[k] + '</strong><span style="font-variant-numeric:tabular-nums;"><strong style="color:var(--accent);">' + mv.toFixed(1).replace(".", ",") + '</strong> <span style="color:var(--muted);">/ 20</span></span></div>'
+              + '<div class="bar-bg"><div class="bar-fg" style="width:' + pct + '%;"></div></div></div>';
+          }).join("")
+        + '</div>'
+      : '<div class="snap-card" style="text-align:center;color:var(--muted);padding:1.6rem 1rem;font-size:0.85rem;">Cuando llegue la primera respuesta, verás aquí el perfil gráfico del grupo y podrás descargar el informe Word y Excel.</div>';
 
     var panelLongHtml = "";
     if (window.BivecVocV2 && panelEnrichedRows.length >= 2) {
       var longInput = panelEnrichedRows.slice().reverse().filter(function (x) { return (x.raw.participant_code || "").trim(); }).map(function (x) {
         var epochMs = x.raw.created_at ? Number(x.raw.created_at) * 1000 : NaN;
         return {
-          alias: x.raw.participant_code,
-          id: Number(x.raw.id),
-          ts_epoch: epochMs,
+          alias: x.raw.participant_code, id: Number(x.raw.id), ts_epoch: epochMs,
           ts: Number.isFinite(epochMs) ? new Date(epochMs).toISOString() : "",
           triage: x.tri,
           result: { scores: x.sc, holland_code_3: x.code3, primary_area: x.rankedCodes[0], differentiation_spread: x.tri.structure.differentiation }
         };
       });
       var longRes = window.BivecVocV2.computeLongitudinalT1T2(longInput);
-      if (longRes.nPairs > 0) {
-        panelLongHtml = renderLongitudinalCardHtml(longRes, "Seguimiento longitudinal T1 → T2 detectado en este grupo");
-      }
+      if (longRes.nPairs > 0) panelLongHtml = renderLongitudinalCardHtml(longRes, "Seguimiento longitudinal T1 → T2 detectado en este grupo");
     }
 
     var mobCards = !filteredPanelRows.length
-      ? '<div class="rep-card" style="text-align:center;color:var(--muted);font-size:0.86rem;">' + (recent.length ? "Ningún participante coincide con este filtro de triaje." : "Aún no hay respuestas registradas. Comparte el enlace del grupo para empezar.") + '</div>'
+      ? '<div style="background:#fff;border:1px solid rgba(15,23,42,0.08);border-radius:12px;text-align:center;color:var(--muted);padding:1.4rem;font-size:0.84rem;">' + (recent.length ? "Ningún participante coincide con este filtro." : "Aún no hay respuestas. Envía el enlace para comenzar.") + '</div>'
       : filteredPanelRows.map(function (item) {
           var r = item.raw, code3 = item.code3, tri = item.tri;
           var ok = r.normative_tier !== "quarantine";
           var pidTxt = (r.participant_code || "").trim() || "Anónimo";
           var dispPid = (window.BivecLocalRoster && pidTxt !== "Anónimo") ? window.BivecLocalRoster.formatDisplay(pidTxt) : pidTxt;
           return '<button type="button" class="resp-card-tap voc-open-proto" data-proto="' + r.id + '">'
-            + '<div><strong style="font-size:0.9rem;color:var(--ink);">' + esc(dispPid) + '</strong> <span class="voc-triage-pill ' + tri.level + '" style="font-size:0.68rem;padding:0.1rem 0.45rem;">' + tri.level + '</span><div style="font-size:0.78rem;color:var(--muted);margin-top:2px;">Holland: <strong>' + esc(code3) + '</strong> · D=' + tri.structure.differentiation + ' · ' + (r.duration_sec || 0) + ' s</div></div>'
-            + '<span class="' + (ok ? 'badge-done' : 'badge-rev') + '">' + (ok ? 'Ver informe ›' : 'Revisar ›') + '</span>'
-            + '</button>';
+            + '<div style="min-width:0;flex:1;"><div style="display:flex;align-items:center;gap:0.42rem;flex-wrap:wrap;margin-bottom:0.18rem;">'
+            + '<strong style="font-size:0.92rem;color:var(--ink);">' + esc(dispPid) + '</strong>'
+            + '<span class="voc-triage-pill ' + tri.level + '" style="font-size:0.68rem;padding:0.1rem 0.45rem;">' + tri.level + '</span>'
+            + (ok ? '' : '<span class="badge-rev">Revisar</span>')
+            + '</div><div style="font-size:0.77rem;color:var(--muted);">Holland: <strong>' + esc(code3) + '</strong> · D=' + tri.structure.differentiation + ' · ' + (r.duration_sec || 0) + ' s</div></div>'
+            + '<span style="color:#94a3b8;font-size:1.25rem;line-height:1;flex-shrink:0;">›</span></button>';
         }).join("");
 
     var tblRows = !filteredPanelRows.length
-      ? '<tr><td colspan="7" style="text-align:center;padding:1.4rem;color:var(--muted);">' + (recent.length ? "Ningún participante coincide con este filtro de triaje." : "Aún no hay respuestas registradas. Comparte el enlace del grupo para comenzar.") + '</td></tr>'
+      ? '<tr><td colspan="6" style="text-align:center;padding:1.5rem;color:var(--muted);">' + (recent.length ? "Ningún participante coincide con este filtro." : "Aún no hay respuestas. Envía el enlace para comenzar.") + '</td></tr>'
       : filteredPanelRows.map(function (item) {
           var r = item.raw, sc = item.sc, code3 = item.code3, tri = item.tri;
           var ok = r.normative_tier !== "quarantine";
@@ -1962,38 +2125,117 @@
             : '';
           var dt = r.created_at ? new Date(r.created_at * 1000).toLocaleDateString("es-ES", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
           return '<tr><td><strong>' + esc(dispPid) + '</strong>' + batChip + '</td>'
-            + '<td><strong>' + esc(code3) + '</strong> <span style="color:var(--muted);font-size:0.76rem;">(' + sc.R + '-' + sc.I + '-' + sc.A + '-' + sc.S + '-' + sc.E + '-' + sc.C + ')</span></td>'
-            + '<td><span class="voc-triage-pill ' + tri.level + '" style="font-size:0.7rem;padding:0.12rem 0.5rem;">' + tri.level + ' (D=' + tri.structure.differentiation + ')</span></td>'
-            + '<td>' + (r.duration_sec || 0) + ' s</td>'
-            + '<td><span class="' + (ok ? 'badge-done' : 'badge-rev') + '">' + (ok ? 'Válido' : 'Revisar') + '</span></td>'
-            + '<td>' + esc(dt) + '</td>'
-            + '<td style="text-align:right;"><button type="button" class="btn btn-ghost btn-sm voc-open-proto" data-proto="' + r.id + '">Informe y Word ›</button></td></tr>';
+            + '<td><strong>' + esc(code3) + '</strong> <span style="color:var(--muted);font-size:0.75rem;">(' + sc.R + '-' + sc.I + '-' + sc.A + '-' + sc.S + '-' + sc.E + '-' + sc.C + ')</span></td>'
+            + '<td><span class="voc-triage-pill ' + tri.level + '" style="font-size:0.69rem;padding:0.12rem 0.48rem;">' + tri.level + '</span></td>'
+            + '<td style="color:var(--muted);white-space:nowrap;">' + esc(dt) + '</td>'
+            + '<td><span class="' + (ok ? 'badge-done' : 'badge-rev') + '">' + (ok ? 'Completa' : 'Revisar') + '</span></td>'
+            + '<td style="text-align:right;"><button type="button" class="btn btn-ghost btn-sm voc-open-proto" style="min-height:32px;padding:0 0.65rem;font-size:0.78rem;" data-proto="' + r.id + '">Informe ›</button></td></tr>';
         }).join("");
 
+    var validPct = totalN ? ((validN / totalN) * 100).toFixed(1) : "0,0";
+    var consortTxt = "Se recolectaron N = " + totalN + " protocolos mediante Orientación Vocacional de Holland (O*NET Mini-IP, 30 ítems en español; Rounds et al., 2016; Manual BIVEC-MT-03 v2.0, Imbaquingo Castro, 2026). Tras los controles automáticos de calidad, se conformó una muestra analítica válida de n = " + validN + " (" + validPct + " %).";
+    var capN = st.max_export_rows || 200;
+
     panelSec.innerHTML = topBar + batBar
-      + '<div class="rep-card">'
-      + '<span class="inst-meta-pill" style="margin-bottom:0.45rem;">Estudio grupal · ' + esc(st.code) + '</span>'
-      + '<h2 style="margin:0 0 0.5rem;font-size:1.32rem;">' + esc(st.title || st.code) + '</h2>'
-      + '<div class="hero-kpi-line"><span class="hero-kpi-num">' + (kpi.total_n || 0) + '</span><span class="hero-kpi-cap">respuestas (' + (kpi.valid_n || 0) + ' válidas · cupo ' + (st.max_export_rows || 200) + ')</span></div>'
-      + '<div class="link-strip" style="margin-top:0.75rem;"><div class="link-strip-txt">Enlace público del grupo<span class="link-strip-sub">' + esc(partUrl) + '</span></div>'
-      + '<div class="link-strip-acts"><button type="button" class="btn btn-soft btn-sm" id="vocPanelCopyBtn">Copiar enlace</button><a class="btn btn-sm" href="' + esc(waUrl) + '" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></div>'
-      + '<div class="btn-row">'
-      + '<button type="button" class="btn btn-sm" id="vocDlZipBtn"' + ((kpi.total_n || 0) === 0 ? ' disabled' : '') + '>Descargar ZIP del curso (Word + Excel/SPSS)</button>'
-      + '<button type="button" class="btn btn-soft btn-sm" id="vocDlExecBtn"' + ((kpi.total_n || 0) === 0 ? ' disabled' : '') + '>Informe Grupal Word (.docx)</button>'
-      + '<button type="button" class="btn btn-soft btn-sm" id="vocDlExcelBtn"' + ((kpi.total_n || 0) === 0 ? ' disabled' : '') + '>Excel (.xlsx)</button>'
-      + '<button type="button" class="btn btn-ghost btn-sm" id="vocPanelApaBtn">Nota metodológica y cita APA 7</button>'
-      + '<button type="button" class="btn btn-ghost btn-sm" id="vocPanelConsentBtn">Consentimiento (Anexo)</button>'
-      + ((kpi.total_n || 0) > 0 ? '<button type="button" class="btn btn-ghost btn-sm" id="vocPanelCertBtn">Certificado QR (Anexo)</button>' : '')
-      + (window.BivecLocalRoster ? '<button type="button" class="btn btn-ghost btn-sm" id="vocRosterBtn">' + (window.BivecLocalRoster.count() ? ('Nómina local (' + window.BivecLocalRoster.count() + ')') : 'Cargar nombres local (0 PII)') + '</button>' : '')
-      + (!bat ? '<button type="button" class="btn btn-ghost btn-sm" id="vocAttachBfBtn">+ Vincular Big Five</button>' : '')
+      + '<div class="rep-banner">'
+      + '<div style="width:100%;">'
+      + '<h2 class="rep-h1">' + esc(st.title || st.code) + '</h2>'
+      + '<div style="display:flex;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-top:0.45rem;">'
+      + '<span class="inst-meta-pill">Orientación Vocacional · Holland</span>'
+      + statusPillHtml
+      + '</div>'
+      + '<div class="hero-kpi-line">'
+      + '<span class="hero-kpi-num">' + totalN + '</span>'
+      + '<span class="hero-kpi-cap">' + (totalN === 1 ? 'respuesta' : 'respuestas') + ' de ' + capN + ' personas</span>'
+      + ((!isPro && capN <= 200) ? '<button type="button" class="hero-upgrade-chip" id="vocUpgradeCapBtn">+ Ampliar a 500</button>' : '')
+      + (triCounts.ROJO > 0 ? '<button type="button" class="hero-flag-chip" style="background:#fef2f2;color:#991b1b;border-color:#fecaca;" id="vocJumpRojoBtn">' + triCounts.ROJO + ' prioridad roja ›</button>' : '')
+      + (flaggedN > 0 ? '<button type="button" class="hero-flag-chip" id="vocJumpFlagBtn">' + flaggedN + ' por revisar ›</button>' : '')
       + '</div></div>'
-      + groupBars
-      + panelTriageBar
+      + '<div class="panel-actions ' + (totalN > 0 ? 'grp-bar' : 'pair-equal') + '">'
+      + (totalN > 0
+          ? '<button type="button" class="btn btn-primary-act" id="vocDlExecBtn">' + iDocSvg + '<span>Resumen del grupo (Word)</span></button>'
+            + '<button type="button" class="btn btn-soft btn-sec-act" id="vocDlExcelBtn">' + iXlsSvg + '<span>Excel del grupo</span></button>'
+          : '<a class="btn btn-primary-act" href="' + esc(waUrl) + '" target="_blank" rel="noopener noreferrer">' + iSendSvg + '<span>WhatsApp</span></a>'
+            + '<button type="button" class="btn btn-soft btn-sec-act" id="vocPanelCopyBtn">' + iCopySvg + '<span>Copiar enlace</span></button>'
+            + '<div class="locked-acts-row">'
+            + '<button type="button" class="btn btn-ghost btn-locked" disabled title="Disponible al recibir la primera respuesta">' + iLockSvg + '<span>Resumen del grupo (Word)</span></button>'
+            + '<button type="button" class="btn btn-ghost btn-locked" disabled title="Disponible al recibir la primera respuesta">' + iLockSvg + '<span>Excel del grupo</span></button>'
+            + '</div>'
+            + '<p class="locked-hint">El resumen Word y el Excel se habilitan automáticamente al recibir la primera respuesta.</p>')
+      + '</div>'
+      + (totalN >= 2
+          ? '<div style="margin-top:0.65rem;width:100%;"><button type="button" class="' + (isPro || totalN <= 5 ? 'btn btn-soft btn-sm' : 'btn-pro-zip') + '" style="width:100%;min-height:42px;" id="vocDlZipBtn">'
+            + '<span style="display:inline-flex;align-items:center;gap:0.45rem;">' + (isPro || totalN <= 5 ? iDocSvg : iLockSvg) + '<span>1 informe Word por persona + Excel en 1 clic (' + totalN + ' · .zip)</span></span>'
+            + (!isPro && totalN > 5 ? '<span style="font-size:0.71rem;font-weight:700;padding:0.16rem 0.5rem;border-radius:999px;background:#E2E8F0;color:#1E293B;white-space:nowrap;">$29</span>' : '')
+            + '</button></div>'
+          : '')
+      + '</div>'
+      + (totalN > 0
+          ? '<div id="panelLinkStrip" class="link-strip" style="display:' + (st.is_open ? 'flex' : 'none') + ';">'
+            + '<div class="link-strip-txt">Enlace del test<span class="link-strip-sub">' + (hasTok ? 'Guardado en tu cuenta' : 'Sin cuenta · activo 12 meses') + '</span></div>'
+            + '<div class="link-strip-acts">'
+            + '<button type="button" class="btn btn-ghost" id="vocPanelCopyBtn">' + iCopySvg + '<span>Copiar</span></button>'
+            + '<a class="btn btn-soft" href="' + esc(waUrl) + '" target="_blank" rel="noopener noreferrer">' + iSendSvg + '<span>WhatsApp</span></a>'
+            + '</div></div>'
+          : '')
+      + '<div class="panel-seg-tabs" role="tablist">'
+      + '<button type="button" class="panel-seg-btn' + (state.panelMainTab === "summary" ? " active" : "") + '" data-vtab="summary">Resumen</button>'
+      + '<button type="button" class="panel-seg-btn' + (state.panelMainTab === "responses" ? " active" : "") + '" data-vtab="responses">Respuestas (' + totalN + ')</button>'
+      + '</div>'
+      + '<div id="vocPanelTabSummary" style="display:' + (state.panelMainTab === "summary" ? "block" : "none") + ';">'
+      + (totalN > 0 ? '<div class="funnel-strip"><span>Enlace enviado</span><span>→</span><span><strong>' + totalN + '</strong> completaron</span><span>·</span><span><strong>' + validN + '</strong> válidas (' + validPct + ' %)</span></div>' : '')
+      + snapHtml
       + panelLongHtml
+      + '<div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.75rem;">'
+      + '<button type="button" class="btn btn-soft btn-sm" id="vocPanelConsentBtn">Consentimiento informado</button>'
+      + '<button type="button" class="btn btn-soft btn-sm" id="vocPanelCertBtn"' + (totalN === 0 ? ' disabled style="opacity:0.5;cursor:not-allowed;" title="Disponible al recibir la primera respuesta"' : '') + '>Certificado de aplicación</button>'
+      + (window.BivecLocalRoster ? '<button type="button" class="btn btn-soft btn-sm" id="vocRosterBtn">' + (window.BivecLocalRoster.count() ? ('Lista de nombres (' + window.BivecLocalRoster.count() + ' cargados)') : 'Lista de nombres (privada)') + '</button>' : '')
+      + '<button type="button" class="btn btn-ghost btn-sm" id="vocPanelApaBtn">Cita APA 7 para tesis</button>'
+      + (!bat ? '<button type="button" class="btn btn-ghost btn-sm" id="vocAttachPartnerBtn">+ Agregar otro test</button>' : '')
+      + '</div>'
+      + '<details class="adv-disc" style="margin-top:0.65rem;padding:0.7rem 0.9rem;"><summary>Texto para tesis y descargas extra</summary>'
+      + '<div style="margin-top:0.65rem;color:var(--ink);font-size:0.81rem;line-height:1.55;">'
+      + (totalN > 0 ? '<div id="vocConsortTxt" style="margin-bottom:0.6rem;">' + esc(consortTxt) + '</div><button type="button" class="btn btn-ghost btn-sm" id="vocCopyConsortBtn" style="margin-bottom:0.6rem;">Copiar resumen</button>' : '')
+      + '<div style="color:var(--muted);font-size:0.77rem;">Los informes Word, el certificado verificable con QR y el Excel incluyen constancia de consentimiento informado (' + esc(d.consent_audit?.legal_framework || "Marco ético internacional") + ') y cero nombres ni documentos de identidad en servidor.</div>'
+      + '</div></details>'
+      + '</div>'
+      + '<div id="vocPanelTabResponses" style="display:' + (state.panelMainTab === "responses" ? "block" : "none") + ';">'
+      + (recent.length
+          ? '<div class="resp-toolbar">'
+            + '<div class="resp-tabs" role="tablist" aria-label="Filtrar por triaje DECE">'
+            + '<button type="button" class="resp-tab voc-ptri-btn' + (state.panelTriageFilter === "ALL" ? " active" : "") + '" data-tri="ALL">Todas (' + triCounts.ALL + ')</button>'
+            + '<button type="button" class="resp-tab voc-ptri-btn' + (state.panelTriageFilter === "ROJO" ? " active" : "") + '" data-tri="ROJO">Rojo (' + triCounts.ROJO + ')</button>'
+            + '<button type="button" class="resp-tab voc-ptri-btn' + (state.panelTriageFilter === "AMARILLO" ? " active" : "") + '" data-tri="AMARILLO">Amarillo (' + triCounts.AMARILLO + ')</button>'
+            + '<button type="button" class="resp-tab voc-ptri-btn' + (state.panelTriageFilter === "VERDE" ? " active" : "") + '" data-tri="VERDE">Verde (' + triCounts.VERDE + ')</button>'
+            + '</div>'
+            + '<input id="vocRespSearchInp" class="resp-search" type="search" value="' + esc(state.panelSearch || "") + '" placeholder="Buscar código o Holland...">'
+            + '</div>'
+          : '')
+      + '<div class="tbl-wrap panel-tbl-wrap"><table><thead><tr><th>Participante</th><th>Código Holland</th><th>Triaje</th><th>Fecha</th><th>Calidad</th><th style="text-align:right;">Informe</th></tr></thead><tbody>' + tblRows + '</tbody></table></div>'
       + '<div class="mob-resp-list">' + mobCards + '</div>'
-      + '<div class="tbl-wrap panel-tbl-wrap"><table><thead><tr><th>Participante</th><th>Código Holland</th><th>Triaje DECE</th><th>Duración</th><th>Validez</th><th>Fecha</th><th></th></tr></thead><tbody>' + tblRows + '</tbody></table></div>';
+      + '</div>';
 
     wirePanelButtons(partUrl, st);
+    panelSec.querySelectorAll("[data-vtab]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        state.panelMainTab = b.getAttribute("data-vtab") === "responses" ? "responses" : "summary";
+        renderPanelDashboard();
+      });
+    });
+    el("vocUpgradeCapBtn")?.addEventListener("click", function () { openVocPaywall("study_cap"); });
+    el("vocJumpRojoBtn")?.addEventListener("click", function () { state.panelMainTab = "responses"; state.panelTriageFilter = "ROJO"; renderPanelDashboard(); });
+    el("vocJumpFlagBtn")?.addEventListener("click", function () { state.panelMainTab = "responses"; state.panelTriageFilter = "ALL"; renderPanelDashboard(); });
+    el("vocCopyConsortBtn")?.addEventListener("click", function () {
+      var t = el("vocConsortTxt")?.textContent || "";
+      if (window.BivecCopy) window.BivecCopy(t, el("vocCopyConsortBtn"), "✓ Copiado");
+      else { navigator.clipboard?.writeText(t); showToast("Resumen copiado"); }
+    });
+    el("vocRespSearchInp")?.addEventListener("input", function (ev) {
+      state.panelSearch = ev.target.value || "";
+      renderPanelDashboard();
+      var inp = el("vocRespSearchInp");
+      if (inp) { inp.focus(); try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (e) {} }
+    });
     panelSec.querySelectorAll(".voc-ptri-btn").forEach(function (b) {
       b.addEventListener("click", function () {
         state.panelTriageFilter = b.getAttribute("data-tri") || "ALL";
@@ -2003,14 +2245,16 @@
     panelSec.querySelectorAll(".voc-open-proto").forEach(function (b) {
       b.addEventListener("click", function () { openPanelProtocol(Number(b.getAttribute("data-proto"))); });
     });
-    el("vocDlZipBtn")?.addEventListener("click", function () { exportGroupFromServer(el("vocDlZipBtn"), true); });
+    el("vocDlZipBtn")?.addEventListener("click", function () {
+      if (!isPro && totalN > 5) { openVocPaywall("study_zip"); return; }
+      exportGroupFromServer(el("vocDlZipBtn"), true);
+    });
     el("vocDlExecBtn")?.addEventListener("click", function () { exportGroupFromServer(el("vocDlExecBtn"), false); });
     el("vocDlExcelBtn")?.addEventListener("click", function () { exportGroupExcelFromServer(el("vocDlExcelBtn")); });
     el("vocRosterBtn")?.addEventListener("click", function () {
       if (window.BivecLocalRoster && window.BivecLocalRoster.openLoadModal) {
         window.BivecLocalRoster.openLoadModal({
-          studyCode: st.code,
-          studyUrl: partUrl,
+          studyCode: st.code, studyUrl: partUrl,
           onLoaded: function () { renderPanelDashboard(); }
         });
       }
@@ -2018,29 +2262,18 @@
     el("vocPanelApaBtn")?.addEventListener("click", function () {
       if (window.BivecApaCitation) {
         window.BivecApaCitation.openDrawer("vocacional", {
-          totalN: kpi.total_n || 0,
-          validN: kpi.valid_n || 0,
-          flaggedK: kpi.flagged_n || 0,
-          startTs: d.consent_audit?.first_response_ts,
-          endTs: d.consent_audit?.last_response_ts
+          totalN: totalN, validN: validN, flaggedK: flaggedN,
+          startTs: d.consent_audit?.first_response_ts, endTs: d.consent_audit?.last_response_ts
         });
       }
     });
-    el("vocPanelConsentBtn")?.addEventListener("click", function () {
-      if (window.BivecConsent && window.BivecConsent.openAnexoModal) {
-        window.BivecConsent.openAnexoModal({
-          study: st, consentAudit: d.consent_audit || {}, kpi: kpi, battery: bat,
-          clinic: st.institution || "", evaluator: st.report_evaluator || "",
-          totalN: kpi.total_n || 0, validN: kpi.valid_n || 0
-        });
-      }
-    });
+    el("vocPanelConsentBtn")?.addEventListener("click", openConsentAnexo);
     el("vocPanelCertBtn")?.addEventListener("click", function () {
       if (window.BivecConsent && window.BivecConsent.openVerificationAnnexModal) {
         window.BivecConsent.openVerificationAnnexModal({
           study: st, consentAudit: d.consent_audit || {}, kpi: kpi, battery: bat,
           clinic: st.institution || "", evaluator: st.report_evaluator || "",
-          totalN: kpi.total_n || 0, validN: kpi.valid_n || 0
+          totalN: totalN, validN: validN
         });
       }
     });
@@ -2050,28 +2283,59 @@
     el("vocPanelCopyBtn")?.addEventListener("click", function () {
       var b = el("vocPanelCopyBtn");
       if (window.BivecCopy) window.BivecCopy(partUrl, b, "✓ Copiado");
-      else { navigator.clipboard.writeText(partUrl); showToast("Enlace copiado"); }
+      else { navigator.clipboard?.writeText(partUrl); showToast("Enlace copiado"); }
     });
-    el("vocRefreshPanelBtn")?.addEventListener("click", loadEvaluatorPanel);
+    el("vocRefreshPanelBtn")?.addEventListener("click", function () {
+      var b = el("vocRefreshPanelBtn");
+      if (b) b.classList.add("spinning");
+      loadEvaluatorPanel({ silent: true, userTriggered: true });
+      if (b) setTimeout(function () { b.classList.remove("spinning"); }, 560);
+    });
     el("vocPanelSettingsBtn")?.addEventListener("click", openPanelSettings);
     el("vocToggleOpenBtn")?.addEventListener("click", function () {
       var b = el("vocToggleOpenBtn");
-      if (b) b.disabled = true;
+      if (!b || b.dataset.busy === "1") return;
+      var prev = Boolean(st.is_open);
+      var next = !prev;
+      b.dataset.busy = "1";
+      st.is_open = next ? 1 : 0;
+      b.classList.toggle("is-open", next);
+      b.setAttribute("aria-checked", String(next));
+      var lbl = b.querySelector(".ss-lbl");
+      if (lbl) lbl.textContent = next ? "Enlace activo" : "Enlace cerrado";
+      var strip = el("panelLinkStrip");
+      if (strip) strip.style.display = next ? "flex" : "none";
       fetch(API_BASE + "/api/studies/" + encodeURIComponent(st.code), {
         method: "PATCH",
         headers: Object.assign({ "Content-Type": "application/json" }, resolveAdminHeaders(st.code)),
-        body: JSON.stringify({ is_open: !st.is_open })
-      }).then(function () { loadEvaluatorPanel(); });
+        body: JSON.stringify({ is_open: next })
+      }).then(function (r) {
+        if (!r.ok) throw new Error();
+        try { sessionStorage.removeItem("bivec:me_cache_v1"); } catch (e) {}
+        showToast(next ? "Enlace activo" : "Enlace cerrado");
+      }).catch(function () {
+        st.is_open = prev ? 1 : 0;
+        b.classList.toggle("is-open", prev);
+        if (lbl) lbl.textContent = prev ? "Enlace activo" : "Enlace cerrado";
+        if (strip) strip.style.display = prev ? "flex" : "none";
+        showToast("No se pudo cambiar el estado", true);
+      }).finally(function () { b.dataset.busy = "0"; });
     });
-    el("vocAttachBfBtn")?.addEventListener("click", function () {
-      var b = el("vocAttachBfBtn");
-      if (b) { b.disabled = true; b.textContent = "Vinculando Big Five..."; }
-      fetch(API_BASE + "/api/studies/" + encodeURIComponent(st.code) + "/attach-next", {
-        method: "POST",
-        headers: Object.assign({ "Content-Type": "application/json" }, resolveAdminHeaders(st.code)),
-        body: JSON.stringify({ next_instrument_id: "bf-es-1.3" })
-      }).then(function () { loadEvaluatorPanel(); });
-    });
+    el("vocAttachPartnerBtn")?.addEventListener("click", openAttachPartner);
+  }
+
+  function deleteStudy() {
+    if (!PANEL_CODE) return;
+    if (!confirm("¿Eliminar permanentemente esta evaluación y todas sus respuestas?")) return;
+    fetch(API_BASE + "/api/studies/" + encodeURIComponent(PANEL_CODE), {
+      method: "DELETE",
+      headers: resolveAdminHeaders(PANEL_CODE)
+    }).then(function (r) {
+      if (!r.ok) throw new Error();
+      try { sessionStorage.removeItem("bivec:me_cache_v1"); } catch (e) {}
+      showToast("Evaluación eliminada");
+      setTimeout(function () { location.href = getSessionToken() ? "../app/" : "./"; }, 450);
+    }).catch(function () { showToast("No se pudo eliminar la evaluación.", true); });
   }
 
   function openPanelSettings() {
@@ -2120,7 +2384,7 @@
 
   function exportGroupExcelFromServer(btn) {
     if (!PANEL_CODE || !btn) return;
-    var orig = btn.textContent;
+    var orig = btn.innerHTML;
     btn.disabled = true; btn.textContent = "Generando Excel...";
     var loadExcelJs = function () {
       if (typeof window.ExcelJS !== "undefined") return Promise.resolve();
@@ -2186,7 +2450,7 @@
         showToast("Excel (.xlsx) descargado");
       });
     }).catch(function () { showToast("No se pudo generar el Excel.", true); })
-      .finally(function () { btn.disabled = false; btn.textContent = orig; });
+      .finally(function () { btn.disabled = false; btn.innerHTML = orig; });
   }
 
   function openPanelProtocol(protoId) {
@@ -2234,6 +2498,7 @@
           }
         }
 
+        state.currentProtoId = Number(protoId);
         state.viewingPanelProto = true;
         state.lastResult = scoreAnswersArray(state.answers, p.duration_sec || 90, state.big5T, state.big5Enabled);
         renderReportView(false);
@@ -2242,7 +2507,7 @@
 
   function exportGroupFromServer(btn, asFullZip) {
     if (!PANEL_CODE || !btn) return;
-    var orig = btn.textContent;
+    var orig = btn.innerHTML;
     btn.disabled = true;
     btn.textContent = "Generando informes Word con gráficos...";
     fetch(API_BASE + "/api/studies/" + encodeURIComponent(PANEL_CODE) + "/export?include_partner=1", { headers: resolveAdminHeaders(PANEL_CODE) })
@@ -2312,7 +2577,7 @@
             return;
           }
           var pTok = "";
-          try { pTok = PANEL_KEY || sessionStorage.getItem("voc_key_" + PANEL_CODE) || localStorage.getItem("bivec:session") || ""; } catch (e) {}
+          try { pTok = state.panelKey || sessionStorage.getItem("voc_key_" + PANEL_CODE) || localStorage.getItem("bivec:session") || ""; } catch (e) {}
           window.BivecPaywall.open({
             trigger: "voc_school_zip",
             preferredPlan: "study_pass",
@@ -2340,7 +2605,7 @@
       })
       .finally(function () {
         btn.disabled = false;
-        btn.textContent = orig;
+        btn.innerHTML = orig;
       });
   }
 
@@ -3195,7 +3460,12 @@
     setClassroomTriageFilter: setClassroomTriageFilter,
     exportClassroomJson: exportClassroomJson,
     importClassroomJson: importClassroomJson,
-    savePanelSettings: savePanelSettings
+    openPanelSettings: openPanelSettings,
+    savePanelSettings: savePanelSettings,
+    deleteStudy: deleteStudy,
+    openAttachPartner: openAttachPartner,
+    openConsentAnexo: openConsentAnexo,
+    refreshCurrentReport: refreshCurrentReport
   };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

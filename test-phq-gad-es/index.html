@@ -875,11 +875,12 @@
     .phq-opt:active, .phq-opt.selected { transform:none !important; }
   }
 </style>
-  <script src="../shared/bivec-apa-citation.js?v=20261223v6" defer></script>
-  <script src="../shared/bivec-paywall.js?v=20261223v6" defer></script>
-  <script src="../shared/bivec-consent-legal.js?v=20261223v6" defer></script>
-  <script src="../shared/bivec-docx-apa7.js?v=20261223v6" defer></script>
-  <script src="../shared/bivec-local-roster.js?v=20261223v6" defer></script>
+  <script src="../shared/bivec-apa-citation.js?v=20261223v7" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261223v7" defer></script>
+  <script src="../shared/bivec-consent-legal.js?v=20261223v7" defer></script>
+  <script src="../shared/bivec-docx-apa7.js?v=20261223v7" defer></script>
+  <script src="../shared/bivec-local-roster.js?v=20261223v7" defer></script>
+  <script src="../shared/bivec-panel-partner.js?v=20261223v7" defer></script>
 </head>
 <body>
 <div id="bivecToast" class="toast-pill no-print" role="status" aria-live="polite"></div>
@@ -2597,7 +2598,7 @@ function renderReportView() {
 
 async function ensureBatteryZipLib() {
   if (!window.BivecBatteryZip) {
-    await loadScript("../shared/bivec-battery-zip.js?v=20261223v6");
+    await loadScript("../shared/bivec-battery-zip.js?v=20261223v7");
   }
 }
 
@@ -2823,53 +2824,30 @@ async function attachBigFiveToIndividualPhq(btn) {
   if (!STATE.panelCode) return;
   const tok = getPanelToken();
   if (!tok) return;
-  const orig = btn ? btn.innerHTML : "";
-  if (btn) { btn.disabled = true; btn.textContent = "Vinculando Big Five..."; }
-  try {
-    const r = await fetch(`${API_BASE}/api/studies/${encodeURIComponent(STATE.panelCode)}/attach-next`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Authorization": `Bearer ${tok}` },
-      body: JSON.stringify({ next_instrument_id: "bf-es-1.3" })
-    });
-    const d = await r.json().catch(() => ({}));
-    if (!r.ok || !d.ok) throw new Error(d.error || "No se pudo agregar Big Five.");
-    try { sessionStorage.removeItem("bivec:me_cache_v1"); } catch(e) {}
-    const pid = (STATE.lastReport?.label && STATE.lastReport.label !== "Anónimo")
-      ? STATE.lastReport.label
-      : STATE.panelCode.replace(/^IND-/i, "");
-    const stage1Done = Boolean(STATE.lastReport || (STATE.panelData?.kpi?.total_n || 0) > 0);
-    const bfUrl = `${location.origin}/test-big-five-es/?estudio=${encodeURIComponent(d.next_study_code)}&pid=${encodeURIComponent(pid)}`;
-    const directBfUrl = `${bfUrl}&directo=1`;
-    const waBfUrl = `https://wa.me/?text=${encodeURIComponent(`Hola, te comparto la segunda parte de tu evaluación (Test Big Five de Personalidad, 8–10 min, confidencial): ${bfUrl}`)}`;
-    await loadPanelView({ silent: true });
-    if (stage1Done) {
-      const body = document.getElementById("panelSettingsBody");
-      if (body) {
-        body.innerHTML = `
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
-            <strong style="font-size:1rem;color:var(--ink);">Big Five agregado (Gratis)</strong>
-            <button type="button" class="icon-sq-btn" style="width:32px;height:32px;font-size:1.1rem;" onclick="closePanelSettings()">×</button>
-          </div>
-          <p style="font-size:0.84rem;color:var(--muted);line-height:1.5;margin:0 0 0.9rem;">Como la Parte 1 ya está completada, comparte o aplica este enlace directo del <strong>Test Big Five</strong>. Ambos informes quedarán unidos en esta ficha.</p>
-          <div style="display:flex;flex-direction:column;gap:0.5rem;">
-            <a class="btn" style="width:100%;min-height:44px;" href="${directBfUrl}">Aplicar Big Five aquí ahora</a>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;">
-              <a class="btn btn-soft" style="min-height:42px;" href="${waBfUrl}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-              <button type="button" class="btn btn-ghost" style="min-height:42px;" onclick="copySafe('${esc(bfUrl)}', this, 'Enlace copiado')">Copiar enlace</button>
-            </div>
-          </div>`;
-        document.getElementById("panelSettingsModal")?.classList.add("open");
-        _pushModalHist();
+  const pid = (STATE.lastReport?.label && STATE.lastReport.label !== "Anónimo")
+    ? STATE.lastReport.label
+    : STATE.panelCode.replace(/^IND-/i, "");
+  const stage1Done = Boolean(STATE.lastReport || (STATE.panelData?.kpi?.total_n || 0) > 0);
+  const curInst = (STATE.panelData && STATE.panelData.study && STATE.panelData.study.instrument_id) || "phq-gad-es-1.0";
+  if (window.BivecPanelPartner && typeof window.BivecPanelPartner.openAttachModal === "function") {
+    window.BivecPanelPartner.openAttachModal({
+      currentInstrumentId: curInst,
+      studyCode: STATE.panelCode,
+      authToken: tok,
+      apiBase: API_BASE,
+      isCompleted: stage1Done,
+      participantCode: pid,
+      onToast: (m, isErr) => showToast(m, isErr),
+      onAttached: async () => {
+        await loadPanelView({ silent: true });
+        if (stage1Done && STATE.lastReport?._protoId) {
+          openPanelRow(STATE.lastReport._protoId, /^IND-/i.test(STATE.panelCode));
+        }
       }
-      if (STATE.lastReport?._protoId) openPanelRow(STATE.lastReport._protoId, /^IND-/i.test(STATE.panelCode));
-    } else {
-      showToast("¡Listo! Tu enlace original ya incluye PHQ-9 / GAD-7 + Big Five seguidos");
-    }
-  } catch (e) {
-    showToast(e.message || "No se pudo agregar Big Five.", true);
-  } finally {
-    if (btn) { btn.disabled = false; btn.innerHTML = orig; }
+    });
+    return;
   }
+  showToast("No se pudo abrir el selector de tests. Recarga la página.", true);
 }
 
 async function downloadCombinedSinglePdfPhq(btn) {
@@ -4285,7 +4263,11 @@ async function loadPanelView(opts) {
     const baseClean = cleanBasePath();
     const _batShare = data.battery || null;
     const _shareCode = (_batShare && _batShare.role === "stage2" && _batShare.partner_code) ? _batShare.partner_code : (st.code || STATE.panelCode);
-    const _shareBase = (_batShare && _batShare.role === "stage2" && _batShare.partner_instrument_id === "bf-es-1.3") ? `${location.origin}/test-big-five-es/` : baseClean;
+    const _shareBase = (_batShare && _batShare.role === "stage2" && _batShare.partner_instrument_id)
+      ? (window.BivecPanelPartner
+          ? `${location.origin}${window.BivecPanelPartner.meta(_batShare.partner_instrument_id).base}`
+          : (_batShare.partner_instrument_id === "bf-es-1.3" ? `${location.origin}/test-big-five-es/` : (_batShare.partner_instrument_id === "onet-mini-ip-es-1.0" ? `${location.origin}/test-orientacion-vocacional/` : (_batShare.partner_instrument_id === "cbi-19-es-1.0" ? `${location.origin}/test-burnout-cbi/` : baseClean))))
+      : baseClean;
     const partUrl = isIndividual
       ? `${_shareBase}?estudio=${encodeURIComponent(_shareCode)}&pid=${encodeURIComponent(indPid)}`
       : `${_shareBase}?estudio=${encodeURIComponent(_shareCode)}`;
@@ -4321,12 +4303,13 @@ async function loadPanelView(opts) {
     const urlParamsNow = new URLSearchParams(location.search);
     const deepTab = urlParamsNow.get("tab");
     if (deepTab === "responses" && !opts.silent) _panelMainTab = "responses";
-    const partnerBase = (bat && bat.partner_instrument_id === "bf-es-1.3")
-      ? "../test-big-five-es/"
-      : ((bat && bat.partner_instrument_id === "onet-mini-ip-es-1.0") ? "../test-orientacion-vocacional/" : "./");
-    const partnerLbl = (bat && bat.partner_instrument_id === "bf-es-1.3")
-      ? "Big Five"
-      : ((bat && bat.partner_instrument_id === "onet-mini-ip-es-1.0") ? "Orientación Vocacional" : "PHQ-9 / GAD-7");
+    const _pMeta = (bat && bat.partner_instrument_id && window.BivecPanelPartner) ? window.BivecPanelPartner.meta(bat.partner_instrument_id) : null;
+    const partnerBase = _pMeta
+      ? (".." + _pMeta.base)
+      : ((bat && bat.partner_instrument_id === "bf-es-1.3") ? "../test-big-five-es/" : ((bat && bat.partner_instrument_id === "onet-mini-ip-es-1.0") ? "../test-orientacion-vocacional/" : ((bat && bat.partner_instrument_id === "cbi-19-es-1.0") ? "../test-burnout-cbi/" : "./")));
+    const partnerLbl = _pMeta
+      ? _pMeta.short
+      : ((bat && bat.partner_instrument_id === "bf-es-1.3") ? "Big Five" : ((bat && bat.partner_instrument_id === "onet-mini-ip-es-1.0") ? "Orientación Vocacional" : ((bat && bat.partner_instrument_id === "cbi-19-es-1.0") ? "Burnout CBI-19" : "PHQ-9 / GAD-7")));
     const batSwitchHtml = bat ? (
       bat.role === "stage1"
         ? `<div class="bat-stage-bar">
@@ -4393,8 +4376,8 @@ async function loadPanelView(opts) {
           </div>
           ${!bat ? `
           <div style="margin-top:0.7rem;padding-top:0.7rem;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:0.55rem;flex-wrap:wrap;width:100%;">
-            <span style="font-size:0.78rem;color:var(--muted);">¿Aplicar también <strong>Personalidad (Big Five)</strong> a esta persona?</span>
-            <button type="button" class="btn btn-soft btn-sm" style="min-height:34px;font-size:0.76rem;" onclick="attachBigFiveToIndividualPhq(this)">+ Agregar Big Five (Gratis)</button>
+            <span style="font-size:0.78rem;color:var(--muted);">¿Aplicar un segundo test seguido a esta persona (Big Five, Vocacional o Burnout)?</span>
+            <button type="button" class="btn btn-soft btn-sm" style="min-height:34px;font-size:0.76rem;" onclick="attachBigFiveToIndividualPhq(this)">+ Agregar otro test (Gratis)</button>
           </div>` : ""}
         </div>
         <div style="background:#fff;border:1px solid rgba(15,23,42,0.08);border-radius:13px;padding:1rem 1.15rem;font-size:0.83rem;color:var(--muted);line-height:1.5;box-shadow:0 1px 2px rgba(15,23,42,0.03), 0 4px 12px -2px rgba(15,23,42,0.03);">
@@ -4699,12 +4682,13 @@ async function openPanelRow(protoId, fromIndividual) {
     const protoTabs = document.getElementById("repProtoTabsWrap");
     if (protoTabs && d.battery) {
       const b = d.battery;
-      const pBase = b.partner_instrument_id === "bf-es-1.3"
-        ? "../test-big-five-es/"
-        : (b.partner_instrument_id === "onet-mini-ip-es-1.0" ? "../test-orientacion-vocacional/" : "./");
-      const pLbl = b.partner_instrument_id === "bf-es-1.3"
-        ? "Big Five"
-        : (b.partner_instrument_id === "onet-mini-ip-es-1.0" ? "Orientación Vocacional" : "PHQ-9 / GAD-7");
+      const _pbMeta = (b.partner_instrument_id && window.BivecPanelPartner) ? window.BivecPanelPartner.meta(b.partner_instrument_id) : null;
+      const pBase = _pbMeta
+        ? (".." + _pbMeta.base)
+        : (b.partner_instrument_id === "bf-es-1.3" ? "../test-big-five-es/" : (b.partner_instrument_id === "onet-mini-ip-es-1.0" ? "../test-orientacion-vocacional/" : (b.partner_instrument_id === "cbi-19-es-1.0" ? "../test-burnout-cbi/" : "./")));
+      const pLbl = _pbMeta
+        ? _pbMeta.short
+        : (b.partner_instrument_id === "bf-es-1.3" ? "Big Five" : (b.partner_instrument_id === "onet-mini-ip-es-1.0" ? "Orientación Vocacional" : (b.partner_instrument_id === "cbi-19-es-1.0" ? "Burnout CBI-19" : "PHQ-9 / GAD-7")));
       const curLbl = "PHQ-9 / GAD-7";
       const partnerTab = b.partner_protocol_id
         ? `<a class="bat-stage-pill" href="${pBase}?panel=${encodeURIComponent(b.partner_code)}&proto=${b.partner_protocol_id}">${esc(pLbl)} · Ver informe →</a>`
@@ -4722,10 +4706,10 @@ async function openPanelRow(protoId, fromIndividual) {
     } else if (protoTabs && fromIndividual) {
       protoTabs.style.display = "block";
       protoTabs.innerHTML = `<div style="padding:0.6rem 0.85rem;background:#F8FAFC;border:1px dashed #CBD5E1;border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:0.55rem;flex-wrap:wrap;">
-        <span style="font-size:0.78rem;color:var(--muted);">¿Quieres complementar esta ficha con <strong>Personalidad (Big Five)</strong>?</span>
+        <span style="font-size:0.78rem;color:var(--muted);">¿Quieres complementar esta ficha con <strong>otro test</strong> (Big Five, Vocacional o Burnout)?</span>
         <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
           <button type="button" class="btn btn-ghost btn-sm" style="min-height:32px;font-size:0.75rem;" onclick="openPanelConsentAnexo()">Consentimiento informado</button>
-          <button type="button" class="btn btn-soft btn-sm" style="min-height:32px;font-size:0.75rem;" onclick="attachBigFiveToIndividualPhq(this)">+ Agregar Big Five (Gratis)</button>
+          <button type="button" class="btn btn-soft btn-sm" style="min-height:32px;font-size:0.75rem;" onclick="attachBigFiveToIndividualPhq(this)">+ Agregar otro test (Gratis)</button>
         </div>
       </div>`;
     } else if (protoTabs) {
@@ -5443,6 +5427,6 @@ document.addEventListener("keydown", e => {
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
 </button>
 <script>(function(){var t=document.getElementById("bivecTopBtn");if(!t)return;function u(){var q=document.getElementById("view-quiz");var inQ=q&&q.style.display==="block";t.classList.toggle("show",window.scrollY>420&&!inQ);}window.addEventListener("scroll",u,{passive:true});})();</script>
-<script src="../shared/bivec-download.js?v=20261223v6" defer></script>
+<script src="../shared/bivec-download.js?v=20261223v7" defer></script>
 </body>
 </html>
