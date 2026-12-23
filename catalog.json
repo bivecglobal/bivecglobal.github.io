@@ -463,8 +463,8 @@
           "url": "https://somosbivec.com/test-orientacion-vocacional/archivos/BIVEC_Sintaxis_Holland_RIASEC_SPSS.sps"
         }
       ],
-      "apa": "Imbaquingo Castro, J. A. (2026). Orientación Vocacional de Holland en Español (O*NET® Mini-IP), Matriz Personalidad Big Five y Crosswalk Laboral Hispano (Manual Técnico BIVEC-MT-03, Versión 1.0). BIVEC Open Lab. https://somosbivec.com/orientacion-vocacional/",
-      "bibtex": "@misc{imbaquingo_castro_2026_bivec_mt03,\n  author    = {Imbaquingo Castro, Jaime Alexander},\n  title     = {Orientación Vocacional de Holland en Español (O*NET Mini-IP), Matriz Big Five y Crosswalk Laboral Hispano},\n  month     = dec,\n  year      = 2026,\n  publisher = {BIVEC Open Lab},\n  version   = {1.0.0},\n  url       = {https://somosbivec.com/orientacion-vocacional/}\n}",
+      "apa": "Imbaquingo Castro, J. A. (2026). Orientación Vocacional de Holland en Español (O*NET® Mini-IP), Matriz Personalidad Big Five y Crosswalk Laboral Hispano (Manual Técnico BIVEC-MT-03, Versión 1.0). BIVEC Open Lab. https://doi.org/10.6084/m9.figshare.35481298",
+      "bibtex": "@techreport{imbaquingo_castro_2026_bivec_mt03,\n  author      = {Imbaquingo Castro, Jaime Alexander},\n  title       = {Orientación Vocacional de {Holland} en Español ({O*NET} Mini-IP), Matriz {Big Five} y Crosswalk Laboral Hispano},\n  institution = {{BIVEC} Open Lab},\n  number      = {BIVEC-MT-03},\n  month       = dec,\n  year        = {2026},\n  version     = {1.0.0},\n  doi         = {10.6084/m9.figshare.35481298},\n  url         = {https://doi.org/10.6084/m9.figshare.35481298}\n}",
       "keywords": [
         "orientacion vocacional",
         "holland",
