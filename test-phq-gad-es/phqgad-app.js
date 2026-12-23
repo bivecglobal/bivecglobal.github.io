@@ -23,9 +23,53 @@ const GAD_ITEMS = [
 ];
 const OPT_LABELS = ["Ningún día", "Varios días", "Más de la mitad de los días", "Casi todos los días"];
 
-// [raw, pctGen, pctUni, promisT, promisSE]
-const PHQ_CW = [[0,15,2,37.4,6.4],[1,35,6,42.7,5.3],[2,45,11,45.9,4.8],[3,55,18,48.3,4.7],[4,62,25,50.5,4.3],[5,68,33,52.5,4.0],[6,73,40,54.2,3.8],[7,77,47,55.8,3.7],[8,81,54,57.2,3.6],[9,84,60,58.6,3.5],[10,86,65,59.9,3.4],[11,88,70,61.1,3.3],[12,89,74,62.3,3.3],[13,91,78,63.5,3.2],[14,92,82,64.7,3.2],[15,93,84,65.8,3.2],[16,94,87,66.9,3.2],[17,95,90,68.0,3.1],[18,96,91,69.2,3.2],[19,97,93,70.3,3.2],[20,98,94,71.5,3.2],[21,98,96,72.7,3.3],[22,99,97,74.0,3.4],[23,99,98,75.3,3.5],[24,99,98,76.7,3.6],[25,99,99,78.3,3.7],[26,99,99,80.0,3.8],[27,99,99,82.3,3.8]];
-const GAD_CW = [[0,23,2,38.5,6.1],[1,51,6,44.5,4.6],[2,60,11,47.9,4.0],[3,66,18,50.4,3.7],[4,72,25,52.6,3.5],[5,77,34,54.6,3.4],[6,80,42,56.3,3.3],[7,83,52,57.9,3.3],[8,85,60,59.4,3.3],[9,87,66,60.9,3.2],[10,89,72,62.3,3.2],[11,90,76,63.7,3.2],[12,92,81,65.0,3.1],[13,93,84,66.4,3.1],[14,94,88,67.7,3.1],[15,95,90,69.0,3.1],[16,96,93,70.4,3.2],[17,97,95,71.9,3.3],[18,98,96,73.5,3.4],[19,98,98,75.3,3.6],[20,99,99,77.2,3.7],[21,99,99,80.1,4.1]];
+// Single Source of Truth: open_norms_es.csv (N = 275.908 · 0,0 pp drift vs Worker & PyPI)
+// [raw, pctGen (ENDES_PE_2025 / NHIS_US_ES), pctUni (CALI_UNIV_selfreport), promisT (PROSetta), promisSE]
+const PHQ_CW = [[0,25.3,1.9,37.4,6.4],[1,54.9,6.0,42.7,5.3],[2,63.0,11.6,45.9,4.8],[3,70.1,18.4,48.3,4.7],[4,76.1,25.3,50.5,4.3],[5,80.8,32.1,52.5,4.0],[6,84.6,38.7,54.2,3.8],[7,87.6,44.9,55.8,3.7],[8,90.1,50.7,57.2,3.6],[9,92.2,56.8,58.6,3.5],[10,93.7,62.1,59.9,3.4],[11,94.9,66.3,61.1,3.3],[12,95.7,70.6,62.3,3.3],[13,96.4,75.0,63.5,3.2],[14,96.9,78.8,64.7,3.2],[15,97.5,82.0,65.8,3.2],[16,98.0,85.2,66.9,3.2],[17,98.3,87.7,68.0,3.1],[18,98.6,89.7,69.2,3.2],[19,98.8,91.5,70.3,3.2],[20,99.0,93.2,71.5,3.2],[21,99.3,94.6,72.7,3.3],[22,99.4,95.8,74.0,3.4],[23,99.5,97.0,75.3,3.5],[24,99.6,98.0,76.7,3.6],[25,99.7,98.8,78.3,3.7],[26,99.8,99.3,80.0,3.8],[27,99.9,99.7,82.3,3.8]];
+const PHQ8_CW = [[0,25.4,2.0,37.4,6.4],[1,55.1,6.0,42.7,5.3],[2,63.3,11.6,45.9,4.8],[3,70.4,18.7,48.3,4.7],[4,76.6,25.8,50.5,4.3],[5,81.4,32.5,52.5,4.0],[6,85.1,39.3,54.2,3.8],[7,88.4,46.0,55.8,3.7],[8,90.9,52.5,57.2,3.6],[9,92.7,59.0,58.6,3.5],[10,94.1,64.1,59.9,3.4],[11,95.2,68.4,61.1,3.3],[12,96.1,73.2,62.3,3.3],[13,96.8,77.7,63.5,3.2],[14,97.3,81.4,64.7,3.2],[15,97.8,84.7,65.8,3.2],[16,98.3,87.8,66.9,3.2],[17,98.6,90.2,68.0,3.1],[18,98.9,92.1,69.2,3.2],[19,99.1,93.8,70.3,3.2],[20,99.3,95.4,71.5,3.2],[21,99.5,96.8,72.7,3.3],[22,99.6,98.0,74.0,3.4],[23,99.7,98.9,75.3,3.5],[24,99.9,99.6,76.7,3.6]];
+const GAD_CW = [[0,32.7,1.8,38.5,6.1],[1,70.6,5.6,44.5,4.6],[2,78.8,10.5,47.9,4.0],[3,84.2,16.7,50.4,3.7],[4,88.2,23.7,52.6,3.5],[5,91.2,31.8,54.6,3.4],[6,93.6,40.5,56.3,3.3],[7,95.1,50.0,57.9,3.3],[8,95.9,58.5,59.4,3.3],[9,96.6,64.8,60.9,3.2],[10,97.3,70.1,62.3,3.2],[11,97.7,74.9,63.7,3.2],[12,98.1,79.3,65.0,3.1],[13,98.5,83.3,66.4,3.1],[14,98.7,86.8,67.7,3.1],[15,98.8,89.8,69.0,3.1],[16,99.0,92.4,70.4,3.2],[17,99.0,94.3,71.9,3.3],[18,99.2,96.1,73.5,3.4],[19,99.3,97.6,75.3,3.6],[20,99.3,98.6,77.2,3.7],[21,99.7,99.5,80.1,4.1]];
+
+// IRT-EAP (theta, SE) exact parity with Cloudflare Worker & PyPI bivec-psychometrics
+const EAP_PHQ9_PE25 = {
+  0:[-0.7331,0.6745],1:[0.0590,0.4064],2:[0.3636,0.3449],3:[0.5403,0.3416],
+  4:[0.7159,0.2947],5:[0.8559,0.2738],6:[0.9764,0.2619],7:[1.0851,0.2526],
+  8:[1.1852,0.2455],9:[1.2789,0.2398],10:[1.3677,0.2351],11:[1.4526,0.2312],
+  12:[1.5345,0.2281],13:[1.6142,0.2257],14:[1.6923,0.2241],15:[1.7695,0.2234],
+  16:[1.8465,0.2236],17:[1.9239,0.2249],18:[2.0026,0.2274],19:[2.0833,0.2312],
+  20:[2.1673,0.2367],21:[2.2556,0.2442],22:[2.3509,0.2548],23:[2.4527,0.2668],
+  24:[2.5694,0.2870],25:[2.7079,0.3122],26:[2.8185,0.3203],27:[3.1159,0.4035]
+};
+const EAP_GAD7_NHIS = {
+  0:[-0.5253,0.7302],1:[0.3911,0.4239],2:[0.7324,0.3346],3:[0.9044,0.3418],
+  4:[1.0906,0.2763],5:[1.2312,0.2542],6:[1.3499,0.2435],7:[1.4569,0.2354],
+  8:[1.5562,0.2294],9:[1.6499,0.2247],10:[1.7396,0.2210],11:[1.8268,0.2180],
+  12:[1.9123,0.2164],13:[1.9970,0.2163],14:[2.0829,0.2180],15:[2.1709,0.2225],
+  16:[2.2633,0.2299],17:[2.3652,0.2425],18:[2.4718,0.2582],19:[2.6175,0.2911],
+  20:[2.7268,0.3014],21:[3.0184,0.3923]
+};
+function roundHalfUpFloat(x, dec) {
+  const s = x < 0 ? -1 : 1, f = Math.pow(10, dec);
+  return (s * Math.floor(Math.abs(x) * f + 0.5 + 1e-12)) / f;
+}
+function calcIrtRci(t1, t2, scale) {
+  const maxS = scale === "gad7" ? 21 : 27;
+  const n1 = Math.max(0, Math.min(maxS, Math.round(Number(t1))));
+  const n2 = Math.max(0, Math.min(maxS, Math.round(Number(t2))));
+  const map = scale === "gad7" ? EAP_GAD7_NHIS : EAP_PHQ9_PE25;
+  const [th1, se1] = map[n1];
+  const [th2, se2] = map[n2];
+  const z = roundHalfUpFloat((th2 - th1) / Math.sqrt(se1 * se1 + se2 * se2), 3);
+  const pct = n1 > 0 ? roundHalfUpFloat((100 * (n1 - n2)) / n1, 1) : null;
+  return {
+    delta: n2 - n1,
+    pctReduction: pct,
+    zRciIrt: z,
+    improved: z <= -1.96,
+    deteriorated: z >= 1.96,
+    mcid20: Boolean(pct !== null && pct >= 20.0),
+    remission: Boolean(n1 >= 10 && n2 < 10)
+  };
+}
 
 const HELPLINES = [
   { iso:"EC", country:"Ecuador", name:"Línea 171 (Opción 6) · MSP / ECU 911", phone:"171 opc. 6 / 911", tel:"171", schedule:"Gratuita nacional / 24/7 emergencias" },
@@ -34,7 +78,7 @@ const HELPLINES = [
   { iso:"CO", country:"Colombia", name:"Línea 106 / Línea 192 (Opc. 4)", phone:"106 / 192", tel:"106", schedule:"24/7 gratuita" },
   { iso:"PE", country:"Perú", name:"Línea 113 Salud (Opc. 5, MINSA)", phone:"113 opc. 5", tel:"113", schedule:"24/7 gratuita (WhatsApp: 955 557 000)" },
   { iso:"CL", country:"Chile", name:"Línea Prevención Suicidio (MINSAL)", phone:"*4141", tel:"*4141", schedule:"24/7 gratuita desde celulares" },
-  { iso:"AR", country:"Argentina", name:"Línea 135 / Salud Mental Nacional", phone:"135 / 0800-345-1435", tel:"135", schedule:"24/7 gratuita y confidencial" },
+  { iso:"AR", country:"Argentina", name:"Línea Nacional Salud Mental (Min. Salud) / CAS", phone:"0800-999-0091 / 135", tel:"08009990091", schedule:"0800-999-0091 opera 24/7 en todo el país (135 CABA/GBA)" },
   { iso:"UY", country:"Uruguay", name:"Línea Prevención Suicidio (MSP)", phone:"0800 0767 / *0767", tel:"08000767", schedule:"24/7 gratuita y confidencial" },
   { iso:"CR", country:"Costa Rica", name:"Línea Aquí Estoy / 9-1-1", phone:"800-273-7869 / 911", tel:"8002737869", schedule:"L-V 14–22h, Sáb 9–16h / 911 24/7" },
   { iso:"BO", country:"Bolivia", name:"Línea Gratuita de Apoyo Psicológico", phone:"800 11 3040 / 110", tel:"800113040", schedule:"Gratuita nacional / emergencias 110 · 911" },
@@ -248,28 +292,37 @@ function detectDeviceClass() {
   return "desktop";
 }
 
+const SS_LAST_REPORT = "bivec:phqgad_last_report_v1";
+
 function _progressStore() {
-  return localStorage;
+  return sessionStorage;
 }
 function _progressKey() {
   return STATE.studyCode ? `${LS_SAVE}_${STATE.studyCode}` : LS_SAVE;
 }
 function _loadProgressTTL() {
   try {
-    const raw = JSON.parse(_progressStore().getItem(_progressKey()) || "null");
+    let raw = JSON.parse(sessionStorage.getItem(_progressKey()) || "null");
+    if (!raw) {
+      const leg = localStorage.getItem(_progressKey());
+      if (leg) {
+        raw = JSON.parse(leg);
+        try { localStorage.removeItem(_progressKey()); } catch(_) {}
+      }
+    }
     if (!raw || !raw.answers) return null;
-    if (STATE.studyCode && raw.savedAt && (Date.now() - Number(raw.savedAt)) > 86400000) {
-      _progressStore().removeItem(_progressKey());
+    if (raw.savedAt && (Date.now() - Number(raw.savedAt)) > 86400000) {
+      sessionStorage.removeItem(_progressKey());
       return null;
     }
     return raw;
   } catch(e) { return null; }
 }
 function saveLocalProgress() {
-  try { _progressStore().setItem(_progressKey(), JSON.stringify({ mode:STATE.mode, answers:STATE.answers, rts:STATE.rts, paradata:STATE.paradata || {}, nudgeCount:STATE.nudgeCount || 0, qIdx:STATE.qIdx, startedAt:STATE.startedAt, subId:STATE.submissionId, savedAt:Date.now() })); } catch(e) {}
+  try { sessionStorage.setItem(_progressKey(), JSON.stringify({ mode:STATE.mode, answers:STATE.answers, rts:STATE.rts, paradata:STATE.paradata || {}, nudgeCount:STATE.nudgeCount || 0, qIdx:STATE.qIdx, startedAt:STATE.startedAt, subId:STATE.submissionId, savedAt:Date.now() })); } catch(e) {}
 }
 function clearLocalProgress() {
-  try { _progressStore().removeItem(_progressKey()); } catch(e) {}
+  try { localStorage.removeItem(_progressKey()); } catch(e) {}
   try { sessionStorage.removeItem(_progressKey()); } catch(e) {}
 }
 
@@ -559,9 +612,13 @@ function pauseQuiz(fromPopState) {
   showToast("Avance guardado en este dispositivo");
 }
 
-function resetQuiz() {
+function resetQuiz(skipConfirm) {
+  if (!skipConfirm && (Object.keys(STATE.answers || {}).length > 0 || STATE.lastReport)) {
+    if (!window.confirm("¿Reiniciar el tamizaje y borrar las respuestas actuales en pantalla?")) return;
+  }
   clearLocalProgress();
-  STATE.answers = {}; STATE.rts = {}; STATE.paradata = {}; STATE.nudgeCount = 0; STATE.pendingAdvanceAfterSpeed = false; STATE.qIdx = 0; STATE.speedWarned = false;
+  try { sessionStorage.removeItem(SS_LAST_REPORT); } catch(_) {}
+  STATE.answers = {}; STATE.rts = {}; STATE.paradata = {}; STATE.nudgeCount = 0; STATE.pendingAdvanceAfterSpeed = false; STATE.qIdx = 0; STATE.speedWarned = false; STATE.lastReport = null;
   document.getElementById("topBar").style.width = "0%";
   document.getElementById("headerCounter").textContent = "";
   updateStartHint();
@@ -896,6 +953,9 @@ async function finalizeAndShowReport() {
 
   const fecha = new Date().toLocaleDateString("es-ES");
   STATE.lastReport = { res, answers: { ...STATE.answers }, questions: [...STATE.questions], label, evaluator, clinic, includeSig, normKey, scope, fecha, age, sex, medRtAll, clinPd, impChar };
+  if (!STATE.studyCode && !STATE.panelCode) {
+    try { sessionStorage.setItem(SS_LAST_REPORT, JSON.stringify({ ...STATE.lastReport, savedTs: Date.now() })); } catch(_) {}
+  }
 
   // Crisis card SIEMPRE visible si Pregunta 9 >= 1 (incluso si solo comprobante)
   const cc = document.getElementById("crisisCard");
@@ -1112,13 +1172,14 @@ function renderReportView() {
     const val = is8 ? res.phq8 : res.phq9;
     const mx = is8 ? 24 : 27;
     const band = is8 ? res.phq8_band : res.phq9_band;
-    const cw = PHQ_CW[Math.min(27, Math.max(0, Math.round(val)))] || [0,0,0,50,0];
+    const tbl = is8 ? PHQ8_CW : PHQ_CW;
+    const cw = tbl[Math.min(mx, Math.max(0, Math.round(val)))] || [0,0,0,50,0];
     cards.push(`<div class="kpi-card">
       <div class="kpi-lbl">${is8 ? "PHQ-8 · Sintomatología depresiva" : "PHQ-9 · Sintomatología depresiva"}</div>
       <div class="kpi-val">${val} <span style="font-size:0.9rem;font-weight:500;color:var(--muted);">/ ${mx}</span></div>
       <span class="kpi-band ${bandClass(val,10,15)}">${band}</span>
       ${renderSegBar(val, mx, 10)}
-      <div class="kpi-sub">Por encima del <strong>${cw[idxPct]} %</strong> (${strLbl})<br>PROMIS T: <strong>${fmtEs(cw[3],1)}</strong> (±${fmtEs(cw[4],1)})</div>
+      <div class="kpi-sub">Percentil empírico: <strong>P${fmtEs(cw[idxPct],1)}</strong> (${strLbl})<br>${is8 ? "Escala PHQ-8 (sin ítem 9)" : `PROMIS T: <strong>${fmtEs(cw[3],1)}</strong> (±${fmtEs(cw[4],1)})`}</div>
     </div>`);
   }
   if (res.gad7 !== null) {
@@ -1128,7 +1189,7 @@ function renderReportView() {
       <div class="kpi-val" style="color:#0F766E;">${res.gad7} <span style="font-size:0.9rem;font-weight:500;color:var(--muted);">/ 21</span></div>
       <span class="kpi-band ${bandClass(res.gad7,10,15)}">${res.gad7_band}</span>
       ${renderSegBar(res.gad7, 21, 10)}
-      <div class="kpi-sub">Por encima del <strong>${cw[idxPct]} %</strong> (${strLbl})<br>PROMIS T: <strong>${fmtEs(cw[3],1)}</strong> (±${fmtEs(cw[4],1)})</div>
+      <div class="kpi-sub">Percentil empírico: <strong>P${fmtEs(cw[idxPct],1)}</strong> (${strLbl})<br>PROMIS T: <strong>${fmtEs(cw[3],1)}</strong> (±${fmtEs(cw[4],1)})</div>
     </div>`);
   }
   if (res.ads16 !== null || res.ads15 !== null) {
@@ -1602,16 +1663,20 @@ function renderSelfLongitudinalTracker() {
     }
     const badges = [];
     if (prev.phq !== null && curr.phq !== null) {
-      const d = curr.phq - prev.phq;
-      const pct = prev.phq > 0 ? Math.round(((prev.phq - curr.phq) / prev.phq) * 100) : 0;
-      const lbl = d <= -7 ? "Mejoría fiable (RCI)" : (d >= 7 ? "Incremento relevante" : (pct >= 20 ? "Descenso ≥ 20 % (MCID)" : "Estable (variación normal)"));
-      badges.push(`<span style="display:inline-block;padding:0.2rem 0.55rem;border-radius:6px;background:#EEF3F9;color:#1E3A8A;font-size:0.78rem;font-weight:600;">PHQ: ${prev.phq} → ${curr.phq} (${d > 0 ? "+" + d : d} pts · ${lbl})</span>`);
+      const rci = calcIrtRci(prev.phq, curr.phq, "phq9");
+      const d = rci.delta;
+      const lbl = rci.improved
+        ? (rci.remission ? "Recuperación fiable (IRT-RCI)" : "Mejoría fiable (IRT-RCI)")
+        : (rci.deteriorated ? "Incremento fiable (IRT-RCI)" : (rci.mcid20 ? "Descenso ≥ 20 % (MCID)" : "Estable (margen de medida)"));
+      badges.push(`<span style="display:inline-block;padding:0.2rem 0.55rem;border-radius:6px;background:#EEF3F9;color:#1E3A8A;font-size:0.78rem;font-weight:600;">PHQ: ${prev.phq} → ${curr.phq} (${d > 0 ? "+" + d : d} pts · z = ${fmtEs(rci.zRciIrt,2)} · ${lbl})</span>`);
     }
     if (prev.gad !== null && curr.gad !== null) {
-      const d = curr.gad - prev.gad;
-      const pct = prev.gad > 0 ? Math.round(((prev.gad - curr.gad) / prev.gad) * 100) : 0;
-      const lbl = d <= -6 ? "Mejoría fiable (RCI)" : (d >= 6 ? "Incremento relevante" : (pct >= 20 ? "Descenso ≥ 20 % (MCID)" : "Estable (variación normal)"));
-      badges.push(`<span style="display:inline-block;padding:0.2rem 0.55rem;border-radius:6px;background:#F0FDFA;color:#0F766E;font-size:0.78rem;font-weight:600;">GAD-7: ${prev.gad} → ${curr.gad} (${d > 0 ? "+" + d : d} pts · ${lbl})</span>`);
+      const rci = calcIrtRci(prev.gad, curr.gad, "gad7");
+      const d = rci.delta;
+      const lbl = rci.improved
+        ? (rci.remission ? "Recuperación fiable (IRT-RCI)" : "Mejoría fiable (IRT-RCI)")
+        : (rci.deteriorated ? "Incremento fiable (IRT-RCI)" : (rci.mcid20 ? "Descenso ≥ 20 % (MCID)" : "Estable (margen de medida)"));
+      badges.push(`<span style="display:inline-block;padding:0.2rem 0.55rem;border-radius:6px;background:#F0FDFA;color:#0F766E;font-size:0.78rem;font-weight:600;">GAD-7: ${prev.gad} → ${curr.gad} (${d > 0 ? "+" + d : d} pts · z = ${fmtEs(rci.zRciIrt,2)} · ${lbl})</span>`);
     }
     const daysGap = (prev.ts && curr.ts) ? Math.max(0, Math.round((curr.ts - prev.ts) / 86400000)) : null;
     if (daysGap !== null && daysGap <= 7) {
@@ -1638,15 +1703,21 @@ function updateRciComparison() {
   const pPrev = document.getElementById("rciPrevPhq").value;
   if (pPrev !== "" && (r.phq9 !== null || r.phq8 !== null)) {
     const cur = r.phq9 !== null ? r.phq9 : r.phq8;
-    const d = cur - Number(pPrev);
-    const st = d <= -7 ? (Number(pPrev) >= 10 && cur < 10 ? "Recuperación fiable (RCI + bajo umbral)" : "Mejora clínicamente fiable") : (d >= 7 ? "Incremento fiable: revisar en consulta" : "Sin cambio fiable (dentro del margen de medida)");
-    out.push(`<div><strong>Depresión (T1=${pPrev} → T2=${cur}):</strong> Δ = ${d > 0 ? "+"+d : d} pts · ${st}</div>`);
+    const rci = calcIrtRci(Number(pPrev), cur, "phq9");
+    const d = rci.delta;
+    const st = rci.improved
+      ? (rci.remission ? "Recuperación fiable (IRT-RCI 95 % + bajo umbral)" : "Mejoría clínicamente fiable (IRT-RCI 95 %)")
+      : (rci.deteriorated ? "Incremento fiable (IRT-RCI 95 %): revisar en consulta" : (rci.mcid20 ? "Descenso ≥ 20 % (MCID), sin alcanzar umbral IRT-RCI 95 %" : "Sin cambio fiable (dentro del error condicional IRT)"));
+    out.push(`<div><strong>Depresión (T1=${pPrev} → T2=${cur}):</strong> Δ = ${d > 0 ? "+"+d : d} pts · z_RCI(IRT) = ${fmtEs(rci.zRciIrt,3)} · ${st}</div>`);
   }
   const gPrev = document.getElementById("rciPrevGad").value;
   if (gPrev !== "" && r.gad7 !== null) {
-    const d = r.gad7 - Number(gPrev);
-    const st = d <= -6 ? (Number(gPrev) >= 10 && r.gad7 < 10 ? "Recuperación fiable (RCI + bajo umbral)" : "Mejora clínicamente fiable") : (d >= 6 ? "Incremento fiable: revisar en consulta" : "Sin cambio fiable (dentro del margen de medida)");
-    out.push(`<div><strong>Ansiedad (T1=${gPrev} → T2=${r.gad7}):</strong> Δ = ${d > 0 ? "+"+d : d} pts · ${st}</div>`);
+    const rci = calcIrtRci(Number(gPrev), r.gad7, "gad7");
+    const d = rci.delta;
+    const st = rci.improved
+      ? (rci.remission ? "Recuperación fiable (IRT-RCI 95 % + bajo umbral)" : "Mejoría clínicamente fiable (IRT-RCI 95 %)")
+      : (rci.deteriorated ? "Incremento fiable (IRT-RCI 95 %): revisar en consulta" : (rci.mcid20 ? "Descenso ≥ 20 % (MCID), sin alcanzar umbral IRT-RCI 95 %" : "Sin cambio fiable (dentro del error condicional IRT)"));
+    out.push(`<div><strong>Ansiedad (T1=${gPrev} → T2=${r.gad7}):</strong> Δ = ${d > 0 ? "+"+d : d} pts · z_RCI(IRT) = ${fmtEs(rci.zRciIrt,3)} · ${st}</div>`);
   }
   document.getElementById("rciOutput").innerHTML = out.join("");
 }
@@ -1933,10 +2004,18 @@ const _loadedScripts = {};
 function loadScript(src) {
   if (_loadedScripts[src]) return _loadedScripts[src];
   _loadedScripts[src] = new Promise((res, rej) => {
+    let settled = false;
     const s = document.createElement("script");
+    const timer = setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      try { s.remove(); } catch(_) {}
+      delete _loadedScripts[src];
+      rej(new Error("Tiempo de espera agotado al cargar módulo externo (15 s). Reintenta."));
+    }, 15000);
     s.src = src; s.async = true;
-    s.onload = () => res();
-    s.onerror = () => { try { s.remove(); } catch(e){} delete _loadedScripts[src]; rej(new Error("No se pudo cargar " + src)); };
+    s.onload = () => { if (settled) return; settled = true; clearTimeout(timer); res(); };
+    s.onerror = () => { if (settled) return; settled = true; clearTimeout(timer); try { s.remove(); } catch(e){} delete _loadedScripts[src]; rej(new Error("No se pudo cargar " + src)); };
     document.head.appendChild(s);
   });
   return _loadedScripts[src];
@@ -2092,12 +2171,13 @@ async function downloadPDF(previewOnly) {
   if (res.phq9 !== null || res.phq8 !== null) {
     const is8 = res.mode === "phq8" || res.phq9 === null;
     const v = is8 ? res.phq8 : res.phq9;
-    const cw = PHQ_CW[Math.min(27, Math.round(v))] || [0,0,0,50,0];
-    drawPdfBar(is8 ? "PHQ-8 · Sintomatología depresiva" : "PHQ-9 · Sintomatología depresiva", v, is8?24:27, is8?res.phq8_band:res.phq9_band, 10, `Percentil (${strLbl}): P${cw[idxPct]}  ·  PROMIS T: ${fmtEs(cw[3],1)} (±${fmtEs(cw[4],1)})`);
+    const mx = is8 ? 24 : 27;
+    const cw = (is8 ? PHQ8_CW : PHQ_CW)[Math.min(mx, Math.round(v))] || [0,0,0,50,0];
+    drawPdfBar(is8 ? "PHQ-8 · Sintomatología depresiva" : "PHQ-9 · Sintomatología depresiva", v, mx, is8?res.phq8_band:res.phq9_band, 10, `Percentil (${strLbl}): P${fmtEs(cw[idxPct],1)}${is8 ? "  ·  Escala PHQ-8" : `  ·  PROMIS T: ${fmtEs(cw[3],1)} (±${fmtEs(cw[4],1)})`}`);
   }
   if (res.gad7 !== null) {
     const cw = GAD_CW[Math.min(21, Math.round(res.gad7))] || [0,0,0,50,0];
-    drawPdfBar("GAD-7 · Sintomatología ansiosa", res.gad7, 21, res.gad7_band, 10, `Percentil (${strLbl}): P${cw[idxPct]}  ·  PROMIS T: ${fmtEs(cw[3],1)} (±${fmtEs(cw[4],1)})`);
+    drawPdfBar("GAD-7 · Sintomatología ansiosa", res.gad7, 21, res.gad7_band, 10, `Percentil (${strLbl}): P${fmtEs(cw[idxPct],1)}  ·  PROMIS T: ${fmtEs(cw[3],1)} (±${fmtEs(cw[4],1)})`);
   }
   if (res.ads16 !== null || res.ads15 !== null) {
     const is16 = res.ads16 !== null;
@@ -2111,20 +2191,20 @@ async function downloadPDF(previewOnly) {
     doc.setFont("helvetica","bold"); doc.setFontSize(8.5); doc.setTextColor(124,45,18);
     doc.text(`PRIORIDAD CLÍNICA: Ítem 9 marcado (${res.item9} / 3)`, 18, y + 6);
     doc.setFont("helvetica","normal"); doc.setFontSize(7.9);
-    doc.text("Se requiere valoración directa de seguridad y acompañamiento. Líneas gratuitas 24/7: Ecuador 171 opc. 6, España 024, México 800 911 2000, Perú 113 opc. 5, Colombia 106, Chile *4141, EE. UU. 988.", 18, y + 11.2, { maxWidth: 174 });
+    doc.text("Se requiere valoración directa de seguridad y acompañamiento. Líneas gratuitas 24/7: Argentina 0800-999-0091, Ecuador 171 opc. 6, España 024, México 800 911 2000, Perú 113 opc. 5, Colombia 106, Chile *4141, EE. UU. 988.", 18, y + 11.2, { maxWidth: 174 });
     y += 22;
   }
 
   // Orientación serena + Seguimiento RCI
   doc.setFont("helvetica","bold"); doc.setFontSize(9.2); doc.setTextColor(...NAVY);
-  doc.text("III. ORIENTACIÓN CLÍNICA Y SEGUIMIENTO LONGITUDINAL (RCI)", 14, y + 3);
+  doc.text("III. ORIENTACIÓN CLÍNICA Y SEGUIMIENTO LONGITUDINAL (IRT-RCI)", 14, y + 3);
   y += 6.5;
   doc.setFillColor(...SOFT); doc.setDrawColor(...LINE); doc.setLineWidth(0.3);
   doc.roundedRect(14, y, 182, 26, 1.8, 1.8, "FD");
   doc.setFont("helvetica","normal"); doc.setFontSize(8.1); doc.setTextColor(...INK);
   doc.text([
     "• Este protocolo es una herramienta de cribado y seguimiento sintomático; no sustituye una entrevista diagnóstica profesional.",
-    "• Cambio fiable entre sesiones (RCI al 95 %): >= 7 puntos en PHQ-9, >= 6 puntos en GAD-7 y >= 10 puntos en PHQ-ADS (o reducción >= 20 % MCID).",
+    "• Cambio fiable entre sesiones (IRT-EAP RCI al 95 %): |z_RCI| >= 1,96 usando error condicional de medida (o reducción >= 20 % MCID).",
     "• En puntuación >= 10 se recomienda contrastar duración, impacto funcional y descartar episodios previos de hipomanía/manía."
   ], 18, y + 6.5, { maxWidth: 174, lineHeightFactor: 1.45 });
 
@@ -2303,8 +2383,15 @@ async function openPdfPreviewModal(doc, fileName, titleTxt) {
 }
 function downloadCurrentPreviewPdf() {
   if (window._lastPreviewPdfDoc) {
-    window._lastPreviewPdfDoc.save(window._lastPreviewPdfName || "Informe_BIVEC.pdf");
-    showToast("PDF descargado");
+    const fn = window._lastPreviewPdfName || "Informe_BIVEC.pdf";
+    if (window.BivecDownload && typeof window.BivecDownload.smartDownload === "function") {
+      window.BivecDownload.smartDownload(window._lastPreviewPdfDoc.output("blob"), fn).then(ok => {
+        if (ok) showToast("PDF descargado");
+      });
+    } else {
+      window._lastPreviewPdfDoc.save(fn);
+      showToast("PDF descargado");
+    }
   } else {
     downloadPDF(false);
   }
@@ -2319,13 +2406,24 @@ if (typeof navigator.share === "function") {
   if (rsb) rsb.style.display = "inline-flex";
 }
 
+function csvSafeCell(v) {
+  let s = String(v ?? "");
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+
 function exportSingleCsv() {
   if (!STATE.lastReport) return;
   const { res, answers, label, fecha } = STATE.lastReport;
   const hdr = ["ID","Fecha","Modo","PHQ9","PHQ8","GAD7","PHQ_ADS","Item9_Alerta", ...PHQ_ITEMS.map(x=>x.code), ...GAD_ITEMS.map(x=>x.code)];
-  const row = [label, fecha, res.mode, res.phq9??"", res.phq8??"", res.gad7??"", (res.ads16??res.ads15??""), res.item9Alert?1:0, ...PHQ_ITEMS.map(x=>answers[x.code]??""), ...GAD_ITEMS.map(x=>answers[x.code]??"")];
+  const row = [label, fecha, res.mode, res.phq9??"", res.phq8??"", res.gad7??"", (res.ads16??res.ads15??""), res.item9Alert?1:0, ...PHQ_ITEMS.map(x=>answers[x.code]??""), ...GAD_ITEMS.map(x=>answers[x.code]??"")].map(csvSafeCell);
   const blob = new Blob(["\uFEFF" + hdr.join(",") + "\n" + row.join(",")], { type:"text/csv;charset=utf-8;" });
-  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `PHQ9_GAD7_${label.replace(/[^a-zA-Z0-9_-]/g,"_")}.csv`; a.click();
+  const fname = `PHQ9_GAD7_${label.replace(/[^a-zA-Z0-9_-]/g,"_")}.csv`;
+  if (window.BivecDownload && typeof window.BivecDownload.smartDownload === "function") {
+    window.BivecDownload.smartDownload(blob, fname);
+  } else {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fname; a.click();
+  }
 }
 
 // CREACIÓN RÁPIDA DE ESTUDIOS INDIVIDUALES Y GRUPALES CONECTADOS A BIVEC SUITE (IDÉNTICO A BIG FIVE)
@@ -3499,7 +3597,7 @@ async function downloadGroupIndividualZip(btn) {
         zip.file(zipName, out.buffer);
       }
       const isoD = row.created_at ? new Date(row.created_at * 1000).toISOString().slice(0, 10) : "";
-      const cEsc = v => /[",\r\n]/.test(String(v ?? "")) ? `"${String(v).replace(/"/g, '""')}"` : String(v ?? "");
+      const cEsc = v => csvSafeCell(v);
       csvRows.push([
         ...(hasRosterZ ? [realNmZ || ""] : []),
         rawPidZ,
@@ -3526,12 +3624,17 @@ async function downloadGroupIndividualZip(btn) {
     }
 
     const blob = await zip.generateAsync({ type: "blob" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `Informes_Individuales_${STATE.panelCode}_PHQ_GAD_BIVEC.zip`;
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+    const zFname = `Informes_Individuales_${STATE.panelCode}_PHQ_GAD_BIVEC.zip`;
+    if (window.BivecDownload && typeof window.BivecDownload.smartDownload === "function") {
+      await window.BivecDownload.smartDownload(blob, zFname);
+    } else {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = zFname;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+    }
 
     if (!isPro && rows.length > 5) {
       showToast(`5 PDFs de prueba descargados · Bajar los ${rows.length} ($29)`);
@@ -3991,5 +4094,22 @@ document.addEventListener("keydown", e => {
   } catch(e) {}
   updateStartHint();
   renderGuestPanels();
+  try {
+    const prevR = JSON.parse(sessionStorage.getItem(SS_LAST_REPORT) || "null");
+    if (prevR && prevR.res && prevR.savedTs && (Date.now() - Number(prevR.savedTs)) < 7200000) {
+      STATE.lastReport = prevR;
+      STATE.answers = prevR.answers || {};
+      STATE.questions = prevR.questions || [];
+      STATE.normStratum = prevR.normKey || "gen";
+      if (prevR.res.item9Alert) {
+        const cc = document.getElementById("crisisCard");
+        if (cc) cc.style.display = "block";
+        initCrisisSelector(STATE.countryIso || "ES");
+      }
+      renderReportView();
+      showStage("view-report");
+      return;
+    }
+  } catch(_) {}
   showStage("view-start");
 })();

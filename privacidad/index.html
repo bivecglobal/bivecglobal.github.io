@@ -327,29 +327,31 @@
   </section>
 
   <section class="card">
-    <h2>2. Enlaces compartidos (1 a 1 o grupos) y Mi cuenta</h2>
+    <h2>2. Enlaces compartidos (1 a 1 o grupos), datos de salud seudonimizados y Mi cuenta</h2>
     <p>Cuando un psicólogo, docente o tesista crea un enlace de evaluación o utiliza su panel en Mi cuenta (<a href="../app/" rel="nofollow">somosbivec.com/app/</a>):</p>
     <ul>
-      <li>Las respuestas anonimizadas (con código o alias elegido por el evaluado, nunca documento oficial) se transmiten cifradas por <strong>HTTPS</strong> a nuestra infraestructura en Cloudflare (<code>api.somosbivec.com</code>) únicamente para que el evaluador autorizado descargue su informe PDF o base Excel/SPSS.</li>
+      <li><strong>Naturaleza legal (datos seudonimizados sin identificadores directos):</strong> aunque BIVEC Open Lab no recopila nombres civiles, documentos de identidad, correos ni direcciones IP de los participantes, las respuestas de tamizaje clínico (PHQ-9/GAD-7) vinculadas a un código de estudio o a una nómina local del evaluador se tratan bajo estándar estricto de <strong>datos relativos a la salud seudonimizados</strong> (RGPD Art. 9, LOPDP Ecuador Art. 25, Ley 1581 Colombia). En estos estudios, el evaluador o institución actúa como <strong>Responsable del Tratamiento</strong> y BIVEC Open Lab opera como <strong>Encargado técnico</strong>.</li>
+      <li><strong>Infraestructura y subencargados técnicos:</strong> las respuestas seudonimizadas se transmiten cifradas por <strong>HTTPS/TLS</strong> y se almacenan en base de datos Cloudflare D1 (<code>api.somosbivec.com</code>, Cloudflare, Inc.), con los registros de trazas y cuerpos de invocación (<em>invocation logs</em>) desactivados para evitar retención secundaria en logs de servidor.</li>
       <li>Las cuentas de evaluadores almacenan únicamente nombre de perfil, correo electrónico y contraseña protegida mediante hash PBKDF2-SHA256 (100.000 iteraciones con sal única). Nunca vendemos ni compartimos correos con terceros.</li>
       <li>El evaluador puede opcionalmente usar nuestra función de <strong>Nómina Local</strong> (100 % en la memoria del navegador) para mapear códigos anónimos a nombres reales al descargar informes, sin que ningún nombre salga jamás de su equipo.</li>
-      <li>El evaluador es responsable de gestionar el consentimiento informado con sus participantes y de no introducir datos sensibles innecesarios en el alias.</li>
+      <li>El evaluador es responsable de gestionar el consentimiento informado con sus participantes, elegir <strong>PHQ-8</strong> si no cuenta con protocolo clínico de urgencia para el Ítem 9, y no introducir datos identificativos civiles en el alias.</li>
     </ul>
   </section>
 
   <section class="card">
-    <h2>3. Aportes anónimos, descargas, pagos y cookies</h2>
+    <h2>3. Aportes anónimos, descargas, pagos, almacenamiento local y plazos de conservación</h2>
     <ul>
       <li><strong>Aportes en Colaborar:</strong> al subir un Excel o CSV en <a href="../colaborar/">somosbivec.com/colaborar/</a>, tu navegador audita los datos localmente y, solo si decides aportar voluntariamente, envía vectores numéricos anónimos descartando nombres, correos o identificadores.</li>
-      <li><strong>Pagos opcionales (Pase de Estudio y BIVEC Pro):</strong> cuando un usuario decide adquirir una ampliación de capacidad o suscripción anual en <a href="../instituciones/#planes">Planes</a>, el cobro y la facturación fiscal son procesados por <strong>Paddle.com</strong> como Merchant of Record bajo estándares PCI-DSS. BIVEC Open Lab nunca recibe ni almacena números de tarjeta; únicamente registra el identificador de transacción para habilitar la capacidad en tu cuenta.</li>
-      <li><strong>Sin cookies publicitarias ni rastreadores de terceros:</strong> no usamos píxeles de anuncios ni vendemos perfiles. Solo empleamos almacenamiento local técnico (<code>localStorage</code>) para conservar el progreso del test en tu equipo o mantener iniciada tu sesión si así lo eliges.</li>
+      <li><strong>Pagos opcionales (Pase de Estudio y BIVEC Pro):</strong> cuando el cobro en línea esté habilitado mediante <strong>Paddle.com</strong> (Merchant of Record, PCI-DSS), BIVEC Open Lab nunca recibe ni almacena números de tarjeta; únicamente registra el identificador de transacción para habilitar la capacidad en tu cuenta. Mientras la activación se coordina de forma directa vía <a href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>, conservamos únicamente los datos de contacto proporcionados en la solicitud institucional.</li>
+      <li><strong>Sin cookies publicitarias ni aislamiento en PCs compartidas:</strong> no usamos píxeles de anuncios ni vendemos perfiles. Los borradores activos mientras respondes un test y las cohortes locales de <strong>Modo Aula (&lt; 18 años)</strong> se guardan exclusivamente en <code>sessionStorage</code> (se borran automáticamente al cerrar la pestaña del navegador para proteger equipos compartidos). Solo empleamos <code>localStorage</code> técnico si decides mantener iniciada tu sesión de evaluador o guardar preferencias visuales.</li>
+      <li><strong>Plazos de conservación (retención):</strong> las sesiones de cuenta expiran automáticamente a los 30 días de inactividad; los protocolos de estudios creados en <a href="../app/" rel="nofollow">Mi cuenta</a> se conservan mientras el evaluador mantenga el estudio activo y se eliminan de inmediato al borrar el estudio desde el panel (revirtiendo también cualquier suma normativa asociada). Los datos anónimos agregados con consentimiento abierto previo (mayores de 18 años) no contienen vínculo con personas físicas.</li>
       <li><strong>Conteo de descargas e impacto:</strong> las métricas de <a href="../impacto/">Impacto Abierto</a> registran únicamente totales agregados anónimos (evaluaciones, tests válidos, descargas por archivo y país a nivel macro, nunca ciudad ni IP).</li>
     </ul>
   </section>
 
   <section class="card">
-    <h2>4. Derechos de acceso, rectificación y eliminación</h2>
-    <p>Puedes eliminar cualquier estudio o evaluación creada desde tu panel en <a href="../app/" rel="nofollow">Mi cuenta</a> en cualquier momento (lo que elimina sus protocolos y revierte automáticamente cualquier suma normativa asociada). Para solicitar la eliminación completa de tu cuenta de evaluador, corrección de un registro institucional en Impacto Abierto o consultas de comités de ética (CEI / CIEI / CEISH / IRB), escribe a <a href="mailto:lab@somosbivec.com">lab@somosbivec.com</a> indicando el correo de tu cuenta o código de comprobante.</p>
+    <h2>4. Derechos de acceso, rectificación, eliminación y contacto legal</h2>
+    <p>Puedes eliminar cualquier estudio o evaluación creada desde tu panel en <a href="../app/" rel="nofollow">Mi cuenta</a> en cualquier momento (lo que elimina sus protocolos y revierte automáticamente cualquier suma normativa asociada). Para ejercer derechos ARCO/RGPD, solicitar la eliminación completa de tu cuenta de evaluador, corrección de un registro institucional en Impacto Abierto o consultas de comités de ética (CEI / CIEI / CEISH / IRB), escribe al responsable de privacidad de BIVEC Open Lab (Jaime Alexander Imbaquingo Castro, Ecuador) en <a href="mailto:lab@somosbivec.com">lab@somosbivec.com</a> indicando el correo de tu cuenta o código de comprobante; atendemos todas las solicitudes en un plazo máximo de 15 días hábiles.</p>
   </section>
 </main>
 

@@ -225,8 +225,8 @@
       elevation_mean: meanElev,
       consistency: cons,
       consistency_label: consLabel,
-      flat_strict: D <= 3,
-      moderate_diff: D >= 4 && D <= 5,
+      flat_strict: D <= 2,
+      moderate_diff: D >= 3 && D <= 5,
       sharp_diff: D >= 7
     };
   }
@@ -285,8 +285,8 @@
       else if (speedInvalid) redReasons.push("Tiempo acelerado o inválido (" + (Number.isFinite(durSec) ? (durSec + " s") : "ND") + " < 45 s; requiere reaplicación supervisada)");
       else if (quarantined) redReasons.push("Protocolo marcado en revisión de calidad (cuarentena automática; requiere verificación en entrevista)");
     }
-    if (struct.differentiation <= 3 && ((iSum !== null && iSum >= 13) || (ind2Fobo !== null && ind2Fobo >= 4))) {
-      redReasons.push("Perfil plano (D = " + struct.differentiation + " ≤ 3) combinado con alta indecisión o parálisis FOBO");
+    if (struct.differentiation <= 2 && ((iSum !== null && iSum >= 13) || (ind2Fobo !== null && ind2Fobo >= 4))) {
+      redReasons.push("Perfil plano (D = " + struct.differentiation + " ≤ 2) combinado con alta indecisión o parálisis FOBO");
     }
     if (ind3Fam === 5 || (ind3Fam !== null && ind3Fam >= 4 && iSum !== null && iSum >= 14)) {
       redReasons.push("Conflicto o presión externa elevada respecto a la elección de carrera");
@@ -301,8 +301,8 @@
     }
 
     var yellowReasons = [];
-    if (struct.differentiation <= 3 && !redReasons.some(function (r) { return r.indexOf("Perfil plano") !== -1; })) {
-      yellowReasons.push("Perfil indiferenciado (D = " + struct.differentiation + " ≤ 3): requiere talleres exploratorios prácticos");
+    if (struct.differentiation <= 2 && !redReasons.some(function (r) { return r.indexOf("Perfil plano") !== -1; })) {
+      yellowReasons.push("Perfil indiferenciado (D = " + struct.differentiation + " ≤ 2): requiere talleres exploratorios prácticos");
     }
     if (struct.consistency === 1) {
       yellowReasons.push("Consistencia hexagonal baja (tipos opuestos): explorar carreras híbridas o interdisciplinarias");
@@ -310,7 +310,7 @@
     if (deltaVI !== null && deltaVI >= 0.30) {
       yellowReasons.push("Tensión entre interés vocacional y valores laborales prioritarios (Δ_VI = " + deltaVI.toFixed(2).replace(".", ",") + ")");
     }
-    if ((iSum !== null && iSum >= 10 && iSum < 15) || (struct.differentiation >= 4 && struct.differentiation <= 5)) {
+    if ((iSum !== null && iSum >= 10 && iSum < 15) || (struct.differentiation >= 3 && struct.differentiation <= 5)) {
       yellowReasons.push("Indecisión moderada/alta o diferenciación intermedia (D = " + struct.differentiation + (iSum !== null ? (", I_ind = " + iSum + "/20") : "") + ")");
     }
     if (ind2Fobo !== null && ind2Fobo >= 4 && !redReasons.some(function (r) { return r.indexOf("FOBO") !== -1; })) {
@@ -432,7 +432,7 @@
         firstLetterStable: Boolean(p1 && p1 === p2),
         r_t1_t2: rProf,
         dT1: d1, dT2: d2, deltaD: deltaD,
-        flatResolved: (d1 <= 3 && d2 >= 4),
+        flatResolved: (d1 <= 2 && d2 >= 3),
         iT1: i1, iT2: i2, deltaInd: deltaInd,
         triageT1: t1Lvl, triageT2: t2Lvl
       });
@@ -440,7 +440,7 @@
 
     var rVals = pairs.map(function (p) { return p.r_t1_t2; }).filter(function (v) { return v !== null; });
     var indDeltas = pairs.map(function (p) { return p.deltaInd; }).filter(function (v) { return v !== null; });
-    var flatAtT1 = pairs.filter(function (p) { return p.dT1 <= 3; });
+    var flatAtT1 = pairs.filter(function (p) { return p.dT1 <= 2; });
     var flatResolvedCnt = flatAtT1.filter(function (p) { return p.flatResolved; }).length;
     var stableFirst = pairs.filter(function (p) { return p.firstLetterStable; }).length;
 

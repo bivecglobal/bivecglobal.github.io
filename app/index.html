@@ -8,7 +8,7 @@
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://api.somosbivec.com" crossorigin>
-  <script src="../shared/bivec-paywall.js?v=20261223v7" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261223v13" defer></script>
   <script src="../shared/bivec-consent-legal.js?v=20261223v7"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1436,7 +1436,12 @@ async function submitForgot(e) {
   btn.disabled = true; btn.textContent = "Enviando...";
   try {
     const data = await api("/api/auth/forgot", { method: "POST", body: JSON.stringify({ email: document.getElementById("forgotEmail").value.trim() }) });
-    msg.textContent = data.message || "Solicitud procesada.";
+    if (data && data.email_configured === false) {
+      const userEm = encodeURIComponent(document.getElementById("forgotEmail").value.trim());
+      msg.innerHTML = `${esc(data.message || "El envío automático de correo está en mantenimiento.")} <br><a href="mailto:lab@somosbivec.com?subject=Recuperar%20acceso%20BIVEC&body=Correo%20registrado%3A%20${userEm}" style="color:var(--accent);font-weight:700;text-decoration:underline;">Escribir a lab@somosbivec.com ↗</a>`;
+    } else {
+      msg.textContent = data.message || "Solicitud procesada.";
+    }
   } catch (ex) {
     err.textContent = ex.message;
   } finally {
@@ -1569,89 +1574,113 @@ async function loadMe(opts = {}) {
     } catch(e) {}
   }
   let syncedCount = 0;
-  try {
-    // Reclamación segura y paralela (solo elimina de almacenamiento tras éxito o 404/401/409)
+  window._pendingLocalGuestClaims = [];
+  function collectLocalGuestClaims() {
+    const out = [];
+    const seen = new Set();
+    const sources = [
+      ["guest", "bfes_guest_studies_v1"],
+      ["phq_guest", "bivec_phq_guest_studies_v1"],
+      ["voc_guest", "bivec:voc_guest_studies_v1"],
+      ["cbi_guest", "bivec:cbi_guest_studies_v1"],
+      ["cbi_guest_19", "bivec:cbi19_guest_studies_v1"]
+    ];
+    sources.forEach(([src, lsKey]) => {
+      try {
+        const arr = JSON.parse(localStorage.getItem(lsKey) || "[]");
+        if (Array.isArray(arr)) {
+          arr.forEach(g => {
+            const ak = g && (g.adminKey || g.key || "");
+            if (g && g.code && ak && !seen.has(g.code)) {
+              seen.add(g.code);
+              out.push({ src, lsKey, code: g.code, key: ak, title: g.title || g.code });
+            }
+          });
+        }
+      } catch(_) {}
+    });
     try {
-      const pend = JSON.parse(sessionStorage.getItem("bivec:pending_claim") || "null");
-      const gList = JSON.parse(localStorage.getItem("bfes_guest_studies_v1") || "[]");
-      const phqList = JSON.parse(localStorage.getItem("bivec_phq_guest_studies_v1") || "[]");
-      const vocList = JSON.parse(localStorage.getItem("bivec:voc_guest_studies_v1") || "[]");
-      const cbiList = JSON.parse(localStorage.getItem("bivec:cbi_guest_studies_v1") || "[]");
       const leg = JSON.parse(localStorage.getItem("bfes_last_study_v1") || "null");
-      const tasks = [];
-      const seen = new Set();
-      if (pend && pend.code && pend.key) {
-        seen.add(pend.code);
-        tasks.push({ src: "pend", code: pend.code, key: pend.key });
-      }
-      if (Array.isArray(gList)) {
-        gList.forEach(g => {
-          if (g && g.code && g.adminKey && !seen.has(g.code)) {
-            seen.add(g.code);
-            tasks.push({ src: "guest", code: g.code, key: g.adminKey });
-          }
-        });
-      }
-      if (Array.isArray(phqList)) {
-        phqList.forEach(g => {
-          const ak = g && (g.adminKey || g.key || "");
-          if (g && g.code && ak && !seen.has(g.code)) {
-            seen.add(g.code);
-            tasks.push({ src: "phq_guest", code: g.code, key: ak });
-          }
-        });
-      }
-      if (Array.isArray(vocList)) {
-        vocList.forEach(g => {
-          const ak = g && (g.adminKey || g.key || "");
-          if (g && g.code && ak && !seen.has(g.code)) { seen.add(g.code); tasks.push({ src: "voc_guest", code: g.code, key: ak }); }
-        });
-      }
-      if (Array.isArray(cbiList)) {
-        cbiList.forEach(g => {
-          const ak = g && (g.adminKey || g.key || "");
-          if (g && g.code && ak && !seen.has(g.code)) { seen.add(g.code); tasks.push({ src: "cbi_guest", code: g.code, key: ak }); }
-        });
-      }
       if (leg && leg.code && leg.adminKey && !seen.has(leg.code)) {
         seen.add(leg.code);
-        tasks.push({ src: "leg", code: leg.code, key: leg.adminKey });
+        out.push({ src: "leg", lsKey: "bfes_last_study_v1", code: leg.code, key: leg.adminKey, title: leg.title || leg.code });
       }
-      if (tasks.length) {
-        const doneCodes = new Set();
-        const settled = await Promise.allSettled(tasks.map(t =>
-          api("/api/studies/claim", { method: "POST", body: JSON.stringify({ code: t.code, admin_key: t.key }) })
-        ));
-        settled.forEach((r, i) => {
-          if (r.status === "fulfilled") { doneCodes.add(tasks[i].code); syncedCount++; }
-          else if ([401, 404, 409].includes(r.reason?.status)) doneCodes.add(tasks[i].code);
-        });
-        if (pend && doneCodes.has(pend.code)) sessionStorage.removeItem("bivec:pending_claim");
-        if (leg && doneCodes.has(leg.code)) localStorage.removeItem("bfes_last_study_v1");
-        if (Array.isArray(gList) && gList.length) {
-          const remaining = gList.filter(g => g && !doneCodes.has(g.code));
-          if (remaining.length) localStorage.setItem("bfes_guest_studies_v1", JSON.stringify(remaining));
-          else localStorage.removeItem("bfes_guest_studies_v1");
+    } catch(_) {}
+    return out;
+  }
+  window.claimLocalGuestStudiesNow = async function() {
+    const tasks = window._pendingLocalGuestClaims || [];
+    if (!tasks.length) return;
+    const doneCodes = new Set();
+    let okN = 0;
+    const settled = await Promise.allSettled(tasks.map(t =>
+      api("/api/studies/claim", { method: "POST", body: JSON.stringify({ code: t.code, admin_key: t.key }) })
+    ));
+    settled.forEach((r, i) => {
+      if (r.status === "fulfilled") { doneCodes.add(tasks[i].code); okN++; }
+      else if ([401, 404, 409].includes(r.reason?.status)) doneCodes.add(tasks[i].code);
+    });
+    ["bfes_guest_studies_v1", "bivec_phq_guest_studies_v1", "bivec:voc_guest_studies_v1", "bivec:cbi_guest_studies_v1", "bivec:cbi19_guest_studies_v1"].forEach(lsKey => {
+      try {
+        const arr = JSON.parse(localStorage.getItem(lsKey) || "[]");
+        if (Array.isArray(arr) && arr.length) {
+          const rem = arr.filter(g => g && !doneCodes.has(g.code));
+          if (rem.length) localStorage.setItem(lsKey, JSON.stringify(rem));
+          else localStorage.removeItem(lsKey);
         }
-        if (Array.isArray(phqList) && phqList.length) {
-          const remainingPhq = phqList.filter(g => g && !doneCodes.has(g.code));
-          if (remainingPhq.length) localStorage.setItem("bivec_phq_guest_studies_v1", JSON.stringify(remainingPhq));
-          else localStorage.removeItem("bivec_phq_guest_studies_v1");
-        }
-        if (Array.isArray(vocList) && vocList.length) {
-          const remainingVoc = vocList.filter(g => g && !doneCodes.has(g.code));
-          if (remainingVoc.length) localStorage.setItem("bivec:voc_guest_studies_v1", JSON.stringify(remainingVoc));
-          else localStorage.removeItem("bivec:voc_guest_studies_v1");
-        }
-        if (Array.isArray(cbiList) && cbiList.length) {
-          const remainingCbi = cbiList.filter(g => g && !doneCodes.has(g.code));
-          if (remainingCbi.length) localStorage.setItem("bivec:cbi_guest_studies_v1", JSON.stringify(remainingCbi));
-          else localStorage.removeItem("bivec:cbi_guest_studies_v1");
+      } catch(_) {}
+    });
+    try {
+      const leg = JSON.parse(localStorage.getItem("bfes_last_study_v1") || "null");
+      if (leg && doneCodes.has(leg.code)) localStorage.removeItem("bfes_last_study_v1");
+    } catch(_) {}
+    window._pendingLocalGuestClaims = [];
+    document.getElementById("localGuestClaimBanner")?.remove();
+    if (okN > 0) {
+      showToast(okN === 1 ? "1 evaluación vinculada a tu cuenta" : `${okN} evaluaciones vinculadas a tu cuenta`);
+      state = await api("/api/me");
+      saveMeCache();
+      renderSidebar();
+      renderMain();
+    } else {
+      showToast("Esas evaluaciones ya no estaban pendientes.");
+    }
+  };
+  window.dismissLocalGuestClaims = function() {
+    window._pendingLocalGuestClaims = [];
+    try { sessionStorage.setItem("bivec:dismiss_guest_claim", "1"); } catch(_) {}
+    document.getElementById("localGuestClaimBanner")?.remove();
+  };
+  function mountLocalGuestClaimBanner() {
+    if (!window._pendingLocalGuestClaims || !window._pendingLocalGuestClaims.length) return;
+    try { if (sessionStorage.getItem("bivec:dismiss_guest_claim") === "1") return; } catch(_) {}
+    const mainEl = document.getElementById("mainArea");
+    if (!mainEl || document.getElementById("localGuestClaimBanner")) return;
+    const n = window._pendingLocalGuestClaims.length;
+    const codes = window._pendingLocalGuestClaims.slice(0, 3).map(x => esc(x.code)).join(", ") + (n > 3 ? ` (+${n - 3})` : "");
+    const ban = document.createElement("div");
+    ban.id = "localGuestClaimBanner";
+    ban.style.cssText = "background:#F8FAFC;border:1.5px solid #CBD5E1;border-left:4px solid #142B47;border-radius:10px;padding:0.85rem 1rem;margin-bottom:1.1rem;display:flex;justify-content:space-between;align-items:center;gap:0.8rem;flex-wrap:wrap;font-size:0.84rem;color:#0F172A;";
+    ban.innerHTML = `<div><strong>${n === 1 ? "Se encontró 1 evaluación de invitado en este navegador" : `Se encontraron ${n} evaluaciones de invitado en este navegador`}</strong> (${codes}). <span style="color:#475569;">Si usas una PC compartida y no son tuyas, pulsa «Ignorar».</span></div><div style="display:flex;gap:0.45rem;flex-wrap:wrap;"><button type="button" class="btn btn-sm" onclick="claimLocalGuestStudiesNow()">Vincular a mi cuenta</button><button type="button" class="btn btn-ghost btn-sm" onclick="dismissLocalGuestClaims()">Ignorar</button></div>`;
+    mainEl.insertBefore(ban, mainEl.firstChild);
+  }
+  try {
+    // Auto-claim ONLY explicit same-tab pending_claim; localStorage guest studies require explicit user confirmation (shared-PC isolation)
+    try {
+      const pend = JSON.parse(sessionStorage.getItem("bivec:pending_claim") || "null");
+      if (pend && pend.code && pend.key) {
+        try {
+          await api("/api/studies/claim", { method: "POST", body: JSON.stringify({ code: pend.code, admin_key: pend.key }) });
+          syncedCount++;
+          sessionStorage.removeItem("bivec:pending_claim");
+        } catch(errPend) {
+          if ([401, 404, 409].includes(errPend?.status)) sessionStorage.removeItem("bivec:pending_claim");
         }
         if (syncedCount > 0 && !opts.fromAuth) {
-          showToast(syncedCount === 1 ? "1 evaluación guardada en tu cuenta" : `${syncedCount} evaluaciones guardadas en tu cuenta`);
+          showToast("1 evaluación guardada en tu cuenta");
         }
       }
+      window._pendingLocalGuestClaims = collectLocalGuestClaims().filter(x => !(pend && pend.code === x.code));
     } catch(e) {}
 
     state = await api("/api/me");
@@ -1662,6 +1691,7 @@ async function loadMe(opts = {}) {
     document.getElementById("appShell").classList.add("active");
     renderSidebar();
     renderMain();
+    mountLocalGuestClaimBanner();
     const qNew = new URLSearchParams(location.search).get("nueva");
     let pendNew = null;
     try { pendNew = JSON.parse(sessionStorage.getItem("bivec:pending_new_eval") || "null"); } catch(e) {}

@@ -337,11 +337,12 @@
       card.innerHTML = `
         <div class="bpw-ok">
           <div class="bpw-ok-ic">${SVG_CHECK}</div>
-          <h3 class="bpw-h">Solicitud recibida</h3>
-          <p style="font-size:.84rem;color:#334155;margin:.35rem 0 .75rem;">
+          <h3 class="bpw-h">Solicitud registrada</h3>
+          <p style="font-size:.84rem;color:#334155;margin:.35rem 0 .75rem;line-height:1.5;">
             Código de seguimiento: <strong>${esc(_ctx.requestCode || "")}</strong>.<br>
-            Te enviamos el enlace de pago directo a <strong>${esc(_ctx.reqEmail || "")}</strong> para activarlo en minutos.
+            Recibimos tu solicitud para <strong>${esc(_ctx.reqEmail || "")}</strong>. Te responderemos desde <strong>lab@somosbivec.com</strong> en menos de 24 h hábiles con las instrucciones de pago y activación.
           </p>
+          <a class="bpw-btn bpw-btn-ghost" style="margin-bottom:.45rem;text-decoration:none;" href="mailto:lab@somosbivec.com?subject=${encodeURIComponent("Activación BIVEC · " + (_ctx.requestCode || ""))}">Escribir ahora a lab@somosbivec.com ↗</a>
           <button type="button" class="bpw-btn bpw-btn-primary" onclick="BivecPaywall.close()">Continuar</button>
         </div>
       `;
@@ -357,9 +358,9 @@
           <span class="bpw-badge">${SVG_LOCK} Activación directa</span>
           <button type="button" class="bpw-x" onclick="BivecPaywall.close()" aria-label="Cerrar">&times;</button>
         </div>
-        <h3 class="bpw-h">Activar ${esc(targetTxt)}</h3>
+        <h3 class="bpw-h">Solicitar activación: ${esc(targetTxt)}</h3>
         <p style="font-size:.82rem;color:#475569;margin:0 0 .85rem;line-height:1.45;">
-          Déjanos tu correo para enviarte hoy mismo el enlace de pago directo y activar tu acceso en minutos.
+          El cobro automatizado en línea está en fase de habilitación. Déjanos tu correo para registrarlo y te escribiremos desde <strong>lab@somosbivec.com</strong> en menos de 24 h hábiles.
         </p>
         ${_ctx.error ? `<div class="bpw-err">${esc(_ctx.error)}</div>` : ""}
         <div class="bpw-field">
@@ -434,8 +435,8 @@
       : "";
 
     const trustLine = _ctx.activePlan === "study_pass"
-      ? "Pago único en USD vía Paddle (Tarjeta/PayPal) · Sin suscripción · Factura comercial internacional y garantía de 14 días"
-      : "Pago anual en USD vía Paddle (Tarjeta/PayPal) · Cancelas cuando quieras · Factura comercial internacional y garantía de 14 días";
+      ? "Pago único en USD · Sin suscripción · Soporte directo en lab@somosbivec.com y garantía de reembolso de 14 días"
+      : "Suscripción anual en USD · Cancelas cuando quieras · Soporte directo en lab@somosbivec.com y garantía de reembolso de 14 días";
 
     card.innerHTML = `
       <div class="bpw-top">

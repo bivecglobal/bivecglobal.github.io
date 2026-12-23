@@ -13,11 +13,12 @@
     }
   }
 
-  function initWebviewBanner() {
+  function revealWebviewBanner(forceShow) {
     if (!IS_IN_APP) return;
-    var sp = new URLSearchParams(window.location.search);
-    // Do not distract blind group participants while answering
-    if (sp.get("estudio") && !sp.get("panel")) return;
+    if (!forceShow) {
+      var sp = new URLSearchParams(window.location.search);
+      if (sp.get("estudio") && !sp.get("panel")) return;
+    }
     var bar = document.getElementById("webviewBar");
     if (!bar) return;
     bar.style.display = "block";
@@ -28,6 +29,20 @@
       btn.textContent = "Abrir en Chrome ↗";
       btn.style.cssText = "display:inline-block;margin-left:0.55rem;padding:0.18rem 0.58rem;border-radius:6px;background:#142B47;color:#fff;font-weight:600;text-decoration:none;font-size:0.76rem;";
       bar.appendChild(btn);
+    }
+  }
+
+  function initWebviewBanner() {
+    revealWebviewBanner(false);
+  }
+
+  function notifyInAppFallback() {
+    revealWebviewBanner(true);
+    var t = document.getElementById("bivecToast") || document.getElementById("toast");
+    if (t) {
+      t.textContent = "Si WhatsApp/Instagram bloquea la descarga, toca «Abrir en Chrome» arriba.";
+      t.classList.add("show");
+      setTimeout(function () { t.classList.remove("show"); }, 4800);
     }
   }
 
@@ -53,7 +68,11 @@
     setTimeout(function () {
       try { URL.revokeObjectURL(url); } catch (e) {}
       try { a.remove(); } catch (e) {}
-    }, 1500);
+    }, 2000);
+    if (IS_IN_APP) {
+      notifyInAppFallback();
+      return false;
+    }
     return true;
   }
 
@@ -61,6 +80,7 @@
     isInApp: IS_IN_APP,
     isAndroid: IS_ANDROID,
     buildChromeIntent: buildChromeIntent,
+    revealWebviewBanner: revealWebviewBanner,
     smartDownload: smartDownload
   };
 

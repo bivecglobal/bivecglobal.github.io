@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
-  <script src="../shared/bivec-paywall.js?v=20261223v7" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261223v13" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -826,7 +826,7 @@ function updateInstSimulator() {
   const pct = commercialUsd > 0 ? ((savings / commercialUsd) * 100).toFixed(1).replace(".", ",") : "0,0";
   document.getElementById("simCommercial").textContent = "USD " + fmt(commercialUsd) + " (ref. USD 5–15/uso)";
   document.getElementById("simBivec").textContent = bivecLbl;
-  document.getElementById("simSavings").textContent = `Tarifa fija · sin cobro por persona`;
+  document.getElementById("simSavings").textContent = `Ahorro estimado: USD ${fmt(savings)} (${pct} %) · tarifa fija`;
   const recEl = document.getElementById("simRec");
   const ctaHtml = n <= 200
     ? ` <a href="../app/?mode=register" style="color:var(--brand);font-weight:700;text-decoration:underline;margin-left:0.35rem;" rel="nofollow">Empezar gratis →</a>`
@@ -845,10 +845,8 @@ function generateOfficialProforma() {
   const today = new Date().toISOString().slice(0, 10);
   const code = "PRO-" + today.slice(0, 4) + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
   const escH = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  const payNote = "Pago seguro con tarjeta de crédito/débito o PayPal con factura comercial internacional emitida automáticamente por Paddle (Merchant of Record) en https://somosbivec.com/instituciones/#planes. Garantía de reembolso de 14 días.";
-  const w = window.open("", "_blank", "width=840,height=920");
-  if (!w) return;
-  w.document.write("<!DOCTYPE html><html lang='es'><head><meta charset='UTF-8'><title>Proforma " + code + ": BIVEC Open Lab</title>"
+  const payNote = "Documento de referencia institucional. Solicita la activación directa escribiendo a lab@somosbivec.com indicando el código " + code + " (o mediante el checkout en línea en https://somosbivec.com/instituciones/#planes una vez habilitado el procesamiento automatizado). Garantía de reembolso de 14 días calendario.";
+  const docHtml = "<!DOCTYPE html><html lang='es'><head><meta charset='UTF-8'><title>Proforma " + code + ": BIVEC Open Lab</title>"
     + "<style>body{font-family:Inter,system-ui,sans-serif;color:#0F172A;margin:20mm;line-height:1.55;font-size:10.5pt;}h1{font-size:16pt;margin:0;color:#142B47;}.head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #142B47;padding-bottom:12px;margin-bottom:18px;}.meta{font-size:9.5pt;color:#475569;text-align:right;}table{width:100%;border-collapse:collapse;margin:16px 0;}th,td{border:1px solid #CBD5E1;padding:9px 11px;text-align:left;}th{background:#F8FAFC;color:#142B47;font-size:9.5pt;}.tot{font-size:12pt;font-weight:700;text-align:right;}.box{background:#F8FAFC;border:1px solid #E2E8F0;border-left:3px solid #142B47;padding:10px 13px;font-size:9.2pt;margin-top:14px;}@media print{body{margin:14mm;}}</style>"
     + "</head><body>"
     + "<div class='head'><div><h1>BIVEC Open Lab</h1><div style='font-size:9.5pt;color:#475569;'>Psicometría abierta y evaluación institucional · somosbivec.com</div></div>"
@@ -859,8 +857,31 @@ function generateOfficialProforma() {
     + "<div class='tot'>TOTAL A PAGAR: USD " + escH(price) + ".00</div>"
     + "<div class='box'><strong>Cumplimiento de privacidad (0 PII):</strong> BIVEC Open Lab opera sin solicitar nombres civiles, documentos de identidad, correos ni direcciones IP de los participantes evaluados, facilitando el cumplimiento de LOPDP (EC), Ley 1581 (CO), LFPDPPP (MX), Ley 29733 (PE) y RGPD (ES).</div>"
     + "<div class='box'><strong>Instrucciones de pago y activación:</strong> " + escH(payNote) + "</div>"
-    + "<script>window.onload=function(){window.print();};<\/script></body></html>");
-  w.document.close();
+    + "<script>window.onload=function(){try{window.print();}catch(e){}};<\/script></body></html>";
+  const w = window.open("", "_blank", "width=840,height=920");
+  if (w) {
+    w.document.write(docHtml);
+    w.document.close();
+    return;
+  }
+  // Popup blocked fallback (mobile browsers & WebViews): download printable HTML directly
+  const blob = new Blob([docHtml], { type: "text/html;charset=utf-8" });
+  const fname = "Proforma_" + code + "_BIVEC.html";
+  if (window.BivecDownload && typeof window.BivecDownload.smartDownload === "function") {
+    window.BivecDownload.smartDownload(blob, fname);
+  } else {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = fname;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  }
+  const box = document.getElementById("checkoutNotice");
+  if (box) {
+    box.style.display = "block";
+    box.innerHTML = `<strong>Proforma ${code} descargada (${fname}):</strong> tu navegador bloqueó la ventana emergente de impresión, así que guardamos el archivo listo para abrir o imprimir en PDF.`;
+  }
 }
 (function initProfGeo() {
   const bind = function () {

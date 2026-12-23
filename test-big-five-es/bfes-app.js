@@ -208,10 +208,18 @@ const _loadedScripts = {};
 function loadScriptOnce(url) {
   if (_loadedScripts[url]) return _loadedScripts[url];
   _loadedScripts[url] = new Promise((resolve, reject) => {
+    let settled = false;
     const s = document.createElement("script");
+    const timer = setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      try { s.remove(); } catch(_) {}
+      delete _loadedScripts[url];
+      reject(new Error("Tiempo de espera agotado al cargar módulo externo (15 s). Reintenta."));
+    }, 15000);
     s.src = url; s.async = true;
-    s.onload = () => resolve();
-    s.onerror = () => { delete _loadedScripts[url]; reject(new Error("No se pudo cargar un módulo externo. Verifica tu conexión.")); };
+    s.onload = () => { if (settled) return; settled = true; clearTimeout(timer); resolve(); };
+    s.onerror = () => { if (settled) return; settled = true; clearTimeout(timer); try { s.remove(); } catch(_) {} delete _loadedScripts[url]; reject(new Error("No se pudo cargar un módulo externo. Verifica tu conexión.")); };
     document.head.appendChild(s);
   });
   return _loadedScripts[url];
@@ -257,8 +265,8 @@ function fmtDateTime(unixSec) {
 }
 
 const DIRECT_MODE = URL_PARAMS.get("directo") === "1";
-const QUIZ_STORE = localStorage;
-const K_TTL_TS = STUDY_CODE ? `bfes_ttl_${STUDY_CODE}` : "";
+const QUIZ_STORE = sessionStorage;
+const K_TTL_TS = STUDY_CODE ? `bfes_ttl_${STUDY_CODE}` : "bfes_ttl_open";
 let STUDY_META = { found: false, title: STUDY_CODE, institution: "", purpose: "tesis", show_results: false, is_open: true };
 const K_DONE = STUDY_CODE ? `bfes_done_${STUDY_CODE}` : "";
 let SAVED_DONE = null;
@@ -706,6 +714,7 @@ window.addEventListener("popstate", (ev) => {
     idx = 119;
     show("view-quiz");
     renderQuestion();
+    try { history.pushState({ bfesQuiz: true }, ""); } catch(e) {}
     return;
   }
   if (document.getElementById("view-report")?.style.display === "block" && viewingFromPanel && PANEL_CODE) {
@@ -1333,7 +1342,11 @@ function answer(val) {
   }
   curItemBlurs = 0;
   answers[idx] = val;
-  try { QUIZ_STORE.setItem(K_ANS, JSON.stringify(answers)); QUIZ_STORE.setItem(K_PD, JSON.stringify(itemPd)); } catch(e) {}
+  try {
+    QUIZ_STORE.setItem(K_ANS, JSON.stringify(answers));
+    QUIZ_STORE.setItem(K_PD, JSON.stringify(itemPd));
+    if (K_TTL_TS) QUIZ_STORE.setItem(K_TTL_TS, String(Date.now()));
+  } catch(e) {}
   document.querySelectorAll(".scale-opt").forEach(opt => {
     const isSel = Number(opt.dataset.v) === val;
     opt.classList.toggle("is-picked", isSel);
@@ -3190,11 +3203,21 @@ async function downloadExcel() {
 
     const buf = await wb.xlsx.writeBuffer();
     const blob = new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `BF-ES_Informe_${safeId}.xlsx`;
-    a.click();
+    const xFname = `BF-ES_Informe_${safeId}.xlsx`;
+    if (window.BivecDownload && typeof window.BivecDownload.smartDownload === "function") {
+      await window.BivecDownload.smartDownload(blob, xFname);
+    } else {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = xFname;
+      a.click();
+    }
   } else {
+    const csvSafeCell = v => {
+      let s = String(v ?? "");
+      if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+      return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    };
     const h = ["ID","Estudio","Baremo","LongString","IRV","r_pers",
       ...res.domains.flatMap(d => [`PD_${d.code}`,`T_${d.code}`]),
       ...Array.from({length:120}, (_,i) => `i${i+1}`)
@@ -3202,9 +3225,14 @@ async function downloadExcel() {
     const row = [label, STUDY_CODE || "", normKey, res.maxRun, res.irv.toFixed(3), res.rPers.toFixed(3),
       ...res.domains.flatMap(d => [d.pd, d.t.toFixed(2)]),
       ...answers
-    ];
+    ].map(csvSafeCell);
     const blob = new Blob(["\uFEFF" + h.join(",") + "\n" + row.join(",")], { type: "text/csv;charset=utf-8;" });
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `BF-ES_${safeId}.csv`; a.click();
+    const cFname = `BF-ES_${safeId}.csv`;
+    if (window.BivecDownload && typeof window.BivecDownload.smartDownload === "function") {
+      await window.BivecDownload.smartDownload(blob, cFname);
+    } else {
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = cFname; a.click();
+    }
   }
 }
 
@@ -4539,7 +4567,11 @@ async function downloadGroupIndividualZip(btn) {
       }
       const dMap = Object.fromEntries(scRes.domains.map(x => [x.code, Math.round(x.t)]));
       const isoD = p.created_at ? new Date(p.created_at * 1000).toISOString().slice(0, 10) : "";
-      const cEsc = v => /[",\r\n]/.test(String(v ?? "")) ? `"${String(v).replace(/"/g, '""')}"` : String(v ?? "");
+      const cEsc = v => {
+        let s = String(v ?? "");
+        if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+        return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+      };
       csvRows.push([...(hasRosterZ ? [realNmZ || ""] : []), rawPidZ, isoD, scRes.valid ? "Conforme" : "Revisar", dMap.N, dMap.E, dMap.O, dMap.A, dMap.C, zipName].map(cEsc).join(","));
     }
     zip.file("00_Resumen_Grupo.csv", "\uFEFF" + csvRows.join("\r\n"));
@@ -4556,12 +4588,17 @@ async function downloadGroupIndividualZip(btn) {
     }
 
     const blob = await zip.generateAsync({ type: "blob" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `BF-ES_Informes_Individuales_${PANEL_CODE}.zip`;
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+    const zFname = `BF-ES_Informes_Individuales_${PANEL_CODE}.zip`;
+    if (window.BivecDownload && typeof window.BivecDownload.smartDownload === "function") {
+      await window.BivecDownload.smartDownload(blob, zFname);
+    } else {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = zFname;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 400);
+    }
 
     if (!isPro && rows.length > 5) {
       showToast(`ZIP con 5 PDFs gratis descargado. Desbloquea los ${rows.length} con Pase Estudio ($29).`);

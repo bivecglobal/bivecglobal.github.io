@@ -23,23 +23,23 @@
       items: {
         pb1: "¿Con qué frecuencia te sientes cansado/a?",
         pb2: "¿Con qué frecuencia estás físicamente agotado/a?",
-        pb3: "¿Con qué frecuencia estás emocionalmente agotado/a?",
-        pb4: "¿Con qué frecuencia piensas: 'No puedo más'?",
-        pb5: "¿Con qué frecuencia te sientes desgastado/a?",
-        pb6: "¿Con qué frecuencia te sientes débil y susceptible a enfermar?",
-        wb1: "¿Tu trabajo te resulta emocionalmente agotador?",
-        wb2: "¿Te sientes quemado/a por tu trabajo?",
-        wb3: "¿Te frustra tu trabajo?",
-        wb4: "¿Te sientes desgastado/a al final de la jornada laboral?",
-        wb5: "¿Estás agotado/a por la mañana solo de pensar en otro día de trabajo?",
-        wb6: "¿Sientes que cada hora de trabajo es agotadora para ti?",
-        wb7: "¿Tienes suficiente energía para tu familia y amigos durante tu tiempo libre?",
-        cb1: "¿Te resulta difícil trabajar con {N}?",
-        cb2: "¿Te resulta frustrante trabajar con {N}?",
-        cb3: "¿Sientes que trabajar con {N} te quita mucha energía?",
+        pb3: "¿Con qué frecuencia estás psicológicamente agotado/a?",
+        pb4: "¿Con qué frecuencia piensas «no puedo más»?",
+        pb5: "¿Con qué frecuencia te sientes agotado/a?",
+        pb6: "¿Con qué frecuencia te sientes débil y susceptible de enfermar?",
+        wb1: "¿Tu trabajo es emocionalmente agotador?",
+        wb2: "¿Te sientes quemado/a o desgastado/a por tu trabajo?",
+        wb3: "¿Te sientes frustrado/a por tu trabajo?",
+        wb4: "¿Te sientes agotado/a al final de tu jornada laboral?",
+        wb5: "¿Por la mañana te agota pensar en otro día de trabajo?",
+        wb6: "¿Sientes que cada hora de trabajo es agotadora?",
+        wb7: "¿Tienes suficiente energía para la familia y los amigos durante el tiempo libre?",
+        cb1: "¿Es duro trabajar con {N}?",
+        cb2: "¿Trabajar con {N} consume tu energía?",
+        cb3: "¿Es frustrante trabajar con {N}?",
         cb4: "¿Sientes que das más de lo que recibes cuando trabajas con {N}?",
         cb5: "¿Estás cansado/a de trabajar con {N}?",
-        cb6: "¿A veces te preguntas cuánto tiempo más podrás seguir trabajando con {N}?"
+        cb6: "¿A veces te preguntas cuánto tiempo podrás continuar trabajando con {N}?"
       }
     },
     usted: {
@@ -49,23 +49,23 @@
       items: {
         pb1: "¿Con qué frecuencia se siente cansado/a?",
         pb2: "¿Con qué frecuencia está físicamente agotado/a?",
-        pb3: "¿Con qué frecuencia está emocionalmente agotado/a?",
-        pb4: "¿Con qué frecuencia piensa: 'No puedo más'?",
-        pb5: "¿Con qué frecuencia se siente desgastado/a?",
-        pb6: "¿Con qué frecuencia se siente débil y susceptible a enfermar?",
-        wb1: "¿Su trabajo le resulta emocionalmente agotador?",
-        wb2: "¿Se siente quemado/a por su trabajo?",
-        wb3: "¿Le frustra su trabajo?",
-        wb4: "¿Se siente desgastado/a al final de la jornada laboral?",
-        wb5: "¿Está agotado/a por la mañana solo de pensar en otro día de trabajo?",
-        wb6: "¿Siente que cada hora de trabajo es agotadora para usted?",
-        wb7: "¿Tiene suficiente energía para su familia y amigos durante su tiempo libre?",
-        cb1: "¿Le resulta difícil trabajar con {N}?",
-        cb2: "¿Le resulta frustrante trabajar con {N}?",
-        cb3: "¿Siente que trabajar con {N} le quita mucha energía?",
+        pb3: "¿Con qué frecuencia está psicológicamente agotado/a?",
+        pb4: "¿Con qué frecuencia piensa «no puedo más»?",
+        pb5: "¿Con qué frecuencia se siente agotado/a?",
+        pb6: "¿Con qué frecuencia se siente débil y susceptible de enfermar?",
+        wb1: "¿Su trabajo es emocionalmente agotador?",
+        wb2: "¿Se siente quemado/a o desgastado/a por su trabajo?",
+        wb3: "¿Se siente frustrado/a por su trabajo?",
+        wb4: "¿Se siente agotado/a al final de su jornada laboral?",
+        wb5: "¿Por la mañana le agota pensar en otro día de trabajo?",
+        wb6: "¿Siente que cada hora de trabajo es agotadora?",
+        wb7: "¿Tiene suficiente energía para la familia y los amigos durante su tiempo libre?",
+        cb1: "¿Es duro trabajar con {N}?",
+        cb2: "¿Trabajar con {N} consume su energía?",
+        cb3: "¿Le resulta frustrante trabajar con {N}?",
         cb4: "¿Siente que da más de lo que recibe cuando trabaja con {N}?",
         cb5: "¿Está cansado/a de trabajar con {N}?",
-        cb6: "¿A veces se pregunta cuánto tiempo más podrá seguir trabajando con {N}?"
+        cb6: "¿A veces se pregunta cuánto tiempo podrá continuar trabajando con {N}?"
       }
     },
     vos: {
@@ -75,23 +75,23 @@
       items: {
         pb1: "¿Con qué frecuencia te sentís cansado/a?",
         pb2: "¿Con qué frecuencia estás físicamente agotado/a?",
-        pb3: "¿Con qué frecuencia estás emocionalmente agotado/a?",
-        pb4: "¿Con qué frecuencia pensás: 'No puedo más'?",
-        pb5: "¿Con qué frecuencia te sentís desgastado/a?",
-        pb6: "¿Con qué frecuencia te sentís débil y susceptible a enfermar?",
-        wb1: "¿Tu trabajo te resulta emocionalmente agotador?",
-        wb2: "¿Te sentís quemado/a por tu trabajo?",
-        wb3: "¿Te frustra tu trabajo?",
-        wb4: "¿Te sentís desgastado/a al final de la jornada laboral?",
-        wb5: "¿Estás agotado/a por la mañana solo de pensar en otro día de trabajo?",
-        wb6: "¿Sentís que cada hora de trabajo es agotadora para vos?",
-        wb7: "¿Tenés suficiente energía para tu familia y amigos durante tu tiempo libre?",
-        cb1: "¿Te resulta difícil trabajar con {N}?",
-        cb2: "¿Te resulta frustrante trabajar con {N}?",
-        cb3: "¿Sentís que trabajar con {N} te quita mucha energía?",
+        pb3: "¿Con qué frecuencia estás psicológicamente agotado/a?",
+        pb4: "¿Con qué frecuencia pensás «no puedo más»?",
+        pb5: "¿Con qué frecuencia te sentís agotado/a?",
+        pb6: "¿Con qué frecuencia te sentís débil y susceptible de enfermar?",
+        wb1: "¿Tu trabajo es emocionalmente agotador?",
+        wb2: "¿Te sentís quemado/a o desgastado/a por tu trabajo?",
+        wb3: "¿Te sentís frustrado/a por tu trabajo?",
+        wb4: "¿Te sentís agotado/a al final de tu jornada laboral?",
+        wb5: "¿Por la mañana te agota pensar en otro día de trabajo?",
+        wb6: "¿Sentís que cada hora de trabajo es agotadora?",
+        wb7: "¿Tenés suficiente energía para la familia y los amigos durante tu tiempo libre?",
+        cb1: "¿Es duro trabajar con {N}?",
+        cb2: "¿Trabajar con {N} te consume la energía?",
+        cb3: "¿Te resulta frustrante trabajar con {N}?",
         cb4: "¿Sentís que das más de lo que recibís cuando trabajás con {N}?",
         cb5: "¿Estás cansado/a de trabajar con {N}?",
-        cb6: "¿A veces te preguntás cuánto tiempo más podrás seguir trabajando con {N}?"
+        cb6: "¿A veces te preguntás cuánto tiempo podrás continuar trabajando con {N}?"
       }
     }
   };
@@ -1117,6 +1117,10 @@
 
   function triggerDownload(bytes, filename, mime) {
     var blob = new Blob([bytes], { type: mime });
+    if (global.BivecDownload && typeof global.BivecDownload.smartDownload === "function") {
+      global.BivecDownload.smartDownload(blob, filename);
+      return;
+    }
     var url = URL.createObjectURL(blob);
     var a = document.createElement("a");
     a.href = url; a.download = filename;

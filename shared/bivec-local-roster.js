@@ -256,13 +256,21 @@
     });
   }
 
+  function safeSpreadCell(v) {
+    const s = String(v == null ? "" : v);
+    return /^[=+\-@\t\r]/.test(s) ? ("'" + s) : s;
+  }
+  function csvSafe(v) {
+    return '"' + safeSpreadCell(v).replace(/"/g, '""') + '"';
+  }
+
   function downloadKeyExcel(rows, studyCode) {
     const safeCode = sanitizeFilePart(studyCode || "ESTUDIO");
     if (typeof global.XLSX !== "undefined") {
       const wb = global.XLSX.utils.book_new();
       const ws1 = global.XLSX.utils.aoa_to_sheet([
         ["Codigo", "Nombre_Real", "Enlace_Personalizado", "Mensaje_WhatsApp"],
-        ...rows.map(r => [r.code, r.name, r.url, r.wa])
+        ...rows.map(r => [safeSpreadCell(r.code), safeSpreadCell(r.name), safeSpreadCell(r.url), safeSpreadCell(r.wa)])
       ]);
       ws1["!cols"] = [{ wch: 14 }, { wch: 30 }, { wch: 56 }, { wch: 64 }];
       global.XLSX.utils.book_append_sheet(wb, ws1, "Nomina_Privada");
@@ -279,17 +287,22 @@
       global.XLSX.writeFile(wb, `Llave_Privada_LOCAL_${safeCode}.xlsx`);
       return;
     }
-    // Clean UTF-8 BOM CSV fallback
+    // Clean UTF-8 BOM CSV fallback (CSV/DDE formula injection neutralized)
     const csvLines = [
       "Codigo,Nombre_Real,Enlace_Personalizado",
-      ...rows.map(r => `"${r.code.replace(/"/g, '""')}","${r.name.replace(/"/g, '""')}","${r.url.replace(/"/g, '""')}"`)
+      ...rows.map(r => `${csvSafe(r.code)},${csvSafe(r.name)},${csvSafe(r.url)}`)
     ];
     const blob = new Blob(["\uFEFF" + csvLines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `Llave_Privada_LOCAL_${safeCode}.csv`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    const fname = `Llave_Privada_LOCAL_${safeCode}.csv`;
+    if (global.BivecDownload && typeof global.BivecDownload.smartDownload === "function") {
+      global.BivecDownload.smartDownload(blob, fname);
+    } else {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = fname;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    }
   }
 
   function openPrepModal(opts) {

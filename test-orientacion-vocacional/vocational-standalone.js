@@ -305,20 +305,24 @@
     syncStartScreenState();
   }
 
+  var LAST_REPORT_KEY = "bivec:voc_last_report_v1";
+
   function loadOpenProgress() {
     if (PANEL_CODE) return;
     try {
-      var raw = JSON.parse(localStorage.getItem(getOpenAnsKey()) || "null");
-      if (STUDY_CODE) {
-        if (raw && raw.ts && (Date.now() - Number(raw.ts)) < 86400000 && Array.isArray(raw.answers) && raw.answers.length === 30) {
-          state.answers = raw.answers.map(function (v) { return (v >= 0 && v <= 4) ? Number(v) : null; });
-          if (raw.subId) state.submissionId = String(raw.subId);
-        } else if (raw && raw.ts && (Date.now() - Number(raw.ts)) >= 86400000) {
-          localStorage.removeItem(getOpenAnsKey());
+      // Clean any legacy localStorage draft on shared PCs after reading once
+      var raw = JSON.parse(sessionStorage.getItem(getOpenAnsKey()) || localStorage.getItem(getOpenAnsKey()) || "null");
+      try { localStorage.removeItem(getOpenAnsKey()); } catch (_) {}
+      if (raw && !Array.isArray(raw) && Array.isArray(raw.answers) && raw.answers.length === 30) {
+        if (raw.ts && (Date.now() - Number(raw.ts)) >= 86400000) {
+          sessionStorage.removeItem(getOpenAnsKey());
+          return;
         }
-        return;
-      }
-      if (Array.isArray(raw) && raw.length === 30) {
+        state.answers = raw.answers.map(function (v) { return (v >= 0 && v <= 4) ? Number(v) : null; });
+        if (raw.subId) state.submissionId = String(raw.subId);
+        if (raw.startedAt && Number.isFinite(Number(raw.startedAt))) state.startedAt = Number(raw.startedAt);
+        if (Array.isArray(raw.paradata)) state.paradata = raw.paradata;
+      } else if (Array.isArray(raw) && raw.length === 30) {
         state.answers = raw.map(function (v) { return (v >= 0 && v <= 4) ? Number(v) : null; });
       }
     } catch (e) {}
@@ -327,11 +331,13 @@
   function saveOpenProgress() {
     if (PANEL_CODE) return;
     try {
-      if (STUDY_CODE) {
-        localStorage.setItem(getOpenAnsKey(), JSON.stringify({ answers: state.answers, subId: state.submissionId, ts: Date.now() }));
-      } else {
-        localStorage.setItem(getOpenAnsKey(), JSON.stringify(state.answers));
-      }
+      sessionStorage.setItem(getOpenAnsKey(), JSON.stringify({
+        answers: state.answers,
+        subId: state.submissionId,
+        startedAt: state.startedAt || Date.now(),
+        paradata: state.paradata || [],
+        ts: Date.now()
+      }));
     } catch (e) {}
   }
 
@@ -523,7 +529,10 @@
     if (!fromPopState) showToast("Avance guardado en este dispositivo");
   }
 
-  function resetQuiz() {
+  function resetQuiz(skipConfirm) {
+    if (!skipConfirm && (countAnswered() > 0 || state.lastResult)) {
+      if (!window.confirm("¿Reiniciar la evaluación y borrar las respuestas actuales en pantalla?")) return;
+    }
     state.answers = new Array(30).fill(null);
     state.paradata = [];
     state.blurCounts = new Array(30).fill(0);
@@ -543,7 +552,11 @@
     state.enrichedMatches = null;
     state.lastTriage = null;
     state.submissionId = "voc_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
-    try { localStorage.removeItem(getOpenAnsKey()); } catch (e) {}
+    try {
+      sessionStorage.removeItem(getOpenAnsKey());
+      sessionStorage.removeItem(LAST_REPORT_KEY);
+      localStorage.removeItem(getOpenAnsKey());
+    } catch (e) {}
     showView("view-start");
     syncStartScreenState();
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -843,7 +856,17 @@
     var dur = state.startedAt ? Math.max(1, Math.round((Date.now() - state.startedAt) / 1000)) : 90;
     state.lastResult = scoreAnswersArray(state.answers, dur, state.big5T, state.big5Enabled);
     if (!STUDY_CODE) {
-      try { localStorage.removeItem(getOpenAnsKey()); } catch (e) {}
+      try {
+        sessionStorage.removeItem(getOpenAnsKey());
+        localStorage.removeItem(getOpenAnsKey());
+        sessionStorage.setItem(LAST_REPORT_KEY, JSON.stringify({
+          answers: state.answers.slice(),
+          duration_sec: dur,
+          itemMode: state.itemMode,
+          country: state.country,
+          ts: Date.now()
+        }));
+      } catch (e) {}
     }
     if (STUDY_CODE) {
       submitStudyParticipantProtocol();
@@ -1262,15 +1285,29 @@
     }
   }
 
+  function isCurrentAccountPaid() {
+    try {
+      var st = (state.panelData && state.panelData.study) || {};
+      var ws = (state.panelData && state.panelData.workspace_defaults) || {};
+      var ent = (state.panelData && state.panelData.entitlements) || {};
+      if (ent.zip_bulk || st.tier === "pro" || st.tier === "study_pass" || ws.plan === "pro") return true;
+      var rd = JSON.parse(localStorage.getItem("bivec:report_defaults") || "{}");
+      return rd && rd.plan === "pro";
+    } catch (e) { return false; }
+  }
+
   function downloadIndividualDocx() {
     if (!state.lastResult || !window.BivecVocationalExport) return;
+    var paid = isCurrentAccountPaid();
+    var wantComm = Boolean(el("vocCommercialExportChk")?.checked);
     window.BivecVocationalExport.downloadVocationalReportDocx({
       result: state.lastResult,
       enrichedMatches: state.enrichedMatches || null,
       itemMode: state.lastResult.item_mode || state.itemMode,
       big5T: state.big5Enabled ? state.big5T : null,
       country: state.country,
-      commercialMode: Boolean(el("vocCommercialExportChk")?.checked),
+      commercialMode: Boolean(wantComm && paid) || Boolean(paid && state.country === "CL"),
+      omitNonCommercialLabor: Boolean(paid || wantComm),
       orgName: el("vocOrgNameInp")?.value || "",
       counselorName: el("vocCounselorInp")?.value || "",
       participantAlias: el("vocAliasInp")?.value || "",
@@ -2603,7 +2640,8 @@
           courseCode: st.code || PANEL_CODE,
           groupTitle: st.title || st.code || PANEL_CODE,
           country: state.country,
-          commercialMode: Boolean(wantComm && isPaid),
+          commercialMode: Boolean(wantComm && isPaid) || Boolean(isPaid && state.country === "CL"),
+          omitNonCommercialLabor: Boolean(isPaid || wantComm),
           orgName: st.institution || wsDef.clinic || el("vocOrgNameInp")?.value || "",
           counselorName: st.report_evaluator || wsDef.evaluator || el("vocCounselorInp")?.value || "",
           sourceMeta: state.cwData.labor_sources[state.country] || state.cwData.labor_sources.INT
@@ -2619,10 +2657,19 @@
 
   // =========================================================================
   // CLASSROOM 0-PII LOCAL COHORT (<18) & ADULT OPEN-SCIENCE OPT-IN
+  // Stored in sessionStorage (shared school PC privacy: wiped when tab closes)
   // =========================================================================
   function loadClassroomStorage() {
     try {
-      var raw = localStorage.getItem(CLASSROOM_STORAGE_KEY);
+      var raw = sessionStorage.getItem(CLASSROOM_STORAGE_KEY);
+      if (!raw) {
+        var leg = localStorage.getItem(CLASSROOM_STORAGE_KEY);
+        if (leg) {
+          raw = leg;
+          sessionStorage.setItem(CLASSROOM_STORAGE_KEY, leg);
+          localStorage.removeItem(CLASSROOM_STORAGE_KEY);
+        }
+      }
       if (raw) {
         var p = JSON.parse(raw);
         if (Array.isArray(p.records)) state.classroomRecords = p.records;
@@ -2633,10 +2680,11 @@
 
   function saveClassroomStorage() {
     try {
-      localStorage.setItem(CLASSROOM_STORAGE_KEY, JSON.stringify({
+      sessionStorage.setItem(CLASSROOM_STORAGE_KEY, JSON.stringify({
         courseCode: state.courseCode,
         records: state.classroomRecords
       }));
+      localStorage.removeItem(CLASSROOM_STORAGE_KEY);
     } catch (e) {}
   }
 
@@ -2736,12 +2784,17 @@
 
   function exportClassroomJson() {
     if (!state.classroomRecords.length) { showToast("No hay registros locales para respaldar.", true); return; }
+    var fname = "BIVEC_Cohorte_ModoAula_" + (state.courseCode || "0PII").replace(/[^A-Za-z0-9_-]/g, "_") + ".json";
     var blob = new Blob([JSON.stringify({ version: "2.0", courseCode: state.courseCode, exportedAt: new Date().toISOString(), records: state.classroomRecords }, null, 2)], { type: "application/json" });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement("a");
-    a.href = url; a.download = "BIVEC_Cohorte_ModoAula_" + (state.courseCode || "0PII").replace(/[^A-Za-z0-9_-]/g, "_") + ".json";
-    document.body.appendChild(a); a.click();
-    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1200);
+    if (window.BivecDownload && typeof window.BivecDownload.smartDownload === "function") {
+      window.BivecDownload.smartDownload(blob, fname);
+    } else {
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url; a.download = fname;
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1200);
+    }
     showToast("Respaldo JSON 0-PII descargado");
   }
 
@@ -2863,7 +2916,8 @@
       itemMode: state.itemMode,
       courseCode: el("vocCourseCodeInp")?.value || state.courseCode,
       country: state.country,
-      commercialMode: Boolean(wantComm && isPaid),
+      commercialMode: Boolean(wantComm && isPaid) || Boolean(isPaid && state.country === "CL"),
+      omitNonCommercialLabor: Boolean(isPaid || wantComm),
       orgName: el("vocOrgNameInp")?.value || "",
       counselorName: el("vocCounselorInp")?.value || "",
       sourceMeta: state.cwData.labor_sources[state.country] || state.cwData.labor_sources.INT
@@ -3064,6 +3118,18 @@
       if (modo === "aula" || modo === "colegios") toggleClassroomMode(true);
       else if (modo === "1a1" || modo === "uno") toggleModePanel("one");
       else if (modo === "grupo" || modo === "tesis") toggleModePanel("group");
+      else {
+        // Restore last completed self-report on accidental page reload (sessionStorage only)
+        try {
+          var prevRep = JSON.parse(sessionStorage.getItem(LAST_REPORT_KEY) || "null");
+          if (prevRep && Array.isArray(prevRep.answers) && prevRep.answers.length === 30 && prevRep.answers.every(function (v) { return v >= 0 && v <= 4; }) && (Date.now() - Number(prevRep.ts || 0)) < 7200000) {
+            state.answers = prevRep.answers;
+            if (prevRep.itemMode === "bivec_beta") setItemMode("bivec_beta");
+            state.lastResult = scoreAnswersArray(state.answers, prevRep.duration_sec || 90, state.big5T, state.big5Enabled);
+            renderReportView(true);
+          }
+        } catch (e) {}
+      }
     }).catch(function () {
       showView("view-start");
       showToast("No se pudieron cargar los reactivos. Recarga la página.", true);
@@ -3347,12 +3413,16 @@
           return;
         }
       }
-      var a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = fname;
-      a.click();
-      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
-      showToast("Tarjeta PNG descargada (" + vocCardState.format.replace("x", ":") + ")");
+      if (window.BivecDownload && typeof window.BivecDownload.smartDownload === "function") {
+        window.BivecDownload.smartDownload(blob, fname);
+      } else {
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = fname;
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+      }
+      showToast("Tarjeta PNG lista (" + vocCardState.format.replace("x", ":") + ")");
     }, "image/png");
   }
 

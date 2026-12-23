@@ -141,11 +141,12 @@
     try { localStorage.setItem(K_QTHEME, on ? "night" : "day"); } catch(e){}
   };
 
+  var K_CBI_LAST_REP = "bivec:cbi19_last_report_v1";
   function _progKey(){ return "bivec:cbi19_prog_v2_" + (ST.studyCode || "open"); }
   function saveCbiProgress(){
     if(ST.panelCode && !ST.studyCode) return;
     try {
-      localStorage.setItem(_progKey(), JSON.stringify({
+      sessionStorage.setItem(_progKey(), JSON.stringify({
         includeClient: ST.includeClient,
         targetNoun: ST.targetNoun,
         register: ST.register || "tu",
@@ -167,16 +168,20 @@
   function loadCbiProgress(){
     if(ST.panelCode && !ST.studyCode) return null;
     try {
-      var raw = JSON.parse(localStorage.getItem(_progKey()) || "null");
+      var raw = JSON.parse(sessionStorage.getItem(_progKey()) || localStorage.getItem(_progKey()) || "null");
+      try { localStorage.removeItem(_progKey()); } catch(_){}
       if(!raw || !raw.answers) return null;
       if(raw.savedAt && (Date.now() - Number(raw.savedAt)) > 86400000){
-        localStorage.removeItem(_progKey());
+        sessionStorage.removeItem(_progKey());
         return null;
       }
       return raw;
     } catch(e){ return null; }
   }
-  function clearCbiProgress(){ try { localStorage.removeItem(_progKey()); } catch(e){} }
+  function clearCbiProgress(){
+    try { sessionStorage.removeItem(_progKey()); } catch(e){}
+    try { localStorage.removeItem(_progKey()); } catch(e){}
+  }
 
   function syncSavedHint(){
     if(ST.panelCode) return;
@@ -610,6 +615,26 @@
           if(vista === "equipo" || vista === "b2b" || vista === "empresa") switchCbiAppTab("b2b", true);
           else if(modo === "1a1" || modo === "uno") toggleCbiModePanel("one");
           else if(modo === "grupo" || modo === "tesis") toggleCbiModePanel("group");
+          else {
+            try {
+              var prevC = JSON.parse(sessionStorage.getItem(K_CBI_LAST_REP) || "null");
+              if(prevC && prevC.res && prevC.ts && (Date.now() - Number(prevC.ts)) < 7200000){
+                ST.lastRes = prevC.res;
+                ST.answers = prevC.answers || {};
+                ST.includeClient = prevC.includeClient !== false;
+                ST.targetNoun = prevC.targetNoun || "clientes o usuarios";
+                ST.register = prevC.register || "tu";
+                ST.includeJdr = Boolean(prevC.includeJdr);
+                ST.jdrAnswers = prevC.jdrAnswers || {};
+                ST.sgicObj = prevC.sgicObj || null;
+                ST.orgContext = prevC.orgContext || null;
+                renderCbiResultCards(ST.lastRes, prevC.country || "INT", { subline: prevC.subline || "" });
+                setProg(100);
+                showScreen("scrResult");
+                drawChart(ST.lastRes);
+              }
+            } catch(_){}
+          }
         }
         document.body.classList.remove("boot-hide");
       });
@@ -846,14 +871,18 @@
     var rts = Object.keys(ST.para).map(function(k){ return ST.para[k].tc * 50; }).sort(function(a,b){ return a-b; });
     var medRt = rts.length ? rts[Math.floor(rts.length/2)] : 0;
     var fastPct = rts.length ? Math.round((rts.filter(function(x){ return x < 1200; }).length / rts.length) * 100) : 0;
-    var answeredRaw = Object.keys(ST.answers).map(function(k){ return ST.answers[k]; }).filter(function(v){ return v !== undefined && v !== null; });
-    var uniqueRaw = answeredRaw.filter(function(v, i, a){ return a.indexOf(v) === i; }).length;
-    var straightlining = answeredRaw.length >= 10 && uniqueRaw <= 1;
-    var rushed = elapsedSec < 25 || (rts.length >= 10 && fastPct >= 50);
+    var orderedAns = ITEMS_BASE.map(function(it){ return ST.answers[it.id]; }).filter(function(v){ return v !== undefined && v !== null; });
+    var maxRun = 0, curRun = 0, prevRun = null;
+    orderedAns.forEach(function(v){
+      if(v === prevRun) curRun++; else { curRun = 1; prevRun = v; }
+      if(curRun > maxRun) maxRun = curRun;
+    });
+    var straightlining = maxRun >= 12;
+    var rushed = elapsedSec < 20 || (rts.length >= 10 && fastPct >= 50);
     var qualityFlags = [];
-    if(straightlining) qualityFlags.push("Patrón de respuesta idéntica en todos los ítems (incluido el ítem invertido wb7)");
+    if(straightlining) qualityFlags.push("Patrón repetitivo (" + maxRun + " respuestas idénticas seguidas, incluido el ítem invertido wb7)");
     if(rushed) qualityFlags.push("Tiempo total o por reactivo muy rápido (" + elapsedSec + " s; " + fastPct + " % < 1,2 s)");
-    return {PB:pb, WB:wb, CB:cb, elapsedSec:elapsedSec, medRt:medRt, fastPct:fastPct, straightlining:straightlining, rushed:rushed, qualityFlags:qualityFlags, alertPB75:(pb.score!==null && pb.score>=75)};
+    return {PB:pb, WB:wb, CB:cb, elapsedSec:elapsedSec, medRt:medRt, fastPct:fastPct, longstring:maxRun, straightlining:straightlining, rushed:rushed, qualityFlags:qualityFlags, alertPB75:(pb.score!==null && pb.score>=75)};
   }
 
   function drawChart(res){
@@ -1068,11 +1097,21 @@
     if(batBox){ batBox.style.display = nextBatHtml ? "block" : "none"; batBox.innerHTML = nextBatHtml; }
     var nowStr = new Date().toLocaleDateString("es-ES", {year:"numeric",month:"long",day:"numeric"});
     var regLbl = (window.BivecCbiV2 && window.BivecCbiV2.REGISTERS[ST.register]) ? window.BivecCbiV2.REGISTERS[ST.register].label : "Tú (Molinero Ruiz, 2013)";
+    var subLineTxt = "Evaluación completada el " + nowStr + " en " + res.elapsedSec + " s · Registro: " + regLbl + " · 3 subescalas independientes.";
     renderCbiResultCards(res, country, {
-      subline: "Evaluación completada el " + nowStr + " en " + res.elapsedSec + " s · Registro: " + regLbl + " · 3 subescalas independientes.",
+      subline: subLineTxt,
       keepReceipt: Boolean(ST.studyCode),
       keepBatteryNext: Boolean(nextBatHtml)
     });
+    if(!ST.studyCode && !ST.panelCode){
+      try {
+        sessionStorage.setItem(K_CBI_LAST_REP, JSON.stringify({
+          res: res, answers: ST.answers, includeClient: ST.includeClient, targetNoun: ST.targetNoun,
+          register: ST.register, includeJdr: ST.includeJdr, jdrAnswers: ST.jdrAnswers,
+          sgicObj: ST.sgicObj, orgContext: ST.orgContext, country: country, subline: subLineTxt, ts: Date.now()
+        }));
+      } catch(_){}
+    }
     setProg(100);
     showScreen("scrResult");
     drawChart(res);
@@ -1173,8 +1212,13 @@
     }
   }
 
-  window.restartTest = function(){
+  window.restartTest = function(skipConfirm){
+    if(!skipConfirm && (Object.keys(ST.answers || {}).length > 0 || ST.lastRes)){
+      if(!window.confirm("¿Reiniciar la evaluación CBI-19 y borrar las respuestas actuales en pantalla?")) return;
+    }
     setProg(0);
+    clearCbiProgress();
+    try { sessionStorage.removeItem(K_CBI_LAST_REP); } catch(_){}
     ST.answers = {}; ST.para = {}; ST.jdrAnswers = {}; ST.sgicObj = null; ST.edu = ""; ST.orgContext = null; ST.lastRes = null;
     ["sgicMes","sgicDia","sgicMadre","sgicHerm","sgicCiudad","inpOrgArea","selOrgSede","selOrgTenure","selWave","inpAge","selSex","selSector","inpPartCode"].forEach(function(id){
       var el = document.getElementById(id); if(el) el.value = "";
@@ -1193,7 +1237,19 @@
   function loadCdn(u){
     if(_cdn[u]) return _cdn[u];
     _cdn[u] = new Promise(function(res,rej){
-      var s=document.createElement("script"); s.src=u; s.async=true; s.onload=res; s.onerror=rej; document.head.appendChild(s);
+      var settled = false;
+      var s = document.createElement("script");
+      var timer = setTimeout(function(){
+        if(settled) return;
+        settled = true;
+        try { s.remove(); } catch(_){}
+        delete _cdn[u];
+        rej(new Error("Tiempo de espera agotado al cargar recurso (15 s)."));
+      }, 15000);
+      s.src = u; s.async = true;
+      s.onload = function(){ if(settled) return; settled = true; clearTimeout(timer); res(); };
+      s.onerror = function(err){ if(settled) return; settled = true; clearTimeout(timer); try { s.remove(); } catch(_){} delete _cdn[u]; rej(err || new Error("No se pudo cargar " + u)); };
+      document.head.appendChild(s);
     });
     return _cdn[u];
   }
@@ -1341,8 +1397,14 @@
         doc.text(split, 18, y);
         y += split.length * 4.4 + 1.2;
       });
-      doc.save("Informe_Burnout_CBI19_BIVEC.pdf");
-      st.textContent = "Informe PDF A4 descargado correctamente.";
+      var pdfFname = "Informe_Burnout_CBI19_BIVEC.pdf";
+      if(window.BivecDownload && typeof window.BivecDownload.smartDownload === "function"){
+        var dlOk = await window.BivecDownload.smartDownload(doc.output("blob"), pdfFname);
+        st.textContent = dlOk ? "Informe PDF A4 descargado correctamente." : "Si tu navegador interno bloqueó la descarga, toca «Abrir en Chrome» arriba.";
+      } else {
+        doc.save(pdfFname);
+        st.textContent = "Informe PDF A4 descargado correctamente.";
+      }
     } catch(e){ st.textContent = "No se pudo generar el PDF (verifica tu conexión)."; }
   };
 

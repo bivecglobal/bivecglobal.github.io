@@ -472,8 +472,18 @@
     return out;
   }
 
+  function csvSafe(v) {
+    var s = String(v == null ? "" : v);
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+
   function triggerDownload(bytes, filename, mime) {
     var blob = new Blob([bytes], { type: mime });
+    if (global.BivecDownload && typeof global.BivecDownload.smartDownload === "function") {
+      global.BivecDownload.smartDownload(blob, filename);
+      return;
+    }
     var url = URL.createObjectURL(blob);
     var a = document.createElement("a");
     a.href = url;
@@ -712,8 +722,8 @@
       var salTxt = "Consultar fuente nacional";
       var empTxt = "-";
       if (lm) {
-        if (lm.license_nc && commercialMode) {
-          salTxt = "Ver mifuturo.cl (licencia SIES CC BY-NC omitida en versión comercial)";
+        if (lm.license_nc && (commercialMode || opts.omitNonCommercialLabor)) {
+          salTxt = "Ver mifuturo.cl (licencia SIES CC BY-NC omitida en versión comercial/paga)";
           empTxt = "Consulta directa gratuita";
         } else {
           salTxt = lm.salary_display || salTxt;
@@ -898,7 +908,8 @@
       parts.push(pXml("Referencias APA 7: Holland, J. L. (1997). Making vocational choices (3rd ed.). PAR. | Imbaquingo Castro, J. A. (2026). Banco exploratorio BIVEC-IP-30 v2.0-beta de intereses RIASEC en español. BIVEC Open Lab. https://somosbivec.com/orientacion-vocacional/", { size: 16, color: "475569", before: 20, after: 40 }));
     } else {
       parts.push(pXml("Para la evaluación de intereses vocacionales se aplicó el O*NET® Mini Interest Profiler en español (30 reactivos, escala Likert 0–4; Rounds et al., 2016), fundamentado en el modelo hexagonal de Holland (1997), bajo el protocolo abierto BIVEC-MT-03 v1.0 (Imbaquingo Castro, 2026). Se evaluaron N = " + stats.totalN + " participantes, obteniéndose n = " + stats.validN + " protocolos válidos tras el control automático de calidad de respuesta.", { italic: true, size: 18, color: "334155", before: 20, after: 70, leftAccent: true, shade: "F8FAFC" }));
-      parts.push(pXml("Referencias APA 7: Holland, J. L. (1997). Making vocational choices (3rd ed.). PAR. | Rounds, J., et al. (2016). Development of an O*NET Mini Interest Profiler (Mini-IP). USDOL/ETA. | Imbaquingo Castro, J. A. (2026). Orientación Vocacional de Holland en Español (Manual Técnico BIVEC-MT-03, v1.0). BIVEC Open Lab. https://somosbivec.com/orientacion-vocacional/", { size: 16, color: "475569", before: 20, after: 40 }));
+      parts.push(pXml("Atribución de licencia obligatoria (USDOL/ETA): Esta herramienta incluye información de las O*NET® Career Exploration Tools del U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), utilizada bajo la O*NET Tools Developer License (https://www.onetcenter.org/license_tools.html). O*NET® es una marca registrada de USDOL/ETA. USDOL/ETA no ha aprobado ni respaldado las extensiones de BIVEC Open Lab.", { size: 16, color: "475569", before: 20, after: 45 }));
+      parts.push(pXml("Referencias APA 7: Holland, J. L. (1997). Making vocational choices (3rd ed.). PAR. | Rounds, J., et al. (2016). Development of an O*NET Mini Interest Profiler (Mini-IP). USDOL/ETA. | Imbaquingo Castro, J. A. (2026). Orientación Vocacional de Holland en Español (Manual Técnico BIVEC-MT-03, v1.0). BIVEC Open Lab. https://somosbivec.com/orientacion-vocacional/", { size: 16, color: "475569", before: 15, after: 40 }));
     }
 
     return wrapDocxBytes(parts, "Informe Grupal Vocacional: " + groupTitle, mediaList);
@@ -952,19 +963,19 @@
       var fit1 = top1.fit_total_pct != null ? top1.fit_total_pct : top1.fit_pct;
       var recMode = (rec.itemMode || (rec.result && rec.result.item_mode) || "onet");
       var row = [
-        courseCode,
-        '"' + String(rec.alias || ("P-" + (idx + 1))).replace(/"/g, '""') + '"',
-        rec.wave || "T1",
-        recMode,
-        (rec.triage && rec.triage.level) ? rec.triage.level : "VERDE",
-        rec.ts || "",
+        csvSafe(courseCode),
+        csvSafe(rec.alias || ("P-" + (idx + 1))),
+        csvSafe(rec.wave || "T1"),
+        csvSafe(recMode),
+        csvSafe((rec.triage && rec.triage.level) ? rec.triage.level : "VERDE"),
+        csvSafe(rec.ts || ""),
         rec.quarantine ? "revisar" : "valido",
         rec.duration_sec != null ? rec.duration_sec : (rec.result.duration_sec || ""),
         rec.result.holland_code_3,
         rec.result.scores.R, rec.result.scores.I, rec.result.scores.A,
         rec.result.scores.S, rec.result.scores.E, rec.result.scores.C,
         rec.result.flat_profile ? 1 : 0,
-        '"' + String(top1.name_es || "").replace(/"/g, '""') + '"',
+        csvSafe(top1.name_es || ""),
         fit1
       ];
       if (hasBig5) {
@@ -982,6 +993,7 @@
         big5T: rec.big5T || null,
         country: country,
         commercialMode: Boolean(opts.commercialMode),
+        omitNonCommercialLabor: Boolean(opts.omitNonCommercialLabor || opts.commercialMode),
         orgName: opts.orgName,
         counselorName: opts.counselorName,
         participantAlias: (rec.alias || ("P-" + (idx + 1))) + " (" + courseCode + ")",
