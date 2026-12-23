@@ -197,6 +197,44 @@ nav.bvc-nav {
   grid-template-columns: 1fr 1fr;
   gap: 0.75rem;
 }
+.bvc-dd-3col {
+  width: 820px;
+  max-width: calc(100vw - 2rem);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+.bvc-dd-3col .bvc-dd-a {
+  padding: 0.36rem 0.5rem;
+}
+.bvc-dd-3col .bvc-dd-a strong {
+  font-size: 0.8rem;
+}
+.bvc-dd-3col .bvc-dd-a span {
+  font-size: 0.71rem;
+}
+.bvc-dd-foot {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--bvc-line);
+  padding-top: 0.45rem;
+  margin-top: 0.1rem;
+}
+.bvc-dd-foot .bvc-dd-a {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: var(--bvc-subtle);
+  padding: 0.46rem 0.72rem;
+}
+.bvc-dd-foot .bvc-dd-a:hover {
+  background: #EEF3F9;
+}
+@media (max-width: 1060px) {
+  .bvc-dd-3col {
+    width: 760px;
+  }
+}
 .bvc-dd-narrow {
   width: 310px;
   display: flex;

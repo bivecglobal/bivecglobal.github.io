@@ -2167,7 +2167,9 @@
           ? '<div style="margin-top:0.65rem;width:100%;"><button type="button" class="' + (isPro || totalN <= 5 ? 'btn btn-soft btn-sm' : 'btn-pro-zip') + '" style="width:100%;min-height:42px;" id="vocDlZipBtn">'
             + '<span style="display:inline-flex;align-items:center;gap:0.45rem;">' + (isPro || totalN <= 5 ? iDocSvg : iLockSvg) + '<span>1 informe Word por persona + Excel en 1 clic (' + totalN + ' · .zip)</span></span>'
             + (!isPro && totalN > 5 ? '<span style="font-size:0.71rem;font-weight:700;padding:0.16rem 0.5rem;border-radius:999px;background:#E2E8F0;color:#1E293B;white-space:nowrap;">$29</span>' : '')
-            + '</button></div>'
+            + '</button>'
+            + (!isPro && totalN > 5 ? '<button type="button" class="btn btn-ghost btn-sm" style="width:100%;margin-top:0.4rem;" id="vocDlZipSampleBtn">Probar muestra gratis (5 informes Word .zip)</button>' : '')
+            + '</div>'
           : '')
       + '</div>'
       + (totalN > 0
@@ -2247,7 +2249,10 @@
     });
     el("vocDlZipBtn")?.addEventListener("click", function () {
       if (!isPro && totalN > 5) { openVocPaywall("study_zip"); return; }
-      exportGroupFromServer(el("vocDlZipBtn"), true);
+      exportGroupFromServer(el("vocDlZipBtn"), true, 0);
+    });
+    el("vocDlZipSampleBtn")?.addEventListener("click", function () {
+      exportGroupFromServer(el("vocDlZipSampleBtn"), true, 5);
     });
     el("vocDlExecBtn")?.addEventListener("click", function () { exportGroupFromServer(el("vocDlExecBtn"), false); });
     el("vocDlExcelBtn")?.addEventListener("click", function () { exportGroupExcelFromServer(el("vocDlExcelBtn")); });
@@ -2505,11 +2510,11 @@
       });
   }
 
-  function exportGroupFromServer(btn, asFullZip) {
+  function exportGroupFromServer(btn, asFullZip, maxSampleN) {
     if (!PANEL_CODE || !btn) return;
     var orig = btn.innerHTML;
     btn.disabled = true;
-    btn.textContent = "Generando informes Word con gráficos...";
+    btn.textContent = maxSampleN ? ("Generando muestra de " + maxSampleN + " informes Word...") : "Generando informes Word con gráficos...";
     fetch(API_BASE + "/api/studies/" + encodeURIComponent(PANEL_CODE) + "/export?include_partner=1", { headers: resolveAdminHeaders(PANEL_CODE) })
       .then(function (r) { return r.json(); })
       .then(function (d) {
@@ -2571,7 +2576,10 @@
         var ent = d.entitlements || {};
         var isPaid = Boolean(ent.zip_bulk || st.tier === "pro" || st.tier === "study_pass" || wsDef.plan === "pro");
         var wantComm = Boolean(el("vocCommercialExportChk")?.checked);
-        if ((asFullZip && recs.length > 30 || wantComm) && !isPaid) {
+        var sampleCap = (!isPaid && asFullZip && maxSampleN > 0) ? Math.min(maxSampleN, recs.length) : 0;
+        if (sampleCap > 0) {
+          recs = recs.slice(0, sampleCap);
+        } else if ((asFullZip && recs.length > 5 || wantComm) && !isPaid) {
           if (!window.BivecPaywall) {
             showToast("No se pudo cargar el módulo de verificación de plan. Recarga la página.", true);
             return;
@@ -2586,7 +2594,7 @@
             studyTitle: st.title || st.code || "Orientación Vocacional",
             totalN: recs.length,
             workspacePlan: wsDef.plan || "free",
-            onUnlocked: function () { exportGroupFromServer(btn, asFullZip); }
+            onUnlocked: function () { exportGroupFromServer(btn, asFullZip, 0); }
           });
           return;
         }
@@ -2810,17 +2818,19 @@
     renderCurrentQuestion();
   }
 
-  var _vocServerProCache = null;
-  async function checkLocalProPlanAsync() {
-    if (_vocServerProCache !== null) return _vocServerProCache;
+  async function checkLocalProPlanAsync(cohortFingerprint) {
     var sess = "";
     try { sess = localStorage.getItem("bivec:session") || ""; } catch (e) {}
     if (!sess) return false;
     try {
-      var r = await fetch(API_BASE + "/api/me", { headers: { "Authorization": "Bearer " + sess }, cache: "no-store" });
+      var r = await fetch(API_BASE + "/api/billing/consume-credit", {
+        method: "POST",
+        headers: { "Authorization": "Bearer " + sess, "Content-Type": "application/json" },
+        body: JSON.stringify({ scope: "voc_aula", fingerprint: String(cohortFingerprint || "aula").slice(0, 64) }),
+        cache: "no-store"
+      });
       var d = await r.json().catch(function () { return {}; });
-      _vocServerProCache = Boolean(r.ok && d.ok && d.active_workspace && d.active_workspace.plan === "pro");
-      return _vocServerProCache;
+      return Boolean(r.ok && d.ok && d.unlocked);
     } catch (e) { return false; }
   }
 
@@ -2828,7 +2838,8 @@
     if (!window.BivecVocationalExport || !state.classroomRecords.length) return;
     var wantComm = Boolean(el("vocCommercialExportChk")?.checked);
     var needsPaid = (state.classroomRecords.length > 30 || wantComm);
-    var isPaid = needsPaid ? await checkLocalProPlanAsync() : false;
+    var fp = (el("vocCourseCodeInp")?.value || state.courseCode || "CURSO") + "|" + state.classroomRecords.length + "|" + (state.classroomRecords[0]?.alias || "");
+    var isPaid = needsPaid ? await checkLocalProPlanAsync(fp) : false;
     if (needsPaid && !isPaid) {
       if (!window.BivecPaywall) {
         showToast("No se pudo cargar el módulo de verificación de plan. Recarga la página.", true);
@@ -2843,7 +2854,7 @@
         studyTitle: el("vocCourseCodeInp")?.value || state.courseCode || "Modo Aula Vocacional",
         totalN: state.classroomRecords.length,
         workspacePlan: "free",
-        onUnlocked: function () { _vocServerProCache = null; downloadClassroomZip(); }
+        onUnlocked: function () { downloadClassroomZip(); }
       });
       return;
     }

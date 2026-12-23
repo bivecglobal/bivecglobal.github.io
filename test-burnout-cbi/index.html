@@ -2777,20 +2777,22 @@
     rd.readAsText(inp.files[0], "utf-8");
   };
 
-  var _cbiServerProCache = null;
-  async function checkCbiB2bPaidAsync(){
+  async function checkCbiB2bPaidAsync(cohortFingerprint){
     if(ST.panelData){
       var ent = ST.panelData.entitlements || {}, st0 = ST.panelData.study || {}, ws0 = ST.panelData.workspace_defaults || {};
       return Boolean(ent.zip_bulk || st0.tier === "pro" || st0.tier === "study_pass" || ws0.plan === "pro");
     }
-    if(_cbiServerProCache !== null) return _cbiServerProCache;
     var sess = getSessTok();
     if(!sess) return false;
     try {
-      var r = await fetch(API_BASE + "/api/me", { headers: { "Authorization": "Bearer " + sess }, cache: "no-store" });
+      var r = await fetch(API_BASE + "/api/billing/consume-credit", {
+        method: "POST",
+        headers: { "Authorization": "Bearer " + sess, "Content-Type": "application/json" },
+        body: JSON.stringify({ scope: "cbi_b2b", fingerprint: String(cohortFingerprint || "b2b").slice(0, 64) }),
+        cache: "no-store"
+      });
       var d = await r.json().catch(function(){ return {}; });
-      _cbiServerProCache = Boolean(r.ok && d.ok && d.active_workspace && d.active_workspace.plan === "pro");
-      return _cbiServerProCache;
+      return Boolean(r.ok && d.ok && d.unlocked);
     } catch(e){ return false; }
   }
 
@@ -2822,7 +2824,8 @@
     if(!ST.b2bAnalysis || !window.BivecCbiV2){ if(sm) sm.textContent = "Carga una base con ≥ 10 protocolos válidos antes de descargar."; return; }
     if(ST.b2bAnalysis.overall && ST.b2bAnalysis.overall.suppressed){ if(sm) sm.textContent = "Informe bloqueado: se requieren ≥ 10 protocolos válidos (privacidad 0 PII)."; return; }
     if(ST.b2bSource !== "demo"){
-      var isPaid = await checkCbiB2bPaidAsync();
+      var fp = ((document.getElementById("b2bOrgName")||{}).value || "ORG") + "|" + Number(ST.b2bAnalysis.overall.n || 0) + "|" + (ST.b2bAnalysis.areas ? ST.b2bAnalysis.areas.length : 0);
+      var isPaid = await checkCbiB2bPaidAsync(fp);
       if(!isPaid){
         if(!window.BivecPaywall){ if(sm) sm.textContent = "No se pudo cargar el módulo de verificación de plan. Recarga la página."; return; }
         var tok = "";
@@ -2836,13 +2839,8 @@
           totalN: Number(ST.b2bAnalysis.overall.n || 0),
           workspacePlan: "free",
           onUnlocked: function(){
-            _cbiServerProCache = null;
             if(ST.panelCode) loadCbiEvaluatorPanel();
-            window.BivecCbiV2.downloadExecutiveTeamDocx(ST.b2bAnalysis, {
-              orgName: (document.getElementById("b2bOrgName")||{}).value || "Organización Evaluada",
-              waveTitle: (document.getElementById("b2bWaveTitle")||{}).value || "Pulso Organizacional",
-              regCountry: (document.getElementById("b2bRegCountry")||{}).value || "INT"
-            });
+            window.downloadB2bExecutiveDocx();
           }
         });
         return;

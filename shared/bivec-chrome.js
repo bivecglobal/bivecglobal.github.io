@@ -77,25 +77,36 @@
 
     var ddTools = document.getElementById("bvcDdTools");
     if (ddTools) {
-      ddTools.className = "bvc-dd bvc-dd-wide";
+      ddTools.className = "bvc-dd bvc-dd-3col";
       ddTools.innerHTML =
         '<div class="bvc-dd-col">'
-        + '<div class="bvc-dd-label">Fiabilidad y validez (APA 7)</div>'
-        + '<a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega (ω)</strong><span>Fiabilidad + detección de ítems inversos</span></a>'
-        + '<a class="bvc-dd-a" href="/herramientas/calculadora-kr20/"><strong>KR-20 (ítems dicotómicos 0/1)</strong><span>Fiabilidad de pruebas Sí/No y exámenes</span></a>'
+        + '<div class="bvc-dd-label">Fiabilidad y validez (6)</div>'
+        + '<a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega (ω)</strong><span>Fiabilidad Likert + ítems inversos</span></a>'
+        + '<a class="bvc-dd-a" href="/herramientas/calculadora-kr20/"><strong>Calculadora KR-20 y KR-21</strong><span>Fiabilidad de pruebas binarias 0/1</span></a>'
+        + '<a class="bvc-dd-a" href="/herramientas/ave-fiabilidad-compuesta/"><strong>AVE y Fiabilidad Compuesta (CR)</strong><span>Validez convergente y Fornell-Larcker</span></a>'
         + '<a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken (IC 95 %)</strong><span>Validez por juicio de expertos + Word</span></a>'
-        + '<a class="bvc-dd-a" href="/herramientas/indice-de-lawshe-cvr/"><strong>Índice de Lawshe (CVR / Tristán)</strong><span>Validez de contenido por panel de jueces</span></a>'
-        + '<a class="bvc-dd-a" href="/herramientas/ave-fiabilidad-compuesta/"><strong>AVE y Fiabilidad Compuesta (CR)</strong><span>Validez convergente y Fornell-Larcker (SEM)</span></a>'
+        + '<a class="bvc-dd-a" href="/herramientas/indice-de-lawshe-cvr/"><strong>Índice de Lawshe (CVR / Tristán)</strong><span>Razón de validez de contenido</span></a>'
         + '<a class="bvc-dd-a" href="/herramientas/kappa-cohen-fleiss/"><strong>Kappa de Cohen y Fleiss</strong><span>Acuerdo interjueces con IC 95 %</span></a>'
         + '</div>'
         + '<div class="bvc-dd-col">'
-        + '<div class="bvc-dd-label">Pruebas, efecto y tesis</div>'
-        + '<a class="bvc-dd-a" href="/herramientas/correlacion-spearman-apa7/"><strong>Correlación de Spearman y Pearson</strong><span>ρ de Spearman + r de Pearson + Word APA 7</span></a>'
-        + '<a class="bvc-dd-a" href="/herramientas/chi-cuadrado-apa7/"><strong>Chi-cuadrado (χ²) y V de Cramér</strong><span>Tablas de contingencia + Fisher exacto 2×2</span></a>'
+        + '<div class="bvc-dd-label">Pruebas y tamaño del efecto (6)</div>'
+        + '<a class="bvc-dd-a" href="/herramientas/correlacion-spearman-apa7/"><strong>Correlación Spearman y Pearson</strong><span>ρ de Spearman, r de Pearson + Word</span></a>'
         + '<a class="bvc-dd-a" href="/herramientas/u-de-mann-whitney-apa7/"><strong>U de Mann-Whitney y t de Welch</strong><span>Comparación de 2 grupos + r biserial</span></a>'
-        + '<a class="bvc-dd-a" href="/herramientas/tamano-efecto-d-cohen/"><strong>Tamaño del efecto (d de Cohen / g)</strong><span>Cálculo + conversor d, r, η² y Odds Ratio</span></a>'
-        + '<a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/"><strong>Tamaño muestral y normalidad</strong><span>Cochran, Shapiro-Wilk, baremos y RCI</span></a>'
-        + '<a class="bvc-dd-a" href="/herramientas/"><strong>Ver las 17 calculadoras gratis →</strong><span>Todas con Word APA 7 + auditor Excel</span></a>'
+        + '<a class="bvc-dd-a" href="/herramientas/chi-cuadrado-apa7/"><strong>Chi-cuadrado y V de Cramér</strong><span>Tablas de contingencia + Fisher 2×2</span></a>'
+        + '<a class="bvc-dd-a" href="/herramientas/contraste-hipotesis-apa7/"><strong>Wilcoxon, Kruskal-Wallis y suite</strong><span>Selector de prueba inferencial APA 7</span></a>'
+        + '<a class="bvc-dd-a" href="/herramientas/tamano-efecto-d-cohen/"><strong>Tamaño del efecto (d / g / Glass)</strong><span>Cálculo desde medias, DE o Excel</span></a>'
+        + '<a class="bvc-dd-a" href="/herramientas/conversor-tamano-efecto/"><strong>Conversor d ↔ r ↔ η² ↔ OR</strong><span>Equivalencias para metaanálisis</span></a>'
+        + '</div>'
+        + '<div class="bvc-dd-col">'
+        + '<div class="bvc-dd-label">Muestra, baremos, ética y RCI (5)</div>'
+        + '<a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/"><strong>Tamaño de muestra (Cochran)</strong><span>Población finita/infinita + párrafo APA</span></a>'
+        + '<a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk y K-S)</strong><span>Decide prueba paramétrica o no paramétrica</span></a>'
+        + '<a class="bvc-dd-a" href="/herramientas/generador-baremos-percentiles/"><strong>Generador de baremos y percentiles</strong><span>Percentiles, Z, T y estanones en Word</span></a>'
+        + '<a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado (22 países)</strong><span>Generador ético editable en Word (.docx)</span></a>'
+        + '<a class="bvc-dd-a" href="/herramientas/calculadora-rci-cambio-clinico/"><strong>Cambio clínico fiable (RCI / ICF)</strong><span>Jacobson-Truax T1 → T2 en Word APA 7</span></a>'
+        + '</div>'
+        + '<div class="bvc-dd-foot">'
+        + '<a class="bvc-dd-a" href="/herramientas/"><strong>Ver las 17 calculadoras gratuitas APA 7 →</strong><span>Todas en navegador · 0 datos subidos · Word (.docx)</span></a>'
         + '</div>';
     }
 
