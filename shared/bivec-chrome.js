@@ -164,6 +164,7 @@
         + '<a class="bvc-mob-a" href="/permanencia/">Pacto de permanencia</a>'
         + '<a class="bvc-mob-a" href="/nosotros/">Acerca de nosotros</a>'
         + '<a class="bvc-mob-a" href="/privacidad/">Privacidad</a>'
+        + '<a class="bvc-mob-a" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">API REST y Remote MCP ↗</a>'
         + '</div></details>';
     }
 
