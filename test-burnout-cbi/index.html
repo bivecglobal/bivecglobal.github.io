@@ -1891,10 +1891,10 @@
     document.querySelectorAll("#qOpts .opt-btn").forEach(function(b){ b.classList.remove("selected"); });
     if(btnEl) btnEl.classList.add("selected");
 
-    // In-quiz anti-rushing & straightlining speed bump (identical criteria to Big Five / PHQ-GAD / Vocacional)
+    // In-quiz anti-rushing & straightlining speed bump (catches rapid clicks on ALL options 0..4, including inverted wb7)
     var triggerSpeed = false;
     if(ST.speedNudgeCount < 2 && (ST.idx - ST.speedLastNudgeIdx) >= 6 && ST.idx < ST.activeItems.length - 1){
-      if(elapsedMs < 900 && val > 0){
+      if(elapsedMs < 900){
         ST.fastStreak++;
         if(ST.fastStreak >= 4) triggerSpeed = true;
       } else {

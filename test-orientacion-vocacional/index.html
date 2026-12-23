@@ -639,35 +639,40 @@
     }
     .q-text.fading { opacity: 0.12; }
 
-    .scale-poles-mob { display: none; }
-    .scale-mid-hint { display: none; }
+    .scale-poles-mob { display: none !important; }
+    .scale-mid-hint { display: none !important; }
     .scale-row {
-      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start;
-      gap: 0.45rem; max-width: 490px; margin: 0 auto 1.85rem;
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: stretch;
+      gap: 0.55rem; max-width: 560px; margin: 0 auto 1.65rem;
     }
-    .scale-row.cooling { pointer-events: none; }
+    .scale-row.cooling { pointer-events: none; opacity: 0.72; }
     .scale-opt {
       appearance: none; -webkit-appearance: none;
-      background: transparent; border: none; padding: 0; font: inherit; color: inherit;
-      display: grid; grid-template-rows: 54px auto; justify-items: center; align-items: center;
-      row-gap: 0.42rem; min-width: 0; cursor: pointer; touch-action: manipulation;
+      border: 1.5px solid var(--q-key-border, #CBD5E1); border-radius: 13px;
+      background: var(--q-key-bg, #FFFFFF); color: var(--q-ink, var(--ink));
+      padding: 0.82rem 0.45rem 0.72rem; min-height: 92px;
+      font: inherit; text-align: center;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+      gap: 0.48rem; min-width: 0; cursor: pointer; touch-action: manipulation;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+      transition: border-color 0.12s ease, background-color 0.12s ease, transform 0.09s ease, box-shadow 0.12s ease;
     }
     .scale-lbl {
-      align-self: start; font-size: 0.72rem; letter-spacing: -0.01em;
-      color: var(--q-muted, var(--muted)); text-align: center; line-height: 1.18;
+      font-size: 0.8rem; font-weight: 500; letter-spacing: -0.01em;
+      color: var(--q-ink, var(--ink)); text-align: center; line-height: 1.24;
       user-select: none; transition: color 0.12s ease; max-width: 100%;
     }
-    .scale-opt.is-picked .scale-lbl { color: var(--q-accent, var(--accent)); font-weight: 600; }
+    .scale-opt.is-picked .scale-lbl { color: var(--q-ink, var(--accent)); font-weight: 600; }
     .circle-btn {
-      width: 52px; height: 52px; padding: 0; line-height: 1; flex-shrink: 0;
+      width: 32px; height: 32px; padding: 0; line-height: 1; flex-shrink: 0;
       font-variant-numeric: tabular-nums;
-      border-radius: 50%;
+      border-radius: 999px;
       border: 1.5px solid var(--q-key-border, #CBD5E1);
-      background: var(--q-key-bg, #FFFFFF);
-      color: var(--q-ink, var(--ink));
-      font-size: 0.98rem; font-weight: 600;
+      background: var(--q-subtle, #F8FAFC);
+      color: var(--q-muted, var(--muted));
+      font-size: 0.84rem; font-weight: 700;
       display: inline-flex; align-items: center; justify-content: center;
-      transition: border-color 0.11s ease, background-color 0.11s ease, transform 0.1s ease, color 0.11s ease, box-shadow 0.12s ease;
+      transition: border-color 0.11s ease, background-color 0.11s ease, color 0.11s ease;
     }
     .save-acct-btn { height: 38px; padding: 0 0.78rem; border-radius: 9px; border: 1px solid #cbd5e1; background: #fff; color: var(--ink); font: inherit; font-size: 0.79rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 0.36rem; white-space: nowrap; text-decoration: none; transition: border-color 0.14s, background 0.14s, color 0.14s; }
     .save-acct-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--subtle); }
@@ -681,17 +686,22 @@
     .bf-v2-note strong { color: var(--ink); }
     .bf-v2-note a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
     @media (hover: hover) and (pointer: fine) {
-      .scale-opt:hover .circle-btn { border-color: var(--q-accent, var(--accent)); color: var(--q-accent, var(--accent)); transform: scale(1.04); }
+      .scale-opt:hover { border-color: var(--q-accent, var(--accent)); background: var(--q-subtle, var(--subtle)); }
+      .scale-opt:hover .circle-btn { border-color: var(--q-accent, var(--accent)); color: var(--q-accent, var(--accent)); }
     }
-    .scale-opt:focus-visible .circle-btn { box-shadow: 0 0 0 3px var(--q-accent-ring, rgba(30, 58, 95, 0.22)); border-color: var(--q-accent, var(--accent)); }
-    .scale-opt:active .circle-btn { transform: scale(0.95); }
+    .scale-opt:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--q-accent-ring, rgba(30, 58, 95, 0.22)); border-color: var(--q-accent, var(--accent)); }
+    .scale-opt:active { transform: scale(0.98); }
+    .scale-opt.is-picked {
+      border-color: var(--q-accent, var(--accent));
+      background: var(--q-accent-soft, #EBF1F8);
+      box-shadow: 0 0 0 2px var(--q-accent-ring, rgba(30, 58, 95, 0.2));
+      transform: scale(0.985);
+    }
     .scale-opt.is-picked .circle-btn,
     .circle-btn.selected {
       background: var(--q-accent, var(--accent));
       border-color: var(--q-accent, var(--accent));
       color: var(--q-accent-ink, #FFFFFF);
-      box-shadow: 0 0 0 3px var(--q-accent-ring, rgba(30, 58, 95, 0.22));
-      transform: scale(0.96);
     }
 
     .scale-poles {
@@ -725,52 +735,43 @@
       }
       .q-guide { font-size: 0.76rem; margin-bottom: 0.85rem; border-radius: 8px; }
       .q-text {
-        font-size: clamp(1.22rem, 5vw, 1.44rem);
-        font-weight: 500; letter-spacing: -0.005em; line-height: 1.4;
-        min-height: 5.5rem;
-        margin: 0 0 0.95rem; max-width: 100%;
+        font-size: clamp(1.18rem, 4.8vw, 1.4rem);
+        font-weight: 500; letter-spacing: -0.005em; line-height: 1.38;
+        min-height: 3.6rem;
+        margin: 0 0 0.85rem; max-width: 100%;
         justify-content: flex-start; align-items: flex-start; text-align: left;
         text-wrap: pretty;
       }
-      .scale-poles-mob {
-        display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
-        margin: 0 2px 0.45rem;
-        font-size: 0.75rem; font-weight: 600; letter-spacing: -0.005em;
-        color: var(--q-muted, var(--muted));
-        user-select: none;
-      }
-      .scale-poles-mob span:nth-child(2) { text-align: center; font-weight: 500; opacity: 0.82; }
-      .scale-poles-mob span:nth-child(3) { text-align: right; }
+      .scale-poles-mob { display: none !important; }
       #scaleRow.scale-row {
-        display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
-        gap: 0.42rem; max-width: 100%; margin: 0 0 0.9rem;
+        display: flex; flex-direction: column;
+        gap: 0.52rem; max-width: 100%; margin: 0 0 0.95rem;
       }
-      #scaleRow .scale-opt { display: block; width: 100%; }
-      #scaleRow .scale-lbl { display: none; }
+      #scaleRow .scale-opt {
+        display: flex; flex-direction: row-reverse; align-items: center; justify-content: space-between;
+        gap: 0.75rem; width: 100%; min-height: 50px;
+        padding: 0.68rem 0.92rem; border-radius: 11px; text-align: left;
+      }
+      #scaleRow .scale-lbl {
+        display: block; font-size: 0.94rem; font-weight: 500; text-align: left; line-height: 1.28;
+      }
       #scaleRow .circle-btn {
-        width: 100%; height: 56px;
-        border-radius: 13px;
-        font-size: 1.12rem; font-weight: 700;
-        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+        width: 28px; height: 28px; border-radius: 7px;
+        font-size: 0.78rem; font-weight: 700;
       }
-      .scale-mid-hint {
-        display: block; text-align: center; font-size: 0.73rem;
-        color: var(--q-muted, var(--muted));
-        margin: -0.3rem 0 0.85rem; line-height: 1.25;
-      }
-      .scale-mid-hint.is-hidden { display: none; }
+      .scale-mid-hint { display: none !important; }
       .kbd-hint { display: none; }
       .swipe-hint { display: inline; }
       .swipe-hint.is-hidden { display: none; }
       .q-nav { padding-top: 0.75rem; margin-top: 0.35rem; }
     }
     @media (max-width: 340px) {
-      #scaleRow.scale-row { gap: 0.3rem; }
-      #scaleRow .circle-btn { height: 52px; border-radius: 11px; font-size: 1.04rem; }
+      #scaleRow .scale-opt { min-height: 46px; padding: 0.6rem 0.8rem; }
+      #scaleRow .scale-lbl { font-size: 0.88rem; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .q-text, .circle-btn, .q-guide, body.quiz-mode { transition: none !important; }
-      .scale-opt:active .circle-btn, .scale-opt.is-picked .circle-btn { transform: none !important; }
+      .q-text, .scale-opt, .circle-btn, .q-guide, body.quiz-mode { transition: none !important; }
+      .scale-opt:active, .scale-opt.is-picked { transform: none !important; }
     }
 
     /* 3. PASO FINAL OPCIONAL */
@@ -1298,12 +1299,6 @@
     <div id="qCounter" class="q-counter sr-only">Pregunta 1 de 30</div>
     <div id="qText" class="q-text">Construir gabinetes para cocinas</div>
 
-    <div class="scale-poles-mob" aria-hidden="true">
-      <span>← Me disgusta mucho</span>
-      <span>No estoy seguro</span>
-      <span>Me gusta mucho →</span>
-    </div>
-
     <div id="scaleRow" class="scale-row" role="radiogroup" aria-label="Nivel de agrado del 1 al 5">
       <button type="button" class="scale-opt" data-v="1" role="radio" aria-checked="false" onclick="window.VocApp&&window.VocApp.answer(1)" aria-label="1 - Me disgusta mucho"><span class="circle-btn">1</span><span class="scale-lbl">Me disgusta mucho</span></button>
       <button type="button" class="scale-opt" data-v="2" role="radio" aria-checked="false" onclick="window.VocApp&&window.VocApp.answer(2)" aria-label="2 - Me disgusta"><span class="circle-btn">2</span><span class="scale-lbl">Me disgusta</span></button>
@@ -1311,8 +1306,6 @@
       <button type="button" class="scale-opt" data-v="4" role="radio" aria-checked="false" onclick="window.VocApp&&window.VocApp.answer(4)" aria-label="4 - Me gusta"><span class="circle-btn">4</span><span class="scale-lbl">Me gusta</span></button>
       <button type="button" class="scale-opt" data-v="5" role="radio" aria-checked="false" onclick="window.VocApp&&window.VocApp.answer(5)" aria-label="5 - Me gusta mucho"><span class="circle-btn">5</span><span class="scale-lbl">Me gusta mucho</span></button>
     </div>
-
-    <div id="scaleMidHint" class="scale-mid-hint" aria-hidden="true">2 = Me disgusta · 4 = Me gusta</div>
 
     <div class="q-nav">
       <button id="btnBack" type="button" class="link-btn" onclick="window.VocApp&&window.VocApp.goBack()">← Anterior</button>
