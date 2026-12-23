@@ -504,15 +504,7 @@
       .mob-sticky .ms-main { flex:1; }
     }
   
-  .bivec-top-btn { position:fixed; right:18px; bottom:max(20px,env(safe-area-inset-bottom,0px)); z-index:35; width:40px; height:40px; border-radius:999px; border:1px solid #CBD5E1; background:rgba(255,255,255,0.96); color:#142B47; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 6px 18px rgba(15,23,42,0.10); opacity:0; pointer-events:none; transform:translateY(8px); transition:opacity 0.18s,transform 0.18s,bottom 0.2s; }
-  .bivec-top-btn.show { opacity:1; pointer-events:auto; transform:translateY(0); }
-  @media (hover:hover) and (pointer:fine) { .bivec-top-btn:hover { border-color:#142B47; background:#F8FAFC; } }
-  @media (max-width:768px) { .bivec-top-btn { right:14px; bottom:calc(82px + env(safe-area-inset-bottom,0px)); width:38px; height:38px; } }
 
-  .bivec-top-btn { position:fixed; right:18px; bottom:max(20px,env(safe-area-inset-bottom,0px)); z-index:35; width:40px; height:40px; border-radius:999px; border:1px solid #CBD5E1; background:rgba(255,255,255,0.96); color:#142B47; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 6px 18px rgba(15,23,42,0.10); opacity:0; pointer-events:none; transform:translateY(8px); transition:opacity 0.18s,transform 0.18s,bottom 0.2s; }
-  .bivec-top-btn.show { opacity:1; pointer-events:auto; transform:translateY(0); }
-  @media (hover:hover) and (pointer:fine) { .bivec-top-btn:hover { border-color:#142B47; background:#F8FAFC; } }
-  @media (max-width:768px) { .bivec-top-btn { right:14px; bottom:calc(82px + env(safe-area-inset-bottom,0px)); width:38px; height:38px; } }
   .ref-list { margin:0.75rem 0 0; padding-left:1.2rem; font-size:0.83rem; color:var(--muted); line-height:1.62; display:flex; flex-direction:column; gap:0.45rem; }
   .ref-list a { color:var(--brand); text-decoration:underline; text-underline-offset:2px; word-break:break-word; }
   .sub-links-bar { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:0.85rem; margin-top:1.15rem; }
@@ -523,8 +515,8 @@
   @media (max-width:640px) { .sub-links-bar { grid-template-columns:1fr; } }
 </style>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v5" />
-  <script src="/shared/bivec-chrome.js?v=20261223v5" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v6" />
+  <script src="/shared/bivec-chrome.js?v=20261223v6" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body>
@@ -1045,10 +1037,6 @@
   </div>
   <div id="lbCap" class="lb-foot"></div>
 </div>
-
-<button type="button" id="bivecTopBtn" class="bivec-top-btn" aria-label="Volver arriba" title="Volver arriba" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
-</button>
 <script>
 function copyCite(btn){
   const t=document.getElementById("apaCiteMain")?.innerText||"";
@@ -1080,7 +1068,6 @@ function updateGadCalc() {
 }
 updateGadCalc();
 
-(function(){var t=document.getElementById("bivecTopBtn");if(!t)return;window.addEventListener("scroll",function(){t.classList.toggle("show",window.scrollY>480);},{passive:true});})();
 (function(){
   try {
     if (localStorage.getItem("bivec:session")) {

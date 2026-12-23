@@ -452,15 +452,12 @@
     .foot-bottom { padding-top: 1.25rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.65rem; font-size: 0.78rem; color: var(--muted-2); }
 
     /* BOTON SUBIR DISCRETO */
-    .bivec-top-btn {
       position: fixed; right: 18px; bottom: 20px; width: 40px; height: 40px; border-radius: 999px;
       border: 1px solid var(--line-strong); background: rgba(255,255,255,0.95); color: var(--brand);
       box-shadow: 0 8px 20px rgba(15,23,42,0.12); display: inline-flex; align-items: center; justify-content: center;
       cursor: pointer; z-index: 50; opacity: 0; pointer-events: none; transform: translateY(8px);
       transition: opacity 0.18s ease, transform 0.18s ease, border-color 0.14s;
     }
-    .bivec-top-btn.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
-    @media (hover:hover) and (pointer:fine) { .bivec-top-btn:hover { border-color: var(--brand); background: var(--subtle); } }
 
     @media (max-width: 860px) {
       .sec { grid-template-columns: 1fr; gap: 1.15rem; padding: 2.35rem 0; }
@@ -491,8 +488,8 @@
     }
   </style>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v5" />
-  <script src="/shared/bivec-chrome.js?v=20261223v5" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v6" />
+  <script src="/shared/bivec-chrome.js?v=20261223v6" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body>
@@ -985,10 +982,6 @@
   </div>
 </footer>
 <!-- BIVEC:FOOTER:END -->
-
-<button type="button" id="bivecTopBtn" class="bivec-top-btn" aria-label="Volver arriba" title="Volver arriba">
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
-</button>
 <script>
 function copyInstitutionalMail(btn){
   var m="somosbivec@gmail.com";
@@ -996,7 +989,6 @@ function copyInstitutionalMail(btn){
   var done=function(){if(!btn)return;var orig=btn.textContent;btn.textContent="✓ Copiado";setTimeout(function(){btn.textContent=orig;},1800);};
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(m).then(done).catch(done);}else{done();}
 }
-(function(){var b=document.getElementById("bivecTopBtn");if(!b)return;window.addEventListener("scroll",function(){b.classList.toggle("show",window.scrollY>480);},{passive:true});b.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"});});})();
 </script>
 </body>
 </html>

@@ -764,7 +764,7 @@
     try {
       await new Promise((resolve, reject) => {
         const s = document.createElement("script");
-        s.src = "/shared/bivec-docx-apa7.js?v=20261223v5";
+        s.src = "/shared/bivec-docx-apa7.js?v=20261223v6";
         s.onload = resolve;
         s.onerror = reject;
         document.head.appendChild(s);

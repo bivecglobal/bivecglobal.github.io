@@ -954,11 +954,11 @@
   .btn-pro-zip:hover { border-color:var(--accent); background:#F1F5F9; color:var(--accent); }
   @media (max-width:640px) { input, select, textarea { font-size:16px !important; } }
 </style>
-  <script src="../shared/bivec-apa-citation.js?v=20261223v5" defer></script>
-  <script src="../shared/bivec-paywall.js?v=20261223v5" defer></script>
-  <script src="../shared/bivec-consent-legal.js?v=20261223v5" defer></script>
-  <script src="../shared/bivec-docx-apa7.js?v=20261223v5" defer></script>
-  <script src="../shared/bivec-local-roster.js?v=20261223v5" defer></script>
+  <script src="../shared/bivec-apa-citation.js?v=20261223v6" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261223v6" defer></script>
+  <script src="../shared/bivec-consent-legal.js?v=20261223v6" defer></script>
+  <script src="../shared/bivec-docx-apa7.js?v=20261223v6" defer></script>
+  <script src="../shared/bivec-local-roster.js?v=20261223v6" defer></script>
 </head>
 <body>
 <!-- NOTIFICACIÓN TOAST GLOBAL -->
@@ -1704,7 +1704,7 @@ async function ensurePdfLibs(needViewer) {
 }
 async function ensureBatteryZipLib() {
   if (!window.BivecBatteryZip) {
-    await loadScriptOnce("../shared/bivec-battery-zip.js?v=20261223v5");
+    await loadScriptOnce("../shared/bivec-battery-zip.js?v=20261223v6");
   }
 }
 async function ensureExcelLib() {
@@ -1881,9 +1881,9 @@ if (STUDY_CODE) {
     }).catch(() => { clearTimeout(inviteTimer); revealInvite(); });
 } else {
   const _cb = document.getElementById("consentBox");
-  if (_cb) _cb.style.display = "none";
+  if (_cb) _cb.style.display = "flex";
   const _opn = document.getElementById("openPrivNote");
-  if (_opn) _opn.style.display = "flex";
+  if (_opn) _opn.style.display = "none";
 }
 
 const K_ANS = `bfes_answers_v15_${STUDY_CODE || "open"}`;
@@ -2557,7 +2557,7 @@ function saveClock() {
 function startQuiz() {
   const n = answers.filter(v => v !== null).length;
   const chk = document.getElementById("chkConsent");
-  if (STUDY_CODE && n === 0 && chk && !chk.checked) {
+  if (n === 0 && chk && !chk.checked) {
     const box = document.getElementById("consentBox");
     if (box) { box.classList.add("need"); box.scrollIntoView({ behavior: "smooth", block: "center" }); }
     chk.focus();
@@ -6632,6 +6632,6 @@ if (PANEL_CODE) {
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
 </button>
 <script>(function(){var t=document.getElementById("bivecTopBtn");if(!t)return;function u(){t.classList.toggle("show",window.scrollY > 420 && !(document.getElementById("view-quiz") && document.getElementById("view-quiz").style.display === "block"));}window.addEventListener("scroll",u,{passive:true});})();</script>
-<script src="../shared/bivec-download.js?v=20261223v5" defer></script>
+<script src="../shared/bivec-download.js?v=20261223v6" defer></script>
 </body>
 </html>

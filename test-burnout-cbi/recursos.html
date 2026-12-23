@@ -139,111 +139,89 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v5" />
-  <script src="/shared/bivec-chrome.js?v=20261223v5" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v6" />
+  <script src="/shared/bivec-chrome.js?v=20261223v6" defer></script>
   <!-- BIVEC:CHROME:END -->
-  <script src="/shared/bivec-pdf-reader.js?v=20261223v5" defer></script>
-  <script src="/shared/bivec-apa-citation.js?v=20261223v5" defer></script>
+  <script src="/shared/bivec-pdf-reader.js?v=20261223v6" defer></script>
+  <script src="/shared/bivec-apa-citation.js?v=20261223v6" defer></script>
   <style>
-
     @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
-    :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--muted-2:#64748B;--brand:#142B47;--brand-hover:#0D1E33;--brand-soft:#EEF3F9;--ok:#0F766E;--ok-soft:#ECFDF5;--warn:#92400E;--warn-soft:#FFFBEB;--err:#991B1B;--err-soft:#FEF2F2;--line:#E2E8F0;--line-strong:#CBD5E1;--font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-    *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent !important}
-    *:focus:not(:focus-visible){outline:none !important}
-    *:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-    body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.62;-webkit-font-smoothing:antialiased}
-    a{color:inherit;text-decoration:none}
-    a,button,summary{touch-action:manipulation}
-    summary::-webkit-details-marker{display:none}
-    main{max-width:1040px;margin:0 auto;padding:2.4rem 1.25rem 4.4rem}
-    .crumb{font-size:.81rem;color:var(--muted-2);margin-bottom:.75rem;display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
-    .crumb a{color:var(--muted)}
-    .crumb a:hover{color:var(--brand);text-decoration:underline}
-    .eyebrow{display:inline-flex;align-items:center;gap:.45rem;font-size:.77rem;font-weight:700;color:var(--brand);background:var(--brand-soft);border:1px solid #D6E2F0;padding:.26rem .75rem;border-radius:999px;margin-bottom:.75rem}
-    .eyebrow-dot{width:6px;height:6px;border-radius:50%;background:var(--ok)}
-    h1{font-size:clamp(1.75rem,3.6vw,2.45rem);font-weight:800;letter-spacing:-.028em;line-height:1.14;margin:0 0 .65rem;color:var(--ink)}
-    h2{font-size:1.35rem;font-weight:800;letter-spacing:-.02em;margin:2.2rem 0 .7rem;color:var(--ink)}
-    h3{font-size:1.05rem;font-weight:700;margin:1.35rem 0 .45rem;color:var(--brand)}
-    .lead{font-size:1.02rem;color:var(--muted);max-width:74ch;margin:0 0 1.25rem}
-    .cta-row{display:flex;flex-wrap:wrap;gap:.65rem;margin:1.1rem 0 1.6rem}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;padding:.55rem 1.15rem;border-radius:10px;border:1px solid var(--brand);background:var(--brand);color:#fff !important;font:inherit;font-size:.87rem;font-weight:600;cursor:pointer;text-decoration:none;transition:background .14s,transform .1s}
-    .btn:active{transform:scale(.98)}
-    .btn-soft{background:#F1F5F9;color:var(--brand) !important;border-color:var(--line-strong)}
-    .btn-ghost{background:#fff;color:var(--ink) !important;border-color:var(--line-strong)}
-    .btn-ok{background:var(--ok);border-color:var(--ok);color:#fff !important}
-    .btn-sm{min-height:38px;padding:.4rem .88rem;font-size:.82rem}
-    @media(hover:hover) and (pointer:fine){.btn:hover{background:var(--brand-hover)}.btn-soft:hover{background:#E2E8F0}.btn-ghost:hover{background:var(--subtle);border-color:var(--brand)}.btn-ok:hover{background:#0D625B}}
-    .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.4rem 1.5rem;margin-bottom:1.15rem}
-    .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1rem 0 1.5rem}
-    .grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1rem 0 1.5rem}
-    .sub-card{background:var(--subtle);border:1px solid var(--line);border-radius:14px;padding:1.15rem 1.2rem;min-width:0}
-    .sub-card h3{margin-top:0;font-size:1rem}
-    .sub-card p{margin:.35rem 0 0;font-size:.88rem;color:#334155}
-    .callout{background:var(--brand-soft);border:1px solid #D6E2F0;border-left:4px solid var(--brand);border-radius:12px;padding:.95rem 1.1rem;margin:1.15rem 0;font-size:.9rem;color:#1E293B}
-    .callout-ok{background:var(--ok-soft);border-color:#A7F3D0;border-left-color:var(--ok);color:#064E3B}
-    .callout-warn{background:var(--warn-soft);border-color:#FDE68A;border-left-color:#B45309;color:#78350F}
-    .tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;margin:1rem 0 1.25rem}
-    table{width:100%;border-collapse:collapse;font-size:.86rem;min-width:540px;font-variant-numeric:tabular-nums}
-    th,td{padding:.65rem .8rem;border-bottom:1px solid #F1F5F9;text-align:left;vertical-align:top}
-    th{background:var(--subtle);color:var(--ink);font-weight:700;font-size:.79rem}
-    figure{margin:1.35rem 0;background:var(--subtle);border:1px solid var(--line);border-radius:16px;padding:1rem;text-align:center}
-    figure img{display:block;width:100%;max-width:740px;height:auto;margin:0 auto;border-radius:10px;border:1px solid var(--line);cursor:zoom-in}
-    figcaption{margin-top:.7rem;font-size:.82rem;color:var(--muted);max-width:74ch;margin-left:auto;margin-right:auto}
-    .code-box{position:relative;background:#0F172A;color:#E2E8F0;border-radius:12px;padding:1rem 1.15rem;overflow-x:auto;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;line-height:1.52;margin:.8rem 0 1.1rem}
-    .code-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.5rem;font-family:var(--font);font-size:.78rem;color:#94A3B8}
-    .pill{display:inline-flex;align-items:center;padding:.18rem .6rem;border-radius:999px;font-size:.74rem;font-weight:700}
-    .p-low{background:var(--ok-soft);color:var(--ok)}
-    .p-mod{background:var(--warn-soft);color:var(--warn)}
-    .p-high{background:var(--err-soft);color:var(--err)}
-    .faq details{border:1px solid var(--line);border-radius:12px;padding:.9rem 1.1rem;margin-bottom:.65rem;background:#fff}
-    .faq summary{cursor:pointer;font-weight:700;font-size:.93rem;color:var(--ink)}
-    .faq p{margin:.55rem 0 0;font-size:.89rem;color:#334155}
-    .cluster-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem;margin-top:1rem}
-    .cluster-card{display:flex;flex-direction:column;gap:.28rem;padding:1rem 1.1rem;background:var(--subtle);border:1px solid var(--line);border-radius:13px;transition:border-color .15s}
-    .cluster-card:hover{border-color:var(--brand)}
-    .cluster-card strong{font-size:.9rem;color:var(--brand)}
-    .cluster-card span{font-size:.81rem;color:var(--muted)}
-    .sim-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem;margin:.85rem 0}
-    .sim-box{background:var(--subtle);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem}
-    .sim-box label{display:flex;justify-content:space-between;font-size:.82rem;font-weight:700;color:var(--ink);margin-bottom:.45rem}
-    .sim-box input[type="range"]{width:100%;accent-color:var(--brand)}
-    .byline{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
-    .byline a{color:var(--brand);font-weight:600;text-decoration:underline}
-    @media(max-width:820px){.grid-3,.grid-2,.cluster-grid,.sim-grid{grid-template-columns:minmax(0,1fr)}}
-
-
-    .dl-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-    .dl-list li{display:flex;justify-content:space-between;align-items:center;gap:.85rem;padding:.85rem 0;border-bottom:1px solid var(--line);font-size:.9rem}
-    .dl-list li:last-child{border-bottom:none}
-    .dl-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:.14rem}
-    .dl-title{font-weight:600;color:var(--ink)}
-    .dl-meta{font-size:.76rem;color:var(--muted)}
-    .dl-acts{display:flex;gap:.45rem;flex-shrink:0;flex-wrap:wrap}
-    .cite-box{background:var(--subtle);border:1px solid var(--line);border-radius:11px;padding:1rem 1.15rem;font-size:.87rem;line-height:1.62;margin-bottom:.85rem}
-    .modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.62);display:none;align-items:center;justify-content:center;z-index:90;padding:.75rem}
-    .modal-bg.open{display:flex}
-    .modal-box{background:#fff;max-width:940px;width:100%;height:90dvh;border-radius:12px;padding:.85rem;display:flex;flex-direction:column;gap:.6rem;overflow:hidden}
-    .modal-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:.55rem}
-    .modal-title{font-size:.93rem;font-weight:700;color:var(--brand);margin:0}
-    .modal-body{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;background:#F8FAFC;border:1px solid var(--line);border-radius:8px;position:relative}
-    .modal-body.is-pdf{overflow-x:hidden;touch-action:pan-y pinch-zoom}
-    .pdf-bar{display:none;align-items:center;justify-content:space-between;gap:.5rem;padding:.55rem .7rem;background:var(--subtle);border-top:1px solid var(--line);font-size:.84rem;flex-shrink:0}
-    .pdf-bar.show{display:flex}
-    .pdf-pages{display:flex;flex-direction:column;align-items:center;gap:.75rem;padding:.75rem;width:100%}
-    .pdf-pages canvas{display:block;width:100% !important;max-width:780px;height:auto !important;background:#fff;box-shadow:0 1px 6px rgba(15,23,42,.12);border-radius:3px;cursor:pointer}
-    .xls-tabs{display:none;gap:.4rem;padding:.45rem .6rem;border-bottom:1px solid var(--line);background:#fff;flex-wrap:wrap}
-    .xls-tabs.show{display:flex}
-    .xls-tab{padding:.35rem .75rem;border:1px solid var(--line-strong);border-radius:8px;background:#fff;font-size:.79rem;font-weight:600;cursor:pointer}
-    .xls-tab.active{background:var(--brand);color:#fff;border-color:var(--brand)}
-    .xls-wrap{padding:.65rem;overflow:auto}
-    .xls-table{border-collapse:collapse;background:#fff;font-size:.79rem;min-width:480px}
-    .xls-table td{border:1px solid var(--line);padding:.38rem .55rem;white-space:nowrap}
-    .docx-wrap{padding:.85rem;width:100%}
-    .docx-sheet{max-width:780px;margin:0 auto;background:#fff;color:#111827;padding:2rem 2.2rem;box-shadow:0 1px 8px rgba(15,23,42,.12);border-radius:4px;font-size:.9rem;line-height:1.58}
-    .docx-sheet table{min-width:0;border-top:1.5px solid #111827;border-bottom:1.5px solid #111827}
-    .pv-status{padding:2rem;text-align:center;color:var(--muted);font-size:.9rem}
-    @media(max-width:680px){.dl-list li{flex-direction:column;align-items:flex-start}.dl-acts{width:100%}.dl-acts .btn{flex:1}}
-
+    :root { --bg:#FFFFFF; --surface:#FFFFFF; --subtle:#F8FAFC; --ink:#0F172A; --brand:#142B47; --accent:#142B47; --accent-h:#0D1E33; --muted:#475569; --muted-2:#475569; --line:#E2E8F0; --line-strong:#CBD5E1; --ok:#0F766E; }
+    *, *::before, *::after { box-sizing:border-box; -webkit-tap-highlight-color:transparent !important; }
+    *:focus:not(:focus-visible) { outline:none !important; }
+    *:focus-visible { outline:2px solid var(--brand); outline-offset:2px; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased; }
+    a { color:inherit; }
+    a, button, summary, label { touch-action:manipulation; }
+    summary { user-select:none; -webkit-user-select:none; }
+    summary::-webkit-details-marker { display:none; }
+    main { max-width:1080px; margin:0 auto; padding:2.5rem 1.25rem 4.75rem; }
+    .eyebrow { display:inline-flex; align-items:center; gap:0.45rem; font-size:0.78rem; font-weight:500; color:var(--muted); background:#fff; border:1px solid var(--line); padding:0.28rem 0.78rem; border-radius:999px; margin-bottom:0.95rem; box-shadow:0 1px 2px rgba(15,23,42,0.04); }
+    .eyebrow-dot { width:6px; height:6px; border-radius:50%; background:var(--ok); }
+    .doc-card { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:1.5rem 1.65rem; margin-bottom:1.25rem; box-shadow:0 1px 2px rgba(15,23,42,0.03); }
+    h1 { font-size:clamp(1.65rem, 3.4vw, 2.15rem); font-weight:600; letter-spacing:-0.028em; line-height:1.15; margin:0 0 0.55rem; color:var(--ink); }
+    h2 { font-size:1.12rem; font-weight:600; margin:0 0 0.55rem; color:var(--ink); letter-spacing:-0.018em; }
+    p.sub { color:var(--muted); margin:0 0 1.2rem; font-size:0.91rem; }
+    .dl-list { list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
+    .dl-list li { display:flex; justify-content:space-between; align-items:center; gap:0.85rem; padding:0.85rem 0; border-bottom:1px solid var(--line); font-size:0.9rem; }
+    .dl-list li:last-child { border-bottom:none; padding-bottom:0.1rem; }
+    .dl-info { flex:1; min-width:0; display:flex; flex-direction:column; gap:0.14rem; }
+    .dl-title { font-weight:500; color:var(--ink); line-height:1.35; }
+    .dl-meta { font-size:0.75rem; color:var(--muted); font-weight:500; letter-spacing:0.01em; }
+    .dl-actions { display:flex; align-items:center; gap:0.45rem; flex-shrink:0; }
+    .collab-strip { display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+    .collab-strip p { margin:0.25rem 0 0; color:var(--muted); font-size:0.88rem; max-width:56ch; }
+    .btn { min-height:40px; padding:0 1.05rem; border-radius:9px; border:1px solid var(--accent); background:var(--accent); color:#fff; font-size:0.84rem; font-weight:600; cursor:pointer; font-family:inherit; display:inline-flex; align-items:center; justify-content:center; gap:0.38rem; text-decoration:none; white-space:nowrap; transition:background 0.14s, border-color 0.14s, color 0.14s, transform 0.1s; }
+    .btn svg { flex-shrink:0; }
+    .btn:active:not(:disabled) { transform:scale(0.975); }
+    .btn:disabled { opacity:0.55; cursor:not-allowed; }
+    .btn-soft { background:#F1F5F9; color:var(--accent); border-color:var(--line-strong); font-weight:600; }
+    .btn-ghost { background:#fff; color:#334155; border-color:var(--line-strong); font-weight:600; }
+    .btn-sm { min-height:36px; padding:0 0.85rem; font-size:0.81rem; }
+    @media (hover:hover) and (pointer:fine) {
+      .btn:hover:not(:disabled) { background:var(--accent-h); }
+      .btn-soft:hover:not(:disabled) { background:#E2E8F0; color:var(--accent-h); }
+      .btn-ghost:hover:not(:disabled) { background:var(--subtle); border-color:#94A3B8; color:var(--ink); }
+    }
+    input[type="file"] { width:100%; padding:0.65rem; border:1px solid #cbd5e1; border-radius:9px; font-size:0.86rem; margin-bottom:0.75rem; background:#fff; }
+    .cite { background:var(--subtle); border:1px solid var(--line); border-radius:10px; padding:1rem 1.15rem; font-size:0.87rem; line-height:1.62; margin-bottom:0.9rem; word-break:break-word; }
+    .cite-acts { display:flex; flex-wrap:wrap; gap:0.55rem; align-items:center; }
+    .scope-note { margin-top:1.5rem; padding:1rem 1.25rem; background:var(--subtle); border:1px solid var(--line); border-radius:12px; font-size:0.84rem; color:var(--muted); line-height:1.6; }
+    .scope-note strong { color:var(--ink); }
+    .modal-bg { position:fixed; inset:0; background:rgba(15,23,42,0.6); display:none; align-items:center; justify-content:center; z-index:80; padding:0.75rem; }
+    .modal-bg.open { display:flex; }
+    .modal-box { background:#fff; max-width:940px; width:100%; height:90dvh; border-radius:10px; padding:0.85rem; display:flex; flex-direction:column; gap:0.65rem; overflow:hidden; }
+    .modal-top { display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; border-bottom:1px solid var(--line); padding-bottom:0.6rem; }
+    .modal-title { font-size:0.93rem; font-weight:600; color:var(--accent); margin:0; }
+    .modal-body { flex:1; overflow:auto; -webkit-overflow-scrolling:touch; background:#f8fafc; border:1px solid var(--line); border-radius:6px; position:relative; }
+    .modal-body.is-pdf { overflow-x:hidden; touch-action:pan-y pinch-zoom; }
+    .pdf-bar { display:none; align-items:center; justify-content:space-between; gap:0.5rem; padding:0.55rem 0.7rem; background:var(--subtle); border-top:1px solid var(--line); border-radius:0 0 6px 6px; font-size:0.84rem; flex-shrink:0; }
+    .pdf-bar.show { display:flex; }
+    .pdf-bar .btn { min-height:42px; padding:0 1rem; font-size:0.85rem; }
+    .pdf-pages { display:flex; flex-direction:column; align-items:center; gap:0.75rem; padding:0.75rem; width:100%; }
+    .pdf-pages canvas { display:block; width:100% !important; max-width:780px; height:auto !important; background:#fff; box-shadow:0 1px 6px rgba(15,23,42,0.12); border-radius:3px; cursor:pointer; }
+    .xls-tabs { display:none; gap:0.4rem; overflow-x:auto; -webkit-overflow-scrolling:touch; padding:0.55rem 0.65rem; background:var(--subtle); border-top:1px solid var(--line); border-radius:0 0 6px 6px; flex-shrink:0; }
+    .xls-tabs.show { display:flex; }
+    .xls-tab { min-height:38px; padding:0.35rem 0.85rem; border:1px solid #cbd5e1; border-radius:6px; background:#fff; color:var(--ink); font-size:0.8rem; cursor:pointer; white-space:nowrap; font-family:inherit; }
+    .xls-tab.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .xls-wrap { padding:0.5rem; overflow:auto; }
+    .xls-table { width:max-content; min-width:100%; border-collapse:collapse; font-size:0.78rem; background:#fff; }
+    .xls-table td, .xls-table th { border:1px solid #e2e8f0; padding:0.35rem 0.55rem; max-width:300px; white-space:pre-wrap; word-break:break-word; }
+    .xls-table tr:first-child td { background:#eef3f8; font-weight:600; color:var(--accent); }
+    .docx-wrap { padding:0.85rem; width:100%; }
+    .docx-sheet { max-width:780px; margin:0 auto; background:#fff; color:#111827; padding:2rem 2.2rem; box-shadow:0 1px 8px rgba(15,23,42,0.12); border-radius:4px; font-size:0.9rem; line-height:1.58; }
+    .modal-code { margin:0; padding:1rem; font-family:ui-monospace,Menlo,monospace; font-size:0.78rem; white-space:pre-wrap; word-break:break-word; color:var(--ink); }
+    .pv-status { padding:2rem 1rem; text-align:center; color:var(--muted); font-size:0.88rem; }
+    @media (max-width: 720px) {
+      main { padding:2rem 1rem 3.5rem; }
+      .doc-card { padding:1.2rem 1.15rem; }
+      .dl-list li { flex-direction:column; align-items:flex-start; gap:0.55rem; }
+      .dl-actions { width:100%; flex-wrap:wrap; }
+      .dl-actions .btn { flex:1 1 140px; white-space:normal; text-align:center; }
+      .hero-open-btn { width:100%; }
+      .modal-bg { padding:0; }
+      .modal-box { height:100dvh; border-radius:0; padding:0.7rem; }
+    }
   </style>
 </head>
 <body>
@@ -437,122 +415,126 @@
 <div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
 <!-- BIVEC:HEADER:END -->
 <main>
-
-<nav class="crumb" aria-label="Ruta de navegación">
-  <a href="/">Inicio</a> › <a href="/burnout-laboral/">Burnout Laboral (CBI-19)</a> › <span>Manual y Recursos</span>
+<nav class="bvc-crumb" aria-label="Ruta de navegación">
+  <a href="/">Inicio</a> › <a href="/burnout-laboral/">Burnout Laboral (CBI-19)</a> › <span aria-current="page">Manual y recursos</span>
 </nav>
-<div class="eyebrow"><span class="eyebrow-dot"></span> BIVEC-MT-04 v2.0 · 15 ARCHIVOS ABIERTOS (CC BY 4.0)</div>
-<h1>Manual Técnico, Cuadernillo PDF, Excel, SPSS y Flujos del Burnout CBI-19</h1>
-<p class="lead">Previsualiza en pantalla (PDF táctil con deslizamiento, Excel por pestañas, Word A4 y código) o descarga gratis todos los archivos verificados del Copenhagen Burnout Inventory en español.</p>
-
-<div class="cta-row">
-  <a class="btn" href="/test-burnout-cbi/">Abrir aplicador web CBI-19 →</a>
-  <a class="btn btn-soft" href="/burnout-laboral/">Leer guía técnica completa</a>
+<div style="margin-bottom:1.5rem;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:0.9rem;">
+  <div>
+    <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Documentación técnica abierta</span>
+    <h1>Manual, plantillas y calificación · Burnout Laboral (CBI-19)</h1>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.45rem 0.7rem;font-size:0.78rem;color:var(--muted-2);margin:0 0 0.55rem;">
+      <span>Autor: <strong style="color:var(--ink);">Jaime Alexander Imbaquingo Castro</strong> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer" style="color:var(--brand);font-weight:600;text-decoration:underline;">ORCID 0009-0001-3526-946X</a>)</span>
+      <span aria-hidden="true">·</span>
+      <time datetime="2026-12-22">Actualizado: 22 dic 2026</time>
+    </div>
+    <p class="sub" style="margin-bottom:0;">Paquete abierto (<code>BIVEC-MT-04 v2.0</code> y Meta-análisis REGEMA v1.5 · 15 archivos CC BY 4.0) verificado con paridad 0,0000 en Excel, SPSS, R, Python y n8n. <a href="/burnout-laboral/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Ver guía técnica completa →</a></p>
+  </div>
+  <a class="btn hero-open-btn" href="./">Abrir Test Burnout CBI-19 →</a>
 </div>
 
-<div class="card">
-  <h2 style="margin-top:0;">1. Paquete descargable verificado (paridad 0,0000)</h2>
+<div class="doc-card">
+  <h2>Descargas oficiales y vista previa</h2>
+  <div style="background:#F8FAFC;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:0.85rem 1rem;margin:0 0 0.95rem;display:flex;align-items:center;justify-content:space-between;gap:0.85rem;flex-wrap:wrap;">
+    <div style="flex:1 1 240px;">
+      <strong style="display:block;font-size:0.87rem;color:var(--ink);margin-bottom:0.15rem;">¿Aplicas este test a un equipo, empresa o tesis?</strong>
+      <span style="font-size:0.79rem;color:var(--muted);">Crea un enlace anónimo gratis en Mi cuenta (hasta 200 participantes), obtén el Excel calificado y abre el Mapa de Calor B2B sin digitar datos.</span>
+    </div>
+    <a class="btn btn-sm" href="../app/?view=grupos&amp;inst=cbi19">Crear enlace gratis ›</a>
+  </div>
   <ul class="dl-list">
-    <li><div class="dl-info"><span class="dl-title">Manual Técnico BIVEC-MT-04 v1.0 (PDF · 9 páginas)</span><span class="dl-meta">Monografía A4 completa: constructo, anclajes mixtos, cohortes iberoamericanas, seguridad PB ≥ 75 y referencias APA 7.</span></div><div class="dl-acts"><button type="button" class="btn btn-sm btn-soft" onclick="previewPDF('Manual Técnico BIVEC-MT-04 v1.0 (PDF · 9 páginas)', 'Manual_Tecnico_Burnout_CBI19_ES_v1.0.pdf')">Vista previa</button><a class="btn btn-sm" href="/test-burnout-cbi/archivos/Manual_Tecnico_Burnout_CBI19_ES_v1.0.pdf" download onclick="if(window.BivecTrackDownload)BivecTrackDownload('Manual_Tecnico_Burnout_CBI19_ES_v1.0.pdf')">Descargar</a></div></li><li><div class="dl-info"><span class="dl-title">Cuadernillo Imprimible A4 CBI-19 + Hoja de Calificación (PDF · 2 páginas)</span><span class="dl-meta">Página 1 lista para fotocopiar al evaluado (sin clave visible); Página 2 para calificación manual profesional.</span></div><div class="dl-acts"><button type="button" class="btn btn-sm btn-soft" onclick="previewPDF('Cuadernillo Imprimible A4 CBI-19 + Hoja de Calificación (PDF · 2 páginas)', 'Cuadernillo_Burnout_CBI19_BIVEC_A4.pdf')">Vista previa</button><a class="btn btn-sm" href="/test-burnout-cbi/archivos/Cuadernillo_Burnout_CBI19_BIVEC_A4.pdf" download onclick="if(window.BivecTrackDownload)BivecTrackDownload('Cuadernillo_Burnout_CBI19_BIVEC_A4.pdf')">Descargar</a></div></li><li><div class="dl-info"><span class="dl-title">Test CBI-19 Autocalificable en Excel sin Macros (.xlsx)</span><span class="dl-meta">Dos hojas: aplicación individual + Base_SPSS_Jamovi para 50+ casos con inversión automática de wb7 y regla ≥ 50 %.</span></div><div class="dl-acts"><button type="button" class="btn btn-sm btn-soft" onclick="previewExcel('Test CBI-19 Autocalificable en Excel sin Macros (.xlsx)', 'CBI19_Test_Automatizado_Excel_v1.0.xlsx')">Vista previa</button><a class="btn btn-sm" href="/test-burnout-cbi/archivos/CBI19_Test_Automatizado_Excel_v1.0.xlsx" download onclick="if(window.BivecTrackDownload)BivecTrackDownload('CBI19_Test_Automatizado_Excel_v1.0.xlsx')">Descargar</a></div></li><li><div class="dl-info"><span class="dl-title">Consentimiento Informado Editable para Tesis y Empresas (.docx)</span><span class="dl-meta">Formato monocromático 0 PII compatible con CEISH/IRB, RGPD, LOPDGDD, LFPDPPP, Ley 1581 y LOPDP.</span></div><div class="dl-acts"><button type="button" class="btn btn-sm btn-soft" onclick="previewDOCX('Consentimiento Informado Editable para Tesis y Empresas (.docx)', 'Consentimiento_Informado_Burnout_CBI19_BIVEC.docx')">Vista previa</button><a class="btn btn-sm" href="/test-burnout-cbi/archivos/Consentimiento_Informado_Burnout_CBI19_BIVEC.docx" download onclick="if(window.BivecTrackDownload)BivecTrackDownload('Consentimiento_Informado_Burnout_CBI19_BIVEC.docx')">Descargar</a></div></li><li><div class="dl-info"><span class="dl-title">Sintaxis Oficial SPSS (.sps)</span><span class="dl-meta">Transformación 0-100, inversión wb7, regla MEAN.3/MEAN.4, bandas Borritz/Creedy y alfa por subescala.</span></div><div class="dl-acts"><button type="button" class="btn btn-sm btn-soft" onclick="previewText('Sintaxis Oficial SPSS (.sps)', 'CBI19_Calificador_SPSS.sps')">Vista previa</button><a class="btn btn-sm" href="/test-burnout-cbi/archivos/CBI19_Calificador_SPSS.sps" download onclick="if(window.BivecTrackDownload)BivecTrackDownload('CBI19_Calificador_SPSS.sps')">Descargar</a></div></li><li><div class="dl-info"><span class="dl-title">Script Determinista en R (.R)</span><span class="dl-meta">Función score_cbi19_df() con ROUND_HALF_UP estricto (sin redondeo bancario) para data.frames.</span></div><div class="dl-acts"><button type="button" class="btn btn-sm btn-soft" onclick="previewText('Script Determinista en R (.R)', 'CBI19_Calificador_R.R')">Vista previa</button><a class="btn btn-sm" href="/test-burnout-cbi/archivos/CBI19_Calificador_R.R" download onclick="if(window.BivecTrackDownload)BivecTrackDownload('CBI19_Calificador_R.R')">Descargar</a></div></li><li><div class="dl-info"><span class="dl-title">Módulo Determinista en Python (.py)</span><span class="dl-meta">Calificador verificado en 30 vectores de paridad con Decimal ROUND_HALF_UP (soporta escala 0..4 y 0..100).</span></div><div class="dl-acts"><button type="button" class="btn btn-sm btn-soft" onclick="previewText('Módulo Determinista en Python (.py)', 'CBI19_Calificador_Python.py')">Vista previa</button><a class="btn btn-sm" href="/test-burnout-cbi/archivos/CBI19_Calificador_Python.py" download onclick="if(window.BivecTrackDownload)BivecTrackDownload('CBI19_Calificador_Python.py')">Descargar</a></div></li><li><div class="dl-info"><span class="dl-title">Clave de Corrección y Metadatos JSON (.json)</span><span class="dl-meta">Especificación legible por máquina: 19 reactivos, anclajes, wb7 invertido, umbrales y licencias.</span></div><div class="dl-acts"><button type="button" class="btn btn-sm btn-soft" onclick="previewText('Clave de Corrección y Metadatos JSON (.json)', 'CBI19_Clave_Correccion_v1.0.json')">Vista previa</button><a class="btn btn-sm" href="/test-burnout-cbi/archivos/CBI19_Clave_Correccion_v1.0.json" download onclick="if(window.BivecTrackDownload)BivecTrackDownload('CBI19_Clave_Correccion_v1.0.json')">Descargar</a></div></li><li><div class="dl-info"><span class="dl-title">Flujo Automatizado n8n (.json)</span><span class="dl-meta">Webhook anónimo → POST api.somosbivec.com/v1/score → ramificación automática si PB ≥ 75.</span></div><div class="dl-acts"><button type="button" class="btn btn-sm btn-soft" onclick="previewText('Flujo Automatizado n8n (.json)', 'BIVEC_n8n_Pulso_Burnout_CBI19.json')">Vista previa</button><a class="btn btn-sm" href="/test-burnout-cbi/archivos/BIVEC_n8n_Pulso_Burnout_CBI19.json" download onclick="if(window.BivecTrackDownload)BivecTrackDownload('BIVEC_n8n_Pulso_Burnout_CBI19.json')">Descargar</a></div></li><li><div class="dl-info"><span class="dl-title">Flujo Automatizado Make.com (.json)</span><span class="dl-meta">Escenario importable de pulso anónimo de burnout conectado a la API REST v1 de BIVEC.</span></div><div class="dl-acts"><button type="button" class="btn btn-sm btn-soft" onclick="previewText('Flujo Automatizado Make.com (.json)', 'BIVEC_Make_Pulso_Burnout_CBI19.json')">Vista previa</button><a class="btn btn-sm" href="/test-burnout-cbi/archivos/BIVEC_Make_Pulso_Burnout_CBI19.json" download onclick="if(window.BivecTrackDownload)BivecTrackDownload('BIVEC_Make_Pulso_Burnout_CBI19.json')">Descargar</a></div></li><li><div class="dl-info"><span class="dl-title">Script AFC Ordinal WLSMV e Invarianza en R (lavaan · v2.0)</span><span class="dl-meta">Análisis factorial confirmatorio ordinal, Omega de McDonald (compRelSEM), sensibilidad WB-6 vs. WB-7 (wb7) e invarianza multigrupo (Usted/Tú/Vos).</span></div><div class="dl-acts"><button type="button" class="btn btn-sm btn-soft" onclick="previewText('Script AFC Ordinal WLSMV e Invarianza en R (lavaan)', 'CBI19_CFA_Invarianza_lavaan_v2.R')">Vista previa</button><a class="btn btn-sm" href="/test-burnout-cbi/archivos/CBI19_CFA_Invarianza_lavaan_v2.R" download onclick="if(window.BivecTrackDownload)BivecTrackDownload('CBI19_CFA_Invarianza_lavaan_v2.R')">Descargar</a></div></li><li><div class="dl-info"><span class="dl-title">Plantilla CSV Pulso Organizacional B2B T1 → T2 (SGIC + 6 Drivers JD-R)</span><span class="dl-meta">Lista para subir al Panel Ejecutivo B2B (/test-burnout-cbi/?vista=equipo) con área, sede, antigüedad y token anónimo SGIC.</span></div><div class="dl-acts"><button type="button" class="btn btn-sm btn-soft" onclick="previewText('Plantilla CSV Pulso B2B T1-T2', 'BIVEC_CBI19_Plantilla_Pulso_B2B_T1_T2.csv')">Vista previa</button><a class="btn btn-sm" href="/test-burnout-cbi/archivos/BIVEC_CBI19_Plantilla_Pulso_B2B_T1_T2.csv" download onclick="if(window.BivecTrackDownload)BivecTrackDownload('BIVEC_CBI19_Plantilla_Pulso_B2B_T1_T2.csv')">Descargar</a></div></li><li><div class="dl-info"><span class="dl-title">Manuscrito Meta-análisis PRISMA 2020 + REGEMA CBI-19 Español v1.5 (PDF · 15 págs.)</span><span class="dl-meta">Síntesis de 22 informes (21 cohortes): fiabilidad combinada α = 0,87 a 0,91, auditoría de inducción (52,4 %) y referencias sectoriales 0-100.</span></div><div class="dl-acts"><button type="button" class="btn btn-sm btn-soft" onclick="previewPDF('Meta-análisis REGEMA CBI-19 Español v1.5 (PDF)', 'Meta_Analisis_REGEMA_CBI19_Espanol_BIVEC_v1.5.pdf')">Vista previa</button><a class="btn btn-sm" href="/test-burnout-cbi/archivos/Meta_Analisis_REGEMA_CBI19_Espanol_BIVEC_v1.5.pdf" download onclick="if(window.BivecTrackDownload)BivecTrackDownload('Meta_Analisis_REGEMA_CBI19_Espanol_BIVEC_v1.5.pdf')">Descargar</a></div></li><li><div class="dl-info"><span class="dl-title">Base Maestra CSV del Meta-análisis REGEMA CBI-19 (22 informes · CC BY 4.0)</span><span class="dl-meta">Dataset abierto reproducible con DOIs verificados, medias 0-100, DE, alfas muestrales y codificación de inducción de fiabilidad.</span></div><div class="dl-acts"><button type="button" class="btn btn-sm btn-soft" onclick="previewText('Base Maestra REGEMA CBI-19 (CSV)', 'BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv')">Vista previa</button><a class="btn btn-sm" href="/test-burnout-cbi/archivos/BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv" download onclick="if(window.BivecTrackDownload)BivecTrackDownload('BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv')">Descargar</a></div></li><li><div class="dl-info"><span class="dl-title">Script Reproducible Meta-análisis REGEMA en R (metafor · REML + Knapp-Hartung)</span><span class="dl-meta">Reproduce al tercer decimal la transformación de Bonett (2002), forest plots, LOO y medias sectoriales desde el CSV abierto.</span></div><div class="dl-acts"><button type="button" class="btn btn-sm btn-soft" onclick="previewText('Script R metafor REGEMA v1.5', 'BIVEC_CBI19_REGEMA_metafor_v1.5.R')">Vista previa</button><a class="btn btn-sm" href="/test-burnout-cbi/archivos/BIVEC_CBI19_REGEMA_metafor_v1.5.R" download onclick="if(window.BivecTrackDownload)BivecTrackDownload('BIVEC_CBI19_REGEMA_metafor_v1.5.R')">Descargar</a></div></li>
+    <li><div class="dl-info"><span class="dl-title">Manual Técnico BIVEC-MT-04 v2.0 (PDF · 9 páginas)</span><span class="dl-meta">PDF · Monografía A4 completa: constructo, anclajes mixtos, cohortes iberoamericanas, seguridad PB ≥ 75 y referencias APA 7</span></div><div class="dl-actions"><button type="button" class="btn btn-ghost btn-sm" onclick="previewPDF('Manual Técnico BIVEC-MT-04 v2.0 (PDF · 9 págs.)', 'Manual_Tecnico_Burnout_CBI19_ES_v1.0.pdf')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Vista previa</span></button><a class="btn btn-soft btn-sm" href="/test-burnout-cbi/archivos/Manual_Tecnico_Burnout_CBI19_ES_v1.0.pdf" download onclick="directDownload('Manual_Tecnico_Burnout_CBI19_ES_v1.0.pdf', this); return false;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Descargar Manual PDF</span></a></div></li>
+    <li><div class="dl-info"><span class="dl-title">Cuadernillo Imprimible A4 CBI-19 + Hoja de Calificación</span><span class="dl-meta">PDF · 2 páginas · Página 1 lista para fotocopiar al evaluado (sin clave visible); Página 2 para calificación manual</span></div><div class="dl-actions"><button type="button" class="btn btn-ghost btn-sm" onclick="previewPDF('Cuadernillo Imprimible A4 CBI-19 (2 págs.)', 'Cuadernillo_Burnout_CBI19_BIVEC_A4.pdf')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Vista previa</span></button><a class="btn btn-soft btn-sm" href="/test-burnout-cbi/archivos/Cuadernillo_Burnout_CBI19_BIVEC_A4.pdf" download onclick="directDownload('Cuadernillo_Burnout_CBI19_BIVEC_A4.pdf', this); return false;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Descargar Cuadernillo PDF</span></a></div></li>
+    <li><div class="dl-info"><span class="dl-title">Test CBI-19 Autocalificable en Excel sin Macros</span><span class="dl-meta">XLSX · Dos hojas: aplicación individual + Base_SPSS_Jamovi para 50+ casos con inversión automática de wb7 y regla ≥ 50 %</span></div><div class="dl-actions"><button type="button" class="btn btn-ghost btn-sm" onclick="previewExcel('Test CBI-19 Autocalificable en Excel (.xlsx)', 'CBI19_Test_Automatizado_Excel_v1.0.xlsx')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Vista previa</span></button><a class="btn btn-soft btn-sm" href="/test-burnout-cbi/archivos/CBI19_Test_Automatizado_Excel_v1.0.xlsx" download onclick="directDownload('CBI19_Test_Automatizado_Excel_v1.0.xlsx', this); return false;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Descargar Excel</span></a></div></li>
+    <li><div class="dl-info"><span class="dl-title">Consentimiento Informado Editable para Tesis y Empresas</span><span class="dl-meta">DOCX · Formato monocromático 0 PII compatible con CEISH/IRB, RGPD, LOPDGDD, LFPDPPP, Ley 1581 y LOPDP</span></div><div class="dl-actions"><button type="button" class="btn btn-ghost btn-sm" onclick="previewDOCX('Consentimiento Informado Burnout CBI-19 (.docx)', 'Consentimiento_Informado_Burnout_CBI19_BIVEC.docx')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Vista previa</span></button><a class="btn btn-soft btn-sm" href="/test-burnout-cbi/archivos/Consentimiento_Informado_Burnout_CBI19_BIVEC.docx" download onclick="directDownload('Consentimiento_Informado_Burnout_CBI19_BIVEC.docx', this); return false;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Descargar Word</span></a></div></li>
+    <li><div class="dl-info"><span class="dl-title">Sintaxis Oficial SPSS</span><span class="dl-meta">SPS · Transformación 0–100, inversión wb7, regla MEAN.3/MEAN.4, bandas Borritz/Creedy y alfa por subescala</span></div><div class="dl-actions"><button type="button" class="btn btn-ghost btn-sm" onclick="previewText('Sintaxis Oficial SPSS (.sps)', 'CBI19_Calificador_SPSS.sps')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Vista previa</span></button><a class="btn btn-soft btn-sm" href="/test-burnout-cbi/archivos/CBI19_Calificador_SPSS.sps" download onclick="directDownload('CBI19_Calificador_SPSS.sps', this); return false;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Descargar SPSS</span></a></div></li>
+    <li><div class="dl-info"><span class="dl-title">Script Determinista en R</span><span class="dl-meta">R · Función score_cbi19_df() con ROUND_HALF_UP estricto (sin redondeo bancario) para data.frames</span></div><div class="dl-actions"><button type="button" class="btn btn-ghost btn-sm" onclick="previewText('Script Determinista en R (.R)', 'CBI19_Calificador_R.R')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Vista previa</span></button><a class="btn btn-soft btn-sm" href="/test-burnout-cbi/archivos/CBI19_Calificador_R.R" download onclick="directDownload('CBI19_Calificador_R.R', this); return false;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Descargar Script R</span></a></div></li>
+    <li><div class="dl-info"><span class="dl-title">Módulo Determinista en Python</span><span class="dl-meta">PY · Calificador verificado en 30 vectores de paridad con Decimal ROUND_HALF_UP (escala 0..4 y 0..100)</span></div><div class="dl-actions"><button type="button" class="btn btn-ghost btn-sm" onclick="previewText('Módulo Determinista en Python (.py)', 'CBI19_Calificador_Python.py')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Vista previa</span></button><a class="btn btn-soft btn-sm" href="/test-burnout-cbi/archivos/CBI19_Calificador_Python.py" download onclick="directDownload('CBI19_Calificador_Python.py', this); return false;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Descargar Python</span></a></div></li>
+    <li><div class="dl-info"><span class="dl-title">Clave de Corrección y Metadatos JSON</span><span class="dl-meta">JSON · Especificación legible por máquina: 19 reactivos, anclajes, wb7 invertido, umbrales y licencias</span></div><div class="dl-actions"><button type="button" class="btn btn-ghost btn-sm" onclick="previewText('Clave de Corrección JSON', 'CBI19_Clave_Correccion_v1.0.json')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Vista previa</span></button><a class="btn btn-soft btn-sm" href="/test-burnout-cbi/archivos/CBI19_Clave_Correccion_v1.0.json" download onclick="directDownload('CBI19_Clave_Correccion_v1.0.json', this); return false;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Descargar JSON</span></a></div></li>
+    <li><div class="dl-info"><span class="dl-title">Flujo Automatizado n8n</span><span class="dl-meta">JSON · Webhook anónimo → POST api.somosbivec.com/v1/score → ramificación automática si PB ≥ 75</span></div><div class="dl-actions"><button type="button" class="btn btn-ghost btn-sm" onclick="previewText('Flujo Automatizado n8n (.json)', 'BIVEC_n8n_Pulso_Burnout_CBI19.json')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Vista previa</span></button><a class="btn btn-soft btn-sm" href="/test-burnout-cbi/archivos/BIVEC_n8n_Pulso_Burnout_CBI19.json" download onclick="directDownload('BIVEC_n8n_Pulso_Burnout_CBI19.json', this); return false;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Descargar n8n</span></a></div></li>
+    <li><div class="dl-info"><span class="dl-title">Flujo Automatizado Make.com</span><span class="dl-meta">JSON · Escenario importable de pulso anónimo de burnout conectado a la API REST v1 de BIVEC</span></div><div class="dl-actions"><button type="button" class="btn btn-ghost btn-sm" onclick="previewText('Flujo Automatizado Make.com (.json)', 'BIVEC_Make_Pulso_Burnout_CBI19.json')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Vista previa</span></button><a class="btn btn-soft btn-sm" href="/test-burnout-cbi/archivos/BIVEC_Make_Pulso_Burnout_CBI19.json" download onclick="directDownload('BIVEC_Make_Pulso_Burnout_CBI19.json', this); return false;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Descargar Make</span></a></div></li>
+    <li><div class="dl-info"><span class="dl-title">Script AFC Ordinal WLSMV e Invarianza en R (lavaan · v2.0)</span><span class="dl-meta">R · Análisis factorial confirmatorio ordinal, Omega (compRelSEM), sensibilidad wb7 e invarianza multigrupo</span></div><div class="dl-actions"><button type="button" class="btn btn-ghost btn-sm" onclick="previewText('Script AFC Ordinal WLSMV e Invarianza en R', 'CBI19_CFA_Invarianza_lavaan_v2.R')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Vista previa</span></button><a class="btn btn-soft btn-sm" href="/test-burnout-cbi/archivos/CBI19_CFA_Invarianza_lavaan_v2.R" download onclick="directDownload('CBI19_CFA_Invarianza_lavaan_v2.R', this); return false;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Descargar Script R</span></a></div></li>
+    <li><div class="dl-info"><span class="dl-title">Plantilla CSV Pulso Organizacional B2B T1 → T2 (SGIC + 6 Drivers JD-R)</span><span class="dl-meta">CSV · Lista para subir al Panel Ejecutivo B2B (/test-burnout-cbi/?vista=equipo) con área, sede y token SGIC</span></div><div class="dl-actions"><button type="button" class="btn btn-ghost btn-sm" onclick="previewText('Plantilla CSV Pulso B2B T1-T2', 'BIVEC_CBI19_Plantilla_Pulso_B2B_T1_T2.csv')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Vista previa</span></button><a class="btn btn-soft btn-sm" href="/test-burnout-cbi/archivos/BIVEC_CBI19_Plantilla_Pulso_B2B_T1_T2.csv" download onclick="directDownload('BIVEC_CBI19_Plantilla_Pulso_B2B_T1_T2.csv', this); return false;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Descargar CSV</span></a></div></li>
+    <li><div class="dl-info"><span class="dl-title">Manuscrito Meta-análisis PRISMA 2020 + REGEMA CBI-19 Español v1.5</span><span class="dl-meta">PDF · 15 págs. · Síntesis de 22 informes (21 cohortes): α = 0,87 a 0,91 y referencias sectoriales 0–100 · <a href="/burnout-laboral/meta-analisis-regema/" style="color:var(--accent);text-decoration:underline;">Ver hub REGEMA</a></span></div><div class="dl-actions"><button type="button" class="btn btn-ghost btn-sm" onclick="previewPDF('Meta-análisis REGEMA CBI-19 Español v1.5 (PDF)', 'Meta_Analisis_REGEMA_CBI19_Espanol_BIVEC_v1.5.pdf')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Vista previa</span></button><a class="btn btn-soft btn-sm" href="/test-burnout-cbi/archivos/Meta_Analisis_REGEMA_CBI19_Espanol_BIVEC_v1.5.pdf" download onclick="directDownload('Meta_Analisis_REGEMA_CBI19_Espanol_BIVEC_v1.5.pdf', this); return false;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Descargar PDF</span></a></div></li>
+    <li><div class="dl-info"><span class="dl-title">Base Maestra CSV del Meta-análisis REGEMA CBI-19 (22 informes)</span><span class="dl-meta">CSV · CC BY 4.0 · Dataset abierto con DOIs verificados, medias 0–100, DE, alfas y codificación de inducción</span></div><div class="dl-actions"><button type="button" class="btn btn-ghost btn-sm" onclick="previewText('Base Maestra REGEMA CBI-19 (CSV)', 'BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Vista previa</span></button><a class="btn btn-soft btn-sm" href="/test-burnout-cbi/archivos/BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv" download onclick="directDownload('BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv', this); return false;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Descargar CSV</span></a></div></li>
+    <li><div class="dl-info"><span class="dl-title">Script Reproducible Meta-análisis REGEMA en R (metafor)</span><span class="dl-meta">R · REML + Knapp-Hartung + transformación de Bonett (2002), forest plots, LOO y medias sectoriales</span></div><div class="dl-actions"><button type="button" class="btn btn-ghost btn-sm" onclick="previewText('Script R metafor REGEMA v1.5', 'BIVEC_CBI19_REGEMA_metafor_v1.5.R')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Vista previa</span></button><a class="btn btn-soft btn-sm" href="/test-burnout-cbi/archivos/BIVEC_CBI19_REGEMA_metafor_v1.5.R" download onclick="directDownload('BIVEC_CBI19_REGEMA_metafor_v1.5.R', this); return false;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Descargar Script R</span></a></div></li>
   </ul>
 </div>
 
-<div class="card">
-  <h2 style="margin-top:0;">2. Calificador local por lotes (CSV sin subir datos al servidor)</h2>
-  <p style="font-size:.89rem;color:var(--muted);margin-top:0;">Sube un CSV con columnas <code>pb1..pb6, wb1..wb7</code> (y opcionalmente <code>cb1..cb6</code>) en escala <code>0..4</code> o <code>0..100</code>. El cálculo corre 100 % en tu navegador, invierte automáticamente <code>wb7</code>, aplica la regla del 50 % y descarga el archivo calificado.</p>
-  <input type="file" id="cbiBatchFile" accept=".csv,text/csv" style="width:100%;padding:.65rem;border:1px solid var(--line-strong);border-radius:10px;margin-bottom:.75rem;background:#fff;" />
-  <div style="display:flex;gap:.55rem;flex-wrap:wrap;align-items:center;">
-    <button type="button" class="btn btn-sm" onclick="runCbiBatch()">Calificar CSV y descargar</button>
-    <button type="button" class="btn btn-sm btn-soft" onclick="dlSampleCbiCsv()">Descargar CSV de ejemplo</button>
-    <span id="cbiBatchMsg" style="font-size:.83rem;font-weight:600;color:var(--ok);"></span>
+<div id="aportar" class="doc-card">
+  <div class="collab-strip">
+    <div>
+      <h2 style="margin:0;">Aportar datos anónimos o registrar tu tesis</h2>
+      <p>Si aplicaste el CBI-19 en investigación, docencia o empresas, audita tu Excel localmente y aporta tu matriz anonimizada para futuros baremos hispanohablantes.</p>
+    </div>
+    <a class="btn btn-soft" href="../colaborar/">Ir a Colaborar →</a>
   </div>
 </div>
 
-<div class="card">
-  <h2 style="margin-top:0;">3. Cómo citar este manual y fuentes primarias (APA 7)</h2>
-  <p style="font-size:.83rem;color:var(--muted);margin-top:0;">Estado del identificador: <strong>Registro DOI en curso (pre-edición lista para Zenodo / PsyArXiv)</strong>. Cita siempre el instrumento original junto con la adaptación española y la edición operativa BIVEC:</p>
-  <div class="cite-box" id="citeBivec">Imbaquingo Castro, J. A. (2026). Copenhagen Burnout Inventory en Español (CBI-19): Manual Técnico, Calificación Determinista y Evidencia Iberoamericana (Manual Técnico BIVEC-MT-04, Versión 1.0). BIVEC Open Lab. https://somosbivec.com/burnout-laboral/</div>
-  <div class="cite-box" id="citeOrig">Kristensen, T. S., Borritz, M., Villadsen, E., &amp; Christensen, K. B. (2005). The Copenhagen Burnout Inventory: A new tool for the assessment of burnout. Work &amp; Stress, 19(3), 192-207. https://doi.org/10.1080/02678370500297720
-Molinero Ruiz, E., Basart Gómez-Quintero, H., &amp; Moncada Lluís, S. (2013). Fiabilidad y validez del Copenhagen Burnout Inventory para su uso en España. Revista Española de Salud Pública, 87(2), 165-179. https://doi.org/10.4321/S1135-57272013000200006</div>
-  <div style="display:flex;gap:.55rem;flex-wrap:wrap;">
-    <button type="button" class="btn btn-sm btn-soft" onclick="BivecCopy(document.getElementById('citeBivec').textContent,this)">Copiar cita BIVEC-MT-04</button>
-    <button type="button" class="btn btn-sm btn-ghost" onclick="BivecCopy(document.getElementById('citeOrig').textContent,this)">Copiar citas originales</button>
+<div class="doc-card" style="padding:1.1rem 1.4rem;">
+  <details>
+    <summary style="cursor:pointer;font-weight:600;font-size:0.95rem;color:var(--ink);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:0.75rem;">
+      <span>Calificar respuestas desde CSV (papel o Google Forms · 100 % local)</span>
+      <span style="font-size:0.8rem;color:var(--muted);font-weight:500;white-space:nowrap;">Abrir ▾</span>
+    </summary>
+    <div style="margin-top:0.85rem;">
+      <p class="sub">Sube un <code>.csv</code> con columnas <code>pb1..pb6, wb1..wb7</code> (y opcionalmente <code>cb1..cb6</code>) en escala <code>0..4</code> o <code>0..100</code>. Se calcula en tu dispositivo invirtiendo <code>wb7</code> y aplicando la regla ≥ 50 %.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.55rem;align-items:center;margin-bottom:0.75rem;">
+        <button type="button" class="btn btn-ghost btn-sm" onclick="dlSampleCbiCsv()">Descargar plantilla CSV de ejemplo</button>
+      </div>
+      <input type="file" id="cbiBatchFile" accept=".csv,text/csv" />
+      <button type="button" class="btn" onclick="runCbiBatch()">Calificar archivo y descargar CSV</button>
+      <p id="cbiBatchMsg" class="sub" style="margin-top:0.6rem;margin-bottom:0;color:var(--ok);font-weight:600;"></p>
+    </div>
+  </details>
+</div>
+
+<div class="doc-card">
+  <h2>Cómo citar este manual y fuentes primarias (APA 7)</h2>
+  <p class="sub">Estado del identificador: <strong>Registro DOI en curso (pre-edición lista para Zenodo / Figshare)</strong>. Co-cita siempre el instrumento original, la adaptación española y el manual operativo BIVEC:</p>
+  <div class="cite" id="citeBivec">Imbaquingo Castro, J. A. (2026). Copenhagen Burnout Inventory en Español (CBI-19): Manual Técnico, Calificación Determinista y Suite B2B (Manual Técnico BIVEC-MT-04, Versión 2.0). BIVEC Open Lab. https://somosbivec.com/burnout-laboral/</div>
+  <div class="cite" id="citeOrig">Kristensen, T. S., Borritz, M., Villadsen, E., &amp; Christensen, K. B. (2005). The Copenhagen Burnout Inventory: A new tool for the assessment of burnout. Work &amp; Stress, 19(3), 192–207. https://doi.org/10.1080/02678370500297720
+Molinero Ruiz, E., Basart Gómez-Quintero, H., &amp; Moncada Lluís, S. (2013). Fiabilidad y validez del Copenhagen Burnout Inventory para su uso en España. Revista Española de Salud Pública, 87(2), 165–179. https://doi.org/10.4321/S1135-57272013000200006</div>
+  <div class="cite-acts">
+    <button type="button" class="btn btn-soft btn-sm" onclick="BivecCopy(document.getElementById('citeBivec').textContent,this)">Copiar cita BIVEC-MT-04</button>
+    <button type="button" class="btn btn-ghost btn-sm" onclick="BivecCopy(document.getElementById('citeOrig').textContent,this)">Copiar citas originales</button>
+    <button type="button" class="btn btn-ghost btn-sm" onclick="window.BivecApaCitation&&window.BivecApaCitation.openDrawer('burnout')">Generador APA 7 y Word →</button>
   </div>
 </div>
 
-
-<div class="card">
-  <h2 style="margin-top:0;">4. Párrafo listo para Comité de Ética (CEISH / IRB) y colaboración abierta</h2>
-  <div class="cite-box" id="ceishTxt">El estudio empleará el Copenhagen Burnout Inventory (CBI-19; Kristensen et al., 2005) en su adaptación al español (Molinero Ruiz et al., 2013; Manual Técnico BIVEC-MT-04), instrumento desarrollado con financiación pública danesa de libre uso académico y organizacional con citación obligatoria. La administración y calificación seguirán un protocolo sin datos personales directos (0 PII), con consentimiento informado explícito desacoplado, supresión estadística para subgrupos menores de 10 casos (k ≥ 10) y verificación reproducible en R/SPSS.</div>
-  <div style="display:flex;gap:.55rem;flex-wrap:wrap;align-items:center;">
-    <button type="button" class="btn btn-sm btn-soft" onclick="BivecCopy(document.getElementById('ceishTxt').textContent,this)">Copiar párrafo CEISH / IRB</button>
-    <a class="btn btn-sm btn-ghost" href="/colaborar/">Auditar tu Excel o aportar al consorcio v2.0 →</a>
+<div class="doc-card">
+  <h2>Párrafo listo para Comité de Ética (CEI / CIEI / CEISH / IRB)</h2>
+  <div class="cite" id="ceishTxt">El estudio empleará el Copenhagen Burnout Inventory (CBI-19; Kristensen et al., 2005) en su adaptación al español (Molinero Ruiz et al., 2013; Manual Técnico BIVEC-MT-04 v2.0), instrumento desarrollado con financiación pública danesa de libre uso académico y organizacional con citación obligatoria. La administración y calificación seguirán un protocolo sin datos personales directos (0 PII), con consentimiento informado explícito desacoplado, supresión estadística para subgrupos menores de 10 casos (k ≥ 10) y verificación reproducible en R/SPSS.</div>
+  <div class="cite-acts">
+    <button type="button" class="btn btn-soft btn-sm" onclick="BivecCopy(document.getElementById('ceishTxt').textContent,this)">Copiar párrafo CEISH / IRB</button>
+    <a class="btn btn-ghost btn-sm" href="/burnout-laboral/cbi-vs-maslach-mbi/">Ver comparativa CBI-19 vs. Maslach →</a>
+    <a class="btn btn-ghost btn-sm" href="/burnout-laboral/meta-analisis-regema/">Ver Meta-análisis REGEMA →</a>
   </div>
+</div>
+
+<div class="scope-note">
+  <strong>Alcance, licencias y transparencia editorial (COPE / ICMJE):</strong> El CBI-19 es un instrumento de tamizaje ocupacional y académico de libre uso (NFA/AMI Dinamarca · CC BY 4.0 / MIT en código); no sustituye evaluación médica ni diagnóstico psiquiátrico (CIE-11 QD85). Los 15 recursos de esta biblioteca superaron 30/30 vectores de paridad matemática. Autoría y verificación científica: <a href="/nosotros/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer" style="color:var(--brand);text-decoration:underline;">ORCID 0009-0001-3526-946X</a>).
 </div>
 
 <div class="modal-bg" id="pvModal" role="dialog" aria-modal="true" aria-labelledby="pvTitle">
   <div class="modal-box">
     <div class="modal-top">
-      <h3 class="modal-title" id="pvTitle">Vista previa</h3>
-      <div style="display:flex;gap:.45rem;flex-wrap:wrap;">
-        <button type="button" class="btn btn-sm btn-soft" id="pvCopyBtn" style="display:none;" onclick="BivecCopy(window._pvTxt||'',this)">Copiar código</button>
-        <button type="button" class="btn btn-sm btn-soft" id="pvShareBtn" style="display:none;" onclick="shareCurrentFile()">Compartir</button>
+      <p class="modal-title" id="pvTitle">Vista previa</p>
+      <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+        <button type="button" class="btn btn-ghost btn-sm" id="pvCopyBtn" style="display:none;" onclick="BivecCopy(window._pvTxt||'',this)">Copiar</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="pvShareBtn" style="display:none;" onclick="shareCurrentFile()">Compartir</button>
         <a class="btn btn-sm" id="pvDlBtn" href="#" download>Descargar</a>
-        <button type="button" class="btn btn-sm btn-ghost" onclick="closePreview()">Cerrar ✕</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closePreview()">Cerrar</button>
       </div>
     </div>
     <div class="modal-body" id="pvBody"><div id="pvContent"></div></div>
     <div class="xls-tabs" id="xlsTabs"></div>
     <div class="pdf-bar" id="pdfBar">
-      <button type="button" class="btn btn-sm btn-soft" id="pdfPrev" onclick="stepPdf(-1)">‹ Anterior</button>
+      <button type="button" class="btn btn-soft btn-sm" id="pdfPrev" onclick="stepPdf(-1)">‹ Anterior</button>
       <span id="pdfPageInfo" style="font-weight:600;color:var(--ink);">Página 1</span>
-      <button type="button" class="btn btn-sm btn-soft" id="pdfNext" onclick="stepPdf(1)">Siguiente ›</button>
+      <button type="button" class="btn btn-soft btn-sm" id="pdfNext" onclick="stepPdf(1)">Siguiente ›</button>
     </div>
   </div>
 </div>
-
-<section>
-  <h2>Guías y herramientas del ecosistema Burnout CBI-19</h2>
-  <div class="cluster-grid">
-    <a class="cluster-card" href="/test-burnout-cbi/">
-      <strong>Aplicar Test de Burnout online gratis →</strong>
-      <span>13 o 19 ítems en 3 minutos, informe PDF A4, Excel y modo grupal hasta 200 casos.</span>
-    </a>
-    <a class="cluster-card" href="/burnout-laboral/cbi-vs-maslach-mbi/">
-      <strong>CBI-19 vs. Maslach (MBI) para tesis</strong>
-      <span>Licencia abierta para DSpace, costos reales frente a Mind Garden y rigor psicométrico.</span>
-    </a>
-    <a class="cluster-card" href="/burnout-laboral/pdf-excel-spss/">
-      <strong>Cómo calificar CBI-19 (PDF, Excel y SPSS)</strong>
-      <span>Anclajes mixtos, inversión de wb7, regla del 50 % y códigos en SPSS, R y Python.</span>
-    </a>
-    <a class="cluster-card" href="/burnout-laboral/empresas-equipos/">
-      <strong>Burnout en empresas, RR. HH. y n8n/Make</strong>
-      <span>Pulsos 0 PII para equipos, API REST v1 y alcance frente a NOM-035, Res. 2646 y MDT.</span>
-    </a>
-    <a class="cluster-card" href="/burnout-laboral/">
-      <strong>Guía central Burnout Laboral (CBI-19)</strong>
-      <span>Qué mide cada subescala, umbrales Borritz y Creedy, fiabilidad y licencia CC BY 4.0.</span>
-    </a>
-    <a class="cluster-card" href="/burnout-laboral/meta-analisis-regema/">
-      <strong>Meta-análisis REGEMA v1.5 (PRISMA 2020) →</strong>
-      <span>22 informes hispanohablantes, α combinado 0,87 a 0,91, referencias sectoriales, CSV y script R.</span>
-    </a>
-    <a class="cluster-card" href="/herramientas/correlacion-spearman-apa7/">
-      <strong>Analizar resultados en Word APA 7</strong>
-      <span>Cruza Burnout CBI-19 con Ansiedad (GAD-7) o Big Five en Spearman, Alfa/Omega o RCI.</span>
-    </a>
-  </div>
-</section>
-<section style="background:#F8FAFC;border:1px solid var(--line);border-radius:14px;padding:1.25rem 1.35rem;margin-top:1.8rem;">
-  <h2 style="margin:0 0 .5rem;font-size:1.1rem;">Cita APA 7 y transparencia editorial (COPE / ICMJE)</h2>
-  <p style="font-size:.86rem;color:var(--muted);margin:0 0 .75rem;">Los 15 recursos de esta biblioteca (Manual BIVEC-MT-04 v2.0, Meta-análisis REGEMA v1.5, Cuadernillo A4, Excel, SPSS, R, Python y automatizaciones n8n/Make) cuentan con paridad verificada (30/30 vectores dorados) y licencia abierta CC BY 4.0 / MIT. Declaración COPE/ICMJE: se utilizaron asistentes de IA para automatización de código y pruebas; la autoría científica y verificación corresponden al 100 % a Jaime Alexander Imbaquingo Castro (ORCID 0009-0001-3526-946X).</p>
-  <div style="display:flex;gap:.55rem;flex-wrap:wrap;">
-    <button type="button" class="btn btn-soft btn-sm" onclick="window.BivecApaCitation&&window.BivecApaCitation.openDrawer('burnout')">Abrir generador de cita APA 7 y Word →</button>
-    <a class="btn btn-ghost btn-sm" href="/colaborar/">Aportar datos o registrar tesis →</a>
-  </div>
-</section>
-<p class="byline">Elaborado y verificado por <a href="/nosotros/">Jaime Alexander Imbaquingo Castro</a> (ORCID <a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer">0009-0001-3526-946X</a>) · BIVEC Open Lab · Manual Técnico BIVEC-MT-04 v2.0 · Licencia CC BY 4.0 Internacional.</p>
 
 </main>
 <!-- BIVEC:FOOTER:START -->
@@ -776,6 +758,25 @@ Molinero Ruiz, E., Basart Gómez-Quintero, H., &amp; Moncada Lluís, S. (2013). 
     }catch(e){ document.getElementById("pvContent").innerHTML='<div class="pv-status">No se pudo previsualizar Excel. Pulsa <strong>Descargar</strong>.</div>'; }
   };
 
+  window.directDownload = async function(fname, linkEl){
+    if(window.BivecTrackDownload) window.BivecTrackDownload(fname);
+    var origHtml = linkEl ? linkEl.innerHTML : "";
+    if(linkEl){ linkEl.style.pointerEvents = "none"; linkEl.style.opacity = "0.7"; }
+    try{
+      var buf = cache.has(fname) ? cache.get(fname) : await (await fetch(BASE+fname)).arrayBuffer();
+      cache.set(fname, buf);
+      var blob = new Blob([buf]);
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a"); a.href = url; a.download = fname;
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 1500);
+    }catch(e){
+      window.location.href = BASE + fname;
+    }finally{
+      if(linkEl){ linkEl.style.pointerEvents = ""; linkEl.style.opacity = ""; linkEl.innerHTML = origHtml; }
+    }
+  };
+
   window.previewText = async function(title, fname){
     openModal(title, fname);
     try{
@@ -783,7 +784,7 @@ Molinero Ruiz, E., Basart Gómez-Quintero, H., &amp; Moncada Lluís, S. (2013). 
       window._pvTxt = txt;
       document.getElementById("pvCopyBtn").style.display = "inline-flex";
       var safe = txt.slice(0,45000).replace(/&/g,"&amp;").replace(/</g,"&lt;");
-      document.getElementById("pvContent").innerHTML = '<pre style="margin:0;padding:1rem;background:#0F172A;color:#E2E8F0;font-size:.8rem;line-height:1.5;overflow:auto;">'+safe+'</pre>';
+      document.getElementById("pvContent").innerHTML = '<pre class="modal-code">'+safe+'</pre>';
     }catch(e){ document.getElementById("pvContent").innerHTML='<div class="pv-status">Error al cargar archivo. Pulsa <strong>Descargar</strong>.</div>'; }
   };
 
@@ -861,9 +862,5 @@ Molinero Ruiz, E., Basart Gómez-Quintero, H., &amp; Moncada Lluís, S. (2013). 
   };
 })();
 </script>
-<button type="button" id="bivecTopBtn" class="bivec-top-btn" aria-label="Volver arriba" title="Volver arriba" style="position:fixed;right:18px;bottom:20px;z-index:35;width:40px;height:40px;border-radius:999px;border:1px solid #CBD5E1;background:rgba(255,255,255,0.96);color:#142B47;display:none;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(15,23,42,0.10);" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
-</button>
-<script>(function(){var t=document.getElementById("bivecTopBtn");if(!t)return;window.addEventListener("scroll",function(){t.style.display=window.scrollY>420?"inline-flex":"none";},{passive:true});})();</script>
 </body>
 </html>

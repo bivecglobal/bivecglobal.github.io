@@ -378,14 +378,43 @@
       if (el("headerCounter")) el("headerCounter").textContent = "";
       if (el("topBar")) el("topBar").style.width = viewId === "view-report" ? "100%" : "0%";
     }
+    syncThemeColorMeta();
   }
 
+  var K_QTHEME = "bivec:quiz_theme";
+  function syncThemeColorMeta() {
+    var m = el("metaThemeColor");
+    if (!m) return;
+    if (!document.body.classList.contains("quiz-mode")) { m.content = "#FFFFFF"; return; }
+    m.content = document.body.classList.contains("quiz-night") ? "#12161F" : "#F6F5F1";
+  }
+  function applyQuizTheme(isNight) {
+    document.body.classList.toggle("quiz-night", Boolean(isNight));
+    var btn = el("quizThemeBtn");
+    if (btn) {
+      btn.setAttribute("aria-pressed", isNight ? "true" : "false");
+      btn.setAttribute("aria-label", isNight ? "Cambiar a modo papel cálido" : "Activar modo descanso visual nocturno");
+      btn.title = isNight ? "Modo papel cálido" : "Modo noche / descanso visual";
+    }
+    syncThemeColorMeta();
+  }
+  function initQuizTheme() {
+    var saved = null;
+    try {
+      saved = localStorage.getItem(K_QTHEME);
+      if (!saved) {
+        var leg = localStorage.getItem("bivec:quiz_night");
+        if (leg === "1") saved = "night";
+        else if (leg === "0") saved = "day";
+      }
+    } catch (e) {}
+    var preferDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    applyQuizTheme(saved ? (saved === "night") : preferDark);
+  }
   function toggleQuizTheme() {
     var night = !document.body.classList.contains("quiz-night");
-    document.body.classList.toggle("quiz-night", night);
-    var btn = el("quizThemeBtn");
-    if (btn) btn.setAttribute("aria-pressed", night ? "true" : "false");
-    try { localStorage.setItem("bivec:quiz_night", night ? "1" : "0"); } catch (e) {}
+    applyQuizTheme(night);
+    try { localStorage.setItem(K_QTHEME, night ? "night" : "day"); localStorage.removeItem("bivec:quiz_night"); } catch (e) {}
   }
 
   function onConsentChange(chk) {
@@ -488,6 +517,7 @@
     }
     showView("view-start");
     syncStartScreenState();
+    if (!fromPopState) showToast("Avance guardado en este dispositivo");
   }
 
   function resetQuiz() {
@@ -530,6 +560,12 @@
     if (el("qCounter")) el("qCounter").textContent = "Pregunta " + (state.curIdx + 1) + " de 30";
     if (el("qText")) el("qText").textContent = item.text_es;
     if (el("btnBack")) el("btnBack").disabled = (state.curIdx === 0);
+    var qg = el("qGuide");
+    if (qg && state.curIdx >= 3) qg.classList.add("is-collapsed");
+    var smh = el("scaleMidHint");
+    if (smh) smh.style.display = state.curIdx >= 3 ? "none" : "";
+    var sh = el("swipeHint");
+    if (sh) sh.style.opacity = state.curIdx > 0 ? "1" : "0";
 
     document.querySelectorAll("#scaleRow .scale-opt").forEach(function (btn) {
       var v = Number(btn.getAttribute("data-v"));
@@ -604,6 +640,7 @@
 
   function answer(btnVal1to5) {
     if (state.cooling || state.speedModalOpen || !state.ipData) return;
+    try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) {}
     var val0to4 = Math.max(0, Math.min(4, Number(btnVal1to5) - 1));
     var elapsed = recordTiming(state.curIdx, val0to4);
     state.answers[state.curIdx] = val0to4;
@@ -1500,6 +1537,8 @@
     var pidInp = el("invitePidInput");
     var pidBadge = el("invitePidFixedBadge");
     if (pidWrap) pidWrap.style.display = "block";
+    var demoWrap = el("inviteDemoWrap");
+    if (demoWrap) demoWrap.style.display = "block";
     if (URL_PID && pidInp) {
       pidInp.value = URL_PID;
       if (/^IND-/i.test(STUDY_CODE) && pidBadge) {
@@ -1512,7 +1551,7 @@
     var inheritedConsent = false;
     try {
       var batCons = JSON.parse(sessionStorage.getItem("bivec:bat_cons_" + STUDY_CODE) || "null");
-      if (batCons && batCons.ts) {
+      if (batCons && batCons.ts && (!batCons.at || (Date.now() - Number(batCons.at)) < 3600000)) {
         if (el("chkConsent")) el("chkConsent").checked = true;
         state.consentTs = batCons.ts;
         state.consentVer = batCons.ver || "";
@@ -1571,6 +1610,14 @@
     var fastCnt = rts.filter(function (v) { return v < 1000; }).length;
     var jur = (state.studyMeta && state.studyMeta.jurisdiction) || state.country || "INT";
 
+    var invAgeRaw = parseInt(el("inviteAgeInp")?.value || "", 10);
+    var invAge = (Number.isInteger(invAgeRaw) && invAgeRaw >= 12 && invAgeRaw <= 99) ? invAgeRaw : undefined;
+    var invSex = el("inviteSexSel")?.value || "N";
+    var invEdu = el("inviteEduSel")?.value || undefined;
+    var hasValsMap = Object.values(state.valuesMap || {}).some(function (v) { return v != null; });
+    var hasIndMap = Object.values(state.indecisionMap || {}).some(function (v) { return v != null; });
+    var hasBf20Means = Boolean(state.bf20Result && state.bf20Result.means);
+
     var payload = {
       instrument_version: "onet-mini-ip-es-1.0",
       responses_30: state.answers.join(""),
@@ -1578,6 +1625,15 @@
       submission_id: state.submissionId,
       participant_code: label === "Anónimo" ? "" : label.slice(0, 32),
       country_iso: state.country,
+      age_yr: invAge,
+      adult_attested: invAge != null ? (invAge >= 18) : undefined,
+      sex_code: invSex,
+      edu_isced: invEdu,
+      education_level: invEdu,
+      item_mode: state.itemMode || "onet",
+      values_map: hasValsMap ? state.valuesMap : undefined,
+      indecision_map: hasIndMap ? state.indecisionMap : undefined,
+      bf20_means: hasBf20Means ? state.bf20Result.means : undefined,
       battery_session_id: getBivecBatterySid() || undefined,
       duration_sec: state.lastResult.duration_sec,
       rt_median_ms: rtMed,
@@ -1588,10 +1644,8 @@
       norm_consent: false,
       consent_hf: false,
       paradata_v1: buildParadataV1Payload({
-        item_mode: state.itemMode || "onet",
-        values_map: Object.values(state.valuesMap || {}).some(function (v) { return v != null; }) ? state.valuesMap : undefined,
-        indecision_map: Object.values(state.indecisionMap || {}).some(function (v) { return v != null; }) ? state.indecisionMap : undefined,
-        bf20_means: (state.bf20Result && state.bf20Result.means) ? state.bf20Result.means : undefined
+        education_level: invEdu,
+        item_mode: state.itemMode || "onet"
       })
     };
 
@@ -1760,7 +1814,8 @@
           : '<a class="btn btn-sm" href="../app/?mode=register&claim=' + encodeURIComponent(st.code) + (state.panelKey ? ('#key=' + encodeURIComponent(state.panelKey)) : '') + '">Guardar este panel en Mi cuenta</a>')
       + '<div class="panel-top-icons">'
       + '<button type="button" class="status-switch' + (st.is_open ? ' is-open' : '') + '" id="vocToggleOpenBtn"><span class="ss-dot"></span><span>' + (st.is_open ? 'Abierto' : 'Cerrado') + '</span><span class="ss-track"><span class="ss-thumb"></span></span></button>'
-      + '<button type="button" class="icon-sq-btn" id="vocRefreshPanelBtn" title="Actualizar">↻</button>'
+      + '<button type="button" class="icon-sq-btn" id="vocPanelSettingsBtn" title="Configuración del estudio" aria-label="Configuración del estudio"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>'
+      + '<button type="button" class="icon-sq-btn" id="vocRefreshPanelBtn" title="Actualizar" aria-label="Actualizar">↻</button>'
       + '</div></div>';
 
     var batBar = "";
@@ -1887,8 +1942,9 @@
           var r = item.raw, code3 = item.code3, tri = item.tri;
           var ok = r.normative_tier !== "quarantine";
           var pidTxt = (r.participant_code || "").trim() || "Anónimo";
+          var dispPid = (window.BivecLocalRoster && pidTxt !== "Anónimo") ? window.BivecLocalRoster.formatDisplay(pidTxt) : pidTxt;
           return '<button type="button" class="resp-card-tap voc-open-proto" data-proto="' + r.id + '">'
-            + '<div><strong style="font-size:0.9rem;color:var(--ink);">' + esc(pidTxt) + '</strong> <span class="voc-triage-pill ' + tri.level + '" style="font-size:0.68rem;padding:0.1rem 0.45rem;">' + tri.level + '</span><div style="font-size:0.78rem;color:var(--muted);margin-top:2px;">Holland: <strong>' + esc(code3) + '</strong> · D=' + tri.structure.differentiation + ' · ' + (r.duration_sec || 0) + ' s</div></div>'
+            + '<div><strong style="font-size:0.9rem;color:var(--ink);">' + esc(dispPid) + '</strong> <span class="voc-triage-pill ' + tri.level + '" style="font-size:0.68rem;padding:0.1rem 0.45rem;">' + tri.level + '</span><div style="font-size:0.78rem;color:var(--muted);margin-top:2px;">Holland: <strong>' + esc(code3) + '</strong> · D=' + tri.structure.differentiation + ' · ' + (r.duration_sec || 0) + ' s</div></div>'
             + '<span class="' + (ok ? 'badge-done' : 'badge-rev') + '">' + (ok ? 'Ver informe ›' : 'Revisar ›') + '</span>'
             + '</button>';
         }).join("");
@@ -1899,12 +1955,13 @@
           var r = item.raw, sc = item.sc, code3 = item.code3, tri = item.tri;
           var ok = r.normative_tier !== "quarantine";
           var pidTxt = (r.participant_code || "").trim() || "Anónimo";
+          var dispPid = (window.BivecLocalRoster && pidTxt !== "Anónimo") ? window.BivecLocalRoster.formatDisplay(pidTxt) : pidTxt;
           var pHit = (bat && bat.partner_code && pidTxt !== "Anónimo") ? batMatches[pidTxt.toLowerCase()] : null;
           var batChip = (bat && bat.partner_code)
             ? (pHit ? ' <a class="resp-bat-pill" href="' + esc(partnerBaseFor(bat.partner_instrument_id) + '?panel=' + encodeURIComponent(bat.partner_code) + '&proto=' + encodeURIComponent(pHit.id)) + '">2.° test ✓</a>' : '')
             : '';
           var dt = r.created_at ? new Date(r.created_at * 1000).toLocaleDateString("es-ES", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
-          return '<tr><td><strong>' + esc(pidTxt) + '</strong>' + batChip + '</td>'
+          return '<tr><td><strong>' + esc(dispPid) + '</strong>' + batChip + '</td>'
             + '<td><strong>' + esc(code3) + '</strong> <span style="color:var(--muted);font-size:0.76rem;">(' + sc.R + '-' + sc.I + '-' + sc.A + '-' + sc.S + '-' + sc.E + '-' + sc.C + ')</span></td>'
             + '<td><span class="voc-triage-pill ' + tri.level + '" style="font-size:0.7rem;padding:0.12rem 0.5rem;">' + tri.level + ' (D=' + tri.structure.differentiation + ')</span></td>'
             + '<td>' + (r.duration_sec || 0) + ' s</td>'
@@ -1922,10 +1979,13 @@
       + '<div class="link-strip-acts"><button type="button" class="btn btn-soft btn-sm" id="vocPanelCopyBtn">Copiar enlace</button><a class="btn btn-sm" href="' + esc(waUrl) + '" target="_blank" rel="noopener noreferrer">WhatsApp</a></div></div>'
       + '<div class="btn-row">'
       + '<button type="button" class="btn btn-sm" id="vocDlZipBtn"' + ((kpi.total_n || 0) === 0 ? ' disabled' : '') + '>Descargar ZIP del curso (Word + Excel/SPSS)</button>'
-      + '<button type="button" class="btn btn-soft btn-sm" id="vocDlExecBtn"' + ((kpi.total_n || 0) === 0 ? ' disabled' : '') + '>Solo Informe Grupal Word (.docx)</button>'
+      + '<button type="button" class="btn btn-soft btn-sm" id="vocDlExecBtn"' + ((kpi.total_n || 0) === 0 ? ' disabled' : '') + '>Informe Grupal Word (.docx)</button>'
+      + '<button type="button" class="btn btn-soft btn-sm" id="vocDlExcelBtn"' + ((kpi.total_n || 0) === 0 ? ' disabled' : '') + '>Excel (.xlsx)</button>'
       + '<button type="button" class="btn btn-ghost btn-sm" id="vocPanelApaBtn">Nota metodológica y cita APA 7</button>'
       + '<button type="button" class="btn btn-ghost btn-sm" id="vocPanelConsentBtn">Consentimiento (Anexo)</button>'
       + ((kpi.total_n || 0) > 0 ? '<button type="button" class="btn btn-ghost btn-sm" id="vocPanelCertBtn">Certificado QR (Anexo)</button>' : '')
+      + (window.BivecLocalRoster ? '<button type="button" class="btn btn-ghost btn-sm" id="vocRosterBtn">' + (window.BivecLocalRoster.count() ? ('Nómina local (' + window.BivecLocalRoster.count() + ')') : 'Cargar nombres local (0 PII)') + '</button>' : '')
+      + (!bat ? '<button type="button" class="btn btn-ghost btn-sm" id="vocAttachBfBtn">+ Vincular Big Five</button>' : '')
       + '</div></div>'
       + groupBars
       + panelTriageBar
@@ -1945,6 +2005,16 @@
     });
     el("vocDlZipBtn")?.addEventListener("click", function () { exportGroupFromServer(el("vocDlZipBtn"), true); });
     el("vocDlExecBtn")?.addEventListener("click", function () { exportGroupFromServer(el("vocDlExecBtn"), false); });
+    el("vocDlExcelBtn")?.addEventListener("click", function () { exportGroupExcelFromServer(el("vocDlExcelBtn")); });
+    el("vocRosterBtn")?.addEventListener("click", function () {
+      if (window.BivecLocalRoster && window.BivecLocalRoster.openLoadModal) {
+        window.BivecLocalRoster.openLoadModal({
+          studyCode: st.code,
+          studyUrl: partUrl,
+          onLoaded: function () { renderPanelDashboard(); }
+        });
+      }
+    });
     el("vocPanelApaBtn")?.addEventListener("click", function () {
       if (window.BivecApaCitation) {
         window.BivecApaCitation.openDrawer("vocacional", {
@@ -1983,6 +2053,7 @@
       else { navigator.clipboard.writeText(partUrl); showToast("Enlace copiado"); }
     });
     el("vocRefreshPanelBtn")?.addEventListener("click", loadEvaluatorPanel);
+    el("vocPanelSettingsBtn")?.addEventListener("click", openPanelSettings);
     el("vocToggleOpenBtn")?.addEventListener("click", function () {
       var b = el("vocToggleOpenBtn");
       if (b) b.disabled = true;
@@ -2001,6 +2072,121 @@
         body: JSON.stringify({ next_instrument_id: "bf-es-1.3" })
       }).then(function () { loadEvaluatorPanel(); });
     });
+  }
+
+  function openPanelSettings() {
+    var d = state.panelData;
+    var st = (d && d.study) || {};
+    if (el("vocSetName")) el("vocSetName").value = st.title || "";
+    if (el("vocSetInst")) el("vocSetInst").value = st.institution || "";
+    if (el("vocSetEval")) el("vocSetEval").value = st.report_evaluator || "";
+    if (el("vocSetShowRes")) el("vocSetShowRes").checked = Boolean(st.show_results);
+    if (el("vocSetStatus")) el("vocSetStatus").textContent = "";
+    el("panelSettingsModal")?.classList.add("open");
+  }
+
+  function savePanelSettings() {
+    if (!PANEL_CODE) return;
+    var btn = el("vocSetSaveBtn");
+    var stEl = el("vocSetStatus");
+    if (btn) { btn.disabled = true; btn.textContent = "Guardando..."; }
+    fetch(API_BASE + "/api/studies/" + encodeURIComponent(PANEL_CODE), {
+      method: "PATCH",
+      headers: Object.assign({ "Content-Type": "application/json" }, resolveAdminHeaders(PANEL_CODE)),
+      body: JSON.stringify({
+        title: (el("vocSetName")?.value || "").trim().slice(0, 120),
+        institution: (el("vocSetInst")?.value || "").trim().slice(0, 120),
+        report_evaluator: (el("vocSetEval")?.value || "").trim().slice(0, 100),
+        show_results: Boolean(el("vocSetShowRes")?.checked)
+      })
+    }).then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (!res.ok || !res.d.ok) {
+          if (stEl) stEl.textContent = (res.d && res.d.error) || "No se pudieron guardar los cambios.";
+          return;
+        }
+        el("panelSettingsModal")?.classList.remove("open");
+        showToast("Configuración guardada");
+        loadEvaluatorPanel();
+      })
+      .catch(function () { if (stEl) stEl.textContent = "Sin conexión."; })
+      .finally(function () { if (btn) { btn.disabled = false; btn.textContent = "Guardar cambios"; } });
+  }
+
+  function safeExcelCell(v) {
+    if (typeof v !== "string") return v;
+    return /^[=+\-@\t\r]/.test(v) ? ("'" + v) : v;
+  }
+
+  function exportGroupExcelFromServer(btn) {
+    if (!PANEL_CODE || !btn) return;
+    var orig = btn.textContent;
+    btn.disabled = true; btn.textContent = "Generando Excel...";
+    var loadExcelJs = function () {
+      if (typeof window.ExcelJS !== "undefined") return Promise.resolve();
+      return new Promise(function (resolve, reject) {
+        var s = document.createElement("script");
+        s.src = "https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js";
+        s.onload = resolve; s.onerror = reject;
+        document.head.appendChild(s);
+      });
+    };
+    Promise.all([
+      loadExcelJs(),
+      fetch(API_BASE + "/api/studies/" + encodeURIComponent(PANEL_CODE) + "/export", { headers: resolveAdminHeaders(PANEL_CODE) }).then(function (r) { return r.json(); })
+    ]).then(function (arr) {
+      var d = arr[1];
+      if (!d || !d.ok || !Array.isArray(d.rows) || !d.rows.length) { showToast("No hay filas para exportar.", true); return; }
+      var wb = new window.ExcelJS.Workbook();
+      wb.creator = "BIVEC Open Lab";
+      var ws = wb.addWorksheet("Base_Vocacional_RIASEC");
+      ws.views = [{ state: "frozen", ySplit: 2 }];
+      var hdrs = ["ID", "Codigo", "Nombre_Local", "Pais", "Edad", "Sexo", "Escolaridad", "Holland_3", "R", "I", "A", "S", "E", "C", "Calidad", "Duracion_s"];
+      for (var q = 1; q <= 30; q++) hdrs.push("ip" + q);
+      var tR = ws.addRow(["BIVEC Open Lab · Exportación grupal Orientación Vocacional O*NET Mini-IP · Estudio " + PANEL_CODE + " (0 PII)"]);
+      ws.mergeCells(1, 1, 1, hdrs.length);
+      tR.height = 25;
+      tR.getCell(1).font = { name: "Calibri", size: 12, bold: true, color: { argb: "FFFFFFFF" } };
+      tR.getCell(1).fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF142B47" } };
+      var hR = ws.addRow(hdrs);
+      hR.height = 21;
+      hR.eachCell(function (c) { c.font = { name: "Calibri", size: 10, bold: true, color: { argb: "FFFFFFFF" } }; c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF0F766E" } }; });
+      d.rows.forEach(function (row, idx) {
+        var sj = {};
+        if (row.scores_json) { try { sj = typeof row.scores_json === "string" ? JSON.parse(row.scores_json) : row.scores_json; } catch (e) {} }
+        var pCode = (row.participant_code || "").trim();
+        var locNm = (window.BivecLocalRoster && pCode) ? window.BivecLocalRoster.getName(pCode) : "";
+        var s30 = String(row.responses_120 || "");
+        var itVals = [];
+        for (var j = 0; j < 30; j++) itVals.push(s30[j] >= "0" && s30[j] <= "4" ? Number(s30[j]) : "");
+        var dr = ws.addRow([
+          row.id, safeExcelCell(pCode), safeExcelCell(locNm), safeExcelCell(row.country_iso || ""), row.age_yr || "", safeExcelCell(row.sex_code || ""), safeExcelCell(row.edu_isced || ""),
+          safeExcelCell(sj.code3 || ""), sj.R ?? row.t_n ?? "", sj.I ?? row.t_e ?? "", sj.A ?? row.t_o ?? "", sj.S ?? row.t_a ?? "", sj.E ?? row.t_c ?? "", sj.C ?? "",
+          safeExcelCell(row.normative_tier || ""), row.duration_sec || 0
+        ].concat(itVals));
+        if (idx % 2 === 1) dr.eachCell(function (c) { c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF4F7FA" } }; });
+      });
+      var wsNota = wb.addWorksheet("Nota_APA7");
+      wsNota.addRow(["Referencia metodológica y cita APA 7 (BIVEC Open Lab)"]).getCell(1).font = { bold: true, size: 12 };
+      wsNota.addRow(["Estudio", safeExcelCell(PANEL_CODE)]);
+      wsNota.addRow(["Instrumento", "O*NET Mini Interest Profiler (30 ítems en español · Rounds et al., 2016) · Manual BIVEC-MT-03 v2.0"]);
+      wsNota.addRow(["Registros exportados", d.rows.length]);
+      wsNota.addRow(["Privacidad", "Arquitectura 0 PII (sin nombres ni correos en servidor). Nombres locales añadidos únicamente en el navegador del evaluador."]);
+      wsNota.addRow(["Cita APA 7", "Imbaquingo Castro, J. A. (2026). Orientación Vocacional de Holland en Español (O*NET Mini-IP, 30 ítems) y Pasarela Laboral en 22 Países (Manual Técnico BIVEC-MT-03, v2.0). BIVEC Open Lab. https://somosbivec.com/test-orientacion-vocacional/recursos"]);
+      wsNota.getColumn(1).width = 24; wsNota.getColumn(2).width = 88;
+      ws.columns.forEach(function (c, i) { c.width = i < 16 ? 14 : 6; });
+      return wb.xlsx.writeBuffer().then(function (buf) {
+        var blob = new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+        var fname = "BIVEC_Vocacional_RIASEC_" + PANEL_CODE + ".xlsx";
+        if (window.BivecDownload && window.BivecDownload.smartDownload) window.BivecDownload.smartDownload(blob, fname);
+        else {
+          var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fname; document.body.appendChild(a); a.click();
+          setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+        }
+        showToast("Excel (.xlsx) descargado");
+      });
+    }).catch(function () { showToast("No se pudo generar el Excel.", true); })
+      .finally(function () { btn.disabled = false; btn.textContent = orig; });
   }
 
   function openPanelProtocol(protoId) {
@@ -2460,6 +2646,10 @@
         career_stage: stageVal,
         edu_isced: state.adultEdu || undefined,
         education_level: state.adultEdu || undefined,
+        item_mode: state.itemMode || "onet",
+        values_map: Object.values(state.valuesMap || {}).some(function (v) { return v != null; }) ? state.valuesMap : undefined,
+        indecision_map: Object.values(state.indecisionMap || {}).some(function (v) { return v != null; }) ? state.indecisionMap : undefined,
+        bf20_means: (state.bf20Result && state.bf20Result.means) ? state.bf20Result.means : undefined,
         battery_session_id: getBivecBatterySid() || undefined,
         duration_sec: state.lastResult.duration_sec,
         rt_median_ms: rtMed,
@@ -2471,11 +2661,7 @@
         paradata_v1: buildParadataV1Payload({
           pgi_s: state.adultPgi,
           education_level: state.adultEdu || undefined,
-          career_stage: stageVal,
-          item_mode: state.itemMode || "onet",
-          values_map: Object.values(state.valuesMap || {}).some(function (v) { return v != null; }) ? state.valuesMap : undefined,
-          indecision_map: Object.values(state.indecisionMap || {}).some(function (v) { return v != null; }) ? state.indecisionMap : undefined,
-          bf20_means: (state.bf20Result && state.bf20Result.means) ? state.bf20Result.means : undefined
+          career_stage: stageVal
         })
       })
     }).then(function (r) { return r.json(); }).then(function (d) {
@@ -2507,10 +2693,7 @@
       if (/FBAN|FBAV|Instagram|WhatsApp/i.test(ua) && el("webviewBar")) {
         el("webviewBar").style.display = "block";
       }
-      if (localStorage.getItem("bivec:quiz_night") === "1") {
-        document.body.classList.add("quiz-night");
-        el("quizThemeBtn")?.setAttribute("aria-pressed", "true");
-      }
+      initQuizTheme();
     } catch (e) {}
 
     state.country = detectInitialCountry();
@@ -3011,7 +3194,8 @@
     downloadDeceScript: downloadDeceScript,
     setClassroomTriageFilter: setClassroomTriageFilter,
     exportClassroomJson: exportClassroomJson,
-    importClassroomJson: importClassroomJson
+    importClassroomJson: importClassroomJson,
+    savePanelSettings: savePanelSettings
   };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

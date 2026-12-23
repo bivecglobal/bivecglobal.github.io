@@ -620,14 +620,10 @@
       .mob-sticky .ms-main { flex:1; }
     }
   
-  .bivec-top-btn { position:fixed; right:18px; bottom:max(20px,env(safe-area-inset-bottom,0px)); z-index:35; width:40px; height:40px; border-radius:999px; border:1px solid #CBD5E1; background:rgba(255,255,255,0.96); color:#142B47; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 6px 18px rgba(15,23,42,0.10); opacity:0; pointer-events:none; transform:translateY(8px); transition:opacity 0.18s,transform 0.18s,bottom 0.2s; }
-  .bivec-top-btn.show { opacity:1; pointer-events:auto; transform:translateY(0); }
-  @media (hover:hover) and (pointer:fine) { .bivec-top-btn:hover { border-color:#142B47; background:#F8FAFC; } }
-  @media (max-width:768px) { .bivec-top-btn { right:14px; bottom:calc(82px + env(safe-area-inset-bottom,0px)); width:38px; height:38px; } }
 </style>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v5" />
-  <script src="/shared/bivec-chrome.js?v=20261223v5" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v6" />
+  <script src="/shared/bivec-chrome.js?v=20261223v6" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body>
@@ -840,10 +836,9 @@
       <p class="lead">Conoce el modelo científico de personalidad más respaldado en psicología, consulta su ficha técnica y baremos en 15 países, o accede gratis al test online, cuadernillo PDF y calificador Excel/SPSS sin registro obligatorio.</p>
       <div id="heroCta" class="cta-row">
         <a class="btn" href="../test-big-five-es/">Hacer el test Big Five gratis →</a>
-        <a class="btn btn-soft" href="./pdf/">Descargar PDF (120 ítems)</a>
-        <a class="btn btn-soft" href="./calificar-spss-excel/">Excel mecanizado y SPSS</a>
+        <a class="btn btn-soft" href="../test-big-five-es/recursos">Manual PDF, Excel y SPSS</a>
       </div>
-      <p style="margin:0.75rem 0 0;font-size:0.82rem;color:var(--muted);">Accesos rápidos: <a href="#ficha-tecnica" style="color:var(--brand);font-weight:600;text-decoration:underline;">Ficha técnica</a> · <a href="./seleccion-personal/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Selección de personal RR.HH.</a> · <a href="../test-big-five-es/recursos" style="color:var(--brand);font-weight:600;text-decoration:underline;">Manual completo (DOI)</a></p>
+      <p style="margin:0.75rem 0 0;font-size:0.82rem;color:var(--muted);">Accesos rápidos: <a href="./pdf/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Cuadernillo PDF (120 ítems)</a> · <a href="./calificar-spss-excel/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Excel mecanizado y SPSS</a> · <a href="./seleccion-personal/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Selección de personal RR.HH.</a> · <a href="#ficha-tecnica" style="color:var(--brand);font-weight:600;text-decoration:underline;">Ficha técnica</a></p>
     </div>
 
     <aside class="hero-card" aria-label="Resumen visual del perfil OCEAN">
@@ -1832,10 +1827,5 @@ updateApaGen();
   }
 })();
 </script>
-
-<button type="button" id="bivecTopBtn" class="bivec-top-btn no-print" aria-label="Volver arriba" title="Volver arriba" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
-</button>
-<script>(function(){var t=document.getElementById("bivecTopBtn");if(!t)return;function u(){t.classList.toggle("show",window.scrollY > 420);}window.addEventListener("scroll",u,{passive:true});})();</script>
 </body>
 </html>

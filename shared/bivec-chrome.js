@@ -527,13 +527,20 @@
       if (!img || !img.getAttribute("src")) return;
       var stage = fig.querySelector(".fig-stage");
       var host = stage || fig;
+      if (!stage && fig.classList.contains("doc-card") && img.parentNode === fig) {
+        var wrap = document.createElement("span");
+        wrap.className = "bvc-zoom-wrap";
+        fig.insertBefore(wrap, img);
+        wrap.appendChild(img);
+        host = wrap;
+      }
       if (!stage) {
-        host.classList.add("bvc-zoom-host");
+        if (!host.classList.contains("bvc-zoom-wrap")) host.classList.add("bvc-zoom-host");
         if (!host.querySelector(".zoom-pill, .bvc-zoom-pill")) {
           var pill = document.createElement("span");
           pill.className = "bvc-zoom-pill no-print";
           pill.setAttribute("aria-hidden", "true");
-          pill.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>';
+          pill.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>';
           host.appendChild(pill);
         }
       }
@@ -733,6 +740,34 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initUniversalLightbox);
   else initUniversalLightbox();
+
+  // 9. Canonical Global Scroll-to-Top Button across all chrome-enabled pages
+  function initGlobalScrollTop() {
+    if (document.body.getAttribute("data-bvc-no-top") === "1") return;
+    if (document.querySelector(".mob-sticky")) document.body.classList.add("bvc-has-sticky");
+    var topBtn = document.getElementById("bivecTopBtn");
+    if (!topBtn) {
+      topBtn = document.createElement("button");
+      topBtn.id = "bivecTopBtn";
+      topBtn.type = "button";
+      topBtn.className = "bivec-top-btn no-print";
+      topBtn.setAttribute("aria-label", isEn ? "Back to top" : "Volver arriba");
+      topBtn.setAttribute("title", isEn ? "Back to top" : "Volver arriba");
+      topBtn.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>';
+      topBtn.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      document.body.appendChild(topBtn);
+    }
+    var syncTop = function () {
+      var inQuiz = document.body.classList.contains("quiz-mode");
+      topBtn.classList.toggle("show", !inQuiz && window.scrollY > 420);
+    };
+    window.addEventListener("scroll", syncTop, { passive: true });
+    syncTop();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initGlobalScrollTop);
+  else initGlobalScrollTop();
 
   // Universal Zero-PII Country Auto-Detection via Cloudflare Edge (/api/geo)
   // Auto-selects visitor's country across all country dropdowns, or Global (INT / Otro país) if outside the 22 Hispanic jurisdictions.

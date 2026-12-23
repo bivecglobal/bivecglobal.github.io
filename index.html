@@ -401,8 +401,8 @@
     }
   </style>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v5" />
-  <script src="/shared/bivec-chrome.js?v=20261223v5" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v6" />
+  <script src="/shared/bivec-chrome.js?v=20261223v6" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body>
@@ -675,6 +675,10 @@
             <div class="bar-top"><span>Orientación Vocacional (Holland · 22 países)</span><strong>RIASEC</strong></div>
             <div class="bar-track"><div class="bar-fill" style="width:82%;background:#0F766E;"></div></div>
           </div>
+          <div class="bar-item">
+            <div class="bar-top"><span>Burnout Laboral (CBI-19 · Suite B2B)</span><strong>0–100</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width:68%;background:#142B47;"></div></div>
+          </div>
         </div>
       </div>
     </div>
@@ -717,7 +721,7 @@
             <span class="bento-kicker">Catálogo abierto</span>
           </div>
           <h3>Tests psicológicos validados</h3>
-          <p>Catálogo abierto en expansión para personalidad, salud mental y próximas escalas en español, cada una con manual técnico, baremos hispanos y salidas listas para Excel, SPSS y R.</p>
+          <p>4 instrumentos abiertos en español (personalidad Big Five, depresión y ansiedad PHQ-9/GAD-7, orientación vocacional Holland y burnout laboral CBI-19) con manual técnico, baremos y salidas listas para Word, Excel, SPSS y R.</p>
         </div>
         <span class="bento-link">Explorar catálogo →</span>
       </a>
@@ -772,7 +776,7 @@
       <h2 id="secHubLinks" style="margin:0 0 0.3rem;font-size:1.18rem;font-weight:700;letter-spacing:-0.02em;color:#0F172A;">Accesos directos: tests online, cuadernillos PDF, Excel/SPSS y calculadoras</h2>
       <p style="margin:0;font-size:0.88rem;color:#475569;">Entra directo al recurso que necesitas sin registro obligatorio ni muros de pago.</p>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1.15rem 1.4rem;font-size:0.86rem;">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.15rem 1.4rem;font-size:0.86rem;">
       <div>
         <div style="font-size:0.74rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#64748B;margin-bottom:0.45rem;">Big Five (BF-ES · 120 ítems)</div>
         <ul style="margin:0;padding-left:1.05rem;line-height:1.75;color:#142B47;">
@@ -795,14 +799,14 @@
         </ul>
       </div>
       <div>
-        <div style="font-size:0.74rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#64748B;margin-bottom:0.45rem;">Orientación Vocacional (Holland · 30 y 60 ítems)</div>
+        <div style="font-size:0.74rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#64748B;margin-bottom:0.45rem;">Orientación Vocacional (Holland · 30 ítems)</div>
         <ul style="margin:0;padding-left:1.05rem;line-height:1.75;color:#142B47;">
-          <li><a href="./orientacion-vocacional/" style="font-weight:600;text-decoration:underline;text-underline-offset:2px;">Test de Orientación Vocacional gratis (22 países)</a></li>
+          <li><a href="./test-orientacion-vocacional/" style="font-weight:600;text-decoration:underline;text-underline-offset:2px;">Hacer Test Vocacional online gratis (22 países)</a></li>
+          <li><a href="./orientacion-vocacional/" style="text-decoration:underline;text-underline-offset:2px;">Guía vocacional, 22 países y cruce Big Five</a></li>
           <li><a href="./orientacion-vocacional/adultos/" style="text-decoration:underline;text-underline-offset:2px;">Test vocacional para adultos y cambio de carrera</a></li>
-          <li><a href="./orientacion-vocacional/orientadores-colegios/" style="text-decoration:underline;text-underline-offset:2px;">Para colegios y orientadores (Modo Aula sin datos personales)</a></li>
-          <li><a href="./orientacion-vocacional/test-de-holland-pdf-excel/" style="text-decoration:underline;text-underline-offset:2px;">Test de Holland en PDF A4, Excel sin macros y SPSS</a></li>
-          <li><a href="./orientacion-vocacional/modelo-informe-orientacion-vocacional-word/" style="text-decoration:underline;text-underline-offset:2px;">Modelo de informe vocacional editable en Word (.docx)</a></li>
-          <li><a href="./orientacion-vocacional/holland-vs-chaside/" style="text-decoration:underline;text-underline-offset:2px;">Holland vs. CHASIDE (validez y tesis)</a> · <a href="./orientacion-vocacional/alternativa-kuder-ippr/" style="text-decoration:underline;text-underline-offset:2px;">Alt. Kuder/IPP-R</a></li>
+          <li><a href="./orientacion-vocacional/orientadores-colegios/" style="text-decoration:underline;text-underline-offset:2px;">Para colegios y orientadores (Modo Aula 0 PII)</a></li>
+          <li><a href="./orientacion-vocacional/test-de-holland-pdf-excel/" style="text-decoration:underline;text-underline-offset:2px;">Test de Holland en PDF A4, Excel y Word (.docx)</a></li>
+          <li><a href="./orientacion-vocacional/holland-vs-chaside/" style="text-decoration:underline;text-underline-offset:2px;">Holland vs. CHASIDE</a> · <a href="./orientacion-vocacional/alternativa-kuder-ippr/" style="text-decoration:underline;text-underline-offset:2px;">Alt. Kuder/IPP-R</a></li>
         </ul>
       </div>
       <div>
@@ -812,22 +816,29 @@
           <li><a href="./burnout-laboral/" style="text-decoration:underline;text-underline-offset:2px;">Ficha técnica, 3 subescalas y simulador de cortes</a></li>
           <li><a href="./burnout-laboral/cbi-vs-maslach-mbi/" style="text-decoration:underline;text-underline-offset:2px;">CBI-19 vs. Maslach (MBI): alternativa legal DSpace</a></li>
           <li><a href="./burnout-laboral/pdf-excel-spss/" style="text-decoration:underline;text-underline-offset:2px;">Calificar en PDF A4, Excel sin macros, SPSS y R</a></li>
-          <li><a href="./burnout-laboral/empresas-equipos/" style="text-decoration:underline;text-underline-offset:2px;">Pulsos 0 PII en empresas, API REST y flujos n8n/Make</a></li>
+          <li><a href="./burnout-laboral/empresas-equipos/" style="text-decoration:underline;text-underline-offset:2px;">Pulsos 0 PII en empresas, API REST y Suite B2B</a></li>
+          <li><a href="./burnout-laboral/meta-analisis-regema/" style="text-decoration:underline;text-underline-offset:2px;">Meta-análisis REGEMA v1.5 (22 estudios · PRISMA)</a></li>
         </ul>
       </div>
+    </div>
+    <div style="margin-top:1.25rem;padding-top:1.05rem;border-top:1px solid #E2E8F0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.65rem 1.1rem;font-size:0.84rem;">
       <div>
-        <div style="font-size:0.74rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#64748B;margin-bottom:0.45rem;">Calculadoras gratuitas para tesis (APA 7)</div>
-        <ul style="margin:0;padding-left:1.05rem;line-height:1.75;color:#142B47;">
-          <li><a href="./herramientas/" style="font-weight:600;text-decoration:underline;text-underline-offset:2px;">Ver las 17 calculadoras psicométricas (Word APA 7)</a></li>
-          <li><a href="./herramientas/correlacion-spearman-apa7/" style="text-decoration:underline;text-underline-offset:2px;">Correlación de Spearman y Pearson (Word APA 7)</a></li>
-          <li><a href="./herramientas/chi-cuadrado-apa7/" style="text-decoration:underline;text-underline-offset:2px;">Chi-cuadrado, V de Cramér y Fisher 2×2</a></li>
-          <li><a href="./herramientas/u-de-mann-whitney-apa7/" style="text-decoration:underline;text-underline-offset:2px;">U de Mann-Whitney y t de Welch</a></li>
-          <li><a href="./herramientas/alfa-cronbach-omega/" style="text-decoration:underline;text-underline-offset:2px;">Alfa de Cronbach y Omega (ω)</a> · <a href="./herramientas/calculadora-kr20/" style="text-decoration:underline;text-underline-offset:2px;">KR-20</a> · <a href="./herramientas/ave-fiabilidad-compuesta/" style="text-decoration:underline;text-underline-offset:2px;">AVE/CR</a></li>
-          <li><a href="./herramientas/v-de-aiken/" style="text-decoration:underline;text-underline-offset:2px;">V de Aiken</a> · <a href="./herramientas/indice-de-lawshe-cvr/" style="text-decoration:underline;text-underline-offset:2px;">Lawshe CVR</a> · <a href="./herramientas/kappa-cohen-fleiss/" style="text-decoration:underline;text-underline-offset:2px;">Kappa</a></li>
-          <li><a href="./herramientas/tamano-efecto-d-cohen/" style="text-decoration:underline;text-underline-offset:2px;">d de Cohen / g de Hedges</a> · <a href="./herramientas/conversor-tamano-efecto/" style="text-decoration:underline;text-underline-offset:2px;">Conversor</a></li>
-          <li><a href="./herramientas/tamano-muestral-tesis/" style="text-decoration:underline;text-underline-offset:2px;">Tamaño muestral</a> · <a href="./herramientas/prueba-normalidad-shapiro-wilk/" style="text-decoration:underline;text-underline-offset:2px;">Shapiro-Wilk</a> · <a href="./herramientas/calculadora-rci-cambio-clinico/" style="text-decoration:underline;text-underline-offset:2px;">RCI</a></li>
-        </ul>
+        <span style="font-size:0.73rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#64748B;margin-right:0.55rem;">17 calculadoras APA 7 gratis:</span>
+        <a href="./herramientas/alfa-cronbach-omega/" style="color:#142B47;text-decoration:underline;text-underline-offset:2px;">Alfa y Omega</a> ·
+        <a href="./herramientas/calculadora-kr20/" style="color:#142B47;text-decoration:underline;text-underline-offset:2px;">KR-20</a> ·
+        <a href="./herramientas/ave-fiabilidad-compuesta/" style="color:#142B47;text-decoration:underline;text-underline-offset:2px;">AVE/CR</a> ·
+        <a href="./herramientas/v-de-aiken/" style="color:#142B47;text-decoration:underline;text-underline-offset:2px;">V de Aiken</a> ·
+        <a href="./herramientas/indice-de-lawshe-cvr/" style="color:#142B47;text-decoration:underline;text-underline-offset:2px;">Lawshe CVR</a> ·
+        <a href="./herramientas/kappa-cohen-fleiss/" style="color:#142B47;text-decoration:underline;text-underline-offset:2px;">Kappa</a> ·
+        <a href="./herramientas/correlacion-spearman-apa7/" style="color:#142B47;text-decoration:underline;text-underline-offset:2px;">Spearman</a> ·
+        <a href="./herramientas/u-de-mann-whitney-apa7/" style="color:#142B47;text-decoration:underline;text-underline-offset:2px;">Mann-Whitney</a> ·
+        <a href="./herramientas/chi-cuadrado-apa7/" style="color:#142B47;text-decoration:underline;text-underline-offset:2px;">Chi-cuadrado</a> ·
+        <a href="./herramientas/tamano-efecto-d-cohen/" style="color:#142B47;text-decoration:underline;text-underline-offset:2px;">d de Cohen</a> ·
+        <a href="./herramientas/tamano-muestral-tesis/" style="color:#142B47;text-decoration:underline;text-underline-offset:2px;">Cochran</a> ·
+        <a href="./herramientas/prueba-normalidad-shapiro-wilk/" style="color:#142B47;text-decoration:underline;text-underline-offset:2px;">Shapiro-Wilk</a> ·
+        <a href="./herramientas/calculadora-rci-cambio-clinico/" style="color:#142B47;text-decoration:underline;text-underline-offset:2px;">RCI</a>
       </div>
+      <a href="./herramientas/" style="color:#142B47;font-weight:700;white-space:nowrap;text-decoration:underline;text-underline-offset:2px;">Ver las 17 herramientas →</a>
     </div>
   </section>
 
@@ -926,8 +937,5 @@
   </div>
 </footer>
 <!-- BIVEC:FOOTER:END -->
-
-<button type="button" id="bivecTopBtn" aria-label="Volver arriba" title="Volver arriba" style="position:fixed;right:18px;bottom:max(20px,env(safe-area-inset-bottom));z-index:35;width:40px;height:40px;border-radius:999px;border:1px solid #CBD5E1;background:rgba(255,255,255,0.95);color:#142B47;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(15,23,42,0.10);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity 0.18s,transform 0.18s;" onclick="window.scrollTo({top:0,behavior:'smooth'})"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg></button>
-<script>(function(){var t=document.getElementById("bivecTopBtn");if(!t)return;window.addEventListener("scroll",function(){var on=window.scrollY>480;t.style.opacity=on?"1":"0";t.style.pointerEvents=on?"auto":"none";t.style.transform=on?"translateY(0)":"translateY(8px)";},{passive:true});})();</script>
 </body>
 </html>

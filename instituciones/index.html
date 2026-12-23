@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" /></noscript>
-  <script src="../shared/bivec-paywall.js?v=20261223v5" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261223v6" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -244,8 +244,6 @@
     @media (hover:hover) and (pointer:fine) { .foot-col a:hover { color:var(--ink); } }
     .foot-bottom { padding-top:1.25rem; border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.65rem; font-size:0.78rem; color:var(--muted-2); }
 
-    .bivec-top-btn { position:fixed; right:18px; bottom:max(20px,env(safe-area-inset-bottom,0px)); z-index:35; width:40px; height:40px; border-radius:999px; border:1px solid #CBD5E1; background:rgba(255,255,255,0.96); color:#142B47; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 6px 18px rgba(15,23,42,0.10); opacity:0; pointer-events:none; transform:translateY(8px); transition:opacity 0.18s,transform 0.18s,bottom 0.2s; }
-    .bivec-top-btn.show { opacity:1; pointer-events:auto; transform:translateY(0); }
     @media (max-width:980px) {
       .tiers-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); }
       .comp-grid { grid-template-columns:1fr; }
@@ -264,8 +262,8 @@
     }
   </style>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v5" />
-  <script src="/shared/bivec-chrome.js?v=20261223v5" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v6" />
+  <script src="/shared/bivec-chrome.js?v=20261223v6" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body>
@@ -804,17 +802,8 @@
 </footer>
 <!-- BIVEC:FOOTER:END -->
 
-<button type="button" id="bivecTopBtn" class="bivec-top-btn" aria-label="Volver arriba" title="Volver arriba" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
-</button>
-
 <script>
 const API_BASE = "https://api.somosbivec.com";
-
-(function initScrollTop(){
-  const t = document.getElementById("bivecTopBtn");
-  if (t) window.addEventListener("scroll", () => t.classList.toggle("show", window.scrollY > 420), { passive:true });
-})();
 
 function openProCheckout(tier) {
   const sp = new URLSearchParams(window.location.search);

@@ -430,16 +430,12 @@
       .mob-sticky .ms-main { flex:1; }
     }
   
-  .bivec-top-btn { position:fixed; right:18px; bottom:max(20px,env(safe-area-inset-bottom,0px)); z-index:35; width:40px; height:40px; border-radius:999px; border:1px solid #CBD5E1; background:rgba(255,255,255,0.96); color:#142B47; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 6px 18px rgba(15,23,42,0.10); opacity:0; pointer-events:none; transform:translateY(8px); transition:opacity 0.18s,transform 0.18s,bottom 0.2s; }
-  .bivec-top-btn.show { opacity:1; pointer-events:auto; transform:translateY(0); }
-  @media (hover:hover) and (pointer:fine) { .bivec-top-btn:hover { border-color:#142B47; background:#F8FAFC; } }
-  @media (max-width:768px) { .bivec-top-btn { right:14px; bottom:calc(82px + env(safe-area-inset-bottom,0px)); width:38px; height:38px; } }
 </style>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v5" />
-  <script src="/shared/bivec-chrome.js?v=20261223v5" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v6" />
+  <script src="/shared/bivec-chrome.js?v=20261223v6" defer></script>
   <!-- BIVEC:CHROME:END -->
-  <script src="/shared/bivec-apa-citation.js?v=20261223v5" defer></script>
+  <script src="/shared/bivec-apa-citation.js?v=20261223v6" defer></script>
 </head>
 <body>
 <!-- BIVEC:HEADER:START -->
@@ -790,7 +786,7 @@
       <div class="tool-card">
         <h3>Cómo citar en tesis o informe institucional (APA 7)</h3>
         <p class="tool-sub">Referencia técnica lista para copiar en capítulos de Metodología, informes de colegios o artículos:</p>
-        <div id="hubApaBox" class="apa-out">Imbaquingo Castro, J. A. (2026). Orientación Vocacional de Holland en Español (O*NET® Mini-IP, 30 ítems), Matriz Personalidad Big Five y Crosswalk Laboral en 22 Países (Manual Técnico BIVEC-MT-03, Versión 1.0). BIVEC Open Lab. https://somosbivec.com/test-orientacion-vocacional/recursos</div>
+        <div id="hubApaBox" class="apa-out">Imbaquingo Castro, J. A. (2026). Orientación Vocacional de Holland en Español (O*NET® Mini-IP, 30 ítems), Matriz Personalidad Big Five y Crosswalk Laboral en 22 Países (Manual Técnico BIVEC-MT-03, Versión 2.0). BIVEC Open Lab. https://somosbivec.com/test-orientacion-vocacional/recursos</div>
         <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
           <button type="button" class="btn btn-sm" onclick="if(window.BivecCopy)window.BivecCopy(document.getElementById('hubApaBox').textContent,this,'✓ Cita APA 7 copiada')">Copiar cita APA 7</button>
           <button type="button" class="btn btn-soft btn-sm" onclick="if(window.BivecApaCitation)window.BivecApaCitation.openDrawer('vocacional',{},'references')">Párrafo de Método y BibTeX</button>
@@ -906,7 +902,7 @@
 
     <div id="citar" class="cite-box">
       <h3>Cita recomendada en APA 7.ª edición</h3>
-      <p class="cite-txt" id="apaBottomTxt">Imbaquingo Castro, J. A. (2026). Orientación Vocacional de Holland en Español (O*NET® Mini-IP, 30 ítems), Matriz Personalidad Big Five y Crosswalk Laboral en 22 Países (Manual Técnico BIVEC-MT-03, Versión 1.0). BIVEC Open Lab. https://somosbivec.com/test-orientacion-vocacional/recursos</p>
+      <p class="cite-txt" id="apaBottomTxt">Imbaquingo Castro, J. A. (2026). Orientación Vocacional de Holland en Español (O*NET® Mini-IP, 30 ítems), Matriz Personalidad Big Five y Crosswalk Laboral en 22 Países (Manual Técnico BIVEC-MT-03, Versión 2.0). BIVEC Open Lab. https://somosbivec.com/test-orientacion-vocacional/recursos</p>
       <div style="display:flex;flex-wrap:wrap;gap:0.55rem;">
         <button type="button" class="btn btn-sm" onclick="if(window.BivecCopy)window.BivecCopy(document.getElementById('apaBottomTxt').textContent,this,'✓ Cita copiada')">Copiar cita APA 7</button>
         <a class="btn btn-soft btn-sm" href="/test-orientacion-vocacional/recursos">Descargar Manual PDF y Excel →</a>

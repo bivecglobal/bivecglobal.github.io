@@ -316,11 +316,11 @@
     }
   </style>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v5" />
-  <script src="/shared/bivec-chrome.js?v=20261223v5" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v6" />
+  <script src="/shared/bivec-chrome.js?v=20261223v6" defer></script>
   <!-- BIVEC:CHROME:END -->
-  <script src="/shared/bivec-pdf-reader.js?v=20261223v5" defer></script>
-  <script defer src="../shared/bivec-apa-citation.js?v=20261223v5"></script>
+  <script src="/shared/bivec-pdf-reader.js?v=20261223v6" defer></script>
+  <script defer src="../shared/bivec-apa-citation.js?v=20261223v6"></script>
 </head>
 <body>
 <!-- BIVEC:HEADER:START -->
@@ -515,22 +515,28 @@
 <main>
   <nav class="bvc-crumb" aria-label="Ruta de navegación"><a href="../">Inicio</a> › <a href="../orientacion-vocacional/">Orientación Vocacional</a> › <span aria-current="page">Manual, Excel y recursos</span></nav>
 
-  <div class="doc-card">
-    <span class="eyebrow">O*NET® Mini-IP (30 reactivos oficiales) · Cruce Big Five · 22 países · 0 PII</span>
-    <h1>Manual, Plantillas y Calificación: Orientación Vocacional (Holland)</h1>
-    <p class="sub">Documentación técnica abierta (<code>BIVEC-MT-03 v1.0</code>), cuadernillo imprimible A4, libro Excel autocalificable sin macros, modelo de informe Word (<code>.docx</code>) editable, consentimiento parental para menores y sintaxis SPSS listos para orientación educativa, consulta privada y tesis universitarias.</p>
-
-    <div style="display:flex;flex-wrap:wrap;gap:0.55rem;margin-bottom:1.15rem;">
-      <a class="btn" href="./">Hacer el test vocacional online →</a>
-      <a class="btn btn-soft" href="../orientacion-vocacional/">Ver guía completa y salarios en 22 países →</a>
+  <div style="margin-bottom:1.5rem;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:0.9rem;">
+    <div>
+      <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Documentación técnica abierta</span>
+      <h1>Manual, plantillas y calificación · Orientación Vocacional (Holland)</h1>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.45rem 0.7rem;font-size:0.78rem;color:var(--muted-2);margin:0 0 0.55rem;">
+        <span>Autor: <strong style="color:var(--ink);">Jaime Alexander Imbaquingo Castro</strong> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer" style="color:var(--brand);font-weight:600;text-decoration:underline;">ORCID 0009-0001-3526-946X</a>)</span>
+        <span aria-hidden="true">·</span>
+        <time datetime="2026-12-22">Actualizado: 22 dic 2026</time>
+      </div>
+      <p class="sub" style="margin-bottom:0;">Paquete abierto (<code>BIVEC-MT-03 v2.0</code>): cuadernillo A4, Excel sin macros, informe Word editable, consentimiento parental y sintaxis SPSS en 22 países. <a href="../orientacion-vocacional/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Ver guía completa →</a></p>
     </div>
+    <a class="btn hero-open-btn" href="./">Abrir Test Vocacional →</a>
+  </div>
 
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:0.85rem;flex-wrap:wrap;padding:0.85rem 1rem;margin-bottom:1.15rem;background:var(--subtle);border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:10px;">
+  <div class="doc-card">
+    <h2>Descargas oficiales y vista previa</h2>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:0.85rem;flex-wrap:wrap;padding:0.85rem 1rem;margin-bottom:0.95rem;background:var(--subtle);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;">
       <div style="flex:1 1 240px;">
         <strong style="display:block;font-size:0.87rem;color:var(--ink);margin-bottom:0.15rem;">¿Evalúas a una persona, un curso o una tesis?</strong>
         <span style="font-size:0.79rem;color:var(--muted);">Crea un enlace gratis en Mi cuenta (con opción de unirlo al Test Big Five en el mismo enlace) y descarga informes Word (.docx) con gráficos + matriz Excel/SPSS.</span>
       </div>
-      <a class="btn btn-sm" href="../app/?mode=register">Crear enlace gratis ›</a>
+      <a class="btn btn-sm" href="../app/?view=grupos&amp;inst=voc">Crear enlace gratis ›</a>
     </div>
 
     <ul class="dl-list">
@@ -678,7 +684,7 @@
 
   <div class="doc-card">
     <h2>Cómo citar en tu tesis o artículo (APA&nbsp;7.ª edición)</h2>
-    <div id="apa" class="cite">Imbaquingo Castro, J. A. (2026). Orientación Vocacional de Holland en Español (O*NET® Mini-IP, 30 ítems), Matriz Personalidad Big Five y Crosswalk Laboral en 22 Países (Manual Técnico BIVEC-MT-03, Versión 1.0). BIVEC Open Lab. https://somosbivec.com/test-orientacion-vocacional/recursos</div>
+    <div id="apa" class="cite">Imbaquingo Castro, J. A. (2026). Orientación Vocacional de Holland en Español (O*NET® Mini-IP, 30 ítems), Matriz Personalidad Big Five y Crosswalk Laboral en 22 Países (Manual Técnico BIVEC-MT-03, Versión 2.0). BIVEC Open Lab. https://somosbivec.com/test-orientacion-vocacional/recursos</div>
     <div class="cite-acts">
       <button class="btn btn-soft" onclick="copyTextSafe(document.getElementById('apa').textContent, this, 'Copiar APA 7')">Copiar APA&nbsp;7</button>
       <button class="btn btn-soft" onclick="if(window.BivecApaCitation)window.BivecApaCitation.openDrawer('vocacional',{},'references')">Párrafo de Método, BibTeX y Zotero</button>
@@ -1108,7 +1114,7 @@ async function previewText(title, relPath) {
     const cBtn = document.getElementById("pvCopyBtn");
     if (cBtn) cBtn.style.display = "inline-flex";
     const safe = txt.slice(0, 45000).replace(/&/g,"&amp;").replace(/</g,"&lt;");
-    content.innerHTML = `<pre style="margin:0;padding:1rem;background:#0f172a;color:#e2e8f0;border-radius:8px;overflow:auto;font-size:0.79rem;line-height:1.5;">${safe}</pre>`;
+    content.innerHTML = `<pre class="modal-code">${safe}</pre>`;
   } catch (e) {
     content.innerHTML = '<div class="pv-status">No se pudo cargar el archivo. Pulsa <strong>Descargar</strong>.</div>';
   }
@@ -1219,9 +1225,5 @@ function runVocBatch() {
   reader.readAsText(inp.files[0], "utf-8");
 }
 </script>
-<button type="button" id="bivecTopBtn" class="bivec-top-btn" aria-label="Volver arriba" title="Volver arriba" style="position:fixed;right:18px;bottom:20px;z-index:35;width:40px;height:40px;border-radius:999px;border:1px solid #CBD5E1;background:rgba(255,255,255,0.96);color:#142B47;display:none;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(15,23,42,0.10);" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
-</button>
-<script>(function(){var t=document.getElementById("bivecTopBtn");if(!t)return;window.addEventListener("scroll",function(){t.style.display=window.scrollY>420?"inline-flex":"none";},{passive:true});})();</script>
 </body>
 </html>

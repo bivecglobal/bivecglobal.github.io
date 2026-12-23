@@ -138,15 +138,15 @@
     "vocacional": {
       code: "BIVEC-MT-03",
       shortCode: "Holland O*NET Mini-IP",
-      version: "1.0",
+      version: "2.0",
       year: 2026,
       doi: "",
       url: "https://somosbivec.com/test-orientacion-vocacional/recursos",
       instrumentName: "Perfil de Intereses Vocacionales de Holland en Español (O*NET® Mini Interest Profiler, 30 ítems)",
       instrumentHtml:
-        "Para la evaluación de intereses vocacionales se aplicó el <em>O*NET® Mini Interest Profiler</em> en su versión oficial en español (Rounds et al., 2016), fundamentado en el modelo tipológico hexagonal de Holland (1997; dimensiones Realista, Investigativa, Artística, Social, Empresarial y Convencional), compuesto por 30 reactivos (5 por dimensión) en escala Likert de 5 puntos (0 = <em>me disgusta mucho</em> a 4 = <em>me gusta mucho</em>). La calificación determinística (rango 0–20 por escala), el mapeo ocupacional CINE-F/CIUO-08 y los controles de calidad de respuesta siguieron el protocolo abierto del manual técnico <code>BIVEC-MT-03 v1.0</code> (Imbaquingo Castro, 2026).",
+        "Para la evaluación de intereses vocacionales se aplicó el <em>O*NET® Mini Interest Profiler</em> en su versión oficial en español (Rounds et al., 2016), fundamentado en el modelo tipológico hexagonal de Holland (1997; dimensiones Realista, Investigativa, Artística, Social, Empresarial y Convencional), compuesto por 30 reactivos (5 por dimensión) en escala Likert de 5 puntos (0 = <em>me disgusta mucho</em> a 4 = <em>me gusta mucho</em>). La calificación determinística (rango 0–20 por escala), el mapeo ocupacional CINE-F/CIUO-08 y los controles de calidad de respuesta siguieron el protocolo abierto del manual técnico <code>BIVEC-MT-03 v2.0</code> (Imbaquingo Castro, 2026).",
       instrumentPlain:
-        "Para la evaluación de intereses vocacionales se aplicó el O*NET Mini Interest Profiler en su versión oficial en español (Rounds et al., 2016), fundamentado en el modelo tipológico hexagonal de Holland (1997; dimensiones Realista, Investigativa, Artística, Social, Empresarial y Convencional), compuesto por 30 reactivos (5 por dimensión) en escala Likert de 5 puntos (0 = me disgusta mucho a 4 = me gusta mucho). La calificación determinística (rango 0-20 por escala), el mapeo ocupacional CINE-F/CIUO-08 y los controles de calidad de respuesta siguieron el protocolo abierto del manual técnico BIVEC-MT-03 v1.0 (Imbaquingo Castro, 2026).",
+        "Para la evaluación de intereses vocacionales se aplicó el O*NET Mini Interest Profiler en su versión oficial en español (Rounds et al., 2016), fundamentado en el modelo tipológico hexagonal de Holland (1997; dimensiones Realista, Investigativa, Artística, Social, Empresarial y Convencional), compuesto por 30 reactivos (5 por dimensión) en escala Likert de 5 puntos (0 = me disgusta mucho a 4 = me gusta mucho). La calificación determinística (rango 0-20 por escala), el mapeo ocupacional CINE-F/CIUO-08 y los controles de calidad de respuesta siguieron el protocolo abierto del manual técnico BIVEC-MT-03 v2.0 (Imbaquingo Castro, 2026).",
       validityChecksLabel: "control de tiempo mínimo de respuesta (< 45 s), detección de patrones invariantes (LongString ≥ 18) y diferenciación de perfil (rango ≤ 2 puntos)",
       references: [
         {
@@ -184,9 +184,16 @@
       ]
     },
     "burnout": {
+      code: "BIVEC-MT-04",
       shortCode: "CBI-19",
+      version: "2.0",
+      year: 2026,
+      doi: "",
+      url: "https://somosbivec.com/test-burnout-cbi/recursos",
       manualCode: "BIVEC-MT-04 v2.0",
       portalUrl: "https://somosbivec.com/burnout-laboral/",
+      instrumentName: "Copenhagen Burnout Inventory en Español (CBI-19, 19 ítems)",
+      validityChecksLabel: "control de tiempo mínimo de respuesta (< 25 s o ≥ 50 % de ítems < 1,2 s), detección de respuestas invariantes (LongString ≥ 12 incluyendo ítem invertido wb7) y alerta preventiva PB ≥ 75",
       instrumentHtml:
         "Para la evaluación del desgaste ocupacional se aplicó el <em>Copenhagen Burnout Inventory</em> en su adaptación al español (CBI-19; Kristensen et al., 2005; Molinero Ruiz et al., 2013), compuesto por 19 reactivos distribuidos en tres subescalas independientes (0 a 100 puntos): Desgaste Personal (PB, 6 ítems), Desgaste Laboral (WB, 7 ítems con inversión única en <code>wb7</code>) y Desgaste por Clientes (CB, 6 ítems opcionales). La aplicación digital sin datos personales, calificación determinística (regla de prorrateo &ge; 50 % y redondeo <code>ROUND_HALF_UP</code>) y control automático de calidad de respuesta siguieron el protocolo abierto <code>BIVEC-MT-04 v2.0</code> y los valores de referencia meta-analíticos sectoriales <code>BIVEC-WP-04 v1.5</code> (Imbaquingo Castro, 2026).",
       instrumentPlain:

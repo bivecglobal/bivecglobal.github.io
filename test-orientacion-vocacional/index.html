@@ -915,11 +915,6 @@
       .sec-h { page-break-after: avoid; }
       .facets-cols, .synth-box, .tbl-wrap { page-break-inside: avoid; }
     }
-  
-  .bivec-top-btn { position:fixed; right:18px; bottom:max(20px,env(safe-area-inset-bottom,0px)); z-index:35; width:40px; height:40px; border-radius:999px; border:1px solid #CBD5E1; background:rgba(255,255,255,0.96); color:#142B47; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 6px 18px rgba(15,23,42,0.10); opacity:0; pointer-events:none; transform:translateY(8px); transition:opacity 0.18s,transform 0.18s,bottom 0.2s; }
-  .bivec-top-btn.show { opacity:1; pointer-events:auto; transform:translateY(0); }
-  @media (hover:hover) and (pointer:fine) { .bivec-top-btn:hover { border-color:#142B47; background:#F8FAFC; } }
-  @media (max-width:768px) { .bivec-top-btn { right:14px; bottom:calc(18px + env(safe-area-inset-bottom,0px)); width:38px; height:38px; } }
   .bat-stage-bar { display:flex; align-items:center; flex-wrap:wrap; gap:0.4rem; margin:0 0 0.9rem; padding:0.42rem; background:#F8FAFC; border:1px solid var(--line); border-radius:12px; }
   .bat-stage-btn { flex:1 1 180px; display:inline-flex; align-items:center; justify-content:center; gap:0.42rem; min-height:38px; padding:0.35rem 0.78rem; border-radius:9px; border:1px solid transparent; background:transparent; color:var(--muted); font:inherit; font-size:0.8rem; font-weight:600; cursor:pointer; text-decoration:none; transition:background 0.14s, color 0.14s; }
   .bat-stage-btn.active { background:#FFFFFF; color:var(--accent); border-color:var(--line); box-shadow:0 1px 3px rgba(15,23,42,0.06); }
@@ -973,12 +968,6 @@
   .voc-src-banner { margin-top:0.65rem; padding:0.62rem 0.82rem; background:var(--subtle); border:1px solid var(--line); border-radius:8px; font-size:0.78rem; color:var(--muted); line-height:1.48; }
   .voc-src-banner a { color:var(--accent); text-decoration:underline; font-weight:600; }
   .voc-nc-banner { margin-top:0.65rem; padding:0.62rem 0.82rem; background:#FFFBEB; border:1px solid #FDE68A; border-radius:8px; font-size:0.78rem; color:#92400E; line-height:1.45; }
-  .speed-card { background:#fff; max-width:400px; width:100%; border-radius:14px; padding:1.5rem 1.4rem; border:1px solid rgba(15,23,42,0.08); box-shadow:0 20px 50px rgba(15,23,42,0.22); }
-  .speed-card h3 { margin:0 0 0.5rem; font-size:1.04rem; font-weight:600; color:var(--ink); letter-spacing:-0.015em; }
-  .speed-card p { margin:0 0 1.2rem; font-size:0.88rem; color:var(--muted); line-height:1.55; }
-  body.quiz-mode.quiz-night #speedModal .speed-card { background:#111B29; border-color:rgba(255,255,255,0.12); }
-  body.quiz-mode.quiz-night #speedModal h3 { color:#F1F5F9; }
-  body.quiz-mode.quiz-night #speedModal p { color:#94A3B8; }
 
   /* VOCACIONAL v2.0 (Dual-Mode Bank, Enricher, Dual Univ/FP, AI Tiers, DECE Triage, T1->T2) */
   .voc-bank-box { margin:0 0 1.05rem; padding:0.78rem 0.9rem; background:var(--subtle); border:1px solid var(--line); border-radius:11px; }
@@ -1028,13 +1017,15 @@
   .voc-mig-tbl th { background:var(--subtle); font-weight:700; }
 
   </style>
-  <script src="../shared/bivec-apa-citation.js?v=20261223v5" defer></script>
-  <script src="../shared/bivec-paywall.js?v=20261223v5" defer></script>
-  <script src="../shared/bivec-consent-legal.js?v=20261223v5" defer></script>
-  <script src="../shared/bivec-docx-apa7.js?v=20261223v5" defer></script>
-  <script src="./vocational-v2-engine.js?v=20261223v5" defer></script>
-  <script src="../orientacion-vocacional/vocational-export.js?v=20261223v5" defer></script>
-  <script src="./vocational-standalone.js?v=20261223v5" defer></script>
+  <script src="../shared/bivec-apa-citation.js?v=20261223v6" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261223v6" defer></script>
+  <script src="../shared/bivec-consent-legal.js?v=20261223v6" defer></script>
+  <script src="../shared/bivec-docx-apa7.js?v=20261223v6" defer></script>
+  <script src="../shared/bivec-local-roster.js?v=20261223v6" defer></script>
+  <script src="../shared/bivec-download.js?v=20261223v6" defer></script>
+  <script src="./vocational-v2-engine.js?v=20261223v6" defer></script>
+  <script src="../orientacion-vocacional/vocational-export.js?v=20261223v6" defer></script>
+  <script src="./vocational-standalone.js?v=20261223v6" defer></script>
 </head>
 <body>
 <div id="bivecToast" class="toast-pill no-print" role="status" aria-live="polite"></div>
@@ -1118,6 +1109,15 @@
       <input id="invitePidInput" type="text" maxlength="28" placeholder="Ej. M.P. o EST-014">
       <div id="invitePidFixedBadge" style="display:none;padding:0.55rem 0.78rem;border:1px solid var(--line);background:var(--subtle);border-radius:8px;font-size:0.84rem;color:var(--ink);font-weight:600;"></div>
     </div>
+
+    <details id="inviteDemoWrap" class="adv-disc" style="display:none;margin-bottom:1rem;">
+      <summary>Datos sociodemográficos opcionales (edad, sexo y escolaridad · 0 PII)</summary>
+      <div class="qe-grid" style="margin-top:0.65rem;">
+        <div><label for="inviteAgeInp">Edad (opcional)</label><input id="inviteAgeInp" type="number" min="12" max="99" placeholder="Ej. 20"></div>
+        <div><label for="inviteSexSel">Sexo (opcional)</label><select id="inviteSexSel"><option value="N">Prefiero no decir</option><option value="F">Mujer</option><option value="M">Hombre</option><option value="O">Otro</option></select></div>
+        <div><label for="inviteEduSel">Escolaridad (opcional)</label><select id="inviteEduSel"><option value="">Sin especificar</option><option value="basica">Básica / Primaria</option><option value="secundaria">Secundaria / Bachillerato</option><option value="tecnica">Técnica / Tecnológica</option><option value="superior">Universitaria / Posgrado</option></select></div>
+      </div>
+    </details>
 
     <div id="consentBox" class="consent-row">
       <input type="checkbox" id="chkConsent" onchange="window.VocApp&&window.VocApp.onConsentChange(this)">
@@ -1236,7 +1236,12 @@
 
     <p id="startFoot" class="start-foot">Documentación y descargas: <a href="../orientacion-vocacional/">Guía vocacional y 22 países</a> · <a href="../orientacion-vocacional/test-de-holland-pdf-excel/">Cuadernillo PDF y Excel</a> · <a href="../orientacion-vocacional/modelo-informe-orientacion-vocacional-word/">Modelo de informe Word</a> · <a href="./recursos">Manual completo y recursos</a>.</p>
 
-    <div id="bfSeoGuide" class="bf-seo-guide" style="margin-top:2.8rem;">
+    <details id="bfSeoGuide" style="margin-top:2rem;border-top:1px solid var(--line);padding-top:1rem;">
+      <summary style="cursor:pointer;font-size:0.85rem;font-weight:600;color:var(--muted);display:flex;justify-content:space-between;align-items:center;list-style:none;">
+        <span>Información técnica, comparativa con CHASIDE y referencias APA 7</span>
+        <span style="color:var(--accent);font-size:0.8rem;">Ver detalles ▾</span>
+      </summary>
+      <div class="bf-seo-guide" style="margin-top:0.9rem;padding-top:1rem;">
       <h2>¿Qué mide el Test de Orientación Vocacional de Holland (O*NET Mini-IP)?</h2>
       <p>Evalúa las <strong>6 dimensiones del hexágono vocacional de John Holland</strong> mediante 30 actividades laborales en español, correlaciona tu perfil con <strong>24 familias de carreras UNESCO CINE-F</strong> en 22 países y lo integra con el modelo <strong>Big Five</strong> de personalidad.</p>
 
@@ -1259,7 +1264,7 @@
       </div>
 
       <div class="bf-v2-note">
-        <strong>Cómo citar en APA 7.ª edición:</strong> Imbaquingo Castro, J. A. (2026). <em>Orientación Vocacional de Holland en Español (O*NET® Mini-IP, 30 ítems), Matriz Personalidad Big Five y Crosswalk Laboral en 22 Países</em> (Manual Técnico BIVEC-MT-03, Versión 1.0). BIVEC Open Lab. <a href="https://somosbivec.com/test-orientacion-vocacional/recursos">https://somosbivec.com/test-orientacion-vocacional/recursos</a>
+        <strong>Cómo citar en APA 7.ª edición:</strong> Imbaquingo Castro, J. A. (2026). <em>Orientación Vocacional de Holland en Español (O*NET® Mini-IP, 30 ítems), Matriz Personalidad Big Five y Crosswalk Laboral en 22 Países</em> (Manual Técnico BIVEC-MT-03, Versión 2.0). BIVEC Open Lab. <a href="https://somosbivec.com/test-orientacion-vocacional/recursos">https://somosbivec.com/test-orientacion-vocacional/recursos</a>
       </div>
 
       <div class="bf-seo-ymyl">
@@ -1279,7 +1284,8 @@
           <a href="../colaborar/">Colaborar</a>
         </span>
       </footer>
-    </div>
+      </div>
+    </details>
   </section>
 
   <!-- 2. UNA PREGUNTA POR PANTALLA (MISMA ERGONOMÍA DÍA/NOCHE QUE BIG FIVE) -->
@@ -1310,6 +1316,7 @@
     <div class="q-nav">
       <button id="btnBack" type="button" class="link-btn" onclick="window.VocApp&&window.VocApp.goBack()">← Anterior</button>
       <span class="kbd-hint">Teclas 1 a 5 para responder</span>
+      <span id="swipeHint" class="swipe-hint">Desliza → para volver</span>
       <button type="button" class="link-btn" onclick="window.VocApp&&window.VocApp.pauseQuiz()">Pausar</button>
     </div>
   </section>
@@ -1550,7 +1557,7 @@
     </div>
 
     <div id="vocRepFoot" class="rep-foot">
-      <strong>Nota técnica y atribución oficial:</strong> Incluye información de las <em>O*NET® Career Exploration Tools</em> (USDOL/ETA) bajo O*NET Tools Developer License. Los puntajes reflejan intereses vocacionales autoinformados (0 a 20 por área) y deben integrarse con entrevista y exploración académica. Cita APA 7: Imbaquingo Castro, J. A. (2026). <em>Manual Técnico BIVEC-MT-03 (v1.0)</em>. BIVEC Open Lab.
+      <strong>Nota técnica y atribución oficial:</strong> Incluye información de las <em>O*NET® Career Exploration Tools</em> (USDOL/ETA) bajo O*NET Tools Developer License. Los puntajes reflejan intereses vocacionales autoinformados (0 a 20 por área) y deben integrarse con entrevista y exploración académica. Cita APA 7: Imbaquingo Castro, J. A. (2026). <em>Manual Técnico BIVEC-MT-03 (v2.0)</em>. BIVEC Open Lab.
     </div>
   </section>
 
@@ -1572,6 +1579,27 @@
     <div class="modal-card-foot" style="gap:0.5rem;">
       <a class="btn btn-soft btn-sm" href="./recursos">Abrir Manual, Excel y SPSS</a>
       <button type="button" class="btn btn-sm" onclick="document.getElementById('fichaModal').classList.remove('open')">Entendido</button>
+    </div>
+  </div>
+</div>
+<!-- MODAL CONFIGURACIÓN DEL PANEL DEL ESTUDIO -->
+<div id="panelSettingsModal" class="modal-bg no-print" role="dialog" aria-modal="true" aria-labelledby="vocSetTitle" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-card">
+    <div class="modal-card-head">
+      <h3 id="vocSetTitle">Configuración de la evaluación</h3>
+      <button type="button" class="icon-sq-btn" onclick="document.getElementById('panelSettingsModal').classList.remove('open')" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="field"><label for="vocSetName">Nombre del estudio o grupo</label><input id="vocSetName" type="text" maxlength="120" placeholder="Ej. Cohorte Vocacional 2026"></div>
+    <div class="field"><label for="vocSetInst">Institución, colegio o consultorio (aparece en los informes)</label><input id="vocSetInst" type="text" maxlength="120" placeholder="Ej. Dpto. de Orientación"></div>
+    <div class="field"><label for="vocSetEval">Profesional responsable (opcional)</label><input id="vocSetEval" type="text" maxlength="100" placeholder="Ej. Psic. Ana López"></div>
+    <label class="chk-inline" style="margin:0.3rem 0 0.8rem;font-size:0.82rem;width:100%;">
+      <input type="checkbox" id="vocSetShowRes">
+      <span>Permitir que cada participante vea su perfil vocacional al finalizar</span>
+    </label>
+    <div id="vocSetStatus" style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem;"></div>
+    <div class="modal-card-foot" style="gap:0.5rem;">
+      <button type="button" class="btn btn-ghost btn-sm" onclick="document.getElementById('panelSettingsModal').classList.remove('open')">Cancelar</button>
+      <button type="button" id="vocSetSaveBtn" class="btn btn-sm" onclick="window.VocApp&&window.VocApp.savePanelSettings()">Guardar cambios</button>
     </div>
   </div>
 </div>

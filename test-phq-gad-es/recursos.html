@@ -412,18 +412,13 @@
       .foot-grid { gap:1.6rem 1.25rem; }
       .foot-bottom { flex-direction:column; align-items:flex-start; }
     }
-  
-    .bivec-top-btn { position:fixed; right:18px; bottom:max(20px,env(safe-area-inset-bottom,0px)); z-index:35; width:40px; height:40px; border-radius:999px; border:1px solid #CBD5E1; background:rgba(255,255,255,0.96); color:#142B47; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 6px 18px rgba(15,23,42,0.10); opacity:0; pointer-events:none; transform:translateY(8px); transition:opacity 0.18s,transform 0.18s; }
-    .bivec-top-btn.show { opacity:1; pointer-events:auto; transform:translateY(0); }
-    @media (hover:hover) and (pointer:fine) { .bivec-top-btn:hover { border-color:#142B47; background:#F8FAFC; } }
-    @media (max-width:720px) { .bivec-top-btn { right:14px; bottom:calc(18px + env(safe-area-inset-bottom,0px)); width:38px; height:38px; } }
   </style>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v5" />
-  <script src="/shared/bivec-chrome.js?v=20261223v5" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v6" />
+  <script src="/shared/bivec-chrome.js?v=20261223v6" defer></script>
   <!-- BIVEC:CHROME:END -->
-  <script src="/shared/bivec-pdf-reader.js?v=20261223v5" defer></script>
-  <script src="/shared/bivec-apa-citation.js?v=20261223v5" defer></script>
+  <script src="/shared/bivec-pdf-reader.js?v=20261223v6" defer></script>
+  <script src="/shared/bivec-apa-citation.js?v=20261223v6" defer></script>
 </head>
 <body>
 <!-- BIVEC:HEADER:START -->
@@ -616,6 +611,7 @@
 <div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
 <!-- BIVEC:HEADER:END -->
 <main>
+  <nav class="bvc-crumb" aria-label="Ruta de navegación"><a href="../">Inicio</a> › <a href="../phq-gad/">PHQ-9 y GAD-7</a> › <span aria-current="page">Manual, baremos y recursos</span></nav>
   <div style="margin-bottom:1.5rem;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:0.9rem;">
     <div>
       <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Documentación técnica abierta</span>
@@ -735,7 +731,8 @@
     <li>
       <div class="dl-info"><span class="dl-title">Diccionario de Datos REDCap (PHQ-9 + GAD-7 + LOINC + Alerta Ítem 9)</span><span class="dl-meta">CSV REDCap · 18 columnas estándar · Listo para importar en proyectos clínicos y académicos</span></div>
       <div class="dl-actions">
-        <a class="btn btn-soft btn-sm" href="https://somosbivec.com/test-phq-gad-es/archivos/BIVEC_REDCap_PHQ9_GAD7_ES_v1.0.csv" download><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Descargar REDCap CSV</span></a>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="previewText('Diccionario REDCap PHQ-9/GAD-7 (.csv)','BIVEC_REDCap_PHQ9_GAD7_ES_v1.0.csv')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><span>Vista previa</span></button>
+        <a class="btn btn-soft btn-sm" href="https://somosbivec.com/test-phq-gad-es/archivos/BIVEC_REDCap_PHQ9_GAD7_ES_v1.0.csv" download onclick="directDownload('BIVEC_REDCap_PHQ9_GAD7_ES_v1.0.csv', this); return false;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>Descargar REDCap CSV</span></a>
       </div>
     </li>
   </ul>
@@ -1269,9 +1266,5 @@ function runBatch() {
   r.readAsText(file, "UTF-8");
 }
 </script>
-<button type="button" id="bivecTopBtn" class="bivec-top-btn" aria-label="Volver arriba" title="Volver arriba" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
-</button>
-<script>(function(){var t=document.getElementById("bivecTopBtn");if(!t)return;window.addEventListener("scroll",function(){t.classList.toggle("show",window.scrollY>420);},{passive:true});})();</script>
 </body>
 </html>
