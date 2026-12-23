@@ -139,9 +139,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261222u2" />
-  <script src="/shared/bivec-chrome.js?v=20261222u2" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v5" />
+  <script src="/shared/bivec-chrome.js?v=20261223v5" defer></script>
   <!-- BIVEC:CHROME:END -->
+  <script src="/shared/bivec-pdf-reader.js?v=20261223v5" defer></script>
+  <script src="/shared/bivec-apa-citation.js?v=20261223v5" defer></script>
   <style>
 
     @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
@@ -258,7 +260,7 @@
         <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTests">Tests <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
         <div id="bvcDdTests" class="bvc-dd bvc-dd-wide" role="region" aria-label="Tests y documentación">
           <div class="bvc-dd-col">
-            <div class="bvc-dd-label">Tests validados</div>
+            <div class="bvc-dd-label">4 tests validados</div>
             <a class="bvc-dd-a" href="/evaluacion/">
               <strong>Ver catálogo completo</strong>
               <span>Comparativa, modalidades y acceso directo</span>
@@ -275,17 +277,21 @@
               <strong>Orientación Vocacional (Holland)</strong>
               <span>30 ítems O*NET · 22 países · Word con gráficos</span>
             </a>
+            <a class="bvc-dd-a" href="/burnout-laboral/">
+              <strong>Burnout Laboral (CBI-19)</strong>
+              <span>Alternativa abierta al Maslach MBI · Suite B2B</span>
+            </a>
             <a class="bvc-dd-a" href="/phq-9/">
-              <strong>Test PHQ-9 (Depresión)</strong>
+              <strong>Solo PHQ-9 (Depresión)</strong>
               <span>9 ítems · baremos en español</span>
             </a>
             <a class="bvc-dd-a" href="/gad-7/">
-              <strong>Test GAD-7 (Ansiedad)</strong>
+              <strong>Solo GAD-7 (Ansiedad)</strong>
               <span>7 ítems · severidad y seguimiento</span>
             </a>
           </div>
           <div class="bvc-dd-col">
-            <div class="bvc-dd-label">Manuales y API</div>
+            <div class="bvc-dd-label">Manuales, REGEMA y API</div>
             <a class="bvc-dd-a" href="/test-big-five-es/recursos">
               <strong>Manual y recursos Big Five</strong>
               <span>PDF, baremos, Excel, SPSS, R y Python</span>
@@ -297,6 +303,14 @@
             <a class="bvc-dd-a" href="/test-orientacion-vocacional/recursos">
               <strong>Manual y recursos Vocacional</strong>
               <span>PDF, Excel sin macros, Word editable y SPSS</span>
+            </a>
+            <a class="bvc-dd-a" href="/test-burnout-cbi/recursos">
+              <strong>Manual y recursos Burnout CBI-19</strong>
+              <span>15 archivos: PDF, Excel, SPSS, R, Python, n8n</span>
+            </a>
+            <a class="bvc-dd-a" href="/burnout-laboral/meta-analisis-regema/">
+              <strong>Meta-análisis REGEMA v1.5 (PRISMA)</strong>
+              <span>22 informes hispanohablantes · CSV y código R</span>
             </a>
             <a class="bvc-dd-a" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">
               <strong>API REST y Remote MCP ↗</strong>
@@ -312,21 +326,26 @@
 
       <div class="bvc-nav-item" data-dd="herramientas">
         <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTools">Herramientas <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-        <div id="bvcDdTools" class="bvc-dd bvc-dd-wide" role="region" aria-label="Herramientas gratuitas">
+        <div id="bvcDdTools" class="bvc-dd bvc-dd-wide" role="region" aria-label="17 calculadoras gratuitas">
           <div class="bvc-dd-col">
-            <div class="bvc-dd-label">Calculadoras APA 7 gratis</div>
-            <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach, Omega y KR-20</strong><span>Fiabilidad + detección de ítems inversos</span></a>
-            <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/"><strong>Tamaño muestral (Cochran)</strong><span>Población finita/infinita + párrafo APA 7</span></a>
+            <div class="bvc-dd-label">Fiabilidad y validez APA 7</div>
+            <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega (ω)</strong><span>Fiabilidad + detección de ítems inversos</span></a>
+            <a class="bvc-dd-a" href="/herramientas/calculadora-kr20/"><strong>Calculadora KR-20 y KR-21</strong><span>Fiabilidad para ítems dicotómicos (0/1)</span></a>
+            <a class="bvc-dd-a" href="/herramientas/ave-fiabilidad-compuesta/"><strong>AVE y Fiabilidad Compuesta (CR)</strong><span>Validez convergente AFC y Fornell-Larcker</span></a>
             <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken (IC 95 %)</strong><span>Validez por juicio de expertos + Word</span></a>
-            <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk / K-S)</strong><span>Semáforo paramétrica vs. no paramétrica</span></a>
+            <a class="bvc-dd-a" href="/herramientas/indice-de-lawshe-cvr/"><strong>Índice de Lawshe (CVR y Tristán)</strong><span>Validez de contenido esencial + CVI global</span></a>
+            <a class="bvc-dd-a" href="/herramientas/kappa-cohen-fleiss/"><strong>Kappa de Cohen y Fleiss</strong><span>Acuerdo interjueces (simple y ponderado)</span></a>
+            <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/"><strong>Tamaño muestral (Cochran)</strong><span>Población finita/infinita + párrafo APA 7</span></a>
           </div>
           <div class="bvc-dd-col">
-            <div class="bvc-dd-label">Análisis, ética y verificación</div>
-            <a class="bvc-dd-a" href="/herramientas/contraste-hipotesis-apa7/"><strong>Contraste de hipótesis APA 7</strong><span>Spearman, Pearson, Chi², Mann-Whitney, Wilcoxon</span></a>
-            <a class="bvc-dd-a" href="/herramientas/generador-baremos-percentiles/"><strong>Generador de baremos y percentiles</strong><span>Terciles, estanones, puntos T y tabla Word</span></a>
-            <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado (22 países)</strong><span>Editable .docx y PDF según normativa local</span></a>
-            <a class="bvc-dd-a" href="/herramientas/calculadora-rci-cambio-clinico/"><strong>Cambio clínico fiable (RCI / ICF)</strong><span>Seguimiento T1 → T2 en consulta clínica</span></a>
-            <a class="bvc-dd-a" href="/herramientas/"><strong>Ver todas las herramientas →</strong><span>8 calculadoras + auditor Excel + verificador</span></a>
+            <div class="bvc-dd-label">Pruebas, efecto, baremos y ética</div>
+            <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk / K-S)</strong><span>Semáforo paramétrica vs. no paramétrica</span></a>
+            <a class="bvc-dd-a" href="/herramientas/correlacion-spearman-apa7/"><strong>Correlación Spearman y Pearson</strong><span>Coeficiente, IC 95 % y tabla Word APA 7</span></a>
+            <a class="bvc-dd-a" href="/herramientas/u-de-mann-whitney-apa7/"><strong>U de Mann-Whitney y t de Welch</strong><span>Comparación de 2 grupos + tamaño del efecto</span></a>
+            <a class="bvc-dd-a" href="/herramientas/chi-cuadrado-apa7/"><strong>Chi-cuadrado, V de Cramér y Fisher</strong><span>Tablas de contingencia + Word APA 7</span></a>
+            <a class="bvc-dd-a" href="/herramientas/tamano-efecto-d-cohen/"><strong>d de Cohen, g de Hedges y Glass</strong><span>Tamaño del efecto estandarizado (IC 95 %)</span></a>
+            <a class="bvc-dd-a" href="/herramientas/generador-baremos-percentiles/"><strong>Baremos, percentiles y RCI / Ética</strong><span>Percentiles, consentimiento 22 países y RCI</span></a>
+            <a class="bvc-dd-a" href="/herramientas/"><strong>Ver las 17 calculadoras gratis →</strong><span>Todas las herramientas + auditor + verificador</span></a>
           </div>
         </div>
       </div>
@@ -359,29 +378,39 @@
 <div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
   <nav class="bvc-mob-list" aria-label="Navegación móvil">
     <details class="bvc-mob-acc">
-      <summary>Tests validados <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <summary>Tests validados (4) <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
       <div class="bvc-mob-acc-body">
         <a class="bvc-mob-a" href="/evaluacion/">Catálogo completo</a>
         <a class="bvc-mob-a" href="/big-five/">Test Big Five (BF-ES)</a>
         <a class="bvc-mob-a" href="/phq-gad/">Depresión y Ansiedad (PHQ-9 / GAD-7)</a>
         <a class="bvc-mob-a" href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
+        <a class="bvc-mob-a" href="/burnout-laboral/">Burnout Laboral (CBI-19)</a>
         <a class="bvc-mob-a" href="/phq-9/">Solo PHQ-9 (Depresión)</a>
         <a class="bvc-mob-a" href="/gad-7/">Solo GAD-7 (Ansiedad)</a>
       </div>
     </details>
 
     <details class="bvc-mob-acc">
-      <summary>Herramientas gratis <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <summary>17 calculadoras gratis <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
       <div class="bvc-mob-acc-body">
-        <a class="bvc-mob-a" href="/herramientas/">Ver las 8 calculadoras gratis</a>
-        <a class="bvc-mob-a" href="/herramientas/alfa-cronbach-omega/">Alfa de Cronbach, Omega y KR-20</a>
-        <a class="bvc-mob-a" href="/herramientas/tamano-muestral-tesis/">Tamaño de muestra (Cochran)</a>
+        <a class="bvc-mob-a" href="/herramientas/">Ver las 17 calculadoras APA 7</a>
+        <a class="bvc-mob-a" href="/herramientas/alfa-cronbach-omega/">Alfa de Cronbach y Omega (ω)</a>
+        <a class="bvc-mob-a" href="/herramientas/calculadora-kr20/">Calculadora KR-20 y KR-21</a>
+        <a class="bvc-mob-a" href="/herramientas/ave-fiabilidad-compuesta/">AVE y Fiabilidad Compuesta (CR)</a>
         <a class="bvc-mob-a" href="/herramientas/v-de-aiken/">V de Aiken (Juicio de expertos)</a>
+        <a class="bvc-mob-a" href="/herramientas/indice-de-lawshe-cvr/">Índice de Lawshe (CVR / Tristán)</a>
+        <a class="bvc-mob-a" href="/herramientas/kappa-cohen-fleiss/">Kappa de Cohen y Fleiss</a>
+        <a class="bvc-mob-a" href="/herramientas/tamano-muestral-tesis/">Tamaño de muestra (Cochran)</a>
         <a class="bvc-mob-a" href="/herramientas/prueba-normalidad-shapiro-wilk/">Normalidad (Shapiro-Wilk / K-S)</a>
-        <a class="bvc-mob-a" href="/herramientas/contraste-hipotesis-apa7/">Contraste de hipótesis APA 7</a>
+        <a class="bvc-mob-a" href="/herramientas/correlacion-spearman-apa7/">Correlación de Spearman y Pearson</a>
+        <a class="bvc-mob-a" href="/herramientas/u-de-mann-whitney-apa7/">U de Mann-Whitney y t de Welch</a>
+        <a class="bvc-mob-a" href="/herramientas/chi-cuadrado-apa7/">Chi-cuadrado, V de Cramér y Fisher</a>
+        <a class="bvc-mob-a" href="/herramientas/contraste-hipotesis-apa7/">Motor Contraste de Hipótesis APA 7</a>
+        <a class="bvc-mob-a" href="/herramientas/tamano-efecto-d-cohen/">Tamaño del efecto (d / g / Glass)</a>
+        <a class="bvc-mob-a" href="/herramientas/conversor-tamano-efecto/">Conversor de tamaños del efecto</a>
         <a class="bvc-mob-a" href="/herramientas/generador-baremos-percentiles/">Generador de baremos y percentiles</a>
         <a class="bvc-mob-a" href="/herramientas/consentimiento-informado-tesis/">Consentimiento informado (22 países)</a>
-        <a class="bvc-mob-a" href="/herramientas/calculadora-rci-cambio-clinico/">Cambio clínico fiable (RCI)</a>
+        <a class="bvc-mob-a" href="/herramientas/calculadora-rci-cambio-clinico/">Cambio clínico fiable (RCI / ICF)</a>
       </div>
     </details>
 
@@ -394,6 +423,8 @@
         <a class="bvc-mob-a" href="/test-big-five-es/recursos">Manual Big Five (PDF, Excel y SPSS)</a>
         <a class="bvc-mob-a" href="/test-phq-gad-es/recursos">Manual PHQ-9 / GAD-7 (PDF y R)</a>
         <a class="bvc-mob-a" href="/test-orientacion-vocacional/recursos">Manual Vocacional (PDF, Word y Excel)</a>
+        <a class="bvc-mob-a" href="/test-burnout-cbi/recursos">Manual Burnout CBI-19 (15 archivos)</a>
+        <a class="bvc-mob-a" href="/burnout-laboral/meta-analisis-regema/">Meta-análisis REGEMA v1.5 (PRISMA)</a>
         <a class="bvc-mob-a" href="/colaborar/">Auditar Excel y colaborar</a>
         <a class="bvc-mob-a" href="/v/">Verificador de constancias (QR)</a>
         <a class="bvc-mob-a" href="/impacto/">Impacto abierto</a>
@@ -499,9 +530,9 @@ Molinero Ruiz, E., Basart Gómez-Quintero, H., &amp; Moncada Lluís, S. (2013). 
       <strong>Burnout en empresas, RR. HH. y n8n/Make</strong>
       <span>Pulsos 0 PII para equipos, API REST v1 y alcance frente a NOM-035, Res. 2646 y MDT.</span>
     </a>
-    <a class="cluster-card" href="/test-burnout-cbi/recursos">
-      <strong>Centro de descargas y Manual BIVEC-MT-04</strong>
-      <span>Manual PDF (9 p.), Cuadernillo A4, Excel sin macros, Consentimiento .docx y calificador CSV.</span>
+    <a class="cluster-card" href="/burnout-laboral/">
+      <strong>Guía central Burnout Laboral (CBI-19)</strong>
+      <span>Qué mide cada subescala, umbrales Borritz y Creedy, fiabilidad y licencia CC BY 4.0.</span>
     </a>
     <a class="cluster-card" href="/burnout-laboral/meta-analisis-regema/">
       <strong>Meta-análisis REGEMA v1.5 (PRISMA 2020) →</strong>
@@ -513,7 +544,15 @@ Molinero Ruiz, E., Basart Gómez-Quintero, H., &amp; Moncada Lluís, S. (2013). 
     </a>
   </div>
 </section>
-<p class="byline">Elaborado y verificado por <a href="/nosotros/">Jaime Alexander Imbaquingo Castro</a> (ORCID <a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer">0009-0001-3526-946X</a>) · BIVEC Open Lab · Manual Técnico BIVEC-MT-04 v1.0 · Licencia CC BY 4.0 Internacional.</p>
+<section style="background:#F8FAFC;border:1px solid var(--line);border-radius:14px;padding:1.25rem 1.35rem;margin-top:1.8rem;">
+  <h2 style="margin:0 0 .5rem;font-size:1.1rem;">Cita APA 7 y transparencia editorial (COPE / ICMJE)</h2>
+  <p style="font-size:.86rem;color:var(--muted);margin:0 0 .75rem;">Los 15 recursos de esta biblioteca (Manual BIVEC-MT-04 v2.0, Meta-análisis REGEMA v1.5, Cuadernillo A4, Excel, SPSS, R, Python y automatizaciones n8n/Make) cuentan con paridad verificada (30/30 vectores dorados) y licencia abierta CC BY 4.0 / MIT. Declaración COPE/ICMJE: se utilizaron asistentes de IA para automatización de código y pruebas; la autoría científica y verificación corresponden al 100 % a Jaime Alexander Imbaquingo Castro (ORCID 0009-0001-3526-946X).</p>
+  <div style="display:flex;gap:.55rem;flex-wrap:wrap;">
+    <button type="button" class="btn btn-soft btn-sm" onclick="window.BivecApaCitation&&window.BivecApaCitation.openDrawer('burnout')">Abrir generador de cita APA 7 y Word →</button>
+    <a class="btn btn-ghost btn-sm" href="/colaborar/">Aportar datos o registrar tesis →</a>
+  </div>
+</section>
+<p class="byline">Elaborado y verificado por <a href="/nosotros/">Jaime Alexander Imbaquingo Castro</a> (ORCID <a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer">0009-0001-3526-946X</a>) · BIVEC Open Lab · Manual Técnico BIVEC-MT-04 v2.0 · Licencia CC BY 4.0 Internacional.</p>
 
 </main>
 <!-- BIVEC:FOOTER:START -->
@@ -531,10 +570,11 @@ Molinero Ruiz, E., Basart Gómez-Quintero, H., &amp; Moncada Lluís, S. (2013). 
 
       <div class="bvc-ftr-col">
         <h4>Tests</h4>
-        <a href="/evaluacion/">Catálogo de tests</a>
+        <a href="/evaluacion/">Catálogo de 4 tests</a>
         <a href="/big-five/">Big Five (BF-ES)</a>
         <a href="/phq-gad/">PHQ-9 y GAD-7</a>
         <a href="/orientacion-vocacional/">Orientación Vocacional</a>
+        <a href="/burnout-laboral/">Burnout Laboral (CBI-19)</a>
         <a href="/phq-9/">Test PHQ-9 (Depresión)</a>
         <a href="/gad-7/">Test GAD-7 (Ansiedad)</a>
       </div>
@@ -544,6 +584,8 @@ Molinero Ruiz, E., Basart Gómez-Quintero, H., &amp; Moncada Lluís, S. (2013). 
         <a href="/test-big-five-es/recursos">Manual Big Five (BF-ES)</a>
         <a href="/test-phq-gad-es/recursos">Manual PHQ-9 / GAD-7</a>
         <a href="/test-orientacion-vocacional/recursos">Manual Vocacional (Holland)</a>
+        <a href="/test-burnout-cbi/recursos">Manual Burnout CBI-19</a>
+        <a href="/burnout-laboral/meta-analisis-regema/">Meta-análisis REGEMA v1.5</a>
         <a href="/tesis/">Matriz para tesis</a>
         <a href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">API REST y MCP ↗</a>
         <a href="/llms.txt">Índice para IA (llms.txt)</a>
@@ -553,7 +595,7 @@ Molinero Ruiz, E., Basart Gómez-Quintero, H., &amp; Moncada Lluís, S. (2013). 
       <div class="bvc-ftr-col">
         <h4>Plataforma</h4>
         <a href="/app/">Mi cuenta</a>
-        <a href="/herramientas/">Herramientas gratis</a>
+        <a href="/herramientas/">17 calculadoras APA 7</a>
         <a href="/instituciones/#planes">Planes y capacidades</a>
         <a href="/colaborar/">Auditor Excel y colaborar</a>
         <a href="/impacto/">Impacto abierto</a>
@@ -591,6 +633,7 @@ Molinero Ruiz, E., Basart Gómez-Quintero, H., &amp; Moncada Lluís, S. (2013). 
     });
     return scripts[u];
   }
+  var pvHistPushed = false, pvHistIgn = false;
   function openModal(title, fname){
     window._pvTxt = "";
     document.getElementById("pvCopyBtn").style.display = "none";
@@ -601,41 +644,44 @@ Molinero Ruiz, E., Basart Gómez-Quintero, H., &amp; Moncada Lluís, S. (2013). 
     document.getElementById("pdfBar").classList.remove("show");
     var xt = document.getElementById("xlsTabs"); xt.classList.remove("show"); xt.innerHTML = "";
     document.getElementById("pvContent").innerHTML = '<div class="pv-status">Cargando vista previa...</div>';
-    document.getElementById("pvModal").classList.add("open"); try{ history.pushState({bvcPv:1},""); }catch(e){}
+    document.getElementById("pvModal").classList.add("open");
+    if(!pvHistPushed){ try{ history.pushState({bvcPv:1},""); pvHistPushed = true; }catch(e){} }
     document.body.style.overflow = "hidden";
   }
-  window.addEventListener("popstate",function(){ var m=document.getElementById("pvModal"); if(m&&m.classList.contains("open")){ m.classList.remove("open"); document.body.style.overflow=""; pdfDoc=null; curWb=null; } });
+  window.addEventListener("popstate",function(ev){
+    if(pvHistIgn){ pvHistIgn = false; ev.stopImmediatePropagation(); return; }
+    var m=document.getElementById("pvModal");
+    if(m&&m.classList.contains("open")){ closePreview(true); }
+  });
   window.shareCurrentFile = async function(){
     var dl = document.getElementById("pvDlBtn");
     if(!dl || !navigator.share) return;
     try { await navigator.share({ title: document.getElementById("pvTitle").textContent, url: dl.href }); } catch(e){}
   };
   if(navigator.share){ var sb = document.getElementById("pvShareBtn"); if(sb) sb.style.display = "inline-flex"; }
-  window.closePreview = function(){
-    document.getElementById("pvModal").classList.remove("open");
+  window.closePreview = function(fromPop){
+    var m = document.getElementById("pvModal");
+    if(!m || !m.classList.contains("open")) return;
+    m.classList.remove("open");
     document.body.style.overflow = "";
+    if(window.BivecPdfReader) window.BivecPdfReader.unmount();
     pdfDoc = null; curWb = null;
+    if(pvHistPushed){
+      pvHistPushed = false;
+      if(!fromPop && history.state && history.state.bvcPv){
+        pvHistIgn = true;
+        try{ history.back(); }catch(e){ pvHistIgn = false; }
+      }
+    }
   };
-  document.getElementById("pvModal").addEventListener("click", function(e){ if(e.target.id==="pvModal") closePreview(); });
+  document.getElementById("pvModal").addEventListener("click", function(e){ if(e.target.id==="pvModal") closePreview(false); });
   window.addEventListener("keydown", function(e){
     if(!document.getElementById("pvModal").classList.contains("open")) return;
-    if(e.key==="Escape") closePreview();
-    else if(pdfDoc && e.key==="ArrowRight") stepPdf(1);
-    else if(pdfDoc && e.key==="ArrowLeft") stepPdf(-1);
+    if(e.key==="Escape") closePreview(false);
+    else if(pdfDoc && (e.key==="ArrowRight" || e.key==="PageDown")) stepPdf(1);
+    else if(pdfDoc && (e.key==="ArrowLeft" || e.key==="PageUp")) stepPdf(-1);
   });
-  var pvBody = document.getElementById("pvBody"), sw = null, lastSw = 0;
-  pvBody.addEventListener("touchstart", function(e){ if(pdfDoc && e.touches.length===1) sw={x:e.touches[0].clientX,y:e.touches[0].clientY}; else sw=null; }, {passive:true});
-  pvBody.addEventListener("touchend", function(e){
-    if(!sw || !pdfDoc || e.changedTouches.length!==1){ sw=null; return; }
-    var dx = e.changedTouches[0].clientX - sw.x, dy = Math.abs(e.changedTouches[0].clientY - sw.y); sw=null;
-    if(Math.abs(dx)>45 && dy<65){ lastSw=Date.now(); stepPdf(dx<0?1:-1); }
-  }, {passive:true});
-  pvBody.addEventListener("click", function(e){
-    if(!pdfDoc || pdfDoc.numPages<=1 || Date.now()-lastSw<380) return;
-    var cv = e.target.closest("#pdfCanvas"); if(!cv) return;
-    var r = cv.getBoundingClientRect(), rel = (e.clientX - r.left) / (r.width||1);
-    if(rel>=0.62) stepPdf(1); else if(rel<=0.38) stepPdf(-1);
-  });
+  var pvBody = document.getElementById("pvBody");
 
   async function renderPdf(num){
     if(!pdfDoc || pdfRendering) return;
@@ -654,7 +700,11 @@ Molinero Ruiz, E., Basart Gómez-Quintero, H., &amp; Moncada Lluís, S. (2013). 
       pvBody.scrollTop = 0;
     } finally { pdfRendering = false; }
   }
-  window.stepPdf = function(d){ if(!pdfDoc || pdfRendering) return; var n = pdfPageNum+d; if(n<1||n>pdfDoc.numPages) return; pdfPageNum=n; renderPdf(n); };
+  window.stepPdf = function(d){
+    if(window.BivecPdfReader){ window.BivecPdfReader.step(d); return; }
+    if(!pdfDoc || pdfRendering) return;
+    var n = pdfPageNum+d; if(n<1||n>pdfDoc.numPages) return; pdfPageNum=n; renderPdf(n);
+  };
 
   window.previewPDF = async function(title, fname){
     openModal(title, fname);
@@ -666,9 +716,21 @@ Molinero Ruiz, E., Basart Gómez-Quintero, H., &amp; Moncada Lluís, S. (2013). 
       cache.set(fname, buf);
       pdfDoc = await pdfjsLib.getDocument({data: buf.slice(0)}).promise;
       pdfPageNum = 1;
-      document.getElementById("pdfBar").classList.add("show");
-      document.getElementById("pvContent").innerHTML = '<div class="pdf-pages"><canvas id="pdfCanvas"></canvas></div>';
-      await renderPdf(1);
+      if(window.BivecPdfReader){
+        await window.BivecPdfReader.mount({
+          pdfDoc: pdfDoc,
+          pvBody: pvBody,
+          pvContent: document.getElementById("pvContent"),
+          pdfBar: document.getElementById("pdfBar"),
+          pageInfo: document.getElementById("pdfPageInfo"),
+          prevBtn: document.getElementById("pdfPrev"),
+          nextBtn: document.getElementById("pdfNext")
+        });
+      } else {
+        document.getElementById("pdfBar").classList.add("show");
+        document.getElementById("pvContent").innerHTML = '<div class="pdf-pages"><canvas id="pdfCanvas"></canvas></div>';
+        await renderPdf(1);
+      }
     }catch(e){ document.getElementById("pvContent").innerHTML='<div class="pv-status">No se pudo previsualizar el PDF. Pulsa <strong>Descargar</strong>.</div>'; }
   };
 
@@ -799,5 +861,9 @@ Molinero Ruiz, E., Basart Gómez-Quintero, H., &amp; Moncada Lluís, S. (2013). 
   };
 })();
 </script>
+<button type="button" id="bivecTopBtn" class="bivec-top-btn" aria-label="Volver arriba" title="Volver arriba" style="position:fixed;right:18px;bottom:20px;z-index:35;width:40px;height:40px;border-radius:999px;border:1px solid #CBD5E1;background:rgba(255,255,255,0.96);color:#142B47;display:none;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(15,23,42,0.10);" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+<script>(function(){var t=document.getElementById("bivecTopBtn");if(!t)return;window.addEventListener("scroll",function(){t.style.display=window.scrollY>420?"inline-flex":"none";},{passive:true});})();</script>
 </body>
 </html>

@@ -114,8 +114,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261222u2" />
-  <script src="/shared/bivec-chrome.js?v=20261222u2" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v5" />
+  <script src="/shared/bivec-chrome.js?v=20261223v5" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -170,7 +170,7 @@
       <a class="bvc-nav-link is-active" aria-current="page" href="/en/">Overview (EN)</a>
       <a class="bvc-nav-link" href="/en/datasets/">Open Datasets (Croissant)</a>
       <a class="bvc-nav-link" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">REST API &amp; MCP ↗</a>
-      <a class="bvc-nav-link" href="/herramientas/">Calculators (ES)</a>
+      <a class="bvc-nav-link" href="/herramientas/">17 Calculators (ES)</a>
       <a class="bvc-nav-link" href="/">Versión Español</a>
     </nav>
     <div class="bvc-actions">
@@ -186,7 +186,7 @@
     <a class="bvc-mob-a is-active" aria-current="page" href="/en/">English Overview</a>
     <a class="bvc-mob-a" href="/en/datasets/">Open Datasets (Croissant 1.0)</a>
     <a class="bvc-mob-a" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">REST API &amp; Remote MCP ↗</a>
-    <a class="bvc-mob-a" href="/herramientas/">Thesis Calculators (ES)</a>
+    <a class="bvc-mob-a" href="/herramientas/">17 Thesis Calculators (ES)</a>
     <a class="bvc-mob-a" href="/">Versión completa en Español</a>
   </nav>
 </div>
@@ -203,7 +203,7 @@
   <div class="byline">
     <span>Scientific lead: <a href="/nosotros/">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer">ORCID 0009-0001-3526-946X</a> · <a href="https://scholar.google.com/citations?user=mNEt-mgAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>)</span>
     <span aria-hidden="true">·</span>
-    <time datetime="2026-12-20">Updated: Dec 20, 2026</time>
+    <time datetime="2026-12-22">Updated: Dec 22, 2026</time>
   </div>
 
   <p class="lead"><strong>BIVEC Open Lab</strong> is an independent open-science infrastructure providing public-domain Spanish psychometric assessments, stratified Hispanic empirical norms, auditable multi-platform scoring engines (Excel, SPSS, R, Python, JavaScript, HL7 FHIR R4 / LOINC), and a free <strong>zero-PII REST API &amp; Remote MCP Server</strong> designed for clinical research, academic theses, and deterministic AI safety workflows.</p>
@@ -222,6 +222,8 @@
       <ul>
         <li><strong>PHQ-9, PHQ-8, GAD-7 &amp; PHQ-ADS (BIVEC-MT-02 v1.0):</strong> 37-page manual (DOI <a href="https://doi.org/10.6084/m9.figshare.35444722" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">10.6084/m9.figshare.35444722</a>), ordinal ω = 0.92–0.97, Bifactor (S-1), PROsetta Stone PROMIS T equivalences, IRT-EAP RCI/MCID, and mandatory non-imputed Item-9 safety routing across 22 Spanish-speaking jurisdictions.</li>
         <li><strong>Big Five BF-ES (IPIP-NEO-120 v1.3.0):</strong> 39-page manual (DOI <a href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">10.5281/zenodo.25072172</a>), 120 items (55 reverse-keyed), 5 domains, 30 facets, α = 0.78–0.89, automatic LongString &amp; IRV response-quality flags.</li>
+        <li><strong>Vocational Orientation Holland RIASEC (O*NET Mini-IP · BIVEC-MT-03 v2.0):</strong> 30/60-item Spanish protocol under O*NET Developer License, Big Five cross-mapping, and open 22-country Hispanic career &amp; salary crosswalk (<code>hispanic_career_crosswalk_v1.csv</code>).</li>
+        <li><strong>Occupational Burnout CBI-19 (BIVEC-MT-04 v2.0) &amp; REGEMA v1.5 Meta-Analysis (BIVEC-WP-04):</strong> Open academic/commercial alternative to Maslach MBI (0–100 PB/WB/CB scoring, 30/30 Golden Vectors), plus PRISMA 2020 + REGEMA reliability generalization across 22 Spanish reports (pooled α = 0.87–0.91, open CSV + R <code>metafor</code> script).</li>
       </ul>
       <div class="btn-row">
         <a class="btn" href="/en/datasets/">Explore Croissant Datasets →</a>
@@ -231,7 +233,7 @@
 
     <section class="card">
       <h2>2. Deterministic REST API, Remote MCP &amp; Python/R SDKs</h2>
-      <p>Eliminate LLM scoring hallucinations and missing-item errors in Spanish mental health and personality workflows:</p>
+      <p>Eliminate LLM scoring hallucinations and missing-item errors across all 4 open Spanish instruments (PHQ/GAD, Big Five, Vocational RIASEC, and Burnout CBI-19):</p>
       <ul>
         <li><strong>Remote MCP Streamable HTTP:</strong> <code>https://api.somosbivec.com/mcp</code> (8 read-only tools, 4 resources, 2 prompts, <code>/.well-known/mcp/server-card.json</code>).</li>
         <li><strong>HL7 FHIR R4 / LOINC:</strong> Native Observation Bundles (PHQ-9 <code>44261-6</code>, PHQ-8 <code>94328-2</code>, GAD-7 <code>70274-6</code>, DetectedIssue <code>44260-8</code> when Item 9 ≥ 1).</li>
@@ -260,32 +262,33 @@ Content-Type: application/json
     <button type="button" class="btn btn-soft" onclick="BivecCopy('https://api.somosbivec.com/mcp', this, '✓ MCP URL copied')">Copy MCP endpoint URL</button>
   </div>
 
-  <h2 class="sec-t">Browser-Local Open Thesis &amp; Psychometrics Suite (8 Tools · Spanish UI · 0 PII)</h2>
+  <h2 class="sec-t">Browser-Local Open Thesis &amp; Psychometrics Suite (17 Tools · Spanish UI · 0 PII)</h2>
   <div class="tbl-wrap">
     <table>
       <thead><tr><th>Tool / Resource</th><th>Core Statistical / Ethical Method</th><th>Direct Link</th></tr></thead>
       <tbody>
         <tr><td><strong>Sample Size Calculator</strong></td><td>Cochran finite/infinite formula + attrition adjustment + APA 7 paragraph</td><td><a href="/herramientas/tamano-muestral-tesis/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Open tool (ES) →</a></td></tr>
-        <tr><td><strong>Aiken's V Calculator + Word Rubric</strong></td><td>Content validity + Penfield &amp; Giacobbi (2004) 95% score CI + editable <code>.docx</code></td><td><a href="/herramientas/v-de-aiken/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Open tool (ES) →</a></td></tr>
-        <tr><td><strong>Ethics Committee / IRB Consent Generator</strong></td><td>22 legal frameworks (21 Spanish-speaking countries/territories + international Helsinki/CIOMS) → <code>.docx</code>/PDF</td><td><a href="/herramientas/consentimiento-informado-tesis/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Open tool (ES) →</a></td></tr>
-        <tr><td><strong>Cronbach's α, McDonald's ω &amp; KR-20</strong></td><td>Reverse-item auto-detector + CFA loadings / AVE mode + APA 7 Word export</td><td><a href="/herramientas/alfa-cronbach-omega/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Open tool (ES) →</a></td></tr>
-        <tr><td><strong>Normality Test (Shapiro-Wilk &amp; K-S)</strong></td><td>Exact Royston AS R94 (n ≤ 50) &amp; Lilliefors (n &gt; 50) + parametric decision</td><td><a href="/herramientas/prueba-normalidad-shapiro-wilk/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Open tool (ES) →</a></td></tr>
-        <tr><td><strong>Hypothesis Testing Suite (APA 7)</strong></td><td>Spearman, Pearson, Chi² + Cramér's V, Mann-Whitney, Welch t, Wilcoxon, Kruskal-Wallis</td><td><a href="/herramientas/contraste-hipotesis-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Open tool (ES) →</a></td></tr>
-        <tr><td><strong>Norms &amp; Percentiles Generator</strong></td><td>Mid-rank percentiles, Z, T (50+10z), Stanines (1–9), Stanones + case-level CSV</td><td><a href="/herramientas/generador-baremos-percentiles/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Open tool (ES) →</a></td></tr>
-        <tr><td><strong>Jacobson-Truax RCI Calculator</strong></td><td>Reliable Change Index &amp; MCID (≥ 20%) with Hispanic PHQ-9 / GAD-7 presets</td><td><a href="/herramientas/calculadora-rci-cambio-clinico/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Open tool (ES) →</a></td></tr>
+        <tr><td><strong>Aiken's V, Lawshe CVR &amp; Kappa (3 tools)</strong></td><td>Content validity (Penfield 95% CI, Lawshe/Tristán CVR/CVI) + Cohen/Fleiss inter-rater agreement</td><td><a href="/herramientas/v-de-aiken/" style="color:var(--brand);font-weight:600;text-decoration:underline;">V de Aiken</a> · <a href="/herramientas/indice-de-lawshe-cvr/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Lawshe</a> · <a href="/herramientas/kappa-cohen-fleiss/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Kappa</a></td></tr>
+        <tr><td><strong>Cronbach's α, McDonald's ω, KR-20 &amp; AVE/CR (3 tools)</strong></td><td>Internal consistency + reverse-item detection, dichotomous KR-20/KR-21, and SEM convergent validity (Fornell-Larcker)</td><td><a href="/herramientas/alfa-cronbach-omega/" style="color:var(--brand);font-weight:600;text-decoration:underline;">α/ω</a> · <a href="/herramientas/calculadora-kr20/" style="color:var(--brand);font-weight:600;text-decoration:underline;">KR-20</a> · <a href="/herramientas/ave-fiabilidad-compuesta/" style="color:var(--brand);font-weight:600;text-decoration:underline;">AVE/CR</a></td></tr>
+        <tr><td><strong>Normality &amp; Hypothesis Tests (5 tools)</strong></td><td>Shapiro-Wilk/K-S, Spearman/Pearson, Mann-Whitney/Welch t, Chi-square/Fisher/Cramér's V + unified APA 7 suite</td><td><a href="/herramientas/prueba-normalidad-shapiro-wilk/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Normality</a> · <a href="/herramientas/correlacion-spearman-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Spearman</a> · <a href="/herramientas/u-de-mann-whitney-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Mann-W</a> · <a href="/herramientas/chi-cuadrado-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Chi²</a></td></tr>
+        <tr><td><strong>Effect Sizes &amp; Converter (2 tools)</strong></td><td>Cohen's d, Hedges' g, Glass's Δ (95% CI) + bidirectional d ↔ r ↔ η² ↔ OR converter</td><td><a href="/herramientas/tamano-efecto-d-cohen/" style="color:var(--brand);font-weight:600;text-decoration:underline;">d / g</a> · <a href="/herramientas/conversor-tamano-efecto/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Converter</a></td></tr>
+        <tr><td><strong>Norms, RCI &amp; 22-Jurisdiction Ethics (3 tools)</strong></td><td>Mid-rank percentiles/Z/T/Stanines, Jacobson-Truax RCI (PHQ-9/GAD-7/CBI-19 presets), and 22-country IRB consent <code>.docx</code></td><td><a href="/herramientas/generador-baremos-percentiles/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Norms</a> · <a href="/herramientas/calculadora-rci-cambio-clinico/" style="color:var(--brand);font-weight:600;text-decoration:underline;">RCI</a> · <a href="/herramientas/consentimiento-informado-tesis/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Consent</a></td></tr>
       </tbody>
     </table>
   </div>
+  <p style="font-size:0.84rem;color:var(--muted);margin:-0.6rem 0 1.4rem;">Explore the complete catalog of all <a href="/herramientas/" style="color:var(--brand);font-weight:600;text-decoration:underline;">17 browser-local APA 7 calculators (ES) →</a></p>
 
   <h2 class="sec-t">How to Cite &amp; Governance (COPE / ICMJE)</h2>
   <div class="cite-box">
-    <strong>BF-ES v1.3.0 (Zenodo DOI):</strong> Imbaquingo Castro, J. A. (2026). <em>Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante</em> (Version 1.3.0, pp. 1–39). BIVEC Open Lab. <a href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">https://doi.org/10.5281/zenodo.25072172</a><br><br>
+    <strong>BF-ES v1.3.0 (Zenodo DOI · BIVEC-MT-01):</strong> Imbaquingo Castro, J. A. (2026). <em>Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante</em> (Version 1.3.0, pp. 1–39). BIVEC Open Lab. <a href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">https://doi.org/10.5281/zenodo.25072172</a><br><br>
     <strong>PHQ-GAD-ES v1.0 (Figshare DOI · BIVEC-MT-02):</strong> Imbaquingo Castro, J. A. (2026). <em>Escalas de Depresión y Ansiedad en Español (PHQ-9, PHQ-8, GAD-7 y PHQ-ADS): Manual Técnico, Baremos Hispanos (N = 275.908) y Seguimiento Longitudinal RCI/MCID</em> (BIVEC-MT-02, v1.0, pp. 1–37). BIVEC Open Lab. <a href="https://doi.org/10.6084/m9.figshare.35444722" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">https://doi.org/10.6084/m9.figshare.35444722</a><br><br>
-    <strong>Scope &amp; Transparency:</strong> All instruments are designed for academic research, teaching, and standardized screening; they do not replace comprehensive clinical evaluation or psychiatric diagnosis. Primary scale authors (Goldberg IPIP / Johnson, 2014; Kroenke et al., 2001, 2016; Spitzer et al., 2006) must always be co-cited.
+    <strong>CBI-19 Spanish Burnout &amp; REGEMA Meta-Analysis (BIVEC-MT-04 v2.0 / BIVEC-WP-04 v1.5):</strong> Imbaquingo Castro, J. A. (2026). <em>Generalización de la Fiabilidad (REGEMA / PRISMA 2020) y Referencias Sectoriales del Copenhagen Burnout Inventory (CBI-19) en Población Hispanohablante: Síntesis de 22 Informes</em> (BIVEC-WP-04, v1.5). BIVEC Open Lab. <a href="https://somosbivec.com/burnout-laboral/meta-analisis-regema/" style="text-decoration:underline;">https://somosbivec.com/burnout-laboral/meta-analisis-regema/</a><br><br>
+    <strong>Scope &amp; Transparency:</strong> All instruments are designed for academic research, teaching, organizational analytics, and standardized screening; they do not replace comprehensive clinical evaluation or psychiatric diagnosis. Primary scale authors (Goldberg IPIP / Johnson, 2014; Kroenke et al., 2001, 2016; Spitzer et al., 2006; Holland, 1997 / O*NET; Kristensen et al., 2005; Molinero Ruiz et al., 2013) must always be co-cited.
   </div>
   <div class="btn-row" style="margin-top:0.65rem;">
     <button type="button" class="btn btn-soft" onclick="BivecCopy('Imbaquingo Castro, J. A. (2026). Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante (Version 1.3.0, pp. 1–39). BIVEC Open Lab. https://doi.org/10.5281/zenodo.25072172', this, '✓ BF-ES citation copied')">Copy BF-ES Citation</button>
     <button type="button" class="btn btn-soft" onclick="BivecCopy('Imbaquingo Castro, J. A. (2026). Escalas de Depresión y Ansiedad en Español (PHQ-9, PHQ-8, GAD-7 y PHQ-ADS): Manual Técnico, Baremos Hispanos (N = 275.908) y Seguimiento Longitudinal RCI/MCID (BIVEC-MT-02, v1.0, pp. 1–37). BIVEC Open Lab. https://doi.org/10.6084/m9.figshare.35444722', this, '✓ PHQ-GAD citation copied')">Copy PHQ-GAD Citation</button>
+    <button type="button" class="btn btn-soft" onclick="BivecCopy('Imbaquingo Castro, J. A. (2026). Generalización de la Fiabilidad (REGEMA / PRISMA 2020) y Referencias Sectoriales del Copenhagen Burnout Inventory (CBI-19) en Población Hispanohablante: Síntesis de 22 Informes (BIVEC-WP-04, v1.5). BIVEC Open Lab. https://somosbivec.com/burnout-laboral/meta-analisis-regema/', this, '✓ REGEMA citation copied')">Copy REGEMA Citation</button>
   </div>
 </main>
 

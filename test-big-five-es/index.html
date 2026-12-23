@@ -954,11 +954,11 @@
   .btn-pro-zip:hover { border-color:var(--accent); background:#F1F5F9; color:var(--accent); }
   @media (max-width:640px) { input, select, textarea { font-size:16px !important; } }
 </style>
-  <script src="../shared/bivec-apa-citation.js?v=20261221u7" defer></script>
-  <script src="../shared/bivec-paywall.js?v=20261217p2" defer></script>
-  <script src="../shared/bivec-consent-legal.js?v=20261221u7"></script>
-  <script src="../shared/bivec-docx-apa7.js?v=20261221u7" defer></script>
-  <script src="../shared/bivec-local-roster.js?v=20261220v4" defer></script>
+  <script src="../shared/bivec-apa-citation.js?v=20261223v5" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261223v5" defer></script>
+  <script src="../shared/bivec-consent-legal.js?v=20261223v5" defer></script>
+  <script src="../shared/bivec-docx-apa7.js?v=20261223v5" defer></script>
+  <script src="../shared/bivec-local-roster.js?v=20261223v5" defer></script>
 </head>
 <body>
 <!-- NOTIFICACIÓN TOAST GLOBAL -->
@@ -1120,7 +1120,9 @@
 
     <p id="startFoot" class="start-foot">Documentación y descargas: <a href="../big-five/">Guía de 30 facetas y ficha técnica</a> · <a href="../big-five/pdf/">Cuadernillo PDF</a> · <a href="../big-five/calificar-spss-excel/">Excel mecanizado y SPSS</a> · <a href="./recursos">Manual completo y DOI</a>.</p>
 
-    <div id="bfSeoGuide" class="bf-seo-guide" style="margin-top:3rem;">
+    <details id="bfSeoGuide" class="bf-seo-guide" style="margin-top:1.75rem;border:1px solid var(--line);border-radius:12px;padding:0.9rem 1.15rem;background:var(--subtle);">
+      <summary style="cursor:pointer;font-weight:700;font-size:0.9rem;color:var(--accent);">Ver ficha técnica resumida, comparativa y preguntas frecuentes (BF-ES) ▾</summary>
+      <div style="margin-top:1rem;">
       <h2>¿Qué mide el Test de Personalidad Big Five (BF-ES)?</h2>
       <p>Evalúa las <strong>5 grandes dimensiones de personalidad</strong> y sus <strong>30 facetas</strong> mediante 120 afirmaciones en español (adaptación abierta del inventario IPIP-NEO-120 con normas hispanohablantes en 15 países).</p>
 
@@ -1177,23 +1179,8 @@
           </div>
         </details>
       </div>
-
-      <footer class="bf-seo-foot">
-        <span><strong>BIVEC Open Lab</strong> · Licencia CC BY-SA 4.0 · Privacidad anónima</span>
-        <span style="display:flex;gap:0.9rem;flex-wrap:wrap;">
-          <a href="../">Inicio</a>
-          <a href="../big-five/">Guía 30 facetas</a>
-          <a href="../big-five/pdf/">PDF 120 ítems</a>
-          <a href="../big-five/calificar-spss-excel/">Excel y SPSS</a>
-          <a href="../evaluacion/">Tests</a>
-          <a href="../herramientas/">Calculadoras</a>
-          <a href="../tesis/">Para tesis</a>
-          <a href="./recursos">Manual y DOI</a>
-          <a href="../colaborar/">Colaborar</a>
-          <a href="../nosotros/">Nosotros</a>
-        </span>
-      </footer>
-    </div>
+      </div>
+    </details>
   </section>
 
   <!-- 2. UNA PREGUNTA POR PANTALLA -->
@@ -1717,7 +1704,7 @@ async function ensurePdfLibs(needViewer) {
 }
 async function ensureBatteryZipLib() {
   if (!window.BivecBatteryZip) {
-    await loadScriptOnce("../shared/bivec-battery-zip.js?v=20261221s0");
+    await loadScriptOnce("../shared/bivec-battery-zip.js?v=20261223v5");
   }
 }
 async function ensureExcelLib() {
@@ -1745,14 +1732,14 @@ function fmtDateTime(unixSec) {
 }
 
 const DIRECT_MODE = URL_PARAMS.get("directo") === "1";
-const QUIZ_STORE = STUDY_CODE ? sessionStorage : localStorage;
+const QUIZ_STORE = localStorage;
+const K_TTL_TS = STUDY_CODE ? `bfes_ttl_${STUDY_CODE}` : "";
 let STUDY_META = { found: false, title: STUDY_CODE, institution: "", purpose: "tesis", show_results: false, is_open: true };
 const K_DONE = STUDY_CODE ? `bfes_done_${STUDY_CODE}` : "";
 let SAVED_DONE = null;
 if (K_DONE) {
-  // Shared-PC privacy: purge any legacy persistent localStorage copy for invited studies and keep only sessionStorage
   try { localStorage.removeItem(K_DONE); } catch(e) {}
-  try { SAVED_DONE = JSON.parse(QUIZ_STORE.getItem(K_DONE) || "null"); } catch(e) {}
+  try { SAVED_DONE = JSON.parse(sessionStorage.getItem(K_DONE) || "null"); } catch(e) {}
 }
 
 let PANEL_KEY = "";
@@ -1937,6 +1924,17 @@ function syncBfHfConsent() {
   }, { passive: true });
 })();
 fetch(`${API_BASE}/api/geo`).then(r => r.ok ? r.json() : null).then(d => {
+  let savedJur = "";
+  try { savedJur = (localStorage.getItem("bivec:jurisdiction") || "").trim().toUpperCase(); } catch(e) {}
+  if (savedJur && /^[A-Z]{2}$/.test(savedJur)) {
+    bfGeoCountry = savedJur;
+    const cs0 = document.getElementById("fCountry");
+    if (cs0 && !bfCountryTouched && cs0.querySelector(`option[value="${savedJur}"]`)) {
+      cs0.value = savedJur;
+      bfCountrySource = "saved_pref";
+      return;
+    }
+  }
   if (d && d.country_iso && /^[A-Z]{2}$/.test(d.country_iso)) {
     bfGeoCountry = d.country_iso;
     const cs = document.getElementById("fCountry");
@@ -2048,9 +2046,13 @@ let submissionId = "";
 let isCreatingStudy = false;
 
 try {
-  if (STUDY_CODE) {
-    // Shared-PC safety: remove any legacy localStorage items from earlier visits
-    try { localStorage.removeItem(K_ANS); localStorage.removeItem(K_RTS); localStorage.removeItem(K_SEC); localStorage.removeItem(K_SUB); } catch(_) {}
+  if (STUDY_CODE && K_TTL_TS) {
+    const savedAt = parseInt(localStorage.getItem(K_TTL_TS) || "0", 10) || 0;
+    if (savedAt && (Date.now() - savedAt) > 86400000) {
+      try { localStorage.removeItem(K_ANS); localStorage.removeItem(K_RTS); localStorage.removeItem(K_SEC); localStorage.removeItem(K_PD); localStorage.removeItem(K_SUB); localStorage.removeItem(K_TTL_TS); } catch(_) {}
+    } else if (savedAt) {
+      try { localStorage.setItem(K_TTL_TS, String(Date.now())); } catch(_) {}
+    }
   }
   const s = JSON.parse(QUIZ_STORE.getItem(K_ANS) || "null");
   if (Array.isArray(s) && s.length === 120) answers = s;
@@ -2171,8 +2173,19 @@ window.addEventListener("popstate", (ev) => {
       goBack();
       try { history.pushState({ bfesQuiz: true }, ""); } catch(e) {}
     } else {
-      pauseQuiz();
+      pauseQuiz(true);
     }
+    return;
+  }
+  if (document.getElementById("view-finish")?.style.display === "block") {
+    idx = 119;
+    show("view-quiz");
+    renderQuestion();
+    return;
+  }
+  if (document.getElementById("view-report")?.style.display === "block" && viewingFromPanel && PANEL_CODE) {
+    viewingFromPanel = false;
+    show("view-panel");
   }
 });
 
@@ -2577,8 +2590,14 @@ function clearQuizTimers() {
   if (qt) qt.classList.remove("fading");
 }
 
-function pauseQuiz() {
-  quizHistoryPushed = false;
+function pauseQuiz(fromPopState) {
+  if (quizHistoryPushed) {
+    quizHistoryPushed = false;
+    if (!fromPopState && history.state && history.state.bfesQuiz) {
+      bfOverlayHistIgnore = true;
+      try { history.back(); } catch(e) { bfOverlayHistIgnore = false; }
+    }
+  }
   clearQuizTimers();
   saveClock(); syncStartUI(); show("view-start");
 }
@@ -3558,6 +3577,10 @@ function buildBatteryNextUrl(labelTxt) {
     const dirVoc = (typeof DIRECT_MODE !== "undefined" && DIRECT_MODE) ? "&directo=1" : "";
     return `../test-orientacion-vocacional/?estudio=${encodeURIComponent(nextCode)}${pidParam}${dirVoc}`;
   }
+  if (nextInst === "cbi-19-es-1.0") {
+    const dirCbi = (typeof DIRECT_MODE !== "undefined" && DIRECT_MODE) ? "&directo=1" : "";
+    return `../test-burnout-cbi/?estudio=${encodeURIComponent(nextCode)}${pidParam}${dirCbi}`;
+  }
   const modeMap = {
     "phq9-es-1.0": "phq9",
     "gad7-es-1.0": "gad7",
@@ -3663,8 +3686,8 @@ async function finishAssessment(useStd) {
     };
     SAVED_DONE = doneObj;
     try {
-      if (K_DONE) QUIZ_STORE.setItem(K_DONE, JSON.stringify(doneObj));
-      QUIZ_STORE.removeItem(K_ANS); QUIZ_STORE.removeItem(K_SEC); QUIZ_STORE.removeItem(K_RTS); QUIZ_STORE.removeItem(K_PD);
+      if (K_DONE) { try { sessionStorage.setItem(K_DONE, JSON.stringify(doneObj)); } catch(e) {} }
+      QUIZ_STORE.removeItem(K_ANS); QUIZ_STORE.removeItem(K_SEC); QUIZ_STORE.removeItem(K_RTS); QUIZ_STORE.removeItem(K_PD); if (K_TTL_TS) QUIZ_STORE.removeItem(K_TTL_TS);
     } catch(e) {}
     renderThanksReceipt(doneObj);
     return;
@@ -3758,8 +3781,8 @@ async function submitProtocolToDB(normKey, label, useStd) {
         };
         SAVED_DONE = doneObj;
         try {
-          QUIZ_STORE.setItem(K_DONE, JSON.stringify(doneObj));
-          QUIZ_STORE.removeItem(K_ANS); QUIZ_STORE.removeItem(K_SEC); QUIZ_STORE.removeItem(K_RTS); QUIZ_STORE.removeItem(K_PD);
+          try { sessionStorage.setItem(K_DONE, JSON.stringify(doneObj)); } catch(e) {}
+          QUIZ_STORE.removeItem(K_ANS); QUIZ_STORE.removeItem(K_SEC); QUIZ_STORE.removeItem(K_RTS); QUIZ_STORE.removeItem(K_PD); if (K_TTL_TS) QUIZ_STORE.removeItem(K_TTL_TS);
         } catch(e) {}
       }
     }
@@ -6609,6 +6632,6 @@ if (PANEL_CODE) {
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
 </button>
 <script>(function(){var t=document.getElementById("bivecTopBtn");if(!t)return;function u(){t.classList.toggle("show",window.scrollY > 420 && !(document.getElementById("view-quiz") && document.getElementById("view-quiz").style.display === "block"));}window.addEventListener("scroll",u,{passive:true});})();</script>
-<script src="../shared/bivec-download.js?v=20261217p1" defer></script>
+<script src="../shared/bivec-download.js?v=20261223v5" defer></script>
 </body>
 </html>

@@ -209,7 +209,9 @@
     "phq9-es-1.0": "Cuestionario de Salud del Paciente: Depresión (PHQ-9)",
     "gad7-es-1.0": "Escala de Trastorno de Ansiedad Generalizada (GAD-7)",
     "phq8-gad7-es-1.0": "Tamizaje Poblacional de Depresión y Ansiedad (PHQ-8 + GAD-7)",
-    "onet-mini-ip-es-1.0": "Perfil de Intereses Vocacionales de Holland en Español (O*NET® Mini-IP · 30 ítems)"
+    "onet-mini-ip-es-1.0": "Perfil de Intereses Vocacionales de Holland en Español (O*NET® Mini-IP · 30 ítems)",
+    "bivec-ip30-beta-2.0": "Banco Exploratorio de Intereses Vocacionales (BIVEC-IP-30 v2.0-beta · Fase de calibración)",
+    "cbi-19-es-1.0": "Cuestionario de Burnout de Copenhague en Español (CBI-19 · Desgaste Personal, Laboral y por Clientes)"
   };
 
   const SHORT_INST_NAMES = {
@@ -218,7 +220,9 @@
     "phq9-es-1.0": "PHQ-9 (Depresión)",
     "gad7-es-1.0": "GAD-7 (Ansiedad)",
     "phq8-gad7-es-1.0": "PHQ-8 + GAD-7 (Poblacional)",
-    "onet-mini-ip-es-1.0": "Orientación Vocacional (Holland · 30 ítems)"
+    "onet-mini-ip-es-1.0": "Orientación Vocacional (Holland · 30 ítems)",
+    "bivec-ip30-beta-2.0": "Vocacional BIVEC-IP-30 (Beta)",
+    "cbi-19-es-1.0": "Burnout Laboral (CBI-19 · 19 ítems)"
   };
 
   const SWISS = {
@@ -760,7 +764,7 @@
     try {
       await new Promise((resolve, reject) => {
         const s = document.createElement("script");
-        s.src = "/shared/bivec-docx-apa7.js?v=20261220v2";
+        s.src = "/shared/bivec-docx-apa7.js?v=20261223v5";
         s.onload = resolve;
         s.onerror = reject;
         document.head.appendChild(s);
@@ -1492,7 +1496,9 @@
       "phq8-gad7-es-1.0": "PHQ-8 + GAD-7",
       "phq9-es-1.0": "PHQ-9 (Depresión)",
       "gad7-es-1.0": "GAD-7 (Ansiedad)",
-      "onet-mini-ip-es-1.0": "Vocacional (Holland)"
+      "onet-mini-ip-es-1.0": "Vocacional (Holland)",
+      "bivec-ip30-beta-2.0": "Vocacional (Beta)",
+      "cbi-19-es-1.0": "Burnout (CBI-19)"
     };
     const ledgerCols = m.bat ? [
       ["PROTOCOLOS ETAPA 1", String(m.isStage2 ? m.bat.partner_total_n : m.totalN), LEDGER_INST[m.isStage2 ? m.partnerInstId : m.instId] || "Parte 1", false],

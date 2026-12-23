@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Instrumentos y Calculadoras para Tesis y TFG | BIVEC Open Lab</title>
-  <meta name="description" content="Tests validados en español (Big Five BF-ES, PHQ-9 y GAD-7) para tesis, TFG, TFM y trabajos de grado en Psicología, Salud, Educación y RR.HH., con citas APA 7 y salida limpia a SPSS, R y Jamovi." />
+  <meta name="description" content="Tests validados en español (Big Five BF-ES, PHQ-9/GAD-7, Orientación Vocacional Holland y Burnout CBI-19) y 17 calculadoras APA 7 gratis para tesis, TFG, TFM y trabajos de grado." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://somosbivec.com/tesis/" />
   <link rel="alternate" hreflang="es" href="https://somosbivec.com/tesis/" />
@@ -68,10 +68,10 @@
       "@id": "https://somosbivec.com/tesis/#webpage",
       "url": "https://somosbivec.com/tesis/",
       "name": "Instrumentos y Calculadoras Gratis para Tesis y TFG (APA 7 y SPSS) | BIVEC Open Lab",
-      "description": "Tests validados en español para tesis, TFG, TFM y trabajos de grado en Psicología, Salud, Educación y RR.HH., con generador de metodología APA 7 y acceso a 8 calculadoras gratuitas.",
+      "description": "Tests validados en español para tesis, TFG, TFM y trabajos de grado en Psicología, Salud, Educación y RR.HH., con generador de metodología APA 7 y acceso a 17 calculadoras gratuitas.",
       "inLanguage": "es",
       "datePublished": "2026-12-14",
-      "dateModified": "2026-12-20",
+      "dateModified": "2026-12-22",
       "author": {
         "@id": "https://somosbivec.com/nosotros/#person"
       },
@@ -311,8 +311,8 @@
     }
   </style>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261222u2" />
-  <script src="/shared/bivec-chrome.js?v=20261222u2" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v5" />
+  <script src="/shared/bivec-chrome.js?v=20261223v5" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body>
@@ -330,7 +330,7 @@
         <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTests">Tests <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
         <div id="bvcDdTests" class="bvc-dd bvc-dd-wide" role="region" aria-label="Tests y documentación">
           <div class="bvc-dd-col">
-            <div class="bvc-dd-label">Tests validados</div>
+            <div class="bvc-dd-label">4 tests validados</div>
             <a class="bvc-dd-a" href="/evaluacion/">
               <strong>Ver catálogo completo</strong>
               <span>Comparativa, modalidades y acceso directo</span>
@@ -347,17 +347,21 @@
               <strong>Orientación Vocacional (Holland)</strong>
               <span>30 ítems O*NET · 22 países · Word con gráficos</span>
             </a>
+            <a class="bvc-dd-a" href="/burnout-laboral/">
+              <strong>Burnout Laboral (CBI-19)</strong>
+              <span>Alternativa abierta al Maslach MBI · Suite B2B</span>
+            </a>
             <a class="bvc-dd-a" href="/phq-9/">
-              <strong>Test PHQ-9 (Depresión)</strong>
+              <strong>Solo PHQ-9 (Depresión)</strong>
               <span>9 ítems · baremos en español</span>
             </a>
             <a class="bvc-dd-a" href="/gad-7/">
-              <strong>Test GAD-7 (Ansiedad)</strong>
+              <strong>Solo GAD-7 (Ansiedad)</strong>
               <span>7 ítems · severidad y seguimiento</span>
             </a>
           </div>
           <div class="bvc-dd-col">
-            <div class="bvc-dd-label">Manuales y API</div>
+            <div class="bvc-dd-label">Manuales, REGEMA y API</div>
             <a class="bvc-dd-a" href="/test-big-five-es/recursos">
               <strong>Manual y recursos Big Five</strong>
               <span>PDF, baremos, Excel, SPSS, R y Python</span>
@@ -369,6 +373,14 @@
             <a class="bvc-dd-a" href="/test-orientacion-vocacional/recursos">
               <strong>Manual y recursos Vocacional</strong>
               <span>PDF, Excel sin macros, Word editable y SPSS</span>
+            </a>
+            <a class="bvc-dd-a" href="/test-burnout-cbi/recursos">
+              <strong>Manual y recursos Burnout CBI-19</strong>
+              <span>15 archivos: PDF, Excel, SPSS, R, Python, n8n</span>
+            </a>
+            <a class="bvc-dd-a" href="/burnout-laboral/meta-analisis-regema/">
+              <strong>Meta-análisis REGEMA v1.5 (PRISMA)</strong>
+              <span>22 informes hispanohablantes · CSV y código R</span>
             </a>
             <a class="bvc-dd-a" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">
               <strong>API REST y Remote MCP ↗</strong>
@@ -384,21 +396,26 @@
 
       <div class="bvc-nav-item" data-dd="herramientas">
         <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTools">Herramientas <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-        <div id="bvcDdTools" class="bvc-dd bvc-dd-wide" role="region" aria-label="Herramientas gratuitas">
+        <div id="bvcDdTools" class="bvc-dd bvc-dd-wide" role="region" aria-label="17 calculadoras gratuitas">
           <div class="bvc-dd-col">
-            <div class="bvc-dd-label">Calculadoras APA 7 gratis</div>
-            <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach, Omega y KR-20</strong><span>Fiabilidad + detección de ítems inversos</span></a>
-            <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/"><strong>Tamaño muestral (Cochran)</strong><span>Población finita/infinita + párrafo APA 7</span></a>
+            <div class="bvc-dd-label">Fiabilidad y validez APA 7</div>
+            <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega (ω)</strong><span>Fiabilidad + detección de ítems inversos</span></a>
+            <a class="bvc-dd-a" href="/herramientas/calculadora-kr20/"><strong>Calculadora KR-20 y KR-21</strong><span>Fiabilidad para ítems dicotómicos (0/1)</span></a>
+            <a class="bvc-dd-a" href="/herramientas/ave-fiabilidad-compuesta/"><strong>AVE y Fiabilidad Compuesta (CR)</strong><span>Validez convergente AFC y Fornell-Larcker</span></a>
             <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken (IC 95 %)</strong><span>Validez por juicio de expertos + Word</span></a>
-            <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk / K-S)</strong><span>Semáforo paramétrica vs. no paramétrica</span></a>
+            <a class="bvc-dd-a" href="/herramientas/indice-de-lawshe-cvr/"><strong>Índice de Lawshe (CVR y Tristán)</strong><span>Validez de contenido esencial + CVI global</span></a>
+            <a class="bvc-dd-a" href="/herramientas/kappa-cohen-fleiss/"><strong>Kappa de Cohen y Fleiss</strong><span>Acuerdo interjueces (simple y ponderado)</span></a>
+            <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/"><strong>Tamaño muestral (Cochran)</strong><span>Población finita/infinita + párrafo APA 7</span></a>
           </div>
           <div class="bvc-dd-col">
-            <div class="bvc-dd-label">Análisis, ética y verificación</div>
-            <a class="bvc-dd-a" href="/herramientas/contraste-hipotesis-apa7/"><strong>Contraste de hipótesis APA 7</strong><span>Spearman, Pearson, Chi², Mann-Whitney, Wilcoxon</span></a>
-            <a class="bvc-dd-a" href="/herramientas/generador-baremos-percentiles/"><strong>Generador de baremos y percentiles</strong><span>Terciles, estanones, puntos T y tabla Word</span></a>
-            <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado (22 países)</strong><span>Editable .docx y PDF según normativa local</span></a>
-            <a class="bvc-dd-a" href="/herramientas/calculadora-rci-cambio-clinico/"><strong>Cambio clínico fiable (RCI / ICF)</strong><span>Seguimiento T1 → T2 en consulta clínica</span></a>
-            <a class="bvc-dd-a" href="/herramientas/"><strong>Ver todas las herramientas →</strong><span>8 calculadoras + auditor Excel + verificador</span></a>
+            <div class="bvc-dd-label">Pruebas, efecto, baremos y ética</div>
+            <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk / K-S)</strong><span>Semáforo paramétrica vs. no paramétrica</span></a>
+            <a class="bvc-dd-a" href="/herramientas/correlacion-spearman-apa7/"><strong>Correlación Spearman y Pearson</strong><span>Coeficiente, IC 95 % y tabla Word APA 7</span></a>
+            <a class="bvc-dd-a" href="/herramientas/u-de-mann-whitney-apa7/"><strong>U de Mann-Whitney y t de Welch</strong><span>Comparación de 2 grupos + tamaño del efecto</span></a>
+            <a class="bvc-dd-a" href="/herramientas/chi-cuadrado-apa7/"><strong>Chi-cuadrado, V de Cramér y Fisher</strong><span>Tablas de contingencia + Word APA 7</span></a>
+            <a class="bvc-dd-a" href="/herramientas/tamano-efecto-d-cohen/"><strong>d de Cohen, g de Hedges y Glass</strong><span>Tamaño del efecto estandarizado (IC 95 %)</span></a>
+            <a class="bvc-dd-a" href="/herramientas/generador-baremos-percentiles/"><strong>Baremos, percentiles y RCI / Ética</strong><span>Percentiles, consentimiento 22 países y RCI</span></a>
+            <a class="bvc-dd-a" href="/herramientas/"><strong>Ver las 17 calculadoras gratis →</strong><span>Todas las herramientas + auditor + verificador</span></a>
           </div>
         </div>
       </div>
@@ -431,29 +448,39 @@
 <div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
   <nav class="bvc-mob-list" aria-label="Navegación móvil">
     <details class="bvc-mob-acc">
-      <summary>Tests validados <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <summary>Tests validados (4) <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
       <div class="bvc-mob-acc-body">
         <a class="bvc-mob-a" href="/evaluacion/">Catálogo completo</a>
         <a class="bvc-mob-a" href="/big-five/">Test Big Five (BF-ES)</a>
         <a class="bvc-mob-a" href="/phq-gad/">Depresión y Ansiedad (PHQ-9 / GAD-7)</a>
         <a class="bvc-mob-a" href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
+        <a class="bvc-mob-a" href="/burnout-laboral/">Burnout Laboral (CBI-19)</a>
         <a class="bvc-mob-a" href="/phq-9/">Solo PHQ-9 (Depresión)</a>
         <a class="bvc-mob-a" href="/gad-7/">Solo GAD-7 (Ansiedad)</a>
       </div>
     </details>
 
     <details class="bvc-mob-acc">
-      <summary>Herramientas gratis <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <summary>17 calculadoras gratis <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
       <div class="bvc-mob-acc-body">
-        <a class="bvc-mob-a" href="/herramientas/">Ver las 8 calculadoras gratis</a>
-        <a class="bvc-mob-a" href="/herramientas/alfa-cronbach-omega/">Alfa de Cronbach, Omega y KR-20</a>
-        <a class="bvc-mob-a" href="/herramientas/tamano-muestral-tesis/">Tamaño de muestra (Cochran)</a>
+        <a class="bvc-mob-a" href="/herramientas/">Ver las 17 calculadoras APA 7</a>
+        <a class="bvc-mob-a" href="/herramientas/alfa-cronbach-omega/">Alfa de Cronbach y Omega (ω)</a>
+        <a class="bvc-mob-a" href="/herramientas/calculadora-kr20/">Calculadora KR-20 y KR-21</a>
+        <a class="bvc-mob-a" href="/herramientas/ave-fiabilidad-compuesta/">AVE y Fiabilidad Compuesta (CR)</a>
         <a class="bvc-mob-a" href="/herramientas/v-de-aiken/">V de Aiken (Juicio de expertos)</a>
+        <a class="bvc-mob-a" href="/herramientas/indice-de-lawshe-cvr/">Índice de Lawshe (CVR / Tristán)</a>
+        <a class="bvc-mob-a" href="/herramientas/kappa-cohen-fleiss/">Kappa de Cohen y Fleiss</a>
+        <a class="bvc-mob-a" href="/herramientas/tamano-muestral-tesis/">Tamaño de muestra (Cochran)</a>
         <a class="bvc-mob-a" href="/herramientas/prueba-normalidad-shapiro-wilk/">Normalidad (Shapiro-Wilk / K-S)</a>
-        <a class="bvc-mob-a" href="/herramientas/contraste-hipotesis-apa7/">Contraste de hipótesis APA 7</a>
+        <a class="bvc-mob-a" href="/herramientas/correlacion-spearman-apa7/">Correlación de Spearman y Pearson</a>
+        <a class="bvc-mob-a" href="/herramientas/u-de-mann-whitney-apa7/">U de Mann-Whitney y t de Welch</a>
+        <a class="bvc-mob-a" href="/herramientas/chi-cuadrado-apa7/">Chi-cuadrado, V de Cramér y Fisher</a>
+        <a class="bvc-mob-a" href="/herramientas/contraste-hipotesis-apa7/">Motor Contraste de Hipótesis APA 7</a>
+        <a class="bvc-mob-a" href="/herramientas/tamano-efecto-d-cohen/">Tamaño del efecto (d / g / Glass)</a>
+        <a class="bvc-mob-a" href="/herramientas/conversor-tamano-efecto/">Conversor de tamaños del efecto</a>
         <a class="bvc-mob-a" href="/herramientas/generador-baremos-percentiles/">Generador de baremos y percentiles</a>
         <a class="bvc-mob-a" href="/herramientas/consentimiento-informado-tesis/">Consentimiento informado (22 países)</a>
-        <a class="bvc-mob-a" href="/herramientas/calculadora-rci-cambio-clinico/">Cambio clínico fiable (RCI)</a>
+        <a class="bvc-mob-a" href="/herramientas/calculadora-rci-cambio-clinico/">Cambio clínico fiable (RCI / ICF)</a>
       </div>
     </details>
 
@@ -466,6 +493,8 @@
         <a class="bvc-mob-a" href="/test-big-five-es/recursos">Manual Big Five (PDF, Excel y SPSS)</a>
         <a class="bvc-mob-a" href="/test-phq-gad-es/recursos">Manual PHQ-9 / GAD-7 (PDF y R)</a>
         <a class="bvc-mob-a" href="/test-orientacion-vocacional/recursos">Manual Vocacional (PDF, Word y Excel)</a>
+        <a class="bvc-mob-a" href="/test-burnout-cbi/recursos">Manual Burnout CBI-19 (15 archivos)</a>
+        <a class="bvc-mob-a" href="/burnout-laboral/meta-analisis-regema/">Meta-análisis REGEMA v1.5 (PRISMA)</a>
         <a class="bvc-mob-a" href="/colaborar/">Auditar Excel y colaborar</a>
         <a class="bvc-mob-a" href="/v/">Verificador de constancias (QR)</a>
         <a class="bvc-mob-a" href="/impacto/">Impacto abierto</a>
@@ -486,9 +515,9 @@
   <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.45rem 0.7rem;font-size:0.78rem;color:#475569;margin:-0.25rem 0 1rem;">
     <span>Elaborado por <strong style="color:#0F172A;">Jaime Alexander Imbaquingo Castro</strong> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer" style="color:#142B47;font-weight:600;text-decoration:underline;text-underline-offset:2px;">ORCID 0009-0001-3526-946X</a> · BIVEC Open Lab)</span>
     <span aria-hidden="true">·</span>
-    <time datetime="2026-12-20">Actualizado: 20 dic 2026</time>
+    <time datetime="2026-12-22">Actualizado: 22 dic 2026</time>
   </div>
-  <p class="lead">Aplica <strong>tests validados abiertos</strong> (Big Five BF-ES, PHQ-9 / GAD-7 y Orientación Vocacional Holland O*NET) por enlace sin recopilar datos personales y descarga bases listas para <strong>SPSS, Jamovi, R y Python</strong>. ¿Tu tesis, TFG, TFM, tesina o trabajo de grado es de Enfermería, Medicina, Educación, Administración u otra carrera con tu propia encuesta? Usa nuestras <a href="../herramientas/" style="color:#142B47;font-weight:600;text-decoration:underline;text-underline-offset:2px;">8 calculadoras gratuitas en Word APA 7</a> y el <a href="../herramientas/consentimiento-informado-tesis/" style="color:#142B47;font-weight:600;text-decoration:underline;text-underline-offset:2px;">Generador de Consentimiento Informado (22 países)</a>.</p>
+  <p class="lead">Aplica <strong>4 tests validados abiertos</strong> (Big Five BF-ES, PHQ-9 / GAD-7, Orientación Vocacional Holland O*NET y Burnout Laboral CBI-19) por enlace sin recopilar datos personales y descarga bases listas para <strong>SPSS, Jamovi, R y Python</strong>. ¿Tu tesis, TFG, TFM, tesina o trabajo de grado es de Enfermería, Medicina, Educación, Administración u otra carrera con tu propia encuesta? Usa nuestras <a href="../herramientas/" style="color:#142B47;font-weight:600;text-decoration:underline;text-underline-offset:2px;">17 calculadoras gratuitas en Word APA 7</a> y el <a href="../herramientas/consentimiento-informado-tesis/" style="color:#142B47;font-weight:600;text-decoration:underline;text-underline-offset:2px;">Generador de Consentimiento Informado (22 países)</a>.</p>
   <div class="cta-row">
     <a class="btn" href="#matriz">Explorar matriz de instrumentos ↓</a>
     <a class="btn btn-soft" href="#generador-apa-ceish">Generador de Metodología APA 7 (60 s)</a>
@@ -578,10 +607,10 @@
               <div class="inst-m">13 o 19 ítems · 3 min · Bienestar laboral</div>
             </td>
             <td>Desgaste ocupacional en 3 subescalas independientes de 0 a 100 (Personal, Laboral y Clientes opcional; alternativa legal al Maslach MBI)</td>
-            <td>Cortes Borritz (≥ 50) / Creedy · Cohortes España (n = 377), Perú (n = 160) y Dinamarca (N = 1.914)</td>
+            <td>Cortes Borritz (≥ 50) / Creedy · Meta-análisis REGEMA v1.5 (22 informes en español, α = 0,87–0,91) y cohortes España, Perú y Dinamarca</td>
             <td>NFA/AMI Dinamarca uso abierto académico y comercial · CC BY 4.0 (Apto repositorio DSpace)</td>
-            <td><span class="fmt-txt">PDF A4 · Excel sin macros · SPSS · R · Python · n8n</span></td>
-            <td><div class="tbl-acts"><a class="tbl-a main" href="../test-burnout-cbi/">Aplicar / Grupo</a><a class="tbl-a" href="../test-burnout-cbi/recursos">Manual / SPSS</a><a class="tbl-a" href="../burnout-laboral/cbi-vs-maslach-mbi/">vs. Maslach</a></div></td>
+            <td><span class="fmt-txt">PDF A4 · Excel sin macros · SPSS · R (lavaan/metafor) · Python · n8n</span></td>
+            <td><div class="tbl-acts"><a class="tbl-a main" href="../test-burnout-cbi/">Aplicar / Grupo</a><a class="tbl-a" href="../test-burnout-cbi/recursos">Manual / SPSS</a><a class="tbl-a" href="../burnout-laboral/meta-analisis-regema/">REGEMA</a></div></td>
           </tr>
           <tr data-area="vocacional" data-status="active" data-q="orientación vocacional holland riasec o*net mini-ip-es perfil vocacional hexágono de holland (realista, investigador, artístico, social, emprendedor, convencional) vocacional orientacion profesional intereses holland riasec chaside kuder carrera educacion colegios adultos word docx pdf a4 · excel · spss · word con gráficos">
             <td>
@@ -613,7 +642,9 @@
             <option value="phq-gad">PHQ-9 + GAD-7 (Depresión y Ansiedad · 16 ítems + func.)</option>
             <option value="phq8-gad7">PHQ-8 + GAD-7 (Cribado poblacional sin Ítem 9 · 15 ítems)</option>
             <option value="vocacional">Orientación Vocacional (Holland · O*NET RIASEC · 30 o 60 ítems)</option>
+            <option value="burnout">Burnout Laboral (CBI-19 · BIVEC-MT-04 · 13 o 19 ítems)</option>
             <option value="bf-voc">Batería combinada Big Five + Orientación Vocacional (2 etapas)</option>
+            <option value="bf-cbi">Batería combinada Big Five + Burnout CBI-19 (2 etapas)</option>
             <option value="battery">Batería combinada BF-ES + PHQ-9/GAD-7 (2 etapas)</option>
           </select>
         </div>
@@ -822,10 +853,11 @@
 
       <div class="bvc-ftr-col">
         <h4>Tests</h4>
-        <a href="/evaluacion/">Catálogo de tests</a>
+        <a href="/evaluacion/">Catálogo de 4 tests</a>
         <a href="/big-five/">Big Five (BF-ES)</a>
         <a href="/phq-gad/">PHQ-9 y GAD-7</a>
         <a href="/orientacion-vocacional/">Orientación Vocacional</a>
+        <a href="/burnout-laboral/">Burnout Laboral (CBI-19)</a>
         <a href="/phq-9/">Test PHQ-9 (Depresión)</a>
         <a href="/gad-7/">Test GAD-7 (Ansiedad)</a>
       </div>
@@ -835,6 +867,8 @@
         <a href="/test-big-five-es/recursos">Manual Big Five (BF-ES)</a>
         <a href="/test-phq-gad-es/recursos">Manual PHQ-9 / GAD-7</a>
         <a href="/test-orientacion-vocacional/recursos">Manual Vocacional (Holland)</a>
+        <a href="/test-burnout-cbi/recursos">Manual Burnout CBI-19</a>
+        <a href="/burnout-laboral/meta-analisis-regema/">Meta-análisis REGEMA v1.5</a>
         <a href="/tesis/">Matriz para tesis</a>
         <a href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">API REST y MCP ↗</a>
         <a href="/llms.txt">Índice para IA (llms.txt)</a>
@@ -844,7 +878,7 @@
       <div class="bvc-ftr-col">
         <h4>Plataforma</h4>
         <a href="/app/">Mi cuenta</a>
-        <a href="/herramientas/">Herramientas gratis</a>
+        <a href="/herramientas/">17 calculadoras APA 7</a>
         <a href="/instituciones/#planes">Planes y capacidades</a>
         <a href="/colaborar/">Auditor Excel y colaborar</a>
         <a href="/impacto/">Impacto abierto</a>
@@ -873,7 +907,7 @@
 <button type="button" id="bivecTopBtn" class="bivec-top-btn" aria-label="Volver arriba" title="Volver arriba" onclick="window.scrollTo({top:0,behavior:'smooth'})">
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
 </button>
-<script src="../shared/bivec-consent-legal.js?v=20261221u7"></script>
+<script src="../shared/bivec-consent-legal.js?v=20261223v5"></script>
 <script>
 let _mxArea = "all";
 function setMxArea(a, btn) {
@@ -960,10 +994,35 @@ const GEN_INSTRUMENTS = {
     method: "Para la evaluación de intereses vocacionales se empleó el protocolo en español del O*NET Interest Profiler / Mini-IP basado en el modelo hexagonal RIASEC de seis áreas de Holland (1997; Realista, Investigador, Artístico, Social, Emprendedor y Convencional; Rounds et al., 2016), instrumentado bajo el protocolo técnico abierto BIVEC-MT-03 (Imbaquingo Castro, 2026) conforme a la O*NET Tools Developer License (USDOL/ETA). Cada participante calificó su interés ocupacional en escala Likert de 5 puntos (0 = me disgusta mucho a 4 = me gusta mucho), obteniendo puntuaciones estandarizadas de 0 a 20 por dimensión, código vocacional dominante de tres letras e indicadores estructurales del perfil (diferenciación y consistencia hexagonal).",
     refs: [
       "Holland, J. L. (1997). Making vocational choices: A theory of vocational personalities and work environments (3rd ed.). Psychological Assessment Resources.",
-      "Imbaquingo Castro, J. A. (2026). Protocolo Abierto de Orientación Vocacional e Intereses RIASEC (O*NET Mini-IP / 60-IP en Español) con Integración Big Five y Pasarela Ocupacional en 22 Países (Manual Técnico BIVEC-MT-03, Versión 1.0). BIVEC Open Lab. https://somosbivec.com/orientacion-vocacional/",
+      "Imbaquingo Castro, J. A. (2026). Protocolo Abierto de Orientación Vocacional e Intereses RIASEC (O*NET Mini-IP / 60-IP en Español) con Integración Big Five y Pasarela Ocupacional en 22 Países (Manual Técnico BIVEC-MT-03, Versión 2.0). BIVEC Open Lab. https://somosbivec.com/orientacion-vocacional/",
       "Rounds, J., Mazzeo, S. E., Smith, T. J., Hubert, L., Lewis, P., & Rivkin, D. (2016). Second generation Occupational Interest Profiles for the O*NET system: Summary. National Center for O*NET Development."
     ],
     risIds: ["holland1997", "rounds2016", "imbaquingo_voc"],
+    hasCrisisItem: false
+  },
+  "burnout": {
+    label: "Burnout Laboral (Copenhagen Burnout Inventory · CBI-19)",
+    method: "Para evaluar el desgaste ocupacional se aplicó el Copenhagen Burnout Inventory (CBI; Kristensen et al., 2005) en su adaptación española (Molinero Ruiz et al., 2013) instrumentada bajo el protocolo abierto BIVEC-MT-04 v2.0 (Imbaquingo Castro, 2026a). El instrumento consta de 19 reactivos distribuidos en tres subescalas independientes puntuadas en métrica 0 a 100 (Burnout Personal [PB, 6 ítems], Burnout Laboral [WB, 7 ítems con wb7 invertido] y Burnout Relacionado con Clientes/Usuarios [CB, 6 ítems opcionales], aplicando la regla de ≥ 50 % de ítems respondidos por subescala). La evidencia de generalización de fiabilidad en 22 informes hispanohablantes (Meta-análisis REGEMA v1.5; Imbaquingo Castro, 2026b) respalda coeficientes alfa combinados entre 0,87 y 0,91, y la plataforma ofrece libre uso académico y organizacional bajo licencia abierta NFA/AMI Dinamarca y CC BY 4.0.",
+    refs: [
+      "Imbaquingo Castro, J. A. (2026a). Test de Burnout Laboral en Español (Copenhagen Burnout Inventory · CBI-19): Manual Técnico, Paridad Determinista, Baremos Referenciales y Suite B2B (BIVEC-MT-04, Versión 2.0). BIVEC Open Lab. https://somosbivec.com/burnout-laboral/",
+      "Imbaquingo Castro, J. A. (2026b). Generalización de la Fiabilidad (REGEMA / PRISMA 2020) y Referencias Sectoriales del Copenhagen Burnout Inventory (CBI-19) en Población Hispanohablante: Síntesis de 22 Informes (BIVEC-WP-04, Versión 1.5). BIVEC Open Lab. https://somosbivec.com/burnout-laboral/meta-analisis-regema/",
+      "Kristensen, T. S., Borritz, M., Villadsen, E., & Christensen, K. B. (2005). The Copenhagen Burnout Inventory: A new tool for the assessment of burnout. Work & Stress, 19(3), 192–207. https://doi.org/10.1080/02678370500297720",
+      "Molinero Ruiz, E., Basart Gómez-Quintero, H., & Moncada Lluis, S. (2013). Validation of the Copenhagen Burnout Inventory to assess professional burnout in Spain. Revista Española de Salud Pública, 87(2), 165–179. https://doi.org/10.4321/S1135-57272013000200006"
+    ],
+    risIds: ["kristensen2005", "molinero2013", "imbaquingo_cbi", "imbaquingo_regema"],
+    hasCrisisItem: false
+  },
+  "bf-cbi": {
+    label: "Batería combinada Big Five + Burnout CBI-19 (2 etapas)",
+    method: "Se aplicó una batería psicométrica secuencial en dos etapas vinculadas por código de sesión anónimo (0 PII) en BIVEC Open Lab: (1) evaluación de personalidad mediante el inventario BF-ES / IPIP-NEO-120 de 120 reactivos en 5 macrodominios y 30 facetas (Johnson, 2014; Imbaquingo Castro, 2026b) y (2) evaluación del desgaste ocupacional mediante el Copenhagen Burnout Inventory (CBI-19; Kristensen et al., 2005; Molinero Ruiz et al., 2013; Imbaquingo Castro, 2026c) en escala 0 a 100 para Burnout Personal, Laboral y de Clientes. El diseño secuencial permitió cruzar los perfiles de personalidad con el riesgo de desgaste ocupacional sin recopilar datos identificables.",
+    refs: [
+      "Imbaquingo Castro, J. A. (2026b). Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (Versión 1.3.0). BIVEC Open Lab / Zenodo. https://doi.org/10.5281/zenodo.25072172",
+      "Imbaquingo Castro, J. A. (2026c). Test de Burnout Laboral en Español (CBI-19): Manual Técnico BIVEC-MT-04 (Versión 2.0). BIVEC Open Lab. https://somosbivec.com/burnout-laboral/",
+      "Johnson, J. A. (2014). Measuring thirty facets of the Five Factor Model with a 120-item public domain inventory: Development of the IPIP-NEO-120. Journal of Research in Personality, 51, 78–89. https://doi.org/10.1016/j.jrp.2014.05.003",
+      "Kristensen, T. S., Borritz, M., Villadsen, E., & Christensen, K. B. (2005). The Copenhagen Burnout Inventory: A new tool for the assessment of burnout. Work & Stress, 19(3), 192–207. https://doi.org/10.1080/02678370500297720",
+      "Molinero Ruiz, E., Basart Gómez-Quintero, H., & Moncada Lluis, S. (2013). Validation of the Copenhagen Burnout Inventory to assess professional burnout in Spain. Revista Española de Salud Pública, 87(2), 165–179. https://doi.org/10.4321/S1135-57272013000200006"
+    ],
+    risIds: ["johnson2014", "imbaquingo_bf", "kristensen2005", "molinero2013", "imbaquingo_cbi"],
     hasCrisisItem: false
   },
   "bf-voc": {
@@ -1010,7 +1069,11 @@ const GEN_RIS_MAP = {
   wu2020: ["TY  - JOUR", "AU  - Wu, Yin", "AU  - Levis, Brooke", "AU  - Riehm, Kira E.", "AU  - Thombs, Brett D.", "PY  - 2020", "TI  - Equivalency of the diagnostic accuracy of the PHQ-8 and PHQ-9: A systematic review and individual participant data meta-analysis", "T2  - Psychological Medicine", "VL  - 50", "IS  - 8", "SP  - 1368", "EP  - 1380", "DO  - 10.1017/S0033291719001314", "ER  - "],
   holland1997: ["TY  - BOOK", "AU  - Holland, John L.", "PY  - 1997", "TI  - Making vocational choices: A theory of vocational personalities and work environments", "ET  - 3", "PB  - Psychological Assessment Resources", "ER  - "],
   rounds2016: ["TY  - RPRT", "AU  - Rounds, James", "AU  - Mazzeo, Suzanne E.", "AU  - Smith, T. J.", "AU  - Hubert, Lawrence", "AU  - Lewis, Phil", "AU  - Rivkin, David", "PY  - 2016", "TI  - Second generation Occupational Interest Profiles for the O*NET system: Summary", "PB  - National Center for O*NET Development", "ER  - "],
-  imbaquingo_voc: ["TY  - RPRT", "AU  - Imbaquingo Castro, Jaime Alexander", "PY  - 2026", "TI  - Protocolo Abierto de Orientacion Vocacional e Intereses RIASEC (O*NET Mini-IP / 60-IP en Espanol) con Integracion Big Five y Pasarela Ocupacional en 22 Paises (BIVEC-MT-03 v1.0)", "ET  - 1.0", "PB  - BIVEC Open Lab", "UR  - https://somosbivec.com/orientacion-vocacional/", "LA  - es", "ER  - "]
+  imbaquingo_voc: ["TY  - RPRT", "AU  - Imbaquingo Castro, Jaime Alexander", "PY  - 2026", "TI  - Protocolo Abierto de Orientacion Vocacional e Intereses RIASEC (O*NET Mini-IP / 60-IP en Espanol) con Integracion Big Five y Pasarela Ocupacional en 22 Paises (BIVEC-MT-03 v2.0)", "ET  - 2.0", "PB  - BIVEC Open Lab", "UR  - https://somosbivec.com/orientacion-vocacional/", "LA  - es", "ER  - "],
+  kristensen2005: ["TY  - JOUR", "AU  - Kristensen, Tage S.", "AU  - Borritz, Marianne", "AU  - Villadsen, Ebbe", "AU  - Christensen, Karl Bang", "PY  - 2005", "TI  - The Copenhagen Burnout Inventory: A new tool for the assessment of burnout", "T2  - Work & Stress", "VL  - 19", "IS  - 3", "SP  - 192", "EP  - 207", "DO  - 10.1080/02678370500297720", "ER  - "],
+  molinero2013: ["TY  - JOUR", "AU  - Molinero Ruiz, Emilia", "AU  - Basart Gomez-Quintero, Helena", "AU  - Moncada Lluis, Salvador", "PY  - 2013", "TI  - Validation of the Copenhagen Burnout Inventory to assess professional burnout in Spain", "T2  - Revista Espanola de Salud Publica", "VL  - 87", "IS  - 2", "SP  - 165", "EP  - 179", "DO  - 10.4321/S1135-57272013000200006", "ER  - "],
+  imbaquingo_cbi: ["TY  - RPRT", "AU  - Imbaquingo Castro, Jaime Alexander", "PY  - 2026", "TI  - Test de Burnout Laboral en Espanol (Copenhagen Burnout Inventory CBI-19): Manual Tecnico, Paridad Determinista y Suite B2B (BIVEC-MT-04 v2.0)", "ET  - 2.0", "PB  - BIVEC Open Lab", "UR  - https://somosbivec.com/burnout-laboral/", "LA  - es", "ER  - "],
+  imbaquingo_regema: ["TY  - RPRT", "AU  - Imbaquingo Castro, Jaime Alexander", "PY  - 2026", "TI  - Generalizacion de la Fiabilidad (REGEMA / PRISMA 2020) y Referencias Sectoriales del Copenhagen Burnout Inventory (CBI-19) en Poblacion Hispanohablante: Sintesis de 22 Informes (BIVEC-WP-04 v1.5)", "ET  - 1.5", "PB  - BIVEC Open Lab", "UR  - https://somosbivec.com/burnout-laboral/meta-analisis-regema/", "LA  - es", "ER  - "]
 };
 
 const GEN_BIB_MAP = {
@@ -1025,7 +1088,11 @@ const GEN_BIB_MAP = {
   wu2020: "@article{wu2020phq8,\n  author  = {Wu, Yin and Levis, Brooke and Riehm, Kira E. and Thombs, Brett D.},\n  title   = {Equivalency of the diagnostic accuracy of the {PHQ-8} and {PHQ-9}: A systematic review and individual participant data meta-analysis},\n  journal = {Psychological Medicine},\n  year    = {2020},\n  volume  = {50},\n  number  = {8},\n  pages   = {1368--1380},\n  doi     = {10.1017/S0033291719001314}\n}",
   holland1997: "@book{holland1997vocational,\n  author    = {Holland, John L.},\n  title     = {Making vocational choices: A theory of vocational personalities and work environments},\n  edition   = {3rd},\n  publisher = {Psychological Assessment Resources},\n  year      = {1997}\n}",
   rounds2016: "@techreport{rounds2016onet,\n  author      = {Rounds, James and Mazzeo, Suzanne E. and Smith, T. J. and Hubert, Lawrence and Lewis, Phil and Rivkin, David},\n  title       = {Second generation {Occupational Interest Profiles} for the {O*NET} system: Summary},\n  institution = {National Center for O*NET Development},\n  year        = {2016}\n}",
-  imbaquingo_voc: "@manual{imbaquingo2026vocacional,\n  author       = {{Imbaquingo Castro}, Jaime Alexander},\n  title        = {Protocolo Abierto de Orientaci{\\'o}n Vocacional e Intereses {RIASEC} ({O*NET Mini-IP} / {60-IP} en Espa{\\~n}ol) con Integraci{\\'o}n {Big Five} ({BIVEC-MT-03} v1.0)},\n  organization = {BIVEC Open Lab},\n  year         = {2026},\n  url          = {https://somosbivec.com/orientacion-vocacional/}\n}"
+  imbaquingo_voc: "@manual{imbaquingo2026vocacional,\n  author       = {{Imbaquingo Castro}, Jaime Alexander},\n  title        = {Protocolo Abierto de Orientaci{\\'o}n Vocacional e Intereses {RIASEC} ({O*NET Mini-IP} / {60-IP} en Espa{\\~n}ol) con Integraci{\\'o}n {Big Five} ({BIVEC-MT-03} v2.0)},\n  organization = {BIVEC Open Lab},\n  year         = {2026},\n  url          = {https://somosbivec.com/orientacion-vocacional/}\n}",
+  kristensen2005: "@article{kristensen2005cbi,\n  author  = {Kristensen, Tage S. and Borritz, Marianne and Villadsen, Ebbe and Christensen, Karl Bang},\n  title   = {The {Copenhagen Burnout Inventory}: A new tool for the assessment of burnout},\n  journal = {Work \\& Stress},\n  year    = {2005},\n  volume  = {19},\n  number  = {3},\n  pages   = {192--207},\n  doi     = {10.1080/02678370500297720}\n}",
+  molinero2013: "@article{molinero2013cbi,\n  author  = {{Molinero Ruiz}, Emilia and {Basart G{\\'o}mez-Quintero}, Helena and {Moncada Lluis}, Salvador},\n  title   = {Validation of the {Copenhagen Burnout Inventory} to assess professional burnout in {Spain}},\n  journal = {Revista Espa{\\~n}ola de Salud P{\\'u}blica},\n  year    = {2013},\n  volume  = {87},\n  number  = {2},\n  pages   = {165--179},\n  doi     = {10.4321/S1135-57272013000200006}\n}",
+  imbaquingo_cbi: "@manual{imbaquingo2026cbi19,\n  author       = {{Imbaquingo Castro}, Jaime Alexander},\n  title        = {Test de Burnout Laboral en Espa{\\~n}ol ({Copenhagen Burnout Inventory} {CBI-19}): Manual T{\\'e}cnico ({BIVEC-MT-04} v2.0)},\n  organization = {BIVEC Open Lab},\n  year         = {2026},\n  url          = {https://somosbivec.com/burnout-laboral/}\n}",
+  imbaquingo_regema: "@techreport{imbaquingo2026regema,\n  author      = {{Imbaquingo Castro}, Jaime Alexander},\n  title       = {Generalizaci{\\'o}n de la Fiabilidad ({REGEMA} / {PRISMA 2020}) y Referencias Sectoriales del {Copenhagen Burnout Inventory (CBI-19)} en Poblaci{\\'o}n Hispanohablante ({BIVEC-WP-04} v1.5)},\n  institution = {BIVEC Open Lab},\n  year        = {2026},\n  url         = {https://somosbivec.com/burnout-laboral/meta-analisis-regema/}\n}"
 };
 
 let _genTab = "apa";

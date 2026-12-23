@@ -260,6 +260,7 @@
   }
 
   function getOpenAnsKey() {
+    if (STUDY_CODE) return OPEN_ANS_KEY + "_study_" + STUDY_CODE;
     return OPEN_ANS_KEY + (state.itemMode === "bivec_beta" ? "_beta" : "");
   }
 
@@ -302,18 +303,33 @@
   }
 
   function loadOpenProgress() {
-    if (STUDY_CODE || PANEL_CODE) return;
+    if (PANEL_CODE) return;
     try {
-      var saved = JSON.parse(localStorage.getItem(getOpenAnsKey()) || "null");
-      if (Array.isArray(saved) && saved.length === 30) {
-        state.answers = saved.map(function (v) { return (v >= 0 && v <= 4) ? Number(v) : null; });
+      var raw = JSON.parse(localStorage.getItem(getOpenAnsKey()) || "null");
+      if (STUDY_CODE) {
+        if (raw && raw.ts && (Date.now() - Number(raw.ts)) < 86400000 && Array.isArray(raw.answers) && raw.answers.length === 30) {
+          state.answers = raw.answers.map(function (v) { return (v >= 0 && v <= 4) ? Number(v) : null; });
+          if (raw.subId) state.submissionId = String(raw.subId);
+        } else if (raw && raw.ts && (Date.now() - Number(raw.ts)) >= 86400000) {
+          localStorage.removeItem(getOpenAnsKey());
+        }
+        return;
+      }
+      if (Array.isArray(raw) && raw.length === 30) {
+        state.answers = raw.map(function (v) { return (v >= 0 && v <= 4) ? Number(v) : null; });
       }
     } catch (e) {}
   }
 
   function saveOpenProgress() {
-    if (STUDY_CODE || PANEL_CODE) return;
-    try { localStorage.setItem(getOpenAnsKey(), JSON.stringify(state.answers)); } catch (e) {}
+    if (PANEL_CODE) return;
+    try {
+      if (STUDY_CODE) {
+        localStorage.setItem(getOpenAnsKey(), JSON.stringify({ answers: state.answers, subId: state.submissionId, ts: Date.now() }));
+      } else {
+        localStorage.setItem(getOpenAnsKey(), JSON.stringify(state.answers));
+      }
+    } catch (e) {}
   }
 
   function countAnswered() {
@@ -429,6 +445,11 @@
     state.groupPurpose = btn.getAttribute("data-val") || "educacion";
   }
 
+  var vocQuizHistPushed = false;
+  var vocReportHistPushed = false;
+  var vocModalHistPushed = false;
+  var vocHistIgn = false;
+
   function startQuiz() {
     if (!state.ipData) return;
     if (!getActiveItems().length) {
@@ -448,12 +469,23 @@
     if (!state.startedAt) state.startedAt = Date.now();
     var firstNull = state.answers.findIndex(function (v) { return v === null; });
     state.curIdx = firstNull >= 0 ? firstNull : 0;
+    if (!vocQuizHistPushed) {
+      try { history.pushState({ bvcVocQuiz: 1 }, ""); vocQuizHistPushed = true; } catch (e) {}
+    }
     showView("view-quiz");
     renderCurrentQuestion();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  function pauseQuiz() {
+  function pauseQuiz(fromPopState) {
+    saveOpenProgress();
+    if (vocQuizHistPushed) {
+      vocQuizHistPushed = false;
+      if (!fromPopState && history.state && history.state.bvcVocQuiz) {
+        vocHistIgn = true;
+        try { history.back(); } catch (e) { vocHistIgn = false; }
+      }
+    }
     showView("view-start");
     syncStartScreenState();
   }
@@ -1436,6 +1468,10 @@
       if (DIRECT_MODE) q.push("directo=1");
       return "/test-big-five-es/?" + q.join("&");
     }
+    if (nextInst === "cbi-19-es-1.0") {
+      if (DIRECT_MODE) q.push("directo=1");
+      return "/test-burnout-cbi/?" + q.join("&");
+    }
     var mMap = { "phq9-es-1.0": "phq9", "gad7-es-1.0": "gad7", "phq8-gad7-es-1.0": "phq8", "phq-gad-es-1.0": "combined" };
     q.push("mode=" + (mMap[nextInst] || "combined"));
     if (DIRECT_MODE) q.push("applyHere=1");
@@ -1551,7 +1587,12 @@
       consent_ts: state.consentTs || Math.floor(Date.now() / 1000),
       norm_consent: false,
       consent_hf: false,
-      paradata_v1: buildParadataV1Payload({})
+      paradata_v1: buildParadataV1Payload({
+        item_mode: state.itemMode || "onet",
+        values_map: Object.values(state.valuesMap || {}).some(function (v) { return v != null; }) ? state.valuesMap : undefined,
+        indecision_map: Object.values(state.indecisionMap || {}).some(function (v) { return v != null; }) ? state.indecisionMap : undefined,
+        bf20_means: (state.bf20Result && state.bf20Result.means) ? state.bf20Result.means : undefined
+      })
     };
 
     var recSec = el("view-receipt");
@@ -1586,7 +1627,10 @@
         }
         var nextName = (state.studyMeta && state.studyMeta.next_instrument_id === "bf-es-1.3")
           ? "Test de Personalidad Big Five (8 a 12 min)"
-          : "Segundo cuestionario vinculado (2 a 3 min)";
+          : ((state.studyMeta && state.studyMeta.next_instrument_id === "cbi-19-es-1.0")
+              ? "Test de Burnout Laboral CBI-19 (3 min)"
+              : "Segundo cuestionario vinculado (2 a 3 min)");
+        try { localStorage.removeItem(getOpenAnsKey()); } catch (e) {}
 
         var showRes = Boolean(state.studyMeta && state.studyMeta.show_results);
         var hasDirectOwner = DIRECT_MODE && !nextUrl && Boolean(getSessionToken() || state.panelKey);
@@ -1638,11 +1682,13 @@
   function partnerBaseFor(instId) {
     if (instId === "bf-es-1.3") return "/test-big-five-es/";
     if (instId === "onet-mini-ip-es-1.0") return "/test-orientacion-vocacional/";
+    if (instId === "cbi-19-es-1.0") return "/test-burnout-cbi/";
     return "/test-phq-gad-es/";
   }
   function partnerLabelFor(instId) {
     if (instId === "bf-es-1.3") return "Big Five (Personalidad)";
     if (instId === "onet-mini-ip-es-1.0") return "Orientación Vocacional";
+    if (instId === "cbi-19-es-1.0") return "Burnout Laboral (CBI-19)";
     return "PHQ-9 / GAD-7";
   }
 
@@ -1780,7 +1826,17 @@
 
     // Compute DECE Triage & Longitudinal T1->T2 across server group records
     var panelEnrichedRows = recent.map(function (r) {
-      var sc = { R: Number(r.t_n || 0), I: Number(r.t_e || 0), A: Number(r.t_o || 0), S: Number(r.t_a || 0), E: Number(r.t_c || 0), C: Number(r.irv_x100 || 0) };
+      var sj = null;
+      if (r.scores_json) { try { sj = typeof r.scores_json === "string" ? JSON.parse(r.scores_json) : r.scores_json; } catch (e) {} }
+      var cVal = (sj && sj.C != null) ? Number(sj.C) : ((sj && sj.c != null) ? Number(sj.c) : Number(r.irv_x100 || 0));
+      var sc = {
+        R: (sj && sj.R != null) ? Number(sj.R) : Number(r.t_n || 0),
+        I: (sj && sj.I != null) ? Number(sj.I) : Number(r.t_e || 0),
+        A: (sj && sj.A != null) ? Number(sj.A) : Number(r.t_o || 0),
+        S: (sj && sj.S != null) ? Number(sj.S) : Number(r.t_a || 0),
+        E: (sj && sj.E != null) ? Number(sj.E) : Number(r.t_c || 0),
+        C: cVal
+      };
       var rankedCodes = rankCodesWithTieBreak(sc);
       var code3 = computeCode3WithTieBreak(sc);
       var tri = window.BivecVocV2
@@ -2061,12 +2117,34 @@
         });
         var st = d.study || {};
         var wsDef = d.workspace_defaults || {};
+        var ent = d.entitlements || {};
+        var isPaid = Boolean(ent.zip_bulk || st.tier === "pro" || st.tier === "study_pass" || wsDef.plan === "pro");
+        var wantComm = Boolean(el("vocCommercialExportChk")?.checked);
+        if ((asFullZip && recs.length > 30 || wantComm) && !isPaid) {
+          if (!window.BivecPaywall) {
+            showToast("No se pudo cargar el módulo de verificación de plan. Recarga la página.", true);
+            return;
+          }
+          var pTok = "";
+          try { pTok = PANEL_KEY || sessionStorage.getItem("voc_key_" + PANEL_CODE) || localStorage.getItem("bivec:session") || ""; } catch (e) {}
+          window.BivecPaywall.open({
+            trigger: "voc_school_zip",
+            preferredPlan: "study_pass",
+            authToken: pTok,
+            studyCode: st.code || PANEL_CODE || "",
+            studyTitle: st.title || st.code || "Orientación Vocacional",
+            totalN: recs.length,
+            workspacePlan: wsDef.plan || "free",
+            onUnlocked: function () { exportGroupFromServer(btn, asFullZip); }
+          });
+          return;
+        }
         var opts = {
           records: recs,
           courseCode: st.code || PANEL_CODE,
           groupTitle: st.title || st.code || PANEL_CODE,
           country: state.country,
-          commercialMode: Boolean(el("vocCommercialExportChk")?.checked),
+          commercialMode: Boolean(wantComm && isPaid),
           orgName: st.institution || wsDef.clinic || el("vocOrgNameInp")?.value || "",
           counselorName: st.report_evaluator || wsDef.evaluator || el("vocCounselorInp")?.value || "",
           sourceMeta: state.cwData.labor_sources[state.country] || state.cwData.labor_sources.INT
@@ -2281,14 +2359,49 @@
     renderCurrentQuestion();
   }
 
-  function downloadClassroomZip() {
+  var _vocServerProCache = null;
+  async function checkLocalProPlanAsync() {
+    if (_vocServerProCache !== null) return _vocServerProCache;
+    var sess = "";
+    try { sess = localStorage.getItem("bivec:session") || ""; } catch (e) {}
+    if (!sess) return false;
+    try {
+      var r = await fetch(API_BASE + "/api/me", { headers: { "Authorization": "Bearer " + sess }, cache: "no-store" });
+      var d = await r.json().catch(function () { return {}; });
+      _vocServerProCache = Boolean(r.ok && d.ok && d.active_workspace && d.active_workspace.plan === "pro");
+      return _vocServerProCache;
+    } catch (e) { return false; }
+  }
+
+  async function downloadClassroomZip() {
     if (!window.BivecVocationalExport || !state.classroomRecords.length) return;
+    var wantComm = Boolean(el("vocCommercialExportChk")?.checked);
+    var needsPaid = (state.classroomRecords.length > 30 || wantComm);
+    var isPaid = needsPaid ? await checkLocalProPlanAsync() : false;
+    if (needsPaid && !isPaid) {
+      if (!window.BivecPaywall) {
+        showToast("No se pudo cargar el módulo de verificación de plan. Recarga la página.", true);
+        return;
+      }
+      var lTok = "";
+      try { lTok = localStorage.getItem("bivec:session") || ""; } catch (e) {}
+      window.BivecPaywall.open({
+        trigger: "voc_school_zip",
+        preferredPlan: "study_pass",
+        authToken: lTok,
+        studyTitle: el("vocCourseCodeInp")?.value || state.courseCode || "Modo Aula Vocacional",
+        totalN: state.classroomRecords.length,
+        workspacePlan: "free",
+        onUnlocked: function () { _vocServerProCache = null; downloadClassroomZip(); }
+      });
+      return;
+    }
     window.BivecVocationalExport.downloadClassroomBulkZip({
       records: state.classroomRecords,
       itemMode: state.itemMode,
       courseCode: el("vocCourseCodeInp")?.value || state.courseCode,
       country: state.country,
-      commercialMode: Boolean(el("vocCommercialExportChk")?.checked),
+      commercialMode: Boolean(wantComm && isPaid),
       orgName: el("vocOrgNameInp")?.value || "",
       counselorName: el("vocCounselorInp")?.value || "",
       sourceMeta: state.cwData.labor_sources[state.country] || state.cwData.labor_sources.INT
@@ -2358,7 +2471,11 @@
         paradata_v1: buildParadataV1Payload({
           pgi_s: state.adultPgi,
           education_level: state.adultEdu || undefined,
-          career_stage: stageVal
+          career_stage: stageVal,
+          item_mode: state.itemMode || "onet",
+          values_map: Object.values(state.valuesMap || {}).some(function (v) { return v != null; }) ? state.valuesMap : undefined,
+          indecision_map: Object.values(state.indecisionMap || {}).some(function (v) { return v != null; }) ? state.indecisionMap : undefined,
+          bf20_means: (state.bf20Result && state.bf20Result.means) ? state.bf20Result.means : undefined
         })
       })
     }).then(function (r) { return r.json(); }).then(function (d) {
@@ -2731,9 +2848,9 @@
           '<button type="button" id="vcDlBtn" class="btn btn-soft">Descargar PNG</button>' +
         '</div>' +
       '</div>';
-    m.addEventListener("click", function (e) { if (e.target === m) m.classList.remove("open"); });
+    m.addEventListener("click", function (e) { if (e.target === m) closeVocModal("vocCardModal", false); });
     document.body.appendChild(m);
-    m.querySelector("#vcClose").onclick = function () { m.classList.remove("open"); };
+    m.querySelector("#vcClose").onclick = function () { closeVocModal("vocCardModal", false); };
     m.querySelectorAll("[data-vfmt]").forEach(function (b) {
       b.onclick = function () { vocCardState.format = b.getAttribute("data-vfmt"); refreshVocSharePreview(); };
     });
@@ -2780,31 +2897,82 @@
     }, "image/png");
   }
 
+  function closeVocModal(id, fromPopState) {
+    var m = el(id);
+    if (!m || !m.classList.contains("open")) return;
+    m.classList.remove("open");
+    if (vocModalHistPushed) {
+      vocModalHistPushed = false;
+      if (!fromPopState && history.state && history.state.bvcVocModal) {
+        vocHistIgn = true;
+        try { history.back(); } catch (e) { vocHistIgn = false; }
+      }
+    }
+  }
+
   function openShareCard() {
     if (!state.lastResult) return;
     ensureVocShareModal();
     refreshVocSharePreview();
-    el("vocCardModal").classList.add("open"); try { history.pushState({ bvcVocModal: 1 }, ""); } catch (e) {}
+    el("vocCardModal").classList.add("open");
+    if (!vocModalHistPushed) {
+      try { history.pushState({ bvcVocModal: 1 }, ""); vocModalHistPushed = true; } catch (e) {}
+    }
   }
 
-    // Swipe-right back (mobile single-touch guarded) & popstate modal close
+  // Swipe-right back (mobile single-touch + 28px edge guard + touchcancel) & popstate/beforeunload guards
   (function bindMobileNavGuards(){
-    var sx = 0, sy = 0, st = 0;
+    var sx = 0, sy = 0, st = 0, tracking = false;
     document.addEventListener("touchstart", function(e){
-      if(!e.touches || e.touches.length !== 1) return;
-      sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now();
+      var x0 = (e.touches && e.touches.length === 1) ? e.touches[0].clientX : -1;
+      if (e.touches && e.touches.length === 1 && x0 >= 28 && x0 <= window.innerWidth - 28) {
+        tracking = true; sx = x0; sy = e.touches[0].clientY; st = Date.now();
+      } else { tracking = false; }
     }, {passive:true});
+    document.addEventListener("touchcancel", function(){ tracking = false; }, {passive:true});
     document.addEventListener("touchend", function(e){
+      if (!tracking) return;
+      tracking = false;
       var vq = el("view-quiz");
       if(!vq || vq.style.display === "none" || !e.changedTouches || !e.changedTouches[0]) return;
       var dx = e.changedTouches[0].clientX - sx;
       var dy = Math.abs(e.changedTouches[0].clientY - sy);
-      if(dx > 65 && dy < 55 && (Date.now() - st) < 550) goBack();
+      if(dx > 65 && dy < 55 && (Date.now() - st) < 550 && state.curIdx > 0) goBack();
     }, {passive:true});
-    window.addEventListener("popstate", function(){
+    window.addEventListener("beforeunload", function(e){
+      var vq = el("view-quiz");
+      if (vq && vq.style.display !== "none" && countAnswered() > 0 && countAnswered() < 30) {
+        saveOpenProgress();
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    });
+    window.addEventListener("popstate", function(ev){
+      if (window.BivecPaywall && typeof window.BivecPaywall.isOpen === "function" && window.BivecPaywall.isOpen()) {
+        window.BivecPaywall.close(true);
+        return;
+      }
+      if (vocHistIgn) { vocHistIgn = false; ev.stopImmediatePropagation(); return; }
+      var closedM = false;
       ["fichaModal","vocCardModal"].forEach(function(id){
-        var m = el(id); if(m && m.classList.contains("open")) m.classList.remove("open");
+        var m = el(id); if(m && m.classList.contains("open")) { closeVocModal(id, true); closedM = true; }
       });
+      if (closedM) return;
+      var vq = el("view-quiz");
+      if (vq && vq.style.display !== "none") {
+        if (state.curIdx > 0) {
+          goBack();
+          try { history.pushState({ bvcVocQuiz: 1 }, ""); vocQuizHistPushed = true; } catch (e) {}
+        } else {
+          pauseQuiz(true);
+        }
+        return;
+      }
+      var vr = el("view-report");
+      if (vr && vr.style.display !== "none" && state.viewingPanelProto && PANEL_CODE) {
+        state.viewingPanelProto = false;
+        renderPanelDashboard();
+      }
     });
   })();
 

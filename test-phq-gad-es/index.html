@@ -878,11 +878,11 @@
     .phq-opt:active, .phq-opt.selected { transform:none !important; }
   }
 </style>
-  <script src="../shared/bivec-apa-citation.js?v=20261221u7" defer></script>
-  <script src="../shared/bivec-paywall.js?v=20261217p2" defer></script>
-  <script src="../shared/bivec-consent-legal.js?v=20261221u7"></script>
-  <script src="../shared/bivec-docx-apa7.js?v=20261221u7" defer></script>
-  <script src="../shared/bivec-local-roster.js?v=20261220v4" defer></script>
+  <script src="../shared/bivec-apa-citation.js?v=20261223v5" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261223v5" defer></script>
+  <script src="../shared/bivec-consent-legal.js?v=20261223v5" defer></script>
+  <script src="../shared/bivec-docx-apa7.js?v=20261223v5" defer></script>
+  <script src="../shared/bivec-local-roster.js?v=20261223v5" defer></script>
 </head>
 <body>
 <div id="bivecToast" class="toast-pill no-print" role="status" aria-live="polite"></div>
@@ -1022,8 +1022,10 @@
 
     <p id="startFoot" class="start-foot">Documentación para tesis e investigación: <a href="./recursos">Manual PDF, baremos, Excel, sintaxis SPSS y cita APA&nbsp;7</a> · <a href="../phq-gad/">Ver guía clínica</a>.</p>
 
-    <!-- BLOQUE EXPLICATIVO INFERIOR (IDÉNTICO A BIG FIVE) -->
-    <div id="phqSeoGuide" class="bf-seo-guide" style="margin-top:2.75rem;">
+    <!-- BLOQUE EXPLICATIVO INFERIOR COLAPSABLE (LIMPIO EN PANTALLA DE INICIO) -->
+    <details id="phqSeoGuide" class="bf-seo-guide" style="margin-top:1.75rem;border:1px solid var(--line);border-radius:12px;padding:0.9rem 1.15rem;background:var(--subtle);">
+      <summary style="cursor:pointer;font-weight:700;font-size:0.9rem;color:var(--accent);">Ver ficha técnica resumida, comparativa y baremos (N = 275.908) ▾</summary>
+      <div style="margin-top:1rem;">
       <h2>¿Qué mide el Test de Depresión y Ansiedad (PHQ-9 y GAD-7)?</h2>
       <p>Evalúa la frecuencia de síntomas depresivos (<strong>PHQ-9</strong>, 9 criterios) y ansiosos (<strong>GAD-7</strong>, 7 síntomas) durante las últimas dos semanas, integrándolos en el índice combinado <strong>PHQ-ADS</strong> con baremos hispanos auditados (N = 275.908 en 4 países).</p>
 
@@ -1044,21 +1046,8 @@
           </tbody>
         </table>
       </div>
-
-      <footer class="bf-seo-foot">
-        <span><strong>BIVEC Open Lab</strong> · Manual BIVEC-MT-02 (CC BY 4.0 · DOI <a href="https://doi.org/10.6084/m9.figshare.35444722" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">10.6084/m9.figshare.35444722</a>) · Reactivos de uso libre (Pfizer Inc., 2010)</span>
-        <span style="display:flex;gap:0.9rem;flex-wrap:wrap;">
-          <a href="../">Inicio</a>
-          <a href="../evaluacion/">Tests</a>
-          <a href="../tesis/">Para tesis</a>
-          <a href="../phq-gad/">Guía PHQ-9/GAD-7</a>
-          <a href="../phq-9/">Guía PHQ-9</a>
-          <a href="../gad-7/">Guía GAD-7</a>
-          <a href="./recursos">Manual y Excel</a>
-          <a href="../privacidad/">Privacidad</a>
-        </span>
-      </footer>
-    </div>
+      </div>
+    </details>
   </section>
 
   <!-- 2. UNA PREGUNTA POR PANTALLA (SIN OMITIR ÍTEM · CON PAUSAR Y CONTROL DE VELOCIDAD) -->
@@ -1691,16 +1680,28 @@ function detectDeviceClass() {
 }
 
 function _progressStore() {
-  return STATE.studyCode ? sessionStorage : localStorage;
+  return localStorage;
 }
 function _progressKey() {
   return STATE.studyCode ? `${LS_SAVE}_${STATE.studyCode}` : LS_SAVE;
 }
+function _loadProgressTTL() {
+  try {
+    const raw = JSON.parse(_progressStore().getItem(_progressKey()) || "null");
+    if (!raw || !raw.answers) return null;
+    if (STATE.studyCode && raw.savedAt && (Date.now() - Number(raw.savedAt)) > 86400000) {
+      _progressStore().removeItem(_progressKey());
+      return null;
+    }
+    return raw;
+  } catch(e) { return null; }
+}
 function saveLocalProgress() {
-  try { _progressStore().setItem(_progressKey(), JSON.stringify({ mode:STATE.mode, answers:STATE.answers, rts:STATE.rts, paradata:STATE.paradata || {}, nudgeCount:STATE.nudgeCount || 0, qIdx:STATE.qIdx, startedAt:STATE.startedAt })); } catch(e) {}
+  try { _progressStore().setItem(_progressKey(), JSON.stringify({ mode:STATE.mode, answers:STATE.answers, rts:STATE.rts, paradata:STATE.paradata || {}, nudgeCount:STATE.nudgeCount || 0, qIdx:STATE.qIdx, startedAt:STATE.startedAt, subId:STATE.submissionId, savedAt:Date.now() })); } catch(e) {}
 }
 function clearLocalProgress() {
   try { _progressStore().removeItem(_progressKey()); } catch(e) {}
+  try { sessionStorage.removeItem(_progressKey()); } catch(e) {}
 }
 
 function updateStartHint() {
@@ -1747,7 +1748,7 @@ function startQuiz() {
     STATE.consentVer = window.BivecConsent ? window.BivecConsent.getConsentVersion(jur) : `2.0-${jur}`;
   }
   try {
-    const saved = JSON.parse(_progressStore().getItem(_progressKey()) || "null");
+    const saved = _loadProgressTTL();
     if (saved && saved.answers && Object.keys(saved.answers).length > 0) {
       STATE.mode = STATE.studyCode ? STATE.mode : (saved.mode || STATE.mode);
       STATE.answers = saved.answers || {};
@@ -1756,6 +1757,7 @@ function startQuiz() {
       STATE.nudgeCount = Number(saved.nudgeCount || 0);
       STATE.qIdx = saved.qIdx || 0;
       STATE.startedAt = saved.startedAt || Date.now();
+      if (saved.subId && STATE.studyCode) STATE.submissionId = String(saved.subId);
     } else {
       STATE.answers = {}; STATE.rts = {}; STATE.paradata = {}; STATE.nudgeCount = 0; STATE.qIdx = 0; STATE.startedAt = Date.now();
     }
@@ -1971,9 +1973,16 @@ function goBack() {
   if (STATE.qIdx > 0) { STATE.qIdx--; renderQuestion(); }
 }
 
-function pauseQuiz() {
+function pauseQuiz(fromPopState) {
   clearQuizTimers();
   saveLocalProgress();
+  if (_quizHistPushed) {
+    _quizHistPushed = false;
+    if (!fromPopState && history.state && history.state.phqQuiz) {
+      _modalHistIgnore = true;
+      try { history.back(); } catch(e) { _modalHistIgnore = false; }
+    }
+  }
   document.getElementById("headerCounter").textContent = "";
   updateStartHint();
   renderGuestPanels();
@@ -2122,10 +2131,12 @@ function buildBatteryNextUrl(label) {
   const nextInst = m.next_instrument_id || "bf-es-1.3";
   const base = nextInst === "bf-es-1.3"
     ? "../test-big-five-es/"
-    : (nextInst === "onet-mini-ip-es-1.0" ? "../test-orientacion-vocacional/" : "./");
+    : (nextInst === "onet-mini-ip-es-1.0"
+        ? "../test-orientacion-vocacional/"
+        : (nextInst === "cbi-19-es-1.0" ? "../test-burnout-cbi/" : "./"));
   const q = [`estudio=${encodeURIComponent(m.next_study_code)}`];
   if (label && label !== "Anónimo") q.push(`pid=${encodeURIComponent(label)}`);
-  if (STATE.applyHere) q.push((nextInst === "bf-es-1.3" || nextInst === "onet-mini-ip-es-1.0") ? "directo=1" : "applyHere=1");
+  if (STATE.applyHere) q.push((nextInst === "bf-es-1.3" || nextInst === "onet-mini-ip-es-1.0" || nextInst === "cbi-19-es-1.0") ? "directo=1" : "applyHere=1");
   return `${base}?${q.join("&")}`;
 }
 function renderBatteryNextBox(containerId, label) {
@@ -2136,7 +2147,9 @@ function renderBatteryNextBox(containerId, label) {
   const n2Inst = STATE.studyMeta?.next_instrument_id || "bf-es-1.3";
   const n2Name = n2Inst === "bf-es-1.3"
     ? "Personalidad (Big Five · 8–12 min)"
-    : (n2Inst === "onet-mini-ip-es-1.0" ? "Orientación Vocacional (Holland · 3–4 min)" : "Cuestionario complementario");
+    : (n2Inst === "onet-mini-ip-es-1.0"
+        ? "Orientación Vocacional (Holland · 3–4 min)"
+        : (n2Inst === "cbi-19-es-1.0" ? "Burnout Laboral (CBI-19 · 3 min)" : "Cuestionario complementario"));
   box.style.display = "block";
   box.innerHTML = `
     <div style="border:1.5px solid #0F766E;background:#F0FDFA;border-radius:12px;padding:1rem 1.15rem;">
@@ -2587,7 +2600,7 @@ function renderReportView() {
 
 async function ensureBatteryZipLib() {
   if (!window.BivecBatteryZip) {
-    await loadScript("../shared/bivec-battery-zip.js?v=20261221s0");
+    await loadScript("../shared/bivec-battery-zip.js?v=20261223v5");
   }
 }
 
@@ -3668,10 +3681,19 @@ window.addEventListener("popstate", (ev) => {
       goBack();
       try { history.pushState({ phqQuiz: true }, ""); } catch(e) {}
     } else {
-      _quizHistPushed = false;
-      clearQuizTimers();
-      showStage("view-start");
+      pauseQuiz(true);
     }
+    return;
+  }
+  const fv = document.getElementById("view-finish");
+  if (fv && fv.style.display === "block") {
+    backToLastQuestion();
+    try { history.pushState({ phqQuiz: true }, ""); _quizHistPushed = true; } catch(e) {}
+    return;
+  }
+  const rv = document.getElementById("view-report");
+  if (rv && rv.style.display === "block" && STATE.panelCode) {
+    showStage("view-panel");
   }
 });
 document.addEventListener("keydown", e => {
@@ -3925,7 +3947,11 @@ function buildWaInviteUrl(instId, partUrl) {
 }
 function getPanelToken() {
   let sess = ""; try { sess = localStorage.getItem("bivec:session") || ""; } catch(e) {}
-  return STATE.panelKey || sess || "";
+  let savedKey = "";
+  if (!STATE.panelKey && STATE.panelCode) {
+    try { savedKey = sessionStorage.getItem("phq_key_" + STATE.panelCode) || ""; } catch(e) {}
+  }
+  return STATE.panelKey || savedKey || sess || "";
 }
 
 function setPanelMainTab(tab, respFilter) {
@@ -4981,7 +5007,7 @@ async function downloadGroupExcel(btn, shareMode) {
   const orig = btn ? btn.innerHTML : "";
   if (btn) { btn.disabled = true; btn.textContent = "Generando Excel..."; }
   try {
-    await loadScript("https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js");
+    await loadScript("https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js");
     const tok = getPanelToken();
     const hasBatExp = Boolean(STATE.panelData?.battery?.partner_code);
     const r = await fetch(`${API_BASE}/api/studies/${encodeURIComponent(STATE.panelCode)}/export${hasBatExp ? "?include_partner=1" : ""}`, {
@@ -4998,7 +5024,7 @@ async function downloadGroupExcel(btn, shareMode) {
         ID: x.id,
         ...(hasRosterX ? { Nombre_Local: safeExcelCell(window.BivecLocalRoster.getName(x.participant_code || "") || "") } : {}),
         Codigo: safeExcelCell(x.participant_code || ""), Fecha: x.created_at ? new Date(x.created_at*1000).toISOString().slice(0,10) : "",
-        Edad: x.age_yr ?? "", Sexo: x.sex_code || "", Pais: x.country_iso || "",
+        Edad: x.age_yr ?? "", Sexo: x.sex_code || "", Pais: x.country_iso || "", Escolaridad: x.edu_isced || "",
         PHQ_Total: x.t_n >= 0 ? x.t_n/10 : "", GAD7_Total: x.t_e >= 0 ? x.t_e/10 : "",
         PHQ_ADS: x.t_o >= 0 ? x.t_o/10 : "", Alerta_Item9: (x.validity_flags & 16) ? 1 : 0,
         Validez: x.normative_tier || "ok",
@@ -5009,9 +5035,42 @@ async function downloadGroupExcel(btn, shareMode) {
       for (let i=0;i<7;i++) out["GAD"+(i+1)] = (s[9+i]>="0"&&s[9+i]<="3") ? Number(s[9+i]) : "";
       return out;
     });
-    const wb = window.XLSX.utils.book_new();
-    const ws1 = window.XLSX.utils.json_to_sheet(dataRows);
-    window.XLSX.utils.book_append_sheet(wb, ws1, "Base_PHQ_GAD_SPSS");
+    const wb = new window.ExcelJS.Workbook();
+    wb.creator = "BIVEC Open Lab (somosbivec.com)";
+    wb.created = new Date();
+    const addStyledSheet = (name, titleTxt, headers, rowArrays, widths) => {
+      const ws = wb.addWorksheet(name);
+      ws.views = [{ state: "frozen", ySplit: 2 }];
+      const tR = ws.addRow([titleTxt]);
+      ws.mergeCells(1, 1, 1, Math.max(1, headers.length));
+      tR.height = 25;
+      tR.getCell(1).font = { name: "Calibri", size: 12, bold: true, color: { argb: "FFFFFFFF" } };
+      tR.getCell(1).fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF142B47" } };
+      tR.getCell(1).alignment = { vertical: "middle", horizontal: "left", indent: 1 };
+      const hR = ws.addRow(headers);
+      hR.height = 21;
+      hR.eachCell(c => {
+        c.font = { name: "Calibri", size: 10, bold: true, color: { argb: "FFFFFFFF" } };
+        c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF0F766E" } };
+        c.alignment = { vertical: "middle", horizontal: "left", wrapText: true };
+      });
+      rowArrays.forEach((arr, ri) => {
+        const dr = ws.addRow(arr);
+        dr.eachCell(c => {
+          c.font = { name: "Calibri", size: 10, color: { argb: "FF0F172A" } };
+          if (ri % 2 === 1) c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF4F7FA" } };
+          c.border = { bottom: { style: "thin", color: { argb: "FFE2E8F0" } } };
+        });
+      });
+      const fR = ws.addRow(["Generado con BIVEC Open Lab · somosbivec.com/phq-gad/ · Arquitectura 0 PII · Manual BIVEC-MT-02"]);
+      ws.mergeCells(fR.number, 1, fR.number, Math.max(1, headers.length));
+      fR.getCell(1).font = { name: "Calibri", size: 8.5, italic: true, color: { argb: "FF64748B" } };
+      headers.forEach((h, i) => {
+        ws.getColumn(i + 1).width = (widths && widths[i]) ? widths[i] : Math.min(28, Math.max(10, String(h).length + 4));
+      });
+    };
+    const h1 = Object.keys(dataRows[0]);
+    addStyledSheet("Base_PHQ_GAD_SPSS", `BIVEC Open Lab · Base PHQ-9 / GAD-7 · Estudio ${STATE.panelCode} (0 PII)`, h1, dataRows.map(o => h1.map(k => o[k])));
     const partnerExport = d.partner || d.partner_export;
     if (partnerExport && Array.isArray(partnerExport.rows) && partnerExport.rows.length) {
       const pMap = new Map();
@@ -5040,28 +5099,27 @@ async function downloadGroupExcel(btn, shareMode) {
           Validez_BigFive: pr ? (pr.normative_tier === "quarantine" ? "REVISAR" : "VALIDO") : ""
         };
       });
-      const wsComb = window.XLSX.utils.json_to_sheet(combRows);
-      window.XLSX.utils.book_append_sheet(wb, wsComb, "Base_Combinada_SPSS");
+      const hc = Object.keys(combRows[0]);
+      addStyledSheet("Base_Combinada_SPSS", `BIVEC Open Lab · Batería Combinada · Estudio ${STATE.panelCode}`, hc, combRows.map(o => hc.map(k => o[k])));
     }
     const validRows = rows.filter(x => x.normative_tier !== "quarantine");
     const pVals = validRows.map(x => x.t_n >= 0 ? x.t_n/10 : null).filter(v => v !== null);
     const gVals = validRows.map(x => x.t_e >= 0 ? x.t_e/10 : null).filter(v => v !== null);
     const avg = a => a.length ? Number((a.reduce((x,y)=>x+y,0)/a.length).toFixed(2)) : "";
     const caXls = d.consent_audit || STATE.panelData?.consent_audit || {};
-    const ws2 = window.XLSX.utils.json_to_sheet([
-      { Indicador:"Estudio", Valor: STATE.panelCode },
-      { Indicador:"Protocolos recibidos (N)", Valor: rows.length },
-      { Indicador:"Protocolos válidos (n)", Valor: validRows.length },
-      { Indicador:"Media PHQ-9 / PHQ-8 (válidos)", Valor: avg(pVals) },
-      { Indicador:"Media GAD-7 (válidos)", Valor: avg(gVals) },
-      { Indicador:"Alertas Ítem 9 (>=1)", Valor: rows.filter(x => Boolean(x.validity_flags & 16)).length },
-      { Indicador:"Marco legal de consentimiento", Valor: caXls.legal_framework || "Helsinki / CIOMS" },
-      { Indicador:"Consentimientos registrados", Valor: `${caXls.consented_n ?? rows.length} / ${rows.length}` },
-      { Indicador:"Sello de verificación (0 PII)", Valor: caXls.verify_seal || "--" },
-      { Indicador:"URL de verificación pública", Valor: caXls.verify_url || "" },
-      { Indicador:"Verificación perpetua offline (ES256)", Valor: caXls.offline_verify_url || "https://somosbivec.com/v/" }
-    ]);
-    window.XLSX.utils.book_append_sheet(wb, ws2, "Resumen_Grupo");
+    addStyledSheet("Resumen_Grupo", `Resumen psicométrico y auditoría ética · ${STATE.panelCode}`, ["Indicador", "Valor"], [
+      ["Estudio", STATE.panelCode],
+      ["Protocolos recibidos (N)", rows.length],
+      ["Protocolos válidos (n)", validRows.length],
+      ["Media PHQ-9 / PHQ-8 (válidos)", avg(pVals)],
+      ["Media GAD-7 (válidos)", avg(gVals)],
+      ["Alertas Ítem 9 (>=1)", rows.filter(x => Boolean(x.validity_flags & 16)).length],
+      ["Marco legal de consentimiento", caXls.legal_framework || "Helsinki / CIOMS"],
+      ["Consentimientos registrados", `${caXls.consented_n ?? rows.length} / ${rows.length}`],
+      ["Sello de verificación (0 PII)", caXls.verify_seal || "--"],
+      ["URL de verificación pública", caXls.verify_url || ""],
+      ["Verificación perpetua offline (ES256)", caXls.offline_verify_url || "https://somosbivec.com/v/"]
+    ], [36, 56]);
     if (window.BivecApaCitation) {
       const tsList = rows.map(x => Number(x.created_at || 0)).filter(Boolean);
       const flaggedK = rows.filter(x => x.normative_tier === "quarantine").length;
@@ -5075,13 +5133,11 @@ async function downloadGroupExcel(btn, shareMode) {
           endTs: tsList.length ? Math.max.apply(null, tsList) : null
         }
       );
-      const wsApa = window.XLSX.utils.aoa_to_sheet(apaRows);
-      wsApa["!cols"] = [{ wch: 36 }, { wch: 96 }];
-      window.XLSX.utils.book_append_sheet(wb, wsApa, "Nota_APA7");
+      addStyledSheet("Nota_APA7", "Nota metodológica y citas APA 7 (BIVEC Open Lab)", ["Sección", "Detalle"], apaRows, [36, 92]);
     }
     const xFname = `BIVEC_${STATE.panelCode}_PHQ9_GAD7.xlsx`;
+    const xBuf = await wb.xlsx.writeBuffer();
     if (shareMode && navigator.share && navigator.canShare) {
-      const xBuf = window.XLSX.write(wb, { bookType: "xlsx", type: "array" });
       const xFile = new File([xBuf], xFname, { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
       if (navigator.canShare({ files: [xFile] })) {
         await navigator.share({ files: [xFile], title: `Excel grupal · ${STATE.panelCode}` });
@@ -5089,8 +5145,13 @@ async function downloadGroupExcel(btn, shareMode) {
         return;
       }
     }
-    window.XLSX.writeFile(wb, xFname);
-    showToast("Excel descargado (incluye hoja Nota_APA7 con cita y depuración)");
+    const blob = new Blob([xBuf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = xFname;
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    showToast("Excel profesional descargado (paleta BIVEC + Nota APA 7)");
   } catch(e) { showToast("No se pudo generar el Excel.", true); }
   finally { if (btn) { btn.disabled = false; btn.innerHTML = orig; } }
 }
@@ -5227,7 +5288,13 @@ document.addEventListener("keydown", e => {
   if (p.get("mode") && ["combined","phq9","gad7","phq8"].includes(p.get("mode"))) selectMode(p.get("mode"));
   if (p.get("panel")) {
     STATE.panelCode = p.get("panel");
-    STATE.panelKey = hashKey || p.get("key") || "";
+    const rawKey = hashKey || p.get("key") || "";
+    if (rawKey) {
+      STATE.panelKey = decodeURIComponent(rawKey);
+      try { sessionStorage.setItem("phq_key_" + STATE.panelCode, STATE.panelKey); } catch(e) {}
+    } else {
+      try { STATE.panelKey = sessionStorage.getItem("phq_key_" + STATE.panelCode) || ""; } catch(e) {}
+    }
     if (location.hash && /key=/.test(location.hash)) {
       try { history.replaceState(null, "", location.pathname + location.search); } catch(e) {}
     }
@@ -5238,8 +5305,13 @@ document.addEventListener("keydown", e => {
     STATE.studyCode = p.get("estudio");
     STATE.applyHere = p.get("applyHere") === "1" || p.get("directo") === "1";
     STATE.takeNum = parseInt(p.get("t") || "0", 10) || 0;
-    if (STATE.takeNum >= 2) {
+    const prevSaved = _loadProgressTTL();
+    if (prevSaved && prevSaved.subId) {
+      STATE.submissionId = String(prevSaved.subId);
+    } else if (STATE.takeNum >= 2) {
       STATE.submissionId = `phq_${STATE.studyCode}_T${STATE.takeNum}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+    } else {
+      STATE.submissionId = `phq_${STATE.studyCode}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
     }
     const hb = document.getElementById("headerBrandLink");
     if (hb) {
@@ -5374,6 +5446,6 @@ document.addEventListener("keydown", e => {
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
 </button>
 <script>(function(){var t=document.getElementById("bivecTopBtn");if(!t)return;function u(){var q=document.getElementById("view-quiz");var inQ=q&&q.style.display==="block";t.classList.toggle("show",window.scrollY>420&&!inQ);}window.addEventListener("scroll",u,{passive:true});})();</script>
-<script src="../shared/bivec-download.js?v=20261217p1" defer></script>
+<script src="../shared/bivec-download.js?v=20261223v5" defer></script>
 </body>
 </html>

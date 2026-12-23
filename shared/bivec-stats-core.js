@@ -245,6 +245,36 @@
     return Math.max(-1, Math.min(1, num / Math.sqrt(dx2 * dy2)));
   }
 
+  function parseLocalizedNum(raw) {
+    var s = String(raw == null ? "" : raw).trim().replace(/^"|"$/g, "").replace(/\u00A0/g, "").replace(/\s+/g, "");
+    if (!s) return NaN;
+    // Handle both LATAM/ES thousands ("1.200,50") and US thousands ("1,200.50") plus decimal comma ("3,45")
+    if (/^-?\d{1,3}(?:\.\d{3})+,\d+$/.test(s)) s = s.replace(/\./g, "").replace(",", ".");
+    else if (/^-?\d{1,3}(?:,\d{3})+\.\d+$/.test(s)) s = s.replace(/,/g, "");
+    else if (s.indexOf(",") >= 0 && s.indexOf(".") === -1) s = s.replace(",", ".");
+    var v = Number(s);
+    return Number.isFinite(v) ? v : NaN;
+  }
+
+  function splitCsvLine(line, delim) {
+    if (delim instanceof RegExp) return line.trim().split(delim).map(function (c) { return c.trim().replace(/^"|"$/g, ""); });
+    var out = [], cur = "", inQ = false;
+    for (var i = 0; i < line.length; i++) {
+      var ch = line[i];
+      if (ch === '"') {
+        if (inQ && line[i + 1] === '"') { cur += '"'; i++; }
+        else inQ = !inQ;
+      } else if (ch === delim && !inQ) {
+        out.push(cur.trim());
+        cur = "";
+      } else {
+        cur += ch;
+      }
+    }
+    out.push(cur.trim());
+    return out;
+  }
+
   function parseTable(raw) {
     var lines = String(raw || "")
       .split(/\r?\n/)
@@ -253,10 +283,24 @@
     if (!lines.length) return { headers: [], rows: [] };
     var hasTab = lines.some(function (l) { return l.indexOf("\t") >= 0; });
     var hasSemi = !hasTab && lines.some(function (l) { return l.indexOf(";") >= 0; });
-    var sep = hasTab ? "\t" : (hasSemi ? ";" : (lines[0].indexOf(",") >= 0 && lines[0].split(",").length > 1 && isNaN(Number(lines[0].trim().replace(",", "."))) ? "," : /\s+/));
-    if (sep instanceof RegExp) lines = lines.map(function (s) { return s.trim(); });
-    var rows = lines.map(function (l) { return l.split(sep).map(function (c) { return c.trim().replace(/^"|"$/g, ""); }); });
-    var isNum = function (t) { return /^-?\d+(?:[.,]\d+)?$/.test(t); };
+    var sep = /\s+/;
+    if (hasTab) {
+      sep = "\t";
+    } else if (hasSemi) {
+      sep = ";";
+    } else {
+      // Distinguish real CSV ("3,4","5,6" or "1.2,3.4") from whitespace-separated Spanish decimal commas ("3,4  5,1")
+      var sample = lines.slice(0, Math.min(5, lines.length));
+      var looksSpaceDecimal = sample.every(function (l) {
+        var ws = l.trim().split(/\s+/);
+        return ws.length >= 2 && ws.some(function (tok) { return /^-?\d+,\d+$/.test(tok); });
+      });
+      var hasQuotedComma = sample.some(function (l) { return /"[^"]*,\s*[^"]*"/.test(l); });
+      var hasCommaOutsideSpaceDec = !looksSpaceDecimal && sample.some(function (l) { return splitCsvLine(l, ",").length > 1; });
+      if (hasQuotedComma || hasCommaOutsideSpaceDec) sep = ",";
+    }
+    var rows = lines.map(function (l) { return splitCsvLine(l, sep); });
+    var isNum = function (t) { return Number.isFinite(parseLocalizedNum(t)); };
     var firstNums = rows[0].filter(isNum).length;
     var firstIsHeader = firstNums < Math.ceil(rows[0].length * 0.6);
     var headers = firstIsHeader ? rows[0] : rows[0].map(function (_, i) { return "Columna " + (i + 1); });
@@ -302,6 +346,9 @@
     var N = 0;
     for (var i = 0; i < R; i++) {
       for (var j = 0; j < C; j++) {
+        if (!Number.isFinite(mat[i][j]) || mat[i][j] < 0) {
+          return { error: "Todas las frecuencias observadas deben ser números reales no negativos (≥ 0)." };
+        }
         colSum[j] += mat[i][j];
         N += mat[i][j];
       }
@@ -353,8 +400,10 @@
     var sdU = Math.sqrt((n1 * n2 / 12) * ((N + 1) - rm.tieSum / (N * (N - 1))));
     var Z = sdU > 0 ? (U - muU) / sdU : 0;
     var pU = normSf2(Z);
-    var rRb = Math.abs(1 - (2 * U) / (n1 * n2));
+    var rRbSigned = (2 * U1) / (n1 * n2) - 1; // positive when Group 1 > Group 2
+    var rRb = Math.abs(rRbSigned);
     var rZ = Math.abs(Z) / Math.sqrt(N);
+    var smallSampleCaution = (n1 < 10 || n2 < 10);
 
     var m1 = mean(g1), m2 = mean(g2), v1 = variance(g1), v2 = variance(g2);
     var se = Math.sqrt(v1 / n1 + v2 / n2);
@@ -366,7 +415,8 @@
     var gHedges = dCohen * hedgesJ(N - 2);
     return {
       n1: n1, n2: n2, N: N,
-      U1: U1, U2: U2, U: U, Z: Z, pU: pU, rRb: rRb, rZ: rZ,
+      U1: U1, U2: U2, U: U, Z: Z, pU: pU, rRb: rRb, rRbSigned: rRbSigned, rZ: rZ,
+      smallSampleCaution: smallSampleCaution,
       meanRank1: R1 / n1, meanRank2: R2 / n2,
       m1: m1, sd1: Math.sqrt(v1), med1: median(g1), iqr1: iqr(g1),
       m2: m2, sd2: Math.sqrt(v2), med2: median(g2), iqr2: iqr(g2),
@@ -556,7 +606,7 @@
 
   /* ── 11. Calculator 8: Cohen's Kappa (Unweighted + Linear/Quadratic Weighted) & Fleiss' Kappa ── */
   function landisKoch(k) {
-    if (!Number.isFinite(k)) return "--";
+    if (!Number.isFinite(k)) return "Indefinido (acuerdo esperado = 1,00)";
     if (k < 0) return "Pobre (menor al azar)";
     if (k <= 0.20) return "Leve";
     if (k <= 0.40) return "Aceptable (Fair)";
@@ -590,31 +640,34 @@
     var po = 0, pe = 0;
     for (var d = 0; d < K; d++) { po += pMat[d][d]; pe += pi[d] * pj[d]; }
     var denom = 1 - pe;
-    var kappa = denom > 1e-12 ? (po - pe) / denom : 1;
+    var kappa = denom > 1e-12 ? (po - pe) / denom : NaN;
 
     // Exact Fleiss, Cohen & Everitt (1969) asymptotic SE (general CI + null H0 for Z/p)
-    var A = 0, B = 0, C = Math.pow(po * pe - 2 * pe + po, 2);
-    for (var ii = 0; ii < K; ii++) {
-      A += pMat[ii][ii] * Math.pow(1 - (pi[ii] + pj[ii]) * (1 - kappa), 2);
-    }
-    for (var i2 = 0; i2 < K; i2++) {
-      for (var j2 = 0; j2 < K; j2++) {
-        if (i2 !== j2) B += pMat[i2][j2] * Math.pow(pj[i2] + pi[j2], 2);
+    var seK = NaN, seK0 = NaN, z = NaN, pVal = NaN, ci95 = [NaN, NaN];
+    if (Number.isFinite(kappa)) {
+      var A = 0, B = 0, C = Math.pow(po * pe - 2 * pe + po, 2);
+      for (var ii = 0; ii < K; ii++) {
+        A += pMat[ii][ii] * Math.pow(1 - (pi[ii] + pj[ii]) * (1 - kappa), 2);
       }
-    }
-    B *= Math.pow(1 - kappa, 2);
-    var varK = denom > 1e-12 ? (A + B - C) / (N * denom * denom) : 0;
-    var seK = Math.sqrt(Math.max(0, varK));
+      for (var i2 = 0; i2 < K; i2++) {
+        for (var j2 = 0; j2 < K; j2++) {
+          if (i2 !== j2) B += pMat[i2][j2] * Math.pow(pj[i2] + pi[j2], 2);
+        }
+      }
+      B *= Math.pow(1 - kappa, 2);
+      var varK = (A + B - C) / (N * denom * denom);
+      seK = Math.sqrt(Math.max(0, varK));
 
-    // Null variance (Fleiss, Cohen & Everitt 1969, eq. 13)
-    var sumPiPjSum = 0;
-    for (var i3 = 0; i3 < K; i3++) sumPiPjSum += pi[i3] * pj[i3] * (pi[i3] + pj[i3]);
-    var varK0 = denom > 1e-12 ? (pe + pe * pe - sumPiPjSum) / (N * denom * denom) : 0;
-    var seK0 = Math.sqrt(Math.max(0, varK0));
-    var z = seK0 > 1e-12 ? kappa / seK0 : 0;
-    var pVal = normSf2(z);
-    var z95 = 1.95996398454;
-    var ci95 = [Math.max(-1, kappa - z95 * seK), Math.min(1, kappa + z95 * seK)];
+      // Null variance (Fleiss, Cohen & Everitt 1969, eq. 13)
+      var sumPiPjSum = 0;
+      for (var i3 = 0; i3 < K; i3++) sumPiPjSum += pi[i3] * pj[i3] * (pi[i3] + pj[i3]);
+      var varK0 = (pe + pe * pe - sumPiPjSum) / (N * denom * denom);
+      seK0 = Math.sqrt(Math.max(0, varK0));
+      z = seK0 > 1e-12 ? kappa / seK0 : 0;
+      pVal = normSf2(z);
+      var z95 = 1.95996398454;
+      ci95 = [Math.max(-1, kappa - z95 * seK), Math.min(1, kappa + z95 * seK)];
+    }
 
     // Linear & Quadratic Weighted Kappa (for ordinal K >= 3)
     function weightedKappa(power) {
@@ -627,7 +680,7 @@
           den += w * pi[r] * pj[c];
         }
       }
-      return den > 1e-12 ? 1 - num / den : 1;
+      return den > 1e-12 ? 1 - num / den : NaN;
     }
 
     return {
@@ -667,18 +720,19 @@
     var pj = colSum.map(function (c) { return c / (N * n); });
     var pe = pj.reduce(function (s, p) { return s + p * p; }, 0);
     var denom = 1 - pe;
-    var kappa = denom > 1e-12 ? (pBar - pe) / denom : 1;
+    var kappa = denom > 1e-12 ? (pBar - pe) / denom : NaN;
 
     // Exact Fleiss, Nee & Landis (1979) null variance
     var sumPj3 = pj.reduce(function (s, p) { return s + p * p * p; }, 0);
-    var varK0 = denom > 1e-12
-      ? (2 / (N * n * (n - 1))) * ((pe - (2 * n - 3) * pe * pe + 2 * (n - 2) * sumPj3) / (denom * denom))
-      : 0;
-    var se0 = Math.sqrt(Math.max(0, varK0));
-    var z = se0 > 1e-12 ? kappa / se0 : 0;
-    var pVal = normSf2(z);
-    var z95 = 1.95996398454;
-    var ci95 = [Math.max(-1, kappa - z95 * se0), Math.min(1, kappa + z95 * se0)];
+    var se0 = NaN, z = NaN, pVal = NaN, ci95 = [NaN, NaN];
+    if (Number.isFinite(kappa)) {
+      var varK0 = (2 / (N * n * (n - 1))) * ((pe - (2 * n - 3) * pe * pe + 2 * (n - 2) * sumPj3) / (denom * denom));
+      se0 = Math.sqrt(Math.max(0, varK0));
+      z = se0 > 1e-12 ? kappa / se0 : 0;
+      pVal = normSf2(z);
+      var z95 = 1.95996398454;
+      ci95 = [Math.max(-1, kappa - z95 * se0), Math.min(1, kappa + z95 * se0)];
+    }
 
     // Per-category kappa_j
     var perCat = pj.map(function (p, jIdx) {
@@ -760,6 +814,7 @@
     rankMid: rankMid,
     pearsonCore: pearsonCore,
     parseTable: parseTable,
+    parseLocalizedNum: parseLocalizedNum,
     normalizeBinaryCell: normalizeBinaryCell,
     hedgesJ: hedgesJ,
     lawsheCriticalWilson: lawsheCriticalWilson,

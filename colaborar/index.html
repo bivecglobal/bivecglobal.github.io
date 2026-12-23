@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Auditar Base BF-ES / PHQ-9 / GAD-7 y Registrar Tesis | BIVEC</title>
-  <meta name="description" content="Audita gratis tu Excel para tesis, TFG, TFM o trabajo de grado (Alfa de Cronbach y Omega), aporta bases anónimas o registra tu estudio en BIVEC Open Lab." />
+  <title>Auditar Base Excel (Big Five, PHQ/GAD, Vocacional y Burnout) y Registrar Tesis | BIVEC</title>
+  <meta name="description" content="Audita gratis tu Excel de Big Five BF-ES, PHQ-9/GAD-7, Orientación Vocacional Holland o Burnout CBI-19 (Alfa, Omega y SPSS), aporta bases anónimas o registra tu tesis en BIVEC Open Lab." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://somosbivec.com/colaborar/" />
   <link rel="alternate" hreflang="es" href="https://somosbivec.com/colaborar/" />
@@ -331,8 +331,8 @@
   @media (max-width:680px) { .audit-kpis { grid-template-columns:1fr 1fr; } }
 </style>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261222u2" />
-  <script src="/shared/bivec-chrome.js?v=20261222u2" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v5" />
+  <script src="/shared/bivec-chrome.js?v=20261223v5" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body>
@@ -350,7 +350,7 @@
         <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTests">Tests <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
         <div id="bvcDdTests" class="bvc-dd bvc-dd-wide" role="region" aria-label="Tests y documentación">
           <div class="bvc-dd-col">
-            <div class="bvc-dd-label">Tests validados</div>
+            <div class="bvc-dd-label">4 tests validados</div>
             <a class="bvc-dd-a" href="/evaluacion/">
               <strong>Ver catálogo completo</strong>
               <span>Comparativa, modalidades y acceso directo</span>
@@ -367,17 +367,21 @@
               <strong>Orientación Vocacional (Holland)</strong>
               <span>30 ítems O*NET · 22 países · Word con gráficos</span>
             </a>
+            <a class="bvc-dd-a" href="/burnout-laboral/">
+              <strong>Burnout Laboral (CBI-19)</strong>
+              <span>Alternativa abierta al Maslach MBI · Suite B2B</span>
+            </a>
             <a class="bvc-dd-a" href="/phq-9/">
-              <strong>Test PHQ-9 (Depresión)</strong>
+              <strong>Solo PHQ-9 (Depresión)</strong>
               <span>9 ítems · baremos en español</span>
             </a>
             <a class="bvc-dd-a" href="/gad-7/">
-              <strong>Test GAD-7 (Ansiedad)</strong>
+              <strong>Solo GAD-7 (Ansiedad)</strong>
               <span>7 ítems · severidad y seguimiento</span>
             </a>
           </div>
           <div class="bvc-dd-col">
-            <div class="bvc-dd-label">Manuales y API</div>
+            <div class="bvc-dd-label">Manuales, REGEMA y API</div>
             <a class="bvc-dd-a" href="/test-big-five-es/recursos">
               <strong>Manual y recursos Big Five</strong>
               <span>PDF, baremos, Excel, SPSS, R y Python</span>
@@ -389,6 +393,14 @@
             <a class="bvc-dd-a" href="/test-orientacion-vocacional/recursos">
               <strong>Manual y recursos Vocacional</strong>
               <span>PDF, Excel sin macros, Word editable y SPSS</span>
+            </a>
+            <a class="bvc-dd-a" href="/test-burnout-cbi/recursos">
+              <strong>Manual y recursos Burnout CBI-19</strong>
+              <span>15 archivos: PDF, Excel, SPSS, R, Python, n8n</span>
+            </a>
+            <a class="bvc-dd-a" href="/burnout-laboral/meta-analisis-regema/">
+              <strong>Meta-análisis REGEMA v1.5 (PRISMA)</strong>
+              <span>22 informes hispanohablantes · CSV y código R</span>
             </a>
             <a class="bvc-dd-a" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">
               <strong>API REST y Remote MCP ↗</strong>
@@ -404,21 +416,26 @@
 
       <div class="bvc-nav-item" data-dd="herramientas">
         <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTools">Herramientas <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-        <div id="bvcDdTools" class="bvc-dd bvc-dd-wide" role="region" aria-label="Herramientas gratuitas">
+        <div id="bvcDdTools" class="bvc-dd bvc-dd-wide" role="region" aria-label="17 calculadoras gratuitas">
           <div class="bvc-dd-col">
-            <div class="bvc-dd-label">Calculadoras APA 7 gratis</div>
-            <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach, Omega y KR-20</strong><span>Fiabilidad + detección de ítems inversos</span></a>
-            <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/"><strong>Tamaño muestral (Cochran)</strong><span>Población finita/infinita + párrafo APA 7</span></a>
+            <div class="bvc-dd-label">Fiabilidad y validez APA 7</div>
+            <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega (ω)</strong><span>Fiabilidad + detección de ítems inversos</span></a>
+            <a class="bvc-dd-a" href="/herramientas/calculadora-kr20/"><strong>Calculadora KR-20 y KR-21</strong><span>Fiabilidad para ítems dicotómicos (0/1)</span></a>
+            <a class="bvc-dd-a" href="/herramientas/ave-fiabilidad-compuesta/"><strong>AVE y Fiabilidad Compuesta (CR)</strong><span>Validez convergente AFC y Fornell-Larcker</span></a>
             <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken (IC 95 %)</strong><span>Validez por juicio de expertos + Word</span></a>
-            <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk / K-S)</strong><span>Semáforo paramétrica vs. no paramétrica</span></a>
+            <a class="bvc-dd-a" href="/herramientas/indice-de-lawshe-cvr/"><strong>Índice de Lawshe (CVR y Tristán)</strong><span>Validez de contenido esencial + CVI global</span></a>
+            <a class="bvc-dd-a" href="/herramientas/kappa-cohen-fleiss/"><strong>Kappa de Cohen y Fleiss</strong><span>Acuerdo interjueces (simple y ponderado)</span></a>
+            <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/"><strong>Tamaño muestral (Cochran)</strong><span>Población finita/infinita + párrafo APA 7</span></a>
           </div>
           <div class="bvc-dd-col">
-            <div class="bvc-dd-label">Análisis, ética y verificación</div>
-            <a class="bvc-dd-a" href="/herramientas/contraste-hipotesis-apa7/"><strong>Contraste de hipótesis APA 7</strong><span>Spearman, Pearson, Chi², Mann-Whitney, Wilcoxon</span></a>
-            <a class="bvc-dd-a" href="/herramientas/generador-baremos-percentiles/"><strong>Generador de baremos y percentiles</strong><span>Terciles, estanones, puntos T y tabla Word</span></a>
-            <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado (22 países)</strong><span>Editable .docx y PDF según normativa local</span></a>
-            <a class="bvc-dd-a" href="/herramientas/calculadora-rci-cambio-clinico/"><strong>Cambio clínico fiable (RCI / ICF)</strong><span>Seguimiento T1 → T2 en consulta clínica</span></a>
-            <a class="bvc-dd-a" href="/herramientas/"><strong>Ver todas las herramientas →</strong><span>8 calculadoras + auditor Excel + verificador</span></a>
+            <div class="bvc-dd-label">Pruebas, efecto, baremos y ética</div>
+            <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk / K-S)</strong><span>Semáforo paramétrica vs. no paramétrica</span></a>
+            <a class="bvc-dd-a" href="/herramientas/correlacion-spearman-apa7/"><strong>Correlación Spearman y Pearson</strong><span>Coeficiente, IC 95 % y tabla Word APA 7</span></a>
+            <a class="bvc-dd-a" href="/herramientas/u-de-mann-whitney-apa7/"><strong>U de Mann-Whitney y t de Welch</strong><span>Comparación de 2 grupos + tamaño del efecto</span></a>
+            <a class="bvc-dd-a" href="/herramientas/chi-cuadrado-apa7/"><strong>Chi-cuadrado, V de Cramér y Fisher</strong><span>Tablas de contingencia + Word APA 7</span></a>
+            <a class="bvc-dd-a" href="/herramientas/tamano-efecto-d-cohen/"><strong>d de Cohen, g de Hedges y Glass</strong><span>Tamaño del efecto estandarizado (IC 95 %)</span></a>
+            <a class="bvc-dd-a" href="/herramientas/generador-baremos-percentiles/"><strong>Baremos, percentiles y RCI / Ética</strong><span>Percentiles, consentimiento 22 países y RCI</span></a>
+            <a class="bvc-dd-a" href="/herramientas/"><strong>Ver las 17 calculadoras gratis →</strong><span>Todas las herramientas + auditor + verificador</span></a>
           </div>
         </div>
       </div>
@@ -451,29 +468,39 @@
 <div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
   <nav class="bvc-mob-list" aria-label="Navegación móvil">
     <details class="bvc-mob-acc">
-      <summary>Tests validados <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <summary>Tests validados (4) <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
       <div class="bvc-mob-acc-body">
         <a class="bvc-mob-a" href="/evaluacion/">Catálogo completo</a>
         <a class="bvc-mob-a" href="/big-five/">Test Big Five (BF-ES)</a>
         <a class="bvc-mob-a" href="/phq-gad/">Depresión y Ansiedad (PHQ-9 / GAD-7)</a>
         <a class="bvc-mob-a" href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
+        <a class="bvc-mob-a" href="/burnout-laboral/">Burnout Laboral (CBI-19)</a>
         <a class="bvc-mob-a" href="/phq-9/">Solo PHQ-9 (Depresión)</a>
         <a class="bvc-mob-a" href="/gad-7/">Solo GAD-7 (Ansiedad)</a>
       </div>
     </details>
 
     <details class="bvc-mob-acc">
-      <summary>Herramientas gratis <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <summary>17 calculadoras gratis <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
       <div class="bvc-mob-acc-body">
-        <a class="bvc-mob-a" href="/herramientas/">Ver las 8 calculadoras gratis</a>
-        <a class="bvc-mob-a" href="/herramientas/alfa-cronbach-omega/">Alfa de Cronbach, Omega y KR-20</a>
-        <a class="bvc-mob-a" href="/herramientas/tamano-muestral-tesis/">Tamaño de muestra (Cochran)</a>
+        <a class="bvc-mob-a" href="/herramientas/">Ver las 17 calculadoras APA 7</a>
+        <a class="bvc-mob-a" href="/herramientas/alfa-cronbach-omega/">Alfa de Cronbach y Omega (ω)</a>
+        <a class="bvc-mob-a" href="/herramientas/calculadora-kr20/">Calculadora KR-20 y KR-21</a>
+        <a class="bvc-mob-a" href="/herramientas/ave-fiabilidad-compuesta/">AVE y Fiabilidad Compuesta (CR)</a>
         <a class="bvc-mob-a" href="/herramientas/v-de-aiken/">V de Aiken (Juicio de expertos)</a>
+        <a class="bvc-mob-a" href="/herramientas/indice-de-lawshe-cvr/">Índice de Lawshe (CVR / Tristán)</a>
+        <a class="bvc-mob-a" href="/herramientas/kappa-cohen-fleiss/">Kappa de Cohen y Fleiss</a>
+        <a class="bvc-mob-a" href="/herramientas/tamano-muestral-tesis/">Tamaño de muestra (Cochran)</a>
         <a class="bvc-mob-a" href="/herramientas/prueba-normalidad-shapiro-wilk/">Normalidad (Shapiro-Wilk / K-S)</a>
-        <a class="bvc-mob-a" href="/herramientas/contraste-hipotesis-apa7/">Contraste de hipótesis APA 7</a>
+        <a class="bvc-mob-a" href="/herramientas/correlacion-spearman-apa7/">Correlación de Spearman y Pearson</a>
+        <a class="bvc-mob-a" href="/herramientas/u-de-mann-whitney-apa7/">U de Mann-Whitney y t de Welch</a>
+        <a class="bvc-mob-a" href="/herramientas/chi-cuadrado-apa7/">Chi-cuadrado, V de Cramér y Fisher</a>
+        <a class="bvc-mob-a" href="/herramientas/contraste-hipotesis-apa7/">Motor Contraste de Hipótesis APA 7</a>
+        <a class="bvc-mob-a" href="/herramientas/tamano-efecto-d-cohen/">Tamaño del efecto (d / g / Glass)</a>
+        <a class="bvc-mob-a" href="/herramientas/conversor-tamano-efecto/">Conversor de tamaños del efecto</a>
         <a class="bvc-mob-a" href="/herramientas/generador-baremos-percentiles/">Generador de baremos y percentiles</a>
         <a class="bvc-mob-a" href="/herramientas/consentimiento-informado-tesis/">Consentimiento informado (22 países)</a>
-        <a class="bvc-mob-a" href="/herramientas/calculadora-rci-cambio-clinico/">Cambio clínico fiable (RCI)</a>
+        <a class="bvc-mob-a" href="/herramientas/calculadora-rci-cambio-clinico/">Cambio clínico fiable (RCI / ICF)</a>
       </div>
     </details>
 
@@ -486,6 +513,8 @@
         <a class="bvc-mob-a" href="/test-big-five-es/recursos">Manual Big Five (PDF, Excel y SPSS)</a>
         <a class="bvc-mob-a" href="/test-phq-gad-es/recursos">Manual PHQ-9 / GAD-7 (PDF y R)</a>
         <a class="bvc-mob-a" href="/test-orientacion-vocacional/recursos">Manual Vocacional (PDF, Word y Excel)</a>
+        <a class="bvc-mob-a" href="/test-burnout-cbi/recursos">Manual Burnout CBI-19 (15 archivos)</a>
+        <a class="bvc-mob-a" href="/burnout-laboral/meta-analisis-regema/">Meta-análisis REGEMA v1.5 (PRISMA)</a>
         <a class="bvc-mob-a" href="/colaborar/">Auditar Excel y colaborar</a>
         <a class="bvc-mob-a" href="/v/">Verificador de constancias (QR)</a>
         <a class="bvc-mob-a" href="/impacto/">Impacto abierto</a>
@@ -499,9 +528,9 @@
 <!-- BIVEC:HEADER:END -->
 
 <main>
-  <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Auditor BF-ES y PHQ-9/GAD-7 · 100 % en tu dispositivo</span>
-  <h1>Audita tu base BF-ES o PHQ-9/GAD-7 y registra tu tesis o TFG</h1>
-  <p class="lead">Sube tu Excel o CSV de <strong>Big Five (BF-ES)</strong> o <strong>PHQ-9 / GAD-7</strong> para depurar respuestas al azar o repetitivas, calcular α/ω y exportar tu base limpia para SPSS/Jamovi (0 PII), o registra tu tesis, TFG, TFM o trabajo de grado en Impacto Abierto.</p>
+  <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Auditor de los 4 tests BIVEC · 100 % en tu dispositivo</span>
+  <h1>Audita tu base psicométrica y registra tu tesis o TFG</h1>
+  <p class="lead">Sube tu Excel o CSV de <strong>Big Five (BF-ES)</strong>, <strong>PHQ-9 / GAD-7</strong>, <strong>Orientación Vocacional (Holland)</strong> o <strong>Burnout Laboral (CBI-19)</strong> para depurar respuestas al azar o repetitivas, calcular α/ω y exportar tu base limpia para SPSS/Jamovi (0 PII), o registra tu tesis, TFG, TFM o trabajo de grado en Impacto Abierto.</p>
   <p style="margin:-0.6rem 0 1.45rem;font-size:0.85rem;color:var(--muted);">¿Usas <strong>otro cuestionario</strong> en tu tesis? Usa la <a href="../herramientas/alfa-cronbach-omega/" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Calculadora universal de Alfa de Cronbach y Omega →</a> · ¿Recolectaste dentro de BIVEC? Actívalo en 1 clic desde <a href="../app/" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Mi cuenta</a>.</p>
 
   <div class="tabs" role="tablist" aria-label="Formas de colaborar">
@@ -535,6 +564,8 @@
               <button type="button" class="csel-opt" role="option" data-val="phq9-es-1.0" onclick="pickCsel('cselDataInst','dInst','phq9-es-1.0','Solo Depresión (PHQ-9 · 9 ítems)',this)"><span>Solo Depresión (PHQ-9 · 9 ítems)</span><span class="csel-tag">Activo</span></button>
               <button type="button" class="csel-opt" role="option" data-val="gad7-es-1.0" onclick="pickCsel('cselDataInst','dInst','gad7-es-1.0','Solo Ansiedad (GAD-7 · 7 ítems)',this)"><span>Solo Ansiedad (GAD-7 · 7 ítems)</span><span class="csel-tag">Activo</span></button>
               <button type="button" class="csel-opt" role="option" data-val="phq8-gad7-es-1.0" onclick="pickCsel('cselDataInst','dInst','phq8-gad7-es-1.0','PHQ-8 + GAD-7 (sin ítem 9 · 15 ítems)',this)"><span>PHQ-8 + GAD-7 (sin ítem 9 · 15 ítems)</span><span class="csel-tag">Activo</span></button>
+              <button type="button" class="csel-opt" role="option" data-val="cbi-19-es-1.0" onclick="pickCsel('cselDataInst','dInst','cbi-19-es-1.0','Burnout Laboral (CBI-19 · 13 o 19 ítems)',this)"><span>Burnout Laboral (CBI-19 · 13 o 19 ítems)</span><span class="csel-tag">Activo</span></button>
+              <button type="button" class="csel-opt" role="option" data-val="onet-mini-ip-es-1.0" onclick="pickCsel('cselDataInst','dInst','onet-mini-ip-es-1.0','Orientación Vocacional (Holland · 30 ítems)',this)"><span>Orientación Vocacional (Holland · 30 ítems)</span><span class="csel-tag">Activo</span></button>
             </div>
           </div>
         </div>
@@ -673,6 +704,9 @@
                 <button type="button" class="csel-opt" role="option" data-val="phq9-es-1.0" onclick="pickCsel('cselThesisInst','tInstCode','phq9-es-1.0','Solo Depresión (PHQ-9)',this)"><span>Solo Depresión (PHQ-9)</span><span class="csel-tag">Activo</span></button>
                 <button type="button" class="csel-opt" role="option" data-val="gad7-es-1.0" onclick="pickCsel('cselThesisInst','tInstCode','gad7-es-1.0','Solo Ansiedad (GAD-7)',this)"><span>Solo Ansiedad (GAD-7)</span><span class="csel-tag">Activo</span></button>
                 <button type="button" class="csel-opt" role="option" data-val="phq8-gad7-es-1.0" onclick="pickCsel('cselThesisInst','tInstCode','phq8-gad7-es-1.0','PHQ-8 + GAD-7 (sin ítem 9)',this)"><span>PHQ-8 + GAD-7 (sin ítem 9)</span><span class="csel-tag">Activo</span></button>
+                <button type="button" class="csel-opt" role="option" data-val="cbi-19-es-1.0" onclick="pickCsel('cselThesisInst','tInstCode','cbi-19-es-1.0','Burnout Laboral (CBI-19)',this)"><span>Burnout Laboral (CBI-19 · BIVEC-MT-04)</span><span class="csel-tag">Activo</span></button>
+                <button type="button" class="csel-opt" role="option" data-val="onet-mini-ip-es-1.0" onclick="pickCsel('cselThesisInst','tInstCode','onet-mini-ip-es-1.0','Orientación Vocacional (Holland · O*NET)',this)"><span>Orientación Vocacional (Holland · BIVEC-MT-03)</span><span class="csel-tag">Activo</span></button>
+                <button type="button" class="csel-opt" role="option" data-val="cbi19-regema" onclick="pickCsel('cselThesisInst','tInstCode','cbi19-regema','Meta-análisis REGEMA CBI-19 (v1.5)',this)"><span>Meta-análisis REGEMA CBI-19 (BIVEC-WP-04)</span><span class="csel-tag">Activo</span></button>
               </div>
             </div>
           </div>
@@ -709,7 +743,7 @@
           </div>
           <div class="field">
             <label for="tLink">Enlace a repositorio DSpace, DOI u ORCID (opcional)</label>
-            <input id="tLink" type="url" maxlength="200" placeholder="https://..." />
+            <input id="tLink" type="text" maxlength="200" placeholder="https://... o 0009-0001-3526-946X" />
           </div>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:0.6rem;align-items:center;">
@@ -739,10 +773,11 @@
 
       <div class="bvc-ftr-col">
         <h4>Tests</h4>
-        <a href="/evaluacion/">Catálogo de tests</a>
+        <a href="/evaluacion/">Catálogo de 4 tests</a>
         <a href="/big-five/">Big Five (BF-ES)</a>
         <a href="/phq-gad/">PHQ-9 y GAD-7</a>
         <a href="/orientacion-vocacional/">Orientación Vocacional</a>
+        <a href="/burnout-laboral/">Burnout Laboral (CBI-19)</a>
         <a href="/phq-9/">Test PHQ-9 (Depresión)</a>
         <a href="/gad-7/">Test GAD-7 (Ansiedad)</a>
       </div>
@@ -752,6 +787,8 @@
         <a href="/test-big-five-es/recursos">Manual Big Five (BF-ES)</a>
         <a href="/test-phq-gad-es/recursos">Manual PHQ-9 / GAD-7</a>
         <a href="/test-orientacion-vocacional/recursos">Manual Vocacional (Holland)</a>
+        <a href="/test-burnout-cbi/recursos">Manual Burnout CBI-19</a>
+        <a href="/burnout-laboral/meta-analisis-regema/">Meta-análisis REGEMA v1.5</a>
         <a href="/tesis/">Matriz para tesis</a>
         <a href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">API REST y MCP ↗</a>
         <a href="/llms.txt">Índice para IA (llms.txt)</a>
@@ -761,7 +798,7 @@
       <div class="bvc-ftr-col">
         <h4>Plataforma</h4>
         <a href="/app/">Mi cuenta</a>
-        <a href="/herramientas/">Herramientas gratis</a>
+        <a href="/herramientas/">17 calculadoras APA 7</a>
         <a href="/instituciones/#planes">Planes y capacidades</a>
         <a href="/colaborar/">Auditor Excel y colaborar</a>
         <a href="/impacto/">Impacto abierto</a>
@@ -842,6 +879,22 @@ const INSTRUMENTS = {
     needGad: 7,
     scaleLbl: "0–3",
     colHint: "PHQ1–PHQ8 y GAD1–GAD7"
+  },
+  "cbi-19-es-1.0": {
+    code: "cbi-19-es-1.0",
+    name: "Burnout Laboral (CBI-19)",
+    kind: "burnout",
+    items: 19,
+    scaleLbl: "0–4 o 0–100",
+    colHint: "pb1–pb6, wb1–wb7 y cb1–cb6"
+  },
+  "onet-mini-ip-es-1.0": {
+    code: "onet-mini-ip-es-1.0",
+    name: "Orientación Vocacional (Holland · O*NET Mini-IP)",
+    kind: "vocacional",
+    items: 30,
+    scaleLbl: "0–4 (o 1–5)",
+    colHint: "v1–v30 (o i1–i30)"
   }
 };
 
@@ -851,6 +904,7 @@ const ISO_MAP = {
   "uruguay":"UY","paraguay":"PY","guatemala":"GT","costa rica":"CR","panama":"PA",
   "honduras":"HN","nicaragua":"NI","cuba":"CU","el salvador":"SV",
   "rep. dominicana":"DO","republica dominicana":"DO","puerto rico":"PR",
+  "guinea ecuatorial":"GQ",
   "estados unidos":"US","ee.uu.":"US","usa":"US","brasil":"BR","brazil":"BR"
 };
 
@@ -861,6 +915,7 @@ function esc(s) {
 let parsedRows = []; // [{ responses_120, age_yr, sex_code }]
 let parsedHash = "";
 let needsOrderConfirm = false;
+let isDemoAudit = false;
 let lastReceipt = null;
 let reminderMonths = 6;
 
@@ -932,7 +987,11 @@ function pickCsel(cselId, hiddenId, val, label, btn) {
     if (pDesc) pDesc.textContent = `encontramos ${inst.items} columnas numéricas que superaron el control de rango (${inst.scaleLbl || "1–5"}). Revisa las primeras y última columna detectadas:`;
     if (pLbl) pLbl.textContent = inst.kind === "clinical"
       ? `Confirmo que estas ${inst.items} columnas corresponden al orden exacto de ${inst.name} (${inst.colHint} en escala original 0–3).`
-      : `Confirmo que estas 120 columnas corresponden al orden exacto de BF-ES (ítems 1 a 120 en escala original 1–5 sin invertir).`;
+      : inst.kind === "burnout"
+        ? `Confirmo que estas columnas corresponden al orden exacto del CBI-19 (pb1–pb6, wb1–wb7 sin invertir wb7 y opcionalmente cb1–cb6 en escala 0–4 o 0–100).`
+        : inst.kind === "vocacional"
+          ? `Confirmo que estas 30 columnas corresponden al orden exacto del O*NET Mini-IP de Holland (ítems 1 a 30 en escala 0–4 o 1–5).`
+          : `Confirmo que estas 120 columnas corresponden al orden exacto de BF-ES (ítems 1 a 120 en escala original 1–5 sin invertir).`;
     parsedRows = [];
     needsOrderConfirm = false;
     if (previewBox) previewBox.classList.remove("show");
@@ -1235,11 +1294,199 @@ function parseClinicalUpload(wb, inst) {
   throw new Error(`No se encontraron filas válidas con ${inst.items} respuestas en escala 0–3 (${inst.colHint}). Descarga la plantilla CSV oficial si necesitas ajustar tu archivo.`);
 }
 
+function parseCbiVal(v) {
+  const s = String(v ?? "").trim();
+  if (s === "" || s === "-" || /^na$/i.test(s)) return null;
+  if (/^(0|25|50|75|100)(?:\.0+)?$/.test(s)) {
+    const n = Number(s);
+    if (n === 0 || n === 25 || n === 50 || n === 75 || n === 100) return n / 25;
+  }
+  if (/^[0-4](?:\.0+)?$/.test(s)) return parseInt(s[0], 10);
+  if (/^[0-4]\s*[-–:.]\s*\S/.test(s)) return parseInt(s[0], 10);
+  return null;
+}
+
+function parseBurnoutUpload(wb, inst) {
+  const pref = ["Base_SPSS_Jamovi", "Base_CBI19_SPSS", "Base_Grupal_SPSS"];
+  const orderedSheets = [...pref.filter(n => wb.SheetNames.includes(n)), ...wb.SheetNames.filter(n => !pref.includes(n))];
+  const CANON = ["pb1","pb2","pb3","pb4","pb5","pb6","wb1","wb2","wb3","wb4","wb5","wb6","wb7","cb1","cb2","cb3","cb4","cb5","cb6"];
+  for (const sh of orderedSheets) {
+    const rows = XLSX.utils.sheet_to_json(wb.Sheets[sh], { header: 1, defval: "" });
+    if (!rows.length) continue;
+    for (let rIdx = 0; rIdx < Math.min(6, rows.length); rIdx++) {
+      const row = rows[rIdx];
+      if (!Array.isArray(row) || row.length < 13) continue;
+      const colMap = new Map();
+      let ageCol = -1, sexCol = -1;
+      row.forEach((cell, cIdx) => {
+        const raw = String(cell ?? "").trim();
+        const norm = raw.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        if (ageCol === -1 && /^(edad|age|anos|age_yr)$/.test(norm)) ageCol = cIdx;
+        if (sexCol === -1 && /^(sexo|sex|sex_code|genero|gender)$/.test(norm)) sexCol = cIdx;
+        const mc = norm.match(/^(pb|wb|cb)[_\s.-]?0*([1-7])$/);
+        if (mc) {
+          const k = mc[1] + String(Number(mc[2]));
+          const idx = CANON.indexOf(k);
+          if (idx >= 0 && !colMap.has(idx)) colMap.set(idx, cIdx);
+        } else {
+          const mi = norm.match(/^(?:cbi|i|item|p|q)[_\s.-]?0*(\d{1,2})$/);
+          if (mi) {
+            const num = Number(mi[1]);
+            if (num >= 1 && num <= 19 && !colMap.has(num - 1)) colMap.set(num - 1, cIdx);
+          }
+        }
+      });
+      const has13 = Array.from({ length: 13 }, (_, k) => colMap.has(k)).every(Boolean);
+      const has19 = has13 && Array.from({ length: 6 }, (_, k) => colMap.has(13 + k)).every(Boolean);
+      if (has13) {
+        const out = [];
+        for (let r = rIdx + 1; r < rows.length; r++) {
+          const line = rows[r];
+          if (!Array.isArray(line)) continue;
+          const vec = [];
+          let pbOk = 0, wbOk = 0;
+          for (let k = 0; k < (has19 ? 19 : 13); k++) {
+            const val = parseCbiVal(line[colMap.get(k)]);
+            vec.push(val);
+            if (val !== null) { if (k < 6) pbOk++; else if (k < 13) wbOk++; }
+          }
+          if (pbOk < 3 && wbOk < 4) continue;
+          out.push({
+            responses_19: vec,
+            age_yr: ageCol >= 0 ? parseAgeVal(line[ageCol]) : null,
+            sex_code: sexCol >= 0 ? parseSexVal(line[sexCol]) : "N"
+          });
+        }
+        if (out.length) return { rows: out, mode: "headers_exact", preview: null };
+      }
+    }
+    // Positional fallback (19 or 13 contiguous 0-4 / 0-100 columns)
+    for (const targetLen of [19, 13]) {
+      const outPos = [];
+      let detStart = -1, firstVals = null;
+      for (let r = 0; r < rows.length; r++) {
+        const line = rows[r];
+        if (!Array.isArray(line) || line.length < targetLen) continue;
+        const nums = line.map(parseCbiVal);
+        for (let st = 0; st <= nums.length - targetLen; st++) {
+          let ok = true;
+          for (let j = 0; j < targetLen; j++) if (nums[st + j] === null) { ok = false; break; }
+          if (ok) {
+            if (detStart === -1) { detStart = st; firstVals = nums.slice(st, st + targetLen); }
+            if (st === detStart) outPos.push({ responses_19: nums.slice(st, st + targetLen), age_yr: null, sex_code: "N" });
+            break;
+          }
+        }
+      }
+      if (outPos.length) {
+        return {
+          rows: outPos,
+          mode: "positional",
+          preview: [`Col ${detStart + 1} = ${firstVals[0]}`, `Col ${detStart + 2} = ${firstVals[1]}`, "…", `Col ${detStart + targetLen} = ${firstVals[targetLen - 1]}`]
+        };
+      }
+    }
+  }
+  throw new Error("No se encontraron filas válidas del CBI-19 (13 o 19 columnas en escala 0–4 o 0–100: pb1–pb6, wb1–wb7, cb1–cb6). Descarga la plantilla CSV oficial si necesitas ajustar tu archivo.");
+}
+
+function parseVocValRaw(v) {
+  const s = String(v ?? "").trim();
+  if (/^[0-5](?:\.0+)?$/.test(s)) return parseInt(s[0], 10);
+  if (/^[0-5]\s*[-–:.]\s*\S/.test(s)) return parseInt(s[0], 10);
+  return null;
+}
+
+function normalizeVocRows(rawList) {
+  let hasZero = false, hasFive = false;
+  for (const r of rawList) {
+    for (const v of r.vec) { if (v === 0) hasZero = true; if (v === 5) hasFive = true; }
+  }
+  const shift = (!hasZero && hasFive) ? 1 : 0;
+  return rawList.map(r => {
+    const adj = r.vec.map(v => v - shift);
+    if (adj.some(v => v < 0 || v > 4)) return null;
+    return { responses_30: adj.join(""), age_yr: r.age_yr, sex_code: r.sex_code };
+  }).filter(Boolean);
+}
+
+function parseVocationalUpload(wb, inst) {
+  const pref = ["Base_SPSS_Jamovi", "Base_Vocacional_SPSS", "Base_Grupal_SPSS"];
+  const orderedSheets = [...pref.filter(n => wb.SheetNames.includes(n)), ...wb.SheetNames.filter(n => !pref.includes(n))];
+  for (const sh of orderedSheets) {
+    const rows = XLSX.utils.sheet_to_json(wb.Sheets[sh], { header: 1, defval: "" });
+    if (!rows.length) continue;
+    for (let rIdx = 0; rIdx < Math.min(6, rows.length); rIdx++) {
+      const row = rows[rIdx];
+      if (!Array.isArray(row) || row.length < 30) continue;
+      const itemMap = new Map();
+      let ageCol = -1, sexCol = -1;
+      row.forEach((cell, cIdx) => {
+        const raw = String(cell ?? "").trim();
+        const norm = raw.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        if (ageCol === -1 && /^(edad|age|anos|age_yr)$/.test(norm)) ageCol = cIdx;
+        if (sexCol === -1 && /^(sexo|sex|sex_code|genero|gender)$/.test(norm)) sexCol = cIdx;
+        let m = raw.match(/^(?:v|voc|ip|onet|i|item|ítem|p|q)[_\s.-]?0*(\d{1,2})$/i);
+        if (!m) m = raw.match(/^0*(\d{1,2})\s*[.):\-–]\s*\S/);
+        if (m) {
+          const num = Number(m[1]);
+          if (num >= 1 && num <= 30 && !itemMap.has(num)) itemMap.set(num, cIdx);
+        }
+      });
+      if (itemMap.size === 30) {
+        const rawList = [];
+        for (let r = rIdx + 1; r < rows.length; r++) {
+          const line = rows[r];
+          if (!Array.isArray(line)) continue;
+          const vec = [];
+          let ok = true;
+          for (let k = 1; k <= 30; k++) {
+            const v = parseVocValRaw(line[itemMap.get(k)]);
+            if (v === null) { ok = false; break; }
+            vec.push(v);
+          }
+          if (!ok) continue;
+          rawList.push({ vec, age_yr: ageCol >= 0 ? parseAgeVal(line[ageCol]) : null, sex_code: sexCol >= 0 ? parseSexVal(line[sexCol]) : "N" });
+        }
+        const normRows = normalizeVocRows(rawList);
+        if (normRows.length) return { rows: normRows, mode: "headers_exact", preview: null };
+      }
+    }
+    const rawPos = [];
+    let detStart = -1, firstVals = null;
+    for (let r = 0; r < rows.length; r++) {
+      const line = rows[r];
+      if (!Array.isArray(line) || line.length < 30) continue;
+      const nums = line.map(parseVocValRaw);
+      for (let st = 0; st <= nums.length - 30; st++) {
+        let ok = true;
+        for (let j = 0; j < 30; j++) if (nums[st + j] === null) { ok = false; break; }
+        if (ok) {
+          if (detStart === -1) { detStart = st; firstVals = nums.slice(st, st + 30); }
+          if (st === detStart) rawPos.push({ vec: nums.slice(st, st + 30), age_yr: null, sex_code: "N" });
+          break;
+        }
+      }
+    }
+    const normPos = normalizeVocRows(rawPos);
+    if (normPos.length) {
+      return {
+        rows: normPos,
+        mode: "positional",
+        preview: [`Col ${detStart + 1} = ${firstVals[0]}`, `Col ${detStart + 2} = ${firstVals[1]}`, "…", `Col ${detStart + 30} = ${firstVals[29]}`]
+      };
+    }
+  }
+  throw new Error("No se encontraron filas completas con 30 ítems vocacionales (v1–v30 o i1–i30 en escala 0–4 o 1–5). Descarga la plantilla CSV oficial si necesitas ajustar tu archivo.");
+}
+
 async function parseUploadFile(file, inst) {
   await loadXlsxLib();
   const buf = await file.arrayBuffer();
   const wb = XLSX.read(buf, { type: "array" });
   if (inst.kind === "clinical") return parseClinicalUpload(wb, inst);
+  if (inst.kind === "burnout") return parseBurnoutUpload(wb, inst);
+  if (inst.kind === "vocacional") return parseVocationalUpload(wb, inst);
   const sheetNames = wb.SheetNames.includes("Base_SPSS_Jamovi")
     ? ["Base_SPSS_Jamovi", ...wb.SheetNames.filter(s => s !== "Base_SPSS_Jamovi")]
     : wb.SheetNames;
@@ -1508,6 +1755,99 @@ function runLocalPsychometricAudit(rows, inst, fileName) {
     return { inst, fileName, totalN: rows.length, validN: validRows.length, flaggedN, item9Pos, scales, audited };
   }
 
+  if (inst.kind === "burnout") {
+    const scoreMean100 = (arr, minOk) => {
+      const vals = arr.filter(v => v !== null && v !== undefined && Number.isFinite(v));
+      if (vals.length < minOk) return null;
+      return (vals.reduce((a, b) => a + b, 0) / vals.length) * 25;
+    };
+    let hasCbAny = false;
+    rows.forEach((r, idx) => {
+      const vec = Array.isArray(r.responses_19) ? r.responses_19 : [];
+      const pbRaw = vec.slice(0, 6);
+      const wbRaw = vec.slice(6, 13);
+      const wbKeyed = wbRaw.map((v, i) => (v === null || v === undefined) ? null : (i === 6 ? (4 - v) : v));
+      const cbRaw = vec.length >= 19 ? vec.slice(13, 19) : [];
+      const cbHas = cbRaw.filter(v => v !== null && v !== undefined).length >= 3;
+      if (cbHas) hasCbAny = true;
+      const nonNull = vec.filter(v => v !== null && v !== undefined);
+      let maxRun = 1, cur = 1;
+      for (let i = 1; i < nonNull.length; i++) {
+        if (nonNull[i] === nonNull[i - 1]) { cur++; if (cur > maxRun) maxRun = cur; } else cur = 1;
+      }
+      const isFlagged = maxRun >= 12;
+      if (isFlagged) flaggedN++;
+      audited.push({
+        idx: idx + 1,
+        valid: !isFlagged,
+        reason: isFlagged ? `Cadena idéntica (LongString=${maxRun})` : "Válido",
+        maxRun,
+        raw: vec,
+        pbKeyed: pbRaw.map(v => v !== null ? v * 25 : null),
+        wbKeyed: wbKeyed.map(v => v !== null ? v * 25 : null),
+        cbKeyed: cbRaw.map(v => v !== null ? v * 25 : null),
+        pbScore: scoreMean100(pbRaw, 3),
+        wbScore: scoreMean100(wbKeyed, 4),
+        cbScore: cbHas ? scoreMean100(cbRaw, 3) : null,
+        age_yr: r.age_yr, sex_code: r.sex_code
+      });
+    });
+    const validRows = audited.filter(x => x.valid);
+    const completeMat = (list, len) => list.filter(v => v.length === len && v.every(x => x !== null && Number.isFinite(x)));
+    const meanStatsFromArr = (mat, scores) => {
+      const st = computeAlphaOmega(mat);
+      const sc = scores.filter(v => v !== null && Number.isFinite(v));
+      if (sc.length >= 2) {
+        const m = sc.reduce((a, b) => a + b, 0) / sc.length;
+        const sd = Math.sqrt(sc.reduce((a, b) => a + (b - m) ** 2, 0) / (sc.length - 1));
+        st.mean = m; st.sd = sd;
+      }
+      return st;
+    };
+    const scales = [
+      { name: "Burnout Personal (PB · 0–100)", k: 6, ...meanStatsFromArr(completeMat(validRows.map(x => x.pbKeyed), 6), validRows.map(x => x.pbScore)) },
+      { name: "Burnout Laboral (WB · 0–100 · wb7 inv.)", k: 7, ...meanStatsFromArr(completeMat(validRows.map(x => x.wbKeyed), 7), validRows.map(x => x.wbScore)) }
+    ];
+    if (hasCbAny) {
+      scales.push({ name: "Burnout Clientes (CB · 0–100)", k: 6, ...meanStatsFromArr(completeMat(validRows.map(x => x.cbKeyed), 6), validRows.map(x => x.cbScore)) });
+    }
+    return { inst, fileName, totalN: rows.length, validN: validRows.length, flaggedN, item9Pos: 0, scales, audited };
+  }
+
+  if (inst.kind === "vocacional") {
+    const RIASEC_NAMES = [
+      { code: "R", name: "Realista (R · 0–20)" },
+      { code: "I", name: "Investigativo (I · 0–20)" },
+      { code: "A", name: "Artístico (A · 0–20)" },
+      { code: "S", name: "Social (S · 0–20)" },
+      { code: "E", name: "Empresarial (E · 0–20)" },
+      { code: "C", name: "Convencional (C · 0–20)" }
+    ];
+    rows.forEach((r, idx) => {
+      const raw = Array.from(String(r.responses_30 || ""), ch => ch.charCodeAt(0) - 48);
+      let maxRun = 1, cur = 1;
+      for (let i = 1; i < raw.length; i++) {
+        if (raw[i] === raw[i - 1]) { cur++; if (cur > maxRun) maxRun = cur; } else cur = 1;
+      }
+      const isFlagged = maxRun >= 18;
+      if (isFlagged) flaggedN++;
+      const subVecs = [0, 1, 2, 3, 4, 5].map(d => [raw[d], raw[d + 6], raw[d + 12], raw[d + 18], raw[d + 24]]);
+      const subTots = subVecs.map(v => v.reduce((a, b) => a + b, 0));
+      audited.push({
+        idx: idx + 1,
+        valid: !isFlagged,
+        reason: isFlagged ? `Patrón invariante (LongString=${maxRun})` : "Válido",
+        maxRun, raw, subVecs, subTots,
+        age_yr: r.age_yr, sex_code: r.sex_code
+      });
+    });
+    const validRows = audited.filter(x => x.valid);
+    const scales = RIASEC_NAMES.map((d, dIdx) => ({
+      name: d.name, k: 5, ...computeAlphaOmega(validRows.map(x => x.subVecs[dIdx]))
+    }));
+    return { inst, fileName, totalN: rows.length, validN: validRows.length, flaggedN, item9Pos: 0, scales, audited };
+  }
+
   // Big Five BF-ES (120 items, 5 domains x 24 items)
   const neg = inst.negItems;
   rows.forEach((r, idx) => {
@@ -1590,7 +1930,14 @@ function renderAuditPanel(audit) {
   document.getElementById("auditApaText").textContent = apaTxt;
   panel.classList.add("show");
   const rb = document.getElementById("recipBox");
-  if (rb) rb.style.display = "block";
+  const subEl = document.getElementById("auditSub");
+  if (isDemoAudit) {
+    if (rb) rb.style.display = "none";
+    if (subEl) subEl.textContent = "Modo demostración (muestra sintética de prueba) · Sube tu archivo real para habilitar el aporte anónimo a baremos";
+  } else {
+    if (rb) rb.style.display = "block";
+    if (subEl) subEl.textContent = "Calculado 100 % en tu dispositivo · Ningún dato salió de tu navegador";
+  }
 }
 
 function copyAuditApa(btn) {
@@ -1614,6 +1961,32 @@ function downloadCleanedAuditExcel() {
       };
       r.pVals.forEach((v, i) => obj["PHQ" + (i + 1)] = v);
       r.gVals.forEach((v, i) => obj["GAD" + (i + 1)] = v);
+      return obj;
+    });
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), "Base_Limpia_SPSS");
+  } else if (a.inst.kind === "burnout") {
+    const COLS = ["pb1","pb2","pb3","pb4","pb5","pb6","wb1","wb2","wb3","wb4","wb5","wb6","wb7","cb1","cb2","cb3","cb4","cb5","cb6"];
+    const rows = a.audited.map(r => {
+      const obj = {
+        Caso: r.idx, Incluir_Analisis: r.valid ? 1 : 0, Estado_Calidad: r.reason,
+        LongString: r.maxRun, Edad: r.age_yr ?? "", Sexo: r.sex_code || "N",
+        CBI_PB_0_100: r.pbScore != null ? Number(r.pbScore.toFixed(2)) : "",
+        CBI_WB_0_100: r.wbScore != null ? Number(r.wbScore.toFixed(2)) : "",
+        CBI_CB_0_100: r.cbScore != null ? Number(r.cbScore.toFixed(2)) : ""
+      };
+      r.raw.forEach((v, i) => { if (COLS[i]) obj[COLS[i]] = v ?? ""; });
+      return obj;
+    });
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), "Base_Limpia_SPSS");
+  } else if (a.inst.kind === "vocacional") {
+    const rows = a.audited.map(r => {
+      const obj = {
+        Caso: r.idx, Incluir_Analisis: r.valid ? 1 : 0, Estado_Calidad: r.reason,
+        LongString: r.maxRun, Edad: r.age_yr ?? "", Sexo: r.sex_code || "N",
+        RIASEC_R: r.subTots[0], RIASEC_I: r.subTots[1], RIASEC_A: r.subTots[2],
+        RIASEC_S: r.subTots[3], RIASEC_E: r.subTots[4], RIASEC_C: r.subTots[5]
+      };
+      r.raw.forEach((v, i) => obj["v" + (i + 1)] = v);
       return obj;
     });
     XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rows), "Base_Limpia_SPSS");
@@ -1656,7 +2029,7 @@ function downloadAuditPdfCert(btn) {
         .replace(/≥/g, ">=")
         .replace(/≤/g, "<=")
         .replace(/•/g, "-")
-        .replace(/[--–]/g, "-")
+        .replace(/[\u2013\u2014]/g, "-")
         .replace(/·/g, "|");
       const fmt2 = v => (v === null || v === undefined || Number.isNaN(v)) ? "-" : v.toFixed(2).replace(".", ",");
       doc.setFillColor(20, 43, 71);
@@ -1755,6 +2128,36 @@ function runColabDemoSample() {
       }
       csvLines.push(row.join(","));
     }
+  } else if (inst.kind === "burnout") {
+    const COLS = ["pb1","pb2","pb3","pb4","pb5","pb6","wb1","wb2","wb3","wb4","wb5","wb6","wb7","cb1","cb2","cb3","cb4","cb5","cb6"];
+    csvLines.push(["ID", ...COLS].join(","));
+    for (let r = 0; r < n; r++) {
+      const base = (r % 5) * 0.85;
+      const row = ["DEMO-" + String(r + 1).padStart(2, "0")];
+      for (let k = 0; k < 19; k++) {
+        const keyed = Math.max(0, Math.min(4, Math.round(base + (((r * 7 + k * 5) % 5) - 2) * 0.35)));
+        const raw = (k === 12) ? (4 - keyed) : keyed; // wb7 inverted in raw responses
+        row.push(String(raw));
+      }
+      csvLines.push(row.join(","));
+    }
+  } else if (inst.kind === "vocacional") {
+    const hdr = ["ID"];
+    for (let i = 1; i <= 30; i++) hdr.push("v" + i);
+    csvLines.push(hdr.join(","));
+    for (let r = 0; r < n; r++) {
+      const prof = [
+        (r * 3) % 5, (r * 7 + 1) % 5, (r * 5 + 2) % 5,
+        (r * 9 + 3) % 5, (r * 11 + 1) % 5, (r * 13 + 2) % 5
+      ];
+      const row = ["DEMO-" + String(r + 1).padStart(2, "0")];
+      for (let i = 0; i < 30; i++) {
+        const d = i % 6;
+        const v = Math.max(0, Math.min(4, Math.round(prof[d] * 0.8 + (((r + i) % 3) - 1) * 0.5)));
+        row.push(String(v));
+      }
+      csvLines.push(row.join(","));
+    }
   } else {
     const hdr = ["ID"];
     for (let i = 1; i <= 120; i++) hdr.push("i" + i);
@@ -1780,10 +2183,12 @@ function runColabDemoSample() {
     }
   }
   const f = new File([csvLines.join("\n")], "muestra_ejemplo_" + inst.code + "_n36.csv", { type: "text/csv" });
-  handleFile(f);
+  isDemoAudit = true;
+  handleFile(f, true);
 }
 
-async function handleFile(file) {
+async function handleFile(file, demoMode) {
+  isDemoAudit = Boolean(demoMode);
   parsedRows = [];
   parsedHash = "";
   lastAudit = null;
@@ -1810,7 +2215,7 @@ async function handleFile(file) {
 
   try {
     const parsed = await parseUploadFile(file, inst);
-    if (inst.kind !== "clinical") {
+    if (inst.kind === "bfes") {
       const fp = verifyBfesFingerprint(parsed.rows, inst.negItems);
       if (!fp.ok) {
         dz.classList.add("bad");
@@ -1826,7 +2231,7 @@ async function handleFile(file) {
       const fDig = await crypto.subtle.digest("SHA-256", fBuf);
       parsedHash = Array.from(new Uint8Array(fDig)).map(b => b.toString(16).padStart(2, "0")).join("");
     } catch (e) {
-      parsedHash = await sha256Hex(parsed.rows.map(r => r.responses_120 || r.responses_17 || "").join("\n"));
+      parsedHash = await sha256Hex(parsed.rows.map(r => r.responses_120 || r.responses_17 || r.responses_30 || (Array.isArray(r.responses_19) ? r.responses_19.join(",") : "")).join("\n"));
     }
 
     // Run instant 100% client-side psychometric audit & deliver free thesis value FIRST!
@@ -1876,6 +2281,31 @@ function downloadTemplateCSV() {
       const vals = Array.from({ length: phqCols.length + gadCols.length }, (_, k) => {
         const jitter = ((r * 3 + k) % 3) - 1;
         const v = Math.max(0, Math.min(3, baseSev[r] + (k % 2 === 0 ? 0 : jitter)));
+        return String(v);
+      });
+      return [age, sex, ...vals].join(",");
+    });
+  } else if (inst.kind === "burnout") {
+    const COLS = ["pb1","pb2","pb3","pb4","pb5","pb6","wb1","wb2","wb3","wb4","wb5","wb6","wb7","cb1","cb2","cb3","cb4","cb5","cb6"];
+    headers = ["edad", "sexo", ...COLS];
+    const baseLv = [1, 2, 3, 2, 0, 3, 1, 2];
+    rows = demoMeta.map(([age, sex], r) => {
+      const vals = COLS.map((_, k) => {
+        const keyed = Math.max(0, Math.min(4, baseLv[r] + (((r + k) % 3) - 1)));
+        return String(k === 12 ? (4 - keyed) : keyed);
+      });
+      return [age, sex, ...vals].join(",");
+    });
+  } else if (inst.kind === "vocacional") {
+    headers = ["edad", "sexo", ...Array.from({ length: 30 }, (_, k) => "v" + (k + 1))];
+    const profiles = [
+      [3, 4, 2, 1, 2, 3], [1, 2, 4, 4, 2, 1], [4, 3, 1, 1, 2, 3], [1, 3, 3, 4, 3, 2],
+      [2, 2, 1, 3, 4, 4], [3, 4, 3, 2, 1, 2], [2, 1, 4, 3, 3, 1], [1, 3, 2, 2, 3, 4]
+    ];
+    rows = demoMeta.map(([age, sex], r) => {
+      const vals = Array.from({ length: 30 }, (_, i) => {
+        const d = i % 6;
+        const v = Math.max(0, Math.min(4, profiles[r][d] + (((r + i) % 3 === 0) ? 0 : ((r + i) % 2 ? 1 : -1)) * (i >= 18 ? 1 : 0)));
         return String(v);
       });
       return [age, sex, ...vals].join(",");
@@ -1945,6 +2375,11 @@ document.getElementById("dataForm").addEventListener("submit", async (ev) => {
   errBox.className = "msg-box"; errBox.textContent = "";
   rcCard.classList.remove("show");
 
+  if (isDemoAudit) {
+    errBox.className = "msg-box err";
+    errBox.textContent = "Esta es una muestra sintética de demostración y no puede enviarse a los baremos reales. Sube tu propio archivo .xlsx o .csv.";
+    return;
+  }
   if (!parsedRows.length) {
     errBox.className = "msg-box err";
     errBox.textContent = "Primero sube un archivo .xlsx o .csv válido que supere la verificación automática.";
@@ -2354,7 +2789,7 @@ async function openConstanciaPreview(rec, isSample) {
     card.querySelector("#bivecCertDlDocx").onclick = async () => {
       if (!window.BivecDocxApa7 || !window.BivecDocxApa7.downloadImageAnnexDocx) {
         try {
-          await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "/shared/bivec-docx-apa7.js?v=20261221u7"; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+          await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "/shared/bivec-docx-apa7.js?v=20261223v5"; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
         } catch (e) {}
       }
       if (window.BivecDocxApa7 && window.BivecDocxApa7.downloadImageAnnexDocx) {

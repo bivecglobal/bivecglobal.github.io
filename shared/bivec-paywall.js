@@ -178,6 +178,38 @@
           switchTo: "pro_annual"
         };
       }
+      if (c.trigger === "b2b_burnout_docx") {
+        return {
+          badge: "Pase de Estudio / Pulso B2B · Pago único",
+          title: "Descargar Informe Ejecutivo B2B de Burnout (.docx)",
+          price: "$29 USD",
+          term: "pago único · sin suscripción · 1 pulso organizacional",
+          cta: "Desbloquear Informe Ejecutivo ($29 USD)",
+          bullets: [
+            "Informe directivo Word (.docx) editable con Mapa de Calor (k ≥ 10), Pareto JD-R y plan 30-60-90 ISO 45003",
+            "Seguimiento longitudinal T1 → T2 (SGIC 0-PII, MID y RCI 95 %) + puente regulatorio por país",
+            "Amplía tu grupo hasta 500 personas + logo propio sin marca BIVEC"
+          ],
+          switchLabel: "¿Aplicas pulsos en varios clientes o todo el año? Ver BIVEC Pro ($149 USD/año)",
+          switchTo: "pro_annual"
+        };
+      }
+      if (c.trigger === "voc_school_zip") {
+        return {
+          badge: "Pase de Estudio Escolar · Pago único",
+          title: totalN > 30 ? `Descargar ZIP completo (${totalN} informes Word + Excel)` : "Exportación masiva y marca blanca Vocacional",
+          price: "$29 USD",
+          term: "pago único · sin suscripción · hasta 500 alumnos",
+          cta: "Desbloquear ZIP y Marca Blanca ($29 USD)",
+          bullets: [
+            "Descarga en 1 clic todos los informes individuales Word (.docx) con gráficos + Informe Ejecutivo + Excel",
+            "Activa modo comercial / consultorio con tu propio membrete y logo sin marca BIVEC",
+            "Hasta 30 alumnos en Modo Aula académico siempre gratis; Pase amplía hasta 500"
+          ],
+          switchLabel: "¿Evalúas varios colegios o cursos al año? Ver BIVEC Pro ($149 USD/año)",
+          switchTo: "pro_annual"
+        };
+      }
       if (!c.studyCode && (c.trigger === "study_pass" || c.trigger === "account_plan" || c.trigger === "report_logo" || c.trigger === "team_workspace" || c.trigger === "battery_one")) {
         return {
           badge: "Pase de Estudio · Pago único",
@@ -186,10 +218,10 @@
           term: "pago único · sin suscripción · hasta 500 personas",
           cta: "Activar Pase de Estudio ($29 USD)",
           bullets: [
-            "Amplía 1 grupo hasta 500 personas (sin renovación automática)",
-            "Descarga todos los PDFs individuales de ese grupo en 1 solo .zip (1 clic)",
-            "Tu propio logo en los PDFs de ese grupo (sin marca BIVEC)",
-            "Une 2 tests seguidos en 1 solo enlace (Big Five + PHQ-9/GAD-7)"
+            "Amplía 1 grupo hasta 500 personas en cualquiera de los 4 tests (sin renovación automática)",
+            "Descarga todos los informes individuales en 1 .zip + Informe Ejecutivo B2B de Burnout (.docx)",
+            "Tu propio logo en los informes de ese grupo (sin marca BIVEC)",
+            "Une 2 tests seguidos en 1 solo enlace (Big Five, PHQ-9/GAD-7, Vocacional o Burnout CBI-19)"
           ],
           switchLabel: "¿Evalúas todo el año o necesitas espacios separados? Ver BIVEC Pro ($149 USD/año)",
           switchTo: "pro_annual"
@@ -214,10 +246,10 @@
     // pro_annual
     let title = "BIVEC Pro (todos tus estudios)";
     let bullets = [
-      "Grupos ilimitados (hasta 2.000 personas) + .zip (1 PDF unido por persona o 2 carpetas)",
-      "PDFs de Evolución longitudinal (T1 → Tn con RCI y MCID) ilimitados y sin marca",
-      "Tu propio logo en todos tus PDFs (1 a 1 y grupales, sin marca BIVEC)",
-      "2 tests seguidos en grupos ilimitados + espacios separados por centro o cliente"
+      "Grupos ilimitados (hasta 2.000 personas) en los 4 tests + .zip masivos y Suite B2B Burnout (.docx)",
+      "Informes de Evolución longitudinal (T1 → Tn con RCI y MID) ilimitados y sin marca",
+      "Tu propio logo en todos tus PDFs y Word (1 a 1 y grupales, sin marca BIVEC)",
+      "2 tests seguidos en grupos ilimitados + espacios separados por centro, colegio o cliente"
     ];
     if (c.trigger === "report_logo") {
       title = "Tu logo en todos tus PDFs";
@@ -722,7 +754,7 @@
   function open(opts) {
     const o = opts || {};
     const trigger = o.trigger || "account_plan";
-    const studyTriggers = new Set(["study_pass", "study_zip", "study_cap", "battery_chain", "pre_create_cap", "report_logo"]);
+    const studyTriggers = new Set(["study_pass", "study_zip", "study_cap", "battery_chain", "pre_create_cap", "report_logo", "b2b_burnout_docx", "voc_school_zip"]);
     const defaultPlan = (o.preferredPlan === "study_pass" || o.preferredPlan === "pro_annual")
       ? o.preferredPlan
       : (studyTriggers.has(trigger) ? "study_pass" : "pro_annual");

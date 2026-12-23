@@ -182,6 +182,56 @@
           plain: "Rounds, J., Wee, C. J. M., Cao, M., Song, Q. C., & Lewis, P. (2016). Development of an O*NET Mini Interest Profiler (Mini-IP) for mobile devices: Psychometric characteristics. National Center for O*NET Development, U.S. Department of Labor. https://www.onetcenter.org/reports/Mini-IP.html"
         }
       ]
+    },
+    "burnout": {
+      shortCode: "CBI-19",
+      manualCode: "BIVEC-MT-04 v2.0",
+      portalUrl: "https://somosbivec.com/burnout-laboral/",
+      instrumentHtml:
+        "Para la evaluación del desgaste ocupacional se aplicó el <em>Copenhagen Burnout Inventory</em> en su adaptación al español (CBI-19; Kristensen et al., 2005; Molinero Ruiz et al., 2013), compuesto por 19 reactivos distribuidos en tres subescalas independientes (0 a 100 puntos): Desgaste Personal (PB, 6 ítems), Desgaste Laboral (WB, 7 ítems con inversión única en <code>wb7</code>) y Desgaste por Clientes (CB, 6 ítems opcionales). La aplicación digital sin datos personales, calificación determinística (regla de prorrateo &ge; 50 % y redondeo <code>ROUND_HALF_UP</code>) y control automático de calidad de respuesta siguieron el protocolo abierto <code>BIVEC-MT-04 v2.0</code> y los valores de referencia meta-analíticos sectoriales <code>BIVEC-WP-04 v1.5</code> (Imbaquingo Castro, 2026).",
+      instrumentPlain:
+        "Para la evaluación del desgaste ocupacional se aplicó el Copenhagen Burnout Inventory en su adaptación al español (CBI-19; Kristensen et al., 2005; Molinero Ruiz et al., 2013), compuesto por 19 reactivos distribuidos en tres subescalas independientes (0 a 100 puntos): Desgaste Personal (PB, 6 ítems), Desgaste Laboral (WB, 7 ítems con inversión única en wb7) y Desgaste por Clientes (CB, 6 ítems opcionales). La aplicación digital sin datos personales, calificación determinística (regla de prorrateo >= 50 % y redondeo ROUND_HALF_UP) y control automático de calidad de respuesta siguieron el protocolo abierto BIVEC-MT-04 v2.0 y los valores de referencia meta-analíticos sectoriales BIVEC-WP-04 v1.5 (Imbaquingo Castro, 2026).",
+      references: [
+        {
+          type: "RPRT",
+          sortKey: "imbaquingo_cbi",
+          authors: ["Imbaquingo Castro, J. A."],
+          year: 2026,
+          title: "Manual Técnico del Copenhagen Burnout Inventory en Español (CBI-19, BIVEC-MT-04 v2.0) y Meta-Análisis REGEMA en Español (BIVEC-WP-04 v1.5)",
+          publisher: "BIVEC Open Lab",
+          url: "https://somosbivec.com/burnout-laboral/",
+          html: "Imbaquingo Castro, J. A. (2026). <em>Manual Técnico del Copenhagen Burnout Inventory en Español (CBI-19, BIVEC-MT-04 v2.0) y Meta-Análisis REGEMA (BIVEC-WP-04 v1.5)</em>. BIVEC Open Lab. https://somosbivec.com/burnout-laboral/",
+          plain: "Imbaquingo Castro, J. A. (2026). Manual Técnico del Copenhagen Burnout Inventory en Español (CBI-19, BIVEC-MT-04 v2.0) y Meta-Análisis REGEMA (BIVEC-WP-04 v1.5). BIVEC Open Lab. https://somosbivec.com/burnout-laboral/"
+        },
+        {
+          type: "JOUR",
+          sortKey: "kristensen2005",
+          authors: ["Kristensen, T. S.", "Borritz, M.", "Villadsen, E.", "Christensen, K. B."],
+          year: 2005,
+          title: "The Copenhagen Burnout Inventory: A new tool for the assessment of burnout",
+          journal: "Work & Stress",
+          volume: "19",
+          issue: "3",
+          pages: "192-207",
+          doi: "10.1080/02678370500297720",
+          html: "Kristensen, T. S., Borritz, M., Villadsen, E., &amp; Christensen, K. B. (2005). The Copenhagen Burnout Inventory: A new tool for the assessment of burnout. <em>Work &amp; Stress</em>, <em>19</em>(3), 192–207. https://doi.org/10.1080/02678370500297720",
+          plain: "Kristensen, T. S., Borritz, M., Villadsen, E., & Christensen, K. B. (2005). The Copenhagen Burnout Inventory: A new tool for the assessment of burnout. Work & Stress, 19(3), 192-207. https://doi.org/10.1080/02678370500297720"
+        },
+        {
+          type: "JOUR",
+          sortKey: "molinero2013",
+          authors: ["Molinero Ruiz, E.", "Basart Gómez-Quintero, H.", "Moncada Lluis, S."],
+          year: 2013,
+          title: "Fiabilidad y validez del Copenhagen Burnout Inventory para su uso en España",
+          journal: "Revista Española de Salud Pública",
+          volume: "87",
+          issue: "2",
+          pages: "165-179",
+          doi: "10.4321/S1135-57272013000200006",
+          html: "Molinero Ruiz, E., Basart Gómez-Quintero, H., &amp; Moncada Lluis, S. (2013). Fiabilidad y validez del Copenhagen Burnout Inventory para su uso en España. <em>Revista Española de Salud Pública</em>, <em>87</em>(2), 165–179. https://doi.org/10.4321/S1135-57272013000200006",
+          plain: "Molinero Ruiz, E., Basart Gómez-Quintero, H., & Moncada Lluis, S. (2013). Fiabilidad y validez del Copenhagen Burnout Inventory para su uso en España. Revista Española de Salud Pública, 87(2), 165-179. https://doi.org/10.4321/S1135-57272013000200006"
+        }
+      ]
     }
   };
 
@@ -237,6 +287,7 @@
   function resolveKey(testId) {
     var k = String(testId || "bf-es").trim().toLowerCase();
     var flat = k.replace(/[\s_-]+/g, "");
+    if (k.indexOf("cbi") !== -1 || k.indexOf("burnout") !== -1 || k.indexOf("mt-04") !== -1 || flat.indexOf("mt04") !== -1 || k.indexOf("regema") !== -1) return "burnout";
     if (k.indexOf("voc") !== -1 || k.indexOf("onet") !== -1 || k.indexOf("holland") !== -1 || k.indexOf("riasec") !== -1 || k.indexOf("mt-03") !== -1 || flat.indexOf("mt03") !== -1) return "vocacional";
     if (k.indexOf("bf") !== -1 || k.indexOf("big") !== -1 || k.indexOf("ipip") !== -1) return "bf-es";
     if (flat === "phq8" || k.indexOf("phq8") !== -1 || k.indexOf("phq-8") !== -1) return "phq8";

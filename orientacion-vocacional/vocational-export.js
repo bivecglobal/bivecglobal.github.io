@@ -493,7 +493,7 @@
     var sb = opts.before != null ? opts.before : 40;
     var sa = opts.after != null ? opts.after : 100;
     var rPr =
-      '<w:rPr><w:rFonts w:ascii="IBM Plex Sans" w:hAnsi="IBM Plex Sans" w:cs="Calibri"/>' +
+      '<w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>' +
       (opts.bold ? "<w:b/>" : "") +
       (opts.italic ? "<w:i/>" : "") +
       '<w:color w:val="' + color + '"/>' +
@@ -555,7 +555,7 @@
         '<w:tc><w:tcPr><w:tcW w:w="' + w + '" w:type="dxa"/>' +
         (isHdr ? '<w:shd w:val="clear" w:color="auto" w:fill="F8F9FA"/>' : "") +
         '</w:tcPr><w:p><w:pPr><w:spacing w:before="20" w:after="20"/></w:pPr><w:r>' +
-        '<w:rPr><w:rFonts w:ascii="IBM Plex Sans" w:hAnsi="IBM Plex Sans"/>' +
+        '<w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>' +
         (isHdr ? "<w:b/>" : "") +
         '<w:color w:val="' + (isHdr ? "142B47" : "0F172A") + '"/><w:sz w:val="18"/><w:szCs w:val="18"/></w:rPr>' +
         '<w:t xml:space="preserve">' + xmlEsc(txt) + "</w:t></w:r></w:p></w:tc>"

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 468" width="640" height="468" style="font-family:'IBM Plex Sans',Inter,Arial,sans-serif;">
-<rect width="640" height="468" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 444" width="640" height="444" style="font-family:'IBM Plex Sans',Inter,Arial,sans-serif;">
+<rect width="640" height="444" fill="#FFFFFF"/>
 <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#111827"/></marker></defs>
 <rect x="10" y="14" width="32" height="114" rx="3" fill="#F8F9FA" stroke="#D1D5DB" stroke-width="1"/>
 <text x="26" y="71.0" text-anchor="middle" font-size="8.5" font-weight="700" fill="#52525B" letter-spacing="1.2" transform="rotate(-90 26 71.0)">IDENTIFICACIÓN</text>

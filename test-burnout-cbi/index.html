@@ -87,10 +87,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261222u2" />
-  <script src="/shared/bivec-chrome.js?v=20261222u2" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v5" />
+  <script src="/shared/bivec-chrome.js?v=20261223v5" defer></script>
   <!-- BIVEC:CHROME:END -->
-  <script src="/test-burnout-cbi/cbi-b2b-v2.js?v=20261222v3"></script>
+  <script src="/shared/bivec-apa-citation.js?v=20261223v5" defer></script>
+  <script src="/shared/bivec-consent-legal.js?v=20261223v5" defer></script>
+  <script src="/shared/bivec-paywall.js?v=20261223v5" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261223v5" defer></script>
+  <script src="/test-burnout-cbi/cbi-b2b-v2.js?v=20261223v5" defer></script>
   <style>
     @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
     :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--muted-2:#64748B;--brand:#142B47;--brand-h:#0D1E33;--brand-soft:#EEF3F9;--ok:#0F766E;--ok-soft:#ECFDF5;--warn:#92400E;--warn-soft:#FFFBEB;--err:#991B1B;--err-soft:#FEF2F2;--line:#E2E8F0;--line-strong:#CBD5E1;--font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -144,9 +148,31 @@
     @media(hover:hover) and (pointer:fine){.opt-btn:hover{border-color:var(--brand);background:#F8FAFC}}
     .q-nav{display:flex;justify-content:space-between;align-items:center;gap:.65rem;margin-top:1.25rem;flex-wrap:wrap}
     /* Edu pills */
-    .edu-pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
-    .edu-btn{min-height:42px;padding:.45rem .6rem;border:1.5px solid var(--line-strong);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
+    .edu-pills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem}
+    .edu-btn{min-height:42px;padding:.42rem .5rem;border:1.5px solid var(--line-strong);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:.8rem;font-weight:600;cursor:pointer}
     .edu-btn.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+    body.boot-hide main{visibility:hidden}
+    .webview-bar{display:none;background:#FEF3C7;border-bottom:1px solid #FDE68A;color:#78350F;font-size:.79rem;padding:.55rem 1rem;text-align:center}
+    body.quiz-mode header.bvc-hdr,body.quiz-mode footer.bvc-ftr,body.quiz-mode .mode-tabs{display:none !important}
+    body.quiz-mode{background:#F6F5F1}
+    body.quiz-mode.quiz-night{background:#12161F;color:#E2E8F0}
+    body.quiz-mode.quiz-night .card{background:#1B2230;border-color:#2D3748;color:#F1F5F9}
+    body.quiz-mode.quiz-night .q-text{color:#F8FAFC}
+    body.quiz-mode.quiz-night .opt-btn{background:#242E40;border-color:#3A475E;color:#F1F5F9}
+    body.quiz-mode.quiz-night .opt-btn.selected{background:#142B47;border-color:#5EEAD4;color:#FFFFFF}
+    body.quiz-mode.quiz-night .opt-k{background:#1B2230;border-color:#3A475E;color:#94A3B8}
+    body.quiz-mode.quiz-night .q-badge{background:#1E3A5F;color:#E2E8F0}
+    body.quiz-mode.quiz-night .btn-ghost,body.quiz-mode.quiz-night .btn-soft{background:#242E40;color:#E2E8F0 !important;border-color:#3A475E}
+    .quiz-mini-bar{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.85rem}
+    .q-night-btn{min-height:36px;padding:0 .72rem;border-radius:999px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);font:inherit;font-size:.77rem;font-weight:600;cursor:pointer}
+    body.quiz-mode.quiz-night .q-night-btn{background:#242E40;border-color:#3A475E;color:#E2E8F0}
+    .err-alert{display:none;background:#FEF2F2;border:1.5px solid #FECACA;border-left:4px solid #991B1B;border-radius:12px;padding:.95rem 1.05rem;margin:0 0 1rem;font-size:.86rem;color:#7F1D1D}
+    .err-alert.show{display:block}
+    .pnl-link-strip{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap;background:var(--subtle);border:1px solid var(--line);border-radius:11px;padding:.7rem .9rem;margin:.75rem 0}
+    .pnl-link-url{font-family:ui-monospace,Consolas,monospace;font-size:.77rem;color:var(--brand);word-break:break-all}
+    .pnl-mob-list{display:none;flex-direction:column;gap:.55rem;margin-top:.85rem}
+    .pnl-mob-card{display:flex;align-items:center;justify-content:space-between;gap:.6rem;width:100%;padding:.8rem .95rem;border:1px solid var(--line);border-radius:11px;background:#fff;text-align:left;cursor:pointer;font:inherit}
+    @media(max-width:700px){.pnl-desk-wrap{display:none}.pnl-mob-list{display:flex}}
     /* Results */
     .kpi-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem;margin:1rem 0 1.2rem}
     .kpi-card{background:var(--subtle);border:1px solid var(--line);border-radius:14px;padding:1.05rem;min-width:0}
@@ -213,6 +239,8 @@
   </style>
 </head>
 <body>
+<script>try{var _sp0=new URLSearchParams(location.search);if(_sp0.get("panel")||_sp0.get("estudio")||_sp0.get("vista")==="equipo"||_sp0.get("tab")==="equipo")document.body.classList.add("boot-hide");}catch(e){}</script>
+<div id="webviewBar" class="webview-bar">Estás en el navegador interno de WhatsApp o Instagram. Para descargar Word, PDF o Excel sin bloqueos, ábrelo en <strong>Chrome o Safari</strong> (menú ⋮ → Abrir en navegador).</div>
 <div class="top-prog"><div class="top-prog-fill" id="topProg"></div></div>
 <!-- BIVEC:HEADER:START -->
 <header id="siteHeader" class="bvc-hdr">
@@ -227,7 +255,7 @@
         <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTests">Tests <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
         <div id="bvcDdTests" class="bvc-dd bvc-dd-wide" role="region" aria-label="Tests y documentación">
           <div class="bvc-dd-col">
-            <div class="bvc-dd-label">Tests validados</div>
+            <div class="bvc-dd-label">4 tests validados</div>
             <a class="bvc-dd-a" href="/evaluacion/">
               <strong>Ver catálogo completo</strong>
               <span>Comparativa, modalidades y acceso directo</span>
@@ -244,17 +272,21 @@
               <strong>Orientación Vocacional (Holland)</strong>
               <span>30 ítems O*NET · 22 países · Word con gráficos</span>
             </a>
+            <a class="bvc-dd-a" href="/burnout-laboral/">
+              <strong>Burnout Laboral (CBI-19)</strong>
+              <span>Alternativa abierta al Maslach MBI · Suite B2B</span>
+            </a>
             <a class="bvc-dd-a" href="/phq-9/">
-              <strong>Test PHQ-9 (Depresión)</strong>
+              <strong>Solo PHQ-9 (Depresión)</strong>
               <span>9 ítems · baremos en español</span>
             </a>
             <a class="bvc-dd-a" href="/gad-7/">
-              <strong>Test GAD-7 (Ansiedad)</strong>
+              <strong>Solo GAD-7 (Ansiedad)</strong>
               <span>7 ítems · severidad y seguimiento</span>
             </a>
           </div>
           <div class="bvc-dd-col">
-            <div class="bvc-dd-label">Manuales y API</div>
+            <div class="bvc-dd-label">Manuales, REGEMA y API</div>
             <a class="bvc-dd-a" href="/test-big-five-es/recursos">
               <strong>Manual y recursos Big Five</strong>
               <span>PDF, baremos, Excel, SPSS, R y Python</span>
@@ -266,6 +298,14 @@
             <a class="bvc-dd-a" href="/test-orientacion-vocacional/recursos">
               <strong>Manual y recursos Vocacional</strong>
               <span>PDF, Excel sin macros, Word editable y SPSS</span>
+            </a>
+            <a class="bvc-dd-a" href="/test-burnout-cbi/recursos">
+              <strong>Manual y recursos Burnout CBI-19</strong>
+              <span>15 archivos: PDF, Excel, SPSS, R, Python, n8n</span>
+            </a>
+            <a class="bvc-dd-a" href="/burnout-laboral/meta-analisis-regema/">
+              <strong>Meta-análisis REGEMA v1.5 (PRISMA)</strong>
+              <span>22 informes hispanohablantes · CSV y código R</span>
             </a>
             <a class="bvc-dd-a" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">
               <strong>API REST y Remote MCP ↗</strong>
@@ -281,21 +321,26 @@
 
       <div class="bvc-nav-item" data-dd="herramientas">
         <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTools">Herramientas <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-        <div id="bvcDdTools" class="bvc-dd bvc-dd-wide" role="region" aria-label="Herramientas gratuitas">
+        <div id="bvcDdTools" class="bvc-dd bvc-dd-wide" role="region" aria-label="17 calculadoras gratuitas">
           <div class="bvc-dd-col">
-            <div class="bvc-dd-label">Calculadoras APA 7 gratis</div>
-            <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach, Omega y KR-20</strong><span>Fiabilidad + detección de ítems inversos</span></a>
-            <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/"><strong>Tamaño muestral (Cochran)</strong><span>Población finita/infinita + párrafo APA 7</span></a>
+            <div class="bvc-dd-label">Fiabilidad y validez APA 7</div>
+            <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega (ω)</strong><span>Fiabilidad + detección de ítems inversos</span></a>
+            <a class="bvc-dd-a" href="/herramientas/calculadora-kr20/"><strong>Calculadora KR-20 y KR-21</strong><span>Fiabilidad para ítems dicotómicos (0/1)</span></a>
+            <a class="bvc-dd-a" href="/herramientas/ave-fiabilidad-compuesta/"><strong>AVE y Fiabilidad Compuesta (CR)</strong><span>Validez convergente AFC y Fornell-Larcker</span></a>
             <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken (IC 95 %)</strong><span>Validez por juicio de expertos + Word</span></a>
-            <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk / K-S)</strong><span>Semáforo paramétrica vs. no paramétrica</span></a>
+            <a class="bvc-dd-a" href="/herramientas/indice-de-lawshe-cvr/"><strong>Índice de Lawshe (CVR y Tristán)</strong><span>Validez de contenido esencial + CVI global</span></a>
+            <a class="bvc-dd-a" href="/herramientas/kappa-cohen-fleiss/"><strong>Kappa de Cohen y Fleiss</strong><span>Acuerdo interjueces (simple y ponderado)</span></a>
+            <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/"><strong>Tamaño muestral (Cochran)</strong><span>Población finita/infinita + párrafo APA 7</span></a>
           </div>
           <div class="bvc-dd-col">
-            <div class="bvc-dd-label">Análisis, ética y verificación</div>
-            <a class="bvc-dd-a" href="/herramientas/contraste-hipotesis-apa7/"><strong>Contraste de hipótesis APA 7</strong><span>Spearman, Pearson, Chi², Mann-Whitney, Wilcoxon</span></a>
-            <a class="bvc-dd-a" href="/herramientas/generador-baremos-percentiles/"><strong>Generador de baremos y percentiles</strong><span>Terciles, estanones, puntos T y tabla Word</span></a>
-            <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado (22 países)</strong><span>Editable .docx y PDF según normativa local</span></a>
-            <a class="bvc-dd-a" href="/herramientas/calculadora-rci-cambio-clinico/"><strong>Cambio clínico fiable (RCI / ICF)</strong><span>Seguimiento T1 → T2 en consulta clínica</span></a>
-            <a class="bvc-dd-a" href="/herramientas/"><strong>Ver todas las herramientas →</strong><span>8 calculadoras + auditor Excel + verificador</span></a>
+            <div class="bvc-dd-label">Pruebas, efecto, baremos y ética</div>
+            <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk / K-S)</strong><span>Semáforo paramétrica vs. no paramétrica</span></a>
+            <a class="bvc-dd-a" href="/herramientas/correlacion-spearman-apa7/"><strong>Correlación Spearman y Pearson</strong><span>Coeficiente, IC 95 % y tabla Word APA 7</span></a>
+            <a class="bvc-dd-a" href="/herramientas/u-de-mann-whitney-apa7/"><strong>U de Mann-Whitney y t de Welch</strong><span>Comparación de 2 grupos + tamaño del efecto</span></a>
+            <a class="bvc-dd-a" href="/herramientas/chi-cuadrado-apa7/"><strong>Chi-cuadrado, V de Cramér y Fisher</strong><span>Tablas de contingencia + Word APA 7</span></a>
+            <a class="bvc-dd-a" href="/herramientas/tamano-efecto-d-cohen/"><strong>d de Cohen, g de Hedges y Glass</strong><span>Tamaño del efecto estandarizado (IC 95 %)</span></a>
+            <a class="bvc-dd-a" href="/herramientas/generador-baremos-percentiles/"><strong>Baremos, percentiles y RCI / Ética</strong><span>Percentiles, consentimiento 22 países y RCI</span></a>
+            <a class="bvc-dd-a" href="/herramientas/"><strong>Ver las 17 calculadoras gratis →</strong><span>Todas las herramientas + auditor + verificador</span></a>
           </div>
         </div>
       </div>
@@ -328,29 +373,39 @@
 <div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
   <nav class="bvc-mob-list" aria-label="Navegación móvil">
     <details class="bvc-mob-acc">
-      <summary>Tests validados <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <summary>Tests validados (4) <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
       <div class="bvc-mob-acc-body">
         <a class="bvc-mob-a" href="/evaluacion/">Catálogo completo</a>
         <a class="bvc-mob-a" href="/big-five/">Test Big Five (BF-ES)</a>
         <a class="bvc-mob-a" href="/phq-gad/">Depresión y Ansiedad (PHQ-9 / GAD-7)</a>
         <a class="bvc-mob-a" href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
+        <a class="bvc-mob-a" href="/burnout-laboral/">Burnout Laboral (CBI-19)</a>
         <a class="bvc-mob-a" href="/phq-9/">Solo PHQ-9 (Depresión)</a>
         <a class="bvc-mob-a" href="/gad-7/">Solo GAD-7 (Ansiedad)</a>
       </div>
     </details>
 
     <details class="bvc-mob-acc">
-      <summary>Herramientas gratis <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <summary>17 calculadoras gratis <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
       <div class="bvc-mob-acc-body">
-        <a class="bvc-mob-a" href="/herramientas/">Ver las 8 calculadoras gratis</a>
-        <a class="bvc-mob-a" href="/herramientas/alfa-cronbach-omega/">Alfa de Cronbach, Omega y KR-20</a>
-        <a class="bvc-mob-a" href="/herramientas/tamano-muestral-tesis/">Tamaño de muestra (Cochran)</a>
+        <a class="bvc-mob-a" href="/herramientas/">Ver las 17 calculadoras APA 7</a>
+        <a class="bvc-mob-a" href="/herramientas/alfa-cronbach-omega/">Alfa de Cronbach y Omega (ω)</a>
+        <a class="bvc-mob-a" href="/herramientas/calculadora-kr20/">Calculadora KR-20 y KR-21</a>
+        <a class="bvc-mob-a" href="/herramientas/ave-fiabilidad-compuesta/">AVE y Fiabilidad Compuesta (CR)</a>
         <a class="bvc-mob-a" href="/herramientas/v-de-aiken/">V de Aiken (Juicio de expertos)</a>
+        <a class="bvc-mob-a" href="/herramientas/indice-de-lawshe-cvr/">Índice de Lawshe (CVR / Tristán)</a>
+        <a class="bvc-mob-a" href="/herramientas/kappa-cohen-fleiss/">Kappa de Cohen y Fleiss</a>
+        <a class="bvc-mob-a" href="/herramientas/tamano-muestral-tesis/">Tamaño de muestra (Cochran)</a>
         <a class="bvc-mob-a" href="/herramientas/prueba-normalidad-shapiro-wilk/">Normalidad (Shapiro-Wilk / K-S)</a>
-        <a class="bvc-mob-a" href="/herramientas/contraste-hipotesis-apa7/">Contraste de hipótesis APA 7</a>
+        <a class="bvc-mob-a" href="/herramientas/correlacion-spearman-apa7/">Correlación de Spearman y Pearson</a>
+        <a class="bvc-mob-a" href="/herramientas/u-de-mann-whitney-apa7/">U de Mann-Whitney y t de Welch</a>
+        <a class="bvc-mob-a" href="/herramientas/chi-cuadrado-apa7/">Chi-cuadrado, V de Cramér y Fisher</a>
+        <a class="bvc-mob-a" href="/herramientas/contraste-hipotesis-apa7/">Motor Contraste de Hipótesis APA 7</a>
+        <a class="bvc-mob-a" href="/herramientas/tamano-efecto-d-cohen/">Tamaño del efecto (d / g / Glass)</a>
+        <a class="bvc-mob-a" href="/herramientas/conversor-tamano-efecto/">Conversor de tamaños del efecto</a>
         <a class="bvc-mob-a" href="/herramientas/generador-baremos-percentiles/">Generador de baremos y percentiles</a>
         <a class="bvc-mob-a" href="/herramientas/consentimiento-informado-tesis/">Consentimiento informado (22 países)</a>
-        <a class="bvc-mob-a" href="/herramientas/calculadora-rci-cambio-clinico/">Cambio clínico fiable (RCI)</a>
+        <a class="bvc-mob-a" href="/herramientas/calculadora-rci-cambio-clinico/">Cambio clínico fiable (RCI / ICF)</a>
       </div>
     </details>
 
@@ -363,6 +418,8 @@
         <a class="bvc-mob-a" href="/test-big-five-es/recursos">Manual Big Five (PDF, Excel y SPSS)</a>
         <a class="bvc-mob-a" href="/test-phq-gad-es/recursos">Manual PHQ-9 / GAD-7 (PDF y R)</a>
         <a class="bvc-mob-a" href="/test-orientacion-vocacional/recursos">Manual Vocacional (PDF, Word y Excel)</a>
+        <a class="bvc-mob-a" href="/test-burnout-cbi/recursos">Manual Burnout CBI-19 (15 archivos)</a>
+        <a class="bvc-mob-a" href="/burnout-laboral/meta-analisis-regema/">Meta-análisis REGEMA v1.5 (PRISMA)</a>
         <a class="bvc-mob-a" href="/colaborar/">Auditar Excel y colaborar</a>
         <a class="bvc-mob-a" href="/v/">Verificador de constancias (QR)</a>
         <a class="bvc-mob-a" href="/impacto/">Impacto abierto</a>
@@ -410,19 +467,22 @@
         </select>
       </div>
 
-            <div class="field">
-        <label>2. Registro lingüístico en español (Directrices ITC, 2018)</label>
+      <div class="field">
+        <label>2. ¿Cómo prefieres que te hable el test?</label>
         <div class="reg-pills">
-          <button type="button" class="reg-btn active" data-reg="tu" onclick="pickRegister('tu',this)">Tú (Base Molinero, 2013)</button>
-          <button type="button" class="reg-btn" data-reg="usted" onclick="pickRegister('usted',this)">Usted (Corporativo LATAM)</button>
-          <button type="button" class="reg-btn" data-reg="vos" onclick="pickRegister('vos',this)">Vos (Río de la Plata)</button>
+          <button type="button" class="reg-btn active" data-reg="tu" onclick="pickRegister('tu',this)">Tú (estándar español)</button>
+          <button type="button" class="reg-btn" data-reg="usted" onclick="pickRegister('usted',this)">Usted (formal / corporativo)</button>
+          <button type="button" class="reg-btn" data-reg="vos" onclick="pickRegister('vos',this)">Vos (Argentina y Uruguay)</button>
         </div>
-        <p class="itc-note" id="regItcNote">Registro base publicado en Molinero Ruiz et al. (2013, Rev. Esp. Salud Pública) con glosa panhispánica en wb2.</p>
+        <details style="margin:0 0 .85rem;font-size:.76rem;color:var(--muted);">
+          <summary style="cursor:pointer;font-weight:600;">Nota técnica sobre adaptación lingüística (investigadores)</summary>
+          <p class="itc-note" id="regItcNote" style="margin:.4rem 0 0;">Adaptación panhispánica basada en Molinero Ruiz et al. (2013, Rev. Esp. Salud Pública) conforme a las Directrices ITC (2018).</p>
+        </details>
       </div>
 
       <label style="display:flex;gap:.55rem;align-items:flex-start;font-size:.83rem;color:#0F172A;margin:0 0 .9rem;cursor:pointer;background:var(--subtle);border:1px solid var(--line);border-radius:10px;padding:.65rem .8rem;">
         <input type="checkbox" id="chkIncludeJdr" style="margin-top:2px;width:18px;height:18px;accent-color:var(--brand);flex-shrink:0;" />
-        <span><strong>Incluir 6 preguntas breves de causas laborales (Drivers JD-R · +45 s):</strong> evalúa carga, autonomía, jefatura, desconexión digital, claridad de rol y reconocimiento para orientar acciones concretas.</span>
+        <span><strong>Incluir 6 preguntas breves sobre causas del desgaste laboral (+45 s):</strong> carga de trabajo, autonomía, liderazgo, desconexión digital, claridad de rol y reconocimiento.</span>
       </label>
 
       <div id="studyCodeWrap" style="display:none;" class="field">
@@ -430,16 +490,26 @@
         <input id="inpPartCode" type="text" maxlength="32" placeholder="Ej. AREA-04 o iniciales opcionales" />
       </div>
 
+      <div id="studyConsentBox" class="study-consent-box">
+        <label style="display:flex;gap:.55rem;align-items:flex-start;font-size:.84rem;color:#0F172A;cursor:pointer;">
+          <input type="checkbox" id="chkStudyConsent" style="margin-top:3px;width:18px;height:18px;accent-color:var(--brand);flex-shrink:0;" onchange="var e=document.getElementById('studyConsentErr');if(e&&this.checked)e.style.display='none';" />
+          <span><strong>Participación voluntaria (0 PII):</strong> Acepto responder de forma anónima para el estudio indicado arriba. No se registran nombres, correos ni IP. <button type="button" onclick="openCbiConsentSheet()" style="background:none;border:0;padding:0;color:var(--brand);text-decoration:underline;font:inherit;font-weight:600;cursor:pointer;">Leer hoja de consentimiento</button></span>
+        </label>
+        <div id="studyConsentErr" style="display:none;color:#991B1B;font-size:.79rem;font-weight:700;margin-top:.35rem;">Marca esta casilla antes de empezar para autorizar tu participación anónima.</div>
+      </div>
+
       <div id="proWrap" style="display:none;margin-top:.85rem;padding-top:.85rem;border-top:1px solid var(--line);">
-        <div style="font-size:.82rem;font-weight:700;color:var(--brand);margin-bottom:.5rem;">Opciones para aplicación profesional (marca blanca en el PDF A4)</div>
+        <div style="font-size:.82rem;font-weight:700;color:var(--brand);margin-bottom:.5rem;">Opciones para aplicación profesional (encabezado del informe PDF/Word)</div>
         <div class="grid-2">
           <div class="field"><label for="inpCenter">Centro, empresa o consultorio (opcional)</label><input id="inpCenter" type="text" maxlength="80" placeholder="Ej. Consultorio Salud Laboral" /></div>
           <div class="field"><label for="inpProf">Profesional responsable (opcional)</label><input id="inpProf" type="text" maxlength="80" placeholder="Ej. Psic. Ana Morales" /></div>
         </div>
       </div>
 
+      <div id="savedProgHint" style="display:none;font-size:.82rem;color:var(--ok);font-weight:600;margin:0 0 .6rem;"></div>
       <div style="display:flex;gap:.65rem;flex-wrap:wrap;align-items:center;margin-top:.5rem;">
         <button type="button" class="btn" id="btnStart" onclick="startTest()">Comenzar test ahora →</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btnClearSaved" style="display:none;" onclick="clearSavedAndReset()">Empezar de nuevo</button>
         <a class="btn btn-soft btn-sm" href="/burnout-laboral/">Ficha técnica</a>
         <a class="btn btn-ghost btn-sm" href="/test-burnout-cbi/recursos">Manual PDF y Excel</a>
       </div>
@@ -447,8 +517,12 @@
     </div>
   </section>
 
-  <!-- SCREEN 2: RUNNER (1 ITEM AT A TIME, 420ms ANTI-INERTIA) -->
+  <!-- SCREEN 2: RUNNER (1 ITEM AT A TIME, 420ms ANTI-INERTIA, DISTRACTION-FREE) -->
   <section id="scrRun" class="screen">
+    <div class="quiz-mini-bar">
+      <button type="button" class="q-night-btn" id="btnQuizPause" onclick="pauseCbiQuiz(false)">‹ Pausar y guardar</button>
+      <button type="button" class="q-night-btn" id="btnQuizNight" onclick="toggleCbiNight()" aria-pressed="false">Modo noche</button>
+    </div>
     <div class="card">
       <div class="q-meta">
         <span class="q-badge" id="qSubBadge">Parte 1 · Desgaste Personal</span>
@@ -464,7 +538,7 @@
         </div>
       </div>
     </div>
-    <p style="font-size:.76rem;color:var(--muted-2);text-align:center;margin:0;">Atajo de teclado en PC: teclas <strong>1</strong> a <strong>5</strong>. Puedes omitir preguntas si alguna no aplica.</p>
+    <p style="font-size:.76rem;color:var(--muted-2);text-align:center;margin:0;">En PC usa teclas <strong>1</strong> a <strong>5</strong>. En celular desliza a la derecha para volver a la pregunta anterior.</p>
   </section>
 
   <!-- SCREEN 3: OPTIONAL 0-PII CONTEXT & OPEN NORMING -->
@@ -504,36 +578,37 @@
       </div>
 
       <div class="field">
-        <label>Nivel educativo alcanzado (opcional · 1 clic censal)</label>
+        <label>Nivel educativo alcanzado (opcional · 4 niveles censales)</label>
         <div class="edu-pills">
-          <button type="button" class="edu-btn" data-edu="sec" onclick="pickEdu('sec',this)">Secundaria o menos</button>
-          <button type="button" class="edu-btn" data-edu="uni" onclick="pickEdu('uni',this)">Técnico / Universitario</button>
-          <button type="button" class="edu-btn" data-edu="pos" onclick="pickEdu('pos',this)">Posgrado</button>
+          <button type="button" class="edu-btn" data-edu="basica" onclick="pickEdu('basica',this)">Básica / Primaria</button>
+          <button type="button" class="edu-btn" data-edu="secundaria" onclick="pickEdu('secundaria',this)">Secundaria</button>
+          <button type="button" class="edu-btn" data-edu="tecnica" onclick="pickEdu('tecnica',this)">Técnica / Tecnol.</button>
+          <button type="button" class="edu-btn" data-edu="superior" onclick="pickEdu('superior',this)">Universitaria / Posg.</button>
         </div>
       </div>
 
       <div id="jdrFinishWrap" style="display:none;margin-bottom:1rem;padding:1rem;background:var(--subtle);border:1px solid var(--line);border-radius:12px;">
-        <div style="font-size:.84rem;font-weight:700;color:var(--brand);margin-bottom:.25rem;">Factores causales laborales (6 indicadores JD-R · 1 = Muy en desacuerdo a 5 = Muy de acuerdo)</div>
-        <p style="font-size:.76rem;color:var(--muted);margin:0 0 .5rem;">Indicadores diagnósticos internos de 1 ítem basados en Bakker &amp; Demerouti (2023) y Sonnentag &amp; Fritz (2007); no son subescalas psicométricas multi-ítem.</p>
+        <div style="font-size:.84rem;font-weight:700;color:var(--brand);margin-bottom:.25rem;">Causas del desgaste laboral (6 preguntas breves · 1 = Muy en desacuerdo a 5 = Muy de acuerdo)</div>
+        <p style="font-size:.76rem;color:var(--muted);margin:0 0 .5rem;">Indicadores operativos breves (modelo Demandas-Recursos Laborales) para orientar mejoras en tu equipo o rutina.</p>
         <div id="jdrQuestionsHost"></div>
       </div>
 
       <details class="sgic-box">
-        <summary style="cursor:pointer;font-weight:700;font-size:.83rem;color:var(--brand);">Contexto de equipo y código anónimo longitudinal T1 → T2 (SGIC 0-PII · opcional)</summary>
+        <summary style="cursor:pointer;font-weight:700;font-size:.83rem;color:var(--brand);">Opcional: área de trabajo y código anónimo para comparar antes y después (T1 → T2)</summary>
         <div class="grid-3" style="margin-top:.75rem;">
           <div class="field" style="margin:0;"><label for="inpOrgArea">Área / Departamento</label><input id="inpOrgArea" type="text" maxlength="48" placeholder="Ej. Operaciones" /></div>
           <div class="field" style="margin:0;"><label for="selOrgSede">Modalidad / Sede</label><select id="selOrgSede"><option value="">Sin especificar</option><option value="Presencial">Presencial</option><option value="Hibrido">Híbrido</option><option value="Remoto">Remoto</option></select></div>
           <div class="field" style="margin:0;"><label for="selOrgTenure">Antigüedad</label><select id="selOrgTenure"><option value="">Sin especificar</option><option value="lt1">&lt; 1 año</option><option value="1_3">1 a 3 años</option><option value="3_5">3 a 5 años</option><option value="gt5">&gt; 5 años</option></select></div>
         </div>
         <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid var(--line);">
-          <div style="font-size:.79rem;font-weight:700;color:var(--ink);margin-bottom:.35rem;">Código autogenerado 0-PII para emparejar pulsos T1 → T2 (SHA-256 local; nunca se envían respuestas en claro)</div>
+          <div style="font-size:.79rem;font-weight:700;color:var(--ink);margin-bottom:.35rem;">Código anónimo de seguimiento (se cifra localmente en tu dispositivo; nunca se envía en texto claro)</div>
           <div class="grid-3">
             <div class="field" style="margin:0;"><label for="sgicMes">Mes nacimiento (01-12)</label><input id="sgicMes" type="number" min="1" max="12" placeholder="Ej. 07" oninput="refreshSgicPreview()" /></div>
             <div class="field" style="margin:0;"><label for="sgicDia">Día nacimiento (01-31)</label><input id="sgicDia" type="number" min="1" max="31" placeholder="Ej. 19" oninput="refreshSgicPreview()" /></div>
             <div class="field" style="margin:0;"><label for="sgicMadre">2 letras nombre madre</label><input id="sgicMadre" type="text" maxlength="2" placeholder="Ej. MA" oninput="refreshSgicPreview()" /></div>
             <div class="field" style="margin:0;"><label for="sgicHerm">N.° hermanos mayores</label><input id="sgicHerm" type="number" min="0" max="9" placeholder="0 a 9" oninput="refreshSgicPreview()" /></div>
             <div class="field" style="margin:0;"><label for="sgicCiudad">2 letras ciudad nac.</label><input id="sgicCiudad" type="text" maxlength="2" placeholder="Ej. QU" oninput="refreshSgicPreview()" /></div>
-            <div class="field" style="margin:0;display:flex;flex-direction:column;justify-content:flex-end;"><span style="font-size:.74rem;color:var(--muted);margin-bottom:.25rem;">Token SHA-256 local:</span><span id="sgicPreviewHash" class="sgic-badge">Sin generar</span></div>
+            <div class="field" style="margin:0;display:flex;flex-direction:column;justify-content:flex-end;"><span style="font-size:.74rem;color:var(--muted);margin-bottom:.25rem;">Código anónimo generado:</span><span id="sgicPreviewHash" class="sgic-badge">Sin generar</span></div>
           </div>
         </div>
       </details>
@@ -552,18 +627,16 @@
         </select>
       </div>
 
-      <div id="studyConsentBox" class="study-consent-box">
-        <label style="display:flex;gap:.55rem;align-items:flex-start;font-size:.84rem;color:#0F172A;cursor:pointer;">
-          <input type="checkbox" id="chkStudyConsent" style="margin-top:3px;width:18px;height:18px;accent-color:var(--brand);flex-shrink:0;" />
-          <span><strong>Participación voluntaria en estudio grupal (0 PII):</strong> Acepto enviar mis respuestas de forma anónima al estudio indicado arriba. No se registran nombres, correos ni IP.</span>
-        </label>
-        <div id="studyConsentErr" style="display:none;color:#991B1B;font-size:.79rem;font-weight:700;margin-top:.35rem;">Marca esta casilla para autorizar el envío anónimo al estudio.</div>
-      </div>
-
-      <label style="display:flex;gap:.55rem;align-items:flex-start;font-size:.83rem;color:#334155;margin:.6rem 0 1rem;cursor:pointer;">
-        <input type="checkbox" id="chkNormConsent" style="margin-top:3px;width:18px;height:18px;accent-color:var(--brand);flex-shrink:0;" />
-        <span>Opcional: autorizo aportar mis respuestas <strong>100 % anónimas (0 PII)</strong> al protocolo abierto de baremación hispanohablante del CBI-19 (Edición v2.0, BIVEC Open Lab).</span>
+      <label style="display:flex;gap:.55rem;align-items:flex-start;font-size:.83rem;color:#334155;margin:.6rem 0 .5rem;cursor:pointer;">
+        <input type="checkbox" id="chkNormConsent" style="margin-top:3px;width:18px;height:18px;accent-color:var(--brand);flex-shrink:0;" onchange="var w=document.getElementById('chkHfConsentWrap');if(w)w.style.display=this.checked?'flex':'none';if(!this.checked){var h=document.getElementById('chkHfConsent');if(h)h.checked=false;}" />
+        <span>Opcional: declaro tener 18 años o más y autorizo aportar mis respuestas <strong>100 % anónimas (0 PII)</strong> al protocolo abierto de baremación hispanohablante del CBI-19 (BIVEC Open Lab).</span>
       </label>
+      <label id="chkHfConsentWrap" style="display:none;gap:.55rem;align-items:flex-start;font-size:.8rem;color:#475569;margin:0 0 1rem 1.45rem;cursor:pointer;">
+        <input type="checkbox" id="chkHfConsent" style="margin-top:3px;width:17px;height:17px;accent-color:var(--brand);flex-shrink:0;" />
+        <span>Opcional: autorizo también incluir este registro anónimo (tiempos por ítem, país y escolaridad, sin datos personales) en datasets científicos abiertos y Hugging Face.</span>
+      </label>
+
+      <div id="submitErrBox" class="err-alert" role="alert"></div>
 
       <div style="display:flex;gap:.65rem;flex-wrap:wrap;align-items:center;">
         <button type="button" class="btn" id="btnFinishCalc" onclick="finishAndScore()">Ver mis resultados ahora →</button>
@@ -574,11 +647,15 @@
 
   <!-- SCREEN 4: RESULTS -->
   <section id="scrResult" class="screen">
+    <div id="panelBackWrap" style="display:none;margin-bottom:.75rem;">
+      <button type="button" class="btn btn-ghost btn-sm" onclick="backToCbiPanel()">← Volver al panel del estudio</button>
+    </div>
     <div class="eyebrow"><span class="eyebrow-dot"></span> RESULTADOS DETERMINISTAS CBI-19 (0 A 100 · SIN SUMA GLOBAL)</div>
     <h2 style="margin:0 0 .3rem;font-size:1.45rem;">Perfil de Desgaste Ocupacional (CBI-19)</h2>
     <p id="resSubline" style="font-size:.86rem;color:var(--muted);margin:0 0 .9rem;"></p>
 
     <div id="receiptBanner" class="study-banner"></div>
+    <div id="batteryNextBox" style="display:none;margin:0 0 1rem;"></div>
     <div id="validityAlert" class="val-warn" role="alert"></div>
 
     <div class="kpi-3">
@@ -743,6 +820,9 @@
       </div>
     </div>
   </section>
+
+  <!-- SCREEN 6: LIVE EVALUATOR PANEL (?panel=CODE CONNECTED TO /app/ & D1) -->
+  <section id="scrPanel" class="screen"></section>
 </main>
 <!-- BIVEC:FOOTER:START -->
 <footer class="bvc-ftr">
@@ -759,10 +839,11 @@
 
       <div class="bvc-ftr-col">
         <h4>Tests</h4>
-        <a href="/evaluacion/">Catálogo de tests</a>
+        <a href="/evaluacion/">Catálogo de 4 tests</a>
         <a href="/big-five/">Big Five (BF-ES)</a>
         <a href="/phq-gad/">PHQ-9 y GAD-7</a>
         <a href="/orientacion-vocacional/">Orientación Vocacional</a>
+        <a href="/burnout-laboral/">Burnout Laboral (CBI-19)</a>
         <a href="/phq-9/">Test PHQ-9 (Depresión)</a>
         <a href="/gad-7/">Test GAD-7 (Ansiedad)</a>
       </div>
@@ -772,6 +853,8 @@
         <a href="/test-big-five-es/recursos">Manual Big Five (BF-ES)</a>
         <a href="/test-phq-gad-es/recursos">Manual PHQ-9 / GAD-7</a>
         <a href="/test-orientacion-vocacional/recursos">Manual Vocacional (Holland)</a>
+        <a href="/test-burnout-cbi/recursos">Manual Burnout CBI-19</a>
+        <a href="/burnout-laboral/meta-analisis-regema/">Meta-análisis REGEMA v1.5</a>
         <a href="/tesis/">Matriz para tesis</a>
         <a href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">API REST y MCP ↗</a>
         <a href="/llms.txt">Índice para IA (llms.txt)</a>
@@ -781,7 +864,7 @@
       <div class="bvc-ftr-col">
         <h4>Plataforma</h4>
         <a href="/app/">Mi cuenta</a>
-        <a href="/herramientas/">Herramientas gratis</a>
+        <a href="/herramientas/">17 calculadoras APA 7</a>
         <a href="/instituciones/#planes">Planes y capacidades</a>
         <a href="/colaborar/">Auditor Excel y colaborar</a>
         <a href="/impacto/">Impacto abierto</a>
@@ -872,20 +955,202 @@
     qShownAt: 0,
     lockedUntil: 0,
     tabBlurs: 0,
+    curItemBlurs: 0,
     startedAt: 0,
     edu: "",
     studyCode: "",
     studyMeta: null,
+    panelCode: "",
+    panelKey: "",
+    panelData: null,
+    viewingFromPanel: false,
+    directMode: false,
     subId: "",
-    lastRes: null
+    lastRes: null,
+    inputMode: (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) ? "touch" : "mouse",
+    b2bSource: "demo"
   };
 
-  document.addEventListener("visibilitychange", function(){ if(document.hidden && document.getElementById("scrRun").classList.contains("active")) ST.tabBlurs++; });
+  var _cbiHistQuiz = false;
+  var _cbiHistIgn = false;
+
+  function _escH(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+  window._bvcEsc = _escH;
+
+  function _progKey(){ return "bivec:cbi19_prog_v2_" + (ST.studyCode || "open"); }
+  function saveCbiProgress(){
+    if(ST.panelCode && !ST.studyCode) return;
+    try {
+      localStorage.setItem(_progKey(), JSON.stringify({
+        includeClient: ST.includeClient,
+        targetNoun: ST.targetNoun,
+        register: ST.register || "tu",
+        includeJdr: Boolean(ST.includeJdr),
+        jdrAnswers: ST.jdrAnswers || {},
+        idx: ST.idx,
+        answers: ST.answers,
+        para: ST.para,
+        tabBlurs: ST.tabBlurs,
+        startedAt: ST.startedAt,
+        subId: ST.subId,
+        savedAt: Date.now()
+      }));
+    } catch(e){}
+  }
+  function loadCbiProgress(){
+    if(ST.panelCode && !ST.studyCode) return null;
+    try {
+      var raw = JSON.parse(localStorage.getItem(_progKey()) || "null");
+      if(!raw || !raw.answers) return null;
+      if(raw.savedAt && (Date.now() - Number(raw.savedAt)) > 86400000){
+        localStorage.removeItem(_progKey());
+        return null;
+      }
+      return raw;
+    } catch(e){ return null; }
+  }
+  function clearCbiProgress(){
+    try { localStorage.removeItem(_progKey()); } catch(e){}
+  }
+  function syncSavedHint(){
+    var hint = document.getElementById("savedProgHint");
+    var btnS = document.getElementById("btnStart");
+    var btnC = document.getElementById("btnClearSaved");
+    var saved = loadCbiProgress();
+    var cnt = saved && saved.answers ? Object.keys(saved.answers).length : 0;
+    if(cnt > 0){
+      var tot = saved.includeClient === false ? 13 : 19;
+      if(hint){ hint.style.display = "block"; hint.textContent = "Progreso guardado automáticamente en este dispositivo (" + cnt + " / " + tot + ")."; }
+      if(btnS) btnS.textContent = "Continuar test (" + cnt + " / " + tot + ") →";
+      if(btnC) btnC.style.display = "inline-flex";
+    } else {
+      if(hint) hint.style.display = "none";
+      if(btnS) btnS.textContent = "Comenzar test ahora →";
+      if(btnC) btnC.style.display = "none";
+    }
+  }
+  window.clearSavedAndReset = function(){
+    clearCbiProgress();
+    ST.answers = {}; ST.para = {}; ST.idx = 0; ST.subId = "";
+    syncSavedHint();
+  };
+
+  function getBivecBatterySid(){
+    try {
+      var raw = JSON.parse(localStorage.getItem("bivec:battery_sid_v1") || "null");
+      if(raw && raw.id && (Date.now() - Number(raw.ts || 0)) < 86400000) return raw.id;
+      var id = "bs_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10);
+      localStorage.setItem("bivec:battery_sid_v1", JSON.stringify({ id: id, ts: Date.now() }));
+      return id;
+    } catch(e){ return null; }
+  }
+
+  document.addEventListener("visibilitychange", function(){
+    if(document.hidden && document.getElementById("scrRun").classList.contains("active")){
+      ST.tabBlurs++;
+      ST.curItemBlurs = Math.min(15, (ST.curItemBlurs || 0) + 1);
+      saveCbiProgress();
+    }
+  });
+  window.addEventListener("beforeunload", function(e){
+    if(document.getElementById("scrRun").classList.contains("active") && Object.keys(ST.answers || {}).length > 0){
+      saveCbiProgress();
+      e.preventDefault();
+      e.returnValue = "";
+    }
+  });
+  window.addEventListener("popstate", function(ev){
+    if(window.BivecPaywall && typeof window.BivecPaywall.isOpen === "function" && window.BivecPaywall.isOpen()){
+      window.BivecPaywall.close(true);
+      return;
+    }
+    if(_cbiHistIgn){ _cbiHistIgn = false; ev.stopImmediatePropagation(); return; }
+    if(document.getElementById("scrRun").classList.contains("active")){
+      if(ST.idx > 0){
+        prevQ();
+        try { history.pushState({ cbiQuiz: 1 }, ""); _cbiHistQuiz = true; } catch(e){}
+      } else {
+        pauseCbiQuiz(true);
+      }
+      return;
+    }
+    if(document.getElementById("scrFinish").classList.contains("active")){
+      goBackToLastQ();
+      try { history.pushState({ cbiQuiz: 1 }, ""); _cbiHistQuiz = true; } catch(e){}
+      return;
+    }
+    if(document.getElementById("scrResult").classList.contains("active") && ST.viewingFromPanel && ST.panelCode){
+      backToCbiPanel();
+    }
+  });
+
+  // Mobile 1-finger swipe right to previous question (28px native-edge guard + touchcancel)
+  (function bindCbiSwipe(){
+    var sx = 0, sy = 0, tracking = false;
+    document.addEventListener("touchstart", function(e){
+      var x0 = (e.touches && e.touches.length === 1) ? e.touches[0].clientX : -1;
+      if(e.touches && e.touches.length === 1 && x0 >= 28 && x0 <= window.innerWidth - 28){
+        tracking = true; sx = x0; sy = e.touches[0].clientY;
+      } else { tracking = false; }
+    }, {passive:true});
+    document.addEventListener("touchcancel", function(){ tracking = false; }, {passive:true});
+    document.addEventListener("touchend", function(e){
+      if(!tracking) return;
+      tracking = false;
+      if(!document.getElementById("scrRun").classList.contains("active") || !e.changedTouches || !e.changedTouches[0]) return;
+      var dx = e.changedTouches[0].clientX - sx;
+      var dy = Math.abs(e.changedTouches[0].clientY - sy);
+      if(dx > 65 && dy < 55 && ST.idx > 0) prevQ();
+    }, {passive:true});
+  })();
 
   function showScreen(id){
-    ["scrIntro","scrRun","scrFinish","scrResult"].forEach(function(s){ document.getElementById(s).classList.toggle("active", s===id); });
+    ["scrIntro","scrRun","scrFinish","scrResult","scrTeamB2B","scrPanel"].forEach(function(s){
+      var el = document.getElementById(s);
+      if(el) el.classList.toggle("active", s===id);
+    });
+    document.body.classList.remove("boot-hide");
+    document.body.classList.toggle("quiz-mode", id === "scrRun");
+    document.getElementById("cbiMain").classList.toggle("wide-b2b", id === "scrTeamB2B" || id === "scrPanel");
+    var pbw = document.getElementById("panelBackWrap");
+    if(pbw) pbw.style.display = (id === "scrResult" && ST.viewingFromPanel) ? "block" : "none";
     window.scrollTo({top:0, behavior:"instant"});
   }
+  window.toggleCbiNight = function(){
+    var on = !document.body.classList.contains("quiz-night");
+    document.body.classList.toggle("quiz-night", on);
+    var b = document.getElementById("btnQuizNight");
+    if(b){ b.setAttribute("aria-pressed", String(on)); b.textContent = on ? "Modo claro" : "Modo noche"; }
+    try { localStorage.setItem("bivec:quiz_theme", on ? "night" : "day"); } catch(e){}
+  };
+  window.pauseCbiQuiz = function(fromPop){
+    saveCbiProgress();
+    if(_cbiHistQuiz){
+      _cbiHistQuiz = false;
+      if(!fromPop && history.state && history.state.cbiQuiz){
+        _cbiHistIgn = true;
+        try { history.back(); } catch(e){ _cbiHistIgn = false; }
+      }
+    }
+    showScreen("scrIntro");
+    syncSavedHint();
+  };
+  window.openCbiConsentSheet = function(){
+    if(window.BivecConsent){
+      var st = ST.studyMeta || {};
+      window.BivecConsent.openFullSheet({
+        title: st.title || "Test de Burnout Laboral (CBI-19)",
+        institution: st.institution || "",
+        purpose: st.purpose || "organizaciones",
+        jurisdiction: st.jurisdiction || "INT",
+        instrument_id: "cbi-19-es-1.0",
+        partner_instrument_id: st.next_instrument_id || "",
+        ceish_ref: st.ceish_ref || "",
+        ethics_contact: st.ethics_contact || "",
+        is_clinical: false
+      });
+    }
+  };
   function setProg(pct){ document.getElementById("topProg").style.width = Math.max(0, Math.min(100, pct)) + "%"; }
   function rhu1(x){ return Math.floor(x * 10 + 0.5 + 1e-12) / 10; }
   function fmt1(x){ return x===null ? "NA" : x.toFixed(1).replace(".", ","); }
@@ -908,46 +1173,129 @@
     document.querySelectorAll(".edu-btn").forEach(function(b){ b.classList.toggle("active", b.dataset.edu === ST.edu); });
   };
 
-  // Parse URL params (?estudio=CODE, ?applyHere=1, ?directo=1)
+  // Parse URL params (?estudio=CODE, ?panel=CODE, ?applyHere=1, ?directo=1)
   (function initParams(){
     try {
+      var ua = navigator.userAgent || "";
+      if(/FBAN|FBAV|Instagram|WhatsApp/i.test(ua)){
+        var wb = document.getElementById("webviewBar");
+        if(wb) wb.style.display = "block";
+      }
+      try {
+        if(localStorage.getItem("bivec:quiz_theme") === "night"){
+          document.body.classList.add("quiz-night");
+          var nb = document.getElementById("btnQuizNight");
+          if(nb){ nb.setAttribute("aria-pressed","true"); nb.textContent = "Modo claro"; }
+        }
+      } catch(e){}
+
       var sp = new URLSearchParams(location.search);
+      var pnl = (sp.get("panel") || "").trim().toUpperCase();
       var est = (sp.get("estudio") || sp.get("study") || "").trim().toUpperCase();
-      if(sp.has("applyHere") || sp.has("panel")) document.getElementById("proWrap").style.display = "block";
-      function escHtml(s){ return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
-      window._bvcEsc = escHtml;
+      var pidQ = (sp.get("pid") || "").trim();
+      ST.directMode = sp.get("directo") === "1" || sp.get("applyHere") === "1";
+
+      if(pnl){
+        ST.panelCode = pnl;
+        var hashKey = (location.hash.match(/key=([^&]+)/) || [])[1] || sp.get("key") || "";
+        if(hashKey){
+          ST.panelKey = decodeURIComponent(hashKey);
+          try { sessionStorage.setItem("cbi_key_" + pnl, ST.panelKey); } catch(e){}
+          if(location.hash && /key=/.test(location.hash)){
+            try { history.replaceState(null, "", location.pathname + location.search); } catch(e){}
+          }
+        } else {
+          try { ST.panelKey = sessionStorage.getItem("cbi_key_" + pnl) || ""; } catch(e){}
+        }
+        window.addEventListener("DOMContentLoaded", function(){ loadCbiEvaluatorPanel(); });
+        return;
+      }
+
+      if(sp.has("applyHere") || sp.has("directo")) document.getElementById("proWrap").style.display = "block";
       if(est){
         ST.studyCode = est;
+        var tabsEl = document.querySelector(".mode-tabs");
+        if(tabsEl) tabsEl.style.display = "none";
         document.getElementById("studyCodeWrap").style.display = "block";
+        if(pidQ){
+          var pInp = document.getElementById("inpPartCode");
+          if(pInp) pInp.value = pidQ.slice(0, 32);
+        }
         var scb = document.getElementById("studyConsentBox"); if(scb) scb.classList.add("show");
+        try {
+          var bc = JSON.parse(sessionStorage.getItem("bivec:bat_cons_" + est) || "null");
+          if(bc && bc.ts && (Date.now() - Number(bc.at || 0)) < 3600000){
+            var chk0 = document.getElementById("chkStudyConsent");
+            if(chk0) chk0.checked = true;
+          }
+        } catch(e){}
         var b = document.getElementById("studyBanner");
         b.classList.add("show");
-        b.innerHTML = "<strong>Modo evaluación grupal activo:</strong> Estudio <code>" + escHtml(est) + "</code>. Tus respuestas se enviarán de forma anónima (0 PII) al panel del investigador o institución.";
+        b.innerHTML = "<strong>Modo evaluación grupal activo:</strong> Estudio <code>" + _escH(est) + "</code>. Tus respuestas se enviarán de forma anónima (0 PII) al panel del investigador o institución.";
         fetch(API_BASE + "/api/studies/" + encodeURIComponent(est) + "/meta").then(function(r){ return r.ok ? r.json() : null; }).then(function(d){
           if(d && d.found){
             ST.studyMeta = d;
-            var titleSafe = escHtml(d.title || est);
-            b.innerHTML = "<strong>Estudio activo:</strong> " + titleSafe + " (código <code>" + escHtml(est) + "</code> · arquitectura 0 PII).";
+            var titleSafe = _escH(d.title || est);
+            b.innerHTML = "<strong>Estudio activo:</strong> " + titleSafe + (d.institution ? (" · " + _escH(d.institution)) : "") + " (código <code>" + _escH(est) + "</code> · arquitectura 0 PII).";
+            if(d.is_open === false || d.is_open === 0){
+              b.innerHTML += " <strong style='color:#991B1B;'>· Este enlace ya cerró la recepción de respuestas.</strong>";
+              var bs = document.getElementById("btnStart");
+              if(bs){ bs.disabled = true; bs.textContent = "Enlace cerrado"; }
+            }
           }
-        }).catch(function(){});
+          document.body.classList.remove("boot-hide");
+        }).catch(function(){ document.body.classList.remove("boot-hide"); });
       }
       window.addEventListener("DOMContentLoaded", function(){
         if(window.BivecGeo) window.BivecGeo.hydrateSelect(document.getElementById("selCountry"), {fallback:"INT"});
+        syncSavedHint();
+        document.body.classList.remove("boot-hide");
       });
-    } catch(e){}
+    } catch(e){ document.body.classList.remove("boot-hide"); }
   })();
 
   window.startTest = function(){
-    ST.targetNoun = document.getElementById("selTargetNoun").value || "clientes o usuarios";
+    var studyChk = document.getElementById("chkStudyConsent");
+    var studyErr = document.getElementById("studyConsentErr");
+    if(ST.studyCode && studyChk && !studyChk.checked){
+      if(studyErr) studyErr.style.display = "block";
+      var sb = document.getElementById("studyConsentBox");
+      if(sb) sb.scrollIntoView({behavior:"smooth", block:"center"});
+      return;
+    }
+    if(studyErr) studyErr.style.display = "none";
+
+    var saved = loadCbiProgress();
+    if(saved && saved.answers && Object.keys(saved.answers).length > 0){
+      ST.includeClient = saved.includeClient !== false;
+      ST.targetNoun = saved.targetNoun || document.getElementById("selTargetNoun").value || "clientes o usuarios";
+      ST.register = saved.register || ST.register || "tu";
+      ST.includeJdr = Boolean(saved.includeJdr);
+      ST.jdrAnswers = (saved.jdrAnswers && typeof saved.jdrAnswers === "object") ? saved.jdrAnswers : {};
+      ST.answers = saved.answers || {};
+      ST.para = saved.para || {};
+      ST.tabBlurs = Number(saved.tabBlurs || 0);
+      var sAt = Number(saved.startedAt || 0);
+      ST.startedAt = (sAt > 1700000000000 && sAt <= Date.now()) ? sAt : Date.now();
+      ST.subId = saved.subId || ("cbi_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2,8));
+      ST.idx = Number(saved.idx || 0);
+    } else {
+      ST.targetNoun = document.getElementById("selTargetNoun").value || "clientes o usuarios";
+      ST.idx = 0; ST.answers = {}; ST.jdrAnswers = {}; ST.para = {}; ST.tabBlurs = 0; ST.curItemBlurs = 0;
+      ST.startedAt = Date.now();
+      ST.subId = "cbi_" + (ST.studyCode ? (ST.studyCode + "_") : "") + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2,8);
+    }
     ST.activeItems = ITEMS_BASE.filter(function(it){ return ST.includeClient || it.sub !== "CB"; }).map(function(it){
       return Object.assign({}, it, {
         subLbl: it.subLbl.replace("{N}", ST.targetNoun),
         t: it.t.replace("{N}", ST.targetNoun)
       });
     });
-    ST.idx = 0; ST.answers = {}; ST.para = {}; ST.tabBlurs = 0;
-    ST.startedAt = performance.now();
-    ST.subId = "cbi_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2,8);
+    if(ST.idx >= ST.activeItems.length) ST.idx = ST.activeItems.length - 1;
+    if(!_cbiHistQuiz){
+      try { history.pushState({ cbiQuiz: 1 }, ""); _cbiHistQuiz = true; } catch(e){}
+    }
+    ST.viewingFromPanel = false;
     showScreen("scrRun");
     renderQ();
   };
@@ -981,10 +1329,13 @@
     var now = performance.now();
     if(now < ST.lockedUntil) return;
     var it = ST.activeItems[ST.idx];
-    var dt50 = Math.max(1, Math.round((now - ST.qShownAt) / 50));
-    if(!ST.para[it.id]) ST.para[it.id] = {t1:dt50, tc:dt50, ch:0, fc:val};
-    else { ST.para[it.id].tc = dt50; ST.para[it.id].ch++; }
+    var dt50 = Math.max(1, Math.min(12000, Math.round((now - ST.qShownAt) / 50)));
+    var idleFlag = (now - ST.qShownAt) >= 30000 ? 1 : 0;
+    if(!ST.para[it.id]) ST.para[it.id] = {t1:dt50, tc:dt50, ch:0, fc:val, bl:ST.curItemBlurs||0, idl:idleFlag};
+    else { ST.para[it.id].tc = dt50; ST.para[it.id].ch++; ST.para[it.id].bl = Math.min(15, (ST.para[it.id].bl||0) + (ST.curItemBlurs||0)); if(idleFlag) ST.para[it.id].idl = 1; }
+    ST.curItemBlurs = 0;
     ST.answers[it.id] = val;
+    saveCbiProgress();
     document.querySelectorAll("#qOpts .opt-btn").forEach(function(b){ b.classList.remove("selected"); });
     if(btnEl) btnEl.classList.add("selected");
     ST.lockedUntil = now + 420;
@@ -995,8 +1346,8 @@
     setTimeout(function(){
       if(qOptsEl) qOptsEl.classList.remove("cooling");
       if(qTextEl) qTextEl.classList.remove("fading");
-      if(ST.idx + 1 < ST.activeItems.length){ ST.idx++; renderQ(); }
-      else { setProg(95); showScreen("scrFinish"); }
+      if(ST.idx + 1 < ST.activeItems.length){ ST.idx++; saveCbiProgress(); renderQ(); }
+      else { setProg(95); saveCbiProgress(); showScreen("scrFinish"); }
     }, 180);
   }
 
@@ -1037,7 +1388,7 @@
     var cb = ST.includeClient
       ? sub(["cb1","cb2","cb3","cb4","cb5","cb6"], 3)
       : {answered:0, total:6, score:null, omitted:true, band:{lbl:"Omitida (sin trato con público)", cls:"p-na", level:"omitted"}};
-    var elapsedSec = Math.max(1, Math.round((performance.now() - ST.startedAt) / 1000));
+    var elapsedSec = Math.max(1, Math.round((Date.now() - Number(ST.startedAt || Date.now())) / 1000));
     var rts = Object.keys(ST.para).map(function(k){ return ST.para[k].tc * 50; }).sort(function(a,b){ return a-b; });
     var medRt = rts.length ? rts[Math.floor(rts.length/2)] : 0;
     var fastPct = rts.length ? Math.round((rts.filter(function(x){ return x < 1200; }).length / rts.length) * 100) : 0;
@@ -1134,12 +1485,16 @@
     // Submit anonymously to Worker ONLY with explicit consent
     var receiptBanner = document.getElementById("receiptBanner");
     receiptBanner.classList.remove("show");
+    var errBox = document.getElementById("submitErrBox");
+    if(errBox){ errBox.classList.remove("show"); errBox.innerHTML = ""; }
     var studyConsentOk = Boolean(ST.studyCode && studyChk && studyChk.checked);
+    var hfOk = Boolean(normOk && document.getElementById("chkHfConsent") && document.getElementById("chkHfConsent").checked);
+    var wScr = window.innerWidth || 1024;
     if(studyConsentOk || normOk){
       try {
         var resp19 = ITEMS_BASE.map(function(it){ return ST.answers[it.id] !== undefined ? ST.answers[it.id] : null; });
         var payload = {
-          instrument_version: "cbi19_v2",
+          instrument_version: "cbi-19-es-1.0",
           register_es: ST.register || "tu",
           responses_19: resp19,
           include_client: ST.includeClient,
@@ -1147,12 +1502,15 @@
           study_code: ST.studyCode || undefined,
           submission_id: ST.subId,
           participant_code: partCode || undefined,
+          battery_session_id: getBivecBatterySid() || undefined,
           sgic_hash: (ST.sgicObj && ST.sgicObj.sgic_hash) ? ST.sgicObj.sgic_hash : undefined,
           sgic_loo: (ST.sgicObj && ST.sgicObj.sgic_loo) ? ST.sgicObj.sgic_loo : undefined,
           org_area: ST.orgContext.area || undefined,
           org_sede: ST.orgContext.sede || undefined,
           org_tenure: ST.orgContext.tenure || undefined,
-          jdr_answers: (ST.includeJdr && Object.keys(ST.jdrAnswers || {}).length) ? ST.jdrAnswers : undefined,
+          jdr_answers: (ST.includeJdr && Object.keys(ST.jdrAnswers || {}).length)
+            ? ["jdr1","jdr2","jdr3","jdr4","jdr5","jdr6"].map(function(k){ return ST.jdrAnswers[k] != null ? Number(ST.jdrAnswers[k]) : null; })
+            : undefined,
           country_iso: country,
           age_yr: age,
           sex_code: sex,
@@ -1163,25 +1521,68 @@
           rt_fast_pct: res.fastPct,
           consent_accepted: Boolean(studyConsentOk || normOk),
           norm_consent: Boolean(normOk),
+          consent_hf: hfOk,
+          adult_attested: Boolean(normOk || hfOk),
           paradata_v1: {
+            unit: "q50",
             q_ms: 50,
             blurs: ST.tabBlurs,
             items: ITEMS_BASE.map(function(it, idx){
               var p = ST.para[it.id];
-              return p ? [p.t1, p.tc, p.ch, p.fc, idx+1] : null;
-            })
+              return p ? [p.t1, p.tc, p.ch, p.fc, idx+1, p.bl||0, p.idl||0] : [0, 0, 0, 0, idx+1, 0, 0];
+            }),
+            meta: {
+              hour_local: new Date().getHours(),
+              device_type: wScr <= 640 ? "mobile" : (wScr <= 1024 ? "tablet" : "desktop"),
+              input_mode: ST.inputMode,
+              education_level: ST.edu || undefined
+            }
           }
         };
         var r = await fetch(API_BASE + "/api/submit", {
           method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload)
         });
         var d = await r.json().catch(function(){ return {}; });
-        if(ST.studyCode && r.ok && d.ok){
+        if(ST.studyCode){
+          if(!r.ok || !d.ok){
+            if(errBox){
+              errBox.classList.add("show");
+              errBox.innerHTML = '<strong>No se pudo guardar tu protocolo en el estudio ' + _escH(ST.studyCode) + ':</strong> ' + _escH(d.error || ("Error HTTP " + r.status)) + '. Tus respuestas siguen a salvo en este dispositivo.<div style="margin-top:.6rem;"><button type="button" class="btn btn-sm" onclick="finishAndScore()">Reintentar envío ahora</button></div>';
+            }
+            btn.disabled = false; btn.textContent = "Reintentar envío y ver resultados →";
+            return;
+          }
+          clearCbiProgress();
           receiptBanner.classList.add("show");
-          var _e = window._bvcEsc || function(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");};
-          receiptBanner.innerHTML = "<strong>✓ Protocolo enviado correctamente al estudio " + _e(ST.studyCode) + ".</strong>" + (d.receipt_code ? " Comprobante 0 PII: <code>" + _e(d.receipt_code) + "</code>." : "");
+          receiptBanner.innerHTML = "<strong>✓ Protocolo enviado correctamente al estudio " + _escH(ST.studyCode) + ".</strong>" + (d.receipt_code ? " Comprobante 0 PII: <code>" + _escH(d.receipt_code) + "</code>." : "");
+          // Battery Stage 2 link if linked study has next_study_code
+          var batBox = document.getElementById("batteryNextBox");
+          if(batBox && ST.studyMeta && ST.studyMeta.next_study_code){
+            try {
+              sessionStorage.setItem("bivec:bat_cons_" + ST.studyMeta.next_study_code, JSON.stringify({ ver: "2.0-" + country, ts: Math.floor(Date.now()/1000), at: Date.now() }));
+            } catch(e){}
+            var nInst = ST.studyMeta.next_instrument_id || "bf-es-1.3";
+            var nBase = nInst === "bf-es-1.3" ? "/test-big-five-es/" : (nInst === "onet-mini-ip-es-1.0" ? "/test-orientacion-vocacional/" : "/test-phq-gad-es/");
+            var nLbl = nInst === "bf-es-1.3" ? "Test de Personalidad Big Five" : (nInst === "onet-mini-ip-es-1.0" ? "Orientación Vocacional (Holland)" : "Depresión y Ansiedad (PHQ-9 / GAD-7)");
+            var qNext = "estudio=" + encodeURIComponent(ST.studyMeta.next_study_code) + (partCode ? ("&pid=" + encodeURIComponent(partCode)) : "") + (ST.directMode ? "&directo=1" : "");
+            batBox.style.display = "block";
+            batBox.innerHTML = '<div style="border:1.5px solid #0F766E;background:#F0FDFA;border-radius:12px;padding:1rem 1.15rem;"><div style="font-size:.74rem;font-weight:700;text-transform:uppercase;color:#0F766E;margin-bottom:.25rem;">Parte 1 de 2 completada</div><div style="font-size:.88rem;color:#0F172A;margin-bottom:.7rem;">Falta el segundo cuestionario vinculado: <strong>' + _escH(nLbl) + '</strong>.</div><a class="btn btn-sm" href="' + _escH(nBase + "?" + qNext) + '">Continuar a la Parte 2 →</a></div>';
+          }
+        } else if(r.ok && d.ok){
+          clearCbiProgress();
         }
-      } catch(e){}
+      } catch(e){
+        if(ST.studyCode){
+          if(errBox){
+            errBox.classList.add("show");
+            errBox.innerHTML = '<strong>Sin conexión con el servidor:</strong> no se pudo registrar tu evaluación en el estudio ' + _escH(ST.studyCode) + '. Revisa tu internet y reintenta; tus respuestas siguen guardadas.<div style="margin-top:.6rem;"><button type="button" class="btn btn-sm" onclick="finishAndScore()">Reintentar envío ahora</button></div>';
+          }
+          btn.disabled = false; btn.textContent = "Reintentar envío y ver resultados →";
+          return;
+        }
+      }
+    } else {
+      clearCbiProgress();
     }
 
     // Render KPIs
@@ -1315,12 +1716,27 @@
       var center = (document.getElementById("repCenter").value || "").trim() || "BIVEC Open Lab";
       var evalr = (document.getElementById("repEval").value || "").trim() || "Evaluación anónima (0 PII)";
       var r = ST.lastRes;
-      doc.setDrawColor(17,24,39); doc.setLineWidth(0.8); doc.line(18, 16, 192, 16);
-      doc.setFont("helvetica","bold"); doc.setFontSize(8.5); doc.setTextColor(82,82,91);
-      doc.text(pdfSafe(center.toUpperCase() + "  |  INFORME PSICOMÉTRICO CBI-19"), 18, 22);
-      doc.setFontSize(15.5); doc.setTextColor(17,24,39);
-      doc.text("Informe de Desgaste Ocupacional (Burnout CBI-19)", 18, 29.5);
-      doc.setFont("helvetica","normal"); doc.setFontSize(8.8); doc.setTextColor(55,65,81);
+      // Unified BIVEC brand identity: Navy #142B47 + Teal #0F766E + optional logo slot
+      doc.setFillColor(20, 43, 71); doc.rect(0, 0, 210, 4, "F");
+      doc.setFillColor(15, 118, 110); doc.rect(0, 4, 210, 1.2, "F");
+      var logoUrl = "";
+      try {
+        var rd = JSON.parse(localStorage.getItem("bivec:report_defaults") || "{}");
+        if(rd && rd.plan === "pro") logoUrl = rd.logo || localStorage.getItem("bivec:report_logo_dataurl") || "";
+      } catch(e){}
+      var headX = 18;
+      if(logoUrl && /^data:image\/(png|jpeg|jpg);base64,/i.test(logoUrl)){
+        try {
+          var fmtL = /jpeg|jpg/i.test(logoUrl) ? "JPEG" : "PNG";
+          doc.addImage(logoUrl, fmtL, 18, 12, 24, 13, undefined, "FAST");
+          headX = 46;
+        } catch(e){}
+      }
+      doc.setFont("helvetica","bold"); doc.setFontSize(8.5); doc.setTextColor(15, 118, 110);
+      doc.text(pdfSafe(center.toUpperCase() + "  |  INFORME PSICOMÉTRICO CBI-19"), headX, 17);
+      doc.setFontSize(15.5); doc.setTextColor(20, 43, 71);
+      doc.text("Informe de Desgaste Ocupacional (Burnout CBI-19)", headX, 24.5);
+      doc.setFont("helvetica","normal"); doc.setFontSize(8.6); doc.setTextColor(71, 85, 105);
       var regLabelPdf = (window.BivecCbiV2 && window.BivecCbiV2.REGISTERS[ST.register]) ? window.BivecCbiV2.REGISTERS[ST.register].label : "Tú (Molinero Ruiz, 2013)";
       var metaPdf = "Referencia: " + evalr + "  |  Fecha: " + new Date().toLocaleDateString("es-ES") + "  |  Registro: " + regLabelPdf + "  |  BIVEC-MT-04 v2.0";
       if(ST.sgicObj && ST.sgicObj.sgic_hash) metaPdf += "  |  SGIC: " + ST.sgicObj.sgic_hash;
@@ -1332,9 +1748,9 @@
         metaPdf += "  |  " + oc.join(" | ");
       }
       var metaLines = doc.splitTextToSize(pdfSafe(metaPdf), 174);
-      doc.text(metaLines, 18, 34.5);
-      var ruleY = 34.5 + metaLines.length * 4.1 + 1.5;
-      doc.setLineWidth(0.35); doc.setDrawColor(209,213,219); doc.line(18, ruleY, 192, ruleY);
+      doc.text(metaLines, 18, 31.5);
+      var ruleY = 31.5 + metaLines.length * 4.1 + 1.5;
+      doc.setLineWidth(0.5); doc.setDrawColor(20, 43, 71); doc.line(18, ruleY, 192, ruleY);
 
       var y = ruleY + 6.5;
       if(r.qualityFlags && r.qualityFlags.length){
@@ -1443,37 +1859,71 @@
   window.downloadCbiExcel = async function(){
     if(!ST.lastRes) return;
     var st = document.getElementById("expStatus");
-    st.textContent = "Generando archivo Excel (.xlsx)...";
+    st.textContent = "Generando libro Excel (.xlsx) con diseño editorial BIVEC...";
     try {
-      if(typeof XLSX === "undefined") await loadCdn("https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js");
+      if(typeof window.ExcelJS === "undefined") await loadCdn("https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js");
       var r = ST.lastRes;
-      var wb = XLSX.utils.book_new();
+      var wb = new window.ExcelJS.Workbook();
+      wb.creator = "BIVEC Open Lab (somosbivec.com)";
+      wb.created = new Date();
+      var styleSheet = function(ws, titleTxt, headers, rows, colWidths){
+        ws.views = [{ state: "frozen", ySplit: 2 }];
+        var tRow = ws.addRow([titleTxt]);
+        ws.mergeCells(1, 1, 1, headers.length);
+        tRow.height = 26;
+        tRow.getCell(1).font = { name: "Calibri", size: 12, bold: true, color: { argb: "FFFFFFFF" } };
+        tRow.getCell(1).fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF142B47" } };
+        tRow.getCell(1).alignment = { vertical: "middle", horizontal: "left", indent: 1 };
+        var hRow = ws.addRow(headers);
+        hRow.height = 22;
+        hRow.eachCell(function(c){
+          c.font = { name: "Calibri", size: 10, bold: true, color: { argb: "FFFFFFFF" } };
+          c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF0F766E" } };
+          c.alignment = { vertical: "middle", horizontal: "left", wrapText: true };
+        });
+        rows.forEach(function(arr, ri){
+          var dr = ws.addRow(arr);
+          dr.eachCell(function(c){
+            c.font = { name: "Calibri", size: 10, color: { argb: "FF0F172A" } };
+            if(ri % 2 === 1) c.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF4F7FA" } };
+            c.border = { bottom: { style: "thin", color: { argb: "FFE2E8F0" } } };
+          });
+        });
+        var fRow = ws.addRow(["Generado con BIVEC Open Lab · somosbivec.com/test-burnout-cbi/ · Arquitectura 0 PII · Manual BIVEC-MT-04 v2.0"]);
+        ws.mergeCells(fRow.number, 1, fRow.number, headers.length);
+        fRow.getCell(1).font = { name: "Calibri", size: 8.5, italic: true, color: { argb: "FF64748B" } };
+        colWidths.forEach(function(w, i){ ws.getColumn(i + 1).width = w; });
+      };
       var qFlagTxt = (r.qualityFlags && r.qualityFlags.length) ? r.qualityFlags.join(" | ") : "OK";
-      var s1 = XLSX.utils.aoa_to_sheet([
-        ["BIVEC Open Lab · Resultados Burnout Laboral CBI-19 (BIVEC-MT-04 v2.0)"],
-        ["Subescala","Respondidos","Media_0_100","Nivel","Alerta_PB75","Alerta_Calidad_Paradata"],
-        ["PB · Desgaste Personal", r.PB.answered+"/6", r.PB.score===null?"NA":r.PB.score, r.PB.band.lbl, r.alertPB75?1:0, qFlagTxt],
-        ["WB · Desgaste Laboral", r.WB.answered+"/7", r.WB.score===null?"NA":r.WB.score, r.WB.band.lbl, "", qFlagTxt],
-        ["CB · Desgaste Clientes", r.CB.omitted?"Omitida":(r.CB.answered+"/6"), r.CB.score===null?"NA":r.CB.score, r.CB.band.lbl, "", qFlagTxt]
-      ]);
-      var s2Rows = [["N","ID","Subescala","Anclaje","Invertido","Respuesta_0_4","Puntaje_0_100","Reactivo"]];
-      ITEMS_BASE.forEach(function(it, idx){
+      styleSheet(wb.addWorksheet("Resumen_CBI19"),
+        "BIVEC Open Lab · Resultados Burnout Laboral CBI-19 (BIVEC-MT-04 v2.0)",
+        ["Subescala","Respondidos","Media_0_100","Nivel","Alerta_PB75","Calidad_Paradata"],
+        [
+          ["PB · Desgaste Personal", r.PB.answered+"/6", r.PB.score===null?"NA":r.PB.score, r.PB.band.lbl, r.alertPB75?1:0, qFlagTxt],
+          ["WB · Desgaste Laboral", r.WB.answered+"/7", r.WB.score===null?"NA":r.WB.score, r.WB.band.lbl, "", qFlagTxt],
+          ["CB · Desgaste Clientes", r.CB.omitted?"Omitida":(r.CB.answered+"/6"), r.CB.score===null?"NA":r.CB.score, r.CB.band.lbl, "", qFlagTxt]
+        ], [28, 14, 14, 28, 13, 34]
+      );
+      var s2Rows = ITEMS_BASE.map(function(it, idx){
         var raw = ST.answers[it.id];
         var sc = (raw===undefined||raw===null) ? "" : (it.rev ? (4-raw)*25 : raw*25);
-        s2Rows.push([idx+1, it.id, it.sub, it.anc==="int"?"Intensidad":"Frecuencia", it.rev?"SI (INV)":"NO", raw===undefined?"":raw, sc, it.t.replace("{N}", ST.targetNoun)]);
+        return [idx+1, it.id, it.sub, it.anc==="int"?"Intensidad":"Frecuencia", it.rev?"SI (INV)":"NO", raw===undefined?"":raw, sc, it.t.replace("{N}", ST.targetNoun)];
       });
-      var s2 = XLSX.utils.aoa_to_sheet(s2Rows);
-      var s3 = XLSX.utils.aoa_to_sheet([
-        ["Cohorte publicada (referencia, no baremo nacional)","N","PB_M","PB_DE","WB_M","WB_DE","CB_M","Fuente"],
-        ["Dinamarca PUMA",1914,35.9,16.5,33.0,17.7,30.9,"Kristensen et al. (2005)"],
-        ["España Multisector (377 de 479)",377,32.2,18.6,29.4,17.1,34.5,"Molinero Ruiz et al. (2013)"],
-        ["Perú PUCP",160,29.7,14.8,27.8,16.1,16.1,"Hernández Breña et al. (2022)"]
-      ]);
-      XLSX.utils.book_append_sheet(wb, s1, "Resumen_CBI19");
-      XLSX.utils.book_append_sheet(wb, s2, "Respuestas_19_Items");
-      XLSX.utils.book_append_sheet(wb, s3, "Referencia_Cohortes");
+      styleSheet(wb.addWorksheet("Respuestas_19_Items"),
+        "Respuestas ítem por ítem (CBI-19 · escala 0-4 a 0-100 · wb7 invertido)",
+        ["N","ID","Subescala","Anclaje","Invertido","Respuesta_0_4","Puntaje_0_100","Reactivo"],
+        s2Rows, [6, 8, 11, 13, 11, 14, 14, 54]
+      );
+      styleSheet(wb.addWorksheet("Referencia_Cohortes"),
+        "Cohortes ocupacionales publicadas (referencia comparativa · no baremo nacional)",
+        ["Cohorte publicada","N","PB_M","PB_DE","WB_M","WB_DE","CB_M","Fuente"],
+        [
+          ["Dinamarca PUMA",1914,35.9,16.5,33.0,17.7,30.9,"Kristensen et al. (2005)"],
+          ["España Multisector (377 de 479)",377,32.2,18.6,29.4,17.1,34.5,"Molinero Ruiz et al. (2013)"],
+          ["Perú PUCP",160,29.7,14.8,27.8,16.1,16.1,"Hernández Breña et al. (2022)"]
+        ], [32, 8, 9, 9, 9, 9, 9, 28]
+      );
       var s4Rows = [
-        ["Campo","Valor"],
         ["Registro_Linguistico", ST.register || "tu"],
         ["SGIC_Hash_0PII", (ST.sgicObj && ST.sgicObj.sgic_hash) ? ST.sgicObj.sgic_hash : "NA"],
         ["SGIC_LOO_Hashes", (ST.sgicObj && ST.sgicObj.sgic_loo) ? ST.sgicObj.sgic_loo.join("|") : "NA"],
@@ -1487,10 +1937,19 @@
           s4Rows.push([d.id + " (" + d.shortLabel + ")", v == null ? "NA" : v]);
         });
       }
-      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(s4Rows), "Contexto_SGIC_JDR");
-      XLSX.writeFile(wb, "Resultados_Burnout_CBI19_BIVEC.xlsx");
-      st.textContent = "✓ Excel de 4 hojas descargado (incluye registro, SGIC y drivers JD-R).";
-    } catch(e){ st.textContent = "No se pudo generar el Excel."; }
+      styleSheet(wb.addWorksheet("Contexto_SGIC_JDR"),
+        "Contexto laboral, código anónimo SGIC (0 PII) y Drivers JD-R",
+        ["Campo","Valor"], s4Rows, [34, 42]
+      );
+      var buf = await wb.xlsx.writeBuffer();
+      var blob = new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "Resultados_Burnout_CBI19_BIVEC.xlsx";
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+      st.textContent = "✓ Libro Excel profesional de 4 hojas descargado (paleta BIVEC Open Lab).";
+    } catch(e){ st.textContent = "No se pudo generar el Excel (verifica tu conexión)."; }
   };
 
   // =========================================================================
@@ -1502,7 +1961,7 @@
   ST.sgicObj = null;
   ST.b2bAnalysis = null;
 
-  window.switchCbiAppTab = function(tab){
+  window.switchCbiAppTab = function(tab, skipUrlSync){
     var isB2B = tab === "b2b";
     setProg(0);
     document.getElementById("tabModeInd").classList.toggle("active", !isB2B);
@@ -1510,10 +1969,15 @@
     document.getElementById("tabModeB2B").classList.toggle("active", isB2B);
     document.getElementById("tabModeB2B").setAttribute("aria-selected", String(isB2B));
     document.getElementById("cbiMain").classList.toggle("wide-b2b", isB2B);
-    ["scrIntro","scrRun","scrFinish","scrResult","scrTeamB2B"].forEach(function(id){
-      var el = document.getElementById(id);
-      if(el) el.classList.toggle("active", isB2B ? (id === "scrTeamB2B") : (id === "scrIntro"));
-    });
+    showScreen(isB2B ? "scrTeamB2B" : (ST.panelCode ? "scrPanel" : "scrIntro"));
+    if(!skipUrlSync && !ST.studyCode && !ST.panelCode){
+      try {
+        var u = new URL(location.href);
+        if(isB2B) u.searchParams.set("vista", "equipo");
+        else { u.searchParams.delete("vista"); u.searchParams.delete("tab"); }
+        history.replaceState(null, "", u.pathname + u.search);
+      } catch(e){}
+    }
     if(isB2B && !ST.b2bAnalysis){
       if(window.BivecCbiV2) loadB2bDemo();
       else { var sm = document.getElementById("b2bStatusMsg"); if(sm) sm.textContent = "El módulo B2B no cargó; recarga la página."; }
@@ -1533,11 +1997,11 @@
   var _origStartTest = window.startTest;
   window.startTest = function(){
     ST.includeJdr = Boolean(document.getElementById("chkIncludeJdr") && document.getElementById("chkIncludeJdr").checked);
-    ST.jdrAnswers = {};
     var regMap = window.BivecCbiV2 && window.BivecCbiV2.REGISTERS[ST.register];
     if(regMap && regMap.items){
       ITEMS_BASE.forEach(function(it){ if(regMap.items[it.id]) it.t = regMap.items[it.id]; });
     }
+    _origStartTest();
     var jWrap = document.getElementById("jdrFinishWrap");
     var jHost = document.getElementById("jdrQuestionsHost");
     if(jWrap && jHost && window.BivecCbiV2){
@@ -1545,22 +2009,24 @@
       if(ST.includeJdr){
         var labels5 = ["Muy desac.", "Desac.", "Neutral", "De ac.", "Muy de ac."];
         jHost.innerHTML = window.BivecCbiV2.JDR_DRIVERS.map(function(d, idx){
+          var savedV = ST.jdrAnswers && ST.jdrAnswers[d.id] != null ? Number(ST.jdrAnswers[d.id]) : null;
           return '<div class="jdr-item-row"><div style="font-size:.83rem;font-weight:600;color:#0F172A;">' + (idx+1) + '. ' + d.text + '</div>'
             + '<div class="jdr-scale-legend">1 = Muy en desacuerdo · 5 = Muy de acuerdo</div>'
             + '<div class="jdr-scale-5">'
             + labels5.map(function(lb, vi){
                 var num = vi + 1;
-                return '<button type="button" class="jdr-opt" data-jdr="'+d.id+'" data-v="'+num+'" aria-label="'+num+' '+lb+'" onclick="pickJdr(this.dataset.jdr,'+num+',this)">' + num + '<span class="jdr-lbl-txt"> · ' + lb + '</span></button>';
+                var act = savedV === num ? " active" : "";
+                return '<button type="button" class="jdr-opt'+act+'" data-jdr="'+d.id+'" data-v="'+num+'" aria-label="'+num+' '+lb+'" onclick="pickJdr(this.dataset.jdr,'+num+',this)">' + num + '<span class="jdr-lbl-txt"> · ' + lb + '</span></button>';
               }).join("")
             + '</div></div>';
         }).join("");
       }
     }
-    _origStartTest();
   };
 
   window.pickJdr = function(id, v, btn){
     ST.jdrAnswers[id] = v;
+    saveCbiProgress();
     document.querySelectorAll('.jdr-opt[data-jdr="'+id+'"]').forEach(function(b){ b.classList.toggle("active", Number(b.dataset.v) === v); });
   };
 
@@ -1749,6 +2215,7 @@
   window.loadB2bDemo = function(){
     var sm = document.getElementById("b2bStatusMsg");
     if(!window.BivecCbiV2){ if(sm) sm.textContent = "No se pudo cargar el módulo B2B; recarga la página."; return; }
+    ST.b2bSource = "demo";
     var rows = window.BivecCbiV2.generateDemoRows();
     var an = window.BivecCbiV2.analyzeTeamCohort(rows, 10);
     renderB2bDashboard(an);
@@ -1764,6 +2231,7 @@
       var rows = window.BivecCbiV2.parseTeamCsv(rd.result, "T1");
       inp.value = "";
       if(!rows.length){ if(sm) sm.textContent = "No se detectaron filas válidas en el CSV."; return; }
+      ST.b2bSource = "csv";
       var an = window.BivecCbiV2.analyzeTeamCohort(rows, 10);
       renderB2bDashboard(an);
       if(sm) sm.textContent = an.overall.suppressed
@@ -1773,16 +2241,408 @@
     rd.readAsText(inp.files[0], "utf-8");
   };
 
-  window.downloadB2bExecutiveDocx = function(){
+  var _cbiServerProCache = null;
+  async function checkCbiB2bPaidAsync(){
+    if(ST.panelData){
+      var ent = ST.panelData.entitlements || {};
+      var st0 = ST.panelData.study || {};
+      var ws0 = ST.panelData.workspace_defaults || {};
+      if(ent.zip_bulk || st0.tier === "pro" || st0.tier === "study_pass" || ws0.plan === "pro") return true;
+      return false;
+    }
+    if(_cbiServerProCache !== null) return _cbiServerProCache;
+    var sess = "";
+    try { sess = localStorage.getItem("bivec:session") || ""; } catch(e){}
+    if(!sess) return false;
+    try {
+      var r = await fetch(API_BASE + "/api/me", { headers: { "Authorization": "Bearer " + sess }, cache: "no-store" });
+      var d = await r.json().catch(function(){ return {}; });
+      _cbiServerProCache = Boolean(r.ok && d.ok && d.active_workspace && d.active_workspace.plan === "pro");
+      return _cbiServerProCache;
+    } catch(e){ return false; }
+  }
+
+  function extractCbiScore(sj, row, upperKey, lowerKey, fallbackCol){
+    if(sj && sj[upperKey] != null && Number.isFinite(Number(sj[upperKey]))) return Number(sj[upperKey]);
+    if(sj && sj[lowerKey] != null && Number.isFinite(Number(sj[lowerKey]))) return Number(sj[lowerKey]);
+    var fb = row && row[fallbackCol];
+    if(fb != null && Number(fb) >= 0) return Number(fb);
+    return null;
+  }
+
+  function normalizeJdrMap(rawJdr){
+    var out = {};
+    if(Array.isArray(rawJdr)){
+      ["jdr1","jdr2","jdr3","jdr4","jdr5","jdr6"].forEach(function(k, idx){
+        var v = rawJdr[idx];
+        if(v != null && Number.isFinite(Number(v)) && Number(v) >= 1 && Number(v) <= 5) out[k] = Number(v);
+      });
+    } else if(rawJdr && typeof rawJdr === "object"){
+      ["jdr1","jdr2","jdr3","jdr4","jdr5","jdr6"].forEach(function(k){
+        var v = rawJdr[k];
+        if(v != null && Number.isFinite(Number(v)) && Number(v) >= 1 && Number(v) <= 5) out[k] = Number(v);
+      });
+    }
+    return out;
+  }
+
+  window.downloadB2bExecutiveDocx = async function(){
     var sm = document.getElementById("b2bStatusMsg");
     if(!ST.b2bAnalysis || !window.BivecCbiV2){ if(sm) sm.textContent = "Carga una base con ≥ 10 protocolos válidos antes de descargar."; return; }
     if(ST.b2bAnalysis.overall && ST.b2bAnalysis.overall.suppressed){ if(sm) sm.textContent = "Informe bloqueado: se requieren ≥ 10 protocolos válidos (privacidad 0 PII)."; return; }
+    if(ST.b2bSource !== "demo"){
+      var isPaid = await checkCbiB2bPaidAsync();
+      if(!isPaid){
+        if(!window.BivecPaywall){
+          if(sm) sm.textContent = "No se pudo cargar el módulo de verificación de plan. Recarga la página e inténtalo de nuevo.";
+          return;
+        }
+        var tok = "";
+        try { tok = ST.panelKey || sessionStorage.getItem("cbi_key_" + ST.panelCode) || localStorage.getItem("bivec:session") || ""; } catch(e){}
+        window.BivecPaywall.open({
+          trigger: "b2b_burnout_docx",
+          preferredPlan: "study_pass",
+          authToken: tok,
+          studyCode: ST.panelCode || "",
+          studyTitle: (document.getElementById("b2bOrgName")||{}).value || "Pulso Organizacional CBI-19",
+          totalN: Number(ST.b2bAnalysis.overall.n || 0),
+          workspacePlan: "free",
+          onUnlocked: function(){
+            _cbiServerProCache = null;
+            if(ST.panelCode) loadCbiEvaluatorPanel();
+            window.BivecCbiV2.downloadExecutiveTeamDocx(ST.b2bAnalysis, {
+              orgName: (document.getElementById("b2bOrgName")||{}).value || "Organización Evaluada",
+              waveTitle: (document.getElementById("b2bWaveTitle")||{}).value || "Pulso Organizacional",
+              regCountry: (document.getElementById("b2bRegCountry")||{}).value || "INT"
+            });
+          }
+        });
+        return;
+      }
+    }
+    var orgLabel = (document.getElementById("b2bOrgName")||{}).value || "Organización Evaluada";
+    if(ST.b2bSource === "demo" && !/demo/i.test(orgLabel)) orgLabel = orgLabel + " (Muestra Demo)";
     window.BivecCbiV2.downloadExecutiveTeamDocx(ST.b2bAnalysis, {
-      orgName: (document.getElementById("b2bOrgName")||{}).value || "Organización Evaluada",
+      orgName: orgLabel,
       waveTitle: (document.getElementById("b2bWaveTitle")||{}).value || "Pulso Organizacional",
       regCountry: (document.getElementById("b2bRegCountry")||{}).value || "INT"
     });
     if(sm) sm.textContent = "Informe Ejecutivo de Equipo (.docx) descargado con gráficos embebidos y trama de privacidad k ≥ 10.";
+  };
+
+  // =========================================================================
+  // LIVE EVALUATOR PANEL (?panel=CODE CONNECTED TO /app/ & D1)
+  // =========================================================================
+  function getCbiAuthHeaders(){
+    var tok = "";
+    try { tok = ST.panelKey || sessionStorage.getItem("cbi_key_" + ST.panelCode) || localStorage.getItem("bivec:session") || ""; } catch(e){}
+    return tok ? { "Authorization": "Bearer " + tok } : {};
+  }
+
+  function cbiPartnerBase(instId){
+    if(instId === "bf-es-1.3") return "/test-big-five-es/";
+    if(instId === "onet-mini-ip-es-1.0") return "/test-orientacion-vocacional/";
+    if(instId === "cbi-19-es-1.0") return "/test-burnout-cbi/";
+    return "/test-phq-gad-es/";
+  }
+  function cbiPartnerLbl(instId){
+    if(instId === "bf-es-1.3") return "Big Five (Personalidad)";
+    if(instId === "onet-mini-ip-es-1.0") return "Orientación Vocacional";
+    if(instId === "cbi-19-es-1.0") return "Burnout Laboral (CBI-19)";
+    return "PHQ-9 / GAD-7";
+  }
+
+  window.loadCbiEvaluatorPanel = async function(){
+    var host = document.getElementById("scrPanel");
+    if(!host || !ST.panelCode) return;
+    var tabsEl = document.querySelector(".mode-tabs");
+    if(tabsEl) tabsEl.style.display = "none";
+    showScreen("scrPanel");
+    host.innerHTML = '<div class="card"><p style="margin:0;color:var(--muted);">Cargando panel del estudio ' + _escH(ST.panelCode) + '...</p></div>';
+    try {
+      var r = await fetch(API_BASE + "/api/studies/" + encodeURIComponent(ST.panelCode) + "/summary", { headers: getCbiAuthHeaders(), cache: "no-store" });
+      var d = await r.json().catch(function(){ return {}; });
+      if(!r.ok || !d.ok){
+        host.innerHTML = '<div class="card" style="border-left:4px solid #991B1B;">'
+          + '<h2 style="margin:0 0 .4rem;font-size:1.15rem;">Acceso restringido a este panel</h2>'
+          + '<p style="font-size:.86rem;color:var(--muted);margin:0 0 .9rem;">' + _escH(d.error || "Inicia sesión en Mi cuenta o abre el enlace privado con tu llave (#key=...).") + '</p>'
+          + '<div style="display:flex;gap:.55rem;flex-wrap:wrap;"><a class="btn btn-sm" href="/app/">Iniciar sesión en Mi cuenta →</a><a class="btn btn-ghost btn-sm" href="/test-burnout-cbi/">Ir al test público</a></div></div>';
+        return;
+      }
+      ST.panelData = d;
+      renderCbiPanelDashboard();
+    } catch(e){
+      host.innerHTML = '<div class="card"><h3>Sin conexión</h3><p style="font-size:.85rem;color:var(--muted);">No se pudo conectar con api.somosbivec.com. Recarga la página.</p></div>';
+    }
+  };
+
+  function renderCbiPanelDashboard(){
+    var host = document.getElementById("scrPanel");
+    var d = ST.panelData;
+    if(!host || !d) return;
+    var st = d.study || {};
+    var kpi = d.kpi || {};
+    var bat = d.battery || null;
+    var recent = d.recent || [];
+    var isInd = /^IND-/i.test(st.code || ST.panelCode);
+    var pid = isInd ? (st.code || "").replace(/^IND-/i, "") : "";
+    var partUrl = location.origin + "/test-burnout-cbi/?estudio=" + encodeURIComponent(st.code) + (pid ? ("&pid=" + encodeURIComponent(pid)) : "");
+    var directUrl = partUrl + "&directo=1";
+    var waUrl = "https://wa.me/?text=" + encodeURIComponent("Hola, te comparto el enlace para completar el Test de Burnout Laboral CBI-19 (3 min, confidencial y sin datos personales): " + partUrl);
+    var hasSess = Boolean(function(){ try { return localStorage.getItem("bivec:session"); } catch(e){ return ""; } }());
+
+    var pbArr = [], wbArr = [], cbArr = [], alertCnt = 0;
+    var parsedRows = recent.map(function(row){
+      var sj = null;
+      if(row.scores_json){ try { sj = typeof row.scores_json === "string" ? JSON.parse(row.scores_json) : row.scores_json; } catch(e){} }
+      var pb = extractCbiScore(sj, row, "PB", "pb", "t_n");
+      var wb = extractCbiScore(sj, row, "WB", "wb", "t_e");
+      var cb = extractCbiScore(sj, row, "CB", "cb", "t_o");
+      if(pb != null && row.normative_tier !== "quarantine"){ pbArr.push(pb); if(pb >= 75) alertCnt++; }
+      if(wb != null && row.normative_tier !== "quarantine") wbArr.push(wb);
+      if(cb != null && row.normative_tier !== "quarantine") cbArr.push(cb);
+      return { raw: row, sj: sj || {}, pb: pb, wb: wb, cb: cb };
+    });
+    var avg = function(a){ return a.length ? rhu1(a.reduce(function(x,y){ return x+y; }, 0) / a.length) : null; };
+    var mPB = avg(pbArr), mWB = avg(wbArr), mCB = avg(cbArr);
+
+    var batBar = "";
+    if(bat && bat.partner_code){
+      var pHref = cbiPartnerBase(bat.partner_instrument_id) + "?panel=" + encodeURIComponent(bat.partner_code);
+      batBar = '<div class="card" style="padding:.75rem 1rem;background:#F0FDFA;border-color:#99F6E4;display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap;">'
+        + '<span style="font-size:.84rem;color:#134E4A;"><strong>Batería vinculada:</strong> Burnout CBI-19 (' + (kpi.total_n || 0) + ') + ' + _escH(cbiPartnerLbl(bat.partner_instrument_id)) + ' (' + (bat.partner_total_n || 0) + ')</span>'
+        + '<a class="btn btn-sm btn-teal" href="' + _escH(pHref) + '">Abrir panel de ' + _escH(cbiPartnerLbl(bat.partner_instrument_id)) + ' →</a></div>';
+    }
+
+    var deskRows = !parsedRows.length
+      ? '<tr><td colspan="7" style="text-align:center;padding:1.4rem;color:var(--muted);">Aún no hay respuestas registradas. Comparte el enlace de arriba para empezar.</td></tr>'
+      : parsedRows.map(function(x){
+          var r = x.raw;
+          var pidTxt = (r.participant_code || "").trim() || ("ID-" + r.id);
+          var areaTxt = x.sj.org_area || "General";
+          var ok = r.normative_tier !== "quarantine";
+          var dt = r.created_at ? new Date(r.created_at * 1000).toLocaleDateString("es-ES", {day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}) : "";
+          return '<tr><td><strong>' + _escH(pidTxt) + '</strong><div style="font-size:.73rem;color:var(--muted);">' + _escH(areaTxt) + '</div></td>'
+            + '<td><strong>' + fmt1(x.pb) + '</strong>' + (x.pb != null && x.pb >= 75 ? ' <span class="pill p-high" style="margin:0;">≥75</span>' : '') + '</td>'
+            + '<td><strong>' + fmt1(x.wb) + '</strong></td>'
+            + '<td>' + (x.cb != null ? fmt1(x.cb) : 'N/A') + '</td>'
+            + '<td>' + (r.duration_sec || 0) + ' s</td>'
+            + '<td><span class="pill ' + (ok ? 'p-low' : 'p-mod') + '" style="margin:0;">' + (ok ? 'Válido' : 'Revisar') + '</span> · ' + _escH(dt) + '</td>'
+            + '<td style="text-align:right;"><button type="button" class="btn btn-ghost btn-sm" onclick="openCbiPanelProtocol(' + Number(r.id) + ')">Ver informe ›</button></td></tr>';
+        }).join("");
+
+    var mobCards = !parsedRows.length
+      ? '<div class="card" style="text-align:center;color:var(--muted);font-size:.86rem;">Aún no hay respuestas registradas.</div>'
+      : parsedRows.map(function(x){
+          var r = x.raw;
+          var pidTxt = (r.participant_code || "").trim() || ("ID-" + r.id);
+          return '<button type="button" class="pnl-mob-card" onclick="openCbiPanelProtocol(' + Number(r.id) + ')">'
+            + '<div><strong style="font-size:.9rem;color:var(--ink);">' + _escH(pidTxt) + '</strong><div style="font-size:.78rem;color:var(--muted);margin-top:2px;">PB ' + fmt1(x.pb) + ' · WB ' + fmt1(x.wb) + ' · CB ' + (x.cb!=null?fmt1(x.cb):'N/A') + '</div></div>'
+            + '<span class="pill ' + (x.pb!=null && x.pb>=75 ? 'p-high' : 'p-low') + '" style="margin:0;">Ver ›</span></button>';
+        }).join("");
+
+    host.innerHTML =
+      '<div style="display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap;margin-bottom:.85rem;">'
+      + (hasSess ? '<a class="btn btn-ghost btn-sm" href="/app/">← Volver a Mi cuenta</a>' : '<a class="btn btn-sm" href="/app/?mode=register&claim=' + encodeURIComponent(st.code) + (ST.panelKey ? ('#key=' + encodeURIComponent(ST.panelKey)) : '') + '">Guardar este panel en Mi cuenta</a>')
+      + '<div style="display:flex;gap:.5rem;flex-wrap:wrap;">'
+      + '<button type="button" class="btn btn-soft btn-sm" onclick="toggleCbiStudyOpen()">' + (st.is_open ? '● Abierto (Cerrar)' : '○ Cerrado (Abrir)') + '</button>'
+      + '<button type="button" class="btn btn-ghost btn-sm" onclick="loadCbiEvaluatorPanel()">↻ Actualizar</button>'
+      + '</div></div>'
+      + batBar
+      + '<div class="card">'
+      + '<div class="eyebrow"><span class="eyebrow-dot"></span> PANEL DE EVALUACIÓN · ' + _escH(st.code) + '</div>'
+      + '<h1 style="font-size:1.45rem;margin:0 0 .3rem;">' + _escH(st.title || st.code) + '</h1>'
+      + '<p style="font-size:.86rem;color:var(--muted);margin:0 0 .85rem;">' + (st.institution ? (_escH(st.institution) + ' · ') : '') + '<strong>' + (kpi.total_n || 0) + '</strong> respuestas registradas (' + (kpi.valid_n || 0) + ' válidas · cupo ' + (st.max_export_rows || 200) + ').</p>'
+      + '<div class="pnl-link-strip"><div><div style="font-size:.76rem;font-weight:700;color:var(--muted);">Enlace para participantes (0 PII):</div><div class="pnl-link-url">' + _escH(partUrl) + '</div></div>'
+      + '<div style="display:flex;gap:.45rem;flex-wrap:wrap;">'
+      + '<button type="button" class="btn btn-soft btn-sm" data-copy-url="' + _escH(partUrl) + '" onclick="if(window.BivecCopy){window.BivecCopy(this.dataset.copyUrl,this,\'✓ Copiado\');}else if(navigator.clipboard){navigator.clipboard.writeText(this.dataset.copyUrl);this.textContent=\'✓ Copiado\';}">Copiar enlace</button>'
+      + '<a class="btn btn-sm" href="' + _escH(waUrl) + '" target="_blank" rel="noopener noreferrer">WhatsApp</a>'
+      + '<a class="btn btn-ghost btn-sm" href="' + _escH(directUrl) + '">Aplicar aquí ahora →</a>'
+      + '</div></div>'
+      + '<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.85rem;">'
+      + '<button type="button" class="btn btn-teal btn-sm" ' + ((kpi.total_n || 0) === 0 ? 'disabled' : '') + ' onclick="openPanelInB2bSuite()">Abrir Suite Ejecutiva B2B (Mapa de Calor + Word)</button>'
+      + '<button type="button" class="btn btn-soft btn-sm" ' + ((kpi.total_n || 0) === 0 ? 'disabled' : '') + ' onclick="exportCbiPanelExcel()">Descargar Excel (.xlsx)</button>'
+      + '<button type="button" class="btn btn-ghost btn-sm" onclick="openCbiPanelApa()">Nota metodológica y cita APA 7</button>'
+      + '<button type="button" class="btn btn-ghost btn-sm" onclick="openCbiPanelConsent()">Consentimiento (Anexo)</button>'
+      + '<a class="btn btn-ghost btn-sm" href="/v/?code=' + encodeURIComponent(st.code) + '" target="_blank" rel="noopener noreferrer">Verificador QR</a>'
+      + '</div></div>'
+      + '<div class="b2b-kpi-bar">'
+      + '<div class="b2b-kpi-cell"><div class="bk-lbl">PB · Personal (M)</div><div class="bk-val">' + fmt1(mPB) + '</div><div class="bk-sub">' + alertCnt + ' casos en alerta PB ≥ 75</div></div>'
+      + '<div class="b2b-kpi-cell"><div class="bk-lbl">WB · Laboral (M)</div><div class="bk-val">' + fmt1(mWB) + '</div><div class="bk-sub">Umbral riesgo ≥ 50</div></div>'
+      + '<div class="b2b-kpi-cell"><div class="bk-lbl">CB · Clientes (M)</div><div class="bk-val">' + (mCB!=null?fmt1(mCB):'N/A') + '</div><div class="bk-sub">' + cbArr.length + ' con atención a público</div></div>'
+      + '<div class="b2b-kpi-cell"><div class="bk-lbl">Protocolos válidos</div><div class="bk-val">' + (kpi.valid_n || 0) + ' / ' + (kpi.total_n || 0) + '</div><div class="bk-sub">' + (kpi.flagged_n || 0) + ' en revisión paradata</div></div>'
+      + '</div>'
+      + '<div class="pnl-mob-list">' + mobCards + '</div>'
+      + '<div class="tbl-wrap pnl-desk-wrap"><table><thead><tr><th>Participante / Área</th><th>PB</th><th>WB</th><th>CB</th><th>Tiempo</th><th>Estado / Fecha</th><th></th></tr></thead><tbody>' + deskRows + '</tbody></table></div>';
+  }
+
+  window.backToCbiPanel = function(){
+    ST.viewingFromPanel = false;
+    showScreen("scrPanel");
+  };
+
+  window.toggleCbiStudyOpen = async function(){
+    if(!ST.panelCode || !ST.panelData) return;
+    var nextOpen = !(ST.panelData.study && ST.panelData.study.is_open);
+    await fetch(API_BASE + "/api/studies/" + encodeURIComponent(ST.panelCode), {
+      method: "PATCH",
+      headers: Object.assign({ "Content-Type": "application/json" }, getCbiAuthHeaders()),
+      body: JSON.stringify({ is_open: nextOpen })
+    }).catch(function(){});
+    loadCbiEvaluatorPanel();
+  };
+
+  window.openCbiPanelApa = function(){
+    if(!window.BivecApaCitation || !ST.panelData) return;
+    var kpi = ST.panelData.kpi || {};
+    var ca = ST.panelData.consent_audit || {};
+    window.BivecApaCitation.openDrawer("burnout", {
+      totalN: kpi.total_n || 0, validN: kpi.valid_n || 0, flaggedK: kpi.flagged_n || 0,
+      startTs: ca.first_response_ts, endTs: ca.last_response_ts
+    });
+  };
+
+  window.openCbiPanelConsent = function(){
+    if(!window.BivecConsent || !ST.panelData) return;
+    var st = ST.panelData.study || {};
+    window.BivecConsent.openAnexoModal({
+      code: st.code, title: st.title, institution: st.institution, purpose: st.purpose || "organizaciones",
+      jurisdiction: st.jurisdiction || "INT", instrument_id: "cbi-19-es-1.0",
+      total_n: (ST.panelData.kpi && ST.panelData.kpi.total_n) || 0,
+      consent_audit: ST.panelData.consent_audit || null
+    });
+  };
+
+  window.openCbiPanelProtocol = async function(protoId){
+    if(!ST.panelCode || !protoId) return;
+    try {
+      var r = await fetch(API_BASE + "/api/studies/" + encodeURIComponent(ST.panelCode) + "/protocols/" + encodeURIComponent(protoId), { headers: getCbiAuthHeaders(), cache: "no-store" });
+      var d = await r.json().catch(function(){ return {}; });
+      if(!r.ok || !d.ok || !d.protocol) return;
+      var p = d.protocol;
+      var sj = {};
+      if(p.scores_json){ try { sj = typeof p.scores_json === "string" ? JSON.parse(p.scores_json) : p.scores_json; } catch(e){} }
+      var s19 = String(p.responses_120 || "");
+      ST.answers = {};
+      ITEMS_BASE.forEach(function(it, i){
+        var ch = s19[i];
+        if(ch >= "0" && ch <= "4") ST.answers[it.id] = parseInt(ch, 10);
+      });
+      ST.includeClient = sj.include_client !== false;
+      ST.targetNoun = sj.target_noun || "clientes o usuarios";
+      ST.register = sj.register_es || "tu";
+      ST.jdrAnswers = normalizeJdrMap(sj.jdr_answers);
+      ST.includeJdr = Object.keys(ST.jdrAnswers).length > 0;
+      ST.sgicObj = sj.sgic_hash ? { sgic_hash: sj.sgic_hash, sgic_loo: sj.sgic_loo || [] } : null;
+      ST.orgContext = { area: sj.org_area || "", sede: sj.org_sede || "", tenure: sj.org_tenure || "" };
+      ST.lastRes = computeLocal();
+      ST.lastRes.elapsedSec = Number(p.duration_sec || ST.lastRes.elapsedSec || 0);
+      ST.viewingFromPanel = true;
+      var stStudy = (ST.panelData && ST.panelData.study) || {};
+      document.getElementById("repCenter").value = stStudy.institution || "BIVEC Open Lab";
+      document.getElementById("repEval").value = (p.participant_code || ("ID-" + p.id));
+      document.getElementById("outPB").textContent = fmt1(ST.lastRes.PB.score);
+      document.getElementById("badgePB").innerHTML = '<span class="pill '+ST.lastRes.PB.band.cls+'">'+ST.lastRes.PB.band.lbl+'</span>';
+      document.getElementById("metaPB").textContent = ST.lastRes.PB.answered + " / 6 ítems";
+      document.getElementById("outWB").textContent = fmt1(ST.lastRes.WB.score);
+      document.getElementById("badgeWB").innerHTML = '<span class="pill '+ST.lastRes.WB.band.cls+'">'+ST.lastRes.WB.band.lbl+'</span>';
+      document.getElementById("metaWB").textContent = ST.lastRes.WB.answered + " / 7 ítems (wb7 inv.)";
+      document.getElementById("outCB").textContent = ST.lastRes.CB.omitted ? "N/A" : fmt1(ST.lastRes.CB.score);
+      document.getElementById("badgeCB").innerHTML = '<span class="pill '+ST.lastRes.CB.band.cls+'">'+ST.lastRes.CB.band.lbl+'</span>';
+      document.getElementById("metaCB").textContent = ST.lastRes.CB.omitted ? "Subescala omitida" : (ST.lastRes.CB.answered + " / 6 ítems");
+      document.getElementById("resSubline").textContent = "Protocolo " + (p.participant_code || ("ID-" + p.id)) + " · Estudio " + ST.panelCode + " · " + ST.lastRes.elapsedSec + " s";
+      showScreen("scrResult");
+      drawChart(ST.lastRes);
+    } catch(e){}
+  };
+
+  window.openPanelInB2bSuite = async function(){
+    if(!ST.panelCode || !window.BivecCbiV2) return;
+    try {
+      var r = await fetch(API_BASE + "/api/studies/" + encodeURIComponent(ST.panelCode) + "/export", { headers: getCbiAuthHeaders(), cache: "no-store" });
+      var d = await r.json().catch(function(){ return {}; });
+      if(!r.ok || !d.ok || !Array.isArray(d.rows)) return;
+      var mapped = d.rows.map(function(row){
+        var sj = {};
+        if(row.scores_json){ try { sj = typeof row.scores_json === "string" ? JSON.parse(row.scores_json) : row.scores_json; } catch(e){} }
+        var obj = {
+          id: row.participant_code || ("ID-" + row.id),
+          oleada: sj.wave || "T1",
+          area: sj.org_area || "General",
+          sede: sj.org_sede || "",
+          antiguedad: sj.org_tenure || "",
+          sgic_hash: sj.sgic_hash || "",
+          sgic_loo: Array.isArray(sj.sgic_loo) ? sj.sgic_loo.join("|") : String(sj.sgic_loo || "")
+        };
+        var s19 = String(row.responses_120 || "");
+        ITEMS_BASE.forEach(function(it, i){
+          var ch = s19[i];
+          if(ch >= "0" && ch <= "4") obj[it.id] = parseInt(ch, 10);
+        });
+        var jMap = normalizeJdrMap(sj.jdr_answers);
+        Object.keys(jMap).forEach(function(k){ obj[k] = jMap[k]; });
+        var scored = window.BivecCbiV2.scoreRowObj(obj);
+        if(row.normative_tier === "quarantine") scored.valid = false;
+        return scored;
+      });
+      var stStudy = d.study || {};
+      if(document.getElementById("b2bOrgName")) document.getElementById("b2bOrgName").value = stStudy.institution || stStudy.title || ST.panelCode;
+      if(document.getElementById("b2bWaveTitle")) document.getElementById("b2bWaveTitle").value = "Estudio " + ST.panelCode;
+      ST.b2bSource = "panel";
+      var an = window.BivecCbiV2.analyzeTeamCohort(mapped, 10);
+      showScreen("scrTeamB2B");
+      renderB2bDashboard(an);
+      var sm = document.getElementById("b2bStatusMsg");
+      if(sm) sm.textContent = "Datos en vivo del estudio " + ST.panelCode + " cargados (" + mapped.length + " protocolos · supresión k ≥ 10 activa).";
+    } catch(e){}
+  };
+
+  window.exportCbiPanelExcel = async function(){
+    if(!ST.panelCode) return;
+    try {
+      var r = await fetch(API_BASE + "/api/studies/" + encodeURIComponent(ST.panelCode) + "/export", { headers: getCbiAuthHeaders(), cache: "no-store" });
+      var d = await r.json().catch(function(){ return {}; });
+      if(!r.ok || !d.ok || !Array.isArray(d.rows)) return;
+      if(typeof window.ExcelJS === "undefined") await loadCdn("https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js");
+      var wb = new window.ExcelJS.Workbook();
+      wb.creator = "BIVEC Open Lab";
+      var ws = wb.addWorksheet("Base_CBI19");
+      ws.views = [{ state: "frozen", ySplit: 2 }];
+      var hdrs = ["ID","Codigo","Area","Modalidad","Pais","Edad","Sexo","Escolaridad","PB","WB","CB","Alerta_PB75","Calidad","Duracion_s","SGIC_Hash"].concat(ITEMS_BASE.map(function(it){ return it.id; }));
+      var tR = ws.addRow(["BIVEC Open Lab · Exportación grupal Burnout CBI-19 · Estudio " + ST.panelCode + " (0 PII)"]);
+      ws.mergeCells(1, 1, 1, hdrs.length);
+      tR.height = 25;
+      tR.getCell(1).font = { name:"Calibri", size:12, bold:true, color:{argb:"FFFFFFFF"} };
+      tR.getCell(1).fill = { type:"pattern", pattern:"solid", fgColor:{argb:"FF142B47"} };
+      var hR = ws.addRow(hdrs);
+      hR.height = 21;
+      hR.eachCell(function(c){ c.font = { name:"Calibri", size:10, bold:true, color:{argb:"FFFFFFFF"} }; c.fill = { type:"pattern", pattern:"solid", fgColor:{argb:"FF0F766E"} }; });
+      d.rows.forEach(function(row, idx){
+        var sj = {};
+        if(row.scores_json){ try { sj = typeof row.scores_json === "string" ? JSON.parse(row.scores_json) : row.scores_json; } catch(e){} }
+        var pbV = extractCbiScore(sj, row, "PB", "pb", "t_n");
+        var wbV = extractCbiScore(sj, row, "WB", "wb", "t_e");
+        var cbV = extractCbiScore(sj, row, "CB", "cb", "t_o");
+        var pb = pbV != null ? pbV : "";
+        wbV = wbV != null ? wbV : "";
+        cbV = cbV != null ? cbV : "";
+        var s19 = String(row.responses_120 || "");
+        var itVals = ITEMS_BASE.map(function(_, i){ var ch = s19[i]; return (ch >= "0" && ch <= "4") ? parseInt(ch, 10) : ""; });
+        var dr = ws.addRow([row.id, row.participant_code || "", sj.org_area || "", sj.org_sede || "", row.country_iso || "", row.age_yr || "", row.sex_code || "", row.edu_isced || "", pb, wbV, cbV, (pb !== "" && Number(pb) >= 75) ? 1 : 0, row.normative_tier || "", row.duration_sec || 0, sj.sgic_hash || ""].concat(itVals));
+        if(idx % 2 === 1) dr.eachCell(function(c){ c.fill = { type:"pattern", pattern:"solid", fgColor:{argb:"FFF4F7FA"} }; });
+      });
+      var fR = ws.addRow(["Generado con BIVEC Open Lab · somosbivec.com/burnout-laboral/ · Manual BIVEC-MT-04 v2.0 · 0 PII"]);
+      ws.mergeCells(fR.number, 1, fR.number, hdrs.length);
+      fR.getCell(1).font = { name:"Calibri", size:8.5, italic:true, color:{argb:"FF64748B"} };
+      ws.columns.forEach(function(col, ci){ col.width = ci < 15 ? 14 : 7; });
+      var buf = await wb.xlsx.writeBuffer();
+      var blob = new Blob([buf], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "BIVEC_Burnout_CBI19_" + ST.panelCode + ".xlsx";
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+    } catch(e){}
   };
 
   // Auto-open B2B Team Suite if ?vista=equipo or ?tab=equipo is in URL
@@ -1790,8 +2650,11 @@
     try {
       var sp2 = new URLSearchParams(location.search);
       var vista = (sp2.get("vista") || sp2.get("tab") || "").toLowerCase();
-      if(vista === "equipo" || vista === "b2b" || vista === "empresa") switchCbiAppTab("b2b");
-    } catch(e){}
+      if(!ST.panelCode && !ST.studyCode && (vista === "equipo" || vista === "b2b" || vista === "empresa")){
+        switchCbiAppTab("b2b", true);
+      }
+      document.body.classList.remove("boot-hide");
+    } catch(e){ document.body.classList.remove("boot-hide"); }
   });
 })();
 </script>

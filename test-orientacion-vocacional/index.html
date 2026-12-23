@@ -1028,13 +1028,13 @@
   .voc-mig-tbl th { background:var(--subtle); font-weight:700; }
 
   </style>
-  <script src="../shared/bivec-apa-citation.js?v=20261221u7" defer></script>
-  <script src="../shared/bivec-paywall.js?v=20261217p2" defer></script>
-  <script src="../shared/bivec-consent-legal.js?v=20261221u7"></script>
-  <script src="../shared/bivec-docx-apa7.js?v=20261221u7" defer></script>
-  <script src="./vocational-v2-engine.js?v=20261222v3"></script>
-  <script src="../orientacion-vocacional/vocational-export.js?v=20261222v3" defer></script>
-  <script src="./vocational-standalone.js?v=20261222v3" defer></script>
+  <script src="../shared/bivec-apa-citation.js?v=20261223v5" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261223v5" defer></script>
+  <script src="../shared/bivec-consent-legal.js?v=20261223v5" defer></script>
+  <script src="../shared/bivec-docx-apa7.js?v=20261223v5" defer></script>
+  <script src="./vocational-v2-engine.js?v=20261223v5" defer></script>
+  <script src="../orientacion-vocacional/vocational-export.js?v=20261223v5" defer></script>
+  <script src="./vocational-standalone.js?v=20261223v5" defer></script>
 </head>
 <body>
 <div id="bivecToast" class="toast-pill no-print" role="status" aria-live="polite"></div>
@@ -1088,12 +1088,12 @@
       <button type="button" id="aulaToggleChip" class="voc-aula-chip" onclick="window.VocApp&&window.VocApp.toggleClassroomMode()">Modo Aula (&lt;18 · 0 PII local)</button>
     </div>
 
-    <div id="vocBankSelectorBox" class="voc-bank-box">
-      <div class="voc-bank-head">
-        <span>Banco de 30 actividades RIASEC</span>
-        <span style="font-weight:500;color:var(--muted);">Elige el modo antes de comenzar</span>
-      </div>
-      <div class="voc-bank-grid" role="radiogroup" aria-label="Selección de banco vocacional">
+    <details id="vocBankSelectorBox" class="voc-bank-box" style="padding:0.58rem 0.85rem;">
+      <summary style="cursor:pointer;font-size:0.8rem;font-weight:600;color:var(--muted);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
+        <span>Banco activo: <strong style="color:var(--ink);">O*NET® Mini-IP 30 (Estándar validado)</strong></span>
+        <span style="color:var(--accent);text-decoration:underline;font-size:0.76rem;">Cambiar / modo investigador ▾</span>
+      </summary>
+      <div class="voc-bank-grid" role="radiogroup" aria-label="Selección de banco vocacional" style="margin-top:0.65rem;">
         <button type="button" id="vocModeBtnOnet" class="voc-bank-opt active" role="radio" aria-checked="true" onclick="window.VocApp&&window.VocApp.setItemMode('onet')">
           <strong>Modo Estándar Validado · O*NET® Mini-IP 30</strong>
           <span>Predeterminado · 30 ítems oficiales literales (α = 0,74 a 0,81; RSQ = 0,99 · CC BY-ND 4.0)</span>
@@ -1103,7 +1103,7 @@
           <span>30 actividades actuales (IA, UX, energías limpias · CC BY 4.0 · Fase de calibración)</span>
         </button>
       </div>
-    </div>
+    </details>
 
     <div id="vocBetaBanner" class="voc-beta-banner">
       <strong>[FASE DE CALIBRACIÓN · SIN BAREMOS EMPÍRICOS PROPIOS]</strong> El banco original <strong>BIVEC-IP-30 v2.0-beta</strong> (CC BY 4.0 / CC0 1.0) incorpora ocupaciones contemporáneas de Hispanoamérica 2026–2035. Aún se encuentra en calibración psicométrica abierta, no cuenta con coeficientes alfa propios y <strong>no hereda las propiedades ni la atribución de O*NET® Mini-IP</strong>.

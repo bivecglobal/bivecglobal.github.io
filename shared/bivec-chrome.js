@@ -117,6 +117,7 @@
         '<details class="bvc-mob-acc"><summary>Tests ' + chev + '</summary><div class="bvc-mob-acc-body">'
         + '<a class="bvc-mob-a" href="/evaluacion/">Catálogo de tests</a>'
         + '<a class="bvc-mob-a" href="/burnout-laboral/">Burnout laboral (CBI-19 · gratis)</a>'
+        + '<a class="bvc-mob-a" href="/burnout-laboral/meta-analisis-regema/">Meta-análisis CBI-19 en español (22 estudios)</a>'
         + '<a class="bvc-mob-a" href="/orientacion-vocacional/">Orientación vocacional (Holland · gratis)</a>'
         + '<a class="bvc-mob-a" href="/big-five/">Big Five (Personalidad · BF-ES)</a>'
         + '<a class="bvc-mob-a" href="/phq-gad/">PHQ-9 y GAD-7 (Depresión y ansiedad)</a>'
@@ -138,6 +139,7 @@
         + '<a class="bvc-mob-a" href="/herramientas/conversor-tamano-efecto/">Conversor d ↔ r ↔ η² ↔ OR</a>'
         + '<a class="bvc-mob-a" href="/herramientas/tamano-muestral-tesis/">Tamaño muestral (Cochran)</a>'
         + '<a class="bvc-mob-a" href="/herramientas/prueba-normalidad-shapiro-wilk/">Normalidad (Shapiro-Wilk / K-S)</a>'
+        + '<a class="bvc-mob-a" href="/herramientas/contraste-hipotesis-apa7/">Contraste de hipótesis (suite completa)</a>'
         + '<a class="bvc-mob-a" href="/herramientas/generador-baremos-percentiles/">Generador de baremos y percentiles</a>'
         + '<a class="bvc-mob-a" href="/herramientas/consentimiento-informado-tesis/">Consentimiento informado (22 países)</a>'
         + '<a class="bvc-mob-a" href="/herramientas/calculadora-rci-cambio-clinico/">Cambio clínico fiable (RCI)</a>'
@@ -306,7 +308,7 @@
     }
     window.addEventListener("popstate", function (ev) {
       if (drwIgn) { drwIgn = false; ev.stopImmediatePropagation(); return; }
-      if (!drw.hidden) setOpen(false, true);
+      if (!drw.hidden) { setOpen(false, true); ev.stopImmediatePropagation(); }
     });
     window.addEventListener("pageshow", function () {
       syncAuthCta();
@@ -318,7 +320,10 @@
     if (clsBtn) clsBtn.addEventListener("click", function () { setOpen(false); });
     drw.addEventListener("click", function (ev) {
       var link = ev.target && ev.target.closest && ev.target.closest("a[href]");
-      if (link) setOpen(false, true);
+      if (!link) return;
+      var href = link.getAttribute("href") || "";
+      var isSamePageHash = href.charAt(0) === "#" || (href.indexOf("#") > 0 && href.split("#")[0] === location.pathname);
+      setOpen(false, !isSamePageHash);
     });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") {
@@ -502,7 +507,7 @@
     var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
     if (!a) return;
     var oc = a.getAttribute("onclick") || "";
-    if (oc.indexOf("directDownload") >= 0 || a.getAttribute("data-bvc-tracked") === "1") return;
+    if (oc.indexOf("directDownload") >= 0 || oc.indexOf("BivecTrackDownload") >= 0 || a.getAttribute("data-bvc-tracked") === "1") return;
     var href = a.getAttribute("href") || "";
     if (!href || href.charAt(0) === "#" || href.indexOf("javascript:") === 0) return;
     var fname = href.split("?")[0].split("#")[0].split("/").pop();
@@ -540,9 +545,18 @@
         alt: img.alt || "",
         cap: capEl ? capEl.textContent.trim() : (img.alt || "")
       });
+      host.setAttribute("role", "button");
+      host.setAttribute("tabindex", "0");
+      host.setAttribute("aria-label", (isEn ? "Expand image: " : "Ampliar imagen: ") + (img.alt || ("Figura " + (idx + 1))));
       host.addEventListener("click", function (ev) {
         if (ev.target && ev.target.closest && ev.target.closest("a, button")) return;
         openLb(idx);
+      });
+      host.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          openLb(idx);
+        }
       });
     });
     if (!items.length) return;
@@ -578,7 +592,7 @@
     var prevB = document.getElementById("bvcLbPrev");
     var nextB = document.getElementById("bvcLbNext");
 
-    var cur = 0, scale = 1, tx = 0, ty = 0, dragging = false, sx = 0, sy = 0, pinchDist = 0, pinchScale = 1, lbHist = false;
+    var cur = 0, scale = 1, tx = 0, ty = 0, dragging = false, sx = 0, sy = 0, swX = 0, swY = 0, swActive = false, pinchDist = 0, pinchScale = 1, lbHist = false, lbIgn = false;
 
     function applyTx() {
       if (scale <= 1.01) { scale = 1; tx = 0; ty = 0; }
@@ -615,7 +629,8 @@
       if (lbHist) {
         lbHist = false;
         if (!fromPop && history.state && history.state.bvcLb) {
-          try { history.back(); } catch (e) {}
+          lbIgn = true;
+          try { history.back(); } catch (e) { lbIgn = false; }
         }
       }
     }
@@ -659,15 +674,21 @@
 
     vp.addEventListener("touchstart", function (e) {
       if (e.touches.length === 2) {
+        swActive = false;
         var dx = e.touches[0].clientX - e.touches[1].clientX;
         var dy = e.touches[0].clientY - e.touches[1].clientY;
         pinchDist = Math.hypot(dx, dy);
         pinchScale = scale;
       } else if (e.touches.length === 1 && scale > 1.02) {
+        swActive = false;
         dragging = true;
         sx = e.touches[0].clientX - tx;
         sy = e.touches[0].clientY - ty;
         vp.classList.add("dragging");
+      } else if (e.touches.length === 1 && scale <= 1.02 && items.length > 1) {
+        swActive = true;
+        swX = e.touches[0].clientX;
+        swY = e.touches[0].clientY;
       }
     }, { passive: true });
     vp.addEventListener("touchmove", function (e) {
@@ -684,8 +705,19 @@
         applyTx();
       }
     }, { passive: false });
-    vp.addEventListener("touchend", function () {
+    vp.addEventListener("touchend", function (e) {
+      if (swActive && scale <= 1.02 && items.length > 1 && e.changedTouches && e.changedTouches.length === 1) {
+        var ddx = e.changedTouches[0].clientX - swX;
+        var ddy = Math.abs(e.changedTouches[0].clientY - swY);
+        if (Math.abs(ddx) > 48 && Math.abs(ddx) > ddy * 1.2) {
+          showIdx(ddx < 0 ? cur + 1 : cur - 1);
+        }
+      }
+      swActive = false;
       dragging = false; pinchDist = 0; vp.classList.remove("dragging");
+    }, { passive: true });
+    vp.addEventListener("touchcancel", function () {
+      swActive = false; dragging = false; pinchDist = 0; vp.classList.remove("dragging");
     }, { passive: true });
 
     window.addEventListener("keydown", function (e) {
@@ -694,8 +726,9 @@
       else if (e.key === "ArrowLeft" && items.length > 1) showIdx(cur - 1);
       else if (e.key === "ArrowRight" && items.length > 1) showIdx(cur + 1);
     });
-    window.addEventListener("popstate", function () {
-      if (lb.classList.contains("open")) closeLb(true);
+    window.addEventListener("popstate", function (ev) {
+      if (lbIgn) { lbIgn = false; ev.stopImmediatePropagation(); return; }
+      if (lb.classList.contains("open")) { closeLb(true); ev.stopImmediatePropagation(); }
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initUniversalLightbox);

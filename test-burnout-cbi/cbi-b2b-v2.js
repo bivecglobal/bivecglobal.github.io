@@ -996,7 +996,7 @@
       : (opts.topRule ? '<w:pBdr><w:top w:val="single" w:sz="12" w:space="6" w:color="111827"/></w:pBdr>' : "");
     var shd = opts.shade ? '<w:shd w:val="clear" w:color="auto" w:fill="' + opts.shade + '"/>' : "";
     var jc = opts.align ? '<w:jc w:val="' + opts.align + '"/>' : "";
-    var font = opts.serif ? "Georgia" : "IBM Plex Sans";
+    var font = opts.serif ? "Times New Roman" : "Calibri";
     var rPr = '<w:rPr><w:rFonts w:ascii="' + font + '" w:hAnsi="' + font + '"/>'
       + (opts.bold ? "<w:b/>" : "") + (opts.italic ? "<w:i/>" : "")
       + '<w:color w:val="' + col + '"/><w:sz w:val="' + sz + '"/><w:szCs w:val="' + sz + '"/></w:rPr>';
@@ -1047,7 +1047,7 @@
       var jc = opts.align ? '<w:jc w:val="' + opts.align + '"/>' : "";
       return '<w:tc><w:tcPr><w:tcW w:w="' + w + '" w:type="dxa"/>' + spanXml + shdXml + '</w:tcPr>'
         + '<w:p><w:pPr><w:spacing w:before="20" w:after="20"/>' + jc + '</w:pPr><w:r>'
-        + '<w:rPr><w:rFonts w:ascii="IBM Plex Sans" w:hAnsi="IBM Plex Sans"/>'
+        + '<w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>'
         + (opts.bold ? "<w:b/>" : "") + (opts.italic ? "<w:i/>" : "")
         + '<w:color w:val="' + (opts.color || "111827") + '"/><w:sz w:val="' + (opts.sz || 17) + '"/></w:rPr>'
         + '<w:t xml:space="preserve">' + xEsc(txt) + '</w:t></w:r></w:p></w:tc>';
@@ -1412,6 +1412,7 @@
     REGULATORY_BRIDGES: REGULATORY_BRIDGES,
     buildSgicHashes: buildSgicHashes,
     splitCsvRow: splitCsvRow,
+    scoreRowObj: scoreRowObj,
     parseTeamCsv: parseTeamCsv,
     analyzeTeamCohort: analyzeTeamCohort,
     generateDemoRawRows: generateDemoRawRows,

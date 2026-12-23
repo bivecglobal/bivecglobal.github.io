@@ -4,12 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Open Spanish Psychometric Norms Datasets (N = 275,908) | BIVEC</title>
-  <meta name="description" content="Download open-access Spanish psychometric norm CSV datasets with MLCommons Croissant 1.0 metadata: PHQ-9, PHQ-8, GAD-7, PHQ-ADS (N = 275,908, 4 countries) and Big Five BF-ES (N = 2,518, 15 countries)." />
+  <meta name="description" content="Download 4 open-access Spanish psychometric CSV datasets with MLCommons Croissant 1.0 metadata: PHQ-9/GAD-7 norms (N = 275,908), Big Five BF-ES (N = 2,518), 22-country Vocational Career Crosswalk, and CBI-19 REGEMA Meta-Analysis." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://somosbivec.com/en/datasets/" />
   <link rel="alternate" hreflang="en" href="https://somosbivec.com/en/datasets/" />
-  <link rel="alternate" hreflang="es" href="https://somosbivec.com/permanencia/" />
-  <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/test-phq-gad-es/recursos" />
+  <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/en/datasets/" />
   <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
   <meta name="theme-color" content="#FFFFFF" />
   <meta property="og:type" content="website" />
@@ -47,12 +46,12 @@
   "@type": "sc:Dataset",
   "@id": "https://somosbivec.com/en/datasets/#croissant-dataset",
   "conformsTo": "http://mlcommons.org/croissant/1.0",
-  "name": "BIVEC Open Spanish Psychometric Reference Norms (PHQ-9, PHQ-8, GAD-7, PHQ-ADS & Big Five BF-ES)",
-  "description": "Open-access, zero-PII Spanish psychometric reference norm tables compiled by BIVEC Open Lab. Includes stratified Hispanic norms (N = 275,908 protocols across Peru ENDES 2018-2025, Spain INE EESE/ESdE 2020-2025, Colombia Cali, Mexico, and US Hispanic CDC NHIS/NHANES) with PROsetta Stone PROMIS T crosswalks and IRT-EAP theta/T tables (open_norms_es.csv), plus operational pan-Hispanic Big Five IPIP-NEO-120 domain norms (N = 2,518 across 15 countries; bf_es_norm_summary.csv).",
+  "name": "BIVEC Open Spanish Psychometric Reference Datasets (PHQ-9/GAD-7, Big Five BF-ES, 22-Country Career Crosswalk & CBI-19 REGEMA Meta-Analysis)",
+  "description": "Open-access, zero-PII Spanish psychometric reference norm tables and meta-analytic datasets compiled by BIVEC Open Lab: stratified Hispanic PHQ-9/PHQ-8/GAD-7/PHQ-ADS norms (N = 275,908; open_norms_es.csv), pan-Hispanic Big Five IPIP-NEO-120 norms (N = 2,518; bf_es_norm_summary.csv), 22-country Hispanic vocational career & salary crosswalk (hispanic_career_crosswalk_v1.csv), and the Spanish CBI-19 Burnout REGEMA v1.5 reliability generalization dataset (22 reports; BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv).",
   "url": "https://somosbivec.com/en/datasets/",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "datePublished": "2026-12-18",
-  "dateModified": "2026-12-20",
+  "dateModified": "2026-12-22",
   "inLanguage": [
     "es",
     "en"
@@ -76,6 +75,11 @@
     "PROMIS T",
     "IRT-EAP",
     "Reliable Change Index",
+    "Copenhagen Burnout Inventory",
+    "CBI-19",
+    "REGEMA meta-analysis",
+    "Holland RIASEC",
+    "Hispanic career crosswalk",
     "open science"
   ],
   "creator": {
@@ -103,7 +107,7 @@
       "https://api.somosbivec.com/"
     ]
   },
-  "citeAs": "Imbaquingo Castro, J. A. (2026). Open Spanish Psychometric Reference Norms: PHQ-9, PHQ-8, GAD-7, PHQ-ADS (N = 275,908) and Big Five BF-ES (N = 2,518) (Version 1.0.0) [Data set]. BIVEC Open Lab. https://somosbivec.com/en/datasets/",
+  "citeAs": "Imbaquingo Castro, J. A. (2026). Open Spanish Psychometric Reference Datasets: PHQ-9/GAD-7 Norms (N = 275,908), Big Five BF-ES (N = 2,518), 22-Country Career Crosswalk & CBI-19 REGEMA Meta-Analysis (Version 1.1.0) [Data set]. BIVEC Open Lab. https://somosbivec.com/en/datasets/",
   "distribution": [
     {
       "@type": ["sc:DataDownload", "cr:FileObject"],
@@ -124,6 +128,26 @@
       "encodingFormat": "text/csv",
       "contentSize": "1517 B",
       "sha256": "331fc96c904985558511a8bf6b6f202cb43f1fae0be547d9ce4deb3e53d4967b"
+    },
+    {
+      "@type": ["sc:DataDownload", "cr:FileObject"],
+      "@id": "hispanic_career_crosswalk_v1.csv",
+      "name": "hispanic_career_crosswalk_v1.csv",
+      "description": "Open 22-country Spanish-speaking career, ISCO-08/ISCED-F 2013, O*NET SOC, salary, and employability crosswalk mapped to Holland RIASEC profiles (504 rows).",
+      "contentUrl": "https://somosbivec.com/test-orientacion-vocacional/archivos/hispanic_career_crosswalk_v1.csv",
+      "encodingFormat": "text/csv",
+      "contentSize": "284580 B",
+      "sha256": "479f6b0a9b0bc3e5d7f63aea7c11af25d39f22e6118eec68808361f7b64ad9c2"
+    },
+    {
+      "@type": ["sc:DataDownload", "cr:FileObject"],
+      "@id": "BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv",
+      "name": "BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv",
+      "description": "PRISMA 2020 + REGEMA reliability generalization and sectoral benchmark master dataset for the Spanish Copenhagen Burnout Inventory (CBI-19, 22 empirical reports / 21 cohorts).",
+      "contentUrl": "https://somosbivec.com/test-burnout-cbi/archivos/BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv",
+      "encodingFormat": "text/csv",
+      "contentSize": "6180 B",
+      "sha256": "6c39337f181533950eadab5154983334350181ae65604b23986ce0478054907a"
     }
   ],
   "recordSet": [
@@ -450,6 +474,39 @@
           }
         }
       ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "hispanic_career_crosswalk",
+      "name": "hispanic_career_crosswalk",
+      "description": "22-country Spanish career crosswalk mapping 24 career clusters to Holland RIASEC, ISCED-F 2013, ISCO-08, O*NET SOC, official salary and employability benchmarks.",
+      "field": [
+        { "@type": "cr:Field", "@id": "hispanic_career_crosswalk/cluster_id", "name": "cluster_id", "dataType": "sc:Text", "source": { "fileObject": { "@id": "hispanic_career_crosswalk_v1.csv" }, "extract": { "column": "cluster_id" } } },
+        { "@type": "cr:Field", "@id": "hispanic_career_crosswalk/career_family_es", "name": "career_family_es", "dataType": "sc:Text", "source": { "fileObject": { "@id": "hispanic_career_crosswalk_v1.csv" }, "extract": { "column": "career_family_es" } } },
+        { "@type": "cr:Field", "@id": "hispanic_career_crosswalk/riasec_primary", "name": "riasec_primary", "dataType": "sc:Text", "source": { "fileObject": { "@id": "hispanic_career_crosswalk_v1.csv" }, "extract": { "column": "riasec_primary" } } },
+        { "@type": "cr:Field", "@id": "hispanic_career_crosswalk/country_iso", "name": "country_iso", "dataType": "sc:Text", "source": { "fileObject": { "@id": "hispanic_career_crosswalk_v1.csv" }, "extract": { "column": "country_iso" } } },
+        { "@type": "cr:Field", "@id": "hispanic_career_crosswalk/salary_reference", "name": "salary_reference", "dataType": "sc:Text", "source": { "fileObject": { "@id": "hispanic_career_crosswalk_v1.csv" }, "extract": { "column": "salary_reference" } } },
+        { "@type": "cr:Field", "@id": "hispanic_career_crosswalk/official_source", "name": "official_source", "dataType": "sc:Text", "source": { "fileObject": { "@id": "hispanic_career_crosswalk_v1.csv" }, "extract": { "column": "official_source" } } }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "cbi19_regema_es",
+      "name": "cbi19_regema_es",
+      "description": "Study-level reliability generalization (REGEMA) and sectoral means (0-100) for Spanish Copenhagen Burnout Inventory (CBI-19) cohorts.",
+      "field": [
+        { "@type": "cr:Field", "@id": "cbi19_regema_es/study_id", "name": "study_id", "dataType": "sc:Text", "source": { "fileObject": { "@id": "BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv" }, "extract": { "column": "study_id" } } },
+        { "@type": "cr:Field", "@id": "cbi19_regema_es/year", "name": "year", "dataType": "sc:Integer", "source": { "fileObject": { "@id": "BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv" }, "extract": { "column": "year" } } },
+        { "@type": "cr:Field", "@id": "cbi19_regema_es/country", "name": "country", "dataType": "sc:Text", "source": { "fileObject": { "@id": "BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv" }, "extract": { "column": "country" } } },
+        { "@type": "cr:Field", "@id": "cbi19_regema_es/n_total", "name": "n_total", "dataType": "sc:Integer", "source": { "fileObject": { "@id": "BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv" }, "extract": { "column": "n_total" } } },
+        { "@type": "cr:Field", "@id": "cbi19_regema_es/pb_m", "name": "pb_m", "dataType": "sc:Float", "source": { "fileObject": { "@id": "BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv" }, "extract": { "column": "pb_m" } } },
+        { "@type": "cr:Field", "@id": "cbi19_regema_es/wb_m", "name": "wb_m", "dataType": "sc:Float", "source": { "fileObject": { "@id": "BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv" }, "extract": { "column": "wb_m" } } },
+        { "@type": "cr:Field", "@id": "cbi19_regema_es/cb_m", "name": "cb_m", "dataType": "sc:Float", "source": { "fileObject": { "@id": "BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv" }, "extract": { "column": "cb_m" } } },
+        { "@type": "cr:Field", "@id": "cbi19_regema_es/a_pb", "name": "a_pb", "dataType": "sc:Float", "source": { "fileObject": { "@id": "BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv" }, "extract": { "column": "a_pb" } } },
+        { "@type": "cr:Field", "@id": "cbi19_regema_es/a_wb", "name": "a_wb", "dataType": "sc:Float", "source": { "fileObject": { "@id": "BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv" }, "extract": { "column": "a_wb" } } },
+        { "@type": "cr:Field", "@id": "cbi19_regema_es/a_cb", "name": "a_cb", "dataType": "sc:Float", "source": { "fileObject": { "@id": "BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv" }, "extract": { "column": "a_cb" } } },
+        { "@type": "cr:Field", "@id": "cbi19_regema_es/doi", "name": "doi", "dataType": "sc:Text", "source": { "fileObject": { "@id": "BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv" }, "extract": { "column": "doi" } } }
+      ]
     }
   ]
 }
@@ -459,8 +516,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261222u2" />
-  <script src="/shared/bivec-chrome.js?v=20261222u2" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v5" />
+  <script src="/shared/bivec-chrome.js?v=20261223v5" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -503,7 +560,8 @@
       <a class="bvc-nav-link" href="/en/">Overview (EN)</a>
       <a class="bvc-nav-link is-active" aria-current="page" href="/en/datasets/">Open Datasets (Croissant)</a>
       <a class="bvc-nav-link" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">REST API &amp; MCP ↗</a>
-      <a class="bvc-nav-link" href="/test-phq-gad-es/recursos">Documentación (ES)</a>
+      <a class="bvc-nav-link" href="/herramientas/">17 Calculators (ES)</a>
+      <a class="bvc-nav-link" href="/">Versión Español</a>
     </nav>
     <div class="bvc-actions">
       <a id="navAccountBtn" class="bvc-acct-btn" href="/app/">Portal</a>
@@ -518,7 +576,8 @@
     <a class="bvc-mob-a" href="/en/">English Overview</a>
     <a class="bvc-mob-a is-active" aria-current="page" href="/en/datasets/">Open Datasets (Croissant 1.0)</a>
     <a class="bvc-mob-a" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">REST API &amp; Remote MCP ↗</a>
-    <a class="bvc-mob-a" href="/test-phq-gad-es/recursos">Versión Español</a>
+    <a class="bvc-mob-a" href="/herramientas/">17 Thesis Calculators (ES)</a>
+    <a class="bvc-mob-a" href="/">Versión Español</a>
   </nav>
 </div>
 <div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
@@ -530,7 +589,7 @@
   <div class="byline">
     <span>Curated by <a href="/nosotros/">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer">ORCID 0009-0001-3526-946X</a> · BIVEC Open Lab)</span>
     <span aria-hidden="true">·</span>
-    <time datetime="2026-12-20">Updated: Dec 20, 2026</time>
+    <time datetime="2026-12-22">Updated: Dec 22, 2026</time>
   </div>
   <p class="lead">Machine-readable, aggregate-only Spanish psychometric norm tables (0 PII) published with embedded <strong>MLCommons Croissant 1.0 JSON-LD</strong> for Google Dataset Search, Hugging Face, R, Python, and reproducible research.</p>
 
@@ -542,9 +601,7 @@
       <a class="btn" href="/test-phq-gad-es/archivos/open_norms_es.csv" download>Download open_norms_es.csv ↓</a>
       <button type="button" class="btn btn-soft" onclick="BivecCopy('23fea5bde3edeaedfa6807dccc1ab75e145c41664da624345ad33484a14307e1', this, '✓ SHA-256 copied')">Copy SHA-256</button>
       <a class="btn btn-soft" href="https://doi.org/10.6084/m9.figshare.35444722" target="_blank" rel="noopener noreferrer">PHQ-GAD Manual DOI ↗</a>
-      <a class="btn btn-soft" href="https://huggingface.co/datasets/bivec-open-lab/open-norms-es",
-    "https://doi.org/10.6084/m9.figshare.35444722",
-    "https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener noreferrer">Hugging Face Organization ↗</a>
+      <a class="btn btn-soft" href="https://huggingface.co/datasets/bivec-open-lab/open-norms-es" target="_blank" rel="noopener noreferrer">Hugging Face Dataset ↗</a>
       <a class="btn btn-soft" href="/test-phq-gad-es/recursos">Spanish Technical Manual (37 pp.) →</a>
     </div>
   </section>
@@ -561,6 +618,29 @@
     </div>
   </section>
 
+  <section class="card">
+    <h2>Dataset 3: 22-Country Hispanic Vocational Career &amp; Salary Crosswalk (BIVEC-MT-03 v2.0)</h2>
+    <p>Open crosswalk mapping 24 career families across 22 Spanish-speaking countries/territories (Latin America, Spain, and US Hispanic) to Holland RIASEC primary codes, UNESCO ISCED-F 2013, ILO ISCO-08, O*NET SOC anchors, official salary ranges, and employability benchmarks.</p>
+    <div class="sha">File: hispanic_career_crosswalk_v1.csv · Size: 284,580 B · SHA-256: 479f6b0a9b0bc3e5d7f63aea7c11af25d39f22e6118eec68808361f7b64ad9c2</div>
+    <div class="btn-row">
+      <a class="btn" href="/test-orientacion-vocacional/archivos/hispanic_career_crosswalk_v1.csv" download>Download hispanic_career_crosswalk_v1.csv ↓</a>
+      <button type="button" class="btn btn-soft" onclick="BivecCopy('479f6b0a9b0bc3e5d7f63aea7c11af25d39f22e6118eec68808361f7b64ad9c2', this, '✓ SHA-256 copied')">Copy SHA-256</button>
+      <a class="btn btn-soft" href="/test-orientacion-vocacional/recursos">Vocational Resources &amp; Manual (ES) →</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Dataset 4: Spanish CBI-19 Burnout REGEMA v1.5 Reliability Generalization Meta-Analysis (22 Reports)</h2>
+    <p>Reproducible PRISMA 2020 + REGEMA master table compiling 22 empirical Spanish-speaking reports (21 independent cohorts) for the Copenhagen Burnout Inventory (CBI-19): verified DOIs, 0–100 subscale means/SDs (PB, WB, CB), sample Cronbach's α (pooled α = 0.87–0.91), and reliability induction flags. Accompanied by full R <code>metafor</code> replication code.</p>
+    <div class="sha">File: BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv · Size: 6,180 B · SHA-256: 6c39337f181533950eadab5154983334350181ae65604b23986ce0478054907a</div>
+    <div class="btn-row">
+      <a class="btn" href="/test-burnout-cbi/archivos/BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv" download>Download REGEMA CBI-19 CSV ↓</a>
+      <button type="button" class="btn btn-soft" onclick="BivecCopy('6c39337f181533950eadab5154983334350181ae65604b23986ce0478054907a', this, '✓ SHA-256 copied')">Copy SHA-256</button>
+      <a class="btn btn-soft" href="/burnout-laboral/meta-analisis-regema/">REGEMA Meta-Analysis Hub (ES) →</a>
+      <a class="btn btn-soft" href="/test-burnout-cbi/archivos/BIVEC_CBI19_REGEMA_metafor_v1.5.R" download>Download R metafor Script ↓</a>
+    </div>
+  </section>
+
   <h2 style="font-size:1.18rem;margin:1.75rem 0 0.6rem;">Schema Overview (Croissant 1.0 Fields)</h2>
   <div class="tbl-wrap">
     <table>
@@ -568,6 +648,8 @@
       <tbody>
         <tr><td><code>open_norms_es.csv</code></td><td><code>scale, stratum_id, weighted, n_stratum, stratum_mean, stratum_sd, raw_score, percentile_midrank, promis_t_prosetta, eap_theta_hisp, eap_se_theta, T_hisp_eap</code></td><td>CC BY 4.0</td></tr>
         <tr><td><code>bf_es_norm_summary.csv</code></td><td><code>stratum, domain_code, domain_name, total_sample_n, mean, sd, cronbach_alpha, mcdonald_omega, sem, sample_provenance</code></td><td>CC BY-SA 4.0</td></tr>
+        <tr><td><code>hispanic_career_crosswalk_v1.csv</code></td><td><code>cluster_id, career_family_es, cine_f_2013, cine_f_label, riasec_primary, job_zone_range, onet_soc_anchors, isco08_codes, country_iso, country_name, currency, salary_reference, employability_reference, official_source, license</code></td><td>CC BY 4.0 / O*NET</td></tr>
+        <tr><td><code>BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv</code></td><td><code>study_id, short, year, country, sector_group, sector_detail, cohort_key, n_total, n_pb, n_wb, n_cb, scale, pb_m, pb_sd, wb_m, wb_sd, cb_m, cb_sd, a_pb, a_wb, a_cb, rel_induction, doi, source_note</code></td><td>CC BY 4.0</td></tr>
       </tbody>
     </table>
   </div>
@@ -575,15 +657,19 @@
   <h2 style="font-size:1.18rem;margin:1.5rem 0 0.6rem;">Load Directly in Python or R</h2>
   <pre class="code-box"><code id="codePyR"># Python (pandas)
 import pandas as pd
-df_phq = pd.read_csv("https://somosbivec.com/test-phq-gad-es/archivos/open_norms_es.csv")
-df_bf  = pd.read_csv("https://somosbivec.com/test-big-five-es/archivos/bf_es_norm_summary.csv")
+df_phq    = pd.read_csv("https://somosbivec.com/test-phq-gad-es/archivos/open_norms_es.csv")
+df_bf     = pd.read_csv("https://somosbivec.com/test-big-five-es/archivos/bf_es_norm_summary.csv")
+df_voc    = pd.read_csv("https://somosbivec.com/test-orientacion-vocacional/archivos/hispanic_career_crosswalk_v1.csv")
+df_regema = pd.read_csv("https://somosbivec.com/test-burnout-cbi/archivos/BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv")
 
 # R (Base R)
-df_phq &lt;- read.csv("https://somosbivec.com/test-phq-gad-es/archivos/open_norms_es.csv")
-df_bf  &lt;- read.csv("https://somosbivec.com/test-big-five-es/archivos/bf_es_norm_summary.csv")</code></pre>
+df_phq    &lt;- read.csv("https://somosbivec.com/test-phq-gad-es/archivos/open_norms_es.csv")
+df_bf     &lt;- read.csv("https://somosbivec.com/test-big-five-es/archivos/bf_es_norm_summary.csv")
+df_voc    &lt;- read.csv("https://somosbivec.com/test-orientacion-vocacional/archivos/hispanic_career_crosswalk_v1.csv")
+df_regema &lt;- read.csv("https://somosbivec.com/test-burnout-cbi/archivos/BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv")</code></pre>
   <div class="btn-row" style="margin-bottom:1.25rem;">
     <button type="button" class="btn btn-soft" onclick="BivecCopy(document.getElementById('codePyR').textContent, this, '✓ Code copied')">Copy Python / R snippet</button>
-    <button type="button" class="btn btn-soft" onclick="BivecCopy('Imbaquingo Castro, J. A. (2026). Open Spanish Psychometric Reference Norms: PHQ-9, PHQ-8, GAD-7, PHQ-ADS (N = 275,908) and Big Five BF-ES (N = 2,518) (Version 1.0.0) [Data set]. BIVEC Open Lab. https://somosbivec.com/en/datasets/', this, '✓ Citation copied')">Copy Dataset Citation (APA 7)</button>
+    <button type="button" class="btn btn-soft" onclick="BivecCopy('Imbaquingo Castro, J. A. (2026). Open Spanish Psychometric Reference Datasets: PHQ-9/GAD-7 Norms (N = 275,908), Big Five BF-ES (N = 2,518), 22-Country Career Crosswalk & CBI-19 REGEMA Meta-Analysis (Version 1.1.0) [Data set]. BIVEC Open Lab. https://somosbivec.com/en/datasets/', this, '✓ Citation copied')">Copy Dataset Citation (APA 7)</button>
   </div>
 </main>
 

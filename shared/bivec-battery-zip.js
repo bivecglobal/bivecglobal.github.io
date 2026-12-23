@@ -202,7 +202,8 @@
 
   function scoreBigFiveRow(row) {
     const str = String(row.responses_120 || "");
-    const rawNums = str.length === 120 ? str.split("").map(Number) : new Array(120).fill(3);
+    if (str.length !== 120) return null;
+    const rawNums = str.split("").map(Number);
     const normKey = row.sex_code === "M" ? "varones" : (row.sex_code === "F" ? "mujeres" : "general");
     const norm = BF_NORMS[normKey] || BF_NORMS.general;
 
@@ -608,6 +609,148 @@
     return order.map(k => map.get(k));
   }
 
+  function scoreVocRow(row) {
+    let sj = null;
+    try { sj = row.scores_json ? JSON.parse(row.scores_json) : null; } catch (e) {}
+    const str = String(row.responses_120 || "");
+    let sc = null;
+    if (sj && sj.R != null && sj.C != null) {
+      sc = { R: Number(sj.R), I: Number(sj.I), A: Number(sj.A), S: Number(sj.S), E: Number(sj.E), C: Number(sj.C) };
+    } else if (/^[0-4]{30}$/.test(str)) {
+      const a = str.split("").map(Number);
+      const sumIdx = (idxs) => idxs.reduce((s, p) => s + a[p - 1], 0);
+      sc = {
+        R: sumIdx([1,7,13,19,25]), I: sumIdx([2,8,14,20,26]), A: sumIdx([3,9,15,21,27]),
+        S: sumIdx([4,10,16,22,28]), E: sumIdx([5,11,17,23,29]), C: sumIdx([6,12,18,24,30])
+      };
+    } else {
+      sc = { R: Number(row.t_n || 0), I: Number(row.t_e || 0), A: Number(row.t_o || 0), S: Number(row.t_a || 0), E: Number(row.t_c || 0), C: 0 };
+    }
+    const order = ["R", "I", "A", "S", "E", "C"];
+    const names = { R: "Realista", I: "Investigativo", A: "Artístico", S: "Social", E: "Empresarial", C: "Convencional" };
+    const ranked = order.slice().sort((a, b) => sc[b] - sc[a] || order.indexOf(a) - order.indexOf(b));
+    const spread = sc[ranked[0]] - sc[ranked[5]];
+    const code3 = (sj && sj.code3) || (spread <= 2 ? "INDIFERENCIADO" : ranked.slice(0, 3).join(""));
+    return {
+      scores: sc, ranked: ranked.map((k, i) => ({ rank: i + 1, code: k, name: names[k], score: sc[k], pct: Math.round((sc[k] / 20) * 100) })),
+      code3, spread, valid: row.normative_tier !== "quarantine", date: fmtIsoDate(row.created_at)
+    };
+  }
+
+  function scoreCbiRow(row) {
+    let sj = null;
+    try { sj = row.scores_json ? JSON.parse(row.scores_json) : null; } catch (e) {}
+    const pb = sj && sj.PB != null ? Number(sj.PB) : (row.t_n != null && Number(row.t_n) >= 0 ? Number(row.t_n) : null);
+    const wb = sj && sj.WB != null ? Number(sj.WB) : (row.t_e != null && Number(row.t_e) >= 0 ? Number(row.t_e) : null);
+    const cb = sj && sj.CB != null ? Number(sj.CB) : (row.t_o != null && Number(row.t_o) >= 0 ? Number(row.t_o) : null);
+    const band = (v) => v == null ? "No aplica" : (v >= 75 ? "Severo (≥ 75)" : (v >= 50 ? "Moderado (50–74)" : "Bajo (< 50)"));
+    return {
+      pb, wb, cb, pbBand: band(pb), wbBand: band(wb), cbBand: band(cb),
+      alertPb75: pb != null && pb >= 75,
+      valid: row.normative_tier !== "quarantine", date: fmtIsoDate(row.created_at)
+    };
+  }
+
+  function renderVocIntoDoc(doc, vs, meta, opts = {}) {
+    const M = 18;
+    let y = 26;
+    doc.setFont("helvetica", "bold"); doc.setFontSize(13); doc.setTextColor(...BRAND.navy);
+    doc.text((opts.partPrefix ? opts.partPrefix + " · " : "") + "PERFIL VOCACIONAL DE HOLLAND (RIASEC · O*NET MINI-IP)", M, y);
+    y += 6;
+    doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor(...BRAND.muted);
+    doc.text(`Evaluado/a: ${meta.label || "Anónimo"}   |   Fecha: ${vs.date || "-"}   |   Código dominante: ${vs.code3} (D = ${vs.spread})`, M, y);
+    y += 7;
+    if (doc.autoTable) {
+      doc.autoTable({
+        startY: y, margin: { left: M, right: M },
+        head: [["Orden", "Área RIASEC", "Puntaje (0–20)", "Porcentaje"]],
+        body: vs.ranked.map(a => [`${a.rank}.°`, `${a.code} · ${a.name}`, `${a.score} / 20`, `${a.pct} %`]),
+        styles: { font: "helvetica", fontSize: 9, cellPadding: 2.5 },
+        headStyles: { fillColor: BRAND.navy, textColor: [255,255,255] },
+        alternateRowStyles: { fillColor: BRAND.soft }
+      });
+      y = doc.lastAutoTable.finalY + 8;
+    }
+    doc.setFontSize(8.5); doc.setTextColor(...BRAND.muted);
+    doc.text("Atribución: O*NET® Career Exploration Tools (USDOL/ETA, O*NET Tools Developer License). Protocolo BIVEC-MT-03.", M, y, { maxWidth: 174 });
+    if (opts.drawSignature && meta.includeSig) {
+      y += 14;
+      doc.setDrawColor(...BRAND.line); doc.line(M, y, M + 70, y);
+      doc.setFontSize(8.5); doc.text(meta.evaluator || "Profesional orientador/a", M, y + 4.5);
+    }
+  }
+
+  function renderCbiIntoDoc(doc, cs, meta, opts = {}) {
+    const M = 18;
+    let y = 26;
+    doc.setFont("helvetica", "bold"); doc.setFontSize(13); doc.setTextColor(...BRAND.navy);
+    doc.text((opts.partPrefix ? opts.partPrefix + " · " : "") + "DESGASTE OCUPACIONAL — BURNOUT CBI-19 (0–100)", M, y);
+    y += 6;
+    doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor(...BRAND.muted);
+    doc.text(`Evaluado/a: ${meta.label || "Anónimo"}   |   Fecha: ${cs.date || "-"}   |   Estado: ${cs.valid ? "Protocolo válido" : "Revisar validez"}`, M, y);
+    y += 7;
+    if (doc.autoTable) {
+      doc.autoTable({
+        startY: y, margin: { left: M, right: M },
+        head: [["Subescala CBI-19", "Puntaje (0–100)", "Nivel orientativo"]],
+        body: [
+          ["PB · Desgaste Personal (6 ítems)", cs.pb != null ? cs.pb.toFixed(1).replace(".", ",") : "ND", cs.pbBand],
+          ["WB · Desgaste Laboral (7 ítems, wb7 inv.)", cs.wb != null ? cs.wb.toFixed(1).replace(".", ",") : "ND", cs.wbBand],
+          ["CB · Desgaste por Clientes (6 ítems)", cs.cb != null ? cs.cb.toFixed(1).replace(".", ",") : "Omitida", cs.cbBand]
+        ],
+        styles: { font: "helvetica", fontSize: 9, cellPadding: 2.5 },
+        headStyles: { fillColor: BRAND.navy, textColor: [255,255,255] },
+        alternateRowStyles: { fillColor: BRAND.soft }
+      });
+      y = doc.lastAutoTable.finalY + 8;
+    }
+    if (cs.alertPb75) {
+      doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor(153, 27, 27);
+      doc.text("Alerta de cuidado: Desgaste Personal >= 75. Se recomienda entrevista confidencial y acompañamiento psicosocial.", M, y, { maxWidth: 174 });
+      y += 7;
+    }
+    doc.setFont("helvetica", "normal"); doc.setFontSize(8.5); doc.setTextColor(...BRAND.muted);
+    doc.text("Instrumento: Copenhagen Burnout Inventory (Kristensen et al., 2005; Molinero Ruiz et al., 2013; BIVEC-MT-04 v2.0).", M, y, { maxWidth: 174 });
+    if (opts.drawSignature && meta.includeSig) {
+      y += 14;
+      doc.setDrawColor(...BRAND.line); doc.line(M, y, M + 70, y);
+      doc.setFontSize(8.5); doc.text(meta.evaluator || "Evaluador/a", M, y + 4.5);
+    }
+  }
+
+  function classifyInst(instId) {
+    const id = String(instId || "bf-es-1.3").toLowerCase();
+    if (CLINICAL_IDS.has(id)) return "phq";
+    if (id.indexOf("onet") !== -1 || id.indexOf("voc") !== -1) return "voc";
+    if (id.indexOf("cbi") !== -1 || id.indexOf("burnout") !== -1) return "cbi";
+    return "bf";
+  }
+
+  function scoreAnyRow(row, instId) {
+    if (!row) return null;
+    const kind = classifyInst(instId);
+    if (kind === "phq") return { kind, data: scorePhqRow(row, instId) };
+    if (kind === "voc") return { kind, data: scoreVocRow(row) };
+    if (kind === "cbi") return { kind, data: scoreCbiRow(row) };
+    const bf = scoreBigFiveRow(row);
+    return bf ? { kind: "bf", data: bf } : null;
+  }
+
+  function renderAnyIntoDoc(doc, scored, meta, opts) {
+    if (!scored || !scored.data) return;
+    if (scored.kind === "phq") renderPhqIntoDoc(doc, scored.data, meta, opts);
+    else if (scored.kind === "voc") renderVocIntoDoc(doc, scored.data, meta, opts);
+    else if (scored.kind === "cbi") renderCbiIntoDoc(doc, scored.data, meta, opts);
+    else renderBigFiveIntoDoc(doc, scored.data, meta, opts);
+  }
+
+  function labelForKind(kind) {
+    if (kind === "phq") return { slug: "PHQ9_GAD7", title: "PHQ-9 / GAD-7", hdr: "INFORME DE CRIBADO · PHQ-9 Y GAD-7" };
+    if (kind === "voc") return { slug: "Vocacional_RIASEC", title: "Vocacional (Holland)", hdr: "INFORME VOCACIONAL · HOLLAND RIASEC" };
+    if (kind === "cbi") return { slug: "Burnout_CBI19", title: "Burnout (CBI-19)", hdr: "INFORME DE BURNOUT · CBI-19" };
+    return { slug: "BigFive", title: "Big Five", hdr: "INFORME DE PERSONALIDAD · BIG FIVE (BF-ES)" };
+  }
+
   async function generateBatteryZip({ apiBase, studyCode, authToken, layout = "merged", onProgress, onToast }) {
     await ensureLibs(true);
     if (!global.JSZip || !global.jspdf?.jsPDF) throw new Error("No se pudieron cargar las herramientas de PDF/ZIP.");
@@ -626,14 +769,14 @@
     const isPro = Boolean(ent.zip_bulk || primarySt.tier === "pro" || primarySt.tier === "study_pass" || wsDef?.plan === "pro");
     const metaBase = resolveMeta(primarySt, wsDef);
 
-    const primaryIsClin = CLINICAL_IDS.has(primarySt.instrument_id || "");
-    const bfSt = primaryIsClin ? (partner?.study || null) : primarySt;
-    const phqSt = primaryIsClin ? primarySt : (partner?.study || null);
-    const bfRows = primaryIsClin ? (partner?.rows || []) : (d.rows || []);
-    const phqRows = primaryIsClin ? (d.rows || []) : (partner?.rows || []);
-    const phqInstId = phqSt?.instrument_id || "phq-gad-es-1.0";
+    const inst1Id = primarySt.instrument_id || "bf-es-1.3";
+    const inst2Id = partner?.study?.instrument_id || "";
+    const kind1 = classifyInst(inst1Id);
+    const kind2 = inst2Id ? classifyInst(inst2Id) : "";
+    const lbl1 = labelForKind(kind1);
+    const lbl2 = kind2 ? labelForKind(kind2) : null;
 
-    const paired = pairBatteryRows(bfRows, phqRows);
+    const paired = pairBatteryRows(d.rows || [], partner?.rows || []);
     if (!paired.length) throw new Error("Aún no hay respuestas para exportar.");
 
     const limit = isPro ? paired.length : Math.min(5, paired.length);
@@ -646,12 +789,21 @@
     const csvLines = [
       [
         ...(hasRoster ? ["Nombre_Local"] : []),
-        "Codigo_Participante", "Estado_Bateria", "Fecha_BigFive", "Validez_BigFive",
-        "T_Neuroticismo", "T_Extraversion", "T_Apertura", "T_Amabilidad", "T_Responsabilidad",
-        "Fecha_PHQ_GAD", "PHQ_Total", "PHQ_Severidad", "GAD7_Total", "GAD7_Severidad",
-        "PHQ_ADS", "ALERTA_ITEM9", "Archivo_PDF"
+        "Codigo_Participante", "Estado_Bateria",
+        `Fecha_${lbl1.slug}`, `Resumen_${lbl1.slug}`,
+        ...(lbl2 ? [`Fecha_${lbl2.slug}`, `Resumen_${lbl2.slug}`] : []),
+        "Alerta_Clinica_o_PB75", "Archivo_PDF"
       ].join(",")
     ];
+
+    function summarizeScored(sc) {
+      if (!sc || !sc.data) return "";
+      if (sc.kind === "bf") return sc.data.domains.map(x => `${x.code}=${Math.round(x.t)}`).join(" ");
+      if (sc.kind === "phq") return `PHQ=${sc.data.phq ?? "-"} GAD=${sc.data.gad ?? "-"}`;
+      if (sc.kind === "voc") return `${sc.data.code3} (R${sc.data.scores.R}-I${sc.data.scores.I}-A${sc.data.scores.A}-S${sc.data.scores.S}-E${sc.data.scores.E}-C${sc.data.scores.C})`;
+      if (sc.kind === "cbi") return `PB=${sc.data.pb ?? "-"} WB=${sc.data.wb ?? "-"} CB=${sc.data.cb ?? "-"}`;
+      return "";
+    }
 
     let alertCount = 0;
     const uniqueName = (pathStr) => {
@@ -668,70 +820,64 @@
       const safeId = realName
         ? `${safeFileCode(realName, "Persona")}_${safeFileCode(item.displayCode, `P${i + 1}`)}`
         : safeFileCode(item.displayCode, `P${i + 1}`);
-      const bfScore = item.bf ? scoreBigFiveRow(item.bf) : null;
-      const phqScore = item.phq ? scorePhqRow(item.phq, phqInstId) : null;
-      if (phqScore?.item9Alert) alertCount++;
+      const sc1 = item.bf ? scoreAnyRow(item.bf, inst1Id) : null;
+      const sc2 = (item.phq && inst2Id) ? scoreAnyRow(item.phq, inst2Id) : null;
+      const hasAlert = Boolean((sc1?.kind === "phq" && sc1.data.item9Alert) || (sc2?.kind === "phq" && sc2.data.item9Alert) || (sc1?.kind === "cbi" && sc1.data.alertPb75) || (sc2?.kind === "cbi" && sc2.data.alertPb75));
+      if (hasAlert) alertCount++;
       const meta = { ...metaBase, label: realName ? `${realName} (${item.displayCode})` : item.displayCode };
-      const statusTxt = (bfScore && phqScore) ? "Completa (2 tests)" : (bfScore ? "Solo Big Five" : "Solo PHQ-9/GAD-7");
+      const statusTxt = (sc1 && sc2) ? "Completa (2 tests)" : (sc1 ? `Solo ${lbl1.title}` : `Solo ${lbl2 ? lbl2.title : "Parte 2"}`);
       const filesForRow = [];
 
       if (layout === "folders") {
-        if (bfScore) {
+        if (sc1) {
           const doc = new jsPDF({ unit: "mm", format: "a4" });
-          renderBigFiveIntoDoc(doc, bfScore, meta, { drawSignature: true });
-          stampHeadersFooters(doc, { clinic: meta.clinic, isPro, logoUrl: meta.logoUrl, headerTitle: "INFORME DE PERSONALIDAD · BIG FIVE (BF-ES)", footerDefault: "Informe Big Five (BF-ES) · Uso profesional" });
-          const fn = uniqueName(`01_Big_Five/${safeId}_BigFive.pdf`);
+          renderAnyIntoDoc(doc, sc1, meta, { drawSignature: true });
+          stampHeadersFooters(doc, { clinic: meta.clinic, isPro, logoUrl: meta.logoUrl, headerTitle: lbl1.hdr, footerDefault: `Informe ${lbl1.title} · Uso profesional` });
+          const fn = uniqueName(`01_${lbl1.slug}/${safeId}_${lbl1.slug}.pdf`);
           zip.file(fn, doc.output("arraybuffer"));
           filesForRow.push(fn);
         }
-        if (phqScore) {
+        if (sc2 && lbl2) {
           const doc = new jsPDF({ unit: "mm", format: "a4" });
-          renderPhqIntoDoc(doc, phqScore, meta, { drawSignature: true });
-          stampHeadersFooters(doc, { clinic: meta.clinic, isPro, logoUrl: meta.logoUrl, headerTitle: "INFORME DE CRIBADO · PHQ-9 Y GAD-7", footerDefault: "Informe PHQ-9 y GAD-7 · Uso profesional" });
-          const fn = uniqueName(`02_PHQ9_GAD7/${safeId}_PHQ9_GAD7.pdf`);
+          renderAnyIntoDoc(doc, sc2, meta, { drawSignature: true });
+          stampHeadersFooters(doc, { clinic: meta.clinic, isPro, logoUrl: meta.logoUrl, headerTitle: lbl2.hdr, footerDefault: `Informe ${lbl2.title} · Uso profesional` });
+          const fn = uniqueName(`02_${lbl2.slug}/${safeId}_${lbl2.slug}.pdf`);
           zip.file(fn, doc.output("arraybuffer"));
           filesForRow.push(fn);
         }
       } else {
         const doc = new jsPDF({ unit: "mm", format: "a4" });
-        if (bfScore && phqScore) {
-          renderBigFiveIntoDoc(doc, bfScore, meta, { partPrefix: "PARTE 1", drawSignature: false });
+        if (sc1 && sc2 && lbl2) {
+          renderAnyIntoDoc(doc, sc1, meta, { partPrefix: "PARTE 1", drawSignature: false });
           doc.addPage();
-          renderPhqIntoDoc(doc, phqScore, meta, { partPrefix: "PARTE 2", drawSignature: true });
-          stampHeadersFooters(doc, { clinic: meta.clinic, isPro, logoUrl: meta.logoUrl, headerTitle: "INFORME INTEGRADO · BIG FIVE + PHQ-9 / GAD-7", footerDefault: "Informe psicométrico integrado · Uso profesional" });
+          renderAnyIntoDoc(doc, sc2, meta, { partPrefix: "PARTE 2", drawSignature: true });
+          stampHeadersFooters(doc, { clinic: meta.clinic, isPro, logoUrl: meta.logoUrl, headerTitle: `INFORME INTEGRADO · ${lbl1.title.toUpperCase()} + ${lbl2.title.toUpperCase()}`, footerDefault: "Informe psicométrico integrado · Uso profesional" });
           const fn = uniqueName(`${safeId}_Informe_Completo.pdf`);
           zip.file(fn, doc.output("arraybuffer"));
           filesForRow.push(fn);
-        } else if (bfScore) {
-          renderBigFiveIntoDoc(doc, bfScore, meta, { drawSignature: true });
-          stampHeadersFooters(doc, { clinic: meta.clinic, isPro, logoUrl: meta.logoUrl, headerTitle: "INFORME DE PERSONALIDAD · BIG FIVE (BF-ES)", footerDefault: "Informe Big Five (BF-ES) · Uso profesional" });
-          const fn = uniqueName(`${safeId}_Solo_BigFive.pdf`);
+        } else if (sc1) {
+          renderAnyIntoDoc(doc, sc1, meta, { drawSignature: true });
+          stampHeadersFooters(doc, { clinic: meta.clinic, isPro, logoUrl: meta.logoUrl, headerTitle: lbl1.hdr, footerDefault: `Informe ${lbl1.title} · Uso profesional` });
+          const fn = uniqueName(`${safeId}_Solo_${lbl1.slug}.pdf`);
           zip.file(fn, doc.output("arraybuffer"));
           filesForRow.push(fn);
-        } else if (phqScore) {
-          renderPhqIntoDoc(doc, phqScore, meta, { drawSignature: true });
-          stampHeadersFooters(doc, { clinic: meta.clinic, isPro, logoUrl: meta.logoUrl, headerTitle: "INFORME DE CRIBADO · PHQ-9 Y GAD-7", footerDefault: "Informe PHQ-9 y GAD-7 · Uso profesional" });
-          const fn = uniqueName(`${safeId}_Solo_PHQ9_GAD7.pdf`);
+        } else if (sc2 && lbl2) {
+          renderAnyIntoDoc(doc, sc2, meta, { drawSignature: true });
+          stampHeadersFooters(doc, { clinic: meta.clinic, isPro, logoUrl: meta.logoUrl, headerTitle: lbl2.hdr, footerDefault: `Informe ${lbl2.title} · Uso profesional` });
+          const fn = uniqueName(`${safeId}_Solo_${lbl2.slug}.pdf`);
           zip.file(fn, doc.output("arraybuffer"));
           filesForRow.push(fn);
         }
       }
 
-      const dMap = bfScore ? Object.fromEntries(bfScore.domains.map(x => [x.code, Math.round(x.t)])) : {};
       csvLines.push([
         ...(hasRoster ? [realName || ""] : []),
         item.displayCode,
         statusTxt,
         item.bf ? fmtIsoDate(item.bf.created_at) : "",
-        bfScore ? (bfScore.valid ? "Conforme" : "Revisar") : "",
-        dMap.N ?? "", dMap.E ?? "", dMap.O ?? "", dMap.A ?? "", dMap.C ?? "",
-        item.phq ? fmtIsoDate(item.phq.created_at) : "",
-        phqScore && phqScore.phq !== null ? phqScore.phq : "",
-        phqScore ? phqScore.phqBand : "",
-        phqScore && phqScore.gad !== null ? phqScore.gad : "",
-        phqScore ? phqScore.gadBand : "",
-        phqScore && phqScore.ads !== null ? phqScore.ads : "",
-        phqScore ? (phqScore.item9Alert ? "SI" : "NO") : "",
+        summarizeScored(sc1),
+        ...(lbl2 ? [item.phq ? fmtIsoDate(item.phq.created_at) : "", summarizeScored(sc2)] : []),
+        hasAlert ? "SI" : "NO",
         filesForRow.join(" | ")
       ].map(csvCell).join(","));
     }
@@ -780,33 +926,37 @@
     const ent = d.entitlements || {};
     const wsDef = d.workspace_defaults || null;
     const isPro = Boolean(ent.zip_bulk || primarySt.tier === "pro" || primarySt.tier === "study_pass" || wsDef?.plan === "pro");
-    const primaryIsClin = CLINICAL_IDS.has(primarySt.instrument_id || "");
-    const bfRows = primaryIsClin ? (partner.rows || []) : (d.rows || []);
-    const phqRows = primaryIsClin ? (d.rows || []) : (partner.rows || []);
-    const phqInstId = (primaryIsClin ? primarySt.instrument_id : partner.study?.instrument_id) || "phq-gad-es-1.0";
+    const inst1Id = primarySt.instrument_id || "bf-es-1.3";
+    const inst2Id = partner.study?.instrument_id || "phq-gad-es-1.0";
+    const lbl1 = labelForKind(classifyInst(inst1Id));
+    const lbl2 = labelForKind(classifyInst(inst2Id));
 
     const normTarget = String(participantCode || "").trim().toLowerCase();
     const findMatch = (rows) => {
-      if (!rows.length) return null;
+      if (!rows || !rows.length) return null;
       if (normTarget) {
         const hit = [...rows].reverse().find(x => String(x.participant_code || "").trim().toLowerCase() === normTarget);
         if (hit) return hit;
       }
       return rows[rows.length - 1];
     };
-    const bfRow = findMatch(bfRows);
-    const phqRow = findMatch(phqRows);
-    if (!bfRow || !phqRow) throw new Error("Aún falta completar una de las dos partes para generar el PDF unido.");
+    const row1 = findMatch(d.rows || []);
+    const row2 = findMatch(partner.rows || []);
+    if (!row1 || !row2) throw new Error("Aún falta completar una de las dos partes para generar el PDF unido.");
 
-    const meta = { ...resolveMeta(primarySt, wsDef), label: participantCode || bfRow.participant_code || phqRow.participant_code || "Evaluado/a" };
+    const sc1 = scoreAnyRow(row1, inst1Id);
+    const sc2 = scoreAnyRow(row2, inst2Id);
+    if (!sc1 || !sc2) throw new Error("No se pudieron interpretar los vectores de esta batería.");
+
+    const meta = { ...resolveMeta(primarySt, wsDef), label: participantCode || row1.participant_code || row2.participant_code || "Evaluado/a" };
     const { jsPDF } = global.jspdf;
     const doc = new jsPDF({ unit: "mm", format: "a4" });
-    renderBigFiveIntoDoc(doc, scoreBigFiveRow(bfRow), meta, { partPrefix: "PARTE 1", drawSignature: false });
+    renderAnyIntoDoc(doc, sc1, meta, { partPrefix: "PARTE 1", drawSignature: false });
     doc.addPage();
-    renderPhqIntoDoc(doc, scorePhqRow(phqRow, phqInstId), meta, { partPrefix: "PARTE 2", drawSignature: true });
-    stampHeadersFooters(doc, { clinic: meta.clinic, isPro, logoUrl: meta.logoUrl, headerTitle: "INFORME INTEGRADO · BIG FIVE + PHQ-9 / GAD-7", footerDefault: "Informe psicométrico integrado · Uso profesional" });
+    renderAnyIntoDoc(doc, sc2, meta, { partPrefix: "PARTE 2", drawSignature: true });
+    stampHeadersFooters(doc, { clinic: meta.clinic, isPro, logoUrl: meta.logoUrl, headerTitle: `INFORME INTEGRADO · ${lbl1.title.toUpperCase()} + ${lbl2.title.toUpperCase()}`, footerDefault: "Informe psicométrico integrado · Uso profesional" });
     doc.save(`${safeFileCode(meta.label, "Persona")}_Informe_Completo.pdf`);
-    if (onToast) onToast("PDF integrado (Big Five + PHQ-9/GAD-7) descargado");
+    if (onToast) onToast(`PDF integrado (${lbl1.title} + ${lbl2.title}) descargado`);
   }
 
   async function generateEvolutionPdf({ study, longitudinal, evaluator, clinic, includeSig, isPro, logoUrl, label, previewCb }) {
