@@ -316,8 +316,9 @@
   
 </style>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v14" />
-  <script src="/shared/bivec-chrome.js?v=20261223v14" defer></script>
+  <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261224v15" />
+  <script src="/shared/bivec-chrome.js?v=20261224v15" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body>
@@ -368,7 +369,7 @@
     </nav>
 
     <div class="bvc-actions">
-      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow">Iniciar sesión</a>
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow"><span class="bvc-acct-out">Iniciar sesión</span><span class="bvc-acct-in"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span></span></a>
       <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="bvcMobDrawer">
         <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
       </button>
@@ -506,26 +507,20 @@
 
   <!-- BLOQUE 3: REGISTRO PUBLICO DE TESIS E INSTITUCIONES -->
   <section id="adoptCard" class="card">
-    <div id="adoptCardHead" class="card-h" style="display:none;">
+    <div id="adoptCardHead" class="card-h">
       <div class="card-title">
         <span class="bento-ico blue" aria-hidden="true">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
         </span>
         <div>
-          <h2>Tesis e instituciones registradas</h2>
+          <h2>Registro público de tesis e instituciones</h2>
           <p class="card-sub">Uso académico y profesional reportado voluntariamente</p>
         </div>
       </div>
-      <a id="adoptHeadBtn" class="btn btn-soft btn-sm" href="../colaborar/#tesis">Registrar tesis →</a>
+      <a id="adoptHeadBtn" class="btn btn-soft btn-sm" href="../colaborar/#tesis">Registrar tesis o institución →</a>
     </div>
     <div id="adoptContainer">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:0.25rem 0;">
-        <div style="min-width:0;flex:1 1 320px;">
-          <strong style="display:block;font-size:0.95rem;color:var(--ink);margin-bottom:0.2rem;">Registro público de tesis e instituciones</strong>
-          <p style="margin:0;font-size:0.86rem;color:var(--muted);line-height:1.52;">¿Utilizas un instrumento de BIVEC Open Lab en tu tesis, TFG, TFM o cátedra? Registra tu estudio para recibir crédito público verificable.</p>
-        </div>
-        <a class="btn btn-soft btn-sm" href="../colaborar/#tesis">Registrar tesis o institución →</a>
-      </div>
+      <p style="margin:0;font-size:0.86rem;color:var(--muted);line-height:1.56;">¿Utilizas un instrumento de BIVEC Open Lab en tu tesis, TFG, TFM o cátedra? Registra tu estudio para recibir crédito público verificable.</p>
     </div>
   </section>
 
@@ -888,19 +883,10 @@ function renderPulse(d) {
 
 function renderAdoptions(rows) {
   const box = document.getElementById("adoptContainer");
-  const head = document.getElementById("adoptCardHead");
   if (!rows || !rows.length) {
-    if (head) head.style.display = "none";
-    box.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:0.25rem 0;">
-      <div style="min-width:0;flex:1 1 320px;">
-        <strong style="display:block;font-size:0.95rem;color:var(--ink);margin-bottom:0.2rem;">Registro público de tesis e instituciones</strong>
-        <p style="margin:0;font-size:0.86rem;color:var(--muted);line-height:1.52;">¿Utilizas un instrumento de BIVEC Open Lab en tu tesis, TFG, TFM o cátedra? Registra tu estudio para recibir crédito público verificable.</p>
-      </div>
-      <a class="btn btn-soft btn-sm" href="../colaborar/#tesis">Registrar tesis o institución →</a>
-    </div>`;
+    box.innerHTML = `<p style="margin:0;font-size:0.86rem;color:var(--muted);line-height:1.56;">¿Utilizas un instrumento de BIVEC Open Lab en tu tesis, TFG, TFM o cátedra? Registra tu estudio para recibir crédito público verificable.</p>`;
     return;
   }
-  if (head) head.style.display = "flex";
   const trs = rows.map(r => {
     const instName = INST_LABELS[r.instrument_code] || r.instrument_code || "BF-ES";
     const refHtml = r.orcid_or_url

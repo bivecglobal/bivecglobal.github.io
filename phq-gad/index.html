@@ -634,8 +634,9 @@
   @media (max-width:640px) { .sub-links-bar { grid-template-columns:1fr; } }
 </style>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v14" />
-  <script src="/shared/bivec-chrome.js?v=20261223v14" defer></script>
+  <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261224v15" />
+  <script src="/shared/bivec-chrome.js?v=20261224v15" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body>
@@ -686,7 +687,7 @@
     </nav>
 
     <div class="bvc-actions">
-      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow">Iniciar sesión</a>
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow"><span class="bvc-acct-out">Iniciar sesión</span><span class="bvc-acct-in"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span></span></a>
       <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="bvcMobDrawer">
         <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
       </button>
@@ -761,6 +762,22 @@
         <span>Los 7 síntomas, corte óptimo ≥ 8 vs ≥ 10 (Plummer, 2016), GAD-2, comparativa BAI/STAI y calculadora PROMIS T.</span>
       </a>
     </div>
+
+    <aside class="bvc-infobox" aria-label="Ficha científica de referencia PHQ-9, PHQ-8, GAD-7 y PHQ-ADS">
+      <div class="bvc-infobox-h">
+        <strong>Ficha científica · PHQ-9 / PHQ-8, GAD-7 y PHQ-ADS</strong>
+        <span>BIVEC-MT-02 v1.0</span>
+      </div>
+      <table class="bvc-infobox-t">
+        <tbody>
+          <tr><th scope="row">Fuentes primarias</th><td>Kroenke et al. (2001, <a href="https://doi.org/10.1046/j.1525-1497.2001.016009606.x" target="_blank" rel="noopener noreferrer">DOI 10.1046/j.1525-1497.2001.016009606.x</a>); Spitzer et al. (2006, <a href="https://doi.org/10.1001/archinte.166.10.1092" target="_blank" rel="noopener noreferrer">DOI 10.1001/archinte.166.10.1092</a>); Kroenke et al. (2016, PHQ-ADS)</td></tr>
+          <tr><th scope="row">Estructura</th><td><strong>16 ítems</strong> (9 PHQ-9 + 7 GAD-7; o 15 en modo PHQ-8 sin Ítem 9) · Escala ordinal 0–3 · 2–3 min · Códigos LOINC / HL7 FHIR R4</td></tr>
+          <tr><th scope="row">Baremos y fiabilidad</th><td><strong>N = 275.908</strong> en 4 países de referencia (Perú, México, Colombia y EE. UU. en español) · <strong>ω = 0,92 a 0,97</strong></td></tr>
+          <tr><th scope="row">Licencia y archivo</th><td>Liberado sin permiso ni regalías por Pfizer Inc. (2010) + CC BY 4.0 (manual y baremos) · Apto DSpace · DOI <a href="https://doi.org/10.6084/m9.figshare.35444722" target="_blank" rel="noopener noreferrer">10.6084/m9.figshare.35444722</a></td></tr>
+          <tr><th scope="row">Alcance y seguridad</th><td>Tamizaje y seguimiento clínico/académico; no constituye diagnóstico. Alerta automática de líneas de crisis (22 países) si Ítem 9 ≥ 1.</td></tr>
+        </tbody>
+      </table>
+    </aside>
   </section>
 
   <section id="matriz-conjunta" class="sec">
@@ -1036,15 +1053,7 @@ function copyCite(btn){
 }
 
 (function(){
-  try {
-    if (localStorage.getItem("bivec:session")) {
-      const b = document.getElementById("navAccountBtn");
-      if (b) {
-        b.classList.add("signed");
-        b.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span>';
-      }
-    }
-  } catch (e) {}
+  /* Auth CTA synced zero-flicker via bivec-chrome */
 
   // Menu movil + Lightbox tactil coordinados con popstate y barra inferior
   const btn = document.getElementById("mobMenuBtn");

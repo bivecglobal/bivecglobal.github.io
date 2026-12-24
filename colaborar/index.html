@@ -76,8 +76,9 @@
   <!-- SheetJS cargado bajo demanda al subir archivo (0 KB en carga inicial) -->
   <link rel="stylesheet" href="/colaborar/colaborar-app.css?v=10">
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v14" />
-  <script src="/shared/bivec-chrome.js?v=20261223v14" defer></script>
+  <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261224v15" />
+  <script src="/shared/bivec-chrome.js?v=20261224v15" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body>
@@ -129,7 +130,7 @@
     </nav>
 
     <div class="bvc-actions">
-      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow">Iniciar sesión</a>
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow"><span class="bvc-acct-out">Iniciar sesión</span><span class="bvc-acct-in"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span></span></a>
       <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="bvcMobDrawer">
         <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
       </button>

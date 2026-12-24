@@ -272,8 +272,9 @@
     }
   </style>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v14" />
-  <script src="/shared/bivec-chrome.js?v=20261223v14" defer></script>
+  <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261224v15" />
+  <script src="/shared/bivec-chrome.js?v=20261224v15" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body>
@@ -324,7 +325,7 @@
     </nav>
 
     <div class="bvc-actions">
-      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow">Iniciar sesión</a>
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow"><span class="bvc-acct-out">Iniciar sesión</span><span class="bvc-acct-in"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span></span></a>
       <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="bvcMobDrawer">
         <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
       </button>
@@ -338,7 +339,7 @@
 <div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
 <!-- BIVEC:HEADER:END --><main>
   <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Licencias claras · Ciencia abierta para todos</span>
-  <h1>Planes transparentes para profesionales, centros educativos y equipos</h1>
+  <h1>Evalúa por estudio o por año: nunca pagues por persona evaluada</h1>
   <p class="lead">La evaluación individual 1 a 1, los grupos académicos de hasta 200 respuestas y los manuales técnicos son gratuitos para siempre. Si necesitas aplicar a más personas, bajar todos los PDFs juntos en 1 clic, poner tu logo o unir 2 tests en un enlace, elige un pago único o un plan anual sin complicaciones.</p>
   <div class="cta-row">
     <a class="btn" href="#planes">Ver planes y precios ↓</a>
@@ -380,6 +381,7 @@
           <li>Sin renovación automática · Factura y garantía de 14 días</li>
         </ul>
         <button type="button" class="btn btn-sm" onclick="openProCheckout('evento_pro')">Activar por $29 USD (Pase de Estudio)</button>
+        <p style="margin:0.55rem 0 0;font-size:0.74rem;color:var(--muted);text-align:center;">Pago único sin renovación · Conservas tus respuestas · Garantía 14 días</p>
       </article>
 
       <article class="tier-card">
@@ -395,6 +397,7 @@
           <li>Renovación anual (cancelas cuando quieras) · Factura y garantía de 14 días</li>
         </ul>
         <button type="button" class="btn btn-soft btn-sm" onclick="openProCheckout('pro_anual')">Activar por $149 USD/año (BIVEC Pro)</button>
+        <p style="margin:0.55rem 0 0;font-size:0.74rem;color:var(--muted);text-align:center;">Cancela cuando quieras · Conservas tus datos · Factura y garantía 14 días</p>
       </article>
     </div>
     <div style="margin-top:1.1rem;padding:0.95rem 1.15rem;background:#F8FAFC;border:1px solid var(--line);border-left:3px solid var(--ok);border-radius:12px;font-size:0.84rem;color:var(--muted);line-height:1.6;">

@@ -494,8 +494,9 @@
     }
   </style>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v14" />
-  <script src="/shared/bivec-chrome.js?v=20261223v14" defer></script>
+  <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261224v15" />
+  <script src="/shared/bivec-chrome.js?v=20261224v15" defer></script>
   <!-- BIVEC:CHROME:END -->
   <script src="/shared/bivec-apa-citation.js?v=20261223v12" defer></script>
 </head>
@@ -547,7 +548,7 @@
     </nav>
 
     <div class="bvc-actions">
-      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow">Iniciar sesión</a>
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow"><span class="bvc-acct-out">Iniciar sesión</span><span class="bvc-acct-in"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span></span></a>
       <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="bvcMobDrawer">
         <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
       </button>
@@ -621,6 +622,22 @@
       </div>
       <figcaption><strong>Figura 1.</strong> Arquitectura de las 3 subescalas independientes del CBI-19 (0 a 100), regla de anclajes mixtos (12 Frecuencia + 7 Intensidad) e inversión obligatoria del ítem 13 (<code>wb7</code>). Toca la imagen para ampliarla.</figcaption>
     </figure>
+
+    <aside class="bvc-infobox" aria-label="Ficha científica de referencia Burnout Laboral CBI-19">
+      <div class="bvc-infobox-h">
+        <strong>Ficha científica · Copenhagen Burnout Inventory (CBI-19 en Español)</strong>
+        <span>BIVEC-MT-04 v2.0</span>
+      </div>
+      <table class="bvc-infobox-t">
+        <tbody>
+          <tr><th scope="row">Fuentes primarias</th><td>Kristensen et al. (2005, <a href="https://doi.org/10.1080/02678370500297720" target="_blank" rel="noopener noreferrer">DOI 10.1080/02678370500297720</a>) y adaptación española de Molinero Ruiz et al. (2013, <a href="https://doi.org/10.4321/S1135-57272013000200006" target="_blank" rel="noopener noreferrer">DOI 10.4321/S1135-57272013000200006</a>)</td></tr>
+          <tr><th scope="row">Estructura</th><td><strong>13 o 19 ítems</strong> en 3 subescalas independientes (PB 6, WB 7 con <code>wb7</code> invertido, CB 6 opcional) · Escala 0–100 · Regla ≥ 50 % respondido</td></tr>
+          <tr><th scope="row">Evidencia (ES)</th><td>Síntesis REGEMA v1.5 de <strong>22 informes hispanohablantes</strong> · <strong>α agrupado = 0,87 a 0,91</strong> (rango en cohortes 0,85–0,91) · Cortes Borritz (≥ 50) y Creedy (≥ 75)</td></tr>
+          <tr><th scope="row">Licencia y archivo</th><td>Uso abierto NFA/AMI Dinamarca + CC BY 4.0 · Alternativa legal gratuita al Maslach (MBI), apta para DSpace · DOI <a href="https://doi.org/10.6084/m9.figshare.35481310" target="_blank" rel="noopener noreferrer">10.6084/m9.figshare.35481310</a></td></tr>
+          <tr><th scope="row">Alcance y privacidad</th><td>Fenómeno ocupacional CIE-11 (QD85), no diagnóstico clínico. En equipos bloquea reportes en áreas con &lt; 10 respuestas para preservar anonimato.</td></tr>
+        </tbody>
+      </table>
+    </aside>
   </section>
 
   <section id="subescalas" class="sec">

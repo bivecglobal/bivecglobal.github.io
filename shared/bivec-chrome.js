@@ -96,23 +96,23 @@
     });
   } catch (e) {}
 
-  // 2. Sync Account CTA (respecting ES / EN + live cross-tab logout)
+  // 2. Zero-flicker Account CTA sync (toggles html.bvc-signed + fallback for legacy pages)
   var USER_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>';
   function syncAuthCta() {
     try {
       var signed = Boolean(localStorage.getItem("bivec:session"));
+      document.documentElement.classList.toggle("bvc-signed", signed);
       var b = document.getElementById("navAccountBtn");
       if (b) {
-        if (signed) {
-          b.classList.add("signed");
-          b.innerHTML = USER_SVG + "<span>" + (isEn ? "My account" : "Mi cuenta") + "</span>";
-        } else {
-          b.classList.remove("signed");
-          b.textContent = isEn ? "Portal" : "Iniciar sesión";
+        b.classList.toggle("signed", signed);
+        if (!b.querySelector(".bvc-acct-in")) {
+          if (signed) {
+            b.innerHTML = USER_SVG + "<span>" + (isEn ? "My account" : "Mi cuenta") + "</span>";
+          } else {
+            b.textContent = isEn ? "Portal" : "Iniciar sesión";
+          }
         }
       }
-      var mb = document.getElementById("bvcMobAcctBtn");
-      if (mb) mb.textContent = signed ? (isEn ? "My account" : "Ir a Mi cuenta") : (isEn ? "Sign in" : "Iniciar sesión");
     } catch (e) {}
   }
   syncAuthCta();
@@ -120,13 +120,14 @@
     if (!ev || ev.key === "bivec:session" || ev.key === null) syncAuthCta();
   });
 
-  // 3. Desktop accessible dropdowns (hover on pointer:fine + click + keyboard)
+  // 3. Desktop accessible dropdowns (pointerType==='mouse' hover + 1st-click guard, zero double-click toggle bug)
   var navItems = Array.prototype.slice.call(document.querySelectorAll(".bvc-nav-item[data-dd]"));
   var closeTimer = null;
   function closeAllDd(except) {
     navItems.forEach(function (it) {
       if (it === except) return;
       it.classList.remove("is-open");
+      it._hoverOpened = false;
       var tr = it.querySelector(".bvc-nav-trigger");
       if (tr) tr.setAttribute("aria-expanded", "false");
     });
@@ -137,24 +138,32 @@
     tr.addEventListener("click", function (ev) {
       ev.preventDefault();
       ev.stopPropagation();
+      if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+      if (it.classList.contains("is-open") && it._hoverOpened) {
+        it._hoverOpened = false;
+        return;
+      }
       var willOpen = !it.classList.contains("is-open");
       closeAllDd(willOpen ? it : null);
       it.classList.toggle("is-open", willOpen);
+      it._hoverOpened = false;
       tr.setAttribute("aria-expanded", willOpen ? "true" : "false");
     });
-    it.addEventListener("mouseenter", function () {
-      if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    it.addEventListener("pointerenter", function (ev) {
+      if (ev.pointerType !== "mouse") return;
       if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
       closeAllDd(it);
       it.classList.add("is-open");
+      it._hoverOpened = true;
       tr.setAttribute("aria-expanded", "true");
     });
-    it.addEventListener("mouseleave", function () {
-      if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    it.addEventListener("pointerleave", function (ev) {
+      if (ev.pointerType !== "mouse") return;
       closeTimer = setTimeout(function () {
         it.classList.remove("is-open");
+        it._hoverOpened = false;
         tr.setAttribute("aria-expanded", "false");
-      }, 140);
+      }, 160);
     });
   });
   document.addEventListener("click", function (ev) {
@@ -397,26 +406,30 @@
     }
   }, true);
 
-  // 8. Universal Tap-to-Zoom Image Lightbox across all editorial & calculator pages
+  // 8. Universal Single-Click Zoom Lightbox (Pointer Events + clampPan + Wheel-Pan + Global API)
   function initUniversalLightbox() {
-    if (document.getElementById("vizLb") || document.getElementById("bvcAutoLb")) return;
-    var figs = Array.prototype.slice.call(document.querySelectorAll("main figure"));
+    if (document.getElementById("bvcAutoLb")) return;
+    var hasVizLb = Boolean(document.getElementById("vizLb"));
     var items = [];
-    figs.forEach(function (fig) {
-      if (fig.closest("a")) return;
-      var img = fig.querySelector("img");
-      if (!img || !img.getAttribute("src")) return;
-      var stage = fig.querySelector(".fig-stage");
-      var host = stage || fig;
-      if (!stage && fig.classList.contains("doc-card") && img.parentNode === fig) {
-        var wrap = document.createElement("span");
-        wrap.className = "bvc-zoom-wrap";
-        fig.insertBefore(wrap, img);
-        wrap.appendChild(img);
-        host = wrap;
-      }
-      if (!stage) {
-        if (!host.classList.contains("bvc-zoom-wrap")) host.classList.add("bvc-zoom-host");
+    if (!hasVizLb) {
+      var figs = Array.prototype.slice.call(document.querySelectorAll("main figure"));
+      figs.forEach(function (fig) {
+        if (fig.closest("a")) return;
+        var img = fig.querySelector("img");
+        if (!img || !img.getAttribute("src")) return;
+        var stage = fig.querySelector(".fig-stage");
+        var host = stage;
+        if (!host) {
+          if (img.parentNode && img.parentNode.classList && img.parentNode.classList.contains("bvc-zoom-wrap")) {
+            host = img.parentNode;
+          } else {
+            var wrap = document.createElement("span");
+            wrap.className = "bvc-zoom-wrap";
+            img.parentNode.insertBefore(wrap, img);
+            wrap.appendChild(img);
+            host = wrap;
+          }
+        }
         if (!host.querySelector(".zoom-pill, .bvc-zoom-pill")) {
           var pill = document.createElement("span");
           pill.className = "bvc-zoom-pill no-print";
@@ -424,30 +437,29 @@
           pill.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>';
           host.appendChild(pill);
         }
-      }
-      var capEl = fig.querySelector("figcaption");
-      var idx = items.length;
-      items.push({
-        img: img,
-        src: img.currentSrc || img.src,
-        alt: img.alt || "",
-        cap: capEl ? capEl.textContent.trim() : (img.alt || "")
-      });
-      host.setAttribute("role", "button");
-      host.setAttribute("tabindex", "0");
-      host.setAttribute("aria-label", (isEn ? "Expand image: " : "Ampliar imagen: ") + (img.alt || ("Figura " + (idx + 1))));
-      host.addEventListener("click", function (ev) {
-        if (ev.target && ev.target.closest && ev.target.closest("a, button")) return;
-        openLb(idx);
-      });
-      host.addEventListener("keydown", function (ev) {
-        if (ev.key === "Enter" || ev.key === " ") {
-          ev.preventDefault();
+        var capEl = fig.querySelector("figcaption");
+        var idx = items.length;
+        items.push({
+          img: img,
+          src: img.currentSrc || img.src,
+          alt: img.alt || "",
+          cap: capEl ? capEl.textContent.trim() : (img.alt || "")
+        });
+        host.setAttribute("role", "button");
+        host.setAttribute("tabindex", "0");
+        host.setAttribute("aria-label", (isEn ? "Expand image: " : "Ampliar imagen: ") + (img.alt || ("Figura " + (idx + 1))));
+        host.addEventListener("click", function (ev) {
+          if (ev.target && ev.target.closest && ev.target.closest("a, button")) return;
           openLb(idx);
-        }
+        });
+        host.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " ") {
+            ev.preventDefault();
+            openLb(idx);
+          }
+        });
       });
-    });
-    if (!items.length) return;
+    }
 
     var lb = document.createElement("div");
     lb.id = "bvcAutoLb";
@@ -480,18 +492,48 @@
     var prevB = document.getElementById("bvcLbPrev");
     var nextB = document.getElementById("bvcLbNext");
 
-    var cur = 0, scale = 1, tx = 0, ty = 0, dragging = false, sx = 0, sy = 0, swX = 0, swY = 0, swActive = false, pinchDist = 0, pinchScale = 1, lbHist = false, lbIgn = false;
+    var cur = 0, scale = 1, tx = 0, ty = 0;
+    var ptrDown = false, ptrId = null, startX = 0, startY = 0, baseTx = 0, baseTy = 0, dragMoved = false, suppressClick = false;
+    var swX = 0, swY = 0, swActive = false, pinchDist = 0, pinchScale = 1, lbHist = false, lbIgn = false;
 
+    function clampPan() {
+      var vr = vp.getBoundingClientRect();
+      var bw = lbImg.offsetWidth || vr.width;
+      var bh = lbImg.offsetHeight || vr.height;
+      var maxX = Math.max(0, (bw * scale - vr.width) / 2 + 24);
+      var maxY = Math.max(0, (bh * scale - vr.height) / 2 + 24);
+      if (tx > maxX) tx = maxX;
+      if (tx < -maxX) tx = -maxX;
+      if (ty > maxY) ty = maxY;
+      if (ty < -maxY) ty = -maxY;
+    }
     function applyTx() {
       if (scale <= 1.01) { scale = 1; tx = 0; ty = 0; }
+      else { clampPan(); }
       lbImg.style.transform = "translate3d(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px,0) scale(" + scale.toFixed(3) + ")";
       vp.classList.toggle("zoomed", scale > 1.02);
       zmBtn.textContent = scale > 1.02 ? "1×" : "2×";
     }
+    function toggleZoom() {
+      scale = scale > 1.05 ? 1 : 2.2;
+      tx = 0; ty = 0; applyTx();
+    }
+    function showSingle(src, cap) {
+      lbImg.src = src;
+      lbImg.alt = cap || "";
+      dlBtn.href = src;
+      dlBtn.setAttribute("download", (src.split("/").pop() || "muestra-bivec.webp").split("?")[0]);
+      cntEl.textContent = "1 / 1";
+      capOut.textContent = cap || "";
+      prevB.style.display = "none";
+      nextB.style.display = "none";
+      scale = 1; tx = 0; ty = 0; applyTx();
+    }
     function showIdx(i) {
+      if (!items.length) return;
       cur = (i + items.length) % items.length;
       var it = items[cur];
-      var src = it.img.currentSrc || it.img.src || it.src;
+      var src = (it.img && (it.img.currentSrc || it.img.src)) || it.src;
       lbImg.src = src;
       lbImg.alt = it.alt;
       dlBtn.href = src;
@@ -510,6 +552,14 @@
         try { history.pushState({ bvcLb: true }, ""); lbHist = true; } catch (e) {}
       }
     }
+    window.BivecOpenLightbox = function (src, cap) {
+      showSingle(src, cap);
+      lb.classList.add("open");
+      document.body.style.overflow = "hidden";
+      if (!lbHist) {
+        try { history.pushState({ bvcLb: true }, ""); lbHist = true; } catch (e) {}
+      }
+    };
     function closeLb(fromPop) {
       if (!lb.classList.contains("open")) return;
       lb.classList.remove("open");
@@ -524,54 +574,77 @@
     }
 
     document.getElementById("bvcLbCloseBtn").addEventListener("click", function () { closeLb(false); });
-    zmBtn.addEventListener("click", function () {
-      scale = scale > 1.05 ? 1 : 2.2;
-      tx = 0; ty = 0; applyTx();
-    });
+    zmBtn.addEventListener("click", function (e) { e.stopPropagation(); toggleZoom(); });
     prevB.addEventListener("click", function (e) { e.stopPropagation(); showIdx(cur - 1); });
     nextB.addEventListener("click", function (e) { e.stopPropagation(); showIdx(cur + 1); });
     vp.addEventListener("click", function (e) {
+      if (suppressClick) { suppressClick = false; return; }
       if (e.target === vp) closeLb(false);
     });
-    lbImg.addEventListener("dblclick", function (e) {
+
+    // Pointer Events for desktop mouse: 1 single click toggles 1x <-> 2.2x; drag pans without closing!
+    lbImg.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "touch") return;
+      if (e.button !== 0) return;
       e.preventDefault();
-      scale = scale > 1.05 ? 1 : 2.2;
-      tx = 0; ty = 0; applyTx();
+      ptrDown = true; ptrId = e.pointerId;
+      startX = e.clientX; startY = e.clientY;
+      baseTx = tx; baseTy = ty; dragMoved = false;
+      try { lbImg.setPointerCapture(e.pointerId); } catch (err) {}
     });
+    lbImg.addEventListener("pointermove", function (e) {
+      if (!ptrDown || e.pointerId !== ptrId) return;
+      var dx = e.clientX - startX, dy = e.clientY - startY;
+      if (Math.hypot(dx, dy) > 5) {
+        dragMoved = true;
+        if (scale > 1.02) {
+          vp.classList.add("dragging");
+          tx = baseTx + dx; ty = baseTy + dy;
+          applyTx();
+        }
+      }
+    });
+    function finishPtr(e) {
+      if (!ptrDown || (ptrId !== null && e.pointerId !== ptrId)) return;
+      ptrDown = false; ptrId = null;
+      vp.classList.remove("dragging");
+      try { lbImg.releasePointerCapture(e.pointerId); } catch (err) {}
+      if (!dragMoved) {
+        toggleZoom();
+      } else {
+        suppressClick = true;
+        setTimeout(function () { suppressClick = false; }, 40);
+      }
+    }
+    lbImg.addEventListener("pointerup", finishPtr);
+    lbImg.addEventListener("pointercancel", function () { ptrDown = false; ptrId = null; vp.classList.remove("dragging"); });
+
+    // Wheel: Ctrl+wheel zooms; normal wheel while zoomed pans vertically/horizontally to read tall PDFs!
     vp.addEventListener("wheel", function (e) {
       if (!lb.classList.contains("open")) return;
       e.preventDefault();
-      var delta = e.deltaY < 0 ? 0.22 : -0.22;
-      scale = Math.max(1, Math.min(4, scale + delta));
-      applyTx();
+      if (e.ctrlKey || e.metaKey) {
+        scale = Math.max(1, Math.min(4, scale * Math.exp(-e.deltaY * 0.008)));
+        applyTx();
+      } else if (scale > 1.02) {
+        tx -= e.deltaX;
+        ty -= e.deltaY;
+        applyTx();
+      }
     }, { passive: false });
 
-    lbImg.addEventListener("mousedown", function (e) {
-      if (scale <= 1.02) return;
-      e.preventDefault();
-      dragging = true; sx = e.clientX - tx; sy = e.clientY - ty;
-      vp.classList.add("dragging");
-    });
-    window.addEventListener("mousemove", function (e) {
-      if (!dragging) return;
-      tx = e.clientX - sx; ty = e.clientY - sy; applyTx();
-    });
-    window.addEventListener("mouseup", function () {
-      if (dragging) { dragging = false; vp.classList.remove("dragging"); }
-    });
-
+    var tDrag = false, tSx = 0, tSy = 0;
     vp.addEventListener("touchstart", function (e) {
       if (e.touches.length === 2) {
-        swActive = false;
+        swActive = false; tDrag = false;
         var dx = e.touches[0].clientX - e.touches[1].clientX;
         var dy = e.touches[0].clientY - e.touches[1].clientY;
         pinchDist = Math.hypot(dx, dy);
         pinchScale = scale;
       } else if (e.touches.length === 1 && scale > 1.02) {
-        swActive = false;
-        dragging = true;
-        sx = e.touches[0].clientX - tx;
-        sy = e.touches[0].clientY - ty;
+        swActive = false; tDrag = true;
+        tSx = e.touches[0].clientX - tx;
+        tSy = e.touches[0].clientY - ty;
         vp.classList.add("dragging");
       } else if (e.touches.length === 1 && scale <= 1.02 && items.length > 1) {
         swActive = true;
@@ -586,10 +659,10 @@
         var dy = e.touches[0].clientY - e.touches[1].clientY;
         scale = Math.max(1, Math.min(4, pinchScale * (Math.hypot(dx, dy) / pinchDist)));
         applyTx();
-      } else if (e.touches.length === 1 && dragging && scale > 1.02) {
+      } else if (e.touches.length === 1 && tDrag && scale > 1.02) {
         e.preventDefault();
-        tx = e.touches[0].clientX - sx;
-        ty = e.touches[0].clientY - sy;
+        tx = e.touches[0].clientX - tSx;
+        ty = e.touches[0].clientY - tSy;
         applyTx();
       }
     }, { passive: false });
@@ -601,11 +674,10 @@
           showIdx(ddx < 0 ? cur + 1 : cur - 1);
         }
       }
-      swActive = false;
-      dragging = false; pinchDist = 0; vp.classList.remove("dragging");
+      swActive = false; tDrag = false; pinchDist = 0; vp.classList.remove("dragging");
     }, { passive: true });
     vp.addEventListener("touchcancel", function () {
-      swActive = false; dragging = false; pinchDist = 0; vp.classList.remove("dragging");
+      swActive = false; tDrag = false; pinchDist = 0; vp.classList.remove("dragging");
     }, { passive: true });
 
     window.addEventListener("keydown", function (e) {

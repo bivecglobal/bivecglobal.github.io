@@ -613,8 +613,9 @@
   
 </style>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v14" />
-  <script src="/shared/bivec-chrome.js?v=20261223v14" defer></script>
+  <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261224v15" />
+  <script src="/shared/bivec-chrome.js?v=20261224v15" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body>
@@ -666,7 +667,7 @@
     </nav>
 
     <div class="bvc-actions">
-      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow">Iniciar sesión</a>
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow"><span class="bvc-acct-out">Iniciar sesión</span><span class="bvc-acct-in"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span></span></a>
       <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="bvcMobDrawer">
         <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
       </button>
@@ -763,21 +764,23 @@
   <section id="ficha-tecnica" class="sec">
     <h2>Ficha técnica del Test Big Five (BF-ES · IPIP-NEO-120)</h2>
     <p class="geo-ans">La <strong>ficha técnica del Test Big Five (BF-ES)</strong> corresponde a la adaptación abierta en español del inventario <strong>IPIP-NEO-120</strong> (Johnson, 2014; Consorcio IPIP de Goldberg). Consta de 120 ítems en escala Likert 1–5 (55 inversos), evalúa 5 factores y 30 facetas en 8–12 minutos y dispone de baremos hispanohablantes (<em>N</em> = 2.518) con licencia libre para tesis y consulta.</p>
-    <div class="tbl-wrap" style="overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-top:0.85rem;">
-      <table style="width:100%;border-collapse:collapse;font-size:0.84rem;">
-<caption style="caption-side:top;text-align:left;font-size:0.77rem;font-weight:600;color:#64748B;padding:0 0 0.45rem;">Ficha técnica del Test Big Five (BF-ES · IPIP-NEO-120)</caption>
-        <thead><tr><th scope="col" style="width:32%;background:var(--subtle);text-align:left;padding:0.65rem 0.85rem;border-bottom:1px solid var(--line);">Campo técnico</th><th scope="col" style="background:var(--subtle);text-align:left;padding:0.65rem 0.85rem;border-bottom:1px solid var(--line);">Especificación oficial BF-ES</th></tr></thead>
+    <aside class="bvc-infobox" aria-label="Ficha científica de referencia Big Five BF-ES">
+      <div class="bvc-infobox-h">
+        <strong>Ficha científica · Big Five (BF-ES · IPIP-NEO-120)</strong>
+        <span>BIVEC-MT-01 v1.3.0</span>
+      </div>
+      <table class="bvc-infobox-t">
         <tbody>
-          <tr><th style="width:32%;background:var(--subtle);text-align:left;padding:0.65rem 0.85rem;border-bottom:1px solid var(--line);">Nombre del instrumento</th><td style="padding:0.65rem 0.85rem;border-bottom:1px solid var(--line);">Test de Personalidad Big Five en Español (<strong>BF-ES v1.3.0</strong> · basado en IPIP-NEO-120)</td></tr>
-          <tr><th style="background:var(--subtle);text-align:left;padding:0.65rem 0.85rem;border-bottom:1px solid var(--line);">Autores y adaptación</th><td style="padding:0.65rem 0.85rem;border-bottom:1px solid var(--line);">Ítems base: L. R. Goldberg (IPIP) y J. A. Johnson (2014). Adaptación, baremos y manual ES: J. A. Imbaquingo Castro (BIVEC Open Lab, 2026)</td></tr>
-          <tr><th style="background:var(--subtle);text-align:left;padding:0.65rem 0.85rem;border-bottom:1px solid var(--line);">Estructura y formato</th><td style="padding:0.65rem 0.85rem;border-bottom:1px solid var(--line);"><strong>120 ítems</strong> · 5 macrodominios (O, C, E, A, N) · <strong>30 facetas</strong> (4 ítems por faceta; 55 ítems de clave inversa) · Escala Likert de 1 a 5</td></tr>
-          <tr><th style="background:var(--subtle);text-align:left;padding:0.65rem 0.85rem;border-bottom:1px solid var(--line);">Aplicación y duración</th><td style="padding:0.65rem 0.85rem;border-bottom:1px solid var(--line);">Individual o grupal (adolescentes ≥ 16 años y adultos), formato online o cuadernillo <a href="./pdf/" style="color:var(--brand);font-weight:600;text-decoration:underline;">PDF imprimible</a> · <strong>8 a 12 minutos</strong></td></tr>
-          <tr><th style="background:var(--subtle);text-align:left;padding:0.65rem 0.85rem;border-bottom:1px solid var(--line);">Fiabilidad documentada</th><td style="padding:0.65rem 0.85rem;border-bottom:1px solid var(--line);">Alfa de Cronbach <strong>α = 0,783 a 0,888</strong> · Omega de McDonald <strong>ω = 0,788 a 0,893</strong> en los 5 factores</td></tr>
-          <tr><th style="background:var(--subtle);text-align:left;padding:0.65rem 0.85rem;border-bottom:1px solid var(--line);">Baremos y puntuación</th><td style="padding:0.65rem 0.85rem;border-bottom:1px solid var(--line);">Normas hispanohablantes (<strong>N = 2.518</strong> en 15 países: General, Varones y Mujeres) en <strong>puntuaciones T</strong> (<em>M</em> = 50, <em>DE</em> = 10) y percentiles</td></tr>
-          <tr><th style="background:var(--subtle);text-align:left;padding:0.65rem 0.85rem;">Licencia y DOI oficial</th><td style="padding:0.65rem 0.85rem;">Dominio público CC0 (ítems IPIP) / CC BY-SA 4.0 (manual y baremos) · Apto para anexar en tesis DSpace · DOI <a href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener noreferrer" style="color:var(--brand);font-weight:600;text-decoration:underline;">10.5281/zenodo.25072172</a></td></tr>
+          <tr><th scope="row">Instrumento</th><td>Test de Personalidad Big Five en Español (<strong>BF-ES v1.3.0</strong> · basado en IPIP-NEO-120)</td></tr>
+          <tr><th scope="row">Fuentes primarias</th><td>Goldberg et al. (2006, <a href="https://doi.org/10.1016/j.jrp.2005.08.007" target="_blank" rel="noopener noreferrer">DOI 10.1016/j.jrp.2005.08.007</a>) y Johnson (2014, <a href="https://doi.org/10.1016/j.jrp.2014.05.003" target="_blank" rel="noopener noreferrer">DOI 10.1016/j.jrp.2014.05.003</a>)</td></tr>
+          <tr><th scope="row">Estructura</th><td><strong>120 ítems</strong> · 5 factores (O, C, E, A, N) · <strong>30 facetas</strong> (4 ítems por faceta; 55 inversos) · Escala Likert 1–5 · 8–12 min</td></tr>
+          <tr><th scope="row">Fiabilidad (ES)</th><td>Alfa de Cronbach <strong>α = 0,783 a 0,888</strong> · Omega de McDonald <strong>ω = 0,788 a 0,893</strong></td></tr>
+          <tr><th scope="row">Baremos</th><td><strong>N = 2.518</strong> en 15 países hispanohablantes (General, Varones y Mujeres) · Puntuaciones T (<em>M</em> = 50, <em>DE</em> = 10) y percentiles</td></tr>
+          <tr><th scope="row">Licencia y archivo</th><td>Dominio público CC0 (ítems IPIP) / CC BY-SA 4.0 (manual y baremos) · Apto DSpace · DOI <a href="https://doi.org/10.5281/zenodo.25072172" target="_blank" rel="noopener noreferrer">10.5281/zenodo.25072172</a></td></tr>
+          <tr><th scope="row">Alcance</th><td>Investigación, tesis, orientación y evaluación profesional; no constituye diagnóstico clínico.</td></tr>
         </tbody>
       </table>
-    </div>
+    </aside>
   </section>
 
   <!-- SECCION 2: 5 FACTORES Y 30 FACETAS CON DEFINICIONES -->
@@ -1357,15 +1360,7 @@ updateTCalc();
 updateApaGen();
 
 (function(){
-  try {
-    if (localStorage.getItem("bivec:session")) {
-      const b = document.getElementById("navAccountBtn");
-      if (b) {
-        b.classList.add("signed");
-        b.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span>';
-      }
-    }
-  } catch (e) {}
+  /* Auth CTA synced zero-flicker via bivec-chrome */
 
   // Menu movil + Lightbox tactil coordinados con popstate y barra inferior
   const btn = document.getElementById("mobMenuBtn");

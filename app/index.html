@@ -392,7 +392,7 @@
       </div>
       <div class="field">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.3rem;">
-          <label for="authPass" style="margin:0;">Contraseña (mín. 8 caracteres)</label>
+          <label id="authPassLbl" for="authPass" style="margin:0;">Contraseña</label>
           <button id="forgotLinkBtn" type="button" class="link-plain" style="font-size:0.75rem;" onclick="showForgotView()">¿Olvidaste tu contraseña?</button>
         </div>
         <div class="pw-wrap">
@@ -877,8 +877,8 @@
     </div>
     <div class="field">
       <label>Estado del enlace
-        <span class="help-wrap" onclick="this.classList.toggle('open')">
-          <button type="button" class="help-q" aria-label="Explicación de estado">?</button>
+        <span class="help-wrap">
+          <button type="button" class="help-q" aria-label="Explicación de estado" onclick="event.stopPropagation();this.parentElement.classList.toggle('open')">?</button>
           <span class="help-pop"><strong>Activa:</strong> el enlace recibe respuestas.<br><strong>Cerrada:</strong> nadie más puede responder, pero tus informes y datos guardados siguen intactos.</span>
         </span>
       </label>
@@ -890,8 +890,8 @@
     </div>
     <div class="field">
       <label>Visibilidad de resultados
-        <span class="help-wrap" onclick="this.classList.toggle('open')">
-          <button type="button" class="help-q" aria-label="Explicación de visibilidad">?</button>
+        <span class="help-wrap">
+          <button type="button" class="help-q" aria-label="Explicación de visibilidad" onclick="event.stopPropagation();this.parentElement.classList.toggle('open')">?</button>
           <span class="help-pop"><strong>Ocultar (recomendado):</strong> al terminar, la persona evaluada solo ve "Gracias por participar" y solo tú puedes ver el informe.<br><strong>Mostrar:</strong> la persona evaluada ve sus resultados al terminar.</span>
         </span>
       </label>
@@ -1410,6 +1410,8 @@ function setAuthMode(m) {
   document.getElementById("regNameWrap").style.display = m === "register" ? "block" : "none";
   document.getElementById("authName").required = (m === "register");
   document.getElementById("forgotLinkBtn").style.display = m === "login" ? "inline" : "none";
+  const passLbl = document.getElementById("authPassLbl");
+  if (passLbl) passLbl.textContent = m === "register" ? "Contraseña (mín. 8 caracteres)" : "Contraseña";
   document.getElementById("authPass").autocomplete = m === "register" ? "new-password" : "current-password";
   document.getElementById("authSubmitBtn").textContent = m === "register" ? "Crear mi cuenta" : "Entrar";
   document.getElementById("authErr").textContent = "";
@@ -2083,7 +2085,7 @@ function renderMain() {
       <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;">
         <h1>${proj ? esc(proj.name) : esc(ws.name)}</h1>
         ${proj && canAssignExisting ? `<button type="button" class="btn btn-soft btn-sm" style="min-height:36px;width:36px;padding:0;" title="Agregar evaluaciones existentes a esta carpeta" aria-label="Agregar evaluaciones existentes a esta carpeta" onclick="openAddToFolderModal('${esc(proj.id)}')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10v6"/><path d="M9 13h6"/><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></button>` : ""}
-        ${proj ? `<button type="button" class="btn btn-ghost btn-sm more-btn" style="min-height:36px;width:36px;" title="Opciones de carpeta" aria-label="Opciones de carpeta" onclick="openMobFolderSheet('${esc(proj.id)}')">⋯</button>` : ""}
+        ${proj ? `<button type="button" class="btn btn-ghost btn-sm more-btn" style="min-height:36px;width:36px;" title="Opciones de carpeta" aria-label="Opciones de carpeta" onclick="window.innerWidth<=820?openMobFolderSheet('${esc(proj.id)}'):openFolderMenu(event,'${esc(proj.id)}')">⋯</button>` : ""}
       </div>
       <button type="button" class="btn btn-sm desk-new-btn" style="min-height:38px;" onclick="openNewEvalModal()">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -3086,7 +3088,7 @@ document.addEventListener("keydown", e => {
     if (typeof _ovReleaseHistory === "function") _ovReleaseHistory();
   }
 });
-window.addEventListener("scroll", closeRowMenu, true);
+window.addEventListener("scroll", closeRowMenu, { passive: true });
 
 function openStudyCapPaywall(code) {
   const s = (state?.studies || []).find(x => x.code === code);

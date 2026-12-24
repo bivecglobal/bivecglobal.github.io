@@ -149,7 +149,7 @@
 </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
   <style>
     @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
     @media (prefers-reduced-motion:no-preference) {
@@ -221,7 +221,7 @@
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     }
     .eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
-    h1 { font-family: "Source Serif 4", Georgia, "Times New Roman", serif; font-size: clamp(1.95rem, 3.8vw, 2.6rem); font-weight: 700; line-height: 1.12; letter-spacing: -0.025em; margin: 0 0 0.75rem; color: var(--ink); }
+    h1 { font-size: clamp(1.9rem, 3.6vw, 2.5rem); font-weight: 700; line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 0.7rem; color: var(--ink); }
     .lead { font-size: clamp(0.98rem, 1.4vw, 1.05rem); color: var(--muted); max-width: 60ch; margin: 0 0 1.85rem; line-height: 1.64; }
 
     /* FILTROS EN RIEL HORIZONTAL LIMPIO EN MÓVIL */
@@ -273,20 +273,20 @@
       display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
     }
     .live-specs { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-size: 0.81rem; color: var(--muted-2); font-weight: 500; }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; }
+    .btn-row { display: grid; grid-template-columns: 122px 134px 154px; gap: 0.5rem; align-items: center; }
     .btn-primary {
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
-      height: 42px; padding: 0 1.2rem; border-radius: 9px;
-      background: var(--brand); color: #fff; font-size: 0.87rem; font-weight: 600;
-      transition: background 0.14s, transform 0.1s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      height: 40px; padding: 0 0.95rem; border-radius: 9px; font-family: inherit; cursor: pointer;
+      background: #F1F5F9; color: var(--brand); border: 1.5px solid var(--brand); font-size: 0.85rem; font-weight: 600;
+      transition: background 0.14s, color 0.14s, transform 0.1s; white-space: nowrap;
     }
-    .btn-primary:hover { background: var(--brand-h); }
+    .btn-primary:hover { background: var(--brand); color: #fff; }
     .btn-primary:active { transform: scale(0.985); }
     .btn-secondary {
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
-      height: 42px; padding: 0 1.1rem; border-radius: 9px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem;
+      height: 40px; padding: 0 0.8rem; border-radius: 9px; font-family: inherit; cursor: pointer;
       background: #fff; color: var(--ink); border: 1px solid var(--line-strong);
-      font-size: 0.87rem; font-weight: 600; transition: background 0.14s, border-color 0.14s;
+      font-size: 0.84rem; font-weight: 600; transition: background 0.14s, border-color 0.14s; white-space: nowrap;
     }
     .btn-secondary:hover { background: var(--subtle); border-color: #94A3B8; }
 
@@ -375,7 +375,7 @@
       .live-card { padding: 1.5rem 1.35rem; }
       .live-card + .live-card { margin-top: 1.45rem !important; }
       .btn-row { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; }
-      .btn-row .btn-primary { grid-column: 1 / -1; width: 100%; height: 44px; }
+      .btn-row .btn-primary { grid-column: 1 / -1; order: -1; width: 100%; height: 44px; background: var(--brand); color: #fff; }
       .btn-row .btn-secondary { width: 100%; height: 42px; font-size: 0.82rem; padding: 0 0.65rem; }
     }
     @media (max-width: 520px) {
@@ -385,8 +385,9 @@
     }
   </style>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v14" />
-  <script src="/shared/bivec-chrome.js?v=20261223v14" defer></script>
+  <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261224v15" />
+  <script src="/shared/bivec-chrome.js?v=20261224v15" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body>
@@ -438,7 +439,7 @@
     </nav>
 
     <div class="bvc-actions">
-      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow">Iniciar sesión</a>
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow"><span class="bvc-acct-out">Iniciar sesión</span><span class="bvc-acct-in"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span></span></a>
       <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="bvcMobDrawer">
         <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
       </button>
@@ -500,9 +501,9 @@
         <span>Anónimo</span>
       </div>
       <div class="btn-row">
-        <a class="btn-primary" href="../test-big-five-es/">Aplicar gratis →</a>
+        <button type="button" class="btn-secondary" onclick="openRepPreview('../big-five/img/informe-pdf-test-big-five-bfes.webp','Muestra real: Informe PDF A4 Big Five (3 páginas)')">Ver muestra</button>
         <a class="btn-secondary" href="../big-five/">Guía y manual</a>
-        <button type="button" class="btn-secondary" onclick="openRepPreview('../big-five/img/informe-pdf-test-big-five-bfes.webp','Muestra real: Informe PDF A4 Big Five (3 páginas)')">Ver ejemplo PDF</button>
+        <a class="btn-primary" href="../test-big-five-es/">Aplicar gratis →</a>
       </div>
     </div>
   </article>
@@ -530,9 +531,9 @@
         <span>Modo PHQ-8</span>
       </div>
       <div class="btn-row">
-        <a class="btn-primary" href="../test-phq-gad-es/">Aplicar gratis →</a>
+        <button type="button" class="btn-secondary" onclick="openRepPreview('../phq-gad/img/informe-pdf-phq9-gad7-bivec.webp','Muestra real: Informe PDF A4 PHQ-9 y GAD-7 (2 páginas)')">Ver muestra</button>
         <a class="btn-secondary" href="../phq-gad/">Guía y manual</a>
-        <button type="button" class="btn-secondary" onclick="openRepPreview('../phq-gad/img/informe-pdf-phq9-gad7-bivec.webp','Muestra real: Informe PDF A4 PHQ-9 y GAD-7 (2 páginas)')">Ver ejemplo PDF</button>
+        <a class="btn-primary" href="../test-phq-gad-es/">Aplicar gratis →</a>
       </div>
     </div>
   </article>
@@ -560,9 +561,9 @@
         <span>Modo Colegio</span>
       </div>
       <div class="btn-row">
-        <a class="btn-primary" href="../test-orientacion-vocacional/">Aplicar gratis →</a>
+        <button type="button" class="btn-secondary" onclick="openRepPreview('../orientacion-vocacional/img/hexagono-holland-bigfive-bivec.webp','Muestra visual: Cruce RIASEC Holland + Big Five')">Ver muestra</button>
         <a class="btn-secondary" href="../orientacion-vocacional/">Guía y manual</a>
-        <button type="button" class="btn-secondary" onclick="openRepPreview('../orientacion-vocacional/img/hexagono-holland-bigfive-bivec.webp','Muestra visual: Cruce RIASEC Holland + Big Five')">Ver ejemplo</button>
+        <a class="btn-primary" href="../test-orientacion-vocacional/">Aplicar gratis →</a>
       </div>
     </div>
   </article>
@@ -591,34 +592,20 @@
         <span>SPSS / R</span>
       </div>
       <div class="btn-row">
-        <a class="btn-primary" href="../test-burnout-cbi/">Aplicar gratis →</a>
+        <button type="button" class="btn-secondary" onclick="openRepPreview('../burnout-laboral/img/interpretacion-cortes-cbi19-borritz-creedy.webp','Muestra visual: Puntos de corte e informe CBI-19')">Ver muestra</button>
         <a class="btn-secondary" href="../burnout-laboral/">Guía y manual</a>
-        <button type="button" class="btn-secondary" onclick="openRepPreview('../burnout-laboral/img/interpretacion-cortes-cbi19-borritz-creedy.webp','Muestra visual: Puntos de corte e informe CBI-19')">Ver ejemplo</button>
+        <a class="btn-primary" href="../test-burnout-cbi/">Aplicar gratis →</a>
       </div>
     </div>
   </article>
 
-  <div id="repPrevModal" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(15,23,42,.72);padding:1.25rem;align-items:center;justify-content:center;" onclick="if(event.target===this)closeRepPreview()">
-    <div style="background:#fff;border-radius:14px;max-width:720px;width:100%;max-height:90vh;overflow:auto;padding:1.1rem 1.2rem;">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-bottom:.75rem;">
-        <strong id="repPrevTitle" style="font-size:.95rem;color:#0F172A;">Muestra real de informe PDF</strong>
-        <button type="button" onclick="closeRepPreview()" style="border:1px solid #CBD5E1;background:#fff;border-radius:8px;padding:.28rem .65rem;font-weight:600;cursor:pointer;">Cerrar ✕</button>
-      </div>
-      <img id="repPrevImg" src="" alt="Vista previa del informe PDF real" style="width:100%;height:auto;border:1px solid #E2E8F0;border-radius:8px;display:block;" />
-    </div>
-  </div>
   <script>
     function openRepPreview(src, title) {
-      var m = document.getElementById("repPrevModal");
-      var img = document.getElementById("repPrevImg");
-      var t = document.getElementById("repPrevTitle");
-      if (img) img.src = src;
-      if (t) t.textContent = title || "Muestra real de informe PDF";
-      if (m) m.style.display = "flex";
-    }
-    function closeRepPreview() {
-      var m = document.getElementById("repPrevModal");
-      if (m) m.style.display = "none";
+      if (typeof window.BivecOpenLightbox === "function") {
+        window.BivecOpenLightbox(src, title || "Muestra real de informe");
+        return;
+      }
+      window.open(src, "_blank", "noopener");
     }
   </script>
 

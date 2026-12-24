@@ -460,8 +460,9 @@
   
 </style>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v14" />
-  <script src="/shared/bivec-chrome.js?v=20261223v14" defer></script>
+  <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261224v15" />
+  <script src="/shared/bivec-chrome.js?v=20261224v15" defer></script>
   <!-- BIVEC:CHROME:END -->
   <script src="/shared/bivec-apa-citation.js?v=20261223v12" defer></script>
 </head>
@@ -513,7 +514,7 @@
     </nav>
 
     <div class="bvc-actions">
-      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow">Iniciar sesión</a>
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow"><span class="bvc-acct-out">Iniciar sesión</span><span class="bvc-acct-in"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span></span></a>
       <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="bvcMobDrawer">
         <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
       </button>
@@ -584,6 +585,22 @@
       </div>
       <figcaption><strong>Figura 1.</strong> Estructura hexagonal de intereses RIASEC (<code>RSQ = 0,99</code>) y relación empírica con los rasgos de personalidad Big Five (Rounds et al., 2016, <em>N</em> = 575). Toca la imagen para ampliarla.</figcaption>
     </figure>
+
+    <aside class="bvc-infobox" aria-label="Ficha científica de referencia Orientación Vocacional Holland O*NET">
+      <div class="bvc-infobox-h">
+        <strong>Ficha científica · Orientación Vocacional (Holland · O*NET® Mini-IP)</strong>
+        <span>BIVEC-MT-03 v2.0</span>
+      </div>
+      <table class="bvc-infobox-t">
+        <tbody>
+          <tr><th scope="row">Fuentes primarias</th><td>Holland (1997, modelo hexagonal RIASEC) y Rounds et al. (2016, National Center for O*NET Development · USDOL/ETA)</td></tr>
+          <tr><th scope="row">Estructura</th><td><strong>30 actividades oficiales</strong> (5 por dimensión R, I, A, S, E, C) · Escala 0–4 (0–20 por área) · 3–4 min · Correlación <em>r</em> = 0,95–0,96 vs. forma de 60 ítems</td></tr>
+          <tr><th scope="row">Fiabilidad y datos</th><td><strong>α = 0,74 a 0,81</strong> (Rounds et al., 2016) · 24 áreas UNESCO CINE-F · Salarios oficiales en 6 mercados hispanos y portales educativos en 22 países</td></tr>
+          <tr><th scope="row">Licencia y archivo</th><td>O*NET Tools Developer License (USDOL/ETA) + CC BY 4.0 · Apto DSpace · DOI <a href="https://doi.org/10.6084/m9.figshare.35481298" target="_blank" rel="noopener noreferrer">10.6084/m9.figshare.35481298</a></td></tr>
+          <tr><th scope="row">Privacidad y alcance</th><td>Orientación vocacional, educativa y tesis (Modo Colegio sin almacenamiento de datos de menores); no sustituye asesoría académica individual.</td></tr>
+        </tbody>
+      </table>
+    </aside>
   </section>
 
   <section id="dimensiones" class="sec">

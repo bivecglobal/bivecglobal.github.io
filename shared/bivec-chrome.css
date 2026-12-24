@@ -306,28 +306,46 @@ nav.bvc-nav {
 .bvc-acct-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.4rem;
   height: 36px;
   padding: 0 0.92rem;
   border-radius: 9px;
   font-size: 0.83rem;
   font-weight: 600;
-  color: #FFFFFF !important;
-  background: var(--bvc-brand);
-  border: 1px solid var(--bvc-brand);
-  white-space: nowrap;
-  transition: background 0.14s, transform 0.12s;
-}
-.bvc-acct-btn:hover { background: var(--bvc-brand-h); }
-.bvc-acct-btn.signed {
+  color: var(--bvc-ink) !important;
   background: #FFFFFF;
+  border: 1px solid var(--bvc-line-strong);
+  white-space: nowrap;
+  transition: background 0.14s, border-color 0.14s, color 0.14s, transform 0.12s;
+}
+.bvc-acct-btn:hover {
+  background: var(--bvc-subtle);
+  border-color: var(--bvc-brand);
+  color: var(--bvc-brand) !important;
+}
+.bvc-acct-in {
+  display: none;
+  align-items: center;
+  gap: 0.4rem;
+}
+.bvc-acct-out {
+  display: inline-flex;
+  align-items: center;
+}
+html.bvc-signed .bvc-acct-btn,
+.bvc-acct-btn.signed {
+  background: #F8FAFC;
   color: var(--bvc-brand) !important;
   border-color: var(--bvc-line-strong);
 }
+html.bvc-signed .bvc-acct-btn:hover,
 .bvc-acct-btn.signed:hover {
-  background: var(--bvc-subtle);
+  background: #EEF2F7;
   border-color: var(--bvc-brand);
 }
+html.bvc-signed .bvc-acct-out { display: none; }
+html.bvc-signed .bvc-acct-in { display: inline-flex; }
 
 .bvc-menu-btn {
   display: none;
@@ -639,7 +657,7 @@ body.quiz-mode .bivec-top-btn, body[data-bvc-no-top="1"] .bivec-top-btn { displa
   body.bvc-has-sticky .bivec-top-btn { bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
 }
 .bvc-lb {
-  position: fixed; inset: 0; z-index: 220; background: rgba(15, 23, 42, 0.93);
+  position: fixed; inset: 0; z-index: 220; background: #0B1120;
   display: none; flex-direction: column; justify-content: space-between;
   padding: max(12px, env(safe-area-inset-top)) 12px max(14px, env(safe-area-inset-bottom));
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -681,3 +699,115 @@ body.quiz-mode .bivec-top-btn, body[data-bvc-no-top="1"] .bivec-top-btn { displa
   color: #E2E8F0; font-size: 0.82rem; line-height: 1.5; padding: 0.15rem 0.5rem;
 }
 @media (max-width: 720px) { .bvc-lb-nav { display: none !important; } }
+
+/* Canonical Internal Wikipedia-Style Neutral Reference Infobox (Entity Facts) */
+.bvc-infobox {
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-top: 2px solid #142B47;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 1.5rem 0;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.bvc-infobox-hd,
+.bvc-infobox-h {
+  background: #F8FAFC;
+  border-bottom: 1px solid #E2E8F0;
+  padding: 0.72rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.bvc-infobox-hd strong,
+.bvc-infobox-h strong {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #0F172A;
+  letter-spacing: -0.01em;
+}
+.bvc-infobox-hd span,
+.bvc-infobox-h span {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.74rem;
+  color: #475569;
+  font-variant-numeric: tabular-nums;
+}
+.bvc-infobox-tbl,
+.bvc-infobox-t {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+.bvc-infobox-tbl th,
+.bvc-infobox-t th {
+  text-align: left;
+  width: 28%;
+  padding: 0.58rem 0.95rem;
+  background: #F8FAFC;
+  color: #0F172A;
+  font-weight: 600;
+  border-bottom: 1px solid #E2E8F0;
+  border-right: 1px solid #E2E8F0;
+  vertical-align: top;
+}
+.bvc-infobox-tbl td,
+.bvc-infobox-t td {
+  padding: 0.58rem 0.95rem;
+  color: #334155;
+  border-bottom: 1px solid #E2E8F0;
+  vertical-align: top;
+  font-variant-numeric: tabular-nums;
+}
+.bvc-infobox-tbl tr:last-child th,
+.bvc-infobox-tbl tr:last-child td,
+.bvc-infobox-t tr:last-child th,
+.bvc-infobox-t tr:last-child td { border-bottom: none; }
+.bvc-infobox-tbl code,
+.bvc-infobox-t code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.79rem;
+  background: #F1F5F9;
+  padding: 0.08rem 0.32rem;
+  border-radius: 4px;
+  color: #0F172A;
+}
+.bvc-infobox-tbl a,
+.bvc-infobox-t a {
+  color: #142B47;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.bvc-infobox-ft {
+  background: #F8FAFC;
+  border-top: 1px solid #E2E8F0;
+  padding: 0.6rem 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  font-size: 0.77rem;
+  color: #475569;
+}
+.bvc-infobox-ft a, .bvc-infobox-ft button {
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  color: #142B47;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+@media (max-width: 680px) {
+  .bvc-infobox-tbl th, .bvc-infobox-tbl td,
+  .bvc-infobox-t th, .bvc-infobox-t td { display: block; width: 100%; border-right: none; }
+  .bvc-infobox-tbl th, .bvc-infobox-t th { padding: 0.55rem 0.9rem 0.15rem; border-bottom: none; font-size: 0.76rem; color: #142B47; }
+  .bvc-infobox-tbl td, .bvc-infobox-t td { padding: 0.1rem 0.9rem 0.6rem; }
+}
