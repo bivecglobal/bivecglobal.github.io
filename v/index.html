@@ -164,6 +164,13 @@
     .juror-card p{margin:0 0 .9rem;font-size:.84rem;color:var(--slate);line-height:1.52}
     .juror-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}
 
+    /* Clean top return bar shown whenever viewing a demo or verified dossier */
+    .dos-back-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.55rem;margin-bottom:.75rem}
+    .dos-back-btn{display:inline-flex;align-items:center;gap:.4rem;min-height:38px;padding:.4rem .88rem;border-radius:8px;border:1px solid var(--rule-strong);background:#fff;color:var(--ink-deep);font:inherit;font-size:.83rem;font-weight:600;cursor:pointer;transition:background .14s,border-color .14s}
+    .dos-back-btn:hover{background:#EEF3F9;border-color:var(--ink-deep)}
+    .dos-back-badge{font-size:.76rem;font-weight:600;color:var(--teal);background:var(--ok-soft);border:1px solid var(--ok-line);padding:.26rem .68rem;border-radius:999px}
+    .dos-back-badge:empty{display:none}
+
     @media(max-width:720px){
       .kpi-ledger{grid-template-columns:repeat(2,minmax(0,1fr))}
       .kpi-cell:nth-child(2){border-right:none}
@@ -268,6 +275,12 @@
 <!-- BIVEC:HEADER:END -->
 
 <main>
+  <!-- Top Return Bar (shown on demo or verified certificate; hidden on idle & print) -->
+  <div id="verifierBackBar" class="dos-back-bar no-print" style="display:none;">
+    <button type="button" id="verifierBackBtn" class="dos-back-btn" onclick="resetVerifier()">← Volver al verificador</button>
+    <span id="verifierBackTag" class="dos-back-badge"></span>
+  </div>
+
   <!-- MAIN SWISS INSTITUTIONAL VERIFICATION DOSSIER -->
   <section id="dossierCard" class="dossier" aria-live="polite" aria-label="Resultado de verificación oficial">
     <div class="dos-top-bar">
@@ -523,6 +536,8 @@
     document.getElementById("verifiedActions").style.display = "none";
     document.getElementById("directLookupWrap").style.display = "block";
     document.getElementById("altLookupBox").style.display = "none";
+    var backBar = document.getElementById("verifierBackBar");
+    if (backBar) backBar.style.display = "none";
     document.getElementById("shaToolBox").open = false;
     LAST_VERIFIED_SUMMARY = "";
   }
@@ -544,6 +559,8 @@
     document.getElementById("verifiedActions").style.display = "none";
     document.getElementById("directLookupWrap").style.display = "block";
     document.getElementById("altLookupBox").style.display = "none";
+    var backBar = document.getElementById("verifierBackBar");
+    if (backBar) backBar.style.display = "none";
     LAST_VERIFIED_SUMMARY = "";
   }
 
@@ -601,6 +618,12 @@
     document.getElementById("altLookupBox").style.display = "block";
     document.getElementById("altLookupBox").open = false;
     document.getElementById("shaToolBox").open = false;
+    var backBar = document.getElementById("verifierBackBar");
+    var backBtn = document.getElementById("verifierBackBtn");
+    var backTag = document.getElementById("verifierBackTag");
+    if (backBar) backBar.style.display = "flex";
+    if (backBtn) backBtn.textContent = rec.isDemo ? "← Volver al verificador" : "← Verificar otro código";
+    if (backTag) backTag.textContent = rec.isDemo ? "Vista de ejemplo (datos ficticios)" : "";
 
     LAST_VERIFIED_SUMMARY =
       "VERIFICACIÓN OFICIAL: BIVEC OPEN LAB (SIN DATOS PERSONALES)\n" +
@@ -863,6 +886,10 @@
         { label: "Último registro", val: fmtShortDate(lastUtc), note: lastUtc ? fmtUtc(lastUtc).slice(11) : "Sin registros" }
       ]);
 
+      var targetSearch = "?c=" + encodeURIComponent(d.study_code || cleanCode) + (cleanSeal ? "&s=" + encodeURIComponent(cleanSeal) : "");
+      if (location.search !== targetSearch) {
+        try { history.pushState({ bvcView: "live" }, "", location.pathname + targetSearch); } catch (e) {}
+      }
       renderVerifiedDossier({
         modeTag: d.seal_valid ? "VERIFICACIÓN EN VIVO · ECDSA P-256" : "VERIFICADO EN SERVIDOR OFICIAL",
         kickerText: isInd ? "Evaluación Individual Verificada en Vivo" : (d.seal_valid ? "Sello Verificado en Vivo" : "Registro Verificado en Servidor Oficial"),
@@ -940,8 +967,25 @@
     if (inp) { inp.value = String(hex || "").trim(); window.compareHash(); inp.scrollIntoView({ behavior: "smooth", block: "center" }); }
   };
 
-  window.loadDemoVerification = function () {
+  window.resetVerifier = function () {
+    var inp1 = document.getElementById("manualTokenInput");
+    var inp2 = document.getElementById("altTokenInput");
+    if (inp1) inp1.value = "";
+    if (inp2) inp2.value = "";
+    if (location.search || location.hash) {
+      try { history.pushState({ bvcView: "idle" }, "", location.pathname); } catch (e) {}
+    }
+    setIdleState();
+    try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); }
+    if (inp1) setTimeout(function () { inp1.focus(); }, 120);
+  };
+
+  window.loadDemoVerification = function (fromBoot) {
+    if (!fromBoot && location.hash !== "#ejemplo") {
+      try { history.pushState({ bvcView: "demo" }, "", location.pathname + "#ejemplo"); } catch (e) {}
+    }
     renderVerifiedDossier({
+      isDemo: true,
       modeTag: "EJEMPLO ILUSTRATIVO · ECDSA P-256",
       kickerText: "Demostración · Así ve un tribunal tu constancia QR",
       headline: "Constancia de Demostración Verificada",
@@ -971,6 +1015,9 @@
       ],
       summaryLine: "Ejemplo demostrativo BIVEC Open Lab · DEMO-TESIS-2026 · 178 válidos de 184 · 0 PII"
     });
+    if (!fromBoot) {
+      try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); }
+    }
   };
 
   function bootFromLocation() {
@@ -981,6 +1028,8 @@
       var dlw = document.getElementById("directLookupWrap");
       if (dlw) dlw.style.display = "none";
       verifyLiveStudyCode(cParam, sParam);
+    } else if (location.hash === "#ejemplo") {
+      loadDemoVerification(true);
     } else if (location.hash && location.hash.length > 2) {
       var dlw2 = document.getElementById("directLookupWrap");
       if (dlw2) dlw2.style.display = "none";
@@ -990,6 +1039,7 @@
     }
   }
   window.addEventListener("hashchange", bootFromLocation);
+  window.addEventListener("popstate", bootFromLocation);
   bootFromLocation();
 
   // Local raw-file SHA-256 integrity checker (100% browser-only)
