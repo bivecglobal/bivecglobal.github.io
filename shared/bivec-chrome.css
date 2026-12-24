@@ -103,11 +103,25 @@ header.bvc-hdr {
 
 .bvc-brand {
   display: inline-flex;
-  align-items: baseline;
-  gap: 0.42rem;
+  align-items: center;
+  gap: 0.48rem;
   letter-spacing: -0.02em;
   white-space: nowrap;
   flex-shrink: 0;
+}
+.bvc-mark {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: 7px;
+  box-shadow: 0 2px 6px rgba(20, 43, 71, 0.16);
+  transition: transform 0.16s ease;
+}
+.bvc-brand:hover .bvc-mark { transform: scale(1.05); }
+.bvc-brand-txt {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.36rem;
 }
 .bvc-brand-p { font-weight: 800; font-size: 1rem; color: var(--bvc-ink); }
 .bvc-brand-a { font-weight: 500; font-size: 0.94rem; color: var(--bvc-muted); }
