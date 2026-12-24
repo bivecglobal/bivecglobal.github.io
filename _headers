@@ -15,10 +15,15 @@ https://:branch.:project.pages.dev/*
   Cache-Control: public, max-age=0, must-revalidate
 
 /
-  Link: </llms.txt>; rel="describedby"; type="text/plain", <https://api.somosbivec.com/openapi.json>; rel="service-desc", </instruments.json>; rel="describedby"
+  Link: </llms.txt>; rel="describedby"; type="text/plain", <https://api.somosbivec.com/openapi.json>; rel="service-desc", </instruments.json>; rel="describedby", <https://api.somosbivec.com/mcp>; rel="mcp-server", </.well-known/mcp/server-card.json>; rel="describedby"; type="application/mcp-server-card+json"
 
 /developers/*
-  Link: </llms.txt>; rel="describedby"; type="text/plain", <https://api.somosbivec.com/openapi.json>; rel="service-desc", </instruments.json>; rel="describedby"
+  Link: </llms.txt>; rel="describedby"; type="text/plain", <https://api.somosbivec.com/openapi.json>; rel="service-desc", </instruments.json>; rel="describedby", <https://api.somosbivec.com/mcp>; rel="mcp-server", </.well-known/mcp/server-card.json>; rel="describedby"; type="application/mcp-server-card+json"
+
+/.well-known/*
+  Access-Control-Allow-Origin: *
+  Content-Type: application/json; charset=utf-8
+  Cache-Control: public, max-age=3600
 
 /llms.txt
   Access-Control-Allow-Origin: *

@@ -1,0 +1,189 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "schema_version": "1.0",
+  "name": "com.somosbivec/psychometrics",
+  "title": "BIVEC Open Lab — Spanish Psychometrics & Clinical Safety MCP",
+  "version": "1.0.0",
+  "description": "Zero-PII deterministic Spanish psychometrics & clinical safety MCP server (PHQ-9, PHQ-8, GAD-7, PHQ-ADS, Big Five BF-ES, Hispanic norms N=275,908, IRT-EAP RCI, 22-jurisdiction Pan-Hispanic crisis lines, HL7 FHIR R4 / LOINC).",
+  "websiteUrl": "https://somosbivec.com",
+  "homepage": "https://somosbivec.com/",
+  "documentationUrl": "https://somosbivec.com/llms-full.txt",
+  "repository": "https://github.com/bivecglobal/bivec-psychometrics",
+  "serverInfo": {
+    "name": "bivec-psychometrics",
+    "title": "BIVEC Open Lab — Spanish Psychometrics & Clinical Safety MCP",
+    "version": "1.0.0"
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "resources": {
+      "subscribe": false,
+      "listChanged": false
+    },
+    "prompts": {
+      "listChanged": false
+    }
+  },
+  "ecosystem": {
+    "github_org": "https://github.com/bivecglobal",
+    "python_mcp_repo": "https://github.com/bivecglobal/bivec-psychometrics",
+    "huggingface_org": "https://huggingface.co/bivec-open-lab",
+    "zenodo_bf_es_doi": "https://doi.org/10.5281/zenodo.25072172",
+    "figshare_phq_gad_doi": "https://doi.org/10.6084/m9.figshare.35444722",
+    "figshare_vocacional_doi": "https://doi.org/10.6084/m9.figshare.35481298",
+    "figshare_burnout_cbi19_doi": "https://doi.org/10.6084/m9.figshare.35481310",
+    "author_orcid": "https://orcid.org/0009-0001-3526-946X"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.somosbivec.com/mcp"
+    }
+  ],
+  "transport": {
+    "type": "streamable-http",
+    "url": "https://api.somosbivec.com/mcp",
+    "protocol_versions": [
+      "2025-03-26",
+      "2024-11-05"
+    ]
+  },
+  "authentication": {
+    "public_free_tier": {
+      "required": false,
+      "rate_limit_rpm": 60
+    },
+    "enterprise_tier": {
+      "header": "X-API-Key",
+      "note": "Optional high-throughput B2B API keys"
+    }
+  },
+  "tools": [
+    {
+      "name": "list_bivec_instruments",
+      "description": "List BIVEC Open Lab open-access Spanish psychometric instruments (Big Five BF-ES, PHQ-9, PHQ-8, GAD-7, PHQ-ADS) with licenses, normative sample sizes, and documentation URLs.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "score_phq_gad",
+      "description": "Deterministically score PHQ-9 (9 items), PHQ-8 (8 items), GAD-7 (7 items), and/or combined PHQ-ADS (0-3 scale, null for missing). Applies exact ROUND_HALF_UP proration, Item-9 non-imputation safety guard with 22-jurisdiction Pan-Hispanic crisis lines, DSM-5 Dual Algorithm, validity Bitmask (1-64), PROsetta Stone PROMIS T, Hispanic IRT-EAP, and optional empirical Spanish percentile lookup.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "calculate_phq_gad_rci",
+      "description": "Calculate longitudinal clinical change (individualized Hispanic IRT-EAP Z_RCI 95%, MCID >= 20%, 50% clinical response, remission <10, and Shrout <=7d warning) for PHQ-9 or GAD-7.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "lookup_spanish_norms",
+      "description": "Look up exact locked Spanish empirical percentile, PROsetta Stone PROMIS T, and Hispanic IRT-EAP theta/SE from open_norms_es.csv (N = 275,908) without approximation.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "score_big_five_bf_es",
+      "description": "Deterministically score a 120-item Spanish Big Five BF-ES (IPIP-NEO-120) protocol (55 inverted items, 30 facets, 5 OCEAN macrodomains, POMP, T-scores against N=2,518 operational reference norms, and automatic LongString/IRV/omissions validity checks).",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_apa7_and_ethics",
+      "description": "Return verified APA 7 citation, primary scale references with DOIs, ready-to-paste CEISH/IRB ethics & privacy paragraph, and COPE/ICMJE transparency notice.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "build_fhir_observation_bundle",
+      "description": "Score a PHQ-9/PHQ-8/GAD-7 protocol and return a zero-PII HL7 FHIR R4 Bundle with verified LOINC codes (PHQ-9: 44261-6, PHQ-8: 94328-2, GAD-7: 70274-6, and DetectedIssue 44260-8 if Item 9 >= 1).",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_spanish_crisis_lines",
+      "description": "Return verified free 24/7 Spanish-language suicide & mental-health crisis helplines across 22 jurisdictions (21 Spanish-speaking countries + international fallback) so AI agents route to accurate local help instead of hallucinating US-only numbers.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "score_vocational_holland",
+      "description": "Deterministically score the official 30-item Spanish O*NET® Mini Interest Profiler (Holland RIASEC, 0-4 scale, 0-20 per scale) with exact USDOL hexagonal tie-breaking, profile differentiation check, and required USDOL/ETA attribution.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "match_riasec_bigfive_labor",
+      "description": "Match a Holland RIASEC profile (either 30 raw O*NET Mini-IP responses 0..4 OR pre-scored {R,I,A,S,E,C} in 0..20) optionally crossed with Big Five T-scores (N,E,O,A,C) against 24 Pan-Hispanic career families mapped to ESCO/ISCO-08, UNESCO CINE-F 2013, and official government graduate salary & employability datasets (MX INEGI-ENOE/STPS, ES QEDU/SIIU, PE MTPE Mi Carrera, CO MEN OLE, EC INEC ENEMDU, and CL MINEDUC SIES when include_noncommercial=true).",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "score_cbi_19",
+      "description": "Deterministically score the Spanish Copenhagen Burnout Inventory (CBI-19, Manual BIVEC-MT-04 v1.0). Returns 3 independent subscales (PB Personal, WB Work-Related, optional CB Client-Related) on 0-100 scale with strict ROUND_HALF_UP, semantic reverse scoring on wb7 (item 13), >=50% missing-item guard, NO forbidden global sum, Borritz (>=50) / Creedy risk bands, MID vs individual RCI_95 bounds, and PB >= 75 clinical safety trigger with 22-jurisdiction Spanish crisis lines.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ],
+  "resources": [
+    "bivec://catalog/instruments",
+    "bivec://norms/phq-gad-strata",
+    "bivec://safety/crisis-lines-es",
+    "bivec://standards/loinc-fhir",
+    "bivec://catalog/tools",
+    "bivec://vocational/hispanic-career-crosswalk"
+  ],
+  "prompts": [
+    "clinical_screening_workflow_es",
+    "thesis_apa7_methodology_es",
+    "vocational_counseling_workflow_es"
+  ],
+  "openapi_url": "https://api.somosbivec.com/openapi.json"
+}

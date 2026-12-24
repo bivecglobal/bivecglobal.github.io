@@ -1,0 +1,42 @@
+{
+  "$schema": "https://ai-catalog.io/schemas/v1/ai-catalog.schema.json",
+  "version": "1.0",
+  "publisher": {
+    "name": "BIVEC Open Lab",
+    "url": "https://somosbivec.com/",
+    "maintainer": "Jaime Alexander Imbaquingo Castro",
+    "orcid": "https://orcid.org/0009-0001-3526-946X",
+    "contact": "lab@somosbivec.com"
+  },
+  "entries": [
+    {
+      "id": "io.github.bivecglobal/bivec-psychometrics",
+      "type": "application/mcp-server-card+json",
+      "title": "BIVEC Open Lab — Spanish Psychometrics & Clinical Safety MCP",
+      "url": "https://somosbivec.com/.well-known/mcp/server-card.json",
+      "canonical_api_url": "https://api.somosbivec.com/.well-known/mcp/server-card.json",
+      "endpoint": "https://api.somosbivec.com/mcp",
+      "transport": "streamable-http",
+      "auth_required": false,
+      "pii_collected": false
+    },
+    {
+      "id": "bivec-openapi-v1",
+      "type": "application/openapi+json",
+      "title": "BIVEC Deterministic Psychometrics REST API v1 (OpenAPI 3.1)",
+      "url": "https://api.somosbivec.com/openapi.json"
+    },
+    {
+      "id": "bivec-llms-txt",
+      "type": "text/markdown",
+      "title": "BIVEC Open Lab Technical Documentation Index (llms.txt)",
+      "url": "https://somosbivec.com/llms.txt"
+    },
+    {
+      "id": "bivec-open-norms-croissant",
+      "type": "application/ld+json",
+      "title": "Hispanic Psychometric Norms Dataset (Croissant 1.0, Hugging Face)",
+      "url": "https://huggingface.co/datasets/bivec-open-lab/open-norms-es"
+    }
+  ]
+}
