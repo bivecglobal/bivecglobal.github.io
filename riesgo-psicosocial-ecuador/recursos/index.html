@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261224v173" />
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261224v174" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -53,12 +53,14 @@
   <style>
     :root { --ink:#0F172A; --muted:#475569; --line:#E2E8F0; --brand:#142B47; --brand-h:#0D1E33; --teal:#0F766E; }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:'Inter',system-ui,sans-serif; color:var(--ink); background:#F8FAFC; line-height:1.6; }
-    .wrap { max-width:980px; margin:26px auto 64px; padding:0 16px; }
-    .crumb { font-size:.8rem; color:var(--muted); margin:0 0 12px; }
+    body { margin:0; font-family:'Inter',system-ui,sans-serif; color:var(--ink); background:#FFFFFF; line-height:1.62; -webkit-font-smoothing:antialiased; }
+    .wrap { max-width:1040px; margin:0 auto; padding:2.2rem 1.25rem 4.5rem; }
+    .crumb { font-size:.81rem; color:var(--muted); margin:0 0 14px; display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
     .crumb a { color:var(--muted); text-decoration:none; }
-    .hero-banner { background:#fff; border:1px solid var(--line); border-radius:16px; padding:22px 24px; margin-bottom:18px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; }
+    .crumb a:hover { color:var(--brand); text-decoration:underline; }
+    .hero-banner { background:#F8FAFC; border:1px solid var(--line); border-radius:16px; padding:22px 24px; margin-bottom:20px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; }
     .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:8px 24px; }
+    @media (max-width:640px) { .wrap { padding:1.75rem 1.1rem 3.5rem; } .hero-banner, .card { padding:16px; } .res-actions .btn { flex:1; min-width:140px; } }
     h1 { font-size:clamp(1.45rem,3vw,1.95rem); color:var(--brand); margin:0 0 6px; letter-spacing:-.02em; }
     .res-row { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; padding:18px 0; border-bottom:1px solid #F1F5F9; }
     .res-row:last-child { border-bottom:none; }
@@ -102,6 +104,8 @@
           <a class="bvc-dd-a" href="/phq-gad/"><strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong><span>Tamizaje clínico · 16 preguntas · baremos</span></a>
           <a class="bvc-dd-a" href="/orientacion-vocacional/"><strong>Orientación Vocacional (Holland)</strong><span>30 actividades · carreras y salarios</span></a>
           <a class="bvc-dd-a" href="/burnout-laboral/"><strong>Burnout Laboral (CBI-19)</strong><span>Desgaste personal, laboral y con clientes</span></a>
+          <a class="bvc-dd-a" href="/nom-035/"><strong>NOM-035 México (STPS)</strong><span>Guías I, II y III · Ecuación 1 · Word Numeral 7.7</span></a>
+          <a class="bvc-dd-a" href="/riesgo-psicosocial-ecuador/"><strong>Riesgo Psicosocial Ecuador (MDT-58)</strong><span>Vigente 2026 (D.E. 255 / SUT) · Word y Plan Anual</span></a>
         </div>
       </div>
 
@@ -282,9 +286,9 @@
   </div>
 </footer>
 
-  <script src="/shared/bivec-chrome.js?v=20261224v173" defer></script>
-  <script src="/shared/mdt58-engine.js?v=20261224v173"></script>
-  <script src="/shared/psicosocial-reports.js?v=20261224v173"></script>
+  <script src="/shared/bivec-chrome.js?v=20261224v174" defer></script>
+  <script src="/shared/mdt58-engine.js?v=20261224v174"></script>
+  <script src="/shared/psicosocial-reports.js?v=20261224v174"></script>
   <script>
   (function () {
     var MDT = window.BivecMDT58;

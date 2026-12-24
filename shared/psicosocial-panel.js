@@ -62,6 +62,319 @@
     }
   }
 
+  // Direct Swiss-Editorial Vector A4 PDF Generator via jsPDF (0-PII, crisp vector bars & tables)
+  var _jsPdfPromise = null;
+  function ensureJsPdf() {
+    if (global.jspdf && global.jspdf.jsPDF) return Promise.resolve(global.jspdf.jsPDF);
+    if (_jsPdfPromise) return _jsPdfPromise;
+    _jsPdfPromise = new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      s.src = "https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js";
+      s.async = true;
+      s.onload = function () {
+        if (global.jspdf && global.jspdf.jsPDF) resolve(global.jspdf.jsPDF);
+        else reject(new Error("jsPDF no disponible"));
+      };
+      s.onerror = function () { _jsPdfPromise = null; reject(new Error("Error cargando jsPDF")); };
+      document.head.appendChild(s);
+    });
+    return _jsPdfPromise;
+  }
+
+  function hexToRgb(hex) {
+    var h = String(hex || "#142B47").replace("#", "");
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    return [parseInt(h.slice(0, 2), 16) || 20, parseInt(h.slice(2, 4), 16) || 43, parseInt(h.slice(4, 6), 16) || 71];
+  }
+
+  async function downloadVectorPdf(cfg) {
+    // cfg: { suite, res, isGroup, isG1, org, st, folio }
+    toast("Generando PDF A4 vectorial...");
+    var jsPDF;
+    try { jsPDF = await ensureJsPdf(); }
+    catch (e) { window.print(); return; }
+
+    var doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+    var W = 210, H = 297, M = 15, CW = W - 2 * M, y = 18;
+    var suite = cfg.suite, res = cfg.res, isGroup = !!cfg.isGroup, isG1 = !!cfg.isG1;
+    var org = cfg.org || {}, st = cfg.st || {}, folio = cfg.folio || st.code || "BIVEC";
+    var dateStr = new Date().toLocaleDateString("es-ES", { year: "numeric", month: "long", day: "numeric" });
+    var REP = global.BivecPsicoReports || {};
+
+    function drawMast() {
+      doc.setFillColor(20, 43, 71);
+      doc.rect(0, 0, W, 3.2, "F");
+      doc.setFont("helvetica", "bold"); doc.setFontSize(9.5); doc.setTextColor(20, 43, 71);
+      doc.text("BIVEC | OPEN LAB", M, 10.5);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(8); doc.setTextColor(100, 116, 139);
+      doc.text("Folio: " + String(folio) + "  |  " + dateStr, W - M, 10.5, { align: "right" });
+      doc.setDrawColor(226, 232, 240); doc.setLineWidth(0.3);
+      doc.line(M, 13, W - M, 13);
+      y = 19;
+    }
+    function ensureSpace(need) {
+      if (y + need > H - 18) { doc.addPage(); drawMast(); }
+    }
+    function addHeading(txt) {
+      ensureSpace(14);
+      doc.setFillColor(15, 118, 110);
+      doc.rect(M, y - 3.8, 1.4, 5.2, "F");
+      doc.setFont("helvetica", "bold"); doc.setFontSize(11); doc.setTextColor(20, 43, 71);
+      doc.text(txt, M + 3.6, y);
+      y += 6.5;
+    }
+    function addParagraph(txt, opts) {
+      opts = opts || {};
+      doc.setFont("helvetica", opts.bold ? "bold" : (opts.italic ? "italic" : "normal"));
+      doc.setFontSize(opts.size || 9);
+      var rgb = opts.color ? hexToRgb(opts.color) : [51, 65, 85];
+      doc.setTextColor(rgb[0], rgb[1], rgb[2]);
+      var lines = doc.splitTextToSize(String(txt || ""), CW);
+      ensureSpace(lines.length * 4.4 + 3);
+      doc.text(lines, M, y);
+      y += lines.length * 4.3 + (opts.after != null ? opts.after : 3);
+    }
+    function addBanner(txt, bgHex, txtHex) {
+      var bg = hexToRgb(bgHex), tc = hexToRgb(txtHex);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(8.2);
+      var lines = doc.splitTextToSize(txt, CW - 8);
+      var bh = lines.length * 4 + 5;
+      ensureSpace(bh + 4);
+      doc.setFillColor(bg[0], bg[1], bg[2]);
+      doc.roundedRect(M, y - 3.5, CW, bh, 2, 2, "F");
+      doc.setTextColor(tc[0], tc[1], tc[2]);
+      doc.text(lines, M + 4, y + 0.5);
+      y += bh + 3.5;
+    }
+    function addKpiStrip(cards) {
+      ensureSpace(22);
+      var gap = 3, cw = (CW - gap * (cards.length - 1)) / cards.length;
+      cards.forEach(function (c, i) {
+        var x = M + i * (cw + gap);
+        var acc = hexToRgb(c.accent || "#142B47");
+        doc.setFillColor(248, 250, 252);
+        doc.setDrawColor(226, 232, 240);
+        doc.roundedRect(x, y, cw, 18.5, 1.8, 1.8, "FD");
+        doc.setFillColor(acc[0], acc[1], acc[2]);
+        doc.rect(x, y, cw, 1.2, "F");
+        doc.setFont("helvetica", "bold"); doc.setFontSize(6.6); doc.setTextColor(100, 116, 139);
+        doc.text(String(c.label || "").toUpperCase().slice(0, 22), x + 2.5, y + 5.2);
+        var vc = hexToRgb(c.valColor || "#142B47");
+        doc.setFont("helvetica", "bold"); doc.setFontSize(11.5); doc.setTextColor(vc[0], vc[1], vc[2]);
+        doc.text(String(c.value || "-").slice(0, 18), x + 2.5, y + 11.4);
+        doc.setFont("helvetica", "normal"); doc.setFontSize(6.8); doc.setTextColor(71, 85, 105);
+        doc.text(String(c.sub || "").slice(0, 26), x + 2.5, y + 16);
+      });
+      y += 23;
+    }
+    function addBars(items) {
+      items.forEach(function (it) {
+        ensureSpace(11.5);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(8.3); doc.setTextColor(15, 23, 42);
+        doc.text(String(it.label || "").slice(0, 56), M, y);
+        var bc = hexToRgb(it.color || "#142B47");
+        doc.setTextColor(bc[0], bc[1], bc[2]);
+        doc.text(String(it.badge || ""), W - M, y, { align: "right" });
+        y += 2;
+        doc.setFillColor(241, 245, 249);
+        doc.roundedRect(M, y, CW, 3.6, 1.2, 1.2, "F");
+        var ratio = Math.max(0.02, Math.min(1, (Number(it.value) || 0) / Math.max(1, Number(it.max) || 1)));
+        doc.setFillColor(bc[0], bc[1], bc[2]);
+        doc.roundedRect(M, y, Math.max(3, ratio * CW), 3.6, 1.2, 1.2, "F");
+        if (it.cutRatio != null && it.cutRatio > 0 && it.cutRatio <= 1) {
+          var cx = M + it.cutRatio * CW;
+          doc.setDrawColor(220, 38, 38); doc.setLineWidth(0.5);
+          doc.line(cx, y - 0.7, cx, y + 4.3);
+        }
+        y += 7.5;
+      });
+    }
+    function addTable(headers, rows, widths) {
+      var sumW = widths.reduce(function (a, b) { return a + b; }, 0);
+      var cols = widths.map(function (w) { return (w / sumW) * CW; });
+      function drawHeader() {
+        ensureSpace(9);
+        doc.setFillColor(241, 245, 249);
+        doc.rect(M, y - 4, CW, 6.8, "F");
+        doc.setFont("helvetica", "bold"); doc.setFontSize(7.8); doc.setTextColor(20, 43, 71);
+        var cx = M;
+        headers.forEach(function (h, i) {
+          doc.text(String(h), cx + 1.5, y + 0.5);
+          cx += cols[i];
+        });
+        y += 4.5;
+      }
+      drawHeader();
+      rows.forEach(function (r) {
+        doc.setFont("helvetica", "normal"); doc.setFontSize(8);
+        var cellLines = r.map(function (val, i) {
+          var txt = (val && typeof val === "object") ? String(val.t || "") : String(val == null ? "" : val);
+          return doc.splitTextToSize(txt, Math.max(10, cols[i] - 3));
+        });
+        var maxL = Math.max.apply(null, cellLines.map(function (l) { return l.length; }));
+        var rh = Math.max(5.8, maxL * 3.8 + 2.4);
+        if (y + rh > H - 18) { doc.addPage(); drawMast(); drawHeader(); }
+        var cx = M;
+        r.forEach(function (val, i) {
+          var isObj = val && typeof val === "object";
+          if (isObj && val.fill) {
+            var fc = hexToRgb(val.fill);
+            doc.setFillColor(fc[0], fc[1], fc[2]);
+            doc.rect(cx, y - 1.5, cols[i], rh, "F");
+          }
+          var tc = (isObj && val.color) ? hexToRgb(val.color) : [30, 41, 59];
+          doc.setFont("helvetica", (isObj && val.bold) ? "bold" : "normal");
+          doc.setTextColor(tc[0], tc[1], tc[2]);
+          doc.text(cellLines[i], cx + 1.5, y + 2);
+          cx += cols[i];
+        });
+        doc.setDrawColor(226, 232, 240); doc.setLineWidth(0.2);
+        doc.line(M, y + rh - 1.5, W - M, y + rh - 1.5);
+        y += rh;
+      });
+      y += 3;
+    }
+
+    drawMast();
+    var titleTxt = suite === "nom035"
+      ? (isG1 ? "Dictamen Clínico de Tamizaje · Guía I (ATS · NOM-035-STPS-2018)" : "Informe Técnico Oficial NOM-035-STPS-2018 (Numeral 7.7)")
+      : "Informe Técnico de Riesgo Psicosocial · Ecuador MDT-58 (SUT 2026)";
+    doc.setFont("helvetica", "bold"); doc.setFontSize(15.5); doc.setTextColor(20, 43, 71);
+    var tLines = doc.splitTextToSize(titleTxt, CW);
+    doc.text(tLines, M, y); y += tLines.length * 6.5 + 1;
+    addParagraph((st.title || folio) + (org.name ? ("  |  " + org.name) : "") + (isGroup ? ("  |  n = " + res.n) : "  |  Evaluación Individual"), { size: 9, color: "#475569", after: 4 });
+
+    if (suite === "nom035" && isG1 && !isGroup) {
+      addBanner("CONFIDENCIAL · DATOS SENSIBLES DE SALUD (LFPDPPP / NOM-004-SSA3-2012): Resguardo exclusivo por servicio médico/psicológico o responsable autorizado.", "#FEE2E2", "#991B1B");
+      addKpiStrip([
+        { label: "Folio", value: folio, sub: dateStr },
+        { label: "Exposición Secc. I", value: res.sections.I + " / 6", sub: res.sections.I >= 1 ? "Activa II-IV" : "Sin exposición", accent: res.sections.I >= 1 ? "#DC2626" : "#0F766E" },
+        { label: "Umbrales DOF", value: String((res.triggers && res.triggers.length) || 0), sub: "II>=1 · III>=3 · IV>=2", accent: res.requiresClinicalReferral ? "#DC2626" : "#0F766E" },
+        { label: "Dictamen Num. 5.5", value: res.requiresClinicalReferral ? "CANALIZAR" : "PREVENTIVO", sub: res.requiresClinicalReferral ? "Valoración clínica" : "Sin canalización", accent: res.requiresClinicalReferral ? "#DC2626" : "#0F766E", valColor: res.requiresClinicalReferral ? "#DC2626" : "#0F766E" }
+      ]);
+      addParagraph(res.summary, { size: 8.8 });
+      addHeading("1. Umbrales Oficiales por Sección (línea roja = corte DOF)");
+      addBars([
+        { label: "Sección I · Evento traumático severo (filtro >= 1)", value: res.sections.I, max: 6, cutRatio: 1 / 6, color: res.sections.I >= 1 ? "#DC2626" : "#0F766E", badge: res.sections.I + " / 6" },
+        { label: "Sección II · Recuerdos persistentes (umbral >= 1)", value: res.sections.II, max: 2, cutRatio: 1 / 2, color: (!res.stoppedEarly && res.sections.II >= 1) ? "#DC2626" : "#0F766E", badge: res.sections.II + " / 2" },
+        { label: "Sección III · Evitación (umbral >= 3)", value: res.sections.III, max: 7, cutRatio: 3 / 7, color: (!res.stoppedEarly && res.sections.III >= 3) ? "#DC2626" : "#0F766E", badge: res.sections.III + " / 7" },
+        { label: "Sección IV · Afectación último mes (umbral exacto >= 2)", value: res.sections.IV, max: 5, cutRatio: 2 / 5, color: (!res.stoppedEarly && res.sections.IV >= 2) ? "#DC2626" : "#0F766E", badge: res.sections.IV + " / 5" }
+      ]);
+      if (res.itemized && res.itemized.length) {
+        addHeading("2. Auditoría Completa de los 20 Reactivos Oficiales");
+        addTable(["Secc.", "#", "Reactivo oficial NOM-035 Guía I", "Resp."], res.itemized.map(function (it) {
+          return [it.section, String(it.n), it.text, it.yes ? { t: "SÍ", fill: "#FEE2E2", color: "#991B1B", bold: true } : { t: "No", color: "#64748B" }];
+        }), [14, 10, 136, 20]);
+      }
+    } else if (suite === "nom035" && isG1 && isGroup) {
+      addBanner("RESUMEN EJECUTIVO GUÍA I (ATS · CERO NOMBRES): Para dictámenes individuales y Carta de Canalización, ingresa a la pestaña Respuestas.", "#FEF9C3", "#854D0E");
+      addKpiStrip([
+        { label: "Evaluados (n)", value: String(res.n), sub: "Guía I ATS" },
+        { label: "Expuestos Secc. I", value: String(res.exposedCount), sub: "Activan Secc. II-IV", accent: "#CA8A04" },
+        { label: "Canalización 5.5", value: String(res.referralCount), sub: res.referralPct + " % del grupo", accent: res.referralCount > 0 ? "#DC2626" : "#0F766E", valColor: res.referralCount > 0 ? "#DC2626" : "#0F766E" }
+      ]);
+    } else if (suite === "nom035") {
+      if (!isGroup) addBanner("REPORTE INDIVIDUAL CONFIDENCIAL (NOM-035): Válido para seguimiento 3er Nivel (Num. 5.6). No sustituye el Informe colectivo Numeral 7.7.", "#FEF9C3", "#854D0E");
+      var cVal = isGroup ? res.cFinalMean.toFixed(1).replace(".", ",") : String(res.cFinal);
+      var hiD = (res.domains || []).filter(function (d) { return d.level === "alto" || d.level === "muy_alto"; }).length;
+      addKpiStrip([
+        { label: isGroup ? "Evaluados (n)" : "Modalidad", value: isGroup ? String(res.n) : "Individual", sub: res.title || res.guide },
+        { label: "Calificación C_final", value: cVal, sub: "Máx. " + (res.guide === "g2" ? "184" : "288") + " pts DOF", accent: "#0F766E" },
+        { label: "Nivel de Riesgo DOF", value: (res.levelLabel || "").toUpperCase(), sub: "Vigencia: 2 años", accent: res.color, valColor: res.color },
+        { label: "Dominios Alto/MA", value: hiD + " / " + (res.domains || []).length, sub: "Capítulo 8 STPS", accent: hiD > 0 ? "#DC2626" : "#0F766E", valColor: hiD > 0 ? "#DC2626" : "#0F766E" }
+      ]);
+      addParagraph("Criterio oficial DOF: " + (res.action || ""), { bold: true, size: 8.6 });
+      addHeading("1. Perfil Priorizado por Dominios (mayor a menor riesgo)");
+      var specD = global.BivecNOM035 && (res.guide === "g2" ? global.BivecNOM035.G2_SPEC : global.BivecNOM035.G3_SPEC);
+      var sDoms = (res.domains || []).slice().sort(function (a, b) {
+        return isGroup ? (b.highRiskPct - a.highRiskPct || b.mean - a.mean) : ((b.score / Math.max(1, b.max)) - (a.score / Math.max(1, a.max)));
+      });
+      addBars(sDoms.map(function (d) {
+        var sp = specD && specD.domains ? specD.domains.find(function (x) { return x.id === d.id; }) : null;
+        var mx = d.max || (sp ? sp.items.length * 4 : 40);
+        var val = isGroup ? d.mean : d.score;
+        return { label: d.name, value: val, max: mx, color: d.color, badge: (isGroup ? val.toFixed(1).replace(".", ",") : val) + "/" + mx + " · " + d.levelLabel };
+      }));
+      addHeading("2. Resumen Oficial por Categorías");
+      addTable(isGroup ? ["Categoría NOM-035", "Promedio", "Nivel", "% Alto/MA"] : ["Categoría NOM-035", "Puntaje", "Nivel"], (res.categories || []).map(function (c) {
+        var lvlCell = { t: c.levelLabel, fill: c.bg, color: c.textColor || c.color, bold: true };
+        return isGroup ? [c.name, c.mean.toFixed(2).replace(".", ","), lvlCell, c.highRiskPct + " %"] : [c.name, c.score + " / " + c.max, lvlCell];
+      }), isGroup ? [92, 26, 36, 26] : [108, 30, 42]);
+      if (isGroup && res.areas && res.areas.length) {
+        addHeading("3. Desglose por Área (confidencialidad n >= 5 y supresión anti-sustracción)");
+        addTable(["Área", "n", "Promedio", "Nivel", "% Alto/MA"], res.areas.map(function (a) {
+          return a.suppressed ? [a.area, "-", a.note || "Protegido (n < 5)", "-", "-"] : [a.area, String(a.n), a.mean.toFixed(1).replace(".", ","), { t: a.levelLabel, color: a.color, bold: true }, a.highRiskPct + " %"];
+        }), [62, 16, 38, 38, 26]);
+      }
+      var pbNom = REP.NOM035_DOMAIN_PLAYBOOK || {};
+      var critN = sDoms.filter(function (d) { return d.level === "alto" || d.level === "muy_alto" || d.level === "medio"; });
+      addHeading("4. Programa de Intervención Prioritario (Numerales 8.4 y 8.5)");
+      (critN.length ? critN : sDoms.slice(0, 3)).forEach(function (d) {
+        var p = pbNom[d.name] || {};
+        addParagraph(d.name + " [" + d.levelLabel + "]: " + (p.n1 || "") + (p.n2 ? (" | 2do Nivel: " + p.n2) : ""), { size: 8.3, after: 2.5 });
+      });
+    } else {
+      // ECUADOR MDT-58
+      if (!isGroup) addBanner("EVALUACIÓN INDIVIDUAL CONFIDENCIAL (LOPDP / SISAT MSP 00004-2026): Para el registro anual en el SUT se requiere diagnóstico colectivo anónimo.", "#FEF9C3", "#854D0E");
+      var gSc = isGroup ? res.global.avg.toFixed(1).replace(".", ",") : String(res.total);
+      var gBd = isGroup ? res.global.band : res.band;
+      var pedC = (res.subdimensionsD8 || []).filter(function (s) { return s.protocolAlert; }).length;
+      addKpiStrip([
+        { label: isGroup ? "Evaluados (n)" : "Modalidad", value: isGroup ? String(res.n) : "Individual", sub: "Ecuador MDT-58 (2026)" },
+        { label: "Puntaje Global", value: gSc + " / 232", sub: "Menor puntaje = mayor riesgo", accent: "#0F766E" },
+        { label: "Clasificación MDT", value: gBd.label.toUpperCase(), sub: "Vigencia SUT: 12 meses", accent: gBd.color, valColor: gBd.color },
+        { label: "Alertas PEDVAL", value: pedC + " / 3", sub: pedC > 0 ? "Activar MDT-2025-102" : "Seguimiento preventivo", accent: pedC > 0 ? "#DC2626" : "#0F766E", valColor: pedC > 0 ? "#DC2626" : "#0F766E" }
+      ]);
+      addHeading("1. Las 8 Dimensiones Oficiales MDT (ordenadas de mayor a menor riesgo)");
+      var sDims = (res.dimensions || []).slice().sort(function (a, b) {
+        return isGroup ? (b.pctAlto - a.pctAlto || (a.avg / a.max) - (b.avg / b.max)) : ((a.score / a.max) - (b.score / b.max));
+      });
+      addBars(sDims.map(function (d) {
+        var val = isGroup ? d.avg : d.score;
+        return { label: d.code + ". " + d.name, value: val, max: d.max, color: d.band.color, badge: (isGroup ? val.toFixed(1).replace(".", ",") : val) + "/" + d.max + " · " + d.band.label };
+      }));
+      addHeading("2. Dimensión 8 · Subdimensiones y Bloque PEDVAL (AM MDT-2025-102/186)");
+      addTable(["Subdimensión (D8)", isGroup ? "Prom." : "Pts", "Nivel", "Protocolo PEDVAL"], (res.subdimensionsD8 || []).map(function (sd) {
+        return [
+          sd.name,
+          isGroup ? sd.avg.toFixed(1).replace(".", ",") : (sd.score + "/" + sd.max),
+          { t: sd.band.label, fill: sd.band.bg, color: sd.band.color, bold: true },
+          sd.protocolAlert ? { t: "ACTIVAR PEDVAL", fill: "#FEE2E2", color: "#991B1B", bold: true } : "Preventivo"
+        ];
+      }), [72, 22, 36, 50]);
+      if (isGroup && ((res.areas && res.areas.length) || (res.suppressedAreas && res.suppressedAreas.length))) {
+        addHeading("3. Resultados por Área para Matriz IPER (LOPDP n >= 5)");
+        var aRows = (res.areas || []).map(function (a) {
+          return [a.area, String(a.n), a.avg.toFixed(1).replace(".", ","), { t: a.band.label, color: a.band.color, bold: true }, a.pctAlto + " %"];
+        }).concat((res.suppressedAreas || []).map(function (s) {
+          return [s.area, "-", s.note || "Protegido LOPDP (n < 5)", "-", "-"];
+        }));
+        addTable(["Área / Unidad", "n", "Promedio", "Nivel", "% Alto"], aRows, [62, 16, 40, 36, 26]);
+      }
+      var pbM = REP.MDT58_DIM_PLAYBOOK || {};
+      var critM = sDims.filter(function (d) { return d.band && (d.band.key === "alto" || d.band.key === "medio"); });
+      addHeading("4. Diagnóstico IPER (D.E. 255) y Plan en 3 Niveles (Anexo 3 SUT)");
+      (critM.length ? critM : sDims.slice(0, 3)).forEach(function (d) {
+        var p = pbM[d.code] || {};
+        addParagraph(d.code + ". " + d.name + " [" + d.band.label + "]: " + (p.p1 || "") + (p.p2 ? (" | 2ª: " + p.p2) : ""), { size: 8.3, after: 2.5 });
+      });
+    }
+
+    // Add page numbers & footer on every page
+    var pageCount = doc.getNumberOfPages();
+    for (var pi = 1; pi <= pageCount; pi++) {
+      doc.setPage(pi);
+      doc.setDrawColor(226, 232, 240); doc.setLineWidth(0.3);
+      doc.line(M, H - 13, W - M, H - 13);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); doc.setTextColor(100, 116, 139);
+      doc.text("BIVEC Open Lab · Arquitectura 0-PII · Cálculo determinista verificable en somosbivec.com", M, H - 8.5);
+      doc.text("Página " + pi + " de " + pageCount, W - M, H - 8.5, { align: "right" });
+    }
+    var fname = (suite === "nom035" ? (isG1 ? "NOM035_Guia1_ATS_" : "NOM035_Informe_") : "Ecuador_MDT58_Informe_") + String(folio).replace(/[^A-Za-z0-9_-]/g, "_") + ".pdf";
+    doc.save(fname);
+    toast("PDF A4 descargado ✓");
+  }
+
   var REFRESH_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>';
   var GEAR_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>';
 
@@ -270,7 +583,7 @@
             '<p class="pp-sub">Folio: <strong>' + esc(folio) + '</strong> · Fecha: ' + fmtDate(item.raw.created_at) + (orgData.name ? (' · Centro: ' + esc(orgData.name)) : '') + '</p>' +
             '<div class="pp-actions pp-no-print">' +
               '<button type="button" id="ppIndDocx" class="pp-btn pp-btn-pri">Descargar Dictamen + Carta Canalización (.docx)</button>' +
-              '<button type="button" id="ppIndPrint" class="pp-btn pp-btn-soft">Imprimir / PDF A4</button>' +
+              '<button type="button" id="ppIndPrint" class="pp-btn pp-btn-soft">Descargar PDF A4</button>' +
               '<button type="button" id="ppIndConsent" class="pp-btn pp-btn-ghost">Consentimiento</button>' +
             '</div>' +
           '</div>' +
@@ -337,7 +650,7 @@
             '<div class="pp-actions pp-no-print">' +
               '<button type="button" id="ppIndDocx" class="pp-btn pp-btn-pri">Descargar Informe Word (.docx)</button>' +
               '<button type="button" id="ppIndXlsx" class="pp-btn pp-btn-soft">Descargar Excel (.xlsx)</button>' +
-              '<button type="button" id="ppIndPrint" class="pp-btn pp-btn-ghost">Imprimir / PDF A4</button>' +
+              '<button type="button" id="ppIndPrint" class="pp-btn pp-btn-ghost">Descargar PDF A4</button>' +
               '<button type="button" id="ppIndConsent" class="pp-btn pp-btn-ghost">Consentimiento</button>' +
             '</div>' +
           '</div>' +
@@ -393,7 +706,7 @@
               '<button type="button" id="ppIndDocx" class="pp-btn pp-btn-pri">Descargar Informe Técnico (.docx)</button>' +
               '<button type="button" id="ppIndPlan" class="pp-btn pp-btn-soft">Plan SUT (.docx)</button>' +
               '<button type="button" id="ppIndXlsx" class="pp-btn pp-btn-ghost">Excel (.xlsx)</button>' +
-              '<button type="button" id="ppIndPrint" class="pp-btn pp-btn-ghost">PDF A4</button>' +
+              '<button type="button" id="ppIndPrint" class="pp-btn pp-btn-ghost">Descargar PDF A4</button>' +
               '<button type="button" id="ppIndConsent" class="pp-btn pp-btn-ghost">Consentimiento</button>' +
             '</div>' +
           '</div>' +
@@ -427,7 +740,9 @@
         else REP.downloadMdt58Xlsx({ result: res });
       });
       var bPrt = document.getElementById("ppIndPrint");
-      if (bPrt) bPrt.addEventListener("click", function () { window.print(); });
+      if (bPrt) bPrt.addEventListener("click", function () {
+        downloadVectorPdf({ suite: suite, res: res, isGroup: false, isG1: res.guide === "g1", org: orgData, st: st, folio: folio });
+      });
       var bConInd = document.getElementById("ppIndConsent");
       if (bConInd) bConInd.addEventListener("click", function () {
         if (global.BivecConsent && global.BivecConsent.openAnexoModal) {
@@ -473,12 +788,14 @@
           '<button type="button" class="pp-btn pp-btn-soft" id="ppCopyLink">Copiar enlace anónimo</button>'
         : (suite === "nom035"
             ? (isG1
-                ? '<button type="button" class="pp-btn pp-btn-pri" id="ppGrpPrint">Imprimir resumen ATS (PDF)</button>'
+                ? '<button type="button" class="pp-btn pp-btn-pri" id="ppGrpPrint">Descargar PDF A4 (Resumen ATS)</button>'
                 : '<button type="button" class="pp-btn pp-btn-pri" id="ppGrpDocx">' + (isUnlocked ? 'Descargar Word Numeral 7.7 (.docx)' : 'Desbloquear Word + Excel ($29 USD / ~$580 MXN)') + '</button>' +
-                  '<button type="button" class="pp-btn pp-btn-soft" id="ppGrpXlsx">Excel (.xlsx) + SPSS</button>')
+                  '<button type="button" class="pp-btn pp-btn-soft" id="ppGrpXlsx">Excel (.xlsx) + SPSS</button>' +
+                  '<button type="button" class="pp-btn pp-btn-ghost" id="ppGrpPrint">Descargar PDF A4</button>')
             : '<button type="button" class="pp-btn pp-btn-pri" id="ppGrpDocx">' + (isUnlocked ? 'Descargar Informe Técnico (.docx)' : 'Desbloquear Paquete SUT ($29 USD)') + '</button>' +
               '<button type="button" class="pp-btn pp-btn-soft" id="ppGrpPlan">Plan Anual SUT (.docx)</button>' +
-              '<button type="button" class="pp-btn pp-btn-ghost" id="ppGrpXlsx">Excel (.xlsx)</button>');
+              '<button type="button" class="pp-btn pp-btn-ghost" id="ppGrpXlsx">Excel (.xlsx)</button>' +
+              '<button type="button" class="pp-btn pp-btn-ghost" id="ppGrpPrint">Descargar PDF A4</button>');
 
       var linkStrip = (items.length > 0 && st.is_open)
         ? '<div class="pp-link-strip"><div><strong style="font-size:.86rem;color:#142b47;">Enlace anónimo del centro de trabajo</strong><div style="font-size:.76rem;color:#64748b;">0 PII · Comparte por WhatsApp o correo interno</div></div><div style="display:flex;gap:8px;"><button type="button" class="pp-btn pp-btn-ghost pp-btn-sm" id="ppCopyLink">Copiar</button><a class="pp-btn pp-btn-soft pp-btn-sm" href="' + esc(urls.waUrl) + '" target="_blank" rel="noopener">WhatsApp</a></div></div>'
@@ -889,7 +1206,10 @@
         }
       });
       var bPrt = document.getElementById("ppGrpPrint");
-      if (bPrt) bPrt.addEventListener("click", function () { window.print(); });
+      if (bPrt) bPrt.addEventListener("click", function () {
+        if (!isUnlocked && !isG1) { openPaywall(); return; }
+        downloadVectorPdf({ suite: suite, res: grp, isGroup: true, isG1: isG1, org: state.orgForm, st: st, folio: st.code });
+      });
       var bPol = document.getElementById("ppBtnPol");
       if (bPol) bPol.addEventListener("click", function () { REP.downloadNom035PoliticaDocx({ org: state.orgForm }); });
 
