@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
+  <title>Calculadora de Muestra NOM-035 (Ecuación 1 y Entrevistas PEC) | BIVEC</title>
+  <meta name="description" content="Calcula gratis el tamaño de muestra oficial NOM-035-STPS-2018 con la Ecuación 1 (numeral 7.2), entrevistas PEC Tabla 1, fórmula Excel REDOND.MAS y texto Numeral 7.7(d)." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://somosbivec.com/nom-035/calculadora-muestra/" />
+  <link rel="alternate" hreflang="es-MX" href="https://somosbivec.com/nom-035/calculadora-muestra/" />
+  <link rel="alternate" hreflang="es" href="https://somosbivec.com/nom-035/calculadora-muestra/" />
+  <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/nom-035/calculadora-muestra/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:image" content="https://somosbivec.com/nom-035/img/og-nom-035.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261224v17" />
+  <style>
+    :root { --ink:#0F172A; --muted:#475569; --line:#E2E8F0; --brand:#142B47; --teal:#0F766E; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:'Inter',system-ui,sans-serif; color:var(--ink); background:#F8FAFC; line-height:1.6; }
+    .wrap { max-width:900px; margin:26px auto 64px; padding:0 16px; }
+    .crumb { font-size:.8rem; color:var(--muted); margin:0 0 12px; }
+    .crumb a { color:var(--muted); text-decoration:none; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:26px 24px; margin-bottom:18px; }
+    h1 { font-size:clamp(1.5rem,3vw,2rem); color:var(--brand); margin:0 0 8px; letter-spacing:-.02em; }
+    h2 { font-size:1.15rem; color:var(--brand); margin:24px 0 8px; }
+    .in-row { display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end; margin:16px 0; }
+    .in-row input { width:200px; min-height:44px; padding:10px 12px; border:1.5px solid #94A3B8; border-radius:9px; font-size:1.05rem; font-weight:700; font-family:inherit; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:10px 18px; border-radius:10px; font-weight:600; font-size:.9rem; cursor:pointer; border:1px solid var(--line); background:#fff; color:var(--brand); font-family:inherit; text-decoration:none; }
+    .btn-primary { background:var(--brand); color:#fff; border-color:var(--brand); }
+    .kpi-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:16px 0; }
+    @media (max-width:640px){ .kpi-grid { grid-template-columns:1fr; } }
+    .kpi { background:#F8FAFC; border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+    .kpi small { display:block; font-size:.74rem; font-weight:700; text-transform:uppercase; color:var(--muted); }
+    .kpi strong { font-size:1.45rem; color:var(--brand); }
+    .copy-box { background:#F8FAFC; border:1px solid #CBD5E1; border-radius:10px; padding:14px; font-size:.88rem; color:#1E293B; }
+    code { background:#F1F5F9; padding:2px 6px; border-radius:5px; font-size:.86em; }
+  </style>
+</head>
+<body data-bivec-section="tests">
+  <header id="siteHeader" class="bvc-hdr">
+  <div class="bvc-hdr-in">
+    <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio">
+      <span class="bvc-brand-p">BIVEC
+      <span class="bvc-brand-a">Open Lab</span></span></a>
+
+    <nav class="bvc-nav" aria-label="Navegación principal">
+      <div class="bvc-nav-item" data-dd="tests">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTests">Tests <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdTests" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Tests validados">
+          <a class="bvc-dd-a" href="/evaluacion/"><strong>Ver los 6 instrumentos gratis</strong><span>Comparativa, modalidades y manuales</span></a>
+          <a class="bvc-dd-a" href="/big-five/"><strong>Big Five (Personalidad)</strong><span>120 preguntas · 30 facetas · IPIP-NEO-120</span></a>
+          <a class="bvc-dd-a" href="/phq-gad/"><strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong><span>Tamizaje clínico · 16 preguntas · baremos</span></a>
+          <a class="bvc-dd-a" href="/orientacion-vocacional/"><strong>Orientación Vocacional (Holland)</strong><span>30 actividades · carreras y salarios</span></a>
+          <a class="bvc-dd-a" href="/burnout-laboral/"><strong>Burnout Laboral (CBI-19)</strong><span>Desgaste personal, laboral y con clientes</span></a>
+        </div>
+      </div>
+
+      <div class="bvc-nav-item" data-dd="herramientas">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTools">Calculadoras <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdTools" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Calculadoras estadísticas APA 7">
+          <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega (ω)</strong><span>Fiabilidad Likert + tabla Word APA 7</span></a>
+          <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken (juicio de expertos)</strong><span>Validez de contenido con IC 95 %</span></a>
+          <a class="bvc-dd-a" href="/herramientas/correlacion-spearman-apa7/"><strong>Correlación Spearman y Pearson</strong><span>Tabla APA 7 lista para tesis</span></a>
+          <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk y K-S)</strong><span>Decide prueba paramétrica o no paramétrica</span></a>
+          <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado (22 países)</strong><span>Plantilla editable en Word (.docx)</span></a>
+          <a class="bvc-dd-a" href="/herramientas/" style="border-top:1px solid #E2E8F0;margin-top:0.25rem;padding-top:0.55rem;"><strong>Ver las 17 calculadoras gratis →</strong><span>Muestra, KR-20, Mann-Whitney, Chi², baremos y RCI</span></a>
+        </div>
+      </div>
+
+      <a class="bvc-nav-link" href="/tesis/">Para tesis</a>
+      <a class="bvc-nav-link" href="/instituciones/#planes">Planes</a>
+
+      <div class="bvc-nav-item" data-dd="comunidad">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdComm">Más <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdComm" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Recursos y transparencia">
+          <a class="bvc-dd-a" href="/colaborar/"><strong>Auditar mi Excel y colaborar</strong><span>Valida tu base en el navegador</span></a>
+          <a class="bvc-dd-a" href="/v/"><strong>Verificar constancia (QR)</strong><span>Comprueba códigos y sellos de estudio</span></a>
+          <a class="bvc-dd-a" href="/nosotros/"><strong>Acerca del proyecto y ética</strong><span>Autoría, fuentes primarias y revisión abierta</span></a>
+          <a class="bvc-dd-a" href="/privacidad/"><strong>Privacidad y anonimato</strong><span>Sin nombres ni correos en los tests</span></a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="bvc-actions">
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow"><span class="bvc-acct-out">Iniciar sesión</span><span class="bvc-acct-in"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span></span></a>
+      <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="bvcMobDrawer">
+        <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
+  <nav class="bvc-mob-list" aria-label="Navegación móvil"></nav>
+</div>
+<div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
+<!-- BIVEC:HEADER:END -->
+  <main class="wrap">
+    <nav class="crumb"><a href="/">Inicio</a> › <a href="/nom-035/">NOM-035 México</a> › <span>Calculadora Ecuación 1</span></nav>
+    <div class="card">
+      <div style="font-size:.76rem;font-weight:700;color:var(--teal);margin-bottom:6px;">NUMERAL 7.2 · ECUACIÓN 1 + PEC CAPÍTULO 10 TABLA 1</div>
+      <h1>Calculadora de Muestra Oficial NOM-035-STPS-2018</h1>
+      <p style="color:var(--muted);margin:0 0 12px;">Calcula al instante la muestra mínima representativa (95 % de confianza, 5 % de margen de error, redondeo obligatorio hacia arriba), las entrevistas de inspección STPS (PEC Tabla 1) y genera el párrafo técnico listo para pegar en tu Informe Numeral 7.7(d).</p>
+
+      <div class="in-row">
+        <div>
+          <label for="inpN" style="display:block;font-size:.8rem;font-weight:700;color:var(--brand);margin-bottom:4px;">Total de trabajadores del centro (N)</label>
+          <input id="inpN" type="number" inputmode="numeric" min="1" max="100000" value="120" />
+        </div>
+        <button id="btnCopyTxt" type="button" class="btn btn-primary">Copiar texto para Numeral 7.7(d)</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi"><small>Guía obligatoria STPS</small><strong id="outGuide">Guía I + III</strong></div>
+        <div class="kpi"><small>Muestra mínima (Ecuación 1)</small><strong id="outSample" style="color:var(--teal);">92 trab.</strong></div>
+        <div class="kpi"><small>Entrevistas inspección (PEC)</small><strong id="outPec">4 trab.</strong></div>
+      </div>
+
+      <h2>Texto metodológico listo para tu Informe Numeral 7.7 inciso d)</h2>
+      <div id="copyTxt" class="copy-box"></div>
+
+      <h2>Fórmula exacta para Excel en español (con redondeo obligatorio hacia arriba)</h2>
+      <div class="copy-box"><code>=REDOND.MAS((0.9604*A1)/((A1-1)*0.0025+0.9604); 0)</code><br><span style="font-size:.82rem;color:var(--muted);">Donde <code>A1</code> contiene el total de trabajadores <code>N</code> (solo para centros con N &gt; 50; de 16 a 50 trabajadores aplica el 100 % sin muestreo).</span></div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;">
+        <a href="/test-nom-035/" class="btn btn-primary">Aplicar test NOM-035 ahora →</a>
+        <a href="/app/?view=grupos&inst=nom035" class="btn">Crear enlace anónimo para mi empresa</a>
+      </div>
+    </div>
+  </main>
+  <footer class="bvc-ftr">
+  <div class="bvc-ftr-in">
+    <div class="bvc-ftr-grid">
+      <div class="bvc-ftr-about">
+        <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio">
+          <span class="bvc-brand-p">BIVEC
+          <span class="bvc-brand-a">Open Lab</span></span></a>
+        <p>Proyecto independiente de psicometría abierta y gratuita en español, basado en instrumentos de dominio público y revisión por pares internacional.</p>
+        <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Tests validados</p>
+        <a href="/evaluacion/">Catálogo de 6 instrumentos</a>
+        <a href="/big-five/">Big Five (IPIP-NEO-120)</a>
+        <a href="/phq-gad/">PHQ-9 y GAD-7</a>
+        <a href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
+        <a href="/burnout-laboral/">Burnout Laboral (CBI-19)</a>
+      <a href="/nom-035/">NOM-035 México (STPS)</a>
+      <a href="/riesgo-psicosocial-ecuador/">Riesgo Psicosocial Ecuador (MDT-58)</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Tesis y herramientas</p>
+        <a href="/tesis/">Guía y matriz para tesis</a>
+        <a href="/herramientas/">17 calculadoras APA 7</a>
+        <a href="/instituciones/#planes">Planes y capacidades</a>
+        <a href="/colaborar/">Auditar mi Excel</a>
+        <a href="/app/" rel="nofollow">Mi cuenta</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Proyecto y ética</p>
+        <a href="/nosotros/">Acerca del proyecto</a>
+        <a href="/impacto/">Transparencia y estado</a>
+        <a href="/privacidad/">Privacidad y anonimato</a>
+        <a href="/terminos/">Términos y reembolsos</a>
+        <a href="/v/">Verificar constancia (QR)</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Desarrolladores e IA</p>
+        <a href="/developers/">Portal API, MCP y PyPI</a>
+        <a href="/en/datasets/">Datasets abiertos (EN)</a>
+        <a href="/llms.txt">Índice técnico (llms.txt)</a>
+        <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer">GitHub (código MIT) ↗</a>
+        <a href="https://huggingface.co/bivec-open-lab" target="_blank" rel="noopener noreferrer">Hugging Face / Zenodo ↗</a>
+      </div>
+    </div>
+    <div class="bvc-ftr-bot">
+      <span>© 2026 BIVEC Open Lab · Proyecto independiente de ciencia abierta</span>
+      <span>Anónimo por diseño · Fuentes primarias citadas · Licencias abiertas CC BY / MIT</span>
+    </div>
+  </div>
+</footer>
+  <script src="/shared/bivec-chrome.js?v=20261224v17" defer></script>
+  <script src="/shared/nom035-engine.js?v=20261224v17"></script>
+  <script>
+  (function () {
+    function upd() {
+      var N = Math.max(1, Math.floor(Number(document.getElementById("inpN").value) || 1));
+      var r = window.BivecNOM035.calcSampleSize(N);
+      var pec = window.BivecNOM035.calcPecInterviews(N);
+      document.getElementById("outGuide").textContent = r.guide === "g1" ? "Solo Guía I (ATS)" : (r.guide === "g2" ? "Guía I + Guía II" : "Guía I + Guía III");
+      document.getElementById("outSample").textContent = r.n + " trab.";
+      document.getElementById("outPec").textContent = pec + " trab.";
+      var txt = r.guide === "g3"
+        ? "Para un centro de trabajo con N = " + N + " trabajadores, se aplicó la Guía de Referencia III de la NOM-035-STPS-2018 (72 reactivos, 5 categorías y 10 dominios) sobre una muestra mínima representativa de n = " + r.n + " trabajadores calculada mediante la Ecuación 1 del numeral 7.2 (valor exacto = " + r.exact + ", redondeado hacia arriba al entero inmediato superior con 95 % de confianza y 5 % de margen de error)."
+        : (r.guide === "g2"
+            ? "Para un centro de trabajo con N = " + N + " trabajadores (rango de 16 a 50), conforme al numeral 7.1 inciso a) de la NOM-035-STPS-2018 se aplicó de forma censal (100 %) la Guía de Referencia II (46 reactivos, 4 categorías y 8 dominios) a los " + N + " trabajadores."
+            : "Para un centro de trabajo con N = " + N + " trabajadores (rango de 1 a 15), la NOM-035-STPS-2018 exige únicamente Política de Prevención (Guía IV), Buzón de Quejas y Guía de Referencia I (ATS); no resulta obligatoria la aplicación de las Guías II ni III.");
+      document.getElementById("copyTxt").textContent = txt;
+    }
+    document.getElementById("inpN").addEventListener("input", upd);
+    document.getElementById("btnCopyTxt").addEventListener("click", function () {
+      navigator.clipboard.writeText(document.getElementById("copyTxt").textContent);
+      this.textContent = "Texto copiado ✓";
+      var self = this; setTimeout(function () { self.textContent = "Copiar texto para Numeral 7.7(d)"; }, 2000);
+    });
+    upd();
+  })();
+  </script>
+</body>
+</html>

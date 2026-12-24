@@ -1,13 +1,21 @@
 /* ==========================================================================
- * BIVEC Open Lab · Generador Oficial de Informes Word (.docx) y Excel (.xlsx)
- * Suites Psicosociales: NOM-035-STPS-2018 (México) y MDT-58 (Ecuador · 2026)
- * 100 % local en navegador (0 dependencias externas, ECMA-376 estricto).
+ * BIVEC Open Lab · Generador Editorial de Informes Word (.docx) y Excel (.xlsx) v2.0
+ * Suites Psicosociales Oficiales:
+ *   1) México: NOM-035-STPS-2018 (DOF 23/10/2018 · Numeral 7.7 · 8.4/8.5 · Guía I · Guía IV)
+ *   2) Ecuador: MDT-58 Vigente 2026 (D.E. 255 · MDT-2024-196 · MDT-2025-102/186 · SISAT 00004-2026 · LOPDP)
+ * - 100 % local en navegador (0 dependencias externas, ECMA-376 estricto)
+ * - Gráficos 300 DPI Canvas PNG embebidos dentro del .docx
+ * - Excel nativo (.xlsx) con <cols>, fórmulas reales SIN macros VBA (Mac & Windows) y matriz cruda SPSS
+ * - Supresión primaria + secundaria anti-sustracción (n < 5) + Anexo criptográfico /v/
  * ========================================================================== */
 (function (root, factory) {
-  if (typeof module === "object" && module.exports) module.exports = factory();
-  else root.BivecPsicoReports = factory();
-})(typeof self !== "undefined" ? self : this, function () {
+  if (typeof module === "object" && module.exports) module.exports = factory(root);
+  else root.BivecPsicoReports = factory(root);
+})(typeof globalThis !== "undefined" ? globalThis : (typeof self !== "undefined" ? self : this), function (root) {
   "use strict";
+
+  var BRAND_HEX = "142B47";
+  var TEAL_HEX = "0F766E";
 
   // -------------------------------------------------------------------------
   // 1. Minimal Store-Mode ZIP + CRC32 (ECMA-376 OpenXML compatible)
@@ -41,27 +49,16 @@
       var crc = crc32(dt);
       var lh = new Uint8Array(30 + nm.length);
       var dv = new DataView(lh.buffer);
-      dv.setUint32(0, 0x04034b50, true);
-      dv.setUint16(4, 20, true);
-      dv.setUint16(8, 0, true);
-      dv.setUint32(14, crc, true);
-      dv.setUint32(18, dt.length, true);
-      dv.setUint32(22, dt.length, true);
-      dv.setUint16(26, nm.length, true);
-      lh.set(nm, 30);
+      dv.setUint32(0, 0x04034b50, true); dv.setUint16(4, 20, true); dv.setUint16(8, 0, true);
+      dv.setUint32(14, crc, true); dv.setUint32(18, dt.length, true); dv.setUint32(22, dt.length, true);
+      dv.setUint16(26, nm.length, true); lh.set(nm, 30);
       locals.push(lh, dt);
 
       var ch = new Uint8Array(46 + nm.length);
       var cdv = new DataView(ch.buffer);
-      cdv.setUint32(0, 0x02014b50, true);
-      cdv.setUint16(4, 20, true);
-      cdv.setUint16(6, 20, true);
-      cdv.setUint32(16, crc, true);
-      cdv.setUint32(20, dt.length, true);
-      cdv.setUint32(24, dt.length, true);
-      cdv.setUint16(28, nm.length, true);
-      cdv.setUint32(42, off, true);
-      ch.set(nm, 46);
+      cdv.setUint32(0, 0x02014b50, true); cdv.setUint16(4, 20, true); cdv.setUint16(6, 20, true);
+      cdv.setUint32(16, crc, true); cdv.setUint32(20, dt.length, true); cdv.setUint32(24, dt.length, true);
+      cdv.setUint16(28, nm.length, true); cdv.setUint32(42, off, true); ch.set(nm, 46);
       centrals.push(ch);
       off += lh.length + dt.length;
     });
@@ -69,10 +66,8 @@
     var eocd = new Uint8Array(22);
     var edv = new DataView(eocd.buffer);
     edv.setUint32(0, 0x06054b50, true);
-    edv.setUint16(8, entries.length, true);
-    edv.setUint16(10, entries.length, true);
-    edv.setUint32(12, cSize, true);
-    edv.setUint32(16, off, true);
+    edv.setUint16(8, entries.length, true); edv.setUint16(10, entries.length, true);
+    edv.setUint32(12, cSize, true); edv.setUint32(16, off, true);
     var out = new Uint8Array(off + cSize + 22);
     var pos = 0;
     locals.concat(centrals, [eocd]).forEach(function (part) { out.set(part, pos); pos += part.length; });
@@ -91,11 +86,13 @@
   }
 
   function todayES() {
-    try {
-      return new Date().toLocaleDateString("es-ES", { year: "numeric", month: "long", day: "numeric" });
-    } catch (e) {
-      return new Date().toISOString().slice(0, 10);
-    }
+    try { return new Date().toLocaleDateString("es-ES", { year: "numeric", month: "long", day: "numeric" }); }
+    catch (e) { return new Date().toISOString().slice(0, 10); }
+  }
+
+  function cleanVal(v, fallback) {
+    var s = String(v == null ? "" : v).trim();
+    return s || fallback;
   }
 
   function triggerDownload(bytes, filename, mime) {
@@ -107,16 +104,56 @@
     }
     var url = URL.createObjectURL(blob);
     var a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
     return bytes;
   }
 
   // -------------------------------------------------------------------------
-  // 2. Strict ECMA-376 OpenXML .docx Helpers
+  // 2. 300 DPI Canvas PNG Chart Generators (Browser-only, gracefully null in Node)
+  // -------------------------------------------------------------------------
+  function canvasToPngBytes(cv) {
+    var b64 = cv.toDataURL("image/png").split(",")[1];
+    var bin = atob(b64);
+    var arr = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return arr;
+  }
+
+  function renderHorizBarsPng(title, items) {
+    // items: [{ label, value, max, color, badge }]
+    if (typeof document === "undefined" || !items || !items.length) return null;
+    try {
+      var W = 1480, rowH = 68, padL = 470, padR = 250, padT = 76, padB = 46;
+      var H = padT + items.length * rowH + padB;
+      var cv = document.createElement("canvas");
+      cv.width = W; cv.height = H;
+      var g = cv.getContext("2d");
+      if (!g) return null;
+      g.fillStyle = "#FFFFFF"; g.fillRect(0, 0, W, H);
+      g.fillStyle = "#142B47"; g.font = "700 26px Arial, sans-serif"; g.textAlign = "left";
+      g.fillText(title, 36, 44);
+      var cw = W - padL - padR;
+      items.forEach(function (it, idx) {
+        var y = padT + idx * rowH + 8;
+        g.fillStyle = "#0F172A"; g.font = "600 20px Arial, sans-serif"; g.textAlign = "right";
+        var lbl = String(it.label || "");
+        if (lbl.length > 36) lbl = lbl.slice(0, 35) + "…";
+        g.fillText(lbl, padL - 20, y + 28);
+        g.fillStyle = "#F1F5F9"; g.fillRect(padL, y, cw, 38);
+        var ratio = Math.max(0.02, Math.min(1, (Number(it.value) || 0) / (Number(it.max) || 1)));
+        g.fillStyle = it.color || "#142B47";
+        g.fillRect(padL, y, Math.max(6, ratio * cw), 38);
+        g.fillStyle = "#0F172A"; g.font = "700 19px Arial, sans-serif"; g.textAlign = "left";
+        g.fillText(it.badge || String(it.value), padL + cw + 14, y + 27);
+      });
+      return { bytes: canvasToPngBytes(cv), w: W, h: H };
+    } catch (e) { return null; }
+  }
+
+  // -------------------------------------------------------------------------
+  // 3. Strict ECMA-376 OpenXML .docx Helpers (with DrawingML PNG Support)
   // -------------------------------------------------------------------------
   function pXml(text, opts) {
     opts = opts || {};
@@ -125,8 +162,8 @@
     var sb = opts.before != null ? opts.before : 40;
     var sa = opts.after != null ? opts.after : 80;
     var pBdr = opts.leftAccent
-      ? '<w:pBdr><w:left w:val="single" w:sz="18" w:space="8" w:color="' + (opts.accentColor || "0F766E") + '"/></w:pBdr>'
-      : (opts.topRule ? '<w:pBdr><w:top w:val="single" w:sz="12" w:space="6" w:color="111827"/></w:pBdr>' : "");
+      ? '<w:pBdr><w:left w:val="single" w:sz="18" w:space="8" w:color="' + (opts.accentColor || TEAL_HEX) + '"/></w:pBdr>'
+      : (opts.topRule ? '<w:pBdr><w:top w:val="single" w:sz="12" w:space="6" w:color="' + BRAND_HEX + '"/></w:pBdr>' : "");
     var shd = opts.shade ? '<w:shd w:val="clear" w:color="auto" w:fill="' + opts.shade + '"/>' : "";
     var jc = opts.align ? '<w:jc w:val="' + opts.align + '"/>' : "";
     var font = opts.serif ? "Georgia" : "Calibri";
@@ -138,8 +175,23 @@
       + pb + '<w:r>' + rPr + '<w:t xml:space="preserve">' + xEsc(text) + '</w:t></w:r></w:p>';
   }
 
-  function h2Xml(text) {
-    return pXml(text, { bold: true, size: 24, color: "0F2744", before: 200, after: 80, leftAccent: true, accentColor: "0F766E" });
+  function h2Xml(text, pageBreak) {
+    return pXml(text, { bold: true, size: 24, color: BRAND_HEX, before: 200, after: 80, leftAccent: true, accentColor: TEAL_HEX, pageBreak: !!pageBreak });
+  }
+
+  function imgXml(relId, cxEmu, cyEmu, alt, idNum) {
+    var picId = idNum + 100;
+    return '<w:p><w:pPr><w:spacing w:before="80" w:after="120"/><w:jc w:val="center"/></w:pPr><w:r><w:drawing>'
+      + '<wp:inline distT="0" distB="0" distL="0" distR="0">'
+      + '<wp:extent cx="' + cxEmu + '" cy="' + cyEmu + '"/>'
+      + '<wp:effectExtent l="0" t="0" r="0" b="0"/>'
+      + '<wp:docPr id="' + idNum + '" name="GraficoBIVEC' + idNum + '" descr="' + xEsc(alt) + '"/>'
+      + '<wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>'
+      + '<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+      + '<pic:pic><pic:nvPicPr><pic:cNvPr id="' + picId + '" name="img' + idNum + '.png"/><pic:cNvPicPr/></pic:nvPicPr>'
+      + '<pic:blipFill><a:blip r:embed="' + relId + '"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>'
+      + '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + cxEmu + '" cy="' + cyEmu + '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>'
+      + '</pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>';
   }
 
   function tblXml(headers, rows, colWidths) {
@@ -148,9 +200,9 @@
     var grid = "<w:tblGrid>" + widths.map(function (w) { return '<w:gridCol w:w="' + w + '"/>'; }).join("") + "</w:tblGrid>";
     var tblPr = '<w:tblPr><w:tblW w:w="' + totalW + '" w:type="dxa"/>'
       + '<w:tblBorders>'
-      + '<w:top w:val="single" w:sz="8" w:space="0" w:color="0F2744"/>'
+      + '<w:top w:val="single" w:sz="8" w:space="0" w:color="' + BRAND_HEX + '"/>'
       + '<w:left w:val="none"/>'
-      + '<w:bottom w:val="single" w:sz="8" w:space="0" w:color="0F2744"/>'
+      + '<w:bottom w:val="single" w:sz="8" w:space="0" w:color="' + BRAND_HEX + '"/>'
       + '<w:right w:val="none"/>'
       + '<w:insideH w:val="single" w:sz="4" w:space="0" w:color="CBD5E1"/>'
       + '<w:insideV w:val="none"/>'
@@ -160,9 +212,12 @@
 
     function mkCell(txt, w, opts) {
       opts = opts || {};
-      var shdXml = opts.fill ? '<w:shd w:val="clear" w:color="auto" w:fill="' + opts.fill + '"/>' : "";
+      var spanXml = opts.span && opts.span > 1 ? '<w:gridSpan w:val="' + opts.span + '"/>' : "";
+      var shdXml = opts.diagHatch
+        ? '<w:shd w:val="diagStripe" w:color="CBD5E1" w:fill="F8FAFC"/>'
+        : (opts.fill ? '<w:shd w:val="clear" w:color="auto" w:fill="' + opts.fill + '"/>' : "");
       var jc = opts.align ? '<w:jc w:val="' + opts.align + '"/>' : "";
-      return '<w:tc><w:tcPr><w:tcW w:w="' + w + '" w:type="dxa"/>' + shdXml + '</w:tcPr>'
+      return '<w:tc><w:tcPr><w:tcW w:w="' + w + '" w:type="dxa"/>' + spanXml + shdXml + '</w:tcPr>'
         + '<w:p><w:pPr><w:spacing w:before="20" w:after="20"/>' + jc + '</w:pPr><w:r>'
         + '<w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>'
         + (opts.bold ? "<w:b/>" : "") + (opts.italic ? "<w:i/>" : "")
@@ -172,48 +227,84 @@
 
     var trs = [];
     trs.push("<w:tr><w:trPr><w:tblHeader/></w:trPr>" + headers.map(function (h, i) {
-      return mkCell(h, widths[i], { bold: true, fill: "F1F5F9", color: "0F2744", sz: 18 });
+      return mkCell(h, widths[i], { bold: true, fill: "F1F5F9", color: BRAND_HEX, sz: 18 });
     }).join("") + "</w:tr>");
 
     rows.forEach(function (r) {
-      trs.push("<w:tr>" + r.map(function (val, i) {
-        var isObj = val && typeof val === "object";
-        return mkCell(isObj ? val.t : val, widths[i], isObj ? val : {});
-      }).join("") + "</w:tr>");
+      if (r && r._suppressedRow) {
+        var spanW = widths.slice(1).reduce(function (a, b) { return a + b; }, 0);
+        trs.push("<w:tr>"
+          + mkCell(r.name, widths[0], { color: "334155" })
+          + mkCell(r.maskText, spanW, { span: headers.length - 1, diagHatch: true, italic: true, color: "475569", align: "center", sz: 16 })
+          + "</w:tr>");
+      } else {
+        trs.push("<w:tr>" + r.map(function (val, i) {
+          var isObj = val && typeof val === "object";
+          return mkCell(isObj ? val.t : val, widths[i], isObj ? val : {});
+        }).join("") + "</w:tr>");
+      }
     });
     return "<w:tbl>" + tblPr + grid + trs.join("") + "</w:tbl>";
   }
 
-  function packageDocx(parts, title) {
+  function packageDocx(parts, title, mediaList) {
+    mediaList = mediaList || [];
     var nowIso = new Date().toISOString().slice(0, 10) + "T12:00:00Z";
     var docXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
-      + '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'
+      + '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" '
+      + 'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" '
+      + 'xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" '
+      + 'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" '
+      + 'xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>'
       + parts.join("")
       + '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr>'
       + '</w:body></w:document>';
     var ct = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
       + '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
-      + '<Default Extension="xml" ContentType="application/xml"/>'
+      + '<Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/>'
       + '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
       + '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>';
     var rootRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
       + '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>'
-      + '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>';
-    var docRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"></Relationships>';
+      + '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>';
+    var docRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+      + mediaList.map(function (m) {
+          return '<Relationship Id="' + m.relId + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="' + m.relTarget + '"/>';
+        }).join("") + '</Relationships>';
     var core = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">'
       + '<dc:title>' + xEsc(title) + '</dc:title><dc:creator>BIVEC Open Lab</dc:creator>'
       + '<dcterms:created xsi:type="dcterms:W3CDTF">' + nowIso + '</dcterms:created></cp:coreProperties>';
-    return buildZip([
+    var entries = [
       { name: "[Content_Types].xml", content: ct },
       { name: "_rels/.rels", content: rootRels },
       { name: "word/document.xml", content: docXml },
       { name: "word/_rels/document.xml.rels", content: docRels },
       { name: "docProps/core.xml", content: core }
-    ]);
+    ];
+    mediaList.forEach(function (m) { entries.push({ name: "word/" + m.relTarget, content: m.bytes }); });
+    return buildZip(entries);
+  }
+
+  function appendAuditBlock(parts, audit) {
+    if (!audit || !audit.studyCode) return;
+    parts.push(h2Xml("Anexo de Trazabilidad Criptográfica de Campo (0 PII · somosbivec.com/v/)", true));
+    parts.push(tblXml(
+      ["Indicador criptográfico", "Registro verificado"],
+      [
+        ["Código de estudio BIVEC", audit.studyCode],
+        ["Sello ECDSA P-256", audit.verifySeal || "Disponible en /v/"],
+        ["Protocolos recibidos / válidos", String(audit.totalN || 0) + " recibidos / " + String(audit.validN || 0) + " válidos"],
+        ["Ventana temporal UTC", (audit.firstUtc || "-") + " a " + (audit.lastUtc || "-")],
+        ["Enlace público de verificación", audit.verifyUrl || ("https://somosbivec.com/v/?c=" + audit.studyCode)]
+      ],
+      [3400, 5960]
+    ));
+    parts.push(pXml("Qué SÍ acredita esta constancia: (1) el registro de protocolos anónimos (0 PII) durante la ventana temporal UTC indicada, anclado externamente (OpenTimestamps) contra edición retroactiva; (2) integridad de la matriz agregada mediante firma ECDSA P-256; y (3) aplicación de supresión primaria y secundaria por área (n < 5).", { size: 17, color: "334155", before: 80, after: 40 }));
+    parts.push(pXml("Qué NO sustituye (alcance legal honesto): Esta constancia constituye evidencia técnica de integridad del trabajo de campo anónimo; NO es una certificación gubernamental de la STPS (México) ni del Ministerio del Trabajo (Ecuador), y no sustituye la revisión/firma del responsable técnico, el registro anual en el SUT ni la ejecución del Programa de Intervención o Protocolo MDT-2025-102.", { size: 17, italic: true, color: "475569", before: 20, after: 80 }));
   }
 
   // -------------------------------------------------------------------------
-  // 3. Pure Client-Side Native OpenXML .xlsx Builder (Zero External Deps)
+  // 4. Native OpenXML .xlsx Builder (with <cols> widths + REAL Excel Formulas!)
   // -------------------------------------------------------------------------
   function colLetter(idx) {
     var s = "", n = idx + 1;
@@ -226,9 +317,8 @@
   }
 
   function buildXlsx(sheets) {
-    // sheets: [{ name: "Resumen", rows: [[...], [...]] }]
-    var wbSheets = [];
-    var wbRels = [];
+    // Each cell can be string, number, or { f: "SUM(B2:B5)", v: 0 } for live Excel formulas!
+    var wbSheets = [], wbRels = [];
     var ctOverrides = [
       '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>',
       '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'
@@ -242,11 +332,21 @@
       wbRels.push('<Relationship Id="rId' + sId + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + sId + '.xml"/>');
       ctOverrides.push('<Override PartName="/xl/worksheets/sheet' + sId + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>');
 
+      var colsXml = "";
+      if (sh.colWidths && sh.colWidths.length) {
+        colsXml = "<cols>" + sh.colWidths.map(function (w, ci) {
+          return '<col min="' + (ci + 1) + '" max="' + (ci + 1) + '" width="' + w + '" customWidth="1"/>';
+        }).join("") + "</cols>";
+      }
+
       var rowXmls = (sh.rows || []).map(function (row, rIdx) {
         var rNum = rIdx + 1;
         var cells = row.map(function (val, cIdx) {
           var ref = colLetter(cIdx) + rNum;
-          var styleAttr = rIdx === 0 ? ' s="1"' : "";
+          var styleAttr = rIdx === 0 ? ' s="1"' : ' s="2"';
+          if (val && typeof val === "object" && val.f) {
+            return '<c r="' + ref + '"' + styleAttr + '><f>' + xEsc(val.f) + '</f>' + (val.v != null ? '<v>' + xEsc(val.v) + '</v>' : '') + '</c>';
+          }
           if (typeof val === "number" && isFinite(val)) {
             return '<c r="' + ref + '"' + styleAttr + '><v>' + val + '</v></c>';
           }
@@ -256,36 +356,30 @@
       }).join("");
 
       var sheetXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
-        + '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'
-        + rowXmls + '</sheetData></worksheet>';
+        + '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+        + colsXml + '<sheetData>' + rowXmls + '</sheetData></worksheet>';
       entries.push({ name: "xl/worksheets/sheet" + sId + ".xml", content: sheetXml });
     });
 
     wbRels.push('<Relationship Id="rId' + (sheets.length + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>');
-
     var stylesXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
       + '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
-      + '<fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FF0F2744"/><name val="Calibri"/></font></fonts>'
+      + '<fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FF142B47"/><name val="Calibri"/></font></fonts>'
       + '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF1F5F9"/></patternFill></fill></fills>'
       + '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>'
       + '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
-      + '<cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs>'
-      + '</styleSheet>';
+      + '<cellXfs count="3">'
+      + '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'
+      + '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/>'
+      + '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf>'
+      + '</cellXfs></styleSheet>';
 
     var wbXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
       + '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
       + '<sheets>' + wbSheets.join("") + '</sheets></workbook>';
-
-    var wbRelsXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
-      + wbRels.join("") + '</Relationships>';
-
-    var rootRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
-      + '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>';
-
-    var ctXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
-      + '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
-      + '<Default Extension="xml" ContentType="application/xml"/>'
-      + ctOverrides.join("") + '</Types>';
+    var wbRelsXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + wbRels.join("") + '</Relationships>';
+    var rootRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>';
+    var ctXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>' + ctOverrides.join("") + '</Types>';
 
     entries.unshift(
       { name: "[Content_Types].xml", content: ctXml },
@@ -298,58 +392,86 @@
   }
 
   // -------------------------------------------------------------------------
-  // 4. NOM-035-STPS-2018 (México) — Informe Oficial Numeral 7.7 (.docx) + .xlsx
+  // 5. NOM-035-STPS-2018 (México) — Numeral 7.7 (.docx), Guía I (.docx), Guía IV Política (.docx), Excel (.xlsx)
   // -------------------------------------------------------------------------
   function buildNom035Numeral77Docx(opts) {
     opts = opts || {};
     var org = opts.org || {};
-    var res = opts.result; // individual or group result from BivecNOM035
+    var res = opts.result;
     var isGroup = !!(res && res.n != null && res.cFinalMean != null);
     var guide = (res && res.guide) || opts.guide || "g2";
     var dateStr = opts.dateStr || todayES();
-    var parts = [];
+    var parts = [], media = [];
+
+    if (opts.isDemo) {
+      parts.push(pXml("EJEMPLO ILUSTRATIVO CON DATOS SIMULADOS · NO USAR COMO INFORME REAL ANTE STPS", { bold: true, size: 17, color: "991B1B", shade: "FEE2E2", align: "center", before: 0, after: 100 }));
+    }
 
     parts.push(pXml("BIVEC OPEN LAB · INFORME DE RESULTADOS NOM-035-STPS-2018 (NUMERAL 7.7)", { bold: true, size: 16, color: "475569", topRule: true, before: 0, after: 40 }));
-    parts.push(pXml("Informe de Identificación y Análisis de Factores de Riesgo Psicosocial", { bold: true, serif: true, size: 30, color: "0F2744", before: 20, after: 40 }));
-    parts.push(pXml("Instrumento aplicado: " + (res.title || ("Guía de Referencia " + guide.toUpperCase())) + " | Fecha de emisión: " + dateStr, { size: 18, color: "475569", before: 0, after: 120 }));
+    parts.push(pXml("Informe de Identificación y Análisis de Factores de Riesgo Psicosocial", { bold: true, serif: true, size: 30, color: BRAND_HEX, before: 20, after: 40 }));
+    parts.push(pXml("Instrumento: " + (res.title || ("Guía " + guide.toUpperCase())) + " | Fecha de emisión: " + dateStr + " | Vigencia legal: 2 años (Numeral 7.9)", { size: 18, color: "475569", before: 0, after: 120 }));
 
     // a) Datos del centro de trabajo
+    var popN = Number(org.totalWorkers) || (isGroup ? res.n : 1);
+    var evalN = isGroup ? res.n : 1;
+    var reqSample = (root.BivecNOM035 && root.BivecNOM035.calcSampleSize) ? root.BivecNOM035.calcSampleSize(popN) : { n: popN };
+    var pecN = (root.BivecNOM035 && root.BivecNOM035.calcPecInterviews) ? root.BivecNOM035.calcPecInterviews(popN) : 1;
+
     parts.push(h2Xml("a) Datos del centro de trabajo"));
     parts.push(tblXml(
       ["Campo obligatorio (Numeral 7.7)", "Información registrada"],
       [
-        ["Nombre, denominación o razón social", org.name || "[Completar razón social del centro de trabajo]"],
-        ["Domicilio", org.address || "[Completar domicilio completo]"],
-        ["Actividad principal", org.activity || "[Completar giro o actividad económica principal]"],
-        ["Total de trabajadores (N) / Muestra evaluada (n)", (org.totalWorkers || (isGroup ? res.n : 1)) + " / " + (isGroup ? res.n : 1)]
+        ["Nombre, denominación o razón social", cleanVal(org.name, "Por consignar antes de firma")],
+        ["RFC (opcional en archivo interno)", cleanVal(org.rfc, "Opcional")],
+        ["Domicilio del centro de trabajo", cleanVal(org.address, "Por consignar antes de firma")],
+        ["Actividad económica principal", cleanVal(org.activity, "Por consignar antes de firma")],
+        ["Plantilla total (N) / Muestra Ecuación 1 / Evaluados (n)", popN + " trab. / Mínimo exigido: " + reqSample.n + " / Evaluados: " + evalN + " (" + fmtNum((evalN / Math.max(1, popN)) * 100, 1) + " %)"],
+        ["Referencia de entrevistas en inspección STPS (PEC Cap. 10 Tabla 1)", pecN + " trabajador(es) entrevistables aleatoriamente"]
       ],
-      [3600, 5760]
+      [3800, 5560]
     ));
 
-    // b) Objetivo
     parts.push(h2Xml("b) Objetivo"));
-    parts.push(pXml("Identificar y analizar los factores de riesgo psicosocial" + (guide === "g3" ? " y evaluar el entorno organizacional" : "") + " en el centro de trabajo conforme a la Norma Oficial Mexicana NOM-035-STPS-2018 (DOF, 23 de octubre de 2018), a fin de determinar el nivel de riesgo por categoría y dominio y establecer el Programa de Intervención correspondiente."));
+    parts.push(pXml("Identificar y analizar los factores de riesgo psicosocial" + (guide === "g3" ? " y evaluar el entorno organizacional" : "") + " en el centro de trabajo conforme a la NOM-035-STPS-2018 (DOF, 23 de octubre de 2018), determinando niveles de riesgo por calificación final, categoría, dominio y área para fundamentar el Programa de Intervención (Capítulo 8)."));
 
-    // c) Principales actividades realizadas en el centro de trabajo
     parts.push(h2Xml("c) Principales actividades realizadas en el centro de trabajo"));
-    parts.push(pXml(org.activitiesDesc || "Operaciones administrativas, técnicas, comerciales y de soporte conforme al giro declarado del centro de trabajo. (Editar este párrafo para describir los procesos operativos específicos antes de archivar en la carpeta STPS)."));
+    parts.push(pXml(cleanVal(org.activitiesDesc, "Actividades operativas, administrativas, técnicas y de atención conforme al giro económico declarado por el centro de trabajo.")));
 
-    // d) Método utilizado
-    parts.push(h2Xml("d) Método utilizado (Numeral 7.4 y 7.5)"));
-    var sampleNote = guide === "g3"
-      ? "Para centros de trabajo de más de 50 trabajadores se aplica la Guía de Referencia III (72 reactivos, 5 categorías y 10 dominios) con cálculo determinista oficial DOF y muestra representativa verificada con la Ecuación 1 (numeral 7.2, 95 % de confianza y 5 % de margen de error)."
-      : "Para centros de trabajo de 16 a 50 trabajadores se aplica la Guía de Referencia II (46 reactivos, 4 categorías y 8 dominios) a la totalidad de los trabajadores conforme al numeral 7.1 inciso a) y las tablas oficiales de calificación del DOF.";
-    parts.push(pXml(sampleNote + " La captura se realizó en modalidad anónima (0 PII) con blindaje estadístico de confidencialidad (supresión de áreas con n < 5) y motor determinista auditable de BIVEC Open Lab (somosbivec.com/nom-035/)."));
+    parts.push(h2Xml("d) Método utilizado (Numerales 7.2, 7.4 y 7.5)"));
+    var sampleTxt = guide === "g3"
+      ? "Aplicación de la Guía de Referencia III (72 reactivos, 5 categorías y 10 dominios) con verificación muestral mediante Ecuación 1 (numeral 7.2: N = " + popN + " → muestra mínima n = " + reqSample.n + ", 95 % confianza y 5 % margen de error)."
+      : "Aplicación censal (100 % de la plantilla) de la Guía de Referencia II (46 reactivos, 4 categorías y 8 dominios) conforme al numeral 7.1 inciso a).";
+    parts.push(pXml(sampleTxt + " Calificación determinista oficial DOF (inversión exacta de reactivos positivos/negativos y filtros condicionales de atención a clientes y jefatura), captura anónima (0 PII) y protección estadística por área (supresión primaria y secundaria anti-sustracción para n < 5)."));
+    if (isGroup && res.flaggedCount != null) {
+      parts.push(pXml("Control de calidad de respuestas (LongString / IRV): " + (res.n - res.flaggedCount) + " protocolos sin alertas de respuesta uniforme; " + res.flaggedCount + " marcado(s) para revisión técnica.", { size: 17, color: "475569" }));
+    }
 
-    // e) Resultados obtenidos
     parts.push(h2Xml("e) Resultados obtenidos"));
     var cFinalVal = isGroup ? res.cFinalMean : res.cFinal;
-    parts.push(pXml("Calificación final del cuestionario (C_final): " + fmtNum(cFinalVal, isGroup ? 2 : 0) + " puntos — Nivel de riesgo: " + (res.levelLabel || "").toUpperCase(), { bold: true, size: 22, color: "0F2744", shade: "F8FAFC", before: 60, after: 100 }));
+    parts.push(pXml("Calificación final del cuestionario (C_final): " + fmtNum(cFinalVal, isGroup ? 2 : 0) + " puntos — Nivel de riesgo: " + (res.levelLabel || "").toUpperCase(), { bold: true, size: 22, color: BRAND_HEX, shade: "F8FAFC", before: 60, after: 100 }));
+
+    // Embed 300 DPI Domain Chart if in browser
+    if (res.domains && res.domains.length) {
+      var chartPng = renderHorizBarsPng("NOM-035-STPS-2018 · Riesgo por Dominio", res.domains.map(function (d) {
+        return {
+          label: d.name,
+          value: isGroup ? d.mean : d.score,
+          max: d.max || 40,
+          color: d.color || "#142B47",
+          badge: fmtNum(isGroup ? d.mean : d.score, isGroup ? 1 : 0) + " · " + d.levelLabel
+        };
+      }));
+      if (chartPng) {
+        media.push({ relId: "rId10", relTarget: "media/chart_nom035.png", bytes: chartPng.bytes });
+        var cx = 5600000, cy = Math.round(cx * (chartPng.h / chartPng.w));
+        parts.push(imgXml("rId10", cx, cy, "Gráfico de dominios NOM-035-STPS-2018", 1));
+      }
+    }
 
     if (res.categories && res.categories.length) {
       parts.push(pXml("Resultados por Categoría", { bold: true, size: 20, before: 80, after: 40 }));
       parts.push(tblXml(
-        isGroup ? ["Categoría NOM-035", "Promedio", "Nivel de riesgo", "% en Alto / Muy alto"] : ["Categoría NOM-035", "Puntaje", "Nivel de riesgo"],
+        isGroup ? ["Categoría NOM-035", "Promedio", "Nivel de riesgo", "% Alto / Muy alto"] : ["Categoría NOM-035", "Puntaje", "Nivel de riesgo"],
         res.categories.map(function (c) {
           return isGroup
             ? [c.name, { t: fmtNum(c.mean, 2), align: "right" }, { t: c.levelLabel, bold: true }, { t: fmtNum(c.highRiskPct, 1) + " %", align: "right" }]
@@ -362,7 +484,7 @@
     if (res.domains && res.domains.length) {
       parts.push(pXml("Resultados por Dominio", { bold: true, size: 20, before: 120, after: 40 }));
       parts.push(tblXml(
-        isGroup ? ["Dominio NOM-035", "Promedio", "Nivel de riesgo", "% en Alto / Muy alto"] : ["Dominio NOM-035", "Puntaje", "Nivel de riesgo"],
+        isGroup ? ["Dominio NOM-035", "Promedio", "Nivel de riesgo", "% Alto / Muy alto"] : ["Dominio NOM-035", "Puntaje", "Nivel de riesgo"],
         res.domains.map(function (d) {
           return isGroup
             ? [d.name, { t: fmtNum(d.mean, 2), align: "right" }, { t: d.levelLabel, bold: true }, { t: fmtNum(d.highRiskPct, 1) + " %", align: "right" }]
@@ -373,12 +495,12 @@
     }
 
     if (isGroup && res.areas && res.areas.length) {
-      parts.push(pXml("Desglose por Área (blindaje de confidencialidad n >= 5)", { bold: true, size: 20, before: 120, after: 40 }));
+      parts.push(pXml("Desglose por Área (confidencialidad n >= 5 y supresión anti-sustracción)", { bold: true, size: 20, before: 120, after: 40 }));
       parts.push(tblXml(
         ["Área / Departamento", "n", "Promedio C_final", "Nivel", "% Alto / Muy alto"],
         res.areas.map(function (a) {
           if (a.suppressed) {
-            return [a.area, { t: String(a.n), align: "right" }, { t: "Suprimido (n < 5)", italic: true, color: "64748B" }, "-", "-"];
+            return { _suppressedRow: true, name: a.area, maskText: a.note || "Protegido por confidencialidad (n < 5)" };
           }
           return [a.area, { t: String(a.n), align: "right" }, { t: fmtNum(a.mean, 2), align: "right" }, { t: a.levelLabel, bold: true }, { t: fmtNum(a.highRiskPct, 1) + " %", align: "right" }];
         }),
@@ -386,35 +508,101 @@
       ));
     }
 
-    // f) Conclusiones
     parts.push(h2Xml("f) Conclusiones"));
     var critDoms = (res.domains || []).filter(function (d) { return d.level === "alto" || d.level === "muy_alto" || d.level === "medio"; });
-    var conclTxt = critDoms.length
-      ? "Los dominios que requieren atención prioritaria en el Programa de Intervención son: " + critDoms.map(function (d) { return d.name + " (" + d.levelLabel + ")"; }).join("; ") + "."
-      : "Todos los dominios evaluados se ubicaron en nivel Nulo o Bajo. Se recomienda mantener la difusión continua de la Política de Prevención y las buenas prácticas organizacionales.";
-    parts.push(pXml(conclTxt));
+    parts.push(pXml(critDoms.length
+      ? "Se identifican dominios en nivel Medio, Alto o Muy alto que activan medidas obligatorias del Capítulo 8: " + critDoms.map(function (d) { return d.name + " (" + d.levelLabel + ")"; }).join("; ") + ". Nota normativa: la NOM-035 no impone multas por obtener riesgo alto; la obligación legal es documentar y ejecutar el Programa de Intervención (Numerales 8.4 y 8.5)."
+      : "Todos los dominios evaluados se ubicaron en nivel Nulo o Bajo. Mantener la difusión periódica de la Política de Prevención, el Buzón de Quejas y la evidencia documental vigente por 2 años."));
 
-    // g) Recomendaciones y acciones de intervención
-    parts.push(h2Xml("g) Recomendaciones y acciones de intervención (Tablas 4 y 7 DOF)"));
-    parts.push(pXml("Criterio oficial de acción para el nivel global (" + (res.levelLabel || "") + "): " + (res.action || "")));
+    parts.push(h2Xml("g) Recomendaciones y Programa de Intervención (Numerales 8.4 y 8.5 · Tablas 4 y 7 DOF)", true));
+    parts.push(pXml("Criterio oficial DOF para nivel " + (res.levelLabel || "") + ": " + (res.action || "")));
     parts.push(tblXml(
-      ["Dominio priorizado", "Nivel", "Acción recomendada (Numeral 8)", "Responsable", "Plazo"],
+      ["Áreas / Dominio (8.4 a)", "Nivel de intervención (8.5)", "Acciones y control de avances (8.4 b, d, e)", "Fechas (8.4 c)", "Responsable (8.4 f)"],
       (critDoms.length ? critDoms : (res.domains || []).slice(0, 3)).map(function (d) {
-        return [d.name, d.levelLabel, "Revisar procesos, cargas y capacitación del dominio; documentar evidencia en carpeta NOM-035.", "RH / Jefatura", d.level === "muy_alto" ? "30 días" : (d.level === "alto" ? "60 días" : "90 días")];
+        var lvl85 = d.level === "muy_alto" ? "3er Nivel (Clínico/Específico) + 2do + 1ro" : (d.level === "alto" ? "2do Nivel (Grupal/Sensibilización) + 1ro" : "1er Nivel (Organizacional / Difusión)");
+        return [d.name, lvl85, "Revisar cargas, roles y liderazgo; documentar listas de asistencia, minutas y evaluación posterior de eficacia.", d.level === "muy_alto" ? "0–30 días" : (d.level === "alto" ? "30–60 días" : "60–90 días"), cleanVal(org.evaluator, "RH / Dirección")];
       }),
-      [2100, 1100, 3460, 1500, 1200]
+      [1800, 1800, 3160, 1200, 1400]
     ));
 
-    // h) Datos del responsable de la evaluación
     parts.push(h2Xml("h) Datos del responsable de la evaluación"));
     parts.push(tblXml(
       ["Nombre completo del responsable", "Cédula profesional / Cargo", "Firma"],
-      [[org.evaluator || "[Nombre del responsable de la evaluación]", org.cedula || "[Número de cédula profesional / Cargo]", "________________________"]],
+      [[cleanVal(org.evaluator, "Por consignar"), cleanVal(org.cedula, "Por consignar"), "________________________"]],
       [3400, 3200, 2760]
     ));
-    parts.push(pXml("Nota legal: Este informe fue generado con el motor determinista NOM-035-STPS-2018 de BIVEC Open Lab (https://somosbivec.com/nom-035/). Debe revisarse, completarse con los datos del centro de trabajo y firmarse por el responsable designado antes de su archivo para inspección STPS.", { size: 16, italic: true, color: "64748B", before: 140, after: 40 }));
+    parts.push(pXml("Aviso de rigor normativo: La STPS no certifica empresas ni avala software externo en la NOM-035. El cumplimiento se acredita mediante evidencias documentales, registros y entrevistas (PEC Cap. 10; multas por omisión: 250 a 5.000 UMAs 2026 = $29.327,50 a $586.550,00 MXN). Conservar este informe a disposición de los trabajadores (Numeral 7.8).", { size: 16, italic: true, color: "475569", before: 120, after: 40 }));
 
-    return packageDocx(parts, "Informe NOM-035 Numeral 7.7 - BIVEC Open Lab");
+    appendAuditBlock(parts, opts.audit);
+    return packageDocx(parts, "Informe NOM-035 Numeral 7.7 - BIVEC Open Lab", media);
+  }
+
+  // NOM-035 Guía I (ATS) Confidencial + Canalización Clínica
+  function buildNom035Guia1Docx(opts) {
+    opts = opts || {};
+    var org = opts.org || {};
+    var res = opts.result;
+    var dateStr = opts.dateStr || todayES();
+    var parts = [];
+    parts.push(pXml("DOCUMENTO CONFIDENCIAL · EXPEDIENTE MÉDICO/PSICOLÓGICO INTERNO (LFPDPPP)", { bold: true, size: 16, color: "991B1B", shade: "FEE2E2", align: "center", before: 0, after: 80 }));
+    parts.push(pXml("Dictamen Guía de Referencia I · Acontecimientos Traumáticos Severos (ATS)", { bold: true, serif: true, size: 28, color: BRAND_HEX, before: 20, after: 40 }));
+    parts.push(pXml("NOM-035-STPS-2018 (Numerales 5.5 y 8.5) | Centro de trabajo: " + cleanVal(org.name, "Por consignar") + " | Fecha: " + dateStr, { size: 18, color: "475569", before: 0, after: 120 }));
+    parts.push(tblXml(
+      ["Sección oficial DOF", "Respuestas 'Sí'", "Criterio oficial de canalización"],
+      [
+        ["I. Acontecimiento traumático severo (6 ítems)", String(res.sections.I), ">= 1 'Sí' habilita evaluación de Secciones II a IV"],
+        ["II. Recuerdos persistentes último mes (2 ítems)", String(res.sections.II), ">= 1 'Sí' activa canalización clínica"],
+        ["III. Esfuerzo por evitar circunstancias (7 ítems)", String(res.sections.III), ">= 3 'Sí' activa canalización clínica"],
+        ["IV. Afectación último mes (5 ítems)", String(res.sections.IV), ">= 2 'Sí' activa canalización clínica (regla exacta DOF)"]
+      ],
+      [3800, 1560, 4000]
+    ));
+    parts.push(h2Xml("Dictamen oficial"));
+    parts.push(pXml(res.summary, { bold: true, size: 20, color: res.requiresClinicalReferral ? "991B1B" : TEAL_HEX, shade: res.requiresClinicalReferral ? "FEF2F2" : "F0FDFA" }));
+    parts.push(h2Xml("Formato de Canalización Confidencial (solo si aplica valoración clínica)"));
+    parts.push(tblXml(
+      ["Dato confidencial (llenar en expediente físico cerrado)", "Registro"],
+      [
+        ["Nombre del trabajador (solo en copia confidencial interna)", "________________________________________"],
+        ["Institución de canalización (IMSS / ISSSTE / Médico de empresa)", "________________________________________"],
+        ["Fecha de canalización y folio de atención", "________________________________________"],
+        ["Responsable de resguardo confidencial y firma", cleanVal(org.evaluator, "________________________________________")]
+      ],
+      [4200, 5160]
+    ));
+    return packageDocx(parts, "Dictamen Guia I ATS NOM-035 - BIVEC Open Lab", []);
+  }
+
+  // NOM-035 Guía IV Política de Prevención + Acuse de Difusión + Protocolo Buzón
+  function buildNom035PoliticaDocx(opts) {
+    opts = opts || {};
+    var org = opts.org || {};
+    var name = cleanVal(org.name, "[NOMBRE O RAZÓN SOCIAL DEL CENTRO DE TRABAJO]");
+    var buzon = cleanVal(org.buzon, "[correo confidencial / buzón físico en área común / responsable de recepción]");
+    var dateStr = opts.dateStr || todayES();
+    var parts = [];
+    parts.push(pXml("NOM-035-STPS-2018 · GUÍA DE REFERENCIA IV (EJEMPLO OFICIAL ADAPTABLE)", { bold: true, size: 16, color: "475569", topRule: true, before: 0, after: 40 }));
+    parts.push(pXml("Política de Prevención de Riesgos Psicosociales", { bold: true, serif: true, size: 30, color: BRAND_HEX, before: 20, after: 60 }));
+    parts.push(pXml("Centro de trabajo: " + name + " | Fecha de emisión: " + dateStr, { size: 18, color: "475569", before: 0, after: 120 }));
+    parts.push(pXml("En " + name + ", en relación con la prevención de los factores de riesgo psicosocial, la prevención de la violencia laboral y la promoción de un entorno organizacional favorable, se asumen los siguientes compromisos:", { before: 40, after: 80 }));
+    var clauses = [
+      "1. Favorecer un entorno organizacional favorable en el que se promueva el sentido de pertenencia, la formación adecuada, la definición precisa de responsabilidades y la participación proactiva.",
+      "2. Prevenir y erradicar toda forma de violencia laboral (acoso psicológico, hostigamiento y malos tratos) mediante la actuación objetiva, confidencial y sin represalias ante cualquier queja o denuncia.",
+      "3. Mantener mecanismos seguros y confidenciales para la recepción de quejas y denuncias por prácticas opuestas al entorno organizacional favorable y violencia laboral a través de: " + buzon + ".",
+      "4. Realizar los procesos de sensibilización, difusión e identificación de factores de riesgo psicosocial conforme a la NOM-035-STPS-2018 y aplicar las medidas de intervención necesarias.",
+      "5. Respetar los derechos laborales, la igualdad de oportunidades y el equilibrio entre la relación trabajo-familia de todo el personal."
+    ];
+    clauses.forEach(function (c) { parts.push(pXml(c, { before: 30, after: 60 })); });
+    parts.push(pXml("Firma del Representante Legal / Dirección: ____________________________   Fecha: " + dateStr, { bold: true, before: 160, after: 120 }));
+
+    parts.push(h2Xml("Constancia de Difusión y Acuse de Recibo (Evidencia PEC Cap. 10)", true));
+    parts.push(pXml("Los abajo firmantes hacemos constar que recibimos y conocemos la Política de Prevención de Riesgos Psicosociales de " + name + ", así como el mecanismo confidencial de Buzón de Quejas y Denuncias (" + buzon + ")."));
+    parts.push(tblXml(
+      ["#", "Nombre completo del trabajador", "Área / Puesto", "Fecha", "Firma de enterado"],
+      Array.from({ length: 12 }, function (_, i) { return [String(i + 1), "", "", "", ""]; }),
+      [600, 3360, 2200, 1200, 2000]
+    ));
+    return packageDocx(parts, "Politica Prevencion NOM-035 Guia IV y Acuse - BIVEC", []);
   }
 
   function buildNom035Xlsx(opts) {
@@ -424,6 +612,7 @@
     var sheets = [
       {
         name: "Resumen_NOM035",
+        colWidths: [34, 52],
         rows: [
           ["Campo", "Valor"],
           ["Norma", "NOM-035-STPS-2018 (DOF 23/10/2018)"],
@@ -436,6 +625,7 @@
       },
       {
         name: "Categorias_y_Dominios",
+        colWidths: [14, 42, 14, 20, 18],
         rows: [["Tipo", "Nombre", isGroup ? "Promedio" : "Puntaje", "Nivel de riesgo", isGroup ? "% Alto/Muy alto" : "Máximo"]]
           .concat((res.categories || []).map(function (c) { return ["Categoría", c.name, isGroup ? c.mean : c.score, c.levelLabel, isGroup ? c.highRiskPct : c.max]; }))
           .concat((res.domains || []).map(function (d) { return ["Dominio", d.name, isGroup ? d.mean : d.score, d.levelLabel, isGroup ? d.highRiskPct : d.max]; }))
@@ -443,51 +633,126 @@
     ];
     if (isGroup && res.areas && res.areas.length) {
       sheets.push({
-        name: "Areas_k5",
+        name: "Areas_Protegidas_k5",
+        colWidths: [28, 10, 18, 22, 18],
         rows: [["Área", "n", "Promedio C_final", "Nivel", "% Alto/Muy alto"]].concat(
           res.areas.map(function (a) {
-            return a.suppressed ? [a.area, a.n, "Suprimido (n < 5)", "-", "-"] : [a.area, a.n, a.mean, a.levelLabel, a.highRiskPct];
+            return a.suppressed ? [a.area, "Protegido", a.note || "Suprimido", "-", "-"] : [a.area, a.n, a.mean, a.levelLabel, a.highRiskPct];
           })
         )
       });
     }
+    if (opts.rawRows && opts.rawRows.length) {
+      var len = res.guide === "g2" ? 46 : 72;
+      var hdr = ["ID_Anonimo", "Area", "C_final", "Nivel"].concat(Array.from({ length: len }, function (_, i) { return "q" + (i + 1); }));
+      var rData = [hdr].concat(opts.rawRows.map(function (rr, idx) {
+        var row = ["P" + (idx + 1), rr.area || "General", rr.cFinal != null ? rr.cFinal : "", rr.levelLabel || ""];
+        for (var k = 1; k <= len; k++) row.push(rr.responses && rr.responses[k] != null ? rr.responses[k] : "");
+        return row;
+      }));
+      sheets.push({ name: "Matriz_Cruda_SPSS", rows: rData });
+    }
     return buildXlsx(sheets);
   }
 
+  // REAL Macro-Free Formula-Driven Excel Template for NOM-035 (Guía II or III)
+  function buildNom035FormulaTemplateXlsx(guide) {
+    var NOM = root.BivecNOM035;
+    var isG2 = guide === "g2";
+    var items = isG2 ? NOM.GUIA2_ITEMS : NOM.GUIA3_ITEMS;
+    var directMap = isG2
+      ? { 18:1,19:1,20:1,21:1,22:1,23:1,24:1,25:1,26:1,27:1,28:1,29:1,30:1,31:1,32:1,33:1 }
+      : { 1:1,4:1,23:1,24:1,25:1,26:1,27:1,28:1,30:1,31:1,32:1,33:1,34:1,35:1,36:1,37:1,38:1,39:1,40:1,41:1,42:1,43:1,44:1,45:1,46:1,47:1,48:1,49:1,50:1,51:1,52:1,53:1,55:1,56:1,57:1 };
+
+    var calcRows = [["#", "Reactivo oficial NOM-035-STPS-2018", "Tipo escala", "Captura (0=Siempre .. 4=Nunca; vacío si filtro No)", "Puntaje DOF automático"]];
+    items.forEach(function (it, idx) {
+      var r = idx + 2;
+      var isDir = !!directMap[it.n];
+      var formula = isDir
+        ? 'IF(ISNUMBER(D' + r + '),D' + r + ',0)'
+        : 'IF(ISNUMBER(D' + r + '),4-D' + r + ',0)';
+      calcRows.push([it.n, it.text, isDir ? "Directa (0-4)" : "Inversa (4-0)", "", { f: formula, v: 0 }]);
+    });
+    var lastRow = items.length + 1;
+    var cuts = isG2 ? [20, 45, 70, 90] : [50, 75, 99, 140];
+    var levelF = 'IF(B2<' + cuts[0] + ',"Nulo",IF(B2<' + cuts[1] + ',"Bajo",IF(B2<' + cuts[2] + ',"Medio",IF(B2<' + cuts[3] + ',"Alto","Muy alto"))))';
+
+    var summaryRows = [
+      ["Indicador NOM-035 (100 % sin macros VBA · Mac y Windows)", "Resultado automático"],
+      ["Calificación Final (C_final)", { f: "SUM(Captura_Items!E2:E" + lastRow + ")", v: 0 }],
+      ["Nivel de Riesgo Oficial DOF", { f: levelF, v: "Nulo" }],
+      ["Instrucciones de captura", "En la hoja 'Captura_Items', escribe en la columna D: 0=Siempre, 1=Casi siempre, 2=Algunas veces, 3=Casi nunca, 4=Nunca. Deja vacía la celda si el filtro de clientes/jefe es No. Las fórmulas calculan automáticamente la inversión oficial DOF sin macros."]
+    ];
+
+    return buildXlsx([
+      { name: "Resumen_Automatico", colWidths: [48, 42], rows: summaryRows },
+      { name: "Captura_Items", colWidths: [6, 62, 16, 22, 20], rows: calcRows }
+    ]);
+  }
+
   // -------------------------------------------------------------------------
-  // 5. MDT-58 (Ecuador · 2026) — Informe Técnico (.docx) + Plan SUT (.docx) + .xlsx
+  // 6. MDT-58 (Ecuador · 2026) — Informe Técnico (.docx), Plan SUT 3 Niveles (.docx), Excel (.xlsx)
   // -------------------------------------------------------------------------
   function buildMdt58TecnicoDocx(opts) {
     opts = opts || {};
     var org = opts.org || {};
-    var res = opts.result; // individual or group result from BivecMDT58
+    var res = opts.result;
     var isGroup = !!(res && res.n != null && res.global);
     var dateStr = opts.dateStr || todayES();
-    var parts = [];
+    var parts = [], media = [];
 
-    parts.push(pXml("BIVEC OPEN LAB · INFORME TÉCNICO DE EVALUACIÓN DE RIESGOS PSICOSOCIALES (ECUADOR)", { bold: true, size: 16, color: "475569", topRule: true, before: 0, after: 40 }));
-    parts.push(pXml("Evaluación de Factores de Riesgo Psicosocial (MDT-58)", { bold: true, serif: true, size: 30, color: "0F2744", before: 20, after: 40 }));
-    parts.push(pXml("Marco legal vigente 2026: Decreto Ejecutivo 255 (2024), Acuerdo Ministerial MDT-2024-196 (Anexo 3 / SUT) y Acuerdo Ministerial MDT-2025-102 (reformado por MDT-2025-186, que deroga MDT-2017-0082) | Fecha: " + dateStr, { size: 17, color: "475569", before: 0, after: 120 }));
+    if (opts.isDemo) {
+      parts.push(pXml("EJEMPLO ILUSTRATIVO CON DATOS SIMULADOS · NO SUBIR AL SUT COMO DIAGNÓSTICO REAL", { bold: true, size: 17, color: "991B1B", shade: "FEE2E2", align: "center", before: 0, after: 100 }));
+    }
 
-    parts.push(h2Xml("1. Datos generales de la organización y cobertura"));
+    parts.push(pXml("BIVEC OPEN LAB · INFORME TÉCNICO DE EVALUACIÓN DE RIESGOS PSICOSOCIALES (ECUADOR · 2026)", { bold: true, size: 16, color: "475569", topRule: true, before: 0, after: 40 }));
+    parts.push(pXml("Informe Técnico de Factores de Riesgo Psicosocial (MDT-58)", { bold: true, serif: true, size: 30, color: BRAND_HEX, before: 20, after: 40 }));
+    parts.push(pXml("Base legal vigente 2026: Decreto Ejecutivo 255 (2024), AM MDT-2024-196 (Anexo 3 / SUT), AM MDT-2025-102 y reforma MDT-2025-186 (derogan MDT-2017-0082), AM MSP 00004-2026 (Reglamento SISAT) y LOPDP / Res. SPDP-SPD-2026-0055-R | Emisión: " + dateStr, { size: 17, color: "475569", before: 0, after: 120 }));
+
+    var nominaN = Number(org.totalWorkers) || (isGroup ? res.n : 1);
+    var evalN = isGroup ? res.n : 1;
+    var covPct = Math.min(100, (evalN / Math.max(1, nominaN)) * 100);
+
+    parts.push(h2Xml("1. Datos de la organización e Indicadores listos para el SUT"));
     parts.push(tblXml(
-      ["Campo obligatorio SUT", "Información registrada"],
+      ["Campo obligatorio SUT / IESS", "Información registrada"],
       [
-        ["Razón social / Institución", org.name || "[Completar razón social]"],
-        ["RUC", org.ruc || "[Completar RUC]"],
-        ["Ciudad / Centro de trabajo", org.city || "[Completar ciudad / sede]"],
-        ["Trabajadores evaluados (n)", String(isGroup ? res.n : 1)]
+        ["Razón social / Institución", cleanVal(org.name, "Por consignar antes de firma")],
+        ["RUC", cleanVal(org.ruc, "Por consignar")],
+        ["Ciudad / Centro de trabajo", cleanVal(org.city, "Por consignar")],
+        ["Nómina declarada / Evaluados (n)", nominaN + " trabajadores / " + evalN + " evaluados"],
+        ["Indicador SUT · Cobertura (%)", fmtNum(covPct, 1) + " % (Meta MDT: 100 % del centro de trabajo; vigencia: 12 meses)"],
+        ["Privacidad y datos sensibles (LOPDP)", "Arquitectura 0-PII (sin nombres, cédulas ni correos) + supresión por área (n < 5) y anti-sustracción"]
       ],
-      [3400, 5960]
+      [3600, 5760]
     ));
 
     parts.push(h2Xml("2. Resultado global (Cuestionario Oficial MDT-58)"));
     var gScore = isGroup ? res.global.avg : res.total;
     var gBand = isGroup ? res.global.band : res.band;
-    parts.push(pXml("Puntaje global: " + fmtNum(gScore, isGroup ? 2 : 0) + " / 232 puntos — Clasificación: " + gBand.label.toUpperCase() + (isGroup ? (" (Alto: " + fmtNum(res.global.pctAlto, 1) + " % | Medio: " + fmtNum(res.global.pctMedio, 1) + " % | Bajo: " + fmtNum(res.global.pctBajo, 1) + " %)") : ""), { bold: true, size: 21, color: "0F2744", shade: "F8FAFC", before: 60, after: 100 }));
-    parts.push(pXml("Escala oficial MDT (1 a 4; mayor puntaje indica menor riesgo): Riesgo Alto (58 a 116), Riesgo Medio (117 a 174), Riesgo Bajo (175 a 232).", { size: 17, color: "475569" }));
+    parts.push(pXml("Puntaje global: " + fmtNum(gScore, isGroup ? 2 : 0) + " / 232 puntos — Clasificación: " + gBand.label.toUpperCase() + (isGroup ? (" (Alto: " + fmtNum(res.global.pctAlto, 1) + " % | Medio: " + fmtNum(res.global.pctMedio, 1) + " % | Bajo: " + fmtNum(res.global.pctBajo, 1) + " %)") : ""), { bold: true, size: 21, color: BRAND_HEX, shade: "F8FAFC", before: 60, after: 80 }));
+    parts.push(pXml("Escala oficial protectora MDT (4 = Completamente de acuerdo → menor riesgo; 1 = En desacuerdo → mayor riesgo): Riesgo Alto (58–116), Riesgo Medio (117–174), Riesgo Bajo (175–232).", { size: 17, color: "475569" }));
+    if (isGroup && res.flaggedCount != null) {
+      parts.push(pXml("Control de calidad de respuesta (LongString / IRV): " + (res.n - res.flaggedCount) + " protocolos sin alertas de uniformidad; " + res.flaggedCount + " marcado(s) para revisión técnica.", { size: 17, color: "475569" }));
+    }
 
-    parts.push(h2Xml("3. Resultados por las 8 Dimensiones Oficiales MDT"));
+    // 300 DPI Chart for 8 Dimensions
+    var chartPng = renderHorizBarsPng("MDT-58 Ecuador · Puntaje por Dimensión (mayor = menor riesgo)", res.dimensions.map(function (d) {
+      return {
+        label: d.code + ". " + d.name,
+        value: isGroup ? d.avg : d.score,
+        max: d.max,
+        color: d.band.color,
+        badge: fmtNum(isGroup ? d.avg : d.score, isGroup ? 1 : 0) + "/" + d.max + " · " + d.band.label
+      };
+    }));
+    if (chartPng) {
+      media.push({ relId: "rId10", relTarget: "media/chart_mdt58.png", bytes: chartPng.bytes });
+      var cx = 5600000, cy = Math.round(cx * (chartPng.h / chartPng.w));
+      parts.push(imgXml("rId10", cx, cy, "Gráfico 8 dimensiones MDT-58 Ecuador", 1));
+    }
+
+    parts.push(h2Xml("3. Resultados por las 8 Dimensiones Oficiales MDT (Insumo Matriz IPER · D.E. 255)"));
     parts.push(tblXml(
       isGroup ? ["Dimensión MDT", "Promedio", "Máx.", "Nivel", "% Alto"] : ["Dimensión MDT", "Puntaje", "Máx.", "Nivel"],
       res.dimensions.map(function (d) {
@@ -498,43 +763,45 @@
       isGroup ? [3960, 1200, 900, 1900, 1400] : [4960, 1300, 1100, 2000]
     ));
 
-    parts.push(h2Xml("4. Desglose de la Dimensión 8 (8 Subdimensiones y Alertas MDT-2025-102)"));
+    parts.push(h2Xml("4. Bloque PEDVAL · Subdimensiones de Dimensión 8 (AM MDT-2025-102 / MDT-2025-186)"));
     parts.push(tblXml(
-      isGroup ? ["Subdimensión (D8)", "Promedio", "Nivel", "Alerta MDT-2025-102"] : ["Subdimensión (D8)", "Puntaje", "Nivel", "Alerta MDT-2025-102"],
+      isGroup ? ["Subdimensión (D8)", "Promedio", "Nivel", "Protocolo PEDVAL"] : ["Subdimensión (D8)", "Puntaje", "Nivel", "Protocolo PEDVAL"],
       res.subdimensionsD8.map(function (sd) {
         return [
           sd.name,
           { t: isGroup ? fmtNum(sd.avg, 2) : String(sd.score), align: "right" },
           { t: sd.band.label, bold: true },
-          { t: sd.protocolAlert ? "ACTIVAR PROTOCOLO" : "Seguimiento estándar", bold: !!sd.protocolAlert, color: sd.protocolAlert ? "B91C1C" : "475569" }
+          { t: sd.protocolAlert ? "ACTIVAR PROTOCOLO PEDVAL" : "Seguimiento preventivo", bold: !!sd.protocolAlert, color: sd.protocolAlert ? "B91C1C" : "475569" }
         ];
       }),
       [3560, 1200, 1900, 2700]
     ));
 
     if (isGroup && ((res.areas && res.areas.length) || (res.suppressedAreas && res.suppressedAreas.length))) {
-      parts.push(h2Xml("5. Resultados por Área (confidencialidad n >= 5)"));
+      parts.push(h2Xml("5. Resultados por Área para Matriz IPER (Confidencialidad LOPDP n >= 5)"));
       var areaRows = (res.areas || []).map(function (a) {
         return [a.area, { t: String(a.n), align: "right" }, { t: fmtNum(a.avg, 2), align: "right" }, { t: a.band.label, bold: true }, { t: fmtNum(a.pctAlto, 1) + " %", align: "right" }];
       }).concat((res.suppressedAreas || []).map(function (s) {
-        return [s.area, { t: String(s.n), align: "right" }, { t: "Suprimido (n < 5)", italic: true, color: "64748B" }, "-", "-"];
+        return { _suppressedRow: true, name: s.area, maskText: s.note || "Protegido por LOPDP (n < 5)" };
       }));
       parts.push(tblXml(["Área / Unidad", "n", "Promedio", "Nivel", "% Alto"], areaRows, [3160, 900, 1600, 2100, 1600]));
     }
 
-    parts.push(h2Xml("6. Firmas de responsabilidad (Respaldo SUT Ecuador)"));
+    parts.push(h2Xml("6. Firmas multidisciplinarias de responsabilidad (Respaldo SUT / SISAT 2026)", true));
     parts.push(tblXml(
-      ["Rol", "Nombre y cargo", "Firma"],
+      ["Rol reglamentario", "Nombre completo y registro SENESCYT/MSP", "Firma"],
       [
-        ["Representante Legal / Empleador", org.legalRep || "[Completar]", "______________________"],
-        ["Responsable Técnico SST / Psicólogo", org.evaluator || "[Completar]", "______________________"],
-        ["Médico Ocupacional (si aplica)", org.doctor || "[Completar]", "______________________"],
-        ["Delegado / Comité Paritario SST", org.delegate || "[Completar]", "______________________"]
+        ["Psicólogo / Especialista evaluador", cleanVal(org.psychologist, "Por consignar"), "______________________"],
+        ["Médico Ocupacional (SISAT MSP 00004-2026)", cleanVal(org.doctor, "Por consignar"), "______________________"],
+        ["Técnico / Monitor de SST", cleanVal(org.evaluator, "Por consignar"), "______________________"],
+        ["Representante Legal / Empleador", cleanVal(org.legalRep, "Por consignar"), "______________________"],
+        ["Comité Paritario / Delegado SST (Socialización)", cleanVal(org.delegate, "Por consignar"), "______________________"]
       ],
-      [3000, 3560, 2800]
+      [3200, 3560, 2600]
     ));
 
-    return packageDocx(parts, "Informe Tecnico MDT-58 Ecuador - BIVEC Open Lab");
+    appendAuditBlock(parts, opts.audit);
+    return packageDocx(parts, "Informe Tecnico MDT-58 Ecuador 2026 - BIVEC Open Lab", media);
   }
 
   function buildMdt58PlanSutDocx(opts) {
@@ -544,44 +811,61 @@
     var dateStr = opts.dateStr || todayES();
     var parts = [];
 
-    parts.push(pXml("BIVEC OPEN LAB · PROGRAMA DE PREVENCIÓN DE RIESGOS PSICOSOCIALES Y PLAN ANUAL SUT", { bold: true, size: 16, color: "475569", topRule: true, before: 0, after: 40 }));
-    parts.push(pXml("Programa de Prevención y Plan de Acción Anual (SUT 2026)", { bold: true, serif: true, size: 28, color: "0F2744", before: 20, after: 40 }));
-    parts.push(pXml("Empresa/Institución: " + (org.name || "[Completar razón social]") + " | Base normativa: Decreto Ejecutivo 255 (2024), MDT-2024-196 (Anexo 3) y MDT-2025-102/186 | Emisión: " + dateStr, { size: 17, color: "475569", before: 0, after: 120 }));
+    parts.push(pXml("BIVEC OPEN LAB · PROGRAMA DE PREVENCIÓN DE RIESGOS PSICOSOCIALES Y PLAN ANUAL SUT (2026)", { bold: true, size: 16, color: "475569", topRule: true, before: 0, after: 40 }));
+    parts.push(pXml("Programa de Prevención y Plan de Acción en 3 Niveles (SUT 2026)", { bold: true, serif: true, size: 28, color: BRAND_HEX, before: 20, after: 40 }));
+    parts.push(pXml("Organización: " + cleanVal(org.name, "Por consignar") + " | RUC: " + cleanVal(org.ruc, "Por consignar") + " | Marco legal: D.E. 255 (2024), AM MDT-2024-196 (Anexo 3), AM MDT-2025-102/186 (deroga MDT-2017-0082) y AM MSP 00004-2026 (SISAT) | Emisión: " + dateStr, { size: 17, color: "475569", before: 0, after: 120 }));
 
-    parts.push(h2Xml("Fase 1 y 2. Diagnóstico y Socialización"));
-    parts.push(pXml("1. Aplicar el Cuestionario Oficial MDT-58 de forma anónima a todo el personal del centro de trabajo (obligatorio para organizaciones con 10 o más trabajadores). 2. Socializar los resultados agregados con la alta dirección, el Comité Paritario / Delegado de SST y todo el personal, dejando acta y registro fotográfico de respaldo para el SUT."));
+    parts.push(h2Xml("1. Indicadores Cuantitativos Obligatorios del SUT (AM MDT-2024-196)"));
+    parts.push(tblXml(
+      ["Indicador oficial SUT", "Fórmula oficial", "Meta anual", "Evidencia auditable"],
+      [
+        ["Indicador de Ejecución (%)", "(Actividades ejecutadas / Actividades planificadas) × 100", ">= 90 %", "Actas, listas de asistencia firmadas, informes"],
+        ["Indicador de Cobertura (%)", "(Trabajadores alcanzados / Total nómina del centro) × 100", "100 % (<= 100 %)", "Nómina IESS/SUT + constancias de participación"],
+        ["Protocolo PEDVAL (MDT-2025-102/186)", "Obligatorio >= 10 trabajadores (1–9 exentos de registro SUT por MDT-2025-186)", "100 % difundido", "Comprobante SUT descargado dentro de 15 días"]
+      ],
+      [2200, 3200, 1460, 2500]
+    ));
 
-    parts.push(h2Xml("Fase 3. Matriz de Intervención Priorizada (Dimensiones y Protocolo MDT-2025-102)"));
+    parts.push(h2Xml("2. Matriz de Intervención en 3 Niveles (Anexo 3 MDT-2024-196 + Matriz IPER)"));
     var dims = (res && res.dimensions) || [];
     var prioritized = dims.filter(function (d) { return d.band && (d.band.key === "alto" || d.band.key === "medio"); });
     var planRows = (prioritized.length ? prioritized : dims.slice(0, 4)).map(function (d) {
+      var niv = (d.band && d.band.key === "alto") ? "Primaria + Secundaria + Terciaria" : "Primaria + Secundaria";
       return [
-        d.code + ". " + d.name,
-        d.band ? d.band.label : "Preventivo",
-        d.action || "Implementar medida preventiva y capacitación anual.",
-        "Talento Humano / SST",
-        d.band && d.band.key === "alto" ? "Trimestre 1" : "Trimestre 2-3",
-        "Acta + Lista de asistencia SUT"
+        d.code + ". " + d.name + " (" + (d.band ? d.band.label : "Preventivo") + ")",
+        niv,
+        d.action || "Ajuste organizacional, capacitación preventiva y seguimiento médico/psicológico.",
+        "SST / TTHH / Médico",
+        d.band && d.band.key === "alto" ? "Trimestre 1" : "Trimestre 2–3",
+        "Acta + Lista asistencia + Matriz IPER"
       ];
     });
     planRows.push([
-      "Protocolo MDT-2025-102",
-      "Obligatorio",
-      "Difundir y ejecutar el Protocolo de Prevención y Atención de Discriminación, Acoso Laboral y Toda Forma de Violencia contra la Mujer en los Espacios de Trabajo (MDT-2025-102 y reforma MDT-2025-186).",
-      "Talento Humano / Comité",
+      "Protocolo PEDVAL (MDT-2025-102/186)",
+      "4 Ejes obligatorios",
+      "Prevención, Identificación, Atención (canal confidencial anti-represalias) y Seguimiento de discriminación, acoso laboral y violencia.",
+      "TTHH / Comité Paritario",
       "Permanente (Anual)",
-      "Registro SUT + Capacitación 100 %"
+      "PDF firmado + Comprobante SUT"
+    ]);
+    planRows.push([
+      "Salud Mental SISAT (MSP 00004-2026)",
+      "Terciaria / Vigilancia",
+      "Integrar vigilancia de estrés crónico/burnout al Plan Anual de Salud Ocupacional y derivación confidencial oportuna.",
+      "Médico Ocupacional / Psicólogo",
+      "Semestral / Anual",
+      "Registro vigilancia médica confidencial"
     ]);
     parts.push(tblXml(
-      ["Dimensión / Eje", "Prioridad", "Acción preventiva / correctiva", "Responsable", "Plazo", "Evidencia SUT"],
+      ["Dimensión / Eje", "Nivel Anexo 3", "Acción preventiva / correctiva", "Responsable", "Plazo", "Evidencia SUT"],
       planRows,
-      [1700, 1000, 3160, 1200, 1000, 1300]
+      [1700, 1200, 2960, 1200, 1000, 1300]
     ));
 
-    parts.push(h2Xml("Fase 4 y 5. Seguimiento Semestral, Reevaluación y Registro SUT"));
-    parts.push(pXml("Ejecutar revisión semestral de indicadores (% cumplimiento del cronograma >= 90 %, % personal capacitado en Protocolo MDT-2025-102 = 100 %), reevaluar con MDT-58 al cierre del ciclo anual y cargar las evidencias en el Sistema Único de Trabajo (SUT) del Ministerio del Trabajo."));
+    parts.push(h2Xml("3. Recordatorio operativo SUT (plazos críticos)"));
+    parts.push(pXml("1) Vigencia anual: 12 meses contados desde el último registro aprobado en sut.trabajo.gob.ec. 2) En trámites observados por el MDT existe un plazo de 10 días término para subsanar. 3) Tras la aprobación del protocolo/comprobante, descargar el archivo dentro de los 15 días improrrogables antes del borrado automático del sistema. Multas vigentes 2026 por incumplimiento: 3 a 20 SBU ($1.446 a $9.640 USD)."));
 
-    return packageDocx(parts, "Programa Prevencion Riesgos Psicosociales SUT 2026 - BIVEC Open Lab");
+    return packageDocx(parts, "Programa Prevencion Riesgos Psicosociales SUT 2026 - BIVEC", []);
   }
 
   function buildMdt58Xlsx(opts) {
@@ -590,10 +874,11 @@
     var isGroup = !!(res && res.n != null && res.global);
     var sheets = [
       {
-        name: "Resumen_MDT58",
+        name: "Resumen_MDT58_SUT",
+        colWidths: [34, 52],
         rows: [
           ["Campo", "Valor"],
-          ["Normativa vigente", "Decreto Ejecutivo 255 (2024), MDT-2024-196 (SUT), MDT-2025-102/186"],
+          ["Normativa vigente 2026", "D.E. 255 (2024), MDT-2024-196 (Anexo 3 / SUT), MDT-2025-102/186, MSP 00004-2026 (SISAT)"],
           ["Modalidad", isGroup ? "Grupal (n = " + res.n + ")" : "Individual"],
           ["Puntaje Global (58-232)", isGroup ? res.global.avg : res.total],
           ["Clasificación Global", isGroup ? res.global.band.label : res.band.label]
@@ -601,58 +886,129 @@
       },
       {
         name: "Dimensiones_8",
+        colWidths: [10, 32, 12, 10, 16, 48],
         rows: [["Código", "Dimensión", isGroup ? "Promedio" : "Puntaje", "Máximo", "Nivel", "Acción recomendada"]].concat(
-          (res.dimensions || []).map(function (d) {
-            return [d.code, d.name, isGroup ? d.avg : d.score, d.max, d.band.label, d.action || ""];
-          })
+          (res.dimensions || []).map(function (d) { return [d.code, d.name, isGroup ? d.avg : d.score, d.max, d.band.label, d.action || ""]; })
         )
       },
       {
-        name: "Subdimensiones_D8",
-        rows: [["Subdimensión", isGroup ? "Promedio" : "Puntaje", "Máximo", "Nivel", "Alerta MDT-2025-102"]].concat(
-          (res.subdimensionsD8 || []).map(function (sd) {
-            return [sd.name, isGroup ? sd.avg : sd.score, sd.max, sd.band.label, sd.protocolAlert ? "ACTIVAR PROTOCOLO" : "Estándar"];
-          })
+        name: "Subdimensiones_D8_PEDVAL",
+        colWidths: [32, 12, 10, 16, 28],
+        rows: [["Subdimensión", isGroup ? "Promedio" : "Puntaje", "Máximo", "Nivel", "Protocolo MDT-2025-102"]].concat(
+          (res.subdimensionsD8 || []).map(function (sd) { return [sd.name, isGroup ? sd.avg : sd.score, sd.max, sd.band.label, sd.protocolAlert ? "ACTIVAR PROTOCOLO PEDVAL" : "Preventivo"]; })
         )
       }
     ];
     if (isGroup && ((res.areas && res.areas.length) || (res.suppressedAreas && res.suppressedAreas.length))) {
       sheets.push({
-        name: "Areas_k5",
+        name: "Areas_IPER_k5",
+        colWidths: [28, 12, 16, 18, 14],
         rows: [["Área", "n", "Promedio", "Nivel", "% Alto"]]
           .concat((res.areas || []).map(function (a) { return [a.area, a.n, a.avg, a.band.label, a.pctAlto]; }))
-          .concat((res.suppressedAreas || []).map(function (s) { return [s.area, s.n, "Suprimido (n < 5)", "-", "-"]; }))
+          .concat((res.suppressedAreas || []).map(function (s) { return [s.area, "Protegido", s.note || "Suprimido (n < 5)", "-", "-"]; }))
       });
+    }
+    if (opts.rawRows && opts.rawRows.length) {
+      var hdr = ["ID_Anonimo", "Area", "Total_58_232", "Nivel"].concat(Array.from({ length: 58 }, function (_, i) { return "i" + (i + 1); }));
+      var rData = [hdr].concat(opts.rawRows.map(function (rr, idx) {
+        var row = ["P" + (idx + 1), rr.area || "General", rr.total != null ? rr.total : "", rr.bandLabel || ""];
+        for (var k = 0; k < 58; k++) row.push(rr.responses && rr.responses[k] != null ? rr.responses[k] : "");
+        return row;
+      }));
+      sheets.push({ name: "Matriz_Cruda_SPSS", rows: rData });
     }
     return buildXlsx(sheets);
   }
 
+  // REAL Macro-Free Formula-Driven Excel Template for MDT-58 Ecuador
+  function buildMdt58FormulaTemplateXlsx() {
+    var MDT = root.BivecMDT58;
+    var itemRows = [["#", "Dimensión", "Reactivo oficial MDT-58 (1=En desacuerdo .. 4=Completamente de acuerdo)", "Captura (1 a 4)"]];
+    MDT.ITEMS.forEach(function (it) {
+      itemRows.push([it.n, "D" + it.dim, it.text, ""]);
+    });
+    var dimRows = [["Dimensión MDT", "Puntaje automático", "Clasificación oficial"]];
+    MDT.DIMENSIONS.forEach(function (d, idx) {
+      var r = idx + 2;
+      var first = d.items[0] + 1, last = d.items[d.items.length - 1] + 1;
+      var sumF = "SUM(Captura_58!D" + first + ":D" + last + ")";
+      var clsF = 'IF(B' + r + '=0,"Pendiente",IF(B' + r + '<=' + d.altoMax + ',"Riesgo Alto",IF(B' + r + '<=' + d.medioMax + ',"Riesgo Medio","Riesgo Bajo")))';
+      dimRows.push([d.code + ". " + d.name, { f: sumF, v: 0 }, { f: clsF, v: "Pendiente" }]);
+    });
+    dimRows.push(["PUNTAJE GLOBAL (58-232)", { f: "SUM(B2:B9)", v: 0 }, { f: 'IF(B10=0,"Pendiente",IF(B10<=116,"Riesgo Alto",IF(B10<=174,"Riesgo Medio","Riesgo Bajo")))', v: "Pendiente" }]);
+
+    return buildXlsx([
+      { name: "Resultados_Automaticos", colWidths: [38, 22, 24], rows: dimRows },
+      { name: "Captura_58", colWidths: [6, 10, 68, 18], rows: itemRows }
+    ]);
+  }
+
+  // -------------------------------------------------------------------------
+  // 7. Constancia Descargable de Participación Anónima (0-PII Coverage Proof)
+  // -------------------------------------------------------------------------
+  function buildParticipationReceiptDocx(opts) {
+    opts = opts || {};
+    var parts = [
+      pXml("BIVEC OPEN LAB · COMPROBANTE DE PARTICIPACIÓN ANÓNIMA (0 PII)", { bold: true, size: 16, color: TEAL_HEX, topRule: true, before: 0, after: 40 }),
+      pXml("Constancia de Evaluación Completada", { bold: true, serif: true, size: 30, color: BRAND_HEX, before: 20, after: 60 }),
+      pXml("Se hace constar que el portador completó satisfactoriamente la evaluación de factores de riesgo psicosocial mediante enlace anónimo. Este comprobante sirve únicamente para acreditar cumplimiento de cobertura ante Talento Humano / SST y NO tiene vínculo alguno con las respuestas emitidas.", { before: 40, after: 100 }),
+      tblXml(
+        ["Campo de verificación de cobertura", "Registro"],
+        [
+          ["Instrumento", cleanVal(opts.instrumentLabel, "Evaluación de Riesgo Psicosocial")],
+          ["Código de estudio organizacional", cleanVal(opts.studyCode, "Aplicación local")],
+          ["Código único de recibo", cleanVal(opts.receiptCode, "BVC-LOCAL")],
+          ["Fecha y hora de finalización", opts.dateStr || todayES()],
+          ["Nombre del participante (opcional, escribir a mano al entregar)", "________________________________________"]
+        ],
+        [4200, 5160]
+      ),
+      pXml("Arquitectura 0-PII (LFPDPPP México / LOPDP Ecuador): BIVEC Open Lab no solicita nombres, cédulas, CURP ni correos electrónicos dentro del cuestionario. Entregar este comprobante permite alcanzar el 100 % de cobertura sin revelar ninguna respuesta individual.", { size: 16, italic: true, color: "475569", before: 120, after: 40 })
+    ];
+    return packageDocx(parts, "Constancia Participacion Anonima - BIVEC Open Lab", []);
+  }
+
   return {
-    version: "1.0.0",
+    version: "2.0.0",
     buildNom035Numeral77Docx: buildNom035Numeral77Docx,
+    buildNom035Guia1Docx: buildNom035Guia1Docx,
+    buildNom035PoliticaDocx: buildNom035PoliticaDocx,
     buildNom035Xlsx: buildNom035Xlsx,
+    buildNom035FormulaTemplateXlsx: buildNom035FormulaTemplateXlsx,
     buildMdt58TecnicoDocx: buildMdt58TecnicoDocx,
     buildMdt58PlanSutDocx: buildMdt58PlanSutDocx,
     buildMdt58Xlsx: buildMdt58Xlsx,
+    buildMdt58FormulaTemplateXlsx: buildMdt58FormulaTemplateXlsx,
+    buildParticipationReceiptDocx: buildParticipationReceiptDocx,
     downloadNom035Docx: function (opts) {
-      var bytes = buildNom035Numeral77Docx(opts);
-      return triggerDownload(bytes, "Informe_NOM035_Numeral_7_7_BIVEC.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+      return triggerDownload(buildNom035Numeral77Docx(opts), "Informe_NOM035_Numeral_7_7_BIVEC.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+    },
+    downloadNom035Guia1Docx: function (opts) {
+      return triggerDownload(buildNom035Guia1Docx(opts), "Dictamen_Guia1_ATS_NOM035_Confidencial_BIVEC.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+    },
+    downloadNom035PoliticaDocx: function (opts) {
+      return triggerDownload(buildNom035PoliticaDocx(opts), "Politica_Prevencion_NOM035_GuiaIV_y_Acuse_BIVEC.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
     },
     downloadNom035Xlsx: function (opts) {
-      var bytes = buildNom035Xlsx(opts);
-      return triggerDownload(bytes, "Resultados_NOM035_BIVEC.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+      return triggerDownload(buildNom035Xlsx(opts), "Resultados_NOM035_BIVEC.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+    },
+    downloadNom035FormulaTemplateXlsx: function (guide) {
+      return triggerDownload(buildNom035FormulaTemplateXlsx(guide || "g3"), "Plantilla_Autocalificable_NOM035_" + (guide || "g3").toUpperCase() + "_SinMacros_BIVEC.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
     },
     downloadMdt58TecnicoDocx: function (opts) {
-      var bytes = buildMdt58TecnicoDocx(opts);
-      return triggerDownload(bytes, "Informe_Tecnico_MDT58_Ecuador_BIVEC.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+      return triggerDownload(buildMdt58TecnicoDocx(opts), "Informe_Tecnico_MDT58_Ecuador_2026_BIVEC.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
     },
     downloadMdt58PlanSutDocx: function (opts) {
-      var bytes = buildMdt58PlanSutDocx(opts);
-      return triggerDownload(bytes, "Programa_Prevencion_SUT_2026_BIVEC.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+      return triggerDownload(buildMdt58PlanSutDocx(opts), "Programa_Prevencion_Plan_SUT_2026_BIVEC.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
     },
     downloadMdt58Xlsx: function (opts) {
-      var bytes = buildMdt58Xlsx(opts);
-      return triggerDownload(bytes, "Resultados_MDT58_Ecuador_BIVEC.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+      return triggerDownload(buildMdt58Xlsx(opts), "Resultados_MDT58_Ecuador_BIVEC.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+    },
+    downloadMdt58FormulaTemplateXlsx: function () {
+      return triggerDownload(buildMdt58FormulaTemplateXlsx(), "Plantilla_Autocalificable_MDT58_Ecuador_SinMacros_BIVEC.xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+    },
+    downloadParticipationReceiptDocx: function (opts) {
+      return triggerDownload(buildParticipationReceiptDocx(opts), "Constancia_Participacion_Anonima_BIVEC.docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
     }
   };
 });

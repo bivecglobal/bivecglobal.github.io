@@ -184,8 +184,8 @@
     },
     EC: {
       country: "Ecuador",
-      law: "Decreto Ejecutivo 255/2024, Acuerdos MDT-2017-0082, MDT-2024-196 y MDT-2025-102",
-      clause: "Herramienta complementaria de seguimiento del agotamiento ocupacional para enriquecer el Programa de Prevención de Riesgos Psicosociales (D.E. 255/2024; Acuerdos MDT-2024-196 y MDT-2025-102). NO reemplaza el Cuestionario Oficial de Evaluación de Riesgo Psicosocial de 58 ítems del Ministerio del Trabajo ni el registro anual obligatorio en el SUT."
+      law: "Decreto Ejecutivo 255/2024, AM MDT-2024-196 (Anexo 3 / SUT), AM MDT-2025-102/186 (deroga MDT-2017-0082) y AM MSP 00004-2026 (SISAT)",
+      clause: "Herramienta complementaria de seguimiento del agotamiento ocupacional para enriquecer el Programa de Prevención de Riesgos Psicosociales (D.E. 255/2024; Acuerdos MDT-2024-196, MDT-2025-102/186 y Reglamento SISAT MSP 00004-2026). NO reemplaza el Cuestionario Oficial de Evaluación de Riesgo Psicosocial MDT-58 ni el registro anual obligatorio en el SUT."
     },
     ES: {
       country: "España",

@@ -210,6 +210,40 @@
           switchTo: "pro_annual"
         };
       }
+      if (c.trigger === "nom035_b2b") {
+        return {
+          badge: "Suite NOM-035 México · Pago único",
+          title: "Paquete Oficial Numeral 7.7 (NOM-035-STPS-2018)",
+          price: "$29 USD (~$580 MXN aprox.)",
+          term: "pago único · sin suscripción · hasta 500 trabajadores",
+          cta: "Activar Pase de Estudio ($29 USD)",
+          bullets: [
+            "Desbloquea el Informe Oficial Numeral 7.7 editable en Word (.docx) con gráficos 300 DPI embebidos",
+            "Incluye Programa de Intervención (Numerales 8.4 y 8.5), desglose por áreas (n ≥ 5 + anti-sustracción) y Excel crudo SPSS",
+            "Constancia criptográfica de trabajo de campo anónimo (/v/ · ECDSA P-256 + OpenTimestamps)",
+            "Recibo internacional automático (ideal para consultores y RH; verifica con contabilidad si exigen CFDI 4.0)"
+          ],
+          switchLabel: "¿Evalúas varias empresas o centros al año? Ver BIVEC Pro ($149 USD/año)",
+          switchTo: "pro_annual"
+        };
+      }
+      if (c.trigger === "mdt58_b2b") {
+        return {
+          badge: "Suite Ecuador SUT 2026 · Pago único",
+          title: "Paquete Oficial MDT-58 + Plan Anual SUT (Ecuador)",
+          price: "$29 USD",
+          term: "pago único · USD directo · sin suscripción · hasta 500 trabajadores",
+          cta: "Activar Pase de Estudio ($29 USD)",
+          bullets: [
+            "Desbloquea el Informe Técnico MDT-58 editable (.docx) con gráficos 300 DPI, 5 firmas SUT y alertas PEDVAL (MDT-2025-102/186)",
+            "Incluye Programa de Prevención y Plan Anual SUT en 3 niveles (Anexo 3 MDT-2024-196) + mapa IPER (n ≥ 5 LOPDP)",
+            "Excel completo con matriz cruda SPSS + Constancia criptográfica de campo (/v/)",
+            "Actualizado a D.E. 255, MDT-2024-196, MDT-2025-102/186 y Reglamento SISAT MSP 00004-2026"
+          ],
+          switchLabel: "¿Eres Técnico SST o Médico Ocupacional con varios clientes? Ver BIVEC Pro ($149 USD/año)",
+          switchTo: "pro_annual"
+        };
+      }
       if (!c.studyCode && (c.trigger === "study_pass" || c.trigger === "account_plan" || c.trigger === "report_logo" || c.trigger === "team_workspace" || c.trigger === "battery_one")) {
         return {
           badge: "Pase de Estudio · Pago único",
@@ -218,8 +252,8 @@
           term: "pago único · sin suscripción · hasta 500 personas",
           cta: "Activar Pase de Estudio ($29 USD)",
           bullets: [
-            "Amplía 1 grupo hasta 500 personas en cualquiera de los 4 tests (sin renovación automática)",
-            "Descarga todos los informes individuales en 1 .zip + Informe Ejecutivo B2B de Burnout (.docx)",
+            "Amplía 1 grupo hasta 500 personas en cualquiera de los 6 instrumentos (4 universales + NOM-035 MX y MDT-58 EC)",
+            "Descarga todos los informes en 1 .zip + Informe Word Oficial (Burnout B2B, NOM-035 Numeral 7.7 o MDT-58 + Plan SUT)",
             "Tu propio logo en los informes de ese grupo (sin marca BIVEC)",
             "Une 2 tests seguidos en 1 solo enlace (Big Five, PHQ-9/GAD-7, Vocacional o Burnout CBI-19)"
           ],
@@ -246,7 +280,7 @@
     // pro_annual
     let title = "BIVEC Pro (todos tus estudios)";
     let bullets = [
-      "Grupos ilimitados (hasta 2.000 personas) en los 4 tests + .zip masivos y Suite B2B Burnout (.docx)",
+      "Grupos ilimitados (hasta 2.000 personas) en los 6 instrumentos + .zip masivos + Suites Word (Burnout, NOM-035 MX y MDT-58 EC)",
       "Informes de Evolución longitudinal (T1 → Tn con RCI y MID) ilimitados y sin marca",
       "Tu propio logo en todos tus PDFs y Word (1 a 1 y grupales, sin marca BIVEC)",
       "2 tests seguidos en grupos ilimitados + espacios separados por centro, colegio o cliente"

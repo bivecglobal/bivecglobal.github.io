@@ -483,6 +483,9 @@
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
+    <image:image><image:loc>https://somosbivec.com/nom-035/img/matriz-guias-nom-035-ecuacion-1-stps.webp</image:loc></image:image>
+    <image:image><image:loc>https://somosbivec.com/nom-035/img/semaforo-cortes-categorias-dominios-nom-035.webp</image:loc></image:image>
+    <image:image><image:loc>https://somosbivec.com/nom-035/img/muestra-informe-numeral-7-7-nom-035-bivec.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/test-nom-035/</loc>
@@ -494,6 +497,24 @@
     <loc>https://somosbivec.com/nom-035/recursos/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/nom-035/calculadora-muestra/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/nom-035/politica-buzon/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/nom-035/guia-1-ats/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
@@ -501,6 +522,9 @@
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
+    <image:image><image:loc>https://somosbivec.com/riesgo-psicosocial-ecuador/img/marco-normativo-ecuador-2026-de255-mdt-sut.webp</image:loc></image:image>
+    <image:image><image:loc>https://somosbivec.com/riesgo-psicosocial-ecuador/img/baremo-8-dimensiones-mdt58-subdimensiones-d8.webp</image:loc></image:image>
+    <image:image><image:loc>https://somosbivec.com/riesgo-psicosocial-ecuador/img/entregables-sut-2026-informe-plan-anual-bivec.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/test-riesgo-psicosocial-ecuador/</loc>
@@ -510,6 +534,18 @@
   </url>
   <url>
     <loc>https://somosbivec.com/riesgo-psicosocial-ecuador/recursos/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/riesgo-psicosocial-ecuador/registro-sut-indicadores/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.88</priority>
+  </url>
+  <url>
+    <loc>https://somosbivec.com/riesgo-psicosocial-ecuador/protocolo-acoso-laboral-mdt-2025-102-186/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.88</priority>

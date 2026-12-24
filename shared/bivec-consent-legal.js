@@ -211,7 +211,11 @@
     "phq8-gad7-es-1.0": "Tamizaje Poblacional de Depresión y Ansiedad (PHQ-8 + GAD-7)",
     "onet-mini-ip-es-1.0": "Perfil de Intereses Vocacionales de Holland en Español (O*NET® Mini-IP · 30 ítems)",
     "bivec-ip30-beta-2.0": "Banco Exploratorio de Intereses Vocacionales (BIVEC-IP-30 v2.0-beta · Fase de calibración)",
-    "cbi-19-es-1.0": "Cuestionario de Burnout de Copenhague en Español (CBI-19 · Desgaste Personal, Laboral y por Clientes)"
+    "cbi-19-es-1.0": "Cuestionario de Burnout de Copenhague en Español (CBI-19 · Desgaste Personal, Laboral y por Clientes)",
+    "nom035-g1-mx-1.0": "NOM-035-STPS-2018 · Guía de Referencia I (Acontecimientos Traumáticos Severos · 20 ítems)",
+    "nom035-g2-mx-1.0": "NOM-035-STPS-2018 · Guía de Referencia II (Factores de Riesgo Psicosocial · 46 ítems)",
+    "nom035-g3-mx-1.0": "NOM-035-STPS-2018 · Guía de Referencia III (Riesgo Psicosocial y Entorno Organizacional · 72 ítems)",
+    "mdt-rps-58-ec-1.0": "Cuestionario Oficial de Evaluación de Riesgo Psicosocial MDT-58 (Ecuador · D.E. 255 / SUT 2026)"
   };
 
   const SHORT_INST_NAMES = {
@@ -222,7 +226,11 @@
     "phq8-gad7-es-1.0": "PHQ-8 + GAD-7 (Poblacional)",
     "onet-mini-ip-es-1.0": "Orientación Vocacional (Holland · 30 ítems)",
     "bivec-ip30-beta-2.0": "Vocacional BIVEC-IP-30 (Beta)",
-    "cbi-19-es-1.0": "Burnout Laboral (CBI-19 · 19 ítems)"
+    "cbi-19-es-1.0": "Burnout Laboral (CBI-19 · 19 ítems)",
+    "nom035-g1-mx-1.0": "NOM-035 Guía I (ATS · 20 ítems)",
+    "nom035-g2-mx-1.0": "NOM-035 Guía II (46 ítems)",
+    "nom035-g3-mx-1.0": "NOM-035 Guía III (72 ítems)",
+    "mdt-rps-58-ec-1.0": "Riesgo Psicosocial MDT-58 (Ecuador)"
   };
 
   const SWISS = {

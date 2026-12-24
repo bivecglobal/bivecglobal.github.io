@@ -254,13 +254,8 @@
       if (!areaMap[s.area]) areaMap[s.area] = [];
       areaMap[s.area].push(s.res);
     });
-    var areas = [], suppressedAreas = [];
-    Object.keys(areaMap).sort().forEach(function (areaName) {
+    var rawAreas = Object.keys(areaMap).sort().map(function (areaName) {
       var list = areaMap[areaName];
-      if (list.length < minAreaN) {
-        suppressedAreas.push({ area: areaName, n: list.length });
-        return;
-      }
       var sTot = 0, aC = 0, mC = 0, bC = 0;
       list.forEach(function (r) {
         sTot += r.total;
@@ -269,16 +264,40 @@
         else bC++;
       });
       var avg = Math.round((sTot / list.length) * 100) / 100;
-      areas.push({
-        area: areaName, n: list.length, avg: avg, band: classify(avg, 116, 174),
+      return {
+        area: areaName, n: list.length, suppressed: list.length < minAreaN, secondarySuppressed: false,
+        avg: avg, band: classify(avg, 116, 174),
         pctAlto: Math.round((aC / list.length) * 1000) / 10,
         pctMedio: Math.round((mC / list.length) * 1000) / 10,
         pctBajo: Math.round((bC / list.length) * 1000) / 10
-      });
+      };
     });
+    // Secondary Anti-Subtraction Suppression (LOPDP / Res. SPDP-SPD-2026-0055-R)
+    var primSup = rawAreas.filter(function (a) { return a.suppressed; });
+    if (primSup.length === 1 && rawAreas.length >= 2) {
+      var visSorted = rawAreas.filter(function (a) { return !a.suppressed; }).sort(function (a, b) { return a.n - b.n; });
+      if (visSorted.length) {
+        visSorted[0].suppressed = true;
+        visSorted[0].secondarySuppressed = true;
+      }
+    }
+    var areas = [], suppressedAreas = [];
+    rawAreas.forEach(function (a) {
+      if (a.suppressed) {
+        suppressedAreas.push({
+          area: a.area,
+          secondarySuppressed: a.secondarySuppressed,
+          note: a.secondarySuppressed ? "Protegido (supresión secundaria anti-sustracción)" : "Protegido por LOPDP (n < " + minAreaN + ")"
+        });
+      } else {
+        areas.push(a);
+      }
+    });
+    var flaggedCount = scored.filter(function (s) { return !s.res.validity.ok; }).length;
 
     return {
       n: n,
+      flaggedCount: flaggedCount,
       global: {
         avg: gAvg, band: gBand,
         pctAlto: Math.round((gAlto / n) * 1000) / 10,
@@ -292,15 +311,25 @@
     };
   }
 
+  function decodeCompactRow(compactStr, scoresJsonRaw) {
+    var meta = {};
+    try { meta = typeof scoresJsonRaw === "string" ? JSON.parse(scoresJsonRaw) : (scoresJsonRaw || {}); } catch (e) {}
+    var s = String(compactStr || meta.compact || "");
+    var arr = s.split("").slice(0, 58).map(function (c) { return Number(c); });
+    if (arr.length !== 58 || !arr.every(function (v) { return v >= 1 && v <= 4; })) return null;
+    return { area: meta.area || "General", responses: arr, sociodem: meta.sociodem || null };
+  }
+
   return {
-    VERSION: "1.0.0",
+    VERSION: "1.1.0",
     INSTRUMENT_ID: "mdt-rps-58-ec-1.0",
-    LEGAL_BASIS: "Decreto Ejecutivo 255 (2024), Acuerdo Ministerial MDT-2024-196 (Anexo 3 / SUT) y Acuerdo Ministerial MDT-2025-102 (reforma MDT-2025-186, deroga MDT-2017-0082).",
+    LEGAL_BASIS: "Decreto Ejecutivo 255 (2024), Acuerdo Ministerial MDT-2024-196 (Anexo 3 / SUT), MDT-2025-102 y reforma MDT-2025-186 (deroga MDT-2017-0082), AM MSP 00004-2026 (SISAT) y LOPDP / Res. SPDP-SPD-2026-0055-R.",
     LIKERT: LIKERT,
     DIMENSIONS: DIMENSIONS,
     SUBDIMENSIONS_D8: SUBDIMENSIONS_D8,
     ITEMS: ITEMS,
     classify: classify,
+    decodeCompactRow: decodeCompactRow,
     scoreIndividual: scoreIndividual,
     scoreGroup: scoreGroup
   };

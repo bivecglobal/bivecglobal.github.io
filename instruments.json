@@ -123,6 +123,32 @@
       "docs_url": "https://somosbivec.com/test-burnout-cbi/recursos",
       "norms_csv": "https://somosbivec.com/test-burnout-cbi/archivos/BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv",
       "keywords": "burnout desgaste laboral cbi-19 copenhagen burnout inventory regema prisma alternativa maslach mbi dspace estres ocupacional empresas rrhh n8n make"
+    },
+    {
+      "id": "nom035-stps-2018-mx",
+      "name": "Suite NOM-035-STPS-2018 (México · Guías I, II y III)",
+      "jurisdiction": "MX",
+      "category": "regulatory_psychosocial",
+      "items": [
+        20,
+        46,
+        72
+      ],
+      "license": "Public Domain (DOF 23/10/2018)",
+      "url": "https://somosbivec.com/nom-035/",
+      "app_url": "https://somosbivec.com/test-nom-035/",
+      "resources_url": "https://somosbivec.com/nom-035/recursos/"
+    },
+    {
+      "id": "mdt-rps-58-ec-1.0",
+      "name": "Evaluación de Riesgo Psicosocial MDT-58 (Ecuador · SUT 2026)",
+      "jurisdiction": "EC",
+      "category": "regulatory_psychosocial",
+      "items": 58,
+      "license": "Public Domain (MDT Ecuador · D.E. 255 / MDT-2024-196 / MDT-2025-102/186)",
+      "url": "https://somosbivec.com/riesgo-psicosocial-ecuador/",
+      "app_url": "https://somosbivec.com/test-riesgo-psicosocial-ecuador/",
+      "resources_url": "https://somosbivec.com/riesgo-psicosocial-ecuador/recursos/"
     }
   ],
   "organization_id": "https://somosbivec.com/#organization",

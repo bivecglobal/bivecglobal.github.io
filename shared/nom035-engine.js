@@ -996,15 +996,33 @@
       if (!areaMap[x.area]) areaMap[x.area] = [];
       areaMap[x.area].push(x.res);
     });
-    var areas = Object.keys(areaMap).sort().map(function (aName) {
+    var rawAreas = Object.keys(areaMap).sort().map(function (aName) {
       var list = areaMap[aName];
-      if (list.length < kMin) {
-        return { area: aName, n: list.length, suppressed: true, note: "Suprimido por confidencialidad (n < " + kMin + ")" };
-      }
       var am = list.reduce(function (a, r) { return a + r.cFinal; }, 0) / list.length;
       var al = classifyBand(am, spec.finalCuts);
       var ah = (list.filter(function (r) { return r.level === "alto" || r.level === "muy_alto"; }).length / list.length) * 100;
-      return { area: aName, n: list.length, suppressed: false, mean: Number(am.toFixed(2)), level: al.code, levelLabel: al.label, color: al.color, highRiskPct: Number(ah.toFixed(1)) };
+      return {
+        area: aName, n: list.length, suppressed: list.length < kMin, secondarySuppressed: false,
+        mean: Number(am.toFixed(2)), level: al.code, levelLabel: al.label, color: al.color, highRiskPct: Number(ah.toFixed(1))
+      };
+    });
+    // Secondary Anti-Subtraction Suppression: if exactly 1 area is suppressed and >= 2 areas exist, also suppress the next-smallest area so subtracting visible areas from total cannot expose the small group.
+    var primarySup = rawAreas.filter(function (a) { return a.suppressed; });
+    if (primarySup.length === 1 && rawAreas.length >= 2) {
+      var visibleSorted = rawAreas.filter(function (a) { return !a.suppressed; }).sort(function (a, b) { return a.n - b.n; });
+      if (visibleSorted.length) {
+        visibleSorted[0].suppressed = true;
+        visibleSorted[0].secondarySuppressed = true;
+      }
+    }
+    var areas = rawAreas.map(function (a) {
+      if (a.suppressed) {
+        return {
+          area: a.area, n: null, suppressed: true, secondarySuppressed: a.secondarySuppressed,
+          note: a.secondarySuppressed ? "Protegido (supresión secundaria anti-sustracción)" : "Protegido por confidencialidad (n < " + kMin + ")"
+        };
+      }
+      return a;
     });
 
     return {
@@ -1026,8 +1044,48 @@
     };
   }
 
+  // Official STPS PEC Capítulo 10 Tabla 1 (worker interviews during inspection)
+  function calcPecInterviews(N) {
+    var pop = Math.floor(Number(N) || 0);
+    if (pop <= 0) return 0;
+    if (pop <= 15) return 1;
+    if (pop <= 50) return 2;
+    if (pop <= 105) return 3;
+    return Math.min(15, Math.ceil(pop / 35));
+  }
+
+  function decodeCompactRow(instId, compactStr, scoresJsonRaw) {
+    var meta = {};
+    try { meta = typeof scoresJsonRaw === "string" ? JSON.parse(scoresJsonRaw) : (scoresJsonRaw || {}); } catch (e) {}
+    var area = meta.area || "General";
+    var flt = meta.filters || {};
+    var s = String(compactStr || meta.compact || "");
+    if (instId === "nom035-g1-mx-1.0") {
+      var arr1 = s.split("").slice(0, 20).map(function (c) { return c === "1"; });
+      return { area: area, answers: arr1, filters: flt, sociodem: meta.sociodem || null };
+    }
+    var len = instId === "nom035-g2-mx-1.0" ? 46 : 72;
+    var respObj = {};
+    var hasClientes = false, hasJefe = false;
+    var cStart = len === 46 ? 41 : 65, jStart = len === 46 ? 44 : 69;
+    for (var i = 1; i <= len; i++) {
+      var ch = s.charAt(i - 1);
+      if (ch >= "0" && ch <= "4") {
+        respObj[i] = Number(ch);
+        if (i >= cStart && i < jStart) hasClientes = true;
+        if (i >= jStart) hasJefe = true;
+      }
+    }
+    return {
+      area: area,
+      responses: respObj,
+      filters: { clientes: flt.clientes !== undefined ? !!flt.clientes : hasClientes, jefe: flt.jefe !== undefined ? !!flt.jefe : hasJefe },
+      sociodem: meta.sociodem || null
+    };
+  }
+
   return {
-    version: "1.0.0",
+    version: "1.1.0",
     source: "NOM-035-STPS-2018 (DOF, 23 de octubre de 2018)",
     LIKERT: LIKERT,
     LEVELS: LEVELS,
@@ -1040,6 +1098,8 @@
     G2_SPEC: G2_SPEC,
     G3_SPEC: G3_SPEC,
     calcSampleSize: calcSampleSize,
+    calcPecInterviews: calcPecInterviews,
+    decodeCompactRow: decodeCompactRow,
     itemPoints: itemPoints,
     scoreGuia1: scoreGuia1,
     scoreGuia2: scoreGuia2,

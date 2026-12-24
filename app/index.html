@@ -977,9 +977,9 @@ function instMeta(id) {
     "phq8-gad7-es-1.0": { base: PHQGAD_URL, family: "phq-gad", tag: "PHQ8+GAD", name: "Depresión y Ansiedad (PHQ-8 + GAD-7)", dur: "2–3 min", directParam: "applyHere=1", modeParam: "&mode=phq8" },
     "onet-mini-ip-es-1.0": { base: VOC_URL, family: "vocacional", tag: "HOLLAND", name: "Orientación Vocacional (Holland)", dur: "3–4 min", directParam: "directo=1", modeParam: "" },
     "cbi-19-es-1.0": { base: CBI_URL, family: "burnout", tag: "CBI-19", name: "Burnout Laboral (CBI-19)", dur: "3 min", directParam: "applyHere=1", modeParam: "" },
-    "nom035-g1-mx-1.0": { base: NOM035_URL, family: "nom035", tag: "NOM-035 I", name: "NOM-035 Guía I · ATS (México)", dur: "2–3 min", directParam: "guia=g1", modeParam: "&guia=g1" },
-    "nom035-g2-mx-1.0": { base: NOM035_URL, family: "nom035", tag: "NOM-035 II", name: "NOM-035 Guía II · 46 ítems (México)", dur: "6–8 min", directParam: "guia=g2", modeParam: "&guia=g2" },
-    "nom035-g3-mx-1.0": { base: NOM035_URL, family: "nom035", tag: "NOM-035 III", name: "NOM-035 Guía III · 72 ítems (México)", dur: "10–12 min", directParam: "guia=g3", modeParam: "&guia=g3" },
+    "nom035-g1-mx-1.0": { base: NOM035_URL, family: "nom035", tag: "NOM-035 I", name: "NOM-035 Guía I · ATS (México)", dur: "2–3 min", directParam: "directo=1", modeParam: "&guia=g1" },
+    "nom035-g2-mx-1.0": { base: NOM035_URL, family: "nom035", tag: "NOM-035 II", name: "NOM-035 Guía II · 46 ítems (México)", dur: "6–8 min", directParam: "directo=1", modeParam: "&guia=g2" },
+    "nom035-g3-mx-1.0": { base: NOM035_URL, family: "nom035", tag: "NOM-035 III", name: "NOM-035 Guía III · 72 ítems (México)", dur: "10–12 min", directParam: "directo=1", modeParam: "&guia=g3" },
     "mdt-rps-58-ec-1.0": { base: MDT58_URL, family: "mdt58", tag: "MDT-58 EC", name: "Riesgo Psicosocial MDT-58 (Ecuador)", dur: "8–10 min", directParam: "directo=1", modeParam: "" }
   };
   return map[id] || map["bf-es-1.3"];
@@ -1554,7 +1554,7 @@ async function logout() {
     const qView = (sp.get("view") || "").trim().toLowerCase();
     const qInst = (sp.get("inst") || "").trim().toLowerCase();
     if (qView === "grupos" || qView === "grupo" || qView === "one" || qInst) {
-      const famMap = { cbi19: "burnout", "cbi-19": "burnout", burnout: "burnout", voc: "vocacional", vocacional: "vocacional", holland: "vocacional", phq: "phq-gad", "phq-gad": "phq-gad", bf: "bf-es", "bf-es": "bf-es" };
+      const famMap = { cbi19: "burnout", "cbi-19": "burnout", burnout: "burnout", voc: "vocacional", vocacional: "vocacional", holland: "vocacional", phq: "phq-gad", "phq-gad": "phq-gad", bf: "bf-es", "bf-es": "bf-es", nom035: "nom035", "nom-035": "nom035", mdt58: "mdt58", "mdt-58": "mdt58", ecuador: "mdt58" };
       sessionStorage.setItem("bivec:pending_new_eval", JSON.stringify({
         tab: (qView === "grupos" || qView === "grupo") ? "group" : "one",
         family: famMap[qInst] || ""
@@ -1916,6 +1916,36 @@ function renderMain() {
           <a class="btn btn-ghost btn-sm" style="min-height:40px;" href="${CBI_URL}recursos" target="_blank" rel="noopener noreferrer">Manual BIVEC-MT-04 y Excel ↗</a>
         </div>
       </div>
+      <div class="card" style="border-color:#b8c7dc;background:#fcfdff;margin-bottom:1.35rem;">
+        <div>
+          <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.45rem;">
+            <span class="tag ok"><span class="dot"></span>Disponible ahora</span>
+            <span class="tag">México · NOM-035-STPS-2018</span>
+            <span class="tag">20, 46 o 72 ítems</span>
+          </div>
+          <h3>Suite NOM-035-STPS-2018 (Guías I, II y III · México)</h3>
+          <p>Evaluación oficial DOF con enlace anónimo para centros de trabajo, blindaje por área (n ≥ 5 + anti-sustracción), Ecuación 1 muestral, Informe Numeral 7.7 en Word (.docx) con gráficos 300 DPI y Excel.</p>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-sm" style="min-height:40px;" onclick="openNewEvalModal('group','nom035')">+ Crear enlace empresa</button>
+          <a class="btn btn-ghost btn-sm" style="min-height:40px;" href="/nom-035/" target="_blank" rel="noopener noreferrer">Guía oficial y recursos ↗</a>
+        </div>
+      </div>
+      <div class="card" style="border-color:#b8c7dc;background:#fcfdff;margin-bottom:1.35rem;">
+        <div>
+          <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.45rem;">
+            <span class="tag ok"><span class="dot"></span>Disponible ahora</span>
+            <span class="tag">Ecuador · SUT 2026</span>
+            <span class="tag">58 ítems · MDT-2025-102/186</span>
+          </div>
+          <h3>Evaluación de Riesgo Psicosocial MDT-58 (Ecuador · 2026)</h3>
+          <p>Cuestionario oficial del Ministerio del Trabajo actualizado a D.E. 255, MDT-2024-196 y MDT-2025-102/186 (deroga MDT-2017-0082), alertas PEDVAL, Informe Técnico (.docx) y Plan Anual SUT en 3 niveles.</p>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-sm" style="min-height:40px;" onclick="openNewEvalModal('group','mdt58')">+ Crear enlace empresa</button>
+          <a class="btn btn-ghost btn-sm" style="min-height:40px;" href="/riesgo-psicosocial-ecuador/" target="_blank" rel="noopener noreferrer">Normativa 2026 y recursos ↗</a>
+        </div>
+      </div>
       <div class="card" style="border-color:#CBD5E1;background:#F8FAFC;margin-bottom:1.35rem;">
         <div>
           <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.45rem;">
@@ -2055,7 +2085,7 @@ function renderMain() {
       </div>`;
   } else {
     const sortLblMap = { recent: "Recientes", responses: "Respuestas", name: "A–Z" };
-    const instLblMap = { all: "Todos los tests", "bf-es": "Big Five", "phq-gad": "Depresión y Ansiedad", vocacional: "Orientación Vocacional", burnout: "Burnout (CBI-19)" };
+    const instLblMap = { all: "Todos los tests", "bf-es": "Big Five", "phq-gad": "Depresión y Ansiedad", vocacional: "Orientación Vocacional", burnout: "Burnout (CBI-19)", nom035: "NOM-035 (México)", mdt58: "MDT-58 (Ecuador)" };
     const fams = new Set(baseList.map(s => instMeta(s.instrument_id).family));
     if (fams.size < 2 && instFilter !== "all") instFilter = "all";
     const instDropHtml = fams.size >= 2 ? `
@@ -2070,6 +2100,8 @@ function renderMain() {
               <button type="button" class="csort-opt ${instFilter==='phq-gad'?'active':''}" onclick="pickEvalInst('phq-gad')"><span>Depresión y Ansiedad</span>${instFilter==='phq-gad'?'<span>✓</span>':''}</button>
               <button type="button" class="csort-opt ${instFilter==='vocacional'?'active':''}" onclick="pickEvalInst('vocacional')"><span>Orientación Vocacional</span>${instFilter==='vocacional'?'<span>✓</span>':''}</button>
               <button type="button" class="csort-opt ${instFilter==='burnout'?'active':''}" onclick="pickEvalInst('burnout')"><span>Burnout (CBI-19)</span>${instFilter==='burnout'?'<span>✓</span>':''}</button>
+              <button type="button" class="csort-opt ${instFilter==='nom035'?'active':''}" onclick="pickEvalInst('nom035')"><span>NOM-035 (México)</span>${instFilter==='nom035'?'<span>✓</span>':''}</button>
+              <button type="button" class="csort-opt ${instFilter==='mdt58'?'active':''}" onclick="pickEvalInst('mdt58')"><span>MDT-58 (Ecuador)</span>${instFilter==='mdt58'?'<span>✓</span>':''}</button>
             </div>
           </div>` : "";
     bodyHtml = `
@@ -2660,6 +2692,19 @@ function pickEvalFamily(fam, btn) {
   if (subWrap) subWrap.style.display = (fam === "phq-gad") ? "block" : "none";
   const nomWrap = document.getElementById("evNomSubWrap");
   if (nomWrap) nomWrap.style.display = (fam === "nom035") ? "block" : "none";
+  const isRegSuite = (fam === "nom035" || fam === "mdt58");
+  const combChk = document.getElementById("evCombineChk");
+  if (combChk) {
+    if (isRegSuite) combChk.checked = false;
+    const combRow = combChk.closest("label") || combChk.parentElement;
+    if (combRow) combRow.style.display = isRegSuite ? "none" : "";
+  }
+  if (isRegSuite) {
+    if (evalTab !== "group" && typeof setEvalTab === "function") setEvalTab("group");
+    if (typeof setSegVal === "function") setSegVal("evPurposeGrid", "evPurpose", "organizaciones");
+    const jSel = document.getElementById("evJurisdiction");
+    if (jSel) jSel.value = (fam === "nom035") ? "MX" : "EC";
+  }
   syncEvalInstrument();
 }
 
@@ -2761,11 +2806,11 @@ function resetEvalModalForm(defaultFamily) {
   const adv = document.getElementById("evAdvOpts");
   if (adv) adv.open = false;
   pickPhqSub("phq-gad-es-1.0");
-  _lastSingleFamily = (defaultFamily === "phq-gad" || defaultFamily === "vocacional" || defaultFamily === "burnout") ? defaultFamily : "bf-es";
-  setSegVal("evPurposeGrid", "evPurpose", defaultFamily === "vocacional" ? "educacion" : (defaultFamily === "burnout" ? "organizaciones" : "investigacion"));
+  _lastSingleFamily = (defaultFamily === "phq-gad" || defaultFamily === "vocacional" || defaultFamily === "burnout" || defaultFamily === "nom035" || defaultFamily === "mdt58") ? defaultFamily : "bf-es";
+  setSegVal("evPurposeGrid", "evPurpose", defaultFamily === "vocacional" ? "educacion" : ((defaultFamily === "burnout" || defaultFamily === "nom035" || defaultFamily === "mdt58") ? "organizaciones" : "investigacion"));
   document.querySelectorAll("#evalModal .cselect.open").forEach(x => x.classList.remove("open"));
   toggleCombineBattery(defaultFamily === "battery");
-  if (defaultFamily === "phq-gad" || defaultFamily === "vocacional" || defaultFamily === "burnout") pickEvalFamily(defaultFamily);
+  if (defaultFamily === "phq-gad" || defaultFamily === "vocacional" || defaultFamily === "burnout" || defaultFamily === "nom035" || defaultFamily === "mdt58") pickEvalFamily(defaultFamily);
   syncBatteryPayButton();
   document.getElementById("inlineFolderBox").style.display = "none";
 }
@@ -3171,7 +3216,7 @@ function openRowMenu(ev, code) {
   const isClin1 = im.family === "phq-gad";
   const isClin2 = Boolean(im2 && im2.family === "phq-gad");
   const n2Tot = s2 ? (s2.total_n || 0) : 0;
-  const addTestBtn = (isInd && !s2)
+  const addTestBtn = (isInd && !s2 && im.family !== "nom035" && im.family !== "mdt58")
     ? (im.family === "bf-es"
         ? `<button type="button" class="ctx-item" style="color:#0F766E;font-weight:600;" data-code="${esc(s.code)}" onclick="closeRowMenu();attachSecondTestFromSuite(this.dataset.code,'onet-mini-ip-es-1.0')">+ Agregar Orientación Vocacional (Gratis)</button><button type="button" class="ctx-item" style="color:#0F766E;font-weight:600;" data-code="${esc(s.code)}" onclick="closeRowMenu();attachSecondTestFromSuite(this.dataset.code,'phq-gad-es-1.0')">+ Agregar Depresión / Ansiedad (Gratis)</button><button type="button" class="ctx-item" style="color:#0F766E;font-weight:600;" data-code="${esc(s.code)}" onclick="closeRowMenu();attachSecondTestFromSuite(this.dataset.code,'cbi-19-es-1.0')">+ Agregar Burnout CBI-19 (Gratis)</button>`
         : (im.family === "burnout"
