@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#FFFFFF" />
-  <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
+  <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");if(new URLSearchParams(location.search).has("panel"))document.documentElement.classList.add("pp-early-panel");}catch(e){}</script>
   <title>Test NOM-035-STPS-2018 Online Gratis (Guías I, II y III) | BIVEC Open Lab</title>
   <meta name="description" content="Aplica online gratis los cuestionarios oficiales NOM-035-STPS-2018 (Guía I ATS, Guía II 46 ítems, Guía III 72 ítems) sin registro. Calificación exacta DOF, Word Numeral 7.7 y Excel." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
@@ -27,8 +27,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261224v17" />
-  <script src="/shared/bivec-paywall.js?v=20261224v17" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261224v172" />
+  <link rel="stylesheet" href="/shared/psicosocial-panel.css?v=20261224v172" />
+  <script src="/shared/bivec-paywall.js?v=20261224v172" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -167,6 +168,8 @@
           <a class="bvc-dd-a" href="/phq-gad/"><strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong><span>Tamizaje clínico · 16 preguntas · baremos</span></a>
           <a class="bvc-dd-a" href="/orientacion-vocacional/"><strong>Orientación Vocacional (Holland)</strong><span>30 actividades · carreras y salarios</span></a>
           <a class="bvc-dd-a" href="/burnout-laboral/"><strong>Burnout Laboral (CBI-19)</strong><span>Desgaste personal, laboral y con clientes</span></a>
+          <a class="bvc-dd-a" href="/nom-035/" style="border-top:1px solid #E2E8F0;margin-top:0.25rem;padding-top:0.55rem;"><strong>NOM-035 México (STPS)</strong><span>Guías I, II y III · Ecuación 1 · Word Numeral 7.7</span></a>
+          <a class="bvc-dd-a" href="/riesgo-psicosocial-ecuador/"><strong>Riesgo Psicosocial Ecuador (MDT-58)</strong><span>Vigente 2026 (D.E. 255 / SUT) · Word y Plan Anual</span></a>
         </div>
       </div>
 
@@ -210,6 +213,7 @@
 </div>
 <div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
 <!-- BIVEC:HEADER:END -->
+  <div id="psicoPanelRoot"></div>
   <main class="app-wrap">
     <nav id="crumbBar" class="crumb no-print" aria-label="Ruta">
       <a href="/">Inicio</a> › <a href="/nom-035/">NOM-035 México</a> › <span>Aplicador oficial</span>
@@ -220,14 +224,6 @@
       <h1>Evaluación cerrada</h1>
       <p class="lead">Este enlace organizacional ya cerró su periodo de recolección. Si necesitas soporte, contacta a Talento Humano o al responsable del estudio.</p>
     </div>
-
-    <!-- PANEL GRUPAL (?panel=CODE desde Mi cuenta) -->
-    <section id="secPanel" class="card hidden">
-      <span class="pill">Panel Organizacional NOM-035-STPS-2018 · Mi cuenta</span>
-      <h1 id="panelTitle">Resultados del centro de trabajo</h1>
-      <p id="panelSub" class="lead">Cargando protocolos anónimos...</p>
-      <div id="panelBody"></div>
-    </section>
 
     <!-- INTRO / SELECTOR -->
     <section id="secIntro" class="card">
@@ -397,9 +393,12 @@
   </div>
 </footer>
 
-  <script src="/shared/bivec-chrome.js?v=20261224v17" defer></script>
-  <script src="/shared/nom035-engine.js?v=20261224v17"></script>
-  <script src="/shared/psicosocial-reports.js?v=20261224v17"></script>
+  <script src="/shared/bivec-chrome.js?v=20261224v172" defer></script>
+  <script src="/shared/bivec-consent-legal.js?v=20261224v172" defer></script>
+  <script src="/shared/bivec-local-roster.js?v=20261224v172" defer></script>
+  <script src="/shared/nom035-engine.js?v=20261224v172"></script>
+  <script src="/shared/psicosocial-reports.js?v=20261224v172"></script>
+  <script src="/shared/psicosocial-panel.js?v=20261224v172"></script>
   <script>
   (function () {
     "use strict";
@@ -412,6 +411,7 @@
     var panelCode = (qs.get("panel") || "").trim();
     var studyCode = (qs.get("estudio") || qs.get("code") || "").trim() || null;
     var participantCode = (qs.get("pid") || "").trim();
+    var isDirectStart = qs.get("directo") === "1";
     var gParam = (qs.get("guia") || qs.get("g") || "").toLowerCase();
 
     var state = {
@@ -432,168 +432,19 @@
     var elQuiz = document.getElementById("secQuiz");
     var elRes = document.getElementById("secResults");
     var elBlind = document.getElementById("secBlindDone");
-    var elPanel = document.getElementById("secPanel");
     var elBanner = document.getElementById("studyBanner");
 
     function esc(s) { return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
-    function getSessionToken() {
-      try {
-        var raw = localStorage.getItem("bivec:session");
-        if (!raw) return "";
-        if (raw.charAt(0) === "{") return JSON.parse(raw).token || "";
-        return raw;
-      } catch (e) { return ""; }
-    }
 
     // =========================================================================
-    // A. GROUP RESULTS PANEL MODE (?panel=CODE from Mi cuenta)
+    // A. UNIFIED PANEL MODE (?panel=CODE from Mi cuenta — Big Five Parity)
     // =========================================================================
     if (panelCode) {
-      elIntro.classList.add("hidden");
-      elPanel.classList.remove("hidden");
-      loadGroupPanel(panelCode);
+      var panelRoot = document.getElementById("psicoPanelRoot");
+      if (window.BivecPsicoPanel && panelRoot) {
+        window.BivecPsicoPanel.mount({ suite: "nom035", code: panelCode, rootEl: panelRoot });
+      }
       return;
-    }
-
-    async function loadGroupPanel(code) {
-      var token = getSessionToken();
-      var hashKey = ((location.hash || "").match(/key=([^&]+)/) || [])[1] || qs.get("key") || "";
-      var headers = {};
-      if (token) headers["Authorization"] = "Bearer " + token;
-      var url = API + "/api/studies/" + encodeURIComponent(code) + "/export" + (hashKey ? ("?key=" + encodeURIComponent(hashKey)) : "");
-      try {
-        var resp = await fetch(url, { headers: headers });
-        var data = await resp.json();
-        if (!resp.ok || !data.ok) {
-          document.getElementById("panelSub").textContent = data.error || "Inicia sesión en Mi cuenta para ver los resultados de este estudio.";
-          document.getElementById("panelBody").innerHTML = '<a href="/app/" class="btn btn-primary">Ir a Mi cuenta →</a>';
-          return;
-        }
-        renderGroupPanel(data);
-      } catch (e) {
-        document.getElementById("panelSub").textContent = "Error de conexión al cargar el panel de resultados.";
-      }
-    }
-
-    function renderGroupPanel(data) {
-      var st = data.study || {};
-      var rows = data.rows || [];
-      var audit = data.consent_audit || {};
-      var ent = data.entitlements || {};
-      var instId = st.instrument_id || "nom035-g2-mx-1.0";
-      var guide = instId === "nom035-g1-mx-1.0" ? "g1" : (instId === "nom035-g3-mx-1.0" ? "g3" : "g2");
-
-      document.getElementById("panelTitle").textContent = (st.title || "Estudio NOM-035") + " (" + st.code + ")";
-      document.getElementById("panelSub").textContent = (st.institution ? st.institution + " · " : "") + "Instrumento: " + instId + " · Total recibidos: " + rows.length;
-
-      var decoded = rows.map(function (r) {
-        var d = NOM.decodeCompactRow(instId, r.responses_120, r.scores_json);
-        return d;
-      });
-      var grp = NOM.scoreGroup(guide, decoded, { kMin: 5 });
-      var isUnlocked = rows.length <= 15 || ent.workspace_pro || st.tier === "study_pass" || st.tier === "pro";
-
-      var body = document.getElementById("panelBody");
-      if (!rows.length) {
-        var shareUrl = location.origin + "/test-nom-035/?estudio=" + encodeURIComponent(st.code) + "&guia=" + guide;
-        body.innerHTML = '<div class="study-banner">Aún no hay respuestas registradas. Comparte este enlace anónimo con tu equipo:<br><code>' + esc(shareUrl) + '</code></div>'
-          + '<div class="btn-row"><button type="button" class="btn btn-primary" onclick="navigator.clipboard.writeText(\'' + esc(shareUrl) + '\');this.textContent=\'Enlace copiado ✓\'">Copiar enlace anónimo</button><a href="/app/" class="btn btn-sec">← Volver a Mi cuenta</a></div>';
-        return;
-      }
-
-      if (guide === "g1") {
-        body.innerHTML =
-          '<div class="kpi-grid">' +
-            '<div class="kpi-box"><div class="kpi-lbl">Evaluados (n)</div><div class="kpi-val">' + grp.n + '</div></div>' +
-            '<div class="kpi-box"><div class="kpi-lbl">Expuestos (Secc. I)</div><div class="kpi-val">' + grp.exposedCount + '</div></div>' +
-            '<div class="kpi-box"><div class="kpi-lbl">Requieren valoración clínica</div><div class="kpi-val" style="color:#B91C1C;">' + grp.referralCount + '</div></div>' +
-            '<div class="kpi-box"><div class="kpi-lbl">% Canalización</div><div class="kpi-val">' + grp.referralPct + ' %</div></div>' +
-          '</div>' +
-          '<p style="font-size:.9rem;color:#475569;">Recuerda que la Guía I (ATS) requiere resguardo confidencial nominal interno para canalización médica (Numeral 5.5 y LFPDPPP).</p>' +
-          '<div class="btn-row"><a href="/v/?c=' + encodeURIComponent(st.code) + '" target="_blank" class="btn btn-primary">Ver constancia criptográfica /v/</a><a href="/app/" class="btn btn-sec">← Volver a Mi cuenta</a></div>';
-        return;
-      }
-
-      var domBars = grp.domains.map(function (d) {
-        var maxD = (guide === "g2" ? NOM.G2_SPEC : NOM.G3_SPEC).domains.find(function (x) { return x.id === d.id; }).items.length * 4;
-        var pct = Math.min(100, Math.round((d.mean / maxD) * 100));
-        return '<div class="bar-row"><div class="bar-head"><span>' + esc(d.name) + '</span><span>' + d.mean.toFixed(1).replace(".", ",") + ' · <strong style="color:' + d.color + ';">' + d.levelLabel + '</strong> (' + d.highRiskPct + ' % Alto/Muy alto)</span></div><div class="bar-track"><div class="bar-fill" style="width:' + pct + '%;background:' + d.color + ';"></div></div></div>';
-      }).join("");
-
-      var areaRows = grp.areas.map(function (a) {
-        if (a.suppressed) return '<tr><td>' + esc(a.area) + '</td><td colspan="4" style="font-style:italic;color:#64748B;">' + esc(a.note) + '</td></tr>';
-        return '<tr><td><strong>' + esc(a.area) + '</strong></td><td>' + a.n + '</td><td>' + a.mean.toFixed(1).replace(".", ",") + '</td><td><strong style="color:' + a.color + ';">' + a.levelLabel + '</strong></td><td>' + a.highRiskPct + ' %</td></tr>';
-      }).join("");
-
-      var gateNote = !isUnlocked
-        ? '<div class="study-banner" style="background:#FFFBEB;border-color:#FDE68A;color:#78350F;"><strong>Estudio de ' + grp.n + ' personas:</strong> el diagnóstico global y por dominios está visible gratis. Para descargar el <strong>Informe Oficial Word Numeral 7.7 (.docx) con gráficos 300 DPI, desglose por áreas, Excel crudo SPSS y Constancia /v/</strong> (hasta 500 trabajadores), activa el Pase de Estudio: <strong>$29 USD (~$580 MXN aprox. · pago único, sin suscripción)</strong>.</div>'
-        : '';
-
-      body.innerHTML =
-        '<div class="kpi-grid">' +
-          '<div class="kpi-box"><div class="kpi-lbl">Protocolos (n)</div><div class="kpi-val">' + grp.n + '</div></div>' +
-          '<div class="kpi-box"><div class="kpi-lbl">C_final promedio</div><div class="kpi-val">' + grp.cFinalMean.toFixed(1).replace(".", ",") + '</div></div>' +
-          '<div class="kpi-box"><div class="kpi-lbl">Nivel global</div><div class="kpi-val" style="color:' + grp.color + ';font-size:1.15rem;">' + grp.levelLabel + '</div></div>' +
-          '<div class="kpi-box"><div class="kpi-lbl">Calidad (alertas)</div><div class="kpi-val">' + grp.flaggedCount + '</div></div>' +
-        '</div>' +
-        gateNote +
-        '<h2 style="font-size:1.05rem;color:var(--brand);margin:16px 0 8px;">Riesgo por Dominio (DOF)</h2>' + domBars +
-        '<h2 style="font-size:1.05rem;color:var(--brand);margin:20px 0 8px;">Desglose por Área (n &ge; 5 + supresión anti-sustracción)</h2>' +
-        '<div class="tbl-scroll"><table class="res-tbl"><thead><tr><th>Área</th><th>n</th><th>C_final</th><th>Nivel</th><th>% Alto/Muy alto</th></tr></thead><tbody>' + areaRows + '</tbody></table></div>' +
-        '<details class="meta-acc" open><summary>Datos del centro de trabajo y responsable para tu Informe Word Numeral 7.7</summary>' +
-          '<div class="field-grid" style="margin-top:10px;">' +
-            '<div class="field"><label for="pOrgName">Razón social</label><input id="pOrgName" value="' + esc(st.institution || "") + '" placeholder="Nombre o razón social" /></div>' +
-            '<div class="field"><label for="pOrgRfc">RFC (opcional)</label><input id="pOrgRfc" placeholder="Ej. ABC010101XYZ" /></div>' +
-            '<div class="field"><label for="pOrgAddr">Domicilio</label><input id="pOrgAddr" placeholder="Domicilio del centro de trabajo" /></div>' +
-            '<div class="field"><label for="pOrgAct">Actividad principal</label><input id="pOrgAct" placeholder="Giro económico" /></div>' +
-            '<div class="field"><label for="pOrgN">Plantilla total (N)</label><input id="pOrgN" type="number" min="1" value="' + grp.n + '" /></div>' +
-            '<div class="field"><label for="pOrgEval">Responsable y Cédula Prof.</label><input id="pOrgEval" placeholder="Nombre completo" /></div>' +
-            '<div class="field"><label for="pOrgCed">Número de Cédula Profesional</label><input id="pOrgCed" placeholder="Ej. 12345678" /></div>' +
-          '</div>' +
-        '</details>' +
-        '<div class="btn-row" style="margin-top:14px;">' +
-          '<button id="pBtnDocx" type="button" class="btn btn-primary">' + (isUnlocked ? 'Descargar Word Numeral 7.7 (.docx)' : 'Desbloquear Word + Excel ($29 USD / ~$580 MXN)') + '</button>' +
-          '<button id="pBtnXlsx" type="button" class="btn btn-sec">Descargar Excel (.xlsx)</button>' +
-        '</div>' +
-        '<div class="quiet-links"><a href="/v/?c=' + encodeURIComponent(st.code) + '" target="_blank">Verificar constancia criptográfica /v/</a><a href="/app/">← Volver a Mi cuenta</a></div>';
-
-      function getOrgData() {
-        return {
-          name: document.getElementById("pOrgName").value.trim(),
-          rfc: document.getElementById("pOrgRfc").value.trim(),
-          address: document.getElementById("pOrgAddr").value.trim(),
-          activity: document.getElementById("pOrgAct").value.trim(),
-          totalWorkers: Number(document.getElementById("pOrgN").value) || grp.n,
-          evaluator: document.getElementById("pOrgEval").value.trim(),
-          cedula: document.getElementById("pOrgCed").value.trim()
-        };
-      }
-      var auditObj = {
-        studyCode: st.code,
-        verifySeal: audit.verify_seal || "",
-        totalN: audit.total_n || grp.n,
-        validN: audit.valid_n || grp.n,
-        verifyUrl: "https://somosbivec.com/v/?c=" + encodeURIComponent(st.code)
-      };
-
-      document.getElementById("pBtnDocx").addEventListener("click", function () {
-        if (!isUnlocked && window.BivecPaywall && window.BivecPaywall.open) {
-          window.BivecPaywall.open({ trigger: "nom035_b2b", studyCode: st.code, studyTitle: st.title, authToken: getSessionToken() });
-          return;
-        }
-        REP.downloadNom035Docx({ result: grp, org: getOrgData(), audit: auditObj });
-      });
-      document.getElementById("pBtnXlsx").addEventListener("click", function () {
-        if (!isUnlocked && window.BivecPaywall && window.BivecPaywall.open) {
-          window.BivecPaywall.open({ trigger: "nom035_b2b", studyCode: st.code, studyTitle: st.title, authToken: getSessionToken() });
-          return;
-        }
-        var rawRows = decoded.map(function (d) {
-          var r = guide === "g2" ? NOM.scoreGuia2(d.responses, d.filters) : NOM.scoreGuia3(d.responses, d.filters);
-          return { area: d.area, responses: d.responses, cFinal: r.cFinal, levelLabel: r.levelLabel };
-        });
-        REP.downloadNom035Xlsx({ result: grp, rawRows: rawRows });
-      });
     }
 
     // =========================================================================
@@ -665,6 +516,10 @@
           document.getElementById("introH1").textContent = data.title || "Evaluación NOM-035-STPS-2018";
           elBanner.innerHTML = "<strong>Evaluación organizacional anónima (0 PII):</strong> " + esc(data.institution || data.title || "Centro de trabajo") + " · Código <code>" + esc(state.studyCode) + "</code>. Tus respuestas no guardan nombre, correo ni CURP.";
           elBanner.classList.remove("hidden");
+          if (isDirectStart) {
+            state.page = 0; state.answers = {}; state.filters = { clientes: null, jefe: null }; state.startedAt = Date.now();
+            startQuizUI();
+          }
         }).catch(function () {});
     }
 
@@ -878,16 +733,27 @@
       if (state.studyCode) document.getElementById("btnDlReceiptRes").classList.remove("hidden");
 
       if (res.guide === "g1") {
-        dlDocx.textContent = "Descargar Dictamen Confidencial Guía I (.docx)";
+        dlDocx.textContent = "Descargar Dictamen + Carta Canalización (.docx)";
         dlXlsx.classList.add("hidden");
+        var secBars = [
+          { lbl: "Sección I · Acontecimiento traumático severo", v: res.sections.I, max: 6, cut: 1 },
+          { lbl: "Sección II · Recuerdos persistentes", v: res.sections.II, max: 2, cut: 1 },
+          { lbl: "Sección III · Evitación (último mes)", v: res.sections.III, max: 7, cut: 3 },
+          { lbl: "Sección IV · Afectación (umbral exacto DOF ≥ 2)", v: res.sections.IV, max: 5, cut: 2 }
+        ].map(function (s) {
+          var pct = Math.round((s.v / s.max) * 100);
+          var over = (s.lbl.indexOf("Sección I ") === 0) ? (s.v >= s.cut) : (!res.stoppedEarly && s.v >= s.cut);
+          return '<div class="bar-row"><div class="bar-head"><span>' + s.lbl + '</span><span><strong>' + s.v + '/' + s.max + '</strong> (umbral ≥ ' + s.cut + ')</span></div><div class="bar-track"><div class="bar-fill" style="width:' + pct + '%;background:' + (over ? '#DC2626' : '#0F766E') + ';"></div></div></div>';
+        }).join("");
         box.innerHTML =
-          '<span class="pill">NOM-035-STPS-2018 · Guía de Referencia I (ATS)</span>' +
+          '<span class="pill">NOM-035-STPS-2018 · Guía de Referencia I (ATS) · Confidencial</span>' +
           '<div class="band-hero" style="background:' + res.level.bg + ';border-color:' + res.level.color + ';">' +
-            '<div><div style="font-size:.8rem;font-weight:700;color:' + res.level.textColor + ';">DICTAMEN OFICIAL DOF</div>' +
+            '<div><div style="font-size:.8rem;font-weight:700;color:' + res.level.textColor + ';">DICTAMEN OFICIAL DOF · NUMERAL 5.5</div>' +
             '<div style="font-size:1.3rem;font-weight:800;color:#0F172A;margin-top:4px;">' + (res.requiresClinicalReferral ? "Requiere valoración clínica (Numeral 5.5)" : "Sin requerimiento de valoración clínica") + '</div></div>' +
             '<span class="badge" style="background:' + res.level.color + ';color:#fff;">I: ' + res.sections.I + ' · II: ' + res.sections.II + ' · III: ' + res.sections.III + ' · IV: ' + res.sections.IV + '</span>' +
           '</div>' +
-          '<p style="font-size:.94rem;color:#334155;">' + res.summary + '</p>';
+          '<p style="font-size:.94rem;color:#334155;">' + res.summary + '</p>' +
+          '<h2 style="font-size:1.05rem;color:var(--brand);margin:16px 0 8px;">Cuadro de Umbrales por Sección (DOF)</h2>' + secBars;
         return;
       }
 

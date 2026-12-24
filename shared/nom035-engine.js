@@ -841,18 +841,34 @@
 
     var stoppedEarly = (s1 === 0);
     var requiresClinicalReferral = !stoppedEarly && (s2 >= 1 || s3 >= 3 || s4 >= 2);
+    var triggers = [];
+    if (!stoppedEarly) {
+      if (s2 >= 1) triggers.push("Sección II (Recuerdos persistentes: " + s2 + "/2 >= 1)");
+      if (s3 >= 3) triggers.push("Sección III (Evitación: " + s3 + "/7 >= 3)");
+      if (s4 >= 2) triggers.push("Sección IV (Afectación: " + s4 + "/5 >= 2)");
+    }
+    var itemized = [];
+    var flatIdx = 0;
+    GUIA1_SECTIONS.forEach(function (sec) {
+      sec.items.forEach(function (it) {
+        itemized.push({ section: sec.id, sectionTitle: sec.title, n: it.n, id: it.id, text: it.text, yes: !!arr[flatIdx] });
+        flatIdx++;
+      });
+    });
     return {
       guide: "g1",
       instrumentId: "nom035-g1-mx-1.0",
       sections: { I: s1, II: s2, III: s3, IV: s4 },
+      triggers: triggers,
+      itemized: itemized,
       stoppedEarly: stoppedEarly,
       requiresClinicalReferral: requiresClinicalReferral,
       level: requiresClinicalReferral ? LEVELS.muy_alto : (s1 >= 1 ? LEVELS.bajo : LEVELS.nulo),
       summary: stoppedEarly
-        ? "No se reportó exposición a acontecimientos traumáticos severos (Sección I = 0). No requiere valoración clínica adicional."
+        ? "No se reportó exposición a acontecimientos traumáticos severos (Sección I = 0/6). No requiere valoración clínica adicional."
         : (requiresClinicalReferral
-            ? "REQUIERE VALORACIÓN CLÍNICA (Numeral 5.5 NOM-035-STPS-2018): Canalizar de forma confidencial al trabajador para evaluación médica o psicológica institucional (IMSS/ISSSTE o médico de la empresa)."
-            : "Reportó exposición en Sección I, pero no cumple los umbrales clínicos de las Secciones II (>= 1), III (>= 3) ni IV (>= 2). Seguimiento preventivo estándar.")
+            ? "REQUIERE VALORACIÓN CLÍNICA (Numeral 5.5 y 5.6 NOM-035-STPS-2018): Exposición confirmada en Sección I (" + s1 + "/6) y umbral clínico superado en " + triggers.join(" y ") + ". Canalizar de forma confidencial al trabajador a IMSS, ISSSTE o médico/psicólogo institucional."
+            : "Reportó exposición en Sección I (" + s1 + "/6), pero no cumple los umbrales clínicos de las Secciones II (>= 1), III (>= 3) ni IV (>= 2). Mantener vigilancia preventiva y canales de apoyo abiertos.")
     };
   }
 
@@ -918,6 +934,13 @@
       return { id: d.id, cat: d.cat, name: d.name, score: s, max: d.items.length * 4, level: lvl.code, levelLabel: lvl.label, color: lvl.color, bg: lvl.bg, textColor: lvl.textColor };
     });
 
+    var itemsArr = guide === "g2" ? GUIA2_ITEMS : GUIA3_ITEMS;
+    var domByItem = {};
+    spec.domains.forEach(function (d) { d.items.forEach(function (itNo) { domByItem[itNo] = d.name; }); });
+    var topItems = itemsArr.map(function (it) {
+      return { n: it.n, text: it.text, domain: domByItem[it.n] || "", points: pointsByItem[it.n] || 0 };
+    }).filter(function (x) { return x.points >= 3; }).sort(function (a, b) { return b.points - a.points || a.n - b.n; }).slice(0, 8);
+
     var finalLevel = classifyBand(total, spec.finalCuts);
     return {
       guide: guide,
@@ -934,6 +957,8 @@
       filters: { clientes: clientesApplies, jefe: jefeApplies },
       categories: categories,
       domains: domains,
+      pointsByItem: pointsByItem,
+      topItems: topItems,
       validity: computeValidity(rawUsed)
     };
   }
@@ -1025,6 +1050,20 @@
       return a;
     });
 
+    // Top 8 critical items across the workforce (aggregated, 0-PII)
+    var gItemsList = guide === "g2" ? GUIA2_ITEMS : GUIA3_ITEMS;
+    var gDomByItem = {};
+    spec.domains.forEach(function (d) { d.items.forEach(function (itNo) { gDomByItem[itNo] = d.name; }); });
+    var topItems = gItemsList.map(function (it) {
+      var sumP = 0, hiC = 0;
+      scored.forEach(function (x) {
+        var pts = (x.res.pointsByItem && x.res.pointsByItem[it.n] != null) ? x.res.pointsByItem[it.n] : 0;
+        sumP += pts;
+        if (pts >= 3) hiC++;
+      });
+      return { n: it.n, text: it.text, domain: gDomByItem[it.n] || "", meanPts: Number((sumP / n).toFixed(2)), unfavPct: Number(((hiC / n) * 100).toFixed(1)) };
+    }).sort(function (a, b) { return b.meanPts - a.meanPts || b.unfavPct - a.unfavPct; }).slice(0, 8);
+
     return {
       guide: guide,
       instrumentId: spec.instrumentId,
@@ -1040,6 +1079,7 @@
       distribution: dist,
       categories: categories,
       domains: domains,
+      topItems: topItems,
       areas: areas
     };
   }

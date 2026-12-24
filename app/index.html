@@ -8,8 +8,8 @@
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://api.somosbivec.com" crossorigin>
-  <script src="../shared/bivec-paywall.js?v=20261223v13" defer></script>
-  <script src="../shared/bivec-consent-legal.js?v=20261223v7"></script>
+  <script src="../shared/bivec-paywall.js?v=20261224v172" defer></script>
+  <script src="../shared/bivec-consent-legal.js?v=20261224v172"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
@@ -2820,7 +2820,8 @@ function openNewEvalModal(forcedTab, forcedFamily) {
   resetEvalModalForm(forcedFamily);
   populateFolderCSelect("csEvProj", "csEvProjMenu", "csEvProjLbl", "evProj", currentProjectId);
   const curProj = currentProjectId ? state?.projects?.find(p => p.id === currentProjectId) : null;
-  const defaultTab = forcedTab || (curProj && curProj.category !== "clinica" ? "group" : "one");
+  const isRegDefault = (forcedFamily === "nom035" || forcedFamily === "mdt58");
+  const defaultTab = forcedTab || (isRegDefault ? "group" : (curProj && curProj.category !== "clinica" ? "group" : "one"));
   setEvalTab(defaultTab);
   if (curProj) {
     const mapP = { clinica:"clinica", organizaciones:"organizaciones", rrhh:"organizaciones", investigacion:"investigacion", educacion:"educacion", educativo:"educacion", general:"general" };
@@ -2841,6 +2842,26 @@ function setEvalTab(t) {
   document.getElementById("evName").placeholder = t === "one" ? "Ej. PAC-01" : "Ej. Ventas-2026";
   syncEvalInstrument();
   syncBatteryPayButton();
+  let regHint = document.getElementById("evRegModeHint");
+  const famNow = document.getElementById("evInstFamily")?.value || "bf-es";
+  const nomSubNow = document.getElementById("evNomSub")?.value || "nom035-g2-mx-1.0";
+  const needsGrpNote = (t === "one") && ((famNow === "nom035" && nomSubNow !== "nom035-g1-mx-1.0") || famNow === "mdt58");
+  if (!regHint && document.getElementById("evName")) {
+    regHint = document.createElement("div");
+    regHint.id = "evRegModeHint";
+    regHint.style.cssText = "font-size:.77rem;background:#FFFBEB;border:1px solid #FDE68A;color:#78350F;padding:8px 10px;border-radius:8px;margin:0 0 10px;line-height:1.4;display:none;";
+    document.getElementById("evName").closest(".field").before(regHint);
+  }
+  if (regHint) {
+    if (needsGrpNote) {
+      regHint.innerHTML = famNow === "mdt58"
+        ? "<strong>Nota legal Ecuador (SUT / LOPDP):</strong> El diagnóstico para el SUT es <strong>grupal y anónimo</strong>. Usa <em>1 Persona</em> solo para evaluación clínica individual (SISAT 00004-2026) o prueba piloto."
+        : "<strong>Nota legal México (NOM-035):</strong> Las Guías II y III para el Informe Numeral 7.7 son <strong>grupales</strong>. Usa <em>1 Persona</em> solo para prueba piloto o seguimiento clínico (3er nivel). Para atención individual de trauma usa <strong>Guía I (ATS)</strong>.";
+      regHint.style.display = "block";
+    } else {
+      regHint.style.display = "none";
+    }
+  }
 }
 
 async function createSuiteStudy() {

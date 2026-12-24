@@ -391,6 +391,27 @@
     return buildZip(entries);
   }
 
+  function dataUrlToPngBytes(dataUrl) {
+    if (!dataUrl || typeof dataUrl !== "string" || !dataUrl.startsWith("data:image/png;base64,")) return null;
+    try {
+      var b64 = dataUrl.split(",")[1];
+      if (typeof atob === "function") {
+        var bin = atob(b64);
+        var arr = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        return arr;
+      }
+      return Uint8Array.from(Buffer.from(b64, "base64"));
+    } catch (e) { return null; }
+  }
+
+  function appendOrgLogo(parts, media, logoDataUrl) {
+    var b = dataUrlToPngBytes(logoDataUrl);
+    if (!b) return;
+    media.push({ relId: "rId9", relTarget: "media/org_logo.png", bytes: b });
+    parts.push(imgXml("rId9", 1600000, 560000, "Logotipo organizacional", 9));
+  }
+
   // -------------------------------------------------------------------------
   // 5. NOM-035-STPS-2018 (México) — Numeral 7.7 (.docx), Guía I (.docx), Guía IV Política (.docx), Excel (.xlsx)
   // -------------------------------------------------------------------------
@@ -403,8 +424,11 @@
     var dateStr = opts.dateStr || todayES();
     var parts = [], media = [];
 
+    appendOrgLogo(parts, media, org.logo);
     if (opts.isDemo) {
       parts.push(pXml("EJEMPLO ILUSTRATIVO CON DATOS SIMULADOS · NO USAR COMO INFORME REAL ANTE STPS", { bold: true, size: 17, color: "991B1B", shade: "FEE2E2", align: "center", before: 0, after: 100 }));
+    } else if (!isGroup) {
+      parts.push(pXml("REPORTE INDIVIDUAL CONFIDENCIAL (AUTOEVALUACIÓN / VIGILANCIA CLÍNICA 3ER NIVEL · NUM. 5.6) · NO SUSTITUYE EL INFORME COLECTIVO DEL CENTRO DE TRABAJO (NUM. 7.7)", { bold: true, size: 15, color: "854D0E", shade: "FEF9C3", align: "center", before: 0, after: 100 }));
     }
 
     parts.push(pXml("BIVEC OPEN LAB · INFORME DE RESULTADOS NOM-035-STPS-2018 (NUMERAL 7.7)", { bold: true, size: 16, color: "475569", topRule: true, before: 0, after: 40 }));
@@ -508,6 +532,31 @@
       ));
     }
 
+    if (isGroup && res.distribution) {
+      parts.push(pXml("Distribución porcentual del personal por nivel de riesgo global (5 niveles STPS)", { bold: true, size: 20, before: 80, after: 40 }));
+      var distRows = [
+        ["Nulo o despreciable", String(res.distribution.nulo || 0), fmtNum(((res.distribution.nulo || 0) / res.n) * 100, 1) + " %"],
+        ["Bajo", String(res.distribution.bajo || 0), fmtNum(((res.distribution.bajo || 0) / res.n) * 100, 1) + " %"],
+        ["Medio", String(res.distribution.medio || 0), fmtNum(((res.distribution.medio || 0) / res.n) * 100, 1) + " %"],
+        ["Alto", String(res.distribution.alto || 0), fmtNum(((res.distribution.alto || 0) / res.n) * 100, 1) + " %"],
+        ["Muy alto", String(res.distribution.muy_alto || 0), fmtNum(((res.distribution.muy_alto || 0) / res.n) * 100, 1) + " %"]
+      ];
+      parts.push(tblXml(["Nivel de riesgo DOF", "Trabajadores (n)", "Porcentaje (%)"], distRows, [4400, 2460, 2500]));
+    }
+
+    if (res.topItems && res.topItems.length) {
+      parts.push(pXml("Focos operativos: Top reactivos de mayor tensión (agregado 0-PII)", { bold: true, size: 20, before: 120, after: 40 }));
+      parts.push(tblXml(
+        isGroup ? ["#", "Reactivo oficial DOF", "Dominio", "Promedio", "% Alto"] : ["#", "Reactivo oficial DOF", "Dominio", "Puntaje"],
+        res.topItems.map(function (it) {
+          return isGroup
+            ? [String(it.n), it.text, it.domain, { t: fmtNum(it.meanPts, 2), align: "right" }, { t: fmtNum(it.unfavPct, 1) + " %", align: "right" }]
+            : [String(it.n), it.text, it.domain, { t: String(it.points) + " / 4", align: "right", bold: true }];
+        }),
+        isGroup ? [600, 4460, 1900, 1200, 1200] : [600, 5060, 2400, 1300]
+      ));
+    }
+
     parts.push(h2Xml("f) Conclusiones"));
     var critDoms = (res.domains || []).filter(function (d) { return d.level === "alto" || d.level === "muy_alto" || d.level === "medio"; });
     parts.push(pXml(critDoms.length
@@ -537,40 +586,74 @@
     return packageDocx(parts, "Informe NOM-035 Numeral 7.7 - BIVEC Open Lab", media);
   }
 
-  // NOM-035 Guía I (ATS) Confidencial + Canalización Clínica
+  // NOM-035 Guía I (ATS) Confidencial + Auditoría 20 Ítems + Carta de Canalización Clínica
   function buildNom035Guia1Docx(opts) {
     opts = opts || {};
     var org = opts.org || {};
     var res = opts.result;
     var dateStr = opts.dateStr || todayES();
-    var parts = [];
-    parts.push(pXml("DOCUMENTO CONFIDENCIAL · EXPEDIENTE MÉDICO/PSICOLÓGICO INTERNO (LFPDPPP)", { bold: true, size: 16, color: "991B1B", shade: "FEE2E2", align: "center", before: 0, after: 80 }));
-    parts.push(pXml("Dictamen Guía de Referencia I · Acontecimientos Traumáticos Severos (ATS)", { bold: true, serif: true, size: 28, color: BRAND_HEX, before: 20, after: 40 }));
-    parts.push(pXml("NOM-035-STPS-2018 (Numerales 5.5 y 8.5) | Centro de trabajo: " + cleanVal(org.name, "Por consignar") + " | Fecha: " + dateStr, { size: 18, color: "475569", before: 0, after: 120 }));
+    var parts = [], media = [];
+    appendOrgLogo(parts, media, org.logo);
+    parts.push(pXml("CONFIDENCIAL · DATOS SENSIBLES DE SALUD (LFPDPPP / NOM-004-SSA3-2012) · ACCESO RESTRINGIDO", { bold: true, size: 15, color: "991B1B", shade: "FEE2E2", align: "center", before: 0, after: 80 }));
+    parts.push(pXml("Dictamen Clínico de Tamizaje · Guía de Referencia I (ATS)", { bold: true, serif: true, size: 28, color: BRAND_HEX, before: 20, after: 40 }));
+    parts.push(pXml("NOM-035-STPS-2018 (Numerales 5.5, 5.6 y 8.5) | Centro de trabajo: " + cleanVal(org.name, "Por consignar") + " | Folio: " + cleanVal(org.folio, "IND-ATS") + " | Fecha: " + dateStr, { size: 17, color: "475569", before: 0, after: 100 }));
+
+    parts.push(pXml(res.requiresClinicalReferral ? "DICTAMEN: REQUIERE VALORACIÓN CLÍNICA INSTITUCIONAL (NUMERAL 5.5)" : "DICTAMEN: SIN REQUERIMIENTO DE VALORACIÓN CLÍNICA", { bold: true, size: 20, color: res.requiresClinicalReferral ? "991B1B" : TEAL_HEX, shade: res.requiresClinicalReferral ? "FEF2F2" : "ECFDF5", before: 40, after: 80 }));
+    parts.push(pXml(res.summary, { size: 18, color: "1E293B", before: 20, after: 100 }));
+
+    parts.push(h2Xml("1. Resumen cuantitativo por Sección Oficial DOF"));
     parts.push(tblXml(
-      ["Sección oficial DOF", "Respuestas 'Sí'", "Criterio oficial de canalización"],
+      ["Sección oficial DOF", "Marcados 'Sí'", "Umbral clínico DOF", "Estado"],
       [
-        ["I. Acontecimiento traumático severo (6 ítems)", String(res.sections.I), ">= 1 'Sí' habilita evaluación de Secciones II a IV"],
-        ["II. Recuerdos persistentes último mes (2 ítems)", String(res.sections.II), ">= 1 'Sí' activa canalización clínica"],
-        ["III. Esfuerzo por evitar circunstancias (7 ítems)", String(res.sections.III), ">= 3 'Sí' activa canalización clínica"],
-        ["IV. Afectación último mes (5 ítems)", String(res.sections.IV), ">= 2 'Sí' activa canalización clínica (regla exacta DOF)"]
+        ["I. Acontecimiento traumático severo (6 ítems)", res.sections.I + " / 6", ">= 1 activa Secc. II–IV", { t: res.sections.I >= 1 ? "Exposición confirmada" : "Sin exposición", bold: true }],
+        ["II. Recuerdos persistentes (2 ítems)", res.sections.II + " / 2", ">= 1 'Sí'", { t: (!res.stoppedEarly && res.sections.II >= 1) ? "UMBRAL SUPERADO" : "Bajo umbral", bold: (!res.stoppedEarly && res.sections.II >= 1), color: (!res.stoppedEarly && res.sections.II >= 1) ? "991B1B" : "334155" }],
+        ["III. Esfuerzo por evitar circunstancias (7 ítems)", res.sections.III + " / 7", ">= 3 'Sí'", { t: (!res.stoppedEarly && res.sections.III >= 3) ? "UMBRAL SUPERADO" : "Bajo umbral", bold: (!res.stoppedEarly && res.sections.III >= 3), color: (!res.stoppedEarly && res.sections.III >= 3) ? "991B1B" : "334155" }],
+        ["IV. Afectación último mes (5 ítems)", res.sections.IV + " / 5", ">= 2 'Sí' (exacto DOF)", { t: (!res.stoppedEarly && res.sections.IV >= 2) ? "UMBRAL SUPERADO" : "Bajo umbral", bold: (!res.stoppedEarly && res.sections.IV >= 2), color: (!res.stoppedEarly && res.sections.IV >= 2) ? "991B1B" : "334155" }]
       ],
-      [3800, 1560, 4000]
+      [3300, 1300, 2360, 2400]
     ));
-    parts.push(h2Xml("Dictamen oficial"));
-    parts.push(pXml(res.summary, { bold: true, size: 20, color: res.requiresClinicalReferral ? "991B1B" : TEAL_HEX, shade: res.requiresClinicalReferral ? "FEF2F2" : "F0FDFA" }));
-    parts.push(h2Xml("Formato de Canalización Confidencial (solo si aplica valoración clínica)"));
+
+    if (res.itemized && res.itemized.length) {
+      parts.push(h2Xml("2. Auditoría completa de los 20 reactivos oficiales (uso médico/psicológico)"));
+      parts.push(tblXml(
+        ["Secc.", "#", "Reactivo oficial NOM-035 Guía I", "Resp."],
+        res.itemized.map(function (it) {
+          return [
+            it.section,
+            String(it.n),
+            it.text,
+            { t: it.yes ? "SÍ" : "No", bold: it.yes, color: it.yes ? "991B1B" : "64748B", align: "center" }
+          ];
+        }),
+        [800, 600, 6860, 1100]
+      ));
+    }
+
+    parts.push(pXml("Nota clínica: La Guía de Referencia I constituye un instrumento oficial de tamizaje preventivo, NO un diagnóstico psiquiátrico de TEPT. El resguardo de este documento corresponde exclusivamente al servicio médico/psicológico o responsable designado bajo secreto profesional (LFPDPPP).", { size: 16, italic: true, color: "475569", before: 80, after: 40 }));
+
+    // Detachable Official Referral Letter (Page Break)
+    parts.push(h2Xml("OFICIO / CARTA DE CANALIZACIÓN CLÍNICA (ACUSE STPS · NUMERAL 5.5)", true));
+    parts.push(pXml("Lugar y fecha: " + cleanVal(org.address, "_______________________") + ", a " + dateStr, { align: "right", size: 18, before: 20, after: 80 }));
+    parts.push(pXml("A QUIEN CORRESPONDA · SERVICIO MÉDICO / PSICOLÓGICO (IMSS / ISSSTE / INSTITUCIÓN DE SALUD):", { bold: true, size: 18, color: BRAND_HEX, before: 40, after: 60 }));
+    parts.push(pXml("En cumplimiento de los Numerales 5.5, 5.6 y 8.5 de la Norma Oficial Mexicana NOM-035-STPS-2018 (Factores de riesgo psicosocial en el trabajo), por medio del presente se canaliza de manera confidencial al trabajador cuyos datos constan abajo, tras haber resultado positivo en el tamizaje oficial de la Guía de Referencia I (Acontecimiento Traumático Severo, folio " + cleanVal(org.folio, "IND-ATS") + "), solicitando su valoración médica y/o psicológica correspondiente."));
     parts.push(tblXml(
-      ["Dato confidencial (llenar en expediente físico cerrado)", "Registro"],
+      ["Campo confidencial para expediente clínico (resguardo cerrado)", "Registro"],
       [
-        ["Nombre del trabajador (solo en copia confidencial interna)", "________________________________________"],
-        ["Institución de canalización (IMSS / ISSSTE / Médico de empresa)", "________________________________________"],
-        ["Fecha de canalización y folio de atención", "________________________________________"],
-        ["Responsable de resguardo confidencial y firma", cleanVal(org.evaluator, "________________________________________")]
+        ["Razón social del centro de trabajo", cleanVal(org.name, "________________________________________")],
+        ["Nombre completo del trabajador", cleanVal(org.workerName, "________________________________________")],
+        ["NSS / Número de empleado / Puesto", "________________________________________"],
+        ["Institución receptora (UMF IMSS / ISSSTE / Privado)", "________________________________________"],
+        ["Criterios activados en tamizaje Guía I", (res.triggers && res.triggers.length) ? res.triggers.join("; ") : "Evaluación preventiva"]
       ],
-      [4200, 5160]
+      [4100, 5260]
     ));
-    return packageDocx(parts, "Dictamen Guia I ATS NOM-035 - BIVEC Open Lab", []);
+    parts.push(tblXml(
+      ["Responsable / Médico / RH que canaliza", "Acuse de recibido del trabajador (confidencial)"],
+      [[cleanVal(org.evaluator, "Nombre, cargo y firma") + "\n\n_____________________________", "Recibí orientación y canalización voluntaria.\nNombre, firma y fecha:\n\n_____________________________"]],
+      [4680, 4680]
+    ));
+
+    return packageDocx(parts, "Dictamen y Carta Canalizacion Guia I ATS NOM-035 - BIVEC", media);
   }
 
   // NOM-035 Guía IV Política de Prevención + Acuse de Difusión + Protocolo Buzón
@@ -701,8 +784,11 @@
     var dateStr = opts.dateStr || todayES();
     var parts = [], media = [];
 
+    appendOrgLogo(parts, media, org.logo);
     if (opts.isDemo) {
       parts.push(pXml("EJEMPLO ILUSTRATIVO CON DATOS SIMULADOS · NO SUBIR AL SUT COMO DIAGNÓSTICO REAL", { bold: true, size: 17, color: "991B1B", shade: "FEE2E2", align: "center", before: 0, after: 100 }));
+    } else if (!isGroup) {
+      parts.push(pXml("EVALUACIÓN INDIVIDUAL CONFIDENCIAL (LOPDP / SISAT MSP 00004-2026) · PARA REGISTRO SUT SE REQUIERE DIAGNÓSTICO COLECTIVO ANÓNIMO", { bold: true, size: 15, color: "854D0E", shade: "FEF9C3", align: "center", before: 0, after: 100 }));
     }
 
     parts.push(pXml("BIVEC OPEN LAB · INFORME TÉCNICO DE EVALUACIÓN DE RIESGOS PSICOSOCIALES (ECUADOR · 2026)", { bold: true, size: 16, color: "475569", topRule: true, before: 0, after: 40 }));
@@ -776,6 +862,21 @@
       }),
       [3560, 1200, 1900, 2700]
     ));
+
+    parts.push(pXml("Nota jurídica 2026 (Sentencia Corte Constitucional 99-22-IN/26 y AM MDT-2025-102): Un solo acto grave de acoso o discriminación activa la obligación de atención inmediata mediante el Protocolo PEDVAL.", { size: 16, italic: true, color: "991B1B", before: 40, after: 80 }));
+
+    if (res.topItems && res.topItems.length) {
+      parts.push(h2Xml("4B. Top reactivos de mayor riesgo (puntajes más bajos en escala protectora 1–4)"));
+      parts.push(tblXml(
+        isGroup ? ["#", "Reactivo oficial MDT-58", "Dimensión", "Promedio", "% Desfav."] : ["#", "Reactivo oficial MDT-58", "Dimensión", "Puntaje"],
+        res.topItems.map(function (it) {
+          return isGroup
+            ? [String(it.n), it.text, it.dimName, { t: fmtNum(it.meanScore, 2), align: "right" }, { t: fmtNum(it.unfavPct, 1) + " %", align: "right" }]
+            : [String(it.n), it.text, it.dimName, { t: String(it.score) + " / 4", align: "right", bold: true }];
+        }),
+        isGroup ? [600, 4460, 1900, 1200, 1200] : [600, 5060, 2400, 1300]
+      ));
+    }
 
     if (isGroup && ((res.areas && res.areas.length) || (res.suppressedAreas && res.suppressedAreas.length))) {
       parts.push(h2Xml("5. Resultados por Área para Matriz IPER (Confidencialidad LOPDP n >= 5)"));
@@ -899,6 +1000,18 @@
         )
       }
     ];
+    if (res.topItems && res.topItems.length) {
+      sheets.push({
+        name: "Top_Reactivos",
+        colWidths: [8, 52, 26, 14, 14],
+        rows: (isGroup ? [["#", "Reactivo MDT-58", "Dimensión", "Promedio", "% Desfav."]] : [["#", "Reactivo MDT-58", "Dimensión", "Puntaje", "Máximo"]]).concat(
+          res.topItems.map(function (it) {
+            return isGroup ? [it.n, it.text, it.dimName, it.meanScore, it.unfavPct] : [it.n, it.text, it.dimName, it.score, 4];
+          })
+        )
+      });
+    }
+
     if (isGroup && ((res.areas && res.areas.length) || (res.suppressedAreas && res.suppressedAreas.length))) {
       sheets.push({
         name: "Areas_IPER_k5",

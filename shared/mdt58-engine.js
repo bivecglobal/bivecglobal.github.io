@@ -176,6 +176,12 @@
     });
 
     var protocolAlerts = subdims.filter(function (s) { return s.protocolAlert; });
+    var dimNameById = {};
+    DIMENSIONS.forEach(function (d) { dimNameById[d.id] = d.code + ". " + d.name; });
+    var topItems = ITEMS.map(function (it) {
+      return { n: it.n, text: it.text, dimName: dimNameById[it.dim] || "", score: clean[it.n - 1] };
+    }).filter(function (x) { return x.score <= 2; }).sort(function (a, b) { return a.score - b.score || a.n - b.n; }).slice(0, 8);
+
     return {
       instrument: "mdt-rps-58-ec-1.0",
       total: total,
@@ -185,6 +191,8 @@
       dimensions: dims,
       subdimensionsD8: subdims,
       protocolAlerts: protocolAlerts,
+      responses: clean,
+      topItems: topItems,
       validity: calcValidity(clean)
     };
   }
@@ -294,6 +302,17 @@
       }
     });
     var flaggedCount = scored.filter(function (s) { return !s.res.validity.ok; }).length;
+    var gDimNameById = {};
+    DIMENSIONS.forEach(function (d) { gDimNameById[d.id] = d.code + ". " + d.name; });
+    var topItems = ITEMS.map(function (it) {
+      var sumV = 0, unfav = 0;
+      scored.forEach(function (s) {
+        var v = s.res.responses ? s.res.responses[it.n - 1] : 3;
+        sumV += v;
+        if (v <= 2) unfav++;
+      });
+      return { n: it.n, text: it.text, dimName: gDimNameById[it.dim] || "", meanScore: Number((sumV / n).toFixed(2)), unfavPct: Number(((unfav / n) * 100).toFixed(1)) };
+    }).sort(function (a, b) { return a.meanScore - b.meanScore || b.unfavPct - a.unfavPct; }).slice(0, 8);
 
     return {
       n: n,
@@ -306,6 +325,7 @@
       },
       dimensions: dimAgg,
       subdimensionsD8: subAgg,
+      topItems: topItems,
       areas: areas,
       suppressedAreas: suppressedAreas
     };
