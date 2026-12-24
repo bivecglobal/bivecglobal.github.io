@@ -484,14 +484,16 @@
       box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.5);
     }
     .dt-num {
-      flex-shrink: 0; width: 26px; height: 26px; border-radius: 7px;
+      flex-shrink: 0; width: 28px; height: 28px; border-radius: 8px;
       background: rgba(94, 234, 212, 0.16); color: #5EEAD4;
-      font-size: 0.74rem; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
-      margin-top: 1px;
+      font-size: 0.75rem; font-weight: 700; line-height: 1; text-align: center;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-variant-numeric: tabular-nums; margin-top: 1px;
     }
     .dark-tab.active .dt-num { background: #14B8A6; color: #082F2C; }
-    .dark-tab strong { display: block; font-size: 0.9rem; font-weight: 700; color: #FFFFFF; margin-bottom: 0.12rem; }
-    .dark-tab span { display: block; font-size: 0.79rem; color: #CBD5E1; line-height: 1.42; }
+    .dt-copy { display: block; min-width: 0; }
+    .dark-tab .dt-copy strong { display: block; font-size: 0.9rem; font-weight: 700; color: #FFFFFF; margin-bottom: 0.14rem; }
+    .dark-tab .dt-copy span { display: block; font-size: 0.79rem; color: #CBD5E1; line-height: 1.42; }
 
     /* VENTANA DE MUESTRA VIVA SOBRE FONDO OSCURO */
     .specimen-card {
@@ -996,24 +998,24 @@
         <div class="rv">
           <p class="dark-kicker">Salidas reales auditables</p>
           <h2 id="secLiveOut">Mira exactamente qué descarga tu tesis, consulta o equipo</h2>
-          <p class="dark-sub">Sin transcribir matrices a Google Forms ni recodificar ítems inversos a mano. Haz clic en cada formato para inspeccionar la salida real.</p>
+          <p class="dark-sub">Todas las salidas individuales y grupales (hasta 200 casos) son <strong>gratuitas ($0) en los 4 tests y 17 calculadoras</strong>. Haz clic en cada formato para inspeccionar un ejemplo real.</p>
 
-          <div class="dark-tabs" role="tablist" aria-label="Ejemplos de salida real">
+          <div class="dark-tabs" role="tablist" aria-label="Formatos gratuitos descargables">
             <button type="button" class="dark-tab active" role="tab" aria-selected="true" aria-controls="specBf" onclick="switchSpecimen('specBf', this)">
               <span class="dt-num">01</span>
-              <span><strong>Informe PDF A4 · Big Five (BF-ES)</strong><span>5 factores, 30 facetas, inversión automática y control LongString/IRV</span></span>
+              <span class="dt-copy"><strong>Informes individuales PDF A4 y Word</strong><span>Incluidos gratis en los 4 tests · ejemplo con perfil Big Five (30 facetas y control de validez)</span></span>
             </button>
             <button type="button" class="dark-tab" role="tab" aria-selected="false" aria-controls="specPhq" onclick="switchSpecimen('specPhq', this)">
               <span class="dt-num">02</span>
-              <span><strong>Tamizaje clínico · PHQ-9 y GAD-7</strong><span>Baremos en 4 países (N = 275.908), seguimiento RCI y protocolo Ítem 9</span></span>
+              <span class="dt-copy"><strong>Seguimiento clínico y reportes grupales</strong><span>Evolución entre sesiones (RCI), baremos en español y alertas de seguridad · ejemplo PHQ-9/GAD-7</span></span>
             </button>
             <button type="button" class="dark-tab" role="tab" aria-selected="false" aria-controls="specVocCbi" onclick="switchSpecimen('specVocCbi', this)">
               <span class="dt-num">03</span>
-              <span><strong>Vocacional Holland y Burnout CBI-19</strong><span>Informe Word editable, carreras/salarios (22 países) y 3 escalas 0–100</span></span>
+              <span class="dt-copy"><strong>Matrices listas para Excel, SPSS, Jamovi y R</strong><span>Ítems inversos y puntajes ya calculados en los 4 tests · ejemplo Vocacional Holland y Burnout CBI-19</span></span>
             </button>
             <button type="button" class="dark-tab" role="tab" aria-selected="false" aria-controls="specApa" onclick="switchSpecimen('specApa', this)">
               <span class="dt-num">04</span>
-              <span><strong>Tabla lista para Word (.docx · APA 7)</strong><span>17 calculadoras 100 % locales en tu navegador con paridad 0,000 vs. SPSS</span></span>
+              <span class="dt-copy"><strong>Tablas estadísticas en Word (.docx · APA 7)</strong><span>17 calculadoras gratis 100 % en tu navegador con paridad 0,000 frente a SPSS y Jamovi</span></span>
             </button>
           </div>
         </div>
@@ -1100,7 +1102,7 @@
           </div>
 
           <div class="spec-foot">
-            <span>Salida real · Dominio público (CC BY / MIT)</span>
+            <span>Salida gratuita ($0) · Sin marca de agua · CC BY / MIT</span>
             <a id="specCtaLink" href="./test-big-five-es/">Probar Big Five gratis →</a>
           </div>
         </div>
