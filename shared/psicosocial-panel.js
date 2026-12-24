@@ -1,8 +1,12 @@
 /* ==========================================================================
- * BIVEC Open Lab · Unified Psychosocial Results Panel (?panel=CODE) v2.0
- * 100 % Visual & Functional Parity with Big Five / Burnout / Vocacional
- * Handles BOTH Individual (?panel=IND-*) AND Group (?panel=GRP-*) seamlessly
- * for Mexico NOM-035 (Guías I, II, III) and Ecuador MDT-58 (SUT 2026).
+ * BIVEC Open Lab · Unified Psychosocial Results Panel (?panel=CODE) v3.0
+ * - Legal Compliance (Nueva LFPDPPP 2025 MX & LOPDP / Res. SPDP 2026 EC):
+ *     * NO individual drill-down or name roster on GRP-* for NOM-035 G2/G3 or Ecuador MDT-58.
+ *     * Clinical vault drill-down ONLY for NOM-035 Guía I (ATS · Numeral 5.5).
+ *     * Single-protocol test deletion (DELETE /api/studies/:code/protocols/:id).
+ * - 1-Click Complete Inspection Folder (.zip) + Printable A4 QR Poster + Executive Vector PDF A4
+ * - Persistent Org Metadata & Closed Areas List (D1 extra_json + localStorage fallback)
+ * - Live Area x Domain/Dimension Heatmap + Sociodemographics + Free Preliminary Preview Gate
  * ========================================================================== */
 (function (global) {
   "use strict";
@@ -10,7 +14,7 @@
   var API = "https://api.somosbivec.com";
   var INST_LABEL = {
     "nom035-g1-mx-1.0": "NOM-035 · Guía I (ATS · 20 ítems)",
-    "nom035-g2-mx-1.0": "NOM-035 · Guía II (16–50 trab. · 46 ítems)",
+    "nom035-g2-mx-1.0": "NOM-035 · Guía II (16-50 trab. · 46 ítems)",
     "nom035-g3-mx-1.0": "NOM-035 · Guía III (>50 trab. · 72 ítems)",
     "mdt-rps-58-ec-1.0": "Ecuador MDT-58 (SUT 2026 · 58 ítems)"
   };
@@ -54,15 +58,15 @@
   }
   function copyText(txt, label) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(txt).then(function () { toast(label || "Enlace copiado ✓"); }).catch(function () { toast("No se pudo copiar", true); });
+      navigator.clipboard.writeText(txt).then(function () { toast(label || "Enlace copiado"); }).catch(function () { toast("No se pudo copiar", true); });
     } else {
       var ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
-      try { document.execCommand("copy"); toast(label || "Enlace copiado ✓"); } catch (e) {}
+      try { document.execCommand("copy"); toast(label || "Enlace copiado"); } catch (e) {}
       ta.remove();
     }
   }
 
-  // Direct Swiss-Editorial Vector A4 PDF Generator via jsPDF (0-PII, crisp vector bars & tables)
+  // Lazy-load jsPDF for Executive Vector PDF A4, Participant Receipt PDF & Printable QR Poster
   var _jsPdfPromise = null;
   function ensureJsPdf() {
     if (global.jspdf && global.jspdf.jsPDF) return Promise.resolve(global.jspdf.jsPDF);
@@ -87,12 +91,143 @@
     return [parseInt(h.slice(0, 2), 16) || 20, parseInt(h.slice(2, 4), 16) || 43, parseInt(h.slice(4, 6), 16) || 71];
   }
 
-  async function downloadVectorPdf(cfg) {
-    // cfg: { suite, res, isGroup, isG1, org, st, folio }
-    toast("Generando PDF A4 vectorial...");
+  // 1-Page Mobile-Friendly PDF A4 Participation Receipt (0-PII) for Employees
+  async function downloadParticipantReceiptPdf(cfg) {
+    cfg = cfg || {};
     var jsPDF;
     try { jsPDF = await ensureJsPdf(); }
-    catch (e) { window.print(); return; }
+    catch (e) {
+      if (global.BivecPsicoReports && global.BivecPsicoReports.downloadParticipationReceiptDocx) {
+        global.BivecPsicoReports.downloadParticipationReceiptDocx(cfg);
+      }
+      return;
+    }
+    var doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+    var W = 210, M = 18, CW = W - 2 * M;
+    var dateStr = cfg.dateStr || new Date().toLocaleDateString("es-ES", { year: "numeric", month: "long", day: "numeric", hour: "2-digit", minute: "2-digit" });
+    doc.setFillColor(20, 43, 71); doc.rect(0, 0, W, 6, "F");
+    doc.setFillColor(15, 118, 110); doc.rect(0, 6, W, 1.5, "F");
+    doc.setFont("helvetica", "bold"); doc.setFontSize(11); doc.setTextColor(20, 43, 71);
+    doc.text("BIVEC | OPEN LAB", M, 20);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(8.5); doc.setTextColor(100, 116, 139);
+    doc.text("ARQUITECTURA 0-PII · COMPROBANTE DE COBERTURA", W - M, 20, { align: "right" });
+
+    doc.setFillColor(236, 253, 245); doc.setDrawColor(15, 118, 110); doc.setLineWidth(0.5);
+    doc.roundedRect(M, 30, CW, 42, 3, 3, "FD");
+    doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor(15, 118, 110);
+    doc.text("EVALUACIÓN COMPLETADA CORRECTAMENTE", M + 8, 40);
+    doc.setFontSize(18); doc.setTextColor(15, 23, 42);
+    doc.text("Constancia de Participación Anónima", M + 8, 50);
+    doc.setFont("courier", "bold"); doc.setFontSize(16); doc.setTextColor(20, 43, 71);
+    doc.text("FOLIO: " + String(cfg.receiptCode || "BVC-LOCAL"), M + 8, 63);
+
+    var y = 84;
+    var rows = [
+      ["Instrumento oficial", cfg.instrumentLabel || "Evaluación de Riesgo Psicosocial"],
+      ["Código de estudio", cfg.studyCode || "Aplicación local"],
+      ["Fecha y hora", dateStr],
+      ["Organización", cfg.institution || "Centro de trabajo"],
+      ["Nombre del participante (opcional al entregar)", "______________________________________________"]
+    ];
+    rows.forEach(function (r) {
+      doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor(71, 85, 105);
+      doc.text(r[0], M, y);
+      doc.setFont("helvetica", "normal"); doc.setFontSize(10); doc.setTextColor(15, 23, 42);
+      doc.text(String(r[1]), M, y + 5.5);
+      doc.setDrawColor(226, 232, 240); doc.setLineWidth(0.25);
+      doc.line(M, y + 9, W - M, y + 9);
+      y += 15;
+    });
+
+    doc.setFillColor(248, 250, 252); doc.roundedRect(M, y + 4, CW, 28, 2.5, 2.5, "F");
+    doc.setFont("helvetica", "bold"); doc.setFontSize(8.5); doc.setTextColor(20, 43, 71);
+    doc.text("Garantía de Anonimato (Nueva LFPDPPP 2025 MX / LOPDP EC):", M + 5, y + 12);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(8.3); doc.setTextColor(71, 85, 105);
+    var noteLines = doc.splitTextToSize("Este comprobante acredita únicamente que el cuestionario fue completado para medir la cobertura organizacional. El código de folio no tiene ningún vínculo técnico con las respuestas emitidas, las cuales se analizan exclusivamente de forma colectiva (áreas n >= 5).", CW - 10);
+    doc.text(noteLines, M + 5, y + 18);
+
+    doc.save("Constancia_Participacion_Anonima_" + String(cfg.receiptCode || "BIVEC").replace(/[^A-Za-z0-9_-]/g, "_") + ".pdf");
+  }
+
+  // Printable 1-Page A4 QR Poster for Breakrooms / Plants / Offices
+  async function downloadQrPosterPdf(cfg) {
+    toast("Generando Cartel QR imprimible A4...");
+    var jsPDF;
+    try { jsPDF = await ensureJsPdf(); }
+    catch (e) { toast("No se pudo cargar generador PDF", true); return; }
+
+    var doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+    var W = 210, H = 297, M = 18, CW = W - 2 * M;
+    var url = cfg.partUrl;
+    var title = cfg.title || "Evaluación de Riesgo Psicosocial";
+    var orgName = cfg.orgName || "Centro de trabajo";
+    var instLbl = cfg.instLabel || "";
+
+    doc.setFillColor(20, 43, 71); doc.rect(0, 0, W, 36, "F");
+    doc.setFont("helvetica", "bold"); doc.setFontSize(11); doc.setTextColor(94, 234, 212);
+    doc.text("EVALUACIÓN ORGANIZACIONAL ANÓNIMA (0 PII)", W / 2, 14, { align: "center" });
+    doc.setFontSize(20); doc.setTextColor(255, 255, 255);
+    doc.text(String(orgName).slice(0, 42), W / 2, 26, { align: "center" });
+
+    doc.setFont("helvetica", "bold"); doc.setFontSize(16); doc.setTextColor(20, 43, 71);
+    var tL = doc.splitTextToSize(title, CW);
+    doc.text(tL, W / 2, 50, { align: "center" });
+    doc.setFont("helvetica", "normal"); doc.setFontSize(10.5); doc.setTextColor(71, 85, 105);
+    doc.text(instLbl, W / 2, 50 + tL.length * 7 + 2, { align: "center" });
+
+    // Fetch QR image via CORS-safe public QR endpoint (graceful fallback if blocked)
+    var qrY = 76, qrSize = 86;
+    doc.setDrawColor(20, 43, 71); doc.setLineWidth(0.7);
+    doc.roundedRect((W - qrSize - 10) / 2, qrY - 5, qrSize + 10, qrSize + 10, 4, 4, "S");
+    try {
+      var qrResp = await fetch("https://api.qrserver.com/v1/create-qr-code/?size=440x440&margin=10&format=png&data=" + encodeURIComponent(url));
+      if (qrResp.ok) {
+        var blob = await qrResp.blob();
+        var dataUrl = await new Promise(function (res) {
+          var fr = new FileReader(); fr.onload = function () { res(fr.result); }; fr.readAsDataURL(blob);
+        });
+        doc.addImage(dataUrl, "PNG", (W - qrSize) / 2, qrY, qrSize, qrSize);
+      }
+    } catch (e) {
+      doc.setFont("helvetica", "bold"); doc.setFontSize(10); doc.setTextColor(100, 116, 139);
+      doc.text("Usa el enlace directo inferior", W / 2, qrY + qrSize / 2, { align: "center" });
+    }
+
+    doc.setFont("helvetica", "bold"); doc.setFontSize(14); doc.setTextColor(15, 118, 110);
+    doc.text("Escanea con la cámara de tu celular", W / 2, qrY + qrSize + 18, { align: "center" });
+
+    doc.setFillColor(248, 250, 252); doc.setDrawColor(203, 213, 225); doc.setLineWidth(0.3);
+    doc.roundedRect(M, qrY + qrSize + 25, CW, 16, 2.5, 2.5, "FD");
+    doc.setFont("courier", "bold"); doc.setFontSize(9.2); doc.setTextColor(20, 43, 71);
+    var uLines = doc.splitTextToSize(url, CW - 10);
+    doc.text(uLines, W / 2, qrY + qrSize + 34, { align: "center" });
+
+    var sy = qrY + qrSize + 52;
+    var steps = [
+      "1. Es 100 % anónimo: no te pedirá nombre, cédula, CURP ni correo electrónico.",
+      "2. Tarda entre 5 y 10 minutos desde cualquier teléfono o computadora.",
+      "3. Al finalizar recibirás un folio anónimo (sin vínculo con tus respuestas) para acreditar tu participación.",
+      "4. Áreas con menos de 5 personas se protegen automáticamente (supresión estadística)."
+    ];
+    doc.setFont("helvetica", "normal"); doc.setFontSize(10.5); doc.setTextColor(30, 41, 59);
+    steps.forEach(function (stTxt) {
+      var sl = doc.splitTextToSize(stTxt, CW - 8);
+      doc.text(sl, M + 4, sy);
+      sy += sl.length * 5.6 + 3;
+    });
+
+    doc.setDrawColor(226, 232, 240); doc.line(M, H - 16, W - M, H - 16);
+    doc.setFontSize(8); doc.setTextColor(100, 116, 139);
+    doc.text("BIVEC Open Lab · Plataforma abierta de evaluación psicosocial 0-PII · somosbivec.com", W / 2, H - 10, { align: "center" });
+    doc.save("Cartel_QR_Evaluacion_" + String(cfg.code || "BIVEC").replace(/[^A-Za-z0-9_-]/g, "_") + ".pdf");
+    toast("Cartel QR A4 descargado");
+  }
+
+  // Executive Vector PDF A4 (honest executive summary; returns Uint8Array when returnBytes=true for .zip bundling!)
+  async function generateVectorPdf(cfg) {
+    var jsPDF;
+    try { jsPDF = await ensureJsPdf(); }
+    catch (e) { if (!cfg.returnBytes) window.print(); return null; }
 
     var doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
     var W = 210, H = 297, M = 15, CW = W - 2 * M, y = 18;
@@ -102,48 +237,39 @@
     var REP = global.BivecPsicoReports || {};
 
     function drawMast() {
-      doc.setFillColor(20, 43, 71);
-      doc.rect(0, 0, W, 3.2, "F");
+      doc.setFillColor(20, 43, 71); doc.rect(0, 0, W, 3.2, "F");
       doc.setFont("helvetica", "bold"); doc.setFontSize(9.5); doc.setTextColor(20, 43, 71);
       doc.text("BIVEC | OPEN LAB", M, 10.5);
       doc.setFont("helvetica", "normal"); doc.setFontSize(8); doc.setTextColor(100, 116, 139);
       doc.text("Folio: " + String(folio) + "  |  " + dateStr, W - M, 10.5, { align: "right" });
-      doc.setDrawColor(226, 232, 240); doc.setLineWidth(0.3);
-      doc.line(M, 13, W - M, 13);
+      doc.setDrawColor(226, 232, 240); doc.setLineWidth(0.3); doc.line(M, 13, W - M, 13);
       y = 19;
     }
-    function ensureSpace(need) {
-      if (y + need > H - 18) { doc.addPage(); drawMast(); }
-    }
+    function ensureSpace(need) { if (y + need > H - 18) { doc.addPage(); drawMast(); } }
     function addHeading(txt) {
       ensureSpace(14);
-      doc.setFillColor(15, 118, 110);
-      doc.rect(M, y - 3.8, 1.4, 5.2, "F");
+      doc.setFillColor(15, 118, 110); doc.rect(M, y - 3.8, 1.4, 5.2, "F");
       doc.setFont("helvetica", "bold"); doc.setFontSize(11); doc.setTextColor(20, 43, 71);
-      doc.text(txt, M + 3.6, y);
-      y += 6.5;
+      doc.text(txt, M + 3.6, y); y += 6.5;
     }
     function addParagraph(txt, opts) {
       opts = opts || {};
       doc.setFont("helvetica", opts.bold ? "bold" : (opts.italic ? "italic" : "normal"));
-      doc.setFontSize(opts.size || 9);
+      doc.setFontSize(opts.size || 8.8);
       var rgb = opts.color ? hexToRgb(opts.color) : [51, 65, 85];
       doc.setTextColor(rgb[0], rgb[1], rgb[2]);
       var lines = doc.splitTextToSize(String(txt || ""), CW);
-      ensureSpace(lines.length * 4.4 + 3);
-      doc.text(lines, M, y);
-      y += lines.length * 4.3 + (opts.after != null ? opts.after : 3);
+      ensureSpace(lines.length * 4.2 + 3);
+      doc.text(lines, M, y); y += lines.length * 4.1 + (opts.after != null ? opts.after : 3);
     }
     function addBanner(txt, bgHex, txtHex) {
       var bg = hexToRgb(bgHex), tc = hexToRgb(txtHex);
-      doc.setFont("helvetica", "bold"); doc.setFontSize(8.2);
+      doc.setFont("helvetica", "bold"); doc.setFontSize(8);
       var lines = doc.splitTextToSize(txt, CW - 8);
-      var bh = lines.length * 4 + 5;
+      var bh = lines.length * 3.9 + 5;
       ensureSpace(bh + 4);
-      doc.setFillColor(bg[0], bg[1], bg[2]);
-      doc.roundedRect(M, y - 3.5, CW, bh, 2, 2, "F");
-      doc.setTextColor(tc[0], tc[1], tc[2]);
-      doc.text(lines, M + 4, y + 0.5);
+      doc.setFillColor(bg[0], bg[1], bg[2]); doc.roundedRect(M, y - 3.5, CW, bh, 2, 2, "F");
+      doc.setTextColor(tc[0], tc[1], tc[2]); doc.text(lines, M + 4, y + 0.5);
       y += bh + 3.5;
     }
     function addKpiStrip(cards) {
@@ -152,41 +278,36 @@
       cards.forEach(function (c, i) {
         var x = M + i * (cw + gap);
         var acc = hexToRgb(c.accent || "#142B47");
-        doc.setFillColor(248, 250, 252);
-        doc.setDrawColor(226, 232, 240);
+        doc.setFillColor(248, 250, 252); doc.setDrawColor(226, 232, 240);
         doc.roundedRect(x, y, cw, 18.5, 1.8, 1.8, "FD");
-        doc.setFillColor(acc[0], acc[1], acc[2]);
-        doc.rect(x, y, cw, 1.2, "F");
-        doc.setFont("helvetica", "bold"); doc.setFontSize(6.6); doc.setTextColor(100, 116, 139);
+        doc.setFillColor(acc[0], acc[1], acc[2]); doc.rect(x, y, cw, 1.2, "F");
+        doc.setFont("helvetica", "bold"); doc.setFontSize(6.5); doc.setTextColor(100, 116, 139);
         doc.text(String(c.label || "").toUpperCase().slice(0, 22), x + 2.5, y + 5.2);
         var vc = hexToRgb(c.valColor || "#142B47");
-        doc.setFont("helvetica", "bold"); doc.setFontSize(11.5); doc.setTextColor(vc[0], vc[1], vc[2]);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(11); doc.setTextColor(vc[0], vc[1], vc[2]);
         doc.text(String(c.value || "-").slice(0, 18), x + 2.5, y + 11.4);
-        doc.setFont("helvetica", "normal"); doc.setFontSize(6.8); doc.setTextColor(71, 85, 105);
+        doc.setFont("helvetica", "normal"); doc.setFontSize(6.7); doc.setTextColor(71, 85, 105);
         doc.text(String(c.sub || "").slice(0, 26), x + 2.5, y + 16);
       });
       y += 23;
     }
     function addBars(items) {
       items.forEach(function (it) {
-        ensureSpace(11.5);
-        doc.setFont("helvetica", "bold"); doc.setFontSize(8.3); doc.setTextColor(15, 23, 42);
+        ensureSpace(11);
+        doc.setFont("helvetica", "bold"); doc.setFontSize(8.2); doc.setTextColor(15, 23, 42);
         doc.text(String(it.label || "").slice(0, 56), M, y);
         var bc = hexToRgb(it.color || "#142B47");
         doc.setTextColor(bc[0], bc[1], bc[2]);
         doc.text(String(it.badge || ""), W - M, y, { align: "right" });
         y += 2;
-        doc.setFillColor(241, 245, 249);
-        doc.roundedRect(M, y, CW, 3.6, 1.2, 1.2, "F");
+        doc.setFillColor(241, 245, 249); doc.roundedRect(M, y, CW, 3.5, 1.1, 1.1, "F");
         var ratio = Math.max(0.02, Math.min(1, (Number(it.value) || 0) / Math.max(1, Number(it.max) || 1)));
-        doc.setFillColor(bc[0], bc[1], bc[2]);
-        doc.roundedRect(M, y, Math.max(3, ratio * CW), 3.6, 1.2, 1.2, "F");
+        doc.setFillColor(bc[0], bc[1], bc[2]); doc.roundedRect(M, y, Math.max(3, ratio * CW), 3.5, 1.1, 1.1, "F");
         if (it.cutRatio != null && it.cutRatio > 0 && it.cutRatio <= 1) {
           var cx = M + it.cutRatio * CW;
-          doc.setDrawColor(220, 38, 38); doc.setLineWidth(0.5);
-          doc.line(cx, y - 0.7, cx, y + 4.3);
+          doc.setDrawColor(220, 38, 38); doc.setLineWidth(0.5); doc.line(cx, y - 0.7, cx, y + 4.2);
         }
-        y += 7.5;
+        y += 7.2;
       });
     }
     function addTable(headers, rows, widths) {
@@ -194,34 +315,26 @@
       var cols = widths.map(function (w) { return (w / sumW) * CW; });
       function drawHeader() {
         ensureSpace(9);
-        doc.setFillColor(241, 245, 249);
-        doc.rect(M, y - 4, CW, 6.8, "F");
-        doc.setFont("helvetica", "bold"); doc.setFontSize(7.8); doc.setTextColor(20, 43, 71);
+        doc.setFillColor(241, 245, 249); doc.rect(M, y - 4, CW, 6.8, "F");
+        doc.setFont("helvetica", "bold"); doc.setFontSize(7.6); doc.setTextColor(20, 43, 71);
         var cx = M;
-        headers.forEach(function (h, i) {
-          doc.text(String(h), cx + 1.5, y + 0.5);
-          cx += cols[i];
-        });
+        headers.forEach(function (h, i) { doc.text(String(h), cx + 1.5, y + 0.5); cx += cols[i]; });
         y += 4.5;
       }
       drawHeader();
       rows.forEach(function (r) {
-        doc.setFont("helvetica", "normal"); doc.setFontSize(8);
+        doc.setFont("helvetica", "normal"); doc.setFontSize(7.9);
         var cellLines = r.map(function (val, i) {
           var txt = (val && typeof val === "object") ? String(val.t || "") : String(val == null ? "" : val);
           return doc.splitTextToSize(txt, Math.max(10, cols[i] - 3));
         });
         var maxL = Math.max.apply(null, cellLines.map(function (l) { return l.length; }));
-        var rh = Math.max(5.8, maxL * 3.8 + 2.4);
+        var rh = Math.max(5.6, maxL * 3.7 + 2.2);
         if (y + rh > H - 18) { doc.addPage(); drawMast(); drawHeader(); }
         var cx = M;
         r.forEach(function (val, i) {
           var isObj = val && typeof val === "object";
-          if (isObj && val.fill) {
-            var fc = hexToRgb(val.fill);
-            doc.setFillColor(fc[0], fc[1], fc[2]);
-            doc.rect(cx, y - 1.5, cols[i], rh, "F");
-          }
+          if (isObj && val.fill) { var fc = hexToRgb(val.fill); doc.setFillColor(fc[0], fc[1], fc[2]); doc.rect(cx, y - 1.5, cols[i], rh, "F"); }
           var tc = (isObj && val.color) ? hexToRgb(val.color) : [30, 41, 59];
           doc.setFont("helvetica", (isObj && val.bold) ? "bold" : "normal");
           doc.setTextColor(tc[0], tc[1], tc[2]);
@@ -237,22 +350,30 @@
 
     drawMast();
     var titleTxt = suite === "nom035"
-      ? (isG1 ? "Dictamen Clínico de Tamizaje · Guía I (ATS · NOM-035-STPS-2018)" : "Informe Técnico Oficial NOM-035-STPS-2018 (Numeral 7.7)")
-      : "Informe Técnico de Riesgo Psicosocial · Ecuador MDT-58 (SUT 2026)";
-    doc.setFont("helvetica", "bold"); doc.setFontSize(15.5); doc.setTextColor(20, 43, 71);
+      ? (isG1 ? (isGroup ? "Resumen Ejecutivo Anónimo · Guía I ATS (NOM-035)" : "Dictamen Clínico de Tamizaje · Guía I ATS (NOM-035)") : "Resumen Ejecutivo Gerencial · NOM-035-STPS-2018")
+      : "Resumen Ejecutivo Gerencial · Ecuador MDT-58 (SUT 2026)";
+    doc.setFont("helvetica", "bold"); doc.setFontSize(15); doc.setTextColor(20, 43, 71);
     var tLines = doc.splitTextToSize(titleTxt, CW);
-    doc.text(tLines, M, y); y += tLines.length * 6.5 + 1;
-    addParagraph((st.title || folio) + (org.name ? ("  |  " + org.name) : "") + (isGroup ? ("  |  n = " + res.n) : "  |  Evaluación Individual"), { size: 9, color: "#475569", after: 4 });
+    doc.text(tLines, M, y); y += tLines.length * 6.2 + 1;
+    addParagraph((st.title || folio) + (org.name ? ("  |  " + org.name) : "") + (isGroup ? ("  |  n = " + res.n) : "  |  Autoevaluación / Individual"), { size: 8.8, color: "#475569", after: 3 });
+    if (!isG1) {
+      addBanner(
+        isGroup
+          ? "RESUMEN EJECUTIVO PARA DIRECCIÓN (PDF A4): Para inspección formal STPS (Numeral 7.7 incisos a-h) o SUT Ecuador (9 secciones + 5 firmas), utiliza el Documento Maestro editable en Word (.docx) incluido en la Carpeta .zip."
+          : "RESUMEN PERSONAL / MODO PRUEBA (n = 1): Documento de autoevaluación individual sin validez como informe colectivo empresarial.",
+        "#EEF3F9", "#142B47"
+      );
+    }
 
     if (suite === "nom035" && isG1 && !isGroup) {
-      addBanner("CONFIDENCIAL · DATOS SENSIBLES DE SALUD (LFPDPPP / NOM-004-SSA3-2012): Resguardo exclusivo por servicio médico/psicológico o responsable autorizado.", "#FEE2E2", "#991B1B");
+      addBanner("CONFIDENCIAL · DATOS SENSIBLES DE SALUD (NUEVA LFPDPPP 2025 / NOM-004-SSA3-2012): Resguardo exclusivo por servicio médico o psicólogo.", "#FEE2E2", "#991B1B");
       addKpiStrip([
         { label: "Folio", value: folio, sub: dateStr },
         { label: "Exposición Secc. I", value: res.sections.I + " / 6", sub: res.sections.I >= 1 ? "Activa II-IV" : "Sin exposición", accent: res.sections.I >= 1 ? "#DC2626" : "#0F766E" },
         { label: "Umbrales DOF", value: String((res.triggers && res.triggers.length) || 0), sub: "II>=1 · III>=3 · IV>=2", accent: res.requiresClinicalReferral ? "#DC2626" : "#0F766E" },
         { label: "Dictamen Num. 5.5", value: res.requiresClinicalReferral ? "CANALIZAR" : "PREVENTIVO", sub: res.requiresClinicalReferral ? "Valoración clínica" : "Sin canalización", accent: res.requiresClinicalReferral ? "#DC2626" : "#0F766E", valColor: res.requiresClinicalReferral ? "#DC2626" : "#0F766E" }
       ]);
-      addParagraph(res.summary, { size: 8.8 });
+      addParagraph(res.summary, { size: 8.6 });
       addHeading("1. Umbrales Oficiales por Sección (línea roja = corte DOF)");
       addBars([
         { label: "Sección I · Evento traumático severo (filtro >= 1)", value: res.sections.I, max: 6, cutRatio: 1 / 6, color: res.sections.I >= 1 ? "#DC2626" : "#0F766E", badge: res.sections.I + " / 6" },
@@ -267,14 +388,18 @@
         }), [14, 10, 136, 20]);
       }
     } else if (suite === "nom035" && isG1 && isGroup) {
-      addBanner("RESUMEN EJECUTIVO GUÍA I (ATS · CERO NOMBRES): Para dictámenes individuales y Carta de Canalización, ingresa a la pestaña Respuestas.", "#FEF9C3", "#854D0E");
       addKpiStrip([
         { label: "Evaluados (n)", value: String(res.n), sub: "Guía I ATS" },
-        { label: "Expuestos Secc. I", value: String(res.exposedCount), sub: "Activan Secc. II-IV", accent: "#CA8A04" },
-        { label: "Canalización 5.5", value: String(res.referralCount), sub: res.referralPct + " % del grupo", accent: res.referralCount > 0 ? "#DC2626" : "#0F766E", valColor: res.referralCount > 0 ? "#DC2626" : "#0F766E" }
+        { label: "Expuestos Secc. I", value: String(res.exposedCount), sub: (res.exposedPct || 0) + " % del grupo", accent: "#CA8A04" },
+        { label: "Canalización 5.5", value: String(res.referralCount), sub: res.referralPct + " % positivos", accent: res.referralCount > 0 ? "#DC2626" : "#0F766E", valColor: res.referralCount > 0 ? "#DC2626" : "#0F766E" }
       ]);
+      if (res.areas && res.areas.length) {
+        addHeading("Distribución Anónima por Área (n >= 5)");
+        addTable(["Área", "n", "Expuestos", "Canalización", "% Pos."], res.areas.map(function (a) {
+          return a.suppressed ? [a.area, "-", a.note, "-", "-"] : [a.area, String(a.n), String(a.exposedCount), String(a.referralCount), a.referralPct + " %"];
+        }), [64, 16, 32, 36, 32]);
+      }
     } else if (suite === "nom035") {
-      if (!isGroup) addBanner("REPORTE INDIVIDUAL CONFIDENCIAL (NOM-035): Válido para seguimiento 3er Nivel (Num. 5.6). No sustituye el Informe colectivo Numeral 7.7.", "#FEF9C3", "#854D0E");
       var cVal = isGroup ? res.cFinalMean.toFixed(1).replace(".", ",") : String(res.cFinal);
       var hiD = (res.domains || []).filter(function (d) { return d.level === "alto" || d.level === "muy_alto"; }).length;
       addKpiStrip([
@@ -283,15 +408,13 @@
         { label: "Nivel de Riesgo DOF", value: (res.levelLabel || "").toUpperCase(), sub: "Vigencia: 2 años", accent: res.color, valColor: res.color },
         { label: "Dominios Alto/MA", value: hiD + " / " + (res.domains || []).length, sub: "Capítulo 8 STPS", accent: hiD > 0 ? "#DC2626" : "#0F766E", valColor: hiD > 0 ? "#DC2626" : "#0F766E" }
       ]);
-      addParagraph("Criterio oficial DOF: " + (res.action || ""), { bold: true, size: 8.6 });
+      addParagraph("Criterio oficial DOF: " + (res.action || ""), { bold: true, size: 8.5 });
       addHeading("1. Perfil Priorizado por Dominios (mayor a menor riesgo)");
-      var specD = global.BivecNOM035 && (res.guide === "g2" ? global.BivecNOM035.G2_SPEC : global.BivecNOM035.G3_SPEC);
       var sDoms = (res.domains || []).slice().sort(function (a, b) {
         return isGroup ? (b.highRiskPct - a.highRiskPct || b.mean - a.mean) : ((b.score / Math.max(1, b.max)) - (a.score / Math.max(1, a.max)));
       });
       addBars(sDoms.map(function (d) {
-        var sp = specD && specD.domains ? specD.domains.find(function (x) { return x.id === d.id; }) : null;
-        var mx = d.max || (sp ? sp.items.length * 4 : 40);
+        var mx = d.max || 40;
         var val = isGroup ? d.mean : d.score;
         return { label: d.name, value: val, max: mx, color: d.color, badge: (isGroup ? val.toFixed(1).replace(".", ",") : val) + "/" + mx + " · " + d.levelLabel };
       }));
@@ -308,14 +431,12 @@
       }
       var pbNom = REP.NOM035_DOMAIN_PLAYBOOK || {};
       var critN = sDoms.filter(function (d) { return d.level === "alto" || d.level === "muy_alto" || d.level === "medio"; });
-      addHeading("4. Programa de Intervención Prioritario (Numerales 8.4 y 8.5)");
+      addHeading("4. Focos Prioritarios de Intervención (Numerales 8.4 y 8.5)");
       (critN.length ? critN : sDoms.slice(0, 3)).forEach(function (d) {
         var p = pbNom[d.name] || {};
-        addParagraph(d.name + " [" + d.levelLabel + "]: " + (p.n1 || "") + (p.n2 ? (" | 2do Nivel: " + p.n2) : ""), { size: 8.3, after: 2.5 });
+        addParagraph(d.name + " [" + d.levelLabel + "]: " + (p.n1 || "") + (p.n2 ? (" | 2do Nivel: " + p.n2) : ""), { size: 8.2, after: 2.4 });
       });
     } else {
-      // ECUADOR MDT-58
-      if (!isGroup) addBanner("EVALUACIÓN INDIVIDUAL CONFIDENCIAL (LOPDP / SISAT MSP 00004-2026): Para el registro anual en el SUT se requiere diagnóstico colectivo anónimo.", "#FEF9C3", "#854D0E");
       var gSc = isGroup ? res.global.avg.toFixed(1).replace(".", ",") : String(res.total);
       var gBd = isGroup ? res.global.band : res.band;
       var pedC = (res.subdimensionsD8 || []).filter(function (s) { return s.protocolAlert; }).length;
@@ -323,9 +444,9 @@
         { label: isGroup ? "Evaluados (n)" : "Modalidad", value: isGroup ? String(res.n) : "Individual", sub: "Ecuador MDT-58 (2026)" },
         { label: "Puntaje Global", value: gSc + " / 232", sub: "Menor puntaje = mayor riesgo", accent: "#0F766E" },
         { label: "Clasificación MDT", value: gBd.label.toUpperCase(), sub: "Vigencia SUT: 12 meses", accent: gBd.color, valColor: gBd.color },
-        { label: "Alertas PEDVAL", value: pedC + " / 3", sub: pedC > 0 ? "Activar MDT-2025-102" : "Seguimiento preventivo", accent: pedC > 0 ? "#DC2626" : "#0F766E", valColor: pedC > 0 ? "#DC2626" : "#0F766E" }
+        { label: "Alertas PEDVAL", value: pedC + " / 3", sub: pedC > 0 ? "Activar MDT-2025-102" : "Preventivo", accent: pedC > 0 ? "#DC2626" : "#0F766E", valColor: pedC > 0 ? "#DC2626" : "#0F766E" }
       ]);
-      addHeading("1. Las 8 Dimensiones Oficiales MDT (ordenadas de mayor a menor riesgo)");
+      addHeading("1. Las 8 Dimensiones Oficiales MDT (mayor a menor riesgo)");
       var sDims = (res.dimensions || []).slice().sort(function (a, b) {
         return isGroup ? (b.pctAlto - a.pctAlto || (a.avg / a.max) - (b.avg / b.max)) : ((a.score / a.max) - (b.score / b.max));
       });
@@ -333,11 +454,10 @@
         var val = isGroup ? d.avg : d.score;
         return { label: d.code + ". " + d.name, value: val, max: d.max, color: d.band.color, badge: (isGroup ? val.toFixed(1).replace(".", ",") : val) + "/" + d.max + " · " + d.band.label };
       }));
-      addHeading("2. Dimensión 8 · Subdimensiones y Bloque PEDVAL (AM MDT-2025-102/186)");
+      addHeading("2. Dimensión 8 · Subdimensiones y Bloque PEDVAL");
       addTable(["Subdimensión (D8)", isGroup ? "Prom." : "Pts", "Nivel", "Protocolo PEDVAL"], (res.subdimensionsD8 || []).map(function (sd) {
         return [
-          sd.name,
-          isGroup ? sd.avg.toFixed(1).replace(".", ",") : (sd.score + "/" + sd.max),
+          sd.name, isGroup ? sd.avg.toFixed(1).replace(".", ",") : (sd.score + "/" + sd.max),
           { t: sd.band.label, fill: sd.band.bg, color: sd.band.color, bold: true },
           sd.protocolAlert ? { t: "ACTIVAR PEDVAL", fill: "#FEE2E2", color: "#991B1B", bold: true } : "Preventivo"
         ];
@@ -353,39 +473,39 @@
       }
       var pbM = REP.MDT58_DIM_PLAYBOOK || {};
       var critM = sDims.filter(function (d) { return d.band && (d.band.key === "alto" || d.band.key === "medio"); });
-      addHeading("4. Diagnóstico IPER (D.E. 255) y Plan en 3 Niveles (Anexo 3 SUT)");
+      addHeading("4. Focos IPER (D.E. 255) y Plan en 3 Niveles (Anexo 3 SUT)");
       (critM.length ? critM : sDims.slice(0, 3)).forEach(function (d) {
         var p = pbM[d.code] || {};
-        addParagraph(d.code + ". " + d.name + " [" + d.band.label + "]: " + (p.p1 || "") + (p.p2 ? (" | 2ª: " + p.p2) : ""), { size: 8.3, after: 2.5 });
+        addParagraph(d.code + ". " + d.name + " [" + d.band.label + "]: " + (p.p1 || "") + (p.p2 ? (" | 2a: " + p.p2) : ""), { size: 8.2, after: 2.4 });
       });
     }
 
-    // Add page numbers & footer on every page
     var pageCount = doc.getNumberOfPages();
     for (var pi = 1; pi <= pageCount; pi++) {
       doc.setPage(pi);
-      doc.setDrawColor(226, 232, 240); doc.setLineWidth(0.3);
-      doc.line(M, H - 13, W - M, H - 13);
+      doc.setDrawColor(226, 232, 240); doc.setLineWidth(0.3); doc.line(M, H - 13, W - M, H - 13);
       doc.setFont("helvetica", "normal"); doc.setFontSize(7.5); doc.setTextColor(100, 116, 139);
-      doc.text("BIVEC Open Lab · Arquitectura 0-PII · Cálculo determinista verificable en somosbivec.com", M, H - 8.5);
+      doc.text("BIVEC Open Lab · Arquitectura 0-PII · somosbivec.com", M, H - 8.5);
       doc.text("Página " + pi + " de " + pageCount, W - M, H - 8.5, { align: "right" });
     }
-    var fname = (suite === "nom035" ? (isG1 ? "NOM035_Guia1_ATS_" : "NOM035_Informe_") : "Ecuador_MDT58_Informe_") + String(folio).replace(/[^A-Za-z0-9_-]/g, "_") + ".pdf";
+    if (cfg.returnBytes) {
+      return new Uint8Array(doc.output("arraybuffer"));
+    }
+    var fname = (suite === "nom035" ? (isG1 ? "NOM035_Guia1_ATS_" : "NOM035_Resumen_Ejecutivo_") : "Ecuador_MDT58_Resumen_Ejecutivo_") + String(folio).replace(/[^A-Za-z0-9_-]/g, "_") + ".pdf";
     doc.save(fname);
-    toast("PDF A4 descargado ✓");
+    toast("PDF A4 descargado");
+    return null;
   }
 
   var REFRESH_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>';
   var GEAR_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>';
 
   async function mount(opts) {
-    // opts: { suite: "nom035" | "mdt58", code: string, rootEl: HTMLElement }
     var suite = opts.suite;
     var code = opts.code;
     var rootEl = opts.rootEl;
     document.body.classList.add("psico-panel-mode");
 
-    // Inject minimal 60px BIVEC panel header once
     if (!document.getElementById("ppMiniHdr")) {
       var hdr = document.createElement("header");
       hdr.id = "ppMiniHdr";
@@ -400,9 +520,17 @@
       tab: "resumen",
       respFilter: "all",
       respSearch: "",
-      drillIdx: null, // when viewing a single respondent from a GRP study
-      orgForm: {}
+      drillIdx: null,
+      orgForm: {},
+      areasList: []
     };
+
+    function loadLocalMeta() {
+      try { return JSON.parse(localStorage.getItem("bivec:org_meta:" + code) || "{}"); } catch (e) { return {}; }
+    }
+    function saveLocalMeta(obj) {
+      try { localStorage.setItem("bivec:org_meta:" + code, JSON.stringify(obj || {})); } catch (e) {}
+    }
 
     function renderSkeleton() {
       rootEl.innerHTML =
@@ -428,14 +556,20 @@
         state.exp = dExp;
         var st = dSum.study || {};
         var wsDef = dSum.workspace_defaults || {};
-        state.orgForm = {
-          name: st.institution || wsDef.institution || "",
+        var srvExtra = st.extra || (dExp.study && dExp.study.extra) || {};
+        var srvMeta = srvExtra.org_meta || {};
+        var locMeta = loadLocalMeta();
+        state.areasList = Array.isArray(srvExtra.areas_list) ? srvExtra.areas_list : [];
+        state.orgForm = Object.assign({
+          name: st.institution || wsDef.institution || wsDef.clinic || "",
           evaluator: st.report_evaluator || wsDef.evaluator || "",
           logo: wsDef.logo || (function(){ try { return localStorage.getItem("bivec:report_logo_dataurl") || ""; } catch(e){ return ""; } })(),
           rfc: "", address: "", activity: "", cedula: "",
           ruc: "", city: "", psychologist: "", doctor: "", legalRep: "", delegate: "",
-          totalWorkers: (dExp.rows || []).length || 1
-        };
+          totalWorkers: (dExp.exported_n || (dExp.rows || []).length || 1)
+        }, locMeta, srvMeta);
+        if (!state.orgForm.name) state.orgForm.name = st.institution || wsDef.clinic || "";
+        if (!state.orgForm.evaluator) state.orgForm.evaluator = st.report_evaluator || wsDef.evaluator || "";
         render();
       } catch (e) {
         rootEl.innerHTML = '<div class="pp-wrap"><div class="pp-card"><h1 class="pp-h1">Error de conexión</h1><p class="pp-sub">No se pudo conectar con api.somosbivec.com. Intenta recargar.</p><button type="button" class="pp-btn pp-btn-pri" onclick="location.reload()">Reintentar</button></div></div>';
@@ -452,7 +586,7 @@
         : (base + "?estudio=" + encodeURIComponent(st.code) + gParam);
       var directUrl = partUrl + "&directo=1";
       var label = INST_LABEL[instId] || instId;
-      var waUrl = "https://wa.me/?text=" + encodeURIComponent("Hola, te comparto el enlace confidencial para completar " + label + ": " + partUrl);
+      var waUrl = "https://wa.me/?text=" + encodeURIComponent("Hola, te comparto el enlace anónimo (0 PII) para completar " + label + ": " + partUrl);
       return { partUrl: partUrl, directUrl: directUrl, waUrl: waUrl, label: label, instId: instId, isInd: isInd };
     }
 
@@ -487,32 +621,31 @@
       return '<div class="pp-top-bar">' + backEl +
         '<div class="pp-top-icons">' +
           '<button type="button" class="pp-icon-btn" id="ppRefreshBtn" title="Actualizar">' + REFRESH_SVG + '</button>' +
-          '<button type="button" class="pp-icon-btn" id="ppGearBtn" title="Ajustes y datos del informe">' + GEAR_SVG + '</button>' +
+          '<button type="button" class="pp-icon-btn" id="ppGearBtn" title="Ajustes, áreas y datos del informe">' + GEAR_SVG + '</button>' +
         '</div></div>';
     }
 
     function render() {
       var st = state.summary.study || {};
       var urls = buildShareUrls(st);
+      var isG1 = urls.instId === "nom035-g1-mx-1.0";
       var items = decodeRows(urls.instId, (state.exp && state.exp.rows) || []);
 
-      // 1. Drilling into a single respondent (either IND-* auto-open OR clicked from GRP-* Respuestas tab)
+      // 1. Individual view ONLY for legacy IND-* studies OR clinical drill-down inside Guía I ATS!
       if (urls.isInd && items.length > 0) {
         renderIndividualView(st, urls, items[0], false);
         return;
       }
-      if (!urls.isInd && state.drillIdx != null && items[state.drillIdx]) {
+      if (!urls.isInd && isG1 && state.drillIdx != null && items[state.drillIdx]) {
         renderIndividualView(st, urls, items[state.drillIdx], true);
         return;
       }
 
-      // 2. Pending IND-* (0 responses)
       if (urls.isInd && items.length === 0) {
         renderPendingInd(st, urls);
         return;
       }
 
-      // 3. Group Panel (GRP-*)
       renderGroupView(st, urls, items);
     }
 
@@ -531,35 +664,32 @@
               '<button type="button" class="pp-btn pp-btn-ghost" id="ppCopyLink">Copiar enlace</button>' +
             '</div>' +
           '</div>' +
-          '<div class="pp-card"><p class="pp-sub" style="margin:0;">El informe editorial completo (Word .docx, PDF A4 y Excel) se genera automáticamente en pantalla en cuanto se complete esta evaluación.</p></div>' +
+          '<div class="pp-card"><p class="pp-sub" style="margin:0;">El dictamen completo se genera automáticamente en pantalla en cuanto se complete esta evaluación.</p></div>' +
         '</div>';
       wireCommonControls(st, urls);
     }
 
     // =========================================================================
-    // FULL EDITORIAL INDIVIDUAL VIEW (IND-BN Guía I, Individual Guía II/III, Individual MDT-58)
+    // CLINICAL INDIVIDUAL VIEW (Guía I ATS Clinical Vault & Legacy IND-* Only)
     // =========================================================================
     function renderIndividualView(st, urls, item, fromGroup) {
       var res = item.scored;
       var REP = global.BivecPsicoReports;
       var audit = (state.summary && state.summary.consent_audit) || {};
       var folio = fromGroup ? (st.code + " · #" + (item.idx + 1)) : st.code;
-      var localName = (global.BivecLocalRoster && item.raw.participant_code) ? global.BivecLocalRoster.getName(item.raw.participant_code) : "";
+      var localName = (res.guide === "g1" && global.BivecLocalRoster && item.raw.participant_code) ? global.BivecLocalRoster.getName(item.raw.participant_code) : "";
       var orgData = Object.assign({}, state.orgForm, { folio: folio, workerName: localName || (fromGroup ? "" : (st.title || "").replace(/^Evaluación\s+/i, "")) });
-      var html = '<div class="pp-wrap">'
-        + '<div class="pp-print-mast"><div><strong style="font-size:1.05rem;color:#142b47;letter-spacing:.04em;">BIVEC | OPEN LAB</strong><div style="font-size:.75rem;color:#475569;">Informe Técnico Oficial · Arquitectura 0-PII</div></div><div style="text-align:right;font-size:.75rem;color:#475569;">Folio: <strong>' + esc(folio) + '</strong><br>' + fmtDate(item.raw.created_at) + '</div></div>'
-        + renderTopBar("/app/", fromGroup ? "← Volver al panel grupal" : "← Mis evaluaciones", fromGroup);
+      var html = '<div class="pp-wrap">' + renderTopBar("/app/", fromGroup ? "← Volver al panel grupal" : "← Mis evaluaciones", fromGroup);
 
       if (suite === "nom035" && res.guide === "g1") {
-        // === NOM-035 GUÍA I (ATS) FULL EDITORIAL CLINICAL SCREENING & REFERRAL REPORT ===
         var isPos = res.requiresClinicalReferral;
         var vBg = isPos ? "#fef2f2" : (res.stoppedEarly ? "#f0f9ff" : "#fffbeb");
         var vCol = isPos ? "#dc2626" : (res.stoppedEarly ? "#0284c7" : "#ca8a04");
         var secBars = [
-          { lbl: "Sección I · Acontecimiento traumático severo", v: res.sections.I, max: 6, cut: 1, note: "Filtro: ≥ 1 activa Secc. II–IV" },
-          { lbl: "Sección II · Recuerdos persistentes (último mes)", v: res.sections.II, max: 2, cut: 1, note: "Umbral clínico: ≥ 1" },
-          { lbl: "Sección III · Evitación (último mes)", v: res.sections.III, max: 7, cut: 3, note: "Umbral clínico: ≥ 3" },
-          { lbl: "Sección IV · Afectación (último mes)", v: res.sections.IV, max: 5, cut: 2, note: "Umbral clínico exacto DOF: ≥ 2" }
+          { lbl: "Sección I · Acontecimiento traumático severo", v: res.sections.I, max: 6, cut: 1, note: "Filtro: >= 1 activa Secc. II-IV" },
+          { lbl: "Sección II · Recuerdos persistentes (último mes)", v: res.sections.II, max: 2, cut: 1, note: "Umbral clínico: >= 1" },
+          { lbl: "Sección III · Evitación (último mes)", v: res.sections.III, max: 7, cut: 3, note: "Umbral clínico: >= 3" },
+          { lbl: "Sección IV · Afectación (último mes)", v: res.sections.IV, max: 5, cut: 2, note: "Umbral clínico exacto DOF: >= 2" }
         ].map(function (s) {
           var pct = Math.round((s.v / s.max) * 100);
           var cutPct = Math.round((s.cut / s.max) * 100);
@@ -567,21 +697,18 @@
           return '<div class="pp-bar-row"><div class="pp-bar-head"><span>' + s.lbl + '</span><span><strong>' + s.v + ' / ' + s.max + '</strong> · <span style="color:' + (over ? '#dc2626' : '#64748b') + ';">' + s.note + '</span></span></div>' +
             '<div class="pp-bar-track"><div class="pp-bar-fill" style="width:' + pct + '%;background:' + (over ? '#dc2626' : '#0f766e') + ';"></div><div class="pp-cutoff-mark" style="left:' + cutPct + '%;" title="Umbral DOF"></div></div></div>';
         }).join("");
-
         var itemRows = (res.itemized || []).map(function (it) {
-          var badge = it.yes
-            ? '<span class="pp-pill danger">SÍ</span>'
-            : '<span class="pp-pill" style="background:#f1f5f9;color:#64748b;">No</span>';
+          var badge = it.yes ? '<span class="pp-pill danger">SÍ</span>' : '<span class="pp-pill" style="background:#f1f5f9;color:#64748b;">No</span>';
           return '<tr><td><strong>' + it.section + '</strong></td><td>' + it.n + '</td><td>' + esc(it.text) + '</td><td style="text-align:center;">' + badge + '</td></tr>';
         }).join("");
 
         html +=
-          '<div class="pp-scope-banner conf"><strong>CONFIDENCIAL · DATOS SENSIBLES DE SALUD (LFPDPPP / NOM-004-SSA3-2012):</strong> La Guía de Referencia I (ATS) requiere resguardo estricto por servicio médico/psicológico o responsable autorizado. No archivar en expedientes públicos ni compartir con jefaturas directas.</div>' +
+          '<div class="pp-scope-banner conf"><strong>BÓVEDA CLÍNICA CONFIDENCIAL (NUEVA LFPDPPP 2025 / NOM-004-SSA3-2012):</strong> Custodia exclusiva del médico ocupacional o psicólogo clínico. Generar Carta de Canalización únicamente para casos positivos (Numeral 5.5).</div>' +
           '<div class="pp-card">' +
             '<div class="pp-head-row"><span class="pp-pill">' + esc(urls.label) + '</span><span class="pp-pill ' + (isPos ? 'danger' : 'ok') + '">' + (isPos ? '● Requiere valoración clínica' : '● Sin canalización clínica') + '</span></div>' +
             '<h1 class="pp-h1">' + esc(st.title || folio) + '</h1>' +
-            '<p class="pp-sub">Folio: <strong>' + esc(folio) + '</strong> · Fecha: ' + fmtDate(item.raw.created_at) + (orgData.name ? (' · Centro: ' + esc(orgData.name)) : '') + '</p>' +
-            '<div class="pp-actions pp-no-print">' +
+            '<p class="pp-sub">Folio: <strong>' + esc(folio) + '</strong> · Fecha: ' + fmtDate(item.raw.created_at) + '</p>' +
+            '<div class="pp-actions">' +
               '<button type="button" id="ppIndDocx" class="pp-btn pp-btn-pri">Descargar Dictamen + Carta Canalización (.docx)</button>' +
               '<button type="button" id="ppIndPrint" class="pp-btn pp-btn-soft">Descargar PDF A4</button>' +
               '<button type="button" id="ppIndConsent" class="pp-btn pp-btn-ghost">Consentimiento</button>' +
@@ -590,136 +717,26 @@
           '<div class="pp-card">' +
             '<div class="pp-verdict" style="background:' + vBg + ';border-color:' + vCol + ';">' +
               '<div><div style="font-size:.76rem;font-weight:800;color:' + vCol + ';letter-spacing:.04em;">DICTAMEN DE TAMIZAJE OFICIAL DOF · NUMERAL 5.5</div>' +
-              '<div style="font-size:1.25rem;font-weight:800;color:#0f172a;margin-top:4px;">' + (isPos ? 'REQUIERE VALORACIÓN CLÍNICA INSTITUCIONAL' : 'NO REQUIERE VALORACIÓN CLÍNICA') + '</div></div>' +
+              '<div style="font-size:1.2rem;font-weight:800;color:#0f172a;margin-top:4px;">' + (isPos ? 'REQUIERE VALORACIÓN CLÍNICA INSTITUCIONAL' : 'NO REQUIERE VALORACIÓN CLÍNICA') + '</div></div>' +
             '</div>' +
-            '<div class="pp-kpi-grid">' +
-              '<div class="pp-kpi-card"><small>Folio</small><strong>' + esc(folio) + '</strong><span>' + fmtDate(item.raw.created_at) + '</span></div>' +
-              '<div class="pp-kpi-card" style="border-top-color:' + (res.sections.I >= 1 ? '#dc2626' : '#0f766e') + ';"><small>Exposición Secc. I</small><strong>' + res.sections.I + ' / 6</strong><span>' + (res.sections.I >= 1 ? 'Activa Secc. II–IV' : 'Sin exposición') + '</span></div>' +
-              '<div class="pp-kpi-card" style="border-top-color:' + (isPos ? '#dc2626' : '#0f766e') + ';"><small>Umbrales superados</small><strong style="color:' + (isPos ? '#dc2626' : '#0f766e') + ';">' + ((res.triggers && res.triggers.length) || 0) + '</strong><span>II≥1 · III≥3 · IV≥2</span></div>' +
-              '<div class="pp-kpi-card" style="border-top-color:' + vCol + ';"><small>Acción Num. 5.5</small><strong style="font-size:1.02rem;color:' + vCol + ';">' + (isPos ? 'CANALIZAR' : 'PREVENTIVO') + '</strong><span>' + (isPos ? 'IMSS/ISSSTE/Médico' : 'Sin canalización') + '</span></div>' +
-            '</div>' +
-            '<p style="font-size:.9rem;color:#334155;margin:0 0 16px;">' + esc(res.summary) + '</p>' +
-            '<h2 class="pp-h2">1. Cuadro de Umbrales Clínicos por Sección (línea roja = corte oficial DOF)</h2>' + secBars +
+            '<p style="font-size:.9rem;color:#334155;margin:12px 0 16px;">' + esc(res.summary) + '</p>' +
+            '<h2 class="pp-h2">1. Cuadro de Umbrales Clínicos por Sección</h2>' + secBars +
           '</div>' +
-          '<div class="pp-card">' +
-            '<h2 class="pp-h2">2. Auditoría Completa de los 20 Reactivos Oficiales (uso médico/psicológico)</h2>' +
-            '<div class="pp-tbl-wrap"><table class="pp-tbl"><thead><tr><th>Secc.</th><th>#</th><th>Reactivo oficial NOM-035 Guía I</th><th style="text-align:center;">Resp.</th></tr></thead><tbody>' + itemRows + '</tbody></table></div>' +
-          '</div>' +
-          '<div class="pp-card pp-letter">' +
-            '<div style="font-size:.75rem;font-weight:800;color:#0f766e;letter-spacing:.05em;">ANEXO DESPRENDIBLE PARA INSPECCIÓN STPS (NUMERAL 5.5 Y 8.5)</div>' +
-            '<h2 class="pp-h2" style="margin-top:4px;">Oficio / Carta de Canalización Clínica (IMSS / ISSSTE / Servicio Médico)</h2>' +
-            '<p>En cumplimiento de los Numerales 5.5, 5.6 y 8.5 de la <strong>NOM-035-STPS-2018</strong>, se canaliza confidencialmente al trabajador con folio <strong>' + esc(folio) + '</strong> para valoración médica/psicológica preventiva tras superar los umbrales de la Guía I (' + esc((res.triggers && res.triggers.length) ? res.triggers.join("; ") : "Seguimiento preventivo") + ').</p>' +
-            '<p style="font-size:.82rem;color:#475569;"><em>Usa el botón <strong>Descargar Dictamen + Carta Canalización (.docx)</strong> para editar razón social, nombre del trabajador, NSS y recabar el acuse de recibido firmado.</em></p>' +
-          '</div>';
-      } else if (suite === "nom035") {
-        // === NOM-035 GUÍA II / III INDIVIDUAL EDITORIAL REPORT ===
-        var sortedDoms = res.domains.slice().sort(function (a, b) { return (b.score / b.max) - (a.score / a.max); });
-        var domBars = sortedDoms.map(function (d) {
-          var pct = Math.min(100, Math.round((d.score / Math.max(1, d.max)) * 100));
-          return '<div class="pp-bar-row"><div class="pp-bar-head"><span>' + esc(d.name) + '</span><span><strong>' + d.score + '/' + d.max + '</strong> · <span style="color:' + d.color + ';">' + d.levelLabel + '</span></span></div><div class="pp-bar-track"><div class="pp-bar-fill" style="width:' + pct + '%;background:' + d.color + ';"></div></div></div>';
-        }).join("");
-        var catRows = res.categories.map(function (c) {
-          return '<tr><td><strong>' + esc(c.name) + '</strong></td><td>' + c.score + ' / ' + c.max + '</td><td><span class="pp-pill" style="background:' + c.bg + ';color:' + c.textColor + ';">' + c.levelLabel + '</span></td></tr>';
-        }).join("");
-        var topHtml = (res.topItems && res.topItems.length)
-          ? '<div class="pp-card"><h2 class="pp-h2">Focos de Mayor Tensión Personal (Top reactivos)</h2><div class="pp-tbl-wrap"><table class="pp-tbl"><thead><tr><th>#</th><th>Reactivo oficial</th><th>Dominio</th><th>Pts</th></tr></thead><tbody>' +
-            res.topItems.map(function (t) { return '<tr><td>' + t.n + '</td><td>' + esc(t.text) + '</td><td>' + esc(t.domain) + '</td><td><strong>' + t.points + '/4</strong></td></tr>'; }).join("") +
-            '</tbody></table></div></div>' : '';
-
-        var pbNom = (REP && REP.NOM035_DOMAIN_PLAYBOOK) || {};
-        var critNom = sortedDoms.filter(function (d) { return d.level === "alto" || d.level === "muy_alto" || d.level === "medio"; });
-        var planNomHtml = '<div class="pp-card"><h2 class="pp-h2">Diagnóstico y Plan de Intervención Específico por Dominio (Numerales 8.4 y 8.5)</h2><div class="pp-pb-list">'
-          + (critNom.length ? critNom : sortedDoms.slice(0, 3)).map(function (d) {
-              var p = pbNom[d.name] || {};
-              return '<div class="pp-pb-item" style="border-left-color:' + d.color + ';"><h3><span>' + esc(d.name) + '</span><span class="pp-pill" style="background:' + d.bg + ';color:' + d.textColor + ';">' + d.levelLabel + '</span></h3>'
-                + (p.interp ? '<p><strong>Lectura técnica:</strong> ' + esc(p.interp) + '</p>' : '')
-                + (p.n1 ? '<p><strong>1er Nivel (Organizacional):</strong> ' + esc(p.n1) + '</p>' : '')
-                + ((d.level === "alto" || d.level === "muy_alto") && p.n2 ? '<p><strong>2do Nivel (Grupal/Mandos):</strong> ' + esc(p.n2) + '</p>' : '')
-                + (d.level === "muy_alto" && p.n3 ? '<p><strong>3er Nivel (Clínico/Individual):</strong> ' + esc(p.n3) + '</p>' : '')
-                + (p.evid ? '<p style="font-size:.77rem;color:#64748b;"><strong>Evidencia PEC Cap. 10:</strong> ' + esc(p.evid) + '</p>' : '')
-                + '</div>';
-            }).join("")
-          + '</div></div>';
-
-        html +=
-          '<div class="pp-scope-banner"><strong>Alcance legal (NOM-035-STPS-2018):</strong> Reporte individual confidencial para autoevaluación o seguimiento clínico (3er Nivel, Num. 5.6/8.5). <strong>No sustituye</strong> el Informe de Resultados colectivo del centro de trabajo (Numeral 7.7).</div>' +
-          '<div class="pp-card">' +
-            '<div class="pp-head-row"><span class="pp-pill">' + esc(urls.label) + '</span><span class="pp-pill ' + (item.flagged ? 'warn' : 'ok') + '">' + (item.flagged ? '○ Revisar consistencia' : '● Protocolo consistente') + '</span></div>' +
-            '<h1 class="pp-h1">' + esc(st.title || folio) + '</h1>' +
-            '<p class="pp-sub">Folio: <strong>' + esc(folio) + '</strong> · Área: ' + esc(item.area) + ' · Fecha: ' + fmtDate(item.raw.created_at) + '</p>' +
-            '<div class="pp-actions pp-no-print">' +
-              '<button type="button" id="ppIndDocx" class="pp-btn pp-btn-pri">Descargar Informe Word (.docx)</button>' +
-              '<button type="button" id="ppIndXlsx" class="pp-btn pp-btn-soft">Descargar Excel (.xlsx)</button>' +
-              '<button type="button" id="ppIndPrint" class="pp-btn pp-btn-ghost">Descargar PDF A4</button>' +
-              '<button type="button" id="ppIndConsent" class="pp-btn pp-btn-ghost">Consentimiento</button>' +
-            '</div>' +
-          '</div>' +
-          '<div class="pp-card">' +
-            '<div class="pp-verdict" style="background:' + res.bg + ';border-color:' + res.color + ';">' +
-              '<div><div style="font-size:.76rem;font-weight:800;color:' + res.textColor + ';">CALIFICACIÓN FINAL (C_FINAL)</div><div class="pp-verdict-score">' + res.cFinal + ' <span style="font-size:.95rem;color:#64748b;font-weight:600;">/ ' + res.maxScore + '</span></div></div>' +
-              '<span class="pp-pill" style="background:' + res.color + ';color:#fff;font-size:.86rem;padding:6px 14px;">Riesgo ' + res.levelLabel + '</span>' +
-            '</div>' +
-            '<p style="font-size:.88rem;color:#334155;margin:0 0 16px;"><strong>Criterio oficial de acción DOF:</strong> ' + esc(res.action) + '</p>' +
-            '<h2 class="pp-h2">Perfil por Dominio (ordenado de mayor a menor riesgo)</h2>' + domBars +
-          '</div>' +
-          '<div class="pp-card"><h2 class="pp-h2">Resumen por Categoría</h2><div class="pp-tbl-wrap"><table class="pp-tbl"><thead><tr><th>Categoría</th><th>Puntaje</th><th>Nivel</th></tr></thead><tbody>' + catRows + '</tbody></table></div></div>' +
-          topHtml + planNomHtml;
+          '<div class="pp-card"><h2 class="pp-h2">2. Auditoría Completa de los 20 Reactivos Oficiales</h2><div class="pp-tbl-wrap"><table class="pp-tbl"><thead><tr><th>Secc.</th><th>#</th><th>Reactivo oficial NOM-035 Guía I</th><th style="text-align:center;">Resp.</th></tr></thead><tbody>' + itemRows + '</tbody></table></div></div>';
       } else {
-        // === ECUADOR MDT-58 INDIVIDUAL EDITORIAL REPORT ===
-        var sortedDims = res.dimensions.slice().sort(function (a, b) { return (a.score / a.max) - (b.score / b.max); });
-        var dimBars = sortedDims.map(function (d) {
-          var pct = Math.min(100, Math.round((d.score / d.max) * 100));
-          return '<div class="pp-bar-row"><div class="pp-bar-head"><span>' + d.code + '. ' + esc(d.name) + '</span><span><strong>' + d.score + '/' + d.max + '</strong> · <span style="color:' + d.band.color + ';">' + d.band.label + '</span></span></div><div class="pp-bar-track"><div class="pp-bar-fill" style="width:' + pct + '%;background:' + d.band.color + ';"></div></div></div>';
-        }).join("");
-        var subRows = res.subdimensionsD8.map(function (s) {
-          return '<tr><td>' + esc(s.name) + '</td><td>' + s.score + '/' + s.max + '</td><td><span class="pp-pill" style="background:' + s.band.bg + ';color:' + s.band.color + ';">' + s.band.label + '</span></td><td>' + (s.protocolAlert ? '<strong style="color:#b91c1c;">Activar PEDVAL</strong>' : 'Preventivo') + '</td></tr>';
-        }).join("");
-        var pedvalBox = res.protocolAlerts.length
-          ? '<div class="pp-scope-banner conf"><strong>Alerta Protocolo PEDVAL (AM MDT-2025-102/186 · Sentencia CC 99-22-IN/26):</strong> Riesgo detectado en ' + res.protocolAlerts.map(function (a) { return a.name; }).join(", ") + '. Un solo acto grave habilita atención confidencial inmediata.</div>' : '';
-        var topMdt = (res.topItems && res.topItems.length)
-          ? '<div class="pp-card"><h2 class="pp-h2">Top Reactivos de Mayor Riesgo (puntajes más bajos 1–2)</h2><div class="pp-tbl-wrap"><table class="pp-tbl"><thead><tr><th>#</th><th>Reactivo oficial MDT-58</th><th>Dimensión</th><th>Pts</th></tr></thead><tbody>' +
-            res.topItems.map(function (t) { return '<tr><td>' + t.n + '</td><td>' + esc(t.text) + '</td><td>' + esc(t.dimName) + '</td><td><strong style="color:#b91c1c;">' + t.score + '/4</strong></td></tr>'; }).join("") +
-            '</tbody></table></div></div>' : '';
-
-        var pbMdt = (REP && REP.MDT58_DIM_PLAYBOOK) || {};
-        var critM = sortedDims.filter(function (d) { return d.band.key === "alto" || d.band.key === "medio"; });
-        var planMdtHtml = '<div class="pp-card"><h2 class="pp-h2">Diagnóstico IPER (D.E. 255) y Acciones en 3 Niveles (Anexo 3 SUT 2026)</h2><div class="pp-pb-list">'
-          + (critM.length ? critM : sortedDims.slice(0, 3)).map(function (d) {
-              var p = pbMdt[d.code] || {};
-              return '<div class="pp-pb-item" style="border-left-color:' + d.band.color + ';"><h3><span>' + d.code + '. ' + esc(d.name) + '</span><span class="pp-pill" style="background:' + d.band.bg + ';color:' + d.band.color + ';">' + d.band.label + '</span></h3>'
-                + (p.iper ? '<p><strong>Lectura Matriz IPER:</strong> ' + esc(p.iper) + '</p>' : '')
-                + (p.p1 ? '<p><strong>Prevención Primaria:</strong> ' + esc(p.p1) + '</p>' : '')
-                + (p.p2 ? '<p><strong>Prevención Secundaria:</strong> ' + esc(p.p2) + '</p>' : '')
-                + (d.band.key === "alto" && p.p3 ? '<p><strong>Prevención Terciaria (SISAT/PEDVAL):</strong> ' + esc(p.p3) + '</p>' : '')
-                + (p.evid ? '<p style="font-size:.77rem;color:#64748b;"><strong>Evidencia SUT:</strong> ' + esc(p.evid) + '</p>' : '')
-                + '</div>';
-            }).join("")
-          + '</div></div>';
-
+        // Legacy IND-* for G2/G3 or MDT-58 (clearly labeled Pilot/Autoevaluación)
+        var scoreLabel = suite === "nom035" ? (res.cFinal + " / " + res.maxScore + " · " + res.levelLabel) : (res.total + " / 232 · " + res.band.label);
         html +=
-          '<div class="pp-scope-banner"><strong>Alcance legal (Ecuador 2026 · LOPDP / SISAT MSP 00004-2026):</strong> Evaluación individual confidencial para vigilancia ocupacional o autoevaluación. Para el registro anual en el <strong>SUT</strong> se requiere el diagnóstico colectivo y anónimo de la empresa.</div>' +
+          '<div class="pp-scope-banner"><strong>Modo Prueba / Autoevaluación Individual (n = 1):</strong> Este reporte personal no sustituye el diagnóstico grupal exigido por STPS (Numeral 7.7) o SUT Ecuador (LOPDP). Para evaluar a tu empresa crea un enlace grupal anónimo.</div>' +
           '<div class="pp-card">' +
-            '<div class="pp-head-row"><span class="pp-pill">' + esc(urls.label) + '</span><span class="pp-pill ' + (item.flagged ? 'warn' : 'ok') + '">' + (item.flagged ? '○ Revisar consistencia' : '● Protocolo consistente') + '</span></div>' +
+            '<div class="pp-head-row"><span class="pp-pill">' + esc(urls.label) + '</span><span class="pp-pill ok">Evaluación piloto individual</span></div>' +
             '<h1 class="pp-h1">' + esc(st.title || folio) + '</h1>' +
-            '<p class="pp-sub">Folio: <strong>' + esc(folio) + '</strong> · Área: ' + esc(item.area) + ' · Fecha: ' + fmtDate(item.raw.created_at) + '</p>' +
-            '<div class="pp-actions pp-no-print">' +
-              '<button type="button" id="ppIndDocx" class="pp-btn pp-btn-pri">Descargar Informe Técnico (.docx)</button>' +
-              '<button type="button" id="ppIndPlan" class="pp-btn pp-btn-soft">Plan SUT (.docx)</button>' +
-              '<button type="button" id="ppIndXlsx" class="pp-btn pp-btn-ghost">Excel (.xlsx)</button>' +
-              '<button type="button" id="ppIndPrint" class="pp-btn pp-btn-ghost">Descargar PDF A4</button>' +
-              '<button type="button" id="ppIndConsent" class="pp-btn pp-btn-ghost">Consentimiento</button>' +
+            '<p class="pp-sub">Puntaje: <strong>' + esc(scoreLabel) + '</strong> · Fecha: ' + fmtDate(item.raw.created_at) + '</p>' +
+            '<div class="pp-actions">' +
+              '<button type="button" id="ppIndPrint" class="pp-btn pp-btn-pri">Descargar Resumen Personal PDF A4</button>' +
+              '<a class="pp-btn pp-btn-soft" href="/app/?view=grupos&inst=' + (suite === 'nom035' ? 'nom035' : 'mdt58') + '">Crear enlace grupal empresa →</a>' +
             '</div>' +
-          '</div>' +
-          pedvalBox +
-          '<div class="pp-card">' +
-            '<div class="pp-verdict" style="background:' + res.band.bg + ';border-color:' + res.band.color + ';">' +
-              '<div><div style="font-size:.76rem;font-weight:800;color:' + res.band.color + ';">PUNTAJE GLOBAL MDT-58 (menor puntaje = mayor riesgo)</div><div class="pp-verdict-score">' + res.total + ' <span style="font-size:.95rem;color:#64748b;font-weight:600;">/ 232</span></div></div>' +
-              '<span class="pp-pill" style="background:' + res.band.color + ';color:#fff;font-size:.86rem;padding:6px 14px;">' + res.band.label + '</span>' +
-            '</div>' +
-            '<h2 class="pp-h2">8 Dimensiones MDT (ordenadas de mayor a menor riesgo)</h2>' + dimBars +
-          '</div>' +
-          '<div class="pp-card"><h2 class="pp-h2">Desglose Dimensión 8 · Subdimensiones y Alertas PEDVAL</h2><div class="pp-tbl-wrap"><table class="pp-tbl"><thead><tr><th>Subdimensión</th><th>Pts</th><th>Nivel</th><th>MDT-2025-102</th></tr></thead><tbody>' + subRows + '</tbody></table></div></div>' +
-          topMdt + planMdtHtml;
+          '</div>';
       }
 
       html += '</div>';
@@ -729,83 +746,79 @@
       var bDocx = document.getElementById("ppIndDocx");
       if (bDocx) bDocx.addEventListener("click", function () {
         if (suite === "nom035" && res.guide === "g1") REP.downloadNom035Guia1Docx({ result: res, org: orgData });
-        else if (suite === "nom035") REP.downloadNom035Docx({ result: res, org: orgData });
-        else REP.downloadMdt58TecnicoDocx({ result: res, org: orgData });
-      });
-      var bPlan = document.getElementById("ppIndPlan");
-      if (bPlan) bPlan.addEventListener("click", function () { REP.downloadMdt58PlanSutDocx({ result: res, org: orgData }); });
-      var bXlsx = document.getElementById("ppIndXlsx");
-      if (bXlsx) bXlsx.addEventListener("click", function () {
-        if (suite === "nom035") REP.downloadNom035Xlsx({ result: res });
-        else REP.downloadMdt58Xlsx({ result: res });
       });
       var bPrt = document.getElementById("ppIndPrint");
       if (bPrt) bPrt.addEventListener("click", function () {
-        downloadVectorPdf({ suite: suite, res: res, isGroup: false, isG1: res.guide === "g1", org: orgData, st: st, folio: folio });
+        generateVectorPdf({ suite: suite, res: res, isGroup: false, isG1: res.guide === "g1", org: orgData, st: st, folio: folio });
       });
       var bConInd = document.getElementById("ppIndConsent");
       if (bConInd) bConInd.addEventListener("click", function () {
         if (global.BivecConsent && global.BivecConsent.openAnexoModal) {
           global.BivecConsent.openAnexoModal({
             study: Object.assign({ jurisdiction: suite === "nom035" ? "MX" : "EC" }, st, { instrument_id: urls.instId }),
-            consentAudit: audit,
-            clinic: state.orgForm.name,
-            evaluator: state.orgForm.evaluator,
-            instrument_id: urls.instId,
-            totalN: 1
+            consentAudit: audit, clinic: state.orgForm.name, evaluator: state.orgForm.evaluator, instrument_id: urls.instId, totalN: 1
           });
-        } else toast("Módulo de consentimiento no disponible", true);
+        }
       });
     }
 
     // =========================================================================
-    // FULL GROUP PANEL VIEW (GRP-* — 100 % Big Five / Burnout Parity)
+    // GROUP PANEL VIEW (GRP-* — Legally Blinded for G2/G3 & MDT-58)
     // =========================================================================
     function renderGroupView(st, urls, items) {
-      var REP = global.BivecPsicoReports;
       var ent = state.summary.entitlements || {};
       var audit = state.summary.consent_audit || {};
+      var pEnt = (state.exp && state.exp.psico_entitlements) || null;
+      var totalCount = (state.exp && state.exp.exported_n) || items.length;
       var maxRows = st.max_export_rows || ent.max_rows || 200;
-      var isUnlocked = items.length <= 15 || ent.workspace_pro || st.tier === "study_pass" || st.tier === "pro";
-
+      var freeCap = pEnt ? pEnt.free_cap : (suite === "mdt58" ? 9 : 15);
       var isG1 = urls.instId === "nom035-g1-mx-1.0";
+      var isUnlocked = isG1 || (pEnt ? pEnt.unlocked : (totalCount <= freeCap || ent.workspace_pro || st.tier === "study_pass" || st.tier === "pro"));
+      var serverLocked = !!(pEnt && pEnt.locked_server);
+
       var gCode = isG1 ? "g1" : (urls.instId === "nom035-g3-mx-1.0" ? "g3" : "g2");
       var grp = items.length
         ? (suite === "nom035"
-            ? global.BivecNOM035.scoreGroup(gCode, items.map(function (x) { return Object.assign({}, x.decoded, { area: x.area }); }), { kMin: 5 })
-            : global.BivecMDT58.scoreGroup(items.map(function (x) { return { area: x.area, responses: x.decoded.responses }; }), { minAreaN: 5 }))
+            ? global.BivecNOM035.scoreGroup(gCode, items.map(function (x) { return Object.assign({}, x.decoded, { area: x.area, sociodem: x.decoded.sociodem }); }), { kMin: 5 })
+            : global.BivecMDT58.scoreGroup(items.map(function (x) { return { area: x.area, responses: x.decoded.responses, sociodem: x.decoded.sociodem }; }), { minAreaN: 5 }))
         : null;
 
       var flaggedN = items.filter(function (x) { return x.flagged; }).length;
-      var alertN = items.filter(function (x) {
-        if (suite === "nom035" && isG1) return x.scored.requiresClinicalReferral;
-        if (suite === "nom035") return x.scored.level === "alto" || x.scored.level === "muy_alto";
-        return x.scored.band.key === "alto" || (x.scored.protocolAlerts && x.scored.protocolAlerts.length > 0);
-      }).length;
+      var alertN = isG1 ? items.filter(function (x) { return x.scored.requiresClinicalReferral; }).length : 0;
 
-      var heroActions = items.length === 0
+      var heroActions = totalCount === 0
         ? '<a class="pp-btn pp-btn-pri" href="' + esc(urls.waUrl) + '" target="_blank" rel="noopener">Enviar por WhatsApp</a>' +
-          '<button type="button" class="pp-btn pp-btn-soft" id="ppCopyLink">Copiar enlace anónimo</button>'
-        : (suite === "nom035"
-            ? (isG1
-                ? '<button type="button" class="pp-btn pp-btn-pri" id="ppGrpPrint">Descargar PDF A4 (Resumen ATS)</button>'
-                : '<button type="button" class="pp-btn pp-btn-pri" id="ppGrpDocx">' + (isUnlocked ? 'Descargar Word Numeral 7.7 (.docx)' : 'Desbloquear Word + Excel ($29 USD / ~$580 MXN)') + '</button>' +
-                  '<button type="button" class="pp-btn pp-btn-soft" id="ppGrpXlsx">Excel (.xlsx) + SPSS</button>' +
-                  '<button type="button" class="pp-btn pp-btn-ghost" id="ppGrpPrint">Descargar PDF A4</button>')
-            : '<button type="button" class="pp-btn pp-btn-pri" id="ppGrpDocx">' + (isUnlocked ? 'Descargar Informe Técnico (.docx)' : 'Desbloquear Paquete SUT ($29 USD)') + '</button>' +
-              '<button type="button" class="pp-btn pp-btn-soft" id="ppGrpPlan">Plan Anual SUT (.docx)</button>' +
-              '<button type="button" class="pp-btn pp-btn-ghost" id="ppGrpXlsx">Excel (.xlsx)</button>' +
-              '<button type="button" class="pp-btn pp-btn-ghost" id="ppGrpPrint">Descargar PDF A4</button>');
+          '<button type="button" class="pp-btn pp-btn-soft" id="ppCopyLink">Copiar enlace anónimo</button>' +
+          '<button type="button" class="pp-btn pp-btn-ghost" id="ppQrPoster">Cartel QR A4</button>'
+        : (isG1
+            ? '<button type="button" class="pp-btn pp-btn-pri" id="ppG1GrpDocx">Informe Consolidado Anónimo (.docx)</button>' +
+              '<button type="button" class="pp-btn pp-btn-soft" id="ppGrpPrint">Resumen PDF A4</button>' +
+              '<button type="button" class="pp-btn pp-btn-ghost" id="ppQrPoster">Cartel QR A4</button>'
+            : (isUnlocked
+                ? '<button type="button" class="pp-btn pp-btn-pri" id="ppGrpZip">' + (suite === "nom035" ? 'Descargar Carpeta NOM-035 (.zip)' : 'Descargar Carpeta SUT 2026 (.zip)') + '</button>' +
+                  '<button type="button" class="pp-btn pp-btn-soft" id="ppGrpDocx">' + (suite === "nom035" ? 'Word Maestro 7.7' : 'Word Maestro SUT') + '</button>' +
+                  '<button type="button" class="pp-btn pp-btn-ghost" id="ppGrpXlsx">Excel (.xlsx)</button>' +
+                  '<button type="button" class="pp-btn pp-btn-ghost" id="ppGrpPrint">PDF Gerencial</button>'
+                : '<button type="button" class="pp-btn pp-btn-pri" id="ppUnlockMain">' + (suite === "nom035" ? 'Desbloquear Carpeta NOM-035 ($29 USD / ~$580 MXN)' : 'Desbloquear Carpeta SUT 2026 ($29 USD)') + '</button>' +
+                  '<button type="button" class="pp-btn pp-btn-ghost" id="ppQrPoster">Cartel QR A4</button>'));
 
-      var linkStrip = (items.length > 0 && st.is_open)
-        ? '<div class="pp-link-strip"><div><strong style="font-size:.86rem;color:#142b47;">Enlace anónimo del centro de trabajo</strong><div style="font-size:.76rem;color:#64748b;">0 PII · Comparte por WhatsApp o correo interno</div></div><div style="display:flex;gap:8px;"><button type="button" class="pp-btn pp-btn-ghost pp-btn-sm" id="ppCopyLink">Copiar</button><a class="pp-btn pp-btn-soft pp-btn-sm" href="' + esc(urls.waUrl) + '" target="_blank" rel="noopener">WhatsApp</a></div></div>'
+      var linkStrip = (totalCount > 0 && st.is_open)
+        ? '<div class="pp-link-strip"><div><strong style="font-size:.86rem;color:#142b47;">Enlace anónimo del centro de trabajo</strong><div style="font-size:.76rem;color:#64748b;">0 PII · Comparte por WhatsApp, correo o cartel impreso QR</div></div><div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="pp-btn pp-btn-ghost pp-btn-sm" id="ppCopyLink">Copiar</button><button type="button" class="pp-btn pp-btn-ghost pp-btn-sm" id="ppQrPoster2">Cartel QR A4</button><a class="pp-btn pp-btn-soft pp-btn-sm" href="' + esc(urls.waUrl) + '" target="_blank" rel="noopener">WhatsApp</a></div></div>'
         : '';
 
+      var tab2Label = isG1 ? ('Bóveda Clínica ATS (' + totalCount + ')') : ('Control de protocolos (' + totalCount + ')');
       var tabContent = "";
-      if (items.length === 0) {
-        tabContent = '<div class="pp-card"><p class="pp-sub" style="margin:0;">Aún no hay respuestas registradas. Comparte el enlace anónimo superior: los gráficos, el semáforo por dimensiones, las áreas protegidas (n &ge; 5) y los informes Word/Excel se activarán automáticamente al recibir la primera respuesta.</p></div>';
+      if (totalCount === 0) {
+        tabContent = '<div class="pp-card"><p class="pp-sub" style="margin:0;">Aún no hay respuestas registradas. Comparte el enlace anónimo o imprime el <strong>Cartel QR A4</strong> para áreas operativas: las gráficas, el mapa de calor por áreas (n &ge; 5) y la Carpeta completa (Word Maestro + Excel + PDF) se activarán automáticamente.</p></div>';
+      } else if (serverLocked) {
+        tabContent =
+          '<div class="pp-card" style="border-left:4px solid #142b47;">' +
+            '<h2 class="pp-h2">Diagnóstico completado (' + totalCount + ' respuestas recolectadas)</h2>' +
+            '<p class="pp-sub">Tu grupo superó el umbral gratuito de microempresa (' + freeCap + ' trabajadores) o ya utilizaste el estudio piloto gratuito de tu cuenta. Desbloquea con <strong>1 pago único de $29 USD</strong> (sin suscripción) para acceder al panel completo, Mapa de Calor por áreas (n &ge; 5), Carpeta oficial (.zip con Documento Maestro de 20-32 páginas, Excel SPSS protegido y PDF Gerencial) y constancia criptográfica <code>/v/</code>.</p>' +
+            '<button type="button" class="pp-btn pp-btn-pri" id="ppUnlockCard">Desbloquear Carpeta Completa ($29 USD) →</button>' +
+          '</div>';
       } else if (state.tab === "resumen") {
-        tabContent = buildGroupSummaryHtml(st, urls, grp, items, isG1, isUnlocked);
+        tabContent = buildGroupSummaryHtml(st, urls, grp, items, isG1, isUnlocked, freeCap);
       } else {
         tabContent = buildGroupResponsesHtml(urls, items, isG1);
       }
@@ -818,16 +831,16 @@
               '<button type="button" id="ppToggleOpen" class="pp-status-btn ' + (st.is_open ? '' : 'closed') + '"><span class="pp-status-dot"></span>' + (st.is_open ? 'Enlace activo' : 'Enlace cerrado') + '</button></div>' +
             '<h1 class="pp-h1">' + esc(st.title || st.code) + '</h1>' +
             '<div class="pp-kpi-line">' +
-              '<span class="pp-kpi-big">' + items.length + '</span>' +
+              '<span class="pp-kpi-big">' + totalCount + '</span>' +
               '<span class="pp-kpi-txt">respuestas de ' + maxRows + ' personas</span>' +
-              (!isUnlocked ? '<button type="button" class="pp-chip-btn teal" id="ppUpgradeChip">+ Ampliar a 500 ($29 USD)</button>' : '') +
-              (alertN > 0 ? '<button type="button" class="pp-chip-btn danger" id="ppAlertChip">' + alertN + (isG1 ? ' canalización ATS ›' : ' en riesgo alto ›') + '</button>' : '') +
+              (!isUnlocked ? '<button type="button" class="pp-chip-btn teal" id="ppUpgradeChip">Desbloquear + ampliar a 500 ($29 USD)</button>' : '') +
+              (isG1 && alertN > 0 ? '<button type="button" class="pp-chip-btn danger" id="ppAlertChip">' + alertN + ' canalización clínica ›</button>' : '') +
               (flaggedN > 0 ? '<button type="button" class="pp-chip-btn" id="ppFlagChip">' + flaggedN + ' por revisar ›</button>' : '') +
             '</div>' +
             '<div class="pp-actions">' + heroActions + '</div>' +
           '</div>' +
           linkStrip +
-          (items.length > 0 ? '<div class="pp-seg-tabs"><button type="button" class="pp-seg-tab ' + (state.tab === 'resumen' ? 'active' : '') + '" id="ppTabSum">Resumen</button><button type="button" class="pp-seg-tab ' + (state.tab === 'respuestas' ? 'active' : '') + '" id="ppTabResp">Respuestas (' + items.length + ')</button></div>' : '') +
+          (totalCount > 0 && !serverLocked ? '<div class="pp-seg-tabs"><button type="button" class="pp-seg-tab ' + (state.tab === 'resumen' ? 'active' : '') + '" id="ppTabSum">Resumen Colectivo</button><button type="button" class="pp-seg-tab ' + (state.tab === 'respuestas' ? 'active' : '') + '" id="ppTabResp">' + tab2Label + '</button></div>' : '') +
           tabContent +
         '</div>';
 
@@ -835,19 +848,31 @@
       wireGroupHandlers(st, urls, grp, items, isG1, isUnlocked, audit);
     }
 
-    function buildGroupSummaryHtml(st, urls, grp, items, isG1, isUnlocked) {
+    function buildGroupSummaryHtml(st, urls, grp, items, isG1, isUnlocked, freeCap) {
       var html = "";
       if (suite === "nom035" && isG1) {
         html +=
           '<div class="pp-card">' +
             '<div class="pp-verdict" style="background:' + (grp.referralCount > 0 ? '#fef2f2' : '#ecfdf5') + ';border-color:' + (grp.referralCount > 0 ? '#dc2626' : '#0f766e') + ';">' +
-              '<div><div style="font-size:.76rem;font-weight:800;color:#475569;">RESUMEN EJECUTIVO GUÍA I (ATS · CERO NOMBRES)</div><div class="pp-verdict-score">' + grp.referralCount + ' <span style="font-size:.95rem;color:#64748b;">requieren valoración clínica (' + grp.referralPct + ' %)</span></div></div>' +
+              '<div><div style="font-size:.76rem;font-weight:800;color:#475569;">RESUMEN EJECUTIVO GUÍA I (ATS · CERO NOMBRES PARA RH/STPS)</div><div class="pp-verdict-score">' + grp.referralCount + ' <span style="font-size:.95rem;color:#64748b;">requieren valoración clínica (' + grp.referralPct + ' %)</span></div></div>' +
               '<span class="pp-pill ' + (grp.referralCount > 0 ? 'danger' : 'ok') + '">Expuestos Secc. I: ' + grp.exposedCount + ' / ' + grp.n + '</span>' +
             '</div>' +
-            '<p class="pp-sub" style="margin:0;">Abre la pestaña <strong>Respuestas (' + grp.n + ')</strong> para entrar a cada caso individual y descargar su <strong>Dictamen + Carta de Canalización Clínica (.docx)</strong>.</p>' +
+            '<p class="pp-sub" style="margin:0;">Usa el botón <strong>Informe Consolidado Anónimo (.docx)</strong> para el expediente de RH/STPS. El acceso a casos individuales positivos y Cartas de Canalización está separado en la pestaña <strong>Bóveda Clínica ATS</strong> (uso médico/psicológico exclusivo).</p>' +
           '</div>';
-      } else if (suite === "nom035") {
-        // 5-tier stacked bar
+        return html;
+      }
+
+      // Preliminary Preview Lock Banner if > freeCap and not unlocked yet
+      var lockTeaser = !isUnlocked
+        ? '<div class="pp-card" style="background:#F8FAFC;border:1.5px dashed #142B47;text-align:center;padding:24px 20px;">' +
+            '<div style="font-size:.75rem;font-weight:800;color:#0F766E;text-transform:uppercase;letter-spacing:.05em;">VISTA PRELIMINAR GRATUITA (MICROEMPRESA <= ' + freeCap + ' TRAB.)</div>' +
+            '<h2 class="pp-h2" style="margin:6px 0 8px;">Desbloquea el Diagnóstico Completo y la Carpeta Oficial (.zip)</h2>' +
+            '<p class="pp-sub" style="max-width:56ch;margin:0 auto 16px;">Incluye todos los dominios/dimensiones, el <strong>Mapa de Calor Área × Dominio (n &ge; 5)</strong>, perfil sociodemográfico, Top 8 reactivos, Plan de Acción 12 meses en <strong>Word Maestro (20-32 págs.)</strong>, Excel SPSS protegido, PDF Gerencial y Constancia criptográfica <code>/v/</code>.</p>' +
+            '<button type="button" class="pp-btn pp-btn-pri" id="ppUnlockTeaser">' + (suite === "nom035" ? 'Desbloquear Carpeta NOM-035 ($29 USD / ~$580 MXN)' : 'Desbloquear Carpeta SUT 2026 ($29 USD)') + '</button>' +
+          '</div>'
+        : '';
+
+      if (suite === "nom035") {
         var d = grp.distribution || {};
         var tiers = [
           { k: "nulo", l: "Nulo", c: "#0284c7" }, { k: "bajo", l: "Bajo", c: "#15803d" },
@@ -863,167 +888,141 @@
         }).join("");
 
         var sortedDoms = grp.domains.slice().sort(function (a, b) { return b.highRiskPct - a.highRiskPct || b.mean - a.mean; });
-        var spec = grp.guide === "g2" ? global.BivecNOM035.G2_SPEC : global.BivecNOM035.G3_SPEC;
-        var domBars = sortedDoms.map(function (dm) {
-          var maxD = spec.domains.find(function (x) { return x.id === dm.id; }).items.length * 4;
-          var pct = Math.min(100, Math.round((dm.mean / maxD) * 100));
-          return '<div class="pp-bar-row"><div class="pp-bar-head"><span>' + esc(dm.name) + '</span><span>' + dm.mean.toFixed(1).replace(".", ",") + ' · <strong style="color:' + dm.color + ';">' + dm.levelLabel + '</strong> (' + dm.highRiskPct + '% Alto/Muy alto)</span></div><div class="pp-bar-track"><div class="pp-bar-fill" style="width:' + pct + '%;background:' + dm.color + ';"></div></div></div>';
+        var visibleDoms = isUnlocked ? sortedDoms : sortedDoms.slice(0, 2);
+        var domBars = visibleDoms.map(function (dm) {
+          var pct = Math.min(100, Math.round((dm.mean / Math.max(1, dm.max)) * 100));
+          return '<div class="pp-bar-row"><div class="pp-bar-head"><span>' + esc(dm.name) + '</span><span>' + dm.mean.toFixed(1).replace(".", ",") + ' · <strong style="color:' + dm.color + ';">' + dm.levelLabel + '</strong> (' + dm.highRiskPct + '% A/MA)</span></div><div class="pp-bar-track"><div class="pp-bar-fill" style="width:' + pct + '%;background:' + dm.color + ';"></div></div></div>';
         }).join("");
-
-        var areaRows = grp.areas.map(function (a) {
-          if (a.suppressed) return '<tr><td>' + esc(a.area) + '</td><td colspan="4" style="font-style:italic;color:#64748b;">' + esc(a.note) + '</td></tr>';
-          return '<tr><td><strong>' + esc(a.area) + '</strong></td><td>' + a.n + '</td><td>' + a.mean.toFixed(1).replace(".", ",") + '</td><td><strong style="color:' + a.color + ';">' + a.levelLabel + '</strong></td><td>' + a.highRiskPct + ' %</td></tr>';
-        }).join("");
-
-        var topRows = (grp.topItems || []).map(function (it) {
-          return '<tr><td>' + it.n + '</td><td>' + esc(it.text) + '</td><td>' + esc(it.domain) + '</td><td><strong>' + it.meanPts.toFixed(1).replace(".", ",") + '</strong> (' + it.unfavPct + '%)</td></tr>';
-        }).join("");
-
-        var pbNomG = (global.BivecPsicoReports && global.BivecPsicoReports.NOM035_DOMAIN_PLAYBOOK) || {};
-        var critNomG = sortedDoms.filter(function (dm) { return dm.level === "alto" || dm.level === "muy_alto" || dm.level === "medio"; });
-        var planNomGrp = '<div class="pp-card"><h2 class="pp-h2">Plan de Intervención Prioritario (Numerales 8.4 y 8.5 · Incluido editable en Word)</h2><div class="pp-pb-list">'
-          + (critNomG.length ? critNomG : sortedDoms.slice(0, 3)).map(function (dm) {
-              var p = pbNomG[dm.name] || {};
-              return '<div class="pp-pb-item" style="border-left-color:' + dm.color + ';"><h3><span>' + esc(dm.name) + '</span><span class="pp-pill" style="background:' + dm.bg + ';color:' + dm.textColor + ';">' + dm.levelLabel + ' (' + dm.highRiskPct + '% A/MA)</span></h3>'
-                + (p.interp ? '<p>' + esc(p.interp) + '</p>' : '')
-                + (p.n1 ? '<p><strong>1ro:</strong> ' + esc(p.n1) + '</p>' : '')
-                + ((dm.level === "alto" || dm.level === "muy_alto") && p.n2 ? '<p><strong>2do:</strong> ' + esc(p.n2) + '</p>' : '')
-                + (p.evid ? '<p style="font-size:.77rem;color:#64748b;"><strong>Evidencia PEC:</strong> ' + esc(p.evid) + '</p>' : '')
-                + '</div>';
-            }).join("")
-          + '</div></div>';
 
         html +=
           '<div class="pp-card">' +
             '<div class="pp-verdict" style="background:' + grp.bg + ';border-color:' + grp.color + ';">' +
-              '<div><div style="font-size:.76rem;font-weight:800;color:#475569;">CALIFICACIÓN GLOBAL DEL CENTRO (C_FINAL PROMEDIO)</div><div class="pp-verdict-score">' + grp.cFinalMean.toFixed(1).replace(".", ",") + '</div></div>' +
+              '<div><div style="font-size:.76rem;font-weight:800;color:#475569;">CALIFICACIÓN GLOBAL DEL CENTRO (C_FINAL PROMEDIO)</div><div class="pp-verdict-score">' + grp.cFinalMean.toFixed(1).replace(".", ",") + (grp.reliability ? (' <span style="font-size:.82rem;font-weight:600;color:#64748b;">· α = ' + grp.reliability.cronbachAlpha.toFixed(2).replace(".", ",") + '</span>') : '') + '</div></div>' +
               '<span class="pp-pill" style="background:' + grp.color + ';color:#fff;font-size:.86rem;padding:6px 14px;">Riesgo ' + grp.levelLabel + '</span>' +
             '</div>' +
-            '<h2 class="pp-h2">Distribución del personal por nivel de riesgo (STPS)</h2>' +
+            '<h2 class="pp-h2">Distribución del personal por nivel de riesgo (5 niveles DOF)</h2>' +
             '<div class="pp-dist-bar">' + segs + '</div><div class="pp-dist-leg">' + leg + '</div>' +
-            '<h2 class="pp-h2" style="margin-top:16px;">Dominios priorizados (mayor a menor riesgo)</h2>' + domBars +
-          '</div>' +
-          '<div class="pp-card"><h2 class="pp-h2">Desglose por Área (n &ge; 5 + supresión anti-sustracción)</h2><div class="pp-tbl-wrap"><table class="pp-tbl"><thead><tr><th>Área</th><th>n</th><th>C_final</th><th>Nivel</th><th>% Alto/Muy alto</th></tr></thead><tbody>' + areaRows + '</tbody></table></div></div>' +
-          '<div class="pp-card"><h2 class="pp-h2">Top 8 Reactivos Críticos del Centro (agregado 0-PII)</h2><div class="pp-tbl-wrap"><table class="pp-tbl"><thead><tr><th>#</th><th>Reactivo oficial</th><th>Dominio</th><th>Prom. (% Alto)</th></tr></thead><tbody>' + topRows + '</tbody></table></div></div>' +
-          planNomGrp;
-      } else {
-        // MDT-58 Group Summary
-        var g = grp.global;
-        var segsM = [
-          { l: "Bajo", p: g.pctBajo, c: "#0f766e" },
-          { l: "Medio", p: g.pctMedio, c: "#d97706" },
-          { l: "Alto", p: g.pctAlto, c: "#dc2626" }
-        ].map(function (t) {
-          return t.p > 0 ? '<div class="pp-dist-seg" style="width:' + Math.round(t.p) + '%;background:' + t.c + ';">' + (t.p >= 12 ? (t.p + '%') : '') + '</div>' : '';
-        }).join("");
-        var legM = '<span><i class="pp-dist-dot" style="background:#0f766e;"></i>Bajo: <strong>' + g.pctBajo + '%</strong></span>' +
-          '<span><i class="pp-dist-dot" style="background:#d97706;"></i>Medio: <strong>' + g.pctMedio + '%</strong></span>' +
-          '<span><i class="pp-dist-dot" style="background:#dc2626;"></i>Alto: <strong>' + g.pctAlto + '%</strong></span>';
+            '<h2 class="pp-h2" style="margin-top:16px;">' + (isUnlocked ? 'Dominios priorizados (mayor a menor riesgo)' : 'Top 2 dominios prioritarios (vista preliminar)') + '</h2>' + domBars +
+          '</div>';
 
-        var sortedDims = grp.dimensions.slice().sort(function (a, b) { return b.pctAlto - a.pctAlto || (a.avg / a.max) - (b.avg / b.max); });
-        var dimBars = sortedDims.map(function (dm) {
+        if (!isUnlocked) return html + lockTeaser;
+
+        // Unlocked full cards: Heatmap, Areas, Top 8, Tools
+        if (grp.areaDomainMatrix && grp.areaDomainMatrix.length) {
+          var hCols = grp.domains.map(function (dm) { return '<th style="font-size:.7rem;">' + esc(dm.name.split(" ").slice(0, 2).join(" ")) + '</th>'; }).join("");
+          var hRows = grp.areaDomainMatrix.map(function (row) {
+            return '<tr><td><strong>' + esc(row.area) + '</strong> (' + row.n + ')</td>' + row.domains.map(function (dc) {
+              return '<td style="background:' + dc.bg + ';color:' + dc.color + ';font-weight:700;text-align:center;">' + dc.mean.toFixed(1).replace(".", ",") + '</td>';
+            }).join("") + '</tr>';
+          }).join("");
+          html += '<div class="pp-card"><h2 class="pp-h2">Mapa de Calor Área × Dominio (áreas n &ge; 5)</h2><div class="pp-tbl-wrap"><table class="pp-tbl"><thead><tr><th>Área</th>' + hCols + '</tr></thead><tbody>' + hRows + '</tbody></table></div></div>';
+        }
+        var areaRows = grp.areas.map(function (a) {
+          if (a.suppressed) return '<tr><td>' + esc(a.area) + '</td><td colspan="4" style="font-style:italic;color:#64748b;">' + esc(a.note) + '</td></tr>';
+          return '<tr><td><strong>' + esc(a.area) + '</strong></td><td>' + a.n + '</td><td>' + a.mean.toFixed(1).replace(".", ",") + '</td><td><strong style="color:' + a.color + ';">' + a.levelLabel + '</strong></td><td>' + a.highRiskPct + ' %</td></tr>';
+        }).join("");
+        html += '<div class="pp-card"><h2 class="pp-h2">Desglose por Área (n &ge; 5 + supresión anti-sustracción)</h2><div class="pp-tbl-wrap"><table class="pp-tbl"><thead><tr><th>Área</th><th>n</th><th>Media</th><th>Nivel</th><th>% A/MA</th></tr></thead><tbody>' + areaRows + '</tbody></table></div></div>';
+        html += buildAuditToolsCard(true);
+      } else {
+        // ECUADOR MDT-58
+        var mSegs = [
+          { l: "Riesgo Alto", p: grp.global.pctAlto, c: "#dc2626" },
+          { l: "Riesgo Medio", p: grp.global.pctMedio, c: "#d97706" },
+          { l: "Riesgo Bajo", p: grp.global.pctBajo, c: "#0f766e" }
+        ];
+        var mBar = mSegs.map(function (s) { return s.p > 0 ? '<div class="pp-dist-seg" style="width:' + s.p + '%;background:' + s.c + ';">' + (s.p >= 12 ? (Math.round(s.p) + '%') : '') + '</div>' : ''; }).join("");
+        var mLeg = mSegs.map(function (s) { return '<span><i class="pp-dist-dot" style="background:' + s.c + ';"></i>' + s.l + ': <strong>' + s.p + '%</strong></span>'; }).join("");
+        var sDims = grp.dimensions.slice().sort(function (a, b) { return b.pctAlto - a.pctAlto || (a.avg / a.max) - (b.avg / b.max); });
+        var visDims = isUnlocked ? sDims : sDims.slice(0, 2);
+        var dBars = visDims.map(function (dm) {
           var pct = Math.min(100, Math.round((dm.avg / dm.max) * 100));
           return '<div class="pp-bar-row"><div class="pp-bar-head"><span>' + dm.code + '. ' + esc(dm.name) + '</span><span>' + dm.avg.toFixed(1).replace(".", ",") + '/' + dm.max + ' · <strong style="color:' + dm.band.color + ';">' + dm.band.label + '</strong> (' + dm.pctAlto + '% Alto)</span></div><div class="pp-bar-track"><div class="pp-bar-fill" style="width:' + pct + '%;background:' + dm.band.color + ';"></div></div></div>';
         }).join("");
-
         var pedAlerts = grp.subdimensionsD8.filter(function (s) { return s.protocolAlert; });
-        var pedBanner = pedAlerts.length
-          ? '<div class="pp-scope-banner conf"><strong>Alerta Protocolo PEDVAL (MDT-2025-102/186 · Sentencia CC 99-22-IN/26):</strong> Indicadores de acoso/discriminación en: ' + pedAlerts.map(function (a) { return a.name + ' (' + a.pctAlto + '% Alto)'; }).join(", ") + '.</div>' : '';
 
-        var areaRowsM = (grp.areas || []).map(function (a) {
+        html +=
+          (pedAlerts.length ? '<div class="pp-scope-banner conf"><strong>Alertas Protocolo PEDVAL detectadas (' + pedAlerts.length + '):</strong> ' + (isUnlocked ? pedAlerts.map(function (a) { return a.name + " (" + a.band.label + ")"; }).join(", ") : 'Desbloquea la Carpeta SUT para ver el detalle completo de Dimensión 8.') + '</div>' : '') +
+          '<div class="pp-card">' +
+            '<div class="pp-verdict" style="background:' + grp.global.band.bg + ';border-color:' + grp.global.band.color + ';">' +
+              '<div><div style="font-size:.76rem;font-weight:800;color:#475569;">PUNTAJE GLOBAL MDT-58 (58-232 · menor = mayor riesgo)</div><div class="pp-verdict-score">' + grp.global.avg.toFixed(1).replace(".", ",") + (grp.reliability ? (' <span style="font-size:.82rem;font-weight:600;color:#64748b;">· α = ' + grp.reliability.cronbachAlpha.toFixed(2).replace(".", ",") + '</span>') : '') + '</div></div>' +
+              '<span class="pp-pill" style="background:' + grp.global.band.color + ';color:#fff;font-size:.86rem;padding:6px 14px;">' + grp.global.band.label + '</span>' +
+            '</div>' +
+            '<h2 class="pp-h2">Distribución global del personal (3 niveles MDT)</h2>' +
+            '<div class="pp-dist-bar">' + mBar + '</div><div class="pp-dist-leg">' + mLeg + '</div>' +
+            '<h2 class="pp-h2" style="margin-top:16px;">' + (isUnlocked ? '8 Dimensiones MDT (mayor a menor riesgo)' : 'Top 2 dimensiones críticas (vista preliminar)') + '</h2>' + dBars +
+          '</div>';
+
+        if (!isUnlocked) return html + lockTeaser;
+
+        if (grp.areaDimMatrix && grp.areaDimMatrix.length) {
+          var ecCols = grp.dimensions.map(function (dm) { return '<th style="text-align:center;">' + dm.code + '</th>'; }).join("");
+          var ecRows = grp.areaDimMatrix.map(function (row) {
+            return '<tr><td><strong>' + esc(row.area) + '</strong> (' + row.n + ')</td>' + row.dimensions.map(function (dc) {
+              return '<td style="background:' + dc.band.bg + ';color:' + dc.band.color + ';font-weight:700;text-align:center;">' + dc.avg.toFixed(1).replace(".", ",") + '</td>';
+            }).join("") + '</tr>';
+          }).join("");
+          html += '<div class="pp-card"><h2 class="pp-h2">Mapa de Calor IPER · Área × Dimensión (LOPDP n &ge; 5)</h2><div class="pp-tbl-wrap"><table class="pp-tbl"><thead><tr><th>Área</th>' + ecCols + '</tr></thead><tbody>' + ecRows + '</tbody></table></div></div>';
+        }
+        var ecAreaRows = (grp.areas || []).map(function (a) {
           return '<tr><td><strong>' + esc(a.area) + '</strong></td><td>' + a.n + '</td><td>' + a.avg.toFixed(1).replace(".", ",") + '</td><td><strong style="color:' + a.band.color + ';">' + a.band.label + '</strong></td><td>' + a.pctAlto + ' %</td></tr>';
         }).concat((grp.suppressedAreas || []).map(function (s) {
           return '<tr><td>' + esc(s.area) + '</td><td colspan="4" style="font-style:italic;color:#64748b;">' + esc(s.note) + '</td></tr>';
         })).join("");
-
-        var topRowsM = (grp.topItems || []).map(function (it) {
-          return '<tr><td>' + it.n + '</td><td>' + esc(it.text) + '</td><td>' + esc(it.dimName) + '</td><td><strong>' + it.meanScore.toFixed(1).replace(".", ",") + '</strong> (' + it.unfavPct + '% desfav.)</td></tr>';
-        }).join("");
-
-        var pbMdtG = (global.BivecPsicoReports && global.BivecPsicoReports.MDT58_DIM_PLAYBOOK) || {};
-        var critMG = sortedDims.filter(function (dm) { return dm.band.key === "alto" || dm.band.key === "medio"; });
-        var planMdtGrp = '<div class="pp-card"><h2 class="pp-h2">Plan de Acción Matriz IPER y SUT 3 Niveles (Incluido editable en Word)</h2><div class="pp-pb-list">'
-          + (critMG.length ? critMG : sortedDims.slice(0, 3)).map(function (dm) {
-              var p = pbMdtG[dm.code] || {};
-              return '<div class="pp-pb-item" style="border-left-color:' + dm.band.color + ';"><h3><span>' + dm.code + '. ' + esc(dm.name) + '</span><span class="pp-pill" style="background:' + dm.band.bg + ';color:' + dm.band.color + ';">' + dm.band.label + ' (' + dm.pctAlto + '% Alto)</span></h3>'
-                + (p.iper ? '<p>' + esc(p.iper) + '</p>' : '')
-                + (p.p1 ? '<p><strong>1ª Primaria:</strong> ' + esc(p.p1) + '</p>' : '')
-                + (p.p2 ? '<p><strong>2ª Secundaria:</strong> ' + esc(p.p2) + '</p>' : '')
-                + (dm.band.key === "alto" && p.p3 ? '<p><strong>3ª Terciaria (SISAT):</strong> ' + esc(p.p3) + '</p>' : '')
-                + (p.evid ? '<p style="font-size:.77rem;color:#64748b;"><strong>Evidencia SUT:</strong> ' + esc(p.evid) + '</p>' : '')
-                + '</div>';
-            }).join("")
-          + '</div></div>';
-
-        html += pedBanner +
-          '<div class="pp-card">' +
-            '<div class="pp-verdict" style="background:' + g.band.bg + ';border-color:' + g.band.color + ';">' +
-              '<div><div style="font-size:.76rem;font-weight:800;color:#475569;">PUNTAJE GLOBAL MDT-58 (menor puntaje = mayor riesgo)</div><div class="pp-verdict-score">' + g.avg.toFixed(1).replace(".", ",") + ' <span style="font-size:.95rem;color:#64748b;">/ 232</span></div></div>' +
-              '<span class="pp-pill" style="background:' + g.band.color + ';color:#fff;font-size:.86rem;padding:6px 14px;">' + g.band.label + '</span>' +
-            '</div>' +
-            '<h2 class="pp-h2">Distribución del personal (3 niveles MDT)</h2>' +
-            '<div class="pp-dist-bar">' + segsM + '</div><div class="pp-dist-leg">' + legM + '</div>' +
-            '<h2 class="pp-h2" style="margin-top:16px;">8 Dimensiones prioritarias (para Matriz IPER · D.E. 255)</h2>' + dimBars +
-          '</div>' +
-          '<div class="pp-card"><h2 class="pp-h2">Desglose por Área (LOPDP n &ge; 5 + supresión anti-sustracción)</h2><div class="pp-tbl-wrap"><table class="pp-tbl"><thead><tr><th>Área</th><th>n</th><th>Promedio</th><th>Nivel</th><th>% Alto</th></tr></thead><tbody>' + areaRowsM + '</tbody></table></div></div>' +
-          '<div class="pp-card"><h2 class="pp-h2">Top 8 Reactivos de Mayor Riesgo (agregado 0-PII)</h2><div class="pp-tbl-wrap"><table class="pp-tbl"><thead><tr><th>#</th><th>Reactivo MDT-58</th><th>Dimensión</th><th>Prom. (% Desfav.)</th></tr></thead><tbody>' + topRowsM + '</tbody></table></div></div>' +
-          planMdtGrp;
+        html += '<div class="pp-card"><h2 class="pp-h2">Desglose por Área (LOPDP n &ge; 5)</h2><div class="pp-tbl-wrap"><table class="pp-tbl"><thead><tr><th>Área</th><th>n</th><th>Media</th><th>Nivel</th><th>% Alto</th></tr></thead><tbody>' + ecAreaRows + '</tbody></table></div></div>';
+        html += buildAuditToolsCard(false);
       }
-
-      // Compliance & Verification tools strip (matches Big Five / Burnout exact row!)
-      html +=
-        '<div class="pp-card">' +
-          '<h2 class="pp-h2">Cumplimiento, verificación criptográfica y anexos</h2>' +
-          '<div class="pp-actions">' +
-            '<button type="button" class="pp-btn pp-btn-soft pp-btn-sm" id="ppBtnConsent">Consentimiento informado</button>' +
-            '<button type="button" class="pp-btn pp-btn-soft pp-btn-sm" id="ppBtnVerify">Certificado de aplicación (/v/ QR)</button>' +
-            '<button type="button" class="pp-btn pp-btn-ghost pp-btn-sm" id="ppBtnRoster">Lista de nombres (privada)</button>' +
-            (suite === "nom035" ? '<button type="button" class="pp-btn pp-btn-ghost pp-btn-sm" id="ppBtnPol">Política Guía IV (.docx)</button>' : '') +
-          '</div>' +
-        '</div>';
-
       return html;
     }
 
+    function buildAuditToolsCard(isMx) {
+      return '<div class="pp-card"><h2 class="pp-h2">Documentos complementarios de cumplimiento (0 PII)</h2><div class="pp-actions">' +
+        (isMx ? '<button type="button" class="pp-btn pp-btn-soft pp-btn-sm" id="ppBtnPol">Política Guía IV + Acuse (.docx)</button>' : '<button type="button" class="pp-btn pp-btn-soft pp-btn-sm" id="ppGrpPlan">Anexo Seguimiento SUT Q1-Q4 (.docx)</button>') +
+        '<button type="button" class="pp-btn pp-btn-ghost pp-btn-sm" id="ppBtnConsent">Anexo Consentimiento</button>' +
+        '<button type="button" class="pp-btn pp-btn-ghost pp-btn-sm" id="ppBtnVerify">Certificado Criptográfico /v/</button>' +
+      '</div></div>';
+    }
+
+    // LEGALLY BLINDED PROTOCOL CONTROL TAB (NO individual drill-down on G2/G3 or MDT-58!)
     function buildGroupResponsesHtml(urls, items, isG1) {
       var filtered = items.filter(function (x) {
-        if (state.respFilter === "valid" && x.flagged) return false;
+        if (isG1 && state.respFilter === "alert" && !x.scored.requiresClinicalReferral) return false;
         if (state.respFilter === "flagged" && !x.flagged) return false;
-        if (state.respFilter === "alert") {
-          var isAl = (suite === "nom035" && isG1) ? x.scored.requiresClinicalReferral
-            : (suite === "nom035" ? (x.scored.level === "alto" || x.scored.level === "muy_alto") : (x.scored.band.key === "alto" || x.scored.protocolAlerts.length > 0));
-          if (!isAl) return false;
-        }
         if (state.respSearch) {
           var q = state.respSearch.toLowerCase();
-          var hay = ((x.raw.participant_code || "") + " " + x.area + " P" + (x.idx + 1)).toLowerCase();
-          if (hay.indexOf(q) === -1) return false;
+          if ((x.area + " #" + (x.idx + 1) + " " + (x.raw.participant_code || "")).toLowerCase().indexOf(q) === -1) return false;
         }
         return true;
       });
 
+      var banner = isG1
+        ? '<div class="pp-scope-banner conf"><strong>Bóveda Clínica Guía I (ATS · Numeral 5.5):</strong> Haz clic únicamente en los casos marcados con <strong>Canalización clínica</strong> para emitir su Carta de Canalización bajo secreto profesional.</div>'
+        : '<div class="pp-scope-banner"><strong>Blindaje legal activo (' + (suite === "nom035" ? 'Nueva LFPDPPP 2025 / NOM-035' : 'LOPDP Ecuador / Res. SPDP-SPD-2026-0055-R') + '):</strong> Por protección de datos sensibles, el acceso a respuestas o puntajes individuales está deshabilitado en encuestas organizacionales. Aquí solo puedes auditar consistencia y <strong>eliminar respuestas de prueba</strong> antes de generar tu informe oficial.</div>';
+
       var rowsHtml = filtered.map(function (x) {
-        var rawCode = x.raw.participant_code || ("Protocolo #" + (x.idx + 1));
-        var codeLbl = (global.BivecLocalRoster && x.raw.participant_code) ? global.BivecLocalRoster.formatDisplay(x.raw.participant_code) : rawCode;
-        var metric = (suite === "nom035" && isG1)
-          ? (x.scored.requiresClinicalReferral ? '<span class="pp-pill danger">Canalización clínica</span>' : '<span class="pp-pill ok">Sin canalización</span>')
-          : (suite === "nom035"
-              ? ('<strong>' + x.scored.cFinal + '</strong> · <span style="color:' + x.scored.color + ';font-weight:700;">' + x.scored.levelLabel + '</span>')
-              : ('<strong>' + x.scored.total + '</strong> · <span style="color:' + x.scored.band.color + ';font-weight:700;">' + x.scored.band.label + '</span>'));
-        return '<button type="button" class="pp-resp-card" data-drill="' + x.idx + '">' +
-          '<div><strong style="color:#0f172a;font-size:.9rem;">' + esc(codeLbl) + '</strong> <span style="font-size:.78rem;color:#64748b;">· ' + esc(x.area) + ' · ' + fmtDate(x.raw.created_at) + '</span>' +
-          '<div style="font-size:.82rem;margin-top:3px;">' + metric + (x.flagged ? ' · <span class="pp-pill warn">Revisar</span>' : '') + '</div></div>' +
-          '<span style="font-weight:700;color:#142b47;font-size:.84rem;">Informe ›</span></button>';
+        var pidLbl = isG1
+          ? ((global.BivecLocalRoster && x.raw.participant_code) ? global.BivecLocalRoster.formatDisplay(x.raw.participant_code) : (x.raw.participant_code || ("Folio #" + (x.idx + 1))))
+          : ("Protocolo anónimo #" + (x.idx + 1));
+        var delBtn = '<button type="button" class="pp-btn pp-btn-ghost pp-btn-sm pp-del-proto" data-pid="' + x.raw.id + '" style="color:#991b1b;border-color:#fecaca;">Eliminar</button>';
+        if (isG1) {
+          var badge = x.scored.requiresClinicalReferral ? '<span class="pp-pill danger">Canalización clínica</span>' : '<span class="pp-pill ok">Sin canalización</span>';
+          return '<div class="pp-resp-card" style="cursor:default;display:flex;justify-content:space-between;align-items:center;gap:10px;">' +
+            '<div style="flex:1;cursor:pointer;" data-drill="' + x.idx + '"><strong style="color:#0f172a;font-size:.9rem;">' + esc(pidLbl) + '</strong> <span style="font-size:.78rem;color:#64748b;">· ' + esc(x.area) + ' · ' + fmtDate(x.raw.created_at) + '</span><div style="margin-top:3px;">' + badge + '</div></div>' +
+            '<div style="display:flex;gap:6px;align-items:center;"><button type="button" class="pp-btn pp-btn-soft pp-btn-sm" data-drill="' + x.idx + '">Dictamen ›</button>' + delBtn + '</div></div>';
+        }
+        var statusTag = x.flagged ? '<span class="pp-pill warn">Revisar consistencia</span>' : '<span class="pp-pill ok">Protocolo consistente</span>';
+        return '<div class="pp-resp-card" style="cursor:default;display:flex;justify-content:space-between;align-items:center;gap:10px;">' +
+          '<div><strong style="color:#0f172a;font-size:.9rem;">' + esc(pidLbl) + '</strong> <span style="font-size:.78rem;color:#64748b;">· Área: ' + esc(x.area) + ' · ' + fmtDate(x.raw.created_at) + '</span><div style="margin-top:3px;">' + statusTag + '</div></div>' +
+          delBtn + '</div>';
       }).join("");
 
-      return '<div class="pp-card">' +
+      return banner + '<div class="pp-card">' +
         '<div class="pp-resp-toolbar">' +
           '<div class="pp-filter-pills">' +
-            '<button type="button" class="pp-fpill ' + (state.respFilter === 'all' ? 'active' : '') + '" data-rf="all">Todas (' + items.length + ')</button>' +
-            '<button type="button" class="pp-fpill ' + (state.respFilter === 'alert' ? 'active' : '') + '" data-rf="alert">' + (isG1 ? 'Canalización ATS' : 'Riesgo Alto') + '</button>' +
-            '<button type="button" class="pp-fpill ' + (state.respFilter === 'flagged' ? 'active' : '') + '" data-rf="flagged">Revisar</button>' +
+            '<button type="button" class="pp-fpill ' + (state.respFilter === 'all' ? 'active' : '') + '" data-rf="all">Todos (' + items.length + ')</button>' +
+            (isG1 ? '<button type="button" class="pp-fpill ' + (state.respFilter === 'alert' ? 'active' : '') + '" data-rf="alert">Solo canalización ATS</button>' : '') +
+            '<button type="button" class="pp-fpill ' + (state.respFilter === 'flagged' ? 'active' : '') + '" data-rf="flagged">Por revisar</button>' +
           '</div>' +
-          '<input id="ppRespSearch" class="pp-search" type="search" value="' + esc(state.respSearch) + '" placeholder="Buscar área o código..." />' +
+          '<input id="ppRespSearch" class="pp-search" type="search" value="' + esc(state.respSearch) + '" placeholder="Filtrar área o folio..." />' +
         '</div>' +
         (rowsHtml || '<p class="pp-sub" style="margin:8px 0 0;">Sin protocolos con este filtro.</p>') +
       '</div>';
@@ -1041,11 +1040,12 @@
       var isMx = suite === "nom035";
       bg.innerHTML =
         '<div class="pp-modal">' +
-          '<div class="pp-head-row" style="margin-bottom:14px;"><h2 class="pp-h2" style="margin:0;">Ajustes y datos oficiales del informe</h2>' +
+          '<div class="pp-head-row" style="margin-bottom:14px;"><h2 class="pp-h2" style="margin:0;">Ajustes, áreas y ficha oficial del informe</h2>' +
             '<button type="button" class="pp-btn pp-btn-ghost pp-btn-sm" onclick="document.getElementById(\'ppSettingsBg\').classList.remove(\'open\')">Cerrar</button></div>' +
           '<div class="pp-form-grid">' +
             '<div class="pp-field"><label>Nombre de la evaluación</label><input id="psTitle" value="' + esc(st.title || "") + '" /></div>' +
             '<div class="pp-field"><label>Razón social / Centro de trabajo</label><input id="psOrg" value="' + esc(state.orgForm.name || "") + '" /></div>' +
+            '<div class="pp-field" style="grid-column:1 / -1;"><label>Áreas cerradas (separadas por coma · evita errores de escritura)</label><input id="psAreas" value="' + esc(state.areasList.join(", ")) + '" placeholder="Ej. Administración, Operaciones, Ventas, Logística" /></div>' +
             (isMx
               ? '<div class="pp-field"><label>RFC (opcional)</label><input id="psRfc" value="' + esc(state.orgForm.rfc || "") + '" /></div>' +
                 '<div class="pp-field"><label>Domicilio</label><input id="psAddr" value="' + esc(state.orgForm.address || "") + '" /></div>' +
@@ -1055,7 +1055,7 @@
                 '<div class="pp-field"><label>Cédula profesional</label><input id="psCed" value="' + esc(state.orgForm.cedula || "") + '" /></div>'
               : '<div class="pp-field"><label>RUC</label><input id="psRuc" value="' + esc(state.orgForm.ruc || "") + '" /></div>' +
                 '<div class="pp-field"><label>Ciudad / Centro</label><input id="psCity" value="' + esc(state.orgForm.city || "") + '" /></div>' +
-                '<div class="pp-field"><label>Nómina total (para % Cobertura SUT)</label><input id="psN" type="number" min="1" value="' + esc(state.orgForm.totalWorkers || 1) + '" /></div>' +
+                '<div class="pp-field"><label>Nómina IESS total (para % Cobertura SUT)</label><input id="psN" type="number" min="1" value="' + esc(state.orgForm.totalWorkers || 1) + '" /></div>' +
                 '<div class="pp-field"><label>Psicólogo / Especialista</label><input id="psPsy" value="' + esc(state.orgForm.psychologist || "") + '" /></div>' +
                 '<div class="pp-field"><label>Médico Ocupacional (SISAT)</label><input id="psDoc" value="' + esc(state.orgForm.doctor || "") + '" /></div>' +
                 '<div class="pp-field"><label>Técnico / Monitor SST</label><input id="psEval" value="' + esc(state.orgForm.evaluator || "") + '" /></div>' +
@@ -1063,9 +1063,9 @@
                 '<div class="pp-field"><label>Comité Paritario / Delegado</label><input id="psDel" value="' + esc(state.orgForm.delegate || "") + '" /></div>') +
           '</div>' +
           '<label style="display:flex;align-items:center;gap:8px;margin:14px 0;font-size:.84rem;color:#334155;cursor:pointer;">' +
-            '<input id="psShowRes" type="checkbox" ' + (st.show_results ? 'checked' : '') + ' /> Permitir que el participante vea sus resultados al terminar</label>' +
+            '<input id="psShowRes" type="checkbox" ' + (st.show_results ? 'checked' : '') + ' /> Permitir autorretroalimentación efímera al participante al terminar (solo visible para él)</label>' +
           '<div class="pp-actions" style="justify-content:space-between;margin-top:16px;">' +
-            '<button type="button" id="psSave" class="pp-btn pp-btn-pri">Guardar cambios</button>' +
+            '<button type="button" id="psSave" class="pp-btn pp-btn-pri">Guardar cambios en la nube</button>' +
             '<button type="button" id="psDelStudy" class="pp-btn pp-btn-danger pp-btn-sm">Eliminar evaluación</button>' +
           '</div>' +
         '</div>';
@@ -1073,6 +1073,7 @@
 
       document.getElementById("psSave").addEventListener("click", async function () {
         var newTitle = document.getElementById("psTitle").value.trim() || st.title;
+        state.areasList = document.getElementById("psAreas").value.split(",").map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 30);
         state.orgForm.name = document.getElementById("psOrg").value.trim();
         state.orgForm.evaluator = document.getElementById("psEval").value.trim();
         state.orgForm.totalWorkers = Number(document.getElementById("psN").value) || state.orgForm.totalWorkers;
@@ -1090,21 +1091,27 @@
           state.orgForm.delegate = document.getElementById("psDel").value.trim();
         }
         var showR = document.getElementById("psShowRes").checked;
+        var cleanOrgMeta = Object.assign({}, state.orgForm);
+        delete cleanOrgMeta.logo;
+        saveLocalMeta(cleanOrgMeta);
         try {
           await fetch(API + "/api/studies/" + encodeURIComponent(st.code), {
             method: "PATCH",
             headers: Object.assign({ "Content-Type": "application/json" }, authHeaders()),
-            body: JSON.stringify({ title: newTitle, institution: state.orgForm.name, report_evaluator: state.orgForm.evaluator, show_results: showR })
+            body: JSON.stringify({
+              title: newTitle, institution: state.orgForm.name, report_evaluator: state.orgForm.evaluator,
+              show_results: showR, areas_list: state.areasList, org_meta: cleanOrgMeta
+            })
           });
           st.title = newTitle; st.institution = state.orgForm.name; st.report_evaluator = state.orgForm.evaluator; st.show_results = showR;
           bg.classList.remove("open");
-          toast("Ajustes guardados ✓");
+          toast("Ajustes y áreas guardados permanentemente");
           render();
-        } catch (e) { toast("Error al guardar ajustes", true); }
+        } catch (e) { toast("Error al guardar ajustes en el servidor", true); }
       });
 
       document.getElementById("psDelStudy").addEventListener("click", async function () {
-        if (!confirm("¿Eliminar permanentemente esta evaluación y sus registros?")) return;
+        if (!confirm("¿Eliminar permanentemente esta evaluación y todos sus registros?")) return;
         try {
           var r = await fetch(API + "/api/studies/" + encodeURIComponent(st.code), { method: "DELETE", headers: authHeaders() });
           if (r.ok) { location.href = "/app/"; }
@@ -1121,19 +1128,17 @@
       var gearBtn = document.getElementById("ppGearBtn");
       if (gearBtn) gearBtn.addEventListener("click", function () { openSettingsModal(st); });
       var copyBtn = document.getElementById("ppCopyLink");
-      if (copyBtn) copyBtn.addEventListener("click", function () { copyText(urls.partUrl, "Enlace anónimo copiado ✓"); });
+      if (copyBtn) copyBtn.addEventListener("click", function () { copyText(urls.partUrl, "Enlace anónimo copiado"); });
       var togBtn = document.getElementById("ppToggleOpen");
       if (togBtn) togBtn.addEventListener("click", async function () {
-        var next = !st.is_open;
-        st.is_open = next;
-        render();
+        var next = !st.is_open; st.is_open = next; render();
         try {
           await fetch(API + "/api/studies/" + encodeURIComponent(st.code), {
             method: "PATCH",
             headers: Object.assign({ "Content-Type": "application/json" }, authHeaders()),
             body: JSON.stringify({ is_open: next })
           });
-          toast(next ? "Enlace reactivado ✓" : "Enlace cerrado ✓");
+          toast(next ? "Enlace reactivado" : "Enlace cerrado");
         } catch (e) { toast("Error al actualizar estado", true); }
       });
     }
@@ -1159,8 +1164,17 @@
         }
       }
 
-      var upChip = document.getElementById("ppUpgradeChip");
-      if (upChip) upChip.addEventListener("click", openPaywall);
+      ["ppUpgradeChip", "ppUnlockMain", "ppUnlockCard", "ppUnlockTeaser"].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener("click", openPaywall);
+      });
+      ["ppQrPoster", "ppQrPoster2"].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener("click", function () {
+          downloadQrPosterPdf({ partUrl: urls.partUrl, title: st.title, orgName: state.orgForm.name || st.institution, instLabel: urls.label, code: st.code });
+        });
+      });
+
       var alChip = document.getElementById("ppAlertChip");
       if (alChip) alChip.addEventListener("click", function () { state.tab = "respuestas"; state.respFilter = "alert"; render(); });
       var flChip = document.getElementById("ppFlagChip");
@@ -1176,15 +1190,44 @@
       var srch = document.getElementById("ppRespSearch");
       if (srch) srch.addEventListener("input", function () {
         var pos = srch.selectionStart || srch.value.length;
-        state.respSearch = srch.value;
-        render();
+        state.respSearch = srch.value; render();
         var s2 = document.getElementById("ppRespSearch");
         if (s2) { s2.focus(); try { s2.setSelectionRange(pos, pos); } catch (e) {} }
       });
-      document.querySelectorAll(".pp-resp-card[data-drill]").forEach(function (b) {
-        b.addEventListener("click", function () { state.drillIdx = Number(b.getAttribute("data-drill")); render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+      if (isG1) {
+        document.querySelectorAll("[data-drill]").forEach(function (b) {
+          b.addEventListener("click", function () { state.drillIdx = Number(b.getAttribute("data-drill")); render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+        });
+      }
+      // Delete single test submission handler
+      document.querySelectorAll(".pp-del-proto").forEach(function (b) {
+        b.addEventListener("click", async function () {
+          var pid = b.getAttribute("data-pid");
+          if (!confirm("¿Eliminar este protocolo individual (útil para borrar envíos de prueba)?")) return;
+          try {
+            var r = await fetch(API + "/api/studies/" + encodeURIComponent(st.code) + "/protocols/" + encodeURIComponent(pid), {
+              method: "DELETE", headers: authHeaders()
+            });
+            if (r.ok) { toast("Protocolo eliminado"); fetchAll(); }
+            else toast("No se pudo eliminar el protocolo", true);
+          } catch (e) { toast("Error de red al eliminar", true); }
+        });
       });
 
+      var rawRowsNom = suite === "nom035" ? items.map(function (x) { return { area: x.area, responses: x.decoded.responses, cFinal: x.scored.cFinal, levelLabel: x.scored.levelLabel }; }) : [];
+      var rawRowsMdt = suite === "mdt58" ? items.map(function (x) { return { area: x.area, responses: x.decoded.responses, total: x.scored.total, bandLabel: x.scored.band.label }; }) : [];
+
+      var bZip = document.getElementById("ppGrpZip");
+      if (bZip) bZip.addEventListener("click", async function () {
+        if (!isUnlocked) { openPaywall(); return; }
+        toast("Empaquetando Carpeta Oficial (.zip)...");
+        var pdfBytes = await generateVectorPdf({ suite: suite, res: grp, isGroup: true, isG1: false, org: state.orgForm, st: st, folio: st.code, returnBytes: true }).catch(function () { return null; });
+        if (suite === "nom035") REP.downloadNom035ZipBundle({ result: grp, org: state.orgForm, audit: auditObj, rawRows: rawRowsNom, pdfBytes: pdfBytes });
+        else REP.downloadMdt58ZipBundle({ result: grp, org: state.orgForm, audit: auditObj, rawRows: rawRowsMdt, pdfBytes: pdfBytes });
+        toast("Carpeta completa (.zip) descargada");
+      });
+      var bG1Grp = document.getElementById("ppG1GrpDocx");
+      if (bG1Grp) bG1Grp.addEventListener("click", function () { REP.downloadNom035Guia1GroupDocx({ result: grp, org: state.orgForm, audit: auditObj }); });
       var bDocx = document.getElementById("ppGrpDocx");
       if (bDocx) bDocx.addEventListener("click", function () {
         if (!isUnlocked) { openPaywall(); return; }
@@ -1199,58 +1242,44 @@
       var bXlsx = document.getElementById("ppGrpXlsx");
       if (bXlsx) bXlsx.addEventListener("click", function () {
         if (!isUnlocked) { openPaywall(); return; }
-        if (suite === "nom035") {
-          REP.downloadNom035Xlsx({ result: grp, rawRows: items.map(function (x) { return { area: x.area, responses: x.decoded.responses, cFinal: x.scored.cFinal, levelLabel: x.scored.levelLabel }; }) });
-        } else {
-          REP.downloadMdt58Xlsx({ result: grp, rawRows: items.map(function (x) { return { area: x.area, responses: x.decoded.responses, total: x.scored.total, bandLabel: x.scored.band.label }; }) });
-        }
+        if (suite === "nom035") REP.downloadNom035Xlsx({ result: grp, rawRows: rawRowsNom });
+        else REP.downloadMdt58Xlsx({ result: grp, rawRows: rawRowsMdt });
       });
       var bPrt = document.getElementById("ppGrpPrint");
       if (bPrt) bPrt.addEventListener("click", function () {
         if (!isUnlocked && !isG1) { openPaywall(); return; }
-        downloadVectorPdf({ suite: suite, res: grp, isGroup: true, isG1: isG1, org: state.orgForm, st: st, folio: st.code });
+        generateVectorPdf({ suite: suite, res: grp, isGroup: true, isG1: isG1, org: state.orgForm, st: st, folio: st.code });
       });
       var bPol = document.getElementById("ppBtnPol");
       if (bPol) bPol.addEventListener("click", function () { REP.downloadNom035PoliticaDocx({ org: state.orgForm }); });
-
       var bCon = document.getElementById("ppBtnConsent");
       if (bCon) bCon.addEventListener("click", function () {
         if (global.BivecConsent && global.BivecConsent.openAnexoModal) {
           global.BivecConsent.openAnexoModal({
             study: Object.assign({ jurisdiction: suite === "nom035" ? "MX" : "EC" }, st, { instrument_id: urls.instId }),
-            consentAudit: audit,
-            clinic: state.orgForm.name,
-            evaluator: state.orgForm.evaluator,
-            instrument_id: urls.instId,
-            totalN: items.length
+            consentAudit: audit, clinic: state.orgForm.name, evaluator: state.orgForm.evaluator, instrument_id: urls.instId, totalN: items.length
           });
-        } else toast("Módulo de consentimiento cargando...");
+        }
       });
       var bVer = document.getElementById("ppBtnVerify");
       if (bVer) bVer.addEventListener("click", function () {
+        if (!isUnlocked && !isG1) { openPaywall(); return; }
         if (global.BivecConsent && global.BivecConsent.openVerificationAnnexModal) {
           global.BivecConsent.openVerificationAnnexModal({
             study: Object.assign({ jurisdiction: suite === "nom035" ? "MX" : "EC" }, st, { instrument_id: urls.instId }),
-            consentAudit: audit,
-            clinic: state.orgForm.name,
-            evaluator: state.orgForm.evaluator,
-            instrument_id: urls.instId,
-            totalN: items.length
+            consentAudit: audit, clinic: state.orgForm.name, evaluator: state.orgForm.evaluator, instrument_id: urls.instId, totalN: items.length
           });
         } else window.open("/v/?c=" + encodeURIComponent(st.code), "_blank");
-      });
-      var bRos = document.getElementById("ppBtnRoster");
-      if (bRos) bRos.addEventListener("click", function () {
-        if (global.BivecLocalRoster && global.BivecLocalRoster.openPrepModal) {
-          var gParam = urls.instId === "nom035-g1-mx-1.0" ? "guia=g1" : (urls.instId === "nom035-g3-mx-1.0" ? "guia=g3" : (urls.instId === "nom035-g2-mx-1.0" ? "guia=g2" : ""));
-          var fn = global.BivecLocalRoster.count() > 0 ? global.BivecLocalRoster.openLoadModal : global.BivecLocalRoster.openPrepModal;
-          fn({ studyCode: st.code, baseUrl: urls.partUrl.split("?")[0], modeParam: gParam, onLoaded: function () { render(); } });
-        } else toast("Lista privada local disponible desde tu navegador.");
       });
     }
 
     fetchAll();
   }
 
-  global.BivecPsicoPanel = { mount: mount };
+  global.BivecPsicoPanel = {
+    mount: mount,
+    generateVectorPdf: generateVectorPdf,
+    downloadParticipantReceiptPdf: downloadParticipantReceiptPdf,
+    downloadQrPosterPdf: downloadQrPosterPdf
+  };
 })(typeof window !== "undefined" ? window : this);

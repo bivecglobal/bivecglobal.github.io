@@ -6,11 +6,17 @@ body.psico-panel-mode {
 }
 html.pp-early-panel header.bvc-hdr,
 html.pp-early-panel footer.bvc-ftr,
+html.pp-early-panel #appHeader,
+html.pp-early-panel #webviewBar,
+html.pp-early-panel .top-progress,
 html.pp-early-panel main.app-wrap,
 html.pp-early-panel #crumbBar,
 html.pp-early-panel #bivecTopBtn,
 body.psico-panel-mode header.bvc-hdr,
 body.psico-panel-mode footer.bvc-ftr,
+body.psico-panel-mode #appHeader,
+body.psico-panel-mode #webviewBar,
+body.psico-panel-mode .top-progress,
 body.psico-panel-mode main.app-wrap,
 body.psico-panel-mode #crumbBar,
 body.psico-panel-mode #bivecTopBtn {

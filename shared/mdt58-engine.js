@@ -197,15 +197,80 @@
     };
   }
 
+  function normalizeAreaKey(raw) {
+    var s = String(raw || "General").trim().replace(/\s+/g, " ").replace(/[.,;:\-]+$/, "");
+    if (!s) return { key: "general", label: "General" };
+    var key = s.toLowerCase().normalize ? s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "") : s.toLowerCase();
+    return { key: key || "general", label: s };
+  }
+
+  function computeCronbachAlpha(matrix) {
+    var n = matrix.length;
+    if (n < 10 || !matrix[0] || matrix[0].length < 2) return null;
+    var k = matrix[0].length;
+    var sumItemVar = 0;
+    var totals = new Array(n).fill(0);
+    for (var j = 0; j < k; j++) {
+      var m = 0;
+      for (var i = 0; i < n; i++) { m += matrix[i][j]; totals[i] += matrix[i][j]; }
+      m /= n;
+      var v = 0;
+      for (var i2 = 0; i2 < n; i2++) { var d = matrix[i2][j] - m; v += d * d; }
+      sumItemVar += v / (n - 1);
+    }
+    var mt = totals.reduce(function (a, b) { return a + b; }, 0) / n;
+    var vt = totals.reduce(function (a, x) { var d = x - mt; return a + d * d; }, 0) / (n - 1);
+    if (vt <= 0) return null;
+    var alpha = (k / (k - 1)) * (1 - (sumItemVar / vt));
+    return Number(Math.max(0, Math.min(1, alpha)).toFixed(3));
+  }
+
+  function summarizeSociodem(scoredList, kMin) {
+    var fields = [
+      { key: "sexo", label: "Sexo / Género" },
+      { key: "edad_rango", label: "Rango de edad" },
+      { key: "antiguedad", label: "Antigüedad laboral" },
+      { key: "turno", label: "Jornada / turno" },
+      { key: "puesto", label: "Nivel / tipo de puesto" }
+    ];
+    var out = {}, any = false;
+    fields.forEach(function (f) {
+      var buckets = {};
+      scoredList.forEach(function (x) {
+        var val = x.sociodem && x.sociodem[f.key] ? String(x.sociodem[f.key]).trim() : "";
+        if (!val) return;
+        if (!buckets[val]) buckets[val] = [];
+        buckets[val].push(x);
+      });
+      var keys = Object.keys(buckets);
+      if (!keys.length) return;
+      any = true;
+      var raw = keys.sort().map(function (lbl) {
+        var arr = buckets[lbl];
+        var mean = arr.reduce(function (a, r) { return a + r.res.total; }, 0) / arr.length;
+        return { label: lbl, n: arr.length, pct: Number(((arr.length / scoredList.length) * 100).toFixed(1)), mean: Number(mean.toFixed(2)), band: classify(mean, 116, 174), suppressed: arr.length < kMin, secondarySuppressed: false };
+      });
+      if (raw.filter(function (b) { return b.suppressed; }).length === 1 && raw.length >= 2) {
+        var vis = raw.filter(function (b) { return !b.suppressed; }).sort(function (a, b) { return a.n - b.n; });
+        if (vis.length) { vis[0].suppressed = true; vis[0].secondarySuppressed = true; }
+      }
+      out[f.key] = { label: f.label, categories: raw };
+    });
+    return any ? out : null;
+  }
+
   function scoreGroup(records, opts) {
     opts = opts || {};
     var minAreaN = Number(opts.minAreaN || 5);
+    var areaCanonical = {};
     var scored = records.map(function (r) {
       var res = scoreIndividual(r.responses || r);
-      return { res: res, area: (r.area || "General").trim() || "General" };
+      var ak = normalizeAreaKey(r.area);
+      if (!areaCanonical[ak.key]) areaCanonical[ak.key] = ak.label;
+      return { res: res, areaKey: ak.key, area: areaCanonical[ak.key], sociodem: r.sociodem || null };
     });
     var n = scored.length;
-    if (!n) return { n: 0, global: null, dimensions: [], subdimensionsD8: [], areas: [], suppressedAreas: [] };
+    if (!n) return { n: 0, global: null, dimensions: [], subdimensionsD8: [], areas: [], suppressedAreas: [], areaDimMatrix: [], itemStats: [], sociodemSummary: null, reliability: null };
 
     var gSum = 0, gAlto = 0, gMedio = 0, gBajo = 0;
     scored.forEach(function (s) {
@@ -230,6 +295,7 @@
       var band = classify(avg, d.altoMax, d.medioMax);
       return {
         id: d.id, code: d.code, name: d.name, avg: avg, max: d.max, band: band,
+        countAlto: a, countMedio: m, countBajo: b,
         pctAlto: Math.round((a / n) * 1000) / 10,
         pctMedio: Math.round((m / n) * 1000) / 10,
         pctBajo: Math.round((b / n) * 1000) / 10,
@@ -272,15 +338,20 @@
         else bC++;
       });
       var avg = Math.round((sTot / list.length) * 100) / 100;
+      var dimCells = DIMENSIONS.map(function (d, di) {
+        var dAvg = list.reduce(function (a, r) { return a + r.dimensions[di].score; }, 0) / list.length;
+        var db = classify(dAvg, d.altoMax, d.medioMax);
+        return { code: d.code, name: d.name, avg: Number(dAvg.toFixed(1)), max: d.max, band: db };
+      });
       return {
         area: areaName, n: list.length, suppressed: list.length < minAreaN, secondarySuppressed: false,
         avg: avg, band: classify(avg, 116, 174),
         pctAlto: Math.round((aC / list.length) * 1000) / 10,
         pctMedio: Math.round((mC / list.length) * 1000) / 10,
-        pctBajo: Math.round((bC / list.length) * 1000) / 10
+        pctBajo: Math.round((bC / list.length) * 1000) / 10,
+        dimensions: dimCells
       };
     });
-    // Secondary Anti-Subtraction Suppression (LOPDP / Res. SPDP-SPD-2026-0055-R)
     var primSup = rawAreas.filter(function (a) { return a.suppressed; });
     if (primSup.length === 1 && rawAreas.length >= 2) {
       var visSorted = rawAreas.filter(function (a) { return !a.suppressed; }).sort(function (a, b) { return a.n - b.n; });
@@ -289,9 +360,10 @@
         visSorted[0].secondarySuppressed = true;
       }
     }
-    var areas = [], suppressedAreas = [];
+    var areas = [], suppressedAreas = [], suppressedAreaKeys = {};
     rawAreas.forEach(function (a) {
       if (a.suppressed) {
+        suppressedAreaKeys[normalizeAreaKey(a.area).key] = true;
         suppressedAreas.push({
           area: a.area,
           secondarySuppressed: a.secondarySuppressed,
@@ -301,34 +373,62 @@
         areas.push(a);
       }
     });
+    var areaDimMatrix = areas.map(function (a) {
+      return { area: a.area, n: a.n, avg: a.avg, band: a.band, dimensions: a.dimensions };
+    });
+
     var flaggedCount = scored.filter(function (s) { return !s.res.validity.ok; }).length;
     var gDimNameById = {};
     DIMENSIONS.forEach(function (d) { gDimNameById[d.id] = d.code + ". " + d.name; });
-    var topItems = ITEMS.map(function (it) {
-      var sumV = 0, unfav = 0;
+    var itemStats = ITEMS.map(function (it) {
+      var sumV = 0, unfav = 0, vals = [];
+      var freq = [0, 0, 0, 0]; // index 0 = 1 (En desacuerdo) .. index 3 = 4 (Comp. acuerdo)
       scored.forEach(function (s) {
         var v = s.res.responses ? s.res.responses[it.n - 1] : 3;
-        sumV += v;
+        sumV += v; vals.push(v);
+        if (v >= 1 && v <= 4) freq[v - 1]++;
         if (v <= 2) unfav++;
       });
-      return { n: it.n, text: it.text, dimName: gDimNameById[it.dim] || "", meanScore: Number((sumV / n).toFixed(2)), unfavPct: Number(((unfav / n) * 100).toFixed(1)) };
-    }).sort(function (a, b) { return a.meanScore - b.meanScore || b.unfavPct - a.unfavPct; }).slice(0, 8);
+      var meanV = sumV / n;
+      var sdV = n > 1 ? Math.sqrt(vals.reduce(function (a, x) { return a + Math.pow(x - meanV, 2); }, 0) / (n - 1)) : 0;
+      return {
+        n: it.n, text: it.text, dimName: gDimNameById[it.dim] || "",
+        meanScore: Number(meanV.toFixed(2)), sdScore: Number(sdV.toFixed(2)),
+        unfavPct: Number(((unfav / n) * 100).toFixed(1)),
+        freqPct: freq.map(function (c) { return Number(((c / n) * 100).toFixed(1)); })
+      };
+    });
+    var topItems = itemStats.slice().sort(function (a, b) { return a.meanScore - b.meanScore || b.unfavPct - a.unfavPct; }).slice(0, 8);
+    var alphaVal = computeCronbachAlpha(scored.map(function (s) { return s.res.responses; }));
+    var sociodemSummary = summarizeSociodem(scored, minAreaN);
 
     return {
       n: n,
       flaggedCount: flaggedCount,
       global: {
         avg: gAvg, band: gBand,
+        countAlto: gAlto, countMedio: gMedio, countBajo: gBajo,
         pctAlto: Math.round((gAlto / n) * 1000) / 10,
         pctMedio: Math.round((gMedio / n) * 1000) / 10,
         pctBajo: Math.round((gBajo / n) * 1000) / 10
       },
       dimensions: dimAgg,
       subdimensionsD8: subAgg,
+      itemStats: itemStats,
       topItems: topItems,
       areas: areas,
-      suppressedAreas: suppressedAreas
+      suppressedAreas: suppressedAreas,
+      suppressedAreaKeys: suppressedAreaKeys,
+      areaDimMatrix: areaDimMatrix,
+      sociodemSummary: sociodemSummary,
+      reliability: alphaVal != null ? { cronbachAlpha: alphaVal, items: 58, n: n } : null
     };
+  }
+
+  function maskRawArea(areaName, suppressedAreaKeys) {
+    if (!suppressedAreaKeys) return normalizeAreaKey(areaName).label;
+    var ak = normalizeAreaKey(areaName);
+    return suppressedAreaKeys[ak.key] ? "Otras áreas (protegido k<5)" : ak.label;
   }
 
   function decodeCompactRow(compactStr, scoresJsonRaw) {
@@ -341,7 +441,7 @@
   }
 
   return {
-    VERSION: "1.1.0",
+    VERSION: "2.0.0",
     INSTRUMENT_ID: "mdt-rps-58-ec-1.0",
     LEGAL_BASIS: "Decreto Ejecutivo 255 (2024), Acuerdo Ministerial MDT-2024-196 (Anexo 3 / SUT), MDT-2025-102 y reforma MDT-2025-186 (deroga MDT-2017-0082), AM MSP 00004-2026 (SISAT) y LOPDP / Res. SPDP-SPD-2026-0055-R.",
     LIKERT: LIKERT,
@@ -349,6 +449,8 @@
     SUBDIMENSIONS_D8: SUBDIMENSIONS_D8,
     ITEMS: ITEMS,
     classify: classify,
+    normalizeAreaKey: normalizeAreaKey,
+    maskRawArea: maskRawArea,
     decodeCompactRow: decodeCompactRow,
     scoreIndividual: scoreIndividual,
     scoreGroup: scoreGroup

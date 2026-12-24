@@ -791,6 +791,28 @@
       { id: "liderazgo", cat: "liderazgo", name: "Liderazgo", items: [23,24,25,28,29], cuts: [3,5,8,11] },
       { id: "relaciones", cat: "liderazgo", name: "Relaciones en el trabajo", items: [30,31,32,44,45,46], cuts: [5,8,11,14] },
       { id: "violencia", cat: "liderazgo", name: "Violencia", items: [33,34,35,36,37,38,39,40], cuts: [7,10,13,16] }
+    ],
+    dimensions: [
+      { id: "cond_def", dom: "condiciones", name: "Condiciones deficientes e insalubres", items: [1] },
+      { id: "cond_pel", dom: "condiciones", name: "Condiciones peligrosas e inseguras", items: [2] },
+      { id: "trab_pel", dom: "condiciones", name: "Trabajos peligrosos", items: [3] },
+      { id: "cargas_cuant", dom: "carga", name: "Cargas cuantitativas", items: [4,9] },
+      { id: "ritmos", dom: "carga", name: "Ritmos de trabajo acelerado", items: [5,6] },
+      { id: "carga_mental", dom: "carga", name: "Carga mental", items: [7,8] },
+      { id: "cargas_emoc", dom: "carga", name: "Cargas psicológicas emocionales", items: [41,42,43] },
+      { id: "cargas_resp", dom: "carga", name: "Cargas de alta responsabilidad", items: [10,11] },
+      { id: "cargas_contr", dom: "carga", name: "Cargas contradictorias o inconsistentes", items: [12,13] },
+      { id: "falta_auto", dom: "control", name: "Falta de control y autonomía sobre el trabajo", items: [20,21,22] },
+      { id: "lim_des", dom: "control", name: "Limitada o nula posibilidad de desarrollo", items: [18,19] },
+      { id: "lim_cap", dom: "control", name: "Limitada o inexistente capacitación", items: [26,27] },
+      { id: "jornadas_ext", dom: "jornada", name: "Jornadas de trabajo extensas", items: [14,15] },
+      { id: "inf_fuera", dom: "interferencia", name: "Influencia del trabajo fuera del centro laboral", items: [16] },
+      { id: "inf_fam", dom: "interferencia", name: "Influencia de las responsabilidades familiares", items: [17] },
+      { id: "claridad_func", dom: "liderazgo", name: "Escasa claridad de funciones", items: [23,24,25] },
+      { id: "caract_lid", dom: "liderazgo", name: "Características del liderazgo", items: [28,29] },
+      { id: "rel_soc", dom: "relaciones", name: "Relaciones sociales en el trabajo", items: [30,31,32] },
+      { id: "def_colab", dom: "relaciones", name: "Deficiente relación con los colaboradores que supervisa", items: [44,45,46] },
+      { id: "viol_lab", dom: "violencia", name: "Violencia laboral", items: [33,34,35,36,37,38,39,40] }
     ]
   };
 
@@ -818,6 +840,33 @@
       { id: "violencia", cat: "liderazgo", name: "Violencia", items: [57,58,59,60,61,62,63,64], cuts: [7,10,13,16] },
       { id: "reconocimiento", cat: "entorno", name: "Reconocimiento del desempeño", items: [47,48,49,50,51,52], cuts: [6,10,14,18] },
       { id: "pertenencia", cat: "entorno", name: "Insuficiente sentido de pertenencia e inestabilidad", items: [53,54,55,56], cuts: [4,6,8,10] }
+    ],
+    dimensions: [
+      { id: "cond_pel", dom: "condiciones", name: "Condiciones peligrosas e inseguras", items: [1,3] },
+      { id: "cond_def", dom: "condiciones", name: "Condiciones deficientes e insalubres", items: [2,4] },
+      { id: "trab_pel", dom: "condiciones", name: "Trabajos peligrosos", items: [5] },
+      { id: "cargas_cuant", dom: "carga", name: "Cargas cuantitativas", items: [6,12] },
+      { id: "ritmos", dom: "carga", name: "Ritmos de trabajo acelerado", items: [7,8] },
+      { id: "carga_mental", dom: "carga", name: "Carga mental", items: [9,10,11] },
+      { id: "cargas_emoc", dom: "carga", name: "Cargas psicológicas emocionales", items: [65,66,67,68] },
+      { id: "cargas_resp", dom: "carga", name: "Cargas de alta responsabilidad", items: [13,14] },
+      { id: "cargas_contr", dom: "carga", name: "Cargas contradictorias o inconsistentes", items: [15,16] },
+      { id: "falta_auto", dom: "control", name: "Falta de control y autonomía sobre el trabajo", items: [25,26,27,28] },
+      { id: "lim_des", dom: "control", name: "Limitada o nula posibilidad de desarrollo", items: [23,24] },
+      { id: "insuf_part", dom: "control", name: "Insuficiente participación y manejo del cambio", items: [29,30] },
+      { id: "lim_cap", dom: "control", name: "Limitada o inexistente capacitación", items: [35,36] },
+      { id: "jornadas_ext", dom: "jornada", name: "Jornadas de trabajo extensas", items: [17,18] },
+      { id: "inf_fuera", dom: "interferencia", name: "Influencia del trabajo fuera del centro laboral", items: [19,20] },
+      { id: "inf_fam", dom: "interferencia", name: "Influencia de las responsabilidades familiares", items: [21,22] },
+      { id: "claridad_func", dom: "liderazgo", name: "Escasa claridad de funciones", items: [31,32,33,34] },
+      { id: "caract_lid", dom: "liderazgo", name: "Características del liderazgo", items: [37,38,39,40,41] },
+      { id: "rel_soc", dom: "relaciones", name: "Relaciones sociales en el trabajo", items: [42,43,44,45,46] },
+      { id: "def_colab", dom: "relaciones", name: "Deficiente relación con los colaboradores que supervisa", items: [69,70,71,72] },
+      { id: "viol_lab", dom: "violencia", name: "Violencia laboral", items: [57,58,59,60,61,62,63,64] },
+      { id: "escasa_retro", dom: "reconocimiento", name: "Escasa o nula retroalimentación del desempeño", items: [47,48] },
+      { id: "escaso_recon", dom: "reconocimiento", name: "Escaso o nulo reconocimiento y compensación", items: [49,50,51,52] },
+      { id: "lim_pert", dom: "pertenencia", name: "Limitado sentido de pertenencia", items: [55,56] },
+      { id: "inestab_lab", dom: "pertenencia", name: "Inestabilidad laboral", items: [53,54] }
     ]
   };
 
@@ -934,6 +983,13 @@
       return { id: d.id, cat: d.cat, name: d.name, score: s, max: d.items.length * 4, level: lvl.code, levelLabel: lvl.label, color: lvl.color, bg: lvl.bg, textColor: lvl.textColor };
     });
 
+    var dimensions = (spec.dimensions || []).map(function (dm) {
+      var s = dm.items.reduce(function (acc, it) { return acc + (pointsByItem[it] || 0); }, 0);
+      var mx = dm.items.length * 4;
+      var pct = mx ? Number(((s / mx) * 100).toFixed(1)) : 0;
+      return { id: dm.id, dom: dm.dom, name: dm.name, items: dm.items, score: s, max: mx, riskPct: pct };
+    });
+
     var itemsArr = guide === "g2" ? GUIA2_ITEMS : GUIA3_ITEMS;
     var domByItem = {};
     spec.domains.forEach(function (d) { d.items.forEach(function (itNo) { domByItem[itNo] = d.name; }); });
@@ -957,6 +1013,7 @@
       filters: { clientes: clientesApplies, jefe: jefeApplies },
       categories: categories,
       domains: domains,
+      dimensions: dimensions,
       pointsByItem: pointsByItem,
       topItems: topItems,
       validity: computeValidity(rawUsed)
@@ -966,32 +1023,124 @@
   function scoreGuia2(responses, filters) { return scoreGuide23("g2", responses, filters); }
   function scoreGuia3(responses, filters) { return scoreGuide23("g3", responses, filters); }
 
+  function normalizeAreaKey(raw) {
+    var s = String(raw || "General").trim().replace(/\s+/g, " ").replace(/[.,;:\-]+$/, "");
+    if (!s) return { key: "general", label: "General" };
+    var key = s.toLowerCase().normalize ? s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "") : s.toLowerCase();
+    return { key: key || "general", label: s };
+  }
+
+  function computeCronbachAlpha(matrix) {
+    var n = matrix.length;
+    if (n < 10 || !matrix[0] || matrix[0].length < 2) return null;
+    var k = matrix[0].length;
+    var sumItemVar = 0;
+    var totals = new Array(n).fill(0);
+    for (var j = 0; j < k; j++) {
+      var m = 0;
+      for (var i = 0; i < n; i++) { m += matrix[i][j]; totals[i] += matrix[i][j]; }
+      m /= n;
+      var v = 0;
+      for (var i2 = 0; i2 < n; i2++) { var d = matrix[i2][j] - m; v += d * d; }
+      sumItemVar += v / (n - 1);
+    }
+    var mt = totals.reduce(function (a, b) { return a + b; }, 0) / n;
+    var vt = totals.reduce(function (a, x) { var d = x - mt; return a + d * d; }, 0) / (n - 1);
+    if (vt <= 0) return null;
+    var alpha = (k / (k - 1)) * (1 - (sumItemVar / vt));
+    return Number(Math.max(0, Math.min(1, alpha)).toFixed(3));
+  }
+
+  function summarizeSociodem(scoredList, kMin, scoreGetter) {
+    var fields = [
+      { key: "sexo", label: "Sexo / Género" },
+      { key: "edad_rango", label: "Rango de edad" },
+      { key: "antiguedad", label: "Antigüedad en el centro" },
+      { key: "turno", label: "Tipo de jornada / turno" },
+      { key: "puesto", label: "Tipo de puesto / nivel" }
+    ];
+    var out = {};
+    var any = false;
+    fields.forEach(function (f) {
+      var buckets = {};
+      scoredList.forEach(function (x) {
+        var val = x.sociodem && x.sociodem[f.key] ? String(x.sociodem[f.key]).trim() : "";
+        if (!val) return;
+        if (!buckets[val]) buckets[val] = [];
+        buckets[val].push(x);
+      });
+      var keys = Object.keys(buckets);
+      if (!keys.length) return;
+      any = true;
+      var raw = keys.sort().map(function (lbl) {
+        var arr = buckets[lbl];
+        var mean = arr.reduce(function (a, r) { return a + scoreGetter(r); }, 0) / arr.length;
+        return { label: lbl, n: arr.length, pct: Number(((arr.length / scoredList.length) * 100).toFixed(1)), mean: Number(mean.toFixed(2)), suppressed: arr.length < kMin, secondarySuppressed: false };
+      });
+      var primSup = raw.filter(function (b) { return b.suppressed; });
+      if (primSup.length === 1 && raw.length >= 2) {
+        var vis = raw.filter(function (b) { return !b.suppressed; }).sort(function (a, b) { return a.n - b.n; });
+        if (vis.length) { vis[0].suppressed = true; vis[0].secondarySuppressed = true; }
+      }
+      out[f.key] = { label: f.label, categories: raw };
+    });
+    return any ? out : null;
+  }
+
   function scoreGroup(guide, records, opts) {
     opts = opts || {};
     var kMin = Number(opts.kMin) || 5;
     if (guide === "g1") {
       var g1List = (records || []).map(function (rec) {
-        return rec.sections ? rec : scoreGuia1(rec.answers || rec.responses || rec);
+        var sc = rec.sections ? rec : scoreGuia1(rec.answers || rec.responses || rec);
+        var ak = normalizeAreaKey(rec.area);
+        return { sc: sc, areaKey: ak.key, areaLabel: ak.label };
       });
       var n1 = g1List.length;
-      var exposed = g1List.filter(function (r) { return !r.stoppedEarly; }).length;
-      var referral = g1List.filter(function (r) { return r.requiresClinicalReferral; }).length;
+      var exposed = g1List.filter(function (r) { return !r.sc.stoppedEarly; }).length;
+      var referral = g1List.filter(function (r) { return r.sc.requiresClinicalReferral; }).length;
+      var s2Hit = g1List.filter(function (r) { return !r.sc.stoppedEarly && r.sc.sections.II >= 1; }).length;
+      var s3Hit = g1List.filter(function (r) { return !r.sc.stoppedEarly && r.sc.sections.III >= 3; }).length;
+      var s4Hit = g1List.filter(function (r) { return !r.sc.stoppedEarly && r.sc.sections.IV >= 2; }).length;
+      var aMap1 = {}, aLbl1 = {};
+      g1List.forEach(function (r) {
+        if (!aMap1[r.areaKey]) { aMap1[r.areaKey] = []; aLbl1[r.areaKey] = r.areaLabel; }
+        aMap1[r.areaKey].push(r.sc);
+      });
+      var rawA1 = Object.keys(aMap1).sort().map(function (k) {
+        var l = aMap1[k];
+        var expC = l.filter(function (x) { return !x.stoppedEarly; }).length;
+        var refC = l.filter(function (x) { return x.requiresClinicalReferral; }).length;
+        return { area: aLbl1[k], n: l.length, suppressed: l.length < kMin, secondarySuppressed: false, exposedCount: expC, referralCount: refC, referralPct: Number(((refC / l.length) * 100).toFixed(1)) };
+      });
+      if (rawA1.filter(function (a) { return a.suppressed; }).length === 1 && rawA1.length >= 2) {
+        var vis1 = rawA1.filter(function (a) { return !a.suppressed; }).sort(function (a, b) { return a.n - b.n; });
+        if (vis1.length) { vis1[0].suppressed = true; vis1[0].secondarySuppressed = true; }
+      }
+      var areas1 = rawA1.map(function (a) {
+        return a.suppressed ? { area: a.area, n: null, suppressed: true, secondarySuppressed: a.secondarySuppressed, note: a.secondarySuppressed ? "Protegido (supresión secundaria anti-sustracción)" : "Protegido por confidencialidad (n < " + kMin + ")" } : a;
+      });
       return {
-        guide: "g1", n: n1, exposedCount: exposed, referralCount: referral,
-        referralPct: n1 ? Number(((referral / n1) * 100).toFixed(1)) : 0
+        guide: "g1", n: n1, exposedCount: exposed, exposedPct: n1 ? Number(((exposed / n1) * 100).toFixed(1)) : 0,
+        referralCount: referral, referralPct: n1 ? Number(((referral / n1) * 100).toFixed(1)) : 0,
+        sectionTriggers: { II: s2Hit, III: s3Hit, IV: s4Hit },
+        areas: areas1
       };
     }
 
     var spec = guide === "g2" ? G2_SPEC : G3_SPEC;
     var scored = [];
+    var areaCanonical = {};
     (records || []).forEach(function (rec) {
       try {
         var r = rec.cFinal != null ? rec : scoreGuide23(guide, rec.responses || rec.answers || rec, rec.filters || {});
-        scored.push({ area: (rec.area || "General").trim() || "General", res: r });
+        var ak = normalizeAreaKey(rec.area);
+        if (!areaCanonical[ak.key]) areaCanonical[ak.key] = ak.label;
+        scored.push({ areaKey: ak.key, area: areaCanonical[ak.key], sociodem: rec.sociodem || null, res: r });
       } catch (e) {}
     });
     var n = scored.length;
-    if (!n) return { guide: guide, title: spec.title, n: 0, flaggedCount: 0, cFinalMean: 0, level: "nulo", levelLabel: "Sin datos", categories: [], domains: [], areas: [], distribution: {} };
+    if (!n) return { guide: guide, title: spec.title, n: 0, flaggedCount: 0, cFinalMean: 0, level: "nulo", levelLabel: "Sin datos", categories: [], domains: [], dimensions: [], areas: [], areaDomainMatrix: [], itemStats: [], sociodemSummary: null, reliability: null, distribution: {} };
 
     var avgFinal = scored.reduce(function (a, x) { return a + x.res.cFinal; }, 0) / n;
     var finalLvl = classifyBand(avgFinal, spec.finalCuts);
@@ -1005,15 +1154,31 @@
     var categories = spec.categories.map(function (c, idx) {
       var m = scored.reduce(function (a, x) { return a + x.res.categories[idx].score; }, 0) / n;
       var lvl = classifyBand(m, c.cuts);
-      var highPct = (scored.filter(function (x) { return x.res.categories[idx].level === "alto" || x.res.categories[idx].level === "muy_alto"; }).length / n) * 100;
-      return { id: c.id, name: c.name, mean: Number(m.toFixed(2)), level: lvl.code, levelLabel: lvl.label, color: lvl.color, bg: lvl.bg, highRiskPct: Number(highPct.toFixed(1)) };
+      var cDist = { nulo: 0, bajo: 0, medio: 0, alto: 0, muy_alto: 0 };
+      scored.forEach(function (x) { cDist[x.res.categories[idx].level]++; });
+      var highPct = ((cDist.alto + cDist.muy_alto) / n) * 100;
+      return { id: c.id, name: c.name, mean: Number(m.toFixed(2)), max: c.items.length * 4, level: lvl.code, levelLabel: lvl.label, color: lvl.color, bg: lvl.bg, highRiskPct: Number(highPct.toFixed(1)), dist: cDist };
     });
 
     var domains = spec.domains.map(function (d, idx) {
       var m = scored.reduce(function (a, x) { return a + x.res.domains[idx].score; }, 0) / n;
       var lvl = classifyBand(m, d.cuts);
-      var highPct = (scored.filter(function (x) { return x.res.domains[idx].level === "alto" || x.res.domains[idx].level === "muy_alto"; }).length / n) * 100;
-      return { id: d.id, cat: d.cat, name: d.name, mean: Number(m.toFixed(2)), level: lvl.code, levelLabel: lvl.label, color: lvl.color, bg: lvl.bg, highRiskPct: Number(highPct.toFixed(1)) };
+      var dDist = { nulo: 0, bajo: 0, medio: 0, alto: 0, muy_alto: 0 };
+      scored.forEach(function (x) { dDist[x.res.domains[idx].level]++; });
+      var highPct = ((dDist.alto + dDist.muy_alto) / n) * 100;
+      return { id: d.id, cat: d.cat, name: d.name, mean: Number(m.toFixed(2)), max: d.items.length * 4, level: lvl.code, levelLabel: lvl.label, color: lvl.color, bg: lvl.bg, highRiskPct: Number(highPct.toFixed(1)), dist: dDist };
+    });
+
+    var domNameMap = {};
+    spec.domains.forEach(function (d) { domNameMap[d.id] = d.name; });
+    var dimensions = (spec.dimensions || []).map(function (dm, idx) {
+      var sum = scored.reduce(function (a, x) { return a + ((x.res.dimensions && x.res.dimensions[idx]) ? x.res.dimensions[idx].score : 0); }, 0);
+      var mean = sum / n;
+      var maxV = dm.items.length * 4;
+      var riskPct = maxV ? Number(((mean / maxV) * 100).toFixed(1)) : 0;
+      var bandKey = riskPct >= 65 ? "muy_alto" : (riskPct >= 50 ? "alto" : (riskPct >= 35 ? "medio" : (riskPct >= 20 ? "bajo" : "nulo")));
+      var lvl = LEVELS[bandKey];
+      return { id: dm.id, dom: dm.dom, domainName: domNameMap[dm.dom] || dm.dom, name: dm.name, items: dm.items, mean: Number(mean.toFixed(2)), max: maxV, riskPct: riskPct, level: lvl.code, levelLabel: lvl.label, color: lvl.color, bg: lvl.bg };
     });
 
     var areaMap = {};
@@ -1026,12 +1191,17 @@
       var am = list.reduce(function (a, r) { return a + r.cFinal; }, 0) / list.length;
       var al = classifyBand(am, spec.finalCuts);
       var ah = (list.filter(function (r) { return r.level === "alto" || r.level === "muy_alto"; }).length / list.length) * 100;
+      var domCells = spec.domains.map(function (d, di) {
+        var dmAvg = list.reduce(function (a, r) { return a + r.domains[di].score; }, 0) / list.length;
+        var dl = classifyBand(dmAvg, d.cuts);
+        return { id: d.id, name: d.name, mean: Number(dmAvg.toFixed(1)), level: dl.code, levelLabel: dl.label, color: dl.color, bg: dl.bg };
+      });
       return {
         area: aName, n: list.length, suppressed: list.length < kMin, secondarySuppressed: false,
-        mean: Number(am.toFixed(2)), level: al.code, levelLabel: al.label, color: al.color, highRiskPct: Number(ah.toFixed(1))
+        mean: Number(am.toFixed(2)), level: al.code, levelLabel: al.label, color: al.color, highRiskPct: Number(ah.toFixed(1)),
+        domains: domCells
       };
     });
-    // Secondary Anti-Subtraction Suppression: if exactly 1 area is suppressed and >= 2 areas exist, also suppress the next-smallest area so subtracting visible areas from total cannot expose the small group.
     var primarySup = rawAreas.filter(function (a) { return a.suppressed; });
     if (primarySup.length === 1 && rawAreas.length >= 2) {
       var visibleSorted = rawAreas.filter(function (a) { return !a.suppressed; }).sort(function (a, b) { return a.n - b.n; });
@@ -1040,8 +1210,10 @@
         visibleSorted[0].secondarySuppressed = true;
       }
     }
+    var suppressedAreaKeys = {};
     var areas = rawAreas.map(function (a) {
       if (a.suppressed) {
+        suppressedAreaKeys[normalizeAreaKey(a.area).key] = true;
         return {
           area: a.area, n: null, suppressed: true, secondarySuppressed: a.secondarySuppressed,
           note: a.secondarySuppressed ? "Protegido (supresión secundaria anti-sustracción)" : "Protegido por confidencialidad (n < " + kMin + ")"
@@ -1049,20 +1221,44 @@
       }
       return a;
     });
+    var areaDomainMatrix = areas.filter(function (a) { return !a.suppressed; }).map(function (a) {
+      return { area: a.area, n: a.n, mean: a.mean, levelLabel: a.levelLabel, domains: a.domains };
+    });
 
-    // Top 8 critical items across the workforce (aggregated, 0-PII)
+    // Full Item Stats (all 46/72 items) + Top 8 critical items
     var gItemsList = guide === "g2" ? GUIA2_ITEMS : GUIA3_ITEMS;
     var gDomByItem = {};
     spec.domains.forEach(function (d) { d.items.forEach(function (itNo) { gDomByItem[itNo] = d.name; }); });
-    var topItems = gItemsList.map(function (it) {
-      var sumP = 0, hiC = 0;
+    var itemStats = gItemsList.map(function (it) {
+      var sumP = 0, hiC = 0, ptsList = [];
+      var freq = [0, 0, 0, 0, 0];
       scored.forEach(function (x) {
         var pts = (x.res.pointsByItem && x.res.pointsByItem[it.n] != null) ? x.res.pointsByItem[it.n] : 0;
         sumP += pts;
+        ptsList.push(pts);
+        if (pts >= 0 && pts <= 4) freq[pts]++;
         if (pts >= 3) hiC++;
       });
-      return { n: it.n, text: it.text, domain: gDomByItem[it.n] || "", meanPts: Number((sumP / n).toFixed(2)), unfavPct: Number(((hiC / n) * 100).toFixed(1)) };
-    }).sort(function (a, b) { return b.meanPts - a.meanPts || b.unfavPct - a.unfavPct; }).slice(0, 8);
+      var meanP = sumP / n;
+      var sdP = n > 1 ? Math.sqrt(ptsList.reduce(function (a, v) { return a + Math.pow(v - meanP, 2); }, 0) / (n - 1)) : 0;
+      return {
+        n: it.n, text: it.text, domain: gDomByItem[it.n] || "",
+        meanPts: Number(meanP.toFixed(2)), sdPts: Number(sdP.toFixed(2)),
+        unfavPct: Number(((hiC / n) * 100).toFixed(1)),
+        freqPct: freq.map(function (c) { return Number(((c / n) * 100).toFixed(1)); })
+      };
+    });
+    var topItems = itemStats.slice().sort(function (a, b) { return b.meanPts - a.meanPts || b.unfavPct - a.unfavPct; }).slice(0, 8);
+
+    // Sample Reliability (Cronbach alpha on core non-filter items)
+    var coreCount = guide === "g2" ? 40 : 64;
+    var mat = scored.map(function (x) {
+      var v = [];
+      for (var k = 1; k <= coreCount; k++) v.push((x.res.pointsByItem && x.res.pointsByItem[k]) || 0);
+      return v;
+    });
+    var alphaVal = computeCronbachAlpha(mat);
+    var sociodemSummary = summarizeSociodem(scored, kMin, function (x) { return x.res.cFinal; });
 
     return {
       guide: guide,
@@ -1079,9 +1275,21 @@
       distribution: dist,
       categories: categories,
       domains: domains,
+      dimensions: dimensions,
+      itemStats: itemStats,
       topItems: topItems,
-      areas: areas
+      areas: areas,
+      suppressedAreaKeys: suppressedAreaKeys,
+      areaDomainMatrix: areaDomainMatrix,
+      sociodemSummary: sociodemSummary,
+      reliability: alphaVal != null ? { cronbachAlpha: alphaVal, coreItems: coreCount, n: n } : null
     };
+  }
+
+  function maskRawArea(areaName, suppressedAreaKeys) {
+    if (!suppressedAreaKeys) return normalizeAreaKey(areaName).label;
+    var ak = normalizeAreaKey(areaName);
+    return suppressedAreaKeys[ak.key] ? "Otras áreas (protegido k<5)" : ak.label;
   }
 
   // Official STPS PEC Capítulo 10 Tabla 1 (worker interviews during inspection)
@@ -1125,7 +1333,7 @@
   }
 
   return {
-    version: "1.1.0",
+    version: "2.0.0",
     source: "NOM-035-STPS-2018 (DOF, 23 de octubre de 2018)",
     LIKERT: LIKERT,
     LEVELS: LEVELS,
@@ -1137,6 +1345,8 @@
     GUIA3_ITEMS: GUIA3_ITEMS,
     G2_SPEC: G2_SPEC,
     G3_SPEC: G3_SPEC,
+    normalizeAreaKey: normalizeAreaKey,
+    maskRawArea: maskRawArea,
     calcSampleSize: calcSampleSize,
     calcPecInterviews: calcPecInterviews,
     decodeCompactRow: decodeCompactRow,

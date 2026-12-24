@@ -8,8 +8,8 @@
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://api.somosbivec.com" crossorigin>
-  <script src="../shared/bivec-paywall.js?v=20261224v173" defer></script>
-  <script src="../shared/bivec-consent-legal.js?v=20261224v173"></script>
+  <script src="../shared/bivec-paywall.js?v=20261224v180" defer></script>
+  <script src="../shared/bivec-consent-legal.js?v=20261224v180"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
@@ -378,9 +378,9 @@
     <div class="auth-brand">BIVEC <span>Open Lab</span></div>
     <p class="auth-sub" style="margin-bottom:0.7rem;">Crea enlaces anónimos y guarda tus evaluaciones desde cualquier dispositivo.</p>
     <div style="display:flex;flex-wrap:wrap;gap:0.35rem 0.65rem;margin-bottom:1rem;padding:0.55rem 0.72rem;background:#F8FAFC;border:1px solid var(--line);border-radius:9px;font-size:0.75rem;color:#334155;line-height:1.4;">
-      <span>✓ <strong>Gratis</strong> hasta 200 respuestas</span>
+      <span>✓ <strong>Tests generales gratis</strong> hasta 200 resp.</span>
       <span>✓ <strong>Excel</strong> listo para SPSS</span>
-      <span>✓ <strong>Informes</strong> PDF y Word</span>
+      <span>✓ <strong>Suites MX/EC</strong> gratis microempresas · $29 empresas</span>
     </div>
 
     <div id="authTabsBox" class="auth-tabs">
@@ -687,6 +687,11 @@
             <button type="button" class="seg-opt" data-v="clinica" onclick="pickSeg('evPurposeGrid','evPurpose',this)">Clínica</button>
             <button type="button" class="seg-opt" data-v="general" onclick="pickSeg('evPurposeGrid','evPurpose',this)">Otro</button>
           </div>
+        </div>
+        <div id="evAreasWrap" class="field" style="display:none;margin-bottom:0.7rem;">
+          <label for="evAreasList">Áreas o departamentos del centro (separados por coma, opcional)</label>
+          <input id="evAreasList" type="text" maxlength="320" placeholder="Ej. Administración, Operaciones, Ventas, Logística">
+          <div style="font-size:0.73rem;color:var(--muted);margin-top:0.25rem;line-height:1.38;">Evita errores de escritura al responder: los trabajadores elegirán su área de una lista cerrada (protege el mapa de calor n &ge; 5).</div>
         </div>
         <p id="evGrpCapNote" style="margin:0 0 0.65rem;font-size:0.78rem;color:var(--muted);line-height:1.45;">Gratis: 1 a 200 personas · <button type="button" onclick="openAppPaywall('pre_create_cap')" style="border:none;background:none;padding:0;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;">¿Hasta 500 o 2.000?</button></p>
       </div>
@@ -1557,7 +1562,7 @@ async function logout() {
 (function captureBootParams() {
   try {
     const sp = new URLSearchParams(location.search);
-    if (sp.get("mode") === "register" && !getToken()) setAuthMode("register");
+    if ((sp.get("mode") === "register" || sp.get("inst") === "nom035" || sp.get("inst") === "mdt58") && !getToken()) setAuthMode("register");
     const qView = (sp.get("view") || "").trim().toLowerCase();
     const qInst = (sp.get("inst") || "").trim().toLowerCase();
     if (qView === "grupos" || qView === "grupo" || qView === "one" || qInst) {
@@ -2782,12 +2787,23 @@ function syncEvalInstrument() {
   }
   const hid = document.getElementById("evInstrument");
   if (hid) hid.value = finalId;
+  // Legal Option B Guard: Disable '1 Persona' in /app/ for NOM-035 G2/G3 and Ecuador MDT-58 (keep 1 Persona ONLY for Guía I ATS and universal tests)
+  const isGroupOnlyReg = (fam === "mdt58") || (fam === "nom035" && finalId !== "nom035-g1-mx-1.0");
+  const tabOneBtn = document.getElementById("evTabOne");
+  if (tabOneBtn) {
+    tabOneBtn.style.display = isGroupOnlyReg ? "none" : "";
+    if (isGroupOnlyReg && evalTab === "one" && typeof setEvalTab === "function") setEvalTab("group");
+  }
+  const areasWrap = document.getElementById("evAreasWrap");
+  if (areasWrap) {
+    areasWrap.style.display = ((fam === "nom035" || fam === "mdt58") && evalTab === "group") ? "block" : "none";
+  }
   const capNote = document.getElementById("evGrpCapNote");
   if (capNote) {
     if (fam === "nom035") {
-      capNote.innerHTML = '<strong>Microempresa (1–15 trab.):</strong> todo gratis ($0). <strong>Empresas (16–500 trab.):</strong> recolecta gratis y desbloquea Word Numeral 7.7 + Excel al terminar con 1 pago único de <strong>$29 USD (~$580 MXN)</strong>. <button type="button" onclick="openAppPaywall(\'nom035_b2b\')" style="border:none;background:none;padding:0;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;">Cómo funciona →</button>';
+      capNote.innerHTML = '<strong>Microempresa (1–15 trab.):</strong> 1 estudio piloto gratis ($0) · Guía I ATS siempre gratis. <strong>Empresas (16–200 gratis recolectar; hasta 500 con Pase):</strong> desbloquea Carpeta NOM-035 (.zip) por <strong>$29 USD (~$580 MXN)</strong> pago único. <button type="button" onclick="openAppPaywall(\'nom035_b2b\')" style="border:none;background:none;padding:0;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;">Ver qué incluye →</button>';
     } else if (fam === "mdt58") {
-      capNote.innerHTML = '<strong>Microempresa (1–15 trab.):</strong> todo gratis ($0). <strong>Empresas (16–500 trab.):</strong> recolecta gratis y desbloquea Informe Técnico + Plan SUT + Excel al terminar con 1 pago único de <strong>$29 USD</strong>. <button type="button" onclick="openAppPaywall(\'mdt58_b2b\')" style="border:none;background:none;padding:0;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;">Cómo funciona →</button>';
+      capNote.innerHTML = '<strong>Microempresa (1–9 trab. · MDT-2025-186):</strong> 1 estudio piloto gratis ($0). <strong>Empresas (10–200 gratis recolectar; hasta 500 con Pase):</strong> desbloquea Carpeta SUT 2026 (.zip) por <strong>$29 USD</strong> pago único. <button type="button" onclick="openAppPaywall(\'mdt58_b2b\')" style="border:none;background:none;padding:0;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;">Ver qué incluye →</button>';
     } else {
       capNote.innerHTML = 'Gratis: 1 a 200 personas · <button type="button" onclick="openAppPaywall(\'pre_create_cap\')" style="border:none;background:none;padding:0;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;">¿Hasta 500 o 2.000?</button>';
     }
@@ -2965,9 +2981,10 @@ async function createSuiteStudy() {
         await api(`/api/studies/${encodeURIComponent(createdData.code)}`, { method: "PATCH", body: JSON.stringify({ is_open: true }) }).catch(() => {});
       }
     } else {
+      const areasRaw = (document.getElementById("evAreasList")?.value || "").split(",").map(s => s.trim()).filter(Boolean).slice(0, 30);
       const payload = evalTab === "one"
         ? { code: `IND-${raw.replace(/\s+/g,"-")}`, title: `Evaluación ${raw}`, institution, purpose: "clinica", show_results: false, project_id, instrument_id: stage1Inst, jurisdiction: baseJurisdiction }
-        : { code: raw, title: raw, institution, purpose: basePurpose, show_results: baseShowRes, project_id, instrument_id: stage1Inst, jurisdiction: baseJurisdiction, ceish_ref: baseCeishRef, ethics_contact: baseEthicsContact };
+        : { code: raw, title: raw, institution, purpose: basePurpose, show_results: baseShowRes, project_id, instrument_id: stage1Inst, jurisdiction: baseJurisdiction, ceish_ref: baseCeishRef, ethics_contact: baseEthicsContact, ...(areasRaw.length ? { areas_list: areasRaw } : {}) };
       createdData = await api("/api/studies", { method: "POST", body: JSON.stringify(payload) });
     }
 

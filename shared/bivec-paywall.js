@@ -213,15 +213,15 @@
       if (c.trigger === "nom035_b2b") {
         return {
           badge: "Suite NOM-035 México · Pago único",
-          title: "Paquete Oficial Numeral 7.7 (NOM-035-STPS-2018)",
+          title: "Carpeta Oficial NOM-035-STPS-2018 (Numeral 7.7)",
           price: "$29 USD (~$580 MXN aprox.)",
           term: "pago único · sin suscripción · hasta 500 trabajadores",
-          cta: "Activar Pase de Estudio ($29 USD)",
+          cta: "Desbloquear Carpeta NOM-035 ($29 USD)",
           bullets: [
-            "Desbloquea el Informe Oficial Numeral 7.7 editable en Word (.docx) con gráficos 300 DPI embebidos",
-            "Incluye Programa de Intervención (Numerales 8.4 y 8.5), desglose por áreas (n ≥ 5 + anti-sustracción) y Excel crudo SPSS",
-            "Constancia criptográfica de trabajo de campo anónimo (/v/ · ECDSA P-256 + OpenTimestamps)",
-            "Recibo internacional automático (ideal para consultores y RH; verifica con contabilidad si exigen CFDI 4.0)"
+            "Carpeta Completa (.zip): Informe Maestro Numeral 7.7 en Word (.docx, 20–30 págs.) con Índice, 25 Dimensiones, Mapa de Calor Área × Dominio y Gantt 12 meses",
+            "Excel operativo (.xlsx) con matriz SPSS blindada (n ≥ 5) + Resumen Ejecutivo Gerencial PDF A4 + Acta de Difusión Numeral 7.8",
+            "Constancia criptográfica de campo anónimo (/v/ · ECDSA P-256 + OpenTimestamps) y logotipo propio sin marca BIVEC",
+            "Recibo fiscal internacional (Paddle.com): agrega tu RFC y Razón Social al pagar (deducible bajo Regla 2.7.1.16 RMF, como Canva o Zoom)"
           ],
           switchLabel: "¿Evalúas varias empresas o centros al año? Ver BIVEC Pro ($149 USD/año)",
           switchTo: "pro_annual"
@@ -230,15 +230,15 @@
       if (c.trigger === "mdt58_b2b") {
         return {
           badge: "Suite Ecuador SUT 2026 · Pago único",
-          title: "Paquete Oficial MDT-58 + Plan Anual SUT (Ecuador)",
+          title: "Carpeta Oficial SUT 2026 (MDT-58 + Plan Anual)",
           price: "$29 USD",
           term: "pago único · USD directo · sin suscripción · hasta 500 trabajadores",
-          cta: "Activar Pase de Estudio ($29 USD)",
+          cta: "Desbloquear Carpeta SUT 2026 ($29 USD)",
           bullets: [
-            "Desbloquea el Informe Técnico MDT-58 editable (.docx) con gráficos 300 DPI, 5 firmas SUT y alertas PEDVAL (MDT-2025-102/186)",
-            "Incluye Programa de Prevención y Plan Anual SUT en 3 niveles (Anexo 3 MDT-2024-196) + mapa IPER (n ≥ 5 LOPDP)",
-            "Excel completo con matriz cruda SPSS + Constancia criptográfica de campo (/v/)",
-            "Actualizado a D.E. 255, MDT-2024-196, MDT-2025-102/186 y Reglamento SISAT MSP 00004-2026"
+            "Carpeta SUT Completa (.zip): 1 Documento Maestro Word (.docx, 20–32 págs.) con Informe Técnico + Programa 3 Niveles + 1 solo bloque de 5 firmas",
+            "Mapa de Calor Área × Dimensión (IPER D.E. 255), alertas PEDVAL (MDT-2025-102/186), perfil sociodemográfico y cronograma mensual Mes 1–12",
+            "Excel operativo SUT (.xlsx) listo para copiar indicadores de Ejecución/Cobertura en sut.trabajo.gob.ec + PDF Gerencial A4 + Constancia /v/",
+            "Actualizado a D.E. 255, MDT-2024-196, MDT-2025-102/186, Sentencia CC 99-22-IN/26, SISAT 00004-2026 y LOPDP (Res. SPDP 2026)"
           ],
           switchLabel: "¿Eres Técnico SST o Médico Ocupacional con varios clientes? Ver BIVEC Pro ($149 USD/año)",
           switchTo: "pro_annual"
@@ -789,7 +789,7 @@
   function open(opts) {
     const o = opts || {};
     const trigger = o.trigger || "account_plan";
-    const studyTriggers = new Set(["study_pass", "study_zip", "study_cap", "battery_chain", "pre_create_cap", "report_logo", "b2b_burnout_docx", "voc_school_zip"]);
+    const studyTriggers = new Set(["study_pass", "study_zip", "study_cap", "battery_chain", "pre_create_cap", "report_logo", "b2b_burnout_docx", "voc_school_zip", "nom035_b2b", "mdt58_b2b"]);
     const defaultPlan = (o.preferredPlan === "study_pass" || o.preferredPlan === "pro_annual")
       ? o.preferredPlan
       : (studyTriggers.has(trigger) ? "study_pass" : "pro_annual");
