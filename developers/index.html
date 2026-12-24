@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Desarrolladores, API REST, Remote MCP y Python SDK | BIVEC Open Lab</title>
+  <meta name="description" content="Puerta técnica de BIVEC Open Lab para desarrolladores, investigadores cuantitativos y agentes de IA: API REST OpenAPI 3.1, Remote MCP Streamable HTTP, paquete PyPI bivec-psychometrics, HL7 FHIR R4 / LOINC, scripts R/Python y datasets Croissant 1.0." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://somosbivec.com/developers/" />
+  <link rel="alternate" hreflang="es" href="https://somosbivec.com/developers/" />
+  <link rel="alternate" hreflang="en" href="https://somosbivec.com/en/" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Desarrolladores, API REST, Remote MCP y Python SDK de BIVEC Open Lab",
+    "url": "https://somosbivec.com/developers/",
+    "inLanguage": "es",
+    "dateModified": "2026-12-23",
+    "author": {
+      "@type": "Person",
+      "name": "Jaime Alexander Imbaquingo Castro",
+      "sameAs": "https://orcid.org/0009-0001-3526-946X"
+    },
+    "about": ["OpenAPI 3.1", "Model Context Protocol", "HL7 FHIR R4", "LOINC", "Python PyPI", "Spanish Psychometrics"]
+  }
+  </script>
+  <style>
+    :root { --bg:#fff; --subtle:#F8FAFC; --ink:#0F172A; --muted:#475569; --line:#E2E8F0; --brand:#142B47; --ok:#0F766E; --font-sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+    *, *::before, *::after { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-sans); line-height:1.62; -webkit-font-smoothing:antialiased; }
+    a { color:inherit; text-decoration:none; }
+    main { max-width:980px; margin:0 auto; padding:3rem 1.25rem 4.5rem; }
+    .eyebrow { display:inline-flex; align-items:center; gap:.45rem; font-size:.78rem; font-weight:600; color:var(--ok); background:#F0FDFA; border:1px solid #99F6E4; padding:.26rem .75rem; border-radius:999px; margin-bottom:.9rem; }
+    h1 { font-size:clamp(1.85rem,3.6vw,2.45rem); letter-spacing:-.03em; line-height:1.12; margin:0 0 .7rem; }
+    .lead { font-size:1rem; color:var(--muted); max-width:68ch; margin:0 0 1.6rem; }
+    .grid-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.1rem; margin:1.4rem 0; }
+    .card { border:1px solid var(--line); border-radius:14px; padding:1.35rem 1.45rem; background:#fff; }
+    .card h2 { margin:0 0 .5rem; font-size:1.05rem; letter-spacing:-.015em; }
+    .card p, .card li { font-size:.89rem; color:var(--muted); }
+    .card ul { margin:.45rem 0 0; padding-left:1.15rem; }
+    .card li + li { margin-top:.32rem; }
+    .card a.u { color:var(--brand); font-weight:600; text-decoration:underline; text-underline-offset:2px; }
+    pre { background:#0F172A; color:#E2E8F0; padding:1rem 1.1rem; border-radius:10px; overflow-x:auto; font-size:.82rem; line-height:1.55; margin:.75rem 0; }
+    code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.86em; }
+    .btn-row { display:flex; flex-wrap:wrap; gap:.55rem; margin-top:.95rem; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:38px; padding:0 .95rem; border-radius:9px; font-size:.84rem; font-weight:600; background:var(--brand); color:#fff; border:1px solid var(--brand); }
+    .btn-soft { background:var(--subtle); color:var(--brand); border-color:var(--line); }
+    .tbl-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:12px; margin:1.1rem 0; }
+    table { width:100%; border-collapse:collapse; font-size:.86rem; }
+    th, td { text-align:left; padding:.7rem .85rem; border-bottom:1px solid var(--line); }
+    th { background:var(--subtle); color:var(--brand); font-weight:700; }
+    @media (max-width:760px) { .grid-2 { grid-template-columns:1fr; } main { padding:2.1rem 1rem 3.5rem; } }
+  </style>
+  <!-- BIVEC:CHROME:START -->
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v14" />
+  <script src="/shared/bivec-chrome.js?v=20261223v14" defer></script>
+  <!-- BIVEC:CHROME:END -->
+</head>
+<body>
+<!-- BIVEC:HEADER:START -->
+<header id="siteHeader" class="bvc-hdr">
+  <div class="bvc-hdr-in">
+    <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio">
+      <span class="bvc-brand-p">BIVEC</span>
+      <span class="bvc-brand-a">Open Lab</span>
+    </a>
+
+    <nav class="bvc-nav" aria-label="Navegación principal">
+      <div class="bvc-nav-item" data-dd="tests">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTests">Tests <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdTests" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Tests validados">
+          <a class="bvc-dd-a" href="/evaluacion/"><strong>Ver los 4 tests gratis</strong><span>Comparativa, modalidades y manuales</span></a>
+          <a class="bvc-dd-a" href="/big-five/"><strong>Big Five (Personalidad)</strong><span>120 preguntas · 30 facetas · IPIP-NEO-120</span></a>
+          <a class="bvc-dd-a" href="/phq-gad/"><strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong><span>Tamizaje clínico · 16 preguntas · baremos</span></a>
+          <a class="bvc-dd-a" href="/orientacion-vocacional/"><strong>Orientación Vocacional (Holland)</strong><span>30 actividades · carreras y salarios</span></a>
+          <a class="bvc-dd-a" href="/burnout-laboral/"><strong>Burnout Laboral (CBI-19)</strong><span>Desgaste personal, laboral y con clientes</span></a>
+        </div>
+      </div>
+
+      <div class="bvc-nav-item" data-dd="herramientas">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTools">Calculadoras <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdTools" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Calculadoras estadísticas APA 7">
+          <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega (ω)</strong><span>Fiabilidad Likert + tabla Word APA 7</span></a>
+          <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken (juicio de expertos)</strong><span>Validez de contenido con IC 95 %</span></a>
+          <a class="bvc-dd-a" href="/herramientas/correlacion-spearman-apa7/"><strong>Correlación Spearman y Pearson</strong><span>Tabla APA 7 lista para tesis</span></a>
+          <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk y K-S)</strong><span>Decide prueba paramétrica o no paramétrica</span></a>
+          <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado (22 países)</strong><span>Plantilla editable en Word (.docx)</span></a>
+          <a class="bvc-dd-a" href="/herramientas/" style="border-top:1px solid #E2E8F0;margin-top:0.25rem;padding-top:0.55rem;"><strong>Ver las 17 calculadoras gratis →</strong><span>Muestra, KR-20, Mann-Whitney, Chi², baremos y RCI</span></a>
+        </div>
+      </div>
+
+      <a class="bvc-nav-link" href="/tesis/">Para tesis</a>
+      <a class="bvc-nav-link" href="/instituciones/#planes">Planes</a>
+
+      <div class="bvc-nav-item" data-dd="comunidad">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdComm">Más <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdComm" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Recursos y transparencia">
+          <a class="bvc-dd-a" href="/colaborar/"><strong>Auditar mi Excel y colaborar</strong><span>Valida tu base en el navegador</span></a>
+          <a class="bvc-dd-a" href="/v/"><strong>Verificar constancia (QR)</strong><span>Comprueba códigos y sellos de estudio</span></a>
+          <a class="bvc-dd-a" href="/nosotros/"><strong>Acerca del proyecto y ética</strong><span>Autoría, fuentes primarias y revisión abierta</span></a>
+          <a class="bvc-dd-a" href="/privacidad/"><strong>Privacidad y anonimato</strong><span>Sin nombres ni correos en los tests</span></a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="bvc-actions">
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow">Iniciar sesión</a>
+      <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="bvcMobDrawer">
+        <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
+  <nav class="bvc-mob-list" aria-label="Navegación móvil"></nav>
+</div>
+<div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
+<!-- BIVEC:HEADER:END -->
+
+<main>
+  <span class="eyebrow">Puerta técnica · Desarrolladores, investigadores cuantitativos y agentes de IA</span>
+  <h1>API REST, Remote MCP, Python SDK y Datasets Abiertos</h1>
+  <p class="lead">Toda la capa de programación, interoperabilidad clínica (<strong>HL7 FHIR R4 / LOINC</strong>), paquetes reproducibles y especificación para agentes de IA de BIVEC Open Lab, separada de la interfaz para psicólogos y estudiantes.</p>
+
+  <div class="grid-2">
+    <section class="card">
+      <h2>1. Paquete Python (PyPI) y Registro Oficial MCP</h2>
+      <p>Motor determinista sin dependencias en tiempo de ejecución con paridad <code>0,0000</code> (28/28 Golden Vectors PHQ/GAD, 30/30 CBI-19, Big Five BF-ES y Holland O*NET® Mini-IP).</p>
+      <pre><code>pip install bivec-psychometrics</code></pre>
+      <ul>
+        <li>PyPI oficial: <a class="u" href="https://pypi.org/project/bivec-psychometrics/" target="_blank" rel="noopener noreferrer">pypi.org/project/bivec-psychometrics ↗</a></li>
+        <li>Registro Oficial MCP: <a class="u" href="https://registry.modelcontextprotocol.io/v0.1/servers?search=bivec" target="_blank" rel="noopener noreferrer">io.github.bivecglobal/bivec-psychometrics ↗</a></li>
+        <li>Código fuente (MIT): <a class="u" href="https://github.com/bivecglobal/bivec-psychometrics" target="_blank" rel="noopener noreferrer">github.com/bivecglobal/bivec-psychometrics ↗</a></li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>2. API REST OpenAPI 3.1 y Remote MCP (Streamable HTTP)</h2>
+      <p>Calificación sin datos personales identificables (0 PII), baremos empíricos en español (<code>N = 275.908</code>), RCI longitudinal IRT-EAP y bundles HL7 FHIR R4 / LOINC.</p>
+      <pre><code># Remote MCP Streamable HTTP (8 tools, 4 resources)
+https://api.somosbivec.com/mcp
+
+# OpenAPI 3.1 + Server Card SEP-2127
+https://api.somosbivec.com/openapi.json
+https://api.somosbivec.com/.well-known/mcp/server-card.json</code></pre>
+      <div class="btn-row">
+        <a class="btn" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">Abrir API Playground ↗</a>
+        <a class="btn btn-soft" href="/en/">English Docs (EN) →</a>
+      </div>
+    </section>
+  </div>
+
+  <section class="card" style="margin-bottom:1.1rem;">
+    <h2>3. Manifiestos para agentes IA, datasets Croissant 1.0 y automatización</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Recurso técnico</th><th>Estándar / formato</th><th>Acceso directo</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Índice para LLMs</strong></td><td><code>llms.txt</code> y <code>llms-full.txt</code></td><td><a class="u" href="/llms.txt">/llms.txt</a> · <a class="u" href="/llms-full.txt">/llms-full.txt</a></td></tr>
+          <tr><td><strong>Catálogos JSON-LD / JSON</strong></td><td>CORS abierto (<code>*</code>)</td><td><a class="u" href="/instruments.json">/instruments.json</a> · <a class="u" href="/catalog.json">/catalog.json</a> · <a class="u" href="/tools.json">/tools.json</a></td></tr>
+          <tr><td><strong>Datasets abiertos + Croissant 1.0</strong></td><td>CSV + JSON-LD + Hugging Face</td><td><a class="u" href="/en/datasets/">/en/datasets/</a> · <a class="u" href="https://huggingface.co/bivec-open-lab" target="_blank" rel="noopener noreferrer">Hugging Face ↗</a></td></tr>
+          <tr><td><strong>Meta-análisis REGEMA CBI-19</strong></td><td>PRISMA 2020 · CSV + R <code>metafor</code></td><td><a class="u" href="/burnout-laboral/meta-analisis-regema/">/burnout-laboral/meta-analisis-regema/</a></td></tr>
+          <tr><td><strong>Scripts R, Python, SPSS y n8n/Make</strong></td><td><code>lavaan</code> WLSMV · flujos webhook</td><td><a class="u" href="/test-big-five-es/recursos">Big Five</a> · <a class="u" href="/test-phq-gad-es/recursos">PHQ/GAD</a> · <a class="u" href="/test-orientacion-vocacional/recursos">Vocacional</a> · <a class="u" href="/test-burnout-cbi/recursos">CBI-19</a></td></tr>
+          <tr><td><strong>Verificación criptográfica y preservación</strong></td><td>ECDSA P-256 · Zenodo · Figshare</td><td><a class="u" href="/permanencia/">/permanencia/</a> · <a class="u" href="/v/">/v/</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin:0;font-size:.84rem;"><strong>Nota de licencias en API:</strong> los salarios de Chile (MINEDUC SIES / MiFuturo.cl, licencia <code>CC BY-NC</code>) están desactivados por defecto en <code>POST /v1/career-match</code> (<code>include_noncommercial=false</code>) para proteger integraciones comerciales. Los ítems O*NET® Mini-IP se usan bajo <a class="u" href="https://www.onetcenter.org/license_tools.html" target="_blank" rel="noopener noreferrer">O*NET Tools Developer License ↗</a>.</p>
+  </section>
+</main>
+
+<!-- BIVEC:FOOTER:START -->
+<footer class="bvc-ftr">
+  <div class="bvc-ftr-in">
+    <div class="bvc-ftr-grid">
+      <div class="bvc-ftr-about">
+        <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio">
+          <span class="bvc-brand-p">BIVEC</span>
+          <span class="bvc-brand-a">Open Lab</span>
+        </a>
+        <p>Proyecto independiente de psicometría abierta y gratuita en español, basado en instrumentos de dominio público y revisión por pares internacional.</p>
+        <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <h4>Tests validados</h4>
+        <a href="/evaluacion/">Catálogo de 4 tests</a>
+        <a href="/big-five/">Big Five (IPIP-NEO-120)</a>
+        <a href="/phq-gad/">PHQ-9 y GAD-7</a>
+        <a href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
+        <a href="/burnout-laboral/">Burnout Laboral (CBI-19)</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <h4>Tesis y herramientas</h4>
+        <a href="/tesis/">Guía y matriz para tesis</a>
+        <a href="/herramientas/">17 calculadoras APA 7</a>
+        <a href="/instituciones/#planes">Planes y capacidades</a>
+        <a href="/colaborar/">Auditar mi Excel</a>
+        <a href="/app/" rel="nofollow">Mi cuenta</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <h4>Proyecto y ética</h4>
+        <a href="/nosotros/">Acerca del proyecto</a>
+        <a href="/impacto/">Transparencia y estado</a>
+        <a href="/privacidad/">Privacidad y anonimato</a>
+        <a href="/terminos/">Términos y reembolsos</a>
+        <a href="/v/">Verificar constancia (QR)</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <h4>Desarrolladores e IA</h4>
+        <a href="/developers/">Portal API, MCP y PyPI</a>
+        <a href="/en/datasets/">Datasets abiertos (EN)</a>
+        <a href="/llms.txt">Índice técnico (llms.txt)</a>
+        <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer">GitHub (código MIT) ↗</a>
+        <a href="https://huggingface.co/bivec-open-lab" target="_blank" rel="noopener noreferrer">Hugging Face / Zenodo ↗</a>
+      </div>
+    </div>
+    <div class="bvc-ftr-bot">
+      <span>© 2026 BIVEC Open Lab · Proyecto independiente de ciencia abierta</span>
+      <span>Anónimo por diseño · Fuentes primarias citadas · Licencias abiertas CC BY / MIT</span>
+    </div>
+  </div>
+</footer>
+<!-- BIVEC:FOOTER:END -->
+</body>
+</html>

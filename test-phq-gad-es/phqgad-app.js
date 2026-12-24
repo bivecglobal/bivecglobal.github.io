@@ -998,6 +998,9 @@ async function finalizeAndShowReport() {
       if (STATE.applyHere && !hasNextBat && hasSessRec && rRetry) {
         rRetry.style.display = "block";
         rRetry.innerHTML = `<div style="margin-top:0.4rem;padding-top:0.75rem;border-top:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;"><span style="font-size:0.78rem;color:var(--muted);">Modo consultorio</span><a class="btn btn-soft btn-sm" href="${cleanBasePath()}?panel=${encodeURIComponent(STATE.studyCode)}">Abrir informe (solo evaluador) →</a></div>`;
+      } else if (!STATE.applyHere && !hasNextBat && cc && cc.style.display === "none" && /^(investigaci|tesis|educaci|academ|docenc)/i.test(String((STATE.studyMeta && STATE.studyMeta.purpose) || "")) && rRetry) {
+        rRetry.style.display = "block";
+        rRetry.innerHTML = `<p style="margin:0.85rem 0 0;padding-top:0.75rem;border-top:1px solid var(--line);font-size:0.78rem;color:var(--muted);text-align:center;">¿Harás tu tesis pronto? Aplica tests validados gratis y baja tablas Word APA 7 en <a href="../tesis/" style="color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:2px;">somosbivec.com/tesis →</a></p>`;
       }
     }
   } else {

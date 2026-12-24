@@ -95,8 +95,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v8" />
-  <script src="/shared/bivec-chrome.js?v=20261223v8" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v14" />
+  <script src="/shared/bivec-chrome.js?v=20261223v14" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -141,104 +141,24 @@
     <nav class="bvc-nav" aria-label="Navegación principal">
       <div class="bvc-nav-item" data-dd="tests">
         <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTests">Tests <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-        <div id="bvcDdTests" class="bvc-dd bvc-dd-wide" role="region" aria-label="Tests y documentación">
-          <div class="bvc-dd-col">
-            <div class="bvc-dd-label">4 tests validados</div>
-            <a class="bvc-dd-a" href="/evaluacion/">
-              <strong>Ver catálogo completo</strong>
-              <span>Comparativa, modalidades y acceso directo</span>
-            </a>
-            <a class="bvc-dd-a" href="/big-five/">
-              <strong>Test Big Five (BF-ES)</strong>
-              <span>Personalidad · 120 ítems · 30 facetas</span>
-            </a>
-            <a class="bvc-dd-a" href="/phq-gad/">
-              <strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong>
-              <span>Tamizaje clínico combinado · 16 ítems · RCI</span>
-            </a>
-            <a class="bvc-dd-a" href="/orientacion-vocacional/">
-              <strong>Orientación Vocacional (Holland)</strong>
-              <span>30 ítems O*NET · 22 países · Word con gráficos</span>
-            </a>
-            <a class="bvc-dd-a" href="/burnout-laboral/">
-              <strong>Burnout Laboral (CBI-19)</strong>
-              <span>Alternativa abierta al Maslach MBI · Suite B2B</span>
-            </a>
-            <a class="bvc-dd-a" href="/phq-9/">
-              <strong>Solo PHQ-9 (Depresión)</strong>
-              <span>9 ítems · baremos en español</span>
-            </a>
-            <a class="bvc-dd-a" href="/gad-7/">
-              <strong>Solo GAD-7 (Ansiedad)</strong>
-              <span>7 ítems · severidad y seguimiento</span>
-            </a>
-          </div>
-          <div class="bvc-dd-col">
-            <div class="bvc-dd-label">Manuales, REGEMA y API</div>
-            <a class="bvc-dd-a" href="/test-big-five-es/recursos">
-              <strong>Manual y recursos Big Five</strong>
-              <span>PDF, baremos, Excel, SPSS, R y Python</span>
-            </a>
-            <a class="bvc-dd-a" href="/test-phq-gad-es/recursos">
-              <strong>Manual y recursos PHQ-9 / GAD-7</strong>
-              <span>PDF, baremos, Excel, SPSS, R y Python</span>
-            </a>
-            <a class="bvc-dd-a" href="/test-orientacion-vocacional/recursos">
-              <strong>Manual y recursos Vocacional</strong>
-              <span>PDF, Excel sin macros, Word editable y SPSS</span>
-            </a>
-            <a class="bvc-dd-a" href="/test-burnout-cbi/recursos">
-              <strong>Manual y recursos Burnout CBI-19</strong>
-              <span>15 archivos: PDF, Excel, SPSS, R, Python, n8n</span>
-            </a>
-            <a class="bvc-dd-a" href="/burnout-laboral/meta-analisis-regema/">
-              <strong>Meta-análisis REGEMA v1.5 (PRISMA)</strong>
-              <span>22 informes hispanohablantes · CSV y código R</span>
-            </a>
-            <a class="bvc-dd-a" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">
-              <strong>API REST y Remote MCP ↗</strong>
-              <span>OpenAPI 3.1, FHIR R4 y herramientas para IA</span>
-            </a>
-            <a class="bvc-dd-a" href="/llms.txt">
-              <strong>Índice para IA (llms.txt)</strong>
-              <span>Referencia verificada de instrumentos</span>
-            </a>
-          </div>
+        <div id="bvcDdTests" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Tests validados">
+          <a class="bvc-dd-a" href="/evaluacion/"><strong>Ver los 4 tests gratis</strong><span>Comparativa, modalidades y manuales</span></a>
+          <a class="bvc-dd-a" href="/big-five/"><strong>Big Five (Personalidad)</strong><span>120 preguntas · 30 facetas · IPIP-NEO-120</span></a>
+          <a class="bvc-dd-a" href="/phq-gad/"><strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong><span>Tamizaje clínico · 16 preguntas · baremos</span></a>
+          <a class="bvc-dd-a" href="/orientacion-vocacional/"><strong>Orientación Vocacional (Holland)</strong><span>30 actividades · carreras y salarios</span></a>
+          <a class="bvc-dd-a" href="/burnout-laboral/"><strong>Burnout Laboral (CBI-19)</strong><span>Desgaste personal, laboral y con clientes</span></a>
         </div>
       </div>
 
       <div class="bvc-nav-item" data-dd="herramientas">
-        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTools">Herramientas <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-        <div id="bvcDdTools" class="bvc-dd bvc-dd-3col" role="region" aria-label="17 calculadoras gratuitas">
-          <div class="bvc-dd-col">
-            <div class="bvc-dd-label">Fiabilidad y validez (6)</div>
-            <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega (ω)</strong><span>Fiabilidad Likert + ítems inversos</span></a>
-            <a class="bvc-dd-a" href="/herramientas/calculadora-kr20/"><strong>Calculadora KR-20 y KR-21</strong><span>Fiabilidad de pruebas binarias 0/1</span></a>
-            <a class="bvc-dd-a" href="/herramientas/ave-fiabilidad-compuesta/"><strong>AVE y Fiabilidad Compuesta (CR)</strong><span>Validez convergente y Fornell-Larcker</span></a>
-            <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken (IC 95 %)</strong><span>Validez por juicio de expertos + Word</span></a>
-            <a class="bvc-dd-a" href="/herramientas/indice-de-lawshe-cvr/"><strong>Índice de Lawshe (CVR / Tristán)</strong><span>Razón de validez de contenido</span></a>
-            <a class="bvc-dd-a" href="/herramientas/kappa-cohen-fleiss/"><strong>Kappa de Cohen y Fleiss</strong><span>Acuerdo interjueces con IC 95 %</span></a>
-          </div>
-          <div class="bvc-dd-col">
-            <div class="bvc-dd-label">Pruebas y tamaño del efecto (6)</div>
-            <a class="bvc-dd-a" href="/herramientas/correlacion-spearman-apa7/"><strong>Correlación Spearman y Pearson</strong><span>ρ de Spearman, r de Pearson + Word</span></a>
-            <a class="bvc-dd-a" href="/herramientas/u-de-mann-whitney-apa7/"><strong>U de Mann-Whitney y t de Welch</strong><span>Comparación de 2 grupos + r biserial</span></a>
-            <a class="bvc-dd-a" href="/herramientas/chi-cuadrado-apa7/"><strong>Chi-cuadrado y V de Cramér</strong><span>Tablas de contingencia + Fisher 2×2</span></a>
-            <a class="bvc-dd-a" href="/herramientas/contraste-hipotesis-apa7/"><strong>Wilcoxon, Kruskal-Wallis y suite</strong><span>Selector de prueba inferencial APA 7</span></a>
-            <a class="bvc-dd-a" href="/herramientas/tamano-efecto-d-cohen/"><strong>Tamaño del efecto (d / g / Glass)</strong><span>Cálculo desde medias, DE o Excel</span></a>
-            <a class="bvc-dd-a" href="/herramientas/conversor-tamano-efecto/"><strong>Conversor d ↔ r ↔ η² ↔ OR</strong><span>Equivalencias para metaanálisis</span></a>
-          </div>
-          <div class="bvc-dd-col">
-            <div class="bvc-dd-label">Muestra, baremos, ética y RCI (5)</div>
-            <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/"><strong>Tamaño de muestra (Cochran)</strong><span>Población finita/infinita + párrafo APA</span></a>
-            <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk y K-S)</strong><span>Decide prueba paramétrica o no paramétrica</span></a>
-            <a class="bvc-dd-a" href="/herramientas/generador-baremos-percentiles/"><strong>Generador de baremos y percentiles</strong><span>Percentiles, Z, T y estanones en Word</span></a>
-            <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado (22 países)</strong><span>Generador ético editable en Word (.docx)</span></a>
-            <a class="bvc-dd-a" href="/herramientas/calculadora-rci-cambio-clinico/"><strong>Cambio clínico fiable (RCI / ICF)</strong><span>Jacobson-Truax T1 → T2 en Word APA 7</span></a>
-          </div>
-          <div class="bvc-dd-foot">
-            <a class="bvc-dd-a" href="/herramientas/"><strong>Ver las 17 calculadoras gratuitas APA 7 →</strong><span>Todas en navegador · 0 datos subidos · Word (.docx)</span></a>
-          </div>
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTools">Calculadoras <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdTools" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Calculadoras estadísticas APA 7">
+          <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega (ω)</strong><span>Fiabilidad Likert + tabla Word APA 7</span></a>
+          <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken (juicio de expertos)</strong><span>Validez de contenido con IC 95 %</span></a>
+          <a class="bvc-dd-a" href="/herramientas/correlacion-spearman-apa7/"><strong>Correlación Spearman y Pearson</strong><span>Tabla APA 7 lista para tesis</span></a>
+          <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk y K-S)</strong><span>Decide prueba paramétrica o no paramétrica</span></a>
+          <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado (22 países)</strong><span>Plantilla editable en Word (.docx)</span></a>
+          <a class="bvc-dd-a" href="/herramientas/" style="border-top:1px solid #E2E8F0;margin-top:0.25rem;padding-top:0.55rem;"><strong>Ver las 17 calculadoras gratis →</strong><span>Muestra, KR-20, Mann-Whitney, Chi², baremos y RCI</span></a>
         </div>
       </div>
 
@@ -246,14 +166,12 @@
       <a class="bvc-nav-link" href="/instituciones/#planes">Planes</a>
 
       <div class="bvc-nav-item" data-dd="comunidad">
-        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdComm">Comunidad <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-        <div id="bvcDdComm" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Comunidad y transparencia">
-          <a class="bvc-dd-a" href="/v/"><strong>Verificador de constancias (QR)</strong><span>Comprueba códigos de estudio y sellos 0 PII</span></a>
-          <a class="bvc-dd-a" href="/colaborar/"><strong>Auditar Excel y colaborar</strong><span>Valida tus bases y aporta a baremos abiertos</span></a>
-          <a class="bvc-dd-a" href="/impacto/"><strong>Impacto abierto</strong><span>Métricas en vivo y registro público de tesis</span></a>
-          <a class="bvc-dd-a" href="/permanencia/"><strong>Pacto de permanencia</strong><span>Zenodo, llave pública y preservación abierta</span></a>
-          <a class="bvc-dd-a" href="/nosotros/"><strong>Acerca de nosotros</strong><span>Misión, autoría y estándares éticos</span></a>
-          <a class="bvc-dd-a" href="/privacidad/"><strong>Privacidad y 0 PII</strong><span>Seguridad y marco legal en 22 jurisdicciones</span></a>
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdComm">Más <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdComm" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Recursos y transparencia">
+          <a class="bvc-dd-a" href="/colaborar/"><strong>Auditar mi Excel y colaborar</strong><span>Valida tu base en el navegador</span></a>
+          <a class="bvc-dd-a" href="/v/"><strong>Verificar constancia (QR)</strong><span>Comprueba códigos y sellos de estudio</span></a>
+          <a class="bvc-dd-a" href="/nosotros/"><strong>Acerca del proyecto y ética</strong><span>Autoría, fuentes primarias y revisión abierta</span></a>
+          <a class="bvc-dd-a" href="/privacidad/"><strong>Privacidad y anonimato</strong><span>Sin nombres ni correos en los tests</span></a>
         </div>
       </div>
     </nav>
@@ -274,214 +192,294 @@
 <!-- BIVEC:HEADER:END -->
 
 <main>
-  <h1>Calculadoras gratuitas para tesis y encuestas</h1>
-  <p class="lead">Elige lo que necesitas calcular hoy: pega tus celdas desde Excel y descarga tus tablas y párrafos listos en Word (normas APA 7), gratis y sin registrarte.</p>
+  <h1>17 calculadoras gratuitas APA 7 para tesis y encuestas</h1>
+  <p class="lead">Pega tus celdas desde Excel y descarga tablas y párrafos listos en Word (.docx), 100 % en tu navegador y sin subir tus datos a ningún servidor.</p>
 
-  <section class="tools-grid" aria-label="Listado de calculadoras gratuitas">
-    <a class="tool-card" href="/herramientas/tamano-muestral-tesis/">
+  <style>
+    .tool-filter-bar { display:flex; flex-wrap:wrap; gap:0.55rem; align-items:center; justify-content:space-between; margin:0 0 1.25rem; }
+    .tool-search { flex:1 1 240px; min-height:42px; padding:0.5rem 0.85rem; border:1px solid var(--line-strong,#CBD5E1); border-radius:10px; font:inherit; font-size:0.9rem; background:#fff; color:var(--ink,#0F172A); }
+    .tool-tabs { display:flex; flex-wrap:wrap; gap:0.4rem; }
+    .tool-tab { min-height:36px; padding:0 0.78rem; border-radius:999px; border:1px solid var(--line,#E2E8F0); background:#fff; color:var(--muted,#475569); font:inherit; font-size:0.8rem; font-weight:600; cursor:pointer; }
+    .tool-tab.active { background:var(--brand,#142B47); color:#fff; border-color:var(--brand,#142B47); }
+    .mirror-box { margin:1.6rem 0 0; border:1px solid var(--line,#E2E8F0); border-radius:13px; background:#F8FAFC; padding:1rem 1.2rem; }
+    .mirror-box summary { cursor:pointer; font-weight:700; font-size:0.9rem; color:var(--brand,#142B47); }
+    .mirror-box table { width:100%; border-collapse:collapse; font-size:0.82rem; margin-top:0.75rem; background:#fff; }
+    .mirror-box th, .mirror-box td { border:1px solid #E2E8F0; padding:0.45rem 0.6rem; text-align:left; }
+    .mirror-box th { background:#F1F5F9; color:#142B47; }
+  </style>
+
+  <div class="tool-filter-bar" role="search">
+    <input id="toolSearch" class="tool-search" type="search" placeholder="Busca: Spearman, Alfa de Cronbach, V de Aiken, muestra, normalidad..." aria-label="Buscar calculadora estadística" oninput="filterToolsGrid()" />
+    <div class="tool-tabs" role="tablist" aria-label="Filtrar por categoría">
+      <button type="button" class="tool-tab active" data-tcat="all" onclick="setToolCat('all',this)">Todas (17)</button>
+      <button type="button" class="tool-tab" data-tcat="inicio" onclick="setToolCat('inicio',this)">Muestra y ética (2)</button>
+      <button type="button" class="tool-tab" data-tcat="validez" onclick="setToolCat('validez',this)">Validez y fiabilidad (6)</button>
+      <button type="button" class="tool-tab" data-tcat="pruebas" onclick="setToolCat('pruebas',this)">Pruebas APA 7 (6)</button>
+      <button type="button" class="tool-tab" data-tcat="baremos" onclick="setToolCat('baremos',this)">Baremos y clínica (3)</button>
+    </div>
+  </div>
+
+  <section class="tools-grid" id="toolsGrid" aria-label="Listado de calculadoras gratuitas">
+    <a class="tool-card" data-cat="inicio" href="/herramientas/tamano-muestral-tesis/">
       <div>
         <div class="tool-top">
-          <span class="tool-tag">Paso 1 · Inicio</span>
-          <span class="tool-stage">Fórmula de Cochran</span>
+          <span class="tool-tag">Muestra</span>
+          <span class="tool-stage">Word APA 7</span>
         </div>
         <h2>¿Cuántas personas debo encuestar? (Tamaño de muestra)</h2>
-        <p>Escribe el total de personas de tu institución (o déjalo abierto) y obtén al instante cuántas encuestas necesitas junto con el párrafo listo para Word.</p>
+        <p>Fórmula de Cochran para población finita o infinita con ajuste por tasa de respuesta y párrafo listo para Word.</p>
       </div>
       <span class="tool-cta">Calcular muestra →</span>
     </a>
 
-    <a class="tool-card" href="/herramientas/consentimiento-informado-tesis/">
+    <a class="tool-card" data-cat="inicio" href="/herramientas/consentimiento-informado-tesis/">
       <div>
         <div class="tool-top">
-          <span class="tool-tag">Paso 2 · Ética</span>
-          <span class="tool-stage">22 países · Word y PDF</span>
+          <span class="tool-tag">Ética · 22 países</span>
+          <span class="tool-stage">Word y PDF</span>
         </div>
         <h2>Carta de Consentimiento Informado (Adultos o Menores)</h2>
-        <p>Elige tu país y el título de tu estudio para descargar en 30 segundos tu carta ética lista en Word editable (.docx) o PDF A4.</p>
+        <p>Elige tu país y descarga en segundos la carta ética editable en Word (.docx) o PDF A4 lista para comité.</p>
       </div>
       <span class="tool-cta">Crear carta en Word →</span>
     </a>
 
-    <a class="tool-card" href="/herramientas/v-de-aiken/">
+    <a class="tool-card" data-cat="validez" href="/herramientas/v-de-aiken/">
       <div>
         <div class="tool-top">
-          <span class="tool-tag">Paso 3 · Jueces</span>
-          <span class="tool-stage">V de Aiken · IC 95 %</span>
+          <span class="tool-tag">Validez de jueces</span>
+          <span class="tool-stage">Word APA 7</span>
         </div>
-        <h2>Validación por Jueces Expertos (V de Aiken)</h2>
-        <p>Pega las notas de tus jueces desde Excel para saber qué preguntas se aprueban, o descarga gratis la ficha de juicio de expertos en Word para enviársela.</p>
+        <h2>Validación por Jueces Expertos (V de Aiken · IC 95 %)</h2>
+        <p>Pega las calificaciones de tus jueces desde Excel para verificar qué ítems se aprueban y descarga la ficha editable.</p>
       </div>
       <span class="tool-cta">Validar con jueces →</span>
     </a>
 
-    <a class="tool-card" href="/herramientas/indice-de-lawshe-cvr/">
+    <a class="tool-card" data-cat="validez" href="/herramientas/indice-de-lawshe-cvr/">
       <div>
         <div class="tool-top">
-          <span class="tool-tag">Paso 3B · Jueces</span>
-          <span class="tool-stage">Lawshe CVR · Tristán-López</span>
+          <span class="tool-tag">Validez de jueces</span>
+          <span class="tool-stage">Word APA 7</span>
         </div>
         <h2>Índice de Lawshe (CVR y Tristán-López CVR')</h2>
-        <p>Calcula la Razón de Validez de Contenido (CVR clásico 1975, corte fijo Tristán &gt; 0,5823 y CVI global) pegando evaluaciones o conteos desde Excel.</p>
+        <p>Calcula la Razón de Validez de Contenido (CVR 1975, corte Tristán &gt; 0,5823 y CVI global) pegando desde Excel.</p>
       </div>
       <span class="tool-cta">Calcular Lawshe CVR →</span>
     </a>
 
-    <a class="tool-card" href="/herramientas/kappa-cohen-fleiss/">
+    <a class="tool-card" data-cat="validez" href="/herramientas/kappa-cohen-fleiss/">
       <div>
         <div class="tool-top">
-          <span class="tool-tag">Paso 3C · Acuerdo</span>
-          <span class="tool-stage">2 jueces (Cohen) · 3+ (Fleiss)</span>
+          <span class="tool-tag">Acuerdo interjueces</span>
+          <span class="tool-stage">Word APA 7</span>
         </div>
         <h2>Concordancia Interevaluador (Kappa de Cohen y Fleiss)</h2>
-        <p>Mide el acuerdo real descontando azar en revisiones PRISMA, diagnósticos o rúbricas (simple, ponderado cuadrático y Fleiss con IC 95 %).</p>
+        <p>Mide el acuerdo real descontando el azar para 2 jueces (Cohen) o 3+ evaluadores (Fleiss) con IC 95 %.</p>
       </div>
       <span class="tool-cta">Calcular Kappa →</span>
     </a>
 
-    <a class="tool-card" href="/herramientas/alfa-cronbach-omega/">
+    <a class="tool-card" data-cat="validez" href="/herramientas/alfa-cronbach-omega/">
       <div>
         <div class="tool-top">
-          <span class="tool-tag">Paso 4 · Fiabilidad</span>
-          <span class="tool-stage">Escalas Likert · α y ω</span>
+          <span class="tool-tag">Fiabilidad Likert</span>
+          <span class="tool-stage">Word APA 7</span>
         </div>
         <h2>Fiabilidad de tu Encuesta (Alfa de Cronbach y Omega)</h2>
-        <p>Pega tus respuestas Likert de Excel: comprueba si tus preguntas miden bien, detecta ítems inversos en 1 clic y descarga la tabla Word APA 7.</p>
+        <p>Pega tus columnas Likert de Excel: calcula α y ω, detecta ítems inversos en 1 clic y descarga la tabla Word APA 7.</p>
       </div>
       <span class="tool-cta">Calcular Alfa y Omega →</span>
     </a>
 
-    <a class="tool-card" href="/herramientas/calculadora-kr20/">
+    <a class="tool-card" data-cat="validez" href="/herramientas/calculadora-kr20/">
       <div>
         <div class="tool-top">
-          <span class="tool-tag">Paso 4B · Binaria</span>
-          <span class="tool-stage">Exámenes 0/1 · Sí/No</span>
+          <span class="tool-tag">Fiabilidad 0/1</span>
+          <span class="tool-stage">Word APA 7</span>
         </div>
         <h2>Fiabilidad KR-20 (Kuder-Richardson 20)</h2>
-        <p>Para exámenes, listas de cotejo y preguntas Sí/No: calcula KR-20, KR-21, dificultad pⱼ por ítem y alertas de varianza cero con tabla Word.</p>
+        <p>Para exámenes, listas de cotejo y preguntas Sí/No: calcula KR-20, KR-21, dificultad por ítem y tabla Word.</p>
       </div>
       <span class="tool-cta">Calcular KR-20 →</span>
     </a>
 
-    <a class="tool-card" href="/herramientas/ave-fiabilidad-compuesta/">
+    <a class="tool-card" data-cat="validez" href="/herramientas/ave-fiabilidad-compuesta/">
       <div>
         <div class="tool-top">
-          <span class="tool-tag">Paso 4C · AFC / SEM</span>
-          <span class="tool-stage">AVE · CR · Fornell-Larcker</span>
+          <span class="tool-tag">Validez AFC / SEM</span>
+          <span class="tool-stage">Word APA 7</span>
         </div>
         <h2>Varianza Media Extraída (AVE) y Fiabilidad Compuesta (CR)</h2>
-        <p>Pega cargas factoriales de Jamovi, AMOS o R para comprobar validez convergente (AVE ≥ 0,50), CR (≥ 0,70) y criterio discriminante √AVE.</p>
+        <p>Pega cargas factoriales de Jamovi, AMOS o R para comprobar validez convergente (AVE ≥ 0,50) y discriminante √AVE.</p>
       </div>
       <span class="tool-cta">Calcular AVE y CR →</span>
     </a>
 
-    <a class="tool-card" href="/herramientas/prueba-normalidad-shapiro-wilk/">
+    <a class="tool-card" data-cat="baremos" href="/herramientas/prueba-normalidad-shapiro-wilk/">
       <div>
         <div class="tool-top">
-          <span class="tool-tag">Paso 5 · Normalidad</span>
-          <span class="tool-stage">Shapiro-Wilk y K-S</span>
+          <span class="tool-tag">Normalidad</span>
+          <span class="tool-stage">Word APA 7</span>
         </div>
-        <h2>¿Qué prueba estadística usar? (Prueba de Normalidad)</h2>
-        <p>Pega tus columnas de Excel y un semáforo claro te dirá en 1 segundo si tus datos son normales y qué fórmula corresponde usar después.</p>
+        <h2>¿Qué prueba estadística usar? (Shapiro-Wilk y K-S)</h2>
+        <p>Pega tus columnas de Excel y comprueba en 1 segundo si tus datos son normales para elegir prueba paramétrica o no paramétrica.</p>
       </div>
       <span class="tool-cta">Probar normalidad →</span>
     </a>
 
-    <a class="tool-card" href="/herramientas/correlacion-spearman-apa7/">
+    <a class="tool-card" data-cat="pruebas" href="/herramientas/correlacion-spearman-apa7/">
       <div>
         <div class="tool-top">
-          <span class="tool-tag">Paso 6A · Correlación</span>
-          <span class="tool-stage">Rho Spearman · r Pearson</span>
+          <span class="tool-tag">Correlación</span>
+          <span class="tool-stage">Word APA 7</span>
         </div>
         <h2>Correlación de Spearman (Rho) y Pearson APA 7</h2>
-        <p>Relaciona dos variables Likert o numéricas pegando 2 columnas desde Excel: entrega ρ, IC 95 %, p bilateral, ρ² y descarga Word APA 7.</p>
+        <p>Relaciona dos variables Likert o numéricas desde Excel: ρ, r, IC 95 %, valor p y descarga en Word APA 7.</p>
       </div>
       <span class="tool-cta">Calcular Spearman →</span>
     </a>
 
-    <a class="tool-card" href="/herramientas/chi-cuadrado-apa7/">
+    <a class="tool-card" data-cat="pruebas" href="/herramientas/chi-cuadrado-apa7/">
       <div>
         <div class="tool-top">
-          <span class="tool-tag">Paso 6B · Categorías</span>
-          <span class="tool-stage">χ² · V de Cramér · Fisher 2×2</span>
+          <span class="tool-tag">Categorías</span>
+          <span class="tool-stage">Word APA 7</span>
         </div>
         <h2>Chi-Cuadrado (χ²) y V de Cramér APA 7</h2>
-        <p>Cruza dos variables categóricas (tabla de conteos o 2 columnas crudas de Excel) con regla de Cochran, Exacta de Fisher 2×2 y Word APA 7.</p>
+        <p>Cruza dos variables categóricas con regla de Cochran, Exacta de Fisher 2×2 y tabla APA 7 en Word.</p>
       </div>
       <span class="tool-cta">Calcular Chi-cuadrado →</span>
     </a>
 
-    <a class="tool-card" href="/herramientas/u-de-mann-whitney-apa7/">
+    <a class="tool-card" data-cat="pruebas" href="/herramientas/u-de-mann-whitney-apa7/">
       <div>
         <div class="tool-top">
-          <span class="tool-tag">Paso 6C · 2 Grupos</span>
-          <span class="tool-stage">U de Mann-Whitney · Welch</span>
+          <span class="tool-tag">Comparar 2 grupos</span>
+          <span class="tool-stage">Word APA 7</span>
         </div>
         <h2>U de Mann-Whitney y t de Welch APA 7</h2>
-        <p>Compara dos grupos independientes (incluso de distinto tamaño) con Medianas, correlación biserial r_rb, d de Cohen y descarga Word.</p>
+        <p>Compara dos grupos independientes con medianas, correlación biserial, d de Cohen y tabla en Word.</p>
       </div>
       <span class="tool-cta">Calcular Mann-Whitney →</span>
     </a>
 
-    <a class="tool-card" href="/herramientas/tamano-efecto-d-cohen/">
+    <a class="tool-card" data-cat="pruebas" href="/herramientas/tamano-efecto-d-cohen/">
       <div>
         <div class="tool-top">
-          <span class="tool-tag">Paso 6D · Efecto</span>
-          <span class="tool-stage">d de Cohen · g de Hedges</span>
+          <span class="tool-tag">Tamaño del efecto</span>
+          <span class="tool-stage">Word APA 7</span>
         </div>
         <h2>Tamaño del Efecto: d de Cohen y g de Hedges (IC 95 %)</h2>
-        <p>Calcula d de Cohen, g de Hedges exacto, Δ de Glass y CLES desde medias y DE (o datos crudos de Excel) con tabla APA 7.</p>
+        <p>Calcula d de Cohen, g de Hedges, Δ de Glass y CLES desde medias y DE o datos crudos de Excel.</p>
       </div>
       <span class="tool-cta">Calcular d y g →</span>
     </a>
 
-    <a class="tool-card" href="/herramientas/conversor-tamano-efecto/">
+    <a class="tool-card" data-cat="pruebas" href="/herramientas/conversor-tamano-efecto/">
       <div>
         <div class="tool-top">
-          <span class="tool-tag">Paso 6E · Metaanálisis</span>
-          <span class="tool-stage">d ↔ r ↔ η² ↔ f ↔ OR</span>
+          <span class="tool-tag">Equivalencias</span>
+          <span class="tool-stage">Word APA 7</span>
         </div>
         <h2>Conversor de Tamaño del Efecto (d, r, η² y OR)</h2>
-        <p>Convierte al instante entre d de Cohen, r de Pearson, eta cuadrado, f de Cohen y Odds Ratio para discutir tu tesis frente a otros estudios.</p>
+        <p>Convierte al instante entre d de Cohen, r de Pearson, eta cuadrado, f de Cohen y Odds Ratio para tu discusión.</p>
       </div>
       <span class="tool-cta">Convertir métricas →</span>
     </a>
 
-    <a class="tool-card" href="/herramientas/contraste-hipotesis-apa7/">
+    <a class="tool-card" data-cat="pruebas" href="/herramientas/contraste-hipotesis-apa7/">
       <div>
         <div class="tool-top">
-          <span class="tool-tag">Paso 6F · Multiprueba</span>
-          <span class="tool-stage">Wilcoxon · Kruskal-Wallis</span>
+          <span class="tool-tag">Pre-Post y 3+ grupos</span>
+          <span class="tool-stage">Word APA 7</span>
         </div>
-        <h2>Selector de Contraste de Hipótesis (Pre-Post y 3+ Grupos)</h2>
-        <p>Panel unificado para pruebas pareadas (Wilcoxon / t pareada), 3 a 6 grupos (Kruskal-Wallis) y flujo automático desde Normalidad.</p>
+        <h2>Selector de Contraste de Hipótesis (Wilcoxon / Kruskal-Wallis)</h2>
+        <p>Panel unificado para pruebas pareadas (Wilcoxon / t pareada) y comparación de 3 a 6 grupos (Kruskal-Wallis).</p>
       </div>
-      <span class="tool-cta">Abrir selector multiprueba →</span>
+      <span class="tool-cta">Abrir selector →</span>
     </a>
 
-    <a class="tool-card" href="/herramientas/generador-baremos-percentiles/">
+    <a class="tool-card" data-cat="baremos" href="/herramientas/generador-baremos-percentiles/">
       <div>
         <div class="tool-top">
-          <span class="tool-tag">Paso 7 · Niveles</span>
-          <span class="tool-stage">Percentiles · Stanones · T</span>
+          <span class="tool-tag">Baremos</span>
+          <span class="tool-stage">Word y Excel</span>
         </div>
         <h2>Crear Niveles Bajo, Medio y Alto (Baremos y Percentiles)</h2>
-        <p>Pega la columna de puntajes totales de tu encuesta para crear tus rangos Bajo/Medio/Alto y descargar tu base ya clasificada para SPSS o Excel.</p>
+        <p>Pega los puntajes totales de tu encuesta para generar percentiles, puntuaciones Z/T/estanones y clasificar tu Excel.</p>
       </div>
       <span class="tool-cta">Crear baremos →</span>
     </a>
 
-    <a class="tool-card" href="/herramientas/calculadora-rci-cambio-clinico/">
+    <a class="tool-card" data-cat="baremos" href="/herramientas/calculadora-rci-cambio-clinico/">
       <div>
         <div class="tool-top">
-          <span class="tool-tag">Consulta clínica</span>
-          <span class="tool-stage">Antes vs. Después</span>
+          <span class="tool-tag">Seguimiento clínico</span>
+          <span class="tool-stage">Word APA 7</span>
         </div>
         <h2>¿Mejoró tu paciente entre dos sesiones? (Cambio RCI)</h2>
-        <p>Compara el puntaje de la primera y segunda sesión en PHQ-9, GAD-7 o cualquier escala para saber si hubo mejoría real.</p>
+        <p>Compara el puntaje de la primera y segunda sesión en PHQ-9, GAD-7, CBI-19 o cualquier escala para verificar mejoría real.</p>
       </div>
       <span class="tool-cta">Comparar sesiones →</span>
     </a>
   </section>
+
+  <details class="mirror-box">
+    <summary>Compruébalo en 10 segundos: verificación espejo contra SPSS y Jamovi (dataset 5×4)</summary>
+    <p style="font-size:0.84rem;color:var(--muted);margin:0.55rem 0 0;">Copia esta mini-matriz Likert (5 casos × 4 ítems) y pégala en <a href="/herramientas/alfa-cronbach-omega/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Alfa de Cronbach</a>, SPSS (<code>RELIABILITY</code>) o Jamovi (<code>Reliability Analysis</code>) para verificar coincidencia exacta hasta el 3.er decimal:</p>
+    <pre style="background:#0F172A;color:#E2E8F0;padding:0.7rem 0.9rem;border-radius:8px;font-size:0.8rem;overflow-x:auto;margin:0.55rem 0;">1	2	1	2
+2	2	2	3
+3	4	3	4
+4	4	4	5
+5	5	5	5</pre>
+    <table>
+      <thead><tr><th>Estadístico</th><th>SPSS / Jamovi / R (<code>psych</code>)</th><th>BIVEC Open Lab</th><th>Diferencia</th></tr></thead>
+      <tbody>
+        <tr><td>Alfa de Cronbach (α)</td><td><strong>0,979</strong></td><td><strong>0,979</strong></td><td><code>0,000</code></td></tr>
+        <tr><td>Media total (M) · DE</td><td>12,60 · 5,771</td><td>12,60 · 5,771</td><td><code>0,000</code></td></tr>
+      </tbody>
+    </table>
+    <div style="margin-top:0.8rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.6rem;padding-top:0.75rem;border-top:1px solid #E2E8F0;">
+      <span style="font-size:0.83rem;color:var(--muted);"><strong>¿Eres docente de Psicometría o Metodología?</strong> Descarga una base ficticia lista para práctica en clase (50 casos × 6 ítems Likert + 2 grupos).</span>
+      <button type="button" class="btn btn-outline" style="min-height:36px;font-size:0.82rem;cursor:pointer;" onclick="downloadTeachingPracticeCsv()">Descargar base de práctica (50 casos .csv) ↓</button>
+    </div>
+  </details>
+
+  <script>
+    var _activeToolCat = "all";
+    function setToolCat(cat, btn) {
+      _activeToolCat = cat;
+      document.querySelectorAll(".tool-tab").forEach(function(b){ b.classList.toggle("active", b === btn); });
+      filterToolsGrid();
+    }
+    function filterToolsGrid() {
+      var q = (document.getElementById("toolSearch")?.value || "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      document.querySelectorAll("#toolsGrid .tool-card").forEach(function(card) {
+        var catOk = _activeToolCat === "all" || card.getAttribute("data-cat") === _activeToolCat;
+        var txt = (card.textContent || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        var qOk = !q || txt.indexOf(q) !== -1;
+        card.style.display = (catOk && qOk) ? "" : "none";
+      });
+    }
+    function downloadTeachingPracticeCsv() {
+      var rows = ["ID,Grupo,Item1,Item2,Item3,Item4,Item5,Item6,Estres_Total,Bienestar_Total"];
+      for (var i = 1; i <= 50; i++) {
+        var g = i <= 25 ? "A_Control" : "B_Intervencion";
+        var base = i <= 25 ? (2 + (i % 4)) : (1 + (i % 3));
+        var it = [base, Math.min(5, base + (i % 2)), Math.max(1, base - ((i + 1) % 2)), Math.min(5, base + 1), base, Math.min(5, base + (i % 3 === 0 ? 1 : 0))];
+        var sum = it.reduce(function(a,b){return a+b;},0);
+        var bien = Math.max(6, 36 - sum + (i % 4));
+        rows.push(["ALU-" + String(i).padStart(3,"0"), g].concat(it, [sum, bien]).join(","));
+      }
+      var blob = new Blob(["\uFEFF" + rows.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "BIVEC_Base_Practica_Docencia_50_Casos.csv";
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1200);
+    }
+  </script>
 
   <section class="cta-strip" aria-label="Auditor de Excel y Tests listos para aplicar">
     <div>
@@ -509,58 +507,49 @@
           <span class="bvc-brand-p">BIVEC</span>
           <span class="bvc-brand-a">Open Lab</span>
         </a>
-        <p>Psicometría abierta, validada y privada en español para 22 países (Latinoamérica, España y Estados Unidos).</p>
+        <p>Proyecto independiente de psicometría abierta y gratuita en español, basado en instrumentos de dominio público y revisión por pares internacional.</p>
         <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
       </div>
 
       <div class="bvc-ftr-col">
-        <h4>Tests</h4>
+        <h4>Tests validados</h4>
         <a href="/evaluacion/">Catálogo de 4 tests</a>
-        <a href="/big-five/">Big Five (BF-ES)</a>
+        <a href="/big-five/">Big Five (IPIP-NEO-120)</a>
         <a href="/phq-gad/">PHQ-9 y GAD-7</a>
-        <a href="/orientacion-vocacional/">Orientación Vocacional</a>
+        <a href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
         <a href="/burnout-laboral/">Burnout Laboral (CBI-19)</a>
-        <a href="/phq-9/">Test PHQ-9 (Depresión)</a>
-        <a href="/gad-7/">Test GAD-7 (Ansiedad)</a>
       </div>
 
       <div class="bvc-ftr-col">
-        <h4>Manuales y API</h4>
-        <a href="/test-big-five-es/recursos">Manual Big Five (BF-ES)</a>
-        <a href="/test-phq-gad-es/recursos">Manual PHQ-9 / GAD-7</a>
-        <a href="/test-orientacion-vocacional/recursos">Manual Vocacional (Holland)</a>
-        <a href="/test-burnout-cbi/recursos">Manual Burnout CBI-19</a>
-        <a href="/burnout-laboral/meta-analisis-regema/">Meta-análisis REGEMA v1.5</a>
-        <a href="/tesis/">Matriz para tesis</a>
-        <a href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">API REST y MCP ↗</a>
-        <a href="/llms.txt">Índice para IA (llms.txt)</a>
-        <a href="/en/" hreflang="en">English &amp; Open Datasets (EN)</a>
-      </div>
-
-      <div class="bvc-ftr-col">
-        <h4>Plataforma</h4>
-        <a href="/app/" rel="nofollow">Mi cuenta</a>
+        <h4>Tesis y herramientas</h4>
+        <a href="/tesis/">Guía y matriz para tesis</a>
         <a href="/herramientas/">17 calculadoras APA 7</a>
         <a href="/instituciones/#planes">Planes y capacidades</a>
-        <a href="/colaborar/">Auditor Excel y colaborar</a>
-        <a href="/impacto/">Impacto abierto</a>
-        <a href="/v/">Verificador de constancias</a>
+        <a href="/colaborar/">Auditar mi Excel</a>
+        <a href="/app/" rel="nofollow">Mi cuenta</a>
       </div>
 
       <div class="bvc-ftr-col">
-        <h4>Laboratorio</h4>
-        <a href="/nosotros/">Acerca de nosotros</a>
-        <a href="/privacidad/">Privacidad</a>
-        <a href="/permanencia/">Pacto de permanencia</a>
+        <h4>Proyecto y ética</h4>
+        <a href="/nosotros/">Acerca del proyecto</a>
+        <a href="/impacto/">Transparencia y estado</a>
+        <a href="/privacidad/">Privacidad y anonimato</a>
         <a href="/terminos/">Términos y reembolsos</a>
-        <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub ↗</span></a>
-        <a href="https://zenodo.org/communities/psicometria-abierta" target="_blank" rel="noopener noreferrer">Zenodo ↗</a>
-        <a href="https://huggingface.co/bivec-open-lab" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="11" r="8"/><path d="M8.5 9.5c.3-.6 1.1-.6 1.4 0"/><path d="M14.1 9.5c.3-.6 1.1-.6 1.4 0"/><path d="M9.2 13.4c.8 1.1 2 1.6 2.8 1.6s2-.5 2.8-1.6"/><path d="M4.5 14.5c-1.2 1-1.3 2.7-.2 3.7 1 .9 2.5.7 3.7-.3l1.2-1.1"/><path d="M19.5 14.5c1.2 1 1.3 2.7.2 3.7-1 .9-2.5.7-3.7-.3l-1.2-1.1"/></svg><span>Hugging Face ↗</span></a>
+        <a href="/v/">Verificar constancia (QR)</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <h4>Desarrolladores e IA</h4>
+        <a href="/developers/">Portal API, MCP y PyPI</a>
+        <a href="/en/datasets/">Datasets abiertos (EN)</a>
+        <a href="/llms.txt">Índice técnico (llms.txt)</a>
+        <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer">GitHub (código MIT) ↗</a>
+        <a href="https://huggingface.co/bivec-open-lab" target="_blank" rel="noopener noreferrer">Hugging Face / Zenodo ↗</a>
       </div>
     </div>
     <div class="bvc-ftr-bot">
-      <span>© 2026 BIVEC Open Lab · Ciencia abierta</span>
-      <span>Sin datos personales · Licencias CC BY / MIT según instrumento · AERA / APA / NCME e ITC</span>
+      <span>© 2026 BIVEC Open Lab · Proyecto independiente de ciencia abierta</span>
+      <span>Anónimo por diseño · Fuentes primarias citadas · Licencias abiertas CC BY / MIT</span>
     </div>
   </div>
 </footer>

@@ -1076,8 +1076,9 @@
         : '';
       var hasOwnerDir = ST.directMode && !nextBatHtml && Boolean(getSessTok() || ST.panelKey);
       var dirPanelHref = "/test-burnout-cbi/?panel=" + encodeURIComponent(ST.studyCode) + (ST.panelKey && !getSessTok() ? ("#key=" + encodeURIComponent(ST.panelKey)) : "");
+      var isAcadCbi = !res.alertPB75 && !hasOwnerDir && !nextBatHtml && /^(investigaci|tesis|educaci|academ|docenc)/i.test(String((ST.studyMeta && ST.studyMeta.purpose) || ""));
       recEl.innerHTML = '<div class="rep-card" style="border-top:4px solid #0F766E;">'
-        + '<div class="eyebrow"><span class="eyebrow-dot"></span> EVALUACIÓN REGISTRADA · 0 PII</div>'
+        + '<div class="eyebrow"><span class="eyebrow-dot"></span> EVALUACIÓN REGISTRADA · ANÓNIMO</div>'
         + '<h2 style="margin:0 0 0.45rem;font-size:1.35rem;">¡Gracias por completar la evaluación!</h2>'
         + '<p style="font-size:0.88rem;color:var(--muted);margin:0 0 0.85rem;">Tus respuestas fueron enviadas de forma confidencial y anónima para <strong>' + _escH((ST.studyMeta && ST.studyMeta.title) || ST.studyCode) + '</strong>. Los resultados serán revisados por la persona responsable.</p>'
         + '<div style="font-family:ui-monospace,Consolas,monospace;font-size:1.25rem;font-weight:700;color:var(--accent);background:var(--subtle);padding:0.45rem 0.85rem;border-radius:8px;display:inline-block;margin-bottom:0.85rem;">' + _escH(receiptCodeOut || "CB-OK") + '</div>'
@@ -1086,7 +1087,9 @@
         + '<div class="btn-row" style="margin-top:0.85rem;">'
         + '<button type="button" class="btn btn-soft btn-sm" data-copy-url="' + _escH("Comprobante CBI-19 BIVEC · Estudio " + ST.studyCode + " · " + (receiptCodeOut || "CB-OK")) + '" onclick="copyCbiText(this)">Copiar comprobante</button>'
         + (hasOwnerDir ? '<a class="btn btn-sm" href="' + _escH(dirPanelHref) + '">Abrir informe en mi panel →</a><a class="btn btn-ghost btn-sm" href="../app/" rel="nofollow">Volver a Mi cuenta</a>' : '')
-        + '</div></div>';
+        + '</div>'
+        + (isAcadCbi ? '<p style="margin:0.95rem 0 0;padding-top:0.75rem;border-top:1px solid var(--line);font-size:0.78rem;color:var(--muted);text-align:center;">¿Harás tu tesis pronto? Aplica tests validados gratis y baja tablas Word APA 7 en <a href="../tesis/" style="color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:2px;">somosbivec.com/tesis →</a></p>' : '')
+        + '</div>';
       setProg(100);
       showScreen("scrReceipt");
       btn.disabled = false; btn.textContent = "Ver mis resultados ahora →";

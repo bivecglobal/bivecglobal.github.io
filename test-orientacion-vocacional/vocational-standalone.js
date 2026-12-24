@@ -1749,6 +1749,7 @@
 
         var rCode = d.receipt_code || "VC-OK";
         var copyTxt = "Comprobante Orientación Vocacional BIVEC\nEstudio: " + (state.studyMeta?.title || STUDY_CODE) + " (" + STUDY_CODE + ")\nParticipante: " + label + "\nComprobante: " + rCode;
+        var isAcadVoc = !hasDirectOwner && !nextUrl && /^(investigaci|tesis|educaci|academ|docenc)/i.test(String((state.studyMeta && state.studyMeta.purpose) || ""));
         recSec.innerHTML =
           '<div class="receipt-card">'
           + '<div style="font-size:0.78rem;font-weight:700;color:#0F766E;text-transform:uppercase;letter-spacing:0.04em;">Evaluación registrada</div>'
@@ -1763,7 +1764,9 @@
           + '<button type="button" class="btn btn-soft btn-sm" id="vocCopyRecBtn">Copiar comprobante</button>'
           + (hasDirectOwner ? '<a class="btn btn-sm" href="' + esc(directPanelHref) + '">Abrir informe y Word (.docx) →</a><a class="btn btn-ghost btn-sm" href="../app/">Volver a Mi cuenta</a>' : '')
           + (showRes ? '<button type="button" class="btn btn-ghost btn-sm" id="vocViewAllowedResBtn">Ver mi perfil vocacional →</button>' : '')
-          + '</div></div>';
+          + '</div>'
+          + (isAcadVoc ? '<p style="margin:0.95rem 0 0;padding-top:0.75rem;border-top:1px solid var(--line);font-size:0.78rem;color:var(--muted);text-align:center;">¿Harás tu tesis pronto? Aplica tests validados gratis y baja tablas Word APA 7 en <a href="../tesis/" style="color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:2px;">somosbivec.com/tesis →</a></p>' : '')
+          + '</div>';
 
         el("vocCopyRecBtn")?.addEventListener("click", function () {
           var b = el("vocCopyRecBtn");

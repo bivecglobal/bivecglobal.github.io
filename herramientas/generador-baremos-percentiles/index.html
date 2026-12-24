@@ -163,9 +163,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v8" />
-  <script src="/shared/bivec-chrome.js?v=20261223v8" defer></script>
-  <script src="/shared/bivec-docx-apa7.js?v=20261223v7" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v14" />
+  <script src="/shared/bivec-chrome.js?v=20261223v14" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -273,104 +272,24 @@
     <nav class="bvc-nav" aria-label="Navegación principal">
       <div class="bvc-nav-item" data-dd="tests">
         <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTests">Tests <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-        <div id="bvcDdTests" class="bvc-dd bvc-dd-wide" role="region" aria-label="Tests y documentación">
-          <div class="bvc-dd-col">
-            <div class="bvc-dd-label">4 tests validados</div>
-            <a class="bvc-dd-a" href="/evaluacion/">
-              <strong>Ver catálogo completo</strong>
-              <span>Comparativa, modalidades y acceso directo</span>
-            </a>
-            <a class="bvc-dd-a" href="/big-five/">
-              <strong>Test Big Five (BF-ES)</strong>
-              <span>Personalidad · 120 ítems · 30 facetas</span>
-            </a>
-            <a class="bvc-dd-a" href="/phq-gad/">
-              <strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong>
-              <span>Tamizaje clínico combinado · 16 ítems · RCI</span>
-            </a>
-            <a class="bvc-dd-a" href="/orientacion-vocacional/">
-              <strong>Orientación Vocacional (Holland)</strong>
-              <span>30 ítems O*NET · 22 países · Word con gráficos</span>
-            </a>
-            <a class="bvc-dd-a" href="/burnout-laboral/">
-              <strong>Burnout Laboral (CBI-19)</strong>
-              <span>Alternativa abierta al Maslach MBI · Suite B2B</span>
-            </a>
-            <a class="bvc-dd-a" href="/phq-9/">
-              <strong>Solo PHQ-9 (Depresión)</strong>
-              <span>9 ítems · baremos en español</span>
-            </a>
-            <a class="bvc-dd-a" href="/gad-7/">
-              <strong>Solo GAD-7 (Ansiedad)</strong>
-              <span>7 ítems · severidad y seguimiento</span>
-            </a>
-          </div>
-          <div class="bvc-dd-col">
-            <div class="bvc-dd-label">Manuales, REGEMA y API</div>
-            <a class="bvc-dd-a" href="/test-big-five-es/recursos">
-              <strong>Manual y recursos Big Five</strong>
-              <span>PDF, baremos, Excel, SPSS, R y Python</span>
-            </a>
-            <a class="bvc-dd-a" href="/test-phq-gad-es/recursos">
-              <strong>Manual y recursos PHQ-9 / GAD-7</strong>
-              <span>PDF, baremos, Excel, SPSS, R y Python</span>
-            </a>
-            <a class="bvc-dd-a" href="/test-orientacion-vocacional/recursos">
-              <strong>Manual y recursos Vocacional</strong>
-              <span>PDF, Excel sin macros, Word editable y SPSS</span>
-            </a>
-            <a class="bvc-dd-a" href="/test-burnout-cbi/recursos">
-              <strong>Manual y recursos Burnout CBI-19</strong>
-              <span>15 archivos: PDF, Excel, SPSS, R, Python, n8n</span>
-            </a>
-            <a class="bvc-dd-a" href="/burnout-laboral/meta-analisis-regema/">
-              <strong>Meta-análisis REGEMA v1.5 (PRISMA)</strong>
-              <span>22 informes hispanohablantes · CSV y código R</span>
-            </a>
-            <a class="bvc-dd-a" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">
-              <strong>API REST y Remote MCP ↗</strong>
-              <span>OpenAPI 3.1, FHIR R4 y herramientas para IA</span>
-            </a>
-            <a class="bvc-dd-a" href="/llms.txt">
-              <strong>Índice para IA (llms.txt)</strong>
-              <span>Referencia verificada de instrumentos</span>
-            </a>
-          </div>
+        <div id="bvcDdTests" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Tests validados">
+          <a class="bvc-dd-a" href="/evaluacion/"><strong>Ver los 4 tests gratis</strong><span>Comparativa, modalidades y manuales</span></a>
+          <a class="bvc-dd-a" href="/big-five/"><strong>Big Five (Personalidad)</strong><span>120 preguntas · 30 facetas · IPIP-NEO-120</span></a>
+          <a class="bvc-dd-a" href="/phq-gad/"><strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong><span>Tamizaje clínico · 16 preguntas · baremos</span></a>
+          <a class="bvc-dd-a" href="/orientacion-vocacional/"><strong>Orientación Vocacional (Holland)</strong><span>30 actividades · carreras y salarios</span></a>
+          <a class="bvc-dd-a" href="/burnout-laboral/"><strong>Burnout Laboral (CBI-19)</strong><span>Desgaste personal, laboral y con clientes</span></a>
         </div>
       </div>
 
       <div class="bvc-nav-item" data-dd="herramientas">
-        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTools">Herramientas <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-        <div id="bvcDdTools" class="bvc-dd bvc-dd-3col" role="region" aria-label="17 calculadoras gratuitas">
-          <div class="bvc-dd-col">
-            <div class="bvc-dd-label">Fiabilidad y validez (6)</div>
-            <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega (ω)</strong><span>Fiabilidad Likert + ítems inversos</span></a>
-            <a class="bvc-dd-a" href="/herramientas/calculadora-kr20/"><strong>Calculadora KR-20 y KR-21</strong><span>Fiabilidad de pruebas binarias 0/1</span></a>
-            <a class="bvc-dd-a" href="/herramientas/ave-fiabilidad-compuesta/"><strong>AVE y Fiabilidad Compuesta (CR)</strong><span>Validez convergente y Fornell-Larcker</span></a>
-            <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken (IC 95 %)</strong><span>Validez por juicio de expertos + Word</span></a>
-            <a class="bvc-dd-a" href="/herramientas/indice-de-lawshe-cvr/"><strong>Índice de Lawshe (CVR / Tristán)</strong><span>Razón de validez de contenido</span></a>
-            <a class="bvc-dd-a" href="/herramientas/kappa-cohen-fleiss/"><strong>Kappa de Cohen y Fleiss</strong><span>Acuerdo interjueces con IC 95 %</span></a>
-          </div>
-          <div class="bvc-dd-col">
-            <div class="bvc-dd-label">Pruebas y tamaño del efecto (6)</div>
-            <a class="bvc-dd-a" href="/herramientas/correlacion-spearman-apa7/"><strong>Correlación Spearman y Pearson</strong><span>ρ de Spearman, r de Pearson + Word</span></a>
-            <a class="bvc-dd-a" href="/herramientas/u-de-mann-whitney-apa7/"><strong>U de Mann-Whitney y t de Welch</strong><span>Comparación de 2 grupos + r biserial</span></a>
-            <a class="bvc-dd-a" href="/herramientas/chi-cuadrado-apa7/"><strong>Chi-cuadrado y V de Cramér</strong><span>Tablas de contingencia + Fisher 2×2</span></a>
-            <a class="bvc-dd-a" href="/herramientas/contraste-hipotesis-apa7/"><strong>Wilcoxon, Kruskal-Wallis y suite</strong><span>Selector de prueba inferencial APA 7</span></a>
-            <a class="bvc-dd-a" href="/herramientas/tamano-efecto-d-cohen/"><strong>Tamaño del efecto (d / g / Glass)</strong><span>Cálculo desde medias, DE o Excel</span></a>
-            <a class="bvc-dd-a" href="/herramientas/conversor-tamano-efecto/"><strong>Conversor d ↔ r ↔ η² ↔ OR</strong><span>Equivalencias para metaanálisis</span></a>
-          </div>
-          <div class="bvc-dd-col">
-            <div class="bvc-dd-label">Muestra, baremos, ética y RCI (5)</div>
-            <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/"><strong>Tamaño de muestra (Cochran)</strong><span>Población finita/infinita + párrafo APA</span></a>
-            <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk y K-S)</strong><span>Decide prueba paramétrica o no paramétrica</span></a>
-            <a class="bvc-dd-a" href="/herramientas/generador-baremos-percentiles/"><strong>Generador de baremos y percentiles</strong><span>Percentiles, Z, T y estanones en Word</span></a>
-            <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado (22 países)</strong><span>Generador ético editable en Word (.docx)</span></a>
-            <a class="bvc-dd-a" href="/herramientas/calculadora-rci-cambio-clinico/"><strong>Cambio clínico fiable (RCI / ICF)</strong><span>Jacobson-Truax T1 → T2 en Word APA 7</span></a>
-          </div>
-          <div class="bvc-dd-foot">
-            <a class="bvc-dd-a" href="/herramientas/"><strong>Ver las 17 calculadoras gratuitas APA 7 →</strong><span>Todas en navegador · 0 datos subidos · Word (.docx)</span></a>
-          </div>
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTools">Calculadoras <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdTools" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Calculadoras estadísticas APA 7">
+          <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega (ω)</strong><span>Fiabilidad Likert + tabla Word APA 7</span></a>
+          <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken (juicio de expertos)</strong><span>Validez de contenido con IC 95 %</span></a>
+          <a class="bvc-dd-a" href="/herramientas/correlacion-spearman-apa7/"><strong>Correlación Spearman y Pearson</strong><span>Tabla APA 7 lista para tesis</span></a>
+          <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk y K-S)</strong><span>Decide prueba paramétrica o no paramétrica</span></a>
+          <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado (22 países)</strong><span>Plantilla editable en Word (.docx)</span></a>
+          <a class="bvc-dd-a" href="/herramientas/" style="border-top:1px solid #E2E8F0;margin-top:0.25rem;padding-top:0.55rem;"><strong>Ver las 17 calculadoras gratis →</strong><span>Muestra, KR-20, Mann-Whitney, Chi², baremos y RCI</span></a>
         </div>
       </div>
 
@@ -378,14 +297,12 @@
       <a class="bvc-nav-link" href="/instituciones/#planes">Planes</a>
 
       <div class="bvc-nav-item" data-dd="comunidad">
-        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdComm">Comunidad <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-        <div id="bvcDdComm" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Comunidad y transparencia">
-          <a class="bvc-dd-a" href="/v/"><strong>Verificador de constancias (QR)</strong><span>Comprueba códigos de estudio y sellos 0 PII</span></a>
-          <a class="bvc-dd-a" href="/colaborar/"><strong>Auditar Excel y colaborar</strong><span>Valida tus bases y aporta a baremos abiertos</span></a>
-          <a class="bvc-dd-a" href="/impacto/"><strong>Impacto abierto</strong><span>Métricas en vivo y registro público de tesis</span></a>
-          <a class="bvc-dd-a" href="/permanencia/"><strong>Pacto de permanencia</strong><span>Zenodo, llave pública y preservación abierta</span></a>
-          <a class="bvc-dd-a" href="/nosotros/"><strong>Acerca de nosotros</strong><span>Misión, autoría y estándares éticos</span></a>
-          <a class="bvc-dd-a" href="/privacidad/"><strong>Privacidad y 0 PII</strong><span>Seguridad y marco legal en 22 jurisdicciones</span></a>
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdComm">Más <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdComm" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Recursos y transparencia">
+          <a class="bvc-dd-a" href="/colaborar/"><strong>Auditar mi Excel y colaborar</strong><span>Valida tu base en el navegador</span></a>
+          <a class="bvc-dd-a" href="/v/"><strong>Verificar constancia (QR)</strong><span>Comprueba códigos y sellos de estudio</span></a>
+          <a class="bvc-dd-a" href="/nosotros/"><strong>Acerca del proyecto y ética</strong><span>Autoría, fuentes primarias y revisión abierta</span></a>
+          <a class="bvc-dd-a" href="/privacidad/"><strong>Privacidad y anonimato</strong><span>Sin nombres ni correos en los tests</span></a>
         </div>
       </div>
     </nav>
@@ -579,58 +496,49 @@
           <span class="bvc-brand-p">BIVEC</span>
           <span class="bvc-brand-a">Open Lab</span>
         </a>
-        <p>Psicometría abierta, validada y privada en español para 22 países (Latinoamérica, España y Estados Unidos).</p>
+        <p>Proyecto independiente de psicometría abierta y gratuita en español, basado en instrumentos de dominio público y revisión por pares internacional.</p>
         <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
       </div>
 
       <div class="bvc-ftr-col">
-        <h4>Tests</h4>
+        <h4>Tests validados</h4>
         <a href="/evaluacion/">Catálogo de 4 tests</a>
-        <a href="/big-five/">Big Five (BF-ES)</a>
+        <a href="/big-five/">Big Five (IPIP-NEO-120)</a>
         <a href="/phq-gad/">PHQ-9 y GAD-7</a>
-        <a href="/orientacion-vocacional/">Orientación Vocacional</a>
+        <a href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
         <a href="/burnout-laboral/">Burnout Laboral (CBI-19)</a>
-        <a href="/phq-9/">Test PHQ-9 (Depresión)</a>
-        <a href="/gad-7/">Test GAD-7 (Ansiedad)</a>
       </div>
 
       <div class="bvc-ftr-col">
-        <h4>Manuales y API</h4>
-        <a href="/test-big-five-es/recursos">Manual Big Five (BF-ES)</a>
-        <a href="/test-phq-gad-es/recursos">Manual PHQ-9 / GAD-7</a>
-        <a href="/test-orientacion-vocacional/recursos">Manual Vocacional (Holland)</a>
-        <a href="/test-burnout-cbi/recursos">Manual Burnout CBI-19</a>
-        <a href="/burnout-laboral/meta-analisis-regema/">Meta-análisis REGEMA v1.5</a>
-        <a href="/tesis/">Matriz para tesis</a>
-        <a href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">API REST y MCP ↗</a>
-        <a href="/llms.txt">Índice para IA (llms.txt)</a>
-        <a href="/en/" hreflang="en">English &amp; Open Datasets (EN)</a>
-      </div>
-
-      <div class="bvc-ftr-col">
-        <h4>Plataforma</h4>
-        <a href="/app/" rel="nofollow">Mi cuenta</a>
+        <h4>Tesis y herramientas</h4>
+        <a href="/tesis/">Guía y matriz para tesis</a>
         <a href="/herramientas/">17 calculadoras APA 7</a>
         <a href="/instituciones/#planes">Planes y capacidades</a>
-        <a href="/colaborar/">Auditor Excel y colaborar</a>
-        <a href="/impacto/">Impacto abierto</a>
-        <a href="/v/">Verificador de constancias</a>
+        <a href="/colaborar/">Auditar mi Excel</a>
+        <a href="/app/" rel="nofollow">Mi cuenta</a>
       </div>
 
       <div class="bvc-ftr-col">
-        <h4>Laboratorio</h4>
-        <a href="/nosotros/">Acerca de nosotros</a>
-        <a href="/privacidad/">Privacidad</a>
-        <a href="/permanencia/">Pacto de permanencia</a>
+        <h4>Proyecto y ética</h4>
+        <a href="/nosotros/">Acerca del proyecto</a>
+        <a href="/impacto/">Transparencia y estado</a>
+        <a href="/privacidad/">Privacidad y anonimato</a>
         <a href="/terminos/">Términos y reembolsos</a>
-        <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub ↗</span></a>
-        <a href="https://zenodo.org/communities/psicometria-abierta" target="_blank" rel="noopener noreferrer">Zenodo ↗</a>
-        <a href="https://huggingface.co/bivec-open-lab" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="11" r="8"/><path d="M8.5 9.5c.3-.6 1.1-.6 1.4 0"/><path d="M14.1 9.5c.3-.6 1.1-.6 1.4 0"/><path d="M9.2 13.4c.8 1.1 2 1.6 2.8 1.6s2-.5 2.8-1.6"/><path d="M4.5 14.5c-1.2 1-1.3 2.7-.2 3.7 1 .9 2.5.7 3.7-.3l1.2-1.1"/><path d="M19.5 14.5c1.2 1 1.3 2.7.2 3.7-1 .9-2.5.7-3.7-.3l-1.2-1.1"/></svg><span>Hugging Face ↗</span></a>
+        <a href="/v/">Verificar constancia (QR)</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <h4>Desarrolladores e IA</h4>
+        <a href="/developers/">Portal API, MCP y PyPI</a>
+        <a href="/en/datasets/">Datasets abiertos (EN)</a>
+        <a href="/llms.txt">Índice técnico (llms.txt)</a>
+        <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer">GitHub (código MIT) ↗</a>
+        <a href="https://huggingface.co/bivec-open-lab" target="_blank" rel="noopener noreferrer">Hugging Face / Zenodo ↗</a>
       </div>
     </div>
     <div class="bvc-ftr-bot">
-      <span>© 2026 BIVEC Open Lab · Ciencia abierta</span>
-      <span>Sin datos personales · Licencias CC BY / MIT según instrumento · AERA / APA / NCME e ITC</span>
+      <span>© 2026 BIVEC Open Lab · Proyecto independiente de ciencia abierta</span>
+      <span>Anónimo por diseño · Fuentes primarias citadas · Licencias abiertas CC BY / MIT</span>
     </div>
   </div>
 </footer>

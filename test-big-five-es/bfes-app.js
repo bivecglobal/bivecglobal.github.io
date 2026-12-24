@@ -2169,7 +2169,9 @@ function renderThanksReceipt(done) {
       </div>
     </div>
     <p style="text-align:center;margin:1.25rem 0 0;font-size:0.78rem;color:var(--muted);">
-      Evaluación aplicada con <strong>BIVEC Open Lab</strong> · <a href="../evaluacion/" style="color:var(--accent);text-decoration:underline;text-underline-offset:2px;">Conoce nuestros instrumentos abiertos</a>
+      ${/^(investigaci|tesis|educaci|academ|docenc)/i.test(String((STUDY_META && STUDY_META.purpose) || "")) && !_canOpenDirect
+        ? `¿Harás tu tesis pronto? Aplica tests validados gratis y baja tablas Word APA 7 en <a href="../tesis/" style="color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:2px;">somosbivec.com/tesis →</a>`
+        : `Evaluación aplicada con <strong>BIVEC Open Lab</strong> · <a href="../evaluacion/" style="color:var(--accent);text-decoration:underline;text-underline-offset:2px;">Conoce nuestros instrumentos abiertos</a>`}
     </p>
   `;
   const copyBtn = document.getElementById("btnCopyReceipt");

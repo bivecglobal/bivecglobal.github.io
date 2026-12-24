@@ -467,17 +467,17 @@
 
     var relReg = createRelRegistry();
     var bodyParts = [];
-    bodyParts.push(buildParagraphXml("BIVEC OPEN LAB · SALIDA LISTA EN FORMATO APA 7 (CÁLCULO LOCAL 0 PII)", {
-      bold: true, size: 18, color: "475569", spaceBefore: 0, spaceAfter: 180
-    }, relReg));
-    bodyParts.push(buildParagraphXml(tableNumber, { bold: true, size: 24, spaceBefore: 60, spaceAfter: 80 }, relReg));
+    bodyParts.push(buildParagraphXml(tableNumber, { bold: true, size: 24, spaceBefore: 0, spaceAfter: 80 }, relReg));
     bodyParts.push(buildParagraphXml(tableTitle, { italic: true, size: 24, spaceBefore: 0, spaceAfter: 160 }, relReg));
     if (headers.length && rows.length) {
       bodyParts.push(buildApaTableXml(headers, rows, alignments, relReg));
     }
-    if (note) {
-      bodyParts.push(buildParagraphXml(note, { prefixItalic: "Nota. ", size: 20, spaceBefore: 120, spaceAfter: 200, line: 276 }, relReg));
+    var fullNote = String(note || "").trim();
+    if (fullNote.toLowerCase().indexOf("somosbivec.com") === -1) {
+      fullNote = (fullNote ? fullNote + (/[.!?]$/.test(fullNote) ? " " : ". ") : "") +
+        "Elaboración propia; cálculos verificados con BIVEC Open Lab (somosbivec.com).";
     }
+    bodyParts.push(buildParagraphXml(fullNote, { prefixItalic: "Nota. ", size: 20, spaceBefore: 120, spaceAfter: 200, line: 276 }, relReg));
     if (paragraphs.length) {
       bodyParts.push(buildParagraphXml("Redacción sugerida para el capítulo de Resultados / Metodología", {
         bold: true, size: 24, spaceBefore: 240, spaceAfter: 120
@@ -495,11 +495,11 @@
     if (isBfes) {
       bodyParts.push(buildParagraphXml(BFES_CITATION, { size: 22, hanging: true, spaceBefore: 0, spaceAfter: 120, line: 276 }, relReg));
     }
-    var swCitation = "Imbaquingo Castro, J. A. (2026). *BIVEC Open Lab: Infraestructura abierta de psicometría y estadística computacional en español* (Versión 1.5.0) [Software web]. BIVEC Open Lab. " + toolUrl;
+    var swCitation = "Imbaquingo Castro, J. A. (2026). *BIVEC Open Lab: Psicometría abierta y estadística APA 7 en español* [Software web]. BIVEC Open Lab. " + toolUrl;
     bodyParts.push(buildParagraphXml(swCitation, { size: 22, hanging: true, spaceBefore: 0, spaceAfter: 160, line: 276 }, relReg));
     bodyParts.push(buildParagraphXml(
-      "Generado localmente el " + nowIso + " en " + toolUrl + " · Cero datos enviados a servidor · Verificación abierta: https://somosbivec.com/permanencia/",
-      { italic: true, size: 18, color: "64748B", spaceBefore: 140, spaceAfter: 0 },
+      "Cálculo local del " + nowIso + " en " + toolUrl + " (sin subir tus datos a ningún servidor).",
+      { italic: true, size: 18, color: "64748B", spaceBefore: 120, spaceAfter: 0 },
       relReg
     ));
 
@@ -523,14 +523,23 @@
     if (location.pathname.indexOf("/app/") === 0 || location.pathname.indexOf("/test-") === 0) return;
     var existing = document.getElementById("bvcPostDocxTip");
     if (existing) existing.remove();
+    var shareUrl = String(location.href || "https://somosbivec.com/herramientas/").split("#")[0];
+    var waMsg = "Mira esta calculadora gratis para tesis: te saca la tabla lista en Word con formato APA 7 sin instalar SPSS: " + shareUrl;
+    var waHref = "https://wa.me/?text=" + encodeURIComponent(waMsg);
     var bar = document.createElement("div");
     bar.id = "bvcPostDocxTip";
     bar.setAttribute("role", "status");
-    bar.style.cssText = "position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9990;background:#142B47;color:#fff;padding:0.7rem 1rem;border-radius:12px;box-shadow:0 12px 32px rgba(15,23,42,.26);display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;max-width:min(540px,calc(100vw - 24px));font:500 0.82rem/1.4 Inter,-apple-system,sans-serif;";
-    bar.innerHTML = '<span>✓ <strong>Word APA 7 listo.</strong> ¿Aplicas Big Five o PHQ-9/GAD-7 a tu muestra? Recolecta online gratis (hasta 200 personas).</span><a href="/app/?mode=register&nueva=group" style="color:#99F6E4;font-weight:700;text-decoration:underline;white-space:nowrap;">Crear enlace gratis →</a><button type="button" aria-label="Cerrar aviso" style="background:none;border:none;color:#CBD5E1;font-size:1.1rem;cursor:pointer;padding:0 2px;margin-left:auto;">×</button>';
+    bar.style.cssText = "position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9990;background:#142B47;color:#fff;padding:0.78rem 1.05rem;border-radius:12px;box-shadow:0 14px 34px rgba(15,23,42,.28);display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;max-width:min(620px,calc(100vw - 24px));font:500 0.82rem/1.42 Inter,-apple-system,sans-serif;";
+    bar.innerHTML =
+      '<div style="flex:1 1 260px;">✓ <strong>Tabla Word APA 7 lista.</strong> ¿También aplicas encuestas (Big Five, PHQ-9/GAD-7, Holland o Burnout) a tu muestra gratis?</div>' +
+      '<div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">' +
+        '<a href="' + waHref + '" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.35rem;background:#0F766E;color:#fff;font-weight:700;padding:0.38rem 0.72rem;border-radius:8px;text-decoration:none;white-space:nowrap;">Enviar por WhatsApp</a>' +
+        '<a href="/tesis/" style="color:#99F6E4;font-weight:700;text-decoration:underline;white-space:nowrap;">Ver 4 tests gratis →</a>' +
+        '<button type="button" aria-label="Cerrar aviso" style="background:none;border:none;color:#CBD5E1;font-size:1.15rem;cursor:pointer;padding:0 2px;">×</button>' +
+      '</div>';
     bar.querySelector("button").onclick = function () { bar.remove(); };
     document.body.appendChild(bar);
-    setTimeout(function () { if (bar.parentNode) bar.remove(); }, 11000);
+    setTimeout(function () { if (bar.parentNode) bar.remove(); }, 14000);
   }
 
   /**
@@ -607,7 +616,7 @@
       ["Código de estudio", info.studyCode || "—"],
       ["Instrumento validado", info.instrumentName || "Instrumento abierto BIVEC"],
       ["Institución / contexto", info.institution || "No especificada"],
-      ["Marco ético y legal", info.legalFramework || "Helsinki / CIOMS · 0 PII"],
+      ["Marco ético y legal", info.legalFramework || "Helsinki / CIOMS · Anónimo (sin datos personales)"],
       ["Referencia comité de ética", info.ceishRef || "No declarada"],
       ["Protocolos recibidos (N)", String(info.totalN || 0)],
       ["Protocolos válidos (n)", String(info.validN || 0)],
@@ -620,7 +629,7 @@
     return downloadTableDocx({
       filename: "BIVEC_Constancia_Aplicacion_" + String(info.studyCode || "Estudio").replace(/[^A-Za-z0-9_-]/g, "") + ".docx",
       tableNumber: "Anexo Metodológico",
-      tableTitle: "Constancia técnica de aplicación digital y verificación de datos (0 PII)",
+      tableTitle: "Constancia técnica de aplicación digital y verificación de datos (anónimo)",
       headers: ["Parámetro auditable", "Registro verificado"],
       rows: rows,
       alignments: ["left", "left"],
@@ -628,7 +637,7 @@
       toolUrl: "https://somosbivec.com/v/",
       note: "Esta constancia certifica únicamente métricas agregadas de recolección sin almacenar nombres, correos ni identificadores personales. Cualquier miembro del tribunal o comité de ética puede comprobar su autenticidad en " + verifyHref + ".",
       paragraphs: [
-        "La recolección de datos se realizó mediante la infraestructura abierta BIVEC Open Lab (https://somosbivec.com/) bajo arquitectura de cero datos personales identificables (0 PII), con aceptación electrónica obligatoria del consentimiento informado previa al primer ítem y control automático de calidad psicométrica.",
+        "La recolección de datos se realizó mediante la plataforma abierta BIVEC Open Lab (https://somosbivec.com/) de forma anónima (sin nombres completos, documentos de identidad ni correos de los participantes), con aceptación electrónica obligatoria del consentimiento informado previa al primer ítem y control automático de calidad psicométrica.",
         "De los " + (info.totalN || 0) + " protocolos recibidos en el estudio " + (info.studyCode || "") + ", " + (info.validN || 0) + " superaron los criterios psicométricos de validez temporal y consistencia interna (" + Math.max(0, (info.totalN || 0) - (info.validN || 0)) + " marcados para revisión). Ventana registrada: primer registro " + (info.firstRecordUtc || "—") + ", último registro " + (info.lastRecordUtc || "—") + ". Verificación permanente: " + verifyHref + "."
       ],
       toolSlug: "anexo-metodologico",

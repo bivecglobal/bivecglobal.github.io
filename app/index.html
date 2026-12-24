@@ -369,7 +369,12 @@
       <a href="../" style="display:inline-flex;align-items:center;gap:0.35rem;font-size:0.8rem;color:var(--muted);min-height:32px;">← BIVEC Open Lab</a>
     </div>
     <div class="auth-brand">BIVEC <span>Open Lab</span></div>
-    <p class="auth-sub">Guarda tus evaluaciones y ábrelas desde cualquier dispositivo.</p>
+    <p class="auth-sub" style="margin-bottom:0.7rem;">Crea enlaces anónimos y guarda tus evaluaciones desde cualquier dispositivo.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:0.35rem 0.65rem;margin-bottom:1rem;padding:0.55rem 0.72rem;background:#F8FAFC;border:1px solid var(--line);border-radius:9px;font-size:0.75rem;color:#334155;line-height:1.4;">
+      <span>✓ <strong>Gratis</strong> hasta 200 respuestas</span>
+      <span>✓ <strong>Excel</strong> listo para SPSS</span>
+      <span>✓ <strong>Informes</strong> PDF y Word</span>
+    </div>
 
     <div id="authTabsBox" class="auth-tabs">
       <button id="tabLogin" type="button" class="auth-tab active" onclick="setAuthMode('login')">Iniciar sesión</button>
@@ -620,7 +625,7 @@
               <span class="cs-chk" style="display:none;color:var(--accent);flex-shrink:0;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
             </button>
             <button type="button" class="cselect-opt" data-family="vocacional" onclick="pickEvalFamily('vocacional',this)">
-              <span><strong>Orientación Vocacional (Holland)</strong><small style="display:block;font-size:0.74rem;color:var(--muted);font-weight:400;">30 preguntas · 3–4 min · 22 países</small></span>
+              <span><strong>Orientación Vocacional (Holland)</strong><small style="display:block;font-size:0.74rem;color:var(--muted);font-weight:400;">30 preguntas · 3–4 min · Salarios y carreras</small></span>
               <span class="cs-chk" style="display:none;color:var(--accent);flex-shrink:0;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
             </button>
             <button type="button" class="cselect-opt" data-family="burnout" onclick="pickEvalFamily('burnout',this)">
@@ -628,52 +633,6 @@
               <span class="cs-chk" style="display:none;color:var(--accent);flex-shrink:0;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
             </button>
           </div>
-        </div>
-      </div>
-      <div style="margin:-0.25rem 0 0.85rem;">
-        <label style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;padding:0.55rem 0.72rem;border:1px dashed #CBD5E1;border-radius:9px;background:#F8FAFC;cursor:pointer;font-size:0.8rem;color:var(--ink);">
-          <span style="display:flex;align-items:center;gap:0.45rem;">
-            <input type="checkbox" id="evCombineChk" onchange="toggleCombineBattery(this.checked)" style="margin:0;width:15px;height:15px;accent-color:var(--accent);">
-            <span>Aplicar 2 tests seguidos</span>
-          </span>
-          <span id="evCombineBadge" style="font-size:0.7rem;font-weight:700;padding:0.12rem 0.5rem;border-radius:999px;background:#ECFDF5;color:#0F766E;">Gratis</span>
-        </label>
-        <div id="evBatteryBanner" style="display:none;margin-top:0.5rem;background:#F8FAFC;border:1px solid var(--line);border-radius:11px;padding:0.75rem 0.8rem;">
-          <style>@media(max-width:480px){#evBatteryBanner .ev-bat-grid{grid-template-columns:1fr!important;}#evBatteryBanner .ev-bat-arrow{margin:0 auto;transform:rotate(90deg);}}</style>
-          <div class="ev-bat-grid" style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:0.4rem;">
-            <div style="background:#fff;border:1px solid #CBD5E1;border-radius:8px;padding:0.38rem 0.45rem;min-width:0;">
-              <div style="font-size:0.65rem;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:0.15rem;">Test 1</div>
-              <select id="evBat1" aria-label="Primer test de la batería" onchange="syncBatteryPair(1)" style="width:100%;border:none;background:transparent;font:inherit;font-size:0.79rem;font-weight:600;color:var(--ink);padding:0;outline:none;cursor:pointer;">
-                <option value="bf-es">Big Five</option>
-                <option value="vocacional">Vocacional (Holland)</option>
-                <option value="phq-gad">PHQ-9 / GAD-7</option>
-                <option value="burnout">Burnout (CBI-19)</option>
-              </select>
-            </div>
-            <div class="ev-bat-arrow" style="width:24px;height:24px;border-radius:999px;background:#142B47;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:0.9rem;">→</div>
-            <div style="background:#fff;border:1px solid #CBD5E1;border-radius:8px;padding:0.38rem 0.45rem;min-width:0;">
-              <div style="font-size:0.65rem;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:0.15rem;">Test 2</div>
-              <select id="evBat2" aria-label="Segundo test de la batería" onchange="syncBatteryPair(2)" style="width:100%;border:none;background:transparent;font:inherit;font-size:0.79rem;font-weight:600;color:var(--ink);padding:0;outline:none;cursor:pointer;">
-                <option value="vocacional" selected>Vocacional (Holland)</option>
-                <option value="phq-gad">PHQ-9 / GAD-7</option>
-                <option value="bf-es">Big Five</option>
-                <option value="burnout">Burnout (CBI-19)</option>
-              </select>
-            </div>
-          </div>
-          <div id="evBatPhqWrap" style="margin-top:0.55rem;display:none;">
-            <div style="font-size:0.72rem;font-weight:600;color:var(--muted);margin-bottom:0.3rem;">En PHQ-9 / GAD-7 evaluar:</div>
-            <div id="evBatPhqGrid" class="seg-grid seg-3">
-              <button type="button" class="seg-opt active" data-v="phq-gad-es-1.0" onclick="pickPhqSub('phq-gad-es-1.0',this)" style="padding:0.36rem 0.25rem;font-size:0.74rem;">Ambos (16)</button>
-              <button type="button" class="seg-opt" data-v="phq9-es-1.0" onclick="pickPhqSub('phq9-es-1.0',this)" style="padding:0.36rem 0.25rem;font-size:0.74rem;">Depresión (9)</button>
-              <button type="button" class="seg-opt" data-v="gad7-es-1.0" onclick="pickPhqSub('gad7-es-1.0',this)" style="padding:0.36rem 0.25rem;font-size:0.74rem;">Ansiedad (7)</button>
-            </div>
-          </div>
-          <div style="display:flex;align-items:center;justify-content:center;gap:0.4rem;margin-top:0.55rem;padding-top:0.5rem;border-top:1px dashed #CBD5E1;font-size:0.74rem;font-weight:600;color:#0F766E;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-            <span>Envías 1 enlace · Recibes 2 informes</span>
-          </div>
-          <div id="evBatCreditHint" style="display:none;margin-top:0.45rem;font-size:0.73rem;font-weight:600;color:#0F766E;text-align:center;">Tienes 1 pase de estudio disponible para activar esta evaluación</div>
         </div>
       </div>
       <div id="evPhqSubWrap" class="field" style="display:none;">
@@ -688,30 +647,10 @@
         <label id="evNameLbl" for="evName">Código o iniciales</label>
         <input id="evName" type="text" maxlength="40" placeholder="Ej. PAC-01">
       </div>
-      <div class="field">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.3rem;">
-          <label style="margin:0;">Guardar en carpeta (opcional)</label>
-          <button type="button" class="proj-add" style="font-size:0.75rem;" onclick="toggleInlineFolder()">+ Nueva carpeta</button>
-        </div>
-        <input id="evProj" type="hidden" value="">
-        <div id="csEvProj" class="cselect">
-          <button type="button" class="cselect-btn" onclick="toggleCSelect(event,'csEvProj')">
-            <span id="csEvProjLbl">Sin carpeta (General)</span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div id="csEvProjMenu" class="cselect-menu"></div>
-        </div>
-        <div id="inlineFolderBox" style="display:none;margin-top:0.5rem;padding:0.65rem;background:var(--bg);border:1px solid var(--line);border-radius:8px;">
-          <div style="display:flex;gap:0.45rem;align-items:center;">
-            <input id="inlineFolderName" type="text" maxlength="60" aria-label="Nombre de la nueva carpeta" placeholder="Nombre (ej. Pacientes 2026)" style="height:36px;flex:1;">
-            <button type="button" class="btn btn-sm" onclick="createInlineFolder(this)">Crear</button>
-          </div>
-        </div>
-      </div>
       <div class="field" style="margin-bottom:0.85rem;">
         <label for="evJurisdiction">País (consentimiento legal y líneas de apoyo)</label>
         <select id="evJurisdiction" onchange="onEvJurisdictionChange(this)" style="width:100%;height:39px;padding:0 0.65rem;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:0.83rem;color:var(--ink);"></select>
-        <div id="evJurisdictionHint" style="font-size:0.72rem;color:var(--muted);margin-top:0.25rem;line-height:1.35;">Se detecta según tu ubicación y puedes cambiarlo en 1 clic (21 países hispanohablantes + Internacional).</div>
+        <div id="evJurisdictionHint" style="font-size:0.72rem;color:var(--muted);margin-top:0.25rem;line-height:1.35;">Detectado automáticamente; puedes cambiarlo en 1 clic.</div>
       </div>
       <div id="evGrpOpts" style="display:none;">
         <div class="field">
@@ -726,12 +665,82 @@
           </div>
         </div>
         <p style="margin:0 0 0.6rem;font-size:0.77rem;color:var(--muted);line-height:1.45;">Gratis: 1 a 200 personas · <button type="button" onclick="openAppPaywall('pre_create_cap')" style="border:none;background:none;padding:0;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;">¿Hasta 500 o 2.000?</button></p>
-        <details id="evAdvOpts" class="adv-disc">
-          <summary id="evAdvSum">Opciones avanzadas</summary>
-          <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.81rem;color:var(--ink);margin:0.55rem 0 0.25rem;cursor:pointer;min-height:32px;">
-            <input type="checkbox" id="evShowRes" onchange="syncEvAdvLabel()"> Permitir que cada participante vea sus resultados
-          </label>
-          <div id="evShowResNote" style="font-size:0.74rem;color:var(--muted);line-height:1.4;">Recomendado solo para docencia o talleres.</div>
+      </div>
+      <details id="evAdvOpts" class="adv-disc" style="margin-bottom:0.85rem;">
+        <summary id="evAdvSum">Más opciones (carpeta, unir 2 tests, resultados y comité de ética)</summary>
+        <div style="margin-top:0.65rem;">
+          <div style="margin:0 0 0.75rem;">
+            <label style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;padding:0.55rem 0.72rem;border:1px dashed #CBD5E1;border-radius:9px;background:#F8FAFC;cursor:pointer;font-size:0.8rem;color:var(--ink);">
+              <span style="display:flex;align-items:center;gap:0.45rem;">
+                <input type="checkbox" id="evCombineChk" onchange="toggleCombineBattery(this.checked)" style="margin:0;width:15px;height:15px;accent-color:var(--accent);">
+                <span>Aplicar 2 tests seguidos en 1 enlace</span>
+              </span>
+              <span id="evCombineBadge" style="font-size:0.7rem;font-weight:700;padding:0.12rem 0.5rem;border-radius:999px;background:#ECFDF5;color:#0F766E;">Gratis</span>
+            </label>
+            <div id="evBatteryBanner" style="display:none;margin-top:0.5rem;background:#F8FAFC;border:1px solid var(--line);border-radius:11px;padding:0.75rem 0.8rem;">
+              <style>@media(max-width:480px){#evBatteryBanner .ev-bat-grid{grid-template-columns:1fr!important;}#evBatteryBanner .ev-bat-arrow{margin:0 auto;transform:rotate(90deg);}}</style>
+              <div class="ev-bat-grid" style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:0.4rem;">
+                <div style="background:#fff;border:1px solid #CBD5E1;border-radius:8px;padding:0.38rem 0.45rem;min-width:0;">
+                  <div style="font-size:0.65rem;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:0.15rem;">Test 1</div>
+                  <select id="evBat1" aria-label="Primer test de la batería" onchange="syncBatteryPair(1)" style="width:100%;border:none;background:transparent;font:inherit;font-size:0.79rem;font-weight:600;color:var(--ink);padding:0;outline:none;cursor:pointer;">
+                    <option value="bf-es">Big Five</option>
+                    <option value="vocacional">Vocacional (Holland)</option>
+                    <option value="phq-gad">PHQ-9 / GAD-7</option>
+                    <option value="burnout">Burnout (CBI-19)</option>
+                  </select>
+                </div>
+                <div class="ev-bat-arrow" style="width:24px;height:24px;border-radius:999px;background:#142B47;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:0.9rem;">→</div>
+                <div style="background:#fff;border:1px solid #CBD5E1;border-radius:8px;padding:0.38rem 0.45rem;min-width:0;">
+                  <div style="font-size:0.65rem;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:0.15rem;">Test 2</div>
+                  <select id="evBat2" aria-label="Segundo test de la batería" onchange="syncBatteryPair(2)" style="width:100%;border:none;background:transparent;font:inherit;font-size:0.79rem;font-weight:600;color:var(--ink);padding:0;outline:none;cursor:pointer;">
+                    <option value="vocacional" selected>Vocacional (Holland)</option>
+                    <option value="phq-gad">PHQ-9 / GAD-7</option>
+                    <option value="bf-es">Big Five</option>
+                    <option value="burnout">Burnout (CBI-19)</option>
+                  </select>
+                </div>
+              </div>
+              <div id="evBatPhqWrap" style="margin-top:0.55rem;display:none;">
+                <div style="font-size:0.72rem;font-weight:600;color:var(--muted);margin-bottom:0.3rem;">En PHQ-9 / GAD-7 evaluar:</div>
+                <div id="evBatPhqGrid" class="seg-grid seg-3">
+                  <button type="button" class="seg-opt active" data-v="phq-gad-es-1.0" onclick="pickPhqSub('phq-gad-es-1.0',this)" style="padding:0.36rem 0.25rem;font-size:0.74rem;">Ambos (16)</button>
+                  <button type="button" class="seg-opt" data-v="phq9-es-1.0" onclick="pickPhqSub('phq9-es-1.0',this)" style="padding:0.36rem 0.25rem;font-size:0.74rem;">Depresión (9)</button>
+                  <button type="button" class="seg-opt" data-v="gad7-es-1.0" onclick="pickPhqSub('gad7-es-1.0',this)" style="padding:0.36rem 0.25rem;font-size:0.74rem;">Ansiedad (7)</button>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:center;gap:0.4rem;margin-top:0.55rem;padding-top:0.5rem;border-top:1px dashed #CBD5E1;font-size:0.74rem;font-weight:600;color:#0F766E;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                <span>Envías 1 enlace · Recibes 2 informes</span>
+              </div>
+              <div id="evBatCreditHint" style="display:none;margin-top:0.45rem;font-size:0.73rem;font-weight:600;color:#0F766E;text-align:center;">Tienes 1 pase de estudio disponible para activar esta evaluación</div>
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:0.65rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.3rem;">
+              <label style="margin:0;">Guardar en carpeta (opcional)</label>
+              <button type="button" class="proj-add" style="font-size:0.75rem;" onclick="toggleInlineFolder()">+ Nueva carpeta</button>
+            </div>
+            <input id="evProj" type="hidden" value="">
+            <div id="csEvProj" class="cselect">
+              <button type="button" class="cselect-btn" onclick="toggleCSelect(event,'csEvProj')">
+                <span id="csEvProjLbl">Sin carpeta (General)</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div id="csEvProjMenu" class="cselect-menu"></div>
+            </div>
+            <div id="inlineFolderBox" style="display:none;margin-top:0.5rem;padding:0.65rem;background:var(--bg);border:1px solid var(--line);border-radius:8px;">
+              <div style="display:flex;gap:0.45rem;align-items:center;">
+                <input id="inlineFolderName" type="text" maxlength="60" aria-label="Nombre de la nueva carpeta" placeholder="Nombre (ej. Pacientes 2026)" style="height:36px;flex:1;">
+                <button type="button" class="btn btn-sm" onclick="createInlineFolder(this)">Crear</button>
+              </div>
+            </div>
+          </div>
+          <div id="evShowResWrap" style="display:none;">
+            <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.81rem;color:var(--ink);margin:0.55rem 0 0.25rem;cursor:pointer;min-height:32px;">
+              <input type="checkbox" id="evShowRes" onchange="syncEvAdvLabel()"> Permitir que cada participante vea sus resultados
+            </label>
+            <div id="evShowResNote" style="font-size:0.74rem;color:var(--muted);line-height:1.4;">Recomendado solo para docencia o talleres (grupos).</div>
+          </div>
           <div id="evPhq8OptWrap" style="display:none;margin-top:0.65rem;padding-top:0.55rem;border-top:1px solid var(--line);">
             <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.81rem;color:var(--ink);margin:0 0 0.2rem;cursor:pointer;min-height:32px;">
               <input type="checkbox" id="evPhq8Mode" onchange="syncEvalInstrument()"> Omitir pregunta 9 (autolesión · PHQ-8)
@@ -746,8 +755,8 @@
             </div>
             <div style="font-size:0.72rem;color:var(--muted);margin-top:0.3rem;line-height:1.38;">Aparecen en el consentimiento del participante y en el anexo descargable.</div>
           </div>
-        </details>
-      </div>
+        </div>
+      </details>
       <div id="evErr" class="err-msg"></div>
       <button id="evCreateBtn" class="btn btn-full" style="min-height:46px;" onclick="createSuiteStudy()">Crear enlace</button>
     </div>
@@ -2551,8 +2560,10 @@ function toggleCombineBattery(on) {
   if (chk) chk.checked = Boolean(on);
   const sw = document.getElementById("evSingleInstWrap");
   const bb = document.getElementById("evBatteryBanner");
+  const adv = document.getElementById("evAdvOpts");
   if (sw) sw.style.display = on ? "none" : "block";
   if (bb) bb.style.display = on ? "block" : "none";
+  if (on && adv) adv.open = true;
   if (on) {
     pickEvalFamily("battery");
   } else {
@@ -2677,15 +2688,18 @@ function syncEvalInstrument() {
 
 function syncEvAdvLabel() {
   const chk = document.getElementById("evShowRes");
+  const bat = document.getElementById("evCombineChk");
   const p8 = document.getElementById("evPhq8Mode");
   const sum = document.getElementById("evAdvSum");
   const note = document.getElementById("evShowResNote");
-  const showOn = Boolean(chk && chk.checked);
+  const showOn = Boolean(chk && chk.checked && evalTab === "group");
+  const batOn = Boolean(bat && bat.checked);
   const p8On = Boolean(p8 && p8.checked && document.getElementById("evPhq8OptWrap")?.style.display !== "none");
   const tags = [];
+  if (batOn) tags.push("2 tests seguidos");
   if (showOn) tags.push("resultados visibles");
   if (p8On) tags.push("sin pregunta 9");
-  if (sum) sum.textContent = tags.length ? `Opciones avanzadas (${tags.join(" · ")})` : "Opciones avanzadas";
+  if (sum) sum.textContent = tags.length ? `Más opciones (${tags.join(" · ")})` : "Más opciones (carpeta, unir 2 tests, resultados y comité de ética)";
   if (note) note.style.color = showOn ? "#92400e" : "var(--muted)";
 }
 
@@ -2731,6 +2745,8 @@ function setEvalTab(t) {
   document.getElementById("evTabOne").classList.toggle("active", t === "one");
   document.getElementById("evTabGrp").classList.toggle("active", t === "group");
   document.getElementById("evGrpOpts").style.display = t === "group" ? "block" : "none";
+  const srw = document.getElementById("evShowResWrap");
+  if (srw) srw.style.display = t === "group" ? "block" : "none";
   document.getElementById("evErr").textContent = "";
   document.getElementById("evNameLbl").textContent = t === "one" ? "Código o iniciales (sin nombre completo)" : "Nombre del grupo";
   document.getElementById("evName").placeholder = t === "one" ? "Ej. PAC-01" : "Ej. Ventas-2026";

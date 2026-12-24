@@ -92,13 +92,13 @@
   <script src="../shared/bivec-apa-citation.js?v=20261223v12" defer></script>
   <script src="../shared/bivec-paywall.js?v=20261223v13" defer></script>
   <script src="../shared/bivec-consent-legal.js?v=20261223v7" defer></script>
-  <script src="../shared/bivec-docx-apa7.js?v=20261223v7" defer></script>
+  <script src="../shared/bivec-docx-apa7.js?v=20261223v14" defer></script>
   <script src="../shared/bivec-local-roster.js?v=20261223v13" defer></script>
   <script src="../shared/bivec-panel-partner.js?v=20261223v7" defer></script>
   <script src="../shared/bivec-download.js?v=20261223v13" defer></script>
   <script src="./vocational-v2-engine.js?v=20261223v13" defer></script>
   <script src="../orientacion-vocacional/vocational-export.js?v=20261223v13" defer></script>
-  <script src="./vocational-standalone.js?v=20261223v13" defer></script>
+  <script src="./vocational-standalone.js?v=20261223v14" defer></script>
 </head>
 <body>
 <div id="bivecToast" class="toast-pill no-print" role="status" aria-live="polite"></div>
@@ -149,22 +149,22 @@
       <label for="startCountrySel">País laboral:
         <select id="startCountrySel" class="voc-country-sel" aria-label="País de referencia salarial"></select>
       </label>
-      <button type="button" id="aulaToggleChip" class="voc-aula-chip" onclick="window.VocApp&&window.VocApp.toggleClassroomMode()">Modo Aula (&lt;18 · 0 PII local)</button>
+      <button type="button" id="aulaToggleChip" class="voc-aula-chip" onclick="window.VocApp&&window.VocApp.toggleClassroomMode()">Modo Colegio (sin datos de menores)</button>
     </div>
 
     <details id="vocBankSelectorBox" class="voc-bank-box" style="padding:0.58rem 0.85rem;">
       <summary style="cursor:pointer;font-size:0.8rem;font-weight:600;color:var(--muted);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
-        <span>Banco activo: <strong style="color:var(--ink);">O*NET® Mini-IP 30 (Estándar validado)</strong></span>
-        <span style="color:var(--accent);text-decoration:underline;font-size:0.76rem;">Cambiar / modo investigador ▾</span>
+        <span>Ajustes para investigadores (banco experimental)</span>
+        <span style="color:var(--accent);text-decoration:underline;font-size:0.76rem;">Ver banco activo ▾</span>
       </summary>
       <div class="voc-bank-grid" role="radiogroup" aria-label="Selección de banco vocacional" style="margin-top:0.65rem;">
         <button type="button" id="vocModeBtnOnet" class="voc-bank-opt active" role="radio" aria-checked="true" onclick="window.VocApp&&window.VocApp.setItemMode('onet')">
-          <strong>Modo Estándar Validado · O*NET® Mini-IP 30</strong>
-          <span>Predeterminado · 30 ítems oficiales literales (α = 0,74 a 0,81; RSQ = 0,99 · CC BY-ND 4.0)</span>
+          <strong>Estándar Validado · O*NET® Mini-IP 30 (recomendado)</strong>
+          <span>Predeterminado · 30 ítems oficiales literales (α = 0,74 a 0,81; Rounds et al., 2016)</span>
         </button>
         <button type="button" id="vocModeBtnBeta" class="voc-bank-opt" role="radio" aria-checked="false" onclick="window.VocApp&&window.VocApp.setItemMode('bivec_beta')">
-          <strong>Modo Moderno 2026 · BIVEC-IP-30 v2.0-beta</strong>
-          <span>30 actividades actuales (IA, UX, energías limpias · CC BY 4.0 · Fase de calibración)</span>
+          <strong>Solo investigación · BIVEC-IP-30 v2.0-beta</strong>
+          <span>Banco exploratorio en calibración (sin baremos ni alfas propias aún)</span>
         </button>
       </div>
     </details>
@@ -174,7 +174,7 @@
     </div>
 
     <div id="aulaBanner" class="voc-aula-note">
-      <strong>Modo Aula 0-PII activo (menores de 18 años):</strong> Todo se califica localmente en este navegador sin enviar datos al servidor. Al terminar cada estudiante puedes guardarlo por alias anónimo (ej. <code>EST-001</code>) y descargar en 1 clic el ZIP con el Informe Grupal + todos los informes Word (.docx) con gráficos + Excel.
+      <strong>Modo Colegio activo (sin datos de menores):</strong> Todo se califica localmente en este navegador sin enviar datos al servidor. Al terminar cada estudiante puedes guardarlo por alias anónimo (ej. <code>EST-001</code>) y descargar en 1 clic el ZIP del curso (gratis hasta 30 estudiantes) con el Informe Grupal + informes Word (.docx) + Excel.
     </div>
 
     <div id="invitePidWrap" class="field" style="display:none;margin-bottom:1.1rem;">
@@ -184,7 +184,7 @@
     </div>
 
     <details id="inviteDemoWrap" class="adv-disc" style="display:none;margin-bottom:1rem;">
-      <summary>Datos sociodemográficos opcionales (edad, sexo y escolaridad · 0 PII)</summary>
+      <summary>Datos sociodemográficos opcionales (edad, sexo y escolaridad · anónimo)</summary>
       <div class="qe-grid" style="margin-top:0.65rem;">
         <div><label for="inviteAgeInp">Edad (opcional)</label><input id="inviteAgeInp" type="number" min="12" max="99" placeholder="Ej. 20"></div>
         <div><label for="inviteSexSel">Sexo (opcional)</label><select id="inviteSexSel"><option value="N">Prefiero no decir</option><option value="F">Mujer</option><option value="M">Hombre</option><option value="O">Otro</option></select></div>
@@ -292,7 +292,7 @@
     <!-- PANEL LOCAL MODO AULA (<18) CON TRIAJE DECE Y SEGUIMIENTO T1 -> T2 -->
     <div id="classroomCohortCard" class="guest-box" style="display:none;border-color:#99F6E4;background:#F8FAFC;">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:0.6rem;flex-wrap:wrap;margin-bottom:0.55rem;">
-        <strong style="color:#0F766E;">Cohorte local Modo Aula (<span id="vocClassCount">0</span> registros 0-PII)</strong>
+        <strong style="color:#0F766E;">Cohorte local Modo Colegio (<span id="vocClassCount">0</span> registros anónimos)</strong>
         <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
           <button type="button" id="vocClassZipBtn" class="btn btn-sm" disabled onclick="window.VocApp&&window.VocApp.downloadClassroomZip()">Descargar ZIP del curso</button>
           <button type="button" class="btn btn-ghost btn-sm" onclick="window.VocApp&&window.VocApp.downloadParentalDocx()">Consentimiento parental (.docx)</button>
@@ -330,7 +330,7 @@
           <thead><tr><th>Criterio auditable</th><th>CHASIDE (98 ítems Sí/No)</th><th>Tests comerciales cerrados</th><th>BIVEC Vocacional (O*NET + Big Five)</th></tr></thead>
           <tbody>
             <tr><td><strong>Evidencia psicométrica</strong></td><td>Sin autor verificado; sin manual oficial ni pasarela internacional (estudios 2018 y 2026)</td><td>Baremos propietarios de pago</td><td><strong>α = 0,74 a 0,81 · RSQ hexagonal = 0,99 (Rounds et al., 2016)</strong></td></tr>
-            <tr><td><strong>Uso en tesis (DSpace) y aula</strong></td><td>Cuestionado por jurados académicos</td><td>Prohibido reproducir ítems</td><td><strong>Autorizado (O*NET Tools Developer License · 0 PII)</strong></td></tr>
+            <tr><td><strong>Uso en tesis (DSpace) y aula</strong></td><td>Cuestionado por jurados académicos</td><td>Prohibido reproducir ítems</td><td><strong>Autorizado (O*NET Tools Developer License · Anónimo)</strong></td></tr>
             <tr><td><strong>Informes y cruce laboral</strong></td><td>Lista estática sin salarios ni gráficos</td><td>Cobro por pin individual</td><td><strong>Word (.docx) con gráficos + referencias salariales oficiales en 6 mercados clave y pasarela educativa en 22 jurisdicciones (USD 0 hasta 200)</strong></td></tr>
           </tbody>
         </table>
@@ -345,7 +345,7 @@
       </div>
 
       <footer class="bf-seo-foot">
-        <span><strong>BIVEC Open Lab</strong> · O*NET Tools License &amp; CC BY 4.0 · 0 PII</span>
+        <span><strong>BIVEC Open Lab</strong> · O*NET Tools License &amp; CC BY 4.0 · Anónimo</span>
         <span style="display:flex;gap:0.9rem;flex-wrap:wrap;">
           <a href="../">Inicio</a>
           <a href="../orientacion-vocacional/">Guía vocacional</a>
@@ -462,15 +462,15 @@
       </div>
     </div>
 
-    <!-- ENRIQUECEDOR INTEGRAL v2.0 (VALORES + INDECISIÓN CDDQ/FOBO + BF-ES-20 INTEGRADO) -->
+    <!-- ENRIQUECEDOR EXPLORATORIO OPCIONAL (VALORES + INDECISIÓN + PERSONALIDAD BREVE) -->
     <div id="vocV2EnricherCard" class="rep-card no-print">
       <div class="card-kicker">
-        <strong>Ajuste Integral v2.0 (Opcional · 60 s): Valores Laborales + Indecisión + Personalidad BF-ES-20</strong>
-        <span id="vocV2FormulaChip" style="color:var(--accent);font-weight:700;">100 % RIASEC puro</span>
+        <strong>Explorar valores laborales y personalidad (opcional · 60 s)</strong>
+        <span id="vocV2FormulaChip" style="color:var(--accent);font-weight:700;">100 % Holland puro</span>
       </div>
-      <p style="margin:0 0 0.7rem;font-size:0.83rem;color:var(--muted);line-height:1.52;">Combina tus intereses de Holland con tus <strong>4 valores laborales</strong>, el tamiz breve de <strong>indecisión/FOBO (4 ítems)</strong> y el módulo <strong>BF-ES-20 (CC0)</strong> mediante fórmula transparente abierta (<code>0,60·RIASEC + 0,25·Valores + 0,15·Big Five</code>). Siempre conservamos visible el ajuste puro RIASEC.</p>
+      <p style="margin:0 0 0.7rem;font-size:0.83rem;color:var(--muted);line-height:1.52;">De forma exploratoria puedes añadir tus <strong>4 valores laborales</strong>, 4 preguntas de claridad vocacional y un breve perfil de personalidad para enriquecer tu entrevista; tu puntaje principal de Holland (O*NET®) siempre se mantiene visible por separado.</p>
 
-      <details class="adv-disc" open>
+      <details class="adv-disc">
         <summary>1. Tus 4 Valores Laborales Prioritarios (1 = Nada importante · 5 = Imprescindible)</summary>
         <div id="vocValuesSlot" style="margin-top:0.5rem;"></div>
       </details>
@@ -552,7 +552,7 @@
       <div class="qe-grid">
         <div><label for="vocOrgNameInp">Institución, colegio o consultorio</label><input id="vocOrgNameInp" type="text" placeholder="Ej. Dpto. de Orientación"></div>
         <div><label for="vocCounselorInp">Profesional o evaluador/a</label><input id="vocCounselorInp" type="text" placeholder="Ej. Psic. Ana López"></div>
-        <div><label for="vocAliasInp">Código o alias en el informe (0 PII)</label><input id="vocAliasInp" type="text" placeholder="Ej. EST-014"></div>
+        <div><label for="vocAliasInp">Código o alias en el informe (anónimo)</label><input id="vocAliasInp" type="text" placeholder="Ej. EST-014"></div>
       </div>
       <label class="chk-inline" style="margin:0.75rem 0 0.7rem;font-size:0.8rem;width:100%;">
         <input type="checkbox" id="vocCommercialExportChk">
@@ -564,9 +564,9 @@
       </div>
     </details>
 
-    <!-- GUARDAR EN COHORTE MODO AULA (<18) -->
+    <!-- GUARDAR EN COHORTE MODO COLEGIO (<18) -->
     <div id="vocClassroomSaveBox" class="rep-card no-print" style="display:none;border-left:3px solid #0F766E;">
-      <strong style="font-size:0.92rem;color:#0F766E;">Guardar este alumno en la cohorte local (Modo Aula 0-PII)</strong>
+      <strong style="font-size:0.92rem;color:#0F766E;">Guardar este alumno en la cohorte local (Modo Colegio sin datos de menores)</strong>
       <div class="qe-grid" style="margin-bottom:0.75rem;">
         <div><label for="vocCourseCodeInp">Código del curso</label><input id="vocCourseCodeInp" type="text" value="CURSO-2026"></div>
         <div><label for="vocClassAliasInp">Alias anónimo (sin nombre real)</label><input id="vocClassAliasInp" type="text" placeholder="Vacío = EST-001 automático"></div>
@@ -594,7 +594,7 @@
           <span style="font-size:0.78rem;color:var(--muted);">Abrir ▾</span>
         </summary>
         <div style="margin-top:0.85rem;">
-          <p style="margin:0 0 0.75rem;font-size:0.81rem;color:var(--muted);">100 % voluntario y sin datos personales (0 PII). Ayuda a calibrar baremos nacionales abiertos por país, edad y escolaridad.</p>
+          <p style="margin:0 0 0.75rem;font-size:0.81rem;color:var(--muted);">100 % voluntario y anónimo (sin nombres ni correos). Ayuda a calibrar baremos nacionales abiertos por país, edad y escolaridad.</p>
           <div class="qe-grid" style="margin-bottom:0.75rem;">
             <div><label for="vocAdultAge">Edad (≥ 18 años)</label><input id="vocAdultAge" type="number" min="18" max="99" placeholder="Ej. 23"></div>
             <div><label for="vocAdultSex">Sexo (opcional)</label><select id="vocAdultSex"><option value="N">Prefiero no decir</option><option value="F">Mujer</option><option value="M">Hombre</option><option value="O">Otro</option></select></div>
@@ -625,7 +625,7 @@
           </label>
           <label class="chk-inline" style="margin:0 0 0.75rem;font-size:0.79rem;width:100%;">
             <input type="checkbox" id="vocAdultHfConsent">
-            <span>Opcional: autorizo incluir mi registro anónimo (tiempos por ítem, país y escolaridad, 0 PII) en datasets científicos abiertos y Hugging Face.</span>
+            <span>Opcional: autorizo incluir mi registro anónimo (tiempos por ítem, país y escolaridad, sin datos personales) en datasets científicos abiertos y Hugging Face.</span>
           </label>
           <div class="btn-row">
             <button type="button" id="vocAdultSubmitBtn" class="btn btn-soft btn-sm" onclick="window.VocApp&&window.VocApp.submitAdultOpenScience()">Aportar respuestas anónimas</button>
@@ -653,7 +653,7 @@
     </div>
     <p><strong>Instrumento base:</strong> O*NET® Mini Interest Profiler (30 reactivos oficiales en español, 5 por cada dimensión RIASEC de John Holland; Rounds et al., 2016).</p>
     <p><strong>Fiabilidad y validez:</strong> Consistencia interna del Mini-IP (30 ítems) α = 0,74 a 0,81; convergencia con la forma de 60 ítems r = 0,95 a 0,96; concordancia de letra dominante κ = 0,73; ajuste estructural hexagonal circumplejo Kruskal MDS STRESS &lt; 0,01 y RSQ = 0,99 (Rounds et al., 2016: Estudio 1 desarrollo N = 1.061; Estudio 2 validación independiente N = 575). Estabilidad test-retest de la forma breve de 60 ítems: r = 0,78 a 0,86 (Rounds et al., 2010, N = 125).</p>
-    <p><strong>Integración Big Five y 22 países:</strong> Vinculación empírica con puntuaciones T de personalidad (BF-ES, DOI <code>10.5281/zenodo.25072172</code>) y pasarela abierta hacia 24 familias profesionales UNESCO CINE-F con referencias salariales oficiales en 22 países.</p>
+    <p><strong>Integración Big Five y mercados laborales:</strong> Vinculación empírica con puntuaciones T de personalidad (BF-ES, DOI <code>10.5281/zenodo.25072172</code>), 24 áreas profesionales, salarios oficiales en 6 mercados hispanos y portales educativos en 22 países.</p>
     <p><strong>Licencia:</strong> O*NET Tools Developer License (USDOL/ETA; reactivos en español bajo CC BY-ND 4.0) y código/documentación BIVEC-MT-03 bajo CC BY 4.0 / MIT.</p>
     <div class="modal-card-foot" style="gap:0.5rem;">
       <a class="btn btn-soft btn-sm" href="./recursos">Abrir Manual, Excel y SPSS</a>

@@ -48,10 +48,10 @@
         "name": "Jaime Alexander Imbaquingo Castro",
         "url": "https://somosbivec.com/nosotros/",
         "sameAs": "https://orcid.org/0009-0001-3526-946X",
-        "jobTitle": "Psicólogo clínico (Mgtr.) · Fundador y director científico de BIVEC Open Lab"
+        "jobTitle": "Psicólogo clínico (Mgtr.) · Creador y mantenedor de BIVEC Open Lab"
       },
       "publisher": {
-        "@type": "ResearchOrganization",
+        "@type": "Organization",
         "@id": "https://somosbivec.com/#organization",
         "name": "BIVEC Open Lab",
         "url": "https://somosbivec.com/"
@@ -102,7 +102,7 @@
   <script src="../shared/bivec-apa-citation.js?v=20261223v12" defer></script>
   <script src="../shared/bivec-consent-legal.js?v=20261223v7" defer></script>
   <script src="../shared/bivec-paywall.js?v=20261223v13" defer></script>
-  <script src="../shared/bivec-docx-apa7.js?v=20261223v7" defer></script>
+  <script src="../shared/bivec-docx-apa7.js?v=20261223v14" defer></script>
   <script src="../shared/bivec-local-roster.js?v=20261223v13" defer></script>
   <script src="../shared/bivec-download.js?v=20261223v13" defer></script>
   <script src="../shared/bivec-panel-partner.js?v=20261223v7" defer></script>
@@ -160,7 +160,7 @@
     </div>
 
     <details id="cbiAdvOpts" class="adv-disc">
-      <summary>Opciones avanzadas: colectivo (clientes/pacientes), trato (tú/usted/vos) y causas JD-R</summary>
+      <summary>Opciones avanzadas: colectivo (clientes/pacientes), trato (tú/usted/vos) y causas del desgaste</summary>
       <div style="margin-top:0.75rem;">
         <div class="field" id="targetNounWrap">
           <label for="selTargetNoun">¿Con qué grupo trabajas en la Parte 3? (Kristensen et al., 2005)</label>
@@ -206,7 +206,7 @@
       <input type="checkbox" id="chkConsent" onchange="onCbiConsentChange(this)" />
       <label for="chkConsent" style="cursor:pointer;">
         <strong>Participo voluntariamente y me comprometo a leer cada pregunta con atención.</strong>
-        <span id="consentLegalTxt">Mis respuestas se procesan sin datos personales (0 PII) con fines orientativos (el burnout es un fenómeno ocupacional CIE-11 QD85, no un diagnóstico médico).</span>
+        <span id="consentLegalTxt">Mis respuestas son anónimas (sin nombres ni correos) y tienen fines orientativos (el burnout es un fenómeno laboral CIE-11 QD85, no un diagnóstico médico).</span>
         <button type="button" onclick="openCbiConsentSheet()">Leer hoja de consentimiento</button>
       </label>
     </div>
@@ -310,14 +310,14 @@
             <thead><tr><th>Criterio auditable</th><th>Maslach MBI (comercial)</th><th>BIVEC Burnout CBI-19 (abierto)</th></tr></thead>
             <tbody>
               <tr><td><strong>Licencia y uso en tesis / empresas</strong></td><td>Licencia de pago por aplicación (Mind Garden)</td><td><strong>Dominio público científico / CC BY 4.0 (0 costo)</strong></td></tr>
-              <tr><td><strong>Fiabilidad en español (REGEMA v1.5)</strong></td><td>Despersonalización suele mostrar α &lt; 0,70</td><td><strong>α = 0,85 a 0,90 en las 3 subescalas</strong></td></tr>
-              <tr><td><strong>Privacidad y analítica grupal</strong></td><td>Requiere formularios externos</td><td><strong>0 PII · Supresión k ≥ 10 · Word, PDF y Excel</strong></td></tr>
+              <tr><td><strong>Fiabilidad en español (22 informes)</strong></td><td>Despersonalización suele mostrar α &lt; 0,70</td><td><strong>α agrupado = 0,87 a 0,91 (rango en cohortes 0,85–0,91)</strong></td></tr>
+              <tr><td><strong>Privacidad y analítica grupal</strong></td><td>Requiere formularios externos</td><td><strong>Anónimo · Protege áreas &lt; 10 personas · Word, PDF y Excel</strong></td></tr>
             </tbody>
           </table>
         </div>
         <p><strong>Cita APA 7:</strong> Imbaquingo Castro, J. A. (2026). <em>Copenhagen Burnout Inventory en Español (CBI-19): Manual Técnico, Baremos Referenciales y Suite Ejecutiva B2B</em> (Manual Técnico BIVEC-MT-04, Versión 2.0). BIVEC Open Lab. <a href="https://somosbivec.com/test-burnout-cbi/recursos" style="color:var(--accent);text-decoration:underline;">https://somosbivec.com/test-burnout-cbi/recursos</a></p>
         <div class="bf-seo-foot">
-          <span><strong>BIVEC Open Lab</strong> · CBI-19 CC BY 4.0 · Arquitectura 0 PII</span>
+          <span><strong>BIVEC Open Lab</strong> · CBI-19 CC BY 4.0 · Anónimo</span>
           <span style="display:flex;gap:0.85rem;flex-wrap:wrap;">
             <a href="../">Inicio</a>
             <a href="../burnout-laboral/">Guía CBI-19</a>
@@ -350,13 +350,32 @@
     </div>
   </section>
 
-  <!-- 3. CONTEXTO OPCIONAL 0 PII Y ENTREGA DE RESULTADOS -->
+  <!-- 3. CONTEXTO OPCIONAL Y ENTREGA DE RESULTADOS (CTA PRIMARIO ARRIBA) -->
   <section id="scrFinish" class="screen stage">
     <div class="card">
-      <div class="eyebrow"><span class="eyebrow-dot"></span> ÚLTIMO PASO (OPCIONAL · 100 % ANÓNIMO)</div>
-      <h2 style="margin:0 0 0.35rem;font-size:1.28rem;">Contexto mínimo y entrega de resultados</h2>
-      <p style="font-size:0.86rem;color:var(--muted);margin:0 0 1rem;">No pedimos tu nombre ni correo. Tu país permite mostrar líneas locales gratuitas de apoyo si se activa la alerta de seguridad y calibrar los futuros baremos abiertos panhispánicos.</p>
+      <div class="eyebrow"><span class="eyebrow-dot"></span> ÚLTIMO PASO · 100 % ANÓNIMO</div>
+      <h2 style="margin:0 0 0.35rem;font-size:1.28rem;">Tus resultados de burnout están listos</h2>
+      <p style="font-size:0.86rem;color:var(--muted);margin:0 0 1rem;">No pedimos tu nombre ni correo. Puedes ver tu perfil al instante o desplegar las opciones voluntarias de país, área de trabajo y seguimiento.</p>
 
+      <div id="jdrFinishWrap" style="display:none;margin-bottom:1rem;padding:1rem;background:var(--subtle);border:1px solid var(--line);border-radius:11px;">
+        <div style="font-size:0.84rem;font-weight:700;color:var(--accent);margin-bottom:0.25rem;">Causas del desgaste laboral (6 preguntas breves · 1 = Muy en desacuerdo a 5 = Muy de acuerdo)</div>
+        <p style="font-size:0.76rem;color:var(--muted);margin:0 0 0.5rem;">Indicadores breves para identificar qué factores del día a día influyen más en tu desgaste.</p>
+        <div id="jdrQuestionsHost"></div>
+      </div>
+
+      <div id="submitErrBox" class="err-alert" role="alert"></div>
+
+      <div class="btn-row" style="margin-bottom:1.1rem;">
+        <button type="button" class="btn" id="btnFinishCalc" onclick="finishAndScore()">Ver mis resultados ahora →</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="goBackToLastQ()">‹ Revisar respuestas</button>
+      </div>
+
+      <details style="margin:0;border:1px solid var(--line);border-radius:12px;padding:0.8rem 0.95rem;background:var(--subtle);">
+        <summary style="cursor:pointer;font-weight:600;font-size:0.86rem;color:var(--accent);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+          <span>Opcional: añadir país, edad, área de trabajo o aportar datos anónimos</span>
+          <span style="font-size:0.76rem;color:var(--muted);">Desplegar ▾</span>
+        </summary>
+        <div style="margin-top:0.85rem;">
       <div class="grid-3">
         <div class="field">
           <label for="selCountry">País</label>
@@ -396,25 +415,19 @@
         </div>
       </div>
 
-      <div id="jdrFinishWrap" style="display:none;margin-bottom:1rem;padding:1rem;background:var(--subtle);border:1px solid var(--line);border-radius:11px;">
-        <div style="font-size:0.84rem;font-weight:700;color:var(--accent);margin-bottom:0.25rem;">Causas del desgaste laboral (6 preguntas breves · 1 = Muy en desacuerdo a 5 = Muy de acuerdo)</div>
-        <p style="font-size:0.76rem;color:var(--muted);margin:0 0 0.5rem;">Indicadores operativos breves (modelo Demandas-Recursos Laborales) para orientar mejoras en tu equipo o rutina.</p>
-        <div id="jdrQuestionsHost"></div>
-      </div>
-
       <details class="sgic-box">
-        <summary style="cursor:pointer;font-weight:700;font-size:0.82rem;color:var(--accent);">Opcional: área de trabajo, oleada (T1/T2) y código anónimo longitudinal (0 PII)</summary>
+        <summary style="cursor:pointer;font-weight:700;font-size:0.82rem;color:var(--accent);">Opcional: área de trabajo, medición (T1/T2) y código anónimo de seguimiento</summary>
         <div class="grid-3" style="margin-top:0.75rem;">
           <div class="field" style="margin:0;"><label for="inpOrgArea">Área / Departamento</label><input id="inpOrgArea" type="text" maxlength="48" placeholder="Ej. Operaciones" /></div>
           <div class="field" style="margin:0;"><label for="selOrgSede">Modalidad / Sede</label><select id="selOrgSede"><option value="">Sin especificar</option><option value="Presencial">Presencial</option><option value="Hibrido">Híbrido</option><option value="Remoto">Remoto</option></select></div>
           <div class="field" style="margin:0;"><label for="selOrgTenure">Antigüedad</label><select id="selOrgTenure"><option value="">Sin especificar</option><option value="lt1">&lt; 1 año</option><option value="1_3">1 a 3 años</option><option value="3_5">3 a 5 años</option><option value="gt5">&gt; 5 años</option></select></div>
         </div>
         <div class="grid-2" style="margin-top:0.65rem;">
-          <div class="field" style="margin:0;"><label for="selWave">Oleada longitudinal (opcional)</label><select id="selWave"><option value="">Sin especificar (T1 por defecto)</option><option value="T1">T1 · Medición inicial</option><option value="T2">T2 · Seguimiento posterior</option><option value="T3">T3 · Tercer pulso</option></select></div>
+          <div class="field" style="margin:0;"><label for="selWave">Medición longitudinal (opcional)</label><select id="selWave"><option value="">Sin especificar (T1 por defecto)</option><option value="T1">T1 · Medición inicial</option><option value="T2">T2 · Seguimiento posterior</option><option value="T3">T3 · Tercer pulso</option></select></div>
           <div class="field" style="margin:0;"><label for="selSector">Sector laboral (opcional)</label><select id="selSector"><option value="">Sin especificar</option><option value="salud">Salud y medicina</option><option value="educacion">Educación y docencia</option><option value="tecnologia">Tecnología y oficina</option><option value="servicios">Atención al cliente y servicios</option><option value="industria">Industria y operaciones</option><option value="publico">Sector público y social</option><option value="otro">Otro / Independiente</option></select></div>
         </div>
         <div style="margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid var(--line);">
-          <div style="font-size:0.79rem;font-weight:700;color:var(--ink);margin-bottom:0.35rem;">Código anónimo de seguimiento (cifrado SHA-256 local; nunca sale en texto claro)</div>
+          <div style="font-size:0.79rem;font-weight:700;color:var(--ink);margin-bottom:0.35rem;">Código privado de seguimiento (se cifra en tu dispositivo; nunca se guarda tu nombre)</div>
           <div class="grid-3">
             <div class="field" style="margin:0;"><label for="sgicMes">Mes nac. (01-12)</label><input id="sgicMes" type="number" min="1" max="12" placeholder="Ej. 07" oninput="refreshSgicPreview()" /></div>
             <div class="field" style="margin:0;"><label for="sgicDia">Día nac. (01-31)</label><input id="sgicDia" type="number" min="1" max="31" placeholder="Ej. 19" oninput="refreshSgicPreview()" /></div>
@@ -428,19 +441,14 @@
 
       <label style="display:flex;gap:0.55rem;align-items:flex-start;font-size:0.83rem;color:#334155;margin:0.6rem 0 0.5rem;cursor:pointer;">
         <input type="checkbox" id="chkNormConsent" style="margin-top:3px;width:17px;height:17px;accent-color:var(--accent);flex-shrink:0;" onchange="var w=document.getElementById('chkHfConsentWrap');if(w)w.style.display=this.checked?'flex':'none';if(!this.checked){var h=document.getElementById('chkHfConsent');if(h)h.checked=false;}" />
-        <span>Opcional: declaro tener 18 años o más y autorizo aportar mis respuestas <strong>100 % anónimas (0 PII)</strong> al protocolo abierto de baremación hispanohablante del CBI-19 (BIVEC Open Lab).</span>
+        <span>Opcional: declaro tener 18 años o más y autorizo aportar mis respuestas <strong>100 % anónimas (sin nombres ni correos)</strong> al protocolo abierto de baremación hispanohablante del CBI-19.</span>
       </label>
-      <label id="chkHfConsentWrap" style="display:none;gap:0.55rem;align-items:flex-start;font-size:0.8rem;color:#475569;margin:0 0 1rem 1.45rem;cursor:pointer;">
+      <label id="chkHfConsentWrap" style="display:none;gap:0.55rem;align-items:flex-start;font-size:0.8rem;color:#475569;margin:0 0 0.4rem 1.45rem;cursor:pointer;">
         <input type="checkbox" id="chkHfConsent" style="margin-top:3px;width:16px;height:16px;accent-color:var(--accent);flex-shrink:0;" />
         <span>Opcional: autorizo también incluir este registro anónimo (tiempos por ítem, país y escolaridad, sin datos personales) en datasets científicos abiertos y Hugging Face.</span>
       </label>
-
-      <div id="submitErrBox" class="err-alert" role="alert"></div>
-
-      <div class="btn-row">
-        <button type="button" class="btn" id="btnFinishCalc" onclick="finishAndScore()">Ver mis resultados ahora →</button>
-        <button type="button" class="btn btn-ghost btn-sm" onclick="goBackToLastQ()">‹ Revisar respuestas</button>
-      </div>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -473,7 +481,7 @@
           <div class="k-lbl">WB · Desgaste Laboral</div>
           <div class="k-val" id="outWB">--</div>
           <div id="badgeWB"></div>
-          <div class="k-sub" id="metaWB">0 / 7 ítems (wb7 inv.)</div>
+          <div class="k-sub" id="metaWB">0 / 7 ítems (ítem 13 inv.)</div>
         </div>
         <div class="kpi-card">
           <div class="k-lbl">CB · Desgaste Clientes</div>
@@ -501,7 +509,7 @@
     </div>
 
     <div class="rep-card" id="resJdrCard" style="display:none;">
-      <h3 style="margin:0 0 0.45rem;font-size:1rem;">Drivers causales JD-R y código anónimo longitudinal (0 PII)</h3>
+      <h3 style="margin:0 0 0.45rem;font-size:1rem;">Principales causas del desgaste y seguimiento anónimo</h3>
       <div id="resSgicMeta" style="font-size:0.82rem;color:var(--muted);margin-bottom:0.6rem;"></div>
       <div id="resJdrTblWrap"></div>
     </div>
@@ -551,9 +559,9 @@
       <button type="button" class="panel-back-link" style="background:none;border:0;cursor:pointer;" onclick="switchCbiAppTab('ind')" id="b2bBackBtn">← Volver al test individual</button>
     </div>
     <div class="rep-card">
-      <div class="eyebrow"><span class="eyebrow-dot"></span> SUITE EJECUTIVA B2B · SUPRESIÓN k ≥ 10 · PARETO JD-R · LONGITUDINAL T1 → T2</div>
+      <div class="eyebrow"><span class="eyebrow-dot"></span> PANEL DE EQUIPO ANÓNIMO · PRIVACIDAD (&lt; 10) · CAUSAS CLAVE · T1 → T2</div>
       <h2 style="font-size:clamp(1.48rem,3.1vw,1.95rem);font-weight:700;margin:0 0 0.45rem;">Informe Ejecutivo de Burnout Organizacional (CBI-19 v2.0)</h2>
-      <p style="font-size:0.88rem;color:var(--muted);margin:0 0 1rem;">Sube el CSV anónimo de tu pulso grupal (T1 y opcionalmente T2 con código SGIC 0-PII) o prueba al instante con la empresa demostrativa (<em>N</em> = 148, 6 áreas). Todo el procesamiento corre <strong>100 % local en tu navegador</strong> con supresión primaria y secundaria anti-resta (<em>k</em> ≥ 10).</p>
+      <p style="font-size:0.88rem;color:var(--muted);margin:0 0 1rem;">Sube el CSV anónimo de tu pulso grupal (T1 y opcionalmente T2 con código privado de seguimiento) o prueba al instante con la empresa demostrativa (<em>N</em> = 148, 6 áreas). Todo el procesamiento corre <strong>100 % local en tu navegador</strong> protegiendo automáticamente las áreas con menos de 10 respuestas.</p>
 
       <div class="grid-3">
         <div class="field" style="margin:0;">
@@ -594,21 +602,21 @@
       <div id="b2bKpiBar" class="b2b-kpi-bar"></div>
 
       <div class="rep-card" id="b2bHeatmapCard">
-        <h2 id="b2bHdrHeatmap" style="margin:0 0 0.3rem;font-size:1.08rem;">1. Mapa de Calor por Área (Supresión Primaria y Secundaria k ≥ 10)</h2>
-        <p style="font-size:0.82rem;color:var(--muted);margin:0 0 0.6rem;">Cualquier unidad o subescala con <em>n</em> &lt; 10 se oculta con trama diagonal; si solo 1 queda bajo umbral, se aplica supresión secundaria anti-resta. Doble codificación B/N: ○ Bajo (&lt; 50) · ◐ Moderado (50-74,9) · ● Alto (≥ 75).</p>
+        <h2 id="b2bHdrHeatmap" style="margin:0 0 0.3rem;font-size:1.08rem;">1. Mapa de calor por área (privacidad grupal: áreas con &lt; 10 respuestas se protegen automáticamente)</h2>
+        <p style="font-size:0.82rem;color:var(--muted);margin:0 0 0.6rem;">Cualquier unidad con menos de 10 respuestas se oculta con trama diagonal para impedir identificar a nadie; si solo una queda bajo el umbral, también se protege la segunda más pequeña. Doble codificación B/N: ○ Bajo (&lt; 50) · ◐ Moderado (50-74,9) · ● Alto (≥ 75).</p>
         <div class="tbl-hint">← Desliza la tabla lateralmente →</div>
         <div class="tbl-wrap" id="b2bHeatmapHost"></div>
       </div>
 
       <div class="rep-card" id="b2bParetoCard">
-        <h2 id="b2bHdrPareto" style="margin:0 0 0.3rem;font-size:1.08rem;">2. Diagnóstico Causal: Pareto de 6 Factores JD-R</h2>
-        <p style="font-size:0.82rem;color:var(--muted);margin:0 0 0.6rem;">Porcentaje del equipo en exposición desfavorable (1 o 2 en escala 1-5) y correlación empírica <em>r</em> con Desgaste Laboral (WB).</p>
+        <h2 id="b2bHdrPareto" style="margin:0 0 0.3rem;font-size:1.08rem;">2. Principales causas del desgaste en el equipo</h2>
+        <p style="font-size:0.82rem;color:var(--muted);margin:0 0 0.6rem;">Porcentaje del equipo en exposición desfavorable (1 o 2 en escala 1-5) y relación empírica <em>r</em> con Desgaste Laboral (WB).</p>
         <div class="tbl-hint">← Desliza el gráfico si usas móvil →</div>
         <div class="tbl-wrap" id="b2bParetoHost" style="padding:0.5rem;"></div>
       </div>
 
       <div class="rep-card" id="b2bLongitCard" style="display:none;">
-        <h2 id="b2bHdrLongit" style="margin:0 0 0.3rem;font-size:1.08rem;">3. Seguimiento Longitudinal T1 → T2 (SGIC 0-PII · MID y RCI 95 %)</h2>
+        <h2 id="b2bHdrLongit" style="margin:0 0 0.3rem;font-size:1.08rem;">3. Evolución del equipo entre mediciones (T1 → T2 · anónimo)</h2>
         <p id="b2bLongitMeta" style="font-size:0.82rem;color:var(--muted);margin:0 0 0.6rem;"></p>
         <div class="tbl-wrap" id="b2bDumbbellHost" style="padding:0.5rem;"></div>
         <div class="tbl-wrap" id="b2bLongitTblHost" style="margin-top:0.75rem;"></div>
@@ -641,9 +649,9 @@
       <button type="button" class="icon-sq-btn" onclick="document.getElementById('fichaModal').classList.remove('open')" aria-label="Cerrar">✕</button>
     </div>
     <p><strong>Instrumento base:</strong> Copenhagen Burnout Inventory (19 ítems; Kristensen et al., 2005, Proyecto PUMA, <em>N</em> = 1.914) en versión española validada por Molinero Ruiz et al. (2013, <em>Rev. Esp. Salud Pública</em>).</p>
-    <p><strong>Estructura y puntuación:</strong> 3 subescalas independientes (0 a 100, nunca suma total): Desgaste Personal (PB, 6 ítems), Desgaste Laboral (WB, 7 ítems con wb7 invertido) y Desgaste con Clientes (CB, 6 ítems opcionales). Fiabilidad meta-analítica en español (REGEMA v1.5, 22 informes): α = 0,85 a 0,90.</p>
+    <p><strong>Estructura y puntuación:</strong> 3 subescalas independientes (0 a 100, nunca suma total): Desgaste Personal (PB, 6 ítems), Desgaste Laboral (WB, 7 ítems con ítem 13 invertido) y Desgaste con Clientes (CB, 6 ítems opcionales). Fiabilidad meta-analítica en español (22 informes): α agrupado = 0,87 a 0,91 (rango en cohortes 0,85–0,91).</p>
     <p><strong>Umbrales y seguimiento:</strong> ≥ 50,0 riesgo predictivo (Borritz et al., 2006b); ≥ 75,0 prioridad alta con alerta de apoyo en 22 países (Creedy et al., 2017); MID grupal ≥ 5,0 pts; RCI 95 % individual ±16,3 pts (PB) y ±19,5 pts (WB).</p>
-    <p><strong>Licencia y privacidad:</strong> Uso libre académico y profesional (CC BY 4.0 / dominio público científico), arquitectura 0 PII y supresión grupal k ≥ 10.</p>
+    <p><strong>Licencia y privacidad:</strong> Uso libre académico y profesional (CC BY 4.0 / dominio público científico), anónimo (sin nombres ni correos) y protección grupal en áreas &lt; 10 personas.</p>
     <div class="modal-card-foot">
       <a class="btn btn-soft btn-sm" href="./recursos">Abrir Manual, Excel y SPSS</a>
       <button type="button" class="btn btn-sm" onclick="document.getElementById('fichaModal').classList.remove('open')">Entendido</button>
@@ -686,6 +694,6 @@
   </div>
 </div>
 
-<script src="/test-burnout-cbi/cbi-app.js?v=20261223v13"></script>
+<script src="/test-burnout-cbi/cbi-app.js?v=20261223v14"></script>
 </body>
 </html>

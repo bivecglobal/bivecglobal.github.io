@@ -13,6 +13,7 @@ https://:branch.:project.pages.dev/*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Cache-Control: public, max-age=0, must-revalidate
+  Link: </llms.txt>; rel="alternate"; type="text/plain", <https://api.somosbivec.com/openapi.json>; rel="service-desc", </instruments.json>; rel="describedby"
 
 # Caché inmutable para activos versionados (?v=) y caché largo en medios
 /shared/*

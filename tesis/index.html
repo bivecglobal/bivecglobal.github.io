@@ -39,7 +39,7 @@
       "inLanguage": "es"
     },
     {
-      "@type": "ResearchOrganization",
+      "@type": "Organization",
       "@id": "https://somosbivec.com/#organization",
       "name": "BIVEC Open Lab",
       "url": "https://somosbivec.com/",
@@ -138,7 +138,7 @@
           "name": "¿Qué hago si mi muestra de tesis supera los 200 participantes?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "En Acceso Abierto dispones de grupos gratuitos de hasta 200 participantes con Excel limpio para SPSS/Jamovi y PDFs individuales uno por uno. Si tu estudio requiere entre 201 y 500 casos en un solo enlace sin tener que unir bases manualmente: y además quieres descargar todos los PDFs juntos en 1 archivo .zip - puedes activar el Pase de Estudio ($29 USD pago único, sin suscripción) o BIVEC Pro ($149/año) para grupos de hasta 2.000 personas."
+            "text": "En Acceso Abierto dispones de grupos gratuitos de hasta 200 participantes con Excel limpio para SPSS/Jamovi y PDFs individuales uno por uno. Si tu estudio requiere entre 201 y 500 casos en un solo enlace sin unir bases manualmente, o quieres descargar todos los PDFs juntos en un solo archivo .zip, puedes activar el Pase de Estudio ($29 USD pago único, sin suscripción) o BIVEC Pro ($149/año) para grupos de hasta 2.000 personas."
           }
         },
         {
@@ -298,6 +298,22 @@
     .foot-bottom { padding-top:1.25rem; border-top:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.65rem; font-size:0.78rem; color:var(--muted-2); }
 
 
+    .fmt-chips { display:flex; flex-wrap:wrap; gap:0.28rem; }
+    .fmt-chip { font-size:0.71rem; font-weight:600; color:#334155; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:6px; padding:0.12rem 0.42rem; white-space:nowrap; }
+    .gen-level-bar { display:flex; flex-wrap:wrap; gap:0.45rem; align-items:center; margin-bottom:0.85rem; }
+    .gen-level-lbl { font-size:0.74rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); margin-right:0.25rem; }
+    .gen-warn-note { margin:0.6rem 0 0; padding:0.6rem 0.8rem; background:#FFFBEB; border:1px solid #FDE68A; border-radius:8px; font-size:0.78rem; color:#78350F; line-height:1.5; }
+    @media (max-width:760px) {
+      #matriz .mx-scroll-hint { display:none !important; }
+      #matriz .tbl-wrap { border:none; background:transparent; overflow:visible; }
+      #matriz table { min-width:0; display:block; }
+      #matriz thead { display:none; }
+      #matriz tbody { display:flex; flex-direction:column; gap:0.85rem; }
+      #matriz tbody tr { display:block; background:#fff; border:1px solid var(--line); border-radius:14px; padding:0.9rem 1rem; }
+      #matriz tbody td { display:block; border:none; padding:0.32rem 0; }
+      #matriz tbody td[data-label]::before { content:attr(data-label); display:block; font-size:0.69rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted-2); margin-bottom:0.15rem; }
+      #matriz tbody td:last-child { margin-top:0.5rem; padding-top:0.65rem; border-top:1px solid #F1F5F9; }
+    }
     @media (max-width:900px) { .steps-grid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
     @media (max-width:820px) { .foot-grid { grid-template-columns:1fr 1fr; } .foot-about { grid-column:1 / -1; } }
     @media (max-width:780px) { .mx-scroll-hint { display:block; } }
@@ -308,8 +324,8 @@
     }
   </style>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v8" />
-  <script src="/shared/bivec-chrome.js?v=20261223v8" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v14" />
+  <script src="/shared/bivec-chrome.js?v=20261223v14" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body>
@@ -325,104 +341,24 @@
     <nav class="bvc-nav" aria-label="Navegación principal">
       <div class="bvc-nav-item" data-dd="tests">
         <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTests">Tests <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-        <div id="bvcDdTests" class="bvc-dd bvc-dd-wide" role="region" aria-label="Tests y documentación">
-          <div class="bvc-dd-col">
-            <div class="bvc-dd-label">4 tests validados</div>
-            <a class="bvc-dd-a" href="/evaluacion/">
-              <strong>Ver catálogo completo</strong>
-              <span>Comparativa, modalidades y acceso directo</span>
-            </a>
-            <a class="bvc-dd-a" href="/big-five/">
-              <strong>Test Big Five (BF-ES)</strong>
-              <span>Personalidad · 120 ítems · 30 facetas</span>
-            </a>
-            <a class="bvc-dd-a" href="/phq-gad/">
-              <strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong>
-              <span>Tamizaje clínico combinado · 16 ítems · RCI</span>
-            </a>
-            <a class="bvc-dd-a" href="/orientacion-vocacional/">
-              <strong>Orientación Vocacional (Holland)</strong>
-              <span>30 ítems O*NET · 22 países · Word con gráficos</span>
-            </a>
-            <a class="bvc-dd-a" href="/burnout-laboral/">
-              <strong>Burnout Laboral (CBI-19)</strong>
-              <span>Alternativa abierta al Maslach MBI · Suite B2B</span>
-            </a>
-            <a class="bvc-dd-a" href="/phq-9/">
-              <strong>Solo PHQ-9 (Depresión)</strong>
-              <span>9 ítems · baremos en español</span>
-            </a>
-            <a class="bvc-dd-a" href="/gad-7/">
-              <strong>Solo GAD-7 (Ansiedad)</strong>
-              <span>7 ítems · severidad y seguimiento</span>
-            </a>
-          </div>
-          <div class="bvc-dd-col">
-            <div class="bvc-dd-label">Manuales, REGEMA y API</div>
-            <a class="bvc-dd-a" href="/test-big-five-es/recursos">
-              <strong>Manual y recursos Big Five</strong>
-              <span>PDF, baremos, Excel, SPSS, R y Python</span>
-            </a>
-            <a class="bvc-dd-a" href="/test-phq-gad-es/recursos">
-              <strong>Manual y recursos PHQ-9 / GAD-7</strong>
-              <span>PDF, baremos, Excel, SPSS, R y Python</span>
-            </a>
-            <a class="bvc-dd-a" href="/test-orientacion-vocacional/recursos">
-              <strong>Manual y recursos Vocacional</strong>
-              <span>PDF, Excel sin macros, Word editable y SPSS</span>
-            </a>
-            <a class="bvc-dd-a" href="/test-burnout-cbi/recursos">
-              <strong>Manual y recursos Burnout CBI-19</strong>
-              <span>15 archivos: PDF, Excel, SPSS, R, Python, n8n</span>
-            </a>
-            <a class="bvc-dd-a" href="/burnout-laboral/meta-analisis-regema/">
-              <strong>Meta-análisis REGEMA v1.5 (PRISMA)</strong>
-              <span>22 informes hispanohablantes · CSV y código R</span>
-            </a>
-            <a class="bvc-dd-a" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">
-              <strong>API REST y Remote MCP ↗</strong>
-              <span>OpenAPI 3.1, FHIR R4 y herramientas para IA</span>
-            </a>
-            <a class="bvc-dd-a" href="/llms.txt">
-              <strong>Índice para IA (llms.txt)</strong>
-              <span>Referencia verificada de instrumentos</span>
-            </a>
-          </div>
+        <div id="bvcDdTests" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Tests validados">
+          <a class="bvc-dd-a" href="/evaluacion/"><strong>Ver los 4 tests gratis</strong><span>Comparativa, modalidades y manuales</span></a>
+          <a class="bvc-dd-a" href="/big-five/"><strong>Big Five (Personalidad)</strong><span>120 preguntas · 30 facetas · IPIP-NEO-120</span></a>
+          <a class="bvc-dd-a" href="/phq-gad/"><strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong><span>Tamizaje clínico · 16 preguntas · baremos</span></a>
+          <a class="bvc-dd-a" href="/orientacion-vocacional/"><strong>Orientación Vocacional (Holland)</strong><span>30 actividades · carreras y salarios</span></a>
+          <a class="bvc-dd-a" href="/burnout-laboral/"><strong>Burnout Laboral (CBI-19)</strong><span>Desgaste personal, laboral y con clientes</span></a>
         </div>
       </div>
 
       <div class="bvc-nav-item" data-dd="herramientas">
-        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTools">Herramientas <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-        <div id="bvcDdTools" class="bvc-dd bvc-dd-3col" role="region" aria-label="17 calculadoras gratuitas">
-          <div class="bvc-dd-col">
-            <div class="bvc-dd-label">Fiabilidad y validez (6)</div>
-            <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega (ω)</strong><span>Fiabilidad Likert + ítems inversos</span></a>
-            <a class="bvc-dd-a" href="/herramientas/calculadora-kr20/"><strong>Calculadora KR-20 y KR-21</strong><span>Fiabilidad de pruebas binarias 0/1</span></a>
-            <a class="bvc-dd-a" href="/herramientas/ave-fiabilidad-compuesta/"><strong>AVE y Fiabilidad Compuesta (CR)</strong><span>Validez convergente y Fornell-Larcker</span></a>
-            <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken (IC 95 %)</strong><span>Validez por juicio de expertos + Word</span></a>
-            <a class="bvc-dd-a" href="/herramientas/indice-de-lawshe-cvr/"><strong>Índice de Lawshe (CVR / Tristán)</strong><span>Razón de validez de contenido</span></a>
-            <a class="bvc-dd-a" href="/herramientas/kappa-cohen-fleiss/"><strong>Kappa de Cohen y Fleiss</strong><span>Acuerdo interjueces con IC 95 %</span></a>
-          </div>
-          <div class="bvc-dd-col">
-            <div class="bvc-dd-label">Pruebas y tamaño del efecto (6)</div>
-            <a class="bvc-dd-a" href="/herramientas/correlacion-spearman-apa7/"><strong>Correlación Spearman y Pearson</strong><span>ρ de Spearman, r de Pearson + Word</span></a>
-            <a class="bvc-dd-a" href="/herramientas/u-de-mann-whitney-apa7/"><strong>U de Mann-Whitney y t de Welch</strong><span>Comparación de 2 grupos + r biserial</span></a>
-            <a class="bvc-dd-a" href="/herramientas/chi-cuadrado-apa7/"><strong>Chi-cuadrado y V de Cramér</strong><span>Tablas de contingencia + Fisher 2×2</span></a>
-            <a class="bvc-dd-a" href="/herramientas/contraste-hipotesis-apa7/"><strong>Wilcoxon, Kruskal-Wallis y suite</strong><span>Selector de prueba inferencial APA 7</span></a>
-            <a class="bvc-dd-a" href="/herramientas/tamano-efecto-d-cohen/"><strong>Tamaño del efecto (d / g / Glass)</strong><span>Cálculo desde medias, DE o Excel</span></a>
-            <a class="bvc-dd-a" href="/herramientas/conversor-tamano-efecto/"><strong>Conversor d ↔ r ↔ η² ↔ OR</strong><span>Equivalencias para metaanálisis</span></a>
-          </div>
-          <div class="bvc-dd-col">
-            <div class="bvc-dd-label">Muestra, baremos, ética y RCI (5)</div>
-            <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/"><strong>Tamaño de muestra (Cochran)</strong><span>Población finita/infinita + párrafo APA</span></a>
-            <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk y K-S)</strong><span>Decide prueba paramétrica o no paramétrica</span></a>
-            <a class="bvc-dd-a" href="/herramientas/generador-baremos-percentiles/"><strong>Generador de baremos y percentiles</strong><span>Percentiles, Z, T y estanones en Word</span></a>
-            <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado (22 países)</strong><span>Generador ético editable en Word (.docx)</span></a>
-            <a class="bvc-dd-a" href="/herramientas/calculadora-rci-cambio-clinico/"><strong>Cambio clínico fiable (RCI / ICF)</strong><span>Jacobson-Truax T1 → T2 en Word APA 7</span></a>
-          </div>
-          <div class="bvc-dd-foot">
-            <a class="bvc-dd-a" href="/herramientas/"><strong>Ver las 17 calculadoras gratuitas APA 7 →</strong><span>Todas en navegador · 0 datos subidos · Word (.docx)</span></a>
-          </div>
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTools">Calculadoras <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdTools" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Calculadoras estadísticas APA 7">
+          <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega (ω)</strong><span>Fiabilidad Likert + tabla Word APA 7</span></a>
+          <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken (juicio de expertos)</strong><span>Validez de contenido con IC 95 %</span></a>
+          <a class="bvc-dd-a" href="/herramientas/correlacion-spearman-apa7/"><strong>Correlación Spearman y Pearson</strong><span>Tabla APA 7 lista para tesis</span></a>
+          <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk y K-S)</strong><span>Decide prueba paramétrica o no paramétrica</span></a>
+          <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado (22 países)</strong><span>Plantilla editable en Word (.docx)</span></a>
+          <a class="bvc-dd-a" href="/herramientas/" style="border-top:1px solid #E2E8F0;margin-top:0.25rem;padding-top:0.55rem;"><strong>Ver las 17 calculadoras gratis →</strong><span>Muestra, KR-20, Mann-Whitney, Chi², baremos y RCI</span></a>
         </div>
       </div>
 
@@ -430,14 +366,12 @@
       <a class="bvc-nav-link" href="/instituciones/#planes">Planes</a>
 
       <div class="bvc-nav-item" data-dd="comunidad">
-        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdComm">Comunidad <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-        <div id="bvcDdComm" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Comunidad y transparencia">
-          <a class="bvc-dd-a" href="/v/"><strong>Verificador de constancias (QR)</strong><span>Comprueba códigos de estudio y sellos 0 PII</span></a>
-          <a class="bvc-dd-a" href="/colaborar/"><strong>Auditar Excel y colaborar</strong><span>Valida tus bases y aporta a baremos abiertos</span></a>
-          <a class="bvc-dd-a" href="/impacto/"><strong>Impacto abierto</strong><span>Métricas en vivo y registro público de tesis</span></a>
-          <a class="bvc-dd-a" href="/permanencia/"><strong>Pacto de permanencia</strong><span>Zenodo, llave pública y preservación abierta</span></a>
-          <a class="bvc-dd-a" href="/nosotros/"><strong>Acerca de nosotros</strong><span>Misión, autoría y estándares éticos</span></a>
-          <a class="bvc-dd-a" href="/privacidad/"><strong>Privacidad y 0 PII</strong><span>Seguridad y marco legal en 22 jurisdicciones</span></a>
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdComm">Más <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdComm" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Recursos y transparencia">
+          <a class="bvc-dd-a" href="/colaborar/"><strong>Auditar mi Excel y colaborar</strong><span>Valida tu base en el navegador</span></a>
+          <a class="bvc-dd-a" href="/v/"><strong>Verificar constancia (QR)</strong><span>Comprueba códigos y sellos de estudio</span></a>
+          <a class="bvc-dd-a" href="/nosotros/"><strong>Acerca del proyecto y ética</strong><span>Autoría, fuentes primarias y revisión abierta</span></a>
+          <a class="bvc-dd-a" href="/privacidad/"><strong>Privacidad y anonimato</strong><span>Sin nombres ni correos en los tests</span></a>
         </div>
       </div>
     </nav>
@@ -463,9 +397,9 @@
   <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Guía metodológica · Psicología, Salud, Educación y RR.HH. · Apto para repositorios universitarios</span>
   <h1>Instrumentos validados y recursos gratuitos para tesis e investigación</h1>
   <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.45rem 0.7rem;font-size:0.78rem;color:#475569;margin:-0.25rem 0 1rem;">
-    <span>Elaborado por <strong style="color:#0F172A;">Jaime Alexander Imbaquingo Castro</strong> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer" style="color:#142B47;font-weight:600;text-decoration:underline;text-underline-offset:2px;">ORCID 0009-0001-3526-946X</a> · BIVEC Open Lab)</span>
+    <span>Documentación técnica: <strong style="color:#0F172A;">Jaime Alexander Imbaquingo Castro</strong> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer" style="color:#142B47;font-weight:600;text-decoration:underline;text-underline-offset:2px;">ORCID 0009-0001-3526-946X</a>) · Basado en escalas de dominio público revisadas por pares</span>
     <span aria-hidden="true">·</span>
-    <time datetime="2026-12-22">Actualizado: 22 dic 2026</time>
+    <time datetime="2026-12-23">Actualizado: 23 dic 2026</time>
   </div>
   <p class="lead">Aplica <strong>4 tests validados abiertos</strong> (Big Five BF-ES, PHQ-9 / GAD-7, Orientación Vocacional Holland O*NET y Burnout Laboral CBI-19) por enlace sin recopilar datos personales y descarga bases listas para <strong>SPSS, Jamovi, R y Python</strong>. ¿Tu tesis, TFG, TFM, tesina o trabajo de grado es de Enfermería, Medicina, Educación, Administración u otra carrera con tu propia encuesta? Usa nuestras <a href="../herramientas/" style="color:#142B47;font-weight:600;text-decoration:underline;text-underline-offset:2px;">17 calculadoras gratuitas en Word APA 7</a> y el <a href="../herramientas/consentimiento-informado-tesis/" style="color:#142B47;font-weight:600;text-decoration:underline;text-underline-offset:2px;">Generador de Consentimiento Informado (22 países)</a>.</p>
   <div class="cta-row">
@@ -507,71 +441,71 @@
           </tr>
         </thead>
         <tbody id="mxBody">
-          <tr data-area="personalidad" data-status="active" data-q="test de personalidad big five (bf-es) personalidad: 5 macrodominios ocean y 30 facetas (ipip-neo-120; alternativa abierta a neo-pi-r / bfq) personalidad big five ocean personalidad 30 facetas ipip-neo-120 neo-pi-r bfq bfi-44 55 inversos pdf a4 · excel · spss (.sps) · r · python · json">
+          <tr data-area="personalidad" data-status="active" data-q="test de personalidad big five (bf-es) personalidad: 5 factores ocean y 30 facetas (ipip-neo-120; alternativa abierta a neo-pi-r / bfq) personalidad big five ocean 30 facetas ipip-neo-120 neo-pi-r bfq bfi-44 pdf excel spss r">
             <td>
               <div class="inst-n"><strong>Big Five (BF-ES)</strong> <span class="st-pill ok">Activo</span></div>
               <div class="inst-m">120 ítems · 8–12 min · Personalidad</div>
             </td>
-            <td>Personalidad: 5 macrodominios OCEAN y 30 facetas (IPIP-NEO-120; alternativa abierta a NEO-PI-R / BFQ)</td>
-            <td>Adultos 15 países · N = 2.518 · α = 0,78–0,89 · ω = 0,79–0,89</td>
-            <td>CC0 1.0 / CC BY-SA 4.0 (Apto repositorio · DOI Zenodo)</td>
-            <td><span class="fmt-txt">PDF A4 · Excel · SPSS (.sps) · R · Python · JSON</span></td>
-            <td><div class="tbl-acts"><a class="tbl-a main" href="../app/?mode=register&amp;nueva=group" rel="nofollow">Aplicar grupo</a><a class="tbl-a" href="../test-big-five-es/recursos">Manual / SPSS</a><a class="tbl-a" href="../big-five/">Guía</a></div></td>
+            <td data-label="Variable / Constructo">Personalidad: 5 factores OCEAN y 30 facetas (IPIP-NEO-120; Goldberg, 2006 / Johnson, 2014)</td>
+            <td data-label="Baremos y fiabilidad">Adultos en 15 países · N = 2.518 · α = 0,78–0,89 · ω = 0,79–0,89</td>
+            <td data-label="Licencia para DSpace">Dominio público IPIP / CC BY-SA 4.0 (anexable en repositorio)</td>
+            <td data-label="Formatos"><div class="fmt-chips"><span class="fmt-chip">PDF</span><span class="fmt-chip">Excel</span><span class="fmt-chip">SPSS</span><span class="fmt-chip">R</span></div></td>
+            <td><div class="tbl-acts"><a class="tbl-a main" href="../test-big-five-es/">Aplicar</a><a class="tbl-a" href="../big-five/">Manual</a></div></td>
           </tr>
-          <tr data-area="tamizaje" data-status="active" data-q="depresión y ansiedad (phq-9 + gad-7 / phq-ads) sintomatología depresiva, ansiosa y carga afectiva global (incluye modo phq-8 sin ítem 9 para encuestas masivas) tamizaje clínico phq-9 phq-8 gad-7 phq-ads depresion ansiedad tamizaje clinico rci mcid item 9 pdf a4 · excel a4 · spss · r · python · jamovi · fhir/loinc">
+          <tr data-area="tamizaje" data-status="active" data-q="depresión y ansiedad (phq-9 + gad-7 / phq-ads) sintomatología depresiva y ansiosa (incluye modo phq-8 sin ítem 9 para encuestas masivas) tamizaje clínico phq-9 phq-8 gad-7 phq-ads depresion ansiedad tamizaje clinico item 9 pdf excel spss r jamovi">
             <td>
               <div class="inst-n"><strong>PHQ-9 + GAD-7 (PHQ-ADS)</strong> <span class="st-pill ok">Activo</span></div>
               <div class="inst-m">16 ítems · 2–3 min · Tamizaje clínico</div>
             </td>
-            <td>Sintomatología depresiva, ansiosa y carga afectiva global (incluye modo PHQ-8 sin ítem 9 para encuestas masivas)</td>
-            <td>Adultos ≥ 18 (4 países CSV + ref. manual) · N = 275.908 · ω = 0,92–0,97 · RCI</td>
-            <td>Pfizer 2010 (libre sin regalías) · CC BY 4.0 / MIT (Apto repositorio · DOI Figshare)</td>
-            <td><span class="fmt-txt">PDF A4 · Excel A4 · SPSS · R · Python · Jamovi · FHIR/LOINC</span></td>
-            <td><div class="tbl-acts"><a class="tbl-a main" href="../app/?mode=register&amp;nueva=group" rel="nofollow">Aplicar grupo</a><a class="tbl-a" href="../test-phq-gad-es/recursos">Manual / SPSS</a><a class="tbl-a" href="../phq-gad/">Guía</a></div></td>
+            <td data-label="Variable / Constructo">Depresión, ansiedad y carga emocional conjunta (Kroenke, 2001; Spitzer, 2006; incluye modo PHQ-8 sin Ítem 9)</td>
+            <td data-label="Baremos y fiabilidad">Adultos ≥ 18 en 4 países (PE, MX, CO y EE. UU. en español) · N = 275.908 · ω = 0,92–0,97</td>
+            <td data-label="Licencia para DSpace">Libre sin permiso ni regalías (Pfizer, 2010) · CC BY 4.0 (anexable en repositorio)</td>
+            <td data-label="Formatos"><div class="fmt-chips"><span class="fmt-chip">PDF</span><span class="fmt-chip">Excel</span><span class="fmt-chip">SPSS</span><span class="fmt-chip">R / Jamovi</span></div></td>
+            <td><div class="tbl-acts"><a class="tbl-a main" href="../test-phq-gad-es/">Aplicar</a><a class="tbl-a" href="../phq-gad/">Manual</a></div></td>
           </tr>
-          <tr data-area="tamizaje" data-status="active" data-q="solo depresión (phq-9 / phq-8) 9 criterios diagnósticos dsm-5 de depresión (corte ≥ 10; equivalencia bdi-ii / promis depression t) tamizaje clínico phq-9 phq-8 phq-2 depresion bdi-ii promis dsm-5 pdf a4 · excel a4 · spss · r · python · jamovi">
+          <tr data-area="tamizaje" data-status="active" data-q="solo depresión (phq-9 / phq-8) 9 criterios diagnósticos dsm-5 de depresión (corte ≥ 10) tamizaje clínico phq-9 phq-8 phq-2 depresion bdi-ii dsm-5 pdf excel spss r jamovi">
             <td>
               <div class="inst-n"><strong>PHQ-9 / PHQ-8</strong> <span class="st-pill ok">Activo</span></div>
               <div class="inst-m">9 ítems (8 en PHQ-8) · 1–2 min · Tamizaje clínico</div>
             </td>
-            <td>9 criterios diagnósticos DSM-5 de depresión (corte ≥ 10; equivalencia BDI-II / PROMIS Depression T)</td>
-            <td>Adultos ≥ 18 (PE, CO, MX, US-ES + ref. ES manual) · ω = 0,92–0,95</td>
-            <td>Pfizer 2010 (libre) · CC BY 4.0 / MIT (Apto repositorio)</td>
-            <td><span class="fmt-txt">PDF A4 · Excel A4 · SPSS · R · Python · Jamovi</span></td>
-            <td><div class="tbl-acts"><a class="tbl-a main" href="../app/?mode=register&amp;nueva=group" rel="nofollow">Aplicar grupo</a><a class="tbl-a" href="../test-phq-gad-es/recursos">Manual / SPSS</a><a class="tbl-a" href="../phq-9/">Guía</a></div></td>
+            <td data-label="Variable / Constructo">9 criterios DSM-5 de depresión (Kroenke et al., 2001, 2009; alternativa abierta al BDI-II)</td>
+            <td data-label="Baremos y fiabilidad">Adultos ≥ 18 en 4 países (PE, MX, CO y EE. UU. en español) · ω = 0,92–0,95</td>
+            <td data-label="Licencia para DSpace">Libre sin permiso ni regalías (Pfizer, 2010) · CC BY 4.0</td>
+            <td data-label="Formatos"><div class="fmt-chips"><span class="fmt-chip">PDF</span><span class="fmt-chip">Excel</span><span class="fmt-chip">SPSS</span><span class="fmt-chip">R / Jamovi</span></div></td>
+            <td><div class="tbl-acts"><a class="tbl-a main" href="../test-phq-gad-es/">Aplicar</a><a class="tbl-a" href="../phq-9/">Manual</a></div></td>
           </tr>
-          <tr data-area="tamizaje" data-status="active" data-q="solo ansiedad (gad-7) síntomas nucleares de ansiedad generalizada (corte óptimo ≥ 8 vs ≥ 10; equivalencia bai / promis anxiety t) tamizaje clínico gad-7 gad-2 ansiedad bai stai promis plummer pdf a4 · excel a4 · spss · r · python · jamovi">
+          <tr data-area="tamizaje" data-status="active" data-q="solo ansiedad (gad-7) síntomas nucleares de ansiedad generalizada (corte ≥ 8 o ≥ 10) tamizaje clínico gad-7 gad-2 ansiedad bai stai plummer pdf excel spss r jamovi">
             <td>
               <div class="inst-n"><strong>GAD-7</strong> <span class="st-pill ok">Activo</span></div>
               <div class="inst-m">7 ítems · 1–2 min · Tamizaje clínico</div>
             </td>
-            <td>Síntomas nucleares de ansiedad generalizada (corte óptimo ≥ 8 vs ≥ 10; equivalencia BAI / PROMIS Anxiety T)</td>
-            <td>Adultos ≥ 18 (Colombia, México, EE. UU. español) · ω = 0,93–0,96</td>
-            <td>Pfizer 2010 (libre) · CC BY 4.0 / MIT (Apto repositorio)</td>
-            <td><span class="fmt-txt">PDF A4 · Excel A4 · SPSS · R · Python · Jamovi</span></td>
-            <td><div class="tbl-acts"><a class="tbl-a main" href="../app/?mode=register&amp;nueva=group" rel="nofollow">Aplicar grupo</a><a class="tbl-a" href="../test-phq-gad-es/recursos">Manual / SPSS</a><a class="tbl-a" href="../gad-7/">Guía</a></div></td>
+            <td data-label="Variable / Constructo">Síntomas de ansiedad generalizada (Spitzer et al., 2006; corte óptimo ≥ 8; alternativa abierta al BAI)</td>
+            <td data-label="Baremos y fiabilidad">Adultos ≥ 18 en 4 países (PE, MX, CO y EE. UU. en español) · ω = 0,93–0,96</td>
+            <td data-label="Licencia para DSpace">Libre sin permiso ni regalías (Pfizer, 2010) · CC BY 4.0</td>
+            <td data-label="Formatos"><div class="fmt-chips"><span class="fmt-chip">PDF</span><span class="fmt-chip">Excel</span><span class="fmt-chip">SPSS</span><span class="fmt-chip">R / Jamovi</span></div></td>
+            <td><div class="tbl-acts"><a class="tbl-a main" href="../test-phq-gad-es/">Aplicar</a><a class="tbl-a" href="../gad-7/">Manual</a></div></td>
           </tr>
-          <tr data-area="ocupacional" data-status="active" data-q="copenhagen burnout inventory (cbi-19-es) desgaste laboral en 3 dimensiones (burnout personal, laboral y relacionado con clientes/usuarios) bienestar laboral burnout desgaste laboral cbi-19 maslach mbi estres ocupacional organizacional dspace pdf a4 excel spss r python">
+          <tr data-area="ocupacional" data-status="active" data-q="copenhagen burnout inventory (cbi-19) desgaste laboral en 3 dimensiones (burnout personal, laboral y con clientes) bienestar laboral burnout desgaste laboral cbi-19 maslach mbi estres ocupacional organizacional dspace pdf excel spss r">
             <td>
-              <div class="inst-n"><strong>Burnout Laboral (CBI-19 · BIVEC-MT-04)</strong> <span class="st-pill ok">Activo</span></div>
+              <div class="inst-n"><strong>Burnout Laboral (CBI-19)</strong> <span class="st-pill ok">Activo</span></div>
               <div class="inst-m">13 o 19 ítems · 3 min · Bienestar laboral</div>
             </td>
-            <td>Desgaste ocupacional en 3 subescalas independientes de 0 a 100 (Personal, Laboral y Clientes opcional; alternativa legal al Maslach MBI)</td>
-            <td>Cortes Borritz (≥ 50) / Creedy · Meta-análisis REGEMA v1.5 (22 informes en español, α = 0,87–0,91) y cohortes España, Perú y Dinamarca</td>
-            <td>NFA/AMI Dinamarca uso abierto académico y comercial · CC BY 4.0 (Apto repositorio DSpace)</td>
-            <td><span class="fmt-txt">PDF A4 · Excel sin macros · SPSS · R (lavaan/metafor) · Python · n8n</span></td>
-            <td><div class="tbl-acts"><a class="tbl-a main" href="../test-burnout-cbi/">Aplicar / Grupo</a><a class="tbl-a" href="../test-burnout-cbi/recursos">Manual / SPSS</a><a class="tbl-a" href="../burnout-laboral/meta-analisis-regema/">REGEMA</a></div></td>
+            <td data-label="Variable / Constructo">Desgaste personal, laboral y con clientes de 0 a 100 (Kristensen et al., 2005; Molinero Ruiz et al., 2013; alternativa legal al Maslach MBI)</td>
+            <td data-label="Baremos y fiabilidad">Cortes Borritz (≥ 50) · 22 informes hispanohablantes (α agrupado = 0,87–0,91; rango 0,85–0,91)</td>
+            <td data-label="Licencia para DSpace">Uso abierto NFA/AMI Dinamarca · CC BY 4.0 (anexable en DSpace)</td>
+            <td data-label="Formatos"><div class="fmt-chips"><span class="fmt-chip">PDF</span><span class="fmt-chip">Word</span><span class="fmt-chip">Excel</span><span class="fmt-chip">SPSS / R</span></div></td>
+            <td><div class="tbl-acts"><a class="tbl-a main" href="../test-burnout-cbi/">Aplicar</a><a class="tbl-a" href="../burnout-laboral/">Manual</a></div></td>
           </tr>
-          <tr data-area="vocacional" data-status="active" data-q="orientación vocacional holland riasec o*net mini-ip-es perfil vocacional hexágono de holland (realista, investigador, artístico, social, emprendedor, convencional) vocacional orientacion profesional intereses holland riasec chaside kuder carrera educacion colegios adultos word docx pdf a4 · excel · spss · word con gráficos">
+          <tr data-area="vocacional" data-status="active" data-q="orientación vocacional holland riasec o*net mini-ip perfil vocacional hexágono de holland (realista, investigador, artístico, social, emprendedor, convencional) vocacional orientacion profesional intereses holland riasec chaside kuder carrera educacion colegios adultos word docx pdf excel spss">
             <td>
-              <div class="inst-n"><strong>Orientación Vocacional (Holland · O*NET)</strong> <span class="st-pill ok">Activo</span></div>
-              <div class="inst-m">30 o 60 ítems · 3–6 min · Vocacional</div>
+              <div class="inst-n"><strong>Orientación Vocacional (Holland · O*NET®)</strong> <span class="st-pill ok">Activo</span></div>
+              <div class="inst-m">30 ítems (O*NET® Mini-IP) · 3–4 min · Vocacional</div>
             </td>
-            <td>Intereses vocacionales RIASEC de Holland (O*NET Interest Profiler; cruce automático con Big Five y 24 familias de carreras)</td>
-            <td>Estudiantes y adultos en 22 países (LATAM, España y EE. UU.) · r = 0,95–0,96 (30 vs 60 ítems)</td>
-            <td>O*NET Tools Developer License (USDOL/ETA) · CC BY 4.0 / MIT (Apto repositorio · BIVEC-MT-03)</td>
-            <td><span class="fmt-txt">Word (.docx con gráficos) · PDF A4 · Excel · SPSS</span></td>
-            <td><div class="tbl-acts"><a class="tbl-a main" href="../orientacion-vocacional/">Aplicar / Grupo</a><a class="tbl-a" href="../orientacion-vocacional/test-de-holland-pdf-excel/">Manual / Excel</a><a class="tbl-a" href="../orientacion-vocacional/holland-vs-chaside/">Guía Tesis</a></div></td>
+            <td data-label="Variable / Constructo">Intereses vocacionales RIASEC de Holland (Holland, 1997; Rounds et al., 2016) con cruce de carreras</td>
+            <td data-label="Baremos y fiabilidad">Salarios oficiales en 6 mercados hispanos y portales educativos en 22 países · r = 0,95–0,96</td>
+            <td data-label="Licencia para DSpace">O*NET Tools Developer License (USDOL/ETA) · CC BY 4.0 (anexable en DSpace)</td>
+            <td data-label="Formatos"><div class="fmt-chips"><span class="fmt-chip">Word</span><span class="fmt-chip">PDF</span><span class="fmt-chip">Excel</span><span class="fmt-chip">SPSS</span></div></td>
+            <td><div class="tbl-acts"><a class="tbl-a main" href="../test-orientacion-vocacional/">Aplicar</a><a class="tbl-a" href="../orientacion-vocacional/">Manual</a></div></td>
           </tr>
         </tbody>
       </table>
@@ -591,8 +525,8 @@
             <option value="bf-es">Big Five (BF-ES · IPIP-NEO-120 · 120 ítems)</option>
             <option value="phq-gad">PHQ-9 + GAD-7 (Depresión y Ansiedad · 16 ítems + func.)</option>
             <option value="phq8-gad7">PHQ-8 + GAD-7 (Cribado poblacional sin Ítem 9 · 15 ítems)</option>
-            <option value="vocacional">Orientación Vocacional (Holland · O*NET RIASEC · 30 o 60 ítems)</option>
-            <option value="burnout">Burnout Laboral (CBI-19 · BIVEC-MT-04 · 13 o 19 ítems)</option>
+            <option value="vocacional">Orientación Vocacional (Holland · O*NET Mini-IP · 30 ítems)</option>
+            <option value="burnout">Burnout Laboral (CBI-19 · 13 o 19 ítems)</option>
             <option value="bf-voc">Batería combinada Big Five + Orientación Vocacional (2 etapas)</option>
             <option value="bf-cbi">Batería combinada Big Five + Burnout CBI-19 (2 etapas)</option>
             <option value="battery">Batería combinada BF-ES + PHQ-9/GAD-7 (2 etapas)</option>
@@ -614,6 +548,12 @@
         </div>
       </div>
 
+      <div class="gen-level-bar" role="group" aria-label="Nivel de redacción metodológica">
+        <span class="gen-level-lbl">Nivel de redacción:</span>
+        <button type="button" class="gen-tab active" data-genlvl="clear" onclick="setGenLevel('clear')">Pregrado / Tesis clara (recomendado)</button>
+        <button type="button" class="gen-tab" data-genlvl="tech" onclick="setGenLevel('tech')">Posgrado / Artículo técnico</button>
+      </div>
+
       <div class="gen-tabs" role="tablist" aria-label="Documento generado">
         <button type="button" class="gen-tab active" data-gentab="apa" onclick="setGenTab('apa')">Instrumentos y procedimiento (APA 7)</button>
         <button type="button" class="gen-tab" data-gentab="refs" onclick="setGenTab('refs')">Referencias APA 7</button>
@@ -621,11 +561,13 @@
 
       <div id="genOutput" class="gen-out" aria-live="polite"></div>
       <p id="genMetaNote" class="gen-meta-note"></p>
+      <p class="gen-warn-note"><strong>Nota sobre originalidad (Turnitin / Compilatio):</strong> utiliza este borrador como estructura de referencia y parafrasea el texto según tu población, fechas y diseño muestral. Cita siempre primero a los autores originales del instrumento; mencionar BIVEC como plataforma de recolección es opcional (igual que citar SPSS o Jamovi).</p>
 
       <div class="gen-actions">
         <button type="button" class="btn btn-sm" onclick="copyGeneratedDoc(this)">Copiar texto actual</button>
-        <button type="button" class="btn btn-soft btn-sm" onclick="downloadGeneratedBib()">Descargar BibTeX (.bib)</button>
-        <button type="button" class="btn btn-soft btn-sm" onclick="downloadGeneratedRis()">Descargar referencias (.ris)</button>
+        <button type="button" class="btn btn-soft btn-sm" onclick="downloadTutorSheet()">Descargar Ficha de 2 Páginas para tu Tutor (PDF / Imprimir)</button>
+        <button type="button" class="btn btn-soft btn-sm" onclick="downloadGeneratedBib()">BibTeX (.bib)</button>
+        <button type="button" class="btn btn-soft btn-sm" onclick="downloadGeneratedRis()">Referencias (.ris)</button>
         <a class="btn btn-soft btn-sm" href="../app/?mode=register&amp;nueva=group" rel="nofollow">Crear enlace grupal gratis →</a>
         <span id="genStatus" class="gen-status" role="status"></span>
       </div>
@@ -676,7 +618,7 @@
           </tr>
           <tr>
             <td><strong>Seguridad clínica y ética (comités)</strong></td>
-            <td class="hl"><span class="ok-mk">0 PII + alerta Ítem 9 y líneas de apoyo en 22 jurisdicciones + modo PHQ-8</span></td>
+            <td class="hl"><span class="ok-mk">Anónimo (sin nombres ni correos) + alerta Ítem 9 y líneas de apoyo en 22 países + modo PHQ-8</span></td>
             <td>Riesgo de capturar cuentas Google; sin alertas condicionales</td>
             <td>Exige correo electrónico</td>
             <td>Gestión institucional cerrada</td>
@@ -711,7 +653,7 @@
       </div>
       <div class="step-c">
         <div class="step-num">02</div>
-        <h3>Crea un enlace grupal (0 PII)</h3>
+        <h3>Crea un enlace grupal anónimo</h3>
         <p>Desde <a href="../app/" style="color:var(--brand);text-decoration:underline;font-weight:600;" rel="nofollow">Mi cuenta</a> genera un enlace anónimo para compartir por WhatsApp o aula virtual (hasta 200 respuestas gratis por grupo).</p>
       </div>
       <div class="step-c">
@@ -722,7 +664,7 @@
       <div class="step-c">
         <div class="step-num">04</div>
         <h3>Anexa tu comprobante y registra tu tesis</h3>
-        <p>Aporta tu matriz anónima en <a href="../colaborar/" style="color:var(--brand);text-decoration:underline;font-weight:600;">Colaborar</a> para recibir un código <code>BIVEC-AAAA-XXXX</code> y figurar en <a href="../impacto/" style="color:var(--brand);text-decoration:underline;font-weight:600;">Impacto Abierto</a> al defender.</p>
+        <p>Aporta tu matriz anónima en <a href="../colaborar/" style="color:var(--brand);text-decoration:underline;font-weight:600;">Colaborar</a> para recibir un código <code>BIVEC-AAAA-XXXX</code> y figurar en <a href="../impacto/" style="color:var(--brand);text-decoration:underline;font-weight:600;">Transparencia y registro</a> al defender.</p>
       </div>
     </div>
   </section>
@@ -782,7 +724,7 @@
       <details class="faq-item"><summary>¿Los jurados y comités de tesis aceptan tests psicológicos de dominio público y acceso abierto?</summary><p>Sí. La validez científica no depende de pagar a una editorial, sino de la evidencia psicométrica documentada (fiabilidad α/ω, estructura factorial, baremos estratificados y fuente primaria). Tanto IPIP-NEO-120 (Consorcio IPIP / Johnson, 2014) como PHQ-9 y GAD-7 (Kroenke et al., 2001; Spitzer et al., 2006; liberados sin regalías por Pfizer en 2010) son estándares ampliamente publicados en revistas indexadas de psicología y medicina.</p></details>
 <details class="faq-item"><summary>¿Por qué evitar transcribir tests psicológicos a Google Forms en una tesis?</summary><p>Transcribir escalas a Google Forms introduce cinco riesgos frecuentes: (1) matrices largas difíciles de responder en celular, (2) exportaciones en texto que obligan a recodificar a mano en SPSS, (3) errores al olvidar o duplicar la inversión de ítems negativos (como los 55 ítems inversos del Big Five), (4) ausencia de filtros automáticos de respuestas aleatorias (LongString, IRV, tiempos acelerados), y (5) ausencia de alertas condicionales de seguridad ante riesgo en el Ítem 9 del PHQ-9.</p></details>
 <details class="faq-item"><summary>¿Es legal anexar el cuadernillo, la ficha técnica y los baremos en el repositorio universitario (DSpace)?</summary><p>Sí en BIVEC Open Lab, porque cada instrumento declara explícitamente su licencia abierta: CC0 1.0 / CC BY-SA 4.0 en Big Five BF-ES y liberación sin permiso ni regalías de Pfizer Inc. (2010) + CC BY 4.0 en PHQ-9/GAD-7. En cambio, las baterías comerciales cerradas (NEO-PI-R, BFQ, BDI-II) prohíben reproducir reactivos o baremos en anexos públicos de DSpace.</p></details>
-<details class="faq-item"><summary>¿Qué hago si mi muestra de tesis supera los 200 participantes?</summary><p>En Acceso Abierto dispones de grupos gratuitos de hasta 200 participantes con Excel limpio para SPSS/Jamovi y PDFs individuales uno por uno. Si tu estudio requiere entre 201 y 500 casos en un solo enlace sin tener que unir bases manualmente: y además quieres descargar todos los PDFs juntos en 1 archivo <code>.zip</code>- puedes activar el <a href="../instituciones/#planes" style="color:var(--brand);font-weight:600;text-decoration:underline;">Pase de Estudio ($29 USD pago único, sin suscripción)</a> o BIVEC Pro ($149/año) para grupos de hasta 2.000 personas.</p></details>
+<details class="faq-item"><summary>¿Qué hago si mi muestra de tesis supera los 200 participantes?</summary><p>En Acceso Abierto dispones de grupos gratuitos de hasta 200 participantes con Excel limpio para SPSS/Jamovi y PDFs individuales uno por uno. Si tu estudio requiere entre 201 y 500 casos en un solo enlace sin unir bases manualmente, o quieres descargar todos los PDFs juntos en un solo archivo <code>.zip</code>, puedes activar el <a href="../instituciones/#planes" style="color:var(--brand);font-weight:600;text-decoration:underline;">Pase de Estudio ($29 USD pago único, sin suscripción)</a> o BIVEC Pro ($149/año) para grupos de hasta 2.000 personas.</p></details>
 <details class="faq-item"><summary>¿Cuándo debo usar PHQ-8 en lugar de PHQ-9 en una tesis en línea?</summary><p>Cuando realizas una encuesta poblacional o tesis masiva en línea donde el equipo investigador no dispone de protocolo de derivación o guardia clínica inmediata para responder ante el Ítem 9 (ideación de muerte o autolesión). En Mi cuenta puedes activar el modo PHQ-8 (15 ítems con GAD-7) dentro de Opciones avanzadas para grupos; su correlación con el PHQ-9 es r = 0,996 (Wu et al., 2020).</p></details>
     </div>
   </section>
@@ -797,59 +739,49 @@
           <span class="bvc-brand-p">BIVEC</span>
           <span class="bvc-brand-a">Open Lab</span>
         </a>
-        <p>Psicometría abierta, validada y privada en español para 22 países (Latinoamérica, España y Estados Unidos).</p>
+        <p>Proyecto independiente de psicometría abierta y gratuita en español, basado en instrumentos de dominio público y revisión por pares internacional.</p>
         <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
       </div>
 
       <div class="bvc-ftr-col">
-        <h4>Tests</h4>
+        <h4>Tests validados</h4>
         <a href="/evaluacion/">Catálogo de 4 tests</a>
-        <a href="/big-five/">Big Five (BF-ES)</a>
+        <a href="/big-five/">Big Five (IPIP-NEO-120)</a>
         <a href="/phq-gad/">PHQ-9 y GAD-7</a>
-        <a href="/orientacion-vocacional/">Orientación Vocacional</a>
+        <a href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
         <a href="/burnout-laboral/">Burnout Laboral (CBI-19)</a>
-        <a href="/phq-9/">Test PHQ-9 (Depresión)</a>
-        <a href="/gad-7/">Test GAD-7 (Ansiedad)</a>
       </div>
 
       <div class="bvc-ftr-col">
-        <h4>Manuales y API</h4>
-        <a href="/test-big-five-es/recursos">Manual Big Five (BF-ES)</a>
-        <a href="/test-phq-gad-es/recursos">Manual PHQ-9 / GAD-7</a>
-        <a href="/test-orientacion-vocacional/recursos">Manual Vocacional (Holland)</a>
-        <a href="/test-burnout-cbi/recursos">Manual Burnout CBI-19</a>
-        <a href="/burnout-laboral/meta-analisis-regema/">Meta-análisis REGEMA v1.5</a>
-        <a href="/tesis/">Matriz para tesis</a>
-        <a href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">API REST y MCP ↗</a>
-        <a href="/llms.txt">Índice para IA (llms.txt)</a>
-        <a href="/en/" hreflang="en">English &amp; Open Datasets (EN)</a>
-      </div>
-
-      <div class="bvc-ftr-col">
-        <h4>Plataforma</h4>
-        <a href="/app/" rel="nofollow">Mi cuenta</a>
+        <h4>Tesis y herramientas</h4>
+        <a href="/tesis/">Guía y matriz para tesis</a>
         <a href="/herramientas/">17 calculadoras APA 7</a>
         <a href="/instituciones/#planes">Planes y capacidades</a>
-        <a href="/colaborar/">Auditor Excel y colaborar</a>
-        <a href="/impacto/">Impacto abierto</a>
-        <a href="/v/">Verificador de constancias</a>
+        <a href="/colaborar/">Auditar mi Excel</a>
+        <a href="/app/" rel="nofollow">Mi cuenta</a>
       </div>
 
       <div class="bvc-ftr-col">
-        <h4>Laboratorio</h4>
-        <a href="/nosotros/">Acerca de nosotros</a>
-        <a href="/privacidad/">Privacidad</a>
-        <a href="/permanencia/">Pacto de permanencia</a>
-        <a href="/en/datasets/">Datasets abiertos (CSV / Croissant 1.0)</a>
+        <h4>Proyecto y ética</h4>
+        <a href="/nosotros/">Acerca del proyecto</a>
+        <a href="/impacto/">Transparencia y estado</a>
+        <a href="/privacidad/">Privacidad y anonimato</a>
         <a href="/terminos/">Términos y reembolsos</a>
-        <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub ↗</span></a>
-        <a href="https://zenodo.org/communities/psicometria-abierta" target="_blank" rel="noopener noreferrer">Zenodo ↗</a>
-        <a href="https://huggingface.co/bivec-open-lab" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="11" r="8"/><path d="M8.5 9.5c.3-.6 1.1-.6 1.4 0"/><path d="M14.1 9.5c.3-.6 1.1-.6 1.4 0"/><path d="M9.2 13.4c.8 1.1 2 1.6 2.8 1.6s2-.5 2.8-1.6"/><path d="M4.5 14.5c-1.2 1-1.3 2.7-.2 3.7 1 .9 2.5.7 3.7-.3l1.2-1.1"/><path d="M19.5 14.5c1.2 1 1.3 2.7.2 3.7-1 .9-2.5.7-3.7-.3l-1.2-1.1"/></svg><span>Hugging Face ↗</span></a>
+        <a href="/v/">Verificar constancia (QR)</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <h4>Desarrolladores e IA</h4>
+        <a href="/developers/">Portal API, MCP y PyPI</a>
+        <a href="/en/datasets/">Datasets abiertos (EN)</a>
+        <a href="/llms.txt">Índice técnico (llms.txt)</a>
+        <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer">GitHub (código MIT) ↗</a>
+        <a href="https://huggingface.co/bivec-open-lab" target="_blank" rel="noopener noreferrer">Hugging Face / Zenodo ↗</a>
       </div>
     </div>
     <div class="bvc-ftr-bot">
-      <span>© 2026 BIVEC Open Lab · Ciencia abierta</span>
-      <span>Sin datos personales · Licencias CC BY / MIT según instrumento · AERA / APA / NCME e ITC</span>
+      <span>© 2026 BIVEC Open Lab · Proyecto independiente de ciencia abierta</span>
+      <span>Anónimo por diseño · Fuentes primarias citadas · Licencias abiertas CC BY / MIT</span>
     </div>
   </div>
 </footer>
@@ -922,7 +854,7 @@ const GEN_INSTRUMENTS = {
   },
   "battery": {
     label: "Batería combinada BF-ES + PHQ-9/GAD-7 (2 etapas)",
-    method: "Se aplicó una batería psicométrica secuencial en dos etapas conectadas mediante código pseudonimizado en BIVEC Open Lab: (1) evaluación de rasgos de personalidad mediante el inventario BF-ES / IPIP-NEO-120 de 120 ítems en escala Likert de 5 puntos (1 = muy inexacto a 5 = muy exacto; Johnson, 2014; Goldberg et al., 2006; Imbaquingo Castro, 2026b) y (2) cribado clínico de síntomas depresivos y ansiosos mediante PHQ-9 (Kroenke et al., 2001) y GAD-7 (Spitzer et al., 2006) con índice compuesto PHQ-ADS (Kroenke et al., 2016; Imbaquingo Castro, 2026a). Al finalizar la Etapa 1, el sistema transfirió automáticamente al participante mediante un identificador de sesión no nominal (0 PII) hacia la Etapa 2 para conservar la trazabilidad por código de estudio sin recopilar nombres ni correos.",
+    method: "Se aplicó una batería psicométrica secuencial en dos etapas conectadas mediante código pseudonimizado en BIVEC Open Lab: (1) evaluación de rasgos de personalidad mediante el inventario BF-ES / IPIP-NEO-120 de 120 ítems en escala Likert de 5 puntos (1 = muy inexacto a 5 = muy exacto; Johnson, 2014; Goldberg et al., 2006; Imbaquingo Castro, 2026b) y (2) cribado clínico de síntomas depresivos y ansiosos mediante PHQ-9 (Kroenke et al., 2001) y GAD-7 (Spitzer et al., 2006) con índice compuesto PHQ-ADS (Kroenke et al., 2016; Imbaquingo Castro, 2026a). Al finalizar la Etapa 1, el sistema transfirió automáticamente al participante mediante un identificador de sesión no nominal (sin datos personales) hacia la Etapa 2 para conservar la trazabilidad por código de estudio sin recopilar nombres ni correos.",
     refs: [
       "Goldberg, L. R., Johnson, J. A., Eber, H. W., Hogan, R., Ashton, M. C., Cloninger, C. R., & Gough, H. G. (2006). The international personality item pool and the future of public-domain personality measures. Journal of Research in Personality, 40(1), 84–96. https://doi.org/10.1016/j.jrp.2005.08.007",
       "Imbaquingo Castro, J. A. (2026a). Escalas de Depresión y Ansiedad en Español (PHQ-9, PHQ-8, GAD-7 y PHQ-ADS): Manual Técnico, Baremos Hispanos (N = 275.908) y Seguimiento Longitudinal RCI/MCID (BIVEC-MT-02, Versión 1.0). BIVEC Open Lab. https://doi.org/10.6084/m9.figshare.35444722",
@@ -960,7 +892,7 @@ const GEN_INSTRUMENTS = {
   },
   "bf-cbi": {
     label: "Batería combinada Big Five + Burnout CBI-19 (2 etapas)",
-    method: "Se aplicó una batería psicométrica secuencial en dos etapas vinculadas por código de sesión anónimo (0 PII) en BIVEC Open Lab: (1) evaluación de personalidad mediante el inventario BF-ES / IPIP-NEO-120 de 120 reactivos en 5 macrodominios y 30 facetas (Johnson, 2014; Imbaquingo Castro, 2026b) y (2) evaluación del desgaste ocupacional mediante el Copenhagen Burnout Inventory (CBI-19; Kristensen et al., 2005; Molinero Ruiz et al., 2013; Imbaquingo Castro, 2026c) en escala 0 a 100 para Burnout Personal, Laboral y de Clientes. El diseño secuencial permitió cruzar los perfiles de personalidad con el riesgo de desgaste ocupacional sin recopilar datos identificables.",
+    method: "Se aplicó una batería psicométrica secuencial en dos etapas vinculadas por código de sesión anónimo (sin datos personales) en BIVEC Open Lab: (1) evaluación de personalidad mediante el inventario BF-ES / IPIP-NEO-120 de 120 reactivos en 5 macrodominios y 30 facetas (Johnson, 2014; Imbaquingo Castro, 2026b) y (2) evaluación del desgaste ocupacional mediante el Copenhagen Burnout Inventory (CBI-19; Kristensen et al., 2005; Molinero Ruiz et al., 2013; Imbaquingo Castro, 2026c) en escala 0 a 100 para Burnout Personal, Laboral y de Clientes. El diseño secuencial permitió cruzar los perfiles de personalidad con el riesgo de desgaste ocupacional sin recopilar datos identificables.",
     refs: [
       "Imbaquingo Castro, J. A. (2026b). Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (Versión 1.3.0). BIVEC Open Lab / Zenodo. https://doi.org/10.5281/zenodo.25072172",
       "Imbaquingo Castro, J. A. (2026c). Copenhagen Burnout Inventory en Español (CBI-19): Manual Técnico BIVEC-MT-04 (Versión 1.0). BIVEC Open Lab. https://doi.org/10.6084/m9.figshare.35481310",
@@ -973,7 +905,7 @@ const GEN_INSTRUMENTS = {
   },
   "bf-voc": {
     label: "Batería combinada Big Five + Orientación Vocacional (2 etapas)",
-    method: "Se aplicó una batería psicométrica secuencial en dos etapas conectadas mediante código anónimo de sesión (0 PII) en BIVEC Open Lab: (1) evaluación de rasgos de personalidad mediante el inventario BF-ES / IPIP-NEO-120 de 120 reactivos en 5 factores y 30 facetas (Johnson, 2014; Imbaquingo Castro, 2026b), y (2) evaluación de intereses vocacionales mediante el protocolo O*NET RIASEC en español de seis dimensiones de Holland (1997; Rounds et al., 2016; Imbaquingo Castro, 2026c). La integración matricial permitió contrastar la afinidad vocacional (intereses RIASEC) con el estilo conductual de trabajo y estudio (puntuaciones T en los Cinco Grandes).",
+    method: "Se aplicó una batería psicométrica secuencial en dos etapas conectadas mediante código anónimo de sesión (sin datos personales) en BIVEC Open Lab: (1) evaluación de rasgos de personalidad mediante el inventario BF-ES / IPIP-NEO-120 de 120 reactivos en 5 factores y 30 facetas (Johnson, 2014; Imbaquingo Castro, 2026b), y (2) evaluación de intereses vocacionales mediante el protocolo O*NET RIASEC en español de seis dimensiones de Holland (1997; Rounds et al., 2016; Imbaquingo Castro, 2026c). La integración matricial permitió contrastar la afinidad vocacional (intereses RIASEC) con el estilo conductual de trabajo y estudio (puntuaciones T en los Cinco Grandes).",
     refs: [
       "Holland, J. L. (1997). Making vocational choices: A theory of vocational personalities and work environments (3rd ed.). Psychological Assessment Resources.",
       "Imbaquingo Castro, J. A. (2026b). Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (Versión 1.3.0). BIVEC Open Lab / Zenodo. https://doi.org/10.5281/zenodo.25072172",
@@ -998,9 +930,31 @@ const GEN_COUNTRIES = {
 };
 
 const GEN_MODALITIES = {
-  group: "La recolección de datos se realizó de forma telemática mediante enlace grupal anónimo de BIVEC Open Lab (https://somosbivec.com/app/) bajo arquitectura cero datos personales identificables (0 PII): no se solicitaron nombres, documentos de identidad, correos electrónicos ni direcciones IP, asignando códigos alfanuméricos pseudonimizados de sesión y registrando banderas automáticas de calidad psicométrica (latencia y patrones invariantes) antes de exportar la matriz estructurada.",
-  individual: "La administración se realizó de manera individual (entrevista clínica o consulta asistida) registrando las respuestas en sesión aislada sin almacenamiento de identificadores civiles (0 PII), verificando las banderas de atención y obteniendo el perfil cuantitativo y latente de forma determinista.",
-  offline: "La aplicación se efectuó en formato impreso (cuadernillo A4 sin registro nominal) utilizando códigos alfanuméricos de participante para su posterior tabulación y verificación de consistencia frente a los baremos abiertos."
+  group: "La recolección de datos se realizó en línea mediante un enlace grupal anónimo (sin recopilar nombres completos, documentos de identidad, correos electrónicos ni direcciones IP), asignando códigos aleatorios de sesión y revisando indicadores básicos de calidad de respuesta antes de exportar la matriz numérica a SPSS/Jamovi.",
+  individual: "La administración se realizó de forma individual asistida, registrando las respuestas en sesión anónima sin almacenar identificadores civiles y obteniendo las puntuaciones estandarizadas de manera automática.",
+  offline: "La aplicación se efectuó en formato impreso (cuadernillo A4 sin registro nominal) utilizando códigos alfanuméricos de participante para su posterior tabulación."
+};
+
+const GEN_CLEAR_METHODS = {
+  "bf-es": "Para evaluar los cinco factores de la personalidad y sus 30 facetas se aplicó la versión en español del International Personality Item Pool NEO-120 (IPIP-NEO-120; Goldberg et al., 2006; Johnson, 2014), instrumento de dominio público de 120 reactivos en escala Likert de 5 puntos (1 = muy inexacto a 5 = muy exacto; 55 ítems inversos). La aplicación digital anónima y la exportación de puntajes a SPSS/Excel se realizaron mediante la plataforma abierta BIVEC Open Lab (somosbivec.com; referencia opcional de software: Imbaquingo Castro, 2026).",
+  "phq-gad": "Para evaluar síntomas depresivos y ansiosos de las últimas dos semanas se aplicaron las versiones en español del Patient Health Questionnaire-9 (PHQ-9; Kroenke et al., 2001) y del Generalized Anxiety Disorder-7 (GAD-7; Spitzer et al., 2006), junto con su puntuación conjunta PHQ-ADS (Kroenke et al., 2016). Ambas escalas son de acceso abierto sin permiso requerido (Pfizer Inc., 2010), emplean formato Likert de 0 (nunca) a 3 (casi todos los días) y cuentan con amplia evidencia internacional de validez y fiabilidad. La recolección en línea sin datos personales se apoyó en BIVEC Open Lab (somosbivec.com).",
+  "phq8-gad7": "Para el tamizaje poblacional anónimo se aplicó la versión PHQ-8 (Kroenke et al., 2009), que omite el ítem 9 sobre autolesión conservando equivalencia demostrada frente al PHQ-9 (r = 0,996; Wu et al., 2020), junto con el GAD-7 (Spitzer et al., 2006). Ambas escalas son de uso abierto sin regalías (Pfizer Inc., 2010) y se administraron digitalmente mediante códigos anónimos en BIVEC Open Lab (somosbivec.com).",
+  "vocacional": "Para evaluar los intereses vocacionales bajo el modelo hexagonal RIASEC (Realista, Investigador, Artístico, Social, Emprendedor y Convencional; Holland, 1997) se utilizó la adaptación en español del O*NET® Mini Interest Profiler de 30 actividades (Rounds et al., 2016; O*NET Tools Developer License, USDOL/ETA), en escala de 5 opciones (me disgusta mucho a me gusta mucho). La aplicación digital y la generación de perfiles se realizaron mediante BIVEC Open Lab (somosbivec.com).",
+  "burnout": "Para medir el desgaste ocupacional se empleó el Copenhagen Burnout Inventory (CBI-19; Kristensen et al., 2005) en su validación española (Molinero Ruiz et al., 2013), instrumento de uso abierto académico y organizacional (NFA/AMI Dinamarca) compuesto por 19 reactivos en tres subescalas independientes de 0 a 100 (Burnout Personal, Laboral y Relacionado con Clientes). La aplicación anónima y la exportación a SPSS/Excel se realizaron mediante BIVEC Open Lab (somosbivec.com).",
+  "bf-voc": "Se aplicó una batería en dos etapas conectadas mediante código anónimo: (1) evaluación de personalidad mediante el inventario de dominio público IPIP-NEO-120 (Goldberg et al., 2006; Johnson, 2014; 120 ítems Likert 1–5) y (2) evaluación de intereses vocacionales RIASEC mediante el O*NET® Mini Interest Profiler en español (Holland, 1997; Rounds et al., 2016; 30 actividades). Ambas escalas se administraron en línea sin registro nominal a través de BIVEC Open Lab (somosbivec.com).",
+  "bf-cbi": "Se aplicó una batería en dos etapas vinculadas mediante código anónimo: (1) inventario de personalidad IPIP-NEO-120 (Goldberg et al., 2006; Johnson, 2014; 120 ítems) y (2) escala de desgaste laboral Copenhagen Burnout Inventory CBI-19 (Kristensen et al., 2005; Molinero Ruiz et al., 2013; 19 ítems de 0 a 100). La recolección digital y la matriz numérica para SPSS se gestionaron en BIVEC Open Lab (somosbivec.com).",
+  "battery": "Se aplicó una batería secuencial en dos etapas vinculadas por código anónimo: (1) personalidad con IPIP-NEO-120 (Goldberg et al., 2006; Johnson, 2014; 120 ítems) y (2) tamizaje emocional con PHQ-9 (Kroenke et al., 2001) y GAD-7 (Spitzer et al., 2006), escalas abiertas sin regalías (Pfizer Inc., 2010). La aplicación sin datos personales se gestionó mediante BIVEC Open Lab (somosbivec.com)."
+};
+
+const GEN_TUTOR_META = {
+  "bf-es": { primary: "Goldberg et al. (2006) · DOI 10.1016/j.jrp.2005.08.007; Johnson (2014) · DOI 10.1016/j.jrp.2014.05.003", license: "Dominio público IPIP (CC0 1.0) + documentación abierta CC BY-SA 4.0. Apto para anexar cuadernillo y ficha técnica en repositorios universitarios (DSpace).", itemsUrl: "https://somosbivec.com/big-five/pdf/", normSummary: "N = 2.518 adultos en 15 países hispanohablantes (α = 0,78–0,89; ω = 0,79–0,89)." },
+  "phq-gad": { primary: "Kroenke et al. (2001) · DOI 10.1046/j.1525-1497.2001.016009606.x; Spitzer et al. (2006) · DOI 10.1001/archinte.166.10.1092", license: "Liberación sin permiso ni regalías de Pfizer Inc. (2010) + documentación abierta CC BY 4.0. Apto para anexar en DSpace.", itemsUrl: "https://somosbivec.com/phq-gad/", normSummary: "N = 275.908 adultos en 4 países de referencia (PE, MX, CO y EE. UU. en español; ω = 0,92–0,97). Incluye alerta automática ante Ítem 9 y opción PHQ-8." },
+  "phq8-gad7": { primary: "Kroenke et al. (2009) · DOI 10.1016/j.jad.2008.06.026; Wu et al. (2020) · DOI 10.1017/S0033291719001314; Spitzer et al. (2006)", license: "Liberación sin permiso ni regalías de Pfizer Inc. (2010) + CC BY 4.0. Diseñado para encuestas anónimas sin guardia clínica (omite Ítem 9; r = 0,996 vs. PHQ-9).", itemsUrl: "https://somosbivec.com/phq-gad/", normSummary: "15 ítems (8 depresión + 7 ansiedad); ideal para aprobación ágil en comités de ética (CEI / CEISH / IRB)." },
+  "vocacional": { primary: "Holland (1997), Making Vocational Choices; Rounds et al. (2016), National Center for O*NET Development", license: "O*NET Tools Developer License (USDOL/ETA) + documentación abierta CC BY 4.0. Apto para anexar en DSpace y uso en colegios sin datos de menores.", itemsUrl: "https://somosbivec.com/orientacion-vocacional/test-de-holland-pdf-excel/", normSummary: "30 actividades (r = 0,95–0,96 frente a forma de 60 ítems), salarios oficiales en 6 mercados hispanos y portales educativos en 22 países." },
+  "burnout": { primary: "Kristensen et al. (2005) · DOI 10.1080/02678370500297720; Molinero Ruiz et al. (2013) · DOI 10.4321/S1135-57272013000200006", license: "Uso libre académico y profesional (NFA/AMI Dinamarca) + CC BY 4.0. Alternativa legal gratuita al Maslach Burnout Inventory (MBI), apta para DSpace.", itemsUrl: "https://somosbivec.com/burnout-laboral/pdf-excel-spss/", normSummary: "Síntesis REGEMA v1.5 de 22 informes en población hispanohablante (α agrupado = 0,87–0,91; rango en cohortes 0,85–0,91)." },
+  "bf-voc": { primary: "Goldberg et al. (2006); Johnson (2014); Holland (1997); Rounds et al. (2016)", license: "Dominio público IPIP + O*NET Tools Developer License + CC BY 4.0. Apto para DSpace.", itemsUrl: "https://somosbivec.com/tesis/", normSummary: "Batería de 2 etapas conectada por código anónimo sin nombres ni correos." },
+  "bf-cbi": { primary: "Goldberg et al. (2006); Johnson (2014); Kristensen et al. (2005); Molinero Ruiz et al. (2013)", license: "Dominio público IPIP + NFA/AMI Dinamarca + CC BY 4.0. Apto para DSpace.", itemsUrl: "https://somosbivec.com/tesis/", normSummary: "Batería de 2 etapas conectada por código anónimo sin nombres ni correos." },
+  "battery": { primary: "Goldberg et al. (2006); Johnson (2014); Kroenke et al. (2001); Spitzer et al. (2006)", license: "Dominio público IPIP + liberación Pfizer Inc. (2010) + CC BY 4.0. Apto para DSpace.", itemsUrl: "https://somosbivec.com/tesis/", normSummary: "Batería de 2 etapas con protocolos de seguridad de crisis y anonimato por código." }
 };
 
 const GEN_RIS_MAP = {
@@ -1042,11 +996,20 @@ const GEN_BIB_MAP = {
 };
 
 let _genTab = "apa";
+let _genLevel = "clear";
 
 function setGenTab(tab) {
   _genTab = tab;
-  document.querySelectorAll(".gen-tab").forEach(function (b) {
+  document.querySelectorAll(".gen-tab[data-gentab]").forEach(function (b) {
     b.classList.toggle("active", b.dataset.gentab === tab);
+  });
+  renderThesisGenerator();
+}
+
+function setGenLevel(lvl) {
+  _genLevel = lvl;
+  document.querySelectorAll(".gen-tab[data-genlvl]").forEach(function (b) {
+    b.classList.toggle("active", b.dataset.genlvl === lvl);
   });
   renderThesisGenerator();
 }
@@ -1066,38 +1029,56 @@ function buildGeneratedTexts() {
   const inst = GEN_INSTRUMENTS[instKey];
   const cty = resolveTesisCountry(countryKey);
   const modTxt = GEN_MODALITIES[modKey];
+  const methodTxt = (_genLevel === "clear" && GEN_CLEAR_METHODS[instKey]) ? GEN_CLEAR_METHODS[instKey] : inst.method;
 
   const crisisClause = inst.hasCrisisItem
-    ? " Adicionalmente, dado que el protocolo incluye el Ítem 9 del PHQ-9, se activó el protocolo automático de visualización inmediata de líneas gratuitas de apoyo para " + cty.name + " (" + cty.crisis + ") ante cualquier respuesta distinta de cero."
+    ? " Adicionalmente, debido a la presencia del Ítem 9 del PHQ-9, se habilitó la visualización automática de líneas gratuitas de apoyo en " + cty.name + " (" + cty.crisis + ") ante cualquier respuesta distinta de cero."
     : "";
 
-  const apa = "Instrumentos\n" + inst.method + "\n\nProcedimiento y Consideraciones Éticas (" + cty.name + ")\n" + modTxt + " El estudio se condujo conforme a la Declaración de Helsinki y a la normativa aplicable en " + cty.name + " (" + cty.law + "), previa obtención del consentimiento informado electrónico de cada participante." + crisisClause;
+  const apa = "Instrumentos\n" + methodTxt + "\n\nProcedimiento y Consideraciones Éticas (" + cty.name + ")\n" + modTxt + " El estudio siguió los principios de la Declaración de Helsinki y la normativa vigente en " + cty.name + " (" + cty.law + "), previa aceptación del consentimiento informado electrónico." + crisisClause;
 
-  const refs = inst.refs.join("\n\n");
+  const primaryRefs = inst.refs.filter(function (r) { return !r.startsWith("Imbaquingo Castro"); });
+  const softwareRefs = inst.refs.filter(function (r) { return r.startsWith("Imbaquingo Castro"); });
+  const refs = "Referencias primarias del instrumento (obligatorias):\n" + primaryRefs.join("\n\n")
+    + (softwareRefs.length ? "\n\nDocumentación técnica / software de aplicación (opcional, similar a citar SPSS o Jamovi):\n" + softwareRefs.join("\n\n") : "");
 
-  const ceishCrisis = inst.hasCrisisItem
-    ? "\n\n5. PROTOCOLO DE SEGURIDAD Y LÍNEAS DE APOYO (" + cty.name.toUpperCase() + ")\nSi alguna pregunta le genera malestar emocional o responde afirmativamente sobre pensamientos de hacerse daño, la plataforma mostrará de manera automática e inmediata los canales gratuitos de asistencia de " + cty.name + ": " + cty.crisis + ". Este protocolo es de cribado académico y no sustituye valoración médica de urgencia."
-    : "\n\n5. CONTACTO ANTE MALESTAR EMOCIONAL\nLa participación no conlleva riesgos físicos. Si experimenta malestar emocional durante el estudio en " + cty.name + ", puede acceder de forma gratuita y confidencial a " + cty.crisis + ".";
+  return { apa, refs, inst, instKey, cty };
+}
 
-  const studyTitle = (document.getElementById("genStudyTitle")?.value || "").trim();
-  const instOrg = (document.getElementById("genInstitution")?.value || "").trim();
-  const researcher = (document.getElementById("genResearcher")?.value || "").trim();
-  const headExtra = (studyTitle ? "Estudio: " + studyTitle + "\n" : "")
-    + (instOrg ? "Institución: " + instOrg + "\n" : "")
-    + (researcher ? "Investigador/a responsable: " + researcher + "\n" : "");
-
-  const ceish = "CONSENTIMIENTO INFORMADO PARA PARTICIPACIÓN EN INVESTIGACIÓN PSICOLÓGICA\n"
-    + headExtra
-    + "Marco ético y legal: " + cty.law + " (" + cty.name + ")\n"
-    + "Instrumento(s): " + inst.label + "\n\n"
-    + "1. PROPÓSITO DEL ESTUDIO\nSe le invita a participar voluntariamente en una investigación académica orientada a evaluar indicadores mediante instrumentos psicométricos validados en español.\n\n"
-    + "2. PROCEDIMIENTO Y CONFIDENCIALIDAD (ARQUITECTURA 0 PII)\nSu participación es completamente anónima y pseudonimizada. No se solicitarán su nombre completo, número de documento de identidad, dirección domiciliaria, correo electrónico ni dirección IP. Las respuestas se almacenan únicamente asociadas a un código aleatorio de sesión para fines estadísticos agregados, en cumplimiento de " + cty.law + ".\n\n"
-    + "3. VOLUNTARIEDAD Y RETIRO\nPuede aceptar o rechazar su participación, o cerrar el cuestionario en cualquier momento antes de enviarlo, sin que ello le ocasione perjuicio académico, laboral o clínico alguno.\n\n"
-    + "4. BENEFICIOS Y USO ACADÉMICO\nLos resultados agregados podrán utilizarse en tesis de grado/posgrado o publicaciones científicas sin posibilidad de reidentificación individual."
-    + ceishCrisis
-    + "\n\nACEPTACIÓN:\n[ ] Declaro ser mayor de 18 años, haber leído la información anterior y aceptar participar voluntariamente.";
-
-  return { apa, refs, ceish, inst, cty };
+function downloadTutorSheet() {
+  const res = buildGeneratedTexts();
+  const tm = GEN_TUTOR_META[res.instKey] || GEN_TUTOR_META["bf-es"];
+  const escH = function (s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
+  const today = new Date().toISOString().slice(0, 10);
+  const primaryRefs = res.inst.refs.filter(function (r) { return !r.startsWith("Imbaquingo Castro"); });
+  const html = "<!DOCTYPE html><html lang='es'><head><meta charset='UTF-8'><title>Ficha para Tutor y Comité de Ética · " + escH(res.inst.label) + "</title>"
+    + "<style>body{font-family:Georgia,'Times New Roman',serif;color:#111;margin:18mm 20mm;line-height:1.52;font-size:10.5pt;}h1{font-size:14pt;margin:0 0 4px;border-bottom:1.5px solid #111;padding-bottom:6px;}h2{font-size:11pt;margin:14px 0 5px;text-transform:uppercase;letter-spacing:0.03em;}.meta{font-size:9.5pt;color:#333;margin-bottom:12px;}table{width:100%;border-collapse:collapse;margin:10px 0;}th,td{border:1px solid #444;padding:6px 8px;text-align:left;vertical-align:top;font-size:9.5pt;}th{background:#f3f4f6;width:28%;}.box{border:1px solid #444;padding:9px 11px;margin:10px 0;font-size:9.5pt;}.foot{margin-top:16px;font-size:8.5pt;color:#444;border-top:1px solid #aaa;padding-top:6px;}@media print{body{margin:14mm;}}</style>"
+    + "</head><body>"
+    + "<h1>Ficha de Respaldo Metodológico y Ético para Tutor / Comité (" + escH(res.cty.committee) + ")</h1>"
+    + "<div class='meta'><strong>Instrumento:</strong> " + escH(res.inst.label) + " &nbsp;|&nbsp; <strong>País:</strong> " + escH(res.cty.name) + " &nbsp;|&nbsp; <strong>Fecha:</strong> " + today + "</div>"
+    + "<table><tbody>"
+    + "<tr><th>Fuentes primarias (revisión por pares)</th><td>" + escH(tm.primary) + "</td></tr>"
+    + "<tr><th>Licencia y permiso para repositorio (DSpace)</th><td>" + escH(tm.license) + "</td></tr>"
+    + "<tr><th>Evidencia y referencia psicométrica</th><td>" + escH(tm.normSummary) + "</td></tr>"
+    + "<tr><th>Ítems literales y clave de corrección</th><td>Verificables gratis en línea: " + escH(tm.itemsUrl) + "</td></tr>"
+    + "<tr><th>Privacidad y anonimato</th><td>Recolección por código alfanumérico sin nombres completos, documentos de identidad, correos electrónicos ni direcciones IP. Conforme a " + escH(res.cty.law) + ".</td></tr>"
+    + "<tr><th>Seguridad emocional / crisis</th><td>" + (res.inst.hasCrisisItem ? "Ante respuesta ≥ 1 en Ítem 9 (PHQ-9), se despliegan automáticamente líneas oficiales gratuitas de " + escH(res.cty.name) + ": " + escH(res.cty.crisis) + ". Disponible también en modalidad PHQ-8 sin Ítem 9." : "Riesgo mínimo (autoinforme no invasivo). Canales de orientación disponibles en " + escH(res.cty.name) + ": " + escH(res.cty.crisis) + ".") + "</td></tr>"
+    + "</tbody></table>"
+    + "<h2>1. Referencias primarias en formato APA 7</h2>"
+    + "<div class='box'>" + primaryRefs.map(function (r) { return "<p style='margin:0 0 6px;'>" + escH(r) + "</p>"; }).join("") + "</div>"
+    + "<h2>2. Nota de transparencia sobre la herramienta digital</h2>"
+    + "<p>Los ítems, la estructura factorial y la validez provienen de las publicaciones científicas primarias citadas arriba. La plataforma abierta BIVEC Open Lab (<code>somosbivec.com</code>, código fuente auditable bajo licencia MIT en <code>github.com/bivecglobal</code>) se utiliza exclusivamente como medio gratuito de recolección anónima y exportación a SPSS/Excel.</p>"
+    + "<div class='foot'>Documento generado en https://somosbivec.com/tesis/ · Verifica el código fuente y manuales en https://github.com/bivecglobal</div>"
+    + "<script>window.onload=function(){try{window.print();}catch(e){}};<\/script></body></html>";
+  const w = window.open("", "_blank", "width=860,height=920");
+  if (w) { w.document.write(html); w.document.close(); return; }
+  const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "Ficha_Tutor_Etica_" + res.instKey + "_BIVEC.html";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 }
 
 function renderThesisGenerator() {

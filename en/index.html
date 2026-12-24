@@ -24,7 +24,7 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "ResearchOrganization",
+      "@type": "Organization",
       "@id": "https://somosbivec.com/#organization",
       "name": "BIVEC Open Lab",
       "url": "https://somosbivec.com/",
@@ -113,8 +113,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v7" />
-  <script src="/shared/bivec-chrome.js?v=20261223v7" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v14" />
+  <script src="/shared/bivec-chrome.js?v=20261223v14" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -236,11 +236,12 @@
       <ul>
         <li><strong>Remote MCP Streamable HTTP:</strong> <code>https://api.somosbivec.com/mcp</code> (8 read-only tools, 4 resources, 2 prompts, <code>/.well-known/mcp/server-card.json</code>).</li>
         <li><strong>HL7 FHIR R4 / LOINC:</strong> Native Observation Bundles (PHQ-9 <code>44261-6</code>, PHQ-8 <code>94328-2</code>, GAD-7 <code>70274-6</code>, DetectedIssue <code>44260-8</code> when Item 9 ≥ 1).</li>
-        <li><strong>Open Python, R &amp; SPSS scoring scripts:</strong> Zero runtime dependencies (<a href="https://github.com/bivecglobal/bivec-psychometrics" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;"><code>bivec-psychometrics</code></a> on GitHub + auditable Base-R &amp; SPSS scripts).</li>
+        <li><strong>PyPI Python SDK &amp; Local MCP:</strong> <code>pip install bivec-psychometrics</code> (<a href="https://pypi.org/project/bivec-psychometrics/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">PyPI v0.1.0</a> · listed in the <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=bivec" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">Official MCP Registry</a>) + zero-dependency Base-R &amp; SPSS scripts on <a href="https://github.com/bivecglobal/bivec-psychometrics" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">GitHub</a>.</li>
       </ul>
       <div class="btn-row">
         <a class="btn" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">Open API Playground ↗</a>
-        <a class="btn btn-soft" href="https://github.com/bivecglobal/bivec-psychometrics" target="_blank" rel="noopener noreferrer">GitHub Python/MCP ↗</a>
+        <a class="btn btn-soft" href="https://pypi.org/project/bivec-psychometrics/" target="_blank" rel="noopener noreferrer">PyPI Package ↗</a>
+        <a class="btn btn-soft" href="/developers/">Portal Dev (ES) →</a>
       </div>
     </section>
   </div>

@@ -494,8 +494,8 @@
     }
   </style>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v8" />
-  <script src="/shared/bivec-chrome.js?v=20261223v8" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v14" />
+  <script src="/shared/bivec-chrome.js?v=20261223v14" defer></script>
   <!-- BIVEC:CHROME:END -->
   <script src="/shared/bivec-apa-citation.js?v=20261223v12" defer></script>
 </head>
@@ -511,104 +511,24 @@
     <nav class="bvc-nav" aria-label="Navegación principal">
       <div class="bvc-nav-item" data-dd="tests">
         <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTests">Tests <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-        <div id="bvcDdTests" class="bvc-dd bvc-dd-wide" role="region" aria-label="Tests y documentación">
-          <div class="bvc-dd-col">
-            <div class="bvc-dd-label">4 tests validados</div>
-            <a class="bvc-dd-a" href="/evaluacion/">
-              <strong>Ver catálogo completo</strong>
-              <span>Comparativa, modalidades y acceso directo</span>
-            </a>
-            <a class="bvc-dd-a" href="/big-five/">
-              <strong>Test Big Five (BF-ES)</strong>
-              <span>Personalidad · 120 ítems · 30 facetas</span>
-            </a>
-            <a class="bvc-dd-a" href="/phq-gad/">
-              <strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong>
-              <span>Tamizaje clínico combinado · 16 ítems · RCI</span>
-            </a>
-            <a class="bvc-dd-a" href="/orientacion-vocacional/">
-              <strong>Orientación Vocacional (Holland)</strong>
-              <span>30 ítems O*NET · 22 países · Word con gráficos</span>
-            </a>
-            <a class="bvc-dd-a" href="/burnout-laboral/">
-              <strong>Burnout Laboral (CBI-19)</strong>
-              <span>Alternativa abierta al Maslach MBI · Suite B2B</span>
-            </a>
-            <a class="bvc-dd-a" href="/phq-9/">
-              <strong>Solo PHQ-9 (Depresión)</strong>
-              <span>9 ítems · baremos en español</span>
-            </a>
-            <a class="bvc-dd-a" href="/gad-7/">
-              <strong>Solo GAD-7 (Ansiedad)</strong>
-              <span>7 ítems · severidad y seguimiento</span>
-            </a>
-          </div>
-          <div class="bvc-dd-col">
-            <div class="bvc-dd-label">Manuales, REGEMA y API</div>
-            <a class="bvc-dd-a" href="/test-big-five-es/recursos">
-              <strong>Manual y recursos Big Five</strong>
-              <span>PDF, baremos, Excel, SPSS, R y Python</span>
-            </a>
-            <a class="bvc-dd-a" href="/test-phq-gad-es/recursos">
-              <strong>Manual y recursos PHQ-9 / GAD-7</strong>
-              <span>PDF, baremos, Excel, SPSS, R y Python</span>
-            </a>
-            <a class="bvc-dd-a" href="/test-orientacion-vocacional/recursos">
-              <strong>Manual y recursos Vocacional</strong>
-              <span>PDF, Excel sin macros, Word editable y SPSS</span>
-            </a>
-            <a class="bvc-dd-a" href="/test-burnout-cbi/recursos">
-              <strong>Manual y recursos Burnout CBI-19</strong>
-              <span>15 archivos: PDF, Excel, SPSS, R, Python, n8n</span>
-            </a>
-            <a class="bvc-dd-a" href="/burnout-laboral/meta-analisis-regema/">
-              <strong>Meta-análisis REGEMA v1.5 (PRISMA)</strong>
-              <span>22 informes hispanohablantes · CSV y código R</span>
-            </a>
-            <a class="bvc-dd-a" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">
-              <strong>API REST y Remote MCP ↗</strong>
-              <span>OpenAPI 3.1, FHIR R4 y herramientas para IA</span>
-            </a>
-            <a class="bvc-dd-a" href="/llms.txt">
-              <strong>Índice para IA (llms.txt)</strong>
-              <span>Referencia verificada de instrumentos</span>
-            </a>
-          </div>
+        <div id="bvcDdTests" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Tests validados">
+          <a class="bvc-dd-a" href="/evaluacion/"><strong>Ver los 4 tests gratis</strong><span>Comparativa, modalidades y manuales</span></a>
+          <a class="bvc-dd-a" href="/big-five/"><strong>Big Five (Personalidad)</strong><span>120 preguntas · 30 facetas · IPIP-NEO-120</span></a>
+          <a class="bvc-dd-a" href="/phq-gad/"><strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong><span>Tamizaje clínico · 16 preguntas · baremos</span></a>
+          <a class="bvc-dd-a" href="/orientacion-vocacional/"><strong>Orientación Vocacional (Holland)</strong><span>30 actividades · carreras y salarios</span></a>
+          <a class="bvc-dd-a" href="/burnout-laboral/"><strong>Burnout Laboral (CBI-19)</strong><span>Desgaste personal, laboral y con clientes</span></a>
         </div>
       </div>
 
       <div class="bvc-nav-item" data-dd="herramientas">
-        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTools">Herramientas <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-        <div id="bvcDdTools" class="bvc-dd bvc-dd-3col" role="region" aria-label="17 calculadoras gratuitas">
-          <div class="bvc-dd-col">
-            <div class="bvc-dd-label">Fiabilidad y validez (6)</div>
-            <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega (ω)</strong><span>Fiabilidad Likert + ítems inversos</span></a>
-            <a class="bvc-dd-a" href="/herramientas/calculadora-kr20/"><strong>Calculadora KR-20 y KR-21</strong><span>Fiabilidad de pruebas binarias 0/1</span></a>
-            <a class="bvc-dd-a" href="/herramientas/ave-fiabilidad-compuesta/"><strong>AVE y Fiabilidad Compuesta (CR)</strong><span>Validez convergente y Fornell-Larcker</span></a>
-            <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken (IC 95 %)</strong><span>Validez por juicio de expertos + Word</span></a>
-            <a class="bvc-dd-a" href="/herramientas/indice-de-lawshe-cvr/"><strong>Índice de Lawshe (CVR / Tristán)</strong><span>Razón de validez de contenido</span></a>
-            <a class="bvc-dd-a" href="/herramientas/kappa-cohen-fleiss/"><strong>Kappa de Cohen y Fleiss</strong><span>Acuerdo interjueces con IC 95 %</span></a>
-          </div>
-          <div class="bvc-dd-col">
-            <div class="bvc-dd-label">Pruebas y tamaño del efecto (6)</div>
-            <a class="bvc-dd-a" href="/herramientas/correlacion-spearman-apa7/"><strong>Correlación Spearman y Pearson</strong><span>ρ de Spearman, r de Pearson + Word</span></a>
-            <a class="bvc-dd-a" href="/herramientas/u-de-mann-whitney-apa7/"><strong>U de Mann-Whitney y t de Welch</strong><span>Comparación de 2 grupos + r biserial</span></a>
-            <a class="bvc-dd-a" href="/herramientas/chi-cuadrado-apa7/"><strong>Chi-cuadrado y V de Cramér</strong><span>Tablas de contingencia + Fisher 2×2</span></a>
-            <a class="bvc-dd-a" href="/herramientas/contraste-hipotesis-apa7/"><strong>Wilcoxon, Kruskal-Wallis y suite</strong><span>Selector de prueba inferencial APA 7</span></a>
-            <a class="bvc-dd-a" href="/herramientas/tamano-efecto-d-cohen/"><strong>Tamaño del efecto (d / g / Glass)</strong><span>Cálculo desde medias, DE o Excel</span></a>
-            <a class="bvc-dd-a" href="/herramientas/conversor-tamano-efecto/"><strong>Conversor d ↔ r ↔ η² ↔ OR</strong><span>Equivalencias para metaanálisis</span></a>
-          </div>
-          <div class="bvc-dd-col">
-            <div class="bvc-dd-label">Muestra, baremos, ética y RCI (5)</div>
-            <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/"><strong>Tamaño de muestra (Cochran)</strong><span>Población finita/infinita + párrafo APA</span></a>
-            <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk y K-S)</strong><span>Decide prueba paramétrica o no paramétrica</span></a>
-            <a class="bvc-dd-a" href="/herramientas/generador-baremos-percentiles/"><strong>Generador de baremos y percentiles</strong><span>Percentiles, Z, T y estanones en Word</span></a>
-            <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado (22 países)</strong><span>Generador ético editable en Word (.docx)</span></a>
-            <a class="bvc-dd-a" href="/herramientas/calculadora-rci-cambio-clinico/"><strong>Cambio clínico fiable (RCI / ICF)</strong><span>Jacobson-Truax T1 → T2 en Word APA 7</span></a>
-          </div>
-          <div class="bvc-dd-foot">
-            <a class="bvc-dd-a" href="/herramientas/"><strong>Ver las 17 calculadoras gratuitas APA 7 →</strong><span>Todas en navegador · 0 datos subidos · Word (.docx)</span></a>
-          </div>
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTools">Calculadoras <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdTools" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Calculadoras estadísticas APA 7">
+          <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega (ω)</strong><span>Fiabilidad Likert + tabla Word APA 7</span></a>
+          <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken (juicio de expertos)</strong><span>Validez de contenido con IC 95 %</span></a>
+          <a class="bvc-dd-a" href="/herramientas/correlacion-spearman-apa7/"><strong>Correlación Spearman y Pearson</strong><span>Tabla APA 7 lista para tesis</span></a>
+          <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk y K-S)</strong><span>Decide prueba paramétrica o no paramétrica</span></a>
+          <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado (22 países)</strong><span>Plantilla editable en Word (.docx)</span></a>
+          <a class="bvc-dd-a" href="/herramientas/" style="border-top:1px solid #E2E8F0;margin-top:0.25rem;padding-top:0.55rem;"><strong>Ver las 17 calculadoras gratis →</strong><span>Muestra, KR-20, Mann-Whitney, Chi², baremos y RCI</span></a>
         </div>
       </div>
 
@@ -616,14 +536,12 @@
       <a class="bvc-nav-link" href="/instituciones/#planes">Planes</a>
 
       <div class="bvc-nav-item" data-dd="comunidad">
-        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdComm">Comunidad <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-        <div id="bvcDdComm" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Comunidad y transparencia">
-          <a class="bvc-dd-a" href="/v/"><strong>Verificador de constancias (QR)</strong><span>Comprueba códigos de estudio y sellos 0 PII</span></a>
-          <a class="bvc-dd-a" href="/colaborar/"><strong>Auditar Excel y colaborar</strong><span>Valida tus bases y aporta a baremos abiertos</span></a>
-          <a class="bvc-dd-a" href="/impacto/"><strong>Impacto abierto</strong><span>Métricas en vivo y registro público de tesis</span></a>
-          <a class="bvc-dd-a" href="/permanencia/"><strong>Pacto de permanencia</strong><span>Zenodo, llave pública y preservación abierta</span></a>
-          <a class="bvc-dd-a" href="/nosotros/"><strong>Acerca de nosotros</strong><span>Misión, autoría y estándares éticos</span></a>
-          <a class="bvc-dd-a" href="/privacidad/"><strong>Privacidad y 0 PII</strong><span>Seguridad y marco legal en 22 jurisdicciones</span></a>
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdComm">Más <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdComm" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Recursos y transparencia">
+          <a class="bvc-dd-a" href="/colaborar/"><strong>Auditar mi Excel y colaborar</strong><span>Valida tu base en el navegador</span></a>
+          <a class="bvc-dd-a" href="/v/"><strong>Verificar constancia (QR)</strong><span>Comprueba códigos y sellos de estudio</span></a>
+          <a class="bvc-dd-a" href="/nosotros/"><strong>Acerca del proyecto y ética</strong><span>Autoría, fuentes primarias y revisión abierta</span></a>
+          <a class="bvc-dd-a" href="/privacidad/"><strong>Privacidad y anonimato</strong><span>Sin nombres ni correos en los tests</span></a>
         </div>
       </div>
     </nav>
@@ -654,10 +572,10 @@
 
   <section class="hero-grid" aria-label="Introducción al Test de Burnout Laboral CBI-19">
     <div>
-      <div class="eyebrow"><span class="eyebrow-dot"></span> Manual técnico BIVEC-MT-04 v2.0 · CC BY 4.0 · 0 PII</div>
+      <div class="eyebrow"><span class="eyebrow-dot"></span> Escala abierta CBI-19 (v2.0) · Sin regalías · Anónimo</div>
       <h1>Test de Burnout Laboral Abierto (CBI-19 en Español)</h1>
-      <div class="bvc-ymyl-byline" style="display:flex;flex-wrap:wrap;align-items:center;gap:0.35rem 0.65rem;font-size:0.79rem;color:#475569;margin:0.35rem 0 0.9rem;line-height:1.45;"><span>Elaborado y verificado por <a href="/nosotros/" style="color:#0F172A;font-weight:700;text-decoration:underline;text-underline-offset:2px;">Jaime Alexander Imbaquingo Castro</a>, Mgtr. en Psicología Clínica (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer" style="color:#142B47;font-weight:600;text-decoration:underline;text-underline-offset:2px;">ORCID 0009-0001-3526-946X</a>)</span><span aria-hidden="true">·</span><time datetime="2026-12-23">Verificado: 23 dic 2026</time><span aria-hidden="true">·</span><a href="/nosotros/#politica-editorial-clinica" style="color:#142B47;font-weight:600;text-decoration:underline;text-underline-offset:2px;">Política editorial clínica</a></div>
-      <p class="lead">El <strong>Copenhagen Burnout Inventory (CBI-19)</strong> evalúa el desgaste ocupacional en <strong>3 subescalas independientes</strong> (Personal, Laboral y con Clientes) de 0 a 100 puntos. Es la alternativa psicométrica 100 % legal y libre de regalías frente al Maslach (MBI) para tesis en repositorios DSpace, clínica ocupacional y pulsos anónimos de equipos.</p>
+      <div class="bvc-ymyl-byline" style="display:flex;flex-wrap:wrap;align-items:center;gap:0.35rem 0.65rem;font-size:0.79rem;color:#475569;margin:0.35rem 0 0.9rem;line-height:1.45;"><span>Implementación y documentación técnica: <a href="/nosotros/" style="color:#0F172A;font-weight:700;text-decoration:underline;text-underline-offset:2px;">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer" style="color:#142B47;font-weight:600;text-decoration:underline;text-underline-offset:2px;">ORCID 0009-0001-3526-946X</a>) · Basado en Kristensen et al. (2005) y Molinero Ruiz et al. (2013)</span><span aria-hidden="true">·</span><time datetime="2026-12-23">Actualizado: 23 dic 2026</time><span aria-hidden="true">·</span><a href="/nosotros/#politica-editorial-clinica" style="color:#142B47;font-weight:600;text-decoration:underline;text-underline-offset:2px;">Revisión abierta y ética</a></div>
+      <p class="lead">El <strong>Copenhagen Burnout Inventory (CBI-19)</strong> evalúa el desgaste ocupacional en <strong>3 subescalas independientes</strong> (Personal, Laboral y con Clientes) de 0 a 100 puntos. Es la alternativa legal y gratuita al Maslach (MBI) para tesis en repositorios DSpace, consulta y pulsos anónimos de equipos.</p>
       <div class="cta-row">
         <a class="btn" href="/test-burnout-cbi/">Hacer test gratis (3 min) →</a>
         <a class="btn btn-soft" href="/test-burnout-cbi/recursos">Manual PDF, Excel y SPSS</a>
@@ -666,8 +584,8 @@
 
     <aside class="hero-card" aria-label="Resumen psicométrico del CBI-19 en español">
       <div class="hc-head">
-        <span class="hc-title">Fiabilidad en español (REGEMA v1.5)</span>
-        <span class="hc-badge">22 informes · PRISMA</span>
+        <span class="hc-title">Fiabilidad en español (22 informes)</span>
+        <span class="hc-badge">α agrupado = 0,87–0,91</span>
       </div>
       <div class="mini-bar-row"><span>Personal (PB)</span><div class="mini-track"><div class="mini-fill" style="width:91%;background:#142B47;"></div></div><span class="mini-val">α ,91</span></div>
       <div class="mini-bar-row"><span>Laboral (WB)</span><div class="mini-track"><div class="mini-fill" style="width:87%;background:#0F766E;"></div></div><span class="mini-val">α ,87</span></div>
@@ -677,9 +595,9 @@
       <nav class="toc-pills" aria-label="Secciones de la guía">
         <a href="#subescalas">3 subescalas</a>
         <a href="#simulador">Simulador 0–100</a>
-        <a href="#cohortes">Cohortes</a>
+        <a href="#cohortes">Estudios</a>
         <a href="#comparativa">vs. Maslach MBI</a>
-        <a href="#guias">REGEMA y B2B</a>
+        <a href="#guias">Guías y equipos</a>
         <a href="#citar">Cita APA 7</a>
       </nav>
     </aside>
@@ -687,9 +605,9 @@
 
   <div class="std-bar" role="region" aria-label="Indicadores técnicos principales">
     <div class="std-cell"><div class="std-val">13 o 19 ítems</div><div class="std-lbl">3 min · 3 escalas (0 a 100)</div></div>
-    <div class="std-cell"><div class="std-val">α = 0,87 a 0,91</div><div class="std-lbl">Meta-análisis REGEMA · 22 estudios</div></div>
+    <div class="std-cell"><div class="std-val">α = 0,87 a 0,91</div><div class="std-lbl">22 informes (rango 0,85–0,91)</div></div>
     <div class="std-cell"><div class="std-val">100 % legal</div><div class="std-lbl">Sin regalías · Apto anexos DSpace</div></div>
-    <div class="std-cell"><div class="std-val">Word, PDF y B2B</div><div class="std-lbl">0 PII · Supresión k ≥ 10 · 22 países</div></div>
+    <div class="std-cell"><div class="std-val">Word, PDF y equipos</div><div class="std-lbl">Anónimo · Privacidad en áreas &lt; 10</div></div>
   </div>
 
   <section id="ficha" class="sec">
@@ -778,7 +696,7 @@
       <div class="tool-card">
         <h3>Cómo citar en tesis o informe institucional (APA 7)</h3>
         <p class="tool-sub">Referencia técnica lista para copiar en tu capítulo de Metodología, informes organizacionales o manuscritos:</p>
-        <div id="hubApaBox" class="apa-out">Imbaquingo Castro, J. A. (2026). Copenhagen Burnout Inventory en Español (CBI-19): Manual Técnico, Meta-Análisis REGEMA de Generalización de Fiabilidad (21 Cohortes) y Kit Determinista (Manual Técnico BIVEC-MT-04, Versión 1.0). BIVEC Open Lab. <a href="https://doi.org/10.6084/m9.figshare.35481310" target="_blank" rel="noopener noreferrer" style="color:var(--brand);text-decoration:underline;">https://doi.org/10.6084/m9.figshare.35481310</a></div>
+        <div id="hubApaBox" class="apa-out">Kristensen, T. S., Borritz, M., Villadsen, E., &amp; Christensen, K. B. (2005). The Copenhagen Burnout Inventory: A new tool for the assessment of burnout. Work &amp; Stress, 19(3), 192–207. https://doi.org/10.1080/02678370500297720 · Adaptación ES: Molinero Ruiz et al. (2013). · Manual operativo opcional: Imbaquingo Castro, J. A. (2026). CBI-19 en Español (BIVEC-MT-04 v2.0 · 22 informes). <a href="https://doi.org/10.6084/m9.figshare.35481310" target="_blank" rel="noopener noreferrer" style="color:var(--brand);text-decoration:underline;">https://doi.org/10.6084/m9.figshare.35481310</a></div>
         <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
           <button type="button" class="btn btn-sm" onclick="if(window.BivecCopy)window.BivecCopy(document.getElementById('hubApaBox').textContent,this,'✓ Cita APA 7 copiada')">Copiar cita APA 7</button>
           <button type="button" class="btn btn-soft btn-sm" onclick="if(window.BivecApaCitation)window.BivecApaCitation.openDrawer('burnout',{},'references')">Párrafo de Método y BibTeX</button>
@@ -837,7 +755,13 @@
         </tbody>
       </table>
     </div>
-    <p class="geo-ans" style="margin-top:0.85rem;"><strong>Regla exacta de calificación CBI-19:</strong> cada respuesta se transforma a <code>0, 25, 50, 75 o 100</code> (excepto el ítem 13 <code>wb7</code>, que se invierte a <code>100, 75, 50, 25, 0</code>) y cada subescala se promedia por separado si tiene al menos 50 % de ítems respondidos. La tasa de inducción de fiabilidad detectada en la literatura hispana es del <strong>52,4 %</strong>.</p>
+    <details style="margin-top:0.85rem;border:1px solid var(--line);border-radius:12px;padding:0.75rem 1rem;background:#F8FAFC;">
+      <summary style="cursor:pointer;font-weight:600;font-size:0.88rem;color:var(--brand);">Detalle psicométrico avanzado (inversión wb7, síntesis REGEMA/REML y privacidad grupal k ≥ 10)</summary>
+      <div style="margin-top:0.6rem;font-size:0.84rem;color:var(--muted);line-height:1.6;">
+        <p style="margin:0 0 0.5rem;"><strong>Regla exacta de calificación CBI-19:</strong> cada respuesta se transforma a <code>0, 25, 50, 75 o 100</code> (excepto el ítem 13 <code>wb7</code>, que se invierte a <code>100, 75, 50, 25, 0</code>) y cada subescala se promedia por separado si tiene al menos 50 % de ítems respondidos. En la síntesis <strong>REGEMA v1.5</strong> (22 informes en español, modelo REML + Bonett), el alfa agrupado es <strong>0,87 a 0,91</strong> (rango en cohortes 0,85 a 0,91) y la tasa de inducción de fiabilidad detectada en la literatura hispana es del 52,4 %.</p>
+        <p style="margin:0;"><strong>Privacidad organizacional y seguimiento:</strong> En pulsos de equipos, las áreas con menos de 10 respuestas se suprimen automáticamente (protección primaria y secundaria <code>k ≥ 10</code>) y el seguimiento longitudinal T1 → T2 utiliza códigos autogenerados anónimos (<code>SGIC</code>) junto con 6 factores causales del modelo Demandas-Recursos (<code>JD-R</code>).</p>
+      </div>
+    </details>
     <p class="geo-ans" style="margin-bottom:0;">En trabajadores con agotamiento elevado, el Desgaste Personal converge intensamente con depresión (<code>r = 0,76</code> con PHQ-8) y ansiedad (<code>r = 0,73</code> con GAD-7; Aiello et al., 2022). Por eso el aplicador web muestra automáticamente un acceso voluntario a <a href="/test-phq-gad-es/" style="color:var(--brand);font-weight:600;text-decoration:underline;">PHQ-9 / GAD-7</a> y líneas oficiales en 22 países cuando <code>PB ≥ 75</code>. En tesis y clínica puedes unir CBI-19 con <a href="/big-five/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Big Five (BF-ES)</a> en un solo enlace dentro de <a href="/app/" style="color:var(--brand);font-weight:600;text-decoration:underline;" rel="nofollow">Mi cuenta</a>.</p>
   </section>
 
@@ -859,7 +783,7 @@
         <tbody>
           <tr><td><strong>Ítems y estructura</strong></td><td>22 (HSS/ES) o 16 (GS) · 3 escalas</td><td>16 ítems · 2 dimensiones</td><td>12 o 23 ítems · 4 dimensiones</td><td class="hl"><strong>13 o 19 ítems · 3 escalas independientes (0 a 100)</strong></td></tr>
           <tr><td><strong>Licencia en tesis (DSpace)</strong></td><td>Prohíbe anexar ítems completos (Mind Garden)</td><td>Uso académico abierto con cita</td><td>Libre en academia (KU Leuven)</td><td class="hl"><span class="ok-mk">✓</span> <strong>Abierta y gratuita en tesis y DSpace (NFA/AMI)</strong></td></tr>
-          <tr><td><strong>Uso comercial / RR. HH.</strong></td><td>Pago por ejemplar (~2,75 USD · mín. 50)</td><td>Verificar autorización comercial</td><td>Uso comercial regulado</td><td class="hl"><span class="ok-mk">✓</span> <strong>Libre de regalías + Suite B2B k ≥ 10 (0 PII)</strong></td></tr>
+          <tr><td><strong>Uso comercial / RR. HH.</strong></td><td>Pago por ejemplar (~2,75 USD · mín. 50)</td><td>Verificar autorización comercial</td><td>Uso comercial regulado</td><td class="hl"><span class="ok-mk">✓</span> <strong>Libre de regalías + Suite anónima para equipos (áreas &lt; 10 protegidas)</strong></td></tr>
           <tr><td><strong>Entregables directos</strong></td><td>Hoja cerrada o pago adicional</td><td>Cálculo manual</td><td>Cálculo manual</td><td class="hl"><span class="ok-mk">✓</span> <strong>Word (.docx), PDF A4, Excel, SPSS, R y API</strong></td></tr>
         </tbody>
       </table>
@@ -887,8 +811,8 @@
         <p class="f-desc" style="margin:0;">Fiabilidad combinada (α = 0,87 a 0,91), referencias ocupacionales 0 a 100 por sector, forest plots, manuscrito PDF y script reproducible en metafor.</p>
       </a>
       <a class="f-card" href="/burnout-laboral/empresas-equipos/" style="display:block;">
-        <div class="f-top"><span class="bento-ico blue">B2B</span><div><h3>Burnout en Empresas, RR. HH. y B2B</h3><span class="f-equiv">Mapa de calor k ≥ 10 · JD-R · SGIC T1 → T2</span></div></div>
-        <p class="f-desc" style="margin:0;">Pulsos anónimos hasta 200 personas gratis, Suite Ejecutiva B2B con supresión anti-resta, alcance frente a NOM-035/Res. 2646/MDT y API REST.</p>
+        <div class="f-top"><span class="bento-ico blue">B2B</span><div><h3>Burnout en Empresas, RR. HH. y Equipos</h3><span class="f-equiv">Mapa de calor anónimo · Causas clave · T1 → T2</span></div></div>
+        <p class="f-desc" style="margin:0;">Pulsos anónimos hasta 200 personas gratis, informe ejecutivo Word protegiendo áreas pequeñas (&lt; 10 personas) y alcance frente a NOM-035/Res. 2646/MDT.</p>
       </a>
       <a class="f-card" href="/burnout-laboral/cbi-vs-maslach-mbi/" style="display:block;">
         <div class="f-top"><span class="bento-ico ochre">MBI</span><div><h3>CBI-19 frente a Maslach (MBI)</h3><span class="f-equiv">Auditoría legal DSpace y costos reales</span></div></div>
@@ -985,58 +909,49 @@
           <span class="bvc-brand-p">BIVEC</span>
           <span class="bvc-brand-a">Open Lab</span>
         </a>
-        <p>Psicometría abierta, validada y privada en español para 22 países (Latinoamérica, España y Estados Unidos).</p>
+        <p>Proyecto independiente de psicometría abierta y gratuita en español, basado en instrumentos de dominio público y revisión por pares internacional.</p>
         <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
       </div>
 
       <div class="bvc-ftr-col">
-        <h4>Tests</h4>
+        <h4>Tests validados</h4>
         <a href="/evaluacion/">Catálogo de 4 tests</a>
-        <a href="/big-five/">Big Five (BF-ES)</a>
+        <a href="/big-five/">Big Five (IPIP-NEO-120)</a>
         <a href="/phq-gad/">PHQ-9 y GAD-7</a>
-        <a href="/orientacion-vocacional/">Orientación Vocacional</a>
+        <a href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
         <a href="/burnout-laboral/">Burnout Laboral (CBI-19)</a>
-        <a href="/phq-9/">Test PHQ-9 (Depresión)</a>
-        <a href="/gad-7/">Test GAD-7 (Ansiedad)</a>
       </div>
 
       <div class="bvc-ftr-col">
-        <h4>Manuales y API</h4>
-        <a href="/test-big-five-es/recursos">Manual Big Five (BF-ES)</a>
-        <a href="/test-phq-gad-es/recursos">Manual PHQ-9 / GAD-7</a>
-        <a href="/test-orientacion-vocacional/recursos">Manual Vocacional (Holland)</a>
-        <a href="/test-burnout-cbi/recursos">Manual Burnout CBI-19</a>
-        <a href="/burnout-laboral/meta-analisis-regema/">Meta-análisis REGEMA v1.5</a>
-        <a href="/tesis/">Matriz para tesis</a>
-        <a href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">API REST y MCP ↗</a>
-        <a href="/llms.txt">Índice para IA (llms.txt)</a>
-        <a href="/en/" hreflang="en">English &amp; Open Datasets (EN)</a>
-      </div>
-
-      <div class="bvc-ftr-col">
-        <h4>Plataforma</h4>
-        <a href="/app/" rel="nofollow">Mi cuenta</a>
+        <h4>Tesis y herramientas</h4>
+        <a href="/tesis/">Guía y matriz para tesis</a>
         <a href="/herramientas/">17 calculadoras APA 7</a>
         <a href="/instituciones/#planes">Planes y capacidades</a>
-        <a href="/colaborar/">Auditor Excel y colaborar</a>
-        <a href="/impacto/">Impacto abierto</a>
-        <a href="/v/">Verificador de constancias</a>
+        <a href="/colaborar/">Auditar mi Excel</a>
+        <a href="/app/" rel="nofollow">Mi cuenta</a>
       </div>
 
       <div class="bvc-ftr-col">
-        <h4>Laboratorio</h4>
-        <a href="/nosotros/">Acerca de nosotros</a>
-        <a href="/privacidad/">Privacidad</a>
-        <a href="/permanencia/">Pacto de permanencia</a>
+        <h4>Proyecto y ética</h4>
+        <a href="/nosotros/">Acerca del proyecto</a>
+        <a href="/impacto/">Transparencia y estado</a>
+        <a href="/privacidad/">Privacidad y anonimato</a>
         <a href="/terminos/">Términos y reembolsos</a>
-        <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub ↗</span></a>
-        <a href="https://zenodo.org/communities/psicometria-abierta" target="_blank" rel="noopener noreferrer">Zenodo ↗</a>
-        <a href="https://huggingface.co/bivec-open-lab" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="11" r="8"/><path d="M8.5 9.5c.3-.6 1.1-.6 1.4 0"/><path d="M14.1 9.5c.3-.6 1.1-.6 1.4 0"/><path d="M9.2 13.4c.8 1.1 2 1.6 2.8 1.6s2-.5 2.8-1.6"/><path d="M4.5 14.5c-1.2 1-1.3 2.7-.2 3.7 1 .9 2.5.7 3.7-.3l1.2-1.1"/><path d="M19.5 14.5c1.2 1 1.3 2.7.2 3.7-1 .9-2.5.7-3.7-.3l-1.2-1.1"/></svg><span>Hugging Face ↗</span></a>
+        <a href="/v/">Verificar constancia (QR)</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <h4>Desarrolladores e IA</h4>
+        <a href="/developers/">Portal API, MCP y PyPI</a>
+        <a href="/en/datasets/">Datasets abiertos (EN)</a>
+        <a href="/llms.txt">Índice técnico (llms.txt)</a>
+        <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer">GitHub (código MIT) ↗</a>
+        <a href="https://huggingface.co/bivec-open-lab" target="_blank" rel="noopener noreferrer">Hugging Face / Zenodo ↗</a>
       </div>
     </div>
     <div class="bvc-ftr-bot">
-      <span>© 2026 BIVEC Open Lab · Ciencia abierta</span>
-      <span>Sin datos personales · Licencias CC BY / MIT según instrumento · AERA / APA / NCME e ITC</span>
+      <span>© 2026 BIVEC Open Lab · Proyecto independiente de ciencia abierta</span>
+      <span>Anónimo por diseño · Fuentes primarias citadas · Licencias abiertas CC BY / MIT</span>
     </div>
   </div>
 </footer>

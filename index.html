@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>BIVEC Open Lab | Psicometría abierta en español</title>
-  <meta name="description" content="Tests psicológicos validados en español, 17 calculadoras Word APA 7, informes PDF y bases limpias 0 PII para tesis, clínica y equipos." />
+  <meta name="description" content="Tests psicológicos validados gratis en español, 17 calculadoras Word APA 7, informes PDF y bases limpias anónimas para tesis, clínica y equipos." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <meta name="msvalidate.01" content="68B4EECA22C000B20E6C495B703AC070" />
   <link rel="canonical" href="https://somosbivec.com/" />
@@ -45,7 +45,7 @@
       "dateModified": "2026-12-23"
     },
     {
-      "@type": "ResearchOrganization",
+      "@type": "Organization",
       "@id": "https://somosbivec.com/#organization",
       "name": "BIVEC Open Lab",
       "alternateName": [
@@ -55,7 +55,7 @@
       "url": "https://somosbivec.com/",
       "logo": "https://somosbivec.com/og-bivec.png",
       "email": "lab@somosbivec.com",
-      "description": "Laboratorio abierto de psicometría en español para Latinoamérica, España y Estados Unidos. Desarrolla tests psicológicos validados gratuitos, manuales técnicos citables (archivo abierto en Zenodo, Figshare y GitHub) y herramientas de evaluación con privacidad sin datos personales.",
+      "description": "Proyecto independiente de psicometría abierta en español para Latinoamérica, España y Estados Unidos. Ofrece tests psicológicos de dominio público gratuitos, manuales técnicos citables (Zenodo, Figshare y GitHub) y calculadoras estadísticas APA 7 sin datos personales.",
       "sameAs": [
         "https://github.com/bivecglobal",
         "https://huggingface.co/bivec-open-lab",
@@ -113,10 +113,10 @@
         },
         {
           "@type": "Question",
-          "name": "¿Quién respalda BIVEC Open Lab?",
+          "name": "¿Quién crea y mantiene BIVEC Open Lab?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "BIVEC Open Lab es el laboratorio abierto de BIVEC, dirigido por Jaime Alexander Imbaquingo Castro bajo estándares internacionales (AERA/APA/NCME, ITC y Helsinki). Puedes consultar la misión, ORCID y transparencia en Acerca de nosotros ."
+            "text": "BIVEC Open Lab es un proyecto independiente de software psicométrico abierto creado y mantenido por Jaime Alexander Imbaquingo Castro (Psicólogo Clínico, Mgtr., Ecuador). Digitaliza gratis instrumentos de dominio público validados internacionalmente (Goldberg/IPIP, Kroenke/Spitzer/Pfizer, Holland/O*NET y Kristensen/Molinero Ruiz). Consulta las fuentes primarias, ORCID y revisión abierta en Acerca del proyecto."
           }
         }
       ]
@@ -374,9 +374,8 @@
     }
 
     @media (max-width: 920px) {
-      .showcase { grid-template-columns: 1fr; }
-      .sc-card { min-height: 290px; }
-      .sc-photo { min-height: 360px; order: -1; }
+      .home-tests-grid { grid-template-columns: 1fr; }
+      .home-previews { grid-template-columns: 1fr; }
       .std-bar { grid-template-columns: repeat(2, 1fr); }
       .std-cell:nth-child(2) { border-right: none; }
       .std-cell:nth-child(1), .std-cell:nth-child(2) { border-bottom: 1px solid var(--line); }
@@ -401,8 +400,8 @@
     }
   </style>
   <!-- BIVEC:CHROME:START -->
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v8" />
-  <script src="/shared/bivec-chrome.js?v=20261223v8" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v14" />
+  <script src="/shared/bivec-chrome.js?v=20261223v14" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body>
@@ -418,104 +417,24 @@
     <nav class="bvc-nav" aria-label="Navegación principal">
       <div class="bvc-nav-item" data-dd="tests">
         <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTests">Tests <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-        <div id="bvcDdTests" class="bvc-dd bvc-dd-wide" role="region" aria-label="Tests y documentación">
-          <div class="bvc-dd-col">
-            <div class="bvc-dd-label">4 tests validados</div>
-            <a class="bvc-dd-a" href="/evaluacion/">
-              <strong>Ver catálogo completo</strong>
-              <span>Comparativa, modalidades y acceso directo</span>
-            </a>
-            <a class="bvc-dd-a" href="/big-five/">
-              <strong>Test Big Five (BF-ES)</strong>
-              <span>Personalidad · 120 ítems · 30 facetas</span>
-            </a>
-            <a class="bvc-dd-a" href="/phq-gad/">
-              <strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong>
-              <span>Tamizaje clínico combinado · 16 ítems · RCI</span>
-            </a>
-            <a class="bvc-dd-a" href="/orientacion-vocacional/">
-              <strong>Orientación Vocacional (Holland)</strong>
-              <span>30 ítems O*NET · 22 países · Word con gráficos</span>
-            </a>
-            <a class="bvc-dd-a" href="/burnout-laboral/">
-              <strong>Burnout Laboral (CBI-19)</strong>
-              <span>Alternativa abierta al Maslach MBI · Suite B2B</span>
-            </a>
-            <a class="bvc-dd-a" href="/phq-9/">
-              <strong>Solo PHQ-9 (Depresión)</strong>
-              <span>9 ítems · baremos en español</span>
-            </a>
-            <a class="bvc-dd-a" href="/gad-7/">
-              <strong>Solo GAD-7 (Ansiedad)</strong>
-              <span>7 ítems · severidad y seguimiento</span>
-            </a>
-          </div>
-          <div class="bvc-dd-col">
-            <div class="bvc-dd-label">Manuales, REGEMA y API</div>
-            <a class="bvc-dd-a" href="/test-big-five-es/recursos">
-              <strong>Manual y recursos Big Five</strong>
-              <span>PDF, baremos, Excel, SPSS, R y Python</span>
-            </a>
-            <a class="bvc-dd-a" href="/test-phq-gad-es/recursos">
-              <strong>Manual y recursos PHQ-9 / GAD-7</strong>
-              <span>PDF, baremos, Excel, SPSS, R y Python</span>
-            </a>
-            <a class="bvc-dd-a" href="/test-orientacion-vocacional/recursos">
-              <strong>Manual y recursos Vocacional</strong>
-              <span>PDF, Excel sin macros, Word editable y SPSS</span>
-            </a>
-            <a class="bvc-dd-a" href="/test-burnout-cbi/recursos">
-              <strong>Manual y recursos Burnout CBI-19</strong>
-              <span>15 archivos: PDF, Excel, SPSS, R, Python, n8n</span>
-            </a>
-            <a class="bvc-dd-a" href="/burnout-laboral/meta-analisis-regema/">
-              <strong>Meta-análisis REGEMA v1.5 (PRISMA)</strong>
-              <span>22 informes hispanohablantes · CSV y código R</span>
-            </a>
-            <a class="bvc-dd-a" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">
-              <strong>API REST y Remote MCP ↗</strong>
-              <span>OpenAPI 3.1, FHIR R4 y herramientas para IA</span>
-            </a>
-            <a class="bvc-dd-a" href="/llms.txt">
-              <strong>Índice para IA (llms.txt)</strong>
-              <span>Referencia verificada de instrumentos</span>
-            </a>
-          </div>
+        <div id="bvcDdTests" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Tests validados">
+          <a class="bvc-dd-a" href="/evaluacion/"><strong>Ver los 4 tests gratis</strong><span>Comparativa, modalidades y manuales</span></a>
+          <a class="bvc-dd-a" href="/big-five/"><strong>Big Five (Personalidad)</strong><span>120 preguntas · 30 facetas · IPIP-NEO-120</span></a>
+          <a class="bvc-dd-a" href="/phq-gad/"><strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong><span>Tamizaje clínico · 16 preguntas · baremos</span></a>
+          <a class="bvc-dd-a" href="/orientacion-vocacional/"><strong>Orientación Vocacional (Holland)</strong><span>30 actividades · carreras y salarios</span></a>
+          <a class="bvc-dd-a" href="/burnout-laboral/"><strong>Burnout Laboral (CBI-19)</strong><span>Desgaste personal, laboral y con clientes</span></a>
         </div>
       </div>
 
       <div class="bvc-nav-item" data-dd="herramientas">
-        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTools">Herramientas <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-        <div id="bvcDdTools" class="bvc-dd bvc-dd-3col" role="region" aria-label="17 calculadoras gratuitas">
-          <div class="bvc-dd-col">
-            <div class="bvc-dd-label">Fiabilidad y validez (6)</div>
-            <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega (ω)</strong><span>Fiabilidad Likert + ítems inversos</span></a>
-            <a class="bvc-dd-a" href="/herramientas/calculadora-kr20/"><strong>Calculadora KR-20 y KR-21</strong><span>Fiabilidad de pruebas binarias 0/1</span></a>
-            <a class="bvc-dd-a" href="/herramientas/ave-fiabilidad-compuesta/"><strong>AVE y Fiabilidad Compuesta (CR)</strong><span>Validez convergente y Fornell-Larcker</span></a>
-            <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken (IC 95 %)</strong><span>Validez por juicio de expertos + Word</span></a>
-            <a class="bvc-dd-a" href="/herramientas/indice-de-lawshe-cvr/"><strong>Índice de Lawshe (CVR / Tristán)</strong><span>Razón de validez de contenido</span></a>
-            <a class="bvc-dd-a" href="/herramientas/kappa-cohen-fleiss/"><strong>Kappa de Cohen y Fleiss</strong><span>Acuerdo interjueces con IC 95 %</span></a>
-          </div>
-          <div class="bvc-dd-col">
-            <div class="bvc-dd-label">Pruebas y tamaño del efecto (6)</div>
-            <a class="bvc-dd-a" href="/herramientas/correlacion-spearman-apa7/"><strong>Correlación Spearman y Pearson</strong><span>ρ de Spearman, r de Pearson + Word</span></a>
-            <a class="bvc-dd-a" href="/herramientas/u-de-mann-whitney-apa7/"><strong>U de Mann-Whitney y t de Welch</strong><span>Comparación de 2 grupos + r biserial</span></a>
-            <a class="bvc-dd-a" href="/herramientas/chi-cuadrado-apa7/"><strong>Chi-cuadrado y V de Cramér</strong><span>Tablas de contingencia + Fisher 2×2</span></a>
-            <a class="bvc-dd-a" href="/herramientas/contraste-hipotesis-apa7/"><strong>Wilcoxon, Kruskal-Wallis y suite</strong><span>Selector de prueba inferencial APA 7</span></a>
-            <a class="bvc-dd-a" href="/herramientas/tamano-efecto-d-cohen/"><strong>Tamaño del efecto (d / g / Glass)</strong><span>Cálculo desde medias, DE o Excel</span></a>
-            <a class="bvc-dd-a" href="/herramientas/conversor-tamano-efecto/"><strong>Conversor d ↔ r ↔ η² ↔ OR</strong><span>Equivalencias para metaanálisis</span></a>
-          </div>
-          <div class="bvc-dd-col">
-            <div class="bvc-dd-label">Muestra, baremos, ética y RCI (5)</div>
-            <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/"><strong>Tamaño de muestra (Cochran)</strong><span>Población finita/infinita + párrafo APA</span></a>
-            <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk y K-S)</strong><span>Decide prueba paramétrica o no paramétrica</span></a>
-            <a class="bvc-dd-a" href="/herramientas/generador-baremos-percentiles/"><strong>Generador de baremos y percentiles</strong><span>Percentiles, Z, T y estanones en Word</span></a>
-            <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado (22 países)</strong><span>Generador ético editable en Word (.docx)</span></a>
-            <a class="bvc-dd-a" href="/herramientas/calculadora-rci-cambio-clinico/"><strong>Cambio clínico fiable (RCI / ICF)</strong><span>Jacobson-Truax T1 → T2 en Word APA 7</span></a>
-          </div>
-          <div class="bvc-dd-foot">
-            <a class="bvc-dd-a" href="/herramientas/"><strong>Ver las 17 calculadoras gratuitas APA 7 →</strong><span>Todas en navegador · 0 datos subidos · Word (.docx)</span></a>
-          </div>
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTools">Calculadoras <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdTools" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Calculadoras estadísticas APA 7">
+          <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega (ω)</strong><span>Fiabilidad Likert + tabla Word APA 7</span></a>
+          <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken (juicio de expertos)</strong><span>Validez de contenido con IC 95 %</span></a>
+          <a class="bvc-dd-a" href="/herramientas/correlacion-spearman-apa7/"><strong>Correlación Spearman y Pearson</strong><span>Tabla APA 7 lista para tesis</span></a>
+          <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk y K-S)</strong><span>Decide prueba paramétrica o no paramétrica</span></a>
+          <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado (22 países)</strong><span>Plantilla editable en Word (.docx)</span></a>
+          <a class="bvc-dd-a" href="/herramientas/" style="border-top:1px solid #E2E8F0;margin-top:0.25rem;padding-top:0.55rem;"><strong>Ver las 17 calculadoras gratis →</strong><span>Muestra, KR-20, Mann-Whitney, Chi², baremos y RCI</span></a>
         </div>
       </div>
 
@@ -523,14 +442,12 @@
       <a class="bvc-nav-link" href="/instituciones/#planes">Planes</a>
 
       <div class="bvc-nav-item" data-dd="comunidad">
-        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdComm">Comunidad <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-        <div id="bvcDdComm" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Comunidad y transparencia">
-          <a class="bvc-dd-a" href="/v/"><strong>Verificador de constancias (QR)</strong><span>Comprueba códigos de estudio y sellos 0 PII</span></a>
-          <a class="bvc-dd-a" href="/colaborar/"><strong>Auditar Excel y colaborar</strong><span>Valida tus bases y aporta a baremos abiertos</span></a>
-          <a class="bvc-dd-a" href="/impacto/"><strong>Impacto abierto</strong><span>Métricas en vivo y registro público de tesis</span></a>
-          <a class="bvc-dd-a" href="/permanencia/"><strong>Pacto de permanencia</strong><span>Zenodo, llave pública y preservación abierta</span></a>
-          <a class="bvc-dd-a" href="/nosotros/"><strong>Acerca de nosotros</strong><span>Misión, autoría y estándares éticos</span></a>
-          <a class="bvc-dd-a" href="/privacidad/"><strong>Privacidad y 0 PII</strong><span>Seguridad y marco legal en 22 jurisdicciones</span></a>
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdComm">Más <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdComm" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Recursos y transparencia">
+          <a class="bvc-dd-a" href="/colaborar/"><strong>Auditar mi Excel y colaborar</strong><span>Valida tu base en el navegador</span></a>
+          <a class="bvc-dd-a" href="/v/"><strong>Verificar constancia (QR)</strong><span>Comprueba códigos y sellos de estudio</span></a>
+          <a class="bvc-dd-a" href="/nosotros/"><strong>Acerca del proyecto y ética</strong><span>Autoría, fuentes primarias y revisión abierta</span></a>
+          <a class="bvc-dd-a" href="/privacidad/"><strong>Privacidad y anonimato</strong><span>Sin nombres ni correos en los tests</span></a>
         </div>
       </div>
     </nav>
@@ -552,109 +469,128 @@
 
 <main>
   <section class="hero">
-    <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>BIVEC Open Lab · Psicometría abierta</div>
-    <h1>Psicometría abierta en español para Latinoamérica, España y EE. UU.</h1>
-    <p class="hero-sub">Tests psicológicos validados en español, informes PDF listos al instante y bases limpias para tesis, consulta psicológica, docencia y equipos.</p>
+    <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Instrumentos de dominio público · Gratis y anónimos en español</div>
+    <h1>Tests psicológicos validados gratis en español</h1>
+    <p class="hero-sub">Aplica escalas clásicas revisadas por pares sin registro obligatorio, descarga informes PDF o Word al instante y obtén bases limpias para Excel, SPSS y tus tablas APA 7.</p>
     <div class="hero-actions">
-      <a class="btn-primary" href="./evaluacion/">Explorar catálogo de tests</a>
-      <a class="btn-secondary" href="./app/" rel="nofollow">Crear enlace para evaluar gratis</a>
+      <a class="btn-primary" href="./evaluacion/">Ver los 4 tests gratis →</a>
+      <a class="btn-secondary" href="./herramientas/">17 calculadoras APA 7 gratis</a>
     </div>
-    <p style="margin:0.95rem auto 0;font-size:0.82rem;color:var(--muted-2);max-width:56ch;">
-      Gratis en evaluaciones 1 a 1 y grupos hasta 200 personas · ¿Evalúas instituciones, más cupo o con tu logo? <a href="./instituciones/#planes" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Ver planes y capacidades →</a>
+    <p style="margin:0.95rem auto 0;font-size:0.82rem;color:var(--muted-2);max-width:62ch;">
+      Gratis 1 a 1 y en grupos de hasta 200 personas (hasta 30 en Modo Colegio ZIP) · <a href="./app/" rel="nofollow" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Crear enlace en Mi cuenta</a> · <a href="./instituciones/#planes" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Ver planes →</a>
     </p>
   </section>
 
-  <!-- 3-COLUMN SHOWCASE -->
-  <section class="showcase" aria-label="Vista rápida de la plataforma">
-    <div class="sc-card sc-ui-left">
-      <div class="ui-frame">
-        <div class="ui-frame-h">
-          <span>Entregables listos al terminar</span>
-          <span class="ui-badge">Gratuito</span>
+  <!-- 4 REAL TEST CARDS RIGHT ABOVE THE FOLD (ZERO FAKE MOCKUPS, ZERO AI STOCK PHOTO) -->
+  <section aria-label="4 tests psicológicos validados disponibles" style="margin:0.4rem auto 2rem;">
+    <style>
+      .home-tests-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+      .ht-card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:1.25rem 1.3rem; display:flex; flex-direction:column; justify-content:space-between; gap:0.85rem; transition:border-color .15s, box-shadow .15s; }
+      .ht-card:hover { border-color:var(--line-strong); box-shadow:0 8px 22px -14px rgba(15,23,42,.18); }
+      .ht-src { font-size:0.74rem; font-weight:600; color:#0F766E; background:#F0FDFA; border:1px solid #CCFBF1; padding:0.18rem 0.55rem; border-radius:999px; display:inline-block; margin-bottom:0.45rem; }
+      .ht-card h2 { margin:0 0 0.35rem; font-size:1.05rem; letter-spacing:-0.015em; color:var(--ink); }
+      .ht-card p { margin:0; font-size:0.86rem; color:var(--muted); line-height:1.52; }
+      .ht-chips { display:flex; flex-wrap:wrap; gap:0.35rem; margin-top:0.55rem; }
+      .ht-chip { display:inline-flex; align-items:center; gap:0.25rem; font-size:0.73rem; font-weight:600; color:#334155; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:6px; padding:0.16rem 0.45rem; }
+      .ht-foot { display:flex; align-items:center; justify-content:space-between; gap:0.65rem; flex-wrap:wrap; padding-top:0.75rem; border-top:1px solid #F1F5F9; }
+      .ht-btn { display:inline-flex; align-items:center; justify-content:center; min-height:38px; padding:0 0.95rem; border-radius:9px; background:var(--brand); color:#fff; font-size:0.84rem; font-weight:600; }
+      .ht-btn:hover { background:var(--brand-h); }
+      .ht-link { font-size:0.83rem; font-weight:600; color:var(--brand); text-decoration:underline; text-underline-offset:2px; }
+      .home-previews { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:1.6rem 0 0; }
+      .hp-box { border:1px solid var(--line); border-radius:14px; background:#F8FAFC; padding:1rem; display:flex; flex-direction:column; gap:0.55rem; }
+      .hp-box img { width:100%; height:220px; object-fit:cover; object-position:top; border-radius:9px; border:1px solid #E2E8F0; background:#fff; }
+      .hp-cap { display:flex; justify-content:space-between; align-items:center; gap:0.5rem; font-size:0.8rem; color:var(--muted); }
+      .hp-cap strong { color:var(--ink); }
+      .hub-details { max-width:1080px; margin:2.4rem auto 3.2rem; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:14px; padding:1.1rem 1.35rem; }
+      .hub-details summary { cursor:pointer; font-size:0.95rem; font-weight:700; color:var(--brand); list-style:none; display:flex; align-items:center; justify-content:space-between; gap:0.75rem; }
+      .hub-details summary::-webkit-details-marker { display:none; }
+      .hub-details[open] summary { margin-bottom:1.05rem; padding-bottom:0.75rem; border-bottom:1px solid #E2E8F0; }
+    </style>
+
+    <div class="home-tests-grid">
+      <article class="ht-card">
+        <div>
+          <span class="ht-src">IPIP-NEO-120 · Goldberg (2006) / Johnson (2014)</span>
+          <h2>Test de Personalidad Big Five (BF-ES)</h2>
+          <p>5 factores y 30 facetas (120 preguntas · 8 a 12 min) con baremos hispanohablantes (N = 2.518) y control automático de calidad.</p>
+          <div class="ht-chips"><span class="ht-chip">PDF A4</span><span class="ht-chip">Excel</span><span class="ht-chip">SPSS / R</span><span class="ht-chip">Anónimo</span></div>
         </div>
-        <div class="ui-list">
-          <div class="ui-row">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-            <span>Informes individuales PDF A4 editables</span>
-          </div>
-          <div class="ui-row">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
-            <span>Base Excel lista para SPSS y Jamovi</span>
-          </div>
-          <div class="ui-row">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            <span>Control automático de validez de respuesta</span>
-          </div>
-          <div class="ui-row">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
-            <span>Privacidad sin nombres ni correos</span>
-          </div>
+        <div class="ht-foot">
+          <a class="ht-btn" href="./test-big-five-es/">Aplicar gratis →</a>
+          <a class="ht-link" href="./big-five/">Guía y manual</a>
         </div>
-      </div>
+      </article>
+
+      <article class="ht-card">
+        <div>
+          <span class="ht-src">Kroenke (2001) · Spitzer (2006) · Libre Pfizer (2010)</span>
+          <h2>Depresión y Ansiedad (PHQ-9 / PHQ-8 y GAD-7)</h2>
+          <p>16 preguntas (2 a 3 min) con baremos de referencia en 4 países (N = 275.908), cambio real entre sesiones y líneas de ayuda por país.</p>
+          <div class="ht-chips"><span class="ht-chip">PDF A4</span><span class="ht-chip">Excel</span><span class="ht-chip">SPSS / R</span><span class="ht-chip">Modo PHQ-8</span></div>
+        </div>
+        <div class="ht-foot">
+          <a class="ht-btn" href="./test-phq-gad-es/">Aplicar gratis →</a>
+          <a class="ht-link" href="./phq-gad/">Guía y manual</a>
+        </div>
+      </article>
+
+      <article class="ht-card">
+        <div>
+          <span class="ht-src">Holland (1997) · O*NET® Mini-IP (USDOL/ETA)</span>
+          <h2>Orientación Vocacional de Holland</h2>
+          <p>30 actividades (3 a 4 min) con áreas universitarias y técnicas, salarios oficiales en 6 mercados, portales en 22 países y Modo Colegio sin datos de menores.</p>
+          <div class="ht-chips"><span class="ht-chip">Word editable</span><span class="ht-chip">Excel</span><span class="ht-chip">SPSS</span><span class="ht-chip">Modo Colegio</span></div>
+        </div>
+        <div class="ht-foot">
+          <a class="ht-btn" href="./test-orientacion-vocacional/">Aplicar gratis →</a>
+          <a class="ht-link" href="./orientacion-vocacional/">Guía y manual</a>
+        </div>
+      </article>
+
+      <article class="ht-card">
+        <div>
+          <span class="ht-src">Kristensen (2005) · Molinero Ruiz (2013) · NFA libre</span>
+          <h2>Burnout Laboral Abierto (CBI-19)</h2>
+          <p>13 o 19 preguntas (3 min). Alternativa legal y gratuita al Maslach (MBI) para tesis y equipos, con 3 subescalas independientes de 0 a 100.</p>
+          <div class="ht-chips"><span class="ht-chip">PDF A4</span><span class="ht-chip">Word</span><span class="ht-chip">Excel</span><span class="ht-chip">SPSS / R</span></div>
+        </div>
+        <div class="ht-foot">
+          <a class="ht-btn" href="./test-burnout-cbi/">Aplicar gratis →</a>
+          <a class="ht-link" href="./burnout-laboral/">Guía y manual</a>
+        </div>
+      </article>
     </div>
 
-    <div class="sc-card sc-photo">
-      <img src="./hero-human.webp" alt="Investigadora en psicología en Latinoamérica utilizando instrumentos abiertos de BIVEC Open Lab" width="720" height="960" fetchpriority="high" />
-      <div class="sc-photo-cap">
-        <strong>Hecho para investigación y práctica real</strong>
-        <span>Tesis, consulta psicológica, docencia y equipos</span>
-      </div>
-    </div>
-
-    <div class="sc-card sc-ui-right">
-      <div class="ui-frame">
-        <div class="ui-frame-h">
-          <span>Resultados validados · Multitest</span>
-          <span class="ui-badge">Verificado</span>
-        </div>
-        <div class="bar-list">
-          <div class="bar-item">
-            <div class="bar-top"><span>Personalidad (Big Five · 30 facetas)</span><strong>T62</strong></div>
-            <div class="bar-track"><div class="bar-fill" style="width:74%;"></div></div>
-          </div>
-          <div class="bar-item">
-            <div class="bar-top"><span>Depresión (PHQ-9 · Baremos ES)</span><strong>Leve</strong></div>
-            <div class="bar-track"><div class="bar-fill" style="width:36%;"></div></div>
-          </div>
-          <div class="bar-item">
-            <div class="bar-top"><span>Ansiedad (GAD-7 · Seguimiento RCI)</span><strong>Leve</strong></div>
-            <div class="bar-track"><div class="bar-fill" style="width:32%;"></div></div>
-          </div>
-          <div class="bar-item">
-            <div class="bar-top"><span>Consistencia interna y validez</span><strong>OK</strong></div>
-            <div class="bar-track"><div class="bar-fill" style="width:94%;background:#0F766E;"></div></div>
-          </div>
-          <div class="bar-item">
-            <div class="bar-top"><span>Orientación Vocacional (Holland · 22 países)</span><strong>RIASEC</strong></div>
-            <div class="bar-track"><div class="bar-fill" style="width:82%;background:#0F766E;"></div></div>
-          </div>
-          <div class="bar-item">
-            <div class="bar-top"><span>Burnout Laboral (CBI-19 · Suite B2B)</span><strong>0–100</strong></div>
-            <div class="bar-track"><div class="bar-fill" style="width:68%;background:#142B47;"></div></div>
-          </div>
-        </div>
-      </div>
+    <div class="home-previews" aria-label="Ejemplos reales de informes descargables sin registro">
+      <a class="hp-box" href="./big-five/pdf/">
+        <img src="./big-five/img/informe-pdf-test-big-five-bfes.webp" alt="Vista previa real del informe PDF A4 editable del Test Big Five BF-ES" width="640" height="360" loading="eager" />
+        <div class="hp-cap"><span><strong>Informe PDF real (Big Five):</strong> 3 páginas A4 con 30 facetas</span><span style="color:var(--brand);font-weight:600;">Ver muestra →</span></div>
+      </a>
+      <a class="hp-box" href="./phq-gad/calificar-excel-spss-r/">
+        <img src="./phq-gad/img/informe-pdf-phq9-gad7-bivec.webp" alt="Vista previa real del informe PDF A4 editable de PHQ-9 y GAD-7" width="640" height="360" loading="eager" />
+        <div class="hp-cap"><span><strong>Informe PDF real (PHQ-9 / GAD-7):</strong> 2 páginas con baremos y seguimiento</span><span style="color:var(--brand);font-weight:600;">Ver muestra →</span></div>
+      </a>
     </div>
   </section>
 
-  <!-- 4-COLUMN STANDARDS STRIP -->
-  <section class="std-bar" aria-label="Estándares técnicos">
-    <div class="std-cell">
-      <strong>AERA / APA / NCME</strong>
-      <span>Estándares psicométricos</span>
-    </div>
-    <div class="std-cell">
-      <strong>Directrices ITC</strong>
-      <span>Evaluación digital</span>
-    </div>
-    <div class="std-cell">
-      <strong>CC BY / MIT</strong>
-      <span>Licencias abiertas citables</span>
-    </div>
-    <div class="std-cell">
-      <strong>Privacidad anónima</strong>
-      <span>Sin registro obligatorio</span>
-    </div>
+  <!-- 4-COLUMN STANDARDS STRIP (ALL CLICKABLE TO REAL SOURCES/PAGES) -->
+  <section class="std-bar" aria-label="Estándares y transparencia">
+    <a class="std-cell" href="./nosotros/#politica-editorial-clinica">
+      <strong>Fuentes Q1 / Dominio público</strong>
+      <span>Goldberg, Kroenke, O*NET® y Kristensen</span>
+    </a>
+    <a class="std-cell" href="./tesis/">
+      <strong>Apto para tesis y DSpace</strong>
+      <span>Ficha para tutores, SPSS y Word APA 7</span>
+    </a>
+    <a class="std-cell" href="./privacidad/">
+      <strong>Anónimo por diseño</strong>
+      <span>Sin nombres, correos ni registro obligatorio</span>
+    </a>
+    <a class="std-cell" href="./developers/">
+      <strong>Código auditable (MIT)</strong>
+      <span>GitHub, PyPI y paridad verificable</span>
+    </a>
   </section>
 
   <!-- 2x2 BENTO GRID CON ÍCONOS SUTILES -->
@@ -723,12 +659,12 @@
     </div>
   </section>
 
-  <!-- ACCESOS DIRECTOS: TESTS, PDFs, EXCEL/SPSS Y CALCULADORAS -->
-  <section aria-labelledby="secHubLinks" style="max-width:1080px;margin:2.6rem auto 3.6rem;padding:1.65rem 1.7rem;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:16px;">
-    <div style="margin-bottom:1.15rem;">
-      <h2 id="secHubLinks" style="margin:0 0 0.3rem;font-size:1.18rem;font-weight:700;letter-spacing:-0.02em;color:#0F172A;">Accesos directos: tests online, cuadernillos PDF, Excel/SPSS y calculadoras</h2>
-      <p style="margin:0;font-size:0.88rem;color:#475569;">Entra directo al recurso que necesitas sin registro obligatorio ni muros de pago.</p>
-    </div>
+  <!-- ÍNDICE COMPLETO COLAPSABLE (100 % INDEXABLE PARA SEO SIN SATURAR LA PORTADA) -->
+  <details class="hub-details" aria-labelledby="secHubLinks">
+    <summary id="secHubLinks">
+      <span>Ver índice completo de guías, cuadernillos PDF, Excel/SPSS y 17 calculadoras</span>
+      <span style="font-size:0.8rem;font-weight:600;color:#475569;">Desplegar ↓</span>
+    </summary>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.15rem 1.4rem;font-size:0.86rem;">
       <div>
         <div style="font-size:0.74rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#64748B;margin-bottom:0.45rem;">Big Five (BF-ES · 120 ítems)</div>
@@ -754,10 +690,10 @@
       <div>
         <div style="font-size:0.74rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#64748B;margin-bottom:0.45rem;">Orientación Vocacional (Holland · 30 ítems)</div>
         <ul style="margin:0;padding-left:1.05rem;line-height:1.75;color:#142B47;">
-          <li><a href="./test-orientacion-vocacional/" style="font-weight:600;text-decoration:underline;text-underline-offset:2px;">Hacer Test Vocacional online gratis (22 países)</a></li>
-          <li><a href="./orientacion-vocacional/" style="text-decoration:underline;text-underline-offset:2px;">Guía vocacional, 22 países y cruce Big Five</a></li>
+          <li><a href="./test-orientacion-vocacional/" style="font-weight:600;text-decoration:underline;text-underline-offset:2px;">Hacer Test Vocacional online gratis</a></li>
+          <li><a href="./orientacion-vocacional/" style="text-decoration:underline;text-underline-offset:2px;">Guía vocacional, salarios y cruce Big Five</a></li>
           <li><a href="./orientacion-vocacional/adultos/" style="text-decoration:underline;text-underline-offset:2px;">Test vocacional para adultos y cambio de carrera</a></li>
-          <li><a href="./orientacion-vocacional/orientadores-colegios/" style="text-decoration:underline;text-underline-offset:2px;">Para colegios y orientadores (Modo Aula 0 PII)</a></li>
+          <li><a href="./orientacion-vocacional/orientadores-colegios/" style="text-decoration:underline;text-underline-offset:2px;">Para colegios y orientadores (Modo Colegio sin datos de menores)</a></li>
           <li><a href="./orientacion-vocacional/test-de-holland-pdf-excel/" style="text-decoration:underline;text-underline-offset:2px;">Test de Holland en PDF A4, Excel y Word (.docx)</a></li>
           <li><a href="./orientacion-vocacional/holland-vs-chaside/" style="text-decoration:underline;text-underline-offset:2px;">Holland vs. CHASIDE</a> · <a href="./orientacion-vocacional/alternativa-kuder-ippr/" style="text-decoration:underline;text-underline-offset:2px;">Alt. Kuder/IPP-R</a></li>
         </ul>
@@ -767,10 +703,10 @@
         <ul style="margin:0;padding-left:1.05rem;line-height:1.75;color:#142B47;">
           <li><a href="./test-burnout-cbi/" style="font-weight:600;text-decoration:underline;text-underline-offset:2px;">Hacer Test de Burnout CBI-19 online gratis</a></li>
           <li><a href="./burnout-laboral/" style="text-decoration:underline;text-underline-offset:2px;">Ficha técnica, 3 subescalas y simulador de cortes</a></li>
-          <li><a href="./burnout-laboral/cbi-vs-maslach-mbi/" style="text-decoration:underline;text-underline-offset:2px;">CBI-19 vs. Maslach (MBI): alternativa legal DSpace</a></li>
+          <li><a href="./burnout-laboral/cbi-vs-maslach-mbi/" style="text-decoration:underline;text-underline-offset:2px;">CBI-19 vs. Maslach (MBI): alternativa legal para tesis</a></li>
           <li><a href="./burnout-laboral/pdf-excel-spss/" style="text-decoration:underline;text-underline-offset:2px;">Calificar en PDF A4, Excel sin macros, SPSS y R</a></li>
-          <li><a href="./burnout-laboral/empresas-equipos/" style="text-decoration:underline;text-underline-offset:2px;">Pulsos 0 PII en empresas, API REST y Suite B2B</a></li>
-          <li><a href="./burnout-laboral/meta-analisis-regema/" style="text-decoration:underline;text-underline-offset:2px;">Meta-análisis REGEMA v1.5 (22 estudios · PRISMA)</a></li>
+          <li><a href="./burnout-laboral/empresas-equipos/" style="text-decoration:underline;text-underline-offset:2px;">Evaluación anónima en empresas y equipos</a></li>
+          <li><a href="./burnout-laboral/meta-analisis-regema/" style="text-decoration:underline;text-underline-offset:2px;">Síntesis de fiabilidad CBI-19 en español (22 estudios)</a></li>
         </ul>
       </div>
     </div>
@@ -793,7 +729,7 @@
       </div>
       <a href="./herramientas/" style="color:#142B47;font-weight:700;white-space:nowrap;text-decoration:underline;text-underline-offset:2px;">Ver las 17 herramientas →</a>
     </div>
-  </section>
+  </details>
 
   <!-- FAQ -->
   <section class="faq-wrap" aria-labelledby="secFaq">
@@ -814,8 +750,8 @@
         <p>No. Solo abren el enlace desde su celular o computadora, aceptan el consentimiento informado y responden sin ingresar nombre completo ni correo electrónico.</p>
       </details>
       <details class="faq-item">
-        <summary>¿Quién respalda BIVEC Open Lab?</summary>
-        <p>BIVEC Open Lab es el laboratorio abierto de BIVEC, dirigido por Jaime Alexander Imbaquingo Castro bajo estándares internacionales (AERA/APA/NCME, ITC y Helsinki). Puedes consultar la misión, ORCID y transparencia en <a href="./nosotros/" style="color:var(--brand);text-decoration:underline;">Acerca de nosotros</a>.</p>
+        <summary>¿Quién crea y mantiene BIVEC Open Lab?</summary>
+        <p>BIVEC Open Lab es un proyecto independiente de software psicométrico abierto creado y mantenido por Jaime Alexander Imbaquingo Castro (Psicólogo Clínico, Mgtr., Ecuador). Digitaliza gratis instrumentos que ya son de dominio público y cuentan con validación revisada por pares internacional (Goldberg/IPIP, Kroenke/Spitzer/Pfizer, Holland/O*NET® y Kristensen/Molinero Ruiz). Consulta las fuentes primarias, ORCID y revisión abierta en <a href="./nosotros/" style="color:var(--brand);text-decoration:underline;">Acerca del proyecto</a>.</p>
       </details>
     </div>
 
@@ -834,59 +770,49 @@
           <span class="bvc-brand-p">BIVEC</span>
           <span class="bvc-brand-a">Open Lab</span>
         </a>
-        <p>Psicometría abierta, validada y privada en español para 22 países (Latinoamérica, España y Estados Unidos).</p>
+        <p>Proyecto independiente de psicometría abierta y gratuita en español, basado en instrumentos de dominio público y revisión por pares internacional.</p>
         <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
       </div>
 
       <div class="bvc-ftr-col">
-        <h4>Tests</h4>
+        <h4>Tests validados</h4>
         <a href="/evaluacion/">Catálogo de 4 tests</a>
-        <a href="/big-five/">Big Five (BF-ES)</a>
+        <a href="/big-five/">Big Five (IPIP-NEO-120)</a>
         <a href="/phq-gad/">PHQ-9 y GAD-7</a>
-        <a href="/orientacion-vocacional/">Orientación Vocacional</a>
+        <a href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
         <a href="/burnout-laboral/">Burnout Laboral (CBI-19)</a>
-        <a href="/phq-9/">Test PHQ-9 (Depresión)</a>
-        <a href="/gad-7/">Test GAD-7 (Ansiedad)</a>
       </div>
 
       <div class="bvc-ftr-col">
-        <h4>Manuales y API</h4>
-        <a href="/test-big-five-es/recursos">Manual Big Five (BF-ES)</a>
-        <a href="/test-phq-gad-es/recursos">Manual PHQ-9 / GAD-7</a>
-        <a href="/test-orientacion-vocacional/recursos">Manual Vocacional (Holland)</a>
-        <a href="/test-burnout-cbi/recursos">Manual Burnout CBI-19</a>
-        <a href="/burnout-laboral/meta-analisis-regema/">Meta-análisis REGEMA v1.5</a>
-        <a href="/tesis/">Matriz para tesis</a>
-        <a href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">API REST y MCP ↗</a>
-        <a href="/llms.txt">Índice para IA (llms.txt)</a>
-        <a href="/en/" hreflang="en">English &amp; Open Datasets (EN)</a>
-      </div>
-
-      <div class="bvc-ftr-col">
-        <h4>Plataforma</h4>
-        <a href="/app/" rel="nofollow">Mi cuenta</a>
+        <h4>Tesis y herramientas</h4>
+        <a href="/tesis/">Guía y matriz para tesis</a>
         <a href="/herramientas/">17 calculadoras APA 7</a>
         <a href="/instituciones/#planes">Planes y capacidades</a>
-        <a href="/colaborar/">Auditor Excel y colaborar</a>
-        <a href="/impacto/">Impacto abierto</a>
-        <a href="/v/">Verificador de constancias</a>
+        <a href="/colaborar/">Auditar mi Excel</a>
+        <a href="/app/" rel="nofollow">Mi cuenta</a>
       </div>
 
       <div class="bvc-ftr-col">
-        <h4>Laboratorio</h4>
-        <a href="/nosotros/">Acerca de nosotros</a>
-        <a href="/privacidad/">Privacidad</a>
-        <a href="/permanencia/">Pacto de permanencia</a>
-        <a href="/en/datasets/">Datasets abiertos (CSV / Croissant 1.0)</a>
+        <h4>Proyecto y ética</h4>
+        <a href="/nosotros/">Acerca del proyecto</a>
+        <a href="/impacto/">Transparencia y estado</a>
+        <a href="/privacidad/">Privacidad y anonimato</a>
         <a href="/terminos/">Términos y reembolsos</a>
-        <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.98 10.98 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub ↗</span></a>
-        <a href="https://zenodo.org/communities/psicometria-abierta" target="_blank" rel="noopener noreferrer">Zenodo ↗</a>
-        <a href="https://huggingface.co/bivec-open-lab" target="_blank" rel="noopener noreferrer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="11" r="8"/><path d="M8.5 9.5c.3-.6 1.1-.6 1.4 0"/><path d="M14.1 9.5c.3-.6 1.1-.6 1.4 0"/><path d="M9.2 13.4c.8 1.1 2 1.6 2.8 1.6s2-.5 2.8-1.6"/><path d="M4.5 14.5c-1.2 1-1.3 2.7-.2 3.7 1 .9 2.5.7 3.7-.3l1.2-1.1"/><path d="M19.5 14.5c1.2 1 1.3 2.7.2 3.7-1 .9-2.5.7-3.7-.3l-1.2-1.1"/></svg><span>Hugging Face ↗</span></a>
+        <a href="/v/">Verificar constancia (QR)</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <h4>Desarrolladores e IA</h4>
+        <a href="/developers/">Portal API, MCP y PyPI</a>
+        <a href="/en/datasets/">Datasets abiertos (EN)</a>
+        <a href="/llms.txt">Índice técnico (llms.txt)</a>
+        <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer">GitHub (código MIT) ↗</a>
+        <a href="https://huggingface.co/bivec-open-lab" target="_blank" rel="noopener noreferrer">Hugging Face / Zenodo ↗</a>
       </div>
     </div>
     <div class="bvc-ftr-bot">
-      <span>© 2026 BIVEC Open Lab · Ciencia abierta</span>
-      <span>Sin datos personales · Licencias CC BY / MIT según instrumento · AERA / APA / NCME e ITC</span>
+      <span>© 2026 BIVEC Open Lab · Proyecto independiente de ciencia abierta</span>
+      <span>Anónimo por diseño · Fuentes primarias citadas · Licencias abiertas CC BY / MIT</span>
     </div>
   </div>
 </footer>

@@ -121,7 +121,7 @@
   <script src="../shared/bivec-apa-citation.js?v=20261223v12" defer></script>
   <script src="../shared/bivec-paywall.js?v=20261223v13" defer></script>
   <script src="../shared/bivec-consent-legal.js?v=20261223v7" defer></script>
-  <script src="../shared/bivec-docx-apa7.js?v=20261223v7" defer></script>
+  <script src="../shared/bivec-docx-apa7.js?v=20261223v14" defer></script>
   <script src="../shared/bivec-local-roster.js?v=20261223v13" defer></script>
   <script src="../shared/bivec-panel-partner.js?v=20261223v7" defer></script>
 </head>
@@ -308,7 +308,7 @@
             <tr><td><strong>Modelo y facetas</strong></td><td>16 tipos categóricos</td><td>Depende de digitación</td><td>5 factores · 30 facetas</td><td><strong>IPIP-NEO-120 · 5 factores · 30 facetas</strong></td></tr>
             <tr><td><strong>Anexar en tesis (DSpace)</strong></td><td>No autorizado</td><td>Riesgo si copia ítems</td><td>Prohibido reproducir</td><td><strong>Autorizado (CC0 1.0 / CC BY-SA 4.0)</strong></td></tr>
             <tr><td><strong>Calificación y validez</strong></td><td>Caja negra sin datos crudos</td><td>Manual (alto riesgo de error)</td><td>Propietaria de pago</td><td><strong>Automática + LongString, IRV, tiempos</strong></td></tr>
-            <tr><td><strong>Costo y privacidad</strong></td><td>Informe pago / correo</td><td>Gratis / riesgo de PII</td><td>Pago por pin / uso</td><td><strong>USD 0 (1–200) · Arquitectura 0 PII</strong></td></tr>
+            <tr><td><strong>Costo y privacidad</strong></td><td>Informe pago / correo</td><td>Gratis / riesgo de PII</td><td>Pago por pin / uso</td><td><strong>USD 0 (1–200) · Anónimo (sin nombres ni correos)</strong></td></tr>
           </tbody>
         </table>
       </div>
@@ -373,11 +373,22 @@
     </div>
   </section>
 
-  <!-- 3. PASO FINAL OPCIONAL (EDAD + SEXO POST-Q120 PARA BAREMOS SIN SESGO) -->
+  <!-- 3. PASO FINAL OPCIONAL (CTA PRIMARIO ARRIBA + CAMPOS OPCIONALES COLAPSADOS) -->
   <section id="view-finish" class="stage" style="display:none;">
     <h2 style="font-size:1.55rem;font-weight:600;margin:0 0 0.45rem;">120 de 120 preguntas respondidas</h2>
-    <p id="finishSub" class="start-sub" style="margin-bottom:1.35rem;">Último paso opcional (2 segundos): tu edad y sexo ayudan a actualizar baremos hispanohablantes con total anonimato.</p>
+    <p id="finishSub" class="start-sub" style="margin-bottom:1.1rem;">Tu perfil de personalidad y 30 facetas está listo. Puedes verlo ahora mismo o desplegar opciones para personalizar tu PDF.</p>
 
+    <div class="btn-row" style="margin-bottom:1.15rem;">
+      <button id="btnFinishPrimary" class="btn" onclick="finishAssessment(false)">Ver mis resultados ahora →</button>
+      <button id="btnFinishSkip" class="btn btn-ghost" onclick="finishAssessment(true)">Omitir opciones</button>
+    </div>
+
+    <details style="margin:0 0 1rem;border:1px solid var(--line);border-radius:12px;padding:0.85rem 1rem;background:#F8FAFC;">
+      <summary style="cursor:pointer;font-size:0.88rem;font-weight:600;color:var(--accent);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+        <span>Personalizar PDF o añadir edad, país y contexto (opcional)</span>
+        <span style="font-size:0.78rem;color:var(--muted);">Desplegar ▾</span>
+      </summary>
+      <div style="margin-top:0.95rem;">
     <div class="demo-grid">
       <div class="field" style="margin:0;">
         <label for="fAge">Edad (opcional)</label>
@@ -432,7 +443,7 @@
       </div>
     </div>
 
-    <details style="margin:0.85rem 0 1rem;border:1px solid var(--line);border-radius:10px;padding:0.65rem 0.85rem;background:var(--subtle);">
+    <details style="margin:0.85rem 0 1rem;border:1px solid var(--line);border-radius:10px;padding:0.65rem 0.85rem;background:#fff;">
       <summary style="cursor:pointer;font-size:0.81rem;font-weight:600;color:var(--muted);">Opcional: contexto de esta semana (tensión 1–5 y etiquetas)</summary>
       <div class="field" style="margin-top:0.75rem;">
         <label>¿Cómo describirías tu nivel general de tensión o malestar esta semana? (1 toque · opcional)</label>
@@ -512,18 +523,16 @@
       </div>
     </div>
 
-    <label id="practiceWrap" style="display:flex;align-items:flex-start;gap:0.5rem;margin:0.85rem 0 0.45rem;padding:0.7rem 0.85rem;background:#F8FAFC;border:1px solid var(--line);border-radius:10px;font-size:0.8rem;color:var(--muted);cursor:pointer;line-height:1.45;">
+    <label id="practiceWrap" style="display:flex;align-items:flex-start;gap:0.5rem;margin:0.85rem 0 0.45rem;padding:0.7rem 0.85rem;background:#fff;border:1px solid var(--line);border-radius:10px;font-size:0.8rem;color:var(--muted);cursor:pointer;line-height:1.45;">
       <input type="checkbox" id="fAnonNorms" onchange="syncBfHfConsent()" style="width:16px;height:16px;margin-top:0.12rem;accent-color:var(--accent);flex-shrink:0;">
       <span><strong style="color:var(--ink);">Opcional: contribuir de forma 100 % anónima</strong> a los baremos abiertos de BIVEC (solo puntajes numéricos, sin nombres ni correos). Si la dejas sin marcar, tu informe se calcula 100 % en tu dispositivo y no se envía ningún dato a internet.</span>
     </label>
-    <label id="bfHfConsentWrap" style="display:none;align-items:flex-start;gap:0.5rem;margin:0 0 0.9rem;padding:0.65rem 0.85rem;background:#ECFDF5;border:1px solid #99F6E4;border-radius:10px;font-size:0.78rem;color:#0F172A;cursor:pointer;line-height:1.45;">
+    <label id="bfHfConsentWrap" style="display:none;align-items:flex-start;gap:0.5rem;margin:0 0 0.4rem;padding:0.65rem 0.85rem;background:#ECFDF5;border:1px solid #99F6E4;border-radius:10px;font-size:0.78rem;color:#0F172A;cursor:pointer;line-height:1.45;">
       <input type="checkbox" id="fConsentHf" style="width:16px;height:16px;margin-top:0.12rem;accent-color:#0F766E;flex-shrink:0;">
       <span><strong>Opcional (ciencia abierta · solo mayores de 18 años):</strong> autorizo incluir esta respuesta anónima (tiempos por ítem, país y contexto, con edad agrupada y sin identificadores) en datasets abiertos de investigación y Hugging Face. Declaro tener 18 años o más.</span>
     </label>
-    <div class="btn-row">
-      <button id="btnFinishPrimary" class="btn" onclick="finishAssessment(false)">Generar informe completo</button>
-      <button id="btnFinishSkip" class="btn btn-ghost" onclick="finishAssessment(true)">Omitir y ver informe</button>
-    </div>
+      </div>
+    </details>
   </section>
 
   <!-- 3B. PANTALLA DE AGRADECIMIENTO Y COMPROBANTE (MODO CIEGO DE ESTUDIO) -->
@@ -629,7 +638,7 @@
   </div>
 </div>
 
-<script src="/test-big-five-es/bfes-app.js?v=20261223v13"></script>
+<script src="/test-big-five-es/bfes-app.js?v=20261223v14"></script>
 
 <button type="button" id="bivecTopBtn" class="bivec-top-btn no-print" aria-label="Volver arriba" title="Volver arriba" onclick="window.scrollTo({top:0,behavior:'smooth'})">
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>

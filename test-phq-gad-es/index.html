@@ -22,7 +22,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Test de Depresión y Ansiedad Gratis (PHQ-9 y GAD-7) | BIVEC">
-  <meta name="twitter:description" content="Evalúa síntomas de depresión y ansiedad en español en 2–3 min, con baremos en 5 países (N = 275.908), seguimiento RCI e informe PDF A4 editable.">
+  <meta name="twitter:description" content="Evalúa síntomas de depresión y ansiedad en español en 2–3 min, con baremos en 4 países (N = 275.908), seguimiento RCI e informe PDF A4 editable.">
   <meta name="twitter:image" content="https://somosbivec.com/phq-gad/img/og-phq-gad.png">
   <script type="application/ld+json">
 {
@@ -48,10 +48,10 @@
         "name": "Jaime Alexander Imbaquingo Castro",
         "sameAs": "https://orcid.org/0009-0001-3526-946X",
         "url": "https://somosbivec.com/nosotros/",
-        "jobTitle": "Psicólogo clínico (Mgtr.) · Fundador y director científico de BIVEC Open Lab"
+        "jobTitle": "Psicólogo clínico (Mgtr.) · Creador y mantenedor de BIVEC Open Lab"
       },
       "publisher": {
-        "@type": "ResearchOrganization",
+        "@type": "Organization",
         "@id": "https://somosbivec.com/#organization",
         "name": "BIVEC Open Lab",
         "url": "https://somosbivec.com/"
@@ -111,7 +111,7 @@
   <script src="../shared/bivec-apa-citation.js?v=20261223v12" defer></script>
   <script src="../shared/bivec-paywall.js?v=20261223v13" defer></script>
   <script src="../shared/bivec-consent-legal.js?v=20261223v7" defer></script>
-  <script src="../shared/bivec-docx-apa7.js?v=20261223v7" defer></script>
+  <script src="../shared/bivec-docx-apa7.js?v=20261223v14" defer></script>
   <script src="../shared/bivec-local-roster.js?v=20261223v13" defer></script>
   <script src="../shared/bivec-panel-partner.js?v=20261223v7" defer></script>
 </head>
@@ -272,7 +272,7 @@
           <thead><tr><th>Criterio auditable</th><th>Hojas sueltas en internet</th><th>Baterías cerradas (BDI-II/BAI)</th><th>BIVEC PHQ-9 + GAD-7 (v1.0)</th></tr></thead>
           <tbody>
             <tr><td><strong>Licencia y anexos en tesis</strong></td><td>Sin documentación legal</td><td>Pago por hoja / prohibido copiar</td><td><strong>Uso libre Pfizer (2010) · Manual CC BY 4.0</strong></td></tr>
-            <tr><td><strong>Baremos y seguimiento</strong></td><td>Sin percentiles hispanos</td><td>Manual comercial cerrado</td><td><strong>N = 275.908 (5 países) + PROMIS T + RCI</strong></td></tr>
+            <tr><td><strong>Baremos y seguimiento</strong></td><td>Sin percentiles hispanos</td><td>Manual comercial cerrado</td><td><strong>N = 275.908 (4 países) + PROMIS T + RCI</strong></td></tr>
             <tr><td><strong>Informes y control de calidad</strong></td><td>Cálculo manual con errores</td><td>Software propietario</td><td><strong>PDF A4 editable, Excel A4, SPSS, R, Python</strong></td></tr>
           </tbody>
         </table>
@@ -304,11 +304,32 @@
     </div>
   </section>
 
-  <!-- 3. PASO FINAL OPCIONAL (DATOS DEL INFORME, MEMBRETE Y FIRMA, IDÉNTICO A BIG FIVE) -->
+  <!-- 3. PASO FINAL OPCIONAL (CTA PRIMARIO ARRIBA + OPCIONES COLAPSADAS) -->
   <section id="view-finish" class="stage" style="display:none;">
     <h2 id="finishTitle" style="font-size:1.55rem;font-weight:600;margin:0 0 0.45rem;">Evaluación completada</h2>
-    <p id="finishSub" class="start-sub" style="margin-bottom:1.35rem;">Último paso opcional (2 segundos): ajusta los datos para personalizar tu informe PDF.</p>
+    <p id="finishSub" class="start-sub" style="margin-bottom:1.1rem;">Tus resultados están listos. Puedes verlos ahora mismo o desplegar opciones para personalizar tu informe PDF.</p>
 
+    <div id="phq10Wrap" class="field" style="margin-bottom:1rem;display:none;">
+      <label>Impacto funcional (ítem 10): si marcaste algún problema, ¿qué tan difícil te ha resultado hacer tu trabajo, tareas del hogar o llevarte bien con otras personas? (opcional)</label>
+      <div id="impPills" class="pill-group">
+        <button type="button" class="pill-btn" data-val="0" onclick="toggleOptPill('impPills', this)">Nada difícil</button>
+        <button type="button" class="pill-btn" data-val="1" onclick="toggleOptPill('impPills', this)">Un poco difícil</button>
+        <button type="button" class="pill-btn" data-val="2" onclick="toggleOptPill('impPills', this)">Muy difícil</button>
+        <button type="button" class="pill-btn" data-val="3" onclick="toggleOptPill('impPills', this)">Extremadamente difícil</button>
+      </div>
+    </div>
+
+    <div class="btn-row" style="margin-bottom:1.15rem;">
+      <button id="btnGenerateReport" class="btn" onclick="finalizeAndShowReport()">Ver mis resultados ahora →</button>
+      <button type="button" class="btn btn-ghost" onclick="backToLastQuestion()">← Revisar última pregunta</button>
+    </div>
+
+    <details style="margin:0 0 1rem;border:1px solid var(--line);border-radius:12px;padding:0.85rem 1rem;background:#F8FAFC;">
+      <summary style="cursor:pointer;font-size:0.88rem;font-weight:600;color:var(--accent);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+        <span>Personalizar PDF, añadir edad/país o aportar datos anónimos (opcional)</span>
+        <span style="font-size:0.78rem;color:var(--muted);">Desplegar ▾</span>
+      </summary>
+      <div style="margin-top:0.95rem;">
     <div class="demo-grid">
       <div class="field" style="margin:0;">
         <label for="fAge">Edad (opcional)</label>
@@ -360,16 +381,6 @@
         <button type="button" class="pill-btn" data-val="secundaria" onclick="toggleOptPill('eduPills', this)">Secundaria / Bachillerato</button>
         <button type="button" class="pill-btn" data-val="tecnica" onclick="toggleOptPill('eduPills', this)">Técnica / Tecnológica</button>
         <button type="button" class="pill-btn" data-val="superior" onclick="toggleOptPill('eduPills', this)">Universitaria / Posgrado</button>
-      </div>
-    </div>
-
-    <div id="phq10Wrap" class="field" style="margin-top:0.85rem;display:none;">
-      <label>Impacto funcional (ítem 10): si marcaste algún problema, ¿qué tan difícil te ha resultado hacer tu trabajo, tareas del hogar o llevarte bien con otras personas? (opcional)</label>
-      <div id="impPills" class="pill-group">
-        <button type="button" class="pill-btn" data-val="0" onclick="toggleOptPill('impPills', this)">Nada difícil</button>
-        <button type="button" class="pill-btn" data-val="1" onclick="toggleOptPill('impPills', this)">Un poco difícil</button>
-        <button type="button" class="pill-btn" data-val="2" onclick="toggleOptPill('impPills', this)">Muy difícil</button>
-        <button type="button" class="pill-btn" data-val="3" onclick="toggleOptPill('impPills', this)">Extremadamente difícil</button>
       </div>
     </div>
 
@@ -434,19 +445,16 @@
       </div>
     </div>
 
-    <label id="anonNormsWrap" class="chk-inline" style="margin:0.55rem 0 0.45rem;padding:0.7rem 0.85rem;background:#F8FAFC;border:1px solid var(--line);border-radius:10px;font-size:0.8rem;color:var(--muted);line-height:1.45;">
+    <label id="anonNormsWrap" class="chk-inline" style="margin:0.55rem 0 0.45rem;padding:0.7rem 0.85rem;background:#fff;border:1px solid var(--line);border-radius:10px;font-size:0.8rem;color:var(--muted);line-height:1.45;">
       <input type="checkbox" id="fAnonNorms" onchange="syncHfConsentVisibility()">
-      <span><strong style="color:var(--ink);">Opcional: contribuir de forma 100 % anónima</strong> a las estadísticas y baremos abiertos de BIVEC (0 datos personales: sin nombre, correo ni IP).</span>
+      <span><strong style="color:var(--ink);">Opcional: contribuir de forma 100 % anónima</strong> a las estadísticas y baremos abiertos de BIVEC (sin nombres, correos ni IP).</span>
     </label>
-    <label id="hfConsentWrap" class="chk-inline" style="display:none;margin:0 0 0.9rem;padding:0.65rem 0.85rem;background:#ECFDF5;border:1px solid #99F6E4;border-radius:10px;font-size:0.78rem;color:#0F172A;line-height:1.45;">
+    <label id="hfConsentWrap" class="chk-inline" style="display:none;margin:0 0 0.4rem;padding:0.65rem 0.85rem;background:#ECFDF5;border:1px solid #99F6E4;border-radius:10px;font-size:0.78rem;color:#0F172A;line-height:1.45;">
       <input type="checkbox" id="fConsentHf">
       <span><strong>Opcional (ciencia abierta · solo mayores de 18 años):</strong> autorizo incluir esta respuesta anónima (tiempos por ítem, país y contexto, con edad agrupada y sin identificadores) en datasets abiertos de investigación y Hugging Face. Declaro tener 18 años o más.</span>
     </label>
-
-    <div class="btn-row">
-      <button id="btnGenerateReport" class="btn" onclick="finalizeAndShowReport()">Ver resultados e informe PDF →</button>
-      <button type="button" class="btn btn-ghost" onclick="backToLastQuestion()">← Revisar última pregunta</button>
-    </div>
+      </div>
+    </details>
   </section>
 
   <!-- 4. RESULTADOS + BARRAS DE COLORES + EDITOR MEMBRETE/FIRMA + PDF A4 2 PÁGS -->
@@ -573,7 +581,7 @@
   <div class="modal-card" style="max-width:520px;height:auto;max-height:86dvh;padding:1.4rem;">
     <h3 style="margin:0 0 0.65rem;font-size:1.05rem;color:var(--ink);">Privacidad y marco ético (BIVEC Open Lab)</h3>
     <ol style="margin:0 0 1.25rem;padding-left:1.2rem;font-size:0.86rem;color:var(--muted);line-height:1.6;">
-      <li style="margin-bottom:0.45rem;"><strong>Sin datos personales obligatorios (0 PII):</strong> en autoevaluación tus respuestas se calculan localmente en tu navegador y nunca salen de tu dispositivo.</li>
+      <li style="margin-bottom:0.45rem;"><strong>Anónimo (sin nombres ni correos):</strong> en autoevaluación tus respuestas se calculan localmente en tu navegador y nunca salen de tu dispositivo.</li>
       <li style="margin-bottom:0.45rem;"><strong>Instrumento de cribado (no diagnóstico):</strong> PHQ-9 y GAD-7 orientan sobre la frecuencia de síntomas en las últimas 2 semanas y no reemplazan una consulta profesional.</li>
       <li style="margin-bottom:0.45rem;"><strong>Protocolo de seguridad Ítem 9:</strong> cualquier marca en pensamientos de muerte o autolesión muestra de inmediato líneas gratuitas de acompañamiento 24/7.</li>
       <li><strong>Atribución legal oficial:</strong> Reactivos de uso libre sin permiso ni regalías (copyright retenido por Pfizer Inc., 2010).</li>
@@ -648,7 +656,7 @@
       <button type="button" class="icon-sq-btn" style="width:32px;height:32px;font-size:1.1rem;" onclick="closeAnyOpenModal(false)">×</button>
     </div>
     <ul style="margin:0 0 1rem;padding-left:1.15rem;font-size:0.84rem;color:var(--muted);line-height:1.58;">
-      <li style="margin-bottom:0.35rem;"><strong>Baremos hispanos auditados:</strong> N = 275.908 en 5 países (Perú, España, Colombia, México y EE. UU. hispano) + equivalencia PROMIS T y cambio fiable RCI.</li>
+      <li style="margin-bottom:0.35rem;"><strong>Baremos hispanos auditados:</strong> N = 275.908 en 4 países de referencia (Perú, México, Colombia y EE. UU. en español, más referencia poblacional de España en el manual) + equivalencia PROMIS T y cambio fiable RCI.</li>
       <li style="margin-bottom:0.35rem;"><strong>Uso libre comercial y académico:</strong> reactivos liberados por Pfizer Inc. (2010) sin permiso ni pago por hoja; Manual BIVEC-MT-02 (CC BY 4.0 · DOI <a href="https://doi.org/10.6084/m9.figshare.35444722" target="_blank" rel="noopener noreferrer" style="color:var(--brand);text-decoration:underline;">10.6084/m9.figshare.35444722</a>).</li>
       <li style="margin-bottom:0.35rem;"><strong>Privacidad y seguridad:</strong> protocolo automático de líneas gratuitas 24/7 en 22 jurisdicciones hispanohablantes y recolección anónima (sin nombres ni correos en servidor).</li>
     </ul>
@@ -659,7 +667,7 @@
   </div>
 </div>
 
-<script src="/test-phq-gad-es/phqgad-app.js?v=20261223v13"></script>
+<script src="/test-phq-gad-es/phqgad-app.js?v=20261223v14"></script>
 <button type="button" id="bivecTopBtn" class="bivec-top-btn no-print" aria-label="Volver arriba" title="Volver arriba" onclick="window.scrollTo({top:0,behavior:'smooth'})">
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
 </button>
