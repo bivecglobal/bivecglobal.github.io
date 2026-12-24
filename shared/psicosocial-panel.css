@@ -71,6 +71,7 @@ body.psico-panel-mode .pp-mini-hdr { display: flex; align-items: center; }
 }
 .pp-pill.ok { background: #ecfdf5; color: #0f766e; }
 .pp-pill.warn { background: #fffbeb; color: #b45309; }
+.pp-pill.preventive { background: #fef9c3; color: #854d0e; }
 .pp-pill.danger { background: #fef2f2; color: #b91c1c; }
 
 .pp-status-btn {
@@ -105,6 +106,7 @@ body.psico-panel-mode .pp-mini-hdr { display: flex; align-items: center; }
 .pp-btn-ghost:hover { background: #f8fafc; border-color: #cbd5e1; }
 .pp-btn-sm { min-height: 36px; padding: 6px 12px; font-size: .81rem; border-radius: 8px; }
 .pp-btn-danger { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+.pp-btn:disabled, .pp-icon-btn:disabled { opacity: .62; cursor: wait; pointer-events: none; }
 
 .pp-link-strip {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
@@ -164,7 +166,8 @@ table.pp-tbl th { background: #f8fafc; color: #142b47; font-size: .74rem; font-w
 .pp-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
 @media (max-width: 600px) { .pp-form-grid { grid-template-columns: 1fr; } }
 .pp-field label { display: block; font-size: .76rem; font-weight: 600; color: #475569; margin-bottom: 3px; }
-.pp-field input { width: 100%; min-height: 40px; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; font-size: .87rem; }
+.pp-field input, .pp-field select { width: 100%; min-height: 40px; padding: 7px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; font-size: .87rem; background: #fff; color: #0f172a; }
+.pp-field-sec { grid-column: 1 / -1; font-size: .74rem; font-weight: 800; color: #142b47; text-transform: uppercase; letter-spacing: .04em; margin-top: 8px; padding-top: 8px; border-top: 1px solid #e2e8f0; }
 
 .pp-modal-bg {
   position: fixed; inset: 0; z-index: 95; background: rgba(15,23,42,.48);

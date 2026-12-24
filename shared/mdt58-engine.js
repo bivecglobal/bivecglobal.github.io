@@ -117,6 +117,20 @@
     { n: 58, dim: 8, text: "Considero que me encuentro física y mentalmente saludable." }
   ];
 
+  var PEDVAL_LEVELS = {
+    critical:   { key: "critical",   label: "ACTIVAR PROTOCOLO PEDVAL",     short: "Crítico · Activar PEDVAL", color: "#991B1B", bg: "#FEE2E2", hexColor: "991B1B", hexFill: "FEE2E2" },
+    preventive: { key: "preventive", label: "Alerta preventiva (revisión)", short: "Alerta preventiva",        color: "#854D0E", bg: "#FEF9C3", hexColor: "854D0E", hexFill: "FEF9C3" },
+    monitoring: { key: "monitoring", label: "Seguimiento preventivo",       short: "Seguimiento preventivo",   color: "#166534", bg: "#DCFCE7", hexColor: "166534", hexFill: "DCFCE7" },
+    none:       { key: "none",       label: "Gestión IPER / SISAT",         short: "Gestión IPER / SISAT",     color: "#475569", bg: "#F8FAFC", hexColor: "475569", hexFill: "F8FAFC" }
+  };
+
+  function resolvePedvalLevel(isPedval, bandKey, unfavCount) {
+    if (!isPedval) return "none";
+    if (bandKey === "alto" || unfavCount > 0) return "critical"; // Rojo: Riesgo Alto O cualquier respuesta 1 o 2 (CC 99-22-IN/26)
+    if (bandKey === "medio") return "preventive";                 // Ámbar: Riesgo Medio con 0% desfavorable (ej. todo "3")
+    return "monitoring";                                          // Verde: Riesgo Bajo con 0% desfavorable
+  }
+
   function classify(score, altoMax, medioMax) {
     if (score <= altoMax) return { key: "alto", label: "Riesgo Alto", color: "#B91C1C", bg: "#FEF2F2", priority: 3 };
     if (score <= medioMax) return { key: "medio", label: "Riesgo Medio", color: "#B45309", bg: "#FFFBEB", priority: 2 };
@@ -166,16 +180,31 @@
     });
 
     var subdims = SUBDIMENSIONS_D8.map(function (sd) {
-      var sum = sd.items.reduce(function (acc, itemNo) { return acc + clean[itemNo - 1]; }, 0);
+      var sum = 0, unfavCount = 0;
+      sd.items.forEach(function (itemNo) {
+        var v = clean[itemNo - 1];
+        sum += v;
+        if (v <= 2) unfavCount++;
+      });
       var band = classify(sum, sd.altoMax, sd.medioMax);
+      var isPedval = Boolean(sd.protocolAlert);
+      var pedvalLevel = resolvePedvalLevel(isPedval, band.key, unfavCount);
+      var pm = PEDVAL_LEVELS[pedvalLevel];
       return {
         id: sd.id, name: sd.name, count: sd.items.length,
         score: sum, min: sd.items.length, max: sd.max,
-        band: band, protocolAlert: Boolean(sd.protocolAlert && band.key !== "bajo")
+        unfavCount: unfavCount,
+        band: band,
+        isPedval: isPedval,
+        pedvalLevel: pedvalLevel,
+        pedvalLabel: pm.label, pedvalColor: pm.color, pedvalBg: pm.bg,
+        protocolAlert: pedvalLevel === "critical",
+        protocolPreventive: pedvalLevel === "preventive"
       };
     });
 
-    var protocolAlerts = subdims.filter(function (s) { return s.protocolAlert; });
+    var protocolAlerts = subdims.filter(function (s) { return s.pedvalLevel === "critical"; });
+    var preventivePedvalAlerts = subdims.filter(function (s) { return s.pedvalLevel === "preventive"; });
     var dimNameById = {};
     DIMENSIONS.forEach(function (d) { dimNameById[d.id] = d.code + ". " + d.name; });
     var topItems = ITEMS.map(function (it) {
@@ -191,6 +220,7 @@
       dimensions: dims,
       subdimensionsD8: subdims,
       protocolAlerts: protocolAlerts,
+      preventivePedvalAlerts: preventivePedvalAlerts,
       responses: clean,
       topItems: topItems,
       validity: calcValidity(clean)
@@ -226,6 +256,7 @@
   }
 
   function summarizeSociodem(scoredList, kMin) {
+    if (!scoredList || scoredList.length < kMin) return null;
     var fields = [
       { key: "sexo", label: "Sexo / Género" },
       { key: "edad_rango", label: "Rango de edad" },
@@ -304,24 +335,39 @@
     });
 
     var subAgg = SUBDIMENSIONS_D8.map(function (sd, si) {
-      var sum = 0, a = 0, m = 0, b = 0;
+      var sum = 0, a = 0, m = 0, b = 0, unfavCount = 0, unfavRespondents = 0;
       scored.forEach(function (s) {
         var r = s.res.subdimensionsD8[si];
         sum += r.score;
+        unfavCount += r.unfavCount;
+        if (r.unfavCount > 0) unfavRespondents++;
         if (r.band.key === "alto") a++;
         else if (r.band.key === "medio") m++;
         else b++;
       });
       var avg = Math.round((sum / n) * 100) / 100;
       var band = classify(avg, sd.altoMax, sd.medioMax);
+      var isPedval = Boolean(sd.protocolAlert);
+      var pedvalLevel = resolvePedvalLevel(isPedval, band.key, unfavCount + a);
+      var pm = PEDVAL_LEVELS[pedvalLevel];
       return {
         id: sd.id, name: sd.name, avg: avg, max: sd.max, band: band,
+        countAlto: a, countMedio: m, countBajo: b,
         pctAlto: Math.round((a / n) * 1000) / 10,
         pctMedio: Math.round((m / n) * 1000) / 10,
         pctBajo: Math.round((b / n) * 1000) / 10,
-        protocolAlert: Boolean(sd.protocolAlert && (band.key !== "bajo" || a > 0))
+        unfavCount: unfavCount,
+        unfavRespondents: unfavRespondents,
+        unfavRespPct: Math.round((unfavRespondents / n) * 1000) / 10,
+        isPedval: isPedval,
+        pedvalLevel: pedvalLevel,
+        pedvalLabel: pm.label, pedvalColor: pm.color, pedvalBg: pm.bg,
+        protocolAlert: pedvalLevel === "critical",
+        protocolPreventive: pedvalLevel === "preventive"
       };
     });
+    var groupProtocolAlerts = subAgg.filter(function (s) { return s.pedvalLevel === "critical"; });
+    var groupPreventiveAlerts = subAgg.filter(function (s) { return s.pedvalLevel === "preventive"; });
 
     var areaMap = {};
     scored.forEach(function (s) {
@@ -398,12 +444,17 @@
         freqPct: freq.map(function (c) { return Number(((c / n) * 100).toFixed(1)); })
       };
     });
-    var topItems = itemStats.slice().sort(function (a, b) { return a.meanScore - b.meanScore || b.unfavPct - a.unfavPct; }).slice(0, 8);
+    var topItems = itemStats
+      .filter(function (it) { return it.unfavPct > 0 || it.meanScore < 2.50; })
+      .sort(function (a, b) { return a.meanScore - b.meanScore || b.unfavPct - a.unfavPct || a.n - b.n; })
+      .slice(0, 8);
     var alphaVal = computeCronbachAlpha(scored.map(function (s) { return s.res.responses; }));
     var sociodemSummary = summarizeSociodem(scored, minAreaN);
 
     return {
       n: n,
+      minAreaN: minAreaN,
+      globalSuppressed: n < minAreaN,
       flaggedCount: flaggedCount,
       global: {
         avg: gAvg, band: gBand,
@@ -414,6 +465,8 @@
       },
       dimensions: dimAgg,
       subdimensionsD8: subAgg,
+      protocolAlerts: groupProtocolAlerts,
+      preventivePedvalAlerts: groupPreventiveAlerts,
       itemStats: itemStats,
       topItems: topItems,
       areas: areas,
@@ -441,14 +494,16 @@
   }
 
   return {
-    VERSION: "2.0.0",
+    VERSION: "2.1.0",
     INSTRUMENT_ID: "mdt-rps-58-ec-1.0",
-    LEGAL_BASIS: "Decreto Ejecutivo 255 (2024), Acuerdo Ministerial MDT-2024-196 (Anexo 3 / SUT), MDT-2025-102 y reforma MDT-2025-186 (deroga MDT-2017-0082), AM MSP 00004-2026 (SISAT) y LOPDP / Res. SPDP-SPD-2026-0055-R.",
+    LEGAL_BASIS: "Decreto Ejecutivo 255 (2024), Acuerdo Ministerial MDT-2024-196 (Arts. 19-20 y Anexo 3 Art. 28 / SUT), AM MDT-2025-102 y reforma MDT-2025-186 (deroga MDT-2017-0082), Sentencia Corte Constitucional 99-22-IN/26, AM MSP 00004-2026 (SISAT) y LOPDP / Res. SPDP-SPD-2025-0030-R y SPDP-SPD-2026-0055-R.",
     LIKERT: LIKERT,
+    PEDVAL_LEVELS: PEDVAL_LEVELS,
     DIMENSIONS: DIMENSIONS,
     SUBDIMENSIONS_D8: SUBDIMENSIONS_D8,
     ITEMS: ITEMS,
     classify: classify,
+    resolvePedvalLevel: resolvePedvalLevel,
     normalizeAreaKey: normalizeAreaKey,
     maskRawArea: maskRawArea,
     decodeCompactRow: decodeCompactRow,

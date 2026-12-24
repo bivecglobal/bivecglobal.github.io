@@ -1052,6 +1052,7 @@
   }
 
   function summarizeSociodem(scoredList, kMin, scoreGetter) {
+    if (!scoredList || scoredList.length < kMin) return null;
     var fields = [
       { key: "sexo", label: "Sexo / Género" },
       { key: "edad_rango", label: "Rango de edad" },
@@ -1248,7 +1249,10 @@
         freqPct: freq.map(function (c) { return Number(((c / n) * 100).toFixed(1)); })
       };
     });
-    var topItems = itemStats.slice().sort(function (a, b) { return b.meanPts - a.meanPts || b.unfavPct - a.unfavPct; }).slice(0, 8);
+    var topItems = itemStats
+      .filter(function (it) { return it.unfavPct > 0 || it.meanPts >= 1.50; })
+      .sort(function (a, b) { return b.meanPts - a.meanPts || b.unfavPct - a.unfavPct || a.n - b.n; })
+      .slice(0, 8);
 
     // Sample Reliability (Cronbach alpha on core non-filter items)
     var coreCount = guide === "g2" ? 40 : 64;

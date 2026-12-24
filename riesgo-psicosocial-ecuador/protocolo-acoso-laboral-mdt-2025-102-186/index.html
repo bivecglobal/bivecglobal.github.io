@@ -62,7 +62,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261224v180" />
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261224v181" />
   <style>
     @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
     :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--muted-2:#64748B;--brand:#142B47;--brand-hover:#0D1E33;--brand-soft:#EEF3F9;--ok:#0F766E;--ok-soft:#ECFDF5;--warn:#92400E;--warn-soft:#FFFBEB;--err:#991B1B;--err-soft:#FEF2F2;--line:#E2E8F0;--line-strong:#CBD5E1;--font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -95,6 +95,14 @@
     figure{margin:1.3rem 0;background:var(--subtle);border:1px solid var(--line);border-radius:16px;padding:1rem;text-align:center}
     figure img{display:block;width:100%;max-width:680px;height:auto;margin:0 auto;border-radius:10px;border:1px solid var(--line);cursor:zoom-in}
     figcaption{margin-top:.65rem;font-size:.81rem;color:var(--muted);max-width:72ch;margin-left:auto;margin-right:auto}
+    .viz-lb{position:fixed;inset:0;z-index:95;background:rgba(15,23,42,.92);display:none;flex-direction:column;justify-content:space-between;padding:16px}
+    .viz-lb.open{display:flex}
+    .lb-top{display:flex;justify-content:flex-end;gap:8px;max-width:1100px;width:100%;margin:0 auto}
+    .lb-btn{min-width:44px;height:40px;padding:0 12px;border-radius:9px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:#fff;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+    .lb-vp{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:auto;margin:10px 0}
+    .lb-vp img{max-width:100%;max-height:100%;border-radius:10px;background:#fff;cursor:zoom-in;transition:transform .16s}
+    .lb-vp.zoomed img{transform:scale(1.65);cursor:zoom-out}
+    .lb-cap{text-align:center;color:#E2E8F0;font-size:.82rem;max-width:780px;margin:0 auto}
     .faq details{border:1px solid var(--line);border-radius:12px;padding:.9rem 1.1rem;margin-bottom:.65rem;background:#fff}
     .faq summary{cursor:pointer;font-weight:700;font-size:.93rem;color:var(--ink)}
     .faq p{margin:.55rem 0 0;font-size:.89rem;color:#334155}
@@ -180,22 +188,25 @@
       </table>
     </div>
 
-    <h2>2. Los 4 ejes obligatorios del Protocolo PEDVAL</h2>
+    <h2>2. Los 4 ejes, los 4 espacios y el ámbito personal protegido del PEDVAL</h2>
     <div class="grid-2">
       <div class="sub-card"><h3>Eje 1 · Prevención</h3><p>Políticas claras de respeto, difusión anual de derechos y sensibilización obligatoria sobre discriminación, acoso laboral (mobbing) y acoso sexual.</p></div>
       <div class="sub-card"><h3>Eje 2 · Identificación</h3><p>Evaluación psicosocial anual mediante el <strong>Cuestionario MDT-58</strong> (especialmente las 3 subdimensiones de acoso en Dimensión 8) y detección temprana por áreas.</p></div>
       <div class="sub-card"><h3>Eje 3 · Atención</h3><p>Canal de denuncias seguro, confidencial y libre de represalias (LOPDP Res. SPDP-SPD-2026-0055-R), investigación imparcial y derivación médica/psicológica (SISAT).</p></div>
       <div class="sub-card"><h3>Eje 4 · Seguimiento</h3><p>Evaluación de eficacia de medidas correctivas, protección contra revictimización y declaración anual de indicadores en el SUT.</p></div>
     </div>
+    <div class="callout">
+      <strong>Ámbito territorial y personal completo (AM MDT-2025-102):</strong> El Protocolo PEDVAL cubre los <strong>4 espacios</strong> donde puede ocurrir violencia o acoso: (1) instalaciones físicas de trabajo, (2) espacios externos vinculados a la actividad laboral, (3) desplazamientos, viajes o eventos institucionales y (4) <strong>comunicaciones telemáticas y ciberacoso</strong> (WhatsApp, correo, videollamadas). Además protege a todo el personal en nómina, <strong>pasantes, voluntarios y prestadores de servicios externos</strong>.
+    </div>
 
-    <h2>3. Cómo el MDT-58 activa alertas PEDVAL en su Dimensión 8</h2>
+    <h2>3. Semáforo PEDVAL de 3 niveles en la Dimensión 8 del MDT-58</h2>
     <div class="tbl-wrap">
       <table>
-        <thead><tr><th>Subdimensión crítica (Dimensión 8)</th><th>Ítems exactos MDT-58</th><th>Qué dispara la alerta en BIVEC</th></tr></thead>
+        <thead><tr><th>Subdimensión crítica (Dimensión 8)</th><th>Ítems exactos MDT-58</th><th>Lógica 3 niveles en BIVEC (cero falsos positivos)</th></tr></thead>
         <tbody>
-          <tr><td><strong>Acoso discriminatorio</strong></td><td>Ítems 35, 38, 53 y 56 (4 ítems)</td><td>Trato desigual por edad, género, ideología/religión/orientación sexual o privilegios excluyentes en Riesgo Medio o Alto.</td></tr>
-          <tr><td><strong>Acoso laboral (mobbing)</strong></td><td>Ítems 41 y 50 (2 ítems)</td><td>Amenazas, humillaciones, burlas, descrédito o rumores maliciosos en Riesgo Medio o Alto.</td></tr>
-          <tr><td><strong>Acoso sexual</strong></td><td>Ítems 43 y 48 (2 ítems)</td><td>Conductas sexuales no deseadas que atenten contra la integridad física, psicológica o moral en Riesgo Medio o Alto.</td></tr>
+          <tr><td><strong>Acoso discriminatorio</strong></td><td>Ítems 35, 38, 53 y 56 (4 ítems)</td><td><strong>Alerta Crítica (Activar PEDVAL):</strong> Riesgo Alto o presencia de respuestas desfavorables (1 o 2) en cualquier ítem (CC 99-22-IN/26). <strong>Alerta Preventiva:</strong> zona media con 0 % respuestas desfavorables (p. ej. promedio 3,00).</td></tr>
+          <tr><td><strong>Acoso laboral (mobbing)</strong></td><td>Ítems 41 y 50 (2 ítems)</td><td><strong>Alerta Crítica (Activar PEDVAL):</strong> amenazas, humillaciones, descrédito o rumores marcados con 1 o 2. <strong>Alerta Preventiva:</strong> promedio en corte medio sin respuestas 1 ni 2.</td></tr>
+          <tr><td><strong>Acoso sexual</strong></td><td>Ítems 43 y 48 (2 ítems)</td><td><strong>Tolerancia cero (Sentencia CC 99-22-IN/26):</strong> basta una sola respuesta desfavorable (1 o 2) para activar Alerta Crítica PEDVAL y canales confidenciales de atención inmediata.</td></tr>
         </tbody>
       </table>
     </div>
@@ -239,6 +250,37 @@
     <div class="bvc-ftr-bot"><span>© 2026 BIVEC Open Lab · Proyecto independiente de ciencia abierta</span><span>Anónimo por diseño · Fuentes primarias citadas · Licencias abiertas CC BY / MIT</span></div>
   </div>
 </footer>
-  <script src="/shared/bivec-chrome.js?v=20261224v180" defer></script>
+  <div id="vizLb" class="viz-lb" aria-hidden="true" role="dialog" aria-label="Visor de lámina PEDVAL">
+    <div class="lb-top">
+      <button type="button" class="lb-btn" id="lbZoom">Zoom</button>
+      <a class="lb-btn" id="lbDl" download>Guardar</a>
+      <button type="button" class="lb-btn" id="lbClose" aria-label="Cerrar">✕</button>
+    </div>
+    <div id="lbVp" class="lb-vp"><img id="lbImg" src="" alt="" /></div>
+    <div id="lbCap" class="lb-cap"></div>
+  </div>
+  <script src="/shared/bivec-chrome.js?v=20261224v181" defer></script>
+  <script>
+  (function () {
+    var lb = document.getElementById("vizLb"), lbVp = document.getElementById("lbVp"), lbImg = document.getElementById("lbImg"), lbCap = document.getElementById("lbCap"), lbDl = document.getElementById("lbDl"), lbZoom = document.getElementById("lbZoom");
+    var z = false;
+    function setZ(on) { z = !!on; lbVp.classList.toggle("zoomed", z); lbZoom.textContent = z ? "100%" : "Zoom"; }
+    function close() { lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; setZ(false); }
+    document.querySelectorAll("figure img").forEach(function (im) {
+      im.addEventListener("click", function () {
+        lbImg.src = im.getAttribute("src"); lbImg.alt = im.alt || "";
+        var fc = im.closest("figure") && im.closest("figure").querySelector("figcaption");
+        lbCap.textContent = fc ? fc.textContent : "";
+        lbDl.href = lbImg.src; lbDl.download = lbImg.src.split("/").pop();
+        setZ(false); lb.classList.add("open"); lb.setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden";
+      });
+    });
+    lbZoom.addEventListener("click", function () { setZ(!z); });
+    lbImg.addEventListener("click", function () { setZ(!z); });
+    document.getElementById("lbClose").addEventListener("click", close);
+    lb.addEventListener("click", function (e) { if (e.target === lb || e.target === lbVp) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && lb.classList.contains("open")) close(); });
+  })();
+  </script>
 </body>
 </html>

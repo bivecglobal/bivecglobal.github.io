@@ -28,8 +28,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="preconnect" href="https://api.somosbivec.com" crossorigin />
-  <link rel="stylesheet" href="/shared/psicosocial-runner.css?v=20261224v180" />
-  <link rel="stylesheet" href="/shared/psicosocial-panel.css?v=20261224v180" />
+  <link rel="stylesheet" href="/shared/psicosocial-runner.css?v=20261224v181" />
+  <link rel="stylesheet" href="/shared/psicosocial-panel.css?v=20261224v181" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -154,7 +154,7 @@
       </summary>
       <div class="bf-seo-guide" style="margin-top:0.8rem;">
         <h2>¿Cómo se califica el Cuestionario Oficial MDT-58?</h2>
-        <p>Emplea la escala protectora oficial de 1 (Completamente en desacuerdo) a 4 (Completamente de acuerdo) sobre 58 ítems agrupados en 8 dimensiones (rango global 58 a 232 puntos: 175–232 Bajo, 117–174 Medio, 58–116 Alto). En la Dimensión 8 monitorea las 8 subdimensiones vinculadas al Protocolo PEDVAL (Acuerdos MDT-2025-102 y MDT-2025-186).</p>
+        <p>Emplea la escala protectora oficial de 1 (En desacuerdo) a 4 (Completamente de acuerdo) sobre 58 ítems agrupados en 8 dimensiones (rango global 58 a 232 puntos: 175–232 Bajo, 117–174 Medio, 58–116 Alto). En la Dimensión 8 monitorea las 8 subdimensiones vinculadas al Protocolo PEDVAL (Acuerdos MDT-2025-102 y MDT-2025-186).</p>
         <p>Conforme a la <strong>LOPDP (Arts. 25, 26 y 31)</strong> y la <strong>Res. SPDP-SPD-2026-0055-R</strong>, la evaluación organizacional debe consolidarse exclusivamente a nivel colectivo y anónimo (sin descargas nominales por empleado y protegiendo áreas con <em>n</em> &lt; 5).</p>
         <div class="bf-seo-foot">
           <span><strong>BIVEC Open Lab</strong> · Ecuador MDT-58 · 0-PII LOPDP</span>
@@ -251,13 +251,13 @@
   </div>
 </div>
 
-<script src="/shared/bivec-download.js?v=20261224v180" defer></script>
-<script src="/shared/bivec-consent-legal.js?v=20261224v180" defer></script>
-<script src="/shared/bivec-paywall.js?v=20261224v180" defer></script>
-<script src="/shared/bivec-local-roster.js?v=20261224v180" defer></script>
-<script src="/shared/mdt58-engine.js?v=20261224v180"></script>
-<script src="/shared/psicosocial-reports.js?v=20261224v180"></script>
-<script src="/shared/psicosocial-panel.js?v=20261224v180"></script>
+<script src="/shared/bivec-download.js?v=20261224v181" defer></script>
+<script src="/shared/bivec-consent-legal.js?v=20261224v181" defer></script>
+<script src="/shared/bivec-paywall.js?v=20261224v181" defer></script>
+<script src="/shared/bivec-local-roster.js?v=20261224v181" defer></script>
+<script src="/shared/mdt58-engine.js?v=20261224v181"></script>
+<script src="/shared/psicosocial-reports.js?v=20261224v181"></script>
+<script src="/shared/psicosocial-panel.js?v=20261224v181"></script>
 <script>
 (function () {
   "use strict";
@@ -270,13 +270,6 @@
   var studyCode = (qs.get("estudio") || qs.get("code") || "").trim() || "";
   var participantCode = (qs.get("pid") || "").trim();
   var isDirectStart = qs.get("directo") === "1";
-
-  try {
-    if (/FBAN|FBAV|Instagram|WhatsApp|Line\/|TikTok|WebView|; wv\)/i.test(navigator.userAgent || "")) {
-      var wb = document.getElementById("webviewBar");
-      if (wb) wb.style.display = "block";
-    }
-  } catch (e) {}
 
   if (panelCode) {
     var panelRoot = document.getElementById("psicoPanelRoot");
@@ -434,6 +427,7 @@
     MDT.LIKERT.forEach(function (opt) {
       var btn = document.createElement("button");
       btn.type = "button";
+      btn.setAttribute("data-val", String(opt.v));
       btn.className = "opt-btn" + (ST.answers[it.n] === opt.v ? " selected" : "");
       btn.innerHTML = '<span>' + esc(opt.label) + '</span><span class="opt-k">' + opt.v + '</span>';
       btn.addEventListener("click", function () { pickAnswer(it, opt.v, btn); });
@@ -524,9 +518,9 @@
     if (k === "arrowleft" || k === "backspace") { e.preventDefault(); prevItem(); return; }
     if (k >= "1" && k <= "4") {
       var v = parseInt(k, 10);
-      var btns = document.querySelectorAll("#qOpts .opt-btn");
+      var targetBtn = document.querySelector('#qOpts .opt-btn[data-val="' + v + '"]');
       var it = MDT.ITEMS[ST.idx];
-      if (it && btns[v - 1]) pickAnswer(it, v, btns[v - 1]);
+      if (it && targetBtn) pickAnswer(it, v, targetBtn);
     }
   });
 
@@ -753,9 +747,12 @@
       ? 'RESULTADO PERSONAL (DEVOLUCIÓN INDIVIDUAL)'
       : (ST.isDemoSim ? 'SIMULACIÓN RÁPIDA SST/TH · MODO PRUEBA (n = 1)' : 'MODO PRUEBA / AUTOEVALUACIÓN PERSONAL (n = 1)');
 
+    var prevAlerts = (res.preventivePedvalAlerts || []);
     var alertsHtml = (res.protocolAlerts && res.protocolAlerts.length)
-      ? '<div class="support-card"><strong>Alerta Protocolo PEDVAL (MDT-2025-102/186 · Sentencia CC 99-22-IN/26):</strong> Se detectó riesgo medio o alto en: ' + res.protocolAlerts.map(function (a) { return esc(a.name) + ' (' + esc(a.band.label) + ')'; }).join(', ') + '. Apoyo confidencial gratuito: <strong>Línea 171 opción 6 (MSP)</strong> o canal interno de protección.</div>'
-      : '';
+      ? '<div class="support-card"><strong>Alerta Crítica Protocolo PEDVAL (MDT-2025-102/186 · Sentencia CC 99-22-IN/26):</strong> Se registraron respuestas desfavorables (1 o 2) en: ' + res.protocolAlerts.map(function (a) { return esc(a.name) + ' (' + esc(a.band.label) + ')'; }).join(', ') + '. Apoyo confidencial gratuito: <strong>Línea 171 opción 6 (MSP)</strong> o canal interno de protección.</div>'
+      : (prevAlerts.length
+          ? '<div class="support-card" style="background:#FFFBEB;border-color:#FCD34D;color:#78350F;"><strong>Alerta Preventiva PEDVAL (0 % respuestas desfavorables):</strong> Las subdimensiones ' + prevAlerts.map(function (a) { return esc(a.name); }).join(', ') + ' se ubican en zona media sin respuestas en desacuerdo (1 o 2). Mantén prevención y difusión del canal confidencial sin activar protocolo sancionatorio por falso positivo.</div>'
+          : '');
 
     var dimBars = res.dimensions.map(function (d) {
       var pct = Math.min(100, Math.round((d.score / d.max) * 100));
@@ -763,7 +760,12 @@
     }).join("");
 
     var subRows = res.subdimensionsD8.map(function (s) {
-      return '<tr><td>' + esc(s.name) + '</td><td>' + s.score + ' / ' + s.max + '</td><td><span class="badge-pill" style="background:' + s.band.bg + ';color:' + s.band.color + ';">' + s.band.label + '</span></td><td>' + (s.protocolAlert ? '<strong style="color:#B91C1C;">Activar PEDVAL</strong>' : 'Preventivo') + '</td></tr>';
+      var pedHtml = s.pedvalLevel === "critical"
+        ? '<strong style="color:#B91C1C;">Activar PEDVAL (Crítica)</strong>'
+        : (s.pedvalLevel === "preventive"
+            ? '<strong style="color:#B45309;">Alerta Preventiva (0% desfav.)</strong>'
+            : (s.pedvalTrigger ? '<span style="color:#0F766E;">Seguimiento preventivo</span>' : 'Vigilancia IPER / SISAT'));
+      return '<tr><td>' + esc(s.name) + '</td><td>' + s.score + ' / ' + s.max + '</td><td><span class="badge-pill" style="background:' + s.band.bg + ';color:' + s.band.color + ';">' + s.band.label + '</span></td><td>' + pedHtml + '</td></tr>';
     }).join("");
 
     document.getElementById("resMainCard").innerHTML =

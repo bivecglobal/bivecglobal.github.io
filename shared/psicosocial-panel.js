@@ -1,12 +1,12 @@
 /* ==========================================================================
- * BIVEC Open Lab · Unified Psychosocial Results Panel (?panel=CODE) v3.0
+ * BIVEC Open Lab · Unified Psychosocial Results Panel (?panel=CODE) v4.0
  * - Legal Compliance (Nueva LFPDPPP 2025 MX & LOPDP / Res. SPDP 2026 EC):
  *     * NO individual drill-down or name roster on GRP-* for NOM-035 G2/G3 or Ecuador MDT-58.
+ *     * Hard LOPDP n < 5 pilot gate & 3-level PEDVAL (zero red false positives on all-3s).
  *     * Clinical vault drill-down ONLY for NOM-035 Guía I (ATS · Numeral 5.5).
  *     * Single-protocol test deletion (DELETE /api/studies/:code/protocols/:id).
- * - 1-Click Complete Inspection Folder (.zip) + Printable A4 QR Poster + Executive Vector PDF A4
- * - Persistent Org Metadata & Closed Areas List (D1 extra_json + localStorage fallback)
- * - Live Area x Domain/Dimension Heatmap + Sociodemographics + Free Preliminary Preview Gate
+ * - Local Zero-Network ISO 18004 Vector QR (<40 ms) + DEFLATE .docx/.xlsx/.zip + WebView-Safe PDF
+ * - Persistent Org Metadata (D.E. 255 / SISAT / Registros) & Closed Areas List
  * ========================================================================== */
 (function (global) {
   "use strict";
@@ -26,6 +26,215 @@
     if (!ts) return "-";
     try { return new Date(Number(ts) * 1000).toLocaleDateString("es-ES", { day: "2-digit", month: "short", year: "numeric" }); }
     catch (e) { return "-"; }
+  }
+  function fmtUtc(ts) {
+    if (ts == null || ts === "") return "";
+    var n = Number(ts);
+    var d = isFinite(n) ? new Date(n > 1e11 ? n : n * 1000) : new Date(ts);
+    if (!d || isNaN(d.getTime())) return "";
+    var p2 = function (x) { return String(x).padStart(2, "0"); };
+    return d.getUTCFullYear() + "-" + p2(d.getUTCMonth() + 1) + "-" + p2(d.getUTCDate()) + " " + p2(d.getUTCHours()) + ":" + p2(d.getUTCMinutes()) + " UTC";
+  }
+  function withBusy(btn, busyLabel, fn) {
+    if (!btn) return Promise.resolve().then(fn);
+    if (btn.disabled) return Promise.resolve();
+    var orig = btn.innerHTML;
+    btn.disabled = true;
+    btn.textContent = busyLabel || "Generando...";
+    return Promise.resolve().then(fn).catch(function (err) {
+      toast((err && err.message) ? err.message : "Error al generar archivo", true);
+    }).finally(function () {
+      btn.disabled = false;
+      btn.innerHTML = orig;
+    });
+  }
+  function savePdfBlob(doc, fname) {
+    try {
+      if (global.BivecDownload && typeof global.BivecDownload.smartDownload === "function") {
+        var blob = doc.output("blob");
+        return Promise.resolve(global.BivecDownload.smartDownload(blob, fname));
+      }
+    } catch (e) {}
+    doc.save(fname);
+    return Promise.resolve(true);
+  }
+  function preloadJsPdf() {
+    var warm = function () { ensureJsPdf().catch(function () {}); };
+    if (typeof requestIdleCallback === "function") requestIdleCallback(warm, { timeout: 2500 });
+    else setTimeout(warm, 1400);
+  }
+
+  // ISO/IEC 18004 QR Code Byte-Mode ECC-M (Versions 1-10, up to 213 UTF-8 bytes, 0 Network Calls)
+  function buildLocalQrMatrix(text) {
+    var bytes = (typeof TextEncoder !== "undefined") ? new TextEncoder().encode(String(text)) : (function (s) {
+      var u = unescape(encodeURIComponent(s)), a = new Uint8Array(u.length);
+      for (var i = 0; i < u.length; i++) a[i] = u.charCodeAt(i); return a;
+    })(String(text));
+    var EC_M = [null,[1,16,10,0,0],[1,28,16,0,0],[1,44,26,0,0],[2,32,18,0,0],[2,43,24,0,0],[4,27,16,0,0],[4,31,18,0,0],[2,38,22,2,39],[3,36,22,2,37],[4,43,26,1,44]];
+    var ALIGN = [null,[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50]];
+    var FMT_M = [0x5412,0x5125,0x5e7c,0x5b4b,0x45f9,0x40ce,0x4f97,0x4aa0];
+    var VER_INFO = { 7:0x07c94, 8:0x085bc, 9:0x09a99, 10:0x0a4d3 };
+
+    var ver = 1, ec, totalDataCW;
+    for (; ver <= 10; ver++) {
+      ec = EC_M[ver]; totalDataCW = ec[0] * ec[1] + ec[3] * ec[4];
+      if (bytes.length <= totalDataCW - (ver < 10 ? 2 : 3)) break;
+    }
+    if (ver > 10) throw new Error("URL excede capacidad QR v10");
+
+    var bits = [];
+    function pushBits(v, n) { for (var i = n - 1; i >= 0; i--) bits.push((v >>> i) & 1); }
+    pushBits(4, 4);
+    pushBits(bytes.length, ver < 10 ? 8 : 16);
+    for (var bi0 = 0; bi0 < bytes.length; bi0++) pushBits(bytes[bi0], 8);
+    var capBits = totalDataCW * 8;
+    pushBits(0, Math.min(4, capBits - bits.length));
+    while (bits.length % 8) bits.push(0);
+    var dataCW = [];
+    for (var b = 0; b < bits.length; b += 8) {
+      var val = 0; for (var k = 0; k < 8; k++) val = (val << 1) | bits[b + k];
+      dataCW.push(val);
+    }
+    for (var p = 0; dataCW.length < totalDataCW; p++) dataCW.push(p & 1 ? 0x11 : 0xEC);
+
+    function gfMul(a, b2) {
+      var r = 0;
+      for (var i = 0; i < 8; i++) { if (b2 & 1) r ^= a; var hi = a & 0x80; a = (a << 1) & 0xff; if (hi) a ^= 0x1d; b2 >>>= 1; }
+      return r;
+    }
+    function rsGen(deg) {
+      var poly = [1], root = 1;
+      for (var i = 0; i < deg; i++) {
+        var next = new Array(poly.length + 1).fill(0);
+        for (var j = 0; j < poly.length; j++) { next[j] ^= poly[j]; next[j + 1] ^= gfMul(poly[j], root); }
+        poly = next; root = gfMul(root, 2);
+      }
+      return poly;
+    }
+    function rsRem(data, ecLen) {
+      var gen = rsGen(ecLen), rem = new Array(ecLen).fill(0);
+      for (var i = 0; i < data.length; i++) {
+        var f = data[i] ^ rem.shift(); rem.push(0);
+        for (var j = 0; j < ecLen; j++) rem[j] ^= gfMul(gen[j + 1], f);
+      }
+      return rem;
+    }
+
+    var blocks = [], ecBlocks = [], off = 0, ecLen = ec[2];
+    for (var g1 = 0; g1 < ec[0]; g1++) { var sl = dataCW.slice(off, off + ec[1]); off += ec[1]; blocks.push(sl); ecBlocks.push(rsRem(sl, ecLen)); }
+    for (var g2 = 0; g2 < ec[3]; g2++) { var sl2 = dataCW.slice(off, off + ec[4]); off += ec[4]; blocks.push(sl2); ecBlocks.push(rsRem(sl2, ecLen)); }
+    var codewords = [], maxD = Math.max(ec[1], ec[4]);
+    for (var c = 0; c < maxD; c++) for (var bi = 0; bi < blocks.length; bi++) if (c < blocks[bi].length) codewords.push(blocks[bi][c]);
+    for (var e = 0; e < ecLen; e++) for (var bi2 = 0; bi2 < ecBlocks.length; bi2++) codewords.push(ecBlocks[bi2][e]);
+
+    var N = 17 + 4 * ver;
+    var mat = Array.from({ length: N }, function () { return new Uint8Array(N); });
+    var isFn = Array.from({ length: N }, function () { return new Uint8Array(N); });
+    function setFn(r, c2, v) { if (r >= 0 && r < N && c2 >= 0 && c2 < N) { mat[r][c2] = v ? 1 : 0; isFn[r][c2] = 1; } }
+    function finder(r0, c0) {
+      for (var dr = -1; dr <= 7; dr++) for (var dc = -1; dc <= 7; dc++) {
+        var d = Math.max(Math.abs(dr - 3), Math.abs(dc - 3));
+        setFn(r0 + dr, c0 + dc, d !== 2 && d !== 4);
+      }
+    }
+    finder(0, 0); finder(0, N - 7); finder(N - 7, 0);
+    for (var ti = 0; ti < N; ti++) { setFn(6, ti, (ti & 1) === 0); setFn(ti, 6, (ti & 1) === 0); }
+    var ap = ALIGN[ver];
+    for (var ai = 0; ai < ap.length; ai++) for (var aj = 0; aj < ap.length; aj++) {
+      if ((ai === 0 && aj === 0) || (ai === 0 && aj === ap.length - 1) || (ai === ap.length - 1 && aj === 0)) continue;
+      for (var dr2 = -2; dr2 <= 2; dr2++) for (var dc2 = -2; dc2 <= 2; dc2++) setFn(ap[ai] + dr2, ap[aj] + dc2, Math.max(Math.abs(dr2), Math.abs(dc2)) !== 1);
+    }
+    for (var fi = 0; fi < 9; fi++) { if (fi !== 6) { setFn(8, fi, 0); setFn(fi, 8, 0); } }
+    for (var fi2 = 0; fi2 < 8; fi2++) { setFn(8, N - 1 - fi2, 0); setFn(N - 1 - fi2, 8, 0); }
+    setFn(N - 8, 8, 1);
+    if (VER_INFO[ver]) {
+      var vb = VER_INFO[ver];
+      for (var vi = 0; vi < 18; vi++) {
+        var bit = (vb >>> vi) & 1, a = Math.floor(vi / 3), b3 = N - 11 + (vi % 3);
+        setFn(a, b3, bit); setFn(b3, a, bit);
+      }
+    }
+
+    var bitIdx = 0, totalBits = codewords.length * 8;
+    for (var right = N - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      var upward = (((right + 1) & 2) === 0);
+      for (var vert = 0; vert < N; vert++) {
+        var row = upward ? (N - 1 - vert) : vert;
+        for (var j = 0; j < 2; j++) {
+          var col = right - j;
+          if (!isFn[row][col]) {
+            mat[row][col] = (bitIdx < totalBits) ? ((codewords[bitIdx >>> 3] >>> (7 - (bitIdx & 7))) & 1) : 0;
+            bitIdx++;
+          }
+        }
+      }
+    }
+
+    var masks = [
+      function (r, c2) { return ((r + c2) & 1) === 0; },
+      function (r)     { return (r & 1) === 0; },
+      function (r, c2) { return c2 % 3 === 0; },
+      function (r, c2) { return (r + c2) % 3 === 0; },
+      function (r, c2) { return (((r >> 1) + Math.floor(c2 / 3)) & 1) === 0; },
+      function (r, c2) { return ((r * c2) % 2 + (r * c2) % 3) === 0; },
+      function (r, c2) { return (((r * c2) % 2 + (r * c2) % 3) & 1) === 0; },
+      function (r, c2) { return ((((r + c2) & 1) + (r * c2) % 3) & 1) === 0; }
+    ];
+    function applyFormat(m, maskId) {
+      var fb = FMT_M[maskId];
+      for (var i = 0; i <= 5; i++) m[8][i] = (fb >>> (14 - i)) & 1;
+      m[8][7] = (fb >>> 8) & 1; m[8][8] = (fb >>> 7) & 1; m[7][8] = (fb >>> 6) & 1;
+      for (var i2 = 0; i2 <= 5; i2++) m[5 - i2][8] = (fb >>> (5 - i2)) & 1;
+      for (var j2 = 0; j2 < 8; j2++) m[8][N - 1 - j2] = (fb >>> j2) & 1;
+      for (var j3 = 0; j3 < 7; j3++) m[N - 1 - j3][8] = (fb >>> (14 - j3)) & 1;
+    }
+    function penalty(m) {
+      var pen = 0, dark = 0;
+      for (var r = 0; r < N; r++) {
+        var rRun = 1, cRun = 1;
+        for (var c2 = 0; c2 < N; c2++) {
+          if (m[r][c2]) dark++;
+          if (c2 > 0) { if (m[r][c2] === m[r][c2 - 1]) { rRun++; if (rRun === 5) pen += 3; else if (rRun > 5) pen++; } else rRun = 1; }
+          if (r > 0) { if (m[r][c2] === m[r - 1][c2]) { cRun++; if (cRun === 5) pen += 3; else if (cRun > 5) pen++; } else cRun = 1; }
+          if (r < N - 1 && c2 < N - 1) { var v = m[r][c2]; if (v === m[r][c2 + 1] && v === m[r + 1][c2] && v === m[r + 1][c2 + 1]) pen += 3; }
+        }
+      }
+      pen += Math.floor(Math.abs(dark * 20 - N * N * 10) / (N * N)) * 10;
+      return pen;
+    }
+
+    var bestMat = null, bestPen = 1e9;
+    for (var mId = 0; mId < 8; mId++) {
+      var cand = mat.map(function (row2, r) {
+        var out = new Uint8Array(N);
+        for (var c2 = 0; c2 < N; c2++) out[c2] = isFn[r][c2] ? row2[c2] : (row2[c2] ^ (masks[mId](r, c2) ? 1 : 0));
+        return out;
+      });
+      applyFormat(cand, mId);
+      var sc = penalty(cand);
+      if (sc < bestPen) { bestPen = sc; bestMat = cand; }
+    }
+    return bestMat.map(function (row3) { return Array.from(row3, function (v) { return v === 1; }); });
+  }
+
+  function drawQrVectorToJsPdf(doc, url, xMm, yMm, sizeMm, rgb) {
+    var matrix = buildLocalQrMatrix(url);
+    var N = matrix.length, quiet = 4, cell = sizeMm / (N + quiet * 2);
+    var x0 = xMm + quiet * cell, y0 = yMm + quiet * cell;
+    doc.setFillColor(255, 255, 255);
+    doc.rect(xMm, yMm, sizeMm, sizeMm, "F");
+    rgb = rgb || [20, 43, 71];
+    doc.setFillColor(rgb[0], rgb[1], rgb[2]);
+    for (var r = 0; r < N; r++) {
+      var c = 0;
+      while (c < N) {
+        if (!matrix[r][c]) { c++; continue; }
+        var start = c;
+        while (c < N && matrix[r][c]) c++;
+        doc.rect(x0 + start * cell, y0 + r * cell, (c - start) * cell + 0.04, cell + 0.04, "F");
+      }
+    }
   }
   function getToken() {
     try {
@@ -146,19 +355,20 @@
     var noteLines = doc.splitTextToSize("Este comprobante acredita únicamente que el cuestionario fue completado para medir la cobertura organizacional. El código de folio no tiene ningún vínculo técnico con las respuestas emitidas, las cuales se analizan exclusivamente de forma colectiva (áreas n >= 5).", CW - 10);
     doc.text(noteLines, M + 5, y + 18);
 
-    doc.save("Constancia_Participacion_Anonima_" + String(cfg.receiptCode || "BIVEC").replace(/[^A-Za-z0-9_-]/g, "_") + ".pdf");
+    await savePdfBlob(doc, "Constancia_Participacion_Anonima_" + String(cfg.receiptCode || "BIVEC").replace(/[^A-Za-z0-9_-]/g, "_") + ".pdf");
   }
 
-  // Printable 1-Page A4 QR Poster for Breakrooms / Plants / Offices
+  // Printable 1-Page A4 QR Poster (100% Local Vector QR — 0 Network Calls, <40 ms, Infinite DPI!)
   async function downloadQrPosterPdf(cfg) {
-    toast("Generando Cartel QR imprimible A4...");
+    cfg = cfg || {};
+    if (!cfg.returnBytes) toast("Generando Cartel QR vectorial A4...");
     var jsPDF;
     try { jsPDF = await ensureJsPdf(); }
-    catch (e) { toast("No se pudo cargar generador PDF", true); return; }
+    catch (e) { if (!cfg.returnBytes) toast("No se pudo cargar generador PDF", true); return null; }
 
     var doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
     var W = 210, H = 297, M = 18, CW = W - 2 * M;
-    var url = cfg.partUrl;
+    var url = cfg.partUrl || "";
     var title = cfg.title || "Evaluación de Riesgo Psicosocial";
     var orgName = cfg.orgName || "Centro de trabajo";
     var instLbl = cfg.instLabel || "";
@@ -175,19 +385,12 @@
     doc.setFont("helvetica", "normal"); doc.setFontSize(10.5); doc.setTextColor(71, 85, 105);
     doc.text(instLbl, W / 2, 50 + tL.length * 7 + 2, { align: "center" });
 
-    // Fetch QR image via CORS-safe public QR endpoint (graceful fallback if blocked)
+    // Local ISO 18004 pure-vector QR (zero third-party API leak, zero firewall failure)
     var qrY = 76, qrSize = 86;
     doc.setDrawColor(20, 43, 71); doc.setLineWidth(0.7);
     doc.roundedRect((W - qrSize - 10) / 2, qrY - 5, qrSize + 10, qrSize + 10, 4, 4, "S");
     try {
-      var qrResp = await fetch("https://api.qrserver.com/v1/create-qr-code/?size=440x440&margin=10&format=png&data=" + encodeURIComponent(url));
-      if (qrResp.ok) {
-        var blob = await qrResp.blob();
-        var dataUrl = await new Promise(function (res) {
-          var fr = new FileReader(); fr.onload = function () { res(fr.result); }; fr.readAsDataURL(blob);
-        });
-        doc.addImage(dataUrl, "PNG", (W - qrSize) / 2, qrY, qrSize, qrSize);
-      }
+      drawQrVectorToJsPdf(doc, url, (W - qrSize) / 2, qrY, qrSize, [20, 43, 71]);
     } catch (e) {
       doc.setFont("helvetica", "bold"); doc.setFontSize(10); doc.setTextColor(100, 116, 139);
       doc.text("Usa el enlace directo inferior", W / 2, qrY + qrSize / 2, { align: "center" });
@@ -219,8 +422,12 @@
     doc.setDrawColor(226, 232, 240); doc.line(M, H - 16, W - M, H - 16);
     doc.setFontSize(8); doc.setTextColor(100, 116, 139);
     doc.text("BIVEC Open Lab · Plataforma abierta de evaluación psicosocial 0-PII · somosbivec.com", W / 2, H - 10, { align: "center" });
-    doc.save("Cartel_QR_Evaluacion_" + String(cfg.code || "BIVEC").replace(/[^A-Za-z0-9_-]/g, "_") + ".pdf");
+    if (cfg.returnBytes) {
+      return new Uint8Array(doc.output("arraybuffer"));
+    }
+    await savePdfBlob(doc, "Cartel_QR_Evaluacion_" + String(cfg.code || "BIVEC").replace(/[^A-Za-z0-9_-]/g, "_") + ".pdf");
     toast("Cartel QR A4 descargado");
+    return null;
   }
 
   // Executive Vector PDF A4 (honest executive summary; returns Uint8Array when returnBytes=true for .zip bundling!)
@@ -439,12 +646,22 @@
     } else {
       var gSc = isGroup ? res.global.avg.toFixed(1).replace(".", ",") : String(res.total);
       var gBd = isGroup ? res.global.band : res.band;
-      var pedC = (res.subdimensionsD8 || []).filter(function (s) { return s.protocolAlert; }).length;
+      var isEcSup = isGroup && res.n < 5;
+      var subdimsEc = res.subdimensionsD8 || [];
+      var pedCrit = subdimsEc.filter(function (s) { return s.pedvalLevel === "critical" || (s.pedvalLevel == null && s.protocolAlert); }).length;
+      var pedPrev = subdimsEc.filter(function (s) { return s.pedvalLevel === "preventive"; }).length;
+      var pedValTxt = pedCrit > 0 ? (pedCrit + " / 3 Crít.") : (pedPrev > 0 ? (pedPrev + " / 3 Prev.") : "0 / 3");
+      var pedSubTxt = pedCrit > 0 ? "Activar MDT-2025-102" : (pedPrev > 0 ? "3 subdim. · 0% desfav." : "3 subdim. acoso D8");
+      var pedCol = pedCrit > 0 ? "#DC2626" : (pedPrev > 0 ? "#B45309" : "#0F766E");
+
+      if (isEcSup) {
+        addBanner("PROTECCIÓN LOPDP ACTIVA (n = " + res.n + " < 5) · MUESTRA INSUFICIENTE PARA ANONIMATO k >= 5 (SIMULACIÓN / PILOTO): PROHIBIDO SU USO EN AUDITORÍA SUT/LOPDP. Se suprimen áreas y porcentajes individuales para impedir reidentificación (Res. SPDP-SPD-2026-0055-R).", "#FEE2E2", "#991B1B");
+      }
       addKpiStrip([
-        { label: isGroup ? "Evaluados (n)" : "Modalidad", value: isGroup ? String(res.n) : "Individual", sub: "Ecuador MDT-58 (2026)" },
-        { label: "Puntaje Global", value: gSc + " / 232", sub: "Menor puntaje = mayor riesgo", accent: "#0F766E" },
+        { label: isGroup ? "Evaluados (n)" : "Modalidad", value: isGroup ? String(res.n) : "Individual", sub: isEcSup ? "Piloto n < 5 (LOPDP)" : "Ecuador MDT-58 (2026)" },
+        { label: "Puntaje Global", value: gSc + " / 232", sub: "Mayor puntaje = menor riesgo", accent: "#0F766E" },
         { label: "Clasificación MDT", value: gBd.label.toUpperCase(), sub: "Vigencia SUT: 12 meses", accent: gBd.color, valColor: gBd.color },
-        { label: "Alertas PEDVAL", value: pedC + " / 3", sub: pedC > 0 ? "Activar MDT-2025-102" : "Preventivo", accent: pedC > 0 ? "#DC2626" : "#0F766E", valColor: pedC > 0 ? "#DC2626" : "#0F766E" }
+        { label: "Semáforo PEDVAL", value: pedValTxt, sub: pedSubTxt, accent: pedCol, valColor: pedCol }
       ]);
       addHeading("1. Las 8 Dimensiones Oficiales MDT (mayor a menor riesgo)");
       var sDims = (res.dimensions || []).slice().sort(function (a, b) {
@@ -454,15 +671,20 @@
         var val = isGroup ? d.avg : d.score;
         return { label: d.code + ". " + d.name, value: val, max: d.max, color: d.band.color, badge: (isGroup ? val.toFixed(1).replace(".", ",") : val) + "/" + d.max + " · " + d.band.label };
       }));
-      addHeading("2. Dimensión 8 · Subdimensiones y Bloque PEDVAL");
-      addTable(["Subdimensión (D8)", isGroup ? "Prom." : "Pts", "Nivel", "Protocolo PEDVAL"], (res.subdimensionsD8 || []).map(function (sd) {
+      addHeading("2. Dimensión 8 · Subdimensiones y Semáforo PEDVAL (3 niveles)");
+      addTable(["Subdimensión (D8)", isGroup ? "Prom." : "Pts", "Nivel", "Estado PEDVAL (MDT-2025-102)"], subdimsEc.map(function (sd) {
+        var pedCell = sd.pedvalLevel === "critical" || (sd.pedvalLevel == null && sd.protocolAlert)
+          ? { t: "ACTIVAR PEDVAL (Crítica)", fill: "#FEE2E2", color: "#991B1B", bold: true }
+          : (sd.pedvalLevel === "preventive"
+              ? { t: "Alerta Preventiva (0% desfav.)", fill: "#FEF9C3", color: "#854D0E", bold: true }
+              : (sd.pedvalTrigger ? { t: "Seguimiento preventivo", fill: "#DCFCE7", color: "#166534" } : "Vigilancia IPER / SISAT"));
         return [
           sd.name, isGroup ? sd.avg.toFixed(1).replace(".", ",") : (sd.score + "/" + sd.max),
           { t: sd.band.label, fill: sd.band.bg, color: sd.band.color, bold: true },
-          sd.protocolAlert ? { t: "ACTIVAR PEDVAL", fill: "#FEE2E2", color: "#991B1B", bold: true } : "Preventivo"
+          pedCell
         ];
-      }), [72, 22, 36, 50]);
-      if (isGroup && ((res.areas && res.areas.length) || (res.suppressedAreas && res.suppressedAreas.length))) {
+      }), [68, 20, 34, 58]);
+      if (isGroup && !isEcSup && ((res.areas && res.areas.length) || (res.suppressedAreas && res.suppressedAreas.length))) {
         addHeading("3. Resultados por Área para Matriz IPER (LOPDP n >= 5)");
         var aRows = (res.areas || []).map(function (a) {
           return [a.area, String(a.n), a.avg.toFixed(1).replace(".", ","), { t: a.band.label, color: a.band.color, bold: true }, a.pctAlto + " %"];
@@ -470,6 +692,8 @@
           return [s.area, "-", s.note || "Protegido LOPDP (n < 5)", "-", "-"];
         }));
         addTable(["Área / Unidad", "n", "Promedio", "Nivel", "% Alto"], aRows, [62, 16, 40, 36, 26]);
+      } else if (isEcSup) {
+        addParagraph("Sección de áreas IPER suprimida automáticamente conforme a LOPDP y Res. SPDP-SPD-2026-0055-R (muestra global n = " + res.n + " < 5).", { italic: true, size: 8.1, color: "#64748B" });
       }
       var pbM = REP.MDT58_DIM_PLAYBOOK || {};
       var critM = sDims.filter(function (d) { return d.band && (d.band.key === "alto" || d.band.key === "medio"); });
@@ -492,7 +716,7 @@
       return new Uint8Array(doc.output("arraybuffer"));
     }
     var fname = (suite === "nom035" ? (isG1 ? "NOM035_Guia1_ATS_" : "NOM035_Resumen_Ejecutivo_") : "Ecuador_MDT58_Resumen_Ejecutivo_") + String(folio).replace(/[^A-Za-z0-9_-]/g, "_") + ".pdf";
-    doc.save(fname);
+    await savePdfBlob(doc, fname);
     toast("PDF A4 descargado");
     return null;
   }
@@ -565,12 +789,16 @@
           evaluator: st.report_evaluator || wsDef.evaluator || "",
           logo: wsDef.logo || (function(){ try { return localStorage.getItem("bivec:report_logo_dataurl") || ""; } catch(e){ return ""; } })(),
           rfc: "", address: "", activity: "", cedula: "",
-          ruc: "", city: "", psychologist: "", doctor: "", legalRep: "", delegate: "",
+          ruc: "", city: "", ciiu: "", activityRisk: "medio",
+          psychologist: "", psychologistReg: "", doctor: "", doctorReg: "",
+          evaluatorReg: "", legalRep: "", delegate: "", delegateAlternate: "",
+          committeePresident: "", committeeSecretary: "", sutBudget: "",
           totalWorkers: (dExp.exported_n || (dExp.rows || []).length || 1)
         }, locMeta, srvMeta);
         if (!state.orgForm.name) state.orgForm.name = st.institution || wsDef.clinic || "";
         if (!state.orgForm.evaluator) state.orgForm.evaluator = st.report_evaluator || wsDef.evaluator || "";
         render();
+        preloadJsPdf();
       } catch (e) {
         rootEl.innerHTML = '<div class="pp-wrap"><div class="pp-card"><h1 class="pp-h1">Error de conexión</h1><p class="pp-sub">No se pudo conectar con api.somosbivec.com. Intenta recargar.</p><button type="button" class="pp-btn pp-btn-pri" onclick="location.reload()">Reintentar</button></div></div>';
       }
@@ -745,11 +973,13 @@
 
       var bDocx = document.getElementById("ppIndDocx");
       if (bDocx) bDocx.addEventListener("click", function () {
-        if (suite === "nom035" && res.guide === "g1") REP.downloadNom035Guia1Docx({ result: res, org: orgData });
+        if (suite === "nom035" && res.guide === "g1") withBusy(bDocx, "Generando Word...", function () { return REP.downloadNom035Guia1Docx({ result: res, org: orgData }); });
       });
       var bPrt = document.getElementById("ppIndPrint");
       if (bPrt) bPrt.addEventListener("click", function () {
-        generateVectorPdf({ suite: suite, res: res, isGroup: false, isG1: res.guide === "g1", org: orgData, st: st, folio: folio });
+        withBusy(bPrt, "Generando PDF...", function () {
+          return generateVectorPdf({ suite: suite, res: res, isGroup: false, isG1: res.guide === "g1", org: orgData, st: st, folio: folio });
+        });
       });
       var bConInd = document.getElementById("ppIndConsent");
       if (bConInd) bConInd.addEventListener("click", function () {
@@ -924,7 +1154,13 @@
         html += '<div class="pp-card"><h2 class="pp-h2">Desglose por Área (n &ge; 5 + supresión anti-sustracción)</h2><div class="pp-tbl-wrap"><table class="pp-tbl"><thead><tr><th>Área</th><th>n</th><th>Media</th><th>Nivel</th><th>% A/MA</th></tr></thead><tbody>' + areaRows + '</tbody></table></div></div>';
         html += buildAuditToolsCard(true);
       } else {
-        // ECUADOR MDT-58
+        // ECUADOR MDT-58 (v18.1 — Hard LOPDP n < 5 Gate + 4-Card KPI Strip + 3-Level PEDVAL)
+        var isEcSup = grp.n < 5;
+        var nomN = Math.max(grp.n, Number(state.orgForm.totalWorkers) || grp.n);
+        var covPct = Math.min(100, (grp.n / Math.max(1, nomN)) * 100);
+        var ecTier = (global.BivecPsicoReports && global.BivecPsicoReports.resolveEcuadorComplianceTier)
+          ? global.BivecPsicoReports.resolveEcuadorComplianceTier(nomN, state.orgForm.activityRisk)
+          : null;
         var mSegs = [
           { l: "Riesgo Alto", p: grp.global.pctAlto, c: "#dc2626" },
           { l: "Riesgo Medio", p: grp.global.pctMedio, c: "#d97706" },
@@ -936,25 +1172,45 @@
         var visDims = isUnlocked ? sDims : sDims.slice(0, 2);
         var dBars = visDims.map(function (dm) {
           var pct = Math.min(100, Math.round((dm.avg / dm.max) * 100));
-          return '<div class="pp-bar-row"><div class="pp-bar-head"><span>' + dm.code + '. ' + esc(dm.name) + '</span><span>' + dm.avg.toFixed(1).replace(".", ",") + '/' + dm.max + ' · <strong style="color:' + dm.band.color + ';">' + dm.band.label + '</strong> (' + dm.pctAlto + '% Alto)</span></div><div class="pp-bar-track"><div class="pp-bar-fill" style="width:' + pct + '%;background:' + dm.band.color + ';"></div></div></div>';
+          return '<div class="pp-bar-row"><div class="pp-bar-head"><span>' + dm.code + '. ' + esc(dm.name) + '</span><span>' + dm.avg.toFixed(1).replace(".", ",") + '/' + dm.max + ' · <strong style="color:' + dm.band.color + ';">' + dm.band.label + '</strong>' + (isEcSup ? '' : (' (' + dm.pctAlto + '% Alto)')) + '</span></div><div class="pp-bar-track"><div class="pp-bar-fill" style="width:' + pct + '%;background:' + dm.band.color + ';"></div></div></div>';
         }).join("");
-        var pedAlerts = grp.subdimensionsD8.filter(function (s) { return s.protocolAlert; });
+
+        var pedCrit = grp.subdimensionsD8.filter(function (s) { return s.pedvalLevel === "critical" || (s.pedvalLevel == null && s.protocolAlert); });
+        var pedPrev = grp.subdimensionsD8.filter(function (s) { return s.pedvalLevel === "preventive"; });
+        var pedBannerHtml = pedCrit.length
+          ? '<div class="pp-scope-banner conf"><strong>Alertas Críticas Protocolo PEDVAL (' + pedCrit.length + ' / 3 subdim. acoso):</strong> ' + (isUnlocked ? pedCrit.map(function (a) { return esc(a.name) + ' (' + a.band.label + ' · ' + (a.unfavPct != null ? a.unfavPct + '% desfav.' : '') + ')'; }).join(", ") : 'Desbloquea la Carpeta SUT para ver el detalle completo de Dimensión 8.') + '</div>'
+          : (pedPrev.length
+              ? '<div class="pp-scope-banner"><strong>Alerta Preventiva PEDVAL (' + pedPrev.length + ' / 3 subdim. acoso · 0 % respuestas desfavorables):</strong> ' + pedPrev.map(function (a) { return esc(a.name); }).join(", ") + ' se ubica(n) en zona media sin respuestas en desacuerdo (1 o 2). Mantén prevención y difusión sin activar protocolo sancionatorio por falso positivo.</div>'
+              : '');
+        var pilotBannerHtml = isEcSup
+          ? '<div class="pp-scope-banner conf"><strong>Protección LOPDP activa (muestra n = ' + grp.n + ' &lt; 5):</strong> Por debajo de 5 participantes, el sistema suprime automáticamente Anexo 1 (58 reactivos), áreas, sociodemográficos y porcentajes individuales en el Word/Excel para impedir reidentificación (Res. SPDP-SPD-2026-0055-R). Reúne al menos 5 respuestas para emitir un informe auditable.</div>'
+          : '';
+        var pedKpiV = pedCrit.length ? (pedCrit.length + ' / 3 Crít.') : (pedPrev.length ? (pedPrev.length + ' / 3 Prev.') : '0 / 3');
+        var pedKpiC = pedCrit.length ? '#dc2626' : (pedPrev.length ? '#b45309' : '#0f766e');
+        var kpiGridHtml =
+          '<div class="pp-kpi-grid">' +
+            '<div class="pp-kpi-card"><small>Cobertura SUT</small><strong>' + covPct.toFixed(1).replace(".", ",") + ' %</strong><span>' + grp.n + ' de ' + nomN + ' trab. IESS</span></div>' +
+            '<div class="pp-kpi-card" style="border-top-color:#0f766e;"><small>Puntaje MDT-58</small><strong>' + grp.global.avg.toFixed(1).replace(".", ",") + ' / 232</strong><span>' + esc(grp.global.band.label) + (grp.reliability ? (' · α=' + grp.reliability.cronbachAlpha.toFixed(2).replace(".", ",")) : '') + '</span></div>' +
+            '<div class="pp-kpi-card" style="border-top-color:#142b47;"><small>Régimen D.E. 255 / SISAT</small><strong style="font-size:.96rem;">' + esc(ecTier ? ecTier.sisat.category.split(" (")[0] : (nomN < 10 ? "Micro 1-9" : "SUT >= 10")) + '</strong><span>' + esc(ecTier ? (ecTier.participationBody.split(" (")[0] + (ecTier.sutProgramRequired ? " · SUT oblig." : " · Exento PEDVAL")) : "Configura nómina en Ajustes") + '</span></div>' +
+            '<div class="pp-kpi-card" style="border-top-color:' + pedKpiC + ';"><small>Semáforo PEDVAL (D8)</small><strong style="color:' + pedKpiC + ';">' + pedKpiV + '</strong><span>' + (pedCrit.length ? 'Activar MDT-2025-102' : (pedPrev.length ? '0% desfav. · Revisión' : '3 subdim. acoso · OK')) + '</span></div>' +
+          '</div>';
 
         html +=
-          (pedAlerts.length ? '<div class="pp-scope-banner conf"><strong>Alertas Protocolo PEDVAL detectadas (' + pedAlerts.length + '):</strong> ' + (isUnlocked ? pedAlerts.map(function (a) { return a.name + " (" + a.band.label + ")"; }).join(", ") : 'Desbloquea la Carpeta SUT para ver el detalle completo de Dimensión 8.') + '</div>' : '') +
+          pilotBannerHtml +
+          pedBannerHtml +
+          kpiGridHtml +
           '<div class="pp-card">' +
             '<div class="pp-verdict" style="background:' + grp.global.band.bg + ';border-color:' + grp.global.band.color + ';">' +
-              '<div><div style="font-size:.76rem;font-weight:800;color:#475569;">PUNTAJE GLOBAL MDT-58 (58-232 · menor = mayor riesgo)</div><div class="pp-verdict-score">' + grp.global.avg.toFixed(1).replace(".", ",") + (grp.reliability ? (' <span style="font-size:.82rem;font-weight:600;color:#64748b;">· α = ' + grp.reliability.cronbachAlpha.toFixed(2).replace(".", ",") + '</span>') : '') + '</div></div>' +
+              '<div><div style="font-size:.76rem;font-weight:800;color:#475569;">PUNTAJE GLOBAL MDT-58 (58-232 · mayor = menor riesgo)</div><div class="pp-verdict-score">' + grp.global.avg.toFixed(1).replace(".", ",") + (grp.reliability ? (' <span style="font-size:.82rem;font-weight:600;color:#64748b;">· α = ' + grp.reliability.cronbachAlpha.toFixed(2).replace(".", ",") + '</span>') : '') + '</div></div>' +
               '<span class="pp-pill" style="background:' + grp.global.band.color + ';color:#fff;font-size:.86rem;padding:6px 14px;">' + grp.global.band.label + '</span>' +
             '</div>' +
-            '<h2 class="pp-h2">Distribución global del personal (3 niveles MDT)</h2>' +
-            '<div class="pp-dist-bar">' + mBar + '</div><div class="pp-dist-leg">' + mLeg + '</div>' +
+            (isEcSup ? '<p class="pp-sub">Distribución porcentual suprimida mientras n &lt; 5 (LOPDP / k-anonimato).</p>' : ('<h2 class="pp-h2">Distribución global del personal (3 niveles MDT)</h2><div class="pp-dist-bar">' + mBar + '</div><div class="pp-dist-leg">' + mLeg + '</div>')) +
             '<h2 class="pp-h2" style="margin-top:16px;">' + (isUnlocked ? '8 Dimensiones MDT (mayor a menor riesgo)' : 'Top 2 dimensiones críticas (vista preliminar)') + '</h2>' + dBars +
           '</div>';
 
         if (!isUnlocked) return html + lockTeaser;
 
-        if (grp.areaDimMatrix && grp.areaDimMatrix.length) {
+        if (!isEcSup && grp.areaDimMatrix && grp.areaDimMatrix.length) {
           var ecCols = grp.dimensions.map(function (dm) { return '<th style="text-align:center;">' + dm.code + '</th>'; }).join("");
           var ecRows = grp.areaDimMatrix.map(function (row) {
             return '<tr><td><strong>' + esc(row.area) + '</strong> (' + row.n + ')</td>' + row.dimensions.map(function (dc) {
@@ -963,12 +1219,14 @@
           }).join("");
           html += '<div class="pp-card"><h2 class="pp-h2">Mapa de Calor IPER · Área × Dimensión (LOPDP n &ge; 5)</h2><div class="pp-tbl-wrap"><table class="pp-tbl"><thead><tr><th>Área</th>' + ecCols + '</tr></thead><tbody>' + ecRows + '</tbody></table></div></div>';
         }
-        var ecAreaRows = (grp.areas || []).map(function (a) {
-          return '<tr><td><strong>' + esc(a.area) + '</strong></td><td>' + a.n + '</td><td>' + a.avg.toFixed(1).replace(".", ",") + '</td><td><strong style="color:' + a.band.color + ';">' + a.band.label + '</strong></td><td>' + a.pctAlto + ' %</td></tr>';
-        }).concat((grp.suppressedAreas || []).map(function (s) {
-          return '<tr><td>' + esc(s.area) + '</td><td colspan="4" style="font-style:italic;color:#64748b;">' + esc(s.note) + '</td></tr>';
-        })).join("");
-        html += '<div class="pp-card"><h2 class="pp-h2">Desglose por Área (LOPDP n &ge; 5)</h2><div class="pp-tbl-wrap"><table class="pp-tbl"><thead><tr><th>Área</th><th>n</th><th>Media</th><th>Nivel</th><th>% Alto</th></tr></thead><tbody>' + ecAreaRows + '</tbody></table></div></div>';
+        if (!isEcSup) {
+          var ecAreaRows = (grp.areas || []).map(function (a) {
+            return '<tr><td><strong>' + esc(a.area) + '</strong></td><td>' + a.n + '</td><td>' + a.avg.toFixed(1).replace(".", ",") + '</td><td><strong style="color:' + a.band.color + ';">' + a.band.label + '</strong></td><td>' + a.pctAlto + ' %</td></tr>';
+          }).concat((grp.suppressedAreas || []).map(function (s) {
+            return '<tr><td>' + esc(s.area) + '</td><td colspan="4" style="font-style:italic;color:#64748b;">' + esc(s.note) + '</td></tr>';
+          })).join("");
+          html += '<div class="pp-card"><h2 class="pp-h2">Desglose por Área (LOPDP n &ge; 5)</h2><div class="pp-tbl-wrap"><table class="pp-tbl"><thead><tr><th>Área</th><th>n</th><th>Media</th><th>Nivel</th><th>% Alto</th></tr></thead><tbody>' + ecAreaRows + '</tbody></table></div></div>';
+        }
         html += buildAuditToolsCard(false);
       }
       return html;
@@ -1053,14 +1311,24 @@
                 '<div class="pp-field"><label>Plantilla total (N)</label><input id="psN" type="number" min="1" value="' + esc(state.orgForm.totalWorkers || 1) + '" /></div>' +
                 '<div class="pp-field"><label>Nombre del responsable</label><input id="psEval" value="' + esc(state.orgForm.evaluator || "") + '" /></div>' +
                 '<div class="pp-field"><label>Cédula profesional</label><input id="psCed" value="' + esc(state.orgForm.cedula || "") + '" /></div>'
-              : '<div class="pp-field"><label>RUC</label><input id="psRuc" value="' + esc(state.orgForm.ruc || "") + '" /></div>' +
-                '<div class="pp-field"><label>Ciudad / Centro</label><input id="psCity" value="' + esc(state.orgForm.city || "") + '" /></div>' +
-                '<div class="pp-field"><label>Nómina IESS total (para % Cobertura SUT)</label><input id="psN" type="number" min="1" value="' + esc(state.orgForm.totalWorkers || 1) + '" /></div>' +
-                '<div class="pp-field"><label>Psicólogo / Especialista</label><input id="psPsy" value="' + esc(state.orgForm.psychologist || "") + '" /></div>' +
+              : '<div class="pp-field"><label>RUC</label><input id="psRuc" value="' + esc(state.orgForm.ruc || "") + '" placeholder="1790000000001" /></div>' +
+                '<div class="pp-field"><label>Ciudad / Centro</label><input id="psCity" value="' + esc(state.orgForm.city || "") + '" placeholder="Quito / Guayaquil" /></div>' +
+                '<div class="pp-field"><label>Actividad económica / CIIU</label><input id="psCiiu" value="' + esc(state.orgForm.ciiu || "") + '" placeholder="Ej. C1071 · Manufactura" /></div>' +
+                '<div class="pp-field"><label>Nivel de riesgo actividad (SISAT 00004-2026)</label><select id="psRisk"><option value="bajo"' + (state.orgForm.activityRisk === "bajo" ? " selected" : "") + '>Bajo (administrativo / oficina)</option><option value="medio"' + (!state.orgForm.activityRisk || state.orgForm.activityRisk === "medio" ? " selected" : "") + '>Medio (comercio / servicios / logística)</option><option value="alto"' + (state.orgForm.activityRisk === "alto" ? " selected" : "") + '>Alto (industria / construcción / minería)</option></select></div>' +
+                '<div class="pp-field"><label>Nómina IESS total (define D.E. 255 / SUT / SISAT)</label><input id="psN" type="number" min="1" value="' + esc(state.orgForm.totalWorkers || 1) + '" /></div>' +
+                '<div class="pp-field"><label>Presupuesto anual Programa SUT (USD)</label><input id="psBudget" value="' + esc(state.orgForm.sutBudget || "") + '" placeholder="Ej. USD 2.500 asignado" /></div>' +
+                '<div class="pp-field-sec">Profesionales y Firmas Reglamentarias (D.E. 255 / SISAT)</div>' +
+                '<div class="pp-field"><label>Psicólogo / Especialista evaluador</label><input id="psPsy" value="' + esc(state.orgForm.psychologist || "") + '" /></div>' +
+                '<div class="pp-field"><label>Registro SENESCYT (Psicólogo)</label><input id="psPsyReg" value="' + esc(state.orgForm.psychologistReg || "") + '" placeholder="Ej. 1005-2022-XXXX" /></div>' +
                 '<div class="pp-field"><label>Médico Ocupacional (SISAT)</label><input id="psDoc" value="' + esc(state.orgForm.doctor || "") + '" /></div>' +
+                '<div class="pp-field"><label>Registro ACESS / MSP (Médico)</label><input id="psDocReg" value="' + esc(state.orgForm.doctorReg || "") + '" placeholder="Ej. ACESS-XXXX" /></div>' +
                 '<div class="pp-field"><label>Técnico / Monitor SST</label><input id="psEval" value="' + esc(state.orgForm.evaluator || "") + '" /></div>' +
-                '<div class="pp-field"><label>Representante Legal</label><input id="psRep" value="' + esc(state.orgForm.legalRep || "") + '" /></div>' +
-                '<div class="pp-field"><label>Comité Paritario / Delegado</label><input id="psDel" value="' + esc(state.orgForm.delegate || "") + '" /></div>') +
+                '<div class="pp-field"><label>Registro MDT / SENESCYT (SST)</label><input id="psEvalReg" value="' + esc(state.orgForm.evaluatorReg || "") + '" placeholder="Ej. MDT-SST-XXXX" /></div>' +
+                '<div class="pp-field"><label>Representante Legal / Empleador</label><input id="psRep" value="' + esc(state.orgForm.legalRep || "") + '" /></div>' +
+                '<div class="pp-field"><label>Delegado SST Principal (10-49 trab.)</label><input id="psDel" value="' + esc(state.orgForm.delegate || "") + '" /></div>' +
+                '<div class="pp-field"><label>Delegado SST Suplente (10-49 trab.)</label><input id="psDelAlt" value="' + esc(state.orgForm.delegateAlternate || "") + '" /></div>' +
+                '<div class="pp-field"><label>Presidente Comité SST Paritario (50+)</label><input id="psComP" value="' + esc(state.orgForm.committeePresident || "") + '" /></div>' +
+                '<div class="pp-field"><label>Secretario Comité SST Paritario (50+)</label><input id="psComS" value="' + esc(state.orgForm.committeeSecretary || "") + '" /></div>') +
           '</div>' +
           '<label style="display:flex;align-items:center;gap:8px;margin:14px 0;font-size:.84rem;color:#334155;cursor:pointer;">' +
             '<input id="psShowRes" type="checkbox" ' + (st.show_results ? 'checked' : '') + ' /> Permitir autorretroalimentación efímera al participante al terminar (solo visible para él)</label>' +
@@ -1071,31 +1339,41 @@
         '</div>';
       bg.classList.add("open");
 
-      document.getElementById("psSave").addEventListener("click", async function () {
-        var newTitle = document.getElementById("psTitle").value.trim() || st.title;
-        state.areasList = document.getElementById("psAreas").value.split(",").map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 30);
-        state.orgForm.name = document.getElementById("psOrg").value.trim();
-        state.orgForm.evaluator = document.getElementById("psEval").value.trim();
-        state.orgForm.totalWorkers = Number(document.getElementById("psN").value) || state.orgForm.totalWorkers;
-        if (isMx) {
-          state.orgForm.rfc = document.getElementById("psRfc").value.trim();
-          state.orgForm.address = document.getElementById("psAddr").value.trim();
-          state.orgForm.activity = document.getElementById("psAct").value.trim();
-          state.orgForm.cedula = document.getElementById("psCed").value.trim();
-        } else {
-          state.orgForm.ruc = document.getElementById("psRuc").value.trim();
-          state.orgForm.city = document.getElementById("psCity").value.trim();
-          state.orgForm.psychologist = document.getElementById("psPsy").value.trim();
-          state.orgForm.doctor = document.getElementById("psDoc").value.trim();
-          state.orgForm.legalRep = document.getElementById("psRep").value.trim();
-          state.orgForm.delegate = document.getElementById("psDel").value.trim();
-        }
-        var showR = document.getElementById("psShowRes").checked;
-        var cleanOrgMeta = Object.assign({}, state.orgForm);
-        delete cleanOrgMeta.logo;
-        saveLocalMeta(cleanOrgMeta);
-        try {
-          await fetch(API + "/api/studies/" + encodeURIComponent(st.code), {
+      var psSaveBtn = document.getElementById("psSave");
+      psSaveBtn.addEventListener("click", function () {
+        withBusy(psSaveBtn, "Guardando...", async function () {
+          var newTitle = document.getElementById("psTitle").value.trim() || st.title;
+          state.areasList = document.getElementById("psAreas").value.split(",").map(function (s) { return s.trim(); }).filter(Boolean).slice(0, 30);
+          state.orgForm.name = document.getElementById("psOrg").value.trim();
+          state.orgForm.evaluator = document.getElementById("psEval").value.trim();
+          state.orgForm.totalWorkers = Math.max(1, Number(document.getElementById("psN").value) || state.orgForm.totalWorkers || 1);
+          if (isMx) {
+            state.orgForm.rfc = document.getElementById("psRfc").value.trim();
+            state.orgForm.address = document.getElementById("psAddr").value.trim();
+            state.orgForm.activity = document.getElementById("psAct").value.trim();
+            state.orgForm.cedula = document.getElementById("psCed").value.trim();
+          } else {
+            state.orgForm.ruc = document.getElementById("psRuc").value.trim();
+            state.orgForm.city = document.getElementById("psCity").value.trim();
+            state.orgForm.ciiu = document.getElementById("psCiiu").value.trim();
+            state.orgForm.activityRisk = document.getElementById("psRisk").value || "medio";
+            state.orgForm.sutBudget = document.getElementById("psBudget").value.trim();
+            state.orgForm.psychologist = document.getElementById("psPsy").value.trim();
+            state.orgForm.psychologistReg = document.getElementById("psPsyReg").value.trim();
+            state.orgForm.doctor = document.getElementById("psDoc").value.trim();
+            state.orgForm.doctorReg = document.getElementById("psDocReg").value.trim();
+            state.orgForm.evaluatorReg = document.getElementById("psEvalReg").value.trim();
+            state.orgForm.legalRep = document.getElementById("psRep").value.trim();
+            state.orgForm.delegate = document.getElementById("psDel").value.trim();
+            state.orgForm.delegateAlternate = document.getElementById("psDelAlt").value.trim();
+            state.orgForm.committeePresident = document.getElementById("psComP").value.trim();
+            state.orgForm.committeeSecretary = document.getElementById("psComS").value.trim();
+          }
+          var showR = document.getElementById("psShowRes").checked;
+          var cleanOrgMeta = Object.assign({}, state.orgForm);
+          delete cleanOrgMeta.logo;
+          saveLocalMeta(cleanOrgMeta);
+          var r = await fetch(API + "/api/studies/" + encodeURIComponent(st.code), {
             method: "PATCH",
             headers: Object.assign({ "Content-Type": "application/json" }, authHeaders()),
             body: JSON.stringify({
@@ -1103,11 +1381,15 @@
               show_results: showR, areas_list: state.areasList, org_meta: cleanOrgMeta
             })
           });
+          var j = await r.json().catch(function () { return {}; });
+          if (!r.ok || j.ok === false) {
+            throw new Error(j.error || "El servidor rechazó los ajustes (HTTP " + r.status + ")");
+          }
           st.title = newTitle; st.institution = state.orgForm.name; st.report_evaluator = state.orgForm.evaluator; st.show_results = showR;
           bg.classList.remove("open");
-          toast("Ajustes y áreas guardados permanentemente");
+          toast("Ajustes, registros y áreas guardados");
           render();
-        } catch (e) { toast("Error al guardar ajustes en el servidor", true); }
+        });
       });
 
       document.getElementById("psDelStudy").addEventListener("click", async function () {
@@ -1146,11 +1428,22 @@
     function wireGroupHandlers(st, urls, grp, items, isG1, isUnlocked, audit) {
       var REP = global.BivecPsicoReports;
       var bc = state.summary.billing_context || {};
+      var rowTs = items.map(function (x) { return Number(x.raw && x.raw.created_at); }).filter(function (v) { return isFinite(v) && v > 0; }).sort(function (a, b) { return a - b; });
+      var firstRawTs = audit.first_response_ts || audit.first_consent_ts || (rowTs.length ? rowTs[0] : st.created_at);
+      var lastRawTs = audit.last_response_ts || audit.last_consent_ts || (rowTs.length ? rowTs[rowTs.length - 1] : firstRawTs);
+      var sealStr = audit.verify_seal || "";
       var auditObj = {
-        studyCode: st.code, verifySeal: audit.verify_seal || "",
-        totalN: audit.total_n || items.length, validN: audit.valid_n || items.length,
-        verifyUrl: "https://somosbivec.com/v/?c=" + encodeURIComponent(st.code)
+        studyCode: st.code,
+        verifySeal: sealStr,
+        totalN: (audit.total_n != null) ? audit.total_n : items.length,
+        validN: (audit.valid_n != null) ? audit.valid_n : items.length,
+        firstUtc: fmtUtc(firstRawTs),
+        lastUtc: fmtUtc(lastRawTs),
+        verifyUrl: "https://somosbivec.com/v/?c=" + encodeURIComponent(st.code) + (sealStr ? ("&s=" + encodeURIComponent(sealStr)) : "")
       };
+      var effectiveOrg = Object.assign({}, state.orgForm, {
+        totalWorkers: Math.max(items.length, Number(state.orgForm.totalWorkers) || items.length)
+      });
 
       function openPaywall() {
         if (global.BivecPaywall && global.BivecPaywall.open) {
@@ -1171,7 +1464,9 @@
       ["ppQrPoster", "ppQrPoster2"].forEach(function (id) {
         var el = document.getElementById(id);
         if (el) el.addEventListener("click", function () {
-          downloadQrPosterPdf({ partUrl: urls.partUrl, title: st.title, orgName: state.orgForm.name || st.institution, instLabel: urls.label, code: st.code });
+          withBusy(el, "Generando QR...", function () {
+            return downloadQrPosterPdf({ partUrl: urls.partUrl, title: st.title, orgName: effectiveOrg.name || st.institution, instLabel: urls.label, code: st.code });
+          });
         });
       });
 
@@ -1218,40 +1513,55 @@
       var rawRowsMdt = suite === "mdt58" ? items.map(function (x) { return { area: x.area, responses: x.decoded.responses, total: x.scored.total, bandLabel: x.scored.band.label }; }) : [];
 
       var bZip = document.getElementById("ppGrpZip");
-      if (bZip) bZip.addEventListener("click", async function () {
+      if (bZip) bZip.addEventListener("click", function () {
         if (!isUnlocked) { openPaywall(); return; }
-        toast("Empaquetando Carpeta Oficial (.zip)...");
-        var pdfBytes = await generateVectorPdf({ suite: suite, res: grp, isGroup: true, isG1: false, org: state.orgForm, st: st, folio: st.code, returnBytes: true }).catch(function () { return null; });
-        if (suite === "nom035") REP.downloadNom035ZipBundle({ result: grp, org: state.orgForm, audit: auditObj, rawRows: rawRowsNom, pdfBytes: pdfBytes });
-        else REP.downloadMdt58ZipBundle({ result: grp, org: state.orgForm, audit: auditObj, rawRows: rawRowsMdt, pdfBytes: pdfBytes });
-        toast("Carpeta completa (.zip) descargada");
+        withBusy(bZip, "Empaquetando .zip...", async function () {
+          toast("Empaquetando Carpeta Oficial (.zip)...");
+          var pdfBytes = await generateVectorPdf({ suite: suite, res: grp, isGroup: true, isG1: false, org: effectiveOrg, st: st, folio: st.code, returnBytes: true }).catch(function () { return null; });
+          var qrPdfBytes = await downloadQrPosterPdf({ partUrl: urls.partUrl, title: st.title, orgName: effectiveOrg.name || st.institution, instLabel: urls.label, code: st.code, returnBytes: true }).catch(function () { return null; });
+          if (suite === "nom035") await REP.downloadNom035ZipBundle({ result: grp, org: effectiveOrg, audit: auditObj, rawRows: rawRowsNom, pdfBytes: pdfBytes, qrPdfBytes: qrPdfBytes });
+          else await REP.downloadMdt58ZipBundle({ result: grp, org: effectiveOrg, audit: auditObj, rawRows: rawRowsMdt, pdfBytes: pdfBytes, qrPdfBytes: qrPdfBytes });
+          toast("Carpeta completa (.zip) descargada");
+        });
       });
       var bG1Grp = document.getElementById("ppG1GrpDocx");
-      if (bG1Grp) bG1Grp.addEventListener("click", function () { REP.downloadNom035Guia1GroupDocx({ result: grp, org: state.orgForm, audit: auditObj }); });
+      if (bG1Grp) bG1Grp.addEventListener("click", function () {
+        withBusy(bG1Grp, "Generando Word...", function () { return REP.downloadNom035Guia1GroupDocx({ result: grp, org: effectiveOrg, audit: auditObj }); });
+      });
       var bDocx = document.getElementById("ppGrpDocx");
       if (bDocx) bDocx.addEventListener("click", function () {
         if (!isUnlocked) { openPaywall(); return; }
-        if (suite === "nom035") REP.downloadNom035Docx({ result: grp, org: state.orgForm, audit: auditObj });
-        else REP.downloadMdt58TecnicoDocx({ result: grp, org: state.orgForm, audit: auditObj });
+        withBusy(bDocx, "Generando Word...", function () {
+          return suite === "nom035"
+            ? REP.downloadNom035Docx({ result: grp, org: effectiveOrg, audit: auditObj })
+            : REP.downloadMdt58TecnicoDocx({ result: grp, org: effectiveOrg, audit: auditObj });
+        });
       });
       var bPlan = document.getElementById("ppGrpPlan");
       if (bPlan) bPlan.addEventListener("click", function () {
         if (!isUnlocked) { openPaywall(); return; }
-        REP.downloadMdt58PlanSutDocx({ result: grp, org: state.orgForm });
+        withBusy(bPlan, "Generando Anexo...", function () { return REP.downloadMdt58PlanSutDocx({ result: grp, org: effectiveOrg }); });
       });
       var bXlsx = document.getElementById("ppGrpXlsx");
       if (bXlsx) bXlsx.addEventListener("click", function () {
         if (!isUnlocked) { openPaywall(); return; }
-        if (suite === "nom035") REP.downloadNom035Xlsx({ result: grp, rawRows: rawRowsNom });
-        else REP.downloadMdt58Xlsx({ result: grp, rawRows: rawRowsMdt });
+        withBusy(bXlsx, "Generando Excel...", function () {
+          return suite === "nom035"
+            ? REP.downloadNom035Xlsx({ result: grp, org: effectiveOrg, rawRows: rawRowsNom })
+            : REP.downloadMdt58Xlsx({ result: grp, org: effectiveOrg, rawRows: rawRowsMdt });
+        });
       });
       var bPrt = document.getElementById("ppGrpPrint");
       if (bPrt) bPrt.addEventListener("click", function () {
         if (!isUnlocked && !isG1) { openPaywall(); return; }
-        generateVectorPdf({ suite: suite, res: grp, isGroup: true, isG1: isG1, org: state.orgForm, st: st, folio: st.code });
+        withBusy(bPrt, "Generando PDF...", function () {
+          return generateVectorPdf({ suite: suite, res: grp, isGroup: true, isG1: isG1, org: effectiveOrg, st: st, folio: st.code });
+        });
       });
       var bPol = document.getElementById("ppBtnPol");
-      if (bPol) bPol.addEventListener("click", function () { REP.downloadNom035PoliticaDocx({ org: state.orgForm }); });
+      if (bPol) bPol.addEventListener("click", function () {
+        withBusy(bPol, "Generando Política...", function () { return REP.downloadNom035PoliticaDocx({ org: effectiveOrg }); });
+      });
       var bCon = document.getElementById("ppBtnConsent");
       if (bCon) bCon.addEventListener("click", function () {
         if (global.BivecConsent && global.BivecConsent.openAnexoModal) {
@@ -1280,6 +1590,7 @@
     mount: mount,
     generateVectorPdf: generateVectorPdf,
     downloadParticipantReceiptPdf: downloadParticipantReceiptPdf,
-    downloadQrPosterPdf: downloadQrPosterPdf
+    downloadQrPosterPdf: downloadQrPosterPdf,
+    buildLocalQrMatrix: buildLocalQrMatrix
   };
 })(typeof window !== "undefined" ? window : this);
