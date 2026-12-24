@@ -233,7 +233,9 @@
       var folio = fromGroup ? (st.code + " · #" + (item.idx + 1)) : st.code;
       var localName = (global.BivecLocalRoster && item.raw.participant_code) ? global.BivecLocalRoster.getName(item.raw.participant_code) : "";
       var orgData = Object.assign({}, state.orgForm, { folio: folio, workerName: localName || (fromGroup ? "" : (st.title || "").replace(/^Evaluación\s+/i, "")) });
-      var html = '<div class="pp-wrap">' + renderTopBar("/app/", fromGroup ? "← Volver al panel grupal" : "← Mis evaluaciones", fromGroup);
+      var html = '<div class="pp-wrap">'
+        + '<div class="pp-print-mast"><div><strong style="font-size:1.05rem;color:#142b47;letter-spacing:.04em;">BIVEC | OPEN LAB</strong><div style="font-size:.75rem;color:#475569;">Informe Técnico Oficial · Arquitectura 0-PII</div></div><div style="text-align:right;font-size:.75rem;color:#475569;">Folio: <strong>' + esc(folio) + '</strong><br>' + fmtDate(item.raw.created_at) + '</div></div>'
+        + renderTopBar("/app/", fromGroup ? "← Volver al panel grupal" : "← Mis evaluaciones", fromGroup);
 
       if (suite === "nom035" && res.guide === "g1") {
         // === NOM-035 GUÍA I (ATS) FULL EDITORIAL CLINICAL SCREENING & REFERRAL REPORT ===
@@ -277,6 +279,12 @@
               '<div><div style="font-size:.76rem;font-weight:800;color:' + vCol + ';letter-spacing:.04em;">DICTAMEN DE TAMIZAJE OFICIAL DOF · NUMERAL 5.5</div>' +
               '<div style="font-size:1.25rem;font-weight:800;color:#0f172a;margin-top:4px;">' + (isPos ? 'REQUIERE VALORACIÓN CLÍNICA INSTITUCIONAL' : 'NO REQUIERE VALORACIÓN CLÍNICA') + '</div></div>' +
             '</div>' +
+            '<div class="pp-kpi-grid">' +
+              '<div class="pp-kpi-card"><small>Folio</small><strong>' + esc(folio) + '</strong><span>' + fmtDate(item.raw.created_at) + '</span></div>' +
+              '<div class="pp-kpi-card" style="border-top-color:' + (res.sections.I >= 1 ? '#dc2626' : '#0f766e') + ';"><small>Exposición Secc. I</small><strong>' + res.sections.I + ' / 6</strong><span>' + (res.sections.I >= 1 ? 'Activa Secc. II–IV' : 'Sin exposición') + '</span></div>' +
+              '<div class="pp-kpi-card" style="border-top-color:' + (isPos ? '#dc2626' : '#0f766e') + ';"><small>Umbrales superados</small><strong style="color:' + (isPos ? '#dc2626' : '#0f766e') + ';">' + ((res.triggers && res.triggers.length) || 0) + '</strong><span>II≥1 · III≥3 · IV≥2</span></div>' +
+              '<div class="pp-kpi-card" style="border-top-color:' + vCol + ';"><small>Acción Num. 5.5</small><strong style="font-size:1.02rem;color:' + vCol + ';">' + (isPos ? 'CANALIZAR' : 'PREVENTIVO') + '</strong><span>' + (isPos ? 'IMSS/ISSSTE/Médico' : 'Sin canalización') + '</span></div>' +
+            '</div>' +
             '<p style="font-size:.9rem;color:#334155;margin:0 0 16px;">' + esc(res.summary) + '</p>' +
             '<h2 class="pp-h2">1. Cuadro de Umbrales Clínicos por Sección (línea roja = corte oficial DOF)</h2>' + secBars +
           '</div>' +
@@ -305,6 +313,21 @@
             res.topItems.map(function (t) { return '<tr><td>' + t.n + '</td><td>' + esc(t.text) + '</td><td>' + esc(t.domain) + '</td><td><strong>' + t.points + '/4</strong></td></tr>'; }).join("") +
             '</tbody></table></div></div>' : '';
 
+        var pbNom = (REP && REP.NOM035_DOMAIN_PLAYBOOK) || {};
+        var critNom = sortedDoms.filter(function (d) { return d.level === "alto" || d.level === "muy_alto" || d.level === "medio"; });
+        var planNomHtml = '<div class="pp-card"><h2 class="pp-h2">Diagnóstico y Plan de Intervención Específico por Dominio (Numerales 8.4 y 8.5)</h2><div class="pp-pb-list">'
+          + (critNom.length ? critNom : sortedDoms.slice(0, 3)).map(function (d) {
+              var p = pbNom[d.name] || {};
+              return '<div class="pp-pb-item" style="border-left-color:' + d.color + ';"><h3><span>' + esc(d.name) + '</span><span class="pp-pill" style="background:' + d.bg + ';color:' + d.textColor + ';">' + d.levelLabel + '</span></h3>'
+                + (p.interp ? '<p><strong>Lectura técnica:</strong> ' + esc(p.interp) + '</p>' : '')
+                + (p.n1 ? '<p><strong>1er Nivel (Organizacional):</strong> ' + esc(p.n1) + '</p>' : '')
+                + ((d.level === "alto" || d.level === "muy_alto") && p.n2 ? '<p><strong>2do Nivel (Grupal/Mandos):</strong> ' + esc(p.n2) + '</p>' : '')
+                + (d.level === "muy_alto" && p.n3 ? '<p><strong>3er Nivel (Clínico/Individual):</strong> ' + esc(p.n3) + '</p>' : '')
+                + (p.evid ? '<p style="font-size:.77rem;color:#64748b;"><strong>Evidencia PEC Cap. 10:</strong> ' + esc(p.evid) + '</p>' : '')
+                + '</div>';
+            }).join("")
+          + '</div></div>';
+
         html +=
           '<div class="pp-scope-banner"><strong>Alcance legal (NOM-035-STPS-2018):</strong> Reporte individual confidencial para autoevaluación o seguimiento clínico (3er Nivel, Num. 5.6/8.5). <strong>No sustituye</strong> el Informe de Resultados colectivo del centro de trabajo (Numeral 7.7).</div>' +
           '<div class="pp-card">' +
@@ -327,7 +350,7 @@
             '<h2 class="pp-h2">Perfil por Dominio (ordenado de mayor a menor riesgo)</h2>' + domBars +
           '</div>' +
           '<div class="pp-card"><h2 class="pp-h2">Resumen por Categoría</h2><div class="pp-tbl-wrap"><table class="pp-tbl"><thead><tr><th>Categoría</th><th>Puntaje</th><th>Nivel</th></tr></thead><tbody>' + catRows + '</tbody></table></div></div>' +
-          topHtml;
+          topHtml + planNomHtml;
       } else {
         // === ECUADOR MDT-58 INDIVIDUAL EDITORIAL REPORT ===
         var sortedDims = res.dimensions.slice().sort(function (a, b) { return (a.score / a.max) - (b.score / b.max); });
@@ -344,6 +367,21 @@
           ? '<div class="pp-card"><h2 class="pp-h2">Top Reactivos de Mayor Riesgo (puntajes más bajos 1–2)</h2><div class="pp-tbl-wrap"><table class="pp-tbl"><thead><tr><th>#</th><th>Reactivo oficial MDT-58</th><th>Dimensión</th><th>Pts</th></tr></thead><tbody>' +
             res.topItems.map(function (t) { return '<tr><td>' + t.n + '</td><td>' + esc(t.text) + '</td><td>' + esc(t.dimName) + '</td><td><strong style="color:#b91c1c;">' + t.score + '/4</strong></td></tr>'; }).join("") +
             '</tbody></table></div></div>' : '';
+
+        var pbMdt = (REP && REP.MDT58_DIM_PLAYBOOK) || {};
+        var critM = sortedDims.filter(function (d) { return d.band.key === "alto" || d.band.key === "medio"; });
+        var planMdtHtml = '<div class="pp-card"><h2 class="pp-h2">Diagnóstico IPER (D.E. 255) y Acciones en 3 Niveles (Anexo 3 SUT 2026)</h2><div class="pp-pb-list">'
+          + (critM.length ? critM : sortedDims.slice(0, 3)).map(function (d) {
+              var p = pbMdt[d.code] || {};
+              return '<div class="pp-pb-item" style="border-left-color:' + d.band.color + ';"><h3><span>' + d.code + '. ' + esc(d.name) + '</span><span class="pp-pill" style="background:' + d.band.bg + ';color:' + d.band.color + ';">' + d.band.label + '</span></h3>'
+                + (p.iper ? '<p><strong>Lectura Matriz IPER:</strong> ' + esc(p.iper) + '</p>' : '')
+                + (p.p1 ? '<p><strong>Prevención Primaria:</strong> ' + esc(p.p1) + '</p>' : '')
+                + (p.p2 ? '<p><strong>Prevención Secundaria:</strong> ' + esc(p.p2) + '</p>' : '')
+                + (d.band.key === "alto" && p.p3 ? '<p><strong>Prevención Terciaria (SISAT/PEDVAL):</strong> ' + esc(p.p3) + '</p>' : '')
+                + (p.evid ? '<p style="font-size:.77rem;color:#64748b;"><strong>Evidencia SUT:</strong> ' + esc(p.evid) + '</p>' : '')
+                + '</div>';
+            }).join("")
+          + '</div></div>';
 
         html +=
           '<div class="pp-scope-banner"><strong>Alcance legal (Ecuador 2026 · LOPDP / SISAT MSP 00004-2026):</strong> Evaluación individual confidencial para vigilancia ocupacional o autoevaluación. Para el registro anual en el <strong>SUT</strong> se requiere el diagnóstico colectivo y anónimo de la empresa.</div>' +
@@ -368,7 +406,7 @@
             '<h2 class="pp-h2">8 Dimensiones MDT (ordenadas de mayor a menor riesgo)</h2>' + dimBars +
           '</div>' +
           '<div class="pp-card"><h2 class="pp-h2">Desglose Dimensión 8 · Subdimensiones y Alertas PEDVAL</h2><div class="pp-tbl-wrap"><table class="pp-tbl"><thead><tr><th>Subdimensión</th><th>Pts</th><th>Nivel</th><th>MDT-2025-102</th></tr></thead><tbody>' + subRows + '</tbody></table></div></div>' +
-          topMdt;
+          topMdt + planMdtHtml;
       }
 
       html += '</div>';
@@ -524,6 +562,20 @@
           return '<tr><td>' + it.n + '</td><td>' + esc(it.text) + '</td><td>' + esc(it.domain) + '</td><td><strong>' + it.meanPts.toFixed(1).replace(".", ",") + '</strong> (' + it.unfavPct + '%)</td></tr>';
         }).join("");
 
+        var pbNomG = (global.BivecPsicoReports && global.BivecPsicoReports.NOM035_DOMAIN_PLAYBOOK) || {};
+        var critNomG = sortedDoms.filter(function (dm) { return dm.level === "alto" || dm.level === "muy_alto" || dm.level === "medio"; });
+        var planNomGrp = '<div class="pp-card"><h2 class="pp-h2">Plan de Intervención Prioritario (Numerales 8.4 y 8.5 · Incluido editable en Word)</h2><div class="pp-pb-list">'
+          + (critNomG.length ? critNomG : sortedDoms.slice(0, 3)).map(function (dm) {
+              var p = pbNomG[dm.name] || {};
+              return '<div class="pp-pb-item" style="border-left-color:' + dm.color + ';"><h3><span>' + esc(dm.name) + '</span><span class="pp-pill" style="background:' + dm.bg + ';color:' + dm.textColor + ';">' + dm.levelLabel + ' (' + dm.highRiskPct + '% A/MA)</span></h3>'
+                + (p.interp ? '<p>' + esc(p.interp) + '</p>' : '')
+                + (p.n1 ? '<p><strong>1ro:</strong> ' + esc(p.n1) + '</p>' : '')
+                + ((dm.level === "alto" || dm.level === "muy_alto") && p.n2 ? '<p><strong>2do:</strong> ' + esc(p.n2) + '</p>' : '')
+                + (p.evid ? '<p style="font-size:.77rem;color:#64748b;"><strong>Evidencia PEC:</strong> ' + esc(p.evid) + '</p>' : '')
+                + '</div>';
+            }).join("")
+          + '</div></div>';
+
         html +=
           '<div class="pp-card">' +
             '<div class="pp-verdict" style="background:' + grp.bg + ';border-color:' + grp.color + ';">' +
@@ -535,7 +587,8 @@
             '<h2 class="pp-h2" style="margin-top:16px;">Dominios priorizados (mayor a menor riesgo)</h2>' + domBars +
           '</div>' +
           '<div class="pp-card"><h2 class="pp-h2">Desglose por Área (n &ge; 5 + supresión anti-sustracción)</h2><div class="pp-tbl-wrap"><table class="pp-tbl"><thead><tr><th>Área</th><th>n</th><th>C_final</th><th>Nivel</th><th>% Alto/Muy alto</th></tr></thead><tbody>' + areaRows + '</tbody></table></div></div>' +
-          '<div class="pp-card"><h2 class="pp-h2">Top 8 Reactivos Críticos del Centro (agregado 0-PII)</h2><div class="pp-tbl-wrap"><table class="pp-tbl"><thead><tr><th>#</th><th>Reactivo oficial</th><th>Dominio</th><th>Prom. (% Alto)</th></tr></thead><tbody>' + topRows + '</tbody></table></div></div>';
+          '<div class="pp-card"><h2 class="pp-h2">Top 8 Reactivos Críticos del Centro (agregado 0-PII)</h2><div class="pp-tbl-wrap"><table class="pp-tbl"><thead><tr><th>#</th><th>Reactivo oficial</th><th>Dominio</th><th>Prom. (% Alto)</th></tr></thead><tbody>' + topRows + '</tbody></table></div></div>' +
+          planNomGrp;
       } else {
         // MDT-58 Group Summary
         var g = grp.global;
@@ -570,6 +623,21 @@
           return '<tr><td>' + it.n + '</td><td>' + esc(it.text) + '</td><td>' + esc(it.dimName) + '</td><td><strong>' + it.meanScore.toFixed(1).replace(".", ",") + '</strong> (' + it.unfavPct + '% desfav.)</td></tr>';
         }).join("");
 
+        var pbMdtG = (global.BivecPsicoReports && global.BivecPsicoReports.MDT58_DIM_PLAYBOOK) || {};
+        var critMG = sortedDims.filter(function (dm) { return dm.band.key === "alto" || dm.band.key === "medio"; });
+        var planMdtGrp = '<div class="pp-card"><h2 class="pp-h2">Plan de Acción Matriz IPER y SUT 3 Niveles (Incluido editable en Word)</h2><div class="pp-pb-list">'
+          + (critMG.length ? critMG : sortedDims.slice(0, 3)).map(function (dm) {
+              var p = pbMdtG[dm.code] || {};
+              return '<div class="pp-pb-item" style="border-left-color:' + dm.band.color + ';"><h3><span>' + dm.code + '. ' + esc(dm.name) + '</span><span class="pp-pill" style="background:' + dm.band.bg + ';color:' + dm.band.color + ';">' + dm.band.label + ' (' + dm.pctAlto + '% Alto)</span></h3>'
+                + (p.iper ? '<p>' + esc(p.iper) + '</p>' : '')
+                + (p.p1 ? '<p><strong>1ª Primaria:</strong> ' + esc(p.p1) + '</p>' : '')
+                + (p.p2 ? '<p><strong>2ª Secundaria:</strong> ' + esc(p.p2) + '</p>' : '')
+                + (dm.band.key === "alto" && p.p3 ? '<p><strong>3ª Terciaria (SISAT):</strong> ' + esc(p.p3) + '</p>' : '')
+                + (p.evid ? '<p style="font-size:.77rem;color:#64748b;"><strong>Evidencia SUT:</strong> ' + esc(p.evid) + '</p>' : '')
+                + '</div>';
+            }).join("")
+          + '</div></div>';
+
         html += pedBanner +
           '<div class="pp-card">' +
             '<div class="pp-verdict" style="background:' + g.band.bg + ';border-color:' + g.band.color + ';">' +
@@ -581,7 +649,8 @@
             '<h2 class="pp-h2" style="margin-top:16px;">8 Dimensiones prioritarias (para Matriz IPER · D.E. 255)</h2>' + dimBars +
           '</div>' +
           '<div class="pp-card"><h2 class="pp-h2">Desglose por Área (LOPDP n &ge; 5 + supresión anti-sustracción)</h2><div class="pp-tbl-wrap"><table class="pp-tbl"><thead><tr><th>Área</th><th>n</th><th>Promedio</th><th>Nivel</th><th>% Alto</th></tr></thead><tbody>' + areaRowsM + '</tbody></table></div></div>' +
-          '<div class="pp-card"><h2 class="pp-h2">Top 8 Reactivos de Mayor Riesgo (agregado 0-PII)</h2><div class="pp-tbl-wrap"><table class="pp-tbl"><thead><tr><th>#</th><th>Reactivo MDT-58</th><th>Dimensión</th><th>Prom. (% Desfav.)</th></tr></thead><tbody>' + topRowsM + '</tbody></table></div></div>';
+          '<div class="pp-card"><h2 class="pp-h2">Top 8 Reactivos de Mayor Riesgo (agregado 0-PII)</h2><div class="pp-tbl-wrap"><table class="pp-tbl"><thead><tr><th>#</th><th>Reactivo MDT-58</th><th>Dimensión</th><th>Prom. (% Desfav.)</th></tr></thead><tbody>' + topRowsM + '</tbody></table></div></div>' +
+          planMdtGrp;
       }
 
       // Compliance & Verification tools strip (matches Big Five / Burnout exact row!)

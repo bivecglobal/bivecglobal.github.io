@@ -8,8 +8,8 @@
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://api.somosbivec.com" crossorigin>
-  <script src="../shared/bivec-paywall.js?v=20261224v172" defer></script>
-  <script src="../shared/bivec-consent-legal.js?v=20261224v172"></script>
+  <script src="../shared/bivec-paywall.js?v=20261224v173" defer></script>
+  <script src="../shared/bivec-consent-legal.js?v=20261224v173"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
@@ -174,11 +174,18 @@
     .desk-portal-link:hover { border-color:var(--accent); color:var(--accent); }
     .skel { background:linear-gradient(90deg, #f1f5f9 25%, #e6edf5 50%, #f1f5f9 75%); background-size:200% 100%; animation:bivecSkel 1.25s ease-in-out infinite; border-radius:8px; }
     @keyframes bivecSkel { 0% { background-position:200% 0; } 100% { background-position:-200% 0; } }
-    .adv-disc { margin:0.1rem 0 0.75rem; border:1px solid var(--line); border-radius:8px; background:var(--bg); padding:0.52rem 0.75rem; font-size:0.8rem; color:var(--muted); }
-    .adv-disc summary { cursor:pointer; font-weight:600; color:#475569; list-style:none; display:flex; align-items:center; justify-content:space-between; }
+    .adv-disc { margin:0.1rem 0 0.75rem; border:1px solid var(--line); border-radius:8px; background:var(--bg); padding:0.52rem 0.75rem; font-size:0.8rem; color:var(--muted); overflow:hidden; }
+    .adv-disc summary { cursor:pointer; font-weight:600; color:#475569; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:0.5rem; }
     .adv-disc summary::-webkit-details-marker { display:none; }
-    .adv-disc summary::after { content:"▸"; font-size:0.78rem; color:#64748b; transition:transform 0.15s; }
+    .adv-disc summary::after { content:"▸"; font-size:0.78rem; color:#64748b; transition:transform 0.15s; flex-shrink:0; }
     .adv-disc[open] summary::after { transform:rotate(90deg); }
+    .ev-comb-row { display:flex !important; align-items:center; justify-content:space-between; gap:0.55rem; flex-wrap:wrap; width:100%; padding:0.62rem 0.78rem; border:1px dashed #CBD5E1; border-radius:9px; background:#F8FAFC; cursor:pointer; font-size:0.82rem; color:var(--ink); }
+    .ev-comb-left { display:inline-flex; align-items:center; gap:0.5rem; min-width:0; flex:1 1 180px; }
+    .ev-comb-left input[type="checkbox"] { margin:0; width:17px !important; height:17px !important; flex-shrink:0; accent-color:var(--accent); }
+    .ev-ethics-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:0.5rem; width:100%; }
+    .ev-ethics-grid input { width:100%; min-width:0; height:38px; padding:0 0.72rem; border:1px solid #cbd5e1; border-radius:8px; font:inherit; font-size:0.82rem; background:#fff; color:var(--ink); box-sizing:border-box; }
+    .ev-ethics-grid input:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(20,43,71,0.1); }
+    @media (max-width: 560px) { .ev-ethics-grid { grid-template-columns:minmax(0, 1fr); } .ev-ethics-grid input { font-size:16px !important; height:42px; } }
     .ready-check { width:44px; height:44px; border-radius:50%; background:#ecfdf5; color:var(--ok); display:inline-flex; align-items:center; justify-content:center; margin-bottom:0.65rem; }
 
     /* APP WORKSPACE SHELL */
@@ -681,18 +688,18 @@
             <button type="button" class="seg-opt" data-v="general" onclick="pickSeg('evPurposeGrid','evPurpose',this)">Otro</button>
           </div>
         </div>
-        <p style="margin:0 0 0.6rem;font-size:0.77rem;color:var(--muted);line-height:1.45;">Gratis: 1 a 200 personas · <button type="button" onclick="openAppPaywall('pre_create_cap')" style="border:none;background:none;padding:0;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;">¿Hasta 500 o 2.000?</button></p>
+        <p id="evGrpCapNote" style="margin:0 0 0.65rem;font-size:0.78rem;color:var(--muted);line-height:1.45;">Gratis: 1 a 200 personas · <button type="button" onclick="openAppPaywall('pre_create_cap')" style="border:none;background:none;padding:0;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;">¿Hasta 500 o 2.000?</button></p>
       </div>
       <details id="evAdvOpts" class="adv-disc" style="margin-bottom:0.85rem;">
-        <summary id="evAdvSum">Más opciones (carpeta, unir 2 tests, resultados y comité de ética)</summary>
+        <summary id="evAdvSum">Más opciones (carpeta, unir 2 tests y resultados)</summary>
         <div style="margin-top:0.65rem;">
-          <div style="margin:0 0 0.75rem;">
-            <label style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;padding:0.55rem 0.72rem;border:1px dashed #CBD5E1;border-radius:9px;background:#F8FAFC;cursor:pointer;font-size:0.8rem;color:var(--ink);">
-              <span style="display:flex;align-items:center;gap:0.45rem;">
-                <input type="checkbox" id="evCombineChk" onchange="toggleCombineBattery(this.checked)" style="margin:0;width:15px;height:15px;accent-color:var(--accent);">
+          <div id="evCombineWrap" style="margin:0 0 0.75rem;">
+            <label class="ev-comb-row">
+              <span class="ev-comb-left">
+                <input type="checkbox" id="evCombineChk" onchange="toggleCombineBattery(this.checked)">
                 <span>Aplicar 2 tests seguidos en 1 enlace</span>
               </span>
-              <span id="evCombineBadge" style="font-size:0.7rem;font-weight:700;padding:0.12rem 0.5rem;border-radius:999px;background:#ECFDF5;color:#0F766E;">Gratis</span>
+              <span id="evCombineBadge" style="font-size:0.7rem;font-weight:700;padding:0.15rem 0.55rem;border-radius:999px;background:#ECFDF5;color:#0F766E;flex-shrink:0;">Gratis</span>
             </label>
             <div id="evBatteryBanner" style="display:none;margin-top:0.5rem;background:#F8FAFC;border:1px solid var(--line);border-radius:11px;padding:0.75rem 0.8rem;">
               <style>@media(max-width:480px){#evBatteryBanner .ev-bat-grid{grid-template-columns:1fr!important;}#evBatteryBanner .ev-bat-arrow{margin:0 auto;transform:rotate(90deg);}}</style>
@@ -764,13 +771,13 @@
             </label>
             <div style="font-size:0.74rem;color:var(--muted);line-height:1.4;">Solo para encuestas poblacionales o tesis sin seguimiento clínico directo. En evaluación clínica mantén la pregunta 9 activa.</div>
           </div>
-          <div style="margin-top:0.65rem;padding-top:0.55rem;border-top:1px solid var(--line);">
-            <label style="display:block;font-size:0.77rem;font-weight:600;color:var(--ink);margin-bottom:0.28rem;">Datos para comité de ética (opcional)</label>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.45rem;">
-              <input id="evCeishRef" type="text" maxlength="80" aria-label="Código comité de ética" placeholder="Código comité de ética (opcional)" style="height:34px;font-size:0.77rem;">
-              <input id="evEthicsContact" type="text" maxlength="140" aria-label="Correo o contacto ético" placeholder="Correo o contacto ético (opcional)" style="height:34px;font-size:0.77rem;">
+          <div id="evEthicsWrap" style="margin-top:0.7rem;padding-top:0.65rem;border-top:1px solid var(--line);">
+            <label style="display:block;font-size:0.78rem;font-weight:600;color:var(--ink);margin-bottom:0.35rem;">Solo para tesis con comité de ética universitario (opcional)</label>
+            <div class="ev-ethics-grid">
+              <input id="evCeishRef" type="text" maxlength="80" aria-label="Número de aval del comité de ética" placeholder="N.º de aval (ej. CEISH-2026-041)">
+              <input id="evEthicsContact" type="text" maxlength="140" aria-label="Correo del tutor o comité de ética" placeholder="Correo del tutor o comité">
             </div>
-            <div style="font-size:0.72rem;color:var(--muted);margin-top:0.3rem;line-height:1.38;">Aparecen en el consentimiento del participante y en el anexo descargable.</div>
+            <div style="font-size:0.73rem;color:var(--muted);margin-top:0.35rem;line-height:1.4;">Déjalo vacío si evalúas una empresa, consulta privada o no tienes aval. Si lo llenas, aparecerá impreso en el consentimiento informado y su anexo.</div>
           </div>
         </div>
       </details>
@@ -2693,19 +2700,22 @@ function pickEvalFamily(fam, btn) {
   const nomWrap = document.getElementById("evNomSubWrap");
   if (nomWrap) nomWrap.style.display = (fam === "nom035") ? "block" : "none";
   const isRegSuite = (fam === "nom035" || fam === "mdt58");
+  const combWrap = document.getElementById("evCombineWrap");
   const combChk = document.getElementById("evCombineChk");
-  if (combChk) {
-    if (isRegSuite) combChk.checked = false;
-    const combRow = combChk.closest("label") || combChk.parentElement;
-    if (combRow) combRow.style.display = isRegSuite ? "none" : "";
-  }
+  const batBan = document.getElementById("evBatteryBanner");
+  const singleWrap = document.getElementById("evSingleInstWrap");
+  if (combWrap) combWrap.style.display = isRegSuite ? "none" : "block";
   if (isRegSuite) {
+    if (combChk) combChk.checked = false;
+    if (batBan) batBan.style.display = "none";
+    if (singleWrap) singleWrap.style.display = "block";
     if (evalTab !== "group" && typeof setEvalTab === "function") setEvalTab("group");
     if (typeof setSegVal === "function") setSegVal("evPurposeGrid", "evPurpose", "organizaciones");
     const jSel = document.getElementById("evJurisdiction");
     if (jSel) jSel.value = (fam === "nom035") ? "MX" : "EC";
   }
   syncEvalInstrument();
+  syncBatteryPayButton();
 }
 
 function pickNomSub(val, btn) {
@@ -2772,6 +2782,21 @@ function syncEvalInstrument() {
   }
   const hid = document.getElementById("evInstrument");
   if (hid) hid.value = finalId;
+  const capNote = document.getElementById("evGrpCapNote");
+  if (capNote) {
+    if (fam === "nom035") {
+      capNote.innerHTML = '<strong>Microempresa (1–15 trab.):</strong> todo gratis ($0). <strong>Empresas (16–500 trab.):</strong> recolecta gratis y desbloquea Word Numeral 7.7 + Excel al terminar con 1 pago único de <strong>$29 USD (~$580 MXN)</strong>. <button type="button" onclick="openAppPaywall(\'nom035_b2b\')" style="border:none;background:none;padding:0;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;">Cómo funciona →</button>';
+    } else if (fam === "mdt58") {
+      capNote.innerHTML = '<strong>Microempresa (1–15 trab.):</strong> todo gratis ($0). <strong>Empresas (16–500 trab.):</strong> recolecta gratis y desbloquea Informe Técnico + Plan SUT + Excel al terminar con 1 pago único de <strong>$29 USD</strong>. <button type="button" onclick="openAppPaywall(\'mdt58_b2b\')" style="border:none;background:none;padding:0;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;">Cómo funciona →</button>';
+    } else {
+      capNote.innerHTML = 'Gratis: 1 a 200 personas · <button type="button" onclick="openAppPaywall(\'pre_create_cap\')" style="border:none;background:none;padding:0;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;">¿Hasta 500 o 2.000?</button>';
+    }
+  }
+  const ethWrap = document.getElementById("evEthicsWrap");
+  if (ethWrap) {
+    const hideEth = (fam === "nom035" || fam === "mdt58" || evalTab === "one");
+    ethWrap.style.display = hideEth ? "none" : "block";
+  }
   syncEvAdvLabel();
 }
 
@@ -2781,14 +2806,18 @@ function syncEvAdvLabel() {
   const p8 = document.getElementById("evPhq8Mode");
   const sum = document.getElementById("evAdvSum");
   const note = document.getElementById("evShowResNote");
+  const fam = document.getElementById("evInstFamily")?.value || "bf-es";
+  const isReg = (fam === "nom035" || fam === "mdt58");
   const showOn = Boolean(chk && chk.checked && evalTab === "group");
-  const batOn = Boolean(bat && bat.checked);
+  const batOn = Boolean(!isReg && bat && bat.checked);
   const p8On = Boolean(p8 && p8.checked && document.getElementById("evPhq8OptWrap")?.style.display !== "none");
   const tags = [];
   if (batOn) tags.push("2 tests seguidos");
   if (showOn) tags.push("resultados visibles");
   if (p8On) tags.push("sin pregunta 9");
-  if (sum) sum.textContent = tags.length ? `Más opciones (${tags.join(" · ")})` : "Más opciones (carpeta, unir 2 tests, resultados y comité de ética)";
+  if (sum) sum.textContent = tags.length
+    ? `Más opciones (${tags.join(" · ")})`
+    : (isReg ? "Más opciones (carpeta y resultados visibles)" : (evalTab === "one" ? "Más opciones (carpeta y unir 2 tests)" : "Más opciones (carpeta, unir 2 tests y comité de ética)"));
   if (note) note.style.color = showOn ? "#92400e" : "var(--muted)";
 }
 
