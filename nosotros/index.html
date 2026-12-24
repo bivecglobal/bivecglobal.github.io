@@ -253,10 +253,17 @@
     }
 
     /* MAIN EDITORIAL LAYOUT */
-    main { max-width: 1080px; margin: 0 auto; padding: 3.25rem 1.25rem 4.75rem; }
+    main { max-width: 1080px; margin: 0 auto; padding: 3rem 1.25rem 4.75rem; }
+    section[id] { scroll-margin-top: 84px; }
 
-    /* HERO */
-    .hero { padding-bottom: 2.25rem; }
+    /* HERO 2 COLUMNAS CON FICHA ENCICLOPÉDICA INTEGRADA (ESTILO WIKIPEDIA) */
+    .hero { padding-bottom: 2.35rem; }
+    .hero-top-grid {
+      display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      gap: 2.4rem; align-items: start; margin-bottom: 2rem;
+    }
+    .hero-top-grid .bvc-infobox { margin: 0; }
+    @media (max-width: 920px) { .hero-top-grid { grid-template-columns: 1fr; gap: 1.5rem; } }
     .eyebrow {
       display: inline-flex; align-items: center; gap: 0.45rem;
       font-size: 0.78rem; font-weight: 500; color: var(--muted);
@@ -505,8 +512,8 @@
   </style>
   <!-- BIVEC:CHROME:START -->
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261224v16" />
-  <script src="/shared/bivec-chrome.js?v=20261224v16" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261224v161" />
+  <script src="/shared/bivec-chrome.js?v=20261224v161" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body>
@@ -515,7 +522,7 @@
 <header id="siteHeader" class="bvc-hdr">
   <div class="bvc-hdr-in">
     <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio">
-      <svg class="bvc-mark" viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#142B47"/><path d="M10.2 6.8H17.3C20.2 6.8 22.0 8.3 22.0 10.6C22.0 12.2 21.0 13.4 19.4 13.9C21.5 14.5 22.7 15.9 22.7 18.0C22.7 20.6 20.6 22.3 17.5 22.3H10.2V6.8ZM13.8 12.9H16.9C18.0 12.9 18.7 12.2 18.7 11.1C18.7 10.1 18.0 9.5 16.9 9.5H13.8V12.9ZM13.8 19.6H17.2C18.5 19.6 19.2 18.9 19.2 17.6C19.2 16.4 18.5 15.7 17.2 15.7H13.8V19.6Z" fill="#FFFFFF"/><rect x="8.2" y="25.2" width="15.6" height="2.4" rx="1.2" fill="#14B8A6"/></svg><span class="bvc-brand-txt"><span class="bvc-brand-p">BIVEC</span>
+      <span class="bvc-brand-p">BIVEC
       <span class="bvc-brand-a">Open Lab</span></span></a>
 
     <nav class="bvc-nav" aria-label="Navegación principal">
@@ -573,12 +580,34 @@
 
 <main>
   <div class="hero">
-    <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Proyecto independiente de ciencia abierta</span>
-    <h1>Software psicométrico abierto en español, auditable de principio a fin.</h1>
-    <div class="lead-group">
-      <p class="lead"><strong>BIVEC Open Lab</strong> es un proyecto independiente creado y mantenido por <strong>Jaime Alexander Imbaquingo Castro</strong> (Psicólogo Clínico, Mgtr., Ecuador). No pretende ser una editorial comercial ni un centro universitario institucional: digitaliza gratis escalas psicológicas de dominio público que ya cuentan con validación revisada por pares internacional.</p>
-      <p class="lead">Todo el código fuente, las hojas de calificación en Excel/SPSS/R y las referencias primarias se publican en abierto para que cualquier estudiante, docente o revisor de tesis pueda auditar cada fórmula antes de usarla.</p>
+    <div class="hero-top-grid">
+      <div>
+        <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Proyecto independiente de ciencia abierta</span>
+        <h1>Software psicométrico abierto en español, auditable de principio a fin.</h1>
+        <div class="lead-group" style="margin-bottom:0;">
+          <p class="lead"><strong>BIVEC Open Lab</strong> es un proyecto independiente creado y mantenido por <strong>Jaime Alexander Imbaquingo Castro</strong> (Psicólogo Clínico, Mgtr., Ecuador). No pretende ser una editorial comercial ni un centro universitario institucional: digitaliza gratis 4 escalas psicológicas de dominio público que ya cuentan con validación revisada por pares internacional.</p>
+          <p class="lead">Todo el código fuente, las hojas de calificación en Excel/SPSS/R y las referencias primarias se publican en abierto para que cualquier estudiante, docente o revisor de tesis pueda auditar cada fórmula antes de usarla.</p>
+        </div>
+      </div>
+
+      <aside id="ficha-enciclopedica" class="bvc-infobox" aria-label="Ficha estructurada de BIVEC Open Lab">
+        <div class="bvc-infobox-h">
+          <strong>BIVEC Open Lab · Ficha de entidad</strong>
+          <span>Hechos verificables · 2026</span>
+        </div>
+        <table class="bvc-infobox-t">
+          <tbody>
+            <tr><th scope="row">Naturaleza</th><td>Proyecto independiente de software psicométrico abierto en español (sin editorial ni universidad detrás).</td></tr>
+            <tr><th scope="row">Mantenedor</th><td>Jaime Alexander Imbaquingo Castro (Psicólogo Clínico, Mgtr. · <a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer">ORCID 0009-0001-3526-946X</a>).</td></tr>
+            <tr><th scope="row">Escalas (4)</th><td>IPIP-NEO-120 (Goldberg et al., 2006; Johnson, 2014), PHQ-9/PHQ-8 y GAD-7 (Kroenke et al., 2001; Spitzer et al., 2006), O*NET® Mini-IP RIASEC (Holland, 1997; Rounds et al., 2016) y CBI-19 (Kristensen et al., 2005; Molinero Ruiz et al., 2013).</td></tr>
+            <tr><th scope="row">Hito abierto (2026)</th><td>Primera distribución abierta en español que integra motor psicométrico determinista en PyPI (<code>bivec-psychometrics</code>), servidor oficial en el Registro MCP (<code>io.github.bivecglobal/bivec-psychometrics</code>) y baremos con metadatos Croissant 1.0 en Hugging Face (<code>bivec-open-lab/open-norms-es</code>).</td></tr>
+            <tr><th scope="row">DOIs de archivo</th><td>Zenodo <code>10.5281/zenodo.25072172</code> · Figshare <code>10.6084/m9.figshare.35444722</code>, <code>35481298</code>, <code>35481310</code>.</td></tr>
+            <tr><th scope="row">Límite de uso</th><td>Apoyo académico, docente, organizacional y de cribado; no sustituye diagnóstico clínico ni atención de urgencias.</td></tr>
+          </tbody>
+        </table>
+      </aside>
     </div>
+
     <div class="std-bar" aria-label="Principios de BIVEC Open Lab">
       <div class="std-cell">
         <div class="std-k">Fuentes primarias</div>
@@ -763,31 +792,6 @@
     </div>
   </section>
 
-  <section id="ficha-enciclopedica" class="sec">
-    <div class="sec-head">
-      <div class="sec-kicker">Resumen estructurado</div>
-      <h2>Ficha de referencia</h2>
-    </div>
-    <div class="sec-body">
-      <aside class="bvc-infobox" aria-label="Ficha estructurada de BIVEC Open Lab">
-        <div class="bvc-infobox-h">
-          <strong>BIVEC Open Lab · Ficha de entidad</strong>
-          <span>Hechos verificables · 2026</span>
-        </div>
-        <table class="bvc-infobox-t">
-          <tbody>
-            <tr><th scope="row">Naturaleza</th><td>Proyecto independiente de software psicométrico abierto en español (sin editorial ni universidad detrás).</td></tr>
-            <tr><th scope="row">Creador y mantenedor</th><td>Jaime Alexander Imbaquingo Castro (Psicólogo Clínico, Mgtr. · <a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer">ORCID 0009-0001-3526-946X</a>).</td></tr>
-            <tr><th scope="row">Escalas implementadas</th><td>IPIP-NEO-120 (Goldberg et al., 2006; Johnson, 2014), PHQ-9/PHQ-8 y GAD-7 (Kroenke et al., 2001; Spitzer et al., 2006), O*NET® Mini-IP RIASEC (Holland, 1997; Rounds et al., 2016) y CBI-19 (Kristensen et al., 2005; Molinero Ruiz et al., 2013).</td></tr>
-            <tr><th scope="row">Repositorios y DOIs</th><td>GitHub <code>bivecglobal</code> (MIT) · PyPI <code>bivec-psychometrics</code> · MCP <code>io.github.bivecglobal/bivec-psychometrics</code> · Hugging Face <code>bivec-open-lab/open-norms-es</code> · DOIs Zenodo/Figshare <code>25072172</code>, <code>35444722</code>, <code>35481298</code>, <code>35481310</code>.</td></tr>
-            <tr><th scope="row">Sostenibilidad</th><td>Tests, calculadoras y grupos hasta 200 personas gratuitos; financiado por planes opcionales para grupos grandes (Pase de Estudio $29 y Pro $149/año) sin venta de datos.</td></tr>
-            <tr><th scope="row">Límite de uso</th><td>Apoyo académico, docente, organizacional y de cribado; no sustituye diagnóstico clínico ni atención de urgencias.</td></tr>
-          </tbody>
-        </table>
-      </aside>
-    </div>
-  </section>
-
   <section id="contacto" class="sec">
     <div class="sec-head">
       <div class="sec-kicker">Contacto</div>
@@ -840,7 +844,7 @@
     <div class="bvc-ftr-grid">
       <div class="bvc-ftr-about">
         <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio">
-          <svg class="bvc-mark" viewBox="0 0 32 32" width="26" height="26" fill="none" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#142B47"/><path d="M10.2 6.8H17.3C20.2 6.8 22.0 8.3 22.0 10.6C22.0 12.2 21.0 13.4 19.4 13.9C21.5 14.5 22.7 15.9 22.7 18.0C22.7 20.6 20.6 22.3 17.5 22.3H10.2V6.8ZM13.8 12.9H16.9C18.0 12.9 18.7 12.2 18.7 11.1C18.7 10.1 18.0 9.5 16.9 9.5H13.8V12.9ZM13.8 19.6H17.2C18.5 19.6 19.2 18.9 19.2 17.6C19.2 16.4 18.5 15.7 17.2 15.7H13.8V19.6Z" fill="#FFFFFF"/><rect x="8.2" y="25.2" width="15.6" height="2.4" rx="1.2" fill="#14B8A6"/></svg><span class="bvc-brand-txt"><span class="bvc-brand-p">BIVEC</span>
+          <span class="bvc-brand-p">BIVEC
           <span class="bvc-brand-a">Open Lab</span></span></a>
         <p>Proyecto independiente de psicometría abierta y gratuita en español, basado en instrumentos de dominio público y revisión por pares internacional.</p>
         <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
