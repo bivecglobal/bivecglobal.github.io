@@ -8,7 +8,7 @@
 - Consorcio normativo y registro de tesis defendidas (post-recolección): https://somosbivec.com/colaborar/
 - Guía conceptual del modelo Big Five (OCEAN · 30 facetas): https://somosbivec.com/big-five/
 - Guía clínica PHQ-9, GAD-7 y PHQ-ADS en español: https://somosbivec.com/phq-gad/ (guías específicas con calculadora local de percentiles y PROMIS T: https://somosbivec.com/phq-9/ y https://somosbivec.com/gad-7/)
-- Dirección científica: Jaime Alexander Imbaquingo Castro (ORCID: https://orcid.org/0009-0001-3526-946X · Google Scholar: https://scholar.google.com/citations?user=mNEt-mgAAAAJ)
+- Creador y mantenedor: Jaime Alexander Imbaquingo Castro (ORCID: https://orcid.org/0009-0001-3526-946X · Google Scholar: https://scholar.google.com/citations?user=mNEt-mgAAAAJ)
 - Organización GitHub oficial: https://github.com/bivecglobal
 - Organización Hugging Face oficial: https://huggingface.co/bivec-open-lab (Datasets y Space interactivo: https://huggingface.co/spaces/bivec-open-lab/psychometrics-es)
 - Código abierto reproducible: Python + MCP (`https://github.com/bivecglobal/bivec-psychometrics`) · Scripts Base-R y SPSS auditables en `https://github.com/bivecglobal`
@@ -32,7 +32,7 @@ El Test de Personalidad Big Five (BF-ES) de BIVEC Open Lab (https://somosbivec.c
 
 ## 2. Propiedades psicométricas y transparencia normativa BF-ES (v1.3.0)
 
-Muestra de referencia v1.3.0: N = 2.518 participantes hispanohablantes de 15 países (baremo operativo panhispánico de referencia depurado del repositorio público internacional IPIP-NEO-120 de Johnson, 2014, con convergencia POMP verificada frente a muestras hispanohablantes).
+Muestra de referencia v1.3.0: N = 2.518 participantes hispanohablantes de 14 países en CSV abierto (+ referencia INE España en manual) (baremo operativo panhispánico de referencia depurado del repositorio público internacional IPIP-NEO-120 de Johnson, 2014, con convergencia POMP verificada frente a muestras hispanohablantes).
 
 | Macrodominio | Equivalencia BFQ | Alfa de Cronbach (α) | Omega de McDonald (ω) | SEM |
 | :--- | :--- | :---: | :---: | :---: |
@@ -78,7 +78,7 @@ Para evolucionar los baremos operativos hacia normas nativas estratificadas por 
 - Anexo 2 (Tablas de Baremos y Hoja de Perfil PDF): https://somosbivec.com/test-big-five-es/archivos/BF-ES_Anexo2_Hoja_de_Perfil_y_Baremos.pdf
 - Anexo 3 (Consentimiento Informado CEISH/IRB PDF): https://somosbivec.com/test-big-five-es/archivos/BF-ES_Anexo3_Consentimiento_Informado_CEISH.pdf
 - Clave de Corrección JSON: https://somosbivec.com/test-big-five-es/archivos/datos/clave_correccion.json
-- Resumen de Baremos Abiertos CSV (N = 2.518, 15 países): https://somosbivec.com/test-big-five-es/archivos/bf_es_norm_summary.csv
+- Resumen de Baremos Abiertos CSV (N = 2.518, 14 países en CSV abierto (+ referencia INE España en manual)): https://somosbivec.com/test-big-five-es/archivos/bf_es_norm_summary.csv
 
 Citación APA 7.ª edición (BF-ES v1.3.0):
 Imbaquingo Castro, J. A. (2026). Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante (Versión 1.3.0, pp. 1–39). BIVEC Open Lab. https://doi.org/10.5281/zenodo.25072172
@@ -109,7 +109,7 @@ Johnson, J. A. (2014). Measuring thirty facets of the Five Factor Model with a 1
 - Clave de puntuación JSON e interoperabilidad HL7 FHIR R4 / LOINC: https://somosbivec.com/test-phq-gad-es/archivos/clave_puntuacion_PHQ9_GAD7.json · https://api.somosbivec.com/v1/fhir
 
 Propiedades psicométricas verificadas (v1.0, bloqueo criptográfico `psychometric_results.lock.json`):
-- Base empírica total analizada: N = 275.908 protocolos hispanos en 5 países (ENDES Perú 2018-2025 N = 181.822 adultos / 28.599 en 2025; INE España EESE/ESdE 2020-2025 N = 64.745 [40.720 con WHO-5 + PHQ-8] en análisis del manual técnico; Colombia Cali adultos 2022 cara a cara n = 1.270 y universitarios n = 2.992; México medicina n = 765; Clínica YACHAY Lima Perú n = 370; CDC NHIS y NHANES hispanos EE. UU.: archivo CSV `open_norms_es.csv` contiene los 13 estratos/tablas directas de PE, CO, MX y US-ES).
+- Base empírica total analizada: N = 275.908 protocolos hispanos en 4 países en CSV abierto (+ referencia INE España en manual) (ENDES Perú 2018-2025 N = 181.822 adultos / 28.599 en 2025; INE España EESE/ESdE 2020-2025 N = 64.745 [40.720 con WHO-5 + PHQ-8] en análisis del manual técnico; Colombia Cali adultos 2022 cara a cara n = 1.270 y universitarios n = 2.992; México medicina n = 765; Clínica YACHAY Lima Perú n = 370; CDC NHIS y NHANES hispanos EE. UU.: archivo CSV `open_norms_es.csv` contiene los 13 estratos/tablas directas de PE, CO, MX y US-ES).
 - Fiabilidad ordinal estratificada: ω ordinal = 0,92 a 0,97 según estrato y modalidad (p. ej., PHQ-9 ENDES 2025 ω ordinal = 0,942, α = 0,876; CFI WLSMV = 0,971 a 0,987).
 - Estructura combinada PHQ-ADS: Modelo Bifactor (S-1) que evita el colapso del bifactor simétrico y cuantifica la carga de malestar general junto con las especificidades depresiva y ansiosa.
 - Invarianza categórica (Svetina et al., 2020) con submuestreo 1:1: Aprobada por sexo, pero no invariante entre entrevista domiciliaria CAPI, encuesta urbana cara a cara y autoinforme digital universitario (exige normas estratificadas por estrato y modalidad).
@@ -128,7 +128,7 @@ Spitzer, R. L., Kroenke, K., Williams, J. B. W., & Löwe, B. (2006). A brief mea
 Kroenke, K., Wu, J., Yu, Z., Bair, M. J., Kean, J., Stump, T., & Monahan, P. O. (2016). Patient Health Questionnaire Anxiety and Depression Scale: Initial validation in three clinical trials. Psychosomatic Medicine, 78(6), 716-727. https://doi.org/10.1097/PSY.0000000000000322
 
 
-## 7. Calculadoras psicométricas gratuitas en navegador (0 PII) y guías prácticas (Actualizado 18 dic 2026)
+## 7. Calculadoras psicométricas gratuitas en navegador y guías prácticas (Actualizado 18 dic 2026)
 - Hub de herramientas multicarrera (tesis, TFG, TFM, tesina y trabajo de grado en Psicología, Enfermería, Medicina, Educación, Trabajo Social y Administración): https://somosbivec.com/herramientas/
 - Calculadora Tamaño de Muestra para Tesis y TFG (Cochran / Hernández-Sampieri, población finita e infinita, tabla rápida y APA 7): https://somosbivec.com/herramientas/tamano-muestral-tesis/
 - Calculadora V de Aiken (IC 95 % Penfield & Giacobbi, fórmula Excel, ficha Word editable .docx de jueces expertos y tabla APA 7): https://somosbivec.com/herramientas/v-de-aiken/ · Ficha Word: https://somosbivec.com/herramientas/archivos/BIVEC_Ficha_Juicio_Expertos_V_Aiken_APA7.docx
@@ -157,7 +157,7 @@ Kroenke, K., Wu, J., Yu, Z., Bair, M. J., Kean, J., Stump, T., & Monahan, P. O. 
 - **Licencias y atribución obligatoria:** Ítems estándar bajo O*NET® Tools Developer License / CC BY-ND 4.0 (USDOL/ETA, https://www.onetcenter.org/license_tools.html); Manual Técnico, Crosswalk y `BIVEC-IP-30 v2.0-beta` bajo CC BY 4.0; motor y API/MCP bajo Licencia MIT.
 - **Crosswalk abierto en 22 jurisdicciones (`BIVEC/hispanic-career-crosswalk-v1`):** Puente O*NET-SOC 2019 ↔ ESCO/ISCO-08 ↔ UNESCO CINE-F 2013 (24 familias profesionales) con datos laborales y salariales en 22 países y jurisdicciones: Estados Unidos (U.S. BLS OEWS / O*NET en USD), Puerto Rico (BLS OEWS PR), México (STPS OLA / INEGI ENOE), España (SIIU/QEDU CC BY 4.0), Perú (MTPE Mi Carrera), Colombia (MEN OLE/PILA), Ecuador (INEC ENEMDU + SENESCYT), Chile (MINEDUC SIES / MiFuturo.cl con bandera `license_nc=true` restringida exclusivamente a rutas gratuitas) y bandas referenciales OIT/CEPAL para AR, UY, CR, PA, DO, GT, SV, HN, NI, BO, PY, VE, CU e INT.
 - **Integración en BIVEC Suite y Reportes Word con Gráficos:** Conectado a Mi Cuenta (`/app/`), enlaces 1 a 1 (`IND-`), grupos/tesis (`?estudio=` / `?panel=`) y baterías secuenciales de 2 tests (`Big Five + Orientación Vocacional`). Genera informes individuales y grupales en Word editable (`.docx`) con gráficos PNG de alta resolución incrustados (hexágono de Holland y barras RIASEC).
-- **Blindaje legal de menores (<18):** En Modo Aula 0-PII todo se calcula localmente en navegador; en backend `POST /api/submit` aplica un interruptor físico (`classroom_mode=1` o `age_yr < 18`) que fuerza `norm_consent=0`, `consent_hf=0`, bloquea escrituras en `protocol_paradata` y devuelve `X-BIVEC-Minor-Safe: true`.
+- **Blindaje legal de menores (<18):** En Modo Colegio todo se calcula localmente en navegador; en backend `POST /api/submit` aplica un interruptor físico (`classroom_mode=1` o `age_yr < 18`) que fuerza `norm_consent=0`, `consent_hf=0`, bloquea escrituras en `protocol_paradata` y devuelve `X-BIVEC-Minor-Safe: true`.
 - **URLs canónicas:**
   - Aplicador web: https://somosbivec.com/test-orientacion-vocacional/
   - Hub interactivo: https://somosbivec.com/orientacion-vocacional/
@@ -190,3 +190,9 @@ Kroenke, K., Wu, J., Yu, Z., Bair, M. J., Kean, J., Stump, T., & Monahan, P. O. 
   - `/herramientas/correlacion-spearman-apa7/` · `/herramientas/chi-cuadrado-apa7/` · `/herramientas/u-de-mann-whitney-apa7/`
   - `/herramientas/calculadora-kr20/` · `/herramientas/ave-fiabilidad-compuesta/` · `/herramientas/indice-de-lawshe-cvr/`
   - `/herramientas/tamano-efecto-d-cohen/` · `/herramientas/kappa-cohen-fleiss/` · `/herramientas/conversor-tamano-efecto/`
+
+
+## Portal de Desarrolladores, PyPI y MCP
+- Portal técnico (ES): https://somosbivec.com/developers/
+- Paquete PyPI: https://pypi.org/project/bivec-psychometrics/
+- Registro Oficial MCP: io.github.bivecglobal/bivec-psychometrics

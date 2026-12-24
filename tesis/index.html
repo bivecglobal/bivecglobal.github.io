@@ -43,7 +43,7 @@
       "@id": "https://somosbivec.com/#organization",
       "name": "BIVEC Open Lab",
       "url": "https://somosbivec.com/",
-      "logo": "https://somosbivec.com/og-bivec.png",
+      "logo": "https://somosbivec.com/logo-bivec-512.png",
       "sameAs": [
         "https://github.com/bivecglobal",
         "https://huggingface.co/bivec-open-lab",
@@ -565,7 +565,7 @@
 
       <div class="gen-actions">
         <button type="button" class="btn btn-sm" onclick="copyGeneratedDoc(this)">Copiar texto actual</button>
-        <button type="button" class="btn btn-soft btn-sm" onclick="downloadTutorSheet()">Descargar Ficha de 2 Páginas para tu Tutor (PDF / Imprimir)</button>
+        <button type="button" class="btn btn-soft btn-sm" onclick="downloadTutorSheet()">Descargar Ficha para tu Tutor (Word .docx)</button>
         <button type="button" class="btn btn-soft btn-sm" onclick="downloadGeneratedBib()">BibTeX (.bib)</button>
         <button type="button" class="btn btn-soft btn-sm" onclick="downloadGeneratedRis()">Referencias (.ris)</button>
         <a class="btn btn-soft btn-sm" href="../app/?mode=register&amp;nueva=group" rel="nofollow">Crear enlace grupal gratis →</a>
@@ -787,6 +787,7 @@
 </footer>
 <!-- BIVEC:FOOTER:END -->
 <script src="../shared/bivec-consent-legal.js?v=20261223v7"></script>
+<script src="../shared/bivec-docx-apa7.js?v=20261224v15"></script>
 <script>
 let _mxArea = "all";
 function setMxArea(a, btn) {
@@ -1048,37 +1049,35 @@ function buildGeneratedTexts() {
 function downloadTutorSheet() {
   const res = buildGeneratedTexts();
   const tm = GEN_TUTOR_META[res.instKey] || GEN_TUTOR_META["bf-es"];
-  const escH = function (s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); };
-  const today = new Date().toISOString().slice(0, 10);
   const primaryRefs = res.inst.refs.filter(function (r) { return !r.startsWith("Imbaquingo Castro"); });
-  const html = "<!DOCTYPE html><html lang='es'><head><meta charset='UTF-8'><title>Ficha para Tutor y Comité de Ética · " + escH(res.inst.label) + "</title>"
-    + "<style>body{font-family:Georgia,'Times New Roman',serif;color:#111;margin:18mm 20mm;line-height:1.52;font-size:10.5pt;}h1{font-size:14pt;margin:0 0 4px;border-bottom:1.5px solid #111;padding-bottom:6px;}h2{font-size:11pt;margin:14px 0 5px;text-transform:uppercase;letter-spacing:0.03em;}.meta{font-size:9.5pt;color:#333;margin-bottom:12px;}table{width:100%;border-collapse:collapse;margin:10px 0;}th,td{border:1px solid #444;padding:6px 8px;text-align:left;vertical-align:top;font-size:9.5pt;}th{background:#f3f4f6;width:28%;}.box{border:1px solid #444;padding:9px 11px;margin:10px 0;font-size:9.5pt;}.foot{margin-top:16px;font-size:8.5pt;color:#444;border-top:1px solid #aaa;padding-top:6px;}@media print{body{margin:14mm;}}</style>"
-    + "</head><body>"
-    + "<h1>Ficha de Respaldo Metodológico y Ético para Tutor / Comité (" + escH(res.cty.committee) + ")</h1>"
-    + "<div class='meta'><strong>Instrumento:</strong> " + escH(res.inst.label) + " &nbsp;|&nbsp; <strong>País:</strong> " + escH(res.cty.name) + " &nbsp;|&nbsp; <strong>Fecha:</strong> " + today + "</div>"
-    + "<table><tbody>"
-    + "<tr><th>Fuentes primarias (revisión por pares)</th><td>" + escH(tm.primary) + "</td></tr>"
-    + "<tr><th>Licencia y permiso para repositorio (DSpace)</th><td>" + escH(tm.license) + "</td></tr>"
-    + "<tr><th>Evidencia y referencia psicométrica</th><td>" + escH(tm.normSummary) + "</td></tr>"
-    + "<tr><th>Ítems literales y clave de corrección</th><td>Verificables gratis en línea: " + escH(tm.itemsUrl) + "</td></tr>"
-    + "<tr><th>Privacidad y anonimato</th><td>Recolección por código alfanumérico sin nombres completos, documentos de identidad, correos electrónicos ni direcciones IP. Conforme a " + escH(res.cty.law) + ".</td></tr>"
-    + "<tr><th>Seguridad emocional / crisis</th><td>" + (res.inst.hasCrisisItem ? "Ante respuesta ≥ 1 en Ítem 9 (PHQ-9), se despliegan automáticamente líneas oficiales gratuitas de " + escH(res.cty.name) + ": " + escH(res.cty.crisis) + ". Disponible también en modalidad PHQ-8 sin Ítem 9." : "Riesgo mínimo (autoinforme no invasivo). Canales de orientación disponibles en " + escH(res.cty.name) + ": " + escH(res.cty.crisis) + ".") + "</td></tr>"
-    + "</tbody></table>"
-    + "<h2>1. Referencias primarias en formato APA 7</h2>"
-    + "<div class='box'>" + primaryRefs.map(function (r) { return "<p style='margin:0 0 6px;'>" + escH(r) + "</p>"; }).join("") + "</div>"
-    + "<h2>2. Nota de transparencia sobre la herramienta digital</h2>"
-    + "<p>Los ítems, la estructura factorial y la validez provienen de las publicaciones científicas primarias citadas arriba. La plataforma abierta BIVEC Open Lab (<code>somosbivec.com</code>, código fuente auditable bajo licencia MIT en <code>github.com/bivecglobal</code>) se utiliza exclusivamente como medio gratuito de recolección anónima y exportación a SPSS/Excel.</p>"
-    + "<div class='foot'>Documento generado en https://somosbivec.com/tesis/ · Verifica el código fuente y manuales en https://github.com/bivecglobal</div>"
-    + "<script>window.onload=function(){try{window.print();}catch(e){}};<\/script></body></html>";
-  const w = window.open("", "_blank", "width=860,height=920");
-  if (w) { w.document.write(html); w.document.close(); return; }
-  const blob = new Blob([html], { type: "text/html;charset=utf-8" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "Ficha_Tutor_Etica_" + res.instKey + "_BIVEC.html";
-  document.body.appendChild(a);
-  a.click();
-  setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  const crisisTxt = res.inst.hasCrisisItem
+    ? "Ante respuesta >= 1 en Item 9 (PHQ-9), se despliegan automaticamente lineas gratuitas de " + res.cty.name + ": " + res.cty.crisis + ". Disponible tambien en modalidad PHQ-8 sin Item 9."
+    : "Riesgo minimo (autoinforme no invasivo). Canales de orientacion en " + res.cty.name + ": " + res.cty.crisis + ".";
+  if (window.BivecDocxApa7 && typeof window.BivecDocxApa7.downloadTableDocx === "function") {
+    window.BivecDocxApa7.downloadTableDocx({
+      filename: "Ficha_Tutor_Etica_" + res.instKey + "_BIVEC.docx",
+      tableNumber: "Ficha Metodológica y Ética (" + res.cty.committee + ")",
+      tableTitle: "Respaldo técnico del instrumento " + res.inst.label + " (" + res.cty.name + ")",
+      headers: ["Criterio de revisión", "Evidencia verificable y fuente"],
+      rows: [
+        ["Fuentes primarias (revisión por pares)", tm.primary],
+        ["Licencia y permiso para DSpace", tm.license],
+        ["Referencia psicométrica", tm.normSummary],
+        ["Ítems literales y clave abierta", tm.itemsUrl],
+        ["Anonimato y marco legal", "Recolección por código anónimo sin nombres, documentos, correos ni IP. Conforme a " + res.cty.law + "."],
+        ["Protocolo de seguridad emocional", crisisTxt]
+      ],
+      note: "Los ítems, la estructura factorial y la validez provienen exclusivamente de las publicaciones científicas primarias citadas. BIVEC Open Lab (somosbivec.com · código MIT en github.com/bivecglobal) opera únicamente como plataforma gratuita de recolección anónima y exportación a SPSS/Excel.",
+      paragraphs: [res.apa],
+      references: primaryRefs,
+      toolSlug: "tesis-ficha-tutor",
+      toolUrl: "https://somosbivec.com/tesis/"
+    });
+    const st = document.getElementById("genStatus");
+    if (st) { st.textContent = "Ficha Word (.docx) descargada lista para tu tutor"; setTimeout(function () { st.textContent = ""; }, 3200); }
+    return;
+  }
+  copyGeneratedDoc(document.querySelector(".gen-actions button"));
 }
 
 function renderThesisGenerator() {

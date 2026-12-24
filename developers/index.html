@@ -3,59 +3,187 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Desarrolladores, API REST, Remote MCP y Python SDK | BIVEC Open Lab</title>
-  <meta name="description" content="Puerta técnica de BIVEC Open Lab para desarrolladores, investigadores cuantitativos y agentes de IA: API REST OpenAPI 3.1, Remote MCP Streamable HTTP, paquete PyPI bivec-psychometrics, HL7 FHIR R4 / LOINC, scripts R/Python y datasets Croissant 1.0." />
+  <title>API Psicométrica Determinista, Remote MCP y Python SDK | BIVEC Open Lab</title>
+  <meta name="description" content="API REST OpenAPI 3.1, servidor Remote MCP y paquete Python (pip install bivec-psychometrics) para calificar PHQ-9, GAD-7, Big Five, Holland y CBI-19 con baremos en español (N = 275.908) y HL7 FHIR R4 / LOINC." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://somosbivec.com/developers/" />
   <link rel="alternate" hreflang="es" href="https://somosbivec.com/developers/" />
   <link rel="alternate" hreflang="en" href="https://somosbivec.com/en/" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
   <meta name="theme-color" content="#FFFFFF" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:site_name" content="BIVEC Open Lab" />
+  <meta property="og:title" content="API Psicométrica Determinista en Español, Remote MCP y Python SDK | BIVEC" />
+  <meta property="og:description" content="pip install bivec-psychometrics · Baremos abiertos en español (N = 275.908), RCI IRT-EAP, HL7 FHIR R4 / LOINC y datasets Croissant 1.0." />
+  <meta property="og:url" content="https://somosbivec.com/developers/" />
+  <meta property="og:image" content="https://somosbivec.com/developers/img/og-developers.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="API Psicométrica Determinista en Español y Python SDK | BIVEC" />
+  <meta name="twitter:description" content="pip install bivec-psychometrics · OpenAPI 3.1, Remote MCP, HL7 FHIR R4 / LOINC y datasets abiertos." />
+  <meta name="twitter:image" content="https://somosbivec.com/developers/img/og-developers.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" media="print" onload="this.media='all'" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "TechArticle",
-    "headline": "Desarrolladores, API REST, Remote MCP y Python SDK de BIVEC Open Lab",
-    "url": "https://somosbivec.com/developers/",
-    "inLanguage": "es",
-    "dateModified": "2026-12-23",
-    "author": {
-      "@type": "Person",
-      "name": "Jaime Alexander Imbaquingo Castro",
-      "sameAs": "https://orcid.org/0009-0001-3526-946X"
-    },
-    "about": ["OpenAPI 3.1", "Model Context Protocol", "HL7 FHIR R4", "LOINC", "Python PyPI", "Spanish Psychometrics"]
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://somosbivec.com/#organization",
+        "name": "BIVEC Open Lab",
+        "url": "https://somosbivec.com/",
+        "logo": "https://somosbivec.com/logo-bivec-512.png",
+        "sameAs": [
+          "https://github.com/bivecglobal",
+          "https://pypi.org/project/bivec-psychometrics/",
+          "https://huggingface.co/bivec-open-lab",
+          "https://zenodo.org/communities/psicometria-abierta"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://somosbivec.com/nosotros/#person",
+        "name": "Jaime Alexander Imbaquingo Castro",
+        "url": "https://somosbivec.com/nosotros/",
+        "sameAs": [
+          "https://orcid.org/0009-0001-3526-946X",
+          "https://scholar.google.com/citations?user=mNEt-mgAAAAJ",
+          "https://github.com/alexandericastro"
+        ]
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://somosbivec.com/developers/#python-sdk",
+        "name": "bivec-psychometrics",
+        "version": "0.1.0",
+        "programmingLanguage": "Python",
+        "license": "https://opensource.org/licenses/MIT",
+        "codeRepository": "https://github.com/bivecglobal/bivec-psychometrics",
+        "url": "https://pypi.org/project/bivec-psychometrics/",
+        "author": { "@id": "https://somosbivec.com/nosotros/#person" },
+        "publisher": { "@id": "https://somosbivec.com/#organization" }
+      },
+      {
+        "@type": "WebAPI",
+        "@id": "https://somosbivec.com/developers/#api",
+        "name": "BIVEC Psychometrics REST API & Remote MCP Server",
+        "documentation": "https://api.somosbivec.com/openapi.json",
+        "url": "https://api.somosbivec.com/",
+        "termsOfService": "https://somosbivec.com/terminos/",
+        "provider": { "@id": "https://somosbivec.com/#organization" }
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://somosbivec.com/developers/#article",
+        "headline": "Psicometría determinista en español por API REST, Python SDK y Remote MCP",
+        "url": "https://somosbivec.com/developers/",
+        "inLanguage": "es",
+        "datePublished": "2026-12-23",
+        "dateModified": "2026-12-24",
+        "author": { "@id": "https://somosbivec.com/nosotros/#person" },
+        "publisher": { "@id": "https://somosbivec.com/#organization" },
+        "about": ["OpenAPI 3.1", "Model Context Protocol", "HL7 FHIR R4", "LOINC", "Python PyPI", "Spanish Psychometrics"]
+      }
+    ]
   }
   </script>
   <style>
-    :root { --bg:#fff; --subtle:#F8FAFC; --ink:#0F172A; --muted:#475569; --line:#E2E8F0; --brand:#142B47; --ok:#0F766E; --font-sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+    :root {
+      --bg:#FFFFFF; --paper:#FAF9F6; --subtle:#F8FAFC; --ink:#0F172A; --muted:#475569;
+      --line:#E2E8F0; --line-strong:#CBD5E1; --brand:#142B47; --brand-h:#0D1E33; --ok:#0F766E;
+      --font-sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+      --font-serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+      --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    }
     *, *::before, *::after { box-sizing:border-box; }
     body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-sans); line-height:1.62; -webkit-font-smoothing:antialiased; }
     a { color:inherit; text-decoration:none; }
-    main { max-width:980px; margin:0 auto; padding:3rem 1.25rem 4.5rem; }
-    .eyebrow { display:inline-flex; align-items:center; gap:.45rem; font-size:.78rem; font-weight:600; color:var(--ok); background:#F0FDFA; border:1px solid #99F6E4; padding:.26rem .75rem; border-radius:999px; margin-bottom:.9rem; }
-    h1 { font-size:clamp(1.85rem,3.6vw,2.45rem); letter-spacing:-.03em; line-height:1.12; margin:0 0 .7rem; }
-    .lead { font-size:1rem; color:var(--muted); max-width:68ch; margin:0 0 1.6rem; }
-    .grid-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.1rem; margin:1.4rem 0; }
-    .card { border:1px solid var(--line); border-radius:14px; padding:1.35rem 1.45rem; background:#fff; }
-    .card h2 { margin:0 0 .5rem; font-size:1.05rem; letter-spacing:-.015em; }
-    .card p, .card li { font-size:.89rem; color:var(--muted); }
-    .card ul { margin:.45rem 0 0; padding-left:1.15rem; }
-    .card li + li { margin-top:.32rem; }
-    .card a.u { color:var(--brand); font-weight:600; text-decoration:underline; text-underline-offset:2px; }
-    pre { background:#0F172A; color:#E2E8F0; padding:1rem 1.1rem; border-radius:10px; overflow-x:auto; font-size:.82rem; line-height:1.55; margin:.75rem 0; }
-    code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.86em; }
-    .btn-row { display:flex; flex-wrap:wrap; gap:.55rem; margin-top:.95rem; }
-    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:38px; padding:0 .95rem; border-radius:9px; font-size:.84rem; font-weight:600; background:var(--brand); color:#fff; border:1px solid var(--brand); }
-    .btn-soft { background:var(--subtle); color:var(--brand); border-color:var(--line); }
-    .tbl-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:12px; margin:1.1rem 0; }
-    table { width:100%; border-collapse:collapse; font-size:.86rem; }
-    th, td { text-align:left; padding:.7rem .85rem; border-bottom:1px solid var(--line); }
-    th { background:var(--subtle); color:var(--brand); font-weight:700; }
-    @media (max-width:760px) { .grid-2 { grid-template-columns:1fr; } main { padding:2.1rem 1rem 3.5rem; } }
+    main { max-width:1120px; margin:0 auto; padding:3.5rem 1.5rem 5.5rem; }
+
+    .eyebrow { display:inline-flex; align-items:center; gap:.45rem; font-size:.78rem; font-weight:600; color:var(--muted); background:#fff; border:1px solid var(--line); padding:.28rem .8rem; border-radius:999px; margin-bottom:1.1rem; box-shadow:0 1px 2px rgba(15,23,42,.04); }
+    .eyebrow-dot { width:6px; height:6px; border-radius:50%; background:var(--ok); }
+
+    /* HERO 2 COLUMNAS AMPLIO ESTILO STRIPE / RESEND */
+    .dev-hero { display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,0.92fr); gap:2.75rem; align-items:center; padding-bottom:3.75rem; border-bottom:1px solid var(--line); }
+    .dev-hero h1 { font-family:var(--font-serif); font-size:clamp(2.1rem,3.8vw,2.95rem); font-weight:700; letter-spacing:-.025em; line-height:1.1; margin:0 0 1rem; color:var(--ink); }
+    .dev-hero .lead { font-size:1.02rem; color:var(--muted); max-width:56ch; margin:0 0 1.6rem; line-height:1.65; }
+
+    .install-bar { display:flex; align-items:center; justify-content:space-between; gap:.75rem; background:#0F172A; color:#F8FAFC; border-radius:11px; padding:.75rem .9rem .75rem 1.15rem; margin:0 0 1.35rem; font-family:var(--font-mono); font-size:.86rem; max-width:470px; box-shadow:0 10px 24px -14px rgba(15,23,42,.45); }
+    .install-bar code { color:#E2E8F0; overflow-x:auto; white-space:nowrap; }
+    .install-bar .prompt { color:#14B8A6; margin-right:.4rem; user-select:none; }
+    .copy-btn { border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.08); color:#fff; border-radius:7px; padding:.35rem .72rem; font:600 .76rem/1 var(--font-sans); cursor:pointer; flex-shrink:0; transition:background .14s; }
+    .copy-btn:hover { background:rgba(255,255,255,.16); }
+
+    .btn-row { display:flex; flex-wrap:wrap; gap:.65rem; margin-bottom:1.5rem; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:42px; padding:0 1.15rem; border-radius:9px; font-size:.86rem; font-weight:600; background:var(--brand); color:#fff; border:1px solid var(--brand); transition:background .14s; }
+    .btn:hover { background:var(--brand-h); }
+    .btn-soft { background:#fff; color:var(--ink); border-color:var(--line-strong); }
+    .btn-soft:hover { background:var(--subtle); border-color:#94A3B8; }
+
+    .hero-specs { display:flex; flex-wrap:wrap; gap:.45rem 1.35rem; font-size:.81rem; color:var(--muted); font-weight:500; }
+    .hero-specs span { display:inline-flex; align-items:center; gap:.35rem; }
+    .hero-specs strong { color:var(--ink); font-weight:600; }
+
+    /* TERMINAL / PAYLOAD DEMO DERECHA */
+    .code-shell { background:#0F172A; border:1px solid #1E293B; border-radius:16px; overflow:hidden; box-shadow:0 22px 44px -22px rgba(15,23,42,.38); }
+    .code-bar { display:flex; align-items:center; justify-content:space-between; padding:.7rem 1.05rem; background:#162033; border-bottom:1px solid #1E293B; font-family:var(--font-mono); font-size:.74rem; color:#94A3B8; }
+    .code-dots { display:inline-flex; gap:6px; }
+    .code-dots i { width:9px; height:9px; border-radius:50%; display:block; background:#334155; }
+    .code-shell pre { margin:0; padding:1.15rem 1.25rem; overflow-x:auto; font-family:var(--font-mono); font-size:.79rem; line-height:1.62; color:#E2E8F0; }
+    .ck { color:#93C5FD; } .cs { color:#86EFAC; } .cn { color:#FDE68A; } .cm { color:#94A3B8; }
+
+    /* SECCIONES CON AIRE Y JERARQUÍA */
+    .sec { padding-top:4rem; }
+    .sec-head { max-width:64ch; margin-bottom:2rem; }
+    .sec-kicker { font-size:.76rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ok); margin-bottom:.4rem; }
+    .sec h2 { font-family:var(--font-serif); font-size:clamp(1.5rem,2.6vw,1.95rem); font-weight:700; letter-spacing:-.02em; line-height:1.18; margin:0 0 .5rem; color:var(--ink); }
+    .sec-sub { font-size:.94rem; color:var(--muted); margin:0; }
+
+    .tracks-3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.5rem; }
+    .track { background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:1.65rem; display:flex; flex-direction:column; justify-content:space-between; gap:1.15rem; }
+    .track h3 { margin:0 0 .45rem; font-size:1.05rem; font-weight:700; letter-spacing:-.015em; color:var(--ink); }
+    .track p { margin:0 0 .9rem; font-size:.88rem; color:var(--muted); line-height:1.6; }
+    .track pre { background:#0F172A; color:#E2E8F0; padding:.8rem .9rem; border-radius:10px; overflow-x:auto; font-family:var(--font-mono); font-size:.73rem; line-height:1.55; margin:0 0 .95rem; white-space:pre-wrap; word-break:break-word; }
+    .track-links { display:flex; flex-direction:column; gap:.4rem; padding-top:.85rem; border-top:1px solid var(--line); font-size:.84rem; }
+    .track-links a { color:var(--brand); font-weight:600; text-decoration:underline; text-underline-offset:2px; width:fit-content; }
+
+    .tbl-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:14px; background:#fff; }
+    table { width:100%; border-collapse:collapse; font-size:.88rem; }
+    th, td { text-align:left; padding:.9rem 1.05rem; border-bottom:1px solid var(--line); vertical-align:top; }
+    tr:last-child td { border-bottom:none; }
+    th { background:var(--paper); color:var(--brand); font-weight:700; font-size:.82rem; }
+    td code { font-family:var(--font-mono); font-size:.82rem; background:#F1F5F9; padding:.12rem .35rem; border-radius:5px; color:#0F172A; }
+    a.u { color:var(--brand); font-weight:600; text-decoration:underline; text-underline-offset:2px; }
+
+    .lic-note { margin-top:1.15rem; padding:1rem 1.2rem; background:var(--subtle); border:1px solid var(--line); border-radius:12px; font-size:.84rem; color:var(--muted); line-height:1.6; }
+
+    /* FICHA ENCICLOPÉDICA TIPO WIKIPEDIA (ENTITY FACTS) */
+    .wiki-box { background:var(--paper); border:1px solid var(--line-strong); border-radius:14px; overflow:hidden; }
+    .wiki-head { background:var(--brand); color:#fff; padding:.85rem 1.25rem; display:flex; justify-content:space-between; align-items:center; gap:.75rem; flex-wrap:wrap; }
+    .wiki-head strong { font-size:.92rem; letter-spacing:-.01em; }
+    .wiki-head span { font-size:.76rem; color:#CBD5E1; font-family:var(--font-mono); }
+    .wiki-tbl { width:100%; border-collapse:collapse; font-size:.86rem; background:#fff; }
+    .wiki-tbl th { width:28%; background:#F8FAFC; color:var(--ink); font-weight:600; padding:.72rem 1.1rem; border-bottom:1px solid var(--line); border-right:1px solid var(--line); }
+    .wiki-tbl td { color:var(--muted); padding:.72rem 1.1rem; border-bottom:1px solid var(--line); }
+    .wiki-tbl tr:last-child th, .wiki-tbl tr:last-child td { border-bottom:none; }
+
+    @media (max-width:960px) {
+      .dev-hero { grid-template-columns:1fr; gap:2rem; padding-bottom:2.75rem; }
+      .tracks-3 { grid-template-columns:1fr; gap:1.25rem; }
+    }
+    @media (max-width:640px) {
+      main { padding:2.2rem 1rem 3.5rem; }
+      .sec { padding-top:2.8rem; }
+      .btn-row { flex-direction:column; align-items:stretch; }
+      .wiki-tbl th, .wiki-tbl td { display:block; width:100%; border-right:none; }
+      .wiki-tbl th { padding:.65rem 1rem .2rem; background:#F8FAFC; border-bottom:none; font-size:.79rem; color:var(--brand); }
+      .wiki-tbl td { padding:.2rem 1rem .7rem; }
+    }
   </style>
   <!-- BIVEC:CHROME:START -->
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v14" />
@@ -125,54 +253,159 @@
 <!-- BIVEC:HEADER:END -->
 
 <main>
-  <span class="eyebrow">Puerta técnica · Desarrolladores, investigadores cuantitativos y agentes de IA</span>
-  <h1>API REST, Remote MCP, Python SDK y Datasets Abiertos</h1>
-  <p class="lead">Toda la capa de programación, interoperabilidad clínica (<strong>HL7 FHIR R4 / LOINC</strong>), paquetes reproducibles y especificación para agentes de IA de BIVEC Open Lab, separada de la interfaz para psicólogos y estudiantes.</p>
+  <section class="dev-hero">
+    <div>
+      <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>OpenAPI 3.1 · Remote MCP · Python SDK (MIT)</span>
+      <h1>Psicometría determinista en español por API, Python y MCP</h1>
+      <p class="lead">Califica PHQ-9/PHQ-8, GAD-7, Big Five (IPIP-NEO-120), Holland RIASEC y Burnout CBI-19 con baremos hispanohablantes verificados (N = 275.908), paridad 0,0000 frente a R/SPSS y salida HL7 FHIR R4 / LOINC.</p>
 
-  <div class="grid-2">
-    <section class="card">
-      <h2>1. Paquete Python (PyPI) y Registro Oficial MCP</h2>
-      <p>Motor determinista sin dependencias en tiempo de ejecución con paridad <code>0,0000</code> (28/28 Golden Vectors PHQ/GAD, 30/30 CBI-19, Big Five BF-ES y Holland O*NET® Mini-IP).</p>
-      <pre><code>pip install bivec-psychometrics</code></pre>
-      <ul>
-        <li>PyPI oficial: <a class="u" href="https://pypi.org/project/bivec-psychometrics/" target="_blank" rel="noopener noreferrer">pypi.org/project/bivec-psychometrics ↗</a></li>
-        <li>Registro Oficial MCP: <a class="u" href="https://registry.modelcontextprotocol.io/v0.1/servers?search=bivec" target="_blank" rel="noopener noreferrer">io.github.bivecglobal/bivec-psychometrics ↗</a></li>
-        <li>Código fuente (MIT): <a class="u" href="https://github.com/bivecglobal/bivec-psychometrics" target="_blank" rel="noopener noreferrer">github.com/bivecglobal/bivec-psychometrics ↗</a></li>
-      </ul>
-    </section>
+      <div class="install-bar">
+        <code><span class="prompt">$</span>pip install bivec-psychometrics</code>
+        <button type="button" class="copy-btn" onclick="copyCmd(this,'pip install bivec-psychometrics')">Copiar</button>
+      </div>
 
-    <section class="card">
-      <h2>2. API REST OpenAPI 3.1 y Remote MCP (Streamable HTTP)</h2>
-      <p>Calificación sin datos personales identificables (0 PII), baremos empíricos en español (<code>N = 275.908</code>), RCI longitudinal IRT-EAP y bundles HL7 FHIR R4 / LOINC.</p>
-      <pre><code># Remote MCP Streamable HTTP (8 tools, 4 resources)
-https://api.somosbivec.com/mcp
-
-# OpenAPI 3.1 + Server Card SEP-2127
-https://api.somosbivec.com/openapi.json
-https://api.somosbivec.com/.well-known/mcp/server-card.json</code></pre>
       <div class="btn-row">
         <a class="btn" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">Abrir API Playground ↗</a>
+        <a class="btn btn-soft" href="https://pypi.org/project/bivec-psychometrics/" target="_blank" rel="noopener noreferrer">Paquete en PyPI ↗</a>
         <a class="btn btn-soft" href="/en/">English Docs (EN) →</a>
       </div>
-    </section>
-  </div>
 
-  <section class="card" style="margin-bottom:1.1rem;">
-    <h2>3. Manifiestos para agentes IA, datasets Croissant 1.0 y automatización</h2>
+      <div class="hero-specs">
+        <span><strong>0 dependencias</strong> en Python</span>
+        <span><strong>28/28</strong> Golden Vectors</span>
+        <span><strong>CORS *</strong> sin clave para lectura</span>
+      </div>
+    </div>
+
+    <div class="code-shell" aria-label="Ejemplo de llamada y respuesta JSON determinista">
+      <div class="code-bar">
+        <span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>POST api.somosbivec.com/v1/score · 200 OK</span>
+      </div>
+      <pre><code><span class="cm"># Entrada: PHQ-9 (9 ítems Likert 0–3, estrato Perú/LATAM)</span>
+{
+  <span class="ck">"scale"</span>: <span class="cs">"phq9"</span>,
+  <span class="ck">"items"</span>: [<span class="cn">2, 2, 1, 2, 1, 1, 1, 1, 0</span>],
+  <span class="ck">"stratum_id"</span>: <span class="cs">"ENDES_PE_2025_general"</span>
+}
+
+<span class="cm"># Salida determinista (paridad 0,0000 · LOINC 44249-1)</span>
+{
+  <span class="ck">"raw_score"</span>: <span class="cn">11</span>,
+  <span class="ck">"severity_es"</span>: <span class="cs">"Moderada"</span>,
+  <span class="ck">"percentile_midrank"</span>: <span class="cn">94.8</span>,
+  <span class="ck">"promis_t_prosetta"</span>: <span class="cn">60.9</span>,
+  <span class="ck">"loinc_code"</span>: <span class="cs">"44249-1"</span>,
+  <span class="ck">"item9_alert"</span>: <span class="cn">false</span>
+}</code></pre>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="secTracks">
+    <div class="sec-head">
+      <div class="sec-kicker">3 rutas de integración</div>
+      <h2 id="secTracks">Usa el motor localmente, por HTTP o desde agentes de IA</h2>
+      <p class="sec-sub">El mismo motor determinista corre en tu entorno Python offline, en Cloudflare Edge por OpenAPI 3.1 y como servidor oficial en el Registro MCP.</p>
+    </div>
+
+    <div class="tracks-3">
+      <article class="track">
+        <div>
+          <h3>1. Python SDK (PyPI)</h3>
+          <p>Ejecución 100 % offline sin dependencias externas para pipelines de investigación, notebooks Jupyter, validación masiva de cohortes y backends Django/FastAPI.</p>
+          <pre><code>from bivec_psychometrics import (
+    score_phq9
+)
+score_phq9([2,2,1,2,1,1,1,1,0])</code></pre>
+        </div>
+        <div class="track-links">
+          <a href="https://pypi.org/project/bivec-psychometrics/" target="_blank" rel="noopener noreferrer">pypi.org/project/bivec-psychometrics ↗</a>
+          <a href="https://github.com/bivecglobal/bivec-psychometrics" target="_blank" rel="noopener noreferrer">Código fuente MIT en GitHub ↗</a>
+        </div>
+      </article>
+
+      <article class="track">
+        <div>
+          <h3>2. Remote MCP (Agentes IA)</h3>
+          <p>Conecta Claude, Cursor, ChatGPT o agentes propios vía Streamable HTTP (8 herramientas, 4 recursos) con Server Card SEP-2127 y enrutamiento de crisis en 22 países.</p>
+          <pre><code># Endpoint MCP Streamable HTTP
+https://api.somosbivec.com/mcp
+
+# Registro Oficial MCP
+io.github.bivecglobal/bivec-psychometrics</code></pre>
+        </div>
+        <div class="track-links">
+          <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=bivec" target="_blank" rel="noopener noreferrer">Ver entrada en MCP Registry ↗</a>
+          <a href="https://api.somosbivec.com/.well-known/mcp/server-card.json" target="_blank" rel="noopener noreferrer">Server Card JSON (SEP-2127) ↗</a>
+        </div>
+      </article>
+
+      <article class="track">
+        <div>
+          <h3>3. REST OpenAPI 3.1 y FHIR R4</h3>
+          <p>Calificación sin datos personales identificables, cálculo longitudinal RCI / MCID (IRT-EAP), bundles HL7 FHIR R4 Observation/QuestionnaireResponse y flujos n8n/Make.</p>
+          <pre><code>GET https://api.somosbivec.com/openapi.json
+POST https://api.somosbivec.com/v1/rci
+POST https://api.somosbivec.com/v1/fhir</code></pre>
+        </div>
+        <div class="track-links">
+          <a href="https://api.somosbivec.com/openapi.json" target="_blank" rel="noopener noreferrer">Especificación OpenAPI 3.1 ↗</a>
+          <a href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">Probar endpoints en vivo ↗</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="secManifests">
+    <div class="sec-head">
+      <div class="sec-kicker">Datasets, manifiestos y reproducibilidad</div>
+      <h2 id="secManifests">Catálogos legibles por máquina y scripts auditables</h2>
+      <p class="sec-sub">Todos los baremos, claves de corrección, pruebas de paridad y datasets abiertos en formatos estándar con CORS abierto.</p>
+    </div>
+
     <div class="tbl-wrap">
       <table>
         <thead><tr><th>Recurso técnico</th><th>Estándar / formato</th><th>Acceso directo</th></tr></thead>
         <tbody>
-          <tr><td><strong>Índice para LLMs</strong></td><td><code>llms.txt</code> y <code>llms-full.txt</code></td><td><a class="u" href="/llms.txt">/llms.txt</a> · <a class="u" href="/llms-full.txt">/llms-full.txt</a></td></tr>
-          <tr><td><strong>Catálogos JSON-LD / JSON</strong></td><td>CORS abierto (<code>*</code>)</td><td><a class="u" href="/instruments.json">/instruments.json</a> · <a class="u" href="/catalog.json">/catalog.json</a> · <a class="u" href="/tools.json">/tools.json</a></td></tr>
-          <tr><td><strong>Datasets abiertos + Croissant 1.0</strong></td><td>CSV + JSON-LD + Hugging Face</td><td><a class="u" href="/en/datasets/">/en/datasets/</a> · <a class="u" href="https://huggingface.co/bivec-open-lab" target="_blank" rel="noopener noreferrer">Hugging Face ↗</a></td></tr>
+          <tr><td><strong>Datasets abiertos en Hugging Face</strong></td><td>CSV + Croissant 1.0 (JSON-LD)</td><td><a class="u" href="https://huggingface.co/datasets/bivec-open-lab/open-norms-es" target="_blank" rel="noopener noreferrer">open-norms-es ↗</a> · <a class="u" href="https://huggingface.co/datasets/bivec-open-lab/bivec-clinical-safety-eval-es" target="_blank" rel="noopener noreferrer">clinical-safety-eval-es ↗</a> · <a class="u" href="/en/datasets/">/en/datasets/</a></td></tr>
+          <tr><td><strong>Catálogos JSON del portal</strong></td><td>CORS abierto (<code>*</code>)</td><td><a class="u" href="/instruments.json">/instruments.json</a> · <a class="u" href="/catalog.json">/catalog.json</a> · <a class="u" href="/tools.json">/tools.json</a></td></tr>
+          <tr><td><strong>Índice conciso para agentes dev</strong></td><td>Markdown plano</td><td><a class="u" href="/llms.txt">/llms.txt</a> · <a class="u" href="/llms-full.txt">/llms-full.txt</a></td></tr>
           <tr><td><strong>Meta-análisis REGEMA CBI-19</strong></td><td>PRISMA 2020 · CSV + R <code>metafor</code></td><td><a class="u" href="/burnout-laboral/meta-analisis-regema/">/burnout-laboral/meta-analisis-regema/</a></td></tr>
-          <tr><td><strong>Scripts R, Python, SPSS y n8n/Make</strong></td><td><code>lavaan</code> WLSMV · flujos webhook</td><td><a class="u" href="/test-big-five-es/recursos">Big Five</a> · <a class="u" href="/test-phq-gad-es/recursos">PHQ/GAD</a> · <a class="u" href="/test-orientacion-vocacional/recursos">Vocacional</a> · <a class="u" href="/test-burnout-cbi/recursos">CBI-19</a></td></tr>
-          <tr><td><strong>Verificación criptográfica y preservación</strong></td><td>ECDSA P-256 · Zenodo · Figshare</td><td><a class="u" href="/permanencia/">/permanencia/</a> · <a class="u" href="/v/">/v/</a></td></tr>
+          <tr><td><strong>Scripts R, Python y SPSS</strong></td><td><code>lavaan</code> WLSMV · claves JSON</td><td><a class="u" href="/test-big-five-es/recursos">Big Five</a> · <a class="u" href="/test-phq-gad-es/recursos">PHQ/GAD</a> · <a class="u" href="/test-orientacion-vocacional/recursos">Vocacional</a> · <a class="u" href="/test-burnout-cbi/recursos">CBI-19</a></td></tr>
+          <tr><td><strong>Preservación y verificación QR</strong></td><td>ECDSA P-256 · Zenodo · Figshare</td><td><a class="u" href="/permanencia/">/permanencia/</a> · <a class="u" href="/v/">/v/</a></td></tr>
         </tbody>
       </table>
     </div>
-    <p style="margin:0;font-size:.84rem;"><strong>Nota de licencias en API:</strong> los salarios de Chile (MINEDUC SIES / MiFuturo.cl, licencia <code>CC BY-NC</code>) están desactivados por defecto en <code>POST /v1/career-match</code> (<code>include_noncommercial=false</code>) para proteger integraciones comerciales. Los ítems O*NET® Mini-IP se usan bajo <a class="u" href="https://www.onetcenter.org/license_tools.html" target="_blank" rel="noopener noreferrer">O*NET Tools Developer License ↗</a>.</p>
+
+    <div class="lic-note">
+      <strong>Licencias de terceros en API:</strong> los salarios referenciales de Chile (MINEDUC SIES / MiFuturo.cl, licencia <code>CC BY-NC</code>) están desactivados por defecto en <code>POST /v1/career-match</code> (<code>include_noncommercial=false</code>) para no comprometer integraciones comerciales. Los ítems O*NET® Mini-IP se distribuyen bajo la <a class="u" href="https://www.onetcenter.org/license_tools.html" target="_blank" rel="noopener noreferrer">O*NET Tools Developer License ↗</a> (USDOL/ETA).
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="secEntity">
+    <div class="sec-head">
+      <div class="sec-kicker">Referencia estructurada</div>
+      <h2 id="secEntity">Ficha técnica de la entidad (Entity Facts)</h2>
+      <p class="sec-sub">Resumen factual verificable en tercera persona para auditoría académica, documentación institucional y verificación automatizada.</p>
+    </div>
+
+    <div class="wiki-box">
+      <div class="wiki-head">
+        <strong>BIVEC Open Lab · Plataforma Técnica</strong>
+        <span>Actualizado: 2026-12-24</span>
+      </div>
+      <table class="wiki-tbl">
+        <tbody>
+          <tr><th>Tipo de entidad</th><td>Proyecto independiente de software psicométrico abierto (sin afiliación editorial ni universitaria).</td></tr>
+          <tr><th>Creador y mantenedor</th><td>Jaime Alexander Imbaquingo Castro · <a class="u" href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer">ORCID 0009-0001-3526-946X ↗</a></td></tr>
+          <tr><th>Instrumentos implementados</th><td>IPIP-NEO-120 / Big Five (Goldberg et al., 2006; Johnson, 2014), PHQ-9/PHQ-8 y GAD-7 (Kroenke et al., 2001; Spitzer et al., 2006), O*NET® Mini-IP RIASEC (Holland, 1997; Rounds et al., 2016) y CBI-19 (Kristensen et al., 2005; Molinero Ruiz et al., 2013).</td></tr>
+          <tr><th>Paquete Python y MCP</th><td>PyPI <code>bivec-psychometrics</code> v0.1.0 (MIT) · Registro Oficial MCP <code>io.github.bivecglobal/bivec-psychometrics</code>.</td></tr>
+          <tr><th>Baremos abiertos (referencia externa)</th><td>PHQ-9/GAD-7: N = 275.908 en 4 países en CSV abierto (PE, MX, CO, EE. UU. hispano) + referencia INE España en manual; Big Five: N = 2.518 en 15 países; CBI-19: síntesis REGEMA de 22 informes.</td></tr>
+          <tr><th>DOIs de archivo (DataCite)</th><td>Zenodo <code>10.5281/zenodo.25072172</code> (BF-ES) · Figshare <code>10.6084/m9.figshare.35444722</code> (PHQ/GAD), <code>35481298</code> (Vocacional), <code>35481310</code> (CBI-19).</td></tr>
+          <tr><th>Límite de alcance</th><td>Herramientas estandarizadas de apoyo técnico, cribado e investigación; no constituyen diagnóstico médico ni psiquiátrico.</td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 </main>
 
@@ -232,5 +465,17 @@ https://api.somosbivec.com/.well-known/mcp/server-card.json</code></pre>
   </div>
 </footer>
 <!-- BIVEC:FOOTER:END -->
+
+<script>
+function copyCmd(btn, txt) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(function () {
+      var prev = btn.textContent;
+      btn.textContent = "✓ Copiado";
+      setTimeout(function () { btn.textContent = prev; }, 1800);
+    });
+  }
+}
+</script>
 </body>
 </html>

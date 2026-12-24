@@ -12,6 +12,7 @@
   <link rel="alternate" hreflang="en" href="https://somosbivec.com/en/" />
   <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="BIVEC Open Lab" />
   <meta property="og:locale" content="es_ES" />
@@ -53,14 +54,14 @@
         "BIVEC Psicometría"
       ],
       "url": "https://somosbivec.com/",
-      "logo": "https://somosbivec.com/og-bivec.png",
+      "logo": "https://somosbivec.com/logo-bivec-512.png",
       "email": "lab@somosbivec.com",
       "description": "Proyecto independiente de psicometría abierta en español para Latinoamérica, España y Estados Unidos. Ofrece tests psicológicos de dominio público gratuitos, manuales técnicos citables (Zenodo, Figshare y GitHub) y calculadoras estadísticas APA 7 sin datos personales.",
       "sameAs": [
         "https://github.com/bivecglobal",
+        "https://pypi.org/project/bivec-psychometrics/",
         "https://huggingface.co/bivec-open-lab",
-        "https://zenodo.org/communities/psicometria-abierta",
-        "https://api.somosbivec.com/"
+        "https://zenodo.org/communities/psicometria-abierta"
       ],
       "founder": {
         "@id": "https://somosbivec.com/nosotros/#person"
@@ -126,7 +127,7 @@
 </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" media="print" onload="this.media='all'" />
   <style>
     @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
     @media (prefers-reduced-motion:no-preference) {
@@ -224,28 +225,36 @@
     .mob-sub { font-size: 0.78rem; font-weight: 400; color: var(--muted-2); }
     .mob-backdrop { position: fixed; inset: 60px 0 0 0; z-index: 35; background: rgba(15, 23, 42, 0.24); backdrop-filter: blur(2px); }
 
-    main { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem 5rem; }
+    main { max-width: 1120px; margin: 0 auto; padding: 0 1.4rem 5.5rem; }
 
-    /* HERO CENTRADO */
-    .hero { text-align: center; max-width: 780px; margin: 0 auto; padding: 4rem 0 2.75rem; }
+    /* HERO EDITORIAL EN 2 COLUMNAS (CÁLIDO, HUMANO Y CIENTÍFICO) */
+    .hero-split {
+      display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+      gap: 3rem; align-items: center;
+      padding: 3.6rem 0 3.2rem;
+    }
+    .hero-copy { text-align: left; }
     .eyebrow {
       display: inline-flex; align-items: center; gap: 0.45rem;
-      font-size: 0.78rem; font-weight: 500; color: var(--muted);
-      background: var(--bg); border: 1px solid var(--line);
-      padding: 0.3rem 0.82rem; border-radius: 999px; margin-bottom: 1.35rem;
+      font-size: 0.78rem; font-weight: 600; color: var(--muted);
+      background: #fff; border: 1px solid var(--line);
+      padding: 0.3rem 0.82rem; border-radius: 999px; margin-bottom: 1.2rem;
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
     }
     .eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ok); }
     h1 {
-      font-size: clamp(2.25rem, 5.2vw, 3.55rem);
-      font-weight: 600; line-height: 1.08; letter-spacing: -0.036em;
-      margin: 0 0 1.1rem; color: var(--ink);
+      font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+      font-size: clamp(2.15rem, 4.3vw, 3.25rem);
+      font-weight: 700; line-height: 1.08; letter-spacing: -0.025em;
+      margin: 0 0 1rem; color: var(--ink);
     }
     .hero-sub {
-      font-size: clamp(0.98rem, 1.5vw, 1.06rem); color: var(--muted);
-      max-width: 58ch; margin: 0 auto 1.85rem; line-height: 1.62;
+      font-size: clamp(0.98rem, 1.4vw, 1.05rem); color: var(--muted);
+      max-width: 52ch; margin: 0 0 1.65rem; line-height: 1.64;
     }
-    .hero-actions { display: flex; align-items: center; justify-content: center; gap: 0.7rem; flex-wrap: wrap; }
+    .hero-actions { display: flex; align-items: center; justify-content: flex-start; gap: 0.75rem; flex-wrap: wrap; }
+    .hero-note { margin: 1rem 0 0; font-size: 0.82rem; color: var(--muted); line-height: 1.55; }
+    .hero-note a { color: var(--brand); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
     .btn-primary {
       display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
       height: 46px; padding: 0 1.35rem; border-radius: 10px;
@@ -262,42 +271,73 @@
     }
     .btn-secondary:hover { background: var(--subtle); border-color: #94A3B8; }
 
-    /* 3-COLUMN SHOWCASE STRIP */
-    .showcase { display: grid; grid-template-columns: 1fr 0.92fr 1fr; gap: 1.1rem; align-items: stretch; margin-bottom: 3rem; }
-    .sc-card { border-radius: 20px; overflow: hidden; position: relative; min-height: 360px; display: flex; flex-direction: column; justify-content: center; }
-    .sc-ui-left { background: linear-gradient(145deg, #E8EFF8 0%, #D9E5F4 55%, #EEF2F7 100%); padding: 1.5rem; }
-    .sc-ui-right { background: linear-gradient(145deg, #EBF3F5 0%, #DCEAEF 55%, #EFF3F8 100%); padding: 1.5rem; }
-    .sc-photo { background: #E2E8F0; }
-    .sc-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
-    .sc-photo-cap {
+    .hero-media {
+      position: relative; border-radius: 20px; overflow: hidden;
+      background: #FAF9F6; border: 1px solid var(--line);
+      box-shadow: 0 22px 46px -24px rgba(15, 23, 42, 0.24);
+    }
+    .hero-media img { width: 100%; height: auto; aspect-ratio: 4 / 3; max-height: 400px; object-fit: cover; display: block; }
+    .hero-media-cap {
       position: absolute; left: 1rem; right: 1rem; bottom: 1rem;
-      background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 12px;
-      padding: 0.7rem 0.9rem; font-size: 0.78rem; color: var(--ink);
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(203, 213, 225, 0.8); border-radius: 12px;
+      padding: 0.72rem 0.95rem; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
     }
-    .sc-photo-cap strong { font-weight: 600; display: block; }
-    .sc-photo-cap span { color: var(--muted); font-size: 0.74rem; }
+    .hero-media-cap strong { display: block; font-size: 0.82rem; color: var(--ink); font-weight: 700; }
+    .hero-media-cap span { display: block; font-size: 0.75rem; color: var(--muted); }
+    .hero-media-tag { flex-shrink: 0; font-size: 0.72rem; font-weight: 700; color: var(--ok); background: var(--ok-soft); padding: 0.22rem 0.58rem; border-radius: 999px; }
 
-    .ui-frame {
-      background: #FFFFFF; border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 14px;
-      padding: 1.15rem; box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.12);
+    /* CATÁLOGO 4 TESTS (ESPACIADO AMPLIO + 1 COLUMNA EN MÓVIL) */
+    .home-tests-sec { margin: 0.5rem auto 3.25rem; }
+    .home-sec-kicker { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ok); margin: 0 0 0.35rem; }
+    .home-sec-title { font-family: "Source Serif 4", Georgia, serif; font-size: clamp(1.5rem, 2.8vw, 2rem); font-weight: 700; letter-spacing: -0.02em; margin: 0 0 1.4rem; color: var(--ink); }
+    .home-tests-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.35rem; }
+    .ht-card {
+      background: #fff; border: 1px solid var(--line); border-radius: 16px;
+      padding: 1.55rem 1.6rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;
+      transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
     }
-    .ui-frame-h { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.85rem; font-size: 0.8rem; font-weight: 600; color: var(--ink); }
-    .ui-badge { font-size: 0.7rem; font-weight: 600; color: var(--ok); background: var(--ok-soft); padding: 0.16rem 0.5rem; border-radius: 999px; }
-    .ui-list { display: flex; flex-direction: column; gap: 0.52rem; }
-    .ui-row {
-      display: flex; align-items: center; gap: 0.65rem;
-      background: var(--subtle); border: 1px solid var(--line); border-radius: 9px;
-      padding: 0.62rem 0.78rem; font-size: 0.8rem; font-weight: 500; color: var(--ink);
+    .ht-card:hover { border-color: var(--line-strong); box-shadow: 0 14px 28px -18px rgba(15, 23, 42, 0.2); transform: translateY(-2px); }
+    .ht-src { font-size: 0.75rem; font-weight: 600; color: #0F766E; background: #F0FDFA; border: 1px solid #CCFBF1; padding: 0.2rem 0.6rem; border-radius: 999px; display: inline-block; margin-bottom: 0.55rem; }
+    .ht-card h3 { margin: 0 0 0.4rem; font-size: 1.12rem; font-weight: 700; letter-spacing: -0.015em; color: var(--ink); line-height: 1.28; }
+    .ht-card p { margin: 0; font-size: 0.89rem; color: var(--muted); line-height: 1.56; }
+    .ht-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.7rem; }
+    .ht-chip { display: inline-flex; align-items: center; font-size: 0.74rem; font-weight: 600; color: #334155; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 6px; padding: 0.18rem 0.5rem; }
+    .ht-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; padding-top: 0.9rem; border-top: 1px solid #F1F5F9; }
+    .ht-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 1.05rem; border-radius: 9px; background: var(--brand); color: #fff; font-size: 0.85rem; font-weight: 600; transition: background 0.14s; }
+    .ht-btn:hover { background: var(--brand-h); }
+    .ht-link { font-size: 0.85rem; font-weight: 600; color: var(--brand); text-decoration: underline; text-underline-offset: 2px; }
+
+    /* MUESTRAS REALES DE INFORMES (PAPEL CÁLIDO, SIN RECORTAR GRÁFICOS + ZOOM) */
+    .previews-band {
+      background: #FAF9F6; border: 1px solid #E7E5E4; border-radius: 20px;
+      padding: 2.1rem 2rem; margin: 0 auto 3.5rem;
     }
-    .ui-row svg { flex-shrink: 0; color: var(--brand); }
-    .bar-list { display: flex; flex-direction: column; gap: 0.68rem; }
-    .bar-item { display: flex; flex-direction: column; gap: 0.25rem; }
-    .bar-top { display: flex; justify-content: space-between; font-size: 0.78rem; }
-    .bar-top span { color: var(--muted); font-weight: 500; }
-    .bar-top strong { font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
-    .bar-track { height: 6px; border-radius: 999px; background: #E2E8F0; overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 999px; background: var(--brand); }
+    .previews-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .previews-head h2 { font-family: "Source Serif 4", Georgia, serif; font-size: clamp(1.38rem, 2.5vw, 1.75rem); font-weight: 700; margin: 0.25rem 0 0; color: var(--ink); letter-spacing: -0.02em; }
+    .previews-head p { margin: 0.35rem 0 0; font-size: 0.9rem; color: var(--muted); max-width: 56ch; }
+    .home-previews { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+    .hp-box {
+      border: 1px solid var(--line); border-radius: 16px; background: #fff;
+      padding: 1.1rem; display: flex; flex-direction: column; gap: 0.85rem;
+      box-shadow: 0 8px 22px -16px rgba(15, 23, 42, 0.16);
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .hp-box:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+    .hp-frame {
+      background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 11px;
+      padding: 0.65rem; display: flex; align-items: center; justify-content: center;
+      cursor: zoom-in;
+    }
+    .hp-frame img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: contain; display: block; border-radius: 6px; background: #fff; }
+    .hp-cap { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; font-size: 0.84rem; color: var(--muted); line-height: 1.45; }
+    .hp-cap strong { color: var(--ink); display: block; font-size: 0.9rem; }
+    .hp-zoom-btn { border: 1px solid var(--line-strong); background: #fff; color: var(--brand); border-radius: 8px; padding: 0.42rem 0.78rem; font: 600 0.8rem/1 var(--font-sans); cursor: pointer; white-space: nowrap; }
+    .hp-zoom-btn:hover { background: var(--subtle); }
+    .hub-details { max-width: 1120px; margin: 2.5rem auto 3.5rem; background: #FAF9F6; border: 1px solid #E2E8F0; border-radius: 14px; padding: 1.15rem 1.4rem; }
+    .hub-details summary { cursor: pointer; font-size: 0.95rem; font-weight: 700; color: var(--brand); list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+    .hub-details summary::-webkit-details-marker { display: none; }
+    .hub-details[open] summary { margin-bottom: 1.05rem; padding-bottom: 0.75rem; border-bottom: 1px solid #E2E8F0; }
 
     /* BARRA DE ESTÁNDARES */
     .std-bar {
@@ -305,14 +345,15 @@
       border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
       margin-bottom: 4rem; background: #fff;
     }
-    .std-cell { padding: 1.25rem 1.35rem; text-align: center; border-right: 1px solid var(--line); }
+    .std-cell { padding: 1.35rem 1.4rem; text-align: center; border-right: 1px solid var(--line); transition: background 0.14s; }
+    .std-cell:hover { background: #FAF9F6; }
     .std-cell:last-child { border-right: none; }
-    .std-cell strong { display: block; font-size: 0.9rem; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; }
-    .std-cell span { font-size: 0.78rem; color: var(--muted-2); }
+    .std-cell strong { display: block; font-size: 0.9rem; font-weight: 600; color: var(--ink); letter-spacing: -0.01em; margin-bottom: 0.15rem; }
+    .std-cell span { font-size: 0.79rem; color: var(--muted); }
 
     /* BENTO 2x2 CON ÍCONOS TINTADOS SUTILES */
-    .sec-head { text-align: center; max-width: 620px; margin: 0 auto 2.2rem; }
-    .sec-head h2 { font-size: clamp(1.65rem, 3.4vw, 2.2rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.15; margin: 0 0 0.65rem; color: var(--ink); }
+    .sec-head { text-align: center; max-width: 640px; margin: 0 auto 2.3rem; }
+    .sec-head h2 { font-family: "Source Serif 4", Georgia, serif; font-size: clamp(1.65rem, 3.3vw, 2.25rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; margin: 0 0 0.65rem; color: var(--ink); }
     .sec-head p { font-size: 0.96rem; color: var(--muted); margin: 0; }
 
     .bento { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.15rem; margin-bottom: 4.2rem; }
@@ -374,8 +415,10 @@
     }
 
     @media (max-width: 920px) {
-      .home-tests-grid { grid-template-columns: 1fr; }
-      .home-previews { grid-template-columns: 1fr; }
+      .hero-split { grid-template-columns: 1fr; gap: 1.85rem; padding: 2.2rem 0 2.4rem; }
+      .home-tests-grid { grid-template-columns: 1fr; gap: 1.2rem; }
+      .home-previews { grid-template-columns: 1fr; gap: 1.25rem; }
+      .previews-band { padding: 1.5rem 1.15rem; border-radius: 16px; }
       .std-bar { grid-template-columns: repeat(2, 1fr); }
       .std-cell:nth-child(2) { border-right: none; }
       .std-cell:nth-child(1), .std-cell:nth-child(2) { border-bottom: 1px solid var(--line); }
@@ -383,15 +426,16 @@
     }
     @media (max-width: 820px) { .foot-grid { grid-template-columns: 1fr 1fr; } .foot-about { grid-column: 1 / -1; } }
     @media (max-width: 720px) {
-      header { padding: 0 0.95rem; }
-      .desk-nav { display: none; }
-      .menu-btn { display: inline-flex; width: 34px; height: 34px; }
-      .brand-parent { font-size: 0.93rem; }
-      .brand-arm { font-size: 0.88rem; }
-      .nav-pill { height: 34px; padding: 0 0.78rem; font-size: 0.8rem; }
       main { padding: 0 1rem 3.5rem; }
-      .hero { padding: 2.6rem 0 2rem; }
+      .hero-media img { max-height: 250px; }
+      .hero-media-cap { position: static; border-radius: 0; border: none; border-top: 1px solid var(--line); background: #FAF9F6; }
       .hero-actions { flex-direction: column; align-items: stretch; }
+      .ht-card { padding: 1.35rem; }
+      .ht-foot { flex-direction: column; align-items: stretch; }
+      .ht-btn { width: 100%; min-height: 44px; }
+      .ht-link { text-align: center; padding: 0.35rem 0; }
+      .hp-cap { flex-direction: column; align-items: flex-start; }
+      .hp-zoom-btn { width: 100%; text-align: center; min-height: 38px; }
     }
     @media (max-width: 520px) {
       .site-footer { padding: 2.2rem 1rem 1.75rem; }
@@ -468,50 +512,42 @@
 <!-- BIVEC:HEADER:END -->
 
 <main>
-  <section class="hero">
-    <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Instrumentos de dominio público · Gratis y anónimos en español</div>
-    <h1>Tests psicológicos validados gratis en español</h1>
-    <p class="hero-sub">Aplica escalas clásicas revisadas por pares sin registro obligatorio, descarga informes PDF o Word al instante y obtén bases limpias para Excel, SPSS y tus tablas APA 7.</p>
-    <div class="hero-actions">
-      <a class="btn-primary" href="./evaluacion/">Ver los 4 tests gratis →</a>
-      <a class="btn-secondary" href="./herramientas/">17 calculadoras APA 7 gratis</a>
+  <section class="hero-split">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Instrumentos de dominio público · Gratis y anónimos</div>
+      <h1>Tests psicológicos validados gratis en español</h1>
+      <p class="hero-sub">Aplica escalas clásicas revisadas por pares sin registro obligatorio, descarga informes PDF o Word al instante y obtén bases limpias para Excel, SPSS y tus tablas APA 7.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="./evaluacion/">Ver los 4 tests gratis →</a>
+        <a class="btn-secondary" href="./herramientas/">17 calculadoras APA 7</a>
+      </div>
+      <p class="hero-note">
+        Gratis 1 a 1 y en grupos de hasta 200 personas (financiado por planes opcionales, sin venta de datos) · <a href="./app/" rel="nofollow">Crear enlace en Mi cuenta</a> · <a href="./instituciones/#planes">Ver planes →</a>
+      </p>
     </div>
-    <p style="margin:0.95rem auto 0;font-size:0.82rem;color:var(--muted-2);max-width:62ch;">
-      Gratis 1 a 1 y en grupos de hasta 200 personas (hasta 30 en Modo Colegio ZIP) · <a href="./app/" rel="nofollow" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Crear enlace en Mi cuenta</a> · <a href="./instituciones/#planes" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Ver planes →</a>
-    </p>
+
+    <div class="hero-media">
+      <img src="./img/hero-editorial-bivec.webp" alt="Mesa de trabajo académica con informe impreso de psicometría BIVEC Open Lab, libreta y computador portátil con luz natural" width="1280" height="960" fetchpriority="high" />
+      <div class="hero-media-cap">
+        <div>
+          <strong>4 escalas abiertas · 17 calculadoras Word APA 7</strong>
+          <span>Baremos hispanohablantes auditables (N = 275.908 y N = 2.518)</span>
+        </div>
+        <span class="hero-media-tag">CC BY / MIT</span>
+      </div>
+    </div>
   </section>
 
-  <!-- 4 REAL TEST CARDS RIGHT ABOVE THE FOLD (ZERO FAKE MOCKUPS, ZERO AI STOCK PHOTO) -->
-  <section aria-label="4 tests psicológicos validados disponibles" style="margin:0.4rem auto 2rem;">
-    <style>
-      .home-tests-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
-      .ht-card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:1.25rem 1.3rem; display:flex; flex-direction:column; justify-content:space-between; gap:0.85rem; transition:border-color .15s, box-shadow .15s; }
-      .ht-card:hover { border-color:var(--line-strong); box-shadow:0 8px 22px -14px rgba(15,23,42,.18); }
-      .ht-src { font-size:0.74rem; font-weight:600; color:#0F766E; background:#F0FDFA; border:1px solid #CCFBF1; padding:0.18rem 0.55rem; border-radius:999px; display:inline-block; margin-bottom:0.45rem; }
-      .ht-card h2 { margin:0 0 0.35rem; font-size:1.05rem; letter-spacing:-0.015em; color:var(--ink); }
-      .ht-card p { margin:0; font-size:0.86rem; color:var(--muted); line-height:1.52; }
-      .ht-chips { display:flex; flex-wrap:wrap; gap:0.35rem; margin-top:0.55rem; }
-      .ht-chip { display:inline-flex; align-items:center; gap:0.25rem; font-size:0.73rem; font-weight:600; color:#334155; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:6px; padding:0.16rem 0.45rem; }
-      .ht-foot { display:flex; align-items:center; justify-content:space-between; gap:0.65rem; flex-wrap:wrap; padding-top:0.75rem; border-top:1px solid #F1F5F9; }
-      .ht-btn { display:inline-flex; align-items:center; justify-content:center; min-height:38px; padding:0 0.95rem; border-radius:9px; background:var(--brand); color:#fff; font-size:0.84rem; font-weight:600; }
-      .ht-btn:hover { background:var(--brand-h); }
-      .ht-link { font-size:0.83rem; font-weight:600; color:var(--brand); text-decoration:underline; text-underline-offset:2px; }
-      .home-previews { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:1.6rem 0 0; }
-      .hp-box { border:1px solid var(--line); border-radius:14px; background:#F8FAFC; padding:1rem; display:flex; flex-direction:column; gap:0.55rem; }
-      .hp-box img { width:100%; height:220px; object-fit:cover; object-position:top; border-radius:9px; border:1px solid #E2E8F0; background:#fff; }
-      .hp-cap { display:flex; justify-content:space-between; align-items:center; gap:0.5rem; font-size:0.8rem; color:var(--muted); }
-      .hp-cap strong { color:var(--ink); }
-      .hub-details { max-width:1080px; margin:2.4rem auto 3.2rem; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:14px; padding:1.1rem 1.35rem; }
-      .hub-details summary { cursor:pointer; font-size:0.95rem; font-weight:700; color:var(--brand); list-style:none; display:flex; align-items:center; justify-content:space-between; gap:0.75rem; }
-      .hub-details summary::-webkit-details-marker { display:none; }
-      .hub-details[open] summary { margin-bottom:1.05rem; padding-bottom:0.75rem; border-bottom:1px solid #E2E8F0; }
-    </style>
+  <!-- 4 TESTS VALIDADOS CON RESPIRACIÓN REAL (1 COLUMNA LIMPIA EN CELULAR) -->
+  <section class="home-tests-sec" aria-labelledby="secTestsHome">
+    <p class="home-sec-kicker">Catálogo abierto disponible hoy</p>
+    <h2 id="secTestsHome" class="home-sec-title">Elige un instrumento para aplicar gratis o descargar su manual</h2>
 
     <div class="home-tests-grid">
       <article class="ht-card">
         <div>
           <span class="ht-src">IPIP-NEO-120 · Goldberg (2006) / Johnson (2014)</span>
-          <h2>Test de Personalidad Big Five (BF-ES)</h2>
+          <h3>Test de Personalidad Big Five (BF-ES)</h3>
           <p>5 factores y 30 facetas (120 preguntas · 8 a 12 min) con baremos hispanohablantes (N = 2.518) y control automático de calidad.</p>
           <div class="ht-chips"><span class="ht-chip">PDF A4</span><span class="ht-chip">Excel</span><span class="ht-chip">SPSS / R</span><span class="ht-chip">Anónimo</span></div>
         </div>
@@ -524,8 +560,8 @@
       <article class="ht-card">
         <div>
           <span class="ht-src">Kroenke (2001) · Spitzer (2006) · Libre Pfizer (2010)</span>
-          <h2>Depresión y Ansiedad (PHQ-9 / PHQ-8 y GAD-7)</h2>
-          <p>16 preguntas (2 a 3 min) con baremos de referencia en 4 países (N = 275.908), cambio real entre sesiones y líneas de ayuda por país.</p>
+          <h3>Depresión y Ansiedad (PHQ-9 / PHQ-8 y GAD-7)</h3>
+          <p>16 preguntas (2 a 3 min) con baremos de referencia en 4 países (N = 275.908), cambio real entre sesiones y líneas de ayuda en 22 países.</p>
           <div class="ht-chips"><span class="ht-chip">PDF A4</span><span class="ht-chip">Excel</span><span class="ht-chip">SPSS / R</span><span class="ht-chip">Modo PHQ-8</span></div>
         </div>
         <div class="ht-foot">
@@ -537,7 +573,7 @@
       <article class="ht-card">
         <div>
           <span class="ht-src">Holland (1997) · O*NET® Mini-IP (USDOL/ETA)</span>
-          <h2>Orientación Vocacional de Holland</h2>
+          <h3>Orientación Vocacional de Holland</h3>
           <p>30 actividades (3 a 4 min) con áreas universitarias y técnicas, salarios oficiales en 6 mercados, portales en 22 países y Modo Colegio sin datos de menores.</p>
           <div class="ht-chips"><span class="ht-chip">Word editable</span><span class="ht-chip">Excel</span><span class="ht-chip">SPSS</span><span class="ht-chip">Modo Colegio</span></div>
         </div>
@@ -550,7 +586,7 @@
       <article class="ht-card">
         <div>
           <span class="ht-src">Kristensen (2005) · Molinero Ruiz (2013) · NFA libre</span>
-          <h2>Burnout Laboral Abierto (CBI-19)</h2>
+          <h3>Burnout Laboral Abierto (CBI-19)</h3>
           <p>13 o 19 preguntas (3 min). Alternativa legal y gratuita al Maslach (MBI) para tesis y equipos, con 3 subescalas independientes de 0 a 100.</p>
           <div class="ht-chips"><span class="ht-chip">PDF A4</span><span class="ht-chip">Word</span><span class="ht-chip">Excel</span><span class="ht-chip">SPSS / R</span></div>
         </div>
@@ -560,23 +596,69 @@
         </div>
       </article>
     </div>
+  </section>
+
+  <!-- MUESTRAS REALES DE INFORMES (ENCUADRE COMPLETO SIN RECORTES + ZOOM TÁCTIL) -->
+  <section class="previews-band" aria-labelledby="secPrevHome">
+    <div class="previews-head">
+      <div>
+        <p class="home-sec-kicker" style="margin-bottom:0.2rem;">Salidas reales descargables</p>
+        <h2 id="secPrevHome">Así lucen los informes PDF A4 que genera la plataforma</h2>
+        <p>Gráficos limpios, puntuaciones estandarizadas y espacio de firma clínica listos para entregar o adjuntar a tu expediente.</p>
+      </div>
+    </div>
 
     <div class="home-previews" aria-label="Ejemplos reales de informes descargables sin registro">
-      <a class="hp-box" href="./big-five/pdf/">
-        <img src="./big-five/img/informe-pdf-test-big-five-bfes.webp" alt="Vista previa real del informe PDF A4 editable del Test Big Five BF-ES" width="640" height="360" loading="eager" />
-        <div class="hp-cap"><span><strong>Informe PDF real (Big Five):</strong> 3 páginas A4 con 30 facetas</span><span style="color:var(--brand);font-weight:600;">Ver muestra →</span></div>
-      </a>
-      <a class="hp-box" href="./phq-gad/calificar-excel-spss-r/">
-        <img src="./phq-gad/img/informe-pdf-phq9-gad7-bivec.webp" alt="Vista previa real del informe PDF A4 editable de PHQ-9 y GAD-7" width="640" height="360" loading="eager" />
-        <div class="hp-cap"><span><strong>Informe PDF real (PHQ-9 / GAD-7):</strong> 2 páginas con baremos y seguimiento</span><span style="color:var(--brand);font-weight:600;">Ver muestra →</span></div>
-      </a>
+      <div class="hp-box">
+        <div class="hp-frame" role="button" tabindex="0" onclick="openHomePreview('./big-five/img/informe-pdf-test-big-five-bfes.webp','Muestra real: Informe PDF A4 Big Five (3 páginas)')" onkeydown="if(event.key==='Enter'||event.key===' ')openHomePreview('./big-five/img/informe-pdf-test-big-five-bfes.webp','Muestra real: Informe PDF A4 Big Five (3 páginas)')">
+          <img src="./big-five/img/informe-pdf-test-big-five-bfes.webp" alt="Vista previa real completa del informe PDF A4 editable del Test Big Five BF-ES" width="960" height="600" loading="lazy" />
+        </div>
+        <div class="hp-cap">
+          <div><strong>Informe PDF A4 · Big Five (BF-ES)</strong><span>3 páginas con 5 factores, 30 facetas y control de validez</span></div>
+          <button type="button" class="hp-zoom-btn" onclick="openHomePreview('./big-five/img/informe-pdf-test-big-five-bfes.webp','Muestra real: Informe PDF A4 Big Five (3 páginas)')">Ampliar muestra</button>
+        </div>
+      </div>
+
+      <div class="hp-box">
+        <div class="hp-frame" role="button" tabindex="0" onclick="openHomePreview('./phq-gad/img/informe-pdf-phq9-gad7-bivec.webp','Muestra real: Informe PDF A4 PHQ-9 y GAD-7 (2 páginas)')" onkeydown="if(event.key==='Enter'||event.key===' ')openHomePreview('./phq-gad/img/informe-pdf-phq9-gad7-bivec.webp','Muestra real: Informe PDF A4 PHQ-9 y GAD-7 (2 páginas)')">
+          <img src="./phq-gad/img/informe-pdf-phq9-gad7-bivec.webp" alt="Vista previa real completa del informe PDF A4 editable de PHQ-9 y GAD-7" width="960" height="600" loading="lazy" />
+        </div>
+        <div class="hp-cap">
+          <div><strong>Informe PDF A4 · PHQ-9 y GAD-7</strong><span>2 páginas con severidad, baremos y seguimiento entre sesiones</span></div>
+          <button type="button" class="hp-zoom-btn" onclick="openHomePreview('./phq-gad/img/informe-pdf-phq9-gad7-bivec.webp','Muestra real: Informe PDF A4 PHQ-9 y GAD-7 (2 páginas)')">Ampliar muestra</button>
+        </div>
+      </div>
     </div>
   </section>
+
+  <div id="homePrevModal" style="display:none;position:fixed;inset:0;z-index:200;background:rgba(15,23,42,.78);padding:1rem;align-items:center;justify-content:center;" onclick="if(event.target===this)closeHomePreview()">
+    <div style="background:#fff;border-radius:16px;max-width:860px;width:100%;max-height:92vh;overflow:auto;padding:1.1rem 1.25rem;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-bottom:.85rem;">
+        <strong id="homePrevTitle" style="font-size:.95rem;color:#0F172A;">Muestra real de informe PDF</strong>
+        <button type="button" onclick="closeHomePreview()" style="border:1px solid #CBD5E1;background:#fff;border-radius:8px;padding:.35rem .75rem;font-weight:600;cursor:pointer;">Cerrar ✕</button>
+      </div>
+      <img id="homePrevImg" src="" alt="Vista ampliada del informe PDF real" style="width:100%;height:auto;border:1px solid #E2E8F0;border-radius:10px;display:block;" />
+    </div>
+  </div>
+  <script>
+    function openHomePreview(src, title) {
+      var m = document.getElementById("homePrevModal");
+      var im = document.getElementById("homePrevImg");
+      var t = document.getElementById("homePrevTitle");
+      if (im) im.src = src;
+      if (t) t.textContent = title || "Muestra real de informe PDF";
+      if (m) m.style.display = "flex";
+    }
+    function closeHomePreview() {
+      var m = document.getElementById("homePrevModal");
+      if (m) m.style.display = "none";
+    }
+  </script>
 
   <!-- 4-COLUMN STANDARDS STRIP (ALL CLICKABLE TO REAL SOURCES/PAGES) -->
   <section class="std-bar" aria-label="Estándares y transparencia">
     <a class="std-cell" href="./nosotros/#politica-editorial-clinica">
-      <strong>Fuentes Q1 / Dominio público</strong>
+      <strong>Escalas revisadas por pares</strong>
       <span>Goldberg, Kroenke, O*NET® y Kristensen</span>
     </a>
     <a class="std-cell" href="./tesis/">

@@ -93,40 +93,61 @@
 </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <!-- BIVEC:CHROME:START -->
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261223v14" />
   <script src="/shared/bivec-chrome.js?v=20261223v14" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
-      --bg:#FFFFFF; --subtle:#F8FAFC; --ink:#0F172A; --muted:#475569; --muted-2:#64748B;
+      --bg:#FFFFFF; --paper:#FAF9F6; --subtle:#F8FAFC; --ink:#0F172A; --muted:#475569; --muted-2:#475569;
       --brand:#142B47; --brand-soft:#EEF3F9; --ok:#0F766E; --ok-soft:#ECFDF5;
-      --line:#E2E8F0; --font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+      --line:#E2E8F0; --line-strong:#CBD5E1;
+      --font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+      --font-serif:"Source Serif 4",Georgia,"Times New Roman",serif;
     }
     *, *::before, *::after { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); -webkit-font-smoothing:antialiased; line-height:1.56; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); -webkit-font-smoothing:antialiased; line-height:1.58; }
     a { color:inherit; text-decoration:none; }
-    main { max-width:1040px; margin:0 auto; padding:2.4rem 1.25rem 4.5rem; }
-    h1 { font-size:clamp(1.75rem, 3.5vw, 2.35rem); font-weight:800; letter-spacing:-0.03em; line-height:1.14; margin:0 0 0.55rem; }
-    .lead { font-size:1rem; color:var(--muted); max-width:62ch; margin:0 0 1.8rem; }
-    .tools-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:1rem; }
-    .tool-card { display:flex; flex-direction:column; justify-content:space-between; background:#fff; border:1px solid var(--line); border-radius:16px; padding:1.35rem 1.4rem; transition:border-color 0.15s, box-shadow 0.15s, transform 0.15s; }
-    .tool-card:hover { border-color:var(--brand); box-shadow:0 10px 24px -14px rgba(15,23,42,0.18); transform:translateY(-2px); }
-    .tool-top { display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.55rem; }
-    .tool-tag { font-size:0.72rem; font-weight:700; color:var(--brand); background:var(--brand-soft); padding:0.18rem 0.62rem; border-radius:999px; }
-    .tool-stage { font-size:0.75rem; color:var(--muted-2); font-weight:600; }
-    .tool-card h2 { font-size:1.08rem; font-weight:700; margin:0 0 0.4rem; letter-spacing:-0.015em; color:var(--ink); line-height:1.3; }
-    .tool-card p { font-size:0.88rem; color:var(--muted); margin:0 0 1rem; line-height:1.54; }
-    .tool-cta { font-size:0.85rem; font-weight:700; color:var(--ok); display:inline-flex; align-items:center; gap:0.3rem; }
-    .cta-strip { margin-top:1.75rem; background:var(--subtle); border:1px solid var(--line); border-radius:16px; padding:1.4rem 1.5rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
-    .cta-strip h3 { margin:0 0 0.25rem; font-size:1.02rem; color:var(--ink); }
-    .cta-strip p { margin:0; font-size:0.88rem; color:var(--muted); max-width:58ch; }
+    main { max-width:1080px; margin:0 auto; padding:3rem 1.25rem 4.75rem; }
+    .eyebrow { display:inline-flex; align-items:center; gap:0.45rem; font-size:0.78rem; font-weight:600; color:var(--muted); background:#fff; border:1px solid var(--line); padding:0.28rem 0.8rem; border-radius:999px; margin-bottom:1rem; box-shadow:0 1px 2px rgba(15,23,42,0.04); }
+    .eyebrow-dot { width:6px; height:6px; border-radius:50%; background:var(--ok); }
+    h1 { font-family:var(--font-serif); font-size:clamp(1.95rem, 3.8vw, 2.6rem); font-weight:700; letter-spacing:-0.025em; line-height:1.12; margin:0 0 0.65rem; }
+    .lead { font-size:1.01rem; color:var(--muted); max-width:62ch; margin:0 0 1.85rem; line-height:1.62; }
+    .tool-filter-bar { display:flex; flex-wrap:wrap; gap:0.7rem; align-items:center; justify-content:space-between; margin:0 0 1.75rem; }
+    .tool-search { flex:1 1 250px; min-height:44px; padding:0.55rem 0.9rem; border:1px solid var(--line-strong); border-radius:10px; font:inherit; font-size:0.9rem; background:#fff; color:var(--ink); }
+    .tool-tabs { display:flex; flex-wrap:nowrap; overflow-x:auto; gap:0.45rem; padding-bottom:2px; -webkit-overflow-scrolling:touch; scrollbar-width:none; max-width:100%; }
+    .tool-tabs::-webkit-scrollbar { display:none; }
+    .tool-tab { flex:0 0 auto; min-height:38px; padding:0 0.88rem; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--muted); font:inherit; font-size:0.81rem; font-weight:600; cursor:pointer; white-space:nowrap; transition:all 0.14s; }
+    .tool-tab:hover { border-color:var(--line-strong); color:var(--ink); }
+    .tool-tab.active { background:var(--brand); color:#fff; border-color:var(--brand); }
+    .tools-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:1.25rem; }
+    .tool-card { display:flex; flex-direction:column; justify-content:space-between; background:#fff; border:1px solid var(--line); border-radius:16px; padding:1.5rem 1.55rem; transition:border-color 0.15s, box-shadow 0.15s, transform 0.15s; }
+    .tool-card:hover { border-color:var(--brand); box-shadow:0 12px 26px -16px rgba(15,23,42,0.18); transform:translateY(-2px); }
+    .tool-top { display:flex; align-items:center; justify-content:space-between; gap:0.5rem; margin-bottom:0.65rem; }
+    .tool-tag { font-size:0.73rem; font-weight:700; color:var(--brand); background:var(--brand-soft); padding:0.2rem 0.65rem; border-radius:999px; }
+    .tool-stage { font-size:0.76rem; color:var(--muted-2); font-weight:600; }
+    .tool-card h2 { font-size:1.08rem; font-weight:700; margin:0 0 0.45rem; letter-spacing:-0.015em; color:var(--ink); line-height:1.3; }
+    .tool-card p { font-size:0.89rem; color:var(--muted); margin:0 0 1.1rem; line-height:1.56; }
+    .tool-cta { font-size:0.86rem; font-weight:700; color:var(--ok); display:inline-flex; align-items:center; gap:0.3rem; }
+    .mirror-card { margin:2.4rem 0 0; border:1px solid var(--line); border-radius:16px; background:var(--paper); padding:1.55rem 1.65rem; }
+    .mirror-card h2 { font-family:var(--font-serif); font-size:1.3rem; margin:0 0 0.4rem; color:var(--ink); }
+    .mirror-card table { width:100%; border-collapse:collapse; font-size:0.84rem; margin-top:0.85rem; background:#fff; border-radius:10px; overflow:hidden; }
+    .mirror-card th, .mirror-card td { border:1px solid #E2E8F0; padding:0.55rem 0.75rem; text-align:left; }
+    .mirror-card th { background:#F1F5F9; color:#142B47; font-weight:700; }
+    .cta-strip { margin-top:2rem; background:var(--subtle); border:1px solid var(--line); border-radius:16px; padding:1.5rem 1.65rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
+    .cta-strip h3 { margin:0 0 0.25rem; font-size:1.04rem; color:var(--ink); }
+    .cta-strip p { margin:0; font-size:0.89rem; color:var(--muted); max-width:58ch; }
     .btn { display:inline-flex; align-items:center; justify-content:center; height:42px; padding:0 1.15rem; border-radius:10px; background:var(--brand); color:#fff; font-size:0.86rem; font-weight:600; white-space:nowrap; }
     .btn-outline { background:#fff; color:var(--brand); border:1px solid #CBD5E1; }
-    .sub-foot { margin-top:1.5rem; padding-top:1.1rem; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.6rem 1.2rem; font-size:0.8rem; color:var(--muted-2); }
+    .sub-foot { margin-top:1.75rem; padding-top:1.15rem; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.6rem 1.2rem; font-size:0.81rem; color:var(--muted-2); }
     .sub-foot a { color:var(--brand); font-weight:600; text-decoration:underline; text-underline-offset:2px; }
-    @media (max-width:760px) { .tools-grid { grid-template-columns:1fr; } }
+    @media (max-width:760px) {
+      main { padding:2.1rem 1rem 3.5rem; }
+      .tools-grid { grid-template-columns:1fr; gap:1.15rem; }
+      .tool-card { padding:1.35rem; }
+      .mirror-card { padding:1.25rem; }
+    }
   </style>
 </head>
 <body>
@@ -192,24 +213,12 @@
 <!-- BIVEC:HEADER:END -->
 
 <main>
-  <h1>17 calculadoras gratuitas APA 7 para tesis y encuestas</h1>
-  <p class="lead">Pega tus celdas desde Excel y descarga tablas y párrafos listos en Word (.docx), 100 % en tu navegador y sin subir tus datos a ningún servidor.</p>
-
-  <style>
-    .tool-filter-bar { display:flex; flex-wrap:wrap; gap:0.55rem; align-items:center; justify-content:space-between; margin:0 0 1.25rem; }
-    .tool-search { flex:1 1 240px; min-height:42px; padding:0.5rem 0.85rem; border:1px solid var(--line-strong,#CBD5E1); border-radius:10px; font:inherit; font-size:0.9rem; background:#fff; color:var(--ink,#0F172A); }
-    .tool-tabs { display:flex; flex-wrap:wrap; gap:0.4rem; }
-    .tool-tab { min-height:36px; padding:0 0.78rem; border-radius:999px; border:1px solid var(--line,#E2E8F0); background:#fff; color:var(--muted,#475569); font:inherit; font-size:0.8rem; font-weight:600; cursor:pointer; }
-    .tool-tab.active { background:var(--brand,#142B47); color:#fff; border-color:var(--brand,#142B47); }
-    .mirror-box { margin:1.6rem 0 0; border:1px solid var(--line,#E2E8F0); border-radius:13px; background:#F8FAFC; padding:1rem 1.2rem; }
-    .mirror-box summary { cursor:pointer; font-weight:700; font-size:0.9rem; color:var(--brand,#142B47); }
-    .mirror-box table { width:100%; border-collapse:collapse; font-size:0.82rem; margin-top:0.75rem; background:#fff; }
-    .mirror-box th, .mirror-box td { border:1px solid #E2E8F0; padding:0.45rem 0.6rem; text-align:left; }
-    .mirror-box th { background:#F1F5F9; color:#142B47; }
-  </style>
+  <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>17 herramientas APA 7 · 100 % en tu navegador</span>
+  <h1>Calculadoras gratuitas APA 7 para tesis y encuestas</h1>
+  <p class="lead">Pega tus celdas desde Excel y descarga tablas y párrafos listos en Word (.docx) con verificación matemática exacta frente a SPSS, Jamovi y R, sin subir tus datos a ningún servidor.</p>
 
   <div class="tool-filter-bar" role="search">
-    <input id="toolSearch" class="tool-search" type="search" placeholder="Busca: Spearman, Alfa de Cronbach, V de Aiken, muestra, normalidad..." aria-label="Buscar calculadora estadística" oninput="filterToolsGrid()" />
+    <input id="toolSearch" class="tool-search" type="search" placeholder="Buscar: Spearman, Alfa, V de Aiken..." aria-label="Buscar calculadora estadística" oninput="filterToolsGrid()" />
     <div class="tool-tabs" role="tablist" aria-label="Filtrar por categoría">
       <button type="button" class="tool-tab active" data-tcat="all" onclick="setToolCat('all',this)">Todas (17)</button>
       <button type="button" class="tool-tab" data-tcat="inicio" onclick="setToolCat('inicio',this)">Muestra y ética (2)</button>
@@ -425,10 +434,10 @@
     </a>
   </section>
 
-  <details class="mirror-box">
-    <summary>Compruébalo en 10 segundos: verificación espejo contra SPSS y Jamovi (dataset 5×4)</summary>
-    <p style="font-size:0.84rem;color:var(--muted);margin:0.55rem 0 0;">Copia esta mini-matriz Likert (5 casos × 4 ítems) y pégala en <a href="/herramientas/alfa-cronbach-omega/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Alfa de Cronbach</a>, SPSS (<code>RELIABILITY</code>) o Jamovi (<code>Reliability Analysis</code>) para verificar coincidencia exacta hasta el 3.er decimal:</p>
-    <pre style="background:#0F172A;color:#E2E8F0;padding:0.7rem 0.9rem;border-radius:8px;font-size:0.8rem;overflow-x:auto;margin:0.55rem 0;">1	2	1	2
+  <section class="mirror-card mirror-box" aria-labelledby="secMirror">
+    <h2 id="secMirror">Compruébalo en 10 segundos contra SPSS y Jamovi (kit docente)</h2>
+    <p style="font-size:0.88rem;color:var(--muted);margin:0 0 0.75rem;">Copia esta mini-matriz Likert (5 casos × 4 ítems) y pégala en <a href="/herramientas/alfa-cronbach-omega/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Alfa de Cronbach</a>, SPSS (<code>RELIABILITY</code>) o Jamovi para verificar coincidencia exacta hasta el 3.er decimal:</p>
+    <pre style="background:#0F172A;color:#E2E8F0;padding:0.75rem 0.95rem;border-radius:10px;font-size:0.82rem;overflow-x:auto;margin:0 0 0.85rem;">1	2	1	2
 2	2	2	3
 3	4	3	4
 4	4	4	5
@@ -440,11 +449,11 @@
         <tr><td>Media total (M) · DE</td><td>12,60 · 5,771</td><td>12,60 · 5,771</td><td><code>0,000</code></td></tr>
       </tbody>
     </table>
-    <div style="margin-top:0.8rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.6rem;padding-top:0.75rem;border-top:1px solid #E2E8F0;">
-      <span style="font-size:0.83rem;color:var(--muted);"><strong>¿Eres docente de Psicometría o Metodología?</strong> Descarga una base ficticia lista para práctica en clase (50 casos × 6 ítems Likert + 2 grupos).</span>
-      <button type="button" class="btn btn-outline" style="min-height:36px;font-size:0.82rem;cursor:pointer;" onclick="downloadTeachingPracticeCsv()">Descargar base de práctica (50 casos .csv) ↓</button>
+    <div style="margin-top:0.95rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;">
+      <span style="font-size:0.85rem;color:var(--muted);"><strong>¿Eres docente de Psicometría o Metodología?</strong> Descarga una base ficticia lista para práctica en clase (50 casos × 6 ítems Likert + 2 grupos).</span>
+      <button type="button" class="btn btn-outline" style="min-height:40px;font-size:0.83rem;cursor:pointer;" onclick="downloadTeachingPracticeCsv()">Descargar base de práctica (50 casos .csv) ↓</button>
     </div>
-  </details>
+  </section>
 
   <script>
     var _activeToolCat = "all";

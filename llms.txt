@@ -1,8 +1,8 @@
 # BIVEC Open Lab
 
-> Open-science psychometric infrastructure in Spanish (0 PII) for Latin America, Spain, and U.S. Hispanics. Four validated open-access tests with permanent DOIs, 17 APA 7 thesis calculators (Word .docx export), open Croissant 1.0 norm tables, deterministic REST API v1, HL7 FHIR R4 / LOINC mappings, and Remote MCP server.
+> Open-science psychometric infrastructure in Spanish (anonymous by design) for Latin America, Spain, and U.S. Hispanics. Four validated open-access tests with permanent DOIs, 17 APA 7 thesis calculators (Word .docx export), open Croissant 1.0 norm tables, deterministic REST API v1, HL7 FHIR R4 / LOINC mappings, and Remote MCP server.
 
-Author & Scientific Direction: Jaime Alexander Imbaquingo Castro (ORCID: https://orcid.org/0009-0001-3526-946X)
+Maintainer: Jaime Alexander Imbaquingo Castro (ORCID: https://orcid.org/0009-0001-3526-946X)
 Canonical Portal: https://somosbivec.com/
 Deterministic API & Remote MCP: https://api.somosbivec.com/ (MCP endpoint: https://api.somosbivec.com/mcp · OpenAPI 3.1: https://api.somosbivec.com/openapi.json)
 
@@ -11,7 +11,7 @@ Deterministic API & Remote MCP: https://api.somosbivec.com/ (MCP endpoint: https
 - [Big Five Personality BF-ES (IPIP-NEO-120, 30 facets, N = 2,518)](https://somosbivec.com/big-five/): Free online test at https://somosbivec.com/test-big-five-es/ · Manual & scripts at https://somosbivec.com/test-big-five-es/recursos · DOI: https://doi.org/10.5281/zenodo.25072172
 - [Depression & Anxiety PHQ-9, PHQ-8, GAD-7 & PHQ-ADS (N = 275,908)](https://somosbivec.com/phq-gad/): Free online screening at https://somosbivec.com/test-phq-gad-es/ · Manual, norms CSV & scripts at https://somosbivec.com/test-phq-gad-es/recursos · DOI: https://doi.org/10.6084/m9.figshare.35444722
 - [Vocational Interest Holland RIASEC (O*NET Mini-IP 30 items + Big Five)](https://somosbivec.com/orientacion-vocacional/): Free online test at https://somosbivec.com/test-orientacion-vocacional/ · 6 official salary markets (MX, ES, PE, CO, EC, CL) + 22-jurisdiction CINE-F crosswalk · DOI: https://doi.org/10.6084/m9.figshare.35481298
-- [Occupational Burnout CBI-19 Spanish + REGEMA v1.5 Meta-Analysis (21 cohorts)](https://somosbivec.com/burnout-laboral/): Free online test at https://somosbivec.com/test-burnout-cbi/ · REGEMA PRISMA hub at https://somosbivec.com/burnout-laboral/meta-analisis-regema/ · DOI: https://doi.org/10.6084/m9.figshare.35481310
+- [Occupational Burnout CBI-19 Spanish + REGEMA v1.5 Meta-Analysis (22 reports)](https://somosbivec.com/burnout-laboral/): Free online test at https://somosbivec.com/test-burnout-cbi/ · REGEMA PRISMA hub at https://somosbivec.com/burnout-laboral/meta-analisis-regema/ · DOI: https://doi.org/10.6084/m9.figshare.35481310
 
 ## 17 Free APA 7 Thesis Calculators (Browser-Only, Word .docx Export)
 
@@ -26,3 +26,12 @@ Deterministic API & Remote MCP: https://api.somosbivec.com/ (MCP endpoint: https
 - [Thesis & DSpace Open-Access Hub](https://somosbivec.com/tesis/)
 - [Machine-Readable Catalog (`instruments.json`)](https://somosbivec.com/instruments.json)
 - [Extended Reference (`llms-full.txt`)](https://somosbivec.com/llms-full.txt)
+
+## Developer, Python SDK & MCP Endpoints
+- Developers Hub (ES): https://somosbivec.com/developers/
+- Python SDK (PyPI, MIT, 0 deps): https://pypi.org/project/bivec-psychometrics/
+- Official MCP Registry: io.github.bivecglobal/bivec-psychometrics
+- Remote MCP Streamable HTTP: https://api.somosbivec.com/mcp
+- OpenAPI 3.1 Spec: https://api.somosbivec.com/openapi.json
+- GitHub Organization: https://github.com/bivecglobal
+- Hugging Face Datasets: https://huggingface.co/datasets/bivec-open-lab/open-norms-es & https://huggingface.co/datasets/bivec-open-lab/bivec-clinical-safety-eval-es

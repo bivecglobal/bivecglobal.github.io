@@ -44,7 +44,7 @@
       "@id": "https://somosbivec.com/#organization",
       "name": "BIVEC Open Lab",
       "url": "https://somosbivec.com/",
-      "logo": "https://somosbivec.com/og-bivec.png",
+      "logo": "https://somosbivec.com/logo-bivec-512.png",
       "email": "lab@somosbivec.com",
       "sameAs": [
         "https://github.com/bivecglobal",
@@ -709,7 +709,8 @@ function updateInstSimulator() {
   const n = Number(document.getElementById("simN").value || 250);
   const fmt = v => Number(v).toLocaleString("es-ES");
   document.getElementById("simNLabel").textContent = fmt(n) + " personas";
-  const commercialUsd = n * 14;
+  const commercialLow = n * 5;
+  const commercialHigh = n * 12;
   let bivecUsd = 0, bivecLbl = "USD 0 (Gratis)", recTxt = "";
   if (n <= 200) {
     bivecUsd = 0;
@@ -728,11 +729,11 @@ function updateInstSimulator() {
     bivecLbl = "USD 149 / año (BIVEC Pro)";
     recTxt = "Recomendación: con BIVEC Pro ($149 USD/año) divide tu cohorte en grupos de hasta 2.000 personas (ej. por sede, carrera o grado); todos los grupos quedan incluidos sin costo extra.";
   }
-  const savings = Math.max(0, commercialUsd - bivecUsd);
-  const pct = commercialUsd > 0 ? ((savings / commercialUsd) * 100).toFixed(1).replace(".", ",") : "0,0";
-  document.getElementById("simCommercial").textContent = "USD " + fmt(commercialUsd) + " (ref. USD 5–15/uso)";
+  const savLow = Math.max(0, commercialLow - bivecUsd);
+  const savHigh = Math.max(0, commercialHigh - bivecUsd);
+  document.getElementById("simCommercial").textContent = `USD ${fmt(commercialLow)}–${fmt(commercialHigh)} (ref. editoriales $5–$12/uso)`;
   document.getElementById("simBivec").textContent = bivecLbl;
-  document.getElementById("simSavings").textContent = `Ahorro estimado: USD ${fmt(savings)} (${pct} %) · tarifa fija`;
+  document.getElementById("simSavings").textContent = `Ahorro estimado: USD ${fmt(savLow)}–${fmt(savHigh)} frente a licencias por uso (tarifa fija)`;
   const recEl = document.getElementById("simRec");
   const ctaHtml = n <= 200
     ? ` <a href="../app/?mode=register" style="color:var(--brand);font-weight:700;text-decoration:underline;margin-left:0.35rem;" rel="nofollow">Empezar gratis →</a>`
