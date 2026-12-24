@@ -127,6 +127,7 @@
 </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="image" type="image/webp" href="./img/hero-researcher-bivec-680.webp" imagesrcset="./img/hero-researcher-bivec-480.webp 480w, ./img/hero-researcher-bivec-680.webp 680w" imagesizes="(max-width: 720px) 92vw, 460px" fetchpriority="high" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
   <style>
     @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
@@ -163,80 +164,40 @@
     summary { user-select: none; -webkit-user-select: none; }
     summary::-webkit-details-marker { display: none; }
 
-    /* CABECERA UNIFICADA CON MENÚ MÓVIL */
-    header {
-      position: sticky; top: 0; z-index: 40;
-      height: 60px; padding: 0 1.25rem;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: saturate(180%) blur(12px); -webkit-backdrop-filter: saturate(180%) blur(12px);
-      border-bottom: 1px solid var(--line);
-    }
-    .head-in { max-width: 1080px; height: 100%; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-    .brand { display: inline-flex; align-items: center; gap: 0.42rem; white-space: nowrap; flex-shrink: 0; }
-    .brand-parent { font-weight: 700; font-size: 0.98rem; letter-spacing: -0.025em; color: var(--ink); }
-    .brand-arm { font-weight: 400; font-size: 0.94rem; color: var(--muted-2); letter-spacing: -0.015em; }
-    .desk-nav { display: flex; align-items: center; gap: 1.5rem; font-size: 0.875rem; color: var(--muted); margin-left: auto; margin-right: 0.5rem; }
-    .desk-nav a { font-weight: 500; white-space: nowrap; transition: color 0.14s; }
-    .desk-nav a.active { color: var(--ink); font-weight: 600; }
-    @media (hover:hover) and (pointer:fine) { .desk-nav a:hover { color: var(--ink); } }
-    .head-actions { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
-    .nav-pill {
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.38rem;
-      height: 36px; padding: 0 0.95rem; border-radius: 9px; white-space: nowrap;
-      background:#fff; color:var(--brand) !important; border:1px solid var(--line-strong); font-size: 0.83rem; font-weight: 600;
-      transition: background 0.14s;
-    }
-    .nav-pill.signed { background: var(--brand-soft); color: var(--brand) !important; border: 1px solid var(--line-strong); }
-    @media (hover:hover) and (pointer:fine) {
-      .nav-pill:hover { background:var(--subtle); border-color:var(--brand); }
-      .nav-pill.signed:hover { background: #E2E8F0; }
-    }
-    .menu-btn {
-      display: none; width: 36px; height: 36px; padding: 0; border-radius: 9px;
-      border: 1px solid var(--line); background: #fff; color: var(--ink);
-      align-items: center; justify-content: center; cursor: pointer;
-      transition: background 0.14s, border-color 0.14s;
-    }
-    .menu-btn:hover { background: var(--subtle); border-color: var(--line-strong); }
-    .menu-lines { width: 16px; height: 10px; position: relative; display: block; }
-    .menu-lines span {
-      position: absolute; left: 0; right: 0; height: 1.75px; border-radius: 2px; background: currentColor;
-      transition: transform 0.18s ease, top 0.18s ease;
-    }
-    .menu-lines span:first-child { top: 1px; }
-    .menu-lines span:last-child { top: 7px; }
-    .menu-btn[aria-expanded="true"] .menu-lines span:first-child { top: 4px; transform: rotate(45deg); }
-    .menu-btn[aria-expanded="true"] .menu-lines span:last-child { top: 4px; transform: rotate(-45deg); }
-    .mob-drawer {
-      position: absolute; left: 0; right: 0; top: 60px; z-index: 41;
-      background: #fff; border-bottom: 1px solid var(--line);
-      box-shadow: 0 16px 36px -12px rgba(15, 23, 42, 0.14);
-      padding: 0.45rem 1rem 0.85rem;
-    }
-    .mob-drawer[hidden], .mob-backdrop[hidden] { display: none; }
-    .mob-drawer-nav { display: flex; flex-direction: column; }
-    .mob-drawer-nav a {
-      display: flex; align-items: center; justify-content: space-between;
-      min-height: 48px; padding: 0 0.4rem;
-      font-size: 0.94rem; font-weight: 500; color: var(--ink);
-    }
-    .mob-drawer-nav a + a { border-top: 1px solid #F1F5F9; }
-    .mob-drawer-nav a.active { color: var(--brand); font-weight: 600; }
-    .mob-sub { font-size: 0.78rem; font-weight: 400; color: var(--muted-2); }
-    .mob-backdrop { position: fixed; inset: 60px 0 0 0; z-index: 35; background: rgba(15, 23, 42, 0.24); backdrop-filter: blur(2px); }
+    /* CABECERA CRÍTICA INLINE (0 ms render-blocking antes de bivec-chrome.css) */
+    header.bvc-hdr { position: sticky; top: 0; z-index: 60; height: 60px; padding: 0 1.25rem; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .bvc-hdr-in { max-width: 1120px; height: 100%; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .bvc-brand { display: inline-flex; align-items: center; gap: 0.48rem; letter-spacing: -0.02em; white-space: nowrap; flex-shrink: 0; }
+    .bvc-brand-p { font-weight: 800; font-size: 1rem; color: var(--ink); }
+    .bvc-brand-a { font-weight: 500; font-size: 0.94rem; color: var(--muted); }
+    nav.bvc-nav { display: flex; align-items: center; gap: 0.2rem; }
+    .bvc-nav-item { position: relative; display: inline-flex; align-items: center; }
+    .bvc-nav-link, .bvc-nav-trigger { appearance: none; border: none; background: transparent; font: inherit; font-size: 0.875rem; font-weight: 500; color: var(--muted); padding: 0.44rem 0.72rem; border-radius: 8px; display: inline-flex; align-items: center; gap: 0.3rem; cursor: pointer; white-space: nowrap; }
+    .bvc-dd { position: absolute; opacity: 0; visibility: hidden; pointer-events: none; }
+    .bvc-actions { display: inline-flex; align-items: center; gap: 0.55rem; flex-shrink: 0; }
+    .bvc-acct-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; height: 36px; padding: 0 0.92rem; border-radius: 9px; font-size: 0.83rem; font-weight: 600; color: var(--ink); background: #FFFFFF; border: 1px solid var(--line-strong); white-space: nowrap; }
+    .bvc-acct-in { display: none; align-items: center; gap: 0.4rem; }
+    .bvc-acct-out { display: inline-flex; align-items: center; }
+    html.bvc-signed .bvc-acct-out { display: none; }
+    html.bvc-signed .bvc-acct-in { display: inline-flex; }
+    .bvc-menu-btn { display: none; width: 42px; height: 42px; border-radius: 10px; border: 1px solid var(--line); background: #FFFFFF; color: var(--ink); align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+    .bvc-menu-lines { width: 17px; height: 12px; display: flex; flex-direction: column; justify-content: space-between; }
+    .bvc-menu-lines span { display: block; height: 1.8px; width: 100%; background: currentColor; border-radius: 2px; }
+    .bvc-mob-drw[hidden], .bvc-mob-bg[hidden] { display: none !important; }
+    @media (max-width: 900px) { header.bvc-hdr { height: 52px; padding: 0 0.85rem; } nav.bvc-nav { display: none; } .bvc-menu-btn { display: inline-flex; } .bvc-acct-btn { height: 38px; padding: 0 0.85rem; } }
 
     main { width: 100%; padding: 0; }
     .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.4rem; }
 
-    /* ANIMACIONES SUAVES Y ACCESIBLES */
-    @keyframes bvcPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.38); } 60% { box-shadow: 0 0 0 6px rgba(15, 118, 110, 0); } }
+    /* ANIMACIONES SUAVES Y 100 % COMPUESTAS EN GPU */
+    @keyframes bvcPulseRing { 0% { transform: scale(1); opacity: 0.48; } 70%, 100% { transform: scale(2.5); opacity: 0; } }
     @keyframes bvcFloatIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
     .rv { transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
     html.bvc-anim .rv { opacity: 0; transform: translateY(16px); }
     html.bvc-anim .rv.in { opacity: 1; transform: translateY(0); }
     @media (prefers-reduced-motion: reduce) {
       html.bvc-anim .rv { opacity: 1 !important; transform: none !important; transition: none !important; }
-      .hero-badge-dot { animation: none !important; }
+      .hero-badge-dot::after { animation: none !important; }
     }
 
     /* BAND 1: HERO EDITORIAL CON PRESENCIA HUMANA + PRUEBA PSICOMÉTRICA FLOTANTE */
@@ -262,8 +223,12 @@
       box-shadow: 0 2px 8px -4px rgba(15, 23, 42, 0.12);
     }
     .hero-badge-dot {
-      width: 7px; height: 7px; border-radius: 50%; background: var(--ok);
-      animation: bvcPulse 2.4s infinite;
+      position: relative; width: 7px; height: 7px; border-radius: 50%; background: var(--ok);
+    }
+    .hero-badge-dot::after {
+      content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--ok);
+      animation: bvcPulseRing 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      will-change: transform, opacity;
     }
     h1 {
       font-family: var(--font-sans);
@@ -542,24 +507,20 @@
     }
     .spec-foot a { color: var(--brand); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
 
-    /* BAND 4: BENTO ASIMÉTRICO EDITORIAL (¿QUÉ NECESITAS RESOLVER HOY?) */
+    /* BAND 4: RUTAS DIRECTAS EQUILIBRADAS (¿QUÉ NECESITAS RESOLVER HOY?) */
     .cep-band { padding: 4.2rem 0 3.4rem; background: #FFFFFF; }
-    .cep-grid { display: grid; grid-template-columns: 1.32fr 1fr 1fr; gap: 1.25rem; }
+    .cep-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
     .cep-card {
       background: #FFFFFF; border: 1px solid var(--line); border-radius: 18px;
       padding: 1.55rem 1.55rem 1.45rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.15rem;
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .cep-card:hover { transform: translateY(-3px); border-color: var(--brand); box-shadow: 0 16px 32px -20px rgba(15, 23, 42, 0.22); }
-    .cep-card.featured {
-      background: linear-gradient(155deg, #F3F7FC 0%, #FFFFFF 100%);
-      border-color: #CBD5E1; border-top: 3px solid var(--brand);
-    }
     .cep-ico {
       width: 42px; height: 42px; border-radius: 11px; margin-bottom: 0.9rem;
       display: inline-flex; align-items: center; justify-content: center;
     }
-    .cep-ico.navy { background: #142B47; color: #FFFFFF; }
+    .cep-ico.navy { background: #EBF1F8; color: #142B47; border: 1px solid rgba(20, 43, 71, 0.14); }
     .cep-ico.teal { background: #E6F6F3; color: #0F766E; border: 1px solid rgba(15, 118, 110, 0.16); }
     .cep-ico.cobalt { background: #EAF0FD; color: #1D4ED8; border: 1px solid rgba(29, 78, 216, 0.16); }
     .cep-kicker { font-size: 0.74rem; font-weight: 700; color: var(--brand); letter-spacing: 0.02em; margin-bottom: 0.3rem; }
@@ -674,8 +635,9 @@
   </style>
   <!-- BIVEC:CHROME:START -->
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261224v161" />
-  <script src="/shared/bivec-chrome.js?v=20261224v161" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261224v164" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261224v164" /></noscript>
+  <script src="/shared/bivec-chrome.js?v=20261224v164" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body>
@@ -765,7 +727,7 @@
 
         <div class="hero-stage">
           <div class="hero-portrait-frame">
-            <img src="./img/hero-researcher-bivec.webp" alt="Investigadora y psicóloga latinoamericana con cuaderno de campo en campus universitario" width="920" height="980" fetchpriority="high" />
+            <img src="./img/hero-researcher-bivec-680.webp" srcset="./img/hero-researcher-bivec-480.webp 480w, ./img/hero-researcher-bivec-680.webp 680w" sizes="(max-width: 720px) 92vw, 460px" alt="Investigadora y psicóloga latinoamericana con cuaderno de campo en campus universitario" width="680" height="724" fetchpriority="high" />
             <div class="hero-pill-top">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
               <span>N = 275.908 · Baremos en español</span>
@@ -1120,12 +1082,12 @@
       </div>
 
       <div class="cep-grid">
-        <a class="cep-card featured rv" href="./tesis/">
+        <a class="cep-card rv" href="./tesis/">
           <div>
             <span class="cep-ico navy" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
             <div class="cep-kicker">01 · Tesis, TFG o artículo</div>
             <h3>Respaldo metodológico para tu jurado y DSpace</h3>
-            <p>Compara escalas de dominio público anexables legalmente en tu repositorio, genera tu redacción APA 7 con DOIs en 60 segundos y descarga la Ficha para tu Tutor en Word.</p>
+            <p>Compara escalas de dominio público anexables legalmente en tu repositorio, genera tu redacción APA 7 con DOIs y descarga la Ficha para tu Tutor en Word.</p>
             <div class="cep-tags"><span>Apto DSpace</span><span>Ficha Word Tutor</span><span>Citas .ris / .bib</span></div>
           </div>
           <span class="cep-link">Abrir guía para tesis <span class="arr" aria-hidden="true">→</span></span>
@@ -1137,6 +1099,7 @@
             <div class="cep-kicker">02 · Consulta, colegio o equipo</div>
             <h3>Crea enlaces anónimos y carpetas</h3>
             <p>Aplica 1 a 1 sin límite o en grupos hasta 200 personas gratis, une 2 tests seguidos y descarga PDFs y matriz Excel/SPSS.</p>
+            <div class="cep-tags"><span>1 a 1 ilimitado</span><span>Grupos ≤ 200</span><span>PDF y Excel</span></div>
           </div>
           <span class="cep-link">Entrar a Mi cuenta <span class="arr" aria-hidden="true">→</span></span>
         </a>
@@ -1147,6 +1110,7 @@
             <div class="cep-kicker">03 · Ya tengo mi matriz en Excel</div>
             <h3>Calcula y baja tablas Word APA&nbsp;7</h3>
             <p>Alfa y Omega, V de Aiken, Shapiro-Wilk, Spearman, Mann-Whitney, Chi-cuadrado, baremos y RCI 100 % en tu navegador.</p>
+            <div class="cep-tags"><span>100 % local</span><span>Paridad 0,000</span><span>Word .docx</span></div>
           </div>
           <span class="cep-link">Abrir 17 calculadoras <span class="arr" aria-hidden="true">→</span></span>
         </a>
@@ -1326,7 +1290,7 @@
       </div>
 
       <div class="bvc-ftr-col">
-        <h4>Tests validados</h4>
+        <p class="bvc-ftr-h">Tests validados</p>
         <a href="/evaluacion/">Catálogo de 4 tests</a>
         <a href="/big-five/">Big Five (IPIP-NEO-120)</a>
         <a href="/phq-gad/">PHQ-9 y GAD-7</a>
@@ -1335,7 +1299,7 @@
       </div>
 
       <div class="bvc-ftr-col">
-        <h4>Tesis y herramientas</h4>
+        <p class="bvc-ftr-h">Tesis y herramientas</p>
         <a href="/tesis/">Guía y matriz para tesis</a>
         <a href="/herramientas/">17 calculadoras APA 7</a>
         <a href="/instituciones/#planes">Planes y capacidades</a>
@@ -1344,7 +1308,7 @@
       </div>
 
       <div class="bvc-ftr-col">
-        <h4>Proyecto y ética</h4>
+        <p class="bvc-ftr-h">Proyecto y ética</p>
         <a href="/nosotros/">Acerca del proyecto</a>
         <a href="/impacto/">Transparencia y estado</a>
         <a href="/privacidad/">Privacidad y anonimato</a>
@@ -1353,7 +1317,7 @@
       </div>
 
       <div class="bvc-ftr-col">
-        <h4>Desarrolladores e IA</h4>
+        <p class="bvc-ftr-h">Desarrolladores e IA</p>
         <a href="/developers/">Portal API, MCP y PyPI</a>
         <a href="/en/datasets/">Datasets abiertos (EN)</a>
         <a href="/llms.txt">Índice técnico (llms.txt)</a>
