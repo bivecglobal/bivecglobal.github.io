@@ -632,7 +632,24 @@
               <span><strong>Burnout Laboral (CBI-19)</strong><small style="display:block;font-size:0.74rem;color:var(--muted);font-weight:400;">13 o 19 preguntas · 3 min · 3 subescalas</small></span>
               <span class="cs-chk" style="display:none;color:var(--accent);flex-shrink:0;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
             </button>
+            <button type="button" class="cselect-opt" data-family="nom035" onclick="pickEvalFamily('nom035',this)">
+              <span><strong>NOM-035 México (STPS · Guías I, II y III)</strong><small style="display:block;font-size:0.74rem;color:var(--muted);font-weight:400;">20, 46 o 72 ítems · Informe Word Numeral 7.7</small></span>
+              <span class="cs-chk" style="display:none;color:var(--accent);flex-shrink:0;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            </button>
+            <button type="button" class="cselect-opt" data-family="mdt58" onclick="pickEvalFamily('mdt58',this)">
+              <span><strong>Riesgo Psicosocial Ecuador (MDT-58 · SUT 2026)</strong><small style="display:block;font-size:0.74rem;color:var(--muted);font-weight:400;">58 ítems · D.E. 255 / MDT-2025-102 · Word y Plan SUT</small></span>
+              <span class="cs-chk" style="display:none;color:var(--accent);flex-shrink:0;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
+            </button>
           </div>
+        </div>
+      </div>
+      <div id="evNomSubWrap" class="field" style="display:none;">
+        <label>Guía de Referencia NOM-035</label>
+        <input type="hidden" id="evNomSub" value="nom035-g2-mx-1.0">
+        <div id="evNomSubGrid" class="seg-grid seg-3">
+          <button type="button" class="seg-opt" data-v="nom035-g1-mx-1.0" onclick="pickNomSub('nom035-g1-mx-1.0',this)">Guía I (ATS)<small>20 ítems</small></button>
+          <button type="button" class="seg-opt active" data-v="nom035-g2-mx-1.0" onclick="pickNomSub('nom035-g2-mx-1.0',this)">Guía II<small>16–50 trab. · 46</small></button>
+          <button type="button" class="seg-opt" data-v="nom035-g3-mx-1.0" onclick="pickNomSub('nom035-g3-mx-1.0',this)">Guía III<small>&gt;50 trab. · 72</small></button>
         </div>
       </div>
       <div id="evPhqSubWrap" class="field" style="display:none;">
@@ -949,6 +966,8 @@ const BFES_URL = `${location.origin}/test-big-five-es/`;
 const PHQGAD_URL = `${location.origin}/test-phq-gad-es/`;
 const VOC_URL = `${location.origin}/test-orientacion-vocacional/`;
 const CBI_URL = `${location.origin}/test-burnout-cbi/`;
+const NOM035_URL = `${location.origin}/test-nom-035/`;
+const MDT58_URL = `${location.origin}/test-riesgo-psicosocial-ecuador/`;
 function instMeta(id) {
   const map = {
     "bf-es-1.3": { base: BFES_URL, family: "bf-es", tag: "BF-ES", name: "Big Five (BF-ES)", dur: "8–12 min", directParam: "directo=1", modeParam: "" },
@@ -957,7 +976,11 @@ function instMeta(id) {
     "gad7-es-1.0": { base: PHQGAD_URL, family: "phq-gad", tag: "GAD-7", name: "Ansiedad (GAD-7)", dur: "1–2 min", directParam: "applyHere=1", modeParam: "&mode=gad7" },
     "phq8-gad7-es-1.0": { base: PHQGAD_URL, family: "phq-gad", tag: "PHQ8+GAD", name: "Depresión y Ansiedad (PHQ-8 + GAD-7)", dur: "2–3 min", directParam: "applyHere=1", modeParam: "&mode=phq8" },
     "onet-mini-ip-es-1.0": { base: VOC_URL, family: "vocacional", tag: "HOLLAND", name: "Orientación Vocacional (Holland)", dur: "3–4 min", directParam: "directo=1", modeParam: "" },
-    "cbi-19-es-1.0": { base: CBI_URL, family: "burnout", tag: "CBI-19", name: "Burnout Laboral (CBI-19)", dur: "3 min", directParam: "applyHere=1", modeParam: "" }
+    "cbi-19-es-1.0": { base: CBI_URL, family: "burnout", tag: "CBI-19", name: "Burnout Laboral (CBI-19)", dur: "3 min", directParam: "applyHere=1", modeParam: "" },
+    "nom035-g1-mx-1.0": { base: NOM035_URL, family: "nom035", tag: "NOM-035 I", name: "NOM-035 Guía I · ATS (México)", dur: "2–3 min", directParam: "guia=g1", modeParam: "&guia=g1" },
+    "nom035-g2-mx-1.0": { base: NOM035_URL, family: "nom035", tag: "NOM-035 II", name: "NOM-035 Guía II · 46 ítems (México)", dur: "6–8 min", directParam: "guia=g2", modeParam: "&guia=g2" },
+    "nom035-g3-mx-1.0": { base: NOM035_URL, family: "nom035", tag: "NOM-035 III", name: "NOM-035 Guía III · 72 ítems (México)", dur: "10–12 min", directParam: "guia=g3", modeParam: "&guia=g3" },
+    "mdt-rps-58-ec-1.0": { base: MDT58_URL, family: "mdt58", tag: "MDT-58 EC", name: "Riesgo Psicosocial MDT-58 (Ecuador)", dur: "8–10 min", directParam: "directo=1", modeParam: "" }
   };
   return map[id] || map["bf-es-1.3"];
 }
@@ -2620,7 +2643,11 @@ function pickEvalFamily(fam, btn) {
               ? "Orientación Vocacional (Holland · 30 preguntas)"
               : (fam === "burnout"
                   ? "Burnout Laboral (CBI-19 · 13 o 19 preguntas)"
-                  : "Big Five · Personalidad (120 preguntas)")));
+                  : (fam === "nom035"
+                      ? "NOM-035 México (STPS · Guías I, II y III)"
+                      : (fam === "mdt58"
+                          ? "Riesgo Psicosocial Ecuador (MDT-58 · SUT 2026)"
+                          : "Big Five · Personalidad (120 preguntas)")))));
   }
   document.querySelectorAll("#csInstrument .cselect-opt").forEach(o => {
     const on = o.dataset.family === fam || (btn && o === btn);
@@ -2631,6 +2658,15 @@ function pickEvalFamily(fam, btn) {
   document.getElementById("csInstrument")?.classList.remove("open");
   const subWrap = document.getElementById("evPhqSubWrap");
   if (subWrap) subWrap.style.display = (fam === "phq-gad") ? "block" : "none";
+  const nomWrap = document.getElementById("evNomSubWrap");
+  if (nomWrap) nomWrap.style.display = (fam === "nom035") ? "block" : "none";
+  syncEvalInstrument();
+}
+
+function pickNomSub(val, btn) {
+  const el = document.getElementById("evNomSub");
+  if (el) el.value = val;
+  document.querySelectorAll("#evNomSubGrid .seg-opt").forEach(b => b.classList.toggle("active", b.dataset.v === val));
   syncEvalInstrument();
 }
 
@@ -2656,6 +2692,8 @@ function pickPhqSub(val, btn) {
 function familyToInstrumentId(famName) {
   if (famName === "vocacional") return "onet-mini-ip-es-1.0";
   if (famName === "burnout") return "cbi-19-es-1.0";
+  if (famName === "nom035") return document.getElementById("evNomSub")?.value || "nom035-g2-mx-1.0";
+  if (famName === "mdt58") return "mdt-rps-58-ec-1.0";
   if (famName === "phq-gad") return getBatteryPhqInstrument();
   return "bf-es-1.3";
 }
@@ -2680,6 +2718,10 @@ function syncEvalInstrument() {
     finalId = "onet-mini-ip-es-1.0";
   } else if (fam === "burnout") {
     finalId = "cbi-19-es-1.0";
+  } else if (fam === "nom035") {
+    finalId = document.getElementById("evNomSub")?.value || "nom035-g2-mx-1.0";
+  } else if (fam === "mdt58") {
+    finalId = "mdt-rps-58-ec-1.0";
   } else if (fam === "battery") {
     finalId = familyToInstrumentId(bat1);
   }
