@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Calculadora KMO y Esfericidad de Bartlett Online (AFE / APA 7) | BIVEC</title>
+  <meta name="description" content="Calcula gratis el índice KMO (Kaiser-Meyer-Olkin), la medida anti-imagen MSA por ítem, determinante det(R) y Prueba de Esfericidad de Bartlett desde Excel con tabla Word APA 7." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://somosbivec.com/herramientas/kmo-bartlett-online/" />
+  <link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/kmo-bartlett-online/" />
+  <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/kmo-bartlett-online/" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:site_name" content="BIVEC Open Lab" />
+  <meta property="og:title" content="Calculadora KMO y Esfericidad de Bartlett Online (AFE / APA 7) | BIVEC" />
+  <meta property="og:description" content="Calcula gratis el índice KMO (Kaiser-Meyer-Olkin), la medida anti-imagen MSA por ítem, determinante det(R) y Prueba de Esfericidad de Bartlett desde Excel con tabla Word APA 7." />
+  <meta property="og:url" content="https://somosbivec.com/herramientas/kmo-bartlett-online/" />
+  <meta property="og:image" content="https://somosbivec.com/og-bivec.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Calculadora KMO y Esfericidad de Bartlett Online (AFE / APA 7) | BIVEC" />
+  <meta name="twitter:description" content="Calcula gratis el índice KMO (Kaiser-Meyer-Olkin), la medida anti-imagen MSA por ítem, determinante det(R) y Prueba de Esfericidad de Bartlett desde Excel con tabla Word APA 7." />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://somosbivec.com/#organization",
+      "name": "BIVEC Open Lab",
+      "url": "https://somosbivec.com/"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://somosbivec.com/nosotros/#person",
+      "name": "Jaime Alexander Imbaquingo Castro",
+      "url": "https://somosbivec.com/nosotros/",
+      "sameAs": [
+        "https://orcid.org/0009-0001-3526-946X",
+        "https://scholar.google.com/citations?user=mNEt-mgAAAAJ",
+        "https://alexandericastro.github.io/"
+      ],
+      "affiliation": {
+        "@id": "https://somosbivec.com/#organization"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Calculadora de KMO y Prueba de Esfericidad de Bartlett Online: BIVEC Open Lab",
+      "url": "https://somosbivec.com/herramientas/kmo-bartlett-online/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "es",
+      "isAccessibleForFree": true,
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@id": "https://somosbivec.com/nosotros/#person"
+      },
+      "publisher": {
+        "@id": "https://somosbivec.com/#organization"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "citation": [
+        "Kaiser, H. F. (1974). An index of factorial simplicity. Psychometrika, 39(1), 31-36.",
+        "Bartlett, M. S. (1950). Tests of significance in factor analysis. British Journal of Statistical Psychology, 3(2), 77-85."
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://somosbivec.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Herramientas",
+          "item": "https://somosbivec.com/herramientas/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "KMO y Bartlett (AFE)",
+          "item": "https://somosbivec.com/herramientas/kmo-bartlett-online/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Qué valor de KMO se considera bueno para una tesis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Según la escala clásica de Kaiser (1974): ≥ 0,90 es maravilloso, 0,80–0,89 meritorio, 0,70–0,79 mediano (recomendado como estándar), 0,60–0,69 mediocre, 0,50–0,59 miserable y < 0,50 inaceptable."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué hago si un ítem tiene MSA anti-imagen menor a 0,50?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un ítem con MSA < 0,50 comparte muy poca varianza común con el resto de la escala. Se recomienda revisar su redacción o eliminarlo de uno en uno y volver a calcular KMO."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Por qué me aparece el aviso de matriz singular o colineal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ocurre cuando dos ítems son idénticos, un ítem tiene varianza cero (todos respondieron igual), incluiste la columna del puntaje total junto con los ítems, o tienes menos personas que ítems (n ≤ p)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Esta herramienta reemplaza al análisis de fiabilidad Alfa y Omega?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, son complementarios: KMO y Bartlett justifican la validez de constructo mediante AFE; después debes reportar consistencia interna con Alfa de Cronbach y Omega de McDonald."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <!-- BIVEC:CHROME:START -->
+  <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
+  <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
+  <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261225v190" />
+  <script src="/shared/bivec-chrome.js?v=20261225v190" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261225v190" defer></script>
+  <!-- BIVEC:CHROME:END -->
+  <style>
+    :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--muted-2:#475569;--brand:#142B47;--brand-hover:#0F2138;--brand-soft:#EEF3F9;--ok:#0F766E;--ok-soft:#ECFDF5;--warn:#92400E;--warn-soft:#FFFBEB;--err:#991B1B;--err-soft:#FEF2F2;--line:#E2E8F0;--line-strong:#CBD5E1;--font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.58;-webkit-font-smoothing:antialiased}
+    main{max-width:1040px;margin:0 auto;padding:2.2rem 1.25rem 4.2rem}
+    .crumb{font-size:.8rem;color:var(--muted-2);margin-bottom:.75rem;display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
+    .crumb a{color:var(--muted);text-decoration:none}
+    .crumb a:hover{color:var(--brand);text-decoration:underline}
+    .eyebrow{display:inline-flex;align-items:center;font-size:.75rem;font-weight:700;color:var(--brand);background:var(--brand-soft);border:1px solid #D6E2F0;padding:.24rem .72rem;border-radius:999px;margin-bottom:.65rem}
+    h1{font-size:clamp(1.62rem,3.3vw,2.25rem);font-weight:800;letter-spacing:-.025em;line-height:1.15;margin:0 0 .55rem;color:var(--ink)}
+    .lead{font-size:.98rem;color:var(--muted);max-width:74ch;margin:0 0 1rem}
+    .when-box{display:flex;gap:.75rem;align-items:flex-start;background:var(--brand-soft);border:1px solid #D6E2F0;border-left:4px solid var(--brand);border-radius:12px;padding:.85rem 1rem;margin-bottom:1.35rem;font-size:.89rem;color:#1E293B}
+    .when-box strong{color:var(--brand)}
+    .grid-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1.25rem;align-items:start}
+    .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.35rem 1.4rem;min-width:0}
+    .card h2{font-size:1.05rem;font-weight:700;margin:0 0 .7rem;color:var(--ink)}
+    .mini-guide{font-size:.81rem;color:var(--muted);background:var(--subtle);border:1px solid var(--line);border-radius:10px;padding:.6rem .78rem;margin-bottom:.75rem}
+    textarea,input[type="number"],input[type="text"],select{width:100%;max-width:100%;padding:.68rem .82rem;border:1px solid var(--line-strong);border-radius:10px;font-family:inherit;font-size:.88rem;color:var(--ink);background:#fff}
+    textarea{min-height:220px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;line-height:1.45;resize:vertical}
+    .in-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin-bottom:.75rem}
+    .in-row-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin-bottom:.75rem}
+    .field label{display:block;font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:.3rem}
+    .mode-pills{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.9rem}
+    .mpill{padding:.48rem .88rem;border-radius:10px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;min-height:40px}
+    .mpill.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+    .kpi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-bottom:.9rem}
+    .kpi-grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.55rem;margin-bottom:.9rem}
+    .kpi{background:var(--subtle);border:1px solid var(--line);border-radius:11px;padding:.7rem .78rem}
+    .kpi span{display:block;font-size:.72rem;color:var(--muted-2);font-weight:600}
+    .kpi strong{font-size:1.12rem;color:var(--brand);font-variant-numeric:tabular-nums}
+    .verdict{border-radius:12px;padding:.85rem .98rem;font-size:.87rem;margin-bottom:.9rem;border:1px solid var(--line);line-height:1.5}
+    .v-ok{background:var(--ok-soft);color:#065F46;border-color:#A7F3D0}
+    .v-warn{background:var(--warn-soft);color:var(--warn);border-color:#FDE68A}
+    .v-err{background:var(--err-soft);color:var(--err);border-color:#FECACA}
+    .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-bottom:.95rem}
+    table{width:100%;border-collapse:collapse;font-size:.83rem;font-variant-numeric:tabular-nums}
+    th,td{padding:.55rem .65rem;border-bottom:1px solid #F1F5F9;text-align:center}
+    th:first-child,td:first-child{text-align:left}
+    th{background:#F8FAFC;color:var(--muted);font-size:.75rem;font-weight:700}
+    .pill-ok{display:inline-block;padding:.14rem .55rem;border-radius:999px;font-size:.73rem;font-weight:700;background:var(--ok-soft);color:var(--ok)}
+    .pill-warn{display:inline-block;padding:.14rem .55rem;border-radius:999px;font-size:.73rem;font-weight:700;background:var(--warn-soft);color:var(--warn)}
+    .pill-err{display:inline-block;padding:.14rem .55rem;border-radius:999px;font-size:.73rem;font-weight:700;background:var(--err-soft);color:var(--err)}
+    .apa-box{background:var(--subtle);border:1px solid var(--line);border-radius:11px;padding:.85rem .95rem;font-size:.83rem;white-space:pre-wrap;line-height:1.55;color:#1E293B}
+    .btn-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem;align-items:center}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:44px;padding:.52rem 1rem;border-radius:10px;border:none;background:var(--brand);color:#fff;font:inherit;font-size:.84rem;font-weight:600;cursor:pointer;text-decoration:none;line-height:1.3}
+    .btn:hover{background:var(--brand-hover)}
+    .btn-ok{background:var(--ok)}
+    .btn-soft{background:#F1F5F9;color:var(--ink);border:1px solid var(--line-strong)}
+    .btn-soft:hover{background:#E2E8F0}
+    .st-msg{font-size:.8rem;color:var(--ok);font-weight:600}
+    .empty-ready{background:var(--subtle);border:1.5px dashed var(--line-strong);border-radius:14px;padding:1.85rem 1.35rem;text-align:center}
+    .empty-ready strong{display:block;font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:.35rem}
+    .empty-ready p{margin:0 auto 1rem;font-size:.87rem;color:var(--muted);max-width:44ch;line-height:1.55}
+    .info-sec{margin-top:2.2rem;padding-top:1.8rem;border-top:1px solid var(--line)}
+    .info-sec h2{font-size:1.3rem;font-weight:800;margin:0 0 .7rem;color:var(--ink);letter-spacing:-.015em}
+    .info-sec h3{font-size:1.02rem;font-weight:700;margin:1.35rem 0 .5rem;color:var(--brand)}
+    .info-sec p{font-size:.93rem;color:#334155;margin:0 0 .85rem;max-width:78ch}
+    .formula-box{margin:.75rem 0;padding:.85rem 1rem;background:#F8FAFC;border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.84rem;color:var(--ink);overflow-x:auto}
+    .faq-list details{border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;margin-bottom:.6rem;background:#fff}
+    .faq-list summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--ink)}
+    .faq-a{margin-top:.55rem;font-size:.88rem;color:#334155;line-height:1.6}
+    .cross-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem;margin-top:.85rem}
+    .cross-card{display:flex;flex-direction:column;gap:.25rem;padding:1rem 1.05rem;background:var(--subtle);border:1px solid var(--line);border-radius:13px;text-decoration:none;transition:border-color .15s}
+    .cross-card:hover{border-color:var(--brand)}
+    .cross-card strong{font-size:.88rem;color:var(--brand)}
+    .cross-card span{font-size:.8rem;color:var(--muted)}
+    .svg-box{background:#F8FAFC;border:1px solid var(--line);border-radius:12px;padding:.75rem;margin-bottom:.95rem;text-align:center}
+    .svg-box svg{max-width:100%;height:auto;display:block;margin:0 auto}
+    @media(max-width:860px){.grid-2,.cross-grid,.kpi-grid,.kpi-grid-4,.in-row,.in-row-3{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body data-bvc-tool="1">
+<a class="bvc-skip-link" href="#main-content">Saltar al contenido principal</a>
+<!-- BIVEC:HEADER:START -->
+<header id="siteHeader" class="bvc-hdr">
+  <div class="bvc-hdr-in">
+    <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio">
+      <span class="bvc-brand-p">BIVEC
+      <span class="bvc-brand-a">Open Lab</span></span></a>
+
+    <nav class="bvc-nav" aria-label="Navegación principal">
+      <div class="bvc-nav-item" data-dd="tests">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTests">Tests <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdTests" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Tests validados">
+          <a class="bvc-dd-a" href="/evaluacion/"><strong>Ver los 7 instrumentos gratis</strong><span>Comparativa, modalidades y manuales</span></a>
+          <a class="bvc-dd-a" href="/big-five/"><strong>Big Five (Personalidad)</strong><span>120 preguntas · 30 facetas · IPIP-NEO-120</span></a>
+          <a class="bvc-dd-a" href="/phq-gad/"><strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong><span>Tamizaje clínico · 16 preguntas · baremos</span></a>
+          <a class="bvc-dd-a" href="/orientacion-vocacional/"><strong>Orientación Vocacional (Holland)</strong><span>30 actividades · carreras y salarios</span></a>
+          <a class="bvc-dd-a" href="/burnout-laboral/"><strong>Burnout Laboral (CBI-19)</strong><span>Desgaste personal, laboral y con clientes</span></a>
+            <a class="bvc-dd-a" href="/nom-035/"><strong>NOM-035 México (STPS)</strong><span>Guías I, II y III · Ecuación 1 · Word 7.7</span></a>
+            <a class="bvc-dd-a" href="/riesgo-psicosocial-ecuador/"><strong>Riesgo Psicosocial Ecuador (MDT-58)</strong><span>Vigente 2026 (D.E. 255 / SUT) · Word y Plan</span></a>
+        </div>
+      </div>
+
+      <div class="bvc-nav-item" data-dd="herramientas">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTools">Calculadoras <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdTools" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Calculadoras estadísticas APA 7">
+          <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega (ω)</strong><span>Fiabilidad Likert + tabla Word APA 7</span></a>
+          <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken (juicio de expertos)</strong><span>Validez de contenido con IC 95 %</span></a>
+          <a class="bvc-dd-a" href="/herramientas/correlacion-spearman-apa7/"><strong>Correlación Spearman y Pearson</strong><span>Tabla APA 7 lista para tesis</span></a>
+          <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk y K-S)</strong><span>Decide prueba paramétrica o no paramétrica</span></a>
+          <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado (22 países)</strong><span>Plantilla editable en Word (.docx)</span></a>
+          <a class="bvc-dd-a" href="/herramientas/" style="border-top:1px solid #E2E8F0;margin-top:0.25rem;padding-top:0.55rem;"><strong>Ver las 25 calculadoras gratis →</strong><span>Muestra, KR-20, Mann-Whitney, Chi², baremos y RCI</span></a>
+        </div>
+      </div>
+
+      <a class="bvc-nav-link" href="/tesis/">Para tesis</a>
+      <a class="bvc-nav-link" href="/instituciones/#planes">Planes</a>
+
+      <div class="bvc-nav-item" data-dd="comunidad">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdComm">Más <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdComm" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Recursos y transparencia">
+          <a class="bvc-dd-a" href="/colaborar/"><strong>Auditar mi Excel y colaborar</strong><span>Valida tu base en el navegador</span></a>
+          <a class="bvc-dd-a" href="/v/"><strong>Verificar constancia (QR)</strong><span>Comprueba códigos y sellos de estudio</span></a>
+          <a class="bvc-dd-a" href="/nosotros/"><strong>Acerca del proyecto y ética</strong><span>Autoría, fuentes primarias y revisión abierta</span></a>
+          <a class="bvc-dd-a" href="/privacidad/"><strong>Privacidad y anonimato</strong><span>Sin nombres ni correos en los tests</span></a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="bvc-actions">
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow"><span class="bvc-acct-out">Iniciar sesión</span><span class="bvc-acct-in"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span></span></a>
+      <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="bvcMobDrawer">
+        <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
+  <nav class="bvc-mob-list" aria-label="Navegación móvil"></nav>
+</div>
+<div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
+<!-- BIVEC:HEADER:END -->
+<main id="main-content">
+  <nav class="crumb" aria-label="Ruta de navegación">
+    <a href="/">Inicio</a> <span>/</span> <a href="/herramientas/">Herramientas</a> <span>/</span> <span>KMO y Bartlett (AFE)</span>
+  </nav>
+  <div class="eyebrow">Análisis Factorial Exploratorio · MSA Anti-Imagen · Word APA 7</div>
+  <h1>Calculadora de KMO y Esfericidad de Bartlett Online con Tabla Word APA 7</h1>
+  <p class="lead">Pega la matriz de ítems desde Excel (filas = personas, columnas = ítems) para verificar si tu cuestionario es apto para Análisis Factorial Exploratorio (AFE) sin instalar SPSS.</p>
+  <div class="when-box"><div><strong>¿Cuándo usar esta calculadora?</strong> Úsala antes de correr un <strong>Análisis Factorial Exploratorio (AFE)</strong> en tesis de validación de instrumentos para acreditar adecuación muestral (KMO ≥ 0,70), ausencia de colinealidad y significancia de Bartlett (p &lt; 0,05).</div></div>
+
+  
+  <div class="grid-2">
+    <section class="card" aria-label="Entrada KMO y Bartlett">
+      <h2>1. Pega tu matriz de ítems (filas = casos, columnas = ítems)</h2>
+      <div class="mini-guide">Mínimo 3 ítems y más personas que ítems (n &gt; p + 2). Funciona con escalas Likert (1–5, 1–7) o variables continuas. 100 % local en tu navegador.</div>
+      <label for="inData" style="display:block;font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:.3rem;">Matriz de respuestas numéricas</label>
+      <textarea id="inData" oninput="runCalc()" spellcheck="false" placeholder="I1&#9;I2&#9;I3&#9;I4&#9;I5&#9;I6&#10;5&#9;4&#9;5&#9;2&#9;1&#9;2"></textarea>
+      <div class="btn-row">
+        <button type="button" class="btn" onclick="bvcPasteTo('inData', runCalc, msg)">Pegar desde Excel</button>
+        <button type="button" class="btn btn-soft" onclick="loadExample()">Probar ejemplo (6 ítems)</button>
+        <button type="button" class="btn btn-soft" onclick="document.getElementById('inData').value='';runCalc();">Limpiar</button>
+        <span class="st-msg" id="stMsg" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+    <section class="card" aria-label="Resultados KMO y Bartlett">
+      <h2>2. Adecuación muestral KMO, Bartlett y MSA por ítem</h2>
+      <div id="emptyReady" class="empty-ready">
+        <strong>Listo para auditar tu matriz factorial</strong>
+        <p>Pega tu matriz de ítems desde Excel para obtener el KMO global, la diagonal anti-imagen (MSA por ítem), el determinante det(R) y la prueba de esfericidad de Bartlett en Word APA 7.</p>
+        <button type="button" class="btn btn-soft" onclick="loadExample()">Ver ejemplo ahora →</button>
+      </div>
+      <div id="resWrap" style="display:none;">
+        <div class="kpi-grid-4">
+          <div class="kpi"><span>Índice KMO</span><strong id="k1">--</strong></div>
+          <div class="kpi"><span>Bartlett χ²</span><strong id="k2">--</strong></div>
+          <div class="kpi"><span>gl / Valor p</span><strong id="k3">--</strong></div>
+          <div class="kpi"><span>det(R)</span><strong id="k4">--</strong></div>
+        </div>
+        <div id="verdict" class="verdict"></div>
+        <div class="tbl-wrap"><table><thead><tr><th>Ítem / Variable</th><th>MSA anti-imagen</th><th>Criterio Kaiser (1974)</th></tr></thead><tbody id="resBody"></tbody></table></div>
+        <div id="apaOut" class="apa-box"></div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-ok" onclick="dlDocx()">Descargar Word APA 7 (.docx) ↓</button>
+          <button type="button" class="btn btn-soft" onclick="copyApa(this)">Copiar párrafo APA 7</button>
+          <button type="button" class="btn btn-soft" onclick="copyTsv(this)">Copiar tabla</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="info-sec" aria-label="Ejemplo de tabla APA 7 y guía metodológica">
+    <h2>Ejemplo de tabla APA 7 y guía metodológica</h2>
+    <p>El índice Kaiser-Meyer-Olkin (KMO) compara la magnitud de las correlaciones observadas frente a las correlaciones parciales obtenidas invirtiendo la matriz de correlaciones R. La prueba de esfericidad de Bartlett contrasta la hipótesis nula de que R es una matriz identidad (correlaciones nulas). Para proceder con un Análisis Factorial Exploratorio (AFE), se busca KMO ≥ 0,70 (mínimo aceptable ≥ 0,60), MSA individual ≥ 0,50 en cada ítem y Bartlett p < 0,05.</p>
+    <div class="formula-box">KMO = Σ_{i≠j} r²_ij / (Σ_{i≠j} r²_ij + Σ_{i≠j} q²_ij)  ·  χ²_Bartlett = -[n - 1 - (2p + 5)/6] · ln|R|  ·  gl = p(p - 1)/2</div>
+    <h3>Ejemplo real de salida en formato APA 7</h3>
+    <div class="tbl-wrap"><table><thead><tr><th>Prueba de adecuación factorial</th><th>Estadístico</th><th>gl</th><th>p / Interpretación</th></tr></thead><tbody><tr><td><strong>Medida Kaiser-Meyer-Olkin (KMO)</strong></td><td>0,908</td><td>--</td><td>Maravilloso (Excelente ≥ 0,90)</td></tr><tr><td><strong>Esfericidad de Bartlett (χ²)</strong></td><td>144,768</td><td>15</td><td>&lt; 0,001 (Apto para AFE)</td></tr><tr><td><strong>Determinante de R</strong></td><td>0,00014</td><td>--</td><td>Matriz no singular</td></tr></tbody></table></div>
+    <p style="font-size:.82rem;color:var(--muted);margin-top:-.45rem;"><em>Nota.</em> Calculado sobre matriz ejemplo de n = 20 casos y p = 6 ítems (paridad verificada contra psych::KMO y factor_analyzer en Python).</p>
+
+    <h3>Preguntas frecuentes</h3>
+    <div class="faq-list">
+      <details open><summary>¿Qué valor de KMO se considera bueno para una tesis?</summary><div class="faq-a">Según la escala clásica de Kaiser (1974): ≥ 0,90 es maravilloso, 0,80–0,89 meritorio, 0,70–0,79 mediano (recomendado como estándar), 0,60–0,69 mediocre, 0,50–0,59 miserable y &lt; 0,50 inaceptable.</div></details>
+      <details><summary>¿Qué hago si un ítem tiene MSA anti-imagen menor a 0,50?</summary><div class="faq-a">Un ítem con MSA &lt; 0,50 comparte muy poca varianza común con el resto de la escala. Se recomienda revisar su redacción o eliminarlo de uno en uno y volver a calcular KMO.</div></details>
+      <details><summary>¿Por qué me aparece el aviso de matriz singular o colineal?</summary><div class="faq-a">Ocurre cuando dos ítems son idénticos, un ítem tiene varianza cero (todos respondieron igual), incluiste la columna del puntaje total junto con los ítems, o tienes menos personas que ítems (n ≤ p).</div></details>
+      <details><summary>¿Esta herramienta reemplaza al análisis de fiabilidad Alfa y Omega?</summary><div class="faq-a">No, son complementarios: KMO y Bartlett justifican la validez de constructo mediante AFE; después debes reportar consistencia interna con Alfa de Cronbach y Omega de McDonald.</div></details>
+    </div>
+
+    <h3>Herramientas relacionadas para tu tesis</h3>
+    <div class="cross-grid">
+      <a class="cross-card" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega (ω)</strong><span>Calcula fiabilidad interna tras validar la estructura factorial</span></a>
+      <a class="cross-card" href="/herramientas/ave-fiabilidad-compuesta/"><strong>AVE y Fiabilidad Compuesta (AFC)</strong><span>Validez convergente y discriminante tras correr el AFC</span></a>
+      <a class="cross-card" href="/herramientas/v-de-aiken/"><strong>V de Aiken (Juicio de expertos)</strong><span>Validez de contenido previa al piloto factorial</span></a>
+    </div>
+  </section>
+
+  <div class="bvc-fresh-meta" style="margin-top:1.75rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Autoría técnica: <a href="/nosotros/" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Última revisión: <time datetime="2026-12-25">25 dic 2026</time></span><span>Cálculo 100 % local (0 PII) · Paridad verificada con R y SciPy</span></div>
+</main>
+<!-- BIVEC:FOOTER:START -->
+<footer class="bvc-ftr">
+  <div class="bvc-ftr-in">
+    <div class="bvc-ftr-grid">
+      <div class="bvc-ftr-about">
+        <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio">
+          <span class="bvc-brand-p">BIVEC
+          <span class="bvc-brand-a">Open Lab</span></span></a>
+        <p>Proyecto independiente de psicometría abierta y gratuita en español, basado en instrumentos de dominio público y normativa oficial vigente.</p>
+        <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Tests e instrumentos</p>
+        <a href="/evaluacion/">Catálogo de instrumentos gratis</a>
+        <a href="/big-five/">Big Five (IPIP-NEO-120)</a>
+        <a href="/phq-gad/">PHQ-9 y GAD-7</a>
+        <a href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
+        <a href="/burnout-laboral/">Burnout Laboral (CBI-19)</a>
+        <a href="/escala-rosenberg/">Autoestima de Rosenberg (RSES)</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Psicosocial LATAM</p>
+        <a href="/nom-035/">NOM-035 México (STPS)</a>
+        <a href="/riesgo-psicosocial-ecuador/">Riesgo Psicosocial Ecuador (MDT-58)</a>
+        <a href="/riesgo-psicosocial-ecuador/recursos/">Recursos MDT-58 / SUT Ecuador</a>
+        <a href="/riesgo-psicosocial-colombia/">Riesgo Psicosocial Colombia (Res. 2764)</a>
+        <a href="/riesgo-psicosocial-peru/">Riesgo Psicosocial Perú (SUNAFIL)</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Tesis y calculadoras</p>
+        <a href="/tesis/">Guía y matriz para tesis</a>
+        <a href="/herramientas/">25 calculadoras APA 7 gratis</a>
+        <a href="/herramientas/conversor-tamano-efecto/">Conversor de tamaño del efecto</a>
+        <a href="/instituciones/#planes">Planes y capacidades</a>
+        <a href="/colaborar/">Auditar mi Excel</a>
+        <a href="/app/" rel="nofollow">Mi cuenta</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Proyecto y API</p>
+        <a href="/nosotros/">Acerca del proyecto</a>
+        <a href="/impacto/">Transparencia y estado</a>
+        <a href="/privacidad/">Privacidad y anonimato</a>
+        <a href="/terminos/">Términos y reembolsos</a>
+        <a href="/permanencia/">Preservación y DOIs</a>
+        <a href="/developers/">API, MCP y PyPI</a>
+        <a href="/en/">English Docs (EN)</a>
+      </div>
+    </div>
+    <div class="bvc-ftr-bot">
+      <span>© 2026 BIVEC Open Lab · Proyecto independiente de ciencia abierta</span>
+      <span>Anónimo por diseño · Fuentes primarias citadas · Licencias abiertas CC BY / MIT</span>
+    </div>
+  </div>
+</footer>
+<!-- BIVEC:FOOTER:END -->
+<script src="/shared/bivec-stats-core.js?v=20261225v190"></script>
+<script>
+(function(){
+  var S = window.BivecStatsCore, LAST = null;
+  var SAMPLE = "I1\tI2\tI3\tI4\tI5\tI6\n5\t4\t5\t2\t1\t2\n4\t5\t4\t1\t2\t1\n5\t5\t5\t2\t2\t1\n3\t4\t4\t3\t3\t2\n2\t3\t2\t4\t5\t4\n1\t2\t1\t5\t4\t5\n2\t2\t3\t4\t4\t5\n4\t4\t5\t1\t2\t2\n5\t4\t4\t2\t1\t2\n3\t3\t4\t3\t2\t3\n1\t1\t2\t5\t5\t4\n2\t3\t2\t4\t5\t5\n4\t5\t5\t2\t1\t1\n3\t4\t3\t3\t3\t2\n5\t5\t4\t1\t2\t1\n2\t1\t2\t5\t4\t4\n4\t4\t4\t2\t2\t2\n1\t2\t1\t4\t5\t5\n3\t3\t3\t3\t4\t3\n5\t4\t5\t1\t1\t2";
+  window.msg = function(t){ var e=document.getElementById("stMsg"); if(!e)return; e.textContent=t; setTimeout(function(){e.textContent="";},2500); };
+  window.loadExample = function(){ document.getElementById("inData").value = SAMPLE; window.runCalc(); };
+  window.runCalc = function(){
+    var raw = (document.getElementById("inData").value || "").trim();
+    document.getElementById("emptyReady").style.display = raw ? "none" : "block";
+    document.getElementById("resWrap").style.display = raw ? "block" : "none";
+    if (!raw) { LAST = null; return; }
+    var parsed = S.parseTable(raw);
+    var p = parsed.headers.length;
+    var rows = [];
+    parsed.rows.forEach(function(r){
+      if (r.length < p) return;
+      var nums = r.slice(0, p).map(function(v){ return S.parseLocalizedNum(v); });
+      if (nums.every(Number.isFinite)) rows.push(nums);
+    });
+    var res = S.calcKmoBartlett(rows, parsed.headers);
+    if (res.error) {
+      ["k1","k2","k3","k4"].forEach(function(id){ document.getElementById(id).textContent="--"; });
+      var v0 = document.getElementById("verdict"); v0.className="verdict v-warn"; v0.textContent=res.error;
+      document.getElementById("resBody").innerHTML=""; document.getElementById("apaOut").textContent=""; LAST=null; return;
+    }
+    document.getElementById("k1").textContent = S.fmt(res.kmo, 3);
+    document.getElementById("k2").textContent = S.fmt(res.bartlettChi2, 2);
+    document.getElementById("k3").textContent = res.bartlettDf + " / " + S.fmtP(res.bartlettP);
+    document.getElementById("k4").textContent = res.detR < 0.0001 ? res.detR.toExponential(2).replace(".", ",") : S.fmt(res.detR, 5);
+    var ok = res.kmo >= 0.70 && res.bartlettP < 0.05;
+    var v = document.getElementById("verdict");
+    v.className = "verdict " + (ok ? "v-ok" : (res.kmo >= 0.60 && res.bartlettP < 0.05 ? "v-warn" : "v-err"));
+    v.innerHTML = "<strong>" + (ok ? "Matriz apta para Análisis Factorial Exploratorio (AFE): " : "Revisión recomendada antes de correr AFE: ") + "</strong>KMO = " + S.fmt(res.kmo, 3) + " (" + res.kaiserLabel + "), Bartlett χ²(" + res.bartlettDf + ") = " + S.fmt(res.bartlettChi2, 2) + ", p " + (res.bartlettP < 0.001 ? "&lt; 0,001" : "= " + S.fmt(res.bartlettP, 3)) + " (n = " + res.n + ", p = " + res.p + " ítems).";
+    var msaRows = res.itemMsa.map(function(it){
+      var cls = it.msa >= 0.70 ? "pill-ok" : (it.msa >= 0.50 ? "pill-warn" : "pill-err");
+      var lbl = it.msa >= 0.70 ? "Adecuado (≥ 0,70)" : (it.msa >= 0.50 ? "Aceptable límite" : "Revisar (< 0,50)");
+      return { name: it.name, msa: S.fmt(it.msa, 3), lbl: lbl, cls: cls };
+    });
+    document.getElementById("resBody").innerHTML = msaRows.map(function(r){ return "<tr><td><strong>"+S.escH(r.name)+"</strong></td><td>"+S.escH(r.msa)+"</td><td><span class=\""+r.cls+"\">"+S.escH(r.lbl)+"</span></td></tr>"; }).join("");
+    var lowMsa = res.itemMsa.filter(function(it){ return it.msa < 0.50; }).map(function(it){ return it.name; });
+    var apa = "Previo al Análisis Factorial Exploratorio (n = " + res.n + ", " + res.p + " ítems), se evaluó la adecuación muestral obteniendo un índice Kaiser-Meyer-Olkin KMO = " + S.fmt(res.kmo, 3) + " (" + res.kaiserLabel.toLowerCase() + ") y una prueba de esfericidad de Bartlett estadísticamente significativa, χ²(" + res.bartlettDf + ") = " + S.fmt(res.bartlettChi2, 2) + ", p " + (res.bartlettP < 0.001 ? "< 0,001" : "= " + S.fmt(res.bartlettP, 3)) + ". " + (lowMsa.length ? "Los ítems " + lowMsa.join(", ") + " presentaron MSA anti-imagen inferior a 0,50 y deben revisarse." : "Todos los ítems superaron el umbral MSA ≥ 0,50 en la matriz anti-imagen, confirmando la pertinencia de la factorización.") + " Calculado con BIVEC Open Lab (https://somosbivec.com/herramientas/kmo-bartlett-online/).";
+    document.getElementById("apaOut").textContent = apa;
+    var sumRows = [
+      ["Medida Kaiser-Meyer-Olkin (KMO)", S.fmt(res.kmo, 3), "--", res.kaiserLabel],
+      ["Prueba de esfericidad de Bartlett (χ²)", S.fmt(res.bartlettChi2, 2), String(res.bartlettDf), S.fmtP(res.bartlettP)],
+      ["Determinante de la matriz de correlaciones det(R)", res.detR < 0.0001 ? res.detR.toExponential(2).replace(".", ",") : S.fmt(res.detR, 5), "--", "Matriz invertible"]
+    ];
+    LAST = {
+      filename: "BIVEC_KMO_Bartlett_AFE_APA7.docx",
+      tableNumber: "Tabla 1",
+      tableTitle: "Pruebas de adecuación muestral KMO y esfericidad de Bartlett (n = " + res.n + ", p = " + res.p + " ítems)",
+      headers: ["Indicador", "Valor", "gl", "p / Criterio"],
+      rows: sumRows,
+      note: "Criterios de Kaiser (1974). Análisis ejecutado con eliminación por lista (n válidos = " + res.n + ").",
+      extraTables: [{ tableNumber: "Tabla 2", tableTitle: "Medidas de adecuación muestral individual (MSA anti-imagen)", headers: ["Ítem", "MSA", "Diagnóstico"], rows: msaRows.map(function(r){ return [r.name, r.msa, r.lbl]; }), note: "Valores MSA ≥ 0,50 indican suficiencia individual para permanecer en el modelo factorial." }],
+      paragraphs: [apa], toolSlug: "kmo-bartlett-online"
+    };
+  };
+  window.dlDocx = function(){ if(LAST && window.BivecDocxApa7){ window.BivecDocxApa7.downloadTableDocx(LAST); msg("✓ Word APA 7 descargado"); } };
+  window.copyApa = function(btn){ var t=document.getElementById("apaOut").textContent; if(!t)return; if(window.BivecCopy) window.BivecCopy(t,btn,"✓ Copiado",function(ok){if(ok)msg("✓ Párrafo APA 7 copiado");}); };
+  window.copyTsv = function(btn){ if(!LAST)return; var t=LAST.headers.join("\t")+"\n"+LAST.rows.map(function(r){return r.join("\t");}).join("\n"); if(window.BivecCopy) window.BivecCopy(t,btn,"✓ Copiada",function(ok){if(ok)msg("✓ Tabla copiada");}); };
+  setTimeout(function(){ if(window.BivecDocxApa7) window.BivecDocxApa7.track("view","kmo-bartlett-online"); }, 1200);
+})();
+</script>
+</body>
+</html>

@@ -103,17 +103,19 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="/shared/inter.css?v=20261225v183" />
-  <link rel="stylesheet" href="/test-phq-gad-es/phqgad-app.css?v=20261224v182">
+  <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
+  <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
+  <link rel="stylesheet" href="/test-phq-gad-es/phqgad-app.css?v=20261225v190">
   
-  <script src="../shared/bivec-apa-citation.js?v=20261223v12" defer></script>
-  <script src="../shared/bivec-paywall.js?v=20261225v183" defer></script>
-  <script src="../shared/bivec-consent-legal.js?v=20261225v183" defer></script>
-  <script src="../shared/bivec-docx-apa7.js?v=20261225v183" defer></script>
-  <script src="../shared/bivec-local-roster.js?v=20261225v183" defer></script>
-  <script src="../shared/bivec-panel-partner.js?v=20261223v7" defer></script>
+  <script src="../shared/bivec-apa-citation.js?v=20261225v190" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261225v190" defer></script>
+  <script src="../shared/bivec-consent-legal.js?v=20261225v190" defer></script>
+  <script src="../shared/bivec-docx-apa7.js?v=20261225v190" defer></script>
+  <script src="../shared/bivec-local-roster.js?v=20261225v190" defer></script>
+  <script src="../shared/bivec-panel-partner.js?v=20261225v190" defer></script>
 </head>
 <body>
+<a class="bvc-skip-link" href="#main-content">Saltar al contenido principal</a>
 <div id="bivecToast" class="toast-pill no-print" role="status" aria-live="polite"></div>
 
 <script>try{var _p=new URLSearchParams(location.search);if(_p.get("panel")||_p.get("estudio"))document.body.classList.add("boot-hide");if(_p.get("panel"))document.body.classList.add("panel-mode");if(_p.get("estudio"))document.body.classList.add("invite-mode");if(localStorage.getItem("bivec:session"))document.body.classList.add("has-sess");}catch(e){}</script>
@@ -141,7 +143,7 @@
 </header>
 <script>try{if(document.body.classList.contains("has-sess")&&!document.body.classList.contains("invite-mode")&&!document.body.classList.contains("panel-mode")){var _hb=document.getElementById("headerSuiteBtn");if(_hb){_hb.classList.add("signed");_hb.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span>';}}}catch(e){}</script>
 
-<main>
+<main id="main-content">
   <div id="bootLoader" class="boot-loader">Cargando...</div>
 
   <!-- 1. INICIO (CLON VISUAL Y FUNCIONAL 1:1 DE BIG FIVE) -->
@@ -160,9 +162,9 @@
 
     <div id="modeSelectorWrap">
       <div class="mode-pills" role="tablist" aria-label="Elegir escala a aplicar">
-        <button type="button" class="mp-btn active" data-mode="combined" onclick="selectMode('combined')">Completo (16)</button>
-        <button type="button" class="mp-btn" data-mode="phq9" onclick="selectMode('phq9')">Depresión (9)</button>
-        <button type="button" class="mp-btn" data-mode="gad7" onclick="selectMode('gad7')">Ansiedad (7)</button>
+        <button type="button" class="mp-btn active" data-mode="combined" onclick="selectMode('combined')" role="tab" aria-selected="true">Completo (16)</button>
+        <button type="button" class="mp-btn" data-mode="phq9" onclick="selectMode('phq9')" role="tab" aria-selected="false">Depresión (9)</button>
+        <button type="button" class="mp-btn" data-mode="gad7" onclick="selectMode('gad7')" role="tab" aria-selected="false">Ansiedad (7)</button>
       </div>
     </div>
 
@@ -193,7 +195,7 @@
       <label for="oneAliasInput">Código o iniciales de la persona (ej. PAC-01 o J.M.):</label>
       <div class="group-row" style="margin-bottom:0.65rem;">
         <input id="oneAliasInput" type="text" maxlength="28" placeholder="Ej. PAC-01 (no escribas nombre completo)">
-        <input id="oneClinicInput" type="text" maxlength="90" placeholder="Tu centro o empresa (opcional, aparece en el PDF)">
+        <input id="oneClinicInput" type="text" maxlength="90" placeholder="Tu centro o empresa (opcional, aparece en el PDF)" aria-label="Tu centro o empresa (opcional, aparece en el PDF)">
       </div>
       <div style="font-size:0.76rem;color:var(--muted);margin-bottom:0.75rem;">
         La persona solo verá confirmación de envío (y líneas de ayuda si marca la pregunta 9). Tú recibirás su <strong>Informe PDF editable de 2 páginas</strong> en tu panel privado.
@@ -209,7 +211,7 @@
       <label for="groupCodeInput">1. Nombre o código de tu grupo o tesis:</label>
       <div class="group-row" style="margin-bottom:0.65rem;">
         <input id="groupCodeInput" type="text" maxlength="40" placeholder="Ej. Tesis-Psicologia-2026 o Cohorte-A">
-        <input id="groupInstInput" type="text" maxlength="90" placeholder="Institución, universidad o consultorio (opcional)">
+        <input id="groupInstInput" type="text" maxlength="90" placeholder="Institución, universidad o consultorio (opcional)" aria-label="Institución, universidad o consultorio (opcional)">
       </div>
       <div style="margin-bottom:0.65rem;">
         <label>2. Ámbito de aplicación:</label>
@@ -223,15 +225,15 @@
       <details class="adv-disc">
         <summary>Opciones avanzadas (resultados y modo PHQ-8)</summary>
         <label class="chk-inline" style="margin:0.55rem 0 0.35rem;font-size:0.81rem;font-weight:500;width:100%;">
-          <input type="checkbox" id="chkGroupShowRes">
+          <input type="checkbox" id="chkGroupShowRes" aria-label="chkGroupShowRes">
           Permitir que cada participante vea sus resultados al terminar
         </label>
         <label class="chk-inline" style="margin:0.25rem 0 0.25rem;font-size:0.81rem;font-weight:500;width:100%;">
-          <input type="checkbox" id="chkGroupPhq8">
+          <input type="checkbox" id="chkGroupPhq8" aria-label="chkGroupPhq8">
           Usar modo investigación PHQ-8 + GAD-7 (omite ítem 9 en encuestas masivas sin guardia clínica)
         </label>
       </details>
-      <input id="hpField" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true">
+      <input id="hpField" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true" aria-label="hpField">
       <div class="btn-row">
         <button id="btnCreateStudy" class="btn btn-sm" onclick="createRealStudy()">Crear estudio grupal y generar enlaces</button>
       </div>
@@ -241,7 +243,7 @@
     <details id="researchOptBox" style="margin-top:0.9rem;font-size:0.79rem;color:var(--muted);">
       <summary style="cursor:pointer;font-weight:500;color:var(--muted);">Opciones para investigación (modo PHQ-8) ▾</summary>
       <label class="chk-inline" style="margin:0.45rem 0 0;font-size:0.8rem;font-weight:400;width:100%;">
-        <input type="checkbox" id="chkSelfPhq8" onchange="toggleSelfPhq8(this.checked)">
+        <input type="checkbox" id="chkSelfPhq8" onchange="toggleSelfPhq8(this.checked)" aria-label="chkSelfPhq8">
         Aplicar versión epidemiológica PHQ-8 + GAD-7 (15 preguntas, omite el ítem 9 de autolesión).
       </label>
     </details>
@@ -422,7 +424,7 @@
         <input id="fClinic" type="text" placeholder="Ej. Clínica Norte (si lo dejas vacío, no aparece)">
       </div>
       <label class="chk-inline">
-        <input type="checkbox" id="fIncludeSig" checked>
+        <input type="checkbox" id="fIncludeSig" checked aria-label="fIncludeSig">
         Agregar espacio para tu firma y fecha al final del PDF
       </label>
       <div class="field">
@@ -444,11 +446,11 @@
     </div>
 
     <label id="anonNormsWrap" class="chk-inline" style="margin:0.55rem 0 0.45rem;padding:0.7rem 0.85rem;background:#fff;border:1px solid var(--line);border-radius:10px;font-size:0.8rem;color:var(--muted);line-height:1.45;">
-      <input type="checkbox" id="fAnonNorms" onchange="syncHfConsentVisibility()">
+      <input type="checkbox" id="fAnonNorms" onchange="syncHfConsentVisibility()" aria-label="fAnonNorms">
       <span><strong style="color:var(--ink);">Opcional: contribuir de forma 100 % anónima</strong> a las estadísticas y baremos abiertos de BIVEC (sin nombres, correos ni IP).</span>
     </label>
     <label id="hfConsentWrap" class="chk-inline" style="display:none;margin:0 0 0.4rem;padding:0.65rem 0.85rem;background:#ECFDF5;border:1px solid #99F6E4;border-radius:10px;font-size:0.78rem;color:#0F172A;line-height:1.45;">
-      <input type="checkbox" id="fConsentHf">
+      <input type="checkbox" id="fConsentHf" aria-label="fConsentHf">
       <span><strong>Opcional (ciencia abierta · solo mayores de 18 años):</strong> autorizo incluir esta respuesta anónima (tiempos por ítem, país y contexto, con edad agrupada y sin identificadores) en datasets abiertos de investigación y Hugging Face. Declaro tener 18 años o más.</span>
     </label>
       </div>
@@ -665,11 +667,11 @@
   </div>
 </div>
 
-<script src="/test-phq-gad-es/phqgad-app.js?v=20261224v182"></script>
+<script src="/test-phq-gad-es/phqgad-app.js?v=20261225v190"></script>
 <button type="button" id="bivecTopBtn" class="bivec-top-btn no-print" aria-label="Volver arriba" title="Volver arriba" onclick="window.scrollTo({top:0,behavior:'smooth'})">
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
 </button>
 <script>(function(){var t=document.getElementById("bivecTopBtn");if(!t)return;function u(){var q=document.getElementById("view-quiz");var inQ=q&&q.style.display==="block";t.classList.toggle("show",window.scrollY>420&&!inQ);}window.addEventListener("scroll",u,{passive:true});})();</script>
-<script src="../shared/bivec-download.js?v=20261225v183" defer></script>
+<script src="../shared/bivec-download.js?v=20261225v190" defer></script>
 </body>
 </html>

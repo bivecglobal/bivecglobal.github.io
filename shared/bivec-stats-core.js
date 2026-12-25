@@ -360,6 +360,9 @@
       }
     }
     if (N <= 0) return { error: "La suma total de frecuencias debe ser mayor a 0." };
+    if (rowSum.some(function (s) { return s <= 0; }) || colSum.some(function (s) { return s <= 0; })) {
+      return { error: "Todas las filas y columnas de la tabla deben tener suma mayor a 0 (elimina filas o columnas vacías)." };
+    }
     var chi2 = 0, lowExp = 0, expected = [];
     for (var i2 = 0; i2 < R; i2++) {
       var eRow = [];
@@ -377,11 +380,21 @@
     var cramerV = Math.sqrt(chi2 / (N * kMin));
     var phi = (R === 2 && C === 2) ? Math.sqrt(chi2 / N) : NaN;
     var pFisher = (R === 2 && C === 2 && N <= 5000) ? fisherExact2x2(Math.round(mat[0][0]), Math.round(mat[0][1]), Math.round(mat[1][0]), Math.round(mat[1][1])) : NaN;
+    var adjResiduals = [];
+    for (var i3 = 0; i3 < R; i3++) {
+      var aRow = [];
+      for (var j3 = 0; j3 < C; j3++) {
+        var exp3 = expected[i3][j3];
+        var denom3 = Math.sqrt(exp3 * (1 - rowSum[i3] / N) * (1 - colSum[j3] / N));
+        aRow.push(denom3 > 1e-12 ? (mat[i3][j3] - exp3) / denom3 : 0);
+      }
+      adjResiduals.push(aRow);
+    }
     return {
       R: R, C: C, N: N, df: df, chi2: chi2, p: p,
       cramerV: cramerV, phi: phi, pFisher: pFisher,
       lowExp: lowExp, lowPct: (lowExp / (R * C)) * 100,
-      rowSum: rowSum, colSum: colSum, expected: expected
+      rowSum: rowSum, colSum: colSum, expected: expected, adjResiduals: adjResiduals
     };
   }
 
@@ -418,8 +431,8 @@
     var dfW = !zeroVariance ? Math.pow(v1 / n1 + v2 / n2, 2) / (Math.pow(v1 / n1, 2) / (n1 - 1) + Math.pow(v2 / n2, 2) / (n2 - 1)) : (N - 2);
     var pT = !zeroVariance ? tPval2(tW, dfW) : (Math.abs(m1 - m2) > 1e-12 ? 0 : 1);
     var sp = Math.sqrt(((n1 - 1) * v1 + (n2 - 1) * v2) / (N - 2));
-    var dCohen = sp > 0 ? (m1 - m2) / sp : 0;
-    var gHedges = dCohen * hedgesJ(N - 2);
+    var dCohen = sp > 1e-12 ? (m1 - m2) / sp : (Math.abs(m1 - m2) > 1e-12 ? NaN : 0);
+    var gHedges = Number.isFinite(dCohen) ? dCohen * hedgesJ(N - 2) : NaN;
     return {
       n1: n1, n2: n2, N: N,
       U1: U1, U2: U2, U: U, Z: Z, pU: pU, rRb: rRb, rRbSigned: rRbSigned, rZ: rZ,
@@ -494,8 +507,33 @@
   }
 
   /* ── 8. Calculator 5: AVE & Composite Reliability (CR / Omega AFC) ── */
+  function parseLoadingsList(raw) {
+    var txt = String(raw || "").trim();
+    if (!txt) return [];
+    // If dot-decimals appear alongside commas (e.g. "0.78,0.82"), treat commas as delimiters;
+    // otherwise treat whitespace/semicolons/newlines as delimiters and let parseLocalizedNum handle decimal commas.
+    var usesDotWithCommaSep = /\d\.\d/.test(txt) && txt.indexOf(",") >= 0;
+    var tokens = usesDotWithCommaSep ? txt.split(/[\s,;\t]+/) : txt.split(/[\s;\t]+/);
+    var out = [];
+    for (var i = 0; i < tokens.length; i++) {
+      var tok = tokens[i].trim();
+      if (!tok) continue;
+      // Handle rare comma-separated integers/leading-dot pairs without spaces ("0,78,0,82" -> not ambiguous if single comma)
+      var num = parseLocalizedNum(tok);
+      if (Number.isFinite(num)) out.push(num);
+    }
+    return out;
+  }
+
   function calcAveCr(loadings, maxInterFactorCorr) {
-    var vals = loadings.filter(function (x) { return Number.isFinite(x) && Math.abs(x) <= 1; });
+    var finiteVals = loadings.filter(function (x) { return Number.isFinite(x); });
+    var heywood = finiteVals.filter(function (x) { return Math.abs(x) > 1; });
+    if (heywood.length) {
+      return {
+        error: "Caso Heywood detectado (|λ| > 1): " + heywood.map(function (x) { return fmt(x, 3); }).join(", ") + ". Las cargas factoriales estandarizadas válidas deben ubicarse entre -1,00 y 1,00."
+      };
+    }
+    var vals = finiteVals;
     var k = vals.length;
     if (k < 2) return { error: "Ingresa al menos 2 cargas factoriales estandarizadas (entre -1 y 1)." };
     var sumL = 0, sumL2 = 0, sumErr = 0, weak50 = 0, weak70 = 0;
@@ -653,7 +691,7 @@
     // Exact Fleiss, Cohen & Everitt (1969) asymptotic SE (general CI + null H0 for Z/p)
     var seK = NaN, seK0 = NaN, z = NaN, pVal = NaN, ci95 = [NaN, NaN];
     if (Number.isFinite(kappa)) {
-      var A = 0, B = 0, C = Math.pow(po * pe - 2 * pe + po, 2);
+      var A = 0, B = 0, C = Math.pow((po * pe - 2 * pe + po) / denom, 2);
       for (var ii = 0; ii < K; ii++) {
         A += pMat[ii][ii] * Math.pow(1 - (pi[ii] + pj[ii]) * (1 - kappa), 2);
       }
@@ -801,8 +839,810 @@
     };
   }
 
+
+  /* ── 13. Exact F, Inv-T, Noncentral Distributions & Studentized Range (v19.0) ── */
+  function fPval(F, df1, df2) {
+    if (!Number.isFinite(F) || F < 0 || df1 <= 0 || df2 <= 0) return NaN;
+    if (F === 0) return 1;
+    var x = df2 / (df2 + df1 * F);
+    return Math.max(0, Math.min(1, betaInc(df2 / 2, df1 / 2, x)));
+  }
+
+  function invT(pTwoTailed, df) {
+    if (!Number.isFinite(pTwoTailed) || pTwoTailed <= 0 || pTwoTailed >= 1 || df <= 0) return NaN;
+    if (df > 1e5) return Math.abs(invNorm(pTwoTailed / 2));
+    var lo = 0, hi = 1;
+    while (tPval2(hi, df) > pTwoTailed && hi < 1e6) hi *= 2;
+    for (var it = 0; it < 70; it++) {
+      var mid = 0.5 * (lo + hi);
+      if (tPval2(mid, df) > pTwoTailed) lo = mid; else hi = mid;
+      if (hi - lo < 1e-11 * Math.max(1, mid)) break;
+    }
+    return 0.5 * (lo + hi);
+  }
+
+  function invChi2(alphaUpper, df) {
+    if (!Number.isFinite(alphaUpper) || alphaUpper <= 0 || alphaUpper >= 1 || df <= 0) return NaN;
+    var lo = 0, hi = Math.max(df + 10, 10);
+    while (chi2Pval(hi, df) > alphaUpper && hi < 1e8) hi *= 2;
+    for (var it = 0; it < 75; it++) {
+      var mid = 0.5 * (lo + hi);
+      if (chi2Pval(mid, df) > alphaUpper) lo = mid; else hi = mid;
+      if (hi - lo < 1e-10 * Math.max(1, mid)) break;
+    }
+    return 0.5 * (lo + hi);
+  }
+
+  function invF(alphaUpper, df1, df2) {
+    if (!Number.isFinite(alphaUpper) || alphaUpper <= 0 || alphaUpper >= 1 || df1 <= 0 || df2 <= 0) return NaN;
+    var lo = 0, hi = 2;
+    while (fPval(hi, df1, df2) > alphaUpper && hi < 1e8) hi *= 2;
+    for (var it = 0; it < 75; it++) {
+      var mid = 0.5 * (lo + hi);
+      if (fPval(mid, df1, df2) > alphaUpper) lo = mid; else hi = mid;
+      if (hi - lo < 1e-10 * Math.max(1, mid)) break;
+    }
+    return 0.5 * (lo + hi);
+  }
+
+  // Exact noncentral t upper-tail probability P(T(df, ncp) > tCrit) via adaptive midpoint over chi
+  function nctSf(tCrit, df, ncp) {
+    if (df <= 0) return NaN;
+    if (Math.abs(ncp) < 1e-12) {
+      var p2 = tPval2(Math.abs(tCrit), df);
+      return tCrit >= 0 ? p2 / 2 : 1 - p2 / 2;
+    }
+    if (df > 500) {
+      var z = (tCrit * (1 - 1 / (4 * df)) - ncp) / Math.sqrt(1 + (tCrit * tCrit) / (2 * df));
+      return 1 - normCdf(z);
+    }
+    var logC = (df / 2) * Math.log(df / 2) - logGamma(df / 2);
+    var sdS = 1 / Math.sqrt(2 * df);
+    var a = Math.max(1e-6, 1 - 6.5 * sdS);
+    var b = 1 + 6.5 * sdS;
+    var M = 140;
+    var h = (b - a) / M;
+    var sum = 0;
+    for (var i = 0; i < M; i++) {
+      var s = a + (i + 0.5) * h;
+      var s2 = s * s;
+      var logPdf = Math.log(2) + (df - 1) * Math.log(s) - 0.5 * df * s2 + logC;
+      var pdf = Math.exp(logPdf);
+      if (pdf > 1e-18) sum += pdf * (1 - normCdf(tCrit * s - ncp));
+    }
+    return Math.max(0, Math.min(1, sum * h));
+  }
+
+  // Exact noncentral Chi-Square survival function P(chi2(df, ncp) > x) via Poisson series
+  function ncChi2Sf(x, df, ncp) {
+    if (x <= 0) return 1;
+    if (ncp <= 1e-12) return chi2Pval(x, df);
+    var halfL = ncp / 2;
+    var kMode = Math.max(0, Math.floor(halfL));
+    var logWMode = -halfL + kMode * Math.log(halfL) - logGamma(kMode + 1);
+    var total = 0;
+    var w = Math.exp(logWMode);
+    for (var k = kMode; k < kMode + 250; k++) {
+      if (k > kMode) w *= halfL / k;
+      if (w < 1e-14 && k > kMode + 10) break;
+      total += w * chi2Pval(x, df + 2 * k);
+    }
+    w = Math.exp(logWMode);
+    for (var k2 = kMode - 1; k2 >= 0; k2--) {
+      w *= (k2 + 1) / halfL;
+      if (w < 1e-14) break;
+      total += w * chi2Pval(x, df + 2 * k2);
+    }
+    return Math.max(0, Math.min(1, total));
+  }
+
+  // Exact noncentral F survival function P(F(df1, df2, ncp) > fCrit) via Poisson-weighted central F
+  function ncFSf(fCrit, df1, df2, ncp) {
+    if (fCrit <= 0) return 1;
+    if (ncp <= 1e-12) return fPval(fCrit, df1, df2);
+    var halfL = ncp / 2;
+    var kMode = Math.max(0, Math.floor(halfL));
+    var logWMode = -halfL + kMode * Math.log(halfL) - logGamma(kMode + 1);
+    var y = (df1 * fCrit) / (df1 * fCrit + df2);
+    var total = 0;
+    var w = Math.exp(logWMode);
+    for (var k = kMode; k < kMode + 250; k++) {
+      if (k > kMode) w *= halfL / k;
+      if (w < 1e-14 && k > kMode + 10) break;
+      var sfCentral = betaInc(df2 / 2, df1 / 2 + k, 1 - y);
+      total += w * sfCentral;
+    }
+    w = Math.exp(logWMode);
+    for (var k2 = kMode - 1; k2 >= 0; k2--) {
+      w *= (k2 + 1) / halfL;
+      if (w < 1e-14) break;
+      var sfCentral2 = betaInc(df2 / 2, df1 / 2 + k2, 1 - y);
+      total += w * sfCentral2;
+    }
+    return Math.max(0, Math.min(1, total));
+  }
+
+  // Exact Studentized Range upper-tail p-value P(Q(k, df) > q) for Tukey-Kramer HSD
+  function studentizedRangeCdfNormal(q, k) {
+    if (q <= 0) return 0;
+    var zMin = -6.5, zMax = 6.5, N = 80;
+    var h = (zMax - zMin) / N;
+    var invSqrt2Pi = 0.3989422804014327;
+    var sum = 0;
+    for (var i = 0; i < N; i++) {
+      var z = zMin + (i + 0.5) * h;
+      var diff = normCdf(z + q) - normCdf(z);
+      if (diff > 0) sum += invSqrt2Pi * Math.exp(-0.5 * z * z) * Math.pow(diff, k - 1);
+    }
+    return Math.max(0, Math.min(1, k * sum * h));
+  }
+
+  function ptukeyPval(q, k, df) {
+    if (!Number.isFinite(q) || q <= 0 || k < 2 || df <= 0) return 1;
+    if (df > 500) return Math.max(0, Math.min(1, 1 - studentizedRangeCdfNormal(q, k)));
+    var logC = (df / 2) * Math.log(df / 2) - logGamma(df / 2);
+    var sdS = 1 / Math.sqrt(2 * df);
+    var a = Math.max(1e-5, 1 - 6.0 * sdS);
+    var b = 1 + 6.0 * sdS;
+    var M = 64;
+    var h = (b - a) / M;
+    var cdf = 0;
+    for (var i = 0; i < M; i++) {
+      var s = a + (i + 0.5) * h;
+      var logPdf = Math.log(2) + (df - 1) * Math.log(s) - 0.5 * df * s * s + logC;
+      var pdf = Math.exp(logPdf);
+      if (pdf > 1e-16) cdf += pdf * studentizedRangeCdfNormal(q * s, k);
+    }
+    return Math.max(0, Math.min(1, 1 - cdf * h));
+  }
+
+  /* ── 14. Student's t (Independent Student/Welch + Paired) ── */
+  function calcStudentT(g1, g2, opts) {
+    opts = opts || {};
+    var mode = opts.mode === "paired" ? "paired" : "independent";
+    if (mode === "paired") {
+      if (g1.length < 3 || g1.length !== g2.length) {
+        return { error: "Para t de muestras relacionadas se requieren al menos 3 pares completos (Pre y Post con igual longitud)." };
+      }
+      var n = g1.length;
+      var diffs = [];
+      for (var i = 0; i < n; i++) diffs.push(g2[i] - g1[i]);
+      var m1 = mean(g1), m2 = mean(g2), sd1 = Math.sqrt(variance(g1)), sd2 = Math.sqrt(variance(g2));
+      var md = mean(diffs), vd = variance(diffs), sdd = Math.sqrt(vd);
+      var se = sdd / Math.sqrt(n);
+      var df = n - 1;
+      var t = se > 1e-12 ? md / se : (Math.abs(md) > 1e-12 ? NaN : 0);
+      var p = se > 1e-12 ? tPval2(t, df) : (Math.abs(md) > 1e-12 ? 0 : 1);
+      var tCrit = invT(0.05, df);
+      var ciDiff = [md - tCrit * se, md + tCrit * se];
+      var dz = sdd > 1e-12 ? md / sdd : (Math.abs(md) > 1e-12 ? NaN : 0);
+      var gz = Number.isFinite(dz) ? dz * hedgesJ(df) : NaN;
+      var sdAv = Math.sqrt((sd1 * sd1 + sd2 * sd2) / 2);
+      var dav = sdAv > 1e-12 ? md / sdAv : NaN;
+      var rPair = pearsonCore(g1, g2);
+      return {
+        mode: "paired", n: n, df: df,
+        m1: m1, sd1: sd1, m2: m2, sd2: sd2,
+        meanDiff: md, sdDiff: sdd, seDiff: se, ciDiff: ciDiff,
+        t: t, p: p, dz: dz, gz: gz, dav: dav, rPair: rPair
+      };
+    }
+
+    if (g1.length < 3 || g2.length < 3) {
+      return { error: "Para t independiente se requieren al menos 3 datos numéricos válidos en cada grupo." };
+    }
+    var n1 = g1.length, n2 = g2.length, N = n1 + n2;
+    var m1i = mean(g1), m2i = mean(g2), v1 = variance(g1), v2 = variance(g2);
+    var sd1i = Math.sqrt(v1), sd2i = Math.sqrt(v2);
+    var diff = m1i - m2i;
+    var dfPool = N - 2;
+    var sp2 = ((n1 - 1) * v1 + (n2 - 1) * v2) / dfPool;
+    var sp = Math.sqrt(sp2);
+    var sePool = sp * Math.sqrt(1 / n1 + 1 / n2);
+    var tPool = sePool > 1e-12 ? diff / sePool : (Math.abs(diff) > 1e-12 ? NaN : 0);
+    var pPool = sePool > 1e-12 ? tPval2(tPool, dfPool) : (Math.abs(diff) > 1e-12 ? 0 : 1);
+    var tCritPool = invT(0.05, dfPool);
+    var ciPool = [diff - tCritPool * sePool, diff + tCritPool * sePool];
+
+    var seWelch = Math.sqrt(v1 / n1 + v2 / n2);
+    var tWelch = seWelch > 1e-12 ? diff / seWelch : (Math.abs(diff) > 1e-12 ? NaN : 0);
+    var dfWelch = seWelch > 1e-12 ? Math.pow(v1 / n1 + v2 / n2, 2) / (Math.pow(v1 / n1, 2) / (n1 - 1) + Math.pow(v2 / n2, 2) / (n2 - 1)) : dfPool;
+    var pWelch = seWelch > 1e-12 ? tPval2(tWelch, dfWelch) : (Math.abs(diff) > 1e-12 ? 0 : 1);
+    var tCritWelch = invT(0.05, dfWelch);
+    var ciWelch = [diff - tCritWelch * seWelch, diff + tCritWelch * seWelch];
+
+    var med1 = median(g1), med2 = median(g2);
+    var z1 = g1.map(function (v) { return Math.abs(v - med1); });
+    var z2 = g2.map(function (v) { return Math.abs(v - med2); });
+    var zm1 = mean(z1), zm2 = mean(z2), zGrand = (z1.reduce(function (a, b) { return a + b; }, 0) + z2.reduce(function (a, b) { return a + b; }, 0)) / N;
+    var ssBL = n1 * Math.pow(zm1 - zGrand, 2) + n2 * Math.pow(zm2 - zGrand, 2);
+    var ssWL = z1.reduce(function (a, v) { return a + Math.pow(v - zm1, 2); }, 0) + z2.reduce(function (a, v) { return a + Math.pow(v - zm2, 2); }, 0);
+    var leveneF = ssWL > 1e-12 ? (ssBL / 1) / (ssWL / (N - 2)) : 0;
+    var leveneP = ssWL > 1e-12 ? fPval(leveneF, 1, N - 2) : 1;
+
+    var d = sp > 1e-12 ? diff / sp : (Math.abs(diff) > 1e-12 ? NaN : 0);
+    var g = Number.isFinite(d) ? d * hedgesJ(dfPool) : NaN;
+    var seD = Number.isFinite(d) ? Math.sqrt((n1 + n2) / (n1 * n2) + (d * d) / (2 * (n1 + n2))) : NaN;
+    var ciD = Number.isFinite(d) ? [d - 1.95996398454 * seD, d + 1.95996398454 * seD] : [NaN, NaN];
+
+    return {
+      mode: "independent", n1: n1, n2: n2, N: N,
+      m1: m1i, sd1: sd1i, se1: sd1i / Math.sqrt(n1),
+      m2: m2i, sd2: sd2i, se2: sd2i / Math.sqrt(n2),
+      meanDiff: diff,
+      tPool: tPool, dfPool: dfPool, pPool: pPool, sePool: sePool, ciPool: ciPool,
+      tWelch: tWelch, dfWelch: dfWelch, pWelch: pWelch, seWelch: seWelch, ciWelch: ciWelch,
+      leveneF: leveneF, leveneP: leveneP,
+      dCohen: d, gHedges: g, ciD: ciD
+    };
+  }
+
+  /* ── 15. Wilcoxon Signed-Rank Test (Exact + Asymptotic w/ Tie Correction + Kerby r_rb) ── */
+  function calcWilcoxon(pre, post) {
+    if (pre.length < 4 || pre.length !== post.length) {
+      return { error: "Se requieren al menos 4 pares completos (Pre y Post con igual número de filas)." };
+    }
+    var nTotal = pre.length;
+    var diffs = [];
+    var nPos = 0, nNeg = 0, nZero = 0;
+    for (var i = 0; i < nTotal; i++) {
+      var d = post[i] - pre[i];
+      if (Math.abs(d) <= 1e-12) nZero++;
+      else {
+        if (d > 0) nPos++; else nNeg++;
+        diffs.push(d);
+      }
+    }
+    var nNz = diffs.length;
+    if (nNz < 2) return { error: "No hay suficientes diferencias distintas de cero (n ≠ 0 es menor a 2)." };
+    var absD = diffs.map(function (v) { return Math.abs(v); });
+    var rm = rankMid(absD);
+    var Wpos = 0, Wneg = 0;
+    for (var j = 0; j < nNz; j++) {
+      if (diffs[j] > 0) Wpos += rm.ranks[j];
+      else Wneg += rm.ranks[j];
+    }
+    var W = Math.min(Wpos, Wneg);
+    var muW = (nNz * (nNz + 1)) / 4;
+    var varW = (nNz * (nNz + 1) * (2 * nNz + 1)) / 24 - rm.tieSum / 48;
+    var sdW = Math.sqrt(Math.max(0, varW));
+    var Z = sdW > 1e-12 ? (Wpos - muW) / sdW : 0;
+    var pAsym = normSf2(Z);
+
+    var pExact = NaN;
+    if (nNz <= 20 && rm.tieSum === 0) {
+      var maxS = (nNz * (nNz + 1)) / 2;
+      var dp = new Float64Array(maxS + 1);
+      dp[0] = 1;
+      for (var r = 1; r <= nNz; r++) {
+        for (var s = maxS; s >= r; s--) dp[s] += dp[s - r];
+      }
+      var wInt = Math.round(W);
+      var tail = 0;
+      for (var s2 = 0; s2 <= wInt; s2++) tail += dp[s2];
+      pExact = Math.min(1, (2 * tail) / Math.pow(2, nNz));
+    }
+
+    var p = Number.isFinite(pExact) ? pExact : pAsym;
+    var rRb = (Wpos - Wneg) / (Wpos + Wneg);
+    var rZ = Math.abs(Z) / Math.sqrt(nNz);
+    return {
+      nTotal: nTotal, nNz: nNz, nPos: nPos, nNeg: nNeg, nZero: nZero,
+      Wpos: Wpos, Wneg: Wneg, W: W, Z: Z, p: p, pAsym: pAsym, pExact: pExact,
+      exactUsed: Number.isFinite(pExact),
+      rRb: rRb, rRbAbs: Math.abs(rRb), rZ: rZ,
+      medPre: median(pre), iqrPre: iqr(pre), mPre: mean(pre), sdPre: Math.sqrt(variance(pre)),
+      medPost: median(post), iqrPost: iqr(post), mPost: mean(post), sdPost: Math.sqrt(variance(post))
+    };
+  }
+
+  /* ── 16. Kruskal-Wallis H + Dunn-Bonferroni / Holm Post-Hoc ── */
+  function calcKruskalWallis(groups, names) {
+    var k = groups.length;
+    if (k < 3) return { error: "Kruskal-Wallis requiere al menos 3 grupos independientes." };
+    for (var g = 0; g < k; g++) {
+      if (!groups[g] || groups[g].length < 2) return { error: "Cada grupo debe tener al menos 2 observaciones numéricas." };
+    }
+    var pooled = [];
+    var offsets = [];
+    for (var g2 = 0; g2 < k; g2++) {
+      offsets.push(pooled.length);
+      for (var ii = 0; ii < groups[g2].length; ii++) pooled.push(groups[g2][ii]);
+    }
+    var N = pooled.length;
+    var rm = rankMid(pooled);
+    var sumR2OverN = 0;
+    var groupStats = [];
+    for (var g3 = 0; g3 < k; g3++) {
+      var nj = groups[g3].length;
+      var Rj = 0;
+      for (var ii2 = 0; ii2 < nj; ii2++) Rj += rm.ranks[offsets[g3] + ii2];
+      sumR2OverN += (Rj * Rj) / nj;
+      groupStats.push({
+        name: (names && names[g3]) || ("Grupo " + (g3 + 1)),
+        n: nj, meanRank: Rj / nj, sumRank: Rj,
+        median: median(groups[g3]), iqr: iqr(groups[g3]),
+        mean: mean(groups[g3]), sd: Math.sqrt(variance(groups[g3]))
+      });
+    }
+    var Hraw = (12 / (N * (N + 1))) * sumR2OverN - 3 * (N + 1);
+    var tieCorr = 1 - rm.tieSum / (N * N * N - N);
+    var H = tieCorr > 1e-12 ? Hraw / tieCorr : 0;
+    var df = k - 1;
+    var p = chi2Pval(H, df);
+    var epsilon2 = N > 1 ? H / (N - 1) : 0;
+    var eta2H = N > k ? Math.max(0, (H - k + 1) / (N - k)) : 0;
+
+    var vBase = (N * (N + 1)) / 12 - rm.tieSum / (12 * (N - 1));
+    var pairs = [];
+    for (var a = 0; a < k; a++) {
+      for (var b = a + 1; b < k; b++) {
+        var se = Math.sqrt(Math.max(0, vBase * (1 / groupStats[a].n + 1 / groupStats[b].n)));
+        var diffR = groupStats[a].meanRank - groupStats[b].meanRank;
+        var z = se > 1e-12 ? diffR / se : 0;
+        var pRaw = normSf2(z);
+        pairs.push({
+          a: groupStats[a].name, b: groupStats[b].name,
+          diffRank: diffR, z: z, pRaw: pRaw
+        });
+      }
+    }
+    var mPairs = pairs.length;
+    pairs.forEach(function (pr) { pr.pBonf = Math.min(1, pr.pRaw * mPairs); });
+    var order = pairs.map(function (pr, idx) { return { idx: idx, p: pr.pRaw }; }).sort(function (u, v) { return u.p - v.p; });
+    var runningMax = 0;
+    for (var oi = 0; oi < order.length; oi++) {
+      var adj = Math.min(1, order[oi].p * (mPairs - oi));
+      runningMax = Math.max(runningMax, adj);
+      pairs[order[oi].idx].pHolm = runningMax;
+    }
+
+    return {
+      k: k, N: N, df: df, H: H, Hraw: Hraw, p: p,
+      epsilon2: epsilon2, eta2H: eta2H,
+      groups: groupStats, dunnPairs: pairs
+    };
+  }
+
+  /* ── 17. Chi-Square Goodness-of-Fit (Bondad de ajuste) ── */
+  function calcChiSquareGof(observed, expectedProps, labels) {
+    var k = observed.length;
+    if (k < 2) return { error: "La prueba de bondad de ajuste requiere al menos 2 categorías." };
+    var N = 0;
+    for (var i = 0; i < k; i++) {
+      if (!Number.isFinite(observed[i]) || observed[i] < 0) return { error: "Todas las frecuencias observadas deben ser ≥ 0." };
+      N += observed[i];
+    }
+    if (N <= 0) return { error: "El total de casos (N) debe ser mayor a 0." };
+    var props;
+    if (!expectedProps || !expectedProps.length) {
+      props = observed.map(function () { return 1 / k; });
+    } else {
+      if (expectedProps.length !== k) return { error: "El número de proporciones esperadas debe coincidir con el de categorías." };
+      var sumP = expectedProps.reduce(function (a, b) { return a + b; }, 0);
+      if (sumP <= 0 || expectedProps.some(function (v) { return !Number.isFinite(v) || v <= 0; })) {
+        return { error: "Todas las proporciones o frecuencias esperadas deben ser estrictamente mayores a 0." };
+      }
+      props = expectedProps.map(function (v) { return v / sumP; });
+    }
+    var chi2 = 0, lowExp = 0;
+    var rows = [];
+    for (var j = 0; j < k; j++) {
+      var exp = N * props[j];
+      if (exp < 5) lowExp++;
+      var contrib = Math.pow(observed[j] - exp, 2) / exp;
+      chi2 += contrib;
+      var stdRes = (observed[j] - exp) / Math.sqrt(exp * (1 - props[j]));
+      rows.push({
+        label: (labels && labels[j]) || ("Categoría " + (j + 1)),
+        obs: observed[j], prop: props[j], exp: exp,
+        resid: observed[j] - exp, adjResid: stdRes, contrib: contrib
+      });
+    }
+    var df = k - 1;
+    var p = chi2Pval(chi2, df);
+    var w = Math.sqrt(chi2 / N);
+    return {
+      k: k, N: N, df: df, chi2: chi2, p: p, cohenW: w,
+      lowExp: lowExp, lowPct: (lowExp / k) * 100, rows: rows
+    };
+  }
+
+  /* ── 18. KMO & Bartlett's Test of Sphericity (AFE / EFA) ── */
+  function invertMatrixAndDet(M) {
+    var p = M.length;
+    var A = M.map(function (r) { return r.slice(); });
+    var I = [];
+    for (var i = 0; i < p; i++) {
+      var row = new Array(p).fill(0);
+      row[i] = 1;
+      I.push(row);
+    }
+    var detSign = 1;
+    var logDet = 0;
+    for (var col = 0; col < p; col++) {
+      var piv = col;
+      var maxAbs = Math.abs(A[col][col]);
+      for (var r = col + 1; r < p; r++) {
+        if (Math.abs(A[r][col]) > maxAbs) { maxAbs = Math.abs(A[r][col]); piv = r; }
+      }
+      if (maxAbs < 1e-12) return { singular: true, det: 0, inv: null };
+      if (piv !== col) {
+        var tmpA = A[col]; A[col] = A[piv]; A[piv] = tmpA;
+        var tmpI = I[col]; I[col] = I[piv]; I[piv] = tmpI;
+        detSign = -detSign;
+      }
+      var diag = A[col][col];
+      if (diag < 0) detSign = -detSign;
+      logDet += Math.log(Math.abs(diag));
+      for (var j = 0; j < p; j++) { A[col][j] /= diag; I[col][j] /= diag; }
+      for (var r2 = 0; r2 < p; r2++) {
+        if (r2 === col) continue;
+        var f = A[r2][col];
+        if (Math.abs(f) < 1e-15) continue;
+        for (var j2 = 0; j2 < p; j2++) {
+          A[r2][j2] -= f * A[col][j2];
+          I[r2][j2] -= f * I[col][j2];
+        }
+      }
+    }
+    return { singular: false, det: detSign * Math.exp(logDet), logDet: logDet, detSign: detSign, inv: I };
+  }
+
+  function calcKmoBartlett(rows, headers) {
+    var n = rows.length;
+    var p = headers.length;
+    if (p < 3) return { error: "KMO y Bartlett requieren al menos 3 variables o ítems numéricos." };
+    if (n <= p + 2) return { error: "Se requieren más casos (n > p + 2) que ítems para invertir la matriz de correlaciones sin singularidad." };
+    var cols = [];
+    for (var c = 0; c < p; c++) {
+      var col = rows.map(function (r) { return r[c]; });
+      if (variance(col) <= 1e-12) return { error: "La variable «" + headers[c] + "» tiene varianza cero (todos los valores iguales). Elimínala antes de correr KMO." };
+      cols.push(col);
+    }
+    var R = [];
+    for (var i = 0; i < p; i++) {
+      var rRow = new Array(p).fill(1);
+      for (var j = 0; j < p; j++) if (i !== j) rRow[j] = pearsonCore(cols[i], cols[j]);
+      R.push(rRow);
+    }
+    var invRes = invertMatrixAndDet(R);
+    if (invRes.singular || invRes.detSign <= 0 || invRes.det <= 1e-15) {
+      return { error: "Matriz de correlaciones singular o colineal (det(R) ≤ 0). Revisa si existen ítems duplicados o combinaciones lineales exactas." };
+    }
+    var P = invRes.inv;
+    var sumR2 = 0, sumQ2 = 0;
+    var itemMsa = [];
+    for (var i2 = 0; i2 < p; i2++) {
+      var sRi = 0, sQi = 0;
+      for (var j2 = 0; j2 < p; j2++) {
+        if (i2 === j2) continue;
+        var rij2 = R[i2][j2] * R[i2][j2];
+        var qij = -P[i2][j2] / Math.sqrt(Math.max(1e-15, P[i2][i2] * P[j2][j2]));
+        var qij2 = qij * qij;
+        sRi += rij2; sQi += qij2;
+        sumR2 += rij2; sumQ2 += qij2;
+      }
+      var msa = (sRi + sQi) > 1e-12 ? sRi / (sRi + sQi) : 0;
+      itemMsa.push({ name: headers[i2], msa: msa });
+    }
+    var kmo = (sumR2 + sumQ2) > 1e-12 ? sumR2 / (sumR2 + sumQ2) : 0;
+    var chi2 = -(n - 1 - (2 * p + 5) / 6) * invRes.logDet;
+    var df = (p * (p - 1)) / 2;
+    var pVal = chi2Pval(Math.max(0, chi2), df);
+    var kaiserLabel = kmo >= 0.90 ? "Maravilloso (Excelente)" : (kmo >= 0.80 ? "Meritorio (Muy bueno)" : (kmo >= 0.70 ? "Mediano (Aceptable)" : (kmo >= 0.60 ? "Mediocre (Límite)" : (kmo >= 0.50 ? "Miserable (Bajo)" : "Inaceptable"))));
+    return {
+      n: n, p: p, kmo: kmo, kaiserLabel: kaiserLabel,
+      bartlettChi2: Math.max(0, chi2), bartlettDf: df, bartlettP: pVal,
+      detR: invRes.det, itemMsa: itemMsa, corrMatrix: R
+    };
+  }
+
+  /* ── 19. One-Way ANOVA + Welch ANOVA + Brown-Forsythe Levene + Tukey-Kramer HSD ── */
+  function calcAnovaOneWay(groups, names) {
+    var k = groups.length;
+    if (k < 3) return { error: "ANOVA de un factor requiere al menos 3 grupos independientes." };
+    var N = 0, grandSum = 0;
+    var gStats = [];
+    for (var g = 0; g < k; g++) {
+      var arr = groups[g];
+      if (!arr || arr.length < 2) return { error: "Cada grupo debe contener al menos 2 observaciones numéricas." };
+      var nj = arr.length, mj = mean(arr), vj = variance(arr);
+      N += nj; grandSum += nj * mj;
+      gStats.push({
+        name: (names && names[g]) || ("Grupo " + (g + 1)),
+        n: nj, mean: mj, var: vj, sd: Math.sqrt(vj), se: Math.sqrt(vj / nj),
+        median: median(arr)
+      });
+    }
+    var grandMean = grandSum / N;
+    var ssB = 0, ssW = 0;
+    for (var g2 = 0; g2 < k; g2++) {
+      ssB += gStats[g2].n * Math.pow(gStats[g2].mean - grandMean, 2);
+      ssW += (gStats[g2].n - 1) * gStats[g2].var;
+    }
+    var ssT = ssB + ssW;
+    var dfB = k - 1, dfW = N - k, dfT = N - 1;
+    var msB = ssB / dfB, msW = ssW / dfW;
+    var F = msW > 1e-12 ? msB / msW : (ssB > 1e-12 ? NaN : 0);
+    var p = msW > 1e-12 ? fPval(F, dfB, dfW) : (ssB > 1e-12 ? 0 : 1);
+    var eta2 = ssT > 1e-12 ? ssB / ssT : 0;
+    var omega2 = (ssT + msW) > 1e-12 ? Math.max(0, (ssB - dfB * msW) / (ssT + msW)) : 0;
+    var cohenF = eta2 < 1 - 1e-12 ? Math.sqrt(eta2 / (1 - eta2)) : NaN;
+
+    var welchF = NaN, welchDf2 = NaN, welchP = NaN;
+    if (gStats.every(function (gs) { return gs.var > 1e-12; })) {
+      var wArr = gStats.map(function (gs) { return gs.n / gs.var; });
+      var wSum = wArr.reduce(function (a, b) { return a + b; }, 0);
+      var yBarW = gStats.reduce(function (a, gs, idx) { return a + wArr[idx] * gs.mean; }, 0) / wSum;
+      var numW = gStats.reduce(function (a, gs, idx) { return a + wArr[idx] * Math.pow(gs.mean - yBarW, 2); }, 0) / (k - 1);
+      var lam = gStats.reduce(function (a, gs, idx) { return a + Math.pow(1 - wArr[idx] / wSum, 2) / (gs.n - 1); }, 0);
+      var denomW = 1 + (2 * (k - 2) / (k * k - 1)) * lam;
+      welchF = numW / denomW;
+      welchDf2 = (k * k - 1) / (3 * lam);
+      welchP = fPval(welchF, k - 1, welchDf2);
+    }
+
+    var zGroups = groups.map(function (arr, idx) {
+      var med = gStats[idx].median;
+      return arr.map(function (v) { return Math.abs(v - med); });
+    });
+    var zMeans = zGroups.map(mean);
+    var zGrand = zGroups.reduce(function (acc, arr) { return acc + arr.reduce(function (a, b) { return a + b; }, 0); }, 0) / N;
+    var ssBL = 0, ssWL = 0;
+    for (var g3 = 0; g3 < k; g3++) {
+      ssBL += zGroups[g3].length * Math.pow(zMeans[g3] - zGrand, 2);
+      for (var ii = 0; ii < zGroups[g3].length; ii++) ssWL += Math.pow(zGroups[g3][ii] - zMeans[g3], 2);
+    }
+    var leveneF = ssWL > 1e-12 ? (ssBL / dfB) / (ssWL / dfW) : 0;
+    var leveneP = ssWL > 1e-12 ? fPval(leveneF, dfB, dfW) : 1;
+
+    var tukey = [];
+    for (var a = 0; a < k; a++) {
+      for (var b = a + 1; b < k; b++) {
+        var md = gStats[a].mean - gStats[b].mean;
+        var seQ = Math.sqrt(0.5 * msW * (1 / gStats[a].n + 1 / gStats[b].n));
+        var qStat = seQ > 1e-12 ? Math.abs(md) / seQ : 0;
+        var pTuk = ptukeyPval(qStat, k, dfW);
+        var dPair = msW > 1e-12 ? md / Math.sqrt(msW) : 0;
+        tukey.push({
+          a: gStats[a].name, b: gStats[b].name,
+          meanDiff: md, q: qStat, p: pTuk, d: dPair
+        });
+      }
+    }
+
+    return {
+      k: k, N: N, grandMean: grandMean,
+      ssB: ssB, ssW: ssW, ssT: ssT, dfB: dfB, dfW: dfW, dfT: dfT,
+      msB: msB, msW: msW, F: F, p: p,
+      eta2: eta2, omega2: omega2, cohenF: cohenF,
+      welchF: welchF, welchDf1: dfB, welchDf2: welchDf2, welchP: welchP,
+      leveneF: leveneF, leveneP: leveneP,
+      groups: gStats, tukeyPairs: tukey
+    };
+  }
+
+  /* ── 20. Simple Linear Regression (OLS + 95% CI + Beta + Durbin-Watson) ── */
+  function calcLinearRegression(x, y) {
+    var n = x.length;
+    if (n < 4 || y.length !== n) return { error: "La regresión lineal simple requiere al menos 4 pares numéricos (X, Y)." };
+    var mx = mean(x), my = mean(y);
+    var sxx = 0, syy = 0, sxy = 0;
+    for (var i = 0; i < n; i++) {
+      var dx = x[i] - mx, dy = y[i] - my;
+      sxx += dx * dx; syy += dy * dy; sxy += dx * dy;
+    }
+    if (sxx <= 1e-12) return { error: "La variable predictora X tiene varianza cero (valores constantes)." };
+    if (syy <= 1e-12) return { error: "La variable criterio Y tiene varianza cero (valores constantes)." };
+    var b1 = sxy / sxx;
+    var b0 = my - b1 * mx;
+    var r = sxy / Math.sqrt(sxx * syy);
+    var r2 = r * r;
+    var dfReg = 1, dfRes = n - 2, dfTot = n - 1;
+    var r2Adj = 1 - (1 - r2) * (dfTot / dfRes);
+    var sse = 0, ssr = 0, dwNum = 0, prevE = 0;
+    for (var i2 = 0; i2 < n; i2++) {
+      var yHat = b0 + b1 * x[i2];
+      var e = y[i2] - yHat;
+      sse += e * e;
+      ssr += Math.pow(yHat - my, 2);
+      if (i2 > 0) dwNum += Math.pow(e - prevE, 2);
+      prevE = e;
+    }
+    var mse = sse / dfRes;
+    var see = Math.sqrt(mse);
+    var F = mse > 1e-12 ? (ssr / dfReg) / mse : NaN;
+    var pF = mse > 1e-12 ? fPval(F, dfReg, dfRes) : 0;
+    var seB1 = Math.sqrt(mse / sxx);
+    var seB0 = Math.sqrt(mse * (1 / n + (mx * mx) / sxx));
+    var tB1 = seB1 > 1e-12 ? b1 / seB1 : NaN;
+    var pB1 = seB1 > 1e-12 ? tPval2(tB1, dfRes) : 0;
+    var tB0 = seB0 > 1e-12 ? b0 / seB0 : NaN;
+    var pB0 = seB0 > 1e-12 ? tPval2(tB0, dfRes) : 0;
+    var tCrit = invT(0.05, dfRes);
+    var dw = sse > 1e-12 ? dwNum / sse : NaN;
+    return {
+      n: n, dfReg: dfReg, dfRes: dfRes, dfTot: dfTot,
+      r: r, R: Math.abs(r), r2: r2, r2Adj: r2Adj, see: see,
+      ssr: ssr, sse: sse, sst: syy, F: F, pF: pF,
+      b0: b0, seB0: seB0, tB0: tB0, pB0: pB0, ciB0: [b0 - tCrit * seB0, b0 + tCrit * seB0],
+      b1: b1, seB1: seB1, beta: r, tB1: tB1, pB1: pB1, ciB1: [b1 - tCrit * seB1, b1 + tCrit * seB1],
+      durbinWatson: dw, mx: mx, my: my, sdx: Math.sqrt(sxx / (n - 1)), sdy: Math.sqrt(syy / (n - 1))
+    };
+  }
+
+  /* ── 21. Statistical Power & A Priori Sample Size (G*Power 3.1 Exact Parity) ── */
+  function achievedPowerForN(test, effect, alpha, tails, Ntotal, groupsOrDf, ratio) {
+    var eff = Math.abs(effect);
+    if (test === "t_ind") {
+      var rAlloc = ratio > 0 ? ratio : 1;
+      var n1 = Math.max(2, Math.round(Ntotal / (1 + rAlloc)));
+      var n2 = Math.max(2, Ntotal - n1);
+      var df = n1 + n2 - 2;
+      var ncp = eff * Math.sqrt((n1 * n2) / (n1 + n2));
+      var tCrit = invT(tails === 1 ? alpha * 2 : alpha, df);
+      var pRight = nctSf(tCrit, df, ncp);
+      var pLeft = tails === 2 ? (1 - nctSf(-tCrit, df, ncp)) : 0;
+      return Math.max(0, Math.min(1, pRight + pLeft));
+    }
+    if (test === "t_paired") {
+      var n = Math.max(3, Math.round(Ntotal));
+      var dfP = n - 1;
+      var ncpP = eff * Math.sqrt(n);
+      var tCritP = invT(tails === 1 ? alpha * 2 : alpha, dfP);
+      var pR = nctSf(tCritP, dfP, ncpP);
+      var pL = tails === 2 ? (1 - nctSf(-tCritP, dfP, ncpP)) : 0;
+      return Math.max(0, Math.min(1, pR + pL));
+    }
+    if (test === "anova") {
+      var k = Math.max(3, Math.round(groupsOrDf || 3));
+      var N = Math.max(k * 2, Math.round(Ntotal));
+      var df1 = k - 1, df2 = N - k;
+      var fCrit = invF(alpha, df1, df2);
+      var ncpF = N * eff * eff;
+      return ncFSf(fCrit, df1, df2, ncpF);
+    }
+    if (test === "corr") {
+      var nc = Math.max(5, Math.round(Ntotal));
+      if (eff >= 0.999) return 1;
+      var zr = 0.5 * Math.log((1 + eff) / (1 - eff)) + eff / (2 * (nc - 1));
+      var zCrit = Math.abs(invNorm(tails === 1 ? alpha : alpha / 2));
+      var mu = zr * Math.sqrt(nc - 3);
+      var powR = 1 - normCdf(zCrit - mu);
+      var powL = tails === 2 ? normCdf(-zCrit - mu) : 0;
+      return Math.max(0, Math.min(1, powR + powL));
+    }
+    if (test === "chi2") {
+      var dfC = Math.max(1, Math.round(groupsOrDf || 1));
+      var Nc = Math.max(4, Math.round(Ntotal));
+      var cCrit = invChi2(alpha, dfC);
+      return ncChi2Sf(cCrit, dfC, Nc * eff * eff);
+    }
+    return NaN;
+  }
+
+  function calcPowerGPower(opts) {
+    var test = opts.test || "t_ind";
+    var mode = opts.mode === "posthoc" ? "posthoc" : "apriori";
+    var effect = Number(opts.effect);
+    var alpha = Number(opts.alpha || 0.05);
+    var targetPower = Number(opts.power || 0.80);
+    var tails = Number(opts.tails || 2);
+    var groupsOrDf = Number(opts.groupsOrDf || (test === "anova" ? 3 : 1));
+    var ratio = Number(opts.ratio || 1);
+
+    if (!Number.isFinite(effect) || effect <= 0) return { error: "El tamaño del efecto debe ser estrictamente mayor a 0." };
+    if (test === "corr" && effect >= 0.99) return { error: "Para correlación r, ingresa un valor entre 0,05 y 0,98." };
+    if (!Number.isFinite(alpha) || alpha <= 0.0001 || alpha >= 0.5) return { error: "Alfa (α) debe estar entre 0,001 y 0,20." };
+
+    if (mode === "posthoc") {
+      var nGiven = Math.round(Number(opts.nTotal));
+      if (!Number.isFinite(nGiven) || nGiven < 4) return { error: "Ingresa un tamaño muestral total válido (N ≥ 4)." };
+      var pow = achievedPowerForN(test, effect, alpha, tails, nGiven, groupsOrDf, ratio);
+      return {
+        mode: "posthoc", test: test, effect: effect, alpha: alpha, tails: tails,
+        groupsOrDf: groupsOrDf, ratio: ratio, nTotal: nGiven, achievedPower: pow
+      };
+    }
+
+    if (!Number.isFinite(targetPower) || targetPower <= alpha || targetPower >= 0.9999) {
+      return { error: "La potencia objetivo (1 - β) debe estar entre α y 0,999." };
+    }
+    var minN = test === "anova" ? Math.max(6, Math.round(groupsOrDf) * 2) : (test === "t_ind" ? 6 : 5);
+    var lo = minN, hi = minN;
+    while (achievedPowerForN(test, effect, alpha, tails, hi, groupsOrDf, ratio) < targetPower && hi < 50000) hi *= 2;
+    if (achievedPowerForN(test, effect, alpha, tails, hi, groupsOrDf, ratio) < targetPower) {
+      return { error: "Se requieren más de 50.000 participantes para ese tamaño del efecto tan pequeño." };
+    }
+    while (lo < hi) {
+      var mid = Math.floor((lo + hi) / 2);
+      if (achievedPowerForN(test, effect, alpha, tails, mid, groupsOrDf, ratio) >= targetPower) hi = mid;
+      else lo = mid + 1;
+    }
+    var Nreq = lo;
+    if (test === "anova") {
+      var k = Math.max(3, Math.round(groupsOrDf));
+      var nPerG = Math.ceil(Nreq / k);
+      Nreq = nPerG * k;
+    } else if (test === "t_ind") {
+      var n1Req = Math.max(2, Math.round(Nreq / (1 + ratio)));
+      var n2Req = Math.max(2, Nreq - n1Req);
+      Nreq = n1Req + n2Req;
+    }
+    var actualPow = achievedPowerForN(test, effect, alpha, tails, Nreq, groupsOrDf, ratio);
+    return {
+      mode: "apriori", test: test, effect: effect, alpha: alpha, tails: tails,
+      groupsOrDf: groupsOrDf, ratio: ratio, targetPower: targetPower,
+      nTotal: Nreq,
+      n1: test === "t_ind" ? Math.max(2, Math.round(Nreq / (1 + ratio))) : (test === "anova" ? Math.round(Nreq / Math.max(3, Math.round(groupsOrDf))) : Nreq),
+      n2: test === "t_ind" ? (Nreq - Math.max(2, Math.round(Nreq / (1 + ratio)))) : null,
+      achievedPower: actualPow
+    };
+  }
+
+  /* ── 22. Multi-Variable Descriptives (SPSS g1/g2) + APA 7 Correlation Matrix ── */
+  function calcDescriptivesCorrMatrix(rows, headers, method) {
+    var p = headers.length;
+    if (p < 2) return { error: "Pega al menos 2 columnas numéricas para generar descriptivos y matriz de correlaciones." };
+    if (p > 15) return { error: "Máximo 15 variables simultáneas para mantener la tabla legible en Word APA 7." };
+    var useSpearman = method === "spearman";
+
+    var vars = [];
+    for (var c = 0; c < p; c++) {
+      var vals = [];
+      for (var r = 0; r < rows.length; r++) {
+        var v = rows[r][c];
+        if (Number.isFinite(v)) vals.push(v);
+      }
+      var n = vals.length;
+      if (n < 4) return { error: "La variable «" + headers[c] + "» tiene menos de 4 datos numéricos válidos." };
+      var m = mean(vals), vVar = variance(vals), sd = Math.sqrt(vVar);
+      var sorted = vals.slice().sort(function (a, b) { return a - b; });
+      var m3 = 0, m4 = 0;
+      if (sd > 1e-12) {
+        for (var i = 0; i < n; i++) {
+          var z = (vals[i] - m) / sd;
+          m3 += z * z * z;
+          m4 += z * z * z * z;
+        }
+      }
+      var g1 = (n >= 3 && sd > 1e-12) ? (n / ((n - 1) * (n - 2))) * m3 : 0;
+      var g2 = (n >= 4 && sd > 1e-12) ? ((n * (n + 1)) / ((n - 1) * (n - 2) * (n - 3))) * m4 - (3 * (n - 1) * (n - 1)) / ((n - 2) * (n - 3)) : 0;
+      vars.push({
+        name: headers[c], n: n, mean: m, sd: sd,
+        min: sorted[0], max: sorted[n - 1],
+        median: quantile(sorted, 0.5), iqr: quantile(sorted, 0.75) - quantile(sorted, 0.25),
+        skew: g1, kurt: g2
+      });
+    }
+
+    var matrix = [];
+    for (var i2 = 0; i2 < p; i2++) {
+      var mRow = [];
+      for (var j2 = 0; j2 < p; j2++) {
+        if (i2 === j2) { mRow.push({ r: 1, p: 0, n: vars[i2].n, sig: "" }); continue; }
+        var x = [], y = [];
+        for (var r2 = 0; r2 < rows.length; r2++) {
+          if (Number.isFinite(rows[r2][i2]) && Number.isFinite(rows[r2][j2])) {
+            x.push(rows[r2][i2]); y.push(rows[r2][j2]);
+          }
+        }
+        if (x.length < 4) { mRow.push({ r: NaN, p: NaN, n: x.length, sig: "" }); continue; }
+        var res = calcSpearmanPearson(x, y);
+        var rv = useSpearman ? res.rho : res.rP;
+        var pv = useSpearman ? res.pS : res.pP;
+        var sig = pv < 0.001 ? "***" : (pv < 0.01 ? "**" : (pv < 0.05 ? "*" : ""));
+        mRow.push({ r: rv, p: pv, n: x.length, sig: sig });
+      }
+      matrix.push(mRow);
+    }
+
+    return { method: useSpearman ? "spearman" : "pearson", p: p, nRows: rows.length, vars: vars, matrix: matrix };
+  }
+
   var api = {
-    version: "1.0.0",
+    version: "1.1.0",
     roundHalfUp: roundHalfUp,
     fmt: fmt,
     fmtP: fmtP,
@@ -831,12 +1671,27 @@
     calcChiSquare: calcChiSquare,
     calcMannWhitney: calcMannWhitney,
     calcKr20: calcKr20,
+    parseLoadingsList: parseLoadingsList,
     calcAveCr: calcAveCr,
     calcLawshe: calcLawshe,
     calcEffectSizeD: calcEffectSizeD,
     calcCohenKappa: calcCohenKappa,
     calcFleissKappa: calcFleissKappa,
-    convertEffectSize: convertEffectSize
+    convertEffectSize: convertEffectSize,
+    fPval: fPval,
+    invT: invT,
+    invChi2: invChi2,
+    invF: invF,
+    ptukeyPval: ptukeyPval,
+    calcStudentT: calcStudentT,
+    calcWilcoxon: calcWilcoxon,
+    calcKruskalWallis: calcKruskalWallis,
+    calcChiSquareGof: calcChiSquareGof,
+    calcKmoBartlett: calcKmoBartlett,
+    calcAnovaOneWay: calcAnovaOneWay,
+    calcLinearRegression: calcLinearRegression,
+    calcPowerGPower: calcPowerGPower,
+    calcDescriptivesCorrMatrix: calcDescriptivesCorrMatrix
   };
 
   if (typeof module !== "undefined" && module.exports) module.exports = api;

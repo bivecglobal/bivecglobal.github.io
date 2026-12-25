@@ -884,11 +884,11 @@
       });
     }
     var s1 = arr.slice(0, 6).filter(Boolean).length;
-    var s2 = arr.slice(6, 8).filter(Boolean).length;
-    var s3 = arr.slice(8, 15).filter(Boolean).length;
-    var s4 = arr.slice(15, 20).filter(Boolean).length;
-
     var stoppedEarly = (s1 === 0);
+    var s2 = stoppedEarly ? 0 : arr.slice(6, 8).filter(Boolean).length;
+    var s3 = stoppedEarly ? 0 : arr.slice(8, 15).filter(Boolean).length;
+    var s4 = stoppedEarly ? 0 : arr.slice(15, 20).filter(Boolean).length;
+
     var requiresClinicalReferral = !stoppedEarly && (s2 >= 1 || s3 >= 3 || s4 >= 2);
     var triggers = [];
     if (!stoppedEarly) {
@@ -900,7 +900,7 @@
     var flatIdx = 0;
     GUIA1_SECTIONS.forEach(function (sec) {
       sec.items.forEach(function (it) {
-        itemized.push({ section: sec.id, sectionTitle: sec.title, n: it.n, id: it.id, text: it.text, yes: !!arr[flatIdx] });
+        itemized.push({ section: sec.id, sectionTitle: sec.title, n: it.n, id: it.id, text: it.text, yes: stoppedEarly && flatIdx >= 6 ? false : !!arr[flatIdx] });
         flatIdx++;
       });
     });
@@ -1176,14 +1176,26 @@
 
     var domNameMap = {};
     spec.domains.forEach(function (d) { domNameMap[d.id] = d.name; });
+    var cItemsSet = guide === "g2" ? [41, 42, 43] : [65, 66, 67, 68];
+    var jItemsSet = guide === "g2" ? [44, 45, 46] : [69, 70, 71, 72];
     var dimensions = (spec.dimensions || []).map(function (dm, idx) {
-      var sum = scored.reduce(function (a, x) { return a + ((x.res.dimensions && x.res.dimensions[idx]) ? x.res.dimensions[idx].score : 0); }, 0);
-      var mean = sum / n;
+      var isCliDim = dm.id === "cargas_emoc";
+      var isJefDim = dm.id === "def_colab";
+      var applicable = scored.filter(function (x) {
+        var flt = x.res.filters || { clientes: true, jefe: true };
+        if (isCliDim) return flt.clientes !== false;
+        if (isJefDim) return flt.jefe !== false;
+        return true;
+      });
+      var nApp = applicable.length;
+      var suppressedCond = (isCliDim || isJefDim) && nApp > 0 && nApp < kMin;
+      var sum = applicable.reduce(function (a, x) { return a + ((x.res.dimensions && x.res.dimensions[idx]) ? x.res.dimensions[idx].score : 0); }, 0);
+      var mean = nApp > 0 ? (sum / nApp) : 0;
       var maxV = dm.items.length * 4;
-      var riskPct = maxV ? Number(((mean / maxV) * 100).toFixed(1)) : 0;
-      var bandKey = riskPct >= 65 ? "muy_alto" : (riskPct >= 50 ? "alto" : (riskPct >= 35 ? "medio" : (riskPct >= 20 ? "bajo" : "nulo")));
+      var riskPct = (nApp > 0 && maxV) ? Number(((mean / maxV) * 100).toFixed(1)) : 0;
+      var bandKey = nApp === 0 ? "nulo" : (riskPct >= 65 ? "muy_alto" : (riskPct >= 50 ? "alto" : (riskPct >= 35 ? "medio" : (riskPct >= 20 ? "bajo" : "nulo"))));
       var lvl = LEVELS[bandKey];
-      return { id: dm.id, dom: dm.dom, domainName: domNameMap[dm.dom] || dm.dom, name: dm.name, items: dm.items, mean: Number(mean.toFixed(2)), max: maxV, riskPct: riskPct, level: lvl.code, levelLabel: lvl.label, color: lvl.color, bg: lvl.bg };
+      return { id: dm.id, dom: dm.dom, domainName: domNameMap[dm.dom] || dm.dom, name: dm.name, items: dm.items, nApplicable: nApp, suppressed: suppressedCond, mean: Number(mean.toFixed(2)), max: maxV, riskPct: riskPct, level: lvl.code, levelLabel: nApp === 0 ? "No aplica (n=0)" : lvl.label, color: lvl.color, bg: lvl.bg };
     });
 
     var areaMap = {};
@@ -1230,31 +1242,39 @@
       return { area: a.area, n: a.n, mean: a.mean, levelLabel: a.levelLabel, domains: a.domains };
     });
 
-    // Full Item Stats (all 46/72 items) + Top 8 critical items
+    // Full Item Stats (all 46/72 items computed strictly over nApplicable so conditional items aren't diluted by 0s)
     var gItemsList = guide === "g2" ? GUIA2_ITEMS : GUIA3_ITEMS;
     var gDomByItem = {};
     spec.domains.forEach(function (d) { d.items.forEach(function (itNo) { gDomByItem[itNo] = d.name; }); });
     var itemStats = gItemsList.map(function (it) {
+      var isCliIt = cItemsSet.indexOf(it.n) !== -1;
+      var isJefIt = jItemsSet.indexOf(it.n) !== -1;
       var sumP = 0, hiC = 0, ptsList = [];
       var freq = [0, 0, 0, 0, 0];
       scored.forEach(function (x) {
+        var flt = x.res.filters || { clientes: true, jefe: true };
+        if (isCliIt && flt.clientes === false) return;
+        if (isJefIt && flt.jefe === false) return;
         var pts = (x.res.pointsByItem && x.res.pointsByItem[it.n] != null) ? x.res.pointsByItem[it.n] : 0;
         sumP += pts;
         ptsList.push(pts);
         if (pts >= 0 && pts <= 4) freq[pts]++;
         if (pts >= 3) hiC++;
       });
-      var meanP = sumP / n;
-      var sdP = n > 1 ? Math.sqrt(ptsList.reduce(function (a, v) { return a + Math.pow(v - meanP, 2); }, 0) / (n - 1)) : 0;
+      var nApp = ptsList.length;
+      var suppressedCond = (isCliIt || isJefIt) && nApp > 0 && nApp < kMin;
+      var meanP = nApp > 0 ? (sumP / nApp) : 0;
+      var sdP = nApp > 1 ? Math.sqrt(ptsList.reduce(function (a, v) { return a + Math.pow(v - meanP, 2); }, 0) / (nApp - 1)) : 0;
       return {
         n: it.n, text: it.text, domain: gDomByItem[it.n] || "",
+        nApplicable: nApp, suppressed: suppressedCond,
         meanPts: Number(meanP.toFixed(2)), sdPts: Number(sdP.toFixed(2)),
-        unfavPct: Number(((hiC / n) * 100).toFixed(1)),
-        freqPct: freq.map(function (c) { return Number(((c / n) * 100).toFixed(1)); })
+        unfavPct: nApp > 0 ? Number(((hiC / nApp) * 100).toFixed(1)) : 0,
+        freqPct: freq.map(function (c) { return nApp > 0 ? Number(((c / nApp) * 100).toFixed(1)) : 0; })
       };
     });
     var topItems = itemStats
-      .filter(function (it) { return it.unfavPct > 0 || it.meanPts >= 2.00; })
+      .filter(function (it) { return it.nApplicable >= 1 && !it.suppressed && (it.unfavPct > 0 || it.meanPts >= 2.00); })
       .sort(function (a, b) { return b.meanPts - a.meanPts || b.unfavPct - a.unfavPct || a.n - b.n; })
       .slice(0, 8);
 

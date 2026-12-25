@@ -6,9 +6,44 @@ Allow: /
 Disallow: /api/
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+
+User-agent: CCBot
+Allow: /
+Disallow: /api/
+
 # Recursos estructurados para motores de búsqueda e IA:
 # https://somosbivec.com/llms.txt
 # https://somosbivec.com/llms-full.txt
+# https://somosbivec.com/.well-known/ai-catalog.json
+# https://somosbivec.com/.well-known/mcp/server-card.json
+# https://somosbivec.com/.well-known/agent-card.json
 # https://somosbivec.com/instruments.json
 Sitemap: https://somosbivec.com/sitemap.xml
 Sitemap: https://somosbivec.com/sitemap-docs.xml

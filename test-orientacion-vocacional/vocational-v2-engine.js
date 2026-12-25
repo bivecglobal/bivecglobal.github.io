@@ -207,7 +207,7 @@
     var vals = RIASEC_ORDER.map(function (k) { return Number(scores[k] || 0); });
     var sortedDesc = vals.slice().sort(function (a, b) { return b - a; });
     var D = sortedDesc[0] - sortedDesc[5];
-    var dIachan = Number((sortedDesc[0] - (sortedDesc[1] + sortedDesc[3]) / 2).toFixed(2));
+    var dIachan = Number((0.5 * (sortedDesc[0] - (sortedDesc[1] + sortedDesc[3]) / 2)).toFixed(2));
     var meanElev = Number((vals.reduce(function (a, b) { return a + b; }, 0) / 6).toFixed(1));
 
     var c1 = rankedCodes && rankedCodes[0] ? rankedCodes[0] : "R";
@@ -478,6 +478,9 @@
   function strBytes(s) { return new TextEncoder().encode(String(s)); }
   function buildZip(entries) {
     var locals = [], centrals = [], off = 0;
+    var now = new Date();
+    var dosTime = ((now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1)) & 0xffff;
+    var dosDate = (((Math.max(1980, now.getFullYear()) - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate()) & 0xffff;
     entries.forEach(function (e) {
       var nm = strBytes(e.name);
       var dt = (e.content instanceof Uint8Array) ? e.content : strBytes(e.content);
@@ -485,6 +488,7 @@
       var lh = new Uint8Array(30 + nm.length);
       var dv = new DataView(lh.buffer);
       dv.setUint32(0, 0x04034b50, true); dv.setUint16(4, 20, true); dv.setUint16(6, 0x0800, true); dv.setUint16(8, 0, true);
+      dv.setUint16(10, dosTime, true); dv.setUint16(12, dosDate, true);
       dv.setUint32(14, crc, true); dv.setUint32(18, dt.length, true); dv.setUint32(22, dt.length, true);
       dv.setUint16(26, nm.length, true); lh.set(nm, 30);
       locals.push(lh, dt);
@@ -492,6 +496,7 @@
       var ch = new Uint8Array(46 + nm.length);
       var cdv = new DataView(ch.buffer);
       cdv.setUint32(0, 0x02014b50, true); cdv.setUint16(4, 20, true); cdv.setUint16(6, 20, true); cdv.setUint16(8, 0x0800, true);
+      cdv.setUint16(12, dosTime, true); cdv.setUint16(14, dosDate, true);
       cdv.setUint32(16, crc, true); cdv.setUint32(20, dt.length, true); cdv.setUint32(24, dt.length, true);
       cdv.setUint16(28, nm.length, true); cdv.setUint32(42, off, true); ch.set(nm, 46);
       centrals.push(ch);

@@ -52,12 +52,16 @@ function roundHalfUpFloat(x, dec) {
   return (s * Math.floor(Math.abs(x) * f + 0.5 + 1e-12)) / f;
 }
 function calcIrtRci(t1, t2, scale) {
-  const maxS = scale === "gad7" ? 21 : 27;
-  const n1 = Math.max(0, Math.min(maxS, Math.round(Number(t1))));
-  const n2 = Math.max(0, Math.min(maxS, Math.round(Number(t2))));
+  const num1 = Number(t1), num2 = Number(t2);
+  if (!Number.isFinite(num1) || !Number.isFinite(num2)) return null;
+  const maxS = scale === "gad7" ? 21 : (scale === "phq8" ? 24 : 27);
+  const n1 = Math.max(0, Math.min(maxS, Math.round(num1)));
+  const n2 = Math.max(0, Math.min(maxS, Math.round(num2)));
   const map = scale === "gad7" ? EAP_GAD7_NHIS : EAP_PHQ9_PE25;
-  const [th1, se1] = map[n1];
-  const [th2, se2] = map[n2];
+  const pair1 = map[n1], pair2 = map[n2];
+  if (!pair1 || !pair2) return null;
+  const [th1, se1] = pair1;
+  const [th2, se2] = pair2;
   const z = roundHalfUpFloat((th2 - th1) / Math.sqrt(se1 * se1 + se2 * se2), 3);
   const pct = n1 > 0 ? roundHalfUpFloat((100 * (n1 - n2)) / n1, 1) : null;
   return {
@@ -67,7 +71,8 @@ function calcIrtRci(t1, t2, scale) {
     improved: z <= -1.96,
     deteriorated: z >= 1.96,
     mcid20: Boolean(pct !== null && pct >= 20.0),
-    remission: Boolean(n1 >= 10 && n2 < 10)
+    remission: Boolean(n1 >= 10 && n2 < 10),
+    phq8Approx: scale === "phq8"
   };
 }
 
@@ -286,14 +291,15 @@ function detectDeviceClass() {
 const SS_LAST_REPORT = "bivec:phqgad_last_report_v1";
 
 function _progressStore() {
-  return localStorage;
+  return STATE.studyCode ? sessionStorage : localStorage;
 }
 function _progressKey() {
-  return STATE.studyCode ? `${LS_SAVE}_${STATE.studyCode}` : LS_SAVE;
+  return STATE.studyCode ? `${LS_SAVE}_${STATE.studyCode}_${STATE.mode}` : `${LS_SAVE}_${STATE.mode}`;
 }
 function _loadProgressTTL() {
   try {
-    let raw = JSON.parse(localStorage.getItem(_progressKey()) || sessionStorage.getItem(_progressKey()) || "null");
+    const store = _progressStore();
+    let raw = JSON.parse(store.getItem(_progressKey()) || (!STATE.studyCode ? (localStorage.getItem(LS_SAVE) || "null") : "null"));
     if (!raw || !raw.answers) return null;
     if (raw.savedAt && (Date.now() - Number(raw.savedAt)) > 86400000) {
       clearLocalProgress();
@@ -303,7 +309,7 @@ function _loadProgressTTL() {
   } catch(e) { return null; }
 }
 function saveLocalProgress() {
-  try { localStorage.setItem(_progressKey(), JSON.stringify({ mode:STATE.mode, answers:STATE.answers, rts:STATE.rts, paradata:STATE.paradata || {}, nudgeCount:STATE.nudgeCount || 0, qIdx:STATE.qIdx, startedAt:STATE.startedAt, subId:STATE.submissionId, savedAt:Date.now() })); } catch(e) {}
+  try { _progressStore().setItem(_progressKey(), JSON.stringify({ mode:STATE.mode, answers:STATE.answers, rts:STATE.rts, paradata:STATE.paradata || {}, nudgeCount:STATE.nudgeCount || 0, qIdx:STATE.qIdx, startedAt:STATE.startedAt, subId:STATE.submissionId, savedAt:Date.now() })); } catch(e) {}
 }
 function clearLocalProgress() {
   try { localStorage.removeItem(_progressKey()); } catch(e) {}
@@ -1099,10 +1105,19 @@ function renderCrisisCountry(iso) {
   if (window.BivecConsent && window.BivecConsent.COUNTRIES && window.BivecConsent.COUNTRIES[iso]) {
     const c = window.BivecConsent.COUNTRIES[iso];
     const crisisStr = c.crisis || "Servicios locales de emergencias";
-    const mTel = crisisStr.match(/(\*?\d[\d\-\s]{1,14}\d|\b\d{3}\b)/);
-    const dial = legacy ? legacy.tel : (mTel ? mTel[1].replace(/[\s\-]/g, "") : "911");
-    a.textContent = legacy ? `Llamar: ${legacy.phone}` : (mTel ? `Llamar: ${mTel[1].trim()}` : "Buscar ayuda urgente");
-    a.href = `tel:${dial}`;
+    const mTel = iso !== "INT" ? crisisStr.match(/(\*?\d[\d\-\s]{1,14}\d|\b\d{3}\b)/) : null;
+    if (iso === "INT" || (!legacy && !mTel)) {
+      a.textContent = "Buscar línea 24/7 en mi país (findahelpline.com)";
+      a.href = "https://findahelpline.com/";
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+    } else {
+      const dial = legacy ? legacy.tel : mTel[1].replace(/[\s\-]/g, "");
+      a.textContent = legacy ? `Llamar: ${legacy.phone}` : `Llamar: ${mTel[1].trim()}`;
+      a.href = `tel:${dial}`;
+      a.removeAttribute("target");
+      a.removeAttribute("rel");
+    }
     det.textContent = `${c.name}: ${crisisStr}`;
     return;
   }
@@ -1216,7 +1231,7 @@ function renderReportView() {
 
 async function ensureBatteryZipLib() {
   if (!window.BivecBatteryZip) {
-    await loadScript("../shared/bivec-battery-zip.js?v=20261223v7");
+    await loadScript("../shared/bivec-battery-zip.js?v=20261225v190");
   }
 }
 

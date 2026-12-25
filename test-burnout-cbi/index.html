@@ -96,18 +96,20 @@
 }
 </script>
   <link rel="preconnect" href="https://api.somosbivec.com" crossorigin />
-  <script src="../shared/bivec-apa-citation.js?v=20261223v12" defer></script>
-  <script src="../shared/bivec-consent-legal.js?v=20261225v183" defer></script>
-  <script src="../shared/bivec-paywall.js?v=20261225v183" defer></script>
-  <script src="../shared/bivec-docx-apa7.js?v=20261225v183" defer></script>
-  <script src="../shared/bivec-local-roster.js?v=20261225v183" defer></script>
-  <script src="../shared/bivec-download.js?v=20261225v183" defer></script>
-  <script src="../shared/bivec-panel-partner.js?v=20261223v7" defer></script>
-  <script src="./cbi-b2b-v2.js?v=20261223v13" defer></script>
-  <link rel="stylesheet" href="/shared/inter.css?v=20261225v183" />
-  <link rel="stylesheet" href="/test-burnout-cbi/cbi-app.css?v=20261224v182">
+  <script src="../shared/bivec-apa-citation.js?v=20261225v190" defer></script>
+  <script src="../shared/bivec-consent-legal.js?v=20261225v190" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261225v190" defer></script>
+  <script src="../shared/bivec-docx-apa7.js?v=20261225v190" defer></script>
+  <script src="../shared/bivec-local-roster.js?v=20261225v190" defer></script>
+  <script src="../shared/bivec-download.js?v=20261225v190" defer></script>
+  <script src="../shared/bivec-panel-partner.js?v=20261225v190" defer></script>
+  <script src="./cbi-b2b-v2.js?v=20261225v190" defer></script>
+  <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
+  <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
+  <link rel="stylesheet" href="/test-burnout-cbi/cbi-app.css?v=20261225v190">
 </head>
 <body>
+<a class="bvc-skip-link" href="#cbiMain">Saltar al contenido principal</a>
 <div id="bivecToast" class="toast-pill no-print" role="status" aria-live="polite"></div>
 
 <script>try{var _sp0=new URLSearchParams(location.search);if(_sp0.get("panel")||_sp0.get("estudio")||_sp0.get("vista")==="equipo"||_sp0.get("tab")==="equipo")document.body.classList.add("boot-hide");if(_sp0.get("panel"))document.body.classList.add("panel-mode");if(_sp0.get("estudio"))document.body.classList.add("invite-mode");if(localStorage.getItem("bivec:session"))document.body.classList.add("has-sess");}catch(e){}</script>
@@ -152,8 +154,8 @@
 
     <div id="cbiModeWrap">
       <div class="mode-pills" role="tablist" aria-label="Elegir versión según puesto">
-        <button type="button" class="mp-btn active" id="btnMode19" onclick="setCbiMode(true)">Con atención a público (19)</button>
-        <button type="button" class="mp-btn" id="btnMode13" onclick="setCbiMode(false)">Sin público directo (13)</button>
+        <button type="button" class="mp-btn active" id="btnMode19" onclick="setCbiMode(true)" role="tab" aria-selected="true">Con atención a público (19)</button>
+        <button type="button" class="mp-btn" id="btnMode13" onclick="setCbiMode(false)" role="tab" aria-selected="false">Sin público directo (13)</button>
       </div>
     </div>
 
@@ -181,7 +183,7 @@
         </div>
 
         <label class="chk-inline" style="margin:0.4rem 0 0.2rem;">
-          <input type="checkbox" id="chkIncludeJdr" />
+          <input type="checkbox" id="chkIncludeJdr" / aria-label="chkIncludeJdr">
           <span><strong>Incluir 6 preguntas breves sobre causas del desgaste (+45 s):</strong> carga, autonomía, liderazgo, desconexión digital, claridad de rol y reconocimiento.</span>
         </label>
 
@@ -221,7 +223,7 @@
       <label for="oneAliasInput">Código o iniciales de la persona (ej. COL-01 o J.M.):</label>
       <div class="group-row" style="margin-bottom:0.65rem;">
         <input id="oneAliasInput" type="text" maxlength="28" placeholder="Ej. COL-01 (no escribas nombre completo)" />
-        <input id="oneClinicInput" type="text" maxlength="90" placeholder="Tu empresa, centro o consultorio (opcional)" />
+        <input id="oneClinicInput" type="text" maxlength="90" placeholder="Tu empresa, centro o consultorio (opcional)" / aria-label="Tu empresa, centro o consultorio (opcional)">
       </div>
       <div style="font-size:0.76rem;color:var(--muted);margin-bottom:0.75rem;">
         La persona verá confirmación anónima (y líneas locales de apoyo si PB ≥ 75). Tú recibirás el perfil y los informes Word/PDF/Excel en tu panel privado.
@@ -237,7 +239,7 @@
       <label for="groupCodeInput">1. Nombre o código de tu equipo, pulso o tesis:</label>
       <div class="group-row" style="margin-bottom:0.65rem;">
         <input id="groupCodeInput" type="text" maxlength="40" placeholder="Ej. Pulso-Q2-2026 o Tesis-Salud" />
-        <input id="groupInstInput" type="text" maxlength="90" placeholder="Empresa, hospital o universidad (opcional)" />
+        <input id="groupInstInput" type="text" maxlength="90" placeholder="Empresa, hospital o universidad (opcional)" / aria-label="Empresa, hospital o universidad (opcional)">
       </div>
       <div style="margin-bottom:0.65rem;">
         <label>2. Ámbito de aplicación:</label>
@@ -251,7 +253,7 @@
       <details class="adv-disc" style="margin-bottom:0.75rem;">
         <summary>Opciones avanzadas</summary>
         <label class="chk-inline" style="margin:0.55rem 0 0.3rem;font-size:0.81rem;">
-          <input type="checkbox" id="chkGroupShowRes" checked />
+          <input type="checkbox" id="chkGroupShowRes" checked / aria-label="chkGroupShowRes">
           Permitir que cada persona vea sus 3 puntajes al terminar
         </label>
         <div style="font-size:0.75rem;color:var(--muted);">Desmárcalo para pulsos corporativos ciegos o tesis con devolución posterior.</div>
@@ -438,11 +440,11 @@
       </details>
 
       <label style="display:flex;gap:0.55rem;align-items:flex-start;font-size:0.83rem;color:#334155;margin:0.6rem 0 0.5rem;cursor:pointer;">
-        <input type="checkbox" id="chkNormConsent" style="margin-top:3px;width:17px;height:17px;accent-color:var(--accent);flex-shrink:0;" onchange="var w=document.getElementById('chkHfConsentWrap');if(w)w.style.display=this.checked?'flex':'none';if(!this.checked){var h=document.getElementById('chkHfConsent');if(h)h.checked=false;}" />
+        <input type="checkbox" id="chkNormConsent" style="margin-top:3px;width:17px;height:17px;accent-color:var(--accent);flex-shrink:0;" onchange="var w=document.getElementById('chkHfConsentWrap');if(w)w.style.display=this.checked?'flex':'none';if(!this.checked){var h=document.getElementById('chkHfConsent');if(h)h.checked=false;}" / aria-label="chkNormConsent">
         <span>Opcional: declaro tener 18 años o más y autorizo aportar mis respuestas <strong>100 % anónimas (sin nombres ni correos)</strong> al protocolo abierto de baremación hispanohablante del CBI-19.</span>
       </label>
       <label id="chkHfConsentWrap" style="display:none;gap:0.55rem;align-items:flex-start;font-size:0.8rem;color:#475569;margin:0 0 0.4rem 1.45rem;cursor:pointer;">
-        <input type="checkbox" id="chkHfConsent" style="margin-top:3px;width:16px;height:16px;accent-color:var(--accent);flex-shrink:0;" />
+        <input type="checkbox" id="chkHfConsent" style="margin-top:3px;width:16px;height:16px;accent-color:var(--accent);flex-shrink:0;" / aria-label="chkHfConsent">
         <span>Opcional: autorizo también incluir este registro anónimo (tiempos por ítem, país y escolaridad, sin datos personales) en datasets científicos abiertos y Hugging Face.</span>
       </label>
         </div>
@@ -544,7 +546,7 @@
 
     <div class="bridge no-print">
       <strong>¿Usas el CBI-19 para tu tesis o un equipo de trabajo?</strong><br />
-      Crea un enlace grupal gratis hasta 200 participantes en <a href="/app/?view=grupos&inst=cbi19" rel="nofollow">Mi cuenta (BIVEC Suite)</a>, o lleva tu base exportada directo a nuestras calculadoras APA 7 en Word:
+      Crea un enlace grupal gratis hasta 200 participantes en <a href="/app/?view=grupos&amp;inst=cbi19" rel="nofollow">Mi cuenta (BIVEC Suite)</a>, o lleva tu base exportada directo a nuestras calculadoras APA 7 en Word:
       <a href="/herramientas/alfa-cronbach-omega/">Alfa y Omega</a> ·
       <a href="/herramientas/correlacion-spearman-apa7/">Correlación de Spearman</a> ·
       <a href="/herramientas/calculadora-rci-cambio-clinico/">Cambio Fiable (RCI)</a>.
@@ -586,7 +588,7 @@
         <button type="button" class="btn btn-sm" onclick="loadB2bDemo()">Cargar empresa demo (N = 148 · T1 + T2)</button>
         <label class="btn btn-soft btn-sm" style="margin:0;cursor:pointer;">
           Subir CSV propio (T1 / T2)
-          <input type="file" id="b2bCsvInput" accept=".csv,text/csv" style="display:none;" onchange="handleB2bCsvUpload(this)" />
+          <input type="file" id="b2bCsvInput" accept=".csv,text/csv" style="display:none;" onchange="handleB2bCsvUpload(this)" / aria-label="b2bCsvInput">
         </label>
         <button type="button" class="btn btn-ghost btn-sm" onclick="window.BivecCbiV2&&window.BivecCbiV2.downloadDemoCsv()">CSV plantilla T1+T2</button>
         <button type="button" class="btn btn-teal btn-sm" id="btnB2bDocx" disabled onclick="downloadB2bExecutiveDocx()">Descargar Informe Ejecutivo Word (.docx)</button>
@@ -640,7 +642,7 @@
 </main>
 
 <!-- MODAL FICHA TÉCNICA CBI-19 -->
-<div id="fichaModal" class="modal-bg no-print" onclick="if(event.target===this)this.classList.remove('open')">
+<div id="fichaModal" class="modal-bg no-print" onclick="if(event.target===this)this.classList.remove('open')" role="dialog" aria-modal="true">
   <div class="modal-card">
     <div class="modal-card-head">
       <h3>Ficha técnica: Burnout Laboral CBI-19 (BIVEC-MT-04 v2.0)</h3>
@@ -677,7 +679,7 @@
     <div class="field"><label for="cbiSetInst">Empresa, hospital o institución (aparece en informes)</label><input id="cbiSetInst" type="text" maxlength="120" placeholder="Ej. Clínica Central" /></div>
     <div class="field"><label for="cbiSetEval">Profesional responsable (opcional)</label><input id="cbiSetEval" type="text" maxlength="100" placeholder="Ej. Psic. Ana Morales" /></div>
     <label class="chk-inline" style="margin:0.3rem 0 0.8rem;font-size:0.82rem;">
-      <input type="checkbox" id="cbiSetShowRes" />
+      <input type="checkbox" id="cbiSetShowRes" / aria-label="cbiSetShowRes">
       <span>Permitir que cada persona vea sus 3 puntajes al terminar</span>
     </label>
     <div id="cbiSetStatus" style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem;"></div>
@@ -692,6 +694,6 @@
   </div>
 </div>
 
-<script src="/test-burnout-cbi/cbi-app.js?v=20261224v182"></script>
+<script src="/test-burnout-cbi/cbi-app.js?v=20261225v190"></script>
 </body>
 </html>

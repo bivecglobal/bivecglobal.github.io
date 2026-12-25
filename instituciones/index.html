@@ -24,7 +24,7 @@
   <meta name="twitter:title" content="Planes para Profesionales e Instituciones | BIVEC Open Lab" />
   <meta name="twitter:description" content="Compara nuestros planes ($0, $29 pago único o $149/año), simula tu ahorro y protege la privacidad anónima de tus evaluados." />
   <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
-  <script src="../shared/bivec-paywall.js?v=20261225v183" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261225v190" defer></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -49,10 +49,11 @@
         "https://zenodo.org/communities/psicometria-abierta",
         "https://api.somosbivec.com/"
       ],
-      "author": {
+      "founder": {
         "@type": "Person",
         "name": "Jaime Alexander Imbaquingo Castro",
-        "sameAs": "https://orcid.org/0009-0001-3526-946X"
+        "sameAs": "https://orcid.org/0009-0001-3526-946X",
+        "@id": "https://somosbivec.com/nosotros/#person"
       }
     },
     {
@@ -69,7 +70,8 @@
       "author": {
         "@type": "Person",
         "name": "Jaime Alexander Imbaquingo Castro",
-        "sameAs": "https://orcid.org/0009-0001-3526-946X"
+        "sameAs": "https://orcid.org/0009-0001-3526-946X",
+        "@id": "https://somosbivec.com/nosotros/#person"
       }
     },
     {
@@ -270,12 +272,14 @@
   </style>
   <!-- BIVEC:CHROME:START -->
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
-  <link rel="stylesheet" href="/shared/inter.css?v=20261225v183" />
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261225v183" />
-  <script src="/shared/bivec-chrome.js?v=20261225v183" defer></script>
+  <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
+  <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261225v190" />
+  <script src="/shared/bivec-chrome.js?v=20261225v190" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body>
+<a class="bvc-skip-link" href="#main-content">Saltar al contenido principal</a>
 <!-- BIVEC:HEADER:START -->
 <header id="siteHeader" class="bvc-hdr">
   <div class="bvc-hdr-in">
@@ -287,7 +291,7 @@
       <div class="bvc-nav-item" data-dd="tests">
         <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTests">Tests <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
         <div id="bvcDdTests" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Tests validados">
-          <a class="bvc-dd-a" href="/evaluacion/"><strong>Ver los 6 instrumentos gratis</strong><span>Comparativa, modalidades y manuales</span></a>
+          <a class="bvc-dd-a" href="/evaluacion/"><strong>Ver los 7 instrumentos gratis</strong><span>Comparativa, modalidades y manuales</span></a>
           <a class="bvc-dd-a" href="/big-five/"><strong>Big Five (Personalidad)</strong><span>120 preguntas · 30 facetas · IPIP-NEO-120</span></a>
           <a class="bvc-dd-a" href="/phq-gad/"><strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong><span>Tamizaje clínico · 16 preguntas · baremos</span></a>
           <a class="bvc-dd-a" href="/orientacion-vocacional/"><strong>Orientación Vocacional (Holland)</strong><span>30 actividades · carreras y salarios</span></a>
@@ -305,7 +309,7 @@
           <a class="bvc-dd-a" href="/herramientas/correlacion-spearman-apa7/"><strong>Correlación Spearman y Pearson</strong><span>Tabla APA 7 lista para tesis</span></a>
           <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk y K-S)</strong><span>Decide prueba paramétrica o no paramétrica</span></a>
           <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado (22 países)</strong><span>Plantilla editable en Word (.docx)</span></a>
-          <a class="bvc-dd-a" href="/herramientas/" style="border-top:1px solid #E2E8F0;margin-top:0.25rem;padding-top:0.55rem;"><strong>Ver las 17 calculadoras gratis →</strong><span>Muestra, KR-20, Mann-Whitney, Chi², baremos y RCI</span></a>
+          <a class="bvc-dd-a" href="/herramientas/" style="border-top:1px solid #E2E8F0;margin-top:0.25rem;padding-top:0.55rem;"><strong>Ver las 25 calculadoras gratis →</strong><span>Muestra, KR-20, Mann-Whitney, Chi², baremos y RCI</span></a>
         </div>
       </div>
 
@@ -336,7 +340,7 @@
   <nav class="bvc-mob-list" aria-label="Navegación móvil"></nav>
 </div>
 <div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
-<!-- BIVEC:HEADER:END --><main>
+<!-- BIVEC:HEADER:END --><main id="main-content">
   <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Licencias claras · Ciencia abierta para todos</span>
   <h1>Evalúa por estudio o por año: nunca pagues por persona evaluada</h1>
   <p class="lead">La evaluación individual 1 a 1, los grupos académicos de hasta 200 respuestas y los manuales técnicos son gratuitos para siempre. Si necesitas aplicar a más personas, bajar todos los PDFs juntos en 1 clic, poner tu logo o unir 2 tests en un enlace, elige un pago único o un plan anual sin complicaciones.</p>
@@ -643,46 +647,48 @@
         <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio">
           <span class="bvc-brand-p">BIVEC
           <span class="bvc-brand-a">Open Lab</span></span></a>
-        <p>Proyecto independiente de psicometría abierta y gratuita en español, basado en instrumentos de dominio público y revisión por pares internacional.</p>
+        <p>Proyecto independiente de psicometría abierta y gratuita en español, basado en instrumentos de dominio público y normativa oficial vigente.</p>
         <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
       </div>
 
       <div class="bvc-ftr-col">
-        <p class="bvc-ftr-h">Tests validados</p>
-        <a href="/evaluacion/">Catálogo de 6 instrumentos</a>
+        <p class="bvc-ftr-h">Tests e instrumentos</p>
+        <a href="/evaluacion/">Catálogo de instrumentos gratis</a>
         <a href="/big-five/">Big Five (IPIP-NEO-120)</a>
         <a href="/phq-gad/">PHQ-9 y GAD-7</a>
         <a href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
         <a href="/burnout-laboral/">Burnout Laboral (CBI-19)</a>
-      <a href="/nom-035/">NOM-035 México (STPS)</a>
-      <a href="/riesgo-psicosocial-ecuador/">Riesgo Psicosocial Ecuador (MDT-58)</a>
+        <a href="/escala-rosenberg/">Autoestima de Rosenberg (RSES)</a>
       </div>
 
       <div class="bvc-ftr-col">
-        <p class="bvc-ftr-h">Tesis y herramientas</p>
+        <p class="bvc-ftr-h">Psicosocial LATAM</p>
+        <a href="/nom-035/">NOM-035 México (STPS)</a>
+        <a href="/riesgo-psicosocial-ecuador/">Riesgo Psicosocial Ecuador (MDT-58)</a>
+        <a href="/riesgo-psicosocial-ecuador/recursos/">Recursos MDT-58 / SUT Ecuador</a>
+        <a href="/riesgo-psicosocial-colombia/">Riesgo Psicosocial Colombia (Res. 2764)</a>
+        <a href="/riesgo-psicosocial-peru/">Riesgo Psicosocial Perú (SUNAFIL)</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Tesis y calculadoras</p>
         <a href="/tesis/">Guía y matriz para tesis</a>
-        <a href="/herramientas/">17 calculadoras APA 7</a>
+        <a href="/herramientas/">25 calculadoras APA 7 gratis</a>
+        <a href="/herramientas/conversor-tamano-efecto/">Conversor de tamaño del efecto</a>
         <a href="/instituciones/#planes">Planes y capacidades</a>
         <a href="/colaborar/">Auditar mi Excel</a>
         <a href="/app/" rel="nofollow">Mi cuenta</a>
       </div>
 
       <div class="bvc-ftr-col">
-        <p class="bvc-ftr-h">Proyecto y ética</p>
+        <p class="bvc-ftr-h">Proyecto y API</p>
         <a href="/nosotros/">Acerca del proyecto</a>
         <a href="/impacto/">Transparencia y estado</a>
         <a href="/privacidad/">Privacidad y anonimato</a>
         <a href="/terminos/">Términos y reembolsos</a>
-        <a href="/v/">Verificar constancia (QR)</a>
-      </div>
-
-      <div class="bvc-ftr-col">
-        <p class="bvc-ftr-h">Desarrolladores e IA</p>
-        <a href="/developers/">Portal API, MCP y PyPI</a>
-        <a href="/en/datasets/">Datasets abiertos (EN)</a>
-        <a href="/llms.txt">Índice técnico (llms.txt)</a>
-        <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer">GitHub (código MIT) ↗</a>
-        <a href="https://huggingface.co/bivec-open-lab" target="_blank" rel="noopener noreferrer">Hugging Face / Zenodo ↗</a>
+        <a href="/permanencia/">Preservación y DOIs</a>
+        <a href="/developers/">API, MCP y PyPI</a>
+        <a href="/en/">English Docs (EN)</a>
       </div>
     </div>
     <div class="bvc-ftr-bot">
@@ -758,7 +764,7 @@ function updateInstSimulator() {
         : ` <button type="button" onclick="openProCheckout('pro_anual')" style="border:none;background:none;padding:0;color:var(--brand);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;margin-left:0.35rem;">Activar BIVEC Pro ($149/año) →</button>`);
   recEl.innerHTML = recTxt + ctaHtml;
 }
-function generateOfficialProforma() {
+async function generateOfficialProforma() {
   const org = (document.getElementById("profOrg")?.value || "").trim() || "Institución solicitante";
   const tax = (document.getElementById("profTax")?.value || "").trim() || "Por definir";
   const cty = (document.getElementById("profCountry")?.value || "Latinoamérica");
@@ -767,44 +773,94 @@ function generateOfficialProforma() {
   const desc = planParts[1];
   const today = new Date().toISOString().slice(0, 10);
   const code = "PRO-" + today.slice(0, 4) + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
-  const escH = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  const payNote = "Documento de referencia institucional. Puedes completar el pago en línea en USD con tarjeta o PayPal mediante Paddle.com desde https://somosbivec.com/instituciones/#planes o solicitar activación institucional escribiendo a lab@somosbivec.com indicando el código " + code + ". Garantía de reembolso de 14 días naturales.";
-  const docHtml = "<!DOCTYPE html><html lang='es'><head><meta charset='UTF-8'><title>Proforma " + code + ": BIVEC Open Lab</title>"
-    + "<style>body{font-family:Inter,system-ui,sans-serif;color:#0F172A;margin:20mm;line-height:1.55;font-size:10.5pt;}h1{font-size:16pt;margin:0;color:#142B47;}.head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #142B47;padding-bottom:12px;margin-bottom:18px;}.meta{font-size:9.5pt;color:#475569;text-align:right;}table{width:100%;border-collapse:collapse;margin:16px 0;}th,td{border:1px solid #CBD5E1;padding:9px 11px;text-align:left;}th{background:#F8FAFC;color:#142B47;font-size:9.5pt;}.tot{font-size:12pt;font-weight:700;text-align:right;}.box{background:#F8FAFC;border:1px solid #E2E8F0;border-left:3px solid #142B47;padding:10px 13px;font-size:9.2pt;margin-top:14px;}@media print{body{margin:14mm;}}</style>"
-    + "</head><body>"
-    + "<div class='head'><div><h1>BIVEC Open Lab</h1><div style='font-size:9.5pt;color:#475569;'>Psicometría abierta y evaluación institucional · somosbivec.com</div></div>"
-    + "<div class='meta'><strong>PROFORMA N.º " + code + "</strong><br>Fecha: " + today + "<br>Validez: 30 días</div></div>"
-    + "<p><strong>Cliente / Institución:</strong> " + escH(org) + "<br><strong>Identificación fiscal (RUC/NIT/RFC/RUT/CIF):</strong> " + escH(tax) + "<br><strong>País:</strong> " + escH(cty) + "</p>"
-    + "<table><thead><tr><th>Concepto</th><th style='width:18%;text-align:center;'>Cantidad</th><th style='width:22%;text-align:right;'>Total (USD)</th></tr></thead>"
-    + "<tbody><tr><td>" + escH(desc) + "<br><small style='color:#475569;'>Acceso a plataforma somosbivec.com/app/, manuales técnicos con baremos hispanos, exportación Excel SPSS/Jamovi, PDFs con logo institucional y garantía de 14 días.</small></td><td style='text-align:center;'>1</td><td style='text-align:right;'><strong>USD " + escH(price) + ".00</strong></td></tr></tbody></table>"
-    + "<div class='tot'>TOTAL A PAGAR: USD " + escH(price) + ".00</div>"
-    + "<div class='box'><strong>Cumplimiento de privacidad (anónimo por diseño):</strong> BIVEC Open Lab opera sin solicitar nombres civiles, documentos de identidad, correos ni direcciones IP de los participantes evaluados, facilitando el cumplimiento de LOPDP (EC), Ley 1581 (CO), LFPDPPP (MX), Ley 29733 (PE) y RGPD (ES).</div>"
-    + "<div class='box'><strong>Instrucciones de pago y activación:</strong> " + escH(payNote) + "</div>"
-    + "<script>window.onload=function(){try{window.print();}catch(e){}};<\/script></body></html>";
-  const w = window.open("", "_blank", "width=840,height=920");
-  if (w) {
-    w.document.write(docHtml);
-    w.document.close();
+  const payNote = "Documento de referencia institucional. Pago en línea en USD con tarjeta o PayPal mediante Paddle.com desde https://somosbivec.com/instituciones/#planes o activación institucional vía lab@somosbivec.com indicando el código " + code + ". Garantía de reembolso de 14 días naturales.";
+
+  // 1-click native A4 PDF download via lazy-loaded jsPDF (zero popup-blocker issues on mobile/WebView!)
+  try {
+    if (!window.jspdf || !window.jspdf.jsPDF) {
+      await new Promise((res, rej) => {
+        const s = document.createElement("script");
+        s.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
+        s.onload = res; s.onerror = rej;
+        document.head.appendChild(s);
+      });
+    }
+    const doc = new window.jspdf.jsPDF({ unit: "mm", format: "a4" });
+    doc.setFillColor(20, 43, 71);
+    doc.rect(0, 0, 210, 28, "F");
+    doc.setTextColor(255, 255, 255);
+    doc.setFont("helvetica", "bold"); doc.setFontSize(16);
+    doc.text("BIVEC Open Lab", 16, 13);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(9.5);
+    doc.text("Psicometría abierta y evaluación institucional · somosbivec.com", 16, 20);
+    doc.setFont("helvetica", "bold"); doc.setFontSize(11);
+    doc.text("PROFORMA N.o " + code, 194, 13, { align: "right" });
+    doc.setFont("helvetica", "normal"); doc.setFontSize(9);
+    doc.text("Fecha: " + today + "  |  Validez: 30 días", 194, 20, { align: "right" });
+
+    doc.setTextColor(15, 23, 42);
+    let y = 40;
+    doc.setFont("helvetica", "bold"); doc.setFontSize(10);
+    doc.text("Cliente / Institución:", 16, y); doc.setFont("helvetica", "normal"); doc.text(org, 62, y); y += 7;
+    doc.setFont("helvetica", "bold"); doc.text("RUC / NIT / RFC / CIF:", 16, y); doc.setFont("helvetica", "normal"); doc.text(tax, 62, y); y += 7;
+    doc.setFont("helvetica", "bold"); doc.text("País:", 16, y); doc.setFont("helvetica", "normal"); doc.text(cty, 62, y); y += 12;
+
+    doc.setFillColor(241, 245, 249); doc.setDrawColor(203, 213, 225);
+    doc.rect(16, y, 178, 9, "FD");
+    doc.setFont("helvetica", "bold"); doc.setFontSize(9.5); doc.setTextColor(20, 43, 71);
+    doc.text("Concepto", 19, y + 6);
+    doc.text("Cant.", 142, y + 6, { align: "center" });
+    doc.text("Total (USD)", 191, y + 6, { align: "right" });
+    y += 9;
+
+    const descLines = doc.splitTextToSize(desc + " — Acceso a somosbivec.com/app/, manuales técnicos con baremos hispanos, exportación Excel SPSS/Jamovi, Word/PDF con logo institucional y garantía de 14 días.", 116);
+    const rowH = Math.max(18, descLines.length * 5 + 8);
+    doc.rect(16, y, 178, rowH);
+    doc.setTextColor(15, 23, 42); doc.setFont("helvetica", "normal"); doc.setFontSize(9.2);
+    doc.text(descLines, 19, y + 6);
+    doc.text("1", 142, y + 8, { align: "center" });
+    doc.setFont("helvetica", "bold"); doc.text("USD " + price + ".00", 191, y + 8, { align: "right" });
+    y += rowH + 8;
+
+    doc.setFontSize(12); doc.setTextColor(20, 43, 71);
+    doc.text("TOTAL A PAGAR: USD " + price + ".00", 194, y, { align: "right" });
+    y += 12;
+
+    const privLines = doc.splitTextToSize("Privacidad 0-PII por diseño: BIVEC Open Lab no recopila nombres civiles, documentos de identidad, correos ni direcciones IP de los participantes evaluados (compatible con LOPDP Ecuador, Ley 1581 Colombia, Nueva LFPDPPP 2025 México, Ley 29733 Perú y RGPD España).", 170);
+    doc.setFillColor(248, 250, 252); doc.rect(16, y, 178, privLines.length * 4.8 + 8, "FD");
+    doc.setFont("helvetica", "normal"); doc.setFontSize(8.8); doc.setTextColor(51, 65, 85);
+    doc.text(privLines, 20, y + 6);
+    y += privLines.length * 4.8 + 13;
+
+    const payLines = doc.splitTextToSize("Instrucciones de pago y activación: " + payNote, 170);
+    doc.setFillColor(248, 250, 252); doc.rect(16, y, 178, payLines.length * 4.8 + 8, "FD");
+    doc.text(payLines, 20, y + 6);
+
+    doc.setFontSize(8); doc.setTextColor(100, 116, 139);
+    doc.text("BIVEC Open Lab · lab@somosbivec.com · https://somosbivec.com/instituciones/", 105, 286, { align: "center" });
+
+    const fname = "Proforma_" + code + "_BIVEC.pdf";
+    const blob = doc.output("blob");
+    if (window.BivecDownload && typeof window.BivecDownload.smartDownload === "function") {
+      await window.BivecDownload.smartDownload(blob, fname);
+    } else {
+      doc.save(fname);
+    }
+    const box = document.getElementById("checkoutNotice");
+    if (box) {
+      box.style.display = "block";
+      box.innerHTML = `<strong>Proforma oficial PDF descargada (${fname}):</strong> lista para compras institucionales, tesorería o reembolso.`;
+    }
     return;
-  }
-  // Popup blocked fallback (mobile browsers & WebViews): download printable HTML directly
+  } catch (e) {}
+
+  const escH = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const docHtml = "<!DOCTYPE html><html lang='es'><head><meta charset='UTF-8'><title>Proforma " + code + ": BIVEC Open Lab</title></head><body><h1>BIVEC Open Lab · Proforma " + code + "</h1><p>" + escH(org) + " · " + escH(tax) + " · " + escH(cty) + "</p><p>" + escH(desc) + " — USD " + escH(price) + ".00</p><p>" + escH(payNote) + "</p></body></html>";
   const blob = new Blob([docHtml], { type: "text/html;charset=utf-8" });
-  const fname = "Proforma_" + code + "_BIVEC.html";
-  if (window.BivecDownload && typeof window.BivecDownload.smartDownload === "function") {
-    window.BivecDownload.smartDownload(blob, fname);
-  } else {
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = fname;
-    document.body.appendChild(a);
-    a.click();
-    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
-  }
-  const box = document.getElementById("checkoutNotice");
-  if (box) {
-    box.style.display = "block";
-    box.innerHTML = `<strong>Proforma ${code} descargada (${fname}):</strong> tu navegador bloqueó la ventana emergente de impresión, así que guardamos el archivo listo para abrir o imprimir en PDF.`;
-  }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "Proforma_" + code + "_BIVEC.html";
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
 }
 (function initProfGeo() {
   const bind = function () {

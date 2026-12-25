@@ -27,69 +27,87 @@
   <meta name="twitter:description" content="pip install bivec-psychometrics · OpenAPI 3.1, Remote MCP, HL7 FHIR R4 / LOINC y datasets abiertos." />
   <meta name="twitter:image" content="https://somosbivec.com/developers/img/og-developers.png" />
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://somosbivec.com/#organization",
-        "name": "BIVEC Open Lab",
-        "url": "https://somosbivec.com/",
-        "logo": "https://somosbivec.com/logo-bivec-512.png",
-        "sameAs": [
-          "https://github.com/bivecglobal",
-          "https://pypi.org/project/bivec-psychometrics/",
-          "https://huggingface.co/bivec-open-lab",
-          "https://zenodo.org/communities/psicometria-abierta"
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://somosbivec.com/#organization",
+      "name": "BIVEC Open Lab",
+      "url": "https://somosbivec.com/",
+      "logo": "https://somosbivec.com/logo-bivec-512.png",
+      "sameAs": [
+        "https://github.com/bivecglobal",
+        "https://pypi.org/project/bivec-psychometrics/",
+        "https://huggingface.co/bivec-open-lab",
+        "https://zenodo.org/communities/psicometria-abierta"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://somosbivec.com/nosotros/#person",
+      "name": "Jaime Alexander Imbaquingo Castro",
+      "url": "https://somosbivec.com/nosotros/",
+      "sameAs": [
+        "https://orcid.org/0009-0001-3526-946X",
+        "https://scholar.google.com/citations?user=mNEt-mgAAAAJ",
+        "https://github.com/alexandericastro"
+      ]
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://somosbivec.com/developers/#python-sdk",
+      "name": "bivec-psychometrics",
+      "version": "0.1.0",
+      "programmingLanguage": "Python",
+      "license": "https://opensource.org/licenses/MIT",
+      "codeRepository": "https://github.com/bivecglobal/bivec-psychometrics",
+      "url": "https://pypi.org/project/bivec-psychometrics/",
+      "author": {
+        "@id": "https://somosbivec.com/nosotros/#person"
       },
-      {
-        "@type": "Person",
-        "@id": "https://somosbivec.com/nosotros/#person",
-        "name": "Jaime Alexander Imbaquingo Castro",
-        "url": "https://somosbivec.com/nosotros/",
-        "sameAs": [
-          "https://orcid.org/0009-0001-3526-946X",
-          "https://scholar.google.com/citations?user=mNEt-mgAAAAJ",
-          "https://github.com/alexandericastro"
-        ]
-      },
-      {
-        "@type": "SoftwareSourceCode",
-        "@id": "https://somosbivec.com/developers/#python-sdk",
-        "name": "bivec-psychometrics",
-        "version": "0.1.0",
-        "programmingLanguage": "Python",
-        "license": "https://opensource.org/licenses/MIT",
-        "codeRepository": "https://github.com/bivecglobal/bivec-psychometrics",
-        "url": "https://pypi.org/project/bivec-psychometrics/",
-        "author": { "@id": "https://somosbivec.com/nosotros/#person" },
-        "publisher": { "@id": "https://somosbivec.com/#organization" }
-      },
-      {
-        "@type": "WebAPI",
-        "@id": "https://somosbivec.com/developers/#api",
-        "name": "BIVEC Psychometrics REST API & Remote MCP Server",
-        "documentation": "https://api.somosbivec.com/openapi.json",
-        "url": "https://api.somosbivec.com/",
-        "termsOfService": "https://somosbivec.com/terminos/",
-        "provider": { "@id": "https://somosbivec.com/#organization" }
-      },
-      {
-        "@type": "TechArticle",
-        "@id": "https://somosbivec.com/developers/#article",
-        "headline": "Psicometría determinista en español por API REST, Python SDK y Remote MCP",
-        "url": "https://somosbivec.com/developers/",
-        "inLanguage": "es",
-        "datePublished": "2026-12-23",
-        "dateModified": "2026-12-24",
-        "author": { "@id": "https://somosbivec.com/nosotros/#person" },
-        "publisher": { "@id": "https://somosbivec.com/#organization" },
-        "about": ["OpenAPI 3.1", "Model Context Protocol", "HL7 FHIR R4", "LOINC", "Python PyPI", "Spanish Psychometrics"]
+      "publisher": {
+        "@id": "https://somosbivec.com/#organization"
       }
-    ]
-  }
-  </script>
+    },
+    {
+      "@type": "WebAPI",
+      "@id": "https://somosbivec.com/developers/#api",
+      "name": "BIVEC Psychometrics REST API & Remote MCP Server",
+      "documentation": "https://api.somosbivec.com/openapi.json",
+      "url": "https://api.somosbivec.com/",
+      "termsOfService": "https://somosbivec.com/terminos/",
+      "provider": {
+        "@id": "https://somosbivec.com/#organization"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://somosbivec.com/developers/#article",
+      "headline": "Psicometría determinista en español por API REST, Python SDK y Remote MCP",
+      "url": "https://somosbivec.com/developers/",
+      "inLanguage": "es",
+      "datePublished": "2026-12-23",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@id": "https://somosbivec.com/nosotros/#person"
+      },
+      "publisher": {
+        "@id": "https://somosbivec.com/#organization"
+      },
+      "about": [
+        "OpenAPI 3.1",
+        "Model Context Protocol",
+        "HL7 FHIR R4",
+        "LOINC",
+        "Python PyPI",
+        "Spanish Psychometrics"
+      ],
+      "image": "https://somosbivec.com/developers/img/og-developers.png"
+    }
+  ]
+}
+</script>
   <style>
     :root {
       --bg:#FFFFFF; --subtle:#F8FAFC; --ink:#0F172A; --muted:#475569;
@@ -230,12 +248,14 @@
   </style>
   <!-- BIVEC:CHROME:START -->
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
-  <link rel="stylesheet" href="/shared/inter.css?v=20261225v183" />
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261225v183" />
-  <script src="/shared/bivec-chrome.js?v=20261225v183" defer></script>
+  <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
+  <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261225v190" />
+  <script src="/shared/bivec-chrome.js?v=20261225v190" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body>
+<a class="bvc-skip-link" href="#main-content">Saltar al contenido principal</a>
 <!-- BIVEC:HEADER:START -->
 <header id="siteHeader" class="bvc-hdr">
   <div class="bvc-hdr-in">
@@ -247,7 +267,7 @@
       <div class="bvc-nav-item" data-dd="tests">
         <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTests">Tests <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
         <div id="bvcDdTests" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Tests validados">
-          <a class="bvc-dd-a" href="/evaluacion/"><strong>Ver los 6 instrumentos gratis</strong><span>Comparativa, modalidades y manuales</span></a>
+          <a class="bvc-dd-a" href="/evaluacion/"><strong>Ver los 7 instrumentos gratis</strong><span>Comparativa, modalidades y manuales</span></a>
           <a class="bvc-dd-a" href="/big-five/"><strong>Big Five (Personalidad)</strong><span>120 preguntas · 30 facetas · IPIP-NEO-120</span></a>
           <a class="bvc-dd-a" href="/phq-gad/"><strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong><span>Tamizaje clínico · 16 preguntas · baremos</span></a>
           <a class="bvc-dd-a" href="/orientacion-vocacional/"><strong>Orientación Vocacional (Holland)</strong><span>30 actividades · carreras y salarios</span></a>
@@ -265,7 +285,7 @@
           <a class="bvc-dd-a" href="/herramientas/correlacion-spearman-apa7/"><strong>Correlación Spearman y Pearson</strong><span>Tabla APA 7 lista para tesis</span></a>
           <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk y K-S)</strong><span>Decide prueba paramétrica o no paramétrica</span></a>
           <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado (22 países)</strong><span>Plantilla editable en Word (.docx)</span></a>
-          <a class="bvc-dd-a" href="/herramientas/" style="border-top:1px solid #E2E8F0;margin-top:0.25rem;padding-top:0.55rem;"><strong>Ver las 17 calculadoras gratis →</strong><span>Muestra, KR-20, Mann-Whitney, Chi², baremos y RCI</span></a>
+          <a class="bvc-dd-a" href="/herramientas/" style="border-top:1px solid #E2E8F0;margin-top:0.25rem;padding-top:0.55rem;"><strong>Ver las 25 calculadoras gratis →</strong><span>Muestra, KR-20, Mann-Whitney, Chi², baremos y RCI</span></a>
         </div>
       </div>
 
@@ -298,7 +318,7 @@
 <div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
 <!-- BIVEC:HEADER:END -->
 
-<main>
+<main id="main-content">
   <div class="dev-hero-band">
     <div class="wrap">
       <section class="dev-hero">
@@ -332,18 +352,16 @@
       </div>
       <pre><code><span class="cm"># Entrada: PHQ-9 (9 ítems Likert 0–3, estrato Perú/LATAM)</span>
 {
-  <span class="ck">"scale"</span>: <span class="cs">"phq9"</span>,
-  <span class="ck">"items"</span>: [<span class="cn">2, 2, 1, 2, 1, 1, 1, 1, 0</span>],
-  <span class="ck">"stratum_id"</span>: <span class="cs">"ENDES_PE_2025_general"</span>
+  <span class="ck">"instrument"</span>: <span class="cs">"phq9"</span>,
+  <span class="ck">"phq"</span>: [<span class="cn">2, 2, 1, 2, 1, 1, 1, 1, 0</span>],
+  <span class="ck">"stratum_phq"</span>: <span class="cs">"ENDES_PE_2025_general"</span>
 }
 
-<span class="cm"># Salida determinista (paridad 0,0000 · LOINC 44249-1)</span>
+<span class="cm"># Salida determinista (paridad 0,0000 · LOINC 44261-6)</span>
 {
-  <span class="ck">"raw_score"</span>: <span class="cn">11</span>,
-  <span class="ck">"severity_es"</span>: <span class="cs">"Moderada"</span>,
-  <span class="ck">"percentile_midrank"</span>: <span class="cn">94.8</span>,
-  <span class="ck">"promis_t_prosetta"</span>: <span class="cn">60.9</span>,
-  <span class="ck">"loinc_code"</span>: <span class="cs">"44249-1"</span>,
+  <span class="ck">"ok"</span>: <span class="cn">true</span>,
+  <span class="ck">"status"</span>: <span class="cs">"OK"</span>,
+  <span class="ck">"phq9"</span>: { <span class="ck">"score"</span>: <span class="cn">11</span>, <span class="ck">"band_es"</span>: <span class="cs">"Moderada"</span>, <span class="ck">"percentile"</span>: <span class="cn">94.9</span>, <span class="ck">"promis_t"</span>: <span class="cn">61.1</span> },
   <span class="ck">"item9_alert"</span>: <span class="cn">false</span>
 }</code></pre>
     </div>
@@ -381,7 +399,7 @@ score_phq9([2,2,1,2,1,1,1,1,0])</code></pre>
         <div>
           <span class="track-ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4"/><path d="M12 18v4"/><path d="M4.93 4.93l2.83 2.83"/><path d="M16.24 16.24l2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/></svg></span>
           <h3>2. Remote MCP (Agentes IA)</h3>
-          <p>Conecta Claude, Cursor, ChatGPT o agentes propios vía Streamable HTTP (8 herramientas, 4 recursos) con Server Card SEP-2127 y enrutamiento de crisis en 22 países.</p>
+          <p>Conecta Claude, Cursor, ChatGPT o agentes propios vía Streamable HTTP (14 herramientas, 6 recursos y 3 prompts · MCP 2025-11-25) con Server Card SEP-2127 y enrutamiento de crisis en 22 países.</p>
           <pre><code># Endpoint MCP Streamable HTTP
 https://api.somosbivec.com/mcp
 
@@ -428,8 +446,8 @@ POST https://api.somosbivec.com/v1/fhir</code></pre>
         <div class="arch-arr" aria-hidden="true">→</div>
         <div class="arch-node core">
           <span class="arch-tag">2 · Motor determinista</span>
-          <strong>4 escalas · Paridad 0,0000</strong>
-          <p>Big Five (120), PHQ-9/8 + GAD-7, Holland RIASEC (30) y Burnout CBI-19. Inversión exacta, control LongString/IRV y RCI IRT-EAP.</p>
+          <strong>6 instrumentos + estadísticas · Paridad 0,0000</strong>
+          <p>Big Five (120), PHQ-9/8 + GAD-7, Holland RIASEC (30), Burnout CBI-19, NOM-035 México (Guías I-III), Ecuador MDT-58 y estadísticas APA 7 (Aiken, Lawshe, Kappa, Cronbach, Cochran).</p>
         </div>
         <div class="arch-arr" aria-hidden="true">→</div>
         <div class="arch-node">
@@ -511,44 +529,48 @@ POST https://api.somosbivec.com/v1/fhir</code></pre>
         <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio">
           <span class="bvc-brand-p">BIVEC
           <span class="bvc-brand-a">Open Lab</span></span></a>
-        <p>Proyecto independiente de psicometría abierta y gratuita en español, basado en instrumentos de dominio público y revisión por pares internacional.</p>
+        <p>Proyecto independiente de psicometría abierta y gratuita en español, basado en instrumentos de dominio público y normativa oficial vigente.</p>
         <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
       </div>
 
       <div class="bvc-ftr-col">
-        <p class="bvc-ftr-h">Tests validados</p>
-        <a href="/evaluacion/">Catálogo de 6 instrumentos</a>
+        <p class="bvc-ftr-h">Tests e instrumentos</p>
+        <a href="/evaluacion/">Catálogo de instrumentos gratis</a>
         <a href="/big-five/">Big Five (IPIP-NEO-120)</a>
         <a href="/phq-gad/">PHQ-9 y GAD-7</a>
         <a href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
         <a href="/burnout-laboral/">Burnout Laboral (CBI-19)</a>
+        <a href="/escala-rosenberg/">Autoestima de Rosenberg (RSES)</a>
       </div>
 
       <div class="bvc-ftr-col">
-        <p class="bvc-ftr-h">Tesis y herramientas</p>
+        <p class="bvc-ftr-h">Psicosocial LATAM</p>
+        <a href="/nom-035/">NOM-035 México (STPS)</a>
+        <a href="/riesgo-psicosocial-ecuador/">Riesgo Psicosocial Ecuador (MDT-58)</a>
+        <a href="/riesgo-psicosocial-ecuador/recursos/">Recursos MDT-58 / SUT Ecuador</a>
+        <a href="/riesgo-psicosocial-colombia/">Riesgo Psicosocial Colombia (Res. 2764)</a>
+        <a href="/riesgo-psicosocial-peru/">Riesgo Psicosocial Perú (SUNAFIL)</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Tesis y calculadoras</p>
         <a href="/tesis/">Guía y matriz para tesis</a>
-        <a href="/herramientas/">17 calculadoras APA 7</a>
+        <a href="/herramientas/">25 calculadoras APA 7 gratis</a>
+        <a href="/herramientas/conversor-tamano-efecto/">Conversor de tamaño del efecto</a>
         <a href="/instituciones/#planes">Planes y capacidades</a>
         <a href="/colaborar/">Auditar mi Excel</a>
         <a href="/app/" rel="nofollow">Mi cuenta</a>
       </div>
 
       <div class="bvc-ftr-col">
-        <p class="bvc-ftr-h">Proyecto y ética</p>
+        <p class="bvc-ftr-h">Proyecto y API</p>
         <a href="/nosotros/">Acerca del proyecto</a>
         <a href="/impacto/">Transparencia y estado</a>
         <a href="/privacidad/">Privacidad y anonimato</a>
         <a href="/terminos/">Términos y reembolsos</a>
-        <a href="/v/">Verificar constancia (QR)</a>
-      </div>
-
-      <div class="bvc-ftr-col">
-        <p class="bvc-ftr-h">Desarrolladores e IA</p>
-        <a href="/developers/">Portal API, MCP y PyPI</a>
-        <a href="/en/datasets/">Datasets abiertos (EN)</a>
-        <a href="/llms.txt">Índice técnico (llms.txt)</a>
-        <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer">GitHub (código MIT) ↗</a>
-        <a href="https://huggingface.co/bivec-open-lab" target="_blank" rel="noopener noreferrer">Hugging Face / Zenodo ↗</a>
+        <a href="/permanencia/">Preservación y DOIs</a>
+        <a href="/developers/">API, MCP y PyPI</a>
+        <a href="/en/">English Docs (EN)</a>
       </div>
     </div>
     <div class="bvc-ftr-bot">

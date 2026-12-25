@@ -1,0 +1,54 @@
+{
+  "protocolVersion": "1.0",
+  "name": "BIVEC Open Lab Psychometrics Agent",
+  "description": "Zero-PII deterministic Spanish psychometrics, clinical safety routing (22 Hispanic jurisdictions), occupational psychosocial compliance (Mexico NOM-035-STPS-2018 & Ecuador MDT-58 SUT 2026), and APA 7 statistical calculation agent.",
+  "url": "https://api.somosbivec.com/mcp",
+  "documentationUrl": "https://somosbivec.com/developers/",
+  "provider": {
+    "organization": "BIVEC Open Lab",
+    "url": "https://somosbivec.com/"
+  },
+  "version": "1.1.0",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "defaultInputModes": ["application/json"],
+  "defaultOutputModes": ["application/json"],
+  "authentication": {
+    "schemes": ["none", "apiKey"]
+  },
+  "skills": [
+    {
+      "id": "score-clinical-phq-gad-es",
+      "name": "Deterministic PHQ-9 / PHQ-8 / GAD-7 / PHQ-ADS Scoring & Crisis Routing",
+      "description": "Exact ROUND_HALF_UP proration, Item-9 non-imputation guard, 22-jurisdiction Spanish crisis helplines, Hispanic norms (N=275,908), IRT-EAP RCI, and HL7 FHIR R4 Bundle.",
+      "tags": ["psychometrics", "phq-9", "gad-7", "fhir", "spanish", "clinical-safety"]
+    },
+    {
+      "id": "score-personality-vocational-burnout-es",
+      "name": "Big Five BF-ES, Holland O*NET Mini-IP & Burnout CBI-19 Scoring",
+      "description": "120-item Big Five (30 facets), 30-item Holland RIASEC with 6-country official graduate labor crosswalk, and 19-item Copenhagen Burnout Inventory.",
+      "tags": ["big-five", "riasec", "burnout", "cbi-19", "spanish"]
+    },
+    {
+      "id": "score-occupational-latam-compliance",
+      "name": "Mexico NOM-035-STPS-2018 & Ecuador MDT-58 Occupational Scoring",
+      "description": "Official DOF Guías I/II/III + Equation 1 sample size (Mexico) and MDT-58 + 3-level PEDVAL alert engine (Ecuador).",
+      "tags": ["nom-035", "mexico", "mdt-58", "ecuador", "occupational-health"]
+    },
+    {
+      "id": "calc-psychometric-stats-apa7",
+      "name": "Deterministic Thesis & Psychometric Statistics (APA 7)",
+      "description": "Aiken V (+95% Penfield-Miller CI), Lawshe CVR (Wilson 2012), Cohen Kappa (Fleiss 1969 SE), Cronbach Alpha, and Cochran sample size.",
+      "tags": ["statistics", "apa7", "aiken-v", "lawshe-cvr", "cohen-kappa", "cronbach"]
+    }
+  ],
+  "interfaces": {
+    "mcp": "https://api.somosbivec.com/mcp",
+    "openapi": "https://api.somosbivec.com/openapi.json",
+    "llmsTxt": "https://somosbivec.com/llms.txt",
+    "aiCatalog": "https://somosbivec.com/.well-known/ai-catalog.json"
+  }
+}

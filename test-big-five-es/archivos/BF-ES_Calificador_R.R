@@ -151,9 +151,9 @@ calificar_bfes <- function(df, baremo = c("general", "varones", "mujeres")) {
   out$IRV_VarianzaIntraSujeto <- round(apply(raw_mat, 1L, stats::sd, na.rm = TRUE), 3)
   out$Validez_Protocolo <- ifelse(
     out$Total_Omisiones <= 10 &
-      !is.na(out$LongString) & out$LongString <= 15 &
+      !is.na(out$LongString) & out$LongString < 12 &
       !is.na(out$IRV_VarianzaIntraSujeto) &
-      out$IRV_VarianzaIntraSujeto >= 0.25 & out$IRV_VarianzaIntraSujeto <= 1.60,
+      out$IRV_VarianzaIntraSujeto >= 0.45 & out$IRV_VarianzaIntraSujeto <= 1.95,
     "Conforme",
     "Revisar"
   )

@@ -156,10 +156,11 @@
 </script>
   <!-- BIVEC:CHROME:START -->
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
-  <link rel="stylesheet" href="/shared/inter.css?v=20261225v183" />
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261225v183" />
-  <script src="/shared/bivec-chrome.js?v=20261225v183" defer></script>
-<script src="/shared/bivec-docx-apa7.js?v=20261225v183" defer></script>
+  <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
+  <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261225v190" />
+  <script src="/shared/bivec-chrome.js?v=20261225v190" defer></script>
+<script src="/shared/bivec-docx-apa7.js?v=20261225v190" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--muted-2:#64748B;--brand:#142B47;--brand-hover:#0F2138;--brand-soft:#EEF3F9;--ok:#0F766E;--ok-soft:#ECFDF5;--warn:#92400E;--warn-soft:#FFFBEB;--err:#991B1B;--err-soft:#FEF2F2;--line:#E2E8F0;--line-strong:#CBD5E1;--font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -249,8 +250,10 @@
     .bvc-br-foot a{color:#0F766E;font-weight:600;text-decoration:underline;text-underline-offset:2px;}
 
   </style>
+  <meta property="og:locale" content="es_ES" />
 </head>
 <body data-bvc-tool="1">
+<a class="bvc-skip-link" href="#main-content">Saltar al contenido principal</a>
 <!-- BIVEC:HEADER:START -->
 <header id="siteHeader" class="bvc-hdr">
   <div class="bvc-hdr-in">
@@ -262,7 +265,7 @@
       <div class="bvc-nav-item" data-dd="tests">
         <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTests">Tests <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
         <div id="bvcDdTests" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Tests validados">
-          <a class="bvc-dd-a" href="/evaluacion/"><strong>Ver los 6 instrumentos gratis</strong><span>Comparativa, modalidades y manuales</span></a>
+          <a class="bvc-dd-a" href="/evaluacion/"><strong>Ver los 7 instrumentos gratis</strong><span>Comparativa, modalidades y manuales</span></a>
           <a class="bvc-dd-a" href="/big-five/"><strong>Big Five (Personalidad)</strong><span>120 preguntas · 30 facetas · IPIP-NEO-120</span></a>
           <a class="bvc-dd-a" href="/phq-gad/"><strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong><span>Tamizaje clínico · 16 preguntas · baremos</span></a>
           <a class="bvc-dd-a" href="/orientacion-vocacional/"><strong>Orientación Vocacional (Holland)</strong><span>30 actividades · carreras y salarios</span></a>
@@ -280,7 +283,7 @@
           <a class="bvc-dd-a" href="/herramientas/correlacion-spearman-apa7/"><strong>Correlación Spearman y Pearson</strong><span>Tabla APA 7 lista para tesis</span></a>
           <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk y K-S)</strong><span>Decide prueba paramétrica o no paramétrica</span></a>
           <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado (22 países)</strong><span>Plantilla editable en Word (.docx)</span></a>
-          <a class="bvc-dd-a" href="/herramientas/" style="border-top:1px solid #E2E8F0;margin-top:0.25rem;padding-top:0.55rem;"><strong>Ver las 17 calculadoras gratis →</strong><span>Muestra, KR-20, Mann-Whitney, Chi², baremos y RCI</span></a>
+          <a class="bvc-dd-a" href="/herramientas/" style="border-top:1px solid #E2E8F0;margin-top:0.25rem;padding-top:0.55rem;"><strong>Ver las 25 calculadoras gratis →</strong><span>Muestra, KR-20, Mann-Whitney, Chi², baremos y RCI</span></a>
         </div>
       </div>
 
@@ -312,7 +315,7 @@
 </div>
 <div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
 <!-- BIVEC:HEADER:END -->
-<main>
+<main id="main-content">
   <nav class="crumb" aria-label="Ruta de navegación">
     <a href="/">Inicio</a> <span>/</span> <a href="/herramientas/">Herramientas</a> <span>/</span> <span>U de Mann-Whitney (APA 7)</span>
   </nav>
@@ -326,7 +329,7 @@
     <section class="card" aria-label="Entrada Mann-Whitney">
       <h2>1. Pega tus 2 grupos desde Excel</h2>
       <div class="mini-guide">Columna 1 = Grupo 1, Columna 2 = Grupo 2 (pueden tener distinto número de filas, n₁ ≠ n₂). Se ignoran celdas vacías automáticamente.</div>
-      <textarea id="inData" oninput="runCalc()" spellcheck="false" placeholder="Turno_Diurno   Turno_Nocturno&#10;37,5           62,5&#10;43,8           68,8&#10;31,3           75,0"></textarea>
+      <textarea id="inData" oninput="runCalc()" spellcheck="false" placeholder="Turno_Diurno   Turno_Nocturno&#10;37,5           62,5&#10;43,8           68,8&#10;31,3           75,0" aria-label="Turno_Diurno   Turno_Nocturno&#10;37,5           62,5&#10;43,8           68,8&#10;31,3           75,0"></textarea>
       <div class="btn-row">
         <button type="button" class="btn" onclick="pasteBox()">Pegar desde Excel</button>
         <button type="button" class="btn btn-soft" onclick="loadExample()">Probar ejemplo real (Diurno vs. Nocturno)</button>
@@ -394,6 +397,13 @@
     </div>
   </article>
 
+  
+  <section class="info-sec" aria-label="Ejemplo estático de tabla APA 7 U de Mann-Whitney">
+    <h2>Ejemplo real de tabla APA 7 (U de Mann-Whitney)</h2>
+    <p>Así queda la tabla que genera esta herramienta al comparar dos grupos independientes no normales (ejemplo con n₁ = 10, n₂ = 10), incluyendo medianas, rangos intercuartílicos, estadístico U, Z con corrección por empates y correlación biserial por rangos de Kerby (r_rb):</p>
+    <div class="tbl-wrap"><table><thead><tr><th>Grupo</th><th>n</th><th>Mediana</th><th>RIC</th><th>Rango prom.</th><th>U</th><th>Z</th><th>p</th><th>r_rb</th></tr></thead><tbody><tr><td><strong>Intervención</strong></td><td>10</td><td>77,50</td><td>6,25</td><td>15,25</td><td rowspan="2">2,50</td><td rowspan="2">-3,598</td><td rowspan="2">&lt; 0,001</td><td rowspan="2">0,950</td></tr><tr><td><strong>Control</strong></td><td>10</td><td>66,50</td><td>4,50</td><td>5,75</td></tr></tbody></table></div>
+    <p style="font-size:.84rem;color:var(--muted);">¿Tus datos cumplen normalidad? Usa la <a href="/herramientas/t-de-student-apa7/" style="color:var(--brand);font-weight:700;text-decoration:underline;">Calculadora t de Student y Welch</a>. ¿Son las mismas personas Pre-Post? Abre la <a href="/herramientas/prueba-wilcoxon-apa7/" style="color:var(--brand);font-weight:700;text-decoration:underline;">Prueba de Wilcoxon</a>.</p>
+  </section>
   <section class="bvc-calc-bridge" aria-label="Tests validados y suite gratuita de BIVEC Open Lab">
     <h2>¿Necesitas recolectar tus datos con un test validado y gratis (0 PII)?</h2>
     <p class="bvc-br-sub">Aplica cualquiera de nuestros 6 instrumentos abiertos en español en 1 clic (4 escalas hasta 200 casos y suites MX/EC) y descarga tu base lista para analizar en estas calculadoras:</p>
@@ -416,10 +426,11 @@
       </a>
     </div>
     <div class="bvc-br-foot">
-      <span>¿Trabajas en tesis, consultorio o colegio? <a href="/app/" rel="nofollow">Crea tu enlace grupal gratis (Mi cuenta)</a> · <a href="/tesis/">Ver Matriz APA 7 para tesis</a> · <a href="/herramientas/">Ver las 17 calculadoras</a></span>
+      <span>¿Trabajas en tesis, consultorio o colegio? <a href="/app/" rel="nofollow">Crea tu enlace grupal gratis (Mi cuenta)</a> · <a href="/tesis/">Ver Matriz APA 7 para tesis</a> · <a href="/herramientas/">Ver las 25 calculadoras</a></span>
     </div>
   </section>
 
+<div class="bvc-fresh-meta" style="margin-top:1.25rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Autoría técnica: <a href="/nosotros/" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Última revisión: <time datetime="2026-12-25">25 dic 2026</time></span><span>Cálculo 100 % local (0 PII) · Paridad verificada con R y SciPy</span></div>
 </main>
 <!-- BIVEC:FOOTER:START -->
 <footer class="bvc-ftr">
@@ -429,44 +440,48 @@
         <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio">
           <span class="bvc-brand-p">BIVEC
           <span class="bvc-brand-a">Open Lab</span></span></a>
-        <p>Proyecto independiente de psicometría abierta y gratuita en español, basado en instrumentos de dominio público y revisión por pares internacional.</p>
+        <p>Proyecto independiente de psicometría abierta y gratuita en español, basado en instrumentos de dominio público y normativa oficial vigente.</p>
         <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
       </div>
 
       <div class="bvc-ftr-col">
-        <p class="bvc-ftr-h">Tests validados</p>
-        <a href="/evaluacion/">Catálogo de 6 instrumentos</a>
+        <p class="bvc-ftr-h">Tests e instrumentos</p>
+        <a href="/evaluacion/">Catálogo de instrumentos gratis</a>
         <a href="/big-five/">Big Five (IPIP-NEO-120)</a>
         <a href="/phq-gad/">PHQ-9 y GAD-7</a>
         <a href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
         <a href="/burnout-laboral/">Burnout Laboral (CBI-19)</a>
+        <a href="/escala-rosenberg/">Autoestima de Rosenberg (RSES)</a>
       </div>
 
       <div class="bvc-ftr-col">
-        <p class="bvc-ftr-h">Tesis y herramientas</p>
+        <p class="bvc-ftr-h">Psicosocial LATAM</p>
+        <a href="/nom-035/">NOM-035 México (STPS)</a>
+        <a href="/riesgo-psicosocial-ecuador/">Riesgo Psicosocial Ecuador (MDT-58)</a>
+        <a href="/riesgo-psicosocial-ecuador/recursos/">Recursos MDT-58 / SUT Ecuador</a>
+        <a href="/riesgo-psicosocial-colombia/">Riesgo Psicosocial Colombia (Res. 2764)</a>
+        <a href="/riesgo-psicosocial-peru/">Riesgo Psicosocial Perú (SUNAFIL)</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Tesis y calculadoras</p>
         <a href="/tesis/">Guía y matriz para tesis</a>
-        <a href="/herramientas/">17 calculadoras APA 7</a>
+        <a href="/herramientas/">25 calculadoras APA 7 gratis</a>
+        <a href="/herramientas/conversor-tamano-efecto/">Conversor de tamaño del efecto</a>
         <a href="/instituciones/#planes">Planes y capacidades</a>
         <a href="/colaborar/">Auditar mi Excel</a>
         <a href="/app/" rel="nofollow">Mi cuenta</a>
       </div>
 
       <div class="bvc-ftr-col">
-        <p class="bvc-ftr-h">Proyecto y ética</p>
+        <p class="bvc-ftr-h">Proyecto y API</p>
         <a href="/nosotros/">Acerca del proyecto</a>
         <a href="/impacto/">Transparencia y estado</a>
         <a href="/privacidad/">Privacidad y anonimato</a>
         <a href="/terminos/">Términos y reembolsos</a>
-        <a href="/v/">Verificar constancia (QR)</a>
-      </div>
-
-      <div class="bvc-ftr-col">
-        <p class="bvc-ftr-h">Desarrolladores e IA</p>
-        <a href="/developers/">Portal API, MCP y PyPI</a>
-        <a href="/en/datasets/">Datasets abiertos (EN)</a>
-        <a href="/llms.txt">Índice técnico (llms.txt)</a>
-        <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer">GitHub (código MIT) ↗</a>
-        <a href="https://huggingface.co/bivec-open-lab" target="_blank" rel="noopener noreferrer">Hugging Face / Zenodo ↗</a>
+        <a href="/permanencia/">Preservación y DOIs</a>
+        <a href="/developers/">API, MCP y PyPI</a>
+        <a href="/en/">English Docs (EN)</a>
       </div>
     </div>
     <div class="bvc-ftr-bot">
@@ -476,7 +491,7 @@
   </div>
 </footer>
 <!-- BIVEC:FOOTER:END -->
-<script src="/shared/bivec-stats-core.js?v=20261225v183"></script>
+<script src="/shared/bivec-stats-core.js?v=20261225v190"></script>
 <script>
 (function(){
   var S = window.BivecStatsCore, LAST = null;
@@ -510,15 +525,17 @@
     var nm1 = p.headers[0] || "Grupo 1", nm2 = p.headers[1] || "Grupo 2", sig = res.pU < 0.05;
     document.getElementById("k1").textContent = S.fmt(res.U, 1);
     document.getElementById("k2").textContent = S.fmtP(res.pU);
-    document.getElementById("k3").textContent = S.fmt(res.rRb, 2) + " / " + S.fmt(Math.abs(res.dCohen), 2);
+    document.getElementById("k3").textContent = S.fmt(res.rRb, 2) + " / " + (Number.isFinite(res.dCohen) ? S.fmt(Math.abs(res.dCohen), 2) : "N/A");
     var v = document.getElementById("verdict");
     v.className = "verdict " + (sig ? "v-ok" : "v-warn");
-    v.innerHTML = sig
+    var cautionTxt = (res.smallSampleCaution ? " Nota: muestra pequeña (n < 10 en al menos un grupo); el valor p asintótico es aproximado." : "")
+      + (res.zeroVariance ? " Nota: varianza intragrupo cero; d de Cohen y t de Welch no están definidos cuando ambos grupos son constantes." : "");
+    v.innerHTML = (sig
       ? "<strong>Diferencia estadísticamente significativa (p &lt; 0,05):</strong> " + S.escH(nm1) + " (Me = " + S.fmt(res.med1, 2) + ") difiere de " + S.escH(nm2) + " (Me = " + S.fmt(res.med2, 2) + "), con tamaño del efecto r_rb = " + S.fmt(res.rRb, 3) + "."
-      : "<strong>Sin diferencia significativa (p ≥ 0,05):</strong> No existe evidencia estadística de diferencia entre " + S.escH(nm1) + " y " + S.escH(nm2) + ".";
+      : "<strong>Sin diferencia significativa (p ≥ 0,05):</strong> No existe evidencia estadística de diferencia entre " + S.escH(nm1) + " y " + S.escH(nm2) + ".") + cautionTxt;
     var rows = [
       ["U de Mann-Whitney (no param.)", "U = " + S.fmt(res.U, 1) + " (Z = " + S.fmt(res.Z, 2) + ")", S.fmtP(res.pU), "r_rb = " + S.fmt(res.rRb, 3)],
-      ["t de Student Welch (param.)", "t(" + S.fmt(res.dfW, 1) + ") = " + S.fmt(res.tW, 3), S.fmtP(res.pT), "d = " + S.fmt(Math.abs(res.dCohen), 3) + " (g = " + S.fmt(Math.abs(res.gHedges), 3) + ")"]
+      ["t de Student Welch (param.)", Number.isFinite(res.tW) ? ("t(" + S.fmt(res.dfW, 1) + ") = " + S.fmt(res.tW, 3)) : "No definido (DE = 0)", S.fmtP(res.pT), Number.isFinite(res.dCohen) ? ("d = " + S.fmt(Math.abs(res.dCohen), 3) + " (g = " + S.fmt(Math.abs(res.gHedges), 3) + ")") : "No definido (DE = 0)"]
     ];
     document.getElementById("resBody").innerHTML = rows.map(function(r){ return "<tr><td><strong>"+S.escH(r[0])+"</strong></td>"+r.slice(1).map(function(c){return "<td>"+S.escH(c)+"</td>";}).join("")+"</tr>"; }).join("");
     var apa = "Al comparar " + nm1 + " (n = " + res.n1 + ", Me = " + S.fmt(res.med1, 2) + ", RIC = " + S.fmt(res.iqr1, 2) + ", rango promedio = " + S.fmt(res.meanRank1, 2) + ") frente a " + nm2 + " (n = " + res.n2 + ", Me = " + S.fmt(res.med2, 2) + ", RIC = " + S.fmt(res.iqr2, 2) + ", rango promedio = " + S.fmt(res.meanRank2, 2) + "), la prueba U de Mann-Whitney registró U = " + S.fmt(res.U, 1) + ", Z = " + S.fmt(res.Z, 3) + ", p " + (res.pU < 0.001 ? "< 0,001" : "= " + S.fmt(res.pU, 3)) + ", con correlación biserial por rangos r_rb = " + S.fmt(res.rRb, 3) + ". "

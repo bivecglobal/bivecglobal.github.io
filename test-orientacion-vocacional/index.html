@@ -85,20 +85,22 @@
   ]
 }
 </script>
-  <link rel="stylesheet" href="/shared/inter.css?v=20261225v183" />
-  <link rel="stylesheet" href="/test-orientacion-vocacional/voc-app.css?v=20261224v182">
-  <script src="../shared/bivec-apa-citation.js?v=20261223v12" defer></script>
-  <script src="../shared/bivec-paywall.js?v=20261225v183" defer></script>
-  <script src="../shared/bivec-consent-legal.js?v=20261225v183" defer></script>
-  <script src="../shared/bivec-docx-apa7.js?v=20261225v183" defer></script>
-  <script src="../shared/bivec-local-roster.js?v=20261225v183" defer></script>
-  <script src="../shared/bivec-panel-partner.js?v=20261223v7" defer></script>
-  <script src="../shared/bivec-download.js?v=20261225v183" defer></script>
-  <script src="./vocational-v2-engine.js?v=20261223v13" defer></script>
-  <script src="../orientacion-vocacional/vocational-export.js?v=20261223v13" defer></script>
-  <script src="./vocational-standalone.js?v=20261224v182" defer></script>
+  <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
+  <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
+  <link rel="stylesheet" href="/test-orientacion-vocacional/voc-app.css?v=20261225v190">
+  <script src="../shared/bivec-apa-citation.js?v=20261225v190" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261225v190" defer></script>
+  <script src="../shared/bivec-consent-legal.js?v=20261225v190" defer></script>
+  <script src="../shared/bivec-docx-apa7.js?v=20261225v190" defer></script>
+  <script src="../shared/bivec-local-roster.js?v=20261225v190" defer></script>
+  <script src="../shared/bivec-panel-partner.js?v=20261225v190" defer></script>
+  <script src="../shared/bivec-download.js?v=20261225v190" defer></script>
+  <script src="./vocational-v2-engine.js?v=20261225v190" defer></script>
+  <script src="../orientacion-vocacional/vocational-export.js?v=20261225v190" defer></script>
+  <script src="./vocational-standalone.js?v=20261225v190" defer></script>
 </head>
 <body>
+<a class="bvc-skip-link" href="#main-content">Saltar al contenido principal</a>
 <div id="bivecToast" class="toast-pill no-print" role="status" aria-live="polite"></div>
 
 <script>try{var _p=new URLSearchParams(location.search);if(_p.get("panel")||_p.get("estudio"))document.body.classList.add("boot-hide");if(_p.get("panel"))document.body.classList.add("panel-mode");if(_p.get("estudio"))document.body.classList.add("invite-mode");if(localStorage.getItem("bivec:session"))document.body.classList.add("has-sess");}catch(e){}</script>
@@ -126,7 +128,7 @@
 </header>
 <script>try{if(document.body.classList.contains("has-sess")&&!document.body.classList.contains("invite-mode")&&!document.body.classList.contains("panel-mode")){var _hb=document.getElementById("headerSuiteBtn");if(_hb){_hb.classList.add("signed");_hb.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span>';}}}catch(e){}</script>
 
-<main>
+<main id="main-content">
   <div id="bootLoader" class="boot-loader">Cargando evaluación...</div>
 
   <!-- 1. PANTALLA DE INICIO (IDÉNTICA AL PÍXEL CON BIG FIVE Y PHQ/GAD) -->
@@ -211,10 +213,10 @@
       <label for="oneAliasInput">Código o iniciales de la persona (ej. EST-01 o A.M.):</label>
       <div class="group-row" style="margin-bottom:0.65rem;">
         <input id="oneAliasInput" type="text" maxlength="28" placeholder="Ej. EST-01 (no escribas nombre completo)">
-        <input id="oneClinicInput" type="text" maxlength="90" placeholder="Tu centro, colegio o consultorio (opcional)">
+        <input id="oneClinicInput" type="text" maxlength="90" placeholder="Tu centro, colegio o consultorio (opcional)" aria-label="Tu centro, colegio o consultorio (opcional)">
       </div>
       <label class="chk-inline" style="margin:0.15rem 0 0.75rem;font-size:0.82rem;width:100%;">
-        <input type="checkbox" id="oneWithBfChk" checked>
+        <input type="checkbox" id="oneWithBfChk" checked aria-label="oneWithBfChk">
         <span><strong>Unir gratis con el Test Big Five en el mismo enlace</strong> (cruza intereses de Holland + personalidad automáticamente)</span>
       </label>
       <div style="font-size:0.76rem;color:var(--muted);margin-bottom:0.75rem;">
@@ -231,7 +233,7 @@
       <label for="groupCodeInput">1. Nombre o código de tu grupo, curso o tesis:</label>
       <div class="group-row" style="margin-bottom:0.65rem;">
         <input id="groupCodeInput" type="text" maxlength="40" placeholder="Ej. Cohorte-Vocacional-2026">
-        <input id="groupInstInput" type="text" maxlength="90" placeholder="Universidad, colegio o empresa (opcional)">
+        <input id="groupInstInput" type="text" maxlength="90" placeholder="Universidad, colegio o empresa (opcional)" aria-label="Universidad, colegio o empresa (opcional)">
       </div>
       <div style="margin-bottom:0.65rem;">
         <label>2. Ámbito de aplicación:</label>
@@ -245,7 +247,7 @@
       <details class="adv-disc">
         <summary>Opciones avanzadas</summary>
         <label class="chk-inline" style="margin:0.55rem 0 0.3rem;font-size:0.81rem;font-weight:500;width:100%;">
-          <input type="checkbox" id="chkGroupShowRes" checked>
+          <input type="checkbox" id="chkGroupShowRes" checked aria-label="chkGroupShowRes">
           Permitir que cada participante vea su propio perfil vocacional al terminar
         </label>
         <div style="font-size:0.75rem;color:var(--muted);line-height:1.4;">Útil en talleres de orientación. Desmárcalo si prefieres entregar los resultados únicamente en entrevista individual.</div>
@@ -296,7 +298,7 @@
           <button type="button" class="btn btn-ghost btn-sm" onclick="window.VocApp&&window.VocApp.downloadParentalDocx()">Consentimiento parental (.docx)</button>
           <button type="button" class="btn btn-ghost btn-sm" onclick="window.VocApp&&window.VocApp.exportClassroomJson()">Respaldar JSON</button>
           <button type="button" class="btn btn-ghost btn-sm" onclick="document.getElementById('vocClassImportInp').click()">Cargar JSON</button>
-          <input type="file" id="vocClassImportInp" accept=".json" style="display:none;" onchange="window.VocApp&&window.VocApp.importClassroomJson(this)">
+          <input type="file" id="vocClassImportInp" accept=".json" style="display:none;" onchange="window.VocApp&&window.VocApp.importClassroomJson(this)" aria-label="vocClassImportInp">
           <button type="button" class="btn btn-ghost btn-sm" onclick="window.VocApp&&window.VocApp.clearClassroomCohort()">Limpiar</button>
         </div>
       </div>
@@ -530,7 +532,7 @@
         </div>
         <label class="no-print" style="font-size:0.8rem;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:0.4rem;max-width:100%;min-width:0;flex-wrap:wrap;">
           País:
-          <select id="repCountrySel" class="voc-country-sel" style="height:36px;padding:0 2rem 0 0.65rem;border:1px solid #cbd5e1;border-radius:8px;font-size:0.82rem;background:#fff;width:min(240px,100%);max-width:100%;min-width:0;text-overflow:ellipsis;"></select>
+          <select id="repCountrySel" class="voc-country-sel" style="height:36px;padding:0 2rem 0 0.65rem;border:1px solid #cbd5e1;border-radius:8px;font-size:0.82rem;background:#fff;width:min(240px,100%);max-width:100%;min-width:0;text-overflow:ellipsis;" aria-label="repCountrySel"></select>
         </label>
       </div>
       <div id="vocFitFormulaBanner" class="voc-src-banner" style="margin-top:0.65rem;border-left:3px solid var(--accent);"></div>
@@ -553,7 +555,7 @@
         <div><label for="vocAliasInp">Código o alias en el informe (anónimo)</label><input id="vocAliasInp" type="text" placeholder="Ej. EST-014"></div>
       </div>
       <label class="chk-inline" style="margin:0.75rem 0 0.7rem;font-size:0.8rem;width:100%;">
-        <input type="checkbox" id="vocCommercialExportChk">
+        <input type="checkbox" id="vocCommercialExportChk" aria-label="vocCommercialExportChk">
         <span>Formato marca blanca profesional (omite pie institucional y aplica resguardo automático de licencia no comercial en Chile)</span>
       </label>
       <div class="btn-row">
@@ -618,11 +620,11 @@
             </div>
           </div>
           <label class="chk-inline" style="margin:0.45rem 0 0.4rem;font-size:0.8rem;width:100%;">
-            <input type="checkbox" id="vocAdultNormConsent">
+            <input type="checkbox" id="vocAdultNormConsent" aria-label="vocAdultNormConsent">
             <span>Declaro tener 18 años o más y autorizo incluir mis respuestas anónimas en los baremos abiertos de BIVEC Open Lab.</span>
           </label>
           <label class="chk-inline" style="margin:0 0 0.75rem;font-size:0.79rem;width:100%;">
-            <input type="checkbox" id="vocAdultHfConsent">
+            <input type="checkbox" id="vocAdultHfConsent" aria-label="vocAdultHfConsent">
             <span>Opcional: autorizo incluir mi registro anónimo (tiempos por ítem, país y escolaridad, sin datos personales) en datasets científicos abiertos y Hugging Face.</span>
           </label>
           <div class="btn-row">
@@ -643,7 +645,7 @@
 </main>
 
 <!-- MODAL FICHA TÉCNICA -->
-<div id="fichaModal" class="modal-bg" onclick="if(event.target===this)this.classList.remove('open')">
+<div id="fichaModal" class="modal-bg" onclick="if(event.target===this)this.classList.remove('open')" role="dialog" aria-modal="true">
   <div class="modal-card">
     <div class="modal-card-head">
       <h3>Ficha técnica: Orientación Vocacional (O*NET® Mini-IP + Big Five)</h3>
@@ -670,7 +672,7 @@
     <div class="field"><label for="vocSetInst">Institución, colegio o consultorio (aparece en los informes)</label><input id="vocSetInst" type="text" maxlength="120" placeholder="Ej. Dpto. de Orientación"></div>
     <div class="field"><label for="vocSetEval">Profesional responsable (opcional)</label><input id="vocSetEval" type="text" maxlength="100" placeholder="Ej. Psic. Ana López"></div>
     <label class="chk-inline" style="margin:0.3rem 0 0.8rem;font-size:0.82rem;width:100%;">
-      <input type="checkbox" id="vocSetShowRes">
+      <input type="checkbox" id="vocSetShowRes" aria-label="vocSetShowRes">
       <span>Permitir que cada participante vea su perfil vocacional al finalizar</span>
     </label>
     <div id="vocSetStatus" style="font-size:0.8rem;color:var(--muted);margin-bottom:0.5rem;"></div>

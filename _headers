@@ -5,32 +5,39 @@ https://:project.pages.dev/*
 https://:branch.:project.pages.dev/*
   X-Robots-Tag: noindex, nofollow
 
-# Cabeceras base de seguridad y actualización inmediata en páginas HTML
+# Cabeceras base de seguridad, señales de agentes IA y actualización inmediata en páginas HTML
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cdn.paddle.com https://sandbox-cdn.paddle.com https://public.profitwell.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://cdn.paddle.com https://sandbox-cdn.paddle.com; font-src 'self' data: blob: https://cdn.paddle.com https://sandbox-cdn.paddle.com; img-src 'self' data: blob: https:; worker-src 'self' blob:; connect-src 'self' https://api.somosbivec.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://*.paddle.com https://public.profitwell.com https://cloudflareinsights.com; frame-src 'self' https://*.paddle.com blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cdn.paddle.com https://sandbox-cdn.paddle.com https://public.profitwell.com; style-src 'self' 'unsafe-inline' https://cdn.paddle.com https://sandbox-cdn.paddle.com; font-src 'self' data: blob: https://cdn.paddle.com https://sandbox-cdn.paddle.com; img-src 'self' data: blob: https:; worker-src 'self' blob:; connect-src 'self' https://api.somosbivec.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://*.paddle.com https://public.profitwell.com; frame-src 'self' https://*.paddle.com blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'
+  Content-Signal: search=yes, ai-input=yes, ai-train=yes
+  Link: </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/json", </llms.txt>; rel="describedby"; type="text/markdown", <https://api.somosbivec.com/openapi.json>; rel="service-desc", <https://api.somosbivec.com/mcp>; rel="mcp-server", </.well-known/mcp/server-card.json>; rel="describedby"; type="application/mcp-server-card+json"
   Cache-Control: public, max-age=0, must-revalidate
 
-/
-  Link: </llms.txt>; rel="describedby"; type="text/plain", <https://api.somosbivec.com/openapi.json>; rel="service-desc", </instruments.json>; rel="describedby", <https://api.somosbivec.com/mcp>; rel="mcp-server", </.well-known/mcp/server-card.json>; rel="describedby"; type="application/mcp-server-card+json"
-
-/developers/*
-  Link: </llms.txt>; rel="describedby"; type="text/plain", <https://api.somosbivec.com/openapi.json>; rel="service-desc", </instruments.json>; rel="describedby", <https://api.somosbivec.com/mcp>; rel="mcp-server", </.well-known/mcp/server-card.json>; rel="describedby"; type="application/mcp-server-card+json"
-
 /.well-known/*
+  ! Cache-Control
   Access-Control-Allow-Origin: *
-  Content-Type: application/json; charset=utf-8
   Cache-Control: public, max-age=3600
+
+/.well-known/*.json
+  Content-Type: application/json; charset=utf-8
+
+/.well-known/mcp/*.json
+  Content-Type: application/json; charset=utf-8
+
+/.well-known/security.txt
+  Content-Type: text/plain; charset=utf-8
 
 /llms.txt
   Access-Control-Allow-Origin: *
+  Content-Type: text/markdown; charset=utf-8
 
 /llms-full.txt
   Access-Control-Allow-Origin: *
+  Content-Type: text/markdown; charset=utf-8
 
 # Caché inmutable para activos versionados (?v=) y caché largo en medios
 /shared/*
@@ -61,7 +68,41 @@ https://:branch.:project.pages.dev/*
   ! Cache-Control
   Cache-Control: public, max-age=86400
 
-# Panel privado, rutas API y ruta heredada de archivos vocacionales
+# Canonical Link headers en los 11 PDFs estrella (transfiere señal SEO a sus guías/recursos canónicos)
+/test-big-five-es/archivos/BF-ES_Manual_Tecnico_Completo_v1.3.pdf
+  Link: <https://somosbivec.com/test-big-five-es/recursos>; rel="canonical"
+
+/test-big-five-es/archivos/BF-ES_Anexo1_Cuadernillo_y_Respuestas.pdf
+  Link: <https://somosbivec.com/test-big-five-es/recursos>; rel="canonical"
+
+/test-phq-gad-es/archivos/Manual_Tecnico_PHQ9_GAD7_PHQADS_ES_v1.0.pdf
+  Link: <https://somosbivec.com/test-phq-gad-es/recursos>; rel="canonical"
+
+/test-phq-gad-es/archivos/Anexo1_Cuadernillo_Imprimible_1Pagina_PHQ9_GAD7_ES.pdf
+  Link: <https://somosbivec.com/test-phq-gad-es/recursos>; rel="canonical"
+
+/test-orientacion-vocacional/archivos/Manual_Tecnico_Orientacion_Vocacional_Holland_BigFive_ES_v1.0.pdf
+  Link: <https://somosbivec.com/test-orientacion-vocacional/recursos>; rel="canonical"
+
+/test-orientacion-vocacional/archivos/Test_de_Holland_RIASEC_30_Items_BIVEC_A4.pdf
+  Link: <https://somosbivec.com/test-orientacion-vocacional/recursos>; rel="canonical"
+
+/test-burnout-cbi/archivos/Manual_Tecnico_Burnout_CBI19_ES_v1.0.pdf
+  Link: <https://somosbivec.com/test-burnout-cbi/recursos>; rel="canonical"
+
+/test-burnout-cbi/archivos/Cuadernillo_Burnout_CBI19_BIVEC_A4.pdf
+  Link: <https://somosbivec.com/test-burnout-cbi/recursos>; rel="canonical"
+
+/test-burnout-cbi/archivos/Meta_Analisis_REGEMA_CBI19_Espanol_BIVEC_v1.5.pdf
+  Link: <https://somosbivec.com/test-burnout-cbi/recursos>; rel="canonical"
+
+/nom-035/archivos/Cuadernillos_NOM035_Guias_I_II_III_BIVEC.pdf
+  Link: <https://somosbivec.com/nom-035/>; rel="canonical"
+
+/riesgo-psicosocial-ecuador/archivos/Cuadernillo_Oficial_MDT58_Ecuador_BIVEC.pdf
+  Link: <https://somosbivec.com/riesgo-psicosocial-ecuador/recursos/>; rel="canonical"
+
+# Panel privado, rutas API, archivos de repositorio y ruta heredada de archivos vocacionales
 /app/*
   X-Robots-Tag: noindex, nofollow
 
@@ -69,6 +110,12 @@ https://:branch.:project.pages.dev/*
   X-Robots-Tag: noindex, nofollow
 
 /orientacion-vocacional/archivos/*
+  X-Robots-Tag: noindex, nofollow
+
+/README.md
+  X-Robots-Tag: noindex, nofollow
+
+/LICENSE
   X-Robots-Tag: noindex, nofollow
 
 # PDFs anexos/espejo secundarios: noindex, follow (evita canibalizar guías HTML en Google y Bing, conserva autoridad)
@@ -93,6 +140,27 @@ https://:branch.:project.pages.dev/*
 # Excluir archivos crudos de datos/plantillas de SERPs (siguen descargándose 200 OK)
 /*.csv
   X-Robots-Tag: noindex, nofollow
+
+# Excepción explícita: los 4 datasets abiertos científicos (Croissant / Hugging Face) SÍ son descubribles por Google Dataset Search y bots IA
+/test-phq-gad-es/archivos/open_norms_es.csv
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+  Access-Control-Allow-Origin: *
+
+/test-big-five-es/archivos/BF-ES_Open_Norms_Dataset.csv
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+  Access-Control-Allow-Origin: *
+
+/test-orientacion-vocacional/archivos/Vocational_Career_Crosswalk_ES.csv
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+  Access-Control-Allow-Origin: *
+
+/test-burnout-cbi/archivos/REGEMA_CBI19_Datos_Maestros_v1.5.csv
+  ! X-Robots-Tag
+  X-Robots-Tag: index, follow
+  Access-Control-Allow-Origin: *
 
 /*.xlsx
   X-Robots-Tag: noindex, nofollow

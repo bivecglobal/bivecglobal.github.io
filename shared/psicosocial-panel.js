@@ -20,7 +20,7 @@
   };
 
   function esc(s) {
-    return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
   }
   function fmtDate(ts) {
     if (!ts) return "-";
@@ -59,9 +59,36 @@
     return Promise.resolve(true);
   }
   function preloadJsPdf() {
-    var warm = function () { ensureJsPdf().catch(function () {}); };
-    if (typeof requestIdleCallback === "function") requestIdleCallback(warm, { timeout: 2500 });
-    else setTimeout(warm, 1400);
+    // Intentionally lazy-loaded on explicit user PDF click (0 background CDN network calls on panel load)
+  }
+  function ppConfirm(title, message, okLabel) {
+    return new Promise(function (resolve) {
+      var bg = document.getElementById("ppConfirmBg");
+      if (!bg) {
+        bg = document.createElement("div");
+        bg.id = "ppConfirmBg";
+        bg.className = "pp-modal-bg";
+        bg.setAttribute("role", "dialog");
+        bg.setAttribute("aria-modal", "true");
+        document.body.appendChild(bg);
+      }
+      bg.innerHTML =
+        '<div class="pp-modal" style="max-width:440px;">' +
+          '<h2 class="pp-h2" style="margin:0 0 8px;">' + esc(title || "Confirmar acción") + '</h2>' +
+          '<p class="pp-sub" style="margin:0 0 16px;">' + esc(message || "") + '</p>' +
+          '<div class="pp-actions" style="justify-content:flex-end;">' +
+            '<button type="button" id="ppConfCancel" class="pp-btn pp-btn-ghost pp-btn-sm">Cancelar</button>' +
+            '<button type="button" id="ppConfOk" class="pp-btn pp-btn-danger pp-btn-sm">' + esc(okLabel || "Confirmar") + '</button>' +
+          '</div>' +
+        '</div>';
+      bg.classList.add("open");
+      function close(val) { bg.classList.remove("open"); resolve(val); }
+      document.getElementById("ppConfCancel").onclick = function () { close(false); };
+      document.getElementById("ppConfOk").onclick = function () { close(true); };
+      bg.onclick = function (ev) { if (ev.target === bg) close(false); };
+      var okBtn = document.getElementById("ppConfOk");
+      if (okBtn) okBtn.focus();
+    });
   }
 
   // ISO/IEC 18004 QR Code Byte-Mode ECC-M (Versions 1-10, up to 213 UTF-8 bytes, 0 Network Calls)
@@ -602,12 +629,16 @@
         }), [14, 10, 136, 20]);
       }
     } else if (suite === "nom035" && isG1 && isGroup) {
+      var isG1Sup = res.n < 5;
+      if (isG1Sup) {
+        addBanner("PROTECCIÓN NUEVA LFPDPPP 2025 ACTIVA (n = " + res.n + " < 5): Se suprimen conteos de exposición, canalización y áreas para evitar reidentificación en grupos menores a 5 personas.", "#FEE2E2", "#991B1B");
+      }
       addKpiStrip([
-        { label: "Evaluados (n)", value: String(res.n), sub: "Guía I ATS" },
-        { label: "Expuestos Secc. I", value: String(res.exposedCount), sub: (res.exposedPct || 0) + " % del grupo", accent: "#CA8A04" },
-        { label: "Canalización 5.5", value: String(res.referralCount), sub: res.referralPct + " % positivos", accent: res.referralCount > 0 ? "#DC2626" : "#0F766E", valColor: res.referralCount > 0 ? "#DC2626" : "#0F766E" }
+        { label: "Evaluados (n)", value: String(res.n), sub: isG1Sup ? "Piloto n < 5 (LFPDPPP)" : "Guía I ATS" },
+        { label: "Expuestos Secc. I", value: isG1Sup ? "Protegido (n<5)" : String(res.exposedCount), sub: isG1Sup ? "Supresión k >= 5" : ((res.exposedPct || 0) + " % del grupo"), accent: "#CA8A04" },
+        { label: "Canalización 5.5", value: isG1Sup ? "Protegido (n<5)" : String(res.referralCount), sub: isG1Sup ? "Ver Bóveda Clínica" : (res.referralPct + " % positivos"), accent: (!isG1Sup && res.referralCount > 0) ? "#DC2626" : "#0F766E", valColor: (!isG1Sup && res.referralCount > 0) ? "#DC2626" : "#0F766E" }
       ]);
-      if (res.areas && res.areas.length) {
+      if (!isG1Sup && res.areas && res.areas.length) {
         addHeading("Distribución Anónima por Área (n >= 5)");
         addTable(["Área", "n", "Expuestos", "Canalización", "% Pos."], res.areas.map(function (a) {
           return a.suppressed ? [a.area, "-", a.note, "-", "-"] : [a.area, String(a.n), String(a.exposedCount), String(a.referralCount), a.referralPct + " %"];
@@ -695,7 +726,7 @@
           ? { t: "ACTIVAR PEDVAL (Crítica)", fill: "#FEE2E2", color: "#991B1B", bold: true }
           : (sd.pedvalLevel === "preventive"
               ? { t: "Alerta Preventiva (0% desfav.)", fill: "#FEF9C3", color: "#854D0E", bold: true }
-              : (sd.pedvalTrigger ? { t: "Seguimiento preventivo", fill: "#DCFCE7", color: "#166534" } : "Vigilancia IPER / SISAT"));
+              : (sd.isPedval ? { t: "Seguimiento preventivo", fill: "#DCFCE7", color: "#166534" } : "Vigilancia IPER / SISAT"));
         return [
           sd.name, isGroup ? sd.avg.toFixed(1).replace(".", ",") : (sd.score + "/" + sd.max),
           { t: sd.band.label, fill: sd.band.bg, color: sd.band.color, bold: true },
@@ -1072,7 +1103,7 @@
       } else if (state.tab === "resumen") {
         tabContent = buildGroupSummaryHtml(st, urls, grp, items, isG1, isUnlocked, freeCap);
       } else {
-        tabContent = buildGroupResponsesHtml(urls, items, isG1);
+        tabContent = buildGroupResponsesHtml(urls, items, isG1, grp);
       }
 
       rootEl.innerHTML =
@@ -1103,14 +1134,16 @@
     function buildGroupSummaryHtml(st, urls, grp, items, isG1, isUnlocked, freeCap) {
       var html = "";
       if (suite === "nom035" && isG1) {
-        html +=
-          '<div class="pp-card">' +
-            '<div class="pp-verdict" style="background:' + (grp.referralCount > 0 ? '#fef2f2' : '#ecfdf5') + ';border-color:' + (grp.referralCount > 0 ? '#dc2626' : '#0f766e') + ';">' +
-              '<div><div style="font-size:.76rem;font-weight:800;color:#475569;">RESUMEN EJECUTIVO GUÍA I (ATS · CERO NOMBRES PARA RH/STPS)</div><div class="pp-verdict-score">' + grp.referralCount + ' <span style="font-size:.95rem;color:#64748b;">requieren valoración clínica (' + grp.referralPct + ' %)</span></div></div>' +
-              '<span class="pp-pill ' + (grp.referralCount > 0 ? 'danger' : 'ok') + '">Expuestos Secc. I: ' + grp.exposedCount + ' / ' + grp.n + '</span>' +
-            '</div>' +
-            '<p class="pp-sub" style="margin:0;">Usa el botón <strong>Informe Consolidado Anónimo (.docx)</strong> para el expediente de RH/STPS. El acceso a casos individuales positivos y Cartas de Canalización está separado en la pestaña <strong>Bóveda Clínica ATS</strong> (uso médico/psicológico exclusivo).</p>' +
-          '</div>';
+        var isG1HtmlSup = grp.n < 5;
+        html += isG1HtmlSup
+          ? '<div class="pp-scope-banner conf"><strong>Protección Nueva LFPDPPP 2025 activa (n = ' + grp.n + ' &lt; 5):</strong> Por debajo de 5 participantes, el resumen agregado de Guía I (ATS) oculta conteos y porcentajes para impedir reidentificación en el expediente general. La atención confidencial de casos positivos sigue disponible solo en la pestaña <strong>Bóveda Clínica ATS</strong> bajo secreto profesional.</div>'
+          : ('<div class="pp-card">' +
+              '<div class="pp-verdict" style="background:' + (grp.referralCount > 0 ? '#fef2f2' : '#ecfdf5') + ';border-color:' + (grp.referralCount > 0 ? '#dc2626' : '#0f766e') + ';">' +
+                '<div><div style="font-size:.76rem;font-weight:800;color:#475569;">RESUMEN EJECUTIVO GUÍA I (ATS · CERO NOMBRES PARA RH/STPS)</div><div class="pp-verdict-score">' + grp.referralCount + ' <span style="font-size:.95rem;color:#64748b;">requieren valoración clínica (' + grp.referralPct + ' %)</span></div></div>' +
+                '<span class="pp-pill ' + (grp.referralCount > 0 ? 'danger' : 'ok') + '">Expuestos Secc. I: ' + grp.exposedCount + ' / ' + grp.n + '</span>' +
+              '</div>' +
+              '<p class="pp-sub" style="margin:0;">Usa el botón <strong>Informe Consolidado Anónimo (.docx)</strong> para el expediente de RH/STPS. El acceso a casos individuales positivos y Cartas de Canalización está separado en la pestaña <strong>Bóveda Clínica ATS</strong> (uso médico/psicológico exclusivo).</p>' +
+            '</div>');
         return html;
       }
 
@@ -1224,7 +1257,7 @@
         var pedCrit = grp.subdimensionsD8.filter(function (s) { return s.pedvalLevel === "critical" || (s.pedvalLevel == null && s.protocolAlert); });
         var pedPrev = grp.subdimensionsD8.filter(function (s) { return s.pedvalLevel === "preventive"; });
         var pedBannerHtml = pedCrit.length
-          ? '<div class="pp-scope-banner conf"><strong>Alertas Críticas Protocolo PEDVAL (' + pedCrit.length + ' / 3 subdim. acoso):</strong> ' + (isUnlocked ? pedCrit.map(function (a) { var uPct = a.unfavRespPct != null ? a.unfavRespPct : a.unfavPct; return esc(a.name) + ' (' + a.band.label + (uPct != null ? ' · ' + uPct + '% desfav.' : '') + ')'; }).join(", ") : 'Desbloquea la Carpeta SUT para ver el detalle completo de Dimensión 8.') + '</div>'
+          ? '<div class="pp-scope-banner conf"><strong>Alertas Críticas Protocolo PEDVAL (' + pedCrit.length + ' / 3 subdim. acoso):</strong> ' + (isUnlocked ? pedCrit.map(function (a) { var uPct = (!isEcSup && a.unfavRespPct != null) ? a.unfavRespPct : ((!isEcSup && a.unfavPct != null) ? a.unfavPct : null); return esc(a.name) + ' (' + a.band.label + (uPct != null ? ' · ' + uPct + '% desfav.' : '') + ')'; }).join(", ") : 'Desbloquea la Carpeta SUT para ver el detalle completo de Dimensión 8.') + '</div>'
           : (pedPrev.length
               ? '<div class="pp-scope-banner"><strong>Alerta Preventiva PEDVAL (' + pedPrev.length + ' / 3 subdim. acoso · 0 % respuestas desfavorables):</strong> ' + pedPrev.map(function (a) { return esc(a.name); }).join(", ") + ' se ubica(n) en zona media sin respuestas en desacuerdo (1 o 2). Mantén prevención y difusión sin activar protocolo sancionatorio por falso positivo.</div>'
               : '');
@@ -1287,35 +1320,46 @@
     }
 
     // LEGALLY BLINDED PROTOCOL CONTROL TAB (NO individual drill-down on G2/G3 or MDT-58!)
-    function buildGroupResponsesHtml(urls, items, isG1) {
+    function buildGroupResponsesHtml(urls, items, isG1, grp) {
+      var supKeys = (grp && grp.suppressedAreaKeys) ? grp.suppressedAreaKeys : null;
+      var maskArea = function (rawA) {
+        if (!isG1 && grp && grp.n < 5) return "Área protegida (k < 5)";
+        if (!isG1 && supKeys) {
+          var eng = suite === "nom035" ? global.BivecNOM035 : global.BivecMDT58;
+          if (eng && typeof eng.maskRawArea === "function") return eng.maskRawArea(rawA, supKeys);
+        }
+        return rawA || "General";
+      };
       var filtered = items.filter(function (x) {
         if (isG1 && state.respFilter === "alert" && !x.scored.requiresClinicalReferral) return false;
         if (state.respFilter === "flagged" && !x.flagged) return false;
         if (state.respSearch) {
           var q = state.respSearch.toLowerCase();
-          if ((x.area + " #" + (x.idx + 1) + " " + (x.raw.participant_code || "")).toLowerCase().indexOf(q) === -1) return false;
+          var safeA = maskArea(x.area);
+          if ((safeA + " #" + (x.idx + 1) + " " + (isG1 ? (x.raw.participant_code || "") : "")).toLowerCase().indexOf(q) === -1) return false;
         }
         return true;
       });
 
       var banner = isG1
         ? '<div class="pp-scope-banner conf" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><div><strong>Bóveda Clínica Guía I (ATS · Numeral 5.5):</strong> Haz clic únicamente en los casos marcados con <strong>Canalización clínica</strong> para emitir su Carta de Canalización bajo secreto profesional.</div>' + (global.BivecLocalRoster ? '<button type="button" class="pp-btn pp-btn-soft pp-btn-sm" id="ppOpenLocalRoster">Vincular padrón local (0-PII)</button>' : '') + '</div>'
-        : '<div class="pp-scope-banner"><strong>Blindaje legal activo (' + (suite === "nom035" ? 'Nueva LFPDPPP 2025 / NOM-035' : 'LOPDP Ecuador / Res. SPDP-SPD-2026-0055-R') + '):</strong> Por protección de datos sensibles, el acceso a respuestas o puntajes individuales está deshabilitado en encuestas organizacionales. Aquí solo puedes auditar consistencia y <strong>eliminar respuestas de prueba</strong> antes de generar tu informe oficial.</div>';
+        : '<div class="pp-scope-banner"><strong>Blindaje legal activo (' + (suite === "nom035" ? 'Nueva LFPDPPP 2025 / NOM-035' : 'LOPDP Ecuador / Res. SPDP-SPD-2026-0055-R') + '):</strong> Por protección de datos sensibles, el acceso a respuestas o puntajes individuales está deshabilitado en encuestas organizacionales y las áreas menores a 5 personas se muestran enmascaradas. Aquí solo puedes auditar consistencia y <strong>eliminar respuestas de prueba</strong> antes de generar tu informe oficial.</div>';
 
       var rowsHtml = filtered.map(function (x) {
         var pidLbl = isG1
           ? ((global.BivecLocalRoster && x.raw.participant_code) ? global.BivecLocalRoster.formatDisplay(x.raw.participant_code) : (x.raw.participant_code || ("Folio #" + (x.idx + 1))))
           : ("Protocolo anónimo #" + (x.idx + 1));
+        var safeAreaLbl = maskArea(x.area);
         var delBtn = '<button type="button" class="pp-btn pp-btn-ghost pp-btn-sm pp-del-proto" data-pid="' + x.raw.id + '" style="color:#991b1b;border-color:#fecaca;">Eliminar</button>';
         if (isG1) {
           var badge = x.scored.requiresClinicalReferral ? '<span class="pp-pill danger">Canalización clínica</span>' : '<span class="pp-pill ok">Sin canalización</span>';
           return '<div class="pp-resp-card" style="cursor:default;display:flex;justify-content:space-between;align-items:center;gap:10px;">' +
-            '<div style="flex:1;cursor:pointer;" data-drill="' + x.idx + '"><strong style="color:#0f172a;font-size:.9rem;">' + esc(pidLbl) + '</strong> <span style="font-size:.78rem;color:#64748b;">· ' + esc(x.area) + ' · ' + fmtDate(x.raw.created_at) + '</span><div style="margin-top:3px;">' + badge + '</div></div>' +
+            '<div style="flex:1;cursor:pointer;" data-drill="' + x.idx + '"><strong style="color:#0f172a;font-size:.9rem;">' + esc(pidLbl) + '</strong> <span style="font-size:.78rem;color:#64748b;">· ' + esc(safeAreaLbl) + ' · ' + fmtDate(x.raw.created_at) + '</span><div style="margin-top:3px;">' + badge + '</div></div>' +
             '<div style="display:flex;gap:6px;align-items:center;"><button type="button" class="pp-btn pp-btn-soft pp-btn-sm" data-drill="' + x.idx + '">Dictamen ›</button>' + delBtn + '</div></div>';
         }
         var statusTag = x.flagged ? '<span class="pp-pill warn">Revisar consistencia</span>' : '<span class="pp-pill ok">Protocolo consistente</span>';
         return '<div class="pp-resp-card" style="cursor:default;display:flex;justify-content:space-between;align-items:center;gap:10px;">' +
-          '<div><strong style="color:#0f172a;font-size:.9rem;">' + esc(pidLbl) + '</strong> <span style="font-size:.78rem;color:#64748b;">· Área: ' + esc(x.area) + ' · ' + fmtDate(x.raw.created_at) + '</span><div style="margin-top:3px;">' + statusTag + '</div></div>' +
+          '<div><strong style="color:#0f172a;font-size:.9rem;">' + esc(pidLbl) + '</strong> <span style="font-size:.78rem;color:#64748b;">· Área: ' + esc(safeAreaLbl) + ' · ' + fmtDate(x.raw.created_at) + '</span><div style="margin-top:3px;">' + statusTag + '</div></div>' +
           delBtn + '</div>';
       }).join("");
 
@@ -1454,7 +1498,8 @@
       });
 
       document.getElementById("psDelStudy").addEventListener("click", async function () {
-        if (!confirm("¿Eliminar permanentemente esta evaluación y todos sus registros?")) return;
+        var ok = await ppConfirm("Eliminar evaluación completa", "¿Eliminar permanentemente esta evaluación y todos sus registros anónimos? Esta acción no se puede deshacer.", "Eliminar evaluación");
+        if (!ok) return;
         try {
           var r = await fetch(API + "/api/studies/" + encodeURIComponent(st.code), { method: "DELETE", headers: authHeaders() });
           if (r.ok) { location.href = "/app/"; }
@@ -1567,7 +1612,8 @@
       document.querySelectorAll(".pp-del-proto").forEach(function (b) {
         b.addEventListener("click", async function () {
           var pid = b.getAttribute("data-pid");
-          if (!confirm("¿Eliminar este protocolo individual (útil para borrar envíos de prueba)?")) return;
+          var ok = await ppConfirm("Eliminar protocolo de prueba", "¿Eliminar este protocolo individual (útil para borrar envíos de prueba antes de emitir el informe oficial)?", "Eliminar protocolo");
+          if (!ok) return;
           try {
             var r = await fetch(API + "/api/studies/" + encodeURIComponent(st.code) + "/protocols/" + encodeURIComponent(pid), {
               method: "DELETE", headers: authHeaders()

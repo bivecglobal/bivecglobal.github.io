@@ -114,16 +114,18 @@
 }
 </script>
 
-  <link rel="stylesheet" href="/shared/inter.css?v=20261225v183" />
-  <link rel="stylesheet" href="/test-big-five-es/bfes-app.css?v=20261224v182">
-  <script src="../shared/bivec-apa-citation.js?v=20261223v12" defer></script>
-  <script src="../shared/bivec-paywall.js?v=20261225v183" defer></script>
-  <script src="../shared/bivec-consent-legal.js?v=20261225v183" defer></script>
-  <script src="../shared/bivec-docx-apa7.js?v=20261225v183" defer></script>
-  <script src="../shared/bivec-local-roster.js?v=20261225v183" defer></script>
-  <script src="../shared/bivec-panel-partner.js?v=20261223v7" defer></script>
+  <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
+  <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
+  <link rel="stylesheet" href="/test-big-five-es/bfes-app.css?v=20261225v190">
+  <script src="../shared/bivec-apa-citation.js?v=20261225v190" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261225v190" defer></script>
+  <script src="../shared/bivec-consent-legal.js?v=20261225v190" defer></script>
+  <script src="../shared/bivec-docx-apa7.js?v=20261225v190" defer></script>
+  <script src="../shared/bivec-local-roster.js?v=20261225v190" defer></script>
+  <script src="../shared/bivec-panel-partner.js?v=20261225v190" defer></script>
 </head>
 <body>
+<a class="bvc-skip-link" href="#main-content">Saltar al contenido principal</a>
 <!-- NOTIFICACIÓN TOAST GLOBAL -->
 <div id="bivecToast" class="toast-pill no-print" role="status" aria-live="polite"></div>
 
@@ -152,7 +154,7 @@
 </header>
 <script>try{if(document.body.classList.contains("has-sess")&&!document.body.classList.contains("invite-mode")&&!document.body.classList.contains("panel-mode")){var _hb=document.getElementById("headerSuiteBtn");if(_hb){_hb.classList.add("signed");_hb.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span>';}}}catch(e){}</script>
 
-<main>
+<main id="main-content">
   <div id="bootLoader" class="boot-loader">Cargando...</div>
 
   <!-- 1. INICIO -->
@@ -200,7 +202,7 @@
       <label for="oneAliasInput">Código o iniciales de la persona (ej. PAC-01 o Cand-Ventas-2):</label>
       <div class="group-row" style="margin-bottom:0.65rem;">
         <input id="oneAliasInput" type="text" maxlength="28" placeholder="Ej. PAC-01 (no escribas nombre completo)">
-        <input id="oneClinicInput" type="text" maxlength="90" placeholder="Tu centro o empresa (opcional, aparece en el PDF)">
+        <input id="oneClinicInput" type="text" maxlength="90" placeholder="Tu centro o empresa (opcional, aparece en el PDF)" aria-label="Tu centro o empresa (opcional, aparece en el PDF)">
       </div>
       <div style="font-size:0.76rem;color:var(--muted);margin-bottom:0.75rem;">
         La persona solo verá confirmación de envío (sin puntajes). Tú recibirás su <strong>Informe PDF editable de 3 páginas</strong> en tu panel privado.
@@ -216,7 +218,7 @@
       <label for="groupCodeInput">1. Nombre o código de tu grupo:</label>
       <div class="group-row" style="margin-bottom:0.65rem;">
         <input id="groupCodeInput" type="text" maxlength="40" placeholder="Ej. Grupo-2026 o Vacante-Comercial">
-        <input id="groupInstInput" type="text" maxlength="90" placeholder="Institución, consultorio o empresa (opcional)">
+        <input id="groupInstInput" type="text" maxlength="90" placeholder="Institución, consultorio o empresa (opcional)" aria-label="Institución, consultorio o empresa (opcional)">
       </div>
       <div style="margin-bottom:0.65rem;">
         <label>2. Ámbito de aplicación:</label>
@@ -232,12 +234,12 @@
       <details id="grpAdvOpts" class="adv-disc">
         <summary id="grpAdvSum">Opciones avanzadas</summary>
         <label class="chk-inline" style="margin:0.55rem 0 0.3rem;font-size:0.81rem;font-weight:500;width:100%;">
-          <input type="checkbox" id="chkGroupShowRes" onchange="syncGrpAdvLabel()">
+          <input type="checkbox" id="chkGroupShowRes" onchange="syncGrpAdvLabel()" aria-label="chkGroupShowRes">
           Permitir que cada participante vea sus resultados al terminar
         </label>
         <div id="grpShowResNote" style="font-size:0.75rem;color:var(--muted);line-height:1.4;">Recomendado únicamente para docencia o talleres. En clínica, selección o investigación conviene mantener solo el comprobante.</div>
       </details>
-      <input id="hpField" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true">
+      <input id="hpField" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true" aria-label="hpField">
       <div class="btn-row">
         <button id="btnCreateStudy" class="btn btn-sm" onclick="createRealStudy()">Crear estudio grupal y generar enlaces</button>
       </div>
@@ -484,7 +486,7 @@
         <input id="fClinic" type="text" placeholder="Dejar vacío para encabezado limpio">
       </div>
       <label class="chk-inline">
-        <input type="checkbox" id="fIncludeSig" checked>
+        <input type="checkbox" id="fIncludeSig" checked aria-label="fIncludeSig">
         Incluir línea de firma y fecha en el PDF
       </label>
       <div class="field">
@@ -522,11 +524,11 @@
     </div>
 
     <label id="practiceWrap" style="display:flex;align-items:flex-start;gap:0.5rem;margin:0.85rem 0 0.45rem;padding:0.7rem 0.85rem;background:#fff;border:1px solid var(--line);border-radius:10px;font-size:0.8rem;color:var(--muted);cursor:pointer;line-height:1.45;">
-      <input type="checkbox" id="fAnonNorms" onchange="syncBfHfConsent()" style="width:16px;height:16px;margin-top:0.12rem;accent-color:var(--accent);flex-shrink:0;">
+      <input type="checkbox" id="fAnonNorms" onchange="syncBfHfConsent()" style="width:16px;height:16px;margin-top:0.12rem;accent-color:var(--accent);flex-shrink:0;" aria-label="fAnonNorms">
       <span><strong style="color:var(--ink);">Opcional: contribuir de forma 100 % anónima</strong> a los baremos abiertos de BIVEC (solo puntajes numéricos, sin nombres ni correos). Si la dejas sin marcar, tu informe se calcula 100 % en tu dispositivo y no se envía ningún dato a internet.</span>
     </label>
     <label id="bfHfConsentWrap" style="display:none;align-items:flex-start;gap:0.5rem;margin:0 0 0.4rem;padding:0.65rem 0.85rem;background:#ECFDF5;border:1px solid #99F6E4;border-radius:10px;font-size:0.78rem;color:#0F172A;cursor:pointer;line-height:1.45;">
-      <input type="checkbox" id="fConsentHf" style="width:16px;height:16px;margin-top:0.12rem;accent-color:#0F766E;flex-shrink:0;">
+      <input type="checkbox" id="fConsentHf" style="width:16px;height:16px;margin-top:0.12rem;accent-color:#0F766E;flex-shrink:0;" aria-label="fConsentHf">
       <span><strong>Opcional (ciencia abierta · solo mayores de 18 años):</strong> autorizo incluir esta respuesta anónima (tiempos por ítem, país y contexto, con edad agrupada y sin identificadores) en datasets abiertos de investigación y Hugging Face. Declaro tener 18 años o más.</span>
     </label>
       </div>
@@ -636,12 +638,12 @@
   </div>
 </div>
 
-<script src="/test-big-five-es/bfes-app.js?v=20261224v182"></script>
+<script src="/test-big-five-es/bfes-app.js?v=20261225v190"></script>
 
 <button type="button" id="bivecTopBtn" class="bivec-top-btn no-print" aria-label="Volver arriba" title="Volver arriba" onclick="window.scrollTo({top:0,behavior:'smooth'})">
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
 </button>
 <script>(function(){var t=document.getElementById("bivecTopBtn");if(!t)return;function u(){t.classList.toggle("show",window.scrollY > 420 && !(document.getElementById("view-quiz") && document.getElementById("view-quiz").style.display === "block"));}window.addEventListener("scroll",u,{passive:true});})();</script>
-<script src="../shared/bivec-download.js?v=20261225v183" defer></script>
+<script src="../shared/bivec-download.js?v=20261225v190" defer></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 {
-  "version": "1.4.0",
-  "updated": "2026-12-22",
+  "version": "1.9.0",
+  "updated": "2026-12-25",
   "organization": "BIVEC Open Lab",
   "base_url": "https://somosbivec.com",
   "privacy_architecture": "0 PII: 100% local browser execution (zero upload to server)",
@@ -383,6 +383,139 @@
       ],
       "url_params": {},
       "example_url": "https://somosbivec.com/herramientas/conversor-tamano-efecto/"
+    },
+    {
+      "slug": "t-de-student-apa7",
+      "name": "Calculadora t de Student (Independiente, Welch y Relacionada) APA 7",
+      "url": "https://somosbivec.com/herramientas/t-de-student-apa7/",
+      "step": 3,
+      "algorithms": [
+        "Student pooled t",
+        "Welch t",
+        "Brown-Forsythe Levene",
+        "Paired t",
+        "Cohen d & Hedges g"
+      ],
+      "outputs": [
+        "t, gl, p, IC 95%",
+        "d de Cohen / g de Hedges",
+        "Word APA 7"
+      ]
+    },
+    {
+      "slug": "prueba-wilcoxon-apa7",
+      "name": "Calculadora Prueba de Wilcoxon (Rangos con Signo Pre-Post) APA 7",
+      "url": "https://somosbivec.com/herramientas/prueba-wilcoxon-apa7/",
+      "step": 3,
+      "algorithms": [
+        "Wilcoxon Signed-Rank (exact & asymptotic w/ tie correction)",
+        "Kerby (2014) matched-pairs rank-biserial r_rb"
+      ],
+      "outputs": [
+        "W, Z, p",
+        "r_rb & Mediana (RIC)",
+        "Word APA 7"
+      ]
+    },
+    {
+      "slug": "kruskal-wallis-apa7",
+      "name": "Calculadora Kruskal-Wallis (H) y Post-Hoc de Dunn APA 7",
+      "url": "https://somosbivec.com/herramientas/kruskal-wallis-apa7/",
+      "step": 3,
+      "algorithms": [
+        "Kruskal-Wallis H w/ tie correction",
+        "Epsilon-squared & Eta-squared H",
+        "Dunn (1964) Bonferroni & Holm post-hoc"
+      ],
+      "outputs": [
+        "H, gl, p, ε², η²_H",
+        "Pares Dunn ajustados",
+        "Word APA 7"
+      ]
+    },
+    {
+      "slug": "kmo-bartlett-online",
+      "name": "Calculadora KMO y Esfericidad de Bartlett (AFE) APA 7",
+      "url": "https://somosbivec.com/herramientas/kmo-bartlett-online/",
+      "step": 2,
+      "algorithms": [
+        "Kaiser-Meyer-Olkin (KMO)",
+        "Anti-image MSA per item",
+        "Bartlett Test of Sphericity",
+        "det(R)"
+      ],
+      "outputs": [
+        "KMO global + MSA",
+        "Bartlett χ², gl, p",
+        "Word APA 7"
+      ]
+    },
+    {
+      "slug": "anova-un-factor-apa7",
+      "name": "Calculadora ANOVA de Un Factor (+ Welch, Levene y Tukey HSD) APA 7",
+      "url": "https://somosbivec.com/herramientas/anova-un-factor-apa7/",
+      "step": 3,
+      "algorithms": [
+        "One-Way ANOVA",
+        "Welch ANOVA",
+        "Brown-Forsythe Levene",
+        "Eta² & Omega²",
+        "Tukey-Kramer HSD exact Studentized range"
+      ],
+      "outputs": [
+        "Tabla ANOVA SC/gl/MC/F/p",
+        "Post-hoc Tukey HSD",
+        "Word APA 7"
+      ]
+    },
+    {
+      "slug": "regresion-lineal-simple-apa7",
+      "name": "Calculadora de Regresión Lineal Simple (MCO, R², β) APA 7",
+      "url": "https://somosbivec.com/herramientas/regresion-lineal-simple-apa7/",
+      "step": 3,
+      "algorithms": [
+        "OLS Simple Linear Regression",
+        "Adjusted R²",
+        "Standardized Beta",
+        "95% CI",
+        "Durbin-Watson"
+      ],
+      "outputs": [
+        "Ecuación Ŷ, R², F, p",
+        "Gráfico SVG + Tabla coeficientes",
+        "Word APA 7"
+      ]
+    },
+    {
+      "slug": "potencia-estadistica-gpower",
+      "name": "Calculadora de Potencia Estadística (Alternativa G*Power 3.1) APA 7",
+      "url": "https://somosbivec.com/herramientas/potencia-estadistica-gpower/",
+      "step": 1,
+      "algorithms": [
+        "Exact noncentral t, F, chi-square & Fisher-z power",
+        "A priori N & Post-hoc power",
+        "G*Power 3.1 parity"
+      ],
+      "outputs": [
+        "N mínimo exacto",
+        "Curva de potencia SVG",
+        "Justificación CEISH Word"
+      ]
+    },
+    {
+      "slug": "tabla-descriptivos-correlaciones-apa7",
+      "name": "Generador de Tabla de Descriptivos y Matriz de Correlaciones APA 7",
+      "url": "https://somosbivec.com/herramientas/tabla-descriptivos-correlaciones-apa7/",
+      "step": 3,
+      "algorithms": [
+        "SPSS Type 2 skewness (g1) & kurtosis (g2)",
+        "Lower-triangular Pearson & Spearman APA 7 matrix"
+      ],
+      "outputs": [
+        "Tabla 1 Descriptivos",
+        "Tabla 2 Matriz Correlaciones",
+        "Word APA 7 con ambas tablas"
+      ]
     }
   ]
 }

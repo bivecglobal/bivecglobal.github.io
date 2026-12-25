@@ -34,10 +34,11 @@
         "https://zenodo.org/communities/psicometria-abierta",
         "https://api.somosbivec.com/"
       ],
-      "author": {
+      "founder": {
         "@type": "Person",
         "name": "Jaime Alexander Imbaquingo Castro",
-        "sameAs": "https://orcid.org/0009-0001-3526-946X"
+        "sameAs": "https://orcid.org/0009-0001-3526-946X",
+        "@id": "https://somosbivec.com/nosotros/#person"
       }
     },
     {
@@ -66,7 +67,8 @@
       "author": {
         "@type": "Person",
         "name": "Jaime Alexander Imbaquingo Castro",
-        "sameAs": "https://orcid.org/0009-0001-3526-946X"
+        "sameAs": "https://orcid.org/0009-0001-3526-946X",
+        "@id": "https://somosbivec.com/nosotros/#person"
       }
     },
     {
@@ -161,12 +163,18 @@
 </style>
   <!-- BIVEC:CHROME:START -->
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
-  <link rel="stylesheet" href="/shared/inter.css?v=20261225v183" />
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261225v183" />
-  <script src="/shared/bivec-chrome.js?v=20261225v183" defer></script>
+  <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
+  <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261225v190" />
+  <script src="/shared/bivec-chrome.js?v=20261225v190" defer></script>
   <!-- BIVEC:CHROME:END -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Privacidad y Ética de Datos (0 PII) | BIVEC Open Lab" />
+  <meta name="twitter:description" content="Política de privacidad sin datos personales (0 PII) de BIVEC Open Lab, alineada con LOPDP Ecuador, Ley 1581, LFPDPPP, Ley 29733 y RGPD." />
+  <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
 </head>
 <body>
+<a class="bvc-skip-link" href="#main-content">Saltar al contenido principal</a>
 <!-- BIVEC:HEADER:START -->
 <header id="siteHeader" class="bvc-hdr">
   <div class="bvc-hdr-in">
@@ -178,7 +186,7 @@
       <div class="bvc-nav-item" data-dd="tests">
         <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTests">Tests <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
         <div id="bvcDdTests" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Tests validados">
-          <a class="bvc-dd-a" href="/evaluacion/"><strong>Ver los 6 instrumentos gratis</strong><span>Comparativa, modalidades y manuales</span></a>
+          <a class="bvc-dd-a" href="/evaluacion/"><strong>Ver los 7 instrumentos gratis</strong><span>Comparativa, modalidades y manuales</span></a>
           <a class="bvc-dd-a" href="/big-five/"><strong>Big Five (Personalidad)</strong><span>120 preguntas · 30 facetas · IPIP-NEO-120</span></a>
           <a class="bvc-dd-a" href="/phq-gad/"><strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong><span>Tamizaje clínico · 16 preguntas · baremos</span></a>
           <a class="bvc-dd-a" href="/orientacion-vocacional/"><strong>Orientación Vocacional (Holland)</strong><span>30 actividades · carreras y salarios</span></a>
@@ -196,7 +204,7 @@
           <a class="bvc-dd-a" href="/herramientas/correlacion-spearman-apa7/"><strong>Correlación Spearman y Pearson</strong><span>Tabla APA 7 lista para tesis</span></a>
           <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk y K-S)</strong><span>Decide prueba paramétrica o no paramétrica</span></a>
           <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado (22 países)</strong><span>Plantilla editable en Word (.docx)</span></a>
-          <a class="bvc-dd-a" href="/herramientas/" style="border-top:1px solid #E2E8F0;margin-top:0.25rem;padding-top:0.55rem;"><strong>Ver las 17 calculadoras gratis →</strong><span>Muestra, KR-20, Mann-Whitney, Chi², baremos y RCI</span></a>
+          <a class="bvc-dd-a" href="/herramientas/" style="border-top:1px solid #E2E8F0;margin-top:0.25rem;padding-top:0.55rem;"><strong>Ver las 25 calculadoras gratis →</strong><span>Muestra, KR-20, Mann-Whitney, Chi², baremos y RCI</span></a>
         </div>
       </div>
 
@@ -229,7 +237,7 @@
 <div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
 <!-- BIVEC:HEADER:END -->
 
-<main>
+<main id="main-content">
   <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Última actualización: diciembre 2026</span>
   <h1>Privacidad y protección de datos</h1>
   <p class="lead">BIVEC Open Lab opera bajo arquitectura de minimización estricta y sin datos personales identificables (0 PII) para los participantes de los tests, alineada con la LOPDP (Ecuador), LFPDPPP (México), RGPD (España/UE), Declaración de Helsinki y Directrices ITC.</p>
@@ -250,7 +258,8 @@
     <ul>
       <li><strong>Naturaleza legal (datos seudonimizados sin identificadores directos):</strong> aunque BIVEC Open Lab no recopila nombres civiles, documentos de identidad, correos ni direcciones IP de los participantes, las respuestas de tamizaje clínico (PHQ-9/GAD-7) vinculadas a un código de estudio o a una nómina local del evaluador se tratan bajo estándar estricto de <strong>datos relativos a la salud seudonimizados</strong> (RGPD Art. 9, LOPDP Ecuador Art. 25, Ley 1581 Colombia). En estos estudios, el evaluador o institución actúa como <strong>Responsable del Tratamiento</strong> y BIVEC Open Lab opera como <strong>Encargado técnico</strong>.</li>
       <li><strong>Infraestructura y subencargados técnicos:</strong> las respuestas seudonimizadas se transmiten cifradas por <strong>HTTPS/TLS</strong> y se almacenan en base de datos Cloudflare D1 (<code>api.somosbivec.com</code>, Cloudflare, Inc.), con los registros de trazas y cuerpos de invocación (<em>invocation logs</em>) desactivados para evitar retención secundaria en logs de servidor.</li>
-      <li>Las cuentas de evaluadores almacenan únicamente nombre de perfil, correo electrónico y contraseña protegida mediante hash PBKDF2-SHA256 (100.000 iteraciones con sal única). Nunca vendemos ni compartimos correos con terceros.</li>
+      <li>Las cuentas de evaluadores almacenan únicamente nombre de perfil, correo electrónico y contraseña protegida mediante hash PBKDF2-SHA256 (100.000 iteraciones con sal única). En evaluaciones organizacionales (NOM-035 y Ecuador MDT-58), los metadatos institucionales que el responsable guarda voluntariamente en <strong>Ajustes del informe</strong> (<code>org_meta</code>: razón social, RUC/RFC, dirección, nombres y registros profesionales de firmantes) se conservan vinculados exclusivamente al estudio de su espacio de trabajo para completar el Documento Maestro. Nunca vendemos ni compartimos correos ni datos institucionales con terceros.</li>
+      <li><strong>Solicitudes institucionales y detección de país:</strong> las solicitudes enviadas desde <a href="../instituciones/">Instituciones</a> se almacenan en <code>institutional_requests</code> únicamente para responder cotizaciones o habilitación de convenios. El endpoint auxiliar <code>/api/geo</code> consulta de forma efímera el encabezado de país a nivel macro provisto por Cloudflare (sin guardar direcciones IP) para adaptar líneas de crisis y referencia monetaria.</li>
       <li>El evaluador puede opcionalmente usar nuestra función de <strong>Nómina Local</strong> (100 % en la memoria del navegador) para mapear códigos anónimos a nombres reales al descargar informes, sin que ningún nombre salga jamás de su equipo.</li>
       <li>El evaluador es responsable de gestionar el consentimiento informado con sus participantes, elegir <strong>PHQ-8</strong> si no cuenta con protocolo clínico de urgencia para el Ítem 9, y no introducir datos identificativos civiles en el alias.</li>
     </ul>
@@ -282,44 +291,48 @@
         <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio">
           <span class="bvc-brand-p">BIVEC
           <span class="bvc-brand-a">Open Lab</span></span></a>
-        <p>Proyecto independiente de psicometría abierta y gratuita en español, basado en instrumentos de dominio público y revisión por pares internacional.</p>
+        <p>Proyecto independiente de psicometría abierta y gratuita en español, basado en instrumentos de dominio público y normativa oficial vigente.</p>
         <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
       </div>
 
       <div class="bvc-ftr-col">
-        <p class="bvc-ftr-h">Tests validados</p>
-        <a href="/evaluacion/">Catálogo de 6 instrumentos</a>
+        <p class="bvc-ftr-h">Tests e instrumentos</p>
+        <a href="/evaluacion/">Catálogo de instrumentos gratis</a>
         <a href="/big-five/">Big Five (IPIP-NEO-120)</a>
         <a href="/phq-gad/">PHQ-9 y GAD-7</a>
         <a href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
         <a href="/burnout-laboral/">Burnout Laboral (CBI-19)</a>
+        <a href="/escala-rosenberg/">Autoestima de Rosenberg (RSES)</a>
       </div>
 
       <div class="bvc-ftr-col">
-        <p class="bvc-ftr-h">Tesis y herramientas</p>
+        <p class="bvc-ftr-h">Psicosocial LATAM</p>
+        <a href="/nom-035/">NOM-035 México (STPS)</a>
+        <a href="/riesgo-psicosocial-ecuador/">Riesgo Psicosocial Ecuador (MDT-58)</a>
+        <a href="/riesgo-psicosocial-ecuador/recursos/">Recursos MDT-58 / SUT Ecuador</a>
+        <a href="/riesgo-psicosocial-colombia/">Riesgo Psicosocial Colombia (Res. 2764)</a>
+        <a href="/riesgo-psicosocial-peru/">Riesgo Psicosocial Perú (SUNAFIL)</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Tesis y calculadoras</p>
         <a href="/tesis/">Guía y matriz para tesis</a>
-        <a href="/herramientas/">17 calculadoras APA 7</a>
+        <a href="/herramientas/">25 calculadoras APA 7 gratis</a>
+        <a href="/herramientas/conversor-tamano-efecto/">Conversor de tamaño del efecto</a>
         <a href="/instituciones/#planes">Planes y capacidades</a>
         <a href="/colaborar/">Auditar mi Excel</a>
         <a href="/app/" rel="nofollow">Mi cuenta</a>
       </div>
 
       <div class="bvc-ftr-col">
-        <p class="bvc-ftr-h">Proyecto y ética</p>
+        <p class="bvc-ftr-h">Proyecto y API</p>
         <a href="/nosotros/">Acerca del proyecto</a>
         <a href="/impacto/">Transparencia y estado</a>
         <a href="/privacidad/">Privacidad y anonimato</a>
         <a href="/terminos/">Términos y reembolsos</a>
-        <a href="/v/">Verificar constancia (QR)</a>
-      </div>
-
-      <div class="bvc-ftr-col">
-        <p class="bvc-ftr-h">Desarrolladores e IA</p>
-        <a href="/developers/">Portal API, MCP y PyPI</a>
-        <a href="/en/datasets/">Datasets abiertos (EN)</a>
-        <a href="/llms.txt">Índice técnico (llms.txt)</a>
-        <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer">GitHub (código MIT) ↗</a>
-        <a href="https://huggingface.co/bivec-open-lab" target="_blank" rel="noopener noreferrer">Hugging Face / Zenodo ↗</a>
+        <a href="/permanencia/">Preservación y DOIs</a>
+        <a href="/developers/">API, MCP y PyPI</a>
+        <a href="/en/">English Docs (EN)</a>
       </div>
     </div>
     <div class="bvc-ftr-bot">

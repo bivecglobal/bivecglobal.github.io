@@ -164,9 +164,9 @@ def score_row(row: Dict[str, str], baremo: str = "general") -> Dict[str, object]
     is_valid = (
         omissions <= 10
         and ls is not None
-        and ls <= 15
+        and ls < 12
         and irv is not None
-        and 0.25 <= irv <= 1.60
+        and 0.45 <= irv <= 1.95
     )
 
     res["Total_Omisiones"] = omissions

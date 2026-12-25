@@ -65,9 +65,10 @@ IF (PHQ9_SCORE >= 10 AND GAD7_SCORE >= 10) QUADRANT = 4.
 VALUE LABELS QUADRANT 1 'Q1 Sin malestar significativo' 2 'Q2 Depresión pura' 3 'Q3 Ansiedad pura' 4 'Q4 Comorbilidad mixta'.
 
 * 6. Máscara de Validez (Bits 1..64; Bit 16 NUNCA se suprime; todos-0 NUNCA se penaliza).
+* Uso de SUM() evita que un campo SYSMIS (ej. PHQ-8 sin Ítem 9 o solo GAD-7) anule la máscara completa.
 COMPUTE BIT4_INCONS = ((ABS(PHQ1 - PHQ2) >= 3) OR (ABS(GAD2 - GAD3) >= 3)).
 COMPUTE BIT8_PRORAT = (PHQ9_PRORATED = 1 OR GAD7_PRORATED = 1).
-COMPUTE VALIDITY_BITMASK = (BIT4_INCONS * 4) + (BIT8_PRORAT * 8) + (ITEM9_ALERT * 16) + (ITEM9_MISSING_BLOCKED * 32) + (DSM_SOMATIC_ONLY * 64).
+COMPUTE VALIDITY_BITMASK = SUM(BIT4_INCONS * 4, BIT8_PRORAT * 8, ITEM9_ALERT * 16, ITEM9_MISSING_BLOCKED * 32, DSM_SOMATIC_ONLY * 64).
 
 * 7. Equivalencia PROMIS T Internacional (PROsetta Stone: Choi 2014 [13->63.5, 14->64.7]; Schalet 2014).
 RECODE PHQ9_SCORE

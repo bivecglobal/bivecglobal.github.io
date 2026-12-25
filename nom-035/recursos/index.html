@@ -21,49 +21,116 @@
   <meta property="og:url" content="https://somosbivec.com/nom-035/recursos/" />
   <meta property="og:image" content="https://somosbivec.com/nom-035/img/og-nom-035.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="stylesheet" href="/shared/inter.css?v=20261225v183" />
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261225v183" />
+  <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
+  <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261225v190" />
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Dataset",
-        "name": "Kit Técnico Abierto NOM-035-STPS-2018 (Excel sin Macros, Cuadernillos PDF A4 y Word Numeral 7.7)",
-        "description": "Plantillas descargables oficiales y auditables de la NOM-035-STPS-2018 (DOF, 23 de octubre de 2018): Excel sin macros VBA, Política Guía IV editable, cuadernillos PDF A4 e Informe Maestro ejemplo de 60 trabajadores.",
-        "url": "https://somosbivec.com/nom-035/recursos/",
-        "inLanguage": "es-MX",
-        "dateModified": "2026-12-24",
-        "isAccessibleForFree": true,
-        "license": "https://creativecommons.org/licenses/by/4.0/",
-        "distribution": [
-          { "@type": "DataDownload", "name": "Plantilla Excel Sin Macros Guía II (46 ítems)", "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "contentUrl": "https://somosbivec.com/nom-035/archivos/Plantilla_Autocalificable_NOM035_Guia2_SinMacros_BIVEC.xlsx" },
-          { "@type": "DataDownload", "name": "Plantilla Excel Sin Macros Guía III (72 ítems)", "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "contentUrl": "https://somosbivec.com/nom-035/archivos/Plantilla_Autocalificable_NOM035_Guia3_SinMacros_BIVEC.xlsx" },
-          { "@type": "DataDownload", "name": "Cuadernillos Imprimibles PDF A4 (Guías I, II y III)", "encodingFormat": "application/pdf", "contentUrl": "https://somosbivec.com/nom-035/archivos/Cuadernillos_NOM035_Guias_I_II_III_BIVEC.pdf" },
-          { "@type": "DataDownload", "name": "Política de Prevención Guía IV y Acuse (.docx)", "encodingFormat": "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "contentUrl": "https://somosbivec.com/nom-035/archivos/Politica_Prevencion_NOM035_GuiaIV_y_Acuse_BIVEC.docx" },
-          { "@type": "DataDownload", "name": "Ejemplo Real Informe Maestro Numeral 7.7 (60 empleados, .docx)", "encodingFormat": "application/vnd.openxmlformats-officedocument.wordprocessingml.document", "contentUrl": "https://somosbivec.com/nom-035/archivos/Ejemplo_Informe_Maestro_NOM035_60_Empleados_BIVEC.docx" }
-        ],
-        "creator": { "@type": "Organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/" }
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://somosbivec.com/" },
-          { "@type": "ListItem", "position": 2, "name": "NOM-035 México", "item": "https://somosbivec.com/nom-035/" },
-          { "@type": "ListItem", "position": 3, "name": "Recursos y plantillas", "item": "https://somosbivec.com/nom-035/recursos/" }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          { "@type": "Question", "name": "¿Por qué conviene descargar una plantilla Excel NOM-035 sin macros VBA?", "acceptedAnswer": { "@type": "Answer", "text": "Microsoft Office bloquea por defecto las macros VBA descargadas de internet y macOS suele romper hojas programadas en Windows. Estas plantillas usan fórmulas nativas IF y SUM con los puntos de corte exactos del DOF y la regla automática de reactivos inversos." } },
-          { "@type": "Question", "name": "¿Qué contiene el archivo de ejemplo de 60 empleados en Word (.docx)?", "acceptedAnswer": { "@type": "Answer", "text": "Muestra un centro de trabajo simulado de 60 respuestas reales distribuidas en 5 áreas (Operaciones, Ventas, Administración, Logística y Dirección), incluyendo supresión primaria y secundaria por área (n < 5), 25 dimensiones DOF, Cronograma Gantt Mes 1 a 12, tabla de los 72 reactivos y Acta de Difusión Numeral 7.8." } },
-          { "@type": "Question", "name": "¿Puedo usar los cuadernillos PDF A4 para personal de planta sin celular?", "acceptedAnswer": { "@type": "Answer", "text": "Sí. El archivo PDF A4 contiene el texto íntegro oficial del DOF para las Guías I (20 ítems), II (46 ítems) y III (72 ítems) con casillas claras de marcado y encabezado anónimo (0 PII) listo para imprimir." } }
-        ]
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Dataset",
+      "name": "Kit Técnico Abierto NOM-035-STPS-2018 (Excel sin Macros, Cuadernillos PDF A4 y Word Numeral 7.7)",
+      "description": "Plantillas descargables oficiales y auditables de la NOM-035-STPS-2018 (DOF, 23 de octubre de 2018): Excel sin macros VBA, Política Guía IV editable, cuadernillos PDF A4 e Informe Maestro ejemplo de 60 trabajadores.",
+      "url": "https://somosbivec.com/nom-035/recursos/",
+      "inLanguage": "es-MX",
+      "dateModified": "2026-12-24",
+      "isAccessibleForFree": true,
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "distribution": [
+        {
+          "@type": "DataDownload",
+          "name": "Plantilla Excel Sin Macros Guía II (46 ítems)",
+          "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "contentUrl": "https://somosbivec.com/nom-035/archivos/Plantilla_Autocalificable_NOM035_Guia2_SinMacros_BIVEC.xlsx"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "Plantilla Excel Sin Macros Guía III (72 ítems)",
+          "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+          "contentUrl": "https://somosbivec.com/nom-035/archivos/Plantilla_Autocalificable_NOM035_Guia3_SinMacros_BIVEC.xlsx"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "Cuadernillos Imprimibles PDF A4 (Guías I, II y III)",
+          "encodingFormat": "application/pdf",
+          "contentUrl": "https://somosbivec.com/nom-035/archivos/Cuadernillos_NOM035_Guias_I_II_III_BIVEC.pdf"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "Política de Prevención Guía IV y Acuse (.docx)",
+          "encodingFormat": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "contentUrl": "https://somosbivec.com/nom-035/archivos/Politica_Prevencion_NOM035_GuiaIV_y_Acuse_BIVEC.docx"
+        },
+        {
+          "@type": "DataDownload",
+          "name": "Ejemplo Real Informe Maestro Numeral 7.7 (60 empleados, .docx)",
+          "encodingFormat": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "contentUrl": "https://somosbivec.com/nom-035/archivos/Ejemplo_Informe_Maestro_NOM035_60_Empleados_BIVEC.docx"
+        }
+      ],
+      "creator": {
+        "@type": "Organization",
+        "name": "BIVEC Open Lab",
+        "url": "https://somosbivec.com/",
+        "@id": "https://somosbivec.com/#organization"
       }
-    ]
-  }
-  </script>
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://somosbivec.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "NOM-035 México",
+          "item": "https://somosbivec.com/nom-035/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Recursos y plantillas",
+          "item": "https://somosbivec.com/nom-035/recursos/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Puedo usar estas plantillas en Microsoft Excel para Mac y Google Sheets?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Al no utilizar macros VBA ( .xlsm ), los libros .xlsx funcionan de forma idéntica en Excel para Windows, Excel para macOS, LibreOffice Calc y Google Sheets sin advertencias de seguridad ni código bloqueado."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿El archivo de ejemplo de 60 empleados demuestra la protección de áreas pequeñas (n < 5)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Incluye deliberadamente 5 áreas (Operaciones n=22, Ventas n=16, Administración n=12, Logística n=7 y Dirección n=3) para mostrar cómo BIVEC aplica tanto la supresión primaria (Dirección < 5) como la supresión secundaria anti-sustracción (Logística) para impedir deducir por resta a los trabajadores del área protegida."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Estas plantillas son válidas para tesis universitarias de psicología o administración?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Totalmente. Todos los archivos se distribuyen bajo licencia abierta CC BY 4.0 con la redacción literal del Diario Oficial de la Federación ( DOF 23/10/2018 ↗ ), permitiendo citarlas y cruzar su matriz cruda directamente con nuestras calculadoras APA 7 ."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
   <style>
     :root { --ink:#0F172A; --muted:#475569; --line:#E2E8F0; --subtle:#F8FAFC; --brand:#142B47; --brand-h:#0D1E33; --teal:#0F766E; }
     * { box-sizing:border-box; }
@@ -107,6 +174,7 @@
   </style>
 </head>
 <body data-bivec-section="tests">
+<a class="bvc-skip-link" href="#main-content">Saltar al contenido principal</a>
 <!-- BIVEC:HEADER:START -->
   <header id="siteHeader" class="bvc-hdr">
   <div class="bvc-hdr-in">
@@ -115,7 +183,7 @@
       <div class="bvc-nav-item" data-dd="tests">
         <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTests">Tests <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
         <div id="bvcDdTests" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Tests validados">
-          <a class="bvc-dd-a" href="/evaluacion/"><strong>Ver los 6 instrumentos gratis</strong><span>4 universales + 2 suites laborales (MX / EC)</span></a>
+          <a class="bvc-dd-a" href="/evaluacion/"><strong>Ver los 7 instrumentos gratis</strong><span>4 universales + 2 suites laborales (MX / EC)</span></a>
           <a class="bvc-dd-a" href="/big-five/"><strong>Big Five (Personalidad)</strong><span>120 preguntas · 30 facetas · IPIP-NEO-120</span></a>
           <a class="bvc-dd-a" href="/phq-gad/"><strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong><span>Tamizaje clínico · 16 preguntas · baremos</span></a>
           <a class="bvc-dd-a" href="/orientacion-vocacional/"><strong>Orientación Vocacional (Holland)</strong><span>30 actividades · carreras y salarios</span></a>
@@ -132,7 +200,7 @@
           <a class="bvc-dd-a" href="/herramientas/correlacion-spearman-apa7/"><strong>Correlación Spearman y Pearson</strong><span>Tabla APA 7 lista para tesis</span></a>
           <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk y K-S)</strong><span>Decide prueba paramétrica o no paramétrica</span></a>
           <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado (22 países)</strong><span>Plantilla editable en Word (.docx)</span></a>
-          <a class="bvc-dd-a" href="/herramientas/" style="border-top:1px solid #E2E8F0;margin-top:0.25rem;padding-top:0.55rem;"><strong>Ver las 17 calculadoras gratis →</strong><span>Muestra, KR-20, Mann-Whitney, Chi², baremos y RCI</span></a>
+          <a class="bvc-dd-a" href="/herramientas/" style="border-top:1px solid #E2E8F0;margin-top:0.25rem;padding-top:0.55rem;"><strong>Ver las 25 calculadoras gratis →</strong><span>Muestra, KR-20, Mann-Whitney, Chi², baremos y RCI</span></a>
         </div>
       </div>
       <a class="bvc-nav-link" href="/tesis/">Para tesis</a>
@@ -157,7 +225,7 @@
 <div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
 <!-- BIVEC:HEADER:END -->
 
-  <main class="wrap">
+  <main id="main-content" class="wrap">
     <nav class="crumb" aria-label="Ruta"><a href="/">Inicio</a> › <a href="/nom-035/">NOM-035 México</a> › <span>Recursos y descargas directas</span></nav>
 
     <div class="hero-banner">
@@ -168,7 +236,7 @@
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;">
         <a href="/test-nom-035/" class="btn btn-primary">Abrir cuestionario web →</a>
-        <a href="/app/?view=grupos&inst=nom035&mode=register" class="btn">Crear enlace empresa</a>
+        <a href="/app/?view=grupos&amp;inst=nom035&amp;mode=register" class="btn" rel="nofollow">Crear enlace empresa</a>
       </div>
     </div>
 
@@ -229,7 +297,7 @@
 
     <h2>Cómo funcionan las plantillas Excel sin macros y qué errores evitan</h2>
     <p class="prose">Gran parte de las hojas de cálculo gratuitas que circulan para la NOM-035 dependen de macros VBA antiguas (<code>.xlsm</code>) que Microsoft Excel bloquea automáticamente por políticas de seguridad, o presentan tres fallos sistemáticos de calificación que invalidan el diagnóstico ante una revisión técnica: invertir mal los ítems 18–33 de la Guía II, asignar puntaje a los bloques de clientes o jefatura cuando el trabajador contestó "No", o aplicar intervalos cerrados en lugar de los intervalos semiabiertos <strong>[a, b)</strong> fijados en las Tablas 2, 3, 5 y 6 del Diario Oficial de la Federación.</p>
-    <p class="prose">Las plantillas descargables de BIVEC Open Lab están construidas exclusivamente con fórmulas estándar de Excel (<code>IF</code> y <code>SUM</code>). Cada fila indica explícitamente si el reactivo pertenece a la escala directa (Siempre = 0, Nunca = 4) o inversa (Siempre = 4, Nunca = 0) y recalcula el puntaje <code>C_final</code> en tiempo real. Si además necesitas evaluar a más de 15 trabajadores sin capturar hojas manualmente ni arriesgar errores de transcripción, el <a href="/app/?view=grupos&inst=nom035&mode=register" style="color:var(--brand);font-weight:700;text-decoration:underline;">aplicador grupal anónimo</a> consolida los resultados y exporta automáticamente la <strong>Carpeta de Inspección STPS (.zip)</strong>.</p>
+    <p class="prose">Las plantillas descargables de BIVEC Open Lab están construidas exclusivamente con fórmulas estándar de Excel (<code>IF</code> y <code>SUM</code>). Cada fila indica explícitamente si el reactivo pertenece a la escala directa (Siempre = 0, Nunca = 4) o inversa (Siempre = 4, Nunca = 0) y recalcula el puntaje <code>C_final</code> en tiempo real. Si además necesitas evaluar a más de 15 trabajadores sin capturar hojas manualmente ni arriesgar errores de transcripción, el <a href="/app/?view=grupos&amp;inst=nom035&amp;mode=register" style="color:var(--brand);font-weight:700;text-decoration:underline;" rel="nofollow">aplicador grupal anónimo</a> consolida los resultados y exporta automáticamente la <strong>Carpeta de Inspección STPS (.zip)</strong>.</p>
 
     <h2>Qué archivo necesitas según el tamaño de tu centro de trabajo</h2>
     <div class="tbl-wrap">
@@ -259,21 +327,66 @@
   </main>
 
 <!-- BIVEC:FOOTER:START -->
-  <footer class="bvc-ftr">
+<footer class="bvc-ftr">
   <div class="bvc-ftr-in">
     <div class="bvc-ftr-grid">
-      <div class="bvc-ftr-about"><a class="bvc-brand" href="/"><span class="bvc-brand-p">BIVEC <span class="bvc-brand-a">Open Lab</span></span></a><p>Proyecto independiente de psicometría abierta y gratuita en español, basado en instrumentos de dominio público y revisión por pares internacional.</p><a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a></div>
-      <div class="bvc-ftr-col"><p class="bvc-ftr-h">Tests validados</p><a href="/evaluacion/">Catálogo de 6 instrumentos</a><a href="/big-five/">Big Five (IPIP-NEO-120)</a><a href="/phq-gad/">PHQ-9 y GAD-7</a><a href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a><a href="/burnout-laboral/">Burnout Laboral (CBI-19)</a><a href="/nom-035/">NOM-035 México (STPS)</a><a href="/riesgo-psicosocial-ecuador/">Riesgo Psicosocial Ecuador (MDT-58)</a></div>
-      <div class="bvc-ftr-col"><p class="bvc-ftr-h">Tesis y herramientas</p><a href="/tesis/">Guía y matriz para tesis</a><a href="/herramientas/">17 calculadoras APA 7</a><a href="/instituciones/#planes">Planes y capacidades</a><a href="/colaborar/">Auditar mi Excel</a><a href="/app/" rel="nofollow">Mi cuenta</a></div>
-      <div class="bvc-ftr-col"><p class="bvc-ftr-h">Proyecto y ética</p><a href="/nosotros/">Acerca del proyecto</a><a href="/impacto/">Transparencia y estado</a><a href="/privacidad/">Privacidad y anonimato</a><a href="/terminos/">Términos y reembolsos</a><a href="/v/">Verificar constancia (QR)</a></div>
-      <div class="bvc-ftr-col"><p class="bvc-ftr-h">Desarrolladores e IA</p><a href="/developers/">Portal API, MCP y PyPI</a><a href="/en/datasets/">Datasets abiertos (EN)</a><a href="/llms.txt">Índice técnico (llms.txt)</a><a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer">GitHub (código MIT) ↗</a><a href="https://huggingface.co/bivec-open-lab" target="_blank" rel="noopener noreferrer">Hugging Face / Zenodo ↗</a></div>
+      <div class="bvc-ftr-about">
+        <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio">
+          <span class="bvc-brand-p">BIVEC
+          <span class="bvc-brand-a">Open Lab</span></span></a>
+        <p>Proyecto independiente de psicometría abierta y gratuita en español, basado en instrumentos de dominio público y normativa oficial vigente.</p>
+        <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Tests e instrumentos</p>
+        <a href="/evaluacion/">Catálogo de instrumentos gratis</a>
+        <a href="/big-five/">Big Five (IPIP-NEO-120)</a>
+        <a href="/phq-gad/">PHQ-9 y GAD-7</a>
+        <a href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
+        <a href="/burnout-laboral/">Burnout Laboral (CBI-19)</a>
+        <a href="/escala-rosenberg/">Autoestima de Rosenberg (RSES)</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Psicosocial LATAM</p>
+        <a href="/nom-035/">NOM-035 México (STPS)</a>
+        <a href="/riesgo-psicosocial-ecuador/">Riesgo Psicosocial Ecuador (MDT-58)</a>
+        <a href="/riesgo-psicosocial-ecuador/recursos/">Recursos MDT-58 / SUT Ecuador</a>
+        <a href="/riesgo-psicosocial-colombia/">Riesgo Psicosocial Colombia (Res. 2764)</a>
+        <a href="/riesgo-psicosocial-peru/">Riesgo Psicosocial Perú (SUNAFIL)</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Tesis y calculadoras</p>
+        <a href="/tesis/">Guía y matriz para tesis</a>
+        <a href="/herramientas/">25 calculadoras APA 7 gratis</a>
+        <a href="/herramientas/conversor-tamano-efecto/">Conversor de tamaño del efecto</a>
+        <a href="/instituciones/#planes">Planes y capacidades</a>
+        <a href="/colaborar/">Auditar mi Excel</a>
+        <a href="/app/" rel="nofollow">Mi cuenta</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Proyecto y API</p>
+        <a href="/nosotros/">Acerca del proyecto</a>
+        <a href="/impacto/">Transparencia y estado</a>
+        <a href="/privacidad/">Privacidad y anonimato</a>
+        <a href="/terminos/">Términos y reembolsos</a>
+        <a href="/permanencia/">Preservación y DOIs</a>
+        <a href="/developers/">API, MCP y PyPI</a>
+        <a href="/en/">English Docs (EN)</a>
+      </div>
     </div>
-    <div class="bvc-ftr-bot"><span>© 2026 BIVEC Open Lab · Proyecto independiente de ciencia abierta</span><span>Anónimo por diseño · Fuentes primarias citadas · Licencias abiertas CC BY / MIT</span></div>
+    <div class="bvc-ftr-bot">
+      <span>© 2026 BIVEC Open Lab · Proyecto independiente de ciencia abierta</span>
+      <span>Anónimo por diseño · Fuentes primarias citadas · Licencias abiertas CC BY / MIT</span>
+    </div>
   </div>
 </footer>
 <!-- BIVEC:FOOTER:END -->
-  <script src="/shared/bivec-chrome.js?v=20261225v183" defer></script>
-  <script src="/shared/nom035-engine.js?v=20261225v183"></script>
+  <script src="/shared/bivec-chrome.js?v=20261225v190" defer></script>
+  <script src="/shared/nom035-engine.js?v=20261225v190"></script>
   <script>
   (function () {
     var NOM = window.BivecNOM035;

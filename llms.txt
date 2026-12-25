@@ -1,26 +1,29 @@
 # BIVEC Open Lab
 
-> Open-science psychometric infrastructure in Spanish (anonymous by design) for Latin America, Spain, and U.S. Hispanics. Four validated open-access tests with permanent DOIs, 17 APA 7 thesis calculators (Word .docx export), open Croissant 1.0 norm tables, deterministic REST API v1, HL7 FHIR R4 / LOINC mappings, and Remote MCP server.
+> Open-science psychometric infrastructure in Spanish (anonymous by design, 0-PII) for Latin America, Spain, and U.S. Hispanics. Five universal open-access instruments, 4 LATAM occupational psychosocial suites (Mexico NOM-035, Ecuador MDT-58, Colombia Res. 2764/2022, Peru SUNAFIL), 25 APA 7 thesis calculators (Word .docx export), open Croissant 1.0 norm tables, deterministic REST API v1, HL7 FHIR R4 / LOINC mappings, and Remote MCP server (14 tools).
 
 Maintainer: Jaime Alexander Imbaquingo Castro (ORCID: https://orcid.org/0009-0001-3526-946X)
 Canonical Portal: https://somosbivec.com/
-Deterministic API & Remote MCP: https://api.somosbivec.com/ (MCP endpoint: https://api.somosbivec.com/mcp · OpenAPI 3.1: https://api.somosbivec.com/openapi.json)
+Deterministic API & Remote MCP: https://api.somosbivec.com/ (MCP endpoint: https://api.somosbivec.com/mcp · 14 tools · OpenAPI 3.1: https://api.somosbivec.com/openapi.json)
 
-## 4 Validated Open-Access Instruments (with Permanent DOIs)
+## 5 Universal Open-Access Instruments
 
-- [Big Five Personality BF-ES (IPIP-NEO-120, 30 facets, N = 2,518)](https://somosbivec.com/big-five/): Free online test at https://somosbivec.com/test-big-five-es/ · Manual & scripts at https://somosbivec.com/test-big-five-es/recursos · DOI: https://doi.org/10.5281/zenodo.25072172
-- [Depression & Anxiety PHQ-9, PHQ-8, GAD-7 & PHQ-ADS (N = 275,908)](https://somosbivec.com/phq-gad/): Free online screening at https://somosbivec.com/test-phq-gad-es/ · Manual, norms CSV & scripts at https://somosbivec.com/test-phq-gad-es/recursos · DOI: https://doi.org/10.6084/m9.figshare.35444722
+- [Big Five Personality BF-ES (IPIP-NEO-120, 30 facets, N = 2,518)](https://somosbivec.com/big-five/): Free online test at https://somosbivec.com/test-big-five-es/ · Manual, HR Word model & scripts at https://somosbivec.com/test-big-five-es/recursos · DOI: https://doi.org/10.5281/zenodo.25072172
+- [Depression & Anxiety PHQ-9, PHQ-8, GAD-7 & PHQ-ADS (N = 275,908)](https://somosbivec.com/phq-gad/): Free online screening at https://somosbivec.com/test-phq-gad-es/ · Manual, clinical Word model, norms CSV & scripts at https://somosbivec.com/test-phq-gad-es/recursos · DOI: https://doi.org/10.6084/m9.figshare.35444722
 - [Vocational Interest Holland RIASEC (O*NET Mini-IP 30 items + Big Five)](https://somosbivec.com/orientacion-vocacional/): Free online test at https://somosbivec.com/test-orientacion-vocacional/ · 6 official salary markets (MX, ES, PE, CO, EC, CL) + 22-jurisdiction CINE-F crosswalk · DOI: https://doi.org/10.6084/m9.figshare.35481298
 - [Occupational Burnout CBI-19 Spanish + REGEMA v1.5 Meta-Analysis (22 reports)](https://somosbivec.com/burnout-laboral/): Free online test at https://somosbivec.com/test-burnout-cbi/ · REGEMA PRISMA hub at https://somosbivec.com/burnout-laboral/meta-analisis-regema/ · DOI: https://doi.org/10.6084/m9.figshare.35481310
+- [Rosenberg Self-Esteem Scale RSES-10 Spanish](https://somosbivec.com/escala-rosenberg/): Free 10-item local scorer (reverse items 3, 5, 8, 9, 10; 10–40 cutoffs), Word APA 7 output, and downloadable SPSS syntax (.sps).
 
-## 2 Official Occupational Psychosocial Risk Suites (Public-Domain Regulatory Instruments, 0-PII)
+## 4 LATAM Occupational Psychosocial Risk Suites (0-PII Regulatory Compliance)
 
-- [Mexico NOM-035-STPS-2018 Official Suite (Guides I, II, III + 20/25 Dimensions + Numeral 7.7 Master Word)](https://somosbivec.com/nom-035/): Free online runner at https://somosbivec.com/test-nom-035/ · Static Excel without macros, A4 PDF booklets & 60-worker Word sample at https://somosbivec.com/nom-035/recursos/ · Spokes: [Equation 1 Sample Calculator & PEC](https://somosbivec.com/nom-035/calculadora-muestra/), [Numeral 7.7 Report Anatomy (a-h)](https://somosbivec.com/nom-035/informe-resultados-numeral-7-7/), [Guide I ATS (20 Verbatim DOF Items)](https://somosbivec.com/nom-035/guia-1-ats/), [Policy Guide IV & Complaint Box](https://somosbivec.com/nom-035/politica-buzon/).
-- [Ecuador MDT-58 Psychosocial Risk Suite 2026 (Decreto 255, MDT-2024-196 SUT, MDT-2025-102/186, MSP 00004-2026 SISAT, LOPDP)](https://somosbivec.com/riesgo-psicosocial-ecuador/): Free online 58-item runner at https://somosbivec.com/test-riesgo-psicosocial-ecuador/ · Static Excel without macros, A4 PDF booklet & 60-worker Master SUT Word sample at https://somosbivec.com/riesgo-psicosocial-ecuador/recursos/ · Spokes: [SUT Registration & Indicators Calculator](https://somosbivec.com/riesgo-psicosocial-ecuador/registro-sut-indicadores/), [PEDVAL Harassment Protocol (1-9 Microenterprises)](https://somosbivec.com/riesgo-psicosocial-ecuador/protocolo-acoso-laboral-mdt-2025-102-186/), [SISAT Regulation (AM MSP 00004-2026)](https://somosbivec.com/riesgo-psicosocial-ecuador/reglamento-sisat-00004-2026/).
+- [Mexico NOM-035-STPS-2018 Official Suite (Guides I, II, III + Equation 1 + Numeral 7.7 Word)](https://somosbivec.com/nom-035/): Free online runner at https://somosbivec.com/test-nom-035/ · Static Excel without macros, A4 PDF booklets & 60-worker Word sample at https://somosbivec.com/nom-035/recursos/ · Spokes: [Equation 1 Sample Calculator & PEC](https://somosbivec.com/nom-035/calculadora-muestra/), [Numeral 7.7 Report Anatomy & Template](https://somosbivec.com/nom-035/informe-resultados-numeral-7-7/), [Guide I ATS](https://somosbivec.com/nom-035/guia-1-ats/), [Policy Guide IV](https://somosbivec.com/nom-035/politica-buzon/).
+- [Ecuador MDT-58 Psychosocial Risk Suite 2026 (D.E. 255, MDT-2024-196 SUT, MDT-2025-102/186, MSP 00004-2026 SISAT, LOPDP)](https://somosbivec.com/riesgo-psicosocial-ecuador/): Free online 58-item runner at https://somosbivec.com/test-riesgo-psicosocial-ecuador/ · Static Excel, PDF booklet & 60-worker SUT Word sample at https://somosbivec.com/riesgo-psicosocial-ecuador/recursos/ · Spokes: [SUT Indicators Calculator](https://somosbivec.com/riesgo-psicosocial-ecuador/registro-sut-indicadores/), [PEDVAL Protocol](https://somosbivec.com/riesgo-psicosocial-ecuador/protocolo-acoso-laboral-mdt-2025-102-186/), [SISAT 00004-2026 Calculator](https://somosbivec.com/riesgo-psicosocial-ecuador/reglamento-sisat-00004-2026/).
+- [Colombia Psychosocial Risk Technical Suite (Resolución 2764 de 2022 · Res. 2646/2008 · Ley 1581)](https://somosbivec.com/riesgo-psicosocial-colombia/): Official 0–100 raw-to-transformed norm calculator (Forma A/B, Extralaboral), annual vs. biennial periodicity verifier, and editable PVE Word draft (explicitly respecting Colombian legal reserve for Licensed SST Psychologists).
+- [Peru Psychosocial Risk Technical Suite (SUNAFIL · Ley 29783 · R.M. 375-2008-TR · R.M. 050-2013-TR)](https://somosbivec.com/riesgo-psicosocial-peru/): Interactive Psychosocial IPERC Matrix generator (Method 2), Annual CSST Prevention Plan Word export, CENSOPAS-COPSOQ reference, and CBI-19 pulse integration.
 
-## 17 Free APA 7 Thesis Calculators (Browser-Only, Word .docx Export)
+## 25 Free APA 7 Thesis & Psychometric Calculators (Browser-Only, Word .docx Export)
 
-- [All 17 Statistical & Psychometric Calculators](https://somosbivec.com/herramientas/): Cronbach's Alpha & McDonald's Omega, KR-20/KR-21, AVE & Composite Reliability (CR), Aiken's V (95% CI), Lawshe CVR / Tristán, Cohen/Fleiss Kappa, Spearman & Pearson, Mann-Whitney U & Welch t, Chi-Square & Cramér's V, Wilcoxon & Kruskal-Wallis, Cohen's d / Hedges' g, Effect Size Converter, Cochran Sample Size, Shapiro-Wilk & K-S Normality, Percentile/T/Stanine Norms Generator, Informed Consent (22 jurisdictions), and Reliable Change Index (RCI / Jacobson-Truax).
+- [All 25 Statistical & Psychometric Calculators](https://somosbivec.com/herramientas/): Cronbach's Alpha & McDonald's Omega, KR-20/KR-21, AVE & Composite Reliability (CR), KMO & Bartlett's Sphericity (EFA), Aiken's V (95% CI + Excel template), Lawshe CVR / Tristán, Cohen/Fleiss Kappa (exact Fleiss 1969 SE), Spearman & Pearson, Student's t (Independent/Welch/Paired), Mann-Whitney U, Wilcoxon Signed-Rank, Kruskal-Wallis + Dunn, One-Way ANOVA + Welch + Tukey-Kramer HSD, Simple Linear Regression (OLS + SVG), Chi-Square Independence (Haberman residuals) & Goodness-of-Fit + Fisher 2x2, Descriptives + APA 7 Correlation Matrix (2-table Word export), Statistical Power & A Priori N (G*Power 3.1 parity), Cohen's d / Hedges' g, Effect Size Converter, Cochran Sample Size, Shapiro-Wilk & K-S Normality, Percentile/T/Stanine Norms Generator, Informed Consent (22 jurisdictions), Hypothesis Testing Selector, and Reliable Change Index (RCI / Jacobson-Truax).
 
 ## Open Datasets, Verification & Machine-Readable Endpoints
 
@@ -30,13 +33,14 @@ Deterministic API & Remote MCP: https://api.somosbivec.com/ (MCP endpoint: https
 - [Cryptographic Verification (ES256 + OpenTimestamps)](https://somosbivec.com/v/)
 - [Thesis & DSpace Open-Access Hub](https://somosbivec.com/tesis/)
 - [Machine-Readable Catalog (`instruments.json`)](https://somosbivec.com/instruments.json)
+- [AI Resource Discovery (`/.well-known/ai-catalog.json`)](https://somosbivec.com/.well-known/ai-catalog.json)
+- [A2A Agent Card (`/.well-known/agent-card.json`)](https://somosbivec.com/.well-known/agent-card.json)
 - [Extended Reference (`llms-full.txt`)](https://somosbivec.com/llms-full.txt)
 
 ## Developer, Python SDK & MCP Endpoints
 - Developers Hub (ES): https://somosbivec.com/developers/
 - Python SDK (PyPI, MIT, 0 deps): https://pypi.org/project/bivec-psychometrics/
 - Official MCP Registry: io.github.bivecglobal/bivec-psychometrics
-- Remote MCP Streamable HTTP: https://api.somosbivec.com/mcp
+- Remote MCP Streamable HTTP (14 tools: incl. `score_nom035_mx`, `score_mdt58_ec`, `calc_psychometric_stats_es`): https://api.somosbivec.com/mcp
 - OpenAPI 3.1 Spec: https://api.somosbivec.com/openapi.json
 - GitHub Organization: https://github.com/bivecglobal
-- Hugging Face Datasets: https://huggingface.co/datasets/bivec-open-lab/open-norms-es & https://huggingface.co/datasets/bivec-open-lab/bivec-clinical-safety-eval-es

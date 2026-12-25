@@ -156,10 +156,11 @@
 </script>
   <!-- BIVEC:CHROME:START -->
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
-  <link rel="stylesheet" href="/shared/inter.css?v=20261225v183" />
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261225v183" />
-  <script src="/shared/bivec-chrome.js?v=20261225v183" defer></script>
-<script src="/shared/bivec-docx-apa7.js?v=20261225v183" defer></script>
+  <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
+  <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261225v190" />
+  <script src="/shared/bivec-chrome.js?v=20261225v190" defer></script>
+<script src="/shared/bivec-docx-apa7.js?v=20261225v190" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--muted-2:#64748B;--brand:#142B47;--brand-hover:#0F2138;--brand-soft:#EEF3F9;--ok:#0F766E;--ok-soft:#ECFDF5;--warn:#92400E;--warn-soft:#FFFBEB;--err:#991B1B;--err-soft:#FEF2F2;--line:#E2E8F0;--line-strong:#CBD5E1;--font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -249,8 +250,10 @@
     .bvc-br-foot a{color:#0F766E;font-weight:600;text-decoration:underline;text-underline-offset:2px;}
 
   </style>
+  <meta property="og:locale" content="es_ES" />
 </head>
 <body data-bvc-tool="1">
+<a class="bvc-skip-link" href="#main-content">Saltar al contenido principal</a>
 <!-- BIVEC:HEADER:START -->
 <header id="siteHeader" class="bvc-hdr">
   <div class="bvc-hdr-in">
@@ -262,7 +265,7 @@
       <div class="bvc-nav-item" data-dd="tests">
         <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTests">Tests <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
         <div id="bvcDdTests" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Tests validados">
-          <a class="bvc-dd-a" href="/evaluacion/"><strong>Ver los 6 instrumentos gratis</strong><span>Comparativa, modalidades y manuales</span></a>
+          <a class="bvc-dd-a" href="/evaluacion/"><strong>Ver los 7 instrumentos gratis</strong><span>Comparativa, modalidades y manuales</span></a>
           <a class="bvc-dd-a" href="/big-five/"><strong>Big Five (Personalidad)</strong><span>120 preguntas · 30 facetas · IPIP-NEO-120</span></a>
           <a class="bvc-dd-a" href="/phq-gad/"><strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong><span>Tamizaje clínico · 16 preguntas · baremos</span></a>
           <a class="bvc-dd-a" href="/orientacion-vocacional/"><strong>Orientación Vocacional (Holland)</strong><span>30 actividades · carreras y salarios</span></a>
@@ -280,7 +283,7 @@
           <a class="bvc-dd-a" href="/herramientas/correlacion-spearman-apa7/"><strong>Correlación Spearman y Pearson</strong><span>Tabla APA 7 lista para tesis</span></a>
           <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk y K-S)</strong><span>Decide prueba paramétrica o no paramétrica</span></a>
           <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado (22 países)</strong><span>Plantilla editable en Word (.docx)</span></a>
-          <a class="bvc-dd-a" href="/herramientas/" style="border-top:1px solid #E2E8F0;margin-top:0.25rem;padding-top:0.55rem;"><strong>Ver las 17 calculadoras gratis →</strong><span>Muestra, KR-20, Mann-Whitney, Chi², baremos y RCI</span></a>
+          <a class="bvc-dd-a" href="/herramientas/" style="border-top:1px solid #E2E8F0;margin-top:0.25rem;padding-top:0.55rem;"><strong>Ver las 25 calculadoras gratis →</strong><span>Muestra, KR-20, Mann-Whitney, Chi², baremos y RCI</span></a>
         </div>
       </div>
 
@@ -312,7 +315,7 @@
 </div>
 <div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
 <!-- BIVEC:HEADER:END -->
-<main>
+<main id="main-content">
   <nav class="crumb" aria-label="Ruta de navegación">
     <a href="/">Inicio</a> <span>/</span> <a href="/herramientas/">Herramientas</a> <span>/</span> <span>Chi-Cuadrado (APA 7)</span>
   </nav>
@@ -324,9 +327,13 @@
   
   <div class="grid-2">
     <section class="card" aria-label="Entrada Chi-cuadrado">
-      <h2>1. Pega tu tabla de conteos o 2 columnas de categorías</h2>
+      <h2>1. Elige tipo de prueba y pega tus datos desde Excel</h2>
+      <div class="mode-pills" role="tablist" aria-label="Modalidad Chi-cuadrado">
+        <button type="button" class="mpill active" id="tabInd" role="tab" aria-selected="true" onclick="setChiMode('ind')">Independencia (Tabla R × C)</button>
+        <button type="button" class="mpill" id="tabGof" role="tab" aria-selected="false" onclick="setChiMode('gof')">Bondad de ajuste (1 variable)</button>
+      </div>
       <div class="mini-guide">Puedes pegar una tabla resumida de frecuencias (ej. 3×2) o directamente 2 columnas crudas de categorías desde Excel: el sistema construye la tabla cruzada solo.</div>
-      <textarea id="inData" oninput="runCalc()" spellcheck="false" placeholder="Nivel_Burnout   Rotacion_Si   Rotacion_No&#10;Bajo            4             36&#10;Medio           14            28&#10;Alto            26            12"></textarea>
+      <textarea id="inData" oninput="runCalc()" spellcheck="false" placeholder="Nivel_Burnout   Rotacion_Si   Rotacion_No&#10;Bajo            4             36&#10;Medio           14            28&#10;Alto            26            12" aria-label="Nivel_Burnout   Rotacion_Si   Rotacion_No&#10;Bajo            4             36&#10;Medio           14            28&#10;Alto            26            12"></textarea>
       <div class="btn-row">
         <button type="button" class="btn" onclick="pasteBox()">Pegar desde Excel</button>
         <button type="button" class="btn btn-soft" onclick="loadExample()">Ejemplo 3×2 (Burnout × Rotación)</button>
@@ -349,6 +356,7 @@
         </div>
         <div id="verdict" class="verdict" role="status"></div>
         <div class="tbl-wrap"><table><thead><tr><th>Estadístico</th><th>Valor</th><th>gl</th><th>Sig. (p) / Criterio</th></tr></thead><tbody id="resBody"></tbody></table></div>
+        <div id="residWrap" style="display:none;margin-bottom:.9rem;"><h3 style="font-size:.88rem;margin:0 0 .4rem;color:var(--brand);">Residuos tipificados corregidos de Haberman (|z| &gt; 1,96 destaca celdas significativas)</h3><div class="tbl-wrap"><table id="residTbl"></table></div></div>
         <div id="apaOut" class="apa-box"></div>
         <div class="btn-row">
           <button type="button" class="btn" onclick="dlDocx()">Descargar en Word (.docx) ↓</button>
@@ -394,6 +402,13 @@
     </div>
   </article>
 
+  
+  <section class="info-sec" aria-label="Ejemplo de tabla Chi-cuadrado y residuos corregidos">
+    <h2>Ejemplo de tabla APA 7: Independencia, Residuos de Haberman y Bondad de Ajuste</h2>
+    <p>Además del estadístico χ², grados de libertad, valor p, V de Cramér y Prueba Exacta de Fisher (2×2), esta calculadora reporta los <strong>residuos tipificados corregidos de Haberman (z_aj)</strong> para saber exactamente qué celdas explican una asociación significativa (|z_aj| &gt; 1,96), y permite alternar a <strong>Chi-cuadrado de Bondad de Ajuste</strong> (frecuencias observadas frente a esperadas equiprobables o personalizadas).</p>
+    <div class="tbl-wrap"><table><thead><tr><th>Nivel de Burnout</th><th>Rotación Sí (z_aj)</th><th>Rotación No (z_aj)</th><th>Total</th><th>χ² (gl)</th><th>p</th><th>V de Cramér</th></tr></thead><tbody><tr><td><strong>Bajo</strong></td><td>4 (-4,68*)</td><td>36 (+4,68*)</td><td>40</td><td rowspan="3">29,12 (2)</td><td rowspan="3">&lt; 0,001</td><td rowspan="3">0,493</td></tr><tr><td><strong>Medio</strong></td><td>14 (-0,54)</td><td>28 (+0,54)</td><td>42</td></tr><tr><td><strong>Alto</strong></td><td>26 (+5,23*)</td><td>12 (-5,23*)</td><td>38</td></tr></tbody></table></div>
+    <p style="font-size:.82rem;color:var(--muted);"><em>Nota.</em> * |z_aj| &gt; 1,96 indica una diferencia estadísticamente significativa respecto a la frecuencia esperada bajo independencia (α = 0,05).</p>
+  </section>
   <section class="bvc-calc-bridge" aria-label="Tests validados y suite gratuita de BIVEC Open Lab">
     <h2>¿Necesitas recolectar tus datos con un test validado y gratis (0 PII)?</h2>
     <p class="bvc-br-sub">Aplica cualquiera de nuestros 6 instrumentos abiertos en español en 1 clic (4 escalas hasta 200 casos y suites MX/EC) y descarga tu base lista para analizar en estas calculadoras:</p>
@@ -416,10 +431,11 @@
       </a>
     </div>
     <div class="bvc-br-foot">
-      <span>¿Trabajas en tesis, consultorio o colegio? <a href="/app/" rel="nofollow">Crea tu enlace grupal gratis (Mi cuenta)</a> · <a href="/tesis/">Ver Matriz APA 7 para tesis</a> · <a href="/herramientas/">Ver las 17 calculadoras</a></span>
+      <span>¿Trabajas en tesis, consultorio o colegio? <a href="/app/" rel="nofollow">Crea tu enlace grupal gratis (Mi cuenta)</a> · <a href="/tesis/">Ver Matriz APA 7 para tesis</a> · <a href="/herramientas/">Ver las 25 calculadoras</a></span>
     </div>
   </section>
 
+<div class="bvc-fresh-meta" style="margin-top:1.25rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Autoría técnica: <a href="/nosotros/" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Última revisión: <time datetime="2026-12-25">25 dic 2026</time></span><span>Cálculo 100 % local (0 PII) · Paridad verificada con R y SciPy</span></div>
 </main>
 <!-- BIVEC:FOOTER:START -->
 <footer class="bvc-ftr">
@@ -429,44 +445,48 @@
         <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio">
           <span class="bvc-brand-p">BIVEC
           <span class="bvc-brand-a">Open Lab</span></span></a>
-        <p>Proyecto independiente de psicometría abierta y gratuita en español, basado en instrumentos de dominio público y revisión por pares internacional.</p>
+        <p>Proyecto independiente de psicometría abierta y gratuita en español, basado en instrumentos de dominio público y normativa oficial vigente.</p>
         <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
       </div>
 
       <div class="bvc-ftr-col">
-        <p class="bvc-ftr-h">Tests validados</p>
-        <a href="/evaluacion/">Catálogo de 6 instrumentos</a>
+        <p class="bvc-ftr-h">Tests e instrumentos</p>
+        <a href="/evaluacion/">Catálogo de instrumentos gratis</a>
         <a href="/big-five/">Big Five (IPIP-NEO-120)</a>
         <a href="/phq-gad/">PHQ-9 y GAD-7</a>
         <a href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
         <a href="/burnout-laboral/">Burnout Laboral (CBI-19)</a>
+        <a href="/escala-rosenberg/">Autoestima de Rosenberg (RSES)</a>
       </div>
 
       <div class="bvc-ftr-col">
-        <p class="bvc-ftr-h">Tesis y herramientas</p>
+        <p class="bvc-ftr-h">Psicosocial LATAM</p>
+        <a href="/nom-035/">NOM-035 México (STPS)</a>
+        <a href="/riesgo-psicosocial-ecuador/">Riesgo Psicosocial Ecuador (MDT-58)</a>
+        <a href="/riesgo-psicosocial-ecuador/recursos/">Recursos MDT-58 / SUT Ecuador</a>
+        <a href="/riesgo-psicosocial-colombia/">Riesgo Psicosocial Colombia (Res. 2764)</a>
+        <a href="/riesgo-psicosocial-peru/">Riesgo Psicosocial Perú (SUNAFIL)</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Tesis y calculadoras</p>
         <a href="/tesis/">Guía y matriz para tesis</a>
-        <a href="/herramientas/">17 calculadoras APA 7</a>
+        <a href="/herramientas/">25 calculadoras APA 7 gratis</a>
+        <a href="/herramientas/conversor-tamano-efecto/">Conversor de tamaño del efecto</a>
         <a href="/instituciones/#planes">Planes y capacidades</a>
         <a href="/colaborar/">Auditar mi Excel</a>
         <a href="/app/" rel="nofollow">Mi cuenta</a>
       </div>
 
       <div class="bvc-ftr-col">
-        <p class="bvc-ftr-h">Proyecto y ética</p>
+        <p class="bvc-ftr-h">Proyecto y API</p>
         <a href="/nosotros/">Acerca del proyecto</a>
         <a href="/impacto/">Transparencia y estado</a>
         <a href="/privacidad/">Privacidad y anonimato</a>
         <a href="/terminos/">Términos y reembolsos</a>
-        <a href="/v/">Verificar constancia (QR)</a>
-      </div>
-
-      <div class="bvc-ftr-col">
-        <p class="bvc-ftr-h">Desarrolladores e IA</p>
-        <a href="/developers/">Portal API, MCP y PyPI</a>
-        <a href="/en/datasets/">Datasets abiertos (EN)</a>
-        <a href="/llms.txt">Índice técnico (llms.txt)</a>
-        <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer">GitHub (código MIT) ↗</a>
-        <a href="https://huggingface.co/bivec-open-lab" target="_blank" rel="noopener noreferrer">Hugging Face / Zenodo ↗</a>
+        <a href="/permanencia/">Preservación y DOIs</a>
+        <a href="/developers/">API, MCP y PyPI</a>
+        <a href="/en/">English Docs (EN)</a>
       </div>
     </div>
     <div class="bvc-ftr-bot">
@@ -476,15 +496,26 @@
   </div>
 </footer>
 <!-- BIVEC:FOOTER:END -->
-<script src="/shared/bivec-stats-core.js?v=20261225v183"></script>
+<script src="/shared/bivec-stats-core.js?v=20261225v190"></script>
 <script>
 (function(){
-  var S = window.BivecStatsCore, LAST = null;
+  var S = window.BivecStatsCore, MODE = "ind", LAST = null;
   var SAMPLE32 = "Nivel_Burnout\tRotacion_Si\tRotacion_No\nBajo\t4\t36\nMedio\t14\t28\nAlto\t26\t12";
   var SAMPLE22 = "Turno\tBurnout_Alto\tBurnout_Bajo\nNocturno\t14\t6\nDiurno\t4\t16";
+  var SAMPLE_GOF = "Categoria\tObservado\tEsperado_Prop\nManana\t35\t0.25\nTarde\t22\t0.25\nNoche\t18\t0.25\nMixto\t25\t0.25";
   function msg(t){ var e=document.getElementById("stMsg"); if(!e)return; e.textContent=t; setTimeout(function(){e.textContent="";},2400); }
-  window.loadExample = function(){ document.getElementById("inData").value = SAMPLE32; window.runCalc(); };
-  window.loadExample22 = function(){ document.getElementById("inData").value = SAMPLE22; window.runCalc(); };
+  window.setChiMode = function(m){
+    MODE = m;
+    var bi = document.getElementById("tabInd"), bg = document.getElementById("tabGof");
+    if (bi) { bi.classList.toggle("active", m === "ind"); bi.setAttribute("aria-selected", m === "ind" ? "true" : "false"); }
+    if (bg) { bg.classList.toggle("active", m === "gof"); bg.setAttribute("aria-selected", m === "gof" ? "true" : "false"); }
+    var ta = document.getElementById("inData");
+    if (m === "gof" && (!ta.value.trim() || ta.value.trim() === SAMPLE32 || ta.value.trim() === SAMPLE22)) ta.value = SAMPLE_GOF;
+    else if (m === "ind" && ta.value.trim() === SAMPLE_GOF) ta.value = SAMPLE32;
+    window.runCalc();
+  };
+  window.loadExample = function(){ document.getElementById("inData").value = MODE === "gof" ? SAMPLE_GOF : SAMPLE32; window.runCalc(); };
+  window.loadExample22 = function(){ MODE = "ind"; window.setChiMode("ind"); document.getElementById("inData").value = SAMPLE22; window.runCalc(); };
   window.clearBox = function(){ document.getElementById("inData").value = ""; window.runCalc(); };
   window.pasteBox = function(){
     var el = document.getElementById("inData");
@@ -496,13 +527,55 @@
     var raw = (document.getElementById("inData").value||"").trim();
     document.getElementById("emptyReady").style.display = raw ? "none" : "block";
     document.getElementById("resWrap").style.display = raw ? "block" : "none";
-    if (!raw) { LAST = null; return; }
-    var parsed = S.parseTable(raw), mat = [];
-    parsed.rows.forEach(function(r){
-      var hasLbl = !/^\d+$/.test(r[0]);
+    var rWrap = document.getElementById("residWrap");
+    if (!raw) { LAST = null; if (rWrap) rWrap.style.display = "none"; return; }
+    var parsed = S.parseTable(raw);
+    if (MODE === "gof") {
+      var labels = [], obs = [], expP = [];
+      parsed.rows.forEach(function(r, idx){
+        var hasLbl = !Number.isFinite(S.parseLocalizedNum(r[0]));
+        var lbl = hasLbl ? r[0] : ("Cat. " + (idx + 1));
+        var oVal = S.parseLocalizedNum(hasLbl ? r[1] : r[0]);
+        var eVal = S.parseLocalizedNum(hasLbl ? r[2] : r[1]);
+        if (Number.isFinite(oVal) && oVal >= 0) {
+          labels.push(lbl); obs.push(oVal);
+          if (Number.isFinite(eVal) && eVal > 0) expP.push(eVal);
+        }
+      });
+      var resG = S.calcChiSquareGof(obs, expP.length === obs.length ? expP : null, labels);
+      if (resG.error) {
+        document.getElementById("k1").textContent="--"; document.getElementById("k2").textContent="--"; document.getElementById("k3").textContent="--";
+        var vg0 = document.getElementById("verdict"); vg0.className = "verdict v-warn"; vg0.textContent = resG.error;
+        document.getElementById("resBody").innerHTML = ""; if (rWrap) rWrap.style.display = "none"; document.getElementById("apaOut").textContent = ""; LAST = null; return;
+      }
+      var sigG = resG.p < 0.05;
+      document.getElementById("k1").textContent = S.fmt(resG.chi2, 3);
+      document.getElementById("k2").textContent = S.fmtP(resG.p);
+      document.getElementById("k3").textContent = "w = " + S.fmt(resG.cohenW, 3);
+      var vg = document.getElementById("verdict");
+      vg.className = "verdict " + (sigG ? "v-ok" : "v-warn");
+      vg.innerHTML = sigG
+        ? "<strong>Desviación significativa respecto a lo esperado (p &lt; 0,05):</strong> χ²(" + resG.df + ", N = " + resG.N + ") = " + S.fmt(resG.chi2, 3) + ", w de Cohen = " + S.fmt(resG.cohenW, 3) + "."
+        : "<strong>Buen ajuste a la distribución esperada (p ≥ 0,05):</strong> Las frecuencias observadas no difieren significativamente de las esperadas.";
+      var rowsG = resG.rows.map(function(x){ return [x.label, String(x.obs), S.fmt(x.exp, 2), S.fmt(x.adjResid, 2) + (Math.abs(x.adjResid) > 1.96 ? " *" : "")]; });
+      document.getElementById("resBody").innerHTML = rowsG.map(function(r){ return "<tr><td><strong>"+S.escH(r[0])+"</strong></td><td>"+S.escH(r[1])+"</td><td>"+S.escH(r[2])+"</td><td>"+S.escH(r[3])+"</td></tr>"; }).join("");
+      if (rWrap) rWrap.style.display = "none";
+      var apaG = "La prueba Chi-cuadrado de bondad de ajuste (" + resG.k + " categorías, N = " + resG.N + ") obtuvo χ²(" + resG.df + ", N = " + resG.N + ") = " + S.fmt(resG.chi2, 3) + ", p " + (resG.p < 0.001 ? "< 0,001" : "= " + S.fmt(resG.p, 3)) + ", w de Cohen = " + S.fmt(resG.cohenW, 3) + ". " + (sigG ? "Las frecuencias observadas difieren significativamente del modelo esperado." : "Las proporciones observadas se ajustan al modelo teórico esperado.") + " Calculado con BIVEC Open Lab (https://somosbivec.com/herramientas/chi-cuadrado-apa7/).";
+      document.getElementById("apaOut").textContent = apaG;
+      LAST = { filename: "BIVEC_Chi_Cuadrado_Bondad_Ajuste_APA7.docx", tableNumber: "Tabla 1", tableTitle: "Prueba Chi-cuadrado de bondad de ajuste (N = " + resG.N + ")", headers: ["Categoría", "Observado", "Esperado", "Residuo z_aj"], rows: rowsG, note: "χ²(" + resG.df + ") = " + S.fmt(resG.chi2, 3) + ", p " + (resG.p < 0.001 ? "< 0,001" : "= " + S.fmt(resG.p, 3)) + ", w de Cohen = " + S.fmt(resG.cohenW, 3) + ". * |z_aj| > 1,96.", paragraphs: [apaG], toolSlug: "chi-cuadrado-apa7" };
+      return;
+    }
+
+    var mat = [], rowLabels = [], colLabels = [];
+    parsed.rows.forEach(function(r, idx){
+      var hasLbl = !/^d+$/.test(r[0]);
       var nums = (hasLbl ? r.slice(1) : r).map(function(v){ return S.parseLocalizedNum(v); }).filter(function(v){ return Number.isFinite(v) && v >= 0; });
-      if (nums.length >= 2) mat.push(nums);
+      if (nums.length >= 2) { mat.push(nums); rowLabels.push(hasLbl ? r[0] : ("Fila " + (idx + 1))); }
     });
+    if (mat.length >= 2 && parsed.firstIsHeader) {
+      var hasLead = parsed.headers.length === mat[0].length + 1;
+      colLabels = hasLead ? parsed.headers.slice(1) : parsed.headers.slice(0, mat[0].length);
+    }
     if (mat.length < 2 && parsed.rows.length >= 4 && parsed.rows[0].length === 2) {
       var rk = [], ck = [], cnt = {};
       parsed.rows.forEach(function(r){
@@ -512,14 +585,18 @@
         if(ck.indexOf(b)===-1) ck.push(b);
         cnt[a+"|||"+b] = (cnt[a+"|||"+b]||0)+1;
       });
-      if(rk.length>=2 && ck.length>=2 && rk.length<=20 && ck.length<=20) mat = rk.map(function(a){ return ck.map(function(b){ return cnt[a+"|||"+b]||0; }); });
+      if(rk.length>=2 && ck.length>=2 && rk.length<=20 && ck.length<=20) {
+        mat = rk.map(function(a){ return ck.map(function(b){ return cnt[a+"|||"+b]||0; }); });
+        rowLabels = rk; colLabels = ck;
+      }
     }
     var res = S.calcChiSquare(mat);
     if (res.error) {
       document.getElementById("k1").textContent="--"; document.getElementById("k2").textContent="--"; document.getElementById("k3").textContent="--";
       var v0 = document.getElementById("verdict"); v0.className = "verdict v-warn"; v0.textContent = res.error;
-      document.getElementById("resBody").innerHTML = ""; document.getElementById("apaOut").textContent = ""; LAST = null; return;
+      document.getElementById("resBody").innerHTML = ""; if (rWrap) rWrap.style.display = "none"; document.getElementById("apaOut").textContent = ""; LAST = null; return;
     }
+    if (colLabels.length < res.C) colLabels = Array.from({length: res.C}, function(_, j){ return "Col " + (j + 1); });
     var sig = res.p < 0.05;
     document.getElementById("k1").textContent = S.fmt(res.chi2, 3);
     document.getElementById("k2").textContent = S.fmtP(res.p);
@@ -529,7 +606,7 @@
     v.innerHTML = (sig
       ? "<strong>Asociación estadísticamente significativa (p &lt; 0,05):</strong> Las variables están relacionadas (χ² = " + S.fmt(res.chi2, 3) + ", gl = " + res.df + ", V de Cramér = " + S.fmt(res.cramerV, 3) + ")."
       : "<strong>Variables independientes (p ≥ 0,05):</strong> No existe evidencia estadística de asociación entre las categorías.")
-      + (Number.isFinite(res.pFisher) ? " En tabla 2×2, la Prueba Exacta de Fisher arrojó p = " + S.fmtP(res.pFisher) + "." : "");
+      + (Number.isFinite(res.pFisher) ? " En tabla 2×2, la Prueba Exacta de Fisher arrojó p " + (res.pFisher < 0.001 ? "&lt; 0,001" : "= " + S.fmt(res.pFisher, 3)) + "." : "");
     var rows = [
       ["Chi-cuadrado de Pearson (χ²)", S.fmt(res.chi2, 3), String(res.df), S.fmtP(res.p)],
       ["V de Cramér (tamaño del efecto)", S.fmt(res.cramerV, 3), "--", res.cramerV >= 0.30 ? "Efecto mediano/grande" : (res.cramerV >= 0.10 ? "Efecto pequeño" : "Trivial")],
@@ -537,12 +614,39 @@
     ];
     if (Number.isFinite(res.pFisher)) rows.splice(1, 0, ["Prueba Exacta de Fisher (2×2)", "Exacta bilateral", "--", S.fmtP(res.pFisher)]);
     document.getElementById("resBody").innerHTML = rows.map(function(r){ return "<tr><td><strong>"+S.escH(r[0])+"</strong></td>"+r.slice(1).map(function(c){return "<td>"+S.escH(c)+"</td>";}).join("")+"</tr>"; }).join("");
+
+    // Render Haberman adjusted residuals table
+    var residRows = [];
+    if (rWrap && res.adjResiduals) {
+      rWrap.style.display = "block";
+      var rt = document.getElementById("residTbl");
+      var th = "<thead><tr><th>Categoría</th>" + colLabels.map(function(c){ return "<th>" + S.escH(c) + "</th>"; }).join("") + "</tr></thead>";
+      var tb = "<tbody>" + res.adjResiduals.map(function(rr, ri){
+        var rLbl = rowLabels[ri] || ("Fila " + (ri + 1));
+        var cells = rr.map(function(zv, ci){
+          var big = Math.abs(zv) > 1.96;
+          var txt = mat[ri][ci] + " (z = " + (zv >= 0 ? "+" : "") + S.fmt(zv, 2) + (big ? "*" : "") + ")";
+          return '<td' + (big ? ' style="font-weight:700;color:' + (zv > 0 ? 'var(--ok)' : 'var(--err)') + ';background:' + (zv > 0 ? 'var(--ok-soft)' : 'var(--err-soft)') + '"' : '') + '>' + S.escH(txt) + '</td>';
+        });
+        residRows.push([rLbl].concat(rr.map(function(zv, ci){ return mat[ri][ci] + " (z=" + (zv >= 0 ? "+" : "") + S.fmt(zv, 2) + (Math.abs(zv) > 1.96 ? "*" : "") + ")"; })));
+        return "<tr><td><strong>" + S.escH(rLbl) + "</strong></td>" + cells.join("") + "</tr>";
+      }).join("") + "</tbody>";
+      rt.innerHTML = th + tb;
+    }
+
     var apa = "El análisis de independencia Chi-cuadrado de Pearson (" + res.R + " × " + res.C + ", N = " + res.N + ") obtuvo χ²(" + res.df + ", N = " + res.N + ") = " + S.fmt(res.chi2, 3) + ", p " + (res.p < 0.001 ? "< 0,001" : "= " + S.fmt(res.p, 3)) + ", con un tamaño del efecto V de Cramér = " + S.fmt(res.cramerV, 3) + ". "
       + (Number.isFinite(res.pFisher) ? "La prueba exacta bilateral de Fisher confirmó p " + (res.pFisher < 0.001 ? "< 0,001" : "= " + S.fmt(res.pFisher, 3)) + ". " : "")
-      + (sig ? "Dado que p < 0,05, se rechaza H₀ y se concluye asociación estadísticamente significativa entre las categorías." : "Dado que p ≥ 0,05, no se rechaza H₀ (variables independientes).")
+      + (sig ? "Dado que p < 0,05, se rechaza H₀ y se concluye asociación estadísticamente significativa; las celdas con residuo tipificado corregido |z| > 1,96 señalan las desviaciones responsables de la asociación." : "Dado que p ≥ 0,05, no se rechaza H₀ (variables independientes).")
       + " Calculado con BIVEC Open Lab (https://somosbivec.com/herramientas/chi-cuadrado-apa7/).";
     document.getElementById("apaOut").textContent = apa;
-    LAST = { filename: "BIVEC_Chi_Cuadrado_Cramer_APA7.docx", tableNumber: "Tabla 1", tableTitle: "Prueba de independencia Chi-cuadrado de Pearson y V de Cramér (N = " + res.N + ")", headers: ["Estadístico", "Valor", "gl", "p / Criterio"], rows: rows, note: "Tabla de contingencia " + res.R + " × " + res.C + " (N = " + res.N + "). Nivel de significancia α = 0,05.", paragraphs: [apa], toolSlug: "chi-cuadrado-apa7" };
+    LAST = {
+      filename: "BIVEC_Chi_Cuadrado_Cramer_APA7.docx", tableNumber: "Tabla 1",
+      tableTitle: "Prueba de independencia Chi-cuadrado de Pearson y V de Cramér (N = " + res.N + ")",
+      headers: ["Estadístico", "Valor", "gl", "p / Criterio"], rows: rows,
+      note: "Tabla de contingencia " + res.R + " × " + res.C + " (N = " + res.N + "). Nivel de significancia α = 0,05.",
+      extraTables: residRows.length ? [{ tableNumber: "Tabla 2", tableTitle: "Frecuencias observadas y residuos tipificados corregidos de Haberman (z_aj)", headers: ["Categoría"].concat(colLabels), rows: residRows, note: "* |z_aj| > 1,96 indica contribución significativa a la asociación (Haberman, 1973)." }] : [],
+      paragraphs: [apa], toolSlug: "chi-cuadrado-apa7"
+    };
   };
   window.dlDocx = function(){ if(LAST && window.BivecDocxApa7){ window.BivecDocxApa7.downloadTableDocx(LAST); msg("✓ Word APA 7 descargado"); } };
   window.copyApa = function(btn){ var t=document.getElementById("apaOut").textContent; if(!t)return; if(window.BivecCopy) window.BivecCopy(t,btn,"✓ Copiado",function(ok){if(ok)msg("✓ Párrafo APA 7 copiado");}); };

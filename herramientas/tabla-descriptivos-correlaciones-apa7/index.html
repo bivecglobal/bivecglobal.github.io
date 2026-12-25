@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Generador de Tabla Descriptivos y Matriz de Correlaciones APA 7 (Word) | BIVEC</title>
+  <meta name="description" content="Pega de 2 a 15 variables desde Excel o SPSS y genera en un clic la Tabla 1 de Descriptivos (M, DE, Me, RIC, asimetría g₁, curtosis g₂) y la Tabla 2 de Matriz de Correlaciones triangular inferior en Word APA 7." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://somosbivec.com/herramientas/tabla-descriptivos-correlaciones-apa7/" />
+  <link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/tabla-descriptivos-correlaciones-apa7/" />
+  <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/herramientas/tabla-descriptivos-correlaciones-apa7/" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:site_name" content="BIVEC Open Lab" />
+  <meta property="og:title" content="Generador de Tabla Descriptivos y Matriz de Correlaciones APA 7 (Word) | BIVEC" />
+  <meta property="og:description" content="Pega de 2 a 15 variables desde Excel o SPSS y genera en un clic la Tabla 1 de Descriptivos (M, DE, Me, RIC, asimetría g₁, curtosis g₂) y la Tabla 2 de Matriz de Correlaciones triangular inferior en Word APA 7." />
+  <meta property="og:url" content="https://somosbivec.com/herramientas/tabla-descriptivos-correlaciones-apa7/" />
+  <meta property="og:image" content="https://somosbivec.com/og-bivec.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Generador de Tabla Descriptivos y Matriz de Correlaciones APA 7 (Word) | BIVEC" />
+  <meta name="twitter:description" content="Pega de 2 a 15 variables desde Excel o SPSS y genera en un clic la Tabla 1 de Descriptivos (M, DE, Me, RIC, asimetría g₁, curtosis g₂) y la Tabla 2 de Matriz de Correlaciones triangular inferior en Word APA 7." />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://somosbivec.com/#organization",
+      "name": "BIVEC Open Lab",
+      "url": "https://somosbivec.com/"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://somosbivec.com/nosotros/#person",
+      "name": "Jaime Alexander Imbaquingo Castro",
+      "url": "https://somosbivec.com/nosotros/",
+      "sameAs": [
+        "https://orcid.org/0009-0001-3526-946X",
+        "https://scholar.google.com/citations?user=mNEt-mgAAAAJ",
+        "https://alexandericastro.github.io/"
+      ],
+      "affiliation": {
+        "@id": "https://somosbivec.com/#organization"
+      }
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Generador de Tabla de Descriptivos y Matriz de Correlaciones APA 7: BIVEC Open Lab",
+      "url": "https://somosbivec.com/herramientas/tabla-descriptivos-correlaciones-apa7/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "es",
+      "isAccessibleForFree": true,
+      "datePublished": "2026-12-25",
+      "dateModified": "2026-12-25",
+      "author": {
+        "@id": "https://somosbivec.com/nosotros/#person"
+      },
+      "publisher": {
+        "@id": "https://somosbivec.com/#organization"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "citation": [
+        "American Psychological Association. (2020). Publication manual of the American Psychological Association (7th ed., Table 7.10).",
+        "Joanes, D. N., & Gill, C. A. (1998). Comparing measures of sample skewness and kurtosis. Journal of the Royal Statistical Society: Series D, 47(1), 183-189."
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://somosbivec.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Herramientas",
+          "item": "https://somosbivec.com/herramientas/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Descriptivos y Matriz APA 7",
+          "item": "https://somosbivec.com/herramientas/tabla-descriptivos-correlaciones-apa7/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Los cálculos de asimetría y curtosis coinciden con IBM SPSS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Implementamos la fórmula exacta Tipo 2 de Joanes y Gill (1998), idéntica a la salida de Descriptivos en IBM SPSS y a scipy.stats.skew/kurtosis con bias=False."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puedo elegir Spearman en lugar de Pearson si mis variables no son normales?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Cambia el botón superior a Spearman (ρ) para recalcular toda la matriz por rangos y actualizar automáticamente los encabezados y la nota de la Tabla 2 en Word."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué pasa si algunas filas tienen datos faltantes en una variable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La matriz emplea eliminación por pares (pairwise deletion), aprovechando todos los casos completos disponibles para cada cruce, tal como hace SPSS por defecto."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿El Word descargado incluye la Tabla 1 y la Tabla 2 en el mismo documento?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. El archivo .docx contiene ambas tablas maquetadas sin bordes verticales (norma APA 7), notas explicativas y párrafo introductorio listo para editar."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <!-- BIVEC:CHROME:START -->
+  <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
+  <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
+  <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261225v190" />
+  <script src="/shared/bivec-chrome.js?v=20261225v190" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261225v190" defer></script>
+  <!-- BIVEC:CHROME:END -->
+  <style>
+    :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--muted-2:#475569;--brand:#142B47;--brand-hover:#0F2138;--brand-soft:#EEF3F9;--ok:#0F766E;--ok-soft:#ECFDF5;--warn:#92400E;--warn-soft:#FFFBEB;--err:#991B1B;--err-soft:#FEF2F2;--line:#E2E8F0;--line-strong:#CBD5E1;--font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.58;-webkit-font-smoothing:antialiased}
+    main{max-width:1040px;margin:0 auto;padding:2.2rem 1.25rem 4.2rem}
+    .crumb{font-size:.8rem;color:var(--muted-2);margin-bottom:.75rem;display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
+    .crumb a{color:var(--muted);text-decoration:none}
+    .crumb a:hover{color:var(--brand);text-decoration:underline}
+    .eyebrow{display:inline-flex;align-items:center;font-size:.75rem;font-weight:700;color:var(--brand);background:var(--brand-soft);border:1px solid #D6E2F0;padding:.24rem .72rem;border-radius:999px;margin-bottom:.65rem}
+    h1{font-size:clamp(1.62rem,3.3vw,2.25rem);font-weight:800;letter-spacing:-.025em;line-height:1.15;margin:0 0 .55rem;color:var(--ink)}
+    .lead{font-size:.98rem;color:var(--muted);max-width:74ch;margin:0 0 1rem}
+    .when-box{display:flex;gap:.75rem;align-items:flex-start;background:var(--brand-soft);border:1px solid #D6E2F0;border-left:4px solid var(--brand);border-radius:12px;padding:.85rem 1rem;margin-bottom:1.35rem;font-size:.89rem;color:#1E293B}
+    .when-box strong{color:var(--brand)}
+    .grid-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:1.25rem;align-items:start}
+    .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.35rem 1.4rem;min-width:0}
+    .card h2{font-size:1.05rem;font-weight:700;margin:0 0 .7rem;color:var(--ink)}
+    .mini-guide{font-size:.81rem;color:var(--muted);background:var(--subtle);border:1px solid var(--line);border-radius:10px;padding:.6rem .78rem;margin-bottom:.75rem}
+    textarea,input[type="number"],input[type="text"],select{width:100%;max-width:100%;padding:.68rem .82rem;border:1px solid var(--line-strong);border-radius:10px;font-family:inherit;font-size:.88rem;color:var(--ink);background:#fff}
+    textarea{min-height:220px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;line-height:1.45;resize:vertical}
+    .in-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin-bottom:.75rem}
+    .in-row-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin-bottom:.75rem}
+    .field label{display:block;font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:.3rem}
+    .mode-pills{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.9rem}
+    .mpill{padding:.48rem .88rem;border-radius:10px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer;min-height:40px}
+    .mpill.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+    .kpi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-bottom:.9rem}
+    .kpi-grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.55rem;margin-bottom:.9rem}
+    .kpi{background:var(--subtle);border:1px solid var(--line);border-radius:11px;padding:.7rem .78rem}
+    .kpi span{display:block;font-size:.72rem;color:var(--muted-2);font-weight:600}
+    .kpi strong{font-size:1.12rem;color:var(--brand);font-variant-numeric:tabular-nums}
+    .verdict{border-radius:12px;padding:.85rem .98rem;font-size:.87rem;margin-bottom:.9rem;border:1px solid var(--line);line-height:1.5}
+    .v-ok{background:var(--ok-soft);color:#065F46;border-color:#A7F3D0}
+    .v-warn{background:var(--warn-soft);color:var(--warn);border-color:#FDE68A}
+    .v-err{background:var(--err-soft);color:var(--err);border-color:#FECACA}
+    .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-bottom:.95rem}
+    table{width:100%;border-collapse:collapse;font-size:.83rem;font-variant-numeric:tabular-nums}
+    th,td{padding:.55rem .65rem;border-bottom:1px solid #F1F5F9;text-align:center}
+    th:first-child,td:first-child{text-align:left}
+    th{background:#F8FAFC;color:var(--muted);font-size:.75rem;font-weight:700}
+    .pill-ok{display:inline-block;padding:.14rem .55rem;border-radius:999px;font-size:.73rem;font-weight:700;background:var(--ok-soft);color:var(--ok)}
+    .pill-warn{display:inline-block;padding:.14rem .55rem;border-radius:999px;font-size:.73rem;font-weight:700;background:var(--warn-soft);color:var(--warn)}
+    .pill-err{display:inline-block;padding:.14rem .55rem;border-radius:999px;font-size:.73rem;font-weight:700;background:var(--err-soft);color:var(--err)}
+    .apa-box{background:var(--subtle);border:1px solid var(--line);border-radius:11px;padding:.85rem .95rem;font-size:.83rem;white-space:pre-wrap;line-height:1.55;color:#1E293B}
+    .btn-row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem;align-items:center}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:44px;padding:.52rem 1rem;border-radius:10px;border:none;background:var(--brand);color:#fff;font:inherit;font-size:.84rem;font-weight:600;cursor:pointer;text-decoration:none;line-height:1.3}
+    .btn:hover{background:var(--brand-hover)}
+    .btn-ok{background:var(--ok)}
+    .btn-soft{background:#F1F5F9;color:var(--ink);border:1px solid var(--line-strong)}
+    .btn-soft:hover{background:#E2E8F0}
+    .st-msg{font-size:.8rem;color:var(--ok);font-weight:600}
+    .empty-ready{background:var(--subtle);border:1.5px dashed var(--line-strong);border-radius:14px;padding:1.85rem 1.35rem;text-align:center}
+    .empty-ready strong{display:block;font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:.35rem}
+    .empty-ready p{margin:0 auto 1rem;font-size:.87rem;color:var(--muted);max-width:44ch;line-height:1.55}
+    .info-sec{margin-top:2.2rem;padding-top:1.8rem;border-top:1px solid var(--line)}
+    .info-sec h2{font-size:1.3rem;font-weight:800;margin:0 0 .7rem;color:var(--ink);letter-spacing:-.015em}
+    .info-sec h3{font-size:1.02rem;font-weight:700;margin:1.35rem 0 .5rem;color:var(--brand)}
+    .info-sec p{font-size:.93rem;color:#334155;margin:0 0 .85rem;max-width:78ch}
+    .formula-box{margin:.75rem 0;padding:.85rem 1rem;background:#F8FAFC;border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.84rem;color:var(--ink);overflow-x:auto}
+    .faq-list details{border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;margin-bottom:.6rem;background:#fff}
+    .faq-list summary{cursor:pointer;font-weight:700;font-size:.9rem;color:var(--ink)}
+    .faq-a{margin-top:.55rem;font-size:.88rem;color:#334155;line-height:1.6}
+    .cross-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem;margin-top:.85rem}
+    .cross-card{display:flex;flex-direction:column;gap:.25rem;padding:1rem 1.05rem;background:var(--subtle);border:1px solid var(--line);border-radius:13px;text-decoration:none;transition:border-color .15s}
+    .cross-card:hover{border-color:var(--brand)}
+    .cross-card strong{font-size:.88rem;color:var(--brand)}
+    .cross-card span{font-size:.8rem;color:var(--muted)}
+    .svg-box{background:#F8FAFC;border:1px solid var(--line);border-radius:12px;padding:.75rem;margin-bottom:.95rem;text-align:center}
+    .svg-box svg{max-width:100%;height:auto;display:block;margin:0 auto}
+    @media(max-width:860px){.grid-2,.cross-grid,.kpi-grid,.kpi-grid-4,.in-row,.in-row-3{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body data-bvc-tool="1">
+<a class="bvc-skip-link" href="#main-content">Saltar al contenido principal</a>
+<!-- BIVEC:HEADER:START -->
+<header id="siteHeader" class="bvc-hdr">
+  <div class="bvc-hdr-in">
+    <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio">
+      <span class="bvc-brand-p">BIVEC
+      <span class="bvc-brand-a">Open Lab</span></span></a>
+
+    <nav class="bvc-nav" aria-label="Navegación principal">
+      <div class="bvc-nav-item" data-dd="tests">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTests">Tests <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdTests" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Tests validados">
+          <a class="bvc-dd-a" href="/evaluacion/"><strong>Ver los 7 instrumentos gratis</strong><span>Comparativa, modalidades y manuales</span></a>
+          <a class="bvc-dd-a" href="/big-five/"><strong>Big Five (Personalidad)</strong><span>120 preguntas · 30 facetas · IPIP-NEO-120</span></a>
+          <a class="bvc-dd-a" href="/phq-gad/"><strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong><span>Tamizaje clínico · 16 preguntas · baremos</span></a>
+          <a class="bvc-dd-a" href="/orientacion-vocacional/"><strong>Orientación Vocacional (Holland)</strong><span>30 actividades · carreras y salarios</span></a>
+          <a class="bvc-dd-a" href="/burnout-laboral/"><strong>Burnout Laboral (CBI-19)</strong><span>Desgaste personal, laboral y con clientes</span></a>
+            <a class="bvc-dd-a" href="/nom-035/"><strong>NOM-035 México (STPS)</strong><span>Guías I, II y III · Ecuación 1 · Word 7.7</span></a>
+            <a class="bvc-dd-a" href="/riesgo-psicosocial-ecuador/"><strong>Riesgo Psicosocial Ecuador (MDT-58)</strong><span>Vigente 2026 (D.E. 255 / SUT) · Word y Plan</span></a>
+        </div>
+      </div>
+
+      <div class="bvc-nav-item" data-dd="herramientas">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTools">Calculadoras <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdTools" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Calculadoras estadísticas APA 7">
+          <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega (ω)</strong><span>Fiabilidad Likert + tabla Word APA 7</span></a>
+          <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken (juicio de expertos)</strong><span>Validez de contenido con IC 95 %</span></a>
+          <a class="bvc-dd-a" href="/herramientas/correlacion-spearman-apa7/"><strong>Correlación Spearman y Pearson</strong><span>Tabla APA 7 lista para tesis</span></a>
+          <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk y K-S)</strong><span>Decide prueba paramétrica o no paramétrica</span></a>
+          <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado (22 países)</strong><span>Plantilla editable en Word (.docx)</span></a>
+          <a class="bvc-dd-a" href="/herramientas/" style="border-top:1px solid #E2E8F0;margin-top:0.25rem;padding-top:0.55rem;"><strong>Ver las 25 calculadoras gratis →</strong><span>Muestra, KR-20, Mann-Whitney, Chi², baremos y RCI</span></a>
+        </div>
+      </div>
+
+      <a class="bvc-nav-link" href="/tesis/">Para tesis</a>
+      <a class="bvc-nav-link" href="/instituciones/#planes">Planes</a>
+
+      <div class="bvc-nav-item" data-dd="comunidad">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdComm">Más <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdComm" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Recursos y transparencia">
+          <a class="bvc-dd-a" href="/colaborar/"><strong>Auditar mi Excel y colaborar</strong><span>Valida tu base en el navegador</span></a>
+          <a class="bvc-dd-a" href="/v/"><strong>Verificar constancia (QR)</strong><span>Comprueba códigos y sellos de estudio</span></a>
+          <a class="bvc-dd-a" href="/nosotros/"><strong>Acerca del proyecto y ética</strong><span>Autoría, fuentes primarias y revisión abierta</span></a>
+          <a class="bvc-dd-a" href="/privacidad/"><strong>Privacidad y anonimato</strong><span>Sin nombres ni correos en los tests</span></a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="bvc-actions">
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow"><span class="bvc-acct-out">Iniciar sesión</span><span class="bvc-acct-in"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span></span></a>
+      <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="bvcMobDrawer">
+        <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
+  <nav class="bvc-mob-list" aria-label="Navegación móvil"></nav>
+</div>
+<div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
+<!-- BIVEC:HEADER:END -->
+<main id="main-content">
+  <nav class="crumb" aria-label="Ruta de navegación">
+    <a href="/">Inicio</a> <span>/</span> <a href="/herramientas/">Herramientas</a> <span>/</span> <span>Descriptivos y Matriz APA 7</span>
+  </nav>
+  <div class="eyebrow">Tabla 1 + Tabla 2 de Resultados · Pearson / Spearman · Word APA 7</div>
+  <h1>Generador de Tabla de Descriptivos y Matriz de Correlaciones en Word APA 7</h1>
+  <p class="lead">El cuello de botella clásico al entregar una tesis: pega entre 2 y 15 columnas desde Excel y descarga en un solo archivo Word (.docx) tus descriptivos completos y tu matriz triangular inferior con asteriscos (*, **, ***).</p>
+  <div class="when-box"><div><strong>¿Cuándo usar esta calculadora?</strong> Úsala al redactar el inicio del capítulo de <strong>Resultados</strong> de tu tesis o artículo científico para presentar Media, DE, asimetría, curtosis y la matriz completa de correlaciones en estricto formato APA 7 (sin bordes verticales).</div></div>
+
+  
+  <div class="grid-2">
+    <section class="card" aria-label="Entrada de múltiples variables">
+      <h2>1. Pega tus variables desde Excel o SPSS (2 a 15 columnas)</h2>
+      <div class="mode-pills" role="tablist" aria-label="Método de correlación">
+        <button type="button" class="mpill active" id="mPear" role="tab" aria-selected="true" onclick="setMethod('pearson')">Pearson (r)</button>
+        <button type="button" class="mpill" id="mSpear" role="tab" aria-selected="false" onclick="setMethod('spearman')">Spearman (ρ)</button>
+      </div>
+      <div class="mini-guide">Incluye los nombres de las variables en la primera fila (ej. Ansiedad, Burnout, Satisfacción, Autoestima). Procesamiento 100 % local (0 PII).</div>
+      <label for="inData" style="display:block;font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:.3rem;">Matriz de variables (columnas desde Excel)</label>
+      <textarea id="inData" oninput="runCalc()" spellcheck="false" placeholder="Ansiedad&#9;Burnout&#9;Autoestima&#9;Satisfaccion&#10;14&#9;62&#9;26&#9;31&#10;9&#9;41&#9;34&#9;44"></textarea>
+      <div class="btn-row">
+        <button type="button" class="btn" onclick="bvcPasteTo('inData', runCalc, msg)">Pegar desde Excel</button>
+        <button type="button" class="btn btn-soft" onclick="loadExample()">Probar 4 variables</button>
+        <button type="button" class="btn btn-soft" onclick="document.getElementById('inData').value='';runCalc();">Limpiar</button>
+        <span class="st-msg" id="stMsg" role="status" aria-live="polite"></span>
+      </div>
+    </section>
+    <section class="card" aria-label="Resultados descriptivos y matriz APA 7">
+      <h2>2. Tabla 1 (Descriptivos) + Tabla 2 (Matriz APA 7)</h2>
+      <div id="emptyReady" class="empty-ready">
+        <strong>Tus dos tablas APA 7 listas en segundos</strong>
+        <p>Pega entre 2 y 15 columnas numéricas desde Excel para generar automáticamente descriptivos con asimetría/curtosis tipo SPSS y la matriz triangular inferior lista en Word.</p>
+        <button type="button" class="btn btn-soft" onclick="loadExample()">Ver ejemplo ahora →</button>
+      </div>
+      <div id="resWrap" style="display:none;">
+        <h3 style="font-size:.9rem;margin:0 0 .45rem;color:var(--brand);">Tabla 1. Estadísticos descriptivos (g₁ y g₂ tipo SPSS)</h3>
+        <div class="tbl-wrap"><table><thead><tr><th>Variable</th><th>n</th><th>M</th><th>DE</th><th>Me (RIC)</th><th>Asim. (g₁)</th><th>Curt. (g₂)</th></tr></thead><tbody id="descBody"></tbody></table></div>
+        <h3 style="font-size:.9rem;margin:.7rem 0 .45rem;color:var(--brand);" id="matTitle">Tabla 2. Matriz de correlaciones de Pearson (r)</h3>
+        <div class="tbl-wrap"><table id="matTbl"></table></div>
+        <div id="apaOut" class="apa-box"></div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-ok" onclick="dlDocx()">Descargar Word con ambas tablas (.docx) ↓</button>
+          <button type="button" class="btn btn-soft" onclick="copyApa(this)">Copiar síntesis APA 7</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="info-sec" aria-label="Ejemplo de tabla APA 7 y guía metodológica">
+    <h2>Ejemplo de tabla APA 7 y guía metodológica</h2>
+    <p>El Manual de Publicaciones de la APA (7.ª ed., Tabla 7.10) exige presentar la matriz de correlaciones en formato triangular inferior con guiones (--) en la diagonal principal, sin repetir valores simétricos en el triángulo superior y marcando la significancia estadística mediante asteriscos (* p < ,05; ** p < ,01; *** p < ,001). Los índices de asimetría (g₁) y curtosis en exceso (g₂) siguen exactamente la definición insesgada Tipo 2 usada por IBM SPSS y SciPy (bias=False).</p>
+    <div class="formula-box">g₁ = [n / ((n-1)(n-2))] · Σzᵢ³  ·  g₂ = [n(n+1)/((n-1)(n-2)(n-3))] · Σzᵢ⁴ - 3(n-1)²/((n-2)(n-3))</div>
+    <h3>Ejemplo real de salida en formato APA 7</h3>
+    <div class="tbl-wrap"><table><thead><tr><th>Variable</th><th>M</th><th>DE</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead><tbody><tr><td><strong>1. Ansiedad</strong></td><td>12,60</td><td>4,40</td><td>--</td><td></td><td></td><td></td></tr><tr><td><strong>2. Burnout</strong></td><td>55,20</td><td>14,15</td><td>,92***</td><td>--</td><td></td><td></td></tr><tr><td><strong>3. Autoestima</strong></td><td>29,00</td><td>5,21</td><td>-,88***</td><td>-,91***</td><td>--</td><td></td></tr><tr><td><strong>4. Satisfacción</strong></td><td>36,60</td><td>8,08</td><td>-,86**</td><td>-,94***</td><td>,89***</td><td>--</td></tr></tbody></table></div>
+    <p style="font-size:.82rem;color:var(--muted);margin-top:-.45rem;"><em>Nota.</em> Formato APA 7 estándar: se omite el cero inicial en correlaciones acotadas entre -1 y 1 (opcionalmente configurable en Word). * p < ,05. ** p < ,01. *** p < ,001.</p>
+
+    <h3>Preguntas frecuentes</h3>
+    <div class="faq-list">
+      <details open><summary>¿Los cálculos de asimetría y curtosis coinciden con IBM SPSS?</summary><div class="faq-a">Sí. Implementamos la fórmula exacta Tipo 2 de Joanes y Gill (1998), idéntica a la salida de Descriptivos en IBM SPSS y a scipy.stats.skew/kurtosis con bias=False.</div></details>
+      <details><summary>¿Puedo elegir Spearman en lugar de Pearson si mis variables no son normales?</summary><div class="faq-a">Sí. Cambia el botón superior a Spearman (ρ) para recalcular toda la matriz por rangos y actualizar automáticamente los encabezados y la nota de la Tabla 2 en Word.</div></details>
+      <details><summary>¿Qué pasa si algunas filas tienen datos faltantes en una variable?</summary><div class="faq-a">La matriz emplea eliminación por pares (pairwise deletion), aprovechando todos los casos completos disponibles para cada cruce, tal como hace SPSS por defecto.</div></details>
+      <details><summary>¿El Word descargado incluye la Tabla 1 y la Tabla 2 en el mismo documento?</summary><div class="faq-a">Sí. El archivo .docx contiene ambas tablas maquetadas sin bordes verticales (norma APA 7), notas explicativas y párrafo introductorio listo para editar.</div></details>
+    </div>
+
+    <h3>Herramientas relacionadas para tu tesis</h3>
+    <div class="cross-grid">
+      <a class="cross-card" href="/herramientas/correlacion-spearman-apa7/"><strong>Correlación bivariada con IC 95 %</strong><span>Profundiza un par específico (X, Y) con intervalo de confianza</span></a>
+      <a class="cross-card" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad Shapiro-Wilk</strong><span>Decide si reportar Pearson o Spearman en tu matriz</span></a>
+      <a class="cross-card" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega</strong><span>Reporta fiabilidad de cada escala antes de correlacionarlas</span></a>
+    </div>
+  </section>
+
+  <div class="bvc-fresh-meta" style="margin-top:1.75rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Autoría técnica: <a href="/nosotros/" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Última revisión: <time datetime="2026-12-25">25 dic 2026</time></span><span>Cálculo 100 % local (0 PII) · Paridad verificada con R y SciPy</span></div>
+</main>
+<!-- BIVEC:FOOTER:START -->
+<footer class="bvc-ftr">
+  <div class="bvc-ftr-in">
+    <div class="bvc-ftr-grid">
+      <div class="bvc-ftr-about">
+        <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio">
+          <span class="bvc-brand-p">BIVEC
+          <span class="bvc-brand-a">Open Lab</span></span></a>
+        <p>Proyecto independiente de psicometría abierta y gratuita en español, basado en instrumentos de dominio público y normativa oficial vigente.</p>
+        <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Tests e instrumentos</p>
+        <a href="/evaluacion/">Catálogo de instrumentos gratis</a>
+        <a href="/big-five/">Big Five (IPIP-NEO-120)</a>
+        <a href="/phq-gad/">PHQ-9 y GAD-7</a>
+        <a href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
+        <a href="/burnout-laboral/">Burnout Laboral (CBI-19)</a>
+        <a href="/escala-rosenberg/">Autoestima de Rosenberg (RSES)</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Psicosocial LATAM</p>
+        <a href="/nom-035/">NOM-035 México (STPS)</a>
+        <a href="/riesgo-psicosocial-ecuador/">Riesgo Psicosocial Ecuador (MDT-58)</a>
+        <a href="/riesgo-psicosocial-ecuador/recursos/">Recursos MDT-58 / SUT Ecuador</a>
+        <a href="/riesgo-psicosocial-colombia/">Riesgo Psicosocial Colombia (Res. 2764)</a>
+        <a href="/riesgo-psicosocial-peru/">Riesgo Psicosocial Perú (SUNAFIL)</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Tesis y calculadoras</p>
+        <a href="/tesis/">Guía y matriz para tesis</a>
+        <a href="/herramientas/">25 calculadoras APA 7 gratis</a>
+        <a href="/herramientas/conversor-tamano-efecto/">Conversor de tamaño del efecto</a>
+        <a href="/instituciones/#planes">Planes y capacidades</a>
+        <a href="/colaborar/">Auditar mi Excel</a>
+        <a href="/app/" rel="nofollow">Mi cuenta</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Proyecto y API</p>
+        <a href="/nosotros/">Acerca del proyecto</a>
+        <a href="/impacto/">Transparencia y estado</a>
+        <a href="/privacidad/">Privacidad y anonimato</a>
+        <a href="/terminos/">Términos y reembolsos</a>
+        <a href="/permanencia/">Preservación y DOIs</a>
+        <a href="/developers/">API, MCP y PyPI</a>
+        <a href="/en/">English Docs (EN)</a>
+      </div>
+    </div>
+    <div class="bvc-ftr-bot">
+      <span>© 2026 BIVEC Open Lab · Proyecto independiente de ciencia abierta</span>
+      <span>Anónimo por diseño · Fuentes primarias citadas · Licencias abiertas CC BY / MIT</span>
+    </div>
+  </div>
+</footer>
+<!-- BIVEC:FOOTER:END -->
+<script src="/shared/bivec-stats-core.js?v=20261225v190"></script>
+<script>
+(function(){
+  var S = window.BivecStatsCore, METHOD = "pearson", LAST = null;
+  var SAMPLE = "Ansiedad\tBurnout\tAutoestima\tSatisfaccion\n14\t62\t26\t31\n9\t41\t34\t44\n18\t74\t22\t25\n11\t49\t31\t39\n7\t36\t36\t48\n16\t69\t24\t29\n13\t58\t28\t35\n20\t77\t21\t24\n8\t40\t35\t46\n10\t46\t33\t45";
+  window.msg = function(t){ var e=document.getElementById("stMsg"); if(!e)return; e.textContent=t; setTimeout(function(){e.textContent="";},2500); };
+  window.setMethod = function(m){
+    METHOD = m;
+    document.getElementById("mPear").classList.toggle("active", m === "pearson");
+    document.getElementById("mPear").setAttribute("aria-selected", m === "pearson" ? "true" : "false");
+    document.getElementById("mSpear").classList.toggle("active", m === "spearman");
+    document.getElementById("mSpear").setAttribute("aria-selected", m === "spearman" ? "true" : "false");
+    if ((document.getElementById("inData").value || "").trim()) window.runCalc();
+  };
+  window.loadExample = function(){ document.getElementById("inData").value = SAMPLE; window.runCalc(); };
+  function fmtApaR(val, sig){
+    if (!Number.isFinite(val)) return "--";
+    var s = S.fmt(val, 2).replace(/^0,/, ",").replace(/^-0,/, "-,");
+    return s + sig;
+  }
+  window.runCalc = function(){
+    var raw = (document.getElementById("inData").value || "").trim();
+    document.getElementById("emptyReady").style.display = raw ? "none" : "block";
+    document.getElementById("resWrap").style.display = raw ? "block" : "none";
+    if (!raw) { LAST = null; return; }
+    var parsed = S.parseTable(raw);
+    var p = parsed.headers.length;
+    var rows = parsed.rows.map(function(r){ return Array.from({length: p}, function(_, i){ return S.parseLocalizedNum(r[i]); }); });
+    var res = S.calcDescriptivesCorrMatrix(rows, parsed.headers, METHOD);
+    if (res.error) {
+      document.getElementById("descBody").innerHTML = '<tr><td colspan="7" style="color:var(--warn);font-weight:600;">' + S.escH(res.error) + '</td></tr>';
+      document.getElementById("matTbl").innerHTML = ""; document.getElementById("apaOut").textContent = ""; LAST = null; return;
+    }
+    var dRows = res.vars.map(function(v, i){ return [(i + 1) + ". " + v.name, String(v.n), S.fmt(v.mean, 2), S.fmt(v.sd, 2), S.fmt(v.median, 2) + " (" + S.fmt(v.iqr, 2) + ")", S.fmt(v.skew, 2), S.fmt(v.kurt, 2)]; });
+    document.getElementById("descBody").innerHTML = dRows.map(function(r){ return "<tr><td><strong>"+S.escH(r[0])+"</strong></td>"+r.slice(1).map(function(c){return "<td>"+S.escH(c)+"</td>";}).join("")+"</tr>"; }).join("");
+    var mLbl = METHOD === "spearman" ? "Spearman (ρ)" : "Pearson (r)";
+    document.getElementById("matTitle").textContent = "Tabla 2. Matriz de correlaciones de " + mLbl;
+    var matHeaders = ["Variable", "M", "DE"].concat(res.vars.map(function(_, i){ return String(i + 1); }));
+    var matRows = res.vars.map(function(v, i){
+      var row = [(i + 1) + ". " + v.name, S.fmt(v.mean, 2), S.fmt(v.sd, 2)];
+      for (var j = 0; j < res.p; j++) {
+        if (j === i) row.push("--");
+        else if (j < i) row.push(fmtApaR(res.matrix[i][j].r, res.matrix[i][j].sig));
+        else row.push("");
+      }
+      return row;
+    });
+    document.getElementById("matTbl").innerHTML = "<thead><tr>" + matHeaders.map(function(h){ return "<th>"+S.escH(h)+"</th>"; }).join("") + "</tr></thead><tbody>"
+      + matRows.map(function(r){ return "<tr><td><strong>"+S.escH(r[0])+"</strong></td>"+r.slice(1).map(function(c){return "<td>"+S.escH(c)+"</td>";}).join("")+"</tr>"; }).join("") + "</tbody>";
+    var sigList = [];
+    for (var i2 = 1; i2 < res.p; i2++) {
+      for (var j2 = 0; j2 < i2; j2++) {
+        var cell = res.matrix[i2][j2];
+        if (Number.isFinite(cell.p) && cell.p < 0.05) {
+          sigList.push(res.vars[i2].name + " y " + res.vars[j2].name + " (" + (METHOD === "spearman" ? "ρ" : "r") + " = " + S.fmt(cell.r, 2) + ", p " + (cell.p < 0.001 ? "< 0,001" : "= " + S.fmt(cell.p, 3)) + ")");
+        }
+      }
+    }
+    var apa = "En la Tabla 1 se presentan los estadísticos descriptivos de las " + res.p + " variables evaluadas (n = " + res.vars[0].n + ") y en la Tabla 2 las correlaciones bivariadas de " + mLbl + ". " + (sigList.length ? "Resultaron estadísticamente significativas las asociaciones entre: " + sigList.slice(0, 6).join("; ") + (sigList.length > 6 ? " (entre otras registradas en la matriz)." : ".") : "Ningún par alcanzó significancia estadística al nivel α = 0,05.") + " Generado con BIVEC Open Lab (https://somosbivec.com/herramientas/tabla-descriptivos-correlaciones-apa7/).";
+    document.getElementById("apaOut").textContent = apa;
+    LAST = {
+      filename: "BIVEC_Descriptivos_y_Correlaciones_APA7.docx",
+      tableNumber: "Tabla 1",
+      tableTitle: "Estadísticos descriptivos, asimetría y curtosis de las variables del estudio",
+      headers: ["Variable", "n", "M", "DE", "Me (RIC)", "g₁", "g₂"],
+      rows: dRows,
+      note: "M = media; DE = desviación estándar; Me = mediana; RIC = rango intercuartílico; g₁ = asimetría insesgada (SPSS); g₂ = curtosis en exceso (SPSS).",
+      extraTables: [{ tableNumber: "Tabla 2", tableTitle: "Matriz de correlaciones de " + mLbl + " entre las variables del estudio", headers: matHeaders, rows: matRows, note: "* p < ,05. ** p < ,01. *** p < ,001 (bilateral). Se omite el cero inicial conforme a normas APA 7." }],
+      paragraphs: [apa], toolSlug: "tabla-descriptivos-correlaciones-apa7"
+    };
+  };
+  window.dlDocx = function(){ if(LAST && window.BivecDocxApa7){ window.BivecDocxApa7.downloadTableDocx(LAST); msg("✓ Word con Tabla 1 y Tabla 2 descargado"); } };
+  window.copyApa = function(btn){ var t=document.getElementById("apaOut").textContent; if(!t)return; if(window.BivecCopy) window.BivecCopy(t,btn,"✓ Copiado",function(ok){if(ok)msg("✓ Síntesis APA 7 copiada");}); };
+  setTimeout(function(){ if(window.BivecDocxApa7) window.BivecDocxApa7.track("view","tabla-descriptivos-correlaciones-apa7"); }, 1200);
+})();
+</script>
+</body>
+</html>

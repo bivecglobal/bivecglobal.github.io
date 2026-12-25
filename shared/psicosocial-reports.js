@@ -1339,7 +1339,9 @@
           if (typeof rawV === "number" && isFinite(rawV)) {
             return '<c r="' + ref + '"' + styleAttr + '><v>' + rawV + '</v></c>';
           }
-          return '<c r="' + ref + '" t="inlineStr"' + styleAttr + '><is><t>' + xEsc(rawV == null ? "" : rawV) + '</t></is></c>';
+          var strVal = rawV == null ? "" : String(rawV);
+          if (/^[=+\-@\t\r]/.test(strVal)) strVal = "'" + strVal;
+          return '<c r="' + ref + '" t="inlineStr"' + styleAttr + '><is><t>' + xEsc(strVal) + '</t></is></c>';
         }).join("");
         return '<row r="' + rNum + '"' + rowHt + '>' + cells + '</row>';
       }).join("");
@@ -1369,11 +1371,11 @@
       var afXml = sh.autoFilter ? '<autoFilter ref="' + sh.autoFilter + '"/>' : '';
       var pageSetupXml = '<pageSetup orientation="landscape" fitToWidth="1" fitToHeight="0"/>';
 
-      // Strict ECMA-376 §18.3.1.99 element sequence
+      // Strict ECMA-376 §18.3.1.99 element sequence: sheetData -> autoFilter -> mergeCells -> conditionalFormatting -> dataValidations -> pageSetup
       var sheetXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
         + '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
         + sheetPrXml + viewsXml + colsXml + '<sheetData>' + rowXmls + '</sheetData>'
-        + mergeXml + cfXml + dvXml + afXml + pageSetupXml + '</worksheet>';
+        + afXml + mergeXml + cfXml + dvXml + pageSetupXml + '</worksheet>';
       entries.push({ name: "xl/worksheets/sheet" + sId + ".xml", content: sheetXml });
     });
 
@@ -1410,7 +1412,7 @@
       + '<border><left style="thin"><color rgb="FFCBD5E1"/></left><right style="thin"><color rgb="FFCBD5E1"/></right><top style="thin"><color rgb="FF142B47"/></top><bottom style="double"><color rgb="FF142B47"/></bottom><diagonal/></border>' // 3: total
       + '</borders>'
       + '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
-      + '<cellXfs count="13">'
+      + '<cellXfs count="14">'
       + '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'                                                                                                   // 0: default
       + '<xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment wrapText="1" vertical="center"/></xf>' // 1: navy header
       + '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf>'                     // 2: body text
@@ -1424,6 +1426,7 @@
       + '<xf numFmtId="0" fontId="7" fillId="7" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center"/></xf>'  // 10: section banner
       + '<xf numFmtId="0" fontId="2" fillId="8" borderId="3" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>' // 11: total row
       + '<xf numFmtId="0" fontId="6" fillId="9" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>' // 12: suppressed
+      + '<xf numFmtId="10" fontId="3" fillId="4" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>' // 13: red bold 0.00%
       + '</cellXfs>'
       + '<dxfs count="3">'
       + '<dxf><font><b/><color rgb="FF991B1B"/></font><fill><patternFill patternType="solid"><bgColor rgb="FFFEE2E2"/></patternFill></fill></dxf>' // 0: red
@@ -3623,7 +3626,7 @@
           ["Indicador oficial SUT / Anexo 3 (2026)", "Numerador", "Denominador", "% Automático", "Semáforo", "Fórmula / Criterio legal"],
           ["1. Ejecución (%) · Art. 19 SUT", { f: 'COUNTIF(Plan_SUT_Cualitativo!F2:F' + planEndRow + ',"Ejecutado")', v: 0, s: 5 }, { f: 'COUNTA(Plan_SUT_Cualitativo!C2:C' + planEndRow + ')', v: planDimList.length + 2, s: 5 }, { f: 'IF(C2>0,B2/C2,0)', v: 0, s: 4 }, { f: 'IF(D2>=0.9,"Óptimo (>=90%)",IF(D2>=0.7,"En seguimiento","Crítico"))', v: "Crítico", s: 2 }, "(Actividades ejecutadas / Planificadas) x 100"],
           ["2. Cobertura (%) · Art. 19 SUT", { v: evalN, s: 6 }, { v: nominaN, s: 6 }, { f: 'IF(C3>0,MIN(1,B3/C3),0)', v: Math.min(1, evalN / nominaN), s: 4 }, { f: 'IF(D3>=0.95,"Óptimo",IF(D3>=0.8,"En seguimiento","Crítico"))', v: evalN / nominaN >= 0.95 ? "Óptimo" : "En seguimiento", s: 2 }, "(Trabajadores alcanzados / Nómina IESS) x 100"],
-          ["3. Eficacia / Reducción Riesgo Alto (%) · Art. 28.7", { v: 0, s: 6 }, { v: isGroup && !isGlobalSuppressed ? res.global.pctAlto : 0, s: 3 }, { f: 'IF(C4>0,(C4-B4)/C4,0)', v: 0, s: 4 }, { f: 'IF(C4=0,"Óptimo",IF(D4>=0.2,"Óptimo","En seguimiento"))', v: "En seguimiento", s: 2 }, "((% Alto Base - % Alto Re-eval.) / % Alto Base) x 100"],
+          ["3. Eficacia / Reducción Riesgo Alto (%) · Art. 28.7", { v: "", s: 6 }, { v: isGroup && !isGlobalSuppressed ? res.global.pctAlto : 0, s: 3 }, { f: 'IF(OR(C4=0,B4=""),0,(C4-B4)/C4)', v: 0, s: 4 }, { f: 'IF(C4=0,"Óptimo",IF(B4="","Pendiente re-eval.",IF(D4>=0.2,"Óptimo","En seguimiento")))', v: "Pendiente re-eval.", s: 2 }, "((% Alto Base - % Alto Re-eval.) / % Alto Base) x 100 · Ingrese B4 tras re-evaluación"],
           ["4. Indicador Cualitativo (%) · Art. 28.7", { v: 0, s: 6 }, { v: 4, s: 6 }, { f: 'IF(C5>0,MIN(1,B5/C5),0)', v: 0, s: 4 }, { f: 'IF(D5>=0.8,"Óptimo","En seguimiento")', v: "En seguimiento", s: 2 }, "Hitos cualitativos cerrados (grupos focales, pulso, actas, canal)"]
         ],
         condFormats: [{
@@ -3675,7 +3678,7 @@
               return [
                 { v: it.n, s: 5 }, it.text, it.dimName,
                 { v: it.meanScore, s: 3 }, { v: it.sdScore, s: 3 },
-                { v: it.unfavPct / 100, s: it.unfavPct >= 40 ? 7 : 4 },
+                { v: it.unfavPct / 100, s: it.unfavPct >= 40 ? 13 : 4 },
                 { v: fp[0] / 100, s: 4 }, { v: fp[1] / 100, s: 4 }, { v: fp[2] / 100, s: 4 }, { v: fp[3] / 100, s: 4 }
               ];
             })
@@ -3827,7 +3830,7 @@
       ["Indicador Oficial SUT / Anexo 3 (AM MDT-2024-196 · 2026)", "Numerador", "Denominador", "% Automático", "Semáforo", "Fórmula y criterio normativo"],
       ["1. Ejecución (%) · Art. 19 SUT", { f: 'COUNTIF(\'04_Matriz_Cualitativa_Plan\'!G2:G11,"Ejecutado")', v: 0, s: 5 }, { f: 'COUNTA(\'04_Matriz_Cualitativa_Plan\'!C2:C11)', v: 10, s: 5 }, { f: 'IF(C2>0,B2/C2,0)', v: 0, s: 4 }, { f: 'IF(D2>=0.9,"Óptimo (>=90%)",IF(D2>=0.7,"En seguimiento","Crítico"))', v: "Crítico", s: 2 }, "(Actividades ejecutadas en Hoja 4 / Planificadas) x 100"],
       ["2. Cobertura (%) · Art. 19 SUT", { f: "'01_Resumen_MDT58'!B5", v: 0, s: 5 }, { f: "'01_Resumen_MDT58'!B4", v: 25, s: 5 }, { f: 'IF(C3>0,MIN(1,B3/C3),0)', v: 0, s: 4 }, { f: 'IF(D3>=0.95,"Óptimo",IF(D3>=0.8,"En seguimiento","Crítico"))', v: "Crítico", s: 2 }, "(Evaluados completos / Nómina IESS) x 100 (<= 100 %)"],
-      ["3. Eficacia / Reducción Riesgo Alto (%) · Art. 28.7", { v: 0, s: 6 }, { v: 0, s: 6 }, { f: 'IF(C4>0,(C4-B4)/C4,0)', v: 0, s: 4 }, { f: 'IF(C4=0,"Pendiente",IF(D4>=0.2,"Óptimo","En seguimiento"))', v: "Pendiente", s: 2 }, "((% Alto Línea Base - % Alto Re-eval.) / % Alto Base) x 100"],
+      ["3. Eficacia / Reducción Riesgo Alto (%) · Art. 28.7", { v: "", s: 6 }, { v: 0, s: 6 }, { f: 'IF(OR(C4=0,B4=""),0,(C4-B4)/C4)', v: 0, s: 4 }, { f: 'IF(OR(C4=0,B4=""),"Pendiente re-eval.",IF(D4>=0.2,"Óptimo","En seguimiento"))', v: "Pendiente re-eval.", s: 2 }, "((% Alto Línea Base - % Alto Re-eval.) / % Alto Base) x 100 · Ingrese B4 tras re-evaluación"],
       ["4. Indicador Cualitativo y PEDVAL/SISAT (%) · Art. 28.7", { v: 0, s: 6 }, { v: 4, s: 6 }, { f: 'IF(C5>0,MIN(1,B5/C5),0)', v: 0, s: 4 }, { f: 'IF(D5>=0.8,"Óptimo","En seguimiento")', v: "En seguimiento", s: 2 }, "4 hitos: Matriz Cualitativa 28.1, PEDVAL 4 ejes, Canal confidencial, SISAT"]
     ];
 

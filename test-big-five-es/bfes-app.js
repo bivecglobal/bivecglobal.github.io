@@ -230,7 +230,7 @@ async function ensurePdfLibs(needViewer) {
 }
 async function ensureBatteryZipLib() {
   if (!window.BivecBatteryZip) {
-    await loadScriptOnce("../shared/bivec-battery-zip.js?v=20261223v7");
+    await loadScriptOnce("../shared/bivec-battery-zip.js?v=20261225v190");
   }
 }
 async function ensureExcelLib() {
@@ -398,7 +398,7 @@ if (STUDY_CODE) {
           const box = document.getElementById("studyMetaBanner");
           box.style.display = "block";
           box.style.background = "#fffbeb"; box.style.color = "#92400e";
-          box.innerHTML = `<strong>Este estudio ya cerró su recolección (${meta.code}).</strong> Si crees que es un error, contacta a quien te envió el enlace.`;
+          box.innerHTML = `<strong>Este estudio ya cerró su recolección (${esc(meta.code)}).</strong> Si crees que es un error, contacta a quien te envió el enlace.`;
           document.getElementById("btnStart").disabled = true;
         }
       }
@@ -822,7 +822,7 @@ function renderGuestStudiesBox() {
       <div class="guest-row">
         <div><strong>${esc(s.title || s.code)}</strong></div>
         <div class="btn-row">
-          <a class="btn btn-ghost btn-sm" style="min-height:36px;padding:0 0.7rem;font-size:0.78rem;" href="${s.panelUrl}">Abrir panel</a>
+          <a class="btn btn-ghost btn-sm" style="min-height:36px;padding:0 0.7rem;font-size:0.78rem;" href="${esc(/^(\/|https:\/\/somosbivec\.com\/)/i.test(String(s.panelUrl || "")) ? s.panelUrl : "/app/")}">Abrir panel</a>
           <button class="btn btn-ghost btn-sm" style="min-height:36px;padding:0 0.7rem;font-size:0.78rem;" title="Copia el enlace público para responder" onclick="copySafe('${esc(s.partUrl)}', this, 'Enlace copiado')">Copiar enlace</button>
         </div>
       </div>`).join("")}
@@ -3121,9 +3121,10 @@ async function downloadExcel() {
     ws1.getCell("A1").alignment = { vertical:"middle", horizontal:"left", indent:1 };
     ws1.getRow(1).height = 28;
 
+    const safeXls = (v) => (typeof v === "string" && /^[=+\-@\t\r]/.test(v)) ? ("'" + v) : v;
     const metaRows = [
-      ["Evaluado/a", label, "Evaluador/a", evaluator, "Fecha", fecha, "Estudio", STUDY_CODE || "Individual"],
-      ["Ámbito", scope, "Baremo", res.normLabel, "Validez", res.valid ? "Protocolo Válido" : "Revisar", "LongString / IRV / r_pers", `${res.maxRun} / ${res.irv.toFixed(2)} / ${res.rPers.toFixed(2)}`]
+      ["Evaluado/a", safeXls(label), "Evaluador/a", safeXls(evaluator), "Fecha", safeXls(fecha), "Estudio", safeXls(STUDY_CODE || "Individual")],
+      ["Ámbito", safeXls(scope), "Baremo", safeXls(res.normLabel), "Validez", res.valid ? "Protocolo Válido" : "Revisar", "LongString / IRV / r_pers", `${res.maxRun} / ${res.irv.toFixed(2)} / ${res.rPers.toFixed(2)}`]
     ];
     metaRows.forEach((mr, idx) => {
       const r = ws1.addRow(mr);
@@ -3189,7 +3190,7 @@ async function downloadExcel() {
       ...res.domains.flatMap(d => d.facets.map(f => f.code)),
       ...Array.from({length:120}, (_,i) => `i${i+1}`)
     ];
-    const spssRow = [label, STUDY_CODE || "", normKey, elapsedSec || "", res.maxRun, Number(res.irv.toFixed(3)), Number(res.rPers.toFixed(3)), res.valid ? "Valido" : "Revisar",
+    const spssRow = [safeXls(label), safeXls(STUDY_CODE || ""), safeXls(normKey), elapsedSec || "", res.maxRun, Number(res.irv.toFixed(3)), Number(res.rPers.toFixed(3)), res.valid ? "Valido" : "Revisar",
       ...res.domains.flatMap(d => [d.pd, Number(d.t.toFixed(2)), Number(d.pomp.toFixed(2))]),
       ...res.domains.flatMap(d => d.facets.map(f => f.pd)),
       ...answers

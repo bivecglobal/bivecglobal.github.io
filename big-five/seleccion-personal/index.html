@@ -91,15 +91,53 @@
       "copyrightNotice": "© 2026 BIVEC Open Lab · CC BY-SA 4.0",
       "license": "https://creativecommons.org/licenses/by-sa/4.0/",
       "acquireLicensePage": "https://somosbivec.com/big-five/seleccion-personal/"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Es legal usar el Test Big Five de BIVEC en selección de personal sin pagar licencias editoriales?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Los 120 reactivos de BF-ES provienen del dominio público científico internacional (IPIP-NEO-120; Goldberg et al., 2006; Johnson, 2014) bajo licencia CC0, por lo que cualquier empresa, psicólogo laboral o consultora puede aplicarlo legalmente sin comprar pines."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puedo descartar a un candidato únicamente por su puntaje en Big Five?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No es recomendable ni ético. La personalidad predice estilos de desempeño (en especial Responsabilidad), pero debe integrarse siempre con una entrevista conductual STAR y pruebas técnicas del puesto."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué detecta el control de validez si un candidato responde para quedar bien?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El motor de BIVEC revisa velocidad de respuesta (segundos por ítem), patrones de marcado repetitivo (LongString) y variabilidad intrapersonal (IRV), alertando protocolos descuidados o inconsistentes antes de la entrevista."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué incluye el modelo de informe de selección de personal en Word descargable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Incluye ficha del proceso, tabla de los 5 factores OCEAN y facetas prioritarias frente al puesto, guía de preguntas conductuales STAR, síntesis de fortalezas y riesgos para el onboarding de 90 días."
+          }
+        }
+      ]
     }
   ]
 }
 </script>
   <!-- BIVEC:CHROME:START -->
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
-  <link rel="stylesheet" href="/shared/inter.css?v=20261225v183" />
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261225v183" />
-  <script src="/shared/bivec-chrome.js?v=20261225v183" defer></script>
+  <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
+  <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261225v190" />
+  <script src="/shared/bivec-chrome.js?v=20261225v190" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -135,8 +173,10 @@
     .silo-card strong { display:block; font-size:0.9rem; color:var(--brand); margin-bottom:0.25rem; }
     .silo-card span { font-size:0.81rem; color:var(--muted); }
   </style>
+  <meta property="og:locale" content="es_ES" />
 </head>
 <body>
+<a class="bvc-skip-link" href="#main-content">Saltar al contenido principal</a>
 <!-- BIVEC:HEADER:START -->
 <header id="siteHeader" class="bvc-hdr">
   <div class="bvc-hdr-in">
@@ -148,7 +188,7 @@
       <div class="bvc-nav-item" data-dd="tests">
         <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTests">Tests <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
         <div id="bvcDdTests" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Tests validados">
-          <a class="bvc-dd-a" href="/evaluacion/"><strong>Ver los 6 instrumentos gratis</strong><span>Comparativa, modalidades y manuales</span></a>
+          <a class="bvc-dd-a" href="/evaluacion/"><strong>Ver los 7 instrumentos gratis</strong><span>Comparativa, modalidades y manuales</span></a>
           <a class="bvc-dd-a" href="/big-five/"><strong>Big Five (Personalidad)</strong><span>120 preguntas · 30 facetas · IPIP-NEO-120</span></a>
           <a class="bvc-dd-a" href="/phq-gad/"><strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong><span>Tamizaje clínico · 16 preguntas · baremos</span></a>
           <a class="bvc-dd-a" href="/orientacion-vocacional/"><strong>Orientación Vocacional (Holland)</strong><span>30 actividades · carreras y salarios</span></a>
@@ -166,7 +206,7 @@
           <a class="bvc-dd-a" href="/herramientas/correlacion-spearman-apa7/"><strong>Correlación Spearman y Pearson</strong><span>Tabla APA 7 lista para tesis</span></a>
           <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk y K-S)</strong><span>Decide prueba paramétrica o no paramétrica</span></a>
           <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado (22 países)</strong><span>Plantilla editable en Word (.docx)</span></a>
-          <a class="bvc-dd-a" href="/herramientas/" style="border-top:1px solid #E2E8F0;margin-top:0.25rem;padding-top:0.55rem;"><strong>Ver las 17 calculadoras gratis →</strong><span>Muestra, KR-20, Mann-Whitney, Chi², baremos y RCI</span></a>
+          <a class="bvc-dd-a" href="/herramientas/" style="border-top:1px solid #E2E8F0;margin-top:0.25rem;padding-top:0.55rem;"><strong>Ver las 25 calculadoras gratis →</strong><span>Muestra, KR-20, Mann-Whitney, Chi², baremos y RCI</span></a>
         </div>
       </div>
 
@@ -199,7 +239,7 @@
 <div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
 <!-- BIVEC:HEADER:END -->
 
-<main>
+<main id="main-content">
   <nav class="crumb" aria-label="Ruta"><a href="/">Inicio</a> › <a href="/big-five/">Test Big Five (BF-ES)</a> › Selección de personal</nav>
   <h1>Test Big Five para Selección de Personal en PyMEs y RR.HH.</h1>
   <p class="meta-fresh">Guía aplicada de prueba psicotécnica para psicólogos laborales y RR.HH. · Por <a href="/nosotros/" style="color:#0F172A;font-weight:600;text-decoration:underline;text-underline-offset:2px;">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer" style="color:#142B47;text-decoration:underline;">ORCID 0009-0001-3526-946X</a>) · <time datetime="2026-12-18">18 dic 2026</time></p>
@@ -211,6 +251,7 @@
   <div class="cta-row" style="margin:0 0 1.4rem;">
     <a class="btn" href="/test-big-five-es/">Probar Test Big Five gratis →</a>
     <a class="btn btn-soft" href="/app/" rel="nofollow">Evaluar candidatos en Mi cuenta</a>
+    <a class="btn btn-soft" href="/test-big-five-es/archivos/Modelo_Informe_Seleccion_Personal_BigFive_BIVEC.docx" download>Descargar modelo de informe RR.HH. (Word .docx) ↓</a>
   </div>
 
   <figure style="margin:1.35rem 0 1.65rem;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:16px;padding:1rem;text-align:center;">
@@ -366,6 +407,27 @@
   </div>
 
   <h2>Más guías del Test Big Five</h2>
+  
+  <section id="roleBenchBox" style="background:#F8FAFC;border:1px solid #CBD5E1;border-radius:15px;padding:1.25rem 1.35rem;margin:1.75rem 0;" aria-label="Comparador interactivo de perfil Big Five por familia de puesto">
+    <h2 style="margin:0 0 .45rem;font-size:1.12rem;color:#142B47;">Comparador interactivo: facetas Big Five y preguntas STAR por puesto</h2>
+    <p style="margin:0 0 .85rem;font-size:.87rem;color:#475569;">Selecciona una familia de puesto para ver qué factores y facetas priorizar en el perfil BF-ES y qué preguntas STAR contrastar en entrevista:</p>
+    <div style="display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.9rem;">
+      <button type="button" class="btn btn-soft" onclick="showRole('ventas',this)">Comercial / Ventas B2B</button>
+      <button type="button" class="btn btn-soft" onclick="showRole('ti',this)">TI / Analítica / Ingeniería</button>
+      <button type="button" class="btn btn-soft" onclick="showRole('lider',this)">Gerencia / Liderazgo</button>
+      <button type="button" class="btn btn-soft" onclick="showRole('servicio',this)">Atención al Cliente / Salud</button>
+      <button type="button" class="btn btn-soft" onclick="showRole('ops',this)">Operaciones / Finanzas</button>
+    </div>
+    <div id="roleOut" style="background:#fff;border:1px solid #E2E8F0;border-left:4px solid #142B47;border-radius:11px;padding:1rem 1.1rem;font-size:.87rem;color:#1E293B;line-height:1.58;"></div>
+  </section>
+
+  <h2>Preguntas frecuentes sobre Big Five en selección de personal</h2>
+  <div style="margin:.85rem 0 1.5rem;">
+    <details open style="border:1px solid #E2E8F0;border-radius:12px;padding:.85rem 1rem;margin-bottom:.6rem;background:#fff;"><summary style="cursor:pointer;font-weight:700;font-size:.91rem;color:#0F172A;">¿Es legal usar el Test Big Five de BIVEC en selección de personal sin pagar licencias editoriales?</summary><p style="margin:.55rem 0 0;font-size:.88rem;color:#334155;">Sí. Los 120 reactivos de BF-ES provienen del dominio público científico internacional (IPIP-NEO-120; Goldberg et al., 2006; Johnson, 2014) bajo licencia CC0, por lo que cualquier empresa, psicólogo laboral o consultora puede aplicarlo legalmente sin comprar pines.</p></details>
+    <details style="border:1px solid #E2E8F0;border-radius:12px;padding:.85rem 1rem;margin-bottom:.6rem;background:#fff;"><summary style="cursor:pointer;font-weight:700;font-size:.91rem;color:#0F172A;">¿Puedo descartar a un candidato únicamente por su puntaje en Big Five?</summary><p style="margin:.55rem 0 0;font-size:.88rem;color:#334155;">No es recomendable ni ético. La personalidad predice estilos de desempeño (en especial Responsabilidad), pero debe integrarse siempre con una entrevista conductual STAR y pruebas técnicas del puesto.</p></details>
+    <details style="border:1px solid #E2E8F0;border-radius:12px;padding:.85rem 1rem;margin-bottom:.6rem;background:#fff;"><summary style="cursor:pointer;font-weight:700;font-size:.91rem;color:#0F172A;">¿Qué detecta el control de validez si un candidato responde para quedar bien?</summary><p style="margin:.55rem 0 0;font-size:.88rem;color:#334155;">El motor de BIVEC revisa velocidad de respuesta (segundos por ítem), patrones de marcado repetitivo (LongString) y variabilidad intrapersonal (IRV), alertando protocolos descuidados o inconsistentes antes de la entrevista.</p></details>
+    <details style="border:1px solid #E2E8F0;border-radius:12px;padding:.85rem 1rem;margin-bottom:.6rem;background:#fff;"><summary style="cursor:pointer;font-weight:700;font-size:.91rem;color:#0F172A;">¿Qué incluye el modelo de informe de selección de personal en Word descargable?</summary><p style="margin:.55rem 0 0;font-size:.88rem;color:#334155;">Incluye ficha del proceso, tabla de los 5 factores OCEAN y facetas prioritarias frente al puesto, guía de preguntas conductuales STAR, síntesis de fortalezas y riesgos para el onboarding de 90 días.</p></details>
+  </div>
   <div class="silo-links">
     <a class="silo-card" href="/big-five/">
       <strong>Guía completa Big Five (30 facetas) →</strong>
@@ -390,44 +452,48 @@
         <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio">
           <span class="bvc-brand-p">BIVEC
           <span class="bvc-brand-a">Open Lab</span></span></a>
-        <p>Proyecto independiente de psicometría abierta y gratuita en español, basado en instrumentos de dominio público y revisión por pares internacional.</p>
+        <p>Proyecto independiente de psicometría abierta y gratuita en español, basado en instrumentos de dominio público y normativa oficial vigente.</p>
         <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
       </div>
 
       <div class="bvc-ftr-col">
-        <p class="bvc-ftr-h">Tests validados</p>
-        <a href="/evaluacion/">Catálogo de 6 instrumentos</a>
+        <p class="bvc-ftr-h">Tests e instrumentos</p>
+        <a href="/evaluacion/">Catálogo de instrumentos gratis</a>
         <a href="/big-five/">Big Five (IPIP-NEO-120)</a>
         <a href="/phq-gad/">PHQ-9 y GAD-7</a>
         <a href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
         <a href="/burnout-laboral/">Burnout Laboral (CBI-19)</a>
+        <a href="/escala-rosenberg/">Autoestima de Rosenberg (RSES)</a>
       </div>
 
       <div class="bvc-ftr-col">
-        <p class="bvc-ftr-h">Tesis y herramientas</p>
+        <p class="bvc-ftr-h">Psicosocial LATAM</p>
+        <a href="/nom-035/">NOM-035 México (STPS)</a>
+        <a href="/riesgo-psicosocial-ecuador/">Riesgo Psicosocial Ecuador (MDT-58)</a>
+        <a href="/riesgo-psicosocial-ecuador/recursos/">Recursos MDT-58 / SUT Ecuador</a>
+        <a href="/riesgo-psicosocial-colombia/">Riesgo Psicosocial Colombia (Res. 2764)</a>
+        <a href="/riesgo-psicosocial-peru/">Riesgo Psicosocial Perú (SUNAFIL)</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Tesis y calculadoras</p>
         <a href="/tesis/">Guía y matriz para tesis</a>
-        <a href="/herramientas/">17 calculadoras APA 7</a>
+        <a href="/herramientas/">25 calculadoras APA 7 gratis</a>
+        <a href="/herramientas/conversor-tamano-efecto/">Conversor de tamaño del efecto</a>
         <a href="/instituciones/#planes">Planes y capacidades</a>
         <a href="/colaborar/">Auditar mi Excel</a>
         <a href="/app/" rel="nofollow">Mi cuenta</a>
       </div>
 
       <div class="bvc-ftr-col">
-        <p class="bvc-ftr-h">Proyecto y ética</p>
+        <p class="bvc-ftr-h">Proyecto y API</p>
         <a href="/nosotros/">Acerca del proyecto</a>
         <a href="/impacto/">Transparencia y estado</a>
         <a href="/privacidad/">Privacidad y anonimato</a>
         <a href="/terminos/">Términos y reembolsos</a>
-        <a href="/v/">Verificar constancia (QR)</a>
-      </div>
-
-      <div class="bvc-ftr-col">
-        <p class="bvc-ftr-h">Desarrolladores e IA</p>
-        <a href="/developers/">Portal API, MCP y PyPI</a>
-        <a href="/en/datasets/">Datasets abiertos (EN)</a>
-        <a href="/llms.txt">Índice técnico (llms.txt)</a>
-        <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer">GitHub (código MIT) ↗</a>
-        <a href="https://huggingface.co/bivec-open-lab" target="_blank" rel="noopener noreferrer">Hugging Face / Zenodo ↗</a>
+        <a href="/permanencia/">Preservación y DOIs</a>
+        <a href="/developers/">API, MCP y PyPI</a>
+        <a href="/en/">English Docs (EN)</a>
       </div>
     </div>
     <div class="bvc-ftr-bot">
@@ -437,5 +503,21 @@
   </div>
 </footer>
 <!-- BIVEC:FOOTER:END -->
+<script>
+(function(){
+  var ROLES = {
+    ventas: { t: "Comercial / Ventas Consultivas B2B", f: "Responsabilidad alta (C4 Orientación al logro, C5 Autodisciplina), Extraversión medio-alta (E3 Asertividad, E4 Nivel de actividad) y Estabilidad Emocional (tolerancia al rechazo).", w: "Cuidado con Amabilidad extrema sin Asertividad (dificultad para cerrar precios o negociar).", s: "STAR sugerida: Cuéntame una negociación difícil donde el cliente objetó el presupuesto. ¿Cómo sostuviste la propuesta y cuál fue el cierre?" },
+    ti: { t: "TI, Analítica de Datos e Ingeniería", f: "Responsabilidad alta (C2 Orden, C6 Cautela), Apertura intelectual (O5 Intelecto) y Estabilidad Emocional estable ante incidencias en producción.", w: "Extraversión baja NO es un defecto en roles técnicos; indaga colaboración asíncrona y documentación.", s: "STAR sugerida: Describe un fallo crítico o bug complejo bajo presión de entrega. ¿Cómo diagnosticaste la causa raíz paso a paso?" },
+    lider: { t: "Gerencia, Jefaturas y Liderazgo de Equipos", f: "Estabilidad Emocional alta (N2 baja Hostilidad, N6 control bajo estrés), Responsabilidad alta (C1 Autoeficacia, C3 Sentido del deber) y equilibrio entre Asertividad (E3) y Cooperación (A4).", w: "Vigila Asertividad muy alta combinada con baja Amabilidad (riesgo de liderazgo autoritario y rotación).", s: "STAR sugerida: Háblame de un conflicto de desempeño con un colaborador clave. ¿Cómo diste retroalimentación y qué cambió después?" },
+    servicio: { t: "Atención al Cliente, Educación y Salud", f: "Amabilidad alta (A3 Altruismo, A6 Sensibilidad), Estabilidad Emocional sólida y Responsabilidad (C3 Sentido del deber).", w: "Con alta empatía y baja estabilidad emocional existe mayor vulnerabilidad al burnout con usuarios demandantes.", s: "STAR sugerida: Recuerda un usuario o paciente muy molesto por un error ajeno a ti. ¿Qué dijiste e hiciste para desescalar la situación?" },
+    ops: { t: "Operaciones, Calidad, Auditoría y Finanzas", f: "Responsabilidad muy alta (C2 Orden, C3 Sentido del deber, C6 Cautela) y Estabilidad Emocional consistente.", w: "Apertura muy alta en procesos estrictamente regulados puede generar fricción si el puesto no permite innovación.", s: "STAR sugerida: Cuéntame una ocasión en que detectaste una inconsistencia o riesgo antes de que afectara una entrega o auditoría." }
+  };
+  window.showRole = function(key){
+    var d = ROLES[key] || ROLES.ventas;
+    document.getElementById("roleOut").innerHTML = "<strong>" + d.t + "</strong><ul style='margin:.45rem 0 0;padding-left:1.15rem;'><li><strong>Foco Big Five:</strong> " + d.f + "</li><li><strong>Cruce a vigilar:</strong> " + d.w + "</li><li><strong>" + d.s + "</strong></li></ul>";
+  };
+  window.showRole("ventas");
+})();
+</script>
 </body>
 </html>

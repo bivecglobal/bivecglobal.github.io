@@ -93,9 +93,10 @@
 </script>
   <!-- BIVEC:CHROME:START -->
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
-  <link rel="stylesheet" href="/shared/inter.css?v=20261225v183" />
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261225v183" />
-  <script src="/shared/bivec-chrome.js?v=20261225v183" defer></script>
+  <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
+  <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261225v190" />
+  <script src="/shared/bivec-chrome.js?v=20261225v190" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -154,8 +155,10 @@
       .mirror-card { padding:1.25rem; }
     }
   </style>
+  <meta property="og:locale" content="es_ES" />
 </head>
 <body>
+<a class="bvc-skip-link" href="#main-content">Saltar al contenido principal</a>
 <!-- BIVEC:HEADER:START -->
 <header id="siteHeader" class="bvc-hdr">
   <div class="bvc-hdr-in">
@@ -167,7 +170,7 @@
       <div class="bvc-nav-item" data-dd="tests">
         <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTests">Tests <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
         <div id="bvcDdTests" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Tests validados">
-          <a class="bvc-dd-a" href="/evaluacion/"><strong>Ver los 6 instrumentos gratis</strong><span>Comparativa, modalidades y manuales</span></a>
+          <a class="bvc-dd-a" href="/evaluacion/"><strong>Ver los 7 instrumentos gratis</strong><span>Comparativa, modalidades y manuales</span></a>
           <a class="bvc-dd-a" href="/big-five/"><strong>Big Five (Personalidad)</strong><span>120 preguntas · 30 facetas · IPIP-NEO-120</span></a>
           <a class="bvc-dd-a" href="/phq-gad/"><strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong><span>Tamizaje clínico · 16 preguntas · baremos</span></a>
           <a class="bvc-dd-a" href="/orientacion-vocacional/"><strong>Orientación Vocacional (Holland)</strong><span>30 actividades · carreras y salarios</span></a>
@@ -185,7 +188,7 @@
           <a class="bvc-dd-a" href="/herramientas/correlacion-spearman-apa7/"><strong>Correlación Spearman y Pearson</strong><span>Tabla APA 7 lista para tesis</span></a>
           <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk y K-S)</strong><span>Decide prueba paramétrica o no paramétrica</span></a>
           <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado (22 países)</strong><span>Plantilla editable en Word (.docx)</span></a>
-          <a class="bvc-dd-a" href="/herramientas/" style="border-top:1px solid #E2E8F0;margin-top:0.25rem;padding-top:0.55rem;"><strong>Ver las 17 calculadoras gratis →</strong><span>Muestra, KR-20, Mann-Whitney, Chi², baremos y RCI</span></a>
+          <a class="bvc-dd-a" href="/herramientas/" style="border-top:1px solid #E2E8F0;margin-top:0.25rem;padding-top:0.55rem;"><strong>Ver las 25 calculadoras gratis →</strong><span>Muestra, KR-20, Mann-Whitney, Chi², baremos y RCI</span></a>
         </div>
       </div>
 
@@ -218,8 +221,8 @@
 <div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
 <!-- BIVEC:HEADER:END -->
 
-<main>
-  <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>17 herramientas APA 7 · 100 % en tu navegador</span>
+<main id="main-content">
+  <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>25 calculadoras APA 7 · 100 % en tu navegador</span>
   <h1>Calculadoras gratuitas APA 7 para tesis y encuestas</h1>
   <p class="lead">Pega tus columnas desde Excel y descarga la tabla y el párrafo listos en Word (.docx) sin subir tus datos a ningún servidor. Organizadas por etapa del Capítulo III y IV.</p>
 
@@ -231,11 +234,11 @@
   <div class="tool-filter-bar" role="search">
     <input id="toolSearch" class="tool-search" type="search" placeholder="Buscar: Spearman, Alfa, V de Aiken..." aria-label="Buscar calculadora estadística" oninput="filterToolsGrid()" />
     <div class="tool-tabs" role="tablist" aria-label="Filtrar por categoría">
-      <button type="button" class="tool-tab active" data-tcat="all" onclick="setToolCat('all',this)">Todas (17)</button>
-      <button type="button" class="tool-tab" data-tcat="inicio" onclick="setToolCat('inicio',this)">Muestra y ética (2)</button>
-      <button type="button" class="tool-tab" data-tcat="validez" onclick="setToolCat('validez',this)">Validez y fiabilidad (6)</button>
-      <button type="button" class="tool-tab" data-tcat="pruebas" onclick="setToolCat('pruebas',this)">Pruebas APA 7 (6)</button>
-      <button type="button" class="tool-tab" data-tcat="baremos" onclick="setToolCat('baremos',this)">Baremos y clínica (3)</button>
+      <button type="button" class="tool-tab active" data-tcat="all" onclick="setToolCat('all',this)" role="tab" aria-selected="true">Todas (27)</button>
+      <button type="button" class="tool-tab" data-tcat="inicio" onclick="setToolCat('inicio',this)" role="tab" aria-selected="false">Muestra y potencia (5)</button>
+      <button type="button" class="tool-tab" data-tcat="validez" onclick="setToolCat('validez',this)" role="tab" aria-selected="false">Validez y fiabilidad (7)</button>
+      <button type="button" class="tool-tab" data-tcat="pruebas" onclick="setToolCat('pruebas',this)" role="tab" aria-selected="false">Pruebas APA 7 (12)</button>
+      <button type="button" class="tool-tab" data-tcat="baremos" onclick="setToolCat('baremos',this)" role="tab" aria-selected="false">Baremos y clínica (3)</button>
     </div>
   </div>
 
@@ -243,7 +246,7 @@
     <section class="tool-group" data-gcat="inicio">
       <div class="tool-group-hd">
         <h2>1. Antes de aplicar: muestra y consentimiento ético</h2>
-        <span>2 herramientas · Word (.docx) y PDF</span>
+        <span>3 herramientas · Word (.docx) y PDF</span>
       </div>
       <div class="tools-grid">
         <a class="tool-card" data-cat="inicio" data-keywords="muestra infinita finita cochran calculo muestral n participantes encuestas" href="/herramientas/tamano-muestral-tesis/">
@@ -254,13 +257,17 @@
           <div><div class="tool-top"><span class="tool-tag">Ética · 22 países</span></div><h3>Carta de Consentimiento Informado (Adultos o Menores)</h3><p>Elige tu país y descarga la carta ética editable en Word (.docx) o PDF A4 para comité.</p></div>
           <span class="tool-cta">Crear carta en Word →</span>
         </a>
+        <a class="tool-card" data-cat="inicio" data-keywords="potencia estadistica gpower g*power a priori muestra minima efecto beta" href="/herramientas/potencia-estadistica-gpower/">
+          <div><div class="tool-top"><span class="tool-tag">Nuevo · G*Power web</span></div><h3>Potencia Estadística y Muestra A Priori (Tipo G*Power)</h3><p>Calcula N mínimo exacto (t, ANOVA, r, Chi²) con paridad G*Power 3.1 y justificación CEISH en Word.</p></div>
+          <span class="tool-cta">Calcular potencia →</span>
+        </a>
       </div>
     </section>
 
     <section class="tool-group" data-gcat="validez">
       <div class="tool-group-hd">
         <h2>2. Validez por jueces y fiabilidad de tu instrumento</h2>
-        <span>6 herramientas · Salida Word APA 7</span>
+        <span>7 herramientas · Salida Word APA 7</span>
       </div>
       <div class="tools-grid">
         <a class="tool-card" data-cat="validez" data-keywords="juicio de expertos validez contenido aiken v aiken jueces" href="/herramientas/v-de-aiken/">
@@ -287,13 +294,17 @@
           <div><div class="tool-top"><span class="tool-tag">Validez AFC / SEM</span></div><h3>Varianza Media Extraída (AVE) y Fiabilidad Compuesta (CR)</h3><p>Pega cargas factoriales de Jamovi, AMOS o R para comprobar AVE ≥ 0,50 y discriminante √AVE.</p></div>
           <span class="tool-cta">Calcular AVE y CR →</span>
         </a>
+        <a class="tool-card" data-cat="validez" data-keywords="kmo bartlett esfericidad analisis factorial exploratorio afe msa anti imagen" href="/herramientas/kmo-bartlett-online/">
+          <div><div class="tool-top"><span class="tool-tag">Nuevo · AFE</span></div><h3>Índice KMO y Esfericidad de Bartlett (AFE)</h3><p>Verifica adecuación muestral KMO, MSA anti-imagen por ítem y determinante det(R) desde Excel en Word.</p></div>
+          <span class="tool-cta">Calcular KMO y Bartlett →</span>
+        </a>
       </div>
     </section>
 
     <section class="tool-group" data-gcat="pruebas">
       <div class="tool-group-hd">
         <h2>3. Pruebas de hipótesis y tamaño del efecto (Capítulo IV)</h2>
-        <span>6 herramientas · Salida Word APA 7</span>
+        <span>12 herramientas · Salida Word APA 7</span>
       </div>
       <div class="tools-grid">
         <a class="tool-card" data-cat="pruebas" data-keywords="spearman pearson rho correlacion relacion variables r" href="/herramientas/correlacion-spearman-apa7/">
@@ -315,6 +326,31 @@
         <a class="tool-card" data-cat="pruebas" data-keywords="conversor eta cuadrado odds ratio r pearson d cohen metaanalisis" href="/herramientas/conversor-tamano-efecto/">
           <div><div class="tool-top"><span class="tool-tag">Equivalencias</span></div><h3>Conversor de Tamaño del Efecto (d, r, η² y OR)</h3><p>Convierte al instante entre d de Cohen, r de Pearson, eta cuadrado, f de Cohen y Odds Ratio.</p></div>
           <span class="tool-cta">Convertir métricas →</span>
+        </a>
+        
+        <a class="tool-card" data-cat="pruebas" data-keywords="t de student t student welch muestras independientes relacionadas pre post levene" href="/herramientas/t-de-student-apa7/">
+          <div><div class="tool-top"><span class="tool-tag">Nuevo · 2 grupos</span></div><h3>Prueba t de Student (Independiente, Welch y Relacionada)</h3><p>Incluye prueba de Levene, t clásica y Welch, Pre-Post, d de Cohen, g de Hedges e IC 95 % en Word.</p></div>
+          <span class="tool-cta">Calcular t de Student →</span>
+        </a>
+        <a class="tool-card" data-cat="pruebas" data-keywords="wilcoxon rangos con signo pre post muestras relacionadas no parametrica kerby" href="/herramientas/prueba-wilcoxon-apa7/">
+          <div><div class="tool-top"><span class="tool-tag">Nuevo · Pre-Post</span></div><h3>Prueba de Wilcoxon (Rangos con Signo) APA 7</h3><p>Compara Pre y Post sin normalidad con W, Z corregido por empates, r biserial de Kerby y Word.</p></div>
+          <span class="tool-cta">Calcular Wilcoxon →</span>
+        </a>
+        <a class="tool-card" data-cat="pruebas" data-keywords="kruskal wallis dunn bonferroni holm tres grupos no parametrica rangos" href="/herramientas/kruskal-wallis-apa7/">
+          <div><div class="tool-top"><span class="tool-tag">Nuevo · 3+ grupos</span></div><h3>Kruskal-Wallis (H) y Post-Hoc de Dunn APA 7</h3><p>Compara 3 o más grupos no normales con ε², η²_H y pares ajustados Dunn-Bonferroni y Holm en Word.</p></div>
+          <span class="tool-cta">Calcular Kruskal-Wallis →</span>
+        </a>
+        <a class="tool-card" data-cat="pruebas" data-keywords="anova un factor tukey hsd welch levene eta cuadrado omega cuadrado tres grupos" href="/herramientas/anova-un-factor-apa7/">
+          <div><div class="tool-top"><span class="tool-tag">Nuevo · 3+ grupos</span></div><h3>ANOVA de Un Factor (+ Tukey HSD, Welch y ω²)</h3><p>Tabla ANOVA completa, prueba de Levene, ANOVA de Welch y post-hoc Tukey-Kramer HSD en Word APA 7.</p></div>
+          <span class="tool-cta">Calcular ANOVA →</span>
+        </a>
+        <a class="tool-card" data-cat="pruebas" data-keywords="regresion lineal simple mco r2 beta pendiente ecuacion durbin watson" href="/herramientas/regresion-lineal-simple-apa7/">
+          <div><div class="tool-top"><span class="tool-tag">Nuevo · Predictivo</span></div><h3>Regresión Lineal Simple (R², β, Gráfico) APA 7</h3><p>Estima Ŷ = B₀ + B₁X, R² ajustado, F, coeficientes con IC 95 %, Durbin-Watson y gráfico de dispersión.</p></div>
+          <span class="tool-cta">Calcular regresión →</span>
+        </a>
+        <a class="tool-card" data-cat="pruebas" data-keywords="tabla descriptivos matriz correlaciones apa 7 media desviacion asimetria curtosis pearson spearman" href="/herramientas/tabla-descriptivos-correlaciones-apa7/">
+          <div><div class="tool-top"><span class="tool-tag">Nuevo · 2 tablas Word</span></div><h3>Tabla de Descriptivos y Matriz de Correlaciones APA 7</h3><p>Pega 2 a 15 variables y descarga en un solo Word Tabla 1 (M, DE, g₁, g₂) y Tabla 2 triangular con asteriscos.</p></div>
+          <span class="tool-cta">Generar tablas APA 7 →</span>
         </a>
         <a class="tool-card" data-cat="pruebas" data-keywords="wilcoxon kruskal wallis anova t pareada pre post pretest postest tres grupos" href="/herramientas/contraste-hipotesis-apa7/">
           <div><div class="tool-top"><span class="tool-tag">Pre–Post y 3+ grupos</span></div><h3>Selector de Contraste de Hipótesis (Wilcoxon / Kruskal-Wallis)</h3><p>Panel unificado para pruebas pareadas (Wilcoxon / t pareada) y 3 a 6 grupos (Kruskal-Wallis).</p></div>
@@ -365,7 +401,7 @@
   <div id="toolsEmpty" style="display:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.5rem 1.25rem;text-align:center;margin-bottom:2rem;" role="status">
     <strong style="display:block;font-size:0.96rem;color:var(--ink);margin-bottom:0.35rem;">No encontramos una calculadora con ese término</strong>
     <p style="margin:0 0 0.9rem;font-size:0.85rem;color:var(--muted);">Prueba con palabras como <em>Alfa</em>, <em>V de Aiken</em>, <em>Spearman</em>, <em>Shapiro</em>, <em>baremos</em> o muestra todas las herramientas.</p>
-    <button type="button" class="btn btn-outline" style="min-height:40px;font-size:0.84rem;cursor:pointer;" onclick="resetToolsFilter()">Ver las 17 calculadoras</button>
+    <button type="button" class="btn btn-outline" style="min-height:40px;font-size:0.84rem;cursor:pointer;" onclick="resetToolsFilter()">Ver las 25 calculadoras</button>
   </div>
 
   <section class="mirror-card mirror-box" aria-labelledby="secMirror">
@@ -466,44 +502,48 @@
         <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio">
           <span class="bvc-brand-p">BIVEC
           <span class="bvc-brand-a">Open Lab</span></span></a>
-        <p>Proyecto independiente de psicometría abierta y gratuita en español, basado en instrumentos de dominio público y revisión por pares internacional.</p>
+        <p>Proyecto independiente de psicometría abierta y gratuita en español, basado en instrumentos de dominio público y normativa oficial vigente.</p>
         <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
       </div>
 
       <div class="bvc-ftr-col">
-        <p class="bvc-ftr-h">Tests validados</p>
-        <a href="/evaluacion/">Catálogo de 6 instrumentos</a>
+        <p class="bvc-ftr-h">Tests e instrumentos</p>
+        <a href="/evaluacion/">Catálogo de instrumentos gratis</a>
         <a href="/big-five/">Big Five (IPIP-NEO-120)</a>
         <a href="/phq-gad/">PHQ-9 y GAD-7</a>
         <a href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
         <a href="/burnout-laboral/">Burnout Laboral (CBI-19)</a>
+        <a href="/escala-rosenberg/">Autoestima de Rosenberg (RSES)</a>
       </div>
 
       <div class="bvc-ftr-col">
-        <p class="bvc-ftr-h">Tesis y herramientas</p>
+        <p class="bvc-ftr-h">Psicosocial LATAM</p>
+        <a href="/nom-035/">NOM-035 México (STPS)</a>
+        <a href="/riesgo-psicosocial-ecuador/">Riesgo Psicosocial Ecuador (MDT-58)</a>
+        <a href="/riesgo-psicosocial-ecuador/recursos/">Recursos MDT-58 / SUT Ecuador</a>
+        <a href="/riesgo-psicosocial-colombia/">Riesgo Psicosocial Colombia (Res. 2764)</a>
+        <a href="/riesgo-psicosocial-peru/">Riesgo Psicosocial Perú (SUNAFIL)</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Tesis y calculadoras</p>
         <a href="/tesis/">Guía y matriz para tesis</a>
-        <a href="/herramientas/">17 calculadoras APA 7</a>
+        <a href="/herramientas/">25 calculadoras APA 7 gratis</a>
+        <a href="/herramientas/conversor-tamano-efecto/">Conversor de tamaño del efecto</a>
         <a href="/instituciones/#planes">Planes y capacidades</a>
         <a href="/colaborar/">Auditar mi Excel</a>
         <a href="/app/" rel="nofollow">Mi cuenta</a>
       </div>
 
       <div class="bvc-ftr-col">
-        <p class="bvc-ftr-h">Proyecto y ética</p>
+        <p class="bvc-ftr-h">Proyecto y API</p>
         <a href="/nosotros/">Acerca del proyecto</a>
         <a href="/impacto/">Transparencia y estado</a>
         <a href="/privacidad/">Privacidad y anonimato</a>
         <a href="/terminos/">Términos y reembolsos</a>
-        <a href="/v/">Verificar constancia (QR)</a>
-      </div>
-
-      <div class="bvc-ftr-col">
-        <p class="bvc-ftr-h">Desarrolladores e IA</p>
-        <a href="/developers/">Portal API, MCP y PyPI</a>
-        <a href="/en/datasets/">Datasets abiertos (EN)</a>
-        <a href="/llms.txt">Índice técnico (llms.txt)</a>
-        <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer">GitHub (código MIT) ↗</a>
-        <a href="https://huggingface.co/bivec-open-lab" target="_blank" rel="noopener noreferrer">Hugging Face / Zenodo ↗</a>
+        <a href="/permanencia/">Preservación y DOIs</a>
+        <a href="/developers/">API, MCP y PyPI</a>
+        <a href="/en/">English Docs (EN)</a>
       </div>
     </div>
     <div class="bvc-ftr-bot">

@@ -25,9 +25,10 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://somosbivec.com/nom-035/img/og-nom-035.png" />
   <link rel="preconnect" href="https://api.somosbivec.com" crossorigin />
-  <link rel="stylesheet" href="/shared/inter.css?v=20261225v183" />
-  <link rel="stylesheet" href="/shared/psicosocial-runner.css?v=20261224v182" />
-  <link rel="stylesheet" href="/shared/psicosocial-panel.css?v=20261224v182" />
+  <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
+  <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
+  <link rel="stylesheet" href="/shared/psicosocial-runner.css?v=20261225v190" />
+  <link rel="stylesheet" href="/shared/psicosocial-panel.css?v=20261225v190" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -69,6 +70,7 @@
   </script>
 </head>
 <body>
+<a class="bvc-skip-link" href="#main-content">Saltar al contenido principal</a>
 <div id="bivecToast" class="toast-pill no-print" role="status" aria-live="polite"></div>
 
 <script>try{var _sp=new URLSearchParams(location.search);if(_sp.get("panel")||_sp.get("estudio")||_sp.get("code"))document.body.classList.add("boot-hide");if(_sp.get("panel"))document.body.classList.add("panel-mode");if(_sp.get("estudio")||_sp.get("code"))document.body.classList.add("invite-mode");if(localStorage.getItem("bivec:session"))document.body.classList.add("has-sess");}catch(e){}</script>
@@ -96,11 +98,11 @@
 
 <div id="psicoPanelRoot"></div>
 
-<main class="app-wrap">
+<main id="main-content" class="app-wrap">
   <!-- 0. EVALUACIÓN CERRADA (h2, nunca h1 oculto) -->
   <section id="scrClosed" class="screen stage card">
     <div class="eyebrow"><span class="eyebrow-dot"></span> RECOLECCIÓN FINALIZADA</div>
-    <h2 style="margin:0 0 0.4rem;font-size:1.45rem;color:var(--accent);">Evaluación cerrada</h2>
+    <p style="margin:0 0 0.4rem;font-size:1.45rem;font-weight:700;color:var(--accent);">Evaluación cerrada</p>
     <p style="margin:0;color:var(--muted);font-size:0.93rem;">Este enlace organizacional ya cerró su periodo de recolección. Si necesitas soporte, contacta a Recursos Humanos o al responsable del estudio.</p>
   </section>
 
@@ -155,7 +157,7 @@
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
         <span id="btnStartLbl">Comenzar cuestionario</span>
       </button>
-      <a id="btnGroupCta" class="btn btn-soft" href="/app/?view=grupos&inst=nom035&mode=register" rel="nofollow">Evaluar a mi empresa (enlace anónimo)</a>
+      <a id="btnGroupCta" class="btn btn-soft" href="/app/?view=grupos&amp;inst=nom035&amp;mode=register" rel="nofollow">Evaluar a mi empresa (enlace anónimo)</a>
       <button type="button" class="btn btn-ghost" id="btnClearSaved" style="display:none;">Empezar de nuevo</button>
     </div>
 
@@ -256,7 +258,7 @@
       <h3>¿Necesitas el Informe Oficial Numeral 7.7 para inspección STPS?</h3>
       <p>El resultado anterior es una <strong>autoevaluación personal (n = 1)</strong>. Para obtener la <strong>Carpeta de Inspección NOM-035 (.zip)</strong> con el Informe Maestro Numeral 7.7 en Word (20 a 32 páginas), Mapa de Calor por Área (con supresión k &lt; 5), Excel SPSS/R y Cartel QR imprimible, crea tu estudio grupal anónimo (1 a 15 trabajadores gratis en tu primer piloto; hasta 500 por $29 USD pago único).</p>
       <div class="btn-row">
-        <a class="btn" href="/app/?view=grupos&inst=nom035&mode=register" rel="nofollow">Crear enlace grupal anónimo →</a>
+        <a class="btn" href="/app/?view=grupos&amp;inst=nom035&amp;mode=register" rel="nofollow">Crear enlace grupal anónimo →</a>
         <a class="btn btn-soft" href="/nom-035/archivos/Ejemplo_Informe_Maestro_NOM035_60_Empleados_BIVEC.docx" download>Descargar ejemplo real (60 empleados, Word)</a>
       </div>
     </div>
@@ -272,19 +274,35 @@
   </div>
 </div>
 
-<script src="/shared/bivec-download.js?v=20261225v183"></script>
-<script src="/shared/bivec-consent-legal.js?v=20261225v183"></script>
-<script src="/shared/bivec-paywall.js?v=20261225v183"></script>
-<script src="/shared/bivec-local-roster.js?v=20261225v183"></script>
-<script src="/shared/nom035-engine.js?v=20261225v183"></script>
-<script src="/shared/psicosocial-reports.js?v=20261225v183"></script>
-<script src="/shared/psicosocial-panel.js?v=20261225v183"></script>
+<script src="/shared/bivec-download.js?v=20261225v190"></script>
+<script src="/shared/bivec-consent-legal.js?v=20261225v190"></script>
+<script src="/shared/nom035-engine.js?v=20261225v190"></script>
 <script>
 (function () {
   "use strict";
+
+  var _psicoPanelPromise = null;
+  function loadScriptAsync(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement("script");
+      s.src = src; s.async = false;
+      s.onload = resolve; s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+  function ensurePsicoPanelAssets() {
+    if (window.BivecPsicoPanel && window.BivecPsicoReports) return Promise.resolve();
+    if (!_psicoPanelPromise) {
+      var v = "20261225v190";
+      var urls = ["/shared/bivec-paywall.js","/shared/bivec-local-roster.js","/shared/psicosocial-reports.js","/shared/psicosocial-panel.js"].map(function (u) { return u + "?v=" + v; });
+      _psicoPanelPromise = urls.reduce(function (p, u) { return p.then(function () { return loadScriptAsync(u); }); }, Promise.resolve());
+    }
+    return _psicoPanelPromise;
+  }
+
   var API = "https://api.somosbivec.com";
   var NOM = window.BivecNOM035;
-  var REP = window.BivecPsicoReports;
+  var REP = null;
   var K_QTHEME = "bivec:quiz_theme";
 
   var qs = new URLSearchParams(window.location.search);
@@ -297,8 +315,13 @@
   // Panel mode (?panel=CODE)
   if (panelCode) {
     var panelRoot = document.getElementById("psicoPanelRoot");
-    if (window.BivecPsicoPanel && panelRoot) {
-      window.BivecPsicoPanel.mount({ suite: "nom035", code: panelCode, rootEl: panelRoot });
+    if (panelRoot) {
+      panelRoot.innerHTML = '<div style="max-width:720px;margin:2rem auto;padding:1.5rem;text-align:center;color:#475569;font-size:.9rem;">Cargando panel organizacional…</div>';
+      ensurePsicoPanelAssets().then(function () {
+        if (window.BivecPsicoPanel) window.BivecPsicoPanel.mount({ suite: "nom035", code: panelCode, rootEl: panelRoot });
+      }).catch(function () {
+        panelRoot.innerHTML = '<div style="max-width:720px;margin:2rem auto;padding:1.5rem;text-align:center;color:#991b1b;">Error al cargar el panel. Recarga la página.</div>';
+      });
     }
     return;
   }
@@ -328,7 +351,8 @@
 
   function esc(s) { return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
   function getSessTok() { try { return localStorage.getItem("bivec:session") || ""; } catch (e) { return ""; } }
-  function progKey() { return "bivec:nom035_prog_v18_" + (ST.studyCode || "open"); }
+  function progKey() { return "bivec:nom035_prog_v19_" + (ST.studyCode || "open") + "_" + (ST.guide || "g2"); }
+  function progStore() { return ST.studyCode ? sessionStorage : localStorage; }
 
   var _toastT = null;
   function showToast(msg, isErr) {
@@ -391,7 +415,7 @@
 
   function saveProgress() {
     try {
-      localStorage.setItem(progKey(), JSON.stringify({
+      progStore().setItem(progKey(), JSON.stringify({
         guide: ST.guide, stepIdx: ST.stepIdx, answers: ST.answers, filters: ST.filters,
         rts: ST.rts, startedAt: ST.startedAt, subId: ST.submissionId, ts: Date.now()
       }));
@@ -399,7 +423,7 @@
   }
   function loadProgress() {
     try {
-      var raw = localStorage.getItem(progKey()) || sessionStorage.getItem(progKey());
+      var raw = progStore().getItem(progKey());
       var d = JSON.parse(raw || "null");
       if (!d || !d.answers || !Object.keys(d.answers).length) return null;
       if (d.ts && (Date.now() - d.ts) > 86400000) { clearProgress(); return null; }
@@ -606,6 +630,14 @@
       }
     } else {
       ST.answers[step.id] = val;
+      if (ST.guide === "g1" && /^s1_/.test(String(step.id))) {
+        var s1None = NOM.GUIA1_SECTIONS[0].items.every(function (it) { return ST.answers[it.id] === false; });
+        if (s1None) {
+          NOM.GUIA1_SECTIONS.slice(1).forEach(function (sec) {
+            sec.items.forEach(function (it) { delete ST.answers[it.id]; });
+          });
+        }
+      }
     }
 
     var host = document.getElementById("qOpts");
@@ -716,7 +748,7 @@
         '<option value="__OTHER__">Otra área</option>';
       host.innerHTML = '<label for="finAreaSel">Área o departamento de trabajo</label>' +
         '<select id="finAreaSel">' + opts + '</select>' +
-        '<input id="finAreaOther" type="text" maxlength="50" placeholder="Escribe el nombre de tu área" style="display:none;margin-top:0.5rem;" />';
+        '<input id="finAreaOther" type="text" maxlength="50" placeholder="Escribe el nombre de tu área" style="display:none;margin-top:0.5rem;" / aria-label="Escribe el nombre de tu área">';
       var sel = document.getElementById("finAreaSel");
       sel.addEventListener("change", function () {
         document.getElementById("finAreaOther").style.display = sel.value === "__OTHER__" ? "block" : "none";
@@ -844,7 +876,7 @@
 
     var actionsHtml = isDirect
       ? '<a class="btn" href="?panel=' + encodeURIComponent(ST.studyCode) + '">Abrir informe en mi panel →</a>' +
-        '<a class="btn btn-soft" href="/app/">← Volver a Mi cuenta</a>' +
+        '<a class="btn btn-soft" href="/app/" rel="nofollow">← Volver a Mi cuenta</a>' +
         '<button type="button" class="btn btn-ghost" id="btnCopyFolio">Copiar comprobante</button>'
       : '<button type="button" class="btn" id="btnCopyFolio">Copiar comprobante</button>' +
         '<button type="button" class="btn btn-soft" id="btnDlRecPdf">Descargar constancia (PDF A4)</button>';
@@ -871,9 +903,7 @@
     if (cp) cp.addEventListener("click", function () { copyText(ST.receiptCode, "Folio copiado: " + ST.receiptCode); });
     var dl = document.getElementById("btnDlRecPdf");
     if (dl) dl.addEventListener("click", function () {
-      if (window.BivecPsicoPanel && window.BivecPsicoPanel.downloadParticipantReceiptPdf) {
-        window.BivecPsicoPanel.downloadParticipantReceiptPdf({ instrumentLabel: instLbl, studyCode: ST.studyCode, receiptCode: ST.receiptCode, institution: orgName });
-      }
+      ensurePsicoPanelAssets().then(function(){ if(window.BivecPsicoPanel && window.BivecPsicoPanel.downloadParticipantReceiptPdf) window.BivecPsicoPanel.downloadParticipantReceiptPdf({ instrumentLabel: instLbl, studyCode: ST.studyCode, receiptCode: ST.receiptCode, institution: orgName }); });
     });
   }
 
@@ -981,13 +1011,11 @@
     var bG1 = document.getElementById("btnDlG1Docx");
     if (bG1) bG1.addEventListener("click", function () {
       var o = { name: (document.getElementById("g1Org") && document.getElementById("g1Org").value.trim()) || "", evaluator: (document.getElementById("g1Eval") && document.getElementById("g1Eval").value.trim()) || "" };
-      REP.downloadNom035Guia1Docx({ result: res, org: o });
+      ensurePsicoPanelAssets().then(function () { if (window.BivecPsicoReports && window.BivecPsicoReports.downloadNom035Guia1Docx) window.BivecPsicoReports.downloadNom035Guia1Docx({ result: res, org: o }); });
     });
     var bPdf = document.getElementById("btnDlPersonalPdf");
     if (bPdf) bPdf.addEventListener("click", function () {
-      if (window.BivecPsicoPanel && window.BivecPsicoPanel.generateVectorPdf) {
-        window.BivecPsicoPanel.generateVectorPdf({ suite: "nom035", res: res, isGroup: false, isG1: isG1, folio: ST.receiptCode || "MODO-PRUEBA", st: { title: "Autoevaluación personal " + instLbl, instrument_id: res.instrumentId } });
-      } else { window.print(); }
+      ensurePsicoPanelAssets().then(function(){ if(window.BivecPsicoPanel && window.BivecPsicoPanel.generateVectorPdf) window.BivecPsicoPanel.generateVectorPdf({ suite: "nom035", res: res, isGroup: false, isG1: isG1, folio: ST.receiptCode || "MODO-PRUEBA", st: { title: "Autoevaluación personal " + instLbl, instrument_id: res.instrumentId } }); else window.print(); }).catch(function(){ window.print(); });
     });
     var bRe = document.getElementById("btnRestart");
     if (bRe) bRe.addEventListener("click", function () {
@@ -1089,11 +1117,10 @@
         var ban = document.getElementById("studyBanner");
         ban.innerHTML = '<strong>Evaluación organizacional anónima (0 PII):</strong> ' + esc(data.institution || data.title || "Centro de trabajo") + ' · Código <code>' + esc(ST.studyCode) + '</code>.';
         ban.classList.add("show");
+        syncSavedHint();
         if (isDirectStart) {
-          document.getElementById("chkConsent").checked = true;
-          startQuiz(null);
-        } else {
-          syncSavedHint();
+          var cbEl = document.getElementById("consentBox");
+          if (cbEl) cbEl.scrollIntoView({ behavior: "smooth", block: "center" });
         }
       })
       .catch(function () {

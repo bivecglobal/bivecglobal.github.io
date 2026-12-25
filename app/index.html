@@ -8,8 +8,8 @@
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://api.somosbivec.com" crossorigin>
-  <script src="../shared/bivec-paywall.js?v=20261225v183" defer></script>
-  <script src="../shared/bivec-consent-legal.js?v=20261225v183"></script>
+  <script src="../shared/bivec-paywall.js?v=20261225v190" defer></script>
+  <script src="../shared/bivec-consent-legal.js?v=20261225v190" defer></script>
   <style>
     @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
     @media (prefers-reduced-motion:no-preference) {
@@ -34,8 +34,8 @@
     .auth-brand { font-weight:700; font-size:1.08rem; color:var(--accent); margin-bottom:0.25rem; letter-spacing:-0.01em; }
     .auth-brand span { font-weight:400; color:var(--muted); }
     .auth-sub { font-size:0.84rem; color:var(--muted); margin:0 0 1.25rem; }
-    .auth-tabs { display:grid; grid-template-columns:1fr 1fr; gap:0.35rem; background:var(--subtle); padding:0.25rem; border-radius:9px; margin-bottom:1.25rem; }
-    .auth-tab { border:none; background:transparent; padding:0.5rem; border-radius:7px; font:inherit; font-size:0.84rem; font-weight:500; color:var(--muted); cursor:pointer; transition:all 0.14s; }
+    .auth-tabs { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:0.35rem; background:var(--subtle); padding:0.25rem; border-radius:9px; margin-bottom:1.25rem; width:100%; }
+    .auth-tab { width:100%; min-width:0; min-height:40px; border:none; background:transparent; padding:0.55rem 0.5rem; border-radius:7px; font:inherit; font-size:0.84rem; font-weight:500; color:var(--muted); cursor:pointer; transition:all 0.14s; }
     .auth-tab.active { background:#fff; color:var(--accent); font-weight:600; box-shadow:0 1px 3px rgba(15,23,42,0.08); }
 
     .field { margin-bottom:0.95rem; }
@@ -362,18 +362,20 @@
     @media (max-width:860px) { .bivec-top-btn { right:16px; bottom:calc(132px + env(safe-area-inset-bottom,0px)); width:38px; height:38px; } }
   </style>
 <link rel="canonical" href="https://somosbivec.com/app/">
-  <link rel="stylesheet" href="/shared/inter.css?v=20261225v183" />
+  <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
+  <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
 </head>
 <body>
+<a class="bvc-skip-link" href="#authView">Saltar al contenido principal</a>
 <script>try{if(localStorage.getItem("bivec:session"))document.body.classList.add("has-sess");if(localStorage.getItem("bivec:side_collapsed")==="1")document.documentElement.classList.add("side-collapsed");}catch(e){}</script>
 
 <!-- 1. PANTALLA DE ACCESO (INICIAR SESIÓN / CREAR CUENTA) -->
-<div id="authView" class="auth-shell">
+<main id="authView" class="auth-shell">
   <div class="auth-card">
     <div style="margin-bottom:0.85rem;">
       <a href="../" style="display:inline-flex;align-items:center;gap:0.35rem;font-size:0.8rem;color:var(--muted);min-height:32px;">← BIVEC Open Lab</a>
     </div>
-    <div class="auth-brand">BIVEC <span>Open Lab</span></div>
+    <h1 class="auth-brand" style="margin:0 0 0.25rem;">BIVEC <span>Open Lab</span></h1>
     <p class="auth-sub" style="margin-bottom:0.7rem;">Crea enlaces anónimos y guarda tus evaluaciones desde cualquier dispositivo.</p>
     <div style="display:flex;flex-wrap:wrap;gap:0.35rem 0.65rem;margin-bottom:1rem;padding:0.55rem 0.72rem;background:#F8FAFC;border:1px solid var(--line);border-radius:9px;font-size:0.75rem;color:#334155;line-height:1.4;">
       <span>✓ <strong>Tests generales gratis</strong> hasta 200 resp.</span>
@@ -408,7 +410,7 @@
         </div>
       </div>
       <button id="authSubmitBtn" type="submit" class="btn btn-full">Entrar</button>
-      <div id="authErr" class="err-msg"></div>
+      <div id="authErr" class="err-msg" role="alert" aria-live="polite"></div>
     </form>
 
     <form id="forgotForm" style="display:none;" onsubmit="submitForgot(event)">
@@ -454,7 +456,7 @@
       ¿Solo quieres hacer un test rápido? <a href="../evaluacion/" style="color:var(--accent);text-decoration:underline;">Ver tests gratis</a>
     </div>
   </div>
-</div>
+</main>
 
 <!-- 2. BARRA MÓVIL LIMPIA (SOLO 2 CONTROLES: ESPACIO + CUENTA) -->
 <div id="mobTop" class="mob-top">
@@ -599,7 +601,7 @@
 </div>
 
 <!-- MODAL: NUEVA EVALUACIÓN (2 PASOS LIMPIOS: CREAR -> ENLACE LISTO) -->
-<div id="evalModal" class="modal-bg" onclick="if(event.target===this)closeModal('evalModal')">
+<div id="evalModal" class="modal-bg" onclick="if(event.target===this)closeModal('evalModal')" role="dialog" aria-modal="true">
   <div class="modal-box">
     <div id="evFormStep">
       <div class="modal-top" style="margin-bottom:0.75rem;">
@@ -699,7 +701,7 @@
           <div id="evCombineWrap" style="margin:0 0 0.75rem;">
             <label class="ev-comb-row">
               <span class="ev-comb-left">
-                <input type="checkbox" id="evCombineChk" onchange="toggleCombineBattery(this.checked)">
+                <input type="checkbox" id="evCombineChk" onchange="toggleCombineBattery(this.checked)" aria-label="evCombineChk">
                 <span>Aplicar 2 tests seguidos en 1 enlace</span>
               </span>
               <span id="evCombineBadge" style="font-size:0.7rem;font-weight:700;padding:0.15rem 0.55rem;border-radius:999px;background:#ECFDF5;color:#0F766E;flex-shrink:0;">Gratis</span>
@@ -764,13 +766,13 @@
           </div>
           <div id="evShowResWrap" style="display:none;">
             <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.81rem;color:var(--ink);margin:0.55rem 0 0.25rem;cursor:pointer;min-height:32px;">
-              <input type="checkbox" id="evShowRes" onchange="syncEvAdvLabel()"> Permitir que cada participante vea sus resultados
+              <input type="checkbox" id="evShowRes" onchange="syncEvAdvLabel()" aria-label="evShowRes"> Permitir que cada participante vea sus resultados
             </label>
             <div id="evShowResNote" style="font-size:0.74rem;color:var(--muted);line-height:1.4;">Recomendado solo para docencia o talleres (grupos).</div>
           </div>
           <div id="evPhq8OptWrap" style="display:none;margin-top:0.65rem;padding-top:0.55rem;border-top:1px solid var(--line);">
             <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.81rem;color:var(--ink);margin:0 0 0.2rem;cursor:pointer;min-height:32px;">
-              <input type="checkbox" id="evPhq8Mode" onchange="syncEvalInstrument()"> Omitir pregunta 9 (autolesión · PHQ-8)
+              <input type="checkbox" id="evPhq8Mode" onchange="syncEvalInstrument()" aria-label="evPhq8Mode"> Omitir pregunta 9 (autolesión · PHQ-8)
             </label>
             <div style="font-size:0.74rem;color:var(--muted);line-height:1.4;">Solo para encuestas poblacionales o tesis sin seguimiento clínico directo. En evaluación clínica mantén la pregunta 9 activa.</div>
           </div>
@@ -805,7 +807,7 @@
 </div>
 
 <!-- MODAL: TRAER EVALUACIÓN CREADA SIN CUENTA -->
-<div id="claimModal" class="modal-bg" onclick="if(event.target===this)closeModal('claimModal')">
+<div id="claimModal" class="modal-bg" onclick="if(event.target===this)closeModal('claimModal')" role="dialog" aria-modal="true">
   <div class="modal-box">
     <div class="modal-top">
       <h2>Traer una evaluación creada sin cuenta</h2>
@@ -829,7 +831,7 @@
 </div>
 
 <!-- MODAL: NUEVA CARPETA / PROYECTO -->
-<div id="projModal" class="modal-bg" onclick="if(event.target===this)closeModal('projModal')">
+<div id="projModal" class="modal-bg" onclick="if(event.target===this)closeModal('projModal')" role="dialog" aria-modal="true">
   <div class="modal-box">
     <div class="modal-top">
       <h2>Crear carpeta</h2>
@@ -860,7 +862,7 @@
 </div>
 
 <!-- MODAL: NUEVO ESPACIO (CONSULTORIO, COLEGIO O EMPRESA) -->
-<div id="wsModal" class="modal-bg" onclick="if(event.target===this)closeModal('wsModal')">
+<div id="wsModal" class="modal-bg" onclick="if(event.target===this)closeModal('wsModal')" role="dialog" aria-modal="true">
   <div class="modal-box">
     <div class="modal-top">
       <h2>Crear un nuevo espacio</h2>
@@ -880,7 +882,7 @@
 </div>
 
 <!-- MODAL: EDITAR EVALUACIÓN Y AJUSTES -->
-<div id="editEvalModal" class="modal-bg" onclick="if(event.target===this)closeModal('editEvalModal')">
+<div id="editEvalModal" class="modal-bg" onclick="if(event.target===this)closeModal('editEvalModal')" role="dialog" aria-modal="true">
   <div class="modal-box">
     <div class="modal-top">
       <h2>Editar evaluación y ajustes</h2>
@@ -932,9 +934,9 @@
       <label for="edJurisdiction">País y marco legal del consentimiento</label>
       <select id="edJurisdiction" onchange="syncEdCommitteePlaceholder()" style="width:100%;height:38px;padding:0 0.65rem;border:1px solid var(--line);border-radius:8px;background:#fff;font:inherit;font-size:0.82rem;color:var(--ink);"></select>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.45rem;margin-bottom:0.85rem;">
-      <input id="edCeishRef" type="text" maxlength="80" aria-label="Código comité de ética" placeholder="Código comité de ética (opcional)" style="height:36px;font-size:0.79rem;">
-      <input id="edEthicsContact" type="text" maxlength="140" aria-label="Correo o contacto ético" placeholder="Correo / contacto ético (opcional)" style="height:36px;font-size:0.79rem;">
+    <div class="ev-ethics-grid" style="margin-bottom:0.85rem;">
+      <input id="edCeishRef" type="text" maxlength="80" aria-label="Código comité de ética" placeholder="Código comité de ética (opcional)">
+      <input id="edEthicsContact" type="text" maxlength="140" aria-label="Correo o contacto ético" placeholder="Correo / contacto ético (opcional)">
     </div>
     <div id="edErr" class="err-msg"></div>
     <div class="btn-row" style="justify-content:space-between;margin-top:0.5rem;">
@@ -948,7 +950,7 @@
 </div>
 
 <!-- MODAL AGREGAR EVALUACIONES EXISTENTES A UNA CARPETA -->
-<div id="addToFolderModal" class="modal-bg" onclick="if(event.target===this)closeModal('addToFolderModal')">
+<div id="addToFolderModal" class="modal-bg" onclick="if(event.target===this)closeModal('addToFolderModal')" role="dialog" aria-modal="true">
   <div class="modal-box">
     <div class="modal-top">
       <h2 id="atfTitle">Agregar a carpeta</h2>
@@ -2003,9 +2005,9 @@ function renderMain() {
         <div class="field"><label for="cfgBrand">Nombre de tu centro o empresa (opcional)</label><input id="cfgBrand" value="${esc(rDef.clinic || "")}" placeholder="Ej. Clínica Norte (si lo dejas vacío, no aparece)"></div>
         <div class="field" style="padding:0.75rem 0.85rem;border:1px solid var(--line);border-radius:12px;background:#F8FAFC;">
           <div style="display:flex;align-items:center;gap:0.95rem;">
-            <input id="cfgLogoFile" type="file" accept="image/png,image/jpeg,image/webp" onchange="handleLogoUpload(this)" style="display:none;">
+            <input id="cfgLogoFile" type="file" accept="image/png,image/jpeg,image/webp" onchange="handleLogoUpload(this)" style="display:none;" aria-label="cfgLogoFile">
             <button type="button" onclick="onLogoCircleClick()" aria-label="Subir o cambiar logo de informes" style="position:relative;width:64px;height:64px;border-radius:50%;border:1.5px dashed ${logoUnlocked ? "#142B47" : "#CBD5E1"};background:#fff;padding:4px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:visible;">
-              <img id="cfgLogoPreview" src="${esc(ws.report_logo || "")}" alt="Logo" style="width:100%;height:100%;border-radius:50%;object-fit:contain;display:${ws.report_logo ? "block" : "none"};">
+              <img id="cfgLogoPreview" src="${esc(ws.report_logo || "")}" alt="Logo" style="width:100%;height:100%;border-radius:50%;object-fit:contain;display:${ws.report_logo ? "block" : "none"};" decoding="async" loading="lazy">
               <span id="cfgLogoIcon" style="color:#64748B;display:${ws.report_logo ? "none" : "flex"};align-items:center;justify-content:center;">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
               </span>
@@ -2030,7 +2032,7 @@ function renderMain() {
             </div>`}
         </div>
         <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.84rem;margin-bottom:1rem;cursor:pointer;min-height:36px;">
-          <input type="checkbox" id="cfgSig" ${rDef.includeSig !== false ? "checked" : ""}>
+          <input type="checkbox" id="cfgSig" ${rDef.includeSig !== false ? "checked" : ""} aria-label="cfgSig">
           Agregar espacio para tu firma y fecha al final del PDF
         </label>
         <div style="font-size:0.8rem;color:var(--muted);margin-bottom:1rem;padding-top:0.75rem;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">

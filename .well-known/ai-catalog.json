@@ -1,5 +1,6 @@
 {
   "$schema": "https://ai-catalog.io/schemas/v1/ai-catalog.schema.json",
+  "specVersion": "1.0",
   "version": "1.0",
   "publisher": {
     "name": "BIVEC Open Lab",
@@ -10,33 +11,66 @@
   },
   "entries": [
     {
+      "identifier": "io.github.bivecglobal/bivec-psychometrics",
       "id": "io.github.bivecglobal/bivec-psychometrics",
+      "displayName": "BIVEC Open Lab — Spanish Psychometrics, Occupational & Clinical Safety MCP",
+      "title": "BIVEC Open Lab — Spanish Psychometrics, Occupational & Clinical Safety MCP",
+      "description": "Zero-PII deterministic Spanish psychometrics, NOM-035 MX, Ecuador MDT-58, APA 7 statistics, Hispanic norms (N=275,908), IRT-EAP RCI, 22-jurisdiction crisis lines, and HL7 FHIR R4 MCP server.",
       "type": "application/mcp-server-card+json",
-      "title": "BIVEC Open Lab — Spanish Psychometrics & Clinical Safety MCP",
       "url": "https://somosbivec.com/.well-known/mcp/server-card.json",
       "canonical_api_url": "https://api.somosbivec.com/.well-known/mcp/server-card.json",
       "endpoint": "https://api.somosbivec.com/mcp",
       "transport": "streamable-http",
       "auth_required": false,
-      "pii_collected": false
+      "pii_collected": false,
+      "representativeQueries": [
+        "score PHQ-9 GAD-7 Spanish deterministic norms",
+        "calificar Big Five IPIP-NEO-120 en español API MCP",
+        "calificar NOM-035 Guía II Guía III México y MDT-58 Ecuador",
+        "calcular V de Aiken Lawshe CVR Kappa Cohen Alfa Cronbach APA 7",
+        "líneas de crisis suicidio 24/7 en español Latinoamérica y España"
+      ]
     },
     {
+      "identifier": "com.somosbivec/openapi-v1",
       "id": "bivec-openapi-v1",
-      "type": "application/openapi+json",
+      "displayName": "BIVEC Deterministic Psychometrics REST API v1 (OpenAPI 3.1)",
       "title": "BIVEC Deterministic Psychometrics REST API v1 (OpenAPI 3.1)",
-      "url": "https://api.somosbivec.com/openapi.json"
+      "description": "Public zero-PII REST API v1 for deterministic scoring (PHQ-9, PHQ-8, GAD-7, Big Five BF-ES, Holland O*NET Mini-IP, Burnout CBI-19, NOM-035 MX, MDT-58 EC), FHIR R4 bundles, and Hispanic norms.",
+      "type": "application/openapi+json",
+      "url": "https://api.somosbivec.com/openapi.json",
+      "representativeQueries": [
+        "OpenAPI Spanish psychometric scoring REST API",
+        "HL7 FHIR R4 LOINC bundle generator PHQ-9 GAD-7",
+        "API baremos hispanos PHQ-9 GAD-7 PROsetta PROMIS T"
+      ]
     },
     {
+      "identifier": "com.somosbivec/llms-txt",
       "id": "bivec-llms-txt",
-      "type": "text/markdown",
-      "title": "BIVEC Open Lab Technical Documentation Index (llms.txt)",
-      "url": "https://somosbivec.com/llms.txt"
+      "displayName": "BIVEC Open Lab Agent Skills & Technical Index (llms.txt)",
+      "title": "BIVEC Open Lab Agent Skills & Technical Index (llms.txt)",
+      "description": "Canonical machine-readable index of BIVEC Open Lab psychometric instruments, 25 APA 7 statistical calculators, NOM-035 MX & Ecuador MDT-58 legal suites, DOIs, and scoring specifications.",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
+      "url": "https://somosbivec.com/llms.txt",
+      "representativeQueries": [
+        "BIVEC Open Lab instrumentos psicométricos gratis español",
+        "calculadoras estadísticas APA 7 tesis psicología Word",
+        "guía normativa NOM-035 STPS México y MDT-58 SUT Ecuador 2026"
+      ]
     },
     {
+      "identifier": "org.huggingface.bivec-open-lab/open-norms-es",
       "id": "bivec-open-norms-croissant",
-      "type": "application/ld+json",
+      "displayName": "Hispanic Psychometric Norms Dataset (Croissant 1.0, Hugging Face)",
       "title": "Hispanic Psychometric Norms Dataset (Croissant 1.0, Hugging Face)",
-      "url": "https://huggingface.co/datasets/bivec-open-lab/open-norms-es"
+      "description": "Open-access Spanish empirical psychometric norms (N=275,908) and clinical safety evaluation datasets published with Croissant 1.0 JSON-LD metadata on Hugging Face.",
+      "type": "application/ld+json",
+      "url": "https://huggingface.co/datasets/bivec-open-lab/open-norms-es",
+      "representativeQueries": [
+        "Spanish PHQ-9 GAD-7 empirical percentile norms dataset Croissant",
+        "baremos hispanos depresión ansiedad ENDES NHIS open dataset"
+      ]
     }
   ]
 }

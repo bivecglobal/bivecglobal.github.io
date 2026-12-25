@@ -429,8 +429,24 @@
 
     var fname = opts.filename || "BIVEC_Documento_APA7.docx";
     if (!fname.endsWith(".docx")) fname += ".docx";
+    function showPostExportToast() {
+      try {
+        if (typeof document === "undefined" || !/^\/herramientas\/[^/]+\//.test(location.pathname)) return;
+        var prev = document.getElementById("bvcPostExportToast");
+        if (prev) prev.remove();
+        var t = document.createElement("div");
+        t.id = "bvcPostExportToast";
+        t.setAttribute("role", "status");
+        t.style.cssText = "position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:260;background:#142B47;color:#fff;padding:11px 16px;border-radius:11px;box-shadow:0 12px 32px rgba(15,23,42,.26);font-size:13px;line-height:1.4;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 24px);font-family:Inter,system-ui,sans-serif;";
+        t.innerHTML = '<span><strong>Word APA 7 listo.</strong> ¿Necesitas aplicar encuestas anónimas a tu muestra?</span><a href="/app/?mode=register" rel="nofollow" style="color:#5EEAD4;font-weight:700;text-decoration:underline;white-space:nowrap;">Abrir Mi cuenta →</a><button type="button" aria-label="Cerrar aviso" style="border:none;background:transparent;color:#cbd5e1;font-size:16px;cursor:pointer;padding:2px 4px;line-height:1;">×</button>';
+        t.querySelector("button").onclick = function () { t.remove(); };
+        document.body.appendChild(t);
+        setTimeout(function () { if (t.parentNode) t.remove(); }, 6500);
+      } catch (e) {}
+    }
     if (global.BivecDownload && typeof global.BivecDownload.smartDownload === "function") {
       global.BivecDownload.smartDownload(blob, fname);
+      showPostExportToast();
       return blob;
     }
     var url = URL.createObjectURL(blob);
@@ -439,6 +455,7 @@
     a.download = fname;
     document.body.appendChild(a);
     a.click();
+    showPostExportToast();
     setTimeout(function () {
       if (a.parentNode) a.parentNode.removeChild(a);
       URL.revokeObjectURL(url);
@@ -478,6 +495,16 @@
         "Elaboración propia; cálculos verificados con BIVEC Open Lab (somosbivec.com).";
     }
     bodyParts.push(buildParagraphXml(fullNote, { prefixItalic: "Nota. ", size: 20, spaceBefore: 120, spaceAfter: 200, line: 276 }, relReg));
+
+    var extraTables = Array.isArray(opts.extraTables) ? opts.extraTables : [];
+    for (var et = 0; et < extraTables.length; et++) {
+      var tbl = extraTables[et];
+      if (!tbl || !Array.isArray(tbl.headers) || !Array.isArray(tbl.rows) || !tbl.rows.length) continue;
+      if (tbl.tableNumber) bodyParts.push(buildParagraphXml(tbl.tableNumber, { bold: true, size: 24, spaceBefore: 240, spaceAfter: 80 }, relReg));
+      if (tbl.tableTitle) bodyParts.push(buildParagraphXml(tbl.tableTitle, { italic: true, size: 24, spaceBefore: 0, spaceAfter: 160 }, relReg));
+      bodyParts.push(buildApaTableXml(tbl.headers, tbl.rows, tbl.alignments || null, relReg));
+      if (tbl.note) bodyParts.push(buildParagraphXml(tbl.note, { prefixItalic: "Nota. ", size: 20, spaceBefore: 120, spaceAfter: 200, line: 276 }, relReg));
+    }
     if (paragraphs.length) {
       bodyParts.push(buildParagraphXml("Redacción sugerida para el capítulo de Resultados / Metodología", {
         bold: true, size: 24, spaceBefore: 240, spaceAfter: 120

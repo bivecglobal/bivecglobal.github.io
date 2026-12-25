@@ -1,6 +1,20 @@
 # Consolidar archivos vocacionales hacia la ruta canónica /test-orientacion-vocacional/archivos/
 /orientacion-vocacional/archivos/* /test-orientacion-vocacional/archivos/:splat 301
 
+# Consolidar directorios puente */archivos/ hacia sus páginas canónicas de recursos
+/test-big-five-es/archivos /test-big-five-es/recursos 301
+/test-big-five-es/archivos/ /test-big-five-es/recursos 301
+/test-phq-gad-es/archivos /test-phq-gad-es/recursos 301
+/test-phq-gad-es/archivos/ /test-phq-gad-es/recursos 301
+/test-orientacion-vocacional/archivos /test-orientacion-vocacional/recursos 301
+/test-orientacion-vocacional/archivos/ /test-orientacion-vocacional/recursos 301
+/test-burnout-cbi/archivos /test-burnout-cbi/recursos 301
+/test-burnout-cbi/archivos/ /test-burnout-cbi/recursos 301
+/nom-035/archivos /nom-035/ 301
+/nom-035/archivos/ /nom-035/ 301
+/riesgo-psicosocial-ecuador/archivos /riesgo-psicosocial-ecuador/recursos/ 301
+/riesgo-psicosocial-ecuador/archivos/ /riesgo-psicosocial-ecuador/recursos/ 301
+
 # Redirecciones limpias de rutas heredadas de consultoría hacia BIVEC Open Lab
 /acerca-de /nosotros/ 301
 /acerca-de/* /nosotros/ 301

@@ -2757,15 +2757,18 @@
     }
 
     var rowsHtml = [];
+    var ALLOWED_TRIAGE = { ROJO: "ROJO", AMARILLO: "AMARILLO", VERDE: "VERDE" };
     state.classroomRecords.forEach(function (r, idx) {
-      var lv = (r.triage && r.triage.level) ? r.triage.level : "VERDE";
+      var rawLv = (r.triage && r.triage.level) ? String(r.triage.level).toUpperCase() : "VERDE";
+      var lv = ALLOWED_TRIAGE[rawLv] || "VERDE";
       if (state.classroomTriageFilter !== "ALL" && lv !== state.classroomTriageFilter) return;
       var top1 = (r.enrichedMatches && r.enrichedMatches[0]) ? r.enrichedMatches[0].name_es : ((r.result?.top_career_matches && r.result.top_career_matches[0]) ? r.result.top_career_matches[0].name_es : "");
       var wTag = r.wave || "T1";
-      var dVal = (r.triage && r.triage.structure) ? r.triage.structure.differentiation : (r.result ? r.result.differentiation_spread : "-");
+      var dRaw = (r.triage && r.triage.structure) ? r.triage.structure.differentiation : (r.result ? r.result.differentiation_spread : "-");
+      var dVal = Number.isFinite(Number(dRaw)) ? String(Number(dRaw)) : "-";
       rowsHtml.push(
         '<div class="guest-row" style="gap:0.45rem;flex-wrap:wrap;">'
-        + '<span><strong>' + esc(r.alias) + '</strong> <small style="color:var(--muted);">[' + esc(wTag) + ']</small> · ' + esc(r.result?.holland_code_3 || "") + ' <span class="voc-triage-pill ' + lv + '" style="font-size:0.68rem;padding:0.08rem 0.42rem;">' + lv + ' (D=' + dVal + ')</span> <small style="color:var(--muted);">(' + esc(top1) + ')</small></span>'
+        + '<span><strong>' + esc(r.alias) + '</strong> <small style="color:var(--muted);">[' + esc(wTag) + ']</small> · ' + esc(r.result?.holland_code_3 || "") + ' <span class="voc-triage-pill ' + lv + '" style="font-size:0.68rem;padding:0.08rem 0.42rem;">' + lv + ' (D=' + esc(dVal) + ')</span> <small style="color:var(--muted);">(' + esc(top1) + ')</small></span>'
         + '<span style="display:inline-flex;gap:0.3rem;flex-wrap:wrap;">'
         + '<button type="button" class="btn btn-ghost btn-sm" style="height:28px;font-size:0.73rem;padding:0 0.55rem;" onclick="window.VocApp&&window.VocApp.downloadParentSummary(' + idx + ')">Familias .docx</button>'
         + '<button type="button" class="btn btn-ghost btn-sm" style="height:28px;font-size:0.73rem;padding:0 0.55rem;" onclick="window.VocApp&&window.VocApp.downloadDeceScript(' + idx + ')">Guion 15m .docx</button>'
@@ -2810,11 +2813,26 @@
         var parsed = JSON.parse(String(reader.result || "{}"));
         var recs = Array.isArray(parsed.records) ? parsed.records : (Array.isArray(parsed) ? parsed : null);
         if (!recs) throw new Error("Formato JSON inválido.");
-        state.classroomRecords = recs;
-        if (parsed.courseCode) state.courseCode = String(parsed.courseCode);
+        var SAFE_LV = { ROJO: "ROJO", AMARILLO: "AMARILLO", VERDE: "VERDE" };
+        var cleanRecs = recs.slice(0, 500).filter(function (rec) {
+          return rec && typeof rec === "object" && rec.result && typeof rec.result === "object" && rec.result.scores;
+        }).map(function (rec) {
+          var copy = Object.assign({}, rec);
+          copy.alias = String(rec.alias || "EST").replace(/[<>]/g, "").slice(0, 48);
+          copy.wave = String(rec.wave || "T1").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 8) || "T1";
+          if (copy.triage && typeof copy.triage === "object") {
+            copy.triage = Object.assign({}, copy.triage, {
+              level: SAFE_LV[String(copy.triage.level || "").toUpperCase()] || "VERDE"
+            });
+          }
+          return copy;
+        });
+        if (!cleanRecs.length) throw new Error("Sin registros vocacionales válidos en el JSON.");
+        state.classroomRecords = cleanRecs;
+        if (parsed.courseCode) state.courseCode = String(parsed.courseCode).replace(/[<>]/g, "").slice(0, 48);
         saveClassroomStorage();
         renderClassroomCohortList();
-        showToast("Cohorte cargada (" + recs.length + " registros 0-PII)");
+        showToast("Cohorte cargada (" + cleanRecs.length + " registros 0-PII)");
       } catch (e) {
         showToast("No se pudo leer el archivo JSON de cohorte.", true);
       }
