@@ -164,6 +164,8 @@
     summary::-webkit-details-marker { display: none; }
 
     /* CABECERA CRÍTICA INLINE (0 ms render-blocking antes de bivec-chrome.css) */
+    .bvc-skip-link { position: fixed; top: -120px; left: 12px; z-index: 300; background: #142B47; color: #fff !important; padding: 0.6rem 1rem; border-radius: 8px; font-size: 0.86rem; font-weight: 600; text-decoration: none !important; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.24); transition: top 0.12s ease; }
+    .bvc-skip-link:focus { top: 12px; outline: 2px solid #5EEAD4; outline-offset: 2px; }
     header.bvc-hdr { position: sticky; top: 0; z-index: 60; height: 60px; padding: 0 1.25rem; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
     .bvc-hdr-in { max-width: 1120px; height: 100%; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
     .bvc-brand { display: inline-flex; align-items: center; gap: 0.48rem; letter-spacing: -0.02em; white-space: nowrap; flex-shrink: 0; }
@@ -636,9 +638,9 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261225v190" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261225v190" /></noscript>
-  <script src="/shared/bivec-chrome.js?v=20261225v190" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261225v191" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261225v191" /></noscript>
+  <script src="/shared/bivec-chrome.js?v=20261225v191" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body>
@@ -683,7 +685,7 @@
       <div class="bvc-nav-item" data-dd="comunidad">
         <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdComm">Más <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
         <div id="bvcDdComm" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Recursos y transparencia">
-          <a class="bvc-dd-a" href="/colaborar/"><strong>Auditar mi Excel y colaborar</strong><span>Valida tu base en el navegador</span></a>
+          <a class="bvc-dd-a" href="/colaborar/"><strong>Limpiar mi Excel y colaborar</strong><span>Valida tu base en el navegador</span></a>
           <a class="bvc-dd-a" href="/v/"><strong>Verificar constancia (QR)</strong><span>Comprueba códigos y sellos de estudio</span></a>
           <a class="bvc-dd-a" href="/nosotros/"><strong>Acerca del proyecto y ética</strong><span>Autoría, fuentes primarias y revisión abierta</span></a>
           <a class="bvc-dd-a" href="/privacidad/"><strong>Privacidad y anonimato</strong><span>Sin nombres ni correos en los tests</span></a>
@@ -714,7 +716,7 @@
         <div class="hero-copy">
           <div class="hero-badge"><span class="hero-badge-dot" aria-hidden="true"></span>Psicometría abierta · Dominio público · $0</div>
           <h1>Aplica tests validados y descarga tus resultados listos en PDF o SPSS</h1>
-          <p class="hero-sub">Seis instrumentos validados (4 escalas universales + 2 suites MX/EC), 25 calculadoras Word APA 7 y bases limpias sin registro obligatorio ni datos personales.</p>
+          <p class="hero-sub">Siete instrumentos validados (5 escalas universales + 2 suites MX/EC), 25 calculadoras Word APA 7 y bases limpias sin registro obligatorio ni datos personales.</p>
           <div class="hero-actions">
             <a class="btn-primary" href="./evaluacion/">Ver los 7 instrumentos gratis <span class="arr" aria-hidden="true">→</span></a>
             <a class="btn-secondary" href="./herramientas/">25 calculadoras APA 7</a>
@@ -996,7 +998,7 @@
               </div>
               <h3>Riesgo Psicosocial MDT-58 (Ecuador 2026)</h3>
               <p>58 ítems oficiales (8 dimensiones + alertas PEDVAL), actualizado a MDT-2025-186 y SISAT 2026, Informe Técnico (.docx), Plan Anual SUT 3 niveles y Constancia Anónima.</p>
-              <div class="inst-meta"><span>Informe Word</span><span>Plan SUT 3 niveles</span><span>LOPDP 0-PII</span><span>$0 / $29 USD</span></div>
+              <div class="inst-meta"><span>Informe Word</span><span>Plan SUT 3 niveles</span><span>Anónimo LOPDP</span><span>$0 / $29 USD</span></div>
             </div>
             <div class="inst-foot">
               <a class="inst-btn" href="./test-riesgo-psicosocial-ecuador/">Aplicar gratis <span class="arr" aria-hidden="true">→</span></a>
@@ -1370,7 +1372,7 @@
         <a href="/herramientas/">25 calculadoras APA 7 gratis</a>
         <a href="/herramientas/conversor-tamano-efecto/">Conversor de tamaño del efecto</a>
         <a href="/instituciones/#planes">Planes y capacidades</a>
-        <a href="/colaborar/">Auditar mi Excel</a>
+        <a href="/colaborar/">Limpiar mi Excel</a>
         <a href="/app/" rel="nofollow">Mi cuenta</a>
       </div>
 
@@ -1381,7 +1383,7 @@
         <a href="/privacidad/">Privacidad y anonimato</a>
         <a href="/terminos/">Términos y reembolsos</a>
         <a href="/permanencia/">Preservación y DOIs</a>
-        <a href="/developers/">API, MCP y PyPI</a>
+        <a href="/developers/">Para programadores (API y código)</a>
         <a href="/en/">English Docs (EN)</a>
       </div>
     </div>

@@ -843,7 +843,7 @@
           psychologist: "", psychologistReg: "", doctor: "", doctorReg: "",
           evaluatorReg: "", legalRep: "", delegate: "", delegateAlternate: "",
           committeePresident: "", committeeSecretary: "", sutBudget: "",
-          totalWorkers: (dExp.exported_n || (dExp.rows || []).length || 1)
+          totalWorkers: 0
         }, locMeta, srvMeta);
         if (!state.orgForm.name) state.orgForm.name = st.institution || wsDef.clinic || "";
         if (!state.orgForm.evaluator) state.orgForm.evaluator = st.report_evaluator || wsDef.evaluator || "";
@@ -864,7 +864,7 @@
         : (base + "?estudio=" + encodeURIComponent(st.code) + gParam);
       var directUrl = partUrl + "&directo=1";
       var label = INST_LABEL[instId] || instId;
-      var waUrl = "https://wa.me/?text=" + encodeURIComponent("Hola, te comparto el enlace anónimo (0 PII) para completar " + label + ": " + partUrl);
+      var waUrl = "https://wa.me/?text=" + encodeURIComponent("Hola, te comparto el enlace confidencial y anónimo para completar " + label + ": " + partUrl);
       return { partUrl: partUrl, directUrl: directUrl, waUrl: waUrl, label: label, instId: instId, isInd: isInd };
     }
 
@@ -1058,6 +1058,8 @@
       var isG1 = urls.instId === "nom035-g1-mx-1.0";
       var isUnlocked = isG1 || (pEnt ? pEnt.unlocked : (totalCount <= freeCap || ent.workspace_pro || st.tier === "study_pass" || st.tier === "pro"));
       var serverLocked = !!(pEnt && pEnt.locked_server);
+      var pPriv = (state.exp && state.exp.psico_privacy) || (state.summary && state.summary.psico_privacy) || null;
+      var serverGlobalSuppressed = !!(pPriv && pPriv.global_suppressed && !isG1 && totalCount > 0 && items.length === 0);
 
       var gCode = isG1 ? "g1" : (urls.instId === "nom035-g3-mx-1.0" ? "g3" : "g2");
       var grp = items.length
@@ -1069,7 +1071,7 @@
       var flaggedN = items.filter(function (x) { return x.flagged; }).length;
       var alertN = isG1 ? items.filter(function (x) { return x.scored.requiresClinicalReferral; }).length : 0;
 
-      var heroActions = totalCount === 0
+      var heroActions = (totalCount === 0 || serverGlobalSuppressed)
         ? '<a class="pp-btn pp-btn-pri" href="' + esc(urls.waUrl) + '" target="_blank" rel="noopener">Enviar por WhatsApp</a>' +
           '<button type="button" class="pp-btn pp-btn-soft" id="ppCopyLink">Copiar enlace anónimo</button>' +
           '<button type="button" class="pp-btn pp-btn-ghost" id="ppQrPoster">Cartel QR A4</button>'
@@ -1093,6 +1095,14 @@
       var tabContent = "";
       if (totalCount === 0) {
         tabContent = '<div class="pp-card"><p class="pp-sub" style="margin:0;">Aún no hay respuestas registradas. Comparte el enlace anónimo o imprime el <strong>Cartel QR A4</strong> para áreas operativas: las gráficas, el mapa de calor por áreas (n &ge; 5) y la Carpeta completa (Word Maestro + Excel + PDF) se activarán automáticamente.</p></div>';
+      } else if (serverGlobalSuppressed) {
+        var faltan = Math.max(1, 5 - totalCount);
+        tabContent =
+          '<div class="pp-card" style="border-left:4px solid #0F766E;">' +
+            '<h2 class="pp-h2">Protección de anonimato laboral activa (' + totalCount + ' de 5 respuestas mínimas)</h2>' +
+            '<p class="pp-sub">' + (suite === "nom035" ? 'Por cumplimiento estricto de la LFPDPPP y la NOM-035-STPS-2018' : 'Por cumplimiento estricto de la LOPDP Ecuador y Res. SPDP-SPD-2026-0055-R') + ', el servidor bloquea la visualización de resultados y descargas cuando hay menos de 5 respuestas para impedir que se identifique a una persona individual.</p>' +
+            '<p class="pp-sub" style="margin:0;"><strong>Faltan ' + faltan + ' ' + (faltan === 1 ? 'respuesta' : 'respuestas') + '</strong> para habilitar automáticamente el resumen colectivo, el mapa de calor y los documentos Word/Excel. Comparte el enlace o imprime el Cartel QR A4.</p>' +
+          '</div>';
       } else if (serverLocked) {
         tabContent =
           '<div class="pp-card" style="border-left:4px solid #142b47;">' +
@@ -1123,7 +1133,7 @@
             '<div class="pp-actions">' + heroActions + '</div>' +
           '</div>' +
           linkStrip +
-          (totalCount > 0 && !serverLocked ? '<div class="pp-seg-tabs"><button type="button" class="pp-seg-tab ' + (state.tab === 'resumen' ? 'active' : '') + '" id="ppTabSum">Resumen Colectivo</button><button type="button" class="pp-seg-tab ' + (state.tab === 'respuestas' ? 'active' : '') + '" id="ppTabResp">' + tab2Label + '</button></div>' : '') +
+          (totalCount > 0 && !serverLocked && !serverGlobalSuppressed ? '<div class="pp-seg-tabs"><button type="button" class="pp-seg-tab ' + (state.tab === 'resumen' ? 'active' : '') + '" id="ppTabSum">Resumen Colectivo</button><button type="button" class="pp-seg-tab ' + (state.tab === 'respuestas' ? 'active' : '') + '" id="ppTabResp">' + tab2Label + '</button></div>' : '') +
           tabContent +
         '</div>';
 
@@ -1159,8 +1169,9 @@
 
       if (suite === "nom035") {
         var isMxSup = grp.n < 5;
-        var nomNMx = Math.max(grp.n, Number(state.orgForm.totalWorkers) || grp.n);
-        var covPctMx = Math.min(100, (grp.n / Math.max(1, nomNMx)) * 100);
+        var hasNomMx = Number(state.orgForm.totalWorkers) > 0;
+        var nomNMx = hasNomMx ? Math.max(grp.n, Number(state.orgForm.totalWorkers)) : grp.n;
+        var covPctMx = hasNomMx ? Math.min(100, (grp.n / Math.max(1, nomNMx)) * 100) : null;
         var mxTier = (global.BivecPsicoReports && global.BivecPsicoReports.resolveMexicoComplianceTier)
           ? global.BivecPsicoReports.resolveMexicoComplianceTier(nomNMx, grp.guide, grp.n)
           : null;
@@ -1194,7 +1205,7 @@
           : '';
         var mxKpiGrid =
           '<div class="pp-kpi-grid">' +
-            '<div class="pp-kpi-card" style="border-top-color:' + ((mxTier && mxTier.sampleInsufficient) ? '#dc2626' : '#142b47') + ';"><small>Cobertura / Ec. 1</small><strong style="color:' + ((mxTier && mxTier.sampleInsufficient) ? '#dc2626' : '#0f172a') + ';">' + covPctMx.toFixed(1).replace(".", ",") + ' %</strong><span>' + grp.n + ' de ' + nomNMx + ' (Mín. ' + (mxTier && mxTier.minRequired ? mxTier.minRequired : 'Exento') + ')</span></div>' +
+            '<div class="pp-kpi-card" style="border-top-color:' + (!hasNomMx ? '#d97706' : ((mxTier && mxTier.sampleInsufficient) ? '#dc2626' : '#142b47')) + ';"><small>Cobertura / Ec. 1</small><strong style="color:' + (!hasNomMx ? '#b45309' : ((mxTier && mxTier.sampleInsufficient) ? '#dc2626' : '#0f172a')) + ';">' + (hasNomMx ? (covPctMx.toFixed(1).replace(".", ",") + ' %') : 'Define N') + '</strong><span>' + (hasNomMx ? (grp.n + ' de ' + nomNMx + ' (Mín. ' + (mxTier && mxTier.minRequired ? mxTier.minRequired : 'Exento') + ')') : (grp.n + ' resp. · Configura plantilla (⚙)')) + '</span></div>' +
             '<div class="pp-kpi-card" style="border-top-color:#0f766e;"><small>C_final Promedio</small><strong>' + grp.cFinalMean.toFixed(1).replace(".", ",") + '</strong><span>' + esc(grp.levelLabel) + ((!isMxSup && grp.reliability) ? (' · α=' + grp.reliability.cronbachAlpha.toFixed(2).replace(".", ",")) : '') + '</span></div>' +
             '<div class="pp-kpi-card" style="border-top-color:' + ((mxTier && mxTier.guideMismatch) ? '#dc2626' : '#142b47') + ';"><small>Régimen STPS</small><strong style="font-size:.96rem;color:' + ((mxTier && mxTier.guideMismatch) ? '#dc2626' : '#0f172a') + ';">' + esc(mxTier ? (mxTier.tierCode === "micro_1_15" ? "1-15 (Exento)" : (mxTier.tierCode === "pequena_16_50" ? "16-50 (100%)" : "51+ (Ec. 1)")) : "NOM-035") + '</strong><span>' + esc(mxTier ? ("PEC Tabla 1: " + mxTier.pecN + " entrevistas") : "Configura N en Ajustes") + '</span></div>' +
             '<div class="pp-kpi-card" style="border-top-color:' + (hiDomMx > 0 ? '#dc2626' : '#0f766e') + ';"><small>Dominios Alto/M.Alto</small><strong style="color:' + (hiDomMx > 0 ? '#dc2626' : '#0f766e') + ';">' + hiDomMx + ' / ' + grp.domains.length + '</strong><span>' + (hiDomMx > 0 ? 'Activa Programa 8.4' : 'Mantenimiento 7.8') + '</span></div>' +
@@ -1235,8 +1246,9 @@
       } else {
         // ECUADOR MDT-58 (v18.1 — Hard LOPDP n < 5 Gate + 4-Card KPI Strip + 3-Level PEDVAL)
         var isEcSup = grp.n < 5;
-        var nomN = Math.max(grp.n, Number(state.orgForm.totalWorkers) || grp.n);
-        var covPct = Math.min(100, (grp.n / Math.max(1, nomN)) * 100);
+        var hasNomEc = Number(state.orgForm.totalWorkers) > 0;
+        var nomN = hasNomEc ? Math.max(grp.n, Number(state.orgForm.totalWorkers)) : grp.n;
+        var covPct = hasNomEc ? Math.min(100, (grp.n / Math.max(1, nomN)) * 100) : null;
         var ecTier = (global.BivecPsicoReports && global.BivecPsicoReports.resolveEcuadorComplianceTier)
           ? global.BivecPsicoReports.resolveEcuadorComplianceTier(nomN, state.orgForm.activityRisk)
           : null;
@@ -1268,7 +1280,7 @@
         var pedKpiC = pedCrit.length ? '#dc2626' : (pedPrev.length ? '#b45309' : '#0f766e');
         var kpiGridHtml =
           '<div class="pp-kpi-grid">' +
-            '<div class="pp-kpi-card"><small>Cobertura SUT</small><strong>' + covPct.toFixed(1).replace(".", ",") + ' %</strong><span>' + grp.n + ' de ' + nomN + ' trab. IESS</span></div>' +
+            '<div class="pp-kpi-card" style="border-top-color:' + (hasNomEc ? '#142b47' : '#d97706') + ';"><small>Cobertura SUT</small><strong style="color:' + (hasNomEc ? '#0f172a' : '#b45309') + ';">' + (hasNomEc ? (covPct.toFixed(1).replace(".", ",") + ' %') : 'Define N') + '</strong><span>' + (hasNomEc ? (grp.n + ' de ' + nomN + ' trab. IESS') : (grp.n + ' resp. · Configura nómina (⚙)')) + '</span></div>' +
             '<div class="pp-kpi-card" style="border-top-color:#0f766e;"><small>Puntaje MDT-58</small><strong>' + grp.global.avg.toFixed(1).replace(".", ",") + ' / 232</strong><span>' + esc(grp.global.band.label) + (grp.reliability ? (' · α=' + grp.reliability.cronbachAlpha.toFixed(2).replace(".", ",")) : '') + '</span></div>' +
             '<div class="pp-kpi-card" style="border-top-color:#142b47;"><small>Régimen D.E. 255 / SISAT</small><strong style="font-size:.96rem;">' + esc(ecTier ? ecTier.sisat.category.split(" (")[0] : (nomN < 10 ? "Micro 1-9" : "SUT >= 10")) + '</strong><span>' + esc(ecTier ? (ecTier.participationBody.split(" (")[0] + (ecTier.sutProgramRequired ? " · SUT oblig." : " · Exento PEDVAL")) : "Configura nómina en Ajustes") + '</span></div>' +
             '<div class="pp-kpi-card" style="border-top-color:' + pedKpiC + ';"><small>Semáforo PEDVAL (D8)</small><strong style="color:' + pedKpiC + ';">' + pedKpiV + '</strong><span>' + (pedCrit.length ? 'Activar MDT-2025-102' : (pedPrev.length ? '0% desfav. · Revisión' : '3 subdim. acoso · OK')) + '</span></div>' +

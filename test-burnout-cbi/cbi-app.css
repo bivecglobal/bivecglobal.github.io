@@ -451,3 +451,4 @@
     @media (max-width: 720px) { .tbl-hint { display: block; } .reg-pills, .grid-2, .grid-3, .kpi-3, .edu-pills { grid-template-columns: minmax(0, 1fr); } .jdr-scale-legend { display: block; } .jdr-opt { font-size: 0.84rem; font-weight: 700; } .jdr-opt .jdr-lbl-txt { display: none; } }
     @media (max-width: 640px) { input, select, textarea { font-size: 16px !important; } }
     @media print { header, .top-progress, .no-print, .toast-pill { display: none !important; } body { background: #fff !important; } .card, .rep-card { border: none; box-shadow: none; padding: 0; } }
+.bvc-skip-link{position:fixed;top:-120px;left:12px;z-index:300;background:#142B47;color:#fff!important;padding:.6rem 1rem;border-radius:8px;font-size:.86rem;font-weight:600;text-decoration:none!important;box-shadow:0 8px 24px rgba(15,23,42,.24);transition:top .12s ease}.bvc-skip-link:focus{top:12px;outline:2px solid #5EEAD4;outline-offset:2px}

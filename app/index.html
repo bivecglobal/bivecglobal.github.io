@@ -8,8 +8,8 @@
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://api.somosbivec.com" crossorigin>
-  <script src="../shared/bivec-paywall.js?v=20261225v190" defer></script>
-  <script src="../shared/bivec-consent-legal.js?v=20261225v190" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261225v191" defer></script>
+  <script src="../shared/bivec-consent-legal.js?v=20261225v191" defer></script>
   <style>
     @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
     @media (prefers-reduced-motion:no-preference) {
@@ -24,6 +24,19 @@
     *:focus:not(:focus-visible) { outline:none !important; }
     *:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
     body { margin:0; background:var(--bg); color:var(--ink); font-family:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.5; -webkit-font-smoothing:antialiased; }
+    .bvc-skip-link { position:fixed; top:-120px; left:12px; z-index:300; background:#142B47; color:#fff !important; padding:0.6rem 1rem; border-radius:8px; font-size:0.86rem; font-weight:600; text-decoration:none !important; box-shadow:0 8px 24px rgba(15,23,42,0.24); transition:top 0.12s ease; }
+    .bvc-skip-link:focus { top:12px; outline:2px solid #5EEAD4; outline-offset:2px; }
+    .cat-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:1rem; }
+    @media (max-width:780px) { .cat-grid { grid-template-columns:1fr; } }
+    .cat-card { background:#fff; border:1px solid var(--line); border-top:3px solid var(--accent); border-radius:12px; padding:1.15rem 1.2rem; display:flex; flex-direction:column; justify-content:space-between; gap:0.85rem; }
+    .cat-card h3 { margin:0 0 0.35rem; font-size:0.98rem; color:var(--ink); line-height:1.3; }
+    .cat-card p { margin:0; font-size:0.83rem; color:var(--muted); line-height:1.52; }
+    .cat-card.acc-teal { border-top-color:#0F766E; }
+    .cat-card.acc-blue { border-top-color:#1D4ED8; }
+    .cat-card.acc-amber { border-top-color:#B45309; }
+    .cat-card.acc-rose { border-top-color:#9F1239; }
+    .cat-card.acc-slate { border-top-color:#334155; }
+    @media (max-width:480px) { #evBatteryBanner .ev-bat-grid { grid-template-columns:1fr !important; } #evBatteryBanner .ev-bat-arrow { margin:0 auto; transform:rotate(90deg); } }
     a { color:inherit; text-decoration:none; }
     body.has-sess #authView { display:none !important; }
     body.has-sess #appShell { display:grid; }
@@ -377,6 +390,7 @@
     </div>
     <h1 class="auth-brand" style="margin:0 0 0.25rem;">BIVEC <span>Open Lab</span></h1>
     <p class="auth-sub" style="margin-bottom:0.7rem;">Crea enlaces anónimos y guarda tus evaluaciones desde cualquier dispositivo.</p>
+    <div id="authCtxBanner" style="display:none;margin-bottom:0.85rem;padding:0.6rem 0.78rem;background:#ECFDF5;border:1px solid #99F6E4;border-radius:9px;font-size:0.79rem;color:#0F766E;font-weight:600;line-height:1.4;"></div>
     <div style="display:flex;flex-wrap:wrap;gap:0.35rem 0.65rem;margin-bottom:1rem;padding:0.55rem 0.72rem;background:#F8FAFC;border:1px solid var(--line);border-radius:9px;font-size:0.75rem;color:#334155;line-height:1.4;">
       <span>✓ <strong>Tests generales gratis</strong> hasta 200 resp.</span>
       <span>✓ <strong>Excel</strong> listo para SPSS</span>
@@ -689,61 +703,62 @@
           </div>
         </div>
         <div id="evAreasWrap" class="field" style="display:none;margin-bottom:0.7rem;">
+          <label for="evTotalWorkers">Total de trabajadores en el centro (N, para calcular cobertura legal)</label>
+          <input id="evTotalWorkers" type="number" min="1" max="50000" inputmode="numeric" placeholder="Ej. 45 (opcional; puedes editarlo luego en Ajustes)" style="margin-bottom:0.55rem;">
           <label for="evAreasList">Áreas o departamentos del centro (separados por coma, opcional)</label>
           <input id="evAreasList" type="text" maxlength="320" placeholder="Ej. Administración, Operaciones, Ventas, Logística">
           <div style="font-size:0.73rem;color:var(--muted);margin-top:0.25rem;line-height:1.38;">Evita errores de escritura al responder: los trabajadores elegirán su área de una lista cerrada (protege el mapa de calor n &ge; 5).</div>
         </div>
         <p id="evGrpCapNote" style="margin:0 0 0.65rem;font-size:0.78rem;color:var(--muted);line-height:1.45;">Gratis: 1 a 200 personas · <button type="button" onclick="openAppPaywall('pre_create_cap')" style="border:none;background:none;padding:0;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;">¿Hasta 500 o 2.000?</button></p>
       </div>
-      <details id="evAdvOpts" class="adv-disc" style="margin-bottom:0.85rem;">
-        <summary id="evAdvSum">Más opciones (carpeta, unir 2 tests y resultados)</summary>
-        <div style="margin-top:0.65rem;">
-          <div id="evCombineWrap" style="margin:0 0 0.75rem;">
-            <label class="ev-comb-row">
-              <span class="ev-comb-left">
-                <input type="checkbox" id="evCombineChk" onchange="toggleCombineBattery(this.checked)" aria-label="evCombineChk">
-                <span>Aplicar 2 tests seguidos en 1 enlace</span>
-              </span>
-              <span id="evCombineBadge" style="font-size:0.7rem;font-weight:700;padding:0.15rem 0.55rem;border-radius:999px;background:#ECFDF5;color:#0F766E;flex-shrink:0;">Gratis</span>
-            </label>
-            <div id="evBatteryBanner" style="display:none;margin-top:0.5rem;background:#F8FAFC;border:1px solid var(--line);border-radius:11px;padding:0.75rem 0.8rem;">
-              <style>@media(max-width:480px){#evBatteryBanner .ev-bat-grid{grid-template-columns:1fr!important;}#evBatteryBanner .ev-bat-arrow{margin:0 auto;transform:rotate(90deg);}}</style>
-              <div class="ev-bat-grid" style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:0.4rem;">
-                <div style="background:#fff;border:1px solid #CBD5E1;border-radius:8px;padding:0.38rem 0.45rem;min-width:0;">
-                  <div style="font-size:0.65rem;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:0.15rem;">Test 1</div>
-                  <select id="evBat1" aria-label="Primer test de la batería" onchange="syncBatteryPair(1)" style="width:100%;border:none;background:transparent;font:inherit;font-size:0.79rem;font-weight:600;color:var(--ink);padding:0;outline:none;cursor:pointer;">
-                    <option value="bf-es">Big Five</option>
-                    <option value="vocacional">Vocacional (Holland)</option>
-                    <option value="phq-gad">PHQ-9 / GAD-7</option>
-                    <option value="burnout">Burnout (CBI-19)</option>
-                  </select>
-                </div>
-                <div class="ev-bat-arrow" style="width:24px;height:24px;border-radius:999px;background:#142B47;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:0.9rem;">→</div>
-                <div style="background:#fff;border:1px solid #CBD5E1;border-radius:8px;padding:0.38rem 0.45rem;min-width:0;">
-                  <div style="font-size:0.65rem;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:0.15rem;">Test 2</div>
-                  <select id="evBat2" aria-label="Segundo test de la batería" onchange="syncBatteryPair(2)" style="width:100%;border:none;background:transparent;font:inherit;font-size:0.79rem;font-weight:600;color:var(--ink);padding:0;outline:none;cursor:pointer;">
-                    <option value="vocacional" selected>Vocacional (Holland)</option>
-                    <option value="phq-gad">PHQ-9 / GAD-7</option>
-                    <option value="bf-es">Big Five</option>
-                    <option value="burnout">Burnout (CBI-19)</option>
-                  </select>
-                </div>
-              </div>
-              <div id="evBatPhqWrap" style="margin-top:0.55rem;display:none;">
-                <div style="font-size:0.72rem;font-weight:600;color:var(--muted);margin-bottom:0.3rem;">En PHQ-9 / GAD-7 evaluar:</div>
-                <div id="evBatPhqGrid" class="seg-grid seg-3">
-                  <button type="button" class="seg-opt active" data-v="phq-gad-es-1.0" onclick="pickPhqSub('phq-gad-es-1.0',this)" style="padding:0.36rem 0.25rem;font-size:0.74rem;">Ambos (16)</button>
-                  <button type="button" class="seg-opt" data-v="phq9-es-1.0" onclick="pickPhqSub('phq9-es-1.0',this)" style="padding:0.36rem 0.25rem;font-size:0.74rem;">Depresión (9)</button>
-                  <button type="button" class="seg-opt" data-v="gad7-es-1.0" onclick="pickPhqSub('gad7-es-1.0',this)" style="padding:0.36rem 0.25rem;font-size:0.74rem;">Ansiedad (7)</button>
-                </div>
-              </div>
-              <div style="display:flex;align-items:center;justify-content:center;gap:0.4rem;margin-top:0.55rem;padding-top:0.5rem;border-top:1px dashed #CBD5E1;font-size:0.74rem;font-weight:600;color:#0F766E;">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-                <span>Envías 1 enlace · Recibes 2 informes</span>
-              </div>
-              <div id="evBatCreditHint" style="display:none;margin-top:0.45rem;font-size:0.73rem;font-weight:600;color:#0F766E;text-align:center;">Tienes 1 pase de estudio disponible para activar esta evaluación</div>
+      <div id="evCombineWrap" style="margin:0 0 0.75rem;">
+        <label class="ev-comb-row">
+          <span class="ev-comb-left">
+            <input type="checkbox" id="evCombineChk" onchange="toggleCombineBattery(this.checked)" aria-label="Aplicar 2 tests seguidos en 1 enlace">
+            <span>Aplicar 2 tests seguidos en 1 enlace</span>
+          </span>
+          <span id="evCombineBadge" style="font-size:0.7rem;font-weight:700;padding:0.15rem 0.55rem;border-radius:999px;background:#ECFDF5;color:#0F766E;flex-shrink:0;">Gratis</span>
+        </label>
+        <div id="evBatteryBanner" style="display:none;margin-top:0.5rem;background:#F8FAFC;border:1px solid var(--line);border-radius:11px;padding:0.75rem 0.8rem;">
+          <div class="ev-bat-grid" style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:0.4rem;">
+            <div style="background:#fff;border:1px solid #CBD5E1;border-radius:8px;padding:0.38rem 0.45rem;min-width:0;">
+              <div style="font-size:0.65rem;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:0.15rem;">Test 1</div>
+              <select id="evBat1" aria-label="Primer test de la batería" onchange="syncBatteryPair(1)" style="width:100%;border:none;background:transparent;font:inherit;font-size:0.79rem;font-weight:600;color:var(--ink);padding:0;outline:none;cursor:pointer;">
+                <option value="bf-es">Big Five</option>
+                <option value="vocacional">Vocacional (Holland)</option>
+                <option value="phq-gad">PHQ-9 / GAD-7</option>
+                <option value="burnout">Burnout (CBI-19)</option>
+              </select>
+            </div>
+            <div class="ev-bat-arrow" style="width:24px;height:24px;border-radius:999px;background:#142B47;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:0.9rem;">→</div>
+            <div style="background:#fff;border:1px solid #CBD5E1;border-radius:8px;padding:0.38rem 0.45rem;min-width:0;">
+              <div style="font-size:0.65rem;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:0.15rem;">Test 2</div>
+              <select id="evBat2" aria-label="Segundo test de la batería" onchange="syncBatteryPair(2)" style="width:100%;border:none;background:transparent;font:inherit;font-size:0.79rem;font-weight:600;color:var(--ink);padding:0;outline:none;cursor:pointer;">
+                <option value="vocacional" selected>Vocacional (Holland)</option>
+                <option value="phq-gad">PHQ-9 / GAD-7</option>
+                <option value="bf-es">Big Five</option>
+                <option value="burnout">Burnout (CBI-19)</option>
+              </select>
             </div>
           </div>
+          <div id="evBatPhqWrap" style="margin-top:0.55rem;display:none;">
+            <div style="font-size:0.72rem;font-weight:600;color:var(--muted);margin-bottom:0.3rem;">En PHQ-9 / GAD-7 evaluar:</div>
+            <div id="evBatPhqGrid" class="seg-grid seg-3">
+              <button type="button" class="seg-opt active" data-v="phq-gad-es-1.0" onclick="pickPhqSub('phq-gad-es-1.0',this)" style="padding:0.36rem 0.25rem;font-size:0.74rem;">Ambos (16)</button>
+              <button type="button" class="seg-opt" data-v="phq9-es-1.0" onclick="pickPhqSub('phq9-es-1.0',this)" style="padding:0.36rem 0.25rem;font-size:0.74rem;">Depresión (9)</button>
+              <button type="button" class="seg-opt" data-v="gad7-es-1.0" onclick="pickPhqSub('gad7-es-1.0',this)" style="padding:0.36rem 0.25rem;font-size:0.74rem;">Ansiedad (7)</button>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:center;gap:0.4rem;margin-top:0.55rem;padding-top:0.5rem;border-top:1px dashed #CBD5E1;font-size:0.74rem;font-weight:600;color:#0F766E;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <span>Envías 1 enlace · Recibes 2 informes</span>
+          </div>
+          <div id="evBatCreditHint" style="display:none;margin-top:0.45rem;font-size:0.73rem;font-weight:600;color:#0F766E;text-align:center;">Tienes 1 pase de estudio disponible para activar esta evaluación</div>
+        </div>
+      </div>
+      <details id="evAdvOpts" class="adv-disc" style="margin-bottom:0.85rem;">
+        <summary id="evAdvSum">Más opciones (carpeta, resultados y comité de ética)</summary>
+        <div style="margin-top:0.65rem;">
           <div class="field" style="margin-bottom:0.65rem;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.3rem;">
               <label style="margin:0;">Guardar en carpeta (opcional)</label>
@@ -766,13 +781,13 @@
           </div>
           <div id="evShowResWrap" style="display:none;">
             <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.81rem;color:var(--ink);margin:0.55rem 0 0.25rem;cursor:pointer;min-height:32px;">
-              <input type="checkbox" id="evShowRes" onchange="syncEvAdvLabel()" aria-label="evShowRes"> Permitir que cada participante vea sus resultados
+              <input type="checkbox" id="evShowRes" onchange="syncEvAdvLabel()" aria-label="Permitir que cada participante vea sus resultados"> Permitir que cada participante vea sus resultados
             </label>
             <div id="evShowResNote" style="font-size:0.74rem;color:var(--muted);line-height:1.4;">Recomendado solo para docencia o talleres (grupos).</div>
           </div>
           <div id="evPhq8OptWrap" style="display:none;margin-top:0.65rem;padding-top:0.55rem;border-top:1px solid var(--line);">
             <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.81rem;color:var(--ink);margin:0 0 0.2rem;cursor:pointer;min-height:32px;">
-              <input type="checkbox" id="evPhq8Mode" onchange="syncEvalInstrument()" aria-label="evPhq8Mode"> Omitir pregunta 9 (autolesión · PHQ-8)
+              <input type="checkbox" id="evPhq8Mode" onchange="syncEvalInstrument()" aria-label="Omitir pregunta 9 (PHQ-8)"> Omitir pregunta 9 (autolesión · PHQ-8)
             </label>
             <div style="font-size:0.74rem;color:var(--muted);line-height:1.4;">Solo para encuestas poblacionales o tesis sin seguimiento clínico directo. En evaluación clínica mantén la pregunta 9 activa.</div>
           </div>
@@ -1567,10 +1582,22 @@ async function logout() {
     const qInst = (sp.get("inst") || "").trim().toLowerCase();
     if (qView === "grupos" || qView === "grupo" || qView === "one" || qInst) {
       const famMap = { cbi19: "burnout", "cbi-19": "burnout", burnout: "burnout", voc: "vocacional", vocacional: "vocacional", holland: "vocacional", phq: "phq-gad", "phq-gad": "phq-gad", bf: "bf-es", "bf-es": "bf-es", nom035: "nom035", "nom-035": "nom035", mdt58: "mdt58", "mdt-58": "mdt58", ecuador: "mdt58" };
+      const famLblMap = { burnout: "Burnout Laboral (CBI-19)", vocacional: "Orientación Vocacional (Holland)", "phq-gad": "Depresión y Ansiedad (PHQ-9 / GAD-7)", "bf-es": "Personalidad Big Five (BF-ES)", nom035: "NOM-035-STPS-2018 (México)", mdt58: "Riesgo Psicosocial MDT-58 (Ecuador)" };
+      const resolvedFam = famMap[qInst] || "";
       sessionStorage.setItem("bivec:pending_new_eval", JSON.stringify({
         tab: (qView === "grupos" || qView === "grupo") ? "group" : "one",
-        family: famMap[qInst] || ""
+        family: resolvedFam
       }));
+      if (!getToken()) {
+        const ctxEl = document.getElementById("authCtxBanner");
+        if (ctxEl) {
+          const modeTxt = (qView === "grupos" || qView === "grupo") ? "tu enlace grupal" : "tu evaluación";
+          ctxEl.textContent = resolvedFam
+            ? `Inicia sesión o crea tu cuenta gratis para crear ${modeTxt} de ${famLblMap[resolvedFam]}.`
+            : `Inicia sesión o crea tu cuenta gratis para abrir ${modeTxt} y guardar informes.`;
+          ctxEl.style.display = "block";
+        }
+      }
     }
     const qClaim = (sp.get("claim") || "").trim();
     const hKey = ((location.hash || "").match(/key=([^&]+)/) || [])[1] || "";
@@ -1866,111 +1893,119 @@ function renderMain() {
   if (currentView === "catalogo") {
     el.innerHTML = `
       <div class="page-head">
-        <div><h1>Catálogo de instrumentos</h1><p>Instrumentos abiertos listos para aplicar en <strong>${esc(ws.name)}</strong>.</p></div>
+        <div><h1>Catálogo de instrumentos</h1><p>7 instrumentos abiertos listos para aplicar en <strong>${esc(ws.name)}</strong>.</p></div>
       </div>
-      <div class="card" style="border-color:#b8c7dc;background:#fcfdff;margin-bottom:1.35rem;">
-        <div>
-          <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.45rem;">
-            <span class="tag ok"><span class="dot"></span>Disponible ahora</span>
-            <span class="tag">Personalidad</span>
-            <span class="tag">120 ítems · 8–12 min</span>
+      <div class="cat-grid">
+        <div class="cat-card">
+          <div>
+            <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.45rem;">
+              <span class="tag ok"><span class="dot"></span>Disponible</span>
+              <span class="tag">Personalidad · 120 ítems</span>
+            </div>
+            <h3>Test Big Five (BF-ES · IPIP-NEO-120)</h3>
+            <p>5 factores y 30 facetas con baremos en español (N = 2.518). Aplicación 1 a 1 o grupal, PDF editable y Excel listo para SPSS/Jamovi.</p>
           </div>
-          <h3>Test Big Five (BF-ES · IPIP-NEO-120)</h3>
-          <p>5 factores y 30 facetas con baremos hispanohablantes (N = 2.518). Incluye aplicación 1 a 1 y grupal, PDF individual, PDF resumen grupal y Excel listo para SPSS/Jamovi.</p>
-        </div>
-        <div class="btn-row">
-          <button class="btn btn-sm" style="min-height:40px;" onclick="openNewEvalModal(null,'bf-es')">+ Crear evaluación</button>
-          <a class="btn btn-ghost btn-sm" style="min-height:40px;" href="${BFES_URL}recursos" target="_blank" rel="noopener noreferrer">Manual y ficha técnica ↗</a>
-        </div>
-      </div>
-      <div class="card" style="border-color:#b8c7dc;background:#fcfdff;margin-bottom:1.35rem;">
-        <div>
-          <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.45rem;">
-            <span class="tag ok"><span class="dot"></span>Disponible ahora</span>
-            <span class="tag">Depresión y ansiedad</span>
-            <span class="tag">7 a 16 preguntas · 2–3 min</span>
+          <div class="btn-row">
+            <button class="btn btn-sm" style="min-height:40px;" onclick="openNewEvalModal(null,'bf-es')">+ Crear evaluación</button>
+            <a class="btn btn-ghost btn-sm" style="min-height:40px;" href="${BFES_URL}recursos" target="_blank" rel="noopener noreferrer">Manual ↗</a>
           </div>
-          <h3>Test de Depresión y Ansiedad (PHQ-9 y GAD-7)</h3>
-          <p>Evaluación y seguimiento longitudinal con baremos hispanos estratificados en 4 países (N = 275.908). Incluye aplicación 1 a 1 y grupal, PDF editable, cambio fiable RCI y Excel listo para SPSS/Jamovi.</p>
         </div>
-        <div class="btn-row">
-          <button class="btn btn-sm" style="min-height:40px;" onclick="openNewEvalModal(null,'phq-gad')">+ Crear evaluación</button>
-          <a class="btn btn-ghost btn-sm" style="min-height:40px;" href="${PHQGAD_URL}recursos" target="_blank" rel="noopener noreferrer">Manual y ficha técnica ↗</a>
-        </div>
-      </div>
-      <div class="card" style="border-color:#b8c7dc;background:#fcfdff;margin-bottom:1.35rem;">
-        <div>
-          <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.45rem;">
-            <span class="tag ok"><span class="dot"></span>Disponible ahora</span>
-            <span class="tag">Orientación vocacional</span>
-            <span class="tag">30 preguntas · 3–4 min</span>
+        <div class="cat-card acc-teal">
+          <div>
+            <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.45rem;">
+              <span class="tag ok"><span class="dot"></span>Disponible</span>
+              <span class="tag">Clínica · 7 a 16 ítems</span>
+            </div>
+            <h3>Depresión y Ansiedad (PHQ-9 y GAD-7)</h3>
+            <p>Seguimiento T1 a Tn con baremos en 4 países (N = 275.908), cálculo de cambio fiable RCI, PDF clínico y Excel para SPSS.</p>
           </div>
-          <h3>Test de Orientación Vocacional (Holland · O*NET® Mini-IP)</h3>
-          <p>6 áreas vocacionales de Holland cruzadas automáticamente con Big Five y referencias salariales en 22 países (LATAM, España y EE. UU.). Incluye aplicación 1 a 1 y grupal, informes Word (.docx) con gráficos, resumen grupal y Excel/SPSS.</p>
-        </div>
-        <div class="btn-row">
-          <button class="btn btn-sm" style="min-height:40px;" onclick="openNewEvalModal(null,'vocacional')">+ Crear evaluación</button>
-          <a class="btn btn-ghost btn-sm" style="min-height:40px;" href="${VOC_URL}recursos" target="_blank" rel="noopener noreferrer">Manual, PDF y Excel ↗</a>
-        </div>
-      </div>
-      <div class="card" style="border-color:#b8c7dc;background:#fcfdff;margin-bottom:1.35rem;">
-        <div>
-          <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.45rem;">
-            <span class="tag ok"><span class="dot"></span>Disponible ahora</span>
-            <span class="tag">Bienestar laboral</span>
-            <span class="tag">13 o 19 preguntas · 3 min</span>
+          <div class="btn-row">
+            <button class="btn btn-sm" style="min-height:40px;" onclick="openNewEvalModal(null,'phq-gad')">+ Crear evaluación</button>
+            <a class="btn btn-ghost btn-sm" style="min-height:40px;" href="${PHQGAD_URL}recursos" target="_blank" rel="noopener noreferrer">Manual ↗</a>
           </div>
-          <h3>Test de Burnout Laboral Abierto (CBI-19 en Español)</h3>
-          <p>Alternativa legal libre de regalías frente al Maslach (MBI) para tesis DSpace y equipos: 3 subescalas independientes (Personal, Laboral y Clientes opcional) en escala 0 a 100, alerta de seguridad PB ≥ 75, PDF A4, Excel y SPSS.</p>
         </div>
-        <div class="btn-row">
-          <button class="btn btn-sm" style="min-height:40px;" onclick="openNewEvalModal(null,'burnout')">+ Crear evaluación</button>
-          <a class="btn btn-ghost btn-sm" style="min-height:40px;" href="${CBI_URL}recursos" target="_blank" rel="noopener noreferrer">Manual BIVEC-MT-04 y Excel ↗</a>
-        </div>
-      </div>
-      <div class="card" style="border-color:#b8c7dc;background:#fcfdff;margin-bottom:1.35rem;">
-        <div>
-          <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.45rem;">
-            <span class="tag ok"><span class="dot"></span>Disponible ahora</span>
-            <span class="tag">México · NOM-035-STPS-2018</span>
-            <span class="tag">20, 46 o 72 ítems</span>
+        <div class="cat-card acc-blue">
+          <div>
+            <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.45rem;">
+              <span class="tag ok"><span class="dot"></span>Disponible</span>
+              <span class="tag">Vocacional · 30 ítems</span>
+            </div>
+            <h3>Orientación Vocacional (Holland · Mini-IP)</h3>
+            <p>6 áreas vocacionales RIASEC cruzadas con Big Five y salarios en 22 países. Incluye Word (.docx) con gráficos, resumen grupal y Excel.</p>
           </div>
-          <h3>Suite NOM-035-STPS-2018 (Guías I, II y III · México)</h3>
-          <p>Evaluación oficial DOF con enlace anónimo para centros de trabajo, blindaje por área (n ≥ 5 + anti-sustracción), Ecuación 1 muestral, Informe Numeral 7.7 en Word (.docx) con gráficos 300 DPI y Excel.</p>
-        </div>
-        <div class="btn-row">
-          <button class="btn btn-sm" style="min-height:40px;" onclick="openNewEvalModal('group','nom035')">+ Crear enlace empresa</button>
-          <a class="btn btn-ghost btn-sm" style="min-height:40px;" href="/nom-035/" target="_blank" rel="noopener noreferrer">Guía oficial y recursos ↗</a>
-        </div>
-      </div>
-      <div class="card" style="border-color:#b8c7dc;background:#fcfdff;margin-bottom:1.35rem;">
-        <div>
-          <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.45rem;">
-            <span class="tag ok"><span class="dot"></span>Disponible ahora</span>
-            <span class="tag">Ecuador · SUT 2026</span>
-            <span class="tag">58 ítems · MDT-2025-102/186</span>
+          <div class="btn-row">
+            <button class="btn btn-sm" style="min-height:40px;" onclick="openNewEvalModal(null,'vocacional')">+ Crear evaluación</button>
+            <a class="btn btn-ghost btn-sm" style="min-height:40px;" href="${VOC_URL}recursos" target="_blank" rel="noopener noreferrer">Manual ↗</a>
           </div>
-          <h3>Evaluación de Riesgo Psicosocial MDT-58 (Ecuador · 2026)</h3>
-          <p>Cuestionario oficial del Ministerio del Trabajo actualizado a D.E. 255, MDT-2024-196 y MDT-2025-102/186 (deroga MDT-2017-0082), alertas PEDVAL, Informe Técnico (.docx) y Plan Anual SUT en 3 niveles.</p>
         </div>
-        <div class="btn-row">
-          <button class="btn btn-sm" style="min-height:40px;" onclick="openNewEvalModal('group','mdt58')">+ Crear enlace empresa</button>
-          <a class="btn btn-ghost btn-sm" style="min-height:40px;" href="/riesgo-psicosocial-ecuador/" target="_blank" rel="noopener noreferrer">Normativa 2026 y recursos ↗</a>
-        </div>
-      </div>
-      <div class="card" style="border-color:#CBD5E1;background:#F8FAFC;margin-bottom:1.35rem;">
-        <div>
-          <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.45rem;">
-            <span class="tag ok"><span class="dot"></span>Gratis en 1 a 1</span>
-            <span class="pro-chip">${LOCK_SVG}Grupos: Pro / $29</span>
-            <span class="tag">10–15 min</span>
+        <div class="cat-card acc-amber">
+          <div>
+            <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.45rem;">
+              <span class="tag ok"><span class="dot"></span>Disponible</span>
+              <span class="tag">Bienestar · 13 o 19 ítems</span>
+            </div>
+            <h3>Burnout Laboral (CBI-19 en Español)</h3>
+            <p>Alternativa abierta al Maslach (MBI) para tesis y empresas: 3 subescalas (0–100), alerta PB &ge; 75, PDF A4, Excel y SPSS.</p>
           </div>
-          <h3>Batería de 2 Tests en 1 Enlace (Big Five, Vocacional, PHQ/GAD o Burnout CBI-19)</h3>
-          <p>Envías un solo enlace: al terminar el primero, la persona pasa automáticamente al segundo manteniendo el mismo código anónimo y recibes los 2 informes vinculados.</p>
+          <div class="btn-row">
+            <button class="btn btn-sm" style="min-height:40px;" onclick="openNewEvalModal(null,'burnout')">+ Crear evaluación</button>
+            <a class="btn btn-ghost btn-sm" style="min-height:40px;" href="${CBI_URL}recursos" target="_blank" rel="noopener noreferrer">Manual ↗</a>
+          </div>
         </div>
-        <div class="btn-row">
-          <button class="btn btn-soft btn-sm" style="min-height:40px;" onclick="openNewEvalModal('one','battery')">+ Crear para 1 persona (Gratis)</button>
-          <button class="btn btn-ghost btn-sm" style="min-height:40px;" onclick="openNewEvalModal('group','battery')">Para un grupo</button>
+        <div class="cat-card acc-rose">
+          <div>
+            <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.45rem;">
+              <span class="tag ok"><span class="dot"></span>México · STPS</span>
+              <span class="tag">20, 46 o 72 ítems</span>
+            </div>
+            <h3>NOM-035-STPS-2018 (Guías I, II y III)</h3>
+            <p>Enlace anónimo para centros de trabajo, protección por área (n &ge; 5), Ecuación 1 muestral e Informe Numeral 7.7 en Word (.docx).</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-sm" style="min-height:40px;" onclick="openNewEvalModal('group','nom035')">+ Crear evaluación</button>
+            <a class="btn btn-ghost btn-sm" style="min-height:40px;" href="/nom-035/" target="_blank" rel="noopener noreferrer">Guía ↗</a>
+          </div>
+        </div>
+        <div class="cat-card acc-rose">
+          <div>
+            <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.45rem;">
+              <span class="tag ok"><span class="dot"></span>Ecuador · SUT 2026</span>
+              <span class="tag">58 ítems · MDT-2025-102/186</span>
+            </div>
+            <h3>Riesgo Psicosocial MDT-58 (Ecuador)</h3>
+            <p>Cuestionario oficial actualizado a D.E. 255 y MDT-2025-102/186, alertas PEDVAL, Informe Técnico (.docx) y Plan Anual SUT.</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-sm" style="min-height:40px;" onclick="openNewEvalModal('group','mdt58')">+ Crear evaluación</button>
+            <a class="btn btn-ghost btn-sm" style="min-height:40px;" href="/riesgo-psicosocial-ecuador/" target="_blank" rel="noopener noreferrer">Guía ↗</a>
+          </div>
+        </div>
+        <div class="cat-card acc-slate">
+          <div>
+            <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.45rem;">
+              <span class="tag ok"><span class="dot"></span>Uso libre inmediato</span>
+              <span class="tag">Autoestima · 10 ítems</span>
+            </div>
+            <h3>Escala de Autoestima de Rosenberg (RSES-10)</h3>
+            <p>10 ítems en español con baremos poblacionales, puntuación instantánea 10–40, párrafo APA 7, Word (.docx) y sintaxis SPSS.</p>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-sm" style="min-height:40px;" href="/escala-rosenberg/" target="_blank" rel="noopener noreferrer">Abrir escala gratis ↗</a>
+          </div>
+        </div>
+        <div class="cat-card acc-teal">
+          <div>
+            <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.45rem;">
+              <span class="tag ok"><span class="dot"></span>Gratis en 1 a 1</span>
+              <span class="pro-chip">${LOCK_SVG}Grupos: Pro / $29</span>
+            </div>
+            <h3>Batería de 2 Tests en 1 Enlace</h3>
+            <p>Une 2 tests seguidos (Big Five, Vocacional, PHQ/GAD o Burnout) en un mismo enlace y recibe ambos informes vinculados por código.</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-soft btn-sm" style="min-height:40px;" onclick="openNewEvalModal('one','battery')">+ 1 persona (Gratis)</button>
+            <button class="btn btn-ghost btn-sm" style="min-height:40px;" onclick="openNewEvalModal('group','battery')">Para grupo</button>
+          </div>
         </div>
       </div>`;
     return;
@@ -2005,7 +2040,7 @@ function renderMain() {
         <div class="field"><label for="cfgBrand">Nombre de tu centro o empresa (opcional)</label><input id="cfgBrand" value="${esc(rDef.clinic || "")}" placeholder="Ej. Clínica Norte (si lo dejas vacío, no aparece)"></div>
         <div class="field" style="padding:0.75rem 0.85rem;border:1px solid var(--line);border-radius:12px;background:#F8FAFC;">
           <div style="display:flex;align-items:center;gap:0.95rem;">
-            <input id="cfgLogoFile" type="file" accept="image/png,image/jpeg,image/webp" onchange="handleLogoUpload(this)" style="display:none;" aria-label="cfgLogoFile">
+            <input id="cfgLogoFile" type="file" accept="image/png,image/jpeg,image/webp" onchange="handleLogoUpload(this)" style="display:none;" aria-label="Subir archivo de logo">
             <button type="button" onclick="onLogoCircleClick()" aria-label="Subir o cambiar logo de informes" style="position:relative;width:64px;height:64px;border-radius:50%;border:1.5px dashed ${logoUnlocked ? "#142B47" : "#CBD5E1"};background:#fff;padding:4px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:visible;">
               <img id="cfgLogoPreview" src="${esc(ws.report_logo || "")}" alt="Logo" style="width:100%;height:100%;border-radius:50%;object-fit:contain;display:${ws.report_logo ? "block" : "none"};" decoding="async" loading="lazy">
               <span id="cfgLogoIcon" style="color:#64748B;display:${ws.report_logo ? "none" : "flex"};align-items:center;justify-content:center;">
@@ -2032,14 +2067,14 @@ function renderMain() {
             </div>`}
         </div>
         <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.84rem;margin-bottom:1rem;cursor:pointer;min-height:36px;">
-          <input type="checkbox" id="cfgSig" ${rDef.includeSig !== false ? "checked" : ""} aria-label="cfgSig">
+          <input type="checkbox" id="cfgSig" ${rDef.includeSig !== false ? "checked" : ""} aria-label="Agregar espacio para firma y fecha al final del PDF">
           Agregar espacio para tu firma y fecha al final del PDF
         </label>
         <div style="font-size:0.8rem;color:var(--muted);margin-bottom:1rem;padding-top:0.75rem;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;">
           <span>${isProWs ? "Plan actual: <strong>BIVEC Pro</strong> (grupos ilimitados · hasta 2.000 personas c/u)" : `Plan actual: <strong>Gratis</strong> (1 a 1 ilimitadas · grupos de hasta 200 personas)${(ws.study_pass_credits || 0) > 0 ? ` · <strong>+${ws.study_pass_credits} Pase(s)</strong>` : ""}`}</span>
           <span style="display:flex;gap:0.75rem;align-items:center;flex-wrap:wrap;">
             <button type="button" onclick="openAppPaywall('account_plan')" style="border:none;background:none;padding:0;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;">${isProWs ? "Ver detalles" : "Ver planes →"}</button>
-            <button type="button" onclick="openBillingPortal(this)" style="border:none;background:none;padding:0;color:var(--muted);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;">Facturas y suscripción</button>
+            ${(isProWs || ws.has_paddle_customer) ? `<button type="button" onclick="openBillingPortal(this)" style="border:none;background:none;padding:0;color:var(--muted);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;">Facturas y suscripción</button>` : ""}
           </span>
         </div>
         <button class="btn btn-sm" style="min-height:42px;" onclick="saveWorkspaceConfig(this)">Guardar cambios</button>
@@ -2089,11 +2124,12 @@ function renderMain() {
       <div class="empty-card">
         <h3>${proj ? "Esta carpeta aún está vacía" : "Crea tu primera evaluación"}</h3>
         <p>${proj ? `Crea una nueva evaluación o agrega evaluaciones que ya hiciste a <strong>${esc(proj.name)}</strong>.` : `Envía un enlace a una persona o a un grupo. Todo se guarda en <strong>${esc(ws.name)}</strong>.`}</p>
-        <div class="btn-row" style="justify-content:center;">
+        <div class="btn-row" style="justify-content:center;flex-wrap:wrap;">
           <button class="btn btn-sm" style="min-height:44px;" onclick="openNewEvalModal('one')">1 Persona</button>
           <button class="btn btn-ghost btn-sm" style="min-height:44px;" onclick="openNewEvalModal('group')">Grupo</button>
           ${canAssignExisting ? `<button class="btn btn-soft btn-sm" style="min-height:44px;" onclick="openAddToFolderModal('${esc(proj.id)}')">+ Agregar existentes</button>` : ""}
         </div>
+        ${!proj ? `<div style="margin-top:1.1rem;padding-top:0.9rem;border-top:1px solid var(--line);font-size:0.79rem;color:var(--muted);">¿Quieres ver cómo luce un informe terminado antes de crear el tuyo? <a href="/test-riesgo-psicosocial-ecuador/?demo=1" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;text-decoration:underline;">Abrir demo Ecuador (N = 60)</a> · <a href="/test-nom-035/?demo=1" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-weight:600;text-decoration:underline;">Demo NOM-035</a></div>` : ""}
       </div>`;
   } else {
     const sortLblMap = { recent: "Recientes", responses: "Respuestas", name: "A–Z" };
@@ -2982,9 +3018,13 @@ async function createSuiteStudy() {
       }
     } else {
       const areasRaw = (document.getElementById("evAreasList")?.value || "").split(",").map(s => s.trim()).filter(Boolean).slice(0, 30);
+      const totalWorkersNum = parseInt(document.getElementById("evTotalWorkers")?.value || "", 10);
+      const initOrgMeta = (Number.isFinite(totalWorkersNum) && totalWorkersNum >= 1 && (fam === "nom035" || fam === "mdt58")) ? { totalWorkers: Math.min(50000, totalWorkersNum) } : null;
+      const randSuffix = Math.random().toString(36).slice(2, 6).toUpperCase();
+      const indCodeSafe = `IND-${raw.replace(/\s+/g, "-").slice(0, 18)}-${randSuffix}`;
       const payload = evalTab === "one"
-        ? { code: `IND-${raw.replace(/\s+/g,"-")}`, title: `Evaluación ${raw}`, institution, purpose: "clinica", show_results: false, project_id, instrument_id: stage1Inst, jurisdiction: baseJurisdiction }
-        : { code: raw, title: raw, institution, purpose: basePurpose, show_results: baseShowRes, project_id, instrument_id: stage1Inst, jurisdiction: baseJurisdiction, ceish_ref: baseCeishRef, ethics_contact: baseEthicsContact, ...(areasRaw.length ? { areas_list: areasRaw } : {}) };
+        ? { code: indCodeSafe, title: `Evaluación ${raw}`, institution, purpose: "clinica", show_results: false, project_id, instrument_id: stage1Inst, jurisdiction: baseJurisdiction }
+        : { code: raw, title: raw, institution, purpose: basePurpose, show_results: baseShowRes, project_id, instrument_id: stage1Inst, jurisdiction: baseJurisdiction, ceish_ref: baseCeishRef, ethics_contact: baseEthicsContact, ...(areasRaw.length ? { areas_list: areasRaw } : {}), ...(initOrgMeta ? { org_meta: initOrgMeta } : {}) };
       createdData = await api("/api/studies", { method: "POST", body: JSON.stringify(payload) });
     }
 
@@ -3284,11 +3324,14 @@ function openRowMenu(ev, code) {
   const isClin2 = Boolean(im2 && im2.family === "phq-gad");
   const n2Tot = s2 ? (s2.total_n || 0) : 0;
   const addTestBtn = (isInd && !s2 && im.family !== "nom035" && im.family !== "mdt58")
-    ? (im.family === "bf-es"
-        ? `<button type="button" class="ctx-item" style="color:#0F766E;font-weight:600;" data-code="${esc(s.code)}" onclick="closeRowMenu();attachSecondTestFromSuite(this.dataset.code,'onet-mini-ip-es-1.0')">+ Agregar Orientación Vocacional (Gratis)</button><button type="button" class="ctx-item" style="color:#0F766E;font-weight:600;" data-code="${esc(s.code)}" onclick="closeRowMenu();attachSecondTestFromSuite(this.dataset.code,'phq-gad-es-1.0')">+ Agregar Depresión / Ansiedad (Gratis)</button><button type="button" class="ctx-item" style="color:#0F766E;font-weight:600;" data-code="${esc(s.code)}" onclick="closeRowMenu();attachSecondTestFromSuite(this.dataset.code,'cbi-19-es-1.0')">+ Agregar Burnout CBI-19 (Gratis)</button>`
-        : (im.family === "burnout"
-            ? `<button type="button" class="ctx-item" style="color:#0F766E;font-weight:600;" data-code="${esc(s.code)}" onclick="closeRowMenu();attachSecondTestFromSuite(this.dataset.code,'bf-es-1.3')">+ Agregar Big Five (Gratis)</button><button type="button" class="ctx-item" style="color:#0F766E;font-weight:600;" data-code="${esc(s.code)}" onclick="closeRowMenu();attachSecondTestFromSuite(this.dataset.code,'phq-gad-es-1.0')">+ Agregar Depresión / Ansiedad (Gratis)</button>`
-            : `<button type="button" class="ctx-item" style="color:#0F766E;font-weight:600;" data-code="${esc(s.code)}" onclick="closeRowMenu();attachSecondTestFromSuite(this.dataset.code,'bf-es-1.3')">+ Agregar Big Five (Gratis)</button><button type="button" class="ctx-item" style="color:#0F766E;font-weight:600;" data-code="${esc(s.code)}" onclick="closeRowMenu();attachSecondTestFromSuite(this.dataset.code,'cbi-19-es-1.0')">+ Agregar Burnout CBI-19 (Gratis)</button>`))
+    ? [
+        { fam: "bf-es", id: "bf-es-1.3", lbl: "Big Five" },
+        { fam: "vocacional", id: "onet-mini-ip-es-1.0", lbl: "Orientación Vocacional" },
+        { fam: "phq-gad", id: "phq-gad-es-1.0", lbl: "Depresión / Ansiedad" },
+        { fam: "burnout", id: "cbi-19-es-1.0", lbl: "Burnout CBI-19" }
+      ].filter(x => x.fam !== im.family).map(x =>
+        `<button type="button" class="ctx-item" style="color:#0F766E;font-weight:600;" data-code="${esc(s.code)}" onclick="closeRowMenu();attachSecondTestFromSuite(this.dataset.code,'${x.id}')">+ Agregar ${x.lbl} (Gratis)</button>`
+      ).join("")
     : "";
   const followupBtn = (isInd && isClin1 && nTot >= 1)
     ? `<button type="button" class="ctx-item" style="color:var(--accent);font-weight:600;" data-code="${esc(s.code)}" onclick="closeRowMenu();startFollowupFromSuite(this.dataset.code)">+ Nueva medición (T${nTot + 1})</button>`

@@ -1,6 +1,6 @@
 # BIVEC Open Lab: Portal de Psicometría Abierta en Español (`somosbivec.com`)
 
-*Infraestructura abierta de evaluación psicológica, baremos hispanohablantes auditados (N = 275.908+), manuales técnicos citables con DOI, 17 calculadoras APA 7 para tesis, API/MCP determinista y verificación criptográfica con arquitectura 0 PII.*
+*Infraestructura abierta de evaluación psicológica, baremos hispanohablantes auditados (N = 275.908+), manuales técnicos citables con DOI, 25 calculadoras APA 7 para tesis, API/MCP determinista y verificación criptográfica con arquitectura 0 PII.*
 
 [![Portal Oficial](https://img.shields.io/badge/Portal-somosbivec.com-0F766E?style=flat-square)](https://somosbivec.com/)
 [![DOI BF-ES](https://img.shields.io/badge/DOI_BF--ES-10.5281%2Fzenodo.25072172-1e3a8a?style=flat-square)](https://doi.org/10.5281/zenodo.25072172)
@@ -11,7 +11,7 @@
 | Qué necesitas hacer ahora | Recurso Oficial | Contenido |
 | :--- | :--- | :--- |
 | **Aplicar tests psicométricos gratis** | [**Big Five (BF-ES)**](https://somosbivec.com/test-big-five-es/) · [**PHQ-9 / GAD-7**](https://somosbivec.com/test-phq-gad-es/) · [**Holland Vocacional**](https://somosbivec.com/test-orientacion-vocacional/) | Aplicación online en celular y PC sin registro, informe imprimible y calificación grupal CSV. |
-| **Usar las 17 calculadoras APA 7** | [**Suite Estadística para Tesis (`somosbivec.com/herramientas/`)**](https://somosbivec.com/herramientas/) | V de Aiken, Alfa de Cronbach y Omega de McDonald, RCI/MCID, tamaño muestral, potencia y pruebas no paramétricas. |
+| **Usar las 25 calculadoras APA 7** | [**Suite Estadística para Tesis (`somosbivec.com/herramientas/`)**](https://somosbivec.com/herramientas/) | V de Aiken, Alfa de Cronbach y Omega de McDonald, RCI/MCID, tamaño muestral, potencia y pruebas no paramétricas. |
 | **Descargar manuales, Excel y SPSS** | [**Guía Big Five**](https://somosbivec.com/big-five/) · [**Guía PHQ/GAD**](https://somosbivec.com/phq-gad/) · [**Guía Vocacional**](https://somosbivec.com/orientacion-vocacional/) | Manuales PDF citables con DOI, cuadernillos A4, Excel automatizado sin macros y sintaxis SPSS/R/Python. |
 | **Conectar IA sin alucinaciones** | [**API / MCP Oficial (`api.somosbivec.com`)**](https://github.com/bivecglobal/bivec-psychometrics) · [**`llms.txt`**](./llms.txt) | Motor determinista en Python, Servidor MCP y datasets abiertos en Hugging Face. |
 | **Verificar integridad de resultados** | [**Registro Criptográfico `/v/` (`ES256` + `OpenTimestamps`)**](https://somosbivec.com/v/) | Verificación offline de integridad de archivos y constancias de recolección sin revelar identidad. |
@@ -24,7 +24,7 @@
 
 1. **Instrumentos psicométricos abiertos (`/test-big-five-es/`, `/test-phq-gad-es/`, `/test-orientacion-vocacional/`):** escalas estandarizadas de dominio público o uso libre, adaptadas al español para 22 países, con controles de calidad automáticos, escolaridad censal ISCED de 4 niveles y captura anónima de paradatos temporales (0 PII).
 2. **Datos, manuales y observatorio (`/big-five/`, `/phq-gad/`, `/orientacion-vocacional/`):** manuales técnicos con DOI DataCite (Zenodo/CERN y Figshare, indexados en OpenAlex), baremos estratificados abiertos en [Hugging Face (`open-norms-es`)](https://huggingface.co/datasets/bivec-open-lab/open-norms-es) y benchmark de seguridad clínica IA en español ([`bivec-clinical-safety-eval-es`](https://huggingface.co/datasets/bivec-open-lab/bivec-clinical-safety-eval-es)).
-3. **Herramientas y estándares (`/herramientas/`, `/v/`, `/colaborar/`):** 17 calculadoras psicométricas con tablas listas en APA 7, verificación criptográfica `ES256` con anclaje público `OpenTimestamps` y consorcio abierto de muestras anonimizadas.
+3. **Herramientas y estándares (`/herramientas/`, `/v/`, `/colaborar/`):** 25 calculadoras psicométricas con tablas listas en APA 7, verificación criptográfica `ES256` con anclaje público `OpenTimestamps` y consorcio abierto de muestras anonimizadas.
 
 ---
 

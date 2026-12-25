@@ -1231,7 +1231,7 @@ function renderReportView() {
 
 async function ensureBatteryZipLib() {
   if (!window.BivecBatteryZip) {
-    await loadScript("../shared/bivec-battery-zip.js?v=20261225v190");
+    await loadScript("../shared/bivec-battery-zip.js?v=20261225v191");
   }
 }
 

@@ -230,7 +230,7 @@ async function ensurePdfLibs(needViewer) {
 }
 async function ensureBatteryZipLib() {
   if (!window.BivecBatteryZip) {
-    await loadScriptOnce("../shared/bivec-battery-zip.js?v=20261225v190");
+    await loadScriptOnce("../shared/bivec-battery-zip.js?v=20261225v191");
   }
 }
 async function ensureExcelLib() {
@@ -1684,7 +1684,7 @@ function renderReport(useStd, opts = {}) {
         </div>
       </div>
       <div class="panel-actions rep-bar no-print" style="margin-top:0.95rem;">
-        <button class="btn btn-primary-act" title="Ver y descargar el PDF de 3 páginas" onclick="downloadPDF(true)">${_pdfSvg}<span>PDF (3 págs.)</span></button>
+        <button class="btn btn-primary-act" title="Ver y descargar el PDF de 3 páginas" onclick="downloadPDF(false)">${_pdfSvg}<span>Descargar PDF (3 págs.)</span></button>
         <button class="btn btn-soft btn-sec-act" title="Libro Excel profesional con Dominios, 30 Facetas y Base SPSS" onclick="downloadExcel()">${_xlsSvg}<span>Excel (.xlsx)</span></button>
         ${(!STUDY_CODE && !viewingFromPanel) ? `<button class="btn btn-soft btn-sec-act btn-card-share" title="Crear y compartir tarjeta visual 9:16, 4:5 o 1:1 para Stories, WhatsApp o LinkedIn" onclick="shareVisualCard(this)">${_cardSvg}<span>Compartir tarjeta</span></button>` : ""}
         <button class="btn btn-ghost btn-icon" title="Compartir PDF" aria-label="Compartir PDF" onclick="downloadPDF('share')">${_shareSvg}</button>

@@ -27,8 +27,8 @@
   <link rel="preconnect" href="https://api.somosbivec.com" crossorigin />
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/psicosocial-runner.css?v=20261225v190" />
-  <link rel="stylesheet" href="/shared/psicosocial-panel.css?v=20261225v190" />
+  <link rel="stylesheet" href="/shared/psicosocial-runner.css?v=20261225v191" />
+  <link rel="stylesheet" href="/shared/psicosocial-panel.css?v=20261225v191" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -120,7 +120,7 @@
     <div class="start-meta">
       <div><strong id="metaQCount">46 preguntas</strong>Una por pantalla</div>
       <div><strong id="metaTime">6 a 8 minutos</strong>Avance guardado</div>
-      <div><strong>Privacidad 0-PII</strong>Sin nombre ni correo</div>
+      <div><strong>100 % Anónimo</strong>Sin nombre ni correo</div>
       <div><strong>Norma oficial</strong>DOF · LFPDPPP 2025</div>
     </div>
 
@@ -175,7 +175,7 @@
         <p>Conforme a la NOM-035-STPS-2018 (DOF 23 oct 2018), la <strong>Guía I (ATS, 20 ítems)</strong> aplica a todos los centros de trabajo con 1 o más personas (regla exacta DOF: Sección I &ge; 1 más II &ge; 1, III &ge; 3 o IV &ge; 2). La <strong>Guía II (46 ítems)</strong> aplica de 16 a 50 trabajadores (censo 100 %) y la <strong>Guía III (72 ítems)</strong> aplica a centros con más de 50 trabajadores (censo o Ecuación 1).</p>
         <p>Para que un Informe de Resultados Numeral 7.7 tenga validez colectiva ante inspección STPS, la aplicación debe recolectarse mediante enlace grupal anónimo (sin descarga nominal por persona en Guías II y III, protegiendo áreas con <em>n</em> &lt; 5).</p>
         <div class="bf-seo-foot">
-          <span><strong>BIVEC Open Lab</strong> · NOM-035-STPS-2018 · 0-PII</span>
+          <span><strong>BIVEC Open Lab</strong> · NOM-035-STPS-2018 · Anónimo</span>
           <span style="display:flex;gap:0.8rem;flex-wrap:wrap;">
             <a href="/">Inicio</a>
             <a href="/nom-035/">Guía NOM-035</a>
@@ -274,9 +274,9 @@
   </div>
 </div>
 
-<script src="/shared/bivec-download.js?v=20261225v190"></script>
-<script src="/shared/bivec-consent-legal.js?v=20261225v190"></script>
-<script src="/shared/nom035-engine.js?v=20261225v190"></script>
+<script src="/shared/bivec-download.js?v=20261225v191"></script>
+<script src="/shared/bivec-consent-legal.js?v=20261225v191"></script>
+<script src="/shared/nom035-engine.js?v=20261225v191"></script>
 <script>
 (function () {
   "use strict";
@@ -748,7 +748,7 @@
         '<option value="__OTHER__">Otra área</option>';
       host.innerHTML = '<label for="finAreaSel">Área o departamento de trabajo</label>' +
         '<select id="finAreaSel">' + opts + '</select>' +
-        '<input id="finAreaOther" type="text" maxlength="50" placeholder="Escribe el nombre de tu área" style="display:none;margin-top:0.5rem;" / aria-label="Escribe el nombre de tu área">';
+        '<input id="finAreaOther" type="text" maxlength="50" placeholder="Escribe el nombre de tu área" style="display:none;margin-top:0.5rem;" aria-label="Escribe el nombre de tu área" />';
       var sel = document.getElementById("finAreaSel");
       sel.addEventListener("change", function () {
         document.getElementById("finAreaOther").style.display = sel.value === "__OTHER__" ? "block" : "none";
@@ -883,7 +883,7 @@
 
     document.getElementById("scrReceipt").innerHTML =
       '<div class="receipt-card">' +
-        '<div class="eyebrow"><span class="eyebrow-dot"></span> EVALUACIÓN REGISTRADA · 0 PII (LFPDPPP 2025)</div>' +
+        '<div class="eyebrow"><span class="eyebrow-dot"></span> EVALUACIÓN REGISTRADA · 100 % ANÓNIMA (LFPDPPP 2025)</div>' +
         '<h2>¡Gracias por completar tu evaluación!</h2>' +
         '<p style="color:var(--muted);font-size:0.9rem;margin:0;">' +
           (isG1
@@ -920,9 +920,12 @@
       rb.classList.add("show");
       document.getElementById("btnBanCopy").addEventListener("click", function () { copyText(ST.receiptCode, "Folio copiado"); });
       document.getElementById("btnBanPdf").addEventListener("click", function () {
-        if (window.BivecPsicoPanel && window.BivecPsicoPanel.downloadParticipantReceiptPdf) {
-          window.BivecPsicoPanel.downloadParticipantReceiptPdf({ instrumentLabel: instLbl, studyCode: ST.studyCode, receiptCode: ST.receiptCode, institution: (ST.studyMeta && ST.studyMeta.institution) || "" });
-        }
+        var b = this; b.disabled = true; var orig = b.textContent; b.textContent = "Generando PDF...";
+        ensurePsicoPanelAssets().then(function () {
+          if (window.BivecPsicoPanel && window.BivecPsicoPanel.downloadParticipantReceiptPdf) {
+            return window.BivecPsicoPanel.downloadParticipantReceiptPdf({ instrumentLabel: instLbl, studyCode: ST.studyCode, receiptCode: ST.receiptCode, institution: (ST.studyMeta && ST.studyMeta.institution) || "" });
+          }
+        }).finally(function () { b.disabled = false; b.textContent = orig; });
       });
     } else {
       rb.classList.remove("show");

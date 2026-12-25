@@ -185,7 +185,7 @@ Kroenke, K., Wu, J., Yu, Z., Bair, M. J., Kean, J., Stump, T., & Monahan, P. O. 
   - Manual Técnico BIVEC-MT-04 PDF: https://somosbivec.com/test-burnout-cbi/archivos/Manual_Tecnico_Burnout_CBI19_ES_v1.0.pdf
   - API & MCP: `POST https://api.somosbivec.com/v1/score` (`instrument: "cbi19"`) y herramienta MCP `score_cbi_19` + blueprints `n8n` y `Make.com`.
 
-## 10. Suite Ampliada de 17 Calculadoras APA 7 Gratuitas (100 % en navegador, Word .docx en 1 clic)
+## 10. Suite Ampliada de 25 Calculadoras APA 7 Gratuitas (100 % en navegador, Word .docx en 1 clic)
 - Motor verificado `shared/bivec-stats-core.js` (24/24 pruebas SciPy + soporte coma decimal hispana y guardia `pe = 1` en Kappa):
   - `/herramientas/correlacion-spearman-apa7/` · `/herramientas/chi-cuadrado-apa7/` · `/herramientas/u-de-mann-whitney-apa7/`
   - `/herramientas/calculadora-kr20/` · `/herramientas/ave-fiabilidad-compuesta/` · `/herramientas/indice-de-lawshe-cvr/`

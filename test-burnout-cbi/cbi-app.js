@@ -307,6 +307,7 @@
     if(pbw) pbw.style.display = (id === "scrResult" && ST.viewingFromPanel) ? "block" : "none";
     var bb = document.getElementById("b2bBackBtn");
     if(bb) bb.textContent = ST.panelCode ? "← Volver al panel del estudio" : "← Volver al test individual";
+    window._cbiReturnFromB2b = function(){ if(ST.panelCode){ showScreen("scrPanel"); } else { switchCbiAppTab("ind"); } };
     syncThemeColorMeta();
     window.scrollTo({top:0, behavior:"instant"});
   }

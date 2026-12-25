@@ -186,8 +186,8 @@
           term: "pago único · sin suscripción · 1 pulso organizacional",
           cta: "Desbloquear Informe Ejecutivo ($29 USD)",
           bullets: [
-            "Informe directivo Word (.docx) editable con Mapa de Calor (k ≥ 10), Pareto JD-R y plan 30-60-90 ISO 45003",
-            "Seguimiento longitudinal T1 → T2 (SGIC 0-PII, MID y RCI 95 %) + puente regulatorio por país",
+            "Informe directivo Word (.docx) editable con Mapa de Calor por áreas (mín. 10 personas), prioridades y plan de acción 30-60-90 (ISO 45003)",
+            "Comparación antes y después (T1 → T2) anónima con cambio real comprobado + guía legal por país",
             "Amplía tu grupo hasta 500 personas + logo propio sin marca BIVEC"
           ],
           switchLabel: "¿Aplicas pulsos en varios clientes o todo el año? Ver BIVEC Pro ($149 USD/año)",
@@ -220,7 +220,7 @@
           bullets: [
             "Carpeta Completa (.zip): Informe Maestro Numeral 7.7 en Word (.docx, 20–30 págs.) con Índice, 25 Dimensiones, Mapa de Calor Área × Dominio y Gantt 12 meses",
             "Excel operativo (.xlsx) con matriz SPSS blindada (n ≥ 5) + Resumen Ejecutivo Gerencial PDF A4 + Acta de Difusión Numeral 7.8",
-            "Constancia criptográfica de campo anónimo (/v/ · ECDSA P-256 + OpenTimestamps) y logotipo propio sin marca BIVEC",
+            "Constancia verificable de aplicación anónima con QR (/v/) y logotipo propio sin marca BIVEC",
             "Recibo fiscal internacional (Paddle.com): agrega tu RFC y Razón Social al pagar (deducible bajo Regla 2.7.1.16 RMF, como Canva o Zoom)"
           ],
           switchLabel: "¿Evalúas varias empresas o centros al año? Ver BIVEC Pro ($149 USD/año)",
@@ -252,7 +252,7 @@
           term: "pago único · sin suscripción · hasta 500 personas",
           cta: "Activar Pase de Estudio ($29 USD)",
           bullets: [
-            "Amplía 1 grupo hasta 500 personas en cualquiera de los 6 instrumentos (4 universales + NOM-035 MX y MDT-58 EC)",
+            "Amplía 1 grupo hasta 500 personas en los 6 instrumentos con cuenta (4 universales + NOM-035 MX y MDT-58 EC)",
             "Descarga todos los informes en 1 .zip + Informe Word Oficial (Burnout B2B, NOM-035 Numeral 7.7 o MDT-58 + Plan SUT)",
             "Tu propio logo en los informes de ese grupo (sin marca BIVEC)",
             "Une 2 tests seguidos en 1 solo enlace (Big Five, PHQ-9/GAD-7, Vocacional o Burnout CBI-19)"
@@ -280,8 +280,8 @@
     // pro_annual
     let title = "BIVEC Pro (todos tus estudios)";
     let bullets = [
-      "Grupos ilimitados (hasta 2.000 personas) en los 6 instrumentos + .zip masivos + Suites Word (Burnout, NOM-035 MX y MDT-58 EC)",
-      "Informes de Evolución longitudinal (T1 → Tn con RCI y MID) ilimitados y sin marca",
+      "Grupos ilimitados (hasta 2.000 personas) en los 6 instrumentos con cuenta + .zip masivos + Suites Word (Burnout, NOM-035 MX y MDT-58 EC)",
+      "Informes de Evolución por paciente (T1 → Tn con cambio fiable RCI) ilimitados y sin marca",
       "Tu propio logo en todos tus PDFs y Word (1 a 1 y grupales, sin marca BIVEC)",
       "2 tests seguidos en grupos ilimitados + espacios separados por centro, colegio o cliente"
     ];
@@ -290,7 +290,7 @@
     } else if (c.trigger === "evolution_pdf") {
       title = "PDFs de Evolución (T1 → Tn) ilimitados";
       bullets = [
-        "Descarga PDFs de Evolución clínica (curva T1 → Tn, RCI 95 % y MCID) sin límite",
+        "Descarga PDFs de Evolución clínica (gráfica T1 → Tn y cambio clínicamente fiable) sin límite",
         "Tu propio logo en todos tus informes individuales y grupales (sin marca BIVEC)",
         "Grupos ilimitados (hasta 2.000 personas) + 2 tests en grupos + .zip completo",
         "Espacios separados por consultorio, colegio o cliente (Carpetas gratis siempre)"
@@ -729,17 +729,7 @@
       });
       let d = await r.json().catch(() => ({}));
       if (r.status === 401) {
-        const regR = await fetch(`${API_BASE}/api/auth/register`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email, password: pw, name: (email.split("@")[0] || "Usuario").padEnd(2, "_"), workspace_name: "Mi espacio" })
-        });
-        const regD = await regR.json().catch(() => ({}));
-        if (regR.status === 409) {
-          throw new Error("Contraseña incorrecta para este correo. Verifica tu clave o restablécela abajo.");
-        }
-        r = regR;
-        d = regD;
+        throw new Error("Correo o contraseña incorrectos. Verifica tus datos o crea tu cuenta gratis en Mi cuenta (/app/).");
       }
       if (!r.ok || !d.token) throw new Error(d.error || "No se pudo iniciar sesión.");
       localStorage.setItem("bivec:session", d.token);

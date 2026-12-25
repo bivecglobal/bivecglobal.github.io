@@ -105,14 +105,14 @@
 </script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/test-phq-gad-es/phqgad-app.css?v=20261225v190">
+  <link rel="stylesheet" href="/test-phq-gad-es/phqgad-app.css?v=20261225v191">
   
-  <script src="../shared/bivec-apa-citation.js?v=20261225v190" defer></script>
-  <script src="../shared/bivec-paywall.js?v=20261225v190" defer></script>
-  <script src="../shared/bivec-consent-legal.js?v=20261225v190" defer></script>
-  <script src="../shared/bivec-docx-apa7.js?v=20261225v190" defer></script>
-  <script src="../shared/bivec-local-roster.js?v=20261225v190" defer></script>
-  <script src="../shared/bivec-panel-partner.js?v=20261225v190" defer></script>
+  <script src="../shared/bivec-apa-citation.js?v=20261225v191" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261225v191" defer></script>
+  <script src="../shared/bivec-consent-legal.js?v=20261225v191" defer></script>
+  <script src="../shared/bivec-docx-apa7.js?v=20261225v191" defer></script>
+  <script src="../shared/bivec-local-roster.js?v=20261225v191" defer></script>
+  <script src="../shared/bivec-panel-partner.js?v=20261225v191" defer></script>
 </head>
 <body>
 <a class="bvc-skip-link" href="#main-content">Saltar al contenido principal</a>
@@ -225,15 +225,15 @@
       <details class="adv-disc">
         <summary>Opciones avanzadas (resultados y modo PHQ-8)</summary>
         <label class="chk-inline" style="margin:0.55rem 0 0.35rem;font-size:0.81rem;font-weight:500;width:100%;">
-          <input type="checkbox" id="chkGroupShowRes" aria-label="chkGroupShowRes">
+          <input type="checkbox" id="chkGroupShowRes" aria-label="Permitir que cada participante vea sus resultados">
           Permitir que cada participante vea sus resultados al terminar
         </label>
         <label class="chk-inline" style="margin:0.25rem 0 0.25rem;font-size:0.81rem;font-weight:500;width:100%;">
-          <input type="checkbox" id="chkGroupPhq8" aria-label="chkGroupPhq8">
+          <input type="checkbox" id="chkGroupPhq8" aria-label="Omitir pregunta 9 en este grupo (PHQ-8)">
           Usar modo investigación PHQ-8 + GAD-7 (omite ítem 9 en encuestas masivas sin guardia clínica)
         </label>
       </details>
-      <input id="hpField" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true" aria-label="hpField">
+      <input id="hpField" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true">
       <div class="btn-row">
         <button id="btnCreateStudy" class="btn btn-sm" onclick="createRealStudy()">Crear estudio grupal y generar enlaces</button>
       </div>
@@ -243,7 +243,7 @@
     <details id="researchOptBox" style="margin-top:0.9rem;font-size:0.79rem;color:var(--muted);">
       <summary style="cursor:pointer;font-weight:500;color:var(--muted);">Opciones para investigación (modo PHQ-8) ▾</summary>
       <label class="chk-inline" style="margin:0.45rem 0 0;font-size:0.8rem;font-weight:400;width:100%;">
-        <input type="checkbox" id="chkSelfPhq8" onchange="toggleSelfPhq8(this.checked)" aria-label="chkSelfPhq8">
+        <input type="checkbox" id="chkSelfPhq8" onchange="toggleSelfPhq8(this.checked)" aria-label="Omitir pregunta 9 (PHQ-8)">
         Aplicar versión epidemiológica PHQ-8 + GAD-7 (15 preguntas, omite el ítem 9 de autolesión).
       </label>
     </details>
@@ -424,7 +424,7 @@
         <input id="fClinic" type="text" placeholder="Ej. Clínica Norte (si lo dejas vacío, no aparece)">
       </div>
       <label class="chk-inline">
-        <input type="checkbox" id="fIncludeSig" checked aria-label="fIncludeSig">
+        <input type="checkbox" id="fIncludeSig" checked aria-label="Agregar espacio para firma y fecha al final del PDF">
         Agregar espacio para tu firma y fecha al final del PDF
       </label>
       <div class="field">
@@ -446,12 +446,12 @@
     </div>
 
     <label id="anonNormsWrap" class="chk-inline" style="margin:0.55rem 0 0.45rem;padding:0.7rem 0.85rem;background:#fff;border:1px solid var(--line);border-radius:10px;font-size:0.8rem;color:var(--muted);line-height:1.45;">
-      <input type="checkbox" id="fAnonNorms" onchange="syncHfConsentVisibility()" aria-label="fAnonNorms">
+      <input type="checkbox" id="fAnonNorms" onchange="syncHfConsentVisibility()" aria-label="Aportar respuestas anónimas a los baremos abiertos">
       <span><strong style="color:var(--ink);">Opcional: contribuir de forma 100 % anónima</strong> a las estadísticas y baremos abiertos de BIVEC (sin nombres, correos ni IP).</span>
     </label>
     <label id="hfConsentWrap" class="chk-inline" style="display:none;margin:0 0 0.4rem;padding:0.65rem 0.85rem;background:#ECFDF5;border:1px solid #99F6E4;border-radius:10px;font-size:0.78rem;color:#0F172A;line-height:1.45;">
-      <input type="checkbox" id="fConsentHf" aria-label="fConsentHf">
-      <span><strong>Opcional (ciencia abierta · solo mayores de 18 años):</strong> autorizo incluir esta respuesta anónima (tiempos por ítem, país y contexto, con edad agrupada y sin identificadores) en datasets abiertos de investigación y Hugging Face. Declaro tener 18 años o más.</span>
+      <input type="checkbox" id="fConsentHf" aria-label="Autorizar publicación anónima en repositorio científico abierto">
+      <span><strong>Opcional (ciencia abierta · solo mayores de 18 años):</strong> autorizo incluir esta respuesta anónima (tiempos por ítem, país y contexto, con edad agrupada y sin identificadores) en repositorios públicos de investigación científica. Declaro tener 18 años o más.</span>
     </label>
       </div>
     </details>
@@ -511,7 +511,7 @@
 
       <!-- ACCIONES PRINCIPALES IDÉNTICAS A BIG FIVE -->
       <div class="panel-actions rep-bar no-print" style="margin-bottom:1.1rem;">
-        <button type="button" class="btn btn-primary-act" title="Ver y descargar el PDF de 2 páginas A4" onclick="downloadPDF(true)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>PDF (2 págs.)</span></button>
+        <button type="button" class="btn btn-primary-act" title="Ver y descargar el PDF de 2 páginas A4" onclick="downloadPDF(false)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>Descargar PDF (2 págs.)</span></button>
         <button type="button" class="btn btn-soft btn-sec-act" title="Exportar base individual para Excel / SPSS" onclick="exportSingleCsv()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg><span>Excel / SPSS</span></button>
         <button type="button" id="repSharePdfBtn" class="btn btn-ghost btn-icon" title="Compartir PDF" aria-label="Compartir PDF" onclick="downloadPDF('share')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
       </div>
@@ -667,11 +667,11 @@
   </div>
 </div>
 
-<script src="/test-phq-gad-es/phqgad-app.js?v=20261225v190"></script>
+<script src="/test-phq-gad-es/phqgad-app.js?v=20261225v191"></script>
 <button type="button" id="bivecTopBtn" class="bivec-top-btn no-print" aria-label="Volver arriba" title="Volver arriba" onclick="window.scrollTo({top:0,behavior:'smooth'})">
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
 </button>
 <script>(function(){var t=document.getElementById("bivecTopBtn");if(!t)return;function u(){var q=document.getElementById("view-quiz");var inQ=q&&q.style.display==="block";t.classList.toggle("show",window.scrollY>420&&!inQ);}window.addEventListener("scroll",u,{passive:true});})();</script>
-<script src="../shared/bivec-download.js?v=20261225v190" defer></script>
+<script src="../shared/bivec-download.js?v=20261225v191" defer></script>
 </body>
 </html>
