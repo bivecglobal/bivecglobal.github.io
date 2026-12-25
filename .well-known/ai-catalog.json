@@ -11,7 +11,7 @@
   },
   "entries": [
     {
-      "identifier": "io.github.bivecglobal/bivec-psychometrics",
+      "identifier": "urn:air:somosbivec.com:bivec-psychometrics:mcp",
       "id": "io.github.bivecglobal/bivec-psychometrics",
       "displayName": "BIVEC Open Lab — Spanish Psychometrics, Occupational & Clinical Safety MCP",
       "title": "BIVEC Open Lab — Spanish Psychometrics, Occupational & Clinical Safety MCP",
@@ -32,7 +32,7 @@
       ]
     },
     {
-      "identifier": "com.somosbivec/openapi-v1",
+      "identifier": "urn:air:somosbivec.com:psychometrics-v1:openapi",
       "id": "bivec-openapi-v1",
       "displayName": "BIVEC Deterministic Psychometrics REST API v1 (OpenAPI 3.1)",
       "title": "BIVEC Deterministic Psychometrics REST API v1 (OpenAPI 3.1)",
@@ -46,7 +46,7 @@
       ]
     },
     {
-      "identifier": "com.somosbivec/llms-txt",
+      "identifier": "urn:air:somosbivec.com:open-lab-index:agent-skills",
       "id": "bivec-llms-txt",
       "displayName": "BIVEC Open Lab Agent Skills & Technical Index (llms.txt)",
       "title": "BIVEC Open Lab Agent Skills & Technical Index (llms.txt)",
@@ -60,7 +60,7 @@
       ]
     },
     {
-      "identifier": "org.huggingface.bivec-open-lab/open-norms-es",
+      "identifier": "urn:air:somosbivec.com:open-norms-es:dataset",
       "id": "bivec-open-norms-croissant",
       "displayName": "Hispanic Psychometric Norms Dataset (Croissant 1.0, Hugging Face)",
       "title": "Hispanic Psychometric Norms Dataset (Croissant 1.0, Hugging Face)",
