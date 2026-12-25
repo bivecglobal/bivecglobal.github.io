@@ -158,14 +158,7 @@ function fallbackCopy(txt, cb) {
   } catch(e) {}
 }
 
-// Detectar navegador interno (WhatsApp, Instagram, TikTok, LinkedIn, Android WebView) solo cuando hay descargas
-if (/FBAN|FBAV|Instagram|WhatsApp|BytedanceWebview|musical_ly|TikTok|LinkedInApp|Reddit|Line\/|; wv\)/i.test(navigator.userAgent || "")) {
-  const _wvSp = new URLSearchParams(window.location.search);
-  if (!(_wvSp.get("estudio") && !_wvSp.get("panel"))) {
-    const wb = document.getElementById("webviewBar");
-    if (wb) wb.style.display = "block";
-  }
-}
+// WebView detection handled centrally by bivec-download.js (no duplicate override)
 
 function pickPill(groupId, btn) {
   document.querySelectorAll(`#${groupId} .pill-btn`).forEach(b => b.classList.remove("active"));
@@ -265,7 +258,7 @@ function fmtDateTime(unixSec) {
 }
 
 const DIRECT_MODE = URL_PARAMS.get("directo") === "1";
-const QUIZ_STORE = sessionStorage;
+const QUIZ_STORE = localStorage;
 const K_TTL_TS = STUDY_CODE ? `bfes_ttl_${STUDY_CODE}` : "bfes_ttl_open";
 let STUDY_META = { found: false, title: STUDY_CODE, institution: "", purpose: "tesis", show_results: false, is_open: true };
 const K_DONE = STUDY_CODE ? `bfes_done_${STUDY_CODE}` : "";
@@ -579,7 +572,7 @@ let submissionId = "";
 let isCreatingStudy = false;
 
 try {
-  if (STUDY_CODE && K_TTL_TS) {
+  if (K_TTL_TS) {
     const savedAt = parseInt(localStorage.getItem(K_TTL_TS) || "0", 10) || 0;
     if (savedAt && (Date.now() - savedAt) > 86400000) {
       try { localStorage.removeItem(K_ANS); localStorage.removeItem(K_RTS); localStorage.removeItem(K_SEC); localStorage.removeItem(K_PD); localStorage.removeItem(K_SUB); localStorage.removeItem(K_TTL_TS); } catch(_) {}
@@ -1290,7 +1283,8 @@ function renderQuestion() {
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   const answered = answers.filter(v => v !== null).length;
   document.getElementById("qCounter").textContent = `Pregunta ${idx + 1} de 120`;
-  document.getElementById("headerCounter").textContent = `${idx + 1} / 120`;
+  const _remMin = Math.max(1, Math.ceil(((120 - idx - 1) * 5) / 60));
+  document.getElementById("headerCounter").textContent = `${idx + 1} / 120 · ~${_remMin} min`;
   document.getElementById("qText").textContent = ITEMS[idx];
   document.getElementById("topBar").style.width = `${Math.round((answered / 120) * 100)}%`;
   document.getElementById("btnBack").disabled = (idx === 0);
@@ -1388,6 +1382,7 @@ function answer(val) {
 }
 
 function goBack() {
+  if (typeof speedModalOpen !== "undefined" && speedModalOpen) return;
   clearQuizTimers();
   if (idx > 0) { idx--; renderQuestion(); }
 }

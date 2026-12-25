@@ -154,13 +154,12 @@
   ]
 }
 </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <!-- BIVEC:CHROME:START -->
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
+  <link rel="stylesheet" href="/shared/inter.css?v=20261224v182" />
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261224v172" />
-  <script src="/shared/bivec-chrome.js?v=20261224v172" defer></script>
+  <script src="/shared/bivec-chrome.js?v=20261224v182" defer></script>
+<script src="/shared/bivec-docx-apa7.js?v=20261224v182" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--muted-2:#64748B;--brand:#142B47;--brand-hover:#0F2138;--brand-soft:#EEF3F9;--ok:#0F766E;--ok-soft:#ECFDF5;--warn:#92400E;--warn-soft:#FFFBEB;--err:#991B1B;--err-soft:#FEF2F2;--line:#E2E8F0;--line-strong:#CBD5E1;--font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -443,7 +442,7 @@
 
       <div class="bvc-ftr-col">
         <p class="bvc-ftr-h">Tests validados</p>
-        <a href="/evaluacion/">Catálogo de 4 tests</a>
+        <a href="/evaluacion/">Catálogo de 6 instrumentos</a>
         <a href="/big-five/">Big Five (IPIP-NEO-120)</a>
         <a href="/phq-gad/">PHQ-9 y GAD-7</a>
         <a href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
@@ -484,7 +483,7 @@
   </div>
 </footer>
 <!-- BIVEC:FOOTER:END -->
-<script src="/shared/bivec-stats-core.js?v=20261223v7"></script>
+<script src="/shared/bivec-stats-core.js?v=20261224v182"></script>
 <script>
 (function(){
   var S = window.BivecStatsCore, LAST = null;
@@ -492,7 +491,7 @@
   window.preset = function(m, v){ document.getElementById("inMetric").value = m; document.getElementById("inVal").value = String(v); window.runCalc(); };
   window.runCalc = function(){
     var m = document.getElementById("inMetric").value;
-    var val = parseFloat(document.getElementById("inVal").value);
+    var val = S.parseLocalizedNum(document.getElementById("inVal").value);
     var res = S.convertEffectSize(m, val);
     if (res.error) {
       ["k1","k2","k3","k4"].forEach(function(id){ document.getElementById(id).textContent="--"; });

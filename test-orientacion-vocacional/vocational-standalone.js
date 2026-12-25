@@ -310,11 +310,10 @@
   function loadOpenProgress() {
     if (PANEL_CODE) return;
     try {
-      // Clean any legacy localStorage draft on shared PCs after reading once
-      var raw = JSON.parse(sessionStorage.getItem(getOpenAnsKey()) || localStorage.getItem(getOpenAnsKey()) || "null");
-      try { localStorage.removeItem(getOpenAnsKey()); } catch (_) {}
+      var raw = JSON.parse(localStorage.getItem(getOpenAnsKey()) || sessionStorage.getItem(getOpenAnsKey()) || "null");
       if (raw && !Array.isArray(raw) && Array.isArray(raw.answers) && raw.answers.length === 30) {
         if (raw.ts && (Date.now() - Number(raw.ts)) >= 86400000) {
+          localStorage.removeItem(getOpenAnsKey());
           sessionStorage.removeItem(getOpenAnsKey());
           return;
         }
@@ -331,7 +330,7 @@
   function saveOpenProgress() {
     if (PANEL_CODE) return;
     try {
-      sessionStorage.setItem(getOpenAnsKey(), JSON.stringify({
+      localStorage.setItem(getOpenAnsKey(), JSON.stringify({
         answers: state.answers,
         subId: state.submissionId,
         startedAt: state.startedAt || Date.now(),
@@ -572,7 +571,8 @@
     var pct = Math.round((answered / 30) * 100);
 
     if (el("topBar")) el("topBar").style.width = Math.max(3, pct) + "%";
-    if (el("headerCounter")) el("headerCounter").textContent = (state.curIdx + 1) + " / 30";
+    var _remV = Math.max(1, Math.ceil(((30 - state.curIdx - 1) * 5) / 60));
+    if (el("headerCounter")) el("headerCounter").textContent = (state.curIdx + 1) + " / 30 · ~" + _remV + " min";
     if (el("qCounter")) el("qCounter").textContent = "Pregunta " + (state.curIdx + 1) + " de 30";
     if (el("qText")) el("qText").textContent = item.text_es;
     if (el("btnBack")) el("btnBack").disabled = (state.curIdx === 0);
@@ -3020,12 +3020,7 @@
   }
 
   function init() {
-    // WebView detection
     try {
-      var ua = navigator.userAgent || "";
-      if (/FBAN|FBAV|Instagram|WhatsApp/i.test(ua) && el("webviewBar")) {
-        el("webviewBar").style.display = "block";
-      }
       initQuizTheme();
     } catch (e) {}
 

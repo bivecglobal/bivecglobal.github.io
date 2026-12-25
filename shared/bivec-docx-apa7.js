@@ -531,10 +531,10 @@
     bar.setAttribute("role", "status");
     bar.style.cssText = "position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9990;background:#142B47;color:#fff;padding:0.78rem 1.05rem;border-radius:12px;box-shadow:0 14px 34px rgba(15,23,42,.28);display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;max-width:min(620px,calc(100vw - 24px));font:500 0.82rem/1.42 Inter,-apple-system,sans-serif;";
     bar.innerHTML =
-      '<div style="flex:1 1 260px;">✓ <strong>Tabla Word APA 7 lista.</strong> ¿También aplicas encuestas (Big Five, PHQ-9/GAD-7, Holland o Burnout) a tu muestra gratis?</div>' +
+      '<div style="flex:1 1 260px;">✓ <strong>Tabla Word APA 7 lista.</strong> ¿También aplicas encuestas (Big Five, PHQ-9/GAD-7, Holland, Burnout o riesgo psicosocial) a tu muestra gratis?</div>' +
       '<div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">' +
         '<a href="' + waHref + '" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.35rem;background:#0F766E;color:#fff;font-weight:700;padding:0.38rem 0.72rem;border-radius:8px;text-decoration:none;white-space:nowrap;">Enviar por WhatsApp</a>' +
-        '<a href="/tesis/" style="color:#99F6E4;font-weight:700;text-decoration:underline;white-space:nowrap;">Ver 4 tests gratis →</a>' +
+        '<a href="/evaluacion/" style="color:#99F6E4;font-weight:700;text-decoration:underline;white-space:nowrap;">Ver 6 instrumentos gratis →</a>' +
         '<button type="button" aria-label="Cerrar aviso" style="background:none;border:none;color:#CBD5E1;font-size:1.15rem;cursor:pointer;padding:0 2px;">×</button>' +
       '</div>';
     bar.querySelector("button").onclick = function () { bar.remove(); };
@@ -645,6 +645,139 @@
     });
   }
 
+  /* Rich HTML APA 7 table clipboard copy (pastes directly into Microsoft Word / Google Docs with APA rules) */
+  function buildRichApaHtml(headers, rows, title) {
+    function e(s) {
+      return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+    var ths = headers.map(function (h, i) {
+      return '<th style="font-family:\'Times New Roman\',Times,serif;font-size:11pt;font-weight:700;text-align:' + (i === 0 ? "left" : "right") + ';padding:5pt 7pt;border-top:1.5pt solid #000;border-bottom:0.75pt solid #000;border-left:none;border-right:none;color:#000;background:transparent;">' + e(h) + '</th>';
+    }).join("");
+    var trs = rows.map(function (r, rIdx) {
+      var isLast = rIdx === rows.length - 1;
+      var bb = isLast ? "border-bottom:1.5pt solid #000;" : "border-bottom:none;";
+      var tds = r.map(function (c, i) {
+        return '<td style="font-family:\'Times New Roman\',Times,serif;font-size:11pt;text-align:' + (i === 0 ? "left" : "right") + ';padding:4pt 7pt;border-top:none;border-left:none;border-right:none;' + bb + 'color:#000;">' + e(c) + '</td>';
+      }).join("");
+      return "<tr>" + tds + "</tr>";
+    }).join("");
+    var cap = title
+      ? '<p style="font-family:\'Times New Roman\',Times,serif;font-size:12pt;font-weight:700;margin:0 0 4pt;color:#000;">Tabla 1</p><p style="font-family:\'Times New Roman\',Times,serif;font-size:12pt;font-style:italic;margin:0 0 8pt;color:#000;">' + e(title) + '</p>'
+      : "";
+    var note = '<p style="font-family:\'Times New Roman\',Times,serif;font-size:10pt;margin:6pt 0 0;color:#000;"><em>Nota.</em> Elaboraci\u00f3n propia; c\u00e1lculos verificados con BIVEC Open Lab (https://somosbivec.com/).</p>';
+    return cap + '<table style="border-collapse:collapse;width:100%;font-family:\'Times New Roman\',Times,serif;font-size:11pt;color:#000;"><thead><tr>' + ths + '</tr></thead><tbody>' + trs + '</tbody></table>' + note;
+  }
+
+  function extractTableMatrix(tableEl) {
+    if (!tableEl) return null;
+    var headers = Array.prototype.slice.call(tableEl.querySelectorAll("thead th")).map(function (el) { return el.textContent.trim(); });
+    var bodyRows = Array.prototype.slice.call(tableEl.querySelectorAll("tbody tr")).map(function (tr) {
+      return Array.prototype.slice.call(tr.querySelectorAll("td,th")).map(function (el) { return el.textContent.trim(); });
+    }).filter(function (r) { return r.length > 1 || (r.length === 1 && r[0] && !/esperando|pega al menos/i.test(r[0])); });
+    if (!bodyRows.length) return null;
+    if (!headers.length) headers = bodyRows.shift();
+    return { headers: headers, rows: bodyRows };
+  }
+
+  function flashBtn(btn, label) {
+    if (!btn || btn.nodeType !== 1) return;
+    if (!btn.dataset.bvcOrigText) btn.dataset.bvcOrigText = btn.textContent;
+    if (btn.__bvcT) clearTimeout(btn.__bvcT);
+    btn.textContent = label;
+    btn.classList.add("bvc-copied");
+    btn.__bvcT = setTimeout(function () {
+      btn.textContent = btn.dataset.bvcOrigText || btn.textContent;
+      btn.classList.remove("bvc-copied");
+      btn.__bvcT = null;
+    }, 1800);
+  }
+
+  function copyRichApaTable(target, btn, onDone) {
+    var data = (target && target.nodeType === 1) ? extractTableMatrix(target) : target;
+    if (!data || !data.rows || !data.rows.length) return Promise.resolve(false);
+    var tsv = data.headers.join("\t") + "\n" + data.rows.map(function (r) { return r.join("\t"); }).join("\n");
+    var pageH1 = (typeof document !== "undefined" && document.querySelector("h1")) ? document.querySelector("h1").textContent.trim() : "";
+    var html = buildRichApaHtml(data.headers, data.rows, data.title || pageH1);
+    if (typeof navigator !== "undefined" && navigator.clipboard && typeof navigator.clipboard.write === "function" && typeof ClipboardItem === "function" && window.isSecureContext !== false) {
+      var item = new ClipboardItem({
+        "text/html": new Blob([html], { type: "text/html" }),
+        "text/plain": new Blob([tsv], { type: "text/plain" })
+      });
+      return navigator.clipboard.write([item]).then(function () {
+        flashBtn(btn, "\u2713 Tabla APA 7 copiada");
+        if (typeof onDone === "function") onDone(true);
+        return true;
+      }, function () {
+        return window.BivecCopy ? window.BivecCopy(tsv, btn, "\u2713 Tabla copiada", onDone) : false;
+      });
+    }
+    return window.BivecCopy ? window.BivecCopy(tsv, btn, "\u2713 Tabla copiada", onDone) : Promise.resolve(false);
+  }
+
+  function getCurrentToolCitation() {
+    var h1 = (typeof document !== "undefined" && document.querySelector("h1")) ? document.querySelector("h1").textContent.trim() : "Calculadoras estad\u00edsticas APA 7";
+    var can = (typeof document !== "undefined" && document.querySelector('link[rel="canonical"]')) ? document.querySelector('link[rel="canonical"]').getAttribute("href") : "";
+    var url = can || (typeof location !== "undefined" ? (location.origin + location.pathname) : SOFTWARE_URL);
+    return "Imbaquingo Castro, J. A. (2026). " + h1 + " [Software web]. BIVEC Open Lab. " + url;
+  }
+
+  function copyBivecCitation(btn) {
+    var cite = getCurrentToolCitation();
+    if (window.BivecCopy) return window.BivecCopy(cite, btn, "\u2713 Cita APA 7 copiada");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(cite).then(function () { flashBtn(btn, "\u2713 Cita APA 7 copiada"); return true; });
+    }
+    return Promise.resolve(false);
+  }
+
+  function initCalcToolbarEnhancer() {
+    if (typeof document === "undefined" || typeof location === "undefined") return;
+    if (!/^\/herramientas\/[^/]+\//.test(location.pathname)) return;
+    // 1. Upgrade existing "Copiar tabla" buttons to copy Rich HTML APA 7 tables (Word/Docs native borders)
+    Array.prototype.slice.call(document.querySelectorAll("button")).forEach(function (btn) {
+      var oc = btn.getAttribute("onclick") || "";
+      var txt = (btn.textContent || "").trim();
+      if ((/copyTsv/i.test(oc) || /^copiar tabla$/i.test(txt)) && !btn.dataset.bvcRichTable) {
+        btn.dataset.bvcRichTable = "1";
+        btn.title = "Copia la tabla con formato APA 7 (lista para pegar directo en Word o Google Docs)";
+        btn.addEventListener("click", function (ev) {
+          var card = btn.closest(".card, section, main") || document;
+          var tbl = card.querySelector("table");
+          if (tbl && extractTableMatrix(tbl)) {
+            ev.preventDefault();
+            ev.stopImmediatePropagation();
+            copyRichApaTable(tbl, btn);
+          }
+        }, true);
+      }
+    });
+    // 2. Add 1-click "Copiar cita APA 7 de BIVEC" button to the primary export toolbar (never duplicated)
+    if (!document.getElementById("bvcCiteSelfBtn")) {
+      var exportBtn = Array.prototype.slice.call(document.querySelectorAll(".btn-row button")).find(function (b) {
+        return /word|docx|copiar p\u00e1rrafo|copiar tabla/i.test(b.textContent || "");
+      });
+      var row = exportBtn ? exportBtn.closest(".btn-row") : null;
+      if (row) {
+        var citeBtn = document.createElement("button");
+        citeBtn.type = "button";
+        citeBtn.id = "bvcCiteSelfBtn";
+        citeBtn.className = "btn btn-soft";
+        citeBtn.textContent = "Copiar cita APA 7 de BIVEC";
+        citeBtn.title = getCurrentToolCitation();
+        citeBtn.addEventListener("click", function () { copyBivecCitation(citeBtn); });
+        var stMsg = row.querySelector(".st-msg, [role='status']");
+        if (stMsg) row.insertBefore(citeBtn, stMsg);
+        else row.appendChild(citeBtn);
+      }
+    }
+  }
+
+  if (typeof document !== "undefined") {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initCalcToolbarEnhancer);
+    else initCalcToolbarEnhancer();
+  }
+
+  global.BivecCopyApaTable = copyRichApaTable;
   global.BivecDocxApa7 = {
     BFES_DOI: BFES_DOI,
     BFES_CONCEPT_DOI: BFES_CONCEPT_DOI,
@@ -653,6 +786,9 @@
     track: track,
     downloadTableDocx: downloadTableDocx,
     downloadImageAnnexDocx: downloadImageAnnexDocx,
-    downloadStudyAnnexDocx: downloadStudyAnnexDocx
+    downloadStudyAnnexDocx: downloadStudyAnnexDocx,
+    copyRichApaTable: copyRichApaTable,
+    copyBivecCitation: copyBivecCitation,
+    getCurrentToolCitation: getCurrentToolCitation
   };
 })(window);

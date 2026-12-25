@@ -1056,9 +1056,13 @@
     var fields = [
       { key: "sexo", label: "Sexo / Género" },
       { key: "edad_rango", label: "Rango de edad" },
-      { key: "antiguedad", label: "Antigüedad en el centro" },
-      { key: "turno", label: "Tipo de jornada / turno" },
-      { key: "puesto", label: "Tipo de puesto / nivel" }
+      { key: "estado_civil", label: "Estado civil (Guía V)" },
+      { key: "escolaridad", label: "Nivel de estudios (Guía V)" },
+      { key: "puesto", label: "Tipo de puesto (Guía V)" },
+      { key: "contratacion", label: "Tipo de contratación (Guía V)" },
+      { key: "turno", label: "Tipo de jornada (Guía V)" },
+      { key: "rotacion_turnos", label: "Rotación de turnos (Guía V)" },
+      { key: "antiguedad", label: "Antigüedad en el centro (Guía V)" }
     ];
     var out = {};
     var any = false;
@@ -1122,7 +1126,7 @@
         return a.suppressed ? { area: a.area, n: null, suppressed: true, secondarySuppressed: a.secondarySuppressed, note: a.secondarySuppressed ? "Protegido (supresión secundaria anti-sustracción)" : "Protegido por confidencialidad (n < " + kMin + ")" } : a;
       });
       return {
-        guide: "g1", n: n1, exposedCount: exposed, exposedPct: n1 ? Number(((exposed / n1) * 100).toFixed(1)) : 0,
+        guide: "g1", n: n1, globalSuppressed: n1 < kMin, exposedCount: exposed, exposedPct: n1 ? Number(((exposed / n1) * 100).toFixed(1)) : 0,
         referralCount: referral, referralPct: n1 ? Number(((referral / n1) * 100).toFixed(1)) : 0,
         sectionTriggers: { II: s2Hit, III: s3Hit, IV: s4Hit },
         areas: areas1
@@ -1134,7 +1138,7 @@
     var areaCanonical = {};
     (records || []).forEach(function (rec) {
       try {
-        var r = rec.cFinal != null ? rec : scoreGuide23(guide, rec.responses || rec.answers || rec, rec.filters || {});
+        var r = (rec.cFinal != null && Array.isArray(rec.categories) && Array.isArray(rec.domains)) ? rec : scoreGuide23(guide, rec.responses || rec.answers || rec, rec.filters || {});
         var ak = normalizeAreaKey(rec.area);
         if (!areaCanonical[ak.key]) areaCanonical[ak.key] = ak.label;
         scored.push({ areaKey: ak.key, area: areaCanonical[ak.key], sociodem: rec.sociodem || null, res: r });
@@ -1250,7 +1254,7 @@
       };
     });
     var topItems = itemStats
-      .filter(function (it) { return it.unfavPct > 0 || it.meanPts >= 1.50; })
+      .filter(function (it) { return it.unfavPct > 0 || it.meanPts >= 2.00; })
       .sort(function (a, b) { return b.meanPts - a.meanPts || b.unfavPct - a.unfavPct || a.n - b.n; })
       .slice(0, 8);
 
@@ -1269,6 +1273,7 @@
       instrumentId: spec.instrumentId,
       title: spec.title,
       n: n,
+      globalSuppressed: n < kMin,
       flaggedCount: flaggedCount,
       cFinalMean: Number(avgFinal.toFixed(2)),
       level: finalLvl.code,

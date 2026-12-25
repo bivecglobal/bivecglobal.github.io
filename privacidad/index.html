@@ -19,9 +19,6 @@
   <meta property="og:url" content="https://somosbivec.com/privacidad/" />
   <meta property="og:image" content="https://somosbivec.com/og-bivec.png" />
   <meta property="og:image:alt" content="BIVEC Open Lab, psicometría abierta y privacidad sin datos personales" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -164,8 +161,9 @@
 </style>
   <!-- BIVEC:CHROME:START -->
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
+  <link rel="stylesheet" href="/shared/inter.css?v=20261224v182" />
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261224v172" />
-  <script src="/shared/bivec-chrome.js?v=20261224v172" defer></script>
+  <script src="/shared/bivec-chrome.js?v=20261224v182" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body>
@@ -263,7 +261,8 @@
     <ul>
       <li><strong>Aportes en Colaborar:</strong> al subir un Excel o CSV en <a href="../colaborar/">somosbivec.com/colaborar/</a>, tu navegador audita los datos localmente y, solo si decides aportar voluntariamente, envía vectores numéricos anónimos descartando nombres, correos o identificadores.</li>
       <li><strong>Pagos opcionales (Pase de Estudio y BIVEC Pro):</strong> cuando el cobro en línea esté habilitado mediante <strong>Paddle.com</strong> (Merchant of Record, PCI-DSS), BIVEC Open Lab nunca recibe ni almacena números de tarjeta; únicamente registra el identificador de transacción para habilitar la capacidad en tu cuenta. Mientras la activación se coordina de forma directa vía <a href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>, conservamos únicamente los datos de contacto proporcionados en la solicitud institucional.</li>
-      <li><strong>Sin cookies publicitarias ni aislamiento en PCs compartidas:</strong> no usamos píxeles de anuncios ni vendemos perfiles. Los borradores activos mientras respondes un test y las cohortes locales de <strong>Modo Aula (&lt; 18 años)</strong> se guardan exclusivamente en <code>sessionStorage</code> (se borran automáticamente al cerrar la pestaña del navegador para proteger equipos compartidos). Solo empleamos <code>localStorage</code> técnico si decides mantener iniciada tu sesión de evaluador o guardar preferencias visuales.</li>
+      <li><strong>Tipografía local y exportación sin terceros:</strong> la tipografía <code>Inter</code> se sirve directamente desde <code>somosbivec.com</code> (sin peticiones a servidores externos de Google Fonts ni fuga de IP). Al pulsar botones opcionales de exportación PDF o Excel en tu navegador, se cargan librerías estáticas públicas (<code>cdn.jsdelivr.net</code> / <code>cdnjs.cloudflare.com</code>) únicamente para construir el archivo en tu equipo, sin transmitir jamás tus respuestas a esos CDNs.</li>
+      <li><strong>Sin cookies publicitarias y autoguardado con caducidad de 24 horas:</strong> no usamos píxeles de anuncios ni vendemos perfiles. Los borradores activos mientras respondes un test se guardan localmente en tu navegador (<code>localStorage</code> con caducidad automática de 24 horas y botón de reinicio inmediato) para evitar pérdida de avance al cambiar de aplicación en celular; las cohortes locales de <strong>Modo Aula (&lt; 18 años)</strong> se mantienen aisladas en tu dispositivo.</li>
       <li><strong>Plazos de conservación (retención):</strong> las sesiones de cuenta expiran automáticamente a los 30 días de inactividad; los protocolos de estudios creados en <a href="../app/" rel="nofollow">Mi cuenta</a> se conservan mientras el evaluador mantenga el estudio activo y se eliminan de inmediato al borrar el estudio desde el panel (revirtiendo también cualquier suma normativa asociada). Los datos anónimos agregados con consentimiento abierto previo (mayores de 18 años) no contienen vínculo con personas físicas.</li>
       <li><strong>Conteo de descargas e impacto:</strong> las métricas de <a href="../impacto/">Impacto Abierto</a> registran únicamente totales agregados anónimos (evaluaciones, tests válidos, descargas por archivo y país a nivel macro, nunca ciudad ni IP).</li>
     </ul>
@@ -289,7 +288,7 @@
 
       <div class="bvc-ftr-col">
         <p class="bvc-ftr-h">Tests validados</p>
-        <a href="/evaluacion/">Catálogo de 4 tests</a>
+        <a href="/evaluacion/">Catálogo de 6 instrumentos</a>
         <a href="/big-five/">Big Five (IPIP-NEO-120)</a>
         <a href="/phq-gad/">PHQ-9 y GAD-7</a>
         <a href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>

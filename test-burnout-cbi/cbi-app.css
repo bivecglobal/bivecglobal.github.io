@@ -196,7 +196,7 @@
     .btn-ghost { background: #FFFFFF; color: #334155 !important; border-color: rgba(15, 23, 42, 0.14); }
     .btn-teal { background: var(--ok) !important; border-color: var(--ok) !important; color: #fff !important; font-weight: 600; }
     .btn-sm { height: 36px; padding: 0 0.88rem; font-size: 0.82rem; }
-    .link-btn { background: none; border: none; color: var(--q-muted, var(--muted)); font-size: 0.84rem; font-family: inherit; cursor: pointer; padding: 0.35rem 0.5rem; border-radius: 6px; font-weight: 500; }
+    .link-btn { min-height: 44px; background: none; border: none; color: var(--q-muted, var(--muted)); font-size: 0.84rem; font-family: inherit; cursor: pointer; padding: 0.35rem 0.5rem; border-radius: 6px; font-weight: 500; }
     .link-btn:disabled { opacity: 0.35; cursor: not-allowed; }
     @media (hover:hover) and (pointer:fine) {
       .btn:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
@@ -264,7 +264,7 @@
       max-height: 96px; overflow: hidden; transition: opacity 0.2s, max-height 0.22s, margin 0.22s, padding 0.22s;
     }
     .q-guide strong { color: var(--q-ink, var(--ink)); }
-    .q-guide-x { background: none; border: none; color: var(--q-muted, var(--muted)); font-size: 1.05rem; cursor: pointer; min-width: 28px; min-height: 28px; flex-shrink: 0; }
+    .q-guide-x { background: none; border: none; color: var(--q-muted, var(--muted)); font-size: 1.05rem; cursor: pointer; min-width: 44px; min-height: 44px; flex-shrink: 0; }
     .q-guide.is-collapsed { opacity: 0; max-height: 0; margin: 0; padding-top: 0; padding-bottom: 0; border-left-width: 0; pointer-events: none; }
     .q-meta { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.6rem; }
     .q-badge { font-weight: 600; color: var(--q-accent, var(--accent)); background: var(--q-accent-soft, var(--brand-soft)); padding: 0.2rem 0.62rem; border-radius: 999px; font-size: 0.75rem; }

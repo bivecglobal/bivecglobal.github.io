@@ -21,9 +21,7 @@
   <meta property="og:url" content="https://somosbivec.com/nom-035/recursos/" />
   <meta property="og:image" content="https://somosbivec.com/nom-035/img/og-nom-035.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/shared/inter.css?v=20261224v182" />
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261224v180" />
   <script type="application/ld+json">
   {
@@ -274,13 +272,23 @@
   </div>
 </footer>
 <!-- BIVEC:FOOTER:END -->
-  <script src="/shared/bivec-chrome.js?v=20261224v180" defer></script>
-  <script src="/shared/nom035-engine.js?v=20261224v180"></script>
+  <script src="/shared/bivec-chrome.js?v=20261224v182" defer></script>
+  <script src="/shared/nom035-engine.js?v=20261224v182"></script>
   <script>
   (function () {
     var NOM = window.BivecNOM035;
     document.getElementById("dlJson").addEventListener("click", function () {
-      var blob = new Blob([JSON.stringify({ source: NOM.source, G2_SPEC: NOM.G2_SPEC, G3_SPEC: NOM.G3_SPEC, GUIA2_DIMENSIONS: NOM.GUIA2_DIMENSIONS, GUIA3_DIMENSIONS: NOM.GUIA3_DIMENSIONS }, null, 2)], { type: "application/json" });
+      var blob = new Blob([JSON.stringify({
+        source: NOM.source,
+        version: NOM.version,
+        LIKERT: NOM.LIKERT,
+        LEVELS: NOM.LEVELS,
+        GUIA1_SECTIONS: NOM.GUIA1_SECTIONS,
+        GUIA2_FILTERS: NOM.GUIA2_FILTERS,
+        GUIA3_FILTERS: NOM.GUIA3_FILTERS,
+        G2_SPEC: NOM.G2_SPEC,
+        G3_SPEC: NOM.G3_SPEC
+      }, null, 2)], { type: "application/json" });
       var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "nom035_dof_2018_clave_bivec.json"; a.click();
     });
   })();

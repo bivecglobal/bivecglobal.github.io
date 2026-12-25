@@ -248,10 +248,14 @@
   function parseLocalizedNum(raw) {
     var s = String(raw == null ? "" : raw).trim().replace(/^"|"$/g, "").replace(/\u00A0/g, "").replace(/\s+/g, "");
     if (!s) return NaN;
+    // Handle leading decimal comma/dot (",78" -> "0.78", "-,78" -> "-0.78") common in SPSS/AMOS/Jamovi
+    if (/^-?,\d+$/.test(s)) s = s.replace(",", "0.");
+    else if (/^-?\.\d+$/.test(s)) s = s.replace(".", "0.");
     // Handle both LATAM/ES thousands ("1.200,50") and US thousands ("1,200.50") plus decimal comma ("3,45")
-    if (/^-?\d{1,3}(?:\.\d{3})+,\d+$/.test(s)) s = s.replace(/\./g, "").replace(",", ".");
+    else if (/^-?\d{1,3}(?:\.\d{3})+,\d+$/.test(s)) s = s.replace(/\./g, "").replace(",", ".");
     else if (/^-?\d{1,3}(?:,\d{3})+\.\d+$/.test(s)) s = s.replace(/,/g, "");
-    else if (s.indexOf(",") >= 0 && s.indexOf(".") === -1) s = s.replace(",", ".");
+    else if (s.indexOf(",") >= 0 && s.indexOf(".") === -1 && /^-?\d+,\d+$/.test(s)) s = s.replace(",", ".");
+    if (!/^-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?$/.test(s)) return NaN;
     var v = Number(s);
     return Number.isFinite(v) ? v : NaN;
   }
@@ -290,13 +294,15 @@
       sep = ";";
     } else {
       // Distinguish real CSV ("3,4","5,6" or "1.2,3.4") from whitespace-separated Spanish decimal commas ("3,4  5,1")
-      var sample = lines.slice(0, Math.min(5, lines.length));
-      var looksSpaceDecimal = sample.every(function (l) {
+      var dataSample = lines.length > 1 ? lines.slice(1, Math.min(6, lines.length)) : lines.slice(0, 1);
+      var looksSpaceDecimal = dataSample.every(function (l) {
         var ws = l.trim().split(/\s+/);
-        return ws.length >= 2 && ws.some(function (tok) { return /^-?\d+,\d+$/.test(tok); });
+        return ws.length >= 2 && ws.some(function (tok) { return /^-?(?:\d*,\d+|\d{1,3}(?:\.\d{3})+,\d+)$/.test(tok); });
+      }) && !dataSample.some(function (l) { return /,\s/.test(l) || /"[^"]*,[^"]*"/.test(l); });
+      var hasQuotedComma = dataSample.some(function (l) { return /"[^"]*,\s*[^"]*"/.test(l); });
+      var hasCommaOutsideSpaceDec = !looksSpaceDecimal && lines.slice(0, Math.min(5, lines.length)).some(function (l) {
+        return splitCsvLine(l, ",").length > 1 && !/^-?\d+,\d+$/.test(l.trim());
       });
-      var hasQuotedComma = sample.some(function (l) { return /"[^"]*,\s*[^"]*"/.test(l); });
-      var hasCommaOutsideSpaceDec = !looksSpaceDecimal && sample.some(function (l) { return splitCsvLine(l, ",").length > 1; });
       if (hasQuotedComma || hasCommaOutsideSpaceDec) sep = ",";
     }
     var rows = lines.map(function (l) { return splitCsvLine(l, sep); });
@@ -313,11 +319,11 @@
     if (n < 4 || y.length !== n) return { error: "Se requieren al menos 4 pares numéricos válidos (X, Y)." };
     var df = n - 2;
     var rP = pearsonCore(x, y);
-    var tP = Math.abs(rP) >= 1 - 1e-12 ? (rP >= 0 ? 1e9 : -1e9) : rP * Math.sqrt(df / (1 - rP * rP));
+    var tP = Math.abs(rP) >= 1 - 1e-12 ? NaN : rP * Math.sqrt(df / (1 - rP * rP));
     var pP = Math.abs(rP) >= 1 - 1e-12 ? 0 : tPval2(tP, df);
     var rx = rankMid(x).ranks, ry = rankMid(y).ranks;
     var rho = pearsonCore(rx, ry);
-    var tS = Math.abs(rho) >= 1 - 1e-12 ? (rho >= 0 ? 1e9 : -1e9) : rho * Math.sqrt(df / (1 - rho * rho));
+    var tS = Math.abs(rho) >= 1 - 1e-12 ? NaN : rho * Math.sqrt(df / (1 - rho * rho));
     var pS = Math.abs(rho) >= 1 - 1e-12 ? 0 : tPval2(tS, df);
 
     // Fisher-z 95% CI for rho (Bonett & Wright 2000 SE) and Pearson r
@@ -407,9 +413,10 @@
 
     var m1 = mean(g1), m2 = mean(g2), v1 = variance(g1), v2 = variance(g2);
     var se = Math.sqrt(v1 / n1 + v2 / n2);
-    var tW = se > 0 ? (m1 - m2) / se : (Math.abs(m1 - m2) > 1e-12 ? (m1 > m2 ? 1e9 : -1e9) : 0);
-    var dfW = se > 0 ? Math.pow(v1 / n1 + v2 / n2, 2) / (Math.pow(v1 / n1, 2) / (n1 - 1) + Math.pow(v2 / n2, 2) / (n2 - 1)) : (N - 2);
-    var pT = se > 0 ? tPval2(tW, dfW) : (Math.abs(m1 - m2) > 1e-12 ? 0 : 1);
+    var zeroVariance = se <= 1e-12;
+    var tW = !zeroVariance ? (m1 - m2) / se : (Math.abs(m1 - m2) > 1e-12 ? NaN : 0);
+    var dfW = !zeroVariance ? Math.pow(v1 / n1 + v2 / n2, 2) / (Math.pow(v1 / n1, 2) / (n1 - 1) + Math.pow(v2 / n2, 2) / (n2 - 1)) : (N - 2);
+    var pT = !zeroVariance ? tPval2(tW, dfW) : (Math.abs(m1 - m2) > 1e-12 ? 0 : 1);
     var sp = Math.sqrt(((n1 - 1) * v1 + (n2 - 1) * v2) / (N - 2));
     var dCohen = sp > 0 ? (m1 - m2) / sp : 0;
     var gHedges = dCohen * hedgesJ(N - 2);
@@ -417,6 +424,7 @@
       n1: n1, n2: n2, N: N,
       U1: U1, U2: U2, U: U, Z: Z, pU: pU, rRb: rRb, rRbSigned: rRbSigned, rZ: rZ,
       smallSampleCaution: smallSampleCaution,
+      zeroVariance: zeroVariance,
       meanRank1: R1 / n1, meanRank2: R2 / n2,
       m1: m1, sd1: Math.sqrt(v1), med1: median(g1), iqr1: iqr(g1),
       m2: m2, sd2: Math.sqrt(v2), med2: median(g2), iqr2: iqr(g2),

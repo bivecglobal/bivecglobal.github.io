@@ -522,7 +522,7 @@
       padding-top: 1rem; border-top: 1px solid var(--q-border, var(--line));
       font-size: 0.84rem; color: var(--q-muted, var(--muted));
     }
-    .link-btn { background: none; border: none; padding: 0.5rem 0.2rem; min-height: 40px; font: inherit; color: var(--q-muted, var(--muted)); cursor: pointer; }
+    .link-btn { background: none; border: none; padding: 0.5rem 0.2rem; min-height: 44px; font: inherit; color: var(--q-muted, var(--muted)); cursor: pointer; }
     .link-btn:hover:not(:disabled) { color: var(--q-accent, var(--accent)); }
     .link-btn:disabled { opacity: 0.34; cursor: not-allowed; }
     .kbd-hint { font-size: 0.78rem; color: var(--q-muted, #526072); opacity: 0.8; }

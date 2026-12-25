@@ -10,9 +10,6 @@
   <link rel="preconnect" href="https://api.somosbivec.com" crossorigin>
   <script src="../shared/bivec-paywall.js?v=20261224v180" defer></script>
   <script src="../shared/bivec-consent-legal.js?v=20261224v180"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
   <style>
     @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
     @media (prefers-reduced-motion:no-preference) {
@@ -365,6 +362,7 @@
     @media (max-width:860px) { .bivec-top-btn { right:16px; bottom:calc(132px + env(safe-area-inset-bottom,0px)); width:38px; height:38px; } }
   </style>
 <link rel="canonical" href="https://somosbivec.com/app/">
+  <link rel="stylesheet" href="/shared/inter.css?v=20261224v182" />
 </head>
 <body>
 <script>try{if(localStorage.getItem("bivec:session"))document.body.classList.add("has-sess");if(localStorage.getItem("bivec:side_collapsed")==="1")document.documentElement.classList.add("side-collapsed");}catch(e){}</script>
@@ -3620,7 +3618,7 @@ async function optInStudyNorms(code) {
   const nTot = Number(sObj.total_n || 0);
   const ok = await appConfirm({
     title: "Compartir datos anónimos para baremos del país",
-    message: `Solo se usarán los promedios y respuestas anónimas de "${sObj.title || code}" para mejorar los baremos de tu país (sin nombres ni datos individuales).${nTot >= 100 ? " Como tu estudio supera 100 respuestas válidas, recibirás automáticamente +1 Pase de Estudio gratis ($29 · hasta 500 personas)." : ""}`,
+    message: `Solo se usarán los promedios y respuestas anónimas de "${sObj.title || code}" para mejorar los baremos de tu país (sin nombres ni datos individuales).${nTot >= 100 ? " Como tu estudio supera 100 respuestas válidas, quedará elegible para revisión metodológica y acreditación de +1 Pase de Estudio ($29 · hasta 500 personas)." : ""}`,
     okText: "Sí, compartir de forma anónima"
   });
   if (!ok) return;
@@ -3629,7 +3627,9 @@ async function optInStudyNorms(code) {
     sObj.norm_opt_in = 1;
     clearMeCache();
     await loadMe();
-    const rewardMsg = res.reward_granted ? " · ¡+1 Pase de Estudio gratis acreditado!" : "";
+    const rewardMsg = res.reward_granted
+      ? " · ¡+1 Pase de Estudio gratis acreditado!"
+      : (res.reward_status === "pending_audit" ? " · Elegible para +1 Pase de Estudio tras revisión" : "");
     showToast(`Aporte registrado (${res.receipt_code || "OK"})${rewardMsg}`);
   } catch (e) {
     showToast(e.message || "No se pudo registrar el aporte", true);

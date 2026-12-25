@@ -175,7 +175,7 @@
     .q-guide-x {
       background: none; border: none; color: var(--q-muted, var(--muted));
       font-size: 1.05rem; line-height: 1; padding: 0 0.2rem; cursor: pointer;
-      min-width: 28px; min-height: 28px; flex-shrink: 0; border-radius: 6px;
+      min-width: 44px; min-height: 44px; flex-shrink: 0; border-radius: 6px;
     }
     .q-guide.is-collapsed {
       opacity: 0; max-height: 0; margin: 0; padding-top: 0; padding-bottom: 0;
@@ -594,7 +594,7 @@
       padding-top: 1rem; border-top: 1px solid var(--q-border, var(--line));
       font-size: 0.84rem; color: var(--q-muted, var(--muted));
     }
-    .link-btn { background: none; border: none; padding: 0.5rem 0.2rem; min-height: 40px; font: inherit; color: var(--q-muted, var(--muted)); cursor: pointer; }
+    .link-btn { background: none; border: none; padding: 0.5rem 0.2rem; min-height: 44px; font: inherit; color: var(--q-muted, var(--muted)); cursor: pointer; }
     .link-btn:hover:not(:disabled) { color: var(--q-accent, var(--accent)); }
     .link-btn:disabled { opacity: 0.34; cursor: not-allowed; }
     .kbd-hint { font-size: 0.78rem; color: var(--q-muted, #526072); opacity: 0.8; }
@@ -818,3 +818,5 @@
   .btn-pro-zip { width:100%; min-height:42px; display:flex; align-items:center; justify-content:space-between; gap:0.55rem; padding:0.45rem 0.85rem; border-radius:10px; border:1px dashed #CBD5E1; background:#F8FAFC; color:#334155; font:inherit; font-size:0.81rem; font-weight:600; cursor:pointer; text-align:left; transition:border-color 0.14s, background 0.14s; }
   .btn-pro-zip:hover { border-color:var(--accent); background:#F1F5F9; color:var(--accent); }
   @media (max-width:640px) { input, select, textarea { font-size:16px !important; } }
+
+html, body { max-width: 100%; overflow-x: clip; }

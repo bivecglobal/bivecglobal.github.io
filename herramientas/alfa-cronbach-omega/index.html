@@ -159,13 +159,12 @@
   ]
 }
 </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <!-- BIVEC:CHROME:START -->
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
+  <link rel="stylesheet" href="/shared/inter.css?v=20261224v182" />
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261224v172" />
-  <script src="/shared/bivec-chrome.js?v=20261224v172" defer></script>
+  <script src="/shared/bivec-chrome.js?v=20261224v182" defer></script>
+<script src="/shared/bivec-docx-apa7.js?v=20261224v182" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -547,7 +546,7 @@
 
       <div class="bvc-ftr-col">
         <p class="bvc-ftr-h">Tests validados</p>
-        <a href="/evaluacion/">Catálogo de 4 tests</a>
+        <a href="/evaluacion/">Catálogo de 6 instrumentos</a>
         <a href="/big-five/">Big Five (IPIP-NEO-120)</a>
         <a href="/phq-gad/">PHQ-9 y GAD-7</a>
         <a href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
@@ -610,13 +609,37 @@ function loadCsvFile(input) {
   };
   r.readAsText(f);
 }
+function parseLocNum(raw) {
+  var s = String(raw == null ? "" : raw).trim().replace(/^"|"$/g, "").replace(/\u00A0/g, "").replace(/\s+/g, "");
+  if (!s) return NaN;
+  if (/^-?,\d+$/.test(s)) s = s.replace(",", "0.");
+  else if (/^-?\.\d+$/.test(s)) s = s.replace(".", "0.");
+  else if (/^-?\d{1,3}(?:\.\d{3})+,\d+$/.test(s)) s = s.replace(/\./g, "").replace(",", ".");
+  else if (/^-?\d{1,3}(?:,\d{3})+\.\d+$/.test(s)) s = s.replace(/,/g, "");
+  else if (/^-?\d+,\d+$/.test(s)) s = s.replace(",", ".");
+  if (!/^-?\d+(?:\.\d+)?$/.test(s)) return NaN;
+  var v = Number(s);
+  return Number.isFinite(v) ? v : NaN;
+}
 function parseMatrix(raw) {
   var lines = raw.trim().split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
   if (lines.length < 3) return null;
-  var sep = lines[0].indexOf("\t") >= 0 ? "\t" : (lines[0].split(";").length > lines[0].split(",").length ? ";" : (lines[0].indexOf(",") >= 0 ? "," : /\s+/));
+  var hasTab = lines.some(function (l) { return l.indexOf("\t") >= 0; });
+  var hasSemi = !hasTab && lines.some(function (l) { return l.indexOf(";") >= 0; });
+  var sep = /\s+/;
+  if (hasTab) sep = "\t";
+  else if (hasSemi) sep = ";";
+  else {
+    var dataSample = lines.slice(1, Math.min(6, lines.length));
+    var looksSpaceDec = dataSample.every(function (l) {
+      var ws = l.split(/\s+/);
+      return ws.length >= 2 && ws.some(function (t) { return /^-?(?:\d*,\d+|\d{1,3}(?:\.\d{3})+,\d+)$/.test(t); });
+    }) && !dataSample.some(function (l) { return /,\s/.test(l); });
+    if (!looksSpaceDec && lines[0].indexOf(",") >= 0 && lines[0].split(",").length > 1) sep = ",";
+  }
   var splitRow = function (l) { return l.split(sep).map(function (c) { return c.trim().replace(/^"|"$/g, ""); }); };
   var first = splitRow(lines[0]);
-  var isNum = function (c) { return /^-?\d+(?:[.,]\d+)?$/.test(c); };
+  var isNum = function (c) { return Number.isFinite(parseLocNum(c)); };
   var firstNums = first.filter(isNum).length;
   var hasHeader = firstNums < Math.ceil(first.length * 0.6);
   var headers = hasHeader ? first.slice() : first.map(function (_, i) { return "Ítem " + (i + 1); });
@@ -639,12 +662,12 @@ function parseMatrix(raw) {
       headers = headers.slice(1);
       rawRows = rawRows.map(function (r) { return r.slice(1); });
     } else if (rawRows.every(function (r) { return isNum(r[0]); })) {
-      var c0Vals = rawRows.map(function (r) { return parseFloat(r[0].replace(",", ".")); });
+      var c0Vals = rawRows.map(function (r) { return parseLocNum(r[0]); });
       var isStrictlySeq = c0Vals.every(function (v, idx) { return idx === 0 || v === c0Vals[idx - 1] + 1; });
       var otherMax = -Infinity;
       rawRows.forEach(function (r) {
         for (var c = 1; c < r.length; c++) {
-          var v = parseFloat(r[c].replace(",", "."));
+          var v = parseLocNum(r[c]);
           if (Number.isFinite(v) && v > otherMax) otherMax = v;
         }
       });
@@ -659,7 +682,7 @@ function parseMatrix(raw) {
 
   var rows = [];
   for (var j = 0; j < rawRows.length; j++) {
-    var nums = rawRows[j].map(function (c) { return parseFloat(c.replace(",", ".")); });
+    var nums = rawRows[j].map(function (c) { return parseLocNum(c); });
     if (nums.length === headers.length && nums.every(function (v) { return Number.isFinite(v); })) rows.push(nums);
   }
   return { headers: headers, rows: rows, droppedIdCol: droppedIdCol };
@@ -896,8 +919,8 @@ function invertNegativeItems() {
 }
 function calcAfcOmega() {
   var raw = (document.getElementById("afcLoads") || {}).value || "";
-  var normalized = raw.replace(/(\d),(\d)/g, "$1.$2");
-  var vals = normalized.split(/[\s,;]+/).map(function (s) { return parseFloat(s); }).filter(function (x) { return Number.isFinite(x) && Math.abs(x) <= 1; });
+  var normalized = raw.replace(/(^|[\s;])(-?),(\d)/g, "$1$20.$3").replace(/(\d),(\d)/g, "$1.$2");
+  var vals = normalized.split(/[\s,;]+/).map(function (s) { return parseLocNum(s); }).filter(function (x) { return Number.isFinite(x) && Math.abs(x) <= 1; });
   var oEl = document.getElementById("kAfcOmega"), aEl = document.getElementById("kAfcAve");
   if (!oEl || !aEl) return;
   if (vals.length < 2) { oEl.textContent = "--"; aEl.textContent = "--"; return; }

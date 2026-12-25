@@ -115,16 +115,7 @@ const STATE = {
   fadeTimer: null
 };
 
-// Detectar navegadores internos (WhatsApp, Instagram, TikTok, LinkedIn, Android WebView) solo si habrá descargas
-(function checkInAppWebView() {
-  const isWV = /FBAN|FBAV|Instagram|WhatsApp|BytedanceWebview|musical_ly|TikTok|LinkedInApp|Reddit|Line\/|; wv\)/i.test(navigator.userAgent || "");
-  if (!isWV) return;
-  const sp = new URLSearchParams(window.location.search);
-  // No asustar innecesariamente a participantes invitados que solo responden y envían al servidor
-  if (sp.get("estudio") && !sp.get("panel")) return;
-  const wb = document.getElementById("webviewBar");
-  if (wb) wb.style.display = "block";
-})();
+// WebView detection handled centrally by bivec-download.js (no duplicate override)
 
 function esc(s) { return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
 function fmtEs(n, d=0) { return Number(n).toFixed(d).replace(".", ","); }
@@ -295,31 +286,24 @@ function detectDeviceClass() {
 const SS_LAST_REPORT = "bivec:phqgad_last_report_v1";
 
 function _progressStore() {
-  return sessionStorage;
+  return localStorage;
 }
 function _progressKey() {
   return STATE.studyCode ? `${LS_SAVE}_${STATE.studyCode}` : LS_SAVE;
 }
 function _loadProgressTTL() {
   try {
-    let raw = JSON.parse(sessionStorage.getItem(_progressKey()) || "null");
-    if (!raw) {
-      const leg = localStorage.getItem(_progressKey());
-      if (leg) {
-        raw = JSON.parse(leg);
-        try { localStorage.removeItem(_progressKey()); } catch(_) {}
-      }
-    }
+    let raw = JSON.parse(localStorage.getItem(_progressKey()) || sessionStorage.getItem(_progressKey()) || "null");
     if (!raw || !raw.answers) return null;
     if (raw.savedAt && (Date.now() - Number(raw.savedAt)) > 86400000) {
-      sessionStorage.removeItem(_progressKey());
+      clearLocalProgress();
       return null;
     }
     return raw;
   } catch(e) { return null; }
 }
 function saveLocalProgress() {
-  try { sessionStorage.setItem(_progressKey(), JSON.stringify({ mode:STATE.mode, answers:STATE.answers, rts:STATE.rts, paradata:STATE.paradata || {}, nudgeCount:STATE.nudgeCount || 0, qIdx:STATE.qIdx, startedAt:STATE.startedAt, subId:STATE.submissionId, savedAt:Date.now() })); } catch(e) {}
+  try { localStorage.setItem(_progressKey(), JSON.stringify({ mode:STATE.mode, answers:STATE.answers, rts:STATE.rts, paradata:STATE.paradata || {}, nudgeCount:STATE.nudgeCount || 0, qIdx:STATE.qIdx, startedAt:STATE.startedAt, subId:STATE.submissionId, savedAt:Date.now() })); } catch(e) {}
 }
 function clearLocalProgress() {
   try { localStorage.removeItem(_progressKey()); } catch(e) {}
@@ -331,8 +315,7 @@ function updateStartHint() {
   const rst = document.getElementById("btnReset");
   const bLbl = document.getElementById("btnStartLbl");
   if (!sh || STATE.studyCode || STATE.panelCode) return;
-  let saved = null;
-  try { saved = JSON.parse(localStorage.getItem(LS_SAVE) || "null"); } catch(e) {}
+  const saved = _loadProgressTTL();
   const cnt = saved && saved.answers ? Object.keys(saved.answers).length : 0;
   if (cnt > 0) {
     const tot = buildQuestions(saved.mode || "combined").length;

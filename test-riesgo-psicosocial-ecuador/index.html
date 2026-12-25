@@ -24,12 +24,10 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://somosbivec.com/riesgo-psicosocial-ecuador/img/og-riesgo-psicosocial-ecuador.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="preconnect" href="https://api.somosbivec.com" crossorigin />
-  <link rel="stylesheet" href="/shared/psicosocial-runner.css?v=20261224v181" />
-  <link rel="stylesheet" href="/shared/psicosocial-panel.css?v=20261224v181" />
+  <link rel="stylesheet" href="/shared/inter.css?v=20261224v182" />
+  <link rel="stylesheet" href="/shared/psicosocial-runner.css?v=20261224v182" />
+  <link rel="stylesheet" href="/shared/psicosocial-panel.css?v=20261224v182" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -251,13 +249,13 @@
   </div>
 </div>
 
-<script src="/shared/bivec-download.js?v=20261224v181" defer></script>
-<script src="/shared/bivec-consent-legal.js?v=20261224v181" defer></script>
-<script src="/shared/bivec-paywall.js?v=20261224v181" defer></script>
-<script src="/shared/bivec-local-roster.js?v=20261224v181" defer></script>
+<script src="/shared/bivec-download.js?v=20261224v182" defer></script>
+<script src="/shared/bivec-consent-legal.js?v=20261224v182" defer></script>
+<script src="/shared/bivec-paywall.js?v=20261224v182" defer></script>
+<script src="/shared/bivec-local-roster.js?v=20261224v182" defer></script>
 <script src="/shared/mdt58-engine.js?v=20261224v181"></script>
-<script src="/shared/psicosocial-reports.js?v=20261224v181"></script>
-<script src="/shared/psicosocial-panel.js?v=20261224v181"></script>
+<script src="/shared/psicosocial-reports.js?v=20261224v182"></script>
+<script src="/shared/psicosocial-panel.js?v=20261224v182"></script>
 <script>
 (function () {
   "use strict";
@@ -367,20 +365,24 @@
 
   function saveProgress() {
     try {
-      sessionStorage.setItem(progKey(), JSON.stringify({
+      localStorage.setItem(progKey(), JSON.stringify({
         idx: ST.idx, answers: ST.answers, rts: ST.rts, startedAt: ST.startedAt, subId: ST.submissionId, ts: Date.now()
       }));
     } catch (e) {}
   }
   function loadProgress() {
     try {
-      var d = JSON.parse(sessionStorage.getItem(progKey()) || "null");
+      var raw = localStorage.getItem(progKey()) || sessionStorage.getItem(progKey());
+      var d = JSON.parse(raw || "null");
       if (!d || !d.answers || !Object.keys(d.answers).length) return null;
-      if (d.ts && (Date.now() - d.ts) > 86400000) { sessionStorage.removeItem(progKey()); return null; }
+      if (d.ts && (Date.now() - d.ts) > 86400000) { clearProgress(); return null; }
       return d;
     } catch (e) { return null; }
   }
-  function clearProgress() { try { sessionStorage.removeItem(progKey()); } catch (e) {} }
+  function clearProgress() {
+    try { localStorage.removeItem(progKey()); } catch (e) {}
+    try { sessionStorage.removeItem(progKey()); } catch (e) {}
+  }
 
   function syncSavedHint() {
     var saved = loadProgress();
@@ -412,7 +414,8 @@
     if (ST.idx < 0) ST.idx = 0;
     var it = MDT.ITEMS[ST.idx];
     var pct = Math.round(((ST.idx + 1) / MDT.ITEMS.length) * 100);
-    document.getElementById("headerCounter").textContent = (ST.idx + 1) + " / " + MDT.ITEMS.length;
+    var remMin = Math.max(1, Math.ceil(((MDT.ITEMS.length - ST.idx - 1) * 7.5) / 60));
+    document.getElementById("headerCounter").textContent = (ST.idx + 1) + " / " + MDT.ITEMS.length + " · ~" + remMin + " min";
     document.getElementById("topBar").style.width = pct + "%";
     document.getElementById("qSubBadge").textContent = dimLookup[it.dim] || "MDT-58";
 

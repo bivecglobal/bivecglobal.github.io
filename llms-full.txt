@@ -32,7 +32,7 @@ El Test de Personalidad Big Five (BF-ES) de BIVEC Open Lab (https://somosbivec.c
 
 ## 2. Propiedades psicométricas y transparencia normativa BF-ES (v1.3.0)
 
-Muestra de referencia v1.3.0: N = 2.518 participantes hispanohablantes de 14 países en CSV abierto (+ referencia INE España en manual) (baremo operativo panhispánico de referencia depurado del repositorio público internacional IPIP-NEO-120 de Johnson, 2014, con convergencia POMP verificada frente a muestras hispanohablantes).
+Muestra de referencia v1.3.0: N = 2.518 participantes hispanohablantes de 15 países en CSV abierto (baremo operativo panhispánico de referencia depurado del repositorio público internacional IPIP-NEO-120 de Johnson, 2014, con convergencia POMP verificada frente a muestras hispanohablantes).
 
 | Macrodominio | Equivalencia BFQ | Alfa de Cronbach (α) | Omega de McDonald (ω) | SEM |
 | :--- | :--- | :---: | :---: | :---: |
@@ -78,7 +78,7 @@ Para evolucionar los baremos operativos hacia normas nativas estratificadas por 
 - Anexo 2 (Tablas de Baremos y Hoja de Perfil PDF): https://somosbivec.com/test-big-five-es/archivos/BF-ES_Anexo2_Hoja_de_Perfil_y_Baremos.pdf
 - Anexo 3 (Consentimiento Informado CEISH/IRB PDF): https://somosbivec.com/test-big-five-es/archivos/BF-ES_Anexo3_Consentimiento_Informado_CEISH.pdf
 - Clave de Corrección JSON: https://somosbivec.com/test-big-five-es/archivos/datos/clave_correccion.json
-- Resumen de Baremos Abiertos CSV (N = 2.518, 14 países en CSV abierto (+ referencia INE España en manual)): https://somosbivec.com/test-big-five-es/archivos/bf_es_norm_summary.csv
+- Resumen de Baremos Abiertos CSV (N = 2.518, 15 países en CSV abierto): https://somosbivec.com/test-big-five-es/archivos/bf_es_norm_summary.csv
 
 Citación APA 7.ª edición (BF-ES v1.3.0):
 Imbaquingo Castro, J. A. (2026). Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante (Versión 1.3.0, pp. 1–39). BIVEC Open Lab. https://doi.org/10.5281/zenodo.25072172

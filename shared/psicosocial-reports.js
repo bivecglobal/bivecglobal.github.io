@@ -605,7 +605,19 @@
         };
       }
       if (isGroup && !isSuppressed && res.areaDomainMatrix && res.areaDomainMatrix.length) {
-        var shortDomHdrs = res.domains.map(function (d) { return d.name.split(" ").slice(0, 2).join(" "); });
+        var DOM_SHORT_MAP = {
+          "Condiciones en el ambiente de trabajo": "Ambiente",
+          "Carga de trabajo": "Carga",
+          "Falta de control sobre el trabajo": "Control",
+          "Jornada de trabajo": "Jornada",
+          "Interferencia en la relación trabajo-familia": "Trab.-Fam.",
+          "Liderazgo": "Liderazgo",
+          "Relaciones en el trabajo": "Relaciones",
+          "Violencia": "Violencia",
+          "Reconocimiento del desempeño": "Reconocim.",
+          "Insuficiente sentido de pertenencia e inestabilidad": "Pertenencia"
+        };
+        var shortDomHdrs = res.domains.map(function (d) { return DOM_SHORT_MAP[d.name] || d.name.slice(0, 11); });
         specs.heatmap = {
           type: "heatmap",
           title: "Mapa de Calor NOM-035 · Promedio por Área x Dominio (áreas n >= 5)",
@@ -901,7 +913,7 @@
     parts.push(pXml(" ", { size: 8, before: 30, after: 20 }));
     parts.push(tblXml(
       ["Control documental", "Versión", "Clasificación", "Vigencia legal"],
-      [[cfg.docCode || "INF-PSICO-2026", "v6.0 Editable", cfg.classification || "Uso Interno / Auditoría", cfg.validity || "2 años / Anual"]],
+      [[cfg.docCode || "INF-PSICO-2026", "v6.1 Editable", cfg.classification || "Uso Interno / Auditoría", cfg.validity || "2 años / Anual"]],
       [2952, 1800, 2800, 2200],
       16,
       { keepTogether: true }
@@ -1438,8 +1450,153 @@
   }
 
   // -------------------------------------------------------------------------
-  // 6. MEXICO NOM-035-STPS-2018 — Master Numeral 7.7 (.docx), Guía I Individual & Group, Política, Excel & ZIP
+  // 6. MEXICO NOM-035-STPS-2018 — Forensic Legal Compliance Engine v6.0
+  //    DOF 23/10/2018 · LFT Arts. 132 & 994-V · PEC Cap. 10 · NOM-019-STPS-2011 ·
+  //    Nueva LFPDPPP (DOF 20/03/2025 · Secretaría Anticorrupción y Buen Gobierno)
   // -------------------------------------------------------------------------
+  function resolveMexicoComplianceTier(popN, guide, evalN) {
+    var N = Math.max(1, Math.floor(Number(popN) || 1));
+    var nEval = Math.max(0, Math.floor(Number(evalN) || 0));
+    var g = guide || (N > 50 ? "g3" : "g2");
+    var NOM = root.BivecNOM035;
+    var eq1 = (NOM && NOM.calcSampleSize) ? NOM.calcSampleSize(N) : { n: N };
+    var pecN = (NOM && NOM.calcPecInterviews) ? NOM.calcPecInterviews(N) : 1;
+
+    var tierCode, sizeLabel, requiredGuide, minRequired, sampleRuleTxt, coverBadge;
+    var guideMismatch = false;
+    var sampleInsufficient = false;
+    var alerts = [];
+
+    if (N <= 15) {
+      tierCode = "micro_1_15";
+      sizeLabel = "1 a 15 trabajadores (Microempresa)";
+      requiredGuide = "g1";
+      minRequired = 0;
+      sampleRuleTxt = "Exento de Guías II y III (Num. 7.1). Obligatorio: Política Guía IV, Buzón confidencial y Guía I (ATS).";
+      coverBadge = { t: "1-15 trab. · Exento Guías II/III (aplicación preventiva voluntaria) · Oblig. Guía I + Política", fill: "E0F2FE", color: "075985", bold: true };
+    } else if (N <= 50) {
+      tierCode = "pequena_16_50";
+      sizeLabel = "16 a 50 trabajadores (Centro mediano · Censo 100 %)";
+      requiredGuide = "g2";
+      minRequired = N;
+      sampleRuleTxt = "Numeral 7.1 a): Aplicación obligatoria de Guía II (46 ítems) al 100 % del personal (prohibido muestreo; mínimo = " + N + ").";
+      if (nEval > 0 && nEval < N) {
+        sampleInsufficient = true;
+        alerts.push("COBERTURA INCOMPLETA ANTE STPS (Numeral 7.1 a): Para 16 a 50 trabajadores es obligatorio censar al 100 % (" + N + " trab.); se registran " + nEval + " evaluados (" + fmtNum((nEval / N) * 100, 1) + " %). Completa los " + (N - nEval) + " faltantes antes de auditoría.");
+      }
+      coverBadge = sampleInsufficient
+        ? { t: "16-50 trab. · ALERTA CENSO INCOMPLETO (" + nEval + "/" + N + ") · Obligatorio 100 % Guía II (Num. 7.1 a)", fill: "FEE2E2", color: "991B1B", bold: true }
+        : { t: "16-50 trab. · Guía II Censo 100 % cumplido (" + nEval + "/" + N + ") · PEC: " + pecN + " entrevistas", fill: "DCFCE7", color: "166534", bold: true };
+    } else {
+      tierCode = "grande_51_plus";
+      sizeLabel = "Más de 50 trabajadores (" + N + " trab. · Guía III + Ecuación 1)";
+      requiredGuide = "g3";
+      minRequired = eq1.n;
+      sampleRuleTxt = "Numeral 7.1 b) y 7.2: Obligatoria Guía III (72 ítems + Entorno Organizacional) al 100 % o muestra mínima Ecuación 1 = " + eq1.n + " trabajadores.";
+      if (g === "g2") {
+        guideMismatch = true;
+        alerts.push("INSTRUMENTO INSUFICIENTE ANTE STPS (Numeral 7.1 b): Un centro con más de 50 trabajadores (" + N + ") DEBE aplicar la Guía de Referencia III (72 reactivos, incluye Evaluación del Entorno Organizacional). La Guía II (46 reactivos) no acredita cumplimiento en centros de 51+.");
+      }
+      if (nEval > 0 && nEval < eq1.n) {
+        sampleInsufficient = true;
+        alerts.push("MUESTRA INFERIOR A ECUACIÓN 1 (Numeral 7.2): Con N = " + N + " trabajadores, el mínimo legal obligatorio es n = " + eq1.n + " evaluados; actualmente se registran " + nEval + " (" + fmtNum((nEval / N) * 100, 1) + " %). Faltan al menos " + (eq1.n - nEval) + " respuestas para validez estadística STPS.");
+      }
+      coverBadge = (guideMismatch || sampleInsufficient)
+        ? { t: "51+ trab. · ALERTA STPS (" + (guideMismatch ? "Requiere Guía III" : ("Muestra " + nEval + " < Mín. Ec.1 " + eq1.n)) + ") · PEC: " + pecN + " entrevistas", fill: "FEE2E2", color: "991B1B", bold: true }
+        : { t: "51+ trab. · Guía III + Ecuación 1 cumplida (" + nEval + " >= " + eq1.n + ") · PEC: " + pecN + " entrevistas", fill: "DCFCE7", color: "166534", bold: true };
+    }
+
+    return {
+      popN: N,
+      evalN: nEval,
+      guide: g,
+      tierCode: tierCode,
+      sizeLabel: sizeLabel,
+      requiredGuide: requiredGuide,
+      minRequired: minRequired,
+      eq1N: eq1.n,
+      pecN: pecN,
+      sampleRuleTxt: sampleRuleTxt,
+      guideMismatch: guideMismatch,
+      sampleInsufficient: sampleInsufficient,
+      alertMsg: alerts.join(" "),
+      coverBadge: coverBadge
+    };
+  }
+
+  var NOM035_ITEM_ACTION_CLUSTERS = [
+    {
+      id: "condiciones_csh",
+      domain: "Condiciones en el ambiente de trabajo",
+      g2Items: [1, 2, 3],
+      g3Items: [1, 2, 3, 4, 5],
+      eje: "Seguridad, higiene y recorridos CSH (NOM-019-STPS-2011)",
+      level: "1er Nivel + 2do Nivel",
+      action: "1ro: Recorrido extraordinario de la Comisión de Seguridad e Higiene (CSH) en puestos con riesgo físico/ergonómico e incorporación de controles en el diagnóstico de seguridad (NOM-030-STPS-2009).\n2do: Dotación/verificación de EPP, mantenimiento preventivo y capacitación práctica de prevención de accidentes.",
+      kpi: "100 % hallazgos físicos CSH cerrados con acta en <= 60 días",
+      evid: "Actas de recorrido CSH (NOM-019), órdenes de mantenimiento y listas de entrega EPP.",
+      budgetMxn: "$6.000 - $28.000 MXN [EDITAR]"
+    },
+    {
+      id: "violencia_buzon",
+      domain: "Violencia",
+      g2Items: [34, 35, 36, 37, 38, 39, 40],
+      g3Items: [58, 59, 60, 61, 62, 63, 64],
+      eje: "Prevención de violencia laboral y Buzón confidencial (Num. 8.1)",
+      level: "3er Nivel + 2do + 1ro",
+      action: "1ro: Difusión reforzada de Política Guía IV cero tolerancia y auditoría de confidencialidad del Buzón de Quejas sin represalias.\n2do: Taller obligatorio de prevención de acoso, hostigamiento y malos tratos para mandos y personal.\n3ro: Investigación imparcial documentada con folio reservado y canalización clínica/psicológica cuando proceda.",
+      kpi: "100 % quejas atendidas en <= 15 días hábiles sin represalias",
+      evid: "Acuses de difusión Política, cartel del Buzón, protocolo de atención y bitácora confidencial.",
+      budgetMxn: "$5.000 - $20.000 MXN [EDITAR]"
+    },
+    {
+      id: "jornada_desconexion",
+      domain: "Jornada de trabajo",
+      g2Items: [14, 15, 16, 17],
+      g3Items: [17, 18, 19, 20, 21, 22],
+      eje: "Control de jornadas, horas extra (LFT Arts. 66-68) y desconexión",
+      level: "1er Nivel + 2do Nivel",
+      action: "1ro: Auditoría de control de asistencia/horas extra, programación balanceada de turnos y circular escrita de desconexión digital fuera de horario.\n2do: Revisión con jefaturas para eliminar mensajes y entregas fuera de turno, respetando descansos legales.",
+      kpi: "100 % cumplimiento límites LFT de horas extra y política de desconexión difundida",
+      evid: "Reportes comparativos de asistencia/nómina, circular de desconexión firmada y rol de turnos.",
+      budgetMxn: "$2.000 - $10.000 MXN [EDITAR]"
+    },
+    {
+      id: "clientes_jefatura",
+      domain: "Carga de trabajo",
+      g2Items: [41, 42, 43, 44, 45, 46],
+      g3Items: [65, 66, 67, 68, 69, 70, 71, 72],
+      eje: "Desgaste emocional en atención a clientes y soporte a mandos",
+      level: "2do Nivel + 3er Nivel",
+      action: "2do: Protocolos de desescalamiento ante clientes difíciles, pausas de recuperación emocional y talleres de dirección de equipos para supervisores.\n3ro: Orientación psicosocial / PAE para personal con alta carga emocional sostenida.",
+      kpi: ">= 90 % personal de atención y jefaturas capacitados en protocolos de manejo",
+      evid: "Manual de atención a clientes difíciles, listas DC-3 y minutas de seguimiento a mandos.",
+      budgetMxn: "$4.500 - $18.000 MXN [EDITAR]"
+    }
+  ];
+
+  function mapNom035FailingItemsToActions(res, isGroup, isGlobalSuppressed) {
+    if (isGlobalSuppressed || !res) return [];
+    var guide = res.guide || "g3";
+    var failingSet = {};
+    if (isGroup && res.itemStats && res.itemStats.length) {
+      res.itemStats.forEach(function (it) {
+        if (it.unfavPct >= 25 || it.meanPts >= 2.2) failingSet[it.n] = true;
+      });
+    } else if (!isGroup && res.pointsByItem) {
+      Object.keys(res.pointsByItem).forEach(function (k) {
+        if (Number(res.pointsByItem[k]) >= 3) failingSet[Number(k)] = true;
+      });
+    }
+    var out = [];
+    NOM035_ITEM_ACTION_CLUSTERS.forEach(function (cl) {
+      var list = guide === "g2" ? cl.g2Items : cl.g3Items;
+      var hits = list.filter(function (no) { return !!failingSet[no]; });
+      if (hits.length) out.push({ cluster: cl, hitNums: hits });
+    });
+    return out;
+  }
+
   function buildNom035Numeral77Docx(opts) {
     opts = opts || {};
     var org = opts.org || {};
@@ -1449,93 +1606,128 @@
     var dateStr = opts.dateStr || todayES();
     var parts = [], media = [];
 
-    var popN = Number(org.totalWorkers) || (isGroup ? res.n : 1);
     var evalN = isGroup ? res.n : 1;
-    var reqSample = (root.BivecNOM035 && root.BivecNOM035.calcSampleSize) ? root.BivecNOM035.calcSampleSize(popN) : { n: popN };
-    var pecN = (root.BivecNOM035 && root.BivecNOM035.calcPecInterviews) ? root.BivecNOM035.calcPecInterviews(popN) : 1;
+    var popN = Math.max(evalN, Number(org.totalWorkers) || evalN);
+    var isGlobalSuppressed = isGroup && evalN < 5;
+    var mxTier = resolveMexicoComplianceTier(popN, guide, evalN);
+    var reqSample = { n: mxTier.eq1N };
+    var pecN = mxTier.pecN;
+    var covPct = Math.min(100, (evalN / Math.max(1, popN)) * 100);
     var cFinalVal = isGroup ? res.cFinalMean : res.cFinal;
     var highDomCount = (res.domains || []).filter(function (d) { return d.level === "alto" || d.level === "muy_alto"; }).length;
 
-    appendOrgLogo(parts, media, org.logo);
+    var coverLogo = registerCoverLogo(media, org.logo);
+    var scopeNoticeTxt = opts.isDemo
+      ? ("EJEMPLO ILUSTRATIVO CON EMPRESA SIMULADA DE " + evalN + " TRABAJADORES (NOM-035 GUÍA III) · NO PRESENTAR COMO INFORME REAL ANTE STPS")
+      : (isGlobalSuppressed
+          ? ("SIMULACIÓN / MUESTRA INSUFICIENTE (n = " + evalN + " < 5) · PROHIBIDO SU USO EN AUDITORÍA STPS / LFPDPPP · Se suprimen frecuencias por reactivo, áreas y porcentajes individuales para impedir reidentificación (Nueva LFPDPPP 2025).")
+          : (mxTier.alertMsg
+              ? mxTier.alertMsg
+              : (!isGroup ? "REPORTE INDIVIDUAL CONFIDENCIAL (AUTOEVALUACIÓN / 3ER NIVEL) · NO SUSTITUYE EL INFORME COLECTIVO NUMERAL 7.7" : "")));
+
     parts.push(coverPageXml({
       kicker: "MÉXICO · NORMA OFICIAL MEXICANA NOM-035-STPS-2018 (NUMERAL 7.7)",
       docCode: "NOM035-" + guide.toUpperCase() + "-7.7",
-      classification: "Confidencial · Auditoría STPS",
+      classification: isGlobalSuppressed ? "Piloto / Muestra Insuficiente (n < 5)" : "Confidencial · Auditoría STPS / PEC Cap. 10",
       validity: "2 años (Numeral 7.9)",
       title: "Informe de Identificación y Análisis de Factores de Riesgo Psicosocial",
-      subtitle: "Instrumento oficial: " + (res.title || ("Guía de Referencia " + guide.toUpperCase())) + " · Diagnóstico por Categorías, Dominios, Dimensiones, Mapa de Calor por Área y Programa de Intervención (Capítulo 8)",
+      subtitle: "Instrumento oficial: " + (res.title || ("Guía de Referencia " + guide.toUpperCase())) + " · Diagnóstico por Categorías, Dominios, Dimensiones, Mapa de Calor por Área y Programa de Intervención (Numerales 7.7, 8.4 y 8.5)",
+      logoRelId: coverLogo ? coverLogo.relId : null,
+      logoCx: coverLogo ? coverLogo.cx : 0,
+      logoCy: coverLogo ? coverLogo.cy : 0,
       rows: [
-        ["Razón social / Centro de trabajo", cleanVal(org.name, "Por consignar antes de firma")],
-        ["RFC / Domicilio", cleanVal(org.rfc, "Opcional") + " · " + cleanVal(org.address, "Por consignar")],
-        ["Giro / Actividad principal", cleanVal(org.activity, "Por consignar")],
-        ["Plantilla / Evaluados / Mín. Ecuación 1", popN + " trab. / " + evalN + " evaluados (" + fmtNum((evalN / Math.max(1, popN)) * 100, 1) + " %) / Mín. DOF: " + reqSample.n],
+        ["Razón social / Centro de trabajo", cleanVal(org.name, "[POR CONSIGNAR RAZÓN SOCIAL]")],
+        ["RFC / Registro Patronal IMSS", cleanVal(org.rfc, "[POR CONSIGNAR RFC]") + " · IMSS: " + cleanVal(org.imssReg, "[OPCIONAL / IMSS]")],
+        ["Domicilio del centro de trabajo", cleanVal(org.address, "[POR CONSIGNAR DOMICILIO DEL CENTRO]")],
+        ["Giro / Actividad principal", cleanVal(org.activity, "[POR CONSIGNAR ACTIVIDAD ECONÓMICA]")],
+        ["Régimen STPS y Cobertura", mxTier.coverBadge],
         ["Nivel de riesgo global (C_final)", Object.assign({ t: fmtNum(cFinalVal, isGroup ? 2 : 0) + " pts · " + (res.levelLabel || "").toUpperCase() }, levelCellStyle(res.levelLabel))],
-        ["Responsable técnico y Cédula Prof.", cleanVal(org.evaluator, "Por consignar") + " · " + cleanVal(org.cedula, "Por consignar")],
+        ["Responsable técnico y Cédula SEP", cleanVal(org.evaluator, "[POR CONSIGNAR RESPONSABLE]") + " · Cédula: " + cleanVal(org.cedula, "[POR CONSIGNAR CÉDULA SEP]")],
         ["Fecha de emisión y vigencia legal", dateStr + " · Vigencia obligatoria: 2 años (Numeral 7.9)"]
       ],
-      scopeNotice: opts.isDemo
-        ? "EJEMPLO ILUSTRATIVO CON EMPRESA SIMULADA DE " + evalN + " TRABAJADORES · NO PRESENTAR COMO INFORME REAL ANTE STPS"
-        : (!isGroup ? "REPORTE INDIVIDUAL CONFIDENCIAL (AUTOEVALUACIÓN / SEGUIMIENTO CLÍNICO 3ER NIVEL) · NO SUSTITUYE EL INFORME COLECTIVO NUMERAL 7.7" : ""),
-      scopeColor: opts.isDemo ? "991B1B" : "854D0E",
-      scopeShade: opts.isDemo ? "FEE2E2" : "FEF9C3"
+      kpiCards: [
+        { label: "Cobertura / Ec. 1", value: evalN + " / " + popN, sub: fmtNum(covPct, 1) + "% · Mín.: " + (mxTier.minRequired || "Exento"), accent: mxTier.sampleInsufficient ? "DC2626" : BRAND_HEX, valColor: mxTier.sampleInsufficient ? "DC2626" : BRAND_HEX },
+        { label: "Calificación C_final", value: fmtNum(cFinalVal, isGroup ? 1 : 0), sub: "Máximo " + (guide === "g2" ? "184" : "288") + " pts DOF", accent: TEAL_HEX },
+        { label: "Nivel de Riesgo DOF", value: (res.levelLabel || "-").toUpperCase(), sub: "Vigencia legal: 2 años", accent: res.color || BRAND_HEX, valColor: res.color || BRAND_HEX },
+        { label: "Dominios Alto/M.Alto", value: String(highDomCount) + " / " + (res.domains ? res.domains.length : 0), sub: "Entrevistas PEC: " + pecN + " trab.", accent: highDomCount > 0 ? "DC2626" : TEAL_HEX, valColor: highDomCount > 0 ? "DC2626" : TEAL_HEX }
+      ],
+      scopeNotice: scopeNoticeTxt,
+      scopeColor: (opts.isDemo || isGlobalSuppressed || mxTier.alertMsg) ? "991B1B" : "854D0E",
+      scopeShade: (opts.isDemo || isGlobalSuppressed || mxTier.alertMsg) ? "FEE2E2" : "FEF9C3"
     }));
 
     parts.push(tocPageXml([
-      ["Resumen Ejecutivo e Indicadores Clave", "Síntesis gerencial, cobertura frente a Ecuación 1 y marco jurídico vigente (LFT + Nueva LFPDPPP 2025)."],
-      ["a) Datos del centro de trabajo", "Identificación legal, plantilla N, muestra mínima DOF y entrevistas PEC Cap. 10 Tabla 1."],
-      ["b) y c) Objetivo y Actividades principales", "Alcance normativo del diagnóstico y descripción operativa del centro de trabajo."],
-      ["d) Metodología, Baremos DOF y Perfil Sociodemográfico", "Ecuación 1, inversión de ítems, fiabilidad interna (alfa de Cronbach), baremos oficiales y Guía V."],
-      ["e) Resultados: Categorías, Dominios, Dimensiones y Mapa de Calor", "Distribución 5 niveles, barras 100 % apiladas, 20/25 dimensiones, Heatmap Área x Dominio y Top reactivos."],
-      ["f) Conclusiones Analíticas por Dominio y Área", "Diagnóstico cuantitativo vinculado a puntajes reales, porcentajes críticos y áreas prioritarias."],
-      ["g) Programa de Intervención (8.4/8.5) y Cronograma Gantt 12 Meses", "Matriz por 3 niveles, cronograma mensual Mes 1-12, KPIs, recursos y fecha de re-evaluación."],
-      ["h) Datos del Responsable y Anexos Auditables", "Firmas, Anexo 1 (frecuencias completas de todos los reactivos), Anexo 2 (Acta Numeral 7.8) y Constancia /v/."]
+      ["a) Datos del centro de trabajo y Régimen STPS", "Identificación legal, RFC, Registro Patronal IMSS, plantilla N, Ecuación 1 y PEC Cap. 10."],
+      ["b) y c) Objetivo y Actividades del centro de trabajo", "Alcance normativo DOF y procesos operativos reales del centro evaluado."],
+      ["d) Metodología, Baremos DOF, Fiabilidad y Guía V", "Ecuación 1, inversión DOF, filtros condicionales, Alfa de Cronbach y perfil sociodemográfico."],
+      ["e) Resultados: Categorías, Dominios, Dimensiones y Áreas", "5 niveles DOF, 20/25 dimensiones, Mapa de Calor Área x Dominio (n >= 5) y reactivos críticos."],
+      ["f) Conclusiones Analíticas por Dominio y Área", "Diagnóstico cuantitativo vinculado a puntajes reales y unidades prioritarias."],
+      ["g) Programa de Intervención (8.4 a-f, 8.5) y Gantt 12 Meses", "Matriz inteligente por 3 niveles, presupuesto MXN editable, KPIs y cronograma anual."],
+      ["h) Responsable de la evaluación y Firmas Reglamentarias", "Cédula Profesional SEP, Representante Legal y Comisión de Seguridad e Higiene (NOM-019)."],
+      ["Anexos 1, 2 y 3 (Frecuencias, Acta Num. 7.8 y /v/)", "Reactivos completos (k >= 5), Acta firmable Numeral 7.8 y constancia criptográfica."]
     ]));
 
-    parts.push(h2Xml("Resumen Ejecutivo e Indicadores Clave del Diagnóstico", true));
-    parts.push(kpiCardsXml([
-      { label: "Evaluados / Cobertura", value: evalN + " / " + popN, sub: fmtNum((evalN / Math.max(1, popN)) * 100, 1) + "% · Mín. Ec.1: " + reqSample.n, accent: BRAND_HEX },
-      { label: "Calificación C_final", value: fmtNum(cFinalVal, isGroup ? 1 : 0), sub: "Máximo " + (guide === "g2" ? "184" : "288") + " pts DOF", accent: TEAL_HEX },
-      { label: "Nivel de Riesgo DOF", value: (res.levelLabel || "-").toUpperCase(), sub: "Vigencia legal: 2 años", accent: res.color || BRAND_HEX, valColor: res.color || BRAND_HEX },
-      { label: "Dominios en Alto/M.Alto", value: String(highDomCount) + " / " + (res.domains ? res.domains.length : 0), sub: "Entrevistas PEC: " + pecN + " trab.", accent: highDomCount > 0 ? "DC2626" : TEAL_HEX, valColor: highDomCount > 0 ? "DC2626" : TEAL_HEX }
-    ]));
-    parts.push(pXml("Marco legal y contexto normativo: El presente informe técnico documenta los resultados oficiales de la identificación y análisis de factores de riesgo psicosocial" + (guide === "g3" ? " y evaluación del entorno organizacional" : "") + " en " + cleanVal(org.name, "el centro de trabajo evaluado") + ", en cumplimiento de la Ley Federal del Trabajo (Arts. 132 y 994 fracc. V), el Reglamento Federal de Seguridad y Salud en el Trabajo (RFSST), la Norma Oficial Mexicana NOM-035-STPS-2018 (DOF, 23 de octubre de 2018) y la Nueva Ley Federal de Protección de Datos Personales en Posesión de los Particulares (DOF, 20 de marzo de 2025, bajo tutela de la Secretaría Anticorrupción y Buen Gobierno).", { before: 80, after: 80 }));
-
-    parts.push(h2Xml("a) Datos del centro de trabajo"));
+    parts.push(pXml("Guía Rápida de Evidencias Auditables para Inspección STPS (PEC Cap. 10)", { bold: true, size: 17, color: BRAND_HEX, keepNext: true, before: 140, after: 45 }));
     parts.push(tblXml(
-      ["Campo obligatorio (Numeral 7.7)", "Información registrada"],
+      ["Obligación NOM-035-STPS-2018", "Aplica a", "Evidencia documental exigida por inspector", "Vigencia / Resguardo"],
       [
-        ["Nombre, denominación o razón social", cleanVal(org.name, "Por consignar antes de firma")],
-        ["RFC (opcional en archivo interno)", cleanVal(org.rfc, "Opcional")],
-        ["Domicilio del centro de trabajo", cleanVal(org.address, "Por consignar antes de firma")],
-        ["Actividad económica principal", cleanVal(org.activity, "Por consignar antes de firma")],
-        ["Plantilla total (N) / Muestra Ecuación 1 / Evaluados (n)", popN + " trab. / Mínimo exigido: " + reqSample.n + " / Evaluados: " + evalN + " (" + fmtNum((evalN / Math.max(1, popN)) * 100, 1) + " %)"],
-        ["Entrevistas estimadas en inspección STPS (PEC Cap. 10 Tabla 1)", pecN + " trabajador(es) entrevistables aleatoriamente"]
+        ["Política Guía IV y Buzón confidencial (Num. 5.1, 8.1)", "1+ trabajadores", "Política firmada, carteles/difusión y mecanismo de quejas sin represalias", "Permanente (actualizar cambios)"],
+        ["Identificación de ATS · Guía I (Num. 5.5)", "1+ trabajadores", "Registro confidencial de canalizados en expediente clínico (NOM-004-SSA3)", "Expediente clínico (5 años)"],
+        ["Identificación y Análisis · Guías II / III (Num. 7.1-7.7)", "16-50 (GII) / 51+ (GIII)", "Este Informe Numeral 7.7 firmado + evidencia muestral Ec. 1 (si N > 50)", "2 años obligatorios (Num. 7.9)"],
+        ["Programa de Intervención y Difusión (Num. 7.8, 8.4)", "Centros con Medio/Alto", "Matriz 8.4 con fechas/responsables, listas DC-3 y Acta de Difusión 7.8", "Seguimiento anual + re-eval. 2 años"]
       ],
-      [3800, 5560]
+      [2552, 1650, 3850, 1700],
+      15,
+      { keepTogether: true }
     ));
 
-    parts.push(h2Xml("b) Objetivo"));
-    parts.push(pXml("Objetivo general: Identificar y analizar los factores de riesgo psicosocial" + (guide === "g3" ? " y evaluar el entorno organizacional" : "") + " en el centro de trabajo conforme a la NOM-035-STPS-2018 (DOF, 23 de octubre de 2018), determinando niveles de riesgo por calificación final, categoría, dominio, dimensión y área para fundamentar el Programa de Intervención (Capítulo 8)."));
-    parts.push(pXml("Objetivos específicos: (1) Garantizar el anonimato absoluto y el respeto a la Nueva LFPDPPP 2025 mediante captura 0-PII y supresión estadística por área (n < 5); (2) Clasificar los niveles de riesgo siguiendo exactamente los intervalos [a, b) y reglas de inversión del DOF; y (3) Formular un cronograma de intervención verificable con responsables, indicadores y evidencias auditables para inspección PEC Capítulo 10.", { before: 20, after: 60 }));
+    parts.push(h2Xml("a) Datos del centro de trabajo y Marco Jurídico Aplicable", true));
+    if (mxTier.alertMsg) {
+      parts.push(pXml("ADVERTENCIA DE CUMPLIMIENTO STPS: " + mxTier.alertMsg, { bold: true, size: 16, color: "991B1B", shade: "FEE2E2", before: 20, after: 60 }));
+    }
+    if (isGlobalSuppressed) {
+      parts.push(pXml("PROTECCIÓN LFPDPPP ACTIVA (n = " + evalN + " < 5): Con menos de cinco (5) cuestionarios completados, el sistema bloquea automáticamente frecuencias por reactivo (Anexo 1), desgloses por área, perfiles demográficos y porcentajes individuales para impedir reidentificación (Nueva LFPDPPP, DOF 20 de marzo de 2025). Reúna al menos 5 respuestas para emitir un informe colectivo auditable.", { bold: true, size: 16, color: "991B1B", shade: "FEE2E2", before: 20, after: 60 }));
+    }
+    parts.push(pXml("Marco legal aplicable: Ley Federal del Trabajo (Arts. 132 fracc. XVI-XVII y 994 fracc. V), Reglamento Federal de Seguridad y Salud en el Trabajo (RFSST), Norma Oficial Mexicana NOM-035-STPS-2018 (DOF, 23 de octubre de 2018), NOM-019-STPS-2011 (Comisiones de Seguridad e Higiene) y Nueva Ley Federal de Protección de Datos Personales en Posesión de los Particulares (DOF, 20 de marzo de 2025, Secretaría Anticorrupción y Buen Gobierno).", { size: 17, before: 20, after: 55 }));
 
-    parts.push(h2Xml("c) Principales actividades realizadas en el centro de trabajo"));
-    parts.push(pXml(cleanVal(org.activitiesDesc, "Actividades operativas, administrativas, técnicas, comerciales y de soporte conforme al giro económico declarado por el centro de trabajo.")));
+    parts.push(tblXml(
+      ["Campo obligatorio (Numeral 7.7 inciso a)", "Información registrada"],
+      [
+        ["Nombre, denominación o razón social", cleanVal(org.name, "[POR CONSIGNAR RAZÓN SOCIAL]")],
+        ["RFC / Registro Patronal IMSS", cleanVal(org.rfc, "[POR CONSIGNAR RFC]") + "  |  IMSS: " + cleanVal(org.imssReg, "[OPCIONAL / IMSS]")],
+        ["Domicilio del centro de trabajo físico", cleanVal(org.address, "[POR CONSIGNAR DOMICILIO COMPLETO]")],
+        ["Actividad económica principal", cleanVal(org.activity, "[POR CONSIGNAR GIRO / ACTIVIDAD]")],
+        ["Régimen normativo por plantilla", mxTier.sizeLabel + " — " + mxTier.sampleRuleTxt],
+        ["Plantilla (N) / Evaluados (n) / Mínimo legal", popN + " trab. / " + evalN + " evaluados (" + fmtNum(covPct, 1) + " %) / Mín. legal: " + (mxTier.minRequired || "Exento (1-15)") + (popN > 50 ? (" (Ec. 1 = " + reqSample.n + ")") : "")],
+        ["Entrevistas estimadas en inspección (PEC Cap. 10 Tabla 1)", pecN + " trabajador(es) entrevistables aleatoriamente por el inspector STPS"]
+      ],
+      [3752, 6000],
+      16,
+      { keepTogether: true }
+    ));
 
-    parts.push(h2Xml("d) Método utilizado, Fiabilidad y Perfil Sociodemográfico (Numerales 7.2, 7.4 y 7.5)", true));
+    parts.push(h2Xml("b) Objetivo", false));
+    parts.push(pXml("Identificar y analizar los factores de riesgo psicosocial" + (guide === "g3" ? " y evaluar el entorno organizacional" : "") + " en " + cleanVal(org.name, "el centro de trabajo") + " conforme a la NOM-035-STPS-2018 (Numerales 7.1, 7.2 y 7.7), determinando niveles de riesgo por calificación final, categoría, dominio, dimensión y área (con supresión estadística k < 5 bajo Nueva LFPDPPP 2025) para fundamentar el Programa de Intervención (Numerales 8.4 y 8.5).", { before: 20, after: 55 }));
+
+    parts.push(h2Xml("c) Principales actividades realizadas en el centro de trabajo", false));
+    parts.push(pXml(cleanVal(org.activitiesDesc, "[POR CONSIGNAR: Describir las principales actividades productivas, operativas, administrativas, comerciales y de servicio que desempeña el personal en este centro de trabajo físico]."), { before: 20, after: 55 }));
+
+    parts.push(h2Xml("d) Método utilizado, Fiabilidad y Perfil Sociodemográfico Guía V (Numerales 7.2, 7.4 y 7.5)", false));
     var sampleTxt = guide === "g3"
-      ? "Se aplicó la Guía de Referencia III (72 reactivos, 5 categorías, 10 dominios y 25 dimensiones) con verificación muestral mediante Ecuación 1 (numeral 7.2: n = (0.9604 * N) / ((N - 1) * 0.0025 + 0.9604) -> N = " + popN + ", muestra mínima = " + reqSample.n + ", 95 % confianza y 5 % margen de error)."
-      : "Se aplicó de forma censal la Guía de Referencia II (46 reactivos, 4 categorías, 8 dominios y 20 dimensiones) conforme al numeral 7.1 inciso a).";
-    parts.push(pXml(sampleTxt + " El motor determinista aplica la inversión exacta del DOF, asigna 0 puntos a los filtros condicionales de clientes y jefatura cuando la respuesta es 'No', audita patrones de respuesta uniforme (LongString / IRV) y protege la identidad laboral mediante supresión primaria y secundaria anti-sustracción (n < 5)."));
+      ? "Se aplicó la Guía de Referencia III (72 reactivos, 5 categorías, 10 dominios y 25 dimensiones) con verificación muestral mediante Ecuación 1 (Numeral 7.2: n = (0,9604 * N) / ((N - 1) * 0,0025 + 0,9604) -> N = " + popN + ", muestra mínima = " + reqSample.n + ", 95 % confianza y 5 % error)."
+      : "Se aplicó la Guía de Referencia II (46 reactivos, 4 categorías, 8 dominios y 20 dimensiones) conforme al Numeral 7.1 inciso a).";
+    parts.push(pXml(sampleTxt + " El motor determinista aplica la escala oficial 0-4 (mayor puntaje = mayor riesgo), la inversión exacta del DOF, asigna 0 puntos a los bloques condicionales de atención a clientes (" + (guide === "g2" ? "ítems 41-43" : "ítems 65-68") + ") y jefatura (" + (guide === "g2" ? "ítems 44-46" : "ítems 69-72") + ") cuando el filtro previo es 'No', audita patrones uniformes (LongString / IRV) y protege la confidencialidad mediante supresión primaria y secundaria anti-sustracción (n < 5).", { before: 20, after: 45 }));
 
-    if (isGroup && (res.flaggedCount != null || res.reliability)) {
-      var relTxt = res.reliability ? ("Fiabilidad interna de la muestra (alfa de Cronbach sobre " + res.reliability.coreItems + " ítems nucleares): alpha = " + fmtNum(res.reliability.cronbachAlpha, 3) + (res.reliability.cronbachAlpha >= 0.8 ? " (consistencia interna alta)." : (res.reliability.cronbachAlpha >= 0.7 ? " (consistencia interna aceptable)." : " (revisar heterogeneidad de subgrupos)."))) : "Fiabilidad muestral disponible con n >= 10.";
-      parts.push(pXml("Control de calidad y fiabilidad psicométrica: " + (res.n - (res.flaggedCount || 0)) + " protocolos sin alertas de uniformidad; " + (res.flaggedCount || 0) + " marcado(s) para revisión técnica. " + relTxt, { size: 17, color: "334155", shade: "F8FAFC", before: 40, after: 80 }));
+    if (isGroup) {
+      var relTxt = (!isGlobalSuppressed && res.reliability)
+        ? ("Fiabilidad interna de la muestra (Alfa de Cronbach sobre " + res.reliability.coreItems + " ítems nucleares): alpha = " + fmtNum(res.reliability.cronbachAlpha, 3) + (res.reliability.cronbachAlpha >= 0.8 ? " (consistencia interna alta)." : (res.reliability.cronbachAlpha >= 0.7 ? " (consistencia interna aceptable)." : " (revisar heterogeneidad entre áreas).")))
+        : ("Nota metodológica sobre fiabilidad (Alfa de Cronbach): requiere n >= 10 cuestionarios completos para estimación estable (muestra actual n = " + evalN + ").");
+      parts.push(pXml("Control de calidad y fiabilidad psicométrica: " + (res.n - (res.flaggedCount || 0)) + " protocolos consistentes; " + (res.flaggedCount || 0) + " marcado(s) para revisión técnica. " + relTxt, { size: 16, color: "334155", shade: "F8FAFC", before: 24, after: 55 }));
     }
 
-    // Official DOF Reference Cutoffs Table
     var specRef = root.BivecNOM035 && (guide === "g2" ? root.BivecNOM035.G2_SPEC : root.BivecNOM035.G3_SPEC);
     if (specRef) {
-      parts.push(pXml("Baremos oficiales de referencia DOF aplicados (intervalos semiabiertos [a, b))", { bold: true, size: 18, keepNext: true, before: 60, after: 30 }));
+      parts.push(pXml("Baremos oficiales de referencia DOF aplicados (intervalos semiabiertos [a, b))", { bold: true, size: 17, keepNext: true, before: 45, after: 28 }));
       var fc = specRef.finalCuts;
       parts.push(tblXml(
         ["Escala / Dominio DOF", "Nulo", "Bajo", "Medio", "Alto", "Muy alto"],
@@ -1544,26 +1736,31 @@
             return [dm.name, "< " + dm.cuts[0], dm.cuts[0] + " a " + (dm.cuts[1] - 1), dm.cuts[1] + " a " + (dm.cuts[2] - 1), dm.cuts[2] + " a " + (dm.cuts[3] - 1), ">= " + dm.cuts[3]];
           })
         ),
-        [3760, 1020, 1140, 1140, 1140, 1160],
-        15
+        [3952, 1080, 1180, 1180, 1180, 1180],
+        14,
+        { keepTogether: true, compact: true }
       ));
     }
 
-    if (isGroup && res.sociodemSummary) {
+    if (isGroup && !isGlobalSuppressed && res.sociodemSummary) {
       appendSociodemBlock(parts, res.sociodemSummary, "Promedio C_final");
+    } else if (isGroup) {
+      parts.push(pXml("Perfil sociodemográfico y ocupacional (Guía de Referencia V): " + (isGlobalSuppressed ? ("Suprimido automáticamente por protección LFPDPPP (muestra global n = " + evalN + " < 5).") : "No se capturaron variables sociodemográficas opcionales con frecuencia >= 5 en esta aplicación; los campos Guía V (sexo, edad, estado civil, estudios, puesto, contratación, jornada, rotación y antigüedad) se integran automáticamente cuando los participantes los completan."), { size: 15, italic: true, color: "475569", shade: "F8FAFC", before: 45, after: 55 }));
     }
 
-    parts.push(h2Xml("e) Resultados obtenidos (Categorías, Dominios, Dimensiones y Áreas)", true));
-    parts.push(pXml("Calificación final del cuestionario (C_final): " + fmtNum(cFinalVal, isGroup ? 2 : 0) + " puntos · Nivel de riesgo: " + (res.levelLabel || "").toUpperCase(), { bold: true, size: 22, color: BRAND_HEX, shade: "F8FAFC", before: 40, after: 80 }));
+    parts.push(h2Xml("e) Resultados obtenidos (Categorías, Dominios, Dimensiones y Áreas)", false));
+    var cFinalBanner = "Calificación final del centro (C_final): " + fmtNum(cFinalVal, isGroup ? 2 : 0) + " / " + (guide === "g2" ? "184" : "288") + " puntos · Nivel DOF: " + (res.levelLabel || "").toUpperCase()
+      + (isGlobalSuppressed ? " (distribución porcentual individual suprimida por LFPDPPP n < 5)" : "");
+    parts.push(pXml(cFinalBanner, { bold: true, size: 19, color: BRAND_HEX, shade: "F8FAFC", before: 24, after: 60 }));
 
     var extCharts = opts.charts || {};
     var nomSpecs = buildNom035ChartSpecs(res);
-    if (isGroup && res.distribution) {
-      var distPng = extCharts.dist || (nomSpecs.dist ? renderStackedBarPng(nomSpecs.dist.title, nomSpecs.dist.segments) : null);
+    if (isGroup && !isGlobalSuppressed && res.distribution && nomSpecs.dist) {
+      var distPng = extCharts.dist || renderStackedBarPng(nomSpecs.dist.title, nomSpecs.dist.segments);
       if (distPng) {
         media.push({ relId: "rId11", relTarget: "media/chart_nom035_dist.png", bytes: distPng.bytes });
         parts.push(imgXml("rId11", CHART_CX_EMU, Math.round(CHART_CX_EMU * (distPng.h / distPng.w)), "Distribución 5 niveles NOM-035", 2, true));
-        parts.push(captionXml("Figura 1. Distribución porcentual del personal por nivel de riesgo global (NOM-035 · 5 niveles DOF)."));
+        parts.push(captionXml("Figura 1. Distribución porcentual del personal por nivel de riesgo global (NOM-035 · 5 niveles DOF · n = " + evalN + ")."));
       }
     }
 
@@ -1575,47 +1772,51 @@
         parts.push(captionXml("Figura 2. Perfil priorizado por dominios NOM-035-STPS-2018 (ordenados de mayor a menor riesgo)."));
       }
 
-      if (isGroup && res.n >= 10 && nomSpecs.stacked) {
+      if (isGroup && !isGlobalSuppressed && evalN >= 10 && nomSpecs.stacked) {
         var stkPng = extCharts.stacked || render100PctStackedPng(nomSpecs.stacked.title, nomSpecs.stacked.rows, nomSpecs.stacked.legend);
         if (stkPng) {
           media.push({ relId: "rId12", relTarget: "media/chart_nom035_stacked.png", bytes: stkPng.bytes });
           parts.push(imgXml("rId12", CHART_CX_EMU, Math.round(CHART_CX_EMU * (stkPng.h / stkPng.w)), "Distribución 100% por dominio NOM-035", 3, true));
-          parts.push(captionXml("Figura 3. Composición porcentual al 100 % por dominio (Nulo, Bajo, Medio, Alto y Muy alto)."));
+          parts.push(captionXml("Figura 3. Composición porcentual al 100 % por dominio (Nulo, Bajo, Medio, Alto y Muy alto · n = " + evalN + ")."));
         }
       }
     }
 
+    var showPctMx = isGroup && !isGlobalSuppressed;
     if (res.categories && res.categories.length) {
-      parts.push(pXml("e.1) Resultados por Categoría", { bold: true, size: 19, keepNext: true, before: 80, after: 40 }));
+      parts.push(pXml("e.1) Resultados por Categoría Oficial DOF", { bold: true, size: 17, keepNext: true, before: 65, after: 28 }));
       parts.push(tblXml(
-        isGroup ? ["Categoría NOM-035", "Promedio", "Nivel de riesgo", "% Alto / Muy alto"] : ["Categoría NOM-035", "Puntaje", "Nivel de riesgo"],
+        showPctMx ? ["Categoría NOM-035", "Promedio", "Nivel de riesgo", "% Alto / Muy alto"] : ["Categoría NOM-035", isGroup ? "Promedio" : "Puntaje", "Nivel de riesgo"],
         res.categories.map(function (c) {
           var stC = Object.assign({ t: c.levelLabel, align: "center" }, levelCellStyle(c.levelLabel));
-          return isGroup
+          return showPctMx
             ? [c.name, { t: fmtNum(c.mean, 2), align: "right" }, stC, { t: fmtNum(c.highRiskPct, 1) + " %", align: "right" }]
-            : [c.name, { t: String(c.score), align: "right" }, stC];
+            : [c.name, { t: isGroup ? fmtNum(c.mean, 2) : String(c.score), align: "right" }, stC];
         }),
-        isGroup ? [4100, 1400, 2160, 1700] : [5000, 1760, 2600]
+        showPctMx ? [4352, 1450, 2200, 1750] : [5352, 1750, 2650],
+        16,
+        { keepTogether: true }
       ));
     }
 
     if (res.domains && res.domains.length) {
-      parts.push(pXml("e.2) Resultados por Dominio", { bold: true, size: 19, keepNext: true, before: 120, after: 40 }));
+      parts.push(pXml("e.2) Resultados por Dominio Oficial DOF", { bold: true, size: 17, keepNext: true, before: 85, after: 28 }));
       parts.push(tblXml(
-        isGroup ? ["Dominio NOM-035", "Promedio", "Nivel de riesgo", "% Alto / Muy alto"] : ["Dominio NOM-035", "Puntaje", "Nivel de riesgo"],
+        showPctMx ? ["Dominio NOM-035", "Promedio", "Nivel de riesgo", "% Alto / Muy alto"] : ["Dominio NOM-035", isGroup ? "Promedio" : "Puntaje", "Nivel de riesgo"],
         res.domains.map(function (d) {
           var stD = Object.assign({ t: d.levelLabel, align: "center" }, levelCellStyle(d.levelLabel));
-          return isGroup
+          return showPctMx
             ? [d.name, { t: fmtNum(d.mean, 2), align: "right" }, stD, { t: fmtNum(d.highRiskPct, 1) + " %", align: "right" }]
-            : [d.name, { t: String(d.score), align: "right" }, stD];
+            : [d.name, { t: isGroup ? fmtNum(d.mean, 2) : String(d.score), align: "right" }, stD];
         }),
-        isGroup ? [4100, 1400, 2160, 1700] : [5000, 1760, 2600]
+        showPctMx ? [4352, 1450, 2200, 1750] : [5352, 1750, 2650],
+        16,
+        { keepTogether: true }
       ));
     }
 
-    // e.3) Official 20/25 Dimensions Breakdown
     if (res.dimensions && res.dimensions.length) {
-      parts.push(pXml("e.3) Desglose Analítico por las " + res.dimensions.length + " Dimensiones Oficiales DOF", { bold: true, size: 19, keepNext: true, before: 120, after: 40 }));
+      parts.push(pXml("e.3) Desglose Analítico por las " + res.dimensions.length + " Dimensiones Oficiales DOF", { bold: true, size: 17, keepNext: true, before: 85, after: 28 }));
       parts.push(tblXml(
         ["Dimensión oficial DOF", "Dominio", isGroup ? "Media / Máx." : "Pts / Máx.", "% Tensión"],
         res.dimensions.slice().sort(function (a, b) { return b.riskPct - a.riskPct; }).map(function (dm) {
@@ -1627,21 +1828,23 @@
             stM
           ];
         }),
-        [3600, 2860, 1500, 1400],
-        15
+        [3752, 3000, 1550, 1450],
+        14,
+        { compact: true }
       ));
     }
 
-    // e.4) Area Breakdown + Heatmap Area x Domain
-    if (isGroup && res.areas && res.areas.length) {
-      parts.push(pXml("e.4) Desglose por Área y Mapa de Calor Área x Dominio (confidencialidad n >= 5 + anti-sustracción)", { bold: true, size: 19, keepNext: true, pageBreak: true, before: 40, after: 50 }));
+    if (isGroup && !isGlobalSuppressed && res.areas && res.areas.length) {
+      parts.push(pXml("e.4) Desglose por Área y Mapa de Calor Área x Dominio (confidencialidad n >= 5 + anti-sustracción)", { bold: true, size: 17, keepNext: true, before: 85, after: 32 }));
       parts.push(tblXml(
         ["Área / Departamento", "n", "Promedio C_final", "Nivel", "% Alto / Muy alto"],
         res.areas.map(function (a) {
           if (a.suppressed) return { _suppressedRow: true, name: a.area, maskText: a.note || "Protegido por confidencialidad (n < 5)" };
           return [a.area, { t: String(a.n), align: "right" }, { t: fmtNum(a.mean, 2), align: "right" }, Object.assign({ t: a.levelLabel, align: "center" }, levelCellStyle(a.levelLabel)), { t: fmtNum(a.highRiskPct, 1) + " %", align: "right" }];
         }),
-        [3000, 900, 1760, 1900, 1800]
+        [3252, 900, 1800, 1950, 1850],
+        16,
+        { keepTogether: true }
       ));
 
       if (res.areaDomainMatrix && res.areaDomainMatrix.length) {
@@ -1668,10 +1871,15 @@
           ));
         }
       }
+    } else if (isGlobalSuppressed) {
+      parts.push(pXml("e.4) Desglose por Área y Mapa de Calor (Suprimido por LFPDPPP · n = " + evalN + " < 5): Ningún área cumple el umbral mínimo de 5 participantes requerido para publicar resultados desagregados sin riesgo de reidentificación.", { size: 15, color: "854D0E", shade: "FEF9C3", before: 55, after: 55 }));
     }
 
-    if (res.topItems && res.topItems.length) {
-      parts.push(pXml("e.5) Focos operativos: Top 8 reactivos de mayor tensión (agregado 0-PII)", { bold: true, size: 19, keepNext: true, before: 120, after: 40 }));
+    if (isGlobalSuppressed) {
+      parts.push(pXml("e.5) Reactivos de mayor tensión (Suprimido por LFPDPPP · n = " + evalN + " < 5): Con menos de 5 participantes se suprimen los reactivos críticos individuales para proteger la confidencialidad.", { size: 15, color: "854D0E", shade: "FEF9C3", before: 45, after: 55 }));
+    } else if (res.topItems && res.topItems.length) {
+      var kTopMx = res.topItems.length;
+      parts.push(pXml("e.5) Focos operativos: Top " + kTopMx + " reactivo" + (kTopMx === 1 ? "" : "s") + " de mayor tensión (agregado 0-PII)", { bold: true, size: 17, keepNext: true, before: 75, after: 28 }));
       parts.push(tblXml(
         isGroup ? ["#", "Reactivo oficial DOF", "Dominio", "Media", "% Alto"] : ["#", "Reactivo oficial DOF", "Dominio", "Puntaje"],
         res.topItems.map(function (it) {
@@ -1679,88 +1887,136 @@
             ? [String(it.n), it.text, it.domain, { t: fmtNum(it.meanPts, 2), align: "right" }, { t: fmtNum(it.unfavPct, 1) + " %", align: "right", bold: true }]
             : [String(it.n), it.text, it.domain, { t: String(it.points) + " / 4", align: "right", bold: true }];
         }),
-        isGroup ? [600, 4460, 1900, 1200, 1200] : [600, 5060, 2400, 1300],
-        16
+        isGroup ? [580, 4712, 2060, 1200, 1200] : [580, 5312, 2560, 1300],
+        15,
+        { keepTogether: true }
       ));
     }
 
-    // f) Dynamic Analytical Conclusions (tied to real scores, areas & top dimensions!)
-    parts.push(h2Xml("f) Conclusiones Analíticas y Diagnóstico Técnico por Dominio", true));
+    parts.push(h2Xml("f) Conclusiones Analíticas y Diagnóstico Técnico por Dominio", false));
     var critDoms = (res.domains || []).filter(function (d) { return d.level === "alto" || d.level === "muy_alto" || d.level === "medio"; });
-    var topAreaRisk = (isGroup && res.areaDomainMatrix && res.areaDomainMatrix.length)
+    var topAreaRisk = (!isGlobalSuppressed && isGroup && res.areaDomainMatrix && res.areaDomainMatrix.length)
       ? res.areaDomainMatrix.slice().sort(function (a, b) { return b.mean - a.mean; })[0]
       : null;
     if (critDoms.length) {
-      parts.push(pXml("Síntesis diagnóstica: Con una calificación global C_final de " + fmtNum(cFinalVal, isGroup ? 2 : 0) + " puntos (nivel " + (res.levelLabel || "").toUpperCase() + "), se identifican " + critDoms.length + " dominio(s) en nivel Medio, Alto o Muy alto que activan medidas obligatorias del Capítulo 8." + (topAreaRisk ? (" El área con mayor tensión agregada es " + topAreaRisk.area + " (n = " + topAreaRisk.n + ", media C_final = " + fmtNum(topAreaRisk.mean, 1) + ", nivel " + topAreaRisk.levelLabel + ").") : "") + " Nota normativa: la STPS no multa por obtener riesgo alto; la obligación exigible en inspección PEC Cap. 10 es documentar y ejecutar el Programa de Intervención (Numerales 8.4 y 8.5).", { before: 40, after: 80 }));
+      parts.push(pXml("Síntesis diagnóstica: Con una calificación global C_final de " + fmtNum(cFinalVal, isGroup ? 2 : 0) + " puntos (nivel " + (res.levelLabel || "").toUpperCase() + "), se identifican " + critDoms.length + " dominio(s) en nivel Medio, Alto o Muy alto que activan medidas obligatorias del Capítulo 8." + (topAreaRisk ? (" El área con mayor tensión agregada es " + topAreaRisk.area + " (n = " + topAreaRisk.n + ", media C_final = " + fmtNum(topAreaRisk.mean, 1) + ", nivel " + topAreaRisk.levelLabel + ").") : "") + " Nota normativa: la STPS no sanciona por obtener riesgo alto; la obligación auditable en inspección PEC Cap. 10 es documentar y ejecutar el Programa de Intervención (Numerales 8.4 y 8.5).", { before: 24, after: 55 }));
       critDoms.forEach(function (d) {
         var pb = NOM035_DOMAIN_PLAYBOOK[d.name];
-        var metricStr = isGroup ? ("media = " + fmtNum(d.mean, 2) + " pts; " + fmtNum(d.highRiskPct, 1) + " % del personal en Alto/Muy alto") : ("puntaje = " + d.score + "/" + d.max);
-        parts.push(pXml("• " + d.name + " [" + d.levelLabel + " · " + metricStr + "]: " + (pb ? pb.interp : "Requiere seguimiento organizacional y revisión de procesos."), { size: 18, color: "1E293B", before: 20, after: 45 }));
+        var metricStr = showPctMx ? ("media = " + fmtNum(d.mean, 2) + " pts; " + fmtNum(d.highRiskPct, 1) + " % del personal en Alto/Muy alto") : (isGroup ? ("media = " + fmtNum(d.mean, 2) + " pts") : ("puntaje = " + d.score + "/" + d.max));
+        parts.push(pXml("• " + d.name + " [" + d.levelLabel + " · " + metricStr + "]: " + (pb ? pb.interp : "Requiere seguimiento organizacional y revisión de procesos."), { size: 17, color: "1E293B", before: 16, after: 36 }));
       });
     } else {
-      parts.push(pXml("Todos los dominios evaluados se ubicaron en nivel Nulo o Bajo (C_final = " + fmtNum(cFinalVal, isGroup ? 2 : 0) + "). Se recomienda sostener la difusión periódica de la Política de Prevención (Guía IV), la operación confidencial del Buzón de Quejas y conservar este expediente a disposición de los trabajadores por 2 años (Numerales 7.8 y 7.9)."));
+      parts.push(pXml("Todos los dominios evaluados se ubicaron en nivel Nulo o Bajo (C_final = " + fmtNum(cFinalVal, isGroup ? 2 : 0) + "). Se recomienda sostener la difusión periódica de la Política de Prevención (Guía IV), la operación confidencial del Buzón de Quejas y conservar este expediente a disposición de los trabajadores por 2 años (Numerales 7.8 y 7.9).", { before: 24, after: 55 }));
     }
 
-    // g) Intervention Program (8.4 a-f, 8.5) + Monthly Gantt Schedule (Mes 1 to Mes 12)
-    parts.push(h2Xml("g) Programa de Intervención (Numerales 8.4 y 8.5) y Cronograma Gantt 12 Meses", true));
-    parts.push(pXml("Criterio oficial DOF (Tablas 4 y 7) para nivel " + (res.levelLabel || "") + ": " + (res.action || ""), { bold: true, size: 18, shade: "F8FAFC", before: 30, after: 80 }));
+    // Helper: identify real highest-risk areas per domain for Numeral 8.4 inciso a)
+    function topAreasForDomain(domName) {
+      if (isGlobalSuppressed || !isGroup || !res.areaDomainMatrix || !res.areaDomainMatrix.length) return "";
+      var matched = [];
+      res.areaDomainMatrix.forEach(function (row) {
+        var cell = (row.domains || []).find(function (dc) { return dc.name === domName; });
+        if (cell && (cell.level === "alto" || cell.level === "muy_alto" || cell.level === "medio")) {
+          matched.push({ area: row.area, mean: cell.mean, lbl: cell.levelLabel });
+        }
+      });
+      matched.sort(function (a, b) { return b.mean - a.mean; });
+      if (!matched.length) return topAreaRisk ? ("Foco: " + topAreaRisk.area) : "Todo el centro";
+      return "Áreas: " + matched.slice(0, 2).map(function (m) { return m.area + " (" + m.lbl + ")"; }).join(", ");
+    }
+
+    parts.push(h2Xml("g) Programa de Intervención (Numerales 8.4 incisos a-f y 8.5) y Cronograma Gantt", false));
+    parts.push(pXml("Criterio oficial DOF (Tablas 4 y 7) para nivel " + (res.levelLabel || "") + ": " + (res.action || "") + " (Incluye los 6 elementos exigidos por el Numeral 8.4: a) áreas/trabajadores sujetos, b) tipo de acciones 1er/2do/3er nivel, c) fechas de ejecución, d) control de avances, e) evaluación posterior y f) responsable).", { bold: true, size: 16, shade: "F8FAFC", before: 20, after: 55 }));
+
+    var itemActionMx = mapNom035FailingItemsToActions(res, isGroup, isGlobalSuppressed);
+    var coveredMxDom = {};
+    var planRowsMx = itemActionMx.map(function (m) {
+      var cl = m.cluster;
+      coveredMxDom[cl.domain] = true;
+      return [
+        cl.eje + "\n(Ítems: " + m.hitNums.join(", ") + ")\n" + topAreasForDomain(cl.domain),
+        cl.level,
+        cl.action,
+        "KPI (8.4 d): " + cl.kpi + "\nEvid.: " + cl.evid + "\nRe-eval. (8.4 e): Mes 11-12",
+        cleanVal(org.evaluator, "RH / CSH") + "\nPlazo (8.4 c): Mes 1-6\nPresup.: " + cl.budgetMxn
+      ];
+    });
+
     var actionDoms = critDoms.length ? critDoms : (res.domains || []).slice(0, 3);
+    actionDoms.forEach(function (d) {
+      if (coveredMxDom[d.name]) return;
+      var pb = NOM035_DOMAIN_PLAYBOOK[d.name] || {};
+      var isMA = d.level === "muy_alto", isA = d.level === "alto";
+      var lvl85 = isMA ? "3er Nivel + 2do + 1ro" : (isA ? "2do Nivel + 1ro" : "1er Nivel");
+      var actTxt = isMA
+        ? ("1ro: " + (pb.n1 || "") + "\n2do: " + (pb.n2 || "") + "\n3ro: " + (pb.n3 || ""))
+        : (isA ? ("1ro: " + (pb.n1 || "") + "\n2do: " + (pb.n2 || "")) : (pb.n1 || "Mantener prácticas preventivas y difusión."));
+      planRowsMx.push([
+        d.name + " (" + d.levelLabel + ")\n" + topAreasForDomain(d.name),
+        lvl85,
+        actTxt,
+        "KPI (8.4 d): " + (pb.kpi || "Avance >= 90 %") + "\nEvid.: " + (pb.evid || "Listas, minutas y re-evaluación.") + "\nRe-eval. (8.4 e): Mes 11-12",
+        cleanVal(org.evaluator, "RH / SST") + "\nPlazo (8.4 c): " + ((isMA || isA) ? "Mes 1-6" : "Mes 3-9") + "\nPresup.: $3.500 - $15.000 MXN [EDITAR]"
+      ]);
+    });
+    planRowsMx.push([
+      { t: "PRESUPUESTO ANUAL CONSOLIDADO (MXN)", bold: true, fill: "F1F5F9" },
+      { t: "Consolidado", bold: true, fill: "F1F5F9", align: "center" },
+      { t: "Aprobar partidas de capacitación (DC-3), difusión y acciones correctivas antes de auditoría STPS.", italic: true, fill: "F1F5F9" },
+      { t: "Evid.: Presupuesto aprobado por Dirección", fill: "F1F5F9" },
+      { t: cleanVal(org.budgetMxn, "[POR CONSIGNAR $ MXN]"), bold: true, fill: "F1F5F9", align: "center" }
+    ]);
     parts.push(tblXml(
-      ["Dominio / Área sujeta (8.4 a)", "Nivel 8.5", "Acciones concretas (8.4 b)", "Indicador KPI y Evidencia PEC (8.4 d)", "Resp. / Recursos"],
-      actionDoms.map(function (d) {
-        var pb = NOM035_DOMAIN_PLAYBOOK[d.name] || {};
-        var isMA = d.level === "muy_alto", isA = d.level === "alto";
-        var lvl85 = isMA ? "3er Nivel + 2do + 1ro" : (isA ? "2do Nivel + 1ro" : "1er Nivel");
-        var actTxt = isMA
-          ? ("1ro: " + (pb.n1 || "") + "\n2do: " + (pb.n2 || "") + "\n3ro: " + (pb.n3 || ""))
-          : (isA ? ("1ro: " + (pb.n1 || "") + "\n2do: " + (pb.n2 || "")) : (pb.n1 || "Mantener prácticas preventivas y difusión."));
-        return [
-          d.name + " (" + d.levelLabel + ")" + (topAreaRisk ? ("\nFoco: " + topAreaRisk.area) : ""),
-          lvl85,
-          actTxt,
-          "KPI: " + (pb.kpi || "Avance >= 90 %") + "\nEvid.: " + (pb.evid || "Listas, minutas y re-evaluación."),
-          cleanVal(org.evaluator, "RH / SST") + "\nPresup.: Interno"
-        ];
-      }),
-      [1660, 1100, 3300, 2100, 1200],
-      15
+      ["Dominio y Áreas (8.4 a)", "Nivel 8.5", "Acciones concretas (8.4 b)", "Control de avances (8.4 d) y Re-eval. (8.4 e)", "Responsable (8.4 f), Plazo (8.4 c) y Presup."],
+      planRowsMx,
+      [1852, 1080, 3220, 2000, 1600],
+      14
     ));
 
-    parts.push(pXml("Cronograma Mensual de Ejecución y Evaluación Posterior (Numeral 8.4 incisos c y e · Mes 1 a Mes 12)", { bold: true, size: 18, keepNext: true, before: 120, after: 40 }));
+    parts.push(pXml("Cronograma Mensual de Ejecución y Evaluación Posterior (Numeral 8.4 incisos c y e · Mes 1 a Mes 12)", { bold: true, size: 17, keepNext: true, before: 75, after: 28 }));
     var ganttHdr = ["Actividad / Fase", "M1","M2","M3","M4","M5","M6","M7","M8","M9","M10","M11","M12"];
-    var ganttW = [3960,450,450,450,450,450,450,450,450,450,450,450,450];
-    function mkGanttRow(name, activeMonths, fillHex) {
-      var cells = [name];
+    var ganttW = [4112,470,470,470,470,470,470,470,470,470,470,470,470];
+    function mkGanttRow(num, name, activeMonths, fillHex) {
+      var cells = [num + ". " + name];
       for (var m = 1; m <= 12; m++) {
         cells.push(activeMonths.indexOf(m) >= 0 ? { t: "X", fill: fillHex || "CCFBF1", color: "0F766E", bold: true, align: "center", sz: 14 } : { t: "", align: "center", sz: 14 });
       }
       return cells;
     }
+    var gIdxMx = 1;
     var ganttRows = [
-      mkGanttRow("1. Difusión de Resultados (Num. 7.8) y Política Guía IV", [1, 2, 7], "E0F2FE"),
-      mkGanttRow("2. Operación y auditoría confidencial del Buzón de Quejas", [1,2,3,4,5,6,7,8,9,10,11,12], "DCFCE7")
-    ].concat(actionDoms.slice(0, 5).map(function (d, idx) {
+      mkGanttRow(gIdxMx++, "Difusión de Resultados (Num. 7.8) y Política Guía IV", [1, 2, 7], "E0F2FE"),
+      mkGanttRow(gIdxMx++, "Operación y auditoría confidencial del Buzón de Quejas", [1,2,3,4,5,6,7,8,9,10,11,12], "DCFCE7")
+    ].concat(actionDoms.slice(0, 5).map(function (d) {
       var isUrg = d.level === "muy_alto" || d.level === "alto";
       var months = isUrg ? [1,2,3,4,5,6] : [3,4,5,6,7,8,9];
-      return mkGanttRow((idx + 3) + ". Intervención: " + d.name, months, isUrg ? "FFEDD5" : "FEF9C3");
+      return mkGanttRow(gIdxMx++, "Intervención: " + d.name, months, isUrg ? "FFEDD5" : "FEF9C3");
     })).concat([
-      mkGanttRow("Pulso de seguimiento / control de avances (8.4 d)", [6, 9], "E0F2FE"),
-      mkGanttRow("Evaluación posterior de eficacia (Numeral 8.4 e)", [11, 12], "DBEAFE")
+      mkGanttRow(gIdxMx++, "Pulso de seguimiento / control de avances (Numeral 8.4 d)", [6, 9], "E0F2FE"),
+      mkGanttRow(gIdxMx++, "Evaluación posterior de eficacia (Numeral 8.4 e)", [11, 12], "DBEAFE")
     ]);
-    parts.push(tblXml(ganttHdr, ganttRows, ganttW, 14));
+    parts.push(tblXml(ganttHdr, ganttRows, ganttW, 14, { keepTogether: true }));
 
-    parts.push(h2Xml("h) Datos del responsable de la evaluación"));
+    parts.push(h2Xml("h) Datos del responsable de la evaluación y Firmas Reglamentarias", false));
+    parts.push(pXml("Los suscritos avalan la integridad técnica del presente informe (Numeral 7.7 NOM-035-STPS-2018) y se obligan a resguardarlo a disposición de las personas trabajadoras y de la autoridad laboral por un periodo mínimo de dos (2) años (Numerales 7.8 y 7.9).", { size: 16, color: "334155", keepNext: true, before: 18, after: 40 }));
     parts.push(tblXml(
-      ["Nombre completo del responsable", "Cédula profesional / Cargo", "Firma"],
-      [[cleanVal(org.evaluator, "Por consignar"), cleanVal(org.cedula, "Por consignar"), "\n________________________"]],
-      [3400, 3200, 2760]
+      ["Rol reglamentario (NOM-035 / NOM-019)", "Nombre completo, cargo y Cédula Profesional (SEP)", "Firma y sello"],
+      [
+        ["Responsable de la evaluación (Num. 7.7 h)", cleanVal(org.evaluator, "[POR CONSIGNAR NOMBRE]") + "\nCargo: " + cleanVal(org.evaluatorRole, "Responsable técnico / Psicólogo SST") + "\nCédula Profesional SEP: " + cleanVal(org.cedula, "[POR CONSIGNAR CÉDULA SEP]"), { signatureCell: true, sigLabel: "Firma / Cédula SEP" }],
+        ["Patrón / Representante Legal del centro", cleanVal(org.legalRep, "[POR CONSIGNAR REPRESENTANTE LEGAL]") + "\n" + cleanVal(org.name, "[RAZÓN SOCIAL]"), { signatureCell: true, sigLabel: "Firma / Sello Empresa" }],
+        ["Comisión de Seguridad e Higiene (NOM-019)", cleanVal(org.cshRep, "[POR CONSIGNAR COORDINADOR / SECRETARIO CSH]") + "\nValidación de difusión y seguimiento", { signatureCell: true, sigLabel: "Firma CSH" }]
+      ],
+      [3252, 3600, 2900],
+      15,
+      { keepTogether: true, rowHeight: 760 }
     ));
-    parts.push(pXml("Aviso de rigor normativo: La STPS no certifica empresas ni avala software externo en la NOM-035. El cumplimiento se acredita mediante evidencias documentales, registros y entrevistas (PEC Cap. 10; multas por omisión: 250 a 5.000 UMAs 2026 = $29.327,50 a $586.550,00 MXN). Conservar este informe a disposición de los trabajadores por 2 años (Numerales 7.8 y 7.9).", { size: 16, italic: true, color: "475569", before: 100, after: 40 }));
+    parts.push(pXml("Aviso de rigor normativo (México): La STPS no certifica empresas ni avala software externo en la NOM-035. El cumplimiento se acredita mediante evidencias documentales, registros y entrevistas (PEC Cap. 10; multas por omisión: 250 a 5.000 UMAs 2026 = $29.327,50 a $586.550,00 MXN). Conservar este informe por 2 años (Numerales 7.8 y 7.9).", { size: 15, italic: true, color: "475569", before: 65, after: 40 }));
 
-    // Annex 1: Complete Item-by-Item Frequency Table (72 or 46 items!)
-    if (isGroup && res.itemStats && res.itemStats.length) {
-      parts.push(h2Xml("Anexo 1. Tabla Completa de Frecuencias y Medias por Reactivo (" + res.itemStats.length + " ítems DOF)", true));
-      parts.push(pXml("Distribución porcentual agregada (0 PII) de puntos de riesgo DOF (0 = sin riesgo a 4 = máximo riesgo), media, desviación estándar (DE) y porcentaje en tensión alta (3-4 puntos) para los " + res.itemStats.length + " reactivos oficiales.", { size: 16, color: "475569", before: 0, after: 60 }));
+    // Annex 1: Hard Gate LFPDPPP n < 5 OR Complete 46/72 Item Table
+    parts.push(h2Xml("Anexo 1. Tabla Completa de Frecuencias y Medias por Reactivo (" + (guide === "g2" ? 46 : 72) + " ítems DOF)", !isGlobalSuppressed));
+    if (isGlobalSuppressed) {
+      parts.push(pXml("Anexo 1 suprimido por garantía de no reidentificación (n = " + evalN + " < 5 · Nueva LFPDPPP 2025): Con menos de cinco (5) participantes, exhibir medias o frecuencias por reactivo permitiría inferir respuestas individuales. Este anexo se habilita automáticamente cuando el centro alcanza n >= 5 cuestionarios completos.", { size: 16, bold: true, color: "854D0E", shade: "FEF9C3", before: 24, after: 70 }));
+    } else if (isGroup && res.itemStats && res.itemStats.length) {
+      parts.push(pXml("Distribución agregada (0 PII) en puntos de riesgo DOF (0 = sin riesgo a 4 = máximo riesgo), media, desviación estándar (DE) y porcentaje en tensión alta (3-4 puntos) para los " + res.itemStats.length + " reactivos oficiales.", { size: 15, color: "475569", before: 0, after: 45 }));
       parts.push(tblXml(
         ["#", "Reactivo oficial NOM-035", "Dominio", "Media", "DE", "% Alto"],
         res.itemStats.map(function (it) {
@@ -1773,82 +2029,123 @@
             Object.assign({ t: fmtNum(it.unfavPct, 1) + " %", align: "right" }, it.unfavPct >= 40 ? { fill: "FEE2E2", color: "991B1B", bold: true } : {})
           ];
         }),
-        [520, 4440, 1900, 820, 740, 940],
-        14
+        [520, 4712, 1960, 860, 760, 940],
+        14,
+        { compact: true }
       ));
+    } else {
+      parts.push(pXml("Anexo de frecuencias colectivas disponible únicamente en aplicaciones grupales con n >= 5.", { size: 15, italic: true, color: "64748B", before: 20, after: 55 }));
     }
 
-    // Annex 2: Detachable Diffusion Minute (Numeral 7.8)
+    // Annex 2: Physically Signable Diffusion Minute (Numeral 7.8 · rowHeight 680 = 1.2 cm!)
     parts.push(h2Xml("Anexo 2. Acta de Difusión de Resultados a los Trabajadores (Numeral 7.8 · Evidencia PEC)", true));
-    parts.push(pXml("En " + cleanVal(org.address, "el centro de trabajo") + ", siendo la fecha ____________________, el centro de trabajo " + cleanVal(org.name, "[RAZÓN SOCIAL]") + " hace constar que puso a disposición de las personas trabajadoras los resultados globales y por área (n >= 5) de la evaluación NOM-035-STPS-2018 así como las acciones del Programa de Intervención (Numeral 7.8), sin exponer datos individuales."));
+    parts.push(pXml("En " + cleanVal(org.address, "[POR CONSIGNAR DOMICILIO]") + ", a [POR CONSIGNAR FECHA], el centro de trabajo " + cleanVal(org.name, "[RAZÓN SOCIAL]") + " (RFC " + cleanVal(org.rfc, "[POR CONSIGNAR RFC]") + ") hace constar que puso a disposición de las personas trabajadoras los resultados globales y por área" + (isGlobalSuppressed ? " (bajo reserva LFPDPPP n < 5)" : " (n >= 5)") + " de la evaluación NOM-035-STPS-2018 así como las acciones del Programa de Intervención (Numeral 7.8), sin exponer datos ni puntajes individuales.", { size: 16, before: 18, after: 45 }));
+    if (isGlobalSuppressed) {
+      parts.push(pXml("Cláusula especial de confidencialidad (n = " + evalN + " < 5): Por protección de datos personales (Nueva LFPDPPP 2025), esta difusión se limita a tendencias agregadas y acciones preventivas, prohibiéndose inferir respuestas individuales.", { size: 15, bold: true, color: "854D0E", shade: "FEF9C3", before: 12, after: 40 }));
+    }
     parts.push(tblXml(
       ["#", "Nombre completo del trabajador", "Área / Puesto", "Fecha", "Firma de conocimiento"],
-      Array.from({ length: 12 }, function (_, i) { return [String(i + 1), "", "", "", ""]; }),
-      [560, 3400, 2200, 1200, 2000],
-      16
+      Array.from({ length: 10 }, function (_, i) { return [String(i + 1), "", "", "", ""]; }),
+      [560, 3492, 2300, 1250, 2150],
+      15,
+      { keepTogether: true, rowHeight: 680 }
     ));
 
     appendAuditBlock(parts, opts.audit, "mx");
+    parts.push(pXml("Lista de Verificación Documental · Carpeta Física de Inspección STPS (PEC Cap. 10)", { bold: true, size: 17, color: BRAND_HEX, keepNext: true, before: 120, after: 40 }));
+    parts.push(tblXml(
+      ["Estado", "Documento obligatorio en carpeta del centro de trabajo", "Numeral / Norma", "Ubicación / Responsable"],
+      [
+        ["[  ]", "Política de Prevención de Riesgos Psicosociales firmada y difundida (Guía IV)", "Num. 5.1 y 8.1", "RH / Carteleras visibles"],
+        ["[  ]", "Evidencia del Buzón confidencial de quejas y protocolo anti-violencia", "Num. 8.1 b)", "RH / CSH (NOM-019)"],
+        ["[  ]", "Bitácora confidencial de canalizaciones Guía I (ATS) bajo resguardo clínico", "Num. 5.5 / NOM-004", "Servicio Médico / Psicólogo"],
+        ["[  ]", "Informe Numeral 7.7 firmado con Cédula SEP, Rep. Legal y CSH (este documento)", "Num. 7.7 y 7.9", "Carpeta NOM-035 (2 años)"],
+        ["[  ]", "Acta de Difusión firmada (Anexo 2) y constancias DC-3 del Programa 8.4", "Num. 7.8 y 8.4", "RH / Capacitación"]
+      ],
+      [760, 4892, 1850, 2250],
+      15,
+      { keepTogether: true }
+    ));
     return packageDocx(parts, "Informe Maestro NOM-035 Numeral 7.7 - BIVEC Open Lab", media, { _async: !!opts._async });
   }
 
-  // NOM-035 Guía I (ATS) Consolidated Anonymous Group Report (for companies of 200+ workers!)
+  // NOM-035 Guía I (ATS) Consolidated Anonymous Group Report
   function buildNom035Guia1GroupDocx(opts) {
     opts = opts || {};
     var org = opts.org || {};
     var res = opts.result;
     var dateStr = opts.dateStr || todayES();
     var parts = [], media = [];
-    var popN = Number(org.totalWorkers) || res.n || 1;
-    var covPct = Math.min(100, ((res.n || 0) / Math.max(1, popN)) * 100);
+    var evalN = Number(res && res.n) || 0;
+    var popN = Math.max(evalN, Number(org.totalWorkers) || evalN || 1);
+    var isSupG1 = evalN < 5;
+    var covPct = Math.min(100, (evalN / Math.max(1, popN)) * 100);
+    var coverLogo = registerCoverLogo(media, org.logo);
 
-    appendOrgLogo(parts, media, org.logo);
     parts.push(coverPageXml({
       kicker: "MÉXICO · NOM-035-STPS-2018 · RESUMEN EJECUTIVO ANÓNIMO GUÍA I (ATS)",
       docCode: "NOM035-G1-COLECTIVO",
-      classification: "Estadístico Anónimo · 0 PII",
+      classification: isSupG1 ? "Piloto n < 5 · Reserva LFPDPPP" : "Estadístico Anónimo · 0 PII",
       validity: "Vigente para expediente STPS",
       title: "Informe Consolidado Anónimo · Guía de Referencia I (ATS)",
       subtitle: "Cobertura y estadísticas agregadas de exposición a Acontecimientos Traumáticos Severos (Numeral 5.5) sin revelar identidad nominal (Nueva LFPDPPP 2025)",
+      logoRelId: coverLogo ? coverLogo.relId : null,
+      logoCx: coverLogo ? coverLogo.cx : 0,
+      logoCy: coverLogo ? coverLogo.cy : 0,
       rows: [
-        ["Razón social / Centro de trabajo", cleanVal(org.name, "Por consignar")],
-        ["Plantilla total / Evaluados / Cobertura", popN + " trab. / " + (res.n || 0) + " evaluados (" + fmtNum(covPct, 1) + " %)"],
-        ["Expuestos en Sección I", (res.exposedCount || 0) + " personas (" + fmtNum(res.exposedPct || 0, 1) + " %)"],
-        ["Casos que requieren canalización clínica (Num. 5.5)", Object.assign({ t: (res.referralCount || 0) + " personas (" + fmtNum(res.referralPct || 0, 1) + " %)" }, (res.referralCount > 0) ? { fill: "FEE2E2", color: "991B1B", bold: true } : { fill: "DCFCE7", color: "166534", bold: true })],
+        ["Razón social / Centro de trabajo", cleanVal(org.name, "[POR CONSIGNAR RAZÓN SOCIAL]")],
+        ["RFC / Registro Patronal IMSS", cleanVal(org.rfc, "[POR CONSIGNAR RFC]") + " · IMSS: " + cleanVal(org.imssReg, "[OPCIONAL]")],
+        ["Plantilla total / Evaluados / Cobertura", popN + " trab. / " + evalN + " evaluados (" + fmtNum(covPct, 1) + " %)"],
+        ["Expuestos en Sección I", isSupG1 ? "Reservado (n < 5 · LFPDPPP)" : ((res.exposedCount || 0) + " personas (" + fmtNum(res.exposedPct || 0, 1) + " %)")],
+        ["Casos que requieren canalización clínica (Num. 5.5)", isSupG1
+          ? { t: "Consultar únicamente en Bóveda Clínica (n < 5)", fill: "FEF9C3", color: "854D0E", bold: true }
+          : Object.assign({ t: (res.referralCount || 0) + " personas (" + fmtNum(res.referralPct || 0, 1) + " %)" }, (res.referralCount > 0) ? { fill: "FEE2E2", color: "991B1B", bold: true } : { fill: "DCFCE7", color: "166534", bold: true })],
         ["Fecha de emisión", dateStr]
       ],
-      scopeNotice: "ESTE INFORME ES ESTRICTAMENTE ESTADÍSTICO (0 NOMBRES) PARA CARPETA RH/STPS · LOS DICTÁMENES INDIVIDUALES DE CASOS POSITIVOS SE RESGUARDAN EN BÓVEDA CLÍNICA (NOM-004-SSA3-2012)"
+      kpiCards: [
+        { label: "Cobertura Guía I", value: fmtNum(covPct, 1) + " %", sub: evalN + " de " + popN + " trab.", accent: BRAND_HEX },
+        { label: "Expuestos Secc. I", value: isSupG1 ? "n < 5" : String(res.exposedCount || 0), sub: isSupG1 ? "Reserva LFPDPPP" : (fmtNum(res.exposedPct || 0, 1) + " % del total"), accent: "CA8A04" },
+        { label: "Canalización Num. 5.5", value: isSupG1 ? "Bóveda" : String(res.referralCount || 0), sub: isSupG1 ? "Uso médico exclusivo" : (fmtNum(res.referralPct || 0, 1) + " % positivos"), accent: (res.referralCount > 0) ? "DC2626" : TEAL_HEX, valColor: (res.referralCount > 0) ? "DC2626" : TEAL_HEX },
+        { label: "Sin canalización", value: isSupG1 ? "n < 5" : String(evalN - (res.referralCount || 0)), sub: "Seguimiento preventivo", accent: TEAL_HEX }
+      ],
+      scopeNotice: isSupG1
+        ? ("RESERVA LFPDPPP (n = " + evalN + " < 5): Los conteos desagregados se reservan a Bóveda Clínica para evitar reidentificación en grupos pequeños.")
+        : "ESTE INFORME ES ESTRICTAMENTE ESTADÍSTICO (0 NOMBRES) PARA CARPETA RH/STPS · LOS DICTÁMENES INDIVIDUALES DE CASOS POSITIVOS SE RESGUARDAN EN BÓVEDA CLÍNICA (NOM-004-SSA3-2012)",
+      scopeColor: isSupG1 ? "991B1B" : "854D0E",
+      scopeShade: isSupG1 ? "FEE2E2" : "FEF9C3"
     }));
 
     parts.push(h2Xml("1. Indicadores Colectivos de Tamizaje Guía I (ATS)", true));
-    parts.push(kpiCardsXml([
-      { label: "Cobertura Guía I", value: fmtNum(covPct, 1) + " %", sub: (res.n || 0) + " de " + popN + " trab.", accent: BRAND_HEX },
-      { label: "Expuestos Secc. I", value: String(res.exposedCount || 0), sub: fmtNum(res.exposedPct || 0, 1) + " % del total", accent: "CA8A04" },
-      { label: "Canalización Num. 5.5", value: String(res.referralCount || 0), sub: fmtNum(res.referralPct || 0, 1) + " % positivos", accent: (res.referralCount > 0) ? "DC2626" : TEAL_HEX, valColor: (res.referralCount > 0) ? "DC2626" : TEAL_HEX },
-      { label: "Sin canalización", value: String((res.n || 0) - (res.referralCount || 0)), sub: "Seguimiento preventivo", accent: TEAL_HEX }
-    ]));
-    var stT = res.sectionTriggers || { II: 0, III: 0, IV: 0 };
-    parts.push(tblXml(
-      ["Sección oficial DOF", "Umbral clínico", "Trabajadores sobre umbral", "% de evaluados"],
-      [
-        ["Sección I · Evento traumático severo", ">= 1 de 6", String(res.exposedCount || 0), fmtNum(res.exposedPct || 0, 1) + " %"],
-        ["Sección II · Recuerdos persistentes", ">= 1 de 2", String(stT.II || 0), fmtNum(((stT.II || 0) / Math.max(1, res.n)) * 100, 1) + " %"],
-        ["Sección III · Evitación", ">= 3 de 7", String(stT.III || 0), fmtNum(((stT.III || 0) / Math.max(1, res.n)) * 100, 1) + " %"],
-        ["Sección IV · Afectación último mes", ">= 2 de 5 (exacto DOF)", String(stT.IV || 0), fmtNum(((stT.IV || 0) / Math.max(1, res.n)) * 100, 1) + " %"]
-      ],
-      [3400, 2200, 2100, 1660]
-    ));
-
-    if (res.areas && res.areas.length) {
-      parts.push(h2Xml("2. Distribución Anónima por Área (confidencialidad n >= 5)"));
+    if (isSupG1) {
+      parts.push(pXml("Por protección de datos sensibles de salud (Nueva LFPDPPP 2025 / NOM-004-SSA3-2012), los desgloses cuantitativos por sección y por área se suprimen en el reporte estadístico para RH cuando el grupo evaluado tiene n < 5. El médico o psicólogo responsable debe gestionar las canalizaciones individuales exclusivamente desde la Bóveda Clínica.", { size: 16, bold: true, color: "854D0E", shade: "FEF9C3", before: 24, after: 60 }));
+    } else {
+      var stT = res.sectionTriggers || { II: 0, III: 0, IV: 0 };
       parts.push(tblXml(
-        ["Área", "n", "Expuestos Secc. I", "Requieren canalización", "% Canalización"],
-        res.areas.map(function (a) {
-          if (a.suppressed) return { _suppressedRow: true, name: a.area, maskText: a.note || "Protegido (n < 5)" };
-          return [a.area, { t: String(a.n), align: "right" }, { t: String(a.exposedCount), align: "right" }, { t: String(a.referralCount), align: "right", bold: a.referralCount > 0 }, { t: fmtNum(a.referralPct, 1) + " %", align: "right" }];
-        }),
-        [3200, 900, 1760, 1900, 1600]
+        ["Sección oficial DOF", "Umbral clínico", "Trabajadores sobre umbral", "% de evaluados"],
+        [
+          ["Sección I · Evento traumático severo", ">= 1 de 6", String(res.exposedCount || 0), fmtNum(res.exposedPct || 0, 1) + " %"],
+          ["Sección II · Recuerdos persistentes", ">= 1 de 2", String(stT.II || 0), fmtNum(((stT.II || 0) / Math.max(1, evalN)) * 100, 1) + " %"],
+          ["Sección III · Evitación", ">= 3 de 7", String(stT.III || 0), fmtNum(((stT.III || 0) / Math.max(1, evalN)) * 100, 1) + " %"],
+          ["Sección IV · Afectación último mes", ">= 2 de 5 (exacto DOF)", String(stT.IV || 0), fmtNum(((stT.IV || 0) / Math.max(1, evalN)) * 100, 1) + " %"]
+        ],
+        [3652, 2200, 2150, 1750],
+        16,
+        { keepTogether: true }
       ));
+
+      if (res.areas && res.areas.length) {
+        parts.push(h2Xml("2. Distribución Anónima por Área (confidencialidad n >= 5)"));
+        parts.push(tblXml(
+          ["Área", "n", "Expuestos Secc. I", "Requieren canalización", "% Canalización"],
+          res.areas.map(function (a) {
+            if (a.suppressed) return { _suppressedRow: true, name: a.area, maskText: a.note || "Protegido (n < 5)" };
+            return [a.area, { t: String(a.n), align: "right" }, { t: String(a.exposedCount), align: "right" }, { t: String(a.referralCount), align: "right", bold: a.referralCount > 0 }, { t: fmtNum(a.referralPct, 1) + " %", align: "right" }];
+          }),
+          [3352, 900, 1800, 2000, 1700],
+          16,
+          { keepTogether: true }
+        ));
+      }
     }
 
     parts.push(h2Xml("3. Resguardo Legal y Protección de Datos Sensibles (Nueva LFPDPPP 2025)"));
@@ -1857,7 +2154,7 @@
     return packageDocx(parts, "Informe Consolidado Anonimo Guia I ATS NOM-035 - BIVEC", media, { _async: !!opts._async });
   }
 
-  // NOM-035 Guía I (ATS) Confidencial + Auditoría 20 Ítems + Carta de Canalización Clínica (with real <w:br/>!)
+  // NOM-035 Guía I (ATS) Confidencial + Auditoría 20 Ítems + Carta de Canalización Clínica
   function buildNom035Guia1Docx(opts) {
     opts = opts || {};
     var org = opts.org || {};
@@ -1865,9 +2162,9 @@
     var dateStr = opts.dateStr || todayES();
     var parts = [], media = [];
     appendOrgLogo(parts, media, org.logo);
-    parts.push(pXml("CONFIDENCIAL · DATOS SENSIBLES DE SALUD (NUEVA LFPDPPP 2025 / NOM-004-SSA3-2012) · ACCESO CLÍNICO RESTRINGIDO", { bold: true, size: 15, color: "991B1B", shade: "FEE2E2", align: "center", before: 0, after: 80 }));
-    parts.push(pXml("Dictamen Clínico de Tamizaje · Guía de Referencia I (ATS)", { bold: true, serif: true, size: 28, color: BRAND_HEX, before: 20, after: 40 }));
-    parts.push(pXml("NOM-035-STPS-2018 (Numerales 5.5, 5.6 y 8.5) | Centro de trabajo: " + cleanVal(org.name, "Por consignar") + " | Folio: " + cleanVal(org.folio, "IND-ATS") + " | Fecha: " + dateStr, { size: 17, color: "475569", before: 0, after: 100 }));
+    parts.push(pXml("CONFIDENCIAL · DATOS SENSIBLES DE SALUD (NUEVA LFPDPPP 2025 / NOM-004-SSA3-2012) · ACCESO CLÍNICO RESTRINGIDO", { bold: true, size: 15, color: "991B1B", shade: "FEE2E2", align: "center", before: 0, after: 70 }));
+    parts.push(pXml("Dictamen Clínico de Tamizaje · Guía de Referencia I (ATS)", { bold: true, serif: true, size: 28, color: BRAND_HEX, before: 16, after: 36 }));
+    parts.push(pXml("NOM-035-STPS-2018 (Numerales 5.5, 5.6 y 8.5) | Centro de trabajo: " + cleanVal(org.name, "[POR CONSIGNAR]") + " | Folio: " + cleanVal(org.folio, "IND-ATS") + " | Fecha: " + dateStr, { size: 16, color: "475569", before: 0, after: 80 }));
 
     parts.push(kpiCardsXml([
       { label: "Folio / Fecha", value: cleanVal(org.folio, "IND-ATS"), sub: dateStr, accent: BRAND_HEX },
@@ -1875,7 +2172,7 @@
       { label: "Umbrales Activados", value: String((res.triggers && res.triggers.length) || 0), sub: "II>=1 · III>=3 · IV>=2", accent: res.requiresClinicalReferral ? "DC2626" : TEAL_HEX },
       { label: "Dictamen Num. 5.5", value: res.requiresClinicalReferral ? "CANALIZAR" : "SIN CANALIZ.", sub: res.requiresClinicalReferral ? "Valoración clínica" : "Seguimiento preventivo", accent: res.requiresClinicalReferral ? "DC2626" : TEAL_HEX, valColor: res.requiresClinicalReferral ? "DC2626" : TEAL_HEX }
     ]));
-    parts.push(pXml(res.summary, { size: 18, color: "1E293B", shade: "F8FAFC", before: 60, after: 100 }));
+    parts.push(pXml(res.summary, { size: 17, color: "1E293B", shade: "F8FAFC", before: 45, after: 80 }));
 
     var g1Png = renderHorizBarsPng("Guía I (ATS) · Respuestas 'Sí' vs. Umbral Clínico Oficial DOF (línea roja)", [
       { label: "Sección I · Evento traumático (corte >= 1)", value: res.sections.I, max: 6, cutRatio: 1 / 6, color: res.sections.I >= 1 ? "#DC2626" : "#0F766E", badge: res.sections.I + " / 6" },
@@ -1897,7 +2194,9 @@
         ["III. Esfuerzo por evitar circunstancias (7 ítems)", res.sections.III + " / 7", ">= 3 'Sí'", (!res.stoppedEarly && res.sections.III >= 3) ? { t: "UMBRAL SUPERADO", fill: "FEE2E2", color: "991B1B", bold: true } : { t: "Bajo umbral", color: "334155" }],
         ["IV. Afectación último mes (5 ítems)", res.sections.IV + " / 5", ">= 2 'Sí' (exacto DOF)", (!res.stoppedEarly && res.sections.IV >= 2) ? { t: "UMBRAL SUPERADO", fill: "FEE2E2", color: "991B1B", bold: true } : { t: "Bajo umbral", color: "334155" }]
       ],
-      [3300, 1300, 2360, 2400]
+      [3552, 1300, 2400, 2500],
+      15,
+      { keepTogether: true }
     ));
 
     if (res.itemized && res.itemized.length) {
@@ -1910,32 +2209,44 @@
             it.yes ? { t: "SÍ", fill: "FEE2E2", color: "991B1B", bold: true, align: "center" } : { t: "No", color: "64748B", align: "center" }
           ];
         }),
-        [800, 600, 6860, 1100],
-        16
+        [800, 600, 7252, 1100],
+        15,
+        { compact: true }
       ));
     }
 
-    parts.push(pXml("Nota clínica: La Guía de Referencia I constituye un instrumento oficial de tamizaje preventivo, NO un diagnóstico psiquiátrico de TEPT. El resguardo de este documento corresponde exclusivamente al servicio médico/psicológico bajo secreto profesional (Nueva LFPDPPP 2025 / NOM-004-SSA3-2012).", { size: 16, italic: true, color: "475569", before: 80, after: 40 }));
+    parts.push(pXml("Nota clínica: La Guía de Referencia I constituye un instrumento oficial de tamizaje preventivo, NO un diagnóstico psiquiátrico de TEPT. El resguardo de este documento corresponde exclusivamente al servicio médico/psicológico bajo secreto profesional (Nueva LFPDPPP 2025 / NOM-004-SSA3-2012).", { size: 15, italic: true, color: "475569", before: 65, after: 40 }));
 
     parts.push(h2Xml("OFICIO / CARTA DE CANALIZACIÓN CLÍNICA (ACUSE STPS · NUMERAL 5.5)", true));
-    parts.push(pXml("Lugar y fecha: " + cleanVal(org.address, "_______________________") + ", a " + dateStr, { align: "right", size: 18, before: 20, after: 80 }));
-    parts.push(pXml("A QUIEN CORRESPONDA · SERVICIO MÉDICO / PSICOLÓGICO (IMSS / ISSSTE / INSTITUCIÓN DE SALUD):", { bold: true, size: 18, color: BRAND_HEX, before: 40, after: 60 }));
+    parts.push(pXml("Lugar y fecha: " + cleanVal(org.address, "[POR CONSIGNAR CIUDAD / DOMICILIO]") + ", a " + dateStr, { align: "right", size: 17, before: 20, after: 65 }));
+    parts.push(pXml("A QUIEN CORRESPONDA · SERVICIO MÉDICO / PSICOLÓGICO (IMSS / ISSSTE / INSTITUCIÓN DE SALUD):", { bold: true, size: 17, color: BRAND_HEX, before: 30, after: 55 }));
     parts.push(pXml("En cumplimiento de los Numerales 5.5, 5.6 y 8.5 de la Norma Oficial Mexicana NOM-035-STPS-2018, por medio del presente se canaliza de manera confidencial al trabajador cuyos datos constan abajo, tras haber resultado positivo en el tamizaje oficial de la Guía de Referencia I (folio " + cleanVal(org.folio, "IND-ATS") + "), solicitando su valoración médica y/o psicológica correspondiente."));
     parts.push(tblXml(
       ["Campo confidencial para expediente clínico (resguardo cerrado)", "Registro"],
       [
-        ["Razón social del centro de trabajo", cleanVal(org.name, "________________________________________")],
-        ["Nombre completo del trabajador", cleanVal(org.workerName, "________________________________________")],
-        ["NSS / Número de empleado / Puesto", "________________________________________"],
-        ["Institución receptora (UMF IMSS / ISSSTE / Privado)", "________________________________________"],
+        ["Razón social del centro de trabajo", cleanVal(org.name, "[POR CONSIGNAR RAZÓN SOCIAL]")],
+        ["Nombre completo del trabajador", cleanVal(org.workerName, "[ESCRIBIR A MANO / EXPEDIENTE CLÍNICO]")],
+        ["NSS / Número de empleado / Puesto", ""],
+        ["Institución receptora (UMF IMSS / ISSSTE / Privado)", ""],
         ["Criterios activados en tamizaje Guía I", (res.triggers && res.triggers.length) ? res.triggers.join("; ") : "Evaluación preventiva"]
       ],
-      [4100, 5260]
+      [4352, 5400],
+      16,
+      { keepTogether: true, rowHeight: 540 }
     ));
+    parts.push(pXml(" ", { size: 6, before: 20, after: 20 }));
     parts.push(tblXml(
       ["Responsable / Médico / Psicólogo que canaliza", "Acuse de recibido del trabajador (confidencial)"],
-      [[cleanVal(org.evaluator, "Nombre, cargo y cédula") + "\n\n\n_____________________________", "Recibí orientación y canalización voluntaria.\nNombre, firma y fecha:\n\n_____________________________"]],
-      [4680, 4680]
+      [[
+        cleanVal(org.evaluator, "[POR CONSIGNAR NOMBRE Y CÉDULA SEP]"),
+        "Recibí orientación y canalización voluntaria confidencial (Numeral 5.5)."
+      ], [
+        { signatureCell: true, sigLabel: "Firma y Cédula SEP" },
+        { signatureCell: true, sigLabel: "Firma del trabajador y fecha" }
+      ]],
+      [4876, 4876],
+      15,
+      { keepTogether: true, rowHeight: 740 }
     ));
 
     return packageDocx(parts, "Dictamen y Carta Canalizacion Guia I ATS NOM-035 - BIVEC", media, { noTitlePg: true, _async: !!opts._async });
@@ -1945,28 +2256,40 @@
     opts = opts || {};
     var org = opts.org || {};
     var name = cleanVal(org.name, "[NOMBRE O RAZÓN SOCIAL DEL CENTRO DE TRABAJO]");
-    var buzon = cleanVal(org.buzon, "[correo confidencial / buzón físico en área común / responsable de recepción]");
+    var buzon = cleanVal(org.buzon, "[CORREO CONFIDENCIAL O UBICACIÓN DEL BUZÓN FÍSICO]");
     var dateStr = opts.dateStr || todayES();
     var parts = [];
-    parts.push(pXml("NOM-035-STPS-2018 · GUÍA DE REFERENCIA IV (EJEMPLO OFICIAL ADAPTABLE)", { bold: true, size: 16, color: "475569", topRule: true, before: 0, after: 40 }));
-    parts.push(pXml("Política de Prevención de Riesgos Psicosociales", { bold: true, serif: true, size: 30, color: BRAND_HEX, before: 20, after: 60 }));
-    parts.push(pXml("Centro de trabajo: " + name + " | Fecha de emisión: " + dateStr, { size: 18, color: "475569", before: 0, after: 120 }));
-    parts.push(pXml("En " + name + ", en relación con la prevención de los factores de riesgo psicosocial, la prevención de la violencia laboral y la promoción de un entorno organizacional favorable, se asumen los siguientes compromisos:", { before: 40, after: 80 }));
+    parts.push(pXml("NOM-035-STPS-2018 · GUÍA DE REFERENCIA IV (EJEMPLO OFICIAL ADAPTABLE)", { bold: true, size: 15, color: TEAL_HEX, topRule: true, before: 0, after: 36 }));
+    parts.push(pXml("Política de Prevención de Riesgos Psicosociales", { bold: true, serif: true, size: 28, color: BRAND_HEX, before: 16, after: 45 }));
+    parts.push(pXml("Centro de trabajo: " + name + "  |  Fecha de emisión: " + dateStr, { size: 17, color: "475569", before: 0, after: 90 }));
+    parts.push(pXml("En " + name + ", en relación con la prevención de los factores de riesgo psicosocial, la prevención de la violencia laboral y la promoción de un entorno organizacional favorable, se asumen los siguientes compromisos:", { before: 30, after: 65 }));
     [
       "1. Favorecer un entorno organizacional favorable en el que se promueva el sentido de pertenencia, la formación adecuada, la definición precisa de responsabilidades y la participación proactiva.",
       "2. Prevenir y erradicar toda forma de violencia laboral (acoso psicológico, hostigamiento y malos tratos) mediante la actuación objetiva, confidencial y sin represalias ante cualquier queja o denuncia.",
       "3. Mantener mecanismos seguros y confidenciales para la recepción de quejas y denuncias por prácticas opuestas al entorno organizacional favorable y violencia laboral a través de: " + buzon + ".",
       "4. Realizar los procesos de sensibilización, difusión e identificación de factores de riesgo psicosocial conforme a la NOM-035-STPS-2018 y aplicar las medidas de intervención necesarias.",
       "5. Respetar los derechos laborales, la igualdad de oportunidades y el equilibrio entre la relación trabajo-familia de todo el personal."
-    ].forEach(function (c) { parts.push(pXml(c, { before: 30, after: 60 })); });
-    parts.push(pXml("Firma del Representante Legal / Dirección: ____________________________   Fecha: " + dateStr, { bold: true, before: 160, after: 120 }));
+    ].forEach(function (c) { parts.push(pXml(c, { before: 22, after: 50 })); });
+    parts.push(pXml(" ", { size: 6, before: 30, after: 20 }));
+    parts.push(tblXml(
+      ["Aprobación del Patrón / Representante Legal", "Validación Comisión de Seguridad e Higiene (NOM-019)"],
+      [
+        [cleanVal(org.legalRep, "[POR CONSIGNAR REPRESENTANTE LEGAL]") + "\nFecha de vigencia: " + dateStr, cleanVal(org.cshRep, "[POR CONSIGNAR COORDINADOR CSH]") + "\nDifusión permanente en el centro de trabajo"],
+        [{ signatureCell: true, sigLabel: "Firma y sello empresa" }, { signatureCell: true, sigLabel: "Firma CSH" }]
+      ],
+      [4876, 4876],
+      15,
+      { keepTogether: true, rowHeight: 720 }
+    ));
 
     parts.push(h2Xml("Constancia de Difusión y Acuse de Recibo (Evidencia PEC Cap. 10)", true));
-    parts.push(pXml("Los abajo firmantes hacemos constar que recibimos y conocemos la Política de Prevención de Riesgos Psicosociales de " + name + ", así como el mecanismo confidencial de Buzón de Quejas y Denuncias (" + buzon + ")."));
+    parts.push(pXml("Los abajo firmantes hacemos constar que recibimos y conocemos la Política de Prevención de Riesgos Psicosociales de " + name + ", así como el mecanismo confidencial de Buzón de Quejas y Denuncias (" + buzon + ").", { size: 16, before: 18, after: 45 }));
     parts.push(tblXml(
       ["#", "Nombre completo del trabajador", "Área / Puesto", "Fecha", "Firma de enterado"],
-      Array.from({ length: 12 }, function (_, i) { return [String(i + 1), "", "", "", ""]; }),
-      [600, 3360, 2200, 1200, 2000]
+      Array.from({ length: 10 }, function (_, i) { return [String(i + 1), "", "", "", ""]; }),
+      [560, 3492, 2300, 1250, 2150],
+      15,
+      { keepTogether: true, rowHeight: 680 }
     ));
     return packageDocx(parts, "Politica Prevencion NOM-035 Guia IV y Acuse - BIVEC", [], { noTitlePg: true, _async: !!opts._async });
   }
@@ -1975,28 +2298,29 @@
     opts = opts || {};
     var res = opts.result;
     var isGroup = !!(res && res.n != null && res.cFinalMean != null);
+    var isSuppressed = isGroup && res.n < 5;
     var NOM = root.BivecNOM035;
     var sheets = [
       {
         name: "Resumen_NOM035",
-        colWidths: [34, 52],
+        colWidths: [34, 56],
         rows: [
           ["Campo", "Valor"],
           ["Norma", "NOM-035-STPS-2018 (DOF 23/10/2018) · Nueva LFPDPPP 2025"],
           ["Instrumento", res.title || res.guide],
-          ["Modalidad", isGroup ? "Grupal (n = " + res.n + ")" : "Individual"],
+          ["Modalidad", isGroup ? ("Grupal (n = " + res.n + (isSuppressed ? " · PROTEGIDO LFPDPPP n < 5" : "") + ")") : "Individual"],
           ["Calificación Final (C_final)", isGroup ? res.cFinalMean : res.cFinal],
           ["Nivel de Riesgo", res.levelLabel],
-          ["Fiabilidad (Alfa Cronbach)", res.reliability ? res.reliability.cronbachAlpha : "N/A"],
+          ["Fiabilidad (Alfa Cronbach)", (!isSuppressed && res.reliability) ? res.reliability.cronbachAlpha : "Requiere n >= 10"],
           ["Criterio Oficial DOF", res.action || ""]
         ]
       },
       {
         name: "Categorias_y_Dominios",
         colWidths: [14, 42, 14, 20, 18],
-        rows: [["Tipo", "Nombre", isGroup ? "Promedio" : "Puntaje", "Nivel de riesgo", isGroup ? "% Alto/Muy alto" : "Máximo"]]
-          .concat((res.categories || []).map(function (c) { return ["Categoría", c.name, isGroup ? c.mean : c.score, c.levelLabel, isGroup ? c.highRiskPct : c.max]; }))
-          .concat((res.domains || []).map(function (d) { return ["Dominio", d.name, isGroup ? d.mean : d.score, d.levelLabel, isGroup ? d.highRiskPct : d.max]; }))
+        rows: [["Tipo", "Nombre", isGroup ? "Promedio" : "Puntaje", "Nivel de riesgo", (isGroup && !isSuppressed) ? "% Alto/Muy alto" : "Máximo"]]
+          .concat((res.categories || []).map(function (c) { return ["Categoría", c.name, isGroup ? c.mean : c.score, c.levelLabel, (isGroup && !isSuppressed) ? c.highRiskPct : c.max]; }))
+          .concat((res.domains || []).map(function (d) { return ["Dominio", d.name, isGroup ? d.mean : d.score, d.levelLabel, (isGroup && !isSuppressed) ? d.highRiskPct : d.max]; }))
       }
     ];
     if (res.dimensions && res.dimensions.length) {
@@ -2008,70 +2332,286 @@
         )
       });
     }
-    if (isGroup && res.areas && res.areas.length) {
+    if (isSuppressed) {
       sheets.push({
-        name: "Areas_Protegidas_k5",
-        colWidths: [28, 10, 18, 22, 18],
-        rows: [["Área", "n", "Promedio C_final", "Nivel", "% Alto/Muy alto"]].concat(
-          res.areas.map(function (a) {
-            return a.suppressed ? [a.area, "Protegido", a.note || "Suprimido", "-", "-"] : [a.area, a.n, a.mean, a.levelLabel, a.highRiskPct];
-          })
-        )
+        name: "Proteccion_LFPDPPP",
+        colWidths: [34, 72],
+        rows: [
+          ["Regla de privacidad aplicada", "Detalle legal (Nueva LFPDPPP 2025)"],
+          ["Muestra recibida (n)", res.n + " participante(s) (< 5 mínimo requerido)"],
+          ["Hojas suprimidas", "Areas_Protegidas_k5, Frecuencias_Reactivos y Matriz_Cruda_SPSS se suprimen automáticamente mientras n < 5 para evitar reidentificación indirecta."],
+          ["Acción requerida", "Completar al menos 5 respuestas anónimas en el centro de trabajo para desbloquear desagregados por área, reactivos y matriz SPSS."]
+        ]
       });
-    }
-    if (isGroup && res.itemStats && res.itemStats.length) {
-      sheets.push({
-        name: "Frecuencias_Reactivos",
-        colWidths: [6, 56, 26, 12, 10, 12],
-        rows: [["#", "Reactivo oficial NOM-035", "Dominio", "Media", "DE", "% Alto"]].concat(
-          res.itemStats.map(function (it) { return [it.n, it.text, it.domain, it.meanPts, it.sdPts, it.unfavPct]; })
-        )
-      });
-    }
-    // MASKED RAW SPSS MATRIX (ZERO re-identification leak for suppressed areas k < 5!)
-    if (opts.rawRows && opts.rawRows.length) {
-      var len = res.guide === "g2" ? 46 : 72;
-      var hdr = ["ID_Anonimo", "Area_Protegida_k5", "C_final", "Nivel"].concat(Array.from({ length: len }, function (_, i) { return "q" + (i + 1); }));
-      var supKeys = res.suppressedAreaKeys || null;
-      var rData = [hdr].concat(opts.rawRows.map(function (rr, idx) {
-        var safeArea = (NOM && NOM.maskRawArea) ? NOM.maskRawArea(rr.area, supKeys) : (rr.area || "General");
-        var row = ["P" + (idx + 1), safeArea, rr.cFinal != null ? rr.cFinal : "", rr.levelLabel || ""];
-        for (var k = 1; k <= len; k++) row.push(rr.responses && rr.responses[k] != null ? rr.responses[k] : "");
-        return row;
-      }));
-      sheets.push({ name: "Matriz_Cruda_SPSS", rows: rData });
+    } else {
+      if (isGroup && res.areas && res.areas.length) {
+        sheets.push({
+          name: "Areas_Protegidas_k5",
+          colWidths: [28, 10, 18, 22, 18],
+          rows: [["Área", "n", "Promedio C_final", "Nivel", "% Alto/Muy alto"]].concat(
+            res.areas.map(function (a) {
+              return a.suppressed ? [a.area, "Protegido", a.note || "Suprimido", "-", "-"] : [a.area, a.n, a.mean, a.levelLabel, a.highRiskPct];
+            })
+          )
+        });
+      }
+      if (isGroup && res.itemStats && res.itemStats.length) {
+        sheets.push({
+          name: "Frecuencias_Reactivos",
+          colWidths: [6, 56, 26, 12, 10, 12],
+          rows: [["#", "Reactivo oficial NOM-035", "Dominio", "Media", "DE", "% Alto"]].concat(
+            res.itemStats.map(function (it) { return [it.n, it.text, it.domain, it.meanPts, it.sdPts, it.unfavPct]; })
+          )
+        });
+      }
+      if (opts.rawRows && opts.rawRows.length) {
+        var len = res.guide === "g2" ? 46 : 72;
+        var hdr = ["ID_Anonimo", "Area_Protegida_k5", "C_final", "Nivel"].concat(Array.from({ length: len }, function (_, i) { return "q" + (i + 1); }));
+        var supKeys = res.suppressedAreaKeys || null;
+        var rData = [hdr].concat(opts.rawRows.map(function (rr, idx) {
+          var safeArea = (NOM && NOM.maskRawArea) ? NOM.maskRawArea(rr.area, supKeys) : (rr.area || "General");
+          var row = ["P" + (idx + 1), safeArea, rr.cFinal != null ? rr.cFinal : "", rr.levelLabel || ""];
+          for (var k = 1; k <= len; k++) row.push(rr.responses && rr.responses[k] != null ? rr.responses[k] : "");
+          return row;
+        }));
+        sheets.push({ name: "Matriz_Cruda_SPSS", rows: rData });
+      }
     }
     return buildXlsx(sheets, { _async: !!opts._async });
   }
 
+  // 6-Tab / 100-Worker Zero-Macro STPS NOM-035 Workbook (Guía II 46 items & Guía III 72 items!)
   function buildNom035FormulaTemplateXlsx(guide, opts) {
+    opts = opts || {};
     var NOM = root.BivecNOM035;
     var isG2 = guide === "g2";
+    var spec = isG2 ? NOM.G2_SPEC : NOM.G3_SPEC;
     var items = isG2 ? NOM.GUIA2_ITEMS : NOM.GUIA3_ITEMS;
+    var nItems = items.length;
+    var cStart = isG2 ? 41 : 65;
+    var jStart = isG2 ? 44 : 69;
     var directMap = isG2
       ? { 18:1,19:1,20:1,21:1,22:1,23:1,24:1,25:1,26:1,27:1,28:1,29:1,30:1,31:1,32:1,33:1 }
       : { 1:1,4:1,23:1,24:1,25:1,26:1,27:1,28:1,30:1,31:1,32:1,33:1,34:1,35:1,36:1,37:1,38:1,39:1,40:1,41:1,42:1,43:1,44:1,45:1,46:1,47:1,48:1,49:1,50:1,51:1,52:1,53:1,55:1,56:1,57:1 };
 
-    var calcRows = [["#", "Reactivo oficial NOM-035-STPS-2018", "Tipo escala", "Captura (0=Siempre .. 4=Nunca; vacío si filtro No)", "Puntaje DOF automático"]];
-    items.forEach(function (it, idx) {
-      var r = idx + 2;
-      var isDir = !!directMap[it.n];
-      var formula = isDir ? 'IF(ISNUMBER(D' + r + '),D' + r + ',0)' : 'IF(ISNUMBER(D' + r + '),4-D' + r + ',0)';
-      calcRows.push([it.n, it.text, isDir ? "Directa (0-4)" : "Inversa (4-0)", "", { f: formula, v: 0 }]);
-    });
-    var lastRow = items.length + 1;
-    var cuts = isG2 ? [20, 45, 70, 90] : [50, 75, 99, 140];
-    var levelF = 'IF(B2<' + cuts[0] + ',"Nulo",IF(B2<' + cuts[1] + ',"Bajo",IF(B2<' + cuts[2] + ',"Medio",IF(B2<' + cuts[3] + ',"Alto","Muy alto"))))';
-    var summaryRows = [
-      ["Indicador NOM-035 (100 % sin macros VBA · Mac y Windows)", "Resultado automático"],
-      ["Calificación Final (C_final)", { f: "SUM(Captura_Items!E2:E" + lastRow + ")", v: 0 }],
-      ["Nivel de Riesgo Oficial DOF", { f: levelF, v: "Nulo" }],
-      ["Instrucciones de captura", "En la hoja 'Captura_Items', escribe en la columna D: 0=Siempre, 1=Casi siempre, 2=Algunas veces, 3=Casi nunca, 4=Nunca. Deja vacía la celda si el filtro de clientes/jefe es No. Las fórmulas calculan automáticamente la inversión oficial DOF sin macros."]
+    var MAX_WORKERS = 100;
+    var capFirstRow = 3, capLastRow = 2 + MAX_WORKERS;
+    var itemColOffset = 4; // Col A=ID(0), B=Area(1), C=Clientes_SiNo(2), D=Jefe_SiNo(3), E.. = q1..qN
+
+    function itemPtsExpr(qNo, r) {
+      var col = colLetter(itemColOffset + qNo - 1) + r;
+      var valExpr = directMap[qNo] ? col : ('(4-' + col + ')');
+      if (qNo >= cStart && qNo < jStart) {
+        return 'IF(OR(UPPER($C' + r + ')="NO",NOT(ISNUMBER(' + col + '))),0,' + valExpr + ')';
+      }
+      if (qNo >= jStart) {
+        return 'IF(OR(UPPER($D' + r + ')="NO",NOT(ISNUMBER(' + col + '))),0,' + valExpr + ')';
+      }
+      return 'IF(ISNUMBER(' + col + '),' + valExpr + ',0)';
+    }
+    function buildCutFormula(cellRef, cuts) {
+      return 'IF(' + cellRef + '<' + cuts[0] + ',"Nulo",IF(' + cellRef + '<' + cuts[1] + ',"Bajo",IF(' + cellRef + '<' + cuts[2] + ',"Medio",IF(' + cellRef + '<' + cuts[3] + ',"Alto","Muy alto"))))';
+    }
+
+    var coreCount = isG2 ? 40 : 64;
+    var coreStartCol = colLetter(itemColOffset);
+    var coreEndCol = colLetter(itemColOffset + coreCount - 1);
+    var domStartIdx = itemColOffset + nItems; // first Domain output column
+    var catStartIdx = domStartIdx + spec.domains.length;
+    var cFinalIdx = catStartIdx + spec.categories.length;
+    var nivelIdx = cFinalIdx + 1;
+    var cFinalCol = colLetter(cFinalIdx);
+    var nivelCol = colLetter(nivelIdx);
+
+    // Sheet 2: 02_Captura_Grupal (100 workers, Sí/No filters, live Domain/Category/C_final formulas!)
+    var capHdr1 = [{ v: "CAPTURA ANÓNIMA NOM-035 " + (isG2 ? "GUÍA II (46 ÍTEMS)" : "GUÍA III (72 ÍTEMS)") + " · 0 PII · HASTA 100 TRABAJADORES — Escriba 0=Siempre | 1=Casi siempre | 2=Algunas veces | 3=Casi nunca | 4=Nunca. Si Clientes o Jefe = 'No', esos ítems valen 0 automáticamente.", s: 10 }];
+    var capHdr2 = ["ID_Anonimo", "Area_Depto", "Atiende_Clientes", "Es_Jefe"]
+      .concat(Array.from({ length: nItems }, function (_, i) { return "q" + (i + 1); }))
+      .concat(spec.domains.map(function (d, i) { return "DOM" + (i + 1); }))
+      .concat(spec.categories.map(function (c, i) { return "CAT" + (i + 1); }))
+      .concat(["C_final", "Nivel_DOF"]);
+
+    var capRows = [capHdr1, capHdr2];
+    for (var w = 1; w <= MAX_WORKERS; w++) {
+      var r = w + 2;
+      var row = ["P" + String(w).padStart(3, "0"), "", { v: "Sí", s: 6 }, { v: "No", s: 6 }];
+      for (var q = 1; q <= nItems; q++) row.push({ v: "", s: 6 });
+      var guard = 'COUNT(' + coreStartCol + r + ':' + coreEndCol + r + ')=' + coreCount;
+      // Domain scores
+      spec.domains.forEach(function (d) {
+        var sumExpr = d.items.map(function (qNo) { return itemPtsExpr(qNo, r); }).join("+");
+        row.push({ f: 'IF(' + guard + ',' + sumExpr + ',"")', v: "", s: 5 });
+      });
+      // Category scores (sum of their domains!)
+      spec.categories.forEach(function (c) {
+        var domCols = [];
+        spec.domains.forEach(function (d, dIdx) {
+          if (d.cat === c.id) domCols.push(colLetter(domStartIdx + dIdx) + r);
+        });
+        row.push({ f: 'IF(' + guard + ',' + domCols.join("+") + ',"")', v: "", s: 5 });
+      });
+      // C_final (sum of all categories) & Nivel_DOF
+      var catColsAll = spec.categories.map(function (_, cIdx) { return colLetter(catStartIdx + cIdx) + r; }).join("+");
+      row.push({ f: 'IF(' + guard + ',' + catColsAll + ',"")', v: "", s: 5 });
+      row.push({ f: 'IF(' + cFinalCol + r + '="","", ' + buildCutFormula(cFinalCol + r, spec.finalCuts) + ')', v: "", s: 2 });
+      capRows.push(row);
+    }
+    var capWidths = [11, 18, 15, 10]
+      .concat(Array.from({ length: nItems }, function () { return 4.8; }))
+      .concat(Array.from({ length: spec.domains.length + spec.categories.length }, function () { return 8.5; }))
+      .concat([10, 12]);
+
+    // Sheet 1: 01_Resumen_NOM035 (Live Ecuación 1, Cobertura, C_final, Categorías y Dominios!)
+    var defPop = isG2 ? 30 : 68;
+    var cfRng = "'02_Captura_Grupal'!" + cFinalCol + capFirstRow + ":" + cFinalCol + capLastRow;
+    var resRows = [
+      [{ v: "PLANTILLA AUTOCALIFICABLE NOM-035-STPS-2018 " + (isG2 ? "GUÍA II (46 ÍTEMS)" : "GUÍA III (72 ÍTEMS)") + " · 100 % SIN MACROS VBA · BIVEC OPEN LAB", s: 10 }, { v: "", s: 10 }, { v: "", s: 10 }, { v: "", s: 10 }, { v: "", s: 10 }, { v: "", s: 10 }, { v: "", s: 10 }],
+      ["Ficha de control del centro de trabajo (celdas azules editables)", "Dato / Fórmula", "Regla legal NOM-035-STPS-2018 (DOF)", "", "", "", ""],
+      ["Razón social / Centro de trabajo físico", { v: "[ESCRIBIR RAZÓN SOCIAL]", s: 6 }, "Num. 7.1 aplica de forma independiente por centro de trabajo físico", "", "", "", ""],
+      ["Plantilla total del centro de trabajo (N)", { v: defPop, s: 6 }, "1-15: Exento G2/G3 | 16-50: Guía II 100 % | 51+: Guía III + Ecuación 1", "", "", "", ""],
+      ["Muestra mínima legal (Censo / Ecuación 1 Num. 7.2)", { f: "IF(B4<=15,0,IF(B4<=50,B4,ROUNDUP((0.9604*B4)/(0.0025*(B4-1)+0.9604),0)))", v: isG2 ? 30 : 58, s: 5 }, "Fórmula exacta DOF: n = (0,9604*N) / (0,0025*(N-1)+0,9604)", "", "", "", ""],
+      ["Evaluados completos capturados (Hoja 2)", { f: "COUNT(" + cfRng + ")", v: 0, s: 5 }, "Cuenta protocolos con los " + coreCount + " ítems base completos (filtros = 0 si 'No')", "", "", "", ""],
+      ["Cobertura real (%) y Estatus STPS", { f: "IF(B4>0,MIN(1,B6/B4),0)", v: 0, s: 4 }, { f: 'IF(B6=0,"Pendiente de captura",IF(B6<5,"BLOQUEO LFPDPPP (n < 5)",IF(AND(B4>15,B6<B5),"ALERTA: MUESTRA INSUFICIENTE STPS","CUMPLE COBERTURA / ECUACIÓN 1")))', v: "Pendiente de captura", s: 2 }, "", "", "", ""],
+      ["", "", "", "", "", "", ""],
+      ["Categoría / Dominio Oficial NOM-035", "Promedio", "Máx.", "Nivel Oficial DOF", "% Alto + Muy alto", "Corte Alto (>=", "Corte Muy alto (>="]
     ];
+    // Row 10: Global C_final
+    resRows.push([
+      { v: "CALIFICACIÓN FINAL GLOBAL (C_final)", s: 11 },
+      { f: 'IF(COUNT(' + cfRng + ')=0,0,AVERAGE(' + cfRng + '))', v: 0, s: 3 },
+      { v: nItems * 4, s: 5 },
+      { f: 'IF(COUNT(' + cfRng + ')=0,"Pendiente",' + buildCutFormula("B10", spec.finalCuts) + ')', v: "Pendiente", s: 11 },
+      { f: 'IF(COUNT(' + cfRng + ')=0,0,COUNTIF(' + cfRng + ',">=' + spec.finalCuts[2] + '")/COUNT(' + cfRng + '))', v: 0, s: 4 },
+      { v: spec.finalCuts[2], s: 5 },
+      { v: spec.finalCuts[3], s: 5 }
+    ]);
+    // Categories
+    spec.categories.forEach(function (c, cIdx) {
+      var rNum = 11 + cIdx;
+      var rng = "'02_Captura_Grupal'!" + colLetter(catStartIdx + cIdx) + capFirstRow + ":" + colLetter(catStartIdx + cIdx) + capLastRow;
+      resRows.push([
+        "Categoría: " + c.name,
+        { f: 'IF(COUNT(' + rng + ')=0,0,AVERAGE(' + rng + '))', v: 0, s: 3 },
+        { v: c.items.length * 4, s: 5 },
+        { f: 'IF(COUNT(' + rng + ')=0,"Pendiente",' + buildCutFormula("B" + rNum, c.cuts) + ')', v: "Pendiente", s: 2 },
+        { f: 'IF(COUNT(' + rng + ')=0,0,COUNTIF(' + rng + ',">=' + c.cuts[2] + '")/COUNT(' + rng + '))', v: 0, s: 4 },
+        { v: c.cuts[2], s: 5 },
+        { v: c.cuts[3], s: 5 }
+      ]);
+    });
+    // Domains
+    var domFirstSummaryRow = 11 + spec.categories.length;
+    spec.domains.forEach(function (d, dIdx) {
+      var rNum = domFirstSummaryRow + dIdx;
+      var rng = "'02_Captura_Grupal'!" + colLetter(domStartIdx + dIdx) + capFirstRow + ":" + colLetter(domStartIdx + dIdx) + capLastRow;
+      resRows.push([
+        "Dominio: " + d.name,
+        { f: 'IF(COUNT(' + rng + ')=0,0,AVERAGE(' + rng + '))', v: 0, s: 3 },
+        { v: d.items.length * 4, s: 5 },
+        { f: 'IF(COUNT(' + rng + ')=0,"Pendiente",' + buildCutFormula("B" + rNum, d.cuts) + ')', v: "Pendiente", s: 2 },
+        { f: 'IF(COUNT(' + rng + ')=0,0,COUNTIF(' + rng + ',">=' + d.cuts[2] + '")/COUNT(' + rng + '))', v: 0, s: 4 },
+        { v: d.cuts[2], s: 5 },
+        { v: d.cuts[3], s: 5 }
+      ]);
+    });
+    var summaryLastRow = domFirstSummaryRow + spec.domains.length - 1;
+
+    // Sheet 3: 03_Control_Cobertura_PEC
+    var pecRows = [
+      ["Control de Inspección STPS (PEC Capítulo 10)", "Valor / Fórmula", "Referencia legal NOM-035-STPS-2018"],
+      ["Plantilla declarada (N)", { f: "'01_Resumen_NOM035'!B4", v: defPop, s: 5 }, "Por centro de trabajo físico"],
+      ["Muestra mínima legal (Ecuación 1 / Censo)", { f: "'01_Resumen_NOM035'!B5", v: isG2 ? 30 : 58, s: 5 }, "Numeral 7.1 y 7.2"],
+      ["Entrevistas estimadas en inspección (PEC Tabla 1)", { f: 'IF(B2<=15,1,IF(B2<=50,2,IF(B2<=105,3,MIN(15,ROUNDUP(B2/35,0)))))', v: isG2 ? 2 : 3, s: 5 }, "PEC Capítulo 10 · Tabla 1 de entrevistas aleatorias"],
+      ["Evaluados válidos capturados", { f: "'01_Resumen_NOM035'!B6", v: 0, s: 5 }, "Mínimo k >= 5 para publicación por área (Nueva LFPDPPP 2025)"],
+      ["Acciones del Plan 8.4 ejecutadas", { f: 'COUNTIF(\'04_Plan_Intervencion_8_4\'!G2:G' + (spec.domains.length + 1) + ',"Ejecutado")', v: 0, s: 5 }, "Vinculado automáticamente a Hoja 4"],
+      ["Avance del Programa de Intervención (%)", { f: 'IF(' + spec.domains.length + '>0,B6/' + spec.domains.length + ',0)', v: 0, s: 4 }, "Meta auditable >= 90 % anual"]
+    ];
+
+    // Sheet 4: 04_Plan_Intervencion_8_4
+    var planXRows = [["Dominio NOM-035 (8.4 a)", "Nivel 8.5", "Acción de intervención (8.4 b)", "Responsable (8.4 f)", "Presup. MXN", "Fechas (8.4 c)", "Estado (8.4 d)", "Evaluación posterior (8.4 e)"]].concat(
+      spec.domains.map(function (d) {
+        var pb = NOM035_DOMAIN_PLAYBOOK[d.name] || {};
+        return [d.name, "1er / 2do Nivel", pb.n1 || "Difusión y medidas preventivas.", "RH / CSH", { v: 0, s: 6 }, "Mes 1-6", { v: "Pendiente", s: 6 }, "Re-evaluación Mes 11-12"];
+      })
+    );
+
+    // Sheet 5: 05_Catalogo_Reactivos_DOF
+    var domOfItem = {};
+    spec.domains.forEach(function (d) { d.items.forEach(function (no) { domOfItem[no] = d.name; }); });
+    var catXRows = [["#", "Dominio DOF", "Tipo escala", "Filtro condicional", "Reactivo oficial NOM-035-STPS-2018"]];
+    items.forEach(function (it) {
+      var flt = (it.n >= cStart && it.n < jStart) ? "Solo si Clientes = Sí" : (it.n >= jStart ? "Solo si Jefe = Sí" : "Todos");
+      catXRows.push([{ v: it.n, s: 5 }, domOfItem[it.n] || "", directMap[it.n] ? "Directa (0-4)" : "Inversa (4-0)", flt, it.text]);
+    });
+
+    // Sheet 6: 06_Guia_STPS_LFPDPPP
+    var guiaMxRows = [
+      ["Guía Rápida NOM-035-STPS-2018 y Nueva LFPDPPP 2025 (BIVEC Open Lab)", "Detalle operativo"],
+      ["1. Cero Macros VBA", "100 % compatible con Excel Windows, macOS, LibreOffice Calc y Google Sheets sin activar macros."],
+      ["2. Cómo capturar en Hoja 2", "Capture 0=Siempre, 1=Casi siempre, 2=Algunas veces, 3=Casi nunca, 4=Nunca. En columnas C y D indique Sí/No para atención a clientes y jefatura; si escribe 'No', los ítems condicionales se puntúan como 0 automáticamente."],
+      ["3. Reglas por tamaño de centro físico", "1-15 trabajadores: Política Guía IV + Buzón + Guía I (ATS) | 16-50: Guía I + Guía II al 100 % (prohibido muestreo) | 51+: Guía I + Guía III (100 % o muestra mínima Ecuación 1)."],
+      ["4. Guía I (ATS) y Datos Sensibles", "Los resultados de la Guía I (ATS) se resguardan en expediente clínico cerrado (NOM-004-SSA3-2012). En Guías II y III nunca registre nombres, CURP ni correos."],
+      ["5. Privacidad Nueva LFPDPPP 2025 (k >= 5)", "Suprima cualquier área o subgrupo con menos de 5 participantes antes de difundir resultados (Numeral 7.8). Para aplicar online 0-PII y generar el Word Maestro Numeral 7.7 automático, visite somosbivec.com/test-nom-035/."]
+    ];
+
+    var lastItemColLet = colLetter(itemColOffset + nItems - 1);
     return buildXlsx([
-      { name: "Resumen_Automatico", colWidths: [48, 42], rows: summaryRows },
-      { name: "Captura_Items", colWidths: [6, 62, 16, 22, 20], rows: calcRows }
-    ], { _async: !!(opts && opts._async) });
+      {
+        name: "01_Resumen_NOM035",
+        freezeRow: 9,
+        noHeaderStyle: true,
+        merges: ["A1:G1"],
+        colWidths: [40, 14, 10, 18, 18, 14, 16],
+        rows: resRows,
+        condFormats: [
+          { sqref: "D10:D" + summaryLastRow, firstCell: "D10", rules: [{ dxfId: 0, text: "Muy alto" }, { dxfId: 0, text: "Alto" }, { dxfId: 1, text: "Medio" }, { dxfId: 2, text: "Bajo" }, { dxfId: 2, text: "Nulo" }] },
+          { sqref: "C7:C7", firstCell: "C7", rules: [{ dxfId: 0, text: "ALERTA" }, { dxfId: 0, text: "BLOQUEO" }, { dxfId: 2, text: "CUMPLE" }] }
+        ]
+      },
+      {
+        name: "02_Captura_Grupal",
+        freezeRow: 2,
+        freezeCol: 4,
+        noHeaderStyle: true,
+        merges: ["A1:L1"],
+        colWidths: capWidths,
+        rows: capRows,
+        validations: [
+          { type: "list", sqref: "C3:D102", list: "Sí,No" },
+          { type: "whole", min: 0, max: 4, sqref: "E3:" + lastItemColLet + "102", promptTitle: "Escala DOF (0 a 4)", prompt: "0=Siempre | 1=Casi siempre | 2=Algunas veces | 3=Casi nunca | 4=Nunca", errorTitle: "Valor inválido", error: "Ingrese un entero entre 0 y 4." }
+        ],
+        condFormats: [
+          { sqref: nivelCol + "3:" + nivelCol + "102", firstCell: nivelCol + "3", rules: [{ dxfId: 0, text: "Muy alto" }, { dxfId: 0, text: "Alto" }, { dxfId: 1, text: "Medio" }, { dxfId: 2, text: "Bajo" }, { dxfId: 2, text: "Nulo" }] }
+        ]
+      },
+      {
+        name: "03_Control_Cobertura_PEC",
+        freezeRow: 1,
+        colWidths: [42, 18, 48],
+        rows: pecRows
+      },
+      {
+        name: "04_Plan_Intervencion_8_4",
+        freezeRow: 1,
+        colWidths: [28, 16, 44, 18, 14, 14, 14, 24],
+        rows: planXRows,
+        validations: [{ type: "list", sqref: "G2:G" + (spec.domains.length + 1), list: "Pendiente,En proceso,Ejecutado" }],
+        condFormats: [{ sqref: "G2:G" + (spec.domains.length + 1), firstCell: "G2", rules: [{ dxfId: 0, text: "Pendiente" }, { dxfId: 1, text: "En proceso" }, { dxfId: 2, text: "Ejecutado" }] }]
+      },
+      {
+        name: "05_Catalogo_Reactivos_DOF",
+        freezeRow: 1,
+        autoFilter: "A1:E" + (nItems + 1),
+        colWidths: [6, 28, 15, 22, 70],
+        rows: catXRows
+      },
+      {
+        name: "06_Guia_STPS_LFPDPPP",
+        freezeRow: 1,
+        colWidths: [36, 74],
+        rows: guiaMxRows
+      }
+    ], { _async: !!opts._async });
   }
 
   // -------------------------------------------------------------------------
@@ -3470,6 +4010,10 @@
         var sociodem = {
           sexo: sexos[idxGlobal % 4],
           edad_rango: edades[(idxGlobal + k) % edades.length],
+          estado_civil: ["Soltero/a", "Casado/a", "Unión libre"][idxGlobal % 3],
+          escolaridad: ["Preparatoria / Bachillerato", "Técnico superior", "Licenciatura / Ingeniería", "Licenciatura / Ingeniería"][idxGlobal % 4],
+          contratacion: ["Tiempo indeterminado", "Tiempo indeterminado", "Tiempo determinado"][idxGlobal % 3],
+          rotacion_turnos: ap.area === "Operaciones" ? (k % 2 === 0 ? "Sí" : "No") : "No",
           antiguedad: antigs[(idxGlobal * 3 + k) % antigs.length],
           turno: ap.area === "Operaciones" ? turnos[k % 3] : (ap.area === "Logística" ? turnos[k % 2] : turnos[0]),
           puesto: ap.area === "Dirección" ? puestos[2] : (ap.area === "Administración" ? puestos[1] : puestos[k % 2])
@@ -3506,9 +4050,24 @@
         group: grpN,
         rawRows: rows.map(function (rr) {
           var s = root.BivecNOM035.scoreGuia3(rr.responses, rr.filters);
-          return { area: rr.area, responses: rr.responses, cFinal: s.cFinal, levelLabel: s.levelLabel };
+          return { area: rr.area, responses: rr.responses, filters: rr.filters, sociodem: rr.sociodem, cFinal: s.cFinal, levelLabel: s.levelLabel };
         }),
-        org: { name: "Industrias Ejemplo México S.A. de C.V. (DEMO n=60)", rfc: "IEM010101AAA", address: "Ciudad de México (Datos simulados)", activity: "Manufactura y servicios comerciales", evaluator: "Lic. Demo Evaluador", cedula: "0000000", totalWorkers: 75 }
+        org: {
+          name: "Industrias Ejemplo México S.A. de C.V. (DEMO n=60)",
+          rfc: "IEM010101AAA",
+          imssReg: "Y60-00000-10-0",
+          address: "Ciudad de México (Datos simulados)",
+          activity: "Manufactura ligera y distribución comercial",
+          activitiesDesc: "Fabricación, ensamble, control de calidad, logística de entrega, atención comercial a clientes y gestión administrativa en planta única (centro de trabajo físico de 68 trabajadores).",
+          evaluator: "Lic. Demo Evaluador",
+          evaluatorRole: "Psicólogo Organizacional / Responsable NOM-035",
+          cedula: "0000000 (Demo SEP)",
+          legalRep: "Ing. Dirección General (Demo)",
+          cshRep: "Coord. Comisión de Seguridad e Higiene (Demo)",
+          budgetMxn: "$68.000 MXN (Referencial Demo)",
+          buzon: "buzon.nom035@ejemplo-mx.com",
+          totalWorkers: 68
+        }
       };
     }
     if (suite === "mdt58" && root.BivecMDT58) {
@@ -3544,10 +4103,14 @@
 
   function buildParticipationReceiptDocx(opts) {
     opts = opts || {};
+    var isMx = opts.suite === "nom035" || /nom-?035/i.test(String(opts.instrumentLabel || ""));
+    var privNote = isMx
+      ? "Arquitectura 0-PII (Nueva LFPDPPP 2025 México · NOM-035-STPS-2018): BIVEC Open Lab no solicita nombres, CURP ni correos electrónicos dentro del cuestionario. Entregar este comprobante permite acreditar cobertura sin revelar ninguna respuesta individual."
+      : "Arquitectura 0-PII (LOPDP Ecuador · AM MDT-2024-196): BIVEC Open Lab no solicita nombres, cédulas de identidad ni correos electrónicos dentro del cuestionario. Entregar este comprobante permite acreditar cobertura SUT sin revelar ninguna respuesta individual.";
     var parts = [
       pXml("BIVEC OPEN LAB · COMPROBANTE DE PARTICIPACIÓN ANÓNIMA (0 PII)", { bold: true, size: 16, color: TEAL_HEX, topRule: true, before: 0, after: 40 }),
       pXml("Constancia de Evaluación Completada", { bold: true, serif: true, size: 28, color: BRAND_HEX, before: 20, after: 55 }),
-      pXml("Se hace constar que el portador completó satisfactoriamente la evaluación de factores de riesgo psicosocial mediante enlace anónimo. Este comprobante sirve únicamente para acreditar cumplimiento de cobertura ante Talento Humano / SST y NO tiene vínculo alguno con las respuestas emitidas.", { before: 35, after: 80 }),
+      pXml("Se hace constar que el portador completó satisfactoriamente la evaluación de factores de riesgo psicosocial mediante enlace anónimo. Este comprobante sirve únicamente para acreditar cumplimiento de cobertura ante Recursos Humanos / SST y NO tiene vínculo alguno con las respuestas emitidas.", { before: 35, after: 80 }),
       tblXml(
         ["Campo de verificación de cobertura", "Registro"],
         [
@@ -3561,7 +4124,7 @@
         16,
         { keepTogether: true, rowHeight: 520 }
       ),
-      pXml("Arquitectura 0-PII (Nueva LFPDPPP 2025 México / LOPDP Ecuador): BIVEC Open Lab no solicita nombres, cédulas, CURP ni correos electrónicos dentro del cuestionario. Entregar este comprobante permite alcanzar el 100 % de cobertura sin revelar ninguna respuesta individual.", { size: 15, italic: true, color: "475569", before: 100, after: 40 })
+      pXml(privNote, { size: 15, italic: true, color: "475569", before: 100, after: 40 })
     ];
     return packageDocx(parts, "Constancia Participacion Anonima - BIVEC Open Lab", [], { noTitlePg: true, _async: !!opts._async });
   }
@@ -3574,10 +4137,12 @@
   }
 
   return {
-    version: "6.0.0",
+    version: "6.1.0",
     NOM035_DOMAIN_PLAYBOOK: NOM035_DOMAIN_PLAYBOOK,
+    NOM035_ITEM_ACTION_CLUSTERS: NOM035_ITEM_ACTION_CLUSTERS,
     MDT58_DIM_PLAYBOOK: MDT58_DIM_PLAYBOOK,
     MDT58_ITEM_ACTION_CLUSTERS: MDT58_ITEM_ACTION_CLUSTERS,
+    resolveMexicoComplianceTier: resolveMexicoComplianceTier,
     resolveEcuadorComplianceTier: resolveEcuadorComplianceTier,
     buildMdt58ChartSpecs: buildMdt58ChartSpecs,
     buildNom035ChartSpecs: buildNom035ChartSpecs,

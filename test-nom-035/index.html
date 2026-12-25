@@ -24,12 +24,10 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://somosbivec.com/nom-035/img/og-nom-035.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="preconnect" href="https://api.somosbivec.com" crossorigin />
-  <link rel="stylesheet" href="/shared/psicosocial-runner.css?v=20261224v180" />
-  <link rel="stylesheet" href="/shared/psicosocial-panel.css?v=20261224v180" />
+  <link rel="stylesheet" href="/shared/inter.css?v=20261224v182" />
+  <link rel="stylesheet" href="/shared/psicosocial-runner.css?v=20261224v182" />
+  <link rel="stylesheet" href="/shared/psicosocial-panel.css?v=20261224v182" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -225,10 +223,14 @@
         <div class="grid-2" style="margin-top:0.8rem;">
           <div class="field" style="margin:0;"><label for="sdSexo">Sexo (opcional)</label><select id="sdSexo"><option value="">Prefiero no indicar</option><option value="Mujer">Mujer</option><option value="Hombre">Hombre</option><option value="Otro">Otro</option></select></div>
           <div class="field" style="margin:0;"><label for="sdEdad">Rango de edad (opcional)</label><select id="sdEdad"><option value="">Prefiero no indicar</option><option value="18-25">18 a 25 años</option><option value="26-35">26 a 35 años</option><option value="36-45">36 a 45 años</option><option value="46-55">46 a 55 años</option><option value="56+">56 años o más</option></select></div>
-          <div class="field" style="margin:0;"><label for="sdAntig">Antigüedad en la empresa</label><select id="sdAntig"><option value="">Prefiero no indicar</option><option value="< 1 año">Menos de 1 año</option><option value="1-3 años">1 a 3 años</option><option value="3-5 años">3 a 5 años</option><option value="5-10 años">5 a 10 años</option><option value="> 10 años">Más de 10 años</option></select></div>
-          <div class="field" style="margin:0;"><label for="sdTurno">Turno habitual</label><select id="sdTurno"><option value="">Prefiero no indicar</option><option value="Diurno">Diurno</option><option value="Vespertino">Vespertino</option><option value="Nocturno">Nocturno</option><option value="Mixto / Rotativo">Mixto / Rotativo</option></select></div>
+          <div class="field" style="margin:0;"><label for="sdEstadoCivil">Estado civil (Guía V)</label><select id="sdEstadoCivil"><option value="">Prefiero no indicar</option><option value="Soltero/a">Soltero/a</option><option value="Casado/a">Casado/a</option><option value="Unión libre">Unión libre</option><option value="Divorciado/a">Divorciado/a</option><option value="Viudo/a">Viudo/a</option></select></div>
+          <div class="field" style="margin:0;"><label for="sdEscolaridad">Nivel de estudios (Guía V)</label><select id="sdEscolaridad"><option value="">Prefiero no indicar</option><option value="Primaria / Secundaria">Primaria / Secundaria</option><option value="Preparatoria / Bachillerato">Preparatoria / Bachillerato</option><option value="Técnico superior">Técnico superior</option><option value="Licenciatura / Ingeniería">Licenciatura / Ingeniería</option><option value="Posgrado">Posgrado (Maestría / Doctorado)</option></select></div>
+          <div class="field" style="margin:0;"><label for="sdPuesto">Tipo de puesto (Guía V)</label><select id="sdPuesto"><option value="">Prefiero no indicar</option><option value="Operativo / Técnico">Operativo / Técnico</option><option value="Administrativo / Profesional">Administrativo / Profesional</option><option value="Supervisión / Jefatura">Supervisión / Jefatura</option><option value="Dirección / Gerencia">Dirección / Gerencia</option></select></div>
+          <div class="field" style="margin:0;"><label for="sdContratacion">Tipo de contratación (Guía V)</label><select id="sdContratacion"><option value="">Prefiero no indicar</option><option value="Tiempo indeterminado">Tiempo indeterminado (Planta)</option><option value="Por obra o proyecto">Por obra o proyecto</option><option value="Tiempo determinado">Tiempo determinado (Temporal)</option><option value="Honorarios">Honorarios</option></select></div>
+          <div class="field" style="margin:0;"><label for="sdTurno">Tipo de jornada (Guía V)</label><select id="sdTurno"><option value="">Prefiero no indicar</option><option value="Diurno">Diurna (fija)</option><option value="Nocturno">Nocturna (fija)</option><option value="Mixto">Mixta</option></select></div>
+          <div class="field" style="margin:0;"><label for="sdRotacion">¿Realiza rotación de turnos?</label><select id="sdRotacion"><option value="">Prefiero no indicar</option><option value="No">No</option><option value="Sí">Sí</option></select></div>
         </div>
-        <div class="field" style="margin:0.75rem 0 0;"><label for="sdPuesto">Tipo de puesto (opcional)</label><select id="sdPuesto"><option value="">Prefiero no indicar</option><option value="Operativo / Técnico">Operativo / Técnico</option><option value="Administrativo / Profesional">Administrativo / Profesional</option><option value="Supervisión / Jefatura">Supervisión / Jefatura</option><option value="Dirección / Gerencia">Dirección / Gerencia</option></select></div>
+        <div class="field" style="margin:0.75rem 0 0;"><label for="sdAntig">Antigüedad en el centro de trabajo (Guía V)</label><select id="sdAntig"><option value="">Prefiero no indicar</option><option value="< 1 año">Menos de 1 año</option><option value="1-3 años">1 a 3 años</option><option value="3-5 años">3 a 5 años</option><option value="5-10 años">5 a 10 años</option><option value="> 10 años">Más de 10 años</option></select></div>
       </details>
 
       <div id="submitErrBox" class="err-alert" role="alert"></div>
@@ -270,13 +272,13 @@
   </div>
 </div>
 
-<script src="/shared/bivec-download.js?v=20261224v181" defer></script>
-<script src="/shared/bivec-consent-legal.js?v=20261224v181" defer></script>
-<script src="/shared/bivec-paywall.js?v=20261224v181" defer></script>
-<script src="/shared/bivec-local-roster.js?v=20261224v181" defer></script>
-<script src="/shared/nom035-engine.js?v=20261224v181"></script>
-<script src="/shared/psicosocial-reports.js?v=20261224v181"></script>
-<script src="/shared/psicosocial-panel.js?v=20261224v181"></script>
+<script src="/shared/bivec-download.js?v=20261224v182" defer></script>
+<script src="/shared/bivec-consent-legal.js?v=20261224v182" defer></script>
+<script src="/shared/bivec-paywall.js?v=20261224v182" defer></script>
+<script src="/shared/bivec-local-roster.js?v=20261224v182" defer></script>
+<script src="/shared/nom035-engine.js?v=20261224v182"></script>
+<script src="/shared/psicosocial-reports.js?v=20261224v182"></script>
+<script src="/shared/psicosocial-panel.js?v=20261224v182"></script>
 <script>
 (function () {
   "use strict";
@@ -291,14 +293,6 @@
   var participantCode = (qs.get("pid") || "").trim();
   var isDirectStart = qs.get("directo") === "1";
   var gParam = (qs.get("guia") || qs.get("g") || "").toLowerCase();
-
-  // Detect WhatsApp / Instagram / FB in-app webviews
-  try {
-    if (/FBAN|FBAV|Instagram|WhatsApp|Line\/|TikTok|WebView|; wv\)/i.test(navigator.userAgent || "")) {
-      var wb = document.getElementById("webviewBar");
-      if (wb) wb.style.display = "block";
-    }
-  } catch (e) {}
 
   // Panel mode (?panel=CODE)
   if (panelCode) {
@@ -397,7 +391,7 @@
 
   function saveProgress() {
     try {
-      sessionStorage.setItem(progKey(), JSON.stringify({
+      localStorage.setItem(progKey(), JSON.stringify({
         guide: ST.guide, stepIdx: ST.stepIdx, answers: ST.answers, filters: ST.filters,
         rts: ST.rts, startedAt: ST.startedAt, subId: ST.submissionId, ts: Date.now()
       }));
@@ -405,13 +399,17 @@
   }
   function loadProgress() {
     try {
-      var d = JSON.parse(sessionStorage.getItem(progKey()) || "null");
+      var raw = localStorage.getItem(progKey()) || sessionStorage.getItem(progKey());
+      var d = JSON.parse(raw || "null");
       if (!d || !d.answers || !Object.keys(d.answers).length) return null;
-      if (d.ts && (Date.now() - d.ts) > 86400000) { sessionStorage.removeItem(progKey()); return null; }
+      if (d.ts && (Date.now() - d.ts) > 86400000) { clearProgress(); return null; }
       return d;
     } catch (e) { return null; }
   }
-  function clearProgress() { try { sessionStorage.removeItem(progKey()); } catch (e) {} }
+  function clearProgress() {
+    try { localStorage.removeItem(progKey()); } catch (e) {}
+    try { sessionStorage.removeItem(progKey()); } catch (e) {}
+  }
 
   function setGuideUI(g) {
     ST.guide = g;
@@ -471,7 +469,8 @@
     var filters = ST.guide === "g2" ? NOM.GUIA2_FILTERS : NOM.GUIA3_FILTERS;
     var f1 = filters[0], f2 = filters[1];
     var domMap = {};
-    (ST.guide === "g2" ? NOM.GUIA2_DOMAINS : NOM.GUIA3_DOMAINS).forEach(function (d) {
+    var domSpec = ST.guide === "g2" ? NOM.G2_SPEC.domains : NOM.G3_SPEC.domains;
+    domSpec.forEach(function (d) {
       d.items.forEach(function (n) { domMap[n] = d.name; });
     });
 
@@ -505,7 +504,9 @@
     if (ST.stepIdx < 0) ST.stepIdx = 0;
     var s = steps[ST.stepIdx];
     var pct = Math.round(((ST.stepIdx + 1) / steps.length) * 100);
-    document.getElementById("headerCounter").textContent = (ST.stepIdx + 1) + " / " + steps.length;
+    var remItems = Math.max(0, steps.length - ST.stepIdx - 1);
+    var remMin = steps.length >= 30 ? Math.max(1, Math.ceil((remItems * 7.5) / 60)) : 0;
+    document.getElementById("headerCounter").textContent = (ST.stepIdx + 1) + " / " + steps.length + (remMin ? (" · ~" + remMin + " min") : "");
     document.getElementById("topBar").style.width = pct + "%";
     document.getElementById("qSubBadge").textContent = s.badge;
     document.getElementById("qAnchorTag").textContent = s.kind === "likert" ? "Escala DOF (Siempre a Nunca)" : "Respuesta Sí / No";
@@ -595,8 +596,17 @@
       else ST.fastStreak = 0;
     }
 
-    if (step.kind === "filter") ST.filters[step.id] = val;
-    else ST.answers[step.id] = val;
+    if (step.kind === "filter") {
+      ST.filters[step.id] = val;
+      if (val === false) {
+        var fltDef = (ST.guide === "g2" ? NOM.GUIA2_FILTERS : NOM.GUIA3_FILTERS).find(function (f) { return f.id === step.id; });
+        if (fltDef && Array.isArray(fltDef.appliesToItems)) {
+          fltDef.appliesToItems.forEach(function (itNo) { delete ST.answers[itNo]; });
+        }
+      }
+    } else {
+      ST.answers[step.id] = val;
+    }
 
     var host = document.getElementById("qOpts");
     host.querySelectorAll(".opt-btn").forEach(function (x) { x.classList.remove("selected"); });
@@ -760,11 +770,15 @@
     var res = ST.result || scoreCurrentAnswers();
     var tel = computeRtTelemetry();
     var sociodem = {
-      sexo: document.getElementById("sdSexo").value || "",
-      edad_rango: document.getElementById("sdEdad").value || "",
-      antiguedad: document.getElementById("sdAntig").value || "",
-      turno: document.getElementById("sdTurno").value || "",
-      puesto: document.getElementById("sdPuesto").value || ""
+      sexo: (document.getElementById("sdSexo") && document.getElementById("sdSexo").value) || "",
+      edad_rango: (document.getElementById("sdEdad") && document.getElementById("sdEdad").value) || "",
+      estado_civil: (document.getElementById("sdEstadoCivil") && document.getElementById("sdEstadoCivil").value) || "",
+      escolaridad: (document.getElementById("sdEscolaridad") && document.getElementById("sdEscolaridad").value) || "",
+      puesto: (document.getElementById("sdPuesto") && document.getElementById("sdPuesto").value) || "",
+      contratacion: (document.getElementById("sdContratacion") && document.getElementById("sdContratacion").value) || "",
+      turno: (document.getElementById("sdTurno") && document.getElementById("sdTurno").value) || "",
+      rotacion_turnos: (document.getElementById("sdRotacion") && document.getElementById("sdRotacion").value) || "",
+      antiguedad: (document.getElementById("sdAntig") && document.getElementById("sdAntig").value) || ""
     };
     Object.keys(sociodem).forEach(function (k) { if (!sociodem[k]) delete sociodem[k]; });
 
@@ -824,7 +838,7 @@
     var instLbl = isG1 ? "NOM-035 · Guía I (ATS)" : (res.guide === "g2" ? "NOM-035 · Guía II (46 ítems)" : "NOM-035 · Guía III (72 ítems)");
     var orgName = (ST.studyMeta && (ST.studyMeta.institution || ST.studyMeta.title)) || "Centro de trabajo";
 
-    var supportHtml = (isG1 && res.needsClinical)
+    var supportHtml = (isG1 && res.requiresClinicalReferral)
       ? '<div class="support-card"><strong>Orientación confidencial de apoyo emocional:</strong> Si en el último mes has vivido malestar persistente tras un evento laboral difícil, recuerda que cuentas con atención gratuita 24/7 en la <strong>Línea de la Vida (CONASAMA): 800 911 2000</strong> o puedes acercarte al servicio médico / psicología ocupacional de tu organización.</div>'
       : '';
 
@@ -890,6 +904,7 @@
 
     var html = '<div class="eyebrow"><span class="eyebrow-dot"></span> ' + badgeTop + '</div>';
     if (isG1) {
+      var g1Lvl = (res.level && typeof res.level === "object") ? res.level : { bg: "#F1F5F9", color: "#1E3A5F", label: res.requiresClinicalReferral ? "Requiere valoración clínica" : "Sin valoración requerida" };
       var secBars = [
         { lbl: "Sección I · Acontecimiento traumático severo", v: res.sections.I, max: 6, cut: 1 },
         { lbl: "Sección II · Recuerdos persistentes", v: res.sections.II, max: 2, cut: 1 },
@@ -901,31 +916,31 @@
         return '<div class="bar-row"><div class="bar-head"><span>' + s.lbl + '</span><span>' + s.v + ' / ' + s.max + ' · <strong style="color:' + (over ? '#B91C1C' : '#0F766E') + ';">' + (over ? 'Supera umbral' : 'Sin alerta') + '</strong></span></div><div class="bar-track"><div class="bar-fill" style="width:' + Math.max(4, pct) + '%;background:' + (over ? '#DC2626' : '#0F766E') + ';"></div></div></div>';
       }).join("");
       html +=
-        '<div class="band-hero" style="background:' + res.band.bg + ';border-color:' + res.band.color + ';">' +
-          '<div><div style="font-size:0.78rem;font-weight:700;color:' + res.band.color + ';">DICTAMEN OFICIAL DOF (GUÍA I)</div>' +
-          '<div style="font-size:1.3rem;font-weight:800;color:var(--ink);margin-top:3px;">' + esc(res.band.label) + '</div></div>' +
-          '<span class="badge-pill" style="background:' + res.band.color + ';color:#fff;">' + (res.needsClinical ? 'Canalización clínica' : 'Sin canalización') + '</span>' +
+        '<div class="band-hero" style="background:' + g1Lvl.bg + ';border-color:' + g1Lvl.color + ';">' +
+          '<div><div style="font-size:0.78rem;font-weight:700;color:' + g1Lvl.color + ';">DICTAMEN OFICIAL DOF (GUÍA I)</div>' +
+          '<div style="font-size:1.3rem;font-weight:800;color:var(--ink);margin-top:3px;">' + esc(g1Lvl.label) + '</div></div>' +
+          '<span class="badge-pill" style="background:' + g1Lvl.color + ';color:#fff;">' + (res.requiresClinicalReferral ? 'Canalización clínica' : 'Sin canalización') + '</span>' +
         '</div>' +
-        '<p style="color:var(--muted);font-size:0.89rem;margin:0 0 1rem;">' + esc(res.reason) + '</p>' +
+        '<p style="color:var(--muted);font-size:0.89rem;margin:0 0 1rem;">' + esc(res.summary || "") + '</p>' +
         secBars +
-        (res.needsClinical ? '<div class="support-card"><strong>Línea de la Vida (CONASAMA México):</strong> 800 911 2000 (24/7 gratuita). Conforme al Numeral 5.5, corresponde canalizar a valoración clínica privada (NOM-004-SSA3-2012).</div>' : '');
+        (res.requiresClinicalReferral ? '<div class="support-card"><strong>Línea de la Vida (CONASAMA México):</strong> 800 911 2000 (24/7 gratuita). Conforme al Numeral 5.5, corresponde canalizar a valoración clínica privada (NOM-004-SSA3-2012).</div>' : '');
     } else {
       var catBars = res.categories.map(function (c) {
-        var max = Math.max(1, c.max || (c.items ? c.items.length * 4 : 40));
+        var max = Math.max(1, c.max || 40);
         var pct = Math.min(100, Math.round((c.score / max) * 100));
-        return '<div class="bar-row"><div class="bar-head"><span>' + esc(c.name) + '</span><span>' + c.score + ' pts · <strong style="color:' + c.band.color + ';">' + c.band.label + '</strong></span></div><div class="bar-track"><div class="bar-fill" style="width:' + Math.max(4, pct) + '%;background:' + c.band.color + ';"></div></div></div>';
+        return '<div class="bar-row"><div class="bar-head"><span>' + esc(c.name) + '</span><span>' + c.score + ' pts · <strong style="color:' + c.color + ';">' + esc(c.levelLabel) + '</strong></span></div><div class="bar-track"><div class="bar-fill" style="width:' + Math.max(4, pct) + '%;background:' + c.color + ';"></div></div></div>';
       }).join("");
       var domRows = res.domains.map(function (d) {
-        return '<tr><td><strong>' + esc(d.name) + '</strong></td><td>' + d.score + '</td><td><span class="badge-pill" style="background:' + d.band.bg + ';color:' + d.band.color + ';">' + d.band.label + '</span></td></tr>';
+        return '<tr><td><strong>' + esc(d.name) + '</strong></td><td>' + d.score + '</td><td><span class="badge-pill" style="background:' + d.bg + ';color:' + d.color + ';">' + esc(d.levelLabel) + '</span></td></tr>';
       }).join("");
       var dimRows = (res.dimensions || []).map(function (dm) {
-        return '<tr><td>' + esc(dm.name) + '</td><td>' + dm.score + ' / ' + dm.max + '</td><td>' + dm.pct + ' %</td></tr>';
+        return '<tr><td>' + esc(dm.name) + '</td><td>' + dm.score + ' / ' + dm.max + '</td><td>' + (dm.riskPct != null ? dm.riskPct : 0) + ' %</td></tr>';
       }).join("");
       html +=
-        '<div class="band-hero" style="background:' + res.band.bg + ';border-color:' + res.band.color + ';">' +
-          '<div><div style="font-size:0.78rem;font-weight:700;color:' + res.band.color + ';">CALIFICACIÓN PERSONAL ' + (res.guide === 'g2' ? 'GUÍA II (46 ÍTEMS)' : 'GUÍA III (72 ÍTEMS)') + '</div>' +
-          '<div class="band-score" style="color:var(--ink);">' + res.total + ' <span style="font-size:0.95rem;font-weight:600;color:var(--muted);">puntos</span></div></div>' +
-          '<span class="badge-pill" style="background:' + res.band.color + ';color:#fff;">' + esc(res.band.label) + '</span>' +
+        '<div class="band-hero" style="background:' + res.bg + ';border-color:' + res.color + ';">' +
+          '<div><div style="font-size:0.78rem;font-weight:700;color:' + res.color + ';">CALIFICACIÓN PERSONAL ' + (res.guide === 'g2' ? 'GUÍA II (46 ÍTEMS)' : 'GUÍA III (72 ÍTEMS)') + '</div>' +
+          '<div class="band-score" style="color:var(--ink);">' + res.cFinal + ' <span style="font-size:0.95rem;font-weight:600;color:var(--muted);">puntos</span></div></div>' +
+          '<span class="badge-pill" style="background:' + res.color + ';color:#fff;">' + esc(res.levelLabel) + '</span>' +
         '</div>' +
         '<h3 style="font-size:1rem;color:var(--accent);margin:1rem 0 0.45rem;">Resultados por Categoría Oficial DOF</h3>' + catBars +
         '<h3 style="font-size:1rem;color:var(--accent);margin:1.15rem 0 0.45rem;">Resultados por Dominio Oficial DOF</h3>' +

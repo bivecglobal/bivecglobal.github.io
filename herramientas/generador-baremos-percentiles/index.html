@@ -159,13 +159,12 @@
   ]
 }
 </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <!-- BIVEC:CHROME:START -->
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
+  <link rel="stylesheet" href="/shared/inter.css?v=20261224v182" />
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261224v172" />
-  <script src="/shared/bivec-chrome.js?v=20261224v172" defer></script>
+  <script src="/shared/bivec-chrome.js?v=20261224v182" defer></script>
+<script src="/shared/bivec-docx-apa7.js?v=20261224v182" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -503,7 +502,7 @@
 
       <div class="bvc-ftr-col">
         <p class="bvc-ftr-h">Tests validados</p>
-        <a href="/evaluacion/">Catálogo de 4 tests</a>
+        <a href="/evaluacion/">Catálogo de 6 instrumentos</a>
         <a href="/big-five/">Big Five (IPIP-NEO-120)</a>
         <a href="/phq-gad/">PHQ-9 y GAD-7</a>
         <a href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
@@ -576,35 +575,41 @@ function loadNormSample() {
   calcNorms();
 }
 
+function parseLocNum(raw) {
+  var s = String(raw == null ? "" : raw).trim().replace(/^"|"$/g, "").replace(/\u00A0/g, "").replace(/\s+/g, "");
+  if (!s) return NaN;
+  if (/^-?,\d+$/.test(s)) s = s.replace(",", "0.");
+  else if (/^-?\.\d+$/.test(s)) s = s.replace(".", "0.");
+  else if (/^-?\d{1,3}(?:\.\d{3})+,\d+$/.test(s)) s = s.replace(/\./g, "").replace(",", ".");
+  else if (/^-?\d{1,3}(?:,\d{3})+\.\d+$/.test(s)) s = s.replace(/,/g, "");
+  else if (/^-?\d+,\d+$/.test(s)) s = s.replace(",", ".");
+  if (!/^-?\d+(?:\.\d+)?$/.test(s)) return NaN;
+  var v = Number(s);
+  return Number.isFinite(v) ? v : NaN;
+}
+
 function parseScores(raw) {
   var lines = String(raw || "").split(/\r?\n/);
   var vals = [];
   lines.forEach(function (line) {
     var trimmed = line.trim();
     if (!trimmed) return;
-    // Tab or semicolon rows (e.g. "PAC-01\t54" or "42\t45\t48")
     if (trimmed.indexOf("\t") >= 0 || trimmed.indexOf(";") >= 0) {
       var parts = trimmed.split(/[\t;]+/).map(function (p) { return p.trim(); }).filter(Boolean);
-      var start = (parts.length === 2 && !/^-?\d+(?:[.,]\d+)?$/.test(parts[0])) ? 1 : 0;
+      var start = (parts.length === 2 && !Number.isFinite(parseLocNum(parts[0]))) ? 1 : 0;
       for (var i = start; i < parts.length; i++) {
-        var c = parts[i].replace(",", ".");
-        if (/^-?\d+(?:\.\d+)?$/.test(c)) {
-          var v = parseFloat(c);
-          if (Number.isFinite(v)) vals.push(v);
-        }
+        var v = parseLocNum(parts[i]);
+        if (Number.isFinite(v)) vals.push(v);
       }
       return;
     }
-    // Space-separated or comma-separated numbers (preserving LATAM decimal comma like "3,5 4,0")
-    var hasCommaList = /, +/.test(trimmed) || trimmed.split(",").length > 2;
-    var norm = hasCommaList ? trimmed.replace(/,/g, " ") : trimmed.replace(/(\d),(\d)/g, "$1.$2");
-    var toks = norm.split(/[\s,]+/).filter(Boolean);
-    var start2 = (toks.length === 2 && !/^-?\d+(?:\.\d+)?$/.test(toks[0])) ? 1 : 0;
+    var ws = trimmed.split(/\s+/).filter(Boolean);
+    var looksSpaceDec = ws.length >= 2 && ws.some(function (t) { return /^-?(?:\d*,\d+|\d{1,3}(?:\.\d{3})+,\d+)$/.test(t); }) && !/,\s/.test(trimmed);
+    var toks = looksSpaceDec ? ws : (/, +/.test(trimmed) || (trimmed.split(",").length > 2 && !/^-?\d{1,3}(?:,\d{3})+\.\d+$/.test(trimmed)) ? trimmed.split(/[\s,]+/).filter(Boolean) : ws);
+    var start2 = (toks.length === 2 && !Number.isFinite(parseLocNum(toks[0]))) ? 1 : 0;
     for (var j = start2; j < toks.length; j++) {
-      if (/^-?\d+(?:\.\d+)?$/.test(toks[j])) {
-        var v2 = parseFloat(toks[j]);
-        if (Number.isFinite(v2)) vals.push(v2);
-      }
+      var v2 = parseLocNum(toks[j]);
+      if (Number.isFinite(v2)) vals.push(v2);
     }
   });
   return vals;

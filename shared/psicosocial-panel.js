@@ -348,9 +348,10 @@
       y += 15;
     });
 
+    var isMxRec = cfg.suite === "nom035" || /nom-?035/i.test(String(cfg.instrumentLabel || ""));
     doc.setFillColor(248, 250, 252); doc.roundedRect(M, y + 4, CW, 28, 2.5, 2.5, "F");
     doc.setFont("helvetica", "bold"); doc.setFontSize(8.5); doc.setTextColor(20, 43, 71);
-    doc.text("Garantía de Anonimato (Nueva LFPDPPP 2025 MX / LOPDP EC):", M + 5, y + 12);
+    doc.text(isMxRec ? "Garantía de Anonimato (Nueva LFPDPPP 2025 · NOM-035 México):" : "Garantía de Anonimato (LOPDP · AM MDT-2024-196 Ecuador):", M + 5, y + 12);
     doc.setFont("helvetica", "normal"); doc.setFontSize(8.3); doc.setTextColor(71, 85, 105);
     var noteLines = doc.splitTextToSize("Este comprobante acredita únicamente que el cuestionario fue completado para medir la cobertura organizacional. El código de folio no tiene ningún vínculo técnico con las respuestas emitidas, las cuales se analizan exclusivamente de forma colectiva (áreas n >= 5).", CW - 10);
     doc.text(noteLines, M + 5, y + 18);
@@ -405,9 +406,12 @@
     var uLines = doc.splitTextToSize(url, CW - 10);
     doc.text(uLines, W / 2, qrY + qrSize + 34, { align: "center" });
 
+    var isMxQr = cfg.suite === "nom035" || /nom-?035/i.test(String(instLbl || url || ""));
     var sy = qrY + qrSize + 52;
     var steps = [
-      "1. Es 100 % anónimo: no te pedirá nombre, cédula, CURP ni correo electrónico.",
+      isMxQr
+        ? "1. Es 100 % anónimo: no te pedirá nombre, CURP ni correo electrónico (Nueva LFPDPPP 2025)."
+        : "1. Es 100 % anónimo: no te pedirá nombre, cédula de identidad ni correo electrónico (LOPDP).",
       "2. Tarda entre 5 y 10 minutos desde cualquier teléfono o computadora.",
       "3. Al finalizar recibirás un folio anónimo (sin vínculo con tus respuestas) para acreditar tu participación.",
       "4. Áreas con menos de 5 personas se protegen automáticamente (supresión estadística)."
@@ -564,9 +568,12 @@
     doc.text(tLines, M, y); y += tLines.length * 6.2 + 1;
     addParagraph((st.title || folio) + (org.name ? ("  |  " + org.name) : "") + (isGroup ? ("  |  n = " + res.n) : "  |  Autoevaluación / Individual"), { size: 8.8, color: "#475569", after: 3 });
     if (!isG1) {
+      var bannerMain = suite === "nom035"
+        ? "RESUMEN EJECUTIVO PARA DIRECCIÓN (PDF A4): Para inspección formal STPS (Numeral 7.7 incisos a-h, Programa 8.4 y Acta 7.8), utiliza el Documento Maestro editable en Word (.docx) incluido en la Carpeta NOM-035 (.zip)."
+        : "RESUMEN EJECUTIVO PARA DIRECCIÓN (PDF A4): Para inspección formal MDT/SUT Ecuador (9 secciones, Matriz Cualitativa 28.1, PEDVAL y firmas D.E. 255 / SISAT), utiliza el Documento Maestro editable en Word (.docx) incluido en la Carpeta SUT (.zip).";
       addBanner(
         isGroup
-          ? "RESUMEN EJECUTIVO PARA DIRECCIÓN (PDF A4): Para inspección formal STPS (Numeral 7.7 incisos a-h) o SUT Ecuador (9 secciones + 5 firmas), utiliza el Documento Maestro editable en Word (.docx) incluido en la Carpeta .zip."
+          ? bannerMain
           : "RESUMEN PERSONAL / MODO PRUEBA (n = 1): Documento de autoevaluación individual sin validez como informe colectivo empresarial.",
         "#EEF3F9", "#142B47"
       );
@@ -609,8 +616,16 @@
     } else if (suite === "nom035") {
       var cVal = isGroup ? res.cFinalMean.toFixed(1).replace(".", ",") : String(res.cFinal);
       var hiD = (res.domains || []).filter(function (d) { return d.level === "alto" || d.level === "muy_alto"; }).length;
+      var isMxSupPdf = isGroup && res.n < 5;
+      var popPdfMx = Math.max(isGroup ? res.n : 1, Number(org.totalWorkers) || (isGroup ? res.n : 1));
+      var mxTierPdf = (REP && REP.resolveMexicoComplianceTier) ? REP.resolveMexicoComplianceTier(popPdfMx, res.guide, isGroup ? res.n : 1) : null;
+      if (isMxSupPdf) {
+        addBanner("PROTECCIÓN LFPDPPP ACTIVA (n = " + res.n + " < 5) · MUESTRA INSUFICIENTE PARA ANONIMATO k >= 5: PROHIBIDO SU USO EN AUDITORÍA STPS / LFPDPPP. Se suprimen áreas y porcentajes individuales para impedir reidentificación (Nueva LFPDPPP 2025).", "#FEE2E2", "#991B1B");
+      } else if (isGroup && mxTierPdf && mxTierPdf.alertMsg) {
+        addBanner("ADVERTENCIA STPS: " + mxTierPdf.alertMsg, "#FEE2E2", "#991B1B");
+      }
       addKpiStrip([
-        { label: isGroup ? "Evaluados (n)" : "Modalidad", value: isGroup ? String(res.n) : "Individual", sub: res.title || res.guide },
+        { label: isGroup ? "Evaluados / Mín." : "Modalidad", value: isGroup ? (res.n + " / " + (mxTierPdf && mxTierPdf.minRequired ? mxTierPdf.minRequired : popPdfMx)) : "Individual", sub: isMxSupPdf ? "Piloto n < 5 (LFPDPPP)" : (res.title || res.guide) },
         { label: "Calificación C_final", value: cVal, sub: "Máx. " + (res.guide === "g2" ? "184" : "288") + " pts DOF", accent: "#0F766E" },
         { label: "Nivel de Riesgo DOF", value: (res.levelLabel || "").toUpperCase(), sub: "Vigencia: 2 años", accent: res.color, valColor: res.color },
         { label: "Dominios Alto/MA", value: hiD + " / " + (res.domains || []).length, sub: "Capítulo 8 STPS", accent: hiD > 0 ? "#DC2626" : "#0F766E", valColor: hiD > 0 ? "#DC2626" : "#0F766E" }
@@ -626,15 +641,18 @@
         return { label: d.name, value: val, max: mx, color: d.color, badge: (isGroup ? val.toFixed(1).replace(".", ",") : val) + "/" + mx + " · " + d.levelLabel };
       }));
       addHeading("2. Resumen Oficial por Categorías");
-      addTable(isGroup ? ["Categoría NOM-035", "Promedio", "Nivel", "% Alto/MA"] : ["Categoría NOM-035", "Puntaje", "Nivel"], (res.categories || []).map(function (c) {
+      var showPctPdfMx = isGroup && !isMxSupPdf;
+      addTable(showPctPdfMx ? ["Categoría NOM-035", "Promedio", "Nivel", "% Alto/MA"] : ["Categoría NOM-035", isGroup ? "Promedio" : "Puntaje", "Nivel"], (res.categories || []).map(function (c) {
         var lvlCell = { t: c.levelLabel, fill: c.bg, color: c.textColor || c.color, bold: true };
-        return isGroup ? [c.name, c.mean.toFixed(2).replace(".", ","), lvlCell, c.highRiskPct + " %"] : [c.name, c.score + " / " + c.max, lvlCell];
-      }), isGroup ? [92, 26, 36, 26] : [108, 30, 42]);
-      if (isGroup && res.areas && res.areas.length) {
+        return showPctPdfMx ? [c.name, c.mean.toFixed(2).replace(".", ","), lvlCell, c.highRiskPct + " %"] : [c.name, isGroup ? c.mean.toFixed(2).replace(".", ",") : (c.score + " / " + c.max), lvlCell];
+      }), showPctPdfMx ? [92, 26, 36, 26] : [108, 30, 42]);
+      if (isGroup && !isMxSupPdf && res.areas && res.areas.length) {
         addHeading("3. Desglose por Área (confidencialidad n >= 5 y supresión anti-sustracción)");
         addTable(["Área", "n", "Promedio", "Nivel", "% Alto/MA"], res.areas.map(function (a) {
           return a.suppressed ? [a.area, "-", a.note || "Protegido (n < 5)", "-", "-"] : [a.area, String(a.n), a.mean.toFixed(1).replace(".", ","), { t: a.levelLabel, color: a.color, bold: true }, a.highRiskPct + " %"];
         }), [62, 16, 38, 38, 26]);
+      } else if (isMxSupPdf) {
+        addParagraph("Desglose por área suprimido automáticamente conforme a la Nueva LFPDPPP 2025 (muestra global n = " + res.n + " < 5).", { italic: true, size: 8.1, color: "#64748B" });
       }
       var pbNom = REP.NOM035_DOMAIN_PLAYBOOK || {};
       var critN = sDoms.filter(function (d) { return d.level === "alto" || d.level === "muy_alto" || d.level === "medio"; });
@@ -788,7 +806,8 @@
           name: st.institution || wsDef.institution || wsDef.clinic || "",
           evaluator: st.report_evaluator || wsDef.evaluator || "",
           logo: wsDef.logo || (function(){ try { return localStorage.getItem("bivec:report_logo_dataurl") || ""; } catch(e){ return ""; } })(),
-          rfc: "", address: "", activity: "", cedula: "",
+          rfc: "", imssReg: "", address: "", activity: "", activitiesDesc: "", cedula: "",
+          evaluatorRole: "", cshRep: "", buzon: "", budgetMxn: "",
           ruc: "", city: "", ciiu: "", activityRisk: "medio",
           psychologist: "", psychologistReg: "", doctor: "", doctorReg: "",
           evaluatorReg: "", legalRep: "", delegate: "", delegateAlternate: "",
@@ -954,8 +973,11 @@
       } else {
         // Legacy IND-* for G2/G3 or MDT-58 (clearly labeled Pilot/Autoevaluación)
         var scoreLabel = suite === "nom035" ? (res.cFinal + " / " + res.maxScore + " · " + res.levelLabel) : (res.total + " / 232 · " + res.band.label);
+        var indScopeTxt = suite === "nom035"
+          ? "Este reporte personal no sustituye el diagnóstico grupal exigido por la STPS (Numeral 7.7 · NOM-035-STPS-2018). Para evaluar a tu centro de trabajo crea un enlace grupal anónimo."
+          : "Este reporte personal no sustituye el diagnóstico grupal exigido por el Ministerio del Trabajo (SUT Ecuador · AM MDT-2024-196 · LOPDP). Para evaluar a tu empresa crea un enlace grupal anónimo.";
         html +=
-          '<div class="pp-scope-banner"><strong>Modo Prueba / Autoevaluación Individual (n = 1):</strong> Este reporte personal no sustituye el diagnóstico grupal exigido por STPS (Numeral 7.7) o SUT Ecuador (LOPDP). Para evaluar a tu empresa crea un enlace grupal anónimo.</div>' +
+          '<div class="pp-scope-banner"><strong>Modo Prueba / Autoevaluación Individual (n = 1):</strong> ' + indScopeTxt + '</div>' +
           '<div class="pp-card">' +
             '<div class="pp-head-row"><span class="pp-pill">' + esc(urls.label) + '</span><span class="pp-pill ok">Evaluación piloto individual</span></div>' +
             '<h1 class="pp-h1">' + esc(st.title || folio) + '</h1>' +
@@ -1103,6 +1125,13 @@
         : '';
 
       if (suite === "nom035") {
+        var isMxSup = grp.n < 5;
+        var nomNMx = Math.max(grp.n, Number(state.orgForm.totalWorkers) || grp.n);
+        var covPctMx = Math.min(100, (grp.n / Math.max(1, nomNMx)) * 100);
+        var mxTier = (global.BivecPsicoReports && global.BivecPsicoReports.resolveMexicoComplianceTier)
+          ? global.BivecPsicoReports.resolveMexicoComplianceTier(nomNMx, grp.guide, grp.n)
+          : null;
+        var hiDomMx = grp.domains.filter(function (dm) { return dm.level === "alto" || dm.level === "muy_alto"; }).length;
         var d = grp.distribution || {};
         var tiers = [
           { k: "nulo", l: "Nulo", c: "#0284c7" }, { k: "bajo", l: "Bajo", c: "#15803d" },
@@ -1121,24 +1150,39 @@
         var visibleDoms = isUnlocked ? sortedDoms : sortedDoms.slice(0, 2);
         var domBars = visibleDoms.map(function (dm) {
           var pct = Math.min(100, Math.round((dm.mean / Math.max(1, dm.max)) * 100));
-          return '<div class="pp-bar-row"><div class="pp-bar-head"><span>' + esc(dm.name) + '</span><span>' + dm.mean.toFixed(1).replace(".", ",") + ' · <strong style="color:' + dm.color + ';">' + dm.levelLabel + '</strong> (' + dm.highRiskPct + '% A/MA)</span></div><div class="pp-bar-track"><div class="pp-bar-fill" style="width:' + pct + '%;background:' + dm.color + ';"></div></div></div>';
+          return '<div class="pp-bar-row"><div class="pp-bar-head"><span>' + esc(dm.name) + '</span><span>' + dm.mean.toFixed(1).replace(".", ",") + ' · <strong style="color:' + dm.color + ';">' + dm.levelLabel + '</strong>' + (isMxSup ? '' : (' (' + dm.highRiskPct + '% A/MA)')) + '</span></div><div class="pp-bar-track"><div class="pp-bar-fill" style="width:' + pct + '%;background:' + dm.color + ';"></div></div></div>';
         }).join("");
 
+        var mxPilotBanner = isMxSup
+          ? '<div class="pp-scope-banner conf"><strong>Protección Nueva LFPDPPP 2025 activa (muestra n = ' + grp.n + ' &lt; 5):</strong> Por debajo de 5 participantes, el sistema suprime automáticamente Anexo 1 (46/72 reactivos), áreas, sociodemográficos y porcentajes individuales en Word/Excel/PDF para impedir reidentificación. Reúne al menos 5 respuestas para emitir un informe auditable.</div>'
+          : '';
+        var mxAlertBanner = (!isMxSup && mxTier && mxTier.alertMsg)
+          ? '<div class="pp-scope-banner conf"><strong>Alerta de cobertura / instrumento STPS:</strong> ' + esc(mxTier.alertMsg) + '</div>'
+          : '';
+        var mxKpiGrid =
+          '<div class="pp-kpi-grid">' +
+            '<div class="pp-kpi-card" style="border-top-color:' + ((mxTier && mxTier.sampleInsufficient) ? '#dc2626' : '#142b47') + ';"><small>Cobertura / Ec. 1</small><strong style="color:' + ((mxTier && mxTier.sampleInsufficient) ? '#dc2626' : '#0f172a') + ';">' + covPctMx.toFixed(1).replace(".", ",") + ' %</strong><span>' + grp.n + ' de ' + nomNMx + ' (Mín. ' + (mxTier && mxTier.minRequired ? mxTier.minRequired : 'Exento') + ')</span></div>' +
+            '<div class="pp-kpi-card" style="border-top-color:#0f766e;"><small>C_final Promedio</small><strong>' + grp.cFinalMean.toFixed(1).replace(".", ",") + '</strong><span>' + esc(grp.levelLabel) + ((!isMxSup && grp.reliability) ? (' · α=' + grp.reliability.cronbachAlpha.toFixed(2).replace(".", ",")) : '') + '</span></div>' +
+            '<div class="pp-kpi-card" style="border-top-color:' + ((mxTier && mxTier.guideMismatch) ? '#dc2626' : '#142b47') + ';"><small>Régimen STPS</small><strong style="font-size:.96rem;color:' + ((mxTier && mxTier.guideMismatch) ? '#dc2626' : '#0f172a') + ';">' + esc(mxTier ? (mxTier.tierCode === "micro_1_15" ? "1-15 (Exento)" : (mxTier.tierCode === "pequena_16_50" ? "16-50 (100%)" : "51+ (Ec. 1)")) : "NOM-035") + '</strong><span>' + esc(mxTier ? ("PEC Tabla 1: " + mxTier.pecN + " entrevistas") : "Configura N en Ajustes") + '</span></div>' +
+            '<div class="pp-kpi-card" style="border-top-color:' + (hiDomMx > 0 ? '#dc2626' : '#0f766e') + ';"><small>Dominios Alto/M.Alto</small><strong style="color:' + (hiDomMx > 0 ? '#dc2626' : '#0f766e') + ';">' + hiDomMx + ' / ' + grp.domains.length + '</strong><span>' + (hiDomMx > 0 ? 'Activa Programa 8.4' : 'Mantenimiento 7.8') + '</span></div>' +
+          '</div>';
+
         html +=
+          mxPilotBanner +
+          mxAlertBanner +
+          mxKpiGrid +
           '<div class="pp-card">' +
             '<div class="pp-verdict" style="background:' + grp.bg + ';border-color:' + grp.color + ';">' +
-              '<div><div style="font-size:.76rem;font-weight:800;color:#475569;">CALIFICACIÓN GLOBAL DEL CENTRO (C_FINAL PROMEDIO)</div><div class="pp-verdict-score">' + grp.cFinalMean.toFixed(1).replace(".", ",") + (grp.reliability ? (' <span style="font-size:.82rem;font-weight:600;color:#64748b;">· α = ' + grp.reliability.cronbachAlpha.toFixed(2).replace(".", ",") + '</span>') : '') + '</div></div>' +
+              '<div><div style="font-size:.76rem;font-weight:800;color:#475569;">CALIFICACIÓN GLOBAL DEL CENTRO (C_FINAL PROMEDIO)</div><div class="pp-verdict-score">' + grp.cFinalMean.toFixed(1).replace(".", ",") + ((!isMxSup && grp.reliability) ? (' <span style="font-size:.82rem;font-weight:600;color:#64748b;">· α = ' + grp.reliability.cronbachAlpha.toFixed(2).replace(".", ",") + '</span>') : '') + '</div></div>' +
               '<span class="pp-pill" style="background:' + grp.color + ';color:#fff;font-size:.86rem;padding:6px 14px;">Riesgo ' + grp.levelLabel + '</span>' +
             '</div>' +
-            '<h2 class="pp-h2">Distribución del personal por nivel de riesgo (5 niveles DOF)</h2>' +
-            '<div class="pp-dist-bar">' + segs + '</div><div class="pp-dist-leg">' + leg + '</div>' +
+            (isMxSup ? '<p class="pp-sub">Distribución porcentual suprimida mientras n &lt; 5 (Nueva LFPDPPP 2025 / k-anonimato).</p>' : ('<h2 class="pp-h2">Distribución del personal por nivel de riesgo (5 niveles DOF)</h2><div class="pp-dist-bar">' + segs + '</div><div class="pp-dist-leg">' + leg + '</div>')) +
             '<h2 class="pp-h2" style="margin-top:16px;">' + (isUnlocked ? 'Dominios priorizados (mayor a menor riesgo)' : 'Top 2 dominios prioritarios (vista preliminar)') + '</h2>' + domBars +
           '</div>';
 
         if (!isUnlocked) return html + lockTeaser;
 
-        // Unlocked full cards: Heatmap, Areas, Top 8, Tools
-        if (grp.areaDomainMatrix && grp.areaDomainMatrix.length) {
+        if (!isMxSup && grp.areaDomainMatrix && grp.areaDomainMatrix.length) {
           var hCols = grp.domains.map(function (dm) { return '<th style="font-size:.7rem;">' + esc(dm.name.split(" ").slice(0, 2).join(" ")) + '</th>'; }).join("");
           var hRows = grp.areaDomainMatrix.map(function (row) {
             return '<tr><td><strong>' + esc(row.area) + '</strong> (' + row.n + ')</td>' + row.domains.map(function (dc) {
@@ -1147,11 +1191,13 @@
           }).join("");
           html += '<div class="pp-card"><h2 class="pp-h2">Mapa de Calor Área × Dominio (áreas n &ge; 5)</h2><div class="pp-tbl-wrap"><table class="pp-tbl"><thead><tr><th>Área</th>' + hCols + '</tr></thead><tbody>' + hRows + '</tbody></table></div></div>';
         }
-        var areaRows = grp.areas.map(function (a) {
-          if (a.suppressed) return '<tr><td>' + esc(a.area) + '</td><td colspan="4" style="font-style:italic;color:#64748b;">' + esc(a.note) + '</td></tr>';
-          return '<tr><td><strong>' + esc(a.area) + '</strong></td><td>' + a.n + '</td><td>' + a.mean.toFixed(1).replace(".", ",") + '</td><td><strong style="color:' + a.color + ';">' + a.levelLabel + '</strong></td><td>' + a.highRiskPct + ' %</td></tr>';
-        }).join("");
-        html += '<div class="pp-card"><h2 class="pp-h2">Desglose por Área (n &ge; 5 + supresión anti-sustracción)</h2><div class="pp-tbl-wrap"><table class="pp-tbl"><thead><tr><th>Área</th><th>n</th><th>Media</th><th>Nivel</th><th>% A/MA</th></tr></thead><tbody>' + areaRows + '</tbody></table></div></div>';
+        if (!isMxSup) {
+          var areaRows = grp.areas.map(function (a) {
+            if (a.suppressed) return '<tr><td>' + esc(a.area) + '</td><td colspan="4" style="font-style:italic;color:#64748b;">' + esc(a.note) + '</td></tr>';
+            return '<tr><td><strong>' + esc(a.area) + '</strong></td><td>' + a.n + '</td><td>' + a.mean.toFixed(1).replace(".", ",") + '</td><td><strong style="color:' + a.color + ';">' + a.levelLabel + '</strong></td><td>' + a.highRiskPct + ' %</td></tr>';
+          }).join("");
+          html += '<div class="pp-card"><h2 class="pp-h2">Desglose por Área (n &ge; 5 + supresión anti-sustracción)</h2><div class="pp-tbl-wrap"><table class="pp-tbl"><thead><tr><th>Área</th><th>n</th><th>Media</th><th>Nivel</th><th>% A/MA</th></tr></thead><tbody>' + areaRows + '</tbody></table></div></div>';
+        }
         html += buildAuditToolsCard(true);
       } else {
         // ECUADOR MDT-58 (v18.1 — Hard LOPDP n < 5 Gate + 4-Card KPI Strip + 3-Level PEDVAL)
@@ -1253,7 +1299,7 @@
       });
 
       var banner = isG1
-        ? '<div class="pp-scope-banner conf"><strong>Bóveda Clínica Guía I (ATS · Numeral 5.5):</strong> Haz clic únicamente en los casos marcados con <strong>Canalización clínica</strong> para emitir su Carta de Canalización bajo secreto profesional.</div>'
+        ? '<div class="pp-scope-banner conf" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;"><div><strong>Bóveda Clínica Guía I (ATS · Numeral 5.5):</strong> Haz clic únicamente en los casos marcados con <strong>Canalización clínica</strong> para emitir su Carta de Canalización bajo secreto profesional.</div>' + (global.BivecLocalRoster ? '<button type="button" class="pp-btn pp-btn-soft pp-btn-sm" id="ppOpenLocalRoster">Vincular padrón local (0-PII)</button>' : '') + '</div>'
         : '<div class="pp-scope-banner"><strong>Blindaje legal activo (' + (suite === "nom035" ? 'Nueva LFPDPPP 2025 / NOM-035' : 'LOPDP Ecuador / Res. SPDP-SPD-2026-0055-R') + '):</strong> Por protección de datos sensibles, el acceso a respuestas o puntajes individuales está deshabilitado en encuestas organizacionales. Aquí solo puedes auditar consistencia y <strong>eliminar respuestas de prueba</strong> antes de generar tu informe oficial.</div>';
 
       var rowsHtml = filtered.map(function (x) {
@@ -1305,12 +1351,20 @@
             '<div class="pp-field"><label>Razón social / Centro de trabajo</label><input id="psOrg" value="' + esc(state.orgForm.name || "") + '" /></div>' +
             '<div class="pp-field" style="grid-column:1 / -1;"><label>Áreas cerradas (separadas por coma · evita errores de escritura)</label><input id="psAreas" value="' + esc(state.areasList.join(", ")) + '" placeholder="Ej. Administración, Operaciones, Ventas, Logística" /></div>' +
             (isMx
-              ? '<div class="pp-field"><label>RFC (opcional)</label><input id="psRfc" value="' + esc(state.orgForm.rfc || "") + '" /></div>' +
-                '<div class="pp-field"><label>Domicilio</label><input id="psAddr" value="' + esc(state.orgForm.address || "") + '" /></div>' +
-                '<div class="pp-field"><label>Actividad / Giro</label><input id="psAct" value="' + esc(state.orgForm.activity || "") + '" /></div>' +
-                '<div class="pp-field"><label>Plantilla total (N)</label><input id="psN" type="number" min="1" value="' + esc(state.orgForm.totalWorkers || 1) + '" /></div>' +
-                '<div class="pp-field"><label>Nombre del responsable</label><input id="psEval" value="' + esc(state.orgForm.evaluator || "") + '" /></div>' +
-                '<div class="pp-field"><label>Cédula profesional</label><input id="psCed" value="' + esc(state.orgForm.cedula || "") + '" /></div>'
+              ? '<div class="pp-field"><label>RFC (opcional)</label><input id="psRfc" value="' + esc(state.orgForm.rfc || "") + '" placeholder="Ej. IEM010101AAA" /></div>' +
+                '<div class="pp-field"><label>Registro Patronal IMSS (opcional)</label><input id="psImss" value="' + esc(state.orgForm.imssReg || "") + '" placeholder="Ej. Y60-00000-10-0" /></div>' +
+                '<div class="pp-field"><label>Domicilio del centro de trabajo</label><input id="psAddr" value="' + esc(state.orgForm.address || "") + '" placeholder="Calle, No., Col., Ciudad, CP" /></div>' +
+                '<div class="pp-field"><label>Giro / Actividad económica</label><input id="psAct" value="' + esc(state.orgForm.activity || "") + '" placeholder="Ej. Manufactura y servicios" /></div>' +
+                '<div class="pp-field" style="grid-column:1 / -1;"><label>Principales actividades realizadas en el centro (Numeral 7.7 inciso c)</label><input id="psActDesc" value="' + esc(state.orgForm.activitiesDesc || "") + '" placeholder="Ej. Ensamble, logística, atención comercial y gestión administrativa" /></div>' +
+                '<div class="pp-field"><label>Plantilla total del centro (N · define Ecuación 1)</label><input id="psN" type="number" min="1" value="' + esc(state.orgForm.totalWorkers || 1) + '" /></div>' +
+                '<div class="pp-field"><label>Presupuesto anual Programa 8.4 (MXN)</label><input id="psBudgetMx" value="' + esc(state.orgForm.budgetMxn || "") + '" placeholder="Ej. $45.000 MXN asignado" /></div>' +
+                '<div class="pp-field" style="grid-column:1 / -1;"><label>Buzón confidencial de quejas (Guía IV / Numeral 8.1)</label><input id="psBuzon" value="' + esc(state.orgForm.buzon || "") + '" placeholder="Ej. buzon.etica@empresa.com o buzón físico comedor" /></div>' +
+                '<div class="pp-field-sec">Responsable de la evaluación y Firmas (Numeral 7.7 h · NOM-019)</div>' +
+                '<div class="pp-field"><label>Nombre completo del responsable</label><input id="psEval" value="' + esc(state.orgForm.evaluator || "") + '" /></div>' +
+                '<div class="pp-field"><label>Cédula Profesional (SEP)</label><input id="psCed" value="' + esc(state.orgForm.cedula || "") + '" placeholder="Ej. 12345678" /></div>' +
+                '<div class="pp-field"><label>Cargo / Perfil del responsable</label><input id="psEvalRole" value="' + esc(state.orgForm.evaluatorRole || "") + '" placeholder="Ej. Psicólogo Organizacional / RH" /></div>' +
+                '<div class="pp-field"><label>Patrón / Representante Legal</label><input id="psRepMx" value="' + esc(state.orgForm.legalRep || "") + '" /></div>' +
+                '<div class="pp-field" style="grid-column:1 / -1;"><label>Coordinador / Secretario Comisión de Seguridad e Higiene (NOM-019)</label><input id="psCsh" value="' + esc(state.orgForm.cshRep || "") + '" /></div>'
               : '<div class="pp-field"><label>RUC</label><input id="psRuc" value="' + esc(state.orgForm.ruc || "") + '" placeholder="1790000000001" /></div>' +
                 '<div class="pp-field"><label>Ciudad / Centro</label><input id="psCity" value="' + esc(state.orgForm.city || "") + '" placeholder="Quito / Guayaquil" /></div>' +
                 '<div class="pp-field"><label>Actividad económica / CIIU</label><input id="psCiiu" value="' + esc(state.orgForm.ciiu || "") + '" placeholder="Ej. C1071 · Manufactura" /></div>' +
@@ -1349,9 +1403,16 @@
           state.orgForm.totalWorkers = Math.max(1, Number(document.getElementById("psN").value) || state.orgForm.totalWorkers || 1);
           if (isMx) {
             state.orgForm.rfc = document.getElementById("psRfc").value.trim();
+            state.orgForm.imssReg = (document.getElementById("psImss") && document.getElementById("psImss").value.trim()) || "";
             state.orgForm.address = document.getElementById("psAddr").value.trim();
             state.orgForm.activity = document.getElementById("psAct").value.trim();
+            state.orgForm.activitiesDesc = (document.getElementById("psActDesc") && document.getElementById("psActDesc").value.trim()) || "";
             state.orgForm.cedula = document.getElementById("psCed").value.trim();
+            state.orgForm.evaluatorRole = (document.getElementById("psEvalRole") && document.getElementById("psEvalRole").value.trim()) || "";
+            state.orgForm.legalRep = (document.getElementById("psRepMx") && document.getElementById("psRepMx").value.trim()) || "";
+            state.orgForm.cshRep = (document.getElementById("psCsh") && document.getElementById("psCsh").value.trim()) || "";
+            state.orgForm.budgetMxn = (document.getElementById("psBudgetMx") && document.getElementById("psBudgetMx").value.trim()) || "";
+            state.orgForm.buzon = (document.getElementById("psBuzon") && document.getElementById("psBuzon").value.trim()) || "";
           } else {
             state.orgForm.ruc = document.getElementById("psRuc").value.trim();
             state.orgForm.city = document.getElementById("psCity").value.trim();
@@ -1493,6 +1554,14 @@
         document.querySelectorAll("[data-drill]").forEach(function (b) {
           b.addEventListener("click", function () { state.drillIdx = Number(b.getAttribute("data-drill")); render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
         });
+        var rosterBtn = document.getElementById("ppOpenLocalRoster");
+        if (rosterBtn && global.BivecLocalRoster) {
+          rosterBtn.addEventListener("click", function () {
+            if (typeof global.BivecLocalRoster.openLoadModal === "function") {
+              global.BivecLocalRoster.openLoadModal({ studyCode: st.code, onLoaded: function () { render(); } });
+            }
+          });
+        }
       }
       // Delete single test submission handler
       document.querySelectorAll(".pp-del-proto").forEach(function (b) {

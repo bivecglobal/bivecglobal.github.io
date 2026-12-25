@@ -90,13 +90,12 @@
   ]
 }
 </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <!-- BIVEC:CHROME:START -->
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
+  <link rel="stylesheet" href="/shared/inter.css?v=20261224v182" />
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261224v172" />
-  <script src="/shared/bivec-chrome.js?v=20261224v172" defer></script>
+  <script src="/shared/bivec-chrome.js?v=20261224v182" defer></script>
+<script src="/shared/bivec-docx-apa7.js?v=20261224v182" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--muted-2:#475569;--brand:#142B47;--brand-hover:#0F2138;--brand-soft:#EEF3F9;--ok:#0F766E;--ok-soft:#ECFDF5;--warn:#92400E;--warn-soft:#FFFBEB;--line:#E2E8F0;--line-strong:#CBD5E1;--font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -345,7 +344,7 @@
 
       <div class="bvc-ftr-col">
         <p class="bvc-ftr-h">Tests validados</p>
-        <a href="/evaluacion/">Catálogo de 4 tests</a>
+        <a href="/evaluacion/">Catálogo de 6 instrumentos</a>
         <a href="/big-five/">Big Five (IPIP-NEO-120)</a>
         <a href="/phq-gad/">PHQ-9 y GAD-7</a>
         <a href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
@@ -569,15 +568,38 @@
     window.calcHyp();
   };
 
+  function parseLocNum(raw) {
+    var s = String(raw == null ? "" : raw).trim().replace(/^"|"$/g, "").replace(/\u00A0/g, "").replace(/\s+/g, "");
+    if (!s) return NaN;
+    if (/^-?,\d+$/.test(s)) s = s.replace(",", "0.");
+    else if (/^-?\.\d+$/.test(s)) s = s.replace(".", "0.");
+    else if (/^-?\d{1,3}(?:\.\d{3})+,\d+$/.test(s)) s = s.replace(/\./g, "").replace(",", ".");
+    else if (/^-?\d{1,3}(?:,\d{3})+\.\d+$/.test(s)) s = s.replace(/,/g, "");
+    else if (/^-?\d+,\d+$/.test(s)) s = s.replace(",", ".");
+    if (!/^-?\d+(?:\.\d+)?$/.test(s)) return NaN;
+    var v = Number(s);
+    return Number.isFinite(v) ? v : NaN;
+  }
+
   function parseTable(raw) {
     var lines = raw.split(/\r?\n/).map(function (s) { return s.replace(/\r$/, ""); }).filter(function (s) { return s.trim() !== ""; });
     if (!lines.length) return { headers: [], rows: [] };
     var hasTab = lines.some(function (l) { return l.indexOf("\t") >= 0; });
     var hasSemi = !hasTab && lines.some(function (l) { return l.indexOf(";") >= 0; });
-    var sep = hasTab ? "\t" : (hasSemi ? ";" : (lines[0].indexOf(",") >= 0 && lines[0].split(",").length > 1 && isNaN(Number(lines[0].trim().replace(",", "."))) ? "," : /\s+/));
+    var sep = /\s+/;
+    if (hasTab) sep = "\t";
+    else if (hasSemi) sep = ";";
+    else {
+      var dataSample = lines.length > 1 ? lines.slice(1, Math.min(6, lines.length)) : lines.slice(0, 1);
+      var looksSpaceDec = dataSample.every(function (l) {
+        var ws = l.trim().split(/\s+/);
+        return ws.length >= 2 && ws.some(function (t) { return /^-?(?:\d*,\d+|\d{1,3}(?:\.\d{3})+,\d+)$/.test(t); });
+      }) && !dataSample.some(function (l) { return /,\s/.test(l); });
+      if (!looksSpaceDec && lines[0].indexOf(",") >= 0 && lines[0].split(",").length > 1 && !Number.isFinite(parseLocNum(lines[0]))) sep = ",";
+    }
     if (sep instanceof RegExp) lines = lines.map(function (s) { return s.trim(); });
-    var rows = lines.map(function (l) { return l.split(sep).map(function (c) { return c.trim(); }); });
-    var firstIsHeader = rows[0].some(function (t) { return !/^-?\d+(?:[.,]\d+)?$/.test(t); });
+    var rows = lines.map(function (l) { return l.split(sep).map(function (c) { return c.trim().replace(/^"|"$/g, ""); }); });
+    var firstIsHeader = rows[0].some(function (t) { return !Number.isFinite(parseLocNum(t)); });
     var headers = firstIsHeader ? rows[0] : rows[0].map(function (_, i) { return "Columna " + (i + 1); });
     return { headers: headers, rows: firstIsHeader ? rows.slice(1) : rows };
   }
@@ -614,19 +636,19 @@
       var x = [], y = [];
       parsed.rows.forEach(function (r) {
         if (r.length >= 2) {
-          var a = parseFloat(r[0].replace(",", ".")), b = parseFloat(r[1].replace(",", "."));
+          var a = parseLocNum(r[0]), b = parseLocNum(r[1]);
           if (Number.isFinite(a) && Number.isFinite(b)) { x.push(a); y.push(b); }
         }
       });
       if (x.length < 4) { renderInvalid("Se requieren al menos 4 pares numéricos válidos (2 columnas X e Y) para calcular correlación."); return; }
       var n = x.length, df = n - 2;
       var rP = pearsonCore(x, y);
-      var tP = Math.abs(rP) >= 1 ? 1e9 : rP * Math.sqrt(df / (1 - rP * rP));
-      var pP = tPval2(tP, df);
+      var tP = Math.abs(rP) >= 1 - 1e-12 ? NaN : rP * Math.sqrt(df / (1 - rP * rP));
+      var pP = Math.abs(rP) >= 1 - 1e-12 ? 0 : tPval2(tP, df);
       var rx = rankMid(x).ranks, ry = rankMid(y).ranks;
       var rho = pearsonCore(rx, ry);
-      var tS = Math.abs(rho) >= 1 ? 1e9 : rho * Math.sqrt(df / (1 - rho * rho));
-      var pS = tPval2(tS, df);
+      var tS = Math.abs(rho) >= 1 - 1e-12 ? NaN : rho * Math.sqrt(df / (1 - rho * rho));
+      var pS = Math.abs(rho) >= 1 - 1e-12 ? 0 : tPval2(tS, df);
       var absRho = Math.abs(rho);
       var mag = absRho >= 0.70 ? "alta" : (absRho >= 0.40 ? "moderada" : (absRho >= 0.20 ? "baja" : "muy baja"));
       var dir = rho >= 0 ? "positiva (directa)" : "negativa (inversa)";
@@ -665,8 +687,8 @@
     } else if (MODE === "chi2") {
       var mat = [], rowLabels = [];
       parsed.rows.forEach(function (r, idx) {
-        var hasRowLbl = !/^\d+$/.test(r[0]);
-        var nums = (hasRowLbl ? r.slice(1) : r).map(function (v) { return parseFloat(v.replace(",", ".")); }).filter(function (v) { return Number.isFinite(v) && v >= 0; });
+        var hasRowLbl = !Number.isFinite(parseLocNum(r[0]));
+        var nums = (hasRowLbl ? r.slice(1) : r).map(function (v) { return parseLocNum(v); }).filter(function (v) { return Number.isFinite(v) && v >= 0; });
         if (nums.length >= 2) {
           rowLabels.push(hasRowLbl ? r[0] : ("Fila " + (idx + 1)));
           mat.push(nums);
@@ -694,7 +716,7 @@
       var colSum = new Array(C).fill(0);
       var N = 0;
       for (var i = 0; i < R; i++) for (var j = 0; j < C; j++) { colSum[j] += mat[i][j]; N += mat[i][j]; }
-      if (N <= 0) return;
+      if (N <= 0) { renderInvalid("La suma total de frecuencias observadas debe ser mayor a 0."); return; }
       var chi2 = 0, lowExp = 0;
       for (var i2 = 0; i2 < R; i2++) {
         for (var j2 = 0; j2 < C; j2++) {
@@ -742,8 +764,8 @@
     } else if (MODE === "ind2") {
       var g1 = [], g2 = [];
       parsed.rows.forEach(function (r) {
-        if (r[0] !== undefined && r[0] !== "") { var a = parseFloat(r[0].replace(",", ".")); if (Number.isFinite(a)) g1.push(a); }
-        if (r[1] !== undefined && r[1] !== "") { var b = parseFloat(r[1].replace(",", ".")); if (Number.isFinite(b)) g2.push(b); }
+        if (r[0] !== undefined && r[0] !== "") { var a = parseLocNum(r[0]); if (Number.isFinite(a)) g1.push(a); }
+        if (r[1] !== undefined && r[1] !== "") { var b = parseLocNum(r[1]); if (Number.isFinite(b)) g2.push(b); }
       });
       if (g1.length < 3 || g2.length < 3) { renderInvalid("Se requieren al menos 3 valores numéricos en cada columna (Grupo 1 y Grupo 2)."); return; }
       var n1 = g1.length, n2 = g2.length, N = n1 + n2;
@@ -761,9 +783,9 @@
       // Welch t-test
       var m1 = mean(g1), m2 = mean(g2), v1 = variance(g1), v2 = variance(g2);
       var se = Math.sqrt(v1 / n1 + v2 / n2);
-      var tW = se > 0 ? (m1 - m2) / se : (Math.abs(m1 - m2) > 1e-12 ? (m1 > m2 ? 1e9 : -1e9) : 0);
-      var dfW = se > 0 ? Math.pow(v1 / n1 + v2 / n2, 2) / (Math.pow(v1 / n1, 2) / (n1 - 1) + Math.pow(v2 / n2, 2) / (n2 - 1)) : (N - 2);
-      var pT = se > 0 ? tPval2(tW, dfW) : (Math.abs(m1 - m2) > 1e-12 ? 0 : 1);
+      var tW = se > 1e-12 ? (m1 - m2) / se : (Math.abs(m1 - m2) > 1e-12 ? NaN : 0);
+      var dfW = se > 1e-12 ? Math.pow(v1 / n1 + v2 / n2, 2) / (Math.pow(v1 / n1, 2) / (n1 - 1) + Math.pow(v2 / n2, 2) / (n2 - 1)) : (N - 2);
+      var pT = se > 1e-12 ? tPval2(tW, dfW) : (Math.abs(m1 - m2) > 1e-12 ? 0 : 1);
       var sp = Math.sqrt(((n1 - 1) * v1 + (n2 - 1) * v2) / (N - 2));
       var dCohen = sp > 0 ? Math.abs(m1 - m2) / sp : 0;
       var nm1 = parsed.headers[0] || "Grupo 1", nm2 = parsed.headers[1] || "Grupo 2";
@@ -802,7 +824,7 @@
       var pre = [], post = [];
       parsed.rows.forEach(function (r) {
         if (r.length >= 2) {
-          var a = parseFloat(r[0].replace(",", ".")), b = parseFloat(r[1].replace(",", "."));
+          var a = parseLocNum(r[0]), b = parseLocNum(r[1]);
           if (Number.isFinite(a) && Number.isFinite(b)) { pre.push(a); post.push(b); }
         }
       });
@@ -823,8 +845,8 @@
       var rEff = nr > 0 ? Math.abs(Z) / Math.sqrt(nr) : 0;
       // Paired t-test
       var mD = mean(diffs), sdD = Math.sqrt(variance(diffs));
-      var tP = sdD > 0 ? mD / (sdD / Math.sqrt(n)) : (Math.abs(mD) > 1e-12 ? (mD > 0 ? 1e9 : -1e9) : 0);
-      var pT = sdD > 0 ? tPval2(tP, n - 1) : (Math.abs(mD) > 1e-12 ? 0 : 1);
+      var tP = sdD > 1e-12 ? mD / (sdD / Math.sqrt(n)) : (Math.abs(mD) > 1e-12 ? NaN : 0);
+      var pT = sdD > 1e-12 ? tPval2(tP, n - 1) : (Math.abs(mD) > 1e-12 ? 0 : 1);
       var dz = sdD > 0 ? Math.abs(mD) / sdD : 0;
       var sig = pW < 0.05;
       var nm1 = parsed.headers[0] || "Pretest", nm2 = parsed.headers[1] || "Postest";

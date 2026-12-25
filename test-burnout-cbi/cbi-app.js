@@ -146,7 +146,7 @@
   function saveCbiProgress(){
     if(ST.panelCode && !ST.studyCode) return;
     try {
-      sessionStorage.setItem(_progKey(), JSON.stringify({
+      localStorage.setItem(_progKey(), JSON.stringify({
         includeClient: ST.includeClient,
         targetNoun: ST.targetNoun,
         register: ST.register || "tu",
@@ -168,11 +168,10 @@
   function loadCbiProgress(){
     if(ST.panelCode && !ST.studyCode) return null;
     try {
-      var raw = JSON.parse(sessionStorage.getItem(_progKey()) || localStorage.getItem(_progKey()) || "null");
-      try { localStorage.removeItem(_progKey()); } catch(_){}
+      var raw = JSON.parse(localStorage.getItem(_progKey()) || sessionStorage.getItem(_progKey()) || "null");
       if(!raw || !raw.answers) return null;
       if(raw.savedAt && (Date.now() - Number(raw.savedAt)) > 86400000){
-        sessionStorage.removeItem(_progKey());
+        clearCbiProgress();
         return null;
       }
       return raw;

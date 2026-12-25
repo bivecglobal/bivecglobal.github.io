@@ -154,13 +154,12 @@
   ]
 }
 </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <!-- BIVEC:CHROME:START -->
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
+  <link rel="stylesheet" href="/shared/inter.css?v=20261224v182" />
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261224v172" />
-  <script src="/shared/bivec-chrome.js?v=20261224v172" defer></script>
+  <script src="/shared/bivec-chrome.js?v=20261224v182" defer></script>
+<script src="/shared/bivec-docx-apa7.js?v=20261224v182" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--muted-2:#64748B;--brand:#142B47;--brand-hover:#0F2138;--brand-soft:#EEF3F9;--ok:#0F766E;--ok-soft:#ECFDF5;--warn:#92400E;--warn-soft:#FFFBEB;--err:#991B1B;--err-soft:#FEF2F2;--line:#E2E8F0;--line-strong:#CBD5E1;--font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -454,7 +453,7 @@
 
       <div class="bvc-ftr-col">
         <p class="bvc-ftr-h">Tests validados</p>
-        <a href="/evaluacion/">Catálogo de 4 tests</a>
+        <a href="/evaluacion/">Catálogo de 6 instrumentos</a>
         <a href="/big-five/">Big Five (IPIP-NEO-120)</a>
         <a href="/phq-gad/">PHQ-9 y GAD-7</a>
         <a href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
@@ -495,7 +494,7 @@
   </div>
 </footer>
 <!-- BIVEC:FOOTER:END -->
-<script src="/shared/bivec-stats-core.js?v=20261223v7"></script>
+<script src="/shared/bivec-stats-core.js?v=20261224v182"></script>
 <script>
 (function(){
   var S = window.BivecStatsCore, LAST = null, MODE = "summary";
@@ -528,16 +527,16 @@
     if (MODE === "summary") {
       var vals = ["m1","sd1","n1","m2","sd2","n2"].map(function(id){ return document.getElementById(id).value; });
       hasInput = vals.some(function(v){ return v !== ""; });
-      m1 = parseFloat(vals[0]); sd1 = parseFloat(vals[1]); n1 = parseInt(vals[2], 10);
-      m2 = parseFloat(vals[3]); sd2 = parseFloat(vals[4]); n2 = parseInt(vals[5], 10);
+      m1 = S.parseLocalizedNum(vals[0]); sd1 = S.parseLocalizedNum(vals[1]); n1 = parseInt(vals[2], 10);
+      m2 = S.parseLocalizedNum(vals[3]); sd2 = S.parseLocalizedNum(vals[4]); n2 = parseInt(vals[5], 10);
     } else {
       var raw = (document.getElementById("inData").value||"").trim();
       hasInput = !!raw;
       if (raw) {
         var p = S.parseTable(raw), g1 = [], g2 = [];
         p.rows.forEach(function(r){
-          if (r[0] !== undefined && r[0] !== "") { var a=parseFloat(r[0].replace(",",".")); if(Number.isFinite(a)) g1.push(a); }
-          if (r[1] !== undefined && r[1] !== "") { var b=parseFloat(r[1].replace(",",".")); if(Number.isFinite(b)) g2.push(b); }
+          if (r[0] !== undefined && r[0] !== "") { var a=S.parseLocalizedNum(r[0]); if(Number.isFinite(a)) g1.push(a); }
+          if (r[1] !== undefined && r[1] !== "") { var b=S.parseLocalizedNum(r[1]); if(Number.isFinite(b)) g2.push(b); }
         });
         if (g1.length >= 2 && g2.length >= 2) {
           m1 = S.mean(g1); sd1 = Math.sqrt(S.variance(g1)); n1 = g1.length;

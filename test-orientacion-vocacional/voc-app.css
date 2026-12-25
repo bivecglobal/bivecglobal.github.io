@@ -175,7 +175,7 @@
     .q-guide-x {
       background: none; border: none; color: var(--q-muted, var(--muted));
       font-size: 1.05rem; line-height: 1; padding: 0 0.2rem; cursor: pointer;
-      min-width: 28px; min-height: 28px; flex-shrink: 0; border-radius: 6px;
+      min-width: 44px; min-height: 44px; flex-shrink: 0; border-radius: 6px;
     }
     .q-guide.is-collapsed {
       opacity: 0; max-height: 0; margin: 0; padding-top: 0; padding-bottom: 0;
@@ -598,7 +598,7 @@
       padding-top: 1rem; border-top: 1px solid var(--q-border, var(--line));
       font-size: 0.84rem; color: var(--q-muted, var(--muted));
     }
-    .link-btn { background: none; border: none; padding: 0.5rem 0.2rem; min-height: 40px; font: inherit; color: var(--q-muted, var(--muted)); cursor: pointer; }
+    .link-btn { background: none; border: none; padding: 0.5rem 0.2rem; min-height: 44px; font: inherit; color: var(--q-muted, var(--muted)); cursor: pointer; }
     .link-btn:hover:not(:disabled) { color: var(--q-accent, var(--accent)); }
     .link-btn:disabled { opacity: 0.34; cursor: not-allowed; }
     .kbd-hint { font-size: 0.78rem; color: var(--q-muted, #526072); opacity: 0.8; }
@@ -897,3 +897,5 @@
   .voc-mig-tbl { width:100%; border-collapse:collapse; font-size:0.78rem; min-width:300px; margin-top:0.5rem; }
   .voc-mig-tbl th, .voc-mig-tbl td { padding:0.4rem 0.55rem; border:1px solid var(--line); text-align:center; }
   .voc-mig-tbl th { background:var(--subtle); font-weight:700; }
+
+html, body { max-width: 100%; overflow-x: clip; }

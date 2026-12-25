@@ -158,13 +158,12 @@
   ]
 }
 </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <!-- BIVEC:CHROME:START -->
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
+  <link rel="stylesheet" href="/shared/inter.css?v=20261224v182" />
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261224v172" />
-  <script src="/shared/bivec-chrome.js?v=20261224v172" defer></script>
+  <script src="/shared/bivec-chrome.js?v=20261224v182" defer></script>
+<script src="/shared/bivec-docx-apa7.js?v=20261224v182" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -554,7 +553,7 @@
 
       <div class="bvc-ftr-col">
         <p class="bvc-ftr-h">Tests validados</p>
-        <a href="/evaluacion/">Catálogo de 4 tests</a>
+        <a href="/evaluacion/">Catálogo de 6 instrumentos</a>
         <a href="/big-five/">Big Five (IPIP-NEO-120)</a>
         <a href="/phq-gad/">PHQ-9 y GAD-7</a>
         <a href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
@@ -638,10 +637,18 @@ function calcAiken() {
     return;
   }
   var lines = raw.split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean);
+  function splitAikenRow(ln) {
+    if (ln.indexOf("\t") >= 0) return ln.split("\t").map(function (p) { return p.trim(); }).filter(Boolean);
+    if (ln.indexOf(";") >= 0) return ln.split(";").map(function (p) { return p.trim(); }).filter(Boolean);
+    var ws = ln.trim().split(/\s+/).filter(Boolean);
+    var looksSpaceDec = ws.length >= 2 && ws.some(function (t) { return /^-?\d+,\d+$/.test(t); }) && !/,\s/.test(ln);
+    if (!looksSpaceDec && ln.indexOf(",") >= 0 && ln.split(",").length >= 3) return ln.split(",").map(function (p) { return p.trim(); }).filter(Boolean);
+    return null;
+  }
   // Auto-detect Likert scale (0-1, 1-4, 1-5) so pasted 1-5 scores are never silently clamped to 4
   var scanMin = Infinity, scanMax = -Infinity;
   lines.forEach(function (ln, li) {
-    var sp = ln.indexOf("\t") >= 0 ? ln.split("\t") : (ln.indexOf(";") >= 0 ? ln.split(";") : (ln.indexOf(",") >= 0 && ln.split(",").length >= 3 ? ln.split(",") : ln.split(/\s+/)));
+    var sp = splitAikenRow(ln) || ln.split(/\s+/);
     var tokNums = [];
     for (var si = 0; si < sp.length; si++) {
       var tk = sp[si].trim().replace(",", ".");
@@ -678,16 +685,10 @@ function calcAiken() {
   var maxJudges = 0;
 
   lines.forEach(function (line, lineIdx) {
-    var parts;
+    var parts = splitAikenRow(line);
     var label = "Ítem " + (rows.length + 1);
     var startIdx = 0;
-    if (line.indexOf("\t") >= 0) {
-      parts = line.split("\t").map(function (p) { return p.trim(); }).filter(Boolean);
-    } else if (line.indexOf(";") >= 0) {
-      parts = line.split(";").map(function (p) { return p.trim(); }).filter(Boolean);
-    } else if (line.indexOf(",") >= 0 && line.split(",").length >= 3) {
-      parts = line.split(",").map(function (p) { return p.trim(); }).filter(Boolean);
-    } else {
+    if (!parts) {
       var m = line.match(/^((?:[íi]tem|pregunta|reactivo|p|q)\s*\d+)\s*[:.-]?\s+(.+)$/i);
       if (m) {
         label = m[1].trim();
