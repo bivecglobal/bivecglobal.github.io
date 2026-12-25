@@ -180,6 +180,22 @@
     }, true);
   }
 
+  let _xlsxLoadPromise = null;
+  function ensureXlsxLoaded() {
+    if (typeof global.XLSX !== "undefined") return Promise.resolve(true);
+    if (typeof document === "undefined") return Promise.resolve(false);
+    if (_xlsxLoadPromise) return _xlsxLoadPromise;
+    _xlsxLoadPromise = new Promise(function (resolve) {
+      var s = document.createElement("script");
+      s.src = "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js";
+      s.async = true;
+      s.onload = function () { resolve(typeof global.XLSX !== "undefined"); };
+      s.onerror = function () { _xlsxLoadPromise = null; resolve(false); };
+      document.head.appendChild(s);
+    });
+    return _xlsxLoadPromise;
+  }
+
   async function readSheetRows(file) {
     const name = String(file?.name || "").toLowerCase();
     if (name.endsWith(".csv") || name.endsWith(".txt")) {
@@ -189,6 +205,7 @@
       const sep = (lines[0].split(";").length > lines[0].split(",").length) ? ";" : ",";
       return lines.map(l => l.split(sep).map(c => c.trim().replace(/^"|"$/g, "")));
     }
+    await ensureXlsxLoaded();
     if (typeof global.XLSX !== "undefined") {
       const buf = await file.arrayBuffer();
       const wb = global.XLSX.read(buf, { type: "array" });
@@ -264,8 +281,9 @@
     return '"' + safeSpreadCell(v).replace(/"/g, '""') + '"';
   }
 
-  function downloadKeyExcel(rows, studyCode) {
+  async function downloadKeyExcel(rows, studyCode) {
     const safeCode = sanitizeFilePart(studyCode || "ESTUDIO");
+    await ensureXlsxLoaded();
     if (typeof global.XLSX !== "undefined") {
       const wb = global.XLSX.utils.book_new();
       const ws1 = global.XLSX.utils.aoa_to_sheet([

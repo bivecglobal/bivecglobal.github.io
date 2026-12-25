@@ -161,10 +161,10 @@
 </script>
   <!-- BIVEC:CHROME:START -->
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
-  <link rel="stylesheet" href="/shared/inter.css?v=20261224v182" />
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261224v172" />
-  <script src="/shared/bivec-chrome.js?v=20261224v182" defer></script>
-<script src="/shared/bivec-docx-apa7.js?v=20261224v182" defer></script>
+  <link rel="stylesheet" href="/shared/inter.css?v=20261225v183" />
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261225v183" />
+  <script src="/shared/bivec-chrome.js?v=20261225v183" defer></script>
+<script src="/shared/bivec-docx-apa7.js?v=20261225v183" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -385,7 +385,7 @@
         </div>
 
         <div class="tbl-wrap">
-          <table>
+          <table id="normTable">
             <caption>Tabla 2. Equivalencia completa por cada puntaje (Percentil, Z, T y Estanino)</caption>
             <thead><tr><th scope="col">Puntaje</th><th scope="col">Percentil</th><th scope="col">Z</th><th scope="col">T</th><th scope="col">Estanino</th><th scope="col">Nivel</th></tr></thead>
             <tbody id="normBody"></tbody>
@@ -396,9 +396,10 @@
 
         <div class="btn-row">
           <button type="button" class="btn" onclick="downloadNormDocx()">Descargar en Word (.docx) ↓</button>
+          <button type="button" class="btn btn-soft" onclick="downloadNormTableCsv()">Descargar tabla baremo (.csv) ↓</button>
           <button type="button" class="btn btn-soft" onclick="downloadScoredCasesCsv()">Descargar personas clasificadas (.csv) ↓</button>
           <button type="button" class="btn btn-soft" onclick="copyNormApa(this)">Copiar texto APA 7</button>
-          <button type="button" class="btn btn-soft" onclick="copyNormTsv(this)">Copiar tabla</button>
+          <button type="button" class="btn btn-soft" data-apa-table="#normTable" onclick="copyNormTsv(this)">Copiar tabla</button>
           <span id="bStatus" class="st-msg" role="status"></span>
         </div>
       </div>
@@ -462,7 +463,7 @@
 
   <section class="bvc-calc-bridge" aria-label="Tests validados y suite gratuita de BIVEC Open Lab">
     <h2>¿Necesitas recolectar tus datos con un test validado y gratis (0 PII)?</h2>
-    <p class="bvc-br-sub">Aplica cualquiera de nuestros 4 instrumentos abiertos en español en 1 clic (individual o grupal hasta 200 casos) y descarga tu base lista para analizar en estas calculadoras:</p>
+    <p class="bvc-br-sub">Aplica cualquiera de nuestros 6 instrumentos abiertos en español en 1 clic (4 escalas hasta 200 casos y suites MX/EC) y descarga tu base lista para analizar en estas calculadoras:</p>
     <div class="bvc-br-grid">
       <a class="bvc-br-card" href="/test-big-five-es/">
         <strong>Test Big Five (BF-ES) →</strong>

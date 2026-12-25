@@ -1,10 +1,10 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
   "schema_version": "1.0",
-  "name": "com.somosbivec/psychometrics",
+  "name": "io.github.bivecglobal/bivec-psychometrics",
   "title": "BIVEC Open Lab — Spanish Psychometrics & Clinical Safety MCP",
   "version": "1.0.0",
-  "description": "Zero-PII deterministic Spanish psychometrics & clinical safety MCP server (PHQ-9, PHQ-8, GAD-7, PHQ-ADS, Big Five BF-ES, Hispanic norms N=275,908, IRT-EAP RCI, 22-jurisdiction Pan-Hispanic crisis lines, HL7 FHIR R4 / LOINC).",
+  "description": "Zero-PII deterministic Spanish psychometrics & clinical safety MCP server (Big Five BF-ES, PHQ-9/8, GAD-7, PHQ-ADS, Holland O*NET Mini-IP, Burnout CBI-19, Hispanic norms N=275,908, IRT-EAP RCI, 22-jurisdiction crisis lines, HL7 FHIR R4 / LOINC).",
   "websiteUrl": "https://somosbivec.com",
   "homepage": "https://somosbivec.com/",
   "documentationUrl": "https://somosbivec.com/llms-full.txt",
@@ -63,7 +63,7 @@
   "tools": [
     {
       "name": "list_bivec_instruments",
-      "description": "List BIVEC Open Lab open-access Spanish psychometric instruments (Big Five BF-ES, PHQ-9, PHQ-8, GAD-7, PHQ-ADS) with licenses, normative sample sizes, and documentation URLs.",
+      "description": "List BIVEC Open Lab open-access Spanish psychometric instruments (Big Five BF-ES, PHQ-9/8, GAD-7, PHQ-ADS, Holland RIASEC, Burnout CBI-19, plus MX NOM-035 & EC MDT-58 suites) with licenses, norms, and docs URLs.",
       "annotations": {
         "readOnlyHint": true,
         "destructiveHint": false,
@@ -163,7 +163,7 @@
     },
     {
       "name": "score_cbi_19",
-      "description": "Deterministically score the Spanish Copenhagen Burnout Inventory (CBI-19, Manual BIVEC-MT-04 v1.0). Returns 3 independent subscales (PB Personal, WB Work-Related, optional CB Client-Related) on 0-100 scale with strict ROUND_HALF_UP, semantic reverse scoring on wb7 (item 13), >=50% missing-item guard, NO forbidden global sum, Borritz (>=50) / Creedy risk bands, MID vs individual RCI_95 bounds, and PB >= 75 clinical safety trigger with 22-jurisdiction Spanish crisis lines.",
+      "description": "Deterministically score the Spanish Copenhagen Burnout Inventory (CBI-19, Manual BIVEC-MT-04 v2.0). Returns 3 independent subscales (PB Personal, WB Work-Related, optional CB Client-Related) on 0-100 scale with strict ROUND_HALF_UP, semantic reverse scoring on wb7 (item 13), >=50% missing-item guard, NO forbidden global sum, Borritz (>=50) / Creedy risk bands, MID vs individual RCI_95 bounds, and PB >= 75 clinical safety trigger with 22-jurisdiction Spanish crisis lines.",
       "annotations": {
         "readOnlyHint": true,
         "destructiveHint": false,

@@ -741,8 +741,9 @@
         btn.dataset.bvcRichTable = "1";
         btn.title = "Copia la tabla con formato APA 7 (lista para pegar directo en Word o Google Docs)";
         btn.addEventListener("click", function (ev) {
+          var sel = btn.getAttribute("data-apa-table");
           var card = btn.closest(".card, section, main") || document;
-          var tbl = card.querySelector("table");
+          var tbl = sel ? document.querySelector(sel) : card.querySelector("table");
           if (tbl && extractTableMatrix(tbl)) {
             ev.preventDefault();
             ev.stopImmediatePropagation();

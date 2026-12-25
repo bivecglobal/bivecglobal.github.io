@@ -1,7 +1,7 @@
 {
   "organization": "BIVEC Open Lab",
   "parent_brand": "BIVEC",
-  "updated": "2026-12-23",
+  "updated": "2026-12-25",
   "orcid": "https://orcid.org/0009-0001-3526-946X",
   "github": "https://github.com/bivecglobal",
   "zenodo_community": "https://zenodo.org/communities/psicometria-abierta",
@@ -15,7 +15,7 @@
       "line_key": "psicometria",
       "type": "Manual Técnico",
       "title": "Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120)",
-      "short_summary": "Edición hispanohablante de acceso abierto basada en IPIP-NEO-120. Incluye 120 reactivos panhispánicos (items_v1.0), baremos de referencia (N = 2.518, 14 países), hojas imprimibles y consentimiento CEISH.",
+      "short_summary": "Edición hispanohablante de acceso abierto basada en IPIP-NEO-120. Incluye 120 reactivos panhispánicos (items_v1.0), baremos de referencia (N = 2.518, 15 países), hojas imprimibles y consentimiento CEISH.",
       "authors": "Imbaquingo Castro, Jaime Alexander",
       "affiliation": "BIVEC Open Lab",
       "metrics": "120 ítems · 30 facetas · N = 2.518 · α = 0,78–0,89 · ω = 0,79–0,89",
@@ -421,7 +421,7 @@
     },
     {
       "id": "vocacional-holland-manual",
-      "code": "BIVEC-MT-03 · v1.0",
+      "code": "BIVEC-MT-03 · v2.0",
       "year": "2026",
       "date": "2026-12-20",
       "line": "Psicometría Abierta",
@@ -478,6 +478,55 @@
         "dece",
         "informe word"
       ]
+    },
+    {
+      "id": "nom035-stps-2018-mx",
+      "code": "NOM-035-STPS-2018 · v6.1",
+      "year": "2026",
+      "date": "2026-12-25",
+      "line": "Riesgo Psicosocial Laboral",
+      "line_key": "psicosocial",
+      "type": "Suite Normativa",
+      "title": "Suite NOM-035-STPS-2018 (México): Guías I, II y III, Ecuación 1, Informe Numeral 7.7 y Excel sin Macros",
+      "short_summary": "Implementación determinista 0-PII de la NOM-035-STPS-2018 (DOF 23/10/2018) con verificación Ecuación 1, PEC Cap. 10, supresión LFPDPPP 2025 (k >= 5), Word editable Numeral 7.7, Plan 8.4, Excel de 6 pestañas sin macros y Cuadernillos PDF A4.",
+      "authors": "Imbaquingo Castro, Jaime Alexander",
+      "affiliation": "BIVEC Open Lab",
+      "metrics": "20, 46 y 72 ítems DOF · 5 niveles · k >= 5 LFPDPPP · 0 PII",
+      "license": "Dominio público DOF México · Plantillas y software BIVEC CC BY 4.0 / MIT",
+      "primary_label": "Abrir guía y recursos NOM-035",
+      "primary_url": "https://somosbivec.com/nom-035/",
+      "links": [
+        { "label": "Aplicador Online NOM-035", "url": "https://somosbivec.com/test-nom-035/" },
+        { "label": "Calculadora Muestra Ecuación 1", "url": "https://somosbivec.com/nom-035/calculadora-muestra/" },
+        { "label": "Informe Numeral 7.7 Word", "url": "https://somosbivec.com/nom-035/informe-resultados-numeral-7-7/" },
+        { "label": "Plantillas Excel sin Macros y PDF", "url": "https://somosbivec.com/nom-035/recursos/" }
+      ],
+      "keywords": ["nom-035", "stps", "mexico", "ecuacion 1", "numeral 7.7", "excel sin macros", "guia 1 ats", "guia 2", "guia 3"]
+    },
+    {
+      "id": "mdt-rps-58-ec-1.0",
+      "code": "MDT-58-EC · v6.1",
+      "year": "2026",
+      "date": "2026-12-25",
+      "line": "Riesgo Psicosocial Laboral",
+      "line_key": "psicosocial",
+      "type": "Suite Normativa",
+      "title": "Suite de Riesgo Psicosocial Ecuador 2026 (MDT-58): SUT, Protocolo PEDVAL, SISAT 00004-2026 y Excel sin Macros",
+      "short_summary": "Implementación determinista 0-PII del cuestionario oficial MDT-58 de Ecuador (D.E. 255, AM MDT-2024-196, MDT-2025-102/186, SISAT MSP 00004-2026 y LOPDP k >= 5) con Word Maestro SUT, Anexo Trimestral Q1-Q4, Excel sin macros y Cuadernillo PDF A4.",
+      "authors": "Imbaquingo Castro, Jaime Alexander",
+      "affiliation": "BIVEC Open Lab",
+      "metrics": "58 ítems MDT · 8 dimensiones + PEDVAL · k >= 5 LOPDP · 0 PII",
+      "license": "Dominio público MDT Ecuador · Plantillas y software BIVEC CC BY 4.0 / MIT",
+      "primary_label": "Abrir guía y recursos Ecuador MDT-58",
+      "primary_url": "https://somosbivec.com/riesgo-psicosocial-ecuador/",
+      "links": [
+        { "label": "Aplicador Online MDT-58", "url": "https://somosbivec.com/test-riesgo-psicosocial-ecuador/" },
+        { "label": "Registro SUT e Indicadores", "url": "https://somosbivec.com/riesgo-psicosocial-ecuador/registro-sut-indicadores/" },
+        { "label": "Protocolo PEDVAL MDT-2025-102/186", "url": "https://somosbivec.com/riesgo-psicosocial-ecuador/protocolo-acoso-laboral-mdt-2025-102-186/" },
+        { "label": "Reglamento SISAT 00004-2026", "url": "https://somosbivec.com/riesgo-psicosocial-ecuador/reglamento-sisat-00004-2026/" },
+        { "label": "Plantilla Excel y Cuadernillo PDF", "url": "https://somosbivec.com/riesgo-psicosocial-ecuador/recursos/" }
+      ],
+      "keywords": ["riesgo psicosocial", "ecuador", "mdt-58", "sut", "pedval", "sisat", "00004-2026", "lopdp", "excel sin macros"]
     }
   ],
   "huggingface_dataset": "https://huggingface.co/bivec-open-lab",

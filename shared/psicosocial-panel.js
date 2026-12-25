@@ -922,7 +922,7 @@
     function renderIndividualView(st, urls, item, fromGroup) {
       var res = item.scored;
       var REP = global.BivecPsicoReports;
-      var audit = (state.summary && state.summary.consent_audit) || {};
+      var audit = Object.assign({}, (state.summary && state.summary.consent_audit) || {}, (state.exp && state.exp.consent_audit) || {});
       var folio = fromGroup ? (st.code + " · #" + (item.idx + 1)) : st.code;
       var localName = (res.guide === "g1" && global.BivecLocalRoster && item.raw.participant_code) ? global.BivecLocalRoster.getName(item.raw.participant_code) : "";
       var orgData = Object.assign({}, state.orgForm, { folio: folio, workerName: localName || (fromGroup ? "" : (st.title || "").replace(/^Evaluación\s+/i, "")) });
@@ -1019,7 +1019,7 @@
     // =========================================================================
     function renderGroupView(st, urls, items) {
       var ent = state.summary.entitlements || {};
-      var audit = state.summary.consent_audit || {};
+      var audit = Object.assign({}, (state.summary && state.summary.consent_audit) || {}, (state.exp && state.exp.consent_audit) || {});
       var pEnt = (state.exp && state.exp.psico_entitlements) || null;
       var totalCount = (state.exp && state.exp.exported_n) || items.length;
       var maxRows = st.max_export_rows || ent.max_rows || 200;
@@ -1224,7 +1224,7 @@
         var pedCrit = grp.subdimensionsD8.filter(function (s) { return s.pedvalLevel === "critical" || (s.pedvalLevel == null && s.protocolAlert); });
         var pedPrev = grp.subdimensionsD8.filter(function (s) { return s.pedvalLevel === "preventive"; });
         var pedBannerHtml = pedCrit.length
-          ? '<div class="pp-scope-banner conf"><strong>Alertas Críticas Protocolo PEDVAL (' + pedCrit.length + ' / 3 subdim. acoso):</strong> ' + (isUnlocked ? pedCrit.map(function (a) { return esc(a.name) + ' (' + a.band.label + ' · ' + (a.unfavPct != null ? a.unfavPct + '% desfav.' : '') + ')'; }).join(", ") : 'Desbloquea la Carpeta SUT para ver el detalle completo de Dimensión 8.') + '</div>'
+          ? '<div class="pp-scope-banner conf"><strong>Alertas Críticas Protocolo PEDVAL (' + pedCrit.length + ' / 3 subdim. acoso):</strong> ' + (isUnlocked ? pedCrit.map(function (a) { var uPct = a.unfavRespPct != null ? a.unfavRespPct : a.unfavPct; return esc(a.name) + ' (' + a.band.label + (uPct != null ? ' · ' + uPct + '% desfav.' : '') + ')'; }).join(", ") : 'Desbloquea la Carpeta SUT para ver el detalle completo de Dimensión 8.') + '</div>'
           : (pedPrev.length
               ? '<div class="pp-scope-banner"><strong>Alerta Preventiva PEDVAL (' + pedPrev.length + ' / 3 subdim. acoso · 0 % respuestas desfavorables):</strong> ' + pedPrev.map(function (a) { return esc(a.name); }).join(", ") + ' se ubica(n) en zona media sin respuestas en desacuerdo (1 o 2). Mantén prevención y difusión sin activar protocolo sancionatorio por falso positivo.</div>'
               : '');
@@ -1512,7 +1512,7 @@
             trigger: suite === "nom035" ? "nom035_b2b" : "mdt58_b2b",
             studyCode: st.code, studyTitle: st.title, totalN: items.length,
             workspaceId: bc.workspace_id || st.workspace_id || "",
-            userEmail: bc.email || "", authToken: getToken(),
+            userEmail: bc.email || "", authToken: getToken() || getGuestKey(),
             onUnlocked: function () { fetchAll(); }
           });
         }
