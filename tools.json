@@ -538,6 +538,48 @@
         "Tabla 2 Matriz Correlaciones",
         "Word APA 7 con ambas tablas"
       ]
+    },
+    {
+      "slug": "formato-juicio-expertos-word",
+      "name": "Generador de Formato de Juicio de Expertos en Word (.docx)",
+      "url": "https://somosbivec.com/herramientas/formato-juicio-expertos-word/",
+      "step": 2,
+      "algorithms": [
+        "Escobar-Pérez & Cuervo-Martínez (1–4) / Aiken",
+        "Lawshe (1975) / Tristán-López (1–3)"
+      ],
+      "outputs": [
+        "Carta formal + Matriz de validación + Constancia firmable (.docx)",
+        "Plantilla CSV tabulación jueces"
+      ]
+    },
+    {
+      "slug": "riesgo-psicosocial-chile",
+      "name": "Intérprete CEAL-SM SUSESO Chile (12 Dimensiones), Acta CdA y Carta Gantt",
+      "url": "https://somosbivec.com/riesgo-psicosocial-chile/",
+      "step": 5,
+      "algorithms": [
+        "CEAL-SM SUSESO 12 dimensions scoring",
+        "Ley 21.643 (Ley Karin) alert"
+      ],
+      "outputs": [
+        "Resumen ejecutivo gratis (.docx)",
+        "Carpeta Oficial CdA (.zip: Word Maestro + Acta CdA + Excel Gantt 12m)"
+      ]
+    },
+    {
+      "slug": "riesgo-psicosocial-espana",
+      "name": "Intérprete F-PSICO 4.1 INSST España (9 Factores), Informe Técnico PRL y PAP",
+      "url": "https://somosbivec.com/riesgo-psicosocial-espana/",
+      "step": 5,
+      "algorithms": [
+        "INSST F-PSICO 4.1 9-factor prioritization",
+        "CT ITSS 104/2021 & Art. 16 LPRL PAP"
+      ],
+      "outputs": [
+        "Resumen ejecutivo gratis (.docx)",
+        "Carpeta Oficial PRL (.zip: Informe PRL + Acta CSS + Excel PAP 12m)"
+      ]
     }
   ]
 }

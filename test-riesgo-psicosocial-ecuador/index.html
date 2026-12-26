@@ -270,7 +270,7 @@
   function ensurePsicoPanelAssets() {
     if (window.BivecPsicoPanel && window.BivecPsicoReports) return Promise.resolve();
     if (!_psicoPanelPromise) {
-      var v = "20261225v190";
+      var v = "20261226v207";
       var urls = ["/shared/bivec-paywall.js","/shared/psicosocial-reports.js","/shared/psicosocial-panel.js"].map(function (u) { return u + "?v=" + v; });
       _psicoPanelPromise = urls.reduce(function (p, u) { return p.then(function () { return loadScriptAsync(u); }); }, Promise.resolve());
     }

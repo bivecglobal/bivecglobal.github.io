@@ -120,9 +120,11 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261226v206" />
-  <script src="/shared/bivec-chrome.js?v=20261226v206" defer></script>
-  <script src="/shared/bivec-docx-apa7.js?v=20261225v192" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261226v207" />
+  <script src="/shared/bivec-chrome.js?v=20261226v207" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261226v207" defer></script>
+  <script src="/shared/bivec-paywall.js?v=20261226v207" defer></script>
+  <script src="/shared/bivec-prl-factory.js?v=20261226v207" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--muted-2:#475569;--brand:#142B47;--brand-hover:#0F2138;--brand-soft:#EEF3F9;--ok:#0F766E;--ok-soft:#ECFDF5;--warn:#92400E;--warn-soft:#FFFBEB;--err:#991B1B;--err-soft:#FEF2F2;--line:#E2E8F0;--line-strong:#CBD5E1;--font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -288,6 +290,34 @@
     </section>
   </div>
 
+  <section class="card" aria-label="Intérprete Agregado por Dominios y Carpeta Oficial PVE Colombia">
+    <h2>3. Intérprete Agregado por Dominios (Res. 2764) + Carpeta Oficial PVE (.zip)</h2>
+    <p class="prose" style="margin-bottom:.85rem;">Tras calificar tu Batería oficial como <strong>Psicólogo Especialista SST</strong>, registra aquí únicamente los <strong>porcentajes colectivos en Riesgo Alto + Muy Alto</strong> por dominio (0 datos individuales · Ley 1581) para priorizar tu intervención PVE y exportar tu <strong>Carpeta Oficial PVE</strong>.</p>
+    <div class="grid-2" style="margin-bottom:.75rem;">
+      <div class="field"><label for="coN">Total de trabajadores evaluados (colectivo)</label><input id="coN" type="number" min="1" value="80" oninput="renderCoDomains()" /></div>
+      <div class="field"><label for="coArl">ARL / Entidad acompañante</label><input id="coArl" type="text" placeholder="Ej. ARL Sura / Positiva / Colmena" /></div>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Dominio / Dimensión Batería MinTrabajo</th><th>% en Riesgo Alto + Muy Alto</th><th>Nivel de prioridad PVE</th><th>Protocolo sugerido (Res. 2764)</th></tr></thead>
+        <tbody id="coDomBody"></tbody>
+      </table>
+    </div>
+    <div id="coDomSummary" class="callout callout-ok" style="margin:.6rem 0 1rem;"></div>
+
+    <div style="background:linear-gradient(135deg,#0F243E 0%,#142B47 100%);color:#fff;border-radius:14px;padding:1.2rem 1.3rem;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.55rem;">
+        <strong style="font-size:1.02rem;letter-spacing:-0.015em;">Carpeta Oficial PVE Psicosocial Res. 2764 (.zip editable · 100 % local)</strong>
+        <span style="background:rgba(94,234,212,.18);color:#99F6E4;font-size:.75rem;font-weight:700;padding:.22rem .65rem;border-radius:999px;">Pase de Estudio $29 USD · o incluido en Pro</span>
+      </div>
+      <p style="margin:0 0 .85rem;font-size:.86rem;color:#E2E8F0;line-height:1.55;">Diseñada para Psicólogos Especialistas SST y consultoras SG-SST: <strong>1) Documento Maestro PVE Psicosocial PHVA (.docx)</strong> con tus dominios priorizados y periodicidad Art. 3, <strong>2) Acta Firmable COPASST y Comité de Convivencia Laboral (.docx)</strong>, <strong>3) Libro Excel nativo (.xlsx) de 3 hojas</strong> (Priorización por Dominios, Cronograma 12 meses e Indicadores PVE) y <strong>4) Constancia README con huella SHA-256</strong>.</p>
+      <div class="btn-row" style="margin:0;">
+        <button type="button" class="btn btn-ok" onclick="dlCoOfficialZip()">Descargar Carpeta Oficial PVE (.zip) ↓</button>
+        <button type="button" class="btn" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);" onclick="dlCoProforma()">Descargar Proforma PDF para Compras</button>
+      </div>
+    </div>
+  </section>
+
   <h2>Tabla resumen de puntos de corte oficiales (Batería MinTrabajo Colombia)</h2>
   <div class="tbl-wrap">
     <table>
@@ -301,8 +331,17 @@
     </table>
   </div>
 
-  <h2>Monitoreo complementario entre mediciones oficiales</h2>
-  <p class="prose">Entre aplicaciones oficiales de la Batería (anual o bienal), los equipos SST en Colombia utilizan mediciones breves de seguimiento del desgaste para verificar si las intervenciones del PVE están funcionando. Puedes aplicar gratuitamente pulsos anónimos (0 PII) con nuestro <a href="/burnout-laboral/" style="color:var(--brand);font-weight:700;text-decoration:underline;">Copenhagen Burnout Inventory (CBI-19)</a> con baremos hispanohablantes auditados (gratis hasta 200 trabajadores desde <a href="/app/?view=grupos&amp;inst=cbi19" rel="nofollow" style="color:var(--brand);font-weight:700;text-decoration:underline;">Mi cuenta</a>).</p>
+  <h2>Monitoreo intermedio entre mediciones oficiales: Pulso Burnout CBI-19</h2>
+  <div class="callout callout-ok" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.9rem;">
+    <div style="flex:1 1 320px;">
+      <strong>¿Necesitas medir avances del PVE entre ciclos anuales o bienales sin re-aplicar 282 ítems?</strong><br />
+      Despliega en 2 minutos un pulso anónimo de desgaste laboral con el <strong>Copenhagen Burnout Inventory (CBI-19)</strong> (gratis hasta 200 colaboradores · 0 PII · informe ejecutivo descargable).
+    </div>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+      <a class="btn btn-ok" href="/burnout-laboral/">Ver Burnout CBI-19 →</a>
+      <a class="btn btn-soft" href="/app/?view=grupos&amp;inst=cbi19" rel="nofollow">Crear pulso grupal gratis</a>
+    </div>
+  </div>
 
   <h2>Preguntas frecuentes sobre la Resolución 2764 de 2022</h2>
   <div class="faq">
@@ -312,14 +351,17 @@
     <details><summary>¿Cómo se relaciona esta evaluación con la Ley 1581 de 2012 (Habeas Data) y la historia clínica?</summary><p>Los instrumentos individuales hacen parte de la historia clínica ocupacional y están protegidos por reserva legal y la Ley 1581 de 2012. La empresa recibe exclusivamente el informe técnico colectivo agregado (0 PII) para alimentar su Programa de Vigilancia Epidemiológica (PVE).</p></details>
   </div>
 
-  <h2>Otras suites psicosociales LATAM en BIVEC</h2>
+  <h2>Otras suites psicosociales LATAM y España en BIVEC</h2>
   <div class="grid-3">
     <a class="cluster-card" href="/nom-035/"><strong>NOM-035 México (STPS)</strong><span>Guías I, II y III · Ecuación 1 · Word Numeral 7.7</span></a>
     <a class="cluster-card" href="/riesgo-psicosocial-ecuador/"><strong>Riesgo Psicosocial Ecuador (MDT-58)</strong><span>D.E. 255 / SUT 2026 / SISAT 00004-2026</span></a>
-    <a class="cluster-card" href="/riesgo-psicosocial-peru/"><strong>Riesgo Psicosocial Perú (SUNAFIL)</strong><span>Ley 29783 · Matriz IPERC y Plan Anual CSST</span></a>
+    <a class="cluster-card" href="/riesgo-psicosocial-peru/"><strong>Riesgo Psicosocial Perú (SUNAFIL)</strong><span>Ley 29783 · Matriz IPERC y Carpeta CSST</span></a>
+    <a class="cluster-card" href="/riesgo-psicosocial-chile/"><strong>Riesgo Psicosocial Chile (CEAL-SM)</strong><span>SUSESO · 12 dimensiones · Acta CdA y Gantt</span></a>
+    <a class="cluster-card" href="/riesgo-psicosocial-espana/"><strong>Riesgo Psicosocial España (F-PSICO 4.1)</strong><span>INSST · LPRL · Informe Técnico PRL y PAP</span></a>
+    <a class="cluster-card" href="/burnout-laboral/"><strong>Pulso Burnout Laboral (CBI-19)</strong><span>Seguimiento intermedio PVE anónimo (0 PII)</span></a>
   </div>
 
-  <div class="bvc-fresh-meta" style="margin-top:1.75rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Autoría técnica: <a href="/nosotros/" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Última revisión: <time datetime="2026-12-25">25 dic 2026</time></span><span>Fuentes: Resolución 2764 de 2022, Resolución 2646 de 2008 y Ley 1581 de 2012 (Colombia)</span></div>
+  <div class="bvc-fresh-meta" style="margin-top:1.75rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Autoría técnica: <a href="/nosotros/" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Última revisión: <time datetime="2026-12-26">26 dic 2026</time></span><span>Fuentes: Resolución 2764 de 2022, Resolución 2646 de 2008 y Ley 1581 de 2012 (Colombia)</span></div>
 </main>
 <!-- BIVEC:FOOTER:START -->
 <footer class="bvc-ftr">
@@ -445,7 +487,175 @@
       toolSlug: "riesgo-psicosocial-colombia"
     });
   };
+
+  function escCo(v){ return String(v == null ? "" : v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+  var CO_DOMS = [
+    { name: "Intralaboral · Liderazgo y relaciones sociales en el trabajo", pct: 36, proto: "Protocolo de promoción de liderazgo participativo y Comité de Convivencia Laboral" },
+    { name: "Intralaboral · Control sobre el trabajo (autonomía, capacitación, claridad de rol)", pct: 29, proto: "Protocolo de participación, claridad de funciones y retroalimentación de desempeño" },
+    { name: "Intralaboral · Demandas del trabajo (carga cuantitativa, emocional, jornada)", pct: 52, proto: "Protocolo de gestión de carga mental, pausas de recuperación y desconexión (Ley 2191)" },
+    { name: "Intralaboral · Recompensas (reconocimiento, estabilidad y pertenencia)", pct: 33, proto: "Programa de reconocimiento, plan de carrera y comunicación transparente" },
+    { name: "Extralaboral · Entorno familiar, desplazamiento y tiempo fuera del trabajo", pct: 41, proto: "Acciones de bienestar familiar, flexibilidad horaria y apoyo ARL" },
+    { name: "Evaluación del Estrés (sintomatología fisiológica y psicoemocional)", pct: 44, proto: "Vigilancia médica ocupacional, tamizaje de seguimiento (CBI-19) y ruta EPS/ARL" }
+  ];
+
+  function coPrio(pct) {
+    if (pct >= 40) return { label: "Prioridad 1 · Crítico (≥ 40 %)", bg: "#FEF2F2;color:#991B1B" };
+    if (pct >= 25) return { label: "Prioridad 2 · Intermedio (25–39 %)", bg: "#FFFBEB;color:#92400E" };
+    return { label: "Prioridad 3 · Controlado (< 25 %)", bg: "#ECFDF5;color:#065F46" };
+  }
+
+  window.updCoDomPct = function (idx, val) {
+    CO_DOMS[idx].pct = Math.max(0, Math.min(100, Number(val) || 0));
+    renderCoDomains();
+  };
+
+  window.renderCoDomains = function () {
+    var tb = document.getElementById("coDomBody");
+    if (!tb) return;
+    var crit = 0, mid = 0;
+    tb.innerHTML = CO_DOMS.map(function (d, i) {
+      var pr = coPrio(d.pct);
+      if (d.pct >= 40) crit++;
+      else if (d.pct >= 25) mid++;
+      return "<tr><td><strong>" + escCo(d.name) + "</strong></td><td><input type='number' min='0' max='100' value='" + d.pct + "' style='width:84px;padding:.35rem .5rem;border:1px solid #CBD5E1;border-radius:8px;font:inherit;font-weight:700;' onchange='updCoDomPct(" + i + ", this.value)' aria-label='Porcentaje alto y muy alto en " + escCo(d.name) + "' /> %</td><td><span style='display:inline-block;padding:.18rem .55rem;border-radius:999px;font-size:.75rem;font-weight:700;background:" + pr.bg + ";'>" + pr.label + "</span></td><td style='font-size:.82rem;color:#334155;'>" + escCo(d.proto) + "</td></tr>";
+    }).join("");
+    var sum = document.getElementById("coDomSummary");
+    var nEval = parseInt(document.getElementById("coN")?.value, 10) || 80;
+    if (sum) {
+      sum.innerHTML = "<strong>Resumen colectivo PVE (n = " + nEval + " trabajadores · 0 PII):</strong> <strong>" + crit + "</strong> dominio(s) en Prioridad 1 (≥ 40 % Alto/Muy Alto) y <strong>" + mid + "</strong> en Prioridad 2 (25–39 %). " + (crit > 0 ? "Activa intervención primaria inmediata en el ciclo PHVA y seguimiento anual (Art. 3 Res. 2764/2022)." : "Mantén acciones preventivas de promoción y reevaluación bienal.");
+    }
+  };
+
+  window.dlCoProforma = function () {
+    if (!window.BivecPaywall || typeof window.BivecPaywall.downloadProformaPdf !== "function") return;
+    var org = (document.getElementById("coOrg")?.value || "").trim();
+    var nit = (document.getElementById("coNit")?.value || "").trim();
+    window.BivecPaywall.downloadProformaPdf({
+      plan: "study_pass",
+      orgName: org || "[Razón Social Empresa Colombia]",
+      taxId: nit || "[NIT Colombia]",
+      country: "Colombia",
+      suiteName: "Carpeta Oficial PVE Psicosocial Res. 2764/2022 (Documento Maestro PHVA + Acta COPASST/CCL + Excel 12m)"
+    });
+  };
+
+  window.dlCoOfficialZip = function () {
+    if (!window.BivecPrlFactory) { alert("El motor de exportación aún está cargando. Intenta en 1 segundo."); return; }
+    var org = (document.getElementById("coOrg")?.value || "[RAZÓN SOCIAL DE LA EMPRESA]").trim();
+    var nit = (document.getElementById("coNit")?.value || "[NIT]").trim();
+    var psy = (document.getElementById("coPsy")?.value || "[Psicólogo/a Esp. SST · Licencia SST N.° ____]").trim();
+    var lvl = document.getElementById("coPveLvl")?.value || "Alto / Muy Alto (Periodicidad Anual)";
+    var nEval = parseInt(document.getElementById("coN")?.value, 10) || 80;
+    var arl = (document.getElementById("coArl")?.value || "[ARL Acompañante]").trim();
+    var crit = CO_DOMS.filter(function (d) { return d.pct >= 40; }).length;
+    var domRows = CO_DOMS.map(function (d) {
+      var pr = coPrio(d.pct);
+      return [d.name, d.pct + " %", pr.label, d.proto];
+    });
+    var phvaRows = [
+      ["Planear (Mes 1–2)", "Socialización del informe colectivo (0 PII), validación de periodicidad Art. 3 (" + lvl + ") y definición de metas PVE.", psy + " / SG-SST", "Acta COPASST + Línea base aprobada"],
+      ["Hacer (Mes 3–6)", "Ejecución de protocolos MinTrabajo en los " + crit + " dominio(s) prioritarios (≥ 40 % Alto/Muy Alto) con apoyo de " + arl + ".", "RR.HH. / Gerencia / " + arl, "≥ 85 % actividades ejecutadas + listas de asistencia"],
+      ["Hacer (Continuo)", "Funcionamiento trimestral del Comité de Convivencia Laboral (Res. 652/1356 de 2012) y política de desconexión (Ley 2191).", "Comité de Convivencia / SST", "4 actas trimestrales + casos cerrados"],
+      ["Verificar (Mes 7–9)", "Indicadores de cobertura, ausentismo, rotación y pulso intermedio anónimo de desgaste laboral (CBI-19).", psy + " / Médico Laboral", "Tablero PVE + informe comparativo intermedio"],
+      ["Actuar (Mes 10–12)", "Revisión por la Dirección (Decreto 1072/2015), ajuste del presupuesto PVE y programación de reevaluación oficial.", "Alta Dirección / " + psy, "Acta de revisión gerencial y plan año siguiente"]
+    ];
+
+    window.BivecPrlFactory.downloadOfficialPack({
+      trigger: "colombia_pve_b2b",
+      countryCode: "CO",
+      orgName: org,
+      taxId: nit,
+      legalBadge: "Resolución 2764 de 2022 · Res. 2646/2008 · Decreto 1072/2015 · Ley 1581/2012 (Colombia)",
+      packTitle: "Carpeta Oficial PVE Psicosocial Res. 2764/2022 (Colombia)",
+      committeeShort: "COPASST_CCL",
+      sourceUrl: "https://somosbivec.com/riesgo-psicosocial-colombia/",
+      disclaimer: "La aplicación, calificación e interpretación de la Batería oficial en Colombia es competencia exclusiva de Psicólogo Especialista con Licencia SST vigente (Res. 2764/2022).",
+      masterDoc: {
+        title: "PROGRAMA DE VIGILANCIA EPIDEMIOLÓGICA (PVE) DE RIESGO PSICOSOCIAL",
+        subtitle: "Resolución 2764 de 2022 · Resolución 2646 de 2008 · Decreto 1072 de 2015 (SG-SST Colombia)",
+        metaRows: [
+          ["Razón Social", org],
+          ["NIT", nit],
+          ["Psicólogo(a) Especialista SST", psy],
+          ["ARL / Entidad acompañante", arl],
+          ["Población evaluada (colectivo 0 PII)", String(nEval) + " colaboradores"],
+          ["Periodicidad legal (Art. 3 Res. 2764)", lvl]
+        ],
+        sections: [
+          {
+            heading: "1. Resumen Ejecutivo, Alcance Legal y Reserva Clínica",
+            paragraphs: [
+              "El presente Programa de Vigilancia Epidemiológica (PVE) estructura las acciones de intervención primaria, secundaria y terciaria en factores de riesgo psicosocial para " + org + " (NIT " + nit + "), conforme a la Resolución 2764 de 2022, la Resolución 2646 de 2008 y el Decreto 1072 de 2015.",
+              "De acuerdo con la Ley 1581 de 2012 y la reserva de la historia clínica ocupacional, este documento consolida exclusivamente resultados colectivos agregados (n = " + nEval + " trabajadores, 0 PII) bajo dirección técnica de " + psy + "."
+            ]
+          },
+          {
+            heading: "2. Priorización Colectiva por Dominios (Batería MinTrabajo)",
+            table: {
+              caption: "Tabla 1. Porcentaje de trabajadores en Riesgo Alto + Muy Alto por dominio y protocolo aplicable.",
+              headers: ["Dominio / Dimensión", "% Alto + Muy Alto", "Prioridad PVE", "Protocolo de intervención (Res. 2764)"],
+              rows: domRows
+            }
+          },
+          {
+            heading: "3. Plan de Trabajo PHVA y Cronograma Anual (12 Meses)",
+            table: {
+              caption: "Tabla 2. Actividades obligatorias, responsables y evidencias auditables ante MinTrabajo / ARL.",
+              headers: ["Fase PHVA / Periodo", "Actividad obligatoria", "Responsable", "Evidencia auditable"],
+              rows: phvaRows
+            }
+          }
+        ]
+      },
+      committeeAct: {
+        title: "ACTA DE SOCIALIZACIÓN DE RESULTADOS COLECTIVOS Y APERTURA DEL PVE PSICOSOCIAL",
+        subtitle: "COPASST / Vigía SST y Comité de Convivencia Laboral · " + org + " (NIT: " + nit + ")",
+        metaRows: [
+          ["Empresa", org + " · NIT " + nit],
+          ["Psicólogo(a) Especialista SST", psy],
+          ["ARL", arl],
+          ["Base normativa", "Res. 2764/2022, Res. 2646/2008, Res. 652/2012 y Ley 1581/2012"]
+        ],
+        sections: [
+          {
+            heading: "Compromisos y Aprobación",
+            paragraphs: [
+              "1. Se socializan ante el COPASST / Vigía SST y el Comité de Convivencia Laboral los hallazgos agregados del diagnóstico psicosocial (n = " + nEval + " trabajadores; " + crit + " dominio(s) prioritarios), garantizando reserva absoluta de datos individuales.",
+              "2. Se aprueba el cronograma anual PHVA del Programa de Vigilancia Epidemiológica (PVE) con periodicidad de reevaluación: " + lvl + ".",
+              "3. Se compromete la revisión trimestral de avances, indicadores de ausentismo y seguimiento intermedio de bienestar laboral."
+            ],
+            table: {
+              headers: ["Rol", "Nombre completo", "Cédula / Licencia", "Firma"],
+              rows: [
+                ["Representante Legal / Dirección", "", "", ""],
+                ["Psicólogo(a) Especialista SST", psy, "", ""],
+                ["Representante COPASST / Vigía SST", "", "", ""],
+                ["Presidente Comité de Convivencia Laboral", "", "", ""]
+              ]
+            }
+          }
+        ]
+      },
+      excelSheets: [
+        { name: "Priorizacion_Dominios", title: "PRIORIZACIÓN DE DOMINIOS PSICOSOCIALES (RES. 2764/2022) — " + org, subtitle: "NIT: " + nit + " · n = " + nEval + " · Psicólogo SST: " + psy, headers: ["Dominio / Dimensión", "% Alto + Muy Alto", "Prioridad PVE", "Protocolo sugerido"], rows: domRows, widths: [42, 18, 28, 46] },
+        { name: "Plan_PHVA_12m", title: "CRONOGRAMA ANUAL PVE PSICOSOCIAL (CICLO PHVA)", subtitle: "Periodicidad legal: " + lvl + " · ARL: " + arl, headers: ["Fase PHVA / Periodo", "Actividad obligatoria", "Responsable", "Evidencia auditable"], rows: phvaRows, widths: [20, 48, 24, 34] },
+        { name: "Indicadores_PVE", title: "INDICADORES DE GESTIÓN PVE PSICOSOCIAL (DECRETO 1072/2015)", subtitle: "Seguimiento trimestral auditable ante MinTrabajo y ARL", headers: ["Indicador", "Fórmula", "Meta anual", "Frecuencia"], rows: [
+          ["Cobertura de evaluación", "(Trabajadores evaluados / Total planta) × 100", "≥ 85 %", "Anual / Bienal"],
+          ["Cumplimiento del Plan PVE", "(Actividades ejecutadas / Programadas) × 100", "≥ 90 %", "Trimestral"],
+          ["Eficacia en dominios críticos", "Reducción de % en Riesgo Alto + Muy Alto (T1 vs T2)", "≥ 10 pp reducción", "Anual / Bienal"],
+          ["Gestión Comité de Convivencia", "(Casos atendidos en plazo / Casos recibidos) × 100", "100 %", "Trimestral"]
+        ], widths: [30, 44, 18, 18] }
+      ],
+      references: [
+        "Ministerio del Trabajo de Colombia. (2022). Resolución 2764 de 2022: Adopción de la Batería de Instrumentos para la Evaluación de Factores de Riesgo Psicosocial y protocolos de intervención.",
+        "Ministerio de la Protección Social. (2008). Resolución 2646 de 2008.",
+        "Congreso de Colombia. (2012). Ley Estatutaria 1581 de 2012 (Protección de Datos Personales) y Decreto 1072 de 2015 (SG-SST)."
+      ]
+    });
+  };
+
   window.calcCoBaremo();
+  window.renderCoDomains();
 })();</script>
 </body>
 </html>

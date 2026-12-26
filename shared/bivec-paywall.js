@@ -221,7 +221,7 @@
             "Carpeta Completa (.zip): Informe Maestro Numeral 7.7 en Word (.docx, 20–30 págs.) con Índice, 25 Dimensiones, Mapa de Calor Área × Dominio y Gantt 12 meses",
             "Excel operativo (.xlsx) con matriz SPSS blindada (n ≥ 5) + Resumen Ejecutivo Gerencial PDF A4 + Acta de Difusión Numeral 7.8",
             "Constancia verificable de aplicación anónima con QR (/v/) y logotipo propio sin marca BIVEC",
-            "Recibo fiscal internacional (Paddle.com): agrega tu RFC y Razón Social al pagar (deducible bajo Regla 2.7.1.16 RMF, como Canva o Zoom)"
+            "Comprobante fiscal internacional con espacio para tu RFC y Razón Social (deducible bajo Regla 2.7.1.16 RMF, como Canva o Zoom)"
           ],
           switchLabel: "¿Evalúas varias empresas o centros al año? Ver BIVEC Pro ($149 USD/año)",
           switchTo: "pro_annual"
@@ -241,6 +241,74 @@
             "Actualizado a D.E. 255, MDT-2024-196, MDT-2025-102/186, Sentencia CC 99-22-IN/26, SISAT 00004-2026 y LOPDP (Res. SPDP 2026)"
           ],
           switchLabel: "¿Eres Técnico SST o Médico Ocupacional con varios clientes? Ver BIVEC Pro ($149 USD/año)",
+          switchTo: "pro_annual"
+        };
+      }
+      if (c.trigger === "peru_sunafil_b2b") {
+        return {
+          badge: "Suite Perú SUNAFIL · Pago único",
+          title: "Carpeta Oficial Inspección SUNAFIL (Ley 29783)",
+          price: "$29 USD",
+          term: "pago único · sin suscripción · 100 % local (0 PII)",
+          cta: "Desbloquear Carpeta SUNAFIL ($29 USD)",
+          bullets: [
+            "Documento Maestro editable Word (.docx): Informe Técnico CENSOPAS-COPSOQ + Matriz IPERC (R.M. 050-2013-TR) + Plan Anual de Prevención 12 meses",
+            "Acta de Aprobación del Comité SST (CSST ≥ 20 trabajadores) o Supervisor SST (< 20) lista para firmas conforme a Ley 29783 y D.S. 005-2012-TR",
+            "Excel operativo (.xlsx) con Matriz IPERC formulada, cronograma Gantt 12 meses e indicadores de cumplimiento SST + Resumen Gerencial",
+            "Procesamiento 100 % en tu navegador (compatible Ley 29733) y Proforma PDF con RUC lista para tesorería"
+          ],
+          switchLabel: "¿Atiendes varias empresas en Perú como consultor SST? Ver BIVEC Pro ($149 USD/año)",
+          switchTo: "pro_annual"
+        };
+      }
+      if (c.trigger === "colombia_pve_b2b") {
+        return {
+          badge: "Suite Colombia Res. 2764 · Pago único",
+          title: "Carpeta Oficial PVE Psicosocial (Res. 2764 / 2646)",
+          price: "$29 USD",
+          term: "pago único · sin suscripción · apoyo a Psicólogo Esp. SST",
+          cta: "Desbloquear Carpeta PVE Colombia ($29 USD)",
+          bullets: [
+            "Documento Maestro PVE editable en Word (.docx) estructurado por ciclo PHVA con diagnóstico agregado (Forma A/B + Extralaboral), periodicidad legal y metas",
+            "Plan de Intervención 12 meses por niveles de riesgo (Alto / Muy Alto vs. Medio / Bajo), indicadores de cobertura/eficacia y Acta de socialización COPASST",
+            "Excel operativo (.xlsx) con matriz de seguimiento PVE, cronograma mensual e indicadores para auditoría SG-SST (Decreto 1072 / Res. 0312)",
+            "Arquitectura 100 % local (0 PII · respeto total a reserva legal de Psicólogo con Licencia SST y Ley 1581 de 2012)"
+          ],
+          switchLabel: "¿Gestionas el PVE de varias empresas en Colombia? Ver BIVEC Pro ($149 USD/año)",
+          switchTo: "pro_annual"
+        };
+      }
+      if (c.trigger === "chile_cealsm_b2b") {
+        return {
+          badge: "Suite Chile CEAL-SM · Pago único",
+          title: "Carpeta Comité de Aplicación CEAL-SM (SUSESO)",
+          price: "$29 USD",
+          term: "pago único · sin suscripción · post-evaluación Mutualidad",
+          cta: "Desbloquear Carpeta CEAL-SM ($29 USD)",
+          bullets: [
+            "Informe Técnico Word (.docx) de las 12 dimensiones CEAL-SM con clasificación de riesgo (Bajo / Medio / Alto) y plazos legales SUSESO",
+            "Matriz de Medidas de Intervención (causa raíz, acción preventiva, responsable, verificador) + Carta Gantt 12 meses editable",
+            "Acta de Constitución, Discusión y Seguimiento del Comité de Aplicación (CdA) lista para firmas y fiscalización DT / SEREMI / Mutualidad",
+            "Excel operativo (.xlsx) con Carta Gantt e indicadores de cumplimiento · 100 % en navegador (0 PII, sin reemplazar plataforma SUSESO)"
+          ],
+          switchLabel: "¿Asesoras varios centros de trabajo en Chile? Ver BIVEC Pro ($149 USD/año)",
+          switchTo: "pro_annual"
+        };
+      }
+      if (c.trigger === "espana_fpsico_b2b") {
+        return {
+          badge: "Suite España F-PSICO 4.1 · Pago único",
+          title: "Carpeta Informe Técnico PRL F-PSICO 4.1 (INSST)",
+          price: "$29 USD (~27 € aprox.)",
+          term: "pago único · sin suscripción · LPRL / CT ITSS 104/2021",
+          cta: "Desbloquear Carpeta PRL España ($29 USD)",
+          bullets: [
+            "Informe Técnico de Evaluación Psicosocial en Word (.docx) de los 9 factores F-PSICO 4.1 (INSST) alineado a Ley 31/1995 (LPRL) y CT ITSS 104/2021",
+            "Planificación de la Actividad Preventiva (PAP) 12 meses con prioridad, plazo, responsable, presupuesto estimado y seguimiento de eficacia",
+            "Acta de Consulta y Participación del Comité de Seguridad y Salud (CSS) / Delegados de Prevención lista para firma",
+            "Excel operativo (.xlsx) de medidas preventivas e indicadores · 100 % local en navegador (0 PII · RGPD / LOPDGDD)"
+          ],
+          switchLabel: "¿Llevas PRL en varias empresas o SPA en España? Ver BIVEC Pro ($149 USD/año)",
           switchTo: "pro_annual"
         };
       }
@@ -383,18 +451,52 @@
       return;
     }
 
+    if (_ctx.view === "proforma_form") {
+      const specP = planSpec(_ctx.activePlan);
+      const defaultPrice = _ctx.activePlan === "pro_annual" ? "149" : "29";
+      const defaultDesc = _ctx.activePlan === "pro_annual"
+        ? "BIVEC Pro Anual (grupos ilimitados hasta 2.000 · carpetas PRL · logo propio)"
+        : (specP.title + " (pago único · sin suscripción)");
+      card.innerHTML = `
+        <div class="bpw-top">
+          <span class="bpw-badge">${SVG_CHECK} Proforma oficial PDF</span>
+          <button type="button" class="bpw-x" onclick="BivecPaywall.close()" aria-label="Cerrar">&times;</button>
+        </div>
+        <h3 class="bpw-h">Descargar Proforma para compras / tesorería</h3>
+        <p style="font-size:.82rem;color:#475569;margin:0 0 .85rem;line-height:1.45;">
+          Genera tu cotización formal en PDF A4 con código correlativo, RUC/RFC/RUT/NIT/NIF-IVA, cláusula de anonimato 0-PII y garantía de 14 días.
+        </p>
+        ${_ctx.error ? `<div class="bpw-err">${esc(_ctx.error)}</div>` : ""}
+        <div class="bpw-field">
+          <label for="bpwProfOrg">Empresa, colegio, clínica o universidad</label>
+          <input id="bpwProfOrg" type="text" maxlength="110" placeholder="Ej. Consultora SST / Empresa S.A." value="${esc(_ctx.profOrg || _ctx.reqOrg || _ctx.workspaceName || _ctx.studyTitle || "")}">
+        </div>
+        <div class="bpw-field">
+          <label for="bpwProfTax">RUC / NIT / RFC / RUT / NIF-IVA</label>
+          <input id="bpwProfTax" type="text" maxlength="40" placeholder="Ej. 1791234567001 / RFC / RUT" value="${esc(_ctx.profTax || "")}">
+        </div>
+        <div class="bpw-field">
+          <label for="bpwProfCountry">País</label>
+          <input id="bpwProfCountry" type="text" maxlength="50" placeholder="Ej. Ecuador, México, Perú, Colombia, Chile, España" value="${esc(_ctx.profCountry || "")}">
+        </div>
+        <button type="button" class="bpw-btn bpw-btn-primary" id="bpwProfBtn" onclick="BivecPaywall._submitProformaPdf('${esc(defaultPrice)}', '${esc(defaultDesc)}')">Descargar Proforma PDF (USD ${esc(defaultPrice)}) ↓</button>
+        <button type="button" class="bpw-btn bpw-btn-ghost" onclick="BivecPaywall._backToOffer()">← Volver al plan</button>
+      `;
+      return;
+    }
+
     if (_ctx.view === "request_form") {
       const targetTxt = _ctx.activePlan === "study_pass"
-        ? (_ctx.studyCode ? `Este grupo ($29 USD · hasta 500 personas)` : `Pase de Estudio ($29 USD pago único · hasta 500 personas)`)
-        : `BIVEC Pro anual ($149 USD/año · hasta 2.000 por grupo)`;
+        ? (_ctx.studyCode ? `Este grupo ($29 USD · hasta 500 personas)` : `Pase de Estudio ($29 USD pago único · sin suscripción)`)
+        : `BIVEC Pro anual ($149 USD/año · grupos y carpetas ilimitados)`;
       card.innerHTML = `
         <div class="bpw-top">
           <span class="bpw-badge">${SVG_LOCK} Activación directa</span>
           <button type="button" class="bpw-x" onclick="BivecPaywall.close()" aria-label="Cerrar">&times;</button>
         </div>
-        <h3 class="bpw-h">Solicitar activación: ${esc(targetTxt)}</h3>
+        <h3 class="bpw-h">Activar: ${esc(targetTxt)}</h3>
         <p style="font-size:.82rem;color:#475569;margin:0 0 .85rem;line-height:1.45;">
-          El cobro automatizado en línea está en fase de habilitación. Déjanos tu correo para registrarlo y te escribiremos desde <strong>lab@somosbivec.com</strong> en menos de 24 h hábiles.
+          Déjanos tu correo para enviarte el enlace directo de pago (tarjeta, PayPal o método local) y activar tu acceso desde <strong>lab@somosbivec.com</strong> en menos de 24 h hábiles.
         </p>
         ${_ctx.error ? `<div class="bpw-err">${esc(_ctx.error)}</div>` : ""}
         <div class="bpw-field">
@@ -403,9 +505,10 @@
         </div>
         <div class="bpw-field">
           <label for="bpwReqOrg">Nombre, clínica, colegio o empresa</label>
-          <input id="bpwReqOrg" type="text" placeholder="Ej. Clínica Norte / Universidad Nacional" value="${esc(_ctx.reqOrg || _ctx.workspaceName || _ctx.studyTitle || "")}">
+          <input id="bpwReqOrg" type="text" placeholder="Ej. Clínica Norte / Empresa S.A." value="${esc(_ctx.reqOrg || _ctx.workspaceName || _ctx.studyTitle || "")}">
         </div>
-        <button type="button" class="bpw-btn bpw-btn-primary" id="bpwReqBtn" onclick="BivecPaywall._submitManualRequest()">Enviar solicitud rápida</button>
+        <button type="button" class="bpw-btn bpw-btn-primary" id="bpwReqBtn" onclick="BivecPaywall._submitManualRequest()">Solicitar enlace de pago y activación</button>
+        <button type="button" class="bpw-btn bpw-btn-ghost" onclick="BivecPaywall._openProformaForm()">Descargar Proforma PDF con RUC/RFC/RUT ↓</button>
         <button type="button" class="bpw-btn bpw-btn-ghost" onclick="BivecPaywall._backToOffer()">← Volver</button>
       `;
       return;
@@ -413,28 +516,44 @@
 
     if (_ctx.view === "guest_auth") {
       const isPassAuth = _ctx.activePlan === "study_pass";
+      const mode = _ctx.authMode === "login" ? "login" : "register";
       card.innerHTML = `
         <div class="bpw-top">
           <span class="bpw-badge">${SVG_LOCK} Último paso (10 s)</span>
           <button type="button" class="bpw-x" onclick="BivecPaywall.close()" aria-label="Cerrar">&times;</button>
         </div>
-        <h3 class="bpw-h">${isPassAuth ? "Crea o abre tu cuenta para guardar tu Pase de Estudio" : "Crea o abre tu cuenta para guardar BIVEC Pro"}</h3>
+        <div class="bpw-tabs" role="tablist">
+          <button type="button" class="bpw-tab ${mode === "register" ? "active" : ""}" onclick="BivecPaywall._setAuthMode('register')">
+            <span>Soy nuevo</span><small>Crear cuenta gratis</small>
+          </button>
+          <button type="button" class="bpw-tab ${mode === "login" ? "active" : ""}" onclick="BivecPaywall._setAuthMode('login')">
+            <span>Ya tengo cuenta</span><small>Iniciar sesión</small>
+          </button>
+        </div>
+        <h3 class="bpw-h">${mode === "register"
+          ? (isPassAuth ? "Crea tu cuenta para guardar tu Pase de Estudio" : "Crea tu cuenta para activar BIVEC Pro")
+          : (isPassAuth ? "Inicia sesión para guardar tu Pase de Estudio" : "Inicia sesión para activar BIVEC Pro")}</h3>
         <p style="font-size:.82rem;color:#475569;margin:0 0 .8rem;line-height:1.45;">
           ${isPassAuth
-            ? "Tu Pase de Estudio ($29 USD pago único, sin suscripción) se guarda en tu cuenta para aplicarlo a tu grupo desde cualquier dispositivo."
-            : "BIVEC Pro ($149 USD/año) se guarda en tu cuenta para que funcione en todos tus estudios y dispositivos."}
+            ? "Tu Pase de Estudio ($29 USD pago único, sin suscripción) queda vinculado a tu cuenta para descargar tus carpetas desde cualquier dispositivo."
+            : "BIVEC Pro ($149 USD/año) se guarda en tu cuenta para que funcione en todos tus estudios, carpetas PRL y dispositivos."}
         </p>
         ${_ctx.error ? `<div class="bpw-err">${esc(_ctx.error)}</div>` : ""}
+        ${mode === "register" ? `
+        <div class="bpw-field">
+          <label for="bpwAuthName">Tu nombre o institución</label>
+          <input id="bpwAuthName" type="text" maxlength="80" placeholder="Ej. Ana Torres / Consultora SST" value="${esc(_ctx.authName || "")}">
+        </div>` : ""}
         <div class="bpw-field">
           <label for="bpwAuthEmail">Correo electrónico</label>
           <input id="bpwAuthEmail" type="email" placeholder="tu@correo.com" value="${esc(_ctx.authEmail || "")}">
         </div>
         <div class="bpw-field">
           <label for="bpwAuthPw">Contraseña (mín. 8 caracteres)</label>
-          <input id="bpwAuthPw" type="password" placeholder="••••••••">
+          <input id="bpwAuthPw" type="password" placeholder="••••••••" value="${esc(_ctx.authPw || "")}">
         </div>
-        <button type="button" class="bpw-btn bpw-btn-primary" id="bpwAuthBtn" onclick="BivecPaywall._submitGuestAuth()">Continuar al pago →</button>
-        <div class="bpw-switch"><a class="bpw-link" href="/app/#forgot" target="_blank" rel="noopener noreferrer">¿Ya tenías cuenta y olvidaste tu contraseña?</a></div>
+        <button type="button" class="bpw-btn bpw-btn-primary" id="bpwAuthBtn" onclick="BivecPaywall._submitGuestAuth()">${mode === "register" ? "Crear cuenta y continuar al pago →" : "Entrar y continuar al pago →"}</button>
+        ${mode === "login" ? `<div class="bpw-switch"><a class="bpw-link" href="/app/#forgot" target="_blank" rel="noopener noreferrer">¿Olvidaste tu contraseña?</a></div>` : ""}
         <button type="button" class="bpw-btn bpw-btn-ghost" onclick="BivecPaywall._backToOffer()">← Volver</button>
       `;
       return;
@@ -443,12 +562,15 @@
     // Default: contextual offer view
     const spec = planSpec(_ctx.activePlan);
     const hasStudyTarget = _ctx.activePlan === "study_pass" && _ctx.studyCode;
-    const targetLabel = hasStudyTarget ? "Grupo:" : (_ctx.activePlan === "study_pass" ? "Se aplicará a:" : "Espacio:");
+    const isLocalPrl = /^peru_sunafil_b2b|colombia_pve_b2b|chile_cealsm_b2b|espana_fpsico_b2b$/.test(_ctx.trigger || "");
+    const targetLabel = hasStudyTarget ? "Grupo:" : (isLocalPrl ? "Carpeta:" : (_ctx.activePlan === "study_pass" ? "Se aplicará a:" : "Espacio:"));
     const targetValue = hasStudyTarget
       ? (_ctx.studyTitle || _ctx.studyCode)
-      : (_ctx.activePlan === "study_pass"
-          ? `Tu próximo grupo en ${_ctx.workspaceName || "Mi espacio"}`
-          : (_ctx.workspaceName || "Mi espacio"));
+      : (isLocalPrl
+          ? (_ctx.studyTitle || spec.title)
+          : (_ctx.activePlan === "study_pass"
+              ? `Tu próximo grupo en ${_ctx.workspaceName || "Mi espacio"}`
+              : (_ctx.workspaceName || "Mi espacio")));
 
     const sampleBtnHtml = (_ctx.trigger === "study_zip" && _ctx.activePlan === "study_pass" && typeof _ctx.onSampleZip === "function" && Number(_ctx.totalN || 0) > 5)
       ? `<button type="button" class="bpw-btn bpw-btn-ghost" onclick="BivecPaywall._runSampleZip()">Probar muestra de 5 PDFs gratis</button>`
@@ -469,8 +591,8 @@
       : "";
 
     const trustLine = _ctx.activePlan === "study_pass"
-      ? "Pago único en USD · Sin suscripción · Soporte directo en lab@somosbivec.com y garantía de reembolso de 14 días"
-      : "Suscripción anual en USD · Cancelas cuando quieras · Soporte directo en lab@somosbivec.com y garantía de reembolso de 14 días";
+      ? "Pago único en USD · Sin suscripción · Comprobante fiscal con RUC/RFC/RUT/NIF-IVA y garantía de reembolso de 14 días"
+      : "Suscripción anual en USD · Cancelas cuando quieras · Comprobante fiscal internacional y garantía de reembolso de 14 días";
 
     card.innerHTML = `
       <div class="bpw-top">
@@ -490,6 +612,7 @@
       </ul>
       <button type="button" class="bpw-btn bpw-btn-primary" id="bpwPayBtn" onclick="BivecPaywall._startCheckout()">${esc(spec.cta)}</button>
       ${sampleBtnHtml}
+      <div class="bpw-switch"><button type="button" class="bpw-link" onclick="BivecPaywall._openProformaForm()">¿Tu empresa o tesorería pide cotización? Descargar Proforma PDF →</button></div>
       ${switchFootHtml}
       <div class="bpw-trust">${esc(trustLine)}</div>
     `;
@@ -511,16 +634,18 @@
         return;
       }
 
-      // If Pro Anual or Workspace study credit is chosen without a logged-in account, authenticate in-place first
+      // If Pro Anual or Workspace study credit / local PRL suite is chosen without a logged-in account, authenticate in-place first
       const needsSession = _ctx.activePlan === "pro_annual" || (_ctx.activePlan === "study_pass" && !_ctx.studyCode);
       if (needsSession && !getSessionToken()) {
         _ctx.busy = false;
+        _ctx.authMode = _ctx.authMode || "register";
         _ctx.view = "guest_auth";
         render();
         return;
       }
 
       const token = needsSession ? getSessionToken() : getActiveAuthToken();
+      const returnUrl = `${location.origin}${location.pathname}?paid=1`;
       const resp = await fetch(`${API_BASE}/api/billing/checkout-context`, {
         method: "POST",
         headers: {
@@ -531,12 +656,14 @@
           plan: _ctx.activePlan,
           study_code: _ctx.studyCode || "",
           workspace_id: _ctx.workspaceId || "",
-          trigger: _ctx.trigger || "unknown"
+          trigger: _ctx.trigger || "unknown",
+          return_url: returnUrl
         })
       });
       const data = await resp.json().catch(() => ({}));
       if (resp.status === 401 && data.require_auth) {
         _ctx.busy = false;
+        _ctx.authMode = _ctx.authMode || "register";
         _ctx.view = "guest_auth";
         render();
         return;
@@ -549,49 +676,77 @@
         return;
       }
 
-      const Paddle = await loadPaddleJs();
-      _ctx.isStudyCredit = data.custom_data?.target_scope === "study_credit";
-      if (_paddleInitializedToken !== cfg.client_token) {
-        if (cfg.environment === "sandbox" && Paddle.Environment) {
-          Paddle.Environment.set("sandbox");
-        }
-        Paddle.Initialize({
-          token: cfg.client_token,
-          eventCallback: function (ev) {
-            if (!ev) return;
-            if (ev.name === "checkout.loaded") {
-              document.getElementById("bivecPaywallModal")?.classList.add("bpw-behind");
-            } else if (ev.name === "checkout.closed") {
-              document.getElementById("bivecPaywallModal")?.classList.remove("bpw-behind");
-              if (_ctx && _ctx.view !== "activating" && _ctx.view !== "unlocked") {
-                _ctx.busy = false;
-                render();
-              }
-            } else if (ev.name === "checkout.completed") {
-              document.getElementById("bivecPaywallModal")?.classList.remove("bpw-behind");
-              if (!_ctx) return;
-              const txId = ev?.data?.transaction_id || "";
-              _ctx.view = "activating";
-              _ctx.busy = true;
-              render();
-              pollActivation(txId, Boolean(_ctx.isStudyCredit));
-            }
-          }
-        });
-        _paddleInitializedToken = cfg.client_token;
+      _ctx.isStudyCredit = data.custom_data?.target_scope === "study_credit" || !_ctx.studyCode;
+
+      // Multi-gateway redirect mode (Dodo Payments, Creem.io, PayPal Checkout, or hosted Payment Links)
+      const hostedUrl = data.checkout_url || data.payment_url || (cfg.checkout_mode === "redirect" && cfg.payment_links && cfg.payment_links[_ctx.activePlan]);
+      if (hostedUrl) {
+        try {
+          sessionStorage.setItem("bivec:pending_checkout", JSON.stringify({
+            plan: _ctx.activePlan,
+            trigger: _ctx.trigger,
+            studyCode: _ctx.studyCode || "",
+            workspaceId: _ctx.workspaceId || "",
+            isStudyCredit: Boolean(_ctx.isStudyCredit),
+            sessionId: data.session_id || "",
+            ts: Date.now()
+          }));
+        } catch (e) {}
+        global.location.href = hostedUrl;
+        return;
       }
 
-      Paddle.Checkout.open({
-        items: [{ priceId: data.price_id, quantity: 1 }],
-        customer: data.customer,
-        customData: data.custom_data,
-        settings: {
-          displayMode: "overlay",
-          theme: "light",
-          locale: "es",
-          allowLogout: false
+      // Legacy / optional Paddle.js overlay mode
+      if (cfg.provider === "paddle" && cfg.client_token) {
+        const Paddle = await loadPaddleJs();
+        if (_paddleInitializedToken !== cfg.client_token) {
+          if (cfg.environment === "sandbox" && Paddle.Environment) {
+            Paddle.Environment.set("sandbox");
+          }
+          Paddle.Initialize({
+            token: cfg.client_token,
+            eventCallback: function (ev) {
+              if (!ev) return;
+              if (ev.name === "checkout.loaded") {
+                document.getElementById("bivecPaywallModal")?.classList.add("bpw-behind");
+              } else if (ev.name === "checkout.closed") {
+                document.getElementById("bivecPaywallModal")?.classList.remove("bpw-behind");
+                if (_ctx && _ctx.view !== "activating" && _ctx.view !== "unlocked") {
+                  _ctx.busy = false;
+                  render();
+                }
+              } else if (ev.name === "checkout.completed") {
+                document.getElementById("bivecPaywallModal")?.classList.remove("bpw-behind");
+                if (!_ctx) return;
+                const txId = ev?.data?.transaction_id || "";
+                _ctx.view = "activating";
+                _ctx.busy = true;
+                render();
+                pollActivation(txId, Boolean(_ctx.isStudyCredit));
+              }
+            }
+          });
+          _paddleInitializedToken = cfg.client_token;
         }
-      });
+
+        Paddle.Checkout.open({
+          items: [{ priceId: data.price_id, quantity: 1 }],
+          customer: data.customer,
+          customData: data.custom_data,
+          settings: {
+            displayMode: "overlay",
+            theme: "light",
+            locale: "es",
+            allowLogout: false
+          }
+        });
+        return;
+      }
+
+      // Fallback if provider config is incomplete
+      _ctx.busy = false;
+      _ctx.view = "request_form";
+      render();
     } catch (err) {
       _ctx.busy = false;
       _ctx.error = err?.message || "No se pudo abrir el pago.";
@@ -638,10 +793,15 @@
     render();
     try {
       sessionStorage.removeItem("bivec:me_cache_v1");
+      sessionStorage.removeItem("bivec:pending_checkout");
+      if (_ctx.trigger && /_b2b$/.test(_ctx.trigger)) {
+        localStorage.setItem("bivec:prl_unlocked:" + _ctx.trigger, JSON.stringify({ ts: Date.now(), plan: _ctx.activePlan }));
+      }
       localStorage.setItem("bivec:billing_sync", JSON.stringify({
         ts: Date.now(),
         studyCode: _ctx.studyCode || null,
-        workspaceId: _ctx.workspaceId || null
+        workspaceId: _ctx.workspaceId || null,
+        trigger: _ctx.trigger || null
       }));
     } catch (e) {}
     try {
@@ -709,33 +869,53 @@
 
   async function _submitGuestAuth() {
     if (!_ctx || _ctx.busy) return;
+    const mode = _ctx.authMode === "login" ? "login" : "register";
+    const name = (document.getElementById("bpwAuthName")?.value || "").trim();
     const email = (document.getElementById("bpwAuthEmail")?.value || "").trim();
     const pw = (document.getElementById("bpwAuthPw")?.value || "");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || pw.length < 8) {
-      _ctx.error = "Ingresa un correo válido y contraseña de al menos 8 caracteres.";
+    if (mode === "register" && name.length < 2) {
+      _ctx.error = "Ingresa tu nombre o institución (mínimo 2 caracteres).";
+      _ctx.authEmail = email; _ctx.authPw = pw;
       render(); return;
     }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || pw.length < 8) {
+      _ctx.error = "Ingresa un correo válido y contraseña de al menos 8 caracteres.";
+      _ctx.authName = name; _ctx.authEmail = email;
+      render(); return;
+    }
+    _ctx.authName = name;
     _ctx.authEmail = email;
+    _ctx.authPw = pw;
     _ctx.error = "";
     _ctx.busy = true;
     const btn = document.getElementById("bpwAuthBtn");
-    if (btn) { btn.disabled = true; btn.textContent = "Verificando..."; }
+    if (btn) { btn.disabled = true; btn.textContent = mode === "register" ? "Creando cuenta..." : "Verificando..."; }
 
     try {
-      let r = await fetch(`${API_BASE}/api/auth/login`, {
+      const endpoint = mode === "register" ? "/api/auth/register" : "/api/auth/login";
+      const payload = mode === "register" ? { name, email, password: pw } : { email, password: pw };
+      let r = await fetch(`${API_BASE}${endpoint}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password: pw })
+        body: JSON.stringify(payload)
       });
       let d = await r.json().catch(() => ({}));
-      if (r.status === 401) {
-        throw new Error("Correo o contraseña incorrectos. Verifica tus datos o crea tu cuenta gratis en Mi cuenta (/app/).");
+      if (mode === "register" && r.status === 409) {
+        _ctx.busy = false;
+        _ctx.authMode = "login";
+        _ctx.error = "Ese correo ya tiene cuenta. Pulsa «Entrar y continuar al pago →» con tu contraseña.";
+        render();
+        return;
       }
-      if (!r.ok || !d.token) throw new Error(d.error || "No se pudo iniciar sesión.");
+      if (r.status === 401) {
+        throw new Error("Correo o contraseña incorrectos. Verifica tus datos o cambia a «Soy nuevo» para crear cuenta.");
+      }
+      if (!r.ok || !d.token) throw new Error(d.error || "No se pudo autenticar.");
       localStorage.setItem("bivec:session", d.token);
       if (d.active_workspace?.id || d.active_workspace_id) _ctx.workspaceId = d.active_workspace?.id || d.active_workspace_id;
       if (d.active_workspace?.name) _ctx.workspaceName = d.active_workspace.name;
       _ctx.userEmail = d.user?.email || email;
+      _ctx.authPw = "";
 
       if (_ctx.studyCode && _ctx.authToken && _ctx.authToken !== d.token) {
         await fetch(`${API_BASE}/api/studies/claim`, {
@@ -754,6 +934,156 @@
       _ctx.error = err?.message || "No se pudo autenticar.";
       render();
     }
+  }
+
+  async function downloadProformaPdf(opts) {
+    const o = opts || {};
+    const org = String(o.org || "Institución solicitante").trim();
+    const tax = String(o.tax || "Por definir").trim();
+    const cty = String(o.country || "Latinoamérica / España").trim();
+    const price = String(o.price || "29").trim();
+    const desc = String(o.desc || "Pase de Estudio BIVEC (pago único)").trim();
+    const today = new Date().toISOString().slice(0, 10);
+    const code = "PRO-" + today.slice(0, 4) + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+    const payNote = "Documento de referencia institucional. Pago en línea en USD (tarjeta, Apple/Google Pay, PayPal o método local autorizado) desde https://somosbivec.com/instituciones/#planes o activación asistida vía lab@somosbivec.com indicando el código " + code + ". Garantía de reembolso completo de 14 días calendario.";
+
+    if (!global.jspdf || !global.jspdf.jsPDF) {
+      await new Promise((res, rej) => {
+        const s = document.createElement("script");
+        s.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
+        s.onload = res; s.onerror = rej;
+        document.head.appendChild(s);
+      });
+    }
+    const doc = new global.jspdf.jsPDF({ unit: "mm", format: "a4" });
+    doc.setFillColor(20, 43, 71);
+    doc.rect(0, 0, 210, 28, "F");
+    doc.setTextColor(255, 255, 255);
+    doc.setFont("helvetica", "bold"); doc.setFontSize(16);
+    doc.text("BIVEC Open Lab", 16, 13);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(9.5);
+    doc.text("Psicometría abierta y cumplimiento psicosocial · somosbivec.com", 16, 20);
+    doc.setFont("helvetica", "bold"); doc.setFontSize(11);
+    doc.text("PROFORMA N.o " + code, 194, 13, { align: "right" });
+    doc.setFont("helvetica", "normal"); doc.setFontSize(9);
+    doc.text("Fecha: " + today + "  |  Validez: 30 días", 194, 20, { align: "right" });
+
+    doc.setTextColor(15, 23, 42);
+    let y = 40;
+    doc.setFont("helvetica", "bold"); doc.setFontSize(10);
+    doc.text("Cliente / Institución:", 16, y); doc.setFont("helvetica", "normal"); doc.text(org, 62, y); y += 7;
+    doc.setFont("helvetica", "bold"); doc.text("RUC / NIT / RFC / RUT / NIF:", 16, y); doc.setFont("helvetica", "normal"); doc.text(tax, 66, y); y += 7;
+    doc.setFont("helvetica", "bold"); doc.text("País:", 16, y); doc.setFont("helvetica", "normal"); doc.text(cty, 62, y); y += 12;
+
+    doc.setFillColor(241, 245, 249); doc.setDrawColor(203, 213, 225);
+    doc.rect(16, y, 178, 9, "FD");
+    doc.setFont("helvetica", "bold"); doc.setFontSize(9.5); doc.setTextColor(20, 43, 71);
+    doc.text("Concepto", 19, y + 6);
+    doc.text("Cant.", 142, y + 6, { align: "center" });
+    doc.text("Total (USD)", 191, y + 6, { align: "right" });
+    y += 9;
+
+    const descLines = doc.splitTextToSize(desc + " — Acceso en somosbivec.com, informes editables Word (.docx), Excel operativo (.xlsx), PDF gerencial y garantía de 14 días.", 116);
+    const rowH = Math.max(18, descLines.length * 5 + 8);
+    doc.rect(16, y, 178, rowH);
+    doc.setTextColor(15, 23, 42); doc.setFont("helvetica", "normal"); doc.setFontSize(9.2);
+    doc.text(descLines, 19, y + 6);
+    doc.text("1", 142, y + 8, { align: "center" });
+    doc.setFont("helvetica", "bold"); doc.text("USD " + price + ".00", 191, y + 8, { align: "right" });
+    y += rowH + 8;
+
+    doc.setFontSize(12); doc.setTextColor(20, 43, 71);
+    doc.text("TOTAL A PAGAR: USD " + price + ".00", 194, y, { align: "right" });
+    y += 12;
+
+    const privLines = doc.splitTextToSize("Privacidad 0-PII por diseño: BIVEC Open Lab no recopila nombres civiles, documentos de identidad, correos ni direcciones IP de los participantes evaluados (compatible con LOPDP Ecuador, Ley 1581 Colombia, Nueva LFPDPPP 2025 México, Ley 29733 Perú, Ley 19.628 Chile y RGPD España).", 170);
+    doc.setFillColor(248, 250, 252); doc.rect(16, y, 178, privLines.length * 4.8 + 8, "FD");
+    doc.setFont("helvetica", "normal"); doc.setFontSize(8.8); doc.setTextColor(51, 65, 85);
+    doc.text(privLines, 20, y + 6);
+    y += privLines.length * 4.8 + 13;
+
+    const payLines = doc.splitTextToSize("Instrucciones de pago y activación: " + payNote, 170);
+    doc.setFillColor(248, 250, 252); doc.rect(16, y, 178, payLines.length * 4.8 + 8, "FD");
+    doc.text(payLines, 20, y + 6);
+
+    doc.setFontSize(8); doc.setTextColor(100, 116, 139);
+    doc.text("BIVEC Open Lab · lab@somosbivec.com · https://somosbivec.com/instituciones/", 105, 286, { align: "center" });
+
+    const fname = "Proforma_" + code + "_BIVEC.pdf";
+    const blob = doc.output("blob");
+    if (global.BivecDownload && typeof global.BivecDownload.smartDownload === "function") {
+      await global.BivecDownload.smartDownload(blob, fname);
+    } else {
+      doc.save(fname);
+    }
+    return { code, filename: fname };
+  }
+
+  async function _submitProformaPdf(price, desc) {
+    if (!_ctx || _ctx.busy) return;
+    const org = (document.getElementById("bpwProfOrg")?.value || "").trim() || "Institución solicitante";
+    const tax = (document.getElementById("bpwProfTax")?.value || "").trim() || "Por definir";
+    const country = (document.getElementById("bpwProfCountry")?.value || "").trim() || "Latinoamérica / España";
+    _ctx.profOrg = org; _ctx.profTax = tax; _ctx.profCountry = country;
+    _ctx.busy = true;
+    const btn = document.getElementById("bpwProfBtn");
+    if (btn) { btn.disabled = true; btn.textContent = "Generando PDF..."; }
+    try {
+      await downloadProformaPdf({ org, tax, country, price, desc });
+      _ctx.busy = false;
+      _ctx.view = "offer";
+      _ctx.error = "";
+      render();
+    } catch (e) {
+      _ctx.busy = false;
+      _ctx.error = "No se pudo generar el PDF. Reintenta o escríbenos a lab@somosbivec.com.";
+      render();
+    }
+  }
+
+  async function checkLocalSuiteAccess(suiteTrigger) {
+    const token = getSessionToken();
+    try {
+      const localUnlock = localStorage.getItem("bivec:prl_unlocked:" + suiteTrigger);
+      if (localUnlock && token) return { unlocked: true, source: "local_receipt" };
+    } catch (e) {}
+    if (!token) return { unlocked: false, isPro: false, credits: 0 };
+    try {
+      const r = await fetch(`${API_BASE}/api/me`, {
+        headers: { "Authorization": `Bearer ${token}` },
+        cache: "no-store"
+      });
+      if (!r.ok) return { unlocked: false, isPro: false, credits: 0 };
+      const d = await r.json().catch(() => ({}));
+      const wsList = Array.isArray(d.workspaces) ? d.workspaces : [];
+      const activeWs = wsList.find(w => w.id === d.active_workspace_id) || wsList[0] || {};
+      const isPro = activeWs.plan === "pro" || wsList.some(w => w.plan === "pro");
+      const credits = Number(activeWs.study_pass_credits || 0);
+      return {
+        unlocked: isPro || credits > 0,
+        isPro,
+        credits,
+        workspaceId: activeWs.id || "",
+        workspaceName: activeWs.name || "Mi espacio",
+        userEmail: d.user?.email || ""
+      };
+    } catch (e) {
+      return { unlocked: false, isPro: false, credits: 0 };
+    }
+  }
+
+  function _setAuthMode(mode) {
+    if (!_ctx) return;
+    _ctx.authMode = mode === "login" ? "login" : "register";
+    _ctx.error = "";
+    render();
+  }
+
+  function _openProformaForm() {
+    if (!_ctx) return;
+    _ctx.view = "proforma_form";
+    _ctx.error = "";
+    render();
   }
 
   function _switchPlan(nextPlan) {
@@ -779,7 +1109,11 @@
   function open(opts) {
     const o = opts || {};
     const trigger = o.trigger || "account_plan";
-    const studyTriggers = new Set(["study_pass", "study_zip", "study_cap", "battery_chain", "pre_create_cap", "report_logo", "b2b_burnout_docx", "voc_school_zip", "nom035_b2b", "mdt58_b2b"]);
+    const studyTriggers = new Set([
+      "study_pass", "study_zip", "study_cap", "battery_chain", "pre_create_cap",
+      "report_logo", "b2b_burnout_docx", "voc_school_zip", "nom035_b2b", "mdt58_b2b",
+      "peru_sunafil_b2b", "colombia_pve_b2b", "chile_cealsm_b2b", "espana_fpsico_b2b"
+    ]);
     const defaultPlan = (o.preferredPlan === "study_pass" || o.preferredPlan === "pro_annual")
       ? o.preferredPlan
       : (studyTriggers.has(trigger) ? "study_pass" : "pro_annual");
@@ -790,6 +1124,7 @@
       lockPlan: Boolean(o.lockPlan),
       activePlan: o.workspacePlan === "pro" && trigger === "account_plan" ? "pro_annual" : defaultPlan,
       view: (trigger === "account_plan" && o.workspacePlan === "pro") ? "pro_active" : "offer",
+      authMode: "register",
       studyCode: o.studyCode || "",
       studyTitle: o.studyTitle || "",
       totalN: Number(o.totalN || 0),
@@ -812,8 +1147,34 @@
       try { history.pushState({ bpwModal: true }, ""); _bpwHistPushed = true; } catch (e) {}
     }
     render();
-    // Warm up billing config in background while user reads the 3 bullets
+    // Warm up billing config in background while user reads the bullets
     getBillingConfig(false).catch(() => {});
+  }
+
+  // Auto-resume polling when returning from hosted redirect checkout (Dodo Payments / Creem / PayPal)
+  function checkReturnFromCheckout() {
+    try {
+      const sp = new URLSearchParams(global.location.search);
+      const isPaid = sp.get("paid") === "1" || sp.get("checkout_status") === "succeeded" || sp.get("status") === "succeeded";
+      if (!isPaid) return;
+      const raw = sessionStorage.getItem("bivec:pending_checkout");
+      if (!raw) return;
+      const pend = JSON.parse(raw);
+      if (!pend || Date.now() - Number(pend.ts || 0) > 3600000) return;
+      const txId = sp.get("tx_id") || sp.get("payment_id") || sp.get("checkout_id") || pend.sessionId || "";
+      open({
+        trigger: pend.trigger || "account_plan",
+        preferredPlan: pend.plan || "study_pass",
+        studyCode: pend.studyCode || "",
+        workspaceId: pend.workspaceId || ""
+      });
+      if (_ctx) {
+        _ctx.view = "activating";
+        _ctx.busy = true;
+        render();
+        pollActivation(txId, Boolean(pend.isStudyCredit));
+      }
+    } catch (e) {}
   }
 
   let _bpwHistPushed = false;
@@ -860,15 +1221,25 @@
         if (typeof ev.stopImmediatePropagation === "function") ev.stopImmediatePropagation();
       }
     }, true);
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", checkReturnFromCheckout);
+    } else {
+      setTimeout(checkReturnFromCheckout, 150);
+    }
   }
 
   global.BivecPaywall = {
     open,
     close,
     isOpen,
+    downloadProformaPdf,
+    checkLocalSuiteAccess,
     _startCheckout,
     _switchPlan,
     _backToOffer,
+    _setAuthMode,
+    _openProformaForm,
+    _submitProformaPdf,
     _submitManualRequest,
     _submitGuestAuth,
     _runSampleZip

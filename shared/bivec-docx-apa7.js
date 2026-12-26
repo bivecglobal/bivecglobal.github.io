@@ -429,24 +429,8 @@
 
     var fname = opts.filename || "BIVEC_Documento_APA7.docx";
     if (!fname.endsWith(".docx")) fname += ".docx";
-    function showPostExportToast() {
-      try {
-        if (typeof document === "undefined" || !/^\/herramientas\/[^/]+\//.test(location.pathname)) return;
-        var prev = document.getElementById("bvcPostExportToast");
-        if (prev) prev.remove();
-        var t = document.createElement("div");
-        t.id = "bvcPostExportToast";
-        t.setAttribute("role", "status");
-        t.style.cssText = "position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:260;background:#142B47;color:#fff;padding:11px 16px;border-radius:11px;box-shadow:0 12px 32px rgba(15,23,42,.26);font-size:13px;line-height:1.4;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 24px);font-family:Inter,system-ui,sans-serif;";
-        t.innerHTML = '<span><strong>Word APA 7 listo.</strong> ¿Necesitas aplicar encuestas anónimas a tu muestra?</span><a href="/app/?mode=register" rel="nofollow" style="color:#5EEAD4;font-weight:700;text-decoration:underline;white-space:nowrap;">Abrir Mi cuenta →</a><button type="button" aria-label="Cerrar aviso" style="border:none;background:transparent;color:#cbd5e1;font-size:16px;cursor:pointer;padding:2px 4px;line-height:1;">×</button>';
-        t.querySelector("button").onclick = function () { t.remove(); };
-        document.body.appendChild(t);
-        setTimeout(function () { if (t.parentNode) t.remove(); }, 6500);
-      } catch (e) {}
-    }
     if (global.BivecDownload && typeof global.BivecDownload.smartDownload === "function") {
       global.BivecDownload.smartDownload(blob, fname);
-      showPostExportToast();
       return blob;
     }
     var url = URL.createObjectURL(blob);
@@ -455,7 +439,6 @@
     a.download = fname;
     document.body.appendChild(a);
     a.click();
-    showPostExportToast();
     setTimeout(function () {
       if (a.parentNode) a.parentNode.removeChild(a);
       URL.revokeObjectURL(url);
@@ -545,28 +528,62 @@
     return blob;
   }
 
+  var NEXT_STEP_FLOW = {
+    "/herramientas/tamano-muestral-tesis/": { href: "/herramientas/consentimiento-informado-tesis/", label: "Paso siguiente: Carta de consentimiento →" },
+    "/herramientas/consentimiento-informado-tesis/": { href: "/herramientas/formato-juicio-expertos-word/", label: "Paso siguiente: Formato Juicio de Expertos →" },
+    "/herramientas/formato-juicio-expertos-word/": { href: "/herramientas/v-de-aiken/", label: "Paso siguiente: Calcular V de Aiken →" },
+    "/herramientas/v-de-aiken/": { href: "/herramientas/alfa-cronbach-omega/", label: "Paso siguiente: Fiabilidad Alfa y Omega →" },
+    "/herramientas/indice-de-lawshe-cvr/": { href: "/herramientas/alfa-cronbach-omega/", label: "Paso siguiente: Fiabilidad Alfa y Omega →" },
+    "/herramientas/limpiar-encuestas-excel/": { href: "/herramientas/alfa-cronbach-omega/", label: "Paso siguiente: Calcular Alfa y Omega →" },
+    "/herramientas/alfa-cronbach-omega/": { href: "/herramientas/prueba-normalidad-shapiro-wilk/", label: "Paso siguiente: Prueba de Normalidad →" },
+    "/herramientas/calculadora-kr20/": { href: "/herramientas/prueba-normalidad-shapiro-wilk/", label: "Paso siguiente: Prueba de Normalidad →" },
+    "/herramientas/prueba-normalidad-shapiro-wilk/": { href: "/herramientas/correlacion-spearman-apa7/", label: "Paso siguiente: Correlación Spearman / Pearson →" },
+    "/herramientas/correlacion-spearman-apa7/": { href: "/herramientas/generador-baremos-percentiles/", label: "Paso siguiente: Niveles Bajo/Medio/Alto →" },
+    "/herramientas/u-de-mann-whitney-apa7/": { href: "/herramientas/tamano-efecto-d-cohen/", label: "Paso siguiente: Tamaño del efecto (d / g) →" },
+    "/herramientas/t-de-student-apa7/": { href: "/herramientas/tamano-efecto-d-cohen/", label: "Paso siguiente: Tamaño del efecto (d / g) →" },
+    "/herramientas/prueba-wilcoxon-apa7/": { href: "/herramientas/generador-baremos-percentiles/", label: "Paso siguiente: Baremos y percentiles →" },
+    "/herramientas/anova-un-factor-apa7/": { href: "/herramientas/tabla-descriptivos-correlaciones-apa7/", label: "Paso siguiente: Tabla Descriptivos APA 7 →" },
+    "/herramientas/kruskal-wallis-apa7/": { href: "/herramientas/generador-baremos-percentiles/", label: "Paso siguiente: Baremos y percentiles →" },
+    "/herramientas/chi-cuadrado-apa7/": { href: "/herramientas/tabla-descriptivos-correlaciones-apa7/", label: "Paso siguiente: Tabla Descriptivos APA 7 →" },
+    "/herramientas/generador-baremos-percentiles/": { href: "/evaluacion/", label: "Ver los 7 instrumentos validados gratis →" }
+  };
+
   function showPostExportToast() {
     if (typeof document === "undefined" || !document.body) return;
     if (location.pathname.indexOf("/app/") === 0 || location.pathname.indexOf("/test-") === 0) return;
     var existing = document.getElementById("bvcPostDocxTip");
     if (existing) existing.remove();
+    var pth = String(location.pathname || "/");
+    if (!pth.endsWith("/")) pth += "/";
+    var next = NEXT_STEP_FLOW[pth] || { href: "/evaluacion/", label: "Ver los 7 instrumentos gratis →" };
     var shareUrl = String(location.href || "https://somosbivec.com/herramientas/").split("#")[0];
-    var waMsg = "Mira esta calculadora gratis para tesis: te saca la tabla lista en Word con formato APA 7 sin instalar SPSS: " + shareUrl;
+    var waMsg = "Te comparto esta herramienta gratis de BIVEC Open Lab (saca tablas y fichas listas en Word APA 7 sin instalar SPSS): " + shareUrl;
     var waHref = "https://wa.me/?text=" + encodeURIComponent(waMsg);
     var bar = document.createElement("div");
     bar.id = "bvcPostDocxTip";
     bar.setAttribute("role", "status");
-    bar.style.cssText = "position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9990;background:#142B47;color:#fff;padding:0.78rem 1.05rem;border-radius:12px;box-shadow:0 14px 34px rgba(15,23,42,.28);display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;max-width:min(620px,calc(100vw - 24px));font:500 0.82rem/1.42 Inter,-apple-system,sans-serif;";
+    bar.style.cssText = "position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9990;background:#142B47;color:#fff;padding:0.78rem 1.05rem;border-radius:12px;box-shadow:0 14px 34px rgba(15,23,42,.28);display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;max-width:min(700px,calc(100vw - 24px));font:500 0.81rem/1.42 Inter,-apple-system,sans-serif;";
     bar.innerHTML =
-      '<div style="flex:1 1 260px;">✓ <strong>Tabla Word APA 7 lista.</strong> ¿También aplicas encuestas (Big Five, PHQ-9/GAD-7, Holland, Burnout o riesgo psicosocial) a tu muestra gratis?</div>' +
-      '<div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">' +
-        '<a href="' + waHref + '" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.35rem;background:#0F766E;color:#fff;font-weight:700;padding:0.38rem 0.72rem;border-radius:8px;text-decoration:none;white-space:nowrap;">Enviar por WhatsApp</a>' +
-        '<a href="/evaluacion/" style="color:#99F6E4;font-weight:700;text-decoration:underline;white-space:nowrap;">Ver 6 instrumentos gratis →</a>' +
-        '<button type="button" aria-label="Cerrar aviso" style="background:none;border:none;color:#CBD5E1;font-size:1.15rem;cursor:pointer;padding:0 2px;">×</button>' +
+      '<div style="flex:1 1 240px;">✓ <strong>Word (.docx) descargado.</strong> Compártelo con tu asesor o equipo, o continúa al siguiente paso:</div>' +
+      '<div style="display:flex;align-items:center;gap:0.45rem;flex-wrap:wrap;">' +
+        '<a href="' + waHref + '" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.3rem;background:#0F766E;color:#fff;font-weight:700;padding:0.36rem 0.68rem;border-radius:8px;text-decoration:none;white-space:nowrap;">WhatsApp</a>' +
+        '<button type="button" data-bvc-share-copy="1" style="display:inline-flex;align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);color:#fff;font:700 0.78rem/1 Inter,-apple-system,sans-serif;padding:0.42rem 0.66rem;border-radius:8px;cursor:pointer;white-space:nowrap;">Copiar enlace</button>' +
+        '<a href="' + next.href + '" style="color:#99F6E4;font-weight:700;text-decoration:underline;white-space:nowrap;">' + next.label + '</a>' +
+        '<button type="button" data-bvc-close="1" aria-label="Cerrar aviso" style="background:none;border:none;color:#CBD5E1;font-size:1.15rem;cursor:pointer;padding:0 2px;">×</button>' +
       '</div>';
-    bar.querySelector("button").onclick = function () { bar.remove(); };
+    var copyBtn = bar.querySelector('[data-bvc-share-copy="1"]');
+    if (copyBtn) {
+      copyBtn.onclick = function () {
+        if (global.BivecCopy) global.BivecCopy(shareUrl, copyBtn, "✓ Enlace copiado");
+        else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(function () { copyBtn.textContent = "✓ Enlace copiado"; });
+        }
+      };
+    }
+    var closeBtn = bar.querySelector('[data-bvc-close="1"]');
+    if (closeBtn) closeBtn.onclick = function () { bar.remove(); };
     document.body.appendChild(bar);
-    setTimeout(function () { if (bar.parentNode) bar.remove(); }, 14000);
+    setTimeout(function () { if (bar.parentNode) bar.remove(); }, 15000);
   }
 
   /**
@@ -817,6 +834,15 @@
     downloadStudyAnnexDocx: downloadStudyAnnexDocx,
     copyRichApaTable: copyRichApaTable,
     copyBivecCitation: copyBivecCitation,
-    getCurrentToolCitation: getCurrentToolCitation
+    getCurrentToolCitation: getCurrentToolCitation,
+    showPostExportToast: showPostExportToast,
+    _internals: {
+      buildZipBlob: buildZipBlob,
+      createRelRegistry: createRelRegistry,
+      buildParagraphXml: buildParagraphXml,
+      buildApaTableXml: buildApaTableXml,
+      packageAndDownloadDocx: packageAndDownloadDocx,
+      xmlEsc: xmlEsc
+    }
   };
 })(window);

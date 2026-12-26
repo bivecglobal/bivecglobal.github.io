@@ -120,9 +120,11 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261226v206" />
-  <script src="/shared/bivec-chrome.js?v=20261226v206" defer></script>
-  <script src="/shared/bivec-docx-apa7.js?v=20261225v192" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261226v207" />
+  <script src="/shared/bivec-chrome.js?v=20261226v207" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261226v207" defer></script>
+  <script src="/shared/bivec-paywall.js?v=20261226v207" defer></script>
+  <script src="/shared/bivec-prl-factory.js?v=20261226v207" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--muted-2:#475569;--brand:#142B47;--brand-hover:#0F2138;--brand-soft:#EEF3F9;--ok:#0F766E;--ok-soft:#ECFDF5;--warn:#92400E;--warn-soft:#FFFBEB;--err:#991B1B;--err-soft:#FEF2F2;--line:#E2E8F0;--line-strong:#CBD5E1;--font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -283,6 +285,35 @@
     </div>
   </section>
 
+  <section class="card" aria-label="Intérprete CENSOPAS-COPSOQ INS y Carpeta Oficial SUNAFIL">
+    <h2>1B. Intérprete CENSOPAS-COPSOQ (INS Perú) + Carpeta Oficial SUNAFIL (.zip)</h2>
+    <p class="prose" style="margin-bottom:.85rem;">Ingresa los porcentajes o niveles globales obtenidos tras aplicar el cuestionario oficial <strong>CENSOPAS-COPSOQ</strong> del INS en tu empresa (0 datos personales). Obtén al instante tu semáforo de priorización y arma tu <strong>Carpeta Oficial de Inspección SUNAFIL</strong>.</p>
+    <div class="grid-3" style="margin-bottom:.85rem;">
+      <div class="field"><label for="peComite">Órgano SST (Ley 29783)</label><select id="peComite"><option value="Comité de Seguridad y Salud en el Trabajo (CSST · ≥ 20 trabajadores)" selected>Comité SST (CSST · ≥ 20 trab.)</option><option value="Supervisor de Seguridad y Salud en el Trabajo (< 20 trabajadores)">Supervisor SST (&lt; 20 trab.)</option></select></div>
+      <div class="field"><label for="peN">N.º de trabajadores evaluados</label><input id="peN" type="number" min="1" value="65" oninput="renderCensopas()" /></div>
+      <div class="field"><label for="peResp">Responsable SST / Médico Ocupacional</label><input id="peResp" type="text" placeholder="Ej. Ing. Carlos Mendoza · Reg. SST" /></div>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Dimensión CENSOPAS-COPSOQ (INS)</th><th>% Nivel Desfavorable</th><th>Estado semáforo</th><th>Prioridad SUNAFIL</th></tr></thead>
+        <tbody id="censopasBody"></tbody>
+      </table>
+    </div>
+    <div id="peCensSummary" class="callout callout-ok" style="margin:.6rem 0 1rem;"></div>
+
+    <div style="background:linear-gradient(135deg,#0F243E 0%,#142B47 100%);color:#fff;border-radius:14px;padding:1.2rem 1.3rem;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.55rem;">
+        <strong style="font-size:1.02rem;letter-spacing:-0.015em;">Carpeta Oficial Inspección SUNAFIL (.zip editable · 100 % local)</strong>
+        <span style="background:rgba(94,234,212,.18);color:#99F6E4;font-size:.75rem;font-weight:700;padding:.22rem .65rem;border-radius:999px;">Pase de Estudio $29 USD · o incluido en Pro</span>
+      </div>
+      <p style="margin:0 0 .85rem;font-size:.86rem;color:#E2E8F0;line-height:1.55;">Descarga en 1 clic tu expediente completo listo para fiscalización SUNAFIL: <strong>1) Documento Maestro Word (.docx)</strong> integrando tu Matriz IPERC + CENSOPAS-COPSOQ + medidas por dimensión, <strong>2) Acta Oficial Firmable del CSST / Supervisor SST (.docx)</strong>, <strong>3) Libro Excel nativo (.xlsx) de 3 hojas</strong> (Matriz IPERC, Cronograma Gantt 12 meses e Indicadores) y <strong>4) Constancia README con huella SHA-256</strong>.</p>
+      <div class="btn-row" style="margin:0;">
+        <button type="button" class="btn btn-ok" onclick="dlPeruOfficialZip()">Descargar Carpeta Oficial SUNAFIL (.zip) ↓</button>
+        <button type="button" class="btn" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);" onclick="dlPeruProforma()">Descargar Proforma PDF para Compras</button>
+      </div>
+    </div>
+  </section>
+
   <h2>2. Referencia metodológica: CENSOPAS-COPSOQ (INS) + Pulso de Burnout CBI-19</h2>
   <p class="prose">Para el diagnóstico cuantitativo en Perú, el <strong>CENSOPAS-INS</strong> dispone del cuestionario <strong>CENSOPAS-COPSOQ</strong> validado en población trabajadora peruana. Como complemento de seguimiento trimestral para evaluar desgaste emocional y prevenir bajas laborales, las empresas peruanas pueden desplegar gratis y sin recolección de identidad (0 PII) nuestro <a href="/burnout-laboral/" style="color:var(--brand);font-weight:700;text-decoration:underline;">Test de Burnout Laboral (CBI-19)</a> (hasta 200 trabajadores gratis desde <a href="/app/?view=grupos&amp;inst=cbi19" rel="nofollow" style="color:var(--brand);font-weight:700;text-decoration:underline;">Mi cuenta</a>).</p>
 
@@ -294,14 +325,17 @@
     <details><summary>¿Cómo se articula el diagnóstico psicosocial con el Comité SST (CSST) y la Ley 29733?</summary><p>Las empresas con 20 o más trabajadores aprueban su Matriz IPERC y Plan Anual en el Comité de Seguridad y Salud en el Trabajo (CSST); las de menos de 20 trabajan con un Supervisor de SST. Toda medición debe preservar la anonimidad colectiva conforme a la Ley N.° 29733 de Protección de Datos Personales.</p></details>
   </div>
 
-  <h2>Otras suites psicosociales LATAM en BIVEC</h2>
+  <h2>Otras suites psicosociales LATAM y España en BIVEC</h2>
   <div class="grid-3">
     <a class="cluster-card" href="/nom-035/"><strong>NOM-035 México (STPS)</strong><span>Guías I, II y III · Ecuación 1 · Word Numeral 7.7</span></a>
     <a class="cluster-card" href="/riesgo-psicosocial-ecuador/"><strong>Riesgo Psicosocial Ecuador (MDT-58)</strong><span>D.E. 255 / SUT 2026 / SISAT 00004-2026</span></a>
-    <a class="cluster-card" href="/riesgo-psicosocial-colombia/"><strong>Riesgo Psicosocial Colombia (Res. 2764)</strong><span>Baremos Forma A/B · Periodicidad y Borrador PVE</span></a>
+    <a class="cluster-card" href="/riesgo-psicosocial-colombia/"><strong>Riesgo Psicosocial Colombia (Res. 2764)</strong><span>Baremos Forma A/B · Periodicidad y Carpeta PVE</span></a>
+    <a class="cluster-card" href="/riesgo-psicosocial-chile/"><strong>Riesgo Psicosocial Chile (CEAL-SM)</strong><span>SUSESO · 12 dimensiones · Acta CdA y Gantt</span></a>
+    <a class="cluster-card" href="/riesgo-psicosocial-espana/"><strong>Riesgo Psicosocial España (F-PSICO 4.1)</strong><span>INSST · LPRL · Informe Técnico PRL y PAP</span></a>
+    <a class="cluster-card" href="/burnout-laboral/"><strong>Pulso Burnout Laboral (CBI-19)</strong><span>Seguimiento trimestral anónimo hasta 200 personas</span></a>
   </div>
 
-  <div class="bvc-fresh-meta" style="margin-top:1.75rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Autoría técnica: <a href="/nosotros/" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Última revisión: <time datetime="2026-12-25">25 dic 2026</time></span><span>Fuentes: Ley N.° 29783, D.S. 005-2012-TR, R.M. 375-2008-TR, R.M. 050-2013-TR y Ley 29733 (Perú)</span></div>
+  <div class="bvc-fresh-meta" style="margin-top:1.75rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Autoría técnica: <a href="/nosotros/" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Última revisión: <time datetime="2026-12-26">26 dic 2026</time></span><span>Fuentes: Ley N.° 29783, D.S. 005-2012-TR, R.M. 375-2008-TR, R.M. 050-2013-TR y Ley 29733 (Perú)</span></div>
 </main>
 <!-- BIVEC:FOOTER:START -->
 <footer class="bvc-ftr">
@@ -482,7 +516,181 @@
       toolSlug: "riesgo-psicosocial-peru"
     });
   };
+
+  var CENS_DIMS = [
+    { id: "exig", name: "Exigencias psicológicas (carga cuantitativa, ritmo y demanda emocional)", pct: 46, ctrl: "Balanceo de cargas, protocolos de picos operativos y pausas de recuperación" },
+    { id: "act", name: "Trabajo activo y posibilidades de desarrollo (autonomía y sentido)", pct: 28, ctrl: "Espacios de participación en mejora de procesos y capacitación técnica continua" },
+    { id: "apoy", name: "Apoyo social en la empresa y calidad de liderazgo", pct: 39, ctrl: "Escuela de liderazgo saludable para mandos medios y claridad de roles (MOF)" },
+    { id: "comp", name: "Compensaciones / Estima y reconocimiento", pct: 34, ctrl: "Retroalimentación estructurada, reconocimiento no monetario y equidad interna" },
+    { id: "doble", name: "Doble presencia (interferencia trabajo–familia)", pct: 42, ctrl: "Respeto de horarios de desconexión digital y previsibilidad de turnos" },
+    { id: "inseg", name: "Inseguridad sobre empleo y condiciones de trabajo", pct: 24, ctrl: "Comunicación transparente de objetivos y criterios de renovación contractual" }
+  ];
+
+  function censLevel(pct) {
+    if (pct >= 40) return { label: "Desfavorable (Alto)", bg: "#FEF2F2;color:#991B1B", prio: "Prioridad 1 · Intervención obligatoria Q1–Q2" };
+    if (pct >= 25) return { label: "Intermedio (Moderado)", bg: "#FFFBEB;color:#92400E", prio: "Prioridad 2 · Control preventivo Q2–Q3" };
+    return { label: "Favorable (Bajo)", bg: "#ECFDF5;color:#065F46", prio: "Prioridad 3 · Mantenimiento anual" };
+  }
+
+  window.updCensPct = function (idx, val) {
+    var n = Math.max(0, Math.min(100, Number(val) || 0));
+    CENS_DIMS[idx].pct = n;
+    renderCensopas();
+  };
+
+  window.renderCensopas = function () {
+    var tb = document.getElementById("censopasBody");
+    if (!tb) return;
+    var altos = 0, mods = 0;
+    tb.innerHTML = CENS_DIMS.map(function (d, i) {
+      var lv = censLevel(d.pct);
+      if (d.pct >= 40) altos++;
+      else if (d.pct >= 25) mods++;
+      return "<tr><td><strong>" + escPe(d.name) + "</strong></td><td><input type='number' min='0' max='100' value='" + d.pct + "' style='width:84px;padding:.35rem .5rem;border:1px solid #CBD5E1;border-radius:8px;font:inherit;font-weight:700;' onchange='updCensPct(" + i + ", this.value)' aria-label='Porcentaje desfavorable en " + escPe(d.name) + "' /> %</td><td><span style='display:inline-block;padding:.18rem .55rem;border-radius:999px;font-size:.75rem;font-weight:700;background:" + lv.bg + ";'>" + lv.label + "</span></td><td style='font-size:.82rem;color:#334155;'>" + lv.prio + "</td></tr>";
+    }).join("");
+    var sum = document.getElementById("peCensSummary");
+    var nEval = parseInt(document.getElementById("peN")?.value, 10) || 65;
+    if (sum) {
+      sum.innerHTML = "<strong>Resumen CENSOPAS-COPSOQ (n = " + nEval + " trabajadores):</strong> <strong>" + altos + "</strong> dimensión(es) en nivel Desfavorable (≥ 40 %), <strong>" + mods + "</strong> en nivel Intermedio (25–39 %) y <strong>" + (CENS_DIMS.length - altos - mods) + "</strong> en nivel Favorable. " + (altos > 0 ? "Se recomienda incorporar medidas organizacionales prioritarias en la Matriz IPERC y aprobar el Plan Anual en el CSST." : "Mantener vigilancia preventiva anual y pulsos semestrales CBI-19.");
+    }
+  };
+
+  window.dlPeruProforma = function () {
+    if (!window.BivecPaywall || typeof window.BivecPaywall.downloadProformaPdf !== "function") return;
+    var org = (document.getElementById("peOrg")?.value || "").trim();
+    var ruc = (document.getElementById("peRuc")?.value || "").trim();
+    window.BivecPaywall.downloadProformaPdf({
+      plan: "study_pass",
+      orgName: org || "[Razón Social Empresa Perú]",
+      taxId: ruc || "[RUC Perú]",
+      country: "Perú",
+      suiteName: "Carpeta Oficial Inspección SUNAFIL (IPERC + CENSOPAS-COPSOQ + Acta CSST + Excel 12m)"
+    });
+  };
+
+  window.dlPeruOfficialZip = function () {
+    if (!window.BivecPrlFactory) { alert("El motor de exportación aún está cargando. Intenta en 1 segundo."); return; }
+    var org = (document.getElementById("peOrg")?.value || "[RAZÓN SOCIAL DE LA EMPRESA]").trim();
+    var ruc = (document.getElementById("peRuc")?.value || "[RUC]").trim();
+    var comite = document.getElementById("peComite")?.value || "Comité de Seguridad y Salud en el Trabajo (CSST)";
+    var nEval = parseInt(document.getElementById("peN")?.value, 10) || 65;
+    var resp = (document.getElementById("peResp")?.value || "[Responsable SST / Médico Ocupacional]").trim();
+    var ipercRows = ROWS.map(function (r) {
+      var e = evalRow(r);
+      return [r.area, r.peligro, e.prob + " × " + r.sev + " = " + e.score, e.lvl, e.sig, r.ctrl];
+    });
+    var censRows = CENS_DIMS.map(function (d) {
+      var lv = censLevel(d.pct);
+      return [d.name, d.pct + " %", lv.label, lv.prio, d.ctrl];
+    });
+    var altos = CENS_DIMS.filter(function (d) { return d.pct >= 40; }).length;
+    var ganttRows = [
+      ["Q1 (Mes 1–3)", "Aprobación de Matriz IPERC Psicosocial y diagnóstico CENSOPAS-COPSOQ / CBI-19", comite + " / SST", "Acta firmada + Cobertura ≥ 80 %"],
+      ["Q2 (Mes 4–6)", "Intervención organizacional en dimensiones Desfavorables (" + altos + " prioritarias) y taller a mandos medios", "Gerencia de Operaciones / RR.HH.", "≥ 90 % mandos capacitados y controles en marcha"],
+      ["Q3 (Mes 7–9)", "Verificación de eficacia de controles IPERC y pulso anónimo intermedio Burnout CBI-19", resp, "Ejecución ≥ 85 % del plan + tendencia a la baja"],
+      ["Q4 (Mes 10–12)", "Auditoría interna anual de agentes psicosociales, memoria CSST y presupuesto año siguiente", "Dirección / " + comite, "Memoria anual aprobada lista para SUNAFIL"]
+    ];
+
+    window.BivecPrlFactory.downloadOfficialPack({
+      trigger: "peru_sunafil_b2b",
+      countryCode: "PE",
+      orgName: org,
+      taxId: ruc,
+      legalBadge: "Ley N.° 29783 · D.S. 005-2012-TR · R.M. 050-2013-TR · SUNAFIL Perú",
+      packTitle: "Carpeta Oficial Inspección SUNAFIL (Perú · Ley 29783)",
+      committeeShort: "CSST_SUNAFIL",
+      sourceUrl: "https://somosbivec.com/riesgo-psicosocial-peru/",
+      disclaimer: "Validar y suscribir ante el CSST o Supervisor de SST vigente conforme a la Ley N.° 29783 y Ley N.° 29733.",
+      masterDoc: {
+        title: "DOCUMENTO MAESTRO DE GESTIÓN DE RIESGOS PSICOSOCIALES (SUNAFIL · LEY 29783)",
+        subtitle: "Matriz IPERC Método 2 (R.M. 050-2013-TR) + Diagnóstico CENSOPAS-COPSOQ + Plan Anual CSST",
+        metaRows: [
+          ["Razón Social", org],
+          ["RUC", ruc],
+          ["Órgano SST competente", comite],
+          ["Trabajadores evaluados (0 PII)", String(nEval) + " colaboradores"],
+          ["Responsable técnico SST", resp],
+          ["Dimensiones críticas (≥ 40 %)", String(altos) + " de 6 dimensiones CENSOPAS-COPSOQ"]
+        ],
+        sections: [
+          {
+            heading: "1. Resumen Ejecutivo y Cumplimiento SUNAFIL",
+            paragraphs: [
+              "El presente Documento Maestro consolida la identificación de peligros, evaluación de riesgos psicosociales y determinación de controles (IPERC) de " + org + " (RUC " + ruc + "), en estricto cumplimiento de la Ley N.° 29783, su Reglamento D.S. N.° 005-2012-TR, la R.M. N.° 375-2008-TR y los formatos referenciales de la R.M. N.° 050-2013-TR.",
+              "El diagnóstico colectivo abarca a " + nEval + " trabajadores bajo estricta anonimidad estadística (Ley N.° 29733 de Protección de Datos Personales), identificando " + altos + " dimensión(es) en nivel Desfavorable prioritario."
+            ]
+          },
+          {
+            heading: "2. Matriz IPERC de Agentes Psicosociales (Método 2 · R.M. 050-2013-TR)",
+            table: {
+              caption: "Tabla 1. Evaluación de peligros psicosociales por área y nivel de significancia.",
+              headers: ["Área / Puesto", "Peligro psicosocial", "Prob. × Sev.", "Nivel de riesgo", "Significativo", "Medida de control"],
+              rows: ipercRows,
+              note: "Índice de Probabilidad (4–12) × Índice de Severidad (1–3) = Nivel de Riesgo (4–36)."
+            }
+          },
+          {
+            heading: "3. Resultados Agregados CENSOPAS-COPSOQ (INS) y Medidas Organizacionales",
+            table: {
+              caption: "Tabla 2. Semáforo cuantitativo por dimensiones y jerarquía de controles.",
+              headers: ["Dimensión CENSOPAS-COPSOQ", "% Desfavorable", "Estado", "Prioridad", "Medida organizacional recomendada"],
+              rows: censRows
+            }
+          },
+          {
+            heading: "4. Cronograma Anual de Prevención Psicosocial (12 Meses)",
+            table: {
+              caption: "Tabla 3. Plan de ejecución trimestral auditable ante SUNAFIL.",
+              headers: ["Trimestre", "Actividad preventiva", "Responsable", "Indicador verificable"],
+              rows: ganttRows
+            }
+          }
+        ]
+      },
+      committeeAct: {
+        title: "ACTA DE APROBACIÓN DE MATRIZ IPERC PSICOSOCIAL Y PLAN ANUAL",
+        subtitle: comite + " · " + org + " (RUC: " + ruc + ")",
+        metaRows: [
+          ["Empresa", org + " · RUC " + ruc],
+          ["Órgano SST", comite],
+          ["Base legal", "Art. 57 Ley N.° 29783 y Art. 42 D.S. N.° 005-2012-TR"],
+          ["Responsable de exposición técnica", resp]
+        ],
+        sections: [
+          {
+            heading: "Acuerdos de Aprobación",
+            paragraphs: [
+              "PRIMERO: Aprobar la actualización de la Matriz IPERC de Agentes Psicosociales y los resultados colectivos del diagnóstico CENSOPAS-COPSOQ (n = " + nEval + " trabajadores, sin datos personales identificables).",
+              "SEGUNDO: Aprobar el Plan Anual de Prevención Psicosocial de 12 meses con prioridad en las " + altos + " dimensión(es) en nivel Desfavorable, asignando responsables y presupuesto operativo.",
+              "TERCERO: Disponer el seguimiento trimestral de indicadores y la publicación de la Matriz IPERC en lugar visible del centro de trabajo conforme a la Ley N.° 29783."
+            ],
+            table: {
+              headers: ["Cargo en el Comité / Empresa", "Nombres y Apellidos", "DNI", "Firma"],
+              rows: [
+                ["Presidente del CSST / Empleador", "", "", ""],
+                ["Secretario del CSST", "", "", ""],
+                ["Representante de los Trabajadores", "", "", ""],
+                ["Responsable SST / Médico Ocupacional", resp, "", ""]
+              ]
+            }
+          }
+        ]
+      },
+      excelSheets: [
+        { name: "Matriz_IPERC_PE", title: "MATRIZ IPERC PSICOSOCIAL (R.M. 050-2013-TR) — " + org, subtitle: "RUC: " + ruc + " · Ley N.° 29783 · SUNAFIL Perú", headers: ["Área / Puesto", "Peligro psicosocial", "Prob. × Sev.", "Nivel de riesgo", "Significativo", "Medidas de control"], rows: ipercRows, widths: [24, 34, 15, 20, 18, 42] },
+        { name: "CENSOPAS_COPSOQ", title: "DIAGNÓSTICO AGREGADO CENSOPAS-COPSOQ (INS)", subtitle: "n = " + nEval + " trabajadores · Procesamiento anónimo 0 PII", headers: ["Dimensión", "% Desfavorable", "Estado", "Prioridad", "Medida organizacional"], rows: censRows, widths: [36, 15, 20, 26, 40] },
+        { name: "Cronograma_12m", title: "CRONOGRAMA ANUAL CSST (12 MESES)", subtitle: comite + " · Responsable: " + resp, headers: ["Trimestre", "Actividad preventiva", "Responsable", "Indicador verificable"], rows: ganttRows, widths: [16, 44, 24, 34] }
+      ],
+      references: [
+        "Congreso de la República del Perú. (2011). Ley N.° 29783, Ley de Seguridad y Salud en el Trabajo, y su modificatoria Ley N.° 30222.",
+        "Ministerio de Trabajo y Promoción del Empleo. (2012). Decreto Supremo N.° 005-2012-TR y Resolución Ministerial N.° 050-2013-TR (Formatos referenciales SST).",
+        "Instituto Nacional de Salud — CENSOPAS. (2020). Cuestionario de Evaluación de Riesgos Psicosociales en el Trabajo CENSOPAS-COPSOQ."
+      ]
+    });
+  };
+
   renderIperc();
+  renderCensopas();
 })();</script>
 </body>
 </html>
