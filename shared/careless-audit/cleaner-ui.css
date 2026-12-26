@@ -160,6 +160,20 @@ body, .ca-main { font-family:var(--ca-font); color:var(--ca-ink); -webkit-font-s
 .ca-spin { width:20px; height:20px; border:2.5px solid var(--ca-line-strong); border-top-color:var(--ca-brand); border-radius:50%; animation:caSpin 0.7s linear infinite; }
 @keyframes caSpin { to { transform:rotate(360deg); } }
 
+/* Plain-Language Verdict & Interactive ? Help Tooltips */
+.ca-verdict { background:#fff; border:1px solid var(--ca-ok-bd); border-left:4px solid var(--ca-ok); border-radius:14px; padding:1rem 1.15rem; margin-bottom:1rem; font-size:0.92rem; line-height:1.58; color:var(--ca-ink); }
+.ca-verdict strong { color:var(--ca-brand); }
+.ca-verdict-sub { display:block; margin-top:0.32rem; font-size:0.8rem; color:var(--ca-muted); }
+
+.ca-help { position:relative; display:inline-flex; align-items:center; vertical-align:middle; margin-left:0.32rem; }
+.ca-help-btn { width:19px; height:19px; border-radius:999px; border:1px solid var(--ca-line-strong); background:var(--ca-subtle); color:var(--ca-brand); font:inherit; font-size:0.71rem; font-weight:700; line-height:1; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; padding:0; transition:background 0.14s, color 0.14s, border-color 0.14s; }
+.ca-help-btn:hover, .ca-help.is-open .ca-help-btn { background:var(--ca-brand); color:#fff; border-color:var(--ca-brand); }
+.ca-help-pop { display:none; position:absolute; left:50%; bottom:calc(100% + 8px); transform:translateX(-50%); width:min(310px, 82vw); padding:0.72rem 0.85rem; border-radius:10px; background:#0F172A; color:#F8FAFC; font-size:0.78rem; font-weight:400; line-height:1.5; text-align:left; box-shadow:0 12px 28px rgba(15,23,42,0.28); z-index:95; white-space:normal; }
+.ca-help.is-open .ca-help-pop { display:block; }
+
+.ca-opt-pill { display:inline-block; margin-left:0.45rem; padding:0.12rem 0.5rem; border-radius:999px; background:var(--ca-subtle); border:1px solid var(--ca-line); color:var(--ca-muted); font-size:0.71rem; font-weight:600; vertical-align:middle; }
+.ca-details-intro { font-size:0.82rem; color:var(--ca-muted); margin:0.75rem 0 0.75rem; line-height:1.52; }
+
 @media (max-width:760px) {
   .ca-main { padding:1.45rem 0.95rem 3.25rem; }
   .ca-kpis { grid-template-columns:repeat(2, minmax(0, 1fr)); }
@@ -169,4 +183,5 @@ body, .ca-main { font-family:var(--ca-font); color:var(--ca-ink); -webkit-font-s
   .ca-use-grid, .ca-bridge { grid-template-columns:1fr; }
   .ca-mob-bridge { display:block; }
   .ca-dl-row .ca-btn { width:100%; }
+  .ca-help-pop { position:fixed; left:1rem; right:1rem; bottom:1rem; top:auto; transform:none; width:auto; max-width:none; }
 }

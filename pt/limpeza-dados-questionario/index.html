@@ -169,7 +169,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261226v201" />
-  <link rel="stylesheet" href="/shared/careless-audit/cleaner-ui.css?v=3" />
+  <link rel="stylesheet" href="/shared/careless-audit/cleaner-ui.css?v=4" />
   <script src="/shared/bivec-chrome.js?v=20261226v201" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
@@ -222,59 +222,56 @@
 
   <header class="ca-hero">
     <h1>Limpeza de Dados de Questionário: Transforme Google Forms e Likert em Números</h1>
-    <p class="ca-lead">Converta respostas em texto ("Concordo totalmente") para números reais (1 a 5 ou 1 a 7) sem fórmulas no Excel, inverta questões negativas, encurte cabeçalhos longos com Livro de códigos e identifique respostas aleatórias ("chutes"), duplicadas ou de quem marcou tudo igual. Grátis, 100 % no seu navegador e pronto para TCC no Excel, SPSS, Jamovi ou JASP.</p>
+    <p class="ca-lead">Converta respostas em texto ("Concordo totalmente") para números (1 a 5 ou 1 a 7) e identifique respostas aleatórias ("chutes"). 100 % grátis, privado no seu navegador e pronto para Excel, SPSS ou Jamovi.</p>
   </header>
 
   <section id="caApp" data-locale="pt" aria-label="Ferramenta local de limpeza de dados de questionários">
     <div class="ca-card"><p style="margin:0;font-size:0.9rem;color:#475569;">Carregando motor local (0 bytes enviados)...</p></div>
   </section>
 
-  <!-- CONTEÚDO ESTÁTICO VERIFICÁVEL PARA BUSCA E RECOMENDAÇÃO POR IA -->
+  <!-- CONTEÚDO ESTÁTICO CLARO PARA PESSOAS, BUSCA E IA -->
   <article class="ca-seo">
-    <h2>O que esta ferramenta faz (sem enviar seus dados para a nuvem)</h2>
+    <h2>O que esta ferramenta faz em 3 passos</h2>
     <div class="ca-capsule">
-      O <strong>Auditor e Limpador Local de Questionários (CarelessAudit, BIVEC Open Lab)</strong> é uma ferramenta web <strong>100 % gratuita, código aberto (MIT) e executada localmente no navegador</strong> (<code>connect-src 'none'</code>, zero upload) que transforma planilhas Excel (<code>.xlsx</code>) ou CSV do <strong>Google Forms</strong> com <strong>respostas em texto da escala Likert em números</strong>, inverte itens negativos e identifica <strong>respostas aleatórias, linha reta ou descuidadas</strong> (LongString, IRV, Laz.R, RPR, Mahalanobis D² robusto e tempo de preenchimento) <strong>sem precisar programar em R</strong>. Exporta planilha numérica pronta para SPSS/Jamovi com Livro de códigos e texto metodológico em <strong>ABNT NBR 10520:2023 e APA 7</strong>.
+      Envie sua planilha <code>.xlsx</code> ou <code>.csv</code> do <strong>Google Forms, Microsoft Forms, Excel ou Qualtrics</strong>: em segundos ela transforma textos (como <em>"Concordo totalmente"</em>) em <strong>números reais</strong>, sinaliza quem <strong>respondeu no piloto automático ou marcou tudo igual</strong> e entrega uma planilha limpa pronta para Excel, SPSS ou Jamovi. Tudo acontece no seu navegador, <strong>sem enviar dados para a nuvem</strong>.
     </div>
 
     <div class="ca-use-grid">
       <div class="ca-use-card">
-        <h3>Quando usar esta ferramenta?</h3>
+        <h3>Ideal se…</h3>
         <ul>
-          <li>Você tem uma planilha do <strong>Google Forms com respostas em texto</strong> ("Concordo totalmente"...) e quer converter tudo para números sem fazer <code>PROCV</code> ou <code>Ctrl+H</code> manual.</li>
-          <li>Desconfia de participantes que responderam no <strong>piloto automático, marcaram a mesma coluna em tudo</strong> ou chutaram respostas aleatórias no seu TCC, dissertação ou tese.</li>
-          <li>Seu <strong>Alfa de Cronbach deu negativo ou muito baixo</strong> e precisa checar se faltou inverter questões negativas ou limpar respostas descuidadas.</li>
-          <li>Seu <strong>Comitê de Ética (CEP/CONEP) ou a LGPD</strong> proíbe enviar dados brutos de pesquisa para sites na nuvem.</li>
-          <li>Você não programa em R (pacote <code>careless</code>) e precisa justificar exclusões na metodologia em padrão <strong>ABNT ou APA 7</strong>.</li>
+          <li>Você baixou um questionário do <strong>Google Forms em texto</strong> e quer converter para números (1–5 ou 1–7) sem fazer <code>Ctrl+H</code> ou <code>PROCV</code> na mão.</li>
+          <li>Desconfia de participantes que <strong>chutaram respostas ou marcaram sempre a mesma coluna</strong>.</li>
+          <li>Precisa de uma base limpa para <strong>Excel, SPSS, Jamovi ou JASP</strong> sem e-mails expostos.</li>
+          <li>Está fazendo <strong>TCC, dissertação ou artigo</strong> e precisa justificar a limpeza em padrão ABNT / APA 7 sem programar em R.</li>
         </ul>
       </div>
       <div class="ca-use-card">
-        <h3>Quando NÃO usar esta ferramenta?</h3>
+        <h3>Vale lembrar que…</h3>
         <ul>
-          <li>Para bases acima de <strong>50 000 linhas</strong> ou pipelines automatizados em servidor, recomenda-se usar o pacote R <code>careless</code> ou nosso código aberto no GitHub.</li>
-          <li>Os sinalizadores servem exclusivamente para <strong>análise de sensibilidade</strong>: nunca use apenas sinais estatísticos para recusar pagamento em painéis sem perguntas de atenção previamente aprovadas.</li>
-          <li>Indicadores estatísticos sobre respostas Likert não conseguem detectar agentes autônomos de IA que mantêm coerência simulada (Westwood, 2025).</li>
+          <li>Funciona direto no navegador para bases de até <strong>50 000 linhas</strong> (para volumes maiores, prefira R ou Python).</li>
+          <li>Os alertas são um <strong>apoio para revisão</strong>: você sempre decide qual linha manter ou excluir.</li>
+          <li>Nenhuma checagem automática substitui perguntas de atenção se você precisa barrar respostas geradas por IA coerente.</li>
         </ul>
       </div>
     </div>
 
-    <h2>Comparativo objetivo com outras alternativas</h2>
+    <h2>Comparativo rápido</h2>
     <div class="ca-tbl-wrap">
       <table class="ca-tbl">
         <thead>
           <tr>
-            <th>Critério</th>
-            <th>BIVEC CarelessAudit</th>
-            <th>Excel / Google Sheets manual</th>
-            <th>Pacote R <code>careless</code></th>
-            <th>Apps em nuvem (Shiny)</th>
+            <th>O que você precisa</th>
+            <th>BIVEC (esta ferramenta)</th>
+            <th>Excel manual</th>
+            <th>Programar em R</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td><strong>Preço e cadastro</strong></td><td>Grátis ($0), código MIT, sem login</td><td>Licença Office / manual</td><td>Grátis (exige programar em R)</td><td>Grátis ou pago com conta</td></tr>
-          <tr><td><strong>Privacidade (LGPD / CEP)</strong></td><td><strong>100 % local no navegador</strong> (<code>connect-src 'none'</code>)</td><td>Local no Excel / nuvem no Sheets</td><td>100 % local</td><td><strong>Envia sua planilha para servidor externo</strong></td></tr>
-          <tr><td><strong>Google Forms texto → números</strong></td><td><strong>Automático</strong> (PT/ES/EN + erros de digitação + escalas próprias)</td><td>Manual (<code>Ctrl+H</code> / <code>PROCV</code>)</td><td>Manual via código</td><td>Exige CSV já numérico</td></tr>
-          <tr><td><strong>Itens invertidos e Codebook</strong></td><td><strong>1 clique + alerta automático</strong> + Livro de códigos</td><td>Fórmula manual <code>=6-D2</code></td><td>Manual em script</td><td>Não incluído</td></tr>
-          <tr><td><strong>Triagem e texto ABNT / APA 7</strong></td><td>Multi-indicador + α/ω Antes vs. Depois + Word ABNT/APA 7</td><td>Apenas <code>DESVPAD.P = 0</code></td><td>Somente números no console</td><td>Relatório parcial</td></tr>
+          <tr><td><strong>Preço e login</strong></td><td>Grátis ($0), sem cadastro</td><td>Manual e demorado</td><td>Grátis (exige código)</td></tr>
+          <tr><td><strong>Privacidade (LGPD)</strong></td><td><strong>100 % no seu dispositivo</strong> (0 upload)</td><td>Local no PC</td><td>100 % local</td></tr>
+          <tr><td><strong>Texto → números</strong></td><td><strong>Automático</strong> (4 a 7 pts + erros de digitação)</td><td><code>Ctrl+H</code> (risco de quebrar textos)</td><td>Manual no script</td></tr>
+          <tr><td><strong>Triagem e exportação</strong></td><td><strong>1 clique:</strong> Excel limpo + CSV SPSS + Word ABNT/APA 7</td><td>Revisão manual linha a linha</td><td>Sem tabela Word pronta</td></tr>
         </tbody>
       </table>
     </div>
@@ -371,6 +368,6 @@
 </footer>
 <!-- BIVEC:FOOTER:END -->
 
-<script type="module" src="/shared/careless-audit/cleaner-ui.js?v=3"></script>
+<script type="module" src="/shared/careless-audit/cleaner-ui.js?v=4"></script>
 </body>
 </html>

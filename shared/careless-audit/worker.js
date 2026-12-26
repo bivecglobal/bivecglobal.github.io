@@ -3,16 +3,16 @@
  * Keeps UI responsive even on 50,000-row Excel / Qualtrics files.
  */
 
-import { sha256File } from './core/sha256.js';
-import { parseSurveyFile, applyDatasetOverrides } from './core/csv-parser.js';
-import { runCarelessAudit, generateBuiltInDemo } from './core/audit-engine.js';
+import { sha256File } from './core/sha256.js?v=4';
+import { parseSurveyFile, applyDatasetOverrides } from './core/csv-parser.js?v=4';
+import { runCarelessAudit, generateBuiltInDemo } from './core/audit-engine.js?v=4';
 import {
   exportAuditedXlsx,
   exportAuditedCsv,
   generateReproducibleRScript,
   generateAuditManifest,
   generateApa7AndPreregistration
-} from './core/exporters.js';
+} from './core/exporters.js?v=4';
 
 let currentRawInput = null;
 let currentFileName = 'dataset.csv';

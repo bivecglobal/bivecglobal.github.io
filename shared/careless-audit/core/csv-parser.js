@@ -7,7 +7,7 @@
  * Excel formula errors (#N/A), duplicate headers, prototype-pollution safe Maps.
  */
 
-import { parseXlsx } from './zip-ooxml.js';
+import { parseXlsx } from './zip-ooxml.js?v=4';
 
 const EXCEL_ERROR_RE = /^#(N\/A|DIV\/0!|VALUE!|REF!|NAME\?|NUM!|NULL!)$/i;
 const MISSING_TOKENS = new Set([
@@ -1281,10 +1281,11 @@ export async function parseSurveyFile(input, options = {}) {
       hl === 'cohort' || hl === 'cohorte' || hl === 'stratum' || hl === 'estrato'
     );
 
-    // Demographic / score denylist (prevents Age, Sex, Edu, Gender_M1F0, Semester, Year, Total from entering Likert matrix!)
+    // Demographic / score denylist (prevents Age, Sex, Edu, Gender_M1F0, Semester, Year, Total, and re-uploaded ca_* / *_rev columns from entering Likert matrix!)
     const isDemographicOrTotalName = (
       /^(?:age|edad|idade|usia|umur|alter|semester|semestre|angkatan|year|tahun|jahr|a[ñn]o|ano|sex|gender|sexo|geschlecht|jenis kelamin|edu|education|educaci[oó]n|educa[çc][aã]o|escolaridad|escolaridade|race|ethnicity|income|ingreso|renda|marital|estado civil|zip|plz|cep|kode pos|total|sum|jumlah|summe|subtotal)$/i.test(hl) ||
-      /^(?:gender|sex|age|edu)[_-]/i.test(hl)
+      /^(?:gender|sex|age|edu|ca)[_-]/i.test(hl) ||
+      /_rev$/i.test(hl)
     );
 
     // Check REDCap ___1 binary checkbox dummy

@@ -3,7 +3,7 @@
  * 100% Local Client-Side (Zero Network Calls, connect-src 'none' verified).
  */
 
-import { buildApa7SensitivityDocx } from './docx-report.js';
+import { buildApa7SensitivityDocx } from './docx-report.js?v=4';
 
 const REASON_LABELS = {
   es: {
@@ -511,13 +511,65 @@ function copyTextSafe(txt, btn, copiedLabel) {
   }
 }
 
+const HELP_TIPS = {
+  es: {
+    rel: 'Mide si tus preguntas son coherentes entre sí (va de 0 a 1; arriba de 0,70 suele ser bueno). Si tu encuesta mezcla varios temas distintos, calcula la fiabilidad por separado para cada tema.',
+    rev: 'Un ítem inverso es una pregunta redactada al revés (ej. "No me gusta trabajar en equipo" dentro de una encuesta sobre trabajo en equipo). Su puntuación se voltea (5→1, 4→2) para no dañar tus promedios.',
+    tiers: 'No necesitas cambiarlo: "Recomendado" ya aplica el equilibrio ideal. Solo cambia a "Suave" si quieres excluir lo mínimo o a "Estricto" para revisar casos dudosos.',
+    signals: 'Contradictorio: respondió cosas opuestas en preguntas muy parecidas. Atípico: su combinación de respuestas es muy inusual frente al resto del grupo. Repetida: marcó la misma opción muchas veces seguidas.',
+    sens: 'Compara tus promedios y fiabilidad antes y después de quitar las filas marcadas. Si dice "Estable", limpiar esos casos no distorsiona tus resultados.',
+    sha: 'El código SHA-256 es la huella digital única de tu archivo Excel original (no de BIVEC). Sirve solo si una revista científica te pide demostrar que la tabla salió de ese archivo sin alterarlo.',
+    acadSummary: 'Para tesis o artículo: Comparativa Antes vs. Después y párrafo APA 7',
+    acadPill: 'Opcional · Solo si entregas tesis o paper',
+    acadIntro: 'Si solo necesitas tu Excel o CSV limpio para trabajar, puedes saltar esta sección. Si estás haciendo una tesis o artículo, aquí tienes la comparativa y el texto metodológico listos.',
+    techSummary: 'Detalles técnicos para revisores científicos y R',
+    techPill: 'Opcional · Avanzado',
+    techIntro: 'No necesitas tocar nada aquí para usar tu encuesta limpia. Esta zona es solo para revisores académicos que piden código en R, ajustes por país o manifiesto SHA-256.',
+    safeOrigin: 'Tu archivo original nunca se modifica. Si recargas la página, solo vuelve a subirlo (tarda 2 segundos).'
+  },
+  pt: {
+    rel: 'Mede se as perguntas são coerentes entre si (vai de 0 a 1; acima de 0,70 costuma ser bom). Se o questionário mistura vários temas, calcule a fiabilidade separadamente por tema.',
+    rev: 'Um item invertido é uma pergunta redigida ao contrário (ex.: "Não gosto de trabalhar em equipe" numa pesquisa sobre trabalho em equipe). A nota é invertida (5→1) para não distorcer a média.',
+    tiers: 'Você não precisa mexer aqui: "Recomendado" já usa o equilíbrio ideal. Mude para "Leve" ou "Rigoroso" apenas se quiser testar outro corte.',
+    signals: 'Contraditório: respondeu coisas opostas em perguntas parecidas. Atípico: padrão de respostas muito incomum frente ao resto do grupo. Repetida: marcou a mesma opção várias vezes seguidas.',
+    sens: 'Compara suas médias e fiabilidade antes e depois de remover as linhas marcadas. Se indicar "Estável", a limpeza não distorceu os resultados.',
+    sha: 'O código SHA-256 é a impressão digital única do seu arquivo original. Serve apenas para comprovar rastreabilidade em revisões científicas.',
+    acadSummary: 'Para TCC ou artigo: Comparativo Antes vs. Depois e texto ABNT / APA 7',
+    acadPill: 'Opcional · Só para TCC ou pesquisa',
+    acadIntro: 'Se você só precisa do Excel ou CSV limpo, pode pular esta parte. Se estiver escrevendo TCC ou artigo, aqui estão a tabela comparativa e a redação prontas.',
+    techSummary: 'Detalhes técnicos para revisores científicos e R',
+    techPill: 'Opcional · Avançado',
+    techIntro: 'Você não precisa alterar nada aqui para usar seu Excel limpo. Área destinada apenas a revisores que pedem script R ou manifesto SHA-256.',
+    safeOrigin: 'Seu arquivo original nunca é alterado. Se recarregar a página, basta enviar novamente (leva 2 segundos).'
+  },
+  en: {
+    rel: 'Measures how consistently your items hang together (0 to 1; above 0.70 is typically good). If your survey mixes several topics, check reliability separately for each topic.',
+    rev: 'A reverse-worded item is phrased in the opposite direction (e.g., "I dislike teamwork" in a teamwork scale). Its score is flipped (5→1) so averages stay accurate.',
+    tiers: 'You do not need to change this: "Recommended" already uses the balanced default. Switch to Light or Strict only if you want to compare bounds.',
+    signals: 'Inconsistent/contradiction: opposite answers on similar questions. Unusual: response pattern stands far out from the rest of the sample. Repeated: same option clicked many times in a row.',
+    sens: 'Compares means and reliability before vs. after removing flagged rows. "Stable" means screening did not distort your results.',
+    sha: 'The SHA-256 hash is a unique digital fingerprint of your original file, useful only if a journal reviewer asks for file provenance.',
+    acadSummary: 'For thesis or journal paper: Before vs. After Table & APA 7 Paragraph',
+    acadPill: 'Optional · Academic reporting',
+    acadIntro: 'If you only need your clean Excel or CSV, you can skip this section. If you are writing a thesis or paper, your sensitivity table and methods text are ready here.',
+    techSummary: 'Technical details for peer reviewers & R',
+    techPill: 'Optional · Advanced',
+    techIntro: 'You do not need to touch anything here to use your clean dataset. This drawer is only for reviewers who ask for an R script, country calibration, or SHA-256 manifest.',
+    safeOrigin: 'Your original file is never modified. If you refresh the page, just drop it again (takes 2 seconds).'
+  }
+};
+
+function helpTip(text) {
+  return `<span class="ca-help"><button type="button" class="ca-help-btn" aria-label="?" aria-expanded="false">?</button><span class="ca-help-pop" role="tooltip">${escHtml(text)}</span></span>`;
+}
+
 class WorkerBridge {
   constructor() {
     this.worker = null;
     this.reqId = 1;
     this.pending = new Map();
     try {
-      this.worker = new Worker('/shared/careless-audit/worker.js?v=1', { type: 'module' });
+      this.worker = new Worker('/shared/careless-audit/worker.js?v=4', { type: 'module' });
       this.worker.onmessage = (ev) => {
         const { id, ok, error, ...rest } = ev.data || {};
         const p = this.pending.get(id);
@@ -578,6 +630,8 @@ export function mountCarelessCleaner(rootEl) {
     unipolarOverride: undefined, // undefined = auto, true/false = explicit
     manualKeep: new Map(), // rowIndex -> 0|1
     inspectorPage: 0,
+    acadOpen: false,
+    isRealFile: false,
     // Export checkboxes
     shortenHeaders: true,
     revAppend: true,
@@ -661,6 +715,8 @@ export function mountCarelessCleaner(rootEl) {
     state.undoTypos = [];
     state.dismissUnrev = false;
     state.bootDone = false;
+    state.acadOpen = false;
+    state.isRealFile = !isDemo;
     state.demoScales = isDemo && demoDefaults ? demoDefaults.scales : null;
     state.reverseMatIndices = new Set(isDemo && demoDefaults ? demoDefaults.reverseIndices : []);
     state.unipolarOverride = isDemo ? false : undefined;
@@ -987,6 +1043,14 @@ export function mountCarelessCleaner(rootEl) {
     const hasSmallN = a.warnings.includes('SMALL_SAMPLE_LOW_CALIBRATION_POWER');
     const unrevItems = (!state.dismissUnrev && a.probableUnreversed.length > 0) ? a.probableUnreversed : [];
 
+    const ht = HELP_TIPS[locale] || HELP_TIPS.es;
+    const scaleRangeTxt = a.k ? `1–${a.k}` : '1–5';
+    const verdictHtml = locale === 'en'
+      ? `<strong>Ready:</strong> we converted your <strong>${a.p} questions</strong> into numbers (${scaleRangeTxt}). Out of <strong>${counts.nRaw}</strong> responses, <strong>${counts.nClean} look valid</strong> and <strong>${counts.nExc}</strong> look rushed or random. You can download your clean Excel right now or review those flagged rows below.`
+      : (locale === 'pt'
+        ? `<strong>Pronto:</strong> convertemos suas <strong>${a.p} perguntas</strong> para números (${scaleRangeTxt}). De <strong>${counts.nRaw}</strong> respostas, <strong>${counts.nClean} estão válidas</strong> e <strong>${counts.nExc}</strong> parecem aleatórias ou repetitivas. Você já pode baixar seu Excel limpo agora ou revisar essas linhas abaixo.`
+        : `<strong>Listo:</strong> convertimos tus <strong>${a.p} preguntas</strong> a números (${scaleRangeTxt}). De <strong>${counts.nRaw}</strong> respuestas, <strong>${counts.nClean} están bien</strong> y <strong>${counts.nExc}</strong> parecen respondidas al azar o repetitivas. Puedes descargar tu Excel limpio ahora mismo o revisar esas filas abajo.`);
+
     return `
       <!-- Compact Auto-Diagnosis Bar -->
       <div class="ca-diag-bar">
@@ -994,11 +1058,17 @@ export function mountCarelessCleaner(rootEl) {
           <div class="ca-diag-title">${escHtml(diag.fileName || 'Survey')} · ${a.n} ${escHtml(t.lblRows)} · ${a.p} ${escHtml(t.lblItems)}${hasTextLikert ? ` (${escHtml(t.kpiTextToNum)})` : ''}</div>
           <div style="display:flex;gap:0.45rem;flex-wrap:wrap;align-items:center;">
             ${renderSheetSelector(ds)}
-            <button type="button" class="ca-btn ca-btn-soft ca-btn-sm" id="caToggleColsBtn">${escHtml(t.editColsBtn)}</button>
+            <button type="button" class="ca-btn ca-btn-soft ca-btn-sm" id="caToggleColsBtn">${escHtml(t.editColsBtn)}</button>${helpTip(ht.rev)}
             <button type="button" class="ca-btn ca-btn-soft ca-btn-sm" id="caResetBtn">${escHtml(t.newFile)}</button>
           </div>
         </div>
         ${chips.length ? `<div class="ca-chips">${chips.join('')}</div>` : ''}
+      </div>
+
+      <!-- Plain-Language Human Verdict -->
+      <div class="ca-verdict">
+        ${verdictHtml}
+        <span class="ca-verdict-sub">${escHtml(ht.safeOrigin)}</span>
       </div>
 
       ${state.showTyposPanel && (diag.fuzzyTypoCorrections || []).length ? `
@@ -1018,7 +1088,7 @@ export function mountCarelessCleaner(rootEl) {
 
       <!-- Actionable Banners -->
       ${unrevItems.length ? `<div class="ca-alert ca-alert-warn"><div class="ca-alert-row">
-        <div><strong>⚠ ${escHtml(t.unrevTitle)}: ${escHtml(unrevItems.map(u => ds.itemCols[u.itemIndex]?.name || `#${u.itemIndex + 1}`).join(', '))}</strong><br>${escHtml(t.unrevSub)}</div>
+        <div><strong>⚠ ${escHtml(t.unrevTitle)}: ${escHtml(unrevItems.map(u => ds.itemCols[u.itemIndex]?.name || `#${u.itemIndex + 1}`).join(', '))}</strong>${helpTip(ht.rev)}<br>${escHtml(t.unrevSub)}</div>
         <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
           <button type="button" class="ca-btn ca-btn-sm" id="caFlipUnrevBtn">⇄ ${escHtml(t.unrevBtn)}</button>
           <button type="button" class="ca-btn ca-btn-soft ca-btn-sm" id="caDismissUnrevBtn">${escHtml(t.unrevDismiss)}</button>
@@ -1050,7 +1120,7 @@ export function mountCarelessCleaner(rootEl) {
         </div>
         <div class="ca-kpi">
           <div class="ca-kpi-val">${isMultidimOmega(sc0) ? `α ${fmtLocaleNum(sc0.alphaClean, 2, locale)}` : `α ${fmtLocaleNum(sc0.alphaClean, 2, locale)} · ω ${fmtLocaleNum(sc0.omegaClean, 2, locale)}`}</div>
-          <div class="ca-kpi-lbl">${escHtml(t.kpiRel)}</div>
+          <div class="ca-kpi-lbl">${escHtml(t.kpiRel)}${helpTip(ht.rel)}</div>
           <div class="ca-kpi-sub">${relBadge}</div>
         </div>
         <div class="ca-kpi">
@@ -1059,16 +1129,6 @@ export function mountCarelessCleaner(rootEl) {
           <div class="ca-kpi-sub">${escHtml(kpi4Sub)}</div>
         </div>
       </div>
-
-      <!-- 3-Pill Strictness Selector -->
-      <div class="ca-tiers" role="tablist">
-        ${['lenient', 'moderate', 'strict'].map(tk => {
-          const cnt = a.sensitivity[tk].nExcluded;
-          const star = tk === 'moderate' ? '★ ' : '';
-          return `<button type="button" class="ca-tier ${state.tier === tk ? 'is-on' : ''}" data-tier="${tk}">${star}${escHtml(t.tiers[tk].label)} · ${cnt}</button>`;
-        }).join('')}
-      </div>
-      <p class="ca-tier-note">${escHtml(t.tiers[state.tier].desc)}</p>
 
       <!-- PRIMARY DOWNLOAD & COPY ACTION BAR -->
       <div class="ca-dl-box">
@@ -1091,18 +1151,15 @@ export function mountCarelessCleaner(rootEl) {
         </div>
       </div>
 
-      <!-- Signal Breakdown -->
-      <div class="ca-card">
-        <h3>${escHtml(t.breakdownTitle)}</h3>
-        ${t.breakdownHint ? `<p style="font-size:0.82rem;color:var(--ca-muted);margin:0 0 0.65rem;">${escHtml(t.breakdownHint)}</p>` : ''}
-        ${activeBuckets.length === 0 ? `<p style="font-size:0.86rem;color:var(--ca-muted);margin:0;">${escHtml(t.breakdownEmpty)}</p>` : `
-          <div class="ca-bars">${activeBuckets.map(([bk, cnt]) => `
-            <div class="ca-bar-row">
-              <span>${escHtml(t.buckets[bk] || bk)}</span>
-              <div class="ca-bar-track"><div class="ca-bar-fill" style="width:${Math.max(4, Math.round((cnt / maxB) * 100))}%"></div></div>
-              <strong style="text-align:right;">${cnt}</strong>
-            </div>`).join('')}</div>`}
+      <!-- 3-Pill Strictness Selector -->
+      <div class="ca-tiers" role="tablist">
+        ${['lenient', 'moderate', 'strict'].map(tk => {
+          const cnt = a.sensitivity[tk].nExcluded;
+          const star = tk === 'moderate' ? '★ ' : '';
+          return `<button type="button" class="ca-tier ${state.tier === tk ? 'is-on' : ''}" data-tier="${tk}">${star}${escHtml(t.tiers[tk].label)} · ${cnt}</button>`;
+        }).join('')}
       </div>
+      <p class="ca-tier-note">${escHtml(t.tiers[state.tier].desc)}${helpTip(ht.tiers)}</p>
 
       <!-- Row-by-Row Inspector -->
       <div class="ca-card">
@@ -1142,64 +1199,81 @@ export function mountCarelessCleaner(rootEl) {
         </div>` : ''}
       </div>
 
-      <!-- Before vs After Sensitivity Table -->
+      <!-- Signal Breakdown -->
       <div class="ca-card">
-        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
-          <h3 style="margin:0;">${escHtml(t.sensTitle)}</h3>
-          ${!state.bootDone ? `<button type="button" class="ca-btn ca-btn-soft ca-btn-sm" id="caBootBtn" ${state.bootLoading ? 'disabled' : ''}>${escHtml(state.bootLoading ? t.bootRunning : t.bootBtn)}</button>` : '<span class="ca-badge ca-badge-ok">✓ Bootstrap IC 95 %</span>'}
-        </div>
-        <div class="ca-tbl-wrap"><table class="ca-tbl">
-          <thead><tr><th>${escHtml(t.thScale)}</th><th>${escHtml(t.thN)}</th><th>${escHtml(t.thMean)}</th><th>${escHtml(t.thAlpha)}</th><th>${escHtml(t.thOmega)}</th><th>${escHtml(t.thImpact)}</th></tr></thead>
-          <tbody>
-            ${sens.scales.map(sc => {
-              const name = sc.name === 'Full_Scale' ? (locale === 'en' ? 'Full scale' : (locale === 'pt' ? 'Escala geral' : 'Escala general')) : sc.name;
-              const aCi = sc.bootstrapCI?.alphaCleanCI || sc.bootstrapCI?.alphaClean;
-              const oCi = sc.bootstrapCI?.omegaCleanCI || sc.bootstrapCI?.omegaClean;
-              const ciAl = (Array.isArray(aCi) && Number.isFinite(aCi[0]) && Number.isFinite(aCi[1])) ? ` [${fmtLocaleNum(aCi[0], 2, locale)}, ${fmtLocaleNum(aCi[1], 2, locale)}]` : '';
-              const ciOm = (Array.isArray(oCi) && Number.isFinite(oCi[0]) && Number.isFinite(oCi[1])) ? ` [${fmtLocaleNum(oCi[0], 2, locale)}, ${fmtLocaleNum(oCi[1], 2, locale)}]` : '';
-              const multiOm = isMultidimOmega(sc);
-              const shift = (!multiOm && Math.abs(sc.deltaOmega || 0) > 0.05) || Math.abs(sc.deltaAlpha || 0) > 0.05;
-              return `<tr>
-                <td><strong>${escHtml(name)}</strong></td>
-                <td>${sens.nRaw} → ${counts.nClean}</td>
-                <td>${fmtLocaleNum(sc.meanRaw, 2, locale)} (${fmtLocaleNum(sc.sdRaw, 2, locale)}) → ${fmtLocaleNum(sc.meanClean, 2, locale)} (${fmtLocaleNum(sc.sdClean, 2, locale)})</td>
-                <td>${fmtLocaleNum(sc.alphaRaw, 3, locale)} → <strong>${fmtLocaleNum(sc.alphaClean, 3, locale)}</strong>${escHtml(ciAl)}</td>
-                <td>${multiOm ? '<span style="color:var(--ca-muted);font-size:0.78rem;">N/A (multidim.)</span>' : `${fmtLocaleNum(sc.omegaRaw, 3, locale)} → <strong>${fmtLocaleNum(sc.omegaClean, 3, locale)}</strong>${escHtml(ciOm)}`}</td>
-                <td><span class="ca-badge ${shift ? 'ca-badge-warn' : 'ca-badge-ok'}">${escHtml(shift ? t.relShifted : t.relStable)}</span></td>
-              </tr>`;
-            }).join('')}
-          </tbody>
-        </table></div>
+        <h3>${escHtml(t.breakdownTitle)}${helpTip(ht.signals)}</h3>
+        ${t.breakdownHint ? `<p style="font-size:0.82rem;color:var(--ca-muted);margin:0 0 0.65rem;">${escHtml(t.breakdownHint)}</p>` : ''}
+        ${activeBuckets.length === 0 ? `<p style="font-size:0.86rem;color:var(--ca-muted);margin:0;">${escHtml(t.breakdownEmpty)}</p>` : `
+          <div class="ca-bars">${activeBuckets.map(([bk, cnt]) => `
+            <div class="ca-bar-row">
+              <span>${escHtml(t.buckets[bk] || bk)}</span>
+              <div class="ca-bar-track"><div class="ca-bar-fill" style="width:${Math.max(4, Math.round((cnt / maxB) * 100))}%"></div></div>
+              <strong style="text-align:right;">${cnt}</strong>
+            </div>`).join('')}</div>`}
       </div>
 
-      <!-- Ready-to-Paste Methods Box -->
-      <div class="ca-card">
-        <h3>${escHtml(t.proseTitle)}</h3>
-        <div class="ca-tabs">
-          ${Object.entries(t.tabs).map(([tk, lbl]) => `<button type="button" class="ca-tab ${state.proseTab === tk ? 'is-on' : ''}" data-prose="${tk}">${escHtml(lbl)}</button>`).join('')}
+      <!-- Optional Academic Drawer: Before vs After + APA 7 Paragraph -->
+      <details class="ca-details" id="caAcadDetails" ${state.acadOpen || state.bootDone ? 'open' : ''}>
+        <summary><span>${escHtml(ht.acadSummary)} <span class="ca-opt-pill">${escHtml(ht.acadPill)}</span></span> <span>▾</span></summary>
+        <div class="ca-details-body">
+          <p class="ca-details-intro">${escHtml(ht.acadIntro)}</p>
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;margin-top:0.5rem;">
+            <h3 style="margin:0;font-size:0.95rem;">${escHtml(t.sensTitle)}${helpTip(ht.sens)}</h3>
+            ${!state.bootDone ? `<button type="button" class="ca-btn ca-btn-soft ca-btn-sm" id="caBootBtn" ${state.bootLoading ? 'disabled' : ''}>${escHtml(state.bootLoading ? t.bootRunning : t.bootBtn)}</button>` : '<span class="ca-badge ca-badge-ok">✓ Bootstrap IC 95 %</span>'}
+          </div>
+          <div class="ca-tbl-wrap"><table class="ca-tbl">
+            <thead><tr><th>${escHtml(t.thScale)}</th><th>${escHtml(t.thN)}</th><th>${escHtml(t.thMean)}</th><th>${escHtml(t.thAlpha)}</th><th>${escHtml(t.thOmega)}</th><th>${escHtml(t.thImpact)}</th></tr></thead>
+            <tbody>
+              ${sens.scales.map(sc => {
+                const name = sc.name === 'Full_Scale' ? (locale === 'en' ? 'Full scale' : (locale === 'pt' ? 'Escala geral' : 'Escala general')) : sc.name;
+                const aCi = sc.bootstrapCI?.alphaCleanCI || sc.bootstrapCI?.alphaClean;
+                const oCi = sc.bootstrapCI?.omegaCleanCI || sc.bootstrapCI?.omegaClean;
+                const ciAl = (Array.isArray(aCi) && Number.isFinite(aCi[0]) && Number.isFinite(aCi[1])) ? ` [${fmtLocaleNum(aCi[0], 2, locale)}, ${fmtLocaleNum(aCi[1], 2, locale)}]` : '';
+                const ciOm = (Array.isArray(oCi) && Number.isFinite(oCi[0]) && Number.isFinite(oCi[1])) ? ` [${fmtLocaleNum(oCi[0], 2, locale)}, ${fmtLocaleNum(oCi[1], 2, locale)}]` : '';
+                const multiOm = isMultidimOmega(sc);
+                const shift = (!multiOm && Math.abs(sc.deltaOmega || 0) > 0.05) || Math.abs(sc.deltaAlpha || 0) > 0.05;
+                return `<tr>
+                  <td><strong>${escHtml(name)}</strong></td>
+                  <td>${sens.nRaw} → ${counts.nClean}</td>
+                  <td>${fmtLocaleNum(sc.meanRaw, 2, locale)} (${fmtLocaleNum(sc.sdRaw, 2, locale)}) → ${fmtLocaleNum(sc.meanClean, 2, locale)} (${fmtLocaleNum(sc.sdClean, 2, locale)})</td>
+                  <td>${fmtLocaleNum(sc.alphaRaw, 3, locale)} → <strong>${fmtLocaleNum(sc.alphaClean, 3, locale)}</strong>${escHtml(ciAl)}</td>
+                  <td>${multiOm ? '<span style="color:var(--ca-muted);font-size:0.78rem;">N/A (multidim.)</span>' : `${fmtLocaleNum(sc.omegaRaw, 3, locale)} → <strong>${fmtLocaleNum(sc.omegaClean, 3, locale)}</strong>${escHtml(ciOm)}`}</td>
+                  <td><span class="ca-badge ${shift ? 'ca-badge-warn' : 'ca-badge-ok'}">${escHtml(shift ? t.relShifted : t.relStable)}</span></td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table></div>
+
+          <div style="margin-top:1.15rem;">
+            <h3 style="margin:0 0 0.5rem;font-size:0.95rem;">${escHtml(t.proseTitle)}</h3>
+            <div class="ca-tabs">
+              ${Object.entries(t.tabs).map(([tk, lbl]) => `<button type="button" class="ca-tab ${state.proseTab === tk ? 'is-on' : ''}" data-prose="${tk}">${escHtml(lbl)}</button>`).join('')}
+            </div>
+            <div class="ca-prose-box" id="caProseText">${escHtml(proseVal)}</div>
+            <div style="margin-top:0.65rem;">
+              <button type="button" class="ca-btn ca-btn-soft ca-btn-sm" id="caCopyProseBtn">${escHtml(t.copyText)}</button>
+            </div>
+          </div>
         </div>
-        <div class="ca-prose-box" id="caProseText">${escHtml(proseVal)}</div>
-        <div style="margin-top:0.65rem;">
-          <button type="button" class="ca-btn ca-btn-soft ca-btn-sm" id="caCopyProseBtn">${escHtml(t.copyText)}</button>
-        </div>
-      </div>
+      </details>
 
       <!-- Collapsed Technical / Reviewer Drawer -->
       <details class="ca-details">
-        <summary>${escHtml(t.techSummary)} <span>▾</span></summary>
+        <summary><span>${escHtml(ht.techSummary)} <span class="ca-opt-pill">${escHtml(ht.techPill)}</span></span> <span>▾</span></summary>
         <div class="ca-details-body">
-          <div style="display:flex;flex-direction:column;gap:0.45rem;margin:0.75rem 0;">
+          <p class="ca-details-intro">${escHtml(ht.techIntro)}</p>
+          <div style="display:flex;flex-direction:column;gap:0.45rem;margin:0.65rem 0;">
             ${ds.groupCol ? `<label style="display:flex;align-items:center;gap:0.45rem;cursor:pointer;"><input type="checkbox" id="caTechStrat" ${state.stratifyByGroup ? 'checked' : ''} /> ${escHtml(t.techStrat)} (${escHtml(ds.groupCol.name)})</label>` : ''}
             <label style="display:flex;align-items:center;gap:0.45rem;cursor:pointer;"><input type="checkbox" id="caTechRand" ${state.itemOrderRandomized ? 'checked' : ''} /> ${escHtml(t.techRand)}</label>
             ${ds.groupCol ? `<label style="display:flex;align-items:center;gap:0.45rem;cursor:pointer;"><input type="checkbox" id="caTechExp" ${state.experimentalArm ? 'checked' : ''} /> ${escHtml(t.techExp)}</label>` : ''}
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin:0.75rem 0;">
-            <button type="button" class="ca-btn ca-btn-soft ca-btn-sm" id="caDlRBtn">⬇ ${escHtml(t.dlR)}</button>
-            <button type="button" class="ca-btn ca-btn-soft ca-btn-sm" id="caDlJsonBtn">⬇ ${escHtml(t.dlJson)}</button>
-            <button type="button" class="ca-btn ca-btn-soft ca-btn-sm" id="caDlRawCsvBtn">⬇ ${escHtml(t.dlRawCsv)}</button>
+            <button type="button" class="ca-btn ca-btn-soft ca-btn-sm" id="caDlRBtn">${escHtml(t.dlR)}</button>
+            <button type="button" class="ca-btn ca-btn-soft ca-btn-sm" id="caDlJsonBtn">${escHtml(t.dlJson)}</button>
+            <button type="button" class="ca-btn ca-btn-soft ca-btn-sm" id="caDlRawCsvBtn">${escHtml(t.dlRawCsv)}</button>
           </div>
           <p style="font-size:0.76rem;color:var(--ca-muted);margin:0.5rem 0 0;word-break:break-all;">
-            CarelessAudit v${escHtml(a.engineVersion)} (MIT) · LongString + IRV + Laz.R (Kneedle) + RPR (Spearman-Brown) + PsychSyn/Ant + Ledoit-Wolf Robust Mahalanobis D² + RT-EM + MinHash LSH · SHA-256: <code>${escHtml(ds.sha256 || 'local')}</code>
+            CarelessAudit v${escHtml(a.engineVersion)} (MIT) · SHA-256: <code>${escHtml(ds.sha256 || 'local')}</code>${helpTip(ht.sha)}
           </p>
         </div>
       </details>
@@ -1437,11 +1511,35 @@ export function mountCarelessCleaner(rootEl) {
     if (q('caQuickCopyBtn')) q('caQuickCopyBtn').addEventListener('click', (e) => copyProse(e.currentTarget));
     if (q('caCopyProseBtn')) q('caCopyProseBtn').addEventListener('click', (e) => copyProse(e.currentTarget));
 
+    if (q('caAcadDetails')) q('caAcadDetails').addEventListener('toggle', (e) => {
+      state.acadOpen = e.currentTarget.open;
+    });
+
+    rootEl.querySelectorAll('.ca-help-btn').forEach(btn => btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const wrap = btn.closest('.ca-help');
+      const wasOpen = wrap.classList.contains('is-open');
+      rootEl.querySelectorAll('.ca-help.is-open').forEach(el => {
+        el.classList.remove('is-open');
+        const b = el.querySelector('.ca-help-btn');
+        if (b) b.setAttribute('aria-expanded', 'false');
+      });
+      if (!wasOpen) {
+        wrap.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    }));
+
     rootEl.querySelectorAll('[data-prose]').forEach(btn => btn.addEventListener('click', () => {
+      state.acadOpen = true;
       state.proseTab = btn.dataset.prose; render();
     }));
 
-    if (q('caBootBtn')) q('caBootBtn').addEventListener('click', () => runFullAudit(false, true));
+    if (q('caBootBtn')) q('caBootBtn').addEventListener('click', () => {
+      state.acadOpen = true;
+      runFullAudit(false, true);
+    });
 
     // Technical drawer
     if (q('caTechStrat')) q('caTechStrat').addEventListener('change', (e) => { state.stratifyByGroup = e.target.checked; runFullAudit(false, false); });
@@ -1464,6 +1562,31 @@ export function mountCarelessCleaner(rootEl) {
       downloadBlob(new Blob([res.text], { type: 'text/csv;charset=utf-8' }), `${getBaseName()}_BIVEC_Numeric_Audit.csv`);
     });
   }
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.ca-help')) {
+      rootEl.querySelectorAll('.ca-help.is-open').forEach(el => {
+        el.classList.remove('is-open');
+        const b = el.querySelector('.ca-help-btn');
+        if (b) b.setAttribute('aria-expanded', 'false');
+      });
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      rootEl.querySelectorAll('.ca-help.is-open').forEach(el => {
+        el.classList.remove('is-open');
+        const b = el.querySelector('.ca-help-btn');
+        if (b) b.setAttribute('aria-expanded', 'false');
+      });
+    }
+  });
+  window.addEventListener('beforeunload', (e) => {
+    if (state.isRealFile && state.dataset && state.screen === 2) {
+      e.preventDefault();
+      e.returnValue = '';
+    }
+  });
 
   render();
 }

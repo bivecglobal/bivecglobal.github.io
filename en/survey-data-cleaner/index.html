@@ -170,7 +170,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261226v201" />
-  <link rel="stylesheet" href="/shared/careless-audit/cleaner-ui.css?v=3" />
+  <link rel="stylesheet" href="/shared/careless-audit/cleaner-ui.css?v=4" />
   <script src="/shared/bivec-chrome.js?v=20261226v201" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
@@ -226,59 +226,56 @@
 
   <header class="ca-hero">
     <h1>Free Survey Data Cleaner: Convert Likert Text to Numbers &amp; Flag Bad Responses</h1>
-    <p class="ca-lead">Drop your Google Forms, Qualtrics, Excel, or CSV export to map Likert words ("Strongly Agree") to real numbers (1–5 or 1–7), reverse-code negative items, shorten long headers with a full Codebook, and flag straightliners, speeders, random patterns, and duplicates. 100% private in your browser, ready for Excel, SPSS, Jamovi, JASP, or R.</p>
+    <p class="ca-lead">Convert Likert text ("Strongly Agree") into real numbers (1–5 or 1–7) and flag random or straightlined responses. 100% private in your browser and ready for Excel, SPSS, or Jamovi.</p>
   </header>
 
   <section id="caApp" data-locale="en" aria-label="Interactive browser-local survey data cleaner">
     <div class="ca-card"><p style="margin:0;font-size:0.9rem;color:#475569;">Loading local client-side engine (0 bytes uploaded)...</p></div>
   </section>
 
-  <!-- STATIC VERIFIABLE HTML FOR SEARCH & AI RETRIEVAL (QUERY FAN-OUT) -->
+  <!-- STATIC VERIFIABLE HTML FOR PEOPLE, SEARCH & AI -->
   <article class="ca-seo">
-    <h2>What BIVEC CarelessAudit does (and why IRB boards allow it)</h2>
+    <h2>What this tool does in 3 simple steps</h2>
     <div class="ca-capsule">
-      <strong>BIVEC CarelessAudit &amp; Survey Data Cleaner</strong> is a <strong>free, open-source (MIT), 100% browser-local</strong> web tool (enforced by <code>Content-Security-Policy: connect-src 'none'</code>) that converts <strong>Google Forms Excel (<code>.xlsx</code>) and CSV Likert text responses into true numeric codes</strong>, reverse-codes negatively worded items, and detects <strong>careless, random, or straightlining survey responses</strong> using LongString, IRV, Laz.R Markov patterns, Resampled Personal Reliability (RPR), Psychometric Synonyms/Antonyms, Ledoit-Wolf Robust Mahalanobis D², RT-EM speeders, and MinHash text forensics without R, without an account, and without uploading your file to any server. Exports 5-sheet numeric SPSS/Jamovi/JASP Excel files with a Codebook plus an APA 7 Word sensitivity table and SHA-256 JSON manifest.
+      Drop your <code>.xlsx</code> or <code>.csv</code> export from <strong>Google Forms, Microsoft Forms, Excel, or Qualtrics</strong>: in seconds it turns text answers (like <em>"Strongly Agree"</em>) into <strong>real numbers</strong>, flags respondents who <strong>clicked randomly or picked the same column</strong>, and exports a clean file ready for Excel, SPSS, Jamovi, or R. Everything runs locally in your browser — <strong>zero bytes uploaded</strong>.
     </div>
 
     <div class="ca-use-grid">
       <div class="ca-use-card">
-        <h3>When to use this tool</h3>
+        <h3>Best for…</h3>
         <ul>
-          <li>You have a <strong>Google Forms spreadsheet with text Likert labels</strong> ("Strongly Agree"...) and want clean 1–5 or 1–7 numbers plus reverse-coded items without writing <code>=IFS()</code> or <code>=VLOOKUP()</code>.</li>
-          <li>You suspect participants clicked randomly, straightlined the same option, submitted duplicates, or sped through your survey, and you want a <strong>no-code alternative to R's <code>careless</code> package</strong>.</li>
-          <li>Your <strong>IRB / ethics board / GDPR policy</strong> prohibits uploading raw survey files to cloud apps (such as Shinyapps.io or SaaS cleaners).</li>
-          <li>You need auditable Before-vs-After Cronbach's α / McDonald's ω sensitivity tables and a ready-to-cite <strong>APA 7 Methods paragraph</strong>.</li>
+          <li>Converting <strong>Google Forms text Likert labels</strong> to 1–5 or 1–7 numbers without fragile Find-and-Replace or <code>VLOOKUP</code>.</li>
+          <li>Spotting <strong>straightliners, random clickers, or duplicate submissions</strong> without writing R code.</li>
+          <li>Exporting clean, SPSS-safe datasets with short variable names and email PII stripped automatically.</li>
+          <li>Writing a <strong>thesis or journal paper</strong> with an optional APA 7 sensitivity table and methods paragraph.</li>
         </ul>
       </div>
       <div class="ca-use-card">
-        <h3>When NOT to use this tool</h3>
+        <h3>Keep in mind…</h3>
         <ul>
-          <li>For datasets exceeding <strong>50,000 rows</strong> or automated server pipelines, use the CRAN R <code>careless</code> package or our MIT source repository directly.</li>
-          <li>Never use statistical C/IER flags alone to reject participant pay on Prolific (requires pre-approved attention checks or &gt;3 SD below-mean duration) or to remove healthy asymptomatic respondents from compliance datasets.</li>
-          <li>Static post-hoc Likert indices cannot reliably catch persona-consistent autonomous LLM agents (Westwood, 2025, <em>PNAS</em>); use live behavioral telemetry when screening for frontier AI agents.</li>
+          <li>Built for spreadsheets up to <strong>50,000 rows</strong> directly in your browser (for larger pipelines, use R or Python).</li>
+          <li>Flags are <strong>decision aids</strong>: you always keep final control to include or exclude any individual row.</li>
+          <li>Statistical screening cannot reliably catch coherent AI-generated personas on its own; combine with attention checks when needed.</li>
         </ul>
       </div>
     </div>
 
-    <h2>Objective comparison against alternatives</h2>
+    <h2>Quick comparison</h2>
     <div class="ca-tbl-wrap">
       <table class="ca-tbl">
         <thead>
           <tr>
-            <th>Criterion</th>
-            <th>BIVEC CarelessAudit</th>
-            <th>Excel / Google Sheets (Manual)</th>
-            <th>R <code>careless</code> Package</th>
-            <th>Laz.R (Shiny Web App)</th>
-            <th>Paid Survey Suites</th>
+            <th>What you need</th>
+            <th>BIVEC (this tool)</th>
+            <th>Manual Excel</th>
+            <th>R <code>careless</code></th>
           </tr>
         </thead>
         <tbody>
-          <tr><td><strong>Price &amp; License</strong></td><td>Free ($0), MIT Open Source</td><td>Office / free Sheets</td><td>Free (Open Source)</td><td>Free (Academic)</td><td>Paid enterprise tier</td></tr>
-          <tr><td><strong>Privacy (0-Upload)</strong></td><td><strong>100% browser-local</strong> (<code>connect-src 'none'</code>)</td><td>Local (Excel) / Cloud (Sheets)</td><td>100% local</td><td><strong>Uploads file to Shinyapps.io server</strong></td><td>Cloud server</td></tr>
-          <tr><td><strong>Google Forms Text → Numbers</strong></td><td><strong>Automatic</strong> (EN/ES/PT/DE/ID + typos + custom ranker)</td><td>Manual (<code>Ctrl+H</code> / <code>VLOOKUP</code>)</td><td>Manual R recoding</td><td>Requires pre-cleaned numeric CSV</td><td>Own forms only</td></tr>
-          <tr><td><strong>Psychometric Indices</strong></td><td>LongString, IRV, Laz.R, RPR, PsychSyn/Ant, Ledoit-Wolf D², RT-EM, MinHash</td><td>Row <code>STDEV = 0</code> only</td><td>Full R suite (code only)</td><td>LongString, IRV, D², Markov</td><td>Basic speeder/flat flags</td></tr>
-          <tr><td><strong>SPSS/Jamovi Excel + APA 7</strong></td><td><strong>5-sheet numeric Excel + Codebook + Word APA 7 + SHA-256</strong></td><td>Manual</td><td>Manual</td><td>Diagnostic export only</td><td>Manual</td></tr>
+          <tr><td><strong>Price &amp; login</strong></td><td>Free ($0), no account</td><td>Manual &amp; slow</td><td>Free (requires R code)</td></tr>
+          <tr><td><strong>Privacy</strong></td><td><strong>100% local in browser</strong> (0 upload)</td><td>Local on PC</td><td>100% local</td></tr>
+          <tr><td><strong>Text → numbers</strong></td><td><strong>Automatic</strong> (4–7 pts + typos)</td><td><code>Ctrl+H</code> (risk of broken labels)</td><td>Manual in script</td></tr>
+          <tr><td><strong>Screening &amp; export</strong></td><td><strong>1 click:</strong> Clean Excel + SPSS CSV + Word APA 7</td><td>Row-by-row checks</td><td>No Word APA 7 table</td></tr>
         </tbody>
       </table>
     </div>
@@ -376,6 +373,6 @@
 </footer>
 <!-- BIVEC:FOOTER:END -->
 
-<script type="module" src="/shared/careless-audit/cleaner-ui.js?v=3"></script>
+<script type="module" src="/shared/careless-audit/cleaner-ui.js?v=4"></script>
 </body>
 </html>

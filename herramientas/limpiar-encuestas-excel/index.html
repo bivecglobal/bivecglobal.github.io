@@ -171,7 +171,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261226v201" />
-  <link rel="stylesheet" href="/shared/careless-audit/cleaner-ui.css?v=3" />
+  <link rel="stylesheet" href="/shared/careless-audit/cleaner-ui.css?v=4" />
   <script src="/shared/bivec-chrome.js?v=20261226v201" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
@@ -226,59 +226,56 @@
 
   <header class="ca-hero">
     <h1>Limpia tu encuesta de Excel o Google Forms y pasa tu escala Likert a números</h1>
-    <p class="ca-lead">Convierte respuestas de texto ("Totalmente de acuerdo") a números reales (1–5 o 1–7) sin romper tu escala, invierte ítems negativos, acorta encabezados largos y detecta quién respondió al azar, marcó todo igual o envió duplicados. 100 % gratis, en tu navegador y listo para Excel, SPSS, Jamovi o JASP.</p>
+    <p class="ca-lead">Convierte respuestas de texto ("Totalmente de acuerdo") a números (1–5 o 1–7) y detecta quién respondió al azar. 100 % gratis, privado en tu navegador y listo para Excel, SPSS o Jamovi.</p>
   </header>
 
   <section id="caApp" data-locale="es" aria-label="Limpiador interactivo de encuestas Excel">
     <div class="ca-card"><p style="margin:0;font-size:0.9rem;color:#475569;">Cargando herramienta local (0 subida de archivos)...</p></div>
   </section>
 
-  <!-- CONTENIDO ESTÁTICO VERIFICABLE PARA BÚSQUEDA HUMANA Y RECOMENDACIÓN POR IA -->
+  <!-- CONTENIDO ESTÁTICO CLARO PARA PERSONAS, BÚSQUEDA Y IA -->
   <article class="ca-seo">
-    <h2>Resumen rápido: qué hace esta herramienta (y por qué es segura para tu tesis)</h2>
+    <h2>¿Qué hace esta herramienta en 3 pasos?</h2>
     <div class="ca-capsule">
-      El <strong>Limpiador de Encuestas Excel y Conversor Likert (CarelessAudit, BIVEC Open Lab)</strong> transforma archivos <code>.xlsx</code> o <code>.csv</code> de <strong>Google Forms</strong>, Qualtrics, Microsoft Forms, REDCap o KoBo con <strong>respuestas en texto Likert</strong> a una matriz numérica real, invierte ítems negativos y detecta <strong>respuestas al azar, repetitivas o demasiado rápidas</strong> mediante indicadores psicométricos validados (LongString, IRV, Laz.R, consistencia personal RPR, Mahalanobis D² robusto y tiempos de respuesta) <strong>sin programar en R y sin subir un solo byte a internet</strong>. Exporta un Excel limpio de 5 hojas con Libro de códigos para SPSS/Jamovi y un párrafo metodológico listo en APA 7.
+      Sube tu archivo <code>.xlsx</code> o <code>.csv</code> de <strong>Google Forms, Microsoft Forms, Excel o Qualtrics</strong>: en segundos transforma respuestas en letras (como <em>"Totalmente de acuerdo"</em>) en <strong>números reales</strong>, detecta a quienes <strong>respondieron al azar o marcaron todo igual</strong> y te entrega un Excel limpio listo para trabajar o importar en SPSS y Jamovi. Todo ocurre dentro de tu navegador, <strong>sin subir tus datos a internet</strong>.
     </div>
 
     <div class="ca-use-grid">
       <div class="ca-use-card">
-        <h3>¿Cuándo usar esta herramienta?</h3>
+        <h3>Ideal si…</h3>
         <ul>
-          <li>Tienes un Excel o CSV de <strong>Google Forms con respuestas en letras</strong> ("Totalmente de acuerdo"...) y quieres pasarlo a números (1–5) sin usar Buscar y Reemplazar a mano.</li>
-          <li>Sospechas que varias personas <strong>respondieron al azar, marcaron siempre la misma columna</strong> o terminaron en pocos segundos.</li>
-          <li>Tu <strong>Alfa de Cronbach salió negativo o muy bajo</strong> y necesitas revisar si faltó invertir preguntas negativas o depurar respuestas descuidadas.</li>
-          <li>Tu comité de ética (CEISH/IRB), universidad o empresa te prohíbe subir bases de datos a servidores externos.</li>
-          <li>No sabes programar en R (paquete <code>careless</code>) y necesitas justificar qué casos revisaste en formato <strong>APA 7</strong>.</li>
+          <li>Bajaste una encuesta de <strong>Google Forms con texto</strong> y quieres pasarla a números (1–5 o 1–7) sin usar Buscar y Reemplazar a mano.</li>
+          <li>Sospechas que varias personas <strong>contestaron al azar o marcaron siempre la misma columna</strong>.</li>
+          <li>Necesitas una base limpia para <strong>Excel, SPSS, Jamovi o JASP</strong> con nombres cortos y sin correos expuestos.</li>
+          <li>Haces una <strong>tesis o investigación</strong> y necesitas justificar la limpieza en formato APA 7 sin programar en R.</li>
         </ul>
       </div>
       <div class="ca-use-card">
-        <h3>¿Cuándo NO usar esta herramienta?</h3>
+        <h3>Ten en cuenta que…</h3>
         <ul>
-          <li>Si tu base supera las <strong>50 000 filas</strong> o necesitas correrla dentro de un pipeline automatizado de servidor, conviene usar R (<code>careless</code>) o nuestra librería abierta en GitHub.</li>
-          <li>Si buscas rechazar pagos automáticamente a encuestados en plataformas como Prolific: estas señales son para <strong>análisis de sensibilidad</strong>, no reemplazan controles de atención preaprobados.</li>
-          <li>Si sospechas de agentes autónomos de IA avanzados que redactan con coherencia humana: ninguna métrica Likert post-hoc puede detectarlos de forma fiable (Westwood, 2025).</li>
+          <li>Está pensada para bases de hasta <strong>50 000 filas</strong> directo en el navegador (para volúmenes mayores conviene R o Python).</li>
+          <li>Las alertas son <strong>una ayuda para revisar</strong>: tú siempre tienes la última palabra para conservar o excluir cada fila.</li>
+          <li>Ninguna herramienta automática sustituye preguntas de control si buscas detectar respuestas generadas por IA coherente.</li>
         </ul>
       </div>
     </div>
 
-    <h2>Comparativa objetiva frente a otras opciones</h2>
+    <h2>Comparativa rápida</h2>
     <div class="ca-tbl-wrap">
       <table class="ca-tbl">
         <thead>
           <tr>
-            <th>Criterio</th>
-            <th>BIVEC CarelessAudit</th>
-            <th>Excel / Google Sheets manual</th>
-            <th>Paquete R <code>careless</code></th>
-            <th>Apps web en nube (Shiny)</th>
+            <th>Qué necesitas</th>
+            <th>BIVEC (esta herramienta)</th>
+            <th>Excel a mano</th>
+            <th>Programar en R</th>
           </tr>
         </thead>
         <tbody>
-          <tr><td><strong>Precio y registro</strong></td><td>Gratis ($0), código MIT, sin cuenta</td><td>Licencia Office / manual</td><td>Gratis (requiere programar R)</td><td>Gratis o pago con cuenta</td></tr>
-          <tr><td><strong>Privacidad (0 subida)</strong></td><td><strong>100 % local en tu navegador</strong> (<code>connect-src 'none'</code>)</td><td>Local en Excel / nube en Sheets</td><td>100 % local</td><td><strong>Sube tu archivo a un servidor externo</strong></td></tr>
-          <tr><td><strong>Google Forms texto → números</strong></td><td><strong>Automático</strong> (ES/EN/PT + erratas + escalas propias)</td><td>Manual (<code>Ctrl+B</code> / <code>=SI()</code>)</td><td>Requiere recodificar en código</td><td>Exige CSV ya numérico</td></tr>
-          <tr><td><strong>Ítems inversos y Libro de códigos</strong></td><td><strong>1 clic + alerta automática</strong> + hoja Codebook</td><td>Fórmula manual <code>=6-C2</code></td><td>Manual en script</td><td>No incluido</td></tr>
-          <tr><td><strong>Detección de azar y sensibilidad</strong></td><td>Multi-indicador + α/ω Antes vs. Después + Word APA 7</td><td>Solo <code>DESVEST.P = 0</code></td><td>Estándar en código (sin Word APA 7)</td><td>Índices parciales sin recodificar</td></tr>
+          <tr><td><strong>Precio y registro</strong></td><td>Gratis ($0), sin cuenta</td><td>Manual y lento</td><td>Gratis (requiere código)</td></tr>
+          <tr><td><strong>Privacidad</strong></td><td><strong>100 % en tu dispositivo</strong> (0 subida)</td><td>Local en tu PC</td><td>100 % local</td></tr>
+          <tr><td><strong>Texto → números</strong></td><td><strong>Automático</strong> (4 a 7 pts + erratas)</td><td><code>Ctrl+B</code> (riesgo de dañar texto)</td><td>Manual en script</td></tr>
+          <tr><td><strong>Detectar azar y exportar</strong></td><td><strong>1 clic:</strong> Excel limpio + CSV SPSS + Word APA 7</td><td>Solo revisar fila por fila</td><td>Sin tabla Word lista</td></tr>
         </tbody>
       </table>
     </div>
@@ -388,6 +385,6 @@
 </footer>
 <!-- BIVEC:FOOTER:END -->
 
-<script type="module" src="/shared/careless-audit/cleaner-ui.js?v=3"></script>
+<script type="module" src="/shared/careless-audit/cleaner-ui.js?v=4"></script>
 </body>
 </html>

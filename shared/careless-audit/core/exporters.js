@@ -7,9 +7,9 @@
  *  - 100% localized ES / EN / PT APA 7 Methods, ABNT NBR 10520:2023 (PT-BR), BibTeX, RIS, and OSF Preregistration
  */
 
-import { buildXlsx, guardFormulaInjection } from './zip-ooxml.js';
-import { ENGINE_VERSION } from './audit-engine.js';
-import { SEEDS } from './prng.js';
+import { buildXlsx, guardFormulaInjection } from './zip-ooxml.js?v=4';
+import { ENGINE_VERSION } from './audit-engine.js?v=4';
+import { SEEDS } from './prng.js?v=4';
 
 const CONTROL_AND_BIDI_RE = /[\x00-\x1f\x7f\u2028\u2029\u202A-\u202E\u2066-\u2069]/g;
 
