@@ -3,22 +3,25 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://somosbivec.com/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://somosbivec.com/img/hero-researcher-bivec-680.webp</image:loc>
+    </image:image>
     <image:image>
       <image:loc>https://somosbivec.com/big-five/img/informe-pdf-test-big-five-bfes.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://somosbivec.com/developers/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
   <url>
     <loc>https://somosbivec.com/big-five/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -33,7 +36,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/phq-gad/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -66,13 +69,13 @@
   </url>
   <url>
     <loc>https://somosbivec.com/tesis/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
   </url>
   <url>
     <loc>https://somosbivec.com/instituciones/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.88</priority>
   </url>
@@ -84,7 +87,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/evaluacion/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
@@ -162,7 +165,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/herramientas/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
   </url>
@@ -267,13 +270,13 @@
   </url>
   <url>
     <loc>https://somosbivec.com/en/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.88</priority>
   </url>
   <url>
     <loc>https://somosbivec.com/en/datasets/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -303,7 +306,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/orientacion-vocacional/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.96</priority>
     <image:image>
@@ -432,7 +435,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/burnout-laboral/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.96</priority>
     <image:image><image:loc>https://somosbivec.com/burnout-laboral/img/arquitectura-3-dimensiones-burnout-cbi19.webp</image:loc></image:image>
@@ -612,7 +615,7 @@
   </url>
   <url>
     <loc>https://somosbivec.com/escala-rosenberg/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.93</priority>
   </url>

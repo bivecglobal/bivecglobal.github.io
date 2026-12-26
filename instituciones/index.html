@@ -13,6 +13,13 @@
   <meta name="theme-color" content="#FFFFFF" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="es_US" />
+  <meta property="og:locale:alternate" content="es_MX" />
+  <meta property="og:locale:alternate" content="es_CO" />
+  <meta property="og:locale:alternate" content="es_EC" />
+  <meta property="og:locale:alternate" content="es_PE" />
+  <meta property="og:locale:alternate" content="es_AR" />
+  <meta property="og:locale:alternate" content="es_CL" />
   <meta property="og:site_name" content="BIVEC Open Lab" />
   <meta property="og:title" content="Planes para Universidades, Clínicas y Equipos | BIVEC" />
   <meta property="og:description" content="Evaluación psicológica gratuita (hasta 200 personas por grupo), Pase de Estudio ($29 USD pago único hasta 500 personas + descarga masiva ZIP) y BIVEC Pro Anual ($149/año)." />
@@ -25,17 +32,9 @@
   <meta name="twitter:description" content="Compara nuestros planes ($0, $29 pago único o $149/año), simula tu ahorro y protege la privacidad anónima de tus evaluados." />
   <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
   <script src="../shared/bivec-paywall.js?v=20261225v192" defer></script>
-  <script type="application/ld+json">
-{
+  <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": "https://somosbivec.com/#website",
-      "name": "BIVEC Open Lab",
-      "url": "https://somosbivec.com/",
-      "inLanguage": "es"
-    },
     {
       "@type": "Organization",
       "@id": "https://somosbivec.com/#organization",
@@ -121,8 +120,7 @@
       ]
     }
   ]
-}
-</script>
+}</script>
   <style>
     @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
     @media (prefers-reduced-motion:no-preference) {
@@ -275,7 +273,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261226v201" />
-  <script src="/shared/bivec-chrome.js?v=20261226v201" defer></script>
+  <script src="/shared/bivec-chrome.js?v=20261226v205" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body>
@@ -296,6 +294,7 @@
           <a class="bvc-dd-a" href="/phq-gad/"><strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong><span>Tamizaje clínico · 16 preguntas · baremos</span></a>
           <a class="bvc-dd-a" href="/orientacion-vocacional/"><strong>Orientación Vocacional (Holland)</strong><span>30 actividades · carreras y salarios</span></a>
           <a class="bvc-dd-a" href="/burnout-laboral/"><strong>Burnout Laboral (CBI-19)</strong><span>Desgaste personal, laboral y con clientes</span></a>
+          <a class="bvc-dd-a" href="/escala-rosenberg/"><strong>Autoestima de Rosenberg (RSES-10)</strong><span>10 ítems · baremos España y SPSS</span></a>
           <a class="bvc-dd-a" href="/nom-035/"><strong>NOM-035 México (STPS)</strong><span>Guías I, II y III · Ecuación 1 · Word Numeral 7.7</span></a>
           <a class="bvc-dd-a" href="/riesgo-psicosocial-ecuador/"><strong>Riesgo Psicosocial Ecuador (MDT-58)</strong><span>Vigente 2026 (D.E. 255 / SUT) · Word y Plan Anual</span></a>
         </div>
@@ -304,6 +303,7 @@
       <div class="bvc-nav-item" data-dd="herramientas">
         <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTools">Calculadoras <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
         <div id="bvcDdTools" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Calculadoras estadísticas APA 7">
+          <a class="bvc-dd-a" href="/herramientas/limpiar-encuestas-excel/"><strong>Limpiar encuestas Excel (1–5)</strong><span>Pasa Google Forms Likert a números y detecta azar</span></a>
           <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega (ω)</strong><span>Fiabilidad Likert + tabla Word APA 7</span></a>
           <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken (juicio de expertos)</strong><span>Validez de contenido con IC 95 %</span></a>
           <a class="bvc-dd-a" href="/herramientas/correlacion-spearman-apa7/"><strong>Correlación Spearman y Pearson</strong><span>Tabla APA 7 lista para tesis</span></a>
@@ -413,8 +413,8 @@
       <strong style="color:var(--ink);">¿Por qué es gratis y cómo se sostiene el proyecto?</strong> BIVEC Open Lab es un proyecto independiente sin anuncios ni venta de datos. Las escalas son de dominio público y su uso individual, docente y de tesis (hasta 200 respuestas) seguirá siendo gratuito siempre; los planes opcionales ($29 pago único o $149/año) cubren servidores, almacenamiento y mantenimiento cuando un colegio, clínica o empresa necesita entregas masivas en .zip o informes con su propia marca.
     </div>
     <div id="checkoutNotice" class="checkout-notice" role="status"></div>
-    <p style="margin:0.85rem 0 0;font-size:0.8rem;color:var(--muted);">Facturación internacional en USD procesada por <strong>Paddle.com</strong> (Merchant of Record; emite invoice internacional con RFC deducible en México conforme a la Regla 2.7.1.16 de la RMF; verifica con contabilidad si tu empresa exige CFDI 4.0 timbrado localmente) o mediante proforma oficial escribiendo a <a href="mailto:lab@somosbivec.com" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">lab@somosbivec.com</a>. Consulta <a href="/terminos/" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Términos</a>, <a href="/terminos/#reembolsos" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Garantía de 14 días</a> y <a href="/privacidad/" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Privacidad</a>.</p>
-<script>(function(){fetch("https://api.somosbivec.com/api/geo").then(function(r){return r.ok?r.json():null;}).then(function(g){if(!g||g.country_iso!=="MX"||!g.approx_currency)return;var rate=Number(g.approx_currency.per_usd)||20;document.querySelectorAll(".mxn-hint[data-usd]").forEach(function(el){var u=Number(el.getAttribute("data-usd"));if(u)el.textContent="(~$" + Math.round(u*rate).toLocaleString("es-MX") + " MXN aprox.)";});}).catch(function(){});})();</script>
+    <p style="margin:0.85rem 0 0;font-size:0.8rem;color:var(--muted);">Facturación internacional en USD procesada por <strong>Paddle.com</strong> (Merchant of Record: emite factura con <strong>IVA / NIF-IVA intracomunitario en España y la UE</strong>, invoice con <strong>RFC deducible en México</strong> conforme a la Regla 2.7.1.16 de la RMF —verifica con contabilidad si exigen CFDI 4.0 local— y recibo estándar en USD para <strong>EE. UU. y Latinoamérica</strong>) o mediante proforma oficial escribiendo a <a href="mailto:lab@somosbivec.com" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">lab@somosbivec.com</a>. Consulta <a href="/terminos/" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Términos</a>, <a href="/terminos/#reembolsos" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Garantía de 14 días</a> y <a href="/privacidad/" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Privacidad</a>.</p>
+<script>(function(){var EUR_SET={ES:1,PT:1,FR:1,DE:1,IT:1,NL:1,BE:1,AT:1,IE:1,FI:1,GR:1,LU:1,EE:1,LV:1,LT:1,SK:1,SI:1,MT:1,CY:1,HR:1};fetch("https://api.somosbivec.com/api/geo").then(function(r){return r.ok?r.json():null;}).then(function(g){if(!g||!g.country_iso)return;var iso=String(g.country_iso).toUpperCase();if(iso==="MX"&&g.approx_currency){var rate=Number(g.approx_currency.per_usd)||20;document.querySelectorAll(".mxn-hint[data-usd]").forEach(function(el){var u=Number(el.getAttribute("data-usd"));if(u)el.textContent="(~$" + Math.round(u*rate).toLocaleString("es-MX") + " MXN aprox.)";});}else if(EUR_SET[iso]){var er=(g.approx_currency&&g.approx_currency.code==="EUR"&&Number(g.approx_currency.per_usd))||0.93;document.querySelectorAll(".mxn-hint[data-usd]").forEach(function(el){var u=Number(el.getAttribute("data-usd"));if(u)el.textContent="(~" + Math.round(u*er).toLocaleString("es-ES") + " € aprox. · factura UE)";});}}).catch(function(){});})();</script>
   </section>
 
   <!-- BLOQUE 1B: TABLA COMPARATIVA PUNTO POR PUNTO -->
@@ -598,15 +598,15 @@
   <!-- BLOQUE 3: PRIVACIDAD ANÓNIMA -->
   <section id="cumplimiento" class="sec">
     <h2>Privacidad anónima lista para comités legales y comités de ética</h2>
-    <p class="sec-sub">Diseñada desde la base de datos para minimizar riesgo regulatorio en instituciones públicas y privadas de Iberoamérica y España.</p>
+    <p class="sec-sub">Diseñada desde la base de datos para minimizar riesgo regulatorio en instituciones públicas y privadas de Latinoamérica, España y Estados Unidos.</p>
     <div class="comp-grid">
       <article class="comp-card">
-        <h3>Sin datos civiles en servidor</h3>
+        <h3>Sin datos civiles en servidor (0 PII)</h3>
         <p>No solicitamos documentos de identidad, nombres completos, correos electrónicos de participantes ni almacenamos direcciones IP en tablas psicométricas. Todo protocolo opera con código pseudonimizado.</p>
       </article>
       <article class="comp-card">
-        <h3>Alineación normativa</h3>
-        <p>Compatible con principios de minimización de datos de <strong>LOPDP (Ecuador)</strong>, <strong>Ley 1581 (Colombia)</strong>, <strong>LFPDPPP (México)</strong>, <strong>Ley 29733 (Perú)</strong> y <strong>RGPD / LOPDGDD (España)</strong>.</p>
+        <h3>Alineación normativa internacional</h3>
+        <p>Compatible con principios de minimización de datos de <strong>LOPDP (Ecuador)</strong>, <strong>Ley 1581 (Colombia)</strong>, <strong>LFPDPPP (México)</strong>, <strong>Ley 29733 (Perú)</strong>, <strong>RGPD / LOPDGDD (España y UE)</strong> y privacidad <strong>HIPAA Safe Harbor / FERPA (EE. UU., sin almacenamiento de PHI)</strong>.</p>
       </article>
       <article class="comp-card">
         <h3>Seguridad clínica integrada</h3>

@@ -16,6 +16,7 @@ https://:branch.:project.pages.dev/*
   Content-Signal: search=yes, ai-input=yes, ai-train=yes
   Link: </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/json", </llms.txt>; rel="describedby"; type="text/markdown", <https://api.somosbivec.com/openapi.json>; rel="service-desc", <https://api.somosbivec.com/mcp>; rel="mcp-server", </.well-known/mcp/server-card.json>; rel="describedby"; type="application/mcp-server-card+json"
   Cache-Control: public, max-age=0, must-revalidate
+  CDN-Cache-Control: public, max-age=3600, stale-while-revalidate=86400
 
 /.well-known/*
   ! Cache-Control
@@ -23,9 +24,6 @@ https://:branch.:project.pages.dev/*
   Cache-Control: public, max-age=3600
 
 /.well-known/*.json
-  Content-Type: application/json; charset=utf-8
-
-/.well-known/mcp/*.json
   Content-Type: application/json; charset=utf-8
 
 /.well-known/security.txt
@@ -68,46 +66,50 @@ https://:branch.:project.pages.dev/*
   ! Cache-Control
   Cache-Control: public, max-age=86400
 
-# Canonical Link headers en los 11 PDFs estrella (transfiere señal SEO a sus guías/recursos canónicos)
+# 11 PDFs estrella declarados en sitemap-docs.xml: indexables directamente (sin Link rel="canonical" que los expulsaba de Google)
 /test-big-five-es/archivos/BF-ES_Manual_Tecnico_Completo_v1.3.pdf
-  Link: <https://somosbivec.com/test-big-five-es/recursos>; rel="canonical"
+  X-Robots-Tag: index, follow
 
 /test-big-five-es/archivos/BF-ES_Anexo1_Cuadernillo_y_Respuestas.pdf
-  Link: <https://somosbivec.com/test-big-five-es/recursos>; rel="canonical"
+  X-Robots-Tag: index, follow
 
 /test-phq-gad-es/archivos/Manual_Tecnico_PHQ9_GAD7_PHQADS_ES_v1.0.pdf
-  Link: <https://somosbivec.com/test-phq-gad-es/recursos>; rel="canonical"
+  X-Robots-Tag: index, follow
 
 /test-phq-gad-es/archivos/Anexo1_Cuadernillo_Imprimible_1Pagina_PHQ9_GAD7_ES.pdf
-  Link: <https://somosbivec.com/test-phq-gad-es/recursos>; rel="canonical"
+  X-Robots-Tag: index, follow
 
 /test-orientacion-vocacional/archivos/Manual_Tecnico_Orientacion_Vocacional_Holland_BigFive_ES_v1.0.pdf
-  Link: <https://somosbivec.com/test-orientacion-vocacional/recursos>; rel="canonical"
+  X-Robots-Tag: index, follow
 
 /test-orientacion-vocacional/archivos/Test_de_Holland_RIASEC_30_Items_BIVEC_A4.pdf
-  Link: <https://somosbivec.com/test-orientacion-vocacional/recursos>; rel="canonical"
+  X-Robots-Tag: index, follow
 
 /test-burnout-cbi/archivos/Manual_Tecnico_Burnout_CBI19_ES_v1.0.pdf
-  Link: <https://somosbivec.com/test-burnout-cbi/recursos>; rel="canonical"
+  X-Robots-Tag: index, follow
 
 /test-burnout-cbi/archivos/Cuadernillo_Burnout_CBI19_BIVEC_A4.pdf
-  Link: <https://somosbivec.com/test-burnout-cbi/recursos>; rel="canonical"
+  X-Robots-Tag: index, follow
 
 /test-burnout-cbi/archivos/Meta_Analisis_REGEMA_CBI19_Espanol_BIVEC_v1.5.pdf
-  Link: <https://somosbivec.com/test-burnout-cbi/recursos>; rel="canonical"
+  X-Robots-Tag: index, follow
 
 /nom-035/archivos/Cuadernillos_NOM035_Guias_I_II_III_BIVEC.pdf
-  Link: <https://somosbivec.com/nom-035/>; rel="canonical"
+  X-Robots-Tag: index, follow
 
 /riesgo-psicosocial-ecuador/archivos/Cuadernillo_Oficial_MDT58_Ecuador_BIVEC.pdf
-  Link: <https://somosbivec.com/riesgo-psicosocial-ecuador/recursos/>; rel="canonical"
+  X-Robots-Tag: index, follow
 
 # Panel privado, rutas API, archivos de repositorio y ruta heredada de archivos vocacionales
 /app/*
+  ! CDN-Cache-Control
   X-Robots-Tag: noindex, nofollow
+  CDN-Cache-Control: no-store
 
 /api/*
+  ! CDN-Cache-Control
   X-Robots-Tag: noindex, nofollow
+  CDN-Cache-Control: no-store
 
 /orientacion-vocacional/archivos/*
   X-Robots-Tag: noindex, nofollow
@@ -147,17 +149,17 @@ https://:branch.:project.pages.dev/*
   X-Robots-Tag: index, follow
   Access-Control-Allow-Origin: *
 
-/test-big-five-es/archivos/BF-ES_Open_Norms_Dataset.csv
+/test-big-five-es/archivos/bf_es_norm_summary.csv
   ! X-Robots-Tag
   X-Robots-Tag: index, follow
   Access-Control-Allow-Origin: *
 
-/test-orientacion-vocacional/archivos/Vocational_Career_Crosswalk_ES.csv
+/test-orientacion-vocacional/archivos/hispanic_career_crosswalk_v1.csv
   ! X-Robots-Tag
   X-Robots-Tag: index, follow
   Access-Control-Allow-Origin: *
 
-/test-burnout-cbi/archivos/REGEMA_CBI19_Datos_Maestros_v1.5.csv
+/test-burnout-cbi/archivos/BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv
   ! X-Robots-Tag
   X-Robots-Tag: index, follow
   Access-Control-Allow-Origin: *

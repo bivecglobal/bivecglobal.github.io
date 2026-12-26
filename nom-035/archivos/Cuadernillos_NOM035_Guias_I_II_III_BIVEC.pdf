@@ -1,16 +1,52 @@
-%PDF-1.4
+%PDF-1.3
 %‚„œ”
 1 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
 endobj
 2 0 obj
-<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+<<
+/Type /Pages
+/Kids [ 3 0 R 7 0 R 9 0 R 11 0 R ]
+/Count 4
+>>
 endobj
 3 0 obj
-<< /Type /Pages /Kids [5 0 R 7 0 R 9 0 R 11 0 R] /Count 4 >>
+<<
+/Type /Page
+/Parent 2 0 R
+/MediaBox [ 0 0 595 842 ]
+/Resources <<
+/Font <<
+/F1 4 0 R
+/F2 5 0 R
+>>
+>>
+/Contents 6 0 R
+>>
 endobj
 4 0 obj
-<< /Length 15250 >>
+<<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+/Encoding /WinAnsiEncoding
+>>
+endobj
+5 0 obj
+<<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+/Encoding /WinAnsiEncoding
+>>
+endobj
+6 0 obj
+<<
+/Length 15250
+>>
 stream
 0.078 0.169 0.278 rg 0 834 595 8 re f
 0.059 0.463 0.431 rg 0 831 595 3 re f
@@ -209,11 +245,24 @@ stream
 0.392 0.455 0.545 rg BT /F2 7.4 Tf 508 21 Td <50e1672e2031202f2034> Tj ET
 endstream
 endobj
-5 0 obj
-<< /Type /Page /Parent 3 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 4 0 R >>
+7 0 obj
+<<
+/Type /Page
+/Parent 2 0 R
+/MediaBox [ 0 0 595 842 ]
+/Resources <<
+/Font <<
+/F1 4 0 R
+/F2 5 0 R
+>>
+>>
+/Contents 8 0 R
+>>
 endobj
-6 0 obj
-<< /Length 26916 >>
+8 0 obj
+<<
+/Length 26916
+>>
 stream
 0.078 0.169 0.278 rg 0 834 595 8 re f
 0.059 0.463 0.431 rg 0 831 595 3 re f
@@ -693,11 +742,24 @@ stream
 0.392 0.455 0.545 rg BT /F2 7.4 Tf 508 21 Td <50e1672e2032202f2034> Tj ET
 endstream
 endobj
-7 0 obj
-<< /Type /Page /Parent 3 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 6 0 R >>
+9 0 obj
+<<
+/Type /Page
+/Parent 2 0 R
+/MediaBox [ 0 0 595 842 ]
+/Resources <<
+/Font <<
+/F1 4 0 R
+/F2 5 0 R
+>>
+>>
+/Contents 10 0 R
+>>
 endobj
-8 0 obj
-<< /Length 25714 >>
+10 0 obj
+<<
+/Length 25714
+>>
 stream
 0.078 0.169 0.278 rg 0 834 595 8 re f
 0.059 0.463 0.431 rg 0 831 595 3 re f
@@ -1175,11 +1237,24 @@ stream
 0.392 0.455 0.545 rg BT /F2 7.4 Tf 508 21 Td <50e1672e2033202f2034> Tj ET
 endstream
 endobj
-9 0 obj
-<< /Type /Page /Parent 3 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 8 0 R >>
+11 0 obj
+<<
+/Type /Page
+/Parent 2 0 R
+/MediaBox [ 0 0 595 842 ]
+/Resources <<
+/Font <<
+/F1 4 0 R
+/F2 5 0 R
+>>
+>>
+/Contents 12 0 R
+>>
 endobj
-10 0 obj
-<< /Length 14703 >>
+12 0 obj
+<<
+/Length 14703
+>>
 stream
 0.078 0.169 0.278 rg 0 834 595 8 re f
 0.059 0.463 0.431 rg 0 831 595 3 re f
@@ -1455,29 +1530,36 @@ stream
 0.392 0.455 0.545 rg BT /F2 7.4 Tf 508 21 Td <50e1672e2034202f2034> Tj ET
 endstream
 endobj
-11 0 obj
-<< /Type /Page /Parent 3 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 10 0 R >>
-endobj
-12 0 obj
-<< /Type /Catalog /Pages 3 0 R >>
+13 0 obj
+<<
+/Title (Cuadernillos Oficiales NOM\055035\055STPS\0552018 \050Gu\355as I\054 II y III\051 \204 BIVEC Open Lab)
+/Author (BIVEC Open Lab \267 Jaime Alexander Imbaquingo Castro)
+/Subject (Cuestionarios oficiales textuales NOM\055035\055STPS\0552018 \050DOF M\351xico\051\072 Gu\355a I \050ATS 20 \355tems\051\054 Gu\355a II \05046 \355tems\051 y Gu\355a III \05072 \355tems\051 listos para imprimir en A4\056)
+/Keywords (NOM\055035\054 STPS\054 Gu\355a I\054 Gu\355a II\054 Gu\355a III\054 riesgo psicosocial M\351xico\054 PDF imprimible\054 BIVEC Open Lab)
+>>
 endobj
 xref
-0 13
+0 14
 0000000000 65535 f 
 0000000015 00000 n 
-0000000112 00000 n 
-0000000214 00000 n 
-0000000290 00000 n 
-0000015593 00000 n 
-0000015729 00000 n 
-0000042698 00000 n 
-0000042834 00000 n 
-0000068601 00000 n 
-0000068737 00000 n 
-0000083494 00000 n 
-0000083632 00000 n 
+0000000064 00000 n 
+0000000142 00000 n 
+0000000280 00000 n 
+0000000377 00000 n 
+0000000479 00000 n 
+0000015782 00000 n 
+0000015920 00000 n 
+0000042889 00000 n 
+0000043028 00000 n 
+0000068796 00000 n 
+0000068936 00000 n 
+0000083693 00000 n 
 trailer
-<< /Size 13 /Root 12 0 R >>
+<<
+/Size 14
+/Root 1 0 R
+/Info 13 0 R
+>>
 startxref
-83682
+84270
 %%EOF

@@ -4,7 +4,7 @@
  * Zero external dependencies; verified to < 1e-12 against NumPy / SciPy / scikit-learn.
  */
 
-import { createMulberry32, SEEDS } from './prng.js';
+import { createMulberry32, SEEDS } from './prng.js?v=4';
 
 export function quantileType7(sorted, q) {
   const n = sorted.length;

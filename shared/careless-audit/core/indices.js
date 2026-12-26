@@ -6,7 +6,7 @@
  *  - Response Time: 2-component Log-Normal EM Mixture with BIC + Ashman separation unimodal gate
  */
 
-import { createMulberry32, shuffleInPlace, SEEDS } from './prng.js';
+import { createMulberry32, shuffleInPlace, SEEDS } from './prng.js?v=4';
 import {
   quantileType7,
   robustMad,
@@ -18,7 +18,7 @@ import {
   jacobiEigenSymmetric,
   chi2Survival,
   benjaminiHochberg
-} from './linalg.js';
+} from './linalg.js?v=4';
 
 // ============================================================================
 // 1.1 LONGSTRING + EXACT EMPIRICAL-MARGINAL DP CALIBRATION (ERS/ARS/MRS SAFE)

@@ -8,7 +8,7 @@
  *  Stage 4: Literal ES / EN / PT pasted LLM chat-wrapper markers ONLY (never perplexity/burstiness!)
  */
 
-import { SEEDS } from './prng.js';
+import { SEEDS } from './prng.js?v=4';
 
 const CJK_OR_THAI_RE = /\p{Script=Han}|\p{Script=Hiragana}|\p{Script=Katakana}|\p{Script=Thai}/u;
 const INVISIBLE_SPOOF_RE = /[\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF\u00AD]/g;

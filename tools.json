@@ -1,12 +1,14 @@
 {
-  "version": "1.9.0",
-  "updated": "2026-12-25",
+  "version": "2.0.5",
+  "updated": "2026-12-26",
   "organization": "BIVEC Open Lab",
   "base_url": "https://somosbivec.com",
   "privacy_architecture": "0 PII: 100% local browser execution (zero upload to server)",
   "license": "MIT",
   "languages": [
-    "es"
+    "es",
+    "en",
+    "pt"
   ],
   "jurisdictions_supported": 22,
   "mcp_endpoint": "https://api.somosbivec.com/mcp",

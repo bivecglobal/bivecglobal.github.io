@@ -96,7 +96,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261226v201" />
-  <script src="/shared/bivec-chrome.js?v=20261226v201" defer></script>
+  <script src="/shared/bivec-chrome.js?v=20261226v205" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -156,6 +156,13 @@
     }
   </style>
   <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="es_US" />
+  <meta property="og:locale:alternate" content="es_MX" />
+  <meta property="og:locale:alternate" content="es_CO" />
+  <meta property="og:locale:alternate" content="es_EC" />
+  <meta property="og:locale:alternate" content="es_PE" />
+  <meta property="og:locale:alternate" content="es_AR" />
+  <meta property="og:locale:alternate" content="es_CL" />
 </head>
 <body>
 <a class="bvc-skip-link" href="#main-content">Saltar al contenido principal</a>
@@ -175,7 +182,8 @@
           <a class="bvc-dd-a" href="/phq-gad/"><strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong><span>Tamizaje clínico · 16 preguntas · baremos</span></a>
           <a class="bvc-dd-a" href="/orientacion-vocacional/"><strong>Orientación Vocacional (Holland)</strong><span>30 actividades · carreras y salarios</span></a>
           <a class="bvc-dd-a" href="/burnout-laboral/"><strong>Burnout Laboral (CBI-19)</strong><span>Desgaste personal, laboral y con clientes</span></a>
-            <a class="bvc-dd-a" href="/nom-035/"><strong>NOM-035 México (STPS)</strong><span>Guías I, II y III · Ecuación 1 · Word 7.7</span></a>
+            <a class="bvc-dd-a" href="/escala-rosenberg/"><strong>Autoestima de Rosenberg (RSES-10)</strong><span>10 ítems · baremos España y SPSS</span></a>
+          <a class="bvc-dd-a" href="/nom-035/"><strong>NOM-035 México (STPS)</strong><span>Guías I, II y III · Ecuación 1 · Word 7.7</span></a>
             <a class="bvc-dd-a" href="/riesgo-psicosocial-ecuador/"><strong>Riesgo Psicosocial Ecuador (MDT-58)</strong><span>Vigente 2026 (D.E. 255 / SUT) · Word y Plan</span></a>
         </div>
       </div>
@@ -183,6 +191,7 @@
       <div class="bvc-nav-item" data-dd="herramientas">
         <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTools">Calculadoras <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
         <div id="bvcDdTools" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Calculadoras estadísticas APA 7">
+          <a class="bvc-dd-a" href="/herramientas/limpiar-encuestas-excel/"><strong>Limpiar encuestas Excel (1–5)</strong><span>Pasa Google Forms Likert a números y detecta azar</span></a>
           <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega (ω)</strong><span>Fiabilidad Likert + tabla Word APA 7</span></a>
           <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken (juicio de expertos)</strong><span>Validez de contenido con IC 95 %</span></a>
           <a class="bvc-dd-a" href="/herramientas/correlacion-spearman-apa7/"><strong>Correlación Spearman y Pearson</strong><span>Tabla APA 7 lista para tesis</span></a>
@@ -384,10 +393,10 @@
       </div>
     </section>
 
-    <section class="tool-group" data-gcat="inicio">
+    <section id="sst" class="tool-group" data-gcat="inicio">
       <div class="tool-group-hd">
-        <h2>5. Calculadoras normativas de salud ocupacional (México y Ecuador)</h2>
-        <span>2 módulos especializados · Sin registro</span>
+        <h2>5. Calculadoras y generadores normativos SST (México, Ecuador, Colombia y Perú)</h2>
+        <span>4 módulos especializados · Sin registro · 100 % local</span>
       </div>
       <div class="tools-grid">
         <a class="tool-card" data-cat="inicio" data-keywords="nom 035 nom-035 stps ecuacion 1 muestra mexico pec entrevistas" href="/nom-035/calculadora-muestra/">
@@ -397,6 +406,14 @@
         <a class="tool-card" data-cat="inicio" data-keywords="ecuador sut indicadores cobertura ejecucion mdt 58 riesgo psicosocial 2026" href="/riesgo-psicosocial-ecuador/registro-sut-indicadores/">
           <div><div class="tool-top"><span class="tool-tag">Ecuador · SUT 2026</span></div><h3>Calculadora de Indicadores SUT (% Ejecución y Cobertura)</h3><p>Verifica tus indicadores anuales del AM MDT-2024-196 y plazos de carga en sut.trabajo.gob.ec.</p></div>
           <span class="tool-cta">Calcular indicadores SUT →</span>
+        </a>
+        <a class="tool-card" data-cat="inicio" data-keywords="colombia resolucion 2764 2022 bateria riesgo psicosocial forma a b baremos 0 100 pve word sst" href="/riesgo-psicosocial-colombia/">
+          <div><div class="tool-top"><span class="tool-tag">Colombia · Res. 2764</span></div><h3>Transformador 0–100 (Forma A/B) y Borrador PVE</h3><p>Convierte puntajes brutos al baremo oficial 0–100, verifica periodicidad anual/bienal y genera borrador PVE en Word para Psicólogos SST.</p></div>
+          <span class="tool-cta">Abrir herramienta CO →</span>
+        </a>
+        <a class="tool-card" data-cat="inicio" data-keywords="peru sunafil ley 29783 rm 050 2013 tr matriz iperc psicosocial plan csst word" href="/riesgo-psicosocial-peru/">
+          <div><div class="tool-top"><span class="tool-tag">Perú · SUNAFIL</span></div><h3>Generador Matriz IPERC Psicosocial y Plan CSST</h3><p>Calcula niveles de riesgo bajo R.M. 050-2013-TR (Ley N.° 29783) y descarga tu Matriz IPERC + Plan Anual CSST editable en Word (.docx).</p></div>
+          <span class="tool-cta">Abrir generador PE →</span>
         </a>
       </div>
     </section>

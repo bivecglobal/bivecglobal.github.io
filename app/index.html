@@ -1893,7 +1893,7 @@ function renderMain() {
   if (currentView === "catalogo") {
     el.innerHTML = `
       <div class="page-head">
-        <div><h1>Catálogo de instrumentos</h1><p>7 instrumentos abiertos listos para aplicar en <strong>${esc(ws.name)}</strong>.</p></div>
+        <div><h1>Catálogo de instrumentos</h1><p>6 instrumentos con enlaces 1 a 1 o grupales listos para aplicar en <strong>${esc(ws.name)}</strong>.</p></div>
       </div>
       <div class="cat-grid">
         <div class="cat-card">
@@ -1980,19 +1980,6 @@ function renderMain() {
             <a class="btn btn-ghost btn-sm" style="min-height:40px;" href="/riesgo-psicosocial-ecuador/" target="_blank" rel="noopener noreferrer">Guía ↗</a>
           </div>
         </div>
-        <div class="cat-card acc-slate">
-          <div>
-            <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.45rem;">
-              <span class="tag ok"><span class="dot"></span>Uso libre inmediato</span>
-              <span class="tag">Autoestima · 10 ítems</span>
-            </div>
-            <h3>Escala de Autoestima de Rosenberg (RSES-10)</h3>
-            <p>10 ítems en español con baremos poblacionales, puntuación instantánea 10–40, párrafo APA 7, Word (.docx) y sintaxis SPSS.</p>
-          </div>
-          <div class="btn-row">
-            <a class="btn btn-sm" style="min-height:40px;" href="/escala-rosenberg/" target="_blank" rel="noopener noreferrer">Abrir escala gratis ↗</a>
-          </div>
-        </div>
         <div class="cat-card acc-teal">
           <div>
             <div style="display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.45rem;">
@@ -2007,6 +1994,13 @@ function renderMain() {
             <button class="btn btn-ghost btn-sm" style="min-height:40px;" onclick="openNewEvalModal('group','battery')">Para grupo</button>
           </div>
         </div>
+      </div>
+      <div style="margin-top:1.1rem;padding:0.9rem 1.15rem;background:#F8FAFC;border:1px solid var(--line);border-radius:12px;font-size:0.84rem;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.65rem;">
+        <span><strong style="color:var(--ink);">¿Buscas escalas rápidas o utilidades 100 % locales (sin enlace grupal)?</strong></span>
+        <span style="display:flex;flex-wrap:wrap;gap:0.9rem;">
+          <a href="/escala-rosenberg/" target="_blank" rel="noopener noreferrer" style="color:var(--brand);font-weight:600;text-decoration:underline;">Autoestima Rosenberg (RSES-10) ↗</a>
+          <a href="/herramientas/" target="_blank" rel="noopener noreferrer" style="color:var(--brand);font-weight:600;text-decoration:underline;">26 calculadoras APA 7 y SST ↗</a>
+        </span>
       </div>`;
     return;
   }
