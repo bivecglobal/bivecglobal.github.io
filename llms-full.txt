@@ -185,7 +185,7 @@ Kroenke, K., Wu, J., Yu, Z., Bair, M. J., Kean, J., Stump, T., & Monahan, P. O. 
   - Manual Técnico BIVEC-MT-04 PDF: https://somosbivec.com/test-burnout-cbi/archivos/Manual_Tecnico_Burnout_CBI19_ES_v1.0.pdf
   - API & MCP: `POST https://api.somosbivec.com/v1/score` (`instrument: "cbi19"`) y herramienta MCP `score_cbi_19` + blueprints `n8n` y `Make.com`.
 
-## 10. Suite Ampliada de 25 Calculadoras APA 7 Gratuitas (100 % en navegador, Word .docx en 1 clic)
+## 10. Suite Ampliada de 26 Herramientas y Calculadoras APA 7 Gratuitas (100 % en navegador, Word .docx en 1 clic)
 - Motor verificado `shared/bivec-stats-core.js` (24/24 pruebas SciPy + soporte coma decimal hispana y guardia `pe = 1` en Kappa):
   - `/herramientas/correlacion-spearman-apa7/` · `/herramientas/chi-cuadrado-apa7/` · `/herramientas/u-de-mann-whitney-apa7/`
   - `/herramientas/calculadora-kr20/` · `/herramientas/ave-fiabilidad-compuesta/` · `/herramientas/indice-de-lawshe-cvr/`
@@ -210,3 +210,9 @@ Kroenke, K., Wu, J., Yu, Z., Bair, M. J., Kean, J., Stump, T., & Monahan, P. O. 
 - Peru SUNAFIL Ley 29783 IPERC Suite: https://somosbivec.com/riesgo-psicosocial-peru/
 - 8 New Standalone APA 7 Calculators: /herramientas/t-de-student-apa7/, /herramientas/prueba-wilcoxon-apa7/, /herramientas/kruskal-wallis-apa7/, /herramientas/kmo-bartlett-online/, /herramientas/anova-un-factor-apa7/, /herramientas/regresion-lineal-simple-apa7/, /herramientas/potencia-estadistica-gpower/, /herramientas/tabla-descriptivos-correlaciones-apa7/
 - 3 New MCP Tools (total 14): score_nom035_mx, score_mdt58_ec, calc_psychometric_stats_es
+
+## v20.1 Expansion (2026-12-26) — Survey Data Cleaner & Likert-to-Numeric Engine (CarelessAudit v1.0.0)
+- Spanish canonical URL: https://somosbivec.com/herramientas/limpiar-encuestas-excel/
+- English canonical URL: https://somosbivec.com/en/survey-data-cleaner/
+- Portuguese canonical URL: https://somosbivec.com/pt/limpeza-dados-questionario/
+- Capabilities: 100% browser-local (0-PII, connect-src 'none') Excel (.xlsx) and CSV cleaner for Google Forms, Qualtrics, Microsoft Forms, REDCap, KoBo, and LimeSurvey. Converts Likert text scales (4–7 pts) to native numbers, harmonizes sibling item ranges, reverses negative items, anonymizes email PII by default, screens careless/insufficient-effort responding (LongString, IRV, Laz.R, RPR, PsychSyn/PsychAnt, robust Mahalanobis D²; Ward & Meade, 2023), computes 95% Bootstrap CIs, and exports SPSS-safe CSV, 5-sheet Excel, APA 7 / ABNT Word (.docx) sensitivity table, R script, and SHA-256 manifest.

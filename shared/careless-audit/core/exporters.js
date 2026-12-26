@@ -337,12 +337,14 @@ export async function exportAuditedXlsx(parsedDataset, auditResult, options = {}
     const sObj = auditResult.sensitivity[tName];
     for (const sc of sObj.scales) {
       const bci = sc.bootstrapCI || null;
+      const aCi = bci ? (bci.alphaCleanCI || bci.alphaClean) : null;
+      const oCi = bci ? (bci.omegaCleanCI || bci.omegaClean) : null;
       sensRows.push([
         tName, sc.name, sObj.nRaw, sObj.nClean, fmtNum(sObj.excludedPct, 2),
         fmtNum(sc.alphaRaw, 4), fmtNum(sc.alphaClean, 4), fmtNum(sc.deltaAlpha, 4),
-        bci ? fmtNum(bci.alphaClean?.[0], 4) : '', bci ? fmtNum(bci.alphaClean?.[1], 4) : '',
+        aCi ? fmtNum(aCi[0], 4) : '', aCi ? fmtNum(aCi[1], 4) : '',
         fmtNum(sc.omegaRaw, 4), fmtNum(sc.omegaClean, 4), fmtNum(sc.deltaOmega, 4),
-        bci ? fmtNum(bci.omegaClean?.[0], 4) : '', bci ? fmtNum(bci.omegaClean?.[1], 4) : '',
+        oCi ? fmtNum(oCi[0], 4) : '', oCi ? fmtNum(oCi[1], 4) : '',
         fmtNum(sc.meanRaw, 4), fmtNum(sc.meanClean, 4), fmtNum(sc.sdRaw, 4), fmtNum(sc.sdClean, 4),
         fmtNum(sc.cohenDShift, 4),
         fmtNum(sObj.correlations?.meanAbsDeltaR, 4),

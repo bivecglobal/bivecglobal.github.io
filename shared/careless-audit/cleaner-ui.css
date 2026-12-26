@@ -33,10 +33,10 @@ body, .ca-main { font-family:var(--ca-font); color:var(--ca-ink); -webkit-font-s
 .ca-drop-icon { width:44px; height:44px; margin:0 auto 0.65rem; border-radius:12px; background:#fff; border:1px solid var(--ca-line); display:flex; align-items:center; justify-content:center; color:var(--ca-brand); }
 .ca-drop h2 { font-size:1.12rem; font-weight:700; margin:0 0 0.35rem; color:var(--ca-ink); }
 .ca-drop-sub { font-size:0.86rem; color:var(--ca-muted); margin:0 0 0.9rem; }
-.ca-drop-cta { display:inline-flex; align-items:center; justify-content:center; gap:0.45rem; min-height:44px; padding:0 1.25rem; border-radius:10px; background:var(--ca-brand); color:#fff; font-weight:650; font-size:0.9rem; border:none; cursor:pointer; }
+.ca-drop-cta { display:inline-flex; align-items:center; justify-content:center; gap:0.45rem; min-height:44px; padding:0 1.25rem; border-radius:10px; background:var(--ca-brand); color:#fff; font-weight:600; font-size:0.9rem; border:none; cursor:pointer; }
 .ca-drop-cta:hover { background:var(--ca-brand-h); }
 .ca-drop-formats { font-size:0.78rem; color:var(--ca-muted); margin:0.75rem 0 0.9rem; }
-.ca-lock { display:inline-flex; align-items:center; justify-content:center; gap:0.4rem; flex-wrap:wrap; padding:0.42rem 0.85rem; border-radius:999px; background:var(--ca-ok-soft); border:1px solid var(--ca-ok-bd); color:var(--ca-ok); font-size:0.78rem; font-weight:650; line-height:1.35; }
+.ca-lock { display:inline-flex; align-items:center; justify-content:center; gap:0.4rem; flex-wrap:wrap; padding:0.42rem 0.85rem; border-radius:999px; background:var(--ca-ok-soft); border:1px solid var(--ca-ok-bd); color:var(--ca-ok); font-size:0.78rem; font-weight:600; line-height:1.35; }
 .ca-demo-bar { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:0.65rem; margin:0.95rem 0 0; font-size:0.85rem; color:var(--ca-muted); }
 
 /* Mobile PC-Bridge Card (WhatsApp self-send + demo) */
@@ -46,7 +46,7 @@ body, .ca-main { font-family:var(--ca-font); color:var(--ca-ink); -webkit-font-s
 .ca-mob-acts { display:flex; flex-direction:column; gap:0.5rem; }
 
 /* Buttons */
-.ca-btn { display:inline-flex; align-items:center; justify-content:center; gap:0.4rem; min-height:44px; padding:0.55rem 1.05rem; border-radius:10px; background:var(--ca-brand); color:#fff; border:1px solid var(--ca-brand); font:inherit; font-size:0.88rem; font-weight:650; cursor:pointer; text-decoration:none; transition:background 0.14s, border-color 0.14s; }
+.ca-btn { display:inline-flex; align-items:center; justify-content:center; gap:0.4rem; min-height:44px; padding:0.55rem 1.05rem; border-radius:10px; background:var(--ca-brand); color:#fff; border:1px solid var(--ca-brand); font:inherit; font-size:0.88rem; font-weight:600; cursor:pointer; text-decoration:none; transition:background 0.14s, border-color 0.14s; }
 .ca-btn:hover { background:var(--ca-brand-h); }
 .ca-btn:disabled { opacity:0.55; cursor:not-allowed; }
 .ca-btn-soft { background:#fff; color:var(--ca-brand); border:1px solid var(--ca-line-strong); }
@@ -76,7 +76,7 @@ body, .ca-main { font-family:var(--ca-font); color:var(--ca-ink); -webkit-font-s
 /* Custom Scale Ranker (touch-friendly 44x44 buttons, no fragile drag-only!) */
 .ca-rank-list { display:flex; flex-direction:column; gap:0.45rem; margin:0.8rem 0; }
 .ca-rank-item { display:flex; align-items:center; justify-content:space-between; gap:0.6rem; padding:0.5rem 0.7rem; background:var(--ca-subtle); border:1px solid var(--ca-line); border-radius:10px; }
-.ca-rank-num { width:30px; height:30px; border-radius:8px; background:var(--ca-brand); color:#fff; font-weight:750; font-size:0.86rem; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; font-variant-numeric:tabular-nums; }
+.ca-rank-num { width:30px; height:30px; border-radius:8px; background:var(--ca-brand); color:#fff; font-weight:700; font-size:0.86rem; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; font-variant-numeric:tabular-nums; }
 .ca-rank-lbl { flex:1; font-size:0.89rem; font-weight:600; color:var(--ca-ink); }
 .ca-rank-btns { display:inline-flex; gap:0.3rem; }
 .ca-rank-btn { width:40px; height:40px; border-radius:8px; border:1px solid var(--ca-line-strong); background:#fff; color:var(--ca-ink); font-size:1rem; font-weight:700; cursor:pointer; }
@@ -85,7 +85,7 @@ body, .ca-main { font-family:var(--ca-font); color:var(--ca-ink); -webkit-font-s
 /* KPI Strip */
 .ca-kpis { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:0.75rem; margin-bottom:1rem; }
 .ca-kpi { background:#fff; border:1px solid var(--ca-line); border-radius:14px; padding:0.95rem 1rem; font-variant-numeric:tabular-nums; }
-.ca-kpi-val { font-size:1.55rem; font-weight:750; letter-spacing:-0.025em; line-height:1.15; color:var(--ca-ink); }
+.ca-kpi-val { font-size:1.55rem; font-weight:700; letter-spacing:-0.025em; line-height:1.15; color:var(--ca-ink); }
 .ca-kpi-val.is-ok { color:var(--ca-ok); }
 .ca-kpi-val.is-warn { color:var(--ca-warn); }
 .ca-kpi-lbl { font-size:0.78rem; color:var(--ca-muted); margin-top:0.25rem; font-weight:600; }
@@ -93,13 +93,15 @@ body, .ca-main { font-family:var(--ca-font); color:var(--ca-ink); -webkit-font-s
 
 /* Tier Pills */
 .ca-tiers { display:flex; flex-wrap:wrap; gap:0.45rem; margin-bottom:0.4rem; }
-.ca-tier { flex:1 1 150px; min-height:44px; padding:0.45rem 0.85rem; border-radius:10px; border:1px solid var(--ca-line-strong); background:#fff; color:var(--ca-ink); font:inherit; font-size:0.85rem; font-weight:650; cursor:pointer; text-align:center; }
+.ca-tier { flex:1 1 150px; min-height:44px; padding:0.45rem 0.85rem; border-radius:10px; border:1px solid var(--ca-line-strong); background:#fff; color:var(--ca-ink); font:inherit; font-size:0.85rem; font-weight:600; cursor:pointer; text-align:center; }
 .ca-tier.is-on { background:var(--ca-brand); color:#fff; border-color:var(--ca-brand); }
 .ca-tier-note { font-size:0.82rem; color:var(--ca-muted); margin:0 0 1rem; }
 
 /* Download Action Bar */
 .ca-dl-box { background:var(--ca-brand-soft); border:1px solid #CBD5E1; border-radius:14px; padding:1.15rem 1.25rem; margin-bottom:1rem; }
 .ca-dl-row { display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center; }
+.ca-dl-guide { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:0.55rem; margin:0.7rem 0 0; padding:0.65rem 0.75rem; background:#fff; border:1px solid var(--ca-line); border-radius:10px; font-size:0.77rem; color:var(--ca-muted); line-height:1.45; }
+.ca-dl-guide strong { display:block; color:var(--ca-ink); font-size:0.79rem; margin-bottom:0.1rem; }
 .ca-dl-opts { display:flex; flex-wrap:wrap; gap:0.85rem; margin-top:0.75rem; font-size:0.8rem; color:var(--ca-ink); }
 .ca-dl-opts label { display:inline-flex; align-items:center; gap:0.35rem; cursor:pointer; }
 
@@ -121,7 +123,7 @@ body, .ca-main { font-family:var(--ca-font); color:var(--ca-ink); -webkit-font-s
 
 /* APA / ABNT Tabs */
 .ca-tabs { display:flex; flex-wrap:wrap; gap:0.35rem; margin-bottom:0.6rem; }
-.ca-tab { min-height:36px; padding:0.3rem 0.78rem; border-radius:8px; border:1px solid var(--ca-line); background:var(--ca-subtle); color:var(--ca-muted); font:inherit; font-size:0.8rem; font-weight:650; cursor:pointer; }
+.ca-tab { min-height:36px; padding:0.3rem 0.78rem; border-radius:8px; border:1px solid var(--ca-line); background:var(--ca-subtle); color:var(--ca-muted); font:inherit; font-size:0.8rem; font-weight:600; cursor:pointer; }
 .ca-tab.is-on { background:var(--ca-brand); color:#fff; border-color:var(--ca-brand); }
 .ca-prose-box { background:var(--ca-subtle); border:1px solid var(--ca-line); border-radius:10px; padding:0.9rem 1rem; font-size:0.85rem; line-height:1.62; color:var(--ca-ink); white-space:pre-wrap; word-break:break-word; }
 
@@ -136,17 +138,17 @@ body, .ca-main { font-family:var(--ca-font); color:var(--ca-ink); -webkit-font-s
 
 /* Below-the-fold Static SEO/GEO Editorial Sections */
 .ca-seo { margin-top:2.8rem; padding-top:2rem; border-top:1px solid var(--ca-line); }
-.ca-seo h2 { font-size:1.28rem; font-weight:750; letter-spacing:-0.02em; margin:1.8rem 0 0.65rem; color:var(--ca-ink); }
+.ca-seo h2 { font-size:1.28rem; font-weight:700; letter-spacing:-0.02em; margin:1.8rem 0 0.65rem; color:var(--ca-ink); }
 .ca-seo h2:first-child { margin-top:0; }
 .ca-seo h3 { font-size:0.98rem; font-weight:700; margin:1.15rem 0 0.4rem; color:var(--ca-brand); }
 .ca-seo p, .ca-seo li { font-size:0.91rem; color:var(--ca-muted); line-height:1.65; }
 .ca-seo ul { padding-left:1.25rem; margin:0.45rem 0 0.9rem; }
-.ca-capsule { background:var(--ca-subtle); border:1px solid var(--ca-line); border-left:4px solid var(--ca-brand); border-radius:12px; padding:1.05rem 1.2rem; margin:0 0 1.2rem; color:var(--ca-ink); font-size:0.92rem; line-height:1.65; }
+.ca-capsule { background:var(--ca-subtle); border:1px solid var(--ca-line); border-left:3px solid var(--ca-ok); border-radius:12px; padding:1.05rem 1.2rem; margin:0 0 1.2rem; color:var(--ca-ink); font-size:0.92rem; line-height:1.65; }
 .ca-use-grid { display:grid; grid-template-columns:1fr 1fr; gap:0.9rem; margin:0.85rem 0 1.25rem; }
 .ca-use-card { background:#fff; border:1px solid var(--ca-line); border-radius:12px; padding:1rem 1.1rem; }
 .ca-use-card h3 { margin-top:0; }
 .ca-faq details { border:1px solid var(--ca-line); border-radius:11px; background:#fff; margin-bottom:0.55rem; }
-.ca-faq summary { padding:0.82rem 1rem; font-weight:650; font-size:0.9rem; color:var(--ca-ink); cursor:pointer; }
+.ca-faq summary { padding:0.82rem 1rem; font-weight:600; font-size:0.9rem; color:var(--ca-ink); cursor:pointer; }
 .ca-faq details p { padding:0 1rem 0.9rem; margin:0; font-size:0.88rem; color:var(--ca-muted); }
 .ca-bridge { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:0.85rem; margin-top:1rem; }
 .ca-bridge a { display:block; padding:0.95rem 1rem; border:1px solid var(--ca-line); border-radius:12px; background:#fff; text-decoration:none; }
@@ -161,6 +163,7 @@ body, .ca-main { font-family:var(--ca-font); color:var(--ca-ink); -webkit-font-s
 @media (max-width:760px) {
   .ca-main { padding:1.45rem 0.95rem 3.25rem; }
   .ca-kpis { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+  .ca-dl-guide { grid-template-columns:1fr; }
   .ca-bar-row { grid-template-columns:1fr 48px; }
   .ca-bar-track { grid-column:1 / -1; }
   .ca-use-grid, .ca-bridge { grid-template-columns:1fr; }

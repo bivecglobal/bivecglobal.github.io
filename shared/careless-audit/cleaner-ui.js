@@ -247,6 +247,7 @@ const I18N = {
     optShorten: 'Encurtar cabeçalhos longos (Q1, Q2...) e guardar perguntas completas no Livro de códigos',
     optRevAppend: 'Adicionar colunas invertidas (_rev) e médias por dimensão',
     optRecodeOnly: 'Apenas converter texto em números (manter todas as linhas sem excluir)',
+    optExcludePii: 'Anonimizar: excluir colunas de e-mail ao exportar (recomendado)',
     unrevTitle: 'Possíveis questões negativas sem inversão',
     unrevSub: 'Estas perguntas variam em direção oposta ao restante da escala. Se forem redigidas negativamente, invertê-las corrigirá o Alfa/Ômega.',
     unrevBtn: 'Inverter estas questões e recalcular',
@@ -262,15 +263,17 @@ const I18N = {
     attrWarnTitle: 'Aviso de equilíbrio entre grupos:',
     attrWarnSub: 'Um grupo perdeu proporcionalmente mais respostas que outro. Reporte os resultados com e sem exclusões no TCC ou artigo.',
     breakdownTitle: 'Quais sinais encontramos?',
+    breakdownHint: 'Contagem de alertas individuais na amostra. No modo Recomendado, uma linha só vai para revisão se acumular 2 ou mais sinais independentes (ou repetir sempre a mesma opção).',
     breakdownEmpty: 'Nenhum alerta encontrado com o critério atual.',
     inspectorTitle: 'Revisão linha por linha (decisão humana)',
     filterFlagged: 'Para revisar',
     filterAll: 'Todas',
     thRow: 'Linha Excel', thStatus: 'Status', thReasons: 'Motivos (linguagem clara)', thSample: 'Primeiras respostas', thAction: 'Decisão',
     stValid: 'Válida', stReview: 'Revisar',
-    btnKeep: 'Manter', btnExclude: 'Excluir',
+    btnKeep: 'Incluir como válida', btnExclude: 'Excluir',
     sensTitle: 'Comparativo Antes vs. Depois da limpeza',
     thScale: 'Escala', thN: 'N', thMean: 'Média (DP)', thAlpha: 'Alfa (α)', thOmega: 'Ômega (ω)', thImpact: 'Impacto',
+    apaTableNote: 'Nota. Estatísticas descritivas e consistência interna antes e depois da triagem convergente multi-indicador (Ward & Meade, 2023).',
     bootBtn: 'Calcular IC 95 % via Bootstrap (1 000 reamostras)',
     bootRunning: 'Calculando 1 000 reamostras...',
     proseTitle: 'Texto pronto para a Metodologia do TCC ou artigo',
@@ -382,6 +385,7 @@ const I18N = {
     optShorten: 'Shorten long headers (Q1, Q2...) and keep full questions in Codebook',
     optRevAppend: 'Append reverse-coded columns (_rev) and subscale mean scores',
     optRecodeOnly: 'Convert text to numbers only (keep all rows without exclusions)',
+    optExcludePii: 'Anonymize: exclude email columns on export (recommended)',
     unrevTitle: 'Possible un-reversed negative items detected',
     unrevSub: 'These items correlate negatively with the rest of your scale. If they are reverse-worded, flipping them fixes alpha/omega and prevents false flags.',
     unrevBtn: 'Reverse these items and recalculate',
@@ -397,15 +401,17 @@ const I18N = {
     attrWarnTitle: 'Subgroup balance warning:',
     attrWarnSub: 'One subgroup lost disproportionately more responses. Report both raw and screened results transparently.',
     breakdownTitle: 'What signals were found?',
+    breakdownHint: 'Individual alert counts across the sample. Under Recommended mode, a row is only flagged for review when 2+ independent signals converge (or answers are completely flat).',
     breakdownEmpty: 'No anomalies flagged under the selected tier.',
     inspectorTitle: 'Row-by-row review (human-in-the-loop)',
     filterFlagged: 'Flagged',
     filterAll: 'All rows',
     thRow: 'Excel Row', thStatus: 'Status', thReasons: 'Plain-language reasons', thSample: 'First answers', thAction: 'Decision',
     stValid: 'Valid', stReview: 'Review',
-    btnKeep: 'Keep', btnExclude: 'Exclude',
+    btnKeep: 'Include as valid', btnExclude: 'Exclude',
     sensTitle: 'Before vs. After Sensitivity Table',
     thScale: 'Scale', thN: 'N', thMean: 'Mean (SD)', thAlpha: 'Alpha (α)', thOmega: 'Omega (ω)', thImpact: 'Impact',
+    apaTableNote: 'Note. Descriptive statistics and internal consistency before and after convergent multi-indicator screening (Ward & Meade, 2023).',
     bootBtn: 'Compute 95% Bootstrap CIs (1,000 resamples)',
     bootRunning: 'Running 1,000 resamples...',
     proseTitle: 'Ready-to-paste Methods Paragraph',
@@ -1072,7 +1078,11 @@ export function mountCarelessCleaner(rootEl) {
           <button type="button" class="ca-btn ca-btn-soft" id="caDlWordBtn">${escHtml(t.dlWord)}</button>
           <button type="button" class="ca-btn ca-btn-soft" id="caQuickCopyBtn">${escHtml(t.dlApa)}</button>
         </div>
-        <p style="font-size:0.79rem;color:var(--ca-muted);margin:0.55rem 0 0;">${escHtml(t.dlXlsxHint)}</p>
+        <div class="ca-dl-guide">
+          <div><strong>${locale === 'en' ? 'Clean Excel (.xlsx)' : (locale === 'pt' ? 'Excel limpo (.xlsx)' : 'Excel limpio (.xlsx)')}</strong>${locale === 'en' ? '5 tabs: numeric data, flagged original, Before vs. After, Codebook & Metadata.' : (locale === 'pt' ? '5 abas: base numérica, original marcado, Antes vs. Depois, Livro de códigos e Metadados.' : '5 hojas: base numérica, original marcado, Antes vs. Después, Libro de códigos y Metadatos.')}</div>
+          <div><strong>${locale === 'en' ? 'CSV SPSS / Jamovi' : 'CSV SPSS / Jamovi'}</strong>${locale === 'en' ? 'Clean numeric table only, with SPSS-safe variable names ready to import.' : (locale === 'pt' ? 'Apenas a tabela numérica pronta para importar direto no SPSS, Jamovi ou R.' : 'Solo la tabla numérica limpia, con nombres cortos lista para importar directo.')}</div>
+          <div><strong>${locale === 'en' ? 'Word APA 7 (.docx)' : (locale === 'pt' ? 'Word ABNT / APA 7 (.docx)' : 'Word APA 7 (.docx)')}</strong>${locale === 'en' ? 'Editable Table 1 + Methods paragraph justifying screened cases.' : (locale === 'pt' ? 'Tabela 1 editável + texto pronto para justificar a limpeza na Metodologia.' : 'Tabla 1 editable + párrafo listo para justificar la limpieza en tu tesis.')}</div>
+        </div>
         <div class="ca-dl-opts">
           <label><input type="checkbox" id="caOptShorten" ${state.shortenHeaders ? 'checked' : ''} /> ${escHtml(t.optShorten)}</label>
           <label><input type="checkbox" id="caOptRev" ${state.revAppend ? 'checked' : ''} /> ${escHtml(t.optRevAppend)}</label>
@@ -1143,8 +1153,10 @@ export function mountCarelessCleaner(rootEl) {
           <tbody>
             ${sens.scales.map(sc => {
               const name = sc.name === 'Full_Scale' ? (locale === 'en' ? 'Full scale' : (locale === 'pt' ? 'Escala geral' : 'Escala general')) : sc.name;
-              const ciAl = sc.bootstrapCI?.alphaClean ? ` [${fmtLocaleNum(sc.bootstrapCI.alphaClean[0], 2, locale)}, ${fmtLocaleNum(sc.bootstrapCI.alphaClean[1], 2, locale)}]` : '';
-              const ciOm = sc.bootstrapCI?.omegaClean ? ` [${fmtLocaleNum(sc.bootstrapCI.omegaClean[0], 2, locale)}, ${fmtLocaleNum(sc.bootstrapCI.omegaClean[1], 2, locale)}]` : '';
+              const aCi = sc.bootstrapCI?.alphaCleanCI || sc.bootstrapCI?.alphaClean;
+              const oCi = sc.bootstrapCI?.omegaCleanCI || sc.bootstrapCI?.omegaClean;
+              const ciAl = (Array.isArray(aCi) && Number.isFinite(aCi[0]) && Number.isFinite(aCi[1])) ? ` [${fmtLocaleNum(aCi[0], 2, locale)}, ${fmtLocaleNum(aCi[1], 2, locale)}]` : '';
+              const ciOm = (Array.isArray(oCi) && Number.isFinite(oCi[0]) && Number.isFinite(oCi[1])) ? ` [${fmtLocaleNum(oCi[0], 2, locale)}, ${fmtLocaleNum(oCi[1], 2, locale)}]` : '';
               const multiOm = isMultidimOmega(sc);
               const shift = (!multiOm && Math.abs(sc.deltaOmega || 0) > 0.05) || Math.abs(sc.deltaAlpha || 0) > 0.05;
               return `<tr>
@@ -1168,7 +1180,7 @@ export function mountCarelessCleaner(rootEl) {
         </div>
         <div class="ca-prose-box" id="caProseText">${escHtml(proseVal)}</div>
         <div style="margin-top:0.65rem;">
-          <button type="button" class="ca-btn ca-btn-soft ca-btn-sm" id="caCopyProseBtn">📋 ${escHtml(t.copyText)}</button>
+          <button type="button" class="ca-btn ca-btn-soft ca-btn-sm" id="caCopyProseBtn">${escHtml(t.copyText)}</button>
         </div>
       </div>
 
@@ -1387,7 +1399,7 @@ export function mountCarelessCleaner(rootEl) {
 
     if (q('caDlWordBtn')) q('caDlWordBtn').addEventListener('click', () => {
       const sens = state.audit.sensitivity[state.tier];
-      const counts = getEffectiveCounts();
+      const counts = getTierCounts();
       const prosePack = state.audit.texts[state.tier];
       const meth = locale === 'pt' && prosePack.abnt ? prosePack.abnt : prosePack.apa7;
       const isMultiOm = (sc) => Number.isFinite(sc?.omegaClean) && Number.isFinite(sc?.alphaClean) && sc.omegaClean < 0.25 && (sc.alphaClean - sc.omegaClean) > 0.35;

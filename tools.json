@@ -20,6 +20,26 @@
   },
   "tools": [
     {
+      "slug": "limpiar-encuestas-excel",
+      "name": "Limpiador de Encuestas Excel y Conversor Likert a Números (CarelessAudit)",
+      "url": "https://somosbivec.com/herramientas/limpiar-encuestas-excel/",
+      "alternates": {
+        "en": "https://somosbivec.com/en/survey-data-cleaner/",
+        "pt": "https://somosbivec.com/pt/limpeza-dados-questionario/"
+      },
+      "step": 1,
+      "algorithms": [
+        "Text Likert-to-numeric recoding (4-7 pts, ES/EN/PT, fuzzy typo recovery)",
+        "Multi-indicator careless responding screening (LongString, IRV, Laz.R, RPR, PsychSyn/PsychAnt, robust Mahalanobis D2)",
+        "Before-vs-after Cronbach alpha, McDonald omega & 95% Bootstrap CI sensitivity"
+      ],
+      "outputs": [
+        "Excel numérico 5 hojas (Base_limpia, Original_marcado, Antes_vs_Despues, Libro_de_codigos, Metadatos)",
+        "CSV numérico listo para SPSS/Jamovi (0 saltos de línea, PII anonimizable)",
+        "Tabla Word APA 7 (.docx) + script reproducible R (.R) + manifiesto SHA-256"
+      ]
+    },
+    {
       "slug": "tamano-muestral-tesis",
       "name": "Calculadora de Tamaño de Muestra para Tesis (Cochran / Hernández-Sampieri)",
       "url": "https://somosbivec.com/herramientas/tamano-muestral-tesis/",
