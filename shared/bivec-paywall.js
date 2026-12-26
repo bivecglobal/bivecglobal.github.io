@@ -27,41 +27,41 @@
       .bpw-bg{position:fixed;inset:0;background:rgba(15,23,42,.56);backdrop-filter:blur(3px);z-index:10050;display:none;align-items:center;justify-content:center;padding:1rem;}
       .bpw-bg.open{display:flex;}
       .bpw-bg.bpw-behind{z-index:900;opacity:.25;pointer-events:none;}
-      .bpw-card{width:100%;max-width:440px;background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 24px 60px rgba(15,23,42,.24);padding:1.35rem 1.4rem;color:#0F172A;font-family:inherit;position:relative;max-height:92vh;overflow-y:auto;overscroll-behavior:contain;}
-      .bpw-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem;margin-bottom:.65rem;}
+      .bpw-card{width:100%;max-width:448px;background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 24px 60px rgba(15,23,42,.24);padding:1.1rem 1.3rem;color:#0F172A;font-family:inherit;position:relative;max-height:94vh;overflow-y:auto;overscroll-behavior:contain;}
+      .bpw-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem;margin-bottom:.5rem;}
       .bpw-badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.71rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#142B47;background:#EEF2F7;padding:.24rem .6rem;border-radius:999px;}
-      .bpw-x{background:none;border:none;color:#64748B;cursor:pointer;width:44px;height:44px;margin:-6px -8px 0 0;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-size:1.35rem;line-height:1;flex-shrink:0;}
+      .bpw-x{background:none;border:none;color:#64748B;cursor:pointer;width:44px;height:44px;margin:-8px -8px 0 0;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-size:1.35rem;line-height:1;flex-shrink:0;}
       .bpw-x:hover{background:#F1F5F9;color:#0F172A;}
-      .bpw-h{font-size:1.12rem;font-weight:700;line-height:1.28;color:#0F172A;margin:0 0 .3rem;}
-      .bpw-tabs{display:grid;grid-template-columns:1fr 1fr;gap:.35rem;background:#F1F5F9;padding:.24rem;border-radius:10px;margin:0 0 .85rem;}
-      .bpw-tab{border:1px solid transparent;background:transparent;color:#475569;border-radius:8px;min-height:36px;padding:.35rem .5rem;font:inherit;font-size:.77rem;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;transition:all .14s;}
+      .bpw-h{font-size:1.08rem;font-weight:700;line-height:1.28;color:#0F172A;margin:0 0 .25rem;}
+      .bpw-tabs{display:grid;grid-template-columns:1fr 1fr;gap:.35rem;background:#F1F5F9;padding:.24rem;border-radius:10px;margin:0 0 .7rem;}
+      .bpw-tab{border:1px solid transparent;background:transparent;color:#475569;border-radius:8px;min-height:36px;padding:.32rem .5rem;font:inherit;font-size:.77rem;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;transition:all .14s;}
       .bpw-tab small{font-size:.69rem;font-weight:500;color:#475569;}
       .bpw-tab.active{background:#fff;color:#142B47;border-color:#CBD5E1;box-shadow:0 1px 2px rgba(15,23,42,.06);}
       .bpw-tab.active small{color:#0F766E;font-weight:600;}
-      .bpw-free-note{margin-top:.7rem;padding:.58rem .72rem;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:9px;font-size:.73rem;line-height:1.42;color:#475569;text-align:left;}
+      .bpw-free-note{margin-top:.6rem;padding:.52rem .7rem;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:9px;font-size:.73rem;line-height:1.42;color:#475569;text-align:left;}
       .bpw-free-note strong{color:#0F172A;}
-      .bpw-price-row{display:flex;align-items:baseline;gap:.45rem;margin:.35rem 0 .8rem;}
-      .bpw-price{font-size:1.55rem;font-weight:800;color:#142B47;letter-spacing:-.02em;}
-      .bpw-term{font-size:.81rem;color:#64748B;font-weight:500;}
-      .bpw-target{display:flex;align-items:center;gap:.45rem;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:9px;padding:.5rem .7rem;font-size:.79rem;color:#334155;margin-bottom:.85rem;}
+      .bpw-price-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:.35rem .5rem;margin:.25rem 0 .65rem;}
+      .bpw-price{font-size:1.48rem;font-weight:800;color:#142B47;letter-spacing:-.02em;white-space:nowrap;}
+      .bpw-term{font-size:.8rem;color:#64748B;font-weight:500;}
+      .bpw-target{display:flex;align-items:center;gap:.45rem;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:9px;padding:.45rem .7rem;font-size:.79rem;color:#334155;margin-bottom:.7rem;}
       .bpw-target strong{color:#0F172A;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-      .bpw-list{list-style:none;margin:0 0 1.05rem;padding:0;display:flex;flex-direction:column;gap:.5rem;}
-      .bpw-list li{display:flex;align-items:flex-start;gap:.5rem;font-size:.84rem;line-height:1.4;color:#1E293B;}
+      .bpw-list{list-style:none;margin:0 0 .85rem;padding:0;display:flex;flex-direction:column;gap:.42rem;}
+      .bpw-list li{display:flex;align-items:flex-start;gap:.5rem;font-size:.82rem;line-height:1.38;color:#1E293B;}
       .bpw-list li svg{color:#0F766E;flex-shrink:0;margin-top:2px;}
-      .bpw-btn{width:100%;min-height:44px;border-radius:10px;border:1px solid transparent;font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;padding:.65rem 1rem;transition:background .15s,border-color .15s,opacity .15s;}
+      .bpw-btn{width:100%;min-height:42px;border-radius:10px;border:1px solid transparent;font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;padding:.55rem 1rem;transition:background .15s,border-color .15s,opacity .15s;}
       .bpw-btn-primary{background:#142B47;color:#fff;}
       .bpw-btn-primary:hover{background:#0F2138;}
       .bpw-btn-primary:disabled{opacity:.6;cursor:wait;}
-      .bpw-btn-ghost{background:#fff;color:#142B47;border-color:#CBD5E1;margin-top:.55rem;}
+      .bpw-btn-ghost{background:#fff;color:#142B47;border-color:#CBD5E1;margin-top:.45rem;}
       .bpw-btn-ghost:hover{background:#F8FAFC;border-color:#94A3B8;}
-      .bpw-switch{margin-top:.75rem;text-align:center;font-size:.78rem;color:#475569;}
+      .bpw-switch{margin-top:.55rem;text-align:center;font-size:.77rem;color:#475569;}
       .bpw-link{background:none;border:none;padding:0;color:#142B47;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
-      .bpw-trust{margin-top:.65rem;text-align:center;font-size:.73rem;color:#64748B;}
-      .bpw-box{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:.85rem;margin-top:.75rem;}
-      .bpw-field{margin-bottom:.6rem;}
-      .bpw-field label{display:block;font-size:.75rem;font-weight:600;color:#334155;margin-bottom:.25rem;}
-      .bpw-field input{width:100%;box-sizing:border-box;min-height:44px;border:1px solid #CBD5E1;border-radius:8px;padding:.5rem .7rem;font:inherit;font-size:16px;background:#fff;color:#0F172A;}
-      .bpw-err{background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;border-radius:8px;padding:.5rem .7rem;font-size:.78rem;margin-bottom:.75rem;}
+      .bpw-trust{margin-top:.5rem;text-align:center;font-size:.72rem;color:#64748B;line-height:1.38;}
+      .bpw-box{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:10px;padding:.8rem;margin-top:.65rem;}
+      .bpw-field{margin-bottom:.55rem;}
+      .bpw-field label{display:block;font-size:.75rem;font-weight:600;color:#334155;margin-bottom:.22rem;}
+      .bpw-field input{width:100%;box-sizing:border-box;min-height:42px;border:1px solid #CBD5E1;border-radius:8px;padding:.45rem .7rem;font:inherit;font-size:16px;background:#fff;color:#0F172A;}
+      .bpw-err{background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;border-radius:8px;padding:.48rem .68rem;font-size:.78rem;margin-bottom:.65rem;}
       .bpw-ok{text-align:center;padding:1.1rem .5rem;}
       .bpw-ok-ic{width:44px;height:44px;border-radius:999px;background:#ECFDF5;color:#0F766E;display:inline-flex;align-items:center;justify-content:center;margin-bottom:.6rem;}
       @media(max-width:600px){
@@ -81,6 +81,7 @@
     bg.className = "bpw-bg";
     bg.setAttribute("role", "dialog");
     bg.setAttribute("aria-modal", "true");
+    bg.setAttribute("aria-labelledby", "bpwTitle");
     bg.innerHTML = '<div class="bpw-card" id="bivecPaywallCard"></div>';
     bg.addEventListener("click", function (e) {
       if (e.target === bg && !_ctx?.busy) close();
@@ -321,7 +322,7 @@
           cta: "Activar Pase de Estudio ($29 USD)",
           bullets: [
             "Amplía 1 grupo hasta 500 personas en los 6 instrumentos con cuenta (4 universales + NOM-035 MX y MDT-58 EC)",
-            "Descarga todos los informes en 1 .zip + Informe Word Oficial (Burnout B2B, NOM-035 Numeral 7.7 o MDT-58 + Plan SUT)",
+            "Descarga todos los informes en 1 .zip + Carpeta Oficial Word/Excel (NOM-035 MX, MDT-58 EC, SUNAFIL PE, Res. 2764 CO, CEAL-SM CL o F-PSICO ES)",
             "Tu propio logo en los informes de ese grupo (sin marca BIVEC)",
             "Une 2 tests seguidos en 1 solo enlace (Big Five, PHQ-9/GAD-7, Vocacional o Burnout CBI-19)"
           ],
@@ -348,7 +349,7 @@
     // pro_annual
     let title = "BIVEC Pro (todos tus estudios)";
     let bullets = [
-      "Grupos ilimitados (hasta 2.000 personas) en los 6 instrumentos con cuenta + .zip masivos + Suites Word (Burnout, NOM-035 MX y MDT-58 EC)",
+      "Grupos ilimitados (hasta 2.000 personas) + Carpetas Oficiales .zip en 6 países (MX NOM-035, EC MDT-58, CO Res. 2764, PE SUNAFIL, CL CEAL-SM y ES F-PSICO 4.1)",
       "Informes de Evolución por paciente (T1 → Tn con cambio fiable RCI) ilimitados y sin marca",
       "Tu propio logo en todos tus PDFs y Word (1 a 1 y grupales, sin marca BIVEC)",
       "2 tests seguidos en grupos ilimitados + espacios separados por centro, colegio o cliente"
@@ -454,33 +455,36 @@
     if (_ctx.view === "proforma_form") {
       const specP = planSpec(_ctx.activePlan);
       const defaultPrice = _ctx.activePlan === "pro_annual" ? "149" : "29";
-      const defaultDesc = _ctx.activePlan === "pro_annual"
-        ? "BIVEC Pro Anual (grupos ilimitados hasta 2.000 · carpetas PRL · logo propio)"
-        : (specP.title + " (pago único · sin suscripción)");
+      _ctx._profPrice = defaultPrice;
+      _ctx._profDesc = _ctx.activePlan === "pro_annual"
+        ? "BIVEC Pro Anual (grupos ilimitados hasta 2.000 - carpetas PRL 6 países - logo propio)"
+        : (specP.title + " (pago único - sin suscripción)");
       card.innerHTML = `
         <div class="bpw-top">
           <span class="bpw-badge">${SVG_CHECK} Proforma oficial PDF</span>
           <button type="button" class="bpw-x" onclick="BivecPaywall.close()" aria-label="Cerrar">&times;</button>
         </div>
-        <h3 class="bpw-h">Descargar Proforma para compras / tesorería</h3>
-        <p style="font-size:.82rem;color:#475569;margin:0 0 .85rem;line-height:1.45;">
+        <h3 id="bpwTitle" class="bpw-h">Descargar Proforma para compras / tesorería</h3>
+        <p style="font-size:.82rem;color:#475569;margin:0 0 .8rem;line-height:1.45;">
           Genera tu cotización formal en PDF A4 con código correlativo, RUC/RFC/RUT/NIT/NIF-IVA, cláusula de anonimato 0-PII y garantía de 14 días.
         </p>
         ${_ctx.error ? `<div class="bpw-err">${esc(_ctx.error)}</div>` : ""}
-        <div class="bpw-field">
-          <label for="bpwProfOrg">Empresa, colegio, clínica o universidad</label>
-          <input id="bpwProfOrg" type="text" maxlength="110" placeholder="Ej. Consultora SST / Empresa S.A." value="${esc(_ctx.profOrg || _ctx.reqOrg || _ctx.workspaceName || _ctx.studyTitle || "")}">
-        </div>
-        <div class="bpw-field">
-          <label for="bpwProfTax">RUC / NIT / RFC / RUT / NIF-IVA</label>
-          <input id="bpwProfTax" type="text" maxlength="40" placeholder="Ej. 1791234567001 / RFC / RUT" value="${esc(_ctx.profTax || "")}">
-        </div>
-        <div class="bpw-field">
-          <label for="bpwProfCountry">País</label>
-          <input id="bpwProfCountry" type="text" maxlength="50" placeholder="Ej. Ecuador, México, Perú, Colombia, Chile, España" value="${esc(_ctx.profCountry || "")}">
-        </div>
-        <button type="button" class="bpw-btn bpw-btn-primary" id="bpwProfBtn" onclick="BivecPaywall._submitProformaPdf('${esc(defaultPrice)}', '${esc(defaultDesc)}')">Descargar Proforma PDF (USD ${esc(defaultPrice)}) ↓</button>
-        <button type="button" class="bpw-btn bpw-btn-ghost" onclick="BivecPaywall._backToOffer()">← Volver al plan</button>
+        <form onsubmit="event.preventDefault();BivecPaywall._submitProformaPdf()">
+          <div class="bpw-field">
+            <label for="bpwProfOrg">Empresa, colegio, clínica o universidad</label>
+            <input id="bpwProfOrg" type="text" maxlength="110" autocomplete="organization" placeholder="Ej. Consultora SST / Empresa S.A." value="${esc(_ctx.profOrg || _ctx.reqOrg || _ctx.workspaceName || _ctx.studyTitle || "")}">
+          </div>
+          <div class="bpw-field">
+            <label for="bpwProfTax">RUC / NIT / RFC / RUT / NIF-IVA</label>
+            <input id="bpwProfTax" type="text" maxlength="40" placeholder="Ej. 1791234567001 / RFC / RUT" value="${esc(_ctx.profTax || "")}">
+          </div>
+          <div class="bpw-field">
+            <label for="bpwProfCountry">País</label>
+            <input id="bpwProfCountry" type="text" maxlength="50" autocomplete="country-name" placeholder="Ej. Ecuador, México, Perú, Colombia, Chile, España" value="${esc(_ctx.profCountry || "")}">
+          </div>
+          <button type="submit" class="bpw-btn bpw-btn-primary" id="bpwProfBtn">Descargar Proforma PDF (USD ${esc(defaultPrice)}) ↓</button>
+          <button type="button" class="bpw-btn bpw-btn-ghost" onclick="BivecPaywall._backToOffer()">← Volver al plan</button>
+        </form>
       `;
       return;
     }
@@ -494,22 +498,24 @@
           <span class="bpw-badge">${SVG_LOCK} Activación directa</span>
           <button type="button" class="bpw-x" onclick="BivecPaywall.close()" aria-label="Cerrar">&times;</button>
         </div>
-        <h3 class="bpw-h">Activar: ${esc(targetTxt)}</h3>
-        <p style="font-size:.82rem;color:#475569;margin:0 0 .85rem;line-height:1.45;">
+        <h3 id="bpwTitle" class="bpw-h">Activar: ${esc(targetTxt)}</h3>
+        <p style="font-size:.82rem;color:#475569;margin:0 0 .8rem;line-height:1.45;">
           Déjanos tu correo para enviarte el enlace directo de pago (tarjeta, PayPal o método local) y activar tu acceso desde <strong>lab@somosbivec.com</strong> en menos de 24 h hábiles.
         </p>
         ${_ctx.error ? `<div class="bpw-err">${esc(_ctx.error)}</div>` : ""}
-        <div class="bpw-field">
-          <label for="bpwReqEmail">Tu correo electrónico</label>
-          <input id="bpwReqEmail" type="email" placeholder="nombre@institucion.com" value="${esc(_ctx.reqEmail || _ctx.userEmail || "")}">
-        </div>
-        <div class="bpw-field">
-          <label for="bpwReqOrg">Nombre, clínica, colegio o empresa</label>
-          <input id="bpwReqOrg" type="text" placeholder="Ej. Clínica Norte / Empresa S.A." value="${esc(_ctx.reqOrg || _ctx.workspaceName || _ctx.studyTitle || "")}">
-        </div>
-        <button type="button" class="bpw-btn bpw-btn-primary" id="bpwReqBtn" onclick="BivecPaywall._submitManualRequest()">Solicitar enlace de pago y activación</button>
-        <button type="button" class="bpw-btn bpw-btn-ghost" onclick="BivecPaywall._openProformaForm()">Descargar Proforma PDF con RUC/RFC/RUT ↓</button>
-        <button type="button" class="bpw-btn bpw-btn-ghost" onclick="BivecPaywall._backToOffer()">← Volver</button>
+        <form onsubmit="event.preventDefault();BivecPaywall._submitManualRequest()">
+          <div class="bpw-field">
+            <label for="bpwReqEmail">Tu correo electrónico</label>
+            <input id="bpwReqEmail" type="email" autocomplete="email" placeholder="nombre@institucion.com" value="${esc(_ctx.reqEmail || _ctx.userEmail || "")}">
+          </div>
+          <div class="bpw-field">
+            <label for="bpwReqOrg">Nombre, clínica, colegio o empresa</label>
+            <input id="bpwReqOrg" type="text" autocomplete="organization" placeholder="Ej. Clínica Norte / Empresa S.A." value="${esc(_ctx.reqOrg || _ctx.workspaceName || _ctx.studyTitle || "")}">
+          </div>
+          <button type="submit" class="bpw-btn bpw-btn-primary" id="bpwReqBtn">Solicitar enlace de pago y activación</button>
+          <button type="button" class="bpw-btn bpw-btn-ghost" onclick="BivecPaywall._openProformaForm()">Descargar Proforma PDF con RUC/RFC/RUT ↓</button>
+          <button type="button" class="bpw-btn bpw-btn-ghost" onclick="BivecPaywall._backToOffer()">← Volver</button>
+        </form>
       `;
       return;
     }
@@ -522,39 +528,41 @@
           <span class="bpw-badge">${SVG_LOCK} Último paso (10 s)</span>
           <button type="button" class="bpw-x" onclick="BivecPaywall.close()" aria-label="Cerrar">&times;</button>
         </div>
-        <div class="bpw-tabs" role="tablist">
-          <button type="button" class="bpw-tab ${mode === "register" ? "active" : ""}" onclick="BivecPaywall._setAuthMode('register')">
+        <div class="bpw-tabs" role="tablist" aria-label="Tipo de acceso">
+          <button type="button" role="tab" aria-selected="${mode === "register" ? "true" : "false"}" class="bpw-tab ${mode === "register" ? "active" : ""}" onclick="BivecPaywall._setAuthMode('register')">
             <span>Soy nuevo</span><small>Crear cuenta gratis</small>
           </button>
-          <button type="button" class="bpw-tab ${mode === "login" ? "active" : ""}" onclick="BivecPaywall._setAuthMode('login')">
+          <button type="button" role="tab" aria-selected="${mode === "login" ? "true" : "false"}" class="bpw-tab ${mode === "login" ? "active" : ""}" onclick="BivecPaywall._setAuthMode('login')">
             <span>Ya tengo cuenta</span><small>Iniciar sesión</small>
           </button>
         </div>
-        <h3 class="bpw-h">${mode === "register"
+        <h3 id="bpwTitle" class="bpw-h">${mode === "register"
           ? (isPassAuth ? "Crea tu cuenta para guardar tu Pase de Estudio" : "Crea tu cuenta para activar BIVEC Pro")
           : (isPassAuth ? "Inicia sesión para guardar tu Pase de Estudio" : "Inicia sesión para activar BIVEC Pro")}</h3>
-        <p style="font-size:.82rem;color:#475569;margin:0 0 .8rem;line-height:1.45;">
+        <p style="font-size:.82rem;color:#475569;margin:0 0 .75rem;line-height:1.45;">
           ${isPassAuth
             ? "Tu Pase de Estudio ($29 USD pago único, sin suscripción) queda vinculado a tu cuenta para descargar tus carpetas desde cualquier dispositivo."
             : "BIVEC Pro ($149 USD/año) se guarda en tu cuenta para que funcione en todos tus estudios, carpetas PRL y dispositivos."}
         </p>
         ${_ctx.error ? `<div class="bpw-err">${esc(_ctx.error)}</div>` : ""}
-        ${mode === "register" ? `
-        <div class="bpw-field">
-          <label for="bpwAuthName">Tu nombre o institución</label>
-          <input id="bpwAuthName" type="text" maxlength="80" placeholder="Ej. Ana Torres / Consultora SST" value="${esc(_ctx.authName || "")}">
-        </div>` : ""}
-        <div class="bpw-field">
-          <label for="bpwAuthEmail">Correo electrónico</label>
-          <input id="bpwAuthEmail" type="email" placeholder="tu@correo.com" value="${esc(_ctx.authEmail || "")}">
-        </div>
-        <div class="bpw-field">
-          <label for="bpwAuthPw">Contraseña (mín. 8 caracteres)</label>
-          <input id="bpwAuthPw" type="password" placeholder="••••••••" value="${esc(_ctx.authPw || "")}">
-        </div>
-        <button type="button" class="bpw-btn bpw-btn-primary" id="bpwAuthBtn" onclick="BivecPaywall._submitGuestAuth()">${mode === "register" ? "Crear cuenta y continuar al pago →" : "Entrar y continuar al pago →"}</button>
-        ${mode === "login" ? `<div class="bpw-switch"><a class="bpw-link" href="/app/#forgot" target="_blank" rel="noopener noreferrer">¿Olvidaste tu contraseña?</a></div>` : ""}
-        <button type="button" class="bpw-btn bpw-btn-ghost" onclick="BivecPaywall._backToOffer()">← Volver</button>
+        <form onsubmit="event.preventDefault();BivecPaywall._submitGuestAuth()">
+          ${mode === "register" ? `
+          <div class="bpw-field">
+            <label for="bpwAuthName">Tu nombre o institución</label>
+            <input id="bpwAuthName" type="text" maxlength="80" autocomplete="name" placeholder="Ej. Ana Torres / Consultora SST" value="${esc(_ctx.authName || "")}">
+          </div>` : ""}
+          <div class="bpw-field">
+            <label for="bpwAuthEmail">Correo electrónico</label>
+            <input id="bpwAuthEmail" type="email" autocomplete="email" placeholder="tu@correo.com" value="${esc(_ctx.authEmail || "")}">
+          </div>
+          <div class="bpw-field">
+            <label for="bpwAuthPw">Contraseña (mín. 8 caracteres)</label>
+            <input id="bpwAuthPw" type="password" autocomplete="${mode === "register" ? "new-password" : "current-password"}" placeholder="••••••••">
+          </div>
+          <button type="submit" class="bpw-btn bpw-btn-primary" id="bpwAuthBtn">${mode === "register" ? "Crear cuenta y continuar al pago →" : "Entrar y continuar al pago →"}</button>
+          ${mode === "login" ? `<div class="bpw-switch"><a class="bpw-link" href="/app/#forgot" target="_blank" rel="noopener noreferrer">¿Olvidaste tu contraseña?</a></div>` : ""}
+          <button type="button" class="bpw-btn bpw-btn-ghost" onclick="BivecPaywall._backToOffer()">← Volver</button>
+        </form>
       `;
       return;
     }
@@ -562,7 +570,7 @@
     // Default: contextual offer view
     const spec = planSpec(_ctx.activePlan);
     const hasStudyTarget = _ctx.activePlan === "study_pass" && _ctx.studyCode;
-    const isLocalPrl = /^peru_sunafil_b2b|colombia_pve_b2b|chile_cealsm_b2b|espana_fpsico_b2b$/.test(_ctx.trigger || "");
+    const isLocalPrl = /^(peru_sunafil_b2b|colombia_pve_b2b|chile_cealsm_b2b|espana_fpsico_b2b)$/.test(_ctx.trigger || "");
     const targetLabel = hasStudyTarget ? "Grupo:" : (isLocalPrl ? "Carpeta:" : (_ctx.activePlan === "study_pass" ? "Se aplicará a:" : "Espacio:"));
     const targetValue = hasStudyTarget
       ? (_ctx.studyTitle || _ctx.studyCode)
@@ -577,11 +585,11 @@
       : "";
 
     const planTabsHtml = _ctx.lockPlan ? "" : `
-      <div class="bpw-tabs" role="tablist">
-        <button type="button" class="bpw-tab ${_ctx.activePlan === "study_pass" ? "active" : ""}" onclick="BivecPaywall._switchPlan('study_pass')">
+      <div class="bpw-tabs" role="tablist" aria-label="Elegir plan">
+        <button type="button" role="tab" aria-selected="${_ctx.activePlan === "study_pass" ? "true" : "false"}" class="bpw-tab ${_ctx.activePlan === "study_pass" ? "active" : ""}" onclick="BivecPaywall._switchPlan('study_pass')">
           <span>Pase de Estudio</span><small>$29 USD pago único</small>
         </button>
-        <button type="button" class="bpw-tab ${_ctx.activePlan === "pro_annual" ? "active" : ""}" onclick="BivecPaywall._switchPlan('pro_annual')">
+        <button type="button" role="tab" aria-selected="${_ctx.activePlan === "pro_annual" ? "true" : "false"}" class="bpw-tab ${_ctx.activePlan === "pro_annual" ? "active" : ""}" onclick="BivecPaywall._switchPlan('pro_annual')">
           <span>BIVEC Pro</span><small>$149 USD / año</small>
         </button>
       </div>`;
@@ -600,7 +608,7 @@
         <button type="button" class="bpw-x" onclick="BivecPaywall.close()" aria-label="Cerrar">&times;</button>
       </div>
       ${planTabsHtml}
-      <h3 class="bpw-h">${esc(spec.title)}</h3>
+      <h3 id="bpwTitle" class="bpw-h">${esc(spec.title)}</h3>
       <div class="bpw-price-row">
         <span class="bpw-price">${esc(spec.price)}</span>
         <span class="bpw-term">${esc(spec.term)}</span>
@@ -680,7 +688,7 @@
 
       // Multi-gateway redirect mode (Dodo Payments, Creem.io, PayPal Checkout, or hosted Payment Links)
       const hostedUrl = data.checkout_url || data.payment_url || (cfg.checkout_mode === "redirect" && cfg.payment_links && cfg.payment_links[_ctx.activePlan]);
-      if (hostedUrl) {
+      if (hostedUrl && /^https:\/\//i.test(String(hostedUrl).trim())) {
         try {
           sessionStorage.setItem("bivec:pending_checkout", JSON.stringify({
             plan: _ctx.activePlan,
@@ -692,7 +700,7 @@
             ts: Date.now()
           }));
         } catch (e) {}
-        global.location.href = hostedUrl;
+        global.location.href = String(hostedUrl).trim();
         return;
       }
 
@@ -875,7 +883,7 @@
     const pw = (document.getElementById("bpwAuthPw")?.value || "");
     if (mode === "register" && name.length < 2) {
       _ctx.error = "Ingresa tu nombre o institución (mínimo 2 caracteres).";
-      _ctx.authEmail = email; _ctx.authPw = pw;
+      _ctx.authEmail = email;
       render(); return;
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || pw.length < 8) {
@@ -885,8 +893,7 @@
     }
     _ctx.authName = name;
     _ctx.authEmail = email;
-    _ctx.authPw = pw;
-    _ctx.error = "";
+        _ctx.error = "";
     _ctx.busy = true;
     const btn = document.getElementById("bpwAuthBtn");
     if (btn) { btn.disabled = true; btn.textContent = mode === "register" ? "Creando cuenta..." : "Verificando..."; }
@@ -903,7 +910,7 @@
       if (mode === "register" && r.status === 409) {
         _ctx.busy = false;
         _ctx.authMode = "login";
-        _ctx.error = "Ese correo ya tiene cuenta. Pulsa «Entrar y continuar al pago →» con tu contraseña.";
+        _ctx.error = "Ese correo ya tiene cuenta. Ingresa tu contraseña y pulsa «Entrar y continuar al pago →».";
         render();
         return;
       }
@@ -915,8 +922,7 @@
       if (d.active_workspace?.id || d.active_workspace_id) _ctx.workspaceId = d.active_workspace?.id || d.active_workspace_id;
       if (d.active_workspace?.name) _ctx.workspaceName = d.active_workspace.name;
       _ctx.userEmail = d.user?.email || email;
-      _ctx.authPw = "";
-
+      
       if (_ctx.studyCode && _ctx.authToken && _ctx.authToken !== d.token) {
         await fetch(`${API_BASE}/api/studies/claim`, {
           method: "POST",
@@ -936,16 +942,32 @@
     }
   }
 
+  function pdfSafe(s) {
+    return String(s == null ? "" : s)
+      .replace(/[\u2014\u2013]/g, "-")
+      .replace(/\u2265/g, ">=")
+      .replace(/\u2264/g, "<=")
+      .replace(/\u2192/g, "->")
+      .replace(/\u20AC/g, "EUR")
+      .replace(/[\u201C\u201D\u00AB\u00BB]/g, '"')
+      .replace(/[\u2018\u2019]/g, "'")
+      .replace(/\u00B7/g, " - ")
+      .replace(/[^\x20-\xFF]/g, "");
+  }
+
   async function downloadProformaPdf(opts) {
     const o = opts || {};
-    const org = String(o.org || "Institución solicitante").trim();
-    const tax = String(o.tax || "Por definir").trim();
-    const cty = String(o.country || "Latinoamérica / España").trim();
-    const price = String(o.price || "29").trim();
-    const desc = String(o.desc || "Pase de Estudio BIVEC (pago único)").trim();
+    const isPro = o.plan === "pro_annual" || o.plan === "pro_anual";
+    const org = pdfSafe(String(o.org || o.orgName || "Institución solicitante").trim());
+    const tax = pdfSafe(String(o.tax || o.taxId || "Por definir").trim());
+    const cty = pdfSafe(String(o.country || "Latinoamérica / España").trim());
+    const price = pdfSafe(String(o.price || (isPro ? "149" : "29")).trim());
+    const desc = pdfSafe(String(o.desc || o.suiteName || (isPro
+      ? "BIVEC Pro Anual (grupos ilimitados hasta 2.000, Carpetas PRL 6 países y logo propio)"
+      : "Pase de Estudio BIVEC (pago único, sin suscripción)")).trim());
     const today = new Date().toISOString().slice(0, 10);
     const code = "PRO-" + today.slice(0, 4) + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
-    const payNote = "Documento de referencia institucional. Pago en línea en USD (tarjeta, Apple/Google Pay, PayPal o método local autorizado) desde https://somosbivec.com/instituciones/#planes o activación asistida vía lab@somosbivec.com indicando el código " + code + ". Garantía de reembolso completo de 14 días calendario.";
+    const payNote = pdfSafe("Documento de referencia institucional. Pago en línea en USD (tarjeta, Apple/Google Pay, PayPal o método local autorizado) desde https://somosbivec.com/instituciones/#planes o activación asistida vía lab@somosbivec.com indicando el código " + code + ". Garantía de reembolso completo de 14 días calendario.");
 
     if (!global.jspdf || !global.jspdf.jsPDF) {
       await new Promise((res, rej) => {
@@ -962,18 +984,22 @@
     doc.setFont("helvetica", "bold"); doc.setFontSize(16);
     doc.text("BIVEC Open Lab", 16, 13);
     doc.setFont("helvetica", "normal"); doc.setFontSize(9.5);
-    doc.text("Psicometría abierta y cumplimiento psicosocial · somosbivec.com", 16, 20);
+    doc.text(pdfSafe("Psicometría abierta y cumplimiento psicosocial - somosbivec.com"), 16, 20);
     doc.setFont("helvetica", "bold"); doc.setFontSize(11);
     doc.text("PROFORMA N.o " + code, 194, 13, { align: "right" });
     doc.setFont("helvetica", "normal"); doc.setFontSize(9);
-    doc.text("Fecha: " + today + "  |  Validez: 30 días", 194, 20, { align: "right" });
+    doc.text(pdfSafe("Fecha: " + today + "  |  Validez: 30 días"), 194, 20, { align: "right" });
 
     doc.setTextColor(15, 23, 42);
     let y = 40;
     doc.setFont("helvetica", "bold"); doc.setFontSize(10);
-    doc.text("Cliente / Institución:", 16, y); doc.setFont("helvetica", "normal"); doc.text(org, 62, y); y += 7;
-    doc.setFont("helvetica", "bold"); doc.text("RUC / NIT / RFC / RUT / NIF:", 16, y); doc.setFont("helvetica", "normal"); doc.text(tax, 66, y); y += 7;
-    doc.setFont("helvetica", "bold"); doc.text("País:", 16, y); doc.setFont("helvetica", "normal"); doc.text(cty, 62, y); y += 12;
+    doc.text("Cliente / Institución:", 16, y);
+    doc.setFont("helvetica", "normal");
+    const orgLines = doc.splitTextToSize(org, 122);
+    doc.text(orgLines, 70, y);
+    y += Math.max(7, orgLines.length * 5 + 2);
+    doc.setFont("helvetica", "bold"); doc.text("RUC / NIT / RFC / RUT / NIF:", 16, y); doc.setFont("helvetica", "normal"); doc.text(tax, 70, y); y += 7;
+    doc.setFont("helvetica", "bold"); doc.text("País:", 16, y); doc.setFont("helvetica", "normal"); doc.text(cty, 70, y); y += 12;
 
     doc.setFillColor(241, 245, 249); doc.setDrawColor(203, 213, 225);
     doc.rect(16, y, 178, 9, "FD");
@@ -983,7 +1009,7 @@
     doc.text("Total (USD)", 191, y + 6, { align: "right" });
     y += 9;
 
-    const descLines = doc.splitTextToSize(desc + " — Acceso en somosbivec.com, informes editables Word (.docx), Excel operativo (.xlsx), PDF gerencial y garantía de 14 días.", 116);
+    const descLines = doc.splitTextToSize(pdfSafe(desc + " - Acceso en somosbivec.com, informes editables Word (.docx), Excel operativo (.xlsx), PDF gerencial y garantía de 14 días."), 116);
     const rowH = Math.max(18, descLines.length * 5 + 8);
     doc.rect(16, y, 178, rowH);
     doc.setTextColor(15, 23, 42); doc.setFont("helvetica", "normal"); doc.setFontSize(9.2);
@@ -1007,7 +1033,7 @@
     doc.text(payLines, 20, y + 6);
 
     doc.setFontSize(8); doc.setTextColor(100, 116, 139);
-    doc.text("BIVEC Open Lab · lab@somosbivec.com · https://somosbivec.com/instituciones/", 105, 286, { align: "center" });
+    doc.text("BIVEC Open Lab - lab@somosbivec.com - https://somosbivec.com/instituciones/", 105, 286, { align: "center" });
 
     const fname = "Proforma_" + code + "_BIVEC.pdf";
     const blob = doc.output("blob");
@@ -1019,8 +1045,10 @@
     return { code, filename: fname };
   }
 
-  async function _submitProformaPdf(price, desc) {
+  async function _submitProformaPdf(priceArg, descArg) {
     if (!_ctx || _ctx.busy) return;
+    const price = priceArg || _ctx._profPrice || (_ctx.activePlan === "pro_annual" ? "149" : "29");
+    const desc = descArg || _ctx._profDesc || "Pase de Estudio BIVEC (pago único)";
     const org = (document.getElementById("bpwProfOrg")?.value || "").trim() || "Institución solicitante";
     const tax = (document.getElementById("bpwProfTax")?.value || "").trim() || "Por definir";
     const country = (document.getElementById("bpwProfCountry")?.value || "").trim() || "Latinoamérica / España";
@@ -1155,13 +1183,22 @@
   function checkReturnFromCheckout() {
     try {
       const sp = new URLSearchParams(global.location.search);
-      const isPaid = sp.get("paid") === "1" || sp.get("checkout_status") === "succeeded" || sp.get("status") === "succeeded";
+      const st = String(sp.get("status") || sp.get("checkout_status") || "").toLowerCase();
+      if (st === "failed" || st === "cancelled" || st === "canceled" || st === "expired") {
+        try {
+          sessionStorage.removeItem("bivec:pending_checkout");
+          history.replaceState(null, "", global.location.pathname + global.location.hash);
+        } catch (e) {}
+        return;
+      }
+      const isPaid = sp.get("paid") === "1" || st === "succeeded" || st === "completed";
       if (!isPaid) return;
       const raw = sessionStorage.getItem("bivec:pending_checkout");
       if (!raw) return;
       const pend = JSON.parse(raw);
       if (!pend || Date.now() - Number(pend.ts || 0) > 3600000) return;
-      const txId = sp.get("tx_id") || sp.get("payment_id") || sp.get("checkout_id") || pend.sessionId || "";
+      const txId = sp.get("tx_id") || sp.get("payment_id") || sp.get("checkout_id") || sp.get("token") || pend.sessionId || "";
+      try { history.replaceState(null, "", global.location.pathname + global.location.hash); } catch (e) {}
       open({
         trigger: pend.trigger || "account_plan",
         preferredPlan: pend.plan || "study_pass",

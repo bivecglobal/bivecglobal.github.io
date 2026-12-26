@@ -580,6 +580,34 @@
         "Resumen ejecutivo gratis (.docx)",
         "Carpeta Oficial PRL (.zip: Informe PRL + Acta CSS + Excel PAP 12m)"
       ]
+    },
+    {
+      "slug": "riesgo-psicosocial-peru",
+      "name": "Matriz IPERC Psicosocial Perú (SUNAFIL), CENSOPAS-COPSOQ y Plan CSST",
+      "url": "https://somosbivec.com/riesgo-psicosocial-peru/",
+      "step": 5,
+      "algorithms": [
+        "R.M. 050-2013-TR Method 2 IPERC",
+        "CENSOPAS-COPSOQ INS 6-dimension traffic light"
+      ],
+      "outputs": [
+        "Matriz IPERC + Plan CSST gratis (.docx)",
+        "Carpeta Oficial SUNAFIL (.zip: Word Maestro + Acta CSST + Excel 12m)"
+      ]
+    },
+    {
+      "slug": "riesgo-psicosocial-colombia",
+      "name": "Transformador 0–100 Colombia (Res. 2764), Intérprete Dominios y Carpeta PVE",
+      "url": "https://somosbivec.com/riesgo-psicosocial-colombia/",
+      "step": 5,
+      "algorithms": [
+        "MinTrabajo Forma A/B 0–100 official transformation",
+        "Art. 3 Res. 2764 annual/biennial periodicity"
+      ],
+      "outputs": [
+        "Borrador PVE gratis (.docx)",
+        "Carpeta Oficial PVE Res. 2764 (.zip: Documento Maestro PHVA + Acta COPASST/CCL + Excel 12m)"
+      ]
     }
   ]
 }

@@ -12,11 +12,24 @@
     "Imbaquingo Castro, J. A. (2026). *Test de Personalidad Big Five (BF-ES): Manual del Cuestionario de los Cinco Factores (30 Facetas · IPIP-NEO-120). Edición Hispanohablante* (Versión 1.3.0). BIVEC Open Lab. " +
     BFES_DOI;
 
+  var TELEMETRY_ALIAS = {
+    "formato-juicio-expertos-word": "v-de-aiken",
+    "riesgo-psicosocial-chile": "nom-035",
+    "riesgo-psicosocial-espana": "nom-035",
+    "peru_sunafil_b2b": "riesgo-psicosocial-peru",
+    "colombia_pve_b2b": "riesgo-psicosocial-colombia",
+    "chile_cealsm_b2b": "nom-035",
+    "espana_fpsico_b2b": "nom-035"
+  };
+
   /* Zero-cookie, 0-PII 4-event funnel counter (view | calc | export_click | upgrade_click) */
   function track(eventName, toolSlug) {
     try {
       if (!eventName || !toolSlug) return;
-      var payload = JSON.stringify({ event: String(eventName), tool: String(toolSlug) });
+      var rawSlug = String(toolSlug).trim();
+      var mapped = TELEMETRY_ALIAS[rawSlug] || rawSlug;
+      if (!mapped || mapped === "tool" || mapped.indexOf("_") !== -1) return;
+      var payload = JSON.stringify({ event: String(eventName), tool: mapped });
       if (navigator.sendBeacon) {
         var blob = new Blob([payload], { type: "text/plain;charset=UTF-8" });
         navigator.sendBeacon(API_BASE + "/api/telemetry/event", blob);
@@ -72,7 +85,7 @@
     return out;
   }
 
-  function buildZipBlob(entries) {
+  function buildZipBlob(entries, mimeType) {
     var localParts = [];
     var centralParts = [];
     var offset = 0;
@@ -139,7 +152,7 @@
     edv.setUint16(20, 0, true);
 
     return new Blob(localParts.concat(centralParts, [eocd]), {
-      type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+      type: mimeType || "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
     });
   }
 
@@ -257,7 +270,7 @@
       lastIdx = m.index + m[0].length;
     }
     if (lastIdx < str.length) {
-      out += '<w:r>' + buildRunPr(opts) + '<w:t xml:space="preserve">' + xmlEsc(str.slice(lastIdx)) + '</w:t></w:r>';
+      out += buildStyledRuns(str.slice(lastIdx), opts);
     }
     return out;
   }

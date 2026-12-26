@@ -106,11 +106,11 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261226v207" />
-  <script src="/shared/bivec-chrome.js?v=20261226v207" defer></script>
-  <script src="/shared/bivec-docx-apa7.js?v=20261226v207" defer></script>
-  <script src="/shared/bivec-paywall.js?v=20261226v207" defer></script>
-  <script src="/shared/bivec-prl-factory.js?v=20261226v207" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261226v208" />
+  <script src="/shared/bivec-chrome.js?v=20261226v208" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261226v208" defer></script>
+  <script src="/shared/bivec-paywall.js?v=20261226v208" defer></script>
+  <script src="/shared/bivec-prl-factory.js?v=20261226v208" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--muted-2:#475569;--brand:#142B47;--brand-hover:#0F2138;--brand-soft:#EEF3F9;--ok:#0F766E;--ok-soft:#ECFDF5;--warn:#92400E;--warn-soft:#FFFBEB;--err:#991B1B;--err-soft:#FEF2F2;--line:#E2E8F0;--line-strong:#CBD5E1;--font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -158,6 +158,7 @@
     .cluster-card strong{font-size:.89rem;color:var(--brand)}
     .cluster-card span{font-size:.81rem;color:var(--muted)}
     @media(max-width:860px){.grid-2,.grid-3,.kpi-grid{grid-template-columns:minmax(0,1fr)}}
+    @media(max-width:600px){main{padding:1.7rem .85rem 3.2rem}.card{padding:1rem .9rem}}
   </style>
 </head>
 <body data-bivec-section="tests">
@@ -276,10 +277,10 @@
 
   <h2>Preguntas frecuentes sobre CEAL-SM SUSESO y Ley Karin (Chile)</h2>
   <div class="faq">
-    <details open><summary>¿Esta herramienta reemplaza la aplicación oficial de CEAL-SM en la plataforma SUSESO?</summary><p>No. La aplicación oficial del cuestionario CEAL-SM debe realizarse en la plataforma digital de la SUSESO vía tu Organismo Administrador (ACHS, Mutual de Seguridad, IST o ISL). BIVEC automatiza la etapa posterior del Comité de Aplicación (CdA): priorización de las 12 dimensiones, matriz de medidas organizacionales, Carta Gantt 12 meses y Acta CdA firmable.</p></details>
-    <details><summary>¿Cómo se calcula el Estado de Riesgo Global CEAL-SM?</summary><p>Cada una de las 12 dimensiones recibe un puntaje según su nivel en el informe SUSESO (Bajo = 0, Medio = +1, Alto = +2; total de 0 a 24 puntos). A mayor concentración de dimensiones en riesgo Alto y puntaje global acumulado, más exigentes son los plazos de diseño de medidas, seguimiento por el OAL y reevaluación.</p></details>
-    <details><summary>¿Qué pasa si la participación en la encuesta SUSESO fue menor al 60 %?</summary><p>El Protocolo SUSESO exige un mínimo de 60 % de participación del centro de trabajo para validar la medición. Si no se alcanza el quórum, el Comité de Aplicación debe documentar las causas en acta y coordinar con la Mutualidad el plan de cierre o nueva aplicación.</p></details>
-    <details><summary>¿Cómo se vincula CEAL-SM con la Ley 21.643 (Ley Karin)?</summary><p>La dimensión 12 (Violencia y acoso en el trabajo) y la dimensión 11 (Vulnerabilidad) alertan riesgos que deben articularse directamente con el Protocolo de Prevención del Acoso Sexual, Laboral y Violencia en el Trabajo exigido por la Ley N.° 21.643.</p></details>
+    <details open><summary>¿Esta herramienta reemplaza la aplicación oficial de CEAL-SM en la plataforma SUSESO?</summary><p>No. En Chile la aplicación oficial del cuestionario CEAL-SM debe realizarse obligatoriamente en la plataforma digital de la SUSESO a través de tu Organismo Administrador (ACHS, Mutual de Seguridad, IST o ISL). BIVEC automatiza la etapa posterior del Comité de Aplicación (CdA): análisis de las 12 dimensiones, matriz de medidas, Carta Gantt 12 meses y Acta CdA firmable.</p></details>
+    <details><summary>¿Cómo se clasifica el Estado de Riesgo Global en CEAL-SM SUSESO?</summary><p>Según el Protocolo de Vigilancia SUSESO, se suman los niveles de riesgo de las 12 dimensiones (Alto = +2 puntos, Medio = +1 punto, Bajo = 0 puntos; o según presencia de dimensiones críticas), clasificándose el centro de trabajo en Estado Bajo (reevaluación cada 2 años), Estado Medio (medidas del CdA y seguimiento) o Estado Alto (intervención obligatoria inmediata, vigilancia del OAL y fiscalización DT/SEREMI).</p></details>
+    <details><summary>¿Qué relación tiene CEAL-SM con la Ley Karin (Ley N.° 21.643)?</summary><p>La dimensión 12 (Violencia y acoso en el trabajo) y la dimensión 11 (Vulnerabilidad) del CEAL-SM son insumos clave para los protocolos obligatorios de prevención del acoso laboral, sexual y violencia en el trabajo exigidos por la Ley N.° 21.643 (Ley Karin).</p></details>
+    <details><summary>¿Qué incluye la Carpeta Oficial Comité de Aplicación (CdA) descargable?</summary><p>Genera 100 % en tu navegador (0 PII) un archivo .zip con: 1) Documento Maestro CEAL-SM editable en Word (.docx) con el diagnóstico de las 12 dimensiones y medidas organizacionales, 2) Acta Oficial del Comité de Aplicación (CdA) firmable en Word (.docx), 3) Libro Excel nativo (.xlsx) con 3 hojas (12 dimensiones, Carta Gantt 12 meses e Indicadores) y 4) Constancia README con huella SHA-256.</p></details>
   </div>
 
   <h2>Otras suites psicosociales LATAM y España en BIVEC</h2>
@@ -403,7 +404,7 @@
     if (!tb) return;
     tb.innerHTML = CL_DIMS.map(function (d, i) {
       var bg = d.lvl === "Alto" ? "#FEF2F2;color:#991B1B;border-color:#FCA5A5" : (d.lvl === "Medio" ? "#FFFBEB;color:#92400E;border-color:#FCD34D" : "#ECFDF5;color:#065F46;border-color:#6EE7B7");
-      return "<tr><td><strong>" + (i + 1) + "</strong></td><td><strong>" + escCl(d.name) + "</strong> <span style='font-size:.73rem;color:#64748B;'>(" + d.code + ")</span></td><td><select onchange='setClDim(" + i + ",\"lvl\",this.value)' style='padding:.32rem .5rem;border-radius:8px;font-weight:700;font-size:.8rem;background:" + bg + ";' aria-label='Nivel en " + escCl(d.name) + "'><option value='Bajo'" + (d.lvl === "Bajo" ? " selected" : "") + ">Bajo</option><option value='Medio'" + (d.lvl === "Medio" ? " selected" : "") + ">Medio</option><option value='Alto'" + (d.lvl === "Alto" ? " selected" : "") + ">Alto</option></select></td><td><input type='number' min='0' max='100' value='" + d.pct + "' onchange='setClDim(" + i + ",\"pct\",this.value)' style='width:76px;padding:.32rem .45rem;border:1px solid #CBD5E1;border-radius:8px;font:inherit;font-weight:700;' aria-label='Porcentaje alto en " + escCl(d.name) + "' /> %</td><td style='font-size:.8rem;color:#334155;'>" + escCl(d.ctrl) + "</td></tr>";
+      return "<tr><td><strong>" + (i + 1) + "</strong></td><td><strong>" + escCl(d.name) + "</strong> <span style='font-size:.73rem;color:#64748B;'>(" + d.code + ")</span></td><td><select onchange='setClDim(" + i + ",\"lvl\",this.value)' style='padding:.32rem .5rem;border-radius:8px;font-weight:700;font-size:.8rem;background:" + bg + ";' aria-label='Nivel en " + escCl(d.name) + "'><option value='Bajo'" + (d.lvl === "Bajo" ? " selected" : "") + ">Bajo</option><option value='Medio'" + (d.lvl === "Medio" ? " selected" : "") + ">Medio</option><option value='Alto'" + (d.lvl === "Alto" ? " selected" : "") + ">Alto</option></select></td><td><span style='display:inline-flex;align-items:center;gap:4px;white-space:nowrap;'><input type='number' min='0' max='100' value='" + d.pct + "' onchange='setClDim(" + i + ",\"pct\",this.value)' style='width:72px;padding:.32rem .45rem;border:1px solid #CBD5E1;border-radius:8px;font:inherit;font-weight:700;' aria-label='Porcentaje alto en " + escCl(d.name) + "' /><span>%</span></span></td><td style='font-size:.8rem;color:#334155;'>" + escCl(d.ctrl) + "</td></tr>";
     }).join("");
 
     var g = evalClGlobal();

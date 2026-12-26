@@ -6,6 +6,8 @@
 (function (global) {
   "use strict";
 
+  var PENDING_SPEC_KEY = "bivec:pending_prl_spec_v1";
+
   function xmlEsc(s) {
     return String(s == null ? "" : s)
       .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, "")
@@ -21,7 +23,8 @@
       .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .replace(/[^A-Za-z0-9]+/g, "_")
       .replace(/^_+|_+$/g, "")
-      .slice(0, 32) || "Empresa";
+      .slice(0, 32)
+      .replace(/_+$/, "") || "Empresa";
   }
 
   function colLetter(n) {
@@ -38,11 +41,15 @@
   function buildSheetXml(sheet) {
     var headers = Array.isArray(sheet.headers) ? sheet.headers : [];
     var rows = Array.isArray(sheet.rows) ? sheet.rows : [];
-    var widths = Array.isArray(sheet.widths) ? sheet.widths : headers.map(function () { return 24; });
+    var widths = Array.isArray(sheet.widths) && sheet.widths.length
+      ? sheet.widths
+      : headers.map(function () { return 24; });
 
-    var colsXml = "<cols>" + widths.map(function (w, i) {
-      return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + (Number(w) || 22) + '" customWidth="1"/>';
-    }).join("") + "</cols>";
+    var colsXml = widths.length
+      ? "<cols>" + widths.map(function (w, i) {
+          return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + (Number(w) || 22) + '" customWidth="1"/>';
+        }).join("") + "</cols>"
+      : "";
 
     var rowXml = [];
     var rIdx = 1;
@@ -55,7 +62,7 @@
       rowXml.push('<row r="' + rIdx + '" ht="18" customHeight="1"><c r="A' + rIdx + '" t="inlineStr" s="4"><is><t>' + xmlEsc(sheet.subtitle) + "</t></is></c></row>");
       rIdx++;
     }
-    if (sheet.title || sheet.subtitle) rIdx++; // blank visual spacer row
+    if (sheet.title || sheet.subtitle) rIdx++;
 
     if (headers.length) {
       var hCells = headers.map(function (h, c) {
@@ -152,11 +159,12 @@
         '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
         '<cellXfs count="5">' +
           '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
-          '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0"/>' +
+          '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +
           '<xf numFmtId="0" fontId="2" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>' +
           '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>' +
           '<xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +
         "</cellXfs>" +
+        '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>' +
       "</styleSheet>";
 
     var entries = [
@@ -170,7 +178,7 @@
       entries.push({ name: "xl/worksheets/sheet" + (i + 1) + ".xml", content: buildSheetXml(sh) });
     });
 
-    var blob = buildZipBlob(entries);
+    var blob = buildZipBlob(entries, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
     return blob.arrayBuffer().then(function (ab) { return new Uint8Array(ab); });
   }
 
@@ -266,11 +274,26 @@
       div.id = "bvcPrlToast";
       div.setAttribute("role", "status");
       div.style.cssText = "position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:9995;background:#142B47;color:#fff;padding:0.85rem 1.15rem;border-radius:12px;box-shadow:0 14px 36px rgba(15,23,42,.3);font:600 0.84rem/1.45 Inter,-apple-system,sans-serif;max-width:min(620px,calc(100vw - 24px));display:flex;align-items:center;gap:0.85rem;";
-      div.innerHTML = '<span>' + msg + '</span><button type="button" aria-label="Cerrar" style="background:none;border:none;color:#CBD5E1;font-size:1.15rem;cursor:pointer;padding:0 2px;">×</button>';
-      div.querySelector("button").onclick = function () { div.remove(); };
+      var span = document.createElement("span");
+      span.textContent = String(msg || "");
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("aria-label", "Cerrar");
+      btn.style.cssText = "background:none;border:none;color:#CBD5E1;font-size:1.15rem;cursor:pointer;padding:0 2px;";
+      btn.textContent = "×";
+      btn.onclick = function () { div.remove(); };
+      div.appendChild(span);
+      div.appendChild(btn);
       document.body.appendChild(div);
       setTimeout(function () { if (div.parentNode) div.remove(); }, 9000);
     } catch (e) {}
+  }
+
+  function telemetrySlugForCountry(countryCode) {
+    var cc = String(countryCode || "").toUpperCase();
+    if (cc === "PE") return "riesgo-psicosocial-peru";
+    if (cc === "CO") return "riesgo-psicosocial-colombia";
+    return "nom-035";
   }
 
   function buildAndDownloadZip(spec) {
@@ -281,7 +304,7 @@
     var docInt = global.BivecDocxApa7._internals;
     var nowIso = new Date().toISOString().slice(0, 10);
     var orgSlug = safeSlug(spec.orgName || "Empresa");
-    var countryCode = String(spec.countryCode || "PRL").toUpperCase();
+    var countryCode = safeSlug(spec.countryCode || "PRL").toUpperCase();
 
     var masterName = "01_Documento_Maestro_" + countryCode + "_" + orgSlug + ".docx";
     var actName = "02_Acta_" + safeSlug(spec.committeeShort || "Comite") + "_" + countryCode + ".docx";
@@ -348,12 +371,13 @@
           { name: masterName, content: masterBytes },
           { name: actName, content: actBytes },
           { name: xlsxName, content: xlsxBytes }
-        ]);
+        ], "application/zip");
 
         var zipFilename = "BIVEC_Carpeta_Oficial_" + countryCode + "_" + orgSlug + "_" + nowIso + ".zip";
         triggerDownload(zipBlob, zipFilename);
+        try { sessionStorage.removeItem(PENDING_SPEC_KEY); } catch (e) {}
         if (global.BivecDocxApa7 && typeof global.BivecDocxApa7.track === "function") {
-          global.BivecDocxApa7.track("export_click", "prl_pack_" + countryCode.toLowerCase());
+          global.BivecDocxApa7.track("export_click", telemetrySlugForCountry(countryCode));
         }
         showFactoryToast("✓ Carpeta Oficial descargada (" + zipFilename + "): incluye Word Maestro + Acta firmable + Excel 3 hojas.");
         return true;
@@ -365,29 +389,34 @@
     spec = spec || {};
     var trigger = spec.trigger || "peru_sunafil_b2b";
 
-    // Track upgrade / download intent
     if (global.BivecDocxApa7 && typeof global.BivecDocxApa7.track === "function") {
-      global.BivecDocxApa7.track("upgrade_click", trigger);
+      global.BivecDocxApa7.track("upgrade_click", telemetrySlugForCountry(spec.countryCode));
     }
 
-    if (!global.BivecPaywall) {
-      // Fallback: if paywall script failed to load, never leave user stuck silently
-      return buildAndDownloadZip(spec);
+    if (!global.BivecPaywall || typeof global.BivecPaywall.open !== "function") {
+      alert("El módulo de activación todavía está cargando. Intenta nuevamente en un segundo.");
+      return Promise.resolve(false);
     }
+
+    // Persist spec across redirect-based checkout returns (?paid=1)
+    try {
+      sessionStorage.setItem(PENDING_SPEC_KEY, JSON.stringify({ trigger: trigger, spec: spec, ts: Date.now() }));
+    } catch (e) {}
 
     var checkFn = typeof global.BivecPaywall.checkLocalSuiteAccess === "function"
       ? global.BivecPaywall.checkLocalSuiteAccess(trigger)
-      : Promise.resolve(false);
+      : Promise.resolve({ unlocked: false });
 
-    return checkFn.then(function (hasAccess) {
-      if (hasAccess) {
+    return Promise.resolve(checkFn).then(function (access) {
+      var isUnlocked = Boolean(access === true || (access && access.unlocked === true));
+      if (isUnlocked) {
         return buildAndDownloadZip(spec);
       }
       global.BivecPaywall.open({
         trigger: trigger,
         studyTitle: spec.packTitle || "Carpeta Oficial PRL",
         onUnlocked: function () {
-          buildAndDownloadZip(spec);
+          return buildAndDownloadZip(spec);
         }
       });
       return false;
@@ -396,10 +425,27 @@
         trigger: trigger,
         studyTitle: spec.packTitle || "Carpeta Oficial PRL",
         onUnlocked: function () {
-          buildAndDownloadZip(spec);
+          return buildAndDownloadZip(spec);
         }
       });
       return false;
+    });
+  }
+
+  // Resume automatic ZIP export when user returns from hosted redirect checkout (?paid=1)
+  if (typeof global.addEventListener === "function") {
+    global.addEventListener("bivec:entitlement-unlocked", function () {
+      try {
+        var raw = sessionStorage.getItem(PENDING_SPEC_KEY);
+        if (!raw) return;
+        var parsed = JSON.parse(raw);
+        if (!parsed || !parsed.spec || (Date.now() - (parsed.ts || 0)) > 3600000) {
+          sessionStorage.removeItem(PENDING_SPEC_KEY);
+          return;
+        }
+        sessionStorage.removeItem(PENDING_SPEC_KEY);
+        setTimeout(function () { buildAndDownloadZip(parsed.spec); }, 950);
+      } catch (e) {}
     });
   }
 

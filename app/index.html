@@ -8,7 +8,7 @@
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://api.somosbivec.com" crossorigin>
-  <script src="../shared/bivec-paywall.js?v=20261226v207" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261226v208" defer></script>
   <script src="../shared/bivec-consent-legal.js?v=20261225v192" defer></script>
   <style>
     @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
@@ -1567,6 +1567,11 @@ async function logout() {
   try { localStorage.removeItem(wsDefKey()); } catch(e) {}
   try { localStorage.removeItem(DEF_KEY); } catch(e) {}
   try { localStorage.removeItem("bivec:report_logo_dataurl"); } catch(e) {}
+  try {
+    Object.keys(localStorage).forEach(function (k) {
+      if (k && k.indexOf("bivec:prl_unlocked:") === 0) localStorage.removeItem(k);
+    });
+  } catch(e) {}
   setToken("");
   clearMeCache();
   state = null;
@@ -1999,7 +2004,7 @@ function renderMain() {
         <span><strong style="color:var(--ink);">¿Buscas escalas rápidas o utilidades 100 % locales (sin enlace grupal)?</strong></span>
         <span style="display:flex;flex-wrap:wrap;gap:0.9rem;">
           <a href="/escala-rosenberg/" target="_blank" rel="noopener noreferrer" style="color:var(--brand);font-weight:600;text-decoration:underline;">Autoestima Rosenberg (RSES-10) ↗</a>
-          <a href="/herramientas/" target="_blank" rel="noopener noreferrer" style="color:var(--brand);font-weight:600;text-decoration:underline;">26 calculadoras APA 7 y SST ↗</a>
+          <a href="/herramientas/" target="_blank" rel="noopener noreferrer" style="color:var(--brand);font-weight:600;text-decoration:underline;">27 calculadoras APA 7 y SST ↗</a>
         </span>
       </div>`;
     return;

@@ -115,5 +115,60 @@ export async function createHostedCheckoutSession(env, { plan, email, returnUrl,
     if (email) u.searchParams.set("email", email);
     return { checkout_url: u.toString(), session_id: "" };
   }
+  if (provider === "paypal") {
+    const isSand = envMode === "sandbox";
+    const base = isSand ? "https://api-m.sandbox.paypal.com" : "https://api-m.paypal.com";
+    const clientId = String(env.PAYPAL_CLIENT_ID || "").trim();
+    const clientSecret = String(env.PAYPAL_CLIENT_SECRET || env.BILLING_API_KEY || "").trim();
+    if (!clientId || !clientSecret) {
+      throw new Error("Faltan PAYPAL_CLIENT_ID y PAYPAL_CLIENT_SECRET para PayPal Checkout.");
+    }
+    const authRes = await fetch(`${base}/v1/oauth2/token`, {
+      method: "POST",
+      headers: {
+        "Authorization": "Basic " + btoa(`${clientId}:${clientSecret}`),
+        "Content-Type": "application/x-www-form-urlencoded"
+      },
+      body: "grant_type=client_credentials"
+    });
+    const authData = await authRes.json().catch(() => ({}));
+    if (!authRes.ok || !authData.access_token) {
+      throw new Error("No se pudo autenticar con PayPal API.");
+    }
+    const amount = plan === "pro_annual" ? "149.00" : "29.00";
+    const desc = plan === "pro_annual"
+      ? "BIVEC Pro Anual (grupos hasta 2.000 + Carpetas PRL)"
+      : "Pase de Estudio BIVEC (pago unico)";
+    const cancelUrl = String(returnUrl || "https://somosbivec.com/instituciones/#planes").replace(/paid=1/g, "status=cancelled");
+    const orderRes = await fetch(`${base}/v2/checkout/orders`, {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${authData.access_token}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        intent: "CAPTURE",
+        purchase_units: [{
+          description: desc,
+          custom_id: JSON.stringify({ workspace_id: workspaceId, study_code: studyCode, plan }).slice(0, 127),
+          amount: { currency_code: "USD", value: amount }
+        }],
+        application_context: {
+          brand_name: "BIVEC Open Lab",
+          landing_page: "BILLING",
+          user_action: "PAY_NOW",
+          return_url: returnUrl,
+          cancel_url: cancelUrl
+        }
+      })
+    });
+    const orderData = await orderRes.json().catch(() => ({}));
+    const approveLink = (orderData.links || []).find((l) => l.rel === "approve")?.href;
+    if (!orderRes.ok || !approveLink) {
+      throw new Error(orderData?.message || "PayPal no devolvio enlace de aprobacion.");
+    }
+    return { provider: "paypal", checkout_url: approveLink, session_id: orderData.id || "" };
+  }
+
   throw new Error("Proveedor de cobro no configurado.");
 }
