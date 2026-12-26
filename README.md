@@ -10,10 +10,10 @@
 
 | Qué necesitas hacer ahora | Recurso Oficial | Contenido |
 | :--- | :--- | :--- |
-| **Aplicar tests psicométricos gratis** | [**Big Five (BF-ES)**](https://somosbivec.com/test-big-five-es/) · [**PHQ-9 / GAD-7**](https://somosbivec.com/test-phq-gad-es/) · [**Holland Vocacional**](https://somosbivec.com/test-orientacion-vocacional/) | Aplicación online en celular y PC sin registro, informe imprimible y calificación grupal CSV. |
-| **Usar las 26 calculadoras APA 7** | [**Suite Estadística para Tesis (`somosbivec.com/herramientas/`)**](https://somosbivec.com/herramientas/) | V de Aiken, Alfa de Cronbach y Omega de McDonald, RCI/MCID, tamaño muestral, potencia y pruebas no paramétricas. |
-| **Descargar manuales, Excel y SPSS** | [**Guía Big Five**](https://somosbivec.com/big-five/) · [**Guía PHQ/GAD**](https://somosbivec.com/phq-gad/) · [**Guía Vocacional**](https://somosbivec.com/orientacion-vocacional/) | Manuales PDF citables con DOI, cuadernillos A4, Excel automatizado sin macros y sintaxis SPSS/R/Python. |
-| **Conectar IA sin alucinaciones** | [**API / MCP Oficial (`api.somosbivec.com`)**](https://github.com/bivecglobal/bivec-psychometrics) · [**`llms.txt`**](./llms.txt) | Motor determinista en Python, Servidor MCP y datasets abiertos en Hugging Face. |
+| **Aplicar tests psicométricos gratis** | [**Big Five (BF-ES)**](https://somosbivec.com/test-big-five-es/) · [**PHQ-9 / GAD-7**](https://somosbivec.com/test-phq-gad-es/) · [**Holland Vocacional**](https://somosbivec.com/test-orientacion-vocacional/) · [**Burnout CBI-19**](https://somosbivec.com/test-burnout-cbi/) · [**Autoestima Rosenberg**](https://somosbivec.com/escala-rosenberg/) | 5 escalas universales + suites normativas [**NOM-035 México**](https://somosbivec.com/nom-035/) y [**MDT-58 Ecuador**](https://somosbivec.com/riesgo-psicosocial-ecuador/) (+ guías técnicas Colombia y Perú). |
+| **Usar las 26 calculadoras APA 7** | [**Suite Estadística para Tesis (`somosbivec.com/herramientas/`)**](https://somosbivec.com/herramientas/) | Limpiador de Google Forms a Excel/SPSS, V de Aiken, Lawshe, Alfa/Omega, RCI/MCID, tamaño muestral, potencia y pruebas paramétricas/no paramétricas. |
+| **Descargar manuales, Excel y SPSS** | [**Big Five**](https://somosbivec.com/big-five/) · [**PHQ/GAD**](https://somosbivec.com/phq-gad/) · [**Vocacional**](https://somosbivec.com/orientacion-vocacional/) · [**Burnout CBI-19**](https://somosbivec.com/burnout-laboral/) | Manuales PDF citables con DOI, cuadernillos A4, Excel automatizado sin macros y sintaxis SPSS/R/Python. |
+| **Conectar IA sin alucinaciones** | [**API / MCP Oficial (`api.somosbivec.com`)**](https://github.com/bivecglobal/bivec-psychometrics) · [**`llms.txt`**](./llms.txt) | Motor determinista en Python, Servidor MCP (14 herramientas, 6 recursos, 3 prompts) y datasets Croissant 1.0 en Hugging Face. |
 | **Verificar integridad de resultados** | [**Registro Criptográfico `/v/` (`ES256` + `OpenTimestamps`)**](https://somosbivec.com/v/) | Verificación offline de integridad de archivos y constancias de recolección sin revelar identidad. |
 
 **Dirección científica:** Jaime Alexander Imbaquingo Castro (ORCID `0009-0001-3526-946X`) · **BIVEC Open Lab** (Ecuador, 2026)
@@ -22,9 +22,9 @@
 
 ## Los 3 pilares permanentes de BIVEC Open Lab
 
-1. **Instrumentos psicométricos abiertos (`/test-big-five-es/`, `/test-phq-gad-es/`, `/test-orientacion-vocacional/`):** escalas estandarizadas de dominio público o uso libre, adaptadas al español para 22 países, con controles de calidad automáticos, escolaridad censal ISCED de 4 niveles y captura anónima de paradatos temporales (0 PII).
-2. **Datos, manuales y observatorio (`/big-five/`, `/phq-gad/`, `/orientacion-vocacional/`):** manuales técnicos con DOI DataCite (Zenodo/CERN y Figshare, indexados en OpenAlex), baremos estratificados abiertos en [Hugging Face (`open-norms-es`)](https://huggingface.co/datasets/bivec-open-lab/open-norms-es) y benchmark de seguridad clínica IA en español ([`bivec-clinical-safety-eval-es`](https://huggingface.co/datasets/bivec-open-lab/bivec-clinical-safety-eval-es)).
-3. **Herramientas y estándares (`/herramientas/`, `/v/`, `/colaborar/`):** 26 calculadoras psicométricas con tablas listas en APA 7, verificación criptográfica `ES256` con anclaje público `OpenTimestamps` y consorcio abierto de muestras anonimizadas.
+1. **Instrumentos psicométricos y laborales abiertos (`/evaluacion/`):** 5 escalas universales de dominio público (Big Five BF-ES, PHQ-9/GAD-7, Holland O*NET Mini-IP, Burnout CBI-19 y Autoestima Rosenberg RSES-10) más suites normativas laborales para México (`NOM-035-STPS-2018`) y Ecuador (`MDT-58`), con controles de calidad automáticos y arquitectura 0 PII.
+2. **Datos, manuales y observatorio (`/en/datasets/`):** 4 manuales técnicos con DOI DataCite (Zenodo/CERN y Figshare, indexados en OpenAlex), baremos estratificados abiertos en [Hugging Face (`open-norms-es`)](https://huggingface.co/datasets/bivec-open-lab/open-norms-es) y benchmark de seguridad clínica IA en español ([`bivec-clinical-safety-eval-es`](https://huggingface.co/datasets/bivec-open-lab/bivec-clinical-safety-eval-es)).
+3. **Herramientas y estándares (`/herramientas/`, `/v/`, `/colaborar/`):** 26 calculadoras psicométricas con tablas listas en Word APA 7, verificación criptográfica `ES256` con anclaje público `OpenTimestamps` y consorcio abierto de muestras anonimizadas.
 
 ---
 
@@ -34,8 +34,10 @@
 | :--- | :--- | :--- | :--- |
 | **Test Big Five (BF-ES · IPIP-NEO-120)** | 120 ítems, 30 facetas, N = 2.518 (15 países) | [`10.5281/zenodo.25072172`](https://doi.org/10.5281/zenodo.25072172) · CC BY-SA 4.0 / CC0 | [bivecglobal/test-big-five-es](https://github.com/bivecglobal/test-big-five-es) |
 | **PHQ-9, PHQ-8, GAD-7 y PHQ-ADS (`BIVEC-MT-02`)** | Adultos $\ge 18$, N = 275.908 (4 países + contraste) | [`10.6084/m9.figshare.35444722`](https://doi.org/10.6084/m9.figshare.35444722) · CC BY 4.0 / MIT | [bivecglobal/bivec-phq-ads-es](https://github.com/bivecglobal/bivec-phq-ads-es) |
-| **Orientación Vocacional Holland (O\*NET Mini-IP + Big Five)** | 30 ítems RIASEC, 24 familias CINE-F, 22 países | O\*NET Developer License / CC BY 4.0 | [bivecglobal/bivec-vocacional-riasec-es](https://github.com/bivecglobal/bivec-vocacional-riasec-es) |
-| **Motor Python y Servidor MCP (`bivec-psychometrics`)** | 7 herramientas MCP, 4 recursos, 0 dependencias | MIT License | [bivecglobal/bivec-psychometrics](https://github.com/bivecglobal/bivec-psychometrics) |
+| **Orientación Vocacional Holland (O\*NET Mini-IP + Big Five)** | 30 ítems RIASEC, 24 familias CINE-F, 22 países | [`10.6084/m9.figshare.35481298`](https://doi.org/10.6084/m9.figshare.35481298) · O\*NET / CC BY 4.0 | [bivecglobal/bivec-vocacional-riasec-es](https://github.com/bivecglobal/bivec-vocacional-riasec-es) |
+| **Burnout Laboral CBI-19 + Meta-Análisis REGEMA (`BIVEC-MT-04`)** | 19 ítems (PB, WB, CB), 22 informes / 21 cohortes | [`10.6084/m9.figshare.35481310`](https://doi.org/10.6084/m9.figshare.35481310) · CC BY 4.0 / NFA | [somosbivec.com/burnout-laboral/](https://somosbivec.com/burnout-laboral/) |
+| **Autoestima Rosenberg (RSES-10) + Suites SST (MX / EC / CO / PE)** | Escala local 10 ítems + cumplimiento NOM-035, MDT-58, Res. 2764, SUNAFIL | Dominio público / Normativa oficial | [somosbivec.com/evaluacion/](https://somosbivec.com/evaluacion/) |
+| **Motor Python y Servidor MCP (`bivec-psychometrics`)** | 14 herramientas MCP, 6 recursos, 3 prompts, 0 dependencias | MIT License | [bivecglobal/bivec-psychometrics](https://github.com/bivecglobal/bivec-psychometrics) |
 
 ---
 
@@ -48,14 +50,14 @@
 
 ## Cómo citar la plataforma (APA 7 y BibTeX)
 
-> Imbaquingo Castro, J. A. (2026). *BIVEC Open Lab: Infraestructura abierta de psicometría y estadística computacional en español* (Versión 1.7.0) [Software]. BIVEC Open Lab. https://somosbivec.com/
+> Imbaquingo Castro, J. A. (2026). *BIVEC Open Lab: Infraestructura abierta de psicometría y estadística computacional en español* (Versión 2.0.6) [Software]. BIVEC Open Lab. https://somosbivec.com/
 
 ```bibtex
 @software{imbaquingo_castro_2026_bivec_portal,
   author    = {Imbaquingo Castro, Jaime Alexander},
   title     = {BIVEC Open Lab: Infraestructura abierta de psicometría y estadística computacional en español},
   year      = {2026},
-  version   = {1.7.0},
+  version   = {2.0.6},
   publisher = {BIVEC Open Lab},
   url       = {https://somosbivec.com/}
 }

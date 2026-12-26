@@ -530,7 +530,7 @@
     var heywood = finiteVals.filter(function (x) { return Math.abs(x) > 1; });
     if (heywood.length) {
       return {
-        error: "Caso Heywood detectado (|λ| > 1): " + heywood.map(function (x) { return fmt(x, 3); }).join(", ") + ". Las cargas factoriales estandarizadas válidas deben ubicarse entre -1,00 y 1,00."
+        error: "Se detectaron valores mayores a 1 (" + heywood.map(function (x) { return fmt(x, 3); }).join(", ") + " · caso Heywood |λ| > 1). Parece que pegaste respuestas de encuesta (ej. 1 a 5) en lugar de cargas factoriales entre -1 y 1 salidas de Jamovi, AMOS, SmartPLS o R."
       };
     }
     var vals = finiteVals;
@@ -1094,7 +1094,7 @@
       }
     }
     var nNz = diffs.length;
-    if (nNz < 2) return { error: "No hay suficientes diferencias distintas de cero (n ≠ 0 es menor a 2)." };
+    if (nNz < 2) return { error: "Casi todas las personas tuvieron exactamente el mismo puntaje antes y después (se necesitan al menos 2 casos con cambio distinto de cero)." };
     var absD = diffs.map(function (v) { return Math.abs(v); });
     var rm = rankMid(absD);
     var Wpos = 0, Wneg = 0;
@@ -1292,12 +1292,12 @@
   function calcKmoBartlett(rows, headers) {
     var n = rows.length;
     var p = headers.length;
-    if (p < 3) return { error: "KMO y Bartlett requieren al menos 3 variables o ítems numéricos." };
-    if (n <= p + 2) return { error: "Se requieren más casos (n > p + 2) que ítems para invertir la matriz de correlaciones sin singularidad." };
+    if (p < 3) return { error: "KMO y Bartlett requieren al menos 3 preguntas (columnas numéricas)." };
+    if (n <= p + 2) return { error: "Necesitas más personas encuestadas que preguntas (filas > columnas + 2; hoy tienes " + n + " filas y " + p + " preguntas) para calcular KMO." };
     var cols = [];
     for (var c = 0; c < p; c++) {
       var col = rows.map(function (r) { return r[c]; });
-      if (variance(col) <= 1e-12) return { error: "La variable «" + headers[c] + "» tiene varianza cero (todos los valores iguales). Elimínala antes de correr KMO." };
+      if (variance(col) <= 1e-12) return { error: "La pregunta «" + headers[c] + "» tiene exactamente la misma respuesta en todas las personas (varianza cero). Quítala antes de calcular KMO." };
       cols.push(col);
     }
     var R = [];
@@ -1308,7 +1308,7 @@
     }
     var invRes = invertMatrixAndDet(R);
     if (invRes.singular || invRes.detSign <= 0 || invRes.det <= 1e-15) {
-      return { error: "Matriz de correlaciones singular o colineal (det(R) ≤ 0). Revisa si existen ítems duplicados o combinaciones lineales exactas." };
+      return { error: "Hay dos preguntas idénticas (o una columna es suma exacta de otras) o faltan participantes para tantas preguntas (matriz singular det(R) ≤ 0). Revisa y quita columnas repetidas o de puntaje total." };
     }
     var P = invRes.inv;
     var sumR2 = 0, sumQ2 = 0;

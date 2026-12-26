@@ -9,14 +9,14 @@
  *  - Subgroup differential attrition (Pearson chi2 / exact Fisher / MC FFH + Cramér's V)
  */
 
-import { createMulberry32, SEEDS } from './prng.js?v=4';
+import { createMulberry32, SEEDS } from './prng.js?v=5';
 import {
   quantileType7,
   welfordMeanSd,
   pearsonCorr,
   jacobiEigenSymmetric,
   contingencyAttritionTest
-} from './linalg.js?v=4';
+} from './linalg.js?v=5';
 
 /**
  * Sample covariance matrix S (p x p, n - 1 denominator) over selected row indices & item columns.

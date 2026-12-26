@@ -3,7 +3,7 @@
  * Uses STORE-mode OpenXML ZIP (zero network calls — strictly compatible with connect-src 'none').
  */
 
-import { crc32 } from './core/zip-ooxml.js?v=4';
+import { crc32 } from './core/zip-ooxml.js?v=5';
 
 function xmlEsc(s) {
   return String(s ?? '')

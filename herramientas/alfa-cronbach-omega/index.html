@@ -163,8 +163,8 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261226v201" />
-  <script src="/shared/bivec-chrome.js?v=20261226v205" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261226v206" />
+  <script src="/shared/bivec-chrome.js?v=20261226v206" defer></script>
 <script src="/shared/bivec-docx-apa7.js?v=20261225v192" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
@@ -377,8 +377,8 @@
 
       <div id="resWrap" style="display:none;">
         <div class="kpi-grid">
-          <div class="kpi"><span>Alfa (α)</span><strong id="kAlpha">--</strong></div>
-          <div class="kpi"><span>Omega (ω)</span><strong id="kOmega">--</strong></div>
+          <div class="kpi"><span>Alfa (α) <button type="button" class="bvc-q-btn" aria-label="¿Alfa de Cronbach o Omega de McDonald?" data-bvc-tip="Ambos miden si tus preguntas apuntan al mismo tema (≥ 0,70 aceptable · ≥ 0,80 bueno). En tesis modernas APA 7 conviene reportar Alfa y Omega juntos.">?</button></span><strong id="kAlpha">--</strong></div>
+          <div class="kpi"><span>Omega (ω) <button type="button" class="bvc-q-btn" aria-label="¿Por qué los jurados piden Omega de McDonald?" data-bvc-tip="Es más preciso que Alfa de Cronbach cuando las preguntas no tienen todas el mismo peso o cuando usas escalas Likert.">?</button></span><strong id="kOmega">--</strong></div>
           <div class="kpi"><span>Personas (n)</span><strong id="kN">--</strong></div>
           <div class="kpi"><span>Preguntas (k)</span><strong id="kK">--</strong></div>
         </div>
@@ -426,7 +426,7 @@
       <textarea id="afcLoads" rows="3" placeholder="Ejemplo: 0.78, 0.82, 0.74, 0.69, 0.85" style="width:100%;padding:0.65rem 0.8rem;border:1px solid var(--line-strong);border-radius:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:0.84rem;" oninput="calcAfcOmega()" aria-label="Ejemplo: 0.78, 0.82, 0.74, 0.69, 0.85"></textarea>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;">
         <div class="kpi"><span>Omega AFC (ω)</span><strong id="kAfcOmega">--</strong></div>
-        <div class="kpi"><span>AVE</span><strong id="kAfcAve">--</strong></div>
+        <div class="kpi"><span>AVE <button type="button" class="bvc-q-btn" aria-label="¿Qué es AVE (Varianza Media Extraída)?" data-bvc-tip="En análisis factorial confirmatorio (AFC), mide si tu factor explica al menos el 50 % (≥ 0,50) de la varianza de sus ítems.">?</button></span><strong id="kAfcAve">--</strong></div>
       </div>
     </div>
     <div class="btn-row" style="margin-top:0.65rem;">

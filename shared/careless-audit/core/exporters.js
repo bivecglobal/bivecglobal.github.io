@@ -7,9 +7,9 @@
  *  - 100% localized ES / EN / PT APA 7 Methods, ABNT NBR 10520:2023 (PT-BR), BibTeX, RIS, and OSF Preregistration
  */
 
-import { buildXlsx, guardFormulaInjection } from './zip-ooxml.js?v=4';
-import { ENGINE_VERSION } from './audit-engine.js?v=4';
-import { SEEDS } from './prng.js?v=4';
+import { buildXlsx, guardFormulaInjection } from './zip-ooxml.js?v=5';
+import { ENGINE_VERSION } from './audit-engine.js?v=5';
+import { SEEDS } from './prng.js?v=5';
 
 const CONTROL_AND_BIDI_RE = /[\x00-\x1f\x7f\u2028\u2029\u202A-\u202E\u2066-\u2069]/g;
 
@@ -559,8 +559,8 @@ export function generateReproducibleRScript(parsedDataset, auditResult, options 
   const safeFile = escapeRString(sanitizeBasename(options.fileName || 'careless_audit_numeric.csv'));
   const itemNames = (parsedDataset.itemCols || []).map(c => `"${escapeRString(c.name)}"`);
   const safeQuotes = (parsedDataset.itemCols || []).map(c => quoteRIdentifier(c.name));
-  const rawDoi = sanitizeComment(options.doi || '10.5281/zenodo.PENDING');
-  const safeDoi = /^10\.\d{4,9}\/[-._;()/:A-Za-z0-9]+$/.test(rawDoi) ? rawDoi : '10.5281/zenodo.PENDING';
+  const rawDoi = sanitizeComment(options.doi || '');
+  const safeDoi = /^10\.\d{4,9}\/[-._;()/:A-Za-z0-9]+$/.test(rawDoi) ? rawDoi : 'https://somosbivec.com/herramientas/limpiar-encuestas-excel/';
   const rawSha = sanitizeComment(options.inputSha256 || 'local-session');
   const safeSha = /^[0-9a-f]{64}$/i.test(rawSha) ? rawSha : 'local-session';
   const revItems = (auditResult.reverseIndices || []).map(j => parsedDataset.itemCols?.[j]?.name).filter(Boolean);

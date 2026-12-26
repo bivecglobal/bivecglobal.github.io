@@ -3,7 +3,7 @@
  * 100% Local Client-Side (Zero Network Calls, connect-src 'none' verified).
  */
 
-import { buildApa7SensitivityDocx } from './docx-report.js?v=4';
+import { buildApa7SensitivityDocx } from './docx-report.js?v=5';
 
 const REASON_LABELS = {
   es: {
@@ -569,7 +569,7 @@ class WorkerBridge {
     this.reqId = 1;
     this.pending = new Map();
     try {
-      this.worker = new Worker('/shared/careless-audit/worker.js?v=4', { type: 'module' });
+      this.worker = new Worker('/shared/careless-audit/worker.js?v=5', { type: 'module' });
       this.worker.onmessage = (ev) => {
         const { id, ok, error, ...rest } = ev.data || {};
         const p = this.pending.get(id);
@@ -832,12 +832,12 @@ export function mountCarelessCleaner(rootEl) {
     const waHref = `https://wa.me/?text=${encodeURIComponent(t.waText)}${pageUrl}`;
     return `
       ${state.errorMsg ? `<div class="ca-alert ca-alert-err">${escHtml(state.errorMsg)}</div>` : ''}
-      <div class="ca-drop" id="caDrop" tabindex="0" role="button" aria-label="${escHtml(t.dropBtn)}">
+      <div class="ca-drop" id="caDrop" role="region" aria-labelledby="caDropTitle">
         <input type="file" id="caFileIn" accept=".xlsx,.csv,.tsv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden />
         <div class="ca-drop-icon" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
         </div>
-        <h2>${escHtml(t.dropTitle)}</h2>
+        <h2 id="caDropTitle">${escHtml(t.dropTitle)}</h2>
         <p class="ca-drop-sub">${escHtml(t.dropSub)}</p>
         <button type="button" class="ca-drop-cta" id="caPickBtn">${escHtml(t.dropBtn)}</button>
         <p class="ca-drop-formats">${escHtml(t.dropFormats)}</p>

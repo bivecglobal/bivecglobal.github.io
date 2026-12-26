@@ -138,8 +138,8 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261226v201" />
-  <script src="/shared/bivec-chrome.js?v=20261226v205" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261226v206" />
+  <script src="/shared/bivec-chrome.js?v=20261226v206" defer></script>
   <script src="/shared/bivec-docx-apa7.js?v=20261225v192" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
@@ -279,7 +279,10 @@
       <span id="rsesProg" style="font-size:.82rem;font-weight:700;color:var(--brand);background:var(--brand-soft);padding:.28rem .7rem;border-radius:999px;">0 / 10 respondidas</span>
     </div>
     <div id="rsesList"></div>
+    <div id="rsesWarn" style="display:none;margin:.6rem 0;padding:.6rem .85rem;border-radius:10px;background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;font-size:.83rem;font-weight:600;" role="alert"></div>
     <div class="btn-row">
+      <button type="button" class="btn" onclick="checkRsesResult()">Ver mi resultado</button>
+      <button type="button" class="btn btn-soft" onclick="loadRsesDemo()">Ver resultado de ejemplo</button>
       <button type="button" class="btn btn-soft" onclick="resetRses()">Reiniciar respuestas</button>
       <a class="btn btn-soft" href="/escala-rosenberg/archivos/sintaxis_Rosenberg_RSES10_BIVEC.sps" download>Descargar sintaxis SPSS (.sps) ↓</a>
     </div>
@@ -336,6 +339,16 @@
     <a class="cluster-card" href="/herramientas/tabla-descriptivos-correlaciones-apa7/"><strong>Tabla Descriptivos + Matriz APA 7</strong><span>Cruza autoestima con ansiedad o burnout en un solo Word</span></a>
   </div>
 
+  <section class="bvc-calc-bridge" aria-label="Otros instrumentos clínicos y recursos de tesis">
+    <h2>¿Evalúas autoestima junto con depresión, ansiedad o personalidad?</h2>
+    <p class="bvc-br-sub">Complementa la escala de Rosenberg (RSES-10) con instrumentos abiertos validados en español y <a href="/tesis/">guías APA 7 para tesis</a>:</p>
+    <div class="bvc-br-grid">
+      <a class="bvc-br-card" href="/phq-9/"><strong>Depresión PHQ-9 (baremos hispanos) →</strong><span>9 ítems · Puntos de corte, percentiles N = 275.908 y protocolo Ítem 9.</span></a>
+      <a class="bvc-br-card" href="/gad-7/"><strong>Ansiedad GAD-7 en español →</strong><span>7 ítems · Cribado clínico rápido con equivalencia PROMIS T.</span></a>
+      <a class="bvc-br-card" href="/big-five/"><strong>Test Big Five (BF-ES · 30 facetas) →</strong><span>Personalidad OCEAN · Manual con DOI Zenodo y Excel/SPSS gratis.</span></a>
+      <a class="bvc-br-card" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega APA 7 →</strong><span>Calcula la fiabilidad de tu muestra Rosenberg en Word listo para tesis.</span></a>
+    </div>
+  </section>
   <div class="bvc-fresh-meta" style="margin-top:1.75rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Autoría técnica: <a href="/nosotros/" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Última revisión: <time datetime="2026-12-25">25 dic 2026</time></span><span>Cálculo 100 % local (0 PII)</span></div>
 </main>
 <!-- BIVEC:FOOTER:START -->
@@ -446,7 +459,40 @@
     }
     var done = ANS.filter(function(x){ return x > 0; }).length;
     document.getElementById("rsesProg").textContent = done + " / 10 respondidas";
+    var w = document.getElementById("rsesWarn");
+    if (w) w.style.display = "none";
+    if (row) row.style.outline = "";
     if (done === 10) computeRses();
+  };
+
+  window.checkRsesResult = function(){
+    var firstMiss = ANS.findIndex(function(x){ return x <= 0; });
+    var w = document.getElementById("rsesWarn");
+    if (firstMiss >= 0) {
+      var missCount = ANS.filter(function(x){ return x <= 0; }).length;
+      if (w) {
+        w.textContent = "Falta responder " + missCount + (missCount === 1 ? " pregunta" : " preguntas") + " (te llevamos a la pregunta " + (firstMiss + 1) + ").";
+        w.style.display = "block";
+      }
+      var row = document.querySelector('#rsesList .rses-item[data-idx="' + firstMiss + '"]');
+      if (row) {
+        row.style.outline = "2px solid #D97706";
+        row.style.outlineOffset = "3px";
+        row.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+      return;
+    }
+    if (w) w.style.display = "none";
+    computeRses();
+  };
+
+  window.loadRsesDemo = function(){
+    ANS = [3, 4, 2, 3, 2, 3, 3, 2, 1, 1];
+    renderItems();
+    document.getElementById("rsesProg").textContent = "10 / 10 respondidas (ejemplo)";
+    var w = document.getElementById("rsesWarn");
+    if (w) w.style.display = "none";
+    computeRses();
   };
 
   window.resetRses = function(){
@@ -455,6 +501,8 @@
     LAST = null;
     renderItems();
     document.getElementById("rsesProg").textContent = "0 / 10 respondidas";
+    var w = document.getElementById("rsesWarn");
+    if (w) w.style.display = "none";
     document.getElementById("rsesRes").style.display = "none";
   };
 

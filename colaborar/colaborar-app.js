@@ -2108,7 +2108,9 @@ document.addEventListener("keydown", function (e) {
   if (ref) {
     document.getElementById("tReceipt").value = ref.trim();
     openTab("tesis");
-  } else if (location.hash === "#tesis") {
+  } else if (location.hash === "#tesis" || location.hash === "#tab-tesis") {
     openTab("tesis");
+    const tEl = document.getElementById("tab-tesis");
+    if (tEl) setTimeout(() => tEl.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
   }
 })();

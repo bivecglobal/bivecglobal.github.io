@@ -501,8 +501,8 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261226v201" />
-  <script src="/shared/bivec-chrome.js?v=20261226v205" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261226v206" />
+  <script src="/shared/bivec-chrome.js?v=20261226v206" defer></script>
   <!-- BIVEC:CHROME:END -->
   <script src="/shared/bivec-apa-citation.js?v=20261225v192" defer></script>
 </head>
@@ -723,7 +723,7 @@
       <div class="tool-card">
         <h3>Cómo citar en tesis o informe institucional (APA 7)</h3>
         <p class="tool-sub">Referencia técnica lista para copiar en tu capítulo de Metodología, informes organizacionales o manuscritos:</p>
-        <div id="hubApaBox" class="apa-out">Kristensen, T. S., Borritz, M., Villadsen, E., &amp; Christensen, K. B. (2005). The Copenhagen Burnout Inventory: A new tool for the assessment of burnout. Work &amp; Stress, 19(3), 192–207. https://doi.org/10.1080/02678370500297720 · Adaptación ES: Molinero Ruiz et al. (2013). · Manual operativo opcional: Imbaquingo Castro, J. A. (2026). CBI-19 en Español (BIVEC-MT-04 v2.0 · 22 informes). <a href="https://doi.org/10.6084/m9.figshare.35481310" target="_blank" rel="noopener noreferrer" style="color:var(--brand);text-decoration:underline;">https://doi.org/10.6084/m9.figshare.35481310</a></div>
+        <div id="hubApaBox" class="apa-out">Kristensen, T. S., Borritz, M., Villadsen, E., &amp; Christensen, K. B. (2005). The Copenhagen Burnout Inventory: A new tool for the assessment of burnout. Work &amp; Stress, 19(3), 192–207. https://doi.org/10.1080/02678370500297720 · Adaptación ES: Molinero Ruiz et al. (2013). · Manual operativo opcional: Imbaquingo Castro, J. A. (2026). CBI-19 en Español (BIVEC-MT-04 v2.0 · 22 informes). <a href="https://doi.org/10.6084/m9.figshare.35481310" target="_blank" rel="noopener noreferrer" style="color:var(--brand);text-decoration:underline;">DOI: 10.6084/m9.figshare.35481310</a></div>
         <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
           <button type="button" class="btn btn-sm" onclick="if(window.BivecCopy)window.BivecCopy(document.getElementById('hubApaBox').textContent,this,'✓ Cita APA 7 copiada')">Copiar cita APA 7</button>
           <button type="button" class="btn btn-soft btn-sm" onclick="if(window.BivecApaCitation)window.BivecApaCitation.openDrawer('burnout',{},'references')">Párrafo de Método y BibTeX</button>
@@ -782,6 +782,19 @@
         </tbody>
       </table>
     </div>
+    <div class="tbl-wrap" style="margin-top:0.85rem;">
+      <table>
+        <caption style="caption-side:top;text-align:left;font-size:0.77rem;font-weight:600;color:#64748B;padding:0 0 0.45rem;">Referencias sectoriales en español del CSV abierto REGEMA v1.5 por profesión (medias no ponderadas de estudios con escala 0–100)</caption>
+        <thead>
+          <tr><th scope="col">Sector profesional</th><th scope="col">Cohortes (países)</th><th scope="col">N acumulado</th><th scope="col">PB media</th><th scope="col">WB media</th><th scope="col">CB media</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Salud y Enfermería</strong> (hospitales, medicina, clínica)</td><td>13 cohortes (CO, EC, ES, MX, PE)</td><td class="num">3.640</td><td class="num">50,3</td><td class="num">45,7</td><td class="num">36,4</td></tr>
+          <tr><td><strong>Educación y Docentes</strong> (docentes y jóvenes)</td><td>3 cohortes (CO, ES, MX)</td><td class="num">261</td><td class="num">53,8</td><td class="num">48,6</td><td class="num">34,1</td></tr>
+          <tr><td><strong>Administración, Servicios y Multisector</strong></td><td>5 cohortes / 6 informes (CL, ES, PE, PY)</td><td class="num">4.455</td><td class="num">31,0</td><td class="num">38,1</td><td class="num">25,3</td></tr>
+        </tbody>
+      </table>
+    </div>
     <details style="margin-top:0.85rem;border:1px solid var(--line);border-radius:12px;padding:0.75rem 1rem;background:#F8FAFC;">
       <summary style="cursor:pointer;font-weight:600;font-size:0.88rem;color:var(--brand);">Detalle psicométrico avanzado (inversión wb7, síntesis REGEMA/REML y privacidad grupal k ≥ 10)</summary>
       <div style="margin-top:0.6rem;font-size:0.84rem;color:var(--muted);line-height:1.6;">
@@ -789,7 +802,7 @@
         <p style="margin:0;"><strong>Privacidad organizacional y seguimiento:</strong> En pulsos de equipos, las áreas con menos de 10 respuestas se suprimen automáticamente (protección primaria y secundaria <code>k ≥ 10</code>) y el seguimiento longitudinal T1 → T2 utiliza códigos autogenerados anónimos (<code>SGIC</code>) junto con 6 factores causales del modelo Demandas-Recursos (<code>JD-R</code>).</p>
       </div>
     </details>
-    <p class="geo-ans" style="margin-bottom:0;">En trabajadores con agotamiento elevado, el Desgaste Personal converge intensamente con depresión (<code>r = 0,76</code> con PHQ-8) y ansiedad (<code>r = 0,73</code> con GAD-7; Aiello et al., 2022). Por eso el aplicador web muestra automáticamente un acceso voluntario a <a href="/test-phq-gad-es/" style="color:var(--brand);font-weight:600;text-decoration:underline;">PHQ-9 / GAD-7</a> y líneas oficiales en 22 países cuando <code>PB ≥ 75</code>. En <strong>España</strong>, 9 de las 22 cohortes del metaanálisis REGEMA (~41 %) corresponden a personal sanitario y multisectorial español (Molinero Ruiz et al., 2013), lo que permite usar el CBI-19 en TFG/TFM o como pulso ágil de agotamiento complementario a evaluaciones PRL (F-PSICO 4.1 del INSST / ISTAS-21); en <strong>EE. UU.</strong> opera bajo privacidad 0-PII apta para equipos bilingües de salud. En tesis y clínica puedes unir CBI-19 con <a href="/big-five/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Big Five (BF-ES)</a> en un solo enlace dentro de <a href="/app/" style="color:var(--brand);font-weight:600;text-decoration:underline;" rel="nofollow">Mi cuenta</a>.</p>
+    <p class="geo-ans" style="margin-bottom:0;">En trabajadores con agotamiento elevado, el Desgaste Personal converge intensamente con depresión (<code>r = 0,76</code> con <a href="/phq-9/" style="color:var(--brand);font-weight:600;text-decoration:underline;">PHQ-9</a>/PHQ-8) y ansiedad (<code>r = 0,73</code> con <a href="/gad-7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">GAD-7</a>; Aiello et al., 2022). Por eso el aplicador web muestra automáticamente un acceso voluntario a <a href="/test-phq-gad-es/" style="color:var(--brand);font-weight:600;text-decoration:underline;">PHQ-9 / GAD-7</a> y líneas oficiales en 22 países cuando <code>PB ≥ 75</code>. En <strong>España</strong>, 9 de las 21 cohortes (22 informes) del metaanálisis REGEMA (~43 %) incluyen personal sanitario y multisectorial español (Molinero Ruiz et al., 2013), lo que permite usar el CBI-19 en TFG/TFM o como pulso ágil de agotamiento complementario a evaluaciones PRL (F-PSICO 4.1 del INSST / ISTAS-21); en <strong>EE. UU.</strong> opera bajo privacidad 0-PII apta para equipos bilingües de salud. En <a href="/tesis/" style="color:var(--brand);font-weight:600;text-decoration:underline;">tesis</a> y clínica puedes unir CBI-19 con <a href="/big-five/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Big Five (BF-ES)</a> en un solo enlace dentro de <a href="/app/" style="color:var(--brand);font-weight:600;text-decoration:underline;" rel="nofollow">Mi cuenta</a>.</p>
   </section>
 
   <section id="comparativa" class="sec">

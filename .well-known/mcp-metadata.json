@@ -1,30 +1,26 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "schema_version": "1.0",
   "name": "io.github.bivecglobal/bivec-psychometrics",
-  "title": "BIVEC Open Lab — Spanish Psychometrics & Clinical Safety MCP",
-  "version": "1.0.0",
-  "description": "Zero-PII deterministic Spanish psychometrics & clinical safety MCP server (Big Five BF-ES, PHQ-9/8, GAD-7, PHQ-ADS, Holland O*NET Mini-IP, Burnout CBI-19, Hispanic norms N=275,908, IRT-EAP RCI, 22-jurisdiction crisis lines, HL7 FHIR R4 / LOINC).",
+  "title": "BIVEC Open Lab — Spanish Psychometrics, Occupational & Clinical Safety MCP",
+  "version": "1.1.0",
+  "description": "Zero-PII deterministic Spanish psychometrics, occupational compliance (Mexico NOM-035, Ecuador MDT-58) & clinical safety MCP server (Big Five BF-ES, PHQ-9/8, GAD-7, PHQ-ADS, Holland O*NET Mini-IP, Burnout CBI-19, APA 7 stats, Hispanic norms N=275,908, IRT-EAP RCI, 22-jurisdiction crisis lines, HL7 FHIR R4 / LOINC).",
   "websiteUrl": "https://somosbivec.com",
   "homepage": "https://somosbivec.com/",
   "documentationUrl": "https://somosbivec.com/llms-full.txt",
-  "repository": "https://github.com/bivecglobal/bivec-psychometrics",
+  "repository": {
+    "url": "https://github.com/bivecglobal/bivec-psychometrics",
+    "source": "github"
+  },
   "serverInfo": {
-    "name": "bivec-psychometrics",
-    "title": "BIVEC Open Lab — Spanish Psychometrics & Clinical Safety MCP",
-    "version": "1.0.0"
+    "name": "io.github.bivecglobal/bivec-psychometrics",
+    "title": "BIVEC Open Lab — Spanish Psychometrics, Occupational & Clinical Safety MCP",
+    "version": "1.1.0"
   },
   "capabilities": {
-    "tools": {
-      "listChanged": false
-    },
-    "resources": {
-      "subscribe": false,
-      "listChanged": false
-    },
-    "prompts": {
-      "listChanged": false
-    }
+    "tools": { "listChanged": false },
+    "resources": { "subscribe": false, "listChanged": false },
+    "prompts": { "listChanged": false }
   },
   "ecosystem": {
     "github_org": "https://github.com/bivecglobal",
@@ -45,132 +41,27 @@
   "transport": {
     "type": "streamable-http",
     "url": "https://api.somosbivec.com/mcp",
-    "protocol_versions": [
-      "2025-03-26",
-      "2024-11-05"
-    ]
+    "protocol_versions": ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"]
   },
   "authentication": {
-    "public_free_tier": {
-      "required": false,
-      "rate_limit_rpm": 60
-    },
-    "enterprise_tier": {
-      "header": "X-API-Key",
-      "note": "Optional high-throughput B2B API keys"
-    }
+    "public_free_tier": { "required": false, "rate_limit_rpm": 60 },
+    "enterprise_tier": { "header": "X-API-Key", "note": "Optional high-throughput B2B API keys" }
   },
   "tools": [
-    {
-      "name": "list_bivec_instruments",
-      "description": "List BIVEC Open Lab open-access Spanish psychometric instruments (Big Five BF-ES, PHQ-9/8, GAD-7, PHQ-ADS, Holland RIASEC, Burnout CBI-19, plus MX NOM-035 & EC MDT-58 suites) with licenses, norms, and docs URLs.",
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false
-      }
-    },
-    {
-      "name": "score_phq_gad",
-      "description": "Deterministically score PHQ-9 (9 items), PHQ-8 (8 items), GAD-7 (7 items), and/or combined PHQ-ADS (0-3 scale, null for missing). Applies exact ROUND_HALF_UP proration, Item-9 non-imputation safety guard with 22-jurisdiction Pan-Hispanic crisis lines, DSM-5 Dual Algorithm, validity Bitmask (1-64), PROsetta Stone PROMIS T, Hispanic IRT-EAP, and optional empirical Spanish percentile lookup.",
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false
-      }
-    },
-    {
-      "name": "calculate_phq_gad_rci",
-      "description": "Calculate longitudinal clinical change (individualized Hispanic IRT-EAP Z_RCI 95%, MCID >= 20%, 50% clinical response, remission <10, and Shrout <=7d warning) for PHQ-9 or GAD-7.",
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false
-      }
-    },
-    {
-      "name": "lookup_spanish_norms",
-      "description": "Look up exact locked Spanish empirical percentile, PROsetta Stone PROMIS T, and Hispanic IRT-EAP theta/SE from open_norms_es.csv (N = 275,908) without approximation.",
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false
-      }
-    },
-    {
-      "name": "score_big_five_bf_es",
-      "description": "Deterministically score a 120-item Spanish Big Five BF-ES (IPIP-NEO-120) protocol (55 inverted items, 30 facets, 5 OCEAN macrodomains, POMP, T-scores against N=2,518 operational reference norms, and automatic LongString/IRV/omissions validity checks).",
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false
-      }
-    },
-    {
-      "name": "get_apa7_and_ethics",
-      "description": "Return verified APA 7 citation, primary scale references with DOIs, ready-to-paste CEISH/IRB ethics & privacy paragraph, and COPE/ICMJE transparency notice.",
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false
-      }
-    },
-    {
-      "name": "build_fhir_observation_bundle",
-      "description": "Score a PHQ-9/PHQ-8/GAD-7 protocol and return a zero-PII HL7 FHIR R4 Bundle with verified LOINC codes (PHQ-9: 44261-6, PHQ-8: 94328-2, GAD-7: 70274-6, and DetectedIssue 44260-8 if Item 9 >= 1).",
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false
-      }
-    },
-    {
-      "name": "get_spanish_crisis_lines",
-      "description": "Return verified free 24/7 Spanish-language suicide & mental-health crisis helplines across 22 jurisdictions (21 Spanish-speaking countries + international fallback) so AI agents route to accurate local help instead of hallucinating US-only numbers.",
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false
-      }
-    },
-    {
-      "name": "score_vocational_holland",
-      "description": "Deterministically score the official 30-item Spanish O*NET® Mini Interest Profiler (Holland RIASEC, 0-4 scale, 0-20 per scale) with exact USDOL hexagonal tie-breaking, profile differentiation check, and required USDOL/ETA attribution.",
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false
-      }
-    },
-    {
-      "name": "match_riasec_bigfive_labor",
-      "description": "Match a Holland RIASEC profile (either 30 raw O*NET Mini-IP responses 0..4 OR pre-scored {R,I,A,S,E,C} in 0..20) optionally crossed with Big Five T-scores (N,E,O,A,C) against 24 Pan-Hispanic career families mapped to ESCO/ISCO-08, UNESCO CINE-F 2013, and official government graduate salary & employability datasets (MX INEGI-ENOE/STPS, ES QEDU/SIIU, PE MTPE Mi Carrera, CO MEN OLE, EC INEC ENEMDU, and CL MINEDUC SIES when include_noncommercial=true).",
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false
-      }
-    },
-    {
-      "name": "score_cbi_19",
-      "description": "Deterministically score the Spanish Copenhagen Burnout Inventory (CBI-19, Manual BIVEC-MT-04 v2.0). Returns 3 independent subscales (PB Personal, WB Work-Related, optional CB Client-Related) on 0-100 scale with strict ROUND_HALF_UP, semantic reverse scoring on wb7 (item 13), >=50% missing-item guard, NO forbidden global sum, Borritz (>=50) / Creedy risk bands, MID vs individual RCI_95 bounds, and PB >= 75 clinical safety trigger with 22-jurisdiction Spanish crisis lines.",
-      "annotations": {
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": false
-      }
-    }
+    { "name": "list_bivec_instruments", "description": "List BIVEC Open Lab open-access Spanish psychometric instruments with licenses, norms, and docs URLs.", "annotations": { "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false } },
+    { "name": "score_phq_gad", "description": "Deterministically score PHQ-9, PHQ-8, GAD-7, and PHQ-ADS with ROUND_HALF_UP proration, Item-9 guard, 22-jurisdiction crisis lines, DSM-5 Dual Algorithm, PROMIS T, and Hispanic IRT-EAP norms.", "annotations": { "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false } },
+    { "name": "calculate_phq_gad_rci", "description": "Calculate longitudinal Hispanic IRT-EAP Z_RCI 95%, MCID >= 20%, 50% response, and remission <10 for PHQ-9 or GAD-7.", "annotations": { "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false } },
+    { "name": "lookup_spanish_norms", "description": "Look up exact Spanish empirical percentile, PROsetta Stone PROMIS T, and Hispanic IRT-EAP from open_norms_es.csv (N = 275,908).", "annotations": { "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false } },
+    { "name": "score_big_five_bf_es", "description": "Deterministically score 120-item Spanish Big Five BF-ES (IPIP-NEO-120) with 30 facets, 5 OCEAN domains, T-scores, and validity checks.", "annotations": { "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false } },
+    { "name": "get_apa7_and_ethics", "description": "Return verified APA 7 citation, primary scale references with DOIs, and CEISH/IRB ethics snippet.", "annotations": { "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false } },
+    { "name": "build_fhir_observation_bundle", "description": "Score PHQ-9/PHQ-8/GAD-7 and return a zero-PII HL7 FHIR R4 Bundle with verified LOINC codes.", "annotations": { "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false } },
+    { "name": "get_spanish_crisis_lines", "description": "Return verified free 24/7 Spanish-language crisis helplines across 22 jurisdictions.", "annotations": { "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false } },
+    { "name": "score_vocational_holland", "description": "Deterministically score official 30-item Spanish O*NET Mini Interest Profiler (Holland RIASEC).", "annotations": { "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false } },
+    { "name": "match_riasec_bigfive_labor", "description": "Match Holland RIASEC + optional Big Five T-scores against 24 Pan-Hispanic career families with official 6-country graduate salary & employability datasets (include_noncommercial defaults to false).", "annotations": { "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false } },
+    { "name": "score_cbi_19", "description": "Deterministically score Spanish Copenhagen Burnout Inventory (CBI-19, Manual BIVEC-MT-04 v1.0) with 3 independent subscales (PB, WB, CB), wb7 reverse scoring, and PB >= 75 safety trigger.", "annotations": { "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false } },
+    { "name": "score_nom035_mx", "description": "Deterministically score Mexico NOM-035-STPS-2018 Guías I, II & III with conditional filters, 5 official risk bands, and Equation 1 sample size.", "annotations": { "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false } },
+    { "name": "score_mdt58_ec", "description": "Deterministically score Ecuador MDT-58 psychosocial questionnaire (58 items, 8 dimensions, 8 D8 subdimensions, and 3-level PEDVAL alert engine).", "annotations": { "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false } },
+    { "name": "calc_psychometric_stats_es", "description": "Compute deterministic APA 7 psychometric statistics (Aiken V, Lawshe CVR, Cohen Kappa with exact Fleiss 1969 SE, Cronbach Alpha, Cochran sample size).", "annotations": { "readOnlyHint": true, "destructiveHint": false, "idempotentHint": true, "openWorldHint": false } }
   ],
   "resources": [
     "bivec://catalog/instruments",

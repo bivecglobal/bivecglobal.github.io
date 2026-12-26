@@ -28,7 +28,7 @@
   <meta name="twitter:image" content="https://somosbivec.com/nom-035/img/og-nom-035.png" />
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261226v201" />
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261226v206" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -384,7 +384,7 @@
       .mob-sticky .btn { min-height:44px; padding:0 0.85rem; font-size:0.84rem; flex:1; }
     }
   </style>
-  <script src="/shared/bivec-chrome.js?v=20261226v205" defer></script>
+  <script src="/shared/bivec-chrome.js?v=20261226v206" defer></script>
 </head>
 <body data-bivec-section="tests">
 <a class="bvc-skip-link" href="#main-content">Saltar al contenido principal</a>
@@ -399,7 +399,7 @@
       <div class="bvc-nav-item" data-dd="tests">
         <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTests">Tests <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
         <div id="bvcDdTests" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Tests validados">
-          <a class="bvc-dd-a" href="/evaluacion/"><strong>Ver los 7 instrumentos gratis</strong><span>4 universales + 2 suites laborales (MX / EC)</span></a>
+          <a class="bvc-dd-a" href="/evaluacion/"><strong>Ver los 7 instrumentos gratis</strong><span>5 escalas universales + 2 suites laborales (MX / EC)</span></a>
           <a class="bvc-dd-a" href="/big-five/"><strong>Big Five (Personalidad)</strong><span>120 preguntas · 30 facetas · IPIP-NEO-120</span></a>
           <a class="bvc-dd-a" href="/phq-gad/"><strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong><span>Tamizaje clínico · 16 preguntas · baremos</span></a>
           <a class="bvc-dd-a" href="/orientacion-vocacional/"><strong>Orientación Vocacional (Holland)</strong><span>30 actividades · carreras y salarios</span></a>
@@ -817,6 +817,9 @@
       <a class="cluster-card" href="/nom-035/informe-resultados-numeral-7-7/"><strong>Informe Numeral 7.7 (incisos a–h) →</strong><span>Anatomía completa, Programa 8.4/8.5, Acta 7.8 y ejemplo 60 empleados</span></a>
       <a class="cluster-card" href="/nom-035/recursos/"><strong>Plantillas y Excel sin macros →</strong><span>Cuadernillos PDF A4, Word Guía IV y ejemplo real 60 empleados</span></a>
       <a class="cluster-card" href="/burnout-laboral/"><strong>Pulso trimestral de Burnout (CBI-19) →</strong><span>Seguimiento ágil de 3 minutos entre ciclos bianuales NOM-035</span></a>
+      <a class="cluster-card" href="/riesgo-psicosocial-ecuador/"><strong>Suite MDT-58 Ecuador (SUT) →</strong><span>Cumplimiento AM MDT-2024-196 y Reglamento SISAT 2026</span></a>
+      <a class="cluster-card" href="/riesgo-psicosocial-colombia/"><strong>Baremos Colombia (Res. 2764) →</strong><span>Evaluador gratuito de baremos 0–100 de la Batería oficial</span></a>
+      <a class="cluster-card" href="/riesgo-psicosocial-peru/"><strong>Matriz IPERC Perú (SUNAFIL) →</strong><span>Diagnóstico normativo Ley 29783 y generador Word</span></a>
     </div>
   </section>
 </main>
@@ -905,10 +908,11 @@
 <script src="/shared/nom035-engine.js?v=20261225v192" defer></script>
 <script>
 (function () {
-  var NOM = window.BivecNOM035;
   var inp = document.getElementById("calcN");
   var out = document.getElementById("calcOut");
   function renderCalc() {
+    var NOM = window.BivecNOM035;
+    if (!NOM || !inp || !out) return;
     var N = Math.max(1, parseInt(inp.value, 10) || 1);
     var res = NOM.calcSampleSize(N);
     var pec = NOM.calcPecInterviews(N);
@@ -922,7 +926,8 @@
   }
   document.getElementById("btnCalc").addEventListener("click", renderCalc);
   inp.addEventListener("input", renderCalc);
-  renderCalc();
+  if (window.BivecNOM035) renderCalc();
+  else document.addEventListener("DOMContentLoaded", renderCalc);
 
   // Tabs Guía III / Guía II
   document.querySelectorAll(".seg-tab[data-gtab]").forEach(function (btn) {

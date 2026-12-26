@@ -120,8 +120,8 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261226v201" />
-  <script src="/shared/bivec-chrome.js?v=20261226v205" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261226v206" />
+  <script src="/shared/bivec-chrome.js?v=20261226v206" defer></script>
   <script src="/shared/bivec-docx-apa7.js?v=20261225v192" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
@@ -270,6 +270,7 @@
     <div id="peLivePrev" style="font-size:.82rem;color:#334155;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:9px;padding:.5rem .75rem;margin-bottom:.75rem;"></div>
     <div class="btn-row">
       <button type="button" class="btn btn-soft" onclick="addIperc()">+ Agregar fila a la Matriz IPERC</button>
+      <button type="button" class="btn btn-soft" id="btnClearDemos" onclick="clearDemoRows()">Borrar filas de ejemplo</button>
       <button type="button" class="btn btn-ok" onclick="dlIpercDocx()">Descargar Matriz IPERC + Plan Anual CSST en Word (.docx) ↓</button>
     </div>
     <div id="peStatusMsg" style="font-size:.8rem;color:#0F766E;font-weight:600;min-height:1.1rem;margin-bottom:.35rem;"></div>
@@ -398,6 +399,13 @@
 
   function renderIperc(){
     var tb = document.getElementById("ipercBody");
+    var hasDemo = ROWS.some(function(r){ return r.isDemo; });
+    var btnClr = document.getElementById("btnClearDemos");
+    if (btnClr) btnClr.style.display = hasDemo ? "inline-flex" : "none";
+    if (!ROWS.length) {
+      tb.innerHTML = "<tr><td colspan='6' style='text-align:center;color:#64748B;padding:1.1rem;'>Sin filas todavía. Usa «+ Agregar fila a la Matriz IPERC» arriba para añadir los peligros de tu empresa.</td></tr>";
+      return;
+    }
     tb.innerHTML = ROWS.map(function(r, idx){
       var e = evalRow(r);
       var bg = e.score >= 25 ? "#FEF2F2;color:#991B1B" : (e.score >= 17 ? "#FFFBEB;color:#92400E" : "#ECFDF5;color:#065F46");
@@ -405,6 +413,13 @@
       return "<tr><td><strong>" + escPe(r.area) + "</strong>" + demoTag + "</td><td>" + escPe(r.peligro) + "</td><td>" + e.prob + " × " + r.sev + " = <strong>" + e.score + "</strong></td><td><span style='display:inline-block;padding:.15rem .5rem;border-radius:999px;font-size:.75rem;font-weight:700;background:" + bg + ";'>" + escPe(e.lvl) + "</span></td><td>" + escPe(r.ctrl) + "</td><td><button type='button' class='btn btn-soft' style='min-height:34px;padding:.25rem .55rem;font-size:.76rem;' onclick='delIperc(" + idx + ")'>Quitar</button></td></tr>";
     }).join("");
   }
+
+  window.clearDemoRows = function(){
+    ROWS = ROWS.filter(function(r){ return !r.isDemo; });
+    var st = document.getElementById("peStatusMsg");
+    if (st) { st.textContent = "✓ Filas de ejemplo eliminadas. Agrega ahora las áreas reales de tu empresa."; setTimeout(function(){ st.textContent = ""; }, 3200); }
+    renderIperc();
+  };
 
   window.addIperc = function(){
     var area = (document.getElementById("peArea").value || "").trim() || "Área Operativa";
@@ -432,6 +447,7 @@
 
   window.dlIpercDocx = function(){
     if (!window.BivecDocxApa7) { alert("El módulo Word aún está cargando. Intenta de nuevo en un segundo."); return; }
+    if (!ROWS.length) { alert("Agrega al menos 1 fila a la Matriz IPERC antes de descargar el Word."); return; }
     var demoCount = ROWS.filter(function(r){ return r.isDemo; }).length;
     if (demoCount > 0 && !window.confirm("La matriz incluye " + demoCount + " filas de ejemplo. ¿Deseas descargar el Word con ellas (puedes editarlas en Word o quitarlas primero)?")) return;
     var org = (document.getElementById("peOrg").value || "[RAZÓN SOCIAL DE LA EMPRESA]").trim();

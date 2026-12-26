@@ -145,8 +145,8 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261226v201" />
-  <script src="/shared/bivec-chrome.js?v=20261226v205" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261226v206" />
+  <script src="/shared/bivec-chrome.js?v=20261226v206" defer></script>
   <script src="/shared/bivec-docx-apa7.js?v=20261225v192" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
@@ -292,7 +292,7 @@
   <div class="eyebrow">Alternativa Web a G*Power 3.1 · A Priori y Post-Hoc · Word APA 7</div>
   <h1>Calculadora de Potencia Estadística Online (Alternativa Web a G*Power 3.1)</h1>
   <p class="lead">Calcula cuántos participantes necesita tu estudio o qué potencia estadística lograste (alternativa online a G*Power) para pruebas t, correlación, ANOVA y Chi-cuadrado, con informe Word APA 7.</p>
-  <div class="when-box"><div><strong>¿Cuándo usar esta calculadora?</strong> Úsala al redactar la sección <strong>Participantes / Tamaño muestral</strong> de tu protocolo o tesis para calcular cuántos participantes necesitas a priori (ej. α = 0,05, 1 - β = 0,80) según tu prueba inferencial.</div></div>
+  <div class="when-box"><div><strong>¿Cuándo usar esta calculadora?</strong> Úsala cuando tu hipótesis compara grupos o correlaciona variables (t, ANOVA, r, χ²). <em>¿Solo quieres saber a cuántas personas encuestar de una población total (ej. 500 alumnos) con ±5 % de error?</em> Usa mejor la <a href="/herramientas/tamano-muestral-tesis/" style="color:#142B47;font-weight:700;text-decoration:underline;">Calculadora de Tamaño Muestral (Cochran) →</a>.</div></div>
 
   
   <div class="grid-2">
@@ -313,17 +313,22 @@
         </select>
       </div>
       <div class="in-row">
-        <div class="field"><label for="inEff" id="lblEff">Tamaño del efecto (d de Cohen)</label><input id="inEff" type="number" step="0.01" min="0.05" max="3" value="0.50" oninput="runCalc()" /></div>
-        <div class="field"><label for="inAlpha">Nivel de significancia (α)</label><select id="inAlpha" onchange="runCalc()"><option value="0.05" selected>0,05 (Estándar)</option><option value="0.01">0,01 (Estricto)</option><option value="0.10">0,10 (Exploratorio)</option></select></div>
+        <div class="field"><label for="inEff" id="lblEff"><span id="lblEffTxt">Tamaño del efecto (d de Cohen)</span> <button type="button" class="bvc-q-btn" aria-label="¿Qué es el tamaño del efecto?" data-bvc-tip="Qué tan grande esperas que sea la diferencia o relación real en tu estudio. Si no tienes un estudio previo, haz clic en «Mediano (recomendado)» — es el estándar en tesis.">?</button></label><input id="inEff" type="number" step="0.01" min="0.05" max="3" value="0.50" oninput="syncEffChips();runCalc()" /></div>
+        <div class="field"><label for="inAlpha">Nivel de significancia (α) <button type="button" class="bvc-q-btn" aria-label="¿Qué es alfa?" data-bvc-tip="Margen de falso positivo tolerado. En el 95 % de las tesis y artículos se deja en 0,05 (estándar).">?</button></label><select id="inAlpha" onchange="runCalc()"><option value="0.05" selected>0,05 (Estándar)</option><option value="0.01">0,01 (Estricto)</option><option value="0.10">0,10 (Exploratorio)</option></select></div>
+      </div>
+      <div id="effChips" style="display:flex;flex-wrap:wrap;gap:.4rem;margin:-.2rem 0 .75rem;" role="group" aria-label="Elegir tamaño del efecto en 1 clic">
+        <button type="button" class="mpill" id="chipS" onclick="pickEffPreset(0)" style="padding:.32rem .68rem;font-size:.77rem;">Pequeño (0,20)</button>
+        <button type="button" class="mpill active" id="chipM" onclick="pickEffPreset(1)" style="padding:.32rem .68rem;font-size:.77rem;">Mediano · recomendado (0,50)</button>
+        <button type="button" class="mpill" id="chipL" onclick="pickEffPreset(2)" style="padding:.32rem .68rem;font-size:.77rem;">Grande (0,80)</button>
       </div>
       <div class="in-row">
-        <div class="field" id="wrapPower"><label for="inPower">Potencia objetivo (1 - β)</label><select id="inPower" onchange="runCalc()"><option value="0.80" selected>0,80 (80 % estándar)</option><option value="0.85">0,85 (85 %)</option><option value="0.90">0,90 (90 % alto)</option><option value="0.95">0,95 (95 % clínico)</option></select></div>
+        <div class="field" id="wrapPower"><label for="inPower">Potencia objetivo (1 - β) <button type="button" class="bvc-q-btn" aria-label="¿Qué es la potencia estadística?" data-bvc-tip="Probabilidad de detectar una diferencia real si realmente existe. 0,80 (80 %) es el mínimo estándar en tesis; 0,90 se usa en ensayos clínicos.">?</button></label><select id="inPower" onchange="runCalc()"><option value="0.80" selected>0,80 (80 % estándar)</option><option value="0.85">0,85 (85 %)</option><option value="0.90">0,90 (90 % alto)</option><option value="0.95">0,95 (95 % clínico)</option></select></div>
         <div class="field" id="wrapN" style="display:none;"><label for="inN">Muestra total disponible (N)</label><input id="inN" type="number" min="6" max="50000" value="100" oninput="runCalc()" /></div>
-        <div class="field" id="wrapTails"><label for="inTails">Colas de contraste</label><select id="inTails" onchange="runCalc()"><option value="2" selected>Bilateral (2 colas)</option><option value="1">Unilateral (1 cola)</option></select></div>
+        <div class="field" id="wrapTails"><label for="inTails">Colas de contraste <button type="button" class="bvc-q-btn" aria-label="¿Qué son las colas de contraste?" data-bvc-tip="Bilateral (2 colas) evalúa si hay diferencia en cualquier sentido (sube o baja) y es lo que casi todos los jurados piden. Unilateral (1 cola) solo si tu hipótesis predice una sola dirección.">?</button></label><select id="inTails" onchange="runCalc()"><option value="2" selected>Bilateral (2 colas)</option><option value="1">Unilateral (1 cola)</option></select></div>
       </div>
       <div class="in-row" id="wrapExtra" style="display:none;">
         <div class="field"><label for="inExtra" id="lblExtra">Número de grupos (k)</label><input id="inExtra" type="number" min="1" max="30" value="3" oninput="runCalc()" /></div>
-        <div class="field"><label for="inRatio">Razón de asignación (n₂ / n₁)</label><input id="inRatio" type="number" step="0.1" min="0.2" max="5" value="1" oninput="runCalc()" /></div>
+        <div class="field"><label for="inRatio">Razón de asignación (n₂ / n₁) <button type="button" class="bvc-q-btn" aria-label="¿Qué es la razón de asignación?" data-bvc-tip="Proporción de personas entre tus dos grupos. Déjalo en 1 si ambos grupos tendrán el mismo tamaño (ej. 64 y 64). Usa 2 si el grupo 2 tendrá el doble de personas que el grupo 1.">?</button></label><input id="inRatio" type="number" step="0.1" min="0.2" max="5" value="1" oninput="runCalc()" /></div>
       </div>
       <div class="mini-guide" id="benchHint">Referencia Cohen (1988): d = 0,20 pequeño · d = 0,50 mediano · d = 0,80 grande.</div>
     </section>
@@ -369,7 +374,33 @@
     </div>
   </section>
 
-  <div class="bvc-fresh-meta" style="margin-top:1.75rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Autoría técnica: <a href="/nosotros/" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Última revisión: <time datetime="2026-12-25">25 dic 2026</time></span><span>Cálculo 100 % local (0 PII) · Paridad verificada con R y SciPy</span></div>
+    <section class="bvc-calc-bridge" aria-label="Tests validados y suite gratuita de BIVEC Open Lab">
+    <h2>¿Necesitas recolectar tus datos con un test validado y gratis (0 PII)?</h2>
+    <p class="bvc-br-sub">Aplica cualquiera de nuestros 7 instrumentos abiertos en español en 1 clic (escalas universales hasta 200 casos, Rosenberg local y suites MX/EC) y descarga tu base limpia para SPSS, Jamovi o R:</p>
+    <div class="bvc-br-grid">
+      <a class="bvc-br-card" href="/test-big-five-es/">
+        <strong>Test Big Five (BF-ES) →</strong>
+        <span>Personalidad · 120 ítems · 30 facetas · Manual con DOI Zenodo.</span>
+      </a>
+      <a class="bvc-br-card" href="/test-phq-gad-es/">
+        <strong>Depresión y Ansiedad (PHQ-9 / GAD-7) →</strong>
+        <span>16 ítems · Baremos hispanos N = 275.908 · Seguimiento RCI.</span>
+      </a>
+      <a class="bvc-br-card" href="/test-orientacion-vocacional/">
+        <strong>Orientación Vocacional (Holland) →</strong>
+        <span>30 actividades O*NET · 22 países · Word editable con gráficos.</span>
+      </a>
+      <a class="bvc-br-card" href="/test-burnout-cbi/">
+        <strong>Test de Burnout Laboral (CBI-19) →</strong>
+        <span>Alternativa abierta al Maslach MBI · 3 subescalas · Suite B2B.</span>
+      </a>
+    </div>
+    <div class="bvc-br-foot">
+      <span>¿Usas tu propia encuesta? <a href="/herramientas/limpiar-encuestas-excel/">Limpia tu Excel de Google Forms</a> · <a href="/tesis/">Matriz APA 7 para tesis</a> · <a href="/evaluacion/">Ver los 7 instrumentos</a></span>
+    </div>
+  </section>
+
+<div class="bvc-fresh-meta" style="margin-top:1.75rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Autoría técnica: <a href="/nosotros/" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Última revisión: <time datetime="2026-12-25">25 dic 2026</time></span><span>Cálculo 100 % local (0 PII) · Paridad verificada con R y SciPy</span></div>
 </main>
 <!-- BIVEC:FOOTER:START -->
 <footer class="bvc-ftr">
@@ -430,18 +461,33 @@
   </div>
 </footer>
 <!-- BIVEC:FOOTER:END -->
-<script src="/shared/bivec-stats-core.js?v=20261225v192"></script>
+<script src="/shared/bivec-stats-core.js?v=20261226v206"></script>
 <script>
 (function(){
   var S = window.BivecStatsCore, MODE = "apriori", LAST = null;
   var META = {
-    t_ind: { name: "t de Student para muestras independientes", effLbl: "d de Cohen", def: 0.50, hint: "Cohen (1988): d = 0,20 pequeño · 0,50 mediano · 0,80 grande.", extra: false, ratio: true, tails: true },
-    t_paired: { name: "t de Student para muestras relacionadas (Pre-Post)", effLbl: "d_z de Cohen", def: 0.50, hint: "Cohen (1988): d_z = 0,20 pequeño · 0,50 mediano · 0,80 grande.", extra: false, ratio: false, tails: true },
-    anova: { name: "ANOVA de un factor (efectos fijos)", effLbl: "f de Cohen", def: 0.25, hint: "Cohen (1988): f = 0,10 pequeño · 0,25 mediano · 0,40 grande.", extra: "Número de grupos (k)", extraDef: 3, ratio: false, tails: false },
-    corr: { name: "Correlación bivariada (r)", effLbl: "Correlación esperada (r)", def: 0.30, hint: "Cohen (1988): r = 0,10 pequeño · 0,30 mediano · 0,50 grande.", extra: false, ratio: false, tails: true },
-    chi2: { name: "Chi-cuadrado (bondad o contingencia)", effLbl: "w de Cohen", def: 0.30, hint: "Cohen (1988): w = 0,10 pequeño · 0,30 mediano · 0,50 grande. gl = (filas-1)(cols-1).", extra: "Grados de libertad (gl)", extraDef: 2, ratio: false, tails: false }
+    t_ind: { name: "t de Student para muestras independientes", effLbl: "d de Cohen", def: 0.50, presets: [0.20, 0.50, 0.80], hint: "Cohen (1988): d = 0,20 pequeño · 0,50 mediano · 0,80 grande.", extra: false, ratio: true, tails: true },
+    t_paired: { name: "t de Student para muestras relacionadas (Pre-Post)", effLbl: "d_z de Cohen", def: 0.50, presets: [0.20, 0.50, 0.80], hint: "Cohen (1988): d_z = 0,20 pequeño · 0,50 mediano · 0,80 grande.", extra: false, ratio: false, tails: true },
+    anova: { name: "ANOVA de un factor (efectos fijos)", effLbl: "f de Cohen", def: 0.25, presets: [0.10, 0.25, 0.40], hint: "Cohen (1988): f = 0,10 pequeño · 0,25 mediano · 0,40 grande.", extra: "Número de grupos (k)", extraDef: 3, ratio: false, tails: false },
+    corr: { name: "Correlación bivariada (r)", effLbl: "Correlación esperada (r)", def: 0.30, presets: [0.10, 0.30, 0.50], hint: "Cohen (1988): r = 0,10 pequeño · 0,30 mediano · 0,50 grande.", extra: false, ratio: false, tails: true },
+    chi2: { name: "Chi-cuadrado (bondad o contingencia)", effLbl: "w de Cohen", def: 0.30, presets: [0.10, 0.30, 0.50], hint: "Cohen (1988): w = 0,10 pequeño · 0,30 mediano · 0,50 grande. gl = (filas-1)(cols-1).", extra: "Grados de libertad (gl)", extraDef: 2, ratio: false, tails: false }
   };
   window.msg = function(t){ var e=document.getElementById("stMsg"); if(!e)return; e.textContent=t; setTimeout(function(){e.textContent="";},2500); };
+  window.syncEffChips = function(){
+    var t = document.getElementById("selTest").value, m = META[t], cur = parseFloat(document.getElementById("inEff").value);
+    var ids = ["chipS","chipM","chipL"];
+    ids.forEach(function(id, i){
+      var btn = document.getElementById(id);
+      if (btn) btn.classList.toggle("active", Number.isFinite(cur) && Math.abs(cur - m.presets[i]) < 0.005);
+    });
+  };
+  window.pickEffPreset = function(idx){
+    var t = document.getElementById("selTest").value, m = META[t];
+    if (!m || !m.presets[idx]) return;
+    document.getElementById("inEff").value = m.presets[idx].toFixed(2);
+    window.syncEffChips();
+    window.runCalc();
+  };
   window.setMode = function(m){
     MODE = m;
     document.getElementById("mApriori").classList.toggle("active", m === "apriori");
@@ -455,8 +501,15 @@
   window.onTestChange = function(){
     var t = document.getElementById("selTest").value;
     var m = META[t];
-    document.getElementById("lblEff").textContent = "Tamaño del efecto (" + m.effLbl + ")";
+    var lblSpan = document.getElementById("lblEffTxt");
+    if (lblSpan) lblSpan.textContent = "Tamaño del efecto (" + m.effLbl + ")";
     document.getElementById("inEff").value = m.def.toFixed(2);
+    var lbls = ["Pequeño", "Mediano · recomendado", "Grande"];
+    ["chipS","chipM","chipL"].forEach(function(id, i){
+      var b = document.getElementById(id);
+      if (b) b.textContent = lbls[i] + " (" + m.presets[i].toFixed(2).replace(".", ",") + ")";
+    });
+    window.syncEffChips();
     document.getElementById("benchHint").textContent = m.hint;
     document.getElementById("wrapTails").style.display = m.tails ? "block" : "none";
     var showExtra = !!(m.extra || m.ratio);

@@ -8,7 +8,7 @@
  *  - Built-in deterministic N=300 multilingual demo dataset generator (ES/EN/PT)
  */
 
-import { createMulberry32, SEEDS } from './prng.js?v=4';
+import { createMulberry32, SEEDS } from './prng.js?v=5';
 import {
   computeLongString,
   computeIRV,
@@ -17,9 +17,9 @@ import {
   computePsychSynAnt,
   computeMahalanobis,
   computeRTEM
-} from './indices.js?v=4';
-import { computeOpenTextForensics } from './text-forensics.js?v=4';
-import { computeSensitivityReport, precomputeRawSensitivity, detectProbableUnreversedItems } from './sensitivity.js?v=4';
+} from './indices.js?v=5';
+import { computeOpenTextForensics } from './text-forensics.js?v=5';
+import { computeSensitivityReport, precomputeRawSensitivity, detectProbableUnreversedItems } from './sensitivity.js?v=5';
 
 export const ENGINE_VERSION = '1.0.0';
 

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Generador de Baremos y Percentiles Online Gratis | BIVEC</title>
-  <meta name="description" content="Crea baremos gratis para tesis pegando desde Excel: calcula percentiles, puntuaciones Z, T, estaninos y niveles en tabla APA 7 y CSV." />
+  <title>Baremos Escala Likert, Stanones y Percentiles Excel | BIVEC</title>
+  <meta name="description" content="Crea baremos de escala Likert, Stanones (Bajo/Medio/Alto), percentiles, puntajes Z, T y estaninos pegando desde Excel. Tabla Word APA 7 y CSV gratis." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://somosbivec.com/herramientas/generador-baremos-percentiles/" />
   <link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/generador-baremos-percentiles/" />
@@ -163,8 +163,8 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261226v201" />
-  <script src="/shared/bivec-chrome.js?v=20261226v205" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261226v206" />
+  <script src="/shared/bivec-chrome.js?v=20261226v206" defer></script>
 <script src="/shared/bivec-docx-apa7.js?v=20261225v192" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
@@ -382,8 +382,8 @@
         <div class="kpi-grid">
           <div class="kpi"><span>Personas (n)</span><strong id="kN">--</strong></div>
           <div class="kpi"><span>Promedio (DE)</span><strong id="kMean">--</strong></div>
-          <div class="kpi"><span>Mediana (RIC)</span><strong id="kMed">--</strong></div>
-          <div class="kpi"><span>Asimetría</span><strong id="kSkew">--</strong></div>
+          <div class="kpi"><span>Mediana (RIC) <button type="button" class="bvc-q-btn" aria-label="¿Percentiles o Stanones?" data-bvc-tip="Usa Percentiles (o Nivel Bajo/Medio/Alto por terciles) si tus puntajes son asimétricos; usa Stanones (Media ± 0,75·DE) si tus puntajes siguen una campana normal.">?</button></span><strong id="kMed">--</strong></div>
+          <div class="kpi"><span>Asimetría <button type="button" class="bvc-q-btn" aria-label="¿Por qué importa la asimetría al baremar?" data-bvc-tip="Si la asimetría está entre -1 y +1, los puntajes Z/T y Stanones funcionan bien. Si supera ±1, conviene clasificar por percentiles empíricos.">?</button></span><strong id="kSkew">--</strong></div>
         </div>
 
         <div id="distNote" class="dist-note dist-ok"></div>

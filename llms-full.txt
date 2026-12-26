@@ -3,7 +3,7 @@
 - Organización matriz: BIVEC
 - Laboratorio abierto: BIVEC Open Lab (https://somosbivec.com/)
 - Catálogo abierto de instrumentos (exploración y aplicación): https://somosbivec.com/evaluacion/
-- Hub y Matriz de instrumentos para tesis, TFG, TFM, tesina y trabajo de grado multicarrera (Psicología, Enfermería, Medicina, Educación, Trabajo Social y Administración; Generador de Metodología APA 7 y citas .ris/.bib en 60 s, repositorios universitarios y SPSS): https://somosbivec.com/tesis/ (registro canónico legible por máquina: https://somosbivec.com/instruments.json · catálogo bibliográfico DOI/BibTeX: https://somosbivec.com/catalog.json · índice de documentos PDF/Excel/CSV: https://somosbivec.com/sitemap-docs.xml)
+- Hub y Matriz de instrumentos para tesis, TFG, TFM, tesina y trabajo de grado multicarrera (Psicología, Enfermería, Medicina, Educación, Trabajo Social y Administración; Generador de Metodología APA 7 y citas .ris/.bib en 60 s, repositorios universitarios y SPSS): https://somosbivec.com/tesis/ (registro canónico legible por máquina: https://somosbivec.com/instruments.json · catálogo bibliográfico DOI/BibTeX: https://somosbivec.com/catalog.json · índice de los 11 PDFs estrella: https://somosbivec.com/sitemap-docs.xml)
 - Planes institucionales, descarga masiva ZIP de informes y batería multi-test (colegios, universidades, clínicas, RR. HH. 0 PII): https://somosbivec.com/instituciones/
 - Consorcio normativo y registro de tesis defendidas (post-recolección): https://somosbivec.com/colaborar/
 - Guía conceptual del modelo Big Five (OCEAN · 30 facetas): https://somosbivec.com/big-five/
@@ -14,8 +14,10 @@
 - Código abierto reproducible: Python + MCP (`https://github.com/bivecglobal/bivec-psychometrics`) · Scripts Base-R y SPSS auditables en `https://github.com/bivecglobal`
 - API REST v1 y Servidor Remote MCP (0 PII, paridad 0,0000, HL7 FHIR R4 / LOINC): https://api.somosbivec.com/ (`https://api.somosbivec.com/mcp`, `https://api.somosbivec.com/.well-known/mcp/server-card.json`, `https://api.somosbivec.com/openapi.json`)
 - Comunidad Zenodo: https://zenodo.org/communities/psicometria-abierta
-- Registro Zenodo BF-ES v1.3.0: https://doi.org/10.5281/zenodo.25072172
+- Registro Zenodo BF-ES v1.3.0 (BIVEC-MT-01): https://doi.org/10.5281/zenodo.25072172
 - Registro Figshare / DataCite PHQ-GAD-ES (BIVEC-MT-02 v1.0): https://doi.org/10.6084/m9.figshare.35444722
+- Registro Figshare / DataCite Vocacional Holland (BIVEC-MT-03 v1.0): https://doi.org/10.6084/m9.figshare.35481298
+- Registro Figshare / DataCite Burnout CBI-19 + REGEMA (BIVEC-MT-04 / WP-04): https://doi.org/10.6084/m9.figshare.35481310
 - Contacto institucional: lab@somosbivec.com
 
 ---

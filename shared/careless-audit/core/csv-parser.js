@@ -7,7 +7,7 @@
  * Excel formula errors (#N/A), duplicate headers, prototype-pollution safe Maps.
  */
 
-import { parseXlsx } from './zip-ooxml.js?v=4';
+import { parseXlsx } from './zip-ooxml.js?v=5';
 
 const EXCEL_ERROR_RE = /^#(N\/A|DIV\/0!|VALUE!|REF!|NAME\?|NUM!|NULL!)$/i;
 const MISSING_TOKENS = new Set([

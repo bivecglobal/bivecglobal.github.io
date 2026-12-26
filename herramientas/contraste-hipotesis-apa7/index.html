@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Selector Estadístico: Wilcoxon y Kruskal-Wallis | BIVEC</title>
-  <meta name="description" content="Suite inferencial para tesis: calcula Wilcoxon, Kruskal-Wallis y t de Student, o abre Spearman, Chi² y Mann-Whitney con tabla Word APA 7." />
+  <title>¿Qué Prueba Estadística Usar en tu Tesis? Selector APA 7 | BIVEC</title>
+  <meta name="description" content="Elige la prueba estadística correcta para tu tesis según tu diseño (correlación, 2 grupos, antes-después o 3+ grupos), pega desde Excel y baja tu tabla Word APA 7." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://somosbivec.com/herramientas/contraste-hipotesis-apa7/" />
   <link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/contraste-hipotesis-apa7/" />
@@ -13,8 +13,8 @@
   <meta name="theme-color" content="#FFFFFF" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="BIVEC Open Lab" />
-  <meta property="og:title" content="Calculadora de Contraste de Hipótesis APA 7 (Spearman, Pearson, Chi², Mann-Whitney, Wilcoxon, Kruskal-Wallis)" />
-  <meta property="og:description" content="Ejecuta las 7 pruebas inferenciales más usadas en tesis cuantitativas 100 % en tu navegador y descarga tu tabla lista en Word (.docx) formato APA 7." />
+  <meta property="og:title" content="¿Qué Prueba Estadística Usar en tu Tesis? Selector y Calculadora APA 7" />
+  <meta property="og:description" content="Selecciona y ejecuta al instante la prueba estadística adecuada para tu tesis 100 % en tu navegador y descarga tu tabla lista en Word (.docx) formato APA 7." />
   <meta property="og:url" content="https://somosbivec.com/herramientas/contraste-hipotesis-apa7/" />
   <meta property="og:image" content="https://somosbivec.com/og-bivec.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -44,14 +44,14 @@
     },
     {
       "@type": "WebApplication",
-      "name": "Motor de Contraste de Hipótesis APA 7: BIVEC Open Lab",
+      "name": "Selector de Prueba Estadística y Contraste de Hipótesis APA 7: BIVEC Open Lab",
       "url": "https://somosbivec.com/herramientas/contraste-hipotesis-apa7/",
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "Web",
       "inLanguage": "es",
       "isAccessibleForFree": true,
       "datePublished": "2026-12-20",
-      "dateModified": "2026-12-20",
+      "dateModified": "2026-12-26",
       "author": {
         "@id": "https://somosbivec.com/nosotros/#person"
       },
@@ -82,8 +82,45 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Contraste de Hipótesis APA 7",
+          "name": "Selector de Prueba Estadística APA 7",
           "item": "https://somosbivec.com/herramientas/contraste-hipotesis-apa7/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cómo sé si debo usar una prueba paramétrica o no paramétrica en mi tesis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Primero verifica la normalidad de tus puntajes (Shapiro-Wilk o Kolmogorov-Smirnov). Si tus datos son normales y numéricos continuos usa Pearson, t de Student o ANOVA; si son escalas Likert ordinales o no cumplen normalidad (p < 0,05), usa Spearman, Mann-Whitney, Wilcoxon o Kruskal-Wallis."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué prueba estadística usar para comparar Antes y Después en las mismas personas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Para medidas repetidas (Pre-Post en el mismo grupo) usa t de Student para muestras relacionadas si las diferencias son normales, o la prueba de rangos con signo de Wilcoxon si los datos no son normales o la muestra es pequeña."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué prueba usar si comparo 3 o más grupos independientes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Si los grupos cumplen normalidad y homogeneidad de varianzas, usa ANOVA de un factor (con post-hoc Tukey). Si no cumplen normalidad o son escalas ordinales, usa la prueba de Kruskal-Wallis (con post-hoc Dunn-Bonferroni)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué exige la norma APA 7 al reportar una prueba de hipótesis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "APA 7 exige reportar los descriptivos (Media y DE o Mediana y RIC), el estadístico de prueba (t, U, W, H, r o chi-cuadrado), el valor p exacto (o p < 0,001) y siempre una medida de tamaño del efecto (como d de Cohen, r biserial, V de Cramér o épsilon cuadrado)."
+          }
         }
       ]
     }
@@ -94,8 +131,8 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261226v201" />
-  <script src="/shared/bivec-chrome.js?v=20261226v205" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261226v206" />
+  <script src="/shared/bivec-chrome.js?v=20261226v206" defer></script>
 <script src="/shared/bivec-docx-apa7.js?v=20261225v192" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
@@ -233,11 +270,11 @@
 
 <main id="main-content">
   <nav class="bvc-crumb" aria-label="Ruta de navegación">
-    <a href="/herramientas/">← Herramientas gratis</a><span>/</span><span aria-current="page">Selector de prueba, Wilcoxon y Kruskal-Wallis</span>
+    <a href="/herramientas/">← Herramientas gratis</a><span>/</span><span aria-current="page">¿Qué prueba estadística usar? (Selector APA 7)</span>
   </nav>
-  <h1>Selector de Prueba Estadística, Wilcoxon y Kruskal-Wallis (Word APA 7)</h1>
-  <p class="lead" style="margin:0 0 0.75rem;">Elige la prueba que exige tu diseño (antes vs. después, 3 o más grupos, o contraste general), pega tus columnas de Excel y descarga la tabla lista en Word APA 7.</p>
-  <p style="margin:0 0 1.1rem;font-size:0.83rem;color:var(--muted);">¿Buscas una guía y calculadora dedicada con gráficos para una sola prueba? Abre directo <a href="/herramientas/correlacion-spearman-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Spearman y Pearson</a>, <a href="/herramientas/chi-cuadrado-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Chi-cuadrado y Fisher</a> o <a href="/herramientas/u-de-mann-whitney-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">U de Mann-Whitney y Welch</a>.</p>
+  <h1>¿Qué Prueba Estadística Usar en tu Tesis? Selector APA 7</h1>
+  <p class="lead" style="margin:0 0 0.75rem;">Elige tu objetivo abajo (relacionar 2 variables, cruzar categorías, comparar 2 grupos, antes vs. después o 3+ grupos), pega tus columnas de Excel y baja la tabla lista en Word APA 7.</p>
+  <p style="margin:0 0 1.1rem;font-size:0.83rem;color:var(--muted);">¿Prefieres una calculadora dedicada paso a paso para una sola prueba? Abre directo <a href="/herramientas/correlacion-spearman-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Spearman/Pearson</a>, <a href="/herramientas/chi-cuadrado-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Chi²/Fisher</a>, <a href="/herramientas/t-de-student-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">t de Student</a>, <a href="/herramientas/u-de-mann-whitney-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Mann-Whitney</a>, <a href="/herramientas/prueba-wilcoxon-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Wilcoxon</a>, <a href="/herramientas/anova-un-factor-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">ANOVA</a> o <a href="/herramientas/kruskal-wallis-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Kruskal-Wallis</a>.</p>
 
   <div class="tabs" role="tablist" aria-label="Selector de prueba estadística">
     <button type="button" class="tab active" data-m="corr" onclick="setHypMode('corr',this)" role="tab" aria-selected="true">1. Relacionar 2 variables (Spearman / Pearson)</button>
@@ -251,7 +288,7 @@
     <section class="card" aria-label="Entrada de datos">
       <h2 id="inHeading">1. Pega 2 columnas desde Excel (Variable 1 y Variable 2)</h2>
       <div id="inGuide" class="mini-guide">Cada fila es una misma persona. Puedes incluir los nombres de las columnas arriba.</div>
-      <textarea id="hypInput" oninput="calcHyp()" spellcheck="false" placeholder="Copia tus 2 columnas en Excel y pégalas aquí. Ejemplo:&#10;Estres   Rendimiento&#10;78       12&#10;65       15&#10;52       17&#10;41       19" aria-label="Copia tus 2 columnas en Excel y pégalas aquí. Ejemplo:&#10;Estres   Rendimiento&#10;78       12&#10;65       15&#10;52       17&#10;41       19"></textarea>
+      <textarea id="hypInput" oninput="calcHyp()" spellcheck="false" placeholder="Copia tus 2 columnas en Excel y pégalas aquí. Ejemplo:&#10;Estres   Rendimiento&#10;78       12&#10;65       15&#10;52       17&#10;41       19" aria-label="Pega tus columnas de Excel para ejecutar la prueba estadística seleccionada"></textarea>
       <div class="btn-row">
         <button type="button" class="btn" onclick="pasteHypClipboard()">Pegar desde Excel</button>
         <button type="button" class="btn btn-soft" onclick="loadCurrentExample()">Probar con un ejemplo</button>
@@ -302,6 +339,16 @@
     </section>
   </div>
   <p style="margin-top:1.75rem;padding-top:1rem;border-top:1px solid var(--line);font-size:0.8rem;color:var(--muted);">Autoría metodológica: <a href="/nosotros/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer" style="color:var(--brand);font-weight:600;text-decoration:underline;">ORCID 0009-0001-3526-946X</a> · BIVEC Open Lab)</p>
+
+  <section style="margin:1.75rem 0 0;" aria-label="Preguntas frecuentes sobre elección de pruebas estadísticas">
+    <h2 style="font-size:1.12rem;margin:0 0 .75rem;color:var(--brand);">Preguntas frecuentes: cómo elegir tu prueba estadística</h2>
+    <div style="display:grid;gap:.55rem;">
+      <details style="border:1px solid var(--line);border-radius:11px;padding:.72rem .95rem;background:#fff;" open><summary style="cursor:pointer;font-weight:700;font-size:.88rem;color:var(--ink);">¿Cómo sé si debo usar una prueba paramétrica o no paramétrica en mi tesis?</summary><p style="margin:.45rem 0 0;font-size:.84rem;color:var(--muted);line-height:1.58;">Primero verifica la normalidad de tus puntajes en nuestra <a href="/herramientas/prueba-normalidad-shapiro-wilk/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Prueba de Normalidad (Shapiro-Wilk / K-S)</a>. Si tus datos son normales y numéricos continuos usa Pearson, t de Student o ANOVA; si usas escalas Likert ordinales o no cumplen normalidad (p &lt; 0,05), usa Spearman, Mann-Whitney, Wilcoxon o Kruskal-Wallis.</p></details>
+      <details style="border:1px solid var(--line);border-radius:11px;padding:.72rem .95rem;background:#fff;"><summary style="cursor:pointer;font-weight:700;font-size:.88rem;color:var(--ink);">¿Qué prueba estadística usar para comparar Antes y Después en las mismas personas?</summary><p style="margin:.45rem 0 0;font-size:.84rem;color:var(--muted);line-height:1.58;">Para medidas repetidas (Pre-Post en el mismo grupo) usa <a href="/herramientas/t-de-student-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">t de Student relacionada</a> si las diferencias son normales, o la <a href="/herramientas/prueba-wilcoxon-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">prueba de Wilcoxon</a> si no hay normalidad o la muestra es pequeña.</p></details>
+      <details style="border:1px solid var(--line);border-radius:11px;padding:.72rem .95rem;background:#fff;"><summary style="cursor:pointer;font-weight:700;font-size:.88rem;color:var(--ink);">¿Qué prueba usar si comparo 3 o más grupos independientes?</summary><p style="margin:.45rem 0 0;font-size:.84rem;color:var(--muted);line-height:1.58;">Si los grupos cumplen normalidad y varianzas similares, usa <a href="/herramientas/anova-un-factor-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">ANOVA de un factor</a> (con post-hoc Tukey). Si no cumplen normalidad o trabajas con escalas ordinales, usa <a href="/herramientas/kruskal-wallis-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Kruskal-Wallis</a> (con post-hoc Dunn-Bonferroni).</p></details>
+      <details style="border:1px solid var(--line);border-radius:11px;padding:.72rem .95rem;background:#fff;"><summary style="cursor:pointer;font-weight:700;font-size:.88rem;color:var(--ink);">¿Qué exige la norma APA 7 al reportar una prueba de hipótesis?</summary><p style="margin:.45rem 0 0;font-size:.84rem;color:var(--muted);line-height:1.58;">APA 7 exige reportar los descriptivos (Media y DE o Mediana y RIC), el estadístico de prueba (t, U, W, H, r o χ²), el valor p exacto (o p &lt; 0,001) y siempre una medida de tamaño del efecto (d de Cohen, r biserial, V de Cramér o épsilon cuadrado ε²).</p></details>
+    </div>
+  </section>
 
   <section class="bvc-calc-bridge" style="margin-top:1.4rem;border-top-color:#0F766E;" aria-label="Calculadoras dedicadas por prueba estadística">
     <h2>¿Prefieres una calculadora dedicada con guía paso a paso y tabla Word ampliada?</h2>
