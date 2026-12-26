@@ -15,6 +15,13 @@
 /riesgo-psicosocial-ecuador/archivos /riesgo-psicosocial-ecuador/recursos/ 301
 /riesgo-psicosocial-ecuador/archivos/ /riesgo-psicosocial-ecuador/recursos/ 301
 
+# Consolidar www.somosbivec.com hacia el dominio raíz canónico somosbivec.com
+https://www.somosbivec.com/* https://somosbivec.com/:splat 301
+
+# Redirección directa de /planes/ hacia la tabla de planes en /instituciones/#planes
+/planes /instituciones/#planes 301
+/planes/ /instituciones/#planes 301
+
 # Redirecciones limpias de rutas heredadas de consultoría hacia BIVEC Open Lab
 /acerca-de /nosotros/ 301
 /acerca-de/* /nosotros/ 301

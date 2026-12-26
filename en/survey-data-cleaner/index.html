@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Free Survey Data Cleaner: Likert to Numbers &amp; Straightlining</title>
+  <meta name="description" content="Clean Google Forms &amp; Excel surveys locally. Convert Likert text to numbers, reverse-code items &amp; flag straightlining, speeders or duplicates for SPSS/Jamovi." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://somosbivec.com/en/survey-data-cleaner/" />
+  <link rel="alternate" hreflang="en" href="https://somosbivec.com/en/survey-data-cleaner/" />
+  <link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/limpiar-encuestas-excel/" />
+  <link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/limpeza-dados-questionario/" />
+  <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/en/survey-data-cleaner/" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BIVEC Open Lab" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Free Survey Data Cleaner: Convert Likert Text to Numbers &amp; Flag Bad Responses" />
+  <meta property="og:description" content="100% browser-local (0-upload, IRB/GDPR-safe): convert Google Forms &amp; Qualtrics Likert text to numbers, reverse-code items, detect straightlining/speeders/random responses without R, and export clean SPSS/Jamovi Excel + APA 7." />
+  <meta property="og:url" content="https://somosbivec.com/en/survey-data-cleaner/" />
+  <meta property="og:image" content="https://somosbivec.com/og-bivec.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://somosbivec.com/#organization",
+      "name": "BIVEC Open Lab",
+      "url": "https://somosbivec.com/",
+      "sameAs": [
+        "https://github.com/bivecglobal",
+        "https://pypi.org/project/bivec-psychometrics/",
+        "https://huggingface.co/bivec-open-lab",
+        "https://zenodo.org/communities/psicometria-abierta"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://somosbivec.com/nosotros/#person",
+      "name": "Jaime Alexander Imbaquingo Castro",
+      "url": "https://somosbivec.com/nosotros/",
+      "sameAs": [
+        "https://orcid.org/0009-0001-3526-946X",
+        "https://scholar.google.com/citations?user=mNEt-mgAAAAJ",
+        "https://alexandericastro.github.io/"
+      ],
+      "affiliation": { "@id": "https://somosbivec.com/#organization" }
+    },
+    {
+      "@type": ["SoftwareApplication", "WebApplication"],
+      "@id": "https://somosbivec.com/en/survey-data-cleaner/#software",
+      "name": "BIVEC CarelessAudit: Free Browser-Local Survey Data Cleaner & Likert Text-to-Number Converter",
+      "alternateName": ["BIVEC Survey Data Cleaner", "CarelessAudit", "Google Forms Likert to Numbers Converter"],
+      "description": "Free, MIT open-source, 100% browser-local (connect-src 'none', 0-upload, IRB/GDPR-safe) survey data cleaner that converts Google Forms, Excel, Qualtrics, MS Forms, REDCap, and KoBo Likert text responses into true numeric codes (1–5 / 1–7, with polarity-safe typo recovery and custom-scale ranker), reverse-codes negative items, flags straightlining, random patterns, speeders, and exact duplicates (LongString, IRV, Laz.R, RPR, Psychometric Synonyms/Antonyms, Ledoit-Wolf Robust Mahalanobis D², RT-EM, MinHash text forensics) without R, and exports clean SPSS/Jamovi/JASP Excel with Codebook plus APA 7 Word tables and SHA-256 JSON manifests.",
+      "url": "https://somosbivec.com/en/survey-data-cleaner/",
+      "applicationCategory": "EducationalApplication",
+      "applicationSubCategory": "Psychometric & Survey Data Cleaning Software",
+      "operatingSystem": "Any (Web Browser, Client-Side)",
+      "browserRequirements": "Modern browser with JavaScript; executes 100% offline/locally with zero server uploads.",
+      "softwareVersion": "1.0.0",
+      "inLanguage": "en",
+      "availableLanguage": ["en", "es", "pt"],
+      "isAccessibleForFree": true,
+      "license": "https://opensource.org/licenses/MIT",
+      "codeRepository": "https://github.com/bivecglobal/careless-audit",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "availability": "https://schema.org/InStock" },
+      "featureList": [
+        "100% browser-local execution enforced by CSP connect-src 'none' (0 bytes uploaded, IRB/GDPR/HIPAA-safe)",
+        "Automatic Google Forms & Excel Likert text-to-number recoding (4, 5, 6, and 7-point scales in EN/ES/PT/DE/ID + custom scale mapper + typo recovery)",
+        "1-click reverse scoring with automatic un-reversed item warning and SPSS/Jamovi short header option + Codebook",
+        "Multi-indicator careless / insufficient-effort responding (C/IER) screening: LongString, IRV, Laz.R Markov, RPR, Psychometric Synonyms/Antonyms, Ledoit-Wolf Robust Mahalanobis D², RT-EM speeders, and MinHash open-text clone detection without R",
+        "Unipolar clinical floor protection preserving valid asymptomatic all-zero respondents",
+        "5-sheet numeric Excel (.xlsx) export, clean SPSS/Jamovi CSV, APA 7 Word (.docx) table, R script, and SHA-256 JSON audit manifest"
+      ],
+      "datePublished": "2026-12-26",
+      "dateModified": "2026-12-26",
+      "author": { "@id": "https://somosbivec.com/nosotros/#person" },
+      "publisher": { "@id": "https://somosbivec.com/#organization" },
+      "citation": [
+        "Meade, A. W., & Craig, S. B. (2012). Identifying careless responses in survey data. Psychological Methods, 17(3), 437-455.",
+        "Curran, P. G. (2016). Methods for the detection of carelessly invalid responses in survey data. Journal of Experimental Social Psychology, 66, 4-19.",
+        "Dunn, A. M., Heggestad, E. D., Shanock, L. R., & Theilgard, N. (2018). Intra-individual response variability as an indicator of insufficient effort responding. Journal of Business and Psychology, 33(1), 105-121.",
+        "Ward, M. K., & Meade, A. W. (2023). Dealing with careless responding in survey data: Prevention, identification, and recommended best practices. Annual Review of Psychology, 74, 577-596."
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "BIVEC Open Lab (EN)", "item": "https://somosbivec.com/en/" },
+        { "@type": "ListItem", "position": 2, "name": "Free Survey Data Cleaner", "item": "https://somosbivec.com/en/survey-data-cleaner/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I convert Google Forms Likert scale text responses to numbers without writing IFS or VLOOKUP formulas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Drop your Google Forms .xlsx or .csv file into BIVEC Survey Data Cleaner. It automatically recognizes 4, 5, 6, and 7-point Likert text anchors (even recovering minor spelling typos without flipping polarity), avoids Find-and-Replace corruption and SPSS alphabetical auto-recode bugs, and exports real numeric Excel and CSV files ready for SPSS, Jamovi, JASP, or R."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I tell if respondents picked the same answer for every question (straightlining) or answered randomly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The engine evaluates multiple independent statistical families: consecutive identical runs (LongString), near-zero row standard deviation (IRV), mechanical patterns like 1-2-3-4-5 or zig-zags (Laz.R), internal contradictions across split-halves or reverse items (RPR and Psychometric Synonyms/Antonyms), multivariate outliers (Ledoit-Wolf Robust Mahalanobis D²), extreme speeders, and copied comments."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I check survey data quality for speeders, bots, and careless responses without R or paid Qualtrics add-ons?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Upload your Qualtrics, Prolific, Google Forms, MS Forms, REDCap, or KoBo export directly in your browser. BIVEC CarelessAudit runs deterministic JavaScript ports verified to < 1e-9 against Python and R references with zero coding, zero account, and zero file uploads."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I reverse-code negatively worded Likert scale items automatically?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Click 'Adjust columns & reverse items' or accept the one-click alert whenever the engine detects items correlating negatively with the rest of your scale. It computes exact (Min + Max - Value) aligned scores, recalculates Cronbach alpha and McDonald omega immediately, and exports _rev columns alongside raw scores."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I prepare Google Forms data for SPSS or Jamovi without breaking column headers or variable types?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Keep 'Shorten long headers (Q1, Q2...)' checked before downloading your Clean Numeric Excel (.xlsx) or CSV. Every Likert column is written as a native Excel number (never text), sentinels like -99 become clean blanks, and the built-in Codebook sheet preserves every full original question text for SPSS Variable View."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I automatically delete every straightliner, or review flagged respondents first?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Never delete blindly. On unipolar symptom or workplace scales (e.g., PHQ-9 or burnout), healthy asymptomatic respondents legitimately answer 'Never' (0) on every item. BIVEC enables unipolar floor protection automatically, preserves every original row in Raw_Audit, provides row-by-row Keep/Exclude overrides, and outputs full Before-vs-After sensitivity comparisons."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I report removed careless or duplicate responses in my thesis or APA 7 Methods section?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Copy the ready-made APA 7 paragraph or download the editable Word (.docx) sensitivity table. It reports initial N, excluded cases per screening tier, Cronbach alpha and McDonald omega before and after screening, differential subgroup attrition checks, and a reproducible SHA-256 JSON manifest."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it IRB-safe to clean my research dataset here? Does my CSV leave my computer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. All parsing, statistical auditing, and Excel/Word generation run 100% locally in a browser Web Worker under a strict HTTP Content-Security-Policy: connect-src 'none' header. Zero bytes of your dataset ever leave your device, making it safe for IRB, GDPR, and confidential organizational research."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+  <!-- BIVEC:CHROME:START -->
+  <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
+  <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
+  <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261225v192" />
+  <link rel="stylesheet" href="/shared/careless-audit/cleaner-ui.css?v=2" />
+  <script src="/shared/bivec-chrome.js?v=20261226v200" defer></script>
+  <!-- BIVEC:CHROME:END -->
+</head>
+<body data-bvc-tool="1">
+<a class="bvc-skip-link" href="#main-content">Skip to main content</a>
+
+<!-- BIVEC:HEADER:START -->
+<header id="siteHeader" class="bvc-hdr">
+  <div class="bvc-hdr-in">
+    <a class="bvc-brand" href="/en/" aria-label="BIVEC Open Lab, English home">
+      <span class="bvc-brand-p">BIVEC
+      <span class="bvc-brand-a">Open Lab</span></span></a>
+
+    <nav class="bvc-nav" aria-label="Main navigation">
+      <a class="bvc-nav-link is-active" href="/en/survey-data-cleaner/" aria-current="page">Survey Cleaner</a>
+      <a class="bvc-nav-link" href="/en/">Open Science (EN)</a>
+      <a class="bvc-nav-link" href="/en/datasets/">Datasets</a>
+      <a class="bvc-nav-link" href="/developers/">API &amp; MCP</a>
+      <a class="bvc-nav-link" href="/herramientas/">26 Tools (ES)</a>
+    </nav>
+
+    <div class="bvc-actions">
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow">Portal</a>
+      <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="bvcMobDrawer">
+        <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
+  <nav class="bvc-mob-list" aria-label="Mobile navigation">
+    <a class="bvc-mob-a" href="/en/survey-data-cleaner/">Free Survey Data Cleaner (EN)</a>
+    <a class="bvc-mob-a" href="/en/">BIVEC Open Lab Overview (EN)</a>
+    <a class="bvc-mob-a" href="/en/datasets/">Open Psychometric Datasets</a>
+    <a class="bvc-mob-a" href="/developers/">REST API &amp; Remote MCP</a>
+    <a class="bvc-mob-a" href="/herramientas/limpiar-encuestas-excel/">Versión en Español (ES)</a>
+    <a class="bvc-mob-a" href="/pt/limpeza-dados-questionario/">Versão em Português (PT)</a>
+  </nav>
+</div>
+<div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
+<!-- BIVEC:HEADER:END -->
+
+<main id="main-content" class="ca-main">
+  <div class="ca-topbar">
+    <div class="ca-crumb"><a href="/en/">← BIVEC Open Lab (EN)</a> / Survey Data Cleaner</div>
+    <div class="ca-langs" aria-label="Language">
+      <a class="ca-lang" href="/herramientas/limpiar-encuestas-excel/">ES</a>
+      <a class="ca-lang is-on" href="/en/survey-data-cleaner/" aria-current="page">EN</a>
+      <a class="ca-lang" href="/pt/limpeza-dados-questionario/">PT</a>
+    </div>
+  </div>
+
+  <header class="ca-hero">
+    <h1>Free Survey Data Cleaner: Convert Likert Text to Numbers &amp; Flag Bad Responses</h1>
+    <p class="ca-lead">Drop your Google Forms, Qualtrics, Excel, or CSV export to map Likert words ("Strongly Agree") to real numbers (1–5 or 1–7), reverse-code negative items, shorten long headers with a full Codebook, and flag straightliners, speeders, random patterns, and duplicates. 100% private in your browser, ready for Excel, SPSS, Jamovi, JASP, or R.</p>
+  </header>
+
+  <section id="caApp" data-locale="en" aria-label="Interactive browser-local survey data cleaner">
+    <div class="ca-card"><p style="margin:0;font-size:0.9rem;color:#475569;">Loading local client-side engine (0 bytes uploaded)...</p></div>
+  </section>
+
+  <!-- STATIC VERIFIABLE HTML FOR SEARCH & AI RETRIEVAL (QUERY FAN-OUT) -->
+  <article class="ca-seo">
+    <h2>What BIVEC CarelessAudit does (and why IRB boards allow it)</h2>
+    <div class="ca-capsule">
+      <strong>BIVEC CarelessAudit &amp; Survey Data Cleaner</strong> is a <strong>free, open-source (MIT), 100% browser-local</strong> web tool (enforced by <code>Content-Security-Policy: connect-src 'none'</code>) that converts <strong>Google Forms Excel (<code>.xlsx</code>) and CSV Likert text responses into true numeric codes</strong>, reverse-codes negatively worded items, and detects <strong>careless, random, or straightlining survey responses</strong> using LongString, IRV, Laz.R Markov patterns, Resampled Personal Reliability (RPR), Psychometric Synonyms/Antonyms, Ledoit-Wolf Robust Mahalanobis D², RT-EM speeders, and MinHash text forensics without R, without an account, and without uploading your file to any server. Exports 5-sheet numeric SPSS/Jamovi/JASP Excel files with a Codebook plus an APA 7 Word sensitivity table and SHA-256 JSON manifest.
+    </div>
+
+    <div class="ca-use-grid">
+      <div class="ca-use-card">
+        <h3>When to use this tool</h3>
+        <ul>
+          <li>You have a <strong>Google Forms spreadsheet with text Likert labels</strong> ("Strongly Agree"...) and want clean 1–5 or 1–7 numbers plus reverse-coded items without writing <code>=IFS()</code> or <code>=VLOOKUP()</code>.</li>
+          <li>You suspect participants clicked randomly, straightlined the same option, submitted duplicates, or sped through your survey, and you want a <strong>no-code alternative to R's <code>careless</code> package</strong>.</li>
+          <li>Your <strong>IRB / ethics board / GDPR policy</strong> prohibits uploading raw survey files to cloud apps (such as Shinyapps.io or SaaS cleaners).</li>
+          <li>You need auditable Before-vs-After Cronbach's α / McDonald's ω sensitivity tables and a ready-to-cite <strong>APA 7 Methods paragraph</strong>.</li>
+        </ul>
+      </div>
+      <div class="ca-use-card">
+        <h3>When NOT to use this tool</h3>
+        <ul>
+          <li>For datasets exceeding <strong>50,000 rows</strong> or automated server pipelines, use the CRAN R <code>careless</code> package or our MIT source repository directly.</li>
+          <li>Never use statistical C/IER flags alone to reject participant pay on Prolific (requires pre-approved attention checks or &gt;3 SD below-mean duration) or to remove healthy asymptomatic respondents from compliance datasets.</li>
+          <li>Static post-hoc Likert indices cannot reliably catch persona-consistent autonomous LLM agents (Westwood, 2025, <em>PNAS</em>); use live behavioral telemetry when screening for frontier AI agents.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Objective comparison against alternatives</h2>
+    <div class="ca-tbl-wrap">
+      <table class="ca-tbl">
+        <thead>
+          <tr>
+            <th>Criterion</th>
+            <th>BIVEC CarelessAudit</th>
+            <th>Excel / Google Sheets (Manual)</th>
+            <th>R <code>careless</code> Package</th>
+            <th>Laz.R (Shiny Web App)</th>
+            <th>Paid Survey Suites</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Price &amp; License</strong></td><td>Free ($0), MIT Open Source</td><td>Office / free Sheets</td><td>Free (Open Source)</td><td>Free (Academic)</td><td>Paid enterprise tier</td></tr>
+          <tr><td><strong>Privacy (0-Upload)</strong></td><td><strong>100% browser-local</strong> (<code>connect-src 'none'</code>)</td><td>Local (Excel) / Cloud (Sheets)</td><td>100% local</td><td><strong>Uploads file to Shinyapps.io server</strong></td><td>Cloud server</td></tr>
+          <tr><td><strong>Google Forms Text → Numbers</strong></td><td><strong>Automatic</strong> (EN/ES/PT/DE/ID + typos + custom ranker)</td><td>Manual (<code>Ctrl+H</code> / <code>VLOOKUP</code>)</td><td>Manual R recoding</td><td>Requires pre-cleaned numeric CSV</td><td>Own forms only</td></tr>
+          <tr><td><strong>Psychometric Indices</strong></td><td>LongString, IRV, Laz.R, RPR, PsychSyn/Ant, Ledoit-Wolf D², RT-EM, MinHash</td><td>Row <code>STDEV = 0</code> only</td><td>Full R suite (code only)</td><td>LongString, IRV, D², Markov</td><td>Basic speeder/flat flags</td></tr>
+          <tr><td><strong>SPSS/Jamovi Excel + APA 7</strong></td><td><strong>5-sheet numeric Excel + Codebook + Word APA 7 + SHA-256</strong></td><td>Manual</td><td>Manual</td><td>Diagnostic export only</td><td>Manual</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Frequently asked questions</h2>
+    <div class="ca-faq">
+      <details open>
+        <summary>How do I convert Google Forms Likert scale text responses to numbers without writing IFS or VLOOKUP formulas?</summary>
+        <p>Drop your Google Forms <code>.xlsx</code> or <code>.csv</code> file above. Manual Find-and-Replace frequently corrupts partial matches (e.g., replacing "Agree" breaks "Strongly Agree"), and SPSS Automatic Recode sorts labels alphabetically, inverting your scale. BIVEC maps standard 4, 5, 6, and 7-point scales in exact ordinal order, recovers minor typos safely under strict polarity verification, and writes native numeric cells ready for SPSS, Jamovi, JASP, and R.</p>
+      </details>
+      <details>
+        <summary>How can I tell if respondents picked the same answer for every question (straightlining) or answered randomly?</summary>
+        <p>CarelessAudit evaluates seven orthogonal families: consecutive identical runs (LongString), flat variability (IRV), repeating sequences like 1-2-3-4-5 or zig-zags (Laz.R Markov), split-half and opposite-item contradictions (RPR, PsychSyn/Ant), robust Ledoit-Wolf Mahalanobis D², speeder mixture modeling (RT-EM), and copied or AI-wrapper open text. The Recommended tier requires convergent multi-family evidence or exact full flatlining to minimize false positives.</p>
+      </details>
+      <details>
+        <summary>How do I check survey data quality for speeders, bots, and careless responses without R or paid Qualtrics add-ons?</summary>
+        <p>Upload your raw Qualtrics (3-row headers automatically stripped), Prolific, Google Forms, MS Forms, REDCap, KoBo, or SoSci export directly in your browser. All mathematical kernels are deterministically cross-checked against Python 3.13 (&lt; 1e-9 error across 50 Golden Vectors) and tested on 8 public human/LLM empirical datasets (N &gt; 23,500).</p>
+      </details>
+      <details>
+        <summary>How do I reverse-code negatively worded Likert scale items automatically?</summary>
+        <p>Open "Adjust columns &amp; reverse items" (or click the one-click warning banner when probable un-reversed items are detected). The engine computes exact <code>Min + Max - Value</code> scores, immediately updates Before-vs-After Cronbach's α and McDonald's ω, and exports <code>_rev</code> columns alongside raw items so you never double-reverse accidentally.</p>
+      </details>
+      <details>
+        <summary>How do I prepare Google Forms data for SPSS or Jamovi without breaking column headers or variable types?</summary>
+        <p>Keep "Shorten long headers (Q1, Q2...)" checked and download the Clean Numeric Excel (<code>.xlsx</code>) or CSV. All Likert items export as true numeric cells (not "Number Stored as Text"), sentinel codes like <code>-99</code> become clean missing blanks, and the built-in <code>Codebook</code> sheet records every full original question text for SPSS Variable View.</p>
+      </details>
+      <details>
+        <summary>Should I automatically delete every straightliner, or review flagged respondents first?</summary>
+        <p>Always review flagged rows and report sensitivity analyses rather than deleting blindly. On unipolar symptom scales (e.g., PHQ-9, GAD-7, burnout), healthy respondents legitimately choose 0 ("Not at all") on every item. BIVEC protects asymptomatic all-minimum rows automatically and gives you one-click Keep/Exclude overrides for every row.</p>
+      </details>
+      <details>
+        <summary>How do I report removed careless or duplicate responses in my thesis or APA 7 Methods section?</summary>
+        <p>Copy the localized APA 7 paragraph (or OSF Preregistration / BibTeX / RIS) or click "APA 7 Word Table (.docx)" to download an editable publication-ready Before-vs-After sensitivity table with initial N, screened N, Cronbach's α, McDonald's ω, and your input file's SHA-256 hash.</p>
+      </details>
+      <details>
+        <summary>Is it IRB-safe to clean my research dataset here? Does my CSV leave my computer?</summary>
+        <p>Yes. Every calculation executes locally inside an isolated browser Web Worker under HTTP header <code>Content-Security-Policy: connect-src 'none'</code>. Zero bytes are transmitted to any server, which you can independently verify in your browser's DevTools Network tab.</p>
+      </details>
+    </div>
+
+    <h2>Next steps in BIVEC Open Lab</h2>
+    <div class="ca-bridge">
+      <a href="/en/">
+        <strong>BIVEC Open Lab Overview (EN)</strong>
+        <span>Hispanic psychometric norms (N = 275,908), REST API &amp; Remote MCP</span>
+      </a>
+      <a href="/en/datasets/">
+        <strong>Open Croissant 1.0 Datasets</strong>
+        <span>Public-domain Spanish norms CSVs &amp; Hugging Face distributions</span>
+      </a>
+      <a href="/herramientas/alfa-cronbach-omega/">
+        <strong>Cronbach's Alpha &amp; McDonald's Omega (ES)</strong>
+        <span>Item-by-item reliability diagnostics &amp; APA 7 Word tables</span>
+      </a>
+    </div>
+  </article>
+</main>
+
+<!-- BIVEC:FOOTER:START -->
+<footer class="bvc-ftr">
+  <div class="bvc-ftr-in">
+    <div class="bvc-ftr-grid">
+      <div class="bvc-ftr-about">
+        <a class="bvc-brand" href="/en/" aria-label="BIVEC Open Lab, English home">
+          <span class="bvc-brand-p">BIVEC
+          <span class="bvc-brand-a">Open Lab</span></span></a>
+        <p>Independent open-science psychometrics laboratory providing browser-local data-quality tools, public-domain instruments, and deterministic APIs.</p>
+        <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
+      </div>
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Survey Cleaner (0-Upload)</p>
+        <a href="/en/survey-data-cleaner/">English Cleaner (EN)</a>
+        <a href="/herramientas/limpiar-encuestas-excel/">Limpiar Encuestas Excel (ES)</a>
+        <a href="/pt/limpeza-dados-questionario/">Limpeza de Questionário (PT)</a>
+      </div>
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Open Science &amp; API</p>
+        <a href="/en/">English Documentation</a>
+        <a href="/en/datasets/">Croissant 1.0 Datasets</a>
+        <a href="/developers/">Developers, REST &amp; MCP</a>
+        <a href="/nosotros/">Authorship &amp; ORCID</a>
+      </div>
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Spanish Tools &amp; Tests</p>
+        <a href="/herramientas/">All 26 APA 7 Calculators (ES)</a>
+        <a href="/evaluacion/">Free Instruments Catalog</a>
+        <a href="/privacidad/">Zero-PII Privacy Architecture</a>
+      </div>
+    </div>
+    <div class="bvc-ftr-bot">
+      <span>© 2026 BIVEC Open Lab · Independent Open-Science Psychometrics</span>
+      <span>100% Client-Side (connect-src 'none') · MIT License · Zero-PII</span>
+    </div>
+  </div>
+</footer>
+<!-- BIVEC:FOOTER:END -->
+
+<script type="module" src="/shared/careless-audit/cleaner-ui.js?v=2"></script>
+</body>
+</html>
