@@ -331,7 +331,7 @@
       btn.className = "bvc-cmdk-trigger";
       btn.setAttribute("aria-label", t.aria);
       btn.setAttribute("title", t.aria);
-      btn.innerHTML = `${SEARCH_SVG}<span class="bvc-cmdk-tr-txt">${t.btn}</span><kbd class="bvc-cmdk-kbd">${kbdLabel}</kbd>`;
+      btn.innerHTML = `${SEARCH_SVG}<kbd class="bvc-cmdk-kbd">${kbdLabel}</kbd>`;
       btn.addEventListener("click", open);
       actions.insertBefore(btn, actions.firstChild);
     }

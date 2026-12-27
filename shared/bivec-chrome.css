@@ -87,14 +87,6 @@ body:has(.mob-sticky):has(.webview-bar.show) .bvc-ops-fab {
     font-size: 0.92rem !important;
     min-width: 0;
   }
-  #navAccountBtn, .bvc-acct-btn {
-    padding: 6px 9px !important;
-    font-size: 0.78rem !important;
-    max-width: 112px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
 }
 
 .foot-grid, .bvc-foot-grid, .colab-grid, .eval-grid, .app-grid, .st-workspace,
@@ -230,22 +222,56 @@ button:active, a.btn:active, .ca-btn:active, .st-btn:active { transform: scale(0
 }
 
 .bvc-cmdk-trigger {
-  display: inline-flex; align-items: center; gap: 6px;
-  min-height: 36px; padding: 0 10px; border-radius: 9px;
+  display: inline-flex; align-items: center; gap: 5px;
+  height: 36px; min-height: 36px; padding: 0 8px; border-radius: 9px;
   border: 1px solid #CBD5E1; background: #F8FAFC; color: #334155;
-  font: 600 12.5px/1 Inter, InterFallback, system-ui, sans-serif;
+  font: 600 12px/1 Inter, InterFallback, system-ui, sans-serif;
   cursor: pointer; transition: border-color .14s var(--ease-out), color .14s var(--ease-out), background .14s var(--ease-out);
   flex-shrink: 0;
 }
 .bvc-cmdk-trigger:hover { border-color: #0F766E; color: #0F766E; background: #FFFFFF; }
+.bvc-cmdk-tr-txt { display: none !important; }
 .bvc-cmdk-kbd {
   display: inline-flex; align-items: center; padding: 2px 5px; border-radius: 5px;
   border: 1px solid #CBD5E1; background: #FFFFFF; color: #64748B;
   font: 600 10.5px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
 }
+
+/* BIVEC v29.7 — Botón de perfil solo ícono (PC y móvil, CLS = 0) + enlace de texto en menú móvil */
+.bvc-actions { gap: 6px !important; }
+#navAccountBtn, .bvc-acct-btn {
+  position: relative;
+  width: 36px; min-width: 36px; height: 36px; min-height: 36px;
+  padding: 0 !important; gap: 0 !important; border-radius: 9px;
+  font-size: 0 !important; line-height: 0 !important;
+  background: #F8FAFC; border: 1px solid #CBD5E1; color: #334155 !important;
+  overflow: visible; flex-shrink: 0;
+}
+#navAccountBtn:hover, .bvc-acct-btn:hover {
+  background: #FFFFFF; border-color: #0F766E; color: #0F766E !important;
+}
+#navAccountBtn .bvc-acct-out, #navAccountBtn .bvc-acct-in { display: none !important; }
+#navAccountBtn:not([data-bvc-ico-ready])::before {
+  content: ""; width: 17px; height: 17px; display: block; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M20 21a8 8 0 0 0-16 0'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M20 21a8 8 0 0 0-16 0'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+html.bvc-signed #navAccountBtn::after, #navAccountBtn.signed::after {
+  content: ""; position: absolute; top: -2px; right: -2px;
+  width: 9px; height: 9px; border-radius: 999px;
+  background: #0F766E; border: 2px solid #FFFFFF; box-sizing: border-box;
+}
+.bvc-mob-acct {
+  margin-top: .35rem; padding-top: .65rem !important;
+  border-top: 1px solid #E2E8F0; color: #142B47 !important;
+}
+.bvc-mob-acct-in { display: inline-flex; align-items: center; gap: 8px; }
+
 @media (max-width: 900px) {
-  .bvc-cmdk-trigger { padding: 0; width: 38px; height: 38px; justify-content: center; }
-  .bvc-cmdk-tr-txt, .bvc-cmdk-kbd { display: none; }
+  .bvc-cmdk-trigger { padding: 0; width: 38px; height: 38px; min-height: 38px; justify-content: center; }
+  .bvc-cmdk-kbd { display: none; }
+  #navAccountBtn, .bvc-acct-btn { width: 38px; min-width: 38px; height: 38px; min-height: 38px; }
+  .bvc-menu-btn { width: 38px !important; height: 38px !important; border-radius: 9px !important; }
 }
 
 .bvc-cmdk-bg {

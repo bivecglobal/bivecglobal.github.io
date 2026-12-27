@@ -63,18 +63,24 @@ async function check(name, fn) {
         assert(fs.existsSync(targetFile), `Dead Cmd+K URL for lang=${lang}: ${it.url} -> missing ${targetFile}`);
       }
     }
-    assert(read("shared/bivec-chrome.js").includes("/shared/bivec-cmdk.js?v=20261227v296"), "bivec-chrome.js must boot bivec-cmdk.js?v=20261227v296");
+    assert(/\/shared\/bivec-cmdk\.js\?v=20261227v29[6-9]/.test(read("shared/bivec-chrome.js")), "bivec-chrome.js must boot bivec-cmdk.js v296+");
   });
 
-  // 2. Tactile physics CSS + Mobile Bottom Sheets (Cleaner & Studio)
-  await check("2. Tactile physics (--ease-out, --ease-drawer, scale 0.97, reduced-motion) & mobile bottom sheets", () => {
+  // 2. Tactile physics CSS + Mobile Bottom Sheets (Cleaner & Studio) + Icon-only Account Button
+  await check("2. Tactile physics, mobile bottom sheets, icon-only #navAccountBtn (0 CLS), compact Cmd+K & mobile drawer account link", () => {
     const ch = read("shared/bivec-chrome.css");
+    const chJs = read("shared/bivec-chrome.js");
+    const cmdkJs = read("shared/bivec-cmdk.js");
     assert(ch.includes("--ease-out: cubic-bezier(0.23, 1, 0.32, 1)"), "Missing --ease-out curve");
     assert(ch.includes("--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1)"), "Missing --ease-drawer curve");
     assert(ch.includes("text-wrap: pretty"), "Missing text-wrap: pretty");
     assert(ch.includes("transform: scale(0.97)"), "Missing :active tactile scale(0.97)");
     assert(ch.includes("@media (prefers-reduced-motion: reduce)"), "Missing prefers-reduced-motion guard");
     assert(ch.includes("@keyframes bvcSheetUp"), "Missing bvcSheetUp bottom-sheet animation");
+    assert(ch.includes("#navAccountBtn, .bvc-acct-btn") && ch.includes("width: 36px") && ch.includes("#navAccountBtn:not([data-bvc-ico-ready])::before"), "Missing icon-only #navAccountBtn CSS");
+    assert(ch.includes("html.bvc-signed #navAccountBtn::after"), "Missing signed-in status dot on profile icon");
+    assert(chJs.includes('data-bvc-ico-ready') && chJs.includes('bvcMobAcctLink') && !chJs.includes('?"Portal":'), "bivec-chrome.js must hydrate icon-only account button, mobile drawer link, and zero Portal text");
+    assert(!cmdkJs.includes('class="bvc-cmdk-tr-txt"'), "bivec-cmdk.js trigger must stay compact icon+kbd");
 
     const clCss = read("shared/careless-audit/cleaner-ui.css");
     assert(clCss.includes(".ca-more-dd[open] > .ca-more-menu") && clCss.includes("overscroll-behavior:contain"), "Cleaner missing mobile bottom sheet");
@@ -225,10 +231,13 @@ async function check(name, fn) {
       }
     }
     for (const [asset, set] of Object.entries(assets)) {
-      assert.deepStrictEqual(Array.from(set), ["20261227v296"], `Expected uniform 20261227v296 on ${asset}, got: ${Array.from(set).join(", ")}`);
+      const arr = Array.from(set);
+      assert(arr.length === 1 && /^20261227v29[6-9]$/.test(arr[0]), `Expected uniform v296+ on ${asset}, got: ${arr.join(", ")}`);
     }
+    assert.deepStrictEqual(Array.from(assets["bivec-chrome.css"]), ["20261227v297"], "bivec-chrome.css must be v20261227v297");
+    assert.deepStrictEqual(Array.from(assets["bivec-chrome.js"]), ["20261227v297"], "bivec-chrome.js must be v20261227v297");
     const cat = JSON.parse(read("catalog-source.json"));
-    assert.strictEqual(cat.release, "29.6");
+    assert.strictEqual(cat.release, "29.7");
     assert.strictEqual(cat.pricing_usd.free_group_cap, 200);
     assert.strictEqual(cat.pricing_usd.study_pass_one_time, 29);
     assert.strictEqual(cat.pricing_usd.pro_annual, 149);
