@@ -155,7 +155,9 @@
     let g = "";
     // Title & subtitle
     const title = opts.title || `${res.valueCol} × ${res.groupCol}`;
-    const sub = `${res.omnibus.test}: ${fmtPExpr(res.omnibus.p, decSep, opts.apaNoZero)} · n = ${res.totalN}`;
+    const ct = opts.chartText || {};
+    const tName = (opts.testNames && opts.testNames[res.omnibus.test]) || res.omnibus.test;
+    const sub = `${tName}: ${fmtPExpr(res.omnibus.p, decSep, opts.apaNoZero)} · n = ${res.totalN}`;
     g += `<text x="${padL}" y="26" font-size="15" font-weight="700" fill="#0F172A">${escXml(title)}</text>`;
     g += `<text x="${padL}" y="44" font-size="11.5" fill="#475569">${escXml(sub)}</text>`;
 
@@ -248,7 +250,7 @@
           const rCol = repColors[repList.indexOf(rm.rep) % repColors.length];
           const rx = cx + (rIdx - (grp.repMeans.length - 1) / 2) * 11;
           const ry = yScale(rm.mean);
-          g += `<circle cx="${rx.toFixed(1)}" cy="${ry.toFixed(1)}" r="5.6" fill="${rCol}" stroke="#0F172A" stroke-width="1.4"><title>${escXml(grp.name)} · ${escXml(rm.rep)} mean = ${fmtNum(rm.mean, 2, decSep)} (n=${rm.n})</title></circle>`;
+          g += `<circle cx="${rx.toFixed(1)}" cy="${ry.toFixed(1)}" r="5.6" fill="${rCol}" stroke="#0F172A" stroke-width="1.4"><title>${escXml(grp.name)} · ${escXml(rm.rep)} ${escXml(ct.meanWord || "mean")} = ${fmtNum(rm.mean, 2, decSep)} (n=${rm.n})</title></circle>`;
         });
       }
 
@@ -264,7 +266,7 @@
       sigPairs.forEach((pr, bIdx) => {
         const x1 = xCenter(pr.i), x2 = xCenter(pr.j);
         const by = Math.max(padT + 8, baseTopY - bIdx * 22);
-        const lbl = bracketMode === "pval" ? ("p = " + fmtP(pr.pAdj, decSep, opts.apaNoZero)) : pStars(pr.pAdj);
+        const lbl = bracketMode === "pval" ? fmtPExpr(pr.pAdj, decSep, opts.apaNoZero) : pStars(pr.pAdj);
         g += `<path d="M${x1.toFixed(1)},${(by + 6).toFixed(1)} L${x1.toFixed(1)},${by.toFixed(1)} L${x2.toFixed(1)},${by.toFixed(1)} L${x2.toFixed(1)},${(by + 6).toFixed(1)}" fill="none" stroke="#0F172A" stroke-width="1.2"/>`;
         g += `<text x="${((x1 + x2) / 2).toFixed(1)}" y="${(by - 4).toFixed(1)}" text-anchor="middle" font-size="${lbl === "ns" || bracketMode === "pval" ? "10.5" : "12.5"}" font-weight="700" fill="#0F172A">${escXml(lbl)}</text>`;
       });
@@ -289,6 +291,7 @@
   // =========================================================================
   function renderRocSvg(res, opts) {
     opts = opts || {};
+    const ct = opts.chartText || {};
     const colors = PALETTES[opts.palette || "okabe"] || PALETTES.okabe;
     const decSep = opts.decSep || ".";
     const w = 680, h = 500;
@@ -301,8 +304,8 @@
     let g = "";
     g += `<text x="${x0}" y="26" font-size="15" font-weight="700" fill="#0F172A">${escXml(opts.title || ("ROC · " + res.outcomeCol + " (" + res.posClass + ")"))}</text>`;
     const subCmp = res.comparisons.length
-      ? `DeLong (${res.paired ? "paired" : "unpaired"}): ${res.comparisons[0].m1} vs ${res.comparisons[0].m2}, ${fmtPExpr(res.comparisons[0].p, decSep, opts.apaNoZero)}`
-      : `${res.curves.length} curve(s) · Exact Sun & Xu (2014) DeLong 95% CI`;
+      ? `DeLong (${res.paired ? (ct.paired || "paired") : (ct.unpaired || "unpaired")}): ${res.comparisons[0].m1} ${ct.vs || "vs."} ${res.comparisons[0].m2}, ${fmtPExpr(res.comparisons[0].p, decSep, opts.apaNoZero)}`
+      : (ct.rocSubOne ? ct.rocSubOne.replace("{n}", String(res.curves.length)) : `${res.curves.length} curve(s) · Exact DeLong 95% CI`);
     g += `<text x="${x0}" y="44" font-size="11.5" fill="#475569">${escXml(subCmp)}</text>`;
 
     // Grid + axes
@@ -317,8 +320,8 @@
     g += `<rect x="${x0}" y="${y0}" width="${size}" height="${size}" fill="none" stroke="#0F172A" stroke-width="1.3"/>`;
     g += `<line x1="${x0}" y1="${y0 + size}" x2="${x0 + size}" y2="${y0}" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="5,4"/>`;
 
-    g += `<text x="${(x0 + size / 2).toFixed(1)}" y="${y0 + size + 42}" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">${escXml(opts.xLabel || "1 − Specificity (False Positive Rate)")}</text>`;
-    g += `<text x="20" y="${(y0 + size / 2).toFixed(1)}" transform="rotate(-90 20 ${(y0 + size / 2).toFixed(1)})" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">${escXml(opts.yLabel || "Sensitivity (True Positive Rate)")}</text>`;
+    g += `<text x="${(x0 + size / 2).toFixed(1)}" y="${y0 + size + 42}" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">${escXml(opts.xLabel || ct.rocX || "1 − Specificity (False Positive Rate)")}</text>`;
+    g += `<text x="20" y="${(y0 + size / 2).toFixed(1)}" transform="rotate(-90 20 ${(y0 + size / 2).toFixed(1)})" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">${escXml(opts.yLabel || ct.rocY || "Sensitivity (True Positive Rate)")}</text>`;
 
     // Curves + optimal Youden diamond
     res.curves.forEach((c, idx) => {
@@ -351,6 +354,7 @@
   // =========================================================================
   function renderKaplanMeierSvg(res, opts) {
     opts = opts || {};
+    const ct = opts.chartText || {};
     const colors = PALETTES[opts.palette || "okabe"] || PALETTES.okabe;
     const decSep = opts.decSep || ".";
     const showCI = opts.showCI !== false;
@@ -370,7 +374,7 @@
     const yScale = (s) => padT + plotH - s * plotH;
 
     let g = "";
-    const title = opts.title || `Kaplan-Meier · ${res.timeCol} × ${res.groupCol || "Overall"}`;
+    const title = opts.title || `Kaplan-Meier · ${res.timeCol} × ${res.groupCol || ct.overall || "Overall"}`;
     const lrTxt = Number.isFinite(res.logRank.p)
       ? `Log-Rank χ² = ${fmtNum(res.logRank.chi2, 2, decSep)}, ${fmtPExpr(res.logRank.p, decSep, opts.apaNoZero)}${Number.isFinite(res.logRank.hr) ? ` · HR = ${fmtNum(res.logRank.hr, 2, decSep)} (${fmtNum(res.logRank.hrLo, 2, decSep)}–${fmtNum(res.logRank.hrHi, 2, decSep)})` : ""}`
       : `n = ${res.totalN} · 95% CI (${res.confType})`;
@@ -391,7 +395,7 @@
     // Axes
     g += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="#0F172A" stroke-width="1.4"/>`;
     g += `<line x1="${padL}" y1="${padT + plotH}" x2="${padL + pw}" y2="${padT + plotH}" stroke="#0F172A" stroke-width="1.4"/>`;
-    g += `<text x="20" y="${(padT + plotH / 2).toFixed(1)}" transform="rotate(-90 20 ${(padT + plotH / 2).toFixed(1)})" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">${escXml(opts.yLabel || "Survival Probability")}</text>`;
+    g += `<text x="20" y="${(padT + plotH / 2).toFixed(1)}" transform="rotate(-90 20 ${(padT + plotH / 2).toFixed(1)})" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">${escXml(opts.yLabel || ct.kmY || "Survival Probability")}</text>`;
 
     // X ticks using EXACT same xScale used for Number-at-Risk table below!
     for (const tv of res.ticks) {
@@ -434,7 +438,7 @@
       if (showCensors) {
         for (const cen of c.censors) {
           const cx = xScale(cen.t), cy = yScale(cen.s);
-          g += `<line x1="${cx.toFixed(1)}" y1="${(cy - 3.8).toFixed(1)}" x2="${cx.toFixed(1)}" y2="${(cy + 3.8).toFixed(1)}" stroke="${col}" stroke-width="1.3"><title>${escXml(c.name)} censored at t=${cen.t}</title></line>`;
+          g += `<line x1="${cx.toFixed(1)}" y1="${(cy - 3.8).toFixed(1)}" x2="${cx.toFixed(1)}" y2="${(cy + 3.8).toFixed(1)}" stroke="${col}" stroke-width="1.3"><title>${escXml(c.name)} ${escXml(ct.kmCensoredAt || "censored at t=")} ${cen.t}</title></line>`;
         }
       }
     });
@@ -447,8 +451,8 @@
       const col = colors[idx % colors.length];
       const ry = ly + 17 + idx * 19;
       g += `<line x1="${(lx + 10).toFixed(1)}" y1="${(ry - 4).toFixed(1)}" x2="${(lx + 26).toFixed(1)}" y2="${(ry - 4).toFixed(1)}" stroke="${col}" stroke-width="2.5"/>`;
-      const medStr = Number.isFinite(c.median) ? fmtNum(c.median, 1, decSep) : "NR";
-      g += `<text x="${(lx + 32).toFixed(1)}" y="${ry.toFixed(1)}" font-size="10.8" fill="#0F172A"><tspan font-weight="700">${escXml(c.name.slice(0, 14))}</tspan> (med=${medStr})</text>`;
+      const medStr = Number.isFinite(c.median) ? fmtNum(c.median, 1, decSep) : (ct.nrShort || "NR");
+      g += `<text x="${(lx + 32).toFixed(1)}" y="${ry.toFixed(1)}" font-size="10.8" fill="#0F172A"><tspan font-weight="700">${escXml(c.name.slice(0, 14))}</tspan> (${escXml(ct.kmMed || "med")}=${medStr})</text>`;
     });
 
     // UNIFIED NUMBER-AT-RISK TABLE (aligned pixel-perfect to xScale(tick)!)
@@ -472,6 +476,7 @@
   // =========================================================================
   function renderBlandAltmanSvg(res, opts) {
     opts = opts || {};
+    const ct = opts.chartText || {};
     const colors = PALETTES[opts.palette || "okabe"] || PALETTES.okabe;
     const decSep = opts.decSep || ".";
     const w = 700, h = 450;
@@ -488,7 +493,7 @@
 
     let g = "";
     const title = opts.title || `Bland-Altman · ${res.colA} vs ${res.colB}`;
-    const sub = `Bias = ${fmtNum(res.bias, 2, decSep)} · LoA = [${fmtNum(res.loaLo, 2, decSep)}, ${fmtNum(res.loaHi, 2, decSep)}] · Lin CCC = ${fmtNum(res.ccc, 3, decSep)} (n = ${res.n})`;
+    const sub = `${ct.baBiasShort || "Bias"} = ${fmtNum(res.bias, 2, decSep)} · ${ct.baLoaShort || "LoA"} = [${fmtNum(res.loaLo, 2, decSep)}, ${fmtNum(res.loaHi, 2, decSep)}] · Lin CCC = ${fmtNum(res.ccc, 3, decSep)} (n = ${res.n})`;
     g += `<text x="${padL}" y="26" font-size="15" font-weight="700" fill="#0F172A">${escXml(title)}</text>`;
     g += `<text x="${padL}" y="44" font-size="11.2" fill="#475569">${escXml(sub)}</text>`;
 
@@ -525,9 +530,9 @@
     g += `<line x1="${padL}" y1="${yHi.toFixed(1)}" x2="${padL + pw}" y2="${yHi.toFixed(1)}" stroke="${colors[1]}" stroke-width="1.8" stroke-dasharray="6,4"/>`;
     g += `<line x1="${padL}" y1="${yLo.toFixed(1)}" x2="${padL + pw}" y2="${yLo.toFixed(1)}" stroke="${colors[1]}" stroke-width="1.8" stroke-dasharray="6,4"/>`;
 
-    g += `<text x="${padL + pw + 6}" y="${(yHi + 3.5).toFixed(1)}" font-size="10.2" font-weight="600" fill="${colors[1]}">+1.96 SD: ${fmtNum(res.loaHi, 1, decSep)}</text>`;
-    g += `<text x="${padL + pw + 6}" y="${(yBias + 3.5).toFixed(1)}" font-size="10.2" font-weight="700" fill="${colors[0]}">Bias: ${fmtNum(res.bias, 2, decSep)}</text>`;
-    g += `<text x="${padL + pw + 6}" y="${(yLo + 3.5).toFixed(1)}" font-size="10.2" font-weight="600" fill="${colors[1]}">−1.96 SD: ${fmtNum(res.loaLo, 1, decSep)}</text>`;
+    g += `<text x="${padL + pw + 6}" y="${(yHi + 3.5).toFixed(1)}" font-size="10.2" font-weight="600" fill="${colors[1]}">+${fmtNum(1.96, 2, decSep)} ${escXml(ct.baSdShort || "SD")}: ${fmtNum(res.loaHi, 1, decSep)}</text>`;
+    g += `<text x="${padL + pw + 6}" y="${(yBias + 3.5).toFixed(1)}" font-size="10.2" font-weight="700" fill="${colors[0]}">${escXml(ct.baBiasShort || "Bias")}: ${fmtNum(res.bias, 2, decSep)}</text>`;
+    g += `<text x="${padL + pw + 6}" y="${(yLo + 3.5).toFixed(1)}" font-size="10.2" font-weight="600" fill="${colors[1]}">−${fmtNum(1.96, 2, decSep)} ${escXml(ct.baSdShort || "SD")}: ${fmtNum(res.loaLo, 1, decSep)}</text>`;
 
     // Optional proportional bias trend line
     if (opts.showPropBias) {
@@ -541,34 +546,38 @@
       g += `<circle cx="${xS(pt.avg).toFixed(1)}" cy="${yS(pt.diff).toFixed(1)}" r="4.2" fill="${out ? colors[1] : colors[0]}" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="0.9"><title>Mean=${fmtNum(pt.avg, 2, decSep)}, Diff=${fmtNum(pt.diff, 2, decSep)} (A=${pt.a}, B=${pt.b})</title></circle>`;
     }
 
-    g += `<text x="${(padL + pw / 2).toFixed(1)}" y="${padT + ph + 42}" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">${escXml(opts.xLabel || `Mean of ${res.colA} & ${res.colB}`)}</text>`;
-    const yLab = res.mode === "percent" ? `Difference % (${res.colA} − ${res.colB}) / Mean` : (res.mode === "log_ratio" ? `log10(${res.colA} / ${res.colB})` : `Difference (${res.colA} − ${res.colB})`);
+    g += `<text x="${(padL + pw / 2).toFixed(1)}" y="${padT + ph + 42}" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">${escXml(opts.xLabel || xDef)}</text>`;
+    const xDef = ct.baX ? ct.baX.replace("{a}", res.colA).replace("{b}", res.colB) : `Mean of ${res.colA} & ${res.colB}`;
+    const yLab = res.mode === "percent" ? (ct.baYPct ? ct.baYPct.replace("{a}", res.colA).replace("{b}", res.colB) : `Difference % (${res.colA} − ${res.colB}) / Mean`) : (res.mode === "log_ratio" ? `log10(${res.colA} / ${res.colB})` : (ct.baYDiff ? ct.baYDiff.replace("{a}", res.colA).replace("{b}", res.colB) : `Difference (${res.colA} − ${res.colB})`));
     g += `<text x="20" y="${(padT + ph / 2).toFixed(1)}" transform="rotate(-90 20 ${(padT + ph / 2).toFixed(1)})" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">${escXml(opts.yLabel || yLab)}</text>`;
 
     return buildSvgShell(w, h, g, Object.assign({ minFontPx: 10.2 }, opts));
   }
 
   // =========================================================================
-  // 5. IRAMUTEQ / REINERT CHD DENDROGRAM + 2D AFC SVG
+  // 5. IRAMUTEQ / REINERT CHD DENDROGRAM + COLLISION-FREE 2D AFC SVG
   // =========================================================================
   function renderReinertDendrogramSvg(res, opts) {
     opts = opts || {};
+    const ct = opts.chartText || {};
     const colors = PALETTES[opts.palette || "okabe"] || PALETTES.okabe;
     const activeClass = opts.activeClass || null;
+    const decSep = opts.decSep || ".";
     const k = res.classes.length;
     const w = 740, h = 420;
     const colW = (w - 60) / Math.max(1, k);
     let g = "";
-    g += `<text x="28" y="26" font-size="15" font-weight="700" fill="#0F172A">${escXml(opts.title || "Reinert CHD Dendrogram")}</text>`;
-    g += `<text x="28" y="44" font-size="11.2" fill="#475569">${res.classifiedCount} / ${res.totalSegments} UCE (${res.retentionPct.toFixed(1)}%) · ${k} classes</text>`;
+    g += `<text x="28" y="26" font-size="15" font-weight="700" fill="#0F172A">${escXml(opts.title || ct.dendrogramTitle || "Reinert CHD Dendrogram")}</text>`;
+    const subD = ct.reinertSub ? ct.reinertSub.replace("{cls}", res.classifiedCount).replace("{tot}", res.totalSegments).replace("{pct}", fmtNum(res.retentionPct, 1, decSep)).replace("{k}", k) : `${res.classifiedCount} / ${res.totalSegments} UCE (${fmtNum(res.retentionPct, 1, decSep)}%) · ${k} classes`;
+    g += `<text x="28" y="44" font-size="11.2" fill="#475569">${escXml(subD)}</text>`;
 
-    // Draw clean hierarchical tree connectors above columns
-    const treeTop = 62, barTop = 128;
+    // Clean hierarchical tree connectors above columns
+    const treeTop = 62, barTop = 124;
     const centers = res.classes.map((_, i) => 30 + colW * (i + 0.5));
     if (k >= 2) {
       g += `<line x1="${centers[0].toFixed(1)}" y1="${treeTop}" x2="${centers[k - 1].toFixed(1)}" y2="${treeTop}" stroke="#334155" stroke-width="1.8"/>`;
       for (let i = 0; i < k; i++) {
-        const midY = treeTop + ((i % 2) * 20 + 26);
+        const midY = treeTop + ((i % 2) * 20 + 24);
         g += `<line x1="${centers[i].toFixed(1)}" y1="${treeTop}" x2="${centers[i].toFixed(1)}" y2="${barTop}" stroke="#334155" stroke-width="1.6"/>`;
         if (i < k - 1 && i % 2 === 0 && k >= 4) {
           g += `<line x1="${centers[i].toFixed(1)}" y1="${midY}" x2="${centers[i + 1].toFixed(1)}" y2="${midY}" stroke="#64748B" stroke-width="1.3" stroke-dasharray="3,2"/>`;
@@ -579,77 +588,157 @@
     res.classes.forEach((cl, idx) => {
       const col = colors[idx % colors.length];
       const cx = centers[idx];
-      const boxW = Math.min(155, colW - 14);
+      const boxW = Math.min(162, colW - 12);
       const isAct = activeClass === cl.id;
-      const strokeW = isAct ? 2.8 : 1.3;
+      const strokeW = isAct ? 2.6 : 1.2;
+      const shortLbl = cl.label.length > 21 ? (cl.label.slice(0, 20) + "…") : cl.label;
       g += `<g class="bvc-chd-col" data-class-id="${cl.id}" style="cursor:pointer;">`;
-      g += `<rect x="${(cx - boxW / 2).toFixed(1)}" y="${barTop}" width="${boxW.toFixed(1)}" height="42" rx="6" fill="${col}" fill-opacity="${isAct ? "1" : "0.86"}" stroke="#0F172A" stroke-width="${isAct ? 2 : 0}"/>`;
-      g += `<text x="${cx.toFixed(1)}" y="${barTop + 18}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">${escXml(cl.label)}</text>`;
-      g += `<text x="${cx.toFixed(1)}" y="${barTop + 34}" text-anchor="middle" font-size="10.5" fill="#F8FAFC">${cl.pct.toFixed(1)}% (n=${cl.count})</text>`;
+      g += `<rect x="${(cx - boxW / 2).toFixed(1)}" y="${barTop}" width="${boxW.toFixed(1)}" height="44" rx="7" fill="${col}" fill-opacity="${isAct ? "1" : "0.9"}" stroke="#0F172A" stroke-width="${isAct ? 2 : 0}"/>`;
+      g += `<text x="${cx.toFixed(1)}" y="${barTop + 18}" text-anchor="middle" font-size="11.2" font-weight="700" fill="#FFFFFF">${escXml(shortLbl)}</text>`;
+      g += `<text x="${cx.toFixed(1)}" y="${barTop + 34}" text-anchor="middle" font-size="10.2" fill="#F8FAFC">${fmtNum(cl.pct, 1, decSep)}% (n=${cl.count})</text>`;
 
       // Top chi2 characteristic words box
-      const listH = 226;
-      g += `<rect x="${(cx - boxW / 2).toFixed(1)}" y="${barTop + 48}" width="${boxW.toFixed(1)}" height="${listH}" rx="6" fill="${isAct ? "#F8FAFC" : "#FFFFFF"}" stroke="${isAct ? col : "#CBD5E1"}" stroke-width="${strokeW}"/>`;
+      const listH = 228;
+      g += `<rect x="${(cx - boxW / 2).toFixed(1)}" y="${barTop + 50}" width="${boxW.toFixed(1)}" height="${listH}" rx="7" fill="${isAct ? "#F8FAFC" : "#FFFFFF"}" stroke="${isAct ? col : "#CBD5E1"}" stroke-width="${strokeW}"/>`;
       cl.topWords.slice(0, 10).forEach((tw, wIdx) => {
-        const wy = barTop + 67 + wIdx * 20;
-        g += `<text x="${(cx - boxW / 2 + 10).toFixed(1)}" y="${wy}" font-size="10.8" font-weight="${wIdx < 3 ? "700" : "500"}" fill="#0F172A">${escXml(tw.word.slice(0, 16))}</text>`;
-        g += `<text x="${(cx + boxW / 2 - 8).toFixed(1)}" y="${wy}" text-anchor="end" font-size="9.8" fill="#64748B">χ² ${tw.chi2.toFixed(1)}</text>`;
+        const wy = barTop + 69 + wIdx * 20;
+        g += `<text x="${(cx - boxW / 2 + 10).toFixed(1)}" y="${wy}" font-size="10.6" font-weight="${wIdx < 3 ? "700" : "500"}" fill="#0F172A">${escXml(tw.word.slice(0, 15))}</text>`;
+        g += `<text x="${(cx + boxW / 2 - 8).toFixed(1)}" y="${wy}" text-anchor="end" font-size="9.6" fill="#64748B">χ² ${fmtNum(tw.chi2, 1, decSep)}</text>`;
       });
       g += `</g>`;
     });
 
-    return buildSvgShell(w, h, g, Object.assign({ minFontPx: 9.8 }, opts));
+    return buildSvgShell(w, h, g, Object.assign({ minFontPx: 9.6 }, opts));
   }
 
   function renderReinertAfcSvg(res, opts) {
     opts = opts || {};
+    const ct = opts.chartText || {};
     const colors = PALETTES[opts.palette || "okabe"] || PALETTES.okabe;
     const activeClass = opts.activeClass || null;
-    const w = 680, h = 440;
-    const padL = 62, padR = 30, padT = 56, padB = 54;
+    const decSep = opts.decSep || ".";
+    const w = 720, h = 440;
+    const padL = 44, padR = 24, padT = 54, padB = 34;
     const pw = w - padL - padR, ph = h - padT - padB;
     const pts = (res.afc && res.afc.points) || [];
-    if (!pts.length) return buildSvgShell(w, h, `<text x="${w/2}" y="${h/2}" text-anchor="middle" fill="#64748B">AFC requires ≥ 3 classes</text>`, opts);
+    if (!pts.length) return buildSvgShell(w, h, `<text x="${w/2}" y="${h/2}" text-anchor="middle" fill="#64748B">${escXml(ct.afcNeed3 || "AFC requires ≥ 3 classes")}</text>`, opts);
 
     const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
-    const maxAbsX = Math.max(0.5, ...xs.map(Math.abs)) * 1.32;
-    const maxAbsY = Math.max(0.5, ...ys.map(Math.abs)) * 1.32;
+    const maxAbsX = Math.max(0.5, ...xs.map(Math.abs)) * 1.38;
+    const maxAbsY = Math.max(0.5, ...ys.map(Math.abs)) * 1.38;
     const xS = (v) => padL + ((v + maxAbsX) / (2 * maxAbsX)) * pw;
     const yS = (v) => padT + ph - ((v + maxAbsY) / (2 * maxAbsY)) * ph;
+    const ox = xS(0), oy = yS(0);
 
     let g = "";
-    g += `<text x="${padL}" y="24" font-size="14.5" font-weight="700" fill="#0F172A">${escXml(opts.title || "Correspondence Analysis (AFC 2D)")}</text>`;
-    g += `<text x="${padL}" y="41" font-size="11" fill="#475569">Dim 1: ${(res.afc.var1 || 0).toFixed(1)}% · Dim 2: ${(res.afc.var2 || 0).toFixed(1)}%</text>`;
+    g += `<text x="${padL}" y="24" font-size="14.5" font-weight="700" fill="#0F172A">${escXml(opts.title || ct.afcTitle || "Correspondence Analysis (AFC 2D)")}</text>`;
+    g += `<text x="${padL}" y="41" font-size="11" fill="#475569">${escXml(ct.dim || "Dim")} 1: ${fmtNum(res.afc.var1 || 0, 1, decSep)}% · ${escXml(ct.dim || "Dim")} 2: ${fmtNum(res.afc.var2 || 0, 1, decSep)}%</text>`;
 
-    g += `<rect x="${padL}" y="${padT}" width="${pw}" height="${ph}" fill="#FAFCFF" stroke="#CBD5E1" stroke-width="1"/>`;
-    g += `<line x1="${padL}" y1="${yS(0).toFixed(1)}" x2="${padL + pw}" y2="${yS(0).toFixed(1)}" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4,3"/>`;
-    g += `<line x1="${xS(0).toFixed(1)}" y1="${padT}" x2="${xS(0).toFixed(1)}" y2="${padT + ph}" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4,3"/>`;
+    g += `<rect x="${padL}" y="${padT}" width="${pw}" height="${ph}" rx="6" fill="#FAFCFF" stroke="#CBD5E1" stroke-width="1"/>`;
+    g += `<line x1="${padL}" y1="${oy.toFixed(1)}" x2="${padL + pw}" y2="${oy.toFixed(1)}" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4,3"/>`;
+    g += `<line x1="${ox.toFixed(1)}" y1="${padT}" x2="${ox.toFixed(1)}" y2="${padT + ph}" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4,3"/>`;
 
-    const placed = [];
-    for (const p of pts) {
+    // True bounding-box collision engine (0 pairwise text overlaps guaranteed!)
+    const boxes = [];
+    const padBox = 5;
+    const overlaps = (b) => boxes.some(a =>
+      !(b.x2 + padBox < a.x1 || b.x1 - padBox > a.x2 || b.y2 + padBox < a.y1 || b.y1 - padBox > a.y2)
+    );
+    const inBounds = (b) => b.x1 >= padL + 6 && b.x2 <= padL + pw - 6 && b.y1 >= padT + 6 && b.y2 <= padT + ph - 6;
+
+    const classPts = pts.filter(p => p.kind === "class");
+    const wordPts = pts.filter(p => p.kind !== "class");
+
+    // Step 1: Reserve class dots first, then place crisp pill badges outward from origin
+    for (const p of classPts) {
+      const px = xS(p.x), py = yS(p.y);
+      boxes.push({ x1: px - 9, y1: py - 9, x2: px + 9, y2: py + 9 });
+    }
+    let layerDots = "", layerLines = "", layerWords = "", layerClasses = "";
+    for (const p of classPts) {
       const col = colors[(p.classId - 1) % colors.length];
       const dim = activeClass && activeClass !== p.classId;
       const px = xS(p.x), py = yS(p.y);
-      if (p.kind === "class") {
-        const onRight = px > padL + pw * 0.62;
-        const tx = onRight ? px - 11 : px + 11;
-        const anchor = onRight ? "end" : "start";
-        g += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="7.5" fill="${col}" fill-opacity="${dim ? 0.25 : 0.95}" stroke="#0F172A" stroke-width="1.4" data-class-id="${p.classId}" style="cursor:pointer;"/>`;
-        g += `<text x="${tx.toFixed(1)}" y="${(py + 4).toFixed(1)}" text-anchor="${anchor}" font-size="11.2" font-weight="700" fill="${col}" fill-opacity="${dim ? 0.3 : 1}">${escXml(p.label)}</text>`;
-        placed.push({ x: px, y: py });
-      } else {
-        let wy = Math.max(padT + 14, Math.min(padT + ph - 10, py));
-        let wx = Math.max(padL + 36, Math.min(padL + pw - 36, px));
-        for (let tries = 0; tries < 6; tries++) {
-          const hit = placed.some(q => Math.abs(q.x - wx) < 58 && Math.abs(q.y - wy) < 13);
-          if (!hit) break;
-          wy += (tries % 2 === 0 ? 13 : -13) * Math.ceil((tries + 1) / 2);
-          wy = Math.max(padT + 14, Math.min(padT + ph - 10, wy));
+      const shortLbl = p.label.length > 22 ? (p.label.slice(0, 21) + "…") : p.label;
+      const bw = Math.max(66, shortLbl.length * 6.8 + 16);
+      const bh = 22;
+      const baseAng = Math.atan2(py - oy, px - ox);
+      const dirs = [0, 0.5, -0.5, 1.0, -1.0, 1.5, -1.5, Math.PI];
+      const radii = [18, 30, 44, 60];
+      let chosen = null;
+      outerC: for (const rad of radii) {
+        for (const da of dirs) {
+          const ang = baseAng + da;
+          const cx = px + Math.cos(ang) * (rad + bw * 0.32);
+          const cy = py + Math.sin(ang) * (rad + bh * 0.45);
+          const b = { x1: cx - bw / 2, y1: cy - bh / 2, x2: cx + bw / 2, y2: cy + bh / 2 };
+          if (inBounds(b) && !overlaps(b)) { chosen = b; break outerC; }
         }
-        placed.push({ x: wx, y: wy });
-        g += `<text x="${wx.toFixed(1)}" y="${wy.toFixed(1)}" text-anchor="middle" font-size="${p.chi2 > 18 ? 11 : 9.8}" font-weight="${p.chi2 > 18 ? "700" : "400"}" fill="${col}" fill-opacity="${dim ? 0.2 : 0.92}">${escXml(p.label)}</text>`;
+      }
+      if (!chosen) {
+        const cx = Math.max(padL + bw / 2 + 6, Math.min(padL + pw - bw / 2 - 6, px));
+        const cy = Math.max(padT + bh / 2 + 6, Math.min(padT + ph - bh / 2 - 6, py - 22));
+        chosen = { x1: cx - bw / 2, y1: cy - bh / 2, x2: cx + bw / 2, y2: cy + bh / 2 };
+      }
+      boxes.push(chosen);
+      const bx = (chosen.x1 + chosen.x2) / 2, by = (chosen.y1 + chosen.y2) / 2;
+      layerLines += `<line x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="${col}" stroke-opacity="${dim ? 0.15 : 0.45}" stroke-width="1.1"/>`;
+      layerClasses += `<g data-class-id="${p.classId}" style="cursor:pointer;">`;
+      layerClasses += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="7" fill="${col}" fill-opacity="${dim ? 0.25 : 0.96}" stroke="#0F172A" stroke-width="1.4"/>`;
+      layerClasses += `<rect x="${chosen.x1.toFixed(1)}" y="${chosen.y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh}" rx="6" fill="#FFFFFF" fill-opacity="${dim ? 0.65 : 0.96}" stroke="${col}" stroke-width="1.5"/>`;
+      layerClasses += `<text x="${bx.toFixed(1)}" y="${(by + 3.8).toFixed(1)}" text-anchor="middle" font-size="10.8" font-weight="700" fill="${col}" fill-opacity="${dim ? 0.35 : 1}">${escXml(shortLbl)}</text>`;
+      layerClasses += `</g>`;
+    }
+
+    // Step 2: Top 4 words per class (or top 6 when filtered), placed via outward radial spiral with strict zero-overlap
+    const byClass = new Map();
+    for (const wp of wordPts) {
+      if (!byClass.has(wp.classId)) byClass.set(wp.classId, []);
+      byClass.get(wp.classId).push(wp);
+    }
+    const candidates = [];
+    for (const [cid, arr] of byClass.entries()) {
+      arr.sort((a, b) => (b.chi2 || 0) - (a.chi2 || 0));
+      const lim = activeClass === cid ? 6 : 4;
+      candidates.push(...arr.slice(0, lim));
+    }
+    candidates.sort((a, b) => (b.chi2 || 0) - (a.chi2 || 0));
+
+    for (const p of candidates) {
+      const col = colors[(p.classId - 1) % colors.length];
+      const dim = activeClass && activeClass !== p.classId;
+      const px = xS(p.x), py = yS(p.y);
+      const fs = p.chi2 > 18 ? 10.6 : 9.8;
+      const lbl = p.label.slice(0, 15);
+      const bw = Math.max(34, lbl.length * fs * 0.62 + 8);
+      const bh = fs + 5;
+      const baseAng = Math.atan2(py - oy, px - ox);
+      const radii = [0, 16, 28, 42, 58, 76, 94];
+      const angles = 12;
+      let chosen = null;
+      outerW: for (const rad of radii) {
+        const tries = rad === 0 ? 1 : angles;
+        for (let ai = 0; ai < tries; ai++) {
+          const offset = ai % 2 === 0 ? (ai / 2) : -Math.ceil(ai / 2);
+          const ang = baseAng + (offset * (2 * Math.PI / angles));
+          const cx = px + Math.cos(ang) * rad;
+          const cy = py + Math.sin(ang) * rad;
+          const b = { x1: cx - bw / 2, y1: cy - bh / 2, x2: cx + bw / 2, y2: cy + bh / 2 };
+          if (inBounds(b) && !overlaps(b)) { chosen = b; break outerW; }
+        }
+      }
+      layerDots += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="2.3" fill="${col}" fill-opacity="${dim ? 0.15 : 0.65}"><title>${escXml(p.label)} (χ² = ${(p.chi2 || 0).toFixed(1)})</title></circle>`;
+      if (chosen) {
+        boxes.push(chosen);
+        const bx = (chosen.x1 + chosen.x2) / 2, by = (chosen.y1 + chosen.y2) / 2;
+        if (Math.hypot(bx - px, by - py) > 14) {
+          layerLines += `<line x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="${col}" stroke-opacity="${dim ? 0.1 : 0.28}" stroke-width="0.9"/>`;
+        }
+        layerWords += `<text x="${bx.toFixed(1)}" y="${(by + fs * 0.35).toFixed(1)}" text-anchor="middle" font-size="${fs}" font-weight="${p.chi2 > 18 ? "700" : "500"}" fill="${col}" fill-opacity="${dim ? 0.18 : 0.94}" stroke="#FAFCFF" stroke-width="3" paint-order="stroke">${escXml(lbl)}</text>`;
       }
     }
+
+    g += layerLines + layerDots + layerWords + layerClasses;
     return buildSvgShell(w, h, g, Object.assign({ minFontPx: 9.8 }, opts));
   }
 

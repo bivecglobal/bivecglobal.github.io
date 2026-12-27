@@ -1,4 +1,4 @@
-/* BIVEC Studio v21 — Reactive Split-Screen Scientific Workspace UI (All 6 Modules · 5 Languages · Guided ↔ Expert · Voyant Reinert) */
+/* BIVEC Studio v22 — Calma Visual Split-Screen Workspace (5 Languages · Zero Leaks · Plain Verdicts · Mobile-First) */
 (function (global) {
   "use strict";
 
@@ -8,13 +8,20 @@
       .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
 
-  function formatCellPExpr(p, sep) { const s = formatCellP(p, sep); return s.startsWith("<") ? ("p " + s) : ("p = " + s); }
+  function tpl(str, vars) {
+    return String(str || "").replace(/\{(\w+)\}/g, (_, k) => (vars[k] != null ? vars[k] : ""));
+  }
 
   function formatCellP(p, sep) {
     if (!Number.isFinite(p)) return "—";
     if (p < 0.001) return "< 0" + sep + "001";
     const s = p.toFixed(3);
     return sep === "," ? s.replace(".", ",") : s;
+  }
+
+  function formatCellPExpr(p, sep) {
+    const s = formatCellP(p, sep);
+    return s.startsWith("<") ? ("p " + s) : ("p = " + s);
   }
 
   function formatCellNum(v, d, sep) {
@@ -33,12 +40,13 @@
       this.state = {
         lang: this.lang,
         outLang: this.lang,
-        expertMode: false,
         activeTab: moduleId === "table1" ? "table" : "figure",
         activeDatasetId: "",
         dataset: null,
         corpusText: "",
         activeClass: null,
+        advOpen: false,
+        preprintOpen: false,
         opts: {
           presetId: "nature_2",
           palette: "okabe",
@@ -96,7 +104,6 @@
       } catch {
         this.registry = [];
       }
-      // Pick best default real dataset for this module
       const defaultMap = {
         table1: "clinical_trial",
         bioplot: "palmer_penguins",
@@ -108,7 +115,6 @@
       const targetId = defaultMap[this.moduleId] || (this.registry[0] && this.registry[0].id);
       if (targetId) await this.loadRegistryDataset(targetId);
 
-      // Listen for payment return unlock
       window.addEventListener("bivec:entitlement-unlocked", () => {
         try {
           if (sessionStorage.getItem("bivec:pending_studio_zip") === this.moduleId) {
@@ -138,6 +144,7 @@
       const url = (entry.fileByLang && entry.fileByLang[this.lang]) || entry.file;
       this.state.activeDatasetId = id;
       this.state.activeClass = null;
+      this.statusMsg = "";
       try {
         const resp = await fetch(url);
         const name = url.split("/").pop();
@@ -164,7 +171,7 @@
         this.applySmartDefaults(entry.defaults && entry.defaults[this.moduleId]);
         this.recomputeAndRender();
       } catch (e) {
-        this.statusMsg = "Error loading dataset: " + (e && e.message ? e.message : e);
+        this.statusMsg = (this.t.errLoadDataset || "Error: ") + (e && e.message ? e.message : e);
         this.renderDynamic();
       }
     }
@@ -244,10 +251,10 @@
       this.state.activeClass = null;
       if (this.moduleId === "iramuteq" && !/\t/.test(txt) && (txt.includes("****") || txt.split("\n").length >= 4)) {
         this.state.corpusText = txt;
-        this.state.dataset = { columns: [], rows: [], nRows: 0, schema: {}, meta: { source: "paste", fileName: "pasted_corpus.txt" } };
+        this.state.dataset = { columns: [], rows: [], nRows: 0, schema: {}, meta: { source: "paste", fileName: "texto_pegado.txt" } };
       } else {
         this.state.dataset = global.BivecStudioIO.parseDelimitedText(txt);
-        this.state.dataset.meta.fileName = "pasted_excel.csv";
+        this.state.dataset.meta.fileName = "datos_pegados.csv";
         this.state.corpusText = "";
         this.applySmartDefaults(null);
       }
@@ -259,6 +266,7 @@
       const C = global.BivecStudioCharts;
       const o = this.state.opts;
       const ds = this.state.dataset;
+      const outL = global.BivecStudioI18n.I18N[this.state.outLang] || this.t;
       const outSep = this.state.outLang === "en" ? "." : ",";
       const apaNoZero = this.state.outLang === "en";
       const chartOpts = {
@@ -274,9 +282,11 @@
         showCI: o.showCI,
         showCensors: o.showCensors,
         showPropBias: o.showPropBias,
-        atRiskLabel: (global.BivecStudioI18n.I18N[this.state.outLang] || this.t).atRiskLabel,
+        atRiskLabel: outL.atRiskLabel,
+        chartText: outL.chart || {},
+        testNames: outL.testNames || {},
         activeClass: this.state.activeClass,
-        boomerangRecipe: { version: "21.0", moduleId: this.moduleId, datasetId: this.state.activeDatasetId, opts: o }
+        boomerangRecipe: { version: "22.0", moduleId: this.moduleId, datasetId: this.state.activeDatasetId, opts: o }
       };
 
       this.lastResult = null;
@@ -286,7 +296,6 @@
       try {
         if (this.moduleId === "table1" && ds && ds.rows.length) {
           this.lastResult = S.computeTable1(ds, { groupCol: o.groupCol, vars: o.vars, overrides: o.rowOverrides, consortMode: o.consortMode });
-          // Also generate quick visual preview for Figure tab using first continuous variable
           const firstCont = this.lastResult.rows.find(r => r.kind === "continuous");
           if (firstCont && o.groupCol) {
             const bp = S.computeBioPlot(ds, { groupCol: o.groupCol, valueCol: firstCont.variable, testMode: firstCont.mode === "nonparam" ? "nonparam" : "param" });
@@ -320,18 +329,128 @@
       this.renderDynamic();
     }
 
+    buildPlainVerdict() {
+      const r = this.lastResult;
+      const v = this.t.verdict;
+      const sep = this.t.decSep || ",";
+      const nr = (this.t.tbl && this.t.tbl.nrShort) || "NR";
+      if (!r || r.error || !v) return "";
+
+      if (this.moduleId === "table1" && r.rows && r.rows.length) {
+        if (r.groupNames.length < 2) return tpl(v.t1NoGroup, { n: r.totalN, v: r.rows.length });
+        if (r.consortMode) {
+          const imb = r.rows.filter(x => Number.isFinite(x.smd) && x.smd >= 0.1).sort((a, b) => b.smd - a.smd);
+          return imb.length
+            ? tpl(v.t1ConsortImb, { k: imb.length, v: r.rows.length, topVar: imb[0].label, topSmd: formatCellNum(imb[0].smd, 2, sep) })
+            : tpl(v.t1ConsortOk, { v: r.rows.length });
+        }
+        const sig = r.rows.filter(x => Number.isFinite(x.p) && x.p < 0.05).sort((a, b) => a.p - b.p);
+        return sig.length
+          ? tpl(v.t1Diff, { k: sig.length, v: r.rows.length, topVar: sig[0].label, topP: formatCellPExpr(sig[0].p, sep) })
+          : tpl(v.t1NoDiff, { v: r.rows.length });
+      }
+
+      if (this.moduleId === "bioplot" && r.groups && r.groups.length) {
+        const val = (this.state.dataset && this.state.dataset.schema[r.valueCol] && this.state.dataset.schema[r.valueCol].label) || r.valueCol;
+        if (r.groups.length < 2) {
+          const g = r.groups[0];
+          return tpl(v.bpSingle, { val, g: g.name, n: g.stats.n, med: formatCellNum(g.stats.median, 2, sep) });
+        }
+        const metric = (g) => r.nonParam ? g.stats.median : g.stats.mean;
+        const sorted = r.groups.slice().sort((a, b) => metric(b) - metric(a));
+        const hi = sorted[0], lo = sorted[sorted.length - 1];
+        return Number.isFinite(r.omnibus.p) && r.omnibus.p < 0.05
+          ? tpl(v.bpDiff, { val, pExpr: formatCellPExpr(r.omnibus.p, sep), hiG: hi.name, hiVal: formatCellNum(metric(hi), 2, sep), loG: lo.name, loVal: formatCellNum(metric(lo), 2, sep) })
+          : tpl(v.bpNoDiff, { val, pExpr: formatCellPExpr(r.omnibus.p, sep) });
+      }
+
+      if (this.moduleId === "roc" && r.curves && r.curves.length) {
+        const sorted = r.curves.slice().sort((a, b) => b.auc - a.auc);
+        const best = sorted[0];
+        const tier = best.auc >= 0.9 ? v.rocTiers.exc : best.auc >= 0.8 ? v.rocTiers.good : best.auc >= 0.7 ? v.rocTiers.fair : best.auc >= 0.6 ? v.rocTiers.weak : v.rocTiers.poor;
+        let cmpStr = "";
+        if (sorted.length >= 2) {
+          const second = sorted[1];
+          const cmp = r.comparisons.find(c => (c.m1 === best.marker && c.m2 === second.marker) || (c.m2 === best.marker && c.m1 === second.marker));
+          if (cmp && Number.isFinite(cmp.p)) {
+            cmpStr = tpl(cmp.p < 0.05 ? v.rocCmpBetter : v.rocCmpTie, { other: second.label || second.marker, pExpr: formatCellPExpr(cmp.p, sep) });
+          }
+        }
+        return tpl(v.rocMain, {
+          tier, marker: best.label || best.marker,
+          auc: formatCellNum(best.auc, 2, sep),
+          cut: best.bestCut ? formatCellNum(best.bestCut.threshold, 2, sep) : "—",
+          se: best.bestCut ? formatCellNum(best.bestCut.se * 100, 0, sep) : "—",
+          sp: best.bestCut ? formatCellNum(best.bestCut.sp * 100, 0, sep) : "—",
+          cmp: cmpStr
+        });
+      }
+
+      if (this.moduleId === "km" && r.curves && r.curves.length) {
+        const fmtMed = (c) => Number.isFinite(c.median) ? formatCellNum(c.median, 1, sep) : nr;
+        if (r.curves.length === 1) {
+          const c = r.curves[0];
+          return Number.isFinite(c.median)
+            ? tpl(v.kmSingleMed, { n: c.n, ev: c.events, med: fmtMed(c) })
+            : tpl(v.kmSingleNr, { n: c.n, ev: c.events });
+        }
+        const rankSurv = (c) => Number.isFinite(c.median) ? c.median : (1e9 - (c.events / Math.max(1, c.n)));
+        const sorted = r.curves.slice().sort((a, b) => rankSurv(b) - rankSurv(a));
+        if (Number.isFinite(r.logRank.p) && r.logRank.p < 0.05) {
+          return tpl(v.kmDiff, {
+            bestG: sorted[0].name, worstG: sorted[sorted.length - 1].name,
+            bestMed: fmtMed(sorted[0]), worstMed: fmtMed(sorted[sorted.length - 1]),
+            pExpr: formatCellPExpr(r.logRank.p, sep)
+          });
+        }
+        return tpl(v.kmNoDiff, {
+          pExpr: formatCellPExpr(r.logRank.p, sep),
+          meds: r.curves.map(c => `${c.name} ${fmtMed(c)}`).join(" / ")
+        });
+      }
+
+      if (this.moduleId === "bland_altman" && r.n >= 3) {
+        const tier = r.ccc >= 0.9 ? v.baTiers.high : (r.ccc >= 0.75 ? v.baTiers.mod : v.baTiers.low);
+        const biasMsg = tpl(r.pBias < 0.05 ? v.baBiasYes : v.baBiasNo, { bias: formatCellNum(r.bias, 2, sep) });
+        return tpl(v.baMain, {
+          tier, a: r.colA, b: r.colB,
+          ccc: formatCellNum(r.ccc, 2, sep),
+          biasMsg,
+          lo: formatCellNum(r.loaLo, 1, sep),
+          hi: formatCellNum(r.loaHi, 1, sep),
+          prop: r.pProp < 0.05 ? v.baPropWarn : ""
+        });
+      }
+
+      if (this.moduleId === "iramuteq" && r.classes && r.classes.length) {
+        const top = r.classes.slice().sort((a, b) => b.pct - a.pct)[0];
+        const words = top.topWords.slice(0, 3).map(w => w.word).join(", ");
+        return tpl(r.retentionWarning ? v.irWarn : v.irOk, {
+          k: r.classes.length,
+          ret: formatCellNum(r.retentionPct, 1, sep),
+          topCls: top.label,
+          topPct: formatCellNum(top.pct, 1, sep),
+          words
+        });
+      }
+      return "";
+    }
+
     buildTableMatrix() {
       const r = this.lastResult;
       const sep = this.state.outLang === "en" ? "." : ",";
       const L = global.BivecStudioI18n.I18N[this.state.outLang] || this.t;
-      if (!r) return { headers: ["Metric", "Value"], rows: [] };
+      const tb = L.tbl || {};
+      const tNames = L.testNames || {};
+      const mapTest = (name) => tNames[name] || name;
+      if (!r) return { headers: [tb.metric || "Metric", tb.value || "Value"], rows: [] };
 
       if (this.moduleId === "table1") {
-        const headers = ["Variable", `${L.overallCol} (N=${r.totalN})`];
+        const headers = [tb.variable || "Variable", `${L.overallCol} (N=${r.totalN})`];
         r.groupNames.forEach((g, i) => headers.push(`${g} (n=${r.groupSizes[i]})`));
         if (r.groupNames.length >= 2) {
           if (!r.consortMode) headers.push(L.pValCol);
-          headers.push("SMD");
+          headers.push(tb.smd || "SMD");
           if (!r.consortMode) headers.push(L.testCol);
         }
         const rows = [];
@@ -341,13 +460,13 @@
 
         for (const item of r.rows) {
           if (item.kind === "continuous") {
-            const modeTag = item.mode === "nonparam" ? "Median [IQR]" : "Mean ± SD";
+            const modeTag = item.mode === "nonparam" ? (tb.medIqr || "Median [IQR]") : (tb.meanSd || "Mean ± SD");
             const row = [`${item.label} (${modeTag})`, fmtCont(item.overall, item.mode)];
             item.groups.forEach(gs => row.push(fmtCont(gs, item.mode)));
             if (r.groupNames.length >= 2) {
               if (!r.consortMode) row.push(formatCellP(item.p, sep));
               row.push(formatCellNum(item.smd, 3, sep));
-              if (!r.consortMode) row.push(item.test);
+              if (!r.consortMode) row.push(mapTest(item.test));
             }
             rows.push({ cells: row, isHead: true, varName: item.variable, mode: item.mode, shapiroP: item.shapiroP, missing: item.missing });
           } else {
@@ -356,16 +475,12 @@
             if (r.groupNames.length >= 2) {
               if (!r.consortMode) headRow.push(formatCellP(item.p, sep));
               headRow.push(formatCellNum(item.smd, 3, sep));
-              if (!r.consortMode) headRow.push(item.test);
+              if (!r.consortMode) headRow.push(mapTest(item.test));
             }
             rows.push({ cells: headRow, isHead: true, varName: item.variable, missing: item.missing });
             item.levels.forEach((lv, li) => {
-              const ovPct = item.overallN ? (100 * item.overallCounts[li] / item.overallN) : 0;
-              const sub = [lv, `${item.overallCounts[li]} (${formatCellNum(ovPct, 1, sep)}%)`];
-              item.groupCounts.forEach((gc, gi) => {
-                const gn = item.groupNs[gi] || 1;
-                sub.push(`${gc[li]} (${formatCellNum(100 * gc[li] / gn, 1, sep)}%)`);
-              });
+              const sub = [lv, `${item.overallCounts[li]} (${formatCellNum(item.overallPcts[li], 1, sep)}%)`];
+              item.groupCounts.forEach((gc, gi) => sub.push(`${gc[li]} (${formatCellNum(item.groupPcts[gi][li], 1, sep)}%)`));
               if (r.groupNames.length >= 2) {
                 if (!r.consortMode) sub.push("");
                 sub.push("");
@@ -379,7 +494,7 @@
       }
 
       if (this.moduleId === "bioplot") {
-        const headers = ["Group", "n", "Mean ± SD", "Median [IQR]", "Shapiro-Wilk p"];
+        const headers = [tb.group || "Group", "n", tb.meanSd || "Mean ± SD", tb.medIqr || "Median [IQR]", tb.shapiroP || "Shapiro p"];
         const rows = r.groups.map(g => ({
           cells: [
             g.name, String(g.stats.n),
@@ -392,66 +507,79 @@
         r.pairs.forEach(pr => {
           rows.push({
             isSub: true,
-            cells: [`Post-hoc (${pr.method}): ${pr.g1} vs ${pr.g2}`, "—", `stat = ${formatCellNum(pr.stat, 2, sep)}`, fmtLabeledP("p_raw", pr.pRaw), fmtLabeledP("p_adj", pr.pAdj)]
+            cells: [
+              tpl(tb.postHoc || "Comparison ({method}): {g1} vs. {g2}", { method: mapTest(pr.method), g1: pr.g1, g2: pr.g2 }),
+              "—",
+              `${tb.stat || "Stat"} = ${formatCellNum(pr.stat, 2, sep)}`,
+              fmtLabeledP(tb.pRaw || "p raw", pr.pRaw),
+              fmtLabeledP(tb.pAdj || "p adj", pr.pAdj)
+            ]
           });
         });
         return { headers, rows };
       }
 
       if (this.moduleId === "roc") {
-        const headers = ["Marker", "AUC (95% CI)", "Youden Cutoff", "Sensitivity (95% CI)", "Specificity (95% CI)", "p vs 0.5"];
+        const headers = [tb.marker || "Marker", tb.aucCi || "AUC (95% CI)", tb.youdenCut || "Cutoff", tb.sensCi || "Sensitivity", tb.specCi || "Specificity", tb.pVsHalf || "p vs. 0.5"];
         const rows = r.curves.map(c => ({
           cells: [
-            `${c.marker} (${c.direction})`,
+            c.label || c.marker,
             `${formatCellNum(c.auc, 3, sep)} (${formatCellNum(c.ciLo, 3, sep)}–${formatCellNum(c.ciHi, 3, sep)})`,
-            c.bestCut ? `${formatCellNum(c.bestCut.threshold, 2, sep)} (J=${formatCellNum(c.bestCut.youden, 3, sep)})` : "—",
-            c.bestCut ? `${formatCellNum(c.bestCut.se * 100, 1, sep)}% (${formatCellNum(c.bestCut.seCI[0] * 100, 1, sep)}–${formatCellNum(c.bestCut.seCI[1] * 100, 1, sep)})` : "—",
-            c.bestCut ? `${formatCellNum(c.bestCut.sp * 100, 1, sep)}% (${formatCellNum(c.bestCut.spCI[0] * 100, 1, sep)}–${formatCellNum(c.bestCut.spCI[1] * 100, 1, sep)})` : "—",
-            formatCellP(c.pVsChance, sep)
+            c.bestCut ? `${formatCellNum(c.bestCut.threshold, 2, sep)} (J=${formatCellNum(c.bestCut.youden, 2, sep)})` : "—",
+            c.bestCut ? `${formatCellNum(c.bestCut.se * 100, 1, sep)}%` : "—",
+            c.bestCut ? `${formatCellNum(c.bestCut.sp * 100, 1, sep)}%` : "—",
+            formatCellP(c.pVsHalf, sep)
           ]
         }));
-        r.comparisons.forEach(cmp => {
+        for (const cmp of r.comparisons) {
           rows.push({
             isSub: true,
-            cells: [`DeLong (${cmp.paired ? "paired" : "unpaired"}): ${cmp.m1} vs ${cmp.m2}`, `ΔAUC = ${formatCellNum(cmp.diff, 4, sep)}`, `95% CI [${formatCellNum(cmp.ciLo, 3, sep)}, ${formatCellNum(cmp.ciHi, 3, sep)}]`, `Z = ${formatCellNum(cmp.z, 3, sep)}`, `${formatCellPExpr(cmp.p, sep)}`, ""]
+            cells: [
+              tpl(tb.delongCmp || "DeLong ({mode}): {m1} vs. {m2}", { mode: cmp.paired ? (tb.paired || "paired") : (tb.unpaired || "unpaired"), m1: cmp.m1, m2: cmp.m2 }),
+              `ΔAUC = ${formatCellNum(cmp.diff, 4, sep)}`,
+              `${tb.ci95 || "95% CI"} [${formatCellNum(cmp.ciLo, 3, sep)}, ${formatCellNum(cmp.ciHi, 3, sep)}]`,
+              `Z = ${formatCellNum(cmp.z, 3, sep)}`,
+              formatCellPExpr(cmp.p, sep), ""
+            ]
           });
-        });
+        }
         return { headers, rows };
       }
 
       if (this.moduleId === "km") {
-        const headers = ["Group", "n", "Events", "Censored", "Median Survival (95% CI)"];
+        const headers = [tb.group || "Group", "n", tb.events || "Events", tb.censored || "Censored", tb.medSurv || "Median survival (95% CI)"];
+        const nr = tb.nrShort || "NR";
         const rows = r.curves.map(c => ({
           cells: [
             c.name, String(c.n), String(c.events), String(c.censored),
             Number.isFinite(c.median)
-              ? `${formatCellNum(c.median, 1, sep)} (${Number.isFinite(c.medianLo) ? formatCellNum(c.medianLo, 1, sep) : "NR"}–${Number.isFinite(c.medianHi) ? formatCellNum(c.medianHi, 1, sep) : "NR"})`
-              : "Not Reached (NR)"
+              ? `${formatCellNum(c.median, 1, sep)} (${Number.isFinite(c.medianLo) ? formatCellNum(c.medianLo, 1, sep) : nr}–${Number.isFinite(c.medianHi) ? formatCellNum(c.medianHi, 1, sep) : nr})`
+              : (tb.notReached || "Not reached")
           ]
         }));
         if (Number.isFinite(r.logRank.p)) {
-          rows.push({ isSub: true, cells: ["Mantel-Haenszel Log-Rank", `df=${r.logRank.df}`, `χ² = ${formatCellNum(r.logRank.chi2, 3, sep)}`, `${formatCellPExpr(r.logRank.p, sep)}`, Number.isFinite(r.logRank.hr) ? `HR = ${formatCellNum(r.logRank.hr, 3, sep)} (${formatCellNum(r.logRank.hrLo, 2, sep)}–${formatCellNum(r.logRank.hrHi, 2, sep)})` : ""] });
-          rows.push({ isSub: true, cells: ["Breslow (Generalized Wilcoxon)", `df=${r.breslow.df}`, `χ² = ${formatCellNum(r.breslow.chi2, 3, sep)}`, `${formatCellPExpr(r.breslow.p, sep)}`, `Tarone-Ware ${formatCellPExpr(r.taroneWare.p, sep)}`] });
+          rows.push({ isSub: true, cells: [tb.logRank || "Log-Rank", `${tb.df || "df"}=${r.logRank.df}`, `χ² = ${formatCellNum(r.logRank.chi2, 3, sep)}`, formatCellPExpr(r.logRank.p, sep), Number.isFinite(r.logRank.hr) ? `HR = ${formatCellNum(r.logRank.hr, 3, sep)} (${formatCellNum(r.logRank.hrLo, 2, sep)}–${formatCellNum(r.logRank.hrHi, 2, sep)})` : ""] });
+          rows.push({ isSub: true, cells: [tb.breslow || "Breslow", `${tb.df || "df"}=${r.breslow.df}`, `χ² = ${formatCellNum(r.breslow.chi2, 3, sep)}`, formatCellPExpr(r.breslow.p, sep), `Tarone-Ware ${formatCellPExpr(r.taroneWare.p, sep)}`] });
         }
         return { headers, rows };
       }
 
       if (this.moduleId === "bland_altman") {
-        const headers = ["Agreement Metric", "Estimate", "95% CI / Detail"];
+        const headers = [tb.baMetric || "Agreement metric", tb.baEst || "Estimate", tb.baDetail || "95% CI / Detail"];
         const rows = [
-          { cells: ["Paired observations (n)", String(r.n), `Outside LoA: ${r.outsideCount} (${formatCellNum(r.outsidePct, 1, sep)}%)`] },
-          { cells: ["Mean Bias (A − B)", formatCellNum(r.bias, 3, sep), `[${formatCellNum(r.biasCI[0], 2, sep)}, ${formatCellNum(r.biasCI[1], 2, sep)}] (${formatCellPExpr(r.pBias, sep)})`] },
-          { cells: ["SD of Differences", formatCellNum(r.sdD, 3, sep), `Shapiro-Wilk ${formatCellPExpr(r.shapiro.p, sep)}`] },
-          { cells: ["Upper LoA (+1.96 SD)", formatCellNum(r.loaHi, 2, sep), `95% CI [${formatCellNum(r.loaHiCI[0], 2, sep)}, ${formatCellNum(r.loaHiCI[1], 2, sep)}]`] },
-          { cells: ["Lower LoA (−1.96 SD)", formatCellNum(r.loaLo, 2, sep), `95% CI [${formatCellNum(r.loaLoCI[0], 2, sep)}, ${formatCellNum(r.loaLoCI[1], 2, sep)}]`] },
-          { cells: ["Lin's Concordance (CCC)", formatCellNum(r.ccc, 3, sep), `Pearson r = ${formatCellNum(r.pearsonR, 3, sep)}`] },
-          { cells: ["Proportional Bias Slope", formatCellNum(r.slope, 4, sep), `r = ${formatCellNum(r.rProp, 3, sep)}, ${formatCellPExpr(r.pProp, sep)}`] }
+          { cells: [tb.baPairs || "Paired readings (n)", String(r.n), tpl(tb.baOutside || "Outside limits: {n} ({pct}%)", { n: r.outsideCount, pct: formatCellNum(r.outsidePct, 1, sep) })] },
+          { cells: [tb.baBias || "Mean bias (A − B)", formatCellNum(r.bias, 3, sep), `[${formatCellNum(r.biasCI[0], 2, sep)}, ${formatCellNum(r.biasCI[1], 2, sep)}] (${formatCellPExpr(r.pBias, sep)})`] },
+          { cells: [tb.baSdDiff || "SD of differences", formatCellNum(r.sdD, 3, sep), `Shapiro-Wilk ${formatCellPExpr(r.shapiro.p, sep)}`] },
+          { cells: [tb.baUpper || "Upper limit (+1.96 SD)", formatCellNum(r.loaHi, 2, sep), `${tb.ci95 || "95% CI"} [${formatCellNum(r.loaHiCI[0], 2, sep)}, ${formatCellNum(r.loaHiCI[1], 2, sep)}]`] },
+          { cells: [tb.baLower || "Lower limit (−1.96 SD)", formatCellNum(r.loaLo, 2, sep), `${tb.ci95 || "95% CI"} [${formatCellNum(r.loaLoCI[0], 2, sep)}, ${formatCellNum(r.loaLoCI[1], 2, sep)}]`] },
+          { cells: [tb.baCcc || "Lin's concordance (CCC)", formatCellNum(r.ccc, 3, sep), `Pearson r = ${formatCellNum(r.pearsonR, 3, sep)}`] },
+          { cells: [tb.baSlope || "Proportional bias", formatCellNum(r.slope, 4, sep), `r = ${formatCellNum(r.rProp, 3, sep)}, ${formatCellPExpr(r.pProp, sep)}`] }
         ];
         return { headers, rows };
       }
 
       if (this.moduleId === "iramuteq" && r.classes) {
-        const headers = ["Class", "Word / Lemma", "Freq (in / total)", "% in Class", "χ²", "p-value"];
+        const headers = [tb.clsCol || "Theme", tb.wordCol || "Key word", tb.freqCol || "Freq", tb.pctCls || "%", "χ²", L.pValCol || "p"];
         const rows = [];
         const showCls = this.state.activeClass ? r.classes.filter(c => c.id === this.state.activeClass) : r.classes;
         for (const cl of showCls) {
@@ -459,7 +587,7 @@
             rows.push({
               isHead: idx === 0,
               cells: [
-                idx === 0 ? `${cl.label} (${cl.pct.toFixed(1)}%)` : "",
+                idx === 0 ? `${cl.label} (${formatCellNum(cl.pct, 1, sep)}%)` : "",
                 w.word, `${w.freqIn} / ${w.freqTotal}`, `${formatCellNum(w.pctIn, 1, sep)}%`,
                 formatCellNum(w.chi2, 2, sep), formatCellP(w.p, sep)
               ]
@@ -468,7 +596,7 @@
         }
         return { headers, rows };
       }
-      return { headers: ["Metric", "Value"], rows: [] };
+      return { headers: [tb.metric || "Metric", tb.value || "Value"], rows: [] };
     }
 
     async handleAntiReviewerZip() {
@@ -477,6 +605,7 @@
       const rScript = global.BivecStudioCodegen.generateRScript(this.moduleId, this.state, this.lastResult || {});
       const pyScript = global.BivecStudioCodegen.generatePythonScript(this.moduleId, this.state, this.lastResult || {});
       const cites = global.BivecStudioCodegen.generateCitations(this.state.outLang);
+      const outL = global.BivecStudioI18n.I18N[this.state.outLang] || this.t;
       const tblNumMap = { es: "Tabla 1", pt: "Tabela 1", en: "Table 1", fr: "Tableau 1", de: "Tabelle 1" };
       const res = await global.BivecStudioExport.exportAntiReviewerZip({
         moduleId: this.moduleId,
@@ -489,7 +618,7 @@
         tableTitle: `${this.moduleId.toUpperCase()} · ${(this.state.dataset && this.state.dataset.meta && this.state.dataset.meta.fileName) || "BIVEC"}`,
         tableHeaders: mat.headers,
         tableRows: mat.rows.map(r => r.cells),
-        tableNote: `Computed 100% locally in BIVEC Studio v21 (0 bytes uploaded).`,
+        tableNote: outL.tableNoteLocal || "Computed 100% locally in BIVEC Studio (0 bytes uploaded).",
         methodsText,
         citationApa: cites.apa,
         citations: cites,
@@ -500,54 +629,52 @@
         rawDataFingerprint: (this.state.dataset && this.state.dataset.meta && this.state.dataset.meta.rawBuffer) || this.state.corpusText || JSON.stringify(mat.rows)
       });
       if (res && !res.blockedByPaywall) {
-        this.statusMsg = `✓ Anti-Reviewer #2 .zip downloaded (${(res.sizeBytes / 1024).toFixed(1)} KB · SHA-256: ${res.sha256.slice(0, 12)}…)`;
+        this.statusMsg = tpl(this.t.zipDownloaded || "✓ .zip downloaded ({kb} KB · SHA-256: {hash}…)", {
+          kb: (res.sizeBytes / 1024).toFixed(1),
+          hash: res.sha256.slice(0, 12)
+        });
         this.renderDynamic();
       }
     }
 
     renderShell() {
       const t = this.t;
+      const isCompact = typeof window !== "undefined" && window.innerWidth <= 960;
+      const acceptAttr = this.moduleId === "iramuteq" ? ".txt,.docx,.xlsx,.csv,.tsv" : ".sav,.zsav,.xlsx,.csv,.tsv,.txt,.docx,.svg";
       this.root.innerHTML = `
         <div class="bvc-st-bar">
           <div class="bvc-st-bar-left">
             <label class="st-btn st-btn-primary" style="margin:0;">
               📂 ${esc(t.uploadBtn)}
-              <input type="file" id="stFileInput" accept=".sav,.zsav,.xlsx,.csv,.tsv,.txt,.docx,.svg" hidden />
+              <input type="file" id="stFileInput" accept="${acceptAttr}" hidden />
             </label>
             <button type="button" class="st-btn" id="stPasteBtn">📋 ${esc(t.pasteBtn)}</button>
-            <select class="st-select" id="stDatasetSel" aria-label="${esc(t.loadDataset)}"></select>
-            <button type="button" class="st-btn st-btn-sm" id="stExportSavBtn" title="${esc(t.exportSav)}">💾 .sav</button>
-            <button type="button" class="st-btn st-btn-sm" id="stUndoBtn" title="Ctrl+Z">↩ ${esc(t.undo)}</button>
           </div>
           <div class="bvc-st-bar-right">
-            <div class="st-seg" role="group" aria-label="Mode">
-              <button type="button" id="stModeGuided" class="active">🧭 ${esc(t.modeGuided)}</button>
-              <button type="button" id="stModeExpert">🔬 ${esc(t.modeExpert)}</button>
-            </div>
-            <label style="display:inline-flex;align-items:center;gap:.35rem;font-size:.76rem;font-weight:600;color:#475569;">
-              🌐 ${esc(t.outLangLabel)}:
-              <select class="st-select" id="stOutLangSel" style="min-height:32px;padding:.2rem .45rem;">
-                <option value="en"${this.state.outLang==="en"?" selected":""}>English (PubMed)</option>
-                <option value="es"${this.state.outLang==="es"?" selected":""}>Español</option>
-                <option value="pt"${this.state.outLang==="pt"?" selected":""}>Português</option>
-                <option value="fr"${this.state.outLang==="fr"?" selected":""}>Français</option>
-                <option value="de"${this.state.outLang==="de"?" selected":""}>Deutsch</option>
-              </select>
-            </label>
+            <select class="st-select" id="stDatasetSel" aria-label="${esc(t.loadDataset)}"></select>
+            <button type="button" class="st-btn st-btn-ghost st-btn-sm" id="stUndoBtn" title="${esc(t.undo)}" hidden>↩</button>
           </div>
         </div>
 
         <div id="stBanners"></div>
 
-        <div class="bvc-st-grid">
-          <aside class="bvc-st-panel" id="stControls"></aside>
-          <section class="bvc-st-panel" id="stOutput"></section>
+        <div class="bvc-st-grid" id="stMainGrid">
+          <aside class="bvc-st-panel st-panel-ctrl">
+            <details id="stCtrlWrap" class="st-ctrl-wrap"${isCompact ? "" : " open"}>
+              <summary class="st-ctrl-sum">
+                <span>⚙️ ${esc(t.ctrlTitle || t.controlsTitle || "Options")}</span>
+                <span class="st-ctrl-brief" id="stCtrlBrief"></span>
+              </summary>
+              <div id="stControls"></div>
+            </details>
+          </aside>
+          <section class="bvc-st-panel st-panel-out" id="stOutput"></section>
         </div>
 
         <div class="st-modal-bg" id="stPasteModal" role="dialog" aria-modal="true">
           <div class="st-modal">
             <h3 style="margin:0 0 .35rem;font-size:1rem;color:#142B47;">${esc(t.pasteTitle)}</h3>
-            <textarea id="stPasteArea" placeholder="group&#9;score&#10;Control&#9;14.2&#10;Treatment&#9;9.8"></textarea>
+            <textarea id="stPasteArea" placeholder="${esc(t.pastePlaceholder || "group\tscore\nControl\t14.2\nTreatment\t9.8")}"></textarea>
             <div style="display:flex;justify-content:flex-end;gap:.5rem;">
               <button type="button" class="st-btn" id="stPasteCancel">${esc(t.cancel)}</button>
               <button type="button" class="st-btn st-btn-primary" id="stPasteApply">${esc(t.pasteApply)}</button>
@@ -575,72 +702,69 @@
       this.root.querySelector("#stDatasetSel").addEventListener("change", (e) => {
         if (e.target.value) this.loadRegistryDataset(e.target.value);
       });
-      this.root.querySelector("#stExportSavBtn").addEventListener("click", () => {
-        if (this.state.dataset && this.state.dataset.rows && this.state.dataset.rows.length) {
-          const blob = global.BivecStudioIO.exportSavBlob(this.state.dataset);
-          global.BivecStudioExport.triggerDownload(blob, `bivec_${this.moduleId}_clean.sav`);
-        }
-      });
       this.root.querySelector("#stUndoBtn").addEventListener("click", () => this.undo());
-      this.root.querySelector("#stModeGuided").addEventListener("click", () => {
-        this.state.expertMode = false;
-        this.root.querySelector("#stModeGuided").classList.add("active");
-        this.root.querySelector("#stModeExpert").classList.remove("active");
-        this.renderDynamic();
-      });
-      this.root.querySelector("#stModeExpert").addEventListener("click", () => {
-        this.state.expertMode = true;
-        this.root.querySelector("#stModeExpert").classList.add("active");
-        this.root.querySelector("#stModeGuided").classList.remove("active");
-        this.renderDynamic();
-      });
-      this.root.querySelector("#stOutLangSel").addEventListener("change", (e) => {
-        this.pushUndo();
-        this.state.outLang = e.target.value;
-        this.recomputeAndRender();
-      });
+    }
+
+    buildCtrlBrief() {
+      const o = this.state.opts;
+      const ds = this.state.dataset || { nRows: 0 };
+      const n = ds.nRows || (this.lastResult && this.lastResult.docsCount) || 0;
+      if (this.moduleId === "bioplot" && o.valueCol && o.groupCol) return `${o.valueCol} × ${o.groupCol} (n=${n})`;
+      if (this.moduleId === "table1" && o.groupCol) return `${o.groupCol} · ${(o.vars || []).length} vars (n=${n})`;
+      if (this.moduleId === "roc" && o.outcomeCol) return `${o.outcomeCol} · ${(o.markers || []).length} ROC`;
+      if (this.moduleId === "km" && o.timeCol) return `${o.timeCol} × ${o.groupCol || "All"} (n=${n})`;
+      if (this.moduleId === "bland_altman" && o.methodA && o.methodB) return `${o.methodA} vs ${o.methodB}`;
+      if (this.moduleId === "iramuteq") return `${o.k} temas · n=${n}`;
+      return `n=${n}`;
     }
 
     renderDynamic() {
       const t = this.t;
-      // 1. Update dataset selector options
+      const sep = t.decSep || ",";
+      // 1. Dataset selector (clean localized names, no raw license clutter)
       const sel = this.root.querySelector("#stDatasetSel");
       const compat = this.compatibleDatasets();
       sel.innerHTML = `<option value="">🧪 ${esc(t.loadDataset)} (${compat.length})</option>` + compat.map(d => {
         const info = (d.i18n && d.i18n[this.lang]) || (d.i18n && d.i18n.en) || { name: d.id };
-        return `<option value="${esc(d.id)}"${this.state.activeDatasetId === d.id ? " selected" : ""}>${esc(info.name)} [${esc(d.license)}]</option>`;
+        return `<option value="${esc(d.id)}"${this.state.activeDatasetId === d.id ? " selected" : ""}>${esc(info.name)}</option>`;
       }).join("");
-      this.root.querySelector("#stUndoBtn").disabled = this.history.length === 0;
-      this.root.querySelector("#stExportSavBtn").style.display = (this.state.dataset && this.state.dataset.rows && this.state.dataset.rows.length) ? "" : "none";
 
-      // 2. Render Banners
+      const undoBtn = this.root.querySelector("#stUndoBtn");
+      if (undoBtn) undoBtn.hidden = this.history.length === 0;
+
+      const briefEl = this.root.querySelector("#stCtrlBrief");
+      if (briefEl) briefEl.textContent = this.buildCtrlBrief();
+
+      // Use clean full-width single-col grid for IRaMuTeQ plain-text corpora so there is zero empty sidebar void!
+      const gridEl = this.root.querySelector("#stMainGrid");
+      if (gridEl) {
+        const singleCol = this.moduleId === "iramuteq" && Boolean(this.state.corpusText);
+        gridEl.classList.toggle("st-single-col", singleCol);
+      }
+
+      // 2. High-value Alerts ONLY (no repetitive blue info banner on every load!)
       const bEl = this.root.querySelector("#stBanners");
       let banners = "";
       const meta = (this.state.dataset && this.state.dataset.meta) || {};
-      if (meta.registryEntry) {
-        const info = (meta.registryEntry.i18n && meta.registryEntry.i18n[this.lang]) || meta.registryEntry.i18n.en;
-        banners += `<div class="bvc-st-banner info"><div><strong>🧪 ${esc(info.name)}</strong> · ${esc(info.desc)}<br><span style="font-size:.75rem;opacity:.88;">${esc(meta.registryEntry.parityNote || "")}</span></div><span class="bvc-st-badge">${esc(meta.registryEntry.license)}</span></div>`;
-      }
       if (meta.source === "sav") {
-        const imp = meta.missingImpact ? ` · <strong>${esc(meta.missingImpact.label)}</strong>: ${meta.missingImpact.cleanMean} (clean) vs ${meta.missingImpact.uncleanedMean} (uncleaned)` : "";
-        banners += `<div class="bvc-st-banner ok"><div>✓ <strong>${esc(t.savBanner)}</strong> (${meta.userMissingExcluded || 0} excluded${imp})</div><span class="bvc-st-badge">SPSS .SAV</span></div>`;
+        const imp = meta.missingImpact
+          ? ` · <strong>${esc(meta.missingImpact.label)}</strong>: ${formatCellNum(meta.missingImpact.cleanMean, 2, sep)} (${esc(t.savClean || "clean")}) vs ${formatCellNum(meta.missingImpact.uncleanedMean, 2, sep)} (${esc(t.savUncleaned || "uncleaned")})`
+          : "";
+        banners += `<div class="bvc-st-banner ok"><div>✓ <strong>${esc(t.savBanner)}</strong> (${meta.userMissingExcluded || 0} ${esc(t.savExcluded || "excluded")}${imp})</div><span class="bvc-st-badge">SPSS .SAV</span></div>`;
       }
       if (meta.bivecProfile) {
         banners += `<div class="bvc-st-banner ok"><div>🔗 <strong>${esc(t.bivecBridge)}</strong> (${esc(meta.bivecProfile.toUpperCase())})</div></div>`;
       }
-      if (this.moduleId === "iramuteq" && this.lastResult && this.lastResult.totalSegments > 0) {
-        const warn = this.lastResult.retentionWarning;
-        banners += `<div class="bvc-st-banner ${warn ? "warn" : "ok"}"><div>${warn ? "⚠️" : "✓"} <strong>${this.lastResult.retentionPct.toFixed(1)}% UCE</strong> (${this.lastResult.classifiedCount}/${this.lastResult.totalSegments}) — ${esc(warn ? t.retentionWarn : t.retentionOk)}</div></div>`;
+      if (this.moduleId === "iramuteq" && this.lastResult && this.lastResult.totalSegments > 0 && this.lastResult.retentionWarning) {
+        banners += `<div class="bvc-st-banner warn"><div>⚠️ <strong>${formatCellNum(this.lastResult.retentionPct, 1, sep)}%</strong> (${this.lastResult.classifiedCount}/${this.lastResult.totalSegments}) — ${esc(t.retentionWarn)}</div></div>`;
       }
       if (this.statusMsg) {
         banners += `<div class="bvc-st-banner info"><div>${esc(this.statusMsg)}</div></div>`;
       }
       bEl.innerHTML = banners;
 
-      // 3. Render Left Controls Panel
+      // 3. Controls Panel + 4. Output Canvas
       this.renderControls();
-
-      // 4. Render Right Output Canvas (4 Editorial Tabs)
       this.renderOutput();
     }
 
@@ -652,13 +776,20 @@
       const cols = ds.columns.filter(c => ds.schema[c] && ds.schema[c].type !== "id");
       const numCols = cols.filter(c => ds.schema[c].type === "numeric" || ds.schema[c].type === "binary");
       const catCols = cols.filter(c => ds.schema[c].type === "categorical" || ds.schema[c].type === "binary");
+      const ps = t.plotStyles || {};
+      const tm = t.testModes || {};
+      const am = t.adjMethods || {};
+      const bm = t.bracketModes || {};
+      const cf = t.confTypes || {};
+      const baM = t.baModes || {};
 
+      // Clean human column labels (NO raw English "(categorical)" / "(numeric)" suffixes!)
       const makeSelect = (id, label, list, current, allowNone) => `
         <div class="st-field">
           <label for="${id}">${esc(label)}</label>
           <select id="${id}">
             ${allowNone ? `<option value="">—</option>` : ""}
-            ${list.map(c => `<option value="${esc(c)}"${current === c ? " selected" : ""}>${esc((ds.schema[c] && ds.schema[c].label) || c)} (${esc(ds.schema[c] ? ds.schema[c].type : "")})</option>`).join("")}
+            ${list.map(c => `<option value="${esc(c)}"${current === c ? " selected" : ""}>${esc((ds.schema[c] && ds.schema[c].label) || c)}</option>`).join("")}
           </select>
         </div>`;
 
@@ -670,10 +801,10 @@
               const info = ds.schema[c] || { type: "categorical", label: c, spark: [] };
               const chk = (selectedArr || []).includes(c);
               const sparkHtml = info.spark && info.spark.length
-                ? `<span class="st-spark">${info.spark.map(h => `<span style="height:${Math.max(2, Math.round(h * 14))}px"></span>`).join("")}</span>`
+                ? `<span class="st-spark">${info.spark.map(h => `<span style="height:${Math.max(2, Math.round(h * 13))}px"></span>`).join("")}</span>`
                 : `<span style="font-size:.69rem;color:#64748B;">${info.nUnique || ""}</span>`;
               return `<label class="st-col-chip${chk ? " checked" : ""}">
-                <span style="display:inline-flex;align-items:center;gap:.4rem;min-width:0;">
+                <span style="display:inline-flex;align-items:center;gap:.38rem;min-width:0;">
                   <input type="checkbox" class="${cls}" value="${esc(c)}"${chk ? " checked" : ""} />
                   <span class="st-type-dot st-type-${esc(info.type)}"></span>
                   <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(info.label)}</span>
@@ -684,82 +815,81 @@
           </div>
         </div>`;
 
-      let html = `<h2><span>${esc((ds.meta && ds.meta.fileName) || "Controls")}</span><span style="font-size:.73rem;color:#64748B;font-weight:500;">N = ${ds.nRows || (this.lastResult && this.lastResult.docsCount) || 0}</span></h2>`;
+      let basicHtml = "";
+      let advHtml = "";
 
       if (this.moduleId === "table1") {
-        html += makeSelect("ctlGroup", t.colGroup, catCols, o.groupCol, true);
-        html += makeChipList("ctlVarChk", t.colVars, cols.filter(c => c !== o.groupCol && ds.schema[c].type !== "text"), o.vars);
-        html += `<label class="st-check"><input type="checkbox" id="ctlConsort"${o.consortMode ? " checked" : ""}/><span>${esc(t.consortToggle)}</span></label>`;
+        basicHtml += makeSelect("ctlGroup", t.colGroup, catCols, o.groupCol, true);
+        basicHtml += makeChipList("ctlVarChk", t.colVars, cols.filter(c => c !== o.groupCol && ds.schema[c].type !== "text"), o.vars);
+        advHtml += `<label class="st-check"><input type="checkbox" id="ctlConsort"${o.consortMode ? " checked" : ""}/><span>${esc(t.consortToggle)}</span></label>`;
       } else if (this.moduleId === "bioplot") {
-        html += makeSelect("ctlGroup", t.colGroup, catCols.length ? catCols : cols, o.groupCol, false);
-        html += makeSelect("ctlValue", t.colValue, numCols.length ? numCols : cols, o.valueCol, false);
-        html += `<div class="st-field"><label for="ctlStyle">${esc(t.styleLabel)}</label><select id="ctlStyle">
-          <option value="violin"${o.plotStyle==="violin"?" selected":""}>Violin + Box + Points</option>
-          <option value="box"${o.plotStyle==="box"?" selected":""}>Box + Individual Points</option>
-          <option value="bar"${o.plotStyle==="bar"?" selected":""}>Bar (Mean ± SD) + Points</option>
-          <option value="superplot"${o.plotStyle==="superplot"?" selected":""}>SuperPlot (Replicates)</option>
+        basicHtml += makeSelect("ctlGroup", t.colGroup, catCols.length ? catCols : cols, o.groupCol, false);
+        basicHtml += makeSelect("ctlValue", t.colValue, numCols.length ? numCols : cols, o.valueCol, false);
+        basicHtml += `<div class="st-field"><label for="ctlStyle">${esc(t.styleLabel)}</label><select id="ctlStyle">
+          <option value="violin"${o.plotStyle==="violin"?" selected":""}>${esc(ps.violin || "Violin + box + dots")}</option>
+          <option value="box"${o.plotStyle==="box"?" selected":""}>${esc(ps.box || "Box + dots")}</option>
+          <option value="bar"${o.plotStyle==="bar"?" selected":""}>${esc(ps.bar || "Bar + dots")}</option>
+          <option value="superplot"${o.plotStyle==="superplot"?" selected":""}>${esc(ps.superplot || "SuperPlot")}</option>
         </select></div>`;
-        html += makeSelect("ctlRep", t.colReplicate, catCols.filter(c => c !== o.groupCol), o.replicateCol, true);
-        html += `<label class="st-check"><input type="checkbox" id="ctlBrackets"${o.showBrackets ? " checked" : ""}/><span>${esc(t.bracketsToggle)}</span></label>`;
-        html += `<label class="st-check"><input type="checkbox" id="ctlPoints"${o.showPoints ? " checked" : ""}/><span>${esc(t.pointsToggle)}</span></label>`;
-        if (this.state.expertMode) {
-          html += `<div class="st-field"><label for="ctlTestMode">${esc(t.testModeLabel)}</label><select id="ctlTestMode">
-            <option value="auto"${o.testMode==="auto"?" selected":""}>Auto (Shapiro-Wilk)</option>
-            <option value="param"${o.testMode==="param"?" selected":""}>Parametric (Welch / ANOVA)</option>
-            <option value="nonparam"${o.testMode==="nonparam"?" selected":""}>Non-parametric (Mann-Whitney / Kruskal)</option>
-          </select></div>`;
-          html += `<div class="st-field"><label for="ctlAdj">${esc(t.adjLabel)}</label><select id="ctlAdj">
-            <option value="holm"${o.adjMethod==="holm"?" selected":""}>Holm-Bonferroni</option>
-            <option value="bh"${o.adjMethod==="bh"?" selected":""}>Benjamini-Hochberg (FDR)</option>
-            <option value="bonferroni"${o.adjMethod==="bonferroni"?" selected":""}>Bonferroni</option>
-            <option value="none"${o.adjMethod==="none"?" selected":""}>Unadjusted</option>
-          </select></div>`;
-          html += `<div class="st-field"><label for="ctlBMode">Bracket label</label><select id="ctlBMode">
-            <option value="stars"${o.bracketMode==="stars"?" selected":""}>Stars (* / ** / ***)</option>
-            <option value="pval"${o.bracketMode==="pval"?" selected":""}>Exact p-value</option>
-          </select></div>`;
-        }
+        advHtml += makeSelect("ctlRep", t.colReplicate, catCols.filter(c => c !== o.groupCol), o.replicateCol, true);
+        advHtml += `<label class="st-check"><input type="checkbox" id="ctlBrackets"${o.showBrackets ? " checked" : ""}/><span>${esc(t.bracketsToggle)}</span></label>`;
+        advHtml += `<label class="st-check"><input type="checkbox" id="ctlPoints"${o.showPoints ? " checked" : ""}/><span>${esc(t.pointsToggle)}</span></label>`;
+        advHtml += `<div class="st-field"><label for="ctlTestMode">${esc(t.testModeLabel)}</label><select id="ctlTestMode">
+          <option value="auto"${o.testMode==="auto"?" selected":""}>${esc(tm.auto || "Automatic")}</option>
+          <option value="param"${o.testMode==="param"?" selected":""}>${esc(tm.param || "Parametric")}</option>
+          <option value="nonparam"${o.testMode==="nonparam"?" selected":""}>${esc(tm.nonparam || "Non-parametric")}</option>
+        </select></div>`;
+        advHtml += `<div class="st-field"><label for="ctlAdj">${esc(t.adjLabel)}</label><select id="ctlAdj">
+          <option value="holm"${o.adjMethod==="holm"?" selected":""}>${esc(am.holm || "Holm-Bonferroni")}</option>
+          <option value="bh"${o.adjMethod==="bh"?" selected":""}>${esc(am.bh || "Benjamini-Hochberg (FDR)")}</option>
+          <option value="bonferroni"${o.adjMethod==="bonferroni"?" selected":""}>${esc(am.bonferroni || "Bonferroni")}</option>
+          <option value="none"${o.adjMethod==="none"?" selected":""}>${esc(am.none || "Unadjusted")}</option>
+        </select></div>`;
+        advHtml += `<div class="st-field"><label for="ctlBMode">${esc(t.bracketModeLabel || "Bracket label")}</label><select id="ctlBMode">
+          <option value="stars"${o.bracketMode==="stars"?" selected":""}>${esc(bm.stars || "Stars (* / ** / ***)")}</option>
+          <option value="pval"${o.bracketMode==="pval"?" selected":""}>${esc(bm.pval || "Exact p-value")}</option>
+        </select></div>`;
       } else if (this.moduleId === "roc") {
-        html += makeSelect("ctlOutcome", t.colOutcome, cols, o.outcomeCol, false);
-        html += makeChipList("ctlMarkerChk", t.colMarkers, numCols.filter(c => c !== o.outcomeCol), o.markers);
-        html += `<label class="st-check"><input type="checkbox" id="ctlPaired"${o.paired ? " checked" : ""}/><span>${esc(t.pairedToggle)}</span></label>`;
+        basicHtml += makeSelect("ctlOutcome", t.colOutcome, cols, o.outcomeCol, false);
+        basicHtml += makeChipList("ctlMarkerChk", t.colMarkers, numCols.filter(c => c !== o.outcomeCol), o.markers);
+        advHtml += `<label class="st-check"><input type="checkbox" id="ctlPaired"${o.paired ? " checked" : ""}/><span>${esc(t.pairedToggle)}</span></label>`;
       } else if (this.moduleId === "km") {
-        html += makeSelect("ctlTime", t.colTime, numCols, o.timeCol, false);
-        html += makeSelect("ctlEvent", t.colEvent, cols, o.eventCol, false);
-        html += makeSelect("ctlGroup", t.colGroup, catCols, o.groupCol, true);
-        html += `<label class="st-check"><input type="checkbox" id="ctlCI"${o.showCI ? " checked" : ""}/><span>${esc(t.ciToggle)}</span></label>`;
-        html += `<label class="st-check"><input type="checkbox" id="ctlCens"${o.showCensors ? " checked" : ""}/><span>${esc(t.censorToggle)}</span></label>`;
-        if (this.state.expertMode) {
-          html += `<div class="st-field"><label for="ctlConfType">${esc(t.confTypeLabel)}</label><select id="ctlConfType">
-            <option value="log-log"${o.confType==="log-log"?" selected":""}>log-log (Kalbfleisch-Prentice / NEJM)</option>
-            <option value="log"${o.confType==="log"?" selected":""}>log (R survival default)</option>
-          </select></div>`;
-        }
+        basicHtml += makeSelect("ctlTime", t.colTime, numCols, o.timeCol, false);
+        basicHtml += makeSelect("ctlEvent", t.colEvent, cols, o.eventCol, false);
+        basicHtml += makeSelect("ctlGroup", t.colGroup, catCols, o.groupCol, true);
+        advHtml += `<label class="st-check"><input type="checkbox" id="ctlCI"${o.showCI ? " checked" : ""}/><span>${esc(t.ciToggle)}</span></label>`;
+        advHtml += `<label class="st-check"><input type="checkbox" id="ctlCens"${o.showCensors ? " checked" : ""}/><span>${esc(t.censorToggle)}</span></label>`;
+        advHtml += `<div class="st-field"><label for="ctlConfType">${esc(t.confTypeLabel)}</label><select id="ctlConfType">
+          <option value="log-log"${o.confType==="log-log"?" selected":""}>${esc(cf["log-log"] || "log-log (NEJM)")}</option>
+          <option value="log"${o.confType==="log"?" selected":""}>${esc(cf.log || "log (R)")}</option>
+        </select></div>`;
       } else if (this.moduleId === "bland_altman") {
-        html += makeSelect("ctlMethA", t.colMethodA, numCols, o.methodA, false);
-        html += makeSelect("ctlMethB", t.colMethodB, numCols, o.methodB, false);
-        html += `<label class="st-check"><input type="checkbox" id="ctlPropBias"${o.showPropBias ? " checked" : ""}/><span>${esc(t.propBiasToggle)}</span></label>`;
-        if (this.state.expertMode) {
-          html += `<div class="st-field"><label for="ctlBaMode">${esc(t.baModeLabel)}</label><select id="ctlBaMode">
-            <option value="difference"${o.baMode==="difference"?" selected":""}>Absolute Difference (A − B)</option>
-            <option value="percent"${o.baMode==="percent"?" selected":""}>Percent Difference (%)</option>
-            <option value="log_ratio"${o.baMode==="log_ratio"?" selected":""}>Log10 Ratio (A / B)</option>
-          </select></div>`;
-        }
+        basicHtml += makeSelect("ctlMethA", t.colMethodA, numCols, o.methodA, false);
+        basicHtml += makeSelect("ctlMethB", t.colMethodB, numCols, o.methodB, false);
+        advHtml += `<label class="st-check"><input type="checkbox" id="ctlPropBias"${o.showPropBias ? " checked" : ""}/><span>${esc(t.propBiasToggle)}</span></label>`;
+        advHtml += `<div class="st-field"><label for="ctlBaMode">${esc(t.baModeLabel)}</label><select id="ctlBaMode">
+          <option value="difference"${o.baMode==="difference"?" selected":""}>${esc(baM.difference || "Difference (A − B)")}</option>
+          <option value="percent"${o.baMode==="percent"?" selected":""}>${esc(baM.percent || "Percent (%)")}</option>
+          <option value="log_ratio"${o.baMode==="log_ratio"?" selected":""}>${esc(baM.log_ratio || "Log10 Ratio")}</option>
+        </select></div>`;
       } else if (this.moduleId === "iramuteq") {
         if (!this.state.corpusText && cols.length) {
-          html += makeSelect("ctlTextCol", t.textColLabel, cols, o.textCol, false);
-          html += makeChipList("ctlMetaChk", t.metaColsLabel, catCols, o.metaCols);
+          basicHtml += makeSelect("ctlTextCol", t.textColLabel, cols, o.textCol, false);
+          advHtml += makeChipList("ctlMetaChk", t.metaColsLabel, catCols, o.metaCols);
         }
-        html += `<div class="st-field"><label for="ctlK">${esc(t.kClassesLabel)}: <strong>${o.k}</strong></label><input type="range" id="ctlK" min="2" max="6" value="${o.k}" style="width:100%;"/></div>`;
-        if (this.state.expertMode) {
-          html += `<div class="st-field"><label for="ctlSegSize">${esc(t.segSizeLabel)}</label><input type="number" id="ctlSegSize" min="15" max="80" value="${o.segSize}"/></div>`;
-        }
+        basicHtml += `<div class="st-field"><label for="ctlK">${esc(t.kClassesLabel)}: <strong>${o.k}</strong></label><input type="range" id="ctlK" min="2" max="6" value="${o.k}" style="width:100%;"/></div>`;
+        advHtml += `<div class="st-field"><label for="ctlSegSize">${esc(t.segSizeLabel)}</label><input type="number" id="ctlSegSize" min="15" max="80" value="${o.segSize}"/></div>`;
       }
 
-      el.innerHTML = html;
+      const advWrap = advHtml
+        ? `<details class="st-adv" id="stAdvBox"${this.state.advOpen ? " open" : ""}><summary>${esc(t.advSummary || "Advanced options")}</summary>${advHtml}</details>`
+        : "";
 
-      // Bind reactive handlers (no "Calculate" button!)
+      el.innerHTML = basicHtml + advWrap;
+
+      const advBox = el.querySelector("#stAdvBox");
+      if (advBox) advBox.addEventListener("toggle", () => { this.state.advOpen = advBox.open; });
+
       const bindSel = (id, key) => {
         const node = el.querySelector("#" + id);
         if (node) node.addEventListener("change", () => { this.pushUndo(); this.state.opts[key] = node.value; this.recomputeAndRender(); });
@@ -813,8 +943,12 @@
     renderOutput() {
       const el = this.root.querySelector("#stOutput");
       const t = this.t;
+      const sep = t.decSep || ",";
       const o = this.state.opts;
       const tab = this.state.activeTab;
+      const pals = t.palettes || {};
+      const presL = t.presets || {};
+      const tb = (global.BivecStudioI18n.I18N[this.state.outLang] || t).tbl || {};
 
       const tabsHtml = `
         <div class="st-tabs" role="tablist">
@@ -824,37 +958,45 @@
           <button type="button" role="tab" aria-selected="${tab==="code"}" class="st-tab${tab==="code"?" active":""}" data-tab="code">💻 ${esc(t.tabCode)}</button>
         </div>`;
 
+      const verdictTxt = this.buildPlainVerdict();
+      const verdictHtml = verdictTxt
+        ? `<div class="st-takeaway" role="status"><span class="st-takeaway-k">${esc((t.verdict && t.verdict.badge) || "Summary")}</span><p class="st-takeaway-txt">${esc(verdictTxt)}</p></div>`
+        : "";
+
       let bodyHtml = "";
       if (!this.lastResult || this.lastResult.error) {
-        bodyHtml = `<p style="color:#64748B;font-size:.9rem;padding:1.5rem;text-align:center;">${esc((this.lastResult && this.lastResult.error) || t.noData)}</p>`;
+        const errMsg = this.lastResult && this.lastResult.error ? (t.errSmallCorpus || this.lastResult.error) : t.noData;
+        bodyHtml = `<p style="color:#64748B;font-size:.9rem;padding:1.5rem;text-align:center;">${esc(errMsg)}</p>`;
       } else if (tab === "figure") {
         if (this.lastSvgInfo) {
           const pf = this.lastSvgInfo.preflight;
           const presets = Object.values(global.BivecStudioCharts.JOURNAL_PRESETS);
+          const curPresetLbl = presL[o.presetId] || (presets.find(p => p.id === o.presetId) || {}).label || o.presetId;
           bodyHtml += `<div class="st-stage" id="stMainSvgStage">${this.lastSvgInfo.svg}</div>`;
-          // Voyant-style Linked 4-Panel view for IRaMuTeQ / Reinert!
+
+          // IRaMuTeQ Full-Width Linked Stack (AFC 2D gets full width -> zero squeezed overlaps!)
           if (this.moduleId === "iramuteq" && this.lastResult.classes) {
             const cls = this.lastResult.classes;
             const act = this.state.activeClass;
             const selClasses = act ? cls.filter(c => c.id === act) : cls;
             const quotes = [].concat(...selClasses.map(c => c.quotes.slice(0, act ? 8 : 2).map(q => Object.assign({ classLabel: c.label, classId: c.id }, q))));
-            bodyHtml += `<div class="st-voyant-grid">
-              <div>
+            bodyHtml += `<div class="st-voyant-stack">
+              <div class="st-subcard">
                 <div class="st-stage" id="stAfcStage">${this.lastAfcSvgInfo ? this.lastAfcSvgInfo.svg : ""}</div>
               </div>
-              <div>
+              <div class="st-subcard">
                 <div class="st-class-pills">
                   <button type="button" class="st-class-pill${!act ? " active" : ""}" data-cls-pick="">${esc(t.allClasses)}</button>
-                  ${cls.map(c => `<button type="button" class="st-class-pill${act === c.id ? " active" : ""}" data-cls-pick="${c.id}">${esc(c.label)} (${c.pct.toFixed(0)}%)</button>`).join("")}
+                  ${cls.map(c => `<button type="button" class="st-class-pill${act === c.id ? " active" : ""}" data-cls-pick="${c.id}">${esc(c.label)} (${formatCellNum(c.pct, 0, sep)}%)</button>`).join("")}
                 </div>
-                <div style="font-size:.76rem;font-weight:700;color:#475569;margin-bottom:.45rem;">${esc(t.quotesTitle)}</div>
-                <div style="max-height:300px;overflow-y:auto;">
+                <div style="font-size:.76rem;font-weight:700;color:#475569;margin-bottom:.5rem;">${esc(t.quotesTitle)}</div>
+                <div class="st-quotes-grid">
                   ${quotes.map(q => {
                     let txt = esc(q.text);
                     q.hits.forEach(w => { txt = txt.replace(new RegExp("\\b(" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")\\b", "gi"), "<mark>$1</mark>"); });
                     const quoteStr = `[${q.docId}, ${q.classLabel}, χ²=${q.score}] "${q.text}"`;
                     return `<div class="st-quote-card">
-                      <div class="st-quote-meta"><span><strong>${esc(q.classLabel)}</strong> · ${esc(q.docId)} ${esc(q.stars.slice(0, 3).join(" "))} · χ²=${q.score}</span><button type="button" class="st-ov-btn" data-copy-q="${esc(quoteStr)}">📋</button></div>
+                      <div class="st-quote-meta"><span><strong>${esc(q.classLabel)}</strong> · ${esc(q.docId)} · χ²=${q.score}</span><button type="button" class="st-ov-btn" data-copy-q="${esc(quoteStr)}" title="${esc(t.copyQuote)}">📋</button></div>
                       <div>${txt}</div>
                     </div>`;
                   }).join("")}
@@ -862,28 +1004,51 @@
               </div>
             </div>`;
           }
-          // Pre-Print Scientific Lab Bar
-          bodyHtml += `<div class="st-preprint">
-            <strong>🔬 ${esc(t.preprintTitle)}:</strong>
-            <select class="st-select" id="stPresetSel" style="min-height:30px;padding:.18rem .45rem;font-size:.75rem;">
-              ${presets.map(p => `<option value="${p.id}"${o.presetId === p.id ? " selected" : ""}>${esc(p.label)}</option>`).join("")}
-            </select>
-            <select class="st-select" id="stPalSel" style="min-height:30px;padding:.18rem .45rem;font-size:.75rem;">
-              <option value="okabe"${o.palette==="okabe"?" selected":""}>Okabe-Ito (Colorblind-Safe)</option>
-              <option value="nature"${o.palette==="nature"?" selected":""}>Nature / Science</option>
-              <option value="lancet"${o.palette==="lancet"?" selected":""}>The Lancet</option>
-              <option value="viridis"${o.palette==="viridis"?" selected":""}>Viridis</option>
-              <option value="bw"${o.palette==="bw"?" selected":""}>Grayscale Print</option>
-            </select>
-            <select class="st-select" id="stCbSel" style="min-height:30px;padding:.18rem .45rem;font-size:.75rem;" aria-label="${esc(t.cbLabel)}">
-              <option value="normal"${o.colorblind==="normal"?" selected":""}>👁 ${esc(t.cbNormal)}</option>
-              <option value="deuter"${o.colorblind==="deuter"?" selected":""}>👁 ${esc(t.cbDeuter)}</option>
-              <option value="protan"${o.colorblind==="protan"?" selected":""}>👁 ${esc(t.cbProtan)}</option>
-              <option value="tritan"${o.colorblind==="tritan"?" selected":""}>👁 ${esc(t.cbTritan)}</option>
-              <option value="bw"${o.colorblind==="bw"?" selected":""}>🖨 ${esc(t.cbBw)}</option>
-            </select>
-            <span class="st-preflight ${pf.ok ? "ok" : "warn"}">${pf.ok ? "✓" : "⚠"} ${pf.effectivePt} pt · ${esc(pf.ok ? t.preflightOk : t.preflightWarn)}</span>
-          </div>`;
+
+          // Collapsible Pre-Print + Manuscript Language Drawer (1 clean line when closed!)
+          bodyHtml += `<details class="st-preprint-box" id="stPreprintBox"${this.state.preprintOpen ? " open" : ""}>
+            <summary>
+              <span>🎨 ${esc(t.preprintSummary || t.preprintTitle)} · <span style="font-weight:500;color:#475569;">${esc(curPresetLbl)}</span></span>
+              <span style="display:inline-flex;align-items:center;gap:.5rem;">
+                <span class="st-preflight ${pf.ok ? "ok" : "warn"}">${pf.ok ? "✓" : "⚠"} ${formatCellNum(pf.effectivePt, 1, sep)} pt</span>
+                <span style="font-size:.74rem;color:#142B47;font-weight:600;">${esc(t.preprintCustomize || "Customize")} ▾</span>
+              </span>
+            </summary>
+            <div class="st-preprint-grid">
+              <label>${esc(t.presetLabel)}
+                <select class="st-select" id="stPresetSel" style="min-height:32px;font-size:.76rem;">
+                  ${presets.map(p => `<option value="${p.id}"${o.presetId === p.id ? " selected" : ""}>${esc(presL[p.id] || p.label)}</option>`).join("")}
+                </select>
+              </label>
+              <label>${esc(t.paletteLabel)}
+                <select class="st-select" id="stPalSel" style="min-height:32px;font-size:.76rem;">
+                  <option value="okabe"${o.palette==="okabe"?" selected":""}>${esc(pals.okabe || "Okabe-Ito")}</option>
+                  <option value="nature"${o.palette==="nature"?" selected":""}>${esc(pals.nature || "Nature / Science")}</option>
+                  <option value="lancet"${o.palette==="lancet"?" selected":""}>${esc(pals.lancet || "The Lancet")}</option>
+                  <option value="viridis"${o.palette==="viridis"?" selected":""}>${esc(pals.viridis || "Viridis")}</option>
+                  <option value="bw"${o.palette==="bw"?" selected":""}>${esc(pals.bw || "Grayscale")}</option>
+                </select>
+              </label>
+              <label>${esc(t.cbLabel)}
+                <select class="st-select" id="stCbSel" style="min-height:32px;font-size:.76rem;">
+                  <option value="normal"${o.colorblind==="normal"?" selected":""}>👁 ${esc(t.cbNormal)}</option>
+                  <option value="deuter"${o.colorblind==="deuter"?" selected":""}>👁 ${esc(t.cbDeuter)}</option>
+                  <option value="protan"${o.colorblind==="protan"?" selected":""}>👁 ${esc(t.cbProtan)}</option>
+                  <option value="tritan"${o.colorblind==="tritan"?" selected":""}>👁 ${esc(t.cbTritan)}</option>
+                  <option value="bw"${o.colorblind==="bw"?" selected":""}>🖨 ${esc(t.cbBw)}</option>
+                </select>
+              </label>
+              <label>🌐 ${esc(t.outLangLabel)}
+                <select class="st-select" id="stOutLangSel" style="min-height:32px;font-size:.76rem;">
+                  <option value="en"${this.state.outLang==="en"?" selected":""}>English (PubMed)</option>
+                  <option value="es"${this.state.outLang==="es"?" selected":""}>Español</option>
+                  <option value="pt"${this.state.outLang==="pt"?" selected":""}>Português</option>
+                  <option value="fr"${this.state.outLang==="fr"?" selected":""}>Français</option>
+                  <option value="de"${this.state.outLang==="de"?" selected":""}>Deutsch</option>
+                </select>
+              </label>
+            </div>
+          </details>`;
         } else {
           bodyHtml = `<p style="color:#64748B;font-size:.86rem;">${esc(t.noData)}</p>`;
         }
@@ -898,7 +1063,7 @@
                 let extra = "";
                 if (this.moduleId === "table1" && ci === 0 && row.varName && row.mode) {
                   const nextM = row.mode === "param" ? "nonparam" : "param";
-                  extra = `<button type="button" class="st-ov-btn" data-ov-var="${esc(row.varName)}" data-ov-next="${nextM}" title="Shapiro-Wilk p=${formatCellP(row.shapiroP, ".")}">${row.mode === "param" ? "→ Med [IQR]" : "→ Mean ± SD"}</button>`;
+                  extra = `<button type="button" class="st-ov-btn" data-ov-var="${esc(row.varName)}" data-ov-next="${nextM}" title="Shapiro-Wilk ${formatCellPExpr(row.shapiroP, sep)}">${esc(row.mode === "param" ? (tb.toMedIqr || "→ Med [IQR]") : (tb.toMeanSd || "→ Mean ± SD"))}</button>`;
                 }
                 return `<td>${esc(c)}${extra}</td>`;
               }).join("")}</tr>`;
@@ -910,7 +1075,7 @@
         const cites = global.BivecStudioCodegen.generateCitations(this.state.outLang);
         bodyHtml = `
           <div class="st-methods-box" id="stMethodsBox">${esc(mText)}</div>
-          <div style="display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1rem;">
+          <div style="display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.9rem;">
             <button type="button" class="st-btn st-btn-sm" id="stCopyMethodsBtn">📋 ${esc(t.copyMethods)}</button>
             <button type="button" class="st-btn st-btn-sm" id="stCopyApaBtn">📖 ${esc(t.copyApa)}</button>
             <button type="button" class="st-btn st-btn-sm" id="stCopyVanBtn">${esc(t.copyVan)}</button>
@@ -934,21 +1099,29 @@
         </div>`;
       }
 
-      // Export action strip + persistent scientific trust footer
+      const hasRows = Boolean(this.state.dataset && this.state.dataset.rows && this.state.dataset.rows.length);
       const exportStrip = `
         <div class="st-export-row">
-          ${this.lastSvgInfo ? `<button type="button" class="st-btn st-btn-sm" id="stDlPngFree">🖼 ${esc(t.dlPngFree)}</button>` : ""}
-          ${this.lastSvgInfo ? `<button type="button" class="st-btn st-btn-sm" id="stDlSvgFree">📐 ${esc(t.dlSvgFree)}</button>` : ""}
-          <button type="button" class="st-btn st-btn-sm" id="stCopyTblFree">📋 ${esc(t.copyTable)}</button>
-          <button type="button" class="st-btn st-btn-ok" id="stDlZipPro">📦 ${esc(t.dlZipPro)}</button>
-          <button type="button" class="st-btn st-btn-sm" id="stProformaBtn">📄 ${esc(t.proformaBtn)}</button>
-        </div>
-        <div class="st-cite-bar">
-          <span>🔒 ${esc(t.zeroUpload)} · ✓ ${esc(t.verifiedParity)}</span>
-          <button type="button" class="st-ov-btn" id="stQuickCiteBtn">📖 ${esc(t.copyApa)}</button>
+          <div class="st-export-actions">
+            <button type="button" class="st-btn st-btn-ok" id="stDlZipPro">📦 ${esc(t.dlZipPro)}</button>
+            <details class="st-dl-dd" id="stFreeMenu">
+              <summary class="st-btn">⬇ ${esc(t.dlFreeMenu || "Free download")} ▾</summary>
+              <div class="st-dl-menu">
+                ${this.lastSvgInfo ? `<button type="button" id="stDlPngFree">🖼 ${esc(t.dlPngFree)}</button>` : ""}
+                ${this.lastSvgInfo ? `<button type="button" id="stDlSvgFree">📐 ${esc(t.dlSvgFree)}</button>` : ""}
+                <button type="button" id="stCopyTblFree">📋 ${esc(t.copyTable)}</button>
+                ${hasRows ? `<button type="button" id="stExportSavBtn">💾 ${esc(t.exportSav)}</button>` : ""}
+                <button type="button" id="stProformaBtn">📄 ${esc(t.proformaBtn)}</button>
+              </div>
+            </details>
+          </div>
+          <div class="st-cite-mini">
+            <span>✓ ${esc(t.verifiedParity)}</span>
+            <button type="button" class="st-ov-btn" id="stQuickCiteBtn">📖 ${esc(t.copyApa)}</button>
+          </div>
         </div>`;
 
-      el.innerHTML = tabsHtml + bodyHtml + exportStrip;
+      el.innerHTML = tabsHtml + verdictHtml + bodyHtml + exportStrip;
 
       // Bind tab switching
       el.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => {
@@ -956,7 +1129,9 @@
         this.renderOutput();
       }));
 
-      // Bind Pre-Print selectors
+      // Persist Pre-Print drawer open state & bind selectors
+      const ppBox = el.querySelector("#stPreprintBox");
+      if (ppBox) ppBox.addEventListener("toggle", () => { this.state.preprintOpen = ppBox.open; });
       const bindPre = (id, key) => {
         const n = el.querySelector("#" + id);
         if (n) n.addEventListener("change", () => { this.pushUndo(); this.state.opts[key] = n.value; this.recomputeAndRender(); });
@@ -964,15 +1139,17 @@
       bindPre("stPresetSel", "presetId");
       bindPre("stPalSel", "palette");
       bindPre("stCbSel", "colorblind");
+      const outSel = el.querySelector("#stOutLangSel");
+      if (outSel) outSel.addEventListener("change", () => { this.pushUndo(); this.state.outLang = outSel.value; this.recomputeAndRender(); });
 
-      // Bind Table 1 per-row param/nonparam override
+      // Table 1 per-row override
       el.querySelectorAll("[data-ov-var]").forEach(b => b.addEventListener("click", () => {
         this.pushUndo();
         this.state.opts.rowOverrides[b.getAttribute("data-ov-var")] = b.getAttribute("data-ov-next");
         this.recomputeAndRender();
       }));
 
-      // Bind Voyant-style interactive Reinert class clicks (both SVG branches/dots AND class pills!)
+      // Interactive Reinert class filtering
       el.querySelectorAll("[data-class-id], [data-cls-pick]").forEach(n => n.addEventListener("click", () => {
         const raw = n.getAttribute("data-class-id") || n.getAttribute("data-cls-pick");
         const val = raw ? Number(raw) : null;
@@ -985,24 +1162,34 @@
       }));
 
       // Export handlers
+      const closeMenu = () => { const m = el.querySelector("#stFreeMenu"); if (m) m.open = false; };
       const btnPng = el.querySelector("#stDlPngFree");
-      if (btnPng) btnPng.addEventListener("click", () => global.BivecStudioExport.downloadFreePng(this.lastSvgInfo, `bivec_${this.moduleId}_150dpi.png`));
+      if (btnPng) btnPng.addEventListener("click", () => { closeMenu(); global.BivecStudioExport.downloadFreePng(this.lastSvgInfo, `bivec_${this.moduleId}_150dpi.png`); });
       const btnSvg = el.querySelector("#stDlSvgFree");
-      if (btnSvg) btnSvg.addEventListener("click", () => global.BivecStudioExport.downloadFreeSvg(this.lastSvgInfo, `bivec_${this.moduleId}_boomerang.svg`));
+      if (btnSvg) btnSvg.addEventListener("click", () => { closeMenu(); global.BivecStudioExport.downloadFreeSvg(this.lastSvgInfo, `bivec_${this.moduleId}_editable.svg`); });
       const btnCopyTbl = el.querySelector("#stCopyTblFree");
       if (btnCopyTbl) btnCopyTbl.addEventListener("click", () => {
         const mat = this.buildTableMatrix();
         const tsv = [mat.headers.join("\t")].concat(mat.rows.map(r => r.cells.join("\t"))).join("\n");
         if (global.BivecCopy) global.BivecCopy(tsv, btnCopyTbl);
       });
+      const btnSav = el.querySelector("#stExportSavBtn");
+      if (btnSav) btnSav.addEventListener("click", () => {
+        closeMenu();
+        if (this.state.dataset && this.state.dataset.rows && this.state.dataset.rows.length) {
+          const blob = global.BivecStudioIO.exportSavBlob(this.state.dataset);
+          global.BivecStudioExport.triggerDownload(blob, `bivec_${this.moduleId}_clean.sav`);
+        }
+      });
       const btnZip = el.querySelector("#stDlZipPro");
       if (btnZip) btnZip.addEventListener("click", () => this.handleAntiReviewerZip());
       const btnProf = el.querySelector("#stProformaBtn");
       if (btnProf) btnProf.addEventListener("click", () => {
+        closeMenu();
         if (global.BivecPaywall && typeof global.BivecPaywall.downloadProformaPdf === "function") {
           global.BivecPaywall.downloadProformaPdf({
             plan: "study_pass",
-            suiteName: `BIVEC Studio · Anti-Reviewer #2 Publication Kit (${this.moduleId.toUpperCase()})`,
+            suiteName: `BIVEC Studio · Publication Kit (${this.moduleId.toUpperCase()})`,
             country: this.lang.toUpperCase()
           });
         }
