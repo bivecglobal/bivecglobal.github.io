@@ -1246,7 +1246,7 @@ function renderReportView() {
 
 async function ensureBatteryZipLib() {
   if (!window.BivecBatteryZip) {
-    await loadScript("../shared/bivec-battery-zip.js?v=20261227v280");
+    await loadScript("../shared/bivec-battery-zip.js?v=20261227v290");
   }
 }
 
@@ -2043,7 +2043,7 @@ function loadScript(src) {
 async function ensurePdfLibs(needPreview) {
   await loadScript("https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js");
   await loadScript("https://cdn.jsdelivr.net/npm/jspdf-autotable@5.0.2/dist/jspdf.plugin.autotable.min.js");
-  if (needPreview) { await loadScript("/shared/bivec-pdfjs.js?v=20261227v280"); await window.BivecLoadPdfJs(); }
+  if (needPreview) { await loadScript("/shared/bivec-pdfjs.js?v=20261227v290"); await window.BivecLoadPdfJs(); }
 }
 function closePdfPreview(fromPopState) {
   const m = document.getElementById("pdfModal");
@@ -2090,15 +2090,15 @@ async function downloadPDF(previewOnly) {
     doc.setFont("helvetica","normal"); doc.setFontSize(7.5); doc.setTextColor(...MUTED);
     if (_proLogoUrl) {
       const tx = drawPdfHeaderLogo(doc, _proLogoUrl);
-      doc.text(clinic ? clinic.toUpperCase() : "INFORME DE CRIBADO · PHQ-9 Y GAD-7", tx, 9.5);
+      doc.text(clinic ? clinic.toUpperCase() : "INFORME DE EVALUACIÓN INICIAL · PHQ-9 Y GAD-7", tx, 9.5);
     } else {
-      doc.text(clinic ? clinic.toUpperCase() : (_isProPdf ? "INFORME DE CRIBADO · PHQ-9 Y GAD-7" : "PROTOCOLO ESTANDARIZADO · PHQ-9 Y GAD-7 EN ESPAÑOL (BIVEC-MT-02 v1.0)"), 14, 10);
+      doc.text(clinic ? clinic.toUpperCase() : (_isProPdf ? "INFORME DE EVALUACIÓN INICIAL · PHQ-9 Y GAD-7" : "PROTOCOLO ESTANDARIZADO · PHQ-9 Y GAD-7 EN ESPAÑOL (BIVEC-MT-02 v1.0)"), 14, 10);
     }
     doc.text(`Página ${p} de ${tot}`, 196, 10, { align:"right" });
     doc.setDrawColor(...LINE); doc.setLineWidth(0.3); doc.line(14, 12, 196, 12);
     doc.line(14, 283, 196, 283);
     doc.setFontSize(7.1);
-    doc.text(_isProPdf ? (clinic || "Informe de cribado clínico PHQ-9 y GAD-7 · Uso profesional") : "BIVEC Open Lab · somosbivec.com/phq-gad/ · Manual Técnico BIVEC-MT-02 v1.0 · Cribado (no diagnóstico)", 14, 287.5);
+    doc.text(_isProPdf ? (clinic || "Informe de evaluación inicial PHQ-9 y GAD-7 · Uso profesional") : "BIVEC Open Lab · somosbivec.com/phq-gad/ · Manual Técnico BIVEC-MT-02 v1.0 · Evaluación inicial (no diagnóstica)", 14, 287.5);
     doc.text("Estándar AERA / APA / NCME · ITC", 196, 287.5, { align:"right" });
   }
 
@@ -2106,7 +2106,7 @@ async function downloadPDF(previewOnly) {
   drawHF(1, 2);
   let y = 19;
   doc.setFont("helvetica","bold"); doc.setFontSize(13.5); doc.setTextColor(...NAVY);
-  doc.text("INFORME DE CRIBADO Y SEGUIMIENTO · PHQ-9 Y GAD-7", 14, y);
+  doc.text("INFORME DE EVALUACIÓN INICIAL Y SEGUIMIENTO · PHQ-9 Y GAD-7", 14, y);
   y += 5;
   doc.setFont("helvetica","normal"); doc.setFontSize(8.6); doc.setTextColor(...MUTED);
   doc.text("Escalas de Depresión y Ansiedad en Español · Baremos Hispanos Estratificados (N = 275.908)", 14, y);
@@ -2223,7 +2223,7 @@ async function downloadPDF(previewOnly) {
   doc.roundedRect(14, y, 182, 26, 1.8, 1.8, "FD");
   doc.setFont("helvetica","normal"); doc.setFontSize(8.1); doc.setTextColor(...INK);
   doc.text([
-    "• Este protocolo es una herramienta de cribado y seguimiento sintomático; no sustituye una entrevista diagnóstica profesional.",
+    "• Este protocolo es una herramienta de evaluación inicial y seguimiento sintomático; no sustituye una entrevista diagnóstica profesional.",
     "• Cambio fiable entre sesiones (IRT-EAP RCI al 95 %): |z_RCI| >= 1,96 usando error condicional de medida (o reducción >= 20 % MCID).",
     "• En puntuación >= 10 se recomienda contrastar duración, impacto funcional y descartar episodios previos de hipomanía/manía."
   ], 18, y + 6.5, { maxWidth: 174, lineHeightFactor: 1.45 });
@@ -2270,7 +2270,7 @@ async function downloadPDF(previewOnly) {
     return { fileName, buffer: doc.output("arraybuffer") };
   }
   if (previewOnly === "share") {
-    await sharePdfDoc(doc, fileName, _isProPdf ? "Informe de cribado PHQ-9 y GAD-7" : "Informe de cribado PHQ-9 y GAD-7 · BIVEC Open Lab", _isProPdf);
+    await sharePdfDoc(doc, fileName, _isProPdf ? "Informe de evaluación inicial PHQ-9 y GAD-7" : "Informe de evaluación inicial PHQ-9 y GAD-7 · BIVEC Open Lab", _isProPdf);
   } else if (previewOnly && window.pdfjsLib) {
     await openPdfPreviewModal(doc, fileName, "Vista previa del PDF (2 páginas)");
   } else {
@@ -3878,7 +3878,7 @@ function openPanelLocalRoster() {
   if (!window.BivecLocalRoster) { showToast("Cargando lista de nombres...", true); return; }
   const st = STATE.panelData?.study || {};
   const modeParam = `&mode=${encodeURIComponent(instrumentIdToMode(st.instrument_id || "phq-gad-es-1.0"))}`;
-  loadScript("/shared/vendor/xlsx-0.20.3.full.min.js?v=20261227v280").catch(() => {}).finally(() => {
+  loadScript("/shared/vendor/xlsx-0.20.3.full.min.js?v=20261227v290").catch(() => {}).finally(() => {
     const fn = window.BivecLocalRoster.count() > 0 ? window.BivecLocalRoster.openLoadModal : window.BivecLocalRoster.openPrepModal;
     fn({
       studyCode: STATE.panelCode,

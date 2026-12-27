@@ -3,7 +3,7 @@
  * 100% Local Client-Side (Zero Network Calls, connect-src 'none' verified).
  */
 
-import { buildApa7SensitivityDocx } from './docx-report.js?v=20261227v280';
+import { buildApa7SensitivityDocx } from './docx-report.js?v=20261227v290';
 
 const REASON_LABELS = {
   es: {
@@ -569,7 +569,7 @@ class WorkerBridge {
     this.reqId = 1;
     this.pending = new Map();
     try {
-      this.worker = new Worker('/shared/careless-audit/worker.js?v=20261227v280', { type: 'module' });
+      this.worker = new Worker('/shared/careless-audit/worker.js?v=20261227v290', { type: 'module' });
       this.worker.onmessage = (ev) => {
         const { id, ok, error, ...rest } = ev.data || {};
         const p = this.pending.get(id);

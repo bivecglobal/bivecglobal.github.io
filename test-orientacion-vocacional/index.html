@@ -87,17 +87,17 @@
 </script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/test-orientacion-vocacional/voc-app.css?v=20261227v280">
-  <script src="../shared/bivec-apa-citation.js?v=20261227v280" defer></script>
-  <script src="../shared/bivec-paywall.js?v=20261227v280" defer></script>
-  <script src="../shared/bivec-consent-legal.js?v=20261227v280" defer></script>
-  <script src="../shared/bivec-docx-apa7.js?v=20261227v280" defer></script>
-  <script src="../shared/bivec-local-roster.js?v=20261227v280" defer></script>
-  <script src="../shared/bivec-panel-partner.js?v=20261227v280" defer></script>
-  <script src="../shared/bivec-download.js?v=20261227v280" defer></script>
-  <script src="./vocational-v2-engine.js?v=20261227v280" defer></script>
-  <script src="../orientacion-vocacional/vocational-export.js?v=20261227v280" defer></script>
-  <script src="./vocational-standalone.js?v=20261227v280" defer></script>
+  <link rel="stylesheet" href="/test-orientacion-vocacional/voc-app.css?v=20261227v290">
+  <script src="../shared/bivec-apa-citation.js?v=20261227v290" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261227v290" defer></script>
+  <script src="../shared/bivec-consent-legal.js?v=20261227v290" defer></script>
+  <script src="../shared/bivec-docx-apa7.js?v=20261227v290" defer></script>
+  <script src="../shared/bivec-local-roster.js?v=20261227v290" defer></script>
+  <script src="../shared/bivec-panel-partner.js?v=20261227v290" defer></script>
+  <script src="../shared/bivec-download.js?v=20261227v290" defer></script>
+  <script src="./vocational-v2-engine.js?v=20261227v290" defer></script>
+  <script src="../orientacion-vocacional/vocational-export.js?v=20261227v290" defer></script>
+  <script src="./vocational-standalone.js?v=20261227v290" defer></script>
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 </head>
 <body>
@@ -136,14 +136,14 @@
   <section id="view-start" class="stage start-wrap">
     <div id="startSavedHint" style="display:none;font-size:0.8rem;color:var(--accent);margin-bottom:0.65rem;font-weight:500;"></div>
     <div id="inviteEyebrow" class="study-tag" style="display:none;margin-bottom:0.75rem;"></div>
-    <h1 id="startTitle">Test de Orientación Vocacional (Holland)</h1>
-    <p id="startSub" class="start-sub">Evalúa 6 áreas de intereses profesionales con las 30 actividades oficiales en español de O*NET Mini-IP, vincúlalas con personalidad Big Five y consulta referencias salariales oficiales en 6 mercados clave y pasarela educativa en 22 jurisdicciones. Resultados inmediatos, sin registro y con cálculo privado en tu dispositivo.</p>
+    <h1 id="startTitle">Descubre qué carreras encajan contigo (Test Vocacional Holland)</h1>
+    <p id="startSub" class="start-sub">Marca cuánto te gustarían 30 actividades cotidianas (3 a 4 minutos) para conocer tus 3 áreas vocacionales principales y explorar carreras y sueldos de referencia en tu país. Gratis, sin registro y 100 % privado.</p>
 
     <div id="startMeta" class="start-meta">
       <div><strong>30 preguntas</strong>Una por pantalla</div>
       <div><strong>3 a 4 minutos</strong>Avance guardado</div>
       <div><strong>Privacidad total</strong>Sin nombre ni correo</div>
-      <div><strong>Ficha técnica</strong><button type="button" class="link-btn" style="padding:0;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:2px;font-size:inherit;min-height:auto;" onclick="document.getElementById('fichaModal').classList.add('open');try{history.pushState({bvcVocModal:1},'')}catch(e){}">Ver fiabilidad y licencia ›</button></div>
+      <div><strong>Ficha técnica</strong><button type="button" class="link-btn" style="padding:0;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:2px;font-size:inherit;min-height:auto;" onclick="document.getElementById('fichaModal').classList.add('open');try{history.pushState({bvcVocModal:1},'')}catch(e){}">Ver respaldo científico ›</button></div>
     </div>
 
     <div id="vocTopConfigRow" class="voc-top-bar-row">
@@ -155,8 +155,8 @@
 
     <details id="vocBankSelectorBox" class="voc-bank-box" style="padding:0.58rem 0.85rem;">
       <summary style="cursor:pointer;font-size:0.8rem;font-weight:600;color:var(--muted);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:0.5rem;">
-        <span>Ajustes para investigadores (banco experimental)</span>
-        <span style="color:var(--accent);text-decoration:underline;font-size:0.76rem;">Ver banco activo ▾</span>
+        <span>Solo para orientadores o investigadores (ajuste de banco)</span>
+        <span style="color:var(--accent);text-decoration:underline;font-size:0.76rem;">Ver opciones ▾</span>
       </summary>
       <div class="voc-bank-grid" role="radiogroup" aria-label="Selección de banco vocacional" style="margin-top:0.65rem;">
         <button type="button" id="vocModeBtnOnet" class="voc-bank-opt active" role="radio" aria-checked="true" onclick="window.VocApp&&window.VocApp.setItemMode('onet')">
@@ -374,7 +374,7 @@
     <div id="scaleRow" class="scale-row" role="radiogroup" aria-label="Nivel de agrado del 1 al 5">
       <button type="button" class="scale-opt" data-v="1" role="radio" aria-checked="false" onclick="window.VocApp&&window.VocApp.answer(1)" aria-label="1 - Me disgusta mucho"><span class="circle-btn">1</span><span class="scale-lbl">Me disgusta mucho</span></button>
       <button type="button" class="scale-opt" data-v="2" role="radio" aria-checked="false" onclick="window.VocApp&&window.VocApp.answer(2)" aria-label="2 - Me disgusta"><span class="circle-btn">2</span><span class="scale-lbl">Me disgusta</span></button>
-      <button type="button" class="scale-opt" data-v="3" role="radio" aria-checked="false" onclick="window.VocApp&&window.VocApp.answer(3)" aria-label="3 - No estoy seguro"><span class="circle-btn">3</span><span class="scale-lbl">No estoy seguro</span></button>
+      <button type="button" class="scale-opt" data-v="3" role="radio" aria-checked="false" onclick="window.VocApp&&window.VocApp.answer(3)" aria-label="3 - Ni me gusta ni me disgusta"><span class="circle-btn">3</span><span class="scale-lbl">Ni me gusta ni me disgusta</span></button>
       <button type="button" class="scale-opt" data-v="4" role="radio" aria-checked="false" onclick="window.VocApp&&window.VocApp.answer(4)" aria-label="4 - Me gusta"><span class="circle-btn">4</span><span class="scale-lbl">Me gusta</span></button>
       <button type="button" class="scale-opt" data-v="5" role="radio" aria-checked="false" onclick="window.VocApp&&window.VocApp.answer(5)" aria-label="5 - Me gusta mucho"><span class="circle-btn">5</span><span class="scale-lbl">Me gusta mucho</span></button>
     </div>

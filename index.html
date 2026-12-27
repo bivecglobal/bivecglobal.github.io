@@ -52,7 +52,7 @@
         "@id": "https://somosbivec.com/#organization"
       },
       "inLanguage": "es",
-      "dateModified": "2026-12-23"
+      "dateModified": "2026-12-27"
     },
     {
       "@type": "Organization",
@@ -65,7 +65,21 @@
       "url": "https://somosbivec.com/",
       "logo": "https://somosbivec.com/logo-bivec-512.png",
       "email": "lab@somosbivec.com",
-      "description": "Proyecto independiente de psicometría abierta en español para Latinoamérica, España y Estados Unidos. Ofrece tests psicológicos de dominio público gratuitos, manuales técnicos citables (Zenodo, Figshare y GitHub) y calculadoras estadísticas APA 7 sin datos personales.",
+      "description": "Proyecto independiente de psicometría abierta y bioestadística en español para Latinoamérica, España y Estados Unidos. Ofrece 5 escalas universales gratuitas, 6 suites laborales SST, 27 calculadoras APA 7 y BIVEC Studio (7 módulos científicos en 5 idiomas) sin datos personales.",
+      "disambiguatingDescription": "Independent open-science psychometrics and biostatistics web platform (BIVEC Open Lab, Ecuador/LATAM/Spain/US), unrelated to the BIVEC-GIBET Benelux transport research association or Clifford algebra bivectors.",
+      "areaServed": [
+        "Latin America",
+        "Spain",
+        "United States"
+      ],
+      "knowsAbout": [
+        "Psychometrics",
+        "Psychological Assessment",
+        "APA 7 Statistical Reporting",
+        "Occupational Psychosocial Risk (NOM-035, MDT-58)",
+        "Clinical Biostatistics",
+        "Text Clustering (Reinert Method)"
+      ],
       "sameAs": [
         "https://github.com/bivecglobal",
         "https://pypi.org/project/bivec-psychometrics/",
@@ -74,6 +88,32 @@
       ],
       "founder": {
         "@id": "https://somosbivec.com/nosotros/#person"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://somosbivec.com/#software",
+      "name": "BIVEC Open Lab & BIVEC Studio",
+      "applicationCategory": "EducationalApplication",
+      "applicationSubCategory": "Psychometrics and Biostatistics Web Suite",
+      "operatingSystem": "Web Browser (100% Client-Side)",
+      "url": "https://somosbivec.com/",
+      "inLanguage": ["es", "en", "pt", "fr", "de"],
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "AggregateOffer",
+        "lowPrice": "0",
+        "highPrice": "149",
+        "priceCurrency": "USD",
+        "offerCount": "3",
+        "offers": [
+          { "@type": "Offer", "name": "Acceso Abierto Gratis (1 a 1, grupos hasta 200 y 27 calculadoras APA 7)", "price": "0", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "Pase de Estudio (pago único · hasta 500 evaluados + ZIP + logo)", "price": "29", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "BIVEC Pro Anual (grupos ilimitados hasta 2.000 + multi-espacio)", "price": "149", "priceCurrency": "USD" }
+        ]
+      },
+      "publisher": {
+        "@id": "https://somosbivec.com/#organization"
       }
     },
     {
@@ -646,9 +686,9 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v280" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v280" /></noscript>
-  <script src="/shared/bivec-chrome.js?v=20261227v280" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v290" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v290" /></noscript>
+  <script src="/shared/bivec-chrome.js?v=20261227v290" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body>

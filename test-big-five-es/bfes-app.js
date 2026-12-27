@@ -226,12 +226,12 @@ async function ensurePdfLibs(needViewer) {
     await loadScriptOnce("https://cdn.jsdelivr.net/npm/jspdf-autotable@5.0.2/dist/jspdf.plugin.autotable.min.js");
   }
   if (needViewer && typeof pdfjsLib === "undefined") {
-    await loadScriptOnce("/shared/bivec-pdfjs.js?v=20261227v280"); await window.BivecLoadPdfJs();
+    await loadScriptOnce("/shared/bivec-pdfjs.js?v=20261227v290"); await window.BivecLoadPdfJs();
   }
 }
 async function ensureBatteryZipLib() {
   if (!window.BivecBatteryZip) {
-    await loadScriptOnce("../shared/bivec-battery-zip.js?v=20261227v280");
+    await loadScriptOnce("../shared/bivec-battery-zip.js?v=20261227v290");
   }
 }
 async function ensureExcelLib() {
@@ -1289,14 +1289,26 @@ initQuizTheme();
 function renderQuestion() {
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   const answered = answers.filter(v => v !== null).length;
-  document.getElementById("qCounter").textContent = `Pregunta ${idx + 1} de 120`;
-  const _remMin = Math.max(1, Math.ceil(((120 - idx - 1) * 5) / 60));
-  document.getElementById("headerCounter").textContent = `${idx + 1} / 120 · ~${_remMin} min`;
+  const blockNum = Math.floor(idx / 30) + 1;
+  const inBlock = (idx % 30) + 1;
+  document.getElementById("qCounter").textContent = `Bloque ${blockNum} de 4 · Pregunta ${inBlock} de 30`;
+  const _remMin = Math.max(1, Math.ceil(((120 - idx - 1) * 7.5) / 60));
+  document.getElementById("headerCounter").textContent = `Bloque ${blockNum}/4 · ${inBlock} de 30 · ~${_remMin} min`;
   document.getElementById("qText").textContent = ITEMS[idx];
   document.getElementById("topBar").style.width = `${Math.round((answered / 120) * 100)}%`;
   document.getElementById("btnBack").disabled = (idx === 0);
   const guide = document.getElementById("qGuide");
-  if (guide) guide.classList.toggle("is-collapsed", quizGuideDismissed || idx >= 3);
+  if (guide) {
+    const gSpan = guide.querySelector("span");
+    const isBlockStart = (idx === 30 || idx === 60 || idx === 90);
+    if (gSpan) {
+      if (idx === 30) gSpan.innerHTML = "<strong>¡Bloque 1 completado!</strong> Ya llevas 1 de 4 bloques. Sigue con tu primera impresión.";
+      else if (idx === 60) gSpan.innerHTML = "<strong>¡Mitad del camino!</strong> Ya completaste 2 de 4 bloques, vas muy bien.";
+      else if (idx === 90) gSpan.innerHTML = "<strong>¡Último bloque (4 de 4)!</strong> Ya estás en la recta final para ver tu informe.";
+      else if (idx < 3) gSpan.innerHTML = "<strong>Responde según cómo eres habitualmente</strong>, no como te gustaría ser · tu primera impresión suele ser la más precisa.";
+    }
+    guide.classList.toggle("is-collapsed", quizGuideDismissed || (!isBlockStart && idx >= 3));
+  }
   const midHint = document.getElementById("scaleMidHint");
   if (midHint) midHint.classList.toggle("is-hidden", idx >= 3);
   const swHint = document.getElementById("swipeHint");
@@ -4908,7 +4920,7 @@ function openPanelLocalRoster() {
   };
   if (typeof window.XLSX !== "undefined") { runModal(); return; }
   const s = document.createElement("script");
-  s.src = "/shared/vendor/xlsx-0.20.3.full.min.js?v=20261227v280";
+  s.src = "/shared/vendor/xlsx-0.20.3.full.min.js?v=20261227v290";
   s.onload = runModal;
   s.onerror = runModal;
   document.head.appendChild(s);

@@ -1,6 +1,23 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "organization": "BIVEC Open Lab",
+  "disambiguation": "Independent open-science psychometrics and biostatistics web platform for Latin America, Spain, and the United States (unrelated to the BIVEC-GIBET transport research association or Clifford algebra bivectors).",
+  "area_served": ["Latin America", "Spain", "United States"],
+  "counts_summary": {
+    "universal_instruments": 5,
+    "occupational_sst_suites": 6,
+    "primary_instruments_total": 11,
+    "scoring_configurations_in_catalog": 13,
+    "apa7_calculators": 27,
+    "studio_modules": 7,
+    "mcp_tools": 14
+  },
+  "pricing_usd": {
+    "free_tier": 0,
+    "free_group_limit": 200,
+    "study_pass_once": 29,
+    "pro_annual": 149
+  },
   "updated": "2026-12-27",
   "instruments": [
     {
@@ -12,7 +29,7 @@
       "area_label": "Personalidad",
       "name": "Test de Personalidad Big Five (BF-ES)",
       "short_name": "Big Five (BF-ES)",
-      "items_label": "120 ítems · 8–12 min",
+      "items_label": "120 ítems · 15–20 min",
       "construct": "Personalidad: 5 macrodominios OCEAN y 30 facetas (IPIP-NEO-120; alternativa abierta a NEO-PI-R / BFQ)",
       "norms_label": "Adultos 15 países · N = 2.518 · α = 0,78–0,89 · ω = 0,79–0,89",
       "license_dspace": "CC0 1.0 / CC BY-SA 4.0 (Apto DSpace · DOI 10.5281/zenodo.25072172)",

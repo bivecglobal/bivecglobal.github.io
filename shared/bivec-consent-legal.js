@@ -39,7 +39,7 @@
       code: "CR", name: "Costa Rica", committeeAcronym: "CEC / CONIS",
       shortLaw: "Ley N.° 8968 y Ley N.° 9234 (Inv. Biomédica)",
       fullLaw: "Ley N.° 8968 de Protección frente al Tratamiento de Datos Personales (PRODHAB) y Ley N.° 9234 Reguladora de Investigación Biomédica (CEC / CONIS).",
-      rights: "Autodeterminación informativa, participación voluntaria, retiro libre y derechos de acceso, rectificación y supresión ante el responsable.",
+      rights: "Participación voluntaria, retiro libre en cualquier momento y derechos de acceso, corrección y eliminación sobre tu registro.",
       crisis: "Línea 800-273-7869 (Aquí Estoy, CPPCR) · Emergencias 911 (24/7)"
     },
     CU: {
@@ -53,21 +53,21 @@
       code: "DO", name: "República Dominicana", committeeAcronym: "CONABIOS / CEI",
       shortLaw: "Ley N.° 172-13 y lineamientos CONABIOS",
       fullLaw: "Ley N.° 172-13 sobre Protección Integral de los Datos Personales y lineamientos éticos de CONABIOS / comités institucionales.",
-      rights: "Participación libre, confidencialidad y derechos de acceso, rectificación y supresión sobre el registro pseudonimizado.",
+      rights: "Participación libre, confidencialidad y derechos de acceso, corrección y borrado sobre tu código anónimo.",
       crisis: "809-200-1400 (Cuida tu Salud Mental, MSP) · 809-636-3507 · Emergencias 911"
     },
     EC: {
       code: "EC", name: "Ecuador", committeeAcronym: "CEISH",
       shortLaw: "LOPDP Ecuador (2021) y lineamientos CEISH-MSP",
       fullLaw: "Ley Orgánica de Protección de Datos Personales del Ecuador (R.O. Supl. 459, 2021) y normativa MSP de Comités de Ética de Investigación en Seres Humanos (CEISH).",
-      rights: "Participación voluntaria, retiro libre y derechos de acceso, rectificación y eliminación sobre el registro pseudonimizado ante el responsable.",
+      rights: "Participación voluntaria, retiro libre y derechos de acceso, corrección y eliminación sobre tu código anónimo ante el responsable.",
       crisis: "Línea 171 opción 6 (MSP) · Emergencias 911"
     },
     ES: {
       code: "ES", name: "España", committeeAcronym: "CEI / CEIm",
       shortLaw: "RGPD (UE 2016/679), LOPDGDD (LO 3/2018) y Ley 14/2007",
       fullLaw: "Reglamento General de Protección de Datos (UE 2016/679), Ley Orgánica 3/2018 (LOPDGDD) y Ley 14/2007 de Investigación Biomédica.",
-      rights: "Base jurídica de consentimiento explícito, retirada libre y derechos de acceso, rectificación, supresión, limitación y oposición (ARSULIPO).",
+      rights: "Consentimiento libre, retiro en cualquier momento y derechos de acceso, rectificación, borrado, limitación y oposición.",
       crisis: "Línea 024 (Atención a la Conducta Suicida, 24/7) · Emergencias 112"
     },
     GT: {
@@ -109,7 +109,7 @@
       code: "PE", name: "Perú", committeeAcronym: "CIEI",
       shortLaw: "Ley N.° 29733 (D.S. 016-2024-JUS) y lineamientos CIEI",
       fullLaw: "Ley N.° 29733 de Protección de Datos Personales, su Reglamento D.S. N.° 016-2024-JUS (ANPD) y directrices de Comités Institucionales de Ética (CIEI).",
-      rights: "Participación libre y confidencial, retiro sin penalización y ejercicio de derechos ARCO sobre el código pseudonimizado.",
+      rights: "Participación libre y confidencial, retiro sin penalización y derechos de acceso, corrección y cancelación sobre tu código anónimo.",
       crisis: "Línea 113 opción 5 (MINSA, 24/7) · WhatsApp 955 557 000"
     },
     PR: {
@@ -372,12 +372,11 @@
   }
 
   function buildShortSummary(opts) {
-    const c = getCountry(opts?.jurisdiction);
     const isMinorCtx = (opts?.purpose === "educacion" || opts?.purpose === "educativo");
-    const instTxt = opts?.institution ? ` bajo la responsabilidad de ${opts.institution}` : "";
-    const batBit = opts?.partner_instrument_id ? " Incluye 2 cuestionarios seguidos en un solo proceso." : "";
-    const minorBit = isMinorCtx ? " En caso de menores de edad, se requiere autorización del representante legal y asentimiento del estudiante." : "";
-    return `Participación voluntaria y sin datos personales (no se solicita nombre completo, documento de identidad ni correo)${instTxt}.${batBit} Marco normativo: ${c.shortLaw}. Orientación técnica no diagnóstica.${minorBit}`;
+    const instTxt = opts?.institution ? ` (${opts.institution})` : "";
+    const batBit = opts?.partner_instrument_id ? " Responderás 2 cuestionarios cortos seguidos." : "";
+    const minorBit = isMinorCtx ? " Si eres menor de edad, se requiere autorización de tu madre, padre o representante legal." : "";
+    return `Tus respuestas son anónimas${instTxt}. Tu empresa, colegio o universidad nunca verá tu nombre ni qué marcaste (no pedimos nombre, documento ni correo). Puedes dejar de responder en cualquier momento.${batBit}${minorBit}`;
   }
 
   function buildFullClauses(opts) {
@@ -393,27 +392,27 @@
     );
     const clauses = [
       {
-        title: "Finalidad y naturaleza",
-        body: `Esta evaluación utiliza ${instName} con finalidad de ${purpLabel.toLowerCase()}${opts?.institution ? ` (${opts.institution})` : ""}. Sus resultados constituyen apoyo técnico estandarizado y no reemplazan una entrevista clínica integral ni emiten diagnóstico médico o psicológico.`
+        title: "Finalidad y alcance",
+        body: `Esta evaluación usa ${instName} con fines de ${purpLabel.toLowerCase()}${opts?.institution ? ` (${opts.institution})` : ""}. Sus resultados sirven como apoyo orientativo y no reemplazan una consulta ni un diagnóstico profesional.`
       },
       {
         title: "Privacidad (sin datos personales)",
-        body: "BIVEC Open Lab no solicita ni almacena nombre completo, documento de identidad, correo electrónico, dirección ni IP vinculada a las respuestas. Si el estudio usa un código o iniciales, la correspondencia con la identidad real permanece exclusivamente bajo custodia del evaluador responsable."
+        body: "BIVEC Open Lab no pide ni guarda tu nombre completo, documento de identidad, correo electrónico ni dirección IP junto a tus respuestas. Si el estudio usa un código anónimo, solo el profesional evaluador conoce a quién corresponde."
       },
       {
         title: `Marco legal (${c.name})`,
-        body: `El tratamiento de respuestas anonimizadas se acoge a: ${c.fullLaw} Derechos garantizados: ${c.rights}`
+        body: `El tratamiento de respuestas anónimas cumple con: ${c.fullLaw} Derechos garantizados: ${c.rights}`
       },
       {
-        title: "Voluntariedad y retiro",
-        body: "La participación es completamente libre y voluntaria. El participante puede detenerse o cerrar la ventana antes de finalizar sin ningún perjuicio académico, clínico, laboral o personal."
+        title: "Participación libre y retiro",
+        body: "Participar es totalmente voluntario. Puedes detenerte o cerrar la ventana antes de terminar sin ninguna consecuencia académica, clínica, laboral ni personal."
       }
     ];
     const isCorpSst = /^nom035|^mdt/i.test(opts?.instrument_id || "");
     if (!isCorpSst) {
       clauses.push({
         title: "Aporte anónimo a baremos abiertos",
-        body: "Al aceptar este consentimiento y realizar la evaluación (si tienes 18 años o más), tus puntajes numéricos, país y tiempos por ítem podrán sumarse de forma completamente anónima, sin nombre, correo ni dirección IP, a los baremos abiertos y estudios estadísticos de BIVEC. Nunca incluimos respuestas de menores de edad ni evaluaciones laborales, y puedes excluir tu respuesta antes de ver tus resultados si lo prefieres."
+        body: "Al aceptar este consentimiento y realizar la evaluación (si tienes 18 años o más), tus puntajes numéricos y país podrán sumarse de forma completamente anónima, sin nombre, correo ni dirección IP, a los baremos abiertos y estudios estadísticos de BIVEC. Nunca incluimos respuestas de menores de edad ni evaluaciones laborales, y puedes excluir tu respuesta antes de ver tus resultados si lo prefieres."
       });
     }
     if (isMinorCtx) {
@@ -597,9 +596,9 @@
         </details>
         <label class="bvcc-chk" id="bvccGateLbl">
           <input type="checkbox" id="bvccGateChk">
-          <span>He leído la información anterior y <strong>acepto participar voluntariamente</strong> en esta evaluación sin entrega de datos personales identificables.</span>
+          <span>Entiendo que mis respuestas son anónimas y <strong>acepto participar de forma voluntaria</strong>.</span>
         </label>
-        <div id="bvccGateErr" style="display:none;color:#991B1B;font-size:.79rem;font-weight:600;margin:-.3rem 0 .6rem;">Debes marcar la casilla de consentimiento informado para iniciar.</div>
+        <div id="bvccGateErr" style="display:none;color:#991B1B;font-size:.79rem;font-weight:600;margin:-.3rem 0 .6rem;">Marca la casilla para comenzar.</div>
         <div class="bvcc-acts">
           <button type="button" class="bvcc-btn" id="bvccGateAccept">Acepto y comenzar</button>
           <button type="button" class="bvcc-btn soft" id="bvccGateCancel">Cancelar</button>
@@ -779,7 +778,7 @@
     try {
       await new Promise((resolve, reject) => {
         const s = document.createElement("script");
-        s.src = "/shared/bivec-docx-apa7.js?v=20261227v280";
+        s.src = "/shared/bivec-docx-apa7.js?v=20261227v290";
         s.onload = resolve;
         s.onerror = reject;
         document.head.appendChild(s);

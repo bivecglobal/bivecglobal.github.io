@@ -19,7 +19,7 @@
   <meta property="og:site_name" content="BIVEC Open Lab" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:title" content="BIVEC Studio: 600 DPI BioPlot, Table 1, ROC, KM &amp; Reinert Web" />
-  <meta property="og:description" content="100% browser-local scientific workbench (0 bytes uploaded): read native SPSS .sav &amp; Excel, build 600 DPI TIFF figures, Table 1, DeLong ROC, Kaplan-Meier, Bland-Altman &amp; Reinert CHD." />
+  <meta property="og:description" content="100% browser-local scientific workbench (0 bytes uploaded): read native SPSS .sav &amp; Excel, build 600 DPI TIFF figures, Table 1, DeLong ROC, Kaplan-Meier, Bland-Altman &amp; Reinert Text Clustering." />
   <meta property="og:url" content="https://somosbivec.com/en/studio/" />
   <meta property="og:image" content="https://somosbivec.com/og-bivec.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -57,7 +57,7 @@
       "@type": "CollectionPage",
       "@id": "https://somosbivec.com/en/studio/#collection",
       "name": "BIVEC Studio: Browser-Local Clinical Biostatistics & 600 DPI Publication Figures",
-      "description": "100% browser-local scientific workbench (0 bytes uploaded): read native SPSS .sav & Excel, build 600 DPI TIFF figures, Table 1, DeLong ROC, Kaplan-Meier, Bland-Altman & Reinert CHD.",
+      "description": "100% browser-local scientific workbench (0 bytes uploaded): read native SPSS .sav & Excel, build 600 DPI TIFF figures, Table 1, DeLong ROC, Kaplan-Meier, Bland-Altman & Reinert Text Clustering.",
       "url": "https://somosbivec.com/en/studio/",
       "inLanguage": "en",
       "datePublished": "2026-12-27",
@@ -104,7 +104,7 @@
           {
             "@type": "ListItem",
             "position": 6,
-            "name": "IRaMuTeQ / Reinert Method Web: CHD, Dendrogram & 2D Correspondence Analysis",
+            "name": "IRaMuTeQ / Reinert Text Clustering Web: Dendrogram & 2D Correspondence Analysis",
             "url": "https://somosbivec.com/en/tools/iramuteq-reinert-web/"
           },
           {
@@ -169,9 +169,9 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}body{margin:0;background:#FFFFFF;color:#0F172A;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v280" />
-  <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v280" />
-  <script src="/shared/bivec-chrome.js?v=20261227v280" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v290" />
+  <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v290" />
+  <script src="/shared/bivec-chrome.js?v=20261227v290" defer></script>
   <!-- BIVEC:CHROME:END -->
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
@@ -195,7 +195,7 @@
     </nav>
 
     <div class="bvc-actions">
-      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow">Portal</a>
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow">Sign in</a>
       <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="bvcMobDrawer">
         <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
       </button>
@@ -212,7 +212,7 @@
     <a class="bvc-mob-a" href="/en/tools/roc-curve-delong/">ROC + DeLong</a>
     <a class="bvc-mob-a" href="/en/tools/kaplan-meier-survival/">Kaplan-Meier</a>
     <a class="bvc-mob-a" href="/en/tools/bland-altman-plot/">Bland-Altman</a>
-    <a class="bvc-mob-a" href="/en/tools/iramuteq-reinert-web/">IRaMuTeQ Web</a>
+    <a class="bvc-mob-a" href="/en/tools/iramuteq-reinert-web/">Text Clustering (IRaMuTeQ)</a>
     <a class="bvc-mob-a" href="/en/tools/machine-learning-neural-network-builder/">ML &amp; Neural Nets</a>
   </nav>
 </div>
@@ -279,9 +279,9 @@
     <a class="st-hub-card" href="/en/tools/iramuteq-reinert-web/">
       <div class="st-hub-cover"><svg viewBox="0 0 280 150" aria-hidden="true" focusable="false"><rect x="14" y="14" width="252" height="122" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/><path d="M52,32 H112 M52,32 V48 M112,32 V48 M36,48 H68 M36,48 V64 M68,48 V64 M96,48 H128 M96,48 V64 M128,48 V64" fill="none" stroke="#64748B" stroke-width="1.5"/><rect x="26" y="66" width="20" height="54" rx="4" fill="#0072B2" fill-opacity=".18" stroke="#0072B2"/><rect x="58" y="66" width="20" height="54" rx="4" fill="#0F766E" fill-opacity=".18" stroke="#0F766E"/><rect x="86" y="66" width="20" height="54" rx="4" fill="#D55E00" fill-opacity=".18" stroke="#D55E00"/><rect x="118" y="66" width="20" height="54" rx="4" fill="#CC79A7" fill-opacity=".18" stroke="#CC79A7"/><text x="36" y="96" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0072B2">C1</text><text x="68" y="96" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0F766E">C2</text><text x="96" y="96" text-anchor="middle" font-size="7.5" font-weight="700" fill="#D55E00">C3</text><text x="128" y="96" text-anchor="middle" font-size="7.5" font-weight="700" fill="#CC79A7">C4</text><line x1="154" y1="24" x2="154" y2="124" stroke="#E2E8F0"/><line x1="162" y1="74" x2="254" y2="74" stroke="#CBD5E1" stroke-dasharray="3,2"/><line x1="208" y1="26" x2="208" y2="122" stroke="#CBD5E1" stroke-dasharray="3,2"/><rect x="166" y="34" width="26" height="15" rx="7.5" fill="#0072B2"/><text x="179" y="44" text-anchor="middle" font-size="7.5" font-weight="700" fill="#FFFFFF">C1</text><rect x="220" y="38" width="26" height="15" rx="7.5" fill="#0F766E"/><text x="233" y="48" text-anchor="middle" font-size="7.5" font-weight="700" fill="#FFFFFF">C2</text><rect x="168" y="94" width="26" height="15" rx="7.5" fill="#D55E00"/><text x="181" y="104" text-anchor="middle" font-size="7.5" font-weight="700" fill="#FFFFFF">C3</text><rect x="222" y="90" width="26" height="15" rx="7.5" fill="#CC79A7"/><text x="235" y="100" text-anchor="middle" font-size="7.5" font-weight="700" fill="#FFFFFF">C4</text></svg></div>
       <div class="st-hub-body">
-        <span class="st-hub-tag">CHD · Similarity Network · CA</span>
-        <h2>IRaMuTeQ Web: Interviews &amp; Open Text</h2>
-        <p>Classify interviews and Excel open-ended questions without R: dendrogram, Similarity Network, 2D map, and quotes.</p>
+        <span class="st-hub-tag">Text Clustering · Similarity Network · 2D Map</span>
+        <h2>Cluster Interviews &amp; Open Text (IRaMuTeQ Web)</h2>
+        <p>Group interviews and Excel open-ended responses into themes without R: dendrogram, Similarity Network, 2D map, and quotes.</p>
         <span class="st-hub-cta">Open workspace →</span>
       </div>
     </a>
@@ -332,7 +332,7 @@
       <tr><td><strong><a href="/en/tools/bland-altman-plot/?dataset=psych_retest" style="color:#142B47;text-decoration:underline;">Psychometric Inter-Rater &amp; Test-Retest (N=60)</a></strong><br><span style="font-size:.76rem;color:#64748B;">Rater A vs Rater B and 2-week retest agreement for clinical and behavioral instruments.</span></td><td>60</td><td><span class="bvc-st-badge">CC0 1.0</span></td><td style="font-size:.76rem;color:#475569;">Checks whether two raters or two assessments 2 weeks apart agree closely on a psychological scale.</td></tr>
       <tr><td><strong><a href="/en/tools/bioplot-scientific-graphs/?dataset=palmer_penguins" style="color:#142B47;text-decoration:underline;">Palmer Penguins — SuperPlots &amp; Violin (N=344)</a></strong><br><span style="font-size:.76rem;color:#64748B;">3 species × 3 annual cohorts (CC0): benchmark for SuperPlots, violins, and Tukey/Dunn brackets.</span></td><td>344</td><td><span class="bvc-st-badge">CC0 1.0</span></td><td style="font-size:.76rem;color:#475569;">3 penguin species measured across 3 islands: ideal for comparing groups and replicates.</td></tr>
       <tr><td><strong><a href="/en/tools/bioplot-scientific-graphs/?dataset=intervention_3arms" style="color:#142B47;text-decoration:underline;">3-Arm Intervention: Control vs CBT vs Mindfulness (N=90)</a></strong><br><span style="font-size:.76rem;color:#64748B;">Multi-site 3-clinic replicate SuperPlot with pre, post, and change scores.</span></td><td>90</td><td><span class="bvc-st-badge">CC0 1.0</span></td><td style="font-size:.76rem;color:#475569;">Compares Control vs. CBT vs. Mindfulness across 3 separate clinics.</td></tr>
-      <tr><td><strong><a href="/en/tools/iramuteq-reinert-web/?dataset=nursing_corpus" style="color:#142B47;text-decoration:underline;">Nursing &amp; Healthcare Interviews Corpus (40 narratives)</a></strong><br><span style="font-size:.76rem;color:#64748B;">Native English corpus with *unit, *shift, and *exp metadata ready for Reinert CHD + CA.</span></td><td>40</td><td><span class="bvc-st-badge">CC0 1.0</span></td><td style="font-size:.76rem;color:#475569;">40 narratives across 4 clear themes (workload, patient grief, leadership, self-care).</td></tr>
+      <tr><td><strong><a href="/en/tools/iramuteq-reinert-web/?dataset=nursing_corpus" style="color:#142B47;text-decoration:underline;">Nursing &amp; Healthcare Interviews Corpus (40 narratives)</a></strong><br><span style="font-size:.76rem;color:#64748B;">Native English corpus with *unit, *shift, and *exp metadata ready for Reinert Text Clustering + 2D Map.</span></td><td>40</td><td><span class="bvc-st-badge">CC0 1.0</span></td><td style="font-size:.76rem;color:#475569;">40 narratives across 4 clear themes (workload, patient grief, leadership, self-care).</td></tr>
       <tr><td><strong><a href="/en/tools/table-1-generator/?dataset=sst_burnout_mixto" style="color:#142B47;text-decoration:underline;">Mixed HR / Workplace: Burnout CBI-19 + Open Comments (N=150)</a></strong><br><span style="font-size:.76rem;color:#64748B;">One sheet powers Table 1, BioPlot, Turnover ROC, and Reinert text mining on employee comments.</span></td><td>150</td><td><span class="bvc-st-badge">CC0 1.0</span></td><td style="font-size:.76rem;color:#475569;">One file for mixed methods: burnout scores plus themes from open-ended comments.</td></tr>
       <tr><td><strong><a href="/en/tools/table-1-generator/?dataset=spss_native_sav" style="color:#142B47;text-decoration:underline;">Native Binary SPSS (.sav) with Labels &amp; Missing 99/999 (N=150)</a></strong><br><span style="font-size:.76rem;color:#64748B;">Live browser .sav parser: preserves UTF-8 value labels and auto-excludes declared 99/999 codes.</span></td><td>150</td><td><span class="bvc-st-badge">CC0 1.0</span></td><td style="font-size:.76rem;color:#475569;">Reads SPSS (.sav) files right in your browser, preserving labels and excluding 99/999 missing codes.</td></tr>
       <tr><td><strong><a href="/en/tools/table-1-generator/?dataset=edu_student" style="color:#142B47;text-decoration:underline;">Education: Student Performance &amp; Early Warning (N=395)</a></strong><br><span style="font-size:.76rem;color:#64748B;">Real UCI dataset (CC BY 4.0): student Table 1, grade comparison, and early-warning ROC.</span></td><td>395</td><td><span class="bvc-st-badge">CC BY 4.0</span></td><td style="font-size:.76rem;color:#475569;">Tests whether midterm grades or absences predict which students will pass the final course.</td></tr>
@@ -347,7 +347,7 @@
     <h2 id="stGuideTitle">Which BIVEC Studio Module Matches Your Dataset?</h2>
     <p>You do not need R or Python experience to pick the right workspace. Start from the file you already have on your desk (Excel <code>.xlsx</code>, CSV, native SPSS <code>.sav</code>, or interview transcripts):</p>
     <ul>
-      <li><strong>Open-ended survey answers, interviews, or focus groups:</strong> launch <a href="/en/tools/iramuteq-reinert-web/">IRaMuTeQ Web (Reinert)</a> to run Descending Hierarchical Classification (CHD), build a <strong>Word Co-occurrence Similarity Network</strong>, inspect the 2D Correspondence Analysis map, and pull representative verbatim quotes.</li>
+      <li><strong>Open-ended survey answers, interviews, or focus groups:</strong> launch <a href="/en/tools/iramuteq-reinert-web/">Text &amp; Interview Clustering (Reinert / IRaMuTeQ Web)</a> to run Hierarchical Text Clustering, build a <strong>Word Co-occurrence Similarity Network</strong>, inspect the 2D Correspondence Analysis map, and pull representative verbatim quotes.</li>
       <li><strong>Baseline demographics &amp; clinical sample characteristics by group:</strong> open <a href="/en/tools/table-1-generator/">Table 1 Generator</a> for automatic Shapiro-Wilk routing (Mean ± SD vs. Median [IQR]), CONSORT Standardized Mean Differences (SMD), and editable Word export.</li>
       <li><strong>Comparing 2 or more groups in a journal figure:</strong> use <a href="/en/tools/bioplot-scientific-graphs/">BioPlot 600 DPI</a> for raincloud, violin, and box plots with exact significance brackets and lossless 600 DPI TIFF export.</li>
       <li><strong>Diagnostic accuracy or biomarker cutoff analysis:</strong> open <a href="/en/tools/roc-curve-delong/">ROC Curve + DeLong</a> for exact DeLong AUC confidence intervals, paired curve comparison, and Youden threshold.</li>
