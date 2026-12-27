@@ -22,7 +22,9 @@ https://:branch.:project.pages.dev/*
 
 /.well-known/*
   ! Cache-Control
+  ! Cross-Origin-Resource-Policy
   Access-Control-Allow-Origin: *
+  Cross-Origin-Resource-Policy: cross-origin
   Cache-Control: public, max-age=3600
 
 /.well-known/*.json
@@ -32,11 +34,15 @@ https://:branch.:project.pages.dev/*
   Content-Type: text/plain; charset=utf-8
 
 /llms.txt
+  ! Cross-Origin-Resource-Policy
   Access-Control-Allow-Origin: *
+  Cross-Origin-Resource-Policy: cross-origin
   Content-Type: text/markdown; charset=utf-8
 
 /llms-full.txt
+  ! Cross-Origin-Resource-Policy
   Access-Control-Allow-Origin: *
+  Cross-Origin-Resource-Policy: cross-origin
   Content-Type: text/markdown; charset=utf-8
 
 # Caché inmutable para activos versionados (?v=) y caché largo en medios
@@ -195,6 +201,7 @@ https://:branch.:project.pages.dev/*
 
 # Manifiestos públicos JSON (catalog.json, instruments.json, tools.json) SÍ indexables y CORS abierto
 /*.json
+  ! Cross-Origin-Resource-Policy
   Access-Control-Allow-Origin: *
   Cross-Origin-Resource-Policy: cross-origin
 
@@ -213,6 +220,7 @@ https://:branch.:project.pages.dev/*
 
 # Biblioteca de datasets abiertos precargables de BIVEC Studio (lazy-fetch local sin indexación cruda)
 /datasets/*
+  ! Cross-Origin-Resource-Policy
   Access-Control-Allow-Origin: *
   Cross-Origin-Resource-Policy: cross-origin
   X-Robots-Tag: noindex, nofollow
