@@ -39,15 +39,24 @@ async function check(name, fn) {
 
     const symptomExpect = [
       ["alfa negativo", "/herramientas/alfa-cronbach-omega/"],
+      ["como saco el alfa de mi encuesta", "/herramientas/alfa-cronbach-omega/"],
+      ["cronbak", "/herramientas/alfa-cronbach-omega/"],
       ["google forms texto", "/herramientas/limpiar-encuestas-excel/"],
+      ["encuesta con palabras en vez de numeros", "/herramientas/limpiar-encuestas-excel/"],
       ["erreur r none1", "/herramientas/iramuteq-web-reinert/"],
+      ["iramutek", "/herramientas/iramuteq-web-reinert/"],
+      ["tengo entrevistas abiertas", "/herramientas/iramuteq-web-reinert/"],
       ["aiken jueces", "/herramientas/v-de-aiken/"],
+      ["validar cuestionario con expertos", "/herramientas/v-de-aiken/"],
       ["t o mann whitney", "/herramientas/contraste-hipotesis-apa7/"],
-      ["nom-035", "/nom-035/"],
-      ["mdt-58", "/riesgo-psicosocial-ecuador/"],
+      ["quiero comparar dos grupos", "/herramientas/contraste-hipotesis-apa7/"],
+      ["ver si dos variables se relacionan", "/herramientas/correlacion-spearman-apa7/"],
+      ["cuantas personas debo encuestar", "/herramientas/tamano-muestral-tesis/"],
+      ["medir estres laboral mexico", "/nom-035/"],
+      ["acoso laboral ecuador", "/riesgo-psicosocial-ecuador/"],
       ["tabla 1", "/herramientas/tabla-1-clinica/"],
       ["graphpad prism", "/herramientas/bioplot-graficas-cientificas/"],
-      ["autoestima", "/escala-rosenberg/"]
+      ["rosemberg", "/escala-rosenberg/"]
     ];
     for (const [q, wantUrl] of symptomExpect) {
       const hits = cmdk.searchItems(catEs, q);
@@ -66,21 +75,28 @@ async function check(name, fn) {
     assert(/\/shared\/bivec-cmdk\.js\?v=20261227v29[6-9]/.test(read("shared/bivec-chrome.js")), "bivec-chrome.js must boot bivec-cmdk.js v296+");
   });
 
-  // 2. Tactile physics CSS + Mobile Bottom Sheets (Cleaner & Studio) + Icon-only Account Button
-  await check("2. Tactile physics, mobile bottom sheets, icon-only #navAccountBtn (0 CLS), compact Cmd+K & mobile drawer account link", () => {
+  // 2. Tactile physics CSS + Mobile Bottom Sheets + Icon-only Account Button + 0ms Static Search Trigger + Zero Reload Jump
+  await check("2. Zero-CLS static search trigger, zero media=print jump, zero text-wrap elongation, mobile bottom sheets & icon-only profile", () => {
     const ch = read("shared/bivec-chrome.css");
     const chJs = read("shared/bivec-chrome.js");
     const cmdkJs = read("shared/bivec-cmdk.js");
+    const home = read("index.html");
     assert(ch.includes("--ease-out: cubic-bezier(0.23, 1, 0.32, 1)"), "Missing --ease-out curve");
     assert(ch.includes("--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1)"), "Missing --ease-drawer curve");
-    assert(ch.includes("text-wrap: pretty"), "Missing text-wrap: pretty");
+    assert(!ch.includes("text-wrap: pretty"), "text-wrap: pretty must be removed to avoid PC heading elongation");
     assert(ch.includes("transform: scale(0.97)"), "Missing :active tactile scale(0.97)");
     assert(ch.includes("@media (prefers-reduced-motion: reduce)"), "Missing prefers-reduced-motion guard");
     assert(ch.includes("@keyframes bvcSheetUp"), "Missing bvcSheetUp bottom-sheet animation");
     assert(ch.includes("#navAccountBtn, .bvc-acct-btn") && ch.includes("width: 36px") && ch.includes("#navAccountBtn:not([data-bvc-ico-ready])::before"), "Missing icon-only #navAccountBtn CSS");
     assert(ch.includes("html.bvc-signed #navAccountBtn::after"), "Missing signed-in status dot on profile icon");
     assert(chJs.includes('data-bvc-ico-ready') && chJs.includes('bvcMobAcctLink') && !chJs.includes('?"Portal":'), "bivec-chrome.js must hydrate icon-only account button, mobile drawer link, and zero Portal text");
+    assert(chJs.includes('__bvcCmdkPendingOpen'), "bivec-chrome.js must queue early static #bvcCmdkTrigger clicks");
     assert(!cmdkJs.includes('class="bvc-cmdk-tr-txt"'), "bivec-cmdk.js trigger must stay compact icon+kbd");
+    assert(cmdkJs.includes("bvcCmdkSuggestBtn") && cmdkJs.includes("editDist"), "bivec-cmdk.js must include fuzzy editDist and 1-click Suggest fallback");
+    assert(!home.includes('media="print" onload="this.media=\'all\'"'), "index.html must not load bivec-chrome.css asynchronously (causes reload jump)");
+    for (const rel of ["index.html", "studio/index.html", "herramientas/index.html", "en/studio/index.html", "pt/studio/index.html", "fr/studio/index.html", "de/studio/index.html"]) {
+      assert(read(rel).includes('id="bvcCmdkTrigger"'), `${rel} missing 0ms static #bvcCmdkTrigger button`);
+    }
 
     const clCss = read("shared/careless-audit/cleaner-ui.css");
     assert(clCss.includes(".ca-more-dd[open] > .ca-more-menu") && clCss.includes("overscroll-behavior:contain"), "Cleaner missing mobile bottom sheet");
@@ -234,10 +250,10 @@ async function check(name, fn) {
       const arr = Array.from(set);
       assert(arr.length === 1 && /^20261227v29[6-9]$/.test(arr[0]), `Expected uniform v296+ on ${asset}, got: ${arr.join(", ")}`);
     }
-    assert.deepStrictEqual(Array.from(assets["bivec-chrome.css"]), ["20261227v297"], "bivec-chrome.css must be v20261227v297");
-    assert.deepStrictEqual(Array.from(assets["bivec-chrome.js"]), ["20261227v297"], "bivec-chrome.js must be v20261227v297");
+    assert.deepStrictEqual(Array.from(assets["bivec-chrome.css"]), ["20261227v298"], "bivec-chrome.css must be v20261227v298");
+    assert.deepStrictEqual(Array.from(assets["bivec-chrome.js"]), ["20261227v298"], "bivec-chrome.js must be v20261227v298");
     const cat = JSON.parse(read("catalog-source.json"));
-    assert.strictEqual(cat.release, "29.7");
+    assert.strictEqual(cat.release, "29.8");
     assert.strictEqual(cat.pricing_usd.free_group_cap, 200);
     assert.strictEqual(cat.pricing_usd.study_pass_one_time, 29);
     assert.strictEqual(cat.pricing_usd.pro_annual, 149);

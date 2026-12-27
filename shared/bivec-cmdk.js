@@ -1,6 +1,7 @@
 /**
- * BIVEC Open Lab — Universal Instant Symptom Search (Cmd+K / Ctrl+K, 0 ms)
- * Pattern: pacocoursey/cmdk + vercel-labs/web-interface-guidelines
+ * BIVEC Open Lab — Universal Instant Semantic & Fuzzy Search (Cmd+K / Ctrl+K, 0 ms, $0)
+ * Hybrid Local Engine: Multilingual Stopword Stripping + Stemming + Damerau-Levenshtein Typo Tolerance
+ * + Natural-Language Intent Routing + Zero Dead Ends (1-click Suggest Tool).
  * Zero external dependencies, zero OS emojis, 1.75px monochrome SVGs, 5 languages (es/en/pt/fr/de).
  */
 (function (global) {
@@ -13,50 +14,107 @@
   const UI = {
     es: {
       btn: "Buscar",
-      aria: "Buscar herramienta, test o síntoma (Ctrl+K)",
-      ph: "Busca por problema: alfa negativo, google forms, iramuteq error, nom-035, tabla 1...",
-      empty: "Sin coincidencias exactas. Prueba: alfa, forms, aiken, normal, nom-035, tabla 1 o big five.",
+      aria: "Buscar herramienta, test o pregunta (Ctrl+K)",
+      ph: "Escribe tu problema o duda: como sacar alfa, comparar 2 grupos, google forms, iramuteq...",
+      noExact: "No hallé coincidencia exacta. Aquí tienes las más usadas o pídela en 1 clic:",
+      suggestBtn: "Sugerir esta herramienta",
+      intentBadge: "Sugerido",
       hintNav: "↑↓ navegar · Enter abrir · Esc cerrar",
-      chips: ["alfa negativo", "google forms", "iramuteq error", "aiken jueces", "t o mann whitney", "nom-035"],
+      chips: ["alfa negativo", "google forms", "iramuteq error", "comparar 2 grupos", "tamaño de muestra", "nom-035"],
       groups: { studio: "BIVEC Studio", calc: "Calculadoras APA 7", test: "Tests y SST", page: "Accesos" }
     },
     en: {
       btn: "Search",
-      aria: "Search tool, test or symptom (Ctrl+K)",
-      ph: "Search by task: negative alpha, google forms, iramuteq, table 1, roc, kaplan-meier...",
-      empty: "No exact match. Try: cleaner, table 1, bioplot, roc, kaplan-meier, iramuteq, or ml.",
+      aria: "Search tool, test or question (Ctrl+K)",
+      ph: "Describe what you need: compare 2 groups, negative alpha, google forms, table 1, roc...",
+      noExact: "No exact match found. Try these popular tools or request it in 1 click:",
+      suggestBtn: "Request this tool",
+      intentBadge: "Suggested",
       hintNav: "↑↓ navigate · Enter open · Esc close",
-      chips: ["google forms", "table 1", "iramuteq", "roc curve", "kaplan-meier", "bioplot"],
+      chips: ["google forms", "table 1", "compare 2 groups", "iramuteq", "roc curve", "kaplan-meier"],
       groups: { studio: "BIVEC Studio", calc: "Calculators & Tools", test: "Psychometric Tests", page: "Quick Links" }
     },
     pt: {
       btn: "Buscar",
-      aria: "Buscar ferramenta ou teste (Ctrl+K)",
-      ph: "Busque por problema: google forms, iramuteq erro, tabela 1, roc, kaplan-meier...",
-      empty: "Sem correspondência exata. Tente: forms, iramuteq, tabela 1, bioplot, roc ou ml.",
+      aria: "Buscar ferramenta ou dúvida (Ctrl+K)",
+      ph: "Descreva seu problema: comparar 2 grupos, google forms, iramuteq erro, tabela 1...",
+      noExact: "Sem correspondência exata. Veja as mais usadas ou sugira em 1 clique:",
+      suggestBtn: "Sugerir ferramenta",
+      intentBadge: "Sugerido",
       hintNav: "↑↓ navegar · Enter abrir · Esc fechar",
       chips: ["google forms", "iramuteq erro", "tabela 1", "bioplot", "curva roc", "kaplan-meier"],
       groups: { studio: "BIVEC Studio", calc: "Ferramentas", test: "Testes", page: "Acesso" }
     },
     fr: {
       btn: "Rechercher",
-      aria: "Rechercher un outil (Ctrl+K)",
-      ph: "Rechercher : erreur iramuteq, tableau 1, courbe roc, kaplan-meier, bland-altman...",
-      empty: "Aucun résultat exact. Essayez : iramuteq, tableau 1, bioplot, roc, kaplan-meier ou ml.",
+      aria: "Rechercher un outil ou une question (Ctrl+K)",
+      ph: "Décrivez votre besoin : erreur iramuteq, tableau 1, courbe roc, kaplan-meier...",
+      noExact: "Aucun résultat exact. Essayez ces outils ou suggérez-le en 1 clic :",
+      suggestBtn: "Suggérer cet outil",
+      intentBadge: "Suggéré",
       hintNav: "↑↓ naviguer · Entrée ouvrir · Échap fermer",
       chips: ["iramuteq", "tableau 1", "bioplot", "courbe roc", "kaplan-meier", "bland-altman"],
       groups: { studio: "BIVEC Studio", calc: "Outils", test: "Tests", page: "Accès" }
     },
     de: {
       btn: "Suchen",
-      aria: "Tool suchen (Ctrl+K)",
-      ph: "Suchen: Tabelle 1, ROC-Kurve, Kaplan-Meier, Bland-Altman, BioPlot, ML...",
-      empty: "Keine genaue Übereinstimmung. Versuchen Sie: Tabelle 1, BioPlot, ROC, Kaplan-Meier oder ML.",
+      aria: "Tool oder Frage suchen (Ctrl+K)",
+      ph: "Beschreiben Sie Ihr Ziel: Tabelle 1, ROC-Kurve, Kaplan-Meier, BioPlot, ML...",
+      noExact: "Keine genaue Übereinstimmung. Beliebte Tools oder mit 1 Klick vorschlagen:",
+      suggestBtn: "Tool vorschlagen",
+      intentBadge: "Empfohlen",
       hintNav: "↑↓ navigieren · Enter öffnen · Esc schließen",
       chips: ["tabelle 1", "bioplot", "roc", "kaplan-meier", "bland-altman", "ml"],
       groups: { studio: "BIVEC Studio", calc: "Tools", test: "Tests", page: "Schnellzugriff" }
     }
   };
+
+  // Multilingual stopwords so natural-language sentences ("como saco el alfa de mi tesis") match cleanly
+  const STOPWORDS = new Set([
+    "a","al","algo","algun","alguna","ante","asi","bajo","bien","cada","como","con","contra","cual","cuales","cuando","cuanto","cuantos","cuantas",
+    "de","del","desde","donde","el","ella","ellos","en","entre","era","es","esa","ese","eso","esta","estan","este","esto","fue","ha","hace","hacer",
+    "hacia","hay","la","las","le","les","lo","los","mas","me","mi","mis","mucho","muy","nada","necesito","ni","no","nos","o","para","pero","poco",
+    "por","porque","puede","puedo","que","quien","quiero","saber","saco","sacar","se","sea","ser","si","sin","sobre","solo","son","su","sus","tal",
+    "tambien","tengo","tiene","todo","tu","tus","un","una","uno","unos","unas","usar","uso","ver","y","ya","yo","calcular","calculo","herramienta",
+    "how","to","do","i","my","the","is","are","for","of","in","on","with","can","want","need","get","find","use","what","which","should","from","an","and","or","by",
+    "com","como","da","das","do","dos","e","em","eu","fazer","meu","minha","na","nas","no","nos","o","os","ou","para","por","qual","quero","se","sem","um","uma",
+    "au","aux","avec","ce","ces","comment","dans","de","des","du","en","est","et","faire","je","la","le","les","mon","ma","mes","ou","par","pour","que","quel","sur","un","une",
+    "aber","als","am","an","auf","aus","bei","das","dem","den","der","des","die","ein","eine","fur","ich","im","in","ist","mit","oder","und","von","wie","zu","zum","zur"
+  ]);
+
+  // Everyday human intent patterns (no statistical jargon required!)
+  const INTENTS = [
+    { re: /\b(confiab|consistenc|sirve.*encuesta|fiabil|cronba|cronba[ck]|alf[ae]|omega|invers|negativ|voltear)\b/, boost: { alfa: 26, cleaner: 12, kr20: 8 } },
+    { re: /\b(google\s*forms|forms|palabras?\s*(a|en)\s*numer|texto\s*(a|en)\s*numer|limpi|azar|bot|bots|casilla|checkbox|seleccion\s*mult|duplicad|depur)\b/, boost: { cleaner: 30, alfa: 8 } },
+    { re: /\b(comparar?\s*(2|dos|two|dois)\s*grup|diferencia.*grup|antes\s*y\s*desp|pre\s*y\s*post|pretest|postest|que\s*prueba\s*(uso|usar|elegir)|which\s*test|paramet|no\s*paramet)\b/, boost: { hyp: 28, tstudent: 16, mann: 16, wilcoxon: 15, bioplot: 12, normalidad: 12 } },
+    { re: /\b(comparar?\s*(3|tres|varios|multiple|mas\s*de\s*dos)\s*grup|anova|kruskal|tukey|dunn)\b/, boost: { anova: 26, kw: 26, hyp: 18, bioplot: 12 } },
+    { re: /\b(relacion|asocia|correlac|dos\s*variable|2\s*variable|lineal|predecir\s*una|pendiente|scatter)\b/, boost: { correlacion: 26, regresion: 20, chi2: 14, desccorr: 12 } },
+    { re: /\b(cruce|tabla\s*cruz|categoric|proporcion|frecuenc|contingenc|chi|fisher)\b/, boost: { chi2: 28, hyp: 14 } },
+    { re: /\b(cuantas?\s*personas|cuantos?\s*encuest|muestra|muestral|tamano|sample\s*size|g\s*power|potencia)\b/, boost: { muestra: 28, gpower: 24 } },
+    { re: /\b(entrevista|abierta|cualitativ|discurs|texto|palabras?\s*frecuent|nube|iramute[qk]|reinert|erreur|none1|flacso)\b/, boost: { iramuteq: 32 } },
+    { re: /\b(jueces|expertos?|validez\s*de\s*contenido|aiken|lawshe|carta\s*jueces|validar\s*(mi|el|un)?\s*(instrument|cuestion|encuesta))\b/, boost: { aiken: 26, "juicio-word": 24, lawshe: 18, kappa: 14 } },
+    { re: /\b(grafic|figura|plot|cajas|violin|boxplot|prism|graphpad|600\s*dpi|revista|articulo|paper)\b/, boost: { bioplot: 28, table1: 16, roc: 12, km: 12 } },
+    { re: /\b(spss|\.sav|sav|tabla\s*1|table\s*1|tabela\s*1|tableau\s*1|tabelle\s*1|descriptiv|consort)\b/, boost: { table1: 28, cleaner: 14, desccorr: 12 } },
+    { re: /\b(superviv|survival|kaplan|meier|tiempo\s*al\s*evento|log\s*rank|hazard)\b/, boost: { km: 32 } },
+    { re: /\b(diagnost|sensibilidad|especificidad|punto\s*de\s*corte|curva\s*roc|auc|delong|youden)\b/, boost: { roc: 32 } },
+    { re: /\b(acuerdo|concordancia|dos\s*metodos|bland|altman|kappa|evaluador)\b/, boost: { ba: 26, kappa: 24 } },
+    { re: /\b(inteligencia\s*artificial|\bia\b|\bai\b|machine\s*learning|\bml\b|red\s*neuronal|neural|cluster|prediccion|automl|onnx)\b/, boost: { ml: 32 } },
+    { re: /\b(depres|tristez|ansiedad|nervios|panico|suicid|phq|gad|clinico|terapia|paciente)\b/, boost: { phqgad: 30, rci: 16 } },
+    { re: /\b(autoestima|rosenberg|rosemberg|rses|valoracion\s*personal)\b/, boost: { rosenberg: 32 } },
+    { re: /\b(personalidad|big\s*five|big\s*faiv|ocean|rasgos|extroversion|neuroticismo|ipip)\b/, boost: { bigfive: 32 } },
+    { re: /\b(vocacion|carrera|estudiar|orientacion|holland|chaside|riasec|colegio|bachiller)\b/, boost: { holland: 32 } },
+    { re: /\b(burnout|burnot|quemado|desgaste|agotamiento|estres\s*laboral|riesgo\s*psicosocial|acoso\s*laboral|empresa|trabajador|sst)\b/, boost: { burnout: 22, nom035: 20, mdt58: 20, "sst-co": 14, "sst-pe": 14, "sst-cl": 12, "sst-es": 12 } },
+    { re: /\b(mexico|mexic|nom\s*0?35|stps|guia\s*(1|2|3|i|ii|iii))\b/, boost: { nom035: 34 } },
+    { re: /\b(ecuador|mdt\s*58|sut|sisat|pedval|acess|spdp)\b/, boost: { mdt58: 34 } },
+    { re: /\b(colombia|2764|pve|bateria\s*psicosocial)\b/, boost: { "sst-co": 34 } },
+    { re: /\b(peru|29783|iperc|csst)\b/, boost: { "sst-pe": 34 } },
+    { re: /\b(chile|ceal|suseso)\b/, boost: { "sst-cl": 34 } },
+    { re: /\b(espana|fpsico|f\s*psico|insst)\b/, boost: { "sst-es": 34 } },
+    { re: /\b(consentimiento|etica|ceish|irb|permiso\s*participantes|carta\s*consentimiento)\b/, boost: { consent: 32 } },
+    { re: /\b(baremo|percentil|puntuacion\s*t|puntuacion\s*z|normas\s*locales)\b/, boost: { baremos: 32 } },
+    { re: /\b(factorial|kmo|bartlett|afe|afc|sem|ave|fornell)\b/, boost: { kmo: 26, ave: 24 } },
+    { re: /\b(precio|costo|plan|planes|pagar|proforma|cotizacion|factura|cuanto\s*cuesta|gratis)\b/, boost: { "hub-planes": 34 } }
+  ];
 
   function detectLang() {
     if (typeof location === "undefined") return "es";
@@ -79,6 +137,34 @@
       .trim();
   }
 
+  // Fast bounded Damerau-Levenshtein distance for typo tolerance (0 ms on <= 50 items)
+  function editDist(a, b, maxD) {
+    const la = a.length, lb = b.length;
+    if (Math.abs(la - lb) > maxD) return maxD + 1;
+    if (a === b) return 0;
+    const prev = new Int16Array(lb + 1);
+    const curr = new Int16Array(lb + 1);
+    const pprev = new Int16Array(lb + 1);
+    for (let j = 0; j <= lb; j++) prev[j] = j;
+    for (let i = 1; i <= la; i++) {
+      curr[0] = i;
+      let rowMin = i;
+      const ca = a.charCodeAt(i - 1);
+      for (let j = 1; j <= lb; j++) {
+        const cost = ca === b.charCodeAt(j - 1) ? 0 : 1;
+        let v = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+        if (i > 1 && j > 1 && ca === b.charCodeAt(j - 2) && a.charCodeAt(i - 2) === b.charCodeAt(j - 1)) {
+          v = Math.min(v, pprev[j - 2] + 1);
+        }
+        curr[j] = v;
+        if (v < rowMin) rowMin = v;
+      }
+      if (rowMin > maxD) return maxD + 1;
+      for (let j = 0; j <= lb; j++) { pprev[j] = prev[j]; prev[j] = curr[j]; }
+    }
+    return prev[lb];
+  }
+
   function buildCatalog(lang) {
     const studioUrls = {
       table1: { es: "/herramientas/tabla-1-clinica/", en: "/en/tools/table-1-generator/", pt: "/pt/ferramentas/tabela-1-clinica/", fr: "/fr/outils/generateur-tableau-1/", de: "/de/tools/tabelle-1-generator/" },
@@ -94,15 +180,14 @@
     const u = (key) => (studioUrls[key] && (studioUrls[key][lang] || studioUrls[key].es)) || "/";
 
     const items = [
-      // BIVEC Studio (7 modules + Hub)
       { id: "cleaner", group: "calc", url: u("cleaner"),
         title: lang === "en" ? "Survey Data Cleaner (Google Forms & Likert to 1–5)" : lang === "pt" ? "Limpador de Questionários (Google Forms e Likert 1–5)" : "Limpiar encuestas Excel (Google Forms texto a 1–5 y azar)",
         sub: lang === "en" ? "Text-to-number Likert, multi-select 0/1 split, bots & careless flags" : lang === "pt" ? "Converte texto Likert em 1–5, separa caixas 0/1 e detecta respostas ao acaso" : "Convierte texto Likert a números, separa casillas 0/1 y detecta respuestas al azar",
-        kw: "google forms texto a numeros casillas seleccion multiple 0 1 limpiar encuestas excel spss bots azar longstring irv careless" },
+        kw: "google forms texto a numeros casillas seleccion multiple 0 1 limpiar encuestas excel spss bots azar longstring irv careless palabras" },
       { id: "alfa", group: "calc", url: "/herramientas/alfa-cronbach-omega/",
         title: "Alfa de Cronbach (α) y Omega de McDonald (ω)",
         sub: "Detecta ítems inversos negativos en 1 clic + tabla Word APA 7",
-        kw: "alfa negativo cronbach negativo omega mcdonald fiabilidad consistencia interna item inverso voltear recodificar r item total" },
+        kw: "alfa negativo cronbach negativo omega mcdonald fiabilidad confiabilidad consistencia interna item inverso voltear recodificar r item total encuesta" },
       { id: "iramuteq", group: "studio", url: u("iramuteq"),
         title: lang === "en" ? "IRaMuTeQ Web (Reinert Method · Open Text & Interviews)" : lang === "pt" ? "IRaMuTeQ Online (Reinert · Entrevistas e Respostas Abertas)" : lang === "fr" ? "IRaMuTeQ en ligne (Méthode Reinert · Corpus & Entretiens)" : "IRaMuTeQ Web (Método Reinert · Entrevistas y texto abierto)",
         sub: lang === "en" ? "No R install, auto UTF-8/semicolon cleanup, dendrogram & AFC 2D" : lang === "pt" ? "Sem erro R None1, UTF-8 automático, dendrograma, AFC e similitude" : lang === "fr" ? "Sans erreur R None1, UTF-8 auto, dendrogramme, AFC et similitude" : "Sin instalar R ni Erreur R None1, UTF-8 automático, dendrograma, red y AFC 2D",
@@ -114,7 +199,7 @@
       { id: "bioplot", group: "studio", url: u("bioplot"),
         title: lang === "en" ? "BioPlot 600 DPI (Boxplot, Violin & Raincloud Charts)" : "BioPlot 600 DPI (Cajas, Violín y Lluvia de Puntos)",
         sub: lang === "en" ? "GraphPad Prism alternative with auto-test advisor & 600 DPI PNG/SVG" : "Alternativa a GraphPad Prism con asesor estadístico y PNG/SVG 600 DPI",
-        kw: "bioplot graphpad prism graficos cientificos 600 dpi boxplot violin raincloud barras brackets p valor" },
+        kw: "bioplot graphpad prism graficos cientificos 600 dpi boxplot violin raincloud barras brackets p valor figura" },
       { id: "roc", group: "studio", url: u("roc"),
         title: lang === "en" ? "ROC Curve + Exact DeLong & Youden Cutoff" : lang === "pt" ? "Curva ROC + DeLong Exato e Corte de Youden" : lang === "fr" ? "Courbe ROC + Test de DeLong et Youden" : lang === "de" ? "ROC-Kurve + Exakter DeLong-Test" : "Curva ROC + Test exacto de DeLong y Youden",
         sub: "AUC, sensibilidad, especificidad y comparación de marcadores",
@@ -130,17 +215,15 @@
       { id: "ml", group: "studio", url: u("ml"),
         title: lang === "en" ? "ML & Neural Networks Studio (AutoML · ONNX · 0 Bytes Uploaded)" : "Machine Learning y Redes Neuronales (AutoML · ONNX · Local)",
         sub: "Clasificación, regresión, clustering, PCA, autoencoder y Python MIT",
-        kw: "machine learning redes neuronales ml automl mlp clasificacion regresion clustering kmeans autoencoder onnx python" },
-
-      // Core Psychometric & APA 7 Calculators
+        kw: "machine learning redes neuronales ml automl mlp clasificacion regresion clustering kmeans autoencoder onnx python ia ai" },
       { id: "hyp", group: "calc", url: "/herramientas/contraste-hipotesis-apa7/",
         title: "Contraste de Hipótesis (Asesor 1-clic: t, Mann-Whitney, Wilcoxon, ANOVA, Chi²)",
         sub: "Evalúa normalidad y varianzas para elegir paramétrica o no paramétrica",
-        kw: "t o mann whitney que prueba usar parametrica no parametrica contraste hipotesis asesor wilcoxon kruskal anova chi2 fisher" },
+        kw: "t o mann whitney que prueba usar parametrica no parametrica contraste hipotesis asesor wilcoxon kruskal anova chi2 fisher comparar grupos" },
       { id: "aiken", group: "calc", url: "/herramientas/v-de-aiken/",
         title: "V de Aiken (Validez de contenido por juicio de expertos)",
         sub: "IC 95 % (Penfield & Giacobbi) y tabla Word APA 7",
-        kw: "v de aiken jueces expertos validez de contenido instrumento tesis" },
+        kw: "v de aiken jueces expertos validez de contenido instrumento tesis cuestionario" },
       { id: "juicio-word", group: "calc", url: "/herramientas/formato-juicio-expertos-word/",
         title: "Formato de Juicio de Expertos en Word (.docx)",
         sub: "Carta de invitación, matriz de validación y constancia editable",
@@ -148,15 +231,15 @@
       { id: "normalidad", group: "calc", url: "/herramientas/prueba-normalidad-shapiro-wilk/",
         title: "Prueba de Normalidad (Shapiro-Wilk y Kolmogorov-Smirnov)",
         sub: "Decide automáticamente entre prueba paramétrica o no paramétrica",
-        kw: "normalidad shapiro wilk kolmogorov smirnov ks lilliefors parametrica no parametrica" },
+        kw: "normalidad shapiro wilk kolmogorov smirnov ks lilliefors parametrica no parametrica distribucion normal" },
       { id: "correlacion", group: "calc", url: "/herramientas/correlacion-spearman-apa7/",
         title: "Correlación de Spearman (rho) y Pearson (r) APA 7",
         sub: "Matriz, p-valores, interpretación y tabla Word APA 7",
-        kw: "correlacion spearman pearson rho r matriz apa 7 tesis" },
+        kw: "correlacion spearman pearson rho r matriz apa 7 tesis relacion variables" },
       { id: "muestra", group: "calc", url: "/herramientas/tamano-muestral-tesis/",
         title: "Calculadora de Tamaño Muestral (Población finita e infinita)",
         sub: "Fórmula detallada paso a paso + párrafo metodológico APA 7",
-        kw: "tamano muestral muestra poblacion finita infinita margen error confianza formula" },
+        kw: "tamano muestral muestra poblacion finita infinita margen error confianza formula cuantas personas encuestar" },
       { id: "gpower", group: "calc", url: "/herramientas/potencia-estadistica-gpower/",
         title: "Potencia Estadística (Alternativa G*Power web)",
         sub: "Calcula N necesario para t, ANOVA, correlación y Chi²",
@@ -168,19 +251,19 @@
       { id: "tstudent", group: "calc", url: "/herramientas/t-de-student-apa7/",
         title: "Prueba t de Student (Independientes y Pareadas · Welch)",
         sub: "d de Cohen, IC 95 % y tabla Word APA 7",
-        kw: "t de student welch dos grupos independientes pareadas medias" },
+        kw: "t de student welch dos grupos independientes pareadas medias comparar" },
       { id: "mann", group: "calc", url: "/herramientas/u-de-mann-whitney-apa7/",
         title: "U de Mann-Whitney (Exacta · r biserial)",
         sub: "Comparación no paramétrica de 2 grupos independientes",
-        kw: "u de mann whitney no parametrica dos grupos medianas" },
+        kw: "u de mann whitney no parametrica dos grupos medianas comparar" },
       { id: "wilcoxon", group: "calc", url: "/herramientas/prueba-wilcoxon-apa7/",
         title: "Prueba de Wilcoxon (Pre-test vs Post-test)",
         sub: "Muestras relacionadas no paramétricas + tabla APA 7",
-        kw: "wilcoxon pre post relacionadas pareadas no parametrica" },
+        kw: "wilcoxon pre post relacionadas pareadas no parametrica antes despues" },
       { id: "anova", group: "calc", url: "/herramientas/anova-un-factor-apa7/",
         title: "ANOVA de un Factor + Post-hoc Tukey",
         sub: "Eta cuadrado (η²), Welch y tabla APA 7 en Word",
-        kw: "anova un factor f tukey tres grupos mas varianza" },
+        kw: "anova un factor f tukey tres grupos mas varianza comparar" },
       { id: "kw", group: "calc", url: "/herramientas/kruskal-wallis-apa7/",
         title: "Prueba de Kruskal-Wallis + Post-hoc Dunn",
         sub: "Alternativa no paramétrica al ANOVA para 3+ grupos",
@@ -188,7 +271,7 @@
       { id: "chi2", group: "calc", url: "/herramientas/chi-cuadrado-apa7/",
         title: "Chi-Cuadrado (χ²) y Test Exacto de Fisher",
         sub: "V de Cramér, frecuencias esperadas y tabla cruzada APA 7",
-        kw: "chi cuadrado fisher tablas cruzadas contingencia categoricas v cramer" },
+        kw: "chi cuadrado fisher tablas cruzadas contingencia categoricas v cramer asociacion" },
       { id: "regresion", group: "calc", url: "/herramientas/regresion-lineal-simple-apa7/",
         title: "Regresión Lineal Simple (R², β, IC 95 %)",
         sub: "Ecuación predictiva, residuos y tabla APA 7",
@@ -229,8 +312,6 @@
         title: "Tabla de Descriptivos + Correlaciones APA 7",
         sub: "Media, DE y matriz de correlaciones combinada lista para Word",
         kw: "tabla descriptivos correlaciones media desviacion matriz apa 7" },
-
-      // Psychometric Tests & SST Regulatory Suites
       { id: "bigfive", group: "test", url: "/big-five/",
         title: "Test Big Five (Personalidad · 120 ítems · 30 facetas)",
         sub: "IPIP-NEO-120 en español · individual o enlace grupal gratis hasta 200",
@@ -238,15 +319,15 @@
       { id: "phqgad", group: "test", url: "/phq-gad/",
         title: "Depresión y Ansiedad (PHQ-9 + GAD-7)",
         sub: "Tamizaje clínico 16 preguntas · alerta ítem 9 (22 países) y baremos",
-        kw: "phq 9 gad 7 depresion ansiedad tamizaje clinico item 9 test" },
+        kw: "phq 9 gad 7 depresion ansiedad tamizaje clinico item 9 test tristeza" },
       { id: "holland", group: "test", url: "/orientacion-vocacional/",
         title: "Orientación Vocacional (Holland RIASEC · 30 ítems)",
         sub: "O*NET Mini-IP · carreras y salarios hispanos · alternativa CHASIDE",
-        kw: "orientacion vocacional holland riasec chaside carreras colegio test" },
+        kw: "orientacion vocacional holland riasec chaside carreras colegio test estudiar" },
       { id: "burnout", group: "test", url: "/burnout-laboral/",
         title: "Burnout Laboral (CBI-19 · Copenhagen Burnout Inventory)",
         sub: "Desgaste personal, laboral y con clientes · meta-análisis REGEMA",
-        kw: "burnout desgaste laboral cbi 19 copenhagen estres trabajo" },
+        kw: "burnout desgaste laboral cbi 19 copenhagen estres trabajo agotamiento" },
       { id: "rosenberg", group: "test", url: "/escala-rosenberg/",
         title: "Escala de Autoestima de Rosenberg (RSES-10)",
         sub: "10 ítems con recodificación inversa automática, baremos y SPSS",
@@ -275,41 +356,96 @@
         title: "SST España (F-PSICO 4.1 INSST)",
         sub: "Evaluación de factores psicosociales y plan preventivo",
         kw: "espana fpsico f psico 4.1 insst riesgo psicosocial sst" },
-
-      // Quick hubs
       { id: "hub-studio", group: "page", url: u("studioHub"), title: "BIVEC Studio (Los 7 módulos bioestadísticos y ML)", sub: "Todo 100 % local en tu navegador · SPSS .sav · 600 DPI", kw: "studio hub inicio todos modulos" },
       { id: "hub-tools", group: "page", url: "/herramientas/", title: "Catálogo completo: 27 Calculadoras APA 7 gratis", sub: "Fiabilidad, validez, pruebas de hipótesis y plantillas Word", kw: "calculadoras herramientas catalogo lista todas" },
       { id: "hub-planes", group: "page", url: "/instituciones/#planes", title: "Planes, Precios y Proforma PDF ($0 / $29 / $149)", sub: "Gratis hasta 200 personas · Pase de Estudio · Pro Anual", kw: "planes precios costo pagar proforma factura instituciones" }
     ];
 
-    return items.map((it) => Object.assign({}, it, {
-      _search: norm(`${it.title} ${it.sub} ${it.kw}`)
-    }));
+    return items.map((it) => {
+      const titleN = norm(it.title);
+      const kwN = norm(it.kw);
+      const searchStr = norm(`${it.title} ${it.sub} ${it.kw}`);
+      const tokens = Array.from(new Set(searchStr.split(" ").filter((w) => w.length >= 2)));
+      return Object.assign({}, it, { _titleN: titleN, _kwN: kwN, _search: searchStr, _tokens: tokens });
+    });
   }
 
   function searchItems(catalog, query) {
     const q = norm(query);
     if (!q) return catalog.slice(0, 8);
-    const terms = q.split(" ").filter(Boolean);
+
+    const rawTerms = q.split(" ").filter(Boolean);
+    const meaningful = rawTerms.filter((w) => w.length >= 2 && !STOPWORDS.has(w));
+    const terms = meaningful.length ? meaningful : rawTerms;
+
+    // 1. Evaluate natural-language intent rules
+    const intentBoosts = Object.create(null);
+    for (let r = 0; r < INTENTS.length; r++) {
+      if (INTENTS[r].re.test(q)) {
+        const b = INTENTS[r].boost;
+        for (const id in b) intentBoosts[id] = (intentBoosts[id] || 0) + b[id];
+      }
+    }
+
+    // 2. Score every item via exact + substring + prefix + Damerau-Levenshtein fuzzy + intent boost
     const scored = [];
     for (let i = 0; i < catalog.length; i++) {
       const it = catalog[i];
-      const titleN = norm(it.title);
-      const kwN = norm(it.kw);
-      let score = 0;
-      let matched = 0;
+      let score = intentBoosts[it.id] || 0;
+      const hasIntent = score > 0;
+      let tokenHits = 0;
+
+      if (it._titleN.includes(q)) score += 28;
+      else if (it._kwN.includes(q)) score += 20;
+
       for (let j = 0; j < terms.length; j++) {
         const term = terms[j];
-        if (titleN.includes(term)) { score += 12; matched++; }
-        else if (kwN.includes(term)) { score += 8; matched++; }
-        else if (it._search.includes(term)) { score += 4; matched++; }
+        if (it._titleN.includes(term)) {
+          score += 14;
+          tokenHits++;
+          continue;
+        }
+        if (it._kwN.includes(term)) {
+          score += 10;
+          tokenHits++;
+          continue;
+        }
+        if (it._search.includes(term)) {
+          score += 6;
+          tokenHits++;
+          continue;
+        }
+        // Fuzzy typo tolerance on words >= 4 chars
+        if (term.length >= 4) {
+          const maxD = term.length >= 7 ? 2 : 1;
+          let bestD = maxD + 1;
+          for (let k = 0; k < it._tokens.length; k++) {
+            const tok = it._tokens[k];
+            if (tok.length < 3) continue;
+            // Prefix stem match (e.g. "correlac" vs "correlacion")
+            if (term.length >= 5 && (tok.startsWith(term.slice(0, 5)) || term.startsWith(tok.slice(0, 5)))) {
+              bestD = Math.min(bestD, 1);
+              break;
+            }
+            const d = editDist(term, tok, maxD);
+            if (d < bestD) { bestD = d; if (d === 1) break; }
+          }
+          if (bestD <= maxD) {
+            score += bestD === 1 ? 8 : 5;
+            tokenHits++;
+          }
+        }
       }
-      if (matched === terms.length) {
-        if (titleN.startsWith(q)) score += 15;
-        else if (kwN.includes(q)) score += 10;
-        scored.push({ item: it, score });
+
+      if (tokenHits > 0 && terms.length > 1) {
+        score += Math.round((tokenHits / terms.length) * 14);
+      }
+
+      if (score >= 6) {
+        scored.push({ item: Object.assign({}, it, { _intent: hasIntent && tokenHits < terms.length }), score });
       }
     }
+
     scored.sort((a, b) => b.score - a.score);
     return scored.slice(0, 10).map((s) => s.item);
   }
@@ -322,21 +458,32 @@
     const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || "");
     const kbdLabel = isMac ? "⌘K" : "Ctrl K";
 
-    // 1. Inject header trigger button inside .bvc-actions
-    const actions = document.querySelector(".bvc-actions");
-    if (actions && !document.getElementById("bvcCmdkTrigger")) {
-      const btn = document.createElement("button");
-      btn.id = "bvcCmdkTrigger";
-      btn.type = "button";
-      btn.className = "bvc-cmdk-trigger";
+    // 1. Bind to existing static HTML button (0 ms CLS!) or inject fallback if missing
+    let btn = document.getElementById("bvcCmdkTrigger");
+    if (btn) {
       btn.setAttribute("aria-label", t.aria);
       btn.setAttribute("title", t.aria);
-      btn.innerHTML = `${SEARCH_SVG}<kbd class="bvc-cmdk-kbd">${kbdLabel}</kbd>`;
-      btn.addEventListener("click", open);
-      actions.insertBefore(btn, actions.firstChild);
+      const kbdEl = btn.querySelector(".bvc-cmdk-kbd");
+      if (kbdEl) kbdEl.textContent = kbdLabel;
+    } else {
+      const actions = document.querySelector(".bvc-actions");
+      if (actions) {
+        btn = document.createElement("button");
+        btn.id = "bvcCmdkTrigger";
+        btn.type = "button";
+        btn.className = "bvc-cmdk-trigger";
+        btn.setAttribute("aria-label", t.aria);
+        btn.setAttribute("title", t.aria);
+        btn.innerHTML = `${SEARCH_SVG}<kbd class="bvc-cmdk-kbd">${kbdLabel}</kbd>`;
+        actions.insertBefore(btn, actions.firstChild);
+      }
+    }
+    if (btn && !btn.__bvcCmdkBound) {
+      btn.__bvcCmdkBound = true;
+      btn.addEventListener("click", () => open());
     }
 
-    // 2. Build modal DOM (hidden until opened, 0ms instant show)
+    // 2. Build modal DOM (hidden until opened, 0 ms instant show)
     const modal = document.createElement("div");
     modal.id = "bvcCmdkModal";
     modal.className = "bvc-cmdk-bg";
@@ -373,24 +520,43 @@
       return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
-    function renderList() {
-      const q = input.value || "";
-      currentHits = searchItems(catalog, q);
-      activeIdx = Math.min(activeIdx, Math.max(0, currentHits.length - 1));
-      if (!currentHits.length) {
-        listEl.innerHTML = `<div class="bvc-cmdk-empty">${esc(t.empty)}</div>`;
-        return;
-      }
-      listEl.innerHTML = currentHits.map((it, idx) => {
+    function renderRows(rows) {
+      return rows.map((it, idx) => {
         const grp = (t.groups && t.groups[it.group]) || it.group;
+        const intentHtml = it._intent ? `<span class="bvc-cmdk-intent-tag">${esc(t.intentBadge)}</span>` : "";
         return `<a class="bvc-cmdk-row${idx === activeIdx ? " is-active" : ""}" href="${esc(it.url)}" role="option" aria-selected="${idx === activeIdx ? "true" : "false"}" data-idx="${idx}">
           <div class="bvc-cmdk-row-main">
-            <div class="bvc-cmdk-row-top"><strong>${esc(it.title)}</strong><span class="bvc-cmdk-tag">${esc(grp)}</span></div>
+            <div class="bvc-cmdk-row-top"><strong>${esc(it.title)}</strong><span class="bvc-cmdk-tag">${esc(grp)}</span>${intentHtml}</div>
             <span class="bvc-cmdk-sub">${esc(it.sub)}</span>
           </div>
           <span class="bvc-cmdk-go">${ENTER_SVG}</span>
         </a>`;
       }).join("");
+    }
+
+    function renderList() {
+      const q = (input.value || "").trim();
+      const hits = searchItems(catalog, q);
+      if (!hits.length) {
+        currentHits = catalog.slice(0, 4);
+        activeIdx = 0;
+        listEl.innerHTML = `<div class="bvc-cmdk-empty"><span>${esc(t.noExact)}</span><button type="button" id="bvcCmdkSuggestBtn" class="bvc-cmdk-suggest-btn">${esc(t.suggestBtn)}</button></div>` + renderRows(currentHits);
+        const sBtn = listEl.querySelector("#bvcCmdkSuggestBtn");
+        if (sBtn) {
+          sBtn.addEventListener("click", () => {
+            close();
+            if (global.BivecOps && typeof global.BivecOps.openFeedback === "function") {
+              global.BivecOps.openFeedback();
+              const ta = document.getElementById("bvcOpsTa");
+              if (ta) { ta.value = q ? `Busqué "${q}" y me gustaría encontrar esta herramienta en BIVEC.` : ""; ta.focus(); }
+            }
+          });
+        }
+        return;
+      }
+      currentHits = hits;
+      activeIdx = Math.min(activeIdx, Math.max(0, currentHits.length - 1));
+      listEl.innerHTML = renderRows(currentHits);
     }
 
     function open(initialQuery) {
@@ -472,16 +638,21 @@
     });
 
     global.BivecCmdk = {
-      version: "29.6.0",
+      version: "29.8.0",
       open,
       close,
       search: (q) => searchItems(catalog, q),
       catalog
     };
+
+    if (global.__bvcCmdkPendingOpen) {
+      global.__bvcCmdkPendingOpen = false;
+      open();
+    }
   }
 
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { buildCatalog, searchItems, norm };
+    module.exports = { buildCatalog, searchItems, norm, editDist };
   }
 
   if (typeof document !== "undefined") {

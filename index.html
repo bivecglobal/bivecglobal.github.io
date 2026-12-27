@@ -222,17 +222,16 @@
     .bvc-nav-item { position: relative; display: inline-flex; align-items: center; }
     .bvc-nav-link, .bvc-nav-trigger { appearance: none; border: none; background: transparent; font: inherit; font-size: 0.875rem; font-weight: 500; color: var(--muted); padding: 0.44rem 0.72rem; border-radius: 8px; display: inline-flex; align-items: center; gap: 0.3rem; cursor: pointer; white-space: nowrap; }
     .bvc-dd { position: absolute; opacity: 0; visibility: hidden; pointer-events: none; }
-    .bvc-actions { display: inline-flex; align-items: center; gap: 0.55rem; flex-shrink: 0; }
-    .bvc-acct-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; height: 36px; padding: 0 0.92rem; border-radius: 9px; font-size: 0.83rem; font-weight: 600; color: var(--ink); background: #FFFFFF; border: 1px solid var(--line-strong); white-space: nowrap; }
-    .bvc-acct-in { display: none; align-items: center; gap: 0.4rem; }
-    .bvc-acct-out { display: inline-flex; align-items: center; }
-    html.bvc-signed .bvc-acct-out { display: none; }
-    html.bvc-signed .bvc-acct-in { display: inline-flex; }
-    .bvc-menu-btn { display: none; width: 42px; height: 42px; border-radius: 10px; border: 1px solid var(--line); background: #FFFFFF; color: var(--ink); align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+    .bvc-actions { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .bvc-cmdk-trigger { display: inline-flex; align-items: center; gap: 5px; height: 36px; padding: 0 8px; border-radius: 9px; border: 1px solid var(--line-strong); background: #F8FAFC; color: #334155; font: 600 12px/1 var(--font-sans); cursor: pointer; flex-shrink: 0; }
+    .bvc-cmdk-kbd { display: inline-flex; align-items: center; padding: 2px 5px; border-radius: 5px; border: 1px solid var(--line-strong); background: #FFFFFF; color: #64748B; font: 600 10.5px/1 var(--font-mono); }
+    .bvc-acct-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border-radius: 9px; font-size: 0; line-height: 0; color: #334155; background: #F8FAFC; border: 1px solid var(--line-strong); flex-shrink: 0; }
+    .bvc-acct-in, .bvc-acct-out { display: none; }
+    .bvc-menu-btn { display: none; width: 38px; height: 38px; border-radius: 9px; border: 1px solid var(--line); background: #FFFFFF; color: var(--ink); align-items: center; justify-content: center; cursor: pointer; padding: 0; }
     .bvc-menu-lines { width: 17px; height: 12px; display: flex; flex-direction: column; justify-content: space-between; }
     .bvc-menu-lines span { display: block; height: 1.8px; width: 100%; background: currentColor; border-radius: 2px; }
     .bvc-mob-drw[hidden], .bvc-mob-bg[hidden] { display: none !important; }
-    @media (max-width: 900px) { header.bvc-hdr { height: 52px; padding: 0 0.85rem; } nav.bvc-nav { display: none; } .bvc-menu-btn { display: inline-flex; } .bvc-acct-btn { height: 38px; padding: 0 0.85rem; } }
+    @media (max-width: 900px) { header.bvc-hdr { height: 52px; padding: 0 0.85rem; } nav.bvc-nav { display: none; } .bvc-menu-btn { display: inline-flex; } .bvc-cmdk-trigger { padding: 0; width: 38px; height: 38px; justify-content: center; } .bvc-cmdk-kbd { display: none; } .bvc-acct-btn { width: 38px; height: 38px; } }
 
     main { width: 100%; padding: 0; }
     .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.4rem; }
@@ -686,9 +685,8 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v297" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v297" /></noscript>
-  <script src="/shared/bivec-chrome.js?v=20261227v297" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v298" />
+  <script src="/shared/bivec-chrome.js?v=20261227v298" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body>
@@ -746,6 +744,7 @@
     </nav>
 
     <div class="bvc-actions">
+      <button id="bvcCmdkTrigger" type="button" class="bvc-cmdk-trigger" aria-label="Buscar herramienta, test o pregunta (Ctrl+K)" title="Buscar herramienta, test o pregunta (Ctrl+K)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><kbd class="bvc-cmdk-kbd">Ctrl K</kbd></button>
       <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow"><span class="bvc-acct-out">Iniciar sesión</span><span class="bvc-acct-in"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span></span></a>
       <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="bvcMobDrawer">
         <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
