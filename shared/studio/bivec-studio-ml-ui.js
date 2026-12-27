@@ -1,0 +1,1376 @@
+/* ==========================================================================
+   BIVEC ML & Deep Neural Studio UI v25.0 (MIT License · 5 Languages)
+   - Levels 1 & 2: Instant 0-MB local AutoML + Deep Neural Network Builder
+   - Level 3: Opt-in Open-Weight Transformers (ONNX / WebGPU via Transformers.js)
+   - Full integration with BivecStudioIO (5,000-broken-file armor), Cleaner
+     session handoff, and BivecStudioExport (PNG/SVG/Word/600 DPI TIFF .zip)
+   ========================================================================== */
+(function (global) {
+  "use strict";
+
+  const I18N = {
+    es: {
+      uploadBtn: "Subir Excel / CSV / SPSS (.sav)",
+      demoLabel: "Dataset de prueba",
+      level1Title: "🟢 Nivel 1 · Clínico Simple",
+      level1Sub: "Red [8] · Tanh · Alta interpretabilidad",
+      level2Title: "🟡 Nivel 2 · Profunda Estándar",
+      level2Sub: "Red [32 → 16] · ReLU + Dropout 15 %",
+      level3Title: "🔴 Nivel 3 · Profunda Avanzada",
+      level3Sub: "Red [64 → 32 → 16] · GELU + Dropout 25 %",
+      level4Title: "🟣 Nivel 4 · Autoencoder Anomalías",
+      level4Sub: "No supervisado · K-Means++ + PCA + P95",
+      targetLbl: "Variable objetivo (qué quieres predecir)",
+      unsupervisedOpt: "🔍 Modo No Supervisado (Clústeres K-Means++ + Autoencoder Anomalías)",
+      predLbl: "Variables predictoras (entradas del modelo)",
+      searchPh: "Buscar variable...",
+      btnMain: "Principales",
+      btnAll: "Todas",
+      btnClear: "Limpiar",
+      nnBuilderTitle: "Constructor Visual de Red Neuronal Profunda (Nivel 2)",
+      addLayer: "+ Añadir capa oculta",
+      actLbl: "Activación",
+      dropLbl: "Dropout (%)",
+      lrLbl: "Learning Rate",
+      epLbl: "Épocas máx.",
+      foldsLbl: "Validación (k-Fold)",
+      trainBtn: "⚡ Entrenar AutoML + Red Neuronal (100 % local)",
+      training: "⏳ Entrenando 6 modelos + Red Neuronal Profunda...",
+      tabAuto: "🏆 AutoML y XAI",
+      tabNN: "🧠 Red Neuronal",
+      tabDiag: "🎯 Diagnóstico y Simulador",
+      tabL3: "⚡ Nivel 3: IA Preentrenada",
+      tabCode: "💻 Código MIT y APA 7",
+      kpiWinner: "Modelo Ganador",
+      kpiLift: "Mejora vs. azar/media",
+      kpiNN: "Tu Red Neuronal",
+      kpiMeta: "Muestra y Tiempo",
+      rulesTitle: "Reglas de decisión clínicas / interpretables (Árbol CART)",
+      simTitle: "Simulador «Qué pasaría si…» (Predicción en tiempo real)",
+      simSub: "Modifica cualquier variable para predecir un nuevo caso y ver qué factores empujan el resultado hacia arriba o abajo.",
+      simModelLbl: "Modelo activo en simulador",
+      simWinner: "Ganador AutoML",
+      simNN: "Tu Red Neuronal",
+      simPredLbl: "Predicción del caso simulado",
+      simDrivers: "Factores que más explican este caso (XAI local)",
+      l3Intro: "Analiza columnas de texto abierto (entrevistas, encuestas, comentarios) con IA 100 % local en tu navegador. Por defecto corre en 0 MB (instantáneo en celular); opcionalmente puedes activar modelos neuronales abiertos de Hugging Face (Apache-2.0 / MIT) vía ONNX/WebGPU sin subir un solo dato a servidores.",
+      l3TextCol: "Columna de texto abierto a analizar",
+      l3NoText: "Este dataset no tiene columnas de texto abierto. Prueba «Burnout SST Mixto» o «UX NPS Churn», o sube un Excel con preguntas abiertas.",
+      l3RunInstant: "⚡ Analizar texto ahora (0 MB · Instantáneo)",
+      l3OptInTitle: "Modelos Preentrenados Abiertos (ONNX / WebGPU · Descarga opcional al navegador)",
+      l3Card1Title: "Embeddings Semánticos Transformer (MiniLM-L6-v2)",
+      l3Card1Desc: "Vectores neuronales de 384 dimensiones (Apache-2.0, ~23 MB cuantizado). Agrupa respuestas por significado real aunque usen palabras distintas.",
+      l3Card2Title: "Sentimiento Multilingüe DistilBERT (5 idiomas)",
+      l3Card2Desc: "Transformer multilingüe ES/PT/EN/FR/DE (Apache-2.0, ~68 MB cuantizado). Detecta polaridad positiva, neutral o negativa en comentarios abiertos.",
+      l3Activate: "Descargar y ejecutar local",
+      codeCopy: "Copiar",
+      codeCopied: "✓ Copiado",
+      dlModelJson: "⬇ Descargar Modelo MIT (.json)",
+      dlZip: "📦 Kit Anti-Revisor 600 DPI (.zip)",
+      dlDocx: "📝 Reporte Word (.docx)",
+      dlPng: "⬇ PNG",
+      dlSvg: "⬇ SVG",
+      zoomHint: "Toca el gráfico para ampliar en pantalla completa",
+      apaTitle: "Párrafo metodológico TRIPOD-AI / APA 7 listo para tu tesis o artículo",
+      pyTitle: "Python reproducible (scikit-learn + PyTorch nn.Module · MIT)",
+      rTitle: "R reproducible (tidymodels · MIT)"
+    },
+    pt: {
+      uploadBtn: "Enviar Excel / CSV / SPSS (.sav)",
+      demoLabel: "Dataset de exemplo",
+      level1Title: "🟢 Nível 1 · Clínico Simples",
+      level1Sub: "Rede [8] · Tanh · Alta interpretabilidade",
+      level2Title: "🟡 Nível 2 · Profunda Padrão",
+      level2Sub: "Rede [32 → 16] · ReLU + Dropout 15%",
+      level3Title: "🔴 Nível 3 · Profunda Avançada",
+      level3Sub: "Rede [64 → 32 → 16] · GELU + Dropout 25%",
+      level4Title: "🟣 Nível 4 · Autoencoder Anomalias",
+      level4Sub: "Não supervisionado · K-Means++ + PCA + P95",
+      targetLbl: "Variável alvo (o que você quer prever)",
+      unsupervisedOpt: "🔍 Modo Não Supervisionado (K-Means++ + Autoencoder Anomalias)",
+      predLbl: "Variáveis preditoras (entradas do modelo)",
+      searchPh: "Buscar variável...",
+      btnMain: "Principais",
+      btnAll: "Todas",
+      btnClear: "Limpar",
+      nnBuilderTitle: "Construtor Visual de Rede Neural Profunda (Nível 2)",
+      addLayer: "+ Adicionar camada oculta",
+      actLbl: "Ativação",
+      dropLbl: "Dropout (%)",
+      lrLbl: "Learning Rate",
+      epLbl: "Épocas máx.",
+      foldsLbl: "Validação (k-Fold)",
+      trainBtn: "⚡ Treinar AutoML + Rede Neural (100% local)",
+      training: "⏳ Treinando 6 modelos + Rede Neural Profunda...",
+      tabAuto: "🏆 AutoML e XAI",
+      tabNN: "🧠 Rede Neural",
+      tabDiag: "🎯 Diagnóstico e Simulador",
+      tabL3: "⚡ Nível 3: IA Pré-treinada",
+      tabCode: "💻 Código MIT e APA 7",
+      kpiWinner: "Modelo Vencedor",
+      kpiLift: "Ganho vs. acaso/média",
+      kpiNN: "Sua Rede Neural",
+      kpiMeta: "Amostra e Tempo",
+      rulesTitle: "Regras clínicas / interpretáveis (Árvore CART)",
+      simTitle: "Simulador «E se…» (Predição em tempo real)",
+      simSub: "Altere qualquer variável para prever um novo caso e ver quais fatores mais influenciam o resultado.",
+      simModelLbl: "Modelo ativo no simulador",
+      simWinner: "Vencedor AutoML",
+      simNN: "Sua Rede Neural",
+      simPredLbl: "Predição do caso simulado",
+      simDrivers: "Fatores que mais explicam este caso (XAI local)",
+      l3Intro: "Analise colunas de texto aberto com IA 100% local no navegador. Por padrão roda em 0 MB; opcionalmente ative modelos abertos Hugging Face (Apache-2.0 / MIT) via ONNX/WebGPU sem enviar dados.",
+      l3TextCol: "Coluna de texto aberto",
+      l3NoText: "Este dataset não tem colunas de texto aberto. Experimente «Burnout SST» ou «UX NPS Churn», ou envie seu Excel.",
+      l3RunInstant: "⚡ Analisar texto agora (0 MB · Instantâneo)",
+      l3OptInTitle: "Modelos Pré-treinados Abertos (ONNX / WebGPU · Download opcional)",
+      l3Card1Title: "Embeddings Semânticos Transformer (MiniLM-L6-v2)",
+      l3Card1Desc: "Vetores neurais de 384 dimensões (Apache-2.0, ~23 MB). Agrupa respostas pelo significado real.",
+      l3Card2Title: "Sentimento Multilíngue DistilBERT (5 idiomas)",
+      l3Card2Desc: "Transformer multilíngue PT/ES/EN/FR/DE (Apache-2.0, ~68 MB). Classifica polaridade positiva, neutra ou negativa.",
+      l3Activate: "Baixar e executar local",
+      codeCopy: "Copiar",
+      codeCopied: "✓ Copiado",
+      dlModelJson: "⬇ Baixar Modelo MIT (.json)",
+      dlZip: "📦 Kit Anti-Revisor 600 DPI (.zip)",
+      dlDocx: "📝 Relatório Word (.docx)",
+      dlPng: "⬇ PNG",
+      dlSvg: "⬇ SVG",
+      zoomHint: "Toque no gráfico para ampliar em tela cheia",
+      apaTitle: "Texto metodológico TRIPOD-AI / APA 7 pronto para artigo",
+      pyTitle: "Python reproduzível (scikit-learn + PyTorch · MIT)",
+      rTitle: "R reproduzível (tidymodels · MIT)"
+    },
+    en: {
+      uploadBtn: "Upload Excel / CSV / SPSS (.sav)",
+      demoLabel: "Sample dataset",
+      level1Title: "🟢 Level 1 · Clinical Simple",
+      level1Sub: "Net [8] · Tanh · High interpretability",
+      level2Title: "🟡 Level 2 · Standard Deep",
+      level2Sub: "Net [32 → 16] · ReLU + 15% Dropout",
+      level3Title: "🔴 Level 3 · Advanced Deep",
+      level3Sub: "Net [64 → 32 → 16] · GELU + 25% Dropout",
+      level4Title: "🟣 Level 4 · Anomaly Autoencoder",
+      level4Sub: "Unsupervised · K-Means++ + PCA + P95",
+      targetLbl: "Target variable (what to predict)",
+      unsupervisedOpt: "🔍 Unsupervised Mode (K-Means++ Clusters + Anomaly Autoencoder)",
+      predLbl: "Predictor features (model inputs)",
+      searchPh: "Search feature...",
+      btnMain: "Primary",
+      btnAll: "All",
+      btnClear: "Clear",
+      nnBuilderTitle: "Visual Deep Neural Network Builder (Level 2)",
+      addLayer: "+ Add hidden layer",
+      actLbl: "Activation",
+      dropLbl: "Dropout (%)",
+      lrLbl: "Learning Rate",
+      epLbl: "Max Epochs",
+      foldsLbl: "CV Folds",
+      trainBtn: "⚡ Train AutoML + Neural Net (100% local)",
+      training: "⏳ Training 6 models + Deep Neural Network...",
+      tabAuto: "🏆 AutoML & XAI",
+      tabNN: "🧠 Neural Network",
+      tabDiag: "🎯 Diagnostics & What-If",
+      tabL3: "⚡ Level 3: Pretrained AI",
+      tabCode: "💻 MIT Code & APA 7",
+      kpiWinner: "Winning Model",
+      kpiLift: "Lift vs. baseline",
+      kpiNN: "Your Neural Net",
+      kpiMeta: "Sample & Speed",
+      rulesTitle: "Interpretable clinical / IF-THEN decision rules (CART)",
+      simTitle: "Live «What-If» Simulator (Single-Case Prediction)",
+      simSub: "Adjust any predictor to simulate a new case and inspect the local XAI drivers pushing the prediction.",
+      simModelLbl: "Active simulator model",
+      simWinner: "AutoML Winner",
+      simNN: "Your Neural Net",
+      simPredLbl: "Simulated case prediction",
+      simDrivers: "Top local drivers explaining this case (XAI)",
+      l3Intro: "Analyze open-ended text columns locally in your browser. Instant 0-MB semantic clustering runs on any phone; optionally activate open-weight Hugging Face Transformers (Apache-2.0 / MIT) via ONNX/WebGPU with zero server uploads.",
+      l3TextCol: "Open-text column to analyze",
+      l3NoText: "This dataset has no open-text column. Try «Burnout SST» or «UX NPS Churn», or upload a survey Excel.",
+      l3RunInstant: "⚡ Analyze text now (0 MB · Instant)",
+      l3OptInTitle: "Open-Weight Pretrained Models (ONNX / WebGPU · Optional browser download)",
+      l3Card1Title: "Transformer Semantic Embeddings (MiniLM-L6-v2)",
+      l3Card1Desc: "384-D neural vectors (Apache-2.0, ~23 MB quantized). Clusters responses by true semantic meaning.",
+      l3Card2Title: "Multilingual Sentiment DistilBERT (5 languages)",
+      l3Card2Desc: "Multilingual Transformer EN/ES/PT/FR/DE (Apache-2.0, ~68 MB). Classifies positive, neutral, or negative sentiment.",
+      l3Activate: "Download & run locally",
+      codeCopy: "Copy",
+      codeCopied: "✓ Copied",
+      dlModelJson: "⬇ Download MIT Model (.json)",
+      dlZip: "📦 Anti-Reviewer 600 DPI (.zip)",
+      dlDocx: "📝 Word Report (.docx)",
+      dlPng: "⬇ PNG",
+      dlSvg: "⬇ SVG",
+      zoomHint: "Tap figure to inspect full screen",
+      apaTitle: "TRIPOD-AI / APA 7 Methods & Results paragraph",
+      pyTitle: "Reproducible Python (scikit-learn + PyTorch nn.Module · MIT)",
+      rTitle: "Reproducible R (tidymodels · MIT)"
+    },
+    fr: {
+      uploadBtn: "Importer Excel / CSV / SPSS (.sav)",
+      demoLabel: "Jeu de données d'essai",
+      level1Title: "🟢 Niveau 1 · Clinique Simple",
+      level1Sub: "Réseau [8] · Tanh · Interprétable",
+      level2Title: "🟡 Niveau 2 · Profond Standard",
+      level2Sub: "Réseau [32 → 16] · ReLU + Dropout 15 %",
+      level3Title: "🔴 Niveau 3 · Profond Avancé",
+      level3Sub: "Réseau [64 → 32 → 16] · GELU + Dropout 25 %",
+      level4Title: "🟣 Niveau 4 · Auto-encodeur Anomalies",
+      level4Sub: "Non supervisé · K-Means++ + ACP + P95",
+      targetLbl: "Variable cible (à prédire)",
+      unsupervisedOpt: "🔍 Mode Non Supervisé (K-Means++ + Auto-encodeur Anomalies)",
+      predLbl: "Variables prédictives",
+      searchPh: "Rechercher une variable...",
+      btnMain: "Principales",
+      btnAll: "Toutes",
+      btnClear: "Effacer",
+      nnBuilderTitle: "Constructeur Visuel de Réseau de Neurones (Niveau 2)",
+      addLayer: "+ Ajouter une couche cachée",
+      actLbl: "Activation",
+      dropLbl: "Dropout (%)",
+      lrLbl: "Taux d'apprentissage",
+      epLbl: "Époques max.",
+      foldsLbl: "Validation (k-Fold)",
+      trainBtn: "⚡ Entraîner AutoML + Réseau Neuronal (100 % local)",
+      training: "⏳ Entraînement de 6 modèles + Réseau profond...",
+      tabAuto: "🏆 AutoML & XAI",
+      tabNN: "🧠 Réseau Neuronal",
+      tabDiag: "🎯 Diagnostic & Simulateur",
+      tabL3: "⚡ Niveau 3 : IA Pré-entraînée",
+      tabCode: "💻 Code MIT & APA 7",
+      kpiWinner: "Modèle Gagnant",
+      kpiLift: "Gain vs. hasard/moy.",
+      kpiNN: "Votre Réseau",
+      kpiMeta: "Échantillon & Temps",
+      rulesTitle: "Règles de décision interprétables (Arbre CART)",
+      simTitle: "Simulateur « Et si… » (Prédiction en direct)",
+      simSub: "Modifiez n'importe quelle variable pour prédire un cas et voir les facteurs explicatifs locaux.",
+      simModelLbl: "Modèle actif",
+      simWinner: "Gagnant AutoML",
+      simNN: "Votre Réseau",
+      simPredLbl: "Prédiction simulée",
+      simDrivers: "Facteurs locaux principaux (XAI)",
+      l3Intro: "Analysez vos réponses ouvertes localement (0 Mo par défaut) ou activez des Transformers ouverts Hugging Face (Apache-2.0) via ONNX/WebGPU sans rien téléverser.",
+      l3TextCol: "Colonne texte ouvert",
+      l3NoText: "Aucune colonne texte ouvert détectée. Essayez « Burnout SST » ou importez un fichier avec verbatims.",
+      l3RunInstant: "⚡ Analyser maintenant (0 Mo · Instantané)",
+      l3OptInTitle: "Modèles Pré-entraînés Ouverts (ONNX / WebGPU · Optionnel)",
+      l3Card1Title: "Embeddings Sémantiques Transformer (MiniLM-L6-v2)",
+      l3Card1Desc: "Vecteurs neuronaux 384-D (Apache-2.0, ~23 Mo). Regroupe les verbatims par sens réel.",
+      l3Card2Title: "Sentiment Multilingue DistilBERT",
+      l3Card2Desc: "Transformer multilingue (Apache-2.0, ~68 Mo). Détecte la polarité positive, neutre ou négative.",
+      l3Activate: "Télécharger et exécuter",
+      codeCopy: "Copier",
+      codeCopied: "✓ Copié",
+      dlModelJson: "⬇ Modèle MIT (.json)",
+      dlZip: "📦 Kit Anti-Relecteur 600 DPI (.zip)",
+      dlDocx: "📝 Rapport Word (.docx)",
+      dlPng: "⬇ PNG",
+      dlSvg: "⬇ SVG",
+      zoomHint: "Touchez le graphique pour agrandir",
+      apaTitle: "Paragraphe TRIPOD-AI / APA 7 prêt à publier",
+      pyTitle: "Python reproductible (scikit-learn + PyTorch · MIT)",
+      rTitle: "R reproductible (tidymodels · MIT)"
+    },
+    de: {
+      uploadBtn: "Excel / CSV / SPSS (.sav) laden",
+      demoLabel: "Beispieldatensatz",
+      level1Title: "🟢 Stufe 1 · Klinisch Einfach",
+      level1Sub: "Netz [8] · Tanh · Gut interpretierbar",
+      level2Title: "🟡 Stufe 2 · Standard Tief",
+      level2Sub: "Netz [32 → 16] · ReLU + 15 % Dropout",
+      level3Title: "🔴 Stufe 3 · Tief Erweitert",
+      level3Sub: "Netz [64 → 32 → 16] · GELU + 25 % Dropout",
+      level4Title: "🟣 Stufe 4 · Anomalie-Autoencoder",
+      level4Sub: "Unüberwacht · K-Means++ + PCA + P95",
+      targetLbl: "Zielvariable (Vorhersage)",
+      unsupervisedOpt: "🔍 Unüberwachter Modus (K-Means++ + Anomalie-Autoencoder)",
+      predLbl: "Prädiktoren (Eingangsmerkmale)",
+      searchPh: "Variable suchen...",
+      btnMain: "Wichtigste",
+      btnAll: "Alle",
+      btnClear: "Leeren",
+      nnBuilderTitle: "Visueller Deep-Neural-Network-Builder (Stufe 2)",
+      addLayer: "+ Versteckte Schicht hinzufügen",
+      actLbl: "Aktivierung",
+      dropLbl: "Dropout (%)",
+      lrLbl: "Lernrate",
+      epLbl: "Max. Epochen",
+      foldsLbl: "k-Fold CV",
+      trainBtn: "⚡ AutoML + Neuronales Netz lokal trainieren",
+      training: "⏳ Trainiere 6 Modelle + Tiefes Neuronales Netz...",
+      tabAuto: "🏆 AutoML & XAI",
+      tabNN: "🧠 Neuronales Netz",
+      tabDiag: "🎯 Diagnose & Simulator",
+      tabL3: "⚡ Stufe 3: Vortrainierte KI",
+      tabCode: "💻 MIT-Code & APA 7",
+      kpiWinner: "Sieger-Modell",
+      kpiLift: "Gewinn vs. Baseline",
+      kpiNN: "Ihr Neuronales Netz",
+      kpiMeta: "Stichprobe & Zeit",
+      rulesTitle: "Interpretierbare Entscheidungsregeln (CART)",
+      simTitle: "Live-«Was-wäre-wenn»-Simulator",
+      simSub: "Ändern Sie beliebige Merkmale für eine Echtzeit-Vorhersage samt lokaler XAI-Erklärung.",
+      simModelLbl: "Aktives Modell",
+      simWinner: "AutoML-Sieger",
+      simNN: "Ihr Neuronales Netz",
+      simPredLbl: "Vorhersage des Falls",
+      simDrivers: "Wichtigste lokale Treiber (XAI)",
+      l3Intro: "Analysieren Sie Freitext-Spalten 100 % lokal (0 MB sofort) oder aktivieren Sie optionale offene Hugging-Face-Transformer (Apache-2.0) via ONNX/WebGPU ohne Upload.",
+      l3TextCol: "Freitext-Spalte",
+      l3NoText: "Keine Freitext-Spalte gefunden. Testen Sie «Burnout SST» oder laden Sie eine Umfrage hoch.",
+      l3RunInstant: "⚡ Text jetzt analysieren (0 MB · Sofort)",
+      l3OptInTitle: "Offene vortrainierte Modelle (ONNX / WebGPU · Optional)",
+      l3Card1Title: "Semantische Transformer-Embeddings (MiniLM-L6-v2)",
+      l3Card1Desc: "384-D neuronale Vektoren (Apache-2.0, ~23 MB). Clustert Texte nach echter Bedeutung.",
+      l3Card2Title: "Mehrsprachige Sentiment-KI (DistilBERT)",
+      l3Card2Desc: "Mehrsprachiger Transformer (Apache-2.0, ~68 MB). Erkennt positive, neutrale und negative Polarität.",
+      l3Activate: "Lokal laden & ausführen",
+      codeCopy: "Kopieren",
+      codeCopied: "✓ Kopiert",
+      dlModelJson: "⬇ MIT-Modell (.json)",
+      dlZip: "📦 Anti-Reviewer-Kit 600 DPI (.zip)",
+      dlDocx: "📝 Word-Bericht (.docx)",
+      dlPng: "⬇ PNG",
+      dlSvg: "⬇ SVG",
+      zoomHint: "Grafik antippen für Vollbild",
+      apaTitle: "TRIPOD-AI / APA-7-Methodenabsatz",
+      pyTitle: "Reproduzierbares Python (scikit-learn + PyTorch · MIT)",
+      rTitle: "Reproduzierbares R (tidymodels · MIT)"
+    }
+  };
+
+  const DEMO_DATASETS = [
+    { id: "uci_heart", file: "/datasets/03a_uci_heart_ccby.csv", label: "Cardiología UCI Heart (n=303 · Binario)" },
+    { id: "sst_burnout_mixto", file: "/datasets/07_sst_burnout_mixto_es.csv", label: "Burnout Laboral SST + Texto (n=150 · Mixto)" },
+    { id: "palmer_penguins", file: "/datasets/05a_palmer_penguins_cc0.csv", label: "Palmer Penguins (n=344 · 3 Clases)" },
+    { id: "ux_nps_churn", file: "/datasets/10_ux_nps_churn_es.csv", label: "UX Churn & NPS + Reseñas (n=180 · Mixto)" },
+    { id: "edu_student", file: "/datasets/09_edu_uci_student_ccby.csv", label: "Rendimiento Estudiantil UCI (Regresión)" },
+    { id: "policy_lalonde", file: "/datasets/11_policy_lalonde_nsw_pd.csv", label: "Econometría Lalonde NSW (Regresión)" },
+    { id: "clinical_trial", file: "/datasets/01a_clinical_trial_cc0.csv", label: "Ensayo Clínico RCT (Tabla/Predicción)" }
+  ];
+
+  function esc(s) {
+    return String(s === null || s === undefined ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  class BivecMLStudioApp {
+    constructor(rootEl, lang) {
+      this.root = rootEl;
+      this.lang = I18N[lang] ? lang : "es";
+      this.t = I18N[this.lang];
+      this.dataset = null;
+      this.datasetName = "";
+      this.activeDemoId = "uci_heart";
+      this.targetCol = "";
+      this.predictorCols = [];
+      this.predSearch = "";
+      this.activeLevel = 2;
+      this.nnLayers = [32, 16];
+      this.nnActivation = "relu";
+      this.nnDropout = 0.15;
+      this.nnLr = 0.01;
+      this.nnEpochs = 75;
+      this.kFolds = 5;
+      this.activeTab = "auto";
+      this.lastRes = null;
+      this.lastSvgs = {};
+      this.simUseNN = false;
+      this.simInputs = {};
+      this.selectedTextCol = "";
+      this.lastNlpRes = null;
+      this.transformersMod = null;
+      this.isBusy = false;
+    }
+
+    async boot() {
+      this.renderShell();
+      this.bindShellEvents();
+      this.detectHardware();
+
+      // 1. Check URL ?dataset= deep link
+      const params = new URLSearchParams(window.location.search || "");
+      const urlDs = params.get("dataset");
+      // 2. Check Cleaner / Studio handoff in sessionStorage
+      let restored = false;
+      if (!urlDs) {
+        restored = await this.tryRestoreSessionFile();
+      }
+      if (!restored) {
+        const pick = DEMO_DATASETS.find(d => d.id === urlDs) || DEMO_DATASETS[0];
+        this.activeDemoId = pick.id;
+        await this.loadDemo(pick.id);
+      }
+    }
+
+    async tryRestoreSessionFile() {
+      try {
+        if (typeof sessionStorage === "undefined") return false;
+        const raw = sessionStorage.getItem("bivec:studio_user_file");
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.columns || !parsed.rows || !parsed.rows.length) return false;
+        const ds = global.BivecStudioIO.buildDatasetObject(parsed.columns, parsed.rows, parsed.meta || {});
+        this.applyDataset(ds, parsed.fileName || "Base_Usuario");
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    async loadDemo(demoId) {
+      const entry = DEMO_DATASETS.find(d => d.id === demoId) || DEMO_DATASETS[0];
+      this.activeDemoId = entry.id;
+      const sel = this.root.querySelector("#mlDemoSel");
+      if (sel) sel.value = entry.id;
+      try {
+        const resp = await fetch(entry.file);
+        const text = await resp.text();
+        const ds = global.BivecStudioIO.parseDelimitedText(text, { fileName: entry.id + ".csv" });
+        this.applyDataset(ds, entry.label);
+      } catch (e) {
+        this.showError("Error loading dataset: " + e.message);
+      }
+    }
+
+    async handleUserFile(file) {
+      if (!file) return;
+      try {
+        const ds = await global.BivecStudioIO.parseAnyFile(file);
+        if (!ds || !ds.rows || !ds.rows.length) {
+          this.showError("El archivo no contiene filas válidas.");
+          return;
+        }
+        this.applyDataset(ds, file.name);
+        // Save for cross-module persistence if <= 4.2MB
+        try {
+          const payload = JSON.stringify({ fileName: file.name, columns: ds.columns, rows: ds.rows.slice(0, 3000), meta: { sheetName: ds.meta && ds.meta.sheetName } });
+          if (payload.length <= 4200000) sessionStorage.setItem("bivec:studio_user_file", payload);
+          else sessionStorage.removeItem("bivec:studio_user_file");
+        } catch {}
+      } catch (e) {
+        this.showError("Error leyendo archivo: " + e.message);
+      }
+    }
+
+    applyDataset(ds, label) {
+      this.dataset = ds;
+      this.datasetName = label || "dataset";
+      const sug = global.BivecStudioML.suggestDefaultColumns(ds);
+      this.targetCol = sug.target || "__unsupervised__";
+      this.predictorCols = sug.predictors || [];
+      this.selectedTextCol = sug.textCol || "";
+      this.lastNlpRes = null;
+      this.renderSheetBar();
+      this.renderControls();
+      this.runTraining();
+    }
+
+    detectHardware() {
+      const hasWebGPU = typeof navigator !== "undefined" && "gpu" in navigator;
+      const ram = (typeof navigator !== "undefined" && navigator.deviceMemory) ? `${navigator.deviceMemory} GB RAM` : "RAM estándar";
+      const cores = (typeof navigator !== "undefined" && navigator.hardwareConcurrency) ? `${navigator.hardwareConcurrency} hilos CPU` : "CPU local";
+      this.hw = { hasWebGPU, ram, cores };
+    }
+
+    renderShell() {
+      const t = this.t;
+      const demoOpts = DEMO_DATASETS.map(d => `<option value="${d.id}">${esc(d.label)}</option>`).join("");
+      this.root.innerHTML = `
+        <div class="bvc-st-panel" style="margin-bottom:14px;">
+          <div class="bvc-st-bar" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <label class="bvc-st-btn primary" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:9px;background:#0F172A;color:#FFF;font-size:.84rem;font-weight:700;">
+                📂 ${esc(t.uploadBtn)}
+                <input id="mlFileIn" type="file" accept=".xlsx,.xls,.csv,.tsv,.sav,.zsav,.txt" style="display:none;" />
+              </label>
+              <span id="mlDsMeta" style="font-size:.8rem;color:#475569;font-weight:600;"></span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:nowrap;">
+              <label for="mlDemoSel" style="font-size:.76rem;color:#64748B;font-weight:600;white-space:nowrap;">${esc(t.demoLabel)}:</label>
+              <select id="mlDemoSel" style="padding:8px 10px;border-radius:8px;border:1px solid #CBD5E1;font-size:.82rem;background:#FFF;color:#0F172A;max-width:260px;">${demoOpts}</select>
+            </div>
+          </div>
+          <div id="mlSheetWrap" style="margin-top:8px;display:none;"></div>
+        </div>
+
+        <div class="bvc-st-panel" style="margin-bottom:14px;">
+          <div class="ml-level-strip" id="mlLevelStrip">
+            <button type="button" class="ml-level-btn" data-lvl="1"><strong>${esc(t.level1Title)}</strong><span>${esc(t.level1Sub)}</span></button>
+            <button type="button" class="ml-level-btn active" data-lvl="2"><strong>${esc(t.level2Title)}</strong><span>${esc(t.level2Sub)}</span></button>
+            <button type="button" class="ml-level-btn" data-lvl="3"><strong>${esc(t.level3Title)}</strong><span>${esc(t.level3Sub)}</span></button>
+            <button type="button" class="ml-level-btn" data-lvl="4"><strong>${esc(t.level4Title)}</strong><span>${esc(t.level4Sub)}</span></button>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;">
+            <div>
+              <div class="st-field">
+                <label for="mlTargetSel">${esc(t.targetLbl)}</label>
+                <select id="mlTargetSel" style="width:100%;padding:9px 10px;border-radius:8px;border:1px solid #CBD5E1;font-size:.86rem;background:#FFF;"></select>
+              </div>
+              <div class="st-field" style="margin-top:10px;">
+                <label>${esc(t.predLbl)} <span id="mlPredCount" style="color:#0F766E;font-weight:700;"></span></label>
+                <div style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
+                  <input id="mlPredSearch" type="search" class="st-col-search" placeholder="${esc(t.searchPh)}" style="flex:1;min-width:120px;" />
+                  <button type="button" class="st-mini-btn" id="mlBtnMain">${esc(t.btnMain)}</button>
+                  <button type="button" class="st-mini-btn" id="mlBtnAll">${esc(t.btnAll)}</button>
+                  <button type="button" class="st-mini-btn" id="mlBtnClear">${esc(t.btnClear)}</button>
+                </div>
+                <div id="mlPredList" class="st-col-list" style="max-height:178px;overflow-y:auto;"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="st-field">
+                <label>${esc(t.nnBuilderTitle)}</label>
+                <div id="mlLayerBuilder" class="ml-layer-builder"></div>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px;">
+                <div class="st-field">
+                  <label for="mlActSel">${esc(t.actLbl)}</label>
+                  <select id="mlActSel" style="width:100%;padding:7px 8px;border-radius:8px;border:1px solid #CBD5E1;font-size:.82rem;">
+                    <option value="relu">ReLU</option>
+                    <option value="gelu">GELU (Transformer)</option>
+                    <option value="leaky_relu">LeakyReLU</option>
+                    <option value="tanh">Tanh</option>
+                    <option value="sigmoid">Sigmoid</option>
+                  </select>
+                </div>
+                <div class="st-field">
+                  <label for="mlDropIn">${esc(t.dropLbl)}: <strong id="mlDropVal">15%</strong></label>
+                  <input id="mlDropIn" type="range" min="0" max="45" step="5" value="15" />
+                </div>
+                <div class="st-field">
+                  <label for="mlEpIn">${esc(t.epLbl)}: <strong id="mlEpVal">75</strong></label>
+                  <input id="mlEpIn" type="range" min="25" max="160" step="5" value="75" />
+                </div>
+                <div class="st-field">
+                  <label for="mlFoldsSel">${esc(t.foldsLbl)}</label>
+                  <select id="mlFoldsSel" style="width:100%;padding:7px 8px;border-radius:8px;border:1px solid #CBD5E1;font-size:.82rem;">
+                    <option value="3">3-Fold CV (rápido)</option>
+                    <option value="5" selected>5-Fold CV (estándar)</option>
+                  </select>
+                </div>
+              </div>
+              <button type="button" id="mlTrainBtn" class="ml-train-cta">${esc(t.trainBtn)}</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="mlErrorBox" style="display:none;padding:12px 14px;border-radius:10px;background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;font-size:.86rem;margin-bottom:14px;"></div>
+
+        <div id="mlOutputArea" class="bvc-st-panel">
+          <div id="mlKpis" class="ml-kpi-grid"></div>
+          <div class="ml-tabs" id="mlTabs">
+            <button type="button" class="ml-tab active" data-tab="auto">${esc(t.tabAuto)}</button>
+            <button type="button" class="ml-tab" data-tab="nn">${esc(t.tabNN)}</button>
+            <button type="button" class="ml-tab" data-tab="diag">${esc(t.tabDiag)}</button>
+            <button type="button" class="ml-tab" data-tab="l3">${esc(t.tabL3)}</button>
+            <button type="button" class="ml-tab" data-tab="code">${esc(t.tabCode)}</button>
+          </div>
+          <div id="mlTabBody"></div>
+        </div>
+
+        <div id="mlZoomModal" class="st-zoom-modal" style="display:none;" role="dialog" aria-modal="true">
+          <button type="button" id="mlZoomClose" class="st-zoom-close" aria-label="Cerrar">✕</button>
+          <div id="mlZoomInner" class="st-zoom-inner"></div>
+        </div>
+      `;
+    }
+
+    bindShellEvents() {
+      const $ = sel => this.root.querySelector(sel);
+      $("#mlFileIn").addEventListener("change", e => {
+        if (e.target.files && e.target.files[0]) this.handleUserFile(e.target.files[0]);
+      });
+      $("#mlDemoSel").addEventListener("change", e => this.loadDemo(e.target.value));
+
+      // 4-Level Presets
+      $("#mlLevelStrip").addEventListener("click", e => {
+        const btn = e.target.closest(".ml-level-btn");
+        if (!btn) return;
+        const lvl = Number(btn.dataset.lvl);
+        this.activeLevel = lvl;
+        this.root.querySelectorAll(".ml-level-btn").forEach(b => b.classList.toggle("active", b === btn));
+        if (lvl === 1) {
+          this.nnLayers = [8];
+          this.nnActivation = "tanh";
+          this.nnDropout = 0.05;
+          this.nnEpochs = 60;
+          if (this.targetCol === "__unsupervised__" && this.dataset) {
+            this.targetCol = global.BivecStudioML.suggestDefaultColumns(this.dataset).target;
+          }
+        } else if (lvl === 2) {
+          this.nnLayers = [32, 16];
+          this.nnActivation = "relu";
+          this.nnDropout = 0.15;
+          this.nnEpochs = 75;
+          if (this.targetCol === "__unsupervised__" && this.dataset) {
+            this.targetCol = global.BivecStudioML.suggestDefaultColumns(this.dataset).target;
+          }
+        } else if (lvl === 3) {
+          this.nnLayers = [64, 32, 16];
+          this.nnActivation = "gelu";
+          this.nnDropout = 0.25;
+          this.nnEpochs = 95;
+          if (this.targetCol === "__unsupervised__" && this.dataset) {
+            this.targetCol = global.BivecStudioML.suggestDefaultColumns(this.dataset).target;
+          }
+        } else if (lvl === 4) {
+          this.targetCol = "__unsupervised__";
+          this.nnActivation = "tanh";
+          this.nnEpochs = 70;
+        }
+        this.renderControls();
+        this.runTraining();
+      });
+
+      $("#mlTargetSel").addEventListener("change", e => {
+        this.targetCol = e.target.value;
+        this.predictorCols = this.predictorCols.filter(c => c !== this.targetCol);
+        this.renderPredList();
+      });
+
+      $("#mlPredSearch").addEventListener("input", e => {
+        this.predSearch = e.target.value.toLowerCase();
+        this.renderPredList();
+      });
+
+      $("#mlBtnMain").addEventListener("click", () => {
+        if (!this.dataset) return;
+        const sug = global.BivecStudioML.suggestDefaultColumns(this.dataset);
+        this.predictorCols = sug.predictors.filter(c => c !== this.targetCol);
+        this.renderPredList();
+      });
+      $("#mlBtnAll").addEventListener("click", () => {
+        this.predictorCols = this.getUsableCols().filter(c => c !== this.targetCol).slice(0, 28);
+        this.renderPredList();
+      });
+      $("#mlBtnClear").addEventListener("click", () => {
+        this.predictorCols = [];
+        this.renderPredList();
+      });
+
+      $("#mlActSel").addEventListener("change", e => { this.nnActivation = e.target.value; });
+      $("#mlDropIn").addEventListener("input", e => {
+        this.nnDropout = Number(e.target.value) / 100;
+        $("#mlDropVal").textContent = `${e.target.value}%`;
+      });
+      $("#mlEpIn").addEventListener("input", e => {
+        this.nnEpochs = Number(e.target.value);
+        $("#mlEpVal").textContent = e.target.value;
+      });
+      $("#mlFoldsSel").addEventListener("change", e => { this.kFolds = Number(e.target.value); });
+      $("#mlTrainBtn").addEventListener("click", () => this.runTraining());
+
+      $("#mlTabs").addEventListener("click", e => {
+        const btn = e.target.closest(".ml-tab");
+        if (!btn) return;
+        this.activeTab = btn.dataset.tab;
+        this.root.querySelectorAll(".ml-tab").forEach(b => b.classList.toggle("active", b === btn));
+        this.renderActiveTab();
+      });
+
+      // Zoom modal
+      $("#mlZoomClose").addEventListener("click", () => { $("#mlZoomModal").style.display = "none"; });
+      $("#mlZoomModal").addEventListener("click", e => {
+        if (e.target === $("#mlZoomModal")) $("#mlZoomModal").style.display = "none";
+      });
+    }
+
+    getUsableCols() {
+      if (!this.dataset) return [];
+      const sch = this.dataset.schema || {};
+      return (this.dataset.columns || []).filter(c => {
+        const s = sch[c];
+        return s && !s.pii && s.type !== "id" && s.type !== "meta" && !s.isDate && s.type !== "text" && s.nUnique > 1;
+      });
+    }
+
+    getTextCols() {
+      if (!this.dataset) return [];
+      const sch = this.dataset.schema || {};
+      return (this.dataset.columns || []).filter(c => sch[c] && sch[c].type === "text" && !sch[c].pii);
+    }
+
+    renderSheetBar() {
+      const wrap = this.root.querySelector("#mlSheetWrap");
+      const meta = this.dataset && this.dataset.meta;
+      if (!meta || !meta.sheetNames || meta.sheetNames.length <= 1 || !meta.rawBuffer) {
+        wrap.style.display = "none";
+        return;
+      }
+      wrap.style.display = "block";
+      const opts = meta.sheetNames.map(s => `<option value="${esc(s)}"${s === meta.sheetName ? " selected" : ""}>${esc(s)}</option>`).join("");
+      wrap.innerHTML = `<label style="font-size:.78rem;font-weight:700;color:#334155;margin-right:8px;">📑 Hoja Excel:</label><select id="mlSheetSel" style="padding:5px 8px;border-radius:6px;border:1px solid #CBD5E1;font-size:.8rem;">${opts}</select>`;
+      wrap.querySelector("#mlSheetSel").addEventListener("change", async e => {
+        const nextDs = await global.BivecStudioIO.parseXlsxBuffer(meta.rawBuffer, { sheetName: e.target.value, fileName: meta.fileName });
+        nextDs.meta.rawBuffer = meta.rawBuffer;
+        this.applyDataset(nextDs, `${meta.fileName || "Excel"} · ${e.target.value}`);
+      });
+    }
+
+    renderControls() {
+      const $ = sel => this.root.querySelector(sel);
+      if (this.dataset) {
+        $("#mlDsMeta").textContent = `${this.datasetName} · ${this.dataset.rows.length} filas · ${this.dataset.columns.length} cols`;
+      }
+      const usable = this.getUsableCols();
+      const tSel = $("#mlTargetSel");
+      const opts = [`<option value="__unsupervised__"${this.targetCol === "__unsupervised__" ? " selected" : ""}>${esc(this.t.unsupervisedOpt)}</option>`]
+        .concat(usable.map(c => {
+          const s = this.dataset.schema[c];
+          const tag = s.nUnique === 2 ? "Binaria" : (s.type === "numeric" ? "Numérica" : `${s.nUnique} clases`);
+          return `<option value="${esc(c)}"${c === this.targetCol ? " selected" : ""}>${esc(c)} (${tag})</option>`;
+        }));
+      tSel.innerHTML = opts.join("");
+
+      $("#mlActSel").value = this.nnActivation;
+      $("#mlDropIn").value = Math.round(this.nnDropout * 100);
+      $("#mlDropVal").textContent = `${Math.round(this.nnDropout * 100)}%`;
+      $("#mlEpIn").value = this.nnEpochs;
+      $("#mlEpVal").textContent = String(this.nnEpochs);
+      $("#mlFoldsSel").value = String(this.kFolds);
+
+      this.renderPredList();
+      this.renderLayerBuilder();
+    }
+
+    renderPredList() {
+      const box = this.root.querySelector("#mlPredList");
+      const prevTop = box.scrollTop;
+      const usable = this.getUsableCols().filter(c => c !== this.targetCol);
+      const selSet = new Set(this.predictorCols);
+      const filtered = this.predSearch ? usable.filter(c => c.toLowerCase().includes(this.predSearch)) : usable;
+      this.root.querySelector("#mlPredCount").textContent = `(${selSet.size}/${usable.length})`;
+
+      box.innerHTML = filtered.map(c => {
+        const chk = selSet.has(c) ? " checked" : "";
+        return `<label class="st-col-chip${chk ? " checked" : ""}"><input type="checkbox" value="${esc(c)}"${chk}/><span>${esc(c)}</span></label>`;
+      }).join("");
+      box.scrollTop = prevTop;
+
+      box.querySelectorAll("input[type=checkbox]").forEach(cb => {
+        cb.addEventListener("change", () => {
+          if (cb.checked) {
+            if (!this.predictorCols.includes(cb.value)) this.predictorCols.push(cb.value);
+          } else {
+            this.predictorCols = this.predictorCols.filter(x => x !== cb.value);
+          }
+          cb.closest(".st-col-chip").classList.toggle("checked", cb.checked);
+          this.root.querySelector("#mlPredCount").textContent = `(${this.predictorCols.length}/${usable.length})`;
+        });
+      });
+    }
+
+    renderLayerBuilder() {
+      const box = this.root.querySelector("#mlLayerBuilder");
+      const chips = this.nnLayers.map((units, i) => `
+        <span class="ml-layer-chip">
+          H${i + 1}
+          <input type="number" min="4" max="128" step="2" value="${units}" data-idx="${i}" aria-label="Neuronas capa ${i + 1}"/>
+          ${this.nnLayers.length > 1 ? `<button type="button" class="ml-layer-rm" data-rm="${i}" title="Quitar capa">×</button>` : ""}
+        </span>
+      `).join(`<span style="color:#94A3B8;font-weight:700;">→</span>`);
+      const addBtn = this.nnLayers.length < 5
+        ? `<button type="button" class="ml-layer-add" id="mlAddLayerBtn">${esc(this.t.addLayer)}</button>`
+        : "";
+      box.innerHTML = chips + addBtn;
+
+      box.querySelectorAll("input[type=number]").forEach(inp => {
+        inp.addEventListener("change", () => {
+          const idx = Number(inp.dataset.idx);
+          this.nnLayers[idx] = Math.max(4, Math.min(128, Math.round(Number(inp.value) || 16)));
+          inp.value = String(this.nnLayers[idx]);
+        });
+      });
+      box.querySelectorAll("[data-rm]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          this.nnLayers.splice(Number(btn.dataset.rm), 1);
+          this.renderLayerBuilder();
+        });
+      });
+      const add = box.querySelector("#mlAddLayerBtn");
+      if (add) {
+        add.addEventListener("click", () => {
+          const prev = this.nnLayers[this.nnLayers.length - 1] || 16;
+          this.nnLayers.push(Math.max(4, Math.round(prev / 2)));
+          this.renderLayerBuilder();
+        });
+      }
+    }
+
+    showError(msg) {
+      const box = this.root.querySelector("#mlErrorBox");
+      if (!msg) { box.style.display = "none"; return; }
+      box.textContent = "⚠️ " + msg;
+      box.style.display = "block";
+    }
+
+    runTraining() {
+      if (!this.dataset || this.isBusy) return;
+      this.isBusy = true;
+      this.showError("");
+      const btn = this.root.querySelector("#mlTrainBtn");
+      btn.disabled = true;
+      btn.textContent = this.t.training;
+
+      setTimeout(() => {
+        try {
+          const res = global.BivecStudioML.runFullMLPipeline(this.dataset, {
+            targetCol: this.targetCol,
+            predictorCols: this.predictorCols,
+            mode: this.targetCol === "__unsupervised__" ? "unsupervised" : "supervised",
+            kFolds: this.kFolds,
+            nnLayers: this.nnLayers,
+            nnActivation: this.nnActivation,
+            nnDropout: this.nnDropout,
+            nnLr: this.nnLr,
+            nnEpochs: this.nnEpochs,
+            seed: 42
+          });
+          if (res.error) {
+            this.showError(res.error);
+          } else {
+            this.lastRes = res;
+            this.initSimInputs();
+            this.renderKpis();
+            this.renderActiveTab();
+          }
+        } catch (err) {
+          this.showError("Error de entrenamiento: " + (err && err.message ? err.message : String(err)));
+        } finally {
+          this.isBusy = false;
+          btn.disabled = false;
+          btn.textContent = this.t.trainBtn;
+        }
+      }, 28);
+    }
+
+    initSimInputs() {
+      this.simInputs = {};
+      if (!this.lastRes || !this.lastRes.predictorBundle) return;
+      this.lastRes.predictorBundle.prep.specs.forEach(sp => {
+        this.simInputs[sp.col] = sp.kind === "numeric" ? Number(sp.median.toFixed(2)) : sp.mode;
+      });
+    }
+
+    renderKpis() {
+      const box = this.root.querySelector("#mlKpis");
+      const r = this.lastRes;
+      if (!r) { box.innerHTML = ""; return; }
+      const t = this.t;
+      if (r.task === "unsupervised") {
+        box.innerHTML = `
+          <div class="ml-kpi accent"><div class="ml-kpi-lbl">K-Means++ Óptimo</div><div class="ml-kpi-val">k = ${r.kmeans.k} clústeres</div><div class="ml-kpi-sub">Silhouette = ${r.kmeans.silhouette.toFixed(3)}</div></div>
+          <div class="ml-kpi purple"><div class="ml-kpi-lbl">Autoencoder Profundo</div><div class="ml-kpi-val">${r.autoencoder.nAnomalies} anomalías</div><div class="ml-kpi-sub">Umbral P95 MSE = ${r.autoencoder.thresholdP95.toFixed(3)}</div></div>
+          <div class="ml-kpi"><div class="ml-kpi-lbl">Arquitectura Neural</div><div class="ml-kpi-val">[${r.autoencoder.dims.join("-")}]</div><div class="ml-kpi-sub">${r.autoencoder.totalParams} parámetros MIT</div></div>
+          <div class="ml-kpi"><div class="ml-kpi-lbl">${esc(t.kpiMeta)}</div><div class="ml-kpi-val">n = ${r.nUsed}</div><div class="ml-kpi-sub">${r.elapsedMs} ms · 0 bytes subidos</div></div>
+        `;
+        return;
+      }
+      const w = r.winner;
+      const mName = w.metrics.primaryMetricName;
+      const nn = r.deepNN;
+      box.innerHTML = `
+        <div class="ml-kpi accent"><div class="ml-kpi-lbl">${esc(t.kpiWinner)}</div><div class="ml-kpi-val">${esc(w.label.split("(")[0].trim())}</div><div class="ml-kpi-sub">${mName} = ${w.metrics.primaryMetric.toFixed(3)} ± ${w.foldSd.toFixed(3)}</div></div>
+        <div class="ml-kpi"><div class="ml-kpi-lbl">${esc(t.kpiLift)}</div><div class="ml-kpi-val">+${r.liftOverBaseline.toFixed(3)}</div><div class="ml-kpi-sub">Base: ${r.baseline.metrics.primaryMetric.toFixed(3)} · ${r.kFolds}-Fold CV</div></div>
+        <div class="ml-kpi purple"><div class="ml-kpi-lbl">${esc(t.kpiNN)}</div><div class="ml-kpi-val">${mName} = ${nn.cvMetrics.primaryMetric.toFixed(3)}</div><div class="ml-kpi-sub">[${nn.dims.join("-")}] · ${nn.totalParams} params</div></div>
+        <div class="ml-kpi"><div class="ml-kpi-lbl">${esc(t.kpiMeta)}</div><div class="ml-kpi-val">n = ${r.nUsed} (${r.task})</div><div class="ml-kpi-sub">${r.elapsedMs} ms · 100 % local</div></div>
+      `;
+    }
+
+    renderActiveTab() {
+      const body = this.root.querySelector("#mlTabBody");
+      const r = this.lastRes;
+      if (!r && this.activeTab !== "l3") { body.innerHTML = ""; return; }
+
+      if (this.activeTab === "auto") this.renderTabAuto(body, r);
+      else if (this.activeTab === "nn") this.renderTabNN(body, r);
+      else if (this.activeTab === "diag") this.renderTabDiag(body, r);
+      else if (this.activeTab === "l3") this.renderTabLevel3(body);
+      else if (this.activeTab === "code") this.renderTabCode(body, r);
+    }
+
+    wrapSvgBlock(svgInfo, idKey, baseFileName) {
+      this.lastSvgs[idKey] = svgInfo;
+      return `
+        <div class="ml-svg-card" data-svgkey="${idKey}">
+          ${svgInfo.svg}
+          <div class="ml-svg-bar">
+            <span class="ml-svg-hint">🔍 ${esc(this.t.zoomHint)}</span>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="st-mini-btn" data-dl="png" data-key="${idKey}" data-fn="${baseFileName}.png">${esc(this.t.dlPng)}</button>
+              <button type="button" class="st-mini-btn" data-dl="svg" data-key="${idKey}" data-fn="${baseFileName}.svg">${esc(this.t.dlSvg)}</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    wireSvgInteractions(container) {
+      container.querySelectorAll(".ml-svg-card svg").forEach(svgEl => {
+        svgEl.addEventListener("click", () => {
+          const modal = this.root.querySelector("#mlZoomModal");
+          this.root.querySelector("#mlZoomInner").innerHTML = svgEl.outerHTML;
+          modal.style.display = "flex";
+        });
+      });
+      container.querySelectorAll("[data-dl]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const info = this.lastSvgs[btn.dataset.key];
+          if (!info || !global.BivecStudioExport) return;
+          if (btn.dataset.dl === "png") global.BivecStudioExport.downloadFreePng(info, btn.dataset.fn);
+          else global.BivecStudioExport.downloadFreeSvg(info, btn.dataset.fn);
+        });
+      });
+    }
+
+    renderTabAuto(body, r) {
+      if (r.task === "unsupervised") {
+        const diagSvg = global.BivecStudioMLCharts.renderDiagnosticsSvg(r);
+        const kRows = r.kScores.map(ks => `<tr><td>k = ${ks.k}</td><td>${ks.silhouette.toFixed(4)}</td><td>${ks.k === r.kmeans.k ? "★ Óptimo" : "—"}</td></tr>`).join("");
+        body.innerHTML = this.wrapSvgBlock(diagSvg, "unsup", "bivec_kmeans_autoencoder") + `
+          <div class="ml-table-wrap"><table class="ml-tbl"><thead><tr><th>Clústeres</th><th>Silhouette</th><th>Selección</th></tr></thead><tbody>${kRows}</tbody></table></div>
+        `;
+        this.wireSvgInteractions(body);
+        return;
+      }
+
+      const mainSvg = global.BivecStudioMLCharts.renderLeaderboardAndXaiSvg(r);
+      const isBin = r.task === "binary";
+      const isReg = r.task === "regression";
+      const headCols = isBin
+        ? "<th>Modelo</th><th>Nivel</th><th>AUC-ROC (CV)</th><th>Exactitud</th><th>F1</th><th>Brier</th>"
+        : (isReg
+          ? "<th>Modelo</th><th>Nivel</th><th>R² (CV)</th><th>RMSE</th><th>MAE</th><th>Pearson r</th>"
+          : "<th>Modelo</th><th>Nivel</th><th>F1-Macro (CV)</th><th>Exactitud</th><th>Log-Loss</th>");
+
+      const rowsHtml = r.leaderboard.map(m => {
+        const cls = m.id === r.winner.id ? "winner-row" : (m.id === "deep_mlp" ? "nn-row" : "");
+        const badge = m.level === 2 ? "🧠 Nivel 2" : (m.level === 1 ? "⚙️ Nivel 1" : "Base");
+        const met = m.metrics;
+        const cells = isBin
+          ? `<td>${met.auc.toFixed(3)} ± ${m.foldSd.toFixed(3)}</td><td>${(met.accuracy * 100).toFixed(1)}%</td><td>${met.f1.toFixed(3)}</td><td>${met.brier.toFixed(3)}</td>`
+          : (isReg
+            ? `<td>${met.r2.toFixed(3)} ± ${m.foldSd.toFixed(3)}</td><td>${met.rmse.toFixed(2)}</td><td>${met.mae.toFixed(2)}</td><td>${met.pearsonR.toFixed(3)}</td>`
+            : `<td>${met.f1.toFixed(3)} ± ${m.foldSd.toFixed(3)}</td><td>${(met.accuracy * 100).toFixed(1)}%</td><td>${met.logLoss.toFixed(3)}</td>`);
+        return `<tr class="${cls}"><td>${esc(m.label)}</td><td>${badge}</td>${cells}</tr>`;
+      }).join("");
+
+      const rulesHtml = (r.decisionRules || []).map(rl => `
+        <div class="ml-rule-card">
+          <div><strong>SI</strong> ${rl.conditions.length ? esc(rl.conditions.join(" Y ")) : "Todos los casos"}</div>
+          <span class="ml-rule-out">→ ${esc(rl.outcome)}</span>
+        </div>
+      `).join("");
+
+      body.innerHTML = this.wrapSvgBlock(mainSvg, "auto", "bivec_automl_xai") + `
+        <div class="ml-table-wrap" style="margin-bottom:14px;">
+          <table class="ml-tbl"><thead><tr>${headCols}</tr></thead><tbody>${rowsHtml}</tbody></table>
+        </div>
+        <h3 style="margin:8px 0 4px;font-size:.92rem;color:#0F172A;">📋 ${esc(this.t.rulesTitle)}</h3>
+        <div class="ml-rules-grid">${rulesHtml}</div>
+      `;
+      this.wireSvgInteractions(body);
+    }
+
+    renderTabNN(body, r) {
+      const nnObj = r.task === "unsupervised" ? r.autoencoder : r.deepNN;
+      const nnSvg = global.BivecStudioMLCharts.renderNeuralArchitectureAndLossSvg(nnObj);
+      const nnImps = (r.nnFeatureImportance || []).slice(0, 8);
+      const impRows = nnImps.map((f, idx) => `<tr><td>#${idx + 1}</td><td>${esc(f.feature)}</td><td>+${f.importance.toFixed(4)}</td><td>${f.relPct.toFixed(0)}%</td></tr>`).join("");
+
+      body.innerHTML = this.wrapSvgBlock(nnSvg, "nn", "bivec_deep_neural_network") + `
+        <div class="ml-hw-bar">
+          <span class="ml-hw-pill ok">Capas: [${nnObj.dims.join(" → ")}]</span>
+          <span class="ml-hw-pill">Parámetros: ${nnObj.totalParams}</span>
+          <span class="ml-hw-pill">Épocas: ${nnObj.epochsTrained}${nnObj.bestEpoch ? ` (Mejor: #${nnObj.bestEpoch})` : ""}</span>
+          <span class="ml-hw-pill">Optimizador: Adam + Cosine LR</span>
+          <span class="ml-hw-pill">Licencia: MIT</span>
+        </div>
+        ${nnImps.length ? `<div class="ml-table-wrap"><table class="ml-tbl"><thead><tr><th>Rango</th><th>Variable de entrada</th><th>Sensibilidad Neural (Δ)</th><th>Peso Relativo</th></tr></thead><tbody>${impRows}</tbody></table></div>` : ""}
+      `;
+      this.wireSvgInteractions(body);
+    }
+
+    renderTabDiag(body, r) {
+      const diagSvg = global.BivecStudioMLCharts.renderDiagnosticsSvg(r);
+      if (r.task === "unsupervised") {
+        const rows = (r.autoencoder.topAnomalies || []).map(a => `<tr><td>Fila #${a.rowIndex}</td><td>Clúster ${a.cluster}</td><td><strong>${a.error.toFixed(4)}</strong></td><td>⚠️ Atípico (&gt; P95)</td></tr>`).join("");
+        body.innerHTML = this.wrapSvgBlock(diagSvg, "diag", "bivec_ml_diagnostics") + `
+          <h3 style="margin:8px 0 8px;font-size:.92rem;">🚨 Top casos atípicos detectados por el Autoencoder Profundo</h3>
+          <div class="ml-table-wrap"><table class="ml-tbl"><thead><tr><th>Caso</th><th>Clúster</th><th>Error MSE</th><th>Estado</th></tr></thead><tbody>${rows}</tbody></table></div>
+        `;
+        this.wireSvgInteractions(body);
+        return;
+      }
+
+      const prep = r.predictorBundle.prep;
+      const topCols = (r.featureImportance || []).slice(0, 9).map(f => f.feature);
+      const specsToShow = topCols.length
+        ? topCols.map(c => prep.specs.find(s => s.col === c)).filter(Boolean)
+        : prep.specs.slice(0, 9);
+
+      const fieldsHtml = specsToShow.map(sp => {
+        const cur = this.simInputs[sp.col];
+        if (sp.kind === "numeric") {
+          const step = (sp.max - sp.min) > 20 ? "1" : "0.1";
+          return `<div class="ml-whatif-field"><label title="${esc(sp.col)}">${esc(sp.col)}</label><input type="number" step="${step}" data-simcol="${esc(sp.col)}" value="${cur !== undefined ? cur : sp.median.toFixed(2)}"/></div>`;
+        }
+        const opts = sp.levels.filter(l => l !== "__other__").map(l => `<option value="${esc(l)}"${String(cur) === l ? " selected" : ""}>${esc(l)}</option>`).join("");
+        return `<div class="ml-whatif-field"><label title="${esc(sp.col)}">${esc(sp.col)}</label><select data-simcol="${esc(sp.col)}">${opts}</select></div>`;
+      }).join("");
+
+      body.innerHTML = this.wrapSvgBlock(diagSvg, "diag", "bivec_ml_diagnostics") + `
+        <div style="border:1.5px solid #CBD5E1;border-radius:12px;padding:14px;background:#F8FAFC;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+            <div>
+              <h3 style="margin:0;font-size:.95rem;color:#0F172A;">🎯 ${esc(this.t.simTitle)}</h3>
+              <p style="margin:3px 0 0;font-size:.78rem;color:#475569;">${esc(this.t.simSub)}</p>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="st-mini-btn${!this.simUseNN ? " active" : ""}" id="mlSimUseWin">${esc(this.t.simWinner)}</button>
+              <button type="button" class="st-mini-btn${this.simUseNN ? " active" : ""}" id="mlSimUseNN">${esc(this.t.simNN)}</button>
+            </div>
+          </div>
+          <div class="ml-whatif-grid">${fieldsHtml}</div>
+          <div id="mlWhatIfResult" class="ml-whatif-result"></div>
+        </div>
+      `;
+      this.wireSvgInteractions(body);
+
+      body.querySelectorAll("[data-simcol]").forEach(el => {
+        el.addEventListener("input", () => {
+          this.simInputs[el.dataset.simcol] = el.type === "number" ? Number(el.value) : el.value;
+          this.updateWhatIfOutput(body);
+        });
+        el.addEventListener("change", () => {
+          this.simInputs[el.dataset.simcol] = el.type === "number" ? Number(el.value) : el.value;
+          this.updateWhatIfOutput(body);
+        });
+      });
+      body.querySelector("#mlSimUseWin").addEventListener("click", () => { this.simUseNN = false; this.renderTabDiag(body, r); });
+      body.querySelector("#mlSimUseNN").addEventListener("click", () => { this.simUseNN = true; this.renderTabDiag(body, r); });
+      this.updateWhatIfOutput(body);
+    }
+
+    updateWhatIfOutput(container) {
+      const box = container.querySelector("#mlWhatIfResult");
+      if (!box || !this.lastRes) return;
+      const bundle = this.simUseNN ? this.lastRes.nnPredictorBundle : this.lastRes.predictorBundle;
+      const pred = global.BivecStudioML.predictSingleWithExplanation(bundle, this.simInputs);
+      const mainDisplay = pred.task === "binary"
+        ? `${esc(pred.label)} (${(pred.value * 100).toFixed(1)} %)`
+        : (pred.task === "multiclass" ? `${esc(pred.label)} (${(pred.value * 100).toFixed(1)} %)` : `${Number(pred.value).toFixed(2)}`);
+
+      const driversHtml = pred.topDrivers.map(d => {
+        const sign = d.delta >= 0 ? "+" : "";
+        const cls = d.delta >= 0 ? "ml-driver-pos" : "ml-driver-neg";
+        const disp = pred.task === "regression" ? `${sign}${d.delta.toFixed(2)}` : `${sign}${(d.delta * 100).toFixed(1)} pp`;
+        return `<div class="ml-driver-row"><span>${esc(d.feature)} = <strong>${esc(d.value)}</strong></span><span class="${cls}">${disp}</span></div>`;
+      }).join("");
+
+      box.innerHTML = `
+        <div>
+          <div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:#94A3B8;">${esc(this.t.simPredLbl)} · ${esc(bundle.modelLabel)}</div>
+          <div style="font-size:1.55rem;font-weight:800;margin-top:4px;color:#5EEAD4;">${mainDisplay}</div>
+          <div style="font-size:.75rem;color:#CBD5E1;margin-top:4px;">Objetivo: ${esc(this.lastRes.targetCol)}</div>
+        </div>
+        <div>
+          <div style="font-size:.74rem;font-weight:700;color:#CBD5E1;margin-bottom:4px;">${esc(this.t.simDrivers)}</div>
+          ${driversHtml}
+        </div>
+      `;
+    }
+
+    renderTabLevel3(body) {
+      const t = this.t;
+      const textCols = this.getTextCols();
+      if (!this.selectedTextCol && textCols.length) this.selectedTextCol = textCols[0];
+
+      const hwHtml = `
+        <div class="ml-hw-bar">
+          <span class="ml-hw-pill ${this.hw.hasWebGPU ? "ok" : ""}">${this.hw.hasWebGPU ? "✅ WebGPU Detectado" : "⚙️ Modo WASM CPU (Universal)"}</span>
+          <span class="ml-hw-pill">💻 ${esc(this.hw.ram)}</span>
+          <span class="ml-hw-pill">🧵 ${esc(this.hw.cores)}</span>
+          <span class="ml-hw-pill ok">🔒 0 bytes subidos · \$0 servidor</span>
+        </div>
+      `;
+
+      const colPicker = textCols.length
+        ? `<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;">
+             <label for="mlTextColSel" style="font-size:.8rem;font-weight:700;color:#334155;">${esc(t.l3TextCol)}:</label>
+             <select id="mlTextColSel" style="padding:7px 10px;border-radius:8px;border:1px solid #CBD5E1;font-size:.84rem;">${textCols.map(c => `<option value="${esc(c)}"${c === this.selectedTextCol ? " selected" : ""}>${esc(c)}</option>`).join("")}</select>
+             <button type="button" id="mlRunInstantNlp" class="st-mini-btn" style="background:#0F766E;color:#FFF;border-color:#0F766E;padding:8px 12px;">${esc(t.l3RunInstant)}</button>
+           </div>`
+        : `<div style="padding:12px;border-radius:10px;background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;font-size:.84rem;margin-bottom:12px;">💡 ${esc(t.l3NoText)}</div>`;
+
+      body.innerHTML = `
+        <p style="margin:0 0 10px;font-size:.84rem;color:#334155;line-height:1.5;">${esc(t.l3Intro)}</p>
+        ${hwHtml}
+        ${colPicker}
+        <h3 style="margin:6px 0 4px;font-size:.9rem;color:#0F172A;">🤖 ${esc(t.l3OptInTitle)}</h3>
+        <div class="ml-model-cards">
+          <div class="ml-model-card">
+            <span class="ml-badge-mit">Apache-2.0 · ~23 MB · ONNX/WebGPU</span>
+            <h4>${esc(t.l3Card1Title)}</h4>
+            <p>${esc(t.l3Card1Desc)}</p>
+            <div class="ml-progress" id="mlProgEmb"><div class="ml-progress-bar"></div></div>
+            <button type="button" class="st-mini-btn" id="mlBtnHfEmb" ${!textCols.length ? "disabled" : ""}>⚡ ${esc(t.l3Activate)}</button>
+          </div>
+          <div class="ml-model-card">
+            <span class="ml-badge-mit">Apache-2.0 · ~68 MB · 5 Idiomas</span>
+            <h4>${esc(t.l3Card2Title)}</h4>
+            <p>${esc(t.l3Card2Desc)}</p>
+            <div class="ml-progress" id="mlProgSent"><div class="ml-progress-bar"></div></div>
+            <button type="button" class="st-mini-btn" id="mlBtnHfSent" ${!textCols.length ? "disabled" : ""}>⚡ ${esc(t.l3Activate)}</button>
+          </div>
+        </div>
+        <div id="mlL3Status" style="font-size:.8rem;color:#475569;margin-bottom:10px;"></div>
+        <div id="mlL3Output"></div>
+      `;
+
+      const sel = body.querySelector("#mlTextColSel");
+      if (sel) sel.addEventListener("change", e => { this.selectedTextCol = e.target.value; });
+
+      const runInst = body.querySelector("#mlRunInstantNlp");
+      if (runInst) {
+        runInst.addEventListener("click", () => {
+          const texts = this.dataset.rows.map(r => r[this.selectedTextCol]).filter(Boolean);
+          this.lastNlpRes = global.BivecStudioML.runInstantTextNLP(texts, 3, 42);
+          this.renderLevel3Output(body);
+        });
+      }
+
+      const btnEmb = body.querySelector("#mlBtnHfEmb");
+      if (btnEmb) btnEmb.addEventListener("click", () => this.runPretrainedTransformer(body, "embeddings"));
+      const btnSent = body.querySelector("#mlBtnHfSent");
+      if (btnSent) btnSent.addEventListener("click", () => this.runPretrainedTransformer(body, "sentiment"));
+
+      // Auto-run 0-MB instant NLP if dataset has text column
+      if (textCols.length && !this.lastNlpRes) {
+        const texts = this.dataset.rows.map(r => r[this.selectedTextCol]).filter(Boolean);
+        this.lastNlpRes = global.BivecStudioML.runInstantTextNLP(texts, 3, 42);
+      }
+      if (this.lastNlpRes) this.renderLevel3Output(body);
+    }
+
+    async runPretrainedTransformer(body, taskKind) {
+      const status = body.querySelector("#mlL3Status");
+      const progBox = body.querySelector(taskKind === "embeddings" ? "#mlProgEmb" : "#mlProgSent");
+      const progBar = progBox.querySelector(".ml-progress-bar");
+      const texts = this.dataset.rows.map(r => String(r[this.selectedTextCol] || "").trim()).filter(Boolean).slice(0, 120);
+      if (!texts.length) return;
+
+      progBox.style.display = "block";
+      progBar.style.width = "10%";
+      status.textContent = "⏳ Cargando runtime abierto @huggingface/transformers (ONNX/WASM)...";
+
+      try {
+        if (!this.transformersMod) {
+          this.transformersMod = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.4.0/+esm");
+          if (this.transformersMod.env) {
+            this.transformersMod.env.allowLocalModels = false;
+            this.transformersMod.env.useBrowserCache = true;
+          }
+        }
+        const { pipeline } = this.transformersMod;
+        const onProg = p => {
+          if (p && typeof p.progress === "number") {
+            progBar.style.width = `${Math.max(12, Math.min(96, Math.round(p.progress)))}%`;
+            status.textContent = `⬇ Descargando pesos abiertos a la caché de tu navegador (${Math.round(p.progress)}%)...`;
+          }
+        };
+
+        if (taskKind === "embeddings") {
+          const extractor = await pipeline("feature-extraction", "Xenova/all-MiniLM-L6-v2", { dtype: "q8", progress_callback: onProg });
+          status.textContent = `🧠 Calculando embeddings neuronales 384-D en tu equipo (${texts.length} textos)...`;
+          const vecs = [];
+          for (let i = 0; i < texts.length; i++) {
+            const out = await extractor(texts[i], { pooling: "mean", normalize: true });
+            vecs.push(Array.from(out.data));
+          }
+          const pca = global.BivecStudioML.computePCA2D(vecs);
+          const km = global.BivecStudioML.runKMeansPlusPlus(vecs, 3, () => Math.random());
+          const base = global.BivecStudioML.runInstantTextNLP(texts, 3, 42);
+          this.lastNlpRes = {
+            ...base,
+            engine: "Transformers.js · all-MiniLM-L6-v2 (384-D)",
+            pca,
+            kmeans: km,
+            samples: texts.slice(0, 12).map((txt, i) => ({
+              text: txt.slice(0, 160),
+              cluster: km.labels[i] + 1,
+              sentiment: base.sentiments[i].label,
+              confidence: base.sentiments[i].score
+            }))
+          };
+        } else {
+          const clf = await pipeline("sentiment-analysis", "Xenova/distilbert-base-multilingual-cased-sentiments-student", { dtype: "q8", progress_callback: onProg });
+          status.textContent = `🧠 Clasificando sentimiento multilingüe localmente (${texts.length} textos)...`;
+          const sentCounts = { Positive: 0, Neutral: 0, Negative: 0 };
+          const sentiments = [];
+          for (let i = 0; i < texts.length; i++) {
+            const out = await clf(texts[i].slice(0, 420));
+            const rawLbl = String((out && out[0] && out[0].label) || "neutral").toLowerCase();
+            const norm = rawLbl.includes("pos") ? "Positive" : (rawLbl.includes("neg") ? "Negative" : "Neutral");
+            sentCounts[norm]++;
+            sentiments.push({ label: norm, score: (out && out[0] && out[0].score) || 0.7 });
+          }
+          const base = global.BivecStudioML.runInstantTextNLP(texts, 3, 42);
+          this.lastNlpRes = {
+            ...base,
+            engine: "Transformers.js · DistilBERT Multilingüe",
+            sentiments,
+            sentCounts,
+            samples: texts.slice(0, 12).map((txt, i) => ({
+              text: txt.slice(0, 160),
+              cluster: base.kmeans.labels[i] + 1,
+              sentiment: sentiments[i].label,
+              confidence: sentiments[i].score
+            }))
+          };
+        }
+        progBar.style.width = "100%";
+        status.textContent = "✅ Modelo abierto ejecutado 100 % local en tu navegador (0 bytes subidos).";
+        this.renderLevel3Output(body);
+      } catch (err) {
+        status.textContent = `⚠️ No se pudo cargar el modelo ONNX remoto (${err.message}). El motor instantáneo 0-MB sigue activo abajo.`;
+      }
+    }
+
+    renderLevel3Output(body) {
+      const out = body.querySelector("#mlL3Output");
+      if (!out || !this.lastNlpRes) return;
+      const nlp = this.lastNlpRes;
+      const semSvg = global.BivecStudioMLCharts.renderSemanticMapSvg(nlp);
+      const termsHtml = (nlp.clusterTerms || []).map((terms, i) => `<span class="ml-hw-pill"><strong>Clúster ${i + 1}:</strong> ${esc(terms.join(", ") || "—")}</span>`).join("");
+      const sampleRows = (nlp.samples || []).map(s => `<tr><td>Clúster ${s.cluster}</td><td><strong>${esc(s.sentiment)}</strong> (${Math.round(s.confidence * 100)}%)</td><td style="white-space:normal;min-width:220px;">${esc(s.text)}</td></tr>`).join("");
+
+      out.innerHTML = this.wrapSvgBlock(semSvg, "l3", "bivec_semantic_map") + `
+        <div class="ml-hw-bar">${termsHtml}</div>
+        <div class="ml-table-wrap"><table class="ml-tbl"><thead><tr><th>Clúster</th><th>Sentimiento</th><th>Muestra de texto</th></tr></thead><tbody>${sampleRows}</tbody></table></div>
+      `;
+      this.wireSvgInteractions(out);
+    }
+
+    renderTabCode(body, r) {
+      const t = this.t;
+      const apa = global.BivecStudioML.generateApaTripodText(r, this.lang);
+      const py = global.BivecStudioML.generatePythonCode(r);
+      const rCode = global.BivecStudioML.generateRCode(r);
+
+      body.innerHTML = `
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+          <button type="button" class="st-mini-btn" id="mlDlJson" style="background:#7C3AED;color:#FFF;border-color:#7C3AED;padding:8px 13px;">${esc(t.dlModelJson)}</button>
+          <button type="button" class="st-mini-btn" id="mlDlDocx" style="padding:8px 13px;">${esc(t.dlDocx)}</button>
+          <button type="button" class="st-mini-btn" id="mlDlZip" style="background:#0F172A;color:#FFF;border-color:#0F172A;padding:8px 13px;">${esc(t.dlZip)}</button>
+        </div>
+
+        <div style="padding:12px 14px;border-radius:10px;background:#F0FDFA;border:1px solid #99F6E4;margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+            <strong style="font-size:.84rem;color:#0F766E;">📝 ${esc(t.apaTitle)}</strong>
+            <button type="button" class="st-mini-btn" data-copy="apa">${esc(t.codeCopy)}</button>
+          </div>
+          <p id="mlApaText" style="margin:0;font-size:.84rem;line-height:1.55;color:#0F172A;">${esc(apa)}</p>
+        </div>
+
+        <div style="margin-bottom:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong style="font-size:.84rem;color:#0F172A;">🐍 ${esc(t.pyTitle)}</strong>
+            <button type="button" class="st-mini-btn" data-copy="py">${esc(t.codeCopy)}</button>
+          </div>
+          <pre class="ml-code-box" id="mlPyBox">${esc(py)}</pre>
+        </div>
+
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong style="font-size:.84rem;color:#0F172A;">📊 ${esc(t.rTitle)}</strong>
+            <button type="button" class="st-mini-btn" data-copy="r">${esc(t.codeCopy)}</button>
+          </div>
+          <pre class="ml-code-box" id="mlRBox">${esc(rCode)}</pre>
+        </div>
+      `;
+
+      body.querySelectorAll("[data-copy]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const map = { apa, py, r: rCode };
+          try {
+            await navigator.clipboard.writeText(map[btn.dataset.copy] || "");
+            btn.textContent = t.codeCopied;
+            setTimeout(() => { btn.textContent = t.codeCopy; }, 1600);
+          } catch {}
+        });
+      });
+
+      body.querySelector("#mlDlJson").addEventListener("click", () => {
+        const jsonStr = global.BivecStudioML.serializeModelJson(r);
+        const blob = new Blob([jsonStr], { type: "application/json;charset=utf-8" });
+        global.BivecStudioExport.triggerDownload(blob, "bivec_mit_model.bivec-model.json");
+      });
+
+      body.querySelector("#mlDlDocx").addEventListener("click", () => {
+        if (!global.BivecStudioExport) return;
+        const tblHeaders = r.task === "unsupervised" ? ["Cluster", "n"] : ["Model", "Metric", "Score (CV)"];
+        const tblRows = r.task === "unsupervised"
+          ? r.kmeans.counts.map((c, i) => [`Cluster ${i + 1}`, String(c)])
+          : r.leaderboard.map(m => [m.label, m.metrics.primaryMetricName, m.metrics.primaryMetric.toFixed(3)]);
+        const docxBlob = global.BivecStudioExport.buildManuscriptDocxBytes({
+          moduleId: "neural_ml",
+          lang: this.lang,
+          title: `BIVEC ML & Neural Studio Report — ${this.datasetName}`,
+          note: `TRIPOD-AI / MIT Local Validation (n=${r.nUsed})`,
+          headers: tblHeaders,
+          rows: tblRows,
+          methodsText: apa
+        });
+        global.BivecStudioExport.triggerDownload(docxBlob, "BIVEC_ML_Neural_TRIPOD_Report.docx");
+      });
+
+      body.querySelector("#mlDlZip").addEventListener("click", async () => {
+        if (!global.BivecStudioExport) return;
+        const mainSvg = r.task === "unsupervised"
+          ? global.BivecStudioMLCharts.renderDiagnosticsSvg(r)
+          : global.BivecStudioMLCharts.renderLeaderboardAndXaiSvg(r);
+        const nnSvg = global.BivecStudioMLCharts.renderNeuralArchitectureAndLossSvg(r.task === "unsupervised" ? r.autoencoder : r.deepNN);
+        const diagSvg = global.BivecStudioMLCharts.renderDiagnosticsSvg(r);
+        await global.BivecStudioExport.exportAntiReviewerZip({
+          moduleId: "neural_ml",
+          baseName: "bivec_ml_neural",
+          bundleTitle: `BIVEC ML & Neural Studio — ${this.datasetName}`,
+          datasetName: this.datasetName,
+          datasetRows: r.nUsed,
+          outLang: this.lang,
+          svgInfo: mainSvg,
+          extraSvgs: [
+            { tag: "Neural_Architecture_Loss", svgInfo: nnSvg },
+            { tag: "Diagnostics", svgInfo: diagSvg }
+          ],
+          tableTitle: `AutoML & Deep Neural Benchmark (${this.datasetName})`,
+          tableHeaders: r.task === "unsupervised" ? ["Cluster", "n"] : ["Model", "Primary Metric"],
+          tableRows: r.task === "unsupervised"
+            ? r.kmeans.counts.map((c, i) => [`Cluster ${i + 1}`, String(c)])
+            : r.leaderboard.map(m => [m.label, m.metrics.primaryMetric.toFixed(3)]),
+          tableNote: `100% browser-local MIT execution (seed=${r.seed}, n=${r.nUsed}).`,
+          methodsText: apa,
+          pyScript: py,
+          rScript: rCode
+        });
+      });
+    }
+  }
+
+  global.BivecStudioMLBoot = function (selector, lang) {
+    const el = typeof selector === "string" ? document.querySelector(selector) : selector;
+    if (!el) return;
+    const app = new BivecMLStudioApp(el, lang);
+    app.boot();
+    global.__bivecMLApp = app;
+  };
+})(typeof window !== "undefined" ? window : globalThis);

@@ -1,0 +1,31 @@
+# BIVEC Open Lab / BIVEC Studio — Agent & OpenCode Playbook
+
+This repository hosts **https://somosbivec.com/**, a 100% browser-local, zero-upload scientific statistics, psychometrics, text-mining (IRaMuTeQ Reinert), and Machine Learning / Deep Neural Network platform deployed automatically from `main` to **Cloudflare Pages** (`somosbivec`).
+
+## Golden Architectural Rules
+1. **100% Client-Side Privacy (Zero PII Upload):** Every analysis (Table 1, BioPlot, ROC, Kaplan-Meier, Bland-Altman, IRaMuTeQ, Survey Cleaner, AutoML, Deep Neural Nets, and optional Transformers.js ONNX/WebGPU) MUST run strictly inside the user's browser. Never send raw user rows or PII to external servers.
+2. **MIT Open-Source Vanilla Stack (Zero Build Traps):** Pure HTML5, CSS3, and modular ES2020 JavaScript under `shared/`. No fragile bundler required — every script works directly in browsers AND in Node.js for CLI testing (`node --check`, `node tests/...`).
+3. **Cloudflare Free-Tier Guardrails:**
+   - Cloudflare Pages max single file size = **25 MiB** (never commit large ML weights into git; Level 3 ONNX weights stream directly from Hugging Face CDN into the user's browser cache).
+   - `_headers` max rule count = **100** (currently ~58). Always keep `'wasm-unsafe-eval'` in `script-src` and `https://huggingface.co https://*.hf.co` in `connect-src`.
+   - Cloudflare Workers Free = **100k req/day, 10 ms CPU/invocation, 128 MB RAM**; Workers AI Free = **10,000 Neurons/day**. Keep heavy math/training client-side!
+
+## Core Studio Engines (`shared/studio/`)
+- `bivec-studio-io.js` — Hardened parser for `.xlsx` (multi-sheet), `.sav`/`.zsav` (native SPSS binary), `.csv`/`.tsv`, `.docx`, `.txt`. Stress-tested on 5,000 severely broken datasets (0 defects).
+- `bivec-studio-stats.js` — Exact Table 1, BioPlot, DeLong ROC, Kaplan-Meier, Bland-Altman.
+- `bivec-studio-reinert.js` — IRaMuTeQ Web (CHD, Similarity Network, 2D CA, `*variables`).
+- `bivec-studio-ml.js` — **MIT AutoML + Deep Neural Network Engine (v25.0):** leakage-free k-fold CV (Ridge/Logistic/Softmax, CART + IF-THEN rules, Random Forest, Gradient Boosting GBDT, KNN), Deep MLP + Anomaly Autoencoder (Backprop, Adam, Cosine LR, Dropout, Early Stopping), K-Means++ + PCA, XAI Permutation Importance + What-If explainer, and Python (scikit-learn + PyTorch) / R / TRIPOD-AI / `.bivec-model.json` codegen.
+- `bivec-studio-ml-charts.js` & `bivec-studio-ml-ui.js` — Publication SVGs + 5-language UI + opt-in Level 3 `@huggingface/transformers` (ONNX/WebGPU).
+- `bivec-studio-export.js` — 600 DPI PackBits TIFF, PNG, SVG, Word `.docx`, and Anti-Reviewer `.zip`.
+
+## Quick Verification Commands (Works in OpenCode & Any Local Shell)
+```bash
+# 1. Syntax check all Studio & ML modules
+for f in shared/studio/*.js shared/careless-audit/*.js; do node --check "$f" || exit 1; done
+
+# 2. Run MIT AutoML + Deep Neural Network verification suite
+node tests/verify_ml_engine.js
+
+# 3. Validate sitemap XML and JSON-LD integrity
+python3 -c 'import xml.etree.ElementTree as ET; r=ET.parse("sitemap.xml").getroot(); print("Sitemap URLs:", len(r))'
+```

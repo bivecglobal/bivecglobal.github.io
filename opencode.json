@@ -1,0 +1,15 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    "AGENTS.md"
+  ],
+  "watcher": {
+    "ignore": [
+      "node_modules/**",
+      ".git/**",
+      "**/*.pdf",
+      "**/*.png",
+      "**/*.webp"
+    ]
+  }
+}
