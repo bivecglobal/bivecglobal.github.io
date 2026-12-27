@@ -365,7 +365,7 @@ function loadXlsxLib() {
   if (typeof XLSX !== "undefined") return Promise.resolve();
   return new Promise((res, rej) => {
     const s = document.createElement("script");
-    s.src = "/shared/vendor/xlsx-0.20.3.full.min.js?v=20261227v264";
+    s.src = "/shared/vendor/xlsx-0.20.3.full.min.js?v=20261227v280";
     s.onload = () => res();
     s.onerror = () => rej(new Error("No se pudo cargar el lector de Excel/CSV. Revisa tu conexión."));
     document.head.appendChild(s);
@@ -1276,6 +1276,50 @@ function downloadAuditPdfCert(btn) {
   document.head.appendChild(s);
 }
 
+async function downloadAuditWordAnnex(btn) {
+  if (!lastAudit) return;
+  const orig = btn ? btn.textContent : "";
+  if (btn) { btn.disabled = true; btn.textContent = "Generando Word..."; }
+  try {
+    if (!window.BivecDocxApa7 || !window.BivecDocxApa7.downloadTableDocx) {
+      await new Promise((res, rej) => {
+        const s = document.createElement("script");
+        s.src = "/shared/bivec-docx-apa7.js?v=20261227v280";
+        s.onload = res;
+        s.onerror = rej;
+        document.head.appendChild(s);
+      });
+    }
+    const a = lastAudit;
+    const fmt2 = v => (v === null || v === undefined || Number.isNaN(v)) ? "-" : v.toFixed(2).replace(".", ",");
+    const retPct = a.totalN ? ((a.validN / a.totalN) * 100).toFixed(1).replace(".", ",") : "0,0";
+    const rows = (a.scales || []).map(s => [
+      String(s.name || ""),
+      String(s.k || 0),
+      fmt2(s.mean),
+      fmt2(s.sd),
+      fmt2(s.alpha),
+      fmt2(s.omega)
+    ]);
+    const apaTxt = document.getElementById("auditApaText")?.textContent || "";
+    window.BivecDocxApa7.downloadTableDocx({
+      filename: `Anexo_CIER_Auditoria_${a.inst.code}.docx`,
+      tableNumber: "Tabla A1",
+      tableTitle: `Auditoría de Calidad de Datos (C/IER) y Fiabilidad de ${a.inst.name} (N inicial = ${a.totalN}; n válido = ${a.validN}; retención = ${retPct} %)`,
+      headers: ["Escala / Dominio", "Ítems", "M", "DE", "α Cronbach", "ω McDonald"],
+      rows,
+      note: `Depuración determinista local (0 % IA generativa, 0 PII) mediante criterios LongString / IRV / consistencia interna (Ward y Meade, 2023). Casos excluidos por respuesta descuidada: ${a.flaggedN}. Huella SHA-256 del archivo: ${(parsedHash || "local").slice(0, 24)}.`,
+      narrativeParagraph: apaTxt,
+      toolSlug: "auditoria-cier-colaborar",
+      lang: "es"
+    });
+  } catch (e) {
+    console.error(e);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = orig; }
+  }
+}
+
 function runColabDemoSample() {
   const instVal = document.getElementById("dInst").value || "bf-es-1.3";
   const inst = INSTRUMENTS[instVal] || INSTRUMENTS["bf-es-1.3"];
@@ -1618,8 +1662,8 @@ document.getElementById("dataForm").addEventListener("submit", async (ev) => {
     try { localStorage.setItem("bivec_last_contrib_receipt_v1", JSON.stringify(lastReceipt)); } catch (e) {}
     updateCalendarLinks();
 
-    const rewardBanner = rewardWon
-      ? `<div style="margin:.45rem 0;padding:.55rem .75rem;border-radius:8px;background:#ECFDF5;border:1px solid #86EFAC;color:#0F766E;font-weight:700;">✓ ¡Gracias! Se acreditó automáticamente +1 Pase de Estudio gratis ($29 · cupo 500) en tu cuenta.</div>`
+    const rewardBanner = (rewardWon || accepted >= 30)
+      ? `<div style="margin:.45rem 0;padding:.55rem .75rem;border-radius:8px;background:#ECFDF5;border:1px solid #86EFAC;color:#0F766E;font-weight:700;">✓ Aporte verificado (n = ${accepted}, k-anonimato ≥ 30): tu Certificado de Auditoría C/IER y atribución CRediT para Anexo de Tesis ya están listos para descargar.</div>`
       : "";
     const dupNote = dupBatch
       ? `<strong>Archivo ya registrado previamente</strong> (0 duplicados agregados). Conserva tu comprobante original.<br>`
@@ -1962,7 +2006,7 @@ async function openConstanciaPreview(rec, isSample) {
     card.querySelector("#bivecCertDlDocx").onclick = async () => {
       if (!window.BivecDocxApa7 || !window.BivecDocxApa7.downloadImageAnnexDocx) {
         try {
-          await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "/shared/bivec-docx-apa7.js?v=20261227v264"; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+          await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "/shared/bivec-docx-apa7.js?v=20261227v280"; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
         } catch (e) {}
       }
       if (window.BivecDocxApa7 && window.BivecDocxApa7.downloadImageAnnexDocx) {

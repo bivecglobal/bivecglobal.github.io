@@ -103,17 +103,17 @@
 }
 </script>
   <link rel="preconnect" href="https://api.somosbivec.com" crossorigin />
-  <script src="../shared/bivec-apa-citation.js?v=20261227v270" defer></script>
-  <script src="../shared/bivec-consent-legal.js?v=20261227v270" defer></script>
-  <script src="../shared/bivec-paywall.js?v=20261227v270" defer></script>
-  <script src="../shared/bivec-docx-apa7.js?v=20261227v270" defer></script>
-  <script src="../shared/bivec-local-roster.js?v=20261227v270" defer></script>
-  <script src="../shared/bivec-download.js?v=20261227v270" defer></script>
-  <script src="../shared/bivec-panel-partner.js?v=20261227v270" defer></script>
-  <script src="./cbi-b2b-v2.js?v=20261227v270" defer></script>
+  <script src="../shared/bivec-apa-citation.js?v=20261227v280" defer></script>
+  <script src="../shared/bivec-consent-legal.js?v=20261227v280" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261227v280" defer></script>
+  <script src="../shared/bivec-docx-apa7.js?v=20261227v280" defer></script>
+  <script src="../shared/bivec-local-roster.js?v=20261227v280" defer></script>
+  <script src="../shared/bivec-download.js?v=20261227v280" defer></script>
+  <script src="../shared/bivec-panel-partner.js?v=20261227v280" defer></script>
+  <script src="./cbi-b2b-v2.js?v=20261227v280" defer></script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/test-burnout-cbi/cbi-app.css?v=20261227v270">
+  <link rel="stylesheet" href="/test-burnout-cbi/cbi-app.css?v=20261227v280">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 </head>
 <body>
@@ -214,7 +214,7 @@
       <input type="checkbox" id="chkConsent" onchange="onCbiConsentChange(this)" />
       <label for="chkConsent" style="cursor:pointer;">
         <strong>Participo voluntariamente y me comprometo a leer cada pregunta con atención.</strong>
-        <span id="consentLegalTxt">Mis respuestas son anónimas (sin nombres ni correos) y tienen fines orientativos (el burnout es un fenómeno laboral CIE-11 QD85, no un diagnóstico médico).</span>
+        <span id="consentLegalTxt">Mis respuestas son anónimas (sin nombre, correo ni IP), tienen fines orientativos (CIE-11 QD85) y, si soy mayor de 18 años, mis puntajes numéricos podrán sumarse a los baremos abiertos de BIVEC.</span>
         <button type="button" onclick="openCbiConsentSheet()">Leer hoja de consentimiento</button>
       </label>
     </div>
@@ -448,12 +448,8 @@
       </details>
 
       <label style="display:flex;gap:0.55rem;align-items:flex-start;font-size:0.83rem;color:#334155;margin:0.6rem 0 0.5rem;cursor:pointer;">
-        <input type="checkbox" id="chkNormConsent" style="margin-top:3px;width:17px;height:17px;accent-color:var(--accent);flex-shrink:0;" onchange="var w=document.getElementById('chkHfConsentWrap');if(w)w.style.display=this.checked?'flex':'none';if(!this.checked){var h=document.getElementById('chkHfConsent');if(h)h.checked=false;}" aria-label="Aportar respuestas anónimas para baremos" />
-        <span>Opcional: declaro tener 18 años o más y autorizo aportar mis respuestas <strong>100 % anónimas (sin nombres ni correos)</strong> al protocolo abierto de baremación hispanohablante del CBI-19.</span>
-      </label>
-      <label id="chkHfConsentWrap" style="display:none;gap:0.55rem;align-items:flex-start;font-size:0.8rem;color:#475569;margin:0 0 0.4rem 1.45rem;cursor:pointer;">
-        <input type="checkbox" id="chkHfConsent" style="margin-top:3px;width:16px;height:16px;accent-color:var(--accent);flex-shrink:0;" aria-label="Autorizar publicación anónima en repositorio abierto" />
-        <span>Opcional: autorizo también incluir este registro anónimo (tiempos por ítem, país y escolaridad, sin datos personales) en datasets científicos abiertos y Hugging Face.</span>
+        <input type="checkbox" id="chkNormConsent" onchange="this.dataset.userTouched='1'" style="margin-top:3px;width:17px;height:17px;accent-color:var(--accent);flex-shrink:0;" aria-label="Incluir puntajes anónimos en los baremos abiertos" />
+        <span><strong>Aporte anónimo a baremos abiertos (mayores de 18 años):</strong> incluido según tu consentimiento inicial, sin nombre, correo ni IP. Desmarca esta casilla si prefieres que tu respuesta no se sume.</span>
       </label>
         </div>
       </details>
@@ -702,6 +698,6 @@
   </div>
 </div>
 
-<script src="/test-burnout-cbi/cbi-app.js?v=20261227v270" defer></script>
+<script src="/test-burnout-cbi/cbi-app.js?v=20261227v280" defer></script>
 </body>
 </html>

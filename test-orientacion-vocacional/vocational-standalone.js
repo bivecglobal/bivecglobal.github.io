@@ -3006,7 +3006,7 @@
         rt_median_ms: rtMed,
         rt_fast_pct: rts.length ? Math.round((fastCnt / rts.length) * 100) : 0,
         norm_consent: true,
-        consent_hf: Boolean(el("vocAdultHfConsent")?.checked),
+        consent_hf: false,
         consent_accepted: Boolean(el("chkConsent") && el("chkConsent").checked),
         consent_ts: Math.floor(Date.now() / 1000),
         paradata_v1: buildParadataV1Payload({

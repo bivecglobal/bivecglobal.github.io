@@ -340,6 +340,10 @@
       ST.consentTs = Math.floor(Date.now() / 1000);
       var jur = (ST.studyMeta && ST.studyMeta.jurisdiction) || (document.getElementById("selCountry") && document.getElementById("selCountry").value) || "INT";
       ST.consentVer = window.BivecConsent ? window.BivecConsent.getConsentVersion(jur) : ("2.0-" + jur);
+      var cbN = document.getElementById("chkNormConsent");
+      if (cbN && !cbN.dataset.userTouched) {
+        cbN.checked = !ST.studyCode || Boolean(ST.studyMeta && ST.studyMeta.norm_opt_in);
+      }
     }
   };
 
@@ -661,6 +665,7 @@
       return;
     }
     ST.consentAccepted = true;
+    if (chk && chk.checked) window.onCbiConsentChange(chk);
     if(!ST.consentTs){
       ST.consentTs = (saved && saved.consentTs) || Math.floor(Date.now() / 1000);
       var jur = (ST.studyMeta && ST.studyMeta.jurisdiction) || (document.getElementById("selCountry") && document.getElementById("selCountry").value) || "INT";
@@ -948,7 +953,8 @@
     var sex = document.getElementById("selSex").value || undefined;
     var sector = (document.getElementById("selSector") && document.getElementById("selSector").value) || undefined;
     var wave = (document.getElementById("selWave") && document.getElementById("selWave").value) || undefined;
-    var normOk = document.getElementById("chkNormConsent").checked;
+    var isMinorCbi = Number.isFinite(ageRaw) && ageRaw < 18;
+    var normOk = !isMinorCbi && Boolean(document.getElementById("chkNormConsent") && document.getElementById("chkNormConsent").checked);
     var mainChk = document.getElementById("chkConsent");
     ST.lastCountry = country;
     var partCode = (document.getElementById("inpPartCode") && document.getElementById("inpPartCode").value || "").trim().slice(0,32);
@@ -967,7 +973,7 @@
     var errBox = document.getElementById("submitErrBox");
     if(errBox){ errBox.classList.remove("show"); errBox.innerHTML = ""; }
     var studyConsentOk = Boolean(ST.studyCode && (ST.consentAccepted || !mainChk || mainChk.checked));
-    var hfOk = Boolean(normOk && document.getElementById("chkHfConsent") && document.getElementById("chkHfConsent").checked);
+    var hfOk = false;
     var wScr = window.innerWidth || 1024;
     var receiptCodeOut = "";
     var nextBatHtml = "";
@@ -1006,7 +1012,7 @@
           consent_ts: ST.consentTs || Math.floor(Date.now() / 1000),
           norm_consent: Boolean(normOk),
           consent_hf: hfOk,
-          adult_attested: Boolean(normOk || hfOk),
+          adult_attested: Boolean(normOk && !isMinorCbi),
           paradata_v1: {
             unit: "q50",
             q_ms: 50,

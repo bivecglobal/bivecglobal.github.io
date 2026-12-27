@@ -412,8 +412,8 @@
     const isCorpSst = /^nom035|^mdt/i.test(opts?.instrument_id || "");
     if (!isCorpSst) {
       clauses.push({
-        title: "Aporte opcional a baremos e investigación abierta",
-        body: "Si al finalizar el cuestionario marcas libremente la casilla opcional (desmarcada por defecto y exclusiva para mayores de 18 años en ciencia abierta), tus puntajes numéricos, país y tiempos por ítem —100 % anónimos y sin ningún identificador personal— podrán sumarse a estudios normativos y baremos abiertos de BIVEC. Si no la marcas, no se incluirá en bases abiertas."
+        title: "Aporte anónimo a baremos abiertos",
+        body: "Al aceptar este consentimiento y realizar la evaluación (si tienes 18 años o más), tus puntajes numéricos, país y tiempos por ítem podrán sumarse de forma completamente anónima, sin nombre, correo ni dirección IP, a los baremos abiertos y estudios estadísticos de BIVEC. Nunca incluimos respuestas de menores de edad ni evaluaciones laborales, y puedes excluir tu respuesta antes de ver tus resultados si lo prefieres."
       });
     }
     if (isMinorCtx) {
@@ -779,7 +779,7 @@
     try {
       await new Promise((resolve, reject) => {
         const s = document.createElement("script");
-        s.src = "/shared/bivec-docx-apa7.js?v=20261227v264";
+        s.src = "/shared/bivec-docx-apa7.js?v=20261227v280";
         s.onload = resolve;
         s.onerror = reject;
         document.head.appendChild(s);

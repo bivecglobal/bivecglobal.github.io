@@ -193,6 +193,11 @@ function onConsentChange(el) {
     STATE.consentTs = Math.floor(Date.now() / 1000);
     const jur = STATE.studyMeta?.jurisdiction || STATE.countryIso || "INT";
     STATE.consentVer = window.BivecConsent ? window.BivecConsent.getConsentVersion(jur) : `2.0-${jur}`;
+    const cbNorm = document.getElementById("fAnonNorms");
+    const isMinorStudy = Boolean(STATE.studyMeta && /educa/i.test(STATE.studyMeta.purpose || ""));
+    if (cbNorm && !cbNorm.dataset.userTouched) {
+      cbNorm.checked = !isMinorStudy && (!STATE.studyCode || Boolean(STATE.studyMeta && STATE.studyMeta.norm_opt_in));
+    }
   }
 }
 
@@ -291,7 +296,7 @@ function detectDeviceClass() {
 const SS_LAST_REPORT = "bivec:phqgad_last_report_v1";
 
 function _progressStore() {
-  return STATE.studyCode ? sessionStorage : localStorage;
+  return localStorage;
 }
 function _progressKey() {
   return STATE.studyCode ? `${LS_SAVE}_${STATE.studyCode}_${STATE.mode}` : `${LS_SAVE}_${STATE.mode}`;
@@ -366,6 +371,7 @@ function startQuiz() {
     const jur = STATE.studyMeta?.jurisdiction || STATE.countryIso || "INT";
     STATE.consentVer = window.BivecConsent ? window.BivecConsent.getConsentVersion(jur) : `2.0-${jur}`;
   }
+  if (chk && chk.checked) onConsentChange(chk);
   try {
     const saved = _loadProgressTTL();
     if (saved && saved.answers && Object.keys(saved.answers).length > 0) {
@@ -769,7 +775,7 @@ function renderBatteryNextBox(containerId, label) {
   if (!url) { box.style.display = "none"; box.innerHTML = ""; return; }
   const n2Inst = STATE.studyMeta?.next_instrument_id || "bf-es-1.3";
   const n2Name = n2Inst === "bf-es-1.3"
-    ? "Personalidad (Big Five · 8–12 min)"
+    ? "Personalidad (Big Five · 15–20 min)"
     : (n2Inst === "onet-mini-ip-es-1.0"
         ? "Orientación Vocacional (Holland · 3–4 min)"
         : (n2Inst === "cbi-19-es-1.0" ? "Burnout Laboral (CBI-19 · 3 min)" : "Cuestionario complementario"));
@@ -820,8 +826,9 @@ async function finalizeAndShowReport() {
   const resp17All = pStrAll + gStrAll + impChar;
   const rtArrAll = Object.values(STATE.rts || {}).sort((a,b)=>a-b);
   const medRtAll = rtArrAll.length ? rtArrAll[Math.floor(rtArrAll.length / 2)] : 0;
-  const anonConsent = Boolean(document.getElementById("fAnonNorms")?.checked);
-  const hfConsent = Boolean(anonConsent && document.getElementById("fConsentHf")?.checked);
+  const isMinorPhq = (age !== null && age < 18) || Boolean(STATE.studyMeta && /educa/i.test(STATE.studyMeta.purpose || ""));
+  const anonConsent = !isMinorPhq && Boolean(document.getElementById("fAnonNorms")?.checked);
+  const hfConsent = false;
   const effectiveCountry = pickedCountry === "NA" ? "NA" : (pickedCountry || (STATE.countryTouched ? "NA" : (STATE.countryIso || "NA")));
   const effectiveCountrySrc = pickedCountry === "NA" ? "declined" : (STATE.countrySource || (pickedCountry ? "self_reported" : "declined"));
 
@@ -1239,7 +1246,7 @@ function renderReportView() {
 
 async function ensureBatteryZipLib() {
   if (!window.BivecBatteryZip) {
-    await loadScript("../shared/bivec-battery-zip.js?v=20261227v264");
+    await loadScript("../shared/bivec-battery-zip.js?v=20261227v280");
   }
 }
 
@@ -2036,7 +2043,7 @@ function loadScript(src) {
 async function ensurePdfLibs(needPreview) {
   await loadScript("https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js");
   await loadScript("https://cdn.jsdelivr.net/npm/jspdf-autotable@5.0.2/dist/jspdf.plugin.autotable.min.js");
-  if (needPreview) { await loadScript("/shared/bivec-pdfjs.js?v=20261227v264"); await window.BivecLoadPdfJs(); }
+  if (needPreview) { await loadScript("/shared/bivec-pdfjs.js?v=20261227v280"); await window.BivecLoadPdfJs(); }
 }
 function closePdfPreview(fromPopState) {
   const m = document.getElementById("pdfModal");
@@ -3871,7 +3878,7 @@ function openPanelLocalRoster() {
   if (!window.BivecLocalRoster) { showToast("Cargando lista de nombres...", true); return; }
   const st = STATE.panelData?.study || {};
   const modeParam = `&mode=${encodeURIComponent(instrumentIdToMode(st.instrument_id || "phq-gad-es-1.0"))}`;
-  loadScript("/shared/vendor/xlsx-0.20.3.full.min.js?v=20261227v264").catch(() => {}).finally(() => {
+  loadScript("/shared/vendor/xlsx-0.20.3.full.min.js?v=20261227v280").catch(() => {}).finally(() => {
     const fn = window.BivecLocalRoster.count() > 0 ? window.BivecLocalRoster.openLoadModal : window.BivecLocalRoster.openPrepModal;
     fn({
       studyCode: STATE.panelCode,

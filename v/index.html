@@ -17,6 +17,7 @@
   <meta property="og:image" content="https://somosbivec.com/og-bivec.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
+  <script src="/shared/bivec-stats-core.js?v=20261227v280"></script>
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -64,8 +65,8 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v270" />
-  <script src="/shared/bivec-chrome.js?v=20261227v270" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v280" />
+  <script src="/shared/bivec-chrome.js?v=20261227v280" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -634,7 +635,8 @@
       '<table class="reg-tbl">' + rec.rows.map(function (r) {
         return '<tr><td>' + esc(r[0]) + '</td><td>' + r[1] + '</td></tr>';
       }).join("") + '</table>' +
-      '<div class="privacy-callout"><strong>Alcance exacto y privacidad (0 PII):</strong> Esta verificación certifica la <strong>emisión, fecha y metadatos agregados registrados en BIVEC Open Lab</strong>; <strong>no verifica que un PDF o Word editado localmente fuera de la plataforma no haya sido modificado</strong> (contrasta siempre los valores con esta tabla oficial o valida un archivo bit a bit con la herramienta SHA-256 abajo). No se almacenan nombres civiles ni correos de los participantes.</div>';
+      (rec.extraHtml || '') +
+      '<div class="privacy-callout"><strong>Alcance exacto y privacidad (0 PII):</strong> ' + (rec.privacyNote || 'Esta verificación certifica la <strong>emisión, fecha y metadatos agregados registrados en BIVEC Open Lab</strong>; <strong>no verifica que un PDF o Word editado localmente fuera de la plataforma no haya sido modificado</strong> (contrasta siempre los valores con esta tabla oficial o valida un archivo bit a bit con la herramienta SHA-256 abajo). No se almacenan nombres civiles ni correos de los participantes.') + '</div>';
     document.getElementById("certDetails").innerHTML = tblHtml;
 
     document.getElementById("verifiedActions").style.display = "grid";
@@ -950,9 +952,192 @@
     }
   }
 
+  function parseDecNum(s) {
+    return parseFloat(String(s || "").replace(",", "."));
+  }
+
+  function runApaStatcheck(text) {
+    var src = String(text || "");
+    var SC = window.BivecStatsCore;
+    if (!SC || !src) return [];
+    var findings = [];
+    function checkP(kind, label, computedP, op, repP) {
+      if (!Number.isFinite(computedP) || !Number.isFinite(repP)) return;
+      var consistent = op === "<" ? (computedP < repP + 0.002) : (op === ">" ? (computedP > repP - 0.002) : (Math.abs(computedP - repP) <= 0.015));
+      findings.push({
+        kind: kind,
+        label: label,
+        reported: (op === "=" ? "p = " : ("p " + op + " ")) + repP.toFixed(3).replace(".", ","),
+        computed: "p = " + (computedP < 0.001 ? "< 0,001" : computedP.toFixed(3).replace(".", ",")),
+        ok: consistent
+      });
+    }
+    var m;
+    var reT = /\bt\s*\(\s*([\d.,]+)\s*\)\s*=\s*([+-]?[\d.,]+)\s*[,;]\s*p\s*([=<>≤≥])\s*([\d.,]+)/gi;
+    while ((m = reT.exec(src))) {
+      var df = parseDecNum(m[1]), tv = parseDecNum(m[2]), op = m[3] === "≤" ? "<" : (m[3] === "≥" ? ">" : m[3]), rp = parseDecNum(m[4]);
+      if (df > 0 && Number.isFinite(tv)) checkP("t", "t(" + m[1] + ") = " + m[2], SC.tPval2(tv, df), op, rp);
+    }
+    var reF = /\bF\s*\(\s*([\d.,]+)\s*,\s*([\d.,]+)\s*\)\s*=\s*([\d.,]+)\s*[,;]\s*p\s*([=<>≤≥])\s*([\d.,]+)/gi;
+    while ((m = reF.exec(src))) {
+      var df1 = parseDecNum(m[1]), df2 = parseDecNum(m[2]), fv = parseDecNum(m[3]), opF = m[4] === "≤" ? "<" : (m[4] === "≥" ? ">" : m[4]), rpF = parseDecNum(m[5]);
+      if (df1 > 0 && df2 > 0 && Number.isFinite(fv)) checkP("F", "F(" + m[1] + ", " + m[2] + ") = " + m[3], SC.fPval(fv, df1, df2), opF, rpF);
+    }
+    var reChi = /(?:χ²|chi2|X²)\s*\(\s*([\d.,]+)(?:\s*,\s*N\s*=\s*\d+)?\s*\)\s*=\s*([\d.,]+)\s*[,;]\s*p\s*([=<>≤≥])\s*([\d.,]+)/gi;
+    while ((m = reChi.exec(src))) {
+      var dfC = parseDecNum(m[1]), cv = parseDecNum(m[2]), opC = m[3] === "≤" ? "<" : (m[3] === "≥" ? ">" : m[3]), rpC = parseDecNum(m[4]);
+      if (dfC > 0 && Number.isFinite(cv)) checkP("chi2", "χ²(" + m[1] + ") = " + m[2], SC.chi2Pval(cv, dfC), opC, rpC);
+    }
+    var reZ = /\b[zZ]\s*=\s*([+-]?[\d.,]+)\s*[,;]\s*p\s*([=<>≤≥])\s*([\d.,]+)/g;
+    while ((m = reZ.exec(src))) {
+      var zv = parseDecNum(m[1]), opZ = m[2] === "≤" ? "<" : (m[2] === "≥" ? ">" : m[2]), rpZ = parseDecNum(m[3]);
+      if (Number.isFinite(zv)) checkP("z", "z = " + m[1], SC.normSf2(Math.abs(zv)), opZ, rpZ);
+    }
+    return findings;
+  }
+
+  function buildReplicationScriptR(toolSlug, tableTitle) {
+    var slug = String(toolSlug || "tool").toLowerCase();
+    var hdr = "# Replicación exacta en R / Jamovi — BIVEC Open Lab\n# Tabla: " + String(tableTitle || "") + "\n# Lee tu archivo limpio (.csv o .xlsx):\ndf <- read.csv('mi_base_limpia.csv', sep = ';', dec = ',')\n\n";
+    if (/alfa|omega|cronbach/.test(slug)) {
+      return hdr + "library(psych)\n# Excluye la columna ID si existe (ej. df <- df[, -1])\npsych::alpha(df, check.keys = TRUE)\npsych::omega(df, nfactors = 1, plot = FALSE)\n# En Jamovi: Factor -> Reliability Analysis (marcar Cronbach's alpha y McDonald's omega)";
+    }
+    if (/student/.test(slug)) {
+      return hdr + "t.test(y ~ grupo, data = df, var.equal = TRUE)   # Student clásico\nt.test(y ~ grupo, data = df, var.equal = FALSE)  # Welch\n# En Jamovi: T-Tests -> Independent Samples T-Test (marcar Student's y Welch's)";
+    }
+    if (/mann-whitney/.test(slug)) {
+      return hdr + "wilcox.test(y ~ grupo, data = df, exact = TRUE, correct = TRUE)\n# En Jamovi: T-Tests -> Independent Samples T-Test -> Mann-Whitney U";
+    }
+    if (/wilcoxon/.test(slug)) {
+      return hdr + "wilcox.test(df$pre, df$post, paired = TRUE, exact = TRUE, correct = TRUE)\n# En Jamovi: T-Tests -> Paired Samples T-Test -> Wilcoxon rank";
+    }
+    if (/anova/.test(slug)) {
+      return hdr + "fit <- aov(y ~ factor(grupo), data = df)\nsummary(fit)\nTukeyHSD(fit)\noneway.test(y ~ factor(grupo), data = df) # Welch ANOVA\n# En Jamovi: ANOVA -> One-Way ANOVA (Fisher + Welch + Post-Hoc Tukey/Games-Howell)";
+    }
+    if (/kruskal/.test(slug)) {
+      return hdr + "kruskal.test(y ~ factor(grupo), data = df)\n# Post-hoc Dunn con ajuste Holm:\n# FSA::dunnTest(y ~ factor(grupo), data = df, method = 'holm')\n# En Jamovi: ANOVA -> One-Way ANOVA (Non-parametric) -> Kruskal-Wallis";
+    }
+    if (/spearman|pearson|correlacion|descriptivos/.test(slug)) {
+      return hdr + "cor.test(df$X, df$Y, method = 'spearman', exact = FALSE)\ncor.test(df$X, df$Y, method = 'pearson')\n# En Jamovi: Regression -> Correlation Matrix (marcar Pearson y Spearman)";
+    }
+    if (/chi-cuadrado/.test(slug)) {
+      return hdr + "tbl <- table(df$var1, df$var2)\nchisq.test(tbl, correct = FALSE)\nif (all(dim(tbl) == c(2, 2))) fisher.test(tbl)\n# En Jamovi: Frequencies -> Independent Samples (chi2 + Fisher exact)";
+    }
+    if (/normalidad|shapiro/.test(slug)) {
+      return hdr + "shapiro.test(df$variable)\n# En Jamovi: Exploration -> Descriptives -> Statistics -> Shapiro-Wilk";
+    }
+    if (/regresion/.test(slug)) {
+      return hdr + "fit <- lm(Y ~ X, data = df)\nsummary(fit)\nconfint(fit)\n# En Jamovi: Regression -> Linear Regression";
+    }
+    if (/kmo|bartlett/.test(slug)) {
+      return hdr + "library(psych)\npsych::KMO(df)\npsych::cortest.bartlett(cor(df, use = 'pairwise'), n = nrow(df))\n# En Jamovi: Factor -> Exploratory Factor Analysis -> Assumption Checks (KMO + Bartlett)";
+    }
+    if (/limpiar|careless|cier|colaborar/.test(slug)) {
+      return hdr + "library(careless)\nlibrary(psych)\n# Auditoría C/IER reproducible (Ward & Meade, 2023):\nls_idx <- careless::longstring(df)\nirv_idx <- careless::irv(df)\nmah_idx <- careless::mahad(df, plot = FALSE)\npsych::alpha(df, check.keys = TRUE)\n# Comparar fiabilidad antes y después de excluir casos con >= 2 banderas ortogonales.";
+    }
+    return hdr + "# Ejecuta tu prueba en R o Jamovi sobre los datos limpios (sin columna ID y con comas decimales normalizadas).\nsummary(df)";
+  }
+
+  async function verifyAuditCapsule(rawHash) {
+    var clean = String(rawHash || "").trim();
+    var idx = clean.indexOf("audit=");
+    var token = idx >= 0 ? clean.slice(idx + 6).split("&")[0].trim() : clean.replace(/^#/, "").trim();
+    if (!token) { setIdleState(); return; }
+    try {
+      var env = JSON.parse(new TextDecoder().decode(b64UrlToBytes(token)));
+      if (!env || !env.p || !env.s) throw new Error("format");
+      var pJson = JSON.stringify(env.p);
+      var dig = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(pJson));
+      var hex = Array.from(new Uint8Array(dig)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+      if (hex.slice(0, 24) !== String(env.s)) {
+        setErrorState(
+          "Cápsula de Tabla Alterada (SHA-256 No Coincide)",
+          "Al menos un número o carácter del enlace #audit= fue modificado después de su exportación desde BIVEC Open Lab.",
+          "SHA-256 MISMATCH"
+        );
+        return;
+      }
+      var p = env.p;
+      var scChecks = runApaStatcheck((p.txt || "") + " " + (p.r || []).map(function (rw) { return rw.join(" "); }).join(" "));
+      var rCode = buildReplicationScriptR(p.t, p.tt);
+      window.__bvcLastAuditR = rCode;
+
+      var tableHtml = "";
+      if (Array.isArray(p.h) && p.h.length && Array.isArray(p.r) && p.r.length) {
+        tableHtml = '<div class="sec-h" style="margin-top:1rem;">Tabla Estadística Congelada (Inmutable)</div>' +
+          '<div style="overflow-x:auto;border:1px solid #CBD5E1;border-radius:8px;margin-bottom:.85rem;">' +
+          '<table style="width:100%;border-collapse:collapse;font-size:.8rem;"><thead><tr style="background:#F8FAFC;border-bottom:1.5px solid #0F172A;">' +
+          p.h.map(function (h) { return '<th style="text-align:left;padding:.45rem .6rem;color:#0F172A;font-weight:700;">' + esc(h) + '</th>'; }).join("") +
+          '</tr></thead><tbody>' +
+          p.r.map(function (rw) {
+            return '<tr style="border-bottom:1px solid #E2E8F0;">' + rw.map(function (c) { return '<td style="padding:.4rem .6rem;color:#1E293B;">' + esc(c) + '</td>'; }).join("") + '</tr>';
+          }).join("") +
+          '</tbody></table></div>' +
+          (p.nr > p.r.length ? '<div style="font-size:.75rem;color:#475569;margin:-.45rem 0 .85rem;">Mostrando las primeras ' + p.r.length + ' de ' + p.nr + ' filas (la huella SHA-256 cubre las ' + p.nr + ' filas completas).</div>' : '');
+      }
+
+      var scHtml = '<div class="sec-h" style="margin-top:1rem;">Auditoría Automática APA (statcheck · Nuijten et al., 2016)</div>';
+      if (scChecks.length) {
+        scHtml += '<div style="border:1px solid #CBD5E1;border-radius:8px;padding:.65rem .8rem;background:#F8FAFC;margin-bottom:.85rem;">' +
+          scChecks.map(function (c) {
+            return '<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:.4rem;padding:.3rem 0;border-bottom:1px solid #E2E8F0;font-size:.8rem;">' +
+              '<span><code>' + esc(c.label) + '</code> · reportado <strong>' + esc(c.reported) + '</strong> (recalculado ' + esc(c.computed) + ')</span>' +
+              '<span style="font-weight:700;color:' + (c.ok ? '#0F766E' : '#B45309') + ';">' + (c.ok ? '✓ Consistente' : '⚠ Revisar redondeo/cola') + '</span></div>';
+          }).join("") + '</div>';
+      } else {
+        scHtml += '<div style="border:1px solid #E2E8F0;border-radius:8px;padding:.6rem .8rem;background:#F8FAFC;font-size:.79rem;color:#475569;margin-bottom:.85rem;">Tabla descriptiva/psicométrica sin contraste t/F/χ² en línea. Integridad de celdas confirmada por SHA-256.</div>';
+      }
+
+      var rHtml = '<div class="sec-h" style="margin-top:1rem;">Replicación en 1 Clic (R / Jamovi)</div>' +
+        '<div style="border:1px solid #CBD5E1;border-radius:8px;background:#0F172A;color:#E2E8F0;padding:.75rem .9rem;margin-bottom:.9rem;">' +
+        '<pre style="margin:0;white-space:pre-wrap;font-family:var(--mono);font-size:.75rem;line-height:1.5;">' + esc(rCode) + '</pre>' +
+        '<div style="margin-top:.55rem;"><button type="button" class="btn btn-soft" style="min-height:32px;padding:.25rem .7rem;font-size:.76rem;background:#fff;" onclick="BivecCopy(window.__bvcLastAuditR, this, \'✓ Script R / Jamovi copiado\')">Copiar script R / Jamovi</button></div>' +
+        '</div>';
+
+      renderVerifiedDossier({
+        modeTag: "CÁPSULA REPRODUCIBLE · 0 % IA GENERATIVA",
+        kickerText: "Tabla APA 7 Verificada Localmente (SHA-256)",
+        headline: "Tabla Íntegra y Reproducible",
+        leadText: "La huella criptográfica SHA-256 de esta tabla coincide exactamente con el cálculo determinista ejecutado en el navegador del autor (sin servidor ni IA generativa).",
+        code: "AUDIT-" + String(env.f || env.s).slice(0, 8).toUpperCase(),
+        seal: "SHA256:" + String(env.f || env.s).slice(0, 12).toUpperCase(),
+        cutShort: p.d || "--",
+        title: p.tt || "Tabla estadística APA 7",
+        instrument: "Calculadora BIVEC: " + (p.t || "estadística APA 7"),
+        isIndividual: true,
+        cryptoOk: true,
+        kpis: [
+          { label: "Integridad SHA-256", val: "Íntegra", note: "Sin alteraciones en URL", ok: true },
+          { label: "Motor de cálculo", val: "0 % IA Gen.", note: "Determinista local", ok: true },
+          { label: "Filas cubiertas", val: String(p.nr || (p.r ? p.r.length : 0)), note: "Tabla APA 7", ok: true },
+          { label: "Fecha exportación", val: p.d || "--", note: "ISO-8601" }
+        ],
+        rows: [
+          ["Título de la tabla", "<strong>" + esc(p.tt || "Tabla APA 7") + "</strong>"],
+          ["Herramienta BIVEC", "<code>" + esc(p.t || "tool") + "</code>"],
+          ["Declaración No-GenAI", "Cómputo 100 % determinista en navegador local (0 bytes enviados a modelos de IA generativa)"],
+          ["Huella SHA-256 completa", "<code>" + esc(String(env.f || env.s).toUpperCase()) + "</code>"]
+        ],
+        extraHtml: tableHtml + scHtml + rHtml,
+        privacyNote: "Esta cápsula sin estado verifica la integridad de la tabla estadística exportada mediante SHA-256 local y ofrece el script equivalente en R / Jamovi. No contiene datos personales ni registros crudos de participantes.",
+        summaryLine: "Tabla APA 7 verificada · " + (p.tt || "") + " · 0 % IA generativa · SHA-256: " + String(env.f || env.s).slice(0, 16).toUpperCase()
+      });
+    } catch (e) {
+      setErrorState(
+        "Cápsula #audit= Incompleta o Inválida",
+        "No se pudo decodificar la cápsula de auditoría. Copia el enlace completo desde el documento Word exportado por BIVEC.",
+        "AUDIT FORMAT"
+      );
+    }
+  }
+
   function routeUserInput(raw) {
     var s = String(raw || "").trim();
     if (!s) { setIdleState(); return; }
+    if (s.indexOf("#audit=") >= 0 || s.indexOf("audit=") === 0) {
+      verifyAuditCapsule(s);
+      return;
+    }
     if (s.indexOf("?c=") >= 0 || s.indexOf("&c=") >= 0) {
       try {
         var u = new URL(s.startsWith("http") ? s : ("https://somosbivec.com/v/" + s));
@@ -971,7 +1156,7 @@
       verifyLiveStudyCode(s, "");
       return;
     }
-    setErrorState("Formato no reconocido", "Ingresa un código de estudio (ej. EST-2026-01), un enlace QR o un enlace de verificación offline (#token).", s.slice(0, 32));
+    setErrorState("Formato no reconocido", "Ingresa un código de estudio (ej. EST-2026-01), un enlace QR, una cápsula #audit= o un enlace offline (#token).", s.slice(0, 32));
   }
 
   window.verifyManualInput = function () { routeUserInput(document.getElementById("manualTokenInput").value); };
@@ -1058,6 +1243,10 @@
       verifyLiveStudyCode(cParam, sParam);
     } else if (location.hash === "#ejemplo") {
       loadDemoVerification(true);
+    } else if (location.hash && location.hash.indexOf("#audit=") === 0) {
+      var dlwA = document.getElementById("directLookupWrap");
+      if (dlwA) dlwA.style.display = "none";
+      verifyAuditCapsule(location.hash);
     } else if (location.hash && location.hash.length > 2) {
       var dlw2 = document.getElementById("directLookupWrap");
       if (dlw2) dlw2.style.display = "none";

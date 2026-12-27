@@ -163,9 +163,9 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v270" />
-  <script src="/shared/bivec-chrome.js?v=20261227v270" defer></script>
-<script src="/shared/bivec-docx-apa7.js?v=20261227v270" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v280" />
+  <script src="/shared/bivec-chrome.js?v=20261227v280" defer></script>
+<script src="/shared/bivec-docx-apa7.js?v=20261227v280" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -673,9 +673,28 @@ function parseMatrix(raw) {
     }) && !dataSample.some(function (l) { return /,\s/.test(l); });
     if (!looksSpaceDec && lines[0].indexOf(",") >= 0 && lines[0].split(",").length > 1) sep = ",";
   }
+  var _likertMap = {
+    "totalmente en desacuerdo": 1, "muy en desacuerdo": 1, "completamente en desacuerdo": 1, "strongly disagree": 1, "discordo totalmente": 1,
+    "en desacuerdo": 2, "algo en desacuerdo": 2, "disagree": 2, "discordo": 2,
+    "ni de acuerdo ni en desacuerdo": 3, "neutral": 3, "indeciso": 3, "neither agree nor disagree": 3, "nem concordo nem discordo": 3, "neutro": 3,
+    "de acuerdo": 4, "algo de acuerdo": 4, "agree": 4, "concordo": 4,
+    "totalmente de acuerdo": 5, "muy de acuerdo": 5, "completamente de acuerdo": 5, "strongly agree": 5, "concordo totalmente": 5,
+    "nunca": 1, "jamas": 1, "never": 1, "casi nunca": 2, "rara vez": 2, "rarely": 2,
+    "a veces": 3, "algunas veces": 3, "sometimes": 3, "casi siempre": 4, "frecuentemente": 4, "often": 4, "siempre": 5, "always": 5,
+    "nada": 0, "varios dias": 1, "mas de la mitad de los dias": 2, "casi todos los dias": 3
+  };
+  function parseCellOrLikert(c) {
+    var n = parseLocNum(c);
+    if (Number.isFinite(n)) return n;
+    var s = String(c == null ? "" : c).trim().replace(/^"|"$/g, "");
+    var pref = /^([0-9])\s*[-–—.):]\s*[A-Za-zÁÉÍÓÚáéíóúÑñÜü]/i.exec(s);
+    if (pref) return Number(pref[1]);
+    var k = s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ");
+    return Object.prototype.hasOwnProperty.call(_likertMap, k) ? _likertMap[k] : NaN;
+  }
   var splitRow = function (l) { return l.split(sep).map(function (c) { return c.trim().replace(/^"|"$/g, ""); }); };
   var first = splitRow(lines[0]);
-  var isNum = function (c) { return Number.isFinite(parseLocNum(c)); };
+  var isNum = function (c) { return Number.isFinite(parseCellOrLikert(c)); };
   var firstNums = first.filter(isNum).length;
   var hasHeader = firstNums < Math.ceil(first.length * 0.6);
   var headers = hasHeader ? first.slice() : first.map(function (_, i) { return "Ítem " + (i + 1); });
@@ -697,13 +716,13 @@ function parseMatrix(raw) {
       droppedIdCol = headers[0] || "Columna 1";
       headers = headers.slice(1);
       rawRows = rawRows.map(function (r) { return r.slice(1); });
-    } else if (rawRows.every(function (r) { return isNum(r[0]); })) {
+    } else if (rawRows.every(function (r) { return Number.isFinite(parseLocNum(r[0])); })) {
       var c0Vals = rawRows.map(function (r) { return parseLocNum(r[0]); });
       var isStrictlySeq = c0Vals.every(function (v, idx) { return idx === 0 || v === c0Vals[idx - 1] + 1; });
       var otherMax = -Infinity;
       rawRows.forEach(function (r) {
         for (var c = 1; c < r.length; c++) {
-          var v = parseLocNum(r[c]);
+          var v = parseCellOrLikert(r[c]);
           if (Number.isFinite(v) && v > otherMax) otherMax = v;
         }
       });
@@ -716,12 +735,19 @@ function parseMatrix(raw) {
     }
   }
 
+  var recodedLikertCells = 0;
   var rows = [];
   for (var j = 0; j < rawRows.length; j++) {
-    var nums = rawRows[j].map(function (c) { return parseLocNum(c); });
+    var nums = rawRows[j].map(function (c) {
+      var direct = parseLocNum(c);
+      if (Number.isFinite(direct)) return direct;
+      var lk = parseCellOrLikert(c);
+      if (Number.isFinite(lk)) recodedLikertCells++;
+      return lk;
+    });
     if (nums.length === headers.length && nums.every(function (v) { return Number.isFinite(v); })) rows.push(nums);
   }
-  return { headers: headers, rows: rows, droppedIdCol: droppedIdCol };
+  return { headers: headers, rows: rows, droppedIdCol: droppedIdCol, recodedLikertCells: recodedLikertCells };
 }
 function cronbachAlpha(rows, colsIdx) {
   var n = rows.length, k = colsIdx.length;
@@ -865,9 +891,12 @@ function calcRel() {
 
   var idNote = document.getElementById("idDropNote");
   if (idNote) {
-    if (parsed.droppedIdCol) {
+    var cleanBits = [];
+    if (parsed.droppedIdCol) cleanBits.push("se omitió automáticamente la columna 1 (" + parsed.droppedIdCol + ") por tratarse de un ID de participante");
+    if (parsed.recodedLikertCells > 0) cleanBits.push("se recodificaron automáticamente " + parsed.recodedLikertCells + " celdas de texto Likert a valores numéricos");
+    if (cleanBits.length) {
       idNote.style.display = "block";
-      idNote.textContent = "✓ Se omitió automáticamente la columna 1 (" + parsed.droppedIdCol + ") por tratarse de un ID de participante.";
+      idNote.textContent = "✓ Limpieza automática BIVEC: " + cleanBits.join(" y ") + ".";
     } else {
       idNote.style.display = "none";
     }

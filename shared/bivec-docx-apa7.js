@@ -513,6 +513,112 @@
   /**
    * Downloads a native APA 7th Edition .docx file with REAL clickable Word hyperlinks!
    */
+  /* Pure-JS synchronous FIPS 180-4 SHA-256 (UTF-8) for stateless Word #audit= capsules */
+  function utf8Bytes(str) {
+    return new TextEncoder().encode(String(str == null ? "" : str));
+  }
+
+  function sha256HexSync(str) {
+    var bytes = utf8Bytes(String(str == null ? "" : str));
+    var K = [
+      0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+      0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+      0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+      0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+      0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+      0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+    ];
+    var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    var bitLen = bytes.length * 8;
+    var padLen = ((bytes.length + 9 + 63) & ~63);
+    var buf = new Uint8Array(padLen);
+    buf.set(bytes);
+    buf[bytes.length] = 0x80;
+    var dv = new DataView(buf.buffer);
+    dv.setUint32(padLen - 8, Math.floor(bitLen / 4294967296), false);
+    dv.setUint32(padLen - 4, bitLen >>> 0, false);
+    var W = new Uint32Array(64);
+    for (var off = 0; off < padLen; off += 64) {
+      for (var t = 0; t < 16; t++) W[t] = dv.getUint32(off + t * 4, false);
+      for (var t2 = 16; t2 < 64; t2++) {
+        var s0 = ((W[t2 - 15] >>> 7) | (W[t2 - 15] << 25)) ^ ((W[t2 - 15] >>> 18) | (W[t2 - 15] << 14)) ^ (W[t2 - 15] >>> 3);
+        var s1 = ((W[t2 - 2] >>> 17) | (W[t2 - 2] << 15)) ^ ((W[t2 - 2] >>> 19) | (W[t2 - 2] << 13)) ^ (W[t2 - 2] >>> 10);
+        W[t2] = (W[t2 - 16] + s0 + W[t2 - 7] + s1) >>> 0;
+      }
+      var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (var t3 = 0; t3 < 64; t3++) {
+        var S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+        var ch = (e & f) ^ ((~e) & g);
+        var temp1 = (h + S1 + ch + K[t3] + W[t3]) >>> 0;
+        var S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+        var maj = (a & b) ^ (a & c) ^ (b & c);
+        var temp2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + temp1) >>> 0;
+        d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+      }
+      H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+      H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+    }
+    var hex = "";
+    for (var hi = 0; hi < 8; hi++) hex += ("00000000" + H[hi].toString(16)).slice(-8);
+    return hex;
+  }
+
+  function toBase64Url(str) {
+    var bytes = utf8Bytes(str);
+    var bin = "";
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    var b64 = (typeof btoa === "function") ? btoa(bin) : (typeof Buffer !== "undefined" ? Buffer.from(bytes).toString("base64") : "");
+    return b64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+  }
+
+  function buildAuditCapsule(opts) {
+    var headers = (opts.headers || []).slice(0, 10).map(function (x) { return String(x == null ? "" : x).trim().slice(0, 44); });
+    var allRows = Array.isArray(opts.rows) ? opts.rows : [];
+    var rows = allRows.slice(0, 16).map(function (r) {
+      return (Array.isArray(r) ? r : []).slice(0, 10).map(function (x) { return String(x == null ? "" : x).trim().slice(0, 44); });
+    });
+    var fullRaw = JSON.stringify({
+      t: opts.toolSlug || "tool",
+      h: opts.headers || [],
+      r: allRows,
+      p: opts.paragraphs || []
+    });
+    var fullSha = sha256HexSync(fullRaw);
+    var payload = {
+      v: 1,
+      t: String(opts.toolSlug || "tool").slice(0, 48),
+      tt: String(opts.tableTitle || "Tabla APA 7").slice(0, 120),
+      d: String(opts.nowIso || new Date().toISOString().slice(0, 10)),
+      l: String(opts.lang || "es").slice(0, 2),
+      h: headers,
+      r: rows,
+      nr: allRows.length,
+      txt: (Array.isArray(opts.paragraphs) ? opts.paragraphs.join(" ") : "").replace(/\s+/g, " ").trim().slice(0, 380)
+    };
+    var pStr = JSON.stringify(payload);
+    var pSha = sha256HexSync(pStr);
+    var envelope = { p: payload, s: pSha.slice(0, 24), f: fullSha.slice(0, 24) };
+    var token = toBase64Url(JSON.stringify(envelope));
+    // If overly long (>1750 chars), trim rows to 8 so hyperlink stays safe across all Word versions
+    if (token.length > 1750) {
+      payload.r = rows.slice(0, 8);
+      payload.txt = payload.txt.slice(0, 180);
+      pStr = JSON.stringify(payload);
+      pSha = sha256HexSync(pStr);
+      envelope = { p: payload, s: pSha.slice(0, 24), f: fullSha.slice(0, 24) };
+      token = toBase64Url(JSON.stringify(envelope));
+    }
+    return {
+      fullSha: fullSha,
+      shortSha: fullSha.slice(0, 16).toUpperCase(),
+      url: "https://somosbivec.com/v/#audit=" + token,
+      token: token
+    };
+  }
+
   function downloadTableDocx(opts) {
     opts = opts || {};
     var filename = opts.filename || "BIVEC_Tabla_APA7.docx";
@@ -539,13 +645,65 @@
       bodyParts.push(buildApaTableXml(headers, rows, alignments, relReg, { landscape: isLandscape, wLang: lang, colWidths: opts.colWidths }));
     }
     var L = {
-      es: { notePref: "Nota. ", defaultNote: "Elaboración propia; cálculos verificados con BIVEC Open Lab (somosbivec.com).", methH: "Redacción sugerida para el capítulo de Resultados / Metodología", refH: "Referencias sugeridas (APA 7)", swCite: "Imbaquingo Castro, J. A. (2026). *BIVEC Open Lab: Psicometría abierta y estadística APA 7 en español* [Software web]. BIVEC Open Lab. ", foot: "Cálculo local del " + nowIso + " en " + toolUrl + " (sin subir tus datos a ningún servidor)." },
-      en: { notePref: "Note. ", defaultNote: "Computed locally and verified with BIVEC Studio / BIVEC Open Lab (somosbivec.com).", methH: "Suggested Methods & Results Text", refH: "Suggested References", swCite: "Imbaquingo Castro, J. A. (2026). *BIVEC Studio: Browser-local clinical biostatistics, 600 DPI figures & text analysis* [Web software]. BIVEC Open Lab. ", foot: "Local computation on " + nowIso + " at " + toolUrl + " (zero bytes uploaded)." },
-      pt: { notePref: "Nota. ", defaultNote: "Cálculo local verificado no BIVEC Studio / BIVEC Open Lab (somosbivec.com).", methH: "Redação sugerida para Métodos e Resultados", refH: "Referências sugeridas (APA 7 / ABNT)", swCite: "Imbaquingo Castro, J. A. (2026). *BIVEC Studio: Bioestatística clínica, gráficos 600 DPI e análise textual Reinert no navegador* [Software web]. BIVEC Open Lab. ", foot: "Cálculo local em " + nowIso + " em " + toolUrl + " (0 bytes enviados ao servidor)." },
-      fr: { notePref: "Note. ", defaultNote: "Calcul local vérifié dans BIVEC Studio / BIVEC Open Lab (somosbivec.com).", methH: "Rédaction suggérée pour Méthodes et Résultats", refH: "Références suggérées", swCite: "Imbaquingo Castro, J. A. (2026). *BIVEC Studio : Biostatistique clinique, graphiques 600 DPI et méthode Reinert dans le navigateur* [Logiciel web]. BIVEC Open Lab. ", foot: "Calcul local du " + nowIso + " sur " + toolUrl + " (zéro octet envoyé)." },
-      de: { notePref: "Anmerkung. ", defaultNote: "Lokal berechnet und verifiziert mit BIVEC Studio / BIVEC Open Lab (somosbivec.com).", methH: "Textvorschlag für Methoden- und Ergebnisteil", refH: "Empfohlene Literaturangaben", swCite: "Imbaquingo Castro, J. A. (2026). *BIVEC Studio: Lokale klinische Biostatistik & 600-DPI-Publikationsgrafiken im Browser* [Web-Software]. BIVEC Open Lab. ", foot: "Lokale Berechnung am " + nowIso + " auf " + toolUrl + " (0 Bytes hochgeladen)." }
+      es: {
+        notePref: "Nota. ",
+        defaultNote: "Elaboración propia; cálculos verificados con BIVEC Open Lab (somosbivec.com).",
+        methH: "Redacción sugerida para el capítulo de Resultados / Metodología",
+        refH: "Referencias sugeridas (APA 7)",
+        swCite: "Imbaquingo Castro, J. A. (2026). *BIVEC Open Lab: Psicometría abierta y estadística APA 7 en español* [Software web]. BIVEC Open Lab. ",
+        noAi: "Declaración de cómputo determinista (0 % IA generativa): Esta tabla fue calculada localmente en el navegador del autor mediante algoritmos deterministas abiertos de BIVEC Open Lab, sin enviar datos a servidores ni emplear modelos de IA generativa.",
+        auditLbl: "Verificación en 1 clic para jurado/revisor (tabla congelada, auditoría statcheck APA y script R/Jamovi): ",
+        foot: "Cálculo local del " + nowIso + " en " + toolUrl + " (sin subir tus datos a ningún servidor)."
+      },
+      en: {
+        notePref: "Note. ",
+        defaultNote: "Computed locally and verified with BIVEC Studio / BIVEC Open Lab (somosbivec.com).",
+        methH: "Suggested Methods & Results Text",
+        refH: "Suggested References",
+        swCite: "Imbaquingo Castro, J. A. (2026). *BIVEC Studio: Browser-local clinical biostatistics, 600 DPI figures & text analysis* [Web software]. BIVEC Open Lab. ",
+        noAi: "Deterministic Computation Statement (0% Generative AI): This table was computed 100% deterministically and locally in the author's browser using BIVEC Open Lab, with zero bytes uploaded and no generative AI involvement.",
+        auditLbl: "1-click reviewer verification (frozen table, APA statcheck & R/Jamovi replication script): ",
+        foot: "Local computation on " + nowIso + " at " + toolUrl + " (zero bytes uploaded)."
+      },
+      pt: {
+        notePref: "Nota. ",
+        defaultNote: "Cálculo local verificado no BIVEC Studio / BIVEC Open Lab (somosbivec.com).",
+        methH: "Redação sugerida para Métodos e Resultados",
+        refH: "Referências sugeridas (APA 7 / ABNT)",
+        swCite: "Imbaquingo Castro, J. A. (2026). *BIVEC Studio: Bioestatística clínica, gráficos 600 DPI e análise textual Reinert no navegador* [Software web]. BIVEC Open Lab. ",
+        noAi: "Declaração de computação determinística (0% IA generativa): Esta tabela foi calculada localmente no navegador do autor pelo BIVEC Open Lab, sem envio de dados a servidores e sem uso de IA generativa.",
+        auditLbl: "Verificação em 1 clique para banca/revisor (tabela congelada, statcheck APA e script R/Jamovi): ",
+        foot: "Cálculo local em " + nowIso + " em " + toolUrl + " (0 bytes enviados ao servidor)."
+      },
+      fr: {
+        notePref: "Note. ",
+        defaultNote: "Calcul local vérifié dans BIVEC Studio / BIVEC Open Lab (somosbivec.com).",
+        methH: "Rédaction suggérée pour Méthodes et Résultats",
+        refH: "Références suggérées",
+        swCite: "Imbaquingo Castro, J. A. (2026). *BIVEC Studio : Biostatistique clinique, graphiques 600 DPI et méthode Reinert dans le navigateur* [Logiciel web]. BIVEC Open Lab. ",
+        noAi: "Déclaration de calcul déterministe (0 % IA générative) : Ce tableau a été calculé 100 % localement dans le navigateur de l'auteur via BIVEC Open Lab, sans transfert serveur ni IA générative.",
+        auditLbl: "Vérification en 1 clic pour jury/évaluateur (tableau figé, statcheck APA et script R/Jamovi) : ",
+        foot: "Calcul local du " + nowIso + " sur " + toolUrl + " (zéro octet envoyé)."
+      },
+      de: {
+        notePref: "Anmerkung. ",
+        defaultNote: "Lokal berechnet und verifiziert mit BIVEC Studio / BIVEC Open Lab (somosbivec.com).",
+        methH: "Textvorschlag für Methoden- und Ergebnisteil",
+        refH: "Empfohlene Literaturangaben",
+        swCite: "Imbaquingo Castro, J. A. (2026). *BIVEC Studio: Lokale klinische Biostatistik & 600-DPI-Publikationsgrafiken im Browser* [Web-Software]. BIVEC Open Lab. ",
+        noAi: "Erklärung zur deterministischen Berechnung (0 % generative KI): Diese Tabelle wurde vollständig lokal und deterministisch im Browser mit BIVEC Open Lab berechnet, ohne Datenübertragung und ohne generative KI.",
+        auditLbl: "1-Klick-Prüfung für Gutachter (eingefrorene Tabelle, APA-statcheck & R/Jamovi-Skript): ",
+        foot: "Lokale Berechnung am " + nowIso + " auf " + toolUrl + " (0 Bytes hochgeladen)."
+      }
     }[lang] || null;
-    if (!L) L = { notePref: "Note. ", defaultNote: "Computed locally with BIVEC Open Lab (somosbivec.com).", methH: "Suggested Methods & Results Text", refH: "Suggested References", swCite: "Imbaquingo Castro, J. A. (2026). *BIVEC Studio* [Web software]. BIVEC Open Lab. ", foot: "Local computation on " + nowIso + " at " + toolUrl + "." };
+    if (!L) L = {
+      notePref: "Note. ", defaultNote: "Computed locally with BIVEC Open Lab (somosbivec.com).",
+      methH: "Suggested Methods & Results Text", refH: "Suggested References",
+      swCite: "Imbaquingo Castro, J. A. (2026). *BIVEC Studio* [Web software]. BIVEC Open Lab. ",
+      noAi: "Deterministic Computation Statement (0% Generative AI): Computed 100% locally in the browser with BIVEC Open Lab.",
+      auditLbl: "1-click reviewer verification: ",
+      foot: "Local computation on " + nowIso + " at " + toolUrl + "."
+    };
 
     var fullNote = String(note || "").trim();
     if (fullNote.toLowerCase().indexOf("somosbivec.com") === -1) {
@@ -581,9 +739,33 @@
     }
     var swCitation = L.swCite + toolUrl;
     bodyParts.push(buildParagraphXml(swCitation, { size: 22, hanging: true, spaceBefore: 0, spaceAfter: 160, line: 276, wLang: lang }, relReg));
+
+    // P2: Deterministic No-GenAI Declaration + 1-click verifiable /v/#audit= capsule
+    if (headers.length && rows.length && opts.skipAuditCapsule !== true) {
+      var cap = buildAuditCapsule({
+        toolSlug: toolSlug,
+        tableTitle: tableTitle,
+        nowIso: nowIso,
+        lang: lang,
+        headers: headers,
+        rows: rows,
+        paragraphs: paragraphs
+      });
+      bodyParts.push(buildParagraphXml(
+        L.noAi,
+        { size: 18, color: "334155", spaceBefore: 120, spaceAfter: 80, line: 260, wLang: lang },
+        relReg
+      ));
+      bodyParts.push(buildParagraphXml(
+        L.auditLbl + cap.url + " (SHA-256: " + cap.shortSha + ")",
+        { size: 18, color: "0F766E", spaceBefore: 0, spaceAfter: 120, line: 260, wLang: lang },
+        relReg
+      ));
+    }
+
     bodyParts.push(buildParagraphXml(
       L.foot,
-      { italic: true, size: 18, color: "64748B", spaceBefore: 120, spaceAfter: 0, wLang: lang },
+      { italic: true, size: 18, color: "64748B", spaceBefore: 80, spaceAfter: 0, wLang: lang },
       relReg
     ));
 
@@ -928,7 +1110,7 @@
 
   global.BivecCopyApaTable = copyRichApaTable;
   global.BivecDocxApa7 = {
-    version: "2.0.0",
+    version: "2.1.0",
     BFES_DOI: BFES_DOI,
     BFES_CONCEPT_DOI: BFES_CONCEPT_DOI,
     SOFTWARE_CITATION: SOFTWARE_CITATION.replace(/\*/g, ""),
@@ -941,13 +1123,16 @@
     copyBivecCitation: copyBivecCitation,
     getCurrentToolCitation: getCurrentToolCitation,
     showPostExportToast: showPostExportToast,
+    buildAuditCapsule: buildAuditCapsule,
     _internal: {
       buildStyledRuns: buildStyledRuns,
       buildLinkedRuns: buildLinkedRuns,
       buildApaTableXml: buildApaTableXml,
       computeProportionalColWidths: computeProportionalColWidths,
       buildRichApaHtml: buildRichApaHtml,
-      findNearestTableForButton: findNearestTableForButton
+      findNearestTableForButton: findNearestTableForButton,
+      sha256HexSync: sha256HexSync,
+      buildAuditCapsule: buildAuditCapsule
     },
     _internals: {
       buildZipBlob: buildZipBlob,

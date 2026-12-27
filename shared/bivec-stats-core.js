@@ -317,13 +317,88 @@
     return false;
   }
 
+  var LIKERT_NORM_MAP = {
+    // 5-point Agreement (ES / EN / PT)
+    "totalmente en desacuerdo": 1, "muy en desacuerdo": 1, "completamente en desacuerdo": 1, "totalmente desacuerdo": 1, "strongly disagree": 1, "discordo totalmente": 1, "discordo completamente": 1,
+    "en desacuerdo": 2, "algo en desacuerdo": 2, "poco de acuerdo": 2, "moderadamente en desacuerdo": 2, "disagree": 2, "somewhat disagree": 2, "discordo": 2, "discordo parcialmente": 2,
+    "ni de acuerdo ni en desacuerdo": 3, "neutral": 3, "indeciso": 3, "indiferente": 3, "ni acuerdo ni desacuerdo": 3, "neither agree nor disagree": 3, "undecided": 3, "nem concordo nem discordo": 3, "neutro": 3,
+    "de acuerdo": 4, "algo de acuerdo": 4, "bastante de acuerdo": 4, "moderadamente de acuerdo": 4, "agree": 4, "somewhat agree": 4, "concordo": 4, "concordo parcialmente": 4,
+    "totalmente de acuerdo": 5, "muy de acuerdo": 5, "completamente de acuerdo": 5, "strongly agree": 5, "concordo totalmente": 5, "concordo completamente": 5,
+    // 5-point Frequency (ES / EN / PT)
+    "nunca": 1, "jamas": 1, "never": 1,
+    "casi nunca": 2, "rara vez": 2, "pocas veces": 2, "rarely": 2, "seldom": 2, "raramente": 2, "quase nunca": 2,
+    "a veces": 3, "algunas veces": 3, "ocasionalmente": 3, "sometimes": 3, "occasionally": 3, "as vezes": 3,
+    "casi siempre": 4, "frecuentemente": 4, "con frecuencia": 4, "often": 4, "frequently": 4, "frequentemente": 4, "quase sempre": 4,
+    "siempre": 5, "muy frecuentemente": 5, "always": 5, "sempre": 5,
+    // 4-point Clinical Frequency (PHQ/GAD)
+    "nada": 0, "para nada": 0, "not at all": 0, "nenhum dia": 0,
+    "varios dias": 1, "several days": 1, "alguns dias": 1,
+    "mas de la mitad de los dias": 2, "more than half the days": 2, "mais da metade dos dias": 2,
+    "casi todos los dias": 3, "nearly every day": 3, "quase todos os dias": 3
+  };
+
+  function normLikertKey(raw) {
+    return String(raw == null ? "" : raw)
+      .trim()
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/\s+/g, " ");
+  }
+
+  function recodeLikertCell(raw) {
+    var s = String(raw == null ? "" : raw).trim().replace(/^"|"$/g, "");
+    if (!s) return NaN;
+    var numDirect = parseLocalizedNum(s);
+    if (Number.isFinite(numDirect)) return NaN; // Already numeric
+    // Match labeled numeric prefix like "5 - Totalmente de acuerdo", "1. Nunca", "4) De acuerdo"
+    var pref = /^([0-9])\s*[-–—.):]\s*[A-Za-zÁÉÍÓÚáéíóúÑñÜü]/i.exec(s);
+    if (pref) return Number(pref[1]);
+    var key = normLikertKey(s);
+    if (Object.prototype.hasOwnProperty.call(LIKERT_NORM_MAP, key)) return LIKERT_NORM_MAP[key];
+    return NaN;
+  }
+
+  function renderAutoIngestBanner(strippedIdCol, recodedLikertCols) {
+    if (typeof document === "undefined") return;
+    try {
+      var bannerId = "bvcAutoIngestBanner";
+      var existing = document.getElementById(bannerId);
+      if (!strippedIdCol && (!recodedLikertCols || !recodedLikertCols.length)) {
+        if (existing) existing.style.display = "none";
+        return;
+      }
+      var ta = document.querySelector("main textarea");
+      if (!ta || !ta.parentNode) return;
+      if (!existing) {
+        existing = document.createElement("div");
+        existing.id = bannerId;
+        existing.setAttribute("role", "status");
+        existing.style.cssText = "margin:0.55rem 0 0.35rem;padding:0.58rem 0.8rem;border-radius:8px;background:#ECFDF5;border:1px solid #99F6E4;color:#065F46;font-size:0.8rem;line-height:1.45;";
+        ta.parentNode.insertBefore(existing, ta.nextSibling);
+      }
+      var parts = [];
+      if (strippedIdCol) {
+        parts.push("excluimos la columna ID («" + escH(strippedIdCol.name) + "») para no distorsionar los cálculos");
+      }
+      if (recodedLikertCols && recodedLikertCols.length) {
+        parts.push("convertimos " + recodedLikertCols.length + " " + (recodedLikertCols.length === 1 ? "columna" : "columnas") + " de texto Likert a valores numéricos");
+      }
+      existing.innerHTML = "<strong>✓ Limpieza automática BIVEC:</strong> " + parts.join(" y ") + ".";
+      existing.style.display = "block";
+    } catch (e) {}
+  }
+
   function parseTable(raw, opts) {
     opts = opts || {};
     var lines = String(raw || "")
       .split(/\r?\n/)
       .map(function (s) { return s.replace(/\r$/, ""); })
       .filter(function (s) { return s.trim() !== ""; });
-    if (!lines.length) return { headers: [], rows: [], strippedIdCol: null };
+    if (!lines.length) {
+      renderAutoIngestBanner(null, []);
+      return { headers: [], rows: [], strippedIdCol: null, recodedLikertCols: [] };
+    }
     var hasTab = lines.some(function (l) { return l.indexOf("\t") >= 0; });
     var hasSemi = !hasTab && lines.some(function (l) { return l.indexOf(";") >= 0; });
     var sep = /\s+/;
@@ -345,18 +420,45 @@
       if (hasQuotedComma || hasCommaOutsideSpaceDec) sep = ",";
     }
     var rows = lines.map(function (l) { return splitCsvLine(l, sep); });
-    var isNum = function (t) { return Number.isFinite(parseLocalizedNum(t)); };
-    var firstNums = rows[0].filter(isNum).length;
+    var isNumOrLikert = function (t) { return Number.isFinite(parseLocalizedNum(t)) || Number.isFinite(recodeLikertCell(t)); };
+    var firstNums = rows[0].filter(isNumOrLikert).length;
     var firstIsHeader = firstNums < Math.ceil(rows[0].length * 0.6);
     var headers = firstIsHeader ? rows[0] : rows[0].map(function (_, i) { return "Columna " + (i + 1); });
     var bodyRows = firstIsHeader ? rows.slice(1) : rows;
+
+    // P1: Column-level textual Likert auto-recoding (only when >= 60% of non-empty cells match Likert labels)
+    var recodedLikertCols = [];
+    if (!opts.keepLikertText && bodyRows.length >= 2) {
+      for (var c = 0; c < headers.length; c++) {
+        var nonEmpty = 0, likertHits = 0, alreadyNum = 0;
+        for (var r = 0; r < bodyRows.length; r++) {
+          var cell = bodyRows[r][c];
+          if (cell == null || String(cell).trim() === "") continue;
+          nonEmpty++;
+          if (Number.isFinite(parseLocalizedNum(cell))) alreadyNum++;
+          else if (Number.isFinite(recodeLikertCell(cell))) likertHits++;
+        }
+        if (nonEmpty >= 2 && likertHits > 0 && (likertHits + alreadyNum) >= Math.ceil(nonEmpty * 0.6) && likertHits >= Math.ceil((nonEmpty - alreadyNum) * 0.6)) {
+          for (var r2 = 0; r2 < bodyRows.length; r2++) {
+            var lv = recodeLikertCell(bodyRows[r2][c]);
+            if (Number.isFinite(lv)) bodyRows[r2][c] = String(lv);
+          }
+          recodedLikertCols.push({ index: c, name: headers[c] });
+        }
+      }
+    }
+
     var strippedIdCol = null;
     if (!opts.keepIdCol && detectLeadingIdColumn(headers, bodyRows, firstIsHeader)) {
       strippedIdCol = { name: headers[0], index: 0 };
       headers = headers.slice(1);
       bodyRows = bodyRows.map(function (r) { return r.slice(1); });
+      recodedLikertCols = recodedLikertCols
+        .filter(function (x) { return x.index > 0; })
+        .map(function (x) { return { index: x.index - 1, name: x.name }; });
     }
-    return { headers: headers, rows: bodyRows, firstIsHeader: firstIsHeader, strippedIdCol: strippedIdCol };
+    if (!opts.silentUi) renderAutoIngestBanner(strippedIdCol, recodedLikertCols);
+    return { headers: headers, rows: bodyRows, firstIsHeader: firstIsHeader, strippedIdCol: strippedIdCol, recodedLikertCols: recodedLikertCols };
   }
 
   /* ── 4. Calculator 1: Spearman & Pearson ── */
@@ -1807,7 +1909,7 @@
   }
 
   var api = {
-    version: "2.0.0",
+    version: "2.1.0",
     roundHalfUp: roundHalfUp,
     fmt: fmt,
     fmtP: fmtP,
@@ -1828,6 +1930,7 @@
     pearsonCore: pearsonCore,
     parseTable: parseTable,
     parseLocalizedNum: parseLocalizedNum,
+    recodeLikertCell: recodeLikertCell,
     normalizeBinaryCell: normalizeBinaryCell,
     hedgesJ: hedgesJ,
     lawsheCriticalWilson: lawsheCriticalWilson,

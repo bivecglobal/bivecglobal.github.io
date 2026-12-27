@@ -226,12 +226,12 @@ async function ensurePdfLibs(needViewer) {
     await loadScriptOnce("https://cdn.jsdelivr.net/npm/jspdf-autotable@5.0.2/dist/jspdf.plugin.autotable.min.js");
   }
   if (needViewer && typeof pdfjsLib === "undefined") {
-    await loadScriptOnce("/shared/bivec-pdfjs.js?v=20261227v264"); await window.BivecLoadPdfJs();
+    await loadScriptOnce("/shared/bivec-pdfjs.js?v=20261227v280"); await window.BivecLoadPdfJs();
   }
 }
 async function ensureBatteryZipLib() {
   if (!window.BivecBatteryZip) {
-    await loadScriptOnce("../shared/bivec-battery-zip.js?v=20261227v264");
+    await loadScriptOnce("../shared/bivec-battery-zip.js?v=20261227v280");
   }
 }
 async function ensureExcelLib() {
@@ -535,6 +535,11 @@ function onConsentChange(el) {
     consentTs = Math.floor(Date.now() / 1000);
     const jur = (STUDY_META && STUDY_META.jurisdiction) || "INT";
     consentVer = window.BivecConsent ? window.BivecConsent.getConsentVersion(jur) : `2.0-${jur}`;
+    const cbNorm = document.getElementById("fAnonNorms");
+    const isMinorStudy = Boolean(STUDY_META && /educa/i.test(STUDY_META.purpose || ""));
+    if (cbNorm && !cbNorm.dataset.userTouched) {
+      cbNorm.checked = !isMinorStudy && (!STUDY_CODE || Boolean(STUDY_META && STUDY_META.norm_opt_in));
+    }
   }
 }
 function openStudyConsentSheet() {
@@ -1097,6 +1102,7 @@ function startQuiz() {
     const jur = (STUDY_META && STUDY_META.jurisdiction) || "INT";
     consentVer = window.BivecConsent ? window.BivecConsent.getConsentVersion(jur) : `2.0-${jur}`;
   }
+  if (chk && chk.checked) onConsentChange(chk);
   const nextEmpty = answers.findIndex(v => v === null);
   if (nextEmpty === -1) { show("view-finish"); return; }
   idx = nextEmpty;
@@ -2236,15 +2242,15 @@ async function submitProtocolToDB(normKey, label, useStd) {
   const ageYr = (!isNaN(ageRaw) && ageRaw >= 14 && ageRaw <= 99) ? ageRaw : null;
   const pillSex = !useStd ? getPillVal("sexPills", "N") : "N";
   const sexCode = pillSex !== "N" ? pillSex : (normKey === "varones" ? "M" : (normKey === "mujeres" ? "F" : "N"));
-  const anonOptIn = Boolean(document.getElementById("fAnonNorms")?.checked);
+  const isMinorCtx = (ageYr !== null && ageYr < 18) || Boolean(STUDY_META && /educa/i.test(STUDY_META.purpose || ""));
+  const anonOptIn = !isMinorCtx && Boolean(document.getElementById("fAnonNorms")?.checked);
   if (!STUDY_CODE && !anonOptIn) return null;
 
   try {
     const effJur = (STUDY_META && STUDY_META.jurisdiction) || "INT";
     const effConsentVer = consentVer || (window.BivecConsent ? window.BivecConsent.getConsentVersion(effJur) : `2.0-${effJur}`);
-    // Anti-pollution & explicit opt-in: BOTH open-web and study mode require participant checkbox #fAnonNorms (never silent 1!)
-    const effNormConsent = STUDY_CODE ? (STUDY_META && STUDY_META.norm_opt_in && anonOptIn ? 1 : 0) : 1;
-    const hfOptIn = Boolean(effNormConsent === 1 && document.getElementById("fConsentHf")?.checked);
+    const effNormConsent = isMinorCtx ? 0 : (STUDY_CODE ? (STUDY_META && STUDY_META.norm_opt_in && anonOptIn ? 1 : 0) : (anonOptIn ? 1 : 0));
+    const hfOptIn = false;
     const selCountryVal = (document.getElementById("fCountry")?.value || "NA").trim().toUpperCase();
     const pickedCountry = selCountryVal === "NA" ? "NA" : (selCountryVal || (bfCountryTouched ? "NA" : (bfGeoCountry || "NA")));
     const bfParadata = buildBfParadataPayload(useStd);
@@ -2262,7 +2268,7 @@ async function submitProtocolToDB(normKey, label, useStd) {
         consent_ts: consentTs || Math.floor(Date.now() / 1000),
         norm_consent: effNormConsent,
         consent_hf: hfOptIn,
-        adult_attested: hfOptIn,
+        adult_attested: Boolean(effNormConsent === 1 && !isMinorCtx),
         intent_flag: STUDY_CODE ? "study" : "self",
         country_iso: pickedCountry,
         age_yr: ageYr,
@@ -4902,7 +4908,7 @@ function openPanelLocalRoster() {
   };
   if (typeof window.XLSX !== "undefined") { runModal(); return; }
   const s = document.createElement("script");
-  s.src = "/shared/vendor/xlsx-0.20.3.full.min.js?v=20261227v264";
+  s.src = "/shared/vendor/xlsx-0.20.3.full.min.js?v=20261227v280";
   s.onload = runModal;
   s.onerror = runModal;
   document.head.appendChild(s);
