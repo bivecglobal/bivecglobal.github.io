@@ -90,9 +90,12 @@
     th, td { padding:0.55rem 0.75rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
     th { background:var(--subtle); color:var(--ink); font-weight:700; font-size:0.78rem; }
     td { color:var(--muted); }
+    td:first-child { overflow-wrap:anywhere; }
+    th:nth-child(2), td:nth-child(2) { text-align:center; white-space:nowrap; }
+    th:nth-child(3), td:nth-child(3) { text-align:right; white-space:nowrap; }
     tr:last-child td { border-bottom:none; }
-    .pill-ok { display:inline-block; padding:0.12rem 0.52rem; border-radius:999px; font-size:0.74rem; font-weight:700; background:var(--ok-soft); color:var(--ok); }
-    @media (max-width: 720px) { main { padding:2.25rem 1rem 3.5rem; } }
+    .pill-ok { display:inline-block; padding:0.12rem 0.52rem; border-radius:999px; font-size:0.74rem; font-weight:700; background:var(--ok-soft); color:#0B5D56; }
+    @media (max-width: 720px) { main { padding:2.25rem 1rem 3.5rem; } .card { padding:1.15rem 1.05rem; } table { font-size:0.78rem; } th, td { padding:0.48rem 0.48rem; } th { font-size:0.73rem; } }
   </style>
   <!-- BIVEC:CHROME:START -->
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
@@ -198,7 +201,7 @@
     <p>Verificamos automáticamente las 19 plantillas principales de <code>somosbivec.com</code> en Chrome real mediante <code>axe-core</code> (reglas <code>wcag2a</code>, <code>wcag2aa</code>, <code>wcag21a</code> y <code>wcag21aa</code>):</p>
     <div class="tbl-wrap">
       <table>
-        <thead><tr><th>Sección auditada</th><th>Violaciones críticas / serias</th><th>Estado</th></tr></thead>
+        <thead><tr><th>Sección auditada</th><th>Errores AA</th><th>Estado</th></tr></thead>
         <tbody>
           <tr><td>Portada (<code>/</code>), catálogo (<code>/evaluacion/</code>) y planes (<code>/instituciones/</code>)</td><td>0</td><td><span class="pill-ok">Aprobado</span></td></tr>
           <tr><td>6 aplicadores de tests (Big Five, PHQ-9/GAD-7, Holland, CBI-19, NOM-035, MDT-58)</td><td>0</td><td><span class="pill-ok">Aprobado</span></td></tr>
