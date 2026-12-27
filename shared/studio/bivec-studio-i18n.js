@@ -888,5 +888,108 @@
     if (I18N[k]) Object.assign(I18N[k], I18N_V22[k]);
   });
 
+  const I18N_V222 = {
+    es: {
+      piiShield: "Protegimos tu archivo: ignoramos automáticamente {cols} (fechas, correos o IDs) para cuidar privacidad y evitar cruces sin sentido.",
+      guardTitle: "Este archivo necesita un paso previo (o encaja mejor en otra herramienta)",
+      guardLikert: "Detectamos {likert} preguntas con respuestas en texto (escala Likert) y {open} preguntas abiertas, pero ninguna columna de puntajes numéricos ya sumados.",
+      guardNeedNum: "Para {mod} necesitas al menos una columna numérica continua (puntaje total, edad, biomarcador, etc.).",
+      guardNeedRoc: "Para Curva ROC necesitas 1 columna de diagnóstico/resultado binario (Sí/No o 0/1) y al menos 1 puntaje numérico.",
+      guardNeedKm: "Para Kaplan-Meier necesitas 1 columna de tiempo numérico (días/meses) y 1 columna de evento (0 = censurado, 1 = ocurrió).",
+      guardNeedBa: "Para Bland-Altman necesitas al menos 2 columnas numéricas continuas medidas en los mismos casos (Método A y Método B).",
+      guardNeedText: "No detectamos una columna con respuestas abiertas largas para agrupar temas. Sube entrevistas (.txt/.docx) o un Excel con preguntas abiertas.",
+      guardCleanCta: "Limpiar encuesta y convertir Likert a puntajes →",
+      guardT1Cta: "Ver tabla demográfica ahora (Tabla 1) →",
+      guardIraCta: "Analizar tus {open} preguntas abiertas en IRaMuTeQ Web →",
+      guardCleanHref: "/herramientas/limpiar-encuestas-excel/",
+      simTitle: "Red de similitud y co-ocurrencia de palabras (Árbol máximo)",
+      simSub: "{n} palabras clave · enlaces = veces que aparecen juntas en el mismo testimonio",
+      simNeed: "Se requieren al menos 4 palabras frecuentes co-ocurrentes para dibujar la red",
+      baTiersFix: { high: "muy alta", mod: "moderada a buena", low: "limitada" }
+    },
+    pt: {
+      piiShield: "Protegemos seu arquivo: ignoramos automaticamente {cols} (datas, e-mails ou IDs) para proteger a privacidade e evitar cruzamentos sem sentido.",
+      guardTitle: "Este arquivo precisa de uma etapa prévia (ou funciona melhor em outro módulo)",
+      guardLikert: "Detectamos {likert} perguntas com respostas em texto (escala Likert) e {open} perguntas abertas, mas nenhuma coluna de escores numéricos já somados.",
+      guardNeedNum: "Para {mod}, é necessário ao menos uma coluna numérica contínua (escore total, idade, biomarcador etc.).",
+      guardNeedRoc: "Para Curva ROC, você precisa de 1 desfecho binário (Sim/Não ou 0/1) e ao menos 1 marcador numérico.",
+      guardNeedKm: "Para Kaplan-Meier, você precisa de 1 coluna de tempo numérico (dias/meses) e 1 coluna de evento (0/1).",
+      guardNeedBa: "Para Bland-Altman, você precisa de ao menos 2 colunas numéricas medidas nos mesmos participantes (Método A e B).",
+      guardNeedText: "Não encontramos uma coluna de texto aberto longo para agrupar temas. Envie entrevistas (.txt/.docx) ou Excel com respostas abertas.",
+      guardCleanCta: "Limpar questionário e converter Likert em escores →",
+      guardT1Cta: "Gerar tabela demográfica agora (Tabela 1) →",
+      guardIraCta: "Analisar suas {open} perguntas abertas no IRaMuTeQ Web →",
+      guardCleanHref: "/pt/limpeza-dados-questionario/",
+      simTitle: "Análise de Similitude — Rede de coocorrência (Árvore máxima)",
+      simSub: "{n} palavras-chave · arestas = coocorrências no mesmo segmento de texto",
+      simNeed: "São necessárias ao menos 4 palavras coocorrentes para gerar a rede",
+      baTiersFix: { high: "muito alta", mod: "moderada a boa", low: "limitada" }
+    },
+    en: {
+      piiShield: "Privacy & sanity guard: automatically ignored {cols} (timestamps, emails, or IDs) so they never pollute tables or plots.",
+      guardTitle: "This file needs a prep step (or fits another BIVEC tool better)",
+      guardLikert: "Detected {likert} text-labeled Likert items and {open} open-ended text columns, with no continuous numeric score columns yet.",
+      guardNeedNum: "{mod} requires at least one continuous numeric column (total score, measurement, or biomarker).",
+      guardNeedRoc: "ROC analysis requires 1 binary outcome (Yes/No or 0/1) and at least 1 continuous numeric marker.",
+      guardNeedKm: "Kaplan-Meier requires 1 numeric follow-up time column and 1 binary event column (0 = censored, 1 = event).",
+      guardNeedBa: "Bland-Altman requires at least 2 continuous numeric columns measured on the same subjects (Method A & B).",
+      guardNeedText: "No long open-ended text column detected. Upload interviews (.txt/.docx) or a spreadsheet with open responses.",
+      guardCleanCta: "Clean survey & convert Likert text to numeric scores →",
+      guardT1Cta: "Build demographic Table 1 right now →",
+      guardIraCta: "Analyze your {open} open-ended questions in IRaMuTeQ Web →",
+      guardCleanHref: "/en/survey-data-cleaner/",
+      simTitle: "Word Co-occurrence Similarity Network (Maximum Spanning Tree)",
+      simSub: "{n} key terms · links = co-occurrences within the same text segment",
+      simNeed: "At least 4 co-occurring key terms are needed to draw the network"
+    },
+    fr: {
+      piiShield: "Protection automatique : {cols} (dates, e-mails ou identifiants) ignorés pour préserver la confidentialité et la validité statistique.",
+      guardTitle: "Ce fichier nécessite une étape préalable (ou convient mieux à un autre module)",
+      guardLikert: "{likert} items Likert textuels et {open} questions ouvertes détectés, sans colonne numérique continue déjà calculée.",
+      guardNeedNum: "{mod} exige au moins une colonne numérique continue (score total, mesure ou biomarqueur).",
+      guardNeedRoc: "La courbe ROC exige 1 variable binaire (Oui/Non ou 0/1) et au moins 1 marqueur numérique.",
+      guardNeedKm: "Kaplan-Meier exige 1 colonne de délai numérique et 1 colonne d'événement binaire (0/1).",
+      guardNeedBa: "Bland-Altman exige au moins 2 colonnes numériques mesurées sur les mêmes sujets (Méthode A et B).",
+      guardNeedText: "Aucune colonne de réponses ouvertes longues détectée. Importez des entretiens (.txt/.docx) ou un tableau avec verbatims.",
+      guardCleanCta: "Nettoyer le questionnaire et coder les échelles Likert →",
+      guardT1Cta: "Créer le Tableau 1 démographique maintenant →",
+      guardIraCta: "Analyser vos {open} questions ouvertes dans IRaMuTeQ Web →",
+      guardCleanHref: "/en/survey-data-cleaner/",
+      simTitle: "Analyse de Similitude — Réseau de co-occurrences (Arbre maximum)",
+      simSub: "{n} mots clés · liens = co-occurrences dans le même segment de texte",
+      simNeed: "Au moins 4 termes co-occurrents sont requis pour tracer le réseau"
+    },
+    de: {
+      piiShield: "Automatischer Datenschutz-Filter: {cols} (Zeitstempel, E-Mails oder IDs) wurden ausgeblendet, um gültige Ergebnisse zu sichern.",
+      guardTitle: "Diese Datei benötigt einen Zwischenschritt (oder passt besser zu einem anderen Modul)",
+      guardLikert: "{likert} textbasierte Likert-Items und {open} offene Textfragen erkannt, aber noch keine kontinuierlichen numerischen Summenscores.",
+      guardNeedNum: "{mod} erfordert mindestens eine kontinuierliche numerische Spalte (Gesamtscore, Messwert oder Biomarker).",
+      guardNeedRoc: "ROC-Analyse erfordert 1 binäres Outcome (Ja/Nein oder 0/1) und mindestens 1 numerischen Marker.",
+      guardNeedKm: "Kaplan-Meier erfordert 1 numerische Zeitspalte und 1 binäre Ereignisspalte (0/1).",
+      guardNeedBa: "Bland-Altman erfordert mindestens 2 numerische Messreihen derselben Personen (Methode A & B).",
+      guardNeedText: "Keine längere Freitextspalte erkannt.",
+      guardCleanCta: "Umfrage bereinigen & Likert-Text in Zahlen umwandeln →",
+      guardT1Cta: "Demografische Tabelle 1 direkt erstellen →",
+      guardIraCta: "Offene Antworten analysieren →",
+      guardCleanHref: "/en/survey-data-cleaner/",
+      simTitle: "Wort-Kookkurrenz-Netzwerk (Ähnlichkeitsanalyse)",
+      simSub: "{n} Schlüsselwörter · Kanten = gemeinsames Auftreten im selben Abschnitt",
+      simNeed: "Mindestens 4 kookkurrente Begriffe erforderlich"
+    }
+  };
+  Object.keys(I18N_V222).forEach(function (k) {
+    if (!I18N[k]) return;
+    const ext = I18N_V222[k];
+    I18N[k].guard = ext;
+    if (I18N[k].chart) {
+      I18N[k].chart.simTitle = ext.simTitle;
+      I18N[k].chart.simSub = ext.simSub;
+      I18N[k].chart.simNeed = ext.simNeed;
+    }
+    if (ext.baTiersFix && I18N[k].verdict) {
+      I18N[k].verdict.baTiers = ext.baTiersFix;
+    }
+  });
+
   global.BivecStudioI18n = { ROUTES, I18N };
 })(typeof window !== "undefined" ? window : globalThis);

@@ -442,8 +442,9 @@
       });
     }
 
-    // 2D Correspondence Factor Analysis (AFC) on Class × Top Words contingency table
+    // 2D Correspondence Factor Analysis (AFC) + Word Co-occurrence Similarity Network (IRaMuTeQ Analyse de Similitude / MST)
     const afc = computeClassWordAFC(classes, dfm, clusters);
+    const similitud = computeSimilarityGraph(classes, dfm, clusters);
     const retentionPct = segments.length > 0 ? (100 * totalClassified) / segments.length : 0;
 
     return {
@@ -455,8 +456,161 @@
       retentionWarning: retentionPct < 75.0,
       vocabSize: dfm.V,
       classes,
-      afc
+      afc,
+      similitud
     };
+  }
+
+  function computeSimilarityGraph(classes, dfm, clusters) {
+    const K = classes.length;
+    if (K < 1) return { nodes: [], edges: [] };
+    const perClass = K >= 5 ? 5 : (K >= 4 ? 6 : 8);
+    const termMap = new Map();
+    for (const cl of classes) {
+      for (const tw of cl.topWords.slice(0, perClass)) {
+        if (!termMap.has(tw.termId) || tw.chi2 > termMap.get(tw.termId).chi2) {
+          termMap.set(tw.termId, {
+            termId: tw.termId,
+            label: tw.word,
+            classId: cl.id,
+            freq: tw.freqTotal,
+            chi2: tw.chi2
+          });
+        }
+      }
+    }
+    const nodes = Array.from(termMap.values()).slice(0, 26);
+    const N = nodes.length;
+    if (N < 4) return { nodes: [], edges: [] };
+
+    const idxByTerm = new Map();
+    nodes.forEach((nd, i) => { nd.idx = i; idxByTerm.set(nd.termId, i); });
+
+    // Segment co-occurrence matrix
+    const cooc = Array.from({ length: N }, () => new Int32Array(N));
+    const allSegs = [].concat(...clusters);
+    for (const si of allSegs) {
+      const present = [];
+      for (const t of dfm.rows[si]) {
+        const idx = idxByTerm.get(t);
+        if (idx !== undefined) present.push(idx);
+      }
+      for (let i = 0; i < present.length; i++) {
+        for (let j = i + 1; j < present.length; j++) {
+          const a = present[i], b = present[j];
+          cooc[a][b]++;
+          cooc[b][a]++;
+        }
+      }
+    }
+
+    // Build all candidate positive co-occurrence edges
+    const allEdges = [];
+    for (let i = 0; i < N; i++) {
+      for (let j = i + 1; j < N; j++) {
+        const w = cooc[i][j];
+        if (w > 0) {
+          const sameClass = nodes[i].classId === nodes[j].classId;
+          allEdges.push({ a: i, b: j, weight: w, sameClass, score: w + (sameClass ? 0.35 : 0) });
+        }
+      }
+    }
+    allEdges.sort((x, y) => y.score - x.score);
+
+    // Kruskal Maximum Spanning Tree (exact IRaMuTeQ Analyse de Similitude backbone)
+    const parent = Array.from({ length: N }, (_, i) => i);
+    const find = (x) => (parent[x] === x ? x : (parent[x] = find(parent[x])));
+    const mstEdges = [];
+    const extraEdges = [];
+    for (const e of allEdges) {
+      const ra = find(e.a), rb = find(e.b);
+      if (ra !== rb) {
+        parent[ra] = rb;
+        mstEdges.push(Object.assign({ isMst: true }, e));
+      } else if (extraEdges.length < 6 && e.weight >= 2) {
+        extraEdges.push(Object.assign({ isMst: false }, e));
+      }
+    }
+    const edges = mstEdges.concat(extraEdges);
+
+    // Compute degree & deterministic cluster-seeded Fruchterman-Reingold layout
+    const deg = new Int32Array(N);
+    for (const e of edges) { deg[e.a]++; deg[e.b]++; }
+    const cxByClass = new Map();
+    classes.forEach((cl, ci) => {
+      const ang = (2 * Math.PI * ci) / Math.max(1, K) - Math.PI / 4;
+      cxByClass.set(cl.id, { x: Math.cos(ang) * 0.62, y: Math.sin(ang) * 0.56 });
+    });
+    const classCounter = new Map();
+    const pos = nodes.map((nd) => {
+      const c = cxByClass.get(nd.classId) || { x: 0, y: 0 };
+      const k = classCounter.get(nd.classId) || 0;
+      classCounter.set(nd.classId, k + 1);
+      const a = k * 2.3999632; // golden angle deterministic spread
+      const r = 0.14 + 0.08 * Math.sqrt(k);
+      return { x: c.x + Math.cos(a) * r, y: c.y + Math.sin(a) * r };
+    });
+
+    const maxW = Math.max(1, ...edges.map(e => e.weight));
+    for (let iter = 0; iter < 95; iter++) {
+      const disp = Array.from({ length: N }, () => ({ x: 0, y: 0 }));
+      const temp = 0.14 * (1 - iter / 100);
+      // Repulsion between all node pairs
+      for (let i = 0; i < N; i++) {
+        for (let j = i + 1; j < N; j++) {
+          let dx = pos[i].x - pos[j].x;
+          let dy = pos[i].y - pos[j].y;
+          const dist = Math.hypot(dx, dy) || 0.01;
+          const same = nodes[i].classId === nodes[j].classId;
+          const rep = (same ? 0.045 : 0.085) / (dist * dist);
+          const fx = (dx / dist) * rep;
+          const fy = (dy / dist) * rep;
+          disp[i].x += fx; disp[i].y += fy;
+          disp[j].x -= fx; disp[j].y -= fy;
+        }
+      }
+      // Spring attraction along edges
+      for (const e of edges) {
+        const dx = pos[e.b].x - pos[e.a].x;
+        const dy = pos[e.b].y - pos[e.a].y;
+        const dist = Math.hypot(dx, dy) || 0.01;
+        const ideal = e.sameClass ? 0.28 : 0.52;
+        const kPull = (e.isMst ? 0.55 : 0.25) * (0.6 + 0.6 * (e.weight / maxW));
+        const f = (dist - ideal) * kPull;
+        const fx = (dx / dist) * f;
+        const fy = (dy / dist) * f;
+        disp[e.a].x += fx; disp[e.a].y += fy;
+        disp[e.b].x -= fx; disp[e.b].y -= fy;
+      }
+      // Gentle pull toward Reinert cluster anchor
+      for (let i = 0; i < N; i++) {
+        const anc = cxByClass.get(nodes[i].classId) || { x: 0, y: 0 };
+        disp[i].x += (anc.x - pos[i].x) * 0.14;
+        disp[i].y += (anc.y - pos[i].y) * 0.14;
+        const mag = Math.hypot(disp[i].x, disp[i].y) || 1;
+        const step = Math.min(mag, temp);
+        pos[i].x = Math.max(-1.25, Math.min(1.25, pos[i].x + (disp[i].x / mag) * step));
+        pos[i].y = Math.max(-1.15, Math.min(1.15, pos[i].y + (disp[i].y / mag) * step));
+      }
+    }
+
+    // Normalize coordinates cleanly to [-1, 1]
+    const xs = pos.map(p => p.x), ys = pos.map(p => p.y);
+    const minX = Math.min(...xs), maxX = Math.max(...xs);
+    const minY = Math.min(...ys), maxY = Math.max(...ys);
+    const spanX = (maxX - minX) || 1, spanY = (maxY - minY) || 1;
+    const outNodes = nodes.map((nd, i) => ({
+      id: i,
+      label: nd.label,
+      classId: nd.classId,
+      freq: nd.freq,
+      chi2: nd.chi2,
+      degree: deg[i],
+      x: ((pos[i].x - minX) / spanX) * 2 - 1,
+      y: ((pos[i].y - minY) / spanY) * 2 - 1
+    }));
+
+    return { nodes: outNodes, edges };
   }
 
   function computeClassWordAFC(classes, dfm, clusters) {

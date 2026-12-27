@@ -296,17 +296,24 @@
       if (grid.length > MAX_ROWS + 1) break;
     }
     if (!grid.length) throw new Error("Selected worksheet is empty");
+    let headerRowIdx = 0;
+    const countNonEmpty = (arr) => arr ? arr.filter(v => v !== undefined && String(v).trim() !== "").length : 0;
+    if (grid.length >= 2 && countNonEmpty(grid[0]) <= 1) {
+      for (let probe = 1; probe < Math.min(5, grid.length); probe++) {
+        if (countNonEmpty(grid[probe]) >= 2) { headerRowIdx = probe; break; }
+      }
+    }
     const seen = new Map();
     const columns = [];
     for (let c = 0; c < maxCol; c++) {
-      let base = String(grid[0][c] || "").trim() || ("V" + (c + 1));
+      let base = String((grid[headerRowIdx] && grid[headerRowIdx][c]) || "").trim() || ("V" + (c + 1));
       if (base === "__proto__" || base === "constructor" || base === "prototype") base = "col_" + base;
       const cnt = seen.get(base) || 0;
       seen.set(base, cnt + 1);
       columns.push(cnt === 0 ? base : base + "_" + (cnt + 1));
     }
     const dataRows = [];
-    for (let r = 1; r < grid.length; r++) {
+    for (let r = headerRowIdx + 1; r < grid.length; r++) {
       const obj = Object.create(null);
       for (let c = 0; c < columns.length; c++) {
         obj[columns[c]] = grid[r][c] !== undefined ? grid[r][c] : "";
@@ -813,12 +820,24 @@
   }
 
   // ---------- Column Traffic-Light Classifier & BIVEC Schema Auto-Detector ----------
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const DATE_STR_RE = /^(?:\d{4}[-\/\.]\d{1,2}[-\/\.]\d{1,2}|\d{1,2}[-\/\.]\d{1,2}[-\/\.]\d{2,4})(?:[T\s]\d{1,2}:\d{2}(?::\d{2})?)?/;
+  const LIKERT_PREFIX_RE = /^\s*(?:[0-9]|10)\s*[\.\-\):]\s*\S/;
+  const ID_HEADER_RE = /^(?:id|nr|no|num|subject|subject_?id|participant|participant_?id|employee_?id|user_?id|folio|c[oó]digo|case_?id|rownames|c[eé]dula|dni|rut|curp|cpf|matr[ií]cula|expediente|historia|correo|e-?mail|direcci[oó]n de correo|email address|adresse e-?mail|endere[cç]o de e-?mail|nombre|apellidos?|nome|full.?name|pr[eé]nom|vorname|nachname|tel[eé]fono|phone|celular|whatsapp|ip.?address)/i;
+  const DATE_HEADER_RE = /^(?:marca temporal|timestamp|carimbo de data|horodateur|zeitstempel|fecha|date|hora|created_?at|updated_?at|submitted|submission|start.?time|end.?time|completion.?time)/i;
+
   function buildDatasetObject(columns, rows, meta) {
     meta = meta || {};
     const schema = Object.create(null);
     const nRows = rows.length;
+    const ignoredMetaCols = [];
+    const openTextCols = [];
+    const realNumericCols = [];
+    let likertTextCount = 0;
+
     for (const col of columns) {
       let nValid = 0, nNum = 0, nSentinels = 0, totalLen = 0;
+      let nEmail = 0, nDateStr = 0, nLikertPre = 0, nNoSpace = 0;
       const uniq = new Set();
       const numVals = [];
       for (let i = 0; i < nRows; i++) {
@@ -827,7 +846,11 @@
         if (!s || /^(na|n\/a|nan|null|none|missing)$/i.test(s)) continue;
         nValid++;
         totalLen += s.length;
-        if (uniq.size < 200) uniq.add(s);
+        if (uniq.size < 300) uniq.add(s);
+        if (EMAIL_RE.test(s)) nEmail++;
+        if (DATE_STR_RE.test(s)) nDateStr++;
+        if (LIKERT_PREFIX_RE.test(s)) nLikertPre++;
+        if (!/\s/.test(s)) nNoSpace++;
         const num = parseLocaleNumber(s);
         if (Number.isFinite(num)) {
           nNum++;
@@ -838,12 +861,34 @@
       const nMissing = nRows - nValid;
       const numRatio = nValid > 0 ? nNum / nValid : 0;
       const avgLen = nValid > 0 ? totalLen / nValid : 0;
-      const isIdName = /^(id|nr|no|num|subject|subject_id|participant|participant_id|employee_id|user_id|folio|codigo|case_id|rownames)$/i.test(col);
+      const emailRatio = nValid > 0 ? nEmail / nValid : 0;
+      const dateStrRatio = nValid > 0 ? nDateStr / nValid : 0;
+      const likertPreRatio = nValid > 0 ? nLikertPre / nValid : 0;
+      const noSpaceRatio = nValid > 0 ? nNoSpace / nValid : 0;
+      const colLabel = (meta.variableLabels && meta.variableLabels[col]) || col;
+      const isIdName = ID_HEADER_RE.test(col.trim()) || ID_HEADER_RE.test(colLabel.trim());
+      const isDateName = DATE_HEADER_RE.test(col.trim()) || DATE_HEADER_RE.test(colLabel.trim());
+      const minNum = numVals.length ? Math.min(...numVals) : null;
+      const maxNum = numVals.length ? Math.max(...numVals) : null;
+      const isExcelSerialDate = isDateName && numRatio >= 0.85 && minNum !== null && minNum >= 20000 && maxNum <= 80000;
+      const isLikertText = numRatio < 0.2 && likertPreRatio >= 0.80 && uniq.size >= 2 && uniq.size <= 10;
 
       let type = "categorical";
-      if (isIdName && uniq.size >= Math.max(5, nValid * 0.85)) {
+      let pii = false;
+      let isDate = false;
+
+      if (emailRatio >= 0.35 || (isIdName && uniq.size >= Math.max(5, Math.min(250, nValid * 0.45)))) {
         type = "id";
-      } else if (avgLen > 32 && numRatio < 0.2) {
+        pii = true;
+      } else if (isExcelSerialDate || dateStrRatio >= 0.70 || (isDateName && uniq.size >= Math.max(5, Math.min(250, nValid * 0.45)))) {
+        type = "meta";
+        isDate = true;
+      } else if (numRatio < 0.2 && !isLikertText && avgLen <= 40 && noSpaceRatio >= 0.75 && nValid >= 25 && uniq.size >= Math.max(20, Math.min(240, nValid * 0.75))) {
+        type = "id";
+        pii = true;
+      } else if (isLikertText) {
+        type = "categorical";
+      } else if (numRatio < 0.2 && avgLen >= 18 && uniq.size >= Math.max(8, Math.min(180, nValid * 0.22))) {
         type = "text";
       } else if (numRatio >= 0.88 && nValid > 0) {
         if (uniq.size === 2 && Array.from(uniq).every(u => { const v = parseLocaleNumber(u); return v === 0 || v === 1; })) {
@@ -857,12 +902,17 @@
         type = "categorical";
       }
 
+      if (type === "id" || type === "meta") ignoredMetaCols.push(col);
+      if (isLikertText) likertTextCount++;
+      if (type === "text") openTextCols.push(col);
+      if (type === "numeric") realNumericCols.push(col);
+
       // Compute mini-histogram bins (8 bins) for sparkline pills
       let spark = [];
       let minV = null, maxV = null;
       if ((type === "numeric" || type === "binary") && numVals.length >= 2) {
-        minV = Math.min(...numVals);
-        maxV = Math.max(...numVals);
+        minV = minNum;
+        maxV = maxNum;
         const span = maxV - minV || 1;
         spark = new Array(8).fill(0);
         for (const v of numVals) {
@@ -878,8 +928,12 @@
 
       schema[col] = {
         name: col,
-        label: (meta.variableLabels && meta.variableLabels[col]) || col,
+        label: colLabel,
         type,
+        pii,
+        isDate,
+        isLikertText,
+        avgLen: +avgLen.toFixed(1),
         nValid,
         nMissing,
         nUnique: uniq.size,
@@ -905,7 +959,7 @@
       rows,
       nRows,
       schema,
-      meta: Object.assign({ bivecProfile }, meta)
+      meta: Object.assign({ bivecProfile, ignoredMetaCols, likertTextCount, openTextCols, realNumericCols }, meta)
     };
   }
 

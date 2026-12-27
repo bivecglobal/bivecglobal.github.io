@@ -253,7 +253,10 @@
 
     if (moduleId === "table1") {
       const n = result.totalN;
-      const gStr = result.groupNames.length ? result.groupNames.join(" vs. ") : "overall cohort";
+      const gNames = result.groupNames || [];
+      const gStr = gNames.length > 8
+        ? `${gNames.length} groups`
+        : (gNames.length ? gNames.join(" vs. ") : "overall cohort");
       const map = {
         en: `Baseline characteristics (N = ${n}; ${gStr}) were summarized using BIVEC Studio v21 (100% browser-local execution, 0 bytes uploaded; ${toolUrl}). Normality of continuous variables was assessed with the Shapiro-Wilk test (Royston AS R94); normally distributed variables are reported as mean ± SD (Welch t-test or one-way ANOVA) and skewed variables as median [IQR] (Mann-Whitney U or Kruskal-Wallis test). Categorical variables are reported as n (%) and compared via Pearson χ² or Fisher exact test. Standardized mean differences (SMD) were computed using pooled unweighted variance and Yang & Dalton (2012) multinomial distance.`,
         es: `Las características basales (N = ${n}; ${gStr}) se resumieron en BIVEC Studio v21 (ejecución 100 % local en navegador, 0 bytes subidos; ${toolUrl}). La normalidad de variables continuas se evaluó con Shapiro-Wilk (Royston AS R94); las variables normales se presentan como media ± DE (t de Welch o ANOVA) y las asimétricas como mediana [RIC] (U de Mann-Whitney o Kruskal-Wallis). Las categóricas se reportan como n (%) mediante χ² de Pearson o prueba exacta de Fisher, acompañadas de diferencias estandarizadas de medias (SMD; Yang & Dalton, 2012).`,

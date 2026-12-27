@@ -207,6 +207,25 @@
   margin: 0; font-size: .86rem; font-weight: 500; line-height: 1.48; color: var(--st-ink);
 }
 
+/* Friendly Dirty-File / Incompatible-Data Guardrail Card */
+.st-guardrail {
+  padding: 1.05rem 1.15rem; margin: .4rem 0 .8rem;
+  background: #FFFBEB; border: 1px solid #FDE68A; border-left: 4px solid #D97706;
+  border-radius: 12px; color: var(--st-ink);
+}
+.st-guardrail h3 { margin: 0 0 .35rem; font-size: .95rem; font-weight: 700; color: #92400E; }
+.st-guardrail p { margin: 0 0 .75rem; font-size: .84rem; line-height: 1.52; color: #475569; }
+.st-guard-links { display: flex; flex-wrap: wrap; gap: .48rem; }
+.st-guard-link {
+  display: inline-flex; align-items: center; gap: .35rem; padding: .42rem .82rem;
+  border-radius: 9px; border: 1px solid #CBD5E1; background: #FFFFFF;
+  color: var(--st-brand); font-size: .8rem; font-weight: 600; text-decoration: none;
+  transition: border-color .14s, background .14s;
+}
+.st-guard-link:hover { border-color: var(--st-brand); background: var(--st-soft); }
+.st-guard-link.primary { background: var(--st-brand); border-color: var(--st-brand); color: #FFFFFF; }
+.st-guard-link.primary:hover { background: var(--st-brand-h); color: #FFFFFF; }
+
 /* Output Tabs — Always Single Row */
 .st-tabs {
   display: flex; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;

@@ -188,33 +188,47 @@
         if (presetDef) Object.assign(o, presetDef);
         return;
       }
-      const cols = ds.columns.filter(c => ds.schema[c] && ds.schema[c].type !== "id");
-      const numCols = cols.filter(c => ds.schema[c].type === "numeric");
-      const catCols = cols.filter(c => ds.schema[c].type === "categorical" || ds.schema[c].type === "binary");
-      const binCols = cols.filter(c => ds.schema[c].type === "binary" || ds.schema[c].nUnique === 2);
-      const txtCols = cols.filter(c => ds.schema[c].type === "text");
+      const cols = ds.columns.filter(c => ds.schema[c] && ds.schema[c].type !== "id" && ds.schema[c].type !== "meta");
+      const numCols = cols.filter(c => ds.schema[c].type === "numeric" && ds.schema[c].nValid >= 3);
+      const binCols = cols.filter(c => ds.schema[c].type === "binary" || (ds.schema[c].type === "categorical" && ds.schema[c].nUnique === 2));
+      const groupCols = cols
+        .filter(c => (ds.schema[c].type === "categorical" || ds.schema[c].type === "binary") && ds.schema[c].nUnique >= 2 && ds.schema[c].nUnique <= 12)
+        .sort((a, b) => {
+          const sa = ds.schema[a], sb = ds.schema[b];
+          const scoreA = (sa.isLikertText ? 100 : 0) + (sa.nUnique <= 5 ? 0 : 20) + sa.nUnique;
+          const scoreB = (sb.isLikertText ? 100 : 0) + (sb.nUnique <= 5 ? 0 : 20) + sb.nUnique;
+          return scoreA - scoreB;
+        });
+      const txtCols = cols
+        .filter(c => ds.schema[c].type === "text")
+        .sort((a, b) => ((ds.schema[b].avgLen || 0) * Math.log((ds.schema[b].nUnique || 1) + 1)) - ((ds.schema[a].avgLen || 0) * Math.log((ds.schema[a].nUnique || 1) + 1)));
 
       if (this.moduleId === "table1") {
-        o.groupCol = (presetDef && presetDef.group && ds.schema[presetDef.group]) ? presetDef.group : (catCols[0] || "");
-        o.vars = (presetDef && presetDef.vars) ? presetDef.vars.filter(v => ds.schema[v]) : cols.filter(c => c !== o.groupCol && ds.schema[c].type !== "text").slice(0, 7);
+        o.groupCol = (presetDef && presetDef.group && ds.schema[presetDef.group]) ? presetDef.group : (groupCols[0] || "");
+        const t1Candidates = cols.filter(c => c !== o.groupCol && ds.schema[c].type !== "text");
+        const nonLikertFirst = t1Candidates.filter(c => !ds.schema[c].isLikertText).concat(t1Candidates.filter(c => ds.schema[c].isLikertText));
+        o.vars = (presetDef && presetDef.vars) ? presetDef.vars.filter(v => ds.schema[v]) : nonLikertFirst.slice(0, 7);
       } else if (this.moduleId === "bioplot") {
-        o.groupCol = (presetDef && presetDef.group && ds.schema[presetDef.group]) ? presetDef.group : (catCols[0] || cols[0] || "");
-        o.valueCol = (presetDef && presetDef.value && ds.schema[presetDef.value]) ? presetDef.value : (numCols[0] || cols[1] || "");
+        o.groupCol = (presetDef && presetDef.group && ds.schema[presetDef.group]) ? presetDef.group : (groupCols[0] || "");
+        o.valueCol = (presetDef && presetDef.value && ds.schema[presetDef.value]) ? presetDef.value : (numCols[0] || "");
         o.replicateCol = (presetDef && presetDef.replicate && ds.schema[presetDef.replicate]) ? presetDef.replicate : "";
         if (o.replicateCol) o.plotStyle = "superplot";
       } else if (this.moduleId === "roc") {
-        o.outcomeCol = (presetDef && presetDef.outcome && ds.schema[presetDef.outcome]) ? presetDef.outcome : (binCols[0] || catCols[0] || "");
+        o.outcomeCol = (presetDef && presetDef.outcome && ds.schema[presetDef.outcome]) ? presetDef.outcome : (binCols[0] || "");
         o.markers = (presetDef && presetDef.markers) ? presetDef.markers.filter(m => ds.schema[m]) : numCols.filter(c => c !== o.outcomeCol).slice(0, 3);
       } else if (this.moduleId === "km") {
-        o.timeCol = (presetDef && presetDef.time && ds.schema[presetDef.time]) ? presetDef.time : (numCols[0] || "");
-        o.eventCol = (presetDef && presetDef.event && ds.schema[presetDef.event]) ? presetDef.event : (binCols[0] || numCols[1] || "");
-        o.groupCol = (presetDef && presetDef.group && ds.schema[presetDef.group]) ? presetDef.group : (catCols.find(c => c !== o.eventCol) || "");
+        const timePref = numCols.find(c => /time|tiempo|dia|day|mes|month|week|semana|ano|year|dur|surv|ttdeath/i.test(c));
+        o.timeCol = (presetDef && presetDef.time && ds.schema[presetDef.time]) ? presetDef.time : (timePref || numCols[0] || "");
+        const evPref = binCols.find(c => c !== o.timeCol && /event|death|muert|status|estado|fallo|recaid|churn|outcome/i.test(c));
+        const kmBin = binCols.filter(c => c !== o.timeCol && ds.schema[c].type === "binary");
+        o.eventCol = (presetDef && presetDef.event && ds.schema[presetDef.event]) ? presetDef.event : (evPref || kmBin[0] || "");
+        o.groupCol = (presetDef && presetDef.group && ds.schema[presetDef.group]) ? presetDef.group : (groupCols.find(c => c !== o.eventCol) || "");
       } else if (this.moduleId === "bland_altman") {
         o.methodA = (presetDef && presetDef.methodA && ds.schema[presetDef.methodA]) ? presetDef.methodA : (numCols[0] || "");
         o.methodB = (presetDef && presetDef.methodB && ds.schema[presetDef.methodB]) ? presetDef.methodB : (numCols[1] || "");
       } else if (this.moduleId === "iramuteq") {
-        o.textCol = (presetDef && presetDef.textCol && ds.schema[presetDef.textCol]) ? presetDef.textCol : (txtCols[0] || cols[cols.length - 1] || "");
-        o.metaCols = (presetDef && presetDef.metaCols) ? presetDef.metaCols.filter(c => ds.schema[c]) : catCols.slice(0, 3);
+        o.textCol = (presetDef && presetDef.textCol && ds.schema[presetDef.textCol]) ? presetDef.textCol : (txtCols[0] || "");
+        o.metaCols = (presetDef && presetDef.metaCols) ? presetDef.metaCols.filter(c => ds.schema[c]) : groupCols.slice(0, 3);
         if (presetDef && presetDef.k) o.k = presetDef.k;
       }
     }
@@ -290,15 +304,16 @@
         chartText: outL.chart || {},
         testNames: outL.testNames || {},
         activeClass: this.state.activeClass,
-        boomerangRecipe: { version: "22.0", moduleId: this.moduleId, datasetId: this.state.activeDatasetId, opts: o }
+        boomerangRecipe: { version: "22.2", moduleId: this.moduleId, datasetId: this.state.activeDatasetId, opts: o }
       };
 
       this.lastResult = null;
       this.lastSvgInfo = null;
       this.lastAfcSvgInfo = null;
+      this.lastSimSvgInfo = null;
 
       try {
-        if (this.moduleId === "table1" && ds && ds.rows.length) {
+        if (this.moduleId === "table1" && ds && ds.rows.length && o.vars && o.vars.length) {
           this.lastResult = S.computeTable1(ds, { groupCol: o.groupCol, vars: o.vars, overrides: o.rowOverrides, consortMode: o.consortMode });
           const firstCont = this.lastResult.rows.find(r => r.kind === "continuous");
           if (firstCont && o.groupCol) {
@@ -306,24 +321,39 @@
             this.lastSvgInfo = C.renderBioPlotSvg(bp, Object.assign({}, chartOpts, { plotStyle: "violin" }));
           }
         } else if (this.moduleId === "bioplot" && ds && ds.rows.length && o.groupCol && o.valueCol) {
-          this.lastResult = S.computeBioPlot(ds, { groupCol: o.groupCol, valueCol: o.valueCol, replicateCol: o.replicateCol, testMode: o.testMode, adjMethod: o.adjMethod });
-          this.lastSvgInfo = C.renderBioPlotSvg(this.lastResult, chartOpts);
+          const bp = S.computeBioPlot(ds, { groupCol: o.groupCol, valueCol: o.valueCol, replicateCol: o.replicateCol, testMode: o.testMode, adjMethod: o.adjMethod });
+          if (bp && bp.groups && bp.groups.some(g => g.n > 0)) {
+            this.lastResult = bp;
+            this.lastSvgInfo = C.renderBioPlotSvg(this.lastResult, chartOpts);
+          }
         } else if (this.moduleId === "roc" && ds && ds.rows.length && o.outcomeCol && o.markers && o.markers.length) {
-          this.lastResult = S.computeROC(ds, { outcomeCol: o.outcomeCol, markers: o.markers, paired: o.paired });
-          this.lastSvgInfo = C.renderRocSvg(this.lastResult, chartOpts);
+          const rc = S.computeROC(ds, { outcomeCol: o.outcomeCol, markers: o.markers, paired: o.paired });
+          if (rc && rc.curves && rc.curves.length) {
+            this.lastResult = rc;
+            this.lastSvgInfo = C.renderRocSvg(this.lastResult, chartOpts);
+          }
         } else if (this.moduleId === "km" && ds && ds.rows.length && o.timeCol && o.eventCol) {
-          this.lastResult = S.computeKaplanMeier(ds, { timeCol: o.timeCol, eventCol: o.eventCol, groupCol: o.groupCol, confType: o.confType });
-          this.lastSvgInfo = C.renderKaplanMeierSvg(this.lastResult, chartOpts);
+          const km = S.computeKaplanMeier(ds, { timeCol: o.timeCol, eventCol: o.eventCol, groupCol: o.groupCol, confType: o.confType });
+          if (km && km.curves && km.curves.some(c => c.n > 0)) {
+            this.lastResult = km;
+            this.lastSvgInfo = C.renderKaplanMeierSvg(this.lastResult, chartOpts);
+          }
         } else if (this.moduleId === "bland_altman" && ds && ds.rows.length && o.methodA && o.methodB) {
-          this.lastResult = S.computeBlandAltman(ds, { methodA: o.methodA, methodB: o.methodB, mode: o.baMode });
-          this.lastSvgInfo = C.renderBlandAltmanSvg(this.lastResult, chartOpts);
+          const ba = S.computeBlandAltman(ds, { methodA: o.methodA, methodB: o.methodB, mode: o.baMode });
+          if (ba && ba.n >= 3) {
+            this.lastResult = ba;
+            this.lastSvgInfo = C.renderBlandAltmanSvg(this.lastResult, chartOpts);
+          }
         } else if (this.moduleId === "iramuteq") {
-          const src = this.state.corpusText ? this.state.corpusText : ds;
+          const src = this.state.corpusText ? this.state.corpusText : (o.textCol ? ds : null);
           if (src) {
             this.lastResult = global.BivecStudioReinert.runReinertCHD(src, { lang: this.lang, k: o.k, segSize: o.segSize, textCol: o.textCol, metaCols: o.metaCols });
             if (this.lastResult && this.lastResult.classes && this.lastResult.classes.length) {
               this.lastSvgInfo = C.renderReinertDendrogramSvg(this.lastResult, chartOpts);
               this.lastAfcSvgInfo = C.renderReinertAfcSvg(this.lastResult, chartOpts);
+              if (C.renderReinertSimilitudSvg) {
+                this.lastSimSvgInfo = C.renderReinertSimilitudSvg(this.lastResult, chartOpts);
+              }
             }
           }
         }
@@ -764,6 +794,10 @@
       if (meta.bivecProfile) {
         banners += `<div class="bvc-st-banner ok"><div>🔗 <strong>${esc(t.bivecBridge)}</strong> (${esc(meta.bivecProfile.toUpperCase())})</div></div>`;
       }
+      if (!this.state.activeDatasetId && meta.ignoredMetaCols && meta.ignoredMetaCols.length && t.guard && t.guard.piiShield) {
+        const shown = meta.ignoredMetaCols.slice(0, 3).map(c => `«${c}»`).join(", ") + (meta.ignoredMetaCols.length > 3 ? ` (+${meta.ignoredMetaCols.length - 3})` : "");
+        banners += `<div class="bvc-st-banner ok"><div>🛡️ ${esc(tpl(t.guard.piiShield, { cols: shown }))}</div></div>`;
+      }
       if (this.moduleId === "iramuteq" && this.lastResult && this.lastResult.totalSegments > 0 && this.lastResult.retentionWarning) {
         banners += `<div class="bvc-st-banner warn"><div>⚠️ <strong>${formatCellNum(this.lastResult.retentionPct, 1, sep)}%</strong> (${this.lastResult.classifiedCount}/${this.lastResult.totalSegments}) — ${esc(t.retentionWarn)}</div></div>`;
       }
@@ -782,9 +816,9 @@
       const t = this.t;
       const ds = this.state.dataset || { columns: [], schema: {}, nRows: 0 };
       const o = this.state.opts;
-      const cols = ds.columns.filter(c => ds.schema[c] && ds.schema[c].type !== "id");
+      const cols = ds.columns.filter(c => ds.schema[c] && ds.schema[c].type !== "id" && ds.schema[c].type !== "meta");
       const numCols = cols.filter(c => ds.schema[c].type === "numeric" || ds.schema[c].type === "binary");
-      const catCols = cols.filter(c => ds.schema[c].type === "categorical" || ds.schema[c].type === "binary");
+      const catCols = cols.filter(c => (ds.schema[c].type === "categorical" || ds.schema[c].type === "binary") && ds.schema[c].nUnique <= 20);
       const ps = t.plotStyles || {};
       const tm = t.testModes || {};
       const am = t.adjMethods || {};
@@ -949,6 +983,52 @@
       if (ctlSeg) ctlSeg.addEventListener("change", () => { this.pushUndo(); this.state.opts.segSize = Math.max(15, Math.min(80, Number(ctlSeg.value) || 36)); this.recomputeAndRender(); });
     }
 
+    buildGuardrailHtml() {
+      const t = this.t;
+      const g = t.guard || {};
+      const ds = this.state.dataset || { columns: [], schema: {}, meta: {} };
+      const meta = ds.meta || {};
+      const routes = (global.BivecStudioI18n && global.BivecStudioI18n.ROUTES) || {};
+      const likert = meta.likertTextCount || 0;
+      const openN = (meta.openTextCols && meta.openTextCols.length) || 0;
+      const realNumN = (meta.realNumericCols && meta.realNumericCols.length) || 0;
+      const hasGroups = (ds.columns || []).some(c => ds.schema[c] && (ds.schema[c].type === "categorical" || ds.schema[c].type === "binary") && ds.schema[c].nUnique >= 2 && ds.schema[c].nUnique <= 12);
+
+      let reason = "";
+      if (this.lastResult && this.lastResult.error) {
+        reason = t.errSmallCorpus || this.lastResult.error;
+      } else if (likert >= 3 && realNumN === 0 && this.moduleId !== "table1" && this.moduleId !== "iramuteq") {
+        reason = tpl(g.guardLikert || t.noData, { likert, open: openN });
+      } else if (this.moduleId === "roc") {
+        reason = g.guardNeedRoc || t.noData;
+      } else if (this.moduleId === "km") {
+        reason = g.guardNeedKm || t.noData;
+      } else if (this.moduleId === "bland_altman") {
+        reason = g.guardNeedBa || t.noData;
+      } else if (this.moduleId === "iramuteq") {
+        reason = g.guardNeedText || t.noData;
+      } else {
+        reason = tpl(g.guardNeedNum || t.noData, { mod: this.moduleId.toUpperCase() });
+      }
+
+      const links = [];
+      if (likert >= 3 && g.guardCleanHref) {
+        links.push(`<a class="st-guard-link primary" href="${esc(g.guardCleanHref)}">🧹 ${esc(g.guardCleanCta)}</a>`);
+      }
+      if (openN >= 1 && this.moduleId !== "iramuteq" && routes.iramuteq && routes.iramuteq[this.lang]) {
+        links.push(`<a class="st-guard-link${links.length ? "" : " primary"}" href="${esc(routes.iramuteq[this.lang])}">🕸️ ${esc(tpl(g.guardIraCta, { open: openN }))}</a>`);
+      }
+      if (hasGroups && this.moduleId !== "table1" && routes.table1 && routes.table1[this.lang]) {
+        links.push(`<a class="st-guard-link" href="${esc(routes.table1[this.lang])}">📋 ${esc(g.guardT1Cta)}</a>`);
+      }
+
+      return `<div class="st-guardrail" role="alert">
+        <h3>🧭 ${esc(g.guardTitle || t.noData)}</h3>
+        <p>${esc(reason)}</p>
+        ${links.length ? `<div class="st-guard-links">${links.join("")}</div>` : ""}
+      </div>`;
+    }
+
     renderOutput() {
       const el = this.root.querySelector("#stOutput");
       const t = this.t;
@@ -974,8 +1054,7 @@
 
       let bodyHtml = "";
       if (!this.lastResult || this.lastResult.error) {
-        const errMsg = this.lastResult && this.lastResult.error ? (t.errSmallCorpus || this.lastResult.error) : t.noData;
-        bodyHtml = `<p style="color:#64748B;font-size:.9rem;padding:1.5rem;text-align:center;">${esc(errMsg)}</p>`;
+        bodyHtml = this.buildGuardrailHtml();
       } else if (tab === "figure") {
         if (this.lastSvgInfo) {
           const pf = this.lastSvgInfo.preflight;
@@ -983,13 +1062,14 @@
           const curPresetLbl = presL[o.presetId] || (presets.find(p => p.id === o.presetId) || {}).label || o.presetId;
           bodyHtml += `<div class="st-stage" id="stMainSvgStage">${this.lastSvgInfo.svg}</div>`;
 
-          // IRaMuTeQ Full-Width Linked Stack (AFC 2D gets full width -> zero squeezed overlaps!)
+          // IRaMuTeQ Full-Width Linked Stack (Similarity Network + 2D AFC + Verbatim Quotes)
           if (this.moduleId === "iramuteq" && this.lastResult.classes) {
             const cls = this.lastResult.classes;
             const act = this.state.activeClass;
             const selClasses = act ? cls.filter(c => c.id === act) : cls;
             const quotes = [].concat(...selClasses.map(c => c.quotes.slice(0, act ? 8 : 2).map(q => Object.assign({ classLabel: c.label, classId: c.id }, q))));
             bodyHtml += `<div class="st-voyant-stack">
+              ${this.lastSimSvgInfo ? `<div class="st-subcard"><div class="st-stage" id="stSimStage">${this.lastSimSvgInfo.svg}</div></div>` : ""}
               <div class="st-subcard">
                 <div class="st-stage" id="stAfcStage">${this.lastAfcSvgInfo ? this.lastAfcSvgInfo.svg : ""}</div>
               </div>

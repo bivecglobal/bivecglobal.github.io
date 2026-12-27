@@ -742,6 +742,123 @@
     return buildSvgShell(w, h, g, Object.assign({ minFontPx: 9.8 }, opts));
   }
 
+  function renderReinertSimilitudSvg(res, opts) {
+    opts = opts || {};
+    const ct = opts.chartText || {};
+    const colors = PALETTES[opts.palette || "okabe"] || PALETTES.okabe;
+    const activeClass = opts.activeClass || null;
+    const w = 720, h = 440;
+    const padL = 56, padR = 56, padT = 58, padB = 34;
+    const pw = w - padL - padR, ph = h - padT - padB;
+    const sim = res && res.similitud;
+    if (!sim || !sim.nodes || sim.nodes.length < 4) {
+      return buildSvgShell(w, h, `<text x="${w / 2}" y="${h / 2}" text-anchor="middle" fill="#64748B" font-size="12">${escXml(ct.simNeed || "At least 4 co-occurring words required")}</text>`, opts);
+    }
+
+    const nodes = sim.nodes;
+    const edges = sim.edges || [];
+    const xS = (v) => padL + ((v + 1) / 2) * pw;
+    const yS = (v) => padT + ((v + 1) / 2) * ph;
+    const maxFreq = Math.max(1, ...nodes.map(n => n.freq || 1));
+    const maxW = Math.max(1, ...edges.map(e => e.weight || 1));
+
+    let g = "";
+    const simTitle = ct.simTitle || "Word Co-occurrence Similarity Network (MST)";
+    const simSub = (ct.simSub || "{n} key words · links = co-occurrences in same segment").replace("{n}", nodes.length);
+    g += `<text x="20" y="24" font-size="14.2" font-weight="700" fill="#0F172A">${escXml(simTitle)}</text>`;
+    g += `<text x="20" y="40" font-size="10.4" fill="#475569">${escXml(simSub)}</text>`;
+    g += `<rect x="14" y="48" width="${w - 28}" height="${h - 60}" rx="10" fill="#FAFCFF" stroke="#E2E8F0"/>`;
+
+    // 1. Soft translucent community halos per Reinert cluster
+    const byCls = new Map();
+    for (const nd of nodes) {
+      if (!byCls.has(nd.classId)) byCls.set(nd.classId, []);
+      byCls.get(nd.classId).push({ x: xS(nd.x), y: yS(nd.y) });
+    }
+    for (const [cid, pts] of byCls.entries()) {
+      if (pts.length < 2) continue;
+      const col = colors[(cid - 1) % colors.length];
+      const dim = activeClass && activeClass !== cid;
+      const mx = pts.reduce((s, p) => s + p.x, 0) / pts.length;
+      const my = pts.reduce((s, p) => s + p.y, 0) / pts.length;
+      const rx = Math.max(36, Math.max(...pts.map(p => Math.abs(p.x - mx))) + 28);
+      const ry = Math.max(30, Math.max(...pts.map(p => Math.abs(p.y - my))) + 22);
+      g += `<ellipse cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" rx="${Math.min(180, rx).toFixed(1)}" ry="${Math.min(130, ry).toFixed(1)}" fill="${col}" fill-opacity="${dim ? 0.025 : 0.085}" stroke="${col}" stroke-opacity="${dim ? 0.08 : 0.25}" stroke-dasharray="4,3"/>`;
+    }
+
+    // 2. Weighted Co-occurrence Edges (MST solid backbone + secondary bridges dashed)
+    for (const e of edges) {
+      const na = nodes[e.a], nb = nodes[e.b];
+      if (!na || !nb) continue;
+      const col = e.sameClass ? colors[(na.classId - 1) % colors.length] : "#64748B";
+      const dim = activeClass && na.classId !== activeClass && nb.classId !== activeClass;
+      const sw = (1.1 + 3.2 * (e.weight / maxW)).toFixed(2);
+      const x1 = xS(na.x), y1 = yS(na.y), x2 = xS(nb.x), y2 = yS(nb.y);
+      g += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${col}" stroke-width="${sw}" stroke-opacity="${dim ? 0.10 : (e.isMst ? 0.56 : 0.28)}"${e.isMst ? "" : ' stroke-dasharray="3,3"'}><title>${escXml(na.label)} — ${escXml(nb.label)}: ${e.weight}</title></line>`;
+      if (e.isMst && e.weight >= Math.max(2, Math.ceil(maxW * 0.45)) && !dim) {
+        const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+        g += `<rect x="${(mx - 10).toFixed(1)}" y="${(my - 6.5).toFixed(1)}" width="20" height="13" rx="6.5" fill="#FFFFFF" stroke="${col}" stroke-opacity="0.45" stroke-width="0.9"/>`;
+        g += `<text x="${mx.toFixed(1)}" y="${(my + 3).toFixed(1)}" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">${e.weight}</text>`;
+      }
+    }
+
+    // 3. Proportional Nodes + Strict Zero-Overlap Labels
+    const boxes = [];
+    const padBox = 3;
+    const overlaps = (b) => boxes.some(o => !(b.x2 + padBox < o.x1 || b.x1 - padBox > o.x2 || b.y2 + padBox < o.y1 || b.y1 - padBox > o.y2));
+    const inBounds = (b) => b.x1 >= 18 && b.x2 <= w - 18 && b.y1 >= 52 && b.y2 <= h - 16;
+
+    // Reserve node circles as light boxes first so labels sit cleanly off hub centers
+    const sorted = nodes.slice().sort((a, b) => (b.freq || 0) - (a.freq || 0));
+    let layerCircles = "", layerLabels = "";
+
+    for (const nd of sorted) {
+      const col = colors[(nd.classId - 1) % colors.length];
+      const dim = activeClass && activeClass !== nd.classId;
+      const px = xS(nd.x), py = yS(nd.y);
+      const r = 5.5 + 10.5 * Math.sqrt((nd.freq || 1) / maxFreq);
+      layerCircles += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r.toFixed(1)}" fill="${col}" fill-opacity="${dim ? 0.18 : 0.90}" stroke="#FFFFFF" stroke-width="1.8"><title>${escXml(nd.label)} (n=${nd.freq}, χ²=${(nd.chi2 || 0).toFixed(1)})</title></circle>`;
+
+      const fs = r >= 12 ? 11.2 : (r >= 9 ? 10.2 : 9.4);
+      const lbl = nd.label.slice(0, 15);
+      const bw = Math.max(32, lbl.length * fs * 0.62 + 8);
+      const bh = fs + 4;
+      const radii = [r + bh / 2 + 4, r + bh / 2 + 14, r + bh / 2 + 26, r + bh / 2 + 40];
+      const angles = [-Math.PI / 2, Math.PI / 2, 0, Math.PI, -Math.PI / 4, Math.PI / 4, -3 * Math.PI / 4, 3 * Math.PI / 4];
+      let chosen = null;
+      outerS: for (const rad of radii) {
+        for (const ang of angles) {
+          const cx = px + Math.cos(ang) * rad;
+          const cy = py + Math.sin(ang) * rad;
+          const b = { x1: cx - bw / 2, y1: cy - bh / 2, x2: cx + bw / 2, y2: cy + bh / 2 };
+          if (inBounds(b) && !overlaps(b)) { chosen = b; break outerS; }
+        }
+      }
+      if (chosen) {
+        boxes.push(chosen);
+        const bx = (chosen.x1 + chosen.x2) / 2, by = (chosen.y1 + chosen.y2) / 2;
+        layerLabels += `<text x="${bx.toFixed(1)}" y="${(by + fs * 0.35).toFixed(1)}" text-anchor="middle" font-size="${fs}" font-weight="${r >= 10 ? "700" : "600"}" fill="${dim ? "#94A3B8" : "#0F172A"}" fill-opacity="${dim ? 0.32 : 0.95}" stroke="#FAFCFF" stroke-width="3.2" paint-order="stroke">${escXml(lbl)}</text>`;
+      }
+    }
+
+    // Compact cluster color legend in top-right
+    if (res.classes && res.classes.length) {
+      let lx = w - 22;
+      for (let i = res.classes.length - 1; i >= 0; i--) {
+        const cl = res.classes[i];
+        const col = colors[i % colors.length];
+        const tag = `C${cl.id}`;
+        lx -= 28;
+        g += `<circle cx="${lx}" cy="24" r="4.2" fill="${col}"/>`;
+        g += `<text x="${lx + 7}" y="27.5" font-size="9.6" font-weight="700" fill="#334155">${tag}</text>`;
+        lx -= 10;
+      }
+    }
+
+    g += layerCircles + layerLabels;
+    return buildSvgShell(w, h, g, Object.assign({ minFontPx: 9.4 }, opts));
+  }
+
   global.BivecStudioCharts = {
     PALETTES,
     JOURNAL_PRESETS,
@@ -753,6 +870,7 @@
     renderKaplanMeierSvg,
     renderBlandAltmanSvg,
     renderReinertDendrogramSvg,
-    renderReinertAfcSvg
+    renderReinertAfcSvg,
+    renderReinertSimilitudSvg
   };
 })(typeof window !== "undefined" ? window : globalThis);
