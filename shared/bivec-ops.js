@@ -212,7 +212,7 @@
       .bvc-ops-btn{width:100%;padding:10px 14px;border-radius:9px;border:none;background:#142B47;color:#FFF;font:700 13.5px/1 inherit;cursor:pointer;}
       .bvc-ops-btn:disabled{opacity:.6;cursor:wait;}
       .bvc-ops-msg{margin-top:9px;font-size:12.5px;font-weight:600;min-height:18px;}
-      @media (max-width:600px){.bvc-ops-fab{left:10px;bottom:10px;padding:7px 11px;font-size:12px;}.bvc-ops-kinds{grid-template-columns:1fr;}}
+      @media (max-width:720px){.bvc-ops-fab{position:static!important;left:auto!important;bottom:auto!important;margin:1rem auto 1.25rem;display:flex;width:fit-content;padding:8px 14px;font-size:12.5px;box-shadow:none;}.bvc-ops-kinds{grid-template-columns:1fr;}}
     `;
     document.head.appendChild(style);
 
@@ -248,7 +248,9 @@
       </div>
     `;
 
-    document.body.appendChild(fab);
+    const ftr = document.querySelector("footer.bvc-ftr, footer");
+    if (ftr && ftr.parentNode) ftr.parentNode.insertBefore(fab, ftr);
+    else document.body.appendChild(fab);
     document.body.appendChild(bg);
 
     let kind = "idea";

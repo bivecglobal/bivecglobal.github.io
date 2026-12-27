@@ -1015,9 +1015,9 @@ export function mountCarelessCleaner(rootEl) {
     }
 
     const hasTextLikert = (ds.itemCols || []).some(c => Boolean(c.textLikertMapping));
-    const kpi4Val = hasTextLikert ? `1–${a.k || 5}` : (ds.hasDurations ? '✓' : `${a.p}`);
-    const kpi4Lbl = hasTextLikert ? t.kpiTextToNum : (ds.hasDurations ? t.kpiTimeOk : t.kpiScaleNum);
-    const kpi4Sub = (!hasTextLikert && ds.hasDurations) ? `${a.p} ${t.lblItems}` : t.kpiConv;
+    const kpi4Val = hasTextLikert ? `1–${a.k || 5}` : `${a.p}`;
+    const kpi4Lbl = hasTextLikert ? t.kpiTextToNum : t.kpiScaleNum;
+    const kpi4Sub = (!hasTextLikert && ds.hasDurations) ? t.kpiTimeOk : (hasTextLikert ? `${a.p} ${t.lblItems}` : t.kpiConv);
 
     // Breakdown bars (only show non-zero OR relevant active families)
     const activeBuckets = Object.entries(a.buckets).filter(([k, cnt]) => cnt > 0);
@@ -1044,30 +1044,33 @@ export function mountCarelessCleaner(rootEl) {
     const unrevItems = (!state.dismissUnrev && a.probableUnreversed.length > 0) ? a.probableUnreversed : [];
 
     const ht = HELP_TIPS[locale] || HELP_TIPS.es;
-    const scaleRangeTxt = a.k ? `1–${a.k}` : '1–5';
     const validPct = Math.round((counts.nClean / Math.max(1, counts.nRaw)) * 100);
     const sealTier = validPct >= 85 ? 'ok' : (validPct >= 70 ? 'warn' : 'bad');
     const sealBg = sealTier === 'ok' ? '#ECFDF5;color:#065F46;border-color:#A7F3D0' : (sealTier === 'warn' ? '#FFFBEB;color:#92400E;border-color:#FDE68A' : '#FEF2F2;color:#991B1B;border-color:#FECACA');
     const alphaShiftTxt = (Number.isFinite(sc0.alphaRaw) && Number.isFinite(sc0.alphaClean))
-      ? ` · α: ${sc0.alphaRaw.toFixed(2)} → ${sc0.alphaClean.toFixed(2)}`
+      ? ` · α ${sc0.alphaRaw.toFixed(2)} → ${sc0.alphaClean.toFixed(2)}`
       : '';
     const sealLbl = locale === 'en'
-      ? `Protocol Validity Seal: ${validPct}% valid (${counts.nClean}/${counts.nRaw})${alphaShiftTxt}`
+      ? `Validity Seal: ${validPct}% valid (${counts.nClean}/${counts.nRaw})${alphaShiftTxt}`
       : (locale === 'pt'
-        ? `Selo de Validade do Protocolo: ${validPct}% válidos (${counts.nClean}/${counts.nRaw})${alphaShiftTxt}`
-        : `Sello de Validez del Protocolo: ${validPct} % válidos (${counts.nClean}/${counts.nRaw})${alphaShiftTxt}`);
+        ? `Selo de Validade: ${validPct}% válidos (${counts.nClean}/${counts.nRaw})${alphaShiftTxt}`
+        : `Sello de Validez: ${validPct} % válidos (${counts.nClean}/${counts.nRaw})${alphaShiftTxt}`);
     const sealShieldSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5.2-3.4 9.8-8 11-4.6-1.2-8-5.8-8-11V6l8-4z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></svg>`;
-    const verdictHtml = locale === 'en'
-      ? `<strong>Ready:</strong> we converted your <strong>${a.p} questions</strong> into numbers (${scaleRangeTxt}). Out of <strong>${counts.nRaw}</strong> responses, <strong>${counts.nClean} look valid</strong> and <strong>${counts.nExc}</strong> look rushed or random. You can download your clean Excel right now or review those flagged rows below.`
-      : (locale === 'pt'
-        ? `<strong>Pronto:</strong> convertemos suas <strong>${a.p} perguntas</strong> para números (${scaleRangeTxt}). De <strong>${counts.nRaw}</strong> respostas, <strong>${counts.nClean} estão válidas</strong> e <strong>${counts.nExc}</strong> parecem aleatórias ou repetitivas. Você já pode baixar seu Excel limpo agora ou revisar essas linhas abaixo.`
-        : `<strong>Listo:</strong> convertimos tus <strong>${a.p} preguntas</strong> a números (${scaleRangeTxt}). De <strong>${counts.nRaw}</strong> respuestas, <strong>${counts.nClean} están bien</strong> y <strong>${counts.nExc}</strong> parecen respondidas al azar o repetitivas. Puedes descargar tu Excel limpio ahora mismo o revisar esas filas abajo.`);
+    const moreFmtLbl = locale === 'en' ? 'More formats' : (locale === 'pt' ? 'Mais formatos' : 'Más formatos');
+    const optsLbl = locale === 'en' ? 'Export options (4)' : (locale === 'pt' ? 'Opções de exportação (4)' : 'Ajustes de exportación (4)');
+    const studioLbl = locale === 'en' ? 'Open clean data in BIVEC Studio' : (locale === 'pt' ? 'Abrir base limpa no BIVEC Studio' : 'Abrir base limpia en BIVEC Studio');
+    const icoCsv = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>';
+    const icoDoc = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>';
+    const icoCopy = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+    const icoStudio = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M6 15h4v-5h4V6h5"/></svg>';
+    const icoDl = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
+    const icoChev = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
 
     return `
       <!-- Compact Auto-Diagnosis Bar -->
       <div class="ca-diag-bar">
         <div class="ca-diag-head">
-          <div class="ca-diag-title">${escHtml(diag.fileName || 'Survey')} · ${a.n} ${escHtml(t.lblRows)} · ${a.p} ${escHtml(t.lblItems)}${hasTextLikert ? ` (${escHtml(t.kpiTextToNum)})` : ''}</div>
+          <div class="ca-diag-title">${escHtml(diag.fileName || 'Survey')} · ${a.n} ${escHtml(t.lblRows)} · ${a.p} ${escHtml(t.lblItems)}</div>
           <div style="display:flex;gap:0.45rem;flex-wrap:wrap;align-items:center;">
             ${renderSheetSelector(ds)}
             <button type="button" class="ca-btn ca-btn-soft ca-btn-sm" id="caToggleColsBtn">${escHtml(t.editColsBtn)}</button>${helpTip(ht.rev)}
@@ -1077,10 +1080,9 @@ export function mountCarelessCleaner(rootEl) {
         ${chips.length ? `<div class="ca-chips">${chips.join('')}</div>` : ''}
       </div>
 
-      <!-- Plain-Language Human Verdict + Protocol Validity Seal -->
-      <div class="ca-verdict">
-        <div style="margin-bottom:0.5rem;"><span style="display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;border:1px solid;background:${sealBg};font-size:0.78rem;font-weight:700;">${sealShieldSvg}${escHtml(sealLbl)}</span></div>
-        ${verdictHtml}
+      <!-- Compact Protocol Validity Strip (no 4x duplicate prose) -->
+      <div class="ca-verdict ca-verdict-compact">
+        <span class="ca-seal-pill" style="background:${sealBg};">${sealShieldSvg}${escHtml(sealLbl)}</span>
         <span class="ca-verdict-sub">${escHtml(ht.safeOrigin)}</span>
       </div>
 
@@ -1135,7 +1137,7 @@ export function mountCarelessCleaner(rootEl) {
           <div class="ca-kpi-sub">${fmtLocaleNum(counts.pctExc, 1, locale)} %</div>
         </div>
         <div class="ca-kpi">
-          <div class="ca-kpi-val">${isMultidimOmega(sc0) ? `α ${fmtLocaleNum(sc0.alphaClean, 2, locale)}` : `α ${fmtLocaleNum(sc0.alphaClean, 2, locale)} · ω ${fmtLocaleNum(sc0.omegaClean, 2, locale)}`}</div>
+          <div class="ca-kpi-val ca-kpi-rel">${isMultidimOmega(sc0) ? `α ${fmtLocaleNum(sc0.alphaClean, 2, locale)}` : `α ${fmtLocaleNum(sc0.alphaClean, 2, locale)} · ω ${fmtLocaleNum(sc0.omegaClean, 2, locale)}`}</div>
           <div class="ca-kpi-lbl">${escHtml(t.kpiRel)}${helpTip(ht.rel)}</div>
           <div class="ca-kpi-sub">${relBadge}</div>
         </div>
@@ -1146,39 +1148,42 @@ export function mountCarelessCleaner(rootEl) {
         </div>
       </div>
 
-      <!-- PRIMARY DOWNLOAD & COPY ACTION BAR -->
+      <!-- CAUSAL ORDER (v29.5): Strictness + Export Options ABOVE Single Primary Download CTA -->
       <div class="ca-dl-box">
-        <div class="ca-dl-row">
-          <button type="button" class="ca-btn" id="caDlXlsxBtn">${escHtml(t.dlXlsx)}</button>
-          <button type="button" class="ca-btn ca-btn-soft" id="caDlCsvBtn">${escHtml(t.dlCsv)}</button>
-          <button type="button" class="ca-btn ca-btn-soft" id="caDlWordBtn">${escHtml(t.dlWord)}</button>
-          <button type="button" class="ca-btn ca-btn-soft" id="caQuickCopyBtn">${escHtml(t.dlApa)}</button>
-          <button type="button" class="ca-btn ca-btn-soft" id="caOpenStudioBtn" style="border-color:#0F766E;color:#0F766E;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.18em;margin-right:5px;" aria-hidden="true"><path d="M3 3v18h18"/><path d="M6 15h4v-5h4V6h5"/></svg>${escHtml(locale === 'en' ? 'Open clean data in BIVEC Studio →' : (locale === 'pt' ? 'Abrir base limpa no BIVEC Studio →' : 'Abrir base limpia en BIVEC Studio →'))}</button>
+        <div class="ca-tiers" role="tablist">
+          ${['lenient', 'moderate', 'strict'].map(tk => {
+            const cnt = a.sensitivity[tk].nExcluded;
+            const star = tk === 'moderate' ? '★ ' : '';
+            return `<button type="button" class="ca-tier ${state.tier === tk ? 'is-on' : ''}" data-tier="${tk}">${star}${escHtml(t.tiers[tk].label)} · ${cnt}</button>`;
+          }).join('')}
         </div>
-        <div class="ca-dl-guide">
-          <div><strong>${locale === 'en' ? 'Clean Excel (.xlsx)' : (locale === 'pt' ? 'Excel limpo (.xlsx)' : 'Excel limpio (.xlsx)')}</strong>${locale === 'en' ? '5 tabs: numeric data, flagged original, Before vs. After, Codebook & Metadata.' : (locale === 'pt' ? '5 abas: base numérica, original marcado, Antes vs. Depois, Livro de códigos e Metadados.' : '5 hojas: base numérica, original marcado, Antes vs. Después, Libro de códigos y Metadatos.')}</div>
-          <div><strong>${locale === 'en' ? 'CSV SPSS / Jamovi' : 'CSV SPSS / Jamovi'}</strong>${locale === 'en' ? 'Clean numeric table only, with SPSS-safe variable names ready to import.' : (locale === 'pt' ? 'Apenas a tabela numérica pronta para importar direto no SPSS, Jamovi ou R.' : 'Solo la tabla numérica limpia, con nombres cortos lista para importar directo.')}</div>
-          <div><strong>${locale === 'en' ? 'Word APA 7 (.docx)' : (locale === 'pt' ? 'Word ABNT / APA 7 (.docx)' : 'Word APA 7 (.docx)')}</strong>${locale === 'en' ? 'Editable Table 1 + Methods paragraph justifying screened cases.' : (locale === 'pt' ? 'Tabela 1 editável + texto pronto para justificar a limpeza na Metodologia.' : 'Tabla 1 editable + párrafo listo para justificar la limpieza en tu tesis.')}</div>
-        </div>
-        <div class="ca-dl-opts">
-          <label><input type="checkbox" id="caOptShorten" ${state.shortenHeaders ? 'checked' : ''} /> ${escHtml(t.optShorten)}</label>
-          <label><input type="checkbox" id="caOptRev" ${state.revAppend ? 'checked' : ''} /> ${escHtml(t.optRevAppend)}</label>
-          <label><input type="checkbox" id="caOptPii" ${state.excludePii ? 'checked' : ''} /> ${escHtml(locale === 'en' ? 'Anonymize: exclude emails, phones, IDs & names on export (recommended)' : (locale === 'pt' ? 'Anonimizar: excluir e-mails, telefones, CPF/IDs e nomes ao exportar (recomendado)' : 'Anonimizar: excluir correos, teléfonos, cédulas/DNI y nombres al exportar (recomendado)'))}</label>
-          <label><input type="checkbox" id="caOptRecodeOnly" ${state.recodeOnly ? 'checked' : ''} /> ${escHtml(t.optRecodeOnly)}</label>
+        <p class="ca-tier-note">${escHtml(t.tiers[state.tier].desc)}${helpTip(ht.tiers)}</p>
+
+        <details class="ca-opts-dd">
+          <summary><span>${escHtml(optsLbl)}</span>${icoChev}</summary>
+          <div class="ca-dl-opts">
+            <label><input type="checkbox" id="caOptShorten" ${state.shortenHeaders ? 'checked' : ''} /> ${escHtml(t.optShorten)}</label>
+            <label><input type="checkbox" id="caOptRev" ${state.revAppend ? 'checked' : ''} /> ${escHtml(t.optRevAppend)}</label>
+            <label><input type="checkbox" id="caOptPii" ${state.excludePii ? 'checked' : ''} /> ${escHtml(locale === 'en' ? 'Anonymize: exclude emails, phones, IDs & names on export (recommended)' : (locale === 'pt' ? 'Anonimizar: excluir e-mails, telefones, CPF/IDs e nomes ao exportar (recomendado)' : 'Anonimizar: excluir correos, teléfonos, cédulas/DNI y nombres al exportar (recomendado)'))}</label>
+            <label><input type="checkbox" id="caOptRecodeOnly" ${state.recodeOnly ? 'checked' : ''} /> ${escHtml(t.optRecodeOnly)}</label>
+          </div>
+        </details>
+
+        <div class="ca-dl-row ca-dl-split">
+          <button type="button" class="ca-btn ca-btn-king" id="caDlXlsxBtn">${icoDl}<span>${escHtml(t.dlXlsx)}</span></button>
+          <details class="ca-more-dd">
+            <summary class="ca-btn ca-btn-soft">${escHtml(moreFmtLbl)} ${icoChev}</summary>
+            <div class="ca-more-menu" role="menu">
+              <button type="button" id="caDlCsvBtn">${icoCsv}<span>${escHtml(t.dlCsv)}</span></button>
+              <button type="button" id="caDlWordBtn">${icoDoc}<span>${escHtml(t.dlWord)}</span></button>
+              <button type="button" id="caQuickCopyBtn">${icoCopy}<span>${escHtml(t.dlApa)}</span></button>
+              <button type="button" id="caOpenStudioBtn" class="is-accent">${icoStudio}<span>${escHtml(studioLbl)}</span></button>
+            </div>
+          </details>
         </div>
       </div>
 
-      <!-- 3-Pill Strictness Selector -->
-      <div class="ca-tiers" role="tablist">
-        ${['lenient', 'moderate', 'strict'].map(tk => {
-          const cnt = a.sensitivity[tk].nExcluded;
-          const star = tk === 'moderate' ? '★ ' : '';
-          return `<button type="button" class="ca-tier ${state.tier === tk ? 'is-on' : ''}" data-tier="${tk}">${star}${escHtml(t.tiers[tk].label)} · ${cnt}</button>`;
-        }).join('')}
-      </div>
-      <p class="ca-tier-note">${escHtml(t.tiers[state.tier].desc)}${helpTip(ht.tiers)}</p>
-
-      <!-- Row-by-Row Inspector -->
+      <!-- Row-by-Row Inspector (Desktop table -> Mobile cards <= 680px with visible Keep/Exclude button) -->
       <div class="ca-card">
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
           <h3 style="margin:0;">${escHtml(t.inspectorTitle)}</h3>
@@ -1187,7 +1192,7 @@ export function mountCarelessCleaner(rootEl) {
             <button type="button" class="ca-tab ${state.filterMode === 'all' ? 'is-on' : ''}" data-filter="all">${escHtml(t.filterAll)} (${a.n})</button>
           </div>
         </div>
-        <div class="ca-tbl-wrap"><table class="ca-tbl">
+        <div class="ca-tbl-wrap"><table class="ca-tbl ca-inspector-tbl">
           <thead><tr><th>${escHtml(t.thRow)}</th><th>${escHtml(t.thStatus)}</th><th>${escHtml(t.thReasons)}</th><th>${escHtml(t.thSample)}</th><th>${escHtml(t.thAction)}</th></tr></thead>
           <tbody>
             ${visibleRows.length === 0 ? `<tr><td colspan="5" style="text-align:center;color:var(--ca-muted);padding:1rem;">${escHtml(t.breakdownEmpty)}</td></tr>` : visibleRows.map(r => {
@@ -1197,12 +1202,15 @@ export function mountCarelessCleaner(rootEl) {
               if (r.exactDupOf > 0 && !r.reasons.includes('Exact_Duplicate_Row')) {
                 humanReasons.push(`${rLbl.Exact_Duplicate_Row} (#${r.exactDupOf})`);
               }
+              const reasonsHtml = humanReasons.length
+                ? `<div class="ca-rchips">${humanReasons.map(rsn => `<span class="ca-rchip">${escHtml(rsn)}</span>`).join('')}</div>`
+                : '<span style="color:var(--ca-muted);">—</span>';
               return `<tr class="${kept ? '' : 'is-flag'}">
-                <td><strong>#${snip.originalRow}</strong>${snip.duration !== null ? `<div style="font-size:0.72rem;color:var(--ca-muted);">${snip.duration}s</div>` : ''}</td>
-                <td><span class="ca-badge ${kept ? 'ca-badge-ok' : 'ca-badge-warn'}">${escHtml(kept ? t.stValid : t.stReview)}</span></td>
-                <td>${humanReasons.length ? escHtml(humanReasons.join(' · ')) : '-'}</td>
-                <td style="font-family:monospace;font-size:0.77rem;">${escHtml(snip.sample)}</td>
-                <td><button type="button" class="ca-btn ca-btn-soft ca-btn-sm" data-row-toggle="${r.i}">${escHtml(kept ? t.btnExclude : t.btnKeep)}</button></td>
+                <td class="ca-c-row"><strong>#${snip.originalRow}</strong>${snip.duration !== null ? ` <span class="ca-c-dur">${snip.duration}s</span>` : ''}</td>
+                <td class="ca-c-st"><span class="ca-badge ${kept ? 'ca-badge-ok' : 'ca-badge-warn'}">${escHtml(kept ? t.stValid : t.stReview)}</span></td>
+                <td class="ca-c-rsn">${reasonsHtml}</td>
+                <td class="ca-c-smp">${escHtml(snip.sample)}</td>
+                <td class="ca-c-act"><button type="button" class="ca-btn ca-btn-soft ca-btn-sm" data-row-toggle="${r.i}">${escHtml(kept ? t.btnExclude : t.btnKeep)}</button></td>
               </tr>`;
             }).join('')}
           </tbody>
@@ -1299,6 +1307,9 @@ export function mountCarelessCleaner(rootEl) {
   }
 
   function render() {
+    if (typeof document !== 'undefined' && document.body) {
+      document.body.classList.toggle('ca-active-results', state.screen >= 1);
+    }
     const prevColScroll = rootEl.querySelector('.ca-col-scroll')?.scrollTop || 0;
     let body = renderStepper();
     if (state.busy) {
