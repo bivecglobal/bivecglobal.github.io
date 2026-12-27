@@ -684,19 +684,27 @@
       });
     }
 
+    isTextCol(c, s) {
+      if (!s || s.pii || s.type === "numeric" || s.isDate || s.type === "id") return false;
+      if (s.type === "text") return true;
+      if ((s.avgLen || 0) >= 35 && !s.isLikertText) return true;
+      if (/(?:comment|review|open_|_open|texto|comentario|opini[oó]n|observa|verbat|relato|entrevista|feedback|abierta|discurso)/i.test(c) && (s.avgLen || 0) >= 18) return true;
+      return false;
+    }
+
     getUsableCols() {
       if (!this.dataset) return [];
       const sch = this.dataset.schema || {};
       return (this.dataset.columns || []).filter(c => {
         const s = sch[c];
-        return s && !s.pii && s.type !== "id" && s.type !== "meta" && !s.isDate && s.type !== "text" && s.nUnique > 1;
+        return s && !s.pii && s.type !== "id" && s.type !== "meta" && !s.isDate && !this.isTextCol(c, s) && s.nUnique > 1;
       });
     }
 
     getTextCols() {
       if (!this.dataset) return [];
       const sch = this.dataset.schema || {};
-      return (this.dataset.columns || []).filter(c => sch[c] && sch[c].type === "text" && !sch[c].pii);
+      return (this.dataset.columns || []).filter(c => this.isTextCol(c, sch[c]));
     }
 
     renderSheetBar() {

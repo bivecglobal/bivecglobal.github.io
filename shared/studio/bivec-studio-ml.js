@@ -201,19 +201,27 @@
     return { task: "invalid", reason: "Categorical target has >10 classes; pick a binary, numeric, or <=10-class target", classes: uniq.slice(0, 12), validCount: rawVals.length };
   }
 
+  const OPEN_TEXT_COL_RE = /(?:comment|review|open_|_open|texto|comentario|opini[oó]n|observa|verbat|relato|entrevista|feedback|abierta|discurso)/i;
+
+  function isOpenTextColumn(colName, colInfo) {
+    if (!colInfo || colInfo.pii || colInfo.type === "numeric" || colInfo.isDate || colInfo.type === "id") return false;
+    if (colInfo.type === "text") return true;
+    if ((colInfo.avgLen || 0) >= 35 && !colInfo.isLikertText) return true;
+    if (OPEN_TEXT_COL_RE.test(colName) && (colInfo.avgLen || 0) >= 18) return true;
+    return false;
+  }
+
   function suggestDefaultColumns(dataset) {
     const schema = dataset.schema || {};
     const cols = dataset.columns || [];
+    const textCols = cols.filter(c => isOpenTextColumn(c, schema[c]));
+    const textSet = new Set(textCols);
     const usable = cols.filter(c => {
       const s = schema[c];
       if (!s) return false;
       if (s.pii || s.type === "id" || s.type === "meta" || s.isDate) return false;
-      if (s.type === "text" || s.nUnique <= 1) return false;
+      if (textSet.has(c) || s.nUnique <= 1) return false;
       return true;
-    });
-    const textCols = cols.filter(c => {
-      const s = schema[c];
-      return s && s.type === "text" && !s.pii;
     });
     // Prefer canonical target names
     const TARGET_RE = /^(?:target|outcome|y|label|class|churned?|turnover_intent|risk_level|species|status|event|diagnosis|dx|malignant|mortality|death|survived|grade|g3|score|nps_score|re78|phq9|burnout|resultado|clase|riesgo)/i;
