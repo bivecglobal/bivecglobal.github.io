@@ -13,9 +13,62 @@
 
 const ADMIN_EMAILS = new Set([
   "alex.imba95@gmail.com",
-  "alex.imab95@gmail.com",
   "lab@somosbivec.com",
 ]);
+
+const ALLOWED_ORIGINS = new Set([
+  "https://somosbivec.com",
+  "https://www.somosbivec.com",
+  "http://localhost:8788",
+  "http://127.0.0.1:8788",
+]);
+
+const MAX_BODY_BYTES = 8192;
+const RL_BUCKETS = new Map();
+
+function checkRateLimit(bucketKey, maxHits, windowMs) {
+  const now = Date.now();
+  if (RL_BUCKETS.size > 4000) {
+    for (const [k, v] of RL_BUCKETS) {
+      if (now >= v.resetAt) RL_BUCKETS.delete(k);
+    }
+  }
+  const cur = RL_BUCKETS.get(bucketKey);
+  if (!cur || now >= cur.resetAt) {
+    RL_BUCKETS.set(bucketKey, { count: 1, resetAt: now + windowMs });
+    return true;
+  }
+  if (cur.count >= maxHits) return false;
+  cur.count += 1;
+  return true;
+}
+
+function getClientIp(request) {
+  return (
+    request.headers.get("CF-Connecting-IP") ||
+    (request.headers.get("X-Forwarded-For") || "").split(",")[0].trim() ||
+    "unknown"
+  ).slice(0, 64);
+}
+
+function isAllowedOrigin(request) {
+  const origin = request.headers.get("Origin");
+  if (!origin) return true;
+  if (ALLOWED_ORIGINS.has(origin)) return true;
+  return /^https:\/\/[a-z0-9-]+\.somosbivec\.pages\.dev$/i.test(origin);
+}
+
+async function readJsonCapped(request) {
+  const cl = Number(request.headers.get("Content-Length") || 0);
+  if (cl > MAX_BODY_BYTES) return null;
+  const raw = await request.text();
+  if (raw.length > MAX_BODY_BYTES) return null;
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return null;
+  }
+}
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -70,8 +123,18 @@ export async function onRequest(context) {
 
   // 1. PUBLIC: Receive voluntary user feedback (bugs, ideas, questions)
   if (route === "/feedback" && method === "POST") {
+    if (!isAllowedOrigin(request)) {
+      return json({ ok: false, error: "Forbidden origin" }, 403);
+    }
+    const ip = getClientIp(request);
+    if (!checkRateLimit(`fb:${ip}`, 6, 10 * 60 * 1000)) {
+      return json({ ok: false, error: "Demasiados envíos seguidos. Intenta nuevamente en unos minutos." }, 429);
+    }
     try {
-      const body = await request.json();
+      const body = await readJsonCapped(request);
+      if (!body || typeof body !== "object") {
+        return json({ ok: false, error: "Invalid request payload" }, 400);
+      }
       // Simple honeypot anti-bot field
       if (body.website || body.hp) return json({ ok: true, id: 0 });
       const kindRaw = cleanStr(body.kind, 20).toLowerCase();
@@ -98,13 +161,24 @@ export async function onRequest(context) {
 
   // 2. PUBLIC: Receive zero-PII tool usage events or client JS error reports
   if (route === "/telemetry" && method === "POST") {
+    if (!isAllowedOrigin(request)) {
+      return json({ ok: false, error: "Forbidden origin" }, 403);
+    }
+    const ip = getClientIp(request);
+    if (!checkRateLimit(`tel:${ip}`, 60, 60 * 1000)) {
+      return json({ ok: true, throttled: true }, 202);
+    }
     try {
-      const body = await request.json();
+      const body = await readJsonCapped(request);
+      if (!body || typeof body !== "object") return json({ ok: false }, 400);
       const ev = cleanStr(body.event || "view", 40).toLowerCase().replace(/[^a-z0-9_\-]/g, "");
       const slug = cleanStr(body.slug || body.page_path || "/", 120);
       const utcDay = new Date().toISOString().slice(0, 10);
 
       if (ev === "js_error") {
+        if (!checkRateLimit(`err:${ip}`, 12, 60 * 1000)) {
+          return json({ ok: true, throttled: true }, 202);
+        }
         const errMsg = cleanStr(body.error_msg || "Unknown JS error", 300);
         const pagePath = cleanPath(body.page_path || "/");
         const lang = cleanStr(body.lang || "es", 8);

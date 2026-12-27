@@ -226,7 +226,7 @@ Kroenke, K., Wu, J., Yu, Z., Bair, M. J., Kean, J., Stump, T., & Monahan, P. O. 
 - [Riesgo Psicosocial España — F-PSICO 4.1 INSST y LPRL/ITSS 104/2021](https://somosbivec.com/riesgo-psicosocial-espana/): Intérprete de los 9 factores F-PSICO 4.1, Resumen gratuito (.docx) y Carpeta Oficial PRL (.zip: Informe Técnico PRL + Acta CSS + PAP 12m .xlsx).
 
 ## 13. BIVEC Studio v21 (2026-12-27) — Clinical Biostatistics, 600 DPI Publication Figures & IRaMuTeQ / Reinert Web (ES · PT · EN · FR · DE)
-- **34 Surgical Monolingual URLs (5 Languages · Zero Server Uploads · HIPAA/GDPR/LGPD/IRB Safe):**
+- **34 Surgical Monolingual URLs (5 Languages · Zero Server Uploads · 100% Browser-Local RAM):**
   - **Hubs (5):** `/studio/` (ES), `/pt/studio/` (PT), `/en/studio/` (EN, `x-default`), `/fr/studio/` (FR), `/de/studio/` (DE).
   - **Table 1 Clinical Baseline (5):** `/herramientas/tabla-1-clinica/`, `/pt/ferramentas/tabela-1-clinica/`, `/en/tools/table-1-generator/`, `/fr/outils/generateur-tableau-1/`, `/de/tools/tabelle-1-generator/`. Auto Shapiro-Wilk (Royston AS R94), Mean±SD vs Median [IQR], Yang-Dalton (2012) SMD, CONSORT mode, row-level override.
   - **BioPlot 600 DPI Scientific Graphs (5):** `/herramientas/bioplot-graficas-cientificas/`, `/pt/ferramentas/bioplot-graficos-cientificos/`, `/en/tools/bioplot-scientific-graphs/`, `/fr/outils/bioplot-graphiques-scientifiques/`, `/de/tools/bioplot-wissenschaftliche-grafiken/`. Violin, Box, Bar & SuperPlots (Lord et al. 2020), Welch/Mann-Whitney/Dunn Holm/FDR brackets, Nature/Lancet/NEJM/APA mm presets, colorblind & B&W simulation, live `pt` preflight, Boomerang SVG.

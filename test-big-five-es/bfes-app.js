@@ -1701,8 +1701,9 @@ function renderReport(useStd, opts = {}) {
           <span style="font-size:0.77rem;color:var(--muted);">Test Big Five (BF-ES) · ${fecha}</span>
         </div>
         <div class="rep-meta-line">
-          Baremo: <strong>${res.normLabel}</strong> · Evaluador/a: <strong id="metaEvaluador">${esc(evaluator || "Autoadministrado")}</strong>${clinic ? `<span id="metaClinicWrap"> · <strong id="metaClinic">${esc(clinic)}</strong></span>` : `<span id="metaClinicWrap" style="display:none;"> · <strong id="metaClinic"></strong></span>`}
+          Valores de referencia: <strong>${res.normLabel}</strong> · Evaluador/a: <strong id="metaEvaluador">${esc(evaluator || "Autoadministrado")}</strong>${clinic ? `<span id="metaClinicWrap"> · <strong id="metaClinic">${esc(clinic)}</strong></span>` : `<span id="metaClinicWrap" style="display:none;"> · <strong id="metaClinic"></strong></span>`}
         </div>
+        <p style="margin:0.4rem 0 0;font-size:0.75rem;color:var(--muted);line-height:1.45;">Referencia estadística de muestra en línea de conveniencia (N = 2.518 en 15 países hispanohablantes, predominio México y España); no sustituye un baremo probabilístico nacional.</p>
       </div>
       <div class="panel-actions rep-bar no-print" style="margin-top:0.95rem;">
         <button class="btn btn-primary-act" title="Ver y descargar el PDF de 3 páginas" onclick="downloadPDF(false)">${_pdfSvg}<span>Descargar PDF (3 págs.)</span></button>

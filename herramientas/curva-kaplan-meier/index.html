@@ -149,12 +149,12 @@
   <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v296" />
   <script src="/shared/bivec-chrome.js?v=20261227v299" defer></script>
   <script src="/shared/bivec-docx-apa7.js?v=20261227v293" defer></script>
-  <script src="/shared/bivec-paywall.js?v=20261227v293" defer></script>
+  <script src="/shared/bivec-paywall.js?v=20261227v300" defer></script>
   <script src="/shared/studio/bivec-studio-io.js?v=20261227v293" defer></script>
   <script src="/shared/studio/bivec-studio-stats.js?v=20261227v293" defer></script>
   <script src="/shared/studio/bivec-studio-charts.js?v=20261227v293" defer></script>
   <script src="/shared/studio/bivec-studio-codegen.js?v=20261227v293" defer></script>
-  <script src="/shared/studio/bivec-studio-export.js?v=20261227v293" defer></script>
+  <script src="/shared/studio/bivec-studio-export.js?v=20261227v300" defer></script>
   <script src="/shared/studio/bivec-studio-i18n.js?v=20261227v293" defer></script>
   <script src="/shared/studio/bivec-studio-ui.js?v=20261227v296" defer></script>
   <!-- BIVEC:CHROME:END -->
@@ -251,7 +251,7 @@
     <ul>
       <li><strong>Qué prueba de comparación reportar:</strong> el test <strong>Log-Rank (Mantel-Cox)</strong> tiene potencia óptima cuando los riesgos son proporcionales (curvas que no se cruzan); <strong>Breslow (Wilcoxon generalizado)</strong> pondera más los eventos tempranos; y <strong>Tarone-Ware</strong> ofrece un equilibrio intermedio útil cuando las curvas divergen al inicio y convergen al final.</li>
       <li><strong>Intervalos de confianza y tabla <em>Number-at-Risk</em>:</strong> BIVEC calcula el error estándar de Greenwood con transformación <code>log-log</code> (garantizando límites estrictos dentro de <code>[0, 1]</code>) y alinea al píxel la tabla de pacientes en riesgo bajo el eje X conforme a las guías <strong>CONSORT</strong> y <strong>STROBE</strong>.</li>
-      <li><strong>Privacidad 0-Upload y paridad exacta con R <code>survival</code>:</strong> lee SPSS (<code>.sav</code>), Excel o CSV 100 % en el navegador (RGPD/LOPDP/HIPAA) y exporta figuras <strong>600 DPI TIFF/SVG</strong> + código <strong>R (<code>survival</code>/<code>survminer</code>)</strong> y <strong>Python (<code>lifelines</code>)</strong>.</li>
+      <li><strong>Privacidad 0-Upload y paridad exacta con R <code>survival</code>:</strong> lee SPSS (<code>.sav</code>), Excel o CSV 100 % en el navegador (procesamiento 100 % local, 0 bytes subidos) y exporta figuras <strong>600 DPI TIFF/SVG</strong> + código <strong>R (<code>survival</code>/<code>survminer</code>)</strong> y <strong>Python (<code>lifelines</code>)</strong>.</li>
     </ul>
   </div>
   </details>
@@ -281,7 +281,7 @@
         <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio">
           <span class="bvc-brand-p">BIVEC
           <span class="bvc-brand-a">Open Lab</span></span></a>
-        <p>Proyecto independiente de psicometría abierta y gratuita en español, basado en instrumentos de dominio público y normativa oficial vigente.</p>
+        <p>Proyecto independiente de psicometría abierta y gratuita en español, basado en instrumentos de uso libre (bajo las condiciones de cada licencia original) y normativa oficial vigente.</p>
         <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
       </div>
 

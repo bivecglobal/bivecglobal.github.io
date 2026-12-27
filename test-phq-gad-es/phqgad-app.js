@@ -479,6 +479,7 @@ function renderQuestion() {
     b.blur();
   });
   document.getElementById("btnBack").style.visibility = STATE.qIdx === 0 ? "hidden" : "visible";
+  syncImmediateItem9Help();
   STATE.qShownAt = performance.now();
   STATE.itemActiveMs = 0;
   STATE.curItemBlurs = 0;
@@ -516,6 +517,10 @@ function answer(val) {
   STATE.itemActiveMs = 0;
   const prevAns = STATE.answers[q.code];
   STATE.answers[q.code] = val;
+  if (q.code === "PHQ9") {
+    if (val >= 1) STATE.quizCrisisMinimized = false;
+    syncImmediateItem9Help();
+  }
   STATE.rts[q.code] = STATE.rts[q.code] ? Math.min(60000, STATE.rts[q.code] + dt) : dt;
   const rtTick = Math.max(1, Math.min(12000, Math.round((STATE.rts[q.code] || dt) / 50)));
   const idleFlag = segMs >= 30000 ? 1 : 0;
@@ -621,7 +626,8 @@ function resetQuiz(skipConfirm) {
   }
   clearLocalProgress();
   try { sessionStorage.removeItem(SS_LAST_REPORT); } catch(_) {}
-  STATE.answers = {}; STATE.rts = {}; STATE.paradata = {}; STATE.nudgeCount = 0; STATE.pendingAdvanceAfterSpeed = false; STATE.qIdx = 0; STATE.speedWarned = false; STATE.lastReport = null;
+  STATE.answers = {}; STATE.rts = {}; STATE.paradata = {}; STATE.nudgeCount = 0; STATE.pendingAdvanceAfterSpeed = false; STATE.qIdx = 0; STATE.speedWarned = false; STATE.lastReport = null; STATE.quizCrisisMinimized = false;
+  syncImmediateItem9Help();
   document.getElementById("topBar").style.width = "0%";
   document.getElementById("headerCounter").textContent = "";
   updateStartHint();
@@ -669,6 +675,7 @@ function syncHfConsentVisibility() {
 function openFinishStep() {
   const tot = STATE.questions.length;
   document.getElementById("finishTitle").textContent = `${tot} de ${tot} preguntas respondidas`;
+  syncImmediateItem9Help();
   const rDef = getReportDefaults();
   document.getElementById("fEvaluator").value = rDef.evaluator || "";
   document.getElementById("fClinic").value = rDef.clinic || "";
@@ -1083,63 +1090,111 @@ async function saveSelfToAccount(btn) {
   }
 }
 
-function populateCrisisSelect() {
-  const sel = document.getElementById("crisisCountrySel");
-  const prefIso = window.BivecConsent
+function getCrisisTargets() {
+  return [
+    { sel: "crisisCountrySel", tel: "crisisTelLink", det: "crisisDetails" },
+    { sel: "quizCrisisCountrySel", tel: "quizCrisisTelLink", det: "quizCrisisDetails" },
+    { sel: "finishCrisisCountrySel", tel: "finishCrisisTelLink", det: "finishCrisisDetails" }
+  ];
+}
+
+function populateCrisisSelect(preferredIso) {
+  const prefIso = preferredIso || (window.BivecConsent
     ? window.BivecConsent.resolveDefaultJurisdiction(STATE.studyMeta?.jurisdiction || STATE.countryIso || "")
-    : (STATE.studyMeta?.jurisdiction || STATE.countryIso || "INT");
-  if (window.BivecConsent && window.BivecConsent.COUNTRIES) {
+    : (STATE.studyMeta?.jurisdiction || STATE.countryIso || "INT"));
+  const useConsent = Boolean(window.BivecConsent && window.BivecConsent.COUNTRIES);
+  const iso = useConsent
+    ? (window.BivecConsent.COUNTRIES[prefIso] ? prefIso : "INT")
+    : (HELPLINES.some(h => h.iso === prefIso) ? prefIso : "ES");
+
+  getCrisisTargets().forEach(t => {
+    const sel = document.getElementById(t.sel);
+    if (!sel) return;
     if (!sel.options.length) {
-      window.BivecConsent.COUNTRY_ORDER.forEach(code => {
-        const c = window.BivecConsent.COUNTRIES[code];
-        if (!c) return;
-        const o = document.createElement("option");
-        o.value = code;
-        o.textContent = c.name;
-        sel.appendChild(o);
-      });
+      if (useConsent) {
+        window.BivecConsent.COUNTRY_ORDER.forEach(code => {
+          const c = window.BivecConsent.COUNTRIES[code];
+          if (!c) return;
+          const o = document.createElement("option");
+          o.value = code;
+          o.textContent = c.name;
+          sel.appendChild(o);
+        });
+      } else {
+        HELPLINES.forEach(h => {
+          const o = document.createElement("option"); o.value = h.iso; o.textContent = h.country; sel.appendChild(o);
+        });
+      }
     }
-    const iso = window.BivecConsent.COUNTRIES[prefIso] ? prefIso : "INT";
     sel.value = iso;
-    renderCrisisCountry(iso);
-    return;
-  }
-  if (!sel.options.length) {
-    HELPLINES.forEach(h => {
-      const o = document.createElement("option"); o.value = h.iso; o.textContent = h.country; sel.appendChild(o);
-    });
-  }
-  const iso = HELPLINES.some(h => h.iso === prefIso) ? prefIso : "ES";
-  sel.value = iso;
+  });
   renderCrisisCountry(iso);
 }
+
 function renderCrisisCountry(iso) {
-  const a = document.getElementById("crisisTelLink");
-  const det = document.getElementById("crisisDetails");
+  STATE.crisisCountryIso = iso;
   const legacy = HELPLINES.find(x => x.iso === iso);
-  if (window.BivecConsent && window.BivecConsent.COUNTRIES && window.BivecConsent.COUNTRIES[iso]) {
+  const useConsent = Boolean(window.BivecConsent && window.BivecConsent.COUNTRIES && window.BivecConsent.COUNTRIES[iso]);
+  let text = "", href = "tel:911", external = false, details = "";
+
+  if (useConsent) {
     const c = window.BivecConsent.COUNTRIES[iso];
     const crisisStr = c.crisis || "Servicios locales de emergencias";
     const mTel = iso !== "INT" ? crisisStr.match(/(\*?\d[\d\-\s]{1,14}\d|\b\d{3}\b)/) : null;
     if (iso === "INT" || (!legacy && !mTel)) {
-      a.textContent = "Buscar línea 24/7 en mi país (findahelpline.com)";
-      a.href = "https://findahelpline.com/";
-      a.target = "_blank";
-      a.rel = "noopener noreferrer";
+      text = "Buscar línea 24/7 en mi país (findahelpline.com)";
+      href = "https://findahelpline.com/";
+      external = true;
     } else {
       const dial = legacy ? legacy.tel : mTel[1].replace(/[\s\-]/g, "");
-      a.textContent = legacy ? `Llamar: ${legacy.phone}` : `Llamar: ${mTel[1].trim()}`;
-      a.href = `tel:${dial}`;
-      a.removeAttribute("target");
-      a.removeAttribute("rel");
+      text = legacy ? `Llamar: ${legacy.phone}` : `Llamar: ${mTel[1].trim()}`;
+      href = `tel:${dial}`;
     }
-    det.textContent = `${c.name}: ${crisisStr}`;
-    return;
+    details = `${c.name}: ${crisisStr}`;
+  } else {
+    const h = legacy || HELPLINES[0];
+    text = `Llamar: ${h.phone}`;
+    href = `tel:${h.tel}`;
+    details = `${h.name} · ${h.schedule}`;
   }
-  const h = legacy || HELPLINES[0];
-  a.textContent = `Llamar: ${h.phone}`;
-  a.href = `tel:${h.tel}`;
-  det.textContent = `${h.name} · ${h.schedule}`;
+
+  getCrisisTargets().forEach(t => {
+    const sel = document.getElementById(t.sel);
+    if (sel && sel.value !== iso && Array.from(sel.options).some(o => o.value === iso)) sel.value = iso;
+    const a = document.getElementById(t.tel);
+    if (a) {
+      a.textContent = text;
+      a.href = href;
+      if (external) {
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+      } else {
+        a.removeAttribute("target");
+        a.removeAttribute("rel");
+      }
+    }
+    const det = document.getElementById(t.det);
+    if (det) det.textContent = details;
+  });
+}
+
+function syncImmediateItem9Help() {
+  const i9 = STATE.answers && STATE.answers.PHQ9 !== undefined ? Number(STATE.answers.PHQ9) : null;
+  const active = i9 !== null && Number.isFinite(i9) && i9 >= 1;
+  const qCard = document.getElementById("quizCrisisCard");
+  const qMini = document.getElementById("quizCrisisMini");
+  const fCard = document.getElementById("finishCrisisCard");
+  if (active) {
+    populateCrisisSelect(STATE.crisisCountryIso || "");
+  }
+  if (qCard) qCard.style.display = (active && !STATE.quizCrisisMinimized) ? "block" : "none";
+  if (qMini) qMini.style.display = (active && STATE.quizCrisisMinimized) ? "block" : "none";
+  if (fCard) fCard.style.display = active ? "block" : "none";
+}
+
+function toggleQuizCrisisCard(minimized) {
+  STATE.quizCrisisMinimized = Boolean(minimized);
+  syncImmediateItem9Help();
 }
 
 function bandClass(v, c1, c2) { return v < c1 ? "ok" : (v < c2 ? "warn" : "err"); }

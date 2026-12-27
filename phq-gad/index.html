@@ -296,7 +296,7 @@
       "about": [
         {
           "@type": "MedicalCondition",
-          "name": "Depresión y ansiedad (tamizaje PHQ-9, GAD-7 y PHQ-ADS)",
+          "name": "Depresión y ansiedad (tamizaje PHQ-9, PHQ-8, GAD-7 y PHQ-ADS)",
           "code": [
             {
               "@type": "MedicalCode",
@@ -719,7 +719,7 @@
       <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Gratis · 16 preguntas · Informe PDF · Sin registro ni datos personales</span>
       <h1>Guía PHQ-9, GAD-7 y PHQ-ADS: Interpretación Conjunta 2×2 y Baremos en Español</h1>
       <div class="bvc-ymyl-byline" style="display:flex;flex-wrap:wrap;align-items:center;gap:0.35rem 0.65rem;font-size:0.79rem;color:#475569;margin:0.35rem 0 0.9rem;line-height:1.45;"><span>Implementación y documentación técnica: <a href="/nosotros/" style="color:#0F172A;font-weight:700;text-decoration:underline;text-underline-offset:2px;">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer" style="color:#142B47;font-weight:600;text-decoration:underline;text-underline-offset:2px;">ORCID 0009-0001-3526-946X</a>) · Basado en Kroenke et al. (2001) y Spitzer et al. (2006)</span><span aria-hidden="true">·</span><time datetime="2026-12-23">Actualizado: 23 dic 2026</time><span aria-hidden="true">·</span><a href="/nosotros/#politica-editorial-clinica" style="color:#142B47;font-weight:600;text-decoration:underline;text-underline-offset:2px;">Revisión abierta y ética</a></div>
-      <p class="lead">Interpreta el cribado, tamizaje y despistaje de depresión y ansiedad de forma conjunta con la matriz 2×2 de comorbilidad, baremos en 4 países (<em>N</em> = 275.908), seguimiento clínico RCI/ICF, manual de 37 páginas, Excel A4 y sintaxis SPSS/R/Python.</p>
+      <p class="lead">Interpreta el cribado, tamizaje y despistaje de depresión y ansiedad de forma conjunta con la matriz 2×2 de comorbilidad, baremos en 5 países (<em>N</em> = 275.908), seguimiento clínico RCI/ICF, manual de 37 páginas, Excel A4 y sintaxis SPSS/R/Python.</p>
       <div id="heroCta" class="cta-row">
         <a class="btn" href="../test-phq-gad-es/">Aplicar PHQ-9 + GAD-7 gratis →</a>
         <a class="btn btn-soft" href="../test-phq-gad-es/recursos">Manual PDF, Excel y baremos</a>
@@ -784,7 +784,7 @@
         <tbody>
           <tr><th scope="row">Fuentes primarias</th><td>Kroenke et al. (2001, <a href="https://doi.org/10.1046/j.1525-1497.2001.016009606.x" target="_blank" rel="noopener noreferrer">DOI 10.1046/j.1525-1497.2001.016009606.x</a>); Spitzer et al. (2006, <a href="https://doi.org/10.1001/archinte.166.10.1092" target="_blank" rel="noopener noreferrer">DOI 10.1001/archinte.166.10.1092</a>); Kroenke et al. (2016, PHQ-ADS)</td></tr>
           <tr><th scope="row">Estructura</th><td><strong>16 ítems</strong> (9 PHQ-9 + 7 GAD-7; o 15 en modo PHQ-8 sin Ítem 9) · Escala ordinal 0–3 · 2–3 min · Códigos LOINC / HL7 FHIR R4</td></tr>
-          <tr><th scope="row">Baremos y fiabilidad</th><td><strong>N = 275.908</strong> en 4 países de referencia (Perú, México, Colombia y EE. UU. en español) · <strong>ω = 0,92 a 0,97</strong></td></tr>
+          <tr><th scope="row">Baremos y fiabilidad</th><td><strong>N = 275.908</strong> en 5 países de referencia (264.011 estrictos en español: Perú, México, Colombia, España y EE. UU., más 11.897 de referencia internacional) · <strong>ω = 0,92 a 0,97</strong></td></tr>
           <tr><th scope="row">Licencia y archivo</th><td>Liberado sin permiso ni regalías por Pfizer Inc. (2010) + CC BY 4.0 (manual y baremos) · Apto DSpace · DOI <a href="https://doi.org/10.6084/m9.figshare.35444722" target="_blank" rel="noopener noreferrer">10.6084/m9.figshare.35444722</a></td></tr>
           <tr><th scope="row">Alcance y seguridad</th><td>Tamizaje y seguimiento clínico/académico; no constituye diagnóstico. Alerta automática de líneas de crisis (22 países) si Ítem 9 ≥ 1.</td></tr>
         </tbody>
@@ -845,7 +845,7 @@
     <details class="faq-item" style="margin:0.85rem 0 1rem;border:1px solid var(--line);border-radius:12px;padding:0.15rem 1rem;background:#F8FAFC;">
       <summary>Evidencia psicométrica avanzada (para docentes e investigadores: Bifactor S-1, WLSMV, PROsetta Stone y códigos FHIR/LOINC)</summary>
       <p><strong>Estructura factorial e invarianza:</strong> El índice compuesto PHQ-ADS (16 ítems) se ajusta mediante un modelo <strong>Bifactor (S-1)</strong> que separa el factor general de malestar emocional de la varianza específica de ansiedad y depresión. Mediante invarianza categórica <strong>WLSMV</strong> (Svetina, Rutkowski y Rutkowski, 2020) con submuestreo balanceado 1:1, se observa invarianza escalar por sexo pero no entre encuesta domiciliaria CAPI y autoinforme digital universitario.</p>
-      <p><strong>Equivalencias e interoperabilidad:</strong> El manual y la API incluyen tablas puente hacia <strong>PROMIS T (PROsetta Stone: Choi et al., 2014; Schalet et al., 2014)</strong>, <strong>WHO-5</strong> y códigos interoperables <strong>HL7 FHIR R4 / LOINC</strong> (puntaje total PHQ-9 <code>44249-1</code> / panel <code>44261-6</code>; puntaje total GAD-7 <code>69737-5</code> / panel <code>70274-6</code>; PHQ-ADS <code>94328-2</code>). Para integración técnica consulta el <a href="/developers/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Portal de Desarrolladores →</a></p>
+      <p><strong>Equivalencias e interoperabilidad:</strong> El manual y la API incluyen tablas puente hacia <strong>PROMIS T (PROsetta Stone: Choi et al., 2014; Schalet et al., 2014)</strong>, <strong>WHO-5</strong> y códigos interoperables <strong>HL7 FHIR R4 / LOINC</strong> (puntaje total PHQ-9 <code>44261-6</code> / panel <code>44249-1</code>; puntaje total GAD-7 <code>70274-6</code> / panel <code>69737-5</code>; puntaje total PHQ-8 <code>94328-2</code>). Para integración técnica consulta el <a href="/developers/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Portal de Desarrolladores →</a></p>
     </details>
     <div class="tbl-wrap">
       <table>
@@ -884,7 +884,7 @@
         </tbody>
       </table>
     </div>
-    <p style="font-size:0.86rem;color:var(--muted);margin:0.85rem 0 0;line-height:1.6;"><strong>Cobertura clínica en España y EE. UU. (hispanohablantes):</strong> Incluye referencias poblacionales de <strong>España (INE EESE 2020 / ESdE 2023, N = 64.745)</strong> para práctica profesional, TFG/TFM y comités <strong>CEI/CEIm</strong>, así como <strong>baremos nacionales ponderados de hispanos en EE. UU. (CDC NHIS, N = 11.100)</strong> con arquitectura <strong>0-PII sin almacenamiento de PHI (compatible con HIPAA Safe Harbor)</strong> y <a href="/test-phq-gad-es/archivos/Anexo1_Cuadernillo_Imprimible_1Pagina_PHQ9_GAD7_ES.pdf" style="color:var(--brand);font-weight:600;text-decoration:underline;">PDF imprimible en español de 1 página</a> para clínicas comunitarias y terapeutas bilingües.</p>
+    <p style="font-size:0.86rem;color:var(--muted);margin:0.85rem 0 0;line-height:1.6;"><strong>Cobertura clínica en España y EE. UU. (hispanohablantes):</strong> Incluye referencias poblacionales de <strong>España (INE EESE 2020 / ESdE 2023, N = 64.745)</strong> para práctica profesional, TFG/TFM y comités <strong>CEI/CEIm</strong>, así como <strong>baremos nacionales ponderados de hispanos en EE. UU. (CDC NHIS, N = 11.100)</strong> sin almacenamiento de datos personales directos en uso individual (sin certificación HIPAA ni BAA) y <a href="/test-phq-gad-es/archivos/Anexo1_Cuadernillo_Imprimible_1Pagina_PHQ9_GAD7_ES.pdf" style="color:var(--brand);font-weight:600;text-decoration:underline;">PDF imprimible en español de 1 página</a> para clínicas comunitarias y terapeutas bilingües.</p>
     <div class="mid-cta">
       <div><h3>¿Quieres aplicar PHQ-9 + GAD-7 gratis en 2–3 minutos?</h3><p>Sin registro ni correo. Incluye aplicación individual, grupal (hasta 200 casos), alerta Ítem 9 en 22 países y PDF A4 editable.</p></div>
       <a class="btn" href="../test-phq-gad-es/">Aplicar test gratis →</a>
@@ -1002,7 +1002,7 @@
         <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio">
           <span class="bvc-brand-p">BIVEC
           <span class="bvc-brand-a">Open Lab</span></span></a>
-        <p>Proyecto independiente de psicometría abierta y gratuita en español, basado en instrumentos de dominio público y normativa oficial vigente.</p>
+        <p>Proyecto independiente de psicometría abierta y gratuita en español, basado en instrumentos de uso libre (bajo las condiciones de cada licencia original) y normativa oficial vigente.</p>
         <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
       </div>
 

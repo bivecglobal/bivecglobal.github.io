@@ -150,9 +150,9 @@
   <script src="/shared/bivec-chrome.js?v=20261227v299" defer></script>
   <link rel="stylesheet" href="/shared/studio/bivec-studio-ml.css?v=20261227v293" />
   <script src="/shared/bivec-docx-apa7.js?v=20261227v293" defer></script>
-  <script src="/shared/bivec-paywall.js?v=20261227v293" defer></script>
+  <script src="/shared/bivec-paywall.js?v=20261227v300" defer></script>
   <script src="/shared/studio/bivec-studio-io.js?v=20261227v293" defer></script>
-  <script src="/shared/studio/bivec-studio-export.js?v=20261227v293" defer></script>
+  <script src="/shared/studio/bivec-studio-export.js?v=20261227v300" defer></script>
   <script src="/shared/studio/bivec-studio-ml.js?v=20261227v293" defer></script>
   <script src="/shared/studio/bivec-studio-ml-charts.js?v=20261227v293" defer></script>
   <script src="/shared/studio/bivec-studio-ml-ui.js?v=20261227v294" defer></script>
@@ -240,7 +240,7 @@
     <h3>2. Formato de entrada (SPSS <code>.sav</code>, Excel, CSV) y explicabilidad (XAI)</h3>
     <p>Carga directamente cualquier archivo <code>.sav</code>/<code>.zsav</code> de SPSS (conservando etiquetas UTF-8 y excluyendo automáticamente códigos perdidos como <code>99</code> o <code>999</code>), Excel (<code>.xlsx</code>) o CSV. Selecciona tu variable objetivo —binaria o multiclase para clasificación (reportando AUC-ROC, F1-macro, precisión balanceada y matriz de confusión) o numérica continua para regresión (reportando R², RMSE y MAE)— y audita qué variables impulsan cada predicción mediante <strong>Importancia por Permutación</strong> y el simulador interactivo <strong>What-If</strong> (análisis contrafactual caso por caso).</p>
     <h3>3. Lista de verificación TRIPOD-AI, privacidad 0-Upload y reproducibilidad en PyTorch / R</h3>
-    <p>Para cumplir con los estándares <strong>TRIPOD-AI</strong> (Collins et al., 2024) y APA 7 en tesis o revistas revisadas por pares, reporta siempre el tamaño muestral efectivo, el esquema de partición estratificada (<em>k</em>-fold CV), la estrategia de imputación dentro de cada pliegue, la métrica fuera de muestra (<em>out-of-fold</em>) y la calibración del modelo. Cada ejecución genera código reproducible en <strong>Python (<code>scikit-learn</code> + <code>PyTorch nn.Module</code>)</strong>, <strong>R (<code>tidymodels</code>)</strong>, figuras vectoriales/600 DPI y un archivo portable <code>.bivec-model.json</code> bajo licencia MIT. Todo el cálculo se ejecuta 100 % en la memoria RAM local (compatible con LOPDP, LFPDPPP, RGPD, HIPAA y comités de ética CEISH/IRB).</p>
+    <p>Para cumplir con los estándares <strong>TRIPOD-AI</strong> (Collins et al., 2024) y APA 7 en tesis o revistas revisadas por pares, reporta siempre el tamaño muestral efectivo, el esquema de partición estratificada (<em>k</em>-fold CV), la estrategia de imputación dentro de cada pliegue, la métrica fuera de muestra (<em>out-of-fold</em>) y la calibración del modelo. Cada ejecución genera código reproducible en <strong>Python (<code>scikit-learn</code> + <code>PyTorch nn.Module</code>)</strong>, <strong>R (<code>tidymodels</code>)</strong>, figuras vectoriales/600 DPI y un archivo portable <code>.bivec-model.json</code> bajo licencia MIT. Todo el cálculo se ejecuta 100 % en la memoria RAM local (0 bytes enviados a servidores externos).</p>
     <p>Antes de modelar, limpia tus respuestas Likert en <a href="/herramientas/limpiar-encuestas-excel/">Limpiar Encuestas Excel</a>, describe tu cohorte en <a href="/herramientas/tabla-1-clinica/">Tabla 1 Clínica</a> o contrasta el rendimiento de tus puntuaciones predictivas en <a href="/herramientas/curva-roc-delong/">Curva ROC + DeLong</a>.</p>
   </div>
   </details>
@@ -270,7 +270,7 @@
         <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio">
           <span class="bvc-brand-p">BIVEC
           <span class="bvc-brand-a">Open Lab</span></span></a>
-        <p>Proyecto independiente de psicometría abierta y gratuita en español, basado en instrumentos de dominio público y normativa oficial vigente.</p>
+        <p>Proyecto independiente de psicometría abierta y gratuita en español, basado en instrumentos de uso libre (bajo las condiciones de cada licencia original) y normativa oficial vigente.</p>
         <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
       </div>
 

@@ -3,6 +3,8 @@ name: BIVEC Weekly Health & Integrity Check
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   schedule:
     # Every Monday at 08:00 UTC (03:00 Ecuador)
     - cron: "0 8 * * 1"
@@ -10,7 +12,7 @@ on:
 
 jobs:
   verify:
-    name: Syntax, ML Engine, Sitemap & Live 200 OK
+    name: Syntax, All 9 Verification Suites, Sitemap & Live 200 OK
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -21,15 +23,19 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Check JavaScript syntax across all modules
+      - name: Check JavaScript syntax across core modules and functions
         run: |
-          for f in shared/bivec-ops.js shared/studio/*.js shared/careless-audit/*.js; do
+          for f in shared/bivec-ops.js shared/bivec-paywall.js shared/studio/*.js shared/careless-audit/*.js functions/api/ops/*.js test-phq-gad-es/phqgad-app.js test-big-five-es/bfes-app.js; do
             echo "Checking $f"
             node --check "$f"
           done
 
-      - name: Run MIT Machine Learning & Deep Neural verification suite
-        run: node tests/verify_ml_engine.js
+      - name: Run all 9 automated verification suites
+        run: |
+          for t in tests/verify_*.js; do
+            echo "=== Running $t ==="
+            node "$t"
+          done
 
       - name: Validate sitemap.xml XML & URL count
         run: |

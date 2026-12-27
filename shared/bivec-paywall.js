@@ -328,7 +328,7 @@
               "Journal-ready 600 DPI lossless TIFF + 600 DPI PNG + editable vector SVG",
               "Editable Word (.docx) with Table 1 / results, figure legend, and ready-to-paste Methods paragraph",
               "Matching reproducible R (.R) and Python (.py) scripts with your exact analysis settings",
-              "Offline SHA-256 verification certificate (0 bytes uploaded · HIPAA/GDPR/IRB safe)"
+              "Offline SHA-256 verification certificate (0 bytes uploaded · 100% browser-local)"
             ],
             switchLabel: "Publishing multiple papers or consulting? See BIVEC Pro ($149 USD/year)",
             switchTo: "pro_annual"
@@ -675,7 +675,7 @@
       payStillPending: "Your payment is still processing. Click «Check activation again» in a few seconds or reload this page.",
       retryVerifyBtn: "Check activation again",
       profBadge: "Official Proforma PDF", profTitle: "Download Proforma Quote for Grant / Procurement",
-      profDesc: "Generate a formal A4 PDF quote with reference number, Tax ID/VAT/EIN, Zero-Upload privacy clause (HIPAA/GDPR/IRB), and 14-day refund guarantee.",
+      profDesc: "Generate a formal A4 PDF quote with reference number, Tax ID/VAT/EIN, Zero-Upload local-processing privacy clause, and 14-day refund guarantee.",
       profOrgLbl: "University, lab, hospital, or organization", profOrgPh: "e.g., Department of Biostatistics",
       profTaxLbl: "EIN / VAT / Tax ID", profTaxPh: "e.g., EIN / VAT ID",
       profCtyLbl: "Country", profCtyPh: "e.g., United States, United Kingdom, Canada",
@@ -686,7 +686,7 @@
       pdfConcept: "Description", pdfQty: "Qty", pdfTotalCol: "Total (USD)", pdfGrandTotal: "TOTAL DUE: USD ",
       pdfDefOrg: "Requesting Institution", pdfDefTax: "To be specified", pdfDefCty: "International",
       pdfDescSuffix: " - Access on somosbivec.com, editable Word (.docx) manuscripts, 600 DPI TIFF/PNG figures, reproducible R/Python scripts, and 14-day refund guarantee.",
-      pdfPriv: "Zero-Upload Privacy by Design: BIVEC Open Lab runs 100% client-side in the browser and does not upload participant PII or raw clinical files (HIPAA / GDPR / IRB compatible).",
+      pdfPriv: "Zero-Upload Privacy by Design: BIVEC Open Lab runs 100% client-side in the browser and does not upload raw clinical files to external servers (100% browser-local architecture).",
       pdfPayPrefix: "Payment & activation instructions: ",
       pdfPayNote: "Institutional reference quote. Pay online in USD (card, Apple/Google Pay, or PayPal) at https://somosbivec.com/instituciones/#planes or request assisted activation via lab@somosbivec.com referencing code {CODE}. Full 14-day calendar refund guarantee."
     },
@@ -772,7 +772,7 @@
       pdfConcept: "Leistung", pdfQty: "Menge", pdfTotalCol: "Gesamt (USD)", pdfGrandTotal: "GESAMTBETRAG: USD ",
       pdfDefOrg: "Anfragende Institution", pdfDefTax: "Nach Bedarf", pdfDefCty: "Deutschland / DACH",
       pdfDescSuffix: " - Zugang auf somosbivec.com, bearbeitbare Word-Dokumente (.docx), 600-DPI-Grafiken, R/Python-Skripte und 14 Tage Geld-zurück-Garantie.",
-      pdfPriv: "DSGVO-Datenschutz by Design: BIVEC Open Lab verarbeitet alle Daten 100 % lokal im Browser ohne Upload personenbezogener Daten (DSGVO / HIPAA-kompatibel).",
+      pdfPriv: "DSGVO-Datenschutz by Design: BIVEC Open Lab verarbeitet alle Daten 100 % lokal im Browser ohne Upload personenbezogener Daten (100 % lokale Verarbeitung im Browser, 0 Bytes Upload).",
       pdfPayPrefix: "Zahlungs- und Aktivierungshinweise: ",
       pdfPayNote: "Institutionelles Referenzangebot. Online-Zahlung in USD (Karte, Apple/Google Pay oder PayPal) unter https://somosbivec.com/instituciones/#planes oder direkte Aktivierung über lab@somosbivec.com mit Code {CODE}. 14 Tage Geld-zurück-Garantie."
     }

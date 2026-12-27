@@ -10,7 +10,7 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://api.somosbivec.com" crossorigin>
-  <script src="../shared/bivec-paywall.js?v=20261227v293" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261227v300" defer></script>
   <script src="../shared/bivec-consent-legal.js?v=20261227v293" defer></script>
   <style>
     @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
@@ -1885,7 +1885,7 @@ function renderSidebar() {
   const uName = state.user.name || "Usuario";
   const nmEl = document.getElementById("sideUserName"); if (nmEl) nmEl.textContent = uName;
   const mlEl = document.getElementById("sideUserMail"); if (mlEl) mlEl.textContent = state.user.email || "";
-  const isFounder = ["alex.imba95@gmail.com", "alex.imab95@gmail.com", "lab@somosbivec.com"].includes(String(state.user.email || "").toLowerCase().trim());
+  const isFounder = ["alex.imba95@gmail.com", "lab@somosbivec.com"].includes(String(state.user.email || "").toLowerCase().trim());
   const opsNavLi = document.getElementById("navOpsAdminLi");
   if (opsNavLi) opsNavLi.style.display = isFounder ? "" : "none";
 
@@ -2046,7 +2046,7 @@ function renderMain() {
               <span class="tag">Clínica · 7 a 16 ítems</span>
             </div>
             <h3>Depresión y Ansiedad (PHQ-9 y GAD-7)</h3>
-            <p>Seguimiento T1 a Tn con baremos en 4 países (N = 275.908), cálculo de cambio fiable RCI, PDF clínico y Excel para SPSS.</p>
+            <p>Seguimiento T1 a Tn con baremos estratificados en 5 países (N = 275.908), cálculo de cambio fiable RCI, PDF clínico y Excel para SPSS.</p>
           </div>
           <div class="btn-row">
             <button class="btn btn-sm" style="min-height:40px;" onclick="openNewEvalModal(null,'phq-gad')">+ Crear evaluación</button>

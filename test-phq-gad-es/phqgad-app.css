@@ -374,9 +374,10 @@
       .panel-actions.grp-bar .btn-primary-act { grid-column: 1 / -1; width: 100%; min-height: 46px; }
       .panel-actions.grp-bar .btn-sec-act { grid-column: 1; width: 100%; min-width: 0; min-height: 44px; padding: 0 0.75rem; }
       .panel-actions.grp-bar .btn-icon { grid-column: 2; width: 44px; height: 44px; min-height: 44px; padding: 0; }
-      .panel-actions.rep-bar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px; gap: 0.45rem; }
-      .panel-actions.rep-bar .btn-primary-act, .panel-actions.rep-bar .btn-sec-act { grid-column: auto; min-width: 0; min-height: 44px; width: 100%; padding: 0 0.5rem; font-size: 0.81rem; }
-      .panel-actions.rep-bar .btn-icon { width: 44px; min-height: 44px; padding: 0; }
+      .panel-actions.rep-bar { display: grid; grid-template-columns: minmax(0, 1fr) 44px; gap: 0.5rem; }
+      .panel-actions.rep-bar .btn-primary-act { grid-column: 1 / -1; width: 100%; min-height: 46px; padding: 0 0.9rem; font-size: 0.85rem; }
+      .panel-actions.rep-bar .btn-sec-act { grid-column: 1; min-width: 0; min-height: 44px; width: 100%; padding: 0 0.75rem; font-size: 0.83rem; }
+      .panel-actions.rep-bar .btn-icon { grid-column: 2; width: 44px; min-height: 44px; padding: 0; }
       .more-drop-menu { left: 0; right: 0; }
       .btn-row { display: flex; flex-wrap: wrap; gap: 0.5rem; width: 100%; }
       .btn-row .btn, .btn-row a.btn { flex: 1 1 calc(50% - 0.25rem); min-height: 44px; height: auto; padding: 0.55rem 0.7rem; text-align: center; justify-content: center; font-size: 0.83rem; }
@@ -710,6 +711,11 @@ html, body { max-width:100%; overflow-x:clip; }
   .crisis-calm h3 { margin:0 0 0.35rem; font-size:0.98rem; color:#7C2D12; }
   .crisis-calm p { margin:0 0 0.7rem; font-size:0.85rem; color:#7C2D12; line-height:1.55; }
   .crisis-phone { display:inline-flex; align-items:center; gap:0.4rem; padding:0.45rem 0.9rem; border-radius:9px; background:#9A3412; color:#fff !important; font-size:0.84rem; font-weight:700; text-decoration:none; }
+  .crisis-calm.crisis-inline { padding:0.9rem 1.05rem; margin-bottom:1rem; }
+  .crisis-calm.crisis-inline h3 { font-size:0.92rem; display:flex; align-items:center; justify-content:space-between; gap:0.5rem; flex-wrap:wrap; }
+  .crisis-calm.crisis-inline p { font-size:0.82rem; margin-bottom:0.55rem; }
+  .crisis-min-btn { background:transparent; border:1px solid #FDBA74; color:#7C2D12; border-radius:7px; padding:0.22rem 0.55rem; font:inherit; font-size:0.75rem; font-weight:600; cursor:pointer; }
+  .crisis-min-btn:hover { background:#FFEDD5; }
   .rci-row { display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:0.75rem; margin-top:0.65rem; }
   .res-tbl { width:100%; border-collapse:collapse; font-size:0.83rem; }
   .res-tbl th, .res-tbl td { padding:0.55rem 0.65rem; border-bottom:1px solid var(--line); text-align:left; }

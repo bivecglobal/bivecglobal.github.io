@@ -336,7 +336,7 @@
       module: ctx.moduleId,
       executedAtUTC: new Date().toISOString(),
       executionMode: "100% browser-local (0 bytes uploaded to external servers)",
-      compliance: ["HIPAA Safe Local", "GDPR / DSGVO Zero-Transfer", "LGPD / CEP-CONEP", "IRB / CEISH"],
+      privacy_architecture: ["100% Browser-Local RAM", "0 Bytes Uploaded to Servers", "No Cloud File Transfer"],
       datasetName: ctx.datasetName || "user_dataset",
       datasetRows: ctx.datasetRows || 0,
       datasetSha256: dataHash,

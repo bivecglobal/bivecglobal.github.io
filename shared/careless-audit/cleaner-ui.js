@@ -336,7 +336,7 @@ const I18N = {
     dropSub: 'Works with Google Forms, Excel, Qualtrics, Microsoft Forms, REDCap, KoBo, and LimeSurvey.',
     dropBtn: 'Choose file from your device',
     dropFormats: 'Formats: .xlsx, .csv, .tsv · No account · Up to 50,000 rows locally in your browser',
-    lockText: '100% private in your browser: your file never leaves your computer · IRB / GDPR / HIPAA-safe (0-PII)',
+    lockText: '100% private in your browser: your file never leaves your computer · 0 bytes uploaded · 100% local in your browser',
     demoPrompt: 'Want to test before loading your own survey?',
     demoBtn: 'Try built-in 300-row sample survey',
     mobTitle: 'Is your Excel file on your computer?',
