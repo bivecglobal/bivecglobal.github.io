@@ -485,12 +485,21 @@
     if (headers.length && rows.length) {
       bodyParts.push(buildApaTableXml(headers, rows, alignments, relReg));
     }
+    var lang = String(opts.lang || "es").slice(0, 2).toLowerCase();
+    var L = {
+      es: { notePref: "Nota. ", defaultNote: "Elaboración propia; cálculos verificados con BIVEC Open Lab (somosbivec.com).", methH: "Redacción sugerida para el capítulo de Resultados / Metodología", refH: "Referencias sugeridas (APA 7)", swCite: "Imbaquingo Castro, J. A. (2026). *BIVEC Open Lab: Psicometría abierta y estadística APA 7 en español* [Software web]. BIVEC Open Lab. ", foot: "Cálculo local del " + nowIso + " en " + toolUrl + " (sin subir tus datos a ningún servidor)." },
+      en: { notePref: "Note. ", defaultNote: "Computed locally and verified with BIVEC Studio / BIVEC Open Lab (somosbivec.com).", methH: "Suggested Methods & Results Text", refH: "Suggested References", swCite: "Imbaquingo Castro, J. A. (2026). *BIVEC Studio: Browser-local clinical biostatistics, 600 DPI figures & text analysis* [Web software]. BIVEC Open Lab. ", foot: "Local computation on " + nowIso + " at " + toolUrl + " (zero bytes uploaded)." },
+      pt: { notePref: "Nota. ", defaultNote: "Cálculo local verificado no BIVEC Studio / BIVEC Open Lab (somosbivec.com).", methH: "Redação sugerida para Métodos e Resultados", refH: "Referências sugeridas (APA 7 / ABNT)", swCite: "Imbaquingo Castro, J. A. (2026). *BIVEC Studio: Bioestatística clínica, gráficos 600 DPI e análise textual Reinert no navegador* [Software web]. BIVEC Open Lab. ", foot: "Cálculo local em " + nowIso + " em " + toolUrl + " (0 bytes enviados ao servidor)." },
+      fr: { notePref: "Note. ", defaultNote: "Calcul local vérifié dans BIVEC Studio / BIVEC Open Lab (somosbivec.com).", methH: "Rédaction suggérée pour Méthodes et Résultats", refH: "Références suggérées", swCite: "Imbaquingo Castro, J. A. (2026). *BIVEC Studio : Biostatistique clinique, graphiques 600 DPI et méthode Reinert dans le navigateur* [Logiciel web]. BIVEC Open Lab. ", foot: "Calcul local du " + nowIso + " sur " + toolUrl + " (zéro octet envoyé)." },
+      de: { notePref: "Anmerkung. ", defaultNote: "Lokal berechnet und verifiziert mit BIVEC Studio / BIVEC Open Lab (somosbivec.com).", methH: "Textvorschlag für Methoden- und Ergebnisteil", refH: "Empfohlene Literaturangaben", swCite: "Imbaquingo Castro, J. A. (2026). *BIVEC Studio: Lokale klinische Biostatistik & 600-DPI-Publikationsgrafiken im Browser* [Web-Software]. BIVEC Open Lab. ", foot: "Lokale Berechnung am " + nowIso + " auf " + toolUrl + " (0 Bytes hochgeladen)." }
+    }[lang] || null;
+    if (!L) L = { notePref: "Note. ", defaultNote: "Computed locally with BIVEC Open Lab (somosbivec.com).", methH: "Suggested Methods & Results Text", refH: "Suggested References", swCite: "Imbaquingo Castro, J. A. (2026). *BIVEC Studio* [Web software]. BIVEC Open Lab. ", foot: "Local computation on " + nowIso + " at " + toolUrl + "." };
+
     var fullNote = String(note || "").trim();
     if (fullNote.toLowerCase().indexOf("somosbivec.com") === -1) {
-      fullNote = (fullNote ? fullNote + (/[.!?]$/.test(fullNote) ? " " : ". ") : "") +
-        "Elaboración propia; cálculos verificados con BIVEC Open Lab (somosbivec.com).";
+      fullNote = (fullNote ? fullNote + (/[.!?]$/.test(fullNote) ? " " : ". ") : "") + L.defaultNote;
     }
-    bodyParts.push(buildParagraphXml(fullNote, { prefixItalic: "Nota. ", size: 20, spaceBefore: 120, spaceAfter: 200, line: 276 }, relReg));
+    bodyParts.push(buildParagraphXml(fullNote, { prefixItalic: L.notePref, size: 20, spaceBefore: 120, spaceAfter: 200, line: 276 }, relReg));
 
     var extraTables = Array.isArray(opts.extraTables) ? opts.extraTables : [];
     for (var et = 0; et < extraTables.length; et++) {
@@ -499,17 +508,17 @@
       if (tbl.tableNumber) bodyParts.push(buildParagraphXml(tbl.tableNumber, { bold: true, size: 24, spaceBefore: 240, spaceAfter: 80 }, relReg));
       if (tbl.tableTitle) bodyParts.push(buildParagraphXml(tbl.tableTitle, { italic: true, size: 24, spaceBefore: 0, spaceAfter: 160 }, relReg));
       bodyParts.push(buildApaTableXml(tbl.headers, tbl.rows, tbl.alignments || null, relReg));
-      if (tbl.note) bodyParts.push(buildParagraphXml(tbl.note, { prefixItalic: "Nota. ", size: 20, spaceBefore: 120, spaceAfter: 200, line: 276 }, relReg));
+      if (tbl.note) bodyParts.push(buildParagraphXml(tbl.note, { prefixItalic: L.notePref, size: 20, spaceBefore: 120, spaceAfter: 200, line: 276 }, relReg));
     }
     if (paragraphs.length) {
-      bodyParts.push(buildParagraphXml("Redacción sugerida para el capítulo de Resultados / Metodología", {
+      bodyParts.push(buildParagraphXml(L.methH, {
         bold: true, size: 24, spaceBefore: 240, spaceAfter: 120
       }, relReg));
       paragraphs.forEach(function (p) {
         bodyParts.push(buildParagraphXml(p, { size: 24, spaceBefore: 0, spaceAfter: 160, line: 360 }, relReg));
       });
     }
-    bodyParts.push(buildParagraphXml("Referencias sugeridas (APA 7)", {
+    bodyParts.push(buildParagraphXml(L.refH, {
       bold: true, size: 24, spaceBefore: 240, spaceAfter: 120
     }, relReg));
     extraRefs.forEach(function (ref) {
@@ -518,10 +527,10 @@
     if (isBfes) {
       bodyParts.push(buildParagraphXml(BFES_CITATION, { size: 22, hanging: true, spaceBefore: 0, spaceAfter: 120, line: 276 }, relReg));
     }
-    var swCitation = "Imbaquingo Castro, J. A. (2026). *BIVEC Open Lab: Psicometría abierta y estadística APA 7 en español* [Software web]. BIVEC Open Lab. " + toolUrl;
+    var swCitation = L.swCite + toolUrl;
     bodyParts.push(buildParagraphXml(swCitation, { size: 22, hanging: true, spaceBefore: 0, spaceAfter: 160, line: 276 }, relReg));
     bodyParts.push(buildParagraphXml(
-      "Cálculo local del " + nowIso + " en " + toolUrl + " (sin subir tus datos a ningún servidor).",
+      L.foot,
       { italic: true, size: 18, color: "64748B", spaceBefore: 120, spaceAfter: 0 },
       relReg
     ));

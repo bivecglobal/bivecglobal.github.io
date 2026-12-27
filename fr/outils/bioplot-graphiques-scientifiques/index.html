@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>BioPlot 600 DPI : Graphiques Violon, SuperPlots (Alternative Prism)</title>
+  <meta name="description" content="Alternative gratuite à GraphPad Prism dans le navigateur : violons, boxplots, barres et SuperPlots avec accolades de p-valeur, TIFF 600 DPI, test daltonisme et scripts R/Python." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://somosbivec.com/fr/outils/bioplot-graphiques-scientifiques/" />
+  <link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/bioplot-graficas-cientificas/" />
+  <link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/bioplot-graficos-cientificos/" />
+  <link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/bioplot-scientific-graphs/" />
+  <link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/bioplot-graphiques-scientifiques/" />
+  <link rel="alternate" hreflang="de" href="https://somosbivec.com/de/tools/bioplot-wissenschaftliche-grafiken/" />
+  <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/en/tools/bioplot-scientific-graphs/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BIVEC Open Lab" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:title" content="BioPlot 600 DPI : Graphiques Violon, SuperPlots (Alternative Prism)" />
+  <meta property="og:description" content="Alternative gratuite à GraphPad Prism dans le navigateur : violons, boxplots, barres et SuperPlots avec accolades de p-valeur, TIFF 600 DPI, test daltonisme et scripts R/Python." />
+  <meta property="og:url" content="https://somosbivec.com/fr/outils/bioplot-graphiques-scientifiques/" />
+  <meta property="og:image" content="https://somosbivec.com/og-bivec.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://somosbivec.com/#organization",
+      "name": "BIVEC Open Lab",
+      "url": "https://somosbivec.com/",
+      "sameAs": [
+        "https://github.com/bivecglobal",
+        "https://pypi.org/project/bivec-psychometrics/",
+        "https://huggingface.co/bivec-open-lab",
+        "https://zenodo.org/communities/psicometria-abierta"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://somosbivec.com/nosotros/#person",
+      "name": "Jaime Alexander Imbaquingo Castro",
+      "url": "https://somosbivec.com/nosotros/",
+      "sameAs": [
+        "https://orcid.org/0009-0001-3526-946X",
+        "https://scholar.google.com/citations?user=mNEt-mgAAAAJ",
+        "https://alexandericastro.github.io/"
+      ],
+      "affiliation": {
+        "@id": "https://somosbivec.com/#organization"
+      }
+    },
+    {
+      "@type": [
+        "SoftwareApplication",
+        "WebApplication"
+      ],
+      "@id": "https://somosbivec.com/fr/outils/bioplot-graphiques-scientifiques/#software",
+      "name": "BioPlot 600 DPI : Graphiques Scientifiques, Violons & SuperPlots",
+      "description": "Alternative gratuite à GraphPad Prism dans le navigateur : violons, boxplots, barres et SuperPlots avec accolades de p-valeur, TIFF 600 DPI, test daltonisme et scripts R/Python.",
+      "url": "https://somosbivec.com/fr/outils/bioplot-graphiques-scientifiques/",
+      "applicationCategory": "EducationalApplication",
+      "applicationSubCategory": "Biostatistics & Scientific Publication Software",
+      "operatingSystem": "Any (Web Browser, Client-Side)",
+      "browserRequirements": "Modern browser with JavaScript; 100% client-side execution with 0 bytes uploaded.",
+      "softwareVersion": "21.0",
+      "inLanguage": "fr",
+      "availableLanguage": [
+        "es",
+        "pt",
+        "en",
+        "fr",
+        "de"
+      ],
+      "isAccessibleForFree": true,
+      "license": "https://opensource.org/licenses/MIT",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "author": {
+        "@id": "https://somosbivec.com/nosotros/#person"
+      },
+      "publisher": {
+        "@id": "https://somosbivec.com/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BIVEC Studio",
+          "item": "https://somosbivec.com/fr/studio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "BioPlot 600 DPI",
+          "item": "https://somosbivec.com/fr/outils/bioplot-graphiques-scientifiques/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "En quoi BioPlot remplace-t-il GraphPad Prism ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "BioPlot fonctionne localement dans le navigateur sans installation, applique les corrections post-hoc (Holm, FDR, Bonferroni), trace les accolades de significativité et exporte en TIFF 600 DPI sans perte."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qu'est-ce qu'un SuperPlot ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le SuperPlot (Lord et al., 2020) superpose les points individuels colorés par réplicat ou centre aux moyennes par réplicat pour éviter la pseudo-réplication."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment fonctionne le SVG Boomerang ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le SVG téléchargé inclut la recette de configuration : glissez-le à nouveau dans BioPlot pour modifier instantanément la palette ou la largeur de revue."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <!-- BIVEC:CHROME:START -->
+  <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
+  <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
+  <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}body{margin:0;background:#FFFFFF;color:#0F172A;}</style>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261226v206" />
+  <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v210" />
+  <script src="/shared/bivec-chrome.js?v=20261227v210" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261227v210" defer></script>
+  <script src="/shared/bivec-paywall.js?v=20261227v210" defer></script>
+  <script src="/shared/studio/bivec-studio-io.js?v=20261227v210" defer></script>
+  <script src="/shared/studio/bivec-studio-stats.js?v=20261227v210" defer></script>
+  <script src="/shared/studio/bivec-studio-charts.js?v=20261227v210" defer></script>
+  <script src="/shared/studio/bivec-studio-codegen.js?v=20261227v210" defer></script>
+  <script src="/shared/studio/bivec-studio-export.js?v=20261227v210" defer></script>
+  <script src="/shared/studio/bivec-studio-i18n.js?v=20261227v210" defer></script>
+  <script src="/shared/studio/bivec-studio-ui.js?v=20261227v210" defer></script>
+  <!-- BIVEC:CHROME:END -->
+</head>
+<body data-bvc-tool="1">
+<a class="bvc-skip-link" href="#main-content">Aller au contenu principal</a>
+
+<!-- BIVEC:HEADER:START -->
+<header id="siteHeader" class="bvc-hdr">
+  <div class="bvc-hdr-in">
+    <a class="bvc-brand" href="/fr/studio/" aria-label="BIVEC Studio en Français">
+      <span class="bvc-brand-p">BIVEC
+      <span class="bvc-brand-a">Studio</span></span></a>
+
+    <nav class="bvc-nav" aria-label="Main navigation">
+      <a class="bvc-nav-link" href="/fr/studio/">BIVEC Studio</a>
+      <a class="bvc-nav-link" href="/fr/outils/iramuteq-en-ligne-reinert/">IRaMuTeQ Web</a>
+      <a class="bvc-nav-link is-active" aria-current="page" href="/fr/outils/bioplot-graphiques-scientifiques/">BioPlot 600 DPI</a>
+      <a class="bvc-nav-link" href="/fr/outils/generateur-tableau-1/">Tableau 1</a>
+      <a class="bvc-nav-link" href="/fr/outils/courbe-kaplan-meier/">Kaplan-Meier</a>
+    </nav>
+
+    <div class="bvc-actions">
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow">Compte</a>
+      <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="bvcMobDrawer">
+        <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
+  <nav class="bvc-mob-list" aria-label="Mobile navigation">
+    <a class="bvc-mob-a" href="/fr/studio/">BIVEC Studio</a>
+    <a class="bvc-mob-a" href="/fr/outils/iramuteq-en-ligne-reinert/">IRaMuTeQ Web</a>
+    <a class="bvc-mob-a" href="/fr/outils/bioplot-graphiques-scientifiques/">BioPlot 600 DPI</a>
+    <a class="bvc-mob-a" href="/fr/outils/generateur-tableau-1/">Tableau 1</a>
+    <a class="bvc-mob-a" href="/fr/outils/courbe-kaplan-meier/">Kaplan-Meier</a>
+    <a class="bvc-mob-a" href="/fr/outils/courbe-roc-delong/">ROC + DeLong</a>
+    <a class="bvc-mob-a" href="/fr/outils/graphique-bland-altman/">Bland-Altman</a>
+  </nav>
+</div>
+<div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
+<!-- BIVEC:HEADER:END -->
+
+<main id="main-content" class="bvc-st-main">
+  <div class="bvc-st-top">
+    <span class="bvc-st-trust">🔒 100 % local dans votre navigateur · 0 octet envoyé · SPSS .sav · 600 DPI</span>
+    <div class="bvc-st-langs" aria-label="Langue"><a class="bvc-st-lang" href="/herramientas/bioplot-graficas-cientificas/" hreflang="es">ES</a><a class="bvc-st-lang" href="/pt/ferramentas/bioplot-graficos-cientificos/" hreflang="pt">PT</a><a class="bvc-st-lang" href="/en/tools/bioplot-scientific-graphs/" hreflang="en">EN</a><a class="bvc-st-lang active" href="/fr/outils/bioplot-graphiques-scientifiques/" hreflang="fr" aria-current="page">FR</a><a class="bvc-st-lang" href="/de/tools/bioplot-wissenschaftliche-grafiken/" hreflang="de">DE</a></div>
+  </div>
+
+  <nav class="st-mod-nav" aria-label="Modules BIVEC Studio"><a class="st-mod-link" href="/fr/studio/">Accueil Studio</a><a class="st-mod-link" href="/fr/outils/generateur-tableau-1/">Tableau 1</a><a class="st-mod-link active" href="/fr/outils/bioplot-graphiques-scientifiques/" aria-current="page">BioPlot 600 DPI</a><a class="st-mod-link" href="/fr/outils/courbe-roc-delong/">ROC + DeLong</a><a class="st-mod-link" href="/fr/outils/courbe-kaplan-meier/">Kaplan-Meier</a><a class="st-mod-link" href="/fr/outils/graphique-bland-altman/">Bland-Altman</a><a class="st-mod-link" href="/fr/outils/iramuteq-en-ligne-reinert/">IRaMuTeQ Web</a></nav>
+
+  <header>
+    <h1 class="bvc-st-h1">BioPlot 600 DPI : Graphiques Scientifiques, Violons &amp; SuperPlots</h1>
+    <p class="bvc-st-lead">Créez des figures prêtes pour Nature, Lancet ou votre thèse avec accolades statistiques automatiques (Welch, Mann-Whitney, Dunn Holm/FDR), largeurs en mm et simulation daltonisme.</p>
+  </header>
+
+  <section id="bivecStudioRoot" data-module="bioplot" data-lang="fr" aria-label="BioPlot 600 DPI : Graphiques Scientifiques, Violons &amp; SuperPlots">
+    <div class="bvc-st-panel"><p style="margin:0;font-size:.88rem;color:#475569;">Chargement du moteur statistique local (0 octet envoyé)...</p></div>
+  </section>
+
+  <section class="st-faq" aria-labelledby="stFaqTitle">
+    <h2 id="stFaqTitle">Questions fréquentes</h2>
+    <details open>
+      <summary>En quoi BioPlot remplace-t-il GraphPad Prism ?</summary>
+      <p>BioPlot fonctionne localement dans le navigateur sans installation, applique les corrections post-hoc (Holm, FDR, Bonferroni), trace les accolades de significativité et exporte en TIFF 600 DPI sans perte.</p>
+    </details>
+    <details>
+      <summary>Qu&#x27;est-ce qu&#x27;un SuperPlot ?</summary>
+      <p>Le SuperPlot (Lord et al., 2020) superpose les points individuels colorés par réplicat ou centre aux moyennes par réplicat pour éviter la pseudo-réplication.</p>
+    </details>
+    <details>
+      <summary>Comment fonctionne le SVG Boomerang ?</summary>
+      <p>Le SVG téléchargé inclut la recette de configuration : glissez-le à nouveau dans BioPlot pour modifier instantanément la palette ou la largeur de revue.</p>
+    </details>
+  </section>
+</main>
+
+<!-- BIVEC:FOOTER:START -->
+<footer class="bvc-ftr">
+  <div class="bvc-ftr-in">
+    <div class="bvc-ftr-grid">
+      <div class="bvc-ftr-about">
+        <a class="bvc-brand" href="/fr/studio/" aria-label="BIVEC Studio en Français">
+          <span class="bvc-brand-p">BIVEC
+          <span class="bvc-brand-a">Open Lab</span></span></a>
+        <p>Laboratoire indépendant de science ouverte et biostatistique 100 % locale dans le navigateur : zéro transfert RGPD, parité R/SciPy et figures 600 DPI.</p>
+        <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
+      </div>
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">BIVEC Studio (Français)</p>
+        <a href="/fr/studio/">Accueil Studio</a>
+        <a href="/fr/outils/generateur-tableau-1/">Tableau 1</a>
+        <a href="/fr/outils/bioplot-graphiques-scientifiques/">BioPlot 600 DPI</a>
+        <a href="/fr/outils/courbe-roc-delong/">ROC + DeLong</a>
+        <a href="/fr/outils/courbe-kaplan-meier/">Kaplan-Meier</a>
+        <a href="/fr/outils/graphique-bland-altman/">Bland-Altman</a>
+        <a href="/fr/outils/iramuteq-en-ligne-reinert/">IRaMuTeQ Web</a>
+      </div>
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Éditions Internationales</p>
+        <a href="/en/studio/">English Edition (EN)</a>
+        <a href="/studio/">Edición en Español (ES)</a>
+        <a href="/pt/studio/">Edição em Português (PT)</a>
+        <a href="/de/studio/">Deutsche Ausgabe (DE)</a>
+      </div>
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Science Ouverte &amp; RGPD</p>
+        <a href="/developers/">API REST &amp; MCP</a>
+        <a href="/v/">Vérifier un certificat</a>
+        <a href="/nosotros/">Auteur &amp; ORCID</a>
+        <a href="/privacidad/">Confidentialité RGPD</a>
+      </div>
+    </div>
+    <div class="bvc-ftr-bot">
+      <span>© 2026 BIVEC Open Lab · Biostatistique et méthode Reinert 100 % locales</span>
+      <span>0 octet transmis · Conforme RGPD / CNIL / HIPAA · Licence MIT</span>
+    </div>
+  </div>
+</footer>
+<!-- BIVEC:FOOTER:END -->
+<script>
+  window.addEventListener("DOMContentLoaded", function () {
+    if (window.BivecStudioBoot) window.BivecStudioBoot("#bivecStudioRoot", "bioplot", "fr");
+  });
+</script>
+</body>
+</html>

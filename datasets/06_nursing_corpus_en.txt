@@ -1,0 +1,119 @@
+**** *id_01 *unidad_icu *turno_night *exp_alta *tema_1
+Night shifts bring heavy clinical overload because nurse-to-patient staffing ratios remain well below safe hospital benchmarks. Repeated double shifts and missing technicians cause severe physical fatigue and strain continuous bedside monitor vigilance. Extended twelve-hour schedules without real recovery breaks drive chronic exhaustion, lower-back pain, and cumulative wear.
+
+**** *id_02 *unidad_emergency *turno_night *exp_media *tema_1
+Repeated double shifts and missing technicians cause severe physical fatigue and strain continuous bedside monitor vigilance. Extended twelve-hour schedules without real recovery breaks drive chronic exhaustion, lower-back pain, and cumulative wear. Short-staffed rosters force nurses to juggle medication administration, electronic health records, and simultaneous critical admissions.
+
+**** *id_03 *unidad_ward *turno_night *exp_alta *tema_1
+Extended twelve-hour schedules without real recovery breaks drive chronic exhaustion, lower-back pain, and cumulative wear. Short-staffed rosters force nurses to juggle medication administration, electronic health records, and simultaneous critical admissions. Administrative paperwork overload and unfilled leave gaps create persistent exhaustion and elevate clinical error risk on shift.
+
+**** *id_04 *unidad_primary *turno_night *exp_media *tema_1
+Short-staffed rosters force nurses to juggle medication administration, electronic health records, and simultaneous critical admissions. Administrative paperwork overload and unfilled leave gaps create persistent exhaustion and elevate clinical error risk on shift. Night shifts bring heavy clinical overload because nurse-to-patient staffing ratios remain well below safe hospital benchmarks.
+
+**** *id_05 *unidad_icu *turno_night *exp_alta *tema_1
+Administrative paperwork overload and unfilled leave gaps create persistent exhaustion and elevate clinical error risk on shift. Night shifts bring heavy clinical overload because nurse-to-patient staffing ratios remain well below safe hospital benchmarks. Repeated double shifts and missing technicians cause severe physical fatigue and strain continuous bedside monitor vigilance.
+
+**** *id_06 *unidad_emergency *turno_night *exp_media *tema_1
+Night shifts bring heavy clinical overload because nurse-to-patient staffing ratios remain well below safe hospital benchmarks. Repeated double shifts and missing technicians cause severe physical fatigue and strain continuous bedside monitor vigilance. Extended twelve-hour schedules without real recovery breaks drive chronic exhaustion, lower-back pain, and cumulative wear.
+
+**** *id_07 *unidad_ward *turno_night *exp_alta *tema_1
+Repeated double shifts and missing technicians cause severe physical fatigue and strain continuous bedside monitor vigilance. Extended twelve-hour schedules without real recovery breaks drive chronic exhaustion, lower-back pain, and cumulative wear. Short-staffed rosters force nurses to juggle medication administration, electronic health records, and simultaneous critical admissions.
+
+**** *id_08 *unidad_primary *turno_day *exp_media *tema_1
+Extended twelve-hour schedules without real recovery breaks drive chronic exhaustion, lower-back pain, and cumulative wear. Short-staffed rosters force nurses to juggle medication administration, electronic health records, and simultaneous critical admissions. Administrative paperwork overload and unfilled leave gaps create persistent exhaustion and elevate clinical error risk on shift.
+
+**** *id_09 *unidad_icu *turno_night *exp_alta *tema_1
+Short-staffed rosters force nurses to juggle medication administration, electronic health records, and simultaneous critical admissions. Administrative paperwork overload and unfilled leave gaps create persistent exhaustion and elevate clinical error risk on shift. Night shifts bring heavy clinical overload because nurse-to-patient staffing ratios remain well below safe hospital benchmarks.
+
+**** *id_10 *unidad_emergency *turno_day *exp_media *tema_1
+Administrative paperwork overload and unfilled leave gaps create persistent exhaustion and elevate clinical error risk on shift. Night shifts bring heavy clinical overload because nurse-to-patient staffing ratios remain well below safe hospital benchmarks. Repeated double shifts and missing technicians cause severe physical fatigue and strain continuous bedside monitor vigilance.
+
+**** *id_11 *unidad_emergency *turno_night *exp_alta *tema_2
+Supporting grieving relatives at the bedside demands compassionate listening, humane communication, and steady emotional presence. Seeing a critically ill patient recover and return home gives profound meaning to nursing care and therapeutic connection. Witnessing patient suffering and family distress weighs heavily, yet delivering dignified care renews our clinical vocation.
+
+**** *id_12 *unidad_ward *turno_day *exp_media *tema_2
+Seeing a critically ill patient recover and return home gives profound meaning to nursing care and therapeutic connection. Witnessing patient suffering and family distress weighs heavily, yet delivering dignified care renews our clinical vocation. Explaining clinical updates clearly to family members eases anxiety, builds trust, and strengthens long-term treatment adherence.
+
+**** *id_13 *unidad_primary *turno_night *exp_alta *tema_2
+Witnessing patient suffering and family distress weighs heavily, yet delivering dignified care renews our clinical vocation. Explaining clinical updates clearly to family members eases anxiety, builds trust, and strengthens long-term treatment adherence. Human connection with patients and respectful family accompaniment remain the core source of purpose on the ward.
+
+**** *id_14 *unidad_icu *turno_day *exp_media *tema_2
+Explaining clinical updates clearly to family members eases anxiety, builds trust, and strengthens long-term treatment adherence. Human connection with patients and respectful family accompaniment remain the core source of purpose on the ward. Supporting grieving relatives at the bedside demands compassionate listening, humane communication, and steady emotional presence.
+
+**** *id_15 *unidad_emergency *turno_night *exp_alta *tema_2
+Human connection with patients and respectful family accompaniment remain the core source of purpose on the ward. Supporting grieving relatives at the bedside demands compassionate listening, humane communication, and steady emotional presence. Seeing a critically ill patient recover and return home gives profound meaning to nursing care and therapeutic connection.
+
+**** *id_16 *unidad_ward *turno_day *exp_media *tema_2
+Supporting grieving relatives at the bedside demands compassionate listening, humane communication, and steady emotional presence. Seeing a critically ill patient recover and return home gives profound meaning to nursing care and therapeutic connection. Witnessing patient suffering and family distress weighs heavily, yet delivering dignified care renews our clinical vocation.
+
+**** *id_17 *unidad_primary *turno_night *exp_alta *tema_2
+Seeing a critically ill patient recover and return home gives profound meaning to nursing care and therapeutic connection. Witnessing patient suffering and family distress weighs heavily, yet delivering dignified care renews our clinical vocation. Explaining clinical updates clearly to family members eases anxiety, builds trust, and strengthens long-term treatment adherence.
+
+**** *id_18 *unidad_icu *turno_day *exp_media *tema_2
+Witnessing patient suffering and family distress weighs heavily, yet delivering dignified care renews our clinical vocation. Explaining clinical updates clearly to family members eases anxiety, builds trust, and strengthens long-term treatment adherence. Human connection with patients and respectful family accompaniment remain the core source of purpose on the ward.
+
+**** *id_19 *unidad_emergency *turno_night *exp_alta *tema_2
+Explaining clinical updates clearly to family members eases anxiety, builds trust, and strengthens long-term treatment adherence. Human connection with patients and respectful family accompaniment remain the core source of purpose on the ward. Supporting grieving relatives at the bedside demands compassionate listening, humane communication, and steady emotional presence.
+
+**** *id_20 *unidad_ward *turno_day *exp_media *tema_2
+Human connection with patients and respectful family accompaniment remain the core source of purpose on the ward. Supporting grieving relatives at the bedside demands compassionate listening, humane communication, and steady emotional presence. Seeing a critically ill patient recover and return home gives profound meaning to nursing care and therapeutic connection.
+
+**** *id_21 *unidad_ward *turno_night *exp_alta *tema_3
+Structured handoff communication between charge nurses, physicians, and ward teams prevents duplicated tasks and protocol gaps. When hospital leadership listens to frontline staff and guarantees essential supplies, team morale improves rapidly. Management often changes clinical protocols without transparent feedback on safety incident reports submitted by nurses.
+
+**** *id_22 *unidad_primary *turno_day *exp_media *tema_3
+When hospital leadership listens to frontline staff and guarantees essential supplies, team morale improves rapidly. Management often changes clinical protocols without transparent feedback on safety incident reports submitted by nurses. Brief daily huddles with supervisors strengthen interdisciplinary collaboration and reduce friction during patient transfers.
+
+**** *id_23 *unidad_icu *turno_night *exp_alta *tema_3
+Management often changes clinical protocols without transparent feedback on safety incident reports submitted by nurses. Brief daily huddles with supervisors strengthen interdisciplinary collaboration and reduce friction during patient transfers. Participative leadership that recognizes technical expertise builds psychological safety and lowers nurse turnover intentions.
+
+**** *id_24 *unidad_emergency *turno_day *exp_media *tema_3
+Brief daily huddles with supervisors strengthen interdisciplinary collaboration and reduce friction during patient transfers. Participative leadership that recognizes technical expertise builds psychological safety and lowers nurse turnover intentions. Structured handoff communication between charge nurses, physicians, and ward teams prevents duplicated tasks and protocol gaps.
+
+**** *id_25 *unidad_ward *turno_night *exp_alta *tema_3
+Participative leadership that recognizes technical expertise builds psychological safety and lowers nurse turnover intentions. Structured handoff communication between charge nurses, physicians, and ward teams prevents duplicated tasks and protocol gaps. When hospital leadership listens to frontline staff and guarantees essential supplies, team morale improves rapidly.
+
+**** *id_26 *unidad_primary *turno_day *exp_media *tema_3
+Structured handoff communication between charge nurses, physicians, and ward teams prevents duplicated tasks and protocol gaps. When hospital leadership listens to frontline staff and guarantees essential supplies, team morale improves rapidly. Management often changes clinical protocols without transparent feedback on safety incident reports submitted by nurses.
+
+**** *id_27 *unidad_icu *turno_night *exp_alta *tema_3
+When hospital leadership listens to frontline staff and guarantees essential supplies, team morale improves rapidly. Management often changes clinical protocols without transparent feedback on safety incident reports submitted by nurses. Brief daily huddles with supervisors strengthen interdisciplinary collaboration and reduce friction during patient transfers.
+
+**** *id_28 *unidad_emergency *turno_day *exp_media *tema_3
+Management often changes clinical protocols without transparent feedback on safety incident reports submitted by nurses. Brief daily huddles with supervisors strengthen interdisciplinary collaboration and reduce friction during patient transfers. Participative leadership that recognizes technical expertise builds psychological safety and lowers nurse turnover intentions.
+
+**** *id_29 *unidad_ward *turno_night *exp_alta *tema_3
+Brief daily huddles with supervisors strengthen interdisciplinary collaboration and reduce friction during patient transfers. Participative leadership that recognizes technical expertise builds psychological safety and lowers nurse turnover intentions. Structured handoff communication between charge nurses, physicians, and ward teams prevents duplicated tasks and protocol gaps.
+
+**** *id_30 *unidad_primary *turno_day *exp_media *tema_3
+Participative leadership that recognizes technical expertise builds psychological safety and lowers nurse turnover intentions. Structured handoff communication between charge nurses, physicians, and ward teams prevents duplicated tasks and protocol gaps. When hospital leadership listens to frontline staff and guarantees essential supplies, team morale improves rapidly.
+
+**** *id_31 *unidad_primary *turno_night *exp_alta *tema_4
+Protecting my mental health outside the hospital relies on consistent sleep hygiene, morning walking, and preventive counseling. After demanding shifts, muting work messages and spending unhurried time with family and friends restores emotional balance. Regular physical exercise, mindful breathing routines, and therapy prevent chronic workplace stress from escalating into burnout.
+
+**** *id_32 *unidad_icu *turno_day *exp_media *tema_4
+After demanding shifts, muting work messages and spending unhurried time with family and friends restores emotional balance. Regular physical exercise, mindful breathing routines, and therapy prevent chronic workplace stress from escalating into burnout. Recovering restful sleep after night rotations is tough, yet guarding personal hobbies and rest sustains resilience.
+
+**** *id_33 *unidad_emergency *turno_night *exp_alta *tema_4
+Regular physical exercise, mindful breathing routines, and therapy prevent chronic workplace stress from escalating into burnout. Recovering restful sleep after night rotations is tough, yet guarding personal hobbies and rest sustains resilience. Seeking psychological support without stigma and keeping firm boundaries between clinic and home preserves long-term wellbeing.
+
+**** *id_34 *unidad_ward *turno_day *exp_media *tema_4
+Recovering restful sleep after night rotations is tough, yet guarding personal hobbies and rest sustains resilience. Seeking psychological support without stigma and keeping firm boundaries between clinic and home preserves long-term wellbeing. Protecting my mental health outside the hospital relies on consistent sleep hygiene, morning walking, and preventive counseling.
+
+**** *id_35 *unidad_primary *turno_night *exp_alta *tema_4
+Seeking psychological support without stigma and keeping firm boundaries between clinic and home preserves long-term wellbeing. Protecting my mental health outside the hospital relies on consistent sleep hygiene, morning walking, and preventive counseling. After demanding shifts, muting work messages and spending unhurried time with family and friends restores emotional balance.
+
+**** *id_36 *unidad_icu *turno_day *exp_media *tema_4
+Protecting my mental health outside the hospital relies on consistent sleep hygiene, morning walking, and preventive counseling. After demanding shifts, muting work messages and spending unhurried time with family and friends restores emotional balance. Regular physical exercise, mindful breathing routines, and therapy prevent chronic workplace stress from escalating into burnout.
+
+**** *id_37 *unidad_emergency *turno_night *exp_alta *tema_4
+After demanding shifts, muting work messages and spending unhurried time with family and friends restores emotional balance. Regular physical exercise, mindful breathing routines, and therapy prevent chronic workplace stress from escalating into burnout. Recovering restful sleep after night rotations is tough, yet guarding personal hobbies and rest sustains resilience.
+
+**** *id_38 *unidad_ward *turno_day *exp_media *tema_4
+Regular physical exercise, mindful breathing routines, and therapy prevent chronic workplace stress from escalating into burnout. Recovering restful sleep after night rotations is tough, yet guarding personal hobbies and rest sustains resilience. Seeking psychological support without stigma and keeping firm boundaries between clinic and home preserves long-term wellbeing.
+
+**** *id_39 *unidad_primary *turno_night *exp_alta *tema_4
+Recovering restful sleep after night rotations is tough, yet guarding personal hobbies and rest sustains resilience. Seeking psychological support without stigma and keeping firm boundaries between clinic and home preserves long-term wellbeing. Protecting my mental health outside the hospital relies on consistent sleep hygiene, morning walking, and preventive counseling.
+
+**** *id_40 *unidad_icu *turno_day *exp_media *tema_4
+Seeking psychological support without stigma and keeping firm boundaries between clinic and home preserves long-term wellbeing. Protecting my mental health outside the hospital relies on consistent sleep hygiene, morning walking, and preventive counseling. After demanding shifts, muting work messages and spending unhurried time with family and friends restores emotional balance.

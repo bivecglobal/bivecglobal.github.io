@@ -1,0 +1,119 @@
+**** *id_01 *unidad_uci *turno_noche *exp_alta *tema_1
+El turno nocturno presenta sobrecarga asistencial porque la dotación de enfermería está por debajo del estándar seguro. Cubrimos guardias dobles con frecuencia, falta personal técnico y la fatiga física afecta la vigilancia de los monitores. La jornada extendida sin descansos reales dispara el agotamiento, el dolor lumbar y el desgaste acumulado al cerrar el turno.
+
+**** *id_02 *unidad_urgencias *turno_noche *exp_media *tema_1
+Cubrimos guardias dobles con frecuencia, falta personal técnico y la fatiga física afecta la vigilancia de los monitores. La jornada extendida sin descansos reales dispara el agotamiento, el dolor lumbar y el desgaste acumulado al cerrar el turno. Con pocos profesionales en plantilla acumulamos medicación, historia clínica electrónica y nuevos ingresos críticos a la vez.
+
+**** *id_03 *unidad_hospitalizacion *turno_noche *exp_alta *tema_1
+La jornada extendida sin descansos reales dispara el agotamiento, el dolor lumbar y el desgaste acumulado al cerrar el turno. Con pocos profesionales en plantilla acumulamos medicación, historia clínica electrónica y nuevos ingresos críticos a la vez. La carga burocrática y la falta de suplencias en vacaciones generan cansancio crónico y riesgo de error en la guardia.
+
+**** *id_04 *unidad_primaria *turno_noche *exp_media *tema_1
+Con pocos profesionales en plantilla acumulamos medicación, historia clínica electrónica y nuevos ingresos críticos a la vez. La carga burocrática y la falta de suplencias en vacaciones generan cansancio crónico y riesgo de error en la guardia. El turno nocturno presenta sobrecarga asistencial porque la dotación de enfermería está por debajo del estándar seguro.
+
+**** *id_05 *unidad_uci *turno_noche *exp_alta *tema_1
+La carga burocrática y la falta de suplencias en vacaciones generan cansancio crónico y riesgo de error en la guardia. El turno nocturno presenta sobrecarga asistencial porque la dotación de enfermería está por debajo del estándar seguro. Cubrimos guardias dobles con frecuencia, falta personal técnico y la fatiga física afecta la vigilancia de los monitores.
+
+**** *id_06 *unidad_urgencias *turno_noche *exp_media *tema_1
+El turno nocturno presenta sobrecarga asistencial porque la dotación de enfermería está por debajo del estándar seguro. Cubrimos guardias dobles con frecuencia, falta personal técnico y la fatiga física afecta la vigilancia de los monitores. La jornada extendida sin descansos reales dispara el agotamiento, el dolor lumbar y el desgaste acumulado al cerrar el turno.
+
+**** *id_07 *unidad_hospitalizacion *turno_noche *exp_alta *tema_1
+Cubrimos guardias dobles con frecuencia, falta personal técnico y la fatiga física afecta la vigilancia de los monitores. La jornada extendida sin descansos reales dispara el agotamiento, el dolor lumbar y el desgaste acumulado al cerrar el turno. Con pocos profesionales en plantilla acumulamos medicación, historia clínica electrónica y nuevos ingresos críticos a la vez.
+
+**** *id_08 *unidad_primaria *turno_dia *exp_media *tema_1
+La jornada extendida sin descansos reales dispara el agotamiento, el dolor lumbar y el desgaste acumulado al cerrar el turno. Con pocos profesionales en plantilla acumulamos medicación, historia clínica electrónica y nuevos ingresos críticos a la vez. La carga burocrática y la falta de suplencias en vacaciones generan cansancio crónico y riesgo de error en la guardia.
+
+**** *id_09 *unidad_uci *turno_noche *exp_alta *tema_1
+Con pocos profesionales en plantilla acumulamos medicación, historia clínica electrónica y nuevos ingresos críticos a la vez. La carga burocrática y la falta de suplencias en vacaciones generan cansancio crónico y riesgo de error en la guardia. El turno nocturno presenta sobrecarga asistencial porque la dotación de enfermería está por debajo del estándar seguro.
+
+**** *id_10 *unidad_urgencias *turno_dia *exp_media *tema_1
+La carga burocrática y la falta de suplencias en vacaciones generan cansancio crónico y riesgo de error en la guardia. El turno nocturno presenta sobrecarga asistencial porque la dotación de enfermería está por debajo del estándar seguro. Cubrimos guardias dobles con frecuencia, falta personal técnico y la fatiga física afecta la vigilancia de los monitores.
+
+**** *id_11 *unidad_urgencias *turno_noche *exp_alta *tema_2
+Acompañar a la familia durante el duelo hospitalario requiere escucha empática, trato humanizado y contención emocional. Cuando un paciente recibe el alta tras semanas graves, sentimos el verdadero sentido del cuidado clínico y del vínculo humano. El sufrimiento del paciente crítico y la angustia familiar marcan la jornada, pero cuidar con dignidad da propósito profesional.
+
+**** *id_12 *unidad_hospitalizacion *turno_dia *exp_media *tema_2
+Cuando un paciente recibe el alta tras semanas graves, sentimos el verdadero sentido del cuidado clínico y del vínculo humano. El sufrimiento del paciente crítico y la angustia familiar marcan la jornada, pero cuidar con dignidad da propósito profesional. Explicar el diagnóstico con claridad a los familiares reduce el temor, genera confianza y mejora la adherencia terapéutica.
+
+**** *id_13 *unidad_primaria *turno_noche *exp_alta *tema_2
+El sufrimiento del paciente crítico y la angustia familiar marcan la jornada, pero cuidar con dignidad da propósito profesional. Explicar el diagnóstico con claridad a los familiares reduce el temor, genera confianza y mejora la adherencia terapéutica. El vínculo cercano con el paciente y la acogida a la familia sostienen la vocación de enfermería en el servicio.
+
+**** *id_14 *unidad_uci *turno_dia *exp_media *tema_2
+Explicar el diagnóstico con claridad a los familiares reduce el temor, genera confianza y mejora la adherencia terapéutica. El vínculo cercano con el paciente y la acogida a la familia sostienen la vocación de enfermería en el servicio. Acompañar a la familia durante el duelo hospitalario requiere escucha empática, trato humanizado y contención emocional.
+
+**** *id_15 *unidad_urgencias *turno_noche *exp_alta *tema_2
+El vínculo cercano con el paciente y la acogida a la familia sostienen la vocación de enfermería en el servicio. Acompañar a la familia durante el duelo hospitalario requiere escucha empática, trato humanizado y contención emocional. Cuando un paciente recibe el alta tras semanas graves, sentimos el verdadero sentido del cuidado clínico y del vínculo humano.
+
+**** *id_16 *unidad_hospitalizacion *turno_dia *exp_media *tema_2
+Acompañar a la familia durante el duelo hospitalario requiere escucha empática, trato humanizado y contención emocional. Cuando un paciente recibe el alta tras semanas graves, sentimos el verdadero sentido del cuidado clínico y del vínculo humano. El sufrimiento del paciente crítico y la angustia familiar marcan la jornada, pero cuidar con dignidad da propósito profesional.
+
+**** *id_17 *unidad_primaria *turno_noche *exp_alta *tema_2
+Cuando un paciente recibe el alta tras semanas graves, sentimos el verdadero sentido del cuidado clínico y del vínculo humano. El sufrimiento del paciente crítico y la angustia familiar marcan la jornada, pero cuidar con dignidad da propósito profesional. Explicar el diagnóstico con claridad a los familiares reduce el temor, genera confianza y mejora la adherencia terapéutica.
+
+**** *id_18 *unidad_uci *turno_dia *exp_media *tema_2
+El sufrimiento del paciente crítico y la angustia familiar marcan la jornada, pero cuidar con dignidad da propósito profesional. Explicar el diagnóstico con claridad a los familiares reduce el temor, genera confianza y mejora la adherencia terapéutica. El vínculo cercano con el paciente y la acogida a la familia sostienen la vocación de enfermería en el servicio.
+
+**** *id_19 *unidad_urgencias *turno_noche *exp_alta *tema_2
+Explicar el diagnóstico con claridad a los familiares reduce el temor, genera confianza y mejora la adherencia terapéutica. El vínculo cercano con el paciente y la acogida a la familia sostienen la vocación de enfermería en el servicio. Acompañar a la familia durante el duelo hospitalario requiere escucha empática, trato humanizado y contención emocional.
+
+**** *id_20 *unidad_hospitalizacion *turno_dia *exp_media *tema_2
+El vínculo cercano con el paciente y la acogida a la familia sostienen la vocación de enfermería en el servicio. Acompañar a la familia durante el duelo hospitalario requiere escucha empática, trato humanizado y contención emocional. Cuando un paciente recibe el alta tras semanas graves, sentimos el verdadero sentido del cuidado clínico y del vínculo humano.
+
+**** *id_21 *unidad_hospitalizacion *turno_noche *exp_alta *tema_3
+La comunicación estructurada entre supervisión, medicina y enfermería en el relevo evita duplicidades y errores de protocolo. Cuando la jefatura escucha al equipo multidisciplinario y asegura insumos básicos, el clima laboral mejora de inmediato. Falta transparencia de la dirección hospitalaria al actualizar protocolos clínicos y responder a reportes de seguridad.
+
+**** *id_22 *unidad_primaria *turno_dia *exp_media *tema_3
+Cuando la jefatura escucha al equipo multidisciplinario y asegura insumos básicos, el clima laboral mejora de inmediato. Falta transparencia de la dirección hospitalaria al actualizar protocolos clínicos y responder a reportes de seguridad. Las reuniones cortas de coordinación con la supervisión fortalecen la colaboración y reducen roces entre servicios.
+
+**** *id_23 *unidad_uci *turno_noche *exp_alta *tema_3
+Falta transparencia de la dirección hospitalaria al actualizar protocolos clínicos y responder a reportes de seguridad. Las reuniones cortas de coordinación con la supervisión fortalecen la colaboración y reducen roces entre servicios. Un liderazgo participativo que reconoce el esfuerzo técnico fomenta seguridad psicológica y reduce la rotación laboral.
+
+**** *id_24 *unidad_urgencias *turno_dia *exp_media *tema_3
+Las reuniones cortas de coordinación con la supervisión fortalecen la colaboración y reducen roces entre servicios. Un liderazgo participativo que reconoce el esfuerzo técnico fomenta seguridad psicológica y reduce la rotación laboral. La comunicación estructurada entre supervisión, medicina y enfermería en el relevo evita duplicidades y errores de protocolo.
+
+**** *id_25 *unidad_hospitalizacion *turno_noche *exp_alta *tema_3
+Un liderazgo participativo que reconoce el esfuerzo técnico fomenta seguridad psicológica y reduce la rotación laboral. La comunicación estructurada entre supervisión, medicina y enfermería en el relevo evita duplicidades y errores de protocolo. Cuando la jefatura escucha al equipo multidisciplinario y asegura insumos básicos, el clima laboral mejora de inmediato.
+
+**** *id_26 *unidad_primaria *turno_dia *exp_media *tema_3
+La comunicación estructurada entre supervisión, medicina y enfermería en el relevo evita duplicidades y errores de protocolo. Cuando la jefatura escucha al equipo multidisciplinario y asegura insumos básicos, el clima laboral mejora de inmediato. Falta transparencia de la dirección hospitalaria al actualizar protocolos clínicos y responder a reportes de seguridad.
+
+**** *id_27 *unidad_uci *turno_noche *exp_alta *tema_3
+Cuando la jefatura escucha al equipo multidisciplinario y asegura insumos básicos, el clima laboral mejora de inmediato. Falta transparencia de la dirección hospitalaria al actualizar protocolos clínicos y responder a reportes de seguridad. Las reuniones cortas de coordinación con la supervisión fortalecen la colaboración y reducen roces entre servicios.
+
+**** *id_28 *unidad_urgencias *turno_dia *exp_media *tema_3
+Falta transparencia de la dirección hospitalaria al actualizar protocolos clínicos y responder a reportes de seguridad. Las reuniones cortas de coordinación con la supervisión fortalecen la colaboración y reducen roces entre servicios. Un liderazgo participativo que reconoce el esfuerzo técnico fomenta seguridad psicológica y reduce la rotación laboral.
+
+**** *id_29 *unidad_hospitalizacion *turno_noche *exp_alta *tema_3
+Las reuniones cortas de coordinación con la supervisión fortalecen la colaboración y reducen roces entre servicios. Un liderazgo participativo que reconoce el esfuerzo técnico fomenta seguridad psicológica y reduce la rotación laboral. La comunicación estructurada entre supervisión, medicina y enfermería en el relevo evita duplicidades y errores de protocolo.
+
+**** *id_30 *unidad_primaria *turno_dia *exp_media *tema_3
+Un liderazgo participativo que reconoce el esfuerzo técnico fomenta seguridad psicológica y reduce la rotación laboral. La comunicación estructurada entre supervisión, medicina y enfermería en el relevo evita duplicidades y errores de protocolo. Cuando la jefatura escucha al equipo multidisciplinario y asegura insumos básicos, el clima laboral mejora de inmediato.
+
+**** *id_31 *unidad_primaria *turno_noche *exp_alta *tema_4
+Para cuidar mi salud mental fuera del hospital priorizo higiene del sueño, ejercicio aeróbico y psicoterapia preventiva. Tras guardias exigentes, desconectar el teléfono laboral y compartir tiempo con familia y amistades facilita la recuperación. Mantener actividad física regular, pausas de respiración y apoyo psicológico evita que el estrés evolucione hacia burnout.
+
+**** *id_32 *unidad_uci *turno_dia *exp_media *tema_4
+Tras guardias exigentes, desconectar el teléfono laboral y compartir tiempo con familia y amistades facilita la recuperación. Mantener actividad física regular, pausas de respiración y apoyo psicológico evita que el estrés evolucione hacia burnout. Descansar bien tras el turno de noche cuesta mucho, pero proteger momentos de ocio y descanso preserva mi equilibrio.
+
+**** *id_33 *unidad_urgencias *turno_noche *exp_alta *tema_4
+Mantener actividad física regular, pausas de respiración y apoyo psicológico evita que el estrés evolucione hacia burnout. Descansar bien tras el turno de noche cuesta mucho, pero proteger momentos de ocio y descanso preserva mi equilibrio. Pedir apoyo psicológico sin estigma y marcar límites claros entre hospital y hogar protege mi bienestar a largo plazo.
+
+**** *id_34 *unidad_hospitalizacion *turno_dia *exp_media *tema_4
+Descansar bien tras el turno de noche cuesta mucho, pero proteger momentos de ocio y descanso preserva mi equilibrio. Pedir apoyo psicológico sin estigma y marcar límites claros entre hospital y hogar protege mi bienestar a largo plazo. Para cuidar mi salud mental fuera del hospital priorizo higiene del sueño, ejercicio aeróbico y psicoterapia preventiva.
+
+**** *id_35 *unidad_primaria *turno_noche *exp_alta *tema_4
+Pedir apoyo psicológico sin estigma y marcar límites claros entre hospital y hogar protege mi bienestar a largo plazo. Para cuidar mi salud mental fuera del hospital priorizo higiene del sueño, ejercicio aeróbico y psicoterapia preventiva. Tras guardias exigentes, desconectar el teléfono laboral y compartir tiempo con familia y amistades facilita la recuperación.
+
+**** *id_36 *unidad_uci *turno_dia *exp_media *tema_4
+Para cuidar mi salud mental fuera del hospital priorizo higiene del sueño, ejercicio aeróbico y psicoterapia preventiva. Tras guardias exigentes, desconectar el teléfono laboral y compartir tiempo con familia y amistades facilita la recuperación. Mantener actividad física regular, pausas de respiración y apoyo psicológico evita que el estrés evolucione hacia burnout.
+
+**** *id_37 *unidad_urgencias *turno_noche *exp_alta *tema_4
+Tras guardias exigentes, desconectar el teléfono laboral y compartir tiempo con familia y amistades facilita la recuperación. Mantener actividad física regular, pausas de respiración y apoyo psicológico evita que el estrés evolucione hacia burnout. Descansar bien tras el turno de noche cuesta mucho, pero proteger momentos de ocio y descanso preserva mi equilibrio.
+
+**** *id_38 *unidad_hospitalizacion *turno_dia *exp_media *tema_4
+Mantener actividad física regular, pausas de respiración y apoyo psicológico evita que el estrés evolucione hacia burnout. Descansar bien tras el turno de noche cuesta mucho, pero proteger momentos de ocio y descanso preserva mi equilibrio. Pedir apoyo psicológico sin estigma y marcar límites claros entre hospital y hogar protege mi bienestar a largo plazo.
+
+**** *id_39 *unidad_primaria *turno_noche *exp_alta *tema_4
+Descansar bien tras el turno de noche cuesta mucho, pero proteger momentos de ocio y descanso preserva mi equilibrio. Pedir apoyo psicológico sin estigma y marcar límites claros entre hospital y hogar protege mi bienestar a largo plazo. Para cuidar mi salud mental fuera del hospital priorizo higiene del sueño, ejercicio aeróbico y psicoterapia preventiva.
+
+**** *id_40 *unidad_uci *turno_dia *exp_media *tema_4
+Pedir apoyo psicológico sin estigma y marcar límites claros entre hospital y hogar protege mi bienestar a largo plazo. Para cuidar mi salud mental fuera del hospital priorizo higiene del sueño, ejercicio aeróbico y psicoterapia preventiva. Tras guardias exigentes, desconectar el teléfono laboral y compartir tiempo con familia y amistades facilita la recuperación.

@@ -1,0 +1,862 @@
+{
+  "version": "21.0.0",
+  "updated": "2026-12-27",
+  "datasets": [
+    {
+      "id": "clinical_trial",
+      "file": "/datasets/01a_clinical_trial_cc0.csv",
+      "n": 200,
+      "license": "CC0 1.0",
+      "modules": [
+        "table1",
+        "bioplot",
+        "km"
+      ],
+      "defaults": {
+        "table1": {
+          "group": "trt",
+          "vars": [
+            "age",
+            "marker",
+            "stage",
+            "grade",
+            "response",
+            "death"
+          ]
+        },
+        "bioplot": {
+          "group": "trt",
+          "value": "marker",
+          "facet": "stage"
+        },
+        "km": {
+          "time": "ttdeath",
+          "event": "death",
+          "group": "trt"
+        }
+      },
+      "citation": "BIVEC Open Lab (2026). Simulated Oncology RCT Clinical Trial Dataset (N=200, calibrated to gtsummary::trial schema). CC0 1.0.",
+      "parityNote": "Includes realistic right-skewed biomarker (marker) and ~5% missing values to test automatic Shapiro-Wilk routing & SMD.",
+      "i18n": {
+        "es": {
+          "name": "Ensayo Clínico Aleatorizado (N=200)",
+          "domain": "Medicina · Tabla 1",
+          "desc": "Fármaco A vs B con biomarcador asimétrico, estadios T1–T4, respuesta y datos perdidos reales."
+        },
+        "pt": {
+          "name": "Ensaio Clínico Randomizado (N=200)",
+          "domain": "Medicina · Tabela 1",
+          "desc": "Fármaco A vs B com biomarcador assimétrico, estágios T1–T4, resposta e dados ausentes reais."
+        },
+        "en": {
+          "name": "Randomized Clinical Trial (N=200)",
+          "domain": "Medicine · Table 1",
+          "desc": "Drug A vs B with skewed biomarker, T1–T4 stages, treatment response, and realistic missing values."
+        },
+        "fr": {
+          "name": "Essai Clinique Randomisé (N=200)",
+          "domain": "Médecine · Tableau 1",
+          "desc": "Traitement A vs B avec biomarqueur asymétrique, stades T1–T4, réponse et valeurs manquantes."
+        },
+        "de": {
+          "name": "Randomisierte Klinische Studie (N=200)",
+          "domain": "Medizin · Tabelle 1",
+          "desc": "Wirkstoff A vs. B mit schiefem Biomarker, Stadien T1–T4, Ansprechen und realistischen Missings."
+        }
+      }
+    },
+    {
+      "id": "nhanes_phq9",
+      "file": "/datasets/01b_nhanes_phq9_cc0.csv",
+      "n": 300,
+      "license": "CC0 1.0",
+      "modules": [
+        "table1",
+        "bioplot",
+        "roc"
+      ],
+      "defaults": {
+        "table1": {
+          "group": "sex",
+          "vars": [
+            "age",
+            "sleep_hours",
+            "bmi",
+            "phq9_total",
+            "gad7_total",
+            "clinical_case"
+          ]
+        },
+        "bioplot": {
+          "group": "sex",
+          "value": "phq9_total"
+        },
+        "roc": {
+          "outcome": "clinical_case",
+          "markers": [
+            "phq9_total",
+            "phq8_total",
+            "phq2_total"
+          ]
+        }
+      },
+      "citation": "BIVEC Open Lab (2026). Calibrated PHQ-9/PHQ-8/PHQ-2 & GAD-7 Clinical Screening Cohort (N=300, Kroenke et al. 2001 schema). CC0 1.0.",
+      "parityNote": "Compares full PHQ-9 vs brief PHQ-8 and PHQ-2 screening accuracy via paired DeLong test.",
+      "i18n": {
+        "es": {
+          "name": "Tamizaje Salud Mental PHQ-9 / GAD-7 (N=300)",
+          "domain": "Psicología Clínica · ROC",
+          "desc": "Compara PHQ-9, PHQ-8 y PHQ-2 para detectar depresión clínica + horas de sueño y ansiedad."
+        },
+        "pt": {
+          "name": "Rastreamento Saúde Mental PHQ-9 / GAD-7 (N=300)",
+          "domain": "Psicologia Clínica · ROC",
+          "desc": "Compara PHQ-9, PHQ-8 e PHQ-2 na detecção de depressão clínica + sono e ansiedade."
+        },
+        "en": {
+          "name": "Mental Health Screening PHQ-9 / GAD-7 (N=300)",
+          "domain": "Clinical Psychology · ROC",
+          "desc": "Compare PHQ-9, PHQ-8, and PHQ-2 diagnostic accuracy via paired DeLong test + sleep & anxiety."
+        },
+        "fr": {
+          "name": "Dépistage Santé Mentale PHQ-9 / GAD-7 (N=300)",
+          "domain": "Psychologie Clinique · ROC",
+          "desc": "Compare PHQ-9, PHQ-8 et PHQ-2 par test de DeLong apparié + sommeil et anxiété."
+        },
+        "de": {
+          "name": "Mental-Health-Screening PHQ-9 / GAD-7 (N=300)",
+          "domain": "Klinische Psychologie · ROC",
+          "desc": "Vergleicht PHQ-9, PHQ-8 und PHQ-2 mittels gepaartem DeLong-Test + Schlaf & Angst."
+        }
+      }
+    },
+    {
+      "id": "ncctg_lung",
+      "file": "/datasets/02_ncctg_lung_lgpl.csv",
+      "n": 228,
+      "license": "LGPL (>= 2)",
+      "modules": [
+        "km",
+        "table1",
+        "bioplot"
+      ],
+      "defaults": {
+        "km": {
+          "time": "time",
+          "event": "event",
+          "group": "sex_group"
+        },
+        "table1": {
+          "group": "sex_group",
+          "vars": [
+            "age",
+            "time",
+            "event",
+            "ph_ecog",
+            "ph_karno",
+            "wt_loss"
+          ]
+        },
+        "bioplot": {
+          "group": "sex_group",
+          "value": "time"
+        }
+      },
+      "citation": "Loprinzi, C. L., et al. (1994). Prospective evaluation of prognostic variables from patient-completed questionnaires. Journal of Clinical Oncology, 12(3), 601–607. (R survival::lung, LGPL).",
+      "parityNote": "R survival::survfit parity -> Overall median 310 d; Male 270 d vs Female 426 d; Log-Rank χ² = 10.327, p = 0.00131.",
+      "i18n": {
+        "es": {
+          "name": "Supervivencia NCCTG Cáncer de Pulmón (N=228)",
+          "domain": "Oncología · Kaplan-Meier",
+          "desc": "Dataset clásico mundial de R survival (Loprinzi 1994): mediana 270 vs 426 días, Log-Rank p = 0,00131."
+        },
+        "pt": {
+          "name": "Sobrevida NCCTG Câncer de Pulmão (N=228)",
+          "domain": "Oncologia · Kaplan-Meier",
+          "desc": "Base clássica mundial do R survival (Loprinzi 1994): mediana 270 vs 426 dias, Log-Rank p = 0,00131."
+        },
+        "en": {
+          "name": "NCCTG Lung Cancer Survival (N=228)",
+          "domain": "Oncology · Kaplan-Meier",
+          "desc": "Classic R survival benchmark (Loprinzi 1994): median 270 vs 426 days, Log-Rank p = 0.00131."
+        },
+        "fr": {
+          "name": "Survie NCCTG Cancer du Poumon (N=228)",
+          "domain": "Oncologie · Kaplan-Meier",
+          "desc": "Jeu de référence R survival (Loprinzi 1994) : médiane 270 vs 426 jours, Log-Rank p = 0,00131."
+        },
+        "de": {
+          "name": "NCCTG Lungenkrebs-Überleben (N=228)",
+          "domain": "Onkologie · Kaplan-Meier",
+          "desc": "Klassischer R-survival-Benchmark (Loprinzi 1994): Median 270 vs. 426 Tage, Log-Rank p = 0,00131."
+        }
+      }
+    },
+    {
+      "id": "uci_heart",
+      "file": "/datasets/03a_uci_heart_ccby.csv",
+      "n": 303,
+      "license": "CC BY 4.0",
+      "modules": [
+        "roc",
+        "table1",
+        "bioplot"
+      ],
+      "defaults": {
+        "roc": {
+          "outcome": "target",
+          "markers": [
+            "thalach",
+            "oldpeak",
+            "age"
+          ]
+        },
+        "table1": {
+          "group": "sex_label",
+          "vars": [
+            "age",
+            "trestbps",
+            "chol",
+            "thalach",
+            "oldpeak",
+            "target"
+          ]
+        },
+        "bioplot": {
+          "group": "sex_label",
+          "value": "chol"
+        }
+      },
+      "citation": "Janosi, A., Steinbrunn, W., Pfisterer, M., & Detrano, R. (1989). Heart Disease (Cleveland). UCI Machine Learning Repository. CC BY 4.0.",
+      "parityNote": "Compares multi-marker ROC curves (max heart rate, ST depression oldpeak, age) with paired DeLong test.",
+      "i18n": {
+        "es": {
+          "name": "Cardiología Cleveland Heart Disease (N=303)",
+          "domain": "Cardiología · ROC / DeLong",
+          "desc": "Dataset real UCI (CC BY 4.0) para comparar 3 marcadores cardíacos con Test de DeLong emparejado."
+        },
+        "pt": {
+          "name": "Cardiologia Cleveland Heart Disease (N=303)",
+          "domain": "Cardiologia · ROC / DeLong",
+          "desc": "Base real UCI (CC BY 4.0) para comparar 3 marcadores cardíacos via Teste de DeLong pareado."
+        },
+        "en": {
+          "name": "Cleveland Heart Disease (N=303)",
+          "domain": "Cardiology · ROC / DeLong",
+          "desc": "Real UCI clinical dataset (CC BY 4.0) comparing 3 cardiac predictors with paired DeLong test."
+        },
+        "fr": {
+          "name": "Cardiologie Cleveland Heart Disease (N=303)",
+          "domain": "Cardiologie · ROC / DeLong",
+          "desc": "Jeu clinique UCI (CC BY 4.0) comparant 3 marqueurs cardiaques par test de DeLong apparié."
+        },
+        "de": {
+          "name": "Kardiologie Cleveland Heart Disease (N=303)",
+          "domain": "Kardiologie · ROC / DeLong",
+          "desc": "Realer UCI-Datensatz (CC BY 4.0) zum Vergleich von 3 Herzmarkern mittels DeLong-Test."
+        }
+      }
+    },
+    {
+      "id": "bland_altman_pefr",
+      "file": "/datasets/04a_bland_altman_pefr_pd.csv",
+      "n": 17,
+      "license": "Public Domain",
+      "modules": [
+        "bland_altman"
+      ],
+      "defaults": {
+        "bland_altman": {
+          "methodA": "wright_1",
+          "methodB": "mini_wright_1"
+        }
+      },
+      "citation": "Bland, J. M., & Altman, D. G. (1986). Statistical methods for assessing agreement between two methods of clinical measurement. The Lancet, 327(8476), 307–310.",
+      "parityNote": "Exact Lancet Table I benchmark: r = 0.943, Bias = -2.12 L/min (95% CI -22.05 to +17.81), SD = 38.77, LoA = -78.10 to +73.86 L/min.",
+      "i18n": {
+        "es": {
+          "name": "Bland & Altman (1986, The Lancet) PEFR (N=17)",
+          "domain": "Clínica · Concordancia",
+          "desc": "Los 17 pares originales de The Lancet (Wright vs Mini-Wright): r = 0,94 pero límites ±75 L/min."
+        },
+        "pt": {
+          "name": "Bland & Altman (1986, The Lancet) PEFR (N=17)",
+          "domain": "Clínica · Concordância",
+          "desc": "Os 17 pares originais da The Lancet (Wright vs Mini-Wright): r = 0,94 mas limites ±75 L/min."
+        },
+        "en": {
+          "name": "Bland & Altman (1986, The Lancet) PEFR (N=17)",
+          "domain": "Clinical · Agreement",
+          "desc": "Original 17 Lancet pairs (Wright vs Mini-Wright): proves r = 0.94 hides ±75 L/min clinical error."
+        },
+        "fr": {
+          "name": "Bland & Altman (1986, The Lancet) PEFR (N=17)",
+          "domain": "Clinique · Concordance",
+          "desc": "Les 17 paires originales du Lancet (Wright vs Mini-Wright) : r = 0,94 mais limites ±75 L/min."
+        },
+        "de": {
+          "name": "Bland & Altman (1986, The Lancet) PEFR (N=17)",
+          "domain": "Klinik · Übereinstimmung",
+          "desc": "Originaldaten aus The Lancet (N=17): zeigt, dass r = 0,94 klinische Fehler von ±75 L/min verbirgt."
+        }
+      }
+    },
+    {
+      "id": "psych_retest",
+      "file": "/datasets/04b_psych_retest_cc0.csv",
+      "n": 60,
+      "license": "CC0 1.0",
+      "modules": [
+        "bland_altman"
+      ],
+      "defaults": {
+        "bland_altman": {
+          "methodA": "rater_a",
+          "methodB": "rater_b"
+        }
+      },
+      "citation": "BIVEC Open Lab (2026). Psychometric Inter-Rater & 2-Week Test-Retest Agreement Benchmark (N=60). CC0 1.0.",
+      "parityNote": "Demonstrates Bland-Altman agreement and proportional bias for psychological scales.",
+      "i18n": {
+        "es": {
+          "name": "Concordancia Test-Retest / Evaluadores (N=60)",
+          "domain": "Psicometría · Bland-Altman",
+          "desc": "Evaluador A vs Evaluador B y seguimiento a 2 semanas para validar fiabilidad clínica."
+        },
+        "pt": {
+          "name": "Concordância Teste-Reteste / Avaliadores (N=60)",
+          "domain": "Psicometria · Bland-Altman",
+          "desc": "Avaliador A vs Avaliador B e reteste em 2 semanas para validar confiabilidade clínica."
+        },
+        "en": {
+          "name": "Psychometric Inter-Rater & Test-Retest (N=60)",
+          "domain": "Psychometrics · Agreement",
+          "desc": "Rater A vs Rater B and 2-week retest agreement for clinical and behavioral instruments."
+        },
+        "fr": {
+          "name": "Concordance Test-Retest / Évaluateurs (N=60)",
+          "domain": "Psychométrie · Bland-Altman",
+          "desc": "Évaluateur A vs Évaluateur B et suivi à 2 semaines pour la fidélité clinique."
+        },
+        "de": {
+          "name": "Test-Retest & Inter-Rater-Übereinstimmung (N=60)",
+          "domain": "Psychometrie · Bland-Altman",
+          "desc": "Bewerter A vs. B und 2-Wochen-Retest für psychometrische Skalen."
+        }
+      }
+    },
+    {
+      "id": "palmer_penguins",
+      "file": "/datasets/05a_palmer_penguins_cc0.csv",
+      "n": 344,
+      "license": "CC0 1.0",
+      "modules": [
+        "bioplot",
+        "table1"
+      ],
+      "defaults": {
+        "bioplot": {
+          "group": "species",
+          "value": "body_mass_g",
+          "replicate": "year"
+        },
+        "table1": {
+          "group": "species",
+          "vars": [
+            "bill_length_mm",
+            "bill_depth_mm",
+            "flipper_length_mm",
+            "body_mass_g",
+            "sex"
+          ]
+        }
+      },
+      "citation": "Horst, A. M., Hill, A. P., & Gorman, K. B. (2020). palmerpenguins: Palmer Archipelago (Antarctica) penguin data. R Journal, 14(1). CC0 1.0.",
+      "parityNote": "3 species × 3 annual cohorts (2007–2009): ideal CC0 dataset for SuperPlots, Violin+Box, and Tukey/Dunn brackets.",
+      "i18n": {
+        "es": {
+          "name": "Palmer Penguins — SuperPlots y Violín (N=344)",
+          "domain": "Ciencia Abierta · BioPlot",
+          "desc": "3 especies × 3 cohortes anuales (CC0): ideal para probar SuperPlots, violines y corchetes ***."
+        },
+        "pt": {
+          "name": "Palmer Penguins — SuperPlots e Violino (N=344)",
+          "domain": "Ciência Aberta · BioPlot",
+          "desc": "3 espécies × 3 coortes anuais (CC0): ideal para testar SuperPlots, violinos e colchetes ***."
+        },
+        "en": {
+          "name": "Palmer Penguins — SuperPlots & Violin (N=344)",
+          "domain": "Open Science · BioPlot",
+          "desc": "3 species × 3 annual cohorts (CC0): benchmark for SuperPlots, violins, and Tukey/Dunn brackets."
+        },
+        "fr": {
+          "name": "Palmer Penguins — SuperPlots & Violon (N=344)",
+          "domain": "Science Ouverte · BioPlot",
+          "desc": "3 espèces × 3 cohortes annuelles (CC0) : idéal pour SuperPlots, violons et crochets ***."
+        },
+        "de": {
+          "name": "Palmer Penguins — SuperPlots & Violin (N=344)",
+          "domain": "Open Science · BioPlot",
+          "desc": "3 Arten × 3 Jahreskohorten (CC0): Ideal für SuperPlots, Violinen und Signifikanzklammern."
+        }
+      }
+    },
+    {
+      "id": "intervention_3arms",
+      "file": "/datasets/05b_intervention_3arms_cc0.csv",
+      "n": 90,
+      "license": "CC0 1.0",
+      "modules": [
+        "bioplot",
+        "table1"
+      ],
+      "defaults": {
+        "bioplot": {
+          "group": "arm",
+          "value": "post_score",
+          "replicate": "clinic"
+        },
+        "table1": {
+          "group": "arm",
+          "vars": [
+            "pre_score",
+            "post_score",
+            "change_score",
+            "clinic"
+          ]
+        }
+      },
+      "citation": "BIVEC Open Lab (2026). 3-Arm Psychological Intervention Pre-Post Dataset across 3 Clinics (N=90). CC0 1.0.",
+      "parityNote": "Demonstrates Control vs CBT vs Mindfulness across 3 replicate clinics in BioPlot SuperPlots.",
+      "i18n": {
+        "es": {
+          "name": "Intervención 3 Brazos: Control vs TCC vs Mindfulness (N=90)",
+          "domain": "Psicología / Educación · BioPlot",
+          "desc": "Comparación en 3 clínicas réplica con puntajes pre, post y cambio."
+        },
+        "pt": {
+          "name": "Intervenção 3 Braços: Controle vs TCC vs Mindfulness (N=90)",
+          "domain": "Psicologia / Educação · BioPlot",
+          "desc": "Comparação em 3 clínicas réplica com escores pré, pós e delta."
+        },
+        "en": {
+          "name": "3-Arm Intervention: Control vs CBT vs Mindfulness (N=90)",
+          "domain": "Psychology / Education · BioPlot",
+          "desc": "Multi-site 3-clinic replicate SuperPlot with pre, post, and change scores."
+        },
+        "fr": {
+          "name": "Intervention 3 Bras : Contrôle vs TCC vs Pleine Conscience (N=90)",
+          "domain": "Psychologie / Éducation · BioPlot",
+          "desc": "Comparaison sur 3 cliniques réplicats avec scores pré, post et évolution."
+        },
+        "de": {
+          "name": "3-Arm-Intervention: Kontrolle vs. KVT vs. Achtsamkeit (N=90)",
+          "domain": "Psychologie / Bildung · BioPlot",
+          "desc": "Multizentrischer 3-Kliniken-SuperPlot mit Prä-, Post- und Differenzwerten."
+        }
+      }
+    },
+    {
+      "id": "nursing_corpus",
+      "fileByLang": {
+        "pt": "/datasets/06_nursing_corpus_pt.txt",
+        "es": "/datasets/06_nursing_corpus_es.txt",
+        "en": "/datasets/06_nursing_corpus_en.txt",
+        "fr": "/datasets/06_nursing_corpus_fr.txt"
+      },
+      "file": "/datasets/06_nursing_corpus_es.txt",
+      "n": 40,
+      "license": "CC0 1.0",
+      "modules": [
+        "iramuteq"
+      ],
+      "defaults": {
+        "iramuteq": {
+          "k": 4,
+          "mode": "double"
+        }
+      },
+      "citation": "BIVEC Open Lab (2026). Multilingual Nursing & Healthcare Qualitative Corpus (40 interviews × 4 languages, 0-PII). CC0 1.0.",
+      "parityNote": "Structured into 4 clear lexical worlds (Workload, Patient Grief, Leadership, Self-care) yielding ≥80% Reinert CHD retention.",
+      "i18n": {
+        "es": {
+          "name": "Entrevistas de Enfermería y Salud Mental (40 relatos)",
+          "domain": "Cualitativo · IRaMuTeQ Web",
+          "desc": "Corpus nativo con variables *unidad, *turno y *experiencia listo para CHD Reinert + AFC."
+        },
+        "pt": {
+          "name": "Entrevistas de Enfermagem e Saúde Mental (40 relatos)",
+          "domain": "Qualitativo · IRaMuTeQ Web",
+          "desc": "Corpus nativo em português com *unidade, *turno e *exp pronto para CHD Reinert + AFC."
+        },
+        "en": {
+          "name": "Nursing & Healthcare Interviews Corpus (40 narratives)",
+          "domain": "Qualitative · IRaMuTeQ Web",
+          "desc": "Native English corpus with *unit, *shift, and *exp metadata ready for Reinert CHD + CA."
+        },
+        "fr": {
+          "name": "Entretiens Soignants & Santé Mentale (40 récits)",
+          "domain": "Qualitatif · IRaMuTeQ Web",
+          "desc": "Corpus français natif (*service, *poste, *exp) prêt pour CHD Reinert + AFC."
+        },
+        "de": {
+          "name": "Pflege-Interviews Korpus (40 Berichte)",
+          "domain": "Qualitativ · Reinert",
+          "desc": "Strukturiertes Interviewkorpus für lexikometrische Analyse."
+        }
+      }
+    },
+    {
+      "id": "sst_burnout_mixto",
+      "fileByLang": {
+        "pt": "/datasets/07_sst_burnout_mixto_pt.csv",
+        "es": "/datasets/07_sst_burnout_mixto_es.csv",
+        "en": "/datasets/07_sst_burnout_mixto_en.csv",
+        "fr": "/datasets/07_sst_burnout_mixto_fr.csv",
+        "de": "/datasets/07_sst_burnout_mixto_de.csv"
+      },
+      "file": "/datasets/07_sst_burnout_mixto_es.csv",
+      "n": 150,
+      "license": "CC0 1.0",
+      "modules": [
+        "table1",
+        "bioplot",
+        "roc",
+        "iramuteq"
+      ],
+      "defaults": {
+        "table1": {
+          "group": "shift",
+          "vars": [
+            "tenure_years",
+            "cbi_personal",
+            "cbi_work",
+            "cbi_client",
+            "sick_days",
+            "turnover_intent",
+            "risk_level"
+          ]
+        },
+        "bioplot": {
+          "group": "department",
+          "value": "cbi_work"
+        },
+        "roc": {
+          "outcome": "turnover_intent",
+          "markers": [
+            "cbi_work",
+            "cbi_personal",
+            "cbi_client"
+          ]
+        },
+        "iramuteq": {
+          "textCol": "open_comment",
+          "metaCols": [
+            "department",
+            "shift",
+            "risk_level"
+          ],
+          "k": 4
+        }
+      },
+      "citation": "BIVEC Open Lab (2026). Mixed Quantitative-Qualitative Workplace Burnout CBI-19 & Open Comments Dataset (N=150, 5 languages). CC0 1.0.",
+      "parityNote": "Demonstrates Mixed Methods on ONE file: quantitative Table 1/BioPlot/ROC + qualitative Reinert CHD on open_comment.",
+      "i18n": {
+        "es": {
+          "name": "Mixto RR.HH. / SST: Burnout CBI-19 + Comentarios Abiertos (N=150)",
+          "domain": "Empresas · Cuanti + Cuali",
+          "desc": "El mismo Excel alimenta Tabla 1, BioPlot, ROC de rotación e IRaMuTeQ sobre comentarios."
+        },
+        "pt": {
+          "name": "Misto RH / SST: Burnout CBI-19 + Comentários Abertos (N=150)",
+          "domain": "Empresas · Quanti + Quali",
+          "desc": "A mesma planilha roda Tabela 1, BioPlot, ROC de rotatividade e IRaMuTeQ nos relatos."
+        },
+        "en": {
+          "name": "Mixed HR / Workplace: Burnout CBI-19 + Open Comments (N=150)",
+          "domain": "Organizations · Quant + Qual",
+          "desc": "One sheet powers Table 1, BioPlot, Turnover ROC, and Reinert text mining on employee comments."
+        },
+        "fr": {
+          "name": "Mixte RH / RPS : Burnout CBI-19 + Commentaires Ouverts (N=150)",
+          "domain": "Entreprises · Quanti + Quali",
+          "desc": "Un seul fichier alimente Tableau 1, BioPlot, ROC turnover et Reinert sur les commentaires."
+        },
+        "de": {
+          "name": "Mixed HR / BGM: Burnout CBI-19 + Freitextkommentare (N=150)",
+          "domain": "Unternehmen · Quant + Qual",
+          "desc": "Eine Tabelle für Tabelle 1, BioPlot, Fluktuations-ROC und Mitarbeiter-Freitexte."
+        }
+      }
+    },
+    {
+      "id": "spss_native_sav",
+      "file": "/datasets/08_bivec_demo_spss.sav",
+      "n": 150,
+      "license": "CC0 1.0",
+      "modules": [
+        "table1",
+        "bioplot",
+        "roc"
+      ],
+      "defaults": {
+        "table1": {
+          "group": "treatment_group",
+          "vars": [
+            "sex",
+            "age_years",
+            "phq9_baseline",
+            "phq9_post",
+            "gad7_post",
+            "satisfaction_likert",
+            "clinical_remission"
+          ]
+        },
+        "bioplot": {
+          "group": "treatment_group",
+          "value": "phq9_post"
+        },
+        "roc": {
+          "outcome": "clinical_remission",
+          "markers": [
+            "phq9_post",
+            "gad7_post"
+          ]
+        }
+      },
+      "citation": "BIVEC Open Lab (2026). Native Binary SPSS (.sav) Clinical Demo File with Variable Labels, UTF-8 Value Labels & Declared User-Missing Codes (99/999). CC0 1.0.",
+      "parityNote": "Proves live browser-local .sav parsing: auto-excludes user-missing 99/999 (clean mean vs uncleaned contamination).",
+      "i18n": {
+        "es": {
+          "name": "Archivo SPSS Nativo Real (.sav) con Etiquetas y Perdidos 99 (N=150)",
+          "domain": "SPSS .sav · Sin IBM SPSS",
+          "desc": "Prueba el lector binario .sav: lee etiquetas UTF-8 y excluye códigos 99/999 automáticamente."
+        },
+        "pt": {
+          "name": "Arquivo SPSS Nativo Real (.sav) com Rótulos e Omissos 99 (N=150)",
+          "domain": "SPSS .sav · Sem IBM SPSS",
+          "desc": "Testa o leitor binário .sav: lê rótulos UTF-8 e exclui códigos 99/999 automaticamente."
+        },
+        "en": {
+          "name": "Native Binary SPSS (.sav) with Labels & Missing 99/999 (N=150)",
+          "domain": "SPSS .sav · Zero IBM SPSS",
+          "desc": "Live browser .sav parser: preserves UTF-8 value labels and auto-excludes declared 99/999 codes."
+        },
+        "fr": {
+          "name": "Fichier SPSS Natif (.sav) avec Étiquettes & Manquants 99 (N=150)",
+          "domain": "SPSS .sav · Sans IBM SPSS",
+          "desc": "Lecture binaire .sav locale : étiquettes UTF-8 et exclusion automatique des codes 99/999."
+        },
+        "de": {
+          "name": "Native SPSS-Datei (.sav) mit Labels & Missings 99/999 (N=150)",
+          "domain": "SPSS .sav · Ohne IBM SPSS",
+          "desc": "Lokaler .sav-Parser: liest UTF-8-Wertelabels und schließt deklarierte 99/999-Codes aus."
+        }
+      }
+    },
+    {
+      "id": "edu_student",
+      "file": "/datasets/09_edu_uci_student_ccby.csv",
+      "n": 395,
+      "license": "CC BY 4.0",
+      "modules": [
+        "table1",
+        "bioplot",
+        "roc"
+      ],
+      "defaults": {
+        "table1": {
+          "group": "passed",
+          "vars": [
+            "sex",
+            "age",
+            "studytime",
+            "failures",
+            "absences",
+            "G1",
+            "G2",
+            "G3"
+          ]
+        },
+        "bioplot": {
+          "group": "studytime",
+          "value": "G3"
+        },
+        "roc": {
+          "outcome": "passed",
+          "markers": [
+            "G1",
+            "G2",
+            "absences"
+          ]
+        }
+      },
+      "citation": "Cortez, P., & Silva, A. (2008). Using Data Mining to Predict Secondary School Student Performance. UCI Machine Learning Repository. CC BY 4.0.",
+      "parityNote": "Educational early-warning analytics: predicts final pass/fail (G3 >= 10) from midterm G1 vs absences.",
+      "i18n": {
+        "es": {
+          "name": "Educación: Rendimiento Escolar y Alerta Temprana (N=395)",
+          "domain": "Educación · Pedagogía",
+          "desc": "Dataset real UCI (CC BY 4.0): perfil de aprobados y curva ROC de riesgo de reprobación."
+        },
+        "pt": {
+          "name": "Educação: Desempenho Escolar e Alerta Precoce (N=395)",
+          "domain": "Educação · Pedagogia",
+          "desc": "Base real UCI (CC BY 4.0): perfil de aprovação e curva ROC para prever reprovação."
+        },
+        "en": {
+          "name": "Education: Student Performance & Early Warning (N=395)",
+          "domain": "Education · Pedagogy",
+          "desc": "Real UCI dataset (CC BY 4.0): student Table 1, grade comparison, and early-warning ROC."
+        },
+        "fr": {
+          "name": "Éducation : Réussite Scolaire & Alerte Précoce (N=395)",
+          "domain": "Éducation · Pédagogie",
+          "desc": "Jeu UCI (CC BY 4.0) : profil des élèves et courbe ROC de détection précoce d'échec."
+        },
+        "de": {
+          "name": "Bildung: Schülerleistung & Frühwarnsystem (N=395)",
+          "domain": "Bildung · Pädagogik",
+          "desc": "Realer UCI-Datensatz (CC BY 4.0): Kohorten-Tabelle 1 und ROC-Früherkennung."
+        }
+      }
+    },
+    {
+      "id": "ux_nps_churn",
+      "fileByLang": {
+        "pt": "/datasets/10_ux_nps_churn_pt.csv",
+        "es": "/datasets/10_ux_nps_churn_es.csv",
+        "en": "/datasets/10_ux_nps_churn_en.csv",
+        "fr": "/datasets/10_ux_nps_churn_fr.csv",
+        "de": "/datasets/10_ux_nps_churn_de.csv"
+      },
+      "file": "/datasets/10_ux_nps_churn_es.csv",
+      "n": 180,
+      "license": "CC0 1.0",
+      "modules": [
+        "km",
+        "bioplot",
+        "table1",
+        "iramuteq"
+      ],
+      "defaults": {
+        "km": {
+          "time": "days_active",
+          "event": "churned",
+          "group": "variant"
+        },
+        "bioplot": {
+          "group": "variant",
+          "value": "sus_score"
+        },
+        "table1": {
+          "group": "variant",
+          "vars": [
+            "plan",
+            "days_active",
+            "churned",
+            "task_time_s",
+            "sus_score",
+            "nps_score",
+            "nps_segment"
+          ]
+        },
+        "iramuteq": {
+          "textCol": "open_review",
+          "metaCols": [
+            "variant",
+            "nps_segment"
+          ],
+          "k": 3
+        }
+      },
+      "citation": "BIVEC Open Lab (2026). UX A/B Test, Customer Churn Survival & NPS Voice-of-Customer Dataset (N=180, 5 languages). CC0 1.0.",
+      "parityNote": "Shows Kaplan-Meier applied to customer retention/churn + UX A/B testing + Voice of Customer Reinert clustering.",
+      "i18n": {
+        "es": {
+          "name": "Negocios / UX: Test A/B, Retención (Churn) y Reseñas NPS (N=180)",
+          "domain": "Marketing / UX · Churn",
+          "desc": "Usa Kaplan-Meier para retención de clientes, BioPlot para A/B e IRaMuTeQ para reseñas."
+        },
+        "pt": {
+          "name": "Negócios / UX: Teste A/B, Retenção (Churn) e Reviews NPS (N=180)",
+          "domain": "Marketing / UX · Churn",
+          "desc": "Usa Kaplan-Meier para retenção de clientes, BioPlot para A/B e IRaMuTeQ nos reviews."
+        },
+        "en": {
+          "name": "Business / UX: A/B Test, Customer Churn & NPS Reviews (N=180)",
+          "domain": "Product / UX · Churn",
+          "desc": "Kaplan-Meier customer retention, UX A/B BioPlot, and Voice-of-Customer text clustering."
+        },
+        "fr": {
+          "name": "Business / UX : Test A/B, Rétention (Churn) & Avis NPS (N=180)",
+          "domain": "Marketing / UX · Churn",
+          "desc": "Kaplan-Meier pour la rétention client, BioPlot A/B et analyse Reinert des avis."
+        },
+        "de": {
+          "name": "Business / UX: A/B-Test, Kunden-Churn & NPS-Reviews (N=180)",
+          "domain": "Marketing / UX · Churn",
+          "desc": "Kaplan-Meier-Kundenbindung, UX-A/B-BioPlot und Auswertung von NPS-Kommentaren."
+        }
+      }
+    },
+    {
+      "id": "policy_lalonde",
+      "file": "/datasets/11_policy_lalonde_nsw_pd.csv",
+      "n": 614,
+      "license": "Public Domain",
+      "modules": [
+        "table1",
+        "bioplot"
+      ],
+      "defaults": {
+        "table1": {
+          "group": "group",
+          "vars": [
+            "age",
+            "educ",
+            "race",
+            "married",
+            "nodegree",
+            "re74",
+            "re75",
+            "re78"
+          ]
+        },
+        "bioplot": {
+          "group": "group",
+          "value": "re78"
+        }
+      },
+      "citation": "LaLonde, R. J. (1986). Evaluating the econometric evaluations of training programs with experimental data. American Economic Review, 76(4), 604–620. (MatchIt::lalonde, Public Domain).",
+      "parityNote": "Classic policy evaluation benchmark: covariate balance Table 1 (SMD) + skewed post-program earnings re78.",
+      "i18n": {
+        "es": {
+          "name": "Políticas Públicas: Evaluación Laboral LaLonde NSW (N=614)",
+          "domain": "ONGs / Economía · Balance",
+          "desc": "Dataset clásico de evaluación de impacto: Tabla de Balance (SMD) e ingresos post-programa."
+        },
+        "pt": {
+          "name": "Políticas Públicas: Avaliação de Impacto LaLonde NSW (N=614)",
+          "domain": "ONGs / Economia · Balanço",
+          "desc": "Base clássica de avaliação de impacto: Tabela de Balanço (SMD) e renda pós-programa."
+        },
+        "en": {
+          "name": "Public Policy: LaLonde NSW Job Training Impact (N=614)",
+          "domain": "Policy / NGOs · Balance",
+          "desc": "Classic program-evaluation benchmark: covariate balance Table 1 (SMD) & post-program earnings."
+        },
+        "fr": {
+          "name": "Politiques Publiques : Évaluation d'Impact LaLonde NSW (N=614)",
+          "domain": "ONG / Économie · Équilibre",
+          "desc": "Jeu de référence en évaluation d'impact : tableau d'équilibre (SMD) et revenus post-programme."
+        },
+        "de": {
+          "name": "Public Policy: LaLonde NSW Wirkungsanalyse (N=614)",
+          "domain": "NGO / Ökonomie · Balance",
+          "desc": "Klassischer Wirkungsanalyse-Datensatz: Kovariaten-Balance (SMD) & Einkommenseffekt."
+        }
+      }
+    }
+  ]
+}

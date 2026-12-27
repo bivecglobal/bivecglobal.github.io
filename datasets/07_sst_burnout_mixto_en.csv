@@ -1,0 +1,151 @@
+employee_id,department,shift,tenure_years,cbi_personal,cbi_work,cbi_client,risk_level,sick_days,turnover_intent,open_comment
+E001,Clinical_Support,Day,1.9,51.8,58.9,56.9,Medium,5,1,"Operations colleagues support one another strongly, though we need additional staff to cover absences."
+E002,Customer_Care,Day,11.9,84.6,83.2,52.6,High,5,1,Constant client pressure and after-hours messages prevent mental detachment and strain family wellbeing.
+E003,Admin,Night,8.1,52.3,52.9,56.2,Medium,4,0,"Operations colleagues support one another strongly, though we need additional staff to cover absences."
+E004,Operations,Day,14.5,50.1,39.4,56.6,Low,3,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E005,Clinical_Support,Day,8.8,56.1,50.3,40.5,Medium,1,0,"Operations colleagues support one another strongly, though we need additional staff to cover absences."
+E006,Customer_Care,Night,7.1,83.5,81.0,65.5,High,5,1,Night-shift workload spikes and unscheduled overtime cause severe fatigue and poor sleep recovery.
+E007,Admin,Day,5.7,48.0,55.3,60.7,Medium,3,1,"Operations colleagues support one another strongly, though we need additional staff to cover absences."
+E008,Operations,Day,6.8,55.4,67.3,68.6,High,4,1,Unclear targets and lengthy unproductive meetings delay daily deliverables and raise workplace tension.
+E009,Clinical_Support,Night,3.8,65.0,51.6,60.8,Medium,3,0,"Operations colleagues support one another strongly, though we need additional staff to cover absences."
+E010,Customer_Care,Day,5.8,45.2,43.6,58.0,Low,0,0,Unclear targets and lengthy unproductive meetings delay daily deliverables and raise workplace tension.
+E011,Admin,Day,11.0,19.2,34.1,41.1,Low,1,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E012,Operations,Night,4.2,55.3,52.3,58.0,Medium,4,1,Unclear targets and lengthy unproductive meetings delay daily deliverables and raise workplace tension.
+E013,Clinical_Support,Day,3.6,28.5,27.7,55.6,Low,0,1,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E014,Customer_Care,Day,1.7,23.7,23.7,36.1,Low,0,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E015,Admin,Night,9.7,57.4,68.5,55.6,High,3,1,Night-shift workload spikes and unscheduled overtime cause severe fatigue and poor sleep recovery.
+E016,Operations,Day,7.0,46.5,38.9,21.6,Low,3,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E017,Clinical_Support,Day,1.6,67.3,70.0,73.1,High,4,0,"Operations colleagues support one another strongly, though we need additional staff to cover absences."
+E018,Customer_Care,Night,2.2,36.1,53.2,42.0,Medium,2,1,Constant client pressure and after-hours messages prevent mental detachment and strain family wellbeing.
+E019,Admin,Day,3.0,23.3,37.8,30.5,Low,3,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E020,Operations,Day,3.8,50.2,37.0,25.3,Low,3,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E021,Clinical_Support,Night,10.9,67.1,51.4,42.3,Medium,2,0,"Operations colleagues support one another strongly, though we need additional staff to cover absences."
+E022,Customer_Care,Day,5.6,42.9,51.8,50.3,Medium,1,0,Constant client pressure and after-hours messages prevent mental detachment and strain family wellbeing.
+E023,Admin,Day,10.4,25.9,39.2,54.3,Low,4,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E024,Operations,Night,0.5,66.6,55.3,42.3,Medium,3,1,Night-shift workload spikes and unscheduled overtime cause severe fatigue and poor sleep recovery.
+E025,Clinical_Support,Day,11.1,48.1,34.8,2.1,Low,0,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E026,Customer_Care,Day,0.5,63.1,48.9,37.1,Medium,3,0,Unclear targets and lengthy unproductive meetings delay daily deliverables and raise workplace tension.
+E027,Admin,Night,13.5,28.3,21.8,25.2,Low,0,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E028,Operations,Day,2.9,41.9,42.4,30.1,Low,1,0,Unclear targets and lengthy unproductive meetings delay daily deliverables and raise workplace tension.
+E029,Clinical_Support,Day,6.0,12.5,19.1,23.9,Low,0,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E030,Customer_Care,Night,6.0,47.2,52.4,47.4,Medium,4,1,Constant client pressure and after-hours messages prevent mental detachment and strain family wellbeing.
+E031,Admin,Day,3.4,24.0,44.4,40.4,Low,1,0,"Operations colleagues support one another strongly, though we need additional staff to cover absences."
+E032,Operations,Day,5.2,35.3,10.8,0,Low,0,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E033,Clinical_Support,Night,10.8,71.4,53.7,55.0,Medium,2,0,"Operations colleagues support one another strongly, though we need additional staff to cover absences."
+E034,Customer_Care,Day,0.5,56.6,42.2,14.2,Low,3,0,Unclear targets and lengthy unproductive meetings delay daily deliverables and raise workplace tension.
+E035,Admin,Day,6.6,43.8,45.9,67.6,Medium,0,0,"Operations colleagues support one another strongly, though we need additional staff to cover absences."
+E036,Operations,Night,2.1,54.7,47.7,31.7,Medium,3,0,Unclear targets and lengthy unproductive meetings delay daily deliverables and raise workplace tension.
+E037,Clinical_Support,Day,3.3,14.7,23.3,15.0,Low,0,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E038,Customer_Care,Day,8.8,54.2,57.3,66.1,Medium,2,0,Constant client pressure and after-hours messages prevent mental detachment and strain family wellbeing.
+E039,Admin,Night,11.7,38.3,39.7,49.4,Low,5,1,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E040,Operations,Day,5.8,15.6,11.4,38.3,Low,0,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E041,Clinical_Support,Day,2.4,32.9,22.7,21.7,Low,0,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E042,Customer_Care,Night,2.6,64.3,57.9,73.6,Medium,4,0,Night-shift workload spikes and unscheduled overtime cause severe fatigue and poor sleep recovery.
+E043,Admin,Day,5.1,40.2,29.8,44.5,Low,0,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E044,Operations,Day,0.5,34.5,26.5,38.0,Low,2,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E045,Clinical_Support,Night,3.6,73.1,73.4,89.9,High,4,1,Night-shift workload spikes and unscheduled overtime cause severe fatigue and poor sleep recovery.
+E046,Customer_Care,Day,11.2,46.2,44.3,48.2,Low,0,0,Unclear targets and lengthy unproductive meetings delay daily deliverables and raise workplace tension.
+E047,Admin,Day,7.7,22.8,41.0,50.5,Low,1,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E048,Operations,Night,0.5,65.9,58.7,60.8,Medium,6,0,Night-shift workload spikes and unscheduled overtime cause severe fatigue and poor sleep recovery.
+E049,Clinical_Support,Day,7.9,48.7,56.2,54.3,Medium,2,1,"Operations colleagues support one another strongly, though we need additional staff to cover absences."
+E050,Customer_Care,Day,2.9,55.5,51.7,45.3,Medium,2,0,Constant client pressure and after-hours messages prevent mental detachment and strain family wellbeing.
+E051,Admin,Night,0.5,37.8,50.2,40.1,Medium,3,1,"Operations colleagues support one another strongly, though we need additional staff to cover absences."
+E052,Operations,Day,5.3,37.8,45.9,61.4,Medium,2,0,Unclear targets and lengthy unproductive meetings delay daily deliverables and raise workplace tension.
+E053,Clinical_Support,Day,11.0,49.4,56.1,65.6,Medium,4,0,"Operations colleagues support one another strongly, though we need additional staff to cover absences."
+E054,Customer_Care,Night,12.6,69.0,42.0,34.0,Low,2,1,Unclear targets and lengthy unproductive meetings delay daily deliverables and raise workplace tension.
+E055,Admin,Day,4.2,64.6,78.7,64.2,High,2,1,"Operations colleagues support one another strongly, though we need additional staff to cover absences."
+E056,Operations,Day,7.8,62.2,85.4,63.5,High,6,1,Unclear targets and lengthy unproductive meetings delay daily deliverables and raise workplace tension.
+E057,Clinical_Support,Night,9.4,56.6,57.7,55.9,Medium,3,1,Night-shift workload spikes and unscheduled overtime cause severe fatigue and poor sleep recovery.
+E058,Customer_Care,Day,8.3,38.0,33.5,27.5,Low,1,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E059,Admin,Day,9.0,24.6,19.6,22.1,Low,0,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E060,Operations,Night,5.9,100,100,100,High,6,1,Night-shift workload spikes and unscheduled overtime cause severe fatigue and poor sleep recovery.
+E061,Clinical_Support,Day,12.9,53.9,33.7,56.4,Low,3,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E062,Customer_Care,Day,3.6,46.3,41.0,45.4,Low,1,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E063,Admin,Night,9.7,61.0,59.8,56.4,Medium,7,1,Night-shift workload spikes and unscheduled overtime cause severe fatigue and poor sleep recovery.
+E064,Operations,Day,8.4,44.6,67.9,54.9,High,5,1,Unclear targets and lengthy unproductive meetings delay daily deliverables and raise workplace tension.
+E065,Clinical_Support,Day,0.6,28.4,52.4,63.0,Medium,2,0,"Operations colleagues support one another strongly, though we need additional staff to cover absences."
+E066,Customer_Care,Night,9.2,85.3,73.5,54.6,High,6,1,Night-shift workload spikes and unscheduled overtime cause severe fatigue and poor sleep recovery.
+E067,Admin,Day,8.6,32.8,53.8,40.3,Medium,2,0,"Operations colleagues support one another strongly, though we need additional staff to cover absences."
+E068,Operations,Day,1.4,25.9,39.2,74.6,Low,2,1,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E069,Clinical_Support,Night,7.2,74.0,64.8,60.5,Medium,4,1,Night-shift workload spikes and unscheduled overtime cause severe fatigue and poor sleep recovery.
+E070,Customer_Care,Day,3.6,41.3,23.0,30.3,Low,1,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E071,Admin,Day,5.2,15.9,2.5,0,Low,0,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E072,Operations,Night,3.0,90.1,77.7,59.6,High,6,1,Night-shift workload spikes and unscheduled overtime cause severe fatigue and poor sleep recovery.
+E073,Clinical_Support,Day,0.5,27.4,24.4,26.0,Low,0,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E074,Customer_Care,Day,1.9,50.9,36.5,29.4,Low,3,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E075,Admin,Night,6.1,50.5,62.9,64.3,Medium,4,1,Night-shift workload spikes and unscheduled overtime cause severe fatigue and poor sleep recovery.
+E076,Operations,Day,10.7,53.2,64.8,51.9,Medium,2,1,Unclear targets and lengthy unproductive meetings delay daily deliverables and raise workplace tension.
+E077,Clinical_Support,Day,4.3,54.7,52.2,53.1,Medium,1,0,"Operations colleagues support one another strongly, though we need additional staff to cover absences."
+E078,Customer_Care,Night,1.6,42.9,38.0,37.5,Low,3,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E079,Admin,Day,7.8,11.4,14.2,44.0,Low,0,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E080,Operations,Day,2.6,59.7,75.3,82.4,High,5,1,Unclear targets and lengthy unproductive meetings delay daily deliverables and raise workplace tension.
+E081,Clinical_Support,Night,1.7,64.4,55.5,47.3,Medium,5,0,Night-shift workload spikes and unscheduled overtime cause severe fatigue and poor sleep recovery.
+E082,Customer_Care,Day,3.4,61.3,66.6,40.8,High,5,1,Constant client pressure and after-hours messages prevent mental detachment and strain family wellbeing.
+E083,Admin,Day,2.6,42.9,34.0,38.5,Low,3,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E084,Operations,Night,4.1,50.9,48.1,43.9,Medium,3,0,Unclear targets and lengthy unproductive meetings delay daily deliverables and raise workplace tension.
+E085,Clinical_Support,Day,4.6,40.8,23.3,18.6,Low,0,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E086,Customer_Care,Day,1.1,30.4,30.3,11.6,Low,3,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E087,Admin,Night,9.1,42.8,42.6,48.1,Low,3,0,"Operations colleagues support one another strongly, though we need additional staff to cover absences."
+E088,Operations,Day,7.4,63.4,78.3,95.4,High,5,1,Unclear targets and lengthy unproductive meetings delay daily deliverables and raise workplace tension.
+E089,Clinical_Support,Day,7.1,30.5,43.2,34.4,Low,6,1,"Operations colleagues support one another strongly, though we need additional staff to cover absences."
+E090,Customer_Care,Night,3.2,64.2,59.6,80.0,Medium,0,0,Night-shift workload spikes and unscheduled overtime cause severe fatigue and poor sleep recovery.
+E091,Admin,Day,2.1,50.3,67.1,59.3,High,3,1,"Operations colleagues support one another strongly, though we need additional staff to cover absences."
+E092,Operations,Day,6.2,52.2,73.7,56.6,High,2,1,Unclear targets and lengthy unproductive meetings delay daily deliverables and raise workplace tension.
+E093,Clinical_Support,Night,0.5,55.3,80.5,73.5,High,4,1,Night-shift workload spikes and unscheduled overtime cause severe fatigue and poor sleep recovery.
+E094,Customer_Care,Day,6.8,82.8,79.4,43.1,High,2,1,Constant client pressure and after-hours messages prevent mental detachment and strain family wellbeing.
+E095,Admin,Day,5.7,43.9,48.4,32.2,Medium,2,1,"Operations colleagues support one another strongly, though we need additional staff to cover absences."
+E096,Operations,Night,2.0,90.8,70.1,62.2,High,0,1,Night-shift workload spikes and unscheduled overtime cause severe fatigue and poor sleep recovery.
+E097,Clinical_Support,Day,5.1,2.4,13.9,0,Low,2,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E098,Customer_Care,Day,0.5,98.9,74.8,84.5,High,8,1,Constant client pressure and after-hours messages prevent mental detachment and strain family wellbeing.
+E099,Admin,Night,5.3,26.4,44.0,68.3,Low,3,1,"Operations colleagues support one another strongly, though we need additional staff to cover absences."
+E100,Operations,Day,11.1,56.2,53.3,70.6,Medium,4,1,Unclear targets and lengthy unproductive meetings delay daily deliverables and raise workplace tension.
+E101,Clinical_Support,Day,6.1,39.8,32.8,47.2,Low,0,1,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E102,Customer_Care,Night,7.3,78.1,86.6,69.7,High,5,1,Night-shift workload spikes and unscheduled overtime cause severe fatigue and poor sleep recovery.
+E103,Admin,Day,1.3,40.5,40.2,30.9,Low,0,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E104,Operations,Day,1.0,15.8,26.4,33.0,Low,0,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E105,Clinical_Support,Night,5.3,87.0,91.0,90.2,High,3,1,Night-shift workload spikes and unscheduled overtime cause severe fatigue and poor sleep recovery.
+E106,Customer_Care,Day,7.1,40.0,31.0,44.5,Low,1,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E107,Admin,Day,2.1,26.3,24.9,35.0,Low,0,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E108,Operations,Night,9.5,59.8,46.7,19.3,Medium,2,0,Unclear targets and lengthy unproductive meetings delay daily deliverables and raise workplace tension.
+E109,Clinical_Support,Day,2.2,31.5,42.4,58.8,Low,1,0,"Operations colleagues support one another strongly, though we need additional staff to cover absences."
+E110,Customer_Care,Day,10.3,39.9,30.2,29.4,Low,2,1,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E111,Admin,Night,7.1,51.0,56.9,53.8,Medium,3,0,Night-shift workload spikes and unscheduled overtime cause severe fatigue and poor sleep recovery.
+E112,Operations,Day,0.5,55.1,56.6,72.5,Medium,4,1,Unclear targets and lengthy unproductive meetings delay daily deliverables and raise workplace tension.
+E113,Clinical_Support,Day,7.7,66.8,70.0,56.2,High,3,1,"Operations colleagues support one another strongly, though we need additional staff to cover absences."
+E114,Customer_Care,Night,5.7,68.1,51.5,48.7,Medium,5,0,Constant client pressure and after-hours messages prevent mental detachment and strain family wellbeing.
+E115,Admin,Day,8.7,74.7,47.0,49.9,Medium,2,0,"Operations colleagues support one another strongly, though we need additional staff to cover absences."
+E116,Operations,Day,2.5,40.4,47.0,69.3,Medium,2,1,Unclear targets and lengthy unproductive meetings delay daily deliverables and raise workplace tension.
+E117,Clinical_Support,Night,14.7,87.0,67.6,41.9,High,5,0,Night-shift workload spikes and unscheduled overtime cause severe fatigue and poor sleep recovery.
+E118,Customer_Care,Day,0.5,30.0,37.8,47.1,Low,1,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E119,Admin,Day,1.5,34.8,37.3,46.8,Low,1,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E120,Operations,Night,10.0,95.9,100,67.1,High,3,1,Night-shift workload spikes and unscheduled overtime cause severe fatigue and poor sleep recovery.
+E121,Clinical_Support,Day,8.2,29.3,30.8,39.3,Low,1,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E122,Customer_Care,Day,4.1,55.7,54.6,30.6,Medium,2,1,Constant client pressure and after-hours messages prevent mental detachment and strain family wellbeing.
+E123,Admin,Night,15.9,60.7,52.0,50.6,Medium,4,1,"Operations colleagues support one another strongly, though we need additional staff to cover absences."
+E124,Operations,Day,8.1,51.6,40.2,27.1,Low,4,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E125,Clinical_Support,Day,0.5,34.4,54.8,49.3,Medium,3,1,"Operations colleagues support one another strongly, though we need additional staff to cover absences."
+E126,Customer_Care,Night,10.3,66.6,65.1,63.8,High,4,1,Night-shift workload spikes and unscheduled overtime cause severe fatigue and poor sleep recovery.
+E127,Admin,Day,8.2,39.0,40.4,29.5,Low,1,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E128,Operations,Day,4.1,50.5,33.9,37.7,Low,2,1,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E129,Clinical_Support,Night,6.3,38.3,26.2,12.8,Low,1,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E130,Customer_Care,Day,1.7,37.8,28.7,22.4,Low,0,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E131,Admin,Day,7.4,11.2,13.5,6.8,Low,0,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E132,Operations,Night,1.1,58.4,54.7,45.9,Medium,4,0,Unclear targets and lengthy unproductive meetings delay daily deliverables and raise workplace tension.
+E133,Clinical_Support,Day,3.0,63.2,56.1,54.7,Medium,2,1,"Operations colleagues support one another strongly, though we need additional staff to cover absences."
+E134,Customer_Care,Day,8.5,65.5,67.5,60.3,High,1,1,Constant client pressure and after-hours messages prevent mental detachment and strain family wellbeing.
+E135,Admin,Night,7.0,57.3,57.4,56.7,Medium,3,0,Night-shift workload spikes and unscheduled overtime cause severe fatigue and poor sleep recovery.
+E136,Operations,Day,5.1,32.1,59.5,51.8,Medium,3,0,Unclear targets and lengthy unproductive meetings delay daily deliverables and raise workplace tension.
+E137,Clinical_Support,Day,6.1,63.4,48.6,42.2,Medium,2,0,"Operations colleagues support one another strongly, though we need additional staff to cover absences."
+E138,Customer_Care,Night,10.5,48.8,62.0,53.2,Medium,4,1,Night-shift workload spikes and unscheduled overtime cause severe fatigue and poor sleep recovery.
+E139,Admin,Day,8.0,19.4,10.2,44.8,Low,0,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E140,Operations,Day,1.6,52.1,49.5,52.4,Medium,1,0,Unclear targets and lengthy unproductive meetings delay daily deliverables and raise workplace tension.
+E141,Clinical_Support,Night,5.2,45.9,47.1,39.1,Medium,3,0,"Operations colleagues support one another strongly, though we need additional staff to cover absences."
+E142,Customer_Care,Day,6.1,60.5,82.2,79.5,High,6,1,Constant client pressure and after-hours messages prevent mental detachment and strain family wellbeing.
+E143,Admin,Day,7.3,28.4,23.5,23.3,Low,2,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E144,Operations,Night,10.6,45.6,50.8,39.6,Medium,0,0,Unclear targets and lengthy unproductive meetings delay daily deliverables and raise workplace tension.
+E145,Clinical_Support,Day,0.5,14.8,11.5,25.2,Low,0,0,"Team leadership communicates priorities clearly, fosters peer respect, and protects scheduled rest breaks."
+E146,Customer_Care,Day,11.0,31.2,49.4,60.3,Medium,3,0,Unclear targets and lengthy unproductive meetings delay daily deliverables and raise workplace tension.
+E147,Admin,Night,3.3,72.3,64.3,56.1,Medium,1,1,Night-shift workload spikes and unscheduled overtime cause severe fatigue and poor sleep recovery.
+E148,Operations,Day,7.1,24.7,43.5,7.4,Low,2,1,Unclear targets and lengthy unproductive meetings delay daily deliverables and raise workplace tension.
+E149,Clinical_Support,Day,2.6,48.7,44.4,54.5,Low,4,1,"Operations colleagues support one another strongly, though we need additional staff to cover absences."
+E150,Customer_Care,Night,1.4,60.1,56.6,47.3,Medium,4,1,Night-shift workload spikes and unscheduled overtime cause severe fatigue and poor sleep recovery.

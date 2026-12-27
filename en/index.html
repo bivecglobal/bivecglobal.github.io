@@ -114,7 +114,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261226v206" />
-  <script src="/shared/bivec-chrome.js?v=20261226v208" defer></script>
+  <script src="/shared/bivec-chrome.js?v=20261227v210" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -162,17 +162,17 @@
   <meta property="og:locale" content="en_US" />
 </head>
 <body>
-<a class="bvc-skip-link" href="#main-content">Saltar al contenido principal</a>
+<a class="bvc-skip-link" href="#main-content">Skip to main content</a>
 <!-- BIVEC:HEADER:START -->
 <header id="siteHeader" class="bvc-hdr">
   <div class="bvc-hdr-in">
     <a class="bvc-brand" href="/en/" aria-label="BIVEC Open Lab, English home"><span class="bvc-brand-p">BIVEC <span class="bvc-brand-a">Open Lab</span></span></a>
     <nav class="bvc-nav" aria-label="Primary navigation">
       <a class="bvc-nav-link is-active" aria-current="page" href="/en/">Overview (EN)</a>
-      <a class="bvc-nav-link" href="/en/datasets/">Open Datasets (Croissant)</a>
+      <a class="bvc-nav-link" href="/en/studio/">BioPlot &amp; Clinical Studio</a>
+      <a class="bvc-nav-link" href="/en/datasets/">Open Datasets</a>
+      <a class="bvc-nav-link" href="/en/survey-data-cleaner/">Survey Cleaner</a>
       <a class="bvc-nav-link" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">REST API &amp; MCP ↗</a>
-      <a class="bvc-nav-link" href="/herramientas/">26 Tools (ES)</a>
-      <a class="bvc-nav-link" href="/">Versión Español</a>
     </nav>
     <div class="bvc-actions">
       <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow"><span class="bvc-acct-out">Portal</span><span class="bvc-acct-in"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>My account</span></span></a>
@@ -185,10 +185,11 @@
 <div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
   <nav class="bvc-mob-list" aria-label="Mobile navigation">
     <a class="bvc-mob-a is-active" aria-current="page" href="/en/">English Overview</a>
+    <a class="bvc-mob-a" href="/en/studio/">BioPlot &amp; Clinical Studio (EN)</a>
     <a class="bvc-mob-a" href="/en/datasets/">Open Datasets (Croissant 1.0)</a>
+    <a class="bvc-mob-a" href="/en/survey-data-cleaner/">Survey Data Cleaner (EN)</a>
     <a class="bvc-mob-a" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">REST API &amp; Remote MCP ↗</a>
-    <a class="bvc-mob-a" href="/herramientas/">17 Thesis Calculators (ES)</a>
-    <a class="bvc-mob-a" href="/">Versión completa en Español</a>
+    <a class="bvc-mob-a" href="/">Spanish Edition (ES)</a>
   </nav>
 </div>
 <div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
@@ -196,8 +197,8 @@
 
 <main id="main-content">
   <div class="lang-bar">
-    <span class="eyebrow">Open Psychometrics · Zero-PII Architecture · Spanish / Latin America &amp; Spain</span>
-    <a class="lang-switch" href="/" hreflang="es">Cambiar a Español →</a>
+    <span class="eyebrow">Open Psychometrics &amp; Clinical Analytics · Zero-PII · 100% Browser-Local</span>
+    <a class="lang-switch" href="/" hreflang="es">Spanish Edition (ES) →</a>
   </div>
 
   <h1>BIVEC Open Lab: Open Spanish Psychometrics, Hispanic Norms &amp; Deterministic MCP API</h1>
@@ -264,13 +265,25 @@ Content-Type: application/json
     <button type="button" class="btn btn-soft" onclick="BivecCopy('https://api.somosbivec.com/mcp', this, '✓ MCP URL copied')">Copy MCP endpoint URL</button>
   </div>
 
-  <h2 class="sec-t">Browser-Local Open Thesis &amp; Psychometrics Suite (26 Tools · Spanish UI · 0 PII)</h2>
+  <h2 class="sec-t">BIVEC Studio (Browser-Local Clinical, Scientific &amp; Qualitative Suite · 5 Languages · 0 PII)</h2>
+  <p style="font-size:0.9rem;color:var(--muted);margin:0 0 0.85rem;">Zero-upload scientific workspace with native SPSS <code>.sav</code> import, 11 preloaded open-science datasets, 600 DPI TIFF/SVG export, editable Word tables, and reproducible R &amp; Python scripts:</p>
+  <div class="btn-row" style="margin-bottom:1.35rem;">
+    <a class="btn" href="/en/studio/">Open BIVEC Studio (EN) →</a>
+    <a class="btn btn-soft" href="/en/tools/table-1-generator/">Table 1 Generator</a>
+    <a class="btn btn-soft" href="/en/tools/bioplot-scientific-graphs/">BioPlot 600 DPI</a>
+    <a class="btn btn-soft" href="/en/tools/roc-curve-delong/">ROC + DeLong</a>
+    <a class="btn btn-soft" href="/en/tools/kaplan-meier-survival/">Kaplan-Meier</a>
+    <a class="btn btn-soft" href="/en/tools/bland-altman-plot/">Bland-Altman</a>
+    <a class="btn btn-soft" href="/en/tools/iramuteq-reinert-web/">IRaMuTeQ / Reinert Web</a>
+  </div>
+
+  <h2 class="sec-t">Browser-Local Open Thesis &amp; Psychometrics Suite (27 Tools · Spanish UI · 0 PII)</h2>
   <div class="tbl-wrap">
     <table>
       <thead><tr><th>Tool / Resource</th><th>Core Statistical / Ethical Method</th><th>Direct Link</th></tr></thead>
       <tbody>
         <tr><td><strong>Sample Size &amp; Statistical Power (2 tools)</strong></td><td>Cochran finite/infinite formula + attrition adjustment, and a-priori G*Power (t, ANOVA, r, χ²)</td><td><a href="/herramientas/tamano-muestral-tesis/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Sample size</a> · <a href="/herramientas/potencia-estadistica-gpower/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Power G*Power</a></td></tr>
-        <tr><td><strong>Content Validity &amp; Inter-Rater (3 tools)</strong></td><td>Aiken's V (Penfield 95% CI), Lawshe/Tristán CVR/CVI, and Cohen/Fleiss Kappa</td><td><a href="/herramientas/v-de-aiken/" style="color:var(--brand);font-weight:600;text-decoration:underline;">V de Aiken</a> · <a href="/herramientas/indice-de-lawshe-cvr/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Lawshe</a> · <a href="/herramientas/kappa-cohen-fleiss/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Kappa</a></td></tr>
+        <tr><td><strong>Content Validity &amp; Inter-Rater (4 tools)</strong></td><td>Aiken's V (Penfield 95% CI), Lawshe/Tristán CVR/CVI, Cohen/Fleiss Kappa, and Expert Judgment Word Pack</td><td><a href="/herramientas/v-de-aiken/" style="color:var(--brand);font-weight:600;text-decoration:underline;">V de Aiken</a> · <a href="/herramientas/indice-de-lawshe-cvr/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Lawshe</a> · <a href="/herramientas/kappa-cohen-fleiss/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Kappa</a> · <a href="/herramientas/formato-juicio-expertos-word/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Expert Form</a></td></tr>
         <tr><td><strong>Reliability, SEM &amp; Factor Adequacy (4 tools)</strong></td><td>Cronbach's α / McDonald's ω, KR-20/KR-21, AVE/CR (Fornell-Larcker), and KMO / Bartlett's sphericity</td><td><a href="/herramientas/alfa-cronbach-omega/" style="color:var(--brand);font-weight:600;text-decoration:underline;">α/ω</a> · <a href="/herramientas/calculadora-kr20/" style="color:var(--brand);font-weight:600;text-decoration:underline;">KR-20</a> · <a href="/herramientas/ave-fiabilidad-compuesta/" style="color:var(--brand);font-weight:600;text-decoration:underline;">AVE/CR</a> · <a href="/herramientas/kmo-bartlett-online/" style="color:var(--brand);font-weight:600;text-decoration:underline;">KMO</a></td></tr>
         <tr><td><strong>Normality, Descriptives &amp; Bivariate (5 tools)</strong></td><td>Shapiro-Wilk/K-S, APA 7 Descriptives &amp; Correlation Matrix, Spearman/Pearson, Simple Linear Regression, Chi-square/Fisher/Cramér's V</td><td><a href="/herramientas/prueba-normalidad-shapiro-wilk/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Normality</a> · <a href="/herramientas/tabla-descriptivos-correlaciones-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Descriptives</a> · <a href="/herramientas/correlacion-spearman-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Spearman</a> · <a href="/herramientas/regresion-lineal-simple-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Regression</a> · <a href="/herramientas/chi-cuadrado-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Chi²</a></td></tr>
         <tr><td><strong>Group Comparisons &amp; Selector (6 tools)</strong></td><td>Student/Welch t-test, One-way ANOVA (Tukey), Mann-Whitney U, Wilcoxon signed-rank, Kruskal-Wallis (Dunn), and APA 7 test selector</td><td><a href="/herramientas/t-de-student-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">t-test</a> · <a href="/herramientas/anova-un-factor-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">ANOVA</a> · <a href="/herramientas/u-de-mann-whitney-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Mann-W</a> · <a href="/herramientas/prueba-wilcoxon-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Wilcoxon</a> · <a href="/herramientas/kruskal-wallis-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Kruskal-W</a> · <a href="/herramientas/contraste-hipotesis-apa7/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Selector</a></td></tr>
@@ -280,7 +293,7 @@ Content-Type: application/json
       </tbody>
     </table>
   </div>
-  <p style="font-size:0.84rem;color:var(--muted);margin:-0.6rem 0 1.4rem;">Explore the complete catalog of all <a href="/herramientas/" style="color:var(--brand);font-weight:600;text-decoration:underline;">26 browser-local APA 7 calculators (ES) →</a>, our <a href="/evaluacion/" style="color:var(--brand);font-weight:600;text-decoration:underline;">7 open Spanish instruments →</a>, or try the <a href="/en/survey-data-cleaner/" style="color:var(--brand);font-weight:600;text-decoration:underline;">English</a> / <a href="/pt/limpeza-dados-questionario/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Portuguese</a> Survey Data Cleaner.</p>
+  <p style="font-size:0.84rem;color:var(--muted);margin:-0.6rem 0 1.4rem;">Explore the complete catalog of all <a href="/herramientas/" style="color:var(--brand);font-weight:600;text-decoration:underline;">27 browser-local APA 7 calculators (ES) →</a>, our <a href="/en/studio/" style="color:var(--brand);font-weight:600;text-decoration:underline;">BIVEC Clinical &amp; Scientific Studio (EN) →</a>, or try the <a href="/en/survey-data-cleaner/" style="color:var(--brand);font-weight:600;text-decoration:underline;">English</a> / <a href="/pt/limpeza-dados-questionario/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Portuguese</a> Survey Data Cleaner.</p>
 
   <h2 class="sec-t">How to Cite &amp; Governance (COPE / ICMJE)</h2>
   <div class="cite-box">
@@ -301,58 +314,54 @@ Content-Type: application/json
   <div class="bvc-ftr-in">
     <div class="bvc-ftr-grid">
       <div class="bvc-ftr-about">
-        <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio">
+        <a class="bvc-brand" href="/en/" aria-label="BIVEC Open Lab, English home">
           <span class="bvc-brand-p">BIVEC
           <span class="bvc-brand-a">Open Lab</span></span></a>
-        <p>Proyecto independiente de psicometría abierta y gratuita en español, basado en instrumentos de dominio público y normativa oficial vigente.</p>
+        <p>Independent open-science laboratory for browser-local biostatistics, scientific figures, qualitative Reinert analysis, and open Spanish psychometrics (0-PII).</p>
         <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
       </div>
 
       <div class="bvc-ftr-col">
-        <p class="bvc-ftr-h">Tests e instrumentos</p>
-        <a href="/evaluacion/">Catálogo de instrumentos gratis</a>
-        <a href="/big-five/">Big Five (IPIP-NEO-120)</a>
-        <a href="/phq-gad/">PHQ-9 y GAD-7</a>
-        <a href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
-        <a href="/burnout-laboral/">Burnout Laboral (CBI-19)</a>
-        <a href="/escala-rosenberg/">Autoestima de Rosenberg (RSES)</a>
+        <p class="bvc-ftr-h">BIVEC Studio (EN)</p>
+        <a href="/en/studio/">Studio Overview (6 Tools)</a>
+        <a href="/en/tools/table-1-generator/">Clinical Table 1 Generator</a>
+        <a href="/en/tools/bioplot-scientific-graphs/">BioPlot 600 DPI Graphs</a>
+        <a href="/en/tools/roc-curve-delong/">ROC Curve &amp; DeLong Test</a>
+        <a href="/en/tools/kaplan-meier-survival/">Kaplan-Meier Survival</a>
+        <a href="/en/tools/bland-altman-plot/">Bland-Altman Agreement</a>
+        <a href="/en/tools/iramuteq-reinert-web/">IRaMuTeQ / Reinert Web</a>
       </div>
 
       <div class="bvc-ftr-col">
-        <p class="bvc-ftr-h">Psicosocial LATAM</p>
-        <a href="/nom-035/">NOM-035 México (STPS)</a>
-        <a href="/riesgo-psicosocial-ecuador/">Riesgo Psicosocial Ecuador (MDT-58)</a>
-        <a href="/riesgo-psicosocial-ecuador/recursos/">Recursos MDT-58 / SUT Ecuador</a>
-        <a href="/riesgo-psicosocial-colombia/">Riesgo Psicosocial Colombia (Res. 2764)</a>
-        <a href="/riesgo-psicosocial-peru/">Riesgo Psicosocial Perú (SUNAFIL)</a>
-        <a href="/riesgo-psicosocial-chile/">Riesgo Psicosocial Chile (CEAL-SM)</a>
-        <a href="/riesgo-psicosocial-espana/">Riesgo Psicosocial España (F-PSICO 4.1)</a>
+        <p class="bvc-ftr-h">Open Data &amp; API</p>
+        <a href="/en/datasets/">Croissant 1.0 Datasets</a>
+        <a href="/en/survey-data-cleaner/">Survey Data Cleaner (EN)</a>
+        <a href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">REST API &amp; Remote MCP</a>
+        <a href="/developers/">Developer Docs (ES)</a>
+        <a href="/v/">Verify SHA-256 Receipt</a>
       </div>
 
       <div class="bvc-ftr-col">
-        <p class="bvc-ftr-h">Tesis y calculadoras</p>
-        <a href="/tesis/">Guía y matriz para tesis</a>
-        <a href="/herramientas/">27 herramientas APA 7 gratis</a>
-        <a href="/herramientas/conversor-tamano-efecto/">Conversor de tamaño del efecto</a>
-        <a href="/instituciones/#planes">Planes y capacidades</a>
-        <a href="/colaborar/">Colaborar con baremos</a>
-        <a href="/app/" rel="nofollow">Mi cuenta</a>
+        <p class="bvc-ftr-h">Studio Languages</p>
+        <a href="/en/studio/" hreflang="en">English (EN)</a>
+        <a href="/studio/" hreflang="es">Español (ES)</a>
+        <a href="/pt/studio/" hreflang="pt">Português (PT)</a>
+        <a href="/fr/studio/" hreflang="fr">Français (FR)</a>
+        <a href="/de/studio/" hreflang="de">Deutsch (DE)</a>
       </div>
 
       <div class="bvc-ftr-col">
-        <p class="bvc-ftr-h">Proyecto y API</p>
-        <a href="/nosotros/">Acerca del proyecto</a>
-        <a href="/impacto/">Transparencia y estado</a>
-        <a href="/privacidad/">Privacidad y anonimato</a>
-        <a href="/terminos/">Términos y reembolsos</a>
-        <a href="/permanencia/">Preservación y DOIs</a>
-        <a href="/developers/">Para programadores (API y código)</a>
-        <a href="/en/">English Docs (EN)</a>
+        <p class="bvc-ftr-h">Governance &amp; Legal</p>
+        <a href="/nosotros/">Authorship &amp; ORCID</a>
+        <a href="/impacto/">Transparency &amp; Status</a>
+        <a href="/privacidad/">Zero-PII Privacy</a>
+        <a href="/terminos/">Terms &amp; Refunds</a>
+        <a href="/permanencia/">Preservation &amp; DOIs</a>
       </div>
     </div>
     <div class="bvc-ftr-bot">
-      <span>© 2026 BIVEC Open Lab · Proyecto independiente de ciencia abierta</span>
-      <span>Anónimo por diseño · Fuentes primarias citadas · Licencias abiertas CC BY / MIT</span>
+      <span>© 2026 BIVEC Open Lab · Independent Open-Science Laboratory</span>
+      <span>100% Browser-Local (0-Upload) · Primary Sources Cited · CC BY / MIT</span>
     </div>
   </div>
 </footer>

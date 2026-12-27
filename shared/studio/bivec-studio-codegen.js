@@ -1,0 +1,348 @@
+/* BIVEC Studio v21 — Dual Reproducible Script Generator (R + Python) & 5-Language Methods/Citation Engine */
+(function (global) {
+  "use strict";
+
+  function decFmt(v, d, sep) {
+    if (!Number.isFinite(v)) return "NA";
+    const s = v.toFixed(d == null ? 2 : d);
+    return sep === "," ? s.replace(".", ",") : s;
+  }
+
+  function pFmt(p, sep) {
+    if (!Number.isFinite(p)) return "NA";
+    if (p < 0.001) return "< 0" + (sep || ".") + "001";
+    const s = p.toFixed(3);
+    return sep === "," ? s.replace(".", ",") : s;
+  }
+
+  function escR(s) { return String(s || "").replace(/\\/g, "\\\\").replace(/"/g, '\\"'); }
+
+  // =========================================================================
+  // 1. REPRODUCIBLE R SCRIPT GENERATOR
+  // =========================================================================
+  function generateRScript(moduleId, state, result) {
+    const fn = escR((state.dataset && state.dataset.meta && state.dataset.meta.fileName) || "dataset.csv");
+    const isSav = fn.toLowerCase().endsWith(".sav") || fn.toLowerCase().endsWith(".zsav");
+    const isXlsx = fn.toLowerCase().endsWith(".xlsx");
+    const readLine = isSav
+      ? `library(haven)\ndf <- read_sav("${fn}") |> mutate(across(where(is.labelled), as_factor))`
+      : (isXlsx
+        ? `library(readxl)\ndf <- read_excel("${fn}")`
+        : `df <- read.csv("${fn}", stringsAsFactors = FALSE)`);
+
+    const hdr = [
+      "# ======================================================================",
+      "# BIVEC Studio v21 — Reproducible R Script (Anti-Reviewer #2 Audit)",
+      "# Generated 100% locally in browser · https://somosbivec.com/",
+      "# ======================================================================",
+      "library(dplyr)",
+      readLine,
+      ""
+    ].join("\n");
+
+    if (moduleId === "table1") {
+      const grp = state.opts.groupCol ? `"${escR(state.opts.groupCol)}"` : "NULL";
+      const vars = (state.opts.vars || []).map(v => `"${escR(v)}"`).join(", ");
+      return hdr + [
+        "library(gtsummary)",
+        "library(tableone)",
+        `vars <- c(${vars})`,
+        `# 1) Publication Table 1 (gtsummary)`,
+        `tbl <- df |> select(all_of(c(${state.opts.groupCol ? grp + ", " : ""}vars))) |>`,
+        `  tbl_summary(by = ${grp}, missing = "ifany") |>`,
+        (state.opts.groupCol ? `  add_p() |> add_overall() |> add_difference()` : `  bold_labels()`),
+        "print(tbl)",
+        "",
+        "# 2) Standardized Mean Differences (tableone · Yang & Dalton 2012)",
+        state.opts.groupCol
+          ? `t1 <- CreateTableOne(vars = vars, strata = ${grp}, data = df, test = TRUE)\nprint(t1, smd = TRUE, nonnormal = vars)`
+          : `t1 <- CreateTableOne(vars = vars, data = df)\nprint(t1)`
+      ].join("\n");
+    }
+
+    if (moduleId === "bioplot") {
+      const g = escR(state.opts.groupCol), y = escR(state.opts.valueCol);
+      const rep = state.opts.replicateCol ? escR(state.opts.replicateCol) : "";
+      return hdr + [
+        "library(ggplot2)",
+        `# Omnibus test (${result.nonParam ? "Non-parametric" : "Parametric"})`,
+        result.nonParam
+          ? `kruskal.test(${y} ~ ${g}, data = df)`
+          : `oneway.test(${y} ~ ${g}, data = df, var.equal = FALSE)`,
+        "",
+        "# Publication-ready figure (ggplot2)",
+        `p <- ggplot(df, aes(x = factor(${g}), y = ${y}, fill = factor(${g}))) +`,
+        (state.opts.plotStyle === "violin" ? `  geom_violin(alpha = 0.25, trim = FALSE) +\n  geom_boxplot(width = 0.18, outlier.shape = NA) +` : `  geom_boxplot(alpha = 0.25, outlier.shape = NA) +`),
+        (rep ? `  geom_jitter(aes(color = factor(${rep})), width = 0.15, alpha = 0.55) +` : `  geom_jitter(width = 0.15, alpha = 0.6) +`),
+        `  theme_classic(base_size = 11) + labs(x = "${g}", y = "${y}")`,
+        `ggsave("bivec_bioplot_600dpi.tiff", p, width = 183, height = 118, units = "mm", dpi = 600, compression = "lzw")`
+      ].join("\n");
+    }
+
+    if (moduleId === "roc") {
+      const out = escR(state.opts.outcomeCol);
+      const mk = (state.opts.markers || []).map(escR);
+      const lines = [
+        "library(pROC)",
+        `# Sun & Xu (2014) exact DeLong test (${result.paired ? "paired" : "unpaired"})`
+      ];
+      mk.forEach((m, i) => {
+        lines.push(`roc_${i + 1} <- roc(df[["${out}"]], df[["${m}"]], ci = TRUE, quiet = TRUE)`);
+        lines.push(`print(roc_${i + 1}); print(coords(roc_${i + 1}, "best", best.method = "youden"))`);
+      });
+      if (mk.length >= 2) {
+        lines.push(`roc.test(roc_1, roc_2, method = "delong", paired = ${result.paired ? "TRUE" : "FALSE"})`);
+      }
+      return hdr + lines.join("\n");
+    }
+
+    if (moduleId === "km") {
+      const t = escR(state.opts.timeCol), e = escR(state.opts.eventCol), g = escR(state.opts.groupCol || "1");
+      const ct = escR(state.opts.confType || "log-log");
+      return hdr + [
+        "library(survival)",
+        `fit <- survfit(Surv(${t}, ${e}) ~ ${state.opts.groupCol ? g : "1"}, data = df, conf.type = "${ct}")`,
+        "print(fit)",
+        state.opts.groupCol ? `survdiff(Surv(${t}, ${e}) ~ ${g}, data = df, rho = 0)  # Mantel-Haenszel Log-Rank` : "",
+        state.opts.groupCol ? `survdiff(Surv(${t}, ${e}) ~ ${g}, data = df, rho = 1)  # Peto-Peto / Breslow` : ""
+      ].filter(Boolean).join("\n");
+    }
+
+    if (moduleId === "bland_altman") {
+      const a = escR(state.opts.methodA), b = escR(state.opts.methodB);
+      return hdr + [
+        `a <- df[["${a}"]]; b <- df[["${b}"]]`,
+        "ok <- is.finite(a) & is.finite(b); a <- a[ok]; b <- b[ok]",
+        "avg <- (a + b) / 2; diff <- a - b",
+        "bias <- mean(diff); sd_d <- sd(diff); n <- length(diff)",
+        "loa_lo <- bias - 1.959964 * sd_d; loa_hi <- bias + 1.959964 * sd_d",
+        "cat(sprintf('Bias = %.3f, SD = %.3f, LoA = [%.3f, %.3f]\\n', bias, sd_d, loa_lo, loa_hi))",
+        "shapiro.test(diff)",
+        "summary(lm(diff ~ avg))  # Proportional bias check"
+      ].join("\n");
+    }
+
+    if (moduleId === "iramuteq") {
+      const k = (result && result.classes && result.classes.length) || 4;
+      return [
+        "# ======================================================================",
+        "# BIVEC Studio v21 — Reproducible R Reinert / IRaMuTeQ Script (rainette)",
+        "# ======================================================================",
+        "library(quanteda)",
+        "library(rainette)",
+        `# Load your corpus (same segments analyzed in BIVEC IRaMuTeQ Web)`,
+        `raw_txt <- readLines("${fn}", encoding = "UTF-8")`,
+        "corp <- corpus(raw_txt)",
+        "segs <- split_segments(corp, segment_size = 40)",
+        `toks <- tokens(segs, remove_punct = TRUE, remove_numbers = TRUE) |> tokens_tolower() |> tokens_remove(stopwords("${state.lang || "es"}"))`,
+        "dtm <- dfm(toks) |> dfm_trim(min_termfreq = 3)",
+        `res <- rainette(dtm, k = ${k}, min_segment_size = 10)`,
+        "rainette_plot(res, dtm, k = " + k + ")"
+      ].join("\n");
+    }
+    return hdr;
+  }
+
+  // =========================================================================
+  // 2. REPRODUCIBLE PYTHON SCRIPT GENERATOR
+  // =========================================================================
+  function generatePythonScript(moduleId, state, result) {
+    const fn = escR((state.dataset && state.dataset.meta && state.dataset.meta.fileName) || "dataset.csv");
+    const isSav = fn.toLowerCase().endsWith(".sav") || fn.toLowerCase().endsWith(".zsav");
+    const isXlsx = fn.toLowerCase().endsWith(".xlsx");
+    const readLine = isSav
+      ? `import pyreadstat\ndf, meta = pyreadstat.read_sav("${fn}", apply_value_formats=True)`
+      : (isXlsx
+        ? `df = pd.read_excel("${fn}")`
+        : `df = pd.read_csv("${fn}")`);
+
+    const hdr = [
+      "# ======================================================================",
+      "# BIVEC Studio v21 — Reproducible Python Script (SciPy / statsmodels)",
+      "# Generated 100% locally in browser · https://somosbivec.com/",
+      "# ======================================================================",
+      "import numpy as np",
+      "import pandas as pd",
+      "from scipy import stats",
+      readLine,
+      ""
+    ].join("\n");
+
+    if (moduleId === "table1") {
+      const grp = state.opts.groupCol ? `"${escR(state.opts.groupCol)}"` : "None";
+      const vars = (state.opts.vars || []).map(v => `"${escR(v)}"`).join(", ");
+      return hdr + [
+        `group_col = ${grp}`,
+        `variables = [${vars}]`,
+        "for v in variables:",
+        "    if pd.api.types.is_numeric_dtype(df[v]):",
+        "        s = df[v].dropna()",
+        "        w, p_sw = stats.shapiro(s) if 3 <= len(s) <= 5000 else (np.nan, np.nan)",
+        "        print(f'{v}: mean={s.mean():.2f}, sd={s.std():.2f}, median={s.median():.2f}, Shapiro p={p_sw:.4f}')",
+        "    else:",
+        "        print(df[v].value_counts(dropna=False))"
+      ].join("\n");
+    }
+
+    if (moduleId === "bioplot") {
+      const g = escR(state.opts.groupCol), y = escR(state.opts.valueCol);
+      return hdr + [
+        "import matplotlib.pyplot as plt",
+        `groups = [sub["${y}"].dropna().values for _, sub in df.groupby("${g}")]`,
+        result.nonParam
+          ? "stat, pval = stats.kruskal(*groups)\nprint(f'Kruskal-Wallis H={stat:.3f}, p={pval:.4g}')"
+          : "stat, pval = stats.f_oneway(*groups)\nprint(f'One-way ANOVA F={stat:.3f}, p={pval:.4g}')",
+        `df.boxplot(column="${y}", by="${g}")`,
+        'plt.savefig("bivec_bioplot_600dpi.tiff", dpi=600, bbox_inches="tight")'
+      ].join("\n");
+    }
+
+    if (moduleId === "roc") {
+      const out = escR(state.opts.outcomeCol);
+      const mk = (state.opts.markers || []).map(escR);
+      return hdr + [
+        "from sklearn.metrics import roc_curve, roc_auc_score",
+        `y_true = (df["${out}"].astype(str) == "${escR(result.posClass)}").astype(int)`,
+        `for col in [${mk.map(m => `"${m}"`).join(", ")}]:`,
+        "    valid = df[col].notna()",
+        "    auc = roc_auc_score(y_true[valid], df.loc[valid, col])",
+        "    if auc < 0.5: auc = 1.0 - auc",
+        "    print(f'{col}: AUC = {auc:.4f}')"
+      ].join("\n");
+    }
+
+    if (moduleId === "km") {
+      const t = escR(state.opts.timeCol), e = escR(state.opts.eventCol), g = escR(state.opts.groupCol || "");
+      return hdr + [
+        "from lifelines import KaplanMeierFitter",
+        "from lifelines.statistics import multivariate_logrank_test",
+        `kmf = KaplanMeierFitter()`,
+        g
+          ? `for grp, sub in df.groupby("${g}"):\n    kmf.fit(sub["${t}"], event_observed=sub["${e}"], label=str(grp))\n    print(grp, "median =", kmf.median_survival_time_)\nprint(multivariate_logrank_test(df["${t}"], df["${g}"], df["${e}"]).summary)`
+          : `kmf.fit(df["${t}"], event_observed=df["${e}"])\nprint("median =", kmf.median_survival_time_)`
+      ].join("\n");
+    }
+
+    if (moduleId === "bland_altman") {
+      const a = escR(state.opts.methodA), b = escR(state.opts.methodB);
+      return hdr + [
+        `sub = df[["${a}", "${b}"]].dropna()`,
+        `a, b = sub["${a}"].values, sub["${b}"].values`,
+        "avg, diff = (a + b) / 2.0, a - b",
+        "bias, sd_d = diff.mean(), diff.std(ddof=1)",
+        "print(f'Bias = {bias:.3f}, SD = {sd_d:.3f}, LoA = [{bias - 1.96*sd_d:.3f}, {bias + 1.96*sd_d:.3f}]')",
+        "print('Shapiro-Wilk:', stats.shapiro(diff))",
+        "print('Proportional bias:', stats.linregress(avg, diff))"
+      ].join("\n");
+    }
+
+    return hdr + [
+      "# Reinert Lexical Classification (TF-IDF + SVD / Correspondence Analysis)",
+      "from sklearn.feature_extraction.text import CountVectorizer",
+      "print('Run the R rainette script for exact Reinert CHD reproduction.')"
+    ].join("\n");
+  }
+
+  // =========================================================================
+  // 3. 5-LANGUAGE METHODS & RESULTS PARAGRAPH + CITATION GENERATOR
+  // =========================================================================
+  function generateMethodsText(moduleId, outLang, state, result) {
+    const lang = outLang || "en";
+    const sep = lang === "en" ? "." : ",";
+    const toolUrl = (typeof location !== "undefined" ? location.origin + location.pathname : "https://somosbivec.com/en/studio/");
+
+    if (moduleId === "table1") {
+      const n = result.totalN;
+      const gStr = result.groupNames.length ? result.groupNames.join(" vs. ") : "overall cohort";
+      const map = {
+        en: `Baseline characteristics (N = ${n}; ${gStr}) were summarized using BIVEC Studio v21 (100% browser-local execution, 0 bytes uploaded; ${toolUrl}). Normality of continuous variables was assessed with the Shapiro-Wilk test (Royston AS R94); normally distributed variables are reported as mean ± SD (Welch t-test or one-way ANOVA) and skewed variables as median [IQR] (Mann-Whitney U or Kruskal-Wallis test). Categorical variables are reported as n (%) and compared via Pearson χ² or Fisher exact test. Standardized mean differences (SMD) were computed using pooled unweighted variance and Yang & Dalton (2012) multinomial distance.`,
+        es: `Las características basales (N = ${n}; ${gStr}) se resumieron en BIVEC Studio v21 (ejecución 100 % local en navegador, 0 bytes subidos; ${toolUrl}). La normalidad de variables continuas se evaluó con Shapiro-Wilk (Royston AS R94); las variables normales se presentan como media ± DE (t de Welch o ANOVA) y las asimétricas como mediana [RIC] (U de Mann-Whitney o Kruskal-Wallis). Las categóricas se reportan como n (%) mediante χ² de Pearson o prueba exacta de Fisher, acompañadas de diferencias estandarizadas de medias (SMD; Yang & Dalton, 2012).`,
+        pt: `As características basais (N = ${n}; ${gStr}) foram resumidas no BIVEC Studio v21 (execução 100% local no navegador, 0 bytes enviados; ${toolUrl}). A normalidade das variáveis contínuas foi verificada pelo teste de Shapiro-Wilk (Royston AS R94); variáveis normais são expressas como média ± DP (t de Welch ou ANOVA) e assimétricas como mediana [IIQ] (Mann-Whitney ou Kruskal-Wallis). Variáveis categóricas são apresentadas como n (%) (χ² de Pearson ou teste exato de Fisher) com diferença média padronizada (SMD; Yang & Dalton, 2012).`,
+        fr: `Les caractéristiques initiales (N = ${n} ; ${gStr}) ont été synthétisées avec BIVEC Studio v21 (calcul 100 % local, aucun transfert serveur ; ${toolUrl}). La normalité des variables continues a été évaluée par le test de Shapiro-Wilk (Royston AS R94) ; les variables normales sont exprimées en moyenne ± ET (test t de Welch ou ANOVA) et les asymétriques en médiane [IIQ] (Mann-Whitney ou Kruskal-Wallis). Les variables catégorielles sont décrites en n (%) (χ² ou test exact de Fisher) avec différence moyenne standardisée (SMD).`,
+        de: `Die Basischarakteristika (N = ${n}; ${gStr}) wurden lokal in BIVEC Studio v21 ohne Server-Upload analysiert (${toolUrl}). Die Normalverteilung stetiger Variablen wurde mittels Shapiro-Wilk-Test (Royston AS R94) geprüft; normalverteilte Variablen werden als Mittelwert ± SD (Welch-t-Test bzw. ANOVA), schiefe Variablen als Median [IQR] (Mann-Whitney-U- oder Kruskal-Wallis-Test) angegeben. Kategoriale Merkmale werden als n (%) mittels χ²- oder exaktem Fisher-Test sowie standardisierter Mittelwertdifferenz (SMD) verglichen.`
+      };
+      return map[lang] || map.en;
+    }
+
+    if (moduleId === "bioplot") {
+      const pStr = pFmt(result.omnibus.p, sep);
+      const map = {
+        en: `Group distributions of ${result.valueCol} across ${result.groupCol} (N = ${result.totalN}) were compared using ${result.omnibus.test} (p = ${pStr}) with pairwise post-hoc comparisons adjusted via ${result.adjMethod} in BIVEC Studio v21 (${toolUrl}). Publication figures were exported at 600 DPI with colorblind-safe palettes.`,
+        es: `Las distribuciones de ${result.valueCol} según ${result.groupCol} (N = ${result.totalN}) se compararon mediante ${result.omnibus.test} (p = ${pStr}) con comparaciones post-hoc ajustadas por ${result.adjMethod} en BIVEC Studio v21 (${toolUrl}), exportando figuras vectoriales y a 600 DPI.`,
+        pt: `As distribuições de ${result.valueCol} por ${result.groupCol} (N = ${result.totalN}) foram comparadas por ${result.omnibus.test} (p = ${pStr}) com comparações post-hoc ajustadas por ${result.adjMethod} no BIVEC Studio v21 (${toolUrl}), com figuras a 600 DPI.`,
+        fr: `Les distributions de ${result.valueCol} selon ${result.groupCol} (N = ${result.totalN}) ont été comparées par ${result.omnibus.test} (p = ${pStr}) avec ajustement post-hoc (${result.adjMethod}) dans BIVEC Studio v21 (${toolUrl}).`,
+        de: `Die Verteilungen von ${result.valueCol} nach ${result.groupCol} (N = ${result.totalN}) wurden mittels ${result.omnibus.test} (p = ${pStr}) und Post-hoc-Korrektur (${result.adjMethod}) in BIVEC Studio v21 (${toolUrl}) verglichen.`
+      };
+      return map[lang] || map.en;
+    }
+
+    if (moduleId === "roc") {
+      const c0 = result.curves[0];
+      const aucTxt = c0 ? `${c0.marker}: AUC = ${decFmt(c0.auc, 3, sep)} (95% CI ${decFmt(c0.ciLo, 3, sep)}–${decFmt(c0.ciHi, 3, sep)})` : "";
+      const cmp = result.comparisons[0];
+      const cmpTxt = cmp ? ` DeLong comparison (${cmp.m1} vs. ${cmp.m2}): ΔAUC = ${decFmt(cmp.diff, 3, sep)}, Z = ${decFmt(cmp.z, 2, sep)}, p = ${pFmt(cmp.p, sep)}.` : "";
+      const map = {
+        en: `Diagnostic discrimination for ${result.outcomeCol} (${result.posClass}) was evaluated via ROC curves with exact DeLong 95% confidence intervals (Sun & Xu, 2014) and Youden's J optimal cutoffs (Clopper-Pearson exact 95% CI) in BIVEC Studio v21 (${toolUrl}). ${aucTxt}.${cmpTxt}`,
+        es: `La capacidad discriminativa para ${result.outcomeCol} (${result.posClass}) se evaluó mediante curvas ROC con IC 95 % exactos de DeLong (Sun & Xu, 2014) y punto de corte óptimo de Youden (IC 95 % Clopper-Pearson) en BIVEC Studio v21 (${toolUrl}). ${aucTxt}.${cmpTxt}`,
+        pt: `A acurácia diagnóstica para ${result.outcomeCol} (${result.posClass}) foi avaliada por curvas ROC com IC 95% exato de DeLong (Sun & Xu, 2014) e ponto de corte ótimo de Youden (IC Clopper-Pearson) no BIVEC Studio v21 (${toolUrl}). ${aucTxt}.${cmpTxt}`,
+        fr: `La performance diagnostique pour ${result.outcomeCol} (${result.posClass}) a été évaluée par courbes ROC avec IC 95 % exact de DeLong (Sun & Xu, 2014) et seuil optimal de Youden dans BIVEC Studio v21 (${toolUrl}). ${aucTxt}.${cmpTxt}`,
+        de: `Die diagnostische Trennschärfe für ${result.outcomeCol} (${result.posClass}) wurde mittels ROC-Kurven, exakten DeLong-95%-KI (Sun & Xu, 2014) und Youden-Index in BIVEC Studio v21 (${toolUrl}) bestimmt. ${aucTxt}.${cmpTxt}`
+      };
+      return map[lang] || map.en;
+    }
+
+    if (moduleId === "km") {
+      const lr = result.logRank;
+      const lrTxt = Number.isFinite(lr.p) ? `Log-Rank χ² = ${decFmt(lr.chi2, 2, sep)}, p = ${pFmt(lr.p, sep)}` : "";
+      const map = {
+        en: `Time-to-event curves (N = ${result.totalN}) were estimated via the Kaplan-Meier method with ${result.confType} Greenwood 95% confidence bands and compared using the Mantel-Haenszel Log-Rank test (${lrTxt}) in BIVEC Studio v21 (${toolUrl}).`,
+        es: `Las curvas de supervivencia (N = ${result.totalN}) se estimaron mediante el método de Kaplan-Meier con bandas de confianza al 95 % (${result.confType}) y se compararon con la prueba Log-Rank de Mantel-Haenszel (${lrTxt}) en BIVEC Studio v21 (${toolUrl}).`,
+        pt: `As curvas de sobrevida (N = ${result.totalN}) foram estimadas pelo método de Kaplan-Meier com IC 95% (${result.confType}) e comparadas pelo teste Log-Rank de Mantel-Haenszel (${lrTxt}) no BIVEC Studio v21 (${toolUrl}).`,
+        fr: `Les courbes de survie (N = ${result.totalN}) ont été estimées selon Kaplan-Meier (IC 95 % ${result.confType}) et comparées par test du Log-Rank de Mantel-Haenszel (${lrTxt}) dans BIVEC Studio v21 (${toolUrl}).`,
+        de: `Überlebenskurven (N = ${result.totalN}) wurden nach Kaplan-Meier (${result.confType}-95%-KI) geschätzt und mit dem Mantel-Haenszel-Log-Rank-Test (${lrTxt}) in BIVEC Studio v21 (${toolUrl}) verglichen.`
+      };
+      return map[lang] || map.en;
+    }
+
+    if (moduleId === "bland_altman") {
+      const statsTxt = `bias = ${decFmt(result.bias, 2, sep)} (95% CI ${decFmt(result.biasCI[0], 2, sep)} to ${decFmt(result.biasCI[1], 2, sep)}), 95% LoA = [${decFmt(result.loaLo, 2, sep)}, ${decFmt(result.loaHi, 2, sep)}], Lin's CCC = ${decFmt(result.ccc, 3, sep)}`;
+      const map = {
+        en: `Agreement between ${result.colA} and ${result.colB} (n = ${result.n}) was evaluated using Bland-Altman analysis (1986) in BIVEC Studio v21 (${toolUrl}): ${statsTxt}; proportional bias slope p = ${pFmt(result.pProp, sep)}.`,
+        es: `La concordancia entre ${result.colA} y ${result.colB} (n = ${result.n}) se analizó mediante el método de Bland-Altman (1986) en BIVEC Studio v21 (${toolUrl}): ${statsTxt}; sesgo proporcional p = ${pFmt(result.pProp, sep)}.`,
+        pt: `A concordância entre ${result.colA} e ${result.colB} (n = ${result.n}) foi avaliada pelo método de Bland-Altman (1986) no BIVEC Studio v21 (${toolUrl}): ${statsTxt}; viés proporcional p = ${pFmt(result.pProp, sep)}.`,
+        fr: `La concordance entre ${result.colA} et ${result.colB} (n = ${result.n}) a été évaluée par analyse de Bland-Altman (1986) dans BIVEC Studio v21 (${toolUrl}) : ${statsTxt} ; biais proportionnel p = ${pFmt(result.pProp, sep)}.`,
+        de: `Die Übereinstimmung zwischen ${result.colA} und ${result.colB} (n = ${result.n}) wurde mittels Bland-Altman-Analyse (1986) in BIVEC Studio v21 (${toolUrl}) geprüft: ${statsTxt}; proportionaler Bias p = ${pFmt(result.pProp, sep)}.`
+      };
+      return map[lang] || map.en;
+    }
+
+    if (moduleId === "iramuteq") {
+      const k = result.classes.length;
+      const ret = decFmt(result.retentionPct, 1, sep);
+      const map = {
+        en: `Textual analysis was performed locally using Reinert's Descending Hierarchical Classification (DHC) and Correspondence Factor Analysis (CA) in BIVEC IRaMuTeQ Web v21 (${toolUrl}; 0 bytes uploaded). Of ${result.totalSegments} elementary context units (ECUs), ${result.classifiedCount} (${ret}%) were retained across ${k} stable lexical classes (χ² ≥ 3.84, p < .05).`,
+        es: `El análisis lexicométrico se realizó localmente mediante Clasificación Jerárquica Descendente (CHD, método de Reinert) y Análisis Factorial de Correspondencias (AFC) en BIVEC IRaMuTeQ Web v21 (${toolUrl}; 0 bytes subidos). Se clasificaron ${result.classifiedCount} de ${result.totalSegments} segmentos textuales (${ret} %) en ${k} clases léxicas (χ² ≥ 3,84; p < 0,05).`,
+        pt: `A análise textual foi conduzida localmente pela Classificação Hierárquica Descendente (CHD, método de Reinert) e Análise Fatorial de Correspondência (AFC) no BIVEC IRaMuTeQ Web v21 (${toolUrl}; 0 bytes enviados). Foram aproveitados ${result.classifiedCount} de ${result.totalSegments} segmentos de texto (${ret}%) em ${k} classes lexicais (χ² ≥ 3,84; p < 0,05).`,
+        fr: `L'analyse textuelle a été réalisée localement par Classification Hiérarchique Descendante (CHD, méthode Reinert) et Analyse Factorielle des Correspondances (AFC) dans BIVEC IRaMuTeQ Web v21 (${toolUrl} ; aucun envoi serveur). ${result.classifiedCount} segments sur ${result.totalSegments} (${ret} %) ont été classés en ${k} classes lexicales (χ² ≥ 3,84 ; p < 0,05).`
+      };
+      return map[lang] || map.en;
+    }
+    return "";
+  }
+
+  function generateCitations(lang) {
+    const url = (typeof location !== "undefined" ? location.origin + location.pathname : "https://somosbivec.com/en/studio/");
+    return {
+      apa: `Imbaquingo Castro, J. A. (2026). BIVEC Studio: Zero-upload browser-local biostatistics, publication figures, and Reinert textual analysis (Version 21.0) [Computer software]. BIVEC Open Lab. ${url}`,
+      vancouver: `Imbaquingo Castro JA. BIVEC Studio: Zero-upload browser-local biostatistics, publication figures, and Reinert textual analysis [Internet]. Version 21.0. BIVEC Open Lab; 2026. Available from: ${url}`,
+      bibtex: `@software{bivec_studio_2026,\n  author = {Imbaquingo Castro, Jaime Alexander},\n  title = {{BIVEC Studio: Zero-Upload Browser-Local Biostatistics, Publication Figures, and Reinert Textual Analysis}},\n  year = {2026},\n  version = {21.0},\n  publisher = {BIVEC Open Lab},\n  url = {${url}}\n}`
+    };
+  }
+
+  global.BivecStudioCodegen = {
+    generateRScript,
+    generatePythonScript,
+    generateMethodsText,
+    generateCitations
+  };
+})(typeof window !== "undefined" ? window : globalThis);

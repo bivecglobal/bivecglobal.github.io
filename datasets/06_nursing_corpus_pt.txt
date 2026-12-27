@@ -1,0 +1,119 @@
+**** *id_01 *unidad_uti *turno_noite *exp_alta *tema_1
+O plantão noturno na unidade tem sobrecarga intensa porque o dimensionamento de enfermagem está abaixo do mínimo recomendado. Fazemos dobra de escala quase toda semana, falta técnico de enfermagem e o cansaço físico compromete a vigilância dos monitores. A jornada prolongada sem pausa adequada aumenta a fadiga crônica, a dor lombar e o esgotamento ao final do plantão.
+
+**** *id_02 *unidad_emergencia *turno_noite *exp_media *tema_1
+Fazemos dobra de escala quase toda semana, falta técnico de enfermagem e o cansaço físico compromete a vigilância dos monitores. A jornada prolongada sem pausa adequada aumenta a fadiga crônica, a dor lombar e o esgotamento ao final do plantão. Com poucos profissionais na escala, acumulamos preparo de medicação, prontuário eletrônico e admissão simultânea de pacientes graves.
+
+**** *id_03 *unidad_clinica *turno_noite *exp_alta *tema_1
+A jornada prolongada sem pausa adequada aumenta a fadiga crônica, a dor lombar e o esgotamento ao final do plantão. Com poucos profissionais na escala, acumulamos preparo de medicação, prontuário eletrônico e admissão simultânea de pacientes graves. A sobrecarga administrativa e a falta de reposição nas férias geram exaustão contínua e risco de erro assistencial no plantão.
+
+**** *id_04 *unidad_primaria *turno_noite *exp_media *tema_1
+Com poucos profissionais na escala, acumulamos preparo de medicação, prontuário eletrônico e admissão simultânea de pacientes graves. A sobrecarga administrativa e a falta de reposição nas férias geram exaustão contínua e risco de erro assistencial no plantão. O plantão noturno na unidade tem sobrecarga intensa porque o dimensionamento de enfermagem está abaixo do mínimo recomendado.
+
+**** *id_05 *unidad_uti *turno_noite *exp_alta *tema_1
+A sobrecarga administrativa e a falta de reposição nas férias geram exaustão contínua e risco de erro assistencial no plantão. O plantão noturno na unidade tem sobrecarga intensa porque o dimensionamento de enfermagem está abaixo do mínimo recomendado. Fazemos dobra de escala quase toda semana, falta técnico de enfermagem e o cansaço físico compromete a vigilância dos monitores.
+
+**** *id_06 *unidad_emergencia *turno_noite *exp_media *tema_1
+O plantão noturno na unidade tem sobrecarga intensa porque o dimensionamento de enfermagem está abaixo do mínimo recomendado. Fazemos dobra de escala quase toda semana, falta técnico de enfermagem e o cansaço físico compromete a vigilância dos monitores. A jornada prolongada sem pausa adequada aumenta a fadiga crônica, a dor lombar e o esgotamento ao final do plantão.
+
+**** *id_07 *unidad_clinica *turno_noite *exp_alta *tema_1
+Fazemos dobra de escala quase toda semana, falta técnico de enfermagem e o cansaço físico compromete a vigilância dos monitores. A jornada prolongada sem pausa adequada aumenta a fadiga crônica, a dor lombar e o esgotamento ao final do plantão. Com poucos profissionais na escala, acumulamos preparo de medicação, prontuário eletrônico e admissão simultânea de pacientes graves.
+
+**** *id_08 *unidad_primaria *turno_dia *exp_media *tema_1
+A jornada prolongada sem pausa adequada aumenta a fadiga crônica, a dor lombar e o esgotamento ao final do plantão. Com poucos profissionais na escala, acumulamos preparo de medicação, prontuário eletrônico e admissão simultânea de pacientes graves. A sobrecarga administrativa e a falta de reposição nas férias geram exaustão contínua e risco de erro assistencial no plantão.
+
+**** *id_09 *unidad_uti *turno_noite *exp_alta *tema_1
+Com poucos profissionais na escala, acumulamos preparo de medicação, prontuário eletrônico e admissão simultânea de pacientes graves. A sobrecarga administrativa e a falta de reposição nas férias geram exaustão contínua e risco de erro assistencial no plantão. O plantão noturno na unidade tem sobrecarga intensa porque o dimensionamento de enfermagem está abaixo do mínimo recomendado.
+
+**** *id_10 *unidad_emergencia *turno_dia *exp_media *tema_1
+A sobrecarga administrativa e a falta de reposição nas férias geram exaustão contínua e risco de erro assistencial no plantão. O plantão noturno na unidade tem sobrecarga intensa porque o dimensionamento de enfermagem está abaixo do mínimo recomendado. Fazemos dobra de escala quase toda semana, falta técnico de enfermagem e o cansaço físico compromete a vigilância dos monitores.
+
+**** *id_11 *unidad_emergencia *turno_noite *exp_alta *tema_2
+Acolher a família durante o luto hospitalar exige escuta qualificada, empatia e preparo emocional contínuo da equipe. Quando o paciente recebe alta após semanas internado, sentimos sentido profundo no cuidado humanizado e no vínculo terapêutico. A dor do paciente terminal e a angústia dos familiares marcam nossa rotina, mas o cuidado digno traz propósito à enfermagem.
+
+**** *id_12 *unidad_clinica *turno_dia *exp_media *tema_2
+Quando o paciente recebe alta após semanas internado, sentimos sentido profundo no cuidado humanizado e no vínculo terapêutico. A dor do paciente terminal e a angústia dos familiares marcam nossa rotina, mas o cuidado digno traz propósito à enfermagem. Explicar o prognóstico com clareza aos familiares reduz o medo, fortalece a confiança e melhora a adesão ao tratamento clínico.
+
+**** *id_13 *unidad_primaria *turno_noite *exp_alta *tema_2
+A dor do paciente terminal e a angústia dos familiares marcam nossa rotina, mas o cuidado digno traz propósito à enfermagem. Explicar o prognóstico com clareza aos familiares reduz o medo, fortalece a confiança e melhora a adesão ao tratamento clínico. O vínculo humano com o paciente e o acolhimento familiar dão sentido diário ao nosso trabalho assistencial na enfermaria.
+
+**** *id_14 *unidad_uti *turno_dia *exp_media *tema_2
+Explicar o prognóstico com clareza aos familiares reduz o medo, fortalece a confiança e melhora a adesão ao tratamento clínico. O vínculo humano com o paciente e o acolhimento familiar dão sentido diário ao nosso trabalho assistencial na enfermaria. Acolher a família durante o luto hospitalar exige escuta qualificada, empatia e preparo emocional contínuo da equipe.
+
+**** *id_15 *unidad_emergencia *turno_noite *exp_alta *tema_2
+O vínculo humano com o paciente e o acolhimento familiar dão sentido diário ao nosso trabalho assistencial na enfermaria. Acolher a família durante o luto hospitalar exige escuta qualificada, empatia e preparo emocional contínuo da equipe. Quando o paciente recebe alta após semanas internado, sentimos sentido profundo no cuidado humanizado e no vínculo terapêutico.
+
+**** *id_16 *unidad_clinica *turno_dia *exp_media *tema_2
+Acolher a família durante o luto hospitalar exige escuta qualificada, empatia e preparo emocional contínuo da equipe. Quando o paciente recebe alta após semanas internado, sentimos sentido profundo no cuidado humanizado e no vínculo terapêutico. A dor do paciente terminal e a angústia dos familiares marcam nossa rotina, mas o cuidado digno traz propósito à enfermagem.
+
+**** *id_17 *unidad_primaria *turno_noite *exp_alta *tema_2
+Quando o paciente recebe alta após semanas internado, sentimos sentido profundo no cuidado humanizado e no vínculo terapêutico. A dor do paciente terminal e a angústia dos familiares marcam nossa rotina, mas o cuidado digno traz propósito à enfermagem. Explicar o prognóstico com clareza aos familiares reduz o medo, fortalece a confiança e melhora a adesão ao tratamento clínico.
+
+**** *id_18 *unidad_uti *turno_dia *exp_media *tema_2
+A dor do paciente terminal e a angústia dos familiares marcam nossa rotina, mas o cuidado digno traz propósito à enfermagem. Explicar o prognóstico com clareza aos familiares reduz o medo, fortalece a confiança e melhora a adesão ao tratamento clínico. O vínculo humano com o paciente e o acolhimento familiar dão sentido diário ao nosso trabalho assistencial na enfermaria.
+
+**** *id_19 *unidad_emergencia *turno_noite *exp_alta *tema_2
+Explicar o prognóstico com clareza aos familiares reduz o medo, fortalece a confiança e melhora a adesão ao tratamento clínico. O vínculo humano com o paciente e o acolhimento familiar dão sentido diário ao nosso trabalho assistencial na enfermaria. Acolher a família durante o luto hospitalar exige escuta qualificada, empatia e preparo emocional contínuo da equipe.
+
+**** *id_20 *unidad_clinica *turno_dia *exp_media *tema_2
+O vínculo humano com o paciente e o acolhimento familiar dão sentido diário ao nosso trabalho assistencial na enfermaria. Acolher a família durante o luto hospitalar exige escuta qualificada, empatia e preparo emocional contínuo da equipe. Quando o paciente recebe alta após semanas internado, sentimos sentido profundo no cuidado humanizado e no vínculo terapêutico.
+
+**** *id_21 *unidad_clinica *turno_noite *exp_alta *tema_3
+A comunicação clara entre coordenação, médicos e enfermeiros durante a passagem de plantão evita retrabalho e falhas de protocolo. Quando a liderança escuta a equipe multiprofissional e garante insumos básicos, o clima organizacional melhora rapidamente. Falta transparência da gestão hospitalar nas mudanças de protocolo clínico e no retorno sobre notificações de segurança.
+
+**** *id_22 *unidad_primaria *turno_dia *exp_media *tema_3
+Quando a liderança escuta a equipe multiprofissional e garante insumos básicos, o clima organizacional melhora rapidamente. Falta transparência da gestão hospitalar nas mudanças de protocolo clínico e no retorno sobre notificações de segurança. Reuniões breves de alinhamento com a chefia fortalecem a cooperação entre setores e reduzem conflitos na transferência de casos.
+
+**** *id_23 *unidad_uti *turno_noite *exp_alta *tema_3
+Falta transparência da gestão hospitalar nas mudanças de protocolo clínico e no retorno sobre notificações de segurança. Reuniões breves de alinhamento com a chefia fortalecem a cooperação entre setores e reduzem conflitos na transferência de casos. Uma liderança participativa que reconhece o esforço técnico da equipe promove segurança psicológica e retenção profissional.
+
+**** *id_24 *unidad_emergencia *turno_dia *exp_media *tema_3
+Reuniões breves de alinhamento com a chefia fortalecem a cooperação entre setores e reduzem conflitos na transferência de casos. Uma liderança participativa que reconhece o esforço técnico da equipe promove segurança psicológica e retenção profissional. A comunicação clara entre coordenação, médicos e enfermeiros durante a passagem de plantão evita retrabalho e falhas de protocolo.
+
+**** *id_25 *unidad_clinica *turno_noite *exp_alta *tema_3
+Uma liderança participativa que reconhece o esforço técnico da equipe promove segurança psicológica e retenção profissional. A comunicação clara entre coordenação, médicos e enfermeiros durante a passagem de plantão evita retrabalho e falhas de protocolo. Quando a liderança escuta a equipe multiprofissional e garante insumos básicos, o clima organizacional melhora rapidamente.
+
+**** *id_26 *unidad_primaria *turno_dia *exp_media *tema_3
+A comunicação clara entre coordenação, médicos e enfermeiros durante a passagem de plantão evita retrabalho e falhas de protocolo. Quando a liderança escuta a equipe multiprofissional e garante insumos básicos, o clima organizacional melhora rapidamente. Falta transparência da gestão hospitalar nas mudanças de protocolo clínico e no retorno sobre notificações de segurança.
+
+**** *id_27 *unidad_uti *turno_noite *exp_alta *tema_3
+Quando a liderança escuta a equipe multiprofissional e garante insumos básicos, o clima organizacional melhora rapidamente. Falta transparência da gestão hospitalar nas mudanças de protocolo clínico e no retorno sobre notificações de segurança. Reuniões breves de alinhamento com a chefia fortalecem a cooperação entre setores e reduzem conflitos na transferência de casos.
+
+**** *id_28 *unidad_emergencia *turno_dia *exp_media *tema_3
+Falta transparência da gestão hospitalar nas mudanças de protocolo clínico e no retorno sobre notificações de segurança. Reuniões breves de alinhamento com a chefia fortalecem a cooperação entre setores e reduzem conflitos na transferência de casos. Uma liderança participativa que reconhece o esforço técnico da equipe promove segurança psicológica e retenção profissional.
+
+**** *id_29 *unidad_clinica *turno_noite *exp_alta *tema_3
+Reuniões breves de alinhamento com a chefia fortalecem a cooperação entre setores e reduzem conflitos na transferência de casos. Uma liderança participativa que reconhece o esforço técnico da equipe promove segurança psicológica e retenção profissional. A comunicação clara entre coordenação, médicos e enfermeiros durante a passagem de plantão evita retrabalho e falhas de protocolo.
+
+**** *id_30 *unidad_primaria *turno_dia *exp_media *tema_3
+Uma liderança participativa que reconhece o esforço técnico da equipe promove segurança psicológica e retenção profissional. A comunicação clara entre coordenação, médicos e enfermeiros durante a passagem de plantão evita retrabalho e falhas de protocolo. Quando a liderança escuta a equipe multiprofissional e garante insumos básicos, o clima organizacional melhora rapidamente.
+
+**** *id_31 *unidad_primaria *turno_noite *exp_alta *tema_4
+Para proteger minha saúde mental fora do hospital, priorizo higiene do sono, caminhada matinal e acompanhamento psicológico. Depois de turnos difíceis, desconectar do celular de trabalho e conviver com amigos e família ajuda na recuperação emocional. A prática regular de atividade física, respiração consciente e terapia preventiva evita que o estresse vire síndrome de burnout.
+
+**** *id_32 *unidad_uti *turno_dia *exp_media *tema_4
+Depois de turnos difíceis, desconectar do celular de trabalho e conviver com amigos e família ajuda na recuperação emocional. A prática regular de atividade física, respiração consciente e terapia preventiva evita que o estresse vire síndrome de burnout. Dormir bem após o plantão noturno é o maior desafio, mas manter rotina de lazer e descanso preserva o equilíbrio pessoal.
+
+**** *id_33 *unidad_emergencia *turno_noite *exp_alta *tema_4
+A prática regular de atividade física, respiração consciente e terapia preventiva evita que o estresse vire síndrome de burnout. Dormir bem após o plantão noturno é o maior desafio, mas manter rotina de lazer e descanso preserva o equilíbrio pessoal. Buscar apoio psicológico sem estigma e estabelecer limites saudáveis entre hospital e casa sustenta minha saúde a longo prazo.
+
+**** *id_34 *unidad_clinica *turno_dia *exp_media *tema_4
+Dormir bem após o plantão noturno é o maior desafio, mas manter rotina de lazer e descanso preserva o equilíbrio pessoal. Buscar apoio psicológico sem estigma e estabelecer limites saudáveis entre hospital e casa sustenta minha saúde a longo prazo. Para proteger minha saúde mental fora do hospital, priorizo higiene do sono, caminhada matinal e acompanhamento psicológico.
+
+**** *id_35 *unidad_primaria *turno_noite *exp_alta *tema_4
+Buscar apoio psicológico sem estigma e estabelecer limites saudáveis entre hospital e casa sustenta minha saúde a longo prazo. Para proteger minha saúde mental fora do hospital, priorizo higiene do sono, caminhada matinal e acompanhamento psicológico. Depois de turnos difíceis, desconectar do celular de trabalho e conviver com amigos e família ajuda na recuperação emocional.
+
+**** *id_36 *unidad_uti *turno_dia *exp_media *tema_4
+Para proteger minha saúde mental fora do hospital, priorizo higiene do sono, caminhada matinal e acompanhamento psicológico. Depois de turnos difíceis, desconectar do celular de trabalho e conviver com amigos e família ajuda na recuperação emocional. A prática regular de atividade física, respiração consciente e terapia preventiva evita que o estresse vire síndrome de burnout.
+
+**** *id_37 *unidad_emergencia *turno_noite *exp_alta *tema_4
+Depois de turnos difíceis, desconectar do celular de trabalho e conviver com amigos e família ajuda na recuperação emocional. A prática regular de atividade física, respiração consciente e terapia preventiva evita que o estresse vire síndrome de burnout. Dormir bem após o plantão noturno é o maior desafio, mas manter rotina de lazer e descanso preserva o equilíbrio pessoal.
+
+**** *id_38 *unidad_clinica *turno_dia *exp_media *tema_4
+A prática regular de atividade física, respiração consciente e terapia preventiva evita que o estresse vire síndrome de burnout. Dormir bem após o plantão noturno é o maior desafio, mas manter rotina de lazer e descanso preserva o equilíbrio pessoal. Buscar apoio psicológico sem estigma e estabelecer limites saudáveis entre hospital e casa sustenta minha saúde a longo prazo.
+
+**** *id_39 *unidad_primaria *turno_noite *exp_alta *tema_4
+Dormir bem após o plantão noturno é o maior desafio, mas manter rotina de lazer e descanso preserva o equilíbrio pessoal. Buscar apoio psicológico sem estigma e estabelecer limites saudáveis entre hospital e casa sustenta minha saúde a longo prazo. Para proteger minha saúde mental fora do hospital, priorizo higiene do sono, caminhada matinal e acompanhamento psicológico.
+
+**** *id_40 *unidad_uti *turno_dia *exp_media *tema_4
+Buscar apoio psicológico sem estigma e estabelecer limites saudáveis entre hospital e casa sustenta minha saúde a longo prazo. Para proteger minha saúde mental fora do hospital, priorizo higiene do sono, caminhada matinal e acompanhamento psicológico. Depois de turnos difíceis, desconectar do celular de trabalho e conviver com amigos e família ajuda na recuperação emocional.

@@ -1,14 +1,16 @@
 {
-  "version": "2.0.5",
-  "updated": "2026-12-26",
+  "version": "21.0.0",
+  "updated": "2026-12-27",
   "organization": "BIVEC Open Lab",
   "base_url": "https://somosbivec.com",
   "privacy_architecture": "0 PII: 100% local browser execution (zero upload to server)",
   "license": "MIT",
   "languages": [
     "es",
+    "pt",
     "en",
-    "pt"
+    "fr",
+    "de"
   ],
   "jurisdictions_supported": 22,
   "mcp_endpoint": "https://api.somosbivec.com/mcp",
@@ -18,7 +20,8 @@
     "individual_tests": 0,
     "group_studies_up_to_200": 0,
     "study_pass_one_time_up_to_500_zip_logo": 29,
-    "pro_annual_unlimited_up_to_2000": 149
+    "pro_annual_unlimited_up_to_2000": 149,
+    "studio_manuscript_pass_zip_600dpi": 29
   },
   "tools": [
     {
@@ -607,6 +610,153 @@
       "outputs": [
         "Borrador PVE gratis (.docx)",
         "Carpeta Oficial PVE Res. 2764 (.zip: Documento Maestro PHVA + Acta COPASST/CCL + Excel 12m)"
+      ]
+    },
+    {
+      "slug": "bivec-studio-hub",
+      "name": "BIVEC Studio v21: Clinical Biostatistics, 600 DPI BioPlot & IRaMuTeQ Web (5 Languages)",
+      "url": "https://somosbivec.com/studio/",
+      "alternates": {
+        "pt": "https://somosbivec.com/pt/studio/",
+        "en": "https://somosbivec.com/en/studio/",
+        "fr": "https://somosbivec.com/fr/studio/",
+        "de": "https://somosbivec.com/de/studio/"
+      },
+      "step": 6,
+      "algorithms": [
+        "Native binary SPSS .sav/.zsav parser and writer with UTF-8 value labels and user-missing exclusion",
+        "11 legally-audited open-science benchmark datasets preloaded",
+        "Pre-Print Lab (Nature/Lancet/NEJM/APA mm presets, colorblind/B&W simulation, live pt preflight)"
+      ],
+      "outputs": [
+        "Free 150 DPI PNG, Boomerang SVG, SPSS .sav export",
+        "Anti-Reviewer #2 Publication Kit (.zip: 600 DPI PackBits TIFF + 600 DPI PNG + Word .docx + R/Python scripts + SHA-256 certificate)"
+      ]
+    },
+    {
+      "slug": "tabla-1-clinica",
+      "name": "Clinical Table 1 Generator Online (CONSORT Mode, Yang-Dalton SMD & Auto Shapiro-Wilk)",
+      "url": "https://somosbivec.com/herramientas/tabla-1-clinica/",
+      "alternates": {
+        "pt": "https://somosbivec.com/pt/ferramentas/tabela-1-clinica/",
+        "en": "https://somosbivec.com/en/tools/table-1-generator/",
+        "fr": "https://somosbivec.com/fr/outils/generateur-tableau-1/",
+        "de": "https://somosbivec.com/de/tools/tabelle-1-generator/"
+      },
+      "step": 6,
+      "algorithms": [
+        "Royston AS R94 Shapiro-Wilk routing",
+        "Yang & Dalton (2012) continuous/categorical SMD",
+        "Welch t / ANOVA / Mann-Whitney / Kruskal-Wallis / Chi-square"
+      ],
+      "outputs": [
+        "Publication NEJM/APA 7 Table 1",
+        "Editable Word .docx + R (gtsummary/tableone) & Python scripts"
+      ]
+    },
+    {
+      "slug": "bioplot-graficas-cientificas",
+      "name": "BioPlot 600 DPI Scientific Graphs (Violin, Box, Bar & SuperPlots — Prism Alternative)",
+      "url": "https://somosbivec.com/herramientas/bioplot-graficas-cientificas/",
+      "alternates": {
+        "pt": "https://somosbivec.com/pt/ferramentas/bioplot-graficos-cientificos/",
+        "en": "https://somosbivec.com/en/tools/bioplot-scientific-graphs/",
+        "fr": "https://somosbivec.com/fr/outils/bioplot-graphiques-scientifiques/",
+        "de": "https://somosbivec.com/de/tools/bioplot-wissenschaftliche-grafiken/"
+      },
+      "step": 6,
+      "algorithms": [
+        "KDE Violin + Box + SuperPlot replicate summary",
+        "Dunn / Welch post-hoc with Holm, Benjamini-Hochberg FDR, Bonferroni",
+        "Automatic significance brackets"
+      ],
+      "outputs": [
+        "600 DPI PackBits TIFF + 600 DPI PNG + Boomerang SVG",
+        "R (ggplot2/ggpubr) & Python (seaborn/scipy) scripts"
+      ]
+    },
+    {
+      "slug": "curva-roc-delong",
+      "name": "ROC Curve & Exact DeLong Test Online (AUC 95% CI, Youden J, PPV/NPV, LR+/LR-)",
+      "url": "https://somosbivec.com/herramientas/curva-roc-delong/",
+      "alternates": {
+        "pt": "https://somosbivec.com/pt/ferramentas/curva-roc-delong/",
+        "en": "https://somosbivec.com/en/tools/roc-curve-delong/",
+        "fr": "https://somosbivec.com/fr/outils/courbe-roc-delong/",
+        "de": "https://somosbivec.com/de/tools/roc-kurve-delong/"
+      },
+      "step": 6,
+      "algorithms": [
+        "Sun & Xu (2014) exact fast DeLong covariance (paired & unpaired)",
+        "Optimal Youden J threshold",
+        "PPV/NPV and Likelihood Ratios"
+      ],
+      "outputs": [
+        "600 DPI ROC figure + pairwise DeLong table",
+        "R (pROC) & Python (scikit-learn) scripts"
+      ]
+    },
+    {
+      "slug": "curva-kaplan-meier",
+      "name": "Kaplan-Meier Survival Curve Online (Log-Rank, Breslow, Tarone-Ware & Unified At-Risk SVG)",
+      "url": "https://somosbivec.com/herramientas/curva-kaplan-meier/",
+      "alternates": {
+        "pt": "https://somosbivec.com/pt/ferramentas/curva-kaplan-meier/",
+        "en": "https://somosbivec.com/en/tools/kaplan-meier-survival/",
+        "fr": "https://somosbivec.com/fr/outils/courbe-kaplan-meier/",
+        "de": "https://somosbivec.com/de/tools/kaplan-meier-kurve/"
+      },
+      "step": 6,
+      "algorithms": [
+        "Kalbfleisch-Prentice log-log & log 95% CI",
+        "K-group Mantel-Haenszel Log-Rank, Breslow, Tarone-Ware (6-decimal parity with R survival::survdiff)",
+        "Unified pixel-aligned Number-at-Risk SVG table"
+      ],
+      "outputs": [
+        "600 DPI Kaplan-Meier + Number-at-Risk TIFF/PNG/SVG",
+        "R (survival/survminer) & Python (lifelines) scripts"
+      ]
+    },
+    {
+      "slug": "grafico-bland-altman",
+      "name": "Bland-Altman Agreement Plot Online (95% LoA with CIs, Proportional Bias & Lin's CCC)",
+      "url": "https://somosbivec.com/herramientas/grafico-bland-altman/",
+      "alternates": {
+        "pt": "https://somosbivec.com/pt/ferramentas/grafico-bland-altman/",
+        "en": "https://somosbivec.com/en/tools/bland-altman-plot/",
+        "fr": "https://somosbivec.com/fr/outils/graphique-bland-altman/",
+        "de": "https://somosbivec.com/de/tools/bland-altman-diagramm/"
+      },
+      "step": 6,
+      "algorithms": [
+        "Bland & Altman (1986 Lancet) bias & 95% LoA with exact t-CIs",
+        "Proportional bias OLS regression",
+        "Lin's Concordance Correlation Coefficient (CCC)",
+        "Absolute, Percent & Log10 ratio modes"
+      ],
+      "outputs": [
+        "600 DPI Bland-Altman TIFF/PNG/SVG",
+        "R & Python reproducible scripts"
+      ]
+    },
+    {
+      "slug": "iramuteq-web-reinert",
+      "name": "IRaMuTeQ Web 2.0 / Reinert Method Online (CHD, Dendrogram, 2D CA & UCE Quotes)",
+      "url": "https://somosbivec.com/herramientas/iramuteq-web-reinert/",
+      "alternates": {
+        "pt": "https://somosbivec.com/pt/ferramentas/iramuteq-online-reinert/",
+        "en": "https://somosbivec.com/en/tools/iramuteq-reinert-web/",
+        "fr": "https://somosbivec.com/fr/outils/iramuteq-en-ligne-reinert/"
+      },
+      "step": 6,
+      "algorithms": [
+        "Reinert Descending Hierarchical Classification (CHD) in browser without R",
+        "2D Correspondence Analysis (AFC)",
+        "Illustrative *variables from **** corpora or CSV/Excel + >=75% UCE retention guardrail"
+      ],
+      "outputs": [
+        "Linked Dendrogram + 2D CA + χ² table + verbatim UCE quotes",
+        "600 DPI TIFF + Word .docx + R (rainette) & Python scripts"
       ]
     }
   ]

@@ -199,5 +199,17 @@ https://:branch.:project.pages.dev/*
 /test-burnout-cbi/archivos/*.json
   X-Robots-Tag: noindex, nofollow
 
+# Biblioteca de datasets abiertos precargables de BIVEC Studio (lazy-fetch local sin indexación cruda)
+/datasets/*
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: public, max-age=86400
+
+/*.sav
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex, nofollow
+  Content-Type: application/octet-stream
+
+
 /orientacion-vocacional/data/*.json
   X-Robots-Tag: noindex, nofollow

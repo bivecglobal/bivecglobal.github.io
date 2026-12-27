@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Générateur de Tableau 1 Clinique en Ligne (CONSORT, SMD, Word)</title>
+  <meta name="description" content="Créez votre Tableau 1 depuis SPSS .sav, Excel ou CSV en local (RGPD) : Shapiro-Wilk auto, Moyenne±ET ou Médiane [EIQ], SMD de Yang-Dalton, Word .docx et scripts R/Python." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://somosbivec.com/fr/outils/generateur-tableau-1/" />
+  <link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/tabla-1-clinica/" />
+  <link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/tabela-1-clinica/" />
+  <link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/table-1-generator/" />
+  <link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/generateur-tableau-1/" />
+  <link rel="alternate" hreflang="de" href="https://somosbivec.com/de/tools/tabelle-1-generator/" />
+  <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/en/tools/table-1-generator/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BIVEC Open Lab" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:title" content="Générateur de Tableau 1 Clinique en Ligne (CONSORT, SMD, Word)" />
+  <meta property="og:description" content="Créez votre Tableau 1 depuis SPSS .sav, Excel ou CSV en local (RGPD) : Shapiro-Wilk auto, Moyenne±ET ou Médiane [EIQ], SMD de Yang-Dalton, Word .docx et scripts R/Python." />
+  <meta property="og:url" content="https://somosbivec.com/fr/outils/generateur-tableau-1/" />
+  <meta property="og:image" content="https://somosbivec.com/og-bivec.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://somosbivec.com/#organization",
+      "name": "BIVEC Open Lab",
+      "url": "https://somosbivec.com/",
+      "sameAs": [
+        "https://github.com/bivecglobal",
+        "https://pypi.org/project/bivec-psychometrics/",
+        "https://huggingface.co/bivec-open-lab",
+        "https://zenodo.org/communities/psicometria-abierta"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://somosbivec.com/nosotros/#person",
+      "name": "Jaime Alexander Imbaquingo Castro",
+      "url": "https://somosbivec.com/nosotros/",
+      "sameAs": [
+        "https://orcid.org/0009-0001-3526-946X",
+        "https://scholar.google.com/citations?user=mNEt-mgAAAAJ",
+        "https://alexandericastro.github.io/"
+      ],
+      "affiliation": {
+        "@id": "https://somosbivec.com/#organization"
+      }
+    },
+    {
+      "@type": [
+        "SoftwareApplication",
+        "WebApplication"
+      ],
+      "@id": "https://somosbivec.com/fr/outils/generateur-tableau-1/#software",
+      "name": "Générateur de Tableau 1 Clinique en Ligne (CONSORT · SMD · Word)",
+      "description": "Créez votre Tableau 1 depuis SPSS .sav, Excel ou CSV en local (RGPD) : Shapiro-Wilk auto, Moyenne±ET ou Médiane [EIQ], SMD de Yang-Dalton, Word .docx et scripts R/Python.",
+      "url": "https://somosbivec.com/fr/outils/generateur-tableau-1/",
+      "applicationCategory": "EducationalApplication",
+      "applicationSubCategory": "Biostatistics & Scientific Publication Software",
+      "operatingSystem": "Any (Web Browser, Client-Side)",
+      "browserRequirements": "Modern browser with JavaScript; 100% client-side execution with 0 bytes uploaded.",
+      "softwareVersion": "21.0",
+      "inLanguage": "fr",
+      "availableLanguage": [
+        "es",
+        "pt",
+        "en",
+        "fr",
+        "de"
+      ],
+      "isAccessibleForFree": true,
+      "license": "https://opensource.org/licenses/MIT",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "author": {
+        "@id": "https://somosbivec.com/nosotros/#person"
+      },
+      "publisher": {
+        "@id": "https://somosbivec.com/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BIVEC Studio",
+          "item": "https://somosbivec.com/fr/studio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Tableau 1",
+          "item": "https://somosbivec.com/fr/outils/generateur-tableau-1/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Comment l'outil choisit-il entre Moyenne ± ET et Médiane [EIQ] ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un test de Shapiro-Wilk est exécuté automatiquement sur chaque variable continue. En cas de non-normalité (p < 0,05), la ligne passe en Médiane [EIQ] avec Mann-Whitney ou Kruskal-Wallis, avec possibilité de basculer manuellement ligne par ligne."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "À quoi sert le mode CONSORT (SMD) ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Conformément aux recommandations CONSORT pour les essais randomisés, le mode CONSORT privilégie la Différence Moyenne Standardisée (SMD) pour évaluer l'équilibre initial entre groupes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Mes données SPSS (.sav) restent-elles conformes au RGPD ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui : 100 % du traitement s'effectue localement dans le navigateur avec lecture native des étiquettes UTF-8 et exclusion automatique des valeurs manquantes (99/999)."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <!-- BIVEC:CHROME:START -->
+  <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
+  <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
+  <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}body{margin:0;background:#FFFFFF;color:#0F172A;}</style>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261226v206" />
+  <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v210" />
+  <script src="/shared/bivec-chrome.js?v=20261227v210" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261227v210" defer></script>
+  <script src="/shared/bivec-paywall.js?v=20261227v210" defer></script>
+  <script src="/shared/studio/bivec-studio-io.js?v=20261227v210" defer></script>
+  <script src="/shared/studio/bivec-studio-stats.js?v=20261227v210" defer></script>
+  <script src="/shared/studio/bivec-studio-charts.js?v=20261227v210" defer></script>
+  <script src="/shared/studio/bivec-studio-codegen.js?v=20261227v210" defer></script>
+  <script src="/shared/studio/bivec-studio-export.js?v=20261227v210" defer></script>
+  <script src="/shared/studio/bivec-studio-i18n.js?v=20261227v210" defer></script>
+  <script src="/shared/studio/bivec-studio-ui.js?v=20261227v210" defer></script>
+  <!-- BIVEC:CHROME:END -->
+</head>
+<body data-bvc-tool="1">
+<a class="bvc-skip-link" href="#main-content">Aller au contenu principal</a>
+
+<!-- BIVEC:HEADER:START -->
+<header id="siteHeader" class="bvc-hdr">
+  <div class="bvc-hdr-in">
+    <a class="bvc-brand" href="/fr/studio/" aria-label="BIVEC Studio en Français">
+      <span class="bvc-brand-p">BIVEC
+      <span class="bvc-brand-a">Studio</span></span></a>
+
+    <nav class="bvc-nav" aria-label="Main navigation">
+      <a class="bvc-nav-link" href="/fr/studio/">BIVEC Studio</a>
+      <a class="bvc-nav-link" href="/fr/outils/iramuteq-en-ligne-reinert/">IRaMuTeQ Web</a>
+      <a class="bvc-nav-link" href="/fr/outils/bioplot-graphiques-scientifiques/">BioPlot 600 DPI</a>
+      <a class="bvc-nav-link is-active" aria-current="page" href="/fr/outils/generateur-tableau-1/">Tableau 1</a>
+      <a class="bvc-nav-link" href="/fr/outils/courbe-kaplan-meier/">Kaplan-Meier</a>
+    </nav>
+
+    <div class="bvc-actions">
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow">Compte</a>
+      <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="bvcMobDrawer">
+        <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
+  <nav class="bvc-mob-list" aria-label="Mobile navigation">
+    <a class="bvc-mob-a" href="/fr/studio/">BIVEC Studio</a>
+    <a class="bvc-mob-a" href="/fr/outils/iramuteq-en-ligne-reinert/">IRaMuTeQ Web</a>
+    <a class="bvc-mob-a" href="/fr/outils/bioplot-graphiques-scientifiques/">BioPlot 600 DPI</a>
+    <a class="bvc-mob-a" href="/fr/outils/generateur-tableau-1/">Tableau 1</a>
+    <a class="bvc-mob-a" href="/fr/outils/courbe-kaplan-meier/">Kaplan-Meier</a>
+    <a class="bvc-mob-a" href="/fr/outils/courbe-roc-delong/">ROC + DeLong</a>
+    <a class="bvc-mob-a" href="/fr/outils/graphique-bland-altman/">Bland-Altman</a>
+  </nav>
+</div>
+<div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
+<!-- BIVEC:HEADER:END -->
+
+<main id="main-content" class="bvc-st-main">
+  <div class="bvc-st-top">
+    <span class="bvc-st-trust">🔒 100 % local dans votre navigateur · 0 octet envoyé · SPSS .sav · 600 DPI</span>
+    <div class="bvc-st-langs" aria-label="Langue"><a class="bvc-st-lang" href="/herramientas/tabla-1-clinica/" hreflang="es">ES</a><a class="bvc-st-lang" href="/pt/ferramentas/tabela-1-clinica/" hreflang="pt">PT</a><a class="bvc-st-lang" href="/en/tools/table-1-generator/" hreflang="en">EN</a><a class="bvc-st-lang active" href="/fr/outils/generateur-tableau-1/" hreflang="fr" aria-current="page">FR</a><a class="bvc-st-lang" href="/de/tools/tabelle-1-generator/" hreflang="de">DE</a></div>
+  </div>
+
+  <nav class="st-mod-nav" aria-label="Modules BIVEC Studio"><a class="st-mod-link" href="/fr/studio/">Accueil Studio</a><a class="st-mod-link active" href="/fr/outils/generateur-tableau-1/" aria-current="page">Tableau 1</a><a class="st-mod-link" href="/fr/outils/bioplot-graphiques-scientifiques/">BioPlot 600 DPI</a><a class="st-mod-link" href="/fr/outils/courbe-roc-delong/">ROC + DeLong</a><a class="st-mod-link" href="/fr/outils/courbe-kaplan-meier/">Kaplan-Meier</a><a class="st-mod-link" href="/fr/outils/graphique-bland-altman/">Bland-Altman</a><a class="st-mod-link" href="/fr/outils/iramuteq-en-ligne-reinert/">IRaMuTeQ Web</a></nav>
+
+  <header>
+    <h1 class="bvc-st-h1">Générateur de Tableau 1 Clinique en Ligne (CONSORT · SMD · Word)</h1>
+    <p class="bvc-st-lead">Importez SPSS (.sav), Excel ou CSV sans rien téléverser : Tableau 1 prêt pour publication avec test de Shapiro-Wilk automatique, SMD et code reproductible R + Python.</p>
+  </header>
+
+  <section id="bivecStudioRoot" data-module="table1" data-lang="fr" aria-label="Générateur de Tableau 1 Clinique en Ligne (CONSORT · SMD · Word)">
+    <div class="bvc-st-panel"><p style="margin:0;font-size:.88rem;color:#475569;">Chargement du moteur statistique local (0 octet envoyé)...</p></div>
+  </section>
+
+  <section class="st-faq" aria-labelledby="stFaqTitle">
+    <h2 id="stFaqTitle">Questions fréquentes</h2>
+    <details open>
+      <summary>Comment l&#x27;outil choisit-il entre Moyenne ± ET et Médiane [EIQ] ?</summary>
+      <p>Un test de Shapiro-Wilk est exécuté automatiquement sur chaque variable continue. En cas de non-normalité (p &lt; 0,05), la ligne passe en Médiane [EIQ] avec Mann-Whitney ou Kruskal-Wallis, avec possibilité de basculer manuellement ligne par ligne.</p>
+    </details>
+    <details>
+      <summary>À quoi sert le mode CONSORT (SMD) ?</summary>
+      <p>Conformément aux recommandations CONSORT pour les essais randomisés, le mode CONSORT privilégie la Différence Moyenne Standardisée (SMD) pour évaluer l&#x27;équilibre initial entre groupes.</p>
+    </details>
+    <details>
+      <summary>Mes données SPSS (.sav) restent-elles conformes au RGPD ?</summary>
+      <p>Oui : 100 % du traitement s&#x27;effectue localement dans le navigateur avec lecture native des étiquettes UTF-8 et exclusion automatique des valeurs manquantes (99/999).</p>
+    </details>
+  </section>
+</main>
+
+<!-- BIVEC:FOOTER:START -->
+<footer class="bvc-ftr">
+  <div class="bvc-ftr-in">
+    <div class="bvc-ftr-grid">
+      <div class="bvc-ftr-about">
+        <a class="bvc-brand" href="/fr/studio/" aria-label="BIVEC Studio en Français">
+          <span class="bvc-brand-p">BIVEC
+          <span class="bvc-brand-a">Open Lab</span></span></a>
+        <p>Laboratoire indépendant de science ouverte et biostatistique 100 % locale dans le navigateur : zéro transfert RGPD, parité R/SciPy et figures 600 DPI.</p>
+        <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
+      </div>
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">BIVEC Studio (Français)</p>
+        <a href="/fr/studio/">Accueil Studio</a>
+        <a href="/fr/outils/generateur-tableau-1/">Tableau 1</a>
+        <a href="/fr/outils/bioplot-graphiques-scientifiques/">BioPlot 600 DPI</a>
+        <a href="/fr/outils/courbe-roc-delong/">ROC + DeLong</a>
+        <a href="/fr/outils/courbe-kaplan-meier/">Kaplan-Meier</a>
+        <a href="/fr/outils/graphique-bland-altman/">Bland-Altman</a>
+        <a href="/fr/outils/iramuteq-en-ligne-reinert/">IRaMuTeQ Web</a>
+      </div>
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Éditions Internationales</p>
+        <a href="/en/studio/">English Edition (EN)</a>
+        <a href="/studio/">Edición en Español (ES)</a>
+        <a href="/pt/studio/">Edição em Português (PT)</a>
+        <a href="/de/studio/">Deutsche Ausgabe (DE)</a>
+      </div>
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Science Ouverte &amp; RGPD</p>
+        <a href="/developers/">API REST &amp; MCP</a>
+        <a href="/v/">Vérifier un certificat</a>
+        <a href="/nosotros/">Auteur &amp; ORCID</a>
+        <a href="/privacidad/">Confidentialité RGPD</a>
+      </div>
+    </div>
+    <div class="bvc-ftr-bot">
+      <span>© 2026 BIVEC Open Lab · Biostatistique et méthode Reinert 100 % locales</span>
+      <span>0 octet transmis · Conforme RGPD / CNIL / HIPAA · Licence MIT</span>
+    </div>
+  </div>
+</footer>
+<!-- BIVEC:FOOTER:END -->
+<script>
+  window.addEventListener("DOMContentLoaded", function () {
+    if (window.BivecStudioBoot) window.BivecStudioBoot("#bivecStudioRoot", "table1", "fr");
+  });
+</script>
+</body>
+</html>

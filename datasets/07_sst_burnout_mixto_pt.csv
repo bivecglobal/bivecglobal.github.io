@@ -1,0 +1,151 @@
+employee_id,department,shift,tenure_years,cbi_personal,cbi_work,cbi_client,risk_level,sick_days,turnover_intent,open_comment
+E001,Clinical_Support,Day,2.5,22.3,15.5,26.4,Low,0,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E002,Customer_Care,Day,2.8,45.7,51.4,77.9,Medium,2,1,A pressão constante de clientes e mensagens fora do expediente impede o descanso e desgasta a saúde mental.
+E003,Admin,Night,11.9,30.5,34.0,40.3,Low,1,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E004,Operations,Day,8.7,56.4,69.6,61.7,High,3,1,Falta clareza nas prioridades e reuniões longas sem decisão atrasam a entrega diária e elevam a tensão.
+E005,Clinical_Support,Day,3.0,23.2,27.3,24.1,Low,0,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E006,Customer_Care,Night,3.4,58.7,55.1,66.6,Medium,3,0,A sobrecarga de metas no turno da noite e horas extras sem aviso geram exaustão física e sono ruim.
+E007,Admin,Day,0.9,34.1,27.6,53.8,Low,2,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E008,Operations,Day,2.4,36.2,38.1,14.7,Low,0,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E009,Clinical_Support,Night,17.3,66.6,75.0,79.8,High,2,1,A sobrecarga de metas no turno da noite e horas extras sem aviso geram exaustão física e sono ruim.
+E010,Customer_Care,Day,6.8,41.2,40.1,31.3,Low,1,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E011,Admin,Day,1.9,23.8,30.6,63.8,Low,0,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E012,Operations,Night,0.5,81.1,68.9,48.8,High,4,0,A sobrecarga de metas no turno da noite e horas extras sem aviso geram exaustão física e sono ruim.
+E013,Clinical_Support,Day,6.3,33.3,49.5,53.2,Medium,3,0,"A equipe operacional colabora bastante, mas precisamos de reforço técnico para cobrir férias e faltas."
+E014,Customer_Care,Day,10.0,61.3,58.6,51.6,Medium,5,0,A pressão constante de clientes e mensagens fora do expediente impede o descanso e desgasta a saúde mental.
+E015,Admin,Night,4.8,28.7,34.8,55.3,Low,1,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E016,Operations,Day,6.1,53.0,35.1,18.7,Low,3,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E017,Clinical_Support,Day,5.7,29.2,36.3,39.8,Low,2,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E018,Customer_Care,Night,3.4,70.9,83.1,75.0,High,6,1,A sobrecarga de metas no turno da noite e horas extras sem aviso geram exaustão física e sono ruim.
+E019,Admin,Day,4.9,58.0,46.3,45.5,Medium,5,0,"A equipe operacional colabora bastante, mas precisamos de reforço técnico para cobrir férias e faltas."
+E020,Operations,Day,3.5,25.8,17.5,21.0,Low,1,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E021,Clinical_Support,Night,0.8,50.5,40.0,46.8,Low,3,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E022,Customer_Care,Day,1.6,35.5,29.5,41.3,Low,1,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E023,Admin,Day,10.5,6.9,15.1,0,Low,1,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E024,Operations,Night,0.5,47.5,60.9,37.7,Medium,3,0,A sobrecarga de metas no turno da noite e horas extras sem aviso geram exaustão física e sono ruim.
+E025,Clinical_Support,Day,1.3,75.2,56.9,44.6,Medium,1,0,"A equipe operacional colabora bastante, mas precisamos de reforço técnico para cobrir férias e faltas."
+E026,Customer_Care,Day,0.5,70.0,76.1,74.5,High,3,1,A pressão constante de clientes e mensagens fora do expediente impede o descanso e desgasta a saúde mental.
+E027,Admin,Night,3.0,67.9,72.1,87.6,High,5,1,A sobrecarga de metas no turno da noite e horas extras sem aviso geram exaustão física e sono ruim.
+E028,Operations,Day,8.0,25.7,36.3,50.8,Low,0,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E029,Clinical_Support,Day,5.9,62.7,54.9,56.4,Medium,3,0,"A equipe operacional colabora bastante, mas precisamos de reforço técnico para cobrir férias e faltas."
+E030,Customer_Care,Night,8.3,95.8,100,90.4,High,6,1,A sobrecarga de metas no turno da noite e horas extras sem aviso geram exaustão física e sono ruim.
+E031,Admin,Day,2.4,17.0,23.9,20.3,Low,0,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E032,Operations,Day,9.4,71.4,66.6,47.3,High,3,1,Falta clareza nas prioridades e reuniões longas sem decisão atrasam a entrega diária e elevam a tensão.
+E033,Clinical_Support,Night,7.2,54.4,59.6,45.8,Medium,4,0,A sobrecarga de metas no turno da noite e horas extras sem aviso geram exaustão física e sono ruim.
+E034,Customer_Care,Day,6.7,50.2,50.2,41.9,Medium,2,1,A pressão constante de clientes e mensagens fora do expediente impede o descanso e desgasta a saúde mental.
+E035,Admin,Day,8.7,15.1,33.3,21.5,Low,1,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E036,Operations,Night,4.3,27.6,12.3,14.1,Low,1,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E037,Clinical_Support,Day,11.6,50.5,37.4,36.4,Low,3,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E038,Customer_Care,Day,11.0,60.5,61.6,60.8,Medium,5,1,A pressão constante de clientes e mensagens fora do expediente impede o descanso e desgasta a saúde mental.
+E039,Admin,Night,10.2,50.2,58.1,36.1,Medium,4,1,A sobrecarga de metas no turno da noite e horas extras sem aviso geram exaustão física e sono ruim.
+E040,Operations,Day,0.7,26.6,8.2,25.6,Low,0,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E041,Clinical_Support,Day,7.4,59.7,77.0,75.6,High,4,1,"A equipe operacional colabora bastante, mas precisamos de reforço técnico para cobrir férias e faltas."
+E042,Customer_Care,Night,0.5,71.1,73.5,56.7,High,4,1,A sobrecarga de metas no turno da noite e horas extras sem aviso geram exaustão física e sono ruim.
+E043,Admin,Day,9.3,6.3,5.7,4.3,Low,0,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E044,Operations,Day,6.7,56.4,55.0,46.0,Medium,3,0,Falta clareza nas prioridades e reuniões longas sem decisão atrasam a entrega diária e elevam a tensão.
+E045,Clinical_Support,Night,4.8,63.8,60.8,63.3,Medium,3,0,A sobrecarga de metas no turno da noite e horas extras sem aviso geram exaustão física e sono ruim.
+E046,Customer_Care,Day,11.7,63.0,49.8,45.3,Medium,4,1,Falta clareza nas prioridades e reuniões longas sem decisão atrasam a entrega diária e elevam a tensão.
+E047,Admin,Day,8.1,38.0,61.0,54.4,Medium,5,0,"A equipe operacional colabora bastante, mas precisamos de reforço técnico para cobrir férias e faltas."
+E048,Operations,Night,10.1,57.7,53.2,63.2,Medium,3,1,Falta clareza nas prioridades e reuniões longas sem decisão atrasam a entrega diária e elevam a tensão.
+E049,Clinical_Support,Day,3.0,36.0,46.8,60.1,Medium,2,1,"A equipe operacional colabora bastante, mas precisamos de reforço técnico para cobrir férias e faltas."
+E050,Customer_Care,Day,6.1,22.8,14.6,0,Low,0,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E051,Admin,Night,11.3,54.0,79.0,56.9,High,7,1,A sobrecarga de metas no turno da noite e horas extras sem aviso geram exaustão física e sono ruim.
+E052,Operations,Day,5.4,29.4,28.1,36.3,Low,1,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E053,Clinical_Support,Day,2.6,70.5,77.2,49.0,High,4,1,"A equipe operacional colabora bastante, mas precisamos de reforço técnico para cobrir férias e faltas."
+E054,Customer_Care,Night,5.3,51.1,53.7,42.2,Medium,1,1,A pressão constante de clientes e mensagens fora do expediente impede o descanso e desgasta a saúde mental.
+E055,Admin,Day,6.3,40.1,36.6,47.9,Low,1,1,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E056,Operations,Day,5.7,59.8,62.6,61.3,Medium,5,1,Falta clareza nas prioridades e reuniões longas sem decisão atrasam a entrega diária e elevam a tensão.
+E057,Clinical_Support,Night,0.8,78.9,71.2,76.5,High,6,1,A sobrecarga de metas no turno da noite e horas extras sem aviso geram exaustão física e sono ruim.
+E058,Customer_Care,Day,4.7,43.2,32.3,27.4,Low,2,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E059,Admin,Day,8.0,28.2,23.6,22.0,Low,0,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E060,Operations,Night,7.5,44.4,20.4,29.3,Low,0,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E061,Clinical_Support,Day,0.5,35.6,23.0,25.1,Low,0,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E062,Customer_Care,Day,9.3,59.8,61.3,60.6,Medium,3,0,A pressão constante de clientes e mensagens fora do expediente impede o descanso e desgasta a saúde mental.
+E063,Admin,Night,2.5,44.0,39.6,35.0,Low,2,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E064,Operations,Day,6.2,56.0,42.3,49.8,Low,3,1,Falta clareza nas prioridades e reuniões longas sem decisão atrasam a entrega diária e elevam a tensão.
+E065,Clinical_Support,Day,15.1,30.8,38.3,26.5,Low,1,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E066,Customer_Care,Night,0.5,58.0,69.3,53.2,High,4,1,A sobrecarga de metas no turno da noite e horas extras sem aviso geram exaustão física e sono ruim.
+E067,Admin,Day,2.0,42.1,25.1,41.0,Low,1,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E068,Operations,Day,3.0,62.5,71.9,66.0,High,4,1,Falta clareza nas prioridades e reuniões longas sem decisão atrasam a entrega diária e elevam a tensão.
+E069,Clinical_Support,Night,0.5,61.5,59.2,61.3,Medium,3,0,A sobrecarga de metas no turno da noite e horas extras sem aviso geram exaustão física e sono ruim.
+E070,Customer_Care,Day,6.1,7.8,1.8,14.4,Low,0,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E071,Admin,Day,0.5,59.1,49.7,70.9,Medium,3,1,"A equipe operacional colabora bastante, mas precisamos de reforço técnico para cobrir férias e faltas."
+E072,Operations,Night,7.9,68.7,63.4,74.3,Medium,2,0,A sobrecarga de metas no turno da noite e horas extras sem aviso geram exaustão física e sono ruim.
+E073,Clinical_Support,Day,6.6,52.9,53.3,69.6,Medium,0,1,"A equipe operacional colabora bastante, mas precisamos de reforço técnico para cobrir férias e faltas."
+E074,Customer_Care,Day,9.0,41.6,34.9,48.8,Low,3,1,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E075,Admin,Night,4.1,47.2,42.7,58.0,Low,4,0,"A equipe operacional colabora bastante, mas precisamos de reforço técnico para cobrir férias e faltas."
+E076,Operations,Day,1.4,46.7,42.3,40.1,Low,0,0,Falta clareza nas prioridades e reuniões longas sem decisão atrasam a entrega diária e elevam a tensão.
+E077,Clinical_Support,Day,2.1,54.3,33.0,34.6,Low,2,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E078,Customer_Care,Night,10.1,77.8,65.8,68.9,High,2,1,A sobrecarga de metas no turno da noite e horas extras sem aviso geram exaustão física e sono ruim.
+E079,Admin,Day,3.4,59.5,48.4,66.3,Medium,4,0,"A equipe operacional colabora bastante, mas precisamos de reforço técnico para cobrir férias e faltas."
+E080,Operations,Day,5.7,27.9,21.1,33.4,Low,0,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E081,Clinical_Support,Night,6.8,56.9,39.8,31.1,Low,0,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E082,Customer_Care,Day,6.3,58.5,46.6,54.9,Medium,4,0,Falta clareza nas prioridades e reuniões longas sem decisão atrasam a entrega diária e elevam a tensão.
+E083,Admin,Day,10.5,15.3,4.4,28.1,Low,0,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E084,Operations,Night,6.7,54.1,53.0,63.1,Medium,3,1,Falta clareza nas prioridades e reuniões longas sem decisão atrasam a entrega diária e elevam a tensão.
+E085,Clinical_Support,Day,0.5,45.5,31.5,25.0,Low,2,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E086,Customer_Care,Day,4.2,63.8,58.6,57.7,Medium,2,1,A pressão constante de clientes e mensagens fora do expediente impede o descanso e desgasta a saúde mental.
+E087,Admin,Night,6.4,88.4,80.7,64.6,High,4,1,A sobrecarga de metas no turno da noite e horas extras sem aviso geram exaustão física e sono ruim.
+E088,Operations,Day,0.5,37.9,59.7,31.6,Medium,3,1,Falta clareza nas prioridades e reuniões longas sem decisão atrasam a entrega diária e elevam a tensão.
+E089,Clinical_Support,Day,10.9,52.8,50.3,35.5,Medium,0,0,"A equipe operacional colabora bastante, mas precisamos de reforço técnico para cobrir férias e faltas."
+E090,Customer_Care,Night,2.6,61.9,66.8,40.6,High,2,1,A sobrecarga de metas no turno da noite e horas extras sem aviso geram exaustão física e sono ruim.
+E091,Admin,Day,3.4,47.5,47.5,75.6,Medium,3,0,"A equipe operacional colabora bastante, mas precisamos de reforço técnico para cobrir férias e faltas."
+E092,Operations,Day,1.5,54.8,68.1,50.3,High,5,1,Falta clareza nas prioridades e reuniões longas sem decisão atrasam a entrega diária e elevam a tensão.
+E093,Clinical_Support,Night,1.7,60.1,39.5,58.0,Low,2,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E094,Customer_Care,Day,0.5,32.1,34.6,36.8,Low,2,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E095,Admin,Day,6.1,39.1,33.3,18.9,Low,0,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E096,Operations,Night,6.4,21.8,16.7,0,Low,0,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E097,Clinical_Support,Day,9.3,41.1,44.8,57.5,Low,2,0,"A equipe operacional colabora bastante, mas precisamos de reforço técnico para cobrir férias e faltas."
+E098,Customer_Care,Day,8.1,30.2,30.8,13.1,Low,3,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E099,Admin,Night,9.1,70.8,62.9,48.0,Medium,2,1,A sobrecarga de metas no turno da noite e horas extras sem aviso geram exaustão física e sono ruim.
+E100,Operations,Day,6.1,26.8,48.0,55.9,Medium,3,1,Falta clareza nas prioridades e reuniões longas sem decisão atrasam a entrega diária e elevam a tensão.
+E101,Clinical_Support,Day,7.9,25.1,6.7,20.0,Low,0,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E102,Customer_Care,Night,7.0,100,76.8,53.3,High,5,1,A sobrecarga de metas no turno da noite e horas extras sem aviso geram exaustão física e sono ruim.
+E103,Admin,Day,5.8,37.8,29.7,35.2,Low,2,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E104,Operations,Day,4.9,49.1,54.1,54.6,Medium,2,0,Falta clareza nas prioridades e reuniões longas sem decisão atrasam a entrega diária e elevam a tensão.
+E105,Clinical_Support,Night,15.6,68.7,66.4,41.2,High,8,1,A sobrecarga de metas no turno da noite e horas extras sem aviso geram exaustão física e sono ruim.
+E106,Customer_Care,Day,6.0,50.2,43.2,35.7,Low,3,1,Falta clareza nas prioridades e reuniões longas sem decisão atrasam a entrega diária e elevam a tensão.
+E107,Admin,Day,7.8,56.0,61.4,42.4,Medium,3,1,"A equipe operacional colabora bastante, mas precisamos de reforço técnico para cobrir férias e faltas."
+E108,Operations,Night,4.9,57.0,50.8,28.5,Medium,5,1,Falta clareza nas prioridades e reuniões longas sem decisão atrasam a entrega diária e elevam a tensão.
+E109,Clinical_Support,Day,7.3,63.1,61.3,64.8,Medium,4,1,"A equipe operacional colabora bastante, mas precisamos de reforço técnico para cobrir férias e faltas."
+E110,Customer_Care,Day,4.2,30.9,27.5,29.6,Low,3,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E111,Admin,Night,0.7,42.3,46.5,30.4,Medium,0,0,"A equipe operacional colabora bastante, mas precisamos de reforço técnico para cobrir férias e faltas."
+E112,Operations,Day,2.8,49.7,44.9,28.6,Low,1,0,Falta clareza nas prioridades e reuniões longas sem decisão atrasam a entrega diária e elevam a tensão.
+E113,Clinical_Support,Day,3.5,60.5,53.3,66.5,Medium,2,0,"A equipe operacional colabora bastante, mas precisamos de reforço técnico para cobrir férias e faltas."
+E114,Customer_Care,Night,6.6,60.2,39.5,47.6,Low,3,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E115,Admin,Day,5.2,25.8,12.5,18.3,Low,1,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E116,Operations,Day,4.8,45.0,33.2,47.6,Low,2,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E117,Clinical_Support,Night,9.5,69.5,63.1,52.4,Medium,2,0,A sobrecarga de metas no turno da noite e horas extras sem aviso geram exaustão física e sono ruim.
+E118,Customer_Care,Day,14.6,57.8,51.2,57.8,Medium,6,0,A pressão constante de clientes e mensagens fora do expediente impede o descanso e desgasta a saúde mental.
+E119,Admin,Day,4.2,34.7,18.6,25.7,Low,0,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E120,Operations,Night,1.0,55.6,76.8,75.8,High,6,1,A sobrecarga de metas no turno da noite e horas extras sem aviso geram exaustão física e sono ruim.
+E121,Clinical_Support,Day,6.6,60.9,58.0,55.4,Medium,4,1,"A equipe operacional colabora bastante, mas precisamos de reforço técnico para cobrir férias e faltas."
+E122,Customer_Care,Day,2.4,58.2,61.1,66.5,Medium,4,1,A pressão constante de clientes e mensagens fora do expediente impede o descanso e desgasta a saúde mental.
+E123,Admin,Night,7.0,55.1,49.4,42.7,Medium,3,0,"A equipe operacional colabora bastante, mas precisamos de reforço técnico para cobrir férias e faltas."
+E124,Operations,Day,3.4,45.4,62.7,76.6,Medium,3,1,Falta clareza nas prioridades e reuniões longas sem decisão atrasam a entrega diária e elevam a tensão.
+E125,Clinical_Support,Day,7.9,44.6,46.1,39.1,Medium,4,0,"A equipe operacional colabora bastante, mas precisamos de reforço técnico para cobrir férias e faltas."
+E126,Customer_Care,Night,6.7,47.7,47.2,34.1,Medium,1,1,Falta clareza nas prioridades e reuniões longas sem decisão atrasam a entrega diária e elevam a tensão.
+E127,Admin,Day,3.0,20.4,16.9,22.8,Low,2,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E128,Operations,Day,8.9,47.9,57.1,55.5,Medium,2,0,Falta clareza nas prioridades e reuniões longas sem decisão atrasam a entrega diária e elevam a tensão.
+E129,Clinical_Support,Night,2.6,54.3,60.3,74.3,Medium,4,1,A sobrecarga de metas no turno da noite e horas extras sem aviso geram exaustão física e sono ruim.
+E130,Customer_Care,Day,3.0,74.8,66.6,49.6,High,6,0,A pressão constante de clientes e mensagens fora do expediente impede o descanso e desgasta a saúde mental.
+E131,Admin,Day,9.0,27.6,36.3,28.1,Low,1,1,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E132,Operations,Night,0.5,76.2,61.6,60.7,Medium,2,1,A sobrecarga de metas no turno da noite e horas extras sem aviso geram exaustão física e sono ruim.
+E133,Clinical_Support,Day,6.5,40.7,30.4,42.6,Low,1,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E134,Customer_Care,Day,9.9,63.5,59.2,50.9,Medium,3,0,A pressão constante de clientes e mensagens fora do expediente impede o descanso e desgasta a saúde mental.
+E135,Admin,Night,6.9,48.3,34.6,41.7,Low,3,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E136,Operations,Day,7.3,77.4,63.5,64.5,Medium,4,0,Falta clareza nas prioridades e reuniões longas sem decisão atrasam a entrega diária e elevam a tensão.
+E137,Clinical_Support,Day,12.7,36.2,44.5,49.6,Low,0,0,"A equipe operacional colabora bastante, mas precisamos de reforço técnico para cobrir férias e faltas."
+E138,Customer_Care,Night,2.0,60.9,33.2,31.2,Low,1,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E139,Admin,Day,5.0,31.0,40.5,34.0,Low,1,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E140,Operations,Day,4.0,34.4,41.2,36.2,Low,4,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E141,Clinical_Support,Night,6.6,46.5,41.1,68.6,Low,0,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E142,Customer_Care,Day,7.4,65.7,52.4,50.9,Medium,5,1,A pressão constante de clientes e mensagens fora do expediente impede o descanso e desgasta a saúde mental.
+E143,Admin,Day,8.0,30.7,30.6,49.9,Low,1,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E144,Operations,Night,7.9,82.9,66.0,66.2,High,6,0,A sobrecarga de metas no turno da noite e horas extras sem aviso geram exaustão física e sono ruim.
+E145,Clinical_Support,Day,0.5,32.5,23.8,28.7,Low,0,0,"A liderança organiza bem as metas, há respeito entre colegas e boa coordenação das pausas de trabalho."
+E146,Customer_Care,Day,2.9,58.9,60.6,55.4,Medium,3,1,A pressão constante de clientes e mensagens fora do expediente impede o descanso e desgasta a saúde mental.
+E147,Admin,Night,5.8,66.5,83.6,83.3,High,6,1,A sobrecarga de metas no turno da noite e horas extras sem aviso geram exaustão física e sono ruim.
+E148,Operations,Day,4.0,56.0,47.5,38.2,Medium,2,0,Falta clareza nas prioridades e reuniões longas sem decisão atrasam a entrega diária e elevam a tensão.
+E149,Clinical_Support,Day,4.5,55.8,56.5,55.4,Medium,1,1,"A equipe operacional colabora bastante, mas precisamos de reforço técnico para cobrir férias e faltas."
+E150,Customer_Care,Night,9.9,94.0,76.6,49.3,High,7,1,A sobrecarga de metas no turno da noite e horas extras sem aviso geram exaustão física e sono ruim.

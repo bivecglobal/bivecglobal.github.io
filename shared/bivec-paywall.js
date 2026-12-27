@@ -313,6 +313,87 @@
           switchTo: "pro_annual"
         };
       }
+      if (c.trigger === "studio_manuscript_pass") {
+        const lang = (String(document.documentElement.lang || "es").slice(0, 2)).toLowerCase();
+        const L = {
+          en: {
+            badge: "BIVEC Studio · One-Time Pass",
+            title: "Anti-Reviewer #2 Publication Kit (.zip)",
+            price: "$29 USD",
+            term: "one-time payment · no auto-renewal · 100% browser-local",
+            cta: "Unlock Publication Kit ($29 USD)",
+            bullets: [
+              "Journal-ready 600 DPI Lossless TIFF (LZW, Safari-safe) + 600 DPI PNG (pHYs) + Boomerang re-editable SVG",
+              "Native editable Word (.docx) with Table 1 / results, figure legend, and localized Methods & Results paragraph",
+              "Dual reproducible scripts: clean R (.R) + Python (.py) matching your exact live UI parameters",
+              "Offline SHA-256 Local Processing Certificate (0 bytes uploaded · HIPAA/GDPR/IRB safe)"
+            ],
+            switchLabel: "Publishing multiple papers or consulting? See BIVEC Pro ($149 USD/year)",
+            switchTo: "pro_annual"
+          },
+          pt: {
+            badge: "BIVEC Studio · Passe Único",
+            title: "Pacote Editorial Anti-Revisor #2 (.zip)",
+            price: "$29 USD",
+            term: "pagamento único · sem assinatura · 100% local (LGPD/CEP)",
+            cta: "Desbloquear Pacote Editorial ($29 USD)",
+            bullets: [
+              "Figuras em TIFF 600 DPI sem perdas (LZW) + PNG 600 DPI (pHYs) + SVG Boomerang reeditável",
+              "Word (.docx) nativo editável com Tabela 1 / resultados, legenda e parágrafo de Métodos pronto para revista ou TCC",
+              "Scripts duplos reprodutíveis em R (.R) e Python (.py) com os parâmetros exatos da sua análise",
+              "Certificado offline SHA-256 de processamento local (0 bytes enviados · apto CEP/CONEP e LGPD)"
+            ],
+            switchLabel: "Publica vários estudos ou orienta alunos? Ver BIVEC Pro ($149 USD/ano)",
+            switchTo: "pro_annual"
+          },
+          fr: {
+            badge: "BIVEC Studio · Pass Unique",
+            title: "Pack Publication Anti-Reviewer #2 (.zip)",
+            price: "$29 USD (~27 €)",
+            term: "paiement unique · sans abonnement · 100 % local (RGPD)",
+            cta: "Débloquer le Pack Publication ($29 USD)",
+            bullets: [
+              "Figures 600 DPI TIFF sans perte (LZW) + PNG 600 DPI (pHYs) + SVG Boomerang ré-éditable",
+              "Document Word (.docx) natif éditable : Tableau 1 / résultats, légende et paragraphe Méthodes & Résultats",
+              "Double script reproductible R (.R) + Python (.py) reproduisant exactement vos paramètres",
+              "Certificat hors-ligne SHA-256 de traitement local (0 octet envoyé · conforme RGPD / IRB)"
+            ],
+            switchLabel: "Plusieurs manuscrits ou équipe ? Voir BIVEC Pro ($149 USD/an)",
+            switchTo: "pro_annual"
+          },
+          de: {
+            badge: "BIVEC Studio · Einmalpass",
+            title: "Anti-Reviewer-#2-Publikationspaket (.zip)",
+            price: "$29 USD (~27 €)",
+            term: "einmalige Zahlung · kein Abo · 100 % lokal (DSGVO)",
+            cta: "Publikationspaket freischalten ($29 USD)",
+            bullets: [
+              "Publikationsreife 600-DPI-TIFF-Grafik (LZW, verlustfrei) + 600-DPI-PNG (pHYs) + Boomerang-SVG",
+              "Natives editierbares Word-Dokument (.docx) mit Tabelle 1, Abbildungslegende und Methodenteil",
+              "Reproduzierbarer Doppel-Code: R-Skript (.R) + Python-Skript (.py) exakt passend zu Ihren Einstellungen",
+              "Offline-SHA-256-Prüfzertifikat für lokale Verarbeitung (0 Bytes hochgeladen · DSGVO-konform)"
+            ],
+            switchLabel: "Mehrere Studien oder Forschungsgruppe? BIVEC Pro ansehen ($149 USD/Jahr)",
+            switchTo: "pro_annual"
+          },
+          es: {
+            badge: "BIVEC Studio · Pago único",
+            title: "Paquete Editorial Anti-Revisor #2 (.zip)",
+            price: "$29 USD",
+            term: "pago único · sin suscripción · 100 % local (0 PII)",
+            cta: "Desbloquear Paquete Editorial ($29 USD)",
+            bullets: [
+              "Figuras listas para revista Q1: TIFF 600 DPI sin pérdida (LZW) + PNG 600 DPI (pHYs) + SVG Boomerang re-editable",
+              "Word (.docx) nativo editable con Tabla 1 / resultados, leyenda de figura y párrafo de Métodos citando BIVEC",
+              "Código dual reproducible en R (.R) y Python (.py) con los parámetros exactos de tu análisis",
+              "Certificado criptográfico SHA-256 de procesamiento 100 % local (0 bytes subidos · HIPAA/RGPD/CEISH)"
+            ],
+            switchLabel: "¿Publicas varios artículos o asesoras tesis? Ver BIVEC Pro ($149 USD/año)",
+            switchTo: "pro_annual"
+          }
+        };
+        return L[lang] || L.es;
+      }
       if (!c.studyCode && (c.trigger === "study_pass" || c.trigger === "account_plan" || c.trigger === "report_logo" || c.trigger === "team_workspace" || c.trigger === "battery_one")) {
         return {
           badge: "Pase de Estudio · Pago único",
@@ -570,7 +651,7 @@
     // Default: contextual offer view
     const spec = planSpec(_ctx.activePlan);
     const hasStudyTarget = _ctx.activePlan === "study_pass" && _ctx.studyCode;
-    const isLocalPrl = /^(peru_sunafil_b2b|colombia_pve_b2b|chile_cealsm_b2b|espana_fpsico_b2b)$/.test(_ctx.trigger || "");
+    const isLocalPrl = /^(peru_sunafil_b2b|colombia_pve_b2b|chile_cealsm_b2b|espana_fpsico_b2b|studio_manuscript_pass)$/.test(_ctx.trigger || "");
     const targetLabel = hasStudyTarget ? "Grupo:" : (isLocalPrl ? "Carpeta:" : (_ctx.activePlan === "study_pass" ? "Se aplicará a:" : "Espacio:"));
     const targetValue = hasStudyTarget
       ? (_ctx.studyTitle || _ctx.studyCode)
@@ -1140,7 +1221,7 @@
     const studyTriggers = new Set([
       "study_pass", "study_zip", "study_cap", "battery_chain", "pre_create_cap",
       "report_logo", "b2b_burnout_docx", "voc_school_zip", "nom035_b2b", "mdt58_b2b",
-      "peru_sunafil_b2b", "colombia_pve_b2b", "chile_cealsm_b2b", "espana_fpsico_b2b"
+      "peru_sunafil_b2b", "colombia_pve_b2b", "chile_cealsm_b2b", "espana_fpsico_b2b", "studio_manuscript_pass"
     ]);
     const defaultPlan = (o.preferredPlan === "study_pass" || o.preferredPlan === "pro_annual")
       ? o.preferredPlan

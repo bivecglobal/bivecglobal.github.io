@@ -1,0 +1,181 @@
+user_id,variant,plan,days_active,churned,task_time_s,sus_score,nps_score,nps_segment,open_review
+U001,Guided_B,Starter,42,1,29.0,89.2,10,Promoter,"O novo fluxo de entrada é muito rápido, entendi os gráficos em dois minutos e economizei horas de relatório."
+U002,Guided_B,Starter,21,1,57.1,84.9,10,Promoter,"O novo fluxo de entrada é muito rápido, entendi os gráficos em dois minutos e economizei horas de relatório."
+U003,Guided_B,Pro,62,0,19.4,90.0,9,Promoter,"O novo fluxo de entrada é muito rápido, entendi os gráficos em dois minutos e economizei horas de relatório."
+U004,Guided_B,Starter,117,0,18,77.5,7,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U005,Guided_B,Starter,58,1,63.5,80.2,8,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U006,Guided_B,Pro,50,1,73.4,90.3,7,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U007,Guided_B,Starter,64,0,53.3,72.5,7,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U008,Guided_B,Starter,161,0,42.0,75.4,7,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U009,Guided_B,Pro,68,1,48.3,83.4,9,Promoter,"O novo fluxo de entrada é muito rápido, entendi os gráficos em dois minutos e economizei horas de relatório."
+U010,Guided_B,Starter,22,1,61.2,81.9,8,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U011,Guided_B,Starter,76,1,34.0,69.1,4,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U012,Guided_B,Pro,175,0,38.4,80.8,9,Promoter,"O novo fluxo de entrada é muito rápido, entendi os gráficos em dois minutos e economizei horas de relatório."
+U013,Guided_B,Starter,46,1,26.9,86.4,7,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U014,Guided_B,Starter,97,0,45.9,100,10,Promoter,"O novo fluxo de entrada é muito rápido, entendi os gráficos em dois minutos e economizei horas de relatório."
+U015,Guided_B,Pro,40,1,31.9,76.8,8,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U016,Guided_B,Starter,172,0,29.2,80.7,8,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U017,Guided_B,Starter,42,1,50.4,89.9,10,Promoter,"O novo fluxo de entrada é muito rápido, entendi os gráficos em dois minutos e economizei horas de relatório."
+U018,Guided_B,Pro,4,1,49.9,54.3,4,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U019,Guided_B,Starter,12,1,42.1,85.1,10,Promoter,"O novo fluxo de entrada é muito rápido, entendi os gráficos em dois minutos e economizei horas de relatório."
+U020,Guided_B,Starter,81,0,33.1,85.0,9,Promoter,"O novo fluxo de entrada é muito rápido, entendi os gráficos em dois minutos e economizei horas de relatório."
+U021,Guided_B,Pro,139,0,39.3,96.4,9,Promoter,"O novo fluxo de entrada é muito rápido, entendi os gráficos em dois minutos e economizei horas de relatório."
+U022,Guided_B,Starter,176,0,50.3,92.3,9,Promoter,"O novo fluxo de entrada é muito rápido, entendi os gráficos em dois minutos e economizei horas de relatório."
+U023,Guided_B,Starter,83,0,47.5,81.6,7,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U024,Guided_B,Pro,145,0,50.9,95.7,10,Promoter,"O novo fluxo de entrada é muito rápido, entendi os gráficos em dois minutos e economizei horas de relatório."
+U025,Guided_B,Starter,114,1,42.3,95.9,9,Promoter,"O novo fluxo de entrada é muito rápido, entendi os gráficos em dois minutos e economizei horas de relatório."
+U026,Guided_B,Starter,88,0,63.2,96.0,8,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U027,Guided_B,Pro,142,0,37.7,74.7,9,Promoter,"O novo fluxo de entrada é muito rápido, entendi os gráficos em dois minutos e economizei horas de relatório."
+U028,Guided_B,Starter,21,1,50.2,68.6,7,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U029,Guided_B,Starter,118,0,30.6,80.0,7,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U030,Guided_B,Pro,160,0,26.5,79.0,8,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U031,Guided_B,Starter,124,1,57.1,85.9,8,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U032,Guided_B,Starter,1,1,26.7,83.9,8,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U033,Guided_B,Pro,90,1,18.8,84.2,7,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U034,Guided_B,Starter,4,1,32.0,79.0,8,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U035,Guided_B,Starter,50,1,39.7,92.3,7,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U036,Guided_B,Pro,3,1,34.4,80.7,8,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U037,Guided_B,Starter,73,1,47.7,77.2,9,Promoter,"O novo fluxo de entrada é muito rápido, entendi os gráficos em dois minutos e economizei horas de relatório."
+U038,Guided_B,Starter,55,1,73.5,78.9,7,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U039,Guided_B,Pro,61,1,26.7,65.2,5,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U040,Guided_B,Starter,104,0,69.3,94.4,8,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U041,Guided_B,Starter,45,1,50.5,79.5,10,Promoter,"O novo fluxo de entrada é muito rápido, entendi os gráficos em dois minutos e economizei horas de relatório."
+U042,Guided_B,Pro,37,1,31.2,81.4,7,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U043,Guided_B,Starter,75,1,71.4,84.8,10,Promoter,"O novo fluxo de entrada é muito rápido, entendi os gráficos em dois minutos e economizei horas de relatório."
+U044,Guided_B,Starter,73,1,35.6,79.4,9,Promoter,"O novo fluxo de entrada é muito rápido, entendi os gráficos em dois minutos e economizei horas de relatório."
+U045,Guided_B,Pro,99,0,25.6,81.4,8,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U046,Guided_B,Starter,165,1,18.9,88.5,8,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U047,Guided_B,Starter,62,1,39.5,96.5,10,Promoter,"O novo fluxo de entrada é muito rápido, entendi os gráficos em dois minutos e economizei horas de relatório."
+U048,Guided_B,Pro,96,0,63.9,75.6,7,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U049,Guided_B,Starter,28,1,47.8,100,9,Promoter,"O novo fluxo de entrada é muito rápido, entendi os gráficos em dois minutos e economizei horas de relatório."
+U050,Guided_B,Starter,169,0,36.3,79.5,6,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U051,Guided_B,Pro,28,1,24.9,89.4,10,Promoter,"O novo fluxo de entrada é muito rápido, entendi os gráficos em dois minutos e economizei horas de relatório."
+U052,Guided_B,Starter,18,1,44.4,75.1,7,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U053,Guided_B,Starter,86,1,18,83.7,9,Promoter,"O novo fluxo de entrada é muito rápido, entendi os gráficos em dois minutos e economizei horas de relatório."
+U054,Guided_B,Pro,104,0,42.0,100,10,Promoter,"O novo fluxo de entrada é muito rápido, entendi os gráficos em dois minutos e economizei horas de relatório."
+U055,Guided_B,Starter,63,1,26.7,98.7,8,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U056,Guided_B,Starter,143,0,38.1,84.9,9,Promoter,"O novo fluxo de entrada é muito rápido, entendi os gráficos em dois minutos e economizei horas de relatório."
+U057,Guided_B,Pro,49,1,25.5,74.0,7,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U058,Guided_B,Starter,77,0,26.1,51.0,5,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U059,Guided_B,Starter,83,0,60.1,100,10,Promoter,"O novo fluxo de entrada é muito rápido, entendi os gráficos em dois minutos e economizei horas de relatório."
+U060,Guided_B,Pro,110,1,56.4,91.1,10,Promoter,"O novo fluxo de entrada é muito rápido, entendi os gráficos em dois minutos e economizei horas de relatório."
+U061,Guided_B,Starter,8,1,48.4,90.9,8,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U062,Guided_B,Starter,134,0,61.6,82.7,8,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U063,Guided_B,Pro,92,0,50.3,86.2,7,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U064,Guided_B,Starter,131,0,46.8,90.0,7,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U065,Guided_B,Starter,24,1,40.8,83.0,7,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U066,Guided_B,Pro,160,1,40.8,100,10,Promoter,"O novo fluxo de entrada é muito rápido, entendi os gráficos em dois minutos e economizei horas de relatório."
+U067,Guided_B,Starter,100,1,57.2,100,7,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U068,Guided_B,Starter,77,0,52.8,88.0,9,Promoter,"O novo fluxo de entrada é muito rápido, entendi os gráficos em dois minutos e economizei horas de relatório."
+U069,Guided_B,Pro,95,0,39.8,63.0,8,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U070,Guided_B,Starter,99,0,74.4,81.9,7,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U071,Guided_B,Starter,5,1,54.3,100,9,Promoter,"O novo fluxo de entrada é muito rápido, entendi os gráficos em dois minutos e economizei horas de relatório."
+U072,Guided_B,Pro,161,0,50.8,68.0,9,Promoter,"O novo fluxo de entrada é muito rápido, entendi os gráficos em dois minutos e economizei horas de relatório."
+U073,Guided_B,Starter,1,1,40.2,82.2,9,Promoter,"O novo fluxo de entrada é muito rápido, entendi os gráficos em dois minutos e economizei horas de relatório."
+U074,Guided_B,Starter,19,1,57.2,82.3,8,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U075,Guided_B,Pro,105,0,56.0,92.0,8,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U076,Guided_B,Starter,25,1,61.6,59.8,8,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U077,Guided_B,Starter,52,1,60.0,78.2,8,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U078,Guided_B,Pro,162,0,78.3,63.4,5,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U079,Guided_B,Starter,90,1,52.6,85.8,9,Promoter,"O novo fluxo de entrada é muito rápido, entendi os gráficos em dois minutos e economizei horas de relatório."
+U080,Guided_B,Starter,63,0,58.5,91.6,10,Promoter,"O novo fluxo de entrada é muito rápido, entendi os gráficos em dois minutos e economizei horas de relatório."
+U081,Guided_B,Pro,153,0,38.6,79.1,10,Promoter,"O novo fluxo de entrada é muito rápido, entendi os gráficos em dois minutos e economizei horas de relatório."
+U082,Guided_B,Starter,62,0,52.2,73.1,5,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U083,Guided_B,Starter,105,0,68.3,90.3,9,Promoter,"O novo fluxo de entrada é muito rápido, entendi os gráficos em dois minutos e economizei horas de relatório."
+U084,Guided_B,Pro,126,0,21.5,81.1,10,Promoter,"O novo fluxo de entrada é muito rápido, entendi os gráficos em dois minutos e economizei horas de relatório."
+U085,Guided_B,Starter,72,1,46.9,96.3,9,Promoter,"O novo fluxo de entrada é muito rápido, entendi os gráficos em dois minutos e economizei horas de relatório."
+U086,Guided_B,Starter,10,1,70.9,70.5,10,Promoter,"O novo fluxo de entrada é muito rápido, entendi os gráficos em dois minutos e economizei horas de relatório."
+U087,Guided_B,Pro,129,0,53.0,78.2,9,Promoter,"O novo fluxo de entrada é muito rápido, entendi os gráficos em dois minutos e economizei horas de relatório."
+U088,Guided_B,Starter,158,0,74.3,70.2,9,Promoter,"O novo fluxo de entrada é muito rápido, entendi os gráficos em dois minutos e economizei horas de relatório."
+U089,Guided_B,Starter,34,1,44.7,79.1,7,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U090,Guided_B,Pro,71,0,60.3,83.6,7,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U091,Classic_A,Starter,107,1,74.0,79.1,8,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U092,Classic_A,Starter,48,1,88.0,55.2,5,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U093,Classic_A,Pro,150,0,96.8,78.1,7,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U094,Classic_A,Starter,45,1,79.7,63.0,4,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U095,Classic_A,Starter,13,1,66.1,70.8,8,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U096,Classic_A,Pro,71,0,62.2,63.5,5,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U097,Classic_A,Starter,119,0,101.5,85.1,8,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U098,Classic_A,Starter,23,1,71.3,87.4,10,Promoter,Excelente precisão e privacidade local sem enviar dados de clientes; nossa equipe usa toda semana.
+U099,Classic_A,Pro,29,1,73.5,88.4,9,Promoter,Excelente precisão e privacidade local sem enviar dados de clientes; nossa equipe usa toda semana.
+U100,Classic_A,Starter,45,1,89.1,85.3,10,Promoter,Excelente precisão e privacidade local sem enviar dados de clientes; nossa equipe usa toda semana.
+U101,Classic_A,Starter,84,1,71.7,53.7,3,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U102,Classic_A,Pro,88,1,67.4,69.9,6,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U103,Classic_A,Starter,48,1,94.6,55.2,7,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U104,Classic_A,Starter,122,1,89.7,71.3,7,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U105,Classic_A,Pro,48,1,56.0,74.3,8,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U106,Classic_A,Starter,30,1,74.9,57.7,7,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U107,Classic_A,Starter,115,0,66.6,60.5,5,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U108,Classic_A,Pro,102,1,73.4,75.1,5,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U109,Classic_A,Starter,144,0,50.7,63.0,10,Promoter,Excelente precisão e privacidade local sem enviar dados de clientes; nossa equipe usa toda semana.
+U110,Classic_A,Starter,19,1,89.8,76.1,7,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U111,Classic_A,Pro,89,1,75.6,60.4,6,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U112,Classic_A,Starter,54,1,64.1,56.3,5,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U113,Classic_A,Starter,53,1,52.8,67.4,5,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U114,Classic_A,Pro,174,0,62.1,92.1,10,Promoter,Excelente precisão e privacidade local sem enviar dados de clientes; nossa equipe usa toda semana.
+U115,Classic_A,Starter,38,1,71.5,63.8,6,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U116,Classic_A,Starter,6,1,62.1,66.1,6,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U117,Classic_A,Pro,118,1,69.9,66.0,8,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U118,Classic_A,Starter,1,1,42.3,63.0,8,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U119,Classic_A,Starter,120,0,93.5,73.3,8,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U120,Classic_A,Pro,9,1,77.4,87.2,9,Promoter,Excelente precisão e privacidade local sem enviar dados de clientes; nossa equipe usa toda semana.
+U121,Classic_A,Starter,61,0,72.6,65.0,5,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U122,Classic_A,Starter,76,1,65.2,68.6,5,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U123,Classic_A,Pro,92,0,50.8,58.9,6,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U124,Classic_A,Starter,90,0,67.5,67.0,8,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U125,Classic_A,Starter,16,1,61.7,78.2,10,Promoter,Excelente precisão e privacidade local sem enviar dados de clientes; nossa equipe usa toda semana.
+U126,Classic_A,Pro,113,1,81.7,66.3,7,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U127,Classic_A,Starter,83,0,70.1,75.5,7,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U128,Classic_A,Starter,59,1,80.1,83.1,9,Promoter,Excelente precisão e privacidade local sem enviar dados de clientes; nossa equipe usa toda semana.
+U129,Classic_A,Pro,55,1,72.7,76.1,5,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U130,Classic_A,Starter,41,1,44.5,82.6,9,Promoter,Excelente precisão e privacidade local sem enviar dados de clientes; nossa equipe usa toda semana.
+U131,Classic_A,Starter,103,1,55.5,82.5,9,Promoter,Excelente precisão e privacidade local sem enviar dados de clientes; nossa equipe usa toda semana.
+U132,Classic_A,Pro,78,1,80.6,83.5,9,Promoter,Excelente precisão e privacidade local sem enviar dados de clientes; nossa equipe usa toda semana.
+U133,Classic_A,Starter,17,1,63.2,64.3,7,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U134,Classic_A,Starter,124,1,80.1,74.0,7,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U135,Classic_A,Pro,89,0,72.6,64.8,7,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U136,Classic_A,Starter,10,1,68.1,80.3,8,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U137,Classic_A,Starter,20,1,59.3,88.0,8,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U138,Classic_A,Pro,28,1,32.0,55.5,8,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U139,Classic_A,Starter,24,1,45.4,60.8,3,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U140,Classic_A,Starter,74,0,79.0,75.7,5,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U141,Classic_A,Pro,134,0,92.6,45.7,4,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U142,Classic_A,Starter,123,0,50.1,62.2,5,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U143,Classic_A,Starter,5,1,68.5,83.8,8,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U144,Classic_A,Pro,13,1,73.7,62.5,5,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U145,Classic_A,Starter,69,1,73.1,54.4,4,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U146,Classic_A,Starter,125,0,51.5,62.0,7,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U147,Classic_A,Pro,79,0,62.1,72.3,9,Promoter,Excelente precisão e privacidade local sem enviar dados de clientes; nossa equipe usa toda semana.
+U148,Classic_A,Starter,18,1,63.9,66.6,7,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U149,Classic_A,Starter,107,0,73.3,60.2,8,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U150,Classic_A,Pro,113,0,57.4,67.8,7,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U151,Classic_A,Starter,94,1,94.7,66.9,8,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U152,Classic_A,Starter,38,1,62.0,53.6,5,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U153,Classic_A,Pro,19,1,74.4,79.2,5,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U154,Classic_A,Starter,26,1,69.3,84.6,7,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U155,Classic_A,Starter,9,1,43.7,74.4,8,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U156,Classic_A,Pro,88,1,38.0,54.7,6,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U157,Classic_A,Starter,128,0,67.6,75.8,8,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U158,Classic_A,Starter,44,1,78.0,50.2,5,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U159,Classic_A,Pro,41,1,72.0,70.4,7,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U160,Classic_A,Starter,35,1,57.9,51.7,6,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U161,Classic_A,Starter,96,1,58.4,50.6,4,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U162,Classic_A,Pro,71,1,47.1,74.4,8,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U163,Classic_A,Starter,55,1,87.3,82.8,9,Promoter,Excelente precisão e privacidade local sem enviar dados de clientes; nossa equipe usa toda semana.
+U164,Classic_A,Starter,70,0,60.8,56.6,5,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U165,Classic_A,Pro,124,0,58.7,65.5,9,Promoter,Excelente precisão e privacidade local sem enviar dados de clientes; nossa equipe usa toda semana.
+U166,Classic_A,Starter,104,0,65.3,70.8,5,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U167,Classic_A,Starter,158,0,49.0,61.0,5,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U168,Classic_A,Pro,101,1,100.3,52.3,9,Promoter,Excelente precisão e privacidade local sem enviar dados de clientes; nossa equipe usa toda semana.
+U169,Classic_A,Starter,16,1,69.5,67.6,5,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U170,Classic_A,Starter,107,1,57.1,57.9,5,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U171,Classic_A,Pro,173,0,64.6,50.0,6,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U172,Classic_A,Starter,47,1,67.4,58.3,6,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U173,Classic_A,Starter,7,1,55.7,72.4,7,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U174,Classic_A,Pro,1,1,65.4,69.0,4,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U175,Classic_A,Starter,132,1,57.0,59.0,8,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U176,Classic_A,Starter,10,1,63.6,60.9,4,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.
+U177,Classic_A,Pro,29,1,58.1,70.0,8,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U178,Classic_A,Starter,154,0,79.8,83.8,7,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U179,Classic_A,Starter,66,1,62.8,72.1,7,Passive,"A interface funciona bem, mas a exportação avançada levou alguns cliques até encontrar o formato ideal."
+U180,Classic_A,Pro,131,1,51.8,66.3,6,Detractor,Tive dificuldade ao carregar planilha com títulos longos e o menu móvel pareceu apertado no celular.

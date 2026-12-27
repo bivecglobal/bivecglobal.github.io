@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Kaplan-Meier Survival Curve Online: Log-Rank &amp; At-Risk Table</title>
+  <meta name="description" content="Publication Kaplan-Meier plot with pixel-aligned Number-at-Risk SVG table, censoring ticks, 95% CI bands, K-group Log-Rank, Breslow, Tarone-Ware &amp; 6-decimal R survival parity." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://somosbivec.com/en/tools/kaplan-meier-survival/" />
+  <link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/curva-kaplan-meier/" />
+  <link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/curva-kaplan-meier/" />
+  <link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/kaplan-meier-survival/" />
+  <link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/courbe-kaplan-meier/" />
+  <link rel="alternate" hreflang="de" href="https://somosbivec.com/de/tools/kaplan-meier-kurve/" />
+  <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/en/tools/kaplan-meier-survival/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BIVEC Open Lab" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Kaplan-Meier Survival Curve Online: Log-Rank &amp; At-Risk Table" />
+  <meta property="og:description" content="Publication Kaplan-Meier plot with pixel-aligned Number-at-Risk SVG table, censoring ticks, 95% CI bands, K-group Log-Rank, Breslow, Tarone-Ware &amp; 6-decimal R survival parity." />
+  <meta property="og:url" content="https://somosbivec.com/en/tools/kaplan-meier-survival/" />
+  <meta property="og:image" content="https://somosbivec.com/og-bivec.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://somosbivec.com/#organization",
+      "name": "BIVEC Open Lab",
+      "url": "https://somosbivec.com/",
+      "sameAs": [
+        "https://github.com/bivecglobal",
+        "https://pypi.org/project/bivec-psychometrics/",
+        "https://huggingface.co/bivec-open-lab",
+        "https://zenodo.org/communities/psicometria-abierta"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://somosbivec.com/nosotros/#person",
+      "name": "Jaime Alexander Imbaquingo Castro",
+      "url": "https://somosbivec.com/nosotros/",
+      "sameAs": [
+        "https://orcid.org/0009-0001-3526-946X",
+        "https://scholar.google.com/citations?user=mNEt-mgAAAAJ",
+        "https://alexandericastro.github.io/"
+      ],
+      "affiliation": {
+        "@id": "https://somosbivec.com/#organization"
+      }
+    },
+    {
+      "@type": [
+        "SoftwareApplication",
+        "WebApplication"
+      ],
+      "@id": "https://somosbivec.com/en/tools/kaplan-meier-survival/#software",
+      "name": "Kaplan-Meier Survival Curve Online (Log-Rank · Unified At-Risk Table)",
+      "description": "Publication Kaplan-Meier plot with pixel-aligned Number-at-Risk SVG table, censoring ticks, 95% CI bands, K-group Log-Rank, Breslow, Tarone-Ware & 6-decimal R survival parity.",
+      "url": "https://somosbivec.com/en/tools/kaplan-meier-survival/",
+      "applicationCategory": "EducationalApplication",
+      "applicationSubCategory": "Biostatistics & Scientific Publication Software",
+      "operatingSystem": "Any (Web Browser, Client-Side)",
+      "browserRequirements": "Modern browser with JavaScript; 100% client-side execution with 0 bytes uploaded.",
+      "softwareVersion": "21.0",
+      "inLanguage": "en",
+      "availableLanguage": [
+        "es",
+        "pt",
+        "en",
+        "fr",
+        "de"
+      ],
+      "isAccessibleForFree": true,
+      "license": "https://opensource.org/licenses/MIT",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "author": {
+        "@id": "https://somosbivec.com/nosotros/#person"
+      },
+      "publisher": {
+        "@id": "https://somosbivec.com/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BIVEC Studio",
+          "item": "https://somosbivec.com/en/studio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Kaplan-Meier",
+          "item": "https://somosbivec.com/en/tools/kaplan-meier-survival/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why is the Number-at-Risk table embedded directly inside the SVG?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Rendering the Number-at-Risk rows on the exact same X-axis transform as the survival curves eliminates column drift when exporting to 600 DPI TIFF or inserting into Word/Illustrator."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are the median survival and Log-Rank p-values verified against R?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. On the built-in NCCTG Lung benchmark (N = 228), median survival is Female 426 [345–524] vs. Male 270 [210–306] days, with Mantel-Haenszel Log-Rank χ² = 10.3267, p = 0.001311 — exact 6-decimal parity with R survival::survdiff."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it support multi-arm (>2 groups) survival curves?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. K-group Mantel-Haenszel Log-Rank, Breslow (Generalized Wilcoxon), and Tarone-Ware chi-square statistics are computed with exact df = K − 1."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <!-- BIVEC:CHROME:START -->
+  <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
+  <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
+  <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}body{margin:0;background:#FFFFFF;color:#0F172A;}</style>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261226v206" />
+  <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v210" />
+  <script src="/shared/bivec-chrome.js?v=20261227v210" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261227v210" defer></script>
+  <script src="/shared/bivec-paywall.js?v=20261227v210" defer></script>
+  <script src="/shared/studio/bivec-studio-io.js?v=20261227v210" defer></script>
+  <script src="/shared/studio/bivec-studio-stats.js?v=20261227v210" defer></script>
+  <script src="/shared/studio/bivec-studio-charts.js?v=20261227v210" defer></script>
+  <script src="/shared/studio/bivec-studio-codegen.js?v=20261227v210" defer></script>
+  <script src="/shared/studio/bivec-studio-export.js?v=20261227v210" defer></script>
+  <script src="/shared/studio/bivec-studio-i18n.js?v=20261227v210" defer></script>
+  <script src="/shared/studio/bivec-studio-ui.js?v=20261227v210" defer></script>
+  <!-- BIVEC:CHROME:END -->
+</head>
+<body data-bvc-tool="1">
+<a class="bvc-skip-link" href="#main-content">Skip to main content</a>
+
+<!-- BIVEC:HEADER:START -->
+<header id="siteHeader" class="bvc-hdr">
+  <div class="bvc-hdr-in">
+    <a class="bvc-brand" href="/en/" aria-label="BIVEC Open Lab, English home">
+      <span class="bvc-brand-p">BIVEC
+      <span class="bvc-brand-a">Studio</span></span></a>
+
+    <nav class="bvc-nav" aria-label="Main navigation">
+      <a class="bvc-nav-link" href="/en/studio/">BIVEC Studio</a>
+      <a class="bvc-nav-link" href="/en/tools/bioplot-scientific-graphs/">BioPlot 600 DPI</a>
+      <a class="bvc-nav-link" href="/en/tools/table-1-generator/">Table 1</a>
+      <a class="bvc-nav-link" href="/en/survey-data-cleaner/">Survey Cleaner</a>
+      <a class="bvc-nav-link" href="/en/datasets/">Datasets</a>
+    </nav>
+
+    <div class="bvc-actions">
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow">Portal</a>
+      <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="bvcMobDrawer">
+        <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
+  <nav class="bvc-mob-list" aria-label="Mobile navigation">
+    <a class="bvc-mob-a" href="/en/studio/">BIVEC Studio</a>
+    <a class="bvc-mob-a" href="/en/tools/bioplot-scientific-graphs/">BioPlot 600 DPI</a>
+    <a class="bvc-mob-a" href="/en/tools/table-1-generator/">Table 1</a>
+    <a class="bvc-mob-a" href="/en/survey-data-cleaner/">Survey Cleaner</a>
+    <a class="bvc-mob-a" href="/en/datasets/">Datasets</a>
+    <a class="bvc-mob-a" href="/en/tools/roc-curve-delong/">ROC + DeLong</a>
+    <a class="bvc-mob-a" href="/en/tools/kaplan-meier-survival/">Kaplan-Meier</a>
+    <a class="bvc-mob-a" href="/en/tools/bland-altman-plot/">Bland-Altman</a>
+    <a class="bvc-mob-a" href="/en/tools/iramuteq-reinert-web/">IRaMuTeQ Web</a>
+  </nav>
+</div>
+<div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
+<!-- BIVEC:HEADER:END -->
+
+<main id="main-content" class="bvc-st-main">
+  <div class="bvc-st-top">
+    <span class="bvc-st-trust">🔒 100% browser-local · 0 bytes uploaded · Native SPSS .sav · 600 DPI</span>
+    <div class="bvc-st-langs" aria-label="Language"><a class="bvc-st-lang" href="/herramientas/curva-kaplan-meier/" hreflang="es">ES</a><a class="bvc-st-lang" href="/pt/ferramentas/curva-kaplan-meier/" hreflang="pt">PT</a><a class="bvc-st-lang active" href="/en/tools/kaplan-meier-survival/" hreflang="en" aria-current="page">EN</a><a class="bvc-st-lang" href="/fr/outils/courbe-kaplan-meier/" hreflang="fr">FR</a><a class="bvc-st-lang" href="/de/tools/kaplan-meier-kurve/" hreflang="de">DE</a></div>
+  </div>
+
+  <nav class="st-mod-nav" aria-label="BIVEC Studio Modules"><a class="st-mod-link" href="/en/studio/">Studio Hub</a><a class="st-mod-link" href="/en/tools/table-1-generator/">Table 1</a><a class="st-mod-link" href="/en/tools/bioplot-scientific-graphs/">BioPlot 600 DPI</a><a class="st-mod-link" href="/en/tools/roc-curve-delong/">ROC + DeLong</a><a class="st-mod-link active" href="/en/tools/kaplan-meier-survival/" aria-current="page">Kaplan-Meier</a><a class="st-mod-link" href="/en/tools/bland-altman-plot/">Bland-Altman</a><a class="st-mod-link" href="/en/tools/iramuteq-reinert-web/">IRaMuTeQ Web</a></nav>
+
+  <header>
+    <h1 class="bvc-st-h1">Kaplan-Meier Survival Curve Online (Log-Rank · Unified At-Risk Table)</h1>
+    <p class="bvc-st-lead">6-decimal verified parity with R survival::survdiff (NCCTG Lung χ² = 10.327, p = 0.00131). Pixel-aligned Number-at-Risk table inside the SVG, 600 DPI TIFF export, and R + Python code.</p>
+  </header>
+
+  <section id="bivecStudioRoot" data-module="km" data-lang="en" aria-label="Kaplan-Meier Survival Curve Online (Log-Rank · Unified At-Risk Table)">
+    <div class="bvc-st-panel"><p style="margin:0;font-size:.88rem;color:#475569;">Loading browser-local statistical engine (0 bytes uploaded)...</p></div>
+  </section>
+
+  <section class="st-faq" aria-labelledby="stFaqTitle">
+    <h2 id="stFaqTitle">Frequently Asked Questions</h2>
+    <details open>
+      <summary>Why is the Number-at-Risk table embedded directly inside the SVG?</summary>
+      <p>Rendering the Number-at-Risk rows on the exact same X-axis transform as the survival curves eliminates column drift when exporting to 600 DPI TIFF or inserting into Word/Illustrator.</p>
+    </details>
+    <details>
+      <summary>Are the median survival and Log-Rank p-values verified against R?</summary>
+      <p>Yes. On the built-in NCCTG Lung benchmark (N = 228), median survival is Female 426 [345–524] vs. Male 270 [210–306] days, with Mantel-Haenszel Log-Rank χ² = 10.3267, p = 0.001311 — exact 6-decimal parity with R survival::survdiff.</p>
+    </details>
+    <details>
+      <summary>Does it support multi-arm (&gt;2 groups) survival curves?</summary>
+      <p>Yes. K-group Mantel-Haenszel Log-Rank, Breslow (Generalized Wilcoxon), and Tarone-Ware chi-square statistics are computed with exact df = K − 1.</p>
+    </details>
+  </section>
+</main>
+
+<!-- BIVEC:FOOTER:START -->
+<footer class="bvc-ftr">
+  <div class="bvc-ftr-in">
+    <div class="bvc-ftr-grid">
+      <div class="bvc-ftr-about">
+        <a class="bvc-brand" href="/en/" aria-label="BIVEC Open Lab, English home">
+          <span class="bvc-brand-p">BIVEC
+          <span class="bvc-brand-a">Open Lab</span></span></a>
+        <p>Independent open-science biostatistics and publication graphics workbench running 100% locally in your browser with 0.000 parity against R/SciPy.</p>
+        <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
+      </div>
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">BIVEC Studio (Browser-Local)</p>
+        <a href="/en/studio/">Studio Hub</a>
+        <a href="/en/tools/table-1-generator/">Table 1</a>
+        <a href="/en/tools/bioplot-scientific-graphs/">BioPlot 600 DPI</a>
+        <a href="/en/tools/roc-curve-delong/">ROC + DeLong</a>
+        <a href="/en/tools/kaplan-meier-survival/">Kaplan-Meier</a>
+        <a href="/en/tools/bland-altman-plot/">Bland-Altman</a>
+        <a href="/en/tools/iramuteq-reinert-web/">IRaMuTeQ Web</a>
+      </div>
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Open Science &amp; Cleaners</p>
+        <a href="/en/survey-data-cleaner/">Survey Data Cleaner (EN)</a>
+        <a href="/en/">BIVEC Open Lab Overview</a>
+        <a href="/en/datasets/">Open Croissant 1.0 Datasets</a>
+        <a href="/studio/">Spanish Edition (ES)</a>
+      </div>
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">API, Ethics &amp; Authorship</p>
+        <a href="/developers/">REST API &amp; Remote MCP</a>
+        <a href="/v/">Verify Integrity Certificate</a>
+        <a href="/nosotros/">Authorship &amp; ORCID</a>
+        <a href="/privacidad/">Zero-Upload Privacy</a>
+      </div>
+    </div>
+    <div class="bvc-ftr-bot">
+      <span>© 2026 BIVEC Open Lab · Independent Open-Science Biostatistics</span>
+      <span>100% Client-Side · HIPAA / GDPR / IRB Safe · MIT License</span>
+    </div>
+  </div>
+</footer>
+<!-- BIVEC:FOOTER:END -->
+<script>
+  window.addEventListener("DOMContentLoaded", function () {
+    if (window.BivecStudioBoot) window.BivecStudioBoot("#bivecStudioRoot", "km", "en");
+  });
+</script>
+</body>
+</html>

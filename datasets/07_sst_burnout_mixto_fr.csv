@@ -1,0 +1,151 @@
+employee_id,department,shift,tenure_years,cbi_personal,cbi_work,cbi_client,risk_level,sick_days,turnover_intent,open_comment
+E001,Clinical_Support,Day,2.0,27.5,35.1,10.6,Low,0,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E002,Customer_Care,Day,6.9,54.3,62.6,54.3,Medium,4,1,La pression continue des clients et les messages hors horaires empêchent la déconnexion et usent la santé.
+E003,Admin,Night,7.1,40.5,53.3,51.5,Medium,0,0,"L'équipe opérationnelle est très solidaire, mais il manque des renforts techniques lors des absences."
+E004,Operations,Day,9.9,44.9,53.7,43.2,Medium,1,0,Le manque de clarté et les réunions trop longues retardent le travail quotidien et augmentent la tension.
+E005,Clinical_Support,Day,10.9,40.9,41.7,53.3,Low,4,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E006,Customer_Care,Night,7.2,90.7,90.5,67.1,High,5,1,La surcharge d'objectifs en équipe de nuit et les heures imprévues entraînent fatigue intense et mauvais sommeil.
+E007,Admin,Day,14.8,30.8,40.9,23.9,Low,2,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E008,Operations,Day,11.7,42.3,25.6,23.7,Low,0,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E009,Clinical_Support,Night,2.9,77.6,72.9,65.2,High,5,0,La surcharge d'objectifs en équipe de nuit et les heures imprévues entraînent fatigue intense et mauvais sommeil.
+E010,Customer_Care,Day,6.1,82.7,77.5,46.4,High,3,1,La pression continue des clients et les messages hors horaires empêchent la déconnexion et usent la santé.
+E011,Admin,Day,0.5,38.6,25.1,12.2,Low,3,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E012,Operations,Night,13.7,53.4,57.1,31.4,Medium,3,0,La surcharge d'objectifs en équipe de nuit et les heures imprévues entraînent fatigue intense et mauvais sommeil.
+E013,Clinical_Support,Day,1.3,21.6,20.6,20.3,Low,2,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E014,Customer_Care,Day,6.7,53.9,79.6,40.6,High,6,0,La pression continue des clients et les messages hors horaires empêchent la déconnexion et usent la santé.
+E015,Admin,Night,0.5,50.7,54.2,63.0,Medium,3,0,"L'équipe opérationnelle est très solidaire, mais il manque des renforts techniques lors des absences."
+E016,Operations,Day,4.3,71.6,69.7,60.3,High,3,1,Le manque de clarté et les réunions trop longues retardent le travail quotidien et augmentent la tension.
+E017,Clinical_Support,Day,12.9,65.2,70.5,63.0,High,7,0,"L'équipe opérationnelle est très solidaire, mais il manque des renforts techniques lors des absences."
+E018,Customer_Care,Night,4.7,47.0,41.1,41.2,Low,2,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E019,Admin,Day,7.9,57.5,83.9,89.7,High,4,1,"L'équipe opérationnelle est très solidaire, mais il manque des renforts techniques lors des absences."
+E020,Operations,Day,1.6,42.1,30.8,23.7,Low,1,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E021,Clinical_Support,Night,9.7,75.4,75.6,82.7,High,5,0,La surcharge d'objectifs en équipe de nuit et les heures imprévues entraînent fatigue intense et mauvais sommeil.
+E022,Customer_Care,Day,8.3,35.9,30.3,16.7,Low,0,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E023,Admin,Day,12.4,57.9,60.7,49.1,Medium,2,1,"L'équipe opérationnelle est très solidaire, mais il manque des renforts techniques lors des absences."
+E024,Operations,Night,3.5,46.5,52.2,89.9,Medium,7,1,Le manque de clarté et les réunions trop longues retardent le travail quotidien et augmentent la tension.
+E025,Clinical_Support,Day,6.1,32.2,24.6,7.5,Low,1,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E026,Customer_Care,Day,9.1,44.1,68.3,46.8,High,2,1,La pression continue des clients et les messages hors horaires empêchent la déconnexion et usent la santé.
+E027,Admin,Night,6.0,39.4,40.4,45.6,Low,0,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E028,Operations,Day,4.2,64.7,70.0,55.5,High,3,1,Le manque de clarté et les réunions trop longues retardent le travail quotidien et augmentent la tension.
+E029,Clinical_Support,Day,4.8,12.1,20.6,23.8,Low,1,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E030,Customer_Care,Night,6.2,57.8,70.4,40.6,High,3,1,La surcharge d'objectifs en équipe de nuit et les heures imprévues entraînent fatigue intense et mauvais sommeil.
+E031,Admin,Day,1.1,38.0,52.6,39.6,Medium,2,1,"L'équipe opérationnelle est très solidaire, mais il manque des renforts techniques lors des absences."
+E032,Operations,Day,5.7,22.5,17.0,24.1,Low,4,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E033,Clinical_Support,Night,7.6,33.7,20.5,34.0,Low,1,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E034,Customer_Care,Day,11.1,15.5,22.9,12.6,Low,3,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E035,Admin,Day,3.6,9.7,34.2,29.8,Low,0,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E036,Operations,Night,2.1,83.6,92.6,72.1,High,8,1,La surcharge d'objectifs en équipe de nuit et les heures imprévues entraînent fatigue intense et mauvais sommeil.
+E037,Clinical_Support,Day,8.2,26.6,39.8,37.1,Low,1,1,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E038,Customer_Care,Day,7.1,71.8,68.6,52.7,High,4,1,La pression continue des clients et les messages hors horaires empêchent la déconnexion et usent la santé.
+E039,Admin,Night,8.7,61.0,39.9,70.8,Low,0,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E040,Operations,Day,6.9,32.3,44.4,47.1,Low,2,0,Le manque de clarté et les réunions trop longues retardent le travail quotidien et augmentent la tension.
+E041,Clinical_Support,Day,5.0,40.9,57.7,72.3,Medium,2,0,"L'équipe opérationnelle est très solidaire, mais il manque des renforts techniques lors des absences."
+E042,Customer_Care,Night,9.7,90.9,91.9,83.9,High,7,1,La surcharge d'objectifs en équipe de nuit et les heures imprévues entraînent fatigue intense et mauvais sommeil.
+E043,Admin,Day,6.9,23.0,24.5,31.5,Low,0,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E044,Operations,Day,6.1,39.7,44.2,58.1,Low,4,0,Le manque de clarté et les réunions trop longues retardent le travail quotidien et augmentent la tension.
+E045,Clinical_Support,Night,3.9,22.6,35.3,41.7,Low,5,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E046,Customer_Care,Day,0.7,68.3,59.5,24.9,Medium,3,1,La pression continue des clients et les messages hors horaires empêchent la déconnexion et usent la santé.
+E047,Admin,Day,10.1,56.8,44.2,22.5,Low,1,0,"L'équipe opérationnelle est très solidaire, mais il manque des renforts techniques lors des absences."
+E048,Operations,Night,0.5,55.5,39.6,11.8,Low,3,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E049,Clinical_Support,Day,0.5,36.5,17.4,13.4,Low,0,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E050,Customer_Care,Day,10.0,44.4,51.6,44.6,Medium,2,0,La pression continue des clients et les messages hors horaires empêchent la déconnexion et usent la santé.
+E051,Admin,Night,8.8,49.3,43.4,41.4,Low,2,0,"L'équipe opérationnelle est très solidaire, mais il manque des renforts techniques lors des absences."
+E052,Operations,Day,3.2,34.0,41.4,61.0,Low,2,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E053,Clinical_Support,Day,0.5,54.9,68.2,57.3,High,4,1,"L'équipe opérationnelle est très solidaire, mais il manque des renforts techniques lors des absences."
+E054,Customer_Care,Night,2.8,59.0,57.9,37.0,Medium,4,0,La surcharge d'objectifs en équipe de nuit et les heures imprévues entraînent fatigue intense et mauvais sommeil.
+E055,Admin,Day,4.7,36.6,33.5,42.4,Low,3,1,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E056,Operations,Day,4.4,44.5,48.5,63.4,Medium,2,1,Le manque de clarté et les réunions trop longues retardent le travail quotidien et augmentent la tension.
+E057,Clinical_Support,Night,5.9,26.1,41.5,20.6,Low,2,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E058,Customer_Care,Day,2.2,38.1,40.1,30.1,Low,3,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E059,Admin,Day,12.5,30.4,17.5,10.8,Low,0,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E060,Operations,Night,3.8,55.9,57.6,75.1,Medium,1,1,La surcharge d'objectifs en équipe de nuit et les heures imprévues entraînent fatigue intense et mauvais sommeil.
+E061,Clinical_Support,Day,2.8,30.5,36.6,54.4,Low,2,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E062,Customer_Care,Day,3.1,63.0,62.5,49.8,Medium,2,1,La pression continue des clients et les messages hors horaires empêchent la déconnexion et usent la santé.
+E063,Admin,Night,11.2,62.9,66.9,61.6,High,5,1,La surcharge d'objectifs en équipe de nuit et les heures imprévues entraînent fatigue intense et mauvais sommeil.
+E064,Operations,Day,4.8,26.1,30.1,34.1,Low,0,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E065,Clinical_Support,Day,6.3,46.9,59.7,44.7,Medium,2,1,"L'équipe opérationnelle est très solidaire, mais il manque des renforts techniques lors des absences."
+E066,Customer_Care,Night,6.4,95.9,100,86.7,High,7,0,La surcharge d'objectifs en équipe de nuit et les heures imprévues entraînent fatigue intense et mauvais sommeil.
+E067,Admin,Day,5.7,31.0,34.6,45.1,Low,2,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E068,Operations,Day,5.5,63.8,69.5,69.2,High,5,1,Le manque de clarté et les réunions trop longues retardent le travail quotidien et augmentent la tension.
+E069,Clinical_Support,Night,8.9,68.9,72.7,55.4,High,2,1,La surcharge d'objectifs en équipe de nuit et les heures imprévues entraînent fatigue intense et mauvais sommeil.
+E070,Customer_Care,Day,0.9,69.6,53.3,45.9,Medium,3,1,La pression continue des clients et les messages hors horaires empêchent la déconnexion et usent la santé.
+E071,Admin,Day,10.9,9.0,13.6,20.8,Low,0,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E072,Operations,Night,11.2,61.9,47.4,40.3,Medium,4,0,Le manque de clarté et les réunions trop longues retardent le travail quotidien et augmentent la tension.
+E073,Clinical_Support,Day,6.2,65.9,62.2,38.8,Medium,6,1,"L'équipe opérationnelle est très solidaire, mais il manque des renforts techniques lors des absences."
+E074,Customer_Care,Day,3.5,64.5,47.1,31.6,Medium,1,1,Le manque de clarté et les réunions trop longues retardent le travail quotidien et augmentent la tension.
+E075,Admin,Night,11.0,51.9,66.8,72.7,High,0,1,La surcharge d'objectifs en équipe de nuit et les heures imprévues entraînent fatigue intense et mauvais sommeil.
+E076,Operations,Day,5.0,37.7,29.3,18.8,Low,1,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E077,Clinical_Support,Day,3.0,55.6,62.6,49.5,Medium,5,1,"L'équipe opérationnelle est très solidaire, mais il manque des renforts techniques lors des absences."
+E078,Customer_Care,Night,6.3,68.4,48.2,64.1,Medium,1,0,Le manque de clarté et les réunions trop longues retardent le travail quotidien et augmentent la tension.
+E079,Admin,Day,0.5,44.8,34.5,28.9,Low,1,1,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E080,Operations,Day,2.1,33.5,33.1,12.1,Low,0,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E081,Clinical_Support,Night,0.5,47.8,56.3,51.5,Medium,5,1,La surcharge d'objectifs en équipe de nuit et les heures imprévues entraînent fatigue intense et mauvais sommeil.
+E082,Customer_Care,Day,10.3,69.6,57.4,53.5,Medium,6,0,La pression continue des clients et les messages hors horaires empêchent la déconnexion et usent la santé.
+E083,Admin,Day,10.3,26.9,33.3,31.6,Low,3,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E084,Operations,Night,2.7,66.7,57.3,29.9,Medium,3,1,La surcharge d'objectifs en équipe de nuit et les heures imprévues entraînent fatigue intense et mauvais sommeil.
+E085,Clinical_Support,Day,2.0,32.2,32.9,39.9,Low,2,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E086,Customer_Care,Day,9.2,57.0,33.6,42.8,Low,3,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E087,Admin,Night,0.7,72.7,63.5,69.4,Medium,5,0,La surcharge d'objectifs en équipe de nuit et les heures imprévues entraînent fatigue intense et mauvais sommeil.
+E088,Operations,Day,4.7,24.3,35.1,29.6,Low,4,1,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E089,Clinical_Support,Day,3.1,37.9,51.7,39.4,Medium,3,0,"L'équipe opérationnelle est très solidaire, mais il manque des renforts techniques lors des absences."
+E090,Customer_Care,Night,9.4,93.1,89.5,56.6,High,4,1,La surcharge d'objectifs en équipe de nuit et les heures imprévues entraînent fatigue intense et mauvais sommeil.
+E091,Admin,Day,7.0,14.3,2.7,17.5,Low,2,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E092,Operations,Day,4.1,7.0,9.5,30.8,Low,0,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E093,Clinical_Support,Night,8.2,77.8,66.6,72.0,High,4,0,La surcharge d'objectifs en équipe de nuit et les heures imprévues entraînent fatigue intense et mauvais sommeil.
+E094,Customer_Care,Day,3.3,88.7,74.3,62.3,High,7,1,La pression continue des clients et les messages hors horaires empêchent la déconnexion et usent la santé.
+E095,Admin,Day,4.6,53.5,82.1,86.0,High,6,1,"L'équipe opérationnelle est très solidaire, mais il manque des renforts techniques lors des absences."
+E096,Operations,Night,9.4,12.6,17.4,16.7,Low,4,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E097,Clinical_Support,Day,10.1,0,0,11.5,Low,0,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E098,Customer_Care,Day,5.4,16.8,9.0,14.4,Low,0,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E099,Admin,Night,7.5,82.0,79.5,71.8,High,4,1,La surcharge d'objectifs en équipe de nuit et les heures imprévues entraînent fatigue intense et mauvais sommeil.
+E100,Operations,Day,7.2,3.4,0,7.4,Low,0,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E101,Clinical_Support,Day,10.9,41.8,26.6,36.7,Low,3,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E102,Customer_Care,Night,2.4,72.0,78.4,66.9,High,5,1,La surcharge d'objectifs en équipe de nuit et les heures imprévues entraînent fatigue intense et mauvais sommeil.
+E103,Admin,Day,6.8,11.8,2.1,15.1,Low,0,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E104,Operations,Day,2.4,59.5,68.3,68.1,High,7,0,Le manque de clarté et les réunions trop longues retardent le travail quotidien et augmentent la tension.
+E105,Clinical_Support,Night,0.5,55.9,53.8,65.8,Medium,4,0,"L'équipe opérationnelle est très solidaire, mais il manque des renforts techniques lors des absences."
+E106,Customer_Care,Day,0.8,69.2,53.3,64.2,Medium,3,0,La pression continue des clients et les messages hors horaires empêchent la déconnexion et usent la santé.
+E107,Admin,Day,15.8,37.8,25.5,11.0,Low,0,1,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E108,Operations,Night,2.4,46.4,54.8,60.8,Medium,2,0,Le manque de clarté et les réunions trop longues retardent le travail quotidien et augmentent la tension.
+E109,Clinical_Support,Day,7.0,70.6,71.7,65.9,High,6,1,"L'équipe opérationnelle est très solidaire, mais il manque des renforts techniques lors des absences."
+E110,Customer_Care,Day,6.5,70.7,47.1,53.2,Medium,2,0,Le manque de clarté et les réunions trop longues retardent le travail quotidien et augmentent la tension.
+E111,Admin,Night,13.3,47.8,30.1,58.3,Low,2,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E112,Operations,Day,6.7,27.8,26.3,32.1,Low,3,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E113,Clinical_Support,Day,10.7,38.9,32.1,44.4,Low,2,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E114,Customer_Care,Night,0.5,65.0,69.6,74.9,High,5,1,La surcharge d'objectifs en équipe de nuit et les heures imprévues entraînent fatigue intense et mauvais sommeil.
+E115,Admin,Day,3.0,29.9,29.5,15.6,Low,0,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E116,Operations,Day,6.7,50.1,58.5,34.8,Medium,3,0,Le manque de clarté et les réunions trop longues retardent le travail quotidien et augmentent la tension.
+E117,Clinical_Support,Night,0.9,68.3,63.0,56.6,Medium,4,0,La surcharge d'objectifs en équipe de nuit et les heures imprévues entraînent fatigue intense et mauvais sommeil.
+E118,Customer_Care,Day,3.6,45.7,48.8,45.2,Medium,4,1,Le manque de clarté et les réunions trop longues retardent le travail quotidien et augmentent la tension.
+E119,Admin,Day,2.9,49.6,79.2,85.6,High,4,1,"L'équipe opérationnelle est très solidaire, mais il manque des renforts techniques lors des absences."
+E120,Operations,Night,3.5,61.0,76.3,48.3,High,6,1,La surcharge d'objectifs en équipe de nuit et les heures imprévues entraînent fatigue intense et mauvais sommeil.
+E121,Clinical_Support,Day,7.3,32.3,43.2,46.6,Low,2,1,"L'équipe opérationnelle est très solidaire, mais il manque des renforts techniques lors des absences."
+E122,Customer_Care,Day,4.5,49.4,56.2,53.9,Medium,4,1,La pression continue des clients et les messages hors horaires empêchent la déconnexion et usent la santé.
+E123,Admin,Night,7.8,29.3,13.9,16.1,Low,0,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E124,Operations,Day,6.8,38.1,39.4,54.8,Low,3,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E125,Clinical_Support,Day,9.1,20.9,29.1,43.1,Low,2,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E126,Customer_Care,Night,3.0,50.1,68.6,60.5,High,2,1,La surcharge d'objectifs en équipe de nuit et les heures imprévues entraînent fatigue intense et mauvais sommeil.
+E127,Admin,Day,7.5,33.3,44.5,35.3,Low,2,0,"L'équipe opérationnelle est très solidaire, mais il manque des renforts techniques lors des absences."
+E128,Operations,Day,11.6,23.8,11.6,13.0,Low,0,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E129,Clinical_Support,Night,6.9,74.0,60.3,65.0,Medium,3,1,La surcharge d'objectifs en équipe de nuit et les heures imprévues entraînent fatigue intense et mauvais sommeil.
+E130,Customer_Care,Day,15.5,40.4,26.5,35.2,Low,0,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E131,Admin,Day,16.1,36.8,33.1,33.5,Low,3,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E132,Operations,Night,1.0,66.8,51.5,65.1,Medium,3,0,Le manque de clarté et les réunions trop longues retardent le travail quotidien et augmentent la tension.
+E133,Clinical_Support,Day,7.1,44.1,41.9,44.8,Low,1,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E134,Customer_Care,Day,9.4,63.9,51.3,59.9,Medium,4,0,La pression continue des clients et les messages hors horaires empêchent la déconnexion et usent la santé.
+E135,Admin,Night,10.4,97.6,78.3,71.5,High,6,1,La surcharge d'objectifs en équipe de nuit et les heures imprévues entraînent fatigue intense et mauvais sommeil.
+E136,Operations,Day,6.4,35.6,35.8,27.9,Low,2,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E137,Clinical_Support,Day,0.5,17.9,19.7,32.3,Low,0,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E138,Customer_Care,Night,5.0,62.6,50.6,55.1,Medium,3,0,La pression continue des clients et les messages hors horaires empêchent la déconnexion et usent la santé.
+E139,Admin,Day,6.4,35.3,38.3,16.4,Low,0,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E140,Operations,Day,4.4,65.5,63.5,81.8,Medium,3,1,Le manque de clarté et les réunions trop longues retardent le travail quotidien et augmentent la tension.
+E141,Clinical_Support,Night,2.0,78.8,78.3,68.3,High,4,1,La surcharge d'objectifs en équipe de nuit et les heures imprévues entraînent fatigue intense et mauvais sommeil.
+E142,Customer_Care,Day,6.9,58.6,54.3,41.3,Medium,0,0,La pression continue des clients et les messages hors horaires empêchent la déconnexion et usent la santé.
+E143,Admin,Day,0.5,53.6,42.6,57.0,Low,5,0,"L'équipe opérationnelle est très solidaire, mais il manque des renforts techniques lors des absences."
+E144,Operations,Night,10.7,48.3,53.6,56.3,Medium,5,1,Le manque de clarté et les réunions trop longues retardent le travail quotidien et augmentent la tension.
+E145,Clinical_Support,Day,3.0,27.5,36.8,32.0,Low,3,1,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E146,Customer_Care,Day,3.6,58.6,56.0,51.5,Medium,3,1,La pression continue des clients et les messages hors horaires empêchent la déconnexion et usent la santé.
+E147,Admin,Night,5.3,34.5,51.8,36.9,Medium,1,1,"L'équipe opérationnelle est très solidaire, mais il manque des renforts techniques lors des absences."
+E148,Operations,Day,6.4,0.8,0,0,Low,1,0,"Le management clarifie les priorités, favorise le respect entre collègues et protège les pauses prévues."
+E149,Clinical_Support,Day,0.5,72.7,88.2,77.4,High,6,1,"L'équipe opérationnelle est très solidaire, mais il manque des renforts techniques lors des absences."
+E150,Customer_Care,Night,5.4,47.8,50.2,63.6,Medium,2,1,La pression continue des clients et les messages hors horaires empêchent la déconnexion et usent la santé.

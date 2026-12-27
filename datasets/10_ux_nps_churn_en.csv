@@ -1,0 +1,181 @@
+user_id,variant,plan,days_active,churned,task_time_s,sus_score,nps_score,nps_segment,open_review
+U001,Guided_B,Starter,69,0,44.1,70.7,6,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U002,Guided_B,Starter,90,1,64.8,78.1,10,Promoter,The guided onboarding flow is super fast; I built clean publication figures in two minutes and saved hours.
+U003,Guided_B,Pro,120,0,51.0,80.4,7,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U004,Guided_B,Starter,88,0,53.4,63.6,6,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U005,Guided_B,Starter,17,1,52.5,77.2,6,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U006,Guided_B,Pro,77,0,39.1,93.2,9,Promoter,The guided onboarding flow is super fast; I built clean publication figures in two minutes and saved hours.
+U007,Guided_B,Starter,79,0,41.5,66.6,7,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U008,Guided_B,Starter,164,0,62.8,81.0,9,Promoter,The guided onboarding flow is super fast; I built clean publication figures in two minutes and saved hours.
+U009,Guided_B,Pro,90,0,34.7,83.1,9,Promoter,The guided onboarding flow is super fast; I built clean publication figures in two minutes and saved hours.
+U010,Guided_B,Starter,96,0,32.9,89.5,8,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U011,Guided_B,Starter,148,0,52.4,75.4,9,Promoter,The guided onboarding flow is super fast; I built clean publication figures in two minutes and saved hours.
+U012,Guided_B,Pro,63,0,29.8,92.8,7,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U013,Guided_B,Starter,90,0,49.2,88.3,6,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U014,Guided_B,Starter,78,0,55.2,90.5,8,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U015,Guided_B,Pro,56,1,73.4,83.3,8,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U016,Guided_B,Starter,90,0,56.1,61.3,7,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U017,Guided_B,Starter,84,0,50.2,88.6,8,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U018,Guided_B,Pro,116,0,43.2,84.7,9,Promoter,The guided onboarding flow is super fast; I built clean publication figures in two minutes and saved hours.
+U019,Guided_B,Starter,104,0,50.1,81.9,5,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U020,Guided_B,Starter,56,1,44.1,78.4,5,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U021,Guided_B,Pro,81,0,40.7,78.7,8,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U022,Guided_B,Starter,95,1,48.1,84.5,8,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U023,Guided_B,Starter,23,1,44.5,83.0,5,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U024,Guided_B,Pro,64,0,29.6,95.4,10,Promoter,The guided onboarding flow is super fast; I built clean publication figures in two minutes and saved hours.
+U025,Guided_B,Starter,161,0,46.7,76.0,6,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U026,Guided_B,Starter,127,0,73.1,85.0,9,Promoter,The guided onboarding flow is super fast; I built clean publication figures in two minutes and saved hours.
+U027,Guided_B,Pro,23,1,68.3,98.4,7,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U028,Guided_B,Starter,31,1,42.0,81.4,7,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U029,Guided_B,Starter,79,1,70.5,86.0,7,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U030,Guided_B,Pro,113,0,60.1,78.0,7,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U031,Guided_B,Starter,13,1,45.6,95.7,9,Promoter,The guided onboarding flow is super fast; I built clean publication figures in two minutes and saved hours.
+U032,Guided_B,Starter,28,1,71.2,79.9,10,Promoter,The guided onboarding flow is super fast; I built clean publication figures in two minutes and saved hours.
+U033,Guided_B,Pro,172,0,38.4,79.4,7,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U034,Guided_B,Starter,124,0,38.0,76.4,8,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U035,Guided_B,Starter,7,1,30.9,83.8,8,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U036,Guided_B,Pro,61,0,30.0,65.8,5,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U037,Guided_B,Starter,76,0,40.0,73.7,8,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U038,Guided_B,Starter,131,1,60.7,53.6,5,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U039,Guided_B,Pro,73,0,44.0,75.2,9,Promoter,The guided onboarding flow is super fast; I built clean publication figures in two minutes and saved hours.
+U040,Guided_B,Starter,155,0,29.1,91.4,9,Promoter,The guided onboarding flow is super fast; I built clean publication figures in two minutes and saved hours.
+U041,Guided_B,Starter,138,1,26.9,95.0,10,Promoter,The guided onboarding flow is super fast; I built clean publication figures in two minutes and saved hours.
+U042,Guided_B,Pro,129,0,65.1,71.9,7,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U043,Guided_B,Starter,129,0,40.4,75.4,7,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U044,Guided_B,Starter,177,0,29.6,81.5,8,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U045,Guided_B,Pro,154,0,48.1,81.1,7,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U046,Guided_B,Starter,72,0,69.3,72.5,8,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U047,Guided_B,Starter,19,1,53.0,71.2,8,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U048,Guided_B,Pro,85,0,47.3,82.6,7,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U049,Guided_B,Starter,112,0,54.3,71.6,9,Promoter,The guided onboarding flow is super fast; I built clean publication figures in two minutes and saved hours.
+U050,Guided_B,Starter,42,1,37.3,77.1,9,Promoter,The guided onboarding flow is super fast; I built clean publication figures in two minutes and saved hours.
+U051,Guided_B,Pro,96,0,25.6,80.8,9,Promoter,The guided onboarding flow is super fast; I built clean publication figures in two minutes and saved hours.
+U052,Guided_B,Starter,22,1,18,90.5,9,Promoter,The guided onboarding flow is super fast; I built clean publication figures in two minutes and saved hours.
+U053,Guided_B,Starter,132,0,58.6,78.0,8,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U054,Guided_B,Pro,84,0,43.6,100,10,Promoter,The guided onboarding flow is super fast; I built clean publication figures in two minutes and saved hours.
+U055,Guided_B,Starter,102,0,47.1,80.0,9,Promoter,The guided onboarding flow is super fast; I built clean publication figures in two minutes and saved hours.
+U056,Guided_B,Starter,73,1,48.3,85.2,7,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U057,Guided_B,Pro,122,0,26.4,79.5,8,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U058,Guided_B,Starter,142,0,53.6,85.8,9,Promoter,The guided onboarding flow is super fast; I built clean publication figures in two minutes and saved hours.
+U059,Guided_B,Starter,77,0,55.4,90.9,10,Promoter,The guided onboarding flow is super fast; I built clean publication figures in two minutes and saved hours.
+U060,Guided_B,Pro,141,0,64.6,83.9,9,Promoter,The guided onboarding flow is super fast; I built clean publication figures in two minutes and saved hours.
+U061,Guided_B,Starter,163,0,54.0,84.6,6,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U062,Guided_B,Starter,93,0,40.9,79.1,9,Promoter,The guided onboarding flow is super fast; I built clean publication figures in two minutes and saved hours.
+U063,Guided_B,Pro,171,0,75.0,96.9,9,Promoter,The guided onboarding flow is super fast; I built clean publication figures in two minutes and saved hours.
+U064,Guided_B,Starter,105,0,74.4,74.6,7,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U065,Guided_B,Starter,82,1,64.9,95.7,10,Promoter,The guided onboarding flow is super fast; I built clean publication figures in two minutes and saved hours.
+U066,Guided_B,Pro,73,1,38.1,95.0,9,Promoter,The guided onboarding flow is super fast; I built clean publication figures in two minutes and saved hours.
+U067,Guided_B,Starter,11,1,61.9,78.3,7,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U068,Guided_B,Starter,119,1,48.3,74.0,7,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U069,Guided_B,Pro,57,1,65.2,89.5,8,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U070,Guided_B,Starter,47,1,47.3,92.9,10,Promoter,The guided onboarding flow is super fast; I built clean publication figures in two minutes and saved hours.
+U071,Guided_B,Starter,68,0,52.2,83.3,10,Promoter,The guided onboarding flow is super fast; I built clean publication figures in two minutes and saved hours.
+U072,Guided_B,Pro,134,0,21.8,91.8,10,Promoter,The guided onboarding flow is super fast; I built clean publication figures in two minutes and saved hours.
+U073,Guided_B,Starter,24,1,69.9,86.5,9,Promoter,The guided onboarding flow is super fast; I built clean publication figures in two minutes and saved hours.
+U074,Guided_B,Starter,116,0,38.0,100,10,Promoter,The guided onboarding flow is super fast; I built clean publication figures in two minutes and saved hours.
+U075,Guided_B,Pro,130,1,78.7,86.2,6,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U076,Guided_B,Starter,161,0,48.4,80.1,5,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U077,Guided_B,Starter,29,1,40.1,86.9,7,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U078,Guided_B,Pro,79,1,36.3,94.5,10,Promoter,The guided onboarding flow is super fast; I built clean publication figures in two minutes and saved hours.
+U079,Guided_B,Starter,70,0,37.6,87.1,8,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U080,Guided_B,Starter,94,1,45.6,71.4,9,Promoter,The guided onboarding flow is super fast; I built clean publication figures in two minutes and saved hours.
+U081,Guided_B,Pro,83,0,42.1,70.3,5,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U082,Guided_B,Starter,90,0,47.4,86.3,8,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U083,Guided_B,Starter,92,0,56.1,90.2,8,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U084,Guided_B,Pro,168,0,52.3,100,10,Promoter,The guided onboarding flow is super fast; I built clean publication figures in two minutes and saved hours.
+U085,Guided_B,Starter,39,1,19.5,98.6,10,Promoter,The guided onboarding flow is super fast; I built clean publication figures in two minutes and saved hours.
+U086,Guided_B,Starter,94,0,36.1,78.5,7,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U087,Guided_B,Pro,84,1,72.3,95.5,9,Promoter,The guided onboarding flow is super fast; I built clean publication figures in two minutes and saved hours.
+U088,Guided_B,Starter,63,0,69.6,92.5,10,Promoter,The guided onboarding flow is super fast; I built clean publication figures in two minutes and saved hours.
+U089,Guided_B,Starter,79,0,42.7,87.4,9,Promoter,The guided onboarding flow is super fast; I built clean publication figures in two minutes and saved hours.
+U090,Guided_B,Pro,99,0,62.9,100,10,Promoter,The guided onboarding flow is super fast; I built clean publication figures in two minutes and saved hours.
+U091,Classic_A,Starter,39,1,63.5,54.3,7,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U092,Classic_A,Starter,116,1,58.4,71.2,7,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U093,Classic_A,Pro,78,0,58.0,44.3,2,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U094,Classic_A,Starter,54,1,73.6,92.0,9,Promoter,Outstanding numerical accuracy and local zero-upload privacy; our research team relies on it every week.
+U095,Classic_A,Starter,83,1,61.4,53.1,3,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U096,Classic_A,Pro,10,1,44.9,74.0,5,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U097,Classic_A,Starter,78,0,83.0,84.3,7,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U098,Classic_A,Starter,76,0,86.1,55.8,5,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U099,Classic_A,Pro,71,0,74.1,76.3,8,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U100,Classic_A,Starter,109,0,87.4,73.3,8,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U101,Classic_A,Starter,3,1,82.2,63.7,4,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U102,Classic_A,Pro,38,1,74.6,49.2,3,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U103,Classic_A,Starter,98,0,68.0,88.8,8,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U104,Classic_A,Starter,26,1,69.1,47.7,5,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U105,Classic_A,Pro,68,0,48.5,51.9,5,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U106,Classic_A,Starter,58,1,70.6,63.1,7,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U107,Classic_A,Starter,136,1,81.3,52.7,5,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U108,Classic_A,Pro,34,1,53.4,72.7,6,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U109,Classic_A,Starter,64,1,71.1,65.8,6,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U110,Classic_A,Starter,3,1,71.4,74.6,7,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U111,Classic_A,Pro,48,1,43.4,66.0,8,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U112,Classic_A,Starter,58,1,66.8,62.4,5,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U113,Classic_A,Starter,159,0,44.2,66.2,5,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U114,Classic_A,Pro,86,0,71.4,76.5,6,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U115,Classic_A,Starter,54,1,65.1,79.6,7,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U116,Classic_A,Starter,125,1,69.4,72.5,9,Promoter,Outstanding numerical accuracy and local zero-upload privacy; our research team relies on it every week.
+U117,Classic_A,Pro,91,1,70.1,53.9,3,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U118,Classic_A,Starter,18,1,53.8,64.9,6,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U119,Classic_A,Starter,21,1,71.1,62.2,7,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U120,Classic_A,Pro,139,1,50.3,68.0,9,Promoter,Outstanding numerical accuracy and local zero-upload privacy; our research team relies on it every week.
+U121,Classic_A,Starter,95,0,44.2,88.8,8,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U122,Classic_A,Starter,142,0,56.0,64.7,6,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U123,Classic_A,Pro,43,1,59.2,66.9,7,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U124,Classic_A,Starter,99,0,78.9,68.2,10,Promoter,Outstanding numerical accuracy and local zero-upload privacy; our research team relies on it every week.
+U125,Classic_A,Starter,119,1,96.3,52.3,7,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U126,Classic_A,Pro,4,1,64.3,53.5,6,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U127,Classic_A,Starter,48,1,70.1,56.2,2,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U128,Classic_A,Starter,81,0,68.9,62.9,6,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U129,Classic_A,Pro,87,0,111.3,68.9,7,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U130,Classic_A,Starter,41,1,62.6,70.1,6,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U131,Classic_A,Starter,111,0,89.2,57.0,6,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U132,Classic_A,Pro,57,1,86.3,76.3,6,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U133,Classic_A,Starter,44,1,62.7,54.1,3,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U134,Classic_A,Starter,1,1,66.6,79.6,8,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U135,Classic_A,Pro,29,1,64.1,66.2,7,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U136,Classic_A,Starter,9,1,85.1,62.8,7,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U137,Classic_A,Starter,8,1,86.8,74.6,10,Promoter,Outstanding numerical accuracy and local zero-upload privacy; our research team relies on it every week.
+U138,Classic_A,Pro,64,1,79.6,81.5,6,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U139,Classic_A,Starter,19,1,73.5,73.4,7,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U140,Classic_A,Starter,148,1,63.2,59.5,7,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U141,Classic_A,Pro,81,1,55.2,59.7,5,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U142,Classic_A,Starter,39,1,82.2,69.5,8,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U143,Classic_A,Starter,88,1,81.5,45.7,6,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U144,Classic_A,Pro,63,0,73.0,75.1,7,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U145,Classic_A,Starter,37,1,48.8,45.9,4,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U146,Classic_A,Starter,176,0,83.2,64.7,8,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U147,Classic_A,Pro,77,1,79.9,53.9,6,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U148,Classic_A,Starter,7,1,56.5,53.4,6,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U149,Classic_A,Starter,81,0,76.5,37.9,4,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U150,Classic_A,Pro,93,1,65.8,56.5,6,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U151,Classic_A,Starter,62,1,68.9,35.5,3,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U152,Classic_A,Starter,17,1,69.7,46.5,4,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U153,Classic_A,Pro,44,1,62.9,62.1,6,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U154,Classic_A,Starter,78,1,93.7,70.2,7,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U155,Classic_A,Starter,173,0,58.9,70.8,5,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U156,Classic_A,Pro,164,0,56.8,72.3,9,Promoter,Outstanding numerical accuracy and local zero-upload privacy; our research team relies on it every week.
+U157,Classic_A,Starter,54,1,76.2,64.8,7,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U158,Classic_A,Starter,55,1,67.7,62.6,8,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U159,Classic_A,Pro,84,1,69.9,64.3,8,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U160,Classic_A,Starter,62,0,65.1,59.6,4,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U161,Classic_A,Starter,89,1,77.4,59.1,8,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U162,Classic_A,Pro,67,0,80.9,73.7,9,Promoter,Outstanding numerical accuracy and local zero-upload privacy; our research team relies on it every week.
+U163,Classic_A,Starter,40,1,74.0,56.8,4,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U164,Classic_A,Starter,24,1,58.3,49.7,4,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U165,Classic_A,Pro,69,1,78.9,67.8,6,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U166,Classic_A,Starter,46,1,77.1,72.4,4,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U167,Classic_A,Starter,13,1,79.3,65.5,8,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U168,Classic_A,Pro,7,1,55.0,55.6,7,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U169,Classic_A,Starter,45,1,77.0,47.8,5,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U170,Classic_A,Starter,81,1,69.7,63.8,5,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U171,Classic_A,Pro,1,1,71.0,76.6,7,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U172,Classic_A,Starter,10,1,68.2,41.7,4,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U173,Classic_A,Starter,164,0,69.8,52.0,5,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U174,Classic_A,Pro,66,0,88.7,62.7,5,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U175,Classic_A,Starter,36,1,79.7,51.0,5,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U176,Classic_A,Starter,20,1,62.7,59.3,7,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."
+U177,Classic_A,Pro,126,0,84.2,52.8,6,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U178,Classic_A,Starter,61,0,82.9,50.9,5,Detractor,Importing spreadsheets with long messy column headers was confusing and the mobile filter bar felt cramped.
+U179,Classic_A,Starter,81,0,67.5,69.6,10,Promoter,Outstanding numerical accuracy and local zero-upload privacy; our research team relies on it every week.
+U180,Classic_A,Pro,27,1,44.8,69.1,7,Passive,"Core workflow works smoothly, though finding the advanced export presets took several extra clicks."

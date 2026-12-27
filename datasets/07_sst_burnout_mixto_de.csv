@@ -1,0 +1,151 @@
+employee_id,department,shift,tenure_years,cbi_personal,cbi_work,cbi_client,risk_level,sick_days,turnover_intent,open_comment
+E001,Clinical_Support,Day,10.1,23.2,2.6,28.2,Low,1,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E002,Customer_Care,Day,0.6,66.8,56.3,32.6,Medium,3,1,Dauerhafter Kundendruck und Nachrichten nach Feierabend verhindern Erholung und belasten das Wohlbefinden.
+E003,Admin,Night,9.1,45.2,43.7,53.3,Low,1,0,"Der Zusammenhalt im Betriebsteam ist stark, jedoch fehlt zusätzliches Personal für Krankheitsvertretungen."
+E004,Operations,Day,4.8,24.6,17.5,29.6,Low,0,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E005,Clinical_Support,Day,13.1,67.4,70.9,69.0,High,4,1,"Der Zusammenhalt im Betriebsteam ist stark, jedoch fehlt zusätzliches Personal für Krankheitsvertretungen."
+E006,Customer_Care,Night,9.2,100,83.3,55.8,High,2,1,Hohe Nachtschichtbelastung und kurzfristige Überstunden führen zu starker Erschöpfung und schlechtem Schlaf.
+E007,Admin,Day,10.4,32.3,38.0,37.8,Low,0,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E008,Operations,Day,2.4,50.6,52.2,43.6,Medium,4,1,Unklare Prioritäten und lange Meetings ohne Ergebnisse verzögern den Alltag und erhöhen den Stressdruck.
+E009,Clinical_Support,Night,6.6,74.3,42.1,21.6,Low,4,0,"Der Zusammenhalt im Betriebsteam ist stark, jedoch fehlt zusätzliches Personal für Krankheitsvertretungen."
+E010,Customer_Care,Day,7.1,86.8,89.9,97.8,High,5,1,Dauerhafter Kundendruck und Nachrichten nach Feierabend verhindern Erholung und belasten das Wohlbefinden.
+E011,Admin,Day,9.2,28.7,31.8,41.4,Low,1,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E012,Operations,Night,7.7,50.1,46.8,32.4,Medium,2,1,Unklare Prioritäten und lange Meetings ohne Ergebnisse verzögern den Alltag und erhöhen den Stressdruck.
+E013,Clinical_Support,Day,7.9,43.3,20.1,8.7,Low,0,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E014,Customer_Care,Day,9.1,74.9,70.5,44.7,High,4,0,Dauerhafter Kundendruck und Nachrichten nach Feierabend verhindern Erholung und belasten das Wohlbefinden.
+E015,Admin,Night,12.4,32.0,30.1,41.8,Low,1,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E016,Operations,Day,7.1,55.7,51.9,39.7,Medium,2,1,Unklare Prioritäten und lange Meetings ohne Ergebnisse verzögern den Alltag und erhöhen den Stressdruck.
+E017,Clinical_Support,Day,5.0,27.1,25.7,30.7,Low,5,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E018,Customer_Care,Night,1.6,58.8,62.4,58.2,Medium,3,0,Hohe Nachtschichtbelastung und kurzfristige Überstunden führen zu starker Erschöpfung und schlechtem Schlaf.
+E019,Admin,Day,9.8,35.9,34.1,51.9,Low,3,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E020,Operations,Day,9.3,51.2,71.8,61.0,High,6,1,Unklare Prioritäten und lange Meetings ohne Ergebnisse verzögern den Alltag und erhöhen den Stressdruck.
+E021,Clinical_Support,Night,2.7,73.2,78.2,44.7,High,4,1,Hohe Nachtschichtbelastung und kurzfristige Überstunden führen zu starker Erschöpfung und schlechtem Schlaf.
+E022,Customer_Care,Day,4.4,41.0,41.1,36.2,Low,2,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E023,Admin,Day,5.3,47.3,35.2,39.5,Low,1,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E024,Operations,Night,6.3,58.8,59.4,56.8,Medium,0,1,Hohe Nachtschichtbelastung und kurzfristige Überstunden führen zu starker Erschöpfung und schlechtem Schlaf.
+E025,Clinical_Support,Day,3.6,34.3,56.6,74.2,Medium,3,0,"Der Zusammenhalt im Betriebsteam ist stark, jedoch fehlt zusätzliches Personal für Krankheitsvertretungen."
+E026,Customer_Care,Day,8.7,63.1,84.5,55.9,High,4,0,Dauerhafter Kundendruck und Nachrichten nach Feierabend verhindern Erholung und belasten das Wohlbefinden.
+E027,Admin,Night,8.2,40.9,41.3,53.3,Low,2,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E028,Operations,Day,3.5,33.8,14.5,21.6,Low,0,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E029,Clinical_Support,Day,0.6,67.6,64.9,57.7,Medium,3,0,"Der Zusammenhalt im Betriebsteam ist stark, jedoch fehlt zusätzliches Personal für Krankheitsvertretungen."
+E030,Customer_Care,Night,7.4,100,100,88.1,High,4,1,Hohe Nachtschichtbelastung und kurzfristige Überstunden führen zu starker Erschöpfung und schlechtem Schlaf.
+E031,Admin,Day,7.9,27.2,33.7,59.5,Low,2,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E032,Operations,Day,6.7,68.6,43.0,24.0,Low,2,0,Unklare Prioritäten und lange Meetings ohne Ergebnisse verzögern den Alltag und erhöhen den Stressdruck.
+E033,Clinical_Support,Night,1.8,43.3,41.1,43.4,Low,1,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E034,Customer_Care,Day,2.4,85.8,88.0,92.9,High,8,1,Dauerhafter Kundendruck und Nachrichten nach Feierabend verhindern Erholung und belasten das Wohlbefinden.
+E035,Admin,Day,12.1,37.1,33.4,30.7,Low,2,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E036,Operations,Night,14.9,81.7,92.0,98.0,High,5,1,Hohe Nachtschichtbelastung und kurzfristige Überstunden führen zu starker Erschöpfung und schlechtem Schlaf.
+E037,Clinical_Support,Day,8.3,25.5,44.4,32.6,Low,2,0,"Der Zusammenhalt im Betriebsteam ist stark, jedoch fehlt zusätzliches Personal für Krankheitsvertretungen."
+E038,Customer_Care,Day,0.5,29.1,41.5,43.2,Low,1,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E039,Admin,Night,3.1,74.2,55.5,46.7,Medium,2,0,Hohe Nachtschichtbelastung und kurzfristige Überstunden führen zu starker Erschöpfung und schlechtem Schlaf.
+E040,Operations,Day,4.4,31.4,49.4,33.6,Medium,5,0,Unklare Prioritäten und lange Meetings ohne Ergebnisse verzögern den Alltag und erhöhen den Stressdruck.
+E041,Clinical_Support,Day,12.6,31.0,38.4,43.3,Low,2,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E042,Customer_Care,Night,6.0,61.3,41.8,40.5,Low,1,1,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E043,Admin,Day,2.6,36.7,31.9,40.9,Low,0,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E044,Operations,Day,1.1,41.7,37.6,49.4,Low,1,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E045,Clinical_Support,Night,8.4,62.7,61.7,73.0,Medium,5,1,Hohe Nachtschichtbelastung und kurzfristige Überstunden führen zu starker Erschöpfung und schlechtem Schlaf.
+E046,Customer_Care,Day,3.4,53.3,67.9,58.2,High,3,1,Dauerhafter Kundendruck und Nachrichten nach Feierabend verhindern Erholung und belasten das Wohlbefinden.
+E047,Admin,Day,6.7,8.3,1.6,19.1,Low,0,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E048,Operations,Night,14.2,86.5,82.6,60.8,High,4,1,Hohe Nachtschichtbelastung und kurzfristige Überstunden führen zu starker Erschöpfung und schlechtem Schlaf.
+E049,Clinical_Support,Day,5.0,41.0,42.3,56.6,Low,2,0,"Der Zusammenhalt im Betriebsteam ist stark, jedoch fehlt zusätzliches Personal für Krankheitsvertretungen."
+E050,Customer_Care,Day,8.7,46.6,50.8,53.2,Medium,1,0,Dauerhafter Kundendruck und Nachrichten nach Feierabend verhindern Erholung und belasten das Wohlbefinden.
+E051,Admin,Night,1.6,46.0,49.5,51.6,Medium,1,0,"Der Zusammenhalt im Betriebsteam ist stark, jedoch fehlt zusätzliches Personal für Krankheitsvertretungen."
+E052,Operations,Day,9.1,28.3,38.0,35.6,Low,4,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E053,Clinical_Support,Day,4.9,10.2,8.9,21.4,Low,1,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E054,Customer_Care,Night,8.3,85.0,89.7,87.9,High,5,1,Hohe Nachtschichtbelastung und kurzfristige Überstunden führen zu starker Erschöpfung und schlechtem Schlaf.
+E055,Admin,Day,0.5,20.4,20.0,1.0,Low,0,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E056,Operations,Day,16.2,54.3,58.5,28.4,Medium,5,1,Unklare Prioritäten und lange Meetings ohne Ergebnisse verzögern den Alltag und erhöhen den Stressdruck.
+E057,Clinical_Support,Night,3.7,36.2,33.1,49.1,Low,1,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E058,Customer_Care,Day,0.6,32.5,30.6,5.8,Low,1,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E059,Admin,Day,6.6,69.3,67.1,35.3,High,4,0,"Der Zusammenhalt im Betriebsteam ist stark, jedoch fehlt zusätzliches Personal für Krankheitsvertretungen."
+E060,Operations,Night,10.4,67.2,77.4,72.3,High,2,1,Hohe Nachtschichtbelastung und kurzfristige Überstunden führen zu starker Erschöpfung und schlechtem Schlaf.
+E061,Clinical_Support,Day,0.5,27.4,37.9,34.3,Low,0,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E062,Customer_Care,Day,4.8,29.3,36.9,38.1,Low,1,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E063,Admin,Night,9.5,43.8,40.0,20.6,Low,4,1,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E064,Operations,Day,5.4,40.8,34.0,40.2,Low,1,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E065,Clinical_Support,Day,8.1,48.7,54.7,38.3,Medium,4,0,"Der Zusammenhalt im Betriebsteam ist stark, jedoch fehlt zusätzliches Personal für Krankheitsvertretungen."
+E066,Customer_Care,Night,0.5,68.1,49.7,52.5,Medium,3,0,Unklare Prioritäten und lange Meetings ohne Ergebnisse verzögern den Alltag und erhöhen den Stressdruck.
+E067,Admin,Day,11.2,29.1,5.3,8.6,Low,0,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E068,Operations,Day,2.4,58.6,51.6,46.3,Medium,3,1,Unklare Prioritäten und lange Meetings ohne Ergebnisse verzögern den Alltag und erhöhen den Stressdruck.
+E069,Clinical_Support,Night,3.2,72.4,64.1,65.0,Medium,5,1,Hohe Nachtschichtbelastung und kurzfristige Überstunden führen zu starker Erschöpfung und schlechtem Schlaf.
+E070,Customer_Care,Day,4.0,54.3,59.7,36.1,Medium,4,1,Dauerhafter Kundendruck und Nachrichten nach Feierabend verhindern Erholung und belasten das Wohlbefinden.
+E071,Admin,Day,4.2,45.3,52.5,60.3,Medium,4,1,"Der Zusammenhalt im Betriebsteam ist stark, jedoch fehlt zusätzliches Personal für Krankheitsvertretungen."
+E072,Operations,Night,7.7,64.4,65.1,55.0,High,5,0,Hohe Nachtschichtbelastung und kurzfristige Überstunden führen zu starker Erschöpfung und schlechtem Schlaf.
+E073,Clinical_Support,Day,9.7,35.8,19.0,29.1,Low,0,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E074,Customer_Care,Day,6.5,28.7,33.7,32.9,Low,1,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E075,Admin,Night,4.7,39.7,24.2,32.6,Low,0,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E076,Operations,Day,8.8,17.4,16.4,6.7,Low,2,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E077,Clinical_Support,Day,13.7,36.5,50.9,65.4,Medium,1,0,"Der Zusammenhalt im Betriebsteam ist stark, jedoch fehlt zusätzliches Personal für Krankheitsvertretungen."
+E078,Customer_Care,Night,4.1,50.6,44.6,58.1,Low,2,0,Unklare Prioritäten und lange Meetings ohne Ergebnisse verzögern den Alltag und erhöhen den Stressdruck.
+E079,Admin,Day,5.6,53.3,53.3,54.0,Medium,2,1,"Der Zusammenhalt im Betriebsteam ist stark, jedoch fehlt zusätzliches Personal für Krankheitsvertretungen."
+E080,Operations,Day,3.9,47.3,41.6,35.4,Low,3,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E081,Clinical_Support,Night,8.6,52.9,34.8,26.5,Low,2,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E082,Customer_Care,Day,4.1,47.3,47.7,26.1,Medium,2,0,Unklare Prioritäten und lange Meetings ohne Ergebnisse verzögern den Alltag und erhöhen den Stressdruck.
+E083,Admin,Day,5.9,25.4,27.2,31.7,Low,0,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E084,Operations,Night,1.7,58.3,43.4,49.2,Low,4,1,Unklare Prioritäten und lange Meetings ohne Ergebnisse verzögern den Alltag und erhöhen den Stressdruck.
+E085,Clinical_Support,Day,0.5,43.3,52.4,47.6,Medium,1,1,"Der Zusammenhalt im Betriebsteam ist stark, jedoch fehlt zusätzliches Personal für Krankheitsvertretungen."
+E086,Customer_Care,Day,7.4,62.8,54.4,64.7,Medium,2,1,Dauerhafter Kundendruck und Nachrichten nach Feierabend verhindern Erholung und belasten das Wohlbefinden.
+E087,Admin,Night,2.5,68.8,74.9,83.3,High,2,1,Hohe Nachtschichtbelastung und kurzfristige Überstunden führen zu starker Erschöpfung und schlechtem Schlaf.
+E088,Operations,Day,4.4,44.0,43.0,31.6,Low,2,0,Unklare Prioritäten und lange Meetings ohne Ergebnisse verzögern den Alltag und erhöhen den Stressdruck.
+E089,Clinical_Support,Day,1.5,40.1,30.6,9.2,Low,2,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E090,Customer_Care,Night,2.6,71.6,63.0,54.3,Medium,2,0,Hohe Nachtschichtbelastung und kurzfristige Überstunden führen zu starker Erschöpfung und schlechtem Schlaf.
+E091,Admin,Day,6.3,34.6,44.0,47.7,Low,3,1,"Der Zusammenhalt im Betriebsteam ist stark, jedoch fehlt zusätzliches Personal für Krankheitsvertretungen."
+E092,Operations,Day,4.7,33.2,39.8,27.7,Low,1,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E093,Clinical_Support,Night,1.6,65.7,69.0,51.2,High,4,1,Hohe Nachtschichtbelastung und kurzfristige Überstunden führen zu starker Erschöpfung und schlechtem Schlaf.
+E094,Customer_Care,Day,2.3,30.4,51.5,40.1,Medium,3,1,Dauerhafter Kundendruck und Nachrichten nach Feierabend verhindern Erholung und belasten das Wohlbefinden.
+E095,Admin,Day,8.4,36.1,12.4,9.9,Low,0,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E096,Operations,Night,6.4,88.9,91.1,76.8,High,6,1,Hohe Nachtschichtbelastung und kurzfristige Überstunden führen zu starker Erschöpfung und schlechtem Schlaf.
+E097,Clinical_Support,Day,2.1,38.4,39.1,26.3,Low,1,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E098,Customer_Care,Day,2.9,60.7,69.0,57.7,High,7,0,Dauerhafter Kundendruck und Nachrichten nach Feierabend verhindern Erholung und belasten das Wohlbefinden.
+E099,Admin,Night,5.8,71.3,78.9,70.7,High,6,1,Hohe Nachtschichtbelastung und kurzfristige Überstunden führen zu starker Erschöpfung und schlechtem Schlaf.
+E100,Operations,Day,9.4,59.4,54.9,45.4,Medium,3,1,Unklare Prioritäten und lange Meetings ohne Ergebnisse verzögern den Alltag und erhöhen den Stressdruck.
+E101,Clinical_Support,Day,6.9,20.2,15.1,35.4,Low,1,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E102,Customer_Care,Night,6.7,51.0,48.0,46.4,Medium,0,0,Unklare Prioritäten und lange Meetings ohne Ergebnisse verzögern den Alltag und erhöhen den Stressdruck.
+E103,Admin,Day,8.0,35.6,27.5,8.6,Low,0,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E104,Operations,Day,9.4,45.1,41.5,36.4,Low,3,1,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E105,Clinical_Support,Night,6.4,29.9,41.2,21.5,Low,1,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E106,Customer_Care,Day,2.2,31.6,24.9,26.6,Low,1,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E107,Admin,Day,10.0,59.4,50.3,68.3,Medium,3,1,"Der Zusammenhalt im Betriebsteam ist stark, jedoch fehlt zusätzliches Personal für Krankheitsvertretungen."
+E108,Operations,Night,14.8,69.7,61.8,69.5,Medium,6,0,Hohe Nachtschichtbelastung und kurzfristige Überstunden führen zu starker Erschöpfung und schlechtem Schlaf.
+E109,Clinical_Support,Day,7.3,42.5,31.9,54.9,Low,4,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E110,Customer_Care,Day,7.8,50.4,25.8,19.4,Low,1,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E111,Admin,Night,8.2,68.5,47.3,17.8,Medium,0,0,"Der Zusammenhalt im Betriebsteam ist stark, jedoch fehlt zusätzliches Personal für Krankheitsvertretungen."
+E112,Operations,Day,6.0,36.8,42.3,28.5,Low,2,0,Unklare Prioritäten und lange Meetings ohne Ergebnisse verzögern den Alltag und erhöhen den Stressdruck.
+E113,Clinical_Support,Day,8.6,47.5,53.2,52.6,Medium,3,0,"Der Zusammenhalt im Betriebsteam ist stark, jedoch fehlt zusätzliches Personal für Krankheitsvertretungen."
+E114,Customer_Care,Night,0.5,57.8,68.3,40.3,High,4,0,Hohe Nachtschichtbelastung und kurzfristige Überstunden führen zu starker Erschöpfung und schlechtem Schlaf.
+E115,Admin,Day,5.4,35.6,40.2,38.4,Low,0,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E116,Operations,Day,2.5,35.4,25.0,7.9,Low,2,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E117,Clinical_Support,Night,4.4,50.3,40.1,44.4,Low,3,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E118,Customer_Care,Day,5.4,81.3,80.7,40.6,High,6,1,Dauerhafter Kundendruck und Nachrichten nach Feierabend verhindern Erholung und belasten das Wohlbefinden.
+E119,Admin,Day,2.8,47.1,45.2,40.8,Medium,4,1,"Der Zusammenhalt im Betriebsteam ist stark, jedoch fehlt zusätzliches Personal für Krankheitsvertretungen."
+E120,Operations,Night,5.1,77.7,77.2,47.6,High,5,0,Hohe Nachtschichtbelastung und kurzfristige Überstunden führen zu starker Erschöpfung und schlechtem Schlaf.
+E121,Clinical_Support,Day,4.4,37.6,32.5,28.7,Low,0,1,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E122,Customer_Care,Day,14.6,63.0,63.7,55.0,Medium,0,0,Dauerhafter Kundendruck und Nachrichten nach Feierabend verhindern Erholung und belasten das Wohlbefinden.
+E123,Admin,Night,2.3,31.0,29.1,38.9,Low,1,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E124,Operations,Day,2.4,42.2,50.1,61.9,Medium,4,1,Unklare Prioritäten und lange Meetings ohne Ergebnisse verzögern den Alltag und erhöhen den Stressdruck.
+E125,Clinical_Support,Day,14.4,45.8,40.3,56.5,Low,2,1,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E126,Customer_Care,Night,6.0,57.5,54.1,45.4,Medium,1,1,Dauerhafter Kundendruck und Nachrichten nach Feierabend verhindern Erholung und belasten das Wohlbefinden.
+E127,Admin,Day,2.1,0,14.4,12.8,Low,2,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E128,Operations,Day,0.5,45.6,40.7,48.0,Low,0,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E129,Clinical_Support,Night,3.0,43.0,49.4,58.2,Medium,3,0,"Der Zusammenhalt im Betriebsteam ist stark, jedoch fehlt zusätzliches Personal für Krankheitsvertretungen."
+E130,Customer_Care,Day,14.0,51.6,52.9,65.1,Medium,2,0,Dauerhafter Kundendruck und Nachrichten nach Feierabend verhindern Erholung und belasten das Wohlbefinden.
+E131,Admin,Day,12.8,0,17.9,29.5,Low,0,1,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E132,Operations,Night,0.5,51.2,51.6,64.1,Medium,1,0,Unklare Prioritäten und lange Meetings ohne Ergebnisse verzögern den Alltag und erhöhen den Stressdruck.
+E133,Clinical_Support,Day,0.7,62.2,59.5,35.2,Medium,1,1,"Der Zusammenhalt im Betriebsteam ist stark, jedoch fehlt zusätzliches Personal für Krankheitsvertretungen."
+E134,Customer_Care,Day,10.6,44.1,45.4,30.5,Medium,3,0,Unklare Prioritäten und lange Meetings ohne Ergebnisse verzögern den Alltag und erhöhen den Stressdruck.
+E135,Admin,Night,2.2,48.0,34.1,38.6,Low,0,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E136,Operations,Day,2.2,36.6,47.1,54.6,Medium,1,0,Unklare Prioritäten und lange Meetings ohne Ergebnisse verzögern den Alltag und erhöhen den Stressdruck.
+E137,Clinical_Support,Day,0.5,29.6,33.8,49.7,Low,2,1,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E138,Customer_Care,Night,0.5,72.5,88.1,97.0,High,5,1,Hohe Nachtschichtbelastung und kurzfristige Überstunden führen zu starker Erschöpfung und schlechtem Schlaf.
+E139,Admin,Day,3.6,47.6,40.3,32.1,Low,2,1,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E140,Operations,Day,3.3,57.9,55.9,36.4,Medium,3,0,Unklare Prioritäten und lange Meetings ohne Ergebnisse verzögern den Alltag und erhöhen den Stressdruck.
+E141,Clinical_Support,Night,4.9,65.4,62.9,64.4,Medium,7,1,Hohe Nachtschichtbelastung und kurzfristige Überstunden führen zu starker Erschöpfung und schlechtem Schlaf.
+E142,Customer_Care,Day,7.2,60.5,58.3,64.7,Medium,2,1,Dauerhafter Kundendruck und Nachrichten nach Feierabend verhindern Erholung und belasten das Wohlbefinden.
+E143,Admin,Day,9.9,25.5,26.8,12.7,Low,1,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E144,Operations,Night,4.2,31.1,29.7,41.4,Low,5,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E145,Clinical_Support,Day,0.5,55.6,59.5,88.2,Medium,0,0,"Der Zusammenhalt im Betriebsteam ist stark, jedoch fehlt zusätzliches Personal für Krankheitsvertretungen."
+E146,Customer_Care,Day,4.4,54.2,40.7,16.6,Low,3,0,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E147,Admin,Night,5.5,94.5,100,79.3,High,3,1,Hohe Nachtschichtbelastung und kurzfristige Überstunden führen zu starker Erschöpfung und schlechtem Schlaf.
+E148,Operations,Day,6.0,62.1,59.6,56.2,Medium,4,1,Unklare Prioritäten und lange Meetings ohne Ergebnisse verzögern den Alltag und erhöhen den Stressdruck.
+E149,Clinical_Support,Day,5.2,45.6,33.6,7.9,Low,4,1,"Die Teamleitung kommuniziert Ziele klar, fördert respektvolle Zusammenarbeit und schützt vereinbarte Pausen."
+E150,Customer_Care,Night,12.0,59.2,55.7,55.5,Medium,5,0,Hohe Nachtschichtbelastung und kurzfristige Überstunden führen zu starker Erschöpfung und schlechtem Schlaf.

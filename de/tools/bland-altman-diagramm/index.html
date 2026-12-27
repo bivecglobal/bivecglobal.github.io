@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Bland-Altman-Diagramm Online: 95-%-LoA, Bias &amp; Lin-CCC (600 DPI)</title>
+  <meta name="description" content="Lokaler Bland-Altman-Methodenvergleich im Browser (DSGVO): mittlerer Bias &amp; 95-%-Limits of Agreement mit KI, proportionaler Bias, Lin-CCC, 600-DPI-TIFF und R-/Python-Code." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://somosbivec.com/de/tools/bland-altman-diagramm/" />
+  <link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/grafico-bland-altman/" />
+  <link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/grafico-bland-altman/" />
+  <link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/bland-altman-plot/" />
+  <link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/graphique-bland-altman/" />
+  <link rel="alternate" hreflang="de" href="https://somosbivec.com/de/tools/bland-altman-diagramm/" />
+  <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/en/tools/bland-altman-plot/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BIVEC Open Lab" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:title" content="Bland-Altman-Diagramm Online: 95-%-LoA, Bias &amp; Lin-CCC (600 DPI)" />
+  <meta property="og:description" content="Lokaler Bland-Altman-Methodenvergleich im Browser (DSGVO): mittlerer Bias &amp; 95-%-Limits of Agreement mit KI, proportionaler Bias, Lin-CCC, 600-DPI-TIFF und R-/Python-Code." />
+  <meta property="og:url" content="https://somosbivec.com/de/tools/bland-altman-diagramm/" />
+  <meta property="og:image" content="https://somosbivec.com/og-bivec.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://somosbivec.com/#organization",
+      "name": "BIVEC Open Lab",
+      "url": "https://somosbivec.com/",
+      "sameAs": [
+        "https://github.com/bivecglobal",
+        "https://pypi.org/project/bivec-psychometrics/",
+        "https://huggingface.co/bivec-open-lab",
+        "https://zenodo.org/communities/psicometria-abierta"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://somosbivec.com/nosotros/#person",
+      "name": "Jaime Alexander Imbaquingo Castro",
+      "url": "https://somosbivec.com/nosotros/",
+      "sameAs": [
+        "https://orcid.org/0009-0001-3526-946X",
+        "https://scholar.google.com/citations?user=mNEt-mgAAAAJ",
+        "https://alexandericastro.github.io/"
+      ],
+      "affiliation": {
+        "@id": "https://somosbivec.com/#organization"
+      }
+    },
+    {
+      "@type": [
+        "SoftwareApplication",
+        "WebApplication"
+      ],
+      "@id": "https://somosbivec.com/de/tools/bland-altman-diagramm/#software",
+      "name": "Bland-Altman-Diagramm Online (95-%-Limits of Agreement & Lin-CCC)",
+      "description": "Lokaler Bland-Altman-Methodenvergleich im Browser (DSGVO): mittlerer Bias & 95-%-Limits of Agreement mit KI, proportionaler Bias, Lin-CCC, 600-DPI-TIFF und R-/Python-Code.",
+      "url": "https://somosbivec.com/de/tools/bland-altman-diagramm/",
+      "applicationCategory": "EducationalApplication",
+      "applicationSubCategory": "Biostatistics & Scientific Publication Software",
+      "operatingSystem": "Any (Web Browser, Client-Side)",
+      "browserRequirements": "Modern browser with JavaScript; 100% client-side execution with 0 bytes uploaded.",
+      "softwareVersion": "21.0",
+      "inLanguage": "de",
+      "availableLanguage": [
+        "es",
+        "pt",
+        "en",
+        "fr",
+        "de"
+      ],
+      "isAccessibleForFree": true,
+      "license": "https://opensource.org/licenses/MIT",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "author": {
+        "@id": "https://somosbivec.com/nosotros/#person"
+      },
+      "publisher": {
+        "@id": "https://somosbivec.com/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BIVEC Studio",
+          "item": "https://somosbivec.com/de/studio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Bland-Altman",
+          "item": "https://somosbivec.com/de/tools/bland-altman-diagramm/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Warum reicht die Pearson-Korrelation beim Methodenvergleich nicht aus?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Korrelation misst nur linearen Zusammenhang, aber keine Übereinstimmung. Das Bland-Altman-Diagramm quantifiziert systematischen Bias und 95-%-Übereinstimmungsgrenzen (LoA) in klinischen Originaleinheiten."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Werden 95-%-Konfidenzintervalle für Bias und LoA berechnet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja, exakt nach Bland & Altman (1986) für den mittleren Bias und beide Limits of Agreement (±1,96 SD), ergänzt durch Lins Konkordanz-Korrelationskoeffizienten (CCC)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Lässt sich proportionaler Bias oder die prozentuale Differenz prüfen?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Die Regressionsgerade für proportionalen Bias wird direkt berechnet; im Expertenmodus können Sie auf Prozentdifferenz (%) oder Log10-Ratio umschalten."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <!-- BIVEC:CHROME:START -->
+  <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
+  <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
+  <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}body{margin:0;background:#FFFFFF;color:#0F172A;}</style>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261226v206" />
+  <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v210" />
+  <script src="/shared/bivec-chrome.js?v=20261227v210" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261227v210" defer></script>
+  <script src="/shared/bivec-paywall.js?v=20261227v210" defer></script>
+  <script src="/shared/studio/bivec-studio-io.js?v=20261227v210" defer></script>
+  <script src="/shared/studio/bivec-studio-stats.js?v=20261227v210" defer></script>
+  <script src="/shared/studio/bivec-studio-charts.js?v=20261227v210" defer></script>
+  <script src="/shared/studio/bivec-studio-codegen.js?v=20261227v210" defer></script>
+  <script src="/shared/studio/bivec-studio-export.js?v=20261227v210" defer></script>
+  <script src="/shared/studio/bivec-studio-i18n.js?v=20261227v210" defer></script>
+  <script src="/shared/studio/bivec-studio-ui.js?v=20261227v210" defer></script>
+  <!-- BIVEC:CHROME:END -->
+</head>
+<body data-bvc-tool="1">
+<a class="bvc-skip-link" href="#main-content">Zum Hauptinhalt springen</a>
+
+<!-- BIVEC:HEADER:START -->
+<header id="siteHeader" class="bvc-hdr">
+  <div class="bvc-hdr-in">
+    <a class="bvc-brand" href="/de/studio/" aria-label="BIVEC Studio auf Deutsch">
+      <span class="bvc-brand-p">BIVEC
+      <span class="bvc-brand-a">Studio</span></span></a>
+
+    <nav class="bvc-nav" aria-label="Main navigation">
+      <a class="bvc-nav-link" href="/de/studio/">BIVEC Studio</a>
+      <a class="bvc-nav-link" href="/de/tools/tabelle-1-generator/">Tabelle 1</a>
+      <a class="bvc-nav-link" href="/de/tools/bioplot-wissenschaftliche-grafiken/">BioPlot 600 DPI</a>
+      <a class="bvc-nav-link" href="/de/tools/roc-kurve-delong/">ROC &amp; DeLong</a>
+      <a class="bvc-nav-link" href="/de/tools/kaplan-meier-kurve/">Kaplan-Meier</a>
+    </nav>
+
+    <div class="bvc-actions">
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow">Konto</a>
+      <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Menü öffnen" aria-expanded="false" aria-controls="bvcMobDrawer">
+        <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
+  <nav class="bvc-mob-list" aria-label="Mobile navigation">
+    <a class="bvc-mob-a" href="/de/studio/">BIVEC Studio</a>
+    <a class="bvc-mob-a" href="/de/tools/tabelle-1-generator/">Tabelle 1</a>
+    <a class="bvc-mob-a" href="/de/tools/bioplot-wissenschaftliche-grafiken/">BioPlot 600 DPI</a>
+    <a class="bvc-mob-a" href="/de/tools/roc-kurve-delong/">ROC &amp; DeLong</a>
+    <a class="bvc-mob-a" href="/de/tools/kaplan-meier-kurve/">Kaplan-Meier</a>
+    <a class="bvc-mob-a" href="/de/tools/bland-altman-diagramm/">Bland-Altman</a>
+  </nav>
+</div>
+<div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
+<!-- BIVEC:HEADER:END -->
+
+<main id="main-content" class="bvc-st-main">
+  <div class="bvc-st-top">
+    <span class="bvc-st-trust">🔒 100 % lokal im Browser · 0 Bytes hochgeladen · SPSS .sav · 600 DPI</span>
+    <div class="bvc-st-langs" aria-label="Sprache"><a class="bvc-st-lang" href="/herramientas/grafico-bland-altman/" hreflang="es">ES</a><a class="bvc-st-lang" href="/pt/ferramentas/grafico-bland-altman/" hreflang="pt">PT</a><a class="bvc-st-lang" href="/en/tools/bland-altman-plot/" hreflang="en">EN</a><a class="bvc-st-lang" href="/fr/outils/graphique-bland-altman/" hreflang="fr">FR</a><a class="bvc-st-lang active" href="/de/tools/bland-altman-diagramm/" hreflang="de" aria-current="page">DE</a></div>
+  </div>
+
+  <nav class="st-mod-nav" aria-label="BIVEC Studio Module"><a class="st-mod-link" href="/de/studio/">Studio-Übersicht</a><a class="st-mod-link" href="/de/tools/tabelle-1-generator/">Tabelle 1</a><a class="st-mod-link" href="/de/tools/bioplot-wissenschaftliche-grafiken/">BioPlot 600 DPI</a><a class="st-mod-link" href="/de/tools/roc-kurve-delong/">ROC + DeLong</a><a class="st-mod-link" href="/de/tools/kaplan-meier-kurve/">Kaplan-Meier</a><a class="st-mod-link active" href="/de/tools/bland-altman-diagramm/" aria-current="page">Bland-Altman</a></nav>
+
+  <header>
+    <h1 class="bvc-st-h1">Bland-Altman-Diagramm Online (95-%-Limits of Agreement &amp; Lin-CCC)</h1>
+    <p class="bvc-st-lead">Verifiziert an Tabelle I von Bland &amp; Altman (1986, The Lancet: Bias −2,12; LoA −78,10 bis +73,86). Inklusive 95-%-KI, proportionalem Bias, Lin-CCC und R-/Python-Skript.</p>
+  </header>
+
+  <section id="bivecStudioRoot" data-module="bland_altman" data-lang="de" aria-label="Bland-Altman-Diagramm Online (95-%-Limits of Agreement &amp; Lin-CCC)">
+    <div class="bvc-st-panel"><p style="margin:0;font-size:.88rem;color:#475569;">Lokale Statistik-Engine wird geladen (0 Bytes hochgeladen)...</p></div>
+  </section>
+
+  <section class="st-faq" aria-labelledby="stFaqTitle">
+    <h2 id="stFaqTitle">Häufig gestellte Fragen</h2>
+    <details open>
+      <summary>Warum reicht die Pearson-Korrelation beim Methodenvergleich nicht aus?</summary>
+      <p>Korrelation misst nur linearen Zusammenhang, aber keine Übereinstimmung. Das Bland-Altman-Diagramm quantifiziert systematischen Bias und 95-%-Übereinstimmungsgrenzen (LoA) in klinischen Originaleinheiten.</p>
+    </details>
+    <details>
+      <summary>Werden 95-%-Konfidenzintervalle für Bias und LoA berechnet?</summary>
+      <p>Ja, exakt nach Bland &amp; Altman (1986) für den mittleren Bias und beide Limits of Agreement (±1,96 SD), ergänzt durch Lins Konkordanz-Korrelationskoeffizienten (CCC).</p>
+    </details>
+    <details>
+      <summary>Lässt sich proportionaler Bias oder die prozentuale Differenz prüfen?</summary>
+      <p>Ja. Die Regressionsgerade für proportionalen Bias wird direkt berechnet; im Expertenmodus können Sie auf Prozentdifferenz (%) oder Log10-Ratio umschalten.</p>
+    </details>
+  </section>
+</main>
+
+<!-- BIVEC:FOOTER:START -->
+<footer class="bvc-ftr">
+  <div class="bvc-ftr-in">
+    <div class="bvc-ftr-grid">
+      <div class="bvc-ftr-about">
+        <a class="bvc-brand" href="/de/studio/" aria-label="BIVEC Studio auf Deutsch">
+          <span class="bvc-brand-p">BIVEC
+          <span class="bvc-brand-a">Open Lab</span></span></a>
+        <p>Unabhängige Open-Science-Biostatistik und 600-DPI-Publikationsgrafiken direkt im Browser: 0 Bytes Upload, DSGVO-konform und 0,000 Parität zu R/SciPy.</p>
+        <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
+      </div>
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">BIVEC Studio (Deutsch)</p>
+        <a href="/de/studio/">Studio-Übersicht</a>
+        <a href="/de/tools/tabelle-1-generator/">Tabelle 1</a>
+        <a href="/de/tools/bioplot-wissenschaftliche-grafiken/">BioPlot 600 DPI</a>
+        <a href="/de/tools/roc-kurve-delong/">ROC + DeLong</a>
+        <a href="/de/tools/kaplan-meier-kurve/">Kaplan-Meier</a>
+        <a href="/de/tools/bland-altman-diagramm/">Bland-Altman</a>
+      </div>
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Internationale Ausgaben</p>
+        <a href="/en/studio/">English Edition (EN)</a>
+        <a href="/studio/">Spanische Ausgabe (ES)</a>
+        <a href="/fr/studio/">Französische Ausgabe (FR)</a>
+        <a href="/pt/studio/">Portugiesische Ausgabe (PT)</a>
+      </div>
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Open Science &amp; DSGVO</p>
+        <a href="/developers/">REST API &amp; MCP</a>
+        <a href="/v/">Zertifikat prüfen</a>
+        <a href="/nosotros/">Autorschaft &amp; ORCID</a>
+        <a href="/privacidad/">DSGVO Zero-Upload</a>
+      </div>
+    </div>
+    <div class="bvc-ftr-bot">
+      <span>© 2026 BIVEC Open Lab · DSGVO-konforme klinische Biostatistik im Browser</span>
+      <span>0 Bytes hochgeladen · DSGVO / Ethikkommission / HIPAA · MIT-Lizenz</span>
+    </div>
+  </div>
+</footer>
+<!-- BIVEC:FOOTER:END -->
+<script>
+  window.addEventListener("DOMContentLoaded", function () {
+    if (window.BivecStudioBoot) window.BivecStudioBoot("#bivecStudioRoot", "bland_altman", "de");
+  });
+</script>
+</body>
+</html>
