@@ -116,3 +116,22 @@ test("Declutter: Studio/ML top pricing banner removed, herramientas streamlined,
 });
 
 console.log(`\nALL ${passed}/${passed} v29.2 VECTOR IDENTITY & DECLUTTER CHECKS PASSED!`);
+
+// 8. v29.3 Micro-details: Inter font on body & paywall, PNG/SVG/ZIP icons, flush-left .st-dl-menu (z-index 920), 0 ⬇ arrows, 0 cleaner emojis
+test("v29.3 micro-polish: Inter on body/paywall, PNG/SVG/ZIP icons, left-aligned dropdown z-index 920, 0 ⬇ & 0 cleaner emojis", () => {
+  assert(/body\s*\{\s*font-family:\s*Inter/m.test(read("shared/bivec-chrome.css")), "bivec-chrome.css must set Inter on body");
+  assert(read("shared/studio/bivec-studio.css").includes("z-index: 920;") && read("shared/studio/bivec-studio.css").includes("justify-content: flex-start;"), "Studio dropdown must sit at z-index 920 and left-align items");
+  const pw = read("shared/bivec-paywall.js");
+  assert(pw.includes('.bpw-card{') && pw.includes('font-family:Inter,InterFallback'), "Paywall modal must force Inter sans-serif");
+  assert(!pw.includes(">&times;</button>"), "Paywall close button must use 1.75px SVG");
+  assert(!pw.includes('stroke-width="2.2"') && !pw.includes('stroke-width="2.4"'), "Paywall SVGs must converge to 1.75px");
+  const ico = read("shared/bivec-icons-v292.js");
+  assert(ico.includes("image:") && ico.includes("vector:") && ico.includes("archive:"), "bivec-icons-v292.js must define image, vector, and archive icons");
+  assert(ico.includes(".st-dl-menu button[data-bvc-ico]{display:flex!important;justify-content:flex-start!important;"), "Dropdown items must stay flush-left");
+  assert(ico.includes(".st-dl-dd > summary"), "Free download summary must receive vector download icon");
+  assert(!read("shared/studio/bivec-studio-ui.js").includes("⬇ "), "Studio UI must have zero raw ⬇ arrows");
+  assert(!read("shared/studio/bivec-studio-ml-ui.js").includes("⬇ "), "ML UI must have zero raw ⬇ arrows");
+  const cl = read("shared/careless-audit/cleaner-ui.js");
+  assert(!/[⚠🛡📊]/.test(cl), "cleaner-ui.js must have zero OS emojis");
+  assert(cl.includes("${sealShieldSvg}${escHtml(sealLbl)}"), "cleaner-ui.js shield SVG must stay outside escHtml");
+});

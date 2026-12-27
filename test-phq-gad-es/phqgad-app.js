@@ -1246,7 +1246,7 @@ function renderReportView() {
 
 async function ensureBatteryZipLib() {
   if (!window.BivecBatteryZip) {
-    await loadScript("../shared/bivec-battery-zip.js?v=20261227v292");
+    await loadScript("../shared/bivec-battery-zip.js?v=20261227v293");
   }
 }
 
@@ -2044,7 +2044,7 @@ function loadScript(src) {
 async function ensurePdfLibs(needPreview) {
   await loadScript("https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js");
   await loadScript("https://cdn.jsdelivr.net/npm/jspdf-autotable@5.0.2/dist/jspdf.plugin.autotable.min.js");
-  if (needPreview) { await loadScript("/shared/bivec-pdfjs.js?v=20261227v292"); await window.BivecLoadPdfJs(); }
+  if (needPreview) { await loadScript("/shared/bivec-pdfjs.js?v=20261227v293"); await window.BivecLoadPdfJs(); }
 }
 function closePdfPreview(fromPopState) {
   const m = document.getElementById("pdfModal");
@@ -3879,7 +3879,7 @@ function openPanelLocalRoster() {
   if (!window.BivecLocalRoster) { showToast("Cargando lista de nombres...", true); return; }
   const st = STATE.panelData?.study || {};
   const modeParam = `&mode=${encodeURIComponent(instrumentIdToMode(st.instrument_id || "phq-gad-es-1.0"))}`;
-  loadScript("/shared/vendor/xlsx-0.20.3.full.min.js?v=20261227v292").catch(() => {}).finally(() => {
+  loadScript("/shared/vendor/xlsx-0.20.3.full.min.js?v=20261227v293").catch(() => {}).finally(() => {
     const fn = window.BivecLocalRoster.count() > 0 ? window.BivecLocalRoster.openLoadModal : window.BivecLocalRoster.openPrepModal;
     fn({
       studyCode: STATE.panelCode,

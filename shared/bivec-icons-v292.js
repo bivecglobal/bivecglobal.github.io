@@ -31,6 +31,9 @@
     sst: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M9 9h6M9 13h6M9 17h4"/><path d="M8 2v4M16 2v4"/>',
 
     // Action, UI & Clinical Vectors
+    archive: '<path d="M21 8v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8"/><rect x="1" y="3" width="22" height="5" rx="1"/><path d="M10 12h4"/>',
+    image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.4"/><path d="M21 16l-5-5L5 20"/>',
+    vector: '<path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="1.5"/>',
     docx: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h8M8 17h5"/>',
     pdf: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15h6M12 12v6"/>',
     sheet: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16M15 10v10"/>',
@@ -70,7 +73,7 @@
 
   function injectStyles() {
     if (document.getElementById("bvcIconsV292Style")) return;
-    var maskIcons = ["docx", "pdf", "sheet", "copy", "quote", "paste", "upload", "download", "clean", "sample", "check", "zoom"];
+    var maskIcons = ["archive", "image", "vector", "docx", "pdf", "sheet", "copy", "quote", "paste", "upload", "download", "clean", "sample", "check", "zoom"];
     var rules = [
       /* Active Brand Isotipo (.bvc-mark) */
       ".bvc-brand{display:inline-flex!important;align-items:center!important;gap:9px!important;}",
@@ -86,6 +89,7 @@
 
       /* Non-destructive CSS ::before vector mask icons (100% immune to BivecCopy textContent swaps) */
       "[data-bvc-ico]{display:inline-flex;align-items:center;justify-content:center;gap:6px;}",
+      ".st-dl-menu button[data-bvc-ico]{display:flex!important;justify-content:flex-start!important;text-align:left!important;gap:8px!important;}",
       "[data-bvc-ico]::before{content:'';display:inline-block;width:15px;height:15px;flex:0 0 15px;background-color:currentColor;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain;}",
       "[data-bvc-ico][data-bvc-copied='1']::before{-webkit-mask-image:" + svgDataUrl("check") + "!important;mask-image:" + svgDataUrl("check") + "!important;}"
     ];
@@ -159,9 +163,12 @@
     if (/pegar|paste|colar|coller|einfügen/i.test(txt)) return "paste";
     if (/subir|cargar|upload|carregar|importer|hochladen/i.test(txt)) return "upload";
     if (/cita\s+apa|citar\s+bivec|cite/i.test(txt)) return "quote";
+    if (/\.zip\b|paquete|pacote|bundle|paket|kit\b/i.test(txt)) return "archive";
+    if (/\b(png|tiff|jpg|jpeg)\b/i.test(txt)) return "image";
+    if (/\bsvg\b/i.test(txt)) return "vector";
     if (/\bword\b|\.docx/i.test(txt)) return "docx";
     if (/\bpdf\b/i.test(txt)) return "pdf";
-    if (/\b(excel|csv|tsv|xlsx|spss|plantilla)\b/i.test(txt)) return "sheet";
+    if (/\b(excel|csv|tsv|xlsx|spss|\.sav|plantilla)\b/i.test(txt)) return "sheet";
     if (/copiar|copy|copier|kopieren/i.test(txt)) return "copy";
     if (/descargar|exportar|download|baixar|télécharger|herunterladen/i.test(txt)) return "download";
     if (/limpiar|borrar|clear|limpar|effacer|leeren/i.test(txt)) return "clean";
@@ -184,21 +191,21 @@
 
   function decorateActionButtons(root) {
     var scope = root || document;
-    var btns = scope.querySelectorAll(".btn-row button, .btn-row a.btn, .btn-row label.btn, .st-export-actions button, .st-dl-menu button, .bvc-st-bar button, .bvc-st-bar label.st-btn, .bvc-st-bar label.bvc-st-btn, button.st-zoom-btn");
+    var btns = scope.querySelectorAll(".btn-row button, .btn-row a.btn, .btn-row label.btn, .st-export-actions button, .st-dl-dd > summary, .st-dl-menu button, .bvc-st-bar button, .bvc-st-bar label.st-btn, .bvc-st-bar label.bvc-st-btn, .ml-svg-bar button, button.st-zoom-btn");
     for (var i = 0; i < btns.length; i++) {
       var btn = btns[i];
       if (btn.getAttribute("data-bvc-ico") || btn.querySelector("svg")) continue;
       var kind = iconKindForButton(btn);
       if (!kind) continue;
       btn.setAttribute("data-bvc-ico", kind);
-      // Clean raw trailing keyboard arrows (↓) on plain text nodes without touching nested <input type="file">
+      // Clean raw leading/trailing keyboard arrows (↓, ⬇) on plain text nodes without touching nested <input type="file">
       for (var n = 0; n < btn.childNodes.length; n++) {
         var ch = btn.childNodes[n];
-        if (ch.nodeType === 3 && /\s*[↓]\s*$/.test(ch.nodeValue || "")) {
-          ch.nodeValue = ch.nodeValue.replace(/\s*[↓]\s*$/, "");
+        if (ch.nodeType === 3 && /[↓⬇]/.test(ch.nodeValue || "")) {
+          ch.nodeValue = ch.nodeValue.replace(/^\s*[↓⬇]\s*/, "").replace(/\s*[↓⬇]\s*$/, "");
         }
       }
-      if (kind === "copy" || kind === "quote" || btn.getAttribute("onclick") && /BivecCopy|copy/i.test(btn.getAttribute("onclick"))) {
+      if (kind === "copy" || kind === "quote" || (btn.getAttribute("onclick") && /BivecCopy|copy/i.test(btn.getAttribute("onclick")))) {
         watchCopyState(btn);
       }
     }

@@ -558,7 +558,7 @@
     drw.innerHTML =
       '<div class="bapa-head">' +
         '<div><h3 id="bapaTitle" class="bapa-title">Nota metodológica y cita (APA 7)</h3><p id="bapaSub" class="bapa-sub"></p></div>' +
-        '<button type="button" class="bapa-x" id="bapaClose" aria-label="Cerrar">✕</button>' +
+        '<button type="button" class="bapa-x" id="bapaClose" aria-label="Cerrar"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>' +
       '</div>' +
       '<div class="bapa-tabs" role="tablist">' +
         '<button type="button" class="bapa-tab active" data-btab="instrument" role="tab">Instrumento</button>' +

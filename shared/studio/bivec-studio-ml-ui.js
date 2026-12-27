@@ -65,11 +65,11 @@
       l3Activate: "Descargar y ejecutar local",
       codeCopy: "Copiar",
       codeCopied: "✓ Copiado",
-      dlModelJson: "⬇ Descargar Modelo MIT (.json)",
+      dlModelJson: "Descargar Modelo MIT (.json)",
       dlZip: "Kit Anti-Revisor 600 DPI (.zip)",
       dlDocx: "Reporte Word (.docx)",
-      dlPng: "⬇ PNG",
-      dlSvg: "⬇ SVG",
+      dlPng: "PNG",
+      dlSvg: "SVG",
       zoomHint: "Toca el gráfico para ampliar en pantalla completa",
       apaTitle: "Párrafo metodológico TRIPOD-AI / APA 7 listo para tu tesis o artículo",
       pyTitle: "Python reproducible (scikit-learn + PyTorch nn.Module · MIT)",
@@ -131,11 +131,11 @@
       l3Activate: "Baixar e executar local",
       codeCopy: "Copiar",
       codeCopied: "✓ Copiado",
-      dlModelJson: "⬇ Baixar Modelo MIT (.json)",
+      dlModelJson: "Baixar Modelo MIT (.json)",
       dlZip: "Kit Anti-Revisor 600 DPI (.zip)",
       dlDocx: "Relatório Word (.docx)",
-      dlPng: "⬇ PNG",
-      dlSvg: "⬇ SVG",
+      dlPng: "PNG",
+      dlSvg: "SVG",
       zoomHint: "Toque no gráfico para ampliar em tela cheia",
       apaTitle: "Texto metodológico TRIPOD-AI / APA 7 pronto para artigo",
       pyTitle: "Python reproduzível (scikit-learn + PyTorch · MIT)",
@@ -197,11 +197,11 @@
       l3Activate: "Download & run locally",
       codeCopy: "Copy",
       codeCopied: "✓ Copied",
-      dlModelJson: "⬇ Download MIT Model (.json)",
+      dlModelJson: "Download MIT Model (.json)",
       dlZip: "Anti-Reviewer 600 DPI (.zip)",
       dlDocx: "Word Report (.docx)",
-      dlPng: "⬇ PNG",
-      dlSvg: "⬇ SVG",
+      dlPng: "PNG",
+      dlSvg: "SVG",
       zoomHint: "Tap figure to inspect full screen",
       apaTitle: "TRIPOD-AI / APA 7 Methods & Results paragraph",
       pyTitle: "Reproducible Python (scikit-learn + PyTorch nn.Module · MIT)",
@@ -263,11 +263,11 @@
       l3Activate: "Télécharger et exécuter",
       codeCopy: "Copier",
       codeCopied: "✓ Copié",
-      dlModelJson: "⬇ Modèle MIT (.json)",
+      dlModelJson: "Modèle MIT (.json)",
       dlZip: "Kit Anti-Relecteur 600 DPI (.zip)",
       dlDocx: "Rapport Word (.docx)",
-      dlPng: "⬇ PNG",
-      dlSvg: "⬇ SVG",
+      dlPng: "PNG",
+      dlSvg: "SVG",
       zoomHint: "Touchez le graphique pour agrandir",
       apaTitle: "Paragraphe TRIPOD-AI / APA 7 prêt à publier",
       pyTitle: "Python reproductible (scikit-learn + PyTorch · MIT)",
@@ -329,11 +329,11 @@
       l3Activate: "Lokal laden & ausführen",
       codeCopy: "Kopieren",
       codeCopied: "✓ Kopiert",
-      dlModelJson: "⬇ MIT-Modell (.json)",
+      dlModelJson: "MIT-Modell (.json)",
       dlZip: "Anti-Reviewer-Kit 600 DPI (.zip)",
       dlDocx: "Word-Bericht (.docx)",
-      dlPng: "⬇ PNG",
-      dlSvg: "⬇ SVG",
+      dlPng: "PNG",
+      dlSvg: "SVG",
       zoomHint: "Grafik antippen für Vollbild",
       apaTitle: "TRIPOD-AI / APA-7-Methodenabsatz",
       pyTitle: "Reproduzierbares Python (scikit-learn + PyTorch · MIT)",
@@ -592,7 +592,7 @@
         </div>
 
         <div id="mlZoomModal" class="st-zoom-modal" style="display:none;" role="dialog" aria-modal="true">
-          <button type="button" id="mlZoomClose" class="st-zoom-close" aria-label="${esc(this.tr("Cerrar", "Close", "Fechar", "Fermer", "Schließen"))}">✕</button>
+          <button type="button" id="mlZoomClose" class="st-zoom-close" aria-label="${esc(this.tr("Cerrar", "Close", "Fechar", "Fermer", "Schließen"))}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
           <div id="mlZoomInner" class="st-zoom-inner"></div>
         </div>
       `;
@@ -1264,11 +1264,11 @@
           if (p && typeof p.progress === "number") {
             progBar.style.width = `${Math.max(12, Math.min(96, Math.round(p.progress)))}%`;
             status.textContent = tr(
-              `⬇ Descargando pesos abiertos a tu caché local (${Math.round(p.progress)}%)...`,
-              `⬇ Downloading open weights to your browser cache (${Math.round(p.progress)}%)...`,
-              `⬇ Baixando pesos abertos para o cache local (${Math.round(p.progress)}%)...`,
-              `⬇ Téléchargement des poids ouverts dans votre cache (${Math.round(p.progress)} %)…`,
-              `⬇ Lade offene Modellgewichte in den Browser-Cache (${Math.round(p.progress)} %)...`
+              `Descargando pesos abiertos a tu caché local (${Math.round(p.progress)}%)...`,
+              `Downloading open weights to your browser cache (${Math.round(p.progress)}%)...`,
+              `Baixando pesos abertos para o cache local (${Math.round(p.progress)}%)...`,
+              `Téléchargement des poids ouverts dans votre cache (${Math.round(p.progress)} %)…`,
+              `Lade offene Modellgewichte in den Browser-Cache (${Math.round(p.progress)} %)...`
             );
           }
         };

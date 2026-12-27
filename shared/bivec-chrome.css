@@ -203,3 +203,12 @@ details.bvc-fold-sec[open] > summary {
   border-bottom: 1px solid #E2E8F0;
 }
 details.bvc-info-fold .bvc-info-body { background: transparent; }
+
+/* BIVEC v29.3 — Tipografía global garantizada en <body> y todos los modales (cero caída a Times New Roman) */
+body {
+  font-family: Inter, InterFallback, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea {
+  font-family: inherit;
+}

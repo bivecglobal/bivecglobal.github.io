@@ -2,8 +2,9 @@
   "use strict";
 
   const API_BASE = "https://api.somosbivec.com";
-  const SVG_LOCK = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
-  const SVG_CHECK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+  const SVG_LOCK = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+  const SVG_CHECK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+  const SVG_CLOSE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
 
   let _cfgCache = null;
   let _cfgPromise = null;
@@ -24,15 +25,16 @@
     const st = document.createElement("style");
     st.id = "bpw-styles";
     st.textContent = `
-      .bpw-bg{position:fixed;inset:0;background:rgba(15,23,42,.56);backdrop-filter:blur(3px);z-index:10050;display:none;align-items:center;justify-content:center;padding:1rem;}
+      .bpw-bg{position:fixed;inset:0;background:rgba(15,23,42,.56);backdrop-filter:blur(3px);z-index:10050;display:none;align-items:center;justify-content:center;padding:1rem;font-family:Inter,InterFallback,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;}
       .bpw-bg.open{display:flex;}
       .bpw-bg.bpw-behind{z-index:900;opacity:.25;pointer-events:none;}
-      .bpw-card{width:100%;max-width:448px;background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 24px 60px rgba(15,23,42,.24);padding:1.1rem 1.3rem;color:#0F172A;font-family:inherit;position:relative;max-height:94vh;overflow-y:auto;overscroll-behavior:contain;}
+      .bpw-card{width:100%;max-width:448px;background:#fff;border:1px solid #E2E8F0;border-radius:16px;box-shadow:0 24px 60px rgba(15,23,42,.24);padding:1.1rem 1.3rem;color:#0F172A;font-family:Inter,InterFallback,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;position:relative;max-height:94vh;overflow-y:auto;overscroll-behavior:contain;}
+      .bpw-card button,.bpw-card input,.bpw-card select{font-family:inherit;}
       .bpw-top{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem;margin-bottom:.5rem;}
       .bpw-badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.71rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#142B47;background:#EEF2F7;padding:.24rem .6rem;border-radius:999px;}
-      .bpw-x{background:none;border:none;color:#64748B;cursor:pointer;width:44px;height:44px;margin:-8px -8px 0 0;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-size:1.35rem;line-height:1;flex-shrink:0;}
+      .bpw-x{background:none;border:none;color:#64748B;cursor:pointer;width:40px;height:40px;margin:-6px -6px 0 0;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;line-height:1;flex-shrink:0;}
       .bpw-x:hover{background:#F1F5F9;color:#0F172A;}
-      .bpw-h{font-size:1.08rem;font-weight:700;line-height:1.28;color:#0F172A;margin:0 0 .25rem;}
+      .bpw-h{font-size:1.08rem;font-weight:700;line-height:1.28;letter-spacing:-.015em;color:#0F172A;margin:0 0 .25rem;}
       .bpw-tabs{display:grid;grid-template-columns:1fr 1fr;gap:.35rem;background:#F1F5F9;padding:.24rem;border-radius:10px;margin:0 0 .7rem;}
       .bpw-tab{border:1px solid transparent;background:transparent;color:#475569;border-radius:8px;min-height:36px;padding:.32rem .5rem;font:inherit;font-size:.77rem;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;transition:all .14s;}
       .bpw-tab small{font-size:.69rem;font-weight:500;color:#475569;}
@@ -565,8 +567,8 @@
       proTab: "BIVEC Pro", proSub: "$149 USD / año", choosePlan: "Elegir plan",
       lblGroup: "Grupo:", lblKit: "Paquete:", lblApply: "Se aplicará a:", lblSpace: "Espacio:",
       proformaLink: "¿Tu universidad o tesorería pide cotización? Descargar Proforma PDF →",
-      trustPass: "Pago único en USD · Sin suscripción · Comprobante fiscal y garantía de reembolso de 14 días",
-      trustPro: "Suscripción anual en USD · Cancelas cuando quieras · Comprobante fiscal internacional y garantía de 14 días",
+      trustPass: "Pago único en USD · Sin suscripción · Recibo internacional (USD) y garantía de reembolso de 14 días",
+      trustPro: "Suscripción anual en USD · Cancelas cuando quieras · Recibo internacional (USD) y garantía de 14 días",
       reqBadge: "Activación directa", reqTitle: "Activar:",
       reqDesc: "Déjanos tu correo para enviarte el enlace directo de pago (tarjeta, PayPal o método local) y activar tu acceso desde <strong>lab@somosbivec.com</strong> en menos de 24 h hábiles.",
       reqEmailLbl: "Tu correo electrónico", reqEmailPh: "nombre@institucion.com",
@@ -800,7 +802,7 @@
       card.innerHTML = `
         <div class="bpw-top">
           <span class="bpw-badge" style="background:#ECFDF5;color:#0F766E;">${SVG_CHECK} Pro activo</span>
-          <button type="button" class="bpw-x" onclick="BivecPaywall.close()" aria-label="${esc(pwT.close)}">&times;</button>
+          <button type="button" class="bpw-x" onclick="BivecPaywall.close()" aria-label="${esc(pwT.close)}">${SVG_CLOSE}</button>
         </div>
         <h3 class="bpw-h">Tu espacio tiene BIVEC Pro activo</h3>
         <div class="bpw-target"><span>${esc(pwT.lblSpace)}</span><strong>${esc(_ctx.workspaceName || "Mi espacio")}</strong></div>
@@ -865,7 +867,7 @@
       card.innerHTML = `
         <div class="bpw-top">
           <span class="bpw-badge">${SVG_CHECK} ${esc(pwT.profBadge)}</span>
-          <button type="button" class="bpw-x" onclick="BivecPaywall.close()" aria-label="${esc(pwT.close)}">&times;</button>
+          <button type="button" class="bpw-x" onclick="BivecPaywall.close()" aria-label="${esc(pwT.close)}">${SVG_CLOSE}</button>
         </div>
         <h3 id="bpwTitle" class="bpw-h">${esc(pwT.profTitle)}</h3>
         <p style="font-size:.82rem;color:#475569;margin:0 0 .8rem;line-height:1.45;">
@@ -899,7 +901,7 @@
       card.innerHTML = `
         <div class="bpw-top">
           <span class="bpw-badge">${SVG_LOCK} ${esc(pwT.reqBadge)}</span>
-          <button type="button" class="bpw-x" onclick="BivecPaywall.close()" aria-label="${esc(pwT.close)}">&times;</button>
+          <button type="button" class="bpw-x" onclick="BivecPaywall.close()" aria-label="${esc(pwT.close)}">${SVG_CLOSE}</button>
         </div>
         <h3 id="bpwTitle" class="bpw-h">${esc(pwT.reqTitle)} ${esc(targetTxt)}</h3>
         <p style="font-size:.82rem;color:#475569;margin:0 0 .8rem;line-height:1.45;">
@@ -929,7 +931,7 @@
       card.innerHTML = `
         <div class="bpw-top">
           <span class="bpw-badge">${SVG_LOCK} ${esc(pwT.authBadge)}</span>
-          <button type="button" class="bpw-x" onclick="BivecPaywall.close()" aria-label="${esc(pwT.close)}">&times;</button>
+          <button type="button" class="bpw-x" onclick="BivecPaywall.close()" aria-label="${esc(pwT.close)}">${SVG_CLOSE}</button>
         </div>
         <div class="bpw-tabs" role="tablist" aria-label="${esc(pwT.choosePlan)}">
           <button type="button" role="tab" aria-selected="${mode === "register" ? "true" : "false"}" class="bpw-tab ${mode === "register" ? "active" : ""}" onclick="BivecPaywall._setAuthMode('register')">
@@ -1004,7 +1006,7 @@
     card.innerHTML = `
       <div class="bpw-top">
         <span class="bpw-badge">${SVG_LOCK} ${esc(spec.badge)}</span>
-        <button type="button" class="bpw-x" onclick="BivecPaywall.close()" aria-label="${esc(pwT.close)}">&times;</button>
+        <button type="button" class="bpw-x" onclick="BivecPaywall.close()" aria-label="${esc(pwT.close)}">${SVG_CLOSE}</button>
       </div>
       ${planTabsHtml}
       <h3 id="bpwTitle" class="bpw-h">${esc(spec.title)}</h3>

@@ -3,7 +3,7 @@
  * 100% Local Client-Side (Zero Network Calls, connect-src 'none' verified).
  */
 
-import { buildApa7SensitivityDocx } from './docx-report.js?v=20261227v292';
+import { buildApa7SensitivityDocx } from './docx-report.js?v=20261227v293';
 
 const REASON_LABELS = {
   es: {
@@ -569,7 +569,7 @@ class WorkerBridge {
     this.reqId = 1;
     this.pending = new Map();
     try {
-      this.worker = new Worker('/shared/careless-audit/worker.js?v=20261227v292', { type: 'module' });
+      this.worker = new Worker('/shared/careless-audit/worker.js?v=20261227v293', { type: 'module' });
       this.worker.onmessage = (ev) => {
         const { id, ok, error, ...rest } = ev.data || {};
         const p = this.pending.get(id);
@@ -1011,7 +1011,7 @@ export function mountCarelessCleaner(rootEl) {
     if (Math.abs(dOm) > 0.05 || Math.abs(dAl) > 0.05) {
       relBadge = dOm > 0.05 || dAl > 0.05
         ? `<span class="ca-badge ca-badge-ok">▲ ${escHtml(t.relImproved)}</span>`
-        : `<span class="ca-badge ca-badge-warn">⚠ ${escHtml(t.relShifted)}</span>`;
+        : `<span class="ca-badge ca-badge-warn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em;margin-right:4px;" aria-hidden="true"><polygon points="7.9 2 16.1 2 22 7.9 22 16.1 16.1 22 7.9 22 2 16.1 2 7.9 7.9 2"/><path d="M12 8v5"/><circle cx="12" cy="16.5" r="0.85" fill="currentColor" stroke="none"/></svg>${escHtml(t.relShifted)}</span>`;
     }
 
     const hasTextLikert = (ds.itemCols || []).some(c => Boolean(c.textLikertMapping));
@@ -1052,10 +1052,11 @@ export function mountCarelessCleaner(rootEl) {
       ? ` · α: ${sc0.alphaRaw.toFixed(2)} → ${sc0.alphaClean.toFixed(2)}`
       : '';
     const sealLbl = locale === 'en'
-      ? `🛡️ Protocol Validity Seal: ${validPct}% valid (${counts.nClean}/${counts.nRaw})${alphaShiftTxt}`
+      ? `Protocol Validity Seal: ${validPct}% valid (${counts.nClean}/${counts.nRaw})${alphaShiftTxt}`
       : (locale === 'pt'
-        ? `🛡️ Selo de Validade do Protocolo: ${validPct}% válidos (${counts.nClean}/${counts.nRaw})${alphaShiftTxt}`
-        : `🛡️ Sello de Validez del Protocolo: ${validPct} % válidos (${counts.nClean}/${counts.nRaw})${alphaShiftTxt}`);
+        ? `Selo de Validade do Protocolo: ${validPct}% válidos (${counts.nClean}/${counts.nRaw})${alphaShiftTxt}`
+        : `Sello de Validez del Protocolo: ${validPct} % válidos (${counts.nClean}/${counts.nRaw})${alphaShiftTxt}`);
+    const sealShieldSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5.2-3.4 9.8-8 11-4.6-1.2-8-5.8-8-11V6l8-4z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></svg>`;
     const verdictHtml = locale === 'en'
       ? `<strong>Ready:</strong> we converted your <strong>${a.p} questions</strong> into numbers (${scaleRangeTxt}). Out of <strong>${counts.nRaw}</strong> responses, <strong>${counts.nClean} look valid</strong> and <strong>${counts.nExc}</strong> look rushed or random. You can download your clean Excel right now or review those flagged rows below.`
       : (locale === 'pt'
@@ -1078,7 +1079,7 @@ export function mountCarelessCleaner(rootEl) {
 
       <!-- Plain-Language Human Verdict + Protocol Validity Seal -->
       <div class="ca-verdict">
-        <div style="margin-bottom:0.5rem;"><span style="display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;border:1px solid;background:${sealBg};font-size:0.78rem;font-weight:700;">${escHtml(sealLbl)}</span></div>
+        <div style="margin-bottom:0.5rem;"><span style="display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;border:1px solid;background:${sealBg};font-size:0.78rem;font-weight:700;">${sealShieldSvg}${escHtml(sealLbl)}</span></div>
         ${verdictHtml}
         <span class="ca-verdict-sub">${escHtml(ht.safeOrigin)}</span>
       </div>
@@ -1100,7 +1101,7 @@ export function mountCarelessCleaner(rootEl) {
 
       <!-- Actionable Banners -->
       ${unrevItems.length ? `<div class="ca-alert ca-alert-warn"><div class="ca-alert-row">
-        <div><strong>⚠ ${escHtml(t.unrevTitle)}: ${escHtml(unrevItems.map(u => ds.itemCols[u.itemIndex]?.name || `#${u.itemIndex + 1}`).join(', '))}</strong>${helpTip(ht.rev)}<br>${escHtml(t.unrevSub)}</div>
+        <div><strong><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em;margin-right:4px;" aria-hidden="true"><polygon points="7.9 2 16.1 2 22 7.9 22 16.1 16.1 22 7.9 22 2 16.1 2 7.9 7.9 2"/><path d="M12 8v5"/><circle cx="12" cy="16.5" r="0.85" fill="currentColor" stroke="none"/></svg>${escHtml(t.unrevTitle)}: ${escHtml(unrevItems.map(u => ds.itemCols[u.itemIndex]?.name || `#${u.itemIndex + 1}`).join(', '))}</strong>${helpTip(ht.rev)}<br>${escHtml(t.unrevSub)}</div>
         <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
           <button type="button" class="ca-btn ca-btn-sm" id="caFlipUnrevBtn">⇄ ${escHtml(t.unrevBtn)}</button>
           <button type="button" class="ca-btn ca-btn-soft ca-btn-sm" id="caDismissUnrevBtn">${escHtml(t.unrevDismiss)}</button>
@@ -1116,7 +1117,7 @@ export function mountCarelessCleaner(rootEl) {
 
       ${hasShortWarn ? `<div class="ca-alert ca-alert-warn"><strong>${escHtml(t.shortScaleTitle)}</strong><br>${escHtml(t.shortScaleSub)}</div>` : ''}
       ${hasSmallN ? `<div class="ca-alert ca-alert-warn"><strong>${escHtml(t.smallNTitle)}</strong> ${escHtml(t.smallNSub)}</div>` : ''}
-      ${hasAttrWarn ? `<div class="ca-alert ca-alert-warn"><strong>⚠ ${escHtml(t.attrWarnTitle)}</strong> ${escHtml(t.attrWarnSub)} (p = ${fmtLocaleNum(sens.attrition.pValue, 4, locale)})</div>` : ''}
+      ${hasAttrWarn ? `<div class="ca-alert ca-alert-warn"><strong><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em;margin-right:4px;" aria-hidden="true"><polygon points="7.9 2 16.1 2 22 7.9 22 16.1 16.1 22 7.9 22 2 16.1 2 7.9 7.9 2"/><path d="M12 8v5"/><circle cx="12" cy="16.5" r="0.85" fill="currentColor" stroke="none"/></svg>${escHtml(t.attrWarnTitle)}</strong> ${escHtml(t.attrWarnSub)} (p = ${fmtLocaleNum(sens.attrition.pValue, 4, locale)})</div>` : ''}
 
       <!-- Hero Verdict KPI Strip -->
       <div class="ca-kpis">
@@ -1149,7 +1150,7 @@ export function mountCarelessCleaner(rootEl) {
           <button type="button" class="ca-btn ca-btn-soft" id="caDlCsvBtn">${escHtml(t.dlCsv)}</button>
           <button type="button" class="ca-btn ca-btn-soft" id="caDlWordBtn">${escHtml(t.dlWord)}</button>
           <button type="button" class="ca-btn ca-btn-soft" id="caQuickCopyBtn">${escHtml(t.dlApa)}</button>
-          <button type="button" class="ca-btn ca-btn-soft" id="caOpenStudioBtn" style="border-color:#0F766E;color:#0F766E;">📊 ${escHtml(locale === 'en' ? 'Open clean data in BIVEC Studio →' : (locale === 'pt' ? 'Abrir base limpa no BIVEC Studio →' : 'Abrir base limpia en BIVEC Studio →'))}</button>
+          <button type="button" class="ca-btn ca-btn-soft" id="caOpenStudioBtn" style="border-color:#0F766E;color:#0F766E;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.18em;margin-right:5px;" aria-hidden="true"><path d="M3 3v18h18"/><path d="M6 15h4v-5h4V6h5"/></svg>${escHtml(locale === 'en' ? 'Open clean data in BIVEC Studio →' : (locale === 'pt' ? 'Abrir base limpa no BIVEC Studio →' : 'Abrir base limpia en BIVEC Studio →'))}</button>
         </div>
         <div class="ca-dl-guide">
           <div><strong>${locale === 'en' ? 'Clean Excel (.xlsx)' : (locale === 'pt' ? 'Excel limpo (.xlsx)' : 'Excel limpio (.xlsx)')}</strong>${locale === 'en' ? '5 tabs: numeric data, flagged original, Before vs. After, Codebook & Metadata.' : (locale === 'pt' ? '5 abas: base numérica, original marcado, Antes vs. Depois, Livro de códigos e Metadados.' : '5 hojas: base numérica, original marcado, Antes vs. Después, Libro de códigos y Metadatos.')}</div>

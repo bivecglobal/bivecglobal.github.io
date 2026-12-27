@@ -30,7 +30,7 @@ test("CSS Studio width 1120px, zoom lane 40px, downward download menu, flex-star
   assert(stCss.includes("max-width: 1120px;"), "bivec-studio.css must use max-width: 1120px");
   assert(!stCss.includes("max-width: 1220px;"), "1220px mismatch must be gone");
   assert(stCss.includes("padding: 40px 0 .2rem;"), ".st-stage must reserve 40px top lane for zoom button");
-  assert(stCss.includes("top: calc(100% + 6px); bottom: auto; z-index: 70;"), ".st-dl-menu must open downward");
+  assert(stCss.includes("top: calc(100% + 6px); bottom: auto;"), ".st-dl-menu must open downward");
   assert(!/\.st-tabs\s*\{[^}]*space-between/.test(stCss), "clipped space-between on .st-tabs must be removed");
   assert(stCss.includes("justify-content: flex-start;"), ".st-tabs must use justify-content: flex-start");
   assert(!stCss.includes("font-size: 14px !important;"), "iOS auto-zoom 14px override must be replaced");

@@ -823,7 +823,7 @@
         outLang: this.state.outLang,
         toolUrl: typeof location !== "undefined" ? location.href.split("#")[0].split("?")[0] : undefined,
         baseName: `BIVEC_${this.moduleId}`,
-        bundleTitle: `BIVEC Studio · ${this.moduleId.toUpperCase()}`,
+        bundleTitle: `BIVEC Studio · ${({ table1: "Tabla 1", bioplot: "BioPlot", roc: "ROC + DeLong", km: "Kaplan-Meier", bland_altman: "Bland-Altman", iramuteq: "IRaMuTeQ Web", ml: "ML & Redes" }[this.moduleId] || this.moduleId)}`,
         svgInfo: this.lastSvgInfo,
         extraSvgs,
         tableNumber: tblNumMap[this.state.outLang] || "Table 1",
@@ -1585,7 +1585,7 @@
             <summary>
               <span>${esc(t.preprintSummary || t.preprintTitle)} · <span style="font-weight:500;color:#475569;">${esc(curPresetLbl)}</span></span>
               <span style="display:inline-flex;align-items:center;gap:.5rem;">
-                <span class="st-preflight ${pf.ok ? "ok" : "warn"}">${pf.ok ? "✓" : ""} ${formatCellNum(pf.effectivePt, 1, sep)} pt</span>
+                <span class="st-preflight ${pf.ok ? "ok" : "warn"}">${pf.ok ? "<svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"vertical-align:-0.15em;\" aria-hidden=\"true\"><polyline points=\"20 6 9 17 4 12\"/></svg>" : ""} ${formatCellNum(pf.effectivePt, 1, sep)} pt</span>
                 <span style="font-size:.74rem;color:#142B47;font-weight:600;">${esc(t.preprintCustomize || "Customize")} ▾</span>
               </span>
             </summary>
@@ -1682,12 +1682,13 @@
       }
 
       const hasRows = Boolean(this.state.dataset && this.state.dataset.rows && this.state.dataset.rows.length);
+      const chkIco = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.15em;" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
       const exportStrip = isErrorState ? "" : `
         <div class="st-export-row">
           <div class="st-export-actions">
             <button type="button" class="st-btn st-btn-ok" id="stDlZipPro">${esc(t.dlZipPro)}</button>
             <details class="st-dl-dd" id="stFreeMenu">
-              <summary class="st-btn">⬇ ${esc(t.dlFreeMenu || "Free download")} ▾</summary>
+              <summary class="st-btn">${esc(t.dlFreeMenu || "Free download")} ▾</summary>
               <div class="st-dl-menu">
                 ${this.lastSvgInfo ? `<button type="button" id="stDlPngFree">${esc(t.dlPngFree)}</button>` : ""}
                 ${this.lastSvgInfo ? `<button type="button" id="stDlSvgFree">${esc(t.dlSvgFree)}</button>` : ""}
@@ -1698,7 +1699,7 @@
             </details>
           </div>
           <div class="st-cite-mini">
-            <span>✓ ${esc(t.verifiedParity)}</span>
+            <span>${chkIco} ${esc(t.verifiedParity)}</span>
             <button type="button" class="st-ov-btn" id="stQuickCiteBtn">${esc(t.copyApa)}</button>
           </div>
         </div>`;
@@ -1792,7 +1793,7 @@
         if (global.BivecPaywall && typeof global.BivecPaywall.downloadProformaPdf === "function") {
           global.BivecPaywall.downloadProformaPdf({
             plan: "study_pass",
-            suiteName: `BIVEC Studio · Publication Kit (${this.moduleId.toUpperCase()})`,
+            suiteName: `BIVEC Studio · Publication Kit (${({ table1: "Tabla 1", bioplot: "BioPlot", roc: "ROC + DeLong", km: "Kaplan-Meier", bland_altman: "Bland-Altman", iramuteq: "IRaMuTeQ Web", ml: "ML & Redes" }[this.moduleId] || this.moduleId)})`,
             country: this.lang.toUpperCase()
           });
         }

@@ -159,7 +159,7 @@
     body.innerHTML =
       '<div class="bap-head">'
       + '<h3>' + (isPaidGate ? 'Unir un segundo test a este grupo' : 'Agregar otro test a esta evaluación (Gratis)') + '</h3>'
-      + '<button type="button" class="bap-x" aria-label="Cerrar" id="bapCloseBtn">×</button>'
+      + '<button type="button" class="bap-x" aria-label="Cerrar" id="bapCloseBtn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>'
       + '</div>'
       + '<p class="bap-sub">'
       + (isDone
@@ -238,7 +238,7 @@
           body.innerHTML =
             '<div class="bap-head">'
             + '<h3>' + esc(nextMeta.short) + ' agregado (Gratis)</h3>'
-            + '<button type="button" class="bap-x" aria-label="Cerrar" id="bapCloseBtn2">×</button>'
+            + '<button type="button" class="bap-x" aria-label="Cerrar" id="bapCloseBtn2"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>'
             + '</div>'
             + '<p class="bap-sub">Como la Parte 1 ya está respondida, aplica aquí o envía este enlace directo de la <strong>Parte 2 (' + esc(nextMeta.name) + ')</strong>. Ambos informes quedarán unidos bajo el mismo código.</p>'
             + '<div style="display:flex;flex-direction:column;gap:.5rem;">'
