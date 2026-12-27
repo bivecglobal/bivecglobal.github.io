@@ -318,29 +318,29 @@
         const L = {
           en: {
             badge: "BIVEC Studio · One-Time Pass",
-            title: "Anti-Reviewer #2 Publication Kit (.zip)",
+            title: "Publication Kit (.zip) — Journal-Ready",
             price: "$29 USD",
-            term: "one-time payment · no auto-renewal · 100% browser-local",
+            term: "one-time payment · no subscription · 100% local in browser",
             cta: "Unlock Publication Kit ($29 USD)",
             bullets: [
-              "Journal-ready 600 DPI Lossless TIFF (LZW, Safari-safe) + 600 DPI PNG (pHYs) + Boomerang re-editable SVG",
-              "Native editable Word (.docx) with Table 1 / results, figure legend, and localized Methods & Results paragraph",
-              "Dual reproducible scripts: clean R (.R) + Python (.py) matching your exact live UI parameters",
-              "Offline SHA-256 Local Processing Certificate (0 bytes uploaded · HIPAA/GDPR/IRB safe)"
+              "Journal-ready 600 DPI lossless TIFF + 600 DPI PNG + editable vector SVG",
+              "Editable Word (.docx) with Table 1 / results, figure legend, and ready-to-paste Methods paragraph",
+              "Matching reproducible R (.R) and Python (.py) scripts with your exact analysis settings",
+              "Offline SHA-256 verification certificate (0 bytes uploaded · HIPAA/GDPR/IRB safe)"
             ],
             switchLabel: "Publishing multiple papers or consulting? See BIVEC Pro ($149 USD/year)",
             switchTo: "pro_annual"
           },
           pt: {
             badge: "BIVEC Studio · Passe Único",
-            title: "Pacote Editorial Anti-Revisor #2 (.zip)",
+            title: "Pacote Editorial (.zip) — Pronto para Revista",
             price: "$29 USD",
             term: "pagamento único · sem assinatura · 100% local (LGPD/CEP)",
             cta: "Desbloquear Pacote Editorial ($29 USD)",
             bullets: [
-              "Figuras em TIFF 600 DPI sem perdas (LZW) + PNG 600 DPI (pHYs) + SVG Boomerang reeditável",
-              "Word (.docx) nativo editável com Tabela 1 / resultados, legenda e parágrafo de Métodos pronto para revista ou TCC",
-              "Scripts duplos reprodutíveis em R (.R) e Python (.py) com os parâmetros exatos da sua análise",
+              "Figuras prontas para revista em TIFF 600 DPI sem perdas + PNG 600 DPI + SVG vetorial editável",
+              "Word (.docx) editável com Tabela 1 / resultados, legenda e texto de Métodos pronto para tese ou artigo",
+              "Scripts reprodutíveis em R (.R) e Python (.py) com os parâmetros exatos da sua análise",
               "Certificado offline SHA-256 de processamento local (0 bytes enviados · apto CEP/CONEP e LGPD)"
             ],
             switchLabel: "Publica vários estudos ou orienta alunos? Ver BIVEC Pro ($149 USD/ano)",
@@ -348,14 +348,14 @@
           },
           fr: {
             badge: "BIVEC Studio · Pass Unique",
-            title: "Pack Publication Anti-Reviewer #2 (.zip)",
+            title: "Pack Publication (.zip) — Prêt pour Revue",
             price: "$29 USD (~27 €)",
             term: "paiement unique · sans abonnement · 100 % local (RGPD)",
             cta: "Débloquer le Pack Publication ($29 USD)",
             bullets: [
-              "Figures 600 DPI TIFF sans perte (LZW) + PNG 600 DPI (pHYs) + SVG Boomerang ré-éditable",
-              "Document Word (.docx) natif éditable : Tableau 1 / résultats, légende et paragraphe Méthodes & Résultats",
-              "Double script reproductible R (.R) + Python (.py) reproduisant exactement vos paramètres",
+              "Figures prêtes pour revue : TIFF 600 DPI sans perte + PNG 600 DPI + SVG vectoriel éditable",
+              "Document Word (.docx) éditable : Tableau 1 / résultats, légende et paragraphe Méthodes & Résultats",
+              "Scripts reproductibles R (.R) + Python (.py) correspondant exactement à vos paramètres",
               "Certificat hors-ligne SHA-256 de traitement local (0 octet envoyé · conforme RGPD / IRB)"
             ],
             switchLabel: "Plusieurs manuscrits ou équipe ? Voir BIVEC Pro ($149 USD/an)",
@@ -363,14 +363,14 @@
           },
           de: {
             badge: "BIVEC Studio · Einmalpass",
-            title: "Anti-Reviewer-#2-Publikationspaket (.zip)",
+            title: "Publikationspaket (.zip) — Druckfertig",
             price: "$29 USD (~27 €)",
             term: "einmalige Zahlung · kein Abo · 100 % lokal (DSGVO)",
             cta: "Publikationspaket freischalten ($29 USD)",
             bullets: [
-              "Publikationsreife 600-DPI-TIFF-Grafik (LZW, verlustfrei) + 600-DPI-PNG (pHYs) + Boomerang-SVG",
-              "Natives editierbares Word-Dokument (.docx) mit Tabelle 1, Abbildungslegende und Methodenteil",
-              "Reproduzierbarer Doppel-Code: R-Skript (.R) + Python-Skript (.py) exakt passend zu Ihren Einstellungen",
+              "Druckfertige 600-DPI-TIFF-Grafik (verlustfrei) + 600-DPI-PNG + editierbare Vektor-SVG",
+              "Editierbares Word-Dokument (.docx) mit Tabelle 1, Abbildungslegende und fertigem Methodenteil",
+              "Reproduzierbare R- (.R) und Python-Skripte (.py) exakt passend zu Ihren Einstellungen",
               "Offline-SHA-256-Prüfzertifikat für lokale Verarbeitung (0 Bytes hochgeladen · DSGVO-konform)"
             ],
             switchLabel: "Mehrere Studien oder Forschungsgruppe? BIVEC Pro ansehen ($149 USD/Jahr)",
@@ -378,15 +378,15 @@
           },
           es: {
             badge: "BIVEC Studio · Pago único",
-            title: "Paquete Editorial Anti-Revisor #2 (.zip)",
+            title: "Paquete Editorial (.zip) — Listo para Tesis o Revista",
             price: "$29 USD",
-            term: "pago único · sin suscripción · 100 % local (0 PII)",
+            term: "pago único · sin suscripción · 100 % privado en tu navegador",
             cta: "Desbloquear Paquete Editorial ($29 USD)",
             bullets: [
-              "Figuras listas para revista Q1: TIFF 600 DPI sin pérdida (LZW) + PNG 600 DPI (pHYs) + SVG Boomerang re-editable",
-              "Word (.docx) nativo editable con Tabla 1 / resultados, leyenda de figura y párrafo de Métodos citando BIVEC",
-              "Código dual reproducible en R (.R) y Python (.py) con los parámetros exactos de tu análisis",
-              "Certificado criptográfico SHA-256 de procesamiento 100 % local (0 bytes subidos · HIPAA/RGPD/CEISH)"
+              "Figuras de alta resolución listas para revista: TIFF 600 DPI sin pérdida + PNG 600 DPI + SVG editable",
+              "Word (.docx) editable con Tabla 1 / resultados, pie de figura y párrafo de Métodos listo para pegar",
+              "Código reproducible en R (.R) y Python (.py) con los parámetros exactos de tu análisis",
+              "Certificado local SHA-256 que demuestra procesamiento sin subir archivos (apto comité de ética)"
             ],
             switchLabel: "¿Publicas varios artículos o asesoras tesis? Ver BIVEC Pro ($149 USD/año)",
             switchTo: "pro_annual"
@@ -428,6 +428,88 @@
     }
 
     // pro_annual
+    if (c.trigger === "studio_manuscript_pass") {
+      const lang = (String(document.documentElement.lang || "es").slice(0, 2)).toLowerCase();
+      const PRO_L = {
+        en: {
+          badge: "BIVEC Pro · Annual Plan",
+          title: "BIVEC Pro (Unlimited Studies & Publication Kits)",
+          price: "$149 USD",
+          term: "/ year · 1 annual payment (pays for itself in 5 papers)",
+          cta: "Activate BIVEC Pro ($149 USD/year)",
+          bullets: [
+            "Unlimited 600 DPI TIFF + editable Word (.docx) + R/Python Publication Kits across all 6 Studio modules",
+            "Unlimited research projects and student theses throughout the year (100% browser-local, 0 bytes uploaded)",
+            "Custom lab or clinic branding on reports + separate workspaces per project or research group",
+            "Cancel anytime · official international invoice/receipt & 14-day refund guarantee"
+          ],
+          switchLabel: "Just 1 study or manuscript? See One-Time Pass ($29 USD)",
+          switchTo: "study_pass"
+        },
+        pt: {
+          badge: "BIVEC Pro · Plano Anual",
+          title: "BIVEC Pro (Estudos e Pacotes Ilimitados)",
+          price: "$149 USD",
+          term: "/ ano · 1 pagamento anual (se paga em 5 estudos)",
+          cta: "Ativar BIVEC Pro ($149 USD/ano)",
+          bullets: [
+            "Pacotes ilimitados com TIFF 600 DPI, Word (.docx) editável e scripts R/Python nos 6 módulos do Studio",
+            "Ideal para orientadores, grupos de pesquisa, mestrados e consultorias ao longo do ano inteiro",
+            "Sua marca/logotipo nos relatórios + espaços separados por projeto, linha de pesquisa ou cliente",
+            "Cancele quando quiser · recibo fiscal internacional e garantia de reembolso de 14 dias"
+          ],
+          switchLabel: "Apenas 1 estudo ou artigo pontual? Ver Passe Único ($29 USD)",
+          switchTo: "study_pass"
+        },
+        fr: {
+          badge: "BIVEC Pro · Abonnement Annuel",
+          title: "BIVEC Pro (Études & Packs Illimités)",
+          price: "$149 USD",
+          term: "/ an · 1 paiement annuel (rentabilisé dès 5 études)",
+          cta: "Activer BIVEC Pro ($149 USD/an)",
+          bullets: [
+            "Packs Publication illimités (TIFF 600 DPI, Word .docx éditable, scripts R/Python) sur les 6 modules Studio",
+            "Idéal pour équipes de recherche, directeurs de thèse et cliniques (100 % local, conforme RGPD)",
+            "Logo personnalisé sur vos rapports + espaces dédiés par projet ou laboratoire",
+            "Résiliation libre à tout moment · facture internationale et garantie satisfait ou remboursé 14 jours"
+          ],
+          switchLabel: "Un seul manuscrit ou étude ? Voir le Pass Unique ($29 USD)",
+          switchTo: "study_pass"
+        },
+        de: {
+          badge: "BIVEC Pro · Jahresplan",
+          title: "BIVEC Pro (Unbegrenzte Studien & Pakete)",
+          price: "$149 USD",
+          term: "/ Jahr · 1 Jahreszahlung (amortisiert sich ab 5 Studien)",
+          cta: "BIVEC Pro aktivieren ($149 USD/Jahr)",
+          bullets: [
+            "Unbegrenzte Publikationspakete (600-DPI-TIFF, Word .docx, R-/Python-Skripte) in allen Studio-Modulen",
+            "Ideal für Arbeitsgruppen, Doktorandenbetreuung und Kliniken (100 % lokal im Browser, DSGVO-konform)",
+            "Eigenes Institutslogo auf Berichten + getrennte Arbeitsbereiche pro Projekt oder Klinik",
+            "Jederzeit kündbar · offizielle internationale Rechnung & 14-Tage-Geld-zurück-Garantie"
+          ],
+          switchLabel: "Nur eine einzelne Studie? Einmalpass ansehen ($29 USD)",
+          switchTo: "study_pass"
+        },
+        es: {
+          badge: "BIVEC Pro · Plan anual",
+          title: "BIVEC Pro (todos tus estudios y paquetes)",
+          price: "$149 USD",
+          term: "/ año · 1 pago anual (se amortiza en 5 estudios)",
+          cta: "Activar BIVEC Pro ($149 USD/año)",
+          bullets: [
+            "Paquetes Editoriales ilimitados (TIFF 600 DPI, Word .docx editable, R + Python) en los 6 módulos de Studio",
+            "Grupos ilimitados (hasta 2.000 personas) y carpetas oficiales en 6 países para evaluaciones psicológicas",
+            "Tu propio logo en todos tus informes + espacios separados por investigación, colegio o cliente",
+            "Cancelas cuando quieras · comprobante fiscal internacional y garantía de reembolso de 14 días"
+          ],
+          switchLabel: "¿Solo 1 tesis o artículo puntual? Ver Pago Único ($29 USD)",
+          switchTo: "study_pass"
+        }
+      };
+      return PRO_L[lang] || PRO_L.es;
+    }
+
     let title = "BIVEC Pro (todos tus estudios)";
     let bullets = [
       "Grupos ilimitados (hasta 2.000 personas) + Carpetas Oficiales .zip en 6 países (MX NOM-035, EC MDT-58, CO Res. 2764, PE SUNAFIL, CL CEAL-SM y ES F-PSICO 4.1)",
@@ -570,32 +652,147 @@
       return;
     }
 
+    const _pwLang = (String(document.documentElement.lang || "es").slice(0, 2)).toLowerCase();
+    const PW_UI = {
+      es: {
+        close: "Cerrar", back: "← Volver", passTab: "Pase de Estudio", passSub: "$29 USD pago único",
+        proTab: "BIVEC Pro", proSub: "$149 USD / año", choosePlan: "Elegir plan",
+        lblGroup: "Grupo:", lblKit: "Paquete:", lblApply: "Se aplicará a:", lblSpace: "Espacio:",
+        proformaLink: "¿Tu universidad o tesorería pide cotización? Descargar Proforma PDF →",
+        trustPass: "Pago único en USD · Sin suscripción · Comprobante fiscal y garantía de reembolso de 14 días",
+        trustPro: "Suscripción anual en USD · Cancelas cuando quieras · Comprobante fiscal internacional y garantía de 14 días",
+        reqBadge: "Activación directa", reqTitle: "Activar:",
+        reqDesc: "Déjanos tu correo para enviarte el enlace directo de pago (tarjeta, PayPal o método local) y activar tu acceso desde <strong>lab@somosbivec.com</strong> en menos de 24 h hábiles.",
+        reqEmailLbl: "Tu correo electrónico", reqEmailPh: "nombre@institucion.com",
+        reqOrgLbl: "Nombre, universidad, clínica o empresa", reqOrgPh: "Ej. Universidad / Clínica Norte",
+        reqBtn: "Solicitar enlace de pago y activación", reqProforma: "Descargar Proforma PDF institucional ↓",
+        authBadge: "Último paso (10 s)", authNew: "Soy nuevo", authNewSub: "Crear cuenta gratis",
+        authHas: "Ya tengo cuenta", authHasSub: "Iniciar sesión",
+        authRegPass: "Crea tu cuenta para guardar tu Pase de Estudio", authRegPro: "Crea tu cuenta para activar BIVEC Pro",
+        authLogPass: "Inicia sesión para guardar tu Pase de Estudio", authLogPro: "Inicia sesión para activar BIVEC Pro",
+        authDescPass: "Tu Pase de Estudio ($29 USD pago único, sin suscripción) queda vinculado a tu cuenta para descargar tus archivos desde cualquier dispositivo.",
+        authDescPro: "BIVEC Pro ($149 USD/año) se guarda en tu cuenta para usarlo en todos tus estudios y dispositivos.",
+        authNameLbl: "Tu nombre o institución", authNamePh: "Ej. Ana Torres / Universidad",
+        authPwLbl: "Contraseña (mín. 8 caracteres)", authRegBtn: "Crear cuenta y continuar al pago →",
+        authLogBtn: "Entrar y continuar al pago →", authForgot: "¿Olvidaste tu contraseña?"
+      },
+      pt: {
+        close: "Fechar", back: "← Voltar", passTab: "Passe Único", passSub: "$29 USD pagamento único",
+        proTab: "BIVEC Pro", proSub: "$149 USD / ano", choosePlan: "Escolher plano",
+        lblGroup: "Grupo:", lblKit: "Pacote:", lblApply: "Aplicado a:", lblSpace: "Espaço:",
+        proformaLink: "Sua universidade ou instituição exige orçamento? Baixar Proforma PDF →",
+        trustPass: "Pagamento único em USD · Sem assinatura · Recibo fiscal internacional e garantia de reembolso de 14 dias",
+        trustPro: "Assinatura anual em USD · Cancele quando quiser · Recibo fiscal internacional e garantia de 14 dias",
+        reqBadge: "Ativação direta", reqTitle: "Ativar:",
+        reqDesc: "Deixe seu e-mail para receber o link direto de pagamento (cartão ou PayPal) e ativar seu acesso via <strong>lab@somosbivec.com</strong> em até 24 h úteis.",
+        reqEmailLbl: "Seu e-mail", reqEmailPh: "nome@instituicao.edu.br",
+        reqOrgLbl: "Nome, universidade ou instituição", reqOrgPh: "Ex. USP / Hospital Universitário",
+        reqBtn: "Solicitar link de pagamento e ativação", reqProforma: "Baixar Proforma PDF institucional ↓",
+        authBadge: "Último passo (10 s)", authNew: "Sou novo", authNewSub: "Criar conta grátis",
+        authHas: "Já tenho conta", authHasSub: "Entrar",
+        authRegPass: "Crie sua conta para salvar seu Passe Único", authRegPro: "Crie sua conta para ativar o BIVEC Pro",
+        authLogPass: "Entre para salvar seu Passe Único", authLogPro: "Entre para ativar o BIVEC Pro",
+        authDescPass: "Seu Passe Único ($29 USD, sem assinatura) fica vinculado à sua conta para baixar seus pacotes em qualquer dispositivo.",
+        authDescPro: "O BIVEC Pro ($149 USD/ano) fica salvo na sua conta para todos os seus estudos e dispositivos.",
+        authNameLbl: "Seu nome ou instituição", authNamePh: "Ex. Ana Silva / Universidade",
+        authPwLbl: "Senha (mín. 8 caracteres)", authRegBtn: "Criar conta e ir para o pagamento →",
+        authLogBtn: "Entrar e ir para o pagamento →", authForgot: "Esqueceu sua senha?"
+      },
+      en: {
+        close: "Close", back: "← Back", passTab: "One-Time Pass", passSub: "$29 USD one-time",
+        proTab: "BIVEC Pro", proSub: "$149 USD / year", choosePlan: "Choose plan",
+        lblGroup: "Group:", lblKit: "Bundle:", lblApply: "Applies to:", lblSpace: "Workspace:",
+        proformaLink: "Need a formal quote for grant or department reimbursement? Download Proforma PDF →",
+        trustPass: "One-time USD payment · No subscription · Official invoice/receipt & 14-day refund guarantee",
+        trustPro: "Annual USD plan · Cancel anytime · Official international invoice & 14-day refund guarantee",
+        reqBadge: "Direct activation", reqTitle: "Activate:",
+        reqDesc: "Enter your email to receive a direct payment link (card or PayPal) and instant access from <strong>lab@somosbivec.com</strong> within 24 business hours.",
+        reqEmailLbl: "Your email address", reqEmailPh: "name@university.edu",
+        reqOrgLbl: "Name, university, lab, or clinic", reqOrgPh: "e.g., State University Research Lab",
+        reqBtn: "Request payment link & activation", reqProforma: "Download institutional Proforma PDF ↓",
+        authBadge: "Final step (10 s)", authNew: "New here", authNewSub: "Create free account",
+        authHas: "Have an account", authHasSub: "Sign in",
+        authRegPass: "Create your account to save your One-Time Pass", authRegPro: "Create your account to activate BIVEC Pro",
+        authLogPass: "Sign in to save your One-Time Pass", authLogPro: "Sign in to activate BIVEC Pro",
+        authDescPass: "Your One-Time Pass ($29 USD, no subscription) is linked to your account so you can re-download your publication kit from any device.",
+        authDescPro: "BIVEC Pro ($149 USD/year) unlocks unlimited studies and publication kits across all your devices.",
+        authNameLbl: "Your name or institution", authNamePh: "e.g., Dr. Alex Rivera / University Lab",
+        authPwLbl: "Password (min. 8 characters)", authRegBtn: "Create account & continue to payment →",
+        authLogBtn: "Sign in & continue to payment →", authForgot: "Forgot your password?"
+      },
+      fr: {
+        close: "Fermer", back: "← Retour", passTab: "Pass Unique", passSub: "29 $ USD unique",
+        proTab: "BIVEC Pro", proSub: "149 $ USD / an", choosePlan: "Choisir une formule",
+        lblGroup: "Groupe :", lblKit: "Pack :", lblApply: "Appliqué à :", lblSpace: "Espace :",
+        proformaLink: "Besoin d'un devis pour votre université ou laboratoire ? Télécharger la Proforma PDF →",
+        trustPass: "Paiement unique en USD · Sans abonnement · Facture fiscale officielle et garantie 14 jours",
+        trustPro: "Abonnement annuel en USD · Résiliable à tout moment · Facture internationale et garantie 14 jours",
+        reqBadge: "Activation directe", reqTitle: "Activer :",
+        reqDesc: "Indiquez votre e-mail pour recevoir un lien de paiement direct (carte ou PayPal) et activer votre accès via <strong>lab@somosbivec.com</strong> sous 24 h ouvrées.",
+        reqEmailLbl: "Votre adresse e-mail", reqEmailPh: "nom@universite.fr",
+        reqOrgLbl: "Nom, université, hôpital ou laboratoire", reqOrgPh: "Ex. Université / CHU",
+        reqBtn: "Demander le lien de paiement et l'activation", reqProforma: "Télécharger un devis Proforma PDF ↓",
+        authBadge: "Dernière étape (10 s)", authNew: "Nouveau compte", authNewSub: "Inscription gratuite",
+        authHas: "Déjà un compte", authHasSub: "Se connecter",
+        authRegPass: "Créez votre compte pour sauvegarder votre Pass Unique", authRegPro: "Créez votre compte pour activer BIVEC Pro",
+        authLogPass: "Connectez-vous pour sauvegarder votre Pass Unique", authLogPro: "Connectez-vous pour activer BIVEC Pro",
+        authDescPass: "Votre Pass Unique (29 $ USD, sans abonnement) reste associé à votre compte sur tous vos appareils.",
+        authDescPro: "BIVEC Pro (149 $ USD/an) reste actif pour tous vos manuscrits et appareils.",
+        authNameLbl: "Votre nom ou institution", authNamePh: "Ex. Dr Claire Martin / CNRS",
+        authPwLbl: "Mot de passe (8 caractères min.)", authRegBtn: "Créer le compte et passer au paiement →",
+        authLogBtn: "Se connecter et passer au paiement →", authForgot: "Mot de passe oublié ?"
+      },
+      de: {
+        close: "Schließen", back: "← Zurück", passTab: "Einmalpass", passSub: "29 $ USD einmalig",
+        proTab: "BIVEC Pro", proSub: "149 $ USD / Jahr", choosePlan: "Tarif wählen",
+        lblGroup: "Gruppe:", lblKit: "Paket:", lblApply: "Gilt für:", lblSpace: "Bereich:",
+        proformaLink: "Benötigen Sie ein Angebot für Lehrstuhl oder Verwaltung? Proforma-PDF laden →",
+        trustPass: "Einmalzahlung in USD · Kein Abo · Internationale Rechnung (USt-fähig) & 14 Tage Geld-zurück-Garantie",
+        trustPro: "Jahreslizenz in USD · Jederzeit kündbar · Internationale Rechnung & 14 Tage Garantie",
+        reqBadge: "Direktaktivierung", reqTitle: "Freischalten:",
+        reqDesc: "Hinterlassen Sie Ihre E-Mail für den direkten Zahlungslink (Karte oder PayPal) und Aktivierung über <strong>lab@somosbivec.com</strong> innerhalb von 24 Std.",
+        reqEmailLbl: "Ihre E-Mail-Adresse", reqEmailPh: "name@uni.de",
+        reqOrgLbl: "Name, Universität, Klinik oder Institut", reqOrgPh: "z. B. Universitätsklinikum",
+        reqBtn: "Zahlungslink & Freischaltung anfordern", reqProforma: "Institutionelle Proforma-PDF laden ↓",
+        authBadge: "Letzter Schritt (10 Sek.)", authNew: "Neu hier", authNewSub: "Kostenloses Konto",
+        authHas: "Bestehendes Konto", authHasSub: "Anmelden",
+        authRegPass: "Konto erstellen, um Ihren Einmalpass zu speichern", authRegPro: "Konto erstellen, um BIVEC Pro zu aktivieren",
+        authLogPass: "Anmelden, um Ihren Einmalpass zu speichern", authLogPro: "Anmelden, um BIVEC Pro zu aktivieren",
+        authDescPass: "Ihr Einmalpass (29 $ USD, kein Abo) wird sicher in Ihrem Konto gespeichert und ist auf allen Geräten abrufbar.",
+        authDescPro: "BIVEC Pro (149 $ USD/Jahr) schaltet alle Publikationspakete auf all Ihren Geräten frei.",
+        authNameLbl: "Ihr Name oder Institut", authNamePh: "z. B. Dr. Anna Weber / Uni",
+        authPwLbl: "Passwort (mind. 8 Zeichen)", authRegBtn: "Konto erstellen & weiter zur Zahlung →",
+        authLogBtn: "Anmelden & weiter zur Zahlung →", authForgot: "Passwort vergessen?"
+      }
+    };
+    const pwT = PW_UI[_pwLang] || PW_UI.es;
+
     if (_ctx.view === "request_form") {
       const targetTxt = _ctx.activePlan === "study_pass"
-        ? (_ctx.studyCode ? `Este grupo ($29 USD · hasta 500 personas)` : `Pase de Estudio ($29 USD pago único · sin suscripción)`)
-        : `BIVEC Pro anual ($149 USD/año · grupos y carpetas ilimitados)`;
+        ? `${pwT.passTab} (${pwT.passSub})`
+        : `${pwT.proTab} (${pwT.proSub})`;
       card.innerHTML = `
         <div class="bpw-top">
-          <span class="bpw-badge">${SVG_LOCK} Activación directa</span>
-          <button type="button" class="bpw-x" onclick="BivecPaywall.close()" aria-label="Cerrar">&times;</button>
+          <span class="bpw-badge">${SVG_LOCK} ${esc(pwT.reqBadge)}</span>
+          <button type="button" class="bpw-x" onclick="BivecPaywall.close()" aria-label="${esc(pwT.close)}">&times;</button>
         </div>
-        <h3 id="bpwTitle" class="bpw-h">Activar: ${esc(targetTxt)}</h3>
+        <h3 id="bpwTitle" class="bpw-h">${esc(pwT.reqTitle)} ${esc(targetTxt)}</h3>
         <p style="font-size:.82rem;color:#475569;margin:0 0 .8rem;line-height:1.45;">
-          Déjanos tu correo para enviarte el enlace directo de pago (tarjeta, PayPal o método local) y activar tu acceso desde <strong>lab@somosbivec.com</strong> en menos de 24 h hábiles.
+          ${pwT.reqDesc}
         </p>
         ${_ctx.error ? `<div class="bpw-err">${esc(_ctx.error)}</div>` : ""}
         <form onsubmit="event.preventDefault();BivecPaywall._submitManualRequest()">
           <div class="bpw-field">
-            <label for="bpwReqEmail">Tu correo electrónico</label>
-            <input id="bpwReqEmail" type="email" autocomplete="email" placeholder="nombre@institucion.com" value="${esc(_ctx.reqEmail || _ctx.userEmail || "")}">
+            <label for="bpwReqEmail">${esc(pwT.reqEmailLbl)}</label>
+            <input id="bpwReqEmail" type="email" autocomplete="email" placeholder="${esc(pwT.reqEmailPh)}" value="${esc(_ctx.reqEmail || _ctx.userEmail || "")}">
           </div>
           <div class="bpw-field">
-            <label for="bpwReqOrg">Nombre, clínica, colegio o empresa</label>
-            <input id="bpwReqOrg" type="text" autocomplete="organization" placeholder="Ej. Clínica Norte / Empresa S.A." value="${esc(_ctx.reqOrg || _ctx.workspaceName || _ctx.studyTitle || "")}">
+            <label for="bpwReqOrg">${esc(pwT.reqOrgLbl)}</label>
+            <input id="bpwReqOrg" type="text" autocomplete="organization" placeholder="${esc(pwT.reqOrgPh)}" value="${esc(_ctx.reqOrg || _ctx.workspaceName || _ctx.studyTitle || "")}">
           </div>
-          <button type="submit" class="bpw-btn bpw-btn-primary" id="bpwReqBtn">Solicitar enlace de pago y activación</button>
-          <button type="button" class="bpw-btn bpw-btn-ghost" onclick="BivecPaywall._openProformaForm()">Descargar Proforma PDF con RUC/RFC/RUT ↓</button>
-          <button type="button" class="bpw-btn bpw-btn-ghost" onclick="BivecPaywall._backToOffer()">← Volver</button>
+          <button type="submit" class="bpw-btn bpw-btn-primary" id="bpwReqBtn">${esc(pwT.reqBtn)}</button>
+          <button type="button" class="bpw-btn bpw-btn-ghost" onclick="BivecPaywall._openProformaForm()">${esc(pwT.reqProforma)}</button>
+          <button type="button" class="bpw-btn bpw-btn-ghost" onclick="BivecPaywall._backToOffer()">${esc(pwT.back)}</button>
         </form>
       `;
       return;
@@ -606,43 +803,41 @@
       const mode = _ctx.authMode === "login" ? "login" : "register";
       card.innerHTML = `
         <div class="bpw-top">
-          <span class="bpw-badge">${SVG_LOCK} Último paso (10 s)</span>
-          <button type="button" class="bpw-x" onclick="BivecPaywall.close()" aria-label="Cerrar">&times;</button>
+          <span class="bpw-badge">${SVG_LOCK} ${esc(pwT.authBadge)}</span>
+          <button type="button" class="bpw-x" onclick="BivecPaywall.close()" aria-label="${esc(pwT.close)}">&times;</button>
         </div>
-        <div class="bpw-tabs" role="tablist" aria-label="Tipo de acceso">
+        <div class="bpw-tabs" role="tablist" aria-label="${esc(pwT.choosePlan)}">
           <button type="button" role="tab" aria-selected="${mode === "register" ? "true" : "false"}" class="bpw-tab ${mode === "register" ? "active" : ""}" onclick="BivecPaywall._setAuthMode('register')">
-            <span>Soy nuevo</span><small>Crear cuenta gratis</small>
+            <span>${esc(pwT.authNew)}</span><small>${esc(pwT.authNewSub)}</small>
           </button>
           <button type="button" role="tab" aria-selected="${mode === "login" ? "true" : "false"}" class="bpw-tab ${mode === "login" ? "active" : ""}" onclick="BivecPaywall._setAuthMode('login')">
-            <span>Ya tengo cuenta</span><small>Iniciar sesión</small>
+            <span>${esc(pwT.authHas)}</span><small>${esc(pwT.authHasSub)}</small>
           </button>
         </div>
-        <h3 id="bpwTitle" class="bpw-h">${mode === "register"
-          ? (isPassAuth ? "Crea tu cuenta para guardar tu Pase de Estudio" : "Crea tu cuenta para activar BIVEC Pro")
-          : (isPassAuth ? "Inicia sesión para guardar tu Pase de Estudio" : "Inicia sesión para activar BIVEC Pro")}</h3>
+        <h3 id="bpwTitle" class="bpw-h">${esc(mode === "register"
+          ? (isPassAuth ? pwT.authRegPass : pwT.authRegPro)
+          : (isPassAuth ? pwT.authLogPass : pwT.authLogPro))}</h3>
         <p style="font-size:.82rem;color:#475569;margin:0 0 .75rem;line-height:1.45;">
-          ${isPassAuth
-            ? "Tu Pase de Estudio ($29 USD pago único, sin suscripción) queda vinculado a tu cuenta para descargar tus carpetas desde cualquier dispositivo."
-            : "BIVEC Pro ($149 USD/año) se guarda en tu cuenta para que funcione en todos tus estudios, carpetas PRL y dispositivos."}
+          ${esc(isPassAuth ? pwT.authDescPass : pwT.authDescPro)}
         </p>
         ${_ctx.error ? `<div class="bpw-err">${esc(_ctx.error)}</div>` : ""}
         <form onsubmit="event.preventDefault();BivecPaywall._submitGuestAuth()">
           ${mode === "register" ? `
           <div class="bpw-field">
-            <label for="bpwAuthName">Tu nombre o institución</label>
-            <input id="bpwAuthName" type="text" maxlength="80" autocomplete="name" placeholder="Ej. Ana Torres / Consultora SST" value="${esc(_ctx.authName || "")}">
+            <label for="bpwAuthName">${esc(pwT.authNameLbl)}</label>
+            <input id="bpwAuthName" type="text" maxlength="80" autocomplete="name" placeholder="${esc(pwT.authNamePh)}" value="${esc(_ctx.authName || "")}">
           </div>` : ""}
           <div class="bpw-field">
-            <label for="bpwAuthEmail">Correo electrónico</label>
-            <input id="bpwAuthEmail" type="email" autocomplete="email" placeholder="tu@correo.com" value="${esc(_ctx.authEmail || "")}">
+            <label for="bpwAuthEmail">${esc(pwT.reqEmailLbl)}</label>
+            <input id="bpwAuthEmail" type="email" autocomplete="email" placeholder="${esc(pwT.reqEmailPh)}" value="${esc(_ctx.authEmail || "")}">
           </div>
           <div class="bpw-field">
-            <label for="bpwAuthPw">Contraseña (mín. 8 caracteres)</label>
+            <label for="bpwAuthPw">${esc(pwT.authPwLbl)}</label>
             <input id="bpwAuthPw" type="password" autocomplete="${mode === "register" ? "new-password" : "current-password"}" placeholder="••••••••">
           </div>
-          <button type="submit" class="bpw-btn bpw-btn-primary" id="bpwAuthBtn">${mode === "register" ? "Crear cuenta y continuar al pago →" : "Entrar y continuar al pago →"}</button>
-          ${mode === "login" ? `<div class="bpw-switch"><a class="bpw-link" href="/app/#forgot" target="_blank" rel="noopener noreferrer">¿Olvidaste tu contraseña?</a></div>` : ""}
-          <button type="button" class="bpw-btn bpw-btn-ghost" onclick="BivecPaywall._backToOffer()">← Volver</button>
+          <button type="submit" class="bpw-btn bpw-btn-primary" id="bpwAuthBtn">${esc(mode === "register" ? pwT.authRegBtn : pwT.authLogBtn)}</button>
+          ${mode === "login" ? `<div class="bpw-switch"><a class="bpw-link" href="/app/#forgot" target="_blank" rel="noopener noreferrer">${esc(pwT.authForgot)}</a></div>` : ""}
+          <button type="button" class="bpw-btn bpw-btn-ghost" onclick="BivecPaywall._backToOffer()">${esc(pwT.back)}</button>
         </form>
       `;
       return;
@@ -652,26 +847,26 @@
     const spec = planSpec(_ctx.activePlan);
     const hasStudyTarget = _ctx.activePlan === "study_pass" && _ctx.studyCode;
     const isLocalPrl = /^(peru_sunafil_b2b|colombia_pve_b2b|chile_cealsm_b2b|espana_fpsico_b2b|studio_manuscript_pass)$/.test(_ctx.trigger || "");
-    const targetLabel = hasStudyTarget ? "Grupo:" : (isLocalPrl ? "Carpeta:" : (_ctx.activePlan === "study_pass" ? "Se aplicará a:" : "Espacio:"));
+    const targetLabel = hasStudyTarget ? pwT.lblGroup : (isLocalPrl ? pwT.lblKit : (_ctx.activePlan === "study_pass" ? pwT.lblApply : pwT.lblSpace));
     const targetValue = hasStudyTarget
       ? (_ctx.studyTitle || _ctx.studyCode)
       : (isLocalPrl
           ? (_ctx.studyTitle || spec.title)
           : (_ctx.activePlan === "study_pass"
-              ? `Tu próximo grupo en ${_ctx.workspaceName || "Mi espacio"}`
-              : (_ctx.workspaceName || "Mi espacio")));
+              ? (_ctx.workspaceName || "BIVEC")
+              : (_ctx.workspaceName || "BIVEC")));
 
     const sampleBtnHtml = (_ctx.trigger === "study_zip" && _ctx.activePlan === "study_pass" && typeof _ctx.onSampleZip === "function" && Number(_ctx.totalN || 0) > 5)
       ? `<button type="button" class="bpw-btn bpw-btn-ghost" onclick="BivecPaywall._runSampleZip()">Probar muestra de 5 PDFs gratis</button>`
       : "";
 
     const planTabsHtml = _ctx.lockPlan ? "" : `
-      <div class="bpw-tabs" role="tablist" aria-label="Elegir plan">
+      <div class="bpw-tabs" role="tablist" aria-label="${esc(pwT.choosePlan)}">
         <button type="button" role="tab" aria-selected="${_ctx.activePlan === "study_pass" ? "true" : "false"}" class="bpw-tab ${_ctx.activePlan === "study_pass" ? "active" : ""}" onclick="BivecPaywall._switchPlan('study_pass')">
-          <span>Pase de Estudio</span><small>$29 USD pago único</small>
+          <span>${esc(pwT.passTab)}</span><small>${esc(pwT.passSub)}</small>
         </button>
         <button type="button" role="tab" aria-selected="${_ctx.activePlan === "pro_annual" ? "true" : "false"}" class="bpw-tab ${_ctx.activePlan === "pro_annual" ? "active" : ""}" onclick="BivecPaywall._switchPlan('pro_annual')">
-          <span>BIVEC Pro</span><small>$149 USD / año</small>
+          <span>${esc(pwT.proTab)}</span><small>${esc(pwT.proSub)}</small>
         </button>
       </div>`;
 
@@ -679,14 +874,12 @@
       ? `<div class="bpw-switch"><button type="button" class="bpw-link" onclick="BivecPaywall._switchPlan('${esc(spec.switchTo)}')">${esc(spec.switchLabel)}</button></div>`
       : "";
 
-    const trustLine = _ctx.activePlan === "study_pass"
-      ? "Pago único en USD · Sin suscripción · Comprobante fiscal con RUC/RFC/RUT/NIF-IVA y garantía de reembolso de 14 días"
-      : "Suscripción anual en USD · Cancelas cuando quieras · Comprobante fiscal internacional y garantía de reembolso de 14 días";
+    const trustLine = _ctx.activePlan === "study_pass" ? pwT.trustPass : pwT.trustPro;
 
     card.innerHTML = `
       <div class="bpw-top">
         <span class="bpw-badge">${SVG_LOCK} ${esc(spec.badge)}</span>
-        <button type="button" class="bpw-x" onclick="BivecPaywall.close()" aria-label="Cerrar">&times;</button>
+        <button type="button" class="bpw-x" onclick="BivecPaywall.close()" aria-label="${esc(pwT.close)}">&times;</button>
       </div>
       ${planTabsHtml}
       <h3 id="bpwTitle" class="bpw-h">${esc(spec.title)}</h3>
@@ -701,7 +894,7 @@
       </ul>
       <button type="button" class="bpw-btn bpw-btn-primary" id="bpwPayBtn" onclick="BivecPaywall._startCheckout()">${esc(spec.cta)}</button>
       ${sampleBtnHtml}
-      <div class="bpw-switch"><button type="button" class="bpw-link" onclick="BivecPaywall._openProformaForm()">¿Tu empresa o tesorería pide cotización? Descargar Proforma PDF →</button></div>
+      <div class="bpw-switch"><button type="button" class="bpw-link" onclick="BivecPaywall._openProformaForm()">${esc(pwT.proformaLink)}</button></div>
       ${switchFootHtml}
       <div class="bpw-trust">${esc(trustLine)}</div>
     `;

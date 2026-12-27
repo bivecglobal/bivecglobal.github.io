@@ -66,7 +66,7 @@
       "applicationSubCategory": "Biostatistics & Scientific Publication Software",
       "operatingSystem": "Any (Web Browser, Client-Side)",
       "browserRequirements": "Modern browser with JavaScript; 100% client-side execution with 0 bytes uploaded.",
-      "softwareVersion": "21.0",
+      "softwareVersion": "23.0",
       "inLanguage": "es",
       "availableLanguage": [
         "es",
@@ -146,17 +146,17 @@
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}body{margin:0;background:#FFFFFF;color:#0F172A;}</style>
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261226v206" />
-  <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v223" />
-  <script src="/shared/bivec-chrome.js?v=20261227v223" defer></script>
-  <script src="/shared/bivec-docx-apa7.js?v=20261227v223" defer></script>
-  <script src="/shared/bivec-paywall.js?v=20261227v223" defer></script>
-  <script src="/shared/studio/bivec-studio-io.js?v=20261227v223" defer></script>
-  <script src="/shared/studio/bivec-studio-stats.js?v=20261227v223" defer></script>
-  <script src="/shared/studio/bivec-studio-charts.js?v=20261227v223" defer></script>
-  <script src="/shared/studio/bivec-studio-codegen.js?v=20261227v223" defer></script>
-  <script src="/shared/studio/bivec-studio-export.js?v=20261227v223" defer></script>
-  <script src="/shared/studio/bivec-studio-i18n.js?v=20261227v223" defer></script>
-  <script src="/shared/studio/bivec-studio-ui.js?v=20261227v223" defer></script>
+  <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v230" />
+  <script src="/shared/bivec-chrome.js?v=20261227v230" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261227v230" defer></script>
+  <script src="/shared/bivec-paywall.js?v=20261227v230" defer></script>
+  <script src="/shared/studio/bivec-studio-io.js?v=20261227v230" defer></script>
+  <script src="/shared/studio/bivec-studio-stats.js?v=20261227v230" defer></script>
+  <script src="/shared/studio/bivec-studio-charts.js?v=20261227v230" defer></script>
+  <script src="/shared/studio/bivec-studio-codegen.js?v=20261227v230" defer></script>
+  <script src="/shared/studio/bivec-studio-export.js?v=20261227v230" defer></script>
+  <script src="/shared/studio/bivec-studio-i18n.js?v=20261227v230" defer></script>
+  <script src="/shared/studio/bivec-studio-ui.js?v=20261227v230" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body data-bvc-tool="1">
@@ -222,6 +222,38 @@
 
   <section id="bivecStudioRoot" data-module="table1" data-lang="es" aria-label="Generador de Tabla 1 Clínica Online (CONSORT · SMD · Word APA 7)">
     <div class="bvc-st-panel"><p style="margin:0;font-size:.88rem;color:#475569;">Cargando motor estadístico local (0 bytes subidos)...</p></div>
+  </section>
+
+  <section class="st-guide" aria-labelledby="stGuideTitle">
+    <h2 id="stGuideTitle">Cómo construir una Tabla 1 clínica o descriptiva lista para tesis y revistas (CONSORT, SMD y APA 7)</h2>
+    <p>La <strong>Tabla 1</strong> es la primera tabla que revisa cualquier tutor de tesis o revisor de revista clínica (NEJM, The Lancet, JAMA, BMJ o normas APA 7): resume quiénes son tus participantes (edad, sexo, semestre, antecedentes, puntajes basales) comparados entre dos o más grupos. Armarla a mano copiando medias, medianas y valores <em>p</em> desde SPSS o Excel toma horas y suele introducir errores de redondeo o pruebas estadísticas mal elegidas. <strong>BIVEC Studio</strong> automatiza todo el flujo en segundos, directamente en tu navegador y sin subir datos clínicos.</p>
+
+    <h3>1. Estructura ideal de tu archivo Excel, CSV o SPSS (<code>.sav</code>)</h3>
+    <p>Cada fila debe representar a una persona (participante o paciente) y cada columna una variable. Si trabajas con SPSS (<code>.sav</code> / <code>.zsav</code>), BIVEC lee tus etiquetas de valor en español y excluye automáticamente códigos perdidos declarados (como <code>99</code> o <code>999</code>). Si subes un Excel directo de Google Forms, el sistema ignora automáticamente <em>Marca temporal</em> y correos electrónicos.</p>
+    <pre>Grupo,Edad,Sexo,IMC,Puntaje_Ansiedad
+Intervencion,34,Mujer,23.8,11
+Control,41,Hombre,27.4,16
+Intervencion,29,Mujer,22.1,9</pre>
+
+    <h3>2. ¿Cuándo reportar Media ± DE y cuándo Mediana [RIC]?</h3>
+    <p>Uno de los rechazos más frecuentes de revisores («Revisor #2») es reportar promedios y desviaciones estándar en variables muy asimétricas (como días de hospitalización, ingresos o puntajes clínicos sesgados). Para evitarlo, BIVEC ejecuta automáticamente la prueba de normalidad <strong>Shapiro-Wilk (algoritmo AS R94)</strong> en cada variable numérica:</p>
+    <ul>
+      <li><strong>Distribución compatible con normalidad (<em>p</em> &ge; 0,05):</strong> muestra <strong>Media ± DE</strong> y aplica prueba <em>t</em> de Welch (2 grupos) o ANOVA de una vía (3+ grupos).</li>
+      <li><strong>Distribución asimétrica (<em>p</em> &lt; 0,05):</strong> cambia automáticamente a <strong>Mediana [RIC]</strong> y aplica U de Mann-Whitney (2 grupos) o Kruskal-Wallis (3+ grupos).</li>
+      <li><strong>Variables categóricas (Sexo, Nivel educativo, Diagnóstico):</strong> muestra <strong>n (%)</strong> y aplica Chi-cuadrado de Pearson o prueba exacta de Fisher cuando hay celdas con frecuencias esperadas bajas (&lt; 5).</li>
+      <li><strong>Control manual fila por fila:</strong> si por criterio clínico prefieres mostrar Edad como Media ± DE aunque tenga ligera asimetría, puedes cambiar cada fila con un clic.</li>
+    </ul>
+
+    <h3>3. Modo CONSORT: por qué usar SMD en vez de valores <em>p</em> en ensayos clínicos</h3>
+    <p>En ensayos clínicos aleatorizados (ECA), la guía <strong>CONSORT</strong> desaconseja presentar valores <em>p</em> basales porque cualquier diferencia inicial ocurre por azar tras la aleatorización. En su lugar, pide reportar la <strong>Diferencia Media Estandarizada (SMD)</strong> de Yang &amp; Dalton (2012):</p>
+    <ul>
+      <li><code>SMD &lt; 0,10</code>: los grupos están bien balanceados al inicio del estudio.</li>
+      <li><code>SMD entre 0,10 y 0,20</code>: ligero desbalance; conviene mencionarlo en la discusión.</li>
+      <li><code>SMD &ge; 0,20</code>: desbalance basal relevante; suele requerir ajuste multivariable.</li>
+    </ul>
+
+    <h3>4. Siguiente paso con el mismo archivo</h3>
+    <p>Una vez revisada tu Tabla 1 y exportada a Word (<code>.docx</code>) o CSV, puedes pasar sin volver a cargar tu archivo a <a href="/herramientas/bioplot-graficas-cientificas/">BioPlot 600 DPI</a> para graficar tus variables continuas, a <a href="/herramientas/curva-roc-delong/">Curva ROC</a> si evalúas puntos de corte diagnósticos, o a <a href="/herramientas/iramuteq-web-reinert/">IRaMuTeQ Web</a> si tu formulario incluía preguntas abiertas. ¿Tu encuesta trae ítems Likert en texto? Límpiala primero en <a href="/herramientas/limpiar-encuestas-excel/">Limpiar Encuestas Excel</a>.</p>
   </section>
 
   <section class="st-faq" aria-labelledby="stFaqTitle">

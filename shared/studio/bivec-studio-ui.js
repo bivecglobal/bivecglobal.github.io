@@ -116,8 +116,10 @@
         bland_altman: "bland_altman_pefr",
         iramuteq: "nursing_corpus"
       };
-      const targetId = defaultMap[this.moduleId] || (this.registry[0] && this.registry[0].id);
-      if (targetId) await this.loadRegistryDataset(targetId);
+      this.defaultDatasetId = defaultMap[this.moduleId] || (this.registry[0] && this.registry[0].id);
+      if (!this.restoreUserFileFromSession()) {
+        if (this.defaultDatasetId) await this.loadRegistryDataset(this.defaultDatasetId);
+      }
 
       window.addEventListener("bivec:entitlement-unlocked", () => {
         try {
@@ -127,6 +129,81 @@
           }
         } catch {}
       });
+    }
+
+    saveUserFileToSession() {
+      try {
+        if (typeof sessionStorage === "undefined") return;
+        let payload = null;
+        if (this.state.corpusText) {
+          payload = { corpusText: this.state.corpusText, fileName: (this.state.dataset && this.state.dataset.meta && this.state.dataset.meta.fileName) || "corpus.txt" };
+        } else if (this.state.dataset && this.state.dataset.columns && this.state.dataset.rows) {
+          const cols = this.state.dataset.columns;
+          const grid = this.state.dataset.rows.map(r => cols.map(c => (r[c] == null ? "" : r[c])));
+          payload = {
+            columns: cols,
+            grid,
+            meta: {
+              source: this.state.dataset.meta.source,
+              fileName: this.state.dataset.meta.fileName,
+              variableLabels: this.state.dataset.meta.variableLabels,
+              measures: this.state.dataset.meta.measures,
+              userMissingExcluded: this.state.dataset.meta.userMissingExcluded,
+              missingImpact: this.state.dataset.meta.missingImpact
+            }
+          };
+        }
+        if (!payload) return;
+        const raw = JSON.stringify(payload);
+        if (raw.length <= 4200000) sessionStorage.setItem("bivec:studio_user_file", raw);
+      } catch {}
+    }
+
+    clearUserFileSession() {
+      try { if (typeof sessionStorage !== "undefined") sessionStorage.removeItem("bivec:studio_user_file"); } catch {}
+    }
+
+    restoreUserFileFromSession() {
+      try {
+        if (typeof sessionStorage === "undefined") return false;
+        const raw = sessionStorage.getItem("bivec:studio_user_file");
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.corpusText) {
+          if (this.moduleId !== "iramuteq") return false;
+          this.state.activeDatasetId = "";
+          this.state.corpusText = parsed.corpusText;
+          this.state.dataset = { columns: [], rows: [], nRows: 0, schema: {}, meta: { source: "session", fileName: parsed.fileName || "corpus.txt" } };
+          this.recomputeAndRender();
+          return true;
+        }
+        if (parsed && Array.isArray(parsed.columns)) {
+          let rows = null;
+          if (Array.isArray(parsed.grid) && parsed.grid.length) {
+            const cols = parsed.columns;
+            rows = parsed.grid.map(arr => {
+              const obj = {};
+              for (let i = 0; i < cols.length; i++) obj[cols[i]] = arr[i] == null ? "" : arr[i];
+              return obj;
+            });
+          } else if (Array.isArray(parsed.rows) && parsed.rows.length) {
+            rows = parsed.rows;
+          }
+          if (rows && rows.length) {
+            this.state.activeDatasetId = "";
+            this.state.corpusText = "";
+            const ds = global.BivecStudioIO.buildDatasetObject
+              ? global.BivecStudioIO.buildDatasetObject(parsed.columns, rows, parsed.meta || {})
+              : null;
+            if (!ds) return false;
+            this.state.dataset = ds;
+            this.applySmartDefaults(null);
+            this.recomputeAndRender();
+            return true;
+          }
+        }
+      } catch {}
+      return false;
     }
 
     bindShortcuts() {
@@ -145,6 +222,7 @@
     async loadRegistryDataset(id) {
       const entry = this.registry.find(d => d.id === id);
       if (!entry) return;
+      this.clearUserFileSession();
       const url = (entry.fileByLang && entry.fileByLang[this.lang]) || entry.file;
       this.state.activeDatasetId = id;
       this.state.activeClass = null;
@@ -254,6 +332,7 @@
           this.state.corpusText = "";
           this.applySmartDefaults(null);
         }
+        this.saveUserFileToSession();
         this.statusMsg = "";
         this.recomputeAndRender();
       } catch (e) {
@@ -276,6 +355,7 @@
         this.state.corpusText = "";
         this.applySmartDefaults(null);
       }
+      this.saveUserFileToSession();
       this.recomputeAndRender();
     }
 
@@ -794,6 +874,11 @@
       if (meta.bivecProfile) {
         banners += `<div class="bvc-st-banner ok"><div>🔗 <strong>${esc(t.bivecBridge)}</strong> (${esc(meta.bivecProfile.toUpperCase())})</div></div>`;
       }
+      if (!this.state.activeDatasetId && ((this.state.dataset && this.state.dataset.rows && this.state.dataset.rows.length) || this.state.corpusText) && t.guard && t.guard.userFileActive) {
+        const fName = meta.fileName || "archivo";
+        const fRows = (this.state.dataset && this.state.dataset.nRows) || (this.lastResult && this.lastResult.docsCount) || 0;
+        banners += `<div class="st-userfile-bar"><span>📂 <strong>${esc(tpl(t.guard.userFileActive, { name: fName, n: fRows }))}</strong></span><button type="button" id="stResetDemoBtn">${esc(t.guard.backToDemo || "Reset")}</button></div>`;
+      }
       if (!this.state.activeDatasetId && meta.ignoredMetaCols && meta.ignoredMetaCols.length && t.guard && t.guard.piiShield) {
         const shown = meta.ignoredMetaCols.slice(0, 3).map(c => `«${c}»`).join(", ") + (meta.ignoredMetaCols.length > 3 ? ` (+${meta.ignoredMetaCols.length - 3})` : "");
         banners += `<div class="bvc-st-banner ok"><div>🛡️ ${esc(tpl(t.guard.piiShield, { cols: shown }))}</div></div>`;
@@ -805,6 +890,13 @@
         banners += `<div class="bvc-st-banner info"><div>${esc(this.statusMsg)}</div></div>`;
       }
       bEl.innerHTML = banners;
+      const rstBtn = bEl.querySelector("#stResetDemoBtn");
+      if (rstBtn) {
+        rstBtn.addEventListener("click", () => {
+          this.clearUserFileSession();
+          if (this.defaultDatasetId) this.loadRegistryDataset(this.defaultDatasetId);
+        });
+      }
 
       // 3. Controls Panel + 4. Output Canvas
       this.renderControls();
@@ -817,8 +909,12 @@
       const ds = this.state.dataset || { columns: [], schema: {}, nRows: 0 };
       const o = this.state.opts;
       const cols = ds.columns.filter(c => ds.schema[c] && ds.schema[c].type !== "id" && ds.schema[c].type !== "meta");
-      const numCols = cols.filter(c => ds.schema[c].type === "numeric" || ds.schema[c].type === "binary");
+      const numCols = cols.filter(c => ds.schema[c].type === "numeric");
+      const binCols = cols.filter(c => ds.schema[c].type === "binary" || (ds.schema[c].type === "categorical" && ds.schema[c].nUnique === 2));
       const catCols = cols.filter(c => (ds.schema[c].type === "categorical" || ds.schema[c].type === "binary") && ds.schema[c].nUnique <= 20);
+      const txtCols = cols
+        .filter(c => ds.schema[c].type === "text")
+        .sort((a, b) => ((ds.schema[b].avgLen || 0) * Math.log((ds.schema[b].nUnique || 1) + 1)) - ((ds.schema[a].avgLen || 0) * Math.log((ds.schema[a].nUnique || 1) + 1)));
       const ps = t.plotStyles || {};
       const tm = t.testModes || {};
       const am = t.adjMethods || {};
@@ -862,12 +958,14 @@
       let advHtml = "";
 
       if (this.moduleId === "table1") {
+        const t1Vars = cols.filter(c => c !== o.groupCol && ds.schema[c].type !== "text");
+        const t1Ordered = t1Vars.filter(c => !ds.schema[c].isLikertText).concat(t1Vars.filter(c => ds.schema[c].isLikertText));
         basicHtml += makeSelect("ctlGroup", t.colGroup, catCols, o.groupCol, true);
-        basicHtml += makeChipList("ctlVarChk", t.colVars, cols.filter(c => c !== o.groupCol && ds.schema[c].type !== "text"), o.vars);
+        basicHtml += makeChipList("ctlVarChk", t.colVars, t1Ordered, o.vars);
         advHtml += `<label class="st-check"><input type="checkbox" id="ctlConsort"${o.consortMode ? " checked" : ""}/><span>${esc(t.consortToggle)}</span></label>`;
       } else if (this.moduleId === "bioplot") {
-        basicHtml += makeSelect("ctlGroup", t.colGroup, catCols.length ? catCols : cols, o.groupCol, false);
-        basicHtml += makeSelect("ctlValue", t.colValue, numCols.length ? numCols : cols, o.valueCol, false);
+        basicHtml += makeSelect("ctlGroup", t.colGroup, catCols, o.groupCol, false);
+        basicHtml += makeSelect("ctlValue", t.colValue, numCols, o.valueCol, false);
         basicHtml += `<div class="st-field"><label for="ctlStyle">${esc(t.styleLabel)}</label><select id="ctlStyle">
           <option value="violin"${o.plotStyle==="violin"?" selected":""}>${esc(ps.violin || "Violin + box + dots")}</option>
           <option value="box"${o.plotStyle==="box"?" selected":""}>${esc(ps.box || "Box + dots")}</option>
@@ -893,12 +991,12 @@
           <option value="pval"${o.bracketMode==="pval"?" selected":""}>${esc(bm.pval || "Exact p-value")}</option>
         </select></div>`;
       } else if (this.moduleId === "roc") {
-        basicHtml += makeSelect("ctlOutcome", t.colOutcome, cols, o.outcomeCol, false);
+        basicHtml += makeSelect("ctlOutcome", t.colOutcome, binCols.length ? binCols : catCols, o.outcomeCol, false);
         basicHtml += makeChipList("ctlMarkerChk", t.colMarkers, numCols.filter(c => c !== o.outcomeCol), o.markers);
         advHtml += `<label class="st-check"><input type="checkbox" id="ctlPaired"${o.paired ? " checked" : ""}/><span>${esc(t.pairedToggle)}</span></label>`;
       } else if (this.moduleId === "km") {
         basicHtml += makeSelect("ctlTime", t.colTime, numCols, o.timeCol, false);
-        basicHtml += makeSelect("ctlEvent", t.colEvent, cols, o.eventCol, false);
+        basicHtml += makeSelect("ctlEvent", t.colEvent, binCols.length ? binCols : catCols, o.eventCol, false);
         basicHtml += makeSelect("ctlGroup", t.colGroup, catCols, o.groupCol, true);
         advHtml += `<label class="st-check"><input type="checkbox" id="ctlCI"${o.showCI ? " checked" : ""}/><span>${esc(t.ciToggle)}</span></label>`;
         advHtml += `<label class="st-check"><input type="checkbox" id="ctlCens"${o.showCensors ? " checked" : ""}/><span>${esc(t.censorToggle)}</span></label>`;
@@ -913,12 +1011,12 @@
         advHtml += `<div class="st-field"><label for="ctlBaMode">${esc(t.baModeLabel)}</label><select id="ctlBaMode">
           <option value="difference"${o.baMode==="difference"?" selected":""}>${esc(baM.difference || "Difference (A − B)")}</option>
           <option value="percent"${o.baMode==="percent"?" selected":""}>${esc(baM.percent || "Percent (%)")}</option>
-          <option value="log_ratio"${o.baMode==="log_ratio"?" selected":""}>${esc(baM.log_ratio || "Log10 Ratio")}</option>
+          <option value="log_ratio"${o.baMode==="log_ratio"?" selected":""}>${esc(baM.log_ratio || "Log10 ratio")}</option>
         </select></div>`;
       } else if (this.moduleId === "iramuteq") {
-        if (!this.state.corpusText && cols.length) {
-          basicHtml += makeSelect("ctlTextCol", t.textColLabel, cols, o.textCol, false);
-          advHtml += makeChipList("ctlMetaChk", t.metaColsLabel, catCols, o.metaCols);
+        if (!this.state.corpusText && (txtCols.length || cols.length)) {
+          basicHtml += makeSelect("ctlTextCol", t.textColLabel, txtCols.length ? txtCols : cols, o.textCol, false);
+          advHtml += makeChipList("ctlMetaChk", t.metaColsLabel, catCols.filter(c => !ds.schema[c].isLikertText), o.metaCols);
         }
         basicHtml += `<div class="st-field"><label for="ctlK">${esc(t.kClassesLabel)}: <strong>${o.k}</strong></label><input type="range" id="ctlK" min="2" max="6" value="${o.k}" style="width:100%;"/></div>`;
         advHtml += `<div class="st-field"><label for="ctlSegSize">${esc(t.segSizeLabel)}</label><input type="number" id="ctlSegSize" min="15" max="80" value="${o.segSize}"/></div>`;
@@ -995,6 +1093,8 @@
       const hasGroups = (ds.columns || []).some(c => ds.schema[c] && (ds.schema[c].type === "categorical" || ds.schema[c].type === "binary") && ds.schema[c].nUnique >= 2 && ds.schema[c].nUnique <= 12);
 
       let reason = "";
+      const modLabels = { table1: "Tabla 1", bioplot: "BioPlot", roc: "Curva ROC", km: "Kaplan-Meier", bland_altman: "Bland-Altman", iramuteq: "IRaMuTeQ Web" };
+      const modName = modLabels[this.moduleId] || this.moduleId;
       if (this.lastResult && this.lastResult.error) {
         reason = t.errSmallCorpus || this.lastResult.error;
       } else if (likert >= 3 && realNumN === 0 && this.moduleId !== "table1" && this.moduleId !== "iramuteq") {
@@ -1008,7 +1108,7 @@
       } else if (this.moduleId === "iramuteq") {
         reason = g.guardNeedText || t.noData;
       } else {
-        reason = tpl(g.guardNeedNum || t.noData, { mod: this.moduleId.toUpperCase() });
+        reason = tpl(g.guardNeedNum || t.noData, { mod: modName });
       }
 
       const links = [];
@@ -1016,7 +1116,8 @@
         links.push(`<a class="st-guard-link primary" href="${esc(g.guardCleanHref)}">🧹 ${esc(g.guardCleanCta)}</a>`);
       }
       if (openN >= 1 && this.moduleId !== "iramuteq" && routes.iramuteq && routes.iramuteq[this.lang]) {
-        links.push(`<a class="st-guard-link${links.length ? "" : " primary"}" href="${esc(routes.iramuteq[this.lang])}">🕸️ ${esc(tpl(g.guardIraCta, { open: openN }))}</a>`);
+        const iraLbl = openN === 1 && g.guardIraCtaOne ? g.guardIraCtaOne : tpl(g.guardIraCta, { open: openN });
+        links.push(`<a class="st-guard-link${links.length ? "" : " primary"}" href="${esc(routes.iramuteq[this.lang])}">🕸️ ${esc(iraLbl)}</a>`);
       }
       if (hasGroups && this.moduleId !== "table1" && routes.table1 && routes.table1[this.lang]) {
         links.push(`<a class="st-guard-link" href="${esc(routes.table1[this.lang])}">📋 ${esc(g.guardT1Cta)}</a>`);
@@ -1038,6 +1139,7 @@
       const pals = t.palettes || {};
       const presL = t.presets || {};
       const tb = (global.BivecStudioI18n.I18N[this.state.outLang] || t).tbl || {};
+      const ds = this.state.dataset || { columns: [], schema: {} };
 
       const tabsHtml = `
         <div class="st-tabs" role="tablist">
@@ -1046,6 +1148,23 @@
           <button type="button" role="tab" aria-selected="${tab==="methods"}" class="st-tab${tab==="methods"?" active":""}" data-tab="methods">✍️ ${esc(t.tabMethods)}</button>
           <button type="button" role="tab" aria-selected="${tab==="code"}" class="st-tab${tab==="code"?" active":""}" data-tab="code">💻 ${esc(t.tabCode)}</button>
         </div>`;
+
+      // 1-Tap Question Switcher right above results when IRaMuTeQ detects >= 2 open-ended questions in Excel/CSV
+      let quickQBarHtml = "";
+      if (this.moduleId === "iramuteq" && !this.state.corpusText && ds.columns && ds.columns.length) {
+        const openCols = ds.columns
+          .filter(c => ds.schema[c] && ds.schema[c].type === "text")
+          .sort((a, b) => ((ds.schema[b].avgLen || 0) * Math.log((ds.schema[b].nUnique || 1) + 1)) - ((ds.schema[a].avgLen || 0) * Math.log((ds.schema[a].nUnique || 1) + 1)));
+        if (openCols.length >= 2) {
+          const qLbl = tpl((t.guard && t.guard.quickQLabel) || "Open question ({n}):", { n: openCols.length });
+          quickQBarHtml = `<div class="st-q-bar">
+            <label for="stQuickTextCol">💬 ${esc(qLbl)}</label>
+            <select id="stQuickTextCol">
+              ${openCols.map(c => `<option value="${esc(c)}"${o.textCol === c ? " selected" : ""}>${esc((ds.schema[c] && ds.schema[c].label) || c)}</option>`).join("")}
+            </select>
+          </div>`;
+        }
+      }
 
       const verdictTxt = this.buildPlainVerdict();
       const verdictHtml = verdictTxt
@@ -1210,7 +1329,17 @@
           </div>
         </div>`;
 
-      el.innerHTML = tabsHtml + verdictHtml + bodyHtml + exportStrip;
+      el.innerHTML = tabsHtml + quickQBarHtml + verdictHtml + bodyHtml + exportStrip;
+
+      const quickQSel = el.querySelector("#stQuickTextCol");
+      if (quickQSel) {
+        quickQSel.addEventListener("change", () => {
+          this.pushUndo();
+          this.state.opts.textCol = quickQSel.value;
+          this.state.activeClass = null;
+          this.recomputeAndRender();
+        });
+      }
 
       // Bind tab switching
       el.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => {

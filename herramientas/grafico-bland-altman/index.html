@@ -66,7 +66,7 @@
       "applicationSubCategory": "Biostatistics & Scientific Publication Software",
       "operatingSystem": "Any (Web Browser, Client-Side)",
       "browserRequirements": "Modern browser with JavaScript; 100% client-side execution with 0 bytes uploaded.",
-      "softwareVersion": "21.0",
+      "softwareVersion": "23.0",
       "inLanguage": "es",
       "availableLanguage": [
         "es",
@@ -146,17 +146,17 @@
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}body{margin:0;background:#FFFFFF;color:#0F172A;}</style>
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261226v206" />
-  <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v223" />
-  <script src="/shared/bivec-chrome.js?v=20261227v223" defer></script>
-  <script src="/shared/bivec-docx-apa7.js?v=20261227v223" defer></script>
-  <script src="/shared/bivec-paywall.js?v=20261227v223" defer></script>
-  <script src="/shared/studio/bivec-studio-io.js?v=20261227v223" defer></script>
-  <script src="/shared/studio/bivec-studio-stats.js?v=20261227v223" defer></script>
-  <script src="/shared/studio/bivec-studio-charts.js?v=20261227v223" defer></script>
-  <script src="/shared/studio/bivec-studio-codegen.js?v=20261227v223" defer></script>
-  <script src="/shared/studio/bivec-studio-export.js?v=20261227v223" defer></script>
-  <script src="/shared/studio/bivec-studio-i18n.js?v=20261227v223" defer></script>
-  <script src="/shared/studio/bivec-studio-ui.js?v=20261227v223" defer></script>
+  <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v230" />
+  <script src="/shared/bivec-chrome.js?v=20261227v230" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261227v230" defer></script>
+  <script src="/shared/bivec-paywall.js?v=20261227v230" defer></script>
+  <script src="/shared/studio/bivec-studio-io.js?v=20261227v230" defer></script>
+  <script src="/shared/studio/bivec-studio-stats.js?v=20261227v230" defer></script>
+  <script src="/shared/studio/bivec-studio-charts.js?v=20261227v230" defer></script>
+  <script src="/shared/studio/bivec-studio-codegen.js?v=20261227v230" defer></script>
+  <script src="/shared/studio/bivec-studio-export.js?v=20261227v230" defer></script>
+  <script src="/shared/studio/bivec-studio-i18n.js?v=20261227v230" defer></script>
+  <script src="/shared/studio/bivec-studio-ui.js?v=20261227v230" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body data-bvc-tool="1">
@@ -222,6 +222,25 @@
 
   <section id="bivecStudioRoot" data-module="bland_altman" data-lang="es" aria-label="Gráfico Bland-Altman Online (Límites de Acuerdo 95 % · CCC de Lin)">
     <div class="bvc-st-panel"><p style="margin:0;font-size:.88rem;color:#475569;">Cargando motor estadístico local (0 bytes subidos)...</p></div>
+  </section>
+
+  <section class="st-guide" aria-labelledby="stGuideTitle">
+    <h2 id="stGuideTitle">Por qué usar Bland-Altman (y no solo correlación <em>r</em>) para validar dos métodos o evaluadores</h2>
+    <p>Un error clásico en tesis médicas, de ingeniería y psicología es usar la correlación de Pearson (<em>r</em>) para afirmar que dos aparatos o dos evaluadores «miden igual». Dos métodos pueden tener <em>r</em> = 0,99 y aun así diferir sistemáticamente en 10 unidades. El <strong>Gráfico de Bland-Altman (1986)</strong> grafica la <strong>diferencia (A &minus; B)</strong> frente al <strong>promedio ((A + B) / 2)</strong> para revelar exactamente cuánto discrepan en unidades reales.</p>
+    <h3>1. Qué columnas necesita tu archivo</h3>
+    <p>Solo dos columnas numéricas medidas sobre los mismos participantes u objetos (<strong>Método A</strong> y <strong>Método B</strong>):</p>
+    <pre>Metodo_Referencia,Metodo_Nuevo
+494,512
+395,430
+516,520</pre>
+    <h3>2. Los 4 indicadores que debes reportar</h3>
+    <ul>
+      <li><strong>Sesgo medio (Bias):</strong> si está cerca de 0, ningún método sobreestima sistemáticamente al otro.</li>
+      <li><strong>Límites de concordancia al 95 % (LoA = Bias ± 1,96 &times; DE):</strong> rango donde caen el 95 % de las diferencias individuales; compáralo con el margen clínicamente tolerable de tu área.</li>
+      <li><strong>Sesgo proporcional:</strong> recta de regresión que detecta si el error crece cuando los valores son más altos.</li>
+      <li><strong>Coeficiente de Concordancia de Lin (CCC):</strong> resume precisión y exactitud en un solo índice (<code>&ge; 0,90</code> suele considerarse concordancia sólida).</li>
+    </ul>
+    <p>También puedes describir la muestra completa en <a href="/herramientas/tabla-1-clinica/">Tabla 1 Clínica</a> o visualizar distribuciones en <a href="/herramientas/bioplot-graficas-cientificas/">BioPlot 600 DPI</a>.</p>
   </section>
 
   <section class="st-faq" aria-labelledby="stFaqTitle">

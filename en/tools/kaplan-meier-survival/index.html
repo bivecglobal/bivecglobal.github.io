@@ -66,7 +66,7 @@
       "applicationSubCategory": "Biostatistics & Scientific Publication Software",
       "operatingSystem": "Any (Web Browser, Client-Side)",
       "browserRequirements": "Modern browser with JavaScript; 100% client-side execution with 0 bytes uploaded.",
-      "softwareVersion": "21.0",
+      "softwareVersion": "23.0",
       "inLanguage": "en",
       "availableLanguage": [
         "es",
@@ -146,17 +146,17 @@
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}body{margin:0;background:#FFFFFF;color:#0F172A;}</style>
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261226v206" />
-  <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v223" />
-  <script src="/shared/bivec-chrome.js?v=20261227v223" defer></script>
-  <script src="/shared/bivec-docx-apa7.js?v=20261227v223" defer></script>
-  <script src="/shared/bivec-paywall.js?v=20261227v223" defer></script>
-  <script src="/shared/studio/bivec-studio-io.js?v=20261227v223" defer></script>
-  <script src="/shared/studio/bivec-studio-stats.js?v=20261227v223" defer></script>
-  <script src="/shared/studio/bivec-studio-charts.js?v=20261227v223" defer></script>
-  <script src="/shared/studio/bivec-studio-codegen.js?v=20261227v223" defer></script>
-  <script src="/shared/studio/bivec-studio-export.js?v=20261227v223" defer></script>
-  <script src="/shared/studio/bivec-studio-i18n.js?v=20261227v223" defer></script>
-  <script src="/shared/studio/bivec-studio-ui.js?v=20261227v223" defer></script>
+  <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v230" />
+  <script src="/shared/bivec-chrome.js?v=20261227v230" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261227v230" defer></script>
+  <script src="/shared/bivec-paywall.js?v=20261227v230" defer></script>
+  <script src="/shared/studio/bivec-studio-io.js?v=20261227v230" defer></script>
+  <script src="/shared/studio/bivec-studio-stats.js?v=20261227v230" defer></script>
+  <script src="/shared/studio/bivec-studio-charts.js?v=20261227v230" defer></script>
+  <script src="/shared/studio/bivec-studio-codegen.js?v=20261227v230" defer></script>
+  <script src="/shared/studio/bivec-studio-export.js?v=20261227v230" defer></script>
+  <script src="/shared/studio/bivec-studio-i18n.js?v=20261227v230" defer></script>
+  <script src="/shared/studio/bivec-studio-ui.js?v=20261227v230" defer></script>
   <!-- BIVEC:CHROME:END -->
 </head>
 <body data-bvc-tool="1">
@@ -216,6 +216,24 @@
 
   <section id="bivecStudioRoot" data-module="km" data-lang="en" aria-label="Kaplan-Meier Survival Curve Online (Log-Rank · Unified At-Risk Table)">
     <div class="bvc-st-panel"><p style="margin:0;font-size:.88rem;color:#475569;">Loading browser-local statistical engine (0 bytes uploaded)...</p></div>
+  </section>
+
+  <section class="st-guide" aria-labelledby="stGuideTitle">
+    <h2 id="stGuideTitle">Building &amp; Reading Publication-Grade Kaplan-Meier Survival Curves</h2>
+    <p><strong>Kaplan-Meier</strong> estimation models time-to-event outcomes (overall survival, recurrence-free survival, or retention) while properly accounting for right-censored participants who leave follow-up event-free (marked with <code>+</code> tick marks).</p>
+    <h3>1. Required Columns</h3>
+    <p>Supply a numeric <strong>Time</strong> column, a binary <strong>Event</strong> indicator (<code>1</code> = event, <code>0</code> = censored), and an optional <strong>Group</strong> strata column:</p>
+    <pre>Time_Months,Event,Arm
+14.5,1,Control
+24.0,0,Treatment
+18.2,1,Treatment</pre>
+    <h3>2. Key Outputs Checked by Reviewers</h3>
+    <ul>
+      <li><strong>Median survival &amp; Greenwood 95% CI bands:</strong> time at which cumulative survival reaches 50% (or "Not reached" if &gt; 50% remain event-free).</li>
+      <li><strong>Log-Rank test:</strong> compares full survival trajectories across arms with exact chi-square <em>p</em>-value parity against R <code>survdiff()</code>.</li>
+      <li><strong>Aligned Number-at-Risk table:</strong> synchronized beneath each X-axis tick as required by NEJM, Lancet, and JCO figure guidelines.</li>
+    </ul>
+    <p>Pair your survival curve with baseline cohort characteristics in <a href="/en/tools/table-1-generator/">Table 1 Generator</a> without re-uploading your file.</p>
   </section>
 
   <section class="st-faq" aria-labelledby="stFaqTitle">

@@ -682,11 +682,11 @@
       }
       boxes.push(chosen);
       const bx = (chosen.x1 + chosen.x2) / 2, by = (chosen.y1 + chosen.y2) / 2;
-      layerLines += `<line x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="${col}" stroke-opacity="${dim ? 0.15 : 0.45}" stroke-width="1.1"/>`;
+      layerLines += `<line x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="${col}" stroke-opacity="${dim ? 0.14 : 0.45}" stroke-width="1.1"/>`;
       layerClasses += `<g data-class-id="${p.classId}" style="cursor:pointer;">`;
-      layerClasses += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="7" fill="${col}" fill-opacity="${dim ? 0.25 : 0.96}" stroke="#0F172A" stroke-width="1.4"/>`;
-      layerClasses += `<rect x="${chosen.x1.toFixed(1)}" y="${chosen.y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh}" rx="6" fill="#FFFFFF" fill-opacity="${dim ? 0.65 : 0.96}" stroke="${col}" stroke-width="1.5"/>`;
-      layerClasses += `<text x="${bx.toFixed(1)}" y="${(by + 3.8).toFixed(1)}" text-anchor="middle" font-size="10.8" font-weight="700" fill="${col}" fill-opacity="${dim ? 0.35 : 1}">${escXml(shortLbl)}</text>`;
+      layerClasses += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="7" fill="${col}" fill-opacity="${dim ? 0.30 : 0.96}" stroke="${dim ? "#94A3B8" : "#0F172A"}" stroke-width="1.4"/>`;
+      layerClasses += `<rect x="${chosen.x1.toFixed(1)}" y="${chosen.y1.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh}" rx="6" fill="${dim ? "#F8FAFC" : "#FFFFFF"}" fill-opacity="1" stroke="${dim ? "#CBD5E1" : col}" stroke-width="${dim ? 1.1 : 1.6}"/>`;
+      layerClasses += `<text x="${bx.toFixed(1)}" y="${(by + 3.8).toFixed(1)}" text-anchor="middle" font-size="10.8" font-weight="700" fill="${dim ? "#94A3B8" : col}">${escXml(shortLbl)}</text>`;
       layerClasses += `</g>`;
     }
 
@@ -708,7 +708,7 @@
       const col = colors[(p.classId - 1) % colors.length];
       const dim = activeClass && activeClass !== p.classId;
       const px = xS(p.x), py = yS(p.y);
-      const fs = p.chi2 > 18 ? 10.6 : 9.8;
+      const fs = p.chi2 > 18 ? 10.8 : 10.0;
       const lbl = p.label.slice(0, 15);
       const bw = Math.max(34, lbl.length * fs * 0.62 + 8);
       const bh = fs + 5;
@@ -727,19 +727,19 @@
           if (inBounds(b) && !overlaps(b)) { chosen = b; break outerW; }
         }
       }
-      layerDots += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="2.3" fill="${col}" fill-opacity="${dim ? 0.15 : 0.65}"><title>${escXml(p.label)} (χ² = ${(p.chi2 || 0).toFixed(1)})</title></circle>`;
+      layerDots += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="2.4" fill="${col}" fill-opacity="${dim ? 0.16 : 0.68}"><title>${escXml(p.label)} (χ² = ${(p.chi2 || 0).toFixed(1)})</title></circle>`;
       if (chosen) {
         boxes.push(chosen);
         const bx = (chosen.x1 + chosen.x2) / 2, by = (chosen.y1 + chosen.y2) / 2;
         if (Math.hypot(bx - px, by - py) > 14) {
           layerLines += `<line x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="${col}" stroke-opacity="${dim ? 0.1 : 0.28}" stroke-width="0.9"/>`;
         }
-        layerWords += `<text x="${bx.toFixed(1)}" y="${(by + fs * 0.35).toFixed(1)}" text-anchor="middle" font-size="${fs}" font-weight="${p.chi2 > 18 ? "700" : "500"}" fill="${col}" fill-opacity="${dim ? 0.18 : 0.94}" stroke="#FAFCFF" stroke-width="3" paint-order="stroke">${escXml(lbl)}</text>`;
+        layerWords += `<text x="${bx.toFixed(1)}" y="${(by + fs * 0.35).toFixed(1)}" text-anchor="middle" font-size="${fs}" font-weight="${p.chi2 > 18 ? "700" : "500"}" fill="${dim ? "#94A3B8" : col}" fill-opacity="${dim ? 0.38 : 0.96}" stroke="#FAFCFF" stroke-width="3.6" paint-order="stroke">${escXml(lbl)}</text>`;
       }
     }
 
     g += layerLines + layerDots + layerWords + layerClasses;
-    return buildSvgShell(w, h, g, Object.assign({ minFontPx: 9.8 }, opts));
+    return buildSvgShell(w, h, g, Object.assign({ minFontPx: 10.0 }, opts));
   }
 
   function renderReinertSimilitudSvg(res, opts) {
@@ -747,8 +747,9 @@
     const ct = opts.chartText || {};
     const colors = PALETTES[opts.palette || "okabe"] || PALETTES.okabe;
     const activeClass = opts.activeClass || null;
-    const w = 720, h = 440;
-    const padL = 56, padR = 56, padT = 58, padB = 34;
+    const w = 720, h = 456;
+    const frameX = 14, frameY = 52, frameW = w - 28, frameH = h - 66;
+    const padL = 74, padR = 74, padT = 84, padB = 50;
     const pw = w - padL - padR, ph = h - padT - padB;
     const sim = res && res.similitud;
     if (!sim || !sim.nodes || sim.nodes.length < 4) {
@@ -765,11 +766,34 @@
     let g = "";
     const simTitle = ct.simTitle || "Word Co-occurrence Similarity Network (MST)";
     const simSub = (ct.simSub || "{n} key words · links = co-occurrences in same segment").replace("{n}", nodes.length);
+    g += `<defs><clipPath id="bvc-sim-clip"><rect x="${frameX + 1}" y="${frameY + 1}" width="${frameW - 2}" height="${frameH - 2}" rx="9"/></clipPath></defs>`;
     g += `<text x="20" y="24" font-size="14.2" font-weight="700" fill="#0F172A">${escXml(simTitle)}</text>`;
-    g += `<text x="20" y="40" font-size="10.4" fill="#475569">${escXml(simSub)}</text>`;
-    g += `<rect x="14" y="48" width="${w - 28}" height="${h - 60}" rx="10" fill="#FAFCFF" stroke="#E2E8F0"/>`;
+    g += `<text x="20" y="41" font-size="10.4" fill="#475569">${escXml(simSub)}</text>`;
+    g += `<rect x="${frameX}" y="${frameY}" width="${frameW}" height="${frameH}" rx="10" fill="#FAFCFF" stroke="#E2E8F0"/>`;
 
-    // 1. Soft translucent community halos per Reinert cluster
+    // Compact cluster color legend cleanly in header row (outside clip frame)
+    if (res.classes && res.classes.length) {
+      let lx = w - 18;
+      for (let i = res.classes.length - 1; i >= 0; i--) {
+        const cl = res.classes[i];
+        const col = colors[i % colors.length];
+        const tag = `C${cl.id}`;
+        lx -= 28;
+        g += `<circle cx="${lx}" cy="23" r="4.2" fill="${col}"/>`;
+        g += `<text x="${lx + 7}" y="26.5" font-size="9.6" font-weight="700" fill="#334155">${tag}</text>`;
+        lx -= 10;
+      }
+    }
+
+    // Reserve collision boxes BEFORE drawing so edge-weight pills NEVER touch word labels!
+    const boxes = [];
+    const padBox = 4;
+    const overlaps = (b) => boxes.some(o => !(b.x2 + padBox < o.x1 || b.x1 - padBox > o.x2 || b.y2 + padBox < o.y1 || b.y1 - padBox > o.y2));
+    const inBounds = (b) => b.x1 >= frameX + 8 && b.x2 <= frameX + frameW - 8 && b.y1 >= frameY + 8 && b.y2 <= frameY + frameH - 8;
+
+    let layerHalos = "", layerEdges = "", layerEdgePills = "", layerLeaders = "", layerCircles = "", layerLabels = "";
+
+    // 1. Soft translucent community halos clipped strictly inside the inner frame
     const byCls = new Map();
     for (const nd of nodes) {
       if (!byCls.has(nd.classId)) byCls.set(nd.classId, []);
@@ -781,50 +805,56 @@
       const dim = activeClass && activeClass !== cid;
       const mx = pts.reduce((s, p) => s + p.x, 0) / pts.length;
       const my = pts.reduce((s, p) => s + p.y, 0) / pts.length;
-      const rx = Math.max(36, Math.max(...pts.map(p => Math.abs(p.x - mx))) + 28);
-      const ry = Math.max(30, Math.max(...pts.map(p => Math.abs(p.y - my))) + 22);
-      g += `<ellipse cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" rx="${Math.min(180, rx).toFixed(1)}" ry="${Math.min(130, ry).toFixed(1)}" fill="${col}" fill-opacity="${dim ? 0.025 : 0.085}" stroke="${col}" stroke-opacity="${dim ? 0.08 : 0.25}" stroke-dasharray="4,3"/>`;
+      const rx = Math.max(34, Math.max(...pts.map(p => Math.abs(p.x - mx))) + 24);
+      const ry = Math.max(28, Math.max(...pts.map(p => Math.abs(p.y - my))) + 20);
+      layerHalos += `<ellipse cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" rx="${Math.min(165, rx).toFixed(1)}" ry="${Math.min(115, ry).toFixed(1)}" fill="${col}" fill-opacity="${dim ? 0.025 : 0.085}" stroke="${col}" stroke-opacity="${dim ? 0.08 : 0.24}" stroke-dasharray="4,3"/>`;
+    }
+
+    // Pre-reserve node circles so edge-weight pills never sit right on top of a node
+    const nodeMeta = nodes.map(nd => {
+      const px = xS(nd.x), py = yS(nd.y);
+      const r = 5.5 + 10.0 * Math.sqrt((nd.freq || 1) / maxFreq);
+      return { nd, px, py, r };
+    });
+    for (const nm of nodeMeta) {
+      boxes.push({ x1: nm.px - nm.r, y1: nm.py - nm.r, x2: nm.px + nm.r, y2: nm.py + nm.r });
     }
 
     // 2. Weighted Co-occurrence Edges (MST solid backbone + secondary bridges dashed)
     for (const e of edges) {
-      const na = nodes[e.a], nb = nodes[e.b];
-      if (!na || !nb) continue;
+      const ma = nodeMeta[e.a], mb = nodeMeta[e.b];
+      if (!ma || !mb) continue;
+      const na = ma.nd, nb = mb.nd;
       const col = e.sameClass ? colors[(na.classId - 1) % colors.length] : "#64748B";
       const dim = activeClass && na.classId !== activeClass && nb.classId !== activeClass;
-      const sw = (1.1 + 3.2 * (e.weight / maxW)).toFixed(2);
-      const x1 = xS(na.x), y1 = yS(na.y), x2 = xS(nb.x), y2 = yS(nb.y);
-      g += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${col}" stroke-width="${sw}" stroke-opacity="${dim ? 0.10 : (e.isMst ? 0.56 : 0.28)}"${e.isMst ? "" : ' stroke-dasharray="3,3"'}><title>${escXml(na.label)} — ${escXml(nb.label)}: ${e.weight}</title></line>`;
-      if (e.isMst && e.weight >= Math.max(2, Math.ceil(maxW * 0.45)) && !dim) {
+      const sw = (1.1 + 3.0 * (e.weight / maxW)).toFixed(2);
+      const x1 = ma.px, y1 = ma.py, x2 = mb.px, y2 = mb.py;
+      layerEdges += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${col}" stroke-width="${sw}" stroke-opacity="${dim ? 0.10 : (e.isMst ? 0.56 : 0.26)}"${e.isMst ? "" : ' stroke-dasharray="3,3"'}><title>${escXml(na.label)} — ${escXml(nb.label)}: ${e.weight}</title></line>`;
+      const edgeLen = Math.hypot(x2 - x1, y2 - y1);
+      if (e.isMst && edgeLen >= 46 && e.weight >= Math.max(2, Math.ceil(maxW * 0.45)) && !dim) {
         const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
-        g += `<rect x="${(mx - 10).toFixed(1)}" y="${(my - 6.5).toFixed(1)}" width="20" height="13" rx="6.5" fill="#FFFFFF" stroke="${col}" stroke-opacity="0.45" stroke-width="0.9"/>`;
-        g += `<text x="${mx.toFixed(1)}" y="${(my + 3).toFixed(1)}" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">${e.weight}</text>`;
+        const pb = { x1: mx - 11, y1: my - 7.5, x2: mx + 11, y2: my + 7.5 };
+        if (inBounds(pb) && !overlaps(pb)) {
+          boxes.push(pb);
+          layerEdgePills += `<rect x="${(mx - 10).toFixed(1)}" y="${(my - 6.5).toFixed(1)}" width="20" height="13" rx="6.5" fill="#FFFFFF" stroke="${col}" stroke-opacity="0.48" stroke-width="0.9"/>`;
+          layerEdgePills += `<text x="${mx.toFixed(1)}" y="${(my + 3).toFixed(1)}" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">${e.weight}</text>`;
+        }
       }
     }
 
-    // 3. Proportional Nodes + Strict Zero-Overlap Labels
-    const boxes = [];
-    const padBox = 3;
-    const overlaps = (b) => boxes.some(o => !(b.x2 + padBox < o.x1 || b.x1 - padBox > o.x2 || b.y2 + padBox < o.y1 || b.y1 - padBox > o.y2));
-    const inBounds = (b) => b.x1 >= 18 && b.x2 <= w - 18 && b.y1 >= 52 && b.y2 <= h - 16;
-
-    // Reserve node circles as light boxes first so labels sit cleanly off hub centers
-    const sorted = nodes.slice().sort((a, b) => (b.freq || 0) - (a.freq || 0));
-    let layerCircles = "", layerLabels = "";
-
-    for (const nd of sorted) {
+    // 3. Proportional Nodes + Strict Zero-Overlap Word Labels (100% node coverage!)
+    const sorted = nodeMeta.slice().sort((a, b) => (b.nd.freq || 0) - (a.nd.freq || 0));
+    for (const { nd, px, py, r } of sorted) {
       const col = colors[(nd.classId - 1) % colors.length];
       const dim = activeClass && activeClass !== nd.classId;
-      const px = xS(nd.x), py = yS(nd.y);
-      const r = 5.5 + 10.5 * Math.sqrt((nd.freq || 1) / maxFreq);
-      layerCircles += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r.toFixed(1)}" fill="${col}" fill-opacity="${dim ? 0.18 : 0.90}" stroke="#FFFFFF" stroke-width="1.8"><title>${escXml(nd.label)} (n=${nd.freq}, χ²=${(nd.chi2 || 0).toFixed(1)})</title></circle>`;
+      layerCircles += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r.toFixed(1)}" fill="${col}" fill-opacity="${dim ? 0.20 : 0.92}" stroke="#FFFFFF" stroke-width="1.8"><title>${escXml(nd.label)} (n=${nd.freq}, χ²=${(nd.chi2 || 0).toFixed(1)})</title></circle>`;
 
-      const fs = r >= 12 ? 11.2 : (r >= 9 ? 10.2 : 9.4);
+      const fs = r >= 12 ? 11.4 : (r >= 9 ? 10.4 : 9.6);
       const lbl = nd.label.slice(0, 15);
       const bw = Math.max(32, lbl.length * fs * 0.62 + 8);
       const bh = fs + 4;
-      const radii = [r + bh / 2 + 4, r + bh / 2 + 14, r + bh / 2 + 26, r + bh / 2 + 40];
-      const angles = [-Math.PI / 2, Math.PI / 2, 0, Math.PI, -Math.PI / 4, Math.PI / 4, -3 * Math.PI / 4, 3 * Math.PI / 4];
+      const radii = [r + bh / 2 + 4, r + bh / 2 + 13, r + bh / 2 + 24, r + bh / 2 + 36, r + bh / 2 + 52];
+      const angles = [-Math.PI / 2, Math.PI / 2, 0, Math.PI, -Math.PI / 4, Math.PI / 4, -3 * Math.PI / 4, 3 * Math.PI / 4, -Math.PI / 8, Math.PI / 8, -3 * Math.PI / 8, 3 * Math.PI / 8];
       let chosen = null;
       outerS: for (const rad of radii) {
         for (const ang of angles) {
@@ -837,26 +867,15 @@
       if (chosen) {
         boxes.push(chosen);
         const bx = (chosen.x1 + chosen.x2) / 2, by = (chosen.y1 + chosen.y2) / 2;
-        layerLabels += `<text x="${bx.toFixed(1)}" y="${(by + fs * 0.35).toFixed(1)}" text-anchor="middle" font-size="${fs}" font-weight="${r >= 10 ? "700" : "600"}" fill="${dim ? "#94A3B8" : "#0F172A"}" fill-opacity="${dim ? 0.32 : 0.95}" stroke="#FAFCFF" stroke-width="3.2" paint-order="stroke">${escXml(lbl)}</text>`;
+        if (Math.hypot(bx - px, by - py) > r + bh + 10) {
+          layerLeaders += `<line x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="${col}" stroke-opacity="${dim ? 0.10 : 0.32}" stroke-width="0.9"/>`;
+        }
+        layerLabels += `<text x="${bx.toFixed(1)}" y="${(by + fs * 0.35).toFixed(1)}" text-anchor="middle" font-size="${fs}" font-weight="${r >= 10 ? "700" : "600"}" fill="${dim ? "#94A3B8" : "#0F172A"}" fill-opacity="${dim ? 0.36 : 0.96}" stroke="#FAFCFF" stroke-width="3.6" paint-order="stroke">${escXml(lbl)}</text>`;
       }
     }
 
-    // Compact cluster color legend in top-right
-    if (res.classes && res.classes.length) {
-      let lx = w - 22;
-      for (let i = res.classes.length - 1; i >= 0; i--) {
-        const cl = res.classes[i];
-        const col = colors[i % colors.length];
-        const tag = `C${cl.id}`;
-        lx -= 28;
-        g += `<circle cx="${lx}" cy="24" r="4.2" fill="${col}"/>`;
-        g += `<text x="${lx + 7}" y="27.5" font-size="9.6" font-weight="700" fill="#334155">${tag}</text>`;
-        lx -= 10;
-      }
-    }
-
-    g += layerCircles + layerLabels;
-    return buildSvgShell(w, h, g, Object.assign({ minFontPx: 9.4 }, opts));
+    g += `<g clip-path="url(#bvc-sim-clip)">${layerHalos}${layerEdges}${layerLeaders}${layerEdgePills}${layerCircles}${layerLabels}</g>`;
+    return buildSvgShell(w, h, g, Object.assign({ minFontPx: 9.6 }, opts));
   }
 
   global.BivecStudioCharts = {
