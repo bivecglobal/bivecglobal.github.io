@@ -98,21 +98,29 @@ function buildCleanNumericSchema(parsedDataset, auditResult, options = {}) {
   const reverseExportMode = options.reverseExportMode || 'append'; // 'append' | 'inplace' | 'none'
   const includeSubscaleScores = options.includeSubscaleScores !== false && Array.isArray(auditResult.subscaleMeans) && auditResult.subscaleMeans.length > 0;
 
-  // Detect PII email columns (by header name or sample email values) for optional anonymization in Clean exports
+  // Detect accidental PII columns (emails, phones, national/tax IDs, personal names, addresses) for anonymization
   const piiColSet = new Set();
   if (excludePii) {
     const sampleRows = parsedDataset.rows || [];
-    const sampleN = Math.min(20, sampleRows.length);
-    for (let c = 0; c < origHeaders.length; c++) {
-      const hLow = String(origHeaders[c] || '').toLowerCase();
-      const isEmailHdr = /(?:correo|e-?mail|direcci[oó]n de correo|email address)/i.test(hLow);
-      let emailHits = 0;
-      for (let r = 0; r < sampleN; r++) {
-        const cell = String(sampleRows[r]?.[c] ?? '').trim();
-        if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cell)) emailHits++;
-      }
-      if (isEmailHdr || (sampleN >= 3 && emailHits / sampleN >= 0.5)) {
-        piiColSet.add(c);
+    const guard = typeof globalThis !== 'undefined' ? globalThis.BivecPiiGuard : null;
+    if (guard && typeof guard.scanTable === 'function') {
+      const scan = guard.scanTable(origHeaders, sampleRows, { lang: locale, maxSample: 40 });
+      scan.piiColIndices.forEach((idx) => piiColSet.add(idx));
+    } else {
+      const sampleN = Math.min(30, sampleRows.length);
+      const piiHdrRe = /(?:^|[\s_-])(correo|e-?mail|direcci[oó]n\s+de\s+correo|email\s+address|tel[eé]fono|celular|m[oó]vil|whatsapp|phone|mobile|c[eé]dula|dni|ruc|curp|rfc|rut|nie|nif|cpf|ssn|pasaporte|passport|documento\s+de\s+identidad|nombre\s+completo|nombres?\s+y\s+apellidos?|apellidos?|first\s*name|last\s*name|full\s*name|surname|direcci[oó]n\s+domiciliaria|domicilio|street\s+address)(?:$|[\s_-])/i;
+      for (let c = 0; c < origHeaders.length; c++) {
+        const hLow = String(origHeaders[c] || '').trim().toLowerCase().replace(/[_-]+/g, ' ');
+        let emailHits = 0, idPhoneHits = 0;
+        for (let r = 0; r < sampleN; r++) {
+          const cell = String(sampleRows[r]?.[c] ?? '').trim();
+          if (!cell) continue;
+          if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cell)) emailHits++;
+          else if (/^(?:[A-Z]{4}\d{6}[HM][A-Z]{5}[A-Z0-9]\d|\d{1,2}\.?\d{3}\.?\d{3}-[\dkK]|\d{8}[A-Z]|\d{3}\.\d{3}\.\d{3}-\d{2}|\+\d{1,3}[\s-]?\d{2,4}[\s-]?\d{3,4}[\s-]?\d{3,4})$/i.test(cell)) idPhoneHits++;
+        }
+        if (piiHdrRe.test(hLow) || (sampleN >= 3 && (emailHits / sampleN >= 0.35 || idPhoneHits / sampleN >= 0.45))) {
+          piiColSet.add(c);
+        }
       }
     }
   }

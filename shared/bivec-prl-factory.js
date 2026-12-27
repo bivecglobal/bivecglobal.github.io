@@ -380,6 +380,21 @@
         var zipFilename = "BIVEC_Carpeta_Oficial_" + countryCode + "_" + orgSlug + "_" + nowIso + ".zip";
         triggerDownload(zipBlob, zipFilename);
         try { sessionStorage.removeItem(PENDING_SPEC_KEY); } catch (e) {}
+        try {
+          var cycKey = "bivec:sst_cycles_v1";
+          var cycles = JSON.parse(localStorage.getItem(cycKey) || "[]");
+          if (!Array.isArray(cycles)) cycles = [];
+          var recId = countryCode + ":" + orgSlug;
+          cycles = cycles.filter(function (c) { return c && c.id !== recId; });
+          cycles.unshift({
+            id: recId,
+            country: countryCode,
+            org: String(spec.orgName || "Empresa").slice(0, 80),
+            issuedAt: new Date().toISOString(),
+            url: spec.sourceUrl || ("/riesgo-psicosocial-" + (countryCode === "CO" ? "colombia" : countryCode === "PE" ? "peru" : countryCode === "CL" ? "chile" : countryCode === "ES" ? "espana" : countryCode === "EC" ? "ecuador" : "mexico") + "/")
+          });
+          localStorage.setItem(cycKey, JSON.stringify(cycles.slice(0, 40)));
+        } catch (e) {}
         if (global.BivecDocxApa7 && typeof global.BivecDocxApa7.track === "function") {
           global.BivecDocxApa7.track("export_click", telemetrySlugForCountry(countryCode));
         }

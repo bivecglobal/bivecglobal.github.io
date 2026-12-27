@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "release": "29.4",
+  "updated_at": "2026-12-27",
+  "brand": "BIVEC Open Lab",
+  "site_url": "https://somosbivec.com",
+  "api_url": "https://api.somosbivec.com",
+  "inventory": {
+    "sitemap_html_urls": 139,
+    "sitemap_pdf_urls": 11,
+    "total_public_urls": 150,
+    "languages": ["es", "en", "pt", "fr", "de"],
+    "language_counts": { "es": 101, "en": 11, "pt": 11, "fr": 9, "de": 7 },
+    "psychometric_instruments_total": 7,
+    "universal_scales": 5,
+    "online_sst_suites": 2,
+    "local_sst_suites": 4,
+    "sst_countries_total": 6,
+    "apa7_calculators": 27,
+    "studio_modules": 7,
+    "curated_datasets": 14
+  },
+  "pricing_usd": {
+    "currency": "USD",
+    "free_group_cap": 200,
+    "study_pass_one_time": 29,
+    "study_pass_group_cap": 500,
+    "pro_annual": 149,
+    "pro_group_cap": 2000
+  },
+  "local_guards_v294": {
+    "pii_guard": "/shared/bivec-pii-guard.js",
+    "test_advisor": "/shared/bivec-test-advisor.js",
+    "sst_renewal_days": 330
+  }
+}

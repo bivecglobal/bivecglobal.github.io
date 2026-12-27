@@ -653,13 +653,29 @@ function parseVocationalUpload(wb, inst) {
   throw new Error("No se encontraron filas completas con 30 ítems vocacionales (v1–v30 o i1–i30 en escala 0–4 o 1–5). Descarga la plantilla CSV oficial si necesitas ajustar tu archivo.");
 }
 
+function scanWorkbookPii(wb) {
+  try {
+    if (!window.BivecPiiGuard || typeof window.BivecPiiGuard.scanTable !== "function" || !wb || !wb.SheetNames) return null;
+    for (const sh of wb.SheetNames) {
+      const rows = XLSX.utils.sheet_to_json(wb.Sheets[sh], { header: 1, defval: "" });
+      if (!rows || rows.length < 2) continue;
+      const headers = Array.isArray(rows[0]) ? rows[0] : [];
+      const scan = window.BivecPiiGuard.scanTable(headers, rows.slice(1, 41), { lang: "es" });
+      if (scan && scan.hasPii) return scan;
+    }
+  } catch (e) {}
+  return null;
+}
+
 async function parseUploadFile(file, inst) {
   await loadXlsxLib();
   const buf = await file.arrayBuffer();
   const wb = XLSX.read(buf, { type: "array" });
-  if (inst.kind === "clinical") return parseClinicalUpload(wb, inst);
-  if (inst.kind === "burnout") return parseBurnoutUpload(wb, inst);
-  if (inst.kind === "vocacional") return parseVocationalUpload(wb, inst);
+  const piiScan = scanWorkbookPii(wb);
+  const attachPii = (res) => { if (res && piiScan) res.piiScan = piiScan; return res; };
+  if (inst.kind === "clinical") return attachPii(parseClinicalUpload(wb, inst));
+  if (inst.kind === "burnout") return attachPii(parseBurnoutUpload(wb, inst));
+  if (inst.kind === "vocacional") return attachPii(parseVocationalUpload(wb, inst));
   const sheetNames = wb.SheetNames.includes("Base_SPSS_Jamovi")
     ? ["Base_SPSS_Jamovi", ...wb.SheetNames.filter(s => s !== "Base_SPSS_Jamovi")]
     : wb.SheetNames;
@@ -692,7 +708,7 @@ async function parseUploadFile(file, inst) {
         });
       }
       if (out.length) {
-        return { rows: out, mode: hm.reordered ? "headers_reordered" : "headers_exact", preview: null };
+        return attachPii({ rows: out, mode: hm.reordered ? "headers_reordered" : "headers_exact", preview: null });
       }
     } else if (hm.status === "partial" && !partialErr) {
       const sampleMiss = hm.missing.slice(0, 8).map(n => "i" + n).join(", ");
@@ -728,7 +744,7 @@ async function parseUploadFile(file, inst) {
         const h = String(hdrRow[idx] ?? "").trim();
         return (h && !/^[1-5]$/.test(h)) ? h.slice(0, 20) : `Col ${idx + 1}`;
       };
-      return {
+      return attachPii({
         rows: outFallback,
         mode: "positional",
         preview: [
@@ -738,7 +754,7 @@ async function parseUploadFile(file, inst) {
           "…",
           `${colLabel(detectedStart + inst.items - 1)} = ${firstRowVals[inst.items - 1]}`
         ]
-      };
+      });
     }
   }
 
@@ -1412,6 +1428,8 @@ async function handleFile(file, demoMode) {
   needsOrderConfirm = false;
   orderConfirmChk.checked = false;
   previewBox.classList.remove("show");
+  const piiEl = document.getElementById("piiGuardBanner");
+  if (piiEl) piiEl.innerHTML = "";
   const apEl = document.getElementById("auditPanel");
   if (apEl) apEl.classList.remove("show");
   const rbEl = document.getElementById("recipBox");
@@ -1432,6 +1450,9 @@ async function handleFile(file, demoMode) {
 
   try {
     const parsed = await parseUploadFile(file, inst);
+    if (piiEl && !demoMode && parsed && parsed.piiScan && parsed.piiScan.hasPii && window.BivecPiiGuard) {
+      piiEl.innerHTML = window.BivecPiiGuard.renderBannerHtml(parsed.piiScan, "es", { autoExcluded: true });
+    }
     if (inst.kind === "bfes") {
       const fp = verifyBfesFingerprint(parsed.rows, inst.negItems);
       if (!fp.ok) {

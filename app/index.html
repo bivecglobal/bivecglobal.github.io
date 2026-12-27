@@ -2305,6 +2305,50 @@ function renderMain() {
       <div id="evalMobList" class="mob-eval-list"></div>`;
   }
 
+  const sstRenewalHtml = (function buildSstRenewalBanner() {
+    try {
+      const DAY_MS = 86400000;
+      const now = Date.now();
+      const dismissed = JSON.parse(localStorage.getItem("bivec:sst_remind_dismiss_v1") || "{}");
+      const due = [];
+      (state.studies || []).forEach(s => {
+        const fam = instMeta(s.instrument_id).family;
+        if (fam !== "nom035" && fam !== "mdt58") return;
+        const ts = Date.parse(s.created_at || s.updated_at || "");
+        if (!Number.isFinite(ts)) return;
+        const ageDays = Math.floor((now - ts) / DAY_MS);
+        const key = "study:" + s.code;
+        if (ageDays >= 330 && !dismissed[key]) {
+          due.push({ key, label: s.title || s.code, ageDays, fam, url: "" });
+        }
+      });
+      const localCycles = JSON.parse(localStorage.getItem("bivec:sst_cycles_v1") || "[]");
+      if (Array.isArray(localCycles)) {
+        localCycles.forEach(c => {
+          const ts = Date.parse(c && c.issuedAt || "");
+          if (!Number.isFinite(ts)) return;
+          const ageDays = Math.floor((now - ts) / DAY_MS);
+          const key = "local:" + c.id;
+          if (ageDays >= 330 && !dismissed[key]) {
+            due.push({ key, label: (c.org || "Carpeta SST") + " (" + (c.country || "SST") + ")", ageDays, fam: "", url: c.url || "/instituciones/#sst" });
+          }
+        });
+      }
+      if (!due.length) return "";
+      const top = due[0];
+      const actBtn = top.fam
+        ? `<button type="button" class="btn btn-sm" style="min-height:34px;" onclick="openNewEvalModal('group','${esc(top.fam)}')">Crear nuevo ciclo anual →</button>`
+        : `<a class="btn btn-sm" style="min-height:34px;" href="${esc(top.url)}" target="_blank" rel="noopener noreferrer">Abrir suite SST →</a>`;
+      return `<div id="sstRenewalBanner" role="status" style="margin:0 0 1rem;padding:0.85rem 1rem;border-radius:12px;border:1px solid #F59E0B;background:#FFFBEB;color:#78350F;font-size:0.83rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.65rem;">
+        <div><strong>Recordatorio de ciclo anual SST:</strong> «${esc(top.label)}» cumplió ${top.ageDays} días${due.length > 1 ? ` (+${due.length - 1} más)` : ""}. Ya puedes preparar la re-evaluación anual con la misma estructura.</div>
+        <div style="display:flex;gap:0.45rem;align-items:center;flex-wrap:wrap;">
+          ${actBtn}
+          <button type="button" class="btn btn-ghost btn-sm" style="min-height:34px;" onclick="dismissSstReminder('${esc(top.key)}')">Ocultar</button>
+        </div>
+      </div>`;
+    } catch (e) { return ""; }
+  })();
+
   el.innerHTML = `
     ${mobRailHtml}
     <div class="page-head">
@@ -2319,8 +2363,19 @@ function renderMain() {
       </button>
     </div>
     <div class="summary-strip">${visBaseList.length} ${visBaseList.length === 1 ? "evaluación" : "evaluaciones"} · ${totResp} ${totResp === 1 ? "respuesta" : "respuestas"}</div>
+    ${sstRenewalHtml}
     ${bodyHtml}`;
   if (baseList.length) renderEvalRows();
+}
+
+function dismissSstReminder(key) {
+  try {
+    const d = JSON.parse(localStorage.getItem("bivec:sst_remind_dismiss_v1") || "{}");
+    d[key] = Date.now();
+    localStorage.setItem("bivec:sst_remind_dismiss_v1", JSON.stringify(d));
+  } catch (e) {}
+  const b = document.getElementById("sstRenewalBanner");
+  if (b) b.remove();
 }
 
 function toggleDropById(ev, id) {

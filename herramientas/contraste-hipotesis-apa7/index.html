@@ -309,6 +309,7 @@
       </div>
 
       <div id="resWrap" style="display:none;">
+        <div id="hypAdvisor" aria-live="polite"></div>
         <div class="kpi-grid">
           <div class="kpi"><span id="k1Lbl">Resultado</span><strong id="k1Val">--</strong></div>
           <div class="kpi"><span id="k2Lbl">Valor p</span><strong id="k2Val">--</strong></div>
@@ -457,6 +458,7 @@
 <!-- BIVEC:FOOTER:END -->
 
 <script src="/shared/bivec-stats-core.js?v=20261227v293"></script>
+<script src="/shared/bivec-test-advisor.js?v=20261227v294"></script>
 <script>
 /* Exact Statistical Distribution Primitives (Gamma, Beta, Normal, Student-t, Chi-Square) in Pure Browser JS */
 (function () {
@@ -677,6 +679,15 @@
   }
 
   function renderResult(cfg) {
+    var advEl = document.getElementById("hypAdvisor");
+    if (advEl) {
+      if (cfg.advisorSpec && window.BivecTestAdvisor && typeof window.BivecTestAdvisor.recommend === "function") {
+        var rec = window.BivecTestAdvisor.recommend(cfg.advisorSpec);
+        advEl.innerHTML = rec ? window.BivecTestAdvisor.renderPillHtml(rec, "es") : "";
+      } else {
+        advEl.innerHTML = "";
+      }
+    }
     document.getElementById("k1Lbl").textContent = cfg.k1[0]; document.getElementById("k1Val").textContent = cfg.k1[1];
     document.getElementById("k2Lbl").textContent = cfg.k2[0]; document.getElementById("k2Val").textContent = cfg.k2[1];
     document.getElementById("k3Lbl").textContent = cfg.k3[0]; document.getElementById("k3Val").textContent = cfg.k3[1];
@@ -735,6 +746,7 @@
         ["r de Pearson (paramétrica)", String(n), fmt(rP, 3), fmtP(pP), fmt(rP * rP, 3), pP < 0.05 ? "Significativa" : "No significativa"]
       ];
       renderResult({
+        advisorSpec: { mode: "corr", x: x, y: y, lang: "es" },
         k1: ["Rho de Spearman (ρ)", fmt(rho, 3)],
         k2: ["Sig. bilateral (p)", fmtP(pS)],
         k3: ["Varianza compartida (ρ²)", fmt(rho * rho * 100, 1) + " %"],
@@ -824,6 +836,7 @@
         rows.splice(1, 0, ["Prueba exacta de Fisher (2 × 2)", "Exacta", "--", fmtP(pFisher)]);
       }
       renderResult({
+        advisorSpec: { mode: "chi2", matrix: matTrim, lang: "es" },
         k1: ["Chi-cuadrado (χ²)", fmt(chi2, 3)],
         k2: [hasFisher && lowPct > 20 ? "Fisher exacta (p)" : "Sig. asintótica (p)", fmtP(pPrimary)],
         k3: ["V de Cramér", fmt(cramerV, 3)],
@@ -891,6 +904,7 @@
         ["t de Student Welch (param.)", "t(" + fmt(dfW, 1) + ") = " + fmt(tW, 3), fmtP(pT), "d = " + fmt(dCohen, 3)]
       ];
       renderResult({
+        advisorSpec: { mode: "ind2", groups: [g1, g2], lang: "es" },
         k1: ["U de Mann-Whitney", fmt(U, 1)],
         k2: ["Sig. bilateral (p" + exactTag + ")", fmtP(pU)],
         k3: ["Efecto (r_rb / d)", fmt(rRb, 2) + " / " + fmt(dCohen, 2)],
@@ -960,6 +974,7 @@
         ["t pareada (paramétrica)", "t(" + (n - 1) + ") = " + fmt(tP, 3), fmtP(pT), "d_z = " + fmt(dz, 3)]
       ];
       renderResult({
+        advisorSpec: { mode: "pair", x: pre, y: post, lang: "es" },
         k1: ["Wilcoxon (W / Z)", fmt(W, 1) + " (" + fmt(Z, 2) + ")"],
         k2: ["Sig. bilateral (p" + wxTag + ")", fmtP(pW)],
         k3: ["Tamaño del efecto (r_rb)", fmt(rEff, 3)],
@@ -1044,6 +1059,7 @@
         }));
       }
       renderResult({
+        advisorSpec: { mode: "kw", groups: groups.map(function (g) { return g.vals; }), lang: "es" },
         k1: ["H de Kruskal-Wallis", fmt(H, 3)],
         k2: ["Sig. asintótica (p)", fmtP(p)],
         k3: ["Efecto (η²_H)", fmt(eps2, 3)],

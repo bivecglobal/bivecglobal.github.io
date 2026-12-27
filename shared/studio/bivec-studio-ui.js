@@ -30,6 +30,27 @@
     return sep === "," ? s.replace(".", ",") : s;
   }
 
+  const _auxLoaded = {};
+  function ensureAuxScript(src, globalKey, onReady) {
+    if (global[globalKey]) return true;
+    if (typeof document === "undefined") return false;
+    if (_auxLoaded[globalKey]) {
+      if (typeof onReady === "function") _auxLoaded[globalKey].push(onReady);
+      return false;
+    }
+    _auxLoaded[globalKey] = typeof onReady === "function" ? [onReady] : [];
+    const s = document.createElement("script");
+    s.src = src;
+    s.async = true;
+    s.onload = function () {
+      const cbs = _auxLoaded[globalKey] || [];
+      _auxLoaded[globalKey] = [];
+      cbs.forEach(fn => { try { fn(); } catch {} });
+    };
+    document.head.appendChild(s);
+    return false;
+  }
+
   class BivecStudioApp {
     constructor(rootEl, moduleId, lang) {
       this.root = rootEl;
@@ -382,6 +403,7 @@
         this.history = [];
         this.colFilter = {};
         this.colScrollTop = {};
+        this.piiDismissed = false;
         this.activeXlsxBuffer = isXlsx ? rawBuf : null;
         this.state.activeDatasetId = "";
         this.state.activeClass = null;
@@ -412,6 +434,7 @@
         this.history = [];
         this.colFilter = {};
         this.colScrollTop = {};
+        this.piiDismissed = false;
         this.state.activeClass = null;
         this.state.dataset = parsed;
         this.state.corpusText = "";
@@ -432,6 +455,7 @@
       this.activeXlsxBuffer = null;
       this.colFilter = {};
       this.colScrollTop = {};
+      this.piiDismissed = false;
       this.state.activeDatasetId = "";
       this.state.activeClass = null;
       if (this.moduleId === "iramuteq" && !/\t/.test(txt) && (txt.includes("****") || txt.split("\n").length >= 4)) {
@@ -1066,6 +1090,29 @@
           banners += `<div class="bvc-st-banner ok" id="stSmartGuide" style="flex-direction:column;align-items:flex-start;gap:.45rem;background:#F8FAFC;border-color:#CBD5E1;color:#0F172A;"><div style="display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px;"><span><strong>${esc(gTitle)}</strong></span><button type="button" id="stDismissGuideBtn" style="border:none;background:transparent;color:#64748B;cursor:pointer;font-weight:700;font-size:.9rem;padding:2px 6px;" aria-label="${esc(tr5("Cerrar", "Close", "Fechar", "Fermer", "Schließen"))}">✕</button></div><div style="display:flex;flex-wrap:wrap;gap:.4rem;">${guideBtns.join("")}</div></div>`;
         }
       }
+      let activePiiScan = null;
+      if (!this.state.activeDatasetId && !this.piiDismissed && this.state.dataset && Array.isArray(this.state.dataset.columns) && this.state.dataset.columns.length) {
+        if (ensureAuxScript("/shared/bivec-pii-guard.js?v=20261227v294", "BivecPiiGuard", () => this.renderDynamic())) {
+          activePiiScan = global.BivecPiiGuard.scanTable(this.state.dataset.columns, this.state.dataset.rows || [], { lang: this.lang });
+          if (activePiiScan && activePiiScan.hasPii) {
+            banners += global.BivecPiiGuard.renderBannerHtml(activePiiScan, this.lang, {
+              showDropBtn: true,
+              showDismissBtn: true,
+              dropBtnId: "stPiiDropBtn",
+              dismissBtnId: "stPiiDismissBtn"
+            });
+          }
+        }
+      }
+      if (this.moduleId === "bioplot" && this.lastResult && Array.isArray(this.lastResult.groups) && this.lastResult.groups.length >= 2) {
+        if (ensureAuxScript("/shared/bivec-test-advisor.js?v=20261227v294", "BivecTestAdvisor", () => this.renderDynamic())) {
+          const grps = this.lastResult.groups.map(g => g.values || []).filter(a => a.length >= 3);
+          if (grps.length >= 2) {
+            const rec = global.BivecTestAdvisor.recommend({ mode: grps.length === 2 ? "ind2" : "kw", groups: grps, lang: this.lang });
+            if (rec) banners += global.BivecTestAdvisor.renderPillHtml(rec, this.lang, { showLink: this.lang === "es" });
+          }
+        }
+      }
       if (this.moduleId === "roc" && this.lastResult && Array.isArray(this.lastResult.curves)) {
         const invCurves = this.lastResult.curves.filter(c => c.invertedWarning);
         if (invCurves.length) {
@@ -1080,6 +1127,32 @@
         banners += `<div class="bvc-st-banner info"><div>${esc(this.statusMsg)}</div></div>`;
       }
       bEl.innerHTML = banners;
+      const piiDropBtn = bEl.querySelector("#stPiiDropBtn");
+      if (piiDropBtn && activePiiScan && activePiiScan.piiColNames) {
+        piiDropBtn.addEventListener("click", () => {
+          const dsNow = this.state.dataset;
+          if (!dsNow || !Array.isArray(dsNow.columns)) return;
+          const keptCols = dsNow.columns.filter(c => !activePiiScan.piiColNames.has(c));
+          if (!keptCols.length) return;
+          const keptRows = (dsNow.rows || []).map(row => {
+            const obj = {};
+            keptCols.forEach(c => { obj[c] = row[c]; });
+            return obj;
+          });
+          this.state.dataset = global.BivecStudioIO.buildDatasetObject(keptCols, keptRows, Object.assign({}, dsNow.meta || {}));
+          this.applySmartDefaults(null);
+          this.saveUserFileToSession();
+          this.recomputeAndRender();
+        });
+      }
+      const piiDisBtn = bEl.querySelector("#stPiiDismissBtn");
+      if (piiDisBtn) {
+        piiDisBtn.addEventListener("click", () => {
+          this.piiDismissed = true;
+          const card = piiDisBtn.closest(".bvc-pii-banner");
+          if (card) card.remove();
+        });
+      }
       const sheetSel = bEl.querySelector("#stSheetSel");
       if (sheetSel) sheetSel.addEventListener("change", () => this.switchExcelSheet(sheetSel.value));
       const rstBtn = bEl.querySelector("#stResetDemoBtn");

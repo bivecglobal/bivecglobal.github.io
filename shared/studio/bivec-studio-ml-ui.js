@@ -443,7 +443,7 @@
         const text = await resp.text();
         const ds = global.BivecStudioIO.parseDelimitedText(text);
         if (ds && ds.meta) ds.meta.fileName = entry.id + ".csv";
-        this.applyDataset(ds, this.demoLabel(entry));
+        this.applyDataset(ds, this.demoLabel(entry), true);
       } catch (e) {
         this.showError(this.tr("Error al cargar dataset: ", "Error loading dataset: ", "Erro ao carregar dataset: ", "Erreur de chargement : ", "Fehler beim Laden des Datensatzes: ") + e.message);
       }
@@ -469,17 +469,72 @@
       }
     }
 
-    applyDataset(ds, label) {
+    applyDataset(ds, label, isDemo) {
       this.dataset = ds;
       this.datasetName = label || "dataset";
+      this.isDemoDataset = Boolean(isDemo);
+      this.piiDismissed = false;
       const sug = global.BivecStudioML.suggestDefaultColumns(ds);
       this.targetCol = sug.target || "__unsupervised__";
       this.predictorCols = sug.predictors || [];
       this.selectedTextCol = sug.textCol || "";
       this.lastNlpRes = null;
       this.renderSheetBar();
+      this.renderPiiBanner();
       this.renderControls();
       this.runTraining();
+    }
+
+    renderPiiBanner() {
+      const wrap = this.root.querySelector("#mlPiiWrap");
+      if (!wrap) return;
+      if (this.isDemoDataset || this.piiDismissed || !this.dataset || !Array.isArray(this.dataset.columns) || !this.dataset.columns.length) {
+        wrap.innerHTML = "";
+        return;
+      }
+      if (!global.BivecPiiGuard) {
+        if (!document.querySelector('script[data-bvc-pii="1"]')) {
+          const s = document.createElement("script");
+          s.src = "/shared/bivec-pii-guard.js?v=20261227v294";
+          s.async = true;
+          s.setAttribute("data-bvc-pii", "1");
+          s.onload = () => this.renderPiiBanner();
+          document.head.appendChild(s);
+        }
+        return;
+      }
+      const scan = global.BivecPiiGuard.scanTable(this.dataset.columns, this.dataset.rows || [], { lang: this.lang });
+      if (!scan || !scan.hasPii) {
+        wrap.innerHTML = "";
+        return;
+      }
+      wrap.innerHTML = global.BivecPiiGuard.renderBannerHtml(scan, this.lang, {
+        showDropBtn: true,
+        showDismissBtn: true,
+        dropBtnId: "mlPiiDropBtn",
+        dismissBtnId: "mlPiiDismissBtn"
+      });
+      const dropBtn = wrap.querySelector("#mlPiiDropBtn");
+      if (dropBtn) {
+        dropBtn.addEventListener("click", () => {
+          const keptCols = this.dataset.columns.filter(c => !scan.piiColNames.has(c));
+          if (!keptCols.length) return;
+          const keptRows = (this.dataset.rows || []).map(row => {
+            const obj = {};
+            keptCols.forEach(c => { obj[c] = row[c]; });
+            return obj;
+          });
+          const nextDs = global.BivecStudioIO.buildDatasetObject(keptCols, keptRows, Object.assign({}, this.dataset.meta || {}));
+          this.applyDataset(nextDs, this.datasetName, false);
+        });
+      }
+      const disBtn = wrap.querySelector("#mlPiiDismissBtn");
+      if (disBtn) {
+        disBtn.addEventListener("click", () => {
+          this.piiDismissed = true;
+          wrap.innerHTML = "";
+        });
+      }
     }
 
     detectHardware() {
@@ -512,6 +567,7 @@
             </div>
           </div>
           <div id="mlSheetWrap" style="margin-top:8px;display:none;"></div>
+          <div id="mlPiiWrap" style="margin-top:8px;"></div>
         </div>
 
         <div class="bvc-st-panel" style="margin-bottom:14px;">

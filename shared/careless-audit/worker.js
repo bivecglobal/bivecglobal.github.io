@@ -12,7 +12,7 @@ import {
   generateReproducibleRScript,
   generateAuditManifest,
   generateApa7AndPreregistration
-} from './core/exporters.js?v=5';
+} from './core/exporters.js?v=20261227v294';
 
 let currentRawInput = null;
 let currentFileName = 'dataset.csv';

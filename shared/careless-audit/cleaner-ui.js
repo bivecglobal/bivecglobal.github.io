@@ -569,7 +569,7 @@ class WorkerBridge {
     this.reqId = 1;
     this.pending = new Map();
     try {
-      this.worker = new Worker('/shared/careless-audit/worker.js?v=20261227v293', { type: 'module' });
+      this.worker = new Worker('/shared/careless-audit/worker.js?v=20261227v294', { type: 'module' });
       this.worker.onmessage = (ev) => {
         const { id, ok, error, ...rest } = ev.data || {};
         const p = this.pending.get(id);
@@ -1100,6 +1100,9 @@ export function mountCarelessCleaner(rootEl) {
       ${state.showColsPanel ? renderColsEditor(ds) : ''}
 
       <!-- Actionable Banners -->
+      ${(window.BivecPiiGuard && typeof window.BivecPiiGuard.scanTable === 'function' && !state.isDemo)
+        ? window.BivecPiiGuard.renderBannerHtml(window.BivecPiiGuard.scanTable(ds.headers || [], ds.rows || [], { lang: locale }), locale, { autoExcluded: state.excludePii })
+        : ''}
       ${unrevItems.length ? `<div class="ca-alert ca-alert-warn"><div class="ca-alert-row">
         <div><strong><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em;margin-right:4px;" aria-hidden="true"><polygon points="7.9 2 16.1 2 22 7.9 22 16.1 16.1 22 7.9 22 2 16.1 2 7.9 7.9 2"/><path d="M12 8v5"/><circle cx="12" cy="16.5" r="0.85" fill="currentColor" stroke="none"/></svg>${escHtml(t.unrevTitle)}: ${escHtml(unrevItems.map(u => ds.itemCols[u.itemIndex]?.name || `#${u.itemIndex + 1}`).join(', '))}</strong>${helpTip(ht.rev)}<br>${escHtml(t.unrevSub)}</div>
         <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
@@ -1160,7 +1163,7 @@ export function mountCarelessCleaner(rootEl) {
         <div class="ca-dl-opts">
           <label><input type="checkbox" id="caOptShorten" ${state.shortenHeaders ? 'checked' : ''} /> ${escHtml(t.optShorten)}</label>
           <label><input type="checkbox" id="caOptRev" ${state.revAppend ? 'checked' : ''} /> ${escHtml(t.optRevAppend)}</label>
-          <label><input type="checkbox" id="caOptPii" ${state.excludePii ? 'checked' : ''} /> ${escHtml(t.optExcludePii || (locale === 'en' ? 'Anonymize: exclude email columns on export (recommended)' : (locale === 'pt' ? 'Anonimizar: excluir colunas de e-mail ao exportar (recomendado)' : 'Anonimizar: excluir correos electrónicos al exportar (recomendado)')))}</label>
+          <label><input type="checkbox" id="caOptPii" ${state.excludePii ? 'checked' : ''} /> ${escHtml(locale === 'en' ? 'Anonymize: exclude emails, phones, IDs & names on export (recommended)' : (locale === 'pt' ? 'Anonimizar: excluir e-mails, telefones, CPF/IDs e nomes ao exportar (recomendado)' : 'Anonimizar: excluir correos, teléfonos, cédulas/DNI y nombres al exportar (recomendado)'))}</label>
           <label><input type="checkbox" id="caOptRecodeOnly" ${state.recodeOnly ? 'checked' : ''} /> ${escHtml(t.optRecodeOnly)}</label>
         </div>
       </div>
