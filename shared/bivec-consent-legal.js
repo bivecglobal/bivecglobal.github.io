@@ -409,6 +409,13 @@
         body: "La participación es completamente libre y voluntaria. El participante puede detenerse o cerrar la ventana antes de finalizar sin ningún perjuicio académico, clínico, laboral o personal."
       }
     ];
+    const isCorpSst = /^nom035|^mdt/i.test(opts?.instrument_id || "");
+    if (!isCorpSst) {
+      clauses.push({
+        title: "Aporte opcional a baremos e investigación abierta",
+        body: "Si al finalizar el cuestionario marcas libremente la casilla opcional (desmarcada por defecto y exclusiva para mayores de 18 años en ciencia abierta), tus puntajes numéricos, país y tiempos por ítem —100 % anónimos y sin ningún identificador personal— podrán sumarse a estudios normativos y baremos abiertos de BIVEC. Si no la marcas, no se incluirá en bases abiertas."
+      });
+    }
     if (isMinorCtx) {
       clauses.push({
         title: "Ámbito educativo y menores",
