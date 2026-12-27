@@ -36,7 +36,7 @@
   const COPY = {
     es: {
       fab: "Sugerencias",
-      fabAria: "Reportar un fallo, duda o sugerencia",
+      fabAria: "Sugerencias: reportar un fallo, duda o mejora",
       title: "¿Algo falló o tienes una sugerencia?",
       sub: "Tu mensaje llega directo al equipo fundador de BIVEC (sin subir archivos ni datos privados).",
       bug: "Fallo / Error",
@@ -52,7 +52,7 @@
     },
     pt: {
       fab: "Sugestões",
-      fabAria: "Relatar erro, dúvida ou sugestão",
+      fabAria: "Sugestões: relatar erro, dúvida ou melhoria",
       title: "Algo falhou ou tem uma sugestão?",
       sub: "Sua mensagem vai direto para o fundador da BIVEC (sem enviar arquivos nem dados privados).",
       bug: "Erro / Bug",
@@ -68,7 +68,7 @@
     },
     en: {
       fab: "Feedback",
-      fabAria: "Report a bug, question, or feature request",
+      fabAria: "Feedback: report a bug, question, or feature request",
       title: "Spot a bug or have a suggestion?",
       sub: "Sent directly to the BIVEC founder inbox (zero private files or PII attached).",
       bug: "Bug / Issue",
@@ -84,7 +84,7 @@
     },
     fr: {
       fab: "Avis / Bug",
-      fabAria: "Signaler un bug, poser une question ou suggérer une amélioration",
+      fabAria: "Avis / Bug : signaler un problème ou suggérer une amélioration",
       title: "Un bug ou une suggestion ?",
       sub: "Envoyé directement au fondateur de BIVEC (aucune donnée privée transmise).",
       bug: "Bug / Erreur",
@@ -100,7 +100,7 @@
     },
     de: {
       fab: "Feedback",
-      fabAria: "Fehler melden oder Verbesserung vorschlagen",
+      fabAria: "Feedback: Fehler melden oder Verbesserung vorschlagen",
       title: "Fehler entdeckt oder Idee?",
       sub: "Geht direkt an das BIVEC-Team (keine privaten Dateien oder Daten).",
       bug: "Fehler / Bug",

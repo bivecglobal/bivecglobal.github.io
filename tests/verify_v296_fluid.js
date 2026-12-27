@@ -251,7 +251,7 @@ async function check(name, fn) {
       assert(arr.length === 1 && /^20261227v29[6-9]$/.test(arr[0]), `Expected uniform v296+ on ${asset}, got: ${arr.join(", ")}`);
     }
     assert.deepStrictEqual(Array.from(assets["bivec-chrome.css"]), ["20261227v298"], "bivec-chrome.css must be v20261227v298");
-    assert.deepStrictEqual(Array.from(assets["bivec-chrome.js"]), ["20261227v298"], "bivec-chrome.js must be v20261227v298");
+    assert.deepStrictEqual(Array.from(assets["bivec-chrome.js"]), ["20261227v299"], "bivec-chrome.js must be v20261227v299");
     const cat = JSON.parse(read("catalog-source.json"));
     assert.strictEqual(cat.release, "29.9");
     assert.strictEqual(cat.pricing_usd.free_group_cap, 200);
@@ -310,7 +310,34 @@ async function check(name, fn) {
     }
   });
 
-  console.log(`\nALL ${passed}/${passed} v29.6-v29.9 FLUIDITY, CMD+K & SPACING CHECKS PASSED!`);
+  // 10. WCAG 2.1 AA statement (/accesibilidad/), WCAG 2.5.3 chrome compliance, humanized / & /v/, and dynamic 1-tap WebView banner
+  await check("10. WCAG 2.1 AA (/accesibilidad/), WCAG 2.5.3 chrome fixes, humanized / & /v/, and dynamic 1-tap WebView banner", () => {
+    const acc = read("accesibilidad/index.html");
+    assert(acc.includes("WCAG 2.1") && acc.includes("axe-core") && acc.includes("lab@somosbivec.com"), "/accesibilidad/ must contain WCAG 2.1 AA statement");
+    assert(read("sitemap.xml").includes("https://somosbivec.com/accesibilidad/"), "sitemap.xml must include /accesibilidad/");
+    assert(read("index.html").includes('href="/accesibilidad/"'), "Home footer must link /accesibilidad/");
+    assert(!read("index.html").includes('(MX, EC, CO, PE, CL, ES)'), "Home hero-sub must not list acronym soup");
+    assert(read("shared/bivec-ops.js").includes('fabAria: "Sugerencias:'), "bivec-ops.js must satisfy WCAG 2.5.3 label-content-name-mismatch");
+    assert(read("shared/bivec-cmdk.js").includes('class="bvc-cmdk-kbd" aria-hidden="true"') && read("index.html").includes('<kbd class="bvc-cmdk-kbd" aria-hidden="true">Ctrl K</kbd>'), "Cmd+K kbd hint must be aria-hidden for WCAG 2.5.3");
+    assert(read("v/index.html").includes('VERIFICACIÓN DE EMISIÓN · SIN DATOS PERSONALES') && !read("v/index.html").includes('document.getElementById("dosTopRight").textContent = "ECDSA P-256'), "/v/ idle view must not open with ECDSA P-256 jargon");
+
+    const dlJs = read("shared/bivec-download.js");
+    assert(dlJs.includes("Abrir en Chrome") && dlJs.includes("Copiar enlace para Safari") && dlJs.includes("bivec:wv_dismissed"), "bivec-download.js must render 1-tap Chrome/Safari + dismissible WebView bar");
+    for (const rel of [
+      "test-big-five-es/index.html",
+      "test-phq-gad-es/index.html",
+      "test-orientacion-vocacional/index.html",
+      "test-burnout-cbi/index.html",
+      "test-nom-035/index.html",
+      "test-riesgo-psicosocial-ecuador/index.html"
+    ]) {
+      const h = read(rel);
+      assert(h.includes('<div id="webviewBar" class="webview-bar no-print" hidden></div>'), `${rel} must keep #webviewBar dynamically populated and hidden by default`);
+      assert(h.includes("bivec-download.js?v=20261227v299"), `${rel} must load v299 bivec-download.js`);
+    }
+  });
+
+  console.log(`\nALL ${passed}/${passed} v29.6-v29.9 FLUIDITY, CMD+K, SPACING & WCAG CHECKS PASSED!`);
 })().catch((err) => {
   console.error("v29.6 VERIFICATION FAILED:", err);
   process.exit(1);

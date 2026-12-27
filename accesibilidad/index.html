@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Declaración de Accesibilidad (WCAG 2.1 AA) | BIVEC Open Lab</title>
+  <meta name="description" content="Declaración de accesibilidad digital WCAG 2.1 Nivel AA de BIVEC Open Lab: estado de conformidad verificado con axe-core, medidas técnicas, limitaciones conocidas y canal de contacto." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://somosbivec.com/accesibilidad/" />
+  <link rel="alternate" hreflang="es" href="https://somosbivec.com/accesibilidad/" />
+  <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/accesibilidad/" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:site_name" content="BIVEC Open Lab" />
+  <meta property="og:title" content="Declaración de Accesibilidad (WCAG 2.1 AA) | BIVEC Open Lab" />
+  <meta property="og:description" content="Compromiso y estado real de accesibilidad WCAG 2.1 Nivel AA en los tests psicométricos, calculadoras APA 7 y BIVEC Studio." />
+  <meta property="og:url" content="https://somosbivec.com/accesibilidad/" />
+  <meta property="og:image" content="https://somosbivec.com/og-bivec.png" />
+  <meta property="og:image:alt" content="BIVEC Open Lab, declaración de accesibilidad digital WCAG 2.1 AA" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Declaración de Accesibilidad (WCAG 2.1 AA) | BIVEC Open Lab" />
+  <meta name="twitter:description" content="Estado de conformidad WCAG 2.1 AA verificado con axe-core, navegación por teclado, contraste y canal directo para reportar barreras." />
+  <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://somosbivec.com/#organization",
+      "name": "BIVEC Open Lab",
+      "url": "https://somosbivec.com/",
+      "founder": {
+        "@type": "Person",
+        "name": "Jaime Alexander Imbaquingo Castro",
+        "sameAs": "https://orcid.org/0009-0001-3526-946X",
+        "@id": "https://somosbivec.com/nosotros/#person"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://somosbivec.com/accesibilidad/#webpage",
+      "name": "Declaración de Accesibilidad (WCAG 2.1 AA) | BIVEC Open Lab",
+      "url": "https://somosbivec.com/accesibilidad/",
+      "inLanguage": "es",
+      "isPartOf": { "@id": "https://somosbivec.com/#website" },
+      "publisher": { "@id": "https://somosbivec.com/#organization" },
+      "dateModified": "2026-12-27"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://somosbivec.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Accesibilidad", "item": "https://somosbivec.com/accesibilidad/" }
+      ]
+    }
+  ]
+}</script>
+  <style>
+    @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
+    :root {
+      --bg:#FFFFFF; --surface:#FFFFFF; --subtle:#F8FAFC; --ink:#0F172A; --muted:#475569; --muted-2:#475569;
+      --line:#E2E8F0; --line-strong:#CBD5E1; --brand:#142B47; --brand-h:#0D1E33; --brand-soft:#F1F5F9;
+      --ok:#0F766E; --ok-soft:#ECFDF5;
+      --font-sans:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    }
+    *, *::before, *::after { box-sizing:border-box; -webkit-tap-highlight-color:transparent !important; }
+    *:focus:not(:focus-visible) { outline:none !important; }
+    *:focus-visible { outline:2px solid var(--brand); outline-offset:2px; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-sans); line-height:1.64; -webkit-font-smoothing:antialiased; }
+    a { color:inherit; text-decoration:none; }
+    main { max-width:820px; margin:0 auto; padding:3.25rem 1.25rem 4.75rem; }
+    .eyebrow { display:inline-flex; align-items:center; gap:0.45rem; font-size:0.78rem; font-weight:600; color:var(--ok); background:var(--ok-soft); border:1px solid #A7F3D0; padding:0.28rem 0.8rem; border-radius:999px; margin-bottom:1rem; }
+    .eyebrow-dot { width:6px; height:6px; border-radius:50%; background:var(--ok); }
+    h1 { font-size:clamp(1.85rem, 3.8vw, 2.45rem); font-weight:700; letter-spacing:-0.03em; line-height:1.12; margin:0 0 0.7rem; color:var(--ink); }
+    .lead { font-size:1rem; color:var(--muted); margin:0 0 1.85rem; max-width:64ch; }
+    .meta-bar { display:flex; flex-wrap:wrap; gap:0.5rem 1.25rem; font-size:0.82rem; color:var(--muted); padding:0.75rem 1rem; background:var(--subtle); border:1px solid var(--line); border-radius:12px; margin:0 0 1.5rem; }
+    .meta-bar strong { color:var(--ink); }
+    .card { background:#fff; border:1px solid var(--line); border-radius:15px; padding:1.4rem 1.55rem; margin-bottom:1.1rem; }
+    .card h2 { margin:0 0 0.55rem; font-size:1.06rem; font-weight:700; color:var(--ink); letter-spacing:-0.015em; }
+    .card p, .card li { font-size:0.9rem; color:var(--muted); line-height:1.65; }
+    .card ul { margin:0.4rem 0 0; padding-left:1.15rem; }
+    .card li + li { margin-top:0.35rem; }
+    .card a { color:var(--brand); font-weight:600; text-decoration:underline; text-underline-offset:2px; }
+    .tbl-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:11px; margin:0.75rem 0 0.25rem; }
+    table { width:100%; border-collapse:collapse; font-size:0.84rem; }
+    th, td { padding:0.55rem 0.75rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; }
+    th { background:var(--subtle); color:var(--ink); font-weight:700; font-size:0.78rem; }
+    td { color:var(--muted); }
+    tr:last-child td { border-bottom:none; }
+    .pill-ok { display:inline-block; padding:0.12rem 0.52rem; border-radius:999px; font-size:0.74rem; font-weight:700; background:var(--ok-soft); color:var(--ok); }
+    @media (max-width: 720px) { main { padding:2.25rem 1rem 3.5rem; } }
+  </style>
+  <!-- BIVEC:CHROME:START -->
+  <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
+  <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
+  <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v298" />
+  <script src="/shared/bivec-chrome.js?v=20261227v299" defer></script>
+  <!-- BIVEC:CHROME:END -->
+</head>
+<body>
+<a class="bvc-skip-link" href="#main-content">Saltar al contenido principal</a>
+<!-- BIVEC:HEADER:START -->
+<header id="siteHeader" class="bvc-hdr">
+  <div class="bvc-hdr-in">
+    <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio">
+      <span class="bvc-brand-p">BIVEC
+      <span class="bvc-brand-a">Open Lab</span></span></a>
+
+    <nav class="bvc-nav" aria-label="Navegación principal">
+      <div class="bvc-nav-item" data-dd="tests">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTests">Tests <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdTests" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Tests validados">
+          <a class="bvc-dd-a" href="/evaluacion/"><strong>Ver los 7 instrumentos gratis</strong><span>Comparativa, modalidades y manuales</span></a>
+          <a class="bvc-dd-a" href="/big-five/"><strong>Big Five (Personalidad)</strong><span>120 preguntas · 30 facetas · IPIP-NEO-120</span></a>
+          <a class="bvc-dd-a" href="/phq-gad/"><strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong><span>Tamizaje clínico · 16 preguntas · baremos</span></a>
+          <a class="bvc-dd-a" href="/orientacion-vocacional/"><strong>Orientación Vocacional (Holland)</strong><span>30 actividades · carreras y salarios</span></a>
+          <a class="bvc-dd-a" href="/burnout-laboral/"><strong>Burnout Laboral (CBI-19)</strong><span>Desgaste personal, laboral y con clientes</span></a>
+          <a class="bvc-dd-a" href="/escala-rosenberg/"><strong>Autoestima de Rosenberg (RSES-10)</strong><span>10 ítems · baremos España y SPSS</span></a>
+          <a class="bvc-dd-a" href="/nom-035/" style="border-top:1px solid #E2E8F0;margin-top:0.25rem;padding-top:0.55rem;"><strong>NOM-035 México (STPS)</strong><span>Guías I, II y III · Ecuación 1 · Word Numeral 7.7</span></a>
+          <a class="bvc-dd-a" href="/riesgo-psicosocial-ecuador/"><strong>Riesgo Psicosocial Ecuador (MDT-58)</strong><span>Vigente 2026 (D.E. 255 / SUT) · Word y Plan Anual</span></a>
+        </div>
+      </div>
+
+      <div class="bvc-nav-item" data-dd="herramientas">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTools">Calculadoras <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdTools" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Calculadoras estadísticas APA 7">
+          <a class="bvc-dd-a" href="/studio/"><strong>BIVEC Studio (BioPlot · Tabla 1 · IRaMuTeQ)</strong><span>SPSS .sav, 600 DPI TIFF, ROC DeLong, Kaplan-Meier y Reinert Web</span></a>
+          <a class="bvc-dd-a" href="/herramientas/limpiar-encuestas-excel/"><strong>Limpiar encuestas Excel (1–5)</strong><span>Pasa Google Forms Likert a números y detecta azar</span></a>
+          <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega (ω)</strong><span>Fiabilidad Likert + tabla Word APA 7</span></a>
+          <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken (juicio de expertos)</strong><span>Validez de contenido con IC 95 %</span></a>
+          <a class="bvc-dd-a" href="/herramientas/correlacion-spearman-apa7/"><strong>Correlación Spearman y Pearson</strong><span>Tabla APA 7 lista para tesis</span></a>
+          <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk y K-S)</strong><span>Decide prueba paramétrica o no paramétrica</span></a>
+          <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado (22 países)</strong><span>Plantilla editable en Word (.docx)</span></a>
+          <a class="bvc-dd-a" href="/herramientas/" style="border-top:1px solid #E2E8F0;margin-top:0.25rem;padding-top:0.55rem;"><strong>Ver las 27 calculadoras gratis →</strong><span>Muestra, KR-20, Mann-Whitney, Chi², baremos y RCI</span></a>
+        </div>
+      </div>
+
+      <a class="bvc-nav-link" href="/studio/">BIVEC Studio</a>
+      <a class="bvc-nav-link" href="/tesis/">Para tesis</a>
+      <a class="bvc-nav-link" href="/instituciones/#planes">Planes</a>
+
+      <div class="bvc-nav-item" data-dd="comunidad">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdComm">Más <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdComm" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Recursos y transparencia">
+          <a class="bvc-dd-a" href="/colaborar/"><strong>Colaborar con baremos y tesis</strong><span>Valida tu base en el navegador</span></a>
+          <a class="bvc-dd-a" href="/v/"><strong>Verificar constancia (QR)</strong><span>Comprueba códigos y sellos de estudio</span></a>
+          <a class="bvc-dd-a" href="/nosotros/"><strong>Acerca del proyecto y ética</strong><span>Autoría, fuentes primarias y revisión abierta</span></a>
+          <a class="bvc-dd-a" href="/privacidad/"><strong>Privacidad y anonimato</strong><span>Sin nombres ni correos en los tests</span></a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="bvc-actions">
+      <button id="bvcCmdkTrigger" type="button" class="bvc-cmdk-trigger" aria-label="Buscar herramienta, test o pregunta — Ctrl K" title="Buscar herramienta, test o pregunta — Ctrl K"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><kbd class="bvc-cmdk-kbd" aria-hidden="true">Ctrl K</kbd></button>
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow"><span class="bvc-acct-out">Iniciar sesión</span><span class="bvc-acct-in"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span></span></a>
+      <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="bvcMobDrawer">
+        <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
+  <nav class="bvc-mob-list" aria-label="Navegación móvil"></nav>
+</div>
+<div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
+<!-- BIVEC:HEADER:END -->
+
+<main id="main-content">
+  <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Compromiso WCAG 2.1 Nivel AA · Verificado con axe-core</span>
+  <h1>Declaración de Accesibilidad</h1>
+  <p class="lead">En <strong>BIVEC Open Lab</strong> entendemos la ciencia abierta como ciencia utilizable por cualquier persona: estudiantes, docentes, profesionales y participantes con lectores de pantalla, navegación por teclado o pantallas móviles pequeñas.</p>
+
+  <div class="meta-bar">
+    <span><strong>Estándar objetivo:</strong> WCAG 2.1 Nivel AA</span>
+    <span><strong>Última auditoría automatizada:</strong> 27 dic 2026 (<code>axe-core</code>)</span>
+    <span><strong>Estado:</strong> Conformidad sustancial</span>
+  </div>
+
+  <section class="card">
+    <h2>1. Medidas de accesibilidad implementadas</h2>
+    <ul>
+      <li><strong>Navegación completa por teclado y salto directo:</strong> todas las páginas incluyen un enlace visible al foco <em>«Saltar al contenido principal»</em>, foco de alto contraste (<code>:focus-visible</code>), cierre de menús y modales con <code>Escape</code> y buscador global con <code>Ctrl+K</code> / <code>⌘K</code>.</li>
+      <li><strong>Contraste cromático y legibilidad:</strong> paleta calibrada para superar el mínimo WCAG AA (<code>≥ 4,5:1</code> en texto normal y <code>≥ 3:1</code> en controles y bordes interactivos), tipografía sin serifa <em>Inter</em> con cifras tabulares y modo de descanso visual nocturno en los cuestionarios largos.</li>
+      <li><strong>Uso cómodo con una mano en celular:</strong> áreas táctiles mínimas (<code>≥ 40–44 px</code>), cero desborde horizontal desde <code>360 px</code> de ancho y respeto estricto a <code>prefers-reduced-motion</code> para desactivar animaciones si tu sistema así lo prefiere.</li>
+      <li><strong>Semántica para lectores de pantalla:</strong> un único encabezado <code>&lt;h1&gt;</code> por página, regiones ARIA claras (<code>&lt;main&gt;</code>, <code>&lt;nav&gt;</code>, <code>role="dialog"</code>, <code>aria-live="polite"</code> en resultados dinámicos) y etiquetas explícitas vinculadas a cada campo de formulario.</li>
+      <li><strong>Lectura fácil y materiales alternativos:</strong> además de la aplicación web, cada escala principal ofrece cuadernillos imprimibles en PDF A4 (incluida tarjeta de apoyo 18 pt de alto contraste en PHQ-9/GAD-7).</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>2. Resultado de la auditoría técnica (axe-core · WCAG 2.1 A/AA)</h2>
+    <p>Verificamos automáticamente las 19 plantillas principales de <code>somosbivec.com</code> en Chrome real mediante <code>axe-core</code> (reglas <code>wcag2a</code>, <code>wcag2aa</code>, <code>wcag21a</code> y <code>wcag21aa</code>):</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Sección auditada</th><th>Violaciones críticas / serias</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td>Portada (<code>/</code>), catálogo (<code>/evaluacion/</code>) y planes (<code>/instituciones/</code>)</td><td>0</td><td><span class="pill-ok">Aprobado</span></td></tr>
+          <tr><td>6 aplicadores de tests (Big Five, PHQ-9/GAD-7, Holland, CBI-19, NOM-035, MDT-58)</td><td>0</td><td><span class="pill-ok">Aprobado</span></td></tr>
+          <tr><td>Panel de estudios (<code>/app/</code>), verificador (<code>/v/</code>) y colaborador (<code>/colaborar/</code>)</td><td>0</td><td><span class="pill-ok">Aprobado</span></td></tr>
+          <tr><td>Calculadoras APA 7, Limpiador de encuestas y BIVEC Studio</td><td>0</td><td><span class="pill-ok">Aprobado</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3. Limitaciones conocidas (declaradas con transparencia)</h2>
+    <ul>
+      <li><strong>Gráficos científicos vectoriales complejos:</strong> en BIVEC Studio (dendrogramas de Reinert/IRaMuTeQ, curvas ROC, Kaplan-Meier y gráficos BioPlot), la inspección visual fina dentro del lienzo SVG es menos descriptiva para lectores de pantalla. Para compensarlo, cada módulo ofrece la tabla numérica completa y exportación estructurada en Word (<code>.docx</code>), CSV y Excel (<code>.xlsx</code>).</li>
+      <li><strong>Evaluación manual con usuarios reales:</strong> las pruebas automatizadas con <code>axe-core</code> cubren contraste, estructura, etiquetas y ARIA, pero no reemplazan pruebas con personas usuarias de NVDA, JAWS o VoiceOver. Recibimos reportes directos para pulir cada flujo.</li>
+      <li><strong>Archivos externos subidos por usuarios:</strong> los archivos Excel/CSV cargados localmente por cada persona en las calculadoras dependen de su propia estructura de origen.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>4. Reportar una barrera de accesibilidad</h2>
+    <p>Si encuentras cualquier dificultad para responder un test, leer un resultado o usar una calculadora con teclado o lector de pantalla, escríbenos indicando la página y el dispositivo o lector utilizado:</p>
+    <ul>
+      <li><strong>Correo directo:</strong> <a href="mailto:lab@somosbivec.com">lab@somosbivec.com</a> (compromiso de respuesta en un máximo de 5 días hábiles).</li>
+      <li><strong>Botón rápido en cualquier página:</strong> usa el botón <em>«Sugerencias»</em> para enviarnos el aviso directo desde la pantalla donde ocurrió.</li>
+      <li><strong>Incidencias públicas:</strong> <a href="https://github.com/bivecglobal/bivecglobal.github.io/issues" target="_blank" rel="noopener noreferrer">GitHub Issues de BIVEC Open Lab</a>.</li>
+    </ul>
+  </section>
+</main>
+
+<!-- BIVEC:FOOTER:START -->
+<footer class="bvc-ftr">
+  <div class="bvc-ftr-in">
+    <div class="bvc-ftr-grid">
+      <div class="bvc-ftr-about">
+        <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio">
+          <span class="bvc-brand-p">BIVEC
+          <span class="bvc-brand-a">Open Lab</span></span></a>
+        <p>Proyecto independiente de psicometría abierta y gratuita en español, basado en instrumentos de dominio público y normativa oficial vigente.</p>
+        <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Tests e instrumentos</p>
+        <a href="/evaluacion/">Catálogo de instrumentos gratis</a>
+        <a href="/big-five/">Big Five (IPIP-NEO-120)</a>
+        <a href="/phq-gad/">PHQ-9 y GAD-7</a>
+        <a href="/orientacion-vocacional/">Orientación Vocacional (Holland)</a>
+        <a href="/burnout-laboral/">Burnout Laboral (CBI-19)</a>
+        <a href="/escala-rosenberg/">Autoestima de Rosenberg (RSES)</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Psicosocial LATAM</p>
+        <a href="/nom-035/">NOM-035 México (STPS)</a>
+        <a href="/riesgo-psicosocial-ecuador/">Riesgo Psicosocial Ecuador (MDT-58)</a>
+        <a href="/riesgo-psicosocial-ecuador/recursos/">Recursos MDT-58 / SUT Ecuador</a>
+        <a href="/riesgo-psicosocial-colombia/">Riesgo Psicosocial Colombia (Res. 2764)</a>
+        <a href="/riesgo-psicosocial-peru/">Riesgo Psicosocial Perú (SUNAFIL)</a>
+        <a href="/riesgo-psicosocial-chile/">Riesgo Psicosocial Chile (CEAL-SM)</a>
+        <a href="/riesgo-psicosocial-espana/">Riesgo Psicosocial España (F-PSICO 4.1)</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Tesis, Studio y calculadoras</p>
+        <a href="/studio/">BIVEC Studio (600 DPI · Tabla 1 · IRaMuTeQ)</a>
+        <a href="/herramientas/limpiar-encuestas-excel/">Limpiar encuestas Google Forms</a>
+        <a href="/tesis/">Guía y matriz para tesis</a>
+        <a href="/herramientas/">27 calculadoras APA 7 gratis</a>
+        <a href="/instituciones/#planes">Planes y capacidades</a>
+        <a href="/app/" rel="nofollow">Mi cuenta</a>
+      </div>
+
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Proyecto y API</p>
+        <a href="/nosotros/">Acerca del proyecto</a>
+        <a href="/impacto/">Transparencia y estado</a>
+        <a href="/privacidad/">Privacidad y anonimato</a>
+        <a href="/accesibilidad/">Accesibilidad (WCAG 2.1 AA)</a>
+        <a href="/terminos/">Términos y reembolsos</a>
+        <a href="/permanencia/">Preservación y DOIs</a>
+        <a href="/developers/">Para programadores (API y código)</a>
+        <a href="/en/">English Docs (EN)</a>
+      </div>
+    </div>
+    <div class="bvc-ftr-bot">
+      <span>© 2026 BIVEC Open Lab · Proyecto independiente de ciencia abierta</span>
+      <span>Anónimo por diseño · Fuentes primarias citadas · Licencias abiertas CC BY / MIT</span>
+    </div>
+  </div>
+</footer>
+<!-- BIVEC:FOOTER:END -->
+</body>
+</html>

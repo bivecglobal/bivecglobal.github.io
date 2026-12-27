@@ -6,11 +6,23 @@
   "site_url": "https://somosbivec.com",
   "api_url": "https://api.somosbivec.com",
   "inventory": {
-    "sitemap_html_urls": 139,
+    "sitemap_html_urls": 140,
     "sitemap_pdf_urls": 11,
-    "total_public_urls": 150,
-    "languages": ["es", "en", "pt", "fr", "de"],
-    "language_counts": { "es": 101, "en": 11, "pt": 11, "fr": 9, "de": 7 },
+    "total_public_urls": 151,
+    "languages": [
+      "es",
+      "en",
+      "pt",
+      "fr",
+      "de"
+    ],
+    "language_counts": {
+      "es": 102,
+      "en": 11,
+      "pt": 11,
+      "fr": 9,
+      "de": 7
+    },
     "psychometric_instruments_total": 7,
     "universal_scales": 5,
     "online_sst_suites": 2,

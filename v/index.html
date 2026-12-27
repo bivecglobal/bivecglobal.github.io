@@ -66,7 +66,7 @@
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
   <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v298" />
-  <script src="/shared/bivec-chrome.js?v=20261227v298" defer></script>
+  <script src="/shared/bivec-chrome.js?v=20261227v299" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -293,7 +293,7 @@
     </nav>
 
     <div class="bvc-actions">
-      <button id="bvcCmdkTrigger" type="button" class="bvc-cmdk-trigger" aria-label="Buscar herramienta, test o pregunta (Ctrl+K)" title="Buscar herramienta, test o pregunta (Ctrl+K)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><kbd class="bvc-cmdk-kbd">Ctrl K</kbd></button>
+      <button id="bvcCmdkTrigger" type="button" class="bvc-cmdk-trigger" aria-label="Buscar herramienta, test o pregunta — Ctrl K" title="Buscar herramienta, test o pregunta — Ctrl K"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><kbd class="bvc-cmdk-kbd" aria-hidden="true">Ctrl K</kbd></button>
       <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow"><span class="bvc-acct-out">Iniciar sesión</span><span class="bvc-acct-in"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span></span></a>
       <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="bvcMobDrawer">
         <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
@@ -335,9 +335,9 @@
 
       <!-- Direct lookup box shown prominently when arriving without QR/token -->
       <div id="directLookupWrap" class="no-print" style="margin-bottom:1.15rem;">
-        <label for="manualTokenInput" style="display:block;font-size:.82rem;font-weight:700;color:var(--ink-deep);margin-bottom:.4rem;">Ingresa un código de estudio (ej. EST-2026-01), enlace QR o firma digital:</label>
+        <label for="manualTokenInput" style="display:block;font-size:.82rem;font-weight:700;color:var(--ink-deep);margin-bottom:.4rem;">Pega el código de estudio (ej. EST-2026-01) o el enlace del código QR:</label>
         <div class="input-row">
-          <input id="manualTokenInput" type="text" placeholder="Ej.: EST-2026-01  ó  https://somosbivec.com/v/#..." aria-label="Código de estudio o enlace firmado" onkeydown="if(event.key==='Enter'){event.preventDefault();verifyManualInput();}" />
+          <input id="manualTokenInput" type="text" placeholder="Ej.: EST-2026-01  o  https://somosbivec.com/v/#..." aria-label="Código de estudio o enlace QR" onkeydown="if(event.key==='Enter'){event.preventDefault();verifyManualInput();}" />
           <button type="button" class="btn" onclick="verifyManualInput()">Verificar ahora</button>
           <button type="button" class="btn btn-soft" onclick="loadDemoVerification()">Ver ejemplo</button>
         </div>
@@ -358,7 +358,7 @@
 
   <!-- Local Bit-by-Bit SHA-256 File Integrity Verifier (collapsed by default on verified dossier!) -->
   <details id="shaToolBox" class="tool-card no-print">
-    <summary>Comprobar huella criptográfica (SHA-256 local) de un archivo recibido</summary>
+    <summary>Comprobar si un archivo recibido (.pdf, .xlsx o .csv) fue alterado (opcional)</summary>
     <div class="tool-body">
       <p style="margin:0 0 .8rem;font-size:.83rem;color:var(--slate);line-height:1.52;">Arrastra un archivo (<code>.csv</code>, <code>.xlsx</code>, <code>.pdf</code>) para calcular su huella SHA-256 exacta <strong>100 % dentro de tu navegador</strong> (el archivo nunca se sube a ningún servidor) y compararla contra una huella de archivo de referencia.</p>
       <label id="fileDrop" for="fileInput" class="drop-zone" tabindex="0" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('fileInput').click();}" style="display:block;">
@@ -442,6 +442,7 @@
         <a href="/nosotros/">Acerca del proyecto</a>
         <a href="/impacto/">Transparencia y estado</a>
         <a href="/privacidad/">Privacidad y anonimato</a>
+        <a href="/accesibilidad/">Accesibilidad (WCAG 2.1 AA)</a>
         <a href="/terminos/">Términos y reembolsos</a>
         <a href="/permanencia/">Preservación y DOIs</a>
         <a href="/developers/">Para programadores (API y código)</a>
@@ -534,7 +535,7 @@
     cfg = cfg || {};
     var cls = mode === "ok" ? "is-ok" : (mode === "err" ? "is-err" : "");
     var verdict = cfg.verdict || (mode === "ok" ? "VERIFICADO" : (mode === "err" ? "NO VÁLIDO" : "REGISTRO"));
-    var sub = cfg.sub || (mode === "err" ? "ALERTA DE INTEGRIDAD" : "ECDSA P-256 · 0 PII");
+    var sub = cfg.sub || (mode === "err" ? "ALERTA DE INTEGRIDAD" : "EMISIÓN OFICIAL · 0 PII");
     var m1 = cfg.line1 || (mode === "err" ? "FIRMA O CÓDIGO ALTERADO" : "VERIFICACIÓN PÚBLICA");
     var m2 = cfg.line2 || "somosbivec.com/v/";
     return '<div class="bvc-arch-stamp ' + cls + '" role="img" aria-label="Sello oficial BIVEC: ' + esc(verdict) + '">' +
@@ -559,14 +560,14 @@
   function setIdleState() {
     var card = document.getElementById("dossierCard");
     card.className = "dossier";
-    document.getElementById("dosTopRight").textContent = "ECDSA P-256 · SIN DATOS PERSONALES";
+    document.getElementById("dosTopRight").textContent = "VERIFICACIÓN DE EMISIÓN · SIN DATOS PERSONALES";
     document.getElementById("sealStampHost").innerHTML = buildOfficialStampHtml("idle", {
-      verdict: "REGISTRO", sub: "ECDSA P-256 · 0 PII", line1: "CONSULTA PÚBLICA", line2: "22 países (LATAM, España y EE. UU.)"
+      verdict: "REGISTRO", sub: "EMISIÓN OFICIAL · 0 PII", line1: "CONSULTA PÚBLICA", line2: "22 países (LATAM, España y EE. UU.)"
     });
     document.getElementById("certKicker").className = "seal-kicker";
     document.getElementById("certKicker").innerHTML = '<span class="seal-sq"></span> Registro Público de Verificación';
     document.getElementById("certHeadline").textContent = "Verificador Oficial de Constancias";
-    document.getElementById("certLead").textContent = "Escanea el QR de cualquier documento emitido por BIVEC Open Lab o ingresa abajo el código de estudio o enlace firmado para confirmar su autenticidad sin exponer datos personales.";
+    document.getElementById("certLead").textContent = "Confirma al instante si un informe, tabla o código de estudio fue emitido por BIVEC Open Lab y no fue alterado, sin crear cuenta y sin exponer datos personales.";
     document.getElementById("sealCodes").innerHTML = "";
     document.getElementById("kpiStripHost").innerHTML = "";
     document.getElementById("certDetails").innerHTML = "";

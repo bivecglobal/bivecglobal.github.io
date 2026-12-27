@@ -133,9 +133,7 @@
 
 <script>try{var _p=new URLSearchParams(location.search);if(_p.get("panel")||_p.get("estudio"))document.body.classList.add("boot-hide");if(_p.get("panel"))document.body.classList.add("panel-mode");if(_p.get("estudio"))document.body.classList.add("invite-mode");if(localStorage.getItem("bivec:session"))document.body.classList.add("has-sess");}catch(e){}</script>
 
-<div id="webviewBar" class="webview-bar no-print">
-  Estás en el navegador interno de WhatsApp/Instagram. Para evitar bloqueos al descargar el PDF o perder tu avance, ábrelo en <strong>Chrome o Safari</strong> (menú ⋮ → Abrir en navegador).
-</div>
+<div id="webviewBar" class="webview-bar no-print" hidden></div>
 <div class="top-progress no-print"><div id="topBar" class="top-progress-fill"></div></div>
 
 <header class="no-print">
@@ -657,6 +655,6 @@
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
 </button>
 <script>(function(){var t=document.getElementById("bivecTopBtn");if(!t)return;function u(){t.classList.toggle("show",window.scrollY > 420 && !(document.getElementById("view-quiz") && document.getElementById("view-quiz").style.display === "block"));}window.addEventListener("scroll",u,{passive:true});})();</script>
-<script src="../shared/bivec-download.js?v=20261227v293" defer></script>
+<script src="../shared/bivec-download.js?v=20261227v299" defer></script>
 </body>
 </html>

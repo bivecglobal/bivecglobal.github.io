@@ -94,7 +94,7 @@
   <script src="../shared/bivec-docx-apa7.js?v=20261227v293" defer></script>
   <script src="../shared/bivec-local-roster.js?v=20261227v293" defer></script>
   <script src="../shared/bivec-panel-partner.js?v=20261227v293" defer></script>
-  <script src="../shared/bivec-download.js?v=20261227v293" defer></script>
+  <script src="../shared/bivec-download.js?v=20261227v299" defer></script>
   <script src="./vocational-v2-engine.js?v=20261227v293" defer></script>
   <script src="../orientacion-vocacional/vocational-export.js?v=20261227v293" defer></script>
   <script src="./vocational-standalone.js?v=20261227v293" defer></script>
@@ -107,9 +107,7 @@
 
 <script>try{var _p=new URLSearchParams(location.search);if(_p.get("panel")||_p.get("estudio"))document.body.classList.add("boot-hide");if(_p.get("panel"))document.body.classList.add("panel-mode");if(_p.get("estudio"))document.body.classList.add("invite-mode");if(localStorage.getItem("bivec:session"))document.body.classList.add("has-sess");}catch(e){}</script>
 
-<div id="webviewBar" class="webview-bar no-print">
-  Estás en el navegador interno de WhatsApp o Instagram. Para descargar informes Word o PDF sin bloqueos, ábrelo en <strong>Chrome o Safari</strong> (menú ⋮ → Abrir en navegador).
-</div>
+<div id="webviewBar" class="webview-bar no-print" hidden></div>
 <div class="top-progress no-print"><div id="topBar" class="top-progress-fill"></div></div>
 
 <header class="no-print">

@@ -358,7 +358,8 @@
         kw: "espana fpsico f psico 4.1 insst riesgo psicosocial sst" },
       { id: "hub-studio", group: "page", url: u("studioHub"), title: "BIVEC Studio (Los 7 módulos bioestadísticos y ML)", sub: "Todo 100 % local en tu navegador · SPSS .sav · 600 DPI", kw: "studio hub inicio todos modulos" },
       { id: "hub-tools", group: "page", url: "/herramientas/", title: "Catálogo completo: 27 Calculadoras APA 7 gratis", sub: "Fiabilidad, validez, pruebas de hipótesis y plantillas Word", kw: "calculadoras herramientas catalogo lista todas" },
-      { id: "hub-planes", group: "page", url: "/instituciones/#planes", title: "Planes, Precios y Proforma PDF ($0 / $29 / $149)", sub: "Gratis hasta 200 personas · Pase de Estudio · Pro Anual", kw: "planes precios costo pagar proforma factura instituciones" }
+      { id: "hub-planes", group: "page", url: "/instituciones/#planes", title: "Planes, Precios y Proforma PDF ($0 / $29 / $149)", sub: "Gratis hasta 200 personas · Pase de Estudio · Pro Anual", kw: "planes precios costo pagar proforma factura instituciones" },
+      { id: "hub-acc", group: "page", url: "/accesibilidad/", title: "Declaración de Accesibilidad (WCAG 2.1 AA)", sub: "Auditoría axe-core, navegación por teclado, contraste y reporte de barreras", kw: "accesibilidad wcag contraste lector pantalla teclado a11y" }
     ];
 
     return items.map((it) => {
@@ -459,12 +460,13 @@
     const kbdLabel = isMac ? "⌘K" : "Ctrl K";
 
     // 1. Bind to existing static HTML button (0 ms CLS!) or inject fallback if missing
+    const btnAria = t.aria.replace(/\(Ctrl\+K\)/i, `— ${kbdLabel}`);
     let btn = document.getElementById("bvcCmdkTrigger");
     if (btn) {
-      btn.setAttribute("aria-label", t.aria);
-      btn.setAttribute("title", t.aria);
+      btn.setAttribute("aria-label", btnAria);
+      btn.setAttribute("title", btnAria);
       const kbdEl = btn.querySelector(".bvc-cmdk-kbd");
-      if (kbdEl) kbdEl.textContent = kbdLabel;
+      if (kbdEl) { kbdEl.setAttribute("aria-hidden", "true"); kbdEl.textContent = kbdLabel; }
     } else {
       const actions = document.querySelector(".bvc-actions");
       if (actions) {
@@ -472,9 +474,9 @@
         btn.id = "bvcCmdkTrigger";
         btn.type = "button";
         btn.className = "bvc-cmdk-trigger";
-        btn.setAttribute("aria-label", t.aria);
-        btn.setAttribute("title", t.aria);
-        btn.innerHTML = `${SEARCH_SVG}<kbd class="bvc-cmdk-kbd">${kbdLabel}</kbd>`;
+        btn.setAttribute("aria-label", btnAria);
+        btn.setAttribute("title", btnAria);
+        btn.innerHTML = `${SEARCH_SVG}<kbd class="bvc-cmdk-kbd" aria-hidden="true">${kbdLabel}</kbd>`;
         actions.insertBefore(btn, actions.firstChild);
       }
     }
