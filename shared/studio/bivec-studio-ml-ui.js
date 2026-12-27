@@ -973,7 +973,7 @@
 
     renderTabAuto(body, r) {
       if (r.task === "unsupervised") {
-        const diagSvg = global.BivecStudioMLCharts.renderDiagnosticsSvg(r);
+        const diagSvg = global.BivecStudioMLCharts.renderDiagnosticsSvg(r, { lang: this.lang });
         const optW = this.tr("★ Óptimo", "★ Optimal", "★ Ótimo", "★ Optimal", "★ Optimal");
         const kRows = r.kScores.map(ks => `<tr><td>k = ${ks.k}</td><td>${ks.silhouette.toFixed(4)}</td><td>${ks.k === r.kmeans.k ? optW : "—"}</td></tr>`).join("");
         body.innerHTML = this.wrapSvgBlock(diagSvg, "unsup", "bivec_kmeans_autoencoder") + `
@@ -983,7 +983,7 @@
         return;
       }
 
-      const mainSvg = global.BivecStudioMLCharts.renderLeaderboardAndXaiSvg(r);
+      const mainSvg = global.BivecStudioMLCharts.renderLeaderboardAndXaiSvg(r, { lang: this.lang });
       const isBin = r.task === "binary";
       const isReg = r.task === "regression";
       const thModel = esc(this.tr("Modelo", "Model", "Modelo", "Modèle", "Modell"));
@@ -1031,7 +1031,7 @@
 
     renderTabNN(body, r) {
       const nnObj = r.task === "unsupervised" ? r.autoencoder : r.deepNN;
-      const nnSvg = global.BivecStudioMLCharts.renderNeuralArchitectureAndLossSvg(nnObj);
+      const nnSvg = global.BivecStudioMLCharts.renderNeuralArchitectureAndLossSvg(nnObj, { lang: this.lang });
       const nnImps = (r.nnFeatureImportance || []).slice(0, 8);
       const impRows = nnImps.map((f, idx) => `<tr><td>#${idx + 1}</td><td>${esc(f.feature)}</td><td>+${f.importance.toFixed(4)}</td><td>${f.relPct.toFixed(0)}%</td></tr>`).join("");
 
@@ -1049,7 +1049,7 @@
     }
 
     renderTabDiag(body, r) {
-      const diagSvg = global.BivecStudioMLCharts.renderDiagnosticsSvg(r);
+      const diagSvg = global.BivecStudioMLCharts.renderDiagnosticsSvg(r, { lang: this.lang });
       if (r.task === "unsupervised") {
         const rowW = this.tr("Fila", "Row", "Linha", "Ligne", "Zeile");
         const clW = this.tr("Clúster", "Cluster", "Cluster", "Cluster", "Cluster");
@@ -1131,12 +1131,12 @@
 
       box.innerHTML = `
         <div>
-          <div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:#94A3B8;">${esc(this.t.simPredLbl)} · ${esc(bundle.modelLabel)}</div>
-          <div style="font-size:1.55rem;font-weight:800;margin-top:4px;color:#5EEAD4;">${mainDisplay}</div>
-          <div style="font-size:.75rem;color:#CBD5E1;margin-top:4px;">${esc(this.tr("Objetivo", "Target", "Alvo", "Cible", "Ziel"))}: ${esc(this.lastRes.targetCol)}</div>
+          <div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:#475569;font-weight:700;">${esc(this.t.simPredLbl)} · ${esc(bundle.modelLabel)}</div>
+          <div style="font-size:1.55rem;font-weight:800;margin-top:4px;color:#0F766E;">${mainDisplay}</div>
+          <div style="font-size:.75rem;color:#334155;margin-top:4px;">${esc(this.tr("Objetivo", "Target", "Alvo", "Cible", "Ziel"))}: ${esc(this.lastRes.targetCol)}</div>
         </div>
         <div>
-          <div style="font-size:.74rem;font-weight:700;color:#CBD5E1;margin-bottom:4px;">${esc(this.t.simDrivers)}</div>
+          <div style="font-size:.74rem;font-weight:700;color:#334155;margin-bottom:4px;">${esc(this.t.simDrivers)}</div>
           ${driversHtml}
         </div>
       `;
@@ -1402,7 +1402,7 @@
       const out = body.querySelector("#mlL3Output");
       if (!out || !this.lastNlpRes) return;
       const nlp = this.lastNlpRes;
-      const semSvg = global.BivecStudioMLCharts.renderSemanticMapSvg(nlp);
+      const semSvg = global.BivecStudioMLCharts.renderSemanticMapSvg(nlp, { lang: this.lang });
       const cWord = tr("Clúster", "Cluster", "Cluster", "Cluster", "Cluster");
       const termsHtml = (nlp.clusterTerms || []).map((terms, i) => `<span class="ml-hw-pill"><strong>${cWord} ${i + 1}:</strong> ${esc(terms.join(", ") || "—")}</span>`).join("");
       const sentColHead = nlp.taskMode === "embeddings"
@@ -1498,10 +1498,10 @@
       body.querySelector("#mlDlZip").addEventListener("click", async () => {
         if (!global.BivecStudioExport) return;
         const mainSvg = r.task === "unsupervised"
-          ? global.BivecStudioMLCharts.renderDiagnosticsSvg(r)
-          : global.BivecStudioMLCharts.renderLeaderboardAndXaiSvg(r);
-        const nnSvg = global.BivecStudioMLCharts.renderNeuralArchitectureAndLossSvg(r.task === "unsupervised" ? r.autoencoder : r.deepNN);
-        const diagSvg = global.BivecStudioMLCharts.renderDiagnosticsSvg(r);
+          ? global.BivecStudioMLCharts.renderDiagnosticsSvg(r, { lang: this.lang })
+          : global.BivecStudioMLCharts.renderLeaderboardAndXaiSvg(r, { lang: this.lang });
+        const nnSvg = global.BivecStudioMLCharts.renderNeuralArchitectureAndLossSvg(r.task === "unsupervised" ? r.autoencoder : r.deepNN, { lang: this.lang });
+        const diagSvg = global.BivecStudioMLCharts.renderDiagnosticsSvg(r, { lang: this.lang });
         await global.BivecStudioExport.exportAntiReviewerZip({
           moduleId: "neural_ml",
           baseName: "bivec_ml_neural",

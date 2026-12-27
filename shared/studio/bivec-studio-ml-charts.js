@@ -35,12 +35,190 @@
     return { svg, widthPx: w, heightPx: h, widthMm: 180 };
   }
 
+  const ML_I18N = {
+    es: {
+      panelLeaderboard: "Torneo AutoML",
+      panelXai: "Explicabilidad XAI (Importancia)",
+      noPredictors: "Sin predictores evaluables",
+      xaiAxis: "al permutar variable (validación)",
+      panelTopology: "Arquitectura Neural",
+      panelLoss: "Curva de Aprendizaje (Loss por Época)",
+      epochsAxis: "Época",
+      panelPca: "Mapa PCA 2D + K-Means++",
+      panelAe: "Detección de Anomalías (Autoencoder)",
+      alertsWord: "alertas",
+      thresholdP95: "Umbral P95",
+      sortedCases: "Casos ordenados por error MSE",
+      panelRoc: "Curva ROC Validada (Out-of-Fold)",
+      rocX: "1 − Especificidad (FPR)",
+      rocY: "Sensibilidad (TPR)",
+      panelCm: "Matriz de Confusión",
+      panelCmMulti: "Matriz de Confusión Multiclase",
+      actualPrefix: "Real:",
+      predPrefix: "Pred:",
+      recallByClass: "Recall por Clase (Out-of-Fold)",
+      obsVsPred: "Real vs. Predicho",
+      actualVal: "Valor Real",
+      predValCv: "Valor Predicho (CV)",
+      residVsPred: "Residuos vs. Predicho",
+      predValHat: "Valor Predicho (ŷ)",
+      panelSemantic: "Mapa Semántico 2D",
+      clusterWord: "Clúster",
+      panelSentiment: "Polaridad / Sentimiento del Corpus",
+      sentPos: "Positivo",
+      sentNeu: "Neutral",
+      sentNeg: "Negativo / Riesgo"
+    },
+    en: {
+      panelLeaderboard: "AutoML Benchmark",
+      panelXai: "Explainable AI (Permutation Importance)",
+      noPredictors: "No evaluable predictors",
+      xaiAxis: "when permuting feature (validation)",
+      panelTopology: "Neural Architecture",
+      panelLoss: "Learning Curve (Loss per Epoch)",
+      epochsAxis: "Epoch",
+      panelPca: "2D PCA Map + K-Means++",
+      panelAe: "Anomaly Detection (Autoencoder)",
+      alertsWord: "alerts",
+      thresholdP95: "P95 Threshold",
+      sortedCases: "Cases sorted by MSE error",
+      panelRoc: "Validated ROC Curve (Out-of-Fold)",
+      rocX: "1 − Specificity (FPR)",
+      rocY: "Sensitivity (TPR)",
+      panelCm: "Confusion Matrix",
+      panelCmMulti: "Multiclass Confusion Matrix",
+      actualPrefix: "Actual:",
+      predPrefix: "Pred:",
+      recallByClass: "Recall by Class (Out-of-Fold)",
+      obsVsPred: "Observed vs. Predicted",
+      actualVal: "Observed Value",
+      predValCv: "Predicted Value (CV)",
+      residVsPred: "Residuals vs. Predicted",
+      predValHat: "Predicted Value (ŷ)",
+      panelSemantic: "2D Semantic Map",
+      clusterWord: "Cluster",
+      panelSentiment: "Corpus Sentiment / Polarity",
+      sentPos: "Positive",
+      sentNeu: "Neutral",
+      sentNeg: "Negative / Risk"
+    },
+    pt: {
+      panelLeaderboard: "Torneio AutoML",
+      panelXai: "Explicabilidade XAI (Importância)",
+      noPredictors: "Sem preditores avaliáveis",
+      xaiAxis: "ao permutar variável (validação)",
+      panelTopology: "Arquitetura Neural",
+      panelLoss: "Curva de Aprendizado (Loss por Época)",
+      epochsAxis: "Época",
+      panelPca: "Mapa PCA 2D + K-Means++",
+      panelAe: "Detecção de Anomalias (Autoencoder)",
+      alertsWord: "alertas",
+      thresholdP95: "Limiar P95",
+      sortedCases: "Casos ordenados por erro MSE",
+      panelRoc: "Curva ROC Validada (Out-of-Fold)",
+      rocX: "1 − Especificidade (FPR)",
+      rocY: "Sensibilidade (TPR)",
+      panelCm: "Matriz de Confusão",
+      panelCmMulti: "Matriz de Confusão Multiclasse",
+      actualPrefix: "Real:",
+      predPrefix: "Prev:",
+      recallByClass: "Recall por Classe (Out-of-Fold)",
+      obsVsPred: "Observado vs. Previsto",
+      actualVal: "Valor Real",
+      predValCv: "Valor Previsto (CV)",
+      residVsPred: "Resíduos vs. Previsto",
+      predValHat: "Valor Previsto (ŷ)",
+      panelSemantic: "Mapa Semântico 2D",
+      clusterWord: "Cluster",
+      panelSentiment: "Polaridade / Sentimento do Corpus",
+      sentPos: "Positivo",
+      sentNeu: "Neutro",
+      sentNeg: "Negativo / Risco"
+    },
+    fr: {
+      panelLeaderboard: "Tournoi AutoML",
+      panelXai: "Explicabilité XAI (Importance)",
+      noPredictors: "Aucun prédicteur évaluable",
+      xaiAxis: "par permutation de variable (validation)",
+      panelTopology: "Architecture Neurale",
+      panelLoss: "Courbe d'apprentissage (Perte par époque)",
+      epochsAxis: "Époque",
+      panelPca: "Carte PCA 2D + K-Means++",
+      panelAe: "Détection d'anomalies (Autoencodeur)",
+      alertsWord: "alertes",
+      thresholdP95: "Seuil P95",
+      sortedCases: "Cas triés par erreur MSE",
+      panelRoc: "Courbe ROC validée (Out-of-Fold)",
+      rocX: "1 − Spécificité (FPR)",
+      rocY: "Sensibilité (TPR)",
+      panelCm: "Matrice de confusion",
+      panelCmMulti: "Matrice de confusion multiclasse",
+      actualPrefix: "Réel :",
+      predPrefix: "Préd :",
+      recallByClass: "Rappel par classe (Out-of-Fold)",
+      obsVsPred: "Observé vs. Prédit",
+      actualVal: "Valeur observée",
+      predValCv: "Valeur prédite (CV)",
+      residVsPred: "Résidus vs. Prédit",
+      predValHat: "Valeur prédite (ŷ)",
+      panelSemantic: "Carte sémantique 2D",
+      clusterWord: "Groupe",
+      panelSentiment: "Polarité / Sentiment du corpus",
+      sentPos: "Positif",
+      sentNeu: "Neutre",
+      sentNeg: "Négatif / Risque"
+    },
+    de: {
+      panelLeaderboard: "AutoML-Vergleich",
+      panelXai: "Erklärbare KI (Merkmalswichtigkeit)",
+      noPredictors: "Keine auswertbaren Prädiktoren",
+      xaiAxis: "bei Variablen-Permutation (Validierung)",
+      panelTopology: "Neuronale Architektur",
+      panelLoss: "Lernkurve (Verlust je Epoche)",
+      epochsAxis: "Epoche",
+      panelPca: "2D-PCA-Karte + K-Means++",
+      panelAe: "Anomalieerkennung (Autoencoder)",
+      alertsWord: "Warnungen",
+      thresholdP95: "P95-Schwelle",
+      sortedCases: "Fälle sortiert nach MSE-Fehler",
+      panelRoc: "Validierte ROC-Kurve (Out-of-Fold)",
+      rocX: "1 − Spezifität (FPR)",
+      rocY: "Sensitivität (TPR)",
+      panelCm: "Konfusionsmatrix",
+      panelCmMulti: "Mehrklassen-Konfusionsmatrix",
+      actualPrefix: "Real:",
+      predPrefix: "Prog:",
+      recallByClass: "Trefferquote je Klasse (Out-of-Fold)",
+      obsVsPred: "Beobachtet vs. Prognostiziert",
+      actualVal: "Beobachteter Wert",
+      predValCv: "Prognostizierter Wert (CV)",
+      residVsPred: "Residuen vs. Prognose",
+      predValHat: "Prognostizierter Wert (ŷ)",
+      panelSemantic: "Semantische 2D-Karte",
+      clusterWord: "Cluster",
+      panelSentiment: "Korpus-Polarität / Stimmung",
+      sentPos: "Positiv",
+      sentNeu: "Neutral",
+      sentNeg: "Negativ / Risiko"
+    }
+  };
+
+  function resolveLabels(labels) {
+    let code = "";
+    if (labels && labels.lang) code = String(labels.lang).slice(0, 2).toLowerCase();
+    else if (typeof document !== "undefined" && document.documentElement && document.documentElement.lang) {
+      code = String(document.documentElement.lang).slice(0, 2).toLowerCase();
+    }
+    const base = ML_I18N[code] || ML_I18N.es;
+    return Object.assign({}, base, labels || {});
+  }
+
   // --------------------------------------------------------------------------
   // 1. AutoML Leaderboard + Explainable AI (XAI) Permutation Importance
   // --------------------------------------------------------------------------
   function renderLeaderboardAndXaiSvg(res, labels) {
     const W = 940, H = 400;
-    const L = labels || {};
+    const L = resolveLabels(labels);
     const rows = (res.leaderboard || []).slice();
     const mName = res.winner ? res.winner.metrics.primaryMetricName : "Score";
     const isR2 = mName === "R²";
@@ -49,7 +227,7 @@
     const span = Math.max(0.1, maxVal - minVal);
 
     // Panel A: AutoML Leaderboard (x: 16..480)
-    let pA = `<text x="20" y="28" font-size="13.5" font-weight="700" fill="#0F172A">A. ${esc(L.panelLeaderboard || "Torneo AutoML")} (${res.kFolds}-Fold CV · ${esc(mName)})</text>`;
+    let pA = `<text x="20" y="28" font-size="13.5" font-weight="700" fill="#0F172A">A. ${esc(L.panelLeaderboard)} (${res.kFolds}-Fold CV · ${esc(mName)})</text>`;
     const ax0 = 178, ax1 = 448, ay0 = 52, rowH = 42;
     const xMap = v => ax0 + ((Math.max(minVal, Math.min(maxVal, v)) - minVal) / span) * (ax1 - ax0);
 
@@ -101,12 +279,12 @@
     let pB = `<line x1="498" y1="18" x2="498" y2="${H - 26}" stroke="#E2E8F0" stroke-width="1"/>`;
     // Panel B: XAI Feature Importance
     const imps = (res.featureImportance || []).slice(0, 8);
-    pB += `<text x="518" y="28" font-size="13.5" font-weight="700" fill="#0F172A">B. ${esc(L.panelXai || "Explicabilidad XAI (Importancia)")}</text>`;
+    pB += `<text x="518" y="28" font-size="13.5" font-weight="700" fill="#0F172A">B. ${esc(L.panelXai)}</text>`;
     const bx0 = 678, bx1 = 895, by0 = 56, brH = 38;
     const maxImp = imps.length ? Math.max(1e-5, imps[0].importance) : 1;
 
     if (!imps.length) {
-      pB += `<text x="710" y="190" text-anchor="middle" font-size="12" fill="#64748B">Sin predictores evaluables</text>`;
+      pB += `<text x="710" y="190" text-anchor="middle" font-size="12" fill="#64748B">${esc(L.noPredictors)}</text>`;
     } else {
       imps.forEach((f, i) => {
         const y = by0 + i * brH;
@@ -116,7 +294,7 @@
         pB += `<rect x="${bx0}" y="${y + 4}" width="${bw.toFixed(1)}" height="18" rx="4" fill="${col}" opacity="0.9"/>`;
         pB += `<text x="${(bx0 + bw + 6).toFixed(1)}" y="${y + 17}" font-size="10" font-weight="600" fill="#334155">+${fmt(f.importance, 3)}</text>`;
       });
-      pB += `<text x="${(bx0 + bx1) / 2}" y="${H - 22}" text-anchor="middle" font-size="10" fill="#64748B">Δ ${esc(mName)} ${esc(L.xaiAxis || "al permutar variable (validación)")}</text>`;
+      pB += `<text x="${(bx0 + bx1) / 2}" y="${H - 22}" text-anchor="middle" font-size="10" fill="#64748B">Δ ${esc(mName)} ${esc(L.xaiAxis)}</text>`;
     }
 
     return svgShell(W, H, pA + pB, "BIVEC AutoML & XAI");
@@ -127,13 +305,13 @@
   // --------------------------------------------------------------------------
   function renderNeuralArchitectureAndLossSvg(nnObj, labels) {
     const W = 940, H = 390;
-    const L = labels || {};
+    const L = resolveLabels(labels);
     const dims = nnObj.dims || [4, 16, 8, 1];
     const layers = nnObj.layers || [];
     const nLayers = dims.length;
 
     // Panel A: Visual Topology (x: 20..470)
-    let pA = `<text x="20" y="28" font-size="13.5" font-weight="700" fill="#0F172A">A. ${esc(L.panelTopology || "Arquitectura Neural")} [${dims.join(" → ")}] · ${nnObj.totalParams || 0} params</text>`;
+    let pA = `<text x="20" y="28" font-size="13.5" font-weight="700" fill="#0F172A">A. ${esc(L.panelTopology)} [${dims.join(" → ")}] · ${nnObj.totalParams || 0} params</text>`;
     const tx0 = 56, tx1 = 438, ty0 = 62, ty1 = 328;
     const maxShow = 8;
     const nodeCoords = [];
@@ -198,7 +376,7 @@
     // Panel B: Train vs Validation Loss Curve (x: 500..920)
     let pB = `<line x1="488" y1="18" x2="488" y2="${H - 24}" stroke="#E2E8F0" stroke-width="1"/>`;
     const hist = nnObj.history || [];
-    pB += `<text x="510" y="28" font-size="13.5" font-weight="700" fill="#0F172A">B. ${esc(L.panelLoss || "Curva de Aprendizaje (Loss por Época)")}</text>`;
+    pB += `<text x="510" y="28" font-size="13.5" font-weight="700" fill="#0F172A">B. ${esc(L.panelLoss)}</text>`;
 
     const gx0 = 556, gx1 = 906, gy0 = 58, gy1 = 324;
     if (hist.length >= 2) {
@@ -239,7 +417,7 @@
       // Legend & axes
       pB += `<line x1="650" y1="45" x2="670" y2="45" stroke="#2563EB" stroke-width="2.4"/><text x="675" y="48.5" font-size="10" fill="#334155">Train Loss</text>`;
       pB += `<line x1="755" y1="45" x2="775" y2="45" stroke="#7C3AED" stroke-width="2.4"/><text x="780" y="48.5" font-size="10" fill="#334155">Val Loss</text>`;
-      pB += `<text x="${(gx0 + gx1) / 2}" y="${gy1 + 30}" text-anchor="middle" font-size="10.5" fill="#475569">${esc(L.epochsAxis || "Época")} (1 – ${maxEp})</text>`;
+      pB += `<text x="${(gx0 + gx1) / 2}" y="${gy1 + 30}" text-anchor="middle" font-size="10.5" fill="#475569">${esc(L.epochsAxis)} (1 – ${maxEp})</text>`;
     }
 
     return svgShell(W, H, pA + pB, "BIVEC Deep Neural Network Topology and Learning Curve");
@@ -250,7 +428,7 @@
   // --------------------------------------------------------------------------
   function renderDiagnosticsSvg(res, labels) {
     const W = 940, H = 390;
-    const L = labels || {};
+    const L = resolveLabels(labels);
 
     // Case A: Unsupervised PCA + Autoencoder Anomaly Curve
     if (res.task === "unsupervised") {
@@ -260,7 +438,7 @@
       const v1 = (res.pca.varExplained[0] * 100).toFixed(1);
       const v2 = (res.pca.varExplained[1] * 100).toFixed(1);
 
-      let pA = `<text x="20" y="28" font-size="13.5" font-weight="700" fill="#0F172A">A. ${esc(L.panelPca || "Mapa PCA 2D + K-Means++")} (k=${k}, Silhouette=${fmt(res.kmeans.silhouette, 3)})</text>`;
+      let pA = `<text x="20" y="28" font-size="13.5" font-weight="700" fill="#0F172A">A. ${esc(L.panelPca)} (k=${k}, Silhouette=${fmt(res.kmeans.silhouette, 3)})</text>`;
       const x0 = 64, x1 = 448, y0 = 56, y1 = 330;
       let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
       pts.forEach(p => { minX = Math.min(minX, p[0]); maxX = Math.max(maxX, p[0]); minY = Math.min(minY, p[1]); maxY = Math.max(maxY, p[1]); });
@@ -281,7 +459,7 @@
       // Panel B: Autoencoder Reconstruction Error (Sorted)
       let pB = `<line x1="482" y1="18" x2="482" y2="${H - 24}" stroke="#E2E8F0" stroke-width="1"/>`;
       const ae = res.autoencoder;
-      pB += `<text x="504" y="28" font-size="13.5" font-weight="700" fill="#0F172A">B. ${esc(L.panelAe || "Detección de Anomalías (Autoencoder)")} · ${ae.nAnomalies} alertas</text>`;
+      pB += `<text x="504" y="28" font-size="13.5" font-weight="700" fill="#0F172A">B. ${esc(L.panelAe)} · ${ae.nAnomalies} ${esc(L.alertsWord)}</text>`;
       const sortedErr = (ae.errors || []).slice().sort((a, b) => a - b);
       const bx0 = 548, bx1 = 910, by0 = 56, by1 = 330;
       const maxE = Math.max(ae.thresholdP95 * 1.2, sortedErr[sortedErr.length - 1] || 1);
@@ -296,8 +474,8 @@
       pB += `<polyline points="${poly.join(" ")}" fill="none" stroke="#7C3AED" stroke-width="2.2"/>`;
       const py95 = ey(ae.thresholdP95);
       pB += `<line x1="${bx0}" y1="${py95.toFixed(1)}" x2="${bx1}" y2="${py95.toFixed(1)}" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="5,3"/>`;
-      pB += `<text x="${bx0 + 8}" y="${(py95 - 6).toFixed(1)}" font-size="10" font-weight="700" fill="#DC2626">Umbral P95 = ${fmt(ae.thresholdP95, 3)}</text>`;
-      pB += `<text x="${(bx0 + bx1) / 2}" y="${by1 + 24}" text-anchor="middle" font-size="10.5" fill="#475569">${esc(L.sortedCases || "Casos ordenados por error MSE")}</text>`;
+      pB += `<text x="${bx0 + 8}" y="${(py95 - 6).toFixed(1)}" font-size="10" font-weight="700" fill="#DC2626">${esc(L.thresholdP95)} = ${fmt(ae.thresholdP95, 3)}</text>`;
+      pB += `<text x="${(bx0 + bx1) / 2}" y="${by1 + 24}" text-anchor="middle" font-size="10.5" fill="#475569">${esc(L.sortedCases)}</text>`;
       return svgShell(W, H, pA + pB, "BIVEC PCA Clusters & Autoencoder Anomalies");
     }
 
@@ -305,7 +483,7 @@
 
     // Case B: Binary Classification (ROC Curve + Confusion Matrix)
     if (res.task === "binary") {
-      let pA = `<text x="20" y="28" font-size="13.5" font-weight="700" fill="#0F172A">A. ${esc(L.panelRoc || "Curva ROC Validada (Out-of-Fold)")} · AUC = ${fmt(wMet.auc, 3)}</text>`;
+      let pA = `<text x="20" y="28" font-size="13.5" font-weight="700" fill="#0F172A">A. ${esc(L.panelRoc)} · AUC = ${fmt(wMet.auc, 3)}</text>`;
       const rx0 = 70, rx1 = 420, ry0 = 56, ry1 = 330;
       const mx = v => rx0 + v * (rx1 - rx0);
       const my = v => ry1 - v * (ry1 - ry0);
@@ -320,20 +498,20 @@
       }
       const wPts = (wMet.rocCurve || []).map(pt => `${mx(pt.fpr).toFixed(1)},${my(pt.tpr).toFixed(1)}`).join(" ");
       pA += `<polyline points="${wPts}" fill="none" stroke="#0F766E" stroke-width="2.8"/>`;
-      pA += `<text x="${(rx0 + rx1) / 2}" y="${ry1 + 28}" text-anchor="middle" font-size="10.5" fill="#475569">1 − Especificidad (FPR)</text>`;
-      pA += `<text x="24" y="${(ry0 + ry1) / 2}" transform="rotate(-90 24 ${(ry0 + ry1) / 2})" text-anchor="middle" font-size="10.5" fill="#475569">Sensibilidad (TPR)</text>`;
+      pA += `<text x="${(rx0 + rx1) / 2}" y="${ry1 + 28}" text-anchor="middle" font-size="10.5" fill="#475569">${esc(L.rocX)}</text>`;
+      pA += `<text x="24" y="${(ry0 + ry1) / 2}" transform="rotate(-90 24 ${(ry0 + ry1) / 2})" text-anchor="middle" font-size="10.5" fill="#475569">${esc(L.rocY)}</text>`;
 
       // Panel B: 2x2 Confusion Matrix
       let pB = `<line x1="472" y1="18" x2="472" y2="${H - 24}" stroke="#E2E8F0" stroke-width="1"/>`;
-      pB += `<text x="500" y="28" font-size="13.5" font-weight="700" fill="#0F172A">B. ${esc(L.panelCm || "Matriz de Confusión")} (${esc(trunc(res.winner.label, 22))})</text>`;
+      pB += `<text x="500" y="28" font-size="13.5" font-weight="700" fill="#0F172A">B. ${esc(L.panelCm)} (${esc(trunc(res.winner.label, 22))})</text>`;
       const cm = wMet.confusion || [[0, 0], [0, 0]];
       const total = Math.max(1, cm[0][0] + cm[0][1] + cm[1][0] + cm[1][1]);
       const cx0 = 590, cy0 = 86, cell = 112;
       const cls = res.classes || ["0", "1"];
 
       for (let r = 0; r < 2; r++) {
-        pB += `<text x="${cx0 - 12}" y="${cy0 + r * cell + cell / 2 + 4}" text-anchor="end" font-size="11" font-weight="600" fill="#334155">Real: ${esc(trunc(cls[r], 12))}</text>`;
-        pB += `<text x="${cx0 + r * cell + cell / 2}" y="${cy0 - 14}" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Pred: ${esc(trunc(cls[r], 12))}</text>`;
+        pB += `<text x="${cx0 - 12}" y="${cy0 + r * cell + cell / 2 + 4}" text-anchor="end" font-size="11" font-weight="600" fill="#334155">${esc(L.actualPrefix)} ${esc(trunc(cls[r], 12))}</text>`;
+        pB += `<text x="${cx0 + r * cell + cell / 2}" y="${cy0 - 14}" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">${esc(L.predPrefix)} ${esc(trunc(cls[r], 12))}</text>`;
         for (let c = 0; c < 2; c++) {
           const val = cm[r][c];
           const frac = val / total;
@@ -354,7 +532,7 @@
       const cm = wMet.confusion || [];
       const K = cm.length || 1;
       const cls = res.classes || [];
-      let pA = `<text x="20" y="28" font-size="13.5" font-weight="700" fill="#0F172A">A. ${esc(L.panelCm || "Matriz de Confusión Multiclase")} (Acc = ${(wMet.accuracy * 100).toFixed(1)}%)</text>`;
+      let pA = `<text x="20" y="28" font-size="13.5" font-weight="700" fill="#0F172A">A. ${esc(L.panelCmMulti)} (Acc = ${(wMet.accuracy * 100).toFixed(1)}%)</text>`;
       const cx0 = 128, cy0 = 72;
       const cell = Math.min(72, Math.floor(250 / K));
       let maxCell = 1;
@@ -373,7 +551,7 @@
       }
 
       let pB = `<line x1="482" y1="18" x2="482" y2="${H - 24}" stroke="#E2E8F0" stroke-width="1"/>`;
-      pB += `<text x="504" y="28" font-size="13.5" font-weight="700" fill="#0F172A">B. Recall por Clase (Out-of-Fold)</text>`;
+      pB += `<text x="504" y="28" font-size="13.5" font-weight="700" fill="#0F172A">B. ${esc(L.recallByClass)}</text>`;
       const bx0 = 630, bx1 = 890, by0 = 66, brH = Math.min(44, Math.floor(260 / K));
       for (let c = 0; c < K; c++) {
         const rowSum = cm[c].reduce((a, b) => a + b, 0);
@@ -390,7 +568,7 @@
     // Case D: Regression (Observed vs Predicted + Residuals)
     const ys = wMet.ySample || [];
     const ps = wMet.predSample || [];
-    let pA = `<text x="20" y="28" font-size="13.5" font-weight="700" fill="#0F172A">A. Real vs. Predicho (R² = ${fmt(wMet.r2, 3)} · RMSE = ${fmt(wMet.rmse, 2)})</text>`;
+    let pA = `<text x="20" y="28" font-size="13.5" font-weight="700" fill="#0F172A">A. ${esc(L.obsVsPred)} (R² = ${fmt(wMet.r2, 3)} · RMSE = ${fmt(wMet.rmse, 2)})</text>`;
     const x0 = 68, x1 = 444, y0 = 56, y1 = 330;
     let lo = Infinity, hi = -Infinity;
     for (let i = 0; i < ys.length; i++) {
@@ -406,12 +584,12 @@
     for (let i = 0; i < ys.length; i++) {
       pA += `<circle cx="${mx(ys[i]).toFixed(1)}" cy="${my(ps[i]).toFixed(1)}" r="3.4" fill="#2563EB" fill-opacity="0.68"/>`;
     }
-    pA += `<text x="${(x0 + x1) / 2}" y="${y1 + 26}" text-anchor="middle" font-size="10.5" fill="#475569">Valor Real (${esc(trunc(res.targetCol, 22))})</text>`;
-    pA += `<text x="22" y="${(y0 + y1) / 2}" transform="rotate(-90 22 ${(y0 + y1) / 2})" text-anchor="middle" font-size="10.5" fill="#475569">Valor Predicho (CV)</text>`;
+    pA += `<text x="${(x0 + x1) / 2}" y="${y1 + 26}" text-anchor="middle" font-size="10.5" fill="#475569">${esc(L.actualVal)} (${esc(trunc(res.targetCol, 22))})</text>`;
+    pA += `<text x="22" y="${(y0 + y1) / 2}" transform="rotate(-90 22 ${(y0 + y1) / 2})" text-anchor="middle" font-size="10.5" fill="#475569">${esc(L.predValCv)}</text>`;
 
     // Panel B: Residuals
     let pB = `<line x1="482" y1="18" x2="482" y2="${H - 24}" stroke="#E2E8F0" stroke-width="1"/>`;
-    pB += `<text x="504" y="28" font-size="13.5" font-weight="700" fill="#0F172A">B. Residuos vs. Predicho (MAE = ${fmt(wMet.mae, 2)})</text>`;
+    pB += `<text x="504" y="28" font-size="13.5" font-weight="700" fill="#0F172A">B. ${esc(L.residVsPred)} (MAE = ${fmt(wMet.mae, 2)})</text>`;
     const bx0 = 556, bx1 = 910, by0 = 56, by1 = 330;
     const resids = ys.map((y, i) => y - ps[i]);
     let maxAbsR = 1e-6;
@@ -425,7 +603,7 @@
     for (let i = 0; i < resids.length; i++) {
       pB += `<circle cx="${rx(ps[i]).toFixed(1)}" cy="${ry(resids[i]).toFixed(1)}" r="3.2" fill="#7C3AED" fill-opacity="0.65"/>`;
     }
-    pB += `<text x="${(bx0 + bx1) / 2}" y="${by1 + 26}" text-anchor="middle" font-size="10.5" fill="#475569">Valor Predicho (ŷ)</text>`;
+    pB += `<text x="${(bx0 + bx1) / 2}" y="${by1 + 26}" text-anchor="middle" font-size="10.5" fill="#475569">${esc(L.predValHat)}</text>`;
     return svgShell(W, H, pA + pB, "BIVEC Regression Diagnostics");
   }
 
@@ -434,12 +612,12 @@
   // --------------------------------------------------------------------------
   function renderSemanticMapSvg(nlpRes, labels) {
     const W = 940, H = 360;
-    const L = labels || {};
+    const L = resolveLabels(labels);
     const pts = nlpRes.pca.points || [];
     const cl = nlpRes.kmeans.labels || [];
     const k = nlpRes.kmeans.k || 3;
 
-    let pA = `<text x="20" y="28" font-size="13.5" font-weight="700" fill="#0F172A">A. ${esc(L.panelSemantic || "Mapa Semántico 2D")} (${esc(nlpRes.engine)} · n=${nlpRes.nDocs})</text>`;
+    let pA = `<text x="20" y="28" font-size="13.5" font-weight="700" fill="#0F172A">A. ${esc(L.panelSemantic)} (${esc(nlpRes.engine)} · n=${nlpRes.nDocs})</text>`;
     const x0 = 56, x1 = 468, y0 = 52, y1 = 304;
     let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
     pts.forEach(p => { minX = Math.min(minX, p[0]); maxX = Math.max(maxX, p[0]); minY = Math.min(minY, p[1]); maxY = Math.max(maxY, p[1]); });
@@ -455,18 +633,18 @@
     }
     for (let c = 0; c < k; c++) {
       const lx = 58 + c * 138;
-      pA += `<circle cx="${lx}" cy="${y1 + 22}" r="4.5" fill="${PALETTE[c % PALETTE.length]}"/><text x="${lx + 9}" y="${y1 + 26}" font-size="10" font-weight="600" fill="#334155">Clúster ${c + 1} (${nlpRes.kmeans.counts[c]})</text>`;
+      pA += `<circle cx="${lx}" cy="${y1 + 22}" r="4.5" fill="${PALETTE[c % PALETTE.length]}"/><text x="${lx + 9}" y="${y1 + 26}" font-size="10" font-weight="600" fill="#334155">${esc(L.clusterWord)} ${c + 1} (${nlpRes.kmeans.counts[c]})</text>`;
     }
 
     // Panel B: Sentiment distribution
     let pB = `<line x1="496" y1="18" x2="496" y2="${H - 22}" stroke="#E2E8F0" stroke-width="1"/>`;
-    pB += `<text x="518" y="28" font-size="13.5" font-weight="700" fill="#0F172A">B. ${esc(L.panelSentiment || "Polaridad / Sentimiento del Corpus")}</text>`;
+    pB += `<text x="518" y="28" font-size="13.5" font-weight="700" fill="#0F172A">B. ${esc(L.panelSentiment)}</text>`;
     const sc = nlpRes.sentCounts || { Positive: 0, Neutral: 0, Negative: 0 };
     const total = Math.max(1, sc.Positive + sc.Neutral + sc.Negative);
     const items = [
-      { key: "Positive", label: L.sentPos || "Positivo", val: sc.Positive, col: "#059669" },
-      { key: "Neutral", label: L.sentNeu || "Neutral", val: sc.Neutral, col: "#64748B" },
-      { key: "Negative", label: L.sentNeg || "Negativo / Riesgo", val: sc.Negative, col: "#DC2626" }
+      { key: "Positive", label: L.sentPos, val: sc.Positive, col: "#059669" },
+      { key: "Neutral", label: L.sentNeu, val: sc.Neutral, col: "#64748B" },
+      { key: "Negative", label: L.sentNeg, val: sc.Negative, col: "#DC2626" }
     ];
     const bx0 = 640, bx1 = 885, by0 = 86;
     items.forEach((it, idx) => {

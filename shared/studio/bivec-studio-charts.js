@@ -208,22 +208,46 @@
           .slice(0, 4)
           .sort((a, b) => Math.abs(a.j - a.i) - Math.abs(b.j - b.i))
       : [];
-    const topHeadroom = sigPairs.length ? span * (0.14 + sigPairs.length * 0.11) : span * 0.09;
+    const topHeadroom = sigPairs.length ? span * (0.18 + sigPairs.length * 0.16) : span * 0.09;
     const botPad = style === "bar" && minY >= 0 ? 0 : span * 0.06;
     const yTicks = niceTicks(minY - botPad, dataTop + topHeadroom, 5);
     const yMin = yTicks[0], yMax = yTicks[yTicks.length - 1];
     const ySpan = Math.max(1e-12, yMax - yMin);
     const tickLabels = yTicks.map(tv => smartTickFmt(tv, ySpan, decSep));
     const maxTickW = Math.max(24, ...tickLabels.map(s => s.length * 6.8));
-    const padL = Math.max(70, Math.min(118, Math.ceil(maxTickW + 34)));
     const padR = 28;
-    const padT = hasSuperLegend ? 96 : 74;
+    const approxPw = w - Math.max(70, Math.min(118, Math.ceil(maxTickW + 34))) - padR;
+    const approxStep = approxPw / groups.length;
+    const rotateX = groups.length >= 5 || groups.some(grp => grp.name.length * 6.4 > approxStep * 0.88);
+    const firstRotChars = rotateX ? (Math.min(16, groups[0].name.length) + 7) : 0;
+    const padL = Math.max(70, Math.min(132, Math.ceil(Math.max(maxTickW + 34, firstRotChars * 4.6))));
+
+    // Pre-layout SuperPlot replicate legend rows so 5 long names wrap onto row 2 cleanly without clipping
+    const repColors = PALETTES.okabe;
+    const repLegendItems = [];
+    let superLegendRows = 0;
+    if (hasSuperLegend) {
+      let lx = padL, rowIdx = 0;
+      superLegendRows = 1;
+      repList.slice(0, 5).forEach((rn, rIdx) => {
+        const shortRn = trunc(rn, 14);
+        const itemW = Math.max(72, shortRn.length * 6.8 + 26);
+        if (lx > padL && lx + itemW > w - padR) {
+          lx = padL;
+          rowIdx = 1;
+          superLegendRows = 2;
+        }
+        repLegendItems.push({ rn: shortRn, rCol: repColors[rIdx % repColors.length], x: lx, y: 62 + rowIdx * 17 });
+        lx += itemW;
+      });
+    }
+    const extraBracketTop = sigPairs.length >= 3 ? (sigPairs.length - 2) * 14 : 0;
+    const padT = (hasSuperLegend ? (superLegendRows > 1 ? 112 : 96) : 74) + extraBracketTop;
 
     const pw = w - padL - padR;
     const xStep = pw / groups.length;
-    const rotateX = groups.length >= 5 || groups.some(grp => grp.name.length * 6.4 > xStep * 0.88);
-    const padB = rotateX ? 96 : 68;
-    const h = 460 + (rotateX ? 28 : 0) + (hasSuperLegend ? 18 : 0);
+    const padB = rotateX ? 98 : 68;
+    const h = 460 + (rotateX ? 30 : 0) + (hasSuperLegend ? (superLegendRows > 1 ? 34 : 18) : 0) + extraBracketTop;
     const ph = h - padT - padB;
     const yScale = (v) => padT + ph - ((v - yMin) / ySpan) * ph;
     const xCenter = (i) => padL + xStep * (i + 0.5);
@@ -236,16 +260,11 @@
     g += `<text x="${padL}" y="25" font-size="14.6" font-weight="700" fill="#0F172A">${escXml(trunc(titleRaw, 62))}</text>`;
     g += `<text x="${padL}" y="43" font-size="11.2" fill="#475569">${escXml(trunc(sub, 86))}</text>`;
 
-    // SuperPlot replicate legend on its own dedicated row below subtitle (never hits title!)
-    const repColors = PALETTES.okabe;
+    // SuperPlot replicate legend on dedicated row(s) below subtitle (never clips right edge or hits title!)
     if (hasSuperLegend) {
-      let lx = padL;
-      repList.slice(0, 5).forEach((rn, rIdx) => {
-        const rCol = repColors[rIdx % repColors.length];
-        const shortRn = trunc(rn, 14);
-        g += `<circle cx="${(lx + 5).toFixed(1)}" cy="62" r="4.2" fill="${rCol}" stroke="#0F172A" stroke-width="0.9"/>`;
-        g += `<text x="${(lx + 13).toFixed(1)}" y="65.5" font-size="10.2" fill="#334155">${escXml(shortRn)}</text>`;
-        lx += Math.max(66, shortRn.length * 6.2 + 24);
+      repLegendItems.forEach((it) => {
+        g += `<circle cx="${(it.x + 5).toFixed(1)}" cy="${it.y}" r="4.2" fill="${it.rCol}" stroke="#0F172A" stroke-width="0.9"/>`;
+        g += `<text x="${(it.x + 13).toFixed(1)}" y="${(it.y + 3.5).toFixed(1)}" font-size="10.2" fill="#334155">${escXml(it.rn)}</text>`;
       });
     }
 
@@ -356,16 +375,17 @@
       }
     });
 
-    // Automatic Prism-style Significance Brackets (clean vertical spacing, zero stacking!)
+    // Automatic Prism-style Significance Brackets (clean >=21px vertical spacing, zero stacking!)
     if (sigPairs.length) {
-      const baseTopY = Math.min(padT + ph - 20, yScale(dataTop) - 10);
-      const stepB = Math.min(22, Math.max(15, (baseTopY - (padT + 14)) / Math.max(1, sigPairs.length)));
+      const stepB = Math.max(21, Math.min(24, (Math.min(padT + ph - 20, yScale(dataTop) - 10) - (padT + 14)) / Math.max(1, sigPairs.length)));
+      const minStartY = padT + 16 + (sigPairs.length - 1) * stepB;
+      const baseTopY = Math.max(minStartY, Math.min(padT + ph - 20, yScale(dataTop) - 10));
       sigPairs.forEach((pr, bIdx) => {
         const x1 = xCenter(pr.i), x2 = xCenter(pr.j);
         const by = baseTopY - bIdx * stepB;
         const lbl = bracketMode === "pval" ? fmtPExpr(pr.pAdj, decSep, opts.apaNoZero) : pStars(pr.pAdj);
         g += `<path d="M${x1.toFixed(1)},${(by + 5).toFixed(1)} L${x1.toFixed(1)},${by.toFixed(1)} L${x2.toFixed(1)},${by.toFixed(1)} L${x2.toFixed(1)},${(by + 5).toFixed(1)}" fill="none" stroke="#0F172A" stroke-width="1.2"/>`;
-        g += `<text x="${((x1 + x2) / 2).toFixed(1)}" y="${(by - 3.5).toFixed(1)}" text-anchor="middle" font-size="${lbl === "ns" || bracketMode === "pval" ? "10.2" : "12.0"}" font-weight="700" fill="#0F172A">${escXml(lbl)}</text>`;
+        g += `<text x="${((x1 + x2) / 2).toFixed(1)}" y="${(by - 4.0).toFixed(1)}" text-anchor="middle" font-size="${lbl === "ns" || bracketMode === "pval" ? "10.2" : "12.0"}" font-weight="700" fill="#0F172A">${escXml(lbl)}</text>`;
       });
     }
 
@@ -510,8 +530,31 @@
     const yAxX = Math.max(17, padL - 46);
     g += `<text x="${yAxX}" y="${(padT + plotH / 2).toFixed(1)}" transform="rotate(-90 ${yAxX} ${(padT + plotH / 2).toFixed(1)})" text-anchor="middle" font-size="11.8" font-weight="600" fill="#0F172A">${escXml(trunc(opts.yLabel || ct.kmY || "Survival Probability", 34))}</text>`;
 
-    // X ticks using EXACT same xScale used for Number-at-Risk table below!
-    for (const tv of res.ticks) {
+    // Filter ticks so adjacent X-labels and Number-at-Risk columns are ALWAYS >= 34px apart
+    const visibleTickIdxs = [];
+    const lastTickIdx = res.ticks.length - 1;
+    const lastTickX = lastTickIdx >= 0 ? xScale(res.ticks[lastTickIdx]) : 0;
+    let prevTickX = -Infinity;
+    res.ticks.forEach((tv, tIdx) => {
+      const xx = xScale(tv);
+      if (tIdx === 0) {
+        visibleTickIdxs.push(tIdx);
+        prevTickX = xx;
+      } else if (tIdx === lastTickIdx) {
+        if (xx - prevTickX >= 28 || visibleTickIdxs.length === 1) {
+          visibleTickIdxs.push(tIdx);
+        } else {
+          visibleTickIdxs[visibleTickIdxs.length - 1] = tIdx;
+        }
+      } else if (xx - prevTickX >= 34 && lastTickX - xx >= 34) {
+        visibleTickIdxs.push(tIdx);
+        prevTickX = xx;
+      }
+    });
+
+    // X ticks using EXACT same xScale & visibleTickIdxs used for Number-at-Risk table below!
+    for (const tIdx of visibleTickIdxs) {
+      const tv = res.ticks[tIdx];
       const xx = xScale(tv);
       g += `<line x1="${xx.toFixed(1)}" y1="${padT + plotH}" x2="${xx.toFixed(1)}" y2="${padT + plotH + 5}" stroke="#0F172A" stroke-width="1.2"/>`;
       g += `<text x="${xx.toFixed(1)}" y="${padT + plotH + 19}" text-anchor="middle" font-size="10.8" fill="#334155">${escXml(smartTickFmt(tv, res.maxTime, decSep))}</text>`;
@@ -572,17 +615,18 @@
       });
     }
 
-    // UNIFIED NUMBER-AT-RISK TABLE (aligned pixel-perfect to xScale(tick)!)
+    // UNIFIED NUMBER-AT-RISK TABLE (aligned pixel-perfect to xScale(tick) with >=34px spacing!)
     g += `<line x1="${padL}" y1="${tableTop}" x2="${padL + pw}" y2="${tableTop}" stroke="#CBD5E1" stroke-width="1"/>`;
     g += `<text x="${padL - 8}" y="${tableTop + 16}" text-anchor="end" font-size="10.8" font-weight="700" fill="#0F172A">${escXml(atRiskLbl)}</text>`;
     res.atRiskMatrix.forEach((row, rIdx) => {
       const col = colors[rIdx % colors.length];
       const ry = tableTop + 34 + rIdx * rowH;
       g += `<text x="${padL - 8}" y="${ry}" text-anchor="end" font-size="10.6" font-weight="600" fill="${col}">${escXml(trunc(row.name, 18))}</text>`;
-      row.counts.forEach((cnt, tIdx) => {
+      for (const tIdx of visibleTickIdxs) {
+        const cnt = row.counts[tIdx];
         const xx = xScale(res.ticks[tIdx]);
         g += `<text x="${xx.toFixed(1)}" y="${ry}" text-anchor="middle" font-size="10.6" fill="#334155">${cnt}</text>`;
-      });
+      }
     });
 
     return buildSvgShell(w, h, g, Object.assign({ minFontPx: 10.2 }, opts));
@@ -704,7 +748,10 @@
     const activeClass = opts.activeClass || null;
     const decSep = opts.decSep || ".";
     const k = res.classes.length;
-    const w = Math.max(740, k * 144 + 56), h = 420;
+    const stackChi = k >= 5;
+    const w = Math.max(740, k * (stackChi ? 150 : 144) + 56);
+    const listH = stackChi ? 286 : 232;
+    const h = stackChi ? 474 : 420;
     const colW = (w - 56) / Math.max(1, k);
     let g = "";
     g += `<text x="28" y="25" font-size="14.8" font-weight="700" fill="#0F172A">${escXml(trunc(opts.title || ct.dendrogramTitle || "Reinert CHD Dendrogram", 68))}</text>`;
@@ -729,26 +776,33 @@
       const boxW = Math.min(168, colW - 12);
       const isAct = activeClass === cl.id;
       const strokeW = isAct ? 2.6 : 1.2;
-      const maxHdrChars = Math.max(12, Math.floor((boxW - 14) / 6.8));
-      const maxWordChars = Math.max(9, Math.floor((boxW - 62) / 6.3));
+      const maxHdrChars = Math.max(11, Math.floor((boxW - 14) / 6.8));
+      const maxWordChars = stackChi
+        ? Math.max(10, Math.floor((boxW - 18) / 6.4))
+        : Math.max(8, Math.floor((boxW - 72) / 6.5));
       const shortLbl = trunc(cl.label, maxHdrChars);
       g += `<g class="bvc-chd-col" data-class-id="${cl.id}" style="cursor:pointer;">`;
       g += `<rect x="${(cx - boxW / 2).toFixed(1)}" y="${barTop}" width="${boxW.toFixed(1)}" height="46" rx="7" fill="${col}" fill-opacity="${isAct ? "1" : "0.92"}" stroke="#0F172A" stroke-width="${isAct ? 2 : 0}"/>`;
       g += `<text x="${cx.toFixed(1)}" y="${barTop + 19}" text-anchor="middle" font-size="11.0" font-weight="700" fill="${ink}">${escXml(shortLbl)}</text>`;
       g += `<text x="${cx.toFixed(1)}" y="${barTop + 36}" text-anchor="middle" font-size="10.0" fill="${subInk}">${fmtNum(cl.pct, 1, decSep)}% (n=${cl.count})</text>`;
 
-      // Top chi2 characteristic words box
-      const listH = 232;
+      // Top chi2 characteristic words box (stacks chi2 onto line 2 when k>=5 to guarantee zero horizontal overlap!)
       g += `<rect x="${(cx - boxW / 2).toFixed(1)}" y="${barTop + 52}" width="${boxW.toFixed(1)}" height="${listH}" rx="7" fill="${isAct ? "#F8FAFC" : "#FFFFFF"}" stroke="${isAct ? col : "#CBD5E1"}" stroke-width="${strokeW}"/>`;
       cl.topWords.slice(0, 10).forEach((tw, wIdx) => {
-        const wy = barTop + 72 + wIdx * 20.5;
-        g += `<text x="${(cx - boxW / 2 + 9).toFixed(1)}" y="${wy.toFixed(1)}" font-size="10.5" font-weight="${wIdx < 3 ? "700" : "500"}" fill="#0F172A">${escXml(trunc(tw.word, maxWordChars))}</text>`;
-        g += `<text x="${(cx + boxW / 2 - 8).toFixed(1)}" y="${wy.toFixed(1)}" text-anchor="end" font-size="9.5" fill="#64748B">χ² ${fmtNum(tw.chi2, 1, decSep)}</text>`;
+        if (stackChi) {
+          const wy = barTop + 69 + wIdx * 26.8;
+          g += `<text x="${(cx - boxW / 2 + 9).toFixed(1)}" y="${wy.toFixed(1)}" font-size="10.4" font-weight="${wIdx < 3 ? "700" : "500"}" fill="#0F172A">${escXml(trunc(tw.word, maxWordChars))}</text>`;
+          g += `<text x="${(cx - boxW / 2 + 9).toFixed(1)}" y="${(wy + 11.4).toFixed(1)}" font-size="9.2" fill="#64748B">χ² ${fmtNum(tw.chi2, 1, decSep)}</text>`;
+        } else {
+          const wy = barTop + 72 + wIdx * 20.5;
+          g += `<text x="${(cx - boxW / 2 + 9).toFixed(1)}" y="${wy.toFixed(1)}" font-size="10.5" font-weight="${wIdx < 3 ? "700" : "500"}" fill="#0F172A">${escXml(trunc(tw.word, maxWordChars))}</text>`;
+          g += `<text x="${(cx + boxW / 2 - 8).toFixed(1)}" y="${wy.toFixed(1)}" text-anchor="end" font-size="9.5" fill="#64748B">χ² ${fmtNum(tw.chi2, 1, decSep)}</text>`;
+        }
       });
       g += `</g>`;
     });
 
-    return buildSvgShell(w, h, g, Object.assign({ minFontPx: 9.5 }, opts));
+    return buildSvgShell(w, h, g, Object.assign({ minFontPx: stackChi ? 9.2 : 9.5 }, opts));
   }
 
   function renderReinertAfcSvg(res, opts) {
@@ -784,6 +838,15 @@
     const overlaps = (b) => boxes.some(a =>
       !(b.x2 + padBox < a.x1 || b.x1 - padBox > a.x2 || b.y2 + padBox < a.y1 || b.y1 - padBox > a.y2)
     );
+    const overlapArea = (b) => {
+      let tot = 0;
+      for (const a of boxes) {
+        const ox1 = Math.max(b.x1 - padBox, a.x1), ox2 = Math.min(b.x2 + padBox, a.x2);
+        const oy1 = Math.max(b.y1 - padBox, a.y1), oy2 = Math.min(b.y2 + padBox, a.y2);
+        if (ox2 > ox1 && oy2 > oy1) tot += (ox2 - ox1) * (oy2 - oy1);
+      }
+      return tot;
+    };
     const inBounds = (b) => b.x1 >= padL + 6 && b.x2 <= padL + pw - 6 && b.y1 >= padT + 6 && b.y2 <= padT + ph - 6;
 
     const classPts = pts.filter(p => p.kind === "class");
@@ -803,8 +866,8 @@
       const bw = Math.max(66, shortLbl.length * 6.8 + 16);
       const bh = 22;
       const baseAng = Math.atan2(py - oy, px - ox);
-      const dirs = [0, 0.5, -0.5, 1.0, -1.0, 1.5, -1.5, Math.PI];
-      const radii = [18, 30, 44, 60];
+      const dirs = [0, 0.35, -0.35, 0.7, -0.7, 1.05, -1.05, 1.4, -1.4, 1.75, -1.75, 2.1, -2.1, 2.5, -2.5, Math.PI];
+      const radii = [18, 30, 44, 60, 78, 96, 118];
       let chosen = null;
       outerC: for (const rad of radii) {
         for (const da of dirs) {
@@ -816,9 +879,27 @@
         }
       }
       if (!chosen) {
-        const cx = Math.max(padL + bw / 2 + 6, Math.min(padL + pw - bw / 2 - 6, px));
-        const cy = Math.max(padT + bh / 2 + 6, Math.min(padT + ph - bh / 2 - 6, py - 22));
-        chosen = { x1: cx - bw / 2, y1: cy - bh / 2, x2: cx + bw / 2, y2: cy + bh / 2 };
+        // Collision-verified nearest free grid slot across plot area (never blindly forces px, py - 22!)
+        let bestFree = null, bestFreeDist = Infinity;
+        let bestMinOvl = null, bestMinOvlArea = Infinity;
+        for (let gy = padT + bh / 2 + 8; gy <= padT + ph - bh / 2 - 8; gy += 16) {
+          for (let gx = padL + bw / 2 + 8; gx <= padL + pw - bw / 2 - 8; gx += 22) {
+            const b = { x1: gx - bw / 2, y1: gy - bh / 2, x2: gx + bw / 2, y2: gy + bh / 2 };
+            const d2 = (gx - px) * (gx - px) + (gy - py) * (gy - py);
+            if (!overlaps(b)) {
+              if (d2 < bestFreeDist) { bestFreeDist = d2; bestFree = b; }
+            } else if (!bestFree) {
+              const oa = overlapArea(b) * 1000 + d2 * 0.001;
+              if (oa < bestMinOvlArea) { bestMinOvlArea = oa; bestMinOvl = b; }
+            }
+          }
+        }
+        chosen = bestFree || bestMinOvl || {
+          x1: Math.max(padL + 6, Math.min(padL + pw - bw - 6, px - bw / 2)),
+          y1: Math.max(padT + 6, Math.min(padT + ph - bh - 6, py - bh / 2 - 22)),
+          x2: Math.max(padL + 6, Math.min(padL + pw - bw - 6, px - bw / 2)) + bw,
+          y2: Math.max(padT + 6, Math.min(padT + ph - bh - 6, py - bh / 2 - 22)) + bh
+        };
       }
       boxes.push(chosen);
       const bx = (chosen.x1 + chosen.x2) / 2, by = (chosen.y1 + chosen.y2) / 2;

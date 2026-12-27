@@ -1082,17 +1082,19 @@
         }, true);
       }
     });
-    // 2. Add 1-click "Copiar cita APA 7 de BIVEC" button to the primary export toolbar (never duplicated)
+    // 2. Add 1-click "Copiar cita APA 7 de BIVEC" button to the primary export toolbar (never in Paste/Import bars!)
     if (!document.getElementById("bvcCiteSelfBtn")) {
       var exportBtn = Array.prototype.slice.call(document.querySelectorAll(".btn-row button")).find(function (b) {
-        return /word|docx|copiar p\u00e1rrafo|copiar tabla/i.test(b.textContent || "");
+        var label = (b.textContent || "").trim();
+        if (/\b(pegar|importar|cargar|pega)\b/i.test(label)) return false;
+        return /(descargar|exportar|generar)\b[^]*?(word|docx)|copiar\s+(p\u00e1rrafo|tabla)/i.test(label);
       });
-      var row = exportBtn ? exportBtn.closest(".btn-row") : null;
+      var row = exportBtn ? exportBtn.closest(".btn-row") : (!document.querySelector(".st-cite-mini") ? document.querySelector(".st-export-actions") : null);
       if (row) {
         var citeBtn = document.createElement("button");
         citeBtn.type = "button";
         citeBtn.id = "bvcCiteSelfBtn";
-        citeBtn.className = "btn btn-soft";
+        citeBtn.className = row.classList.contains("st-export-actions") ? "st-btn st-btn-sm" : "btn btn-soft";
         citeBtn.textContent = "Copiar cita APA 7 de BIVEC";
         citeBtn.title = getCurrentToolCitation();
         citeBtn.addEventListener("click", function () { copyBivecCitation(citeBtn); });

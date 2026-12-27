@@ -226,12 +226,12 @@ async function ensurePdfLibs(needViewer) {
     await loadScriptOnce("https://cdn.jsdelivr.net/npm/jspdf-autotable@5.0.2/dist/jspdf.plugin.autotable.min.js");
   }
   if (needViewer && typeof pdfjsLib === "undefined") {
-    await loadScriptOnce("/shared/bivec-pdfjs.js?v=20261227v290"); await window.BivecLoadPdfJs();
+    await loadScriptOnce("/shared/bivec-pdfjs.js?v=20261227v291"); await window.BivecLoadPdfJs();
   }
 }
 async function ensureBatteryZipLib() {
   if (!window.BivecBatteryZip) {
-    await loadScriptOnce("../shared/bivec-battery-zip.js?v=20261227v290");
+    await loadScriptOnce("../shared/bivec-battery-zip.js?v=20261227v291");
   }
 }
 async function ensureExcelLib() {
@@ -4920,7 +4920,7 @@ function openPanelLocalRoster() {
   };
   if (typeof window.XLSX !== "undefined") { runModal(); return; }
   const s = document.createElement("script");
-  s.src = "/shared/vendor/xlsx-0.20.3.full.min.js?v=20261227v290";
+  s.src = "/shared/vendor/xlsx-0.20.3.full.min.js?v=20261227v291";
   s.onload = runModal;
   s.onerror = runModal;
   document.head.appendChild(s);

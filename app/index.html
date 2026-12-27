@@ -10,22 +10,22 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://api.somosbivec.com" crossorigin>
-  <script src="../shared/bivec-paywall.js?v=20261227v290" defer></script>
-  <script src="../shared/bivec-consent-legal.js?v=20261227v290" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261227v291" defer></script>
+  <script src="../shared/bivec-consent-legal.js?v=20261227v291" defer></script>
   <style>
     @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
     @media (prefers-reduced-motion:no-preference) {
       .btn:active, .btn-primary:active, .btn-secondary:active, .btn-soft:active, .nav-pill:active, .seg-btn:active, .tpill:active, .likert-btn:active { transform:scale(0.98); }
     }
     :root {
-      --bg:#f8fafc; --surface:#ffffff; --subtle:#f1f5f9; --ink:#0f172a; --muted:#475569;
+      --bg:#ffffff; --surface:#ffffff; --subtle:#f8fafc; --ink:#0f172a; --muted:#475569;
       --line:#e2e8f0; --accent:#142B47; --accent-h:#0D1E33; --accent-soft:#eef2f7;
-      --ok:#0f766e; --ok-soft:#ecfdf5; --warn:#b45309; --err:#b91c1c;
+      --ok:#0f766e; --ok-soft:#ecfdf5; --warn:#b45309; --err:#991B1B;
     }
     *, *::before, *::after { box-sizing:border-box; -webkit-tap-highlight-color:transparent !important; }
     *:focus:not(:focus-visible) { outline:none !important; }
     *:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
-    body { margin:0; background:var(--bg); color:var(--ink); font-family:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.5; -webkit-font-smoothing:antialiased; }
+    body { margin:0; background:var(--bg); color:var(--ink); overflow-wrap:break-word; font-family:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.5; -webkit-font-smoothing:antialiased; }
     .bvc-skip-link { position:fixed; top:-120px; left:12px; z-index:300; background:#142B47; color:#fff !important; padding:0.6rem 1rem; border-radius:8px; font-size:0.86rem; font-weight:600; text-decoration:none !important; box-shadow:0 8px 24px rgba(15,23,42,0.24); transition:top 0.12s ease; }
     .bvc-skip-link:focus { top:12px; outline:2px solid #5EEAD4; outline-offset:2px; }
     .cat-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:1rem; }
@@ -296,7 +296,7 @@
     .card p { margin:0; font-size:0.82rem; color:var(--muted); }
 
     /* MODALS */
-    .modal-bg { position:fixed; inset:0; background:rgba(15,23,42,0.48); backdrop-filter:blur(2px); display:flex; align-items:center; justify-content:center; z-index:80; padding:1rem; opacity:0; visibility:hidden; pointer-events:none; transition:opacity 0.2s ease, visibility 0.2s ease; }
+    .modal-bg { position:fixed; inset:0; background:rgba(15,23,42,0.48); backdrop-filter:blur(2px); display:flex; align-items:center; justify-content:center; z-index:260; padding:1rem; opacity:0; visibility:hidden; pointer-events:none; transition:opacity 0.2s ease, visibility 0.2s ease; }
     .modal-bg.open { opacity:1; visibility:visible; pointer-events:auto; }
     #appDialogModal { z-index:9999; }
     @keyframes batDash { to { stroke-dashoffset:-16; } }
@@ -371,10 +371,16 @@
     @media (max-width: 380px) {
       .eval-card-acts .btn { padding:0 0.5rem; font-size:0.8rem; }
     }
-    .bivec-top-btn { position:fixed; right:18px; bottom:22px; z-index:44; width:40px; height:40px; border-radius:999px; border:1px solid #CBD5E1; background:rgba(255,255,255,0.96); color:#142B47; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 6px 18px rgba(15,23,42,0.10); opacity:0; pointer-events:none; transform:translateY(8px); transition:opacity 0.18s,transform 0.18s; }
+    .bivec-top-btn { position:fixed; right:18px; bottom:22px; z-index:43; width:40px; height:40px; border-radius:999px; border:1px solid #CBD5E1; background:rgba(255,255,255,0.96); color:#142B47; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 6px 18px rgba(15,23,42,0.10); opacity:0; pointer-events:none; transform:translateY(8px); transition:opacity 0.18s,transform 0.18s; }
     .bivec-top-btn.show { opacity:1; pointer-events:auto; transform:translateY(0); }
     @media (hover:hover) and (pointer:fine) { .bivec-top-btn:hover { border-color:var(--accent); background:var(--subtle); } }
-    @media (max-width:860px) { .bivec-top-btn { right:16px; bottom:calc(132px + env(safe-area-inset-bottom,0px)); width:38px; height:38px; } }
+    @media (max-width:860px) { .bivec-top-btn { right:16px; bottom:calc(136px + env(safe-area-inset-bottom,0px)); width:38px; height:38px; z-index:43; } }
+    .app-grid, .app-grid > * { min-width:0; }
+    body:has(.webview-bar.show) { padding-bottom:calc(96px + env(safe-area-inset-bottom,0px)) !important; }
+    body:has(.webview-bar.show) .bvc-ops-fab { bottom:calc(102px + env(safe-area-inset-bottom,0px)) !important; }
+    @media (hover:none) and (pointer:coarse) {
+      input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea { font-size:max(16px, 1rem) !important; }
+    }
   </style>
 <link rel="canonical" href="https://somosbivec.com/app/">
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
