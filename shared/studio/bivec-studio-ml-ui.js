@@ -431,7 +431,8 @@
       try {
         const resp = await fetch(entry.file);
         const text = await resp.text();
-        const ds = global.BivecStudioIO.parseDelimitedText(text, { fileName: entry.id + ".csv" });
+        const ds = global.BivecStudioIO.parseDelimitedText(text);
+        if (ds && ds.meta) ds.meta.fileName = entry.id + ".csv";
         this.applyDataset(ds, entry.label);
       } catch (e) {
         this.showError("Error loading dataset: " + e.message);
@@ -484,16 +485,16 @@
       this.root.innerHTML = `
         <div class="bvc-st-panel" style="margin-bottom:14px;">
           <div class="bvc-st-bar" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
-            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-              <label class="bvc-st-btn primary" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:9px;background:#0F172A;color:#FFF;font-size:.84rem;font-weight:700;">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0;max-width:100%;">
+              <label class="bvc-st-btn primary" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:9px;background:#0F172A;color:#FFF;font-size:.84rem;font-weight:700;max-width:100%;">
                 📂 ${esc(t.uploadBtn)}
                 <input id="mlFileIn" type="file" accept=".xlsx,.xls,.csv,.tsv,.sav,.zsav,.txt" style="display:none;" />
               </label>
-              <span id="mlDsMeta" style="font-size:.8rem;color:#475569;font-weight:600;"></span>
+              <span id="mlDsMeta" style="font-size:.8rem;color:#475569;font-weight:600;word-break:break-word;"></span>
             </div>
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:nowrap;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;max-width:100%;flex:1 1 240px;justify-content:flex-end;">
               <label for="mlDemoSel" style="font-size:.76rem;color:#64748B;font-weight:600;white-space:nowrap;">${esc(t.demoLabel)}:</label>
-              <select id="mlDemoSel" style="padding:8px 10px;border-radius:8px;border:1px solid #CBD5E1;font-size:.82rem;background:#FFF;color:#0F172A;max-width:260px;">${demoOpts}</select>
+              <select id="mlDemoSel" style="padding:8px 10px;border-radius:8px;border:1px solid #CBD5E1;font-size:.82rem;background:#FFF;color:#0F172A;min-width:0;max-width:100%;flex:1 1 180px;">${demoOpts}</select>
             </div>
           </div>
           <div id="mlSheetWrap" style="margin-top:8px;display:none;"></div>

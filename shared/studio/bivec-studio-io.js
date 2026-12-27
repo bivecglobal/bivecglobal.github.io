@@ -230,7 +230,7 @@
 
   function parseDelimitedText(text, forcedDelim) {
     let clean = String(text || "").replace(/^\uFEFF/, "");
-    const delim = forcedDelim || detectDelimiter(clean);
+    const delim = (typeof forcedDelim === "string" && forcedDelim.length) ? forcedDelim : detectDelimiter(clean);
     const rows = [];
     let row = [], field = "", inQ = false;
     for (let i = 0; i < clean.length; i++) {
