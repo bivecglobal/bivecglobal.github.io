@@ -747,9 +747,9 @@
     const ct = opts.chartText || {};
     const colors = PALETTES[opts.palette || "okabe"] || PALETTES.okabe;
     const activeClass = opts.activeClass || null;
-    const w = 720, h = 456;
+    const w = 720, h = 472;
     const frameX = 14, frameY = 52, frameW = w - 28, frameH = h - 66;
-    const padL = 74, padR = 74, padT = 84, padB = 50;
+    const padL = 78, padR = 78, padT = 92, padB = 56;
     const pw = w - padL - padR, ph = h - padT - padB;
     const sim = res && res.similitud;
     if (!sim || !sim.nodes || sim.nodes.length < 4) {
@@ -787,9 +787,9 @@
 
     // Reserve collision boxes BEFORE drawing so edge-weight pills NEVER touch word labels!
     const boxes = [];
-    const padBox = 4;
+    const padBox = 2.5;
     const overlaps = (b) => boxes.some(o => !(b.x2 + padBox < o.x1 || b.x1 - padBox > o.x2 || b.y2 + padBox < o.y1 || b.y1 - padBox > o.y2));
-    const inBounds = (b) => b.x1 >= frameX + 8 && b.x2 <= frameX + frameW - 8 && b.y1 >= frameY + 8 && b.y2 <= frameY + frameH - 8;
+    const inBounds = (b) => b.x1 >= frameX + 6 && b.x2 <= frameX + frameW - 6 && b.y1 >= frameY + 6 && b.y2 <= frameY + frameH - 6;
 
     let layerHalos = "", layerEdges = "", layerEdgePills = "", layerLeaders = "", layerCircles = "", layerLabels = "";
 
@@ -810,10 +810,10 @@
       layerHalos += `<ellipse cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" rx="${Math.min(165, rx).toFixed(1)}" ry="${Math.min(115, ry).toFixed(1)}" fill="${col}" fill-opacity="${dim ? 0.025 : 0.085}" stroke="${col}" stroke-opacity="${dim ? 0.08 : 0.24}" stroke-dasharray="4,3"/>`;
     }
 
-    // Pre-reserve node circles so edge-weight pills never sit right on top of a node
+    // Pre-reserve node circles so edge-weight pills and labels never sit on top of circles
     const nodeMeta = nodes.map(nd => {
       const px = xS(nd.x), py = yS(nd.y);
-      const r = 5.5 + 10.0 * Math.sqrt((nd.freq || 1) / maxFreq);
+      const r = 5.5 + 9.5 * Math.sqrt((nd.freq || 1) / maxFreq);
       return { nd, px, py, r };
     });
     for (const nm of nodeMeta) {
@@ -833,7 +833,7 @@
       const edgeLen = Math.hypot(x2 - x1, y2 - y1);
       if (e.isMst && edgeLen >= 46 && e.weight >= Math.max(2, Math.ceil(maxW * 0.45)) && !dim) {
         const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
-        const pb = { x1: mx - 11, y1: my - 7.5, x2: mx + 11, y2: my + 7.5 };
+        const pb = { x1: mx - 10.5, y1: my - 7, x2: mx + 10.5, y2: my + 7 };
         if (inBounds(pb) && !overlaps(pb)) {
           boxes.push(pb);
           layerEdgePills += `<rect x="${(mx - 10).toFixed(1)}" y="${(my - 6.5).toFixed(1)}" width="20" height="13" rx="6.5" fill="#FFFFFF" stroke="${col}" stroke-opacity="0.48" stroke-width="0.9"/>`;
@@ -842,24 +842,29 @@
       }
     }
 
-    // 3. Proportional Nodes + Strict Zero-Overlap Word Labels (100% node coverage!)
+    // 3. Proportional Nodes + Exact Ellipse-Hugging Zero-Overlap Word Labels (100% node coverage!)
     const sorted = nodeMeta.slice().sort((a, b) => (b.nd.freq || 0) - (a.nd.freq || 0));
+    const angles16 = [
+      -Math.PI / 2, Math.PI / 2, 0, Math.PI,
+      -Math.PI / 4, Math.PI / 4, -3 * Math.PI / 4, 3 * Math.PI / 4,
+      -Math.PI / 8, Math.PI / 8, -3 * Math.PI / 8, 3 * Math.PI / 8,
+      -5 * Math.PI / 8, 5 * Math.PI / 8, -7 * Math.PI / 8, 7 * Math.PI / 8
+    ];
+    const gaps = [4, 9, 15, 22, 30, 40];
     for (const { nd, px, py, r } of sorted) {
       const col = colors[(nd.classId - 1) % colors.length];
       const dim = activeClass && activeClass !== nd.classId;
       layerCircles += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${r.toFixed(1)}" fill="${col}" fill-opacity="${dim ? 0.20 : 0.92}" stroke="#FFFFFF" stroke-width="1.8"><title>${escXml(nd.label)} (n=${nd.freq}, χ²=${(nd.chi2 || 0).toFixed(1)})</title></circle>`;
 
-      const fs = r >= 12 ? 11.4 : (r >= 9 ? 10.4 : 9.6);
-      const lbl = nd.label.slice(0, 15);
-      const bw = Math.max(32, lbl.length * fs * 0.62 + 8);
-      const bh = fs + 4;
-      const radii = [r + bh / 2 + 4, r + bh / 2 + 13, r + bh / 2 + 24, r + bh / 2 + 36, r + bh / 2 + 52];
-      const angles = [-Math.PI / 2, Math.PI / 2, 0, Math.PI, -Math.PI / 4, Math.PI / 4, -3 * Math.PI / 4, 3 * Math.PI / 4, -Math.PI / 8, Math.PI / 8, -3 * Math.PI / 8, 3 * Math.PI / 8];
+      const fs = r >= 12 ? 11.0 : (r >= 9 ? 10.0 : 9.3);
+      const lbl = nd.label.slice(0, 14);
+      const bw = Math.max(28, lbl.length * fs * 0.58 + 6);
+      const bh = fs + 3.5;
       let chosen = null;
-      outerS: for (const rad of radii) {
-        for (const ang of angles) {
-          const cx = px + Math.cos(ang) * rad;
-          const cy = py + Math.sin(ang) * rad;
+      outerS: for (const gap of gaps) {
+        for (const ang of angles16) {
+          const cx = px + Math.cos(ang) * (r + bw / 2 + gap);
+          const cy = py + Math.sin(ang) * (r + bh / 2 + gap);
           const b = { x1: cx - bw / 2, y1: cy - bh / 2, x2: cx + bw / 2, y2: cy + bh / 2 };
           if (inBounds(b) && !overlaps(b)) { chosen = b; break outerS; }
         }
@@ -867,15 +872,16 @@
       if (chosen) {
         boxes.push(chosen);
         const bx = (chosen.x1 + chosen.x2) / 2, by = (chosen.y1 + chosen.y2) / 2;
-        if (Math.hypot(bx - px, by - py) > r + bh + 10) {
-          layerLeaders += `<line x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="${col}" stroke-opacity="${dim ? 0.10 : 0.32}" stroke-width="0.9"/>`;
+        const distEdge = Math.hypot(bx - px, by - py) - r;
+        if (distEdge > Math.max(bw, bh) * 0.62 + 12) {
+          layerLeaders += `<line x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="${col}" stroke-opacity="${dim ? 0.10 : 0.34}" stroke-width="0.9"/>`;
         }
         layerLabels += `<text x="${bx.toFixed(1)}" y="${(by + fs * 0.35).toFixed(1)}" text-anchor="middle" font-size="${fs}" font-weight="${r >= 10 ? "700" : "600"}" fill="${dim ? "#94A3B8" : "#0F172A"}" fill-opacity="${dim ? 0.36 : 0.96}" stroke="#FAFCFF" stroke-width="3.6" paint-order="stroke">${escXml(lbl)}</text>`;
       }
     }
 
     g += `<g clip-path="url(#bvc-sim-clip)">${layerHalos}${layerEdges}${layerLeaders}${layerEdgePills}${layerCircles}${layerLabels}</g>`;
-    return buildSvgShell(w, h, g, Object.assign({ minFontPx: 9.6 }, opts));
+    return buildSvgShell(w, h, g, Object.assign({ minFontPx: 9.3 }, opts));
   }
 
   global.BivecStudioCharts = {
