@@ -167,12 +167,13 @@
     const dpi = targetDpi || 600;
     const widthMm = svgInfo.widthMm || 165;
     const heightMm = svgInfo.heightMm || 108;
-    // Cap pixel dimensions responsibly at <= 3600px wide for instant browser export while stamping exact 600 DPI metadata
+    // Multi-strip TIFF uses 512px strips (Safari-safe up to 4400px = true 600 DPI for 183mm Nature 2-col!)
     const exactW = Math.round((widthMm / 25.4) * dpi);
     const exactH = Math.round((heightMm / 25.4) * dpi);
-    const scaleCap = exactW > 3600 ? (3600 / exactW) : 1;
+    const scaleCap = exactW > 4400 ? (4400 / exactW) : 1;
     const outW = Math.max(400, Math.round(exactW * scaleCap));
     const outH = Math.max(300, Math.round(exactH * scaleCap));
+    const tiffDpi = Math.round((outW * 25.4) / widthMm);
 
     const img = await loadSvgImage(svgInfo.svg);
 
@@ -199,11 +200,12 @@
       }
       stripsRgb.push({ rows: curH, rgb });
     }
-    const tiffBytes = encodeMultiStripTiff(outW, outH, stripsRgb, stripH, dpi);
+    const tiffBytes = encodeMultiStripTiff(outW, outH, stripsRgb, stripH, tiffDpi);
 
-    // 2) PNG with exact pHYs DPI chunk (safe <= 2800px canvas)
-    const pngW = Math.min(outW, 2600);
+    // 2) PNG with truthful pHYs DPI matching actual physical mm width
+    const pngW = Math.min(outW, 2800);
     const pngH = Math.round(pngW * (outH / outW));
+    const pngDpi = Math.round((pngW * 25.4) / widthMm);
     const pCanvas = document.createElement("canvas");
     pCanvas.width = pngW; pCanvas.height = pngH;
     const pctx = pCanvas.getContext("2d");
@@ -212,9 +214,9 @@
     pctx.drawImage(img, 0, 0, pngW, pngH);
     const pngBlob = await new Promise(res => pCanvas.toBlob(res, "image/png"));
     const pngRaw = new Uint8Array(await pngBlob.arrayBuffer());
-    const pngBytes = injectPngDpi(pngRaw, dpi);
+    const pngBytes = injectPngDpi(pngRaw, pngDpi);
 
-    return { tiffBytes, pngBytes, widthPx: outW, heightPx: outH, dpi };
+    return { tiffBytes, pngBytes, widthPx: outW, heightPx: outH, dpi: tiffDpi };
   }
 
   function triggerDownload(blob, filename) {
@@ -242,7 +244,7 @@
   }
 
   function downloadFreeSvg(svgInfo, filename) {
-    triggerDownload(new Blob([svgInfo.svg], { type: "image/svg+xml;charset=utf-8" }), filename || "bivec_figure_boomerang.svg");
+    triggerDownload(new Blob([svgInfo.svg], { type: "image/svg+xml;charset=utf-8" }), filename || "bivec_figure_editable.svg");
   }
 
   // Build Editable Word (.docx) using BivecDocxApa7._internals (zero duplication!)
@@ -250,7 +252,7 @@
     const D = global.BivecDocxApa7;
     if (!D || !D.downloadTableDocx) throw new Error("BivecDocxApa7 not loaded");
     const blob = D.downloadTableDocx({
-      toolSlug: "v-de-aiken", // mapped telemetry slug
+      toolSlug: opts.toolSlug || ("studio-" + (opts.moduleId || "table1")),
       toolUrl: opts.toolUrl || (typeof location !== "undefined" ? location.href.split("#")[0].split("?")[0] : "https://somosbivec.com/en/studio/"),
       lang: opts.lang || "en",
       filename: opts.filename || "BIVEC_Manuscript_Table_and_Methods.docx",
@@ -266,9 +268,8 @@
     return blob;
   }
 
-  // One-Click Anti-Reviewer #2 .zip Publication Pack (Paywall-Gated via BivecPaywall)
+  // One-Click Publication Kit .zip (Paywall-Gated via BivecPaywall)
   async function exportAntiReviewerZip(ctx) {
-    // Check BivecPaywall strictly (fixing boolean object truthiness!)
     let unlocked = false;
     if (global.BivecPaywall && typeof global.BivecPaywall.checkLocalSuiteAccess === "function") {
       const access = await global.BivecPaywall.checkLocalSuiteAccess("studio_manuscript_pass");
@@ -279,7 +280,7 @@
         try { sessionStorage.setItem("bivec:pending_studio_zip", ctx.moduleId || "studio"); } catch {}
         global.BivecPaywall.open({
           trigger: "studio_manuscript_pass",
-          studyTitle: ctx.bundleTitle || "Anti-Reviewer #2 Publication Kit (.zip)"
+          studyTitle: ctx.bundleTitle || "Publication Kit (.zip)"
         });
       }
       return { blockedByPaywall: true };
@@ -289,16 +290,26 @@
     const entries = [];
     const baseName = (ctx.baseName || "BIVEC_Publication_Kit").replace(/[^A-Za-z0-9_-]/g, "_");
 
-    // 1. 600 DPI TIFF + 600 DPI PNG + Boomerang SVG (when figure exists)
+    // 1. 600 DPI TIFF + PNG + Editable SVG (primary + any extra figures such as Similitud & AFC 2D!)
     if (ctx.svgInfo && ctx.svgInfo.svg) {
       const rast = await rasterizeSvg600Dpi(ctx.svgInfo, 600);
-      entries.push({ name: `01_${baseName}_600DPI_LZW_PackBits.tiff`, content: rast.tiffBytes });
-      entries.push({ name: `02_${baseName}_600DPI.png`, content: rast.pngBytes });
-      entries.push({ name: `03_${baseName}_Boomerang_Editable.svg`, content: enc.encode(ctx.svgInfo.svg) });
+      entries.push({ name: `01_${baseName}_600DPI_Lossless.tiff`, content: rast.tiffBytes });
+      entries.push({ name: `02_${baseName}_HighRes.png`, content: rast.pngBytes });
+      entries.push({ name: `03_${baseName}_Editable.svg`, content: enc.encode(ctx.svgInfo.svg) });
+    }
+    if (Array.isArray(ctx.extraSvgs)) {
+      for (const ex of ctx.extraSvgs) {
+        if (!ex || !ex.svgInfo || !ex.svgInfo.svg) continue;
+        const tag = String(ex.tag || "extra").replace(/[^A-Za-z0-9_-]/g, "_");
+        const rast = await rasterizeSvg600Dpi(ex.svgInfo, 600);
+        entries.push({ name: `03b_${baseName}_${tag}_600DPI.tiff`, content: rast.tiffBytes });
+        entries.push({ name: `03c_${baseName}_${tag}.svg`, content: enc.encode(ex.svgInfo.svg) });
+      }
     }
 
     // 2. Native Editable Word (.docx)
     const docxBlob = buildManuscriptDocxBytes({
+      moduleId: ctx.moduleId,
       filename: `04_${baseName}_Table_and_Methods.docx`,
       lang: ctx.outLang || "en",
       toolUrl: ctx.toolUrl,
@@ -321,7 +332,7 @@
     const dataHash = await global.BivecStudioIO.computeSha256Hex(ctx.rawDataFingerprint || JSON.stringify(ctx.tableRows || []));
     const cert = {
       schema: "bivec-local-integrity-v1",
-      software: "BIVEC Studio v21.0 (https://somosbivec.com/)",
+      software: "BIVEC Studio v24.0 (https://somosbivec.com/)",
       module: ctx.moduleId,
       executedAtUTC: new Date().toISOString(),
       executionMode: "100% browser-local (0 bytes uploaded to external servers)",

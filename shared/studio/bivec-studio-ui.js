@@ -51,6 +51,7 @@
           presetId: "nature_2",
           palette: "okabe",
           colorblind: "normal",
+          fontScale: 1,
           plotStyle: "violin",
           showBrackets: true,
           bracketMode: "stars",
@@ -70,9 +71,14 @@
         }
       };
       this.history = [];
+      this.activeXlsxBuffer = null;
+      this.colFilter = {};
+      this.colScrollTop = {};
+      this.likertFoldOpen = {};
       this.lastResult = null;
       this.lastSvgInfo = null;
       this.lastAfcSvgInfo = null;
+      this.lastSimSvgInfo = null;
       this.statusMsg = "";
       this.init();
     }
@@ -117,7 +123,16 @@
         iramuteq: "nursing_corpus"
       };
       this.defaultDatasetId = defaultMap[this.moduleId] || (this.registry[0] && this.registry[0].id);
-      if (!this.restoreUserFileFromSession()) {
+
+      let urlDatasetId = "";
+      try {
+        const qDs = new URLSearchParams(location.search).get("dataset");
+        if (qDs && this.compatibleDatasets().some(d => d.id === qDs)) urlDatasetId = qDs;
+      } catch {}
+
+      if (urlDatasetId) {
+        await this.loadRegistryDataset(urlDatasetId);
+      } else if (!this.restoreUserFileFromSession()) {
         if (this.defaultDatasetId) await this.loadRegistryDataset(this.defaultDatasetId);
       }
 
@@ -139,24 +154,37 @@
           payload = { corpusText: this.state.corpusText, fileName: (this.state.dataset && this.state.dataset.meta && this.state.dataset.meta.fileName) || "corpus.txt" };
         } else if (this.state.dataset && this.state.dataset.columns && this.state.dataset.rows) {
           const cols = this.state.dataset.columns;
+          const m = this.state.dataset.meta || {};
           const grid = this.state.dataset.rows.map(r => cols.map(c => (r[c] == null ? "" : r[c])));
           payload = {
             columns: cols,
             grid,
             meta: {
-              source: this.state.dataset.meta.source,
-              fileName: this.state.dataset.meta.fileName,
-              variableLabels: this.state.dataset.meta.variableLabels,
-              measures: this.state.dataset.meta.measures,
-              userMissingExcluded: this.state.dataset.meta.userMissingExcluded,
-              missingImpact: this.state.dataset.meta.missingImpact
+              source: m.source,
+              fileName: m.fileName,
+              sheetNames: m.sheetNames,
+              activeSheet: m.activeSheet,
+              variableLabels: m.variableLabels,
+              valueLabels: m.valueLabels,
+              missingCodes: m.missingCodes,
+              measures: m.measures,
+              bivecProfile: m.bivecProfile,
+              userMissingExcluded: m.userMissingExcluded,
+              missingImpact: m.missingImpact
             }
           };
         }
         if (!payload) return;
         const raw = JSON.stringify(payload);
-        if (raw.length <= 4200000) sessionStorage.setItem("bivec:studio_user_file", raw);
-      } catch {}
+        if (raw.length <= 4200000) {
+          sessionStorage.setItem("bivec:studio_user_file", raw);
+        } else {
+          // Clear stale previous file so switching tabs never resurrects an older dataset!
+          this.clearUserFileSession();
+        }
+      } catch {
+        this.clearUserFileSession();
+      }
     }
 
     clearUserFileSession() {
@@ -171,6 +199,8 @@
         const parsed = JSON.parse(raw);
         if (parsed && parsed.corpusText) {
           if (this.moduleId !== "iramuteq") return false;
+          this.history = [];
+          this.activeXlsxBuffer = null;
           this.state.activeDatasetId = "";
           this.state.corpusText = parsed.corpusText;
           this.state.dataset = { columns: [], rows: [], nRows: 0, schema: {}, meta: { source: "session", fileName: parsed.fileName || "corpus.txt" } };
@@ -190,6 +220,8 @@
             rows = parsed.rows;
           }
           if (rows && rows.length) {
+            this.history = [];
+            this.activeXlsxBuffer = null;
             this.state.activeDatasetId = "";
             this.state.corpusText = "";
             const ds = global.BivecStudioIO.buildDatasetObject
@@ -208,10 +240,23 @@
 
     bindShortcuts() {
       document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          const pm = this.root && this.root.querySelector("#stPasteModal");
+          if (pm && pm.classList.contains("open")) { pm.classList.remove("open"); return; }
+          const zm = this.root && this.root.querySelector("#stZoomModal");
+          if (zm && zm.classList.contains("open")) { zm.classList.remove("open"); return; }
+          const fm = this.root && this.root.querySelector("#stFreeMenu");
+          if (fm && fm.open) fm.open = false;
+          return;
+        }
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) {
           e.preventDefault();
           this.undo();
         }
+      });
+      document.addEventListener("click", (e) => {
+        const fm = this.root && this.root.querySelector("#stFreeMenu");
+        if (fm && fm.open && !fm.contains(e.target)) fm.open = false;
       });
     }
 
@@ -223,6 +268,10 @@
       const entry = this.registry.find(d => d.id === id);
       if (!entry) return;
       this.clearUserFileSession();
+      this.history = [];
+      this.activeXlsxBuffer = null;
+      this.colFilter = {};
+      this.colScrollTop = {};
       const url = (entry.fileByLang && entry.fileByLang[this.lang]) || entry.file;
       this.state.activeDatasetId = id;
       this.state.activeClass = null;
@@ -314,7 +363,15 @@
     async handleFileUpload(file) {
       if (!file) return;
       try {
-        const parsed = await global.BivecStudioIO.parseAnyFile(file, { preferText: this.moduleId === "iramuteq" });
+        const isXlsx = /\.xlsx$/i.test(file.name || "");
+        const rawBuf = isXlsx ? await file.arrayBuffer() : null;
+        const parsed = isXlsx
+          ? await global.BivecStudioIO.parseXlsxBuffer(rawBuf, 0)
+          : await global.BivecStudioIO.parseAnyFile(file, { preferText: this.moduleId === "iramuteq" });
+        if (isXlsx && parsed && parsed.meta) {
+          parsed.meta.fileName = file.name;
+          parsed.meta.rawBuffer = rawBuf;
+        }
         if (parsed.isBoomerang && parsed.recipe) {
           Object.assign(this.state.opts, parsed.recipe.opts || {});
           if (parsed.recipe.datasetId) await this.loadRegistryDataset(parsed.recipe.datasetId);
@@ -322,6 +379,10 @@
           this.recomputeAndRender();
           return;
         }
+        this.history = [];
+        this.colFilter = {};
+        this.colScrollTop = {};
+        this.activeXlsxBuffer = isXlsx ? rawBuf : null;
         this.state.activeDatasetId = "";
         this.state.activeClass = null;
         if (parsed.isCorpusText) {
@@ -341,9 +402,36 @@
       }
     }
 
+    async switchExcelSheet(sheetIdx) {
+      if (!this.activeXlsxBuffer) return;
+      try {
+        const prevName = (this.state.dataset && this.state.dataset.meta && this.state.dataset.meta.fileName) || "archivo.xlsx";
+        const parsed = await global.BivecStudioIO.parseXlsxBuffer(this.activeXlsxBuffer, Number(sheetIdx) || 0);
+        parsed.meta.fileName = prevName;
+        parsed.meta.rawBuffer = this.activeXlsxBuffer;
+        this.history = [];
+        this.colFilter = {};
+        this.colScrollTop = {};
+        this.state.activeClass = null;
+        this.state.dataset = parsed;
+        this.state.corpusText = "";
+        this.applySmartDefaults(null);
+        this.saveUserFileToSession();
+        this.statusMsg = "";
+        this.recomputeAndRender();
+      } catch (e) {
+        this.statusMsg = "⚠ " + (e && e.message ? e.message : String(e));
+        this.renderDynamic();
+      }
+    }
+
     handlePasteApply(rawText) {
       const txt = String(rawText || "").trim();
       if (!txt) return;
+      this.history = [];
+      this.activeXlsxBuffer = null;
+      this.colFilter = {};
+      this.colScrollTop = {};
       this.state.activeDatasetId = "";
       this.state.activeClass = null;
       if (this.moduleId === "iramuteq" && !/\t/.test(txt) && (txt.includes("****") || txt.split("\n").length >= 4)) {
@@ -371,6 +459,7 @@
         presetId: o.presetId,
         palette: o.palette,
         colorblind: o.colorblind,
+        fontScale: Number(o.fontScale) || 1,
         decSep: outSep,
         apaNoZero,
         plotStyle: o.plotStyle,
@@ -384,7 +473,7 @@
         chartText: outL.chart || {},
         testNames: outL.testNames || {},
         activeClass: this.state.activeClass,
-        boomerangRecipe: { version: "22.2", moduleId: this.moduleId, datasetId: this.state.activeDatasetId, opts: o }
+        boomerangRecipe: { version: "24.0", moduleId: this.moduleId, datasetId: this.state.activeDatasetId, opts: o }
       };
 
       this.lastResult = null;
@@ -647,7 +736,7 @@
             c.bestCut ? `${formatCellNum(c.bestCut.threshold, 2, sep)} (J=${formatCellNum(c.bestCut.youden, 2, sep)})` : "—",
             c.bestCut ? `${formatCellNum(c.bestCut.se * 100, 1, sep)}%` : "—",
             c.bestCut ? `${formatCellNum(c.bestCut.sp * 100, 1, sep)}%` : "—",
-            formatCellP(c.pVsHalf, sep)
+            formatCellP(c.pVsChance != null ? c.pVsChance : c.pVsHalf, sep)
           ]
         }));
         for (const cmp of r.comparisons) {
@@ -726,6 +815,9 @@
       const cites = global.BivecStudioCodegen.generateCitations(this.state.outLang);
       const outL = global.BivecStudioI18n.I18N[this.state.outLang] || this.t;
       const tblNumMap = { es: "Tabla 1", pt: "Tabela 1", en: "Table 1", fr: "Tableau 1", de: "Tabelle 1" };
+      const extraSvgs = [];
+      if (this.lastSimSvgInfo && this.lastSimSvgInfo.svg) extraSvgs.push({ tag: "similitud", svgInfo: this.lastSimSvgInfo });
+      if (this.lastAfcSvgInfo && this.lastAfcSvgInfo.svg) extraSvgs.push({ tag: "afc_2d", svgInfo: this.lastAfcSvgInfo });
       const res = await global.BivecStudioExport.exportAntiReviewerZip({
         moduleId: this.moduleId,
         outLang: this.state.outLang,
@@ -733,6 +825,7 @@
         baseName: `BIVEC_${this.moduleId}`,
         bundleTitle: `BIVEC Studio · ${this.moduleId.toUpperCase()}`,
         svgInfo: this.lastSvgInfo,
+        extraSvgs,
         tableNumber: tblNumMap[this.state.outLang] || "Table 1",
         tableTitle: `${this.moduleId.toUpperCase()} · ${(this.state.dataset && this.state.dataset.meta && this.state.dataset.meta.fileName) || "BIVEC"}`,
         tableHeaders: mat.headers,
@@ -771,7 +864,7 @@
           </div>
           <div class="bvc-st-bar-right">
             <select class="st-select" id="stDatasetSel" aria-label="${esc(t.loadDataset)}"></select>
-            <button type="button" class="st-btn st-btn-ghost st-btn-sm" id="stUndoBtn" title="${esc(t.undo)}" hidden>↩</button>
+            <button type="button" class="st-btn st-btn-sm" id="stUndoBtn" title="${esc(t.undo)}" aria-label="${esc(t.undo)}" hidden>↩</button>
           </div>
         </div>
 
@@ -800,23 +893,42 @@
             </div>
           </div>
         </div>
+
+        <div class="st-zoom-modal" id="stZoomModal" role="dialog" aria-modal="true">
+          <div class="st-zoom-top">
+            <span id="stZoomTitle"></span>
+            <button type="button" class="st-btn st-btn-sm" id="stZoomClose">✕ ${esc(t.zoomClose || "Close")}</button>
+          </div>
+          <div class="st-zoom-body" id="stZoomBody"></div>
+        </div>
       `;
 
       this.root.querySelector("#stFileInput").addEventListener("change", (e) => {
         if (e.target.files && e.target.files[0]) this.handleFileUpload(e.target.files[0]);
         e.target.value = "";
       });
+      const pasteModal = this.root.querySelector("#stPasteModal");
       this.root.querySelector("#stPasteBtn").addEventListener("click", () => {
-        this.root.querySelector("#stPasteModal").classList.add("open");
+        pasteModal.classList.add("open");
         this.root.querySelector("#stPasteArea").focus();
       });
       this.root.querySelector("#stPasteCancel").addEventListener("click", () => {
-        this.root.querySelector("#stPasteModal").classList.remove("open");
+        pasteModal.classList.remove("open");
+      });
+      pasteModal.addEventListener("click", (e) => {
+        if (e.target === pasteModal) pasteModal.classList.remove("open");
       });
       this.root.querySelector("#stPasteApply").addEventListener("click", () => {
         const val = this.root.querySelector("#stPasteArea").value;
-        this.root.querySelector("#stPasteModal").classList.remove("open");
+        pasteModal.classList.remove("open");
         this.handlePasteApply(val);
+      });
+      const zoomModal = this.root.querySelector("#stZoomModal");
+      this.root.querySelector("#stZoomClose").addEventListener("click", () => {
+        zoomModal.classList.remove("open");
+      });
+      zoomModal.addEventListener("click", (e) => {
+        if (e.target === zoomModal) zoomModal.classList.remove("open");
       });
       this.root.querySelector("#stDatasetSel").addEventListener("change", (e) => {
         if (e.target.value) this.loadRegistryDataset(e.target.value);
@@ -824,23 +936,41 @@
       this.root.querySelector("#stUndoBtn").addEventListener("click", () => this.undo());
     }
 
+    openSvgZoom(svgHtml, title) {
+      const zm = this.root.querySelector("#stZoomModal");
+      const zb = this.root.querySelector("#stZoomBody");
+      const zt = this.root.querySelector("#stZoomTitle");
+      if (!zm || !zb || !svgHtml) return;
+      if (zt) zt.textContent = title || "BIVEC Studio";
+      zb.innerHTML = svgHtml;
+      zm.classList.add("open");
+    }
+
     buildCtrlBrief() {
       const o = this.state.opts;
+      const t = this.t;
       const ds = this.state.dataset || { nRows: 0 };
       const n = ds.nRows || (this.lastResult && this.lastResult.docsCount) || 0;
+      const allW = t.allWord || "All";
+      const thW = t.themesWord || "themes";
+      const vW = t.varsWord || "vars";
       if (this.moduleId === "bioplot" && o.valueCol && o.groupCol) return `${o.valueCol} × ${o.groupCol} (n=${n})`;
-      if (this.moduleId === "table1" && o.groupCol) return `${o.groupCol} · ${(o.vars || []).length} vars (n=${n})`;
+      if (this.moduleId === "table1") return `${o.groupCol || allW} · ${(o.vars || []).length} ${vW} (n=${n})`;
       if (this.moduleId === "roc" && o.outcomeCol) return `${o.outcomeCol} · ${(o.markers || []).length} ROC`;
-      if (this.moduleId === "km" && o.timeCol) return `${o.timeCol} × ${o.groupCol || "All"} (n=${n})`;
+      if (this.moduleId === "km" && o.timeCol) return `${o.timeCol} × ${o.groupCol || allW} (n=${n})`;
       if (this.moduleId === "bland_altman" && o.methodA && o.methodB) return `${o.methodA} vs ${o.methodB}`;
-      if (this.moduleId === "iramuteq") return `${o.k} temas · n=${n}`;
+      if (this.moduleId === "iramuteq") return `${o.k} ${thW} · n=${n}`;
       return `n=${n}`;
     }
 
     renderDynamic() {
       const t = this.t;
       const sep = t.decSep || ",";
-      // 1. Dataset selector (clean localized names, no raw license clutter)
+      if (typeof document !== "undefined" && document.body) {
+        document.body.classList.toggle("st-has-userfile", !this.state.activeDatasetId);
+      }
+
+      // 1. Dataset selector
       const sel = this.root.querySelector("#stDatasetSel");
       const compat = this.compatibleDatasets();
       sel.innerHTML = `<option value="">🧪 ${esc(t.loadDataset)} (${compat.length})</option>` + compat.map(d => {
@@ -854,14 +984,13 @@
       const briefEl = this.root.querySelector("#stCtrlBrief");
       if (briefEl) briefEl.textContent = this.buildCtrlBrief();
 
-      // Use clean full-width single-col grid for IRaMuTeQ plain-text corpora so there is zero empty sidebar void!
       const gridEl = this.root.querySelector("#stMainGrid");
       if (gridEl) {
         const singleCol = this.moduleId === "iramuteq" && Boolean(this.state.corpusText);
         gridEl.classList.toggle("st-single-col", singleCol);
       }
 
-      // 2. High-value Alerts ONLY (no repetitive blue info banner on every load!)
+      // 2. High-value Alerts ONLY
       const bEl = this.root.querySelector("#stBanners");
       let banners = "";
       const meta = (this.state.dataset && this.state.dataset.meta) || {};
@@ -877,7 +1006,13 @@
       if (!this.state.activeDatasetId && ((this.state.dataset && this.state.dataset.rows && this.state.dataset.rows.length) || this.state.corpusText) && t.guard && t.guard.userFileActive) {
         const fName = meta.fileName || "archivo";
         const fRows = (this.state.dataset && this.state.dataset.nRows) || (this.lastResult && this.lastResult.docsCount) || 0;
-        banners += `<div class="st-userfile-bar"><span>📂 <strong>${esc(tpl(t.guard.userFileActive, { name: fName, n: fRows }))}</strong></span><button type="button" id="stResetDemoBtn">${esc(t.guard.backToDemo || "Reset")}</button></div>`;
+        let sheetHtml = "";
+        if (this.activeXlsxBuffer && Array.isArray(meta.sheetNames) && meta.sheetNames.length > 1) {
+          sheetHtml = `<label style="display:inline-flex;align-items:center;gap:.3rem;font-weight:600;margin:0;">${esc(t.sheetLabel || "Sheet:")}
+            <select id="stSheetSel">${meta.sheetNames.map((sn, idx) => `<option value="${idx}"${meta.activeSheet === sn ? " selected" : ""}>${esc(sn)}</option>`).join("")}</select>
+          </label>`;
+        }
+        banners += `<div class="st-userfile-bar"><span>📂 <strong>${esc(tpl(t.guard.userFileActive, { name: fName, n: fRows }))}</strong></span><span class="st-userfile-acts">${sheetHtml}<button type="button" id="stResetDemoBtn">${esc(t.guard.backToDemo || "Reset")}</button></span></div>`;
       }
       if (!this.state.activeDatasetId && meta.ignoredMetaCols && meta.ignoredMetaCols.length && t.guard && t.guard.piiShield) {
         const shown = meta.ignoredMetaCols.slice(0, 3).map(c => `«${c}»`).join(", ") + (meta.ignoredMetaCols.length > 3 ? ` (+${meta.ignoredMetaCols.length - 3})` : "");
@@ -890,6 +1025,8 @@
         banners += `<div class="bvc-st-banner info"><div>${esc(this.statusMsg)}</div></div>`;
       }
       bEl.innerHTML = banners;
+      const sheetSel = bEl.querySelector("#stSheetSel");
+      if (sheetSel) sheetSel.addEventListener("change", () => this.switchExcelSheet(sheetSel.value));
       const rstBtn = bEl.querySelector("#stResetDemoBtn");
       if (rstBtn) {
         rstBtn.addEventListener("click", () => {
@@ -905,6 +1042,10 @@
 
     renderControls() {
       const el = this.root.querySelector("#stControls");
+      // Snapshot active scroll positions before re-rendering
+      el.querySelectorAll(".st-col-list[data-list-cls]").forEach(n => {
+        this.colScrollTop[n.getAttribute("data-list-cls")] = n.scrollTop;
+      });
       const t = this.t;
       const ds = this.state.dataset || { columns: [], schema: {}, nRows: 0 };
       const o = this.state.opts;
@@ -922,7 +1063,6 @@
       const cf = t.confTypes || {};
       const baM = t.baModes || {};
 
-      // Clean human column labels (NO raw English "(categorical)" / "(numeric)" suffixes!)
       const makeSelect = (id, label, list, current, allowNone) => `
         <div class="st-field">
           <label for="${id}">${esc(label)}</label>
@@ -932,27 +1072,66 @@
           </select>
         </div>`;
 
-      const makeChipList = (cls, label, list, selectedArr) => `
+      const renderChip = (cls, c, selectedArr) => {
+        const info = ds.schema[c] || { type: "categorical", label: c, spark: [] };
+        const chk = (selectedArr || []).includes(c);
+        const sparkHtml = info.spark && info.spark.length
+          ? `<span class="st-spark">${info.spark.map(h => `<span style="height:${Math.max(2, Math.round(h * 13))}px"></span>`).join("")}</span>`
+          : `<span style="font-size:.69rem;color:#64748B;flex-shrink:0;">${info.nUnique || ""}</span>`;
+        return `<label class="st-col-chip${chk ? " checked" : ""}" title="${esc(info.label)}">
+          <span class="st-col-chip-main">
+            <input type="checkbox" class="${cls}" value="${esc(c)}"${chk ? " checked" : ""} />
+            <span class="st-type-dot st-type-${esc(info.type)}"></span>
+            <span class="st-col-chip-txt">${esc(info.label)}</span>
+          </span>
+          ${sparkHtml}
+        </label>`;
+      };
+
+      const makeChipList = (cls, label, list, selectedArr, optKey) => {
+        const selSet = new Set(selectedArr || []);
+        const selCount = list.filter(c => selSet.has(c)).length;
+        const qStr = (this.colFilter[cls] || "").trim().toLowerCase();
+        const showTools = list.length > 10;
+        const filtered = qStr
+          ? list.filter(c => (((ds.schema[c] && ds.schema[c].label) || c) + " " + c).toLowerCase().includes(qStr))
+          : list;
+
+        let listBody = "";
+        if (!qStr && cls === "ctlVarChk") {
+          const normalCols = filtered.filter(c => !(ds.schema[c] && ds.schema[c].isLikertText));
+          const likertCols = filtered.filter(c => ds.schema[c] && ds.schema[c].isLikertText);
+          if (likertCols.length >= 8 && normalCols.length >= 1) {
+            const foldLbl = tpl(t.likertFold || "Show {n} text Likert items", { n: likertCols.length });
+            const isOpen = Boolean(this.likertFoldOpen[cls]);
+            listBody = normalCols.map(c => renderChip(cls, c, selectedArr)).join("")
+              + `<details class="st-likert-fold" data-fold-cls="${cls}"${isOpen ? " open" : ""}>
+                  <summary>${esc(foldLbl)}</summary>
+                  <div class="st-likert-fold-body">${likertCols.map(c => renderChip(cls, c, selectedArr)).join("")}</div>
+                </details>`;
+          } else {
+            listBody = filtered.map(c => renderChip(cls, c, selectedArr)).join("");
+          }
+        } else {
+          listBody = filtered.map(c => renderChip(cls, c, selectedArr)).join("");
+        }
+
+        return `
         <div class="st-field">
-          <label>${esc(label)}</label>
-          <div class="st-col-list">
-            ${list.map(c => {
-              const info = ds.schema[c] || { type: "categorical", label: c, spark: [] };
-              const chk = (selectedArr || []).includes(c);
-              const sparkHtml = info.spark && info.spark.length
-                ? `<span class="st-spark">${info.spark.map(h => `<span style="height:${Math.max(2, Math.round(h * 13))}px"></span>`).join("")}</span>`
-                : `<span style="font-size:.69rem;color:#64748B;">${info.nUnique || ""}</span>`;
-              return `<label class="st-col-chip${chk ? " checked" : ""}">
-                <span style="display:inline-flex;align-items:center;gap:.38rem;min-width:0;">
-                  <input type="checkbox" class="${cls}" value="${esc(c)}"${chk ? " checked" : ""} />
-                  <span class="st-type-dot st-type-${esc(info.type)}"></span>
-                  <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(info.label)}</span>
-                </span>
-                ${sparkHtml}
-              </label>`;
-            }).join("")}
+          <div class="st-col-head">
+            <label>${esc(label)}</label>
+            <span class="st-col-count">${selCount} / ${list.length}</span>
+          </div>
+          ${showTools ? `<div class="st-col-tools">
+            <input type="search" class="st-col-search" data-col-search="${cls}" value="${esc(this.colFilter[cls] || "")}" placeholder="${esc(t.colSearchPh || "Filter…")}" aria-label="${esc(t.colSearchPh || "Filter")}" />
+            <button type="button" class="st-mini-act" data-col-quick="main" data-col-cls="${cls}" data-col-key="${optKey}">${esc(t.colQuickMain || "Top 7")}</button>
+            <button type="button" class="st-mini-act" data-col-quick="clear" data-col-cls="${cls}" data-col-key="${optKey}">${esc(t.colQuickClear || "Clear")}</button>
+          </div>` : ""}
+          <div class="st-col-list" data-list-cls="${cls}">
+            ${listBody}
           </div>
         </div>`;
+      };
 
       let basicHtml = "";
       let advHtml = "";
@@ -961,7 +1140,7 @@
         const t1Vars = cols.filter(c => c !== o.groupCol && ds.schema[c].type !== "text");
         const t1Ordered = t1Vars.filter(c => !ds.schema[c].isLikertText).concat(t1Vars.filter(c => ds.schema[c].isLikertText));
         basicHtml += makeSelect("ctlGroup", t.colGroup, catCols, o.groupCol, true);
-        basicHtml += makeChipList("ctlVarChk", t.colVars, t1Ordered, o.vars);
+        basicHtml += makeChipList("ctlVarChk", t.colVars, t1Ordered, o.vars, "vars");
         advHtml += `<label class="st-check"><input type="checkbox" id="ctlConsort"${o.consortMode ? " checked" : ""}/><span>${esc(t.consortToggle)}</span></label>`;
       } else if (this.moduleId === "bioplot") {
         basicHtml += makeSelect("ctlGroup", t.colGroup, catCols, o.groupCol, false);
@@ -992,7 +1171,7 @@
         </select></div>`;
       } else if (this.moduleId === "roc") {
         basicHtml += makeSelect("ctlOutcome", t.colOutcome, binCols.length ? binCols : catCols, o.outcomeCol, false);
-        basicHtml += makeChipList("ctlMarkerChk", t.colMarkers, numCols.filter(c => c !== o.outcomeCol), o.markers);
+        basicHtml += makeChipList("ctlMarkerChk", t.colMarkers, numCols.filter(c => c !== o.outcomeCol), o.markers, "markers");
         advHtml += `<label class="st-check"><input type="checkbox" id="ctlPaired"${o.paired ? " checked" : ""}/><span>${esc(t.pairedToggle)}</span></label>`;
       } else if (this.moduleId === "km") {
         basicHtml += makeSelect("ctlTime", t.colTime, numCols, o.timeCol, false);
@@ -1016,11 +1195,20 @@
       } else if (this.moduleId === "iramuteq") {
         if (!this.state.corpusText && (txtCols.length || cols.length)) {
           basicHtml += makeSelect("ctlTextCol", t.textColLabel, txtCols.length ? txtCols : cols, o.textCol, false);
-          advHtml += makeChipList("ctlMetaChk", t.metaColsLabel, catCols.filter(c => !ds.schema[c].isLikertText), o.metaCols);
+          advHtml += makeChipList("ctlMetaChk", t.metaColsLabel, catCols.filter(c => !ds.schema[c].isLikertText), o.metaCols, "metaCols");
         }
-        basicHtml += `<div class="st-field"><label for="ctlK">${esc(t.kClassesLabel)}: <strong>${o.k}</strong></label><input type="range" id="ctlK" min="2" max="6" value="${o.k}" style="width:100%;"/></div>`;
+        basicHtml += `<div class="st-field"><label for="ctlK">${esc(t.kClassesLabel)}: <strong id="ctlKVal">${o.k}</strong></label><input type="range" id="ctlK" min="2" max="6" value="${o.k}" style="width:100%;"/></div>`;
         advHtml += `<div class="st-field"><label for="ctlSegSize">${esc(t.segSizeLabel)}</label><input type="number" id="ctlSegSize" min="15" max="80" value="${o.segSize}"/></div>`;
       }
+
+      // Always expose Manuscript Output Language inside Advanced Options too (usable on Table / Methods / Code tabs!)
+      advHtml += `<div class="st-field"><label for="stOutLangAdv">🌐 ${esc(t.outLangLabel)}</label><select id="stOutLangAdv">
+        <option value="en"${this.state.outLang==="en"?" selected":""}>English (PubMed)</option>
+        <option value="es"${this.state.outLang==="es"?" selected":""}>Español</option>
+        <option value="pt"${this.state.outLang==="pt"?" selected":""}>Português</option>
+        <option value="fr"${this.state.outLang==="fr"?" selected":""}>Français</option>
+        <option value="de"${this.state.outLang==="de"?" selected":""}>Deutsch</option>
+      </select></div>`;
 
       const advWrap = advHtml
         ? `<details class="st-adv" id="stAdvBox"${this.state.advOpen ? " open" : ""}><summary>${esc(t.advSummary || "Advanced options")}</summary>${advHtml}</details>`
@@ -1028,8 +1216,48 @@
 
       el.innerHTML = basicHtml + advWrap;
 
+      // Restore scrollTop on chip lists
+      el.querySelectorAll(".st-col-list[data-list-cls]").forEach(n => {
+        const cls = n.getAttribute("data-list-cls");
+        if (this.colScrollTop[cls] > 0) n.scrollTop = this.colScrollTop[cls];
+      });
+      el.querySelectorAll(".st-likert-fold[data-fold-cls]").forEach(d => {
+        d.addEventListener("toggle", () => { this.likertFoldOpen[d.getAttribute("data-fold-cls")] = d.open; });
+      });
+
       const advBox = el.querySelector("#stAdvBox");
       if (advBox) advBox.addEventListener("toggle", () => { this.state.advOpen = advBox.open; });
+
+      const outAdv = el.querySelector("#stOutLangAdv");
+      if (outAdv) outAdv.addEventListener("change", () => { this.pushUndo(); this.state.outLang = outAdv.value; this.recomputeAndRender(); });
+
+      // Live search filter on wide variable lists
+      el.querySelectorAll("[data-col-search]").forEach(inp => {
+        inp.addEventListener("input", () => {
+          const cls = inp.getAttribute("data-col-search");
+          this.colFilter[cls] = inp.value;
+          const pos = inp.selectionStart;
+          this.renderControls();
+          const fresh = el.querySelector(`[data-col-search="${cls}"]`);
+          if (fresh) { fresh.focus(); try { fresh.setSelectionRange(pos, pos); } catch {} }
+        });
+      });
+
+      el.querySelectorAll("[data-col-quick]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const action = btn.getAttribute("data-col-quick");
+          const key = btn.getAttribute("data-col-key");
+          this.pushUndo();
+          if (action === "clear") {
+            this.state.opts[key] = [];
+          } else {
+            const t1All = cols.filter(c => c !== o.groupCol && ds.schema[c].type !== "text");
+            const ordered = t1All.filter(c => !ds.schema[c].isLikertText).concat(t1All.filter(c => ds.schema[c].isLikertText));
+            this.state.opts[key] = key === "markers" ? numCols.filter(c => c !== o.outcomeCol).slice(0, 3) : ordered.slice(0, 7);
+          }
+          this.recomputeAndRender();
+        });
+      });
 
       const bindSel = (id, key) => {
         const node = el.querySelector("#" + id);
@@ -1041,8 +1269,13 @@
       };
       const bindMulti = (cls, key) => {
         el.querySelectorAll("." + cls).forEach(cb => cb.addEventListener("change", () => {
+          const listEl = cb.closest(".st-col-list");
+          if (listEl) this.colScrollTop[cls] = listEl.scrollTop;
           this.pushUndo();
-          this.state.opts[key] = Array.from(el.querySelectorAll("." + cls + ":checked")).map(x => x.value);
+          const cur = new Set(this.state.opts[key] || []);
+          if (cb.checked) cur.add(cb.value);
+          else cur.delete(cb.value);
+          this.state.opts[key] = Array.from(cur);
           this.recomputeAndRender();
         }));
       };
@@ -1076,7 +1309,11 @@
       bindMulti("ctlMetaChk", "metaCols");
 
       const ctlK = el.querySelector("#ctlK");
-      if (ctlK) ctlK.addEventListener("input", () => { this.pushUndo(); this.state.opts.k = Number(ctlK.value); this.state.activeClass = null; this.recomputeAndRender(); });
+      const ctlKVal = el.querySelector("#ctlKVal");
+      if (ctlK) {
+        ctlK.addEventListener("input", () => { if (ctlKVal) ctlKVal.textContent = ctlK.value; });
+        ctlK.addEventListener("change", () => { this.pushUndo(); this.state.opts.k = Number(ctlK.value); this.state.activeClass = null; this.recomputeAndRender(); });
+      }
       const ctlSeg = el.querySelector("#ctlSegSize");
       if (ctlSeg) ctlSeg.addEventListener("change", () => { this.pushUndo(); this.state.opts.segSize = Math.max(15, Math.min(80, Number(ctlSeg.value) || 36)); this.recomputeAndRender(); });
     }
@@ -1093,7 +1330,7 @@
       const hasGroups = (ds.columns || []).some(c => ds.schema[c] && (ds.schema[c].type === "categorical" || ds.schema[c].type === "binary") && ds.schema[c].nUnique >= 2 && ds.schema[c].nUnique <= 12);
 
       let reason = "";
-      const modLabels = { table1: "Tabla 1", bioplot: "BioPlot", roc: "Curva ROC", km: "Kaplan-Meier", bland_altman: "Bland-Altman", iramuteq: "IRaMuTeQ Web" };
+      const modLabels = t.modNames || { table1: "Table 1", bioplot: "BioPlot", roc: "ROC Curve", km: "Kaplan-Meier", bland_altman: "Bland-Altman", iramuteq: "IRaMuTeQ Web" };
       const modName = modLabels[this.moduleId] || this.moduleId;
       if (this.lastResult && this.lastResult.error) {
         reason = t.errSmallCorpus || this.lastResult.error;
@@ -1130,6 +1367,53 @@
       </div>`;
     }
 
+    highlightQuoteUnicode(rawText, hits) {
+      const s = String(rawText || "");
+      const terms = (hits || []).filter(Boolean).sort((a, b) => b.length - a.length);
+      if (!terms.length) return esc(s);
+      const pat = terms.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|");
+      let re;
+      try {
+        re = new RegExp(`(?<![\\p{L}\\p{N}_])(${pat})(?![\\p{L}\\p{N}_])`, "giu");
+      } catch {
+        re = new RegExp(`\\b(${pat})\\b`, "gi");
+      }
+      let out = "", lastIdx = 0, m;
+      while ((m = re.exec(s)) !== null) {
+        out += esc(s.slice(lastIdx, m.index)) + `<mark>${esc(m[0])}</mark>`;
+        lastIdx = m.index + m[0].length;
+        if (m[0].length === 0) re.lastIndex++;
+      }
+      out += esc(s.slice(lastIdx));
+      return out;
+    }
+
+    async copyTableForWord(btn) {
+      const mat = this.buildTableMatrix();
+      const tsv = [mat.headers.join("\t")].concat(mat.rows.map(r => r.cells.join("\t"))).join("\n");
+      const htmlTbl = `<table style="border-collapse:collapse;font-family:Calibri,Arial,sans-serif;font-size:10pt;">
+        <thead><tr>${mat.headers.map(h => `<th style="border-top:1.5pt solid #0F172A;border-bottom:1pt solid #0F172A;padding:4px 8px;text-align:left;font-weight:700;">${esc(h)}</th>`).join("")}</tr></thead>
+        <tbody>${mat.rows.map((r, ri) => `<tr>${r.cells.map((c, ci) => `<td style="padding:3px 8px;${ri === mat.rows.length - 1 ? "border-bottom:1.5pt solid #0F172A;" : ""}${r.isSub && ci === 0 ? "padding-left:18px;" : ""}${r.isHead ? "font-weight:600;" : ""}">${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody>
+      </table>`;
+      const origTxt = btn ? btn.textContent : "";
+      const flash = () => {
+        if (!btn) return;
+        btn.textContent = this.t.copiedRich || "✓ Copied";
+        setTimeout(() => { btn.textContent = origTxt; }, 1600);
+      };
+      try {
+        if (typeof ClipboardItem !== "undefined" && navigator.clipboard && navigator.clipboard.write) {
+          await navigator.clipboard.write([new ClipboardItem({
+            "text/html": new Blob([htmlTbl], { type: "text/html" }),
+            "text/plain": new Blob([tsv], { type: "text/plain" })
+          })]);
+          flash();
+          return;
+        }
+      } catch {}
+      if (global.BivecCopy) global.BivecCopy(tsv, btn);
+    }
+
     renderOutput() {
       const el = this.root.querySelector("#stOutput");
       const t = this.t;
@@ -1138,6 +1422,7 @@
       const tab = this.state.activeTab;
       const pals = t.palettes || {};
       const presL = t.presets || {};
+      const fOpts = t.fontScaleOpts || { "1": "100%", "1.15": "+15%", "1.3": "+30%" };
       const tb = (global.BivecStudioI18n.I18N[this.state.outLang] || t).tbl || {};
       const ds = this.state.dataset || { columns: [], schema: {} };
 
@@ -1171,25 +1456,44 @@
         ? `<div class="st-takeaway" role="status"><span class="st-takeaway-k">${esc((t.verdict && t.verdict.badge) || "Summary")}</span><p class="st-takeaway-txt">${esc(verdictTxt)}</p></div>`
         : "";
 
+      const isErrorState = !this.lastResult || Boolean(this.lastResult.error);
       let bodyHtml = "";
-      if (!this.lastResult || this.lastResult.error) {
+      if (isErrorState) {
         bodyHtml = this.buildGuardrailHtml();
       } else if (tab === "figure") {
         if (this.lastSvgInfo) {
           const pf = this.lastSvgInfo.preflight;
           const presets = Object.values(global.BivecStudioCharts.JOURNAL_PRESETS);
           const curPresetLbl = presL[o.presetId] || (presets.find(p => p.id === o.presetId) || {}).label || o.presetId;
-          bodyHtml += `<div class="st-stage" id="stMainSvgStage">${this.lastSvgInfo.svg}</div>`;
+          bodyHtml += `<div class="st-stage-wrap">
+            <button type="button" class="st-zoom-btn" data-zoom-target="main" aria-label="${esc(t.zoomBtn || "Zoom")}">🔍 ${esc(t.zoomBtn || "Zoom")}</button>
+            <div class="st-stage" id="stMainSvgStage">${this.lastSvgInfo.svg}</div>
+          </div>`;
 
-          // IRaMuTeQ Full-Width Linked Stack (Similarity Network + 2D AFC + Verbatim Quotes)
+          // IRaMuTeQ Full-Width Linked Stack (Similarity Network + 2D AFC + Illustrative Vars + Verbatim Quotes)
           if (this.moduleId === "iramuteq" && this.lastResult.classes) {
             const cls = this.lastResult.classes;
             const act = this.state.activeClass;
             const selClasses = act ? cls.filter(c => c.id === act) : cls;
+            const illustPills = selClasses
+              .flatMap(c => (c.illustrative || []).slice(0, act ? 5 : 2).map(iv => ({ cls: c.label, tag: iv.tag, chi2: iv.chi2 })))
+              .slice(0, 8);
             const quotes = [].concat(...selClasses.map(c => c.quotes.slice(0, act ? 8 : 2).map(q => Object.assign({ classLabel: c.label, classId: c.id }, q))));
             bodyHtml += `<div class="st-voyant-stack">
-              ${this.lastSimSvgInfo ? `<div class="st-subcard"><div class="st-stage" id="stSimStage">${this.lastSimSvgInfo.svg}</div></div>` : ""}
+              ${this.lastSimSvgInfo ? `<div class="st-subcard">
+                <div class="st-subcard-hd">
+                  <button type="button" class="st-ov-btn" data-dl-extra="sim-png">🖼 PNG</button>
+                  <button type="button" class="st-ov-btn" data-dl-extra="sim-svg">📐 SVG</button>
+                  <button type="button" class="st-ov-btn" data-zoom-target="sim">🔍 ${esc(t.zoomBtn || "Zoom")}</button>
+                </div>
+                <div class="st-stage" id="stSimStage">${this.lastSimSvgInfo.svg}</div>
+              </div>` : ""}
               <div class="st-subcard">
+                ${this.lastAfcSvgInfo ? `<div class="st-subcard-hd">
+                  <button type="button" class="st-ov-btn" data-dl-extra="afc-png">🖼 PNG</button>
+                  <button type="button" class="st-ov-btn" data-dl-extra="afc-svg">📐 SVG</button>
+                  <button type="button" class="st-ov-btn" data-zoom-target="afc">🔍 ${esc(t.zoomBtn || "Zoom")}</button>
+                </div>` : ""}
                 <div class="st-stage" id="stAfcStage">${this.lastAfcSvgInfo ? this.lastAfcSvgInfo.svg : ""}</div>
               </div>
               <div class="st-subcard">
@@ -1197,11 +1501,11 @@
                   <button type="button" class="st-class-pill${!act ? " active" : ""}" data-cls-pick="">${esc(t.allClasses)}</button>
                   ${cls.map(c => `<button type="button" class="st-class-pill${act === c.id ? " active" : ""}" data-cls-pick="${c.id}">${esc(c.label)} (${formatCellNum(c.pct, 0, sep)}%)</button>`).join("")}
                 </div>
+                ${illustPills.length ? `<div class="st-illust-row"><strong>${esc(t.illustLabel || "*Variables:")}</strong>${illustPills.map(iv => `<span class="st-illust-pill">${esc(iv.cls)} · *${esc(iv.tag)} (χ²=${formatCellNum(iv.chi2, 1, sep)})</span>`).join("")}</div>` : ""}
                 <div style="font-size:.76rem;font-weight:700;color:#475569;margin-bottom:.5rem;">${esc(t.quotesTitle)}</div>
                 <div class="st-quotes-grid">
                   ${quotes.map(q => {
-                    let txt = esc(q.text);
-                    q.hits.forEach(w => { txt = txt.replace(new RegExp("\\b(" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")\\b", "gi"), "<mark>$1</mark>"); });
+                    const txt = this.highlightQuoteUnicode(q.text, q.hits);
                     const quoteStr = `[${q.docId}, ${q.classLabel}, χ²=${q.score}] "${q.text}"`;
                     return `<div class="st-quote-card">
                       <div class="st-quote-meta"><span><strong>${esc(q.classLabel)}</strong> · ${esc(q.docId)} · χ²=${q.score}</span><button type="button" class="st-ov-btn" data-copy-q="${esc(quoteStr)}" title="${esc(t.copyQuote)}">📋</button></div>
@@ -1213,7 +1517,7 @@
             </div>`;
           }
 
-          // Collapsible Pre-Print + Manuscript Language Drawer (1 clean line when closed!)
+          // Collapsible Pre-Print + Font Scale + Manuscript Language Drawer
           bodyHtml += `<details class="st-preprint-box" id="stPreprintBox"${this.state.preprintOpen ? " open" : ""}>
             <summary>
               <span>🎨 ${esc(t.preprintSummary || t.preprintTitle)} · <span style="font-weight:500;color:#475569;">${esc(curPresetLbl)}</span></span>
@@ -1235,6 +1539,13 @@
                   <option value="lancet"${o.palette==="lancet"?" selected":""}>${esc(pals.lancet || "The Lancet")}</option>
                   <option value="viridis"${o.palette==="viridis"?" selected":""}>${esc(pals.viridis || "Viridis")}</option>
                   <option value="bw"${o.palette==="bw"?" selected":""}>${esc(pals.bw || "Grayscale")}</option>
+                </select>
+              </label>
+              <label>${esc(t.fontScaleLabel || "Font size")}
+                <select class="st-select" id="stFontScaleSel" style="min-height:32px;font-size:.76rem;">
+                  <option value="1"${Number(o.fontScale||1)===1?" selected":""}>${esc(fOpts["1"] || "100%")}</option>
+                  <option value="1.15"${Number(o.fontScale)===1.15?" selected":""}>${esc(fOpts["1.15"] || "+15%")}</option>
+                  <option value="1.3"${Number(o.fontScale)===1.3?" selected":""}>${esc(fOpts["1.3"] || "+30%")}</option>
                 </select>
               </label>
               <label>${esc(t.cbLabel)}
@@ -1308,7 +1619,7 @@
       }
 
       const hasRows = Boolean(this.state.dataset && this.state.dataset.rows && this.state.dataset.rows.length);
-      const exportStrip = `
+      const exportStrip = isErrorState ? "" : `
         <div class="st-export-row">
           <div class="st-export-actions">
             <button type="button" class="st-btn st-btn-ok" id="stDlZipPro">📦 ${esc(t.dlZipPro)}</button>
@@ -1347,16 +1658,31 @@
         this.renderOutput();
       }));
 
+      // Bind SVG tap-to-zoom & secondary IRaMuTeQ downloads
+      el.querySelectorAll("[data-zoom-target]").forEach(b => b.addEventListener("click", () => {
+        const tgt = b.getAttribute("data-zoom-target");
+        const info = tgt === "sim" ? this.lastSimSvgInfo : (tgt === "afc" ? this.lastAfcSvgInfo : this.lastSvgInfo);
+        if (info && info.svg) this.openSvgZoom(info.svg, this.buildCtrlBrief());
+      }));
+      el.querySelectorAll("[data-dl-extra]").forEach(b => b.addEventListener("click", () => {
+        const act = b.getAttribute("data-dl-extra");
+        if (act === "sim-png" && this.lastSimSvgInfo) global.BivecStudioExport.downloadFreePng(this.lastSimSvgInfo, "bivec_iramuteq_similitud_150dpi.png");
+        if (act === "sim-svg" && this.lastSimSvgInfo) global.BivecStudioExport.downloadFreeSvg(this.lastSimSvgInfo, "bivec_iramuteq_similitud.svg");
+        if (act === "afc-png" && this.lastAfcSvgInfo) global.BivecStudioExport.downloadFreePng(this.lastAfcSvgInfo, "bivec_iramuteq_afc2d_150dpi.png");
+        if (act === "afc-svg" && this.lastAfcSvgInfo) global.BivecStudioExport.downloadFreeSvg(this.lastAfcSvgInfo, "bivec_iramuteq_afc2d.svg");
+      }));
+
       // Persist Pre-Print drawer open state & bind selectors
       const ppBox = el.querySelector("#stPreprintBox");
       if (ppBox) ppBox.addEventListener("toggle", () => { this.state.preprintOpen = ppBox.open; });
-      const bindPre = (id, key) => {
+      const bindPre = (id, key, isNum) => {
         const n = el.querySelector("#" + id);
-        if (n) n.addEventListener("change", () => { this.pushUndo(); this.state.opts[key] = n.value; this.recomputeAndRender(); });
+        if (n) n.addEventListener("change", () => { this.pushUndo(); this.state.opts[key] = isNum ? Number(n.value) : n.value; this.recomputeAndRender(); });
       };
-      bindPre("stPresetSel", "presetId");
-      bindPre("stPalSel", "palette");
-      bindPre("stCbSel", "colorblind");
+      bindPre("stPresetSel", "presetId", false);
+      bindPre("stPalSel", "palette", false);
+      bindPre("stFontScaleSel", "fontScale", true);
+      bindPre("stCbSel", "colorblind", false);
       const outSel = el.querySelector("#stOutLangSel");
       if (outSel) outSel.addEventListener("change", () => { this.pushUndo(); this.state.outLang = outSel.value; this.recomputeAndRender(); });
 
@@ -1386,11 +1712,7 @@
       const btnSvg = el.querySelector("#stDlSvgFree");
       if (btnSvg) btnSvg.addEventListener("click", () => { closeMenu(); global.BivecStudioExport.downloadFreeSvg(this.lastSvgInfo, `bivec_${this.moduleId}_editable.svg`); });
       const btnCopyTbl = el.querySelector("#stCopyTblFree");
-      if (btnCopyTbl) btnCopyTbl.addEventListener("click", () => {
-        const mat = this.buildTableMatrix();
-        const tsv = [mat.headers.join("\t")].concat(mat.rows.map(r => r.cells.join("\t"))).join("\n");
-        if (global.BivecCopy) global.BivecCopy(tsv, btnCopyTbl);
-      });
+      if (btnCopyTbl) btnCopyTbl.addEventListener("click", () => { this.copyTableForWord(btnCopyTbl); });
       const btnSav = el.querySelector("#stExportSavBtn");
       if (btnSav) btnSav.addEventListener("click", () => {
         closeMenu();

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Cómo Pasar Google Forms Likert a Números y Limpiar Datos para SPSS sin Errores</title>
+  <meta name="description" content="Evita los errores de Buscar y Reemplazar en Excel y la recodificación alfabética de SPSS. Checklist de 7 pasos (ítems inversos, respuestas al azar, Meade &amp; Craig 2012) y plantilla APA 7." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://somosbivec.com/guias/limpiar-google-forms-likert-a-spss-sav/" />
+  <link rel="alternate" hreflang="es" href="https://somosbivec.com/guias/limpiar-google-forms-likert-a-spss-sav/" />
+  <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/guias/limpiar-google-forms-likert-a-spss-sav/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="BIVEC Open Lab" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:title" content="Cómo Pasar Google Forms Likert a Números y Limpiar Datos para SPSS sin Errores" />
+  <meta property="og:description" content="Evita los errores de Buscar y Reemplazar en Excel y la recodificación alfabética de SPSS. Checklist de 7 pasos (ítems inversos, respuestas al azar, Meade &amp; Craig 2012) y plantilla APA 7." />
+  <meta property="og:url" content="https://somosbivec.com/guias/limpiar-google-forms-likert-a-spss-sav/" />
+  <meta property="og:image" content="https://somosbivec.com/og-bivec.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://somosbivec.com/#organization",
+      "name": "BIVEC Open Lab",
+      "url": "https://somosbivec.com/"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://somosbivec.com/nosotros/#person",
+      "name": "Jaime Alexander Imbaquingo Castro",
+      "url": "https://somosbivec.com/nosotros/",
+      "sameAs": [
+        "https://orcid.org/0009-0001-3526-946X",
+        "https://scholar.google.com/citations?user=mNEt-mgAAAAJ"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://somosbivec.com/guias/limpiar-google-forms-likert-a-spss-sav/#article",
+      "headline": "Cómo Pasar Google Forms Likert a Números y Limpiar tu Base para SPSS o Jamovi (Guía de 7 Pasos)",
+      "description": "Evita los errores de Buscar y Reemplazar en Excel y la recodificación alfabética de SPSS. Checklist de 7 pasos (ítems inversos, respuestas al azar, Meade & Craig 2012) y plantilla APA 7.",
+      "inLanguage": "es",
+      "url": "https://somosbivec.com/guias/limpiar-google-forms-likert-a-spss-sav/",
+      "mainEntityOfPage": "https://somosbivec.com/guias/limpiar-google-forms-likert-a-spss-sav/",
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "author": {
+        "@id": "https://somosbivec.com/nosotros/#person"
+      },
+      "publisher": {
+        "@id": "https://somosbivec.com/#organization"
+      },
+      "image": "https://somosbivec.com/og-bivec.png"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Limpiar Encuestas Excel",
+          "item": "https://somosbivec.com/herramientas/limpiar-encuestas-excel/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guía Google Forms a SPSS",
+          "item": "https://somosbivec.com/guias/limpiar-google-forms-likert-a-spss-sav/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Por qué me da un Alfa de Cronbach negativo en SPSS después de pasar Google Forms?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En casi todos los casos ocurre por dos razones: olvidaste invertir ítems redactados en sentido negativo, o usaste Recodificación Automática de SPSS que ordenó tus etiquetas Likert alfabéticamente en lugar de orden lógico 1 a 5."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Debo eliminar a alguien que marcó todo «Nunca» en una encuesta de ansiedad o estrés laboral?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No automáticamente. En escalas unipolares de síntomas (clínicas, burnout, NOM-035, MDT-58), marcar todo «Nunca» o «0» representa a un participante sano sin síntomas. El limpiador de BIVEC incluye protección unipolar automática para evitar borrar esos casos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puedo llevar mi base ya limpia directo a Tabla 1 o gráficos científicos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Al terminar la limpieza en el Limpiador de Encuestas de BIVEC, haz clic en «Abrir base limpia en BIVEC Studio →» y tus datos numéricos pasan localmente a Tabla 1 y BioPlot sin subir ningún archivo a internet."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <!-- BIVEC:CHROME:START -->
+  <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
+  <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
+  <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}body{margin:0;background:#FFFFFF;color:#0F172A;}
+.bvc-g-main {
+  max-width: 860px; width: 100%; box-sizing: border-box;
+  margin: 0 auto; padding: 1.5rem 1.25rem 3.8rem;
+  font-family: Inter, InterFallback, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #0F172A; line-height: 1.66;
+}
+.bvc-g-crumb { font-size: .8rem; color: #475569; margin-bottom: .9rem; display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+.bvc-g-crumb a { color: #142B47; font-weight: 600; text-decoration: none; }
+.bvc-g-crumb a:hover { text-decoration: underline; }
+.bvc-g-kicker { display: inline-flex; align-items: center; gap: .35rem; font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #0F766E; background: #ECFDF5; border: 1px solid #A7F3D0; padding: .2rem .62rem; border-radius: 999px; margin-bottom: .75rem; }
+.bvc-g-h1 { font-size: clamp(1.55rem, 3.2vw, 2.2rem); font-weight: 800; letter-spacing: -.028em; line-height: 1.16; margin: 0 0 .7rem; color: #0F172A; }
+.bvc-g-lead { font-size: 1rem; color: #334155; margin: 0 0 1.25rem; line-height: 1.62; }
+.bvc-g-meta { font-size: .78rem; color: #64748B; padding-bottom: 1rem; margin-bottom: 1.4rem; border-bottom: 1px solid #E2E8F0; display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; }
+.bvc-g-box { background: #F8FAFC; border: 1px solid #CBD5E1; border-left: 4px solid #0F766E; border-radius: 12px; padding: 1rem 1.15rem; margin: 1.2rem 0 1.6rem; font-size: .92rem; }
+.bvc-g-box strong { color: #0F172A; }
+.bvc-g-cta-card { background: linear-gradient(135deg, #F0F6FC 0%, #ECFDF5 100%); border: 1px solid #CBD5E1; border-radius: 14px; padding: 1.15rem 1.25rem; margin: 1.6rem 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .85rem 1.2rem; }
+.bvc-g-cta-card h3 { margin: 0 0 .28rem; font-size: 1rem; color: #142B47; }
+.bvc-g-cta-card p { margin: 0; font-size: .85rem; color: #334155; max-width: 52ch; }
+.bvc-g-btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 42px; padding: .5rem 1.05rem; border-radius: 10px; background: #142B47; color: #FFFFFF !important; font-weight: 700; font-size: .86rem; text-decoration: none !important; white-space: nowrap; }
+.bvc-g-btn:hover { background: #0D1E33; }
+.bvc-g-body h2 { font-size: 1.28rem; font-weight: 800; color: #142B47; letter-spacing: -.018em; margin: 2rem 0 .65rem; line-height: 1.26; }
+.bvc-g-body h3 { font-size: 1.02rem; font-weight: 700; color: #0F172A; margin: 1.35rem 0 .45rem; }
+.bvc-g-body p { margin: 0 0 .9rem; font-size: .94rem; color: #334155; }
+.bvc-g-body ul, .bvc-g-body ol { margin: .35rem 0 1rem 1.25rem; padding: 0; font-size: .93rem; color: #334155; }
+.bvc-g-body li { margin-bottom: .42rem; }
+.bvc-g-body pre { background: #0F172A; color: #E2E8F0; border-radius: 10px; padding: .9rem 1.05rem; font: .8rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-x: auto; margin: .7rem 0 1.2rem; }
+.bvc-g-body code { background: #F1F5F9; color: #0F172A; padding: .08rem .35rem; border-radius: 5px; font: .84em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.bvc-g-body pre code { background: none; color: inherit; padding: 0; }
+.bvc-g-tbl-wrap { overflow-x: auto; border: 1px solid #E2E8F0; border-radius: 10px; margin: .85rem 0 1.35rem; }
+.bvc-g-tbl { width: 100%; border-collapse: collapse; font-size: .85rem; }
+.bvc-g-tbl th { background: #F8FAFC; border-bottom: 1.5px solid #0F172A; padding: .6rem .75rem; text-align: left; color: #0F172A; font-weight: 700; }
+.bvc-g-tbl td { padding: .55rem .75rem; border-bottom: 1px solid #F1F5F9; color: #334155; vertical-align: top; }
+.bvc-g-faq { margin-top: 2.2rem; padding-top: 1.4rem; border-top: 1px solid #E2E8F0; }
+.bvc-g-faq h2 { margin-top: 0; }
+.bvc-g-faq details { border: 1px solid #E2E8F0; border-radius: 10px; padding: .75rem .95rem; margin-bottom: .55rem; background: #FFFFFF; }
+.bvc-g-faq summary { font-weight: 700; font-size: .91rem; color: #0F172A; cursor: pointer; }
+.bvc-g-faq details p { margin: .5rem 0 0; font-size: .87rem; color: #475569; }
+.bvc-g-rel { margin-top: 2rem; padding: 1.1rem 1.2rem; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; }
+.bvc-g-rel h2 { font-size: 1rem; margin: 0 0 .55rem; color: #142B47; }
+.bvc-g-rel ul { margin: 0 0 0 1.15rem; font-size: .88rem; }
+.bvc-g-rel a { color: #142B47; font-weight: 600; text-decoration: underline; }
+@media (max-width: 680px) {
+  .bvc-g-main { padding: 1rem .9rem 2.8rem; }
+  .bvc-g-btn { width: 100%; }
+}
+</style>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261226v206" />
+  <script src="/shared/bivec-chrome.js?v=20261227v240" defer></script>
+  <!-- BIVEC:CHROME:END -->
+</head>
+<body>
+<a class="bvc-skip-link" href="#main-content">Ir al contenido principal</a>
+
+<header id="siteHeader" class="bvc-hdr">
+  <div class="bvc-hdr-in">
+    <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio">
+      <span class="bvc-brand-p">BIVEC <span class="bvc-brand-a">Open Lab</span></span>
+    </a>
+    <nav class="bvc-nav" aria-label="Navigation">
+      <a class="bvc-nav-link" href="/studio/">BIVEC Studio</a>
+      <a class="bvc-nav-link" href="/herramientas/iramuteq-web-reinert/">IRaMuTeQ Web</a>
+      <a class="bvc-nav-link" href="/herramientas/tabla-1-clinica/">Tabla 1</a>
+      <a class="bvc-nav-link" href="/herramientas/limpiar-encuestas-excel/">Limpiar Encuestas</a>
+      <a class="bvc-nav-link" href="/herramientas/">27 Calculadoras</a>
+    </nav>
+    <div class="bvc-actions">
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow">Mi cuenta</a>
+      <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="bvcMobDrawer">
+        <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
+  <nav class="bvc-mob-list" aria-label="Mobile navigation">
+    <a class="bvc-mob-a" href="/studio/">BIVEC Studio</a>
+    <a class="bvc-mob-a" href="/herramientas/iramuteq-web-reinert/">IRaMuTeQ Web</a>
+    <a class="bvc-mob-a" href="/herramientas/tabla-1-clinica/">Tabla 1</a>
+    <a class="bvc-mob-a" href="/herramientas/limpiar-encuestas-excel/">Limpiar Encuestas</a>
+    <a class="bvc-mob-a" href="/herramientas/">27 Calculadoras</a>
+  </nav>
+</div>
+<div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
+
+<main id="main-content" class="bvc-g-main">
+  <nav class="bvc-g-crumb" aria-label="Breadcrumb">
+    <a href="/herramientas/limpiar-encuestas-excel/">← Limpiar Encuestas Excel</a>
+    <span>/</span>
+    <span>Guía Google Forms a SPSS</span>
+  </nav>
+
+  <article>
+    <span class="bvc-g-kicker">Guía Metodológica · Tesis, SPSS y Jamovi</span>
+    <h1 class="bvc-g-h1">Cómo Pasar Google Forms Likert a Números y Limpiar tu Base para SPSS o Jamovi (Guía de 7 Pasos)</h1>
+    <p class="bvc-g-lead">Exportar Google Forms a Excel entrega columnas llenas de texto («Totalmente de acuerdo») y encabezados de 180 caracteres que rompen SPSS. Aprende a recodificar sin corromper polos, invertir ítems negativos y depurar respuestas al azar con rigor APA 7.</p>
+    <div class="bvc-g-meta"><span>Revisado por Jaime Alexander Imbaquingo Castro (Psicólogo Clínico, Mgtr., ORCID 0009-0001-3526-946X) · Actualizado: 27 dic 2026</span></div>
+
+  <div class="bvc-g-cta-card">
+    <div>
+      <h3>¿Prefieres convertir tu Excel de Google Forms a números en 1 clic?</h3>
+      <p>Arrastra tu .xlsx o .csv: recodifica Likert (4 a 7 puntos), detecta ítems inversos y respuestas al azar, y descarga Excel limpio + CSV para SPSS/Jamovi + tabla Word APA 7 (100 % local).</p>
+    </div>
+    <a class="bvc-g-btn" href="/herramientas/limpiar-encuestas-excel/">Abrir Limpiador de Encuestas gratis →</a>
+  </div>
+
+    <div class="bvc-g-body">
+<div class="bvc-g-box">
+  <strong>Los 2 errores que arruinan más tesis en 5 minutos:</strong> (1) Usar <em>Buscar y Reemplazar</em> en Excel en orden incorrecto: si reemplazas <code>De acuerdo</code> por <code>4</code> antes que <code>Totalmente de acuerdo</code>, destruyes la celda en <code>Totalmente 4</code>. (2) Usar <em>Recodificación automática</em> en SPSS: SPSS ordena las etiquetas <strong>alfabéticamente</strong>, colocando «De acuerdo» antes que «En desacuerdo» e invirtiendo tu escala sin avisarte.
+</div>
+
+<h2>Checklist reproducible de 7 pasos antes de calcular Alfa o correlaciones</h2>
+<ol>
+  <li><strong>Separa los datos personales (PII) y metadatos:</strong> Elimina o aparta columnas de <em>Marca temporal</em>, <em>Dirección de correo electrónico</em> y nombres antes de pasar la base a SPSS o Jamovi. Esto protege la confidencialidad exigida por comités de ética (CEISH / IRB) y leyes de protección de datos.</li>
+  <li><strong>Limpia filas basura (duplicados y pruebas piloto):</strong> Revisa envíos duplicados idénticos provocados por doble clic en el botón Enviar de Google Forms, así como tus propias pruebas piloto antes de la fecha de recolección oficial y filas de «Total» o «Promedio» al pie del Excel.</li>
+  <li><strong>Convierte el texto Likert a números respetando el orden lógico (no alfabético):</strong> Asigna <code>1</code> al polo inferior y <code>5</code> (o <code>7</code>) al superior:
+<pre><code>1 = Totalmente en desacuerdo
+2 = En desacuerdo
+3 = Ni de acuerdo ni en desacuerdo
+4 = De acuerdo
+5 = Totalmente de acuerdo</code></pre>
+  Guarda siempre las preguntas completas en una hoja aparte llamada <strong>Libro de códigos</strong> y acorta los nombres de columna a <code>P1, P2, P3...</code> para cumplir el límite y sintaxis limpia de SPSS, Jamovi y R.</li>
+  <li><strong>Invierte todos los ítems redactados en sentido negativo:</strong> Si un ítem mide el rasgo al revés (ej. «Me cuesta concentrarme» en una escala de atención positiva), aplica la fórmula exacta <code>Nuevo = (Mínimo + Máximo) − Valor</code>. En escala 1–5 es <code>6 − Valor</code> (5→1, 4→2, 3→3). Olvidar un solo ítem inverso hunde tu Alfa de Cronbach e incluso lo vuelve negativo.</li>
+  <li><strong>Audita respuestas descuidadas o al azar (Meade &amp; Craig, 2012; Ward &amp; Meade, 2023):</strong> No borres filas «a ojo». Evalúa indicadores objetivos convergentes:
+    <ul>
+      <li><strong>Línea recta (LongString / IRV = 0):</strong> marcar la misma opción en toda la encuesta (ojo: en escalas clínicas de síntomas como PHQ-9 o burnout, marcar todo «Nunca / 0» puede ser una persona sana y debe protegerse).</li>
+      <li><strong>Patrones mecánicos:</strong> secuencias repetitivas <code>1-2-3-4-5</code> o zig-zag.</li>
+      <li><strong>Contradicción interna:</strong> responder extremo positivo y extremo negativo a ítems sinónimos o antónimos.</li>
+      <li><strong>Respuestas demasiado rápidas (Speeders):</strong> si cuentas con tiempo de llenado, menos de ~2 segundos por ítem suele indicar lectura nula.</li>
+    </ul>
+  </li>
+  <li><strong>Comprueba la sensibilidad Antes vs. Después:</strong> Calcula tu Media, DE, Alfa de Cronbach (α) y Omega de McDonald (ω) tanto en la muestra bruta como en la depurada. Las revistas actuales recomiendan reportar ambos escenarios para demostrar transparencia.</li>
+  <li><strong>Exporta a SPSS / Jamovi o pasa directo a Tabla 1 y gráficos:</strong> Una vez numérica, puedes importar tu CSV/XLSX a SPSS o enviarla en un clic a <strong>BIVEC Studio</strong> para generar tu Tabla 1 sociodemográfica, gráficos 600 DPI o pruebas de normalidad sin reescribir nada.</li>
+</ol>
+
+<h2>Plantilla de redacción metodológica lista para tesis (APA 7)</h2>
+<pre><code>Antes del análisis principal se aplicó un protocolo reproducible de depuración de calidad de datos (Ward y Meade, 2023). De las N = [inicial] respuestas recolectadas mediante Google Forms, se excluyeron [n_dup] envíos duplicados exactos y [n_flag] casos que exhibieron convergencia de al menos dos indicadores de respuesta descuidada (variabilidad intraindividual nula o contradicción interna severa), obteniendo una muestra analítica final de N = [final]. Las etiquetas ordinales Likert (1–5) fueron recodificadas numéricamente y se invirtieron los ítems redactados negativamente antes de calcular las puntuaciones de subescala y la consistencia interna (α de Cronbach y ω de McDonald).</code></pre>
+    </div>
+
+  <div class="bvc-g-cta-card">
+    <div>
+      <h3>¿Prefieres convertir tu Excel de Google Forms a números en 1 clic?</h3>
+      <p>Arrastra tu .xlsx o .csv: recodifica Likert (4 a 7 puntos), detecta ítems inversos y respuestas al azar, y descarga Excel limpio + CSV para SPSS/Jamovi + tabla Word APA 7 (100 % local).</p>
+    </div>
+    <a class="bvc-g-btn" href="/herramientas/limpiar-encuestas-excel/">Abrir Limpiador de Encuestas gratis →</a>
+  </div>
+
+    <section class="bvc-g-faq" aria-labelledby="gFaqTitle">
+      <h2 id="gFaqTitle">Preguntas frecuentes</h2>
+    <details open>
+      <summary>¿Por qué me da un Alfa de Cronbach negativo en SPSS después de pasar Google Forms?</summary>
+      <p>En casi todos los casos ocurre por dos razones: olvidaste invertir ítems redactados en sentido negativo, o usaste Recodificación Automática de SPSS que ordenó tus etiquetas Likert alfabéticamente en lugar de orden lógico 1 a 5.</p>
+    </details>
+    <details>
+      <summary>¿Debo eliminar a alguien que marcó todo «Nunca» en una encuesta de ansiedad o estrés laboral?</summary>
+      <p>No automáticamente. En escalas unipolares de síntomas (clínicas, burnout, NOM-035, MDT-58), marcar todo «Nunca» o «0» representa a un participante sano sin síntomas. El limpiador de BIVEC incluye protección unipolar automática para evitar borrar esos casos.</p>
+    </details>
+    <details>
+      <summary>¿Puedo llevar mi base ya limpia directo a Tabla 1 o gráficos científicos?</summary>
+      <p>Sí. Al terminar la limpieza en el Limpiador de Encuestas de BIVEC, haz clic en «Abrir base limpia en BIVEC Studio →» y tus datos numéricos pasan localmente a Tabla 1 y BioPlot sin subir ningún archivo a internet.</p>
+    </details>
+    </section>
+
+    <aside class="bvc-g-rel" aria-label="Herramientas y guías relacionadas">
+      <h2>Herramientas y guías relacionadas</h2>
+      <ul>
+      <li><a href="/herramientas/limpiar-encuestas-excel/">Limpiar Encuestas Google Forms / Excel y convertir Likert a números</a></li>
+      <li><a href="/guias/como-hacer-tabla-1-clinica-sociodemografica-word/">Cómo hacer la Tabla 1 clínica o sociodemográfica en Word (APA 7)</a></li>
+      <li><a href="/herramientas/alfa-cronbach-omega/">Calculadora de Alfa de Cronbach y Omega de McDonald con tabla Word</a></li>
+      <li><a href="/studio/">BIVEC Studio: Tabla 1, BioPlot 600 DPI, ROC, Kaplan-Meier e IRaMuTeQ</a></li>
+      </ul>
+    </aside>
+  </article>
+</main>
+
+<footer class="bvc-ftr">
+  <div class="bvc-ftr-in">
+    <div class="bvc-ftr-grid">
+      <div class="bvc-ftr-about">
+        <a class="bvc-brand" href="/"><span class="bvc-brand-p">BIVEC <span class="bvc-brand-a">Open Lab</span></span></a>
+        <p>Proyecto independiente de psicometría abierta y bioestadística 100 % local en el navegador (0 bytes subidos · licencia MIT).</p>
+        <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
+      </div>
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">BIVEC Studio</p>
+        <a href="/studio/">BIVEC Studio</a>
+        <a href="/herramientas/iramuteq-web-reinert/">IRaMuTeQ Web</a>
+        <a href="/herramientas/tabla-1-clinica/">Tabla 1</a>
+        <a href="/herramientas/limpiar-encuestas-excel/">Limpiar Encuestas</a>
+        <a href="/herramientas/">27 Calculadoras</a>
+      </div>
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Open Science</p>
+        <a href="/nosotros/">ORCID &amp; Autoría</a>
+        <a href="/privacidad/">Zero-PII / RGPD / LGPD</a>
+        <a href="/developers/">API REST &amp; MCP</a>
+      </div>
+    </div>
+    <div class="bvc-ftr-bot">
+      <span>© 2026 BIVEC Open Lab · Ciencia abierta 100 % local</span>
+      <span>0 bytes uploaded · MIT License</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

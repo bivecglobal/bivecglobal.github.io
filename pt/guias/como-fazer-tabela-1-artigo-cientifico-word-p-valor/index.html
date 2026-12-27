@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Como Fazer a Tabela 1 de Artigo Científico no Word (Média vs Mediana, p-valor e CONSORT)</title>
+  <meta name="description" content="Aprenda a montar a Tabela 1 clínica e sociodemográfica no Word sem erros: árvore de decisão Shapiro-Wilk, t de Welch, Mann-Whitney, Fisher, SMD (CONSORT) e formatação limpa." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://somosbivec.com/pt/guias/como-fazer-tabela-1-artigo-cientifico-word-p-valor/" />
+  <link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/guias/como-fazer-tabela-1-artigo-cientifico-word-p-valor/" />
+  <link rel="alternate" hreflang="es" href="https://somosbivec.com/guias/como-hacer-tabla-1-clinica-sociodemografica-word/" />
+  <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/guias/como-hacer-tabla-1-clinica-sociodemografica-word/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="BIVEC Open Lab" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Como Fazer a Tabela 1 de Artigo Científico no Word (Média vs Mediana, p-valor e CONSORT)" />
+  <meta property="og:description" content="Aprenda a montar a Tabela 1 clínica e sociodemográfica no Word sem erros: árvore de decisão Shapiro-Wilk, t de Welch, Mann-Whitney, Fisher, SMD (CONSORT) e formatação limpa." />
+  <meta property="og:url" content="https://somosbivec.com/pt/guias/como-fazer-tabela-1-artigo-cientifico-word-p-valor/" />
+  <meta property="og:image" content="https://somosbivec.com/og-bivec.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://somosbivec.com/#organization",
+      "name": "BIVEC Open Lab",
+      "url": "https://somosbivec.com/"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://somosbivec.com/nosotros/#person",
+      "name": "Jaime Alexander Imbaquingo Castro",
+      "url": "https://somosbivec.com/nosotros/",
+      "sameAs": [
+        "https://orcid.org/0009-0001-3526-946X",
+        "https://scholar.google.com/citations?user=mNEt-mgAAAAJ"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://somosbivec.com/pt/guias/como-fazer-tabela-1-artigo-cientifico-word-p-valor/#article",
+      "headline": "Como Fazer a Tabela 1 de Artigo Científico no Word (Shapiro-Wilk, p-valor e CONSORT)",
+      "description": "Aprenda a montar a Tabela 1 clínica e sociodemográfica no Word sem erros: árvore de decisão Shapiro-Wilk, t de Welch, Mann-Whitney, Fisher, SMD (CONSORT) e formatação limpa.",
+      "inLanguage": "pt",
+      "url": "https://somosbivec.com/pt/guias/como-fazer-tabela-1-artigo-cientifico-word-p-valor/",
+      "mainEntityOfPage": "https://somosbivec.com/pt/guias/como-fazer-tabela-1-artigo-cientifico-word-p-valor/",
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "author": {
+        "@id": "https://somosbivec.com/nosotros/#person"
+      },
+      "publisher": {
+        "@id": "https://somosbivec.com/#organization"
+      },
+      "image": "https://somosbivec.com/og-bivec.png"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BIVEC Studio (PT)",
+          "item": "https://somosbivec.com/pt/studio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Como fazer Tabela 1 no Word",
+          "item": "https://somosbivec.com/pt/guias/como-fazer-tabela-1-artigo-cientifico-word-p-valor/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Quando usar Média ± DP ou Mediana [IIQ] na Tabela 1?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use Média ± DP quando a variável contínua tem distribuição aproximadamente normal (Shapiro-Wilk p ≥ 0,05 e sem outliers extremos). Use Mediana [Q1–Q3] quando houver assimetria forte ou Shapiro-Wilk p < 0,05."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Posso colar a Tabela 1 do BIVEC direto no Word mantendo as bordas APA 7?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim. O botão «Copiar tabela (Word)» copia em HTML rico com bordas horizontais limpas, e o pacote .zip inclui o arquivo Word (.docx) já editável junto com o parágrafo de Métodos e scripts em R e Python."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O que significa SMD na Tabela 1?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SMD é a Diferença Média Padronizada (Standardized Mean Difference). Ela mede a magnitude do desequilíbrio entre grupos independentemente do tamanho amostral; valores abaixo de 0,10 indicam excelente equilíbrio basal."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <!-- BIVEC:CHROME:START -->
+  <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
+  <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
+  <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}body{margin:0;background:#FFFFFF;color:#0F172A;}
+.bvc-g-main {
+  max-width: 860px; width: 100%; box-sizing: border-box;
+  margin: 0 auto; padding: 1.5rem 1.25rem 3.8rem;
+  font-family: Inter, InterFallback, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #0F172A; line-height: 1.66;
+}
+.bvc-g-crumb { font-size: .8rem; color: #475569; margin-bottom: .9rem; display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+.bvc-g-crumb a { color: #142B47; font-weight: 600; text-decoration: none; }
+.bvc-g-crumb a:hover { text-decoration: underline; }
+.bvc-g-kicker { display: inline-flex; align-items: center; gap: .35rem; font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #0F766E; background: #ECFDF5; border: 1px solid #A7F3D0; padding: .2rem .62rem; border-radius: 999px; margin-bottom: .75rem; }
+.bvc-g-h1 { font-size: clamp(1.55rem, 3.2vw, 2.2rem); font-weight: 800; letter-spacing: -.028em; line-height: 1.16; margin: 0 0 .7rem; color: #0F172A; }
+.bvc-g-lead { font-size: 1rem; color: #334155; margin: 0 0 1.25rem; line-height: 1.62; }
+.bvc-g-meta { font-size: .78rem; color: #64748B; padding-bottom: 1rem; margin-bottom: 1.4rem; border-bottom: 1px solid #E2E8F0; display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; }
+.bvc-g-box { background: #F8FAFC; border: 1px solid #CBD5E1; border-left: 4px solid #0F766E; border-radius: 12px; padding: 1rem 1.15rem; margin: 1.2rem 0 1.6rem; font-size: .92rem; }
+.bvc-g-box strong { color: #0F172A; }
+.bvc-g-cta-card { background: linear-gradient(135deg, #F0F6FC 0%, #ECFDF5 100%); border: 1px solid #CBD5E1; border-radius: 14px; padding: 1.15rem 1.25rem; margin: 1.6rem 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .85rem 1.2rem; }
+.bvc-g-cta-card h3 { margin: 0 0 .28rem; font-size: 1rem; color: #142B47; }
+.bvc-g-cta-card p { margin: 0; font-size: .85rem; color: #334155; max-width: 52ch; }
+.bvc-g-btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 42px; padding: .5rem 1.05rem; border-radius: 10px; background: #142B47; color: #FFFFFF !important; font-weight: 700; font-size: .86rem; text-decoration: none !important; white-space: nowrap; }
+.bvc-g-btn:hover { background: #0D1E33; }
+.bvc-g-body h2 { font-size: 1.28rem; font-weight: 800; color: #142B47; letter-spacing: -.018em; margin: 2rem 0 .65rem; line-height: 1.26; }
+.bvc-g-body h3 { font-size: 1.02rem; font-weight: 700; color: #0F172A; margin: 1.35rem 0 .45rem; }
+.bvc-g-body p { margin: 0 0 .9rem; font-size: .94rem; color: #334155; }
+.bvc-g-body ul, .bvc-g-body ol { margin: .35rem 0 1rem 1.25rem; padding: 0; font-size: .93rem; color: #334155; }
+.bvc-g-body li { margin-bottom: .42rem; }
+.bvc-g-body pre { background: #0F172A; color: #E2E8F0; border-radius: 10px; padding: .9rem 1.05rem; font: .8rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-x: auto; margin: .7rem 0 1.2rem; }
+.bvc-g-body code { background: #F1F5F9; color: #0F172A; padding: .08rem .35rem; border-radius: 5px; font: .84em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.bvc-g-body pre code { background: none; color: inherit; padding: 0; }
+.bvc-g-tbl-wrap { overflow-x: auto; border: 1px solid #E2E8F0; border-radius: 10px; margin: .85rem 0 1.35rem; }
+.bvc-g-tbl { width: 100%; border-collapse: collapse; font-size: .85rem; }
+.bvc-g-tbl th { background: #F8FAFC; border-bottom: 1.5px solid #0F172A; padding: .6rem .75rem; text-align: left; color: #0F172A; font-weight: 700; }
+.bvc-g-tbl td { padding: .55rem .75rem; border-bottom: 1px solid #F1F5F9; color: #334155; vertical-align: top; }
+.bvc-g-faq { margin-top: 2.2rem; padding-top: 1.4rem; border-top: 1px solid #E2E8F0; }
+.bvc-g-faq h2 { margin-top: 0; }
+.bvc-g-faq details { border: 1px solid #E2E8F0; border-radius: 10px; padding: .75rem .95rem; margin-bottom: .55rem; background: #FFFFFF; }
+.bvc-g-faq summary { font-weight: 700; font-size: .91rem; color: #0F172A; cursor: pointer; }
+.bvc-g-faq details p { margin: .5rem 0 0; font-size: .87rem; color: #475569; }
+.bvc-g-rel { margin-top: 2rem; padding: 1.1rem 1.2rem; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; }
+.bvc-g-rel h2 { font-size: 1rem; margin: 0 0 .55rem; color: #142B47; }
+.bvc-g-rel ul { margin: 0 0 0 1.15rem; font-size: .88rem; }
+.bvc-g-rel a { color: #142B47; font-weight: 600; text-decoration: underline; }
+@media (max-width: 680px) {
+  .bvc-g-main { padding: 1rem .9rem 2.8rem; }
+  .bvc-g-btn { width: 100%; }
+}
+</style>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261226v206" />
+  <script src="/shared/bivec-chrome.js?v=20261227v240" defer></script>
+  <!-- BIVEC:CHROME:END -->
+</head>
+<body>
+<a class="bvc-skip-link" href="#main-content">Pular para o conteúdo principal</a>
+
+<header id="siteHeader" class="bvc-hdr">
+  <div class="bvc-hdr-in">
+    <a class="bvc-brand" href="/pt/studio/" aria-label="BIVEC Studio em Português">
+      <span class="bvc-brand-p">BIVEC <span class="bvc-brand-a">Open Lab</span></span>
+    </a>
+    <nav class="bvc-nav" aria-label="Navigation">
+      <a class="bvc-nav-link" href="/pt/studio/">BIVEC Studio</a>
+      <a class="bvc-nav-link" href="/pt/ferramentas/iramuteq-online-reinert/">IRaMuTeQ Web</a>
+      <a class="bvc-nav-link" href="/pt/ferramentas/tabela-1-clinica/">Tabela 1</a>
+      <a class="bvc-nav-link" href="/pt/ferramentas/bioplot-graficos-cientificos/">BioPlot 600 DPI</a>
+      <a class="bvc-nav-link" href="/pt/limpeza-dados-questionario/">Limpar Questionário</a>
+    </nav>
+    <div class="bvc-actions">
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow">Entrar</a>
+      <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="bvcMobDrawer">
+        <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
+  <nav class="bvc-mob-list" aria-label="Mobile navigation">
+    <a class="bvc-mob-a" href="/pt/studio/">BIVEC Studio</a>
+    <a class="bvc-mob-a" href="/pt/ferramentas/iramuteq-online-reinert/">IRaMuTeQ Web</a>
+    <a class="bvc-mob-a" href="/pt/ferramentas/tabela-1-clinica/">Tabela 1</a>
+    <a class="bvc-mob-a" href="/pt/ferramentas/bioplot-graficos-cientificos/">BioPlot 600 DPI</a>
+    <a class="bvc-mob-a" href="/pt/limpeza-dados-questionario/">Limpar Questionário</a>
+  </nav>
+</div>
+<div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
+
+<main id="main-content" class="bvc-g-main">
+  <nav class="bvc-g-crumb" aria-label="Breadcrumb">
+    <a href="/pt/studio/">← BIVEC Studio (PT)</a>
+    <span>/</span>
+    <span>Como fazer Tabela 1 no Word</span>
+  </nav>
+
+  <article>
+    <span class="bvc-g-kicker">Guia Bioestatística · SciELO, PubMed &amp; CAPES</span>
+    <h1 class="bvc-g-h1">Como Fazer a Tabela 1 de Artigo Científico no Word (Shapiro-Wilk, p-valor e CONSORT)</h1>
+    <p class="bvc-g-lead">A Tabela 1 é o primeiro ponto que todo revisor de revista (SciELO, PubMed, CAPES) audita. Veja a árvore de decisão exata entre Média ± DP e Mediana [IIQ], quando usar SMD no lugar do p-valor e como exportar pronta para Word.</p>
+    <div class="bvc-g-meta"><span>Revisado por Jaime Alexander Imbaquingo Castro (Psicólogo Clínico, M.Sc., ORCID 0009-0001-3526-946X) · Atualizado: 27 dez 2026</span></div>
+
+  <div class="bvc-g-cta-card">
+    <div>
+      <h3>Quer gerar sua Tabela 1 pronta para Word (.docx) em 10 segundos?</h3>
+      <p>Envie seu SPSS (.sav), Excel ou CSV: o BIVEC roda Shapiro-Wilk automaticamente, calcula p-valor e SMD (CONSORT), gera script R/Python e copia formatada para o Word (0 bytes enviados).</p>
+    </div>
+    <a class="bvc-g-btn" href="/pt/ferramentas/tabela-1-clinica/">Abrir Gerador de Tabela 1 grátis →</a>
+  </div>
+
+    <div class="bvc-g-body">
+<div class="bvc-g-box">
+  <strong>Regra central de revisão por pares:</strong> Nunca apresente <em>Média ± DP</em> para variáveis numéricas assimétricas (ex.: tempo de internação, renda, biomarcadores com outliers). Teste a normalidade primeiro (Shapiro-Wilk) e, em ensaios clínicos randomizados, priorize a <strong>Diferença Média Padronizada (SMD)</strong> segundo o CONSORT em vez de valores <em>p</em> na linha de base.
+</div>
+
+<h2>1. Árvore de decisão: qual medida e qual teste usar na Tabela 1?</h2>
+<div class="bvc-g-tbl-wrap">
+  <table class="bvc-g-tbl">
+    <thead>
+      <tr><th>Tipo de variável</th><th>Condição / Teste prévio</th><th>Como reportar na tabela</th><th>Teste entre 2 grupos</th><th>Teste entre 3+ grupos</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Numérica normal</strong></td><td>Shapiro-Wilk <code>p ≥ 0,05</code> (simétrica)</td><td><strong>Média ± DP</strong> (ex.: 42,3 ± 8,1)</td><td>t de Welch (não exige variâncias iguais)</td><td>ANOVA de uma via</td></tr>
+      <tr><td><strong>Numérica assimétrica</strong></td><td>Shapiro-Wilk <code>p &lt; 0,05</code> ou outliers</td><td><strong>Mediana [IIQ: Q1–Q3]</strong> (ex.: 14,0 [9,0–22,5])</td><td>U de Mann-Whitney</td><td>Kruskal-Wallis</td></tr>
+      <tr><td><strong>Categórica / Nominal</strong></td><td>Todas as células esperadas <code>≥ 5</code></td><td><strong>n (%)</strong> (ex.: 48 (61,5%))</td><td>Qui-quadrado de Pearson (χ²)</td><td>Qui-quadrado de Pearson</td></tr>
+      <tr><td><strong>Categórica (amostra pequena)</strong></td><td>Alguma célula esperada <code>&lt; 5</code></td><td><strong>n (%)</strong></td><td>Teste Exato de Fisher</td><td>Fisher (Monte Carlo)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>2. Por que o CONSORT pede SMD em vez de valor-p em ensaios clínicos?</h2>
+<p>Em estudos observacionais (coorte, caso-controle, transversal), o valor-<em>p</em> na Tabela 1 compara se os grupos diferem em idade, sexo ou comorbidades. Porém, em <strong>ensaios clínicos randomizados (ECR)</strong>, a alocação já ocorreu por sorteio: qualquer diferença basal é obra do acaso, e o valor-<em>p</em> depende do tamanho amostral. Por isso, revistas como <em>NEJM</em>, <em>The Lancet</em> e diretrizes CONSORT recomendam a <strong>Diferença Média Padronizada (SMD, Yang &amp; Dalton, 2012)</strong>:</p>
+<ul>
+  <li><strong>SMD &lt; 0,10:</strong> grupos muito bem equilibrados na linha de base.</li>
+  <li><strong>SMD entre 0,10 e 0,20:</strong> desequilíbrio leve — vale reportar e considerar ajuste em regressão.</li>
+  <li><strong>SMD ≥ 0,20:</strong> desequilíbrio relevante entre os braços — exige ajuste estatístico explícito na Metodologia.</li>
+</ul>
+
+<h2>3. Formatação profissional no Word (padrão APA 7 / Vancouver / SciELO)</h2>
+<p>O erro visual mais comum em dissertações é colar uma grade cheia de bordas verticais diretamente do Excel. Tanto o padrão <strong>APA 7</strong> quanto as revistas biomédicas (<strong>ICMJE / Vancouver</strong>) exigem o estilo <em>booktabs</em>:</p>
+<ol>
+  <li>Apenas <strong>3 linhas horizontais</strong>: uma acima do cabeçalho, uma abaixo do cabeçalho e uma no fechamento inferior da tabela.</li>
+  <li><strong>Zero linhas verticais</strong> e zero preenchimento colorido chamativo nas células.</li>
+  <li>Indicar o tamanho amostral no topo de cada coluna: <code>Total (N = 200)</code>, <code>Controle (n = 100)</code>, <code>Intervenção (n = 100)</code>.</li>
+  <li>Arredondar valores-<em>p</em> para 3 casas decimais e escrever <code>&lt; 0,001</code> quando forem menores que 0,001 (nunca <code>p = 0,000</code>).</li>
+  <li>Incluir nota de rodapé especificando os testes usados (ex.: «Dados contínuos exibidos como média ± DP ou mediana [IIQ] conforme teste de Shapiro-Wilk»).</li>
+</ol>
+
+<h2>4. Cuidado com arquivos SPSS (.sav) e valores ausentes (99 / 999)</h2>
+<p>Ao exportar bases de hospitais ou do SPSS para Excel, códigos declarados como ausentes (<code>99</code>, <code>999</code>, <code>-9</code>) frequentemente entram no cálculo da média se não forem filtrados, inflando artificialmente a idade média ou escores clínicos. O leitor nativo de <code>.sav</code> do BIVEC Studio lê os metadados binários diretamente no navegador, aplica os rótulos UTF-8 e exclui automaticamente os códigos omissos declarados — mostrando inclusive o impacto real antes e depois da exclusão.</p>
+    </div>
+
+  <div class="bvc-g-cta-card">
+    <div>
+      <h3>Quer gerar sua Tabela 1 pronta para Word (.docx) em 10 segundos?</h3>
+      <p>Envie seu SPSS (.sav), Excel ou CSV: o BIVEC roda Shapiro-Wilk automaticamente, calcula p-valor e SMD (CONSORT), gera script R/Python e copia formatada para o Word (0 bytes enviados).</p>
+    </div>
+    <a class="bvc-g-btn" href="/pt/ferramentas/tabela-1-clinica/">Abrir Gerador de Tabela 1 grátis →</a>
+  </div>
+
+    <section class="bvc-g-faq" aria-labelledby="gFaqTitle">
+      <h2 id="gFaqTitle">Perguntas frequentes</h2>
+    <details open>
+      <summary>Quando usar Média ± DP ou Mediana [IIQ] na Tabela 1?</summary>
+      <p>Use Média ± DP quando a variável contínua tem distribuição aproximadamente normal (Shapiro-Wilk p ≥ 0,05 e sem outliers extremos). Use Mediana [Q1–Q3] quando houver assimetria forte ou Shapiro-Wilk p &lt; 0,05.</p>
+    </details>
+    <details>
+      <summary>Posso colar a Tabela 1 do BIVEC direto no Word mantendo as bordas APA 7?</summary>
+      <p>Sim. O botão «Copiar tabela (Word)» copia em HTML rico com bordas horizontais limpas, e o pacote .zip inclui o arquivo Word (.docx) já editável junto com o parágrafo de Métodos e scripts em R e Python.</p>
+    </details>
+    <details>
+      <summary>O que significa SMD na Tabela 1?</summary>
+      <p>SMD é a Diferença Média Padronizada (Standardized Mean Difference). Ela mede a magnitude do desequilíbrio entre grupos independentemente do tamanho amostral; valores abaixo de 0,10 indicam excelente equilíbrio basal.</p>
+    </details>
+    </section>
+
+    <aside class="bvc-g-rel" aria-label="Ferramentas e guias relacionados">
+      <h2>Ferramentas e guias relacionados</h2>
+      <ul>
+      <li><a href="/pt/ferramentas/tabela-1-clinica/">Gerador de Tabela 1 Clínica Online (CONSORT, SMD e Word)</a></li>
+      <li><a href="/pt/ferramentas/bioplot-graficos-cientificos/">BioPlot 600 DPI: gráficos boxplot, violino e raincloud</a></li>
+      <li><a href="/pt/guias/iramuteq-erro-r-none1-pacotes-mac/">Como corrigir «Erreur R None1 None None» no IRaMuTeQ</a></li>
+      <li><a href="/pt/limpeza-dados-questionario/">Limpeza de Questionário Likert do Google Forms para SPSS</a></li>
+      </ul>
+    </aside>
+  </article>
+</main>
+
+<footer class="bvc-ftr">
+  <div class="bvc-ftr-in">
+    <div class="bvc-ftr-grid">
+      <div class="bvc-ftr-about">
+        <a class="bvc-brand" href="/pt/studio/"><span class="bvc-brand-p">BIVEC <span class="bvc-brand-a">Open Lab</span></span></a>
+        <p>Laboratório independente de ciência aberta e bioestatística 100% local no navegador (0 bytes enviados · LGPD / CEP-CONEP · Licença MIT).</p>
+        <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
+      </div>
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">BIVEC Studio</p>
+        <a href="/pt/studio/">BIVEC Studio</a>
+        <a href="/pt/ferramentas/iramuteq-online-reinert/">IRaMuTeQ Web</a>
+        <a href="/pt/ferramentas/tabela-1-clinica/">Tabela 1</a>
+        <a href="/pt/ferramentas/bioplot-graficos-cientificos/">BioPlot 600 DPI</a>
+        <a href="/pt/limpeza-dados-questionario/">Limpar Questionário</a>
+      </div>
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Open Science</p>
+        <a href="/nosotros/">ORCID &amp; Autoría</a>
+        <a href="/privacidad/">Zero-PII / RGPD / LGPD</a>
+        <a href="/developers/">API REST &amp; MCP</a>
+      </div>
+    </div>
+    <div class="bvc-ftr-bot">
+      <span>© 2026 BIVEC Open Lab · Ciência aberta 100% local no navegador</span>
+      <span>0 bytes uploaded · MIT License</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -832,7 +832,7 @@ export function mountCarelessCleaner(rootEl) {
     const waHref = `https://wa.me/?text=${encodeURIComponent(t.waText)}${pageUrl}`;
     return `
       ${state.errorMsg ? `<div class="ca-alert ca-alert-err">${escHtml(state.errorMsg)}</div>` : ''}
-      <div class="ca-drop" id="caDrop" role="region" aria-labelledby="caDropTitle">
+      <div class="ca-drop" id="caDrop" role="region" tabindex="0" aria-labelledby="caDropTitle">
         <input type="file" id="caFileIn" accept=".xlsx,.csv,.tsv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden />
         <div class="ca-drop-icon" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
@@ -1137,6 +1137,7 @@ export function mountCarelessCleaner(rootEl) {
           <button type="button" class="ca-btn ca-btn-soft" id="caDlCsvBtn">${escHtml(t.dlCsv)}</button>
           <button type="button" class="ca-btn ca-btn-soft" id="caDlWordBtn">${escHtml(t.dlWord)}</button>
           <button type="button" class="ca-btn ca-btn-soft" id="caQuickCopyBtn">${escHtml(t.dlApa)}</button>
+          <button type="button" class="ca-btn ca-btn-soft" id="caOpenStudioBtn" style="border-color:#0F766E;color:#0F766E;">📊 ${escHtml(locale === 'en' ? 'Open clean data in BIVEC Studio →' : (locale === 'pt' ? 'Abrir base limpa no BIVEC Studio →' : 'Abrir base limpia en BIVEC Studio →'))}</button>
         </div>
         <div class="ca-dl-guide">
           <div><strong>${locale === 'en' ? 'Clean Excel (.xlsx)' : (locale === 'pt' ? 'Excel limpo (.xlsx)' : 'Excel limpio (.xlsx)')}</strong>${locale === 'en' ? '5 tabs: numeric data, flagged original, Before vs. After, Codebook & Metadata.' : (locale === 'pt' ? '5 abas: base numérica, original marcado, Antes vs. Depois, Livro de códigos e Metadados.' : '5 hojas: base numérica, original marcado, Antes vs. Después, Libro de códigos y Metadatos.')}</div>
@@ -1282,6 +1283,7 @@ export function mountCarelessCleaner(rootEl) {
   }
 
   function render() {
+    const prevColScroll = rootEl.querySelector('.ca-col-scroll')?.scrollTop || 0;
     let body = renderStepper();
     if (state.busy) {
       body += `<div class="ca-card"><div class="ca-loading"><span class="ca-spin"></span><span>${escHtml(state.busy)}</span></div></div>`;
@@ -1293,7 +1295,33 @@ export function mountCarelessCleaner(rootEl) {
       body += renderScreen2();
     }
     rootEl.innerHTML = body;
+    const newColScroll = rootEl.querySelector('.ca-col-scroll');
+    if (newColScroll && prevColScroll > 0) newColScroll.scrollTop = prevColScroll;
     bindEvents();
+  }
+
+  function parseSimpleCsvForStudio(csvText) {
+    const clean = String(csvText || '').replace(/^\uFEFF/, '');
+    const rows = [];
+    let row = [], cell = '', inQ = false;
+    for (let i = 0; i < clean.length; i++) {
+      const ch = clean[i];
+      if (inQ) {
+        if (ch === '"' && clean[i + 1] === '"') { cell += '"'; i++; }
+        else if (ch === '"') inQ = false;
+        else cell += ch;
+      } else {
+        if (ch === '"') inQ = true;
+        else if (ch === ',') { row.push(cell); cell = ''; }
+        else if (ch === '\r') { /* skip */ }
+        else if (ch === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+        else cell += ch;
+      }
+    }
+    if (cell.length || row.length) { row.push(cell); rows.push(row); }
+    const nonEmpty = rows.filter(r => r.some(x => String(x || '').trim() !== ''));
+    if (nonEmpty.length < 2) return null;
+    return { columns: nonEmpty[0], grid: nonEmpty.slice(1) };
   }
 
   function bindEvents() {
@@ -1469,6 +1497,37 @@ export function mountCarelessCleaner(rootEl) {
         }
       });
       downloadBlob(new Blob([res.text], { type: 'text/csv;charset=utf-8' }), `${getBaseName()}_${t.fileCsvSuffix}`);
+    });
+
+    if (q('caOpenStudioBtn')) q('caOpenStudioBtn').addEventListener('click', async (e) => {
+      const btn = e.currentTarget; btn.disabled = true;
+      try {
+        const res = await bridge.call('EXPORT_CSV', {
+          manualOverrides: Array.from(state.manualKeep.entries()),
+          options: {
+            mode: 'clean_numeric',
+            locale,
+            tier: state.tier,
+            cleanOnly: !state.recodeOnly,
+            shortenHeaders: state.shortenHeaders,
+            excludePii: state.excludePii,
+            reverseExportMode: state.revAppend ? 'append' : 'none',
+            includeSubscaleScores: true
+          }
+        });
+        const parsed = parseSimpleCsvForStudio(res.text);
+        if (parsed && typeof sessionStorage !== 'undefined') {
+          const payload = JSON.stringify({
+            columns: parsed.columns,
+            grid: parsed.grid,
+            meta: { source: 'cleaner_bridge', bivecProfile: 'careless_clean', fileName: `${getBaseName()}_limpio.csv` }
+          });
+          if (payload.length <= 4200000) sessionStorage.setItem('bivec:studio_user_file', payload);
+        }
+        state.isRealFile = false;
+        const target = locale === 'en' ? '/en/tools/table-1-generator/' : (locale === 'pt' ? '/pt/ferramentas/tabela-1-clinica/' : '/herramientas/tabla-1-clinica/');
+        location.href = target;
+      } finally { btn.disabled = false; }
     });
 
     if (q('caDlWordBtn')) q('caDlWordBtn').addEventListener('click', () => {

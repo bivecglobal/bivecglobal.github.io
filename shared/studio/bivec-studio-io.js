@@ -82,45 +82,147 @@
   }
 
   // ---------- Number & Locale Normalization ----------
+  const MISSING_STR_RE = /^(na|n\/a|nan|null|none|missing|ns\/nr|ns-nr|sin dato|sin respuesta|no responde|prefiero no responder|prefer not to say|\.|--|-|—|#n\/a|#value!|#div\/0!|#ref!|#name\?|#num!|#null!)$/i;
+  const TRAILING_UNIT_RE = /^([+-]?\s*(?:(?:us|mx|co|cl|ar)?\$|s\/|€|£|¥)?\s*\d[\d.,\s]*(?:[eE][+-]?\d+)?)\s*(%|años?|anos?|yrs?|years?|mes(?:es)?|months?|d[ií]as?|days?|kg|mg\/dl|mmol\/l|mmhg|g\/dl|g|cm|mm|m|l\/min|ml|hrs?|h|min|seg|s|pts?|puntos?|bpm|lpm|°c|°f)?$/i;
+  const SUMMARY_ROW_RE = /^(total|totales|subtotal|sub-total|promedio|promedios|media|mean|average|sum|suma|resumen|general|global|grand\s+total|n\s*=\s*\d*)$/i;
+
   function parseLocaleNumber(v) {
     if (v === null || v === undefined) return NaN;
     if (typeof v === "number") return Number.isFinite(v) ? v : NaN;
-    let s = String(v).trim();
-    if (!s || /^(na|n\/a|nan|null|none|missing|\.|-|--|—|#n\/a|#value!|#div\/0!)$/i.test(s)) return NaN;
-    // Strip currency / percent trailing noise only if pure numeric
-    s = s.replace(/\s+/g, "");
-    // European decimal comma: e.g. "12,45" or "1.234,56"
-    if (/^-?\d{1,3}(\.\d{3})+,\d+$/.test(s)) {
-      s = s.replace(/\./g, "").replace(",", ".");
-    } else if (/^-?\d+,\d+$/.test(s)) {
+    let s = String(v).replace(/\u00A0/g, " ").trim();
+    if (!s || MISSING_STR_RE.test(s)) return NaN;
+    // Reject obvious dates or phone numbers with leading + and >8 digits
+    if (/^\d{1,4}[-\/\.]\d{1,2}[-\/\.]\d{2,4}/.test(s) || /^\+\d{8,}/.test(s.replace(/[\s\-()]/g, ""))) return NaN;
+    // Strip leading currency and known trailing measurement units
+    const um = TRAILING_UNIT_RE.exec(s);
+    if (um) s = um[1];
+    s = s.replace(/^(?:(?:us|mx|co|cl|ar)?\$|s\/|€|£|¥)/i, "").replace(/%$/, "").replace(/\s+/g, "");
+    if (!s) return NaN;
+    // Scientific notation with European decimal comma: e.g. "1,2e-4"
+    if (/^[+-]?\d+,\d+[eE][+-]?\d+$/.test(s)) {
       s = s.replace(",", ".");
-    } else if (/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) {
+    } else if (/^[+-]?\d{1,3}(\.\d{3})+,\d+$/.test(s)) {
+      s = s.replace(/\./g, "").replace(",", ".");
+    } else if (/^[+-]?\d+,\d+$/.test(s)) {
+      s = s.replace(",", ".");
+    } else if (/^[+-]?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) {
       s = s.replace(/,/g, "");
     }
     const n = Number(s);
     return Number.isFinite(n) ? n : NaN;
   }
 
-  // ---------- CSV / TSV / Paste Parser ----------
+  function extractUnitToken(v) {
+    const s = String(v == null ? "" : v).replace(/\u00A0/g, " ").trim();
+    const m = TRAILING_UNIT_RE.exec(s);
+    return (m && m[2]) ? m[2].trim() : "";
+  }
+
+  // ---------- Header & Summary Row Helpers (Shared by CSV & XLSX) ----------
+  function dedupeHeaders(rawH) {
+    const used = new Set();
+    return rawH.slice(0, MAX_COLS).map((h, idx) => {
+      let base = String(h == null ? "" : h).replace(/[\u00A0\r\n\t]+/g, " ").replace(/\s+/g, " ").trim();
+      if (!base) base = "V" + (idx + 1);
+      if (base === "__proto__" || base === "constructor" || base === "prototype") base = "col_" + base;
+      let cand = base;
+      let k = 2;
+      while (used.has(cand)) { cand = base + "_" + (k++); }
+      used.add(cand);
+      return cand;
+    });
+  }
+
+  function detectHeaderRowIdx(grid) {
+    if (!grid || grid.length < 2) return 0;
+    const countNE = (arr) => arr ? arr.filter(v => v !== undefined && String(v).trim() !== "").length : 0;
+    const probeMax = Math.min(8, grid.length);
+    const widths = [];
+    for (let i = 0; i < Math.min(20, grid.length); i++) widths.push(countNE(grid[i]));
+    const maxW = Math.max(...widths);
+    if (maxW <= 1) return 0;
+    const minTarget = Math.max(2, Math.ceil(maxW * 0.6));
+    for (let r = 0; r < probeMax; r++) {
+      const arr = grid[r];
+      const w = countNE(arr);
+      if (w < minTarget) continue;
+      // Check that row looks mostly like header strings (not mostly numeric data)
+      const nonEmpty = arr.filter(v => v !== undefined && String(v).trim() !== "").map(v => String(v).trim());
+      const numCnt = nonEmpty.filter(v => Number.isFinite(parseLocaleNumber(v))).length;
+      if (numCnt / nonEmpty.length <= 0.45) return r;
+    }
+    return 0;
+  }
+
+  function stripTrailingSummaryRows(dataRows, columns) {
+    let skipped = 0;
+    while (dataRows.length > 2) {
+      const last = dataRows[dataRows.length - 1];
+      let firstVal = "";
+      for (let c = 0; c < columns.length; c++) {
+        const s = String(last[columns[c]] == null ? "" : last[columns[c]]).trim();
+        if (s) { firstVal = s; break; }
+      }
+      if (SUMMARY_ROW_RE.test(firstVal)) {
+        dataRows.pop();
+        skipped++;
+      } else {
+        break;
+      }
+    }
+    return skipped;
+  }
+
+  // ---------- CSV / TSV / Paste Parser (Quote-Aware & Preamble-Safe) ----------
+  function splitLogicalRecords(text, maxRecs) {
+    const recs = [];
+    let cur = "", inQ = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (ch === '"') {
+        if (inQ && text[i + 1] === '"') { cur += '""'; i++; }
+        else { inQ = !inQ; cur += ch; }
+      } else if (!inQ && (ch === "\n" || ch === "\r")) {
+        if (ch === "\r" && text[i + 1] === "\n") i++;
+        if (cur.trim()) {
+          recs.push(cur);
+          if (recs.length >= maxRecs) break;
+        }
+        cur = "";
+      } else {
+        cur += ch;
+      }
+    }
+    if (cur.trim() && recs.length < maxRecs) recs.push(cur);
+    return recs;
+  }
+
   function detectDelimiter(text) {
-    const sample = text.split(/\r?\n/).filter(l => l.trim()).slice(0, 12);
+    const sample = splitLogicalRecords(text, 16);
     if (!sample.length) return ",";
-    const candidates = ["\t", ";", ","];
+    const candidates = ["\t", ";", ",", "|"];
     let best = ",", bestScore = -1;
     for (const sep of candidates) {
-      const counts = sample.map(line => {
+      const counts = sample.map(rec => {
         let c = 0, inQ = false;
-        for (let i = 0; i < line.length; i++) {
-          const ch = line[i];
-          if (ch === '"') inQ = !inQ;
-          else if (!inQ && ch === sep) c++;
+        for (let i = 0; i < rec.length; i++) {
+          const ch = rec[i];
+          if (ch === '"') {
+            if (inQ && rec[i + 1] === '"') i++;
+            else inQ = !inQ;
+          } else if (!inQ && ch === sep) {
+            c++;
+          }
         }
         return c;
       });
-      const minC = Math.min(...counts), maxC = Math.max(...counts);
-      if (minC === 0 && maxC === 0) continue;
-      const consistency = minC === maxC ? 2.5 : (1.0 / (1 + maxC - minC));
-      const score = (counts[0] + 0.5) * consistency + (sep === "\t" ? 0.4 : 0);
+      // Ignore top 1-3 preamble banner lines with 0 delimiters when computing consistency
+      const nonZero = counts.filter(c => c > 0);
+      if (!nonZero.length) continue;
+      const minC = Math.min(...nonZero), maxC = Math.max(...nonZero);
+      const modeFreq = nonZero.filter(c => c === maxC).length;
+      const consistency = minC === maxC ? 3.0 : (1.2 / (1 + maxC - minC)) * (0.5 + modeFreq / nonZero.length);
+      const score = (maxC + 0.5) * consistency * (nonZero.length / sample.length) + (sep === "\t" ? 0.35 : 0);
       if (score > bestScore) { bestScore = score; best = sep; }
     }
     return best;
@@ -147,7 +249,7 @@
           row.push(field); field = "";
           if (row.some(c => c.trim() !== "")) rows.push(row);
           row = [];
-          if (rows.length > MAX_ROWS + 1) break;
+          if (rows.length > MAX_ROWS + 8) break;
         } else if (ch === "\r") {
           continue;
         } else {
@@ -159,28 +261,29 @@
     if (row.some(c => c.trim() !== "")) rows.push(row);
     if (!rows.length) return { columns: [], rows: [], meta: { source: "csv", delimiter: delim } };
 
-    // Handle duplicate or blank headers safely
-    const rawH = rows[0].slice(0, MAX_COLS);
-    const seen = new Map();
-    const columns = rawH.map((h, idx) => {
-      let base = String(h || "").trim() || ("V" + (idx + 1));
-      if (base === "__proto__" || base === "constructor" || base === "prototype") base = "col_" + base;
-      const c = seen.get(base) || 0;
-      seen.set(base, c + 1);
-      return c === 0 ? base : base + "_" + (c + 1);
-    });
+    const headerRowIdx = detectHeaderRowIdx(rows);
+    const columns = dedupeHeaders(rows[headerRowIdx]);
 
     const dataRows = [];
-    for (let r = 1; r < rows.length; r++) {
+    for (let r = headerRowIdx + 1; r < rows.length; r++) {
       const arr = rows[r];
       const obj = Object.create(null);
+      let anyNonEmpty = false;
       for (let c = 0; c < columns.length; c++) {
-        const rawVal = arr[c] !== undefined ? arr[c].trim() : "";
+        const rawVal = arr[c] !== undefined ? String(arr[c]).replace(/\u00A0/g, " ").trim() : "";
+        if (rawVal) anyNonEmpty = true;
         obj[columns[c]] = rawVal;
       }
-      dataRows.push(obj);
+      if (anyNonEmpty) dataRows.push(obj);
+      if (dataRows.length >= MAX_ROWS) break;
     }
-    return buildDatasetObject(columns, dataRows, { source: "csv", delimiter: delim });
+    const skippedSummaryRows = stripTrailingSummaryRows(dataRows, columns);
+    return buildDatasetObject(columns, dataRows, {
+      source: "csv",
+      delimiter: delim,
+      preambleSkipped: headerRowIdx,
+      skippedSummaryRows
+    });
   }
 
   // ---------- Pure-JS .xlsx Multi-Sheet Parser ----------
@@ -202,9 +305,15 @@
       .replace(/&amp;/g, "&");
   }
 
+  function getXmlAttr(attrs, name) {
+    const re = new RegExp(`(?:^|\\s)${name}="([^"]*)"`, "i");
+    const m = re.exec(attrs || "");
+    return m ? decodeXmlEntities(m[1]) : "";
+  }
+
   async function parseXlsxBuffer(arrayBuffer, sheetIndex) {
     const entries = await readZipEntries(arrayBuffer);
-    // Parse sharedStrings.xml if present
+    // Parse sharedStrings.xml if present (strip phonetic <rPh> blocks)
     const sharedStrings = [];
     const ssEntry = entries.get("xl/sharedStrings.xml");
     if (ssEntry) {
@@ -212,7 +321,7 @@
       const siRe = /<si\b[^>]*>([\s\S]*?)<\/si>/g;
       let m;
       while ((m = siRe.exec(xml))) {
-        const inner = m[1];
+        const inner = m[1].replace(/<rPh\b[\s\S]*?<\/rPh>/g, "");
         let txt = "";
         const tRe = /<t\b[^>]*>([\s\S]*?)<\/t>/g;
         let tm;
@@ -221,28 +330,33 @@
       }
     }
 
-    // Parse workbook.xml + rels for sheet names & paths
+    // Parse workbook.xml + rels order-independently
     const sheets = [];
     const wbEntry = entries.get("xl/workbook.xml");
     const relsEntry = entries.get("xl/_rels/workbook.xml.rels");
     const ridMap = new Map();
     if (relsEntry) {
       const rxml = await relsEntry.getText();
-      const rRe = /<Relationship\b[^>]*Id="([^"]+)"[^>]*Target="([^"]+)"/g;
+      const rRe = /<Relationship\b([^>]*)\/?>/g;
       let rm;
       while ((rm = rRe.exec(rxml))) {
-        let tgt = rm[2].replace(/^\/+/, "");
-        if (!tgt.startsWith("xl/")) tgt = "xl/" + tgt;
-        ridMap.set(rm[1], tgt);
+        const id = getXmlAttr(rm[1], "Id");
+        let tgt = getXmlAttr(rm[1], "Target").replace(/^\/+/, "");
+        if (id && tgt) {
+          if (!tgt.startsWith("xl/")) tgt = "xl/" + tgt;
+          ridMap.set(id, tgt);
+        }
       }
     }
     if (wbEntry) {
       const wxml = await wbEntry.getText();
-      const sRe = /<sheet\b[^>]*name="([^"]+)"[^>]*r:id="([^"]+)"/g;
+      const sRe = /<sheet\b([^>]*)\/?>/g;
       let sm;
       while ((sm = sRe.exec(wxml))) {
-        const path = ridMap.get(sm[2]);
-        if (path && entries.has(path)) sheets.push({ name: decodeXmlEntities(sm[1]), path });
+        const name = getXmlAttr(sm[1], "name");
+        const rid = getXmlAttr(sm[1], "r:id");
+        const spath = ridMap.get(rid);
+        if (spath && entries.has(spath)) sheets.push({ name: name || spath, path: spath });
       }
     }
     if (!sheets.length) {
@@ -252,7 +366,8 @@
       sheets.sort((a, b) => a.path.localeCompare(b.path));
     }
     if (!sheets.length) throw new Error("No worksheets found in .xlsx file");
-    const selIdx = Math.max(0, Math.min(sheets.length - 1, Number(sheetIndex || 0)));
+    const idxNum = Number(sheetIndex);
+    const selIdx = Number.isFinite(idxNum) ? Math.max(0, Math.min(sheets.length - 1, idxNum)) : 0;
     const sheetXml = await entries.get(sheets[selIdx].path).getText();
 
     const grid = [];
@@ -261,18 +376,19 @@
     let maxCol = 0;
     while ((rMatch = rowRe.exec(sheetXml))) {
       const rowArr = [];
-      const cellRe = /<c\b([^>]*)>([\s\S]*?)<\/c>/g;
+      // Match self-closing empty cells first so they never swallow the next cell!
+      const cellRe = /<c\b([^>]*)\/>|<c\b([^>]*)>([\s\S]*?)<\/c>/g;
       let cMatch;
       let seqCol = 0;
       while ((cMatch = cellRe.exec(rMatch[1]))) {
-        const attrs = cMatch[1];
-        const body = cMatch[2];
-        const refM = /r="([A-Z]+\d+)"/i.exec(attrs);
-        const typeM = /\bt="([^"]+)"/.exec(attrs);
-        const colIdx = refM ? colLettersToIndex(refM[1]) : seqCol;
+        const isSelfClosing = cMatch[1] !== undefined;
+        const attrs = isSelfClosing ? cMatch[1] : cMatch[2];
+        const body = isSelfClosing ? "" : cMatch[3];
+        const refVal = getXmlAttr(attrs, "r");
+        const colIdx = refVal ? colLettersToIndex(refVal) : seqCol;
         seqCol = colIdx + 1;
-        if (colIdx < 0 || colIdx >= MAX_COLS) continue;
-        const t = typeM ? typeM[1] : "";
+        if (isSelfClosing || colIdx < 0 || colIdx >= MAX_COLS) continue;
+        const t = getXmlAttr(attrs, "t");
         let val = "";
         if (t === "s") {
           const vm = /<v>([\s\S]*?)<\/v>/.exec(body);
@@ -285,45 +401,43 @@
         } else if (t === "b") {
           const vm = /<v>([\s\S]*?)<\/v>/.exec(body);
           val = vm && vm[1] === "1" ? "1" : "0";
+        } else if (t === "e") {
+          val = ""; // Formula error cell (#REF!, #DIV/0!, etc.) -> treat as missing
         } else {
           const vm = /<v>([\s\S]*?)<\/v>/.exec(body);
           val = vm ? decodeXmlEntities(vm[1]) : "";
         }
-        rowArr[colIdx] = String(val).trim();
+        rowArr[colIdx] = String(val).replace(/\u00A0/g, " ").trim();
         if (colIdx + 1 > maxCol) maxCol = colIdx + 1;
       }
       if (rowArr.some(v => v !== undefined && v !== "")) grid.push(rowArr);
-      if (grid.length > MAX_ROWS + 1) break;
+      if (grid.length > MAX_ROWS + 8) break;
     }
     if (!grid.length) throw new Error("Selected worksheet is empty");
-    let headerRowIdx = 0;
-    const countNonEmpty = (arr) => arr ? arr.filter(v => v !== undefined && String(v).trim() !== "").length : 0;
-    if (grid.length >= 2 && countNonEmpty(grid[0]) <= 1) {
-      for (let probe = 1; probe < Math.min(5, grid.length); probe++) {
-        if (countNonEmpty(grid[probe]) >= 2) { headerRowIdx = probe; break; }
-      }
-    }
-    const seen = new Map();
-    const columns = [];
-    for (let c = 0; c < maxCol; c++) {
-      let base = String((grid[headerRowIdx] && grid[headerRowIdx][c]) || "").trim() || ("V" + (c + 1));
-      if (base === "__proto__" || base === "constructor" || base === "prototype") base = "col_" + base;
-      const cnt = seen.get(base) || 0;
-      seen.set(base, cnt + 1);
-      columns.push(cnt === 0 ? base : base + "_" + (cnt + 1));
-    }
+    const headerRowIdx = detectHeaderRowIdx(grid);
+    const rawHeaders = [];
+    for (let c = 0; c < maxCol; c++) rawHeaders.push((grid[headerRowIdx] && grid[headerRowIdx][c]) || "");
+    const columns = dedupeHeaders(rawHeaders);
+
     const dataRows = [];
     for (let r = headerRowIdx + 1; r < grid.length; r++) {
       const obj = Object.create(null);
+      let anyNonEmpty = false;
       for (let c = 0; c < columns.length; c++) {
-        obj[columns[c]] = grid[r][c] !== undefined ? grid[r][c] : "";
+        const v = grid[r][c] !== undefined ? grid[r][c] : "";
+        if (v) anyNonEmpty = true;
+        obj[columns[c]] = v;
       }
-      dataRows.push(obj);
+      if (anyNonEmpty) dataRows.push(obj);
+      if (dataRows.length >= MAX_ROWS) break;
     }
+    const skippedSummaryRows = stripTrailingSummaryRows(dataRows, columns);
     return buildDatasetObject(columns, dataRows, {
       source: "xlsx",
       sheetNames: sheets.map(s => s.name),
-      activeSheet: selIdx
+      activeSheet: selIdx,
+      preambleSkipped: headerRowIdx,
+      skippedSummaryRows
     });
   }
 
@@ -794,7 +908,10 @@
     [SYSMIS, 1.7976931348623157e+308, SYSMIS].forEach(x => pushBuf(f64(x)));
     pushBuf(i32(7)); pushBuf(i32(11)); pushBuf(i32(4)); pushBuf(i32(varsMeta.length * 3));
     varsMeta.forEach(vm => { pushBuf(i32(vm.measure)); pushBuf(i32(10)); pushBuf(i32(1)); });
-    const lvn = enc.encode(varsMeta.map(vm => vm.short8.trim() + "=" + vm.col).join("\t"));
+    const lvn = enc.encode(varsMeta.map(vm => {
+      const safeLong = String(vm.col || vm.short8).replace(/[\t\r\n=]+/g, "_").trim().slice(0, 64) || vm.short8.trim();
+      return vm.short8.trim() + "=" + safeLong;
+    }).join("\t"));
     pushBuf(i32(7)); pushBuf(i32(13)); pushBuf(i32(1)); pushBuf(i32(lvn.length)); pushBuf(lvn);
     const u8e = enc.encode("UTF-8");
     pushBuf(i32(7)); pushBuf(i32(20)); pushBuf(i32(1)); pushBuf(i32(u8e.length)); pushBuf(u8e);
@@ -833,20 +950,29 @@
     const ignoredMetaCols = [];
     const openTextCols = [];
     const realNumericCols = [];
+    const normalizedCategories = [];
     let likertTextCount = 0;
 
     for (const col of columns) {
       let nValid = 0, nNum = 0, nSentinels = 0, totalLen = 0;
       let nEmail = 0, nDateStr = 0, nLikertPre = 0, nNoSpace = 0;
       const uniq = new Set();
+      const foldCounts = new Map();
+      const unitCounts = new Map();
       const numVals = [];
       for (let i = 0; i < nRows; i++) {
         const raw = rows[i][col];
-        const s = String(raw == null ? "" : raw).trim();
-        if (!s || /^(na|n\/a|nan|null|none|missing)$/i.test(s)) continue;
+        const s = String(raw == null ? "" : raw).replace(/\u00A0/g, " ").replace(/\s+/g, " ").trim();
+        if (!s || MISSING_STR_RE.test(s)) continue;
         nValid++;
         totalLen += s.length;
         if (uniq.size < 300) uniq.add(s);
+        const low = s.toLowerCase();
+        if (foldCounts.size < 80) {
+          let m = foldCounts.get(low);
+          if (!m) { m = new Map(); foldCounts.set(low, m); }
+          m.set(s, (m.get(s) || 0) + 1);
+        }
         if (EMAIL_RE.test(s)) nEmail++;
         if (DATE_STR_RE.test(s)) nDateStr++;
         if (LIKERT_PREFIX_RE.test(s)) nLikertPre++;
@@ -856,6 +982,8 @@
           nNum++;
           if (SENTINEL_CODES.has(num)) nSentinels++;
           if (numVals.length < 5000) numVals.push(num);
+          const ut = extractUnitToken(s);
+          if (ut) unitCounts.set(ut, (unitCounts.get(ut) || 0) + 1);
         }
       }
       const nMissing = nRows - nValid;
@@ -902,6 +1030,47 @@
         type = "categorical";
       }
 
+      // Canonicalize case/whitespace variants in low-cardinality categorical columns
+      // e.g. "Control", " control ", "CONTROL\u00A0" -> "Control"
+      let nUniqueFinal = uniq.size;
+      if (type === "categorical" && !pii && !isDate && foldCounts.size >= 1 && foldCounts.size <= 30) {
+        const canonMap = new Map();
+        let hasVariant = false;
+        for (const [low, variants] of foldCounts.entries()) {
+          if (variants.size > 1) hasVariant = true;
+          let bestSpell = "", bestCnt = -1;
+          for (const [sp, cnt] of variants.entries()) {
+            // Prefer title/mixed case over ALL CAPS / all lower on ties
+            const score = cnt * 10 + (/[A-Z]/.test(sp[0] || "") && /[a-z]/.test(sp.slice(1)) ? 2 : 0);
+            if (score > bestCnt) { bestCnt = score; bestSpell = sp; }
+          }
+          canonMap.set(low, bestSpell);
+        }
+        if (hasVariant) {
+          const cleanSet = new Set();
+          for (let i = 0; i < nRows; i++) {
+            const raw = rows[i][col];
+            const s = String(raw == null ? "" : raw).replace(/\u00A0/g, " ").replace(/\s+/g, " ").trim();
+            if (!s || MISSING_STR_RE.test(s)) continue;
+            const cSpell = canonMap.get(s.toLowerCase()) || s;
+            rows[i][col] = cSpell;
+            cleanSet.add(cSpell);
+          }
+          nUniqueFinal = cleanSet.size;
+          normalizedCategories.push(col);
+        }
+      }
+
+      // Extract uniform measurement unit if >= 70% of numeric values share one
+      let unitStr = "";
+      if (type === "numeric" && unitCounts.size) {
+        let topU = "", topC = 0;
+        for (const [u, cnt] of unitCounts.entries()) {
+          if (cnt > topC) { topC = cnt; topU = u; }
+        }
+        if (topC >= nNum * 0.70) unitStr = topU;
+      }
+
       if (type === "id" || type === "meta") ignoredMetaCols.push(col);
       if (isLikertText) likertTextCount++;
       if (type === "text") openTextCols.push(col);
@@ -936,12 +1105,12 @@
         avgLen: +avgLen.toFixed(1),
         nValid,
         nMissing,
-        nUnique: uniq.size,
+        nUnique: nUniqueFinal,
         min: minV,
         max: maxV,
         spark,
         hasSentinelWarning,
-        unit: ""
+        unit: unitStr
       };
     }
 
@@ -959,7 +1128,7 @@
       rows,
       nRows,
       schema,
-      meta: Object.assign({ bivecProfile, ignoredMetaCols, likertTextCount, openTextCols, realNumericCols }, meta)
+      meta: Object.assign({ bivecProfile, ignoredMetaCols, likertTextCount, openTextCols, realNumericCols, normalizedCategories }, meta)
     };
   }
 

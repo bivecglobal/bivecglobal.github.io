@@ -401,28 +401,35 @@
     return { H: Math.max(0, H), df: k - 1, p: chi2Sf(Math.max(0, H), k - 1), meanRanks, N, tieSum };
   }
 
-  // Holm-Bonferroni & Benjamini-Hochberg FDR p-adjust
+  // Holm-Bonferroni & Benjamini-Hochberg FDR p-adjust (preserves NaN values cleanly)
   function pAdjust(pvals, method) {
-    const m = pvals.length;
-    const idx = pvals.map((p, i) => ({ p: Number.isFinite(p) ? p : 1, i })).sort((a, b) => a.p - b.p);
-    const out = new Array(m);
-    if (method === "none") return pvals.slice();
-    if (method === "bonferroni") return pvals.map(p => Math.min(1, p * m));
+    const out = pvals.slice();
+    const finiteIdx = [];
+    for (let i = 0; i < pvals.length; i++) {
+      if (Number.isFinite(pvals[i])) finiteIdx.push({ p: pvals[i], i });
+    }
+    const m = finiteIdx.length;
+    if (!m || method === "none") return out;
+    if (method === "bonferroni") {
+      finiteIdx.forEach(x => { out[x.i] = Math.min(1, x.p * m); });
+      return out;
+    }
+    finiteIdx.sort((a, b) => a.p - b.p);
     if (method === "bh" || method === "fdr") {
       let prev = 1;
       for (let r = m - 1; r >= 0; r--) {
-        const val = Math.min(prev, (idx[r].p * m) / (r + 1));
+        const val = Math.min(prev, (finiteIdx[r].p * m) / (r + 1));
         prev = val;
-        out[idx[r].i] = Math.min(1, val);
+        out[finiteIdx[r].i] = Math.min(1, val);
       }
       return out;
     }
     // Default: Holm-Bonferroni
     let prev = 0;
     for (let r = 0; r < m; r++) {
-      const val = Math.max(prev, idx[r].p * (m - r));
+      const val = Math.max(prev, finiteIdx[r].p * (m - r));
       prev = val;
-      out[idx[r].i] = Math.min(1, val);
+      out[finiteIdx[r].i] = Math.min(1, val);
     }
     return out;
   }
@@ -573,10 +580,14 @@
     const n1 = counts1.reduce((s, v) => s + v, 0);
     const n2 = counts2.reduce((s, v) => s + v, 0);
     if (n1 === 0 || n2 === 0) return NaN;
-    const K = counts1.length;
+    const c1 = [], c2 = [];
+    for (let k = 0; k < counts1.length; k++) {
+      if (counts1[k] > 0 || counts2[k] > 0) { c1.push(counts1[k]); c2.push(counts2[k]); }
+    }
+    const K = c1.length;
     if (K < 2) return 0;
-    const p1 = counts1.map(c => c / n1);
-    const p2 = counts2.map(c => c / n2);
+    const p1 = c1.map(c => c / n1);
+    const p2 = c2.map(c => c / n2);
     if (K === 2) {
       const denom = Math.sqrt(0.5 * (p1[1] * (1 - p1[1]) + p2[1] * (1 - p2[1])));
       return denom > 0 ? Math.abs(p1[1] - p2[1]) / denom : 0;
@@ -611,6 +622,7 @@
     const vars = (opts.vars || []).filter(v => v && v !== groupCol && dataset.schema[v]);
     const overrides = opts.overrides || {}; // { colName: "auto" | "param" | "nonparam" | "cat" }
     const consortMode = !!opts.consortMode;
+    const natCmp = (a, b) => String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: "base" });
 
     // Partition rows by group
     let groupNames = [];
@@ -622,7 +634,7 @@
         if (!groupMap.has(g)) { groupMap.set(g, []); groupNames.push(g); }
         groupMap.get(g).push(r);
       }
-      groupNames.sort();
+      groupNames.sort(natCmp);
     }
     const hasGroups = groupNames.length >= 2;
     const allRows = hasGroups ? [].concat(...groupNames.map(g => groupMap.get(g))) : dataset.rows;
@@ -701,7 +713,7 @@
           const s = String(r[v] ?? "").trim();
           if (s) levelsSet.add(s);
         }
-        const levels = Array.from(levelsSet).sort();
+        const levels = Array.from(levelsSet).sort(natCmp);
         const overallCounts = levels.map(lv => allRows.filter(r => String(r[v] ?? "").trim() === lv).length);
         const overallN = overallCounts.reduce((s, x) => s + x, 0);
         const allMissing = allRows.length - overallN;
@@ -1004,12 +1016,14 @@
         }
       }
       pts.push({ fpr: 1, tpr: 1, threshold: flipped ? Infinity : -Infinity });
+      const pVsChance = Math.min(1, 2 * normSf(Math.abs((dl.auc - 0.5) / Math.max(1e-12, dl.se))));
       curves.push({
         marker: mCol,
         label: (dataset.schema[mCol] && dataset.schema[mCol].label) || mCol,
         direction: dir,
         auc: dl.auc, se: dl.se, ciLo: dl.ciLo, ciHi: dl.ciHi,
-        pVsChance: Math.min(1, 2 * normSf(Math.abs((dl.auc - 0.5) / Math.max(1e-12, dl.se)))),
+        pVsChance,
+        pVsHalf: pVsChance,
         nPos: m, nNeg: n,
         points: pts,
         bestCut,
@@ -1038,13 +1052,23 @@
     const groupCol = opts.groupCol || "";
     const confType = opts.confType || "log-log"; // log-log (clinical default) | log (R default)
 
+    const KM_EV_1 = /^(1|yes|y|true|si|sí|sim|oui|ja|dead|event|evento|death|muerte|muerto|fallecido|fallecida|obito|óbito|deces|décès|decede|décédé|tod|verstorben|churned|relapse|recaida|recaída|positiv[oa]?|positive)$/i;
+    const KM_EV_0 = /^(0|no|n|false|nao|não|non|nein|alive|vivo|viva|censored|censurado|censura|censuré|zensiert|active|activo|retained|negativ[oa]?|negative)$/i;
+
+    // Detect clean 2-level text fallback if user uses custom labels like "Abandono" / "Sigue"
+    const rawEvStrings = Array.from(new Set(dataset.rows.map(r => String(r[eventCol] ?? "").trim()).filter(Boolean))).sort();
+    const fallbackTwoLevel = rawEvStrings.length === 2 && !rawEvStrings.every(s => Number.isFinite(global.BivecStudioIO.parseLocaleNumber(s)));
+
     const raw = [];
     for (const r of dataset.rows) {
       const t = global.BivecStudioIO.parseLocaleNumber(r[timeCol]);
       const evRaw = String(r[eventCol] ?? "").trim();
       let ev = global.BivecStudioIO.parseLocaleNumber(evRaw);
       if (!Number.isFinite(ev)) {
-        ev = /^(yes|true|dead|event|churned|1)$/i.test(evRaw) ? 1 : (/^(no|false|alive|censored|0)$/i.test(evRaw) ? 0 : NaN);
+        if (KM_EV_1.test(evRaw)) ev = 1;
+        else if (KM_EV_0.test(evRaw)) ev = 0;
+        else if (fallbackTwoLevel) ev = (evRaw === rawEvStrings[1]) ? 1 : 0;
+        else ev = NaN;
       }
       if (!Number.isFinite(t) || t < 0 || !Number.isFinite(ev)) continue;
       const g = groupCol && dataset.schema[groupCol] ? String(r[groupCol] ?? "").trim() : "Overall";
@@ -1258,8 +1282,8 @@
     const slope = sxx > 0 ? sxy / sxx : 0;
     const intercept = bias - slope * mAvg;
     const rProp = (sxx > 0 && syy > 0) ? sxy / Math.sqrt(sxx * syy) : 0;
-    const tProp = Math.abs(rProp) < 1 ? rProp * Math.sqrt((n - 2) / (1 - rProp * rProp)) : Infinity;
-    const pProp = tTwoSidedP(tProp, n - 2);
+    const tProp = Math.abs(rProp) < 1 - 1e-12 ? rProp * Math.sqrt((n - 2) / (1 - rProp * rProp)) : (Math.abs(rProp) >= 1 - 1e-12 && n >= 3 ? Infinity : 0);
+    const pProp = !Number.isFinite(tProp) ? (n >= 3 ? 0 : NaN) : tTwoSidedP(tProp, n - 2);
 
     // Pearson r & Lin's Concordance Correlation Coefficient (CCC)
     const mA = mean(aVals), mB = mean(bVals);
@@ -1267,10 +1291,11 @@
     let covAB = 0;
     for (let i = 0; i < n; i++) covAB += (aVals[i] - mA) * (bVals[i] - mB);
     covAB /= (n - 1);
-    const pearsonR = (vA > 0 && vB > 0) ? covAB / Math.sqrt(vA * vB) : NaN;
+    const pearsonR = (vA > 0 && vB > 0) ? covAB / Math.sqrt(vA * vB) : (vA === 0 && vB === 0 && Math.abs(mA - mB) < 1e-12 ? 1 : NaN);
     // Population-adjusted Lin's CCC (matching R DescTools::CCC / epiR::epi.ccc)
     const popVarA = vA * (n - 1) / n, popVarB = vB * (n - 1) / n, popCov = covAB * (n - 1) / n;
-    const ccc = (2 * popCov) / (popVarA + popVarB + (mA - mB) * (mA - mB));
+    const cccDen = popVarA + popVarB + (mA - mB) * (mA - mB);
+    const ccc = cccDen > 1e-15 ? (2 * popCov) / cccDen : (Math.abs(mA - mB) < 1e-12 ? 1 : 0);
 
     const sw = shapiroWilk(diffs);
     const outsideCount = diffs.filter(d => d < loaLo || d > loaHi).length;

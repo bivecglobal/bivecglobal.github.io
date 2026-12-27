@@ -4,16 +4,20 @@
   "use strict";
 
   const STOPWORDS = {
-    pt: new Set("a,o,as,os,de,do,da,dos,das,em,no,na,nos,nas,por,pelo,pela,pelos,pelas,para,com,sem,sob,sobre,entre,até,após,desde,contra,que,quem,qual,quais,onde,quando,como,porque,pois,mas,porém,todavia,contudo,entretanto,ou,nem,se,caso,e,é,são,foi,foram,ser,estar,está,estão,estava,ter,tem,têm,tinha,tinham,haver,há,fazer,faz,fazemos,um,uma,uns,umas,este,esta,estes,estas,esse,essa,esses,essas,aquele,aquela,isto,isso,aquilo,meu,minha,meus,minhas,seu,sua,seus,suas,nosso,nossa,nossos,nossas,eu,tu,ele,ela,nós,eles,elas,me,te,se,lhe,nos,mais,menos,muito,muita,muitos,muitas,pouco,pouca,poucos,poucas,todo,toda,todos,todas,outro,outra,outros,outras,mesmo,mesma,já,ainda,sempre,nunca,também,apenas,só,somente,bem,mal,aqui,ali,lá,assim,então,né,tipo,tá,pra,pro,ao,aos,à,às,num,numa,desse,dessa,deste,desta,disso,disto,pelo,pela,cada,durante,quase,vez,vezes,dia,dias".split(",")),
-    es: new Set("el,la,los,las,un,una,unos,unas,de,del,al,a,en,por,para,con,sin,sobre,entre,hasta,desde,contra,tras,durante,mediante,según,que,quien,cual,cuales,donde,cuando,como,porque,pues,pero,sino,aunque,mas,o,u,ni,si,y,e,es,son,fue,fueron,ser,estar,está,están,estaba,tener,tiene,tienen,tenía,haber,hay,hacer,hace,hacemos,este,esta,estos,estas,ese,esa,esos,esas,aquel,aquella,esto,eso,aquello,mi,mis,tu,tus,su,sus,nuestro,nuestra,nuestros,nuestras,yo,tú,él,ella,nosotros,ellos,ellas,me,te,se,le,les,nos,lo,más,menos,muy,mucho,mucha,muchos,muchas,poco,poca,pocos,pocas,todo,toda,todos,todas,otro,otra,otros,otras,mismo,misma,ya,aún,todavía,siempre,nunca,también,solo,sólo,apenas,bien,mal,aquí,allí,así,entonces,bueno,pues,cada,casi,vez,veces,tras,hacia".split(",")),
-    fr: new Set("le,la,les,un,une,des,du,de,d,au,aux,à,en,dans,par,pour,avec,sans,sur,sous,entre,vers,chez,depuis,pendant,contre,selon,que,qui,quoi,dont,où,quand,comment,pourquoi,car,mais,ou,et,donc,or,ni,si,ce,cet,cette,ces,cela,ceci,ça,mon,ma,mes,ton,ta,tes,son,sa,ses,notre,nos,votre,vos,leur,leurs,je,tu,il,elle,on,nous,vous,ils,elles,me,te,se,lui,y,est,sont,été,être,avoir,a,ont,avait,fait,faire,plus,moins,très,trop,peu,beaucoup,tout,toute,tous,toutes,autre,autres,même,mêmes,déjà,encore,toujours,jamais,aussi,seulement,bien,mal,ici,là,ainsi,alors,donc,chaque,presque,fois,lors,après,avant,reste,restent".split(",")),
-    en: new Set("the,a,an,and,or,but,nor,so,yet,for,of,in,on,at,to,from,by,with,without,about,above,below,into,through,during,before,after,under,between,among,against,is,are,was,were,be,been,being,am,have,has,had,do,does,did,will,would,shall,should,can,could,may,might,must,this,that,these,those,i,you,he,she,it,we,they,me,him,her,us,them,my,your,his,its,our,their,mine,yours,ours,theirs,who,whom,which,what,where,when,why,how,all,any,both,each,few,more,most,other,some,such,no,not,only,own,same,than,too,very,just,also,even,still,already,never,always,well,here,there,then,thus,much,many,often,remain,remains,well,very".split(",")),
-    de: new Set("der,die,das,den,dem,des,ein,eine,einer,einem,einen,eines,und,oder,aber,doch,denn,weil,dass,ob,wenn,als,wie,wo,wann,warum,in,im,an,am,auf,aus,bei,mit,nach,seit,von,vom,zu,zum,zur,für,gegen,ohne,um,über,unter,vor,hinter,zwischen,durch,ist,sind,war,waren,sein,haben,hat,hatte,werden,wird,wurde,kann,können,muss,müssen,ich,du,er,sie,es,wir,ihr,mein,dein,sein,unser,euer,nicht,kein,keine,sehr,mehr,viel,viele,alle,auch,noch,schon,nur,immer,nie,hier,dort,dann,so".split(","))
+    pt: new Set("a,o,as,os,de,do,da,dos,das,em,no,na,nos,nas,por,pelo,pela,pelos,pelas,para,com,sem,sob,sobre,entre,até,após,desde,contra,que,quem,qual,quais,onde,quando,como,porque,pois,mas,porém,todavia,contudo,entretanto,ou,nem,se,caso,e,é,são,foi,foram,ser,estar,está,estão,estava,estou,sou,somos,ter,tem,têm,tenho,tinha,tinham,haver,há,fazer,faz,faço,fazemos,pode,posso,podem,um,uma,uns,umas,este,esta,estes,estas,esse,essa,esses,essas,aquele,aquela,isto,isso,aquilo,meu,minha,meus,minhas,seu,sua,seus,suas,nosso,nossa,nossos,nossas,eu,tu,você,vocês,ele,ela,nós,eles,elas,me,te,se,lhe,nos,não,sim,mais,menos,muito,muita,muitos,muitas,pouco,pouca,poucos,poucas,todo,toda,todos,todas,outro,outra,outros,outras,mesmo,mesma,já,ainda,sempre,nunca,também,apenas,só,somente,bem,mal,aqui,ali,lá,assim,então,né,tipo,tá,pra,pro,ao,aos,à,às,num,numa,desse,dessa,deste,desta,disso,disto,cada,durante,quase,vez,vezes,dia,dias,algo,alguém,coisa,coisas".split(",")),
+    es: new Set("el,la,los,las,un,una,unos,unas,de,del,al,a,en,por,para,con,sin,sobre,entre,hasta,desde,contra,tras,durante,mediante,según,que,quien,quienes,cual,cuales,donde,cuando,como,porque,pues,pero,sino,aunque,mas,o,u,ni,si,sí,no,y,e,es,son,fue,fueron,ser,soy,somos,estar,está,están,estaba,estoy,estamos,tener,tiene,tienen,tenía,tengo,tenemos,haber,hay,hacer,hace,hago,hacemos,puede,puedo,pueden,poder,este,esta,estos,estas,ese,esa,esos,esas,aquel,aquella,esto,eso,aquello,mi,mis,tu,tus,su,sus,nuestro,nuestra,nuestros,nuestras,yo,tú,él,ella,nosotros,ellos,ellas,me,te,se,le,les,nos,lo,más,menos,muy,mucho,mucha,muchos,muchas,poco,poca,pocos,pocas,todo,toda,todos,todas,otro,otra,otros,otras,mismo,misma,ya,aún,todavía,siempre,nunca,también,solo,sólo,apenas,bien,mal,aquí,allí,así,entonces,bueno,cada,casi,vez,veces,hacia,algo,algún,alguna,algunos,alguien,cosa,cosas,creo,siento".split(",")),
+    fr: new Set("le,la,les,un,une,des,du,de,d,au,aux,à,en,dans,par,pour,avec,sans,sur,sous,entre,vers,chez,depuis,pendant,contre,selon,que,qui,quoi,dont,où,quand,comment,pourquoi,car,mais,ou,et,donc,or,ni,si,ne,pas,non,oui,ce,cet,cette,ces,cela,ceci,ça,mon,ma,mes,ton,ta,tes,son,sa,ses,notre,nos,votre,vos,leur,leurs,je,tu,il,elle,on,nous,vous,ils,elles,me,te,se,lui,y,est,sont,été,être,suis,sommes,avoir,a,ont,avait,ai,fait,faire,peut,peux,peuvent,plus,moins,très,trop,peu,beaucoup,tout,toute,tous,toutes,autre,autres,même,mêmes,déjà,encore,toujours,jamais,aussi,seulement,bien,mal,ici,là,ainsi,alors,chaque,presque,fois,lors,après,avant,reste,restent,quelque,choses".split(",")),
+    en: new Set("the,a,an,and,or,but,nor,so,yet,for,of,in,on,at,to,from,by,with,without,about,above,below,into,through,during,before,after,under,between,among,against,is,are,was,were,be,been,being,am,have,has,had,do,does,did,don,didn,doesn,wasn,weren,isn,aren,couldn,wouldn,shouldn,haven,hasn,won,can,will,would,shall,should,could,may,might,must,this,that,these,those,i,you,he,she,it,we,they,me,him,her,us,them,my,your,his,its,our,their,mine,yours,ours,theirs,who,whom,which,what,where,when,why,how,all,any,both,each,few,more,most,other,some,such,no,not,only,own,same,than,too,very,just,also,even,still,already,never,always,well,here,there,then,thus,much,many,often,remain,remains,really,thing,things,something".split(",")),
+    de: new Set("der,die,das,den,dem,des,ein,eine,einer,einem,einen,eines,und,oder,aber,doch,denn,weil,dass,ob,wenn,als,wie,wo,wann,warum,in,im,an,am,auf,aus,bei,mit,nach,seit,von,vom,zu,zum,zur,für,gegen,ohne,um,über,unter,vor,hinter,zwischen,durch,ist,sind,war,waren,bin,sein,haben,hat,hatte,habe,werden,wird,wurde,kann,können,muss,müssen,ich,du,er,sie,es,wir,ihr,mein,dein,sein,unser,euer,nicht,kein,keine,sehr,mehr,viel,viele,alle,auch,noch,schon,nur,immer,nie,hier,dort,dann,so,etwas".split(","))
   };
+
+  function stripAccents(s) {
+    return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
 
   // Gentle suffix normalization that groups obvious plurals/inflections while preserving clean real surface labels
   function normalizeRoot(word, lang) {
-    let w = word.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    let w = stripAccents(word);
     if (w.length <= 4) return w;
     if (lang === "pt") {
       if (w.endsWith("coes") && w.length > 6) return w.slice(0, -4) + "cao";
@@ -109,18 +113,23 @@
 
   // Tokenize segments -> Sparse Document-Feature Matrix (DFM) preserving best surface form per root
   function buildDFM(segments, lang, customStop, minFreq) {
-    const sw = new Set(STOPWORDS[lang] || STOPWORDS.es);
-    (customStop || []).forEach(w => sw.add(w.toLowerCase().trim()));
+    const sw = new Set();
+    for (const w of (STOPWORDS[lang] || STOPWORDS.es)) {
+      sw.add(w);
+      sw.add(stripAccents(w));
+    }
+    (customStop || []).forEach(w => { const t = w.toLowerCase().trim(); if (t) { sw.add(t); sw.add(stripAccents(t)); } });
     const rootSurface = new Map(); // root -> Map(surface -> count)
     const docFreq = new Map();
     const segTokens = [];
 
     for (const seg of segments) {
-      const words = (seg.text.match(/[A-Za-z\u00C0-\u024F_]{3,}/g) || []);
+      const words = (seg.text.match(/[A-Za-z\u00C0-\u024F]{3,}/g) || []);
       const rootsInSeg = new Set();
       for (const raw of words) {
         const low = raw.toLowerCase();
-        if (sw.has(low) || /^\d+$/.test(low)) continue;
+        const plain = stripAccents(low);
+        if (sw.has(low) || sw.has(plain) || /^\d+$/.test(low)) continue;
         const root = normalizeRoot(low, lang);
         if (root.length < 3 || sw.has(root)) continue;
         rootsInSeg.add(root);
@@ -428,9 +437,10 @@
 
       const w1 = (words[0] && words[0].word) || "";
       const w2 = (words[1] && words[1].word) || "";
+      const themeWord = ({ en: "Theme", fr: "Thème", de: "Thema", pt: "Tema", es: "Tema" })[lang] || "Theme";
       const topLabel = (w1 && w2 && (w1.length + w2.length + 3) <= 24)
         ? `${w1} / ${w2}`
-        : (w1 || `Tema ${cIdx + 1}`);
+        : (w1 || `${themeWord} ${cIdx + 1}`);
       classes.push({
         id: cIdx + 1,
         label: `C${cIdx + 1}: ${topLabel}`,
@@ -615,7 +625,7 @@
 
   function computeClassWordAFC(classes, dfm, clusters) {
     const K = classes.length;
-    if (K < 2) return { points: [], var1: 0, var2: 0 };
+    if (K < 3) return { points: [], var1: 0, var2: 0 };
     const topTermSet = new Map();
     for (const cl of classes) {
       for (const tw of cl.topWords.slice(0, 7)) {

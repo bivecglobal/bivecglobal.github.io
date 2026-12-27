@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>IRaMuTeQ Erro R (None1 None None) e Pacotes Faltando: Como Resolver ou Rodar Online</title>
+  <meta name="description" content="Resolva «Erreur R None1 None None», pacotes faltando no R (igraph, ca, rgl) e travamentos do IRaMuTeQ no Windows 11 e Mac — ou rode CHD, Similitude e AFC no navegador sem instalar R." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://somosbivec.com/pt/guias/iramuteq-erro-r-none1-pacotes-mac/" />
+  <link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/guias/iramuteq-erro-r-none1-pacotes-mac/" />
+  <link rel="alternate" hreflang="es" href="https://somosbivec.com/guias/iramuteq-error-r-mac-windows-alternativa-online/" />
+  <link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/guides/iramuteq-erreur-r-none1-mac-alternative-en-ligne/" />
+  <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/guias/iramuteq-error-r-mac-windows-alternativa-online/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="BIVEC Open Lab" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="IRaMuTeQ Erro R (None1 None None) e Pacotes Faltando: Como Resolver ou Rodar Online" />
+  <meta property="og:description" content="Resolva «Erreur R None1 None None», pacotes faltando no R (igraph, ca, rgl) e travamentos do IRaMuTeQ no Windows 11 e Mac — ou rode CHD, Similitude e AFC no navegador sem instalar R." />
+  <meta property="og:url" content="https://somosbivec.com/pt/guias/iramuteq-erro-r-none1-pacotes-mac/" />
+  <meta property="og:image" content="https://somosbivec.com/og-bivec.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://somosbivec.com/#organization",
+      "name": "BIVEC Open Lab",
+      "url": "https://somosbivec.com/"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://somosbivec.com/nosotros/#person",
+      "name": "Jaime Alexander Imbaquingo Castro",
+      "url": "https://somosbivec.com/nosotros/",
+      "sameAs": [
+        "https://orcid.org/0009-0001-3526-946X",
+        "https://scholar.google.com/citations?user=mNEt-mgAAAAJ"
+      ]
+    },
+    {
+      "@type": "Article",
+      "@id": "https://somosbivec.com/pt/guias/iramuteq-erro-r-none1-pacotes-mac/#article",
+      "headline": "IRaMuTeQ «Erreur R None1 None None» e Pacotes Faltando: Como Resolver (Windows, Mac e Web)",
+      "description": "Resolva «Erreur R None1 None None», pacotes faltando no R (igraph, ca, rgl) e travamentos do IRaMuTeQ no Windows 11 e Mac — ou rode CHD, Similitude e AFC no navegador sem instalar R.",
+      "inLanguage": "pt",
+      "url": "https://somosbivec.com/pt/guias/iramuteq-erro-r-none1-pacotes-mac/",
+      "mainEntityOfPage": "https://somosbivec.com/pt/guias/iramuteq-erro-r-none1-pacotes-mac/",
+      "datePublished": "2026-12-27",
+      "dateModified": "2026-12-27",
+      "author": {
+        "@id": "https://somosbivec.com/nosotros/#person"
+      },
+      "publisher": {
+        "@id": "https://somosbivec.com/#organization"
+      },
+      "image": "https://somosbivec.com/og-bivec.png"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "BIVEC Studio (PT)",
+          "item": "https://somosbivec.com/pt/studio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guia IRaMuTeQ Erro R",
+          "item": "https://somosbivec.com/pt/guias/iramuteq-erro-r-none1-pacotes-mac/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Como corrigir o erro «Faltam pacotes do R» no IRaMuTeQ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Abra o R diretamente como Administrador e execute install.packages(c('ca','rgl','igraph','ape','irlba','wordcloud')). Se usar Windows com R 4.3+, instale o Rtools; no Mac, instale o XQuartz antes. Se preferir evitar conflitos de versão, você pode rodar o método Reinert direto no navegador no BIVEC IRaMuTeQ Web."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O IRaMuTeQ funciona no Mac com chip M1, M2, M3 ou M4?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "O instalador desktop antigo exige Rosetta 2, XQuartz e versão específica do R, o que falha frequentemente no macOS Sonoma e Sequoia. Uma alternativa direta é rodar a CHD, Análise de Similitude e AFC 2D no navegador (100% local, sem upload)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Posso usar entrevistas do Google Forms em Excel sem montar o .txt com ****?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim. No BIVEC IRaMuTeQ Web você envia o .xlsx ou .csv direto do Google Forms, seleciona a coluna da pergunta aberta (há seletor rápido quando existem várias perguntas abertas) e marca as colunas demográficas como variáveis ilustrativas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O BIVEC IRaMuTeQ Web envia minhas entrevistas para algum servidor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. Todo o algoritmo Reinert roda dentro da memória do seu navegador (0 bytes enviados), preservando o sigilo exigido por Comitês de Ética em Pesquisa (CEP/CONEP) e pela LGPD."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <!-- BIVEC:CHROME:START -->
+  <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
+  <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
+  <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}body{margin:0;background:#FFFFFF;color:#0F172A;}
+.bvc-g-main {
+  max-width: 860px; width: 100%; box-sizing: border-box;
+  margin: 0 auto; padding: 1.5rem 1.25rem 3.8rem;
+  font-family: Inter, InterFallback, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #0F172A; line-height: 1.66;
+}
+.bvc-g-crumb { font-size: .8rem; color: #475569; margin-bottom: .9rem; display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; }
+.bvc-g-crumb a { color: #142B47; font-weight: 600; text-decoration: none; }
+.bvc-g-crumb a:hover { text-decoration: underline; }
+.bvc-g-kicker { display: inline-flex; align-items: center; gap: .35rem; font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #0F766E; background: #ECFDF5; border: 1px solid #A7F3D0; padding: .2rem .62rem; border-radius: 999px; margin-bottom: .75rem; }
+.bvc-g-h1 { font-size: clamp(1.55rem, 3.2vw, 2.2rem); font-weight: 800; letter-spacing: -.028em; line-height: 1.16; margin: 0 0 .7rem; color: #0F172A; }
+.bvc-g-lead { font-size: 1rem; color: #334155; margin: 0 0 1.25rem; line-height: 1.62; }
+.bvc-g-meta { font-size: .78rem; color: #64748B; padding-bottom: 1rem; margin-bottom: 1.4rem; border-bottom: 1px solid #E2E8F0; display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; }
+.bvc-g-box { background: #F8FAFC; border: 1px solid #CBD5E1; border-left: 4px solid #0F766E; border-radius: 12px; padding: 1rem 1.15rem; margin: 1.2rem 0 1.6rem; font-size: .92rem; }
+.bvc-g-box strong { color: #0F172A; }
+.bvc-g-cta-card { background: linear-gradient(135deg, #F0F6FC 0%, #ECFDF5 100%); border: 1px solid #CBD5E1; border-radius: 14px; padding: 1.15rem 1.25rem; margin: 1.6rem 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .85rem 1.2rem; }
+.bvc-g-cta-card h3 { margin: 0 0 .28rem; font-size: 1rem; color: #142B47; }
+.bvc-g-cta-card p { margin: 0; font-size: .85rem; color: #334155; max-width: 52ch; }
+.bvc-g-btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 42px; padding: .5rem 1.05rem; border-radius: 10px; background: #142B47; color: #FFFFFF !important; font-weight: 700; font-size: .86rem; text-decoration: none !important; white-space: nowrap; }
+.bvc-g-btn:hover { background: #0D1E33; }
+.bvc-g-body h2 { font-size: 1.28rem; font-weight: 800; color: #142B47; letter-spacing: -.018em; margin: 2rem 0 .65rem; line-height: 1.26; }
+.bvc-g-body h3 { font-size: 1.02rem; font-weight: 700; color: #0F172A; margin: 1.35rem 0 .45rem; }
+.bvc-g-body p { margin: 0 0 .9rem; font-size: .94rem; color: #334155; }
+.bvc-g-body ul, .bvc-g-body ol { margin: .35rem 0 1rem 1.25rem; padding: 0; font-size: .93rem; color: #334155; }
+.bvc-g-body li { margin-bottom: .42rem; }
+.bvc-g-body pre { background: #0F172A; color: #E2E8F0; border-radius: 10px; padding: .9rem 1.05rem; font: .8rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-x: auto; margin: .7rem 0 1.2rem; }
+.bvc-g-body code { background: #F1F5F9; color: #0F172A; padding: .08rem .35rem; border-radius: 5px; font: .84em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.bvc-g-body pre code { background: none; color: inherit; padding: 0; }
+.bvc-g-tbl-wrap { overflow-x: auto; border: 1px solid #E2E8F0; border-radius: 10px; margin: .85rem 0 1.35rem; }
+.bvc-g-tbl { width: 100%; border-collapse: collapse; font-size: .85rem; }
+.bvc-g-tbl th { background: #F8FAFC; border-bottom: 1.5px solid #0F172A; padding: .6rem .75rem; text-align: left; color: #0F172A; font-weight: 700; }
+.bvc-g-tbl td { padding: .55rem .75rem; border-bottom: 1px solid #F1F5F9; color: #334155; vertical-align: top; }
+.bvc-g-faq { margin-top: 2.2rem; padding-top: 1.4rem; border-top: 1px solid #E2E8F0; }
+.bvc-g-faq h2 { margin-top: 0; }
+.bvc-g-faq details { border: 1px solid #E2E8F0; border-radius: 10px; padding: .75rem .95rem; margin-bottom: .55rem; background: #FFFFFF; }
+.bvc-g-faq summary { font-weight: 700; font-size: .91rem; color: #0F172A; cursor: pointer; }
+.bvc-g-faq details p { margin: .5rem 0 0; font-size: .87rem; color: #475569; }
+.bvc-g-rel { margin-top: 2rem; padding: 1.1rem 1.2rem; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; }
+.bvc-g-rel h2 { font-size: 1rem; margin: 0 0 .55rem; color: #142B47; }
+.bvc-g-rel ul { margin: 0 0 0 1.15rem; font-size: .88rem; }
+.bvc-g-rel a { color: #142B47; font-weight: 600; text-decoration: underline; }
+@media (max-width: 680px) {
+  .bvc-g-main { padding: 1rem .9rem 2.8rem; }
+  .bvc-g-btn { width: 100%; }
+}
+</style>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261226v206" />
+  <script src="/shared/bivec-chrome.js?v=20261227v240" defer></script>
+  <!-- BIVEC:CHROME:END -->
+</head>
+<body>
+<a class="bvc-skip-link" href="#main-content">Pular para o conteúdo principal</a>
+
+<header id="siteHeader" class="bvc-hdr">
+  <div class="bvc-hdr-in">
+    <a class="bvc-brand" href="/pt/studio/" aria-label="BIVEC Studio em Português">
+      <span class="bvc-brand-p">BIVEC <span class="bvc-brand-a">Open Lab</span></span>
+    </a>
+    <nav class="bvc-nav" aria-label="Navigation">
+      <a class="bvc-nav-link" href="/pt/studio/">BIVEC Studio</a>
+      <a class="bvc-nav-link" href="/pt/ferramentas/iramuteq-online-reinert/">IRaMuTeQ Web</a>
+      <a class="bvc-nav-link" href="/pt/ferramentas/tabela-1-clinica/">Tabela 1</a>
+      <a class="bvc-nav-link" href="/pt/ferramentas/bioplot-graficos-cientificos/">BioPlot 600 DPI</a>
+      <a class="bvc-nav-link" href="/pt/limpeza-dados-questionario/">Limpar Questionário</a>
+    </nav>
+    <div class="bvc-actions">
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow">Entrar</a>
+      <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="bvcMobDrawer">
+        <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
+  <nav class="bvc-mob-list" aria-label="Mobile navigation">
+    <a class="bvc-mob-a" href="/pt/studio/">BIVEC Studio</a>
+    <a class="bvc-mob-a" href="/pt/ferramentas/iramuteq-online-reinert/">IRaMuTeQ Web</a>
+    <a class="bvc-mob-a" href="/pt/ferramentas/tabela-1-clinica/">Tabela 1</a>
+    <a class="bvc-mob-a" href="/pt/ferramentas/bioplot-graficos-cientificos/">BioPlot 600 DPI</a>
+    <a class="bvc-mob-a" href="/pt/limpeza-dados-questionario/">Limpar Questionário</a>
+  </nav>
+</div>
+<div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
+
+<main id="main-content" class="bvc-g-main">
+  <nav class="bvc-g-crumb" aria-label="Breadcrumb">
+    <a href="/pt/studio/">← BIVEC Studio (PT)</a>
+    <span>/</span>
+    <span>Guia IRaMuTeQ Erro R</span>
+  </nav>
+
+  <article>
+    <span class="bvc-g-kicker">Guia Técnico IRaMuTeQ · Windows &amp; macOS</span>
+    <h1 class="bvc-g-h1">IRaMuTeQ «Erreur R None1 None None» e Pacotes Faltando: Como Resolver (Windows, Mac e Web)</h1>
+    <p class="bvc-g-lead">Se o IRaMuTeQ fechou com «Erreur R None1 None None», disse que faltam pacotes do R ou não abre no Mac Apple Silicon, este guia mostra os 4 diagnósticos reais no desktop e a alternativa 100% local no navegador.</p>
+    <div class="bvc-g-meta"><span>Revisado por Jaime Alexander Imbaquingo Castro (Psicólogo Clínico, M.Sc., ORCID 0009-0001-3526-946X) · Atualizado: 27 dez 2026</span></div>
+
+  <div class="bvc-g-cta-card">
+    <div>
+      <h3>Precisa entregar sua dissertação ou TCC hoje sem brigar com o R?</h3>
+      <p>Rode a Classificação Hierárquica Descendente (CHD de Reinert), Análise de Similitude, AFC 2D e falas típicas (ST/UCE) direto no navegador — 0 bytes enviados (LGPD/CEP).</p>
+    </div>
+    <a class="bvc-g-btn" href="/pt/ferramentas/iramuteq-online-reinert/">Abrir IRaMuTeQ Web grátis →</a>
+  </div>
+
+    <div class="bvc-g-body">
+<div class="bvc-g-box">
+  <strong>Resumo em 15 segundos:</strong> Em 90% dos casos no Brasil, o erro <code>Erreur R None1 None None</code> no IRaMuTeQ acontece por três motivos objetivos: (1) incompatibilidade entre o IRaMuTeQ 0.7 alpha 2 e o <strong>R 4.x</strong> (pacotes antigos como <code>rgl</code> ou <code>ca</code> não compilam sem Rtools), (2) <strong>caracteres proibidos</strong> no arquivo <code>.txt</code> (<code>*</code>, <code>%</code>, <code>$</code>, <code>—</code> ou aspas curvas do Word), ou (3) arquivo salvo em ANSI em vez de <strong>UTF-8 sem BOM</strong>.
+</div>
+
+<h2>1. Por que aparece «Erreur R None1 None None» no IRaMuTeQ?</h2>
+<p>O IRaMuTeQ é uma interface escrita em Python/wxPython que envia scripts invisíveis para o motor do R em segundo plano. Quando o R aborta o script por qualquer motivo — seja falta de pacote, caminho com acento no nome de usuário do Windows (<code>C:\Users\João\...</code>) ou erro de sintaxe no corpus — o IRaMuTeQ não consegue ler o arquivo de retorno e imprime a mensagem genérica <code>Erreur R None1 None None</code>.</p>
+
+<h2>2. Checklist de 4 passos para consertar o IRaMuTeQ no Windows e Mac</h2>
+<ol>
+  <li><strong>Verifique a versão do R e o caminho (path):</strong> O IRaMuTeQ 0.7 alpha 2 foi estabilizado originalmente para R 3.x / 4.0–4.2. Em <em>Edição → Preferências</em>, confirme que o executável aponta para <code>R.exe</code> (Windows) ou <code>/usr/local/bin/R</code> (Mac) e que a pasta do seu corpus <strong>não tem espaços nem acentos</strong> (ex.: mova para <code>C:\corpus\entrevistas.txt</code>).</li>
+  <li><strong>Instale os pacotes manualmente dentro do console do R (como Administrador):</strong> Quando a janela «Instalar pacotes» do IRaMuTeQ trava em loop, abra o R diretamente e rode:
+<pre><code>install.packages(c("ca", "rgl", "igraph", "ape", "irlba", "proxy", "wordcloud", "RColorBrewer"))</code></pre>
+  No Windows com R 4.3+, você precisará do <strong>Rtools</strong> correspondente se algum pacote exigir compilação. No <strong>macOS Apple Silicon (M1/M2/M3/M4)</strong>, instale antes o <strong>XQuartz</strong> (<code>xquartz.org</code>) e reinicie o Mac para que o pacote <code>rgl</code> carregue.</li>
+  <li><strong>Salve o corpus estritamente em UTF-8 (sem BOM):</strong> No Bloco de Notas do Windows ou Notepad++, escolha <em>Salvar como → Codificação: UTF-8</em> (nunca «UTF-8 com BOM» nem ANSI). No Word, cole primeiro em um editor de texto puro para remover caracteres invisíveis.</li>
+  <li><strong>Limpe caracteres que quebram a leitura do IRaMuTeQ:</strong> Antes de importar, faça uma busca rápida no seu texto por asteriscos <code>*</code> fora das linhas de comando, cifrões <code>$</code>, porcentagens <code>%</code>, travessões longos <code>—</code> e aspas tipográficas. Substitua <code>%</code> por <code>por cento</code> e remova qualquer <code>*</code> no meio das falas.</li>
+</ol>
+
+<h2>3. Modelo exato de corpus com linhas estreladas (<code>****</code>)</h2>
+<p>Cada entrevista ou resposta aberta precisa começar com <strong>exatamente 4 asteriscos</strong> seguidos de espaço e variáveis ilustrativas no formato <code>*variavel_valor</code> (sem espaços nem acentos no nome da variável):</p>
+<pre><code>**** *suj_01 *setor_uti *turno_noite
+A sobrecarga nos plantoes noturnos aumenta o cansaco emocional da equipe de enfermagem. A falta de insumos atrasa o protocolo clinico e gera estresse constante.
+
+**** *suj_02 *setor_pediatria *turno_dia
+O apoio da coordenacao e o trabalho em equipe ajudam a equilibrar a rotina diaria. Quando o fluxo esta organizado, o atendimento a familia flui com seguranca.</code></pre>
+<p><strong>Dica para quem coletou no Google Forms ou Excel:</strong> você não precisa converter centenas de linhas manualmente para <code>****</code> no Bloco de Notas. No BIVEC IRaMuTeQ Web, basta subir o próprio <code>.xlsx</code> ou <code>.csv</code> e escolher qual coluna contém a pergunta aberta — o motor transforma as colunas demográficas em variáveis <code>*</code> automaticamente.</p>
+
+<h2>4. IRaMuTeQ Desktop vs. BIVEC IRaMuTeQ Web (comparativo honesto)</h2>
+<div class="bvc-g-tbl-wrap">
+  <table class="bvc-g-tbl">
+    <thead>
+      <tr><th>Critério</th><th>IRaMuTeQ Desktop (R local)</th><th>BIVEC IRaMuTeQ Web (no navegador)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Instalação do R e XQuartz</strong></td><td>Obrigatória (frequente conflito com R 4.x / Mac M1–M4)</td><td><strong>Nenhuma</strong> — abre em segundos no Chrome, Edge ou Safari</td></tr>
+      <tr><td><strong>Entrada de dados</strong></td><td>Apenas <code>.txt</code> formatado com <code>****</code> em UTF-8 estrito</td><td>Aceita <code>.txt</code> com <code>****</code>, <code>.docx</code> e <strong>Excel/CSV do Google Forms direto</strong></td></tr>
+      <tr><td><strong>Análises geradas</strong></td><td>CHD (Reinert), AFC 2D, Similitude, Nuvem, Especificidades</td><td><strong>CHD (Reinert), Análise de Similitude, AFC 2D, variáveis <code>*</code> e falas típicas (ST)</strong></td></tr>
+      <tr><td><strong>Privacidade (CEP / LGPD)</strong></td><td>100% local</td><td><strong>100% local no navegador</strong> (0 bytes enviados ao servidor)</td></tr>
+      <tr><td><strong>Exportação para dissertação</strong></td><td>PNG de tela + tabelas em texto</td><td>PNG/SVG grátis + pacote 600 DPI TIFF, Word e <strong>script R reproduzível</strong></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>5. Regra de ouro CAPES: retenção mínima de 75% na CHD</h2>
+<p>Independentemente de usar o IRaMuTeQ Desktop ou o BIVEC Web, as bancas brasileiras (seguindo Camargo &amp; Justo, 2013 e o critério de Reinert) exigem que pelo menos <strong>75% dos Segmentos de Texto (ST / UCE)</strong> sejam aproveitados na Classificação Hierárquica Descendente. Se o aproveitamento ficar abaixo de 75%, reduza o número de classes (ex.: de 5 para 3 ou 4) ou aumente o tamanho do segmento (de 35 para 45 palavras) e verifique se não há entrevistas extremamente curtas de 1 linha misturadas ao corpus.</p>
+    </div>
+
+  <div class="bvc-g-cta-card">
+    <div>
+      <h3>Precisa entregar sua dissertação ou TCC hoje sem brigar com o R?</h3>
+      <p>Rode a Classificação Hierárquica Descendente (CHD de Reinert), Análise de Similitude, AFC 2D e falas típicas (ST/UCE) direto no navegador — 0 bytes enviados (LGPD/CEP).</p>
+    </div>
+    <a class="bvc-g-btn" href="/pt/ferramentas/iramuteq-online-reinert/">Abrir IRaMuTeQ Web grátis →</a>
+  </div>
+
+    <section class="bvc-g-faq" aria-labelledby="gFaqTitle">
+      <h2 id="gFaqTitle">Perguntas frequentes</h2>
+    <details open>
+      <summary>Como corrigir o erro «Faltam pacotes do R» no IRaMuTeQ?</summary>
+      <p>Abra o R diretamente como Administrador e execute install.packages(c(&#x27;ca&#x27;,&#x27;rgl&#x27;,&#x27;igraph&#x27;,&#x27;ape&#x27;,&#x27;irlba&#x27;,&#x27;wordcloud&#x27;)). Se usar Windows com R 4.3+, instale o Rtools; no Mac, instale o XQuartz antes. Se preferir evitar conflitos de versão, você pode rodar o método Reinert direto no navegador no BIVEC IRaMuTeQ Web.</p>
+    </details>
+    <details>
+      <summary>O IRaMuTeQ funciona no Mac com chip M1, M2, M3 ou M4?</summary>
+      <p>O instalador desktop antigo exige Rosetta 2, XQuartz e versão específica do R, o que falha frequentemente no macOS Sonoma e Sequoia. Uma alternativa direta é rodar a CHD, Análise de Similitude e AFC 2D no navegador (100% local, sem upload).</p>
+    </details>
+    <details>
+      <summary>Posso usar entrevistas do Google Forms em Excel sem montar o .txt com ****?</summary>
+      <p>Sim. No BIVEC IRaMuTeQ Web você envia o .xlsx ou .csv direto do Google Forms, seleciona a coluna da pergunta aberta (há seletor rápido quando existem várias perguntas abertas) e marca as colunas demográficas como variáveis ilustrativas.</p>
+    </details>
+    <details>
+      <summary>O BIVEC IRaMuTeQ Web envia minhas entrevistas para algum servidor?</summary>
+      <p>Não. Todo o algoritmo Reinert roda dentro da memória do seu navegador (0 bytes enviados), preservando o sigilo exigido por Comitês de Ética em Pesquisa (CEP/CONEP) e pela LGPD.</p>
+    </details>
+    </section>
+
+    <aside class="bvc-g-rel" aria-label="Ferramentas e guias relacionados">
+      <h2>Ferramentas e guias relacionados</h2>
+      <ul>
+      <li><a href="/pt/ferramentas/iramuteq-online-reinert/">IRaMuTeQ Online (Reinert CHD, Similitude e AFC 2D no navegador)</a></li>
+      <li><a href="/pt/limpeza-dados-questionario/">Limpeza de Questionário Google Forms / Likert para Excel e SPSS</a></li>
+      <li><a href="/pt/guias/como-fazer-tabela-1-artigo-cientifico-word-p-valor/">Como fazer a Tabela 1 de artigo científico no Word (Shapiro-Wilk e CONSORT)</a></li>
+      <li><a href="/pt/studio/">Ver os 6 módulos gratuitos do BIVEC Studio em Português</a></li>
+      </ul>
+    </aside>
+  </article>
+</main>
+
+<footer class="bvc-ftr">
+  <div class="bvc-ftr-in">
+    <div class="bvc-ftr-grid">
+      <div class="bvc-ftr-about">
+        <a class="bvc-brand" href="/pt/studio/"><span class="bvc-brand-p">BIVEC <span class="bvc-brand-a">Open Lab</span></span></a>
+        <p>Laboratório independente de ciência aberta e bioestatística 100% local no navegador (0 bytes enviados · LGPD / CEP-CONEP · Licença MIT).</p>
+        <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
+      </div>
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">BIVEC Studio</p>
+        <a href="/pt/studio/">BIVEC Studio</a>
+        <a href="/pt/ferramentas/iramuteq-online-reinert/">IRaMuTeQ Web</a>
+        <a href="/pt/ferramentas/tabela-1-clinica/">Tabela 1</a>
+        <a href="/pt/ferramentas/bioplot-graficos-cientificos/">BioPlot 600 DPI</a>
+        <a href="/pt/limpeza-dados-questionario/">Limpar Questionário</a>
+      </div>
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Open Science</p>
+        <a href="/nosotros/">ORCID &amp; Autoría</a>
+        <a href="/privacidad/">Zero-PII / RGPD / LGPD</a>
+        <a href="/developers/">API REST &amp; MCP</a>
+      </div>
+    </div>
+    <div class="bvc-ftr-bot">
+      <span>© 2026 BIVEC Open Lab · Ciência aberta 100% local no navegador</span>
+      <span>0 bytes uploaded · MIT License</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -973,7 +973,8 @@
       backToDemo: "Revenir à l'exemple",
       simTitle: "Analyse de Similitude — Réseau de co-occurrences (Arbre maximum)",
       simSub: "{n} mots clés · liens = co-occurrences dans le même segment de texte",
-      simNeed: "Au moins 4 termes co-occurrents sont requis pour tracer le réseau"
+      simNeed: "Au moins 4 termes co-occurrents sont requis pour tracer le réseau",
+      baTiersFix: { high: "très élevée", mod: "modérée à bonne", low: "limitée" }
     },
     de: {
       piiShield: "Automatischer Datenschutz-Filter: {cols} (Zeitstempel, E-Mails oder IDs) wurden ausgeblendet, um gültige Ergebnisse zu sichern.",
@@ -1009,6 +1010,57 @@
     if (ext.baTiersFix && I18N[k].verdict) {
       I18N[k].verdict.baTiers = ext.baTiersFix;
     }
+  });
+
+  const I18N_V24 = {
+    es: {
+      colSearchPh: "Filtrar variables…", colQuickMain: "Principales", colQuickClear: "Limpiar",
+      likertFold: "Mostrar {n} ítems Likert en texto", sheetLabel: "Hoja:",
+      zoomBtn: "Ampliar", zoomClose: "Cerrar", fontScaleLabel: "Tamaño de texto",
+      fontScaleOpts: { "1": "Estándar (100 %)", "1.15": "Grande (+15 %)", "1.3": "Muy grande (+30 %)" },
+      allWord: "Todos", themesWord: "temas", varsWord: "vars",
+      modNames: { table1: "Tabla 1", bioplot: "BioPlot", roc: "Curva ROC", km: "Kaplan-Meier", bland_altman: "Bland-Altman", iramuteq: "IRaMuTeQ Web" },
+      illustLabel: "Variables asociadas (*):", copiedRich: "✓ Copiado para Word"
+    },
+    pt: {
+      colSearchPh: "Filtrar variáveis…", colQuickMain: "Principais", colQuickClear: "Limpar",
+      likertFold: "Mostrar {n} itens Likert em texto", sheetLabel: "Aba:",
+      zoomBtn: "Ampliar", zoomClose: "Fechar", fontScaleLabel: "Tamanho da fonte",
+      fontScaleOpts: { "1": "Padrão (100%)", "1.15": "Grande (+15%)", "1.3": "Muito grande (+30%)" },
+      allWord: "Todos", themesWord: "temas", varsWord: "vars",
+      modNames: { table1: "Tabela 1", bioplot: "BioPlot", roc: "Curva ROC", km: "Kaplan-Meier", bland_altman: "Bland-Altman", iramuteq: "IRaMuTeQ Web" },
+      illustLabel: "Variáveis associadas (*):", copiedRich: "✓ Copiado para Word"
+    },
+    en: {
+      colSearchPh: "Filter variables…", colQuickMain: "Top 7", colQuickClear: "Clear",
+      likertFold: "Show {n} text Likert items", sheetLabel: "Sheet:",
+      zoomBtn: "Zoom", zoomClose: "Close", fontScaleLabel: "Font size",
+      fontScaleOpts: { "1": "Standard (100%)", "1.15": "Large (+15%)", "1.3": "Extra large (+30%)" },
+      allWord: "All", themesWord: "themes", varsWord: "vars",
+      modNames: { table1: "Table 1", bioplot: "BioPlot", roc: "ROC Curve", km: "Kaplan-Meier", bland_altman: "Bland-Altman", iramuteq: "IRaMuTeQ Web" },
+      illustLabel: "Associated variables (*):", copiedRich: "✓ Copied for Word"
+    },
+    fr: {
+      colSearchPh: "Filtrer les variables…", colQuickMain: "Principales", colQuickClear: "Effacer",
+      likertFold: "Afficher {n} items Likert texte", sheetLabel: "Feuille :",
+      zoomBtn: "Agrandir", zoomClose: "Fermer", fontScaleLabel: "Taille de police",
+      fontScaleOpts: { "1": "Standard (100 %)", "1.15": "Grande (+15 %)", "1.3": "Très grande (+30 %)" },
+      allWord: "Tous", themesWord: "thèmes", varsWord: "vars",
+      modNames: { table1: "Tableau 1", bioplot: "BioPlot", roc: "Courbe ROC", km: "Kaplan-Meier", bland_altman: "Bland-Altman", iramuteq: "IRaMuTeQ Web" },
+      illustLabel: "Variables associées (*) :", copiedRich: "✓ Copié pour Word"
+    },
+    de: {
+      colSearchPh: "Variablen filtern…", colQuickMain: "Wichtigste", colQuickClear: "Leeren",
+      likertFold: "{n} Likert-Textitems anzeigen", sheetLabel: "Blatt:",
+      zoomBtn: "Vergrößern", zoomClose: "Schließen", fontScaleLabel: "Schriftgröße",
+      fontScaleOpts: { "1": "Standard (100 %)", "1.15": "Groß (+15 %)", "1.3": "Sehr groß (+30 %)" },
+      allWord: "Alle", themesWord: "Themen", varsWord: "Var.",
+      modNames: { table1: "Tabelle 1", bioplot: "BioPlot", roc: "ROC-Kurve", km: "Kaplan-Meier", bland_altman: "Bland-Altman", iramuteq: "IRaMuTeQ Web" },
+      illustLabel: "Assoziierte Variablen (*):", copiedRich: "✓ Für Word kopiert"
+    }
+  };
+  Object.keys(I18N_V24).forEach(function (k) {
+    if (I18N[k]) Object.assign(I18N[k], I18N_V24[k]);
   });
 
   global.BivecStudioI18n = { ROUTES, I18N };

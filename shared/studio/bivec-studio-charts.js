@@ -28,15 +28,54 @@
     <filter id="bvc-cb-bw"><feColorMatrix type="matrix" values="0.299 0.587 0.114 0 0  0.299 0.587 0.114 0 0  0.299 0.587 0.114 0 0  0 0 0 1 0"/></filter>
   `;
 
+  const BW_DASHES = ["", "7,3", "2.5,2.5", "8,3,2,3", "12,3", "4,2,1,2"];
+
   function escXml(s) {
     return String(s == null ? "" : s)
       .replace(/&/g, "&amp;").replace(/</g, "&lt;")
       .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
+  function trunc(s, maxLen) {
+    const t = String(s == null ? "" : s).replace(/\s+/g, " ").trim();
+    return t.length > maxLen ? (t.slice(0, Math.max(2, maxLen - 1)).trimEnd() + "…") : t;
+  }
+
+  function contrastInk(hex) {
+    const m = /^#?([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(String(hex || ""));
+    if (!m) return "#FFFFFF";
+    const r = parseInt(m[1], 16), g = parseInt(m[2], 16), b = parseInt(m[3], 16);
+    const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+    return lum > 0.68 ? "#0F172A" : "#FFFFFF";
+  }
+
   function fmtNum(v, dec, decSep) {
     if (!Number.isFinite(v)) return "—";
     const s = v.toFixed(dec == null ? 2 : dec);
+    return decSep === "," ? s.replace(".", ",") : s;
+  }
+
+  function smartTickFmt(v, span, decSep) {
+    if (!Number.isFinite(v)) return "—";
+    const av = Math.abs(v);
+    const sp = Math.abs(span || 1);
+    let s;
+    if (av >= 1e6) {
+      s = (v / 1e6).toFixed(av >= 1e7 ? 1 : 2).replace(/\.?0+$/, "") + "M";
+    } else if (av >= 1e5) {
+      s = (v / 1e3).toFixed(0) + "k";
+    } else if (sp < 0.02 || (av > 0 && av < 0.01)) {
+      s = v.toFixed(4).replace(/(\.\d*?[1-9])0+$/, "$1").replace(/\.0+$/, "");
+    } else if (sp < 0.25) {
+      s = v.toFixed(3).replace(/(\.\d*?[1-9])0+$/, "$1").replace(/\.0+$/, "");
+    } else if (sp < 2.5) {
+      s = v.toFixed(2).replace(/(\.\d*?[1-9])0+$/, "$1").replace(/\.0+$/, "");
+    } else if (sp < 60 && av < 1000) {
+      s = Math.abs(v - Math.round(v)) < 1e-6 ? String(Math.round(v)) : v.toFixed(1);
+    } else {
+      s = Math.round(v).toString();
+    }
+    if (s === "-0") s = "0";
     return decSep === "," ? s.replace(".", ",") : s;
   }
 
@@ -62,7 +101,7 @@
   function niceTicks(minV, maxV, count) {
     count = count || 5;
     if (!Number.isFinite(minV) || !Number.isFinite(maxV)) return [0, 1];
-    if (minV === maxV) { minV -= 1; maxV += 1; }
+    if (minV === maxV) { const d = Math.abs(minV) > 0 ? Math.abs(minV) * 0.1 : 1; minV -= d; maxV += d; }
     const span = maxV - minV;
     const rough = span / Math.max(2, count);
     const pow = Math.pow(10, Math.floor(Math.log10(rough)));
@@ -71,22 +110,29 @@
     const start = Math.floor(minV / step) * step;
     const end = Math.ceil(maxV / step) * step;
     const out = [];
-    for (let v = start; v <= end + step * 0.01; v += step) out.push(+v.toFixed(6));
-    return out;
+    for (let v = start; v <= end + step * 0.01; v += step) out.push(+v.toFixed(8));
+    return out.length >= 2 ? out : [minV, maxV];
   }
 
   function buildSvgShell(w, h, inner, opts) {
     opts = opts || {};
     const preset = JOURNAL_PRESETS[opts.presetId] || JOURNAL_PRESETS.nature_2;
     const cbMode = opts.colorblind || "normal";
+    const fScale = Math.max(0.85, Math.min(1.4, Number(opts.fontScale) || 1));
     const filterAttr = cbMode === "deuter" ? ' filter="url(#bvc-cb-deuter)"'
       : (cbMode === "protan" ? ' filter="url(#bvc-cb-protan)"'
       : (cbMode === "tritan" ? ' filter="url(#bvc-cb-tritan)"'
       : (cbMode === "bw" ? ' filter="url(#bvc-cb-bw)"' : "")));
 
+    // Scale font-size attributes cleanly when user requests larger print typography
+    let bodyInner = inner;
+    if (Math.abs(fScale - 1) > 0.01) {
+      bodyInner = inner.replace(/font-size="([0-9.]+)"/g, (_, sz) => `font-size="${(parseFloat(sz) * fScale).toFixed(1)}"`);
+    }
+
     // Compute live Preflight Font Audit (effective pt when printed at preset.widthMm)
     const ptPerSvgUnit = (preset.widthMm / 25.4) * 72 / w;
-    const smallestFontPx = opts.minFontPx || 10.5;
+    const smallestFontPx = (opts.minFontPx || 10.5) * fScale;
     const effectivePt = +(smallestFontPx * ptPerSvgUnit).toFixed(1);
     const preflightOk = effectivePt >= preset.minPt;
 
@@ -98,7 +144,7 @@
       + metaBlock
       + `<defs>${COLORBLIND_FILTERS}</defs>`
       + `<rect x="0" y="0" width="${w}" height="${h}" fill="#FFFFFF"/>`
-      + `<g${filterAttr}>${inner}</g>`
+      + `<g${filterAttr}>${bodyInner}</g>`
       + `</svg>`;
 
     return {
@@ -133,52 +179,96 @@
     const showBrackets = opts.showBrackets !== false;
     const bracketMode = opts.bracketMode || "stars"; // stars | pval
     const showPoints = opts.showPoints !== false;
-    const w = 720, h = 460;
-    const padL = 74, padR = 28, padT = 76, padB = 68;
-    const pw = w - padL - padR, ph = h - padT - padB;
     const groups = res.groups || [];
-    if (!groups.length) return buildSvgShell(w, h, `<text x="${w/2}" y="${h/2}" text-anchor="middle" fill="#64748B" font-size="14">No data</text>`, opts);
+    const w = 720;
+    if (!groups.length) return buildSvgShell(w, 460, `<text x="${w/2}" y="230" text-anchor="middle" fill="#64748B" font-size="14">No data</text>`, opts);
 
+    const repList = res.replicates || [];
+    const hasSuperLegend = style === "superplot" && repList.length > 0;
     const allVals = [].concat(...groups.map(g => g.values));
     let minY = Math.min(...allVals), maxY = Math.max(...allVals);
+    let dataTop = maxY;
+    for (const grp of groups) {
+      if ((style === "bar" || style === "superplot") && Number.isFinite(grp.stats.sd)) {
+        dataTop = Math.max(dataTop, grp.stats.mean + grp.stats.sd);
+        minY = Math.min(minY, grp.stats.mean - grp.stats.sd);
+      }
+      if (style === "violin" && grp.kde && grp.kde.length) {
+        dataTop = Math.max(dataTop, grp.kde[grp.kde.length - 1].y);
+        minY = Math.min(minY, grp.kde[0].y);
+      }
+    }
     if (style === "bar" && minY > 0) minY = 0;
-    const span = (maxY - minY) || 1;
-    // Leave top room for significance brackets
-    const sigPairs = showBrackets ? res.pairs.filter(p => p.pAdj < 0.05 || groups.length === 2).slice(0, 4) : [];
-    const topHeadroom = sigPairs.length ? span * (0.14 + sigPairs.length * 0.09) : span * 0.08;
-    const yTicks = niceTicks(minY - (style === "bar" ? 0 : span * 0.05), maxY + topHeadroom, 5);
+    if (style === "bar" && dataTop < 0) dataTop = 0;
+    const span = (dataTop - minY) || 1;
+
+    // Sort brackets narrowest-span first so they stack cleanly without crossing
+    const sigPairs = showBrackets
+      ? res.pairs.filter(p => Number.isFinite(p.pAdj) && (p.pAdj < 0.05 || groups.length === 2))
+          .slice(0, 4)
+          .sort((a, b) => Math.abs(a.j - a.i) - Math.abs(b.j - b.i))
+      : [];
+    const topHeadroom = sigPairs.length ? span * (0.14 + sigPairs.length * 0.11) : span * 0.09;
+    const botPad = style === "bar" && minY >= 0 ? 0 : span * 0.06;
+    const yTicks = niceTicks(minY - botPad, dataTop + topHeadroom, 5);
     const yMin = yTicks[0], yMax = yTicks[yTicks.length - 1];
-    const yScale = (v) => padT + ph - ((v - yMin) / Math.max(1e-12, yMax - yMin)) * ph;
+    const ySpan = Math.max(1e-12, yMax - yMin);
+    const tickLabels = yTicks.map(tv => smartTickFmt(tv, ySpan, decSep));
+    const maxTickW = Math.max(24, ...tickLabels.map(s => s.length * 6.8));
+    const padL = Math.max(70, Math.min(118, Math.ceil(maxTickW + 34)));
+    const padR = 28;
+    const padT = hasSuperLegend ? 96 : 74;
+
+    const pw = w - padL - padR;
     const xStep = pw / groups.length;
+    const rotateX = groups.length >= 5 || groups.some(grp => grp.name.length * 6.4 > xStep * 0.88);
+    const padB = rotateX ? 96 : 68;
+    const h = 460 + (rotateX ? 28 : 0) + (hasSuperLegend ? 18 : 0);
+    const ph = h - padT - padB;
+    const yScale = (v) => padT + ph - ((v - yMin) / ySpan) * ph;
     const xCenter = (i) => padL + xStep * (i + 0.5);
 
     let g = "";
-    // Title & subtitle
-    const title = opts.title || `${res.valueCol} × ${res.groupCol}`;
+    const titleRaw = opts.title || `${res.valueCol} × ${res.groupCol}`;
     const ct = opts.chartText || {};
     const tName = (opts.testNames && opts.testNames[res.omnibus.test]) || res.omnibus.test;
     const sub = `${tName}: ${fmtPExpr(res.omnibus.p, decSep, opts.apaNoZero)} · n = ${res.totalN}`;
-    g += `<text x="${padL}" y="26" font-size="15" font-weight="700" fill="#0F172A">${escXml(title)}</text>`;
-    g += `<text x="${padL}" y="44" font-size="11.5" fill="#475569">${escXml(sub)}</text>`;
+    g += `<text x="${padL}" y="25" font-size="14.6" font-weight="700" fill="#0F172A">${escXml(trunc(titleRaw, 62))}</text>`;
+    g += `<text x="${padL}" y="43" font-size="11.2" fill="#475569">${escXml(trunc(sub, 86))}</text>`;
 
-    // Y gridlines & ticks
-    for (const tv of yTicks) {
+    // SuperPlot replicate legend on its own dedicated row below subtitle (never hits title!)
+    const repColors = PALETTES.okabe;
+    if (hasSuperLegend) {
+      let lx = padL;
+      repList.slice(0, 5).forEach((rn, rIdx) => {
+        const rCol = repColors[rIdx % repColors.length];
+        const shortRn = trunc(rn, 14);
+        g += `<circle cx="${(lx + 5).toFixed(1)}" cy="62" r="4.2" fill="${rCol}" stroke="#0F172A" stroke-width="0.9"/>`;
+        g += `<text x="${(lx + 13).toFixed(1)}" y="65.5" font-size="10.2" fill="#334155">${escXml(shortRn)}</text>`;
+        lx += Math.max(66, shortRn.length * 6.2 + 24);
+      });
+    }
+
+    // Y gridlines & adaptive ticks
+    yTicks.forEach((tv, idx) => {
       const yy = yScale(tv);
       g += `<line x1="${padL}" y1="${yy.toFixed(1)}" x2="${padL + pw}" y2="${yy.toFixed(1)}" stroke="#E2E8F0" stroke-width="0.8"/>`;
       g += `<line x1="${padL - 5}" y1="${yy.toFixed(1)}" x2="${padL}" y2="${yy.toFixed(1)}" stroke="#0F172A" stroke-width="1.2"/>`;
-      g += `<text x="${padL - 9}" y="${(yy + 3.8).toFixed(1)}" text-anchor="end" font-size="11" fill="#334155">${escXml(fmtNum(tv, Math.abs(tv) >= 100 ? 0 : 1, decSep))}</text>`;
+      g += `<text x="${padL - 9}" y="${(yy + 3.8).toFixed(1)}" text-anchor="end" font-size="10.8" fill="#334155">${escXml(tickLabels[idx])}</text>`;
+    });
+    // Zero line if data spans negative and positive
+    if (yMin < 0 && yMax > 0) {
+      g += `<line x1="${padL}" y1="${yScale(0).toFixed(1)}" x2="${padL + pw}" y2="${yScale(0).toFixed(1)}" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3,3"/>`;
     }
     // Axes (Prism-style left + bottom only)
     g += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + ph}" stroke="#0F172A" stroke-width="1.4"/>`;
     g += `<line x1="${padL}" y1="${padT + ph}" x2="${padL + pw}" y2="${padT + ph}" stroke="#0F172A" stroke-width="1.4"/>`;
 
-    // Y-axis label
-    const yLab = opts.yLabel || res.valueCol;
-    g += `<text x="20" y="${(padT + ph / 2).toFixed(1)}" transform="rotate(-90 20 ${(padT + ph / 2).toFixed(1)})" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">${escXml(yLab)}</text>`;
+    // Y-axis label (truncated so 120-char Google Forms labels never overflow SVG)
+    const yLab = trunc(opts.yLabel || res.valueCol, 38);
+    g += `<text x="17" y="${(padT + ph / 2).toFixed(1)}" transform="rotate(-90 17 ${(padT + ph / 2).toFixed(1)})" text-anchor="middle" font-size="11.8" font-weight="600" fill="#0F172A">${escXml(yLab)}</text>`;
 
     const maxBoxW = Math.min(58, xStep * 0.44);
-    const repColors = PALETTES.okabe;
-    const repList = res.replicates || [];
 
     groups.forEach((grp, idx) => {
       const cx = xCenter(idx);
@@ -191,13 +281,13 @@
         let dPath = "";
         grp.kde.forEach((pt, k) => {
           const x = cx + pt.d * halfW;
-          const y = yScale(pt.y);
+          const y = Math.max(padT, Math.min(padT + ph, yScale(pt.y)));
           dPath += (k === 0 ? "M" : "L") + x.toFixed(1) + "," + y.toFixed(1);
         });
         for (let k = grp.kde.length - 1; k >= 0; k--) {
           const pt = grp.kde[k];
           const x = cx - pt.d * halfW;
-          const y = yScale(pt.y);
+          const y = Math.max(padT, Math.min(padT + ph, yScale(pt.y)));
           dPath += "L" + x.toFixed(1) + "," + y.toFixed(1);
         }
         dPath += "Z";
@@ -205,15 +295,18 @@
       }
 
       if (style === "bar") {
-        const y0 = yScale(Math.max(yMin, 0));
+        const baseVal = Math.min(yMax, Math.max(yMin, 0));
+        const y0 = yScale(baseVal);
         const ym = yScale(st.mean);
-        const top = Math.min(y0, ym), bh = Math.abs(y0 - ym);
+        const top = Math.min(y0, ym), bh = Math.max(1, Math.abs(y0 - ym));
         g += `<rect x="${(cx - maxBoxW / 2).toFixed(1)}" y="${top.toFixed(1)}" width="${maxBoxW.toFixed(1)}" height="${bh.toFixed(1)}" fill="${col}" fill-opacity="0.28" stroke="${col}" stroke-width="1.6" rx="2"/>`;
-        // Error bar (Mean +/- SD)
-        const eLo = yScale(st.mean - st.sd), eHi = yScale(st.mean + st.sd);
-        g += `<line x1="${cx.toFixed(1)}" y1="${eHi.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${eLo.toFixed(1)}" stroke="#0F172A" stroke-width="1.5"/>`;
-        g += `<line x1="${(cx - 8).toFixed(1)}" y1="${eHi.toFixed(1)}" x2="${(cx + 8).toFixed(1)}" y2="${eHi.toFixed(1)}" stroke="#0F172A" stroke-width="1.5"/>`;
-        g += `<line x1="${(cx - 8).toFixed(1)}" y1="${eLo.toFixed(1)}" x2="${(cx + 8).toFixed(1)}" y2="${eLo.toFixed(1)}" stroke="#0F172A" stroke-width="1.5"/>`;
+        if (Number.isFinite(st.sd) && st.sd > 0) {
+          const eLo = Math.min(padT + ph, yScale(st.mean - st.sd));
+          const eHi = Math.max(padT, yScale(st.mean + st.sd));
+          g += `<line x1="${cx.toFixed(1)}" y1="${eHi.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${eLo.toFixed(1)}" stroke="#0F172A" stroke-width="1.5"/>`;
+          g += `<line x1="${(cx - 8).toFixed(1)}" y1="${eHi.toFixed(1)}" x2="${(cx + 8).toFixed(1)}" y2="${eHi.toFixed(1)}" stroke="#0F172A" stroke-width="1.5"/>`;
+          g += `<line x1="${(cx - 8).toFixed(1)}" y1="${eLo.toFixed(1)}" x2="${(cx + 8).toFixed(1)}" y2="${eLo.toFixed(1)}" stroke="#0F172A" stroke-width="1.5"/>`;
+        }
       }
 
       if (style === "box" || style === "violin") {
@@ -226,7 +319,6 @@
         g += `<line x1="${(cx - bw / 2).toFixed(1)}" y1="${yMed.toFixed(1)}" x2="${(cx + bw / 2).toFixed(1)}" y2="${yMed.toFixed(1)}" stroke="#0F172A" stroke-width="2.2"/>`;
       }
 
-      // Individual observations (jittered points)
       if (showPoints || style === "superplot") {
         const maxDraw = Math.min(grp.items.length, 400);
         const spread = style === "superplot" ? Math.min(44, xStep * 0.34) : Math.min(28, xStep * 0.24);
@@ -241,9 +333,8 @@
         }
       }
 
-      // SuperPlot replicate means + grand mean bar
       if (style === "superplot") {
-        const ym = yScale(st.mean), eHi = yScale(st.mean + st.sd), eLo = yScale(st.mean - st.sd);
+        const ym = yScale(st.mean), eHi = yScale(st.mean + (st.sd || 0)), eLo = yScale(st.mean - (st.sd || 0));
         g += `<line x1="${(cx - 18).toFixed(1)}" y1="${ym.toFixed(1)}" x2="${(cx + 18).toFixed(1)}" y2="${ym.toFixed(1)}" stroke="#0F172A" stroke-width="2.4"/>`;
         g += `<line x1="${cx.toFixed(1)}" y1="${eHi.toFixed(1)}" x2="${cx.toFixed(1)}" y2="${eLo.toFixed(1)}" stroke="#0F172A" stroke-width="1.3"/>`;
         grp.repMeans.forEach((rm, rIdx) => {
@@ -254,59 +345,56 @@
         });
       }
 
-      // X tick + Group label + n
+      // X tick + Group label + n (rotates cleanly when many/long groups)
       g += `<line x1="${cx.toFixed(1)}" y1="${padT + ph}" x2="${cx.toFixed(1)}" y2="${padT + ph + 5}" stroke="#0F172A" stroke-width="1.2"/>`;
-      g += `<text x="${cx.toFixed(1)}" y="${padT + ph + 20}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0F172A">${escXml(grp.name.slice(0, 18))}</text>`;
-      g += `<text x="${cx.toFixed(1)}" y="${padT + ph + 35}" text-anchor="middle" font-size="10.5" fill="#64748B">n = ${st.n}</text>`;
+      if (rotateX) {
+        const gx = cx + 4, gy = padT + ph + 16;
+        g += `<text x="${gx.toFixed(1)}" y="${gy.toFixed(1)}" transform="rotate(-32 ${gx.toFixed(1)} ${gy.toFixed(1)})" text-anchor="end" font-size="10.4" font-weight="600" fill="#0F172A">${escXml(trunc(grp.name, 16))} (n=${st.n})</text>`;
+      } else {
+        g += `<text x="${cx.toFixed(1)}" y="${padT + ph + 20}" text-anchor="middle" font-size="11.4" font-weight="600" fill="#0F172A">${escXml(trunc(grp.name, 18))}</text>`;
+        g += `<text x="${cx.toFixed(1)}" y="${padT + ph + 35}" text-anchor="middle" font-size="10.4" fill="#64748B">n = ${st.n}</text>`;
+      }
     });
 
-    // Automatic Prism-style Significance Brackets (*, **, ***, or exact p)
+    // Automatic Prism-style Significance Brackets (clean vertical spacing, zero stacking!)
     if (sigPairs.length) {
-      const baseTopY = yScale(maxY) - 14;
+      const baseTopY = Math.min(padT + ph - 20, yScale(dataTop) - 10);
+      const stepB = Math.min(22, Math.max(15, (baseTopY - (padT + 14)) / Math.max(1, sigPairs.length)));
       sigPairs.forEach((pr, bIdx) => {
         const x1 = xCenter(pr.i), x2 = xCenter(pr.j);
-        const by = Math.max(padT + 8, baseTopY - bIdx * 22);
+        const by = baseTopY - bIdx * stepB;
         const lbl = bracketMode === "pval" ? fmtPExpr(pr.pAdj, decSep, opts.apaNoZero) : pStars(pr.pAdj);
-        g += `<path d="M${x1.toFixed(1)},${(by + 6).toFixed(1)} L${x1.toFixed(1)},${by.toFixed(1)} L${x2.toFixed(1)},${by.toFixed(1)} L${x2.toFixed(1)},${(by + 6).toFixed(1)}" fill="none" stroke="#0F172A" stroke-width="1.2"/>`;
-        g += `<text x="${((x1 + x2) / 2).toFixed(1)}" y="${(by - 4).toFixed(1)}" text-anchor="middle" font-size="${lbl === "ns" || bracketMode === "pval" ? "10.5" : "12.5"}" font-weight="700" fill="#0F172A">${escXml(lbl)}</text>`;
+        g += `<path d="M${x1.toFixed(1)},${(by + 5).toFixed(1)} L${x1.toFixed(1)},${by.toFixed(1)} L${x2.toFixed(1)},${by.toFixed(1)} L${x2.toFixed(1)},${(by + 5).toFixed(1)}" fill="none" stroke="#0F172A" stroke-width="1.2"/>`;
+        g += `<text x="${((x1 + x2) / 2).toFixed(1)}" y="${(by - 3.5).toFixed(1)}" text-anchor="middle" font-size="${lbl === "ns" || bracketMode === "pval" ? "10.2" : "12.0"}" font-weight="700" fill="#0F172A">${escXml(lbl)}</text>`;
       });
     }
 
-    // SuperPlot replicate legend
-    if (style === "superplot" && repList.length) {
-      let lx = padL + pw - repList.length * 88;
-      repList.slice(0, 5).forEach((rn, rIdx) => {
-        const rCol = repColors[rIdx % repColors.length];
-        g += `<circle cx="${(lx + 6).toFixed(1)}" cy="22" r="4.5" fill="${rCol}" stroke="#0F172A" stroke-width="1"/>`;
-        g += `<text x="${(lx + 15).toFixed(1)}" y="26" font-size="10.5" fill="#334155">${escXml(rn)}</text>`;
-        lx += 88;
-      });
-    }
-
-    return buildSvgShell(w, h, g, Object.assign({ minFontPx: 10.5 }, opts));
+    return buildSvgShell(w, h, g, Object.assign({ minFontPx: rotateX ? 10.2 : 10.4 }, opts));
   }
 
   // =========================================================================
-  // 2. MULTI-CURVE ROC + DELONG SVG
+  // 2. MULTI-CURVE ROC + DELONG SVG (CLEAN SIDEBAR LEGEND, ZERO CURVE OVERLAP)
   // =========================================================================
   function renderRocSvg(res, opts) {
     opts = opts || {};
     const ct = opts.chartText || {};
+    const isBw = opts.palette === "bw";
     const colors = PALETTES[opts.palette || "okabe"] || PALETTES.okabe;
     const decSep = opts.decSep || ".";
-    const w = 680, h = 500;
-    const padL = 72, padR = 32, padT = 62, padB = 64;
-    const size = Math.min(w - padL - padR, h - padT - padB);
+    const w = 720, h = 486;
+    const padL = 70, padT = 62, padB = 60;
+    const size = h - padT - padB; // 364x364 square ROC box
     const x0 = padL, y0 = padT;
     const xS = (v) => x0 + v * size;
     const yS = (v) => y0 + size - v * size;
 
     let g = "";
-    g += `<text x="${x0}" y="26" font-size="15" font-weight="700" fill="#0F172A">${escXml(opts.title || ("ROC · " + res.outcomeCol + " (" + res.posClass + ")"))}</text>`;
+    const titleRaw = opts.title || `ROC · ${res.outcomeCol} (${res.posClass})`;
+    g += `<text x="${x0}" y="25" font-size="14.8" font-weight="700" fill="#0F172A">${escXml(trunc(titleRaw, 62))}</text>`;
     const subCmp = res.comparisons.length
-      ? `DeLong (${res.paired ? (ct.paired || "paired") : (ct.unpaired || "unpaired")}): ${res.comparisons[0].m1} ${ct.vs || "vs."} ${res.comparisons[0].m2}, ${fmtPExpr(res.comparisons[0].p, decSep, opts.apaNoZero)}`
+      ? `DeLong (${res.paired ? (ct.paired || "paired") : (ct.unpaired || "unpaired")}): ${trunc(res.comparisons[0].m1, 18)} ${ct.vs || "vs."} ${trunc(res.comparisons[0].m2, 18)}, ${fmtPExpr(res.comparisons[0].p, decSep, opts.apaNoZero)}`
       : (ct.rocSubOne ? ct.rocSubOne.replace("{n}", String(res.curves.length)) : `${res.curves.length} curve(s) · Exact DeLong 95% CI`);
-    g += `<text x="${x0}" y="44" font-size="11.5" fill="#475569">${escXml(subCmp)}</text>`;
+    g += `<text x="${x0}" y="43" font-size="11.2" fill="#475569">${escXml(trunc(subCmp, 84))}</text>`;
 
     // Grid + axes
     for (let k = 0; k <= 5; k++) {
@@ -320,33 +408,38 @@
     g += `<rect x="${x0}" y="${y0}" width="${size}" height="${size}" fill="none" stroke="#0F172A" stroke-width="1.3"/>`;
     g += `<line x1="${x0}" y1="${y0 + size}" x2="${x0 + size}" y2="${y0}" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="5,4"/>`;
 
-    g += `<text x="${(x0 + size / 2).toFixed(1)}" y="${y0 + size + 42}" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">${escXml(opts.xLabel || ct.rocX || "1 − Specificity (False Positive Rate)")}</text>`;
-    g += `<text x="20" y="${(y0 + size / 2).toFixed(1)}" transform="rotate(-90 20 ${(y0 + size / 2).toFixed(1)})" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">${escXml(opts.yLabel || ct.rocY || "Sensitivity (True Positive Rate)")}</text>`;
+    g += `<text x="${(x0 + size / 2).toFixed(1)}" y="${y0 + size + 42}" text-anchor="middle" font-size="11.8" font-weight="600" fill="#0F172A">${escXml(trunc(opts.xLabel || ct.rocX || "1 − Specificity (False Positive Rate)", 44))}</text>`;
+    g += `<text x="19" y="${(y0 + size / 2).toFixed(1)}" transform="rotate(-90 19 ${(y0 + size / 2).toFixed(1)})" text-anchor="middle" font-size="11.8" font-weight="600" fill="#0F172A">${escXml(trunc(opts.yLabel || ct.rocY || "Sensitivity (True Positive Rate)", 44))}</text>`;
 
     // Curves + optimal Youden diamond
     res.curves.forEach((c, idx) => {
       const col = colors[idx % colors.length];
+      const dash = isBw && BW_DASHES[idx % BW_DASHES.length] ? ` stroke-dasharray="${BW_DASHES[idx % BW_DASHES.length]}"` : "";
       const pts = c.points.map(p => `${xS(p.fpr).toFixed(1)},${yS(p.tpr).toFixed(1)}`).join(" ");
-      g += `<polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linejoin="round"/>`;
+      g += `<polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linejoin="round"${dash}/>`;
       if (c.bestCut) {
         const bx = xS(1 - c.bestCut.sp), by = yS(c.bestCut.se);
-        g += `<polygon points="${bx.toFixed(1)},${(by-5.5).toFixed(1)} ${(bx+5.5).toFixed(1)},${by.toFixed(1)} ${bx.toFixed(1)},${(by+5.5).toFixed(1)} ${(bx-5.5).toFixed(1)},${by.toFixed(1)}" fill="${col}" stroke="#FFFFFF" stroke-width="1.3"><title>${escXml(c.marker)} Youden J=${fmtNum(c.bestCut.youden, 3, decSep)} @ ${fmtNum(c.bestCut.threshold, 2, decSep)} (Se=${fmtNum(c.bestCut.se*100,1,decSep)}%, Sp=${fmtNum(c.bestCut.sp*100,1,decSep)}%)</title></polygon>`;
+        g += `<polygon points="${bx.toFixed(1)},${(by-5.5).toFixed(1)} ${(bx+5.5).toFixed(1)},${by.toFixed(1)} ${bx.toFixed(1)},${(by+5.5).toFixed(1)} ${(bx-5.5).toFixed(1)},${by.toFixed(1)}" fill="${col}" stroke="#FFFFFF" stroke-width="1.3"><title>${escXml(c.label || c.marker)} Youden J=${fmtNum(c.bestCut.youden, 3, decSep)} @ ${fmtNum(c.bestCut.threshold, 2, decSep)} (Se=${fmtNum(c.bestCut.se*100,1,decSep)}%, Sp=${fmtNum(c.bestCut.sp*100,1,decSep)}%)</title></polygon>`;
       }
     });
 
-    // Legend box inside lower-right
-    const legH = 18 + res.curves.length * 20;
-    const legW = Math.min(260, size * 0.68);
-    const lx = x0 + size - legW - 10, ly = y0 + size - legH - 10;
-    g += `<rect x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" width="${legW.toFixed(1)}" height="${legH}" rx="6" fill="#FFFFFF" fill-opacity="0.93" stroke="#CBD5E1" stroke-width="1"/>`;
-    res.curves.forEach((c, idx) => {
+    // Dedicated right-hand legend panel (uses full right whitespace, NEVER covers curves!)
+    const lx = x0 + size + 18, ly = y0;
+    const legW = w - lx - 14;
+    const itemH = 38;
+    const legH = Math.min(size, 18 + res.curves.length * itemH);
+    g += `<rect x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" width="${legW.toFixed(1)}" height="${legH}" rx="8" fill="#FAFCFF" stroke="#E2E8F0" stroke-width="1"/>`;
+    res.curves.slice(0, 9).forEach((c, idx) => {
       const col = colors[idx % colors.length];
-      const ry = ly + 18 + idx * 20;
-      g += `<line x1="${(lx + 10).toFixed(1)}" y1="${(ry - 4).toFixed(1)}" x2="${(lx + 26).toFixed(1)}" y2="${(ry - 4).toFixed(1)}" stroke="${col}" stroke-width="2.6"/>`;
-      g += `<text x="${(lx + 32).toFixed(1)}" y="${ry.toFixed(1)}" font-size="10.8" fill="#0F172A"><tspan font-weight="700">${escXml(c.marker.slice(0, 14))}</tspan> AUC ${fmtNum(c.auc, 3, decSep)} (${fmtNum(c.ciLo, 2, decSep)}–${fmtNum(c.ciHi, 2, decSep)})</text>`;
+      const dash = isBw && BW_DASHES[idx % BW_DASHES.length] ? ` stroke-dasharray="${BW_DASHES[idx % BW_DASHES.length]}"` : "";
+      const ry = ly + 22 + idx * itemH;
+      const dirMark = c.direction === "<" ? " (↓)" : "";
+      g += `<line x1="${(lx + 10).toFixed(1)}" y1="${(ry - 4).toFixed(1)}" x2="${(lx + 28).toFixed(1)}" y2="${(ry - 4).toFixed(1)}" stroke="${col}" stroke-width="2.6"${dash}/>`;
+      g += `<text x="${(lx + 34).toFixed(1)}" y="${ry.toFixed(1)}" font-size="10.8" font-weight="700" fill="#0F172A">${escXml(trunc((c.label || c.marker) + dirMark, 22))}</text>`;
+      g += `<text x="${(lx + 34).toFixed(1)}" y="${(ry + 14).toFixed(1)}" font-size="10.2" fill="#475569">AUC ${fmtNum(c.auc, 3, decSep)} (${fmtNum(c.ciLo, 2, decSep)}–${fmtNum(c.ciHi, 2, decSep)})</text>`;
     });
 
-    return buildSvgShell(w, h, g, Object.assign({ minFontPx: 10.8 }, opts));
+    return buildSvgShell(w, h, g, Object.assign({ minFontPx: 10.2 }, opts));
   }
 
   // =========================================================================
@@ -355,18 +448,23 @@
   function renderKaplanMeierSvg(res, opts) {
     opts = opts || {};
     const ct = opts.chartText || {};
+    const isBw = opts.palette === "bw";
     const colors = PALETTES[opts.palette || "okabe"] || PALETTES.okabe;
     const decSep = opts.decSep || ".";
     const showCI = opts.showCI !== false;
     const showCensors = opts.showCensors !== false;
     const nGrp = res.curves.length;
-    const maxNameLen = Math.max(8, ...res.curves.map(c => c.name.length));
-    const padL = Math.max(84, Math.min(148, 22 + maxNameLen * 6.8));
-    const padR = 28, padT = 62;
-    const plotH = 310;
-    const tableTop = padT + plotH + 46;
+    const atRiskLbl = opts.atRiskLabel || "Number at risk";
+    const maxNameLen = Math.max(8, ...res.curves.map(c => Math.min(18, c.name.length)));
+    const padL = Math.max(108, Math.ceil(atRiskLbl.length * 6.8 + 18), Math.min(156, Math.ceil(24 + maxNameLen * 6.8)));
+    const padR = 38;
+    const topLegendMode = nGrp >= 4;
+    const topLegRows = topLegendMode ? Math.ceil(nGrp / 3) : 0;
+    const padT = 62 + (topLegendMode ? (topLegRows * 20 + 12) : 0);
+    const plotH = 304;
+    const tableTop = padT + plotH + 48;
     const rowH = 20;
-    const h = tableTop + 26 + nGrp * rowH + 14;
+    const h = tableTop + 26 + nGrp * rowH + 16;
     const w = 740;
     const pw = w - padL - padR;
 
@@ -374,12 +472,27 @@
     const yScale = (s) => padT + plotH - s * plotH;
 
     let g = "";
-    const title = opts.title || `Kaplan-Meier · ${res.timeCol} × ${res.groupCol || ct.overall || "Overall"}`;
+    const titleRaw = opts.title || `Kaplan-Meier · ${res.timeCol} × ${res.groupCol || ct.overall || "Overall"}`;
     const lrTxt = Number.isFinite(res.logRank.p)
       ? `Log-Rank χ² = ${fmtNum(res.logRank.chi2, 2, decSep)}, ${fmtPExpr(res.logRank.p, decSep, opts.apaNoZero)}${Number.isFinite(res.logRank.hr) ? ` · HR = ${fmtNum(res.logRank.hr, 2, decSep)} (${fmtNum(res.logRank.hrLo, 2, decSep)}–${fmtNum(res.logRank.hrHi, 2, decSep)})` : ""}`
       : `n = ${res.totalN} · 95% CI (${res.confType})`;
-    g += `<text x="${padL}" y="26" font-size="15" font-weight="700" fill="#0F172A">${escXml(title)}</text>`;
-    g += `<text x="${padL}" y="44" font-size="11.5" fill="#475569">${escXml(lrTxt)}</text>`;
+    g += `<text x="${padL}" y="25" font-size="14.8" font-weight="700" fill="#0F172A">${escXml(trunc(titleRaw, 58))}</text>`;
+    g += `<text x="${padL}" y="43" font-size="11.2" fill="#475569">${escXml(trunc(lrTxt, 82))}</text>`;
+
+    // Top wrapping legend when >= 4 groups so legend NEVER covers survival curves!
+    if (topLegendMode) {
+      const colStep = pw / 3;
+      res.curves.forEach((c, idx) => {
+        const col = colors[idx % colors.length];
+        const dash = isBw && BW_DASHES[idx % BW_DASHES.length] ? ` stroke-dasharray="${BW_DASHES[idx % BW_DASHES.length]}"` : "";
+        const row = Math.floor(idx / 3), colIdx = idx % 3;
+        const lx = padL + colIdx * colStep;
+        const ly = 62 + row * 20;
+        const medStr = Number.isFinite(c.median) ? fmtNum(c.median, 1, decSep) : (ct.nrShort || "NR");
+        g += `<line x1="${lx.toFixed(1)}" y1="${ly}" x2="${(lx + 16).toFixed(1)}" y2="${ly}" stroke="${col}" stroke-width="2.4"${dash}/>`;
+        g += `<text x="${(lx + 21).toFixed(1)}" y="${ly + 3.5}" font-size="10.2" fill="#0F172A"><tspan font-weight="700">${escXml(trunc(c.name, 13))}</tspan> (${escXml(ct.kmMed || "med")}=${medStr})</text>`;
+      });
+    }
 
     // Y grid + ticks (0.0 to 1.0)
     for (let k = 0; k <= 5; k++) {
@@ -389,25 +502,26 @@
       g += `<line x1="${padL - 5}" y1="${yy.toFixed(1)}" x2="${padL}" y2="${yy.toFixed(1)}" stroke="#0F172A" stroke-width="1.2"/>`;
       g += `<text x="${padL - 9}" y="${(yy + 3.8).toFixed(1)}" text-anchor="end" font-size="11" fill="#334155">${fmtNum(sv, 1, decSep)}</text>`;
     }
-    // 0.5 median dashed guide
     g += `<line x1="${padL}" y1="${yScale(0.5).toFixed(1)}" x2="${padL + pw}" y2="${yScale(0.5).toFixed(1)}" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4,4"/>`;
 
-    // Axes
+    // Axes + Y-label anchored cleanly near Y-axis
     g += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="#0F172A" stroke-width="1.4"/>`;
     g += `<line x1="${padL}" y1="${padT + plotH}" x2="${padL + pw}" y2="${padT + plotH}" stroke="#0F172A" stroke-width="1.4"/>`;
-    g += `<text x="20" y="${(padT + plotH / 2).toFixed(1)}" transform="rotate(-90 20 ${(padT + plotH / 2).toFixed(1)})" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">${escXml(opts.yLabel || ct.kmY || "Survival Probability")}</text>`;
+    const yAxX = Math.max(17, padL - 46);
+    g += `<text x="${yAxX}" y="${(padT + plotH / 2).toFixed(1)}" transform="rotate(-90 ${yAxX} ${(padT + plotH / 2).toFixed(1)})" text-anchor="middle" font-size="11.8" font-weight="600" fill="#0F172A">${escXml(trunc(opts.yLabel || ct.kmY || "Survival Probability", 34))}</text>`;
 
     // X ticks using EXACT same xScale used for Number-at-Risk table below!
     for (const tv of res.ticks) {
       const xx = xScale(tv);
       g += `<line x1="${xx.toFixed(1)}" y1="${padT + plotH}" x2="${xx.toFixed(1)}" y2="${padT + plotH + 5}" stroke="#0F172A" stroke-width="1.2"/>`;
-      g += `<text x="${xx.toFixed(1)}" y="${padT + plotH + 19}" text-anchor="middle" font-size="11" fill="#334155">${escXml(String(tv))}</text>`;
+      g += `<text x="${xx.toFixed(1)}" y="${padT + plotH + 19}" text-anchor="middle" font-size="10.8" fill="#334155">${escXml(smartTickFmt(tv, res.maxTime, decSep))}</text>`;
     }
-    g += `<text x="${(padL + pw / 2).toFixed(1)}" y="${padT + plotH + 36}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0F172A">${escXml(opts.xLabel || res.timeCol)}</text>`;
+    g += `<text x="${(padL + pw / 2).toFixed(1)}" y="${padT + plotH + 36}" text-anchor="middle" font-size="11.4" font-weight="600" fill="#0F172A">${escXml(trunc(opts.xLabel || res.timeCol, 42))}</text>`;
 
     // Curves + 95% CI step ribbons + censoring ticks (+)
     res.curves.forEach((c, idx) => {
       const col = colors[idx % colors.length];
+      const dash = isBw && BW_DASHES[idx % BW_DASHES.length] ? ` stroke-dasharray="${BW_DASHES[idx % BW_DASHES.length]}"` : "";
       if (showCI && c.steps.length > 1) {
         let up = "", dn = [];
         for (let i = 0; i < c.steps.length; i++) {
@@ -422,7 +536,6 @@
         const poly = up + "L" + dn.reverse().join(" L") + " Z";
         g += `<path d="${poly}" fill="${col}" fill-opacity="0.14" stroke="none"/>`;
       }
-      // Step curve path
       let dPath = "";
       for (let i = 0; i < c.steps.length; i++) {
         const st = c.steps[i];
@@ -433,125 +546,152 @@
       const lastCens = c.censors.length ? c.censors[c.censors.length - 1].t : 0;
       const lastT = Math.max(c.steps[c.steps.length - 1].t, lastCens);
       if (lastT > c.steps[c.steps.length - 1].t) dPath += ` H${xScale(lastT).toFixed(1)}`;
-      g += `<path d="${dPath}" fill="none" stroke="${col}" stroke-width="2.3"/>`;
+      g += `<path d="${dPath}" fill="none" stroke="${col}" stroke-width="2.3"${dash}/>`;
 
       if (showCensors) {
         for (const cen of c.censors) {
           const cx = xScale(cen.t), cy = yScale(cen.s);
-          g += `<line x1="${cx.toFixed(1)}" y1="${(cy - 3.8).toFixed(1)}" x2="${cx.toFixed(1)}" y2="${(cy + 3.8).toFixed(1)}" stroke="${col}" stroke-width="1.3"><title>${escXml(c.name)} ${escXml(ct.kmCensoredAt || "censored at t=")} ${cen.t}</title></line>`;
+          g += `<line x1="${cx.toFixed(1)}" y1="${(cy - 3.8).toFixed(1)}" x2="${cx.toFixed(1)}" y2="${(cy + 3.8).toFixed(1)}" stroke="${col}" stroke-width="1.3"><title>${escXml(c.name)} ${escXml(ct.kmCensoredAt || "censored at t=")} ${fmtNum(cen.t, 1, decSep)}</title></line>`;
         }
       }
     });
 
-    // Legend top-right
-    const legW = 215, legH = 14 + nGrp * 19;
-    const lx = padL + pw - legW - 8, ly = padT + 8;
-    g += `<rect x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" width="${legW}" height="${legH}" rx="6" fill="#FFFFFF" fill-opacity="0.92" stroke="#CBD5E1" stroke-width="0.9"/>`;
-    res.curves.forEach((c, idx) => {
-      const col = colors[idx % colors.length];
-      const ry = ly + 17 + idx * 19;
-      g += `<line x1="${(lx + 10).toFixed(1)}" y1="${(ry - 4).toFixed(1)}" x2="${(lx + 26).toFixed(1)}" y2="${(ry - 4).toFixed(1)}" stroke="${col}" stroke-width="2.5"/>`;
-      const medStr = Number.isFinite(c.median) ? fmtNum(c.median, 1, decSep) : (ct.nrShort || "NR");
-      g += `<text x="${(lx + 32).toFixed(1)}" y="${ry.toFixed(1)}" font-size="10.8" fill="#0F172A"><tspan font-weight="700">${escXml(c.name.slice(0, 14))}</tspan> (${escXml(ct.kmMed || "med")}=${medStr})</text>`;
-    });
+    // Compact in-plot top-right legend only when <= 3 groups
+    if (!topLegendMode) {
+      const legW = Math.min(250, Math.max(195, maxNameLen * 7.2 + 115));
+      const legH = 14 + nGrp * 19;
+      const lx = padL + pw - legW - 8, ly = padT + 8;
+      g += `<rect x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" width="${legW.toFixed(1)}" height="${legH}" rx="6" fill="#FFFFFF" fill-opacity="0.93" stroke="#CBD5E1" stroke-width="0.9"/>`;
+      res.curves.forEach((c, idx) => {
+        const col = colors[idx % colors.length];
+        const dash = isBw && BW_DASHES[idx % BW_DASHES.length] ? ` stroke-dasharray="${BW_DASHES[idx % BW_DASHES.length]}"` : "";
+        const ry = ly + 17 + idx * 19;
+        g += `<line x1="${(lx + 10).toFixed(1)}" y1="${(ry - 4).toFixed(1)}" x2="${(lx + 26).toFixed(1)}" y2="${(ry - 4).toFixed(1)}" stroke="${col}" stroke-width="2.5"${dash}/>`;
+        const medStr = Number.isFinite(c.median) ? fmtNum(c.median, 1, decSep) : (ct.nrShort || "NR");
+        g += `<text x="${(lx + 32).toFixed(1)}" y="${ry.toFixed(1)}" font-size="10.6" fill="#0F172A"><tspan font-weight="700">${escXml(trunc(c.name, 14))}</tspan> (${escXml(ct.kmMed || "med")}=${medStr})</text>`;
+      });
+    }
 
     // UNIFIED NUMBER-AT-RISK TABLE (aligned pixel-perfect to xScale(tick)!)
     g += `<line x1="${padL}" y1="${tableTop}" x2="${padL + pw}" y2="${tableTop}" stroke="#CBD5E1" stroke-width="1"/>`;
-    g += `<text x="${padL - 8}" y="${tableTop + 16}" text-anchor="end" font-size="11" font-weight="700" fill="#0F172A">${escXml(opts.atRiskLabel || "Number at risk")}</text>`;
+    g += `<text x="${padL - 8}" y="${tableTop + 16}" text-anchor="end" font-size="10.8" font-weight="700" fill="#0F172A">${escXml(atRiskLbl)}</text>`;
     res.atRiskMatrix.forEach((row, rIdx) => {
       const col = colors[rIdx % colors.length];
       const ry = tableTop + 34 + rIdx * rowH;
-      g += `<text x="${padL - 8}" y="${ry}" text-anchor="end" font-size="10.8" font-weight="600" fill="${col}">${escXml(row.name.slice(0, 18))}</text>`;
+      g += `<text x="${padL - 8}" y="${ry}" text-anchor="end" font-size="10.6" font-weight="600" fill="${col}">${escXml(trunc(row.name, 18))}</text>`;
       row.counts.forEach((cnt, tIdx) => {
         const xx = xScale(res.ticks[tIdx]);
-        g += `<text x="${xx.toFixed(1)}" y="${ry}" text-anchor="middle" font-size="10.8" fill="#334155">${cnt}</text>`;
+        g += `<text x="${xx.toFixed(1)}" y="${ry}" text-anchor="middle" font-size="10.6" fill="#334155">${cnt}</text>`;
       });
     });
 
-    return buildSvgShell(w, h, g, Object.assign({ minFontPx: 10.8 }, opts));
+    return buildSvgShell(w, h, g, Object.assign({ minFontPx: 10.2 }, opts));
   }
 
   // =========================================================================
-  // 4. BLAND-ALTMAN AGREEMENT SVG
+  // 4. BLAND-ALTMAN AGREEMENT SVG (ADAPTIVE TICKS, CLIPPED TREND, DE-COLLIDED LABELS)
   // =========================================================================
   function renderBlandAltmanSvg(res, opts) {
     opts = opts || {};
     const ct = opts.chartText || {};
     const colors = PALETTES[opts.palette || "okabe"] || PALETTES.okabe;
     const decSep = opts.decSep || ".";
-    const w = 700, h = 450;
-    const padL = 74, padR = 96, padT = 62, padB = 62;
-    const pw = w - padL - padR, ph = h - padT - padB;
+    const w = 740, h = 460;
     if (!res.pairs || res.pairs.length < 3) return buildSvgShell(w, h, `<text x="${w/2}" y="${h/2}" text-anchor="middle" fill="#64748B">n &lt; 3</text>`, opts);
 
     const avgs = res.pairs.map(p => p.avg), diffs = res.pairs.map(p => p.diff);
     const xTicks = niceTicks(Math.min(...avgs), Math.max(...avgs), 5);
-    const yAll = diffs.concat([res.loaLoCI[0], res.loaHiCI[1], 0]);
+    const yAll = diffs.concat([res.loaLoCI[0], res.loaHiCI[1], 0]).filter(Number.isFinite);
     const yTicks = niceTicks(Math.min(...yAll), Math.max(...yAll), 5);
-    const xS = (v) => padL + ((v - xTicks[0]) / Math.max(1e-9, xTicks[xTicks.length - 1] - xTicks[0])) * pw;
-    const yS = (v) => padT + ph - ((v - yTicks[0]) / Math.max(1e-9, yTicks[yTicks.length - 1] - yTicks[0])) * ph;
+    const xSpan = Math.max(1e-9, xTicks[xTicks.length - 1] - xTicks[0]);
+    const ySpan = Math.max(1e-9, yTicks[yTicks.length - 1] - yTicks[0]);
+    const yTickLbls = yTicks.map(tv => smartTickFmt(tv, ySpan, decSep));
+    const xTickLbls = xTicks.map(tv => smartTickFmt(tv, xSpan, decSep));
 
-    let g = "";
-    const title = opts.title || `Bland-Altman · ${res.colA} vs ${res.colB}`;
-    const sub = `${ct.baBiasShort || "Bias"} = ${fmtNum(res.bias, 2, decSep)} · ${ct.baLoaShort || "LoA"} = [${fmtNum(res.loaLo, 2, decSep)}, ${fmtNum(res.loaHi, 2, decSep)}] · Lin CCC = ${fmtNum(res.ccc, 3, decSep)} (n = ${res.n})`;
-    g += `<text x="${padL}" y="26" font-size="15" font-weight="700" fill="#0F172A">${escXml(title)}</text>`;
-    g += `<text x="${padL}" y="44" font-size="11.2" fill="#475569">${escXml(sub)}</text>`;
+    const maxYTickW = Math.max(24, ...yTickLbls.map(s => s.length * 6.8));
+    const padL = Math.max(70, Math.min(116, Math.ceil(maxYTickW + 34)));
+    const padR = 142, padT = 62, padB = 62;
+    const pw = w - padL - padR, ph = h - padT - padB;
+    const xS = (v) => padL + ((v - xTicks[0]) / xSpan) * pw;
+    const yS = (v) => padT + ph - ((v - yTicks[0]) / ySpan) * ph;
 
-    for (const tv of yTicks) {
+    let g = `<defs><clipPath id="bvc-ba-clip"><rect x="${padL}" y="${padT}" width="${pw}" height="${ph}"/></clipPath></defs>`;
+    const titleRaw = opts.title || `Bland-Altman · ${res.colA} vs ${res.colB}`;
+    const sub = `${ct.baBiasShort || "Bias"} = ${smartTickFmt(res.bias, ySpan, decSep)} · ${ct.baLoaShort || "LoA"} = [${smartTickFmt(res.loaLo, ySpan, decSep)}, ${smartTickFmt(res.loaHi, ySpan, decSep)}] · Lin CCC = ${fmtNum(res.ccc, 3, decSep)} (n = ${res.n})`;
+    g += `<text x="${padL}" y="25" font-size="14.6" font-weight="700" fill="#0F172A">${escXml(trunc(titleRaw, 58))}</text>`;
+    g += `<text x="${padL}" y="43" font-size="11.0" fill="#475569">${escXml(trunc(sub, 86))}</text>`;
+
+    yTicks.forEach((tv, i) => {
       const yy = yS(tv);
       g += `<line x1="${padL}" y1="${yy.toFixed(1)}" x2="${padL + pw}" y2="${yy.toFixed(1)}" stroke="#F1F5F9" stroke-width="0.9"/>`;
-      g += `<text x="${padL - 9}" y="${(yy + 3.8).toFixed(1)}" text-anchor="end" font-size="11" fill="#334155">${fmtNum(tv, 1, decSep)}</text>`;
-    }
-    for (const tv of xTicks) {
+      g += `<text x="${padL - 9}" y="${(yy + 3.8).toFixed(1)}" text-anchor="end" font-size="10.8" fill="#334155">${escXml(yTickLbls[i])}</text>`;
+    });
+    xTicks.forEach((tv, i) => {
       const xx = xS(tv);
       g += `<line x1="${xx.toFixed(1)}" y1="${padT + ph}" x2="${xx.toFixed(1)}" y2="${padT + ph + 5}" stroke="#0F172A" stroke-width="1.2"/>`;
-      g += `<text x="${xx.toFixed(1)}" y="${padT + ph + 19}" text-anchor="middle" font-size="11" fill="#334155">${fmtNum(tv, 1, decSep)}</text>`;
-    }
+      g += `<text x="${xx.toFixed(1)}" y="${padT + ph + 19}" text-anchor="middle" font-size="10.8" fill="#334155">${escXml(xTickLbls[i])}</text>`;
+    });
     g += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + ph}" stroke="#0F172A" stroke-width="1.3"/>`;
     g += `<line x1="${padL}" y1="${padT + ph}" x2="${padL + pw}" y2="${padT + ph}" stroke="#0F172A" stroke-width="1.3"/>`;
 
-    // Zero reference line
+    // Clipped interior layer: zero line, CI bands, bias/LoA lines, trend line, and points
+    let innerPlot = "";
     if (yTicks[0] <= 0 && yTicks[yTicks.length - 1] >= 0) {
-      g += `<line x1="${padL}" y1="${yS(0).toFixed(1)}" x2="${padL + pw}" y2="${yS(0).toFixed(1)}" stroke="#94A3B8" stroke-width="1" stroke-dasharray="2,3"/>`;
+      innerPlot += `<line x1="${padL}" y1="${yS(0).toFixed(1)}" x2="${padL + pw}" y2="${yS(0).toFixed(1)}" stroke="#94A3B8" stroke-width="1" stroke-dasharray="2,3"/>`;
     }
-
-    // 95% CI shaded bands for Bias and LoA
     const drawBand = (ci, color) => {
+      if (!ci || !Number.isFinite(ci[0]) || !Number.isFinite(ci[1])) return;
       const y1 = yS(ci[1]), y2 = yS(ci[0]);
-      g += `<rect x="${padL}" y="${Math.min(y1, y2).toFixed(1)}" width="${pw}" height="${Math.abs(y2 - y1).toFixed(1)}" fill="${color}" fill-opacity="0.11"/>`;
+      innerPlot += `<rect x="${padL}" y="${Math.min(y1, y2).toFixed(1)}" width="${pw}" height="${Math.abs(y2 - y1).toFixed(1)}" fill="${color}" fill-opacity="0.11"/>`;
     };
     drawBand(res.biasCI, colors[0]);
     drawBand(res.loaHiCI, colors[1]);
     drawBand(res.loaLoCI, colors[1]);
 
-    // Bias & LoA horizontal lines + right-margin annotations
     const yBias = yS(res.bias), yHi = yS(res.loaHi), yLo = yS(res.loaLo);
-    g += `<line x1="${padL}" y1="${yBias.toFixed(1)}" x2="${padL + pw}" y2="${yBias.toFixed(1)}" stroke="${colors[0]}" stroke-width="2"/>`;
-    g += `<line x1="${padL}" y1="${yHi.toFixed(1)}" x2="${padL + pw}" y2="${yHi.toFixed(1)}" stroke="${colors[1]}" stroke-width="1.8" stroke-dasharray="6,4"/>`;
-    g += `<line x1="${padL}" y1="${yLo.toFixed(1)}" x2="${padL + pw}" y2="${yLo.toFixed(1)}" stroke="${colors[1]}" stroke-width="1.8" stroke-dasharray="6,4"/>`;
+    innerPlot += `<line x1="${padL}" y1="${yBias.toFixed(1)}" x2="${padL + pw}" y2="${yBias.toFixed(1)}" stroke="${colors[0]}" stroke-width="2"/>`;
+    innerPlot += `<line x1="${padL}" y1="${yHi.toFixed(1)}" x2="${padL + pw}" y2="${yHi.toFixed(1)}" stroke="${colors[1]}" stroke-width="1.8" stroke-dasharray="6,4"/>`;
+    innerPlot += `<line x1="${padL}" y1="${yLo.toFixed(1)}" x2="${padL + pw}" y2="${yLo.toFixed(1)}" stroke="${colors[1]}" stroke-width="1.8" stroke-dasharray="6,4"/>`;
 
-    g += `<text x="${padL + pw + 6}" y="${(yHi + 3.5).toFixed(1)}" font-size="10.2" font-weight="600" fill="${colors[1]}">+${fmtNum(1.96, 2, decSep)} ${escXml(ct.baSdShort || "SD")}: ${fmtNum(res.loaHi, 1, decSep)}</text>`;
-    g += `<text x="${padL + pw + 6}" y="${(yBias + 3.5).toFixed(1)}" font-size="10.2" font-weight="700" fill="${colors[0]}">${escXml(ct.baBiasShort || "Bias")}: ${fmtNum(res.bias, 2, decSep)}</text>`;
-    g += `<text x="${padL + pw + 6}" y="${(yLo + 3.5).toFixed(1)}" font-size="10.2" font-weight="600" fill="${colors[1]}">−${fmtNum(1.96, 2, decSep)} ${escXml(ct.baSdShort || "SD")}: ${fmtNum(res.loaLo, 1, decSep)}</text>`;
-
-    // Optional proportional bias trend line
-    if (opts.showPropBias) {
+    if (opts.showPropBias && Number.isFinite(res.slope)) {
       const rx1 = xTicks[0], rx2 = xTicks[xTicks.length - 1];
-      g += `<line x1="${xS(rx1).toFixed(1)}" y1="${yS(res.intercept + res.slope * rx1).toFixed(1)}" x2="${xS(rx2).toFixed(1)}" y2="${yS(res.intercept + res.slope * rx2).toFixed(1)}" stroke="#0F766E" stroke-width="1.5" stroke-dasharray="3,3"/>`;
+      innerPlot += `<line x1="${xS(rx1).toFixed(1)}" y1="${yS(res.intercept + res.slope * rx1).toFixed(1)}" x2="${xS(rx2).toFixed(1)}" y2="${yS(res.intercept + res.slope * rx2).toFixed(1)}" stroke="#0F766E" stroke-width="1.6" stroke-dasharray="3,3"/>`;
     }
 
-    // Scatter points
+    const tipMean = ct.meanWord || "Mean";
+    const tipDiff = ct.baDiffShort || "Δ";
     for (const pt of res.pairs) {
       const out = pt.diff < res.loaLo || pt.diff > res.loaHi;
-      g += `<circle cx="${xS(pt.avg).toFixed(1)}" cy="${yS(pt.diff).toFixed(1)}" r="4.2" fill="${out ? colors[1] : colors[0]}" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="0.9"><title>Mean=${fmtNum(pt.avg, 2, decSep)}, Diff=${fmtNum(pt.diff, 2, decSep)} (A=${pt.a}, B=${pt.b})</title></circle>`;
+      innerPlot += `<circle cx="${xS(pt.avg).toFixed(1)}" cy="${yS(pt.diff).toFixed(1)}" r="4.1" fill="${out ? colors[1] : colors[0]}" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="0.9"><title>${escXml(tipMean)}=${smartTickFmt(pt.avg, xSpan, decSep)}, ${escXml(tipDiff)}=${smartTickFmt(pt.diff, ySpan, decSep)} (A=${fmtNum(pt.a, 2, decSep)}, B=${fmtNum(pt.b, 2, decSep)})</title></circle>`;
     }
+    g += `<g clip-path="url(#bvc-ba-clip)">${innerPlot}</g>`;
 
-    const xDef = ct.baX ? ct.baX.replace("{a}", res.colA).replace("{b}", res.colB) : `Mean of ${res.colA} & ${res.colB}`;
-    g += `<text x="${(padL + pw / 2).toFixed(1)}" y="${padT + ph + 42}" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">${escXml(opts.xLabel || xDef)}</text>`;
-    const yLab = res.mode === "percent" ? (ct.baYPct ? ct.baYPct.replace("{a}", res.colA).replace("{b}", res.colB) : `Difference % (${res.colA} − ${res.colB}) / Mean`) : (res.mode === "log_ratio" ? `log10(${res.colA} / ${res.colB})` : (ct.baYDiff ? ct.baYDiff.replace("{a}", res.colA).replace("{b}", res.colB) : `Difference (${res.colA} − ${res.colB})`));
-    g += `<text x="20" y="${(padT + ph / 2).toFixed(1)}" transform="rotate(-90 20 ${(padT + ph / 2).toFixed(1)})" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">${escXml(opts.yLabel || yLab)}</text>`;
+    // Right-margin annotations with strict >= 15px vertical de-collision so sdD=0 never overlaps!
+    const ann = [
+      { y: Math.max(padT + 8, Math.min(padT + ph - 8, yHi)),  txt: `+${fmtNum(1.96, 2, decSep)} ${ct.baSdShort || "SD"}: ${smartTickFmt(res.loaHi, ySpan, decSep)}`,  col: colors[1], fw: "600" },
+      { y: Math.max(padT + 8, Math.min(padT + ph - 8, yBias)), txt: `${ct.baBiasShort || "Bias"}: ${smartTickFmt(res.bias, ySpan, decSep)}`,                            col: colors[0], fw: "700" },
+      { y: Math.max(padT + 8, Math.min(padT + ph - 8, yLo)),  txt: `−${fmtNum(1.96, 2, decSep)} ${ct.baSdShort || "SD"}: ${smartTickFmt(res.loaLo, ySpan, decSep)}`,  col: colors[1], fw: "600" }
+    ].sort((a, b) => a.y - b.y);
+    for (let i = 1; i < ann.length; i++) {
+      if (ann[i].y - ann[i - 1].y < 15) ann[i].y = ann[i - 1].y + 15;
+    }
+    if (ann[ann.length - 1].y > padT + ph - 4) {
+      const shift = ann[ann.length - 1].y - (padT + ph - 4);
+      ann.forEach(a => { a.y = Math.max(padT + 8, a.y - shift); });
+    }
+    ann.forEach(a => {
+      g += `<text x="${padL + pw + 7}" y="${(a.y + 3.5).toFixed(1)}" font-size="10.0" font-weight="${a.fw}" fill="${a.col}">${escXml(trunc(a.txt, 22))}</text>`;
+    });
 
-    return buildSvgShell(w, h, g, Object.assign({ minFontPx: 10.2 }, opts));
+    const aShort = trunc(res.colA, 20), bShort = trunc(res.colB, 20);
+    const xDef = ct.baX ? ct.baX.replace("{a}", aShort).replace("{b}", bShort) : `Mean of ${aShort} & ${bShort}`;
+    g += `<text x="${(padL + pw / 2).toFixed(1)}" y="${padT + ph + 42}" text-anchor="middle" font-size="11.6" font-weight="600" fill="#0F172A">${escXml(trunc(opts.xLabel || xDef, 52))}</text>`;
+    const yLab = res.mode === "percent"
+      ? (ct.baYPct ? ct.baYPct.replace("{a}", aShort).replace("{b}", bShort) : `Difference % (${aShort} − ${bShort}) / Mean`)
+      : (res.mode === "log_ratio" ? `log10(${aShort} / ${bShort})` : (ct.baYDiff ? ct.baYDiff.replace("{a}", aShort).replace("{b}", bShort) : `Difference (${aShort} − ${bShort})`));
+    g += `<text x="17" y="${(padT + ph / 2).toFixed(1)}" transform="rotate(-90 17 ${(padT + ph / 2).toFixed(1)})" text-anchor="middle" font-size="11.6" font-weight="600" fill="#0F172A">${escXml(trunc(opts.yLabel || yLab, 42))}</text>`;
+
+    return buildSvgShell(w, h, g, Object.assign({ minFontPx: 10.0 }, opts));
   }
 
   // =========================================================================
@@ -564,51 +704,51 @@
     const activeClass = opts.activeClass || null;
     const decSep = opts.decSep || ".";
     const k = res.classes.length;
-    const w = 740, h = 420;
-    const colW = (w - 60) / Math.max(1, k);
+    const w = Math.max(740, k * 144 + 56), h = 420;
+    const colW = (w - 56) / Math.max(1, k);
     let g = "";
-    g += `<text x="28" y="26" font-size="15" font-weight="700" fill="#0F172A">${escXml(opts.title || ct.dendrogramTitle || "Reinert CHD Dendrogram")}</text>`;
-    const subD = ct.reinertSub ? ct.reinertSub.replace("{cls}", res.classifiedCount).replace("{tot}", res.totalSegments).replace("{pct}", fmtNum(res.retentionPct, 1, decSep)).replace("{k}", k) : `${res.classifiedCount} / ${res.totalSegments} UCE (${fmtNum(res.retentionPct, 1, decSep)}%) · ${k} classes`;
-    g += `<text x="28" y="44" font-size="11.2" fill="#475569">${escXml(subD)}</text>`;
+    g += `<text x="28" y="25" font-size="14.8" font-weight="700" fill="#0F172A">${escXml(trunc(opts.title || ct.dendrogramTitle || "Reinert CHD Dendrogram", 68))}</text>`;
+    const subD = ct.reinertSub ? ct.reinertSub.replace("{cls}", res.nClassified != null ? res.nClassified : res.classifiedCount).replace("{tot}", res.nSegments != null ? res.nSegments : res.totalSegments).replace("{pct}", fmtNum(res.retentionPct, 1, decSep)).replace("{k}", k) : `${res.nClassified ?? res.classifiedCount} / ${res.nSegments ?? res.totalSegments} UCE (${fmtNum(res.retentionPct, 1, decSep)}%) · ${k} classes`;
+    g += `<text x="28" y="43" font-size="11.0" fill="#475569">${escXml(trunc(subD, 90))}</text>`;
 
     // Clean hierarchical tree connectors above columns
-    const treeTop = 62, barTop = 124;
-    const centers = res.classes.map((_, i) => 30 + colW * (i + 0.5));
+    const treeTop = 64, barTop = 114;
+    const centers = res.classes.map((_, i) => 28 + colW * (i + 0.5));
     if (k >= 2) {
       g += `<line x1="${centers[0].toFixed(1)}" y1="${treeTop}" x2="${centers[k - 1].toFixed(1)}" y2="${treeTop}" stroke="#334155" stroke-width="1.8"/>`;
       for (let i = 0; i < k; i++) {
-        const midY = treeTop + ((i % 2) * 20 + 24);
         g += `<line x1="${centers[i].toFixed(1)}" y1="${treeTop}" x2="${centers[i].toFixed(1)}" y2="${barTop}" stroke="#334155" stroke-width="1.6"/>`;
-        if (i < k - 1 && i % 2 === 0 && k >= 4) {
-          g += `<line x1="${centers[i].toFixed(1)}" y1="${midY}" x2="${centers[i + 1].toFixed(1)}" y2="${midY}" stroke="#64748B" stroke-width="1.3" stroke-dasharray="3,2"/>`;
-        }
       }
     }
 
     res.classes.forEach((cl, idx) => {
       const col = colors[idx % colors.length];
+      const ink = contrastInk(col);
+      const subInk = ink === "#0F172A" ? "#334155" : "#F1F5F9";
       const cx = centers[idx];
-      const boxW = Math.min(162, colW - 12);
+      const boxW = Math.min(168, colW - 12);
       const isAct = activeClass === cl.id;
       const strokeW = isAct ? 2.6 : 1.2;
-      const shortLbl = cl.label.length > 21 ? (cl.label.slice(0, 20) + "…") : cl.label;
+      const maxHdrChars = Math.max(12, Math.floor((boxW - 14) / 6.8));
+      const maxWordChars = Math.max(9, Math.floor((boxW - 62) / 6.3));
+      const shortLbl = trunc(cl.label, maxHdrChars);
       g += `<g class="bvc-chd-col" data-class-id="${cl.id}" style="cursor:pointer;">`;
-      g += `<rect x="${(cx - boxW / 2).toFixed(1)}" y="${barTop}" width="${boxW.toFixed(1)}" height="44" rx="7" fill="${col}" fill-opacity="${isAct ? "1" : "0.9"}" stroke="#0F172A" stroke-width="${isAct ? 2 : 0}"/>`;
-      g += `<text x="${cx.toFixed(1)}" y="${barTop + 18}" text-anchor="middle" font-size="11.2" font-weight="700" fill="#FFFFFF">${escXml(shortLbl)}</text>`;
-      g += `<text x="${cx.toFixed(1)}" y="${barTop + 34}" text-anchor="middle" font-size="10.2" fill="#F8FAFC">${fmtNum(cl.pct, 1, decSep)}% (n=${cl.count})</text>`;
+      g += `<rect x="${(cx - boxW / 2).toFixed(1)}" y="${barTop}" width="${boxW.toFixed(1)}" height="46" rx="7" fill="${col}" fill-opacity="${isAct ? "1" : "0.92"}" stroke="#0F172A" stroke-width="${isAct ? 2 : 0}"/>`;
+      g += `<text x="${cx.toFixed(1)}" y="${barTop + 19}" text-anchor="middle" font-size="11.0" font-weight="700" fill="${ink}">${escXml(shortLbl)}</text>`;
+      g += `<text x="${cx.toFixed(1)}" y="${barTop + 36}" text-anchor="middle" font-size="10.0" fill="${subInk}">${fmtNum(cl.pct, 1, decSep)}% (n=${cl.count})</text>`;
 
       // Top chi2 characteristic words box
-      const listH = 228;
-      g += `<rect x="${(cx - boxW / 2).toFixed(1)}" y="${barTop + 50}" width="${boxW.toFixed(1)}" height="${listH}" rx="7" fill="${isAct ? "#F8FAFC" : "#FFFFFF"}" stroke="${isAct ? col : "#CBD5E1"}" stroke-width="${strokeW}"/>`;
+      const listH = 232;
+      g += `<rect x="${(cx - boxW / 2).toFixed(1)}" y="${barTop + 52}" width="${boxW.toFixed(1)}" height="${listH}" rx="7" fill="${isAct ? "#F8FAFC" : "#FFFFFF"}" stroke="${isAct ? col : "#CBD5E1"}" stroke-width="${strokeW}"/>`;
       cl.topWords.slice(0, 10).forEach((tw, wIdx) => {
-        const wy = barTop + 69 + wIdx * 20;
-        g += `<text x="${(cx - boxW / 2 + 10).toFixed(1)}" y="${wy}" font-size="10.6" font-weight="${wIdx < 3 ? "700" : "500"}" fill="#0F172A">${escXml(tw.word.slice(0, 15))}</text>`;
-        g += `<text x="${(cx + boxW / 2 - 8).toFixed(1)}" y="${wy}" text-anchor="end" font-size="9.6" fill="#64748B">χ² ${fmtNum(tw.chi2, 1, decSep)}</text>`;
+        const wy = barTop + 72 + wIdx * 20.5;
+        g += `<text x="${(cx - boxW / 2 + 9).toFixed(1)}" y="${wy.toFixed(1)}" font-size="10.5" font-weight="${wIdx < 3 ? "700" : "500"}" fill="#0F172A">${escXml(trunc(tw.word, maxWordChars))}</text>`;
+        g += `<text x="${(cx + boxW / 2 - 8).toFixed(1)}" y="${wy.toFixed(1)}" text-anchor="end" font-size="9.5" fill="#64748B">χ² ${fmtNum(tw.chi2, 1, decSep)}</text>`;
       });
       g += `</g>`;
     });
 
-    return buildSvgShell(w, h, g, Object.assign({ minFontPx: 9.6 }, opts));
+    return buildSvgShell(w, h, g, Object.assign({ minFontPx: 9.5 }, opts));
   }
 
   function renderReinertAfcSvg(res, opts) {
@@ -767,21 +907,21 @@
     const simTitle = ct.simTitle || "Word Co-occurrence Similarity Network (MST)";
     const simSub = (ct.simSub || "{n} key words · links = co-occurrences in same segment").replace("{n}", nodes.length);
     g += `<defs><clipPath id="bvc-sim-clip"><rect x="${frameX + 1}" y="${frameY + 1}" width="${frameW - 2}" height="${frameH - 2}" rx="9"/></clipPath></defs>`;
-    g += `<text x="20" y="24" font-size="14.2" font-weight="700" fill="#0F172A">${escXml(simTitle)}</text>`;
-    g += `<text x="20" y="41" font-size="10.4" fill="#475569">${escXml(simSub)}</text>`;
+    g += `<text x="20" y="23" font-size="14.0" font-weight="700" fill="#0F172A">${escXml(trunc(simTitle, 72))}</text>`;
+    g += `<text x="20" y="41" font-size="10.2" fill="#475569">${escXml(trunc(simSub, 62))}</text>`;
     g += `<rect x="${frameX}" y="${frameY}" width="${frameW}" height="${frameH}" rx="10" fill="#FAFCFF" stroke="#E2E8F0"/>`;
 
-    // Compact cluster color legend cleanly in header row (outside clip frame)
+    // Compact cluster color legend cleanly on subtitle row right (NEVER collides with long ES/FR titles even at k=6!)
     if (res.classes && res.classes.length) {
-      let lx = w - 18;
+      let lx = w - 16;
       for (let i = res.classes.length - 1; i >= 0; i--) {
         const cl = res.classes[i];
         const col = colors[i % colors.length];
         const tag = `C${cl.id}`;
-        lx -= 28;
-        g += `<circle cx="${lx}" cy="23" r="4.2" fill="${col}"/>`;
-        g += `<text x="${lx + 7}" y="26.5" font-size="9.6" font-weight="700" fill="#334155">${tag}</text>`;
-        lx -= 10;
+        lx -= 25;
+        g += `<circle cx="${lx}" cy="38" r="3.9" fill="${col}"/>`;
+        g += `<text x="${lx + 6.5}" y="41.2" font-size="9.4" font-weight="700" fill="#334155">${tag}</text>`;
+        lx -= 8;
       }
     }
 
@@ -833,11 +973,13 @@
       const edgeLen = Math.hypot(x2 - x1, y2 - y1);
       if (e.isMst && edgeLen >= 46 && e.weight >= Math.max(2, Math.ceil(maxW * 0.45)) && !dim) {
         const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
-        const pb = { x1: mx - 10.5, y1: my - 7, x2: mx + 10.5, y2: my + 7 };
+        const wTxt = String(e.weight);
+        const pillW = Math.max(21, wTxt.length * 6.4 + 10);
+        const pb = { x1: mx - pillW / 2 - 1, y1: my - 7.5, x2: mx + pillW / 2 + 1, y2: my + 7.5 };
         if (inBounds(pb) && !overlaps(pb)) {
           boxes.push(pb);
-          layerEdgePills += `<rect x="${(mx - 10).toFixed(1)}" y="${(my - 6.5).toFixed(1)}" width="20" height="13" rx="6.5" fill="#FFFFFF" stroke="${col}" stroke-opacity="0.48" stroke-width="0.9"/>`;
-          layerEdgePills += `<text x="${mx.toFixed(1)}" y="${(my + 3).toFixed(1)}" text-anchor="middle" font-size="8.2" font-weight="700" fill="#334155">${e.weight}</text>`;
+          layerEdgePills += `<rect x="${(mx - pillW / 2).toFixed(1)}" y="${(my - 7).toFixed(1)}" width="${pillW.toFixed(1)}" height="14" rx="7" fill="#FFFFFF" stroke="${col}" stroke-opacity="0.48" stroke-width="0.9"/>`;
+          layerEdgePills += `<text x="${mx.toFixed(1)}" y="${(my + 3.2).toFixed(1)}" text-anchor="middle" font-size="9.0" font-weight="700" fill="#334155">${wTxt}</text>`;
         }
       }
     }
@@ -881,7 +1023,7 @@
     }
 
     g += `<g clip-path="url(#bvc-sim-clip)">${layerHalos}${layerEdges}${layerLeaders}${layerEdgePills}${layerCircles}${layerLabels}</g>`;
-    return buildSvgShell(w, h, g, Object.assign({ minFontPx: 9.3 }, opts));
+    return buildSvgShell(w, h, g, Object.assign({ minFontPx: 9.0 }, opts));
   }
 
   global.BivecStudioCharts = {
