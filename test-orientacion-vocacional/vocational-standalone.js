@@ -2435,7 +2435,7 @@
       if (typeof window.ExcelJS !== "undefined") return Promise.resolve();
       return new Promise(function (resolve, reject) {
         var s = document.createElement("script");
-        s.src = "https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js";
+        s.src = "https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"; s.integrity = "sha384-Pqp51FUN2/qzfxZxBCtF0stpc9ONI6MYZpVqmo8m20SoaQCzf+arZvACkLkirlPz"; s.crossOrigin = "anonymous";
         s.onload = resolve; s.onerror = reject;
         document.head.appendChild(s);
       });

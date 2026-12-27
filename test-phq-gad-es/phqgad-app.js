@@ -2014,7 +2014,8 @@ function loadScript(src) {
       delete _loadedScripts[src];
       rej(new Error("Tiempo de espera agotado al cargar módulo externo (15 s). Reintenta."));
     }, 15000);
-    s.src = src; s.async = true;
+    const _sri = {"https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js":"sha384-Pqp51FUN2/qzfxZxBCtF0stpc9ONI6MYZpVqmo8m20SoaQCzf+arZvACkLkirlPz","https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js":"sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk","https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js":"sha384-Xl/CUCfJbzsngMp0CFxkmF0VW/8C160IsGujqeQlIhaGxKz2+JsIGORFqtCPeldF","https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js":"sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG","https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js":"sha384-/cXAMbzovUIKbBERjPmR3SnPTh8siWr5lsvFYj1Uq4XP0yaJUZJmsh0YXyGv5P0y","https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js":"sha384-lQXOAyZwHXE55JFyrOMB7nY2Wv+m5ZWNtJcHrd1rceRQXAYNLak8ukN5TjBTcIwz","https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js":"sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e"};
+    s.src = src; if (_sri[src]) { s.integrity = _sri[src]; s.crossOrigin = "anonymous"; } s.async = true;
     s.onload = () => { if (settled) return; settled = true; clearTimeout(timer); res(); };
     s.onerror = () => { if (settled) return; settled = true; clearTimeout(timer); try { s.remove(); } catch(e){} delete _loadedScripts[src]; rej(new Error("No se pudo cargar " + src)); };
     document.head.appendChild(s);
@@ -3853,7 +3854,7 @@ function openPanelLocalRoster() {
   if (!window.BivecLocalRoster) { showToast("Cargando lista de nombres...", true); return; }
   const st = STATE.panelData?.study || {};
   const modeParam = `&mode=${encodeURIComponent(instrumentIdToMode(st.instrument_id || "phq-gad-es-1.0"))}`;
-  loadScript("https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js").catch(() => {}).finally(() => {
+  loadScript("/shared/vendor/xlsx-0.20.3.full.min.js?v=20261227v263").catch(() => {}).finally(() => {
     const fn = window.BivecLocalRoster.count() > 0 ? window.BivecLocalRoster.openLoadModal : window.BivecLocalRoster.openPrepModal;
     fn({
       studyCode: STATE.panelCode,

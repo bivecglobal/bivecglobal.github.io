@@ -293,7 +293,11 @@
     var cc = String(countryCode || "").toUpperCase();
     if (cc === "PE") return "riesgo-psicosocial-peru";
     if (cc === "CO") return "riesgo-psicosocial-colombia";
-    return "nom-035";
+    if (cc === "CL") return "riesgo-psicosocial-chile";
+    if (cc === "ES") return "riesgo-psicosocial-espana";
+    if (cc === "EC") return "riesgo-psicosocial-ecuador";
+    if (cc === "MX") return "nom-035";
+    return "prl-other";
   }
 
   function buildAndDownloadZip(spec) {

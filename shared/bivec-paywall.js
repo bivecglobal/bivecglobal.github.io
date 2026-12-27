@@ -1076,9 +1076,6 @@
     try {
       sessionStorage.removeItem("bivec:me_cache_v1");
       sessionStorage.removeItem("bivec:pending_checkout");
-      if (_ctx.trigger && /_b2b$/.test(_ctx.trigger)) {
-        localStorage.setItem("bivec:prl_unlocked:" + _ctx.trigger, JSON.stringify({ ts: Date.now(), plan: _ctx.activePlan }));
-      }
       localStorage.setItem("bivec:billing_sync", JSON.stringify({
         ts: Date.now(),
         studyCode: _ctx.studyCode || null,
@@ -1246,7 +1243,7 @@
     if (!global.jspdf || !global.jspdf.jsPDF) {
       await new Promise((res, rej) => {
         const s = document.createElement("script");
-        s.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
+        s.src = "https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"; s.integrity = "sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk"; s.crossOrigin = "anonymous";
         s.onload = res; s.onerror = rej;
         document.head.appendChild(s);
       });
@@ -1345,10 +1342,6 @@
 
   async function checkLocalSuiteAccess(suiteTrigger) {
     const token = getSessionToken();
-    try {
-      const localUnlock = localStorage.getItem("bivec:prl_unlocked:" + suiteTrigger);
-      if (localUnlock && token) return { unlocked: true, source: "local_receipt" };
-    } catch (e) {}
     if (!token) return { unlocked: false, isPro: false, credits: 0 };
     try {
       const r = await fetch(`${API_BASE}/api/me`, {

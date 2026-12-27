@@ -634,7 +634,7 @@
     if (_qrLoader) return _qrLoader;
     _qrLoader = new Promise(resolve => {
       const s = document.createElement("script");
-      s.src = "https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js";
+      s.src = "https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"; s.integrity = "sha384-lQXOAyZwHXE55JFyrOMB7nY2Wv+m5ZWNtJcHrd1rceRQXAYNLak8ukN5TjBTcIwz"; s.crossOrigin = "anonymous";
       s.onload = () => resolve(typeof global.qrcode === "function" ? global.qrcode : null);
       s.onerror = () => { _qrLoader = null; try { s.remove(); } catch (e) {} resolve(null); };
       document.head.appendChild(s);
@@ -761,7 +761,7 @@
       try {
         await new Promise((resolve, reject) => {
           const s = document.createElement("script");
-          s.src = "https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js";
+          s.src = "https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"; s.integrity = "sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk"; s.crossOrigin = "anonymous";
           s.onload = resolve;
           s.onerror = reject;
           document.head.appendChild(s);

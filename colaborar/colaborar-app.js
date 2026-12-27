@@ -365,7 +365,7 @@ function loadXlsxLib() {
   if (typeof XLSX !== "undefined") return Promise.resolve();
   return new Promise((res, rej) => {
     const s = document.createElement("script");
-    s.src = "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js";
+    s.src = "/shared/vendor/xlsx-0.20.3.full.min.js?v=20261227v263";
     s.onload = () => res();
     s.onerror = () => rej(new Error("No se pudo cargar el lector de Excel/CSV. Revisa tu conexión."));
     document.head.appendChild(s);
@@ -1270,7 +1270,7 @@ function downloadAuditPdfCert(btn) {
   };
   if (window.jspdf && window.jspdf.jsPDF) { run(); return; }
   const s = document.createElement("script");
-  s.src = "https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js";
+  s.src = "https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"; s.integrity = "sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk"; s.crossOrigin = "anonymous";
   s.onload = run;
   s.onerror = () => { btn.disabled = false; btn.textContent = orig; alert("No se pudo cargar el generador PDF."); };
   document.head.appendChild(s);
@@ -1800,7 +1800,7 @@ async function openConstanciaPreview(rec, isSample) {
     try {
       await new Promise((res, rej) => {
         const s = document.createElement("script");
-        s.src = "https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js";
+        s.src = "https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"; s.integrity = "sha384-lQXOAyZwHXE55JFyrOMB7nY2Wv+m5ZWNtJcHrd1rceRQXAYNLak8ukN5TjBTcIwz"; s.crossOrigin = "anonymous";
         s.onload = res; s.onerror = rej; document.head.appendChild(s);
       });
     } catch (e) {}
@@ -1985,7 +1985,7 @@ async function openConstanciaPreview(rec, isSample) {
       let Ctor = getCtor();
       if (!Ctor) {
         try {
-          await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+          await new Promise((res, rej) => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"; s.integrity = "sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk"; s.crossOrigin = "anonymous"; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
           Ctor = getCtor();
         } catch (e) {}
       }

@@ -309,7 +309,7 @@
     if (_jsPdfPromise) return _jsPdfPromise;
     _jsPdfPromise = new Promise(function (resolve, reject) {
       var s = document.createElement("script");
-      s.src = "https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js";
+      s.src = "https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"; s.integrity = "sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk"; s.crossOrigin = "anonymous";
       s.async = true;
       s.onload = function () {
         if (global.jspdf && global.jspdf.jsPDF) resolve(global.jspdf.jsPDF);

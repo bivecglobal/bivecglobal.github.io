@@ -25,3 +25,26 @@ https://www.somosbivec.com/* https://somosbivec.com/:splat 301
 # Redirecciones limpias de rutas heredadas de consultoría hacia BIVEC Open Lab
 /acerca-de /nosotros/ 301
 /acerca-de/* /nosotros/ 301
+
+# Consolidar directorios hub sin index.html propio (evitar HTTP 404 en navegación por ruta)
+/pt /pt/studio/ 301
+/pt/ /pt/studio/ 301
+/fr /fr/studio/ 301
+/fr/ /fr/studio/ 301
+/de /de/studio/ 301
+/de/ /de/studio/ 301
+/guias /herramientas/ 301
+/guias/ /herramientas/ 301
+/pt/guias /pt/studio/ 301
+/pt/guias/ /pt/studio/ 301
+/fr/guides /fr/studio/ 301
+/fr/guides/ /fr/studio/ 301
+/en/tools /en/studio/ 301
+/en/tools/ /en/studio/ 301
+/pt/ferramentas /pt/studio/ 301
+/pt/ferramentas/ /pt/studio/ 301
+/fr/outils /fr/studio/ 301
+/fr/outils/ /fr/studio/ 301
+/de/tools /de/studio/ 301
+/de/tools/ /de/studio/ 301
+
