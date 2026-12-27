@@ -145,17 +145,17 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}body{margin:0;background:#FFFFFF;color:#0F172A;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v291" />
-  <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v291" />
-  <script src="/shared/bivec-chrome.js?v=20261227v291" defer></script>
-  <link rel="stylesheet" href="/shared/studio/bivec-studio-ml.css?v=20261227v291" />
-  <script src="/shared/bivec-docx-apa7.js?v=20261227v291" defer></script>
-  <script src="/shared/bivec-paywall.js?v=20261227v291" defer></script>
-  <script src="/shared/studio/bivec-studio-io.js?v=20261227v291" defer></script>
-  <script src="/shared/studio/bivec-studio-export.js?v=20261227v291" defer></script>
-  <script src="/shared/studio/bivec-studio-ml.js?v=20261227v291" defer></script>
-  <script src="/shared/studio/bivec-studio-ml-charts.js?v=20261227v291" defer></script>
-  <script src="/shared/studio/bivec-studio-ml-ui.js?v=20261227v291" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v292" />
+  <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v292" />
+  <script src="/shared/bivec-chrome.js?v=20261227v292" defer></script>
+  <link rel="stylesheet" href="/shared/studio/bivec-studio-ml.css?v=20261227v292" />
+  <script src="/shared/bivec-docx-apa7.js?v=20261227v292" defer></script>
+  <script src="/shared/bivec-paywall.js?v=20261227v292" defer></script>
+  <script src="/shared/studio/bivec-studio-io.js?v=20261227v292" defer></script>
+  <script src="/shared/studio/bivec-studio-export.js?v=20261227v292" defer></script>
+  <script src="/shared/studio/bivec-studio-ml.js?v=20261227v292" defer></script>
+  <script src="/shared/studio/bivec-studio-ml-charts.js?v=20261227v292" defer></script>
+  <script src="/shared/studio/bivec-studio-ml-ui.js?v=20261227v292" defer></script>
   <!-- BIVEC:CHROME:END -->
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
@@ -203,7 +203,7 @@
 
 <main id="main-content" class="bvc-st-main">
   <div class="bvc-st-top">
-    <span class="bvc-st-trust">🔒 100 % local · 0 octet envoyé · AutoML + Réseaux Neurones + ONNX (MIT)</span>
+    <span class="bvc-st-trust"><svg class="bvc-inline-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>100 % local · 0 octet envoyé · AutoML + Réseaux Neurones + ONNX (MIT)</span>
     <div class="bvc-st-langs" aria-label="Langue"><a class="bvc-st-lang" href="/herramientas/machine-learning-redes-neuronales/" hreflang="es">ES</a><a class="bvc-st-lang" href="/pt/ferramentas/machine-learning-redes-neurais/" hreflang="pt">PT</a><a class="bvc-st-lang" href="/en/tools/machine-learning-neural-network-builder/" hreflang="en">EN</a><a class="bvc-st-lang active" href="/fr/outils/machine-learning-reseaux-neurones/" hreflang="fr" aria-current="page">FR</a><a class="bvc-st-lang" href="/de/tools/machine-learning-neuronale-netze/" hreflang="de">DE</a></div>
   </div>
 
@@ -218,8 +218,10 @@
     <div class="bvc-st-panel"><p style="margin:0;font-size:.88rem;color:#475569;">Chargement du moteur statistique local (0 octet envoyé)...</p></div>
   </section>
 
-    <section class="st-guide" aria-labelledby="stGuideTitle">
-    <h2 id="stGuideTitle">Guide Méthodologique : AutoML sans Fuite de Données, Réseaux de Neurones et Norme TRIPOD-AI</h2>
+    <details class="st-guide st-guide-fold">
+    <summary class="st-guide-sum"><h2 id="stGuideTitle">Guide Méthodologique : AutoML sans Fuite de Données, Réseaux de Neurones et Norme TRIPOD-AI</h2></summary>
+    <div class="st-guide-body">
+    
     <p>Le module <strong>Machine Learning &amp; Réseaux de Neurones Profonds</strong> de BIVEC Studio permet d&#x27;entraîner, comparer et auditer des modèles prédictifs directement dans votre navigateur, avec <strong>0 octet transmis à un serveur distant</strong>. Vos bases hospitalières, cohortes psychométriques et données d&#x27;enquête restent intégralement en mémoire locale, garantissant une conformité native avec le <strong>RGPD</strong>, la <strong>CNIL</strong> et les comités d&#x27;éthique de la recherche.</p>
     <h3>1. Architecture MIT à 3 Niveaux et Validation Croisée Sans Fuite (Data Leakage)</h3>
     <ul>
@@ -232,7 +234,8 @@
     <h3>3. Checklist TRIPOD-AI, Confidentialité RGPD et Reproductibilité PyTorch / R</h3>
     <p>Pour répondre aux exigences <strong>TRIPOD-AI</strong> (Collins et al., 2024) dans vos thèses et articles revus par les pairs, documentez la taille d&#x27;échantillon effective, le schéma de validation croisée, le prétraitement intra-pli et les performances hors échantillon (<em>out-of-fold</em>). Chaque analyse exporte un script reproductible en <strong>Python (<code>scikit-learn</code> + <code>PyTorch nn.Module</code>)</strong>, <strong>R (<code>tidymodels</code>)</strong>, des graphiques 600 DPI et un modèle portable MIT <code>.bivec-model.json</code>.</p>
     <p>Complétez votre étude avec le <a href="/fr/outils/generateur-tableau-1/">Générateur de Tableau 1 Clinique</a> ou comparez deux scores prédictifs via la <a href="/fr/outils/courbe-roc-delong/">Courbe ROC et Test de DeLong exact</a>.</p>
-  </section>
+  </div>
+  </details>
 
   <section class="st-faq" aria-labelledby="stFaqTitle">
     <h2 id="stFaqTitle">Questions fréquentes</h2>

@@ -131,9 +131,9 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v291" />
-  <script src="/shared/bivec-chrome.js?v=20261227v291" defer></script>
-<script src="/shared/bivec-docx-apa7.js?v=20261227v291" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v292" />
+  <script src="/shared/bivec-chrome.js?v=20261227v292" defer></script>
+<script src="/shared/bivec-docx-apa7.js?v=20261227v292" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--muted-2:#475569;--brand:#142B47;--brand-hover:#0F2138;--brand-soft:#EEF3F9;--ok:#0F766E;--ok-soft:#ECFDF5;--warn:#92400E;--warn-soft:#FFFBEB;--line:#E2E8F0;--line-strong:#CBD5E1;--font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -332,8 +332,10 @@
     </section>
   </div>
 
-  <article class="info-sec">
-    <h2>Regla práctica de decisión para tribunales de tesis (SPSS / Jamovi / R)</h2>
+  <details class="info-sec bvc-info-fold">
+    <summary><h2>Regla práctica de decisión para tribunales de tesis (SPSS / Jamovi / R)</h2></summary>
+    <div class="bvc-info-body">
+    
     <ul>
       <li><strong>Regla del tamaño de muestra:</strong> Cuando <em>n ≤ 50</em> se reporta <strong>Shapiro-Wilk (W)</strong>; cuando <em>n &gt; 50</em> se reporta <strong>Kolmogorov-Smirnov con corrección de Lilliefors (D)</strong> (criterio habitual en SPSS). Esta calculadora muestra el estadístico principal según tu <em>n</em> e incluye ambos en el reporte.</li>
       <li><strong>Si p ≥ 0,05 (Distribución normal):</strong> Conservas la hipótesis nula de normalidad → utiliza pruebas <strong>paramétricas</strong> (<em>r de Pearson</em>, <em>t de Student</em>, <em>ANOVA</em>) y reporta Media (M) y Desviación Estándar (DE).</li>
@@ -347,7 +349,8 @@
       <details style="border:1px solid var(--line);border-radius:10px;padding:.7rem .9rem;background:#fff;"><summary style="cursor:pointer;font-weight:700;font-size:.87rem;color:var(--ink);">¿Los resultados coinciden con IBM SPSS y Jamovi?</summary><p style="margin:.45rem 0 0;font-size:.84rem;color:var(--muted);line-height:1.56;">Sí. Shapiro-Wilk implementa el algoritmo exacto Royston AS R94 (el mismo que usa R y SPSS) y Kolmogorov-Smirnov aplica la corrección de significación de Lilliefors, con exportación directa a tabla Word APA 7.</p></details>
     </div>
     <p style="margin-top:1.3rem;padding-top:0.9rem;border-top:1px solid var(--line);font-size:0.8rem;color:var(--muted);">Autoría metodológica: <a href="/nosotros/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer" style="color:var(--brand);font-weight:600;text-decoration:underline;">ORCID 0009-0001-3526-946X</a> · BIVEC Open Lab)</p>
-  </article>
+  </div>
+  </details>
 
   <section class="bvc-calc-bridge" aria-label="Tests validados y suite gratuita de BIVEC Open Lab">
     <h2>¿Necesitas recolectar tus datos con un test validado y gratis (0 PII)?</h2>

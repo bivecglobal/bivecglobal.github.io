@@ -12,16 +12,16 @@
     es: {
       uploadBtn: "Subir Excel / CSV / SPSS (.sav)",
       demoLabel: "Dataset de prueba",
-      level1Title: "🟢 Nivel 1 · Clínico Simple",
+      level1Title: "Nivel 1 · Clínico Simple",
       level1Sub: "Red [8] · Tanh · Alta interpretabilidad",
-      level2Title: "🟡 Nivel 2 · Profunda Estándar",
+      level2Title: "Nivel 2 · Profunda Estándar",
       level2Sub: "Red [32 → 16] · ReLU + Dropout 15 %",
-      level3Title: "🔴 Nivel 3 · Profunda Avanzada",
+      level3Title: "Nivel 3 · Profunda Avanzada",
       level3Sub: "Red [64 → 32 → 16] · GELU + Dropout 25 %",
-      level4Title: "🟣 Nivel 4 · Autoencoder Anomalías",
+      level4Title: "Nivel 4 · Autoencoder Anomalías",
       level4Sub: "No supervisado · K-Means++ + PCA + P95",
       targetLbl: "Variable objetivo (qué quieres predecir)",
-      unsupervisedOpt: "🔍 Modo No Supervisado (Clústeres K-Means++ + Autoencoder Anomalías)",
+      unsupervisedOpt: "Modo No Supervisado (Clústeres K-Means++ + Autoencoder Anomalías)",
       predLbl: "Variables predictoras (entradas del modelo)",
       searchPh: "Buscar variable...",
       btnMain: "Principales",
@@ -34,13 +34,13 @@
       lrLbl: "Learning Rate",
       epLbl: "Épocas máx.",
       foldsLbl: "Validación (k-Fold)",
-      trainBtn: "⚡ Entrenar AutoML + Red Neuronal (100 % local)",
+      trainBtn: "Entrenar AutoML + Red Neuronal (100 % local)",
       training: "⏳ Entrenando 6 modelos + Red Neuronal Profunda...",
-      tabAuto: "🏆 AutoML y XAI",
-      tabNN: "🧠 Red Neuronal",
-      tabDiag: "🎯 Diagnóstico y Simulador",
-      tabL3: "⚡ Nivel 3: IA Preentrenada",
-      tabCode: "💻 Código MIT y APA 7",
+      tabAuto: "AutoML y XAI",
+      tabNN: "Red Neuronal",
+      tabDiag: "Diagnóstico y Simulador",
+      tabL3: "Nivel 3: IA Preentrenada",
+      tabCode: "Código MIT y APA 7",
       kpiWinner: "Modelo Ganador",
       kpiLift: "Mejora vs. azar/media",
       kpiNN: "Tu Red Neuronal",
@@ -56,7 +56,7 @@
       l3Intro: "Analiza columnas de texto abierto (entrevistas, encuestas, comentarios) con IA 100 % local en tu navegador. Por defecto corre en 0 MB (instantáneo en celular); opcionalmente puedes activar modelos neuronales abiertos de Hugging Face (Apache-2.0 / MIT) vía ONNX/WebGPU sin subir un solo dato a servidores.",
       l3TextCol: "Columna de texto abierto a analizar",
       l3NoText: "Este dataset no tiene columnas de texto abierto. Prueba «Burnout SST Mixto» o «UX NPS Churn», o sube un Excel con preguntas abiertas.",
-      l3RunInstant: "⚡ Analizar texto ahora (0 MB · Instantáneo)",
+      l3RunInstant: "Analizar texto ahora (0 MB · Instantáneo)",
       l3OptInTitle: "Modelos Preentrenados Abiertos (ONNX / WebGPU · Descarga opcional al navegador)",
       l3Card1Title: "Embeddings Semánticos Transformer (MiniLM-L6-v2)",
       l3Card1Desc: "Vectores neuronales de 384 dimensiones (Apache-2.0, ~23 MB cuantizado). Agrupa respuestas por significado real aunque usen palabras distintas.",
@@ -66,8 +66,8 @@
       codeCopy: "Copiar",
       codeCopied: "✓ Copiado",
       dlModelJson: "⬇ Descargar Modelo MIT (.json)",
-      dlZip: "📦 Kit Anti-Revisor 600 DPI (.zip)",
-      dlDocx: "📝 Reporte Word (.docx)",
+      dlZip: "Kit Anti-Revisor 600 DPI (.zip)",
+      dlDocx: "Reporte Word (.docx)",
       dlPng: "⬇ PNG",
       dlSvg: "⬇ SVG",
       zoomHint: "Toca el gráfico para ampliar en pantalla completa",
@@ -78,16 +78,16 @@
     pt: {
       uploadBtn: "Enviar Excel / CSV / SPSS (.sav)",
       demoLabel: "Dataset de exemplo",
-      level1Title: "🟢 Nível 1 · Clínico Simples",
+      level1Title: "Nível 1 · Clínico Simples",
       level1Sub: "Rede [8] · Tanh · Alta interpretabilidade",
-      level2Title: "🟡 Nível 2 · Profunda Padrão",
+      level2Title: "Nível 2 · Profunda Padrão",
       level2Sub: "Rede [32 → 16] · ReLU + Dropout 15%",
-      level3Title: "🔴 Nível 3 · Profunda Avançada",
+      level3Title: "Nível 3 · Profunda Avançada",
       level3Sub: "Rede [64 → 32 → 16] · GELU + Dropout 25%",
-      level4Title: "🟣 Nível 4 · Autoencoder Anomalias",
+      level4Title: "Nível 4 · Autoencoder Anomalias",
       level4Sub: "Não supervisionado · K-Means++ + PCA + P95",
       targetLbl: "Variável alvo (o que você quer prever)",
-      unsupervisedOpt: "🔍 Modo Não Supervisionado (K-Means++ + Autoencoder Anomalias)",
+      unsupervisedOpt: "Modo Não Supervisionado (K-Means++ + Autoencoder Anomalias)",
       predLbl: "Variáveis preditoras (entradas do modelo)",
       searchPh: "Buscar variável...",
       btnMain: "Principais",
@@ -100,13 +100,13 @@
       lrLbl: "Learning Rate",
       epLbl: "Épocas máx.",
       foldsLbl: "Validação (k-Fold)",
-      trainBtn: "⚡ Treinar AutoML + Rede Neural (100% local)",
+      trainBtn: "Treinar AutoML + Rede Neural (100% local)",
       training: "⏳ Treinando 6 modelos + Rede Neural Profunda...",
-      tabAuto: "🏆 AutoML e XAI",
-      tabNN: "🧠 Rede Neural",
-      tabDiag: "🎯 Diagnóstico e Simulador",
-      tabL3: "⚡ Nível 3: IA Pré-treinada",
-      tabCode: "💻 Código MIT e APA 7",
+      tabAuto: "AutoML e XAI",
+      tabNN: "Rede Neural",
+      tabDiag: "Diagnóstico e Simulador",
+      tabL3: "Nível 3: IA Pré-treinada",
+      tabCode: "Código MIT e APA 7",
       kpiWinner: "Modelo Vencedor",
       kpiLift: "Ganho vs. acaso/média",
       kpiNN: "Sua Rede Neural",
@@ -122,7 +122,7 @@
       l3Intro: "Analise colunas de texto aberto com IA 100% local no navegador. Por padrão roda em 0 MB; opcionalmente ative modelos abertos Hugging Face (Apache-2.0 / MIT) via ONNX/WebGPU sem enviar dados.",
       l3TextCol: "Coluna de texto aberto",
       l3NoText: "Este dataset não tem colunas de texto aberto. Experimente «Burnout SST» ou «UX NPS Churn», ou envie seu Excel.",
-      l3RunInstant: "⚡ Analisar texto agora (0 MB · Instantâneo)",
+      l3RunInstant: "Analisar texto agora (0 MB · Instantâneo)",
       l3OptInTitle: "Modelos Pré-treinados Abertos (ONNX / WebGPU · Download opcional)",
       l3Card1Title: "Embeddings Semânticos Transformer (MiniLM-L6-v2)",
       l3Card1Desc: "Vetores neurais de 384 dimensões (Apache-2.0, ~23 MB). Agrupa respostas pelo significado real.",
@@ -132,8 +132,8 @@
       codeCopy: "Copiar",
       codeCopied: "✓ Copiado",
       dlModelJson: "⬇ Baixar Modelo MIT (.json)",
-      dlZip: "📦 Kit Anti-Revisor 600 DPI (.zip)",
-      dlDocx: "📝 Relatório Word (.docx)",
+      dlZip: "Kit Anti-Revisor 600 DPI (.zip)",
+      dlDocx: "Relatório Word (.docx)",
       dlPng: "⬇ PNG",
       dlSvg: "⬇ SVG",
       zoomHint: "Toque no gráfico para ampliar em tela cheia",
@@ -144,16 +144,16 @@
     en: {
       uploadBtn: "Upload Excel / CSV / SPSS (.sav)",
       demoLabel: "Sample dataset",
-      level1Title: "🟢 Level 1 · Clinical Simple",
+      level1Title: "Level 1 · Clinical Simple",
       level1Sub: "Net [8] · Tanh · High interpretability",
-      level2Title: "🟡 Level 2 · Standard Deep",
+      level2Title: "Level 2 · Standard Deep",
       level2Sub: "Net [32 → 16] · ReLU + 15% Dropout",
-      level3Title: "🔴 Level 3 · Advanced Deep",
+      level3Title: "Level 3 · Advanced Deep",
       level3Sub: "Net [64 → 32 → 16] · GELU + 25% Dropout",
-      level4Title: "🟣 Level 4 · Anomaly Autoencoder",
+      level4Title: "Level 4 · Anomaly Autoencoder",
       level4Sub: "Unsupervised · K-Means++ + PCA + P95",
       targetLbl: "Target variable (what to predict)",
-      unsupervisedOpt: "🔍 Unsupervised Mode (K-Means++ Clusters + Anomaly Autoencoder)",
+      unsupervisedOpt: "Unsupervised Mode (K-Means++ Clusters + Anomaly Autoencoder)",
       predLbl: "Predictor features (model inputs)",
       searchPh: "Search feature...",
       btnMain: "Primary",
@@ -166,13 +166,13 @@
       lrLbl: "Learning Rate",
       epLbl: "Max Epochs",
       foldsLbl: "CV Folds",
-      trainBtn: "⚡ Train AutoML + Neural Net (100% local)",
+      trainBtn: "Train AutoML + Neural Net (100% local)",
       training: "⏳ Training 6 models + Deep Neural Network...",
-      tabAuto: "🏆 AutoML & XAI",
-      tabNN: "🧠 Neural Network",
-      tabDiag: "🎯 Diagnostics & What-If",
-      tabL3: "⚡ Level 3: Pretrained AI",
-      tabCode: "💻 MIT Code & APA 7",
+      tabAuto: "AutoML & XAI",
+      tabNN: "Neural Network",
+      tabDiag: "Diagnostics & What-If",
+      tabL3: "Level 3: Pretrained AI",
+      tabCode: "MIT Code & APA 7",
       kpiWinner: "Winning Model",
       kpiLift: "Lift vs. baseline",
       kpiNN: "Your Neural Net",
@@ -188,7 +188,7 @@
       l3Intro: "Analyze open-ended text columns locally in your browser. Instant 0-MB semantic clustering runs on any phone; optionally activate open-weight Hugging Face Transformers (Apache-2.0 / MIT) via ONNX/WebGPU with zero server uploads.",
       l3TextCol: "Open-text column to analyze",
       l3NoText: "This dataset has no open-text column. Try «Burnout SST» or «UX NPS Churn», or upload a survey Excel.",
-      l3RunInstant: "⚡ Analyze text now (0 MB · Instant)",
+      l3RunInstant: "Analyze text now (0 MB · Instant)",
       l3OptInTitle: "Open-Weight Pretrained Models (ONNX / WebGPU · Optional browser download)",
       l3Card1Title: "Transformer Semantic Embeddings (MiniLM-L6-v2)",
       l3Card1Desc: "384-D neural vectors (Apache-2.0, ~23 MB quantized). Clusters responses by true semantic meaning.",
@@ -198,8 +198,8 @@
       codeCopy: "Copy",
       codeCopied: "✓ Copied",
       dlModelJson: "⬇ Download MIT Model (.json)",
-      dlZip: "📦 Anti-Reviewer 600 DPI (.zip)",
-      dlDocx: "📝 Word Report (.docx)",
+      dlZip: "Anti-Reviewer 600 DPI (.zip)",
+      dlDocx: "Word Report (.docx)",
       dlPng: "⬇ PNG",
       dlSvg: "⬇ SVG",
       zoomHint: "Tap figure to inspect full screen",
@@ -210,16 +210,16 @@
     fr: {
       uploadBtn: "Importer Excel / CSV / SPSS (.sav)",
       demoLabel: "Jeu de données d'essai",
-      level1Title: "🟢 Niveau 1 · Clinique Simple",
+      level1Title: "Niveau 1 · Clinique Simple",
       level1Sub: "Réseau [8] · Tanh · Interprétable",
-      level2Title: "🟡 Niveau 2 · Profond Standard",
+      level2Title: "Niveau 2 · Profond Standard",
       level2Sub: "Réseau [32 → 16] · ReLU + Dropout 15 %",
-      level3Title: "🔴 Niveau 3 · Profond Avancé",
+      level3Title: "Niveau 3 · Profond Avancé",
       level3Sub: "Réseau [64 → 32 → 16] · GELU + Dropout 25 %",
-      level4Title: "🟣 Niveau 4 · Auto-encodeur Anomalies",
+      level4Title: "Niveau 4 · Auto-encodeur Anomalies",
       level4Sub: "Non supervisé · K-Means++ + ACP + P95",
       targetLbl: "Variable cible (à prédire)",
-      unsupervisedOpt: "🔍 Mode Non Supervisé (K-Means++ + Auto-encodeur Anomalies)",
+      unsupervisedOpt: "Mode Non Supervisé (K-Means++ + Auto-encodeur Anomalies)",
       predLbl: "Variables prédictives",
       searchPh: "Rechercher une variable...",
       btnMain: "Principales",
@@ -232,13 +232,13 @@
       lrLbl: "Taux d'apprentissage",
       epLbl: "Époques max.",
       foldsLbl: "Validation (k-Fold)",
-      trainBtn: "⚡ Entraîner AutoML + Réseau Neuronal (100 % local)",
+      trainBtn: "Entraîner AutoML + Réseau Neuronal (100 % local)",
       training: "⏳ Entraînement de 6 modèles + Réseau profond...",
-      tabAuto: "🏆 AutoML & XAI",
-      tabNN: "🧠 Réseau Neuronal",
-      tabDiag: "🎯 Diagnostic & Simulateur",
-      tabL3: "⚡ Niveau 3 : IA Pré-entraînée",
-      tabCode: "💻 Code MIT & APA 7",
+      tabAuto: "AutoML & XAI",
+      tabNN: "Réseau Neuronal",
+      tabDiag: "Diagnostic & Simulateur",
+      tabL3: "Niveau 3 : IA Pré-entraînée",
+      tabCode: "Code MIT & APA 7",
       kpiWinner: "Modèle Gagnant",
       kpiLift: "Gain vs. hasard/moy.",
       kpiNN: "Votre Réseau",
@@ -254,7 +254,7 @@
       l3Intro: "Analysez vos réponses ouvertes localement (0 Mo par défaut) ou activez des Transformers ouverts Hugging Face (Apache-2.0) via ONNX/WebGPU sans rien téléverser.",
       l3TextCol: "Colonne texte ouvert",
       l3NoText: "Aucune colonne texte ouvert détectée. Essayez « Burnout SST » ou importez un fichier avec verbatims.",
-      l3RunInstant: "⚡ Analyser maintenant (0 Mo · Instantané)",
+      l3RunInstant: "Analyser maintenant (0 Mo · Instantané)",
       l3OptInTitle: "Modèles Pré-entraînés Ouverts (ONNX / WebGPU · Optionnel)",
       l3Card1Title: "Embeddings Sémantiques Transformer (MiniLM-L6-v2)",
       l3Card1Desc: "Vecteurs neuronaux 384-D (Apache-2.0, ~23 Mo). Regroupe les verbatims par sens réel.",
@@ -264,8 +264,8 @@
       codeCopy: "Copier",
       codeCopied: "✓ Copié",
       dlModelJson: "⬇ Modèle MIT (.json)",
-      dlZip: "📦 Kit Anti-Relecteur 600 DPI (.zip)",
-      dlDocx: "📝 Rapport Word (.docx)",
+      dlZip: "Kit Anti-Relecteur 600 DPI (.zip)",
+      dlDocx: "Rapport Word (.docx)",
       dlPng: "⬇ PNG",
       dlSvg: "⬇ SVG",
       zoomHint: "Touchez le graphique pour agrandir",
@@ -276,16 +276,16 @@
     de: {
       uploadBtn: "Excel / CSV / SPSS (.sav) laden",
       demoLabel: "Beispieldatensatz",
-      level1Title: "🟢 Stufe 1 · Klinisch Einfach",
+      level1Title: "Stufe 1 · Klinisch Einfach",
       level1Sub: "Netz [8] · Tanh · Gut interpretierbar",
-      level2Title: "🟡 Stufe 2 · Standard Tief",
+      level2Title: "Stufe 2 · Standard Tief",
       level2Sub: "Netz [32 → 16] · ReLU + 15 % Dropout",
-      level3Title: "🔴 Stufe 3 · Tief Erweitert",
+      level3Title: "Stufe 3 · Tief Erweitert",
       level3Sub: "Netz [64 → 32 → 16] · GELU + 25 % Dropout",
-      level4Title: "🟣 Stufe 4 · Anomalie-Autoencoder",
+      level4Title: "Stufe 4 · Anomalie-Autoencoder",
       level4Sub: "Unüberwacht · K-Means++ + PCA + P95",
       targetLbl: "Zielvariable (Vorhersage)",
-      unsupervisedOpt: "🔍 Unüberwachter Modus (K-Means++ + Anomalie-Autoencoder)",
+      unsupervisedOpt: "Unüberwachter Modus (K-Means++ + Anomalie-Autoencoder)",
       predLbl: "Prädiktoren (Eingangsmerkmale)",
       searchPh: "Variable suchen...",
       btnMain: "Wichtigste",
@@ -298,13 +298,13 @@
       lrLbl: "Lernrate",
       epLbl: "Max. Epochen",
       foldsLbl: "k-Fold CV",
-      trainBtn: "⚡ AutoML + Neuronales Netz lokal trainieren",
+      trainBtn: "AutoML + Neuronales Netz lokal trainieren",
       training: "⏳ Trainiere 6 Modelle + Tiefes Neuronales Netz...",
-      tabAuto: "🏆 AutoML & XAI",
-      tabNN: "🧠 Neuronales Netz",
-      tabDiag: "🎯 Diagnose & Simulator",
-      tabL3: "⚡ Stufe 3: Vortrainierte KI",
-      tabCode: "💻 MIT-Code & APA 7",
+      tabAuto: "AutoML & XAI",
+      tabNN: "Neuronales Netz",
+      tabDiag: "Diagnose & Simulator",
+      tabL3: "Stufe 3: Vortrainierte KI",
+      tabCode: "MIT-Code & APA 7",
       kpiWinner: "Sieger-Modell",
       kpiLift: "Gewinn vs. Baseline",
       kpiNN: "Ihr Neuronales Netz",
@@ -320,7 +320,7 @@
       l3Intro: "Analysieren Sie Freitext-Spalten 100 % lokal (0 MB sofort) oder aktivieren Sie optionale offene Hugging-Face-Transformer (Apache-2.0) via ONNX/WebGPU ohne Upload.",
       l3TextCol: "Freitext-Spalte",
       l3NoText: "Keine Freitext-Spalte gefunden. Testen Sie «Burnout SST» oder laden Sie eine Umfrage hoch.",
-      l3RunInstant: "⚡ Text jetzt analysieren (0 MB · Sofort)",
+      l3RunInstant: "Text jetzt analysieren (0 MB · Sofort)",
       l3OptInTitle: "Offene vortrainierte Modelle (ONNX / WebGPU · Optional)",
       l3Card1Title: "Semantische Transformer-Embeddings (MiniLM-L6-v2)",
       l3Card1Desc: "384-D neuronale Vektoren (Apache-2.0, ~23 MB). Clustert Texte nach echter Bedeutung.",
@@ -330,8 +330,8 @@
       codeCopy: "Kopieren",
       codeCopied: "✓ Kopiert",
       dlModelJson: "⬇ MIT-Modell (.json)",
-      dlZip: "📦 Anti-Reviewer-Kit 600 DPI (.zip)",
-      dlDocx: "📝 Word-Bericht (.docx)",
+      dlZip: "Anti-Reviewer-Kit 600 DPI (.zip)",
+      dlDocx: "Word-Bericht (.docx)",
       dlPng: "⬇ PNG",
       dlSvg: "⬇ SVG",
       zoomHint: "Grafik antippen für Vollbild",
@@ -496,19 +496,12 @@
     renderShell() {
       const t = this.t;
       const demoOpts = DEMO_DATASETS.map(d => `<option value="${d.id}">${esc(this.demoLabel(d))}</option>`).join("");
-      const pricingNote = this.tr(
-        "Gratis: entrenamiento 100 % local, gráficos PNG 150 DPI, SVG, Word .docx y código Python/R/JSON MIT · Pago ($29/$149): Kit Anti-Revisor .zip 600 DPI TIFF + certificado SHA-256.",
-        "Free: 100% local training, 150 DPI PNG, SVG, Word .docx & MIT Python/R/JSON code · Paid ($29/$149): 600 DPI TIFF Anti-Reviewer .zip + SHA-256 certificate.",
-        "Grátis: treino 100% local, gráficos PNG 150 DPI, SVG, Word .docx e código Python/R/JSON MIT · Pago ($29/$149): Kit Anti-Revisor .zip 600 DPI TIFF + certificado SHA-256.",
-        "Gratuit : entraînement 100 % local, PNG 150 DPI, SVG, Word .docx et code Python/R/JSON MIT · Payant (29 $/149 $) : Kit Anti-Relecteur .zip 600 DPI TIFF + certificat SHA-256.",
-        "Kostenlos: 100 % lokales Training, 150-DPI-PNG, SVG, Word .docx & MIT-Python/R/JSON-Code · Kostenpflichtig (29 $/149 $): 600-DPI-TIFF Anti-Reviewer-.zip + SHA-256-Zertifikat."
-      );
       this.root.innerHTML = `
         <div class="bvc-st-panel" style="margin-bottom:14px;">
-          <div class="bvc-st-bar" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+          <div class="bvc-st-bar" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:0;">
             <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0;max-width:100%;">
-              <label class="bvc-st-btn primary" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:9px;background:#0F172A;color:#FFF;font-size:.84rem;font-weight:700;max-width:100%;">
-                📂 ${esc(t.uploadBtn)}
+              <label class="bvc-st-btn primary" style="cursor:pointer;max-width:100%;">
+                ${esc(t.uploadBtn)}
                 <input id="mlFileIn" type="file" accept=".xlsx,.xls,.csv,.tsv,.sav,.zsav,.txt" style="display:none;" aria-label="${esc(t.uploadBtn)}" />
               </label>
               <span id="mlDsMeta" style="font-size:.8rem;color:#475569;font-weight:600;word-break:break-word;"></span>
@@ -518,7 +511,6 @@
               <select id="mlDemoSel" style="padding:8px 10px;border-radius:8px;border:1px solid #CBD5E1;font-size:.82rem;background:#FFF;color:#0F172A;min-width:0;max-width:100%;flex:1 1 180px;">${demoOpts}</select>
             </div>
           </div>
-          <div style="margin-top:8px;padding:7px 10px;border-radius:8px;background:#F8FAFC;border:1px solid #E2E8F0;font-size:.75rem;color:#475569;">ℹ️ ${esc(pricingNote)}</div>
           <div id="mlSheetWrap" style="margin-top:8px;display:none;"></div>
         </div>
 
@@ -739,7 +731,7 @@
       wrap.style.display = "block";
       const opts = meta.sheetNames.map(s => `<option value="${esc(s)}"${s === meta.sheetName ? " selected" : ""}>${esc(s)}</option>`).join("");
       const sheetLbl = this.tr("Hoja Excel:", "Excel sheet:", "Planilha Excel:", "Feuille Excel :", "Excel-Blatt:");
-      wrap.innerHTML = `<label for="mlSheetSel" style="font-size:.78rem;font-weight:700;color:#334155;margin-right:8px;">📑 ${esc(sheetLbl)}</label><select id="mlSheetSel" aria-label="${esc(sheetLbl)}" style="padding:5px 8px;border-radius:6px;border:1px solid #CBD5E1;font-size:.8rem;">${opts}</select>`;
+      wrap.innerHTML = `<label for="mlSheetSel" style="font-size:.78rem;font-weight:700;color:#334155;margin-right:8px;">${esc(sheetLbl)}</label><select id="mlSheetSel" aria-label="${esc(sheetLbl)}" style="padding:5px 8px;border-radius:6px;border:1px solid #CBD5E1;font-size:.8rem;">${opts}</select>`;
       wrap.querySelector("#mlSheetSel").addEventListener("change", async e => {
         const nextDs = await global.BivecStudioIO.parseXlsxBuffer(meta.rawBuffer, { sheetName: e.target.value, fileName: meta.fileName });
         nextDs.meta.rawBuffer = meta.rawBuffer;
@@ -848,7 +840,7 @@
     showError(msg) {
       const box = this.root.querySelector("#mlErrorBox");
       if (!msg) { box.style.display = "none"; return; }
-      box.textContent = "⚠️ " + msg;
+      box.textContent = "" + msg;
       box.style.display = "block";
     }
 
@@ -943,7 +935,7 @@
         <div class="ml-svg-card" data-svgkey="${idKey}">
           ${svgInfo.svg}
           <div class="ml-svg-bar">
-            <span class="ml-svg-hint">🔍 ${esc(this.t.zoomHint)}</span>
+            <span class="ml-svg-hint">${esc(this.t.zoomHint)}</span>
             <div style="display:flex;gap:6px;">
               <button type="button" class="st-mini-btn" data-dl="png" data-key="${idKey}" data-fn="${baseFileName}.png">${esc(this.t.dlPng)}</button>
               <button type="button" class="st-mini-btn" data-dl="svg" data-key="${idKey}" data-fn="${baseFileName}.svg">${esc(this.t.dlSvg)}</button>
@@ -974,7 +966,7 @@
     renderTabAuto(body, r) {
       if (r.task === "unsupervised") {
         const diagSvg = global.BivecStudioMLCharts.renderDiagnosticsSvg(r, { lang: this.lang });
-        const optW = this.tr("★ Óptimo", "★ Optimal", "★ Ótimo", "★ Optimal", "★ Optimal");
+        const optW = this.tr("Óptimo", "Optimal", "Ótimo", "Optimal", "Optimal");
         const kRows = r.kScores.map(ks => `<tr><td>k = ${ks.k}</td><td>${ks.silhouette.toFixed(4)}</td><td>${ks.k === r.kmeans.k ? optW : "—"}</td></tr>`).join("");
         body.innerHTML = this.wrapSvgBlock(diagSvg, "unsup", "bivec_kmeans_autoencoder") + `
           <div class="ml-table-wrap"><table class="ml-tbl"><thead><tr><th>${esc(this.tr("Clústeres", "Clusters", "Clusters", "Clusters", "Cluster"))}</th><th>Silhouette</th><th>${esc(this.tr("Selección", "Selection", "Seleção", "Sélection", "Auswahl"))}</th></tr></thead><tbody>${kRows}</tbody></table></div>
@@ -999,7 +991,7 @@
       const baseW = this.tr("Base", "Baseline", "Base", "Base", "Basis");
       const rowsHtml = r.leaderboard.map(m => {
         const cls = m.id === r.winner.id ? "winner-row" : (m.id === "deep_mlp" ? "nn-row" : "");
-        const badge = m.level === 2 ? `🧠 ${lvlW} 2` : (m.level === 1 ? `⚙️ ${lvlW} 1` : baseW);
+        const badge = m.level === 2 ? `${lvlW} 2` : (m.level === 1 ? `${lvlW} 1` : baseW);
         const met = m.metrics;
         const cells = isBin
           ? `<td>${met.auc.toFixed(3)} ± ${m.foldSd.toFixed(3)}</td><td>${(met.accuracy * 100).toFixed(1)}%</td><td>${met.f1.toFixed(3)}</td><td>${met.brier.toFixed(3)}</td>`
@@ -1023,7 +1015,7 @@
         <div class="ml-table-wrap" style="margin-bottom:14px;">
           <table class="ml-tbl"><thead><tr>${headCols}</tr></thead><tbody>${rowsHtml}</tbody></table>
         </div>
-        <h3 style="margin:8px 0 4px;font-size:.92rem;color:#0F172A;">📋 ${esc(this.t.rulesTitle)}</h3>
+        <h3 style="margin:8px 0 4px;font-size:.92rem;color:#0F172A;">${esc(this.t.rulesTitle)}</h3>
         <div class="ml-rules-grid">${rulesHtml}</div>
       `;
       this.wireSvgInteractions(body);
@@ -1053,10 +1045,10 @@
       if (r.task === "unsupervised") {
         const rowW = this.tr("Fila", "Row", "Linha", "Ligne", "Zeile");
         const clW = this.tr("Clúster", "Cluster", "Cluster", "Cluster", "Cluster");
-        const outW = this.tr("⚠️ Atípico (&gt; P95)", "⚠️ Outlier (&gt; P95)", "⚠️ Atípico (&gt; P95)", "⚠️ Atypique (&gt; P95)", "⚠️ Ausreißer (&gt; P95)");
+        const outW = this.tr("Atípico (&gt; P95)", "Outlier (&gt; P95)", "Atípico (&gt; P95)", "Atypique (&gt; P95)", "Ausreißer (&gt; P95)");
         const rows = (r.autoencoder.topAnomalies || []).map(a => `<tr><td>${rowW} #${a.rowIndex}</td><td>${clW} ${a.cluster}</td><td><strong>${a.error.toFixed(4)}</strong></td><td>${outW}</td></tr>`).join("");
         body.innerHTML = this.wrapSvgBlock(diagSvg, "diag", "bivec_ml_diagnostics") + `
-          <h3 style="margin:8px 0 8px;font-size:.92rem;">🚨 ${esc(this.tr("Top casos atípicos detectados por el Autoencoder Profundo", "Top anomalous cases detected by Deep Autoencoder", "Principais casos atípicos detectados pelo Autoencoder Profundo", "Principaux cas atypiques détectés par l'Auto-encodeur", "Top-Ausreißer erkannt durch den tiefen Autoencoder"))}</h3>
+          <h3 style="margin:8px 0 8px;font-size:.92rem;">${esc(this.tr("Top casos atípicos detectados por el Autoencoder Profundo", "Top anomalous cases detected by Deep Autoencoder", "Principais casos atípicos detectados pelo Autoencoder Profundo", "Principaux cas atypiques détectés par l'Auto-encodeur", "Top-Ausreißer erkannt durch den tiefen Autoencoder"))}</h3>
           <div class="ml-table-wrap"><table class="ml-tbl"><thead><tr><th>${esc(this.tr("Caso", "Case", "Caso", "Cas", "Fall"))}</th><th>${clW}</th><th>${esc(this.tr("Error MSE", "MSE Error", "Erro MSE", "Erreur MSE", "MSE-Fehler"))}</th><th>${esc(this.tr("Estado", "Status", "Estado", "Statut", "Status"))}</th></tr></thead><tbody>${rows}</tbody></table></div>
         `;
         this.wireSvgInteractions(body);
@@ -1084,7 +1076,7 @@
         <div style="border:1.5px solid #CBD5E1;border-radius:12px;padding:14px;background:#F8FAFC;">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
             <div>
-              <h3 style="margin:0;font-size:.95rem;color:#0F172A;">🎯 ${esc(this.t.simTitle)}</h3>
+              <h3 style="margin:0;font-size:.95rem;color:#0F172A;">${esc(this.t.simTitle)}</h3>
               <p style="margin:3px 0 0;font-size:.78rem;color:#475569;">${esc(this.t.simSub)}</p>
             </div>
             <div style="display:flex;gap:6px;">
@@ -1151,13 +1143,13 @@
 
       const hwHtml = `
         <div class="ml-hw-bar">
-          <span class="ml-hw-pill ${this.hw.hasWebGPU ? "ok" : ""}">${this.hw.hasWebGPU ? tr("✅ WebGPU disponible (fallback WASM)", "✅ WebGPU available (WASM fallback)", "✅ WebGPU disponível (fallback WASM)", "✅ WebGPU disponible (repli WASM)", "✅ WebGPU verfügbar (WASM-Fallback)") : tr("⚙️ Modo WASM CPU (Universal)", "⚙️ WASM CPU Mode (Universal)", "⚙️ Modo WASM CPU (Universal)", "⚙️ Mode WASM CPU (Universel)", "⚙️ WASM-CPU-Modus (Universell)")}</span>
-          <span class="ml-hw-pill">💻 ${esc(this.hw.ram)}</span>
-          <span class="ml-hw-pill">🧵 ${esc(this.hw.cores)}</span>
-          <span class="ml-hw-pill ok">🔒 ${tr("0 bytes de datos subidos · $0 servidor", "0 data bytes uploaded · $0 server", "0 bytes de dados enviados · $0 servidor", "0 octet de données envoyé · 0 $ serveur", "0 Datenbytes hochgeladen · 0 $ Server")}</span>
+          <span class="ml-hw-pill ${this.hw.hasWebGPU ? "ok" : ""}">${this.hw.hasWebGPU ? tr("WebGPU disponible (fallback WASM)", "WebGPU available (WASM fallback)", "WebGPU disponível (fallback WASM)", "WebGPU disponible (repli WASM)", "WebGPU verfügbar (WASM-Fallback)") : tr("Modo WASM CPU (Universal)", "WASM CPU Mode (Universal)", "Modo WASM CPU (Universal)", "Mode WASM CPU (Universel)", "WASM-CPU-Modus (Universell)")}</span>
+          <span class="ml-hw-pill">${esc(this.hw.ram)}</span>
+          <span class="ml-hw-pill">${esc(this.hw.cores)}</span>
+          <span class="ml-hw-pill ok">${tr("0 bytes de datos subidos · $0 servidor", "0 data bytes uploaded · $0 server", "0 bytes de dados enviados · $0 servidor", "0 octet de données envoyé · 0 $ serveur", "0 Datenbytes hochgeladen · 0 $ Server")}</span>
         </div>
       `;
-      const cdnDisclosure = `<div style="padding:9px 12px;border-radius:9px;background:#F8FAFC;border:1px solid #CBD5E1;color:#334155;font-size:.78rem;line-height:1.45;margin-bottom:10px;">ℹ️ ${tr(
+      const cdnDisclosure = `<div style="padding:9px 12px;border-radius:9px;background:#F8FAFC;border:1px solid #CBD5E1;color:#334155;font-size:.78rem;line-height:1.45;margin-bottom:10px;">${tr(
         "<strong>Transparencia de red (Nivel 3 opcional):</strong> Niveles 1 y 2 son 100 % sin red. Al pulsar <em>Activar</em> abajo, tu navegador descarga el código <code>@huggingface/transformers</code> y los pesos abiertos Apache-2.0 (~23–68 MB) desde <code>cdn.jsdelivr.net</code> / <code>huggingface.co</code> a tu caché local (lote de hasta 300 textos / 512 carac.). <strong>Tus textos jamás salen de tu equipo.</strong>",
         "<strong>Network transparency (opt-in Level 3):</strong> Levels 1 & 2 are 100% offline. Clicking <em>Activate</em> below downloads <code>@huggingface/transformers</code> and Apache-2.0 model weights (~23–68 MB) from <code>cdn.jsdelivr.net</code> / <code>huggingface.co</code> into your browser cache (up to 300 texts / 512 chars). <strong>Your text data never leaves your device.</strong>",
         "<strong>Transparência de rede (Nível 3 opcional):</strong> Níveis 1 e 2 são 100% offline. Ao clicar em <em>Ativar</em> abaixo, o navegador baixa <code>@huggingface/transformers</code> e os pesos Apache-2.0 (~23–68 MB) de <code>cdn.jsdelivr.net</code> / <code>huggingface.co</code> para o cache local (até 300 textos / 512 carac.). <strong>Seus textos nunca saem do seu dispositivo.</strong>",
@@ -1171,28 +1163,28 @@
              <select id="mlTextColSel" aria-label="${esc(t.l3TextCol)}" style="padding:7px 10px;border-radius:8px;border:1px solid #CBD5E1;font-size:.84rem;">${textCols.map(c => `<option value="${esc(c)}"${c === this.selectedTextCol ? " selected" : ""}>${esc(c)}</option>`).join("")}</select>
              <button type="button" id="mlRunInstantNlp" class="st-mini-btn" style="background:#0F766E;color:#FFF;border-color:#0F766E;padding:8px 12px;">${esc(t.l3RunInstant)}</button>
            </div>`
-        : `<div style="padding:12px;border-radius:10px;background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;font-size:.84rem;margin-bottom:12px;">💡 ${esc(t.l3NoText)}</div>`;
+        : `<div style="padding:12px;border-radius:10px;background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;font-size:.84rem;margin-bottom:12px;">${esc(t.l3NoText)}</div>`;
 
       body.innerHTML = `
         <p style="margin:0 0 10px;font-size:.84rem;color:#334155;line-height:1.5;">${esc(t.l3Intro)}</p>
         ${hwHtml}
         ${cdnDisclosure}
         ${colPicker}
-        <h3 style="margin:6px 0 4px;font-size:.9rem;color:#0F172A;">🤖 ${esc(t.l3OptInTitle)}</h3>
+        <h3 style="margin:6px 0 4px;font-size:.9rem;color:#0F172A;">${esc(t.l3OptInTitle)}</h3>
         <div class="ml-model-cards">
           <div class="ml-model-card">
             <span class="ml-badge-mit">Apache-2.0 · ~23 MB · ONNX / ${this.hw.hasWebGPU ? "WebGPU" : "WASM"}</span>
             <h4>${esc(t.l3Card1Title)}</h4>
             <p>${esc(t.l3Card1Desc)}</p>
             <div class="ml-progress" id="mlProgEmb"><div class="ml-progress-bar"></div></div>
-            <button type="button" class="st-mini-btn" id="mlBtnHfEmb" ${!textCols.length ? "disabled" : ""}>⚡ ${esc(t.l3Activate)}</button>
+            <button type="button" class="st-mini-btn" id="mlBtnHfEmb" ${!textCols.length ? "disabled" : ""}>${esc(t.l3Activate)}</button>
           </div>
           <div class="ml-model-card">
             <span class="ml-badge-mit">Apache-2.0 · ~68 MB · 5 ${tr("Idiomas", "Languages", "Idiomas", "Langues", "Sprachen")}</span>
             <h4>${esc(t.l3Card2Title)}</h4>
             <p>${esc(t.l3Card2Desc)}</p>
             <div class="ml-progress" id="mlProgSent"><div class="ml-progress-bar"></div></div>
-            <button type="button" class="st-mini-btn" id="mlBtnHfSent" ${!textCols.length ? "disabled" : ""}>⚡ ${esc(t.l3Activate)}</button>
+            <button type="button" class="st-mini-btn" id="mlBtnHfSent" ${!textCols.length ? "disabled" : ""}>${esc(t.l3Activate)}</button>
           </div>
         </div>
         <div id="mlL3Status" style="font-size:.8rem;color:#475569;margin-bottom:10px;"></div>
@@ -1297,11 +1289,11 @@
         if (taskKind === "embeddings") {
           const extractor = await loadPipeWithFallback("feature-extraction", "Xenova/all-MiniLM-L6-v2");
           status.textContent = tr(
-            `🧠 Calculando embeddings neuronales 384-D en ${activeDevice.toUpperCase()} (${texts.length}/${allTexts.length} textos)...`,
-            `🧠 Computing 384-D neural embeddings on ${activeDevice.toUpperCase()} (${texts.length}/${allTexts.length} texts)...`,
-            `🧠 Calculando embeddings neurais 384-D em ${activeDevice.toUpperCase()} (${texts.length}/${allTexts.length} textos)...`,
-            `🧠 Calcul des embeddings neuronaux 384-D sur ${activeDevice.toUpperCase()} (${texts.length}/${allTexts.length} textes)...`,
-            `🧠 Berechne neuronale 384-D-Embeddings auf ${activeDevice.toUpperCase()} (${texts.length}/${allTexts.length} Texte)...`
+            `Calculando embeddings neuronales 384-D en ${activeDevice.toUpperCase()} (${texts.length}/${allTexts.length} textos)...`,
+            `Computing 384-D neural embeddings on ${activeDevice.toUpperCase()} (${texts.length}/${allTexts.length} texts)...`,
+            `Calculando embeddings neurais 384-D em ${activeDevice.toUpperCase()} (${texts.length}/${allTexts.length} textos)...`,
+            `Calcul des embeddings neuronaux 384-D sur ${activeDevice.toUpperCase()} (${texts.length}/${allTexts.length} textes)...`,
+            `Berechne neuronale 384-D-Embeddings auf ${activeDevice.toUpperCase()} (${texts.length}/${allTexts.length} Texte)...`
           );
           const vecs = [];
           for (let i = 0; i < texts.length; i++) {
@@ -1332,11 +1324,11 @@
         } else {
           const clf = await loadPipeWithFallback("sentiment-analysis", "Xenova/distilbert-base-multilingual-cased-sentiments-student");
           status.textContent = tr(
-            `🧠 Clasificando sentimiento multilingüe en ${activeDevice.toUpperCase()} (${texts.length}/${allTexts.length} textos)...`,
-            `🧠 Classifying multilingual sentiment on ${activeDevice.toUpperCase()} (${texts.length}/${allTexts.length} texts)...`,
-            `🧠 Classificando sentimento multilíngue em ${activeDevice.toUpperCase()} (${texts.length}/${allTexts.length} textos)...`,
-            `🧠 Classification du sentiment multilingue sur ${activeDevice.toUpperCase()} (${texts.length}/${allTexts.length} textes)...`,
-            `🧠 Klassifiziere mehrsprachiges Sentiment auf ${activeDevice.toUpperCase()} (${texts.length}/${allTexts.length} Texte)...`
+            `Clasificando sentimiento multilingüe en ${activeDevice.toUpperCase()} (${texts.length}/${allTexts.length} textos)...`,
+            `Classifying multilingual sentiment on ${activeDevice.toUpperCase()} (${texts.length}/${allTexts.length} texts)...`,
+            `Classificando sentimento multilíngue em ${activeDevice.toUpperCase()} (${texts.length}/${allTexts.length} textos)...`,
+            `Classification du sentiment multilingue sur ${activeDevice.toUpperCase()} (${texts.length}/${allTexts.length} textes)...`,
+            `Klassifiziere mehrsprachiges Sentiment auf ${activeDevice.toUpperCase()} (${texts.length}/${allTexts.length} Texte)...`
           );
           const sentCounts = { Positive: 0, Neutral: 0, Negative: 0 };
           const sentiments = [];
@@ -1378,20 +1370,20 @@
             )
           : "";
         status.textContent = tr(
-          `✅ Modelo abierto ejecutado localmente en ${activeDevice.toUpperCase()} (0 bytes de tus datos enviados).${capWarn}`,
-          `✅ Open model executed locally on ${activeDevice.toUpperCase()} (0 bytes of your data uploaded).${capWarn}`,
-          `✅ Modelo aberto executado localmente em ${activeDevice.toUpperCase()} (0 bytes dos seus dados enviados).${capWarn}`,
-          `✅ Modèle ouvert exécuté localement sur ${activeDevice.toUpperCase()} (0 octet de vos données envoyé).${capWarn}`,
-          `✅ Offenes Modell lokal auf ${activeDevice.toUpperCase()} ausgeführt (0 Bytes Ihrer Daten hochgeladen).${capWarn}`
+          `Modelo abierto ejecutado localmente en ${activeDevice.toUpperCase()} (0 bytes de tus datos enviados).${capWarn}`,
+          `Open model executed locally on ${activeDevice.toUpperCase()} (0 bytes of your data uploaded).${capWarn}`,
+          `Modelo aberto executado localmente em ${activeDevice.toUpperCase()} (0 bytes dos seus dados enviados).${capWarn}`,
+          `Modèle ouvert exécuté localement sur ${activeDevice.toUpperCase()} (0 octet de vos données envoyé).${capWarn}`,
+          `Offenes Modell lokal auf ${activeDevice.toUpperCase()} ausgeführt (0 Bytes Ihrer Daten hochgeladen).${capWarn}`
         );
         this.renderLevel3Output(body);
       } catch (err) {
         status.textContent = tr(
-          `⚠️ No se pudo cargar el modelo ONNX remoto (${err.message}). El motor instantáneo 0-MB sigue activo abajo.`,
-          `⚠️ Could not load remote ONNX model (${err.message}). The 0-MB instant local engine remains active below.`,
-          `⚠️ Não foi possível carregar o modelo ONNX remoto (${err.message}). O motor instantâneo 0-MB segue ativo abaixo.`,
-          `⚠️ Impossible de charger le modèle ONNX distant (${err.message}). Le moteur local instantané 0 Mo reste actif ci-dessous.`,
-          `⚠️ Externes ONNX-Modell konnte nicht geladen werden (${err.message}). Die lokale 0-MB-Engine bleibt unten aktiv.`
+          `No se pudo cargar el modelo ONNX remoto (${err.message}). El motor instantáneo 0-MB sigue activo abajo.`,
+          `Could not load remote ONNX model (${err.message}). The 0-MB instant local engine remains active below.`,
+          `Não foi possível carregar o modelo ONNX remoto (${err.message}). O motor instantâneo 0-MB segue ativo abaixo.`,
+          `Impossible de charger le modèle ONNX distant (${err.message}). Le moteur local instantané 0 Mo reste actif ci-dessous.`,
+          `Externes ONNX-Modell konnte nicht geladen werden (${err.message}). Die lokale 0-MB-Engine bleibt unten aktiv.`
         );
       }
     }
@@ -1437,7 +1429,7 @@
 
         <div style="padding:12px 14px;border-radius:10px;background:#F0FDFA;border:1px solid #99F6E4;margin-bottom:14px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
-            <strong style="font-size:.84rem;color:#0F766E;">📝 ${esc(t.apaTitle)}</strong>
+            <strong style="font-size:.84rem;color:#0F766E;">${esc(t.apaTitle)}</strong>
             <button type="button" class="st-mini-btn" data-copy="apa">${esc(t.codeCopy)}</button>
           </div>
           <p id="mlApaText" style="margin:0;font-size:.84rem;line-height:1.55;color:#0F172A;">${esc(apa)}</p>
@@ -1445,7 +1437,7 @@
 
         <div style="margin-bottom:14px;">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-            <strong style="font-size:.84rem;color:#0F172A;">🐍 ${esc(t.pyTitle)}</strong>
+            <strong style="font-size:.84rem;color:#0F172A;">${esc(t.pyTitle)}</strong>
             <button type="button" class="st-mini-btn" data-copy="py">${esc(t.codeCopy)}</button>
           </div>
           <pre class="ml-code-box" id="mlPyBox">${esc(py)}</pre>
@@ -1453,7 +1445,7 @@
 
         <div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-            <strong style="font-size:.84rem;color:#0F172A;">📊 ${esc(t.rTitle)}</strong>
+            <strong style="font-size:.84rem;color:#0F172A;">${esc(t.rTitle)}</strong>
             <button type="button" class="st-mini-btn" data-copy="r">${esc(t.codeCopy)}</button>
           </div>
           <pre class="ml-code-box" id="mlRBox">${esc(rCode)}</pre>

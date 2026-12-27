@@ -143,19 +143,19 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}body{margin:0;background:#FFFFFF;color:#0F172A;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v291" />
-  <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v291" />
-  <script src="/shared/bivec-chrome.js?v=20261227v291" defer></script>
-  <script src="/shared/bivec-docx-apa7.js?v=20261227v291" defer></script>
-  <script src="/shared/bivec-paywall.js?v=20261227v291" defer></script>
-  <script src="/shared/studio/bivec-studio-io.js?v=20261227v291" defer></script>
-  <script src="/shared/studio/bivec-studio-stats.js?v=20261227v291" defer></script>
-  <script src="/shared/studio/bivec-studio-charts.js?v=20261227v291" defer></script>
-  <script src="/shared/studio/bivec-studio-codegen.js?v=20261227v291" defer></script>
-  <script src="/shared/studio/bivec-studio-export.js?v=20261227v291" defer></script>
-  <script src="/shared/studio/bivec-studio-reinert.js?v=20261227v291" defer></script>
-  <script src="/shared/studio/bivec-studio-i18n.js?v=20261227v291" defer></script>
-  <script src="/shared/studio/bivec-studio-ui.js?v=20261227v291" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v292" />
+  <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v292" />
+  <script src="/shared/bivec-chrome.js?v=20261227v292" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261227v292" defer></script>
+  <script src="/shared/bivec-paywall.js?v=20261227v292" defer></script>
+  <script src="/shared/studio/bivec-studio-io.js?v=20261227v292" defer></script>
+  <script src="/shared/studio/bivec-studio-stats.js?v=20261227v292" defer></script>
+  <script src="/shared/studio/bivec-studio-charts.js?v=20261227v292" defer></script>
+  <script src="/shared/studio/bivec-studio-codegen.js?v=20261227v292" defer></script>
+  <script src="/shared/studio/bivec-studio-export.js?v=20261227v292" defer></script>
+  <script src="/shared/studio/bivec-studio-reinert.js?v=20261227v292" defer></script>
+  <script src="/shared/studio/bivec-studio-i18n.js?v=20261227v292" defer></script>
+  <script src="/shared/studio/bivec-studio-ui.js?v=20261227v292" defer></script>
   <!-- BIVEC:CHROME:END -->
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
@@ -204,7 +204,7 @@
 
 <main id="main-content" class="bvc-st-main">
   <div class="bvc-st-top">
-    <span class="bvc-st-trust">🔒 100% local · 0 bytes enviados · Método Reinert (CHD · Similitude · AFC)</span>
+    <span class="bvc-st-trust"><svg class="bvc-inline-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>100% local · 0 bytes enviados · Método Reinert (CHD · Similitude · AFC)</span>
     <div class="bvc-st-langs" aria-label="Idioma"><a class="bvc-st-lang" href="/herramientas/iramuteq-web-reinert/" hreflang="es">ES</a><a class="bvc-st-lang active" href="/pt/ferramentas/iramuteq-online-reinert/" hreflang="pt" aria-current="page">PT</a><a class="bvc-st-lang" href="/en/tools/iramuteq-reinert-web/" hreflang="en">EN</a><a class="bvc-st-lang" href="/fr/outils/iramuteq-en-ligne-reinert/" hreflang="fr">FR</a></div>
   </div>
 
@@ -219,8 +219,10 @@
     <div class="bvc-st-panel"><p style="margin:0;font-size:.88rem;color:#475569;">Carregando motor estatístico local (0 bytes enviados)...</p></div>
   </section>
 
-  <section class="st-guide" aria-labelledby="stGuideTitle">
-    <h2 id="stGuideTitle">Guia prático de IRaMuTeQ Online (Método Reinert, Similitude e AFC 2D) sem instalar o R</h2>
+  <details class="st-guide st-guide-fold">
+    <summary class="st-guide-sum"><h2 id="stGuideTitle">Guia prático de IRaMuTeQ Online (Método Reinert, Similitude e AFC 2D) sem instalar o R</h2></summary>
+    <div class="st-guide-body">
+    
     <p>Quem faz TCC, dissertação de mestrado ou tese de doutorado em Enfermagem, Psicologia, Saúde Coletiva, Educação ou Administração conhece o maior obstáculo do IRaMuTeQ tradicional de desktop: conflitos de versão do R (R 4.x vs. pacotes antigos), erro de compilação do pacote <code>rgl</code>, acentos corrompidos em UTF-8 no Windows/Mac e travamentos na leitura do corpus. O <strong>IRaMuTeQ Web do BIVEC Studio</strong> resolve esses problemas rodando a análise lexical completa diretamente no navegador, em Português, com <strong>zero envio de dados (100% local, apto para LGPD e CEP/CONEP)</strong>.</p>
 
     <h3>1. Quais formatos de arquivo você pode carregar agora mesmo?</h3>
@@ -253,7 +255,8 @@ A falta de protocolos claros na triagem gera ansiedade no atendimento inicial e 
 
     <h3>4. Como citar e reproduzir sua análise em revistas científicas</h3>
     <p>Na aba <em>Código</em>, o BIVEC Studio gera o texto metodológico pronto em Português descrevendo lematização, número de UCE analisadas, taxa de retenção e critério qui-quadrado, junto com scripts reproduzíveis em R (<code>rainette</code> / <code>quanteda</code>) e Python. Você também pode baixar gratuitamente as figuras em PNG e SVG vetorial, ou gerar o pacote completo em TIFF 600 DPI e Word (<code>.docx</code>) pronto para submissão em revistas Qualis A ou defesa de banca.</p>
-  </section>
+  </div>
+  </details>
 
   <section class="st-faq" aria-labelledby="stFaqTitle">
     <h2 id="stFaqTitle">Perguntas frequentes</h2>

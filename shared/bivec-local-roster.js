@@ -453,7 +453,7 @@
     if (_xlsxLoadPromise) return _xlsxLoadPromise;
     _xlsxLoadPromise = new Promise(function (resolve) {
       var s = document.createElement("script");
-      s.src = "/shared/vendor/xlsx-0.20.3.full.min.js?v=20261227v291";
+      s.src = "/shared/vendor/xlsx-0.20.3.full.min.js?v=20261227v292";
       s.async = true;
       s.onload = function () { resolve(typeof global.XLSX !== "undefined"); };
       s.onerror = function () { _xlsxLoadPromise = null; resolve(false); };

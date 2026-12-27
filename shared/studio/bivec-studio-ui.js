@@ -397,7 +397,7 @@
         this.statusMsg = "";
         this.recomputeAndRender();
       } catch (e) {
-        this.statusMsg = "⚠ " + (e && e.message ? e.message : String(e));
+        this.statusMsg = "" + (e && e.message ? e.message : String(e));
         this.renderDynamic();
       }
     }
@@ -420,7 +420,7 @@
         this.statusMsg = "";
         this.recomputeAndRender();
       } catch (e) {
-        this.statusMsg = "⚠ " + (e && e.message ? e.message : String(e));
+        this.statusMsg = "" + (e && e.message ? e.message : String(e));
         this.renderDynamic();
       }
     }
@@ -527,7 +527,7 @@
           }
         }
       } catch (e) {
-        this.statusMsg = "⚠ " + (e && e.message ? e.message : String(e));
+        this.statusMsg = "" + (e && e.message ? e.message : String(e));
       }
       this.renderDynamic();
     }
@@ -857,10 +857,10 @@
         <div class="bvc-st-bar">
           <div class="bvc-st-bar-left">
             <label class="st-btn st-btn-primary" style="margin:0;">
-              📂 ${esc(t.uploadBtn)}
+              ${esc(t.uploadBtn)}
               <input type="file" id="stFileInput" accept="${acceptAttr}" aria-label="${esc(t.uploadBtn)}" hidden />
             </label>
-            <button type="button" class="st-btn" id="stPasteBtn">📋 ${esc(t.pasteBtn)}</button>
+            <button type="button" class="st-btn" id="stPasteBtn">${esc(t.pasteBtn)}</button>
           </div>
           <div class="bvc-st-bar-right">
             <select class="st-select" id="stDatasetSel" aria-label="${esc(t.loadDataset)}"></select>
@@ -874,7 +874,7 @@
           <aside class="bvc-st-panel st-panel-ctrl">
             <details id="stCtrlWrap" class="st-ctrl-wrap"${isCompact ? "" : " open"}>
               <summary class="st-ctrl-sum">
-                <span>⚙️ ${esc(t.ctrlTitle || t.controlsTitle || "Options")}</span>
+                <span>${esc(t.ctrlTitle || t.controlsTitle || "Options")}</span>
                 <span class="st-ctrl-brief" id="stCtrlBrief"></span>
               </summary>
               <div id="stControls"></div>
@@ -973,7 +973,7 @@
       // 1. Dataset selector
       const sel = this.root.querySelector("#stDatasetSel");
       const compat = this.compatibleDatasets();
-      sel.innerHTML = `<option value="">🧪 ${esc(t.loadDataset)} (${compat.length})</option>` + compat.map(d => {
+      sel.innerHTML = `<option value="">${esc(t.loadDataset)} (${compat.length})</option>` + compat.map(d => {
         const info = (d.i18n && d.i18n[this.lang]) || (d.i18n && d.i18n.en) || { name: d.id };
         return `<option value="${esc(d.id)}"${this.state.activeDatasetId === d.id ? " selected" : ""}>${esc(info.name)}</option>`;
       }).join("");
@@ -990,19 +990,11 @@
         gridEl.classList.toggle("st-single-col", singleCol);
       }
 
-      // 2. High-value Alerts ONLY
+      // 2. High-value Alerts ONLY (calm workspace — pricing note lives subtly in the export footer)
       const bEl = this.root.querySelector("#stBanners");
       const tr5 = (es, en, pt, fr, de) => ({ es, en, pt, fr, de }[this.lang] || en);
       let banners = "";
       const meta = (this.state.dataset && this.state.dataset.meta) || {};
-      const pricingNotice = tr5(
-        "Gratis sin límites: análisis 100 % local, copiar tabla APA 7, PNG 150 DPI, SVG y .sav · Pago opcional ($29/$149): Kit .zip con Word .docx, TIFF/PNG 600 DPI y scripts R/Python.",
-        "Always free: 100% local analysis, copy APA 7 table, 150 DPI PNG, SVG & .sav · Optional paid ($29/$149): .zip Kit with editable Word .docx, 600 DPI TIFF/PNG & R/Python scripts.",
-        "Sempre grátis: análise 100% local, copiar tabela APA 7, PNG 150 DPI, SVG e .sav · Opcional pago ($29/$149): Kit .zip com Word .docx, TIFF/PNG 600 DPI e scripts R/Python.",
-        "Toujours gratuit : analyse 100 % locale, tableau APA 7 copiable, PNG 150 DPI, SVG et .sav · Payant optionnel (29 $/149 $) : Kit .zip Word .docx, TIFF/PNG 600 DPI et scripts R/Python.",
-        "Immer kostenlos: 100 % lokale Analyse, APA-7-Tabelle kopieren, 150-DPI-PNG, SVG & .sav · Optional (29 $/149 $): .zip-Kit mit Word .docx, 600-DPI-TIFF/PNG & R/Python-Skripten."
-      );
-      banners += `<div class="bvc-st-banner info" style="background:#F8FAFC;border-color:#CBD5E1;color:#334155;font-size:.76rem;"><div>ℹ️ ${esc(pricingNotice)}</div></div>`;
       if (meta.source === "sav") {
         const imp = meta.missingImpact
           ? ` · <strong>${esc(meta.missingImpact.label)}</strong>: ${formatCellNum(meta.missingImpact.cleanMean, 2, sep)} (${esc(t.savClean || "clean")}) vs ${formatCellNum(meta.missingImpact.uncleanedMean, 2, sep)} (${esc(t.savUncleaned || "uncleaned")})`
@@ -1010,16 +1002,16 @@
         banners += `<div class="bvc-st-banner ok"><div>✓ <strong>${esc(t.savBanner)}</strong> (${meta.userMissingExcluded || 0} ${esc(t.savExcluded || "excluded")}${imp})</div><span class="bvc-st-badge">SPSS .SAV</span></div>`;
       }
       if (meta.bivecProfile) {
-        banners += `<div class="bvc-st-banner ok"><div>🔗 <strong>${esc(t.bivecBridge)}</strong> (${esc(meta.bivecProfile.toUpperCase())})</div></div>`;
+        banners += `<div class="bvc-st-banner ok"><div><strong>${esc(t.bivecBridge)}</strong> (${esc(meta.bivecProfile.toUpperCase())})</div></div>`;
       }
       if (meta.truncatedRows || meta.truncatedCols) {
         const parts = [];
         if (meta.truncatedRows) parts.push(`${meta.truncatedRows} ${tr5("filas omitidas (límite 100.000)", "rows omitted (100,000 cap)", "linhas omitidas (limite 100.000)", "lignes omises (limite 100 000)", "Zeilen ausgelassen (Limit 100.000)")}`);
         if (meta.truncatedCols) parts.push(`${meta.truncatedCols} ${tr5("columnas omitidas (límite 300)", "columns omitted (300 cap)", "colunas omitidas (limite 300)", "colonnes omises (limite 300)", "Spalten ausgelassen (Limit 300)")}`);
-        banners += `<div class="bvc-st-banner warn"><div>⚠️ <strong>${esc(tr5("Archivo recortado por tamaño:", "Large file truncated:", "Arquivo truncado por tamanho:", "Fichier tronqué (taille max) :", "Datei wegen Größe gekürzt:"))}</strong> ${esc(parts.join(" · "))}</div></div>`;
+        banners += `<div class="bvc-st-banner warn"><div><strong>${esc(tr5("Archivo recortado por tamaño:", "Large file truncated:", "Arquivo truncado por tamanho:", "Fichier tronqué (taille max) :", "Datei wegen Größe gekürzt:"))}</strong> ${esc(parts.join(" · "))}</div></div>`;
       }
       if (meta.multiSheetWarning) {
-        banners += `<div class="bvc-st-banner info"><div>📑 ${esc(tr5(`Excel con ${meta.sheetNames.length} hojas — leyendo «${meta.activeSheet}». Cambia de hoja arriba si tus datos están en otra pestaña.`, `Excel workbook with ${meta.sheetNames.length} sheets — reading "${meta.activeSheet}". Switch sheet above if needed.`, `Excel com ${meta.sheetNames.length} abas — lendo «${meta.activeSheet}». Troque de aba acima se necessário.`, `Classeur Excel à ${meta.sheetNames.length} feuilles — lecture de « ${meta.activeSheet} ». Changez d'onglet ci-dessus si besoin.`, `Excel-Datei mit ${meta.sheetNames.length} Blättern — aktiv: „${meta.activeSheet}“. Blatt oben bei Bedarf wechseln.`))}</div></div>`;
+        banners += `<div class="bvc-st-banner info"><div>${esc(tr5(`Excel con ${meta.sheetNames.length} hojas — leyendo «${meta.activeSheet}». Cambia de hoja arriba si tus datos están en otra pestaña.`, `Excel workbook with ${meta.sheetNames.length} sheets — reading "${meta.activeSheet}". Switch sheet above if needed.`, `Excel com ${meta.sheetNames.length} abas — lendo «${meta.activeSheet}». Troque de aba acima se necessário.`, `Classeur Excel à ${meta.sheetNames.length} feuilles — lecture de « ${meta.activeSheet} ». Changez d'onglet ci-dessus si besoin.`, `Excel-Datei mit ${meta.sheetNames.length} Blättern — aktiv: „${meta.activeSheet}“. Blatt oben bei Bedarf wechseln.`))}</div></div>`;
       }
       if (!this.state.activeDatasetId && ((this.state.dataset && this.state.dataset.rows && this.state.dataset.rows.length) || this.state.corpusText) && t.guard && t.guard.userFileActive) {
         const fName = meta.fileName || "archivo";
@@ -1031,11 +1023,11 @@
             <select id="stSheetSel" aria-label="${esc(sLbl)}">${meta.sheetNames.map((sn, idx) => `<option value="${idx}"${(meta.activeSheet === sn || meta.sheetIndex === idx) ? " selected" : ""}>${esc(sn)}</option>`).join("")}</select>
           </label>`;
         }
-        banners += `<div class="st-userfile-bar"><span>📂 <strong>${esc(tpl(t.guard.userFileActive, { name: fName, n: fRows }))}</strong></span><span class="st-userfile-acts">${sheetHtml}<button type="button" id="stResetDemoBtn">${esc(t.guard.backToDemo || "Reset")}</button></span></div>`;
+        banners += `<div class="st-userfile-bar"><span><strong>${esc(tpl(t.guard.userFileActive, { name: fName, n: fRows }))}</strong></span><span class="st-userfile-acts">${sheetHtml}<button type="button" id="stResetDemoBtn">${esc(t.guard.backToDemo || "Reset")}</button></span></div>`;
       }
       if (!this.state.activeDatasetId && meta.ignoredMetaCols && meta.ignoredMetaCols.length && t.guard && t.guard.piiShield) {
         const shown = meta.ignoredMetaCols.slice(0, 3).map(c => `«${c}»`).join(", ") + (meta.ignoredMetaCols.length > 3 ? ` (+${meta.ignoredMetaCols.length - 3})` : "");
-        banners += `<div class="bvc-st-banner ok"><div>🛡️ ${esc(tpl(t.guard.piiShield, { cols: shown }))}</div></div>`;
+        banners += `<div class="bvc-st-banner ok"><div>${esc(tpl(t.guard.piiShield, { cols: shown }))}</div></div>`;
       }
       if (!this.state.activeDatasetId && !this.smartGuideDismissed && this.state.dataset && this.state.dataset.nRows > 0) {
         const dsG = this.state.dataset;
@@ -1048,19 +1040,19 @@
         const mlUrl = { es: "/herramientas/machine-learning-redes-neuronales/", pt: "/pt/ferramentas/machine-learning-redes-neurais/", en: "/en/tools/machine-learning-neural-network-builder/", fr: "/fr/outils/machine-learning-reseaux-neurones/", de: "/de/tools/machine-learning-neuronale-netze/" }[this.lang] || "/en/tools/machine-learning-neural-network-builder/";
         const guideBtns = [];
         if (likertN >= 3) {
-          const lb = tr5("🧹 1. Limpiar Likert y bots", "🧹 1. Clean Likert & bots", "🧹 1. Limpar Likert e bots", "🧹 1. Nettoyer Likert & bots (EN)", "🧹 1. Likert & Bots bereinigen (EN)");
+          const lb = tr5("1. Limpiar Likert y bots", "1. Clean Likert & bots", "1. Limpar Likert e bots", "1. Nettoyer Likert & bots (EN)", "1. Likert & Bots bereinigen (EN)");
           guideBtns.push(`<a class="st-guard-link primary" href="${cleanerUrl}">${lb}</a>`);
         }
         if (hasGrp && (numN >= 1 || likertN >= 2) && this.moduleId !== "table1" && rts.table1 && rts.table1[this.lang]) {
-          const lb = tr5("📋 Tabla 1 en Word", "📋 Table 1 Word", "📋 Tabela 1 Word", "📋 Tableau 1 Word", "📋 Tabelle 1 Word");
+          const lb = tr5("Tabla 1 en Word", "Table 1 Word", "Tabela 1 Word", "Tableau 1 Word", "Tabelle 1 Word");
           guideBtns.push(`<a class="st-guard-link" href="${esc(rts.table1[this.lang])}">${lb}</a>`);
         }
         if (openN >= 1 && this.moduleId !== "iramuteq" && rts.iramuteq && rts.iramuteq[this.lang]) {
-          const lb = tr5(`🕸️ Preguntas abiertas (${openN}) · Texto`, `🕸️ Open text (${openN}) · Lexical`, `🕸️ Texto aberto (${openN}) · Léxico`, `🕸️ Verbatims (${openN}) · Lexical`, `🕸️ Freitext (${openN}) · Lexikalisch`);
+          const lb = tr5(`Preguntas abiertas (${openN}) · Texto`, `Open text (${openN}) · Lexical`, `Texto aberto (${openN}) · Léxico`, `Verbatims (${openN}) · Lexical`, `Freitext (${openN}) · Lexikalisch`);
           guideBtns.push(`<a class="st-guard-link" href="${esc(rts.iramuteq[this.lang])}">${lb}</a>`);
         }
         if (numN >= 2 && dsG.nRows >= 20) {
-          const lb = tr5("🧠 Predecir con AutoML / Red Neuronal", "🧠 Predict with AutoML / NN", "🧠 Prever com AutoML / Rede Neural", "🧠 Prédire avec AutoML / Réseau", "🧠 Vorhersage mit AutoML / NN");
+          const lb = tr5("Predecir con AutoML / Red Neuronal", "Predict with AutoML / NN", "Prever com AutoML / Rede Neural", "Prédire avec AutoML / Réseau", "Vorhersage mit AutoML / NN");
           guideBtns.push(`<a class="st-guard-link" href="${mlUrl}">${lb}</a>`);
         }
         if (guideBtns.length) {
@@ -1071,18 +1063,18 @@
             `Parcours suggéré (${dsG.nRows} lignes · ${numN} numériques · ${likertN} Likert · ${openN} texte ouvert) :`,
             `Empfohlener Ablauf (${dsG.nRows} Zeilen · ${numN} numerisch · ${likertN} Likert · ${openN} Freitext):`
           );
-          banners += `<div class="bvc-st-banner ok" id="stSmartGuide" style="flex-direction:column;align-items:flex-start;gap:.45rem;background:#F8FAFC;border-color:#CBD5E1;color:#0F172A;"><div style="display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px;"><span>🧭 <strong>${esc(gTitle)}</strong></span><button type="button" id="stDismissGuideBtn" style="border:none;background:transparent;color:#64748B;cursor:pointer;font-weight:700;font-size:.9rem;padding:2px 6px;" aria-label="${esc(tr5("Cerrar", "Close", "Fechar", "Fermer", "Schließen"))}">✕</button></div><div style="display:flex;flex-wrap:wrap;gap:.4rem;">${guideBtns.join("")}</div></div>`;
+          banners += `<div class="bvc-st-banner ok" id="stSmartGuide" style="flex-direction:column;align-items:flex-start;gap:.45rem;background:#F8FAFC;border-color:#CBD5E1;color:#0F172A;"><div style="display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px;"><span><strong>${esc(gTitle)}</strong></span><button type="button" id="stDismissGuideBtn" style="border:none;background:transparent;color:#64748B;cursor:pointer;font-weight:700;font-size:.9rem;padding:2px 6px;" aria-label="${esc(tr5("Cerrar", "Close", "Fechar", "Fermer", "Schließen"))}">✕</button></div><div style="display:flex;flex-wrap:wrap;gap:.4rem;">${guideBtns.join("")}</div></div>`;
         }
       }
       if (this.moduleId === "roc" && this.lastResult && Array.isArray(this.lastResult.curves)) {
         const invCurves = this.lastResult.curves.filter(c => c.invertedWarning);
         if (invCurves.length) {
           const names = invCurves.map(c => `${c.marker} (AUC=${formatCellNum(c.auc, 3, sep)})`).join(", ");
-          banners += `<div class="bvc-st-banner warn"><div>⚠️ <strong>${esc(tr5("Predictor con AUC < 0,50 (dirección inversa):", "Predictor with AUC < 0.50 (inverse direction):", "Preditor com AUC < 0,50 (direção inversa):", "Prédicteur avec AUC < 0,50 (sens inversé) :", "Prädiktor mit AUC < 0,50 (inverse Richtung):"))}</strong> ${esc(names)} — ${esc(tr5("No se invirtió en silencio; revisa si valores más bajos indican mayor riesgo.", "Not silently flipped; check whether lower values indicate higher risk.", "Não foi invertido silenciosamente; verifique se valores menores indicam maior risco.", "Non inversé silencieusement ; vérifiez si des valeurs basses indiquent un risque élevé.", "Nicht still invertiert; prüfen Sie, ob niedrigere Werte ein höheres Risiko bedeuten."))}</div></div>`;
+          banners += `<div class="bvc-st-banner warn"><div><strong>${esc(tr5("Predictor con AUC < 0,50 (dirección inversa):", "Predictor with AUC < 0.50 (inverse direction):", "Preditor com AUC < 0,50 (direção inversa):", "Prédicteur avec AUC < 0,50 (sens inversé) :", "Prädiktor mit AUC < 0,50 (inverse Richtung):"))}</strong> ${esc(names)} — ${esc(tr5("No se invirtió en silencio; revisa si valores más bajos indican mayor riesgo.", "Not silently flipped; check whether lower values indicate higher risk.", "Não foi invertido silenciosamente; verifique se valores menores indicam maior risco.", "Non inversé silencieusement ; vérifiez si des valeurs basses indiquent un risque élevé.", "Nicht still invertiert; prüfen Sie, ob niedrigere Werte ein höheres Risiko bedeuten."))}</div></div>`;
         }
       }
       if (this.moduleId === "iramuteq" && this.lastResult && this.lastResult.totalSegments > 0 && this.lastResult.retentionWarning) {
-        banners += `<div class="bvc-st-banner warn"><div>⚠️ <strong>${formatCellNum(this.lastResult.retentionPct, 1, sep)}%</strong> (${this.lastResult.classifiedCount}/${this.lastResult.totalSegments}) — ${esc(t.retentionWarn)}</div></div>`;
+        banners += `<div class="bvc-st-banner warn"><div><strong>${formatCellNum(this.lastResult.retentionPct, 1, sep)}%</strong> (${this.lastResult.classifiedCount}/${this.lastResult.totalSegments}) — ${esc(t.retentionWarn)}</div></div>`;
       }
       if (this.statusMsg) {
         banners += `<div class="bvc-st-banner info"><div>${esc(this.statusMsg)}</div></div>`;
@@ -1273,7 +1265,7 @@
       }
 
       // Always expose Manuscript Output Language inside Advanced Options too (usable on Table / Methods / Code tabs!)
-      advHtml += `<div class="st-field"><label for="stOutLangAdv">🌐 ${esc(t.outLangLabel)}</label><select id="stOutLangAdv">
+      advHtml += `<div class="st-field"><label for="stOutLangAdv">${esc(t.outLangLabel)}</label><select id="stOutLangAdv">
         <option value="en"${this.state.outLang==="en"?" selected":""}>English (PubMed)</option>
         <option value="es"${this.state.outLang==="es"?" selected":""}>Español</option>
         <option value="pt"${this.state.outLang==="pt"?" selected":""}>Português</option>
@@ -1421,18 +1413,18 @@
 
       const links = [];
       if (likert >= 3 && g.guardCleanHref) {
-        links.push(`<a class="st-guard-link primary" href="${esc(g.guardCleanHref)}">🧹 ${esc(g.guardCleanCta)}</a>`);
+        links.push(`<a class="st-guard-link primary" href="${esc(g.guardCleanHref)}">${esc(g.guardCleanCta)}</a>`);
       }
       if (openN >= 1 && this.moduleId !== "iramuteq" && routes.iramuteq && routes.iramuteq[this.lang]) {
         const iraLbl = openN === 1 && g.guardIraCtaOne ? g.guardIraCtaOne : tpl(g.guardIraCta, { open: openN });
-        links.push(`<a class="st-guard-link${links.length ? "" : " primary"}" href="${esc(routes.iramuteq[this.lang])}">🕸️ ${esc(iraLbl)}</a>`);
+        links.push(`<a class="st-guard-link${links.length ? "" : " primary"}" href="${esc(routes.iramuteq[this.lang])}">${esc(iraLbl)}</a>`);
       }
       if (hasGroups && this.moduleId !== "table1" && routes.table1 && routes.table1[this.lang]) {
-        links.push(`<a class="st-guard-link" href="${esc(routes.table1[this.lang])}">📋 ${esc(g.guardT1Cta)}</a>`);
+        links.push(`<a class="st-guard-link" href="${esc(routes.table1[this.lang])}">${esc(g.guardT1Cta)}</a>`);
       }
 
       return `<div class="st-guardrail" role="alert">
-        <h3>🧭 ${esc(g.guardTitle || t.noData)}</h3>
+        <h3>${esc(g.guardTitle || t.noData)}</h3>
         <p>${esc(reason)}</p>
         ${links.length ? `<div class="st-guard-links">${links.join("")}</div>` : ""}
       </div>`;
@@ -1499,10 +1491,10 @@
 
       const tabsHtml = `
         <div class="st-tabs" role="tablist">
-          <button type="button" role="tab" aria-selected="${tab==="figure"}" class="st-tab${tab==="figure"?" active":""}" data-tab="figure">📊 ${esc(t.tabFigure)}</button>
-          <button type="button" role="tab" aria-selected="${tab==="table"}" class="st-tab${tab==="table"?" active":""}" data-tab="table">📋 ${esc(t.tabTable)}</button>
-          <button type="button" role="tab" aria-selected="${tab==="methods"}" class="st-tab${tab==="methods"?" active":""}" data-tab="methods">✍️ ${esc(t.tabMethods)}</button>
-          <button type="button" role="tab" aria-selected="${tab==="code"}" class="st-tab${tab==="code"?" active":""}" data-tab="code">💻 ${esc(t.tabCode)}</button>
+          <button type="button" role="tab" aria-selected="${tab==="figure"}" class="st-tab${tab==="figure"?" active":""}" data-tab="figure">${esc(t.tabFigure)}</button>
+          <button type="button" role="tab" aria-selected="${tab==="table"}" class="st-tab${tab==="table"?" active":""}" data-tab="table">${esc(t.tabTable)}</button>
+          <button type="button" role="tab" aria-selected="${tab==="methods"}" class="st-tab${tab==="methods"?" active":""}" data-tab="methods">${esc(t.tabMethods)}</button>
+          <button type="button" role="tab" aria-selected="${tab==="code"}" class="st-tab${tab==="code"?" active":""}" data-tab="code">${esc(t.tabCode)}</button>
         </div>`;
 
       // 1-Tap Question Switcher right above results when IRaMuTeQ detects >= 2 open-ended questions in Excel/CSV
@@ -1514,7 +1506,7 @@
         if (openCols.length >= 2) {
           const qLbl = tpl((t.guard && t.guard.quickQLabel) || "Open question ({n}):", { n: openCols.length });
           quickQBarHtml = `<div class="st-q-bar">
-            <label for="stQuickTextCol">💬 ${esc(qLbl)}</label>
+            <label for="stQuickTextCol">${esc(qLbl)}</label>
             <select id="stQuickTextCol">
               ${openCols.map(c => `<option value="${esc(c)}"${o.textCol === c ? " selected" : ""}>${esc((ds.schema[c] && ds.schema[c].label) || c)}</option>`).join("")}
             </select>
@@ -1537,7 +1529,7 @@
           const presets = Object.values(global.BivecStudioCharts.JOURNAL_PRESETS);
           const curPresetLbl = presL[o.presetId] || (presets.find(p => p.id === o.presetId) || {}).label || o.presetId;
           bodyHtml += `<div class="st-stage-wrap">
-            <button type="button" class="st-zoom-btn" data-zoom-target="main" aria-label="${esc(t.zoomBtn || "Zoom")}">🔍 ${esc(t.zoomBtn || "Zoom")}</button>
+            <button type="button" class="st-zoom-btn" data-zoom-target="main" aria-label="${esc(t.zoomBtn || "Zoom")}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> ${esc(t.zoomBtn || "Zoom")}</button>
             <div class="st-stage" id="stMainSvgStage">${this.lastSvgInfo.svg}</div>
           </div>`;
 
@@ -1553,17 +1545,17 @@
             bodyHtml += `<div class="st-voyant-stack">
               ${this.lastSimSvgInfo ? `<div class="st-subcard">
                 <div class="st-subcard-hd">
-                  <button type="button" class="st-ov-btn" data-dl-extra="sim-png">🖼 PNG</button>
-                  <button type="button" class="st-ov-btn" data-dl-extra="sim-svg">📐 SVG</button>
-                  <button type="button" class="st-ov-btn" data-zoom-target="sim">🔍 ${esc(t.zoomBtn || "Zoom")}</button>
+                  <button type="button" class="st-ov-btn" data-dl-extra="sim-png">PNG</button>
+                  <button type="button" class="st-ov-btn" data-dl-extra="sim-svg">SVG</button>
+                  <button type="button" class="st-ov-btn" data-zoom-target="sim"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> ${esc(t.zoomBtn || "Zoom")}</button>
                 </div>
                 <div class="st-stage" id="stSimStage">${this.lastSimSvgInfo.svg}</div>
               </div>` : ""}
               <div class="st-subcard">
                 ${this.lastAfcSvgInfo ? `<div class="st-subcard-hd">
-                  <button type="button" class="st-ov-btn" data-dl-extra="afc-png">🖼 PNG</button>
-                  <button type="button" class="st-ov-btn" data-dl-extra="afc-svg">📐 SVG</button>
-                  <button type="button" class="st-ov-btn" data-zoom-target="afc">🔍 ${esc(t.zoomBtn || "Zoom")}</button>
+                  <button type="button" class="st-ov-btn" data-dl-extra="afc-png">PNG</button>
+                  <button type="button" class="st-ov-btn" data-dl-extra="afc-svg">SVG</button>
+                  <button type="button" class="st-ov-btn" data-zoom-target="afc"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> ${esc(t.zoomBtn || "Zoom")}</button>
                 </div>` : ""}
                 <div class="st-stage" id="stAfcStage">${this.lastAfcSvgInfo ? this.lastAfcSvgInfo.svg : ""}</div>
               </div>
@@ -1579,7 +1571,7 @@
                     const txt = this.highlightQuoteUnicode(q.text, q.hits);
                     const quoteStr = `[${q.docId}, ${q.classLabel}, χ²=${q.score}] "${q.text}"`;
                     return `<div class="st-quote-card">
-                      <div class="st-quote-meta"><span><strong>${esc(q.classLabel)}</strong> · ${esc(q.docId)} · χ²=${q.score}</span><button type="button" class="st-ov-btn" data-copy-q="${esc(quoteStr)}" title="${esc(t.copyQuote)}">📋</button></div>
+                      <div class="st-quote-meta"><span><strong>${esc(q.classLabel)}</strong> · ${esc(q.docId)} · χ²=${q.score}</span><button type="button" class="st-ov-btn" data-copy-q="${esc(quoteStr)}" title="${esc(t.copyQuote)}"></button></div>
                       <div>${txt}</div>
                     </div>`;
                   }).join("")}
@@ -1591,9 +1583,9 @@
           // Collapsible Pre-Print + Font Scale + Manuscript Language Drawer
           bodyHtml += `<details class="st-preprint-box" id="stPreprintBox"${this.state.preprintOpen ? " open" : ""}>
             <summary>
-              <span>🎨 ${esc(t.preprintSummary || t.preprintTitle)} · <span style="font-weight:500;color:#475569;">${esc(curPresetLbl)}</span></span>
+              <span>${esc(t.preprintSummary || t.preprintTitle)} · <span style="font-weight:500;color:#475569;">${esc(curPresetLbl)}</span></span>
               <span style="display:inline-flex;align-items:center;gap:.5rem;">
-                <span class="st-preflight ${pf.ok ? "ok" : "warn"}">${pf.ok ? "✓" : "⚠"} ${formatCellNum(pf.effectivePt, 1, sep)} pt</span>
+                <span class="st-preflight ${pf.ok ? "ok" : "warn"}">${pf.ok ? "✓" : ""} ${formatCellNum(pf.effectivePt, 1, sep)} pt</span>
                 <span style="font-size:.74rem;color:#142B47;font-weight:600;">${esc(t.preprintCustomize || "Customize")} ▾</span>
               </span>
             </summary>
@@ -1621,14 +1613,14 @@
               </label>
               <label>${esc(t.cbLabel)}
                 <select class="st-select" id="stCbSel" style="min-height:32px;font-size:.76rem;">
-                  <option value="normal"${o.colorblind==="normal"?" selected":""}>👁 ${esc(t.cbNormal)}</option>
-                  <option value="deuter"${o.colorblind==="deuter"?" selected":""}>👁 ${esc(t.cbDeuter)}</option>
-                  <option value="protan"${o.colorblind==="protan"?" selected":""}>👁 ${esc(t.cbProtan)}</option>
-                  <option value="tritan"${o.colorblind==="tritan"?" selected":""}>👁 ${esc(t.cbTritan)}</option>
-                  <option value="bw"${o.colorblind==="bw"?" selected":""}>🖨 ${esc(t.cbBw)}</option>
+                  <option value="normal"${o.colorblind==="normal"?" selected":""}>${esc(t.cbNormal)}</option>
+                  <option value="deuter"${o.colorblind==="deuter"?" selected":""}>${esc(t.cbDeuter)}</option>
+                  <option value="protan"${o.colorblind==="protan"?" selected":""}>${esc(t.cbProtan)}</option>
+                  <option value="tritan"${o.colorblind==="tritan"?" selected":""}>${esc(t.cbTritan)}</option>
+                  <option value="bw"${o.colorblind==="bw"?" selected":""}>${esc(t.cbBw)}</option>
                 </select>
               </label>
-              <label>🌐 ${esc(t.outLangLabel)}
+              <label>${esc(t.outLangLabel)}
                 <select class="st-select" id="stOutLangSel" style="min-height:32px;font-size:.76rem;">
                   <option value="en"${this.state.outLang==="en"?" selected":""}>English (PubMed)</option>
                   <option value="es"${this.state.outLang==="es"?" selected":""}>Español</option>
@@ -1666,8 +1658,8 @@
         bodyHtml = `
           <div class="st-methods-box" id="stMethodsBox">${esc(mText)}</div>
           <div style="display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.9rem;">
-            <button type="button" class="st-btn st-btn-sm" id="stCopyMethodsBtn">📋 ${esc(t.copyMethods)}</button>
-            <button type="button" class="st-btn st-btn-sm" id="stCopyApaBtn">📖 ${esc(t.copyApa)}</button>
+            <button type="button" class="st-btn st-btn-sm" id="stCopyMethodsBtn">${esc(t.copyMethods)}</button>
+            <button type="button" class="st-btn st-btn-sm" id="stCopyApaBtn">${esc(t.copyApa)}</button>
             <button type="button" class="st-btn st-btn-sm" id="stCopyVanBtn">${esc(t.copyVan)}</button>
             <button type="button" class="st-btn st-btn-sm" id="stCopyBibBtn">${esc(t.copyBib)}</button>
           </div>
@@ -1679,11 +1671,11 @@
         const pyCode = global.BivecStudioCodegen.generatePythonScript(this.moduleId, this.state, this.lastResult);
         bodyHtml = `<div class="st-code-grid">
           <div class="st-code-card">
-            <div class="st-code-hd"><span>R Studio (.R)</span><button type="button" class="st-btn st-btn-sm" id="stCopyRBtn" style="min-height:26px;">📋 ${esc(t.copyR)}</button></div>
+            <div class="st-code-hd"><span>R Studio (.R)</span><button type="button" class="st-btn st-btn-sm" id="stCopyRBtn" style="min-height:26px;">${esc(t.copyR)}</button></div>
             <pre class="st-code-pre" id="stRPre">${esc(rCode)}</pre>
           </div>
           <div class="st-code-card">
-            <div class="st-code-hd"><span>Python (.py · SciPy)</span><button type="button" class="st-btn st-btn-sm" id="stCopyPyBtn" style="min-height:26px;">📋 ${esc(t.copyPy)}</button></div>
+            <div class="st-code-hd"><span>Python (.py · SciPy)</span><button type="button" class="st-btn st-btn-sm" id="stCopyPyBtn" style="min-height:26px;">${esc(t.copyPy)}</button></div>
             <pre class="st-code-pre" id="stPyPre">${esc(pyCode)}</pre>
           </div>
         </div>`;
@@ -1693,21 +1685,21 @@
       const exportStrip = isErrorState ? "" : `
         <div class="st-export-row">
           <div class="st-export-actions">
-            <button type="button" class="st-btn st-btn-ok" id="stDlZipPro">📦 ${esc(t.dlZipPro)}</button>
+            <button type="button" class="st-btn st-btn-ok" id="stDlZipPro">${esc(t.dlZipPro)}</button>
             <details class="st-dl-dd" id="stFreeMenu">
               <summary class="st-btn">⬇ ${esc(t.dlFreeMenu || "Free download")} ▾</summary>
               <div class="st-dl-menu">
-                ${this.lastSvgInfo ? `<button type="button" id="stDlPngFree">🖼 ${esc(t.dlPngFree)}</button>` : ""}
-                ${this.lastSvgInfo ? `<button type="button" id="stDlSvgFree">📐 ${esc(t.dlSvgFree)}</button>` : ""}
-                <button type="button" id="stCopyTblFree">📋 ${esc(t.copyTable)}</button>
-                ${hasRows ? `<button type="button" id="stExportSavBtn">💾 ${esc(t.exportSav)}</button>` : ""}
-                <button type="button" id="stProformaBtn">📄 ${esc(t.proformaBtn)}</button>
+                ${this.lastSvgInfo ? `<button type="button" id="stDlPngFree">${esc(t.dlPngFree)}</button>` : ""}
+                ${this.lastSvgInfo ? `<button type="button" id="stDlSvgFree">${esc(t.dlSvgFree)}</button>` : ""}
+                <button type="button" id="stCopyTblFree">${esc(t.copyTable)}</button>
+                ${hasRows ? `<button type="button" id="stExportSavBtn">${esc(t.exportSav)}</button>` : ""}
+                <button type="button" id="stProformaBtn">${esc(t.proformaBtn)}</button>
               </div>
             </details>
           </div>
           <div class="st-cite-mini">
             <span>✓ ${esc(t.verifiedParity)}</span>
-            <button type="button" class="st-ov-btn" id="stQuickCiteBtn">📖 ${esc(t.copyApa)}</button>
+            <button type="button" class="st-ov-btn" id="stQuickCiteBtn">${esc(t.copyApa)}</button>
           </div>
         </div>`;
 

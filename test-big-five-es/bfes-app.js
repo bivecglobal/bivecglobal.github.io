@@ -226,12 +226,12 @@ async function ensurePdfLibs(needViewer) {
     await loadScriptOnce("https://cdn.jsdelivr.net/npm/jspdf-autotable@5.0.2/dist/jspdf.plugin.autotable.min.js");
   }
   if (needViewer && typeof pdfjsLib === "undefined") {
-    await loadScriptOnce("/shared/bivec-pdfjs.js?v=20261227v291"); await window.BivecLoadPdfJs();
+    await loadScriptOnce("/shared/bivec-pdfjs.js?v=20261227v292"); await window.BivecLoadPdfJs();
   }
 }
 async function ensureBatteryZipLib() {
   if (!window.BivecBatteryZip) {
-    await loadScriptOnce("../shared/bivec-battery-zip.js?v=20261227v291");
+    await loadScriptOnce("../shared/bivec-battery-zip.js?v=20261227v292");
   }
 }
 async function ensureExcelLib() {
@@ -879,7 +879,7 @@ function renderCreatedStudy(s, isLogged) {
     directEl.href = `${s.partUrl}&directo=1`;
   }
   document.getElementById("waPartLink").href = `https://wa.me/?text=${encodeURIComponent(`Hola, te comparto el enlace para completar el Test Big Five (BF-ES · ${s.code}): ${s.partUrl}`)}`;
-  document.getElementById("waKeyLink").href = `https://wa.me/?text=${encodeURIComponent(`⚠️ SOLO PARA TI (NO REENVIAR A PARTICIPANTES)\nPanel privado BIVEC BF-ES (${s.code}):\n${s.panelUrl}`)}`;
+  document.getElementById("waKeyLink").href = `https://wa.me/?text=${encodeURIComponent(`[AVISO PRIVADO — NO REENVIAR A PARTICIPANTES]\nPanel privado BIVEC BF-ES (${s.code}):\n${s.panelUrl}`)}`;
   const claimEl = document.getElementById("claimSuiteLink");
   const backupEl = document.getElementById("guestKeyBackup");
   const noteEl = document.getElementById("shareSuiteNote");
@@ -1669,7 +1669,7 @@ function renderReport(useStd, opts = {}) {
       return `
       <div id="repProtoTabsWrap" class="bat-stage-bar no-print">
         <span class="bat-stage-btn active"><span>${isStage2 ? "2" : "1"}. Big Five</span><span class="bat-stage-tag">Viendo</span></span>
-        <a class="bat-stage-btn" href="${partnerUrl}"><span>${isStage2 ? "1" : "2"}. ${pTitleLbl}</span>${hasAlert ? `<span class="bat-alert-tag">⚠ Alerta Preg. 9</span>` : `<span class="bat-stage-tag">${bat.partner_protocol_id ? (isStage2 ? "Ver parte 1 ›" : "Ver parte 2 ›") : (/^IND-/i.test(PANEL_CODE || "") ? "Pendiente · Abrir ›" : "Abrir grupo ›")}</span>`}</a>
+        <a class="bat-stage-btn" href="${partnerUrl}"><span>${isStage2 ? "1" : "2"}. ${pTitleLbl}</span>${hasAlert ? `<span class="bat-alert-tag"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em;margin-right:4px;" aria-hidden="true"><polygon points="7.9 2 16.1 2 22 7.9 22 16.1 16.1 22 7.9 22 2 16.1 2 7.9 7.9 2"/><path d="M12 8v5"/><circle cx="12" cy="16.5" r="0.85" fill="currentColor" stroke="none"/></svg>Alerta Preg. 9</span>` : `<span class="bat-stage-tag">${bat.partner_protocol_id ? (isStage2 ? "Ver parte 1 ›" : "Ver parte 2 ›") : (/^IND-/i.test(PANEL_CODE || "") ? "Pendiente · Abrir ›" : "Abrir grupo ›")}</span>`}</a>
         ${(bat.partner_protocol_id && isPartnerClinical) ? `<button type="button" class="btn btn-soft btn-sm" style="margin-left:auto;min-height:34px;font-size:0.76rem;" onclick="downloadCombinedSinglePdfBf(this)">Descargar ambos en 1 PDF</button>` : ""}
         ${/^IND-/i.test(PANEL_CODE || "") ? `<button type="button" class="btn btn-ghost btn-sm" style="min-height:34px;font-size:0.76rem;" onclick="openPanelConsentAnexo()">Consentimiento</button>` : ""}
       </div>`;
@@ -4920,7 +4920,7 @@ function openPanelLocalRoster() {
   };
   if (typeof window.XLSX !== "undefined") { runModal(); return; }
   const s = document.createElement("script");
-  s.src = "/shared/vendor/xlsx-0.20.3.full.min.js?v=20261227v291";
+  s.src = "/shared/vendor/xlsx-0.20.3.full.min.js?v=20261227v292";
   s.onload = runModal;
   s.onerror = runModal;
   document.head.appendChild(s);

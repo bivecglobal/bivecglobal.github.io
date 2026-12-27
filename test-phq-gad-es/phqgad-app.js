@@ -1246,7 +1246,7 @@ function renderReportView() {
 
 async function ensureBatteryZipLib() {
   if (!window.BivecBatteryZip) {
-    await loadScript("../shared/bivec-battery-zip.js?v=20261227v291");
+    await loadScript("../shared/bivec-battery-zip.js?v=20261227v292");
   }
 }
 
@@ -1345,7 +1345,8 @@ function renderClinicalLongitudinalCard() {
   const takeTabs = pts.map(p => {
     const active = Number(p.id) === Number(curId);
     const dtS = p.created_at ? new Date(p.created_at * 1000).toLocaleDateString("es-EC", { day: "2-digit", month: "2-digit" }) : "";
-    return `<button type="button" onclick="openPanelRow(${p.id}, ${isInd ? "true" : "false"})" style="min-height:30px;padding:0 0.6rem;border-radius:999px;font:inherit;font-size:0.74rem;font-weight:600;cursor:pointer;border:1px solid ${active ? "#142B47" : "#CBD5E1"};background:${active ? "#142B47" : "#fff"};color:${active ? "#fff" : "#334155"};">T${p.t_index}${dtS ? " · " + dtS : ""}${p.item9_alert ? " ⚠" : ""}</button>`;
+    const alertIco = p.item9_alert ? ' <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-0.16em;color:#991B1B;" aria-label="Alerta Ítem 9"><polygon points="7.9 2 16.1 2 22 7.9 22 16.1 16.1 22 7.9 22 2 16.1 2 7.9 7.9 2"/><path d="M12 8v5"/><circle cx="12" cy="16.5" r="0.85" fill="currentColor" stroke="none"/></svg>' : "";
+    return `<button type="button" onclick="openPanelRow(${p.id}, ${isInd ? "true" : "false"})" style="min-height:30px;padding:0 0.6rem;border-radius:999px;font:inherit;font-size:0.74rem;font-weight:600;cursor:pointer;border:1px solid ${active ? "#142B47" : "#CBD5E1"};background:${active ? "#142B47" : "#fff"};color:${active ? "#fff" : "#334155"};">T${p.t_index}${dtS ? " · " + dtS : ""}${alertIco}</button>`;
   }).join("");
 
   const pdfHint = pro
@@ -2043,7 +2044,7 @@ function loadScript(src) {
 async function ensurePdfLibs(needPreview) {
   await loadScript("https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js");
   await loadScript("https://cdn.jsdelivr.net/npm/jspdf-autotable@5.0.2/dist/jspdf.plugin.autotable.min.js");
-  if (needPreview) { await loadScript("/shared/bivec-pdfjs.js?v=20261227v291"); await window.BivecLoadPdfJs(); }
+  if (needPreview) { await loadScript("/shared/bivec-pdfjs.js?v=20261227v292"); await window.BivecLoadPdfJs(); }
 }
 function closePdfPreview(fromPopState) {
   const m = document.getElementById("pdfModal");
@@ -3878,7 +3879,7 @@ function openPanelLocalRoster() {
   if (!window.BivecLocalRoster) { showToast("Cargando lista de nombres...", true); return; }
   const st = STATE.panelData?.study || {};
   const modeParam = `&mode=${encodeURIComponent(instrumentIdToMode(st.instrument_id || "phq-gad-es-1.0"))}`;
-  loadScript("/shared/vendor/xlsx-0.20.3.full.min.js?v=20261227v291").catch(() => {}).finally(() => {
+  loadScript("/shared/vendor/xlsx-0.20.3.full.min.js?v=20261227v292").catch(() => {}).finally(() => {
     const fn = window.BivecLocalRoster.count() > 0 ? window.BivecLocalRoster.openLoadModal : window.BivecLocalRoster.openPrepModal;
     fn({
       studyCode: STATE.panelCode,

@@ -158,9 +158,9 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v291" />
-  <script src="/shared/bivec-chrome.js?v=20261227v291" defer></script>
-<script src="/shared/bivec-docx-apa7.js?v=20261227v291" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v292" />
+  <script src="/shared/bivec-chrome.js?v=20261227v292" defer></script>
+<script src="/shared/bivec-docx-apa7.js?v=20261227v292" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--muted-2:#64748B;--brand:#142B47;--brand-hover:#0F2138;--brand-soft:#EEF3F9;--ok:#0F766E;--ok-soft:#ECFDF5;--warn:#92400E;--warn-soft:#FFFBEB;--err:#991B1B;--err-soft:#FEF2F2;--line:#E2E8F0;--line-strong:#CBD5E1;--font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -385,13 +385,15 @@
     </section>
   </div>
 
-  <article class="info-sec">
+  <details class="info-sec bvc-info-fold">
+    <summary><h2>Criterios de Fornell-Larcker (1981) para reportar AVE y CR</h2></summary>
+    <div class="bvc-info-body">
     <figure style="margin:0 0 1.65rem;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:16px;padding:1rem;text-align:center;">
       <img src="/herramientas/img/guia-ave-fiabilidad-compuesta-apa7.webp" width="1200" height="1500" loading="lazy" decoding="async" alt="Fórmulas y puntos de corte de AVE, Fiabilidad Compuesta CR y criterio Fornell-Larcker" style="width:100%;max-width:520px;height:auto;border-radius:10px;border:1px solid #E2E8F0;display:block;margin:0 auto;" />
       <figcaption style="margin-top:.7rem;font-size:.82rem;color:#475569;max-width:66ch;margin-left:auto;margin-right:auto;">Guía visual rápida: ecuaciones exactas de <strong>AVE</strong>, <strong>Fiabilidad Compuesta (CR)</strong> y comprobación discriminante √AVE.</figcaption>
     </figure>
 
-    <h2>Criterios de Fornell-Larcker (1981) para reportar AVE y CR</h2>
+    
     
     <p>En modelos de ecuaciones estructurales (SEM) y análisis factorial confirmatorio (AFC), la <strong>Varianza Media Extraída (AVE)</strong> mide cuánta varianza de los ítems explica el factor frente al error, y la <strong>Fiabilidad Compuesta (CR u Omega AFC)</strong> estima la consistencia interna sin asumir que todos los ítems pesan igual.</p>
     <details class="tech-det"><summary>Ver fórmulas exactas de AVE, CR y Fornell-Larcker</summary>
@@ -416,7 +418,8 @@
     <div class="byline">
       <span>Autoría metodológica: <a href="/nosotros/">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer">ORCID 0009-0001-3526-946X</a> · BIVEC Open Lab · 100 % local, sin subir datos)</span>
     </div>
-  </article>
+  </div>
+  </details>
 
   <section class="bvc-calc-bridge" aria-label="Tests validados y suite gratuita de BIVEC Open Lab">
     <h2>¿Necesitas recolectar tus datos con un test validado y gratis (0 PII)?</h2>
@@ -516,7 +519,7 @@
   </div>
 </footer>
 <!-- BIVEC:FOOTER:END -->
-<script src="/shared/bivec-stats-core.js?v=20261227v291"></script>
+<script src="/shared/bivec-stats-core.js?v=20261227v292"></script>
 <script>
 (function(){
   var S = window.BivecStatsCore, LAST = null;

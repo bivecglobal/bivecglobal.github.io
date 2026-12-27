@@ -145,17 +145,17 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}body{margin:0;background:#FFFFFF;color:#0F172A;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v291" />
-  <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v291" />
-  <script src="/shared/bivec-chrome.js?v=20261227v291" defer></script>
-  <link rel="stylesheet" href="/shared/studio/bivec-studio-ml.css?v=20261227v291" />
-  <script src="/shared/bivec-docx-apa7.js?v=20261227v291" defer></script>
-  <script src="/shared/bivec-paywall.js?v=20261227v291" defer></script>
-  <script src="/shared/studio/bivec-studio-io.js?v=20261227v291" defer></script>
-  <script src="/shared/studio/bivec-studio-export.js?v=20261227v291" defer></script>
-  <script src="/shared/studio/bivec-studio-ml.js?v=20261227v291" defer></script>
-  <script src="/shared/studio/bivec-studio-ml-charts.js?v=20261227v291" defer></script>
-  <script src="/shared/studio/bivec-studio-ml-ui.js?v=20261227v291" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v292" />
+  <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v292" />
+  <script src="/shared/bivec-chrome.js?v=20261227v292" defer></script>
+  <link rel="stylesheet" href="/shared/studio/bivec-studio-ml.css?v=20261227v292" />
+  <script src="/shared/bivec-docx-apa7.js?v=20261227v292" defer></script>
+  <script src="/shared/bivec-paywall.js?v=20261227v292" defer></script>
+  <script src="/shared/studio/bivec-studio-io.js?v=20261227v292" defer></script>
+  <script src="/shared/studio/bivec-studio-export.js?v=20261227v292" defer></script>
+  <script src="/shared/studio/bivec-studio-ml.js?v=20261227v292" defer></script>
+  <script src="/shared/studio/bivec-studio-ml-charts.js?v=20261227v292" defer></script>
+  <script src="/shared/studio/bivec-studio-ml-ui.js?v=20261227v292" defer></script>
   <!-- BIVEC:CHROME:END -->
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
@@ -210,7 +210,7 @@
 
 <main id="main-content" class="bvc-st-main">
   <div class="bvc-st-top">
-    <span class="bvc-st-trust">🔒 100 % local · 0 bytes subidos · AutoML + Redes Neuronales + ONNX (MIT)</span>
+    <span class="bvc-st-trust"><svg class="bvc-inline-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>100 % local · 0 bytes subidos · AutoML + Redes Neuronales + ONNX (MIT)</span>
     <div class="bvc-st-langs" aria-label="Idioma"><a class="bvc-st-lang active" href="/herramientas/machine-learning-redes-neuronales/" hreflang="es" aria-current="page">ES</a><a class="bvc-st-lang" href="/pt/ferramentas/machine-learning-redes-neurais/" hreflang="pt">PT</a><a class="bvc-st-lang" href="/en/tools/machine-learning-neural-network-builder/" hreflang="en">EN</a><a class="bvc-st-lang" href="/fr/outils/machine-learning-reseaux-neurones/" hreflang="fr">FR</a><a class="bvc-st-lang" href="/de/tools/machine-learning-neuronale-netze/" hreflang="de">DE</a></div>
   </div>
 
@@ -225,8 +225,10 @@
     <div class="bvc-st-panel"><p style="margin:0;font-size:.88rem;color:#475569;">Cargando motor estadístico local (0 bytes subidos)...</p></div>
   </section>
 
-    <section class="st-guide" aria-labelledby="stGuideTitle">
-    <h2 id="stGuideTitle">Guía metodológica: AutoML, Redes Neuronales Profundas y reporte TRIPOD-AI sin código</h2>
+    <details class="st-guide st-guide-fold">
+    <summary class="st-guide-sum"><h2 id="stGuideTitle">Guía metodológica: AutoML, Redes Neuronales Profundas y reporte TRIPOD-AI sin código</h2></summary>
+    <div class="st-guide-body">
+    
     <p>El módulo de <strong>Machine Learning y Redes Neuronales</strong> de BIVEC Studio permite entrenar, comparar y auditar modelos predictivos directamente en tu navegador sin subir un solo byte a servidores externos. Está pensado para investigadores de ciencias de la salud, psicología, educación y ciencias sociales que necesitan ir más allá de la regresión lineal clásica sin depender de entornos complejos en la nube ni exponer bases clínicas o institucionales.</p>
     <h3>1. Arquitectura multinivel MIT y validación cruzada sin fuga de datos</h3>
     <ul>
@@ -239,7 +241,8 @@
     <h3>3. Lista de verificación TRIPOD-AI, privacidad 0-Upload y reproducibilidad en PyTorch / R</h3>
     <p>Para cumplir con los estándares <strong>TRIPOD-AI</strong> (Collins et al., 2024) y APA 7 en tesis o revistas revisadas por pares, reporta siempre el tamaño muestral efectivo, el esquema de partición estratificada (<em>k</em>-fold CV), la estrategia de imputación dentro de cada pliegue, la métrica fuera de muestra (<em>out-of-fold</em>) y la calibración del modelo. Cada ejecución genera código reproducible en <strong>Python (<code>scikit-learn</code> + <code>PyTorch nn.Module</code>)</strong>, <strong>R (<code>tidymodels</code>)</strong>, figuras vectoriales/600 DPI y un archivo portable <code>.bivec-model.json</code> bajo licencia MIT. Todo el cálculo se ejecuta 100 % en la memoria RAM local (compatible con LOPDP, LFPDPPP, RGPD, HIPAA y comités de ética CEISH/IRB).</p>
     <p>Antes de modelar, limpia tus respuestas Likert en <a href="/herramientas/limpiar-encuestas-excel/">Limpiar Encuestas Excel</a>, describe tu cohorte en <a href="/herramientas/tabla-1-clinica/">Tabla 1 Clínica</a> o contrasta el rendimiento de tus puntuaciones predictivas en <a href="/herramientas/curva-roc-delong/">Curva ROC + DeLong</a>.</p>
-  </section>
+  </div>
+  </details>
 
   <section class="st-faq" aria-labelledby="stFaqTitle">
     <h2 id="stFaqTitle">Preguntas frecuentes</h2>
