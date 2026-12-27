@@ -53,7 +53,7 @@
     .eyebrow { display:inline-flex; align-items:center; gap:0.45rem; font-size:0.78rem; font-weight:500; color:var(--muted); background:#fff; border:1px solid var(--line); padding:0.28rem 0.78rem; border-radius:999px; margin-bottom:1.05rem; box-shadow:0 1px 2px rgba(15,23,42,0.04); }
     .eyebrow-dot { width:6px; height:6px; border-radius:50%; background:var(--ok); }
     h1 { font-size:clamp(1.85rem, 3.8vw, 2.45rem); font-weight:600; letter-spacing:-0.03em; line-height:1.12; margin:0 0 0.65rem; color:var(--ink); }
-    .lead { font-size:1rem; color:var(--muted); line-height:1.64; margin:0 0 1.65rem; max-width:60ch; }
+    .lead { font-size:1rem; color:var(--muted); line-height:1.64; margin:0 0 0.95rem; max-width:60ch; }
 
     /* TABS PRINCIPALES CLAROS */
     .tabs { display:inline-flex; gap:0.3rem; background:var(--subtle); border:1px solid var(--line); padding:0.28rem; border-radius:12px; margin-bottom:1.35rem; }
@@ -107,7 +107,7 @@
     /* DROPZONE ULTRA CLARA */
     .dropzone {
       display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0.35rem;
-      padding:1.55rem 1.25rem; border:1.5px dashed var(--line-strong); border-radius:12px;
+      padding:1.55rem 1.25rem; margin-bottom:0.95rem; border:1.5px dashed var(--line-strong); border-radius:12px;
       background:var(--subtle); text-align:center; cursor:pointer; transition:border-color 0.15s, background 0.15s;
     }
     .dropzone:hover, .dropzone.drag { border-color:var(--brand); background:#EEF2F7; }

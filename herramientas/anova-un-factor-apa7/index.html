@@ -329,7 +329,7 @@
           <div class="kpi"><span>Levene (p) <button type="button" class="bvc-q-btn" aria-label="¿Para qué sirve Levene en ANOVA?" data-bvc-tip="Comprueba si los grupos tienen varianzas similares. Si p ≥ 0,05 usa ANOVA clásico + Tukey HSD; si p < 0,05 conviene ANOVA de Welch o Kruskal-Wallis.">?</button></span><strong id="k4">--</strong></div>
         </div>
         <div id="verdict" class="verdict"></div>
-        <div class="tbl-wrap"><table><thead><tr><th>Fuente</th><th>SC</th><th>gl</th><th>MC</th><th>F</th><th>p</th></tr></thead><tbody id="anovaBody"></tbody></table></div>
+        <div class="tbl-wrap" style="margin-bottom:.55rem;"><table><thead><tr><th>Fuente</th><th>SC</th><th>gl</th><th>MC</th><th>F</th><th>p</th></tr></thead><tbody id="anovaBody"></tbody></table></div>
         <h3 style="font-size:.9rem;margin:.7rem 0 .45rem;color:var(--brand);">Descriptivos por grupo</h3>
         <div class="tbl-wrap"><table><thead><tr><th>Grupo</th><th>n</th><th>M</th><th>DE</th><th>EE</th></tr></thead><tbody id="descBody"></tbody></table></div>
         <h3 style="font-size:.9rem;margin:.7rem 0 .45rem;color:var(--brand);">Comparaciones múltiples Tukey-Kramer HSD</h3>
@@ -352,7 +352,7 @@
     <div class="formula-box">F = MC_entre / MC_dentro  ·  η² = SC_entre / SC_total  ·  ω² = (SC_entre - gl_entre·MC_dentro) / (SC_total + MC_dentro)</div>
     <h3>Ejemplo real de salida en formato APA 7</h3>
     <div class="tbl-wrap"><table><thead><tr><th>Fuente de variación</th><th>SC</th><th>gl</th><th>MC</th><th>F</th><th>p</th></tr></thead><tbody><tr><td><strong>Entre grupos</strong></td><td>1543,40</td><td>2</td><td>771,70</td><td>55,371</td><td>&lt; 0,001</td></tr><tr><td><strong>Dentro de grupos</strong></td><td>376,30</td><td>27</td><td>13,94</td><td>--</td><td>--</td></tr><tr><td><strong>Total</strong></td><td>1919,70</td><td>29</td><td>--</td><td>--</td><td>--</td></tr></tbody></table></div>
-    <p style="font-size:.82rem;color:var(--muted);margin-top:-.45rem;"><em>Nota.</em> η² = 0,804, ω² = 0,784, f de Cohen = 2,025. Paridad verificada contra scipy.stats.f_oneway y scipy.stats.tukey_hsd (tolerancia < 10⁻⁷).</p>
+    <p style="font-size:.82rem;color:var(--muted);margin:0 0 .95rem;"><em>Nota.</em> η² = 0,804, ω² = 0,784, f de Cohen = 2,025. Paridad verificada contra scipy.stats.f_oneway y scipy.stats.tukey_hsd (tolerancia < 10⁻⁷).</p>
 
     <h3>Preguntas frecuentes</h3>
     <div class="faq-list">

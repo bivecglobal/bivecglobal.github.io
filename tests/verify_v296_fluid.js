@@ -253,7 +253,7 @@ async function check(name, fn) {
     assert.deepStrictEqual(Array.from(assets["bivec-chrome.css"]), ["20261227v298"], "bivec-chrome.css must be v20261227v298");
     assert.deepStrictEqual(Array.from(assets["bivec-chrome.js"]), ["20261227v298"], "bivec-chrome.js must be v20261227v298");
     const cat = JSON.parse(read("catalog-source.json"));
-    assert.strictEqual(cat.release, "29.8");
+    assert.strictEqual(cat.release, "29.9");
     assert.strictEqual(cat.pricing_usd.free_group_cap, 200);
     assert.strictEqual(cat.pricing_usd.study_pass_one_time, 29);
     assert.strictEqual(cat.pricing_usd.pro_annual, 149);
@@ -273,7 +273,44 @@ async function check(name, fn) {
     }
   });
 
-  console.log(`\nALL ${passed}/${passed} v29.6 FLUIDITY 0.0s & CMD+K CHECKS PASSED!`);
+  // 9. v29.9 Zero-overlap & positive spacing across dropzones, details boxes, rotated mobile arrows, and table footnotes
+  await check("9. v29.9 zero-overlap spacing across colaborar, burnout-laboral, developers, app, v, en, regema & APA 7 calculators", () => {
+    const colab = read("colaborar/index.html");
+    const colabCss = read("colaborar/colaborar-app.css");
+    assert(colab.includes("/colaborar/colaborar-app.css?v=20261227v299"), "colaborar/index.html must load v299 CSS");
+    assert(!colab.includes("margin:-0.25rem") && !colab.includes("margin:-0.6rem"), "colaborar/index.html must have zero negative margins");
+    assert(colabCss.includes("margin-bottom:0.95rem"), "colaborar .dropzone must have explicit positive margin-bottom");
+
+    const burn = read("burnout-laboral/index.html");
+    assert(burn.includes('margin:0.85rem 0 1.15rem;border:1px solid var(--line);border-radius:12px;'), "burnout-laboral details block above .geo-ans must have positive margin-bottom");
+
+    const dev = read("developers/index.html");
+    assert(dev.includes(".arch-arr { width:28px; height:28px;"), "developers mobile .arch-arr must have compact bounded dimensions");
+
+    const app = read("app/index.html");
+    assert(!app.includes(".summary-strip { font-size:0.81rem; color:var(--muted); margin:-0.65rem"), "app .summary-strip must not use fragile negative top margin");
+
+    const vHtml = read("v/index.html");
+    assert(!vHtml.includes("margin:-.45rem 0 .85rem;"), "v/index.html frozen table note must not use negative top margin");
+
+    const reg = read("burnout-laboral/meta-analisis-regema/index.html");
+    assert(!reg.includes("margin:-.6rem 0 1rem"), "meta-analisis-regema .tbl-foot must not use negative top margin");
+
+    for (const rel of [
+      "herramientas/anova-un-factor-apa7/index.html",
+      "herramientas/kmo-bartlett-online/index.html",
+      "herramientas/kruskal-wallis-apa7/index.html",
+      "herramientas/potencia-estadistica-gpower/index.html",
+      "herramientas/prueba-wilcoxon-apa7/index.html",
+      "herramientas/regresion-lineal-simple-apa7/index.html",
+      "herramientas/t-de-student-apa7/index.html",
+      "herramientas/tabla-descriptivos-correlaciones-apa7/index.html"
+    ]) {
+      assert(!read(rel).includes("margin-top:-.45rem"), `${rel} Nota. must not use negative margin-top`);
+    }
+  });
+
+  console.log(`\nALL ${passed}/${passed} v29.6-v29.9 FLUIDITY, CMD+K & SPACING CHECKS PASSED!`);
 })().catch((err) => {
   console.error("v29.6 VERIFICATION FAILED:", err);
   process.exit(1);

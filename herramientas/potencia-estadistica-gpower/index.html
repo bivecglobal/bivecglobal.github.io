@@ -317,11 +317,11 @@
           <option value="chi2">Chi-cuadrado de contingencia / bondad (w de Cohen)</option>
         </select>
       </div>
-      <div class="in-row">
+      <div class="in-row" style="margin-bottom:.5rem;">
         <div class="field"><label for="inEff" id="lblEff"><span id="lblEffTxt">Tamaño del efecto (d de Cohen)</span> <button type="button" class="bvc-q-btn" aria-label="¿Qué es el tamaño del efecto?" data-bvc-tip="Qué tan grande esperas que sea la diferencia o relación real en tu estudio. Si no tienes un estudio previo, haz clic en «Mediano (recomendado)» — es el estándar en tesis.">?</button></label><input id="inEff" type="number" step="0.01" min="0.05" max="3" value="0.50" oninput="syncEffChips();runCalc()" /></div>
         <div class="field"><label for="inAlpha">Nivel de significancia (α) <button type="button" class="bvc-q-btn" aria-label="¿Qué es alfa?" data-bvc-tip="Margen de falso positivo tolerado. En el 95 % de las tesis y artículos se deja en 0,05 (estándar).">?</button></label><select id="inAlpha" onchange="runCalc()"><option value="0.05" selected>0,05 (Estándar)</option><option value="0.01">0,01 (Estricto)</option><option value="0.10">0,10 (Exploratorio)</option></select></div>
       </div>
-      <div id="effChips" style="display:flex;flex-wrap:wrap;gap:.4rem;margin:-.2rem 0 .75rem;" role="group" aria-label="Elegir tamaño del efecto en 1 clic">
+      <div id="effChips" style="display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .85rem;" role="group" aria-label="Elegir tamaño del efecto en 1 clic">
         <button type="button" class="mpill" id="chipS" onclick="pickEffPreset(0)" style="padding:.32rem .68rem;font-size:.77rem;">Pequeño (0,20)</button>
         <button type="button" class="mpill active" id="chipM" onclick="pickEffPreset(1)" style="padding:.32rem .68rem;font-size:.77rem;">Mediano · recomendado (0,50)</button>
         <button type="button" class="mpill" id="chipL" onclick="pickEffPreset(2)" style="padding:.32rem .68rem;font-size:.77rem;">Grande (0,80)</button>
@@ -363,8 +363,8 @@
     <p>A diferencia de las fórmulas genéricas de proporciones (Cochran), el análisis de potencia a priori (estilo G*Power 3.1) calcula el tamaño muestral mínimo exacto necesario para detectar un efecto real con una probabilidad 1 - β (estándar 80 % o 90 %) usando las distribuciones t, F y χ² no centrales exactas. BIVEC logra paridad exacta al entero contra G*Power 3.1 en los cinco diseños más usados en tesis.</p>
     <div class="formula-box">t ind.: λ = d · √(n₁n₂/(n₁+n₂))  ·  t par.: λ = d_z · √n  ·  ANOVA: λ = N · f²  ·  χ²: λ = N · w²</div>
     <h3>Ejemplo real de salida en formato APA 7</h3>
-    <div class="tbl-wrap"><table><thead><tr><th>Prueba (α = 0,05, 1 - β = 0,80, bilateral)</th><th>Efecto mediano (Cohen)</th><th>N total exacto (G*Power 3.1 / BIVEC)</th><th>Distribución por grupo</th></tr></thead><tbody><tr><td><strong>t de Student independiente</strong></td><td>d = 0,50</td><td>128</td><td>64 + 64</td></tr><tr><td><strong>t de Student relacionada (Pre-Post)</strong></td><td>d_z = 0,50</td><td>34</td><td>34 pares</td></tr><tr><td><strong>ANOVA de un factor (3 grupos)</strong></td><td>f = 0,25</td><td>159</td><td>53 por grupo</td></tr><tr><td><strong>Correlación bivariada (r)</strong></td><td>r = 0,30</td><td>84</td><td>84 casos</td></tr><tr><td><strong>Chi-cuadrado (gl = 2)</strong></td><td>w = 0,30</td><td>108</td><td>108 casos</td></tr></tbody></table></div>
-    <p style="font-size:.82rem;color:var(--muted);margin-top:-.45rem;"><em>Nota.</em> Todos los valores de la tabla de referencia coinciden al entero exacto con G*Power 3.1.9.7.</p>
+    <div class="tbl-wrap" style="margin-bottom:.55rem;"><table><thead><tr><th>Prueba (α = 0,05, 1 - β = 0,80, bilateral)</th><th>Efecto mediano (Cohen)</th><th>N total exacto (G*Power 3.1 / BIVEC)</th><th>Distribución por grupo</th></tr></thead><tbody><tr><td><strong>t de Student independiente</strong></td><td>d = 0,50</td><td>128</td><td>64 + 64</td></tr><tr><td><strong>t de Student relacionada (Pre-Post)</strong></td><td>d_z = 0,50</td><td>34</td><td>34 pares</td></tr><tr><td><strong>ANOVA de un factor (3 grupos)</strong></td><td>f = 0,25</td><td>159</td><td>53 por grupo</td></tr><tr><td><strong>Correlación bivariada (r)</strong></td><td>r = 0,30</td><td>84</td><td>84 casos</td></tr><tr><td><strong>Chi-cuadrado (gl = 2)</strong></td><td>w = 0,30</td><td>108</td><td>108 casos</td></tr></tbody></table></div>
+    <p style="font-size:.82rem;color:var(--muted);margin:0 0 .95rem;"><em>Nota.</em> Todos los valores de la tabla de referencia coinciden al entero exacto con G*Power 3.1.9.7.</p>
 
     <h3>Preguntas frecuentes</h3>
     <div class="faq-list">

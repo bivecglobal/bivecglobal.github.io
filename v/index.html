@@ -1066,7 +1066,7 @@
       var tableHtml = "";
       if (Array.isArray(p.h) && p.h.length && Array.isArray(p.r) && p.r.length) {
         tableHtml = '<div class="sec-h" style="margin-top:1rem;">Tabla Estadística Congelada (Inmutable)</div>' +
-          '<div style="overflow-x:auto;border:1px solid #CBD5E1;border-radius:8px;margin-bottom:.85rem;">' +
+          '<div style="overflow-x:auto;border:1px solid #CBD5E1;border-radius:8px;margin-bottom:' + (p.nr > p.r.length ? '.45rem' : '.85rem') + ';">' +
           '<table style="width:100%;border-collapse:collapse;font-size:.8rem;"><thead><tr style="background:#F8FAFC;border-bottom:1.5px solid #0F172A;">' +
           p.h.map(function (h) { return '<th style="text-align:left;padding:.45rem .6rem;color:#0F172A;font-weight:700;">' + esc(h) + '</th>'; }).join("") +
           '</tr></thead><tbody>' +
@@ -1074,7 +1074,7 @@
             return '<tr style="border-bottom:1px solid #E2E8F0;">' + rw.map(function (c) { return '<td style="padding:.4rem .6rem;color:#1E293B;">' + esc(c) + '</td>'; }).join("") + '</tr>';
           }).join("") +
           '</tbody></table></div>' +
-          (p.nr > p.r.length ? '<div style="font-size:.75rem;color:#475569;margin:-.45rem 0 .85rem;">Mostrando las primeras ' + p.r.length + ' de ' + p.nr + ' filas (la huella SHA-256 cubre las ' + p.nr + ' filas completas).</div>' : '');
+          (p.nr > p.r.length ? '<div style="font-size:.75rem;color:#475569;margin:0 0 .85rem;">Mostrando las primeras ' + p.r.length + ' de ' + p.nr + ' filas (la huella SHA-256 cubre las ' + p.nr + ' filas completas).</div>' : '');
       }
 
       var scHtml = '<div class="sec-h" style="margin-top:1rem;">Auditoría Automática APA (statcheck · Nuijten et al., 2016)</div>';

@@ -329,7 +329,7 @@
           <div class="kpi"><span>Eta² (η²_H) <button type="button" class="bvc-q-btn" aria-label="¿Qué diferencia hay con η²_H?" data-bvc-tip="Medida alternativa de tamaño del efecto basada en H. Si tu asesor pide η²_H en lugar de ε², aquí ya tienes ambos calculados.">?</button></span><strong id="k4">--</strong></div>
         </div>
         <div id="verdict" class="verdict"></div>
-        <div class="tbl-wrap"><table><thead><tr><th>Grupo</th><th>n</th><th>Mediana</th><th>RIC</th><th>Rango prom.</th></tr></thead><tbody id="resBody"></tbody></table></div>
+        <div class="tbl-wrap" style="margin-bottom:.55rem;"><table><thead><tr><th>Grupo</th><th>n</th><th>Mediana</th><th>RIC</th><th>Rango prom.</th></tr></thead><tbody id="resBody"></tbody></table></div>
         <h3 style="font-size:.9rem;margin:.7rem 0 .45rem;color:var(--brand);">Comparaciones múltiples post-hoc de Dunn (pares)</h3>
         <div class="tbl-wrap"><table><thead><tr><th>Comparación</th><th>Dif. rango</th><th>Z</th><th>p bruta</th><th>p Bonferroni</th><th>p Holm</th></tr></thead><tbody id="dunnBody"></tbody></table></div>
         <div id="apaOut" class="apa-box"></div>
@@ -350,7 +350,7 @@
     <div class="formula-box">H = [12 / (N(N+1)) · Σ(Rⱼ²/nⱼ) - 3(N+1)] / [1 - Σ(t³-t)/(N³-N)]  ·  ε² = H / (N - 1)  ·  η²_H = (H - k + 1) / (N - k)</div>
     <h3>Ejemplo real de salida en formato APA 7</h3>
     <div class="tbl-wrap"><table><thead><tr><th>Grupo</th><th>n</th><th>Mediana</th><th>RIC</th><th>Rango promedio</th><th>H (gl)</th><th>p</th><th>ε²</th></tr></thead><tbody><tr><td><strong>Turno Mañana</strong></td><td>10</td><td>77,50</td><td>6,25</td><td>25,25</td><td rowspan="3">23,82 (2)</td><td rowspan="3">&lt; 0,001</td><td rowspan="3">0,821</td></tr><tr><td><strong>Turno Tarde</strong></td><td>10</td><td>66,50</td><td>4,50</td><td>15,25</td></tr><tr><td><strong>Turno Noche</strong></td><td>10</td><td>59,50</td><td>4,50</td><td>6,00</td></tr></tbody></table></div>
-    <p style="font-size:.82rem;color:var(--muted);margin-top:-.45rem;"><em>Nota.</em> Post-hoc de Dunn-Bonferroni: Mañana vs. Noche Z = 4,88, p_adj < 0,001; Mañana vs. Tarde Z = 2,54, p_adj = 0,034; Tarde vs. Noche Z = 2,35, p_adj = 0,057.</p>
+    <p style="font-size:.82rem;color:var(--muted);margin:0 0 .95rem;"><em>Nota.</em> Post-hoc de Dunn-Bonferroni: Mañana vs. Noche Z = 4,88, p_adj < 0,001; Mañana vs. Tarde Z = 2,54, p_adj = 0,034; Tarde vs. Noche Z = 2,35, p_adj = 0,057.</p>
 
     <h3>Preguntas frecuentes</h3>
     <div class="faq-list">

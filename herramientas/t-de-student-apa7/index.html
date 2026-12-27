@@ -333,7 +333,7 @@
           <div class="kpi"><span><em id="k4Lbl" style="font-style:normal;">Levene (p)</em> <button type="button" class="bvc-q-btn" aria-label="¿Qué significa Levene (p)?" data-bvc-tip="Revisa si ambos grupos tienen dispersión similar. Si p ≥ 0,05 asumes varianzas iguales (Student); si p < 0,05 usa t de Welch automáticamente.">?</button></span><strong id="k4">--</strong></div>
         </div>
         <div id="verdict" class="verdict"></div>
-        <div class="tbl-wrap"><table><thead><tr id="resHead"><th>Grupo / Métrica</th><th>n</th><th>M</th><th>DE</th><th>Estadístico</th></tr></thead><tbody id="resBody"></tbody></table></div>
+        <div class="tbl-wrap" style="margin-bottom:.55rem;"><table><thead><tr id="resHead"><th>Grupo / Métrica</th><th>n</th><th>M</th><th>DE</th><th>Estadístico</th></tr></thead><tbody id="resBody"></tbody></table></div>
         <div id="apaOut" class="apa-box"></div>
         <div class="btn-row">
           <button type="button" class="btn btn-ok" onclick="dlDocx()">Descargar Word APA 7 (.docx) ↓</button>
@@ -352,7 +352,7 @@
     <div class="formula-box">t_independiente = (M₁ - M₂) / (S_p · √(1/n₁ + 1/n₂))  ·  d = (M₁ - M₂) / S_p  ·  t_relacionada = M_d / (DE_d / √n)</div>
     <h3>Ejemplo real de salida en formato APA 7</h3>
     <div class="tbl-wrap"><table><thead><tr><th>Grupo</th><th>n</th><th>M</th><th>DE</th><th>t (gl)</th><th>p</th><th>d de Cohen [IC 95 %]</th></tr></thead><tbody><tr><td><strong>Intervención</strong></td><td>10</td><td>77,00</td><td>4,76</td><td>5,84 (18)</td><td>&lt; 0,001</td><td>2,61 [1,42, 3,80]</td></tr><tr><td><strong>Control</strong></td><td>10</td><td>66,40</td><td>3,20</td><td>Welch: 5,84 (15,74)</td><td>&lt; 0,001</td><td>g = 2,50</td></tr></tbody></table></div>
-    <p style="font-size:.82rem;color:var(--muted);margin-top:-.45rem;"><em>Nota.</em> Levene (mediana) F(1, 18) = 1,49, p = 0,238 (varianzas homogéneas). Valores verificados contra scipy.stats.ttest_ind y R t.test().</p>
+    <p style="font-size:.82rem;color:var(--muted);margin:0 0 .95rem;"><em>Nota.</em> Levene (mediana) F(1, 18) = 1,49, p = 0,238 (varianzas homogéneas). Valores verificados contra scipy.stats.ttest_ind y R t.test().</p>
 
     <h3>Preguntas frecuentes</h3>
     <div class="faq-list">

@@ -328,7 +328,7 @@
           <div class="kpi"><span>r biserial (Kerby) <button type="button" class="bvc-q-btn" aria-label="¿Qué es r biserial por rangos?" data-bvc-tip="Tamaño del efecto obligatorio en APA 7 para Wilcoxon (va de -1 a +1): 0,10 pequeño · 0,30 mediano · 0,50 grande.">?</button></span><strong id="k4">--</strong></div>
         </div>
         <div id="verdict" class="verdict"></div>
-        <div class="tbl-wrap"><table><thead><tr><th>Medición / Indicador</th><th>n / Rangos</th><th>Mediana (RIC)</th><th>M (DE)</th></tr></thead><tbody id="resBody"></tbody></table></div>
+        <div class="tbl-wrap" style="margin-bottom:.55rem;"><table><thead><tr><th>Medición / Indicador</th><th>n / Rangos</th><th>Mediana (RIC)</th><th>M (DE)</th></tr></thead><tbody id="resBody"></tbody></table></div>
         <div id="apaOut" class="apa-box"></div>
         <div class="btn-row">
           <button type="button" class="btn btn-ok" onclick="dlDocx()">Descargar Word APA 7 (.docx) ↓</button>
@@ -347,7 +347,7 @@
     <div class="formula-box">W = min(W⁺, W⁻)  ·  Z = (W⁺ - n(n+1)/4) / √(n(n+1)(2n+1)/24 - Σ(t³-t)/48)  ·  r_rb = (W⁺ - W⁻) / (W⁺ + W⁻)</div>
     <h3>Ejemplo real de salida en formato APA 7</h3>
     <div class="tbl-wrap"><table><thead><tr><th>Medición</th><th>n</th><th>Mediana</th><th>RIC</th><th>W</th><th>Z</th><th>p</th><th>r_rb</th></tr></thead><tbody><tr><td><strong>Pre-test</strong></td><td>10</td><td>20,50</td><td>4,50</td><td rowspan="2">0,00</td><td rowspan="2">-2,871</td><td rowspan="2">0,004</td><td rowspan="2">-1,000</td></tr><tr><td><strong>Post-test</strong></td><td>10</td><td>15,50</td><td>2,75</td></tr></tbody></table></div>
-    <p style="font-size:.82rem;color:var(--muted);margin-top:-.45rem;"><em>Nota.</em> Rangos negativos = 10, rangos positivos = 0, empates = 0. En presencia de empates en |d_i| se aplica la corrección exacta de varianza asintótica (paridad con SPSS y scipy.stats.wilcoxon method="approx").</p>
+    <p style="font-size:.82rem;color:var(--muted);margin:0 0 .95rem;"><em>Nota.</em> Rangos negativos = 10, rangos positivos = 0, empates = 0. En presencia de empates en |d_i| se aplica la corrección exacta de varianza asintótica (paridad con SPSS y scipy.stats.wilcoxon method="approx").</p>
 
     <h3>Preguntas frecuentes</h3>
     <div class="faq-list">

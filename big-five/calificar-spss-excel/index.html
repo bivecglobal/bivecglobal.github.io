@@ -340,8 +340,8 @@
 
   <h2>2. Fórmula lista para calificar el Big Five en Excel</h2>
   <p>Para invertir una columna en Excel sin convertir celdas vacías en números falsos, copia y pega directamente esta fórmula en la celda destino (cambia <code>6</code> por <code>8</code> si utilizas TIPI 1–7):</p>
-  <pre id="codeExcel">=SI(ESBLANCO(B2); ""; 6 - B2)</pre>
-  <p style="font-size:0.84rem;color:var(--muted);margin-top:-0.35rem;">Si tu Excel está configurado en inglés, usa: <code>=IF(ISBLANK(B2), "", 6 - B2)</code></p>
+  <pre id="codeExcel" style="margin-bottom:0.65rem;">=SI(ESBLANCO(B2); ""; 6 - B2)</pre>
+  <p style="font-size:0.84rem;color:var(--muted);margin-top:0;">Si tu Excel está configurado en inglés, usa: <code>=IF(ISBLANK(B2), "", 6 - B2)</code></p>
   <div class="copy-row">
     <button type="button" class="btn btn-soft" onclick="BivecCopy('=SI(ESBLANCO(B2); &quot;&quot;; 6 - B2)', this, '✓ Fórmula ES copiada')">Copiar fórmula (Excel ES)</button>
     <button type="button" class="btn btn-soft" onclick="BivecCopy('=IF(ISBLANK(B2), &quot;&quot;, 6 - B2)', this, '✓ Fórmula EN copiada')">Copiar fórmula (Excel EN)</button>

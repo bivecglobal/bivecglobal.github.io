@@ -329,7 +329,7 @@
         </div>
         <div id="verdict" class="verdict"></div>
         <div id="scatterBox" class="svg-box" aria-label="Gráfico de dispersión y recta de regresión"></div>
-        <div class="tbl-wrap"><table><thead><tr><th>Efecto</th><th>B</th><th>EE</th><th>IC 95 %</th><th>β</th><th>t</th><th>p</th></tr></thead><tbody id="resBody"></tbody></table></div>
+        <div class="tbl-wrap" style="margin-bottom:.55rem;"><table><thead><tr><th>Efecto</th><th>B</th><th>EE</th><th>IC 95 %</th><th>β</th><th>t</th><th>p</th></tr></thead><tbody id="resBody"></tbody></table></div>
         <div id="apaOut" class="apa-box"></div>
         <div class="btn-row">
           <button type="button" class="btn btn-ok" onclick="dlDocx()">Descargar Word APA 7 (.docx) ↓</button>
@@ -348,7 +348,7 @@
     <div class="formula-box">Ŷ = B₀ + B₁X  ·  B₁ = S_xy / S_xx  ·  R²_aj = 1 - (1 - R²)(n - 1)/(n - 2)  ·  DW = Σ(eᵢ - eᵢ₋₁)² / Σeᵢ²</div>
     <h3>Ejemplo real de salida en formato APA 7</h3>
     <div class="tbl-wrap"><table><thead><tr><th>Predictor</th><th>B</th><th>EE</th><th>IC 95 %</th><th>β</th><th>t</th><th>p</th></tr></thead><tbody><tr><td><strong>Constante (Intercepto)</strong></td><td>19,97</td><td>8,16</td><td>[1,17, 38,78]</td><td>--</td><td>2,449</td><td>0,040</td></tr><tr><td><strong>X (Predictor)</strong></td><td>0,60</td><td>0,11</td><td>[0,36, 0,85]</td><td>0,896</td><td>5,704</td><td>&lt; 0,001</td></tr></tbody></table></div>
-    <p style="font-size:.82rem;color:var(--muted);margin-top:-.45rem;"><em>Nota.</em> R² = 0,803, R² ajustado = 0,778, F(1, 8) = 32,53, p < 0,001, error estándar de estimación = 1,51. Paridad exacta contra scipy.stats.linregress.</p>
+    <p style="font-size:.82rem;color:var(--muted);margin:0 0 .95rem;"><em>Nota.</em> R² = 0,803, R² ajustado = 0,778, F(1, 8) = 32,53, p < 0,001, error estándar de estimación = 1,51. Paridad exacta contra scipy.stats.linregress.</p>
 
     <h3>Preguntas frecuentes</h3>
     <div class="faq-list">
