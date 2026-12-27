@@ -211,8 +211,8 @@
   <p class="lead"><strong>BIVEC Open Lab</strong> is an independent open-science infrastructure providing public-domain Spanish psychometric assessments, stratified Hispanic empirical norms, auditable multi-platform scoring engines (Excel, SPSS, R, Python, JavaScript, HL7 FHIR R4 / LOINC), and a free <strong>zero-PII REST API &amp; Remote MCP Server</strong> designed for clinical research, academic theses, and deterministic AI safety workflows.</p>
 
   <div class="kpi-strip">
-    <div class="kpi"><strong>N = 275,908</strong><span>Hispanic PHQ-9 / GAD-7 protocols (4 countries)</span></div>
-    <div class="kpi"><strong>N = 2,518</strong><span>Big Five BF-ES (IPIP-NEO-120 · 15 countries)</span></div>
+    <div class="kpi"><strong>N = 275,908</strong><span>PHQ-9/8 &amp; GAD-7 archive (264,011 strict ES · 5 countries · stratified)</span></div>
+    <div class="kpi"><strong>N = 2,518</strong><span>Big Five BF-ES (IPIP-NEO-120 · 15 countries · online convenience)</span></div>
     <div class="kpi"><strong>0.0000</strong><span>Verified parity across 6 platforms (28/28 Golden Vectors)</span></div>
     <div class="kpi"><strong>0 PII</strong><span>Zero personal data required · CC BY / CC0 / MIT</span></div>
   </div>
@@ -238,8 +238,8 @@
       <p>Eliminate LLM scoring hallucinations and missing-item errors across 6 deterministic API/MCP instruments (PHQ/GAD, Big Five, Vocational RIASEC, Burnout CBI-19, Mexico NOM-035, Ecuador MDT-58) plus local Rosenberg RSES-10:</p>
       <ul>
         <li><strong>Remote MCP Streamable HTTP:</strong> <code>https://api.somosbivec.com/mcp</code> (14 read-only tools, 6 resources, 3 prompts, <code>/.well-known/mcp/server-card.json</code>).</li>
-        <li><strong>HL7 FHIR R4 / LOINC:</strong> Native Observation Bundles (PHQ-9 <code>44261-6</code>, PHQ-8 <code>94328-2</code>, GAD-7 <code>70274-6</code>, DetectedIssue <code>44260-8</code> when Item 9 ≥ 1).</li>
-        <li><strong>PyPI Python SDK &amp; Local MCP:</strong> <code>pip install bivec-psychometrics</code> (<a href="https://pypi.org/project/bivec-psychometrics/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">PyPI v0.1.0</a> · listed in the <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=bivec" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">Official MCP Registry</a>) + zero-dependency Base-R &amp; SPSS scripts on <a href="https://github.com/bivecglobal/bivec-psychometrics" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">GitHub</a>.</li>
+        <li><strong>HL7 FHIR R4 / LOINC:</strong> Native Observation Bundles (PHQ-9 total score <code>44249-1</code> / panel <code>44261-6</code>, GAD-7 total score <code>69737-5</code> / panel <code>70274-6</code>, PHQ-ADS <code>94328-2</code>, DetectedIssue <code>44260-8</code> when Item 9 ≥ 1).</li>
+        <li><strong>PyPI Python SDK &amp; Local MCP:</strong> <code>pip install bivec-psychometrics</code> (<a href="https://pypi.org/project/bivec-psychometrics/" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">PyPI v1.1.0</a> · listed in the <a href="https://registry.modelcontextprotocol.io/v0.1/servers?search=bivec" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">Official MCP Registry</a>) + zero-dependency Base-R &amp; SPSS scripts on <a href="https://github.com/bivecglobal/bivec-psychometrics" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">GitHub</a>.</li>
       </ul>
       <div class="btn-row">
         <a class="btn" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">Open API Playground ↗</a>

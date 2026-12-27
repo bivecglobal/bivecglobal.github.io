@@ -744,7 +744,7 @@
 
   <div class="std-bar" role="region" aria-label="Indicadores técnicos">
     <div class="std-cell"><div class="std-val">16 ítems · 2–3 min</div><div class="std-lbl">PHQ-9 (9) + GAD-7 (7)</div></div>
-<div class="std-cell"><div class="std-val">N = 275.908 · 4 países</div><div class="std-lbl">PE, MX, CO y EE. UU. (español)</div></div>
+<div class="std-cell"><div class="std-val">N = 275.908 · 5 países</div><div class="std-lbl">264.011 ES estrictos (PE, MX, CO, ES, EE. UU.)</div></div>
 <div class="std-cell"><div class="std-val">ω = 0,92 – 0,97</div><div class="std-lbl">Fiabilidad auditada en español</div></div>
 <div class="std-cell"><div class="std-val">Libre Pfizer (2010)</div><div class="std-lbl">Manual 37 págs., Excel y SPSS</div></div>
   </div>
@@ -836,16 +836,16 @@
   </section>
 
   <section id="baremos" class="sec">
-    <h2>Baremos de referencia en español (N = 275.908 en 4 países)</h2>
-    <p class="geo-ans">Los baremos provienen de bases poblacionales y académicas abiertas de terceros en <strong>4 países de referencia (Perú, México, Colombia y EE. UU. en español)</strong>, complementadas con referencias poblacionales de España en el manual. Como el puntaje varía según el modo de entrevista (encuesta domiciliaria frente a autoinforme universitario), cada país y modalidad se presenta por separado sin mezclar distribuciones.</p>
+    <h2>Baremos estratificados de referencia (archivo N = 275.908 · 264.011 en español)</h2>
+    <p class="geo-ans">El archivo reproducible abierto (<a href="https://doi.org/10.6084/m9.figshare.35444722" target="_blank" rel="noopener noreferrer" style="color:var(--brand);font-weight:600;text-decoration:underline;">DOI 10.6084/m9.figshare.35444722</a>) compila <strong>275.908 registros de encuestas poblacionales y académicas de terceros en 5 países</strong> (<strong>264.011 protocolos hispanohablantes estrictos</strong> en Perú, México, Colombia, España y EE. UU. en español, más 11.897 de referencia internacional). <strong>Advertencia metodológica crítica:</strong> el archivo integra tanto <strong>PHQ-9 (0–27)</strong> como <strong>PHQ-8 (0–24)</strong> y modalidades no equivalentes —encuesta domiciliaria CAPI (<em>M</em> = 2,60 en Perú ENDES) frente a autoinforme digital universitario (<em>M</em> = 8,98 en Cali, brecha 3,45× sin invarianza escalar)—, por lo que <strong>nunca debe interpretarse como un baremo único mezclado</strong>: compara siempre contra el país y la modalidad exacta.</p>
     <details class="faq-item" style="margin:0.85rem 0 1rem;border:1px solid var(--line);border-radius:12px;padding:0.15rem 1rem;background:#F8FAFC;">
       <summary>Evidencia psicométrica avanzada (para docentes e investigadores: Bifactor S-1, WLSMV, PROsetta Stone y códigos FHIR/LOINC)</summary>
       <p><strong>Estructura factorial e invarianza:</strong> El índice compuesto PHQ-ADS (16 ítems) se ajusta mediante un modelo <strong>Bifactor (S-1)</strong> que separa el factor general de malestar emocional de la varianza específica de ansiedad y depresión. Mediante invarianza categórica <strong>WLSMV</strong> (Svetina, Rutkowski y Rutkowski, 2020) con submuestreo balanceado 1:1, se observa invarianza escalar por sexo pero no entre encuesta domiciliaria CAPI y autoinforme digital universitario.</p>
-      <p><strong>Equivalencias e interoperabilidad:</strong> El manual y la API incluyen tablas puente hacia <strong>PROMIS T (PROsetta Stone: Choi et al., 2014; Schalet et al., 2014)</strong>, <strong>WHO-5</strong> y códigos interoperables <strong>HL7 FHIR R4 / LOINC</strong> (44249-1 para PHQ-9, 69737-5 para GAD-7). Para integración técnica consulta el <a href="/developers/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Portal de Desarrolladores →</a></p>
+      <p><strong>Equivalencias e interoperabilidad:</strong> El manual y la API incluyen tablas puente hacia <strong>PROMIS T (PROsetta Stone: Choi et al., 2014; Schalet et al., 2014)</strong>, <strong>WHO-5</strong> y códigos interoperables <strong>HL7 FHIR R4 / LOINC</strong> (puntaje total PHQ-9 <code>44249-1</code> / panel <code>44261-6</code>; puntaje total GAD-7 <code>69737-5</code> / panel <code>70274-6</code>; PHQ-ADS <code>94328-2</code>). Para integración técnica consulta el <a href="/developers/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Portal de Desarrolladores →</a></p>
     </details>
     <div class="tbl-wrap">
       <table>
-<caption style="caption-side:top;text-align:left;font-size:0.77rem;font-weight:600;color:#64748B;padding:0 0 0.45rem;">Invarianza categórica y baremos estratificados (N = 275.908 en 4 países)</caption>
+<caption style="caption-side:top;text-align:left;font-size:0.77rem;font-weight:600;color:#64748B;padding:0 0 0.45rem;">Propiedades psicométricas y criterios de corte (archivo estratificado N = 275.908 · 264.011 estrictos en español)</caption>
         <thead><tr><th scope="col">Escala</th><th scope="col">Rango</th><th scope="col">α / ω ordinal</th><th scope="col">Corte clínico (S / E)</th><th scope="col">Cambio fiable RCI 95 %</th></tr></thead>
         <tbody>
           <tr><td><a href="../phq-9/" style="color:var(--brand);font-weight:600;text-decoration:underline;">PHQ-9 (Depresión)</a></td><td class="num">0 – 27</td><td class="num">0,86–0,90 / 0,92–0,95</td><td>≥ 10 (S 85 %, E 85 %)</td><td class="num">≥ 6–7 pts (5 CAPI · MCID 20 %)</td></tr>
@@ -858,7 +858,7 @@
 
     <div id="baremos-estratos-hispanos" class="tbl-wrap" style="margin-top:1rem;">
       <table>
-        <caption style="caption-side:top;text-align:left;font-size:0.77rem;font-weight:600;color:#64748B;padding:0 0 0.45rem;">Baremos empíricos hispanos verificados por país y estrato (open_norms_es.csv · DOI 10.6084/m9.figshare.35444722)</caption>
+        <caption style="caption-side:top;text-align:left;font-size:0.77rem;font-weight:600;color:#64748B;padding:0 0 0.45rem;">Extracto de 6 estratos principales por país y modalidad (n = 108.545 mostrados; los 167.363 registros restantes —incl. ondas México ENSANUT y desgloses por sexo/edad— están completos en open_norms_es.csv · DOI 10.6084/m9.figshare.35444722)</caption>
         <thead>
           <tr>
             <th scope="col">País y estrato oficial</th>
@@ -871,12 +871,12 @@
           </tr>
         </thead>
         <tbody>
-          <tr><td><strong>Perú · INEI ENDES 2025 (General)</strong></td><td>PHQ-9</td><td class="num">28.438</td><td class="num">2,60 ± 4,19</td><td class="num">P93,7</td><td class="num">P97,5</td><td class="num">59,9 / 65,8</td></tr>
-          <tr><td><strong>Perú · INEI ENDES 2025 (Mujeres / Hombres)</strong></td><td>PHQ-9</td><td class="num">16.933 / 11.505</td><td class="num">3,36 / 1,77</td><td class="num">P91,1 / P96,6</td><td class="num">P96,3 / P98,8</td><td class="num">59,9 / 65,8</td></tr>
-          <tr><td><strong>España · INE EESE 2020 + ESdE 2023</strong></td><td>PHQ-8</td><td class="num">64.745</td><td class="num">Poblacional INE</td><td class="num">Cribado ≥ 10</td><td class="num">Moderado-sev.</td><td class="num">Equiv. WHO-5</td></tr>
-          <tr><td><strong>EE. UU. Hispanos · CDC NHIS (ponderado)</strong></td><td>PHQ-8 / GAD-7</td><td class="num">11.100</td><td class="num">2,30 / 1,93</td><td class="num">P94,4 / P95,1</td><td class="num">P97,9 / P98,1</td><td class="num">59,9 / 62,3</td></tr>
-          <tr><td><strong>Colombia · Cali Adultos (autoinforme)</strong></td><td>PHQ-9 / GAD-7</td><td class="num">1.270</td><td class="num">5,86 / 5,45</td><td class="num">P78,6 / P79,6</td><td class="num">P89,7 / P90,6</td><td class="num">59,9 / 62,3</td></tr>
-          <tr><td><strong>Colombia · Cali Universitarios</strong></td><td>PHQ-9 / GAD-7</td><td class="num">2.992</td><td class="num">8,98 / 7,83</td><td class="num">P62,1 / P70,1</td><td class="num">P82,0 / P89,8</td><td class="num">59,9 / 62,3</td></tr>
+          <tr><td><strong>Perú · INEI ENDES 2025 (General · CAPI)</strong></td><td>PHQ-9</td><td class="num">28.438</td><td class="num">2,60 ± 4,19</td><td class="num">P93,7</td><td class="num">P97,5</td><td class="num">59,9 / 65,8</td></tr>
+          <tr><td><strong>Perú · INEI ENDES 2025 (Mujeres / Hombres · CAPI)</strong></td><td>PHQ-9</td><td class="num">16.933 / 11.505</td><td class="num">3,36 / 1,77</td><td class="num">P91,1 / P96,6</td><td class="num">P96,3 / P98,8</td><td class="num">59,9 / 65,8</td></tr>
+          <tr><td><strong>España · INE EESE 2020 + ESdE 2023 (Domiciliaria)</strong></td><td>PHQ-8</td><td class="num">64.745</td><td class="num">Poblacional INE</td><td class="num">Cribado ≥ 10</td><td class="num">Moderado-sev.</td><td class="num">Equiv. WHO-5</td></tr>
+          <tr><td><strong>EE. UU. Hispanos · CDC NHIS (ponderado · CAPI)</strong></td><td>PHQ-8 / GAD-7</td><td class="num">11.100</td><td class="num">2,30 / 1,93</td><td class="num">P94,4 / P95,1</td><td class="num">P97,9 / P98,1</td><td class="num">59,9 / 62,3</td></tr>
+          <tr><td><strong>Colombia · Cali Adultos (autoinforme digital)</strong></td><td>PHQ-9 / GAD-7</td><td class="num">1.270</td><td class="num">5,86 / 5,45</td><td class="num">P78,6 / P79,6</td><td class="num">P89,7 / P90,6</td><td class="num">59,9 / 62,3</td></tr>
+          <tr><td><strong>Colombia · Cali Universitarios (autoinforme digital)</strong></td><td>PHQ-9 / GAD-7</td><td class="num">2.992</td><td class="num">8,98 / 7,83</td><td class="num">P62,1 / P70,1</td><td class="num">P82,0 / P89,8</td><td class="num">59,9 / 62,3</td></tr>
         </tbody>
       </table>
     </div>
@@ -895,7 +895,7 @@
 <caption style="caption-side:top;text-align:left;font-size:0.77rem;font-weight:600;color:#64748B;padding:0 0 0.45rem;">PHQ-ADS (PHQ-9 + GAD-7) frente a BDI-II + BAI, DASS-21 y Google Forms</caption>
         <thead><tr><th scope="col">Criterio técnico</th><th scope="col" class="hl">PHQ-9 + GAD-7 (BIVEC Open Lab)</th><th scope="col">BDI-II + BAI (Editorial)</th><th scope="col">DASS-21</th><th scope="col">Google Forms manual</th></tr></thead>
         <tbody>
-          <tr><td><strong>Costo y licencia</strong></td><td class="hl"><span class="ok-mk">USD 0</span> · Pfizer (2010) · CC BY 4.0 / MIT</td><td>Pago por manual y cada hoja</td><td>Dominio público académico</td><td>Gratis (armado manual)</td></tr>
+          <tr><td><strong>Costo y licencia</strong></td><td class="hl"><span class="ok-mk">USD 0</span> · Ítems libres sin regalías (Pfizer, 2010) · Manual CC BY 4.0 · Código MIT</td><td>Pago por manual y cada hoja</td><td>Dominio público académico</td><td>Gratis (armado manual)</td></tr>
           <tr><td><strong>Duración</strong></td><td class="hl"><span class="ok-mk">2–3 min</span> (16 ítems · 1 por pantalla)</td><td>10–15 min (42 ítems)</td><td>4–6 min (21 ítems)</td><td>Variable (cuadrículas móviles)</td></tr>
           <tr><td><strong>Seguridad Ítem 9 y PHQ-8</strong></td><td class="hl"><span class="ok-mk">Automático</span> (líneas 24/7 en 22 países + modo PHQ-8)</td><td>Solo Ítem 9 en papel/editorial</td><td>No evalúa autolesión</td><td>Sin protocolo condicional nativo</td></tr>
           <tr><td><strong>Interoperabilidad y tesis</strong></td><td class="hl"><span class="ok-mk">PDF A4, Excel, SPSS, R, Python y Jamovi</span></td><td>Cerrado (prohibido en DSpace)</td><td>Artículos dispersos</td><td>CSV crudo sin recodificar</td></tr>

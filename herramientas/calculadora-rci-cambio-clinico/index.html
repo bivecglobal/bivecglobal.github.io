@@ -449,8 +449,8 @@
           <tr><td><strong>PHQ-9</strong> (Depresión)</td><td>0–27</td><td>DE = 5,40 · α = 0,86</td><td>± 5,6 puntos</td><td>≥ 5 puntos (o ↓ 50 %)</td><td>&lt; 10 (remisión estricta &lt; 5)</td></tr>
           <tr><td><strong>GAD-7</strong> (Ansiedad)</td><td>0–21</td><td>DE = 4,80 · α = 0,88</td><td>± 4,6 puntos</td><td>≥ 4 puntos</td><td>&lt; 8 (corte estándar &lt; 10)</td></tr>
           <tr><td><strong>PHQ-ADS</strong> (Combinado)</td><td>0–48</td><td>DE = 9,20 · α = 0,91</td><td>± 7,6 puntos</td><td>≥ 3–4 puntos (Kroenke, 2016)</td><td>&lt; 10 (leve–moderado &lt; 20)</td></tr>
-          <tr><td><strong>CBI-19 PB</strong> (Burnout Personal)</td><td>0–100</td><td>DE = 18,60 · α = 0,91 (REGEMA)</td><td>± 15,5 puntos</td><td>≥ 5–10 puntos (Borritz, 2006)</td><td>&lt; 50 (riesgo moderado–alto ≥ 50)</td></tr>
-          <tr><td><strong>CBI-19 WB</strong> (Burnout Laboral)</td><td>0–100</td><td>DE = 17,10 · α = 0,87 (REGEMA)</td><td>± 17,1 puntos</td><td>≥ 5–10 puntos (Borritz, 2006)</td><td>&lt; 50 (riesgo moderado–alto ≥ 50)</td></tr>
+          <tr><td><strong>CBI-19 PB</strong> (Burnout Personal)</td><td>0–100</td><td>DE = 18,60 · α = 0,908 (REGEMA)</td><td>± 15,6 pts <small style="color:var(--muted);">(±16,3 con α=0,90 Molinero)</small></td><td>≥ 5–10 puntos (Borritz, 2006)</td><td>&lt; 50 (riesgo moderado–alto ≥ 50)</td></tr>
+          <tr><td><strong>CBI-19 WB</strong> (Burnout Laboral)</td><td>0–100</td><td>DE = 17,10 · α = 0,873 (REGEMA)</td><td>± 16,9 pts <small style="color:var(--muted);">(±19,5 con α=0,83 Molinero)</small></td><td>≥ 5–10 puntos (Borritz, 2006)</td><td>&lt; 50 (riesgo moderado–alto ≥ 50)</td></tr>
         </tbody>
       </table>
     </div>
@@ -593,8 +593,8 @@ var PRESETS = {
   phq9:   { name: "PHQ-9 (Depresión)", sd: 5.40, rel: 0.86, cut: 10, max: 27, dir: "lower", t1: 16, t2: 8 },
   gad7:   { name: "GAD-7 (Ansiedad)", sd: 4.80, rel: 0.88, cut: 8, max: 21, dir: "lower", t1: 14, t2: 6 },
   phqads: { name: "PHQ-ADS (Depresión + Ansiedad)", sd: 9.20, rel: 0.91, cut: 10, max: 48, dir: "lower", t1: 24, t2: 9 },
-  cbi_pb: { name: "CBI-19 Burnout Personal (PB)", sd: 18.60, rel: 0.91, cut: 50, max: 100, dir: "lower", t1: 66.7, t2: 41.7 },
-  cbi_wb: { name: "CBI-19 Burnout Laboral (WB)", sd: 17.10, rel: 0.87, cut: 50, max: 100, dir: "lower", t1: 64.3, t2: 39.3 },
+  cbi_pb: { name: "CBI-19 Burnout Personal (PB)", sd: 18.60, rel: 0.908, cut: 50, max: 100, dir: "lower", t1: 66.7, t2: 41.7 },
+  cbi_wb: { name: "CBI-19 Burnout Laboral (WB)", sd: 17.10, rel: 0.873, cut: 50, max: 100, dir: "lower", t1: 64.3, t2: 39.3 },
   custom: { name: "Escala personalizada", sd: 10.0, rel: 0.85, cut: 50, max: 100, dir: "lower", t1: 62, t2: 46 }
 };
 var _activePreset = "phq9";

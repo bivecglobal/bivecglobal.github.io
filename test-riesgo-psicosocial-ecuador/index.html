@@ -52,7 +52,7 @@
           "58 ítems oficiales del Ministerio del Trabajo del Ecuador (escala protectora 1-4)",
           "8 dimensiones oficiales y 8 subdimensiones D8 con alertas Protocolo PEDVAL (MDT-2025-102/186)",
           "Carpeta SUT 2026 (.zip) con Documento Maestro Unificado Word (Informe Técnico + Plan Anual SUT), Excel con fórmulas y PDF",
-          "Arquitectura 0-PII conforme a LOPDP y Res. SPDP-SPD-2026-0055-R (supresión n < 5)"
+          "Minimización 0-PII (sin nombre ni cédula) con supresión estadística n < 5 y constancia desvinculada; datos seudonimizados bajo LOPDP"
         ],
         "publisher": { "@type": "Organization", "@id": "https://somosbivec.com/#organization", "name": "BIVEC Open Lab", "url": "https://somosbivec.com/" }
       },
@@ -114,12 +114,12 @@
 
     <div id="savedProgHint" style="display:none;font-size:0.8rem;color:var(--accent);margin-bottom:0.65rem;font-weight:600;"></div>
     <h1 id="startTitle">Cuestionario de Riesgo Psicosocial MDT-58 (Ecuador 2026)</h1>
-    <p id="startSub" class="start-sub">Responde los 58 ítems oficiales del Ministerio del Trabajo del Ecuador con semáforo en 8 dimensiones, alertas del Protocolo PEDVAL (MDT-2025-102/186) y privacidad 0-PII conforme a la LOPDP.</p>
+    <p id="startSub" class="start-sub">Responde los 58 ítems oficiales del Ministerio del Trabajo del Ecuador con semáforo en 8 dimensiones, alertas preventivas PEDVAL (MDT-2025-102/186) y minimización de datos 0-PII (sin nombre ni cédula).</p>
 
     <div class="start-meta">
       <div><strong>58 preguntas</strong>Una por pantalla</div>
       <div><strong>7 a 10 minutos</strong>Avance guardado</div>
-      <div><strong>100 % Anónimo</strong>Sin nombre ni cédula</div>
+      <div><strong>Sin PII directa</strong>Sin nombre ni cédula</div>
       <div><strong>Normativa 2026</strong>D.E. 255 · SUT · LOPDP</div>
     </div>
 
@@ -129,7 +129,7 @@
       <input type="checkbox" id="chkConsent" />
       <label for="chkConsent" style="cursor:pointer;">
         <strong>Participo voluntariamente y leeré cada enunciado con atención.</strong>
-        <span id="consentLegalTxt">Esta evaluación es completamente anónima conforme a la LOPDP y Res. SPDP-SPD-2026-0055-R: no solicita nombre, cédula ni correo, y protege automáticamente áreas con menos de 5 personas.</span>
+        <span id="consentLegalTxt">Esta aplicación opera bajo minimización de datos sin identificadores directos (0 PII: sin nombre, cédula ni correo) y protege áreas con menos de 5 personas. En estudios de empresa, las respuestas colectivas constituyen datos seudonimizados de salud laboral bajo responsabilidad del empleador (LOPDP).</span>
         <button type="button" id="btnOpenConsent">Leer hoja de consentimiento</button>
       </label>
     </div>
@@ -155,9 +155,9 @@
       <div class="bf-seo-guide" style="margin-top:0.8rem;">
         <h2>¿Cómo se califica el Cuestionario Oficial MDT-58?</h2>
         <p>Emplea la escala protectora oficial de 1 (En desacuerdo) a 4 (Completamente de acuerdo) sobre 58 ítems agrupados en 8 dimensiones (rango global 58 a 232 puntos: 175–232 Bajo, 117–174 Medio, 58–116 Alto). En la Dimensión 8 monitorea las 8 subdimensiones vinculadas al Protocolo PEDVAL (Acuerdos MDT-2025-102 y MDT-2025-186).</p>
-        <p>Conforme a la <strong>LOPDP (Arts. 25, 26 y 31)</strong> y la <strong>Res. SPDP-SPD-2026-0055-R</strong>, la evaluación organizacional debe consolidarse exclusivamente a nivel colectivo y anónimo (sin descargas nominales por empleado y protegiendo áreas con <em>n</em> &lt; 5).</p>
+        <p><strong>Alcance legal LOPDP, SPDP y SISAT:</strong> la plataforma minimiza identificadores directos (0 PII) y suprime áreas con <em>n</em> &lt; 5; sin embargo, bajo la <strong>LOPDP (Arts. 25, 26 y 31)</strong> y la <strong>Res. SPDP-SPD-2026-0055-R</strong>, las respuestas ligadas a un estudio laboral son <strong>datos seudonimizados de salud</strong> (la autorización previa ante SPDP e informe favorable del MSP para tratamientos anonimizados de salud, cuando aplique, corresponde al empleador como Responsable). Asimismo, el reporte generado apoya el diagnóstico pero <strong>no sustituye</strong> la estructura habilitada ante ACESS (D.E. 255 / SISAT AM MSP 00004-2026) ni un <strong>canal confidencial nominal independiente</strong> para investigar denuncias reales de acoso o violencia laboral (Sentencia CC 99-22-IN/26).</p>
         <div class="bf-seo-foot">
-          <span><strong>BIVEC Open Lab</strong> · Ecuador MDT-58 · Anónimo LOPDP</span>
+          <span><strong>BIVEC Open Lab</strong> · Ecuador MDT-58 · 0-PII / LOPDP</span>
           <span style="display:flex;gap:0.8rem;flex-wrap:wrap;">
             <a href="/">Inicio</a>
             <a href="/riesgo-psicosocial-ecuador/">Guía MDT-58</a>
@@ -782,7 +782,7 @@
 
     var prevAlerts = (res.preventivePedvalAlerts || []);
     var alertsHtml = (res.protocolAlerts && res.protocolAlerts.length)
-      ? '<div class="support-card"><strong>Alerta Crítica Protocolo PEDVAL (MDT-2025-102/186 · Sentencia CC 99-22-IN/26):</strong> Se registraron respuestas desfavorables (1 o 2) en: ' + res.protocolAlerts.map(function (a) { return esc(a.name) + ' (' + esc(a.band.label) + ')'; }).join(', ') + '. Apoyo confidencial gratuito: <strong>Línea 171 opción 6 (MSP)</strong> o canal interno de protección.</div>'
+      ? '<div class="support-card"><strong>Alerta Crítica Protocolo PEDVAL (MDT-2025-102/186 · Sentencia CC 99-22-IN/26):</strong> Se registraron respuestas desfavorables (1 o 2) en: ' + res.protocolAlerts.map(function (a) { return esc(a.name) + ' (' + esc(a.band.label) + ')'; }).join(', ') + '. Como esta encuesta no recopila identidad civil (0 PII), si requieres protección o investigación formal utiliza el <strong>canal confidencial nominal de denuncia PEDVAL</strong> de tu empresa o llama gratuitamente a la <strong>Línea 171 opción 6 (MSP)</strong>.</div>'
       : (prevAlerts.length
           ? '<div class="support-card" style="background:#FFFBEB;border-color:#FCD34D;color:#78350F;"><strong>Alerta Preventiva PEDVAL (0 % respuestas desfavorables):</strong> Las subdimensiones ' + prevAlerts.map(function (a) { return esc(a.name); }).join(', ') + ' se ubican en zona media sin respuestas en desacuerdo (1 o 2). Mantén prevención y difusión del canal confidencial sin activar protocolo sancionatorio por falso positivo.</div>'
           : '');

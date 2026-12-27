@@ -435,7 +435,7 @@
           badge: "BIVEC Pro · Annual Plan",
           title: "BIVEC Pro (Unlimited Studies & Publication Kits)",
           price: "$149 USD",
-          term: "/ year · 1 annual payment (pays for itself in 5 papers)",
+          term: "/ year · 1 annual payment (pays for itself from 6 papers)",
           cta: "Activate BIVEC Pro ($149 USD/year)",
           bullets: [
             "Unlimited 600 DPI TIFF + editable Word (.docx) + R/Python Publication Kits across all 6 Studio modules",
@@ -450,7 +450,7 @@
           badge: "BIVEC Pro · Plano Anual",
           title: "BIVEC Pro (Estudos e Pacotes Ilimitados)",
           price: "$149 USD",
-          term: "/ ano · 1 pagamento anual (se paga em 5 estudos)",
+          term: "/ ano · 1 pagamento anual (se paga a partir de 6 estudos)",
           cta: "Ativar BIVEC Pro ($149 USD/ano)",
           bullets: [
             "Pacotes ilimitados com TIFF 600 DPI, Word (.docx) editável e scripts R/Python nos 6 módulos do Studio",
@@ -465,7 +465,7 @@
           badge: "BIVEC Pro · Abonnement Annuel",
           title: "BIVEC Pro (Études & Packs Illimités)",
           price: "$149 USD",
-          term: "/ an · 1 paiement annuel (rentabilisé dès 5 études)",
+          term: "/ an · 1 paiement annuel (rentabilisé dès 6 études)",
           cta: "Activer BIVEC Pro ($149 USD/an)",
           bullets: [
             "Packs Publication illimités (TIFF 600 DPI, Word .docx éditable, scripts R/Python) sur les 6 modules Studio",
@@ -480,7 +480,7 @@
           badge: "BIVEC Pro · Jahresplan",
           title: "BIVEC Pro (Unbegrenzte Studien & Pakete)",
           price: "$149 USD",
-          term: "/ Jahr · 1 Jahreszahlung (amortisiert sich ab 5 Studien)",
+          term: "/ Jahr · 1 Jahreszahlung (amortisiert sich ab 6 Studien)",
           cta: "BIVEC Pro aktivieren ($149 USD/Jahr)",
           bullets: [
             "Unbegrenzte Publikationspakete (600-DPI-TIFF, Word .docx, R-/Python-Skripte) in allen Studio-Modulen",
@@ -495,13 +495,13 @@
           badge: "BIVEC Pro · Plan anual",
           title: "BIVEC Pro (todos tus estudios y paquetes)",
           price: "$149 USD",
-          term: "/ año · 1 pago anual (se amortiza en 5 estudios)",
+          term: "/ año · 1 pago anual (se amortiza desde el 6.º estudio)",
           cta: "Activar BIVEC Pro ($149 USD/año)",
           bullets: [
             "Paquetes Editoriales ilimitados (TIFF 600 DPI, Word .docx editable, R + Python) en los 6 módulos de Studio",
             "Grupos ilimitados (hasta 2.000 personas) y carpetas oficiales en 6 países para evaluaciones psicológicas",
             "Tu propio logo en todos tus informes + espacios separados por investigación, colegio o cliente",
-            "Cancelas cuando quieras · comprobante fiscal internacional y garantía de reembolso de 14 días"
+            "Cancelas cuando quieras · comprobante fiscal internacional (Invoice USD) y garantía de reembolso de 14 días"
           ],
           switchLabel: "¿Solo 1 tesis o artículo puntual? Ver Pago Único ($29 USD)",
           switchTo: "study_pass"
@@ -545,7 +545,7 @@
       badge: "BIVEC Pro · Plan anual",
       title,
       price: "$149 USD",
-      term: "/ año · 1 pago anual (se amortiza en 5 grupos)",
+      term: "/ año · 1 pago anual (se amortiza desde el 6.º grupo)",
       cta: "Activar BIVEC Pro ($149 USD/año)",
       bullets,
       switchLabel: "¿Solo 1 grupo puntual? Ver Pase de Estudio ($29 USD pago único)",

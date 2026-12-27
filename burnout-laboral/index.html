@@ -134,7 +134,7 @@
       "width": 1200,
       "height": 1500,
       "inLanguage": "es",
-      "caption": "Interpretación continua de 0 a 100, diferencia entre MID grupal (5 pts) y RCI individual (±16,3 / ±19,5 pts), y alerta de seguridad PB ≥ 75.",
+      "caption": "Interpretación continua de 0 a 100, diferencia entre MID grupal (5 pts) y RCI individual (±15,6 / ±16,9 pts REGEMA; ±16,3 / ±19,5 pts Molinero), y alerta de seguridad PB ≥ 75.",
       "creator": {
         "@type": "Organization",
         "@id": "https://somosbivec.com/#organization",
@@ -776,8 +776,8 @@
           <tr><th scope="col">Subescala CBI-19 (0–100)</th><th scope="col">Ítems y regla de inversión</th><th scope="col">α combinada REGEMA</th><th scope="col">Corte riesgo (Borritz)</th><th scope="col">Alerta clínica / cambio real</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>Desgaste Personal (PB)</strong></td><td>6 ítems directos (1–6) · prorrateo ≥ 50 %</td><td class="num">0,908</td><td class="num">≥ 50 pts</td><td>Alerta clínica PB ≥ 75 · RCI₉₅ ≈ ± 16,3 pts</td></tr>
-          <tr><td><strong>Desgaste Laboral (WB)</strong></td><td>7 ítems (7–13) · <strong>ítem 13 (wb7) invertido</strong> (100→0)</td><td class="num">0,873</td><td class="num">≥ 50 pts</td><td>MID grupal ≥ 5–10 pts · RCI₉₅ ≈ ± 19,5 pts</td></tr>
+          <tr><td><strong>Desgaste Personal (PB)</strong></td><td>6 ítems directos (1–6) · prorrateo ≥ 50 %</td><td class="num">0,908</td><td class="num">≥ 50 pts</td><td>Alerta clínica PB ≥ 75 · RCI₉₅ ≈ ±15,6 pts <small>(±16,3 Molinero α=0,90)</small></td></tr>
+          <tr><td><strong>Desgaste Laboral (WB)</strong></td><td>7 ítems (7–13) · <strong>ítem 13 (wb7) invertido</strong> (100→0)</td><td class="num">0,873</td><td class="num">≥ 50 pts</td><td>MID grupal ≥ 5–10 pts · RCI₉₅ ≈ ±16,9 pts <small>(±19,5 Molinero α=0,83)</small></td></tr>
           <tr><td><strong>Desgaste por Clientes (CB)</strong></td><td>6 ítems opcionales (14–19) · solo trato público</td><td class="num">0,870</td><td class="num">≥ 50 pts</td><td>No se suma con PB ni WB (3 escalas independientes)</td></tr>
         </tbody>
       </table>
@@ -1035,7 +1035,7 @@ function updCbiSim(){
     note.innerHTML='<strong>Protocolo de seguridad activo (PB ≥ 75):</strong> El Desgaste Personal alto se asocia estrechamente con depresión y ansiedad. El aplicador muestra un acceso voluntario a <a href="/test-phq-gad-es/" style="text-decoration:underline;font-weight:700;">PHQ-9 / GAD-7</a> y líneas gratuitas de apoyo en 22 países.';
   } else if(wb>=50 || pb>=50 || cb>=50){
     note.className="apa-out";
-    note.innerHTML='<strong>Sobre el umbral de riesgo (≥ 50 pts · Borritz et al., 2006):</strong> Indica desgaste activo en al menos una dimensión. En seguimiento: ≥ 5,0 pts reflejan cambio relevante en equipo (MID), mientras que en 1 persona se requieren ±16,3 pts en PB o ±19,5 pts en WB (RCI 95 %).';
+    note.innerHTML='<strong>Sobre el umbral de riesgo (≥ 50 pts · Borritz et al., 2006):</strong> Indica desgaste activo en al menos una dimensión. En seguimiento: ≥ 5,0 pts reflejan cambio relevante en equipo (MID), mientras que en 1 persona se requieren ±15,6 pts en PB o ±16,9 pts en WB (RCI 95 % REGEMA; ±16,3 / ±19,5 pts con α original de Molinero, 2013).';
   } else {
     note.className="apa-out ok";
     note.innerHTML='<strong>Perfil bajo en las 3 dimensiones (&lt; 50 pts):</strong> Compatible con cohortes ocupacionales sin sobrecarga crítica (España Molinero Ruiz: PB 32,2; WB 29,4; Perú PUCP: PB 29,7; WB 27,8).';

@@ -65,7 +65,7 @@
       "isPartOf": {
         "@id": "https://somosbivec.com/#website"
       },
-      "dateModified": "2026-12-23",
+      "dateModified": "2026-12-27",
       "author": {
         "@type": "Person",
         "name": "Jaime Alexander Imbaquingo Castro",
@@ -381,7 +381,7 @@
           <li>Descarga <strong>todos los informes individuales en 1 .zip</strong> + Informe Ejecutivo de Burnout (.docx) y ZIP Escolar Vocacional (&gt; 30 alumnos)</li>
           <li>Pon <strong>tu propio logo</strong> en los informes de ese grupo (sin marca BIVEC)</li>
           <li>Une <strong>2 tests seguidos en 1 enlace grupal</strong> (Big Five, PHQ-9/GAD-7, Vocacional o Burnout CBI-19)</li>
-          <li>Sin renovación automática · Proforma PDF, factura y garantía de 14 días</li>
+          <li>Sin renovación automática · Proforma PDF, comprobante fiscal internacional (Invoice USD) y garantía de 14 días</li>
         </ul>
         <button type="button" class="btn btn-sm" onclick="openProCheckout('evento_pro')">Activar por $29 USD (Pase de Estudio)</button>
         <p style="margin:0.55rem 0 0;font-size:0.74rem;color:var(--muted);text-align:center;">Pago único sin renovación · Conservas tus respuestas · Garantía 14 días</p>
@@ -390,17 +390,17 @@
       <article class="tier-card">
         <span class="tier-kicker">1 pago anual · Todo ilimitado</span>
         <h3>BIVEC Pro</h3>
-        <div class="tier-price">$149 <small>USD / año <span class="mxn-hint" data-usd="149"></span> · se amortiza en 5 grupos</small></div>
+        <div class="tier-price">$149 <small>USD / año <span class="mxn-hint" data-usd="149"></span> · se amortiza desde el 6.º grupo</small></div>
         <p class="tier-desc">Para psicólogos, técnicos SST/PRL, médicos ocupacionales, consultoras de RR.HH. y colegios que evalúan todo el año.</p>
         <ul class="tier-list">
           <li>Grupos ilimitados (hasta <strong>2.000 personas por grupo</strong>) + <strong>Carpetas Oficiales .zip ilimitadas en los 6 países</strong> (MX NOM-035, EC MDT-58, CO Res. 2764, PE SUNAFIL, CL CEAL-SM y ES F-PSICO 4.1)</li>
           <li><strong>Informes ejecutivos de Burnout (.docx)</strong>, <strong>ZIP Escolar Vocacional</strong> y <strong>PDFs de evolución entre sesiones (T1 → Tn con indicador de cambio real)</strong> ilimitados</li>
           <li>Tu logo en <strong>todos tus PDFs y Word</strong> (1 a 1 y grupales, sin marca BIVEC)</li>
           <li>Unir 2 tests en grupos ilimitados + <strong>espacios separados</strong> por clínica, colegio o cliente</li>
-          <li>Renovación anual (cancelas cuando quieras) · Factura y garantía de 14 días</li>
+          <li>Renovación anual (cancelas cuando quieras) · Comprobante fiscal internacional (Invoice USD) y garantía de 14 días</li>
         </ul>
         <button type="button" class="btn btn-soft btn-sm" onclick="openProCheckout('pro_anual')">Activar por $149 USD/año (BIVEC Pro)</button>
-        <p style="margin:0.55rem 0 0;font-size:0.74rem;color:var(--muted);text-align:center;">Cancela cuando quieras · Conservas tus datos · Factura y garantía 14 días</p>
+        <p style="margin:0.55rem 0 0;font-size:0.74rem;color:var(--muted);text-align:center;">Cancela cuando quieras · Conservas tus datos · Invoice USD y garantía 14 días</p>
       </article>
     </div>
     <div style="margin-top:1.1rem;padding:0.95rem 1.15rem;background:#F8FAFC;border:1px solid var(--line);border-left:3px solid var(--ok);border-radius:12px;font-size:0.84rem;color:var(--muted);line-height:1.6;">
@@ -416,8 +416,8 @@
       <strong style="color:var(--ink);">¿Por qué es gratis y cómo se sostiene el proyecto?</strong> BIVEC Open Lab es un proyecto independiente sin anuncios ni venta de datos. Las escalas son de dominio público y su uso individual, docente y de tesis (hasta 200 respuestas) seguirá siendo gratuito siempre; los planes opcionales ($29 pago único o $149/año) cubren servidores, almacenamiento y mantenimiento cuando un colegio, clínica o empresa necesita entregas masivas en .zip o informes con su propia marca.
     </div>
     <div id="checkoutNotice" class="checkout-notice" role="status"></div>
-    <p style="margin:0.85rem 0 0;font-size:0.8rem;color:var(--muted);">Facturación internacional en USD procesada por <strong>procesador internacional de pagos autorizado</strong> (Merchant of Record / PCI-DSS: emite factura con <strong>IVA / NIF-IVA intracomunitario en España y la UE</strong>, comprobante con <strong>RFC deducible en México</strong> conforme a la Regla 2.7.1.16 de la RMF —verifica con contabilidad si exigen CFDI 4.0 local— y recibo estándar en USD para <strong>EE. UU. y Latinoamérica</strong>) o mediante proforma oficial instantánea arriba. Consulta <a href="/terminos/" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Términos</a>, <a href="/terminos/#reembolsos" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Garantía de 14 días</a> y <a href="/privacidad/" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Privacidad</a>.</p>
-<script>(function(){var EUR_SET={ES:1,PT:1,FR:1,DE:1,IT:1,NL:1,BE:1,AT:1,IE:1,FI:1,GR:1,LU:1,EE:1,LV:1,LT:1,SK:1,SI:1,MT:1,CY:1,HR:1};fetch("https://api.somosbivec.com/api/geo").then(function(r){return r.ok?r.json():null;}).then(function(g){if(!g||!g.country_iso)return;var iso=String(g.country_iso).toUpperCase();if(iso==="MX"&&g.approx_currency){var rate=Number(g.approx_currency.per_usd)||20;document.querySelectorAll(".mxn-hint[data-usd]").forEach(function(el){var u=Number(el.getAttribute("data-usd"));if(u)el.textContent="(~$" + Math.round(u*rate).toLocaleString("es-MX") + " MXN aprox.)";});}else if(EUR_SET[iso]){var er=(g.approx_currency&&g.approx_currency.code==="EUR"&&Number(g.approx_currency.per_usd))||0.93;document.querySelectorAll(".mxn-hint[data-usd]").forEach(function(el){var u=Number(el.getAttribute("data-usd"));if(u)el.textContent="(~" + Math.round(u*er).toLocaleString("es-ES") + " € aprox. · factura UE)";});}}).catch(function(){});})();</script>
+    <p style="margin:0.85rem 0 0;font-size:0.8rem;color:var(--muted);">Facturación internacional en USD procesada mediante pasarela internacional autorizada (<em>Merchant of Record</em> / PCI-DSS — p. ej. <strong>Paddle</strong> en pago con tarjeta cuando esté habilitado en tu región — o mediante proforma institucional en USD vía <a href="mailto:lab@somosbivec.com" style="color:var(--brand);font-weight:600;text-decoration:underline;">lab@somosbivec.com</a>). Emite <strong>comprobante fiscal internacional (Invoice USD)</strong> con IVA / NIF-IVA intracomunitario en la UE, referencia de RFC en México (Regla 2.7.1.16 RMF) y recibo estándar en USD para EE. UU. y Latinoamérica; <strong>no equivale automáticamente a un CFDI 4.0 timbrado localmente en México ni a factura electrónica local SRI en Ecuador</strong> (verifica con tu área contable). Consulta <a href="/terminos/" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Términos</a>, <a href="/terminos/#reembolsos" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Garantía de 14 días</a> y <a href="/privacidad/#dpa" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Privacidad y DPA</a>.</p>
+<script>(function(){var EUR_SET={ES:1,PT:1,FR:1,DE:1,IT:1,NL:1,BE:1,AT:1,IE:1,FI:1,GR:1,LU:1,EE:1,LV:1,LT:1,SK:1,SI:1,MT:1,CY:1,HR:1};fetch("https://api.somosbivec.com/api/geo").then(function(r){return r.ok?r.json():null;}).then(function(g){if(!g||!g.country_iso)return;var iso=String(g.country_iso).toUpperCase();if(iso==="MX"&&g.approx_currency){var rate=Number(g.approx_currency.per_usd)||20;document.querySelectorAll(".mxn-hint[data-usd]").forEach(function(el){var u=Number(el.getAttribute("data-usd"));if(u)el.textContent="(~$" + Math.round(u*rate).toLocaleString("es-MX") + " MXN aprox.)";});}else if(EUR_SET[iso]){var er=(g.approx_currency&&g.approx_currency.code==="EUR"&&Number(g.approx_currency.per_usd))||0.93;document.querySelectorAll(".mxn-hint[data-usd]").forEach(function(el){var u=Number(el.getAttribute("data-usd"));if(u)el.textContent="(~" + Math.round(u*er).toLocaleString("es-ES") + " € aprox. · Invoice UE)";});}}).catch(function(){});})();</script>
   </section>
 
   <!-- BLOQUE 1B: TABLA COMPARATIVA PUNTO POR PUNTO -->
@@ -503,7 +503,7 @@
             <td><span class="cmp-yes">Ilimitado todo el año</span></td>
           </tr>
           <tr>
-            <td><strong>Factura deducible y garantía de reembolso de 14 días</strong></td>
+            <td><strong>Comprobante fiscal internacional (Invoice USD) y reembolso de 14 días</strong><br><small style="color:var(--muted);font-weight:400;">Incluye RUC/RFC/NIF-IVA de referencia · No equivale a CFDI 4.0 ni factura electrónica SRI local</small></td>
             <td><span class="cmp-no">--</span></td>
             <td class="hi-col"><span class="cmp-yes">Incluido</span></td>
             <td><span class="cmp-yes">Incluido</span></td>
@@ -528,7 +528,7 @@
       <div class="sim-kpis">
         <div class="sim-kpi">
           <span>Referencia comercial tradicional</span>
-          <strong id="simCommercial">USD 3.500</strong>
+          <strong id="simCommercial">USD 1.250–3.000 (ref. editoriales $5–$12/uso)</strong>
         </div>
         <div class="sim-kpi">
           <span>Costo en BIVEC</span>
@@ -536,7 +536,7 @@
         </div>
         <div class="sim-kpi ok">
           <span>Ahorro estimado frente a licencias</span>
-          <strong id="simSavings">USD 3.471 (99,2 %)</strong>
+          <strong id="simSavings">Ahorro estimado: USD 1.221–2.971 frente a licencias por uso (tarifa fija)</strong>
         </div>
       </div>
       <div id="simRec" class="sim-rec"></div>
