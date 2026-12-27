@@ -388,10 +388,11 @@
             formatCellP(g.shapiro.p, sep)
           ]
         }));
+        const fmtLabeledP = (lbl, p) => { const s = formatCellP(p, sep); return s.startsWith("<") ? `${lbl} ${s}` : `${lbl} = ${s}`; };
         r.pairs.forEach(pr => {
           rows.push({
             isSub: true,
-            cells: [`Post-hoc (${pr.method}): ${pr.g1} vs ${pr.g2}`, "—", `stat = ${formatCellNum(pr.stat, 2, sep)}`, `p_raw = ${formatCellP(pr.pRaw, sep)}`, `p_adj = ${formatCellP(pr.pAdj, sep)}`]
+            cells: [`Post-hoc (${pr.method}): ${pr.g1} vs ${pr.g2}`, "—", `stat = ${formatCellNum(pr.stat, 2, sep)}`, fmtLabeledP("p_raw", pr.pRaw), fmtLabeledP("p_adj", pr.pAdj)]
           });
         });
         return { headers, rows };
