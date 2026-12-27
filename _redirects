@@ -59,3 +59,8 @@ https://www.somosbivec.com/* https://somosbivec.com/:splat 301
 /burnout-cbi /burnout-laboral/ 301
 /burnout-cbi/ /burnout-laboral/ 301
 /burnout-cbi/* /burnout-laboral/ 301
+
+# Redirección v29.6: /herramientas/iramuteq-reinert-web/ -> /herramientas/iramuteq-web-reinert/
+/herramientas/iramuteq-reinert-web /herramientas/iramuteq-web-reinert/ 301
+/herramientas/iramuteq-reinert-web/ /herramientas/iramuteq-web-reinert/ 301
+/herramientas/iramuteq-reinert-web/* /herramientas/iramuteq-web-reinert/ 301

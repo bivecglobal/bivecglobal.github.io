@@ -208,6 +208,8 @@ function buildCleanNumericSchema(parsedDataset, auditResult, options = {}) {
     }
   }
 
+  const splitMultiSelect = options.splitMultiSelect === true;
+
   const scoreCols = [];
   if (includeSubscaleScores) {
     for (const sm of auditResult.subscaleMeans) {
@@ -216,9 +218,50 @@ function buildCleanNumericSchema(parsedDataset, auditResult, options = {}) {
     }
   }
 
+  // Google Forms comma-separated multi-select checkbox columns -> binary 0/1 SPSS/Excel columns (original column kept intact)
+  const multiSelectExpansions = [];
+  if (splitMultiSelect) {
+    const usedDummy = new Set(keptColIndices.map(c => exportHeaders[c].toLowerCase()));
+    const nRows = auditResult.n || (parsedDataset.rows ? parsedDataset.rows.length : 0);
+    for (const c of keptColIndices) {
+      const cm = colMeta[c];
+      if (!cm || cm.role !== 'multi_select') continue;
+      const freq = new Map();
+      const labelByKey = new Map();
+      for (let r = 0; r < nRows; r++) {
+        const rawCell = String(parsedDataset.rows?.[r]?.[c] ?? '').trim();
+        if (!rawCell) continue;
+        const parts = rawCell.split(/[,;]+/).map(s => s.trim()).filter(Boolean);
+        const seenRow = new Set();
+        for (const pt of parts) {
+          const k = pt.toLowerCase();
+          if (seenRow.has(k)) continue;
+          seenRow.add(k);
+          freq.set(k, (freq.get(k) || 0) + 1);
+          if (!labelByKey.has(k)) labelByKey.set(k, pt);
+        }
+      }
+      const topKeys = Array.from(freq.entries())
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 25)
+        .map(([k]) => k);
+      if (topKeys.length < 2) continue;
+      const baseH = toSpssSafeName(exportHeaders[c], `Multi_${c + 1}`).slice(0, 22);
+      for (const k of topKeys) {
+        const optSlug = toSpssSafeName(labelByKey.get(k), 'Opt').slice(0, 22);
+        let cand = `${baseH}__${optSlug}`;
+        let suf = 2;
+        while (usedDummy.has(cand.toLowerCase())) cand = `${baseH}__${optSlug}_${suf++}`;
+        usedDummy.add(cand.toLowerCase());
+        multiSelectExpansions.push({ colIdx: c, optKey: k, header: cand });
+      }
+    }
+  }
+
   const cleanHeaders = keptColIndices.map(c => exportHeaders[c])
     .concat(revAppendCols.map(r => r.header))
-    .concat(scoreCols.map(s => s.header));
+    .concat(scoreCols.map(s => s.header))
+    .concat(multiSelectExpansions.map(m => m.header));
 
   const p = auditResult.p;
   const rawMat = parsedDataset.rawMatrix;
@@ -253,10 +296,24 @@ function buildCleanNumericSchema(parsedDataset, auditResult, options = {}) {
       const v = sc.values[i];
       out.push(Number.isFinite(v) ? Number(v.toFixed(4)) : '');
     }
+    if (multiSelectExpansions.length) {
+      const rowTokenCache = new Map();
+      for (const ms of multiSelectExpansions) {
+        let tokSet = rowTokenCache.get(ms.colIdx);
+        if (tokSet === undefined) {
+          const rawCell = String(rawBase[ms.colIdx] ?? '').trim();
+          tokSet = rawCell
+            ? new Set(rawCell.split(/[,;]+/).map(s => s.trim().toLowerCase()).filter(Boolean))
+            : null;
+          rowTokenCache.set(ms.colIdx, tokSet);
+        }
+        out.push(tokSet === null ? '' : (tokSet.has(ms.optKey) ? 1 : 0));
+      }
+    }
     return out;
   };
 
-  return { cleanHeaders, exportHeaders, shortHeaderMap, revAppendCols, scoreCols, piiColSet, buildNumericRow };
+  return { cleanHeaders, exportHeaders, shortHeaderMap, revAppendCols, scoreCols, multiSelectExpansions, piiColSet, buildNumericRow };
 }
 
 function buildAuditAppend(parsedDataset, auditResult, i) {

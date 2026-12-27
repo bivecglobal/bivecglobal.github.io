@@ -1,0 +1,255 @@
+#!/usr/bin/env node
+/**
+ * BIVEC Open Lab v29.6 — Scientific Fluidity 0.0s & Universal Cmd+K Verification Suite
+ * Verifies:
+ *  1. Universal Cmd+K / Ctrl+K symptom search (shared/bivec-cmdk.js): accurate symptom routing + 0 dead links across all 5 languages (es/en/pt/fr/de)
+ *  2. Tactile physics CSS (--ease-out, --ease-drawer, scale(0.97), text-wrap: pretty, prefers-reduced-motion) & Mobile Bottom Sheets (Cleaner + Studio)
+ *  3. IRaMuTeQ Web (ES/EN/PT/FR): 0.0s static SVG dendrogram preview (no cold loading text), _redirects 301, and UTF-8 / ";" sanitization chip
+ *  4. Alfa negative live preview: computes exact post-flip Cronbach alpha gain directly in the 1-click button
+ *  5. Survey Cleaner: Google Forms multi-select comma-separated values ("A, B") expand into binary 0/1 columns via exporters.js without altering original column + (=N) tie display
+ *  6. Endowed concave progress curve (12% + 88%*(i/N)^0.78) in Big Five & PHQ-9/GAD-7 while preserving honest 15-20 min & consent
+ *  7. Above-the-fold Quick Launch strip in all 5 Studio hubs (es/en/pt/fr/de) with valid live destinations
+ *  8. Uniform v20261227v296 cache-busters across all modified assets & zero raw OS color emojis & exact prices preserved ($0/$29/$149, cap 200)
+ */
+"use strict";
+
+const fs = require("fs");
+const path = require("path");
+const assert = require("assert");
+const { pathToFileURL } = require("url");
+
+const ROOT = path.resolve(__dirname, "..");
+const read = (rel) => fs.readFileSync(path.join(ROOT, rel), "utf8");
+
+let passed = 0;
+async function check(name, fn) {
+  await fn();
+  passed++;
+  console.log(`  [PASS] ${name}`);
+}
+
+(async () => {
+  console.log("=== BIVEC v29.6 Fluidity 0.0s & Cmd+K Verification Suite ===");
+
+  // 1. Universal Cmd+K search + 0 dead links across all 5 languages
+  await check("1. shared/bivec-cmdk.js routes real symptoms accurately & 100% of URLs exist on disk across ES/EN/PT/FR/DE", () => {
+    const cmdk = require(path.join(ROOT, "shared/bivec-cmdk.js"));
+    const catEs = cmdk.buildCatalog("es");
+    assert(catEs.length >= 40, `Expected >= 40 searchable entries, got ${catEs.length}`);
+
+    const symptomExpect = [
+      ["alfa negativo", "/herramientas/alfa-cronbach-omega/"],
+      ["google forms texto", "/herramientas/limpiar-encuestas-excel/"],
+      ["erreur r none1", "/herramientas/iramuteq-web-reinert/"],
+      ["aiken jueces", "/herramientas/v-de-aiken/"],
+      ["t o mann whitney", "/herramientas/contraste-hipotesis-apa7/"],
+      ["nom-035", "/nom-035/"],
+      ["mdt-58", "/riesgo-psicosocial-ecuador/"],
+      ["tabla 1", "/herramientas/tabla-1-clinica/"],
+      ["graphpad prism", "/herramientas/bioplot-graficas-cientificas/"],
+      ["autoestima", "/escala-rosenberg/"]
+    ];
+    for (const [q, wantUrl] of symptomExpect) {
+      const hits = cmdk.searchItems(catEs, q);
+      assert(hits.length > 0 && hits[0].url === wantUrl, `Query "${q}" expected top hit ${wantUrl}, got ${hits[0] && hits[0].url}`);
+    }
+
+    // Verify 0 dead URLs across all 5 languages!
+    for (const lang of ["es", "en", "pt", "fr", "de"]) {
+      const cat = cmdk.buildCatalog(lang);
+      for (const it of cat) {
+        const cleanPath = it.url.split("#")[0].replace(/^\/+/, "");
+        const targetFile = path.join(ROOT, cleanPath, "index.html");
+        assert(fs.existsSync(targetFile), `Dead Cmd+K URL for lang=${lang}: ${it.url} -> missing ${targetFile}`);
+      }
+    }
+    assert(read("shared/bivec-chrome.js").includes("/shared/bivec-cmdk.js?v=20261227v296"), "bivec-chrome.js must boot bivec-cmdk.js?v=20261227v296");
+  });
+
+  // 2. Tactile physics CSS + Mobile Bottom Sheets (Cleaner & Studio)
+  await check("2. Tactile physics (--ease-out, --ease-drawer, scale 0.97, reduced-motion) & mobile bottom sheets", () => {
+    const ch = read("shared/bivec-chrome.css");
+    assert(ch.includes("--ease-out: cubic-bezier(0.23, 1, 0.32, 1)"), "Missing --ease-out curve");
+    assert(ch.includes("--ease-drawer: cubic-bezier(0.32, 0.72, 0, 1)"), "Missing --ease-drawer curve");
+    assert(ch.includes("text-wrap: pretty"), "Missing text-wrap: pretty");
+    assert(ch.includes("transform: scale(0.97)"), "Missing :active tactile scale(0.97)");
+    assert(ch.includes("@media (prefers-reduced-motion: reduce)"), "Missing prefers-reduced-motion guard");
+    assert(ch.includes("@keyframes bvcSheetUp"), "Missing bvcSheetUp bottom-sheet animation");
+
+    const clCss = read("shared/careless-audit/cleaner-ui.css");
+    assert(clCss.includes(".ca-more-dd[open] > .ca-more-menu") && clCss.includes("overscroll-behavior:contain"), "Cleaner missing mobile bottom sheet");
+
+    const stCss = read("shared/studio/bivec-studio.css");
+    assert(stCss.includes(".st-dl-dd[open] > .st-dl-menu") && stCss.includes("overscroll-behavior: contain"), "Studio missing mobile bottom sheet");
+  });
+
+  // 3. IRaMuTeQ 0.0s pre-rendered SVG + 301 redirect + UTF-8/semicolon chip
+  await check("3. IRaMuTeQ Web (ES/EN/PT/FR) pre-renders 0.0s SVG dendrogram, _redirects 301 & UTF-8/; chip", () => {
+    for (const rel of [
+      "herramientas/iramuteq-web-reinert/index.html",
+      "en/tools/iramuteq-reinert-web/index.html",
+      "pt/ferramentas/iramuteq-online-reinert/index.html",
+      "fr/outils/iramuteq-en-ligne-reinert/index.html"
+    ]) {
+      const html = read(rel);
+      assert(html.includes('class="st-pre-svg"'), `${rel} missing 0.0s pre-rendered SVG`);
+      assert(!html.includes("Cargando motor estadístico local") && !html.includes("Loading browser-local statistical engine"), `${rel} still has cold loading text`);
+    }
+    const redir = read("_redirects");
+    assert(redir.includes("/herramientas/iramuteq-reinert-web/* /herramientas/iramuteq-web-reinert/ 301"), "_redirects missing IRaMuTeQ 301 redirect");
+    const stUi = read("shared/studio/bivec-studio-ui.js");
+    assert(stUi.includes("this.reinertSanitInfo") && stUi.includes('class="st-sanit-chip"'), "bivec-studio-ui.js missing UTF-8 / semicolon sanitization chip");
+  });
+
+  // 4. Alfa negative live post-flip gain preview
+  await check("4. herramientas/alfa-cronbach-omega/index.html computes live post-flip alpha preview on 1-click button", () => {
+    const alfa = read("herramientas/alfa-cronbach-omega/index.html");
+    assert(alfa.includes("var alphaAfter = cronbachAlpha(simRows, allIdx)") && alfa.includes("α sube de "), "Alfa calculator missing live post-flip alpha preview");
+  });
+
+  // 5. Survey Cleaner Google Forms multi-select 0/1 expansion (real functional test via ES module import!)
+  await check("5. Survey Cleaner expands Google Forms multi-select ('A, B') into numeric 0/1 columns while preserving original column", async () => {
+    const exportersMod = await import(pathToFileURL(path.join(ROOT, "shared/careless-audit/core/exporters.js")).href);
+    const mockDs = {
+      headers: ["id", "p1", "p2", "plataformas"],
+      rows: [
+        ["R1", 4, 5, "SPSS, Excel"],
+        ["R2", 5, 4, "Excel, R Studio"],
+        ["R3", 3, 3, "SPSS"],
+        ["R4", 4, 4, ""]
+      ],
+      rawMatrix: new Float64Array([4, 5, 5, 4, 3, 3, 4, 4]),
+      colMeta: [
+        { index: 0, name: "id", role: "id" },
+        { index: 1, name: "p1", role: "item", k: 5 },
+        { index: 2, name: "p2", role: "item", k: 5 },
+        { index: 3, name: "plataformas", role: "multi_select" }
+      ],
+      itemCols: [
+        { index: 1, name: "p1", k: 5 },
+        { index: 2, name: "p2", k: 5 }
+      ],
+      n: 4,
+      p: 2,
+      originalRowNumbers: [2, 3, 4, 5]
+    };
+    const mockAudit = {
+      n: 4,
+      p: 2,
+      reverseIndices: [],
+      subscaleMeans: [],
+      triage: {
+        keepLenient: new Uint8Array([1, 1, 1, 1]),
+        keepModerate: new Uint8Array([1, 1, 1, 1]),
+        keepStrict: new Uint8Array([1, 1, 1, 1]),
+        flagCount: new Uint8Array([0, 0, 0, 0]),
+        reasons: [[], [], [], []]
+      }
+    };
+    const csv = exportersMod.exportAuditedCsv(mockDs, mockAudit, {
+      mode: "clean_numeric",
+      tier: "moderate",
+      cleanOnly: true,
+      shortenHeaders: false,
+      excludePii: false,
+      splitMultiSelect: true
+    });
+    const lines = csv.replace(/^\uFEFF/, "").trim().split(/\r?\n/);
+    assert(lines[0].includes("plataformas") && lines[0].includes("plataformas__SPSS") && lines[0].includes("plataformas__Excel") && lines[0].includes("plataformas__R_Studio"), `Expected original + 0/1 dummy headers, got: ${lines[0]}`);
+    // Row 1 ("SPSS, Excel") -> SPSS=1, Excel=1, R_Studio=0
+    assert(lines[1].endsWith(",1,1,0"), `Expected row 1 binary 1,1,0, got: ${lines[1]}`);
+    // Row 2 ("Excel, R Studio") -> Excel=1, SPSS=0, R_Studio=1 (note Excel and SPSS tied freq=2, Excel/SPSS order)
+    const hdrs = lines[0].split(",");
+    const idxSpss = hdrs.indexOf("plataformas__SPSS");
+    const idxEx = hdrs.indexOf("plataformas__Excel");
+    const idxR = hdrs.indexOf("plataformas__R_Studio");
+    // Parse last 3 cells of row 2 and row 4
+    const r2Tail = lines[2].split(",").slice(-3);
+    const r4Tail = lines[4].split(",").slice(-3);
+    const mapRow = (tail) => ({
+      spss: tail[idxSpss - (hdrs.length - 3)],
+      excel: tail[idxEx - (hdrs.length - 3)],
+      r: tail[idxR - (hdrs.length - 3)]
+    });
+    const m2 = mapRow(r2Tail);
+    assert.deepStrictEqual(m2, { spss: "0", excel: "1", r: "1" }, `Row 2 mismatch: ${JSON.stringify(m2)}`);
+    const m4 = mapRow(r4Tail);
+    assert.deepStrictEqual(m4, { spss: "", excel: "", r: "" }, `Blank row 4 should stay missing '', got: ${JSON.stringify(m4)}`);
+
+    const clUi = read("shared/careless-audit/cleaner-ui.js");
+    assert(clUi.includes('id="caOptMultiSplit"') && clUi.includes("splitMultiSelect: state.splitMultiSelect") && clUi.includes("(=${cnt})"), "cleaner-ui.js missing multi-select toggle or (=N) tie display");
+  });
+
+  // 6. Endowed progress curve in Big Five & PHQ-9/GAD-7
+  await check("6. Endowed concave progress curve (12% + 88%*(i/N)^0.78) in Big Five & PHQ-9/GAD-7", () => {
+    const bf = read("test-big-five-es/bfes-app.js");
+    const phq = read("test-phq-gad-es/phqgad-app.js");
+    assert(bf.includes("0.12 + 0.88 * Math.pow(answered / 120, 0.78)"), "bfes-app.js missing endowed progress curve");
+    assert(phq.includes("0.12 + 0.88 * Math.pow(STATE.qIdx / tot, 0.78)"), "phqgad-app.js missing endowed progress curve");
+  });
+
+  // 7. Studio Quick Launch strip in all 5 languages
+  await check("7. All 5 Studio hubs (es/en/pt/fr/de) include above-the-fold Quick Launch strip", () => {
+    for (const rel of ["studio/index.html", "en/studio/index.html", "pt/studio/index.html", "fr/studio/index.html", "de/studio/index.html"]) {
+      const html = read(rel);
+      assert(html.includes('class="st-quick-launch"') && html.includes("N = 300"), `${rel} missing Quick Launch strip`);
+      assert(html.indexOf('class="st-quick-launch"') < html.indexOf('class="st-hub-grid"'), `${rel} Quick Launch must sit above .st-hub-grid`);
+    }
+  });
+
+  // 8. Uniform v20261227v296 cache-busters, exact pricing & zero raw OS color emojis
+  await check("8. Uniform v20261227v296 cache-busters, exact pricing ($0/$29/$149, cap 200) & zero raw OS emojis", () => {
+    const walk = (dir, out = []) => {
+      for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+        if (ent.name.startsWith(".") || ent.name === "node_modules" || ent.name === "tests") continue;
+        const p = path.join(dir, ent.name);
+        if (ent.isDirectory()) walk(p, out);
+        else if (ent.name.endsWith(".html")) out.push(p);
+      }
+      return out;
+    };
+    const assets = {
+      "bivec-chrome.css": new Set(),
+      "bivec-chrome.js": new Set(),
+      "bivec-studio.css": new Set(),
+      "bivec-studio-ui.js": new Set(),
+      "cleaner-ui.css": new Set(),
+      "cleaner-ui.js": new Set()
+    };
+    for (const f of walk(ROOT)) {
+      const txt = fs.readFileSync(f, "utf8");
+      for (const k of Object.keys(assets)) {
+        const re = new RegExp(k.replace(".", "\\.") + "\\?v=([A-Za-z0-9._-]+)", "g");
+        let m;
+        while ((m = re.exec(txt))) assets[k].add(m[1]);
+      }
+    }
+    for (const [asset, set] of Object.entries(assets)) {
+      assert.deepStrictEqual(Array.from(set), ["20261227v296"], `Expected uniform 20261227v296 on ${asset}, got: ${Array.from(set).join(", ")}`);
+    }
+    const cat = JSON.parse(read("catalog-source.json"));
+    assert.strictEqual(cat.release, "29.6");
+    assert.strictEqual(cat.pricing_usd.free_group_cap, 200);
+    assert.strictEqual(cat.pricing_usd.study_pass_one_time, 29);
+    assert.strictEqual(cat.pricing_usd.pro_annual, 149);
+
+    const forbiddenEmoji = /[🟢🟡🔴🟣📂📋🧪🔍ℹ️🛡️🧹🕸🧠🧭📑🔗⚡🏆🎯💻🧵🔒📦📝⚙️✅🌐📊✍️💬⚠️🚀🔥🎉✨👇👉]/;
+    for (const rel of [
+      "shared/bivec-cmdk.js",
+      "shared/bivec-chrome.css",
+      "shared/studio/bivec-studio.css",
+      "shared/studio/bivec-studio-ui.js",
+      "shared/careless-audit/cleaner-ui.js",
+      "shared/careless-audit/cleaner-ui.css",
+      "studio/index.html"
+    ]) {
+      const m = read(rel).match(forbiddenEmoji);
+      assert(!m, `Forbidden raw OS emoji "${m && m[0]}" found in ${rel}`);
+    }
+  });
+
+  console.log(`\nALL ${passed}/${passed} v29.6 FLUIDITY 0.0s & CMD+K CHECKS PASSED!`);
+})().catch((err) => {
+  console.error("v29.6 VERIFICATION FAILED:", err);
+  process.exit(1);
+});

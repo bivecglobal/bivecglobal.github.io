@@ -608,3 +608,46 @@ details.st-guide-fold[open] > summary.st-guide-sum {
 details.st-guide-fold[open] > summary.st-guide-sum::after { content: "▴"; }
 
 body.bvc-studio-body { font-family: Inter, InterFallback, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }
+
+/* BIVEC Studio v29.6 — Mobile Bottom Sheet (<768px), Quick Launch Strip & Reinert UTF-8 Chip */
+@media (max-width: 768px) {
+  .st-dl-dd[open] > summary::before { content: ""; position: fixed; inset: 0; z-index: 1040; background: rgba(15,23,42,.44); }
+  .st-dl-dd[open] > .st-dl-menu {
+    position: fixed; left: 0; right: 0; bottom: 0; top: auto; min-width: 0; width: 100%;
+    max-height: 74vh; overflow-y: auto; overscroll-behavior: contain; z-index: 1050;
+    border-radius: 16px 16px 0 0; padding: .75rem .9rem calc(1rem + env(safe-area-inset-bottom));
+    box-shadow: 0 -14px 40px rgba(15,23,42,.22);
+    animation: bvcSheetUp 200ms var(--ease-drawer, cubic-bezier(0.32, 0.72, 0, 1)) both;
+  }
+  .st-dl-dd[open] > .st-dl-menu::before { content: ""; display: block; width: 36px; height: 4px; border-radius: 99px; background: #CBD5E1; margin: 0 auto .55rem; }
+  .st-dl-menu button { min-height: 44px; padding: .62rem .8rem; font-size: .88rem; }
+}
+.st-sanit-chip {
+  display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap;
+  margin: 0 0 .65rem; padding: .34rem .7rem; border-radius: 8px;
+  border: 1px solid #A7F3D0; background: #ECFDF5; color: #065F46;
+  font-size: .78rem; font-weight: 600; line-height: 1.35;
+}
+.st-quick-launch {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem;
+  margin: 0 0 1.25rem; padding: .85rem 1.05rem; border-radius: 14px;
+  border: 1.5px dashed #94A3B8; background: #F8FAFC;
+  transition: border-color .15s var(--ease-out, ease), background .15s var(--ease-out, ease);
+}
+.st-quick-launch.is-over { border-color: #0F766E; background: #F0FDFA; }
+.st-ql-copy { min-width: 220px; flex: 1; }
+.st-ql-copy strong { display: block; font-size: .92rem; color: #142B47; }
+.st-ql-copy span { display: block; font-size: .79rem; color: #475569; margin-top: .15rem; }
+.st-ql-acts { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.st-ql-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 42px; padding: 0 .95rem; border-radius: 10px; text-decoration: none;
+  font: 700 .83rem/1.1 inherit; cursor: pointer; border: 1px solid #142B47;
+  background: #142B47; color: #FFFFFF; white-space: nowrap;
+}
+.st-ql-btn:hover { background: #0F766E; border-color: #0F766E; }
+.st-ql-btn.is-soft { background: #FFFFFF; color: #142B47; border-color: #CBD5E1; }
+.st-ql-btn.is-soft:hover { border-color: #0F766E; color: #0F766E; }
+.st-pre-svg { display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto; }
+.st-pre-cap { margin: .5rem 0 0; font-size: .8rem; color: #475569; text-align: center; }
+

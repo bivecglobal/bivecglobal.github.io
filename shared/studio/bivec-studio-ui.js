@@ -538,7 +538,17 @@
             this.lastSvgInfo = C.renderBlandAltmanSvg(this.lastResult, chartOpts);
           }
         } else if (this.moduleId === "iramuteq") {
-          const src = this.state.corpusText ? this.state.corpusText : (o.textCol ? ds : null);
+          let src = this.state.corpusText ? this.state.corpusText : (o.textCol ? ds : null);
+          this.reinertSanitInfo = null;
+          if (typeof src === "string" && src) {
+            const hadBom = /^\uFEFF/.test(src);
+            const semiMatches = src.match(/;/g);
+            const semiCount = semiMatches ? semiMatches.length : 0;
+            src = src.replace(/^\uFEFF/, "").replace(/[\u200B-\u200D\uFEFF]/g, "").replace(/\r\n?/g, "\n").replace(/;/g, ", ");
+            this.reinertSanitInfo = { hadBom, semiCount, isText: true };
+          } else if (src) {
+            this.reinertSanitInfo = { hadBom: false, semiCount: 0, isText: false };
+          }
           if (src) {
             this.lastResult = global.BivecStudioReinert.runReinertCHD(src, { lang: this.lang, k: o.k, segSize: o.segSize, textCol: o.textCol, metaCols: o.metaCols });
             if (this.lastResult && this.lastResult.classes && this.lastResult.classes.length) {
@@ -1601,6 +1611,20 @@
           const pf = this.lastSvgInfo.preflight;
           const presets = Object.values(global.BivecStudioCharts.JOURNAL_PRESETS);
           const curPresetLbl = presL[o.presetId] || (presets.find(p => p.id === o.presetId) || {}).label || o.presetId;
+          if (this.moduleId === "iramuteq" && this.reinertSanitInfo) {
+            const si = this.reinertSanitInfo;
+            const sc = si.semiCount > 0 ? `${si.semiCount} ";"` : `";"`;
+            const chipTxt = this.lang === "en"
+              ? `UTF-8 normalized · ${sc} sanitized · 0 R install`
+              : this.lang === "pt"
+                ? `UTF-8 normalizado · ${sc} sanitizados · 0 instalação R`
+                : this.lang === "fr"
+                  ? `UTF-8 normalisé · ${sc} nettoyés · 0 installation R`
+                  : this.lang === "de"
+                    ? `UTF-8 normalisiert · ${sc} bereinigt · 0 R-Installation`
+                    : `UTF-8 normalizado · ${sc} sanitizados · 0 instalación R`;
+            bodyHtml += `<div class="st-sanit-chip" role="status"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5.2-3.4 9.8-8 11-4.6-1.2-8-5.8-8-11V6l8-4z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></svg><span>${esc(chipTxt)}</span></div>`;
+          }
           bodyHtml += `<div class="st-stage-wrap">
             <button type="button" class="st-zoom-btn" data-zoom-target="main" aria-label="${esc(t.zoomBtn || "Zoom")}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg> ${esc(t.zoomBtn || "Zoom")}</button>
             <div class="st-stage" id="stMainSvgStage">${this.lastSvgInfo.svg}</div>

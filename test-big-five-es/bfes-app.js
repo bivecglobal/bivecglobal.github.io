@@ -1295,7 +1295,8 @@ function renderQuestion() {
   const _remMin = Math.max(1, Math.ceil(((120 - idx - 1) * 7.5) / 60));
   document.getElementById("headerCounter").textContent = `Bloque ${blockNum}/4 · ${inBlock} de 30 · ~${_remMin} min`;
   document.getElementById("qText").textContent = ITEMS[idx];
-  document.getElementById("topBar").style.width = `${Math.round((answered / 120) * 100)}%`;
+  const endowedPct = answered <= 0 ? 0 : Math.min(100, Math.round((0.12 + 0.88 * Math.pow(answered / 120, 0.78)) * 100));
+  document.getElementById("topBar").style.width = `${endowedPct}%`;
   document.getElementById("btnBack").disabled = (idx === 0);
   const guide = document.getElementById("qGuide");
   if (guide) {
@@ -1368,7 +1369,8 @@ function answer(val) {
     if (btn) btn.classList.toggle("selected", isSel);
   });
   const answered = answers.filter(v => v !== null).length;
-  document.getElementById("topBar").style.width = `${Math.round((answered / 120) * 100)}%`;
+  const endowedAnsPct = answered <= 0 ? 0 : Math.min(100, Math.round((0.12 + 0.88 * Math.pow(answered / 120, 0.78)) * 100));
+  document.getElementById("topBar").style.width = `${endowedAnsPct}%`;
 
   const triggerSpeed = shouldShowSpeedBump(idx);
   if (triggerSpeed && idx < 119) {

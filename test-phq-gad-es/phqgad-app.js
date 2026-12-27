@@ -462,7 +462,7 @@ function renderQuestion() {
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
   const q = STATE.questions[STATE.qIdx];
   const tot = STATE.questions.length;
-  const pct = Math.round(((STATE.qIdx) / tot) * 100);
+  const pct = STATE.qIdx <= 0 ? 0 : Math.min(100, Math.round((0.12 + 0.88 * Math.pow(STATE.qIdx / tot, 0.78)) * 100));
   document.getElementById("topBar").style.width = pct + "%";
   document.getElementById("headerCounter").textContent = `${q.scale} · ${STATE.qIdx + 1} / ${tot}`;
   document.getElementById("qCounter").textContent = `${q.scale} · Pregunta ${STATE.qIdx + 1} de ${tot}`;

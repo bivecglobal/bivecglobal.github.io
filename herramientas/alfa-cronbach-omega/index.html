@@ -163,8 +163,8 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v295" />
-  <script src="/shared/bivec-chrome.js?v=20261227v295" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v296" />
+  <script src="/shared/bivec-chrome.js?v=20261227v296" defer></script>
 <script src="/shared/bivec-docx-apa7.js?v=20261227v293" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
@@ -916,9 +916,32 @@ function calcRel() {
 
   window._lastNegRel = { negIdx: negIdx, parsed: parsed };
   if (negItems.length) {
+    var simNegSet = {};
+    negIdx.forEach(function (idx) { simNegSet[idx] = true; });
+    var simBounds = parsed.headers.map(function (_h, ci) {
+      var mn = Infinity, mx = -Infinity;
+      for (var r0 = 0; r0 < rows.length; r0++) {
+        var v0 = rows[r0][ci];
+        if (v0 < mn) mn = v0;
+        if (v0 > mx) mx = v0;
+      }
+      if (mn >= 1 && mx <= 5 && Math.floor(mn) === mn && Math.floor(mx) === mx) return 6;
+      if (mn >= 1 && mx <= 7 && Math.floor(mn) === mn && Math.floor(mx) === mx) return 8;
+      if (mn >= 0 && mx <= 3 && Math.floor(mn) === mn && Math.floor(mx) === mx) return 3;
+      if (mn >= 0 && mx <= 4 && Math.floor(mn) === mn && Math.floor(mx) === mx) return 4;
+      return mn + mx;
+    });
+    var simRows = rows.map(function (row) {
+      return row.map(function (v, ci) { return simNegSet[ci] ? (simBounds[ci] - v) : v; });
+    });
+    var alphaAfter = cronbachAlpha(simRows, allIdx);
+    var gainTxt = (Number.isFinite(alphaAfter) && alphaAfter > alpha + 0.005)
+      ? (" (α sube de " + fmt(alpha, 2) + " a " + fmt(alphaAfter, 2) + ")")
+      : "";
+    var btnLbl = "Invertir " + negItems.length + (negItems.length === 1 ? " ítem negativo" : " ítems negativos") + " en 1 clic" + gainTxt;
     invBox.style.display = "block";
     invBox.innerHTML = "<strong>Alerta de ítem(s) inversos sin recodificar:</strong> " + negItems.map(function (s) { return "<code>" + s.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</code>"; }).join(", ") + " presenta(n) correlación ítem-total negativa (<em>r &lt; 0</em>). Invierte esos ítems antes de reportar tu fiabilidad."
-      + '<div style="margin-top:0.5rem;display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;"><button type="button" class="btn btn-soft" style="min-height:36px;padding:0.35rem 0.75rem;font-size:0.8rem;background:#fff;border-color:#F59E0B;color:#92400E;" onclick="invertNegativeItems()">Invertir ítems negativos aquí en 1 clic ↻</button><a href="/herramientas/limpiar-encuestas-excel/" style="font-size:0.8rem;font-weight:700;color:#92400E;text-decoration:underline;">O limpia tu Excel completo (ítems inversos + azar) →</a></div>';
+      + '<div style="margin-top:0.5rem;display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;"><button type="button" class="btn btn-soft" style="min-height:38px;padding:0.35rem 0.8rem;font-size:0.81rem;font-weight:700;background:#fff;border-color:#F59E0B;color:#92400E;" onclick="invertNegativeItems()">' + btnLbl + '</button><a href="/herramientas/limpiar-encuestas-excel/" style="font-size:0.8rem;font-weight:700;color:#92400E;text-decoration:underline;">O limpia tu Excel completo (ítems inversos + azar) →</a></div>';
   } else {
     invBox.style.display = "none";
   }

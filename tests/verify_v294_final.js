@@ -135,7 +135,7 @@ check("4. 0-PII Shield wired across Cleaner (ES/EN/PT + Worker), Studio, ML Stud
   });
   assert(read("shared/careless-audit/core/exporters.js").includes("BivecPiiGuard"), "exporters.js missing BivecPiiGuard");
   assert(read("shared/careless-audit/cleaner-ui.js").includes("BivecPiiGuard.renderBannerHtml"), "cleaner-ui.js missing PII banner");
-  assert(read("shared/careless-audit/worker.js").includes("exporters.js?v=20261227v294"), "worker.js missing v294 exporters import");
+  assert(/exporters\.js\?v=20261227v29[4-9]/.test(read("shared/careless-audit/worker.js")), "worker.js missing v294+ exporters import");
   assert(read("colaborar/colaborar-app.js").includes("scanWorkbookPii") && read("colaborar/colaborar-app.js").includes("piiGuardBanner"), "colaborar-app.js missing PII scan");
   assert(read("shared/studio/bivec-studio-ui.js").includes("stPiiDropBtn"), "Studio UI missing 1-click PII drop");
   assert(read("shared/studio/bivec-studio-ml-ui.js").includes("mlPiiDropBtn"), "ML Studio UI missing 1-click PII drop");

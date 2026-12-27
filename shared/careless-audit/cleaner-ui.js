@@ -569,7 +569,7 @@ class WorkerBridge {
     this.reqId = 1;
     this.pending = new Map();
     try {
-      this.worker = new Worker('/shared/careless-audit/worker.js?v=20261227v294', { type: 'module' });
+      this.worker = new Worker('/shared/careless-audit/worker.js?v=20261227v296', { type: 'module' });
       this.worker.onmessage = (ev) => {
         const { id, ok, error, ...rest } = ev.data || {};
         const p = this.pending.get(id);
@@ -637,6 +637,7 @@ export function mountCarelessCleaner(rootEl) {
     revAppend: true,
     recodeOnly: false,
     excludePii: true,
+    splitMultiSelect: true,
     // Demo presets
     demoScales: null,
     bootDone: false,
@@ -1057,7 +1058,7 @@ export function mountCarelessCleaner(rootEl) {
         : `Sello de Validez: ${validPct} % válidos (${counts.nClean}/${counts.nRaw})${alphaShiftTxt}`);
     const sealShieldSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5.2-3.4 9.8-8 11-4.6-1.2-8-5.8-8-11V6l8-4z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></svg>`;
     const moreFmtLbl = locale === 'en' ? 'More formats' : (locale === 'pt' ? 'Mais formatos' : 'Más formatos');
-    const optsLbl = locale === 'en' ? 'Export options (4)' : (locale === 'pt' ? 'Opções de exportação (4)' : 'Ajustes de exportación (4)');
+    const optsLbl = locale === 'en' ? 'Export options (5)' : (locale === 'pt' ? 'Opções de exportação (5)' : 'Ajustes de exportación (5)');
     const studioLbl = locale === 'en' ? 'Open clean data in BIVEC Studio' : (locale === 'pt' ? 'Abrir base limpa no BIVEC Studio' : 'Abrir base limpia en BIVEC Studio');
     const icoCsv = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>';
     const icoDoc = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>';
@@ -1148,13 +1149,15 @@ export function mountCarelessCleaner(rootEl) {
         </div>
       </div>
 
-      <!-- CAUSAL ORDER (v29.5): Strictness + Export Options ABOVE Single Primary Download CTA -->
+      <!-- CAUSAL ORDER (v29.5/v29.6): Strictness + Export Options ABOVE Single Primary Download CTA -->
       <div class="ca-dl-box">
         <div class="ca-tiers" role="tablist">
           ${['lenient', 'moderate', 'strict'].map(tk => {
             const cnt = a.sensitivity[tk].nExcluded;
+            const modCnt = a.sensitivity.moderate.nExcluded;
             const star = tk === 'moderate' ? '★ ' : '';
-            return `<button type="button" class="ca-tier ${state.tier === tk ? 'is-on' : ''}" data-tier="${tk}">${star}${escHtml(t.tiers[tk].label)} · ${cnt}</button>`;
+            const cntTxt = (tk === 'lenient' && cnt === modCnt) ? `(=${cnt})` : `· ${cnt}`;
+            return `<button type="button" class="ca-tier ${state.tier === tk ? 'is-on' : ''}" data-tier="${tk}">${star}${escHtml(t.tiers[tk].label)} ${cntTxt}</button>`;
           }).join('')}
         </div>
         <p class="ca-tier-note">${escHtml(t.tiers[state.tier].desc)}${helpTip(ht.tiers)}</p>
@@ -1165,6 +1168,7 @@ export function mountCarelessCleaner(rootEl) {
             <label><input type="checkbox" id="caOptShorten" ${state.shortenHeaders ? 'checked' : ''} /> ${escHtml(t.optShorten)}</label>
             <label><input type="checkbox" id="caOptRev" ${state.revAppend ? 'checked' : ''} /> ${escHtml(t.optRevAppend)}</label>
             <label><input type="checkbox" id="caOptPii" ${state.excludePii ? 'checked' : ''} /> ${escHtml(locale === 'en' ? 'Anonymize: exclude emails, phones, IDs & names on export (recommended)' : (locale === 'pt' ? 'Anonimizar: excluir e-mails, telefones, CPF/IDs e nomes ao exportar (recomendado)' : 'Anonimizar: excluir correos, teléfonos, cédulas/DNI y nombres al exportar (recomendado)'))}</label>
+            <label><input type="checkbox" id="caOptMultiSplit" ${state.splitMultiSelect ? 'checked' : ''} /> ${escHtml(locale === 'en' ? 'Split Google Forms multi-select checkboxes ("A, B") into binary 0/1 columns' : (locale === 'pt' ? 'Separar caixas de seleção múltipla do Google Forms ("A, B") em colunas 0/1' : 'Separar casillas múltiples de Google Forms ("A, B") en columnas 0/1'))}</label>
             <label><input type="checkbox" id="caOptRecodeOnly" ${state.recodeOnly ? 'checked' : ''} /> ${escHtml(t.optRecodeOnly)}</label>
           </div>
         </details>
@@ -1487,6 +1491,7 @@ export function mountCarelessCleaner(rootEl) {
     if (q('caOptShorten')) q('caOptShorten').addEventListener('change', (e) => { state.shortenHeaders = e.target.checked; });
     if (q('caOptRev')) q('caOptRev').addEventListener('change', (e) => { state.revAppend = e.target.checked; });
     if (q('caOptPii')) q('caOptPii').addEventListener('change', (e) => { state.excludePii = e.target.checked; });
+    if (q('caOptMultiSplit')) q('caOptMultiSplit').addEventListener('change', (e) => { state.splitMultiSelect = e.target.checked; });
     if (q('caOptRecodeOnly')) q('caOptRecodeOnly').addEventListener('change', (e) => { state.recodeOnly = e.target.checked; });
 
     // Downloads & Copies
@@ -1501,6 +1506,7 @@ export function mountCarelessCleaner(rootEl) {
             cleanOnly: !state.recodeOnly,
             shortenHeaders: state.shortenHeaders,
             excludePii: state.excludePii,
+            splitMultiSelect: state.splitMultiSelect,
             reverseExportMode: state.revAppend ? 'append' : 'none',
             includeSubscaleScores: state.revAppend
           }
@@ -1519,6 +1525,7 @@ export function mountCarelessCleaner(rootEl) {
           cleanOnly: !state.recodeOnly,
           shortenHeaders: state.shortenHeaders,
           excludePii: state.excludePii,
+          splitMultiSelect: state.splitMultiSelect,
           reverseExportMode: state.revAppend ? 'append' : 'none',
           includeSubscaleScores: state.revAppend
         }
@@ -1538,6 +1545,7 @@ export function mountCarelessCleaner(rootEl) {
             cleanOnly: !state.recodeOnly,
             shortenHeaders: state.shortenHeaders,
             excludePii: state.excludePii,
+            splitMultiSelect: state.splitMultiSelect,
             reverseExportMode: state.revAppend ? 'append' : 'none',
             includeSubscaleScores: true
           }
