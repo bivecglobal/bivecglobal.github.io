@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "organization": "BIVEC Open Lab",
-  "updated": "2026-12-25",
+  "updated": "2026-12-27",
   "instruments": [
     {
       "id": "bf-es-1.3",
@@ -231,10 +231,31 @@
       "guide_url": "https://somosbivec.com/riesgo-psicosocial-peru/",
       "docs_url": "https://somosbivec.com/riesgo-psicosocial-peru/",
       "keywords": "riesgo psicosocial peru sunafil ley 29783 iperc psicosocial csst censopas copsoq"
+    },
+    {
+      "id": "cl-cealsm-suseso",
+      "name": "Suite Técnica Chile (CEAL-SM SUSESO · Ley Karin 21.643)",
+      "domain": "occupational_psychosocial_risk",
+      "jurisdiction": "CL",
+      "url": "https://somosbivec.com/riesgo-psicosocial-chile/",
+      "status": "active",
+      "items": 12,
+      "notes": "Intérprete de 12 dimensiones CEAL-SM SUSESO, alertas Ley Karin (21.643), Acta del Comité de Aplicación (CdA) y Carta Gantt 12m (apoyo técnico complementario; no reemplaza la plataforma oficial SUSESO)."
+    },
+    {
+      "id": "es-fpsico-41-insst",
+      "name": "Suite Técnica España (F-PSICO 4.1 INSST · CT ITSS 104/2021)",
+      "domain": "occupational_psychosocial_risk",
+      "jurisdiction": "ES",
+      "url": "https://somosbivec.com/riesgo-psicosocial-espana/",
+      "status": "active",
+      "items": 9,
+      "notes": "Priorizador de 9 factores F-PSICO 4.1 (INSST), Informe Técnico PRL, Plan de Acción Preventiva (PAP 12m) y Acta CSS (borrador técnico; requiere validación de Técnico Superior en PRL)."
     }
   ],
   "organization_id": "https://somosbivec.com/#organization",
   "author_orcid": "https://orcid.org/0009-0001-3526-946X",
   "sitemap_docs": "https://somosbivec.com/sitemap-docs.xml",
-  "mcp_server_card": "https://api.somosbivec.com/.well-known/mcp/server-card.json"
+  "mcp_server_card": "https://api.somosbivec.com/.well-known/mcp/server-card.json",
+  "jwks_url": "https://somosbivec.com/.well-known/jwks.json"
 }

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Machine Learning &amp; Réseaux de Neurones en Ligne (MIT) | BIVEC</title>
+  <title>Machine Learning &amp; Réseaux de Neurones (MIT) | BIVEC</title>
   <meta name="description" content="AutoML k-Fold, Réseaux de Neurones (MLP), Autoencodeur et XAI What-If 100 % locaux dans le navigateur (0 octet envoyé · MIT · export PyTorch et R)." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://somosbivec.com/fr/outils/machine-learning-reseaux-neurones/" />
@@ -145,17 +145,17 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}body{margin:0;background:#FFFFFF;color:#0F172A;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v263" />
-  <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v263" />
-  <script src="/shared/bivec-chrome.js?v=20261227v263" defer></script>
-  <link rel="stylesheet" href="/shared/studio/bivec-studio-ml.css?v=20261227v263" />
-  <script src="/shared/bivec-docx-apa7.js?v=20261227v263" defer></script>
-  <script src="/shared/bivec-paywall.js?v=20261227v263" defer></script>
-  <script src="/shared/studio/bivec-studio-io.js?v=20261227v263" defer></script>
-  <script src="/shared/studio/bivec-studio-export.js?v=20261227v263" defer></script>
-  <script src="/shared/studio/bivec-studio-ml.js?v=20261227v263" defer></script>
-  <script src="/shared/studio/bivec-studio-ml-charts.js?v=20261227v263" defer></script>
-  <script src="/shared/studio/bivec-studio-ml-ui.js?v=20261227v263" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v264" />
+  <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v264" />
+  <script src="/shared/bivec-chrome.js?v=20261227v264" defer></script>
+  <link rel="stylesheet" href="/shared/studio/bivec-studio-ml.css?v=20261227v264" />
+  <script src="/shared/bivec-docx-apa7.js?v=20261227v264" defer></script>
+  <script src="/shared/bivec-paywall.js?v=20261227v264" defer></script>
+  <script src="/shared/studio/bivec-studio-io.js?v=20261227v264" defer></script>
+  <script src="/shared/studio/bivec-studio-export.js?v=20261227v264" defer></script>
+  <script src="/shared/studio/bivec-studio-ml.js?v=20261227v264" defer></script>
+  <script src="/shared/studio/bivec-studio-ml-charts.js?v=20261227v264" defer></script>
+  <script src="/shared/studio/bivec-studio-ml-ui.js?v=20261227v264" defer></script>
   <!-- BIVEC:CHROME:END -->
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
@@ -218,6 +218,22 @@
     <div class="bvc-st-panel"><p style="margin:0;font-size:.88rem;color:#475569;">Chargement du moteur statistique local (0 octet envoyé)...</p></div>
   </section>
 
+    <section class="st-guide" aria-labelledby="stGuideTitle">
+    <h2 id="stGuideTitle">Guide Méthodologique : AutoML sans Fuite de Données, Réseaux de Neurones et Norme TRIPOD-AI</h2>
+    <p>Le module <strong>Machine Learning &amp; Réseaux de Neurones Profonds</strong> de BIVEC Studio permet d&#x27;entraîner, comparer et auditer des modèles prédictifs directement dans votre navigateur, avec <strong>0 octet transmis à un serveur distant</strong>. Vos bases hospitalières, cohortes psychométriques et données d&#x27;enquête restent intégralement en mémoire locale, garantissant une conformité native avec le <strong>RGPD</strong>, la <strong>CNIL</strong> et les comités d&#x27;éthique de la recherche.</p>
+    <h3>1. Architecture MIT à 3 Niveaux et Validation Croisée Sans Fuite (Data Leakage)</h3>
+    <ul>
+      <li><strong>Niveau 1 — AutoML Tabulaire (6 algorithmes) :</strong> compare en parallèle la Régression Logistique / Ridge, les Arbres de Décision CART (règles lisibles <code>SI → ALORS</code>), Random Forest, Gradient Boosting et k-Plus Proches Voisins (KNN) via une validation croisée stratifiée (<em>k</em>-fold CV). L&#x27;imputation et la standardisation sont ajustées exclusivement dans chaque pli d&#x27;entraînement afin d&#x27;éliminer toute fuite de données.</li>
+      <li><strong>Niveau 2 — Constructeur Visuel de Réseaux de Neurones (MLP) &amp; Autoencodeur :</strong> configurez les couches cachées, activations (ReLU, GELU, Tanh), initialisation He/Xavier, optimiseur Adam avec décroissance cosinus, Dropout, régularisation L2 et arrêt précoce (<em>Early Stopping</em>) tout en suivant la courbe de perte entraînement/validation en direct. Le mode Autoencodeur détecte les observations atypiques via l&#x27;erreur de reconstruction.</li>
+      <li><strong>Niveau 3 — IA Locale Optionnelle (ONNX / WebGPU) :</strong> activez sur demande des modèles ouverts Apache-2.0 exécutés dans le cache du navigateur sans clé API ni transfert externe.</li>
+    </ul>
+    <h3>2. Formats Pris en Charge (SPSS <code>.sav</code>, Excel, CSV) et Explicabilité (XAI)</h3>
+    <p>Importez directement vos fichiers SPSS natifs (<code>.sav</code>/<code>.zsav</code> avec libellés UTF-8 et exclusion automatique des codes manquants <code>99</code>/<code>999</code>), classeurs Excel (<code>.xlsx</code>) ou tableaux CSV. Choisissez une variable cible catégorielle (AUC-ROC, F1-macro, exactitude équilibrée, matrice de confusion) ou continue (R², RMSE, MAE). Vérifiez l&#x27;impact de chaque prédicteur par <strong>Importance par Permutation</strong> et testez des profils cliniques dans le simulateur contrefactuel <strong>What-If</strong>.</p>
+    <h3>3. Checklist TRIPOD-AI, Confidentialité RGPD et Reproductibilité PyTorch / R</h3>
+    <p>Pour répondre aux exigences <strong>TRIPOD-AI</strong> (Collins et al., 2024) dans vos thèses et articles revus par les pairs, documentez la taille d&#x27;échantillon effective, le schéma de validation croisée, le prétraitement intra-pli et les performances hors échantillon (<em>out-of-fold</em>). Chaque analyse exporte un script reproductible en <strong>Python (<code>scikit-learn</code> + <code>PyTorch nn.Module</code>)</strong>, <strong>R (<code>tidymodels</code>)</strong>, des graphiques 600 DPI et un modèle portable MIT <code>.bivec-model.json</code>.</p>
+    <p>Complétez votre étude avec le <a href="/fr/outils/generateur-tableau-1/">Générateur de Tableau 1 Clinique</a> ou comparez deux scores prédictifs via la <a href="/fr/outils/courbe-roc-delong/">Courbe ROC et Test de DeLong exact</a>.</p>
+  </section>
+
   <section class="st-faq" aria-labelledby="stFaqTitle">
     <h2 id="stFaqTitle">Questions fréquentes</h2>
     <details open>
@@ -259,10 +275,10 @@
       </div>
       <div class="bvc-ftr-col">
         <p class="bvc-ftr-h">Éditions Internationales</p>
-        <a href="/en/studio/">English Edition (EN)</a>
-        <a href="/studio/">Edición en Español (ES)</a>
-        <a href="/pt/studio/">Edição em Português (PT)</a>
-        <a href="/de/studio/">Deutsche Ausgabe (DE)</a>
+        <a href="/en/tools/machine-learning-neural-network-builder/" hreflang="en">English Edition (EN)</a>
+        <a href="/herramientas/machine-learning-redes-neuronales/" hreflang="es">Edición en Español (ES)</a>
+        <a href="/pt/ferramentas/machine-learning-redes-neurais/" hreflang="pt">Edição em Português (PT)</a>
+        <a href="/de/tools/machine-learning-neuronale-netze/" hreflang="de">Deutsche Ausgabe (DE)</a>
       </div>
       <div class="bvc-ftr-col">
         <p class="bvc-ftr-h">Science Ouverte &amp; RGPD</p>

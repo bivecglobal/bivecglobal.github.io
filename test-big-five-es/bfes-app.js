@@ -210,7 +210,7 @@ function loadScriptOnce(url) {
       delete _loadedScripts[url];
       reject(new Error("Tiempo de espera agotado al cargar módulo externo (15 s). Reintenta."));
     }, 15000);
-    const _sri = {"https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js":"sha384-Pqp51FUN2/qzfxZxBCtF0stpc9ONI6MYZpVqmo8m20SoaQCzf+arZvACkLkirlPz","https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js":"sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk","https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js":"sha384-Xl/CUCfJbzsngMp0CFxkmF0VW/8C160IsGujqeQlIhaGxKz2+JsIGORFqtCPeldF","https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js":"sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG","https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js":"sha384-/cXAMbzovUIKbBERjPmR3SnPTh8siWr5lsvFYj1Uq4XP0yaJUZJmsh0YXyGv5P0y","https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js":"sha384-lQXOAyZwHXE55JFyrOMB7nY2Wv+m5ZWNtJcHrd1rceRQXAYNLak8ukN5TjBTcIwz","https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js":"sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e"};
+    const _sri = {"https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js":"sha384-Pqp51FUN2/qzfxZxBCtF0stpc9ONI6MYZpVqmo8m20SoaQCzf+arZvACkLkirlPz","https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js":"sha384-qovJwSBbRDPP5cEjCp8S0UP66wrvnjaa60XMOGzTNanrThcrGfXfnZkvgY8N1KT3","https://cdn.jsdelivr.net/npm/jspdf-autotable@5.0.2/dist/jspdf.plugin.autotable.min.js":"sha384-voAWf+DQNBx+Eya8tGEw2DHSo8aPM0bTyJhi+ZbLLfV6HzrvPV/UqIvc3+ULj7bS","https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js":"sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG","https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js":"sha384-/cXAMbzovUIKbBERjPmR3SnPTh8siWr5lsvFYj1Uq4XP0yaJUZJmsh0YXyGv5P0y","https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js":"sha384-lQXOAyZwHXE55JFyrOMB7nY2Wv+m5ZWNtJcHrd1rceRQXAYNLak8ukN5TjBTcIwz"};
     s.src = url; if (_sri[url]) { s.integrity = _sri[url]; s.crossOrigin = "anonymous"; } s.async = true;
     s.onload = () => { if (settled) return; settled = true; clearTimeout(timer); resolve(); };
     s.onerror = () => { if (settled) return; settled = true; clearTimeout(timer); try { s.remove(); } catch(_) {} delete _loadedScripts[url]; reject(new Error("No se pudo cargar un módulo externo. Verifica tu conexión.")); };
@@ -220,18 +220,18 @@ function loadScriptOnce(url) {
 }
 async function ensurePdfLibs(needViewer) {
   if (!window.jspdf || !window.jspdf.jsPDF) {
-    await loadScriptOnce("https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js");
+    await loadScriptOnce("https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js");
   }
   if (!window.jspdf?.jsPDF?.API?.autoTable) {
-    await loadScriptOnce("https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js");
+    await loadScriptOnce("https://cdn.jsdelivr.net/npm/jspdf-autotable@5.0.2/dist/jspdf.plugin.autotable.min.js");
   }
   if (needViewer && typeof pdfjsLib === "undefined") {
-    await loadScriptOnce("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");
+    await loadScriptOnce("/shared/bivec-pdfjs.js?v=20261227v264"); await window.BivecLoadPdfJs();
   }
 }
 async function ensureBatteryZipLib() {
   if (!window.BivecBatteryZip) {
-    await loadScriptOnce("../shared/bivec-battery-zip.js?v=20261225v192");
+    await loadScriptOnce("../shared/bivec-battery-zip.js?v=20261227v264");
   }
 }
 async function ensureExcelLib() {
@@ -3070,7 +3070,7 @@ function openPdfDocInModal(doc, fname, titleTxt) {
     try { history.pushState({ pdfModal: true }, ""); pdfModalHistoryPushed = true; } catch(e) {}
   }
   if (typeof pdfjsLib !== "undefined") {
-    pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    /* workerSrc already configured with SHA-384 blob by BivecLoadPdfJs in ensurePdfLibs */
     const data = doc.output("arraybuffer");
     pdfjsLib.getDocument({ data }).promise.then(async pdf => {
       wrap.innerHTML = "";
@@ -4891,7 +4891,7 @@ function openPanelLocalRoster() {
   };
   if (typeof window.XLSX !== "undefined") { runModal(); return; }
   const s = document.createElement("script");
-  s.src = "/shared/vendor/xlsx-0.20.3.full.min.js?v=20261227v263";
+  s.src = "/shared/vendor/xlsx-0.20.3.full.min.js?v=20261227v264";
   s.onload = runModal;
   s.onerror = runModal;
   document.head.appendChild(s);

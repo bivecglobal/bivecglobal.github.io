@@ -1,0 +1,14 @@
+{
+  "keys": [
+    {
+      "kty": "EC",
+      "crv": "P-256",
+      "alg": "ES256",
+      "use": "sig",
+      "kid": "bivec-es256-2026-v1",
+      "x": "ObOKc--_RV5kkLQcMw4Q1j1irA3EjNMXqRwjOrU4W7c",
+      "y": "k3I4bs7qq_2NjSsv3mUUQzgLdaFuEDZSQfg1Hndn_rg",
+      "ext": true
+    }
+  ]
+}

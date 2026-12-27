@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Bland-Altman-Diagramm Online: 95-%-LoA, Bias &amp; Lin-CCC (600 DPI)</title>
-  <meta name="description" content="Lokaler Bland-Altman-Methodenvergleich im Browser (DSGVO): mittlerer Bias &amp; 95-%-Limits of Agreement mit KI, proportionaler Bias, Lin-CCC, 600-DPI-TIFF und R-/Python-Code." />
+  <title>Bland-Altman-Diagramm Online: 95-%-LoA &amp; Lin-CCC (600 DPI)</title>
+  <meta name="description" content="Lokaler Bland-Altman-Vergleich im Browser (DSGVO): mittlerer Bias, 95-%-LoA mit KI, proportionaler Bias, Lin-CCC, 600-DPI-TIFF &amp; R-/Python-Code." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://somosbivec.com/de/tools/bland-altman-diagramm/" />
   <link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/grafico-bland-altman/" />
@@ -145,18 +145,18 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}body{margin:0;background:#FFFFFF;color:#0F172A;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v263" />
-  <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v263" />
-  <script src="/shared/bivec-chrome.js?v=20261227v263" defer></script>
-  <script src="/shared/bivec-docx-apa7.js?v=20261227v263" defer></script>
-  <script src="/shared/bivec-paywall.js?v=20261227v263" defer></script>
-  <script src="/shared/studio/bivec-studio-io.js?v=20261227v263" defer></script>
-  <script src="/shared/studio/bivec-studio-stats.js?v=20261227v263" defer></script>
-  <script src="/shared/studio/bivec-studio-charts.js?v=20261227v263" defer></script>
-  <script src="/shared/studio/bivec-studio-codegen.js?v=20261227v263" defer></script>
-  <script src="/shared/studio/bivec-studio-export.js?v=20261227v263" defer></script>
-  <script src="/shared/studio/bivec-studio-i18n.js?v=20261227v263" defer></script>
-  <script src="/shared/studio/bivec-studio-ui.js?v=20261227v263" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v264" />
+  <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v264" />
+  <script src="/shared/bivec-chrome.js?v=20261227v264" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261227v264" defer></script>
+  <script src="/shared/bivec-paywall.js?v=20261227v264" defer></script>
+  <script src="/shared/studio/bivec-studio-io.js?v=20261227v264" defer></script>
+  <script src="/shared/studio/bivec-studio-stats.js?v=20261227v264" defer></script>
+  <script src="/shared/studio/bivec-studio-charts.js?v=20261227v264" defer></script>
+  <script src="/shared/studio/bivec-studio-codegen.js?v=20261227v264" defer></script>
+  <script src="/shared/studio/bivec-studio-export.js?v=20261227v264" defer></script>
+  <script src="/shared/studio/bivec-studio-i18n.js?v=20261227v264" defer></script>
+  <script src="/shared/studio/bivec-studio-ui.js?v=20261227v264" defer></script>
   <!-- BIVEC:CHROME:END -->
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
@@ -232,6 +232,14 @@
       <li><strong>Proportionaler Bias</strong> (Regressionssteigung) sowie <strong>Lins Konkordanzkorrelationskoeffizient (CCC)</strong>.</li>
     </ul>
     <p>Nutzen Sie dieselbe Datei nahtlos weiter im <a href="/de/tools/tabelle-1-generator/">Tabelle-1-Generator</a> oder in <a href="/de/tools/bioplot-wissenschaftliche-grafiken/">BioPlot 600 DPI</a>.</p>
+  
+    <h3>3. Zentrale Voraussetzungen, Proportionaler Bias &amp; Publikations-Checkliste</h3>
+    <p>Ein klassischer Fehler bei Methodenvergleichen ist die alleinige Angabe der Pearson-Korrelation (<code>r</code>): Zwei Messgeräte können <code>r = 0,99</code> erreichen und dennoch systematisch um einen klinisch relevanten Betrag voneinander abweichen. Das Verfahren nach <strong>Bland &amp; Altman (1986, 1999)</strong> beziffert direkt den <strong>mittleren Bias</strong> (<em>d̄</em>), die <strong>95-%-Limits of Agreement</strong> (<em>d̄ ± 1,96 · SD</em>) samt exakter Konfidenzintervalle sowie den <strong>Konkordanz-Korrelationskoeffizienten nach Lin (CCC)</strong>.</p>
+    <ul>
+      <li><strong>Normalverteilung der Differenzen &amp; proportionaler Bias:</strong> prüfen Sie die annähernde Normalverteilung von <code>A − B</code> und den Regressionstest der Differenzen auf die Mittelwerte; eine signifikante Steigung (<code>p &lt; 0,05</code>) weist auf messgrößenabhängige Fehler hin (prozentuale Differenz oder Log-Transformation erwägen).</li>
+      <li><strong>Klinische Toleranzgrenze vorab festlegen:</strong> Austauschbarkeit zweier Verfahren besteht nur dann, wenn selbst die äußeren 95-%-KI-Grenzen der LoA innerhalb der zuvor definierten klinischen Toleranz liegen.</li>
+      <li><strong>DSGVO-konform (0 Upload) &amp; R-/Python-Parität:</strong> SPSS (<code>.sav</code>), Excel und CSV werden rein lokal verarbeitet und als <strong>600-DPI-TIFF/SVG</strong> samt <strong>R- (<code>epiR</code>)</strong> und <strong>Python-Code</strong> exportiert.</li>
+    </ul>
   </section>
 
   <section class="st-faq" aria-labelledby="stFaqTitle">
@@ -247,6 +255,15 @@
     <details>
       <summary>Lässt sich proportionaler Bias oder die prozentuale Differenz prüfen?</summary>
       <p>Ja. Die Regressionsgerade für proportionalen Bias wird direkt berechnet; im Expertenmodus können Sie auf Prozentdifferenz (%) oder Log10-Ratio umschalten.</p>
+    </details>
+  
+    <details>
+      <summary>Werden native SPSS-Dateien (.sav / .zsav) mit Wertelabels und fehlenden Werten korrekt eingelesen?</summary>
+      <p>Ja. Der lokale SPSS-Parser liest binäre <code>.sav</code>- und komprimierte <code>.zsav</code>-Dateien vollständig im Browser-Arbeitsspeicher ohne Server-Upload. UTF-8-Variablen- und Wertelabels bleiben erhalten, während benutzerdefinierte Missing-Codes (z. B. <code>99</code>, <code>999</code> oder systemfehlende Zellen) automatisch vor der Berechnung ausgeschlossen werden, damit Mittelwerte, Mediane und Signifikanztests nicht verzerrt werden.</p>
+    </details>
+    <details>
+      <summary>Wie zitiere und überprüfe ich die Ergebnisse aus BIVEC Studio für ein Peer-Review-Manuskript?</summary>
+      <p>Jeder Durchlauf erzeugt neben der hochauflösenden Grafik (600 DPI TIFF / SVG) oder Word-Tabelle auch den vollständigen, reproduzierbaren R- und Python-Code. Fügen Sie die Methode samt Softwareversion in den Abschnitt „Statistische Analyse“ ein, laden Sie das generierte R-/Python-Skript als Supplemental Material hoch und prüfen Sie die exakte Zahlenparität jederzeit lokal auf Ihrem Rechner — 100 % DSGVO- und Ethikkommissions-konform ohne Datenübertragung.</p>
     </details>
   </section>
 </main>
@@ -274,10 +291,10 @@
       </div>
       <div class="bvc-ftr-col">
         <p class="bvc-ftr-h">Internationale Ausgaben</p>
-        <a href="/en/studio/">English Edition (EN)</a>
-        <a href="/studio/">Spanische Ausgabe (ES)</a>
-        <a href="/fr/studio/">Französische Ausgabe (FR)</a>
-        <a href="/pt/studio/">Portugiesische Ausgabe (PT)</a>
+        <a href="/en/tools/bland-altman-plot/" hreflang="en">English Edition (EN)</a>
+        <a href="/herramientas/grafico-bland-altman/" hreflang="es">Spanische Ausgabe (ES)</a>
+        <a href="/fr/outils/graphique-bland-altman/" hreflang="fr">Französische Ausgabe (FR)</a>
+        <a href="/pt/ferramentas/grafico-bland-altman/" hreflang="pt">Portugiesische Ausgabe (PT)</a>
       </div>
       <div class="bvc-ftr-col">
         <p class="bvc-ftr-h">Open Science &amp; DSGVO</p>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Kaplan-Meier Survival Curve Online: Log-Rank &amp; At-Risk Table</title>
-  <meta name="description" content="Publication Kaplan-Meier plot with pixel-aligned Number-at-Risk SVG table, censoring ticks, 95% CI bands, K-group Log-Rank, Breslow, Tarone-Ware &amp; 6-decimal R survival parity." />
+  <meta name="description" content="Publication Kaplan-Meier plot with pixel-aligned Number-at-Risk table, censoring ticks, 95% CI, Log-Rank, Breslow, Tarone-Ware &amp; R survival parity." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://somosbivec.com/en/tools/kaplan-meier-survival/" />
   <link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/curva-kaplan-meier/" />
@@ -145,18 +145,18 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}body{margin:0;background:#FFFFFF;color:#0F172A;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v263" />
-  <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v263" />
-  <script src="/shared/bivec-chrome.js?v=20261227v263" defer></script>
-  <script src="/shared/bivec-docx-apa7.js?v=20261227v263" defer></script>
-  <script src="/shared/bivec-paywall.js?v=20261227v263" defer></script>
-  <script src="/shared/studio/bivec-studio-io.js?v=20261227v263" defer></script>
-  <script src="/shared/studio/bivec-studio-stats.js?v=20261227v263" defer></script>
-  <script src="/shared/studio/bivec-studio-charts.js?v=20261227v263" defer></script>
-  <script src="/shared/studio/bivec-studio-codegen.js?v=20261227v263" defer></script>
-  <script src="/shared/studio/bivec-studio-export.js?v=20261227v263" defer></script>
-  <script src="/shared/studio/bivec-studio-i18n.js?v=20261227v263" defer></script>
-  <script src="/shared/studio/bivec-studio-ui.js?v=20261227v263" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v264" />
+  <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v264" />
+  <script src="/shared/bivec-chrome.js?v=20261227v264" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261227v264" defer></script>
+  <script src="/shared/bivec-paywall.js?v=20261227v264" defer></script>
+  <script src="/shared/studio/bivec-studio-io.js?v=20261227v264" defer></script>
+  <script src="/shared/studio/bivec-studio-stats.js?v=20261227v264" defer></script>
+  <script src="/shared/studio/bivec-studio-charts.js?v=20261227v264" defer></script>
+  <script src="/shared/studio/bivec-studio-codegen.js?v=20261227v264" defer></script>
+  <script src="/shared/studio/bivec-studio-export.js?v=20261227v264" defer></script>
+  <script src="/shared/studio/bivec-studio-i18n.js?v=20261227v264" defer></script>
+  <script src="/shared/studio/bivec-studio-ui.js?v=20261227v264" defer></script>
   <!-- BIVEC:CHROME:END -->
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
@@ -237,6 +237,14 @@
       <li><strong>Aligned Number-at-Risk table:</strong> synchronized beneath each X-axis tick as required by NEJM, Lancet, and JCO figure guidelines.</li>
     </ul>
     <p>Pair your survival curve with baseline cohort characteristics in <a href="/en/tools/table-1-generator/">Table 1 Generator</a> without re-uploading your file.</p>
+  
+    <h3>3. Censoring Assumptions, Log-Rank vs. Breslow/Tarone-Ware &amp; CONSORT/STROBE Reporting</h3>
+    <p>Valid <strong>Kaplan-Meier</strong> survival inference rests on three core assumptions: (1) <strong>non-informative right censoring</strong> (participants lost to follow-up share the same survival outlook as those who remain under observation), (2) unambiguous time-zero and event definitions, and (3) stable baseline survival across accrual periods.</p>
+    <ul>
+      <li><strong>Choosing the right group-comparison test:</strong> the standard <strong>Log-Rank (Mantel-Cox)</strong> test is most powerful under proportional hazards (non-crossing curves); <strong>Breslow (Generalized Wilcoxon)</strong> weights early events more heavily; and <strong>Tarone-Ware</strong> provides a middle ground when treatment effects emerge early and attenuate later.</li>
+      <li><strong>Greenwood CIs &amp; pixel-aligned Number-at-Risk table:</strong> BIVEC computes exact Greenwood variance with <code>log-log</code> 95% confidence bands (never exceeding <code>[0, 1]</code>), median survival with 95% CIs, and a <strong>CONSORT/STROBE-compliant</strong> risk table aligned directly beneath each axis tick.</li>
+      <li><strong>Zero-upload compliance &amp; 6-decimal R <code>survival</code> parity:</strong> parse native SPSS <code>.sav</code>, Excel, or CSV files locally in browser RAM (HIPAA/GDPR/IRB safe) and export <strong>600 DPI TIFF/SVG</strong> graphics plus reproducible <strong>R (<code>survival</code>/<code>survminer</code>)</strong> and <strong>Python (<code>lifelines</code>)</strong> scripts.</li>
+    </ul>
   </section>
 
   <section class="st-faq" aria-labelledby="stFaqTitle">
@@ -283,7 +291,7 @@
         <a href="/en/survey-data-cleaner/">Survey Data Cleaner (EN)</a>
         <a href="/en/">BIVEC Open Lab Overview</a>
         <a href="/en/datasets/">Open Croissant 1.0 Datasets</a>
-        <a href="/studio/">Spanish Edition (ES)</a>
+        <a href="/herramientas/curva-kaplan-meier/" hreflang="es">Spanish Edition (ES)</a>
       </div>
       <div class="bvc-ftr-col">
         <p class="bvc-ftr-h">API, Ethics &amp; Authorship</p>

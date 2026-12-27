@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ROC-Kurve &amp; Exakter DeLong-Test Online (AUC, Youden-Index)</title>
-  <meta name="description" content="Lokale MedCalc-Alternative im Browser (DSGVO): exakter DeLong-Test (Sun &amp; Xu 2014), AUC mit 95-%-KI, Youden-J-Cut-off, Sensitivität/Spezifität, 600-DPI-TIFF &amp; R-/Python-Code." />
+  <meta name="description" content="Lokale MedCalc-Alternative (DSGVO): exakter DeLong-Test (Sun &amp; Xu 2014), AUC mit 95-%-KI, Youden-J-Cut-off, 600-DPI-TIFF &amp; R-/Python-Code." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://somosbivec.com/de/tools/roc-kurve-delong/" />
   <link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/curva-roc-delong/" />
@@ -145,18 +145,18 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}body{margin:0;background:#FFFFFF;color:#0F172A;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v263" />
-  <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v263" />
-  <script src="/shared/bivec-chrome.js?v=20261227v263" defer></script>
-  <script src="/shared/bivec-docx-apa7.js?v=20261227v263" defer></script>
-  <script src="/shared/bivec-paywall.js?v=20261227v263" defer></script>
-  <script src="/shared/studio/bivec-studio-io.js?v=20261227v263" defer></script>
-  <script src="/shared/studio/bivec-studio-stats.js?v=20261227v263" defer></script>
-  <script src="/shared/studio/bivec-studio-charts.js?v=20261227v263" defer></script>
-  <script src="/shared/studio/bivec-studio-codegen.js?v=20261227v263" defer></script>
-  <script src="/shared/studio/bivec-studio-export.js?v=20261227v263" defer></script>
-  <script src="/shared/studio/bivec-studio-i18n.js?v=20261227v263" defer></script>
-  <script src="/shared/studio/bivec-studio-ui.js?v=20261227v263" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v264" />
+  <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v264" />
+  <script src="/shared/bivec-chrome.js?v=20261227v264" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261227v264" defer></script>
+  <script src="/shared/bivec-paywall.js?v=20261227v264" defer></script>
+  <script src="/shared/studio/bivec-studio-io.js?v=20261227v264" defer></script>
+  <script src="/shared/studio/bivec-studio-stats.js?v=20261227v264" defer></script>
+  <script src="/shared/studio/bivec-studio-charts.js?v=20261227v264" defer></script>
+  <script src="/shared/studio/bivec-studio-codegen.js?v=20261227v264" defer></script>
+  <script src="/shared/studio/bivec-studio-export.js?v=20261227v264" defer></script>
+  <script src="/shared/studio/bivec-studio-i18n.js?v=20261227v264" defer></script>
+  <script src="/shared/studio/bivec-studio-ui.js?v=20261227v264" defer></script>
   <!-- BIVEC:CHROME:END -->
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
@@ -232,6 +232,14 @@
       <li><strong>Youden-Index:</strong> bestimmt den optimalen Cut-off für Sensitivität und Spezifität inklusive PPW, NPW und Likelihood-Ratios.</li>
     </ul>
     <p>Wechseln Sie direkt weiter zum <a href="/de/tools/tabelle-1-generator/">Tabelle-1-Generator</a> oder zu <a href="/de/tools/bioplot-wissenschaftliche-grafiken/">BioPlot 600 DPI</a> — Ihre Datei bleibt lokal geladen.</p>
+  
+    <h3>3. STARD-2015-Standards, Prävalenzeinfluss &amp; Exakte R-<code>pROC</code>-/MedCalc-Parität</h3>
+    <p>Gemäß der <strong>STARD-2015</strong>-Leitlinie für diagnostische Gütestudien genügt eine einzelne AUC-Angabe im Peer-Review nicht: Erforderlich sind das exakte 95-%-Konfidenzintervall, Fall-/Kontrollzahlen, das Cut-off-Kriterium sowie prävalenzunabhängige Kennzahlen.</p>
+    <ul>
+      <li><strong>Exakter DeLong-Test vs. Näherungen:</strong> BIVEC nutzt den exakten Algorithmus nach <strong>Sun &amp; Xu (2014)</strong> für die strukturellen Komponenten nach DeLong (1988) — mit vollständiger Parität zu <code>pROC::roc.test</code> in R und MedCalc für gepaarte und ungepaarte ROC-Kurven.</li>
+      <li><strong>Prävalenz, PPW/NPW und Likelihood-Ratios:</strong> Positive und negative prädiktive Werte (PPW/NPW) hängen stark von der Stichprobenprävalenz ab, während Likelihood-Ratios (<code>LR+</code>, <code>LR−</code>) klinisch übertragbar bleiben. Prüfen Sie neben dem <strong>Youden-Index (J)</strong> im Screening gezielt Schwellenwerte mit höherer Sensitivität.</li>
+      <li><strong>DSGVO-konform (0 Upload) &amp; 600 DPI:</strong> SPSS (<code>.sav</code>), Excel und CSV bleiben 100 % im Browser-RAM, mit Export als <strong>600-DPI-TIFF/SVG</strong> sowie reproduzierbarem <strong>R- (<code>pROC</code>)</strong> und <strong>Python-Code</strong>.</li>
+    </ul>
   </section>
 
   <section class="st-faq" aria-labelledby="stFaqTitle">
@@ -247,6 +255,15 @@
     <details>
       <summary>Eignet sich das Tool für klinische Daten nach DSGVO?</summary>
       <p>Ja. Alle Berechnungen erfolgen zu 100 % lokal im Browser ohne Datei-Upload.</p>
+    </details>
+  
+    <details>
+      <summary>Werden native SPSS-Dateien (.sav / .zsav) mit Wertelabels und fehlenden Werten korrekt eingelesen?</summary>
+      <p>Ja. Der lokale SPSS-Parser liest binäre <code>.sav</code>- und komprimierte <code>.zsav</code>-Dateien vollständig im Browser-Arbeitsspeicher ohne Server-Upload. UTF-8-Variablen- und Wertelabels bleiben erhalten, während benutzerdefinierte Missing-Codes (z. B. <code>99</code>, <code>999</code> oder systemfehlende Zellen) automatisch vor der Berechnung ausgeschlossen werden, damit Mittelwerte, Mediane und Signifikanztests nicht verzerrt werden.</p>
+    </details>
+    <details>
+      <summary>Wie zitiere und überprüfe ich die Ergebnisse aus BIVEC Studio für ein Peer-Review-Manuskript?</summary>
+      <p>Jeder Durchlauf erzeugt neben der hochauflösenden Grafik (600 DPI TIFF / SVG) oder Word-Tabelle auch den vollständigen, reproduzierbaren R- und Python-Code. Fügen Sie die Methode samt Softwareversion in den Abschnitt „Statistische Analyse“ ein, laden Sie das generierte R-/Python-Skript als Supplemental Material hoch und prüfen Sie die exakte Zahlenparität jederzeit lokal auf Ihrem Rechner — 100 % DSGVO- und Ethikkommissions-konform ohne Datenübertragung.</p>
     </details>
   </section>
 </main>
@@ -274,10 +291,10 @@
       </div>
       <div class="bvc-ftr-col">
         <p class="bvc-ftr-h">Internationale Ausgaben</p>
-        <a href="/en/studio/">English Edition (EN)</a>
-        <a href="/studio/">Spanische Ausgabe (ES)</a>
-        <a href="/fr/studio/">Französische Ausgabe (FR)</a>
-        <a href="/pt/studio/">Portugiesische Ausgabe (PT)</a>
+        <a href="/en/tools/roc-curve-delong/" hreflang="en">English Edition (EN)</a>
+        <a href="/herramientas/curva-roc-delong/" hreflang="es">Spanische Ausgabe (ES)</a>
+        <a href="/fr/outils/courbe-roc-delong/" hreflang="fr">Französische Ausgabe (FR)</a>
+        <a href="/pt/ferramentas/curva-roc-delong/" hreflang="pt">Portugiesische Ausgabe (PT)</a>
       </div>
       <div class="bvc-ftr-col">
         <p class="bvc-ftr-h">Open Science &amp; DSGVO</p>

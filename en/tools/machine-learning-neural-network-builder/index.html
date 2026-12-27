@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Machine Learning &amp; Neural Network Builder Online (MIT) | BIVEC</title>
+  <title>Machine Learning &amp; Neural Net Builder Online (MIT) | BIVEC</title>
   <meta name="description" content="100% browser-local AutoML (k-Fold CV), Deep MLP &amp; Anomaly Autoencoder, XAI What-If, and PyTorch/R export (0 bytes uploaded, MIT, HIPAA/GDPR safe)." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://somosbivec.com/en/tools/machine-learning-neural-network-builder/" />
@@ -145,17 +145,17 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}body{margin:0;background:#FFFFFF;color:#0F172A;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v263" />
-  <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v263" />
-  <script src="/shared/bivec-chrome.js?v=20261227v263" defer></script>
-  <link rel="stylesheet" href="/shared/studio/bivec-studio-ml.css?v=20261227v263" />
-  <script src="/shared/bivec-docx-apa7.js?v=20261227v263" defer></script>
-  <script src="/shared/bivec-paywall.js?v=20261227v263" defer></script>
-  <script src="/shared/studio/bivec-studio-io.js?v=20261227v263" defer></script>
-  <script src="/shared/studio/bivec-studio-export.js?v=20261227v263" defer></script>
-  <script src="/shared/studio/bivec-studio-ml.js?v=20261227v263" defer></script>
-  <script src="/shared/studio/bivec-studio-ml-charts.js?v=20261227v263" defer></script>
-  <script src="/shared/studio/bivec-studio-ml-ui.js?v=20261227v263" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v264" />
+  <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v264" />
+  <script src="/shared/bivec-chrome.js?v=20261227v264" defer></script>
+  <link rel="stylesheet" href="/shared/studio/bivec-studio-ml.css?v=20261227v264" />
+  <script src="/shared/bivec-docx-apa7.js?v=20261227v264" defer></script>
+  <script src="/shared/bivec-paywall.js?v=20261227v264" defer></script>
+  <script src="/shared/studio/bivec-studio-io.js?v=20261227v264" defer></script>
+  <script src="/shared/studio/bivec-studio-export.js?v=20261227v264" defer></script>
+  <script src="/shared/studio/bivec-studio-ml.js?v=20261227v264" defer></script>
+  <script src="/shared/studio/bivec-studio-ml-charts.js?v=20261227v264" defer></script>
+  <script src="/shared/studio/bivec-studio-ml-ui.js?v=20261227v264" defer></script>
   <!-- BIVEC:CHROME:END -->
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
@@ -220,6 +220,22 @@
     <div class="bvc-st-panel"><p style="margin:0;font-size:.88rem;color:#475569;">Loading browser-local statistical engine (0 bytes uploaded)...</p></div>
   </section>
 
+    <section class="st-guide" aria-labelledby="stGuideTitle">
+    <h2 id="stGuideTitle">Methodological Guide: Leakage-Free AutoML, Deep Neural Networks &amp; TRIPOD-AI Reporting</h2>
+    <p>BIVEC Studio&#x27;s <strong>Machine Learning &amp; Deep Neural Network Builder</strong> lets clinical researchers, psychologists, epidemiologists, and social scientists benchmark predictive models and train neural networks directly inside the browser with <strong>zero server uploads</strong>. Sensitive hospital cohorts, psychometric panels, and thesis datasets remain strictly inside local RAM throughout preprocessing, cross-validation, and export.</p>
+    <h3>1. Three-Tier MIT Architecture &amp; Leakage-Free Cross-Validation</h3>
+    <ul>
+      <li><strong>Tier 1 — Classical AutoML Benchmark:</strong> trains and compares Regularized Logistic / Ridge Regression, interpretable CART Decision Trees (<code>IF–THEN</code> rules), Random Forest, Gradient Boosting, and k-Nearest Neighbors under stratified <em>k</em>-fold cross-validation. Feature scaling, missing-value imputation, and one-hot encoding are strictly fitted inside each training fold to prevent target leakage and optimistic bias.</li>
+      <li><strong>Tier 2 — Visual Deep Neural Network (MLP) &amp; Anomaly Autoencoder:</strong> assemble hidden layers, activation functions (ReLU, GELU, Tanh), He/Xavier weight initialization, Adam optimization with cosine learning-rate decay, Dropout, L2 weight decay, and Early Stopping while tracking live train-vs-validation loss curves. Switch to the Autoencoder mode to flag multivariate outliers by reconstruction error.</li>
+      <li><strong>Tier 3 — Opt-In Local ONNX / WebGPU Models:</strong> optionally run open Apache-2.0 Transformers locally in the browser cache for text features without external API keys or cloud data sharing.</li>
+    </ul>
+    <h3>2. Input Requirements (SPSS <code>.sav</code>, Excel, CSV) &amp; Explainable AI (XAI)</h3>
+    <p>Drop any native SPSS <code>.sav</code>/<code>.zsav</code> file (UTF-8 variable labels preserved and user-defined missing codes such as <code>99</code>/<code>999</code> automatically excluded), Excel workbook (<code>.xlsx</code>), or CSV table. Choose a categorical target for classification (AUC-ROC, balanced accuracy, macro-F1, Brier score, and confusion matrix) or a continuous outcome for regression (cross-validated R², RMSE, and MAE). Inspect global drivers via <strong>Permutation Feature Importance</strong> and test individual clinical or behavioral scenarios in the interactive <strong>What-If counterfactual simulator</strong>.</p>
+    <h3>3. TRIPOD-AI Compliance, Zero-Upload Privacy &amp; PyTorch / R Reproducibility</h3>
+    <p>To satisfy <strong>TRIPOD-AI</strong> (Collins et al., 2024) and peer-review transparency guidelines, report the effective sample size, cross-validation strategy, in-fold preprocessing pipeline, out-of-fold discrimination and calibration metrics, and predictor importance stability. Every experiment exports reproducible <strong>Python (<code>scikit-learn</code> + <code>PyTorch nn.Module</code>)</strong>, <strong>R (<code>tidymodels</code>)</strong>, 600 DPI publication graphics, an APA 7 / TRIPOD-AI Methods draft, and a portable MIT <code>.bivec-model.json</code> file—100% browser-local for HIPAA, GDPR, and IRB compliance.</p>
+    <p>Prepare your baseline cohort in <a href="/en/tools/table-1-generator/">Clinical Table 1 Generator</a>, screen survey quality in <a href="/en/survey-data-cleaner/">Survey Data Cleaner</a>, or formally compare competing risk scores with <a href="/en/tools/roc-curve-delong/">ROC Curve &amp; Exact DeLong Test</a>.</p>
+  </section>
+
   <section class="st-faq" aria-labelledby="stFaqTitle">
     <h2 id="stFaqTitle">Frequently Asked Questions</h2>
     <details open>
@@ -264,7 +280,7 @@
         <a href="/en/survey-data-cleaner/">Survey Data Cleaner (EN)</a>
         <a href="/en/">BIVEC Open Lab Overview</a>
         <a href="/en/datasets/">Open Croissant 1.0 Datasets</a>
-        <a href="/studio/">Spanish Edition (ES)</a>
+        <a href="/herramientas/machine-learning-redes-neuronales/" hreflang="es">Spanish Edition (ES)</a>
       </div>
       <div class="bvc-ftr-col">
         <p class="bvc-ftr-h">API, Ethics &amp; Authorship</p>

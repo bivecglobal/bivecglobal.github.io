@@ -569,7 +569,7 @@ class WorkerBridge {
     this.reqId = 1;
     this.pending = new Map();
     try {
-      this.worker = new Worker('/shared/careless-audit/worker.js?v=5', { type: 'module' });
+      this.worker = new Worker('/shared/careless-audit/worker.js?v=20261227v264', { type: 'module' });
       this.worker.onmessage = (ev) => {
         const { id, ok, error, ...rest } = ev.data || {};
         const p = this.pending.get(id);

@@ -320,11 +320,11 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v263" />
-  <script src="/shared/bivec-chrome.js?v=20261227v263" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v264" />
+  <script src="/shared/bivec-chrome.js?v=20261227v264" defer></script>
   <!-- BIVEC:CHROME:END -->
-  <script src="/shared/bivec-pdf-reader.js?v=20261227v263" defer></script>
-  <script defer src="../shared/bivec-apa-citation.js?v=20261227v263"></script>
+  <script src="/shared/bivec-pdf-reader.js?v=20261227v264" defer></script>
+  <script defer src="../shared/bivec-apa-citation.js?v=20261227v264"></script>
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 </head>
 <body>
@@ -840,7 +840,7 @@ const _recLoadedScripts = {};
 function loadRecScript(url) {
   if (_recLoadedScripts[url]) return _recLoadedScripts[url];
   _recLoadedScripts[url] = new Promise((res, rej) => {
-    const _sri = {"https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js":"sha384-Pqp51FUN2/qzfxZxBCtF0stpc9ONI6MYZpVqmo8m20SoaQCzf+arZvACkLkirlPz","https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js":"sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk","https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js":"sha384-Xl/CUCfJbzsngMp0CFxkmF0VW/8C160IsGujqeQlIhaGxKz2+JsIGORFqtCPeldF","https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js":"sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG","https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js":"sha384-/cXAMbzovUIKbBERjPmR3SnPTh8siWr5lsvFYj1Uq4XP0yaJUZJmsh0YXyGv5P0y","https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js":"sha384-lQXOAyZwHXE55JFyrOMB7nY2Wv+m5ZWNtJcHrd1rceRQXAYNLak8ukN5TjBTcIwz","https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js":"sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e"};
+    const _sri = {"https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js":"sha384-Pqp51FUN2/qzfxZxBCtF0stpc9ONI6MYZpVqmo8m20SoaQCzf+arZvACkLkirlPz","https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js":"sha384-qovJwSBbRDPP5cEjCp8S0UP66wrvnjaa60XMOGzTNanrThcrGfXfnZkvgY8N1KT3","https://cdn.jsdelivr.net/npm/jspdf-autotable@5.0.2/dist/jspdf.plugin.autotable.min.js":"sha384-voAWf+DQNBx+Eya8tGEw2DHSo8aPM0bTyJhi+ZbLLfV6HzrvPV/UqIvc3+ULj7bS","https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js":"sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG","https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js":"sha384-/cXAMbzovUIKbBERjPmR3SnPTh8siWr5lsvFYj1Uq4XP0yaJUZJmsh0YXyGv5P0y","https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js":"sha384-lQXOAyZwHXE55JFyrOMB7nY2Wv+m5ZWNtJcHrd1rceRQXAYNLak8ukN5TjBTcIwz"};
     const s = document.createElement("script"); s.src = url; if (_sri[url]) { s.integrity = _sri[url]; s.crossOrigin = "anonymous"; } s.async = true;
     s.onload = () => res();
     s.onerror = () => { try { s.remove(); } catch(e){} delete _recLoadedScripts[url]; rej(new Error("Error")); };
@@ -854,8 +854,8 @@ async function previewPDF(title, relPath) {
   document.getElementById("pvBody").classList.add("is-pdf");
   const content = document.getElementById("pvContent");
   try {
-    if (typeof pdfjsLib === "undefined") await loadRecScript("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");
-    pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    if (typeof pdfjsLib === "undefined") { await loadRecScript("/shared/bivec-pdfjs.js?v=20261227v264"); await window.BivecLoadPdfJs(); }
+    /* workerSrc configured with SHA-384 blob by BivecLoadPdfJs */
     const res = await fetch(rawUrl(relPath));
     if (!res.ok) throw new Error("HTTP " + res.status);
     const buf = await res.arrayBuffer();
@@ -953,7 +953,7 @@ async function previewExcel(title, relPath) {
   openModal(title, relPath);
   const content = document.getElementById("pvContent");
   try {
-    if (typeof XLSX === "undefined") await loadRecScript("/shared/vendor/xlsx-0.20.3.full.min.js?v=20261227v263");
+    if (typeof XLSX === "undefined") await loadRecScript("/shared/vendor/xlsx-0.20.3.full.min.js?v=20261227v264");
     const res = await fetch(rawUrl(relPath));
     if (!res.ok) throw new Error("HTTP " + res.status);
     const buf = await res.arrayBuffer();

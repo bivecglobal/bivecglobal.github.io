@@ -1243,7 +1243,7 @@
     if (!global.jspdf || !global.jspdf.jsPDF) {
       await new Promise((res, rej) => {
         const s = document.createElement("script");
-        s.src = "https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"; s.integrity = "sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk"; s.crossOrigin = "anonymous";
+        s.src = "https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js"; s.integrity = "sha384-qovJwSBbRDPP5cEjCp8S0UP66wrvnjaa60XMOGzTNanrThcrGfXfnZkvgY8N1KT3"; s.crossOrigin = "anonymous";
         s.onload = res; s.onerror = rej;
         document.head.appendChild(s);
       });

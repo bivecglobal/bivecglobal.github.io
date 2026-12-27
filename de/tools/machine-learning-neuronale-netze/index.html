@@ -145,17 +145,17 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}body{margin:0;background:#FFFFFF;color:#0F172A;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v263" />
-  <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v263" />
-  <script src="/shared/bivec-chrome.js?v=20261227v263" defer></script>
-  <link rel="stylesheet" href="/shared/studio/bivec-studio-ml.css?v=20261227v263" />
-  <script src="/shared/bivec-docx-apa7.js?v=20261227v263" defer></script>
-  <script src="/shared/bivec-paywall.js?v=20261227v263" defer></script>
-  <script src="/shared/studio/bivec-studio-io.js?v=20261227v263" defer></script>
-  <script src="/shared/studio/bivec-studio-export.js?v=20261227v263" defer></script>
-  <script src="/shared/studio/bivec-studio-ml.js?v=20261227v263" defer></script>
-  <script src="/shared/studio/bivec-studio-ml-charts.js?v=20261227v263" defer></script>
-  <script src="/shared/studio/bivec-studio-ml-ui.js?v=20261227v263" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v264" />
+  <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v264" />
+  <script src="/shared/bivec-chrome.js?v=20261227v264" defer></script>
+  <link rel="stylesheet" href="/shared/studio/bivec-studio-ml.css?v=20261227v264" />
+  <script src="/shared/bivec-docx-apa7.js?v=20261227v264" defer></script>
+  <script src="/shared/bivec-paywall.js?v=20261227v264" defer></script>
+  <script src="/shared/studio/bivec-studio-io.js?v=20261227v264" defer></script>
+  <script src="/shared/studio/bivec-studio-export.js?v=20261227v264" defer></script>
+  <script src="/shared/studio/bivec-studio-ml.js?v=20261227v264" defer></script>
+  <script src="/shared/studio/bivec-studio-ml-charts.js?v=20261227v264" defer></script>
+  <script src="/shared/studio/bivec-studio-ml-ui.js?v=20261227v264" defer></script>
   <!-- BIVEC:CHROME:END -->
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
@@ -217,6 +217,22 @@
     <div class="bvc-st-panel"><p style="margin:0;font-size:.88rem;color:#475569;">Lokale Statistik-Engine wird geladen (0 Bytes hochgeladen)...</p></div>
   </section>
 
+    <section class="st-guide" aria-labelledby="stGuideTitle">
+    <h2 id="stGuideTitle">Methodenleitfaden: AutoML ohne Data Leakage, Tiefe Neuronale Netze &amp; TRIPOD-AI-Bericht</h2>
+    <p>Das Modul <strong>Machine Learning &amp; Tiefe Neuronale Netze</strong> in BIVEC Studio ermöglicht das Trainieren, Vergleichen und Prüfen prädiktiver Modelle direkt im Browser — mit <strong>0 Bytes Server-Upload</strong>. Sensible Patientendaten, klinische Kohorten und psychometrische Datensätze verlassen niemals Ihren lokalen Arbeitsspeicher und erfüllen damit unmittelbar die Anforderungen von <strong>DSGVO</strong>, Ethikkommissionen und klinischem Datenschutz.</p>
+    <h3>1. Dreistufige MIT-Architektur &amp; Validierung ohne Datenleck (Data Leakage)</h3>
+    <ul>
+      <li><strong>Stufe 1 — Klassisches AutoML (6 Algorithmen):</strong> vergleicht simultan Regularisierte Logistische / Ridge-Regression, interpretierbare CART-Entscheidungsbäume (<code>WENN → DANN</code>-Regeln), Random Forest, Gradient Boosting und k-Nächste-Nachbarn (KNN) mittels stratifizierter <em>k</em>-facher Kreuzvalidierung. Skalierung und Imputation erfolgen streng innerhalb jedes Trainings-Folds, um Datenlecks und überoptimistische Gütemaße zuverlässig auszuschließen.</li>
+      <li><strong>Stufe 2 — Visueller Deep-MLP-Builder &amp; Anomalie-Autoencoder:</strong> definieren Sie versteckte Schichten, Aktivierungsfunktionen (ReLU, GELU, Tanh), He-/Xavier-Initialisierung, Adam-Optimierer mit Kosinus-Lernrate, Dropout, L2-Regularisierung und Early Stopping bei Live-Verfolgung der Trainings- und Validierungsverlustkurven. Der Autoencoder markiert multivariate Ausreißer über den Rekonstruktionsfehler.</li>
+      <li><strong>Stufe 3 — Optionale lokale ONNX-/WebGPU-KI:</strong> führen Sie auf Wunsch offene Apache-2.0-Sprachmodelle direkt im Browser-Cache ohne externe API aus.</li>
+    </ul>
+    <h3>2. Eingabeformate (SPSS <code>.sav</code>, Excel, CSV) &amp; Erklärbare KI (XAI)</h3>
+    <p>Öffnen Sie native SPSS-Dateien (<code>.sav</code>/<code>.zsav</code> inklusive UTF-8-Wertelabels und automatischem Ausschluss von Missing-Codes wie <code>99</code>/<code>999</code>), Excel-Arbeitsmappen (<code>.xlsx</code>) oder CSV-Tabellen. Für binäre/mehrklassige Zielgrößen berechnet die Engine AUC-ROC, ausgewogene Genauigkeit, Makro-F1 und Konfusionsmatrix; für metrische Zielgrößen kreuzvalidiertes R², RMSE und MAE. Bewerten Sie Prädiktoren per <strong>Permutations-Wichtigkeit</strong> und simulieren Sie Einzelfälle im interaktiven <strong>What-If-Simulator</strong>.</p>
+    <h3>3. TRIPOD-AI-Checkliste, DSGVO-Sicherheit &amp; PyTorch-/R-Reproduzierbarkeit</h3>
+    <p>Für eine publikationsreife Berichterstattung nach <strong>TRIPOD-AI</strong> (Collins et al., 2024) dokumentieren Sie effektive Stichprobengröße, stratifizierte Kreuzvalidierung, Vorverarbeitung je Fold sowie Out-of-Fold-Diskrimination und -Kalibrierung. Jeder Durchlauf exportiert reproduzierbaren Code für <strong>Python (<code>scikit-learn</code> + <code>PyTorch nn.Module</code>)</strong> und <strong>R (<code>tidymodels</code>)</strong>, 600-DPI-Grafiken sowie eine portable MIT-Datei <code>.bivec-model.json</code>.</p>
+    <p>Kombinieren Sie Ihre Modellierung direkt mit dem <a href="/de/tools/tabelle-1-generator/">Tabelle-1-Generator</a> oder vergleichen Sie Risikoscores über die <a href="/de/tools/roc-kurve-delong/">ROC-Kurve mit exaktem DeLong-Test</a>.</p>
+  </section>
+
   <section class="st-faq" aria-labelledby="stFaqTitle">
     <h2 id="stFaqTitle">Häufig gestellte Fragen</h2>
     <details open>
@@ -230,6 +246,15 @@
     <details>
       <summary>Funktionieren vortrainierte Transformer (Stufe 3) ohne Cloud-API?</summary>
       <p>Ja. Offene Apache-2.0-Modelle (MiniLM, mehrsprachiges DistilBERT) werden optional per ONNX/WebGPU direkt in den Browser-Cache geladen.</p>
+    </details>
+  
+    <details>
+      <summary>Werden native SPSS-Dateien (.sav / .zsav) mit Wertelabels und fehlenden Werten korrekt eingelesen?</summary>
+      <p>Ja. Der lokale SPSS-Parser liest binäre <code>.sav</code>- und komprimierte <code>.zsav</code>-Dateien vollständig im Browser-Arbeitsspeicher ohne Server-Upload. UTF-8-Variablen- und Wertelabels bleiben erhalten, während benutzerdefinierte Missing-Codes (z. B. <code>99</code>, <code>999</code> oder systemfehlende Zellen) automatisch vor der Berechnung ausgeschlossen werden, damit Mittelwerte, Mediane und Signifikanztests nicht verzerrt werden.</p>
+    </details>
+    <details>
+      <summary>Wie zitiere und überprüfe ich die Ergebnisse aus BIVEC Studio für ein Peer-Review-Manuskript?</summary>
+      <p>Jeder Durchlauf erzeugt neben der hochauflösenden Grafik (600 DPI TIFF / SVG) oder Word-Tabelle auch den vollständigen, reproduzierbaren R- und Python-Code. Fügen Sie die Methode samt Softwareversion in den Abschnitt „Statistische Analyse“ ein, laden Sie das generierte R-/Python-Skript als Supplemental Material hoch und prüfen Sie die exakte Zahlenparität jederzeit lokal auf Ihrem Rechner — 100 % DSGVO- und Ethikkommissions-konform ohne Datenübertragung.</p>
     </details>
   </section>
 </main>
@@ -257,10 +282,10 @@
       </div>
       <div class="bvc-ftr-col">
         <p class="bvc-ftr-h">Internationale Ausgaben</p>
-        <a href="/en/studio/">English Edition (EN)</a>
-        <a href="/studio/">Spanische Ausgabe (ES)</a>
-        <a href="/fr/studio/">Französische Ausgabe (FR)</a>
-        <a href="/pt/studio/">Portugiesische Ausgabe (PT)</a>
+        <a href="/en/tools/machine-learning-neural-network-builder/" hreflang="en">English Edition (EN)</a>
+        <a href="/herramientas/machine-learning-redes-neuronales/" hreflang="es">Spanische Ausgabe (ES)</a>
+        <a href="/fr/outils/machine-learning-reseaux-neurones/" hreflang="fr">Französische Ausgabe (FR)</a>
+        <a href="/pt/ferramentas/machine-learning-redes-neurais/" hreflang="pt">Portugiesische Ausgabe (PT)</a>
       </div>
       <div class="bvc-ftr-col">
         <p class="bvc-ftr-h">Open Science &amp; DSGVO</p>

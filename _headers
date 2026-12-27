@@ -12,7 +12,9 @@ https://:branch.:project.pages.dev/*
   X-Frame-Options: SAMEORIGIN
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://static.cloudflareinsights.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://cdn.paddle.com https://public.profitwell.com; style-src 'self' 'unsafe-inline' https://cdn.paddle.com; font-src 'self' data: blob: https://cdn.paddle.com; img-src 'self' data: blob: https:; worker-src 'self' blob:; connect-src 'self' https://api.somosbivec.com https://cloudflareinsights.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://huggingface.co https://*.hf.co https://*.paddle.com https://public.profitwell.com; frame-src 'self' https://*.paddle.com blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Cross-Origin-Resource-Policy: same-site
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://static.cloudflareinsights.com https://cdn.jsdelivr.net https://cdn.paddle.com https://public.profitwell.com; style-src 'self' 'unsafe-inline' https://cdn.paddle.com; font-src 'self' data: blob: https://cdn.paddle.com; img-src 'self' data: blob: https:; worker-src 'self' blob:; connect-src 'self' https://api.somosbivec.com https://cloudflareinsights.com https://cdn.jsdelivr.net https://huggingface.co https://*.hf.co https://*.paddle.com https://public.profitwell.com; frame-src 'self' https://*.paddle.com blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'
   Content-Signal: search=yes, ai-input=yes, ai-train=yes
   Link: </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/json", </llms.txt>; rel="describedby"; type="text/markdown", <https://api.somosbivec.com/openapi.json>; rel="service-desc", <https://api.somosbivec.com/mcp>; rel="mcp-server", </.well-known/mcp/server-card.json>; rel="describedby"; type="application/mcp-server-card+json"
   Cache-Control: public, max-age=0, must-revalidate
@@ -194,6 +196,7 @@ https://:branch.:project.pages.dev/*
 # Manifiestos públicos JSON (catalog.json, instruments.json, tools.json) SÍ indexables y CORS abierto
 /*.json
   Access-Control-Allow-Origin: *
+  Cross-Origin-Resource-Policy: cross-origin
 
 # Claves y datasets internos JSON dentro de carpetas de archivos: noindex
 /test-big-five-es/archivos/*.json
@@ -211,6 +214,7 @@ https://:branch.:project.pages.dev/*
 # Biblioteca de datasets abiertos precargables de BIVEC Studio (lazy-fetch local sin indexación cruda)
 /datasets/*
   Access-Control-Allow-Origin: *
+  Cross-Origin-Resource-Policy: cross-origin
   X-Robots-Tag: noindex, nofollow
   Cache-Control: public, max-age=86400
 

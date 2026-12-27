@@ -145,17 +145,17 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}body{margin:0;background:#FFFFFF;color:#0F172A;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v263" />
-  <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v263" />
-  <script src="/shared/bivec-chrome.js?v=20261227v263" defer></script>
-  <link rel="stylesheet" href="/shared/studio/bivec-studio-ml.css?v=20261227v263" />
-  <script src="/shared/bivec-docx-apa7.js?v=20261227v263" defer></script>
-  <script src="/shared/bivec-paywall.js?v=20261227v263" defer></script>
-  <script src="/shared/studio/bivec-studio-io.js?v=20261227v263" defer></script>
-  <script src="/shared/studio/bivec-studio-export.js?v=20261227v263" defer></script>
-  <script src="/shared/studio/bivec-studio-ml.js?v=20261227v263" defer></script>
-  <script src="/shared/studio/bivec-studio-ml-charts.js?v=20261227v263" defer></script>
-  <script src="/shared/studio/bivec-studio-ml-ui.js?v=20261227v263" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v264" />
+  <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v264" />
+  <script src="/shared/bivec-chrome.js?v=20261227v264" defer></script>
+  <link rel="stylesheet" href="/shared/studio/bivec-studio-ml.css?v=20261227v264" />
+  <script src="/shared/bivec-docx-apa7.js?v=20261227v264" defer></script>
+  <script src="/shared/bivec-paywall.js?v=20261227v264" defer></script>
+  <script src="/shared/studio/bivec-studio-io.js?v=20261227v264" defer></script>
+  <script src="/shared/studio/bivec-studio-export.js?v=20261227v264" defer></script>
+  <script src="/shared/studio/bivec-studio-ml.js?v=20261227v264" defer></script>
+  <script src="/shared/studio/bivec-studio-ml-charts.js?v=20261227v264" defer></script>
+  <script src="/shared/studio/bivec-studio-ml-ui.js?v=20261227v264" defer></script>
   <!-- BIVEC:CHROME:END -->
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
@@ -219,6 +219,22 @@
     <div class="bvc-st-panel"><p style="margin:0;font-size:.88rem;color:#475569;">Carregando motor estatístico local (0 bytes enviados)...</p></div>
   </section>
 
+    <section class="st-guide" aria-labelledby="stGuideTitle">
+    <h2 id="stGuideTitle">Guia Metodológico: AutoML sem Vazamento de Dados, Redes Neurais Profundas e TRIPOD-AI</h2>
+    <p>O módulo de <strong>Machine Learning e Redes Neurais</strong> do BIVEC Studio permite treinar, comparar e auditar modelos preditivos diretamente no navegador, com <strong>zero envio de arquivos para a nuvem</strong>. Ele foi projetado para pesquisadores de saúde, psicologia, educação e ciências sociais que precisam aplicar aprendizagem de máquina em bases do SPSS, Excel ou CSV preservando o sigilo exigido pela <strong>LGPD</strong> e pelos Comitês de Ética em Pesquisa (<strong>CEP/CONEP</strong>).</p>
+    <h3>1. Arquitetura MIT em 3 Níveis e Validação Cruzada sem Data Leakage</h3>
+    <ul>
+      <li><strong>Nível 1 — AutoML Tabular (6 algoritmos):</strong> compara automaticamente Regressão Logística / Ridge, Árvore de Decisão CART (regras claras <code>SE → ENTÃO</code>), Random Forest, Gradient Boosting e KNN em validação cruzada estratificada (<em>k</em>-fold CV). Padronização e imputação de valores ausentes ocorrem estritamente dentro de cada dobra de treino, evitando vazamento de dados e superestimação de desempenho.</li>
+      <li><strong>Nível 2 — Construtor Visual de Redes Neurais Profundas (MLP) e Autoencoder:</strong> ajuste camadas ocultas, ativações (ReLU, GELU, Tanh), inicialização He/Xavier, otimizador Adam com decaimento cosseno, Dropout, regularização L2 e Early Stopping acompanhando as curvas de perda em tempo real. O modo Autoencoder identifica perfis atípicos pelo erro de reconstrução.</li>
+      <li><strong>Nível 3 — IA Local Opcional (ONNX / WebGPU):</strong> execute modelos abertos Apache-2.0 diretamente no cache do navegador para variáveis textuais sem custos de API.</li>
+    </ul>
+    <h3>2. Arquivos Compatíveis (SPSS <code>.sav</code>, Excel, CSV) e Explicabilidade (XAI)</h3>
+    <p>Carregue arquivos nativos do SPSS (<code>.sav</code>/<code>.zsav</code>, com leitura de rótulos UTF-8 e exclusão automática de códigos ausentes como <code>99</code>/<code>999</code>), planilhas Excel (<code>.xlsx</code>) ou CSV. Escolha a variável-alvo binária/multiclasse (AUC-ROC, F1-macro, acurácia balanceada e matriz de confusão) ou numérica contínua (R², RMSE e MAE). Audite os preditores mais relevantes via <strong>Importância por Permutação</strong> e simule perfis individuais no painel contrafactual <strong>What-If</strong>.</p>
+    <h3>3. Padrão TRIPOD-AI, Privacidade LGPD e Código Reprodutível em PyTorch / R</h3>
+    <p>Para atender às diretrizes <strong>TRIPOD-AI</strong>, ABNT e APA 7 em TCCs, dissertações e artigos científicos, reporte o N efetivo, o esquema de validação cruzada estratificada, o pré-processamento interno por dobra e as métricas fora da amostra (<em>out-of-fold</em>). Cada execução exporta scripts auditáveis em <strong>Python (<code>scikit-learn</code> + <code>PyTorch nn.Module</code>)</strong>, <strong>R (<code>tidymodels</code>)</strong>, gráficos em 600 DPI e o modelo portátil MIT <code>.bivec-model.json</code>.</p>
+    <p>Combine esta modelagem com a descrição da amostra na <a href="/pt/ferramentas/tabela-1-clinica/">Tabela 1 Clínica</a>, limpe questionários na <a href="/pt/limpeza-dados-questionario/">Limpeza de Dados</a> ou compare escores diagnósticos em <a href="/pt/ferramentas/curva-roc-delong/">Curva ROC + DeLong</a>.</p>
+  </section>
+
   <section class="st-faq" aria-labelledby="stFaqTitle">
     <h2 id="stFaqTitle">Perguntas frequentes</h2>
     <details open>
@@ -261,8 +277,8 @@
       <div class="bvc-ftr-col">
         <p class="bvc-ftr-h">Ferramentas e Dados</p>
         <a href="/pt/limpeza-dados-questionario/">Limpeza de Questionário Likert</a>
-        <a href="/en/studio/">English Edition (EN)</a>
-        <a href="/studio/">Edición en Español (ES)</a>
+        <a href="/en/tools/machine-learning-neural-network-builder/" hreflang="en">English Edition (EN)</a>
+        <a href="/herramientas/machine-learning-redes-neuronales/" hreflang="es">Edición en Español (ES)</a>
         <a href="/en/datasets/">Datasets Abertos</a>
       </div>
       <div class="bvc-ftr-col">

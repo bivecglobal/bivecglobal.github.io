@@ -50,7 +50,7 @@
       "id": "bivec-llms-txt",
       "displayName": "BIVEC Open Lab Agent Skills & Technical Index (llms.txt)",
       "title": "BIVEC Open Lab Agent Skills & Technical Index (llms.txt)",
-      "description": "Canonical machine-readable index of BIVEC Open Lab psychometric instruments, 26 browser-only APA 7 statistical & survey-cleaning tools, NOM-035 MX & Ecuador MDT-58 legal suites, DOIs, and scoring specifications.",
+      "description": "Canonical machine-readable index of BIVEC Open Lab psychometric instruments (5 universal scales + 6 LATAM/Spain SST suites), 27 browser-only APA 7 statistical & survey-cleaning tools, 7 BIVEC Studio biostatistics/ML/Reinert modules in 5 languages, DOIs, and scoring specifications.",
       "type": "text/markdown; profile=\"urn:air:agent-skills\"",
       "url": "https://somosbivec.com/llms.txt",
       "representativeQueries": [
