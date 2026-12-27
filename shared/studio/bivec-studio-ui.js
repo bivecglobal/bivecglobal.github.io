@@ -98,6 +98,10 @@
       this.bindShortcuts();
       this.renderShell();
       try {
+        const actPill = document.querySelector(".st-mod-link.active");
+        if (actPill && actPill.scrollIntoView) actPill.scrollIntoView({ inline: "center", block: "nearest", behavior: "instant" });
+      } catch {}
+      try {
         const resp = await fetch("/datasets/registry.json");
         const reg = await resp.json();
         this.registry = (reg && reg.datasets) || [];
@@ -479,8 +483,13 @@
             }
             rows.push({ cells: headRow, isHead: true, varName: item.variable, missing: item.missing });
             item.levels.forEach((lv, li) => {
-              const sub = [lv, `${item.overallCounts[li]} (${formatCellNum(item.overallPcts[li], 1, sep)}%)`];
-              item.groupCounts.forEach((gc, gi) => sub.push(`${gc[li]} (${formatCellNum(item.groupPcts[gi][li], 1, sep)}%)`));
+              const ovPct = item.overallN > 0 ? (100 * (item.overallCounts[li] || 0)) / item.overallN : 0;
+              const sub = [lv, `${item.overallCounts[li] || 0} (${formatCellNum(ovPct, 1, sep)}%)`];
+              (item.groupCounts || []).forEach((gc, gi) => {
+                const denom = (item.groupNs && item.groupNs[gi]) || (r.groupSizes && r.groupSizes[gi]) || 0;
+                const gPct = denom > 0 ? (100 * (gc[li] || 0)) / denom : 0;
+                sub.push(`${gc[li] || 0} (${formatCellNum(gPct, 1, sep)}%)`);
+              });
               if (r.groupNames.length >= 2) {
                 if (!r.consortMode) sub.push("");
                 sub.push("");

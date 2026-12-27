@@ -546,8 +546,8 @@
       g += `<circle cx="${xS(pt.avg).toFixed(1)}" cy="${yS(pt.diff).toFixed(1)}" r="4.2" fill="${out ? colors[1] : colors[0]}" fill-opacity="0.78" stroke="#FFFFFF" stroke-width="0.9"><title>Mean=${fmtNum(pt.avg, 2, decSep)}, Diff=${fmtNum(pt.diff, 2, decSep)} (A=${pt.a}, B=${pt.b})</title></circle>`;
     }
 
-    g += `<text x="${(padL + pw / 2).toFixed(1)}" y="${padT + ph + 42}" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">${escXml(opts.xLabel || xDef)}</text>`;
     const xDef = ct.baX ? ct.baX.replace("{a}", res.colA).replace("{b}", res.colB) : `Mean of ${res.colA} & ${res.colB}`;
+    g += `<text x="${(padL + pw / 2).toFixed(1)}" y="${padT + ph + 42}" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">${escXml(opts.xLabel || xDef)}</text>`;
     const yLab = res.mode === "percent" ? (ct.baYPct ? ct.baYPct.replace("{a}", res.colA).replace("{b}", res.colB) : `Difference % (${res.colA} − ${res.colB}) / Mean`) : (res.mode === "log_ratio" ? `log10(${res.colA} / ${res.colB})` : (ct.baYDiff ? ct.baYDiff.replace("{a}", res.colA).replace("{b}", res.colB) : `Difference (${res.colA} − ${res.colB})`));
     g += `<text x="20" y="${(padT + ph / 2).toFixed(1)}" transform="rotate(-90 20 ${(padT + ph / 2).toFixed(1)})" text-anchor="middle" font-size="12" font-weight="600" fill="#0F172A">${escXml(opts.yLabel || yLab)}</text>`;
 

@@ -426,10 +426,14 @@
         };
       }).sort((a, b) => b.score - a.score);
 
-      const topLabel = words.slice(0, 2).map(w => w.word).join(" / ");
+      const w1 = (words[0] && words[0].word) || "";
+      const w2 = (words[1] && words[1].word) || "";
+      const topLabel = (w1 && w2 && (w1.length + w2.length + 3) <= 24)
+        ? `${w1} / ${w2}`
+        : (w1 || `Tema ${cIdx + 1}`);
       classes.push({
         id: cIdx + 1,
-        label: `C${cIdx + 1}: ${topLabel.slice(0, 18)}`,
+        label: `C${cIdx + 1}: ${topLabel}`,
         count: nC,
         pct: (100 * nC) / totalClassified,
         topWords: words.slice(0, 15),

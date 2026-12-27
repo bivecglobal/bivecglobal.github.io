@@ -133,7 +133,7 @@
           "note": "Compare si le PHQ-9 complet dépiste mieux la dépression que les versions courtes PHQ-8 et PHQ-2."
         },
         "de": {
-          "name": "Mental-Health-Screening PHQ-9 / GAD-7 (N=300)",
+          "name": "Psychisches Screening PHQ-9 / GAD-7 (N=300)",
           "domain": "Klinische Psychologie · ROC",
           "desc": "Vergleicht PHQ-9, PHQ-8 und PHQ-2 mittels gepaartem DeLong-Test + Schlaf & Angst.",
           "note": "Vergleicht, ob der volle PHQ-9 Depressionen genauer erkennt als die Kurzformen PHQ-8 und PHQ-2."
@@ -270,7 +270,7 @@
           "note": "Compare 3 indicateurs cardiaques (fréquence max, sous-décalage ST, âge) pour détecter une atteinte cardiaque."
         },
         "de": {
-          "name": "Kardiologie Cleveland Heart Disease (N=303)",
+          "name": "Kardiologie Cleveland-Herzerkrankungen (N=303)",
           "domain": "Kardiologie · ROC / DeLong",
           "desc": "Realer UCI-Datensatz (CC BY 4.0) zum Vergleich von 3 Herzmarkern mittels DeLong-Test.",
           "note": "Vergleicht 3 Herz-Indikatoren (max. Puls, ST-Senkung, Alter) zur Erkennung einer Herzerkrankung."
@@ -429,7 +429,7 @@
           "note": "3 espèces de manchots suivies sur 3 îles : idéal pour comparer groupes et réplicats."
         },
         "de": {
-          "name": "Palmer Penguins — SuperPlots & Violin (N=344)",
+          "name": "Palmer-Pinguine — SuperPlots & Violin (N=344)",
           "domain": "Open Science · BioPlot",
           "desc": "3 Arten × 3 Jahreskohorten (CC0): Ideal für SuperPlots, Violinen und Signifikanzklammern.",
           "note": "3 Pinguinarten über 3 Inseln: ideal zum Vergleichen von Gruppen, Verteilungen und Kohorten."
@@ -632,7 +632,7 @@
           "note": "Un seul fichier pour méthodes mixtes : scores de burnout et thèmes des commentaires."
         },
         "de": {
-          "name": "Mixed HR / BGM: Burnout CBI-19 + Freitextkommentare (N=150)",
+          "name": "Personal & BGM: Burnout CBI-19 + Freitextkommentare (N=150)",
           "domain": "Unternehmen · Quant + Qual",
           "desc": "Eine Tabelle für Tabelle 1, BioPlot, Fluktuations-ROC und Mitarbeiter-Freitexte.",
           "note": "Eine Datei für Mixed-Methods: Burnout-Werte plus Themen aus Freitextkommentaren."
@@ -858,7 +858,7 @@
           "note": "Applique la survie à la rétention client, compare les variantes A/B et regroupe les avis NPS."
         },
         "de": {
-          "name": "Business / UX: A/B-Test, Kunden-Churn & NPS-Reviews (N=180)",
+          "name": "Produkt & UX: A/B-Test, Abwanderung & NPS-Bewertungen (N=180)",
           "domain": "Marketing / UX · Churn",
           "desc": "Kaplan-Meier-Kundenbindung, UX-A/B-BioPlot und Auswertung von NPS-Kommentaren.",
           "note": "Wendet Überlebenskurven auf Kundenbindung an, vergleicht A/B-Varianten und bündelt NPS-Kommentare."
@@ -921,7 +921,7 @@
           "note": "Référence en évaluation publique : vérifie l'équilibre initial des groupes avant de comparer les revenus."
         },
         "de": {
-          "name": "Public Policy: LaLonde NSW Wirkungsanalyse (N=614)",
+          "name": "Sozialpolitik: LaLonde-NSW-Wirkungsanalyse (N=614)",
           "domain": "NGO / Ökonomie · Balance",
           "desc": "Klassischer Wirkungsanalyse-Datensatz: Kovariaten-Balance (SMD) & Einkommenseffekt.",
           "note": "Klassisches Praxisbeispiel: prüft die Ausgangsbalance der Gruppen vor dem Einkommensvergleich."
