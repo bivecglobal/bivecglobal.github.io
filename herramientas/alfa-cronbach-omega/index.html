@@ -163,9 +163,9 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v264" />
-  <script src="/shared/bivec-chrome.js?v=20261227v264" defer></script>
-<script src="/shared/bivec-docx-apa7.js?v=20261227v264" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v270" />
+  <script src="/shared/bivec-chrome.js?v=20261227v270" defer></script>
+<script src="/shared/bivec-docx-apa7.js?v=20261227v270" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -747,40 +747,48 @@ function mcdonaldOmega(cov) {
   var totalCov = 0;
   for (var i = 0; i < k; i++) for (var j = 0; j < k; j++) totalCov += cov[i][j];
   if (totalCov <= 1e-12) return 0;
-  // Iterative 1-factor principal axis extraction on covariance matrix
+  // Iterative 1-factor principal axis extraction on covariance matrix with strict convergence (<= 200 iters, maxDelta < 1e-7)
   var h2 = cov.map(function (row, i) {
     var maxOff = 0;
     for (var j = 0; j < k; j++) if (i !== j) maxOff = Math.max(maxOff, Math.abs(row[j]));
     return Math.min(row[i] * 0.95, Math.max(row[i] * 0.2, maxOff));
   });
   var lambdas = new Array(k).fill(0);
-  for (var iter = 0; iter < 30; iter++) {
+  for (var iter = 0; iter < 200; iter++) {
     var R = cov.map(function (row, i) { return row.map(function (val, j) { return i === j ? h2[i] : val; }); });
     var v = new Array(k).fill(1 / Math.sqrt(k));
     var eig = 0;
-    for (var p = 0; p < 25; p++) {
+    for (var p = 0; p < 40; p++) {
       var nv = new Array(k).fill(0);
-      for (var i = 0; i < k; i++) for (var j = 0; j < k; j++) nv[i] += R[i][j] * v[j];
+      for (var i2 = 0; i2 < k; i2++) for (var j2 = 0; j2 < k; j2++) nv[i2] += R[i2][j2] * v[j2];
       var norm = Math.sqrt(nv.reduce(function (a, b) { return a + b * b; }, 0));
       if (norm < 1e-12) break;
       var ray = 0;
       for (var ri = 0; ri < k; ri++) ray += v[ri] * nv[ri];
       eig = ray;
-      v = nv.map(function (x) { return x / norm; });
+      var nextV = nv.map(function (x) { return x / norm; });
+      var vDiff = 0;
+      for (var vi = 0; vi < k; vi++) vDiff = Math.max(vDiff, Math.abs(nextV[vi] - v[vi]));
+      v = nextV;
+      if (vDiff < 1e-9) break;
     }
     if (eig <= 0) eig = 0;
     var sumSign = v.reduce(function (a, b) { return a + b; }, 0);
     if (sumSign < 0) v = v.map(function (x) { return -x; });
     var scale = Math.sqrt(Math.max(0, eig));
-    lambdas = v.map(function (x, i) {
+    lambdas = v.map(function (x, i3) {
       var l = x * scale;
-      var maxL = Math.sqrt(Math.max(0, cov[i][i]));
+      var maxL = Math.sqrt(Math.max(0, cov[i3][i3]));
       return Math.max(-maxL, Math.min(maxL, l));
     });
-    h2 = lambdas.map(function (l, i) { return Math.min(cov[i][i] * 0.99, l * l); });
+    var nextH2 = lambdas.map(function (l, i4) { return Math.min(cov[i4][i4] * 0.99, l * l); });
+    var maxDelta = 0;
+    for (var d = 0; d < k; d++) maxDelta = Math.max(maxDelta, Math.abs(nextH2[d] - h2[d]));
+    h2 = nextH2;
+    if (maxDelta < 1e-7) break;
   }
   var sumL = lambdas.reduce(function (a, b) { return a + b; }, 0);
-  var sumErr = lambdas.reduce(function (a, l, i) { return a + Math.max(0, cov[i][i] - l * l); }, 0);
+  var sumErr = lambdas.reduce(function (a, l, i5) { return a + Math.max(0, cov[i5][i5] - l * l); }, 0);
   var denom = (sumL * sumL) + sumErr;
   if (denom <= 1e-12) return 0;
   return Math.max(0, Math.min(1, (sumL * sumL) / denom));
@@ -898,7 +906,7 @@ function calcRel() {
   }
   var coefLabel = isBinary
     ? "un coeficiente de Kuder-Richardson 20 de KR-20 = " + fmt(alpha, 3) + " (equivalente a α en ítems dicotómicos 0/1) y ω de McDonald = " + fmt(omega, 3)
-    : "un coeficiente alfa de Cronbach de α = " + fmt(alpha, 3) + " y un coeficiente omega total de McDonald de ω = " + fmt(omega, 3);
+    : "un coeficiente alfa de Cronbach de α = " + fmt(alpha, 3) + " y un coeficiente omega total de McDonald (PFA 1 factor) de ω = " + fmt(omega, 3);
   document.getElementById("apaRel").textContent = "Fiabilidad por consistencia interna" + (isBinary ? " (KR-20)" : "") + "\n"
     + "En la muestra analizada (n = " + n + ", " + k + " ítems), el instrumento mostró una consistencia interna " + qual
     + " con " + coefLabel + " (calculados mediante BIVEC Open Lab, https://somosbivec.com/herramientas/alfa-cronbach-omega/)."
@@ -930,14 +938,16 @@ function invertNegativeItems() {
   var st = window._lastNegRel;
   if (!st || !st.negIdx || !st.negIdx.length || !st.parsed || !st.parsed.rows.length) return;
   var rows = st.parsed.rows, headers = st.parsed.headers;
-  var gMin = Infinity, gMax = -Infinity;
-  for (var r = 0; r < rows.length; r++) {
-    for (var c = 0; c < rows[r].length; c++) {
-      if (rows[r][c] < gMin) gMin = rows[r][c];
-      if (rows[r][c] > gMax) gMax = rows[r][c];
+  // Compute per-item min/max bounds so mixed-scale batteries (e.g. 1-5 + 1-7) are never distorted
+  var colSumBound = headers.map(function (_, ci) {
+    var mn = Infinity, mx = -Infinity;
+    for (var r = 0; r < rows.length; r++) {
+      var val = rows[r][ci];
+      if (val < mn) mn = val;
+      if (val > mx) mx = val;
     }
-  }
-  var sumBound = gMin + gMax;
+    return { min: mn, max: mx, sum: mn + mx };
+  });
   var negSet = {};
   st.negIdx.forEach(function (i) { negSet[i] = true; });
   var outHeaders = headers.map(function (h, i) { return negSet[i] ? (h.replace(/_inv$/i, "") + "_inv") : h; });
@@ -945,19 +955,39 @@ function invertNegativeItems() {
   for (var r2 = 0; r2 < rows.length; r2++) {
     outLines.push(rows[r2].map(function (v, ci) {
       if (!negSet[ci]) return String(v);
-      var nv = sumBound - v;
+      var nv = colSumBound[ci].sum - v;
       return Math.abs(nv - Math.round(nv)) < 1e-9 ? String(Math.round(nv)) : String(Number(nv.toFixed(4)));
     }).join("\t"));
   }
   document.getElementById("inData").value = outLines.join("\n");
   calcRel();
-  showRelMsg("✓ Ítems negativos invertidos (escala " + gMin + "–" + gMax + ")");
+  showRelMsg("✓ Ítems negativos invertidos según el rango propio de cada ítem");
 }
 function calcAfcOmega() {
   var raw = ((document.getElementById("afcLoads") || {}).value || "").trim();
-  var usesDotComma = /\d\.\d/.test(raw) && raw.indexOf(",") >= 0;
-  var toks = usesDotComma ? raw.split(/[\s,;\t]+/) : raw.split(/[\s;\t]+/);
-  var vals = toks.map(function (s) { return parseLocNum(s); }).filter(function (x) { return Number.isFinite(x); });
+  var vals = [];
+  if (window.BivecStatsCore && typeof window.BivecStatsCore.parseLoadingsList === "function") {
+    vals = window.BivecStatsCore.parseLoadingsList(raw);
+  } else {
+    var usesDotDec = /\d\.\d|^\.\d|\s\.\d/.test(raw);
+    if (usesDotDec) {
+      vals = raw.split(/[\s,;\t]+/).map(parseLocNum).filter(Number.isFinite);
+    } else {
+      raw.split(/(?:[\r\n;\t]+|,\s+|\s+)/).forEach(function (ch) {
+        var tok = ch.trim().replace(/^,+|,+$/g, "");
+        if (!tok) return;
+        if ((tok.match(/,/g) || []).length >= 2) {
+          (tok.match(/[+-]?(?:\d+,\d+|,\d+|\d+)/g) || []).forEach(function (m) {
+            var n2 = parseLocNum(m);
+            if (Number.isFinite(n2)) vals.push(n2);
+          });
+        } else {
+          var n3 = parseLocNum(tok);
+          if (Number.isFinite(n3)) vals.push(n3);
+        }
+      });
+    }
+  }
   var oEl = document.getElementById("kAfcOmega"), aEl = document.getElementById("kAfcAve");
   if (!oEl || !aEl) return;
   if (vals.some(function (x) { return Math.abs(x) > 1; })) {

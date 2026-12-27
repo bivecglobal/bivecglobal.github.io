@@ -138,9 +138,9 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v264" />
-  <script src="/shared/bivec-chrome.js?v=20261227v264" defer></script>
-  <script src="/shared/bivec-docx-apa7.js?v=20261227v264" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v270" />
+  <script src="/shared/bivec-chrome.js?v=20261227v270" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261227v270" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--muted-2:#475569;--brand:#142B47;--brand-hover:#0F2138;--brand-soft:#EEF3F9;--ok:#0F766E;--ok-soft:#ECFDF5;--warn:#92400E;--warn-soft:#FFFBEB;--err:#991B1B;--err-soft:#FEF2F2;--line:#E2E8F0;--line-strong:#CBD5E1;--font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -451,8 +451,47 @@
     }).join('');
   }
 
+  var RSES_KEY = "bivec:rses10_draft_v1";
+  var RSES_TTL_MS = 24 * 60 * 60 * 1000;
+  var _resetArm = false;
+
+  function saveRsesDraft() {
+    try {
+      localStorage.setItem(RSES_KEY, JSON.stringify({ ans: ANS, ts: Date.now() }));
+    } catch (err) {
+      if (typeof console !== "undefined" && console.warn) console.warn("[BIVEC RSES] No se pudo guardar borrador local:", err);
+    }
+  }
+
+  function restoreRsesDraft() {
+    try {
+      var raw = localStorage.getItem(RSES_KEY);
+      if (!raw) return;
+      var parsed = JSON.parse(raw);
+      if (!parsed || !Array.isArray(parsed.ans) || parsed.ans.length !== 10 || (Date.now() - Number(parsed.ts || 0)) > RSES_TTL_MS) {
+        localStorage.removeItem(RSES_KEY);
+        return;
+      }
+      ANS = parsed.ans.map(function(v){ var n = Number(v); return (n >= 1 && n <= 4) ? n : 0; });
+    } catch (err) {
+      if (typeof console !== "undefined" && console.warn) console.warn("[BIVEC RSES] Borrador local inválido:", err);
+    }
+  }
+
+  function updateRsesProg(fromRestore) {
+    var done = ANS.filter(function(x){ return x > 0; }).length;
+    var progEl = document.getElementById("rsesProg");
+    if (progEl) {
+      progEl.textContent = done === 10
+        ? "10 / 10 respondidas · Revisa tus respuestas y pulsa «Ver resultados»"
+        : (done + " / 10 respondidas" + (fromRestore && done > 0 ? " (borrador recuperado)" : ""));
+    }
+  }
+
   window.pickRses = function(idx, val){
     ANS[idx] = val;
+    _resetArm = false;
+    saveRsesDraft();
     var row = document.querySelector('#rsesList .rses-item[data-idx="' + idx + '"]');
     if (row) {
       row.querySelectorAll(".rses-opt").forEach(function(btn){
@@ -463,12 +502,10 @@
     } else {
       renderItems();
     }
-    var done = ANS.filter(function(x){ return x > 0; }).length;
-    document.getElementById("rsesProg").textContent = done + " / 10 respondidas";
+    updateRsesProg(false);
     var w = document.getElementById("rsesWarn");
     if (w) w.style.display = "none";
     if (row) row.style.outline = "";
-    if (done === 10) computeRses();
   };
 
   window.checkRsesResult = function(){
@@ -494,6 +531,7 @@
 
   window.loadRsesDemo = function(){
     ANS = [3, 4, 2, 3, 2, 3, 3, 2, 1, 1];
+    saveRsesDraft();
     renderItems();
     document.getElementById("rsesProg").textContent = "10 / 10 respondidas (ejemplo)";
     var w = document.getElementById("rsesWarn");
@@ -502,12 +540,21 @@
   };
 
   window.resetRses = function(){
-    if (ANS.some(function(x){ return x > 0; }) && !window.confirm("¿Reiniciar tus respuestas de la Escala de Rosenberg?")) return;
+    var w = document.getElementById("rsesWarn");
+    if (ANS.some(function(x){ return x > 0; }) && !_resetArm) {
+      _resetArm = true;
+      if (w) {
+        w.textContent = "Pulsa «Reiniciar» una segunda vez para borrar tus respuestas actuales.";
+        w.style.display = "block";
+      }
+      return;
+    }
+    _resetArm = false;
     ANS = new Array(10).fill(0);
     LAST = null;
+    try { localStorage.removeItem(RSES_KEY); } catch (e) {}
     renderItems();
     document.getElementById("rsesProg").textContent = "0 / 10 respondidas";
-    var w = document.getElementById("rsesWarn");
     if (w) w.style.display = "none";
     document.getElementById("rsesRes").style.display = "none";
   };
@@ -558,10 +605,13 @@
     if (window.BivecDocxApa7 && window.BivecDocxApa7.downloadTableDocx) {
       window.BivecDocxApa7.downloadTableDocx(LAST);
     } else {
-      alert("El módulo de Word aún está cargando. Espera un segundo e intenta nuevamente.");
+      var w = document.getElementById("rsesWarn");
+      if (w) { w.textContent = "El módulo de Word aún está cargando. Espera un segundo e intenta nuevamente."; w.style.display = "block"; }
     }
   };
+  restoreRsesDraft();
   renderItems();
+  updateRsesProg(true);
 })();</script>
 </body>
 </html>

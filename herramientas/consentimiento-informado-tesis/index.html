@@ -163,9 +163,9 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v264" />
-  <script src="/shared/bivec-chrome.js?v=20261227v264" defer></script>
-<script src="/shared/bivec-docx-apa7.js?v=20261227v264" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v270" />
+  <script src="/shared/bivec-chrome.js?v=20261227v270" defer></script>
+<script src="/shared/bivec-docx-apa7.js?v=20261227v270" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -610,7 +610,7 @@
 </footer>
 <!-- BIVEC:FOOTER:END -->
 
-<script src="/shared/bivec-consent-legal.js?v=20261227v264"></script>
+<script src="/shared/bivec-consent-legal.js?v=20261227v270"></script>
 <script>
 var CONSENT_LAWS = {
   EC: { name: "Ecuador", comite: "Comité de Ética de Investigación en Seres Humanos (CEISH)", law: "Ley Orgánica de Protección de Datos Personales (LOPDP, 2021) y lineamientos CEISH del MSP", crisis: "Línea 171 opción 6 (MSP Ecuador) · Emergencias 911" },
@@ -874,10 +874,10 @@ function buildZipBlob(entries) {
 
 function wPara(text, opts) {
   opts = opts || {};
-  var rPr = "<w:rPr><w:rFonts w:ascii=\"Calibri\" w:hAnsi=\"Calibri\"/>"
+  var rPr = "<w:rPr><w:rFonts w:ascii=\"Times New Roman\" w:hAnsi=\"Times New Roman\" w:cs=\"Times New Roman\"/>"
     + (opts.bold ? "<w:b/>" : "")
     + "<w:color w:val=\"" + (opts.color || "0F172A") + "\"/>"
-    + "<w:sz w:val=\"" + (opts.sz || 21) + "\"/></w:rPr>";
+    + "<w:sz w:val=\"" + (opts.sz || 22) + "\"/><w:szCs w:val=\"" + (opts.sz || 22) + "\"/><w:lang w:val=\"es-ES\"/></w:rPr>";
   var pPr = "<w:pPr><w:spacing w:before=\"" + (opts.before || 0) + "\" w:after=\"" + (opts.after || 110) + "\" w:line=\"276\" w:lineRule=\"auto\"/>"
     + (opts.borderBottom ? "<w:pBdr><w:bottom w:val=\"single\" w:sz=\"6\" w:space=\"2\" w:color=\"CBD5E1\"/></w:pBdr>" : "")
     + "</w:pPr>";
@@ -890,21 +890,24 @@ function wPara(text, opts) {
 
 function downloadCustomDocx() {
   var d = getConsentData();
+  var toolUrl = "https://somosbivec.com/herramientas/consentimiento-informado-tesis/";
   var bodyXml = wPara("BIVEC OPEN LAB · CONSENTIMIENTO INFORMADO (" + d.cty.name.toUpperCase() + ")", { bold: true, color: "0F766E", sz: 18, after: 40 })
     + wPara(d.headerTitle, { bold: true, color: "142B47", sz: 28, after: 160, borderBottom: true })
-    + wPara("Título del estudio: " + d.title, { bold: true, sz: 20, after: 60 })
-    + wPara("Institución: " + d.uni, { sz: 20, after: 60 })
-    + wPara("Investigador(a) responsable: " + d.researcher + " (" + d.email + ")", { sz: 20, after: 60 })
-    + wPara("Marco normativo: Declaración de Helsinki · " + d.cty.law + " (" + d.cty.name + ")", { sz: 19, color: "475569", after: 160 })
+    + wPara("Título del estudio: " + d.title, { bold: true, sz: 22, after: 60 })
+    + wPara("Institución: " + d.uni, { sz: 22, after: 60 })
+    + wPara("Investigador(a) responsable: " + d.researcher + " (" + d.email + ")", { sz: 22, after: 60 })
+    + wPara("Marco normativo: Declaración de Helsinki · " + d.cty.law + " (" + d.cty.name + ")", { sz: 20, color: "475569", after: 160 })
     + d.sections.map(function (s) {
       return wPara(s.h, { bold: true, color: "142B47", sz: 22, before: 140, after: 70, borderBottom: true })
-        + wPara(s.p, { sz: 20, after: 110 });
+        + wPara(s.p, { sz: 22, after: 110 });
     }).join("")
-    + wPara("Generado localmente (0 PII) en BIVEC Open Lab · https://somosbivec.com/herramientas/consentimiento-informado-tesis/", { color: "64748B", sz: 17, before: 180, after: 0 })
+    + "<w:p><w:pPr><w:spacing w:before=\"180\" w:after=\"0\" w:line=\"276\" w:lineRule=\"auto\"/></w:pPr>"
+    + "<w:r><w:rPr><w:rFonts w:ascii=\"Times New Roman\" w:hAnsi=\"Times New Roman\" w:cs=\"Times New Roman\"/><w:color w:val=\"64748B\"/><w:sz w:val=\"18\"/><w:szCs w:val=\"18\"/><w:lang w:val=\"es-ES\"/></w:rPr><w:t xml:space=\"preserve\">Generado localmente (0 PII) en BIVEC Open Lab · </w:t></w:r>"
+    + "<w:hyperlink r:id=\"rIdLink1\" w:history=\"1\"><w:r><w:rPr><w:rFonts w:ascii=\"Times New Roman\" w:hAnsi=\"Times New Roman\" w:cs=\"Times New Roman\"/><w:color w:val=\"1E3A5F\"/><w:u w:val=\"single\"/><w:sz w:val=\"18\"/><w:szCs w:val=\"18\"/><w:lang w:val=\"es-ES\"/></w:rPr><w:t xml:space=\"preserve\">" + xmlEsc(toolUrl) + "</w:t></w:r></w:hyperlink></w:p>"
     + "<w:sectPr><w:pgSz w:w=\"11906\" w:h=\"16838\"/><w:pgMar w:top=\"1134\" w:right=\"1134\" w:bottom=\"1134\" w:left=\"1134\"/></w:sectPr>";
 
   var documentXml = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
-    + "<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body>" + bodyXml + "</w:body></w:document>";
+    + "<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\"><w:body>" + bodyXml + "</w:body></w:document>";
   var contentTypes = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
     + "<Types xmlns=\"http://schemas.openxmlformats.org/package/2006/content-types\">"
     + "<Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/>"
@@ -916,7 +919,9 @@ function downloadCustomDocx() {
     + "<Relationship Id=\"rId1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument\" Target=\"word/document.xml\"/>"
     + "</Relationships>";
   var docRels = "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>"
-    + "<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\"/>";
+    + "<Relationships xmlns=\"http://schemas.openxmlformats.org/package/2006/relationships\">"
+    + "<Relationship Id=\"rIdLink1\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink\" Target=\"" + xmlEsc(toolUrl) + "\" TargetMode=\"External\"/>"
+    + "</Relationships>";
 
   var blob = buildZipBlob([
     { name: "[Content_Types].xml", content: contentTypes },

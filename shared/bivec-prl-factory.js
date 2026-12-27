@@ -448,8 +448,14 @@
           return;
         }
         sessionStorage.removeItem(PENDING_SPEC_KEY);
-        setTimeout(function () { buildAndDownloadZip(parsed.spec); }, 950);
-      } catch (e) {}
+        setTimeout(function () {
+          Promise.resolve(buildAndDownloadZip(parsed.spec)).catch(function (err) {
+            console.warn("[BIVEC PRL] Auto-resume ZIP failed:", err);
+          });
+        }, 950);
+      } catch (e) {
+        console.warn("[BIVEC PRL] Pending ZIP state parse error:", e);
+      }
     });
   }
 

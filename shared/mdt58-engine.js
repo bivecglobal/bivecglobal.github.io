@@ -144,7 +144,8 @@
       else run = 1;
     }
     var mean = arr.reduce(function (a, b) { return a + b; }, 0) / arr.length;
-    var variance = arr.reduce(function (a, b) { return a + Math.pow(b - mean, 2); }, 0) / arr.length;
+    var denom = arr.length > 1 ? (arr.length - 1) : 1;
+    var variance = arr.reduce(function (a, b) { return a + Math.pow(b - mean, 2); }, 0) / denom;
     var irv = Math.sqrt(variance);
     var flags = [];
     if (maxRun >= 18) flags.push("LongString (" + maxRun + " respuestas idénticas seguidas)");
@@ -252,7 +253,8 @@
     var vt = totals.reduce(function (a, x) { var d = x - mt; return a + d * d; }, 0) / (n - 1);
     if (vt <= 0) return null;
     var alpha = (k / (k - 1)) * (1 - (sumItemVar / vt));
-    return Number(Math.max(0, Math.min(1, alpha)).toFixed(3));
+    // Preserve true negative Cronbach's alpha (never clamp to 0) so inverted/corrupted responses are surfaced honestly
+    return Number(Math.min(1, alpha).toFixed(3));
   }
 
   function summarizeSociodem(scoredList, kMin) {
@@ -348,8 +350,21 @@
       var avg = Math.round((sum / n) * 100) / 100;
       var band = classify(avg, sd.altoMax, sd.medioMax);
       var isPedval = Boolean(sd.protocolAlert);
+      var unfavRespPct = Math.round((unfavRespondents / n) * 1000) / 10;
       var pedvalLevel = resolvePedvalLevel(isPedval, band.key, unfavCount + a);
       var pm = PEDVAL_LEVELS[pedvalLevel];
+      // Distinguish isolated case (< 10% and non-alto band) vs collective/systemic risk while honoring CC 99-22-IN/26
+      var pedvalScope = "none";
+      var pedvalLabel = pm.label;
+      if (isPedval && pedvalLevel === "critical") {
+        if (band.key === "alto" || unfavRespPct >= 10) {
+          pedvalScope = "collective";
+          pedvalLabel = "Riesgo colectivo (" + unfavRespondents + "/" + n + " · " + unfavRespPct + " %) · Activar Protocolo PEDVAL";
+        } else {
+          pedvalScope = "isolated";
+          pedvalLabel = "Caso(s) aislado(s) (" + unfavRespondents + "/" + n + " · " + unfavRespPct + " %) · Difundir canal confidencial PEDVAL (CC 99-22-IN/26)";
+        }
+      }
       return {
         id: sd.id, name: sd.name, avg: avg, max: sd.max, band: band,
         countAlto: a, countMedio: m, countBajo: b,
@@ -358,10 +373,11 @@
         pctBajo: Math.round((b / n) * 1000) / 10,
         unfavCount: unfavCount,
         unfavRespondents: unfavRespondents,
-        unfavRespPct: Math.round((unfavRespondents / n) * 1000) / 10,
+        unfavRespPct: unfavRespPct,
         isPedval: isPedval,
         pedvalLevel: pedvalLevel,
-        pedvalLabel: pm.label, pedvalColor: pm.color, pedvalBg: pm.bg,
+        pedvalScope: pedvalScope,
+        pedvalLabel: pedvalLabel, pedvalColor: pm.color, pedvalBg: pm.bg,
         protocolAlert: pedvalLevel === "critical",
         protocolPreventive: pedvalLevel === "preventive"
       };
@@ -474,14 +490,15 @@
       suppressedAreaKeys: suppressedAreaKeys,
       areaDimMatrix: areaDimMatrix,
       sociodemSummary: sociodemSummary,
-      reliability: alphaVal != null ? { cronbachAlpha: alphaVal, items: 58, n: n } : null
+      reliability: alphaVal != null ? { cronbachAlpha: alphaVal, negativeAlphaWarning: alphaVal < 0, items: 58, n: n } : null
     };
   }
 
-  function maskRawArea(areaName, suppressedAreaKeys) {
+  function maskRawArea(areaName, suppressedAreaKeys, minAreaN) {
     if (!suppressedAreaKeys) return normalizeAreaKey(areaName).label;
     var ak = normalizeAreaKey(areaName);
-    return suppressedAreaKeys[ak.key] ? "Otras áreas (protegido k<5)" : ak.label;
+    var kMin = Number(minAreaN) || 5;
+    return suppressedAreaKeys[ak.key] ? ("Otras áreas (protegido n<" + kMin + ")") : ak.label;
   }
 
   function decodeCompactRow(compactStr, scoresJsonRaw) {

@@ -131,9 +131,9 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v264" />
-  <script src="/shared/bivec-chrome.js?v=20261227v264" defer></script>
-<script src="/shared/bivec-docx-apa7.js?v=20261227v264" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v270" />
+  <script src="/shared/bivec-chrome.js?v=20261227v270" defer></script>
+<script src="/shared/bivec-docx-apa7.js?v=20261227v270" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--muted-2:#475569;--brand:#142B47;--brand-hover:#0F2138;--brand-soft:#EEF3F9;--ok:#0F766E;--ok-soft:#ECFDF5;--warn:#92400E;--warn-soft:#FFFBEB;--line:#E2E8F0;--line-strong:#CBD5E1;--font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -456,10 +456,12 @@
 </footer>
 <!-- BIVEC:FOOTER:END -->
 
+<script src="/shared/bivec-stats-core.js?v=20261227v270"></script>
 <script>
 /* Exact Statistical Distribution Primitives (Gamma, Beta, Normal, Student-t, Chi-Square) in Pure Browser JS */
 (function () {
   "use strict";
+  var CORE = window.BivecStatsCore || null;
   function logGamma(z) {
     var g = 7;
     var p = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
@@ -782,40 +784,52 @@
       }
       var R = mat.length, C = R ? Math.min.apply(null, mat.map(function (r) { return r.length; })) : 0;
       if (R < 2 || C < 2) { renderInvalid("Pega una tabla de contingencia (mínimo 2 filas × 2 columnas de frecuencias) o 2 columnas categóricas crudas desde Excel."); return; }
-      var rowSum = mat.map(function (r) { return r.slice(0, C).reduce(function (a, b) { return a + b; }, 0); });
-      var colSum = new Array(C).fill(0);
-      var N = 0;
-      for (var i = 0; i < R; i++) for (var j = 0; j < C; j++) { colSum[j] += mat[i][j]; N += mat[i][j]; }
-      if (N <= 0) { renderInvalid("La suma total de frecuencias observadas debe ser mayor a 0."); return; }
-      var chi2 = 0, lowExp = 0;
-      for (var i2 = 0; i2 < R; i2++) {
-        for (var j2 = 0; j2 < C; j2++) {
-          var exp = (rowSum[i2] * colSum[j2]) / N;
-          if (exp < 5) lowExp++;
-          if (exp > 0) chi2 += Math.pow(mat[i2][j2] - exp, 2) / exp;
+      var cs = CORE ? CORE.calcChiSquare(mat) : null;
+      if (cs && cs.error) { renderInvalid(cs.error); return; }
+      var N = cs ? cs.N : 0;
+      var chi2 = cs ? cs.chi2 : 0, lowExp = cs ? cs.lowExp : 0, df = cs ? cs.df : (R - 1) * (C - 1);
+      var p = cs ? cs.p : 1, cramerV = cs ? cs.cramerV : 0, lowPct = cs ? cs.lowPct : 0;
+      var pFisher = cs ? cs.pFisher : NaN;
+      if (!cs) {
+        var rowSum = mat.map(function (r) { return r.slice(0, C).reduce(function (a, b) { return a + b; }, 0); });
+        var colSum = new Array(C).fill(0);
+        for (var i = 0; i < R; i++) for (var j = 0; j < C; j++) { colSum[j] += mat[i][j]; N += mat[i][j]; }
+        if (N <= 0) { renderInvalid("La suma total de frecuencias observadas debe ser mayor a 0."); return; }
+        for (var i2 = 0; i2 < R; i2++) {
+          for (var j2 = 0; j2 < C; j2++) {
+            var exp = (rowSum[i2] * colSum[j2]) / N;
+            if (exp < 5) lowExp++;
+            if (exp > 0) chi2 += Math.pow(mat[i2][j2] - exp, 2) / exp;
+          }
         }
+        p = chi2Pval(chi2, df);
+        cramerV = Math.sqrt(chi2 / (N * Math.min(R - 1, C - 1)));
+        lowPct = (lowExp / (R * C)) * 100;
       }
-      var df = (R - 1) * (C - 1);
-      var p = chi2Pval(chi2, df);
-      var cramerV = Math.sqrt(chi2 / (N * Math.min(R - 1, C - 1)));
-      var lowPct = (lowExp / (R * C)) * 100;
-      var sig = p < 0.05;
+      var hasFisher = Number.isFinite(pFisher);
+      var pPrimary = (hasFisher && lowPct > 20) ? pFisher : p;
+      var sig = pPrimary < 0.05;
       var apa = "Prueba de independencia Chi-cuadrado de Pearson (APA 7)\n"
-        + "El análisis de contingencia (" + R + " × " + C + ", N = " + N + ") arrojó un valor de χ²(" + df + ", N = " + N + ") = " + fmt(chi2, 3) + ", p " + (p < 0.001 ? "< 0,001" : "= " + fmt(p, 3)) + ", con un tamaño del efecto V de Cramér = " + fmt(cramerV, 3) + ". "
+        + "El análisis de contingencia (" + R + " × " + C + ", N = " + N + ") arrojó un valor de χ²(" + df + ", N = " + N + ") = " + fmt(chi2, 3) + ", p " + (p < 0.001 ? "< 0,001" : "= " + fmt(p, 3))
+        + (hasFisher ? " (prueba exacta de Fisher bilateral p " + (pFisher < 0.001 ? "< 0,001" : "= " + fmt(pFisher, 3)) + ")" : "")
+        + ", con un tamaño del efecto V de Cramér = " + fmt(cramerV, 3) + ". "
         + (sig ? "Dado que p < 0,05, se rechaza la hipótesis nula (H₀) y se demuestra asociación estadísticamente significativa entre las variables categóricas." : "Dado que p ≥ 0,05, las variables resultaron estadísticamente independientes (no se rechaza H₀).")
-        + (lowPct > 20 ? " Advertencia de Cochran: el " + fmt(lowPct, 1) + " % de celdas presentó frecuencia esperada menor a 5 (considerar prueba exacta de Fisher o agrupar categorías)." : "");
+        + (lowPct > 20 ? " Advertencia de Cochran: el " + fmt(lowPct, 1) + " % de celdas presentó frecuencia esperada menor a 5" + (hasFisher ? " (se priorizó la prueba exacta de Fisher 2 × 2)." : " (considerar prueba exacta o agrupar categorías).") : "");
       var rows = [
         ["Chi-cuadrado de Pearson (χ²)", fmt(chi2, 3), String(df), fmtP(p)],
         ["V de Cramér (tamaño del efecto)", fmt(cramerV, 3), "--", "--"],
         ["Celdas con frecuencia esperada < 5", lowExp + " / " + (R * C) + " (" + fmt(lowPct, 1) + " %)", "--", lowPct <= 20 ? "Cumple Cochran" : "Revisar (< 20 %)"]
       ];
+      if (hasFisher) {
+        rows.splice(1, 0, ["Prueba exacta de Fisher (2 × 2)", "Exacta", "--", fmtP(pFisher)]);
+      }
       renderResult({
         k1: ["Chi-cuadrado (χ²)", fmt(chi2, 3)],
-        k2: ["Sig. asintótica (p)", fmtP(p)],
+        k2: [hasFisher && lowPct > 20 ? "Fisher exacta (p)" : "Sig. asintótica (p)", fmtP(pPrimary)],
         k3: ["V de Cramér", fmt(cramerV, 3)],
         sig: sig,
         verdictHtml: sig
-          ? "<strong>Se rechaza H₀ (p &lt; 0,05):</strong> Existe asociación estadísticamente significativa (χ² = " + fmt(chi2, 3) + ", gl = " + df + ", V de Cramér = " + fmt(cramerV, 3) + ")."
+          ? "<strong>Se rechaza H₀ (p &lt; 0,05):</strong> Existe asociación estadísticamente significativa (χ² = " + fmt(chi2, 3) + ", gl = " + df + (hasFisher ? ", Fisher p = " + fmtP(pFisher) : "") + ", V de Cramér = " + fmt(cramerV, 3) + ")."
           : "<strong>No se rechaza H₀ (p ≥ 0,05):</strong> No existe asociación estadísticamente significativa entre las categorías.",
         headers: ["Estadístico", "Valor", "gl", "Sig. (p) / Criterio"],
         rows: rows,
@@ -826,7 +840,7 @@
           tableTitle: "Prueba de independencia Chi-cuadrado de Pearson y V de Cramér (N = " + N + ")",
           headers: ["Estadístico", "Valor", "gl", "p / Criterio"],
           rows: rows,
-          note: "Tabla de contingencia " + R + " × " + C + " (N = " + N + "). Nivel de significancia α = 0,05.",
+          note: "Tabla de contingencia " + R + " × " + C + " (N = " + N + "). Nivel de significancia α = 0,05." + (hasFisher ? " Incluye prueba exacta de Fisher bilateral para 2 × 2." : ""),
           paragraphs: [apa.replace(/^Prueba[^\n]+\n/, "")],
           toolSlug: "contraste-hipotesis-apa7"
         }
@@ -838,39 +852,47 @@
         if (r[1] !== undefined && r[1] !== "") { var b = parseLocNum(r[1]); if (Number.isFinite(b)) g2.push(b); }
       });
       if (g1.length < 3 || g2.length < 3) { renderInvalid("Se requieren al menos 3 valores numéricos en cada columna (Grupo 1 y Grupo 2)."); return; }
+      var mw = CORE ? CORE.calcMannWhitney(g1, g2) : null;
+      if (mw && mw.error) { renderInvalid(mw.error); return; }
       var n1 = g1.length, n2 = g2.length, N = n1 + n2;
-      var pooled = g1.concat(g2);
-      var rm = rankMid(pooled);
-      var R1 = 0; for (var i = 0; i < n1; i++) R1 += rm.ranks[i];
-      var U1 = R1 - (n1 * (n1 + 1)) / 2;
-      var U2 = n1 * n2 - U1;
-      var U = Math.min(U1, U2);
-      var muU = (n1 * n2) / 2;
-      var sdU = Math.sqrt((n1 * n2 / 12) * ((N + 1) - rm.tieSum / (N * (N - 1))));
-      var Z = sdU > 0 ? (U - muU) / sdU : 0;
-      var pU = normSf2(Z);
-      var rRb = Math.abs(1 - (2 * U) / (n1 * n2));
-      // Welch t-test
-      var m1 = mean(g1), m2 = mean(g2), v1 = variance(g1), v2 = variance(g2);
-      var se = Math.sqrt(v1 / n1 + v2 / n2);
-      var tW = se > 1e-12 ? (m1 - m2) / se : (Math.abs(m1 - m2) > 1e-12 ? NaN : 0);
-      var dfW = se > 1e-12 ? Math.pow(v1 / n1 + v2 / n2, 2) / (Math.pow(v1 / n1, 2) / (n1 - 1) + Math.pow(v2 / n2, 2) / (n2 - 1)) : (N - 2);
-      var pT = se > 1e-12 ? tPval2(tW, dfW) : (Math.abs(m1 - m2) > 1e-12 ? 0 : 1);
-      var sp = Math.sqrt(((n1 - 1) * v1 + (n2 - 1) * v2) / (N - 2));
-      var dCohen = sp > 0 ? Math.abs(m1 - m2) / sp : 0;
+      var U, Z, pU, rRb, m1, m2, v1, v2, tW, dfW, pT, dCohen, exactTag = "";
+      if (mw) {
+        U = mw.U; Z = mw.Z; pU = mw.pU; rRb = mw.rRb;
+        m1 = mw.m1; m2 = mw.m2; v1 = mw.sd1 * mw.sd1; v2 = mw.sd2 * mw.sd2;
+        tW = mw.tW; dfW = mw.dfW; pT = mw.pT; dCohen = Math.abs(mw.dCohen);
+        exactTag = mw.exactUsed ? " exacta" : " asintótica (c.c.)";
+      } else {
+        var pooled = g1.concat(g2);
+        var rm = rankMid(pooled);
+        var R1 = 0; for (var i = 0; i < n1; i++) R1 += rm.ranks[i];
+        var U1 = R1 - (n1 * (n1 + 1)) / 2;
+        U = Math.min(U1, n1 * n2 - U1);
+        var muU = (n1 * n2) / 2;
+        var sdU = Math.sqrt((n1 * n2 / 12) * ((N + 1) - rm.tieSum / (N * (N - 1))));
+        Z = sdU > 0 ? (U - muU) / sdU : 0;
+        pU = normSf2(Z);
+        rRb = Math.abs(1 - (2 * U) / (n1 * n2));
+        m1 = mean(g1); m2 = mean(g2); v1 = variance(g1); v2 = variance(g2);
+        var se = Math.sqrt(v1 / n1 + v2 / n2);
+        tW = se > 1e-12 ? (m1 - m2) / se : (Math.abs(m1 - m2) > 1e-12 ? Infinity : 0);
+        dfW = se > 1e-12 ? Math.pow(v1 / n1 + v2 / n2, 2) / (Math.pow(v1 / n1, 2) / (n1 - 1) + Math.pow(v2 / n2, 2) / (n2 - 1)) : (N - 2);
+        pT = se > 1e-12 ? tPval2(tW, dfW) : (Math.abs(m1 - m2) > 1e-12 ? 0 : 1);
+        var sp = Math.sqrt(((n1 - 1) * v1 + (n2 - 1) * v2) / (N - 2));
+        dCohen = sp > 0 ? Math.abs(m1 - m2) / sp : 0;
+      }
       var nm1 = parsed.headers[0] || "Grupo 1", nm2 = parsed.headers[1] || "Grupo 2";
       var sig = pU < 0.05;
       var apa = "Comparación de dos grupos independientes (APA 7)\n"
-        + "Al comparar " + nm1 + " (n = " + n1 + ", Me = " + fmt(median(g1), 2) + ", M = " + fmt(m1, 2) + ", DE = " + fmt(Math.sqrt(v1), 2) + ") frente a " + nm2 + " (n = " + n2 + ", Me = " + fmt(median(g2), 2) + ", M = " + fmt(m2, 2) + ", DE = " + fmt(Math.sqrt(v2), 2) + "), la prueba U de Mann-Whitney registró U = " + fmt(U, 1) + ", Z = " + fmt(Z, 3) + ", p " + (pU < 0.001 ? "< 0,001" : "= " + fmt(pU, 3)) + " (correlación biserial por rangos r_rb = " + fmt(rRb, 3) + "). "
+        + "Al comparar " + nm1 + " (n = " + n1 + ", Me = " + fmt(median(g1), 2) + ", M = " + fmt(m1, 2) + ", DE = " + fmt(Math.sqrt(v1), 2) + ") frente a " + nm2 + " (n = " + n2 + ", Me = " + fmt(median(g2), 2) + ", M = " + fmt(m2, 2) + ", DE = " + fmt(Math.sqrt(v2), 2) + "), la prueba U de Mann-Whitney registró U = " + fmt(U, 1) + ", Z = " + fmt(Z, 3) + ", p" + exactTag + " " + (pU < 0.001 ? "< 0,001" : "= " + fmt(pU, 3)) + " (correlación biserial por rangos r_rb = " + fmt(rRb, 3) + "). "
         + "En paralelo, la prueba t de Welch obtuvo t(" + fmt(dfW, 1) + ") = " + fmt(tW, 3) + ", p " + (pT < 0.001 ? "< 0,001" : "= " + fmt(pT, 3)) + ", d de Cohen = " + fmt(dCohen, 3) + ". "
         + (sig ? "Dado que p < 0,05, se rechaza H₀ y se concluye que existen diferencias estadísticamente significativas entre ambos grupos." : "Dado que p ≥ 0,05, no existen diferencias estadísticamente significativas entre los grupos.");
       var rows = [
-        ["U de Mann-Whitney (no param.)", "U = " + fmt(U, 1) + " (Z = " + fmt(Z, 2) + ")", fmtP(pU), "r_rb = " + fmt(rRb, 3)],
+        ["U de Mann-Whitney (no param." + exactTag + ")", "U = " + fmt(U, 1) + " (Z = " + fmt(Z, 2) + ")", fmtP(pU), "r_rb = " + fmt(rRb, 3)],
         ["t de Student Welch (param.)", "t(" + fmt(dfW, 1) + ") = " + fmt(tW, 3), fmtP(pT), "d = " + fmt(dCohen, 3)]
       ];
       renderResult({
         k1: ["U de Mann-Whitney", fmt(U, 1)],
-        k2: ["Sig. bilateral (p)", fmtP(pU)],
+        k2: ["Sig. bilateral (p" + exactTag + ")", fmtP(pU)],
         k3: ["Efecto (r_rb / d)", fmt(rRb, 2) + " / " + fmt(dCohen, 2)],
         sig: sig,
         verdictHtml: sig
@@ -900,38 +922,47 @@
       });
       if (pre.length < 4) { renderInvalid("Se requieren al menos 4 pares numéricos completos (Pretest y Postest)."); return; }
       var n = pre.length;
-      var diffs = pre.map(function (v, i) { return post[i] - v; });
-      var nz = diffs.filter(function (d) { return Math.abs(d) > 1e-12; });
-      var nr = nz.length;
-      var absD = nz.map(Math.abs);
-      var rm = rankMid(absD);
-      var Wpos = 0, Wneg = 0;
-      for (var i = 0; i < nr; i++) { if (nz[i] > 0) Wpos += rm.ranks[i]; else Wneg += rm.ranks[i]; }
-      var W = Math.min(Wpos, Wneg);
-      var muW = (nr * (nr + 1)) / 4;
-      var varW = (nr * (nr + 1) * (2 * nr + 1) - 0.5 * rm.tieSum) / 24;
-      var Z = varW > 0 ? (W - muW) / Math.sqrt(varW) : 0;
-      var pW = normSf2(Z);
-      var rEff = nr > 0 ? Math.abs(Z) / Math.sqrt(nr) : 0;
-      // Paired t-test
-      var mD = mean(diffs), sdD = Math.sqrt(variance(diffs));
-      var tP = sdD > 1e-12 ? mD / (sdD / Math.sqrt(n)) : (Math.abs(mD) > 1e-12 ? NaN : 0);
-      var pT = sdD > 1e-12 ? tPval2(tP, n - 1) : (Math.abs(mD) > 1e-12 ? 0 : 1);
-      var dz = sdD > 0 ? Math.abs(mD) / sdD : 0;
+      var wx = CORE ? CORE.calcWilcoxon(pre, post) : null;
+      if (wx && wx.error) { renderInvalid(wx.error); return; }
+      var tpRes = CORE ? CORE.calcStudentT(pre, post, { mode: "paired" }) : null;
+      var W, Z, pW, rEff, mD, sdD, tP, pT, dz, wxTag = "";
+      if (wx && tpRes && !tpRes.error) {
+        W = wx.W; Z = wx.Z; pW = wx.p; rEff = wx.rRbAbs;
+        wxTag = wx.exactUsed ? " exacta" : " asintótica (c.c.)";
+        mD = tpRes.meanDiff; sdD = tpRes.sdDiff; tP = tpRes.t; pT = tpRes.p; dz = Math.abs(tpRes.dz);
+      } else {
+        var diffs = pre.map(function (v, i) { return post[i] - v; });
+        var nz = diffs.filter(function (d) { return Math.abs(d) > 1e-12; });
+        var nr = nz.length;
+        var absD = nz.map(Math.abs);
+        var rm = rankMid(absD);
+        var Wpos = 0, Wneg = 0;
+        for (var i = 0; i < nr; i++) { if (nz[i] > 0) Wpos += rm.ranks[i]; else Wneg += rm.ranks[i]; }
+        W = Math.min(Wpos, Wneg);
+        var muW = (nr * (nr + 1)) / 4;
+        var varW = (nr * (nr + 1) * (2 * nr + 1) - 0.5 * rm.tieSum) / 24;
+        Z = varW > 0 ? (W - muW) / Math.sqrt(varW) : 0;
+        pW = normSf2(Z);
+        rEff = nr > 0 ? Math.abs(Z) / Math.sqrt(nr) : 0;
+        mD = mean(diffs); sdD = Math.sqrt(variance(diffs));
+        tP = sdD > 1e-12 ? mD / (sdD / Math.sqrt(n)) : (Math.abs(mD) > 1e-12 ? Infinity : 0);
+        pT = sdD > 1e-12 ? tPval2(tP, n - 1) : (Math.abs(mD) > 1e-12 ? 0 : 1);
+        dz = sdD > 0 ? Math.abs(mD) / sdD : 0;
+      }
       var sig = pW < 0.05;
       var nm1 = parsed.headers[0] || "Pretest", nm2 = parsed.headers[1] || "Postest";
       var apa = "Comparación de muestras relacionadas Pre–Post (APA 7)\n"
-        + "Al comparar " + nm1 + " (Me = " + fmt(median(pre), 2) + ", M = " + fmt(mean(pre), 2) + ") con " + nm2 + " (Me = " + fmt(median(post), 2) + ", M = " + fmt(mean(post), 2) + "; n = " + n + " pares), la prueba de rangos con signo de Wilcoxon arrojó W = " + fmt(W, 1) + ", Z = " + fmt(Z, 3) + ", p " + (pW < 0.001 ? "< 0,001" : "= " + fmt(pW, 3)) + " (r = " + fmt(rEff, 3) + "). "
+        + "Al comparar " + nm1 + " (Me = " + fmt(median(pre), 2) + ", M = " + fmt(mean(pre), 2) + ") con " + nm2 + " (Me = " + fmt(median(post), 2) + ", M = " + fmt(mean(post), 2) + "; n = " + n + " pares), la prueba de rangos con signo de Wilcoxon arrojó W = " + fmt(W, 1) + ", Z = " + fmt(Z, 3) + ", p" + wxTag + " " + (pW < 0.001 ? "< 0,001" : "= " + fmt(pW, 3)) + " (r_rb = " + fmt(rEff, 3) + "). "
         + "La prueba t para muestras relacionadas registró t(" + (n - 1) + ") = " + fmt(tP, 3) + ", p " + (pT < 0.001 ? "< 0,001" : "= " + fmt(pT, 3)) + ", d_z = " + fmt(dz, 3) + ". "
         + (sig ? "Dado que p < 0,05, se rechaza H₀ y se evidencia un cambio estadísticamente significativo entre ambas mediciones." : "Dado que p ≥ 0,05, no se evidenció un cambio estadísticamente significativo.");
       var rows = [
-        ["Wilcoxon (no paramétrica)", "W = " + fmt(W, 1) + " (Z = " + fmt(Z, 2) + ")", fmtP(pW), "r = " + fmt(rEff, 3)],
+        ["Wilcoxon (no param." + wxTag + ")", "W = " + fmt(W, 1) + " (Z = " + fmt(Z, 2) + ")", fmtP(pW), "r_rb = " + fmt(rEff, 3)],
         ["t pareada (paramétrica)", "t(" + (n - 1) + ") = " + fmt(tP, 3), fmtP(pT), "d_z = " + fmt(dz, 3)]
       ];
       renderResult({
         k1: ["Wilcoxon (W / Z)", fmt(W, 1) + " (" + fmt(Z, 2) + ")"],
-        k2: ["Sig. bilateral (p)", fmtP(pW)],
-        k3: ["Tamaño del efecto (r)", fmt(rEff, 3)],
+        k2: ["Sig. bilateral (p" + wxTag + ")", fmtP(pW)],
+        k3: ["Tamaño del efecto (r_rb)", fmt(rEff, 3)],
         sig: sig,
         verdictHtml: sig
           ? "<strong>Se rechaza H₀ (p &lt; 0,05):</strong> Existe un cambio estadísticamente significativo entre " + escH(nm1) + " y " + escH(nm2) + "."
@@ -961,37 +992,66 @@
         if (arr.length >= 2) groups.push({ name: parsed.headers[c] || ("Grupo " + (c + 1)), vals: arr });
       }
       if (groups.length < 3) { renderInvalid("Se requieren al menos 3 columnas numéricas (3 o más grupos independientes) con mínimo 2 datos cada una."); return; }
-      var all = [], idxMap = [];
-      groups.forEach(function (g, gi) { g.vals.forEach(function (v) { all.push(v); idxMap.push(gi); }); });
-      var N = all.length, k = groups.length;
-      var rm = rankMid(all);
-      var rSums = new Array(k).fill(0);
-      for (var i = 0; i < N; i++) rSums[idxMap[i]] += rm.ranks[i];
-      var sumTerm = 0;
-      for (var g = 0; g < k; g++) sumTerm += (rSums[g] * rSums[g]) / groups[g].vals.length;
-      var Hraw = (12 / (N * (N + 1))) * sumTerm - 3 * (N + 1);
-      var tieCorr = 1 - rm.tieSum / (N * N * N - N);
-      var H = tieCorr > 0 ? Hraw / tieCorr : Hraw;
-      var df = k - 1;
-      var p = chi2Pval(H, df);
-      var eps2 = Math.max(0, (H - k + 1) / (N - k));
+      var kwRes = CORE ? CORE.calcKruskalWallis(groups.map(function (g) { return g.vals; }), groups.map(function (g) { return g.name; })) : null;
+      if (kwRes && kwRes.error) { renderInvalid(kwRes.error); return; }
+      var N, k = groups.length, H, df, p, eps2, rows, dunnPairs = [];
+      if (kwRes) {
+        N = kwRes.N; H = kwRes.H; df = kwRes.df; p = kwRes.p; eps2 = kwRes.eta2H;
+        dunnPairs = kwRes.dunnPairs || [];
+        rows = kwRes.groups.map(function (gs) {
+          return [gs.name, String(gs.n), fmt(gs.median, 2), fmt(gs.meanRank, 2)];
+        });
+      } else {
+        var all = [], idxMap = [];
+        groups.forEach(function (g, gi) { g.vals.forEach(function (v) { all.push(v); idxMap.push(gi); }); });
+        N = all.length;
+        var rm = rankMid(all);
+        var rSums = new Array(k).fill(0);
+        for (var i = 0; i < N; i++) rSums[idxMap[i]] += rm.ranks[i];
+        var sumTerm = 0;
+        for (var g = 0; g < k; g++) sumTerm += (rSums[g] * rSums[g]) / groups[g].vals.length;
+        var Hraw = (12 / (N * (N + 1))) * sumTerm - 3 * (N + 1);
+        var tieCorr = 1 - rm.tieSum / (N * N * N - N);
+        H = tieCorr > 0 ? Hraw / tieCorr : Hraw;
+        df = k - 1;
+        p = chi2Pval(H, df);
+        eps2 = Math.max(0, (H - k + 1) / (N - k));
+        rows = groups.map(function (g, gi) {
+          return [g.name, String(g.vals.length), fmt(median(g.vals), 2), fmt(rSums[gi] / g.vals.length, 2)];
+        });
+      }
       var sig = p < 0.05;
-      var grpSummary = groups.map(function (g, gi) { return g.name + " (n = " + g.vals.length + ", Me = " + fmt(median(g.vals), 2) + ")"; }).join("; ");
+      var sigDunn = dunnPairs.filter(function (pr) { return pr.pHolm < 0.05; });
+      var dunnTxt = sig && dunnPairs.length
+        ? (sigDunn.length
+          ? " Las comparaciones post-hoc de Dunn con ajuste de Holm identificaron diferencias significativas entre: " + sigDunn.map(function (pr) { return pr.a + " vs. " + pr.b + " (Z = " + fmt(pr.z, 2) + ", p_Holm = " + fmtP(pr.pHolm) + ")"; }).join("; ") + "."
+          : " Ninguna comparación por pares alcanzó significancia tras el ajuste post-hoc de Dunn-Holm.")
+        : "";
+      var grpSummary = groups.map(function (g) { return g.name + " (n = " + g.vals.length + ", Me = " + fmt(median(g.vals), 2) + ")"; }).join("; ");
       var apa = "Prueba H de Kruskal-Wallis para múltiples grupos (APA 7)\n"
         + "Al comparar " + k + " grupos independientes (N = " + N + ": " + grpSummary + "), la prueba de Kruskal-Wallis registró H(" + df + ") = " + fmt(H, 3) + ", p " + (p < 0.001 ? "< 0,001" : "= " + fmt(p, 3)) + ", con un tamaño del efecto eta cuadrado de Kruskal-Wallis η²_H = " + fmt(eps2, 3) + ". "
-        + (sig ? "Dado que p < 0,05, se rechaza H₀ y se concluye que al menos uno de los grupos difiere significativamente." : "Dado que p ≥ 0,05, no existen diferencias estadísticamente significativas entre los grupos.");
-      var rows = groups.map(function (g, gi) {
-        return [g.name, String(g.vals.length), fmt(median(g.vals), 2), fmt(rSums[gi] / g.vals.length, 2)];
-      });
+        + (sig ? "Dado que p < 0,05, se rechaza H₀ y se concluye que al menos uno de los grupos difiere significativamente." + dunnTxt : "Dado que p ≥ 0,05, no existen diferencias estadísticamente significativas entre los grupos.");
+      var dunnExtra = dunnPairs.length ? [{
+        tableNumber: "Tabla 2",
+        tableTitle: "Comparaciones post-hoc de Dunn con corrección de Holm y Bonferroni",
+        headers: ["Comparación", "Z", "p sin ajuste", "p Holm", "p Bonferroni"],
+        rows: dunnPairs.map(function (pr) { return [pr.a + " vs. " + pr.b, fmt(pr.z, 3), fmtP(pr.pRaw), fmtP(pr.pHolm), fmtP(pr.pBonf)]; }),
+        note: "Ajuste por comparaciones múltiples mediante método secuencial de Holm-Bonferroni (α = 0,05)."
+      }] : [];
+      if (sig && dunnPairs.length) {
+        rows = rows.concat(dunnPairs.map(function (pr) {
+          return ["Post-hoc Dunn: " + pr.a + " vs. " + pr.b, "Z = " + fmt(pr.z, 2), "p_Holm = " + fmtP(pr.pHolm), pr.pHolm < 0.05 ? "Significativo *" : "n.s."];
+        }));
+      }
       renderResult({
         k1: ["H de Kruskal-Wallis", fmt(H, 3)],
         k2: ["Sig. asintótica (p)", fmtP(p)],
         k3: ["Efecto (η²_H)", fmt(eps2, 3)],
         sig: sig,
         verdictHtml: sig
-          ? "<strong>Se rechaza H₀ (p &lt; 0,05):</strong> Existen diferencias significativas entre los " + k + " grupos (H = " + fmt(H, 3) + ", gl = " + df + ", η²_H = " + fmt(eps2, 3) + ")."
+          ? "<strong>Se rechaza H₀ (p &lt; 0,05):</strong> Existen diferencias significativas entre los " + k + " grupos (H = " + fmt(H, 3) + ", gl = " + df + ", η²_H = " + fmt(eps2, 3) + ")." + (sigDunn.length ? " Post-hoc Dunn-Holm significativo en " + sigDunn.length + " par(es)." : "")
           : "<strong>No se rechaza H₀ (p ≥ 0,05):</strong> No se encontraron diferencias significativas entre los grupos.",
-        headers: ["Grupo", "n", "Mediana (Me)", "Rango promedio"],
+        headers: ["Grupo / Comparación", "n / Z", "Mediana / p_Holm", "Rango prom. / Estado"],
         rows: rows,
         apaText: apa,
         docx: {
@@ -999,7 +1059,8 @@
           tableNumber: "Tabla 1",
           tableTitle: "Comparación de " + k + " grupos independientes mediante H de Kruskal-Wallis (N = " + N + ")",
           headers: ["Grupo", "n", "Mediana (Me)", "Rango promedio"],
-          rows: rows,
+          rows: kwRes ? kwRes.groups.map(function (gs) { return [gs.name, String(gs.n), fmt(gs.median, 2), fmt(gs.meanRank, 2)]; }) : rows,
+          extraTables: dunnExtra,
           note: "H(" + df + ") = " + fmt(H, 3) + ", p " + (p < 0.001 ? "< 0,001" : "= " + fmt(p, 3)) + ", η²_H = " + fmt(eps2, 3) + ". Nivel de significancia α = 0,05.",
           paragraphs: [apa.replace(/^Prueba[^\n]+\n/, "")],
           toolSlug: "contraste-hipotesis-apa7"

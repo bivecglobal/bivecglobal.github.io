@@ -1,4 +1,4 @@
-/* BIVEC Studio v22 — Calma Visual Split-Screen Workspace (5 Languages · Zero Leaks · Plain Verdicts · Mobile-First) */
+/* BIVEC Studio v27.0 — Calma Visual Split-Screen Workspace (5 Languages · Zero Leaks · Plain Verdicts · Mobile-First) */
 (function (global) {
   "use strict";
 
@@ -858,7 +858,7 @@
           <div class="bvc-st-bar-left">
             <label class="st-btn st-btn-primary" style="margin:0;">
               📂 ${esc(t.uploadBtn)}
-              <input type="file" id="stFileInput" accept="${acceptAttr}" hidden />
+              <input type="file" id="stFileInput" accept="${acceptAttr}" aria-label="${esc(t.uploadBtn)}" hidden />
             </label>
             <button type="button" class="st-btn" id="stPasteBtn">📋 ${esc(t.pasteBtn)}</button>
           </div>
@@ -886,7 +886,7 @@
         <div class="st-modal-bg" id="stPasteModal" role="dialog" aria-modal="true">
           <div class="st-modal">
             <h3 style="margin:0 0 .35rem;font-size:1rem;color:#142B47;">${esc(t.pasteTitle)}</h3>
-            <textarea id="stPasteArea" placeholder="${esc(t.pastePlaceholder || "group\tscore\nControl\t14.2\nTreatment\t9.8")}"></textarea>
+            <textarea id="stPasteArea" aria-label="${esc(t.pasteTitle)}" placeholder="${esc(t.pastePlaceholder || "group\tscore\nControl\t14.2\nTreatment\t9.8")}"></textarea>
             <div style="display:flex;justify-content:flex-end;gap:.5rem;">
               <button type="button" class="st-btn" id="stPasteCancel">${esc(t.cancel)}</button>
               <button type="button" class="st-btn st-btn-primary" id="stPasteApply">${esc(t.pasteApply)}</button>
@@ -992,8 +992,17 @@
 
       // 2. High-value Alerts ONLY
       const bEl = this.root.querySelector("#stBanners");
+      const tr5 = (es, en, pt, fr, de) => ({ es, en, pt, fr, de }[this.lang] || en);
       let banners = "";
       const meta = (this.state.dataset && this.state.dataset.meta) || {};
+      const pricingNotice = tr5(
+        "Gratis sin límites: análisis 100 % local, copiar tabla APA 7, PNG 150 DPI, SVG y .sav · Pago opcional ($29/$149): Kit .zip con Word .docx, TIFF/PNG 600 DPI y scripts R/Python.",
+        "Always free: 100% local analysis, copy APA 7 table, 150 DPI PNG, SVG & .sav · Optional paid ($29/$149): .zip Kit with editable Word .docx, 600 DPI TIFF/PNG & R/Python scripts.",
+        "Sempre grátis: análise 100% local, copiar tabela APA 7, PNG 150 DPI, SVG e .sav · Opcional pago ($29/$149): Kit .zip com Word .docx, TIFF/PNG 600 DPI e scripts R/Python.",
+        "Toujours gratuit : analyse 100 % locale, tableau APA 7 copiable, PNG 150 DPI, SVG et .sav · Payant optionnel (29 $/149 $) : Kit .zip Word .docx, TIFF/PNG 600 DPI et scripts R/Python.",
+        "Immer kostenlos: 100 % lokale Analyse, APA-7-Tabelle kopieren, 150-DPI-PNG, SVG & .sav · Optional (29 $/149 $): .zip-Kit mit Word .docx, 600-DPI-TIFF/PNG & R/Python-Skripten."
+      );
+      banners += `<div class="bvc-st-banner info" style="background:#F8FAFC;border-color:#CBD5E1;color:#334155;font-size:.76rem;"><div>ℹ️ ${esc(pricingNotice)}</div></div>`;
       if (meta.source === "sav") {
         const imp = meta.missingImpact
           ? ` · <strong>${esc(meta.missingImpact.label)}</strong>: ${formatCellNum(meta.missingImpact.cleanMean, 2, sep)} (${esc(t.savClean || "clean")}) vs ${formatCellNum(meta.missingImpact.uncleanedMean, 2, sep)} (${esc(t.savUncleaned || "uncleaned")})`
@@ -1003,13 +1012,23 @@
       if (meta.bivecProfile) {
         banners += `<div class="bvc-st-banner ok"><div>🔗 <strong>${esc(t.bivecBridge)}</strong> (${esc(meta.bivecProfile.toUpperCase())})</div></div>`;
       }
+      if (meta.truncatedRows || meta.truncatedCols) {
+        const parts = [];
+        if (meta.truncatedRows) parts.push(`${meta.truncatedRows} ${tr5("filas omitidas (límite 100.000)", "rows omitted (100,000 cap)", "linhas omitidas (limite 100.000)", "lignes omises (limite 100 000)", "Zeilen ausgelassen (Limit 100.000)")}`);
+        if (meta.truncatedCols) parts.push(`${meta.truncatedCols} ${tr5("columnas omitidas (límite 300)", "columns omitted (300 cap)", "colunas omitidas (limite 300)", "colonnes omises (limite 300)", "Spalten ausgelassen (Limit 300)")}`);
+        banners += `<div class="bvc-st-banner warn"><div>⚠️ <strong>${esc(tr5("Archivo recortado por tamaño:", "Large file truncated:", "Arquivo truncado por tamanho:", "Fichier tronqué (taille max) :", "Datei wegen Größe gekürzt:"))}</strong> ${esc(parts.join(" · "))}</div></div>`;
+      }
+      if (meta.multiSheetWarning) {
+        banners += `<div class="bvc-st-banner info"><div>📑 ${esc(tr5(`Excel con ${meta.sheetNames.length} hojas — leyendo «${meta.activeSheet}». Cambia de hoja arriba si tus datos están en otra pestaña.`, `Excel workbook with ${meta.sheetNames.length} sheets — reading "${meta.activeSheet}". Switch sheet above if needed.`, `Excel com ${meta.sheetNames.length} abas — lendo «${meta.activeSheet}». Troque de aba acima se necessário.`, `Classeur Excel à ${meta.sheetNames.length} feuilles — lecture de « ${meta.activeSheet} ». Changez d'onglet ci-dessus si besoin.`, `Excel-Datei mit ${meta.sheetNames.length} Blättern — aktiv: „${meta.activeSheet}“. Blatt oben bei Bedarf wechseln.`))}</div></div>`;
+      }
       if (!this.state.activeDatasetId && ((this.state.dataset && this.state.dataset.rows && this.state.dataset.rows.length) || this.state.corpusText) && t.guard && t.guard.userFileActive) {
         const fName = meta.fileName || "archivo";
         const fRows = (this.state.dataset && this.state.dataset.nRows) || (this.lastResult && this.lastResult.docsCount) || 0;
         let sheetHtml = "";
         if (this.activeXlsxBuffer && Array.isArray(meta.sheetNames) && meta.sheetNames.length > 1) {
-          sheetHtml = `<label style="display:inline-flex;align-items:center;gap:.3rem;font-weight:600;margin:0;">${esc(t.sheetLabel || "Sheet:")}
-            <select id="stSheetSel">${meta.sheetNames.map((sn, idx) => `<option value="${idx}"${meta.activeSheet === sn ? " selected" : ""}>${esc(sn)}</option>`).join("")}</select>
+          const sLbl = t.sheetLabel || tr5("Hoja:", "Sheet:", "Planilha:", "Feuille :", "Blatt:");
+          sheetHtml = `<label for="stSheetSel" style="display:inline-flex;align-items:center;gap:.3rem;font-weight:600;margin:0;">${esc(sLbl)}
+            <select id="stSheetSel" aria-label="${esc(sLbl)}">${meta.sheetNames.map((sn, idx) => `<option value="${idx}"${(meta.activeSheet === sn || meta.sheetIndex === idx) ? " selected" : ""}>${esc(sn)}</option>`).join("")}</select>
           </label>`;
         }
         banners += `<div class="st-userfile-bar"><span>📂 <strong>${esc(tpl(t.guard.userFileActive, { name: fName, n: fRows }))}</strong></span><span class="st-userfile-acts">${sheetHtml}<button type="button" id="stResetDemoBtn">${esc(t.guard.backToDemo || "Reset")}</button></span></div>`;
@@ -1025,32 +1044,41 @@
         const numN = (meta.realNumericCols && meta.realNumericCols.length) || 0;
         const hasGrp = (dsG.columns || []).some(c => dsG.schema[c] && (dsG.schema[c].type === "categorical" || dsG.schema[c].type === "binary") && dsG.schema[c].nUnique >= 2 && dsG.schema[c].nUnique <= 12);
         const rts = (global.BivecStudioI18n && global.BivecStudioI18n.ROUTES) || {};
-        const cleanerUrl = this.lang === "en" ? "/en/survey-data-cleaner/" : (this.lang === "pt" ? "/pt/limpeza-dados-questionario/" : "/herramientas/limpiar-encuestas-excel/");
-        const mlUrl = { es: "/herramientas/machine-learning-redes-neuronales/", pt: "/pt/ferramentas/machine-learning-redes-neurais/", en: "/en/tools/machine-learning-neural-network-builder/", fr: "/fr/outils/machine-learning-reseaux-neurones/", de: "/de/tools/machine-learning-neuronale-netze/" }[this.lang] || "/herramientas/machine-learning-redes-neuronales/";
+        const cleanerUrl = this.lang === "es" ? "/herramientas/limpiar-encuestas-excel/" : (this.lang === "pt" ? "/pt/limpeza-dados-questionario/" : "/en/survey-data-cleaner/");
+        const mlUrl = { es: "/herramientas/machine-learning-redes-neuronales/", pt: "/pt/ferramentas/machine-learning-redes-neurais/", en: "/en/tools/machine-learning-neural-network-builder/", fr: "/fr/outils/machine-learning-reseaux-neurones/", de: "/de/tools/machine-learning-neuronale-netze/" }[this.lang] || "/en/tools/machine-learning-neural-network-builder/";
         const guideBtns = [];
         if (likertN >= 3) {
-          const lb = this.lang === "en" ? "🧹 1. Clean Likert & bots" : (this.lang === "pt" ? "🧹 1. Limpar Likert e bots" : "🧹 1. Limpiar Likert y bots");
+          const lb = tr5("🧹 1. Limpiar Likert y bots", "🧹 1. Clean Likert & bots", "🧹 1. Limpar Likert e bots", "🧹 1. Nettoyer Likert & bots (EN)", "🧹 1. Likert & Bots bereinigen (EN)");
           guideBtns.push(`<a class="st-guard-link primary" href="${cleanerUrl}">${lb}</a>`);
         }
         if (hasGrp && (numN >= 1 || likertN >= 2) && this.moduleId !== "table1" && rts.table1 && rts.table1[this.lang]) {
-          const lb = this.lang === "en" ? "📋 Table 1 Word" : (this.lang === "pt" ? "📋 Tabela 1 Word" : "📋 Tabla 1 en Word");
+          const lb = tr5("📋 Tabla 1 en Word", "📋 Table 1 Word", "📋 Tabela 1 Word", "📋 Tableau 1 Word", "📋 Tabelle 1 Word");
           guideBtns.push(`<a class="st-guard-link" href="${esc(rts.table1[this.lang])}">${lb}</a>`);
         }
         if (openN >= 1 && this.moduleId !== "iramuteq" && rts.iramuteq && rts.iramuteq[this.lang]) {
-          const lb = this.lang === "en" ? `🕸️ Open text (${openN}) in IRaMuTeQ` : (this.lang === "pt" ? `🕸️ Texto aberto (${openN}) no IRaMuTeQ` : `🕸️ Preguntas abiertas (${openN}) en IRaMuTeQ`);
+          const lb = tr5(`🕸️ Preguntas abiertas (${openN}) · Texto`, `🕸️ Open text (${openN}) · Lexical`, `🕸️ Texto aberto (${openN}) · Léxico`, `🕸️ Verbatims (${openN}) · Lexical`, `🕸️ Freitext (${openN}) · Lexikalisch`);
           guideBtns.push(`<a class="st-guard-link" href="${esc(rts.iramuteq[this.lang])}">${lb}</a>`);
         }
         if (numN >= 2 && dsG.nRows >= 20) {
-          const lb = this.lang === "en" ? "🧠 Predict with AutoML / NN" : (this.lang === "pt" ? "🧠 Prever com AutoML / Rede Neural" : "🧠 Predecir con AutoML / Red Neuronal");
+          const lb = tr5("🧠 Predecir con AutoML / Red Neuronal", "🧠 Predict with AutoML / NN", "🧠 Prever com AutoML / Rede Neural", "🧠 Prédire avec AutoML / Réseau", "🧠 Vorhersage mit AutoML / NN");
           guideBtns.push(`<a class="st-guard-link" href="${mlUrl}">${lb}</a>`);
         }
         if (guideBtns.length) {
-          const gTitle = this.lang === "en"
-            ? `Smart Route (${dsG.nRows} rows · ${numN} numeric · ${likertN} Likert · ${openN} open-text):`
-            : (this.lang === "pt"
-              ? `Rota sugerida (${dsG.nRows} linhas · ${numN} numéricas · ${likertN} Likert · ${openN} texto aberto):`
-              : `Ruta sugerida para tu archivo (${dsG.nRows} filas · ${numN} numéricas · ${likertN} Likert · ${openN} texto abierto):`);
-          banners += `<div class="bvc-st-banner ok" id="stSmartGuide" style="flex-direction:column;align-items:flex-start;gap:.45rem;background:#F8FAFC;border-color:#CBD5E1;color:#0F172A;"><div style="display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px;"><span>🧭 <strong>${esc(gTitle)}</strong></span><button type="button" id="stDismissGuideBtn" style="border:none;background:transparent;color:#64748B;cursor:pointer;font-weight:700;font-size:.9rem;padding:2px 6px;" aria-label="Cerrar">✕</button></div><div style="display:flex;flex-wrap:wrap;gap:.4rem;">${guideBtns.join("")}</div></div>`;
+          const gTitle = tr5(
+            `Ruta sugerida para tu archivo (${dsG.nRows} filas · ${numN} numéricas · ${likertN} Likert · ${openN} texto abierto):`,
+            `Smart Route (${dsG.nRows} rows · ${numN} numeric · ${likertN} Likert · ${openN} open-text):`,
+            `Rota sugerida (${dsG.nRows} linhas · ${numN} numéricas · ${likertN} Likert · ${openN} texto aberto):`,
+            `Parcours suggéré (${dsG.nRows} lignes · ${numN} numériques · ${likertN} Likert · ${openN} texte ouvert) :`,
+            `Empfohlener Ablauf (${dsG.nRows} Zeilen · ${numN} numerisch · ${likertN} Likert · ${openN} Freitext):`
+          );
+          banners += `<div class="bvc-st-banner ok" id="stSmartGuide" style="flex-direction:column;align-items:flex-start;gap:.45rem;background:#F8FAFC;border-color:#CBD5E1;color:#0F172A;"><div style="display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px;"><span>🧭 <strong>${esc(gTitle)}</strong></span><button type="button" id="stDismissGuideBtn" style="border:none;background:transparent;color:#64748B;cursor:pointer;font-weight:700;font-size:.9rem;padding:2px 6px;" aria-label="${esc(tr5("Cerrar", "Close", "Fechar", "Fermer", "Schließen"))}">✕</button></div><div style="display:flex;flex-wrap:wrap;gap:.4rem;">${guideBtns.join("")}</div></div>`;
+        }
+      }
+      if (this.moduleId === "roc" && this.lastResult && Array.isArray(this.lastResult.curves)) {
+        const invCurves = this.lastResult.curves.filter(c => c.invertedWarning);
+        if (invCurves.length) {
+          const names = invCurves.map(c => `${c.marker} (AUC=${formatCellNum(c.auc, 3, sep)})`).join(", ");
+          banners += `<div class="bvc-st-banner warn"><div>⚠️ <strong>${esc(tr5("Predictor con AUC < 0,50 (dirección inversa):", "Predictor with AUC < 0.50 (inverse direction):", "Preditor com AUC < 0,50 (direção inversa):", "Prédicteur avec AUC < 0,50 (sens inversé) :", "Prädiktor mit AUC < 0,50 (inverse Richtung):"))}</strong> ${esc(names)} — ${esc(tr5("No se invirtió en silencio; revisa si valores más bajos indican mayor riesgo.", "Not silently flipped; check whether lower values indicate higher risk.", "Não foi invertido silenciosamente; verifique se valores menores indicam maior risco.", "Non inversé silencieusement ; vérifiez si des valeurs basses indiquent un risque élevé.", "Nicht still invertiert; prüfen Sie, ob niedrigere Werte ein höheres Risiko bedeuten."))}</div></div>`;
         }
       }
       if (this.moduleId === "iramuteq" && this.lastResult && this.lastResult.totalSegments > 0 && this.lastResult.retentionWarning) {
@@ -1123,7 +1151,7 @@
           : `<span style="font-size:.69rem;color:#64748B;flex-shrink:0;">${info.nUnique || ""}</span>`;
         return `<label class="st-col-chip${chk ? " checked" : ""}" title="${esc(info.label)}">
           <span class="st-col-chip-main">
-            <input type="checkbox" class="${cls}" value="${esc(c)}"${chk ? " checked" : ""} />
+            <input type="checkbox" class="${cls}" value="${esc(c)}" aria-label="${esc(info.label)}"${chk ? " checked" : ""} />
             <span class="st-type-dot st-type-${esc(info.type)}"></span>
             <span class="st-col-chip-txt">${esc(info.label)}</span>
           </span>
@@ -1184,7 +1212,7 @@
         const t1Ordered = t1Vars.filter(c => !ds.schema[c].isLikertText).concat(t1Vars.filter(c => ds.schema[c].isLikertText));
         basicHtml += makeSelect("ctlGroup", t.colGroup, catCols, o.groupCol, true);
         basicHtml += makeChipList("ctlVarChk", t.colVars, t1Ordered, o.vars, "vars");
-        advHtml += `<label class="st-check"><input type="checkbox" id="ctlConsort"${o.consortMode ? " checked" : ""}/><span>${esc(t.consortToggle)}</span></label>`;
+        advHtml += `<label class="st-check" for="ctlConsort"><input type="checkbox" id="ctlConsort" aria-label="${esc(t.consortToggle)}"${o.consortMode ? " checked" : ""}/><span>${esc(t.consortToggle)}</span></label>`;
       } else if (this.moduleId === "bioplot") {
         basicHtml += makeSelect("ctlGroup", t.colGroup, catCols, o.groupCol, false);
         basicHtml += makeSelect("ctlValue", t.colValue, numCols, o.valueCol, false);
@@ -1195,8 +1223,8 @@
           <option value="superplot"${o.plotStyle==="superplot"?" selected":""}>${esc(ps.superplot || "SuperPlot")}</option>
         </select></div>`;
         advHtml += makeSelect("ctlRep", t.colReplicate, catCols.filter(c => c !== o.groupCol), o.replicateCol, true);
-        advHtml += `<label class="st-check"><input type="checkbox" id="ctlBrackets"${o.showBrackets ? " checked" : ""}/><span>${esc(t.bracketsToggle)}</span></label>`;
-        advHtml += `<label class="st-check"><input type="checkbox" id="ctlPoints"${o.showPoints ? " checked" : ""}/><span>${esc(t.pointsToggle)}</span></label>`;
+        advHtml += `<label class="st-check" for="ctlBrackets"><input type="checkbox" id="ctlBrackets" aria-label="${esc(t.bracketsToggle)}"${o.showBrackets ? " checked" : ""}/><span>${esc(t.bracketsToggle)}</span></label>`;
+        advHtml += `<label class="st-check" for="ctlPoints"><input type="checkbox" id="ctlPoints" aria-label="${esc(t.pointsToggle)}"${o.showPoints ? " checked" : ""}/><span>${esc(t.pointsToggle)}</span></label>`;
         advHtml += `<div class="st-field"><label for="ctlTestMode">${esc(t.testModeLabel)}</label><select id="ctlTestMode">
           <option value="auto"${o.testMode==="auto"?" selected":""}>${esc(tm.auto || "Automatic")}</option>
           <option value="param"${o.testMode==="param"?" selected":""}>${esc(tm.param || "Parametric")}</option>
@@ -1215,13 +1243,13 @@
       } else if (this.moduleId === "roc") {
         basicHtml += makeSelect("ctlOutcome", t.colOutcome, binCols.length ? binCols : catCols, o.outcomeCol, false);
         basicHtml += makeChipList("ctlMarkerChk", t.colMarkers, numCols.filter(c => c !== o.outcomeCol), o.markers, "markers");
-        advHtml += `<label class="st-check"><input type="checkbox" id="ctlPaired"${o.paired ? " checked" : ""}/><span>${esc(t.pairedToggle)}</span></label>`;
+        advHtml += `<label class="st-check" for="ctlPaired"><input type="checkbox" id="ctlPaired" aria-label="${esc(t.pairedToggle)}"${o.paired ? " checked" : ""}/><span>${esc(t.pairedToggle)}</span></label>`;
       } else if (this.moduleId === "km") {
         basicHtml += makeSelect("ctlTime", t.colTime, numCols, o.timeCol, false);
         basicHtml += makeSelect("ctlEvent", t.colEvent, binCols.length ? binCols : catCols, o.eventCol, false);
         basicHtml += makeSelect("ctlGroup", t.colGroup, catCols, o.groupCol, true);
-        advHtml += `<label class="st-check"><input type="checkbox" id="ctlCI"${o.showCI ? " checked" : ""}/><span>${esc(t.ciToggle)}</span></label>`;
-        advHtml += `<label class="st-check"><input type="checkbox" id="ctlCens"${o.showCensors ? " checked" : ""}/><span>${esc(t.censorToggle)}</span></label>`;
+        advHtml += `<label class="st-check" for="ctlCI"><input type="checkbox" id="ctlCI" aria-label="${esc(t.ciToggle)}"${o.showCI ? " checked" : ""}/><span>${esc(t.ciToggle)}</span></label>`;
+        advHtml += `<label class="st-check" for="ctlCens"><input type="checkbox" id="ctlCens" aria-label="${esc(t.censorToggle)}"${o.showCensors ? " checked" : ""}/><span>${esc(t.censorToggle)}</span></label>`;
         advHtml += `<div class="st-field"><label for="ctlConfType">${esc(t.confTypeLabel)}</label><select id="ctlConfType">
           <option value="log-log"${o.confType==="log-log"?" selected":""}>${esc(cf["log-log"] || "log-log (NEJM)")}</option>
           <option value="log"${o.confType==="log"?" selected":""}>${esc(cf.log || "log (R)")}</option>
@@ -1229,7 +1257,7 @@
       } else if (this.moduleId === "bland_altman") {
         basicHtml += makeSelect("ctlMethA", t.colMethodA, numCols, o.methodA, false);
         basicHtml += makeSelect("ctlMethB", t.colMethodB, numCols, o.methodB, false);
-        advHtml += `<label class="st-check"><input type="checkbox" id="ctlPropBias"${o.showPropBias ? " checked" : ""}/><span>${esc(t.propBiasToggle)}</span></label>`;
+        advHtml += `<label class="st-check" for="ctlPropBias"><input type="checkbox" id="ctlPropBias" aria-label="${esc(t.propBiasToggle)}"${o.showPropBias ? " checked" : ""}/><span>${esc(t.propBiasToggle)}</span></label>`;
         advHtml += `<div class="st-field"><label for="ctlBaMode">${esc(t.baModeLabel)}</label><select id="ctlBaMode">
           <option value="difference"${o.baMode==="difference"?" selected":""}>${esc(baM.difference || "Difference (A − B)")}</option>
           <option value="percent"${o.baMode==="percent"?" selected":""}>${esc(baM.percent || "Percent (%)")}</option>

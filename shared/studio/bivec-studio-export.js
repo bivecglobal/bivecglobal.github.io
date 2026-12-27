@@ -1,4 +1,4 @@
-/* BIVEC Studio v21 — 600 DPI PNG (pHYs), Multi-Strip Lossless 600 DPI TIFF, Editable Word (.docx) & Anti-Reviewer #2 .zip Exporter */
+/* BIVEC Studio v27.0 — 600 DPI PNG (pHYs, up to 4400 px), Multi-Strip Lossless 600 DPI TIFF, Editable Word (.docx) & Anti-Reviewer #2 .zip Exporter */
 (function (global) {
   "use strict";
 
@@ -202,8 +202,8 @@
     }
     const tiffBytes = encodeMultiStripTiff(outW, outH, stripsRgb, stripH, tiffDpi);
 
-    // 2) PNG with truthful pHYs DPI matching actual physical mm width
-    const pngW = Math.min(outW, 2800);
+    // 2) PNG with truthful 600 DPI pHYs matching actual physical mm width (up to 4400 px = true 600 DPI at 183 mm)
+    const pngW = Math.min(outW, 4400);
     const pngH = Math.round(pngW * (outH / outW));
     const pngDpi = Math.round((pngW * 25.4) / widthMm);
     const pCanvas = document.createElement("canvas");
@@ -332,7 +332,7 @@
     const dataHash = await global.BivecStudioIO.computeSha256Hex(ctx.rawDataFingerprint || JSON.stringify(ctx.tableRows || []));
     const cert = {
       schema: "bivec-local-integrity-v1",
-      software: "BIVEC Studio v24.0 (https://somosbivec.com/)",
+      software: "BIVEC Studio v27.0 (https://somosbivec.com/)",
       module: ctx.moduleId,
       executedAtUTC: new Date().toISOString(),
       executionMode: "100% browser-local (0 bytes uploaded to external servers)",

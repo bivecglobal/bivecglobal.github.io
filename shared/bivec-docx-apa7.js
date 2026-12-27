@@ -199,47 +199,63 @@
     };
   }
 
+  function mapWordLang(lang) {
+    var l = String(lang || "es").slice(0, 2).toLowerCase();
+    return { es: "es-ES", en: "en-US", pt: "pt-BR", fr: "fr-FR", de: "de-DE" }[l] || "es-ES";
+  }
+
   function buildRunPr(opts) {
     var rPr = '<w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>';
     if (opts.bold) rPr += '<w:b/>';
     if (opts.italic) rPr += '<w:i/>';
     if (opts.color) rPr += '<w:color w:val="' + opts.color + '"/>';
     if (opts.underline) rPr += '<w:u w:val="single"/>';
-    rPr += '<w:sz w:val="' + (opts.size || 24) + '"/><w:szCs w:val="' + (opts.size || 24) + '"/></w:rPr>';
+    rPr += '<w:sz w:val="' + (opts.size || 24) + '"/><w:szCs w:val="' + (opts.size || 24) + '"/>';
+    rPr += '<w:lang w:val="' + mapWordLang(opts.wLang || opts.lang) + '"/></w:rPr>';
     return rPr;
   }
 
-  /* Render plain text runs supporting inline *italic* spans for APA 7 compliance */
+  /* Render plain text runs supporting inline *italic* spans WITHOUT corrupting statistical asterisks like "r = 0,45*, p = 0,02*" */
   function buildStyledRuns(chunk, opts) {
     var s = String(chunk == null ? "" : chunk);
     if (!s) return "";
     if (opts.italic || s.indexOf("*") === -1) {
       return '<w:r>' + buildRunPr(opts) + '<w:t xml:space="preserve">' + xmlEsc(s) + '</w:t></w:r>';
     }
-    var parts = s.split(/(\*[^*\n]+\*)/g);
+    var re = /(^|[\s([{"'«])\*([^\s*][^*\n]*?[^\s*]|[^\s*])\*(?=$|[\s.,;:!?)\]}"'»])/g;
     var xml = "";
-    for (var i = 0; i < parts.length; i++) {
-      var p = parts[i];
-      if (!p) continue;
-      if (p.length > 2 && p.charAt(0) === "*" && p.charAt(p.length - 1) === "*") {
-        var itOpts = Object.assign({}, opts, { italic: true });
-        xml += '<w:r>' + buildRunPr(itOpts) + '<w:t xml:space="preserve">' + xmlEsc(p.slice(1, -1)) + '</w:t></w:r>';
-      } else {
-        xml += '<w:r>' + buildRunPr(opts) + '<w:t xml:space="preserve">' + xmlEsc(p) + '</w:t></w:r>';
+    var lastIdx = 0;
+    var m;
+    while ((m = re.exec(s)) !== null) {
+      var prefix = m[1];
+      var inner = m[2];
+      // Preserve statistical tokens (e.g., numbers/punctuation only) as literal asterisks
+      if (!/[A-Za-z\u00C0-\u024F]/.test(inner) || /^[,;:]/.test(inner)) {
+        continue;
       }
+      var preEnd = m.index + prefix.length;
+      if (preEnd > lastIdx) {
+        xml += '<w:r>' + buildRunPr(opts) + '<w:t xml:space="preserve">' + xmlEsc(s.slice(lastIdx, preEnd)) + '</w:t></w:r>';
+      }
+      var itOpts = Object.assign({}, opts, { italic: true });
+      xml += '<w:r>' + buildRunPr(itOpts) + '<w:t xml:space="preserve">' + xmlEsc(inner) + '</w:t></w:r>';
+      lastIdx = m.index + m[0].length;
+    }
+    if (lastIdx < s.length) {
+      xml += '<w:r>' + buildRunPr(opts) + '<w:t xml:space="preserve">' + xmlEsc(s.slice(lastIdx)) + '</w:t></w:r>';
     }
     return xml;
   }
 
   /**
-   * Splits text into normal runs (with inline *italic* support) and clickable <w:hyperlink> runs automatically for every https:// URL!
+   * Splits text into normal runs (with inline *italic* support) and clickable <w:hyperlink> runs automatically for every http(s):// URL!
    */
   function buildLinkedRuns(text, opts, relReg) {
     var str = String(text == null ? "" : text);
-    if (!relReg || str.indexOf("https://") === -1) {
+    if (!relReg || (str.indexOf("https://") === -1 && str.indexOf("http://") === -1)) {
       return buildStyledRuns(str, opts);
     }
-    var urlRe = /(https:\/\/[^\s<>)"']+)/g;
+    var urlRe = /(https?:\/\/[^\s<>)"']+)/g;
     var out = "";
     var lastIdx = 0;
     var m;
@@ -259,7 +275,8 @@
         italic: opts.italic,
         size: opts.size || 24,
         color: "1E3A5F",
-        underline: true
+        underline: true,
+        wLang: opts.wLang || opts.lang
       };
       var displayTxt = opts.linkLabelFor && opts.linkLabelFor[rawUrl] ? opts.linkLabelFor[rawUrl] : rawUrl;
       out += '<w:hyperlink r:id="' + rId + '" w:history="1"><w:r>' + buildRunPr(linkOpts) +
@@ -290,8 +307,8 @@
     pPr += '</w:pPr>';
 
     if (opts.prefixItalic) {
-      var prefOpts = { italic: true, size: opts.size || 20, color: opts.color };
-      var bodyOpts = { size: opts.size || 20, color: opts.color, linkLabelFor: opts.linkLabelFor };
+      var prefOpts = { italic: true, size: opts.size || 20, color: opts.color, wLang: opts.wLang || opts.lang };
+      var bodyOpts = { size: opts.size || 20, color: opts.color, linkLabelFor: opts.linkLabelFor, wLang: opts.wLang || opts.lang };
       return '<w:p>' + pPr +
         '<w:r>' + buildRunPr(prefOpts) + '<w:t xml:space="preserve">' + xmlEsc(opts.prefixItalic) + '</w:t></w:r>' +
         buildLinkedRuns(text, bodyOpts, relReg) +
@@ -329,16 +346,48 @@
       '</w:drawing></w:r></w:p>';
   }
 
+  function computeProportionalColWidths(headers, rows, totalTwips) {
+    var colCount = headers.length || 1;
+    var weights = [];
+    for (var ci = 0; ci < colCount; ci++) {
+      var hLen = String(headers[ci] == null ? "" : headers[ci]).length;
+      var maxLen = hLen;
+      var sampleN = Math.min(rows.length, 40);
+      for (var ri = 0; ri < sampleN; ri++) {
+        var cell = rows[ri] && rows[ri][ci] != null ? String(rows[ri][ci]) : "";
+        if (cell.length > maxLen) maxLen = cell.length;
+      }
+      weights.push(Math.max(6, Math.min(54, Math.round(maxLen * 0.85 + hLen * 0.25))));
+    }
+    var sumW = weights.reduce(function (a, b) { return a + b; }, 0) || colCount;
+    var minCol = Math.min(Math.floor(totalTwips / colCount), 820);
+    var widths = weights.map(function (w) {
+      return Math.max(minCol, Math.floor((w / sumW) * totalTwips));
+    });
+    var diff = totalTwips - widths.reduce(function (a, b) { return a + b; }, 0);
+    if (diff !== 0) {
+      var maxIdx = 0;
+      for (var k = 1; k < widths.length; k++) if (widths[k] > widths[maxIdx]) maxIdx = k;
+      widths[maxIdx] = Math.max(minCol, widths[maxIdx] + diff);
+    }
+    return widths;
+  }
+
   /**
    * Builds a strict APA 7th Edition table XML:
    * - Horizontal rules ONLY: top of header, bottom of header, bottom of last row
    * - ZERO vertical borders, ZERO heavy grid shading
+   * - Proportional column widths respecting landscape/portrait page width
    */
-  function buildApaTableXml(headers, rows, alignments, relReg) {
-    var colCount = headers.length || 1;
-    var totalTwips = 9026;
-    var colW = Math.floor(totalTwips / colCount);
-    var grid = '<w:tblGrid>' + headers.map(function () { return '<w:gridCol w:w="' + colW + '"/>'; }).join('') + '</w:tblGrid>';
+  function buildApaTableXml(headers, rows, alignments, relReg, tableOpts) {
+    tableOpts = tableOpts || {};
+    var isLandscape = Boolean(tableOpts.landscape);
+    var totalTwips = tableOpts.totalTwips || (isLandscape ? 13958 : 9026);
+    var wLang = tableOpts.wLang || tableOpts.lang || "es";
+    var colWidths = Array.isArray(tableOpts.colWidths) && tableOpts.colWidths.length === headers.length
+      ? tableOpts.colWidths
+      : computeProportionalColWidths(headers, rows, totalTwips);
+    var grid = '<w:tblGrid>' + colWidths.map(function (cw) { return '<w:gridCol w:w="' + cw + '"/>'; }).join('') + '</w:tblGrid>';
     var tblPr =
       '<w:tblPr>' +
         '<w:tblW w:w="' + totalTwips + '" w:type="dxa"/>' +
@@ -353,11 +402,12 @@
 
     var headCells = headers.map(function (h, ci) {
       var al = (alignments && alignments[ci]) || (ci === 0 ? "left" : "center");
-      return '<w:tc><w:tcPr><w:tcBorders>' +
+      var cw = colWidths[ci] || Math.floor(totalTwips / (headers.length || 1));
+      return '<w:tc><w:tcPr><w:tcW w:w="' + cw + '" w:type="dxa"/><w:tcBorders>' +
         '<w:top w:val="single" w:sz="8" w:space="0" w:color="000000"/>' +
         '<w:bottom w:val="single" w:sz="6" w:space="0" w:color="000000"/>' +
         '<w:left w:val="none"/><w:right w:val="none"/></w:tcBorders></w:tcPr>' +
-        buildParagraphXml(h, { bold: true, size: 20, align: al, spaceBefore: 0, spaceAfter: 0 }, relReg) +
+        buildParagraphXml(h, { bold: true, size: 20, align: al, spaceBefore: 0, spaceAfter: 0, wLang: wLang }, relReg) +
         '</w:tc>';
     }).join('');
     var trXml = '<w:tr><w:trPr><w:tblHeader/><w:cantSplit/></w:trPr>' + headCells + '</w:tr>';
@@ -367,9 +417,10 @@
       var rowArr = rows[r];
       var cells = rowArr.map(function (val, ci) {
         var al = (alignments && alignments[ci]) || (ci === 0 ? "left" : "center");
+        var cw = colWidths[ci] || Math.floor(totalTwips / (headers.length || 1));
         var btm = isLast ? '<w:bottom w:val="single" w:sz="8" w:space="0" w:color="000000"/>' : '<w:bottom w:val="none"/>';
-        return '<w:tc><w:tcPr><w:tcBorders><w:top w:val="none"/>' + btm + '<w:left w:val="none"/><w:right w:val="none"/></w:tcBorders></w:tcPr>' +
-          buildParagraphXml(val, { size: 20, align: al, spaceBefore: 0, spaceAfter: 0 }, relReg) +
+        return '<w:tc><w:tcPr><w:tcW w:w="' + cw + '" w:type="dxa"/><w:tcBorders><w:top w:val="none"/>' + btm + '<w:left w:val="none"/><w:right w:val="none"/></w:tcBorders></w:tcPr>' +
+          buildParagraphXml(val, { size: 20, align: al, spaceBefore: 0, spaceAfter: 0, wLang: wLang }, relReg) +
           '</w:tc>';
       }).join('');
       trXml += '<w:tr><w:trPr><w:cantSplit/></w:trPr>' + cells + '</w:tr>';
@@ -477,15 +528,16 @@
     var isBfes = Boolean(opts.instrumentId && /^bf-es/i.test(opts.instrumentId));
     var toolUrl = opts.toolUrl || ("https://somosbivec.com/herramientas/" + toolSlug + "/");
     var nowIso = new Date().toISOString().slice(0, 10);
+    var lang = String(opts.lang || "es").slice(0, 2).toLowerCase();
+    var isLandscape = Boolean(opts.landscape || headers.length >= 7);
 
     var relReg = createRelRegistry();
     var bodyParts = [];
-    bodyParts.push(buildParagraphXml(tableNumber, { bold: true, size: 24, spaceBefore: 0, spaceAfter: 80 }, relReg));
-    bodyParts.push(buildParagraphXml(tableTitle, { italic: true, size: 24, spaceBefore: 0, spaceAfter: 160 }, relReg));
+    bodyParts.push(buildParagraphXml(tableNumber, { bold: true, size: 24, spaceBefore: 0, spaceAfter: 80, wLang: lang }, relReg));
+    bodyParts.push(buildParagraphXml(tableTitle, { italic: true, size: 24, spaceBefore: 0, spaceAfter: 160, wLang: lang }, relReg));
     if (headers.length && rows.length) {
-      bodyParts.push(buildApaTableXml(headers, rows, alignments, relReg));
+      bodyParts.push(buildApaTableXml(headers, rows, alignments, relReg, { landscape: isLandscape, wLang: lang, colWidths: opts.colWidths }));
     }
-    var lang = String(opts.lang || "es").slice(0, 2).toLowerCase();
     var L = {
       es: { notePref: "Nota. ", defaultNote: "Elaboración propia; cálculos verificados con BIVEC Open Lab (somosbivec.com).", methH: "Redacción sugerida para el capítulo de Resultados / Metodología", refH: "Referencias sugeridas (APA 7)", swCite: "Imbaquingo Castro, J. A. (2026). *BIVEC Open Lab: Psicometría abierta y estadística APA 7 en español* [Software web]. BIVEC Open Lab. ", foot: "Cálculo local del " + nowIso + " en " + toolUrl + " (sin subir tus datos a ningún servidor)." },
       en: { notePref: "Note. ", defaultNote: "Computed locally and verified with BIVEC Studio / BIVEC Open Lab (somosbivec.com).", methH: "Suggested Methods & Results Text", refH: "Suggested References", swCite: "Imbaquingo Castro, J. A. (2026). *BIVEC Studio: Browser-local clinical biostatistics, 600 DPI figures & text analysis* [Web software]. BIVEC Open Lab. ", foot: "Local computation on " + nowIso + " at " + toolUrl + " (zero bytes uploaded)." },
@@ -499,39 +551,39 @@
     if (fullNote.toLowerCase().indexOf("somosbivec.com") === -1) {
       fullNote = (fullNote ? fullNote + (/[.!?]$/.test(fullNote) ? " " : ". ") : "") + L.defaultNote;
     }
-    bodyParts.push(buildParagraphXml(fullNote, { prefixItalic: L.notePref, size: 20, spaceBefore: 120, spaceAfter: 200, line: 276 }, relReg));
+    bodyParts.push(buildParagraphXml(fullNote, { prefixItalic: L.notePref, size: 20, spaceBefore: 120, spaceAfter: 200, line: 276, wLang: lang }, relReg));
 
     var extraTables = Array.isArray(opts.extraTables) ? opts.extraTables : [];
     for (var et = 0; et < extraTables.length; et++) {
       var tbl = extraTables[et];
       if (!tbl || !Array.isArray(tbl.headers) || !Array.isArray(tbl.rows) || !tbl.rows.length) continue;
-      if (tbl.tableNumber) bodyParts.push(buildParagraphXml(tbl.tableNumber, { bold: true, size: 24, spaceBefore: 240, spaceAfter: 80 }, relReg));
-      if (tbl.tableTitle) bodyParts.push(buildParagraphXml(tbl.tableTitle, { italic: true, size: 24, spaceBefore: 0, spaceAfter: 160 }, relReg));
-      bodyParts.push(buildApaTableXml(tbl.headers, tbl.rows, tbl.alignments || null, relReg));
-      if (tbl.note) bodyParts.push(buildParagraphXml(tbl.note, { prefixItalic: L.notePref, size: 20, spaceBefore: 120, spaceAfter: 200, line: 276 }, relReg));
+      if (tbl.tableNumber) bodyParts.push(buildParagraphXml(tbl.tableNumber, { bold: true, size: 24, spaceBefore: 240, spaceAfter: 80, wLang: lang }, relReg));
+      if (tbl.tableTitle) bodyParts.push(buildParagraphXml(tbl.tableTitle, { italic: true, size: 24, spaceBefore: 0, spaceAfter: 160, wLang: lang }, relReg));
+      bodyParts.push(buildApaTableXml(tbl.headers, tbl.rows, tbl.alignments || null, relReg, { landscape: isLandscape, wLang: lang, colWidths: tbl.colWidths }));
+      if (tbl.note) bodyParts.push(buildParagraphXml(tbl.note, { prefixItalic: L.notePref, size: 20, spaceBefore: 120, spaceAfter: 200, line: 276, wLang: lang }, relReg));
     }
     if (paragraphs.length) {
       bodyParts.push(buildParagraphXml(L.methH, {
-        bold: true, size: 24, spaceBefore: 240, spaceAfter: 120
+        bold: true, size: 24, spaceBefore: 240, spaceAfter: 120, wLang: lang
       }, relReg));
       paragraphs.forEach(function (p) {
-        bodyParts.push(buildParagraphXml(p, { size: 24, spaceBefore: 0, spaceAfter: 160, line: 360 }, relReg));
+        bodyParts.push(buildParagraphXml(p, { size: 24, spaceBefore: 0, spaceAfter: 160, line: 360, wLang: lang }, relReg));
       });
     }
     bodyParts.push(buildParagraphXml(L.refH, {
-      bold: true, size: 24, spaceBefore: 240, spaceAfter: 120
+      bold: true, size: 24, spaceBefore: 240, spaceAfter: 120, wLang: lang
     }, relReg));
     extraRefs.forEach(function (ref) {
-      bodyParts.push(buildParagraphXml(ref, { size: 22, hanging: true, spaceBefore: 0, spaceAfter: 120, line: 276 }, relReg));
+      bodyParts.push(buildParagraphXml(ref, { size: 22, hanging: true, spaceBefore: 0, spaceAfter: 120, line: 276, wLang: lang }, relReg));
     });
     if (isBfes) {
-      bodyParts.push(buildParagraphXml(BFES_CITATION, { size: 22, hanging: true, spaceBefore: 0, spaceAfter: 120, line: 276 }, relReg));
+      bodyParts.push(buildParagraphXml(BFES_CITATION, { size: 22, hanging: true, spaceBefore: 0, spaceAfter: 120, line: 276, wLang: lang }, relReg));
     }
     var swCitation = L.swCite + toolUrl;
-    bodyParts.push(buildParagraphXml(swCitation, { size: 22, hanging: true, spaceBefore: 0, spaceAfter: 160, line: 276 }, relReg));
+    bodyParts.push(buildParagraphXml(swCitation, { size: 22, hanging: true, spaceBefore: 0, spaceAfter: 160, line: 276, wLang: lang }, relReg));
     bodyParts.push(buildParagraphXml(
       L.foot,
-      { italic: true, size: 18, color: "64748B", spaceBefore: 120, spaceAfter: 0 },
+      { italic: true, size: 18, color: "64748B", spaceBefore: 120, spaceAfter: 0, wLang: lang },
       relReg
     ));
 
@@ -539,6 +591,7 @@
       filename: filename,
       title: tableTitle,
       nowIso: nowIso,
+      landscape: isLandscape,
       bodyParts: bodyParts,
       relReg: relReg,
       returnBlob: Boolean(opts.returnBlob)
@@ -712,18 +765,20 @@
   }
 
   /* Rich HTML APA 7 table clipboard copy (pastes directly into Microsoft Word / Google Docs with APA rules) */
-  function buildRichApaHtml(headers, rows, title) {
+  function buildRichApaHtml(headers, rows, title, alignments) {
     function e(s) {
       return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
     var ths = headers.map(function (h, i) {
-      return '<th style="font-family:\'Times New Roman\',Times,serif;font-size:11pt;font-weight:700;text-align:' + (i === 0 ? "left" : "right") + ';padding:5pt 7pt;border-top:1.5pt solid #000;border-bottom:0.75pt solid #000;border-left:none;border-right:none;color:#000;background:transparent;">' + e(h) + '</th>';
+      var al = (alignments && alignments[i]) || (i === 0 ? "left" : "center");
+      return '<th style="font-family:\'Times New Roman\',Times,serif;font-size:11pt;font-weight:700;text-align:' + al + ';padding:5pt 7pt;border-top:1.5pt solid #000;border-bottom:0.75pt solid #000;border-left:none;border-right:none;color:#000;background:transparent;">' + e(h) + '</th>';
     }).join("");
     var trs = rows.map(function (r, rIdx) {
       var isLast = rIdx === rows.length - 1;
       var bb = isLast ? "border-bottom:1.5pt solid #000;" : "border-bottom:none;";
       var tds = r.map(function (c, i) {
-        return '<td style="font-family:\'Times New Roman\',Times,serif;font-size:11pt;text-align:' + (i === 0 ? "left" : "right") + ';padding:4pt 7pt;border-top:none;border-left:none;border-right:none;' + bb + 'color:#000;">' + e(c) + '</td>';
+        var al = (alignments && alignments[i]) || (i === 0 ? "left" : "center");
+        return '<td style="font-family:\'Times New Roman\',Times,serif;font-size:11pt;text-align:' + al + ';padding:4pt 7pt;border-top:none;border-left:none;border-right:none;' + bb + 'color:#000;">' + e(c) + '</td>';
       }).join("");
       return "<tr>" + tds + "</tr>";
     }).join("");
@@ -763,7 +818,7 @@
     if (!data || !data.rows || !data.rows.length) return Promise.resolve(false);
     var tsv = data.headers.join("\t") + "\n" + data.rows.map(function (r) { return r.join("\t"); }).join("\n");
     var pageH1 = (typeof document !== "undefined" && document.querySelector("h1")) ? document.querySelector("h1").textContent.trim() : "";
-    var html = buildRichApaHtml(data.headers, data.rows, data.title || pageH1);
+    var html = buildRichApaHtml(data.headers, data.rows, data.title || pageH1, data.alignments || null);
     if (typeof navigator !== "undefined" && navigator.clipboard && typeof navigator.clipboard.write === "function" && typeof ClipboardItem === "function" && window.isSecureContext !== false) {
       var item = new ClipboardItem({
         "text/html": new Blob([html], { type: "text/html" }),
@@ -796,20 +851,47 @@
     return Promise.resolve(false);
   }
 
+  function findNearestTableForButton(btn) {
+    var sel = btn.getAttribute("data-apa-table");
+    if (sel) return document.querySelector(sel);
+    // Walk up from button's container to locate the closest scoped table (never hijack a page-wide first table when multiple tables exist)
+    var node = btn.parentElement;
+    while (node && node !== document.body && node !== document.documentElement) {
+      var tbls = node.querySelectorAll("table");
+      if (tbls.length === 1) return tbls[0];
+      if (tbls.length > 1) {
+        // Pick the last table appearing BEFORE the button in DOM order, or the first table right AFTER it
+        var before = null, after = null;
+        for (var i = 0; i < tbls.length; i++) {
+          var pos = btn.compareDocumentPosition(tbls[i]);
+          if (pos & 2) before = tbls[i]; // DOCUMENT_POSITION_PRECEDING
+          else if ((pos & 4) && !after) after = tbls[i]; // DOCUMENT_POSITION_FOLLOWING
+        }
+        return before || after || tbls[0];
+      }
+      node = node.parentElement;
+    }
+    return null;
+  }
+
   function initCalcToolbarEnhancer() {
     if (typeof document === "undefined" || typeof location === "undefined") return;
     if (!/^\/herramientas\/[^/]+\//.test(location.pathname)) return;
-    // 1. Upgrade existing "Copiar tabla" buttons to copy Rich HTML APA 7 tables (Word/Docs native borders)
+    // 1. Upgrade plain "Copiar tabla" buttons without hijacking custom multi-table handlers
     Array.prototype.slice.call(document.querySelectorAll("button")).forEach(function (btn) {
-      var oc = btn.getAttribute("onclick") || "";
+      var oc = (btn.getAttribute("onclick") || "").trim();
       var txt = (btn.textContent || "").trim();
-      if ((/copyTsv/i.test(oc) || /^copiar tabla$/i.test(txt)) && !btn.dataset.bvcRichTable) {
+      if (btn.dataset.bvcRichTable) return;
+      // Never hijack buttons with explicit parameterized handlers (e.g. copyTsv('posthoc'), copyTable(2), copyPostHoc())
+      var hasCustomArgs = oc && /\([^)\s]/.test(oc);
+      var isGenericCopyTsv = /^copyTsv\s*\(\s*\)\s*;?$/i.test(oc);
+      var isPlainCopyBtn = !oc && /^copiar tabla$/i.test(txt);
+      var hasExplicitTarget = Boolean(btn.getAttribute("data-apa-table"));
+      if ((hasExplicitTarget || isGenericCopyTsv || isPlainCopyBtn) && !hasCustomArgs) {
         btn.dataset.bvcRichTable = "1";
         btn.title = "Copia la tabla con formato APA 7 (lista para pegar directo en Word o Google Docs)";
         btn.addEventListener("click", function (ev) {
-          var sel = btn.getAttribute("data-apa-table");
-          var card = btn.closest(".card, section, main") || document;
-          var tbl = sel ? document.querySelector(sel) : card.querySelector("table");
+          var tbl = findNearestTableForButton(btn);
           if (tbl && extractTableMatrix(tbl)) {
             ev.preventDefault();
             ev.stopImmediatePropagation();
@@ -846,6 +928,7 @@
 
   global.BivecCopyApaTable = copyRichApaTable;
   global.BivecDocxApa7 = {
+    version: "2.0.0",
     BFES_DOI: BFES_DOI,
     BFES_CONCEPT_DOI: BFES_CONCEPT_DOI,
     SOFTWARE_CITATION: SOFTWARE_CITATION.replace(/\*/g, ""),
@@ -858,6 +941,14 @@
     copyBivecCitation: copyBivecCitation,
     getCurrentToolCitation: getCurrentToolCitation,
     showPostExportToast: showPostExportToast,
+    _internal: {
+      buildStyledRuns: buildStyledRuns,
+      buildLinkedRuns: buildLinkedRuns,
+      buildApaTableXml: buildApaTableXml,
+      computeProportionalColWidths: computeProportionalColWidths,
+      buildRichApaHtml: buildRichApaHtml,
+      findNearestTableForButton: findNearestTableForButton
+    },
     _internals: {
       buildZipBlob: buildZipBlob,
       createRelRegistry: createRelRegistry,

@@ -279,12 +279,51 @@
     return out;
   }
 
-  function parseTable(raw) {
+  var ID_HEADER_RE = /^(?:id|id[_\s-].*|#|n[º°o]\.?|num|n[uú]mero|participante|sujeto|caso|folio|c[oó]digo|encuestado|respondent|subject|participant|case|record|registro|obs(?:ervaci[oó]n)?)$/i;
+
+  function detectLeadingIdColumn(headers, rows, firstIsHeader) {
+    if (!headers || headers.length < 2 || !rows || rows.length < 3) return false;
+    var h0 = String(headers[0] || "").trim();
+    var hasIdHeader = firstIsHeader && ID_HEADER_RE.test(h0);
+    // Ensure at least 1 remaining column has numeric values
+    var otherHasNum = false;
+    for (var c = 1; c < headers.length && !otherHasNum; c++) {
+      var nOk = 0;
+      for (var r = 0; r < rows.length; r++) {
+        if (Number.isFinite(parseLocalizedNum(rows[r][c]))) nOk++;
+      }
+      if (nOk >= Math.ceil(rows.length * 0.6)) otherHasNum = true;
+    }
+    if (!otherHasNum) return false;
+
+    var col0Vals = rows.map(function (r) { return String(r[0] == null ? "" : r[0]).trim(); });
+    var uniq = new Set(col0Vals.filter(Boolean));
+    if (hasIdHeader && uniq.size >= Math.ceil(rows.length * 0.85)) return true;
+
+    // Without explicit ID header, only auto-strip when >= 3 columns and col 0 is strictly consecutive integers (1..N or 0..N-1)
+    if (headers.length >= 3 && rows.length >= 4) {
+      var nums = col0Vals.map(parseLocalizedNum);
+      if (nums.every(function (v) { return Number.isFinite(v) && Math.floor(v) === v; })) {
+        var start = nums[0];
+        if (start === 0 || start === 1) {
+          var isSeq = true;
+          for (var i = 1; i < nums.length; i++) {
+            if (nums[i] !== start + i) { isSeq = false; break; }
+          }
+          if (isSeq) return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  function parseTable(raw, opts) {
+    opts = opts || {};
     var lines = String(raw || "")
       .split(/\r?\n/)
       .map(function (s) { return s.replace(/\r$/, ""); })
       .filter(function (s) { return s.trim() !== ""; });
-    if (!lines.length) return { headers: [], rows: [] };
+    if (!lines.length) return { headers: [], rows: [], strippedIdCol: null };
     var hasTab = lines.some(function (l) { return l.indexOf("\t") >= 0; });
     var hasSemi = !hasTab && lines.some(function (l) { return l.indexOf(";") >= 0; });
     var sep = /\s+/;
@@ -310,7 +349,14 @@
     var firstNums = rows[0].filter(isNum).length;
     var firstIsHeader = firstNums < Math.ceil(rows[0].length * 0.6);
     var headers = firstIsHeader ? rows[0] : rows[0].map(function (_, i) { return "Columna " + (i + 1); });
-    return { headers: headers, rows: firstIsHeader ? rows.slice(1) : rows, firstIsHeader: firstIsHeader };
+    var bodyRows = firstIsHeader ? rows.slice(1) : rows;
+    var strippedIdCol = null;
+    if (!opts.keepIdCol && detectLeadingIdColumn(headers, bodyRows, firstIsHeader)) {
+      strippedIdCol = { name: headers[0], index: 0 };
+      headers = headers.slice(1);
+      bodyRows = bodyRows.map(function (r) { return r.slice(1); });
+    }
+    return { headers: headers, rows: bodyRows, firstIsHeader: firstIsHeader, strippedIdCol: strippedIdCol };
   }
 
   /* ── 4. Calculator 1: Spearman & Pearson ── */
@@ -398,10 +444,36 @@
     };
   }
 
-  /* ── 6. Calculator 3: Mann-Whitney U + Welch t + r_rb + Cohen d / Hedges g ── */
+  /* ── 6. Calculator 3: Mann-Whitney U (Exact DP + Continuity-Corrected Asymptotic) + Welch t + r_rb + Cohen d / Hedges g ── */
   function hedgesJ(df) {
     if (df <= 1) return 1;
     return Math.exp(logGamma(df / 2) - 0.5 * Math.log(df / 2) - logGamma((df - 1) / 2));
+  }
+
+  function exactMannWhitneyP(n1, n2, uObs) {
+    var a = Math.min(n1, n2), b = Math.max(n1, n2), N = a + b;
+    var maxU = a * b;
+    var targetU = Math.min(maxU, Math.floor(uObs + 1e-9));
+    // dp[k][u] = number of subsets of size k from seen elements with inversion count u
+    var dp = [];
+    for (var k = 0; k <= a; k++) dp.push(new Float64Array(targetU + 1));
+    dp[0][0] = 1;
+    for (var m = 0; m < N; m++) {
+      var kMax = Math.min(a, m + 1);
+      for (var kk = kMax; kk >= 1; kk--) {
+        var inv = m - (kk - 1);
+        if (inv > targetU) continue;
+        var prev = dp[kk - 1];
+        var cur = dp[kk];
+        for (var u = targetU; u >= inv; u--) {
+          cur[u] += prev[u - inv];
+        }
+      }
+    }
+    var tailWays = 0;
+    for (var u2 = 0; u2 <= targetU; u2++) tailWays += dp[a][u2];
+    var totalWays = Math.exp(logChoose(N, a));
+    return Math.max(0, Math.min(1, (2 * tailWays) / totalWays));
   }
 
   function calcMannWhitney(g1, g2) {
@@ -417,25 +489,32 @@
     var U = Math.min(U1, U2);
     var muU = (n1 * n2) / 2;
     var sdU = Math.sqrt((n1 * n2 / 12) * ((N + 1) - rm.tieSum / (N * (N - 1))));
-    var Z = sdU > 0 ? (U - muU) / sdU : 0;
-    var pU = normSf2(Z);
+    // Apply 0.5 continuity correction matching SciPy/R default asymptotic approximation
+    var diffU = U - muU;
+    var Z = sdU > 1e-12 ? (diffU >= 0 ? 1 : -1) * Math.max(0, Math.abs(diffU) - 0.5) / sdU : 0;
+    var Zraw = sdU > 1e-12 ? diffU / sdU : 0;
+    var pAsym = normSf2(Z);
+    var pExact = (N <= 40 && rm.tieSum === 0) ? exactMannWhitneyP(n1, n2, U) : NaN;
+    var exactUsed = Number.isFinite(pExact);
+    var pU = exactUsed ? pExact : pAsym;
     var rRbSigned = (2 * U1) / (n1 * n2) - 1; // positive when Group 1 > Group 2
     var rRb = Math.abs(rRbSigned);
-    var rZ = Math.abs(Z) / Math.sqrt(N);
-    var smallSampleCaution = (n1 < 10 || n2 < 10);
+    var rZ = Math.abs(Zraw) / Math.sqrt(N);
+    var smallSampleCaution = (n1 < 10 || n2 < 10) && !exactUsed;
 
     var m1 = mean(g1), m2 = mean(g2), v1 = variance(g1), v2 = variance(g2);
     var se = Math.sqrt(v1 / n1 + v2 / n2);
     var zeroVariance = se <= 1e-12;
-    var tW = !zeroVariance ? (m1 - m2) / se : (Math.abs(m1 - m2) > 1e-12 ? NaN : 0);
+    var tW = !zeroVariance ? (m1 - m2) / se : (Math.abs(m1 - m2) > 1e-12 ? (m1 > m2 ? Infinity : -Infinity) : 0);
     var dfW = !zeroVariance ? Math.pow(v1 / n1 + v2 / n2, 2) / (Math.pow(v1 / n1, 2) / (n1 - 1) + Math.pow(v2 / n2, 2) / (n2 - 1)) : (N - 2);
     var pT = !zeroVariance ? tPval2(tW, dfW) : (Math.abs(m1 - m2) > 1e-12 ? 0 : 1);
     var sp = Math.sqrt(((n1 - 1) * v1 + (n2 - 1) * v2) / (N - 2));
-    var dCohen = sp > 1e-12 ? (m1 - m2) / sp : (Math.abs(m1 - m2) > 1e-12 ? NaN : 0);
-    var gHedges = Number.isFinite(dCohen) ? dCohen * hedgesJ(N - 2) : NaN;
+    var dCohen = sp > 1e-12 ? (m1 - m2) / sp : (Math.abs(m1 - m2) > 1e-12 ? (m1 > m2 ? Infinity : -Infinity) : 0);
+    var gHedges = Number.isFinite(dCohen) ? dCohen * hedgesJ(N - 2) : dCohen;
     return {
       n1: n1, n2: n2, N: N,
-      U1: U1, U2: U2, U: U, Z: Z, pU: pU, rRb: rRb, rRbSigned: rRbSigned, rZ: rZ,
+      U1: U1, U2: U2, U: U, Z: Z, Zraw: Zraw, pU: pU, pAsym: pAsym, pExact: pExact, exactUsed: exactUsed,
+      rRb: rRb, rRbSigned: rRbSigned, rZ: rZ,
       smallSampleCaution: smallSampleCaution,
       zeroVariance: zeroVariance,
       meanRank1: R1 / n1, meanRank2: R2 / n2,
@@ -510,17 +589,41 @@
   function parseLoadingsList(raw) {
     var txt = String(raw || "").trim();
     if (!txt) return [];
-    // If dot-decimals appear alongside commas (e.g. "0.78,0.82"), treat commas as delimiters;
-    // otherwise treat whitespace/semicolons/newlines as delimiters and let parseLocalizedNum handle decimal commas.
-    var usesDotWithCommaSep = /\d\.\d/.test(txt) && txt.indexOf(",") >= 0;
-    var tokens = usesDotWithCommaSep ? txt.split(/[\s,;\t]+/) : txt.split(/[\s;\t]+/);
+    // If dot-decimals appear (e.g. "0.78, 0.82" or "0.78,0.82"), treat commas as delimiters
+    var usesDotDec = /\d\.\d|^\.\d|\s\.\d/.test(txt);
     var out = [];
-    for (var i = 0; i < tokens.length; i++) {
-      var tok = tokens[i].trim();
+    if (usesDotDec) {
+      var dotToks = txt.split(/[\s,;\t]+/);
+      for (var i = 0; i < dotToks.length; i++) {
+        var n1 = parseLocalizedNum(dotToks[i]);
+        if (Number.isFinite(n1)) out.push(n1);
+      }
+      return out;
+    }
+    // Spanish/European decimal commas: handle "0,78, 0,82, 0,91", "0,78,0,82,0,91", ",78; ,82" and multiline lists
+    var chunks = txt.split(/(?:[\r\n;\t]+|,\s+|\s+)/);
+    for (var j = 0; j < chunks.length; j++) {
+      var tok = chunks[j].trim().replace(/^,+|,+$/g, "");
       if (!tok) continue;
-      // Handle rare comma-separated integers/leading-dot pairs without spaces ("0,78,0,82" -> not ambiguous if single comma)
-      var num = parseLocalizedNum(tok);
-      if (Number.isFinite(num)) out.push(num);
+      // If a single token still holds multiple comma-decimals without spaces ("0,78,0,82,0,91")
+      if ((tok.match(/,/g) || []).length >= 2) {
+        var pairMatches = tok.match(/[+-]?\d+,\d+/g);
+        if (pairMatches && pairMatches.length) {
+          for (var m = 0; m < pairMatches.length; m++) {
+            var n2 = parseLocalizedNum(pairMatches[m]);
+            if (Number.isFinite(n2)) out.push(n2);
+          }
+        } else {
+          var plainParts = tok.split(",");
+          for (var k = 0; k < plainParts.length; k++) {
+            var n2f = parseLocalizedNum(plainParts[k]);
+            if (Number.isFinite(n2f)) out.push(n2f);
+          }
+        }
+      } else {
+        var n3 = parseLocalizedNum(tok);
+        if (Number.isFinite(n3)) out.push(n3);
+      }
     }
     return out;
   }
@@ -620,7 +723,26 @@
     };
   }
 
-  /* ── 10. Calculator 7: Cohen's d, Hedges' g & Glass's Delta (95% CI) ── */
+  /* ── 10. Calculator 7: Cohen's d, Hedges' g & Glass's Delta (Exact Non-Central t 95% CI) ── */
+  function solveNctNcpForTail(tObs, df, targetSf) {
+    // Solve nctSf(tObs, df, ncp) = targetSf (monotonically increasing in ncp)
+    var lo = tObs - 12, hi = tObs + 12;
+    for (var exp = 0; exp < 12; exp++) {
+      if (nctSf(tObs, df, lo) <= targetSf) break;
+      lo -= 15 * Math.pow(2, exp);
+    }
+    for (var exp2 = 0; exp2 < 12; exp2++) {
+      if (nctSf(tObs, df, hi) >= targetSf) break;
+      hi += 15 * Math.pow(2, exp2);
+    }
+    for (var it = 0; it < 64; it++) {
+      var mid = 0.5 * (lo + hi);
+      if (nctSf(tObs, df, mid) < targetSf) lo = mid;
+      else hi = mid;
+    }
+    return 0.5 * (lo + hi);
+  }
+
   function calcEffectSizeD(m1, sd1, n1, m2, sd2, n2) {
     if (!Number.isFinite(m1) || !Number.isFinite(m2) || !Number.isFinite(sd1) || !Number.isFinite(sd2) || sd1 < 0 || sd2 < 0 || n1 < 2 || n2 < 2) {
       return { error: "Verifica medias, desviaciones estándar (≥ 0) y tamaños muestrales (n₁ ≥ 2, n₂ ≥ 2)." };
@@ -634,9 +756,22 @@
     var glassDelta = sd2 > 1e-12 ? (m1 - m2) / sd2 : NaN;
     var seD = Math.sqrt((n1 + n2) / (n1 * n2) + (d * d) / (2 * (n1 + n2)));
     var seG = J * seD;
-    var z95 = 1.95996398454;
-    var ciD = [d - z95 * seD, d + z95 * seD];
-    var ciG = [g - z95 * seG, g + z95 * seG];
+    var ciD, ciMethod = "noncentral_t";
+    if (typeof nctSf === "function" && Math.abs(d) < 12 && df <= 5000) {
+      var scaleN = Math.sqrt((n1 * n2) / (n1 + n2));
+      var tObs = d * scaleN;
+      var ncpLo = solveNctNcpForTail(tObs, df, 0.025);
+      var ncpHi = solveNctNcpForTail(tObs, df, 0.975);
+      if (Number.isFinite(ncpLo) && Number.isFinite(ncpHi) && ncpLo <= ncpHi) {
+        ciD = [ncpLo / scaleN, ncpHi / scaleN];
+      }
+    }
+    if (!ciD) {
+      var z95 = 1.95996398454;
+      ciD = [d - z95 * seD, d + z95 * seD];
+      ciMethod = "normal_approx";
+    }
+    var ciG = [J * ciD[0], J * ciD[1]];
     var aRatio = (n1 + n2) * (n1 + n2) / (n1 * n2);
     var rEquiv = d / Math.sqrt(d * d + aRatio);
     var cles = normCdf(Math.abs(d) / Math.SQRT2);
@@ -645,7 +780,7 @@
     return {
       n1: n1, n2: n2, N: n1 + n2, df: df, sp: sp, J: J,
       d: d, g: g, glassDelta: glassDelta,
-      seD: seD, seG: seG, ciD: ciD, ciG: ciG,
+      seD: seD, seG: seG, ciD: ciD, ciG: ciG, ciMethod: ciMethod,
       rEquiv: rEquiv, cles: cles, magnitude: mag
     };
   }
@@ -1011,17 +1146,18 @@
       var md = mean(diffs), vd = variance(diffs), sdd = Math.sqrt(vd);
       var se = sdd / Math.sqrt(n);
       var df = n - 1;
-      var t = se > 1e-12 ? md / se : (Math.abs(md) > 1e-12 ? NaN : 0);
-      var p = se > 1e-12 ? tPval2(t, df) : (Math.abs(md) > 1e-12 ? 0 : 1);
+      var zeroVarP = se <= 1e-12;
+      var t = !zeroVarP ? md / se : (Math.abs(md) > 1e-12 ? (md > 0 ? Infinity : -Infinity) : 0);
+      var p = !zeroVarP ? tPval2(t, df) : (Math.abs(md) > 1e-12 ? 0 : 1);
       var tCrit = invT(0.05, df);
       var ciDiff = [md - tCrit * se, md + tCrit * se];
-      var dz = sdd > 1e-12 ? md / sdd : (Math.abs(md) > 1e-12 ? NaN : 0);
-      var gz = Number.isFinite(dz) ? dz * hedgesJ(df) : NaN;
+      var dz = sdd > 1e-12 ? md / sdd : (Math.abs(md) > 1e-12 ? (md > 0 ? Infinity : -Infinity) : 0);
+      var gz = Number.isFinite(dz) ? dz * hedgesJ(df) : dz;
       var sdAv = Math.sqrt((sd1 * sd1 + sd2 * sd2) / 2);
       var dav = sdAv > 1e-12 ? md / sdAv : NaN;
       var rPair = pearsonCore(g1, g2);
       return {
-        mode: "paired", n: n, df: df,
+        mode: "paired", n: n, df: df, zeroVariance: zeroVarP,
         m1: m1, sd1: sd1, m2: m2, sd2: sd2,
         meanDiff: md, sdDiff: sdd, seDiff: se, ciDiff: ciDiff,
         t: t, p: p, dz: dz, gz: gz, dav: dav, rPair: rPair
@@ -1039,15 +1175,17 @@
     var sp2 = ((n1 - 1) * v1 + (n2 - 1) * v2) / dfPool;
     var sp = Math.sqrt(sp2);
     var sePool = sp * Math.sqrt(1 / n1 + 1 / n2);
-    var tPool = sePool > 1e-12 ? diff / sePool : (Math.abs(diff) > 1e-12 ? NaN : 0);
-    var pPool = sePool > 1e-12 ? tPval2(tPool, dfPool) : (Math.abs(diff) > 1e-12 ? 0 : 1);
+    var zeroVarI = sePool <= 1e-12;
+    var tPool = !zeroVarI ? diff / sePool : (Math.abs(diff) > 1e-12 ? (diff > 0 ? Infinity : -Infinity) : 0);
+    var pPool = !zeroVarI ? tPval2(tPool, dfPool) : (Math.abs(diff) > 1e-12 ? 0 : 1);
     var tCritPool = invT(0.05, dfPool);
     var ciPool = [diff - tCritPool * sePool, diff + tCritPool * sePool];
 
     var seWelch = Math.sqrt(v1 / n1 + v2 / n2);
-    var tWelch = seWelch > 1e-12 ? diff / seWelch : (Math.abs(diff) > 1e-12 ? NaN : 0);
-    var dfWelch = seWelch > 1e-12 ? Math.pow(v1 / n1 + v2 / n2, 2) / (Math.pow(v1 / n1, 2) / (n1 - 1) + Math.pow(v2 / n2, 2) / (n2 - 1)) : dfPool;
-    var pWelch = seWelch > 1e-12 ? tPval2(tWelch, dfWelch) : (Math.abs(diff) > 1e-12 ? 0 : 1);
+    var zeroVarW = seWelch <= 1e-12;
+    var tWelch = !zeroVarW ? diff / seWelch : (Math.abs(diff) > 1e-12 ? (diff > 0 ? Infinity : -Infinity) : 0);
+    var dfWelch = !zeroVarW ? Math.pow(v1 / n1 + v2 / n2, 2) / (Math.pow(v1 / n1, 2) / (n1 - 1) + Math.pow(v2 / n2, 2) / (n2 - 1)) : dfPool;
+    var pWelch = !zeroVarW ? tPval2(tWelch, dfWelch) : (Math.abs(diff) > 1e-12 ? 0 : 1);
     var tCritWelch = invT(0.05, dfWelch);
     var ciWelch = [diff - tCritWelch * seWelch, diff + tCritWelch * seWelch];
 
@@ -1060,13 +1198,13 @@
     var leveneF = ssWL > 1e-12 ? (ssBL / 1) / (ssWL / (N - 2)) : 0;
     var leveneP = ssWL > 1e-12 ? fPval(leveneF, 1, N - 2) : 1;
 
-    var d = sp > 1e-12 ? diff / sp : (Math.abs(diff) > 1e-12 ? NaN : 0);
-    var g = Number.isFinite(d) ? d * hedgesJ(dfPool) : NaN;
+    var d = sp > 1e-12 ? diff / sp : (Math.abs(diff) > 1e-12 ? (diff > 0 ? Infinity : -Infinity) : 0);
+    var g = Number.isFinite(d) ? d * hedgesJ(dfPool) : d;
     var seD = Number.isFinite(d) ? Math.sqrt((n1 + n2) / (n1 * n2) + (d * d) / (2 * (n1 + n2))) : NaN;
     var ciD = Number.isFinite(d) ? [d - 1.95996398454 * seD, d + 1.95996398454 * seD] : [NaN, NaN];
 
     return {
-      mode: "independent", n1: n1, n2: n2, N: N,
+      mode: "independent", n1: n1, n2: n2, N: N, zeroVariance: zeroVarI,
       m1: m1i, sd1: sd1i, se1: sd1i / Math.sqrt(n1),
       m2: m2i, sd2: sd2i, se2: sd2i / Math.sqrt(n2),
       meanDiff: diff,
@@ -1077,7 +1215,7 @@
     };
   }
 
-  /* ── 15. Wilcoxon Signed-Rank Test (Exact + Asymptotic w/ Tie Correction + Kerby r_rb) ── */
+  /* ── 15. Wilcoxon Signed-Rank Test (Exact w/ & w/o Ties + Continuity-Corrected Asymptotic + Kerby r_rb) ── */
   function calcWilcoxon(pre, post) {
     if (pre.length < 4 || pre.length !== post.length) {
       return { error: "Se requieren al menos 4 pares completos (Pre y Post con igual número de filas)." };
@@ -1106,11 +1244,14 @@
     var muW = (nNz * (nNz + 1)) / 4;
     var varW = (nNz * (nNz + 1) * (2 * nNz + 1)) / 24 - rm.tieSum / 48;
     var sdW = Math.sqrt(Math.max(0, varW));
-    var Z = sdW > 1e-12 ? (Wpos - muW) / sdW : 0;
+    // Apply 0.5 continuity correction matching R/SciPy default asymptotic approximation
+    var diffW = Wpos - muW;
+    var Z = sdW > 1e-12 ? (diffW >= 0 ? 1 : -1) * Math.max(0, Math.abs(diffW) - 0.5) / sdW : 0;
+    var Zraw = sdW > 1e-12 ? diffW / sdW : 0;
     var pAsym = normSf2(Z);
 
     var pExact = NaN;
-    if (nNz <= 20 && rm.tieSum === 0) {
+    if (nNz <= 25 && rm.tieSum === 0) {
       var maxS = (nNz * (nNz + 1)) / 2;
       var dp = new Float64Array(maxS + 1);
       dp[0] = 1;
@@ -1121,14 +1262,28 @@
       var tail = 0;
       for (var s2 = 0; s2 <= wInt; s2++) tail += dp[s2];
       pExact = Math.min(1, (2 * tail) / Math.pow(2, nNz));
+    } else if (nNz <= 16 && rm.tieSum > 0) {
+      // Exact permutation distribution over all 2^nNz sign assignments using doubled integer mid-ranks
+      var r2 = rm.ranks.map(function (rk) { return Math.round(rk * 2); });
+      var sumR2 = r2.reduce(function (a, b) { return a + b; }, 0);
+      var wObs2 = Math.round(W * 2);
+      var dpT = new Float64Array(sumR2 + 1);
+      dpT[0] = 1;
+      for (var ri = 0; ri < nNz; ri++) {
+        var step = r2[ri];
+        for (var s3 = sumR2; s3 >= step; s3--) dpT[s3] += dpT[s3 - step];
+      }
+      var tailT = 0;
+      for (var s4 = 0; s4 <= wObs2; s4++) tailT += dpT[s4];
+      pExact = Math.min(1, (2 * tailT) / Math.pow(2, nNz));
     }
 
     var p = Number.isFinite(pExact) ? pExact : pAsym;
     var rRb = (Wpos - Wneg) / (Wpos + Wneg);
-    var rZ = Math.abs(Z) / Math.sqrt(nNz);
+    var rZ = Math.abs(Zraw) / Math.sqrt(nNz);
     return {
       nTotal: nTotal, nNz: nNz, nPos: nPos, nNeg: nNeg, nZero: nZero,
-      Wpos: Wpos, Wneg: Wneg, W: W, Z: Z, p: p, pAsym: pAsym, pExact: pExact,
+      Wpos: Wpos, Wneg: Wneg, W: W, Z: Z, Zraw: Zraw, p: p, pAsym: pAsym, pExact: pExact,
       exactUsed: Number.isFinite(pExact),
       rRb: rRb, rRbAbs: Math.abs(rRb), rZ: rZ,
       medPre: median(pre), iqrPre: iqr(pre), mPre: mean(pre), sdPre: Math.sqrt(variance(pre)),
@@ -1364,14 +1519,16 @@
     var ssT = ssB + ssW;
     var dfB = k - 1, dfW = N - k, dfT = N - 1;
     var msB = ssB / dfB, msW = ssW / dfW;
-    var F = msW > 1e-12 ? msB / msW : (ssB > 1e-12 ? NaN : 0);
+    var F = msW > 1e-12 ? msB / msW : (ssB > 1e-12 ? Infinity : 0);
     var p = msW > 1e-12 ? fPval(F, dfB, dfW) : (ssB > 1e-12 ? 0 : 1);
     var eta2 = ssT > 1e-12 ? ssB / ssT : 0;
     var omega2 = (ssT + msW) > 1e-12 ? Math.max(0, (ssB - dfB * msW) / (ssT + msW)) : 0;
-    var cohenF = eta2 < 1 - 1e-12 ? Math.sqrt(eta2 / (1 - eta2)) : NaN;
+    var cohenF = eta2 < 1 - 1e-12 ? Math.sqrt(eta2 / (1 - eta2)) : Infinity;
 
     var welchF = NaN, welchDf2 = NaN, welchP = NaN;
-    if (gStats.every(function (gs) { return gs.var > 1e-12; })) {
+    var welchUnavailable = !gStats.every(function (gs) { return gs.var > 1e-12; });
+    var welchNote = welchUnavailable ? "ANOVA de Welch no disponible: al menos un grupo presenta varianza cero (valores constantes)." : null;
+    if (!welchUnavailable) {
       var wArr = gStats.map(function (gs) { return gs.n / gs.var; });
       var wSum = wArr.reduce(function (a, b) { return a + b; }, 0);
       var yBarW = gStats.reduce(function (a, gs, idx) { return a + wArr[idx] * gs.mean; }, 0) / wSum;
@@ -1418,6 +1575,7 @@
       msB: msB, msW: msW, F: F, p: p,
       eta2: eta2, omega2: omega2, cohenF: cohenF,
       welchF: welchF, welchDf1: dfB, welchDf2: welchDf2, welchP: welchP,
+      welchUnavailable: welchUnavailable, welchNote: welchNote,
       leveneF: leveneF, leveneP: leveneP,
       groups: gStats, tukeyPairs: tukey
     };
@@ -1452,13 +1610,13 @@
     }
     var mse = sse / dfRes;
     var see = Math.sqrt(mse);
-    var F = mse > 1e-12 ? (ssr / dfReg) / mse : NaN;
+    var F = mse > 1e-12 ? (ssr / dfReg) / mse : Infinity;
     var pF = mse > 1e-12 ? fPval(F, dfReg, dfRes) : 0;
     var seB1 = Math.sqrt(mse / sxx);
     var seB0 = Math.sqrt(mse * (1 / n + (mx * mx) / sxx));
-    var tB1 = seB1 > 1e-12 ? b1 / seB1 : NaN;
+    var tB1 = seB1 > 1e-12 ? b1 / seB1 : (b1 > 0 ? Infinity : -Infinity);
     var pB1 = seB1 > 1e-12 ? tPval2(tB1, dfRes) : 0;
-    var tB0 = seB0 > 1e-12 ? b0 / seB0 : NaN;
+    var tB0 = seB0 > 1e-12 ? b0 / seB0 : (b0 > 0 ? Infinity : -Infinity);
     var pB0 = seB0 > 1e-12 ? tPval2(tB0, dfRes) : 0;
     var tCrit = invT(0.05, dfRes);
     var dw = sse > 1e-12 ? dwNum / sse : NaN;
@@ -1497,7 +1655,8 @@
     }
     if (test === "anova") {
       var k = Math.max(3, Math.round(groupsOrDf || 3));
-      var N = Math.max(k * 2, Math.round(Ntotal));
+      var N = Math.round(Ntotal);
+      if (N <= k) return NaN;
       var df1 = k - 1, df2 = N - k;
       var fCrit = invF(alpha, df1, df2);
       var ncpF = N * eff * eff;
@@ -1534,11 +1693,17 @@
 
     if (!Number.isFinite(effect) || effect <= 0) return { error: "El tamaño del efecto debe ser estrictamente mayor a 0." };
     if (test === "corr" && effect >= 0.99) return { error: "Para correlación r, ingresa un valor entre 0,05 y 0,98." };
-    if (!Number.isFinite(alpha) || alpha <= 0.0001 || alpha >= 0.5) return { error: "Alfa (α) debe estar entre 0,001 y 0,20." };
+    if (!Number.isFinite(alpha) || alpha < 0.001 || alpha > 0.20) return { error: "Alfa (α) debe estar entre 0,001 y 0,20." };
 
     if (mode === "posthoc") {
       var nGiven = Math.round(Number(opts.nTotal));
       if (!Number.isFinite(nGiven) || nGiven < 4) return { error: "Ingresa un tamaño muestral total válido (N ≥ 4)." };
+      if (test === "anova") {
+        var kA = Math.max(3, Math.round(groupsOrDf || 3));
+        if (nGiven < kA * 2) {
+          return { error: "Para ANOVA de " + kA + " grupos se requiere N ≥ " + (kA * 2) + " (al menos 2 participantes por grupo)." };
+        }
+      }
       var pow = achievedPowerForN(test, effect, alpha, tails, nGiven, groupsOrDf, ratio);
       return {
         mode: "posthoc", test: test, effect: effect, alpha: alpha, tails: tails,
@@ -1642,7 +1807,7 @@
   }
 
   var api = {
-    version: "1.1.0",
+    version: "2.0.0",
     roundHalfUp: roundHalfUp,
     fmt: fmt,
     fmtP: fmtP,

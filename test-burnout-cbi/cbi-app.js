@@ -163,7 +163,13 @@
         consentVer: ST.consentVer || "",
         savedAt: Date.now()
       }));
-    } catch(e){}
+    } catch(e){
+      console.warn("[BIVEC CBI] Could not save local progress:", e);
+      if (e && e.name === "QuotaExceededError" && !saveCbiProgress._warned && typeof showToast === "function") {
+        saveCbiProgress._warned = true;
+        showToast("Almacenamiento local lleno: evita cerrar esta pestaña hasta terminar el cuestionario.", true);
+      }
+    }
   }
   function loadCbiProgress(){
     if(ST.panelCode && !ST.studyCode) return null;
@@ -2333,7 +2339,7 @@
       if(!r.ok || !d.ok || !d.protocol) return;
       var p = d.protocol;
       var sj = {};
-      if(p.scores_json){ try { sj = typeof p.scores_json === "string" ? JSON.parse(p.scores_json) : p.scores_json; } catch(e){} }
+      if(p.scores_json){ try { sj = typeof p.scores_json === "string" ? JSON.parse(p.scores_json) : p.scores_json; } catch(e){ console.warn("[BIVEC CBI] Malformed scores_json in protocol:", protoId, e); } }
       var s19 = String(p.responses_120 || "");
       ST.answers = {};
       ITEMS_BASE.forEach(function(it, i){ var ch = s19[i]; if(ch >= "0" && ch <= "4") ST.answers[it.id] = parseInt(ch, 10); });

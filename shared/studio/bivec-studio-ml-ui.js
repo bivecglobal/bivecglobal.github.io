@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BIVEC ML & Deep Neural Studio UI v25.0 (MIT License · 5 Languages)
+   BIVEC ML & Deep Neural Studio UI v27.0 (MIT License · 5 Languages)
    - Levels 1 & 2: Instant 0-MB local AutoML + Deep Neural Network Builder
    - Level 3: Opt-in Open-Weight Transformers (ONNX / WebGPU via Transformers.js)
    - Full integration with BivecStudioIO (5,000-broken-file armor), Cleaner
@@ -342,13 +342,13 @@
   };
 
   const DEMO_DATASETS = [
-    { id: "uci_heart", file: "/datasets/03a_uci_heart_ccby.csv", label: "Cardiología UCI Heart (n=303 · Binario)" },
-    { id: "sst_burnout_mixto", file: "/datasets/07_sst_burnout_mixto_es.csv", label: "Burnout Laboral SST + Texto (n=150 · Mixto)" },
-    { id: "palmer_penguins", file: "/datasets/05a_palmer_penguins_cc0.csv", label: "Palmer Penguins (n=344 · 3 Clases)" },
-    { id: "ux_nps_churn", file: "/datasets/10_ux_nps_churn_es.csv", label: "UX Churn & NPS + Reseñas (n=180 · Mixto)" },
-    { id: "edu_student", file: "/datasets/09_edu_uci_student_ccby.csv", label: "Rendimiento Estudiantil UCI (Regresión)" },
-    { id: "policy_lalonde", file: "/datasets/11_policy_lalonde_nsw_pd.csv", label: "Econometría Lalonde NSW (Regresión)" },
-    { id: "clinical_trial", file: "/datasets/01a_clinical_trial_cc0.csv", label: "Ensayo Clínico RCT (Tabla/Predicción)" }
+    { id: "uci_heart", file: "/datasets/03a_uci_heart_ccby.csv", label: { es: "Cardiología UCI Heart (n=303 · Binario)", en: "UCI Heart Cardiology (n=303 · Binary)", pt: "Cardiologia UCI Heart (n=303 · Binário)", fr: "Cardiologie UCI Heart (n=303 · Binaire)", de: "Kardiologie UCI Heart (n=303 · Binär)" } },
+    { id: "sst_burnout_mixto", file: "/datasets/07_sst_burnout_mixto_es.csv", label: { es: "Burnout Laboral SST + Texto (n=150 · Mixto)", en: "Occupational Burnout + Open Text (n=150 · Mixed)", pt: "Burnout Ocupacional + Texto (n=150 · Misto)", fr: "Burnout Professionnel + Texte (n=150 · Mixte)", de: "Beruflicher Burnout + Text (n=150 · Gemischt)" } },
+    { id: "palmer_penguins", file: "/datasets/05a_palmer_penguins_cc0.csv", label: { es: "Palmer Penguins (n=344 · 3 Clases)", en: "Palmer Penguins (n=344 · 3 Classes)", pt: "Palmer Penguins (n=344 · 3 Classes)", fr: "Palmer Penguins (n=344 · 3 Classes)", de: "Palmer Penguins (n=344 · 3 Klassen)" } },
+    { id: "ux_nps_churn", file: "/datasets/10_ux_nps_churn_es.csv", label: { es: "UX Churn & NPS + Reseñas (n=180 · Mixto)", en: "UX Churn & NPS + Reviews (n=180 · Mixed)", pt: "UX Churn & NPS + Avaliações (n=180 · Misto)", fr: "UX Churn & NPS + Avis (n=180 · Mixte)", de: "UX Churn & NPS + Rezensionen (n=180 · Gemischt)" } },
+    { id: "edu_student", file: "/datasets/09_edu_uci_student_ccby.csv", label: { es: "Rendimiento Estudiantil UCI (Regresión)", en: "UCI Student Performance (Regression)", pt: "Desempenho Estudantil UCI (Regressão)", fr: "Performance Étudiante UCI (Régression)", de: "UCI Schülerleistung (Regression)" } },
+    { id: "policy_lalonde", file: "/datasets/11_policy_lalonde_nsw_pd.csv", label: { es: "Econometría Lalonde NSW (Regresión)", en: "Lalonde NSW Econometrics (Regression)", pt: "Econometria Lalonde NSW (Regressão)", fr: "Économétrie Lalonde NSW (Régression)", de: "Lalonde NSW Ökonometrie (Regression)" } },
+    { id: "clinical_trial", file: "/datasets/01a_clinical_trial_cc0.csv", label: { es: "Ensayo Clínico RCT (Tabla/Predicción)", en: "Clinical Trial RCT (Table/Prediction)", pt: "Ensaio Clínico RCT (Tabela/Predição)", fr: "Essai Clinique RCT (Tableau/Prédiction)", de: "Klinische Studie RCT (Tabelle/Vorhersage)" } }
   ];
 
   function esc(s) {
@@ -388,6 +388,16 @@
       this.isBusy = false;
     }
 
+    tr(es, en, pt, fr, de) {
+      return { es, en, pt, fr, de }[this.lang] || en;
+    }
+
+    demoLabel(entry) {
+      if (!entry) return "";
+      if (typeof entry.label === "string") return entry.label;
+      return entry.label[this.lang] || entry.label.en || entry.id;
+    }
+
     async boot() {
       this.renderShell();
       this.bindShellEvents();
@@ -416,7 +426,7 @@
         const parsed = JSON.parse(raw);
         if (!parsed || !parsed.columns || !parsed.rows || !parsed.rows.length) return false;
         const ds = global.BivecStudioIO.buildDatasetObject(parsed.columns, parsed.rows, parsed.meta || {});
-        this.applyDataset(ds, parsed.fileName || "Base_Usuario");
+        this.applyDataset(ds, parsed.fileName || this.tr("Base_Usuario", "User_Dataset", "Base_Usuario", "Base_Utilisateur", "Benutzerdaten"));
         return true;
       } catch {
         return false;
@@ -433,9 +443,9 @@
         const text = await resp.text();
         const ds = global.BivecStudioIO.parseDelimitedText(text);
         if (ds && ds.meta) ds.meta.fileName = entry.id + ".csv";
-        this.applyDataset(ds, entry.label);
+        this.applyDataset(ds, this.demoLabel(entry));
       } catch (e) {
-        this.showError("Error loading dataset: " + e.message);
+        this.showError(this.tr("Error al cargar dataset: ", "Error loading dataset: ", "Erro ao carregar dataset: ", "Erreur de chargement : ", "Fehler beim Laden des Datensatzes: ") + e.message);
       }
     }
 
@@ -444,7 +454,7 @@
       try {
         const ds = await global.BivecStudioIO.parseAnyFile(file);
         if (!ds || !ds.rows || !ds.rows.length) {
-          this.showError("El archivo no contiene filas válidas.");
+          this.showError(this.tr("El archivo no contiene filas válidas.", "The file contains no valid rows.", "O arquivo não contém linhas válidas.", "Le fichier ne contient aucune ligne valide.", "Die Datei enthält keine gültigen Zeilen."));
           return;
         }
         this.applyDataset(ds, file.name);
@@ -455,7 +465,7 @@
           else sessionStorage.removeItem("bivec:studio_user_file");
         } catch {}
       } catch (e) {
-        this.showError("Error leyendo archivo: " + e.message);
+        this.showError(this.tr("Error leyendo archivo: ", "Error reading file: ", "Erro ao ler arquivo: ", "Erreur de lecture du fichier : ", "Fehler beim Lesen der Datei: ") + e.message);
       }
     }
 
@@ -474,21 +484,32 @@
 
     detectHardware() {
       const hasWebGPU = typeof navigator !== "undefined" && "gpu" in navigator;
-      const ram = (typeof navigator !== "undefined" && navigator.deviceMemory) ? `${navigator.deviceMemory} GB RAM` : "RAM estándar";
-      const cores = (typeof navigator !== "undefined" && navigator.hardwareConcurrency) ? `${navigator.hardwareConcurrency} hilos CPU` : "CPU local";
+      const ram = (typeof navigator !== "undefined" && navigator.deviceMemory)
+        ? `${navigator.deviceMemory} GB RAM`
+        : this.tr("RAM estándar", "Standard RAM", "RAM padrão", "RAM standard", "Standard-RAM");
+      const cores = (typeof navigator !== "undefined" && navigator.hardwareConcurrency)
+        ? `${navigator.hardwareConcurrency} ${this.tr("hilos CPU", "CPU threads", "threads CPU", "threads CPU", "CPU-Threads")}`
+        : this.tr("CPU local", "Local CPU", "CPU local", "CPU local", "Lokale CPU");
       this.hw = { hasWebGPU, ram, cores };
     }
 
     renderShell() {
       const t = this.t;
-      const demoOpts = DEMO_DATASETS.map(d => `<option value="${d.id}">${esc(d.label)}</option>`).join("");
+      const demoOpts = DEMO_DATASETS.map(d => `<option value="${d.id}">${esc(this.demoLabel(d))}</option>`).join("");
+      const pricingNote = this.tr(
+        "Gratis: entrenamiento 100 % local, gráficos PNG 150 DPI, SVG, Word .docx y código Python/R/JSON MIT · Pago ($29/$149): Kit Anti-Revisor .zip 600 DPI TIFF + certificado SHA-256.",
+        "Free: 100% local training, 150 DPI PNG, SVG, Word .docx & MIT Python/R/JSON code · Paid ($29/$149): 600 DPI TIFF Anti-Reviewer .zip + SHA-256 certificate.",
+        "Grátis: treino 100% local, gráficos PNG 150 DPI, SVG, Word .docx e código Python/R/JSON MIT · Pago ($29/$149): Kit Anti-Revisor .zip 600 DPI TIFF + certificado SHA-256.",
+        "Gratuit : entraînement 100 % local, PNG 150 DPI, SVG, Word .docx et code Python/R/JSON MIT · Payant (29 $/149 $) : Kit Anti-Relecteur .zip 600 DPI TIFF + certificat SHA-256.",
+        "Kostenlos: 100 % lokales Training, 150-DPI-PNG, SVG, Word .docx & MIT-Python/R/JSON-Code · Kostenpflichtig (29 $/149 $): 600-DPI-TIFF Anti-Reviewer-.zip + SHA-256-Zertifikat."
+      );
       this.root.innerHTML = `
         <div class="bvc-st-panel" style="margin-bottom:14px;">
           <div class="bvc-st-bar" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
             <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0;max-width:100%;">
               <label class="bvc-st-btn primary" style="cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:9px;background:#0F172A;color:#FFF;font-size:.84rem;font-weight:700;max-width:100%;">
                 📂 ${esc(t.uploadBtn)}
-                <input id="mlFileIn" type="file" accept=".xlsx,.xls,.csv,.tsv,.sav,.zsav,.txt" style="display:none;" />
+                <input id="mlFileIn" type="file" accept=".xlsx,.xls,.csv,.tsv,.sav,.zsav,.txt" style="display:none;" aria-label="${esc(t.uploadBtn)}" />
               </label>
               <span id="mlDsMeta" style="font-size:.8rem;color:#475569;font-weight:600;word-break:break-word;"></span>
             </div>
@@ -497,6 +518,7 @@
               <select id="mlDemoSel" style="padding:8px 10px;border-radius:8px;border:1px solid #CBD5E1;font-size:.82rem;background:#FFF;color:#0F172A;min-width:0;max-width:100%;flex:1 1 180px;">${demoOpts}</select>
             </div>
           </div>
+          <div style="margin-top:8px;padding:7px 10px;border-radius:8px;background:#F8FAFC;border:1px solid #E2E8F0;font-size:.75rem;color:#475569;">ℹ️ ${esc(pricingNote)}</div>
           <div id="mlSheetWrap" style="margin-top:8px;display:none;"></div>
         </div>
 
@@ -515,9 +537,9 @@
                 <select id="mlTargetSel" style="width:100%;padding:9px 10px;border-radius:8px;border:1px solid #CBD5E1;font-size:.86rem;background:#FFF;"></select>
               </div>
               <div class="st-field" style="margin-top:10px;">
-                <label>${esc(t.predLbl)} <span id="mlPredCount" style="color:#0F766E;font-weight:700;"></span></label>
+                <label for="mlPredSearch">${esc(t.predLbl)} <span id="mlPredCount" style="color:#0F766E;font-weight:700;"></span></label>
                 <div style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
-                  <input id="mlPredSearch" type="search" class="st-col-search" placeholder="${esc(t.searchPh)}" style="flex:1;min-width:120px;" />
+                  <input id="mlPredSearch" type="search" class="st-col-search" placeholder="${esc(t.searchPh)}" aria-label="${esc(t.searchPh)}" style="flex:1;min-width:120px;" />
                   <button type="button" class="st-mini-btn" id="mlBtnMain">${esc(t.btnMain)}</button>
                   <button type="button" class="st-mini-btn" id="mlBtnAll">${esc(t.btnAll)}</button>
                   <button type="button" class="st-mini-btn" id="mlBtnClear">${esc(t.btnClear)}</button>
@@ -553,8 +575,8 @@
                 <div class="st-field">
                   <label for="mlFoldsSel">${esc(t.foldsLbl)}</label>
                   <select id="mlFoldsSel" style="width:100%;padding:7px 8px;border-radius:8px;border:1px solid #CBD5E1;font-size:.82rem;">
-                    <option value="3">3-Fold CV (rápido)</option>
-                    <option value="5" selected>5-Fold CV (estándar)</option>
+                    <option value="3">${esc(this.tr("3-Fold CV (rápido)", "3-Fold CV (fast)", "3-Fold CV (rápido)", "3-Fold CV (rapide)", "3-Fold CV (schnell)"))}</option>
+                    <option value="5" selected>${esc(this.tr("5-Fold CV (estándar)", "5-Fold CV (standard)", "5-Fold CV (padrão)", "5-Fold CV (standard)", "5-Fold CV (Standard)"))}</option>
                   </select>
                 </div>
               </div>
@@ -578,7 +600,7 @@
         </div>
 
         <div id="mlZoomModal" class="st-zoom-modal" style="display:none;" role="dialog" aria-modal="true">
-          <button type="button" id="mlZoomClose" class="st-zoom-close" aria-label="Cerrar">✕</button>
+          <button type="button" id="mlZoomClose" class="st-zoom-close" aria-label="${esc(this.tr("Cerrar", "Close", "Fechar", "Fermer", "Schließen"))}">✕</button>
           <div id="mlZoomInner" class="st-zoom-inner"></div>
         </div>
       `;
@@ -716,7 +738,8 @@
       }
       wrap.style.display = "block";
       const opts = meta.sheetNames.map(s => `<option value="${esc(s)}"${s === meta.sheetName ? " selected" : ""}>${esc(s)}</option>`).join("");
-      wrap.innerHTML = `<label style="font-size:.78rem;font-weight:700;color:#334155;margin-right:8px;">📑 Hoja Excel:</label><select id="mlSheetSel" style="padding:5px 8px;border-radius:6px;border:1px solid #CBD5E1;font-size:.8rem;">${opts}</select>`;
+      const sheetLbl = this.tr("Hoja Excel:", "Excel sheet:", "Planilha Excel:", "Feuille Excel :", "Excel-Blatt:");
+      wrap.innerHTML = `<label for="mlSheetSel" style="font-size:.78rem;font-weight:700;color:#334155;margin-right:8px;">📑 ${esc(sheetLbl)}</label><select id="mlSheetSel" aria-label="${esc(sheetLbl)}" style="padding:5px 8px;border-radius:6px;border:1px solid #CBD5E1;font-size:.8rem;">${opts}</select>`;
       wrap.querySelector("#mlSheetSel").addEventListener("change", async e => {
         const nextDs = await global.BivecStudioIO.parseXlsxBuffer(meta.rawBuffer, { sheetName: e.target.value, fileName: meta.fileName });
         nextDs.meta.rawBuffer = meta.rawBuffer;
@@ -727,14 +750,20 @@
     renderControls() {
       const $ = sel => this.root.querySelector(sel);
       if (this.dataset) {
-        $("#mlDsMeta").textContent = `${this.datasetName} · ${this.dataset.rows.length} filas · ${this.dataset.columns.length} cols`;
+        const rowsW = this.tr("filas", "rows", "linhas", "lignes", "Zeilen");
+        const colsW = this.tr("cols", "cols", "cols", "cols", "Spalten");
+        $("#mlDsMeta").textContent = `${this.datasetName} · ${this.dataset.rows.length} ${rowsW} · ${this.dataset.columns.length} ${colsW}`;
       }
       const usable = this.getUsableCols();
       const tSel = $("#mlTargetSel");
       const opts = [`<option value="__unsupervised__"${this.targetCol === "__unsupervised__" ? " selected" : ""}>${esc(this.t.unsupervisedOpt)}</option>`]
         .concat(usable.map(c => {
           const s = this.dataset.schema[c];
-          const tag = s.nUnique === 2 ? "Binaria" : (s.type === "numeric" ? "Numérica" : `${s.nUnique} clases`);
+          const tag = s.nUnique === 2
+            ? this.tr("Binaria", "Binary", "Binária", "Binaire", "Binär")
+            : (s.type === "numeric"
+              ? this.tr("Numérica", "Numeric", "Numérica", "Numérique", "Numerisch")
+              : `${s.nUnique} ${this.tr("clases", "classes", "classes", "classes", "Klassen")}`);
           return `<option value="${esc(c)}"${c === this.targetCol ? " selected" : ""}>${esc(c)} (${tag})</option>`;
         }));
       tSel.innerHTML = opts.join("");
@@ -760,7 +789,7 @@
 
       box.innerHTML = filtered.map(c => {
         const chk = selSet.has(c) ? " checked" : "";
-        return `<label class="st-col-chip${chk ? " checked" : ""}"><input type="checkbox" value="${esc(c)}"${chk}/><span>${esc(c)}</span></label>`;
+        return `<label class="st-col-chip${chk ? " checked" : ""}"><input type="checkbox" value="${esc(c)}" aria-label="${esc(c)}"${chk}/><span>${esc(c)}</span></label>`;
       }).join("");
       box.scrollTop = prevTop;
 
@@ -779,11 +808,13 @@
 
     renderLayerBuilder() {
       const box = this.root.querySelector("#mlLayerBuilder");
+      const neuronsLbl = this.tr("Neuronas capa", "Layer neurons", "Neurônios camada", "Neurones couche", "Neuronen Schicht");
+      const rmLbl = this.tr("Quitar capa", "Remove layer", "Remover camada", "Retirer la couche", "Schicht entfernen");
       const chips = this.nnLayers.map((units, i) => `
         <span class="ml-layer-chip">
           H${i + 1}
-          <input type="number" min="4" max="128" step="2" value="${units}" data-idx="${i}" aria-label="Neuronas capa ${i + 1}"/>
-          ${this.nnLayers.length > 1 ? `<button type="button" class="ml-layer-rm" data-rm="${i}" title="Quitar capa">×</button>` : ""}
+          <input type="number" min="4" max="128" step="2" value="${units}" data-idx="${i}" aria-label="${esc(neuronsLbl)} ${i + 1}"/>
+          ${this.nnLayers.length > 1 ? `<button type="button" class="ml-layer-rm" data-rm="${i}" title="${esc(rmLbl)}" aria-label="${esc(rmLbl)}">×</button>` : ""}
         </span>
       `).join(`<span style="color:#94A3B8;font-weight:700;">→</span>`);
       const addBtn = this.nnLayers.length < 5
@@ -852,7 +883,7 @@
             this.renderActiveTab();
           }
         } catch (err) {
-          this.showError("Error de entrenamiento: " + (err && err.message ? err.message : String(err)));
+          this.showError(this.tr("Error de entrenamiento: ", "Training error: ", "Erro de treinamento: ", "Erreur d'entraînement : ", "Trainingsfehler: ") + (err && err.message ? err.message : String(err)));
         } finally {
           this.isBusy = false;
           btn.disabled = false;
@@ -876,10 +907,10 @@
       const t = this.t;
       if (r.task === "unsupervised") {
         box.innerHTML = `
-          <div class="ml-kpi accent"><div class="ml-kpi-lbl">K-Means++ Óptimo</div><div class="ml-kpi-val">k = ${r.kmeans.k} clústeres</div><div class="ml-kpi-sub">Silhouette = ${r.kmeans.silhouette.toFixed(3)}</div></div>
-          <div class="ml-kpi purple"><div class="ml-kpi-lbl">Autoencoder Profundo</div><div class="ml-kpi-val">${r.autoencoder.nAnomalies} anomalías</div><div class="ml-kpi-sub">Umbral P95 MSE = ${r.autoencoder.thresholdP95.toFixed(3)}</div></div>
-          <div class="ml-kpi"><div class="ml-kpi-lbl">Arquitectura Neural</div><div class="ml-kpi-val">[${r.autoencoder.dims.join("-")}]</div><div class="ml-kpi-sub">${r.autoencoder.totalParams} parámetros MIT</div></div>
-          <div class="ml-kpi"><div class="ml-kpi-lbl">${esc(t.kpiMeta)}</div><div class="ml-kpi-val">n = ${r.nUsed}</div><div class="ml-kpi-sub">${r.elapsedMs} ms · 0 bytes subidos</div></div>
+          <div class="ml-kpi accent"><div class="ml-kpi-lbl">${esc(this.tr("K-Means++ Óptimo", "Optimal K-Means++", "K-Means++ Ótimo", "K-Means++ Optimal", "Optimales K-Means++"))}</div><div class="ml-kpi-val">k = ${r.kmeans.k} ${esc(this.tr("clústeres", "clusters", "clusters", "clusters", "Cluster"))}</div><div class="ml-kpi-sub">Silhouette = ${r.kmeans.silhouette.toFixed(3)}</div></div>
+          <div class="ml-kpi purple"><div class="ml-kpi-lbl">${esc(this.tr("Autoencoder Profundo", "Deep Autoencoder", "Autoencoder Profundo", "Auto-encodeur Profond", "Tiefer Autoencoder"))}</div><div class="ml-kpi-val">${r.autoencoder.nAnomalies} ${esc(this.tr("anomalías", "anomalies", "anomalias", "anomalies", "Anomalien"))}</div><div class="ml-kpi-sub">${esc(this.tr("Umbral", "Threshold", "Limiar", "Seuil", "Schwelle"))} P95 MSE = ${r.autoencoder.thresholdP95.toFixed(3)}</div></div>
+          <div class="ml-kpi"><div class="ml-kpi-lbl">${esc(this.tr("Arquitectura Neural", "Neural Architecture", "Arquitetura Neural", "Architecture Neuronale", "Neuronale Architektur"))}</div><div class="ml-kpi-val">[${r.autoencoder.dims.join("-")}]</div><div class="ml-kpi-sub">${r.autoencoder.totalParams} ${esc(this.tr("parámetros MIT", "MIT parameters", "parâmetros MIT", "paramètres MIT", "MIT-Parameter"))}</div></div>
+          <div class="ml-kpi"><div class="ml-kpi-lbl">${esc(t.kpiMeta)}</div><div class="ml-kpi-val">n = ${r.nUsed}</div><div class="ml-kpi-sub">${r.elapsedMs} ms · ${esc(this.tr("0 bytes subidos", "0 bytes uploaded", "0 bytes enviados", "0 octet envoyé", "0 Bytes hochgeladen"))}</div></div>
         `;
         return;
       }
@@ -888,9 +919,9 @@
       const nn = r.deepNN;
       box.innerHTML = `
         <div class="ml-kpi accent"><div class="ml-kpi-lbl">${esc(t.kpiWinner)}</div><div class="ml-kpi-val">${esc(w.label.split("(")[0].trim())}</div><div class="ml-kpi-sub">${mName} = ${w.metrics.primaryMetric.toFixed(3)} ± ${w.foldSd.toFixed(3)}</div></div>
-        <div class="ml-kpi"><div class="ml-kpi-lbl">${esc(t.kpiLift)}</div><div class="ml-kpi-val">+${r.liftOverBaseline.toFixed(3)}</div><div class="ml-kpi-sub">Base: ${r.baseline.metrics.primaryMetric.toFixed(3)} · ${r.kFolds}-Fold CV</div></div>
+        <div class="ml-kpi"><div class="ml-kpi-lbl">${esc(t.kpiLift)}</div><div class="ml-kpi-val">+${r.liftOverBaseline.toFixed(3)}</div><div class="ml-kpi-sub">${esc(this.tr("Base", "Baseline", "Base", "Base", "Basis"))}: ${r.baseline.metrics.primaryMetric.toFixed(3)} · ${r.kFolds}-Fold CV</div></div>
         <div class="ml-kpi purple"><div class="ml-kpi-lbl">${esc(t.kpiNN)}</div><div class="ml-kpi-val">${mName} = ${nn.cvMetrics.primaryMetric.toFixed(3)}</div><div class="ml-kpi-sub">[${nn.dims.join("-")}] · ${nn.totalParams} params</div></div>
-        <div class="ml-kpi"><div class="ml-kpi-lbl">${esc(t.kpiMeta)}</div><div class="ml-kpi-val">n = ${r.nUsed} (${r.task})</div><div class="ml-kpi-sub">${r.elapsedMs} ms · 100 % local</div></div>
+        <div class="ml-kpi"><div class="ml-kpi-lbl">${esc(t.kpiMeta)}</div><div class="ml-kpi-val">n = ${r.nUsed} (${r.task})</div><div class="ml-kpi-sub">${r.elapsedMs} ms · ${esc(this.tr("100 % local", "100% local", "100% local", "100 % local", "100 % lokal"))}</div></div>
       `;
     }
 
@@ -943,9 +974,10 @@
     renderTabAuto(body, r) {
       if (r.task === "unsupervised") {
         const diagSvg = global.BivecStudioMLCharts.renderDiagnosticsSvg(r);
-        const kRows = r.kScores.map(ks => `<tr><td>k = ${ks.k}</td><td>${ks.silhouette.toFixed(4)}</td><td>${ks.k === r.kmeans.k ? "★ Óptimo" : "—"}</td></tr>`).join("");
+        const optW = this.tr("★ Óptimo", "★ Optimal", "★ Ótimo", "★ Optimal", "★ Optimal");
+        const kRows = r.kScores.map(ks => `<tr><td>k = ${ks.k}</td><td>${ks.silhouette.toFixed(4)}</td><td>${ks.k === r.kmeans.k ? optW : "—"}</td></tr>`).join("");
         body.innerHTML = this.wrapSvgBlock(diagSvg, "unsup", "bivec_kmeans_autoencoder") + `
-          <div class="ml-table-wrap"><table class="ml-tbl"><thead><tr><th>Clústeres</th><th>Silhouette</th><th>Selección</th></tr></thead><tbody>${kRows}</tbody></table></div>
+          <div class="ml-table-wrap"><table class="ml-tbl"><thead><tr><th>${esc(this.tr("Clústeres", "Clusters", "Clusters", "Clusters", "Cluster"))}</th><th>Silhouette</th><th>${esc(this.tr("Selección", "Selection", "Seleção", "Sélection", "Auswahl"))}</th></tr></thead><tbody>${kRows}</tbody></table></div>
         `;
         this.wireSvgInteractions(body);
         return;
@@ -954,15 +986,20 @@
       const mainSvg = global.BivecStudioMLCharts.renderLeaderboardAndXaiSvg(r);
       const isBin = r.task === "binary";
       const isReg = r.task === "regression";
+      const thModel = esc(this.tr("Modelo", "Model", "Modelo", "Modèle", "Modell"));
+      const thLvl = esc(this.tr("Nivel", "Level", "Nível", "Niveau", "Stufe"));
+      const thAcc = esc(this.tr("Exactitud", "Accuracy", "Acurácia", "Précision", "Genauigkeit"));
       const headCols = isBin
-        ? "<th>Modelo</th><th>Nivel</th><th>AUC-ROC (CV)</th><th>Exactitud</th><th>F1</th><th>Brier</th>"
+        ? `<th>${thModel}</th><th>${thLvl}</th><th>AUC-ROC (CV)</th><th>${thAcc}</th><th>F1</th><th>Brier</th>`
         : (isReg
-          ? "<th>Modelo</th><th>Nivel</th><th>R² (CV)</th><th>RMSE</th><th>MAE</th><th>Pearson r</th>"
-          : "<th>Modelo</th><th>Nivel</th><th>F1-Macro (CV)</th><th>Exactitud</th><th>Log-Loss</th>");
+          ? `<th>${thModel}</th><th>${thLvl}</th><th>R² (CV)</th><th>RMSE</th><th>MAE</th><th>Pearson r</th>`
+          : `<th>${thModel}</th><th>${thLvl}</th><th>F1-Macro (CV)</th><th>${thAcc}</th><th>Log-Loss</th>`);
 
+      const lvlW = this.tr("Nivel", "Level", "Nível", "Niveau", "Stufe");
+      const baseW = this.tr("Base", "Baseline", "Base", "Base", "Basis");
       const rowsHtml = r.leaderboard.map(m => {
         const cls = m.id === r.winner.id ? "winner-row" : (m.id === "deep_mlp" ? "nn-row" : "");
-        const badge = m.level === 2 ? "🧠 Nivel 2" : (m.level === 1 ? "⚙️ Nivel 1" : "Base");
+        const badge = m.level === 2 ? `🧠 ${lvlW} 2` : (m.level === 1 ? `⚙️ ${lvlW} 1` : baseW);
         const met = m.metrics;
         const cells = isBin
           ? `<td>${met.auc.toFixed(3)} ± ${m.foldSd.toFixed(3)}</td><td>${(met.accuracy * 100).toFixed(1)}%</td><td>${met.f1.toFixed(3)}</td><td>${met.brier.toFixed(3)}</td>`
@@ -972,9 +1009,12 @@
         return `<tr class="${cls}"><td>${esc(m.label)}</td><td>${badge}</td>${cells}</tr>`;
       }).join("");
 
+      const ifW = this.tr("SI", "IF", "SE", "SI", "WENN");
+      const andW = this.tr(" Y ", " AND ", " E ", " ET ", " UND ");
+      const allW = this.tr("Todos los casos", "All cases", "Todos os casos", "Tous les cas", "Alle Fälle");
       const rulesHtml = (r.decisionRules || []).map(rl => `
         <div class="ml-rule-card">
-          <div><strong>SI</strong> ${rl.conditions.length ? esc(rl.conditions.join(" Y ")) : "Todos los casos"}</div>
+          <div><strong>${ifW}</strong> ${rl.conditions.length ? esc(rl.conditions.join(andW)) : esc(allW)}</div>
           <span class="ml-rule-out">→ ${esc(rl.outcome)}</span>
         </div>
       `).join("");
@@ -997,13 +1037,13 @@
 
       body.innerHTML = this.wrapSvgBlock(nnSvg, "nn", "bivec_deep_neural_network") + `
         <div class="ml-hw-bar">
-          <span class="ml-hw-pill ok">Capas: [${nnObj.dims.join(" → ")}]</span>
-          <span class="ml-hw-pill">Parámetros: ${nnObj.totalParams}</span>
-          <span class="ml-hw-pill">Épocas: ${nnObj.epochsTrained}${nnObj.bestEpoch ? ` (Mejor: #${nnObj.bestEpoch})` : ""}</span>
-          <span class="ml-hw-pill">Optimizador: Adam + Cosine LR</span>
-          <span class="ml-hw-pill">Licencia: MIT</span>
+          <span class="ml-hw-pill ok">${esc(this.tr("Capas", "Layers", "Camadas", "Couches", "Schichten"))}: [${nnObj.dims.join(" → ")}]</span>
+          <span class="ml-hw-pill">${esc(this.tr("Parámetros", "Parameters", "Parâmetros", "Paramètres", "Parameter"))}: ${nnObj.totalParams}</span>
+          <span class="ml-hw-pill">${esc(this.tr("Épocas", "Epochs", "Épocas", "Époques", "Epochen"))}: ${nnObj.epochsTrained}${nnObj.bestEpoch ? ` (${this.tr("Mejor", "Best", "Melhor", "Meilleure", "Beste")}: #${nnObj.bestEpoch})` : ""}</span>
+          <span class="ml-hw-pill">${esc(this.tr("Optimizador", "Optimizer", "Otimizador", "Optimiseur", "Optimierer"))}: Adam + Cosine LR</span>
+          <span class="ml-hw-pill">${esc(this.tr("Licencia", "License", "Licença", "Licence", "Lizenz"))}: MIT</span>
         </div>
-        ${nnImps.length ? `<div class="ml-table-wrap"><table class="ml-tbl"><thead><tr><th>Rango</th><th>Variable de entrada</th><th>Sensibilidad Neural (Δ)</th><th>Peso Relativo</th></tr></thead><tbody>${impRows}</tbody></table></div>` : ""}
+        ${nnImps.length ? `<div class="ml-table-wrap"><table class="ml-tbl"><thead><tr><th>${esc(this.tr("Rango", "Rank", "Posição", "Rang", "Rang"))}</th><th>${esc(this.tr("Variable de entrada", "Input feature", "Variável de entrada", "Variable d'entrée", "Eingangsmerkmal"))}</th><th>${esc(this.tr("Sensibilidad Neural (Δ)", "Neural Sensitivity (Δ)", "Sensibilidade Neural (Δ)", "Sensibilité Neuronale (Δ)", "Neuronale Sensitivität (Δ)"))}</th><th>${esc(this.tr("Peso Relativo", "Relative Weight", "Peso Relativo", "Poids Relatif", "Relatives Gewicht"))}</th></tr></thead><tbody>${impRows}</tbody></table></div>` : ""}
       `;
       this.wireSvgInteractions(body);
     }
@@ -1011,10 +1051,13 @@
     renderTabDiag(body, r) {
       const diagSvg = global.BivecStudioMLCharts.renderDiagnosticsSvg(r);
       if (r.task === "unsupervised") {
-        const rows = (r.autoencoder.topAnomalies || []).map(a => `<tr><td>Fila #${a.rowIndex}</td><td>Clúster ${a.cluster}</td><td><strong>${a.error.toFixed(4)}</strong></td><td>⚠️ Atípico (&gt; P95)</td></tr>`).join("");
+        const rowW = this.tr("Fila", "Row", "Linha", "Ligne", "Zeile");
+        const clW = this.tr("Clúster", "Cluster", "Cluster", "Cluster", "Cluster");
+        const outW = this.tr("⚠️ Atípico (&gt; P95)", "⚠️ Outlier (&gt; P95)", "⚠️ Atípico (&gt; P95)", "⚠️ Atypique (&gt; P95)", "⚠️ Ausreißer (&gt; P95)");
+        const rows = (r.autoencoder.topAnomalies || []).map(a => `<tr><td>${rowW} #${a.rowIndex}</td><td>${clW} ${a.cluster}</td><td><strong>${a.error.toFixed(4)}</strong></td><td>${outW}</td></tr>`).join("");
         body.innerHTML = this.wrapSvgBlock(diagSvg, "diag", "bivec_ml_diagnostics") + `
-          <h3 style="margin:8px 0 8px;font-size:.92rem;">🚨 Top casos atípicos detectados por el Autoencoder Profundo</h3>
-          <div class="ml-table-wrap"><table class="ml-tbl"><thead><tr><th>Caso</th><th>Clúster</th><th>Error MSE</th><th>Estado</th></tr></thead><tbody>${rows}</tbody></table></div>
+          <h3 style="margin:8px 0 8px;font-size:.92rem;">🚨 ${esc(this.tr("Top casos atípicos detectados por el Autoencoder Profundo", "Top anomalous cases detected by Deep Autoencoder", "Principais casos atípicos detectados pelo Autoencoder Profundo", "Principaux cas atypiques détectés par l'Auto-encodeur", "Top-Ausreißer erkannt durch den tiefen Autoencoder"))}</h3>
+          <div class="ml-table-wrap"><table class="ml-tbl"><thead><tr><th>${esc(this.tr("Caso", "Case", "Caso", "Cas", "Fall"))}</th><th>${clW}</th><th>${esc(this.tr("Error MSE", "MSE Error", "Erro MSE", "Erreur MSE", "MSE-Fehler"))}</th><th>${esc(this.tr("Estado", "Status", "Estado", "Statut", "Status"))}</th></tr></thead><tbody>${rows}</tbody></table></div>
         `;
         this.wireSvgInteractions(body);
         return;
@@ -1026,14 +1069,15 @@
         ? topCols.map(c => prep.specs.find(s => s.col === c)).filter(Boolean)
         : prep.specs.slice(0, 9);
 
-      const fieldsHtml = specsToShow.map(sp => {
+      const fieldsHtml = specsToShow.map((sp, sIdx) => {
         const cur = this.simInputs[sp.col];
+        const fid = `mlSimField_${sIdx}`;
         if (sp.kind === "numeric") {
           const step = (sp.max - sp.min) > 20 ? "1" : "0.1";
-          return `<div class="ml-whatif-field"><label title="${esc(sp.col)}">${esc(sp.col)}</label><input type="number" step="${step}" data-simcol="${esc(sp.col)}" value="${cur !== undefined ? cur : sp.median.toFixed(2)}"/></div>`;
+          return `<div class="ml-whatif-field"><label for="${fid}" title="${esc(sp.col)}">${esc(sp.col)}</label><input id="${fid}" aria-label="${esc(sp.col)}" type="number" step="${step}" data-simcol="${esc(sp.col)}" value="${cur !== undefined ? cur : sp.median.toFixed(2)}"/></div>`;
         }
         const opts = sp.levels.filter(l => l !== "__other__").map(l => `<option value="${esc(l)}"${String(cur) === l ? " selected" : ""}>${esc(l)}</option>`).join("");
-        return `<div class="ml-whatif-field"><label title="${esc(sp.col)}">${esc(sp.col)}</label><select data-simcol="${esc(sp.col)}">${opts}</select></div>`;
+        return `<div class="ml-whatif-field"><label for="${fid}" title="${esc(sp.col)}">${esc(sp.col)}</label><select id="${fid}" aria-label="${esc(sp.col)}" data-simcol="${esc(sp.col)}">${opts}</select></div>`;
       }).join("");
 
       body.innerHTML = this.wrapSvgBlock(diagSvg, "diag", "bivec_ml_diagnostics") + `
@@ -1089,7 +1133,7 @@
         <div>
           <div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:#94A3B8;">${esc(this.t.simPredLbl)} · ${esc(bundle.modelLabel)}</div>
           <div style="font-size:1.55rem;font-weight:800;margin-top:4px;color:#5EEAD4;">${mainDisplay}</div>
-          <div style="font-size:.75rem;color:#CBD5E1;margin-top:4px;">Objetivo: ${esc(this.lastRes.targetCol)}</div>
+          <div style="font-size:.75rem;color:#CBD5E1;margin-top:4px;">${esc(this.tr("Objetivo", "Target", "Alvo", "Cible", "Ziel"))}: ${esc(this.lastRes.targetCol)}</div>
         </div>
         <div>
           <div style="font-size:.74rem;font-weight:700;color:#CBD5E1;margin-bottom:4px;">${esc(this.t.simDrivers)}</div>
@@ -1100,22 +1144,31 @@
 
     renderTabLevel3(body) {
       const t = this.t;
+      const L = this.lang;
+      const tr = (es, en, pt, fr, de) => ({ es, en, pt, fr, de }[L] || en);
       const textCols = this.getTextCols();
       if (!this.selectedTextCol && textCols.length) this.selectedTextCol = textCols[0];
 
       const hwHtml = `
         <div class="ml-hw-bar">
-          <span class="ml-hw-pill ${this.hw.hasWebGPU ? "ok" : ""}">${this.hw.hasWebGPU ? "✅ WebGPU Detectado" : "⚙️ Modo WASM CPU (Universal)"}</span>
+          <span class="ml-hw-pill ${this.hw.hasWebGPU ? "ok" : ""}">${this.hw.hasWebGPU ? tr("✅ WebGPU disponible (fallback WASM)", "✅ WebGPU available (WASM fallback)", "✅ WebGPU disponível (fallback WASM)", "✅ WebGPU disponible (repli WASM)", "✅ WebGPU verfügbar (WASM-Fallback)") : tr("⚙️ Modo WASM CPU (Universal)", "⚙️ WASM CPU Mode (Universal)", "⚙️ Modo WASM CPU (Universal)", "⚙️ Mode WASM CPU (Universel)", "⚙️ WASM-CPU-Modus (Universell)")}</span>
           <span class="ml-hw-pill">💻 ${esc(this.hw.ram)}</span>
           <span class="ml-hw-pill">🧵 ${esc(this.hw.cores)}</span>
-          <span class="ml-hw-pill ok">🔒 0 bytes subidos · \$0 servidor</span>
+          <span class="ml-hw-pill ok">🔒 ${tr("0 bytes de datos subidos · $0 servidor", "0 data bytes uploaded · $0 server", "0 bytes de dados enviados · $0 servidor", "0 octet de données envoyé · 0 $ serveur", "0 Datenbytes hochgeladen · 0 $ Server")}</span>
         </div>
       `;
+      const cdnDisclosure = `<div style="padding:9px 12px;border-radius:9px;background:#F8FAFC;border:1px solid #CBD5E1;color:#334155;font-size:.78rem;line-height:1.45;margin-bottom:10px;">ℹ️ ${tr(
+        "<strong>Transparencia de red (Nivel 3 opcional):</strong> Niveles 1 y 2 son 100 % sin red. Al pulsar <em>Activar</em> abajo, tu navegador descarga el código <code>@huggingface/transformers</code> y los pesos abiertos Apache-2.0 (~23–68 MB) desde <code>cdn.jsdelivr.net</code> / <code>huggingface.co</code> a tu caché local (lote de hasta 300 textos / 512 carac.). <strong>Tus textos jamás salen de tu equipo.</strong>",
+        "<strong>Network transparency (opt-in Level 3):</strong> Levels 1 & 2 are 100% offline. Clicking <em>Activate</em> below downloads <code>@huggingface/transformers</code> and Apache-2.0 model weights (~23–68 MB) from <code>cdn.jsdelivr.net</code> / <code>huggingface.co</code> into your browser cache (up to 300 texts / 512 chars). <strong>Your text data never leaves your device.</strong>",
+        "<strong>Transparência de rede (Nível 3 opcional):</strong> Níveis 1 e 2 são 100% offline. Ao clicar em <em>Ativar</em> abaixo, o navegador baixa <code>@huggingface/transformers</code> e os pesos Apache-2.0 (~23–68 MB) de <code>cdn.jsdelivr.net</code> / <code>huggingface.co</code> para o cache local (até 300 textos / 512 carac.). <strong>Seus textos nunca saem do seu dispositivo.</strong>",
+        "<strong>Transparence réseau (Niveau 3 optionnel) :</strong> Les niveaux 1 et 2 sont 100 % hors ligne. Cliquer sur <em>Activer</em> télécharge <code>@huggingface/transformers</code> et les poids Apache-2.0 (~23–68 Mo) depuis <code>cdn.jsdelivr.net</code> / <code>huggingface.co</code> dans votre cache navigateur (jusqu'à 300 textes / 512 car.). <strong>Vos textes ne quittent jamais votre appareil.</strong>",
+        "<strong>Netzwerk-Transparenz (optionales Level 3):</strong> Level 1 & 2 laufen 100 % offline. Ein Klick auf <em>Aktivieren</em> lädt <code>@huggingface/transformers</code> und Apache-2.0-Gewichte (~23–68 MB) von <code>cdn.jsdelivr.net</code> / <code>huggingface.co</code> in Ihren Browser-Cache (bis 300 Texte / 512 Zeichen). <strong>Ihre Texte verlassen niemals Ihr Gerät.</strong>"
+      )}</div>`;
 
       const colPicker = textCols.length
         ? `<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;">
              <label for="mlTextColSel" style="font-size:.8rem;font-weight:700;color:#334155;">${esc(t.l3TextCol)}:</label>
-             <select id="mlTextColSel" style="padding:7px 10px;border-radius:8px;border:1px solid #CBD5E1;font-size:.84rem;">${textCols.map(c => `<option value="${esc(c)}"${c === this.selectedTextCol ? " selected" : ""}>${esc(c)}</option>`).join("")}</select>
+             <select id="mlTextColSel" aria-label="${esc(t.l3TextCol)}" style="padding:7px 10px;border-radius:8px;border:1px solid #CBD5E1;font-size:.84rem;">${textCols.map(c => `<option value="${esc(c)}"${c === this.selectedTextCol ? " selected" : ""}>${esc(c)}</option>`).join("")}</select>
              <button type="button" id="mlRunInstantNlp" class="st-mini-btn" style="background:#0F766E;color:#FFF;border-color:#0F766E;padding:8px 12px;">${esc(t.l3RunInstant)}</button>
            </div>`
         : `<div style="padding:12px;border-radius:10px;background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;font-size:.84rem;margin-bottom:12px;">💡 ${esc(t.l3NoText)}</div>`;
@@ -1123,18 +1176,19 @@
       body.innerHTML = `
         <p style="margin:0 0 10px;font-size:.84rem;color:#334155;line-height:1.5;">${esc(t.l3Intro)}</p>
         ${hwHtml}
+        ${cdnDisclosure}
         ${colPicker}
         <h3 style="margin:6px 0 4px;font-size:.9rem;color:#0F172A;">🤖 ${esc(t.l3OptInTitle)}</h3>
         <div class="ml-model-cards">
           <div class="ml-model-card">
-            <span class="ml-badge-mit">Apache-2.0 · ~23 MB · ONNX/WebGPU</span>
+            <span class="ml-badge-mit">Apache-2.0 · ~23 MB · ONNX / ${this.hw.hasWebGPU ? "WebGPU" : "WASM"}</span>
             <h4>${esc(t.l3Card1Title)}</h4>
             <p>${esc(t.l3Card1Desc)}</p>
             <div class="ml-progress" id="mlProgEmb"><div class="ml-progress-bar"></div></div>
             <button type="button" class="st-mini-btn" id="mlBtnHfEmb" ${!textCols.length ? "disabled" : ""}>⚡ ${esc(t.l3Activate)}</button>
           </div>
           <div class="ml-model-card">
-            <span class="ml-badge-mit">Apache-2.0 · ~68 MB · 5 Idiomas</span>
+            <span class="ml-badge-mit">Apache-2.0 · ~68 MB · 5 ${tr("Idiomas", "Languages", "Idiomas", "Langues", "Sprachen")}</span>
             <h4>${esc(t.l3Card2Title)}</h4>
             <p>${esc(t.l3Card2Desc)}</p>
             <div class="ml-progress" id="mlProgSent"><div class="ml-progress-bar"></div></div>
@@ -1171,15 +1225,39 @@
     }
 
     async runPretrainedTransformer(body, taskKind) {
+      const L = this.lang;
+      const tr = (es, en, pt, fr, de) => ({ es, en, pt, fr, de }[L] || en);
       const status = body.querySelector("#mlL3Status");
       const progBox = body.querySelector(taskKind === "embeddings" ? "#mlProgEmb" : "#mlProgSent");
       const progBar = progBox.querySelector(".ml-progress-bar");
-      const texts = this.dataset.rows.map(r => String(r[this.selectedTextCol] || "").trim()).filter(Boolean).slice(0, 120);
+      const MAX_L3_TEXTS = 300;
+      const MAX_L3_CHARS = 512;
+      const allTexts = this.dataset.rows.map(r => String(r[this.selectedTextCol] || "").trim()).filter(Boolean);
+      const texts = allTexts.slice(0, MAX_L3_TEXTS);
       if (!texts.length) return;
+      const truncatedCount = Math.max(0, allTexts.length - texts.length);
+      const truncatedChars = texts.filter(x => x.length > MAX_L3_CHARS).length;
+
+      // Deterministic mulberry32 PRNG for reproducible K-Means++ on Transformer embeddings
+      const makeSeededRng = (seed) => {
+        let a = seed >>> 0;
+        return () => {
+          a = (a + 0x6D2B79F5) >>> 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      };
 
       progBox.style.display = "block";
       progBar.style.width = "10%";
-      status.textContent = "⏳ Cargando runtime abierto @huggingface/transformers (ONNX/WASM)...";
+      status.textContent = tr(
+        "⏳ Cargando runtime abierto @huggingface/transformers desde cdn.jsdelivr.net...",
+        "⏳ Loading open runtime @huggingface/transformers from cdn.jsdelivr.net...",
+        "⏳ Carregando runtime aberto @huggingface/transformers de cdn.jsdelivr.net...",
+        "⏳ Chargement du moteur ouvert @huggingface/transformers depuis cdn.jsdelivr.net...",
+        "⏳ Lade offene Runtime @huggingface/transformers von cdn.jsdelivr.net..."
+      );
 
       try {
         if (!this.transformersMod) {
@@ -1193,40 +1271,77 @@
         const onProg = p => {
           if (p && typeof p.progress === "number") {
             progBar.style.width = `${Math.max(12, Math.min(96, Math.round(p.progress)))}%`;
-            status.textContent = `⬇ Descargando pesos abiertos a la caché de tu navegador (${Math.round(p.progress)}%)...`;
+            status.textContent = tr(
+              `⬇ Descargando pesos abiertos a tu caché local (${Math.round(p.progress)}%)...`,
+              `⬇ Downloading open weights to your browser cache (${Math.round(p.progress)}%)...`,
+              `⬇ Baixando pesos abertos para o cache local (${Math.round(p.progress)}%)...`,
+              `⬇ Téléchargement des poids ouverts dans votre cache (${Math.round(p.progress)} %)…`,
+              `⬇ Lade offene Modellgewichte in den Browser-Cache (${Math.round(p.progress)} %)...`
+            );
           }
         };
 
+        // Pass real device: "webgpu" when available, with automatic fallback to "wasm"
+        let activeDevice = this.hw.hasWebGPU ? "webgpu" : "wasm";
+        const loadPipeWithFallback = async (task, modelId) => {
+          if (activeDevice === "webgpu") {
+            try {
+              return await pipeline(task, modelId, { dtype: "q8", device: "webgpu", progress_callback: onProg });
+            } catch (_gpuErr) {
+              activeDevice = "wasm";
+            }
+          }
+          return await pipeline(task, modelId, { dtype: "q8", device: "wasm", progress_callback: onProg });
+        };
+
         if (taskKind === "embeddings") {
-          const extractor = await pipeline("feature-extraction", "Xenova/all-MiniLM-L6-v2", { dtype: "q8", progress_callback: onProg });
-          status.textContent = `🧠 Calculando embeddings neuronales 384-D en tu equipo (${texts.length} textos)...`;
+          const extractor = await loadPipeWithFallback("feature-extraction", "Xenova/all-MiniLM-L6-v2");
+          status.textContent = tr(
+            `🧠 Calculando embeddings neuronales 384-D en ${activeDevice.toUpperCase()} (${texts.length}/${allTexts.length} textos)...`,
+            `🧠 Computing 384-D neural embeddings on ${activeDevice.toUpperCase()} (${texts.length}/${allTexts.length} texts)...`,
+            `🧠 Calculando embeddings neurais 384-D em ${activeDevice.toUpperCase()} (${texts.length}/${allTexts.length} textos)...`,
+            `🧠 Calcul des embeddings neuronaux 384-D sur ${activeDevice.toUpperCase()} (${texts.length}/${allTexts.length} textes)...`,
+            `🧠 Berechne neuronale 384-D-Embeddings auf ${activeDevice.toUpperCase()} (${texts.length}/${allTexts.length} Texte)...`
+          );
           const vecs = [];
           for (let i = 0; i < texts.length; i++) {
-            const out = await extractor(texts[i], { pooling: "mean", normalize: true });
+            const out = await extractor(texts[i].slice(0, MAX_L3_CHARS), { pooling: "mean", normalize: true });
             vecs.push(Array.from(out.data));
           }
           const pca = global.BivecStudioML.computePCA2D(vecs);
-          const km = global.BivecStudioML.runKMeansPlusPlus(vecs, 3, () => Math.random());
+          const km = global.BivecStudioML.runKMeansPlusPlus(vecs, 3, makeSeededRng(42));
           const base = global.BivecStudioML.runInstantTextNLP(texts, 3, 42);
           this.lastNlpRes = {
             ...base,
-            engine: "Transformers.js · all-MiniLM-L6-v2 (384-D)",
+            engine: `Transformers.js · all-MiniLM-L6-v2 (384-D · ${activeDevice.toUpperCase()})`,
+            taskMode: "embeddings",
+            activeDevice,
+            processedCount: texts.length,
+            totalCorpusCount: allTexts.length,
+            truncatedCount,
+            truncatedChars,
             pca,
             kmeans: km,
             samples: texts.slice(0, 12).map((txt, i) => ({
               text: txt.slice(0, 160),
               cluster: km.labels[i] + 1,
-              sentiment: base.sentiments[i].label,
-              confidence: base.sentiments[i].score
+              sentiment: null,
+              confidence: null
             }))
           };
         } else {
-          const clf = await pipeline("sentiment-analysis", "Xenova/distilbert-base-multilingual-cased-sentiments-student", { dtype: "q8", progress_callback: onProg });
-          status.textContent = `🧠 Clasificando sentimiento multilingüe localmente (${texts.length} textos)...`;
+          const clf = await loadPipeWithFallback("sentiment-analysis", "Xenova/distilbert-base-multilingual-cased-sentiments-student");
+          status.textContent = tr(
+            `🧠 Clasificando sentimiento multilingüe en ${activeDevice.toUpperCase()} (${texts.length}/${allTexts.length} textos)...`,
+            `🧠 Classifying multilingual sentiment on ${activeDevice.toUpperCase()} (${texts.length}/${allTexts.length} texts)...`,
+            `🧠 Classificando sentimento multilíngue em ${activeDevice.toUpperCase()} (${texts.length}/${allTexts.length} textos)...`,
+            `🧠 Classification du sentiment multilingue sur ${activeDevice.toUpperCase()} (${texts.length}/${allTexts.length} textes)...`,
+            `🧠 Klassifiziere mehrsprachiges Sentiment auf ${activeDevice.toUpperCase()} (${texts.length}/${allTexts.length} Texte)...`
+          );
           const sentCounts = { Positive: 0, Neutral: 0, Negative: 0 };
           const sentiments = [];
           for (let i = 0; i < texts.length; i++) {
-            const out = await clf(texts[i].slice(0, 420));
+            const out = await clf(texts[i].slice(0, MAX_L3_CHARS));
             const rawLbl = String((out && out[0] && out[0].label) || "neutral").toLowerCase();
             const norm = rawLbl.includes("pos") ? "Positive" : (rawLbl.includes("neg") ? "Negative" : "Neutral");
             sentCounts[norm]++;
@@ -1235,7 +1350,13 @@
           const base = global.BivecStudioML.runInstantTextNLP(texts, 3, 42);
           this.lastNlpRes = {
             ...base,
-            engine: "Transformers.js · DistilBERT Multilingüe",
+            engine: `Transformers.js · DistilBERT (${activeDevice.toUpperCase()})`,
+            taskMode: "sentiment",
+            activeDevice,
+            processedCount: texts.length,
+            totalCorpusCount: allTexts.length,
+            truncatedCount,
+            truncatedChars,
             sentiments,
             sentCounts,
             samples: texts.slice(0, 12).map((txt, i) => ({
@@ -1247,24 +1368,56 @@
           };
         }
         progBar.style.width = "100%";
-        status.textContent = "✅ Modelo abierto ejecutado 100 % local en tu navegador (0 bytes subidos).";
+        const capWarn = (truncatedCount > 0 || truncatedChars > 0)
+          ? tr(
+              ` · Aviso de lote: se analizaron ${texts.length} de ${allTexts.length} textos (máx. ${MAX_L3_CHARS} caracteres/texto).`,
+              ` · Batch notice: analyzed ${texts.length} of ${allTexts.length} texts (max ${MAX_L3_CHARS} chars/text).`,
+              ` · Aviso de lote: analisados ${texts.length} de ${allTexts.length} textos (máx. ${MAX_L3_CHARS} carac./texto).`,
+              ` · Avis de lot : ${texts.length} sur ${allTexts.length} textes analysés (max ${MAX_L3_CHARS} car./texte).`,
+              ` · Batch-Hinweis: ${texts.length} von ${allTexts.length} Texten analysiert (max. ${MAX_L3_CHARS} Zeichen/Text).`
+            )
+          : "";
+        status.textContent = tr(
+          `✅ Modelo abierto ejecutado localmente en ${activeDevice.toUpperCase()} (0 bytes de tus datos enviados).${capWarn}`,
+          `✅ Open model executed locally on ${activeDevice.toUpperCase()} (0 bytes of your data uploaded).${capWarn}`,
+          `✅ Modelo aberto executado localmente em ${activeDevice.toUpperCase()} (0 bytes dos seus dados enviados).${capWarn}`,
+          `✅ Modèle ouvert exécuté localement sur ${activeDevice.toUpperCase()} (0 octet de vos données envoyé).${capWarn}`,
+          `✅ Offenes Modell lokal auf ${activeDevice.toUpperCase()} ausgeführt (0 Bytes Ihrer Daten hochgeladen).${capWarn}`
+        );
         this.renderLevel3Output(body);
       } catch (err) {
-        status.textContent = `⚠️ No se pudo cargar el modelo ONNX remoto (${err.message}). El motor instantáneo 0-MB sigue activo abajo.`;
+        status.textContent = tr(
+          `⚠️ No se pudo cargar el modelo ONNX remoto (${err.message}). El motor instantáneo 0-MB sigue activo abajo.`,
+          `⚠️ Could not load remote ONNX model (${err.message}). The 0-MB instant local engine remains active below.`,
+          `⚠️ Não foi possível carregar o modelo ONNX remoto (${err.message}). O motor instantâneo 0-MB segue ativo abaixo.`,
+          `⚠️ Impossible de charger le modèle ONNX distant (${err.message}). Le moteur local instantané 0 Mo reste actif ci-dessous.`,
+          `⚠️ Externes ONNX-Modell konnte nicht geladen werden (${err.message}). Die lokale 0-MB-Engine bleibt unten aktiv.`
+        );
       }
     }
 
     renderLevel3Output(body) {
+      const L = this.lang;
+      const tr = (es, en, pt, fr, de) => ({ es, en, pt, fr, de }[L] || en);
       const out = body.querySelector("#mlL3Output");
       if (!out || !this.lastNlpRes) return;
       const nlp = this.lastNlpRes;
       const semSvg = global.BivecStudioMLCharts.renderSemanticMapSvg(nlp);
-      const termsHtml = (nlp.clusterTerms || []).map((terms, i) => `<span class="ml-hw-pill"><strong>Clúster ${i + 1}:</strong> ${esc(terms.join(", ") || "—")}</span>`).join("");
-      const sampleRows = (nlp.samples || []).map(s => `<tr><td>Clúster ${s.cluster}</td><td><strong>${esc(s.sentiment)}</strong> (${Math.round(s.confidence * 100)}%)</td><td style="white-space:normal;min-width:220px;">${esc(s.text)}</td></tr>`).join("");
+      const cWord = tr("Clúster", "Cluster", "Cluster", "Cluster", "Cluster");
+      const termsHtml = (nlp.clusterTerms || []).map((terms, i) => `<span class="ml-hw-pill"><strong>${cWord} ${i + 1}:</strong> ${esc(terms.join(", ") || "—")}</span>`).join("");
+      const sentColHead = nlp.taskMode === "embeddings"
+        ? tr("Sentimiento (no activado)", "Sentiment (not run)", "Sentimento (não ativado)", "Sentiment (non exécuté)", "Sentiment (nicht aktiv)")
+        : (nlp.taskMode === "sentiment"
+          ? tr("Sentimiento (DistilBERT)", "Sentiment (DistilBERT)", "Sentimento (DistilBERT)", "Sentiment (DistilBERT)", "Sentiment (DistilBERT)")
+          : tr("Sentimiento (léxico 0-MB)", "Sentiment (0-MB lexical)", "Sentimento (léxico 0-MB)", "Sentiment (lexical 0 Mo)", "Sentiment (0-MB-Lexikon)"));
+      const sampleRows = (nlp.samples || []).map(s => {
+        const sentCell = s.sentiment ? `<strong>${esc(s.sentiment)}</strong> (${Math.round(s.confidence * 100)}%)` : `<span style="color:#64748B;">—</span>`;
+        return `<tr><td>${cWord} ${s.cluster}</td><td>${sentCell}</td><td style="white-space:normal;min-width:220px;">${esc(s.text)}</td></tr>`;
+      }).join("");
 
       out.innerHTML = this.wrapSvgBlock(semSvg, "l3", "bivec_semantic_map") + `
         <div class="ml-hw-bar">${termsHtml}</div>
-        <div class="ml-table-wrap"><table class="ml-tbl"><thead><tr><th>Clúster</th><th>Sentimiento</th><th>Muestra de texto</th></tr></thead><tbody>${sampleRows}</tbody></table></div>
+        <div class="ml-table-wrap"><table class="ml-tbl"><thead><tr><th>${cWord}</th><th>${sentColHead}</th><th>${tr("Muestra de texto", "Text sample", "Amostra de texto", "Extrait de texte", "Textprobe")}</th></tr></thead><tbody>${sampleRows}</tbody></table></div>
       `;
       this.wireSvgInteractions(out);
     }

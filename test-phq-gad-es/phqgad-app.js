@@ -309,7 +309,15 @@ function _loadProgressTTL() {
   } catch(e) { return null; }
 }
 function saveLocalProgress() {
-  try { _progressStore().setItem(_progressKey(), JSON.stringify({ mode:STATE.mode, answers:STATE.answers, rts:STATE.rts, paradata:STATE.paradata || {}, nudgeCount:STATE.nudgeCount || 0, qIdx:STATE.qIdx, startedAt:STATE.startedAt, subId:STATE.submissionId, savedAt:Date.now() })); } catch(e) {}
+  try {
+    _progressStore().setItem(_progressKey(), JSON.stringify({ mode:STATE.mode, answers:STATE.answers, rts:STATE.rts, paradata:STATE.paradata || {}, nudgeCount:STATE.nudgeCount || 0, qIdx:STATE.qIdx, startedAt:STATE.startedAt, subId:STATE.submissionId, savedAt:Date.now() }));
+  } catch(e) {
+    console.warn("[BIVEC PHQ/GAD] Could not persist progress:", e);
+    if (e && e.name === "QuotaExceededError" && !saveLocalProgress._warned && typeof showToast === "function") {
+      saveLocalProgress._warned = true;
+      showToast("Almacenamiento local lleno: evita cerrar esta pestaña hasta finalizar el cuestionario.", true);
+    }
+  }
 }
 function clearLocalProgress() {
   try { localStorage.removeItem(_progressKey()); } catch(e) {}
@@ -1843,7 +1851,10 @@ async function handleInlineLogoUpload(inp) {
         const rd = getReportDefaults();
         rd.logo = dataUrl;
         localStorage.setItem("bivec:report_defaults", JSON.stringify(rd));
-      } catch(e) {}
+      } catch(e) {
+        console.warn("[BIVEC PHQ/GAD] Local logo storage failed:", e);
+        showToast("Espacio local lleno en tu navegador: el logo se usará en esta sesión pero puede no guardarse localmente.", true);
+      }
       if (STATE.panelData && STATE.panelData.workspace_defaults) STATE.panelData.workspace_defaults.logo = dataUrl;
       const tok = localStorage.getItem("bivec:session") || "";
       let cloudOk = true;
@@ -3818,7 +3829,10 @@ function openPanelConsentAnexo() {
   const d = STATE.panelData || {};
   const st = d.study || {};
   const wsDef = d.workspace_defaults || {};
-  loadScript("https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js").catch(() => {}).finally(() => {
+  loadScript("https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js").catch((err) => {
+    console.warn("[BIVEC PHQ/GAD] jsPDF load failed:", err);
+    showToast("No se pudo precargar el motor PDF. Comprueba tu conexión antes de descargar el anexo.", true);
+  }).finally(() => {
     window.BivecConsent.openAnexoModal({
       study: st,
       consentAudit: d.consent_audit || {},
@@ -3836,7 +3850,10 @@ function openPanelVerificationAnexo() {
   const d = STATE.panelData || {};
   const st = d.study || {};
   const wsDef = d.workspace_defaults || {};
-  loadScript("https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js").catch(() => {}).finally(() => {
+  loadScript("https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js").catch((err) => {
+    console.warn("[BIVEC PHQ/GAD] jsPDF load failed:", err);
+    showToast("No se pudo precargar el motor PDF. Comprueba tu conexión antes de descargar el certificado.", true);
+  }).finally(() => {
     window.BivecConsent.openVerificationAnnexModal({
       study: st,
       consentAudit: d.consent_audit || {},

@@ -1,21 +1,40 @@
-/* BIVEC Studio v21 — IRaMuTeQ / Reinert Web 2.0 Engine (CHD + 2D AFC + Illustrative Variables + Linked UCE Quotes)
- * 100% browser-local · Supports PT, ES, FR, EN (+ DE fallback) · Accepts Excel/CSV, Word .docx, Raw Text, or Classic **** .txt */
+/* BIVEC Studio v27.0 — Lexical Hierarchical Classification Engine inspired by Reinert (CHD + 2D AFC + Illustrative Variables + Linked UCE Quotes)
+ * 100% browser-local · Lightweight 5-language suffix stemming (distinct from desktop IRaMuTeQ morphological dictionaries) */
 (function (global) {
   "use strict";
 
   const STOPWORDS = {
     pt: new Set("a,o,as,os,de,do,da,dos,das,em,no,na,nos,nas,por,pelo,pela,pelos,pelas,para,com,sem,sob,sobre,entre,até,após,desde,contra,que,quem,qual,quais,onde,quando,como,porque,pois,mas,porém,todavia,contudo,entretanto,ou,nem,se,caso,e,é,são,foi,foram,ser,estar,está,estão,estava,estou,sou,somos,ter,tem,têm,tenho,tinha,tinham,haver,há,fazer,faz,faço,fazemos,pode,posso,podem,um,uma,uns,umas,este,esta,estes,estas,esse,essa,esses,essas,aquele,aquela,isto,isso,aquilo,meu,minha,meus,minhas,seu,sua,seus,suas,nosso,nossa,nossos,nossas,eu,tu,você,vocês,ele,ela,nós,eles,elas,me,te,se,lhe,nos,não,sim,mais,menos,muito,muita,muitos,muitas,pouco,pouca,poucos,poucas,todo,toda,todos,todas,outro,outra,outros,outras,mesmo,mesma,já,ainda,sempre,nunca,também,apenas,só,somente,bem,mal,aqui,ali,lá,assim,então,né,tipo,tá,pra,pro,ao,aos,à,às,num,numa,desse,dessa,deste,desta,disso,disto,cada,durante,quase,vez,vezes,dia,dias,algo,alguém,coisa,coisas".split(",")),
-    es: new Set("el,la,los,las,un,una,unos,unas,de,del,al,a,en,por,para,con,sin,sobre,entre,hasta,desde,contra,tras,durante,mediante,según,que,quien,quienes,cual,cuales,donde,cuando,como,porque,pues,pero,sino,aunque,mas,o,u,ni,si,sí,no,y,e,es,son,fue,fueron,ser,soy,somos,estar,está,están,estaba,estoy,estamos,tener,tiene,tienen,tenía,tengo,tenemos,haber,hay,hacer,hace,hago,hacemos,puede,puedo,pueden,poder,este,esta,estos,estas,ese,esa,esos,esas,aquel,aquella,esto,eso,aquello,mi,mis,tu,tus,su,sus,nuestro,nuestra,nuestros,nuestras,yo,tú,él,ella,nosotros,ellos,ellas,me,te,se,le,les,nos,lo,más,menos,muy,mucho,mucha,muchos,muchas,poco,poca,pocos,pocas,todo,toda,todos,todas,otro,otra,otros,otras,mismo,misma,ya,aún,todavía,siempre,nunca,también,solo,sólo,apenas,bien,mal,aquí,allí,así,entonces,bueno,cada,casi,vez,veces,hacia,algo,algún,alguna,algunos,alguien,cosa,cosas,creo,siento".split(",")),
+    es: new Set("el,la,los,las,un,una,unos,unas,de,del,al,a,en,por,para,con,sin,sobre,entre,hasta,desde,contra,tras,durante,mediante,según,que,quien,quienes,cual,cuales,donde,cuando,como,porque,pues,pero,sino,aunque,mas,o,u,ni,si,sí,no,y,e,es,son,fue,fueron,ser,soy,somos,estar,está,están,estaba,estoy,estamos,tener,tiene,tienen,tenía,tengo,tenemos,haber,hay,hacer,hace,hago,hacemos,puede,puedo,pueden,poder,este,esta,estos,estas,ese,esa,esos,esas,aquel,aquella,esto,eso,aquello,mi,mis,tu,tus,su,sus,nuestro,nuestra,nuestros,nuestras,yo,tú,él,ella,nosotros,ellos,ellas,me,te,se,le,les,nos,lo,más,menos,muy,mucho,mucha,muchos,muchas,poco,poca,pocos,pocas,todo,toda,todos,todas,otro,otra,otros,otras,mismo,misma,ya,aún,todavía,siempre,nunca,también,solo,sólo,apenas,bien,mal,aquí,allí,así,entonces,bueno,cada,casi,vez,veces,hacia,algo,algún,alguna,algunos,alguien,cosa,cosas".split(",")),
     fr: new Set("le,la,les,un,une,des,du,de,d,au,aux,à,en,dans,par,pour,avec,sans,sur,sous,entre,vers,chez,depuis,pendant,contre,selon,que,qui,quoi,dont,où,quand,comment,pourquoi,car,mais,ou,et,donc,or,ni,si,ne,pas,non,oui,ce,cet,cette,ces,cela,ceci,ça,mon,ma,mes,ton,ta,tes,son,sa,ses,notre,nos,votre,vos,leur,leurs,je,tu,il,elle,on,nous,vous,ils,elles,me,te,se,lui,y,est,sont,été,être,suis,sommes,avoir,a,ont,avait,ai,fait,faire,peut,peux,peuvent,plus,moins,très,trop,peu,beaucoup,tout,toute,tous,toutes,autre,autres,même,mêmes,déjà,encore,toujours,jamais,aussi,seulement,bien,mal,ici,là,ainsi,alors,chaque,presque,fois,lors,après,avant,reste,restent,quelque,choses".split(",")),
     en: new Set("the,a,an,and,or,but,nor,so,yet,for,of,in,on,at,to,from,by,with,without,about,above,below,into,through,during,before,after,under,between,among,against,is,are,was,were,be,been,being,am,have,has,had,do,does,did,don,didn,doesn,wasn,weren,isn,aren,couldn,wouldn,shouldn,haven,hasn,won,can,will,would,shall,should,could,may,might,must,this,that,these,those,i,you,he,she,it,we,they,me,him,her,us,them,my,your,his,its,our,their,mine,yours,ours,theirs,who,whom,which,what,where,when,why,how,all,any,both,each,few,more,most,other,some,such,no,not,only,own,same,than,too,very,just,also,even,still,already,never,always,well,here,there,then,thus,much,many,often,remain,remains,really,thing,things,something".split(",")),
     de: new Set("der,die,das,den,dem,des,ein,eine,einer,einem,einen,eines,und,oder,aber,doch,denn,weil,dass,ob,wenn,als,wie,wo,wann,warum,in,im,an,am,auf,aus,bei,mit,nach,seit,von,vom,zu,zum,zur,für,gegen,ohne,um,über,unter,vor,hinter,zwischen,durch,ist,sind,war,waren,bin,sein,haben,hat,hatte,habe,werden,wird,wurde,kann,können,muss,müssen,ich,du,er,sie,es,wir,ihr,mein,dein,sein,unser,euer,nicht,kein,keine,sehr,mehr,viel,viele,alle,auch,noch,schon,nur,immer,nie,hier,dort,dann,so,etwas".split(","))
   };
 
+  // Scientific, technical & domain-critical 2-letter acronyms preserved during tokenization
+  const KEEP_2LETTER = new Set(["ia","ai","ph","o2","ti","ml","rr","ci","ic","iq","hr","or","km","sd","rh","it","bi","qa","qr","db","os","tv","pc","ip","ux","ui","fe","co"]);
+
   function stripAccents(s) {
     return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   }
 
-  // Gentle suffix normalization that groups obvious plurals/inflections while preserving clean real surface labels
+  // Exact 1-df chi-square survival function: P(X^2_1 >= x) = erfc(sqrt(x / 2))
+  function erfcApprox(x) {
+    const z = Math.abs(x);
+    const t = 1 / (1 + 0.5 * z);
+    const ans = t * Math.exp(-z * z - 1.26551223 + t * (1.00002368 + t * (0.37409196 + t * (0.09678418 +
+      t * (-0.18628806 + t * (0.27886807 + t * (-1.13520398 + t * (1.48851587 + t * (-0.82215223 + t * 0.17087277)))))))));
+    return x >= 0 ? ans : 2 - ans;
+  }
+  function chi2Df1P(chi2) {
+    if (!Number.isFinite(chi2) || chi2 <= 0) return 1;
+    if (global.BivecStudioStats && typeof global.BivecStudioStats.chi2Sf === "function") {
+      return global.BivecStudioStats.chi2Sf(chi2, 1);
+    }
+    return Math.min(1, Math.max(0, erfcApprox(Math.sqrt(chi2 / 2))));
+  }
+
+  // Lightweight suffix normalization across ES, PT, FR, EN, DE (note: not a full morphological dictionary)
   function normalizeRoot(word, lang) {
     let w = stripAccents(word);
     if (w.length <= 4) return w;
@@ -26,27 +45,46 @@
       if (w.endsWith("eis") && w.length > 5) return w.slice(0, -3) + "el";
       if (w.endsWith("res") && w.length > 5) return w.slice(0, -2);
       if (w.endsWith("mente") && w.length > 8) return w.slice(0, -5);
+      if (w.endsWith("ando") && w.length > 7) return w.slice(0, -4) + "ar";
+      if (w.endsWith("endo") && w.length > 7) return w.slice(0, -4) + "er";
+      if (w.endsWith("indo") && w.length > 7) return w.slice(0, -4) + "ir";
       if (w.endsWith("s") && !w.endsWith("ss") && w.length > 4) return w.slice(0, -1);
     } else if (lang === "es") {
       if (w.endsWith("ciones") && w.length > 7) return w.slice(0, -2);
       if (w.endsWith("mente") && w.length > 8) return w.slice(0, -5);
       if (w.endsWith("ces") && w.length > 5) return w.slice(0, -3) + "z";
+      if (w.endsWith("ando") && w.length > 7) return w.slice(0, -4) + "ar";
+      if (w.endsWith("iendo") && w.length > 8) return w.slice(0, -5) + "er";
       if (w.endsWith("es") && w.length > 6 && /[rlndz]$/.test(w.slice(0, -2))) return w.slice(0, -2);
       if (w.endsWith("s") && w.length > 4) return w.slice(0, -1);
     } else if (lang === "fr") {
       if (w.endsWith("eaux") && w.length > 5) return w.slice(0, -1);
       if (w.endsWith("aux") && w.length > 5) return w.slice(0, -3) + "al";
+      if (w.endsWith("tions") && w.length > 7) return w.slice(0, -1);
       if (w.endsWith("ment") && w.length > 8) return w.slice(0, -4);
+      if (w.endsWith("ant") && w.length > 6) return w.slice(0, -3) + "er";
       if (w.endsWith("s") && w.length > 4) return w.slice(0, -1);
       if (w.endsWith("x") && w.length > 5) return w.slice(0, -1);
     } else if (lang === "en") {
       if (w.endsWith("ies") && w.length > 5) return w.slice(0, -3) + "y";
+      if (w.endsWith("ation") && w.length > 8) return w.slice(0, -5) + "e";
+      if (w.endsWith("ment") && w.length > 7) return w.slice(0, -4);
       if (w.endsWith("ing") && w.length > 6) return w.slice(0, -3);
       if (w.endsWith("ed") && w.length > 5) return w.slice(0, -2);
+      if (w.endsWith("ly") && w.length > 6) return w.slice(0, -2);
       if (w.endsWith("s") && !w.endsWith("ss") && w.length > 4) return w.slice(0, -1);
     } else if (lang === "de") {
       if (w.endsWith("ungen") && w.length > 7) return w.slice(0, -2);
+      if (w.endsWith("heiten") && w.length > 8) return w.slice(0, -2);
+      if (w.endsWith("keiten") && w.length > 8) return w.slice(0, -2);
+      if (w.endsWith("ischen") && w.length > 8) return w.slice(0, -2);
+      if (w.endsWith("lichen") && w.length > 8) return w.slice(0, -2);
+      if (w.endsWith("ieren") && w.length > 7) return w.slice(0, -2);
+      if (w.endsWith("ern") && w.length > 6) return w.slice(0, -1);
+      if (w.endsWith("ten") && w.length > 6) return w.slice(0, -2);
       if (w.endsWith("en") && w.length > 6) return w.slice(0, -2);
+      if (w.endsWith("er") && w.length > 6) return w.slice(0, -2);
+      if (w.endsWith("es") && w.length > 6) return w.slice(0, -2);
     }
     return w;
   }
@@ -124,14 +162,16 @@
     const segTokens = [];
 
     for (const seg of segments) {
-      const words = (seg.text.match(/[A-Za-z\u00C0-\u024F]{3,}/g) || []);
+      const words = (seg.text.match(/[A-Za-z0-9\u00C0-\u024F]{2,}/g) || []);
       const rootsInSeg = new Set();
       for (const raw of words) {
         const low = raw.toLowerCase();
         const plain = stripAccents(low);
-        if (sw.has(low) || sw.has(plain) || /^\d+$/.test(low)) continue;
-        const root = normalizeRoot(low, lang);
-        if (root.length < 3 || sw.has(root)) continue;
+        if (/^\d+$/.test(low)) continue;
+        if (low.length === 2 && !KEEP_2LETTER.has(plain)) continue;
+        if (sw.has(low) || sw.has(plain)) continue;
+        const root = low.length === 2 ? plain : normalizeRoot(low, lang);
+        if ((root.length < 3 && !KEEP_2LETTER.has(root)) || sw.has(root)) continue;
         rootsInSeg.add(root);
         if (!rootSurface.has(root)) rootSurface.set(root, new Map());
         const sm = rootSurface.get(root);
@@ -327,11 +367,11 @@
     return left.length >= 3 && right.length >= 3 ? [left, right] : null;
   }
 
-  // Run full Reinert CHD + 2D AFC + Illustrative Variables + Linked Quotes
+  // Run Lexical Hierarchical Classification inspired by Reinert (single-pass bipartition + 2D AFC + Linked Quotes)
   function runReinertCHD(input, opts) {
     opts = opts || {};
     const lang = (opts.lang || "es").slice(0, 2).toLowerCase();
-    const targetK = Math.max(2, Math.min(6, Number(opts.k || 4)));
+    const targetK = Math.max(2, Math.min(8, Number(opts.k || 4)));
     const segSize = Number(opts.segSize || 36);
     const minFreq = Number(opts.minFreq || 2);
     const customStop = opts.customStop || [];
@@ -343,10 +383,18 @@
     const validSegs = [];
     for (let i = 0; i < segments.length; i++) if (dfm.rows[i].length >= 2) validSegs.push(i);
     if (validSegs.length < 6 || dfm.V < 4) {
-      return { error: "Corpus too small for Reinert CHD (need ≥ 6 rich segments)", totalSegments: segments.length, classifiedCount: 0, retentionPct: 0, classes: [], afc: { points: [], var1: 0, var2: 0 } };
+      const errMap = {
+        es: "Corpus demasiado pequeño para la clasificación jerárquica (se requieren ≥ 6 segmentos con vocabulario suficiente).",
+        pt: "Corpus muito pequeno para classificação hierárquica (são necessários ≥ 6 segmentos com vocabulário suficiente).",
+        fr: "Corpus trop court pour la classification hiérarchique (≥ 6 segments riches requis).",
+        de: "Korpus zu klein für die hierarchische Klassifikation (mindestens 6 inhaltsreiche Segmente erforderlich).",
+        en: "Corpus too small for hierarchical lexical classification (need ≥ 6 rich segments)."
+      };
+      return { error: errMap[lang] || errMap.en, totalSegments: segments.length, classifiedCount: 0, retentionPct: 0, classes: [], afc: { points: [], var1: 0, var2: 0 } };
     }
 
-    // Recursive Reinert splitting of the largest class until targetK classes
+    // Recursive single-pass bipartition of the largest class until targetK classes
+    // (Note: lightweight browser-local implementation inspired by Reinert, without desktop IRaMuTeQ double-grid crossing)
     let clusters = [validSegs.slice()];
     while (clusters.length < targetK) {
       clusters.sort((a, b) => b.length - a.length);
@@ -362,12 +410,11 @@
       if (!splitDone) break;
     }
 
-    // Optional Double Classification stability filter (re-verify segment alignment via class chi2 profiles)
     const K = clusters.length;
     const segClass = new Int32Array(segments.length).fill(0);
     clusters.forEach((cl, idx) => cl.forEach(si => { segClass[si] = idx + 1; }));
 
-    // Compute per-class lexical profiles (chi2, p, frequency, illustrative *variables, verbatim UCE quotes)
+    // Compute per-class lexical profiles (chi2, exact df=1 p-value, frequency, illustrative *variables, verbatim UCE quotes)
     const totalClassified = clusters.reduce((s, c) => s + c.length, 0);
     const globalTermDoc = new Int32Array(dfm.V);
     const starAll = new Map();
@@ -388,33 +435,48 @@
         for (const t of dfm.rows[si]) inTerm[t]++;
         for (const st of segments[si].stars) inStar.set(st, (inStar.get(st) || 0) + 1);
       }
-      const words = [];
+      const sigWords = [];
+      const fallbackWords = [];
       const wordChiMap = new Float64Array(dfm.V);
       for (let t = 0; t < dfm.V; t++) {
         if (inTerm[t] === 0) continue;
         const chi = chi2Signed(inTerm[t], globalTermDoc[t] - inTerm[t], nC - inTerm[t], (totalClassified - nC) - (globalTermDoc[t] - inTerm[t]));
         if (chi > 0) wordChiMap[t] = chi;
-        if (chi >= 1.5) {
-          const p = global.BivecStudioStats ? global.BivecStudioStats.chi2Sf(chi, 1) : Math.exp(-chi / 2);
-          words.push({
+        if (chi >= 3.841) {
+          sigWords.push({
             termId: t,
             word: dfm.surfaceLabel[t],
             freqIn: inTerm[t],
             freqTotal: globalTermDoc[t],
             pctIn: (100 * inTerm[t]) / Math.max(1, globalTermDoc[t]),
             chi2: chi,
-            p
+            p: chi2Df1P(chi),
+            significant: true
+          });
+        } else if (chi >= 2.706) {
+          fallbackWords.push({
+            termId: t,
+            word: dfm.surfaceLabel[t],
+            freqIn: inTerm[t],
+            freqTotal: globalTermDoc[t],
+            pctIn: (100 * inTerm[t]) / Math.max(1, globalTermDoc[t]),
+            chi2: chi,
+            p: chi2Df1P(chi),
+            significant: false
           });
         }
       }
-      words.sort((a, b) => b.chi2 - a.chi2);
+      sigWords.sort((a, b) => b.chi2 - a.chi2);
+      fallbackWords.sort((a, b) => b.chi2 - a.chi2);
+      // Primary: p < 0.05 (chi2 >= 3.841). Only include p < 0.10 exploratory fallback if fewer than 3 terms pass p < 0.05.
+      const words = sigWords.length >= 3 ? sigWords : sigWords.concat(fallbackWords.slice(0, Math.max(0, 3 - sigWords.length)));
 
-      // Illustrative *variables associated with this class
+      // Illustrative *variables associated with this class (p < 0.05, chi2 >= 3.841)
       const illust = [];
       for (const [st, cnt] of inStar.entries()) {
         const totSt = starAll.get(st) || cnt;
         const chi = chi2Signed(cnt, totSt - cnt, nC - cnt, (totalClassified - nC) - (totSt - cnt));
-        if (chi >= 1.2) illust.push({ star: st, count: cnt, pct: (100 * cnt) / totSt, chi2: chi });
+        if (chi >= 3.841) illust.push({ star: st, count: cnt, pct: (100 * cnt) / totSt, chi2: chi, p: chi2Df1P(chi) });
       }
       illust.sort((a, b) => b.chi2 - a.chi2);
 
@@ -423,7 +485,7 @@
         let score = 0;
         const hits = [];
         for (const t of dfm.rows[si]) {
-          if (wordChiMap[t] >= 2.0) { score += wordChiMap[t]; hits.push(dfm.surfaceLabel[t]); }
+          if (wordChiMap[t] >= 3.841) { score += wordChiMap[t]; hits.push(dfm.surfaceLabel[t]); }
         }
         return {
           segIndex: si + 1,

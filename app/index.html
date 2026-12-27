@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Mi cuenta | BIVEC Open Lab</title>
+  <title>Mi Cuenta y Panel de Estudios | BIVEC Open Lab</title>
   <meta name="description" content="Guarda tus evaluaciones psicométricas de BIVEC Open Lab y accede desde cualquier dispositivo.">
   <meta name="robots" content="noindex, nofollow">
+  <meta property="og:image" content="https://somosbivec.com/og-bivec.png">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://api.somosbivec.com" crossorigin>
-  <script src="../shared/bivec-paywall.js?v=20261227v264" defer></script>
-  <script src="../shared/bivec-consent-legal.js?v=20261227v264" defer></script>
+  <script src="../shared/bivec-paywall.js?v=20261227v270" defer></script>
+  <script src="../shared/bivec-consent-legal.js?v=20261227v270" defer></script>
   <style>
     @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
     @media (prefers-reduced-motion:no-preference) {
@@ -1754,7 +1756,15 @@ async function loadMe(opts = {}) {
           syncedCount++;
           sessionStorage.removeItem("bivec:pending_claim");
         } catch(errPend) {
-          if ([401, 404, 409].includes(errPend?.status)) sessionStorage.removeItem("bivec:pending_claim");
+          const attempts = Number(pend.attempts || 0) + 1;
+          if ([400, 401, 403, 404, 409].includes(errPend?.status) || attempts >= 2) {
+            sessionStorage.removeItem("bivec:pending_claim");
+            if (typeof showToast === "function") {
+              showToast("No se pudo vincular automáticamente la evaluación pendiente. Usa «Vincular estudio» para intentarlo manualmente.", true);
+            }
+          } else {
+            try { sessionStorage.setItem("bivec:pending_claim", JSON.stringify({ ...pend, attempts })); } catch(_) {}
+          }
         }
         if (syncedCount > 0 && !opts.fromAuth) {
           showToast("1 evaluación guardada en tu cuenta");
@@ -1775,11 +1785,16 @@ async function loadMe(opts = {}) {
     const qNew = new URLSearchParams(location.search).get("nueva");
     let pendNew = null;
     try { pendNew = JSON.parse(sessionStorage.getItem("bivec:pending_new_eval") || "null"); } catch(e) {}
-    if (pendNew && (pendNew.tab || pendNew.family)) {
-      try { sessionStorage.removeItem("bivec:pending_new_eval"); history.replaceState(null, "", location.pathname); } catch(e) {}
+    const evalModalAlreadyOpen = document.getElementById("evalModal")?.classList.contains("open");
+    if (pendNew && (pendNew.tab || pendNew.family) && !evalModalAlreadyOpen) {
+      // Keep bivec:pending_new_eval until createSuiteStudy succeeds or the user explicitly dismisses evalModal
       openNewEvalModal(pendNew.tab || "group", pendNew.family || undefined);
-    } else if (qNew === "one" || qNew === "group") {
-      try { history.replaceState(null, "", location.pathname); } catch(e) {}
+    } else if ((qNew === "one" || qNew === "group") && !evalModalAlreadyOpen) {
+      try {
+        const uClean = new URL(location.href);
+        uClean.searchParams.delete("nueva");
+        history.replaceState(null, "", uClean.pathname + uClean.search + uClean.hash);
+      } catch(e) {}
       openNewEvalModal(qNew);
     }
     return { syncedCount };
@@ -2656,6 +2671,9 @@ function openModal(id, opts) {
 }
 function closeModal(id, fromPop) {
   document.getElementById(id)?.classList.remove("open");
+  if (id === "evalModal" && !(window.BivecPaywall && window.BivecPaywall.isOpen && window.BivecPaywall.isOpen())) {
+    try { sessionStorage.removeItem("bivec:pending_new_eval"); } catch(_) {}
+  }
   _ovReleaseHistory(fromPop);
 }
 
@@ -3164,6 +3182,7 @@ async function createSuiteStudy() {
     document.getElementById("evFormStep").style.display = "none";
     document.getElementById("evReadyStep").style.display = "block";
     window._lastCreatedCode = data.code;
+    try { sessionStorage.removeItem("bivec:pending_new_eval"); } catch(_) {}
     showToast("Enlace creado y guardado");
     await loadMe();
   } catch (e) {

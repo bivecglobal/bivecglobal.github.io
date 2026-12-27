@@ -131,9 +131,9 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v264" />
-  <script src="/shared/bivec-chrome.js?v=20261227v264" defer></script>
-<script src="/shared/bivec-docx-apa7.js?v=20261227v264" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v270" />
+  <script src="/shared/bivec-chrome.js?v=20261227v270" defer></script>
+<script src="/shared/bivec-docx-apa7.js?v=20261227v270" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--muted-2:#475569;--brand:#142B47;--brand-hover:#0F2138;--brand-soft:#EEF3F9;--ok:#0F766E;--ok-soft:#ECFDF5;--warn:#92400E;--warn-soft:#FFFBEB;--line:#E2E8F0;--line-strong:#CBD5E1;--font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -651,7 +651,18 @@
         }
       }
     }
-    return names.map(function (nm, i) { return { name: nm, vals: cols[i] }; }).filter(function (x) { return x.vals.length >= 3; });
+    var parsed = names.map(function (nm, i) { return { name: nm, vals: cols[i] }; }).filter(function (x) { return x.vals.length >= 3; });
+    // Auto-strip leading ID / sequential participant column when >= 2 columns exist
+    if (parsed.length >= 2) {
+      var c0 = parsed[0];
+      var idRe = /^(?:id|id[_\s-].*|#|n[º°o]\.?|num|n[uú]mero|participante|sujeto|caso|folio|c[oó]digo|encuestado|respondent|subject|participant|case|registro|obs)$/i;
+      var v0 = c0.vals;
+      var isSeq = v0.length >= 4 && (v0[0] === 0 || v0[0] === 1) && v0.every(function (v, idx) { return Math.floor(v) === v && v === v0[0] + idx; });
+      if ((hasHeader && idRe.test(c0.name)) || (parsed.length >= 3 && isSeq)) {
+        parsed = parsed.slice(1);
+      }
+    }
+    return parsed;
   }
 
   function fmt(x, d) { return Number.isFinite(x) ? x.toFixed(d).replace(".", ",") : "--"; }
@@ -694,7 +705,8 @@
       }
       var sd = Math.sqrt(m2 / (n - 1));
       var skew = (n > 2 && sd > 0) ? (n / ((n - 1) * (n - 2))) * (m3 / Math.pow(sd, 3)) : 0;
-      var sw = shapiroWilk(x);
+      // Guard Royston AS R94 Shapiro-Wilk strictly to n <= 5000 (standard R/SPSS limit)
+      var sw = n <= 5000 ? shapiroWilk(x) : { w: NaN, p: NaN };
       var ks = ksLilliefors(x);
       var useSw = n <= 50;
       var stat = useSw ? sw.w : ks.d;
@@ -724,10 +736,15 @@
     }).join("");
 
     var details = results.map(function (r) {
-      return r.name + " (" + (r.useSw ? "W" : "D") + " = " + fmt(r.stat, 3) + ", p " + (r.p < 0.001 ? "< 0,001" : "= " + fmt(r.p, 3)) + ", g₁ = " + fmt(r.skew, 2) + ")";
+      return r.name + " (n = " + r.n + ", " + (r.useSw ? "W" : "D") + " = " + fmt(r.stat, 3) + ", p " + (r.p < 0.001 ? "< 0,001" : "= " + fmt(r.p, 3)) + ", g₁ = " + fmt(r.skew, 2) + ")";
     }).join("; ");
-    var first = results[0];
-    var mainRule = first.useSw ? "la prueba de Shapiro-Wilk (debido a que n ≤ 50)" : "la prueba de Kolmogorov-Smirnov con corrección de Lilliefors (debido a que n > 50)";
+    var allSw = results.every(function (r) { return r.useSw; });
+    var allKs = results.every(function (r) { return !r.useSw; });
+    var mainRule = allSw
+      ? "la prueba de Shapiro-Wilk (n ≤ 50)"
+      : (allKs
+        ? "la prueba de Kolmogorov-Smirnov con corrección de Lilliefors (n > 50)"
+        : "la prueba de Shapiro-Wilk para variables con n ≤ 50 y Kolmogorov-Smirnov con corrección de Lilliefors para variables con n > 50");
     var concl = allNormal
       ? "En todos los casos se obtuvo p ≥ 0,05, evidenciando una distribución compatible con la normalidad; por consiguiente, el contraste de hipótesis se ejecutó mediante estadísticos paramétricos."
       : "Al registrarse valores p < 0,05, se rechazó la hipótesis de normalidad; por consiguiente, el contraste de hipótesis se ejecutó mediante estadísticos no paramétricos.";

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   BIVEC Studio ML & Deep Neural Engine v25.0 (MIT License)
+   BIVEC Studio ML & Deep Neural Engine v27.0 (MIT License)
    100% browser-local & Node.js / OpenCode compatible (0 external dependencies).
    - Level 1: Leakage-free k-Fold AutoML (Ridge/Logistic, CART + IF-THEN Rules,
      Random Forest, Gradient Boosting GBDT, Distance-Weighted KNN, K-Means++/PCA)
@@ -2232,7 +2232,7 @@
     if (res.task === "unsupervised") {
       const aeDims = res.autoencoder ? res.autoencoder.dims : [8, 4, 2, 4, 8];
       return `# ============================================================================
-# BIVEC ML & Neural Studio v25.0 — Reproducible Python + PyTorch Code (MIT)
+# BIVEC ML & Neural Studio v27.0 — Reproducible Python + PyTorch Code (MIT)
 # Unsupervised K-Means++ Clustering, PCA & Deep Autoencoder Anomaly Detection
 # ============================================================================
 import pandas as pd
@@ -2308,7 +2308,7 @@ print(f"Anomalies above P95 ({p95:.4f}): {(recon_err >= p95).sum()}")
     seqLines.push(`            nn.Linear(${prevDim}, ${outUnits})`);
 
     return `# ============================================================================
-# BIVEC ML & Neural Studio v25.0 — Reproducible Python + PyTorch Code (MIT)
+# BIVEC ML & Neural Studio v27.0 — Reproducible Python + PyTorch Code (MIT)
 # Task: ${res.task.toUpperCase()} | Target: ${res.targetCol} | Winner: ${res.winner.label}
 # ============================================================================
 import pandas as pd
@@ -2367,7 +2367,7 @@ torch.manual_seed(${res.seed})
     if (!res || res.error) return "";
     const predsR = (res.predictorCols || []).map(c => `"${c}"`).join(", ");
     if (res.task === "unsupervised") {
-      return `# BIVEC ML & Neural Studio v25.0 — Reproducible R Code (MIT)
+      return `# BIVEC ML & Neural Studio v27.0 — Reproducible R Code (MIT)
 library(readr); library(cluster)
 df <- read_csv("your_dataset.csv")
 X <- scale(na.omit(df[, c(${predsR})]))
@@ -2377,7 +2377,7 @@ sil <- silhouette(km$cluster, dist(X))
 cat(sprintf("K-Means++ (k=%d) Mean Silhouette = %.4f\\n", ${res.kmeans.k}, mean(sil[, 3])))
 `;
     }
-    return `# BIVEC ML & Neural Studio v25.0 — Reproducible R (tidymodels) Code (MIT)
+    return `# BIVEC ML & Neural Studio v27.0 — Reproducible R (tidymodels) Code (MIT)
 library(tidymodels)
 set.seed(${res.seed})
 df <- read_csv("your_dataset.csv")
@@ -2401,18 +2401,18 @@ collect_metrics(res_rf)
       const v1 = (res.pca.varExplained[0] * 100).toFixed(1);
       const v2 = (res.pca.varExplained[1] * 100).toFixed(1);
       if (L === "pt") {
-        return `Um pipeline local não supervisionado (BIVEC Studio v25.0, licença MIT, semente = ${res.seed}) foi aplicado a n = ${res.nUsed} observações e ${res.predictorCols.length} variáveis padronizadas. O algoritmo K-Means++ identificou k = ${res.kmeans.k} agrupamentos com coeficiente Silhouette médio de ${sil} (PCA 2D explicou ${v1}% + ${v2}% da variância). Adicionalmente, um Autoencoder Profundo [${res.autoencoder.dims.join("-")}] (${res.autoencoder.totalParams} parâmetros, otimizador Adam) detectou ${res.autoencoder.nAnomalies} casos atípicos acima do percentil 95 de erro de reconstrução (MSE ≥ ${res.autoencoder.thresholdP95.toFixed(3)}).`;
+        return `Um pipeline local não supervisionado (BIVEC Studio v27.0, licença MIT, semente = ${res.seed}) foi aplicado a n = ${res.nUsed} observações e ${res.predictorCols.length} variáveis padronizadas. O algoritmo K-Means++ identificou k = ${res.kmeans.k} agrupamentos com coeficiente Silhouette médio de ${sil} (PCA 2D explicou ${v1}% + ${v2}% da variância). Adicionalmente, um Autoencoder Profundo [${res.autoencoder.dims.join("-")}] (${res.autoencoder.totalParams} parâmetros, otimizador Adam) detectou ${res.autoencoder.nAnomalies} casos atípicos acima do percentil 95 de erro de reconstrução (MSE ≥ ${res.autoencoder.thresholdP95.toFixed(3)}).`;
       }
       if (L === "en") {
-        return `A browser-local unsupervised pipeline (BIVEC Studio v25.0, MIT license, seed = ${res.seed}) was applied to n = ${res.nUsed} observations across ${res.predictorCols.length} standardized features. K-Means++ identified k = ${res.kmeans.k} clusters (mean Silhouette = ${sil}; 2D PCA explained ${v1}% + ${v2}% of variance). A Deep Autoencoder [${res.autoencoder.dims.join("-")}] (${res.autoencoder.totalParams} parameters, Adam optimizer) flagged ${res.autoencoder.nAnomalies} anomalous observations exceeding the 95th-percentile reconstruction MSE (≥ ${res.autoencoder.thresholdP95.toFixed(3)}).`;
+        return `A browser-local unsupervised pipeline (BIVEC Studio v27.0, MIT license, seed = ${res.seed}) was applied to n = ${res.nUsed} observations across ${res.predictorCols.length} standardized features. K-Means++ identified k = ${res.kmeans.k} clusters (mean Silhouette = ${sil}; 2D PCA explained ${v1}% + ${v2}% of variance). A Deep Autoencoder [${res.autoencoder.dims.join("-")}] (${res.autoencoder.totalParams} parameters, Adam optimizer) flagged ${res.autoencoder.nAnomalies} anomalous observations exceeding the 95th-percentile reconstruction MSE (≥ ${res.autoencoder.thresholdP95.toFixed(3)}).`;
       }
       if (L === "fr") {
-        return `Un pipeline local non supervisé (BIVEC Studio v25.0, licence MIT, graine = ${res.seed}) a analysé n = ${res.nUsed} observations sur ${res.predictorCols.length} variables standardisées. K-Means++ a identifié k = ${res.kmeans.k} groupes (Silhouette moyen = ${sil} ; ACP 2D = ${v1}% + ${v2}% de variance). Un Auto-encodeur profond [${res.autoencoder.dims.join("-")}] (${res.autoencoder.totalParams} paramètres, Adam) a signalé ${res.autoencoder.nAnomalies} profils atypiques au-dessus du 95e centile d'erreur de reconstruction (MSE ≥ ${res.autoencoder.thresholdP95.toFixed(3)}).`;
+        return `Un pipeline local non supervisé (BIVEC Studio v27.0, licence MIT, graine = ${res.seed}) a analysé n = ${res.nUsed} observations sur ${res.predictorCols.length} variables standardisées. K-Means++ a identifié k = ${res.kmeans.k} groupes (Silhouette moyen = ${sil} ; ACP 2D = ${v1}% + ${v2}% de variance). Un Auto-encodeur profond [${res.autoencoder.dims.join("-")}] (${res.autoencoder.totalParams} paramètres, Adam) a signalé ${res.autoencoder.nAnomalies} profils atypiques au-dessus du 95e centile d'erreur de reconstruction (MSE ≥ ${res.autoencoder.thresholdP95.toFixed(3)}).`;
       }
       if (L === "de") {
-        return `Eine lokal ausgeführte unüberwachte Pipeline (BIVEC Studio v25.0, MIT-Lizenz, Seed = ${res.seed}) analysierte n = ${res.nUsed} Beobachtungen über ${res.predictorCols.length} standardisierte Merkmale. K-Means++ identifizierte k = ${res.kmeans.k} Cluster (mittlerer Silhouette-Koeffizient = ${sil}; 2D-PCA erklärte ${v1}% + ${v2}% der Varianz). Ein tiefer Autoencoder [${res.autoencoder.dims.join("-")}] (${res.autoencoder.totalParams} Parameter, Adam) markierte ${res.autoencoder.nAnomalies} Anomalien oberhalb des 95. Perzentils (MSE ≥ ${res.autoencoder.thresholdP95.toFixed(3)}).`;
+        return `Eine lokal ausgeführte unüberwachte Pipeline (BIVEC Studio v27.0, MIT-Lizenz, Seed = ${res.seed}) analysierte n = ${res.nUsed} Beobachtungen über ${res.predictorCols.length} standardisierte Merkmale. K-Means++ identifizierte k = ${res.kmeans.k} Cluster (mittlerer Silhouette-Koeffizient = ${sil}; 2D-PCA erklärte ${v1}% + ${v2}% der Varianz). Ein tiefer Autoencoder [${res.autoencoder.dims.join("-")}] (${res.autoencoder.totalParams} Parameter, Adam) markierte ${res.autoencoder.nAnomalies} Anomalien oberhalb des 95. Perzentils (MSE ≥ ${res.autoencoder.thresholdP95.toFixed(3)}).`;
       }
-      return `Se aplicó un flujo no supervisado 100 % local (BIVEC Studio v25.0, licencia MIT, semilla = ${res.seed}) sobre n = ${res.nUsed} observaciones y ${res.predictorCols.length} variables estandarizadas. K-Means++ identificó k = ${res.kmeans.k} conglomerados con índice Silhouette medio de ${sil} (el ACP 2D explicó ${v1} % + ${v2} % de la varianza). Complementariamente, una red neuronal Autoencoder profunda [${res.autoencoder.dims.join("-")}] (${res.autoencoder.totalParams} parámetros, optimizador Adam) detectó ${res.autoencoder.nAnomalies} casos atípicos por encima del percentil 95 de error de reconstrucción (MSE ≥ ${res.autoencoder.thresholdP95.toFixed(3)}).`;
+      return `Se aplicó un flujo no supervisado 100 % local (BIVEC Studio v27.0, licencia MIT, semilla = ${res.seed}) sobre n = ${res.nUsed} observaciones y ${res.predictorCols.length} variables estandarizadas. K-Means++ identificó k = ${res.kmeans.k} conglomerados con índice Silhouette medio de ${sil} (el ACP 2D explicó ${v1} % + ${v2} % de la varianza). Complementariamente, una red neuronal Autoencoder profunda [${res.autoencoder.dims.join("-")}] (${res.autoencoder.totalParams} parámetros, optimizador Adam) detectó ${res.autoencoder.nAnomalies} casos atípicos por encima del percentil 95 de error de reconstrucción (MSE ≥ ${res.autoencoder.thresholdP95.toFixed(3)}).`;
     }
 
     const w = res.winner;
@@ -2424,18 +2424,18 @@ collect_metrics(res_rf)
     const top3 = (res.featureImportance || []).slice(0, 3).map(f => f.feature).join(", ");
 
     if (L === "pt") {
-      return `Seguindo as diretrizes TRIPOD-AI, foram avaliados seis modelos preditivos locais (BIVEC Studio v25.0, licença MIT, semente = ${res.seed}) para predizer "${res.targetCol}" em n = ${res.nUsed} participantes utilizando validação cruzada ${res.kFolds}-fold sem vazamento de dados (imputação e padronização ajustadas apenas em cada partição de treino). O melhor modelo foi ${w.label}, alcançando ${mName} = ${mVal} (DP = ${w.foldSd.toFixed(3)}) versus ${bVal} na linha de base. A rede neural profunda personalizada [${nn.dims.join("-")}] (${nn.activation}, dropout = ${(nn.dropout * 100).toFixed(0)}%, ${nn.totalParams} parâmetros, otimizador Adam) obteve ${mName} = ${nnVal}. Os preditores mais influentes por importância de permutação foram: ${top3}.`;
+      return `Seguindo as diretrizes TRIPOD-AI, foram avaliados seis modelos preditivos locais (BIVEC Studio v27.0, licença MIT, semente = ${res.seed}) para predizer "${res.targetCol}" em n = ${res.nUsed} participantes utilizando validação cruzada ${res.kFolds}-fold sem vazamento de dados (imputação e padronização ajustadas apenas em cada partição de treino). O melhor modelo foi ${w.label}, alcançando ${mName} = ${mVal} (DP = ${w.foldSd.toFixed(3)}) versus ${bVal} na linha de base. A rede neural profunda personalizada [${nn.dims.join("-")}] (${nn.activation}, dropout = ${(nn.dropout * 100).toFixed(0)}%, ${nn.totalParams} parâmetros, otimizador Adam) obteve ${mName} = ${nnVal}. Os preditores mais influentes por importância de permutação foram: ${top3}.`;
     }
     if (L === "en") {
-      return `Following TRIPOD-AI reporting standards, six predictive models were benchmarked locally (BIVEC Studio v25.0, MIT license, seed = ${res.seed}) to predict "${res.targetCol}" across n = ${res.nUsed} observations using leakage-free ${res.kFolds}-fold cross-validation (imputation and scaling fitted strictly within each training fold). The top-performing model was ${w.label}, achieving ${mName} = ${mVal} (SD = ${w.foldSd.toFixed(3)}) vs. ${bVal} for the baseline benchmark. The custom Deep Neural Network [${nn.dims.join("-")}] (${nn.activation}, dropout = ${(nn.dropout * 100).toFixed(0)}%, ${nn.totalParams} trainable parameters, Adam optimizer) achieved ${mName} = ${nnVal}. Top predictors by out-of-fold permutation importance were: ${top3}.`;
+      return `Following TRIPOD-AI reporting standards, six predictive models were benchmarked locally (BIVEC Studio v27.0, MIT license, seed = ${res.seed}) to predict "${res.targetCol}" across n = ${res.nUsed} observations using leakage-free ${res.kFolds}-fold cross-validation (imputation and scaling fitted strictly within each training fold). The top-performing model was ${w.label}, achieving ${mName} = ${mVal} (SD = ${w.foldSd.toFixed(3)}) vs. ${bVal} for the baseline benchmark. The custom Deep Neural Network [${nn.dims.join("-")}] (${nn.activation}, dropout = ${(nn.dropout * 100).toFixed(0)}%, ${nn.totalParams} trainable parameters, Adam optimizer) achieved ${mName} = ${nnVal}. Top predictors by out-of-fold permutation importance were: ${top3}.`;
     }
     if (L === "fr") {
-      return `Conformément aux recommandations TRIPOD-AI, six modèles prédictifs ont été évalués localement (BIVEC Studio v25.0, licence MIT, graine = ${res.seed}) pour prédire « ${res.targetCol} » sur n = ${res.nUsed} observations par validation croisée à ${res.kFolds} plis sans fuite de données. Le meilleur modèle a été ${w.label} avec ${mName} = ${mVal} (ET = ${w.foldSd.toFixed(3)}) contre ${bVal} pour la référence aléatoire. Le réseau de neurones profond personnalisé [${nn.dims.join("-")}] (${nn.activation}, dropout = ${(nn.dropout * 100).toFixed(0)} %, ${nn.totalParams} paramètres, Adam) a atteint ${mName} = ${nnVal}. Principaux prédicteurs par importance de permutation : ${top3}.`;
+      return `Conformément aux recommandations TRIPOD-AI, six modèles prédictifs ont été évalués localement (BIVEC Studio v27.0, licence MIT, graine = ${res.seed}) pour prédire « ${res.targetCol} » sur n = ${res.nUsed} observations par validation croisée à ${res.kFolds} plis sans fuite de données. Le meilleur modèle a été ${w.label} avec ${mName} = ${mVal} (ET = ${w.foldSd.toFixed(3)}) contre ${bVal} pour la référence aléatoire. Le réseau de neurones profond personnalisé [${nn.dims.join("-")}] (${nn.activation}, dropout = ${(nn.dropout * 100).toFixed(0)} %, ${nn.totalParams} paramètres, Adam) a atteint ${mName} = ${nnVal}. Principaux prédicteurs par importance de permutation : ${top3}.`;
     }
     if (L === "de") {
-      return `Gemäß TRIPOD-AI wurden sechs lokal ausgeführte Vorhersagemodelle (BIVEC Studio v25.0, MIT-Lizenz, Seed = ${res.seed}) zur Vorhersage von „${res.targetCol}“ bei n = ${res.nUsed} Fällen mittels datenleckfreier ${res.kFolds}-facher Kreuzvalidierung verglichen. Das beste Modell war ${w.label} mit ${mName} = ${mVal} (SD = ${w.foldSd.toFixed(3)}) gegenüber ${bVal} als Baseline. Das benutzerdefinierte tiefe neuronale Netz [${nn.dims.join("-")}] (${nn.activation}, Dropout = ${(nn.dropout * 100).toFixed(0)} %, ${nn.totalParams} Parameter, Adam) erreichte ${mName} = ${nnVal}. Wichtigste Prädiktoren laut Permutations-Wichtigkeit: ${top3}.`;
+      return `Gemäß TRIPOD-AI wurden sechs lokal ausgeführte Vorhersagemodelle (BIVEC Studio v27.0, MIT-Lizenz, Seed = ${res.seed}) zur Vorhersage von „${res.targetCol}“ bei n = ${res.nUsed} Fällen mittels datenleckfreier ${res.kFolds}-facher Kreuzvalidierung verglichen. Das beste Modell war ${w.label} mit ${mName} = ${mVal} (SD = ${w.foldSd.toFixed(3)}) gegenüber ${bVal} als Baseline. Das benutzerdefinierte tiefe neuronale Netz [${nn.dims.join("-")}] (${nn.activation}, Dropout = ${(nn.dropout * 100).toFixed(0)} %, ${nn.totalParams} Parameter, Adam) erreichte ${mName} = ${nnVal}. Wichtigste Prädiktoren laut Permutations-Wichtigkeit: ${top3}.`;
     }
-    return `Siguiendo las directrices TRIPOD-AI, se evaluaron seis modelos predictivos 100 % locales (BIVEC Studio v25.0, licencia MIT, semilla = ${res.seed}) para predecir «${res.targetCol}» en n = ${res.nUsed} observaciones mediante validación cruzada estratificada de ${res.kFolds} pliegues sin fuga de datos (imputación y estandarización ajustadas exclusivamente dentro de cada pliegue de entrenamiento). El modelo ganador fue ${w.label}, alcanzando ${mName} = ${mVal} (DE = ${w.foldSd.toFixed(3)}) frente a ${bVal} de la línea base. La red neuronal profunda personalizada [${nn.dims.join("-")}] (${nn.activation}, dropout = ${(nn.dropout * 100).toFixed(0)} %, ${nn.totalParams} parámetros entrenables, optimizador Adam) logró ${mName} = ${nnVal}. Los predictores más determinantes por importancia de permutación fueron: ${top3}.`;
+    return `Siguiendo las directrices TRIPOD-AI, se evaluaron seis modelos predictivos 100 % locales (BIVEC Studio v27.0, licencia MIT, semilla = ${res.seed}) para predecir «${res.targetCol}» en n = ${res.nUsed} observaciones mediante validación cruzada estratificada de ${res.kFolds} pliegues sin fuga de datos (imputación y estandarización ajustadas exclusivamente dentro de cada pliegue de entrenamiento). El modelo ganador fue ${w.label}, alcanzando ${mName} = ${mVal} (DE = ${w.foldSd.toFixed(3)}) frente a ${bVal} de la línea base. La red neuronal profunda personalizada [${nn.dims.join("-")}] (${nn.activation}, dropout = ${(nn.dropout * 100).toFixed(0)} %, ${nn.totalParams} parámetros entrenables, optimizador Adam) logró ${mName} = ${nnVal}. Los predictores más determinantes por importancia de permutación fueron: ${top3}.`;
   }
 
   function serializeModelJson(res) {

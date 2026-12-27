@@ -162,9 +162,9 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v264" />
-  <script src="/shared/bivec-chrome.js?v=20261227v264" defer></script>
-<script src="/shared/bivec-docx-apa7.js?v=20261227v264" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v270" />
+  <script src="/shared/bivec-chrome.js?v=20261227v270" defer></script>
+<script src="/shared/bivec-docx-apa7.js?v=20261227v270" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -749,8 +749,10 @@ function calcAiken() {
     var hi = (2 * nk * v + z2 + z * disc) / (2 * (nk + z2));
     lo = Math.max(0, Math.min(1, lo));
     hi = Math.max(0, Math.min(1, hi));
-    var ok = v >= cut;
-    rows.push({ label: label, n: n, mean: mean, v: v, lo: lo, hi: hi, ok: ok, nums: nums });
+    var okStrict = lo >= cut;
+    var okPoint = v >= cut;
+    var decLabel = okStrict ? "Aceptado (Li ≥ corte)" : (okPoint ? "Límite (Li < corte)" : "Revisar");
+    rows.push({ label: label, n: n, mean: mean, v: v, lo: lo, hi: hi, ok: okStrict, okPoint: okPoint, decLabel: decLabel, nums: nums });
   });
 
   _lastRows = rows;
@@ -767,21 +769,29 @@ function calcAiken() {
   var meanV = rows.reduce(function (a, r) { return a + r.v; }, 0) / rows.length;
   var minV = Math.min.apply(null, rows.map(function (r) { return r.v; }));
   var maxV = Math.max.apply(null, rows.map(function (r) { return r.v; }));
-  var passN = rows.filter(function (r) { return r.ok; }).length;
+  var minJudges = Math.min.apply(null, rows.map(function (r) { return r.n; }));
+  var judgesDisp = minJudges === maxJudges ? String(maxJudges) : (minJudges + "–" + maxJudges);
+  var passStrictN = rows.filter(function (r) { return r.ok; }).length;
+  var passPointN = rows.filter(function (r) { return r.okPoint; }).length;
 
   document.getElementById("kMeanV").textContent = fmt(meanV);
-  document.getElementById("kPass").textContent = passN + " / " + rows.length;
-  document.getElementById("kJudges").textContent = String(maxJudges);
+  document.getElementById("kPass").textContent = passStrictN + " / " + rows.length + (passPointN !== passStrictN ? " (V≥corte: " + passPointN + ")" : "");
+  document.getElementById("kJudges").textContent = judgesDisp;
 
   tbody.innerHTML = rows.map(function (r) {
     var escL = r.label.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-    return "<tr><td><strong>" + escL + "</strong></td><td>" + fmt(r.mean) + "</td><td><strong>" + fmt(r.v) + "</strong></td><td>[" + fmt(r.lo) + ", " + fmt(r.hi) + "]</td><td>"
-      + (r.ok ? '<span class="pill-ok">Aceptado</span>' : '<span class="pill-warn">Revisar</span>') + "</td></tr>";
+    var jTag = minJudges !== maxJudges ? ' <span style="font-size:.75rem;color:#64748B;">(n=' + r.n + ')</span>' : "";
+    var pill = r.ok
+      ? '<span class="pill-ok">Aceptado</span>'
+      : (r.okPoint ? '<span class="pill-warn">Límite (Li &lt; corte)</span>' : '<span class="pill-warn">Revisar</span>');
+    return "<tr><td><strong>" + escL + "</strong>" + jTag + "</td><td>" + fmt(r.mean) + "</td><td><strong>" + fmt(r.v) + "</strong></td><td>[" + fmt(r.lo) + ", " + fmt(r.hi) + "]</td><td>" + pill + "</td></tr>";
   }).join("");
 
   var apa = "Validez de contenido (Juicio de expertos)\n"
-    + "La validez basada en el contenido fue evaluada por " + maxJudges + " jueces expertos sobre una escala ordinal de " + l + " a " + h + " puntos, aplicando el coeficiente V de Aiken (1985) y sus intervalos de confianza asimétricos al 95 % según el método de Penfield y Giacobbi (2004), calculados mediante BIVEC Open Lab (https://somosbivec.com/herramientas/v-de-aiken/). "
-    + "El conjunto de " + rows.length + " ítems obtuvo una validez global promedio de V = " + fmt(meanV) + " (rango: " + fmt(minV) + " a " + fmt(maxV) + "), cumpliendo " + passN + " de " + rows.length + " ítems con el criterio mínimo establecido (V ≥ " + fmt(cut) + ")."
+    + "La validez basada en el contenido fue evaluada por " + judgesDisp + " jueces expertos sobre una escala ordinal de " + l + " a " + h + " puntos, aplicando el coeficiente V de Aiken (1985) y sus intervalos de confianza asimétricos al 95 % según el método de Penfield y Giacobbi (2004), calculados mediante BIVEC Open Lab (https://somosbivec.com/herramientas/v-de-aiken/). "
+    + "El conjunto de " + rows.length + " ítems obtuvo una validez global promedio de V = " + fmt(meanV) + " (rango: " + fmt(minV) + " a " + fmt(maxV) + "); "
+    + passPointN + " de " + rows.length + " ítems alcanzaron el criterio puntual (V ≥ " + fmt(cut) + ") y "
+    + passStrictN + " de " + rows.length + " cumplieron además el criterio estricto de límite inferior al 95 % (Li ≥ " + fmt(cut) + ")."
     + "\n\nReferencias:\nAiken, L. R. (1985). Three coefficients for analyzing the reliability and validity of ratings. Educational and Psychological Measurement, 45(1), 131–142.\nPenfield, R. D., & Giacobbi, P. R. (2004). Applying a score confidence interval to Aiken's item content-relevance index. Measurement in Physical Education and Exercise Science, 8(4), 213–225.";
   document.getElementById("apaOut").textContent = apa;
 }
@@ -798,9 +808,9 @@ function copyText(id, btn) {
 }
 function copyTsvTable(btn) {
   if (!_lastRows.length) return;
-  var tsv = "Ítem\tMedia\tV de Aiken\tIC 95 % Inf.\tIC 95 % Sup.\tDecisión\n"
+  var tsv = "Ítem\tJueces (n)\tMedia\tV de Aiken\tIC 95 % Inf.\tIC 95 % Sup.\tDecisión\n"
     + _lastRows.map(function (r) {
-      return [r.label, fmt(r.mean), fmt(r.v), fmt(r.lo), fmt(r.hi), r.ok ? "Aceptado" : "Revisar"].join("\t");
+      return [r.label, String(r.n), fmt(r.mean), fmt(r.v), fmt(r.lo), fmt(r.hi), r.decLabel].join("\t");
     }).join("\n");
   if (window.BivecCopy) window.BivecCopy(tsv, btn, "✓ Tabla copiada", function (ok) { if (ok) showMsg("✓ Tabla copiada (pégala en Word/Excel)"); });
   else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(tsv).then(function () { showMsg("✓ Tabla copiada (pégala en Word/Excel)"); });
@@ -810,13 +820,13 @@ function downloadAikenExcel() {
   var maxJ = Math.max.apply(null, _lastRows.map(function (r) { return r.nums ? r.nums.length : r.n; }));
   var judgeHdrs = [];
   for (var j = 1; j <= maxJ; j++) judgeHdrs.push("Juez_" + j);
-  var header = ["Item"].concat(judgeHdrs, ["Media", "V_Aiken", "IC95_Inf", "IC95_Sup", "Decision"]).join(",");
+  var header = ["Item", "n_Jueces"].concat(judgeHdrs, ["Media", "V_Aiken", "IC95_Inf", "IC95_Sup", "Decision"]).join(";");
   var lines = [header];
   _lastRows.forEach(function (r) {
     var jVals = [];
-    for (var j = 0; j < maxJ; j++) jVals.push(r.nums && r.nums[j] !== undefined ? r.nums[j] : "");
+    for (var j = 0; j < maxJ; j++) jVals.push(r.nums && r.nums[j] !== undefined ? String(r.nums[j]).replace(".", ",") : "");
     var safeLbl = '"' + String(r.label).replace(/"/g, '""') + '"';
-    lines.push([safeLbl].concat(jVals, [r.mean.toFixed(3), r.v.toFixed(3), r.lo.toFixed(3), r.hi.toFixed(3), r.ok ? "Aceptado" : "Revisar"]).join(","));
+    lines.push([safeLbl, String(r.n)].concat(jVals, [fmt(r.mean), fmt(r.v), fmt(r.lo), fmt(r.hi), '"' + r.decLabel + '"']).join(";"));
   });
   var blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
   var a = document.createElement("a");
@@ -824,25 +834,27 @@ function downloadAikenExcel() {
   a.download = "Resultados_V_de_Aiken_BIVEC.csv";
   a.click();
   setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
-  showMsg("✓ Resultados exportados en CSV compatible con Excel (todos los idiomas)");
+  showMsg("✓ Resultados exportados en CSV (; y comas decimales) listo para Excel en español");
 }
 function downloadAikenDocx() {
   if (!_lastRows.length || !window.BivecDocxApa7) return;
-  var l = parseFloat(document.getElementById("inMin").value);
-  var h = parseFloat(document.getElementById("inMax").value);
-  var cut = parseFloat(document.getElementById("inCut").value || "0.80");
+  var l = parseFloat(String(document.getElementById("inMin").value || "1").replace(",", "."));
+  var h = parseFloat(String(document.getElementById("inMax").value || "5").replace(",", "."));
+  var cut = parseFloat(String(document.getElementById("inCut").value || "0.80").replace(",", "."));
+  var minJ = Math.min.apply(null, _lastRows.map(function (r) { return r.n; }));
   var maxJ = Math.max.apply(null, _lastRows.map(function (r) { return r.n; }));
+  var jDisp = minJ === maxJ ? String(maxJ) : (minJ + "–" + maxJ);
   var bodyRows = _lastRows.map(function (r) {
-    return [r.label, fmt(r.mean), fmt(r.v), "[" + fmt(r.lo) + ", " + fmt(r.hi) + "]", r.ok ? "Aceptado" : "Revisar"];
+    return [r.label, fmt(r.mean), fmt(r.v), "[" + fmt(r.lo) + ", " + fmt(r.hi) + "]", r.decLabel];
   });
   var apaTxt = (document.getElementById("apaOut").textContent || "").split("\n\nReferencias:")[0];
   window.BivecDocxApa7.downloadTableDocx({
     filename: "BIVEC_Tabla_V_de_Aiken_APA7.docx",
     tableNumber: "Tabla 1",
-    tableTitle: "Coeficientes de validez de contenido V de Aiken e intervalos de confianza al 95 % (" + maxJ + " jueces expertos)",
+    tableTitle: "Coeficientes de validez de contenido V de Aiken e intervalos de confianza al 95 % (" + jDisp + " jueces expertos)",
     headers: ["Ítem", "Media", "V de Aiken", "IC 95 % [Li, Ls]", "Decisión"],
     rows: bodyRows,
-    note: "Escala de evaluación de " + l + " a " + h + " puntos. Intervalos de confianza asimétricos calculados mediante el método de puntuación de Penfield y Giacobbi (2004). Criterio mínimo de aceptación: V ≥ " + fmt(cut) + ".",
+    note: "Escala de evaluación de " + l + " a " + h + " puntos. Intervalos de confianza asimétricos calculados mediante el método de puntuación de Penfield y Giacobbi (2004). Aceptación estricta: Li 95 % ≥ " + fmt(cut) + " (Límite: V ≥ " + fmt(cut) + " con Li < " + fmt(cut) + ").",
     paragraphs: [apaTxt.replace(/^Validez de contenido \(Juicio de expertos\)\n/, "")],
     references: [
       "Aiken, L. R. (1985). Three coefficients for analyzing the reliability and validity of ratings. Educational and Psychological Measurement, 45(1), 131–142. https://doi.org/10.1177/0013164485451012",

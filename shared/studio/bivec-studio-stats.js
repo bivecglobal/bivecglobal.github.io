@@ -1,4 +1,4 @@
-/* BIVEC Studio v21 — Deterministic 0.000-Parity Biostatistics & Psychometrics Core
+/* BIVEC Studio v27.0 — Deterministic 0.000-Parity Biostatistics & Psychometrics Core
  * Validated against R (pROC, survival, gtsummary/tableone, stats) and Python (SciPy/statsmodels/lifelines).
  * Zero external dependencies · 100% browser-local execution. */
 (function (global) {
@@ -948,11 +948,23 @@
     const paired = opts.paired !== false;
     const directionMode = opts.direction || "auto"; // auto | > | <
 
-    // Resolve positive class automatically (1 / Yes / Positive / Poor / highest sorted)
+    // Resolve positive class automatically across ES, EN, PT, FR, DE without alphabetical bias
+    const POS_CLASS_RE = /^(1|yes|y|si|sí|sim|oui|ja|true|vrai|wahr|verdadero|positive|positiv[oa]?|positif|case|caso|cas|fall|poor|event|evento|high|alto|malignant|maligno|enferm[oa]|doente|malade|krank|sick|disease|presente|present|dead|death|muert[eo]|fallecid[oa]|relapse|reca[ií]da)$/i;
+    const NEG_CLASS_RE = /^(0|no|n|nao|não|non|nein|false|faux|falsch|falso|negative|negativ[oa]?|n[eé]gatif|control|contr[oô]le|kontrolle|sano|sana|saud[aá]vel|healthy|sain|gesund|benign|benigno|low|bajo|ausente|absent|alive|vivo|viva)$/i;
     const outcomeLevels = Array.from(new Set(dataset.rows.map(r => String(r[outcomeCol] ?? "").trim()).filter(Boolean))).sort();
-    const posClass = positiveVal && outcomeLevels.includes(positiveVal)
-      ? positiveVal
-      : (outcomeLevels.find(v => /^(1|yes|si|sí|true|positive|case|poor|event|high|malignant)$/i.test(v)) || outcomeLevels[outcomeLevels.length - 1]);
+    let posClass;
+    if (positiveVal && outcomeLevels.includes(positiveVal)) {
+      posClass = positiveVal;
+    } else {
+      const explicitPos = outcomeLevels.find(v => POS_CLASS_RE.test(v));
+      if (explicitPos !== undefined) {
+        posClass = explicitPos;
+      } else if (outcomeLevels.length === 2 && NEG_CLASS_RE.test(outcomeLevels[1]) && !NEG_CLASS_RE.test(outcomeLevels[0])) {
+        posClass = outcomeLevels[0];
+      } else {
+        posClass = outcomeLevels[outcomeLevels.length - 1];
+      }
+    }
 
     // For paired DeLong, align complete cases across selected markers
     const completeRows = dataset.rows.filter(r => {
@@ -967,7 +979,7 @@
     const curves = [];
     for (const mCol of markers) {
       const rowsUse = paired ? completeRows : dataset.rows.filter(r => String(r[outcomeCol] ?? "").trim() && Number.isFinite(global.BivecStudioIO.parseLocaleNumber(r[mCol])));
-      let pos = [], neg = [];
+      const pos = [], neg = [];
       for (const r of rowsUse) {
         const v = global.BivecStudioIO.parseLocaleNumber(r[mCol]);
         if (String(r[outcomeCol]).trim() === posClass) pos.push(v);
@@ -975,26 +987,29 @@
       }
       if (pos.length < 2 || neg.length < 2) continue;
 
-      let dir = directionMode;
-      let dl = delongSingle(pos, neg);
-      let flipped = false;
-      if (dir === "<" || (dir === "auto" && dl.auc < 0.5)) {
-        flipped = true;
-        dir = "<";
-        dl = delongSingle(pos.map(v => -v), neg.map(v => -v));
-      } else {
-        dir = ">";
-      }
+      // Never silently invert predictor direction when AUC < 0.5 in auto mode;
+      // only invert if the user explicitly requested "<" (lower values = positive).
+      const flipped = (directionMode === "<");
+      const dir = flipped ? "<" : ">";
+      const dl = flipped ? delongSingle(pos.map(v => -v), neg.map(v => -v)) : delongSingle(pos, neg);
+      const invertedWarning = (!flipped && dl.auc < 0.5);
 
-      // Build ROC polyline + optimal Youden cutoff
-      const allV = Array.from(new Set(pos.concat(neg))).sort((a, b) => flipped ? a - b : b - a);
+      // Exact O(N log N) single-pass ROC polyline + optimal Youden J cutoff
+      const m = pos.length, n = neg.length;
+      const obs = new Array(m + n);
+      for (let i = 0; i < m; i++) obs[i] = { v: pos[i], isPos: 1 };
+      for (let j = 0; j < n; j++) obs[m + j] = { v: neg[j], isPos: 0 };
+      obs.sort((a, b) => flipped ? (a.v - b.v) : (b.v - a.v));
+
       const pts = [{ fpr: 0, tpr: 0, threshold: flipped ? -Infinity : Infinity }];
       let bestYouden = -Infinity, bestCut = null;
-      const m = pos.length, n = neg.length;
-      for (const thr of allV) {
-        let tp = 0, fp = 0;
-        for (const v of pos) if (flipped ? v <= thr : v >= thr) tp++;
-        for (const v of neg) if (flipped ? v <= thr : v >= thr) fp++;
+      let tp = 0, fp = 0, idx = 0;
+      while (idx < obs.length) {
+        const thr = obs[idx].v;
+        while (idx < obs.length && obs[idx].v === thr) {
+          if (obs[idx].isPos) tp++; else fp++;
+          idx++;
+        }
         const tpr = tp / m;
         const fpr = fp / n;
         const sp = 1 - fpr;
@@ -1021,6 +1036,7 @@
         marker: mCol,
         label: (dataset.schema[mCol] && dataset.schema[mCol].label) || mCol,
         direction: dir,
+        invertedWarning,
         auc: dl.auc, se: dl.se, ciLo: dl.ciLo, ciHi: dl.ciHi,
         pVsChance,
         pVsHalf: pVsChance,
@@ -1043,7 +1059,7 @@
   }
 
   // =========================================================================
-  // 7. KAPLAN-MEIER + EXACT K-GROUP LOG-RANK / BRESLOW (survival PARITY)
+  // 7. KAPLAN-MEIER + EXACT K-GROUP LOG-RANK / BRESLOW (O(N log N) survival PARITY)
   // =========================================================================
   function computeKaplanMeier(dataset, opts) {
     opts = opts || {};
@@ -1059,52 +1075,74 @@
     const rawEvStrings = Array.from(new Set(dataset.rows.map(r => String(r[eventCol] ?? "").trim()).filter(Boolean))).sort();
     const fallbackTwoLevel = rawEvStrings.length === 2 && !rawEvStrings.every(s => Number.isFinite(global.BivecStudioIO.parseLocaleNumber(s)));
 
+    // Inspect numeric event values safely (no Math.min/max spread -> zero stack overflow > 100k rows)
+    let nNumEv = 0, n12 = 0, saw0 = false, saw1 = false, saw2 = false;
+    for (let i = 0; i < dataset.rows.length; i++) {
+      const evNum = global.BivecStudioIO.parseLocaleNumber(dataset.rows[i][eventCol]);
+      if (!Number.isFinite(evNum)) continue;
+      nNumEv++;
+      if (evNum === 0) saw0 = true;
+      else if (evNum === 1) { saw1 = true; n12++; }
+      else if (evNum === 2) { saw2 = true; n12++; }
+    }
+    const isR12Coding = nNumEv > 0 && !saw0 && saw1 && saw2 && (n12 >= 0.75 * nNumEv);
+
     const raw = [];
-    for (const r of dataset.rows) {
+    let droppedInvalidEvents = 0;
+    for (let i = 0; i < dataset.rows.length; i++) {
+      const r = dataset.rows[i];
       const t = global.BivecStudioIO.parseLocaleNumber(r[timeCol]);
       const evRaw = String(r[eventCol] ?? "").trim();
       let ev = global.BivecStudioIO.parseLocaleNumber(evRaw);
-      if (!Number.isFinite(ev)) {
-        if (KM_EV_1.test(evRaw)) ev = 1;
-        else if (KM_EV_0.test(evRaw)) ev = 0;
-        else if (fallbackTwoLevel) ev = (evRaw === rawEvStrings[1]) ? 1 : 0;
-        else ev = NaN;
+      let binEv = NaN;
+      if (Number.isFinite(ev)) {
+        if (isR12Coding) {
+          if (ev === 1) binEv = 0;
+          else if (ev === 2) binEv = 1;
+          else { droppedInvalidEvents++; continue; }
+        } else {
+          if (ev === 0) binEv = 0;
+          else if (ev === 1) binEv = 1;
+          else { droppedInvalidEvents++; continue; }
+        }
+      } else {
+        if (KM_EV_1.test(evRaw)) binEv = 1;
+        else if (KM_EV_0.test(evRaw)) binEv = 0;
+        else if (fallbackTwoLevel) binEv = (evRaw === rawEvStrings[1]) ? 1 : 0;
+        else { if (evRaw) droppedInvalidEvents++; continue; }
       }
-      if (!Number.isFinite(t) || t < 0 || !Number.isFinite(ev)) continue;
+      if (!Number.isFinite(t) || t < 0 || !Number.isFinite(binEv)) continue;
       const g = groupCol && dataset.schema[groupCol] ? String(r[groupCol] ?? "").trim() : "Overall";
       if (groupCol && !g) continue;
-      raw.push({ t, e: ev > 0 ? 1 : 0, g });
-    }
-    // Auto-handle R survival 1/2 coding (1=censored, 2=dead) if min>=1 and max===2
-    const evVals = raw.map(x => x.e);
-    const origEvs = dataset.rows.map(r => global.BivecStudioIO.parseLocaleNumber(r[eventCol])).filter(Number.isFinite);
-    if (origEvs.length && Math.min(...origEvs) === 1 && Math.max(...origEvs) === 2) {
-      raw.length = 0;
-      for (const r of dataset.rows) {
-        const t = global.BivecStudioIO.parseLocaleNumber(r[timeCol]);
-        const ev = global.BivecStudioIO.parseLocaleNumber(r[eventCol]);
-        if (!Number.isFinite(t) || t < 0 || !Number.isFinite(ev)) continue;
-        const g = groupCol && dataset.schema[groupCol] ? String(r[groupCol] ?? "").trim() : "Overall";
-        if (groupCol && !g) continue;
-        raw.push({ t, e: ev === 2 ? 1 : 0, g });
-      }
+      raw.push({ t, e: binEv, g });
     }
 
     const groupNames = Array.from(new Set(raw.map(x => x.g))).sort();
-    const maxTime = raw.length ? Math.max(...raw.map(x => x.t)) : 1;
+    let maxTime = 1;
+    if (raw.length) {
+      maxTime = raw[0].t;
+      for (let i = 1; i < raw.length; i++) if (raw[i].t > maxTime) maxTime = raw[i].t;
+      if (maxTime <= 0) maxTime = 1;
+    }
 
     function buildCurve(obs) {
       const sorted = obs.slice().sort((a, b) => a.t - b.t);
       const nTotal = sorted.length;
-      const nEvents = sorted.filter(x => x.e === 1).length;
-      const times = Array.from(new Set(sorted.map(x => x.t))).sort((a, b) => a - b);
+      let nEvents = 0;
+      for (let i = 0; i < nTotal; i++) if (sorted[i].e === 1) nEvents++;
       let atRisk = nTotal, S = 1, cumVar = 0;
       const steps = [{ t: 0, s: 1, lo: 1, hi: 1, atRisk: nTotal, d: 0, c: 0 }];
       const censors = [];
       const z = 1.959963984540054;
-      for (const t of times) {
+      // Single-pass O(N) pointer sweep over sorted times
+      let idx = 0;
+      while (idx < nTotal) {
+        const t = sorted[idx].t;
         let d = 0, c = 0;
-        for (const o of sorted) if (o.t === t) { if (o.e === 1) d++; else c++; }
+        while (idx < nTotal && sorted[idx].t === t) {
+          if (sorted[idx].e === 1) d++; else c++;
+          idx++;
+        }
         if (d > 0) {
           S *= (1 - d / atRisk);
           if (atRisk > d) cumVar += d / (atRisk * (atRisk - d));
@@ -1139,68 +1177,115 @@
         }
         return NaN; // Not reached (NR)
       };
+      // Binary search for atRiskAt(tMark) -> O(log N)
+      const atRiskAt = (tMark) => {
+        let lo = 0, hi = nTotal;
+        while (lo < hi) {
+          const mid = (lo + hi) >>> 1;
+          if (sorted[mid].t < tMark) lo = mid + 1; else hi = mid;
+        }
+        return nTotal - lo;
+      };
       return {
         n: nTotal, events: nEvents, censored: nTotal - nEvents,
         steps, censors,
         median: findCrossing("s"),
         medianLo: findCrossing("lo"),
         medianHi: findCrossing("hi"),
-        atRiskAt: (tMark) => sorted.filter(o => o.t >= tMark).length
+        atRiskAt
       };
     }
 
     const curves = groupNames.map(name => Object.assign({ name }, buildCurve(raw.filter(x => x.g === name))));
 
-    // Exact K-group Mantel-Haenszel Log-Rank, Breslow & Tarone-Ware
-    function weightedLogRank(weightMode) {
+    // Single-pass O(N log N) K-group Log-Rank, Breslow & Tarone-Ware computed simultaneously
+    function computeAllWeightedLogRanks() {
       const K = groupNames.length;
-      if (K < 2) return { chi2: NaN, df: 0, p: NaN, hr: NaN, hrLo: NaN, hrHi: NaN };
-      const eventTimes = Array.from(new Set(raw.filter(x => x.e === 1).map(x => x.t))).sort((a, b) => a - b);
-      const OminusE = new Array(K).fill(0);
-      const O_tot = new Array(K).fill(0), E_tot = new Array(K).fill(0);
-      const V = Array.from({ length: K }, () => new Array(K).fill(0));
-      for (const t of eventTimes) {
-        const n_k = new Array(K).fill(0), d_k = new Array(K).fill(0);
-        let n_j = 0, d_j = 0;
-        for (const o of raw) {
-          if (o.t >= t) {
-            const gi = groupNames.indexOf(o.g);
-            n_k[gi]++; n_j++;
-            if (o.t === t && o.e === 1) { d_k[gi]++; d_j++; }
+      const empty = { chi2: NaN, df: 0, p: NaN, hr: NaN, hrLo: NaN, hrHi: NaN, hrMethod: "Mantel-Haenszel / Peto (non-Cox)" };
+      if (K < 2) return { logRank: empty, breslow: empty, taroneWare: empty };
+      const gIdxMap = new Map();
+      groupNames.forEach((gn, idx) => gIdxMap.set(gn, idx));
+      const sortedAll = raw.map(x => ({ t: x.t, e: x.e, gi: gIdxMap.get(x.g) })).sort((a, b) => a.t - b.t);
+      const n_k = new Array(K).fill(0);
+      for (let i = 0; i < sortedAll.length; i++) n_k[sortedAll[i].gi]++;
+      let n_j = sortedAll.length;
+
+      const modes = ["logrank", "breslow", "tarone"];
+      const acc = {};
+      for (const m of modes) {
+        acc[m] = {
+          OminusE: new Array(K).fill(0),
+          O_tot: new Array(K).fill(0),
+          E_tot: new Array(K).fill(0),
+          V: Array.from({ length: K }, () => new Array(K).fill(0))
+        };
+      }
+
+      let idx = 0;
+      const d_k = new Array(K);
+      const leave_k = new Array(K);
+      while (idx < sortedAll.length) {
+        const t = sortedAll[idx].t;
+        d_k.fill(0);
+        leave_k.fill(0);
+        let d_j = 0, leave_j = 0;
+        while (idx < sortedAll.length && sortedAll[idx].t === t) {
+          const gi = sortedAll[idx].gi;
+          leave_k[gi]++; leave_j++;
+          if (sortedAll[idx].e === 1) { d_k[gi]++; d_j++; }
+          idx++;
+        }
+        if (d_j > 0 && n_j > 1) {
+          const factor = (d_j * (n_j - d_j)) / (n_j * n_j * (n_j - 1));
+          for (let mi = 0; mi < modes.length; mi++) {
+            const m = modes[mi];
+            const st = acc[m];
+            const w = m === "breslow" ? n_j : (m === "tarone" ? Math.sqrt(n_j) : 1);
+            const w2 = w * w;
+            for (let a = 0; a < K; a++) {
+              const e_a = (n_k[a] * d_j) / n_j;
+              st.O_tot[a] += d_k[a]; st.E_tot[a] += e_a;
+              st.OminusE[a] += w * (d_k[a] - e_a);
+              for (let b = 0; b < K; b++) {
+                const delta = a === b ? 1 : 0;
+                st.V[a][b] += w2 * n_k[a] * (delta * n_j - n_k[b]) * factor;
+              }
+            }
           }
         }
-        if (n_j <= 1 || d_j === 0) continue;
-        const w = weightMode === "breslow" ? n_j : (weightMode === "tarone" ? Math.sqrt(n_j) : 1);
-        const factor = (d_j * (n_j - d_j)) / (n_j * n_j * (n_j - 1));
-        for (let a = 0; a < K; a++) {
-          const e_a = (n_k[a] * d_j) / n_j;
-          O_tot[a] += d_k[a]; E_tot[a] += e_a;
-          OminusE[a] += w * (d_k[a] - e_a);
-          for (let b = 0; b < K; b++) {
-            const delta = a === b ? 1 : 0;
-            V[a][b] += w * w * n_k[a] * (delta * n_j - n_k[b]) * factor;
-          }
+        for (let g = 0; g < K; g++) n_k[g] -= leave_k[g];
+        n_j -= leave_j;
+      }
+
+      const finalize = (m) => {
+        const st = acc[m];
+        const d = K - 1;
+        const vec = st.OminusE.slice(0, d);
+        const Vsub = st.V.slice(0, d).map(row => row.slice(0, d));
+        const Vinv = invertMatrix(Vsub);
+        if (!Vinv) return { chi2: 0, df: d, p: 1, hr: NaN, hrLo: NaN, hrHi: NaN, hrMethod: "Mantel-Haenszel / Peto (non-Cox)" };
+        let chi2 = 0;
+        for (let i = 0; i < d; i++) for (let j = 0; j < d; j++) chi2 += vec[i] * Vinv[i][j] * vec[j];
+        chi2 = Math.max(0, chi2);
+        // 2-group Mantel-Haenszel / Peto Hazard Ratio approximation (explicitly labeled non-Cox)
+        let hr = NaN, hrLo = NaN, hrHi = NaN;
+        if (K === 2 && m === "logrank" && st.E_tot[0] > 0 && st.E_tot[1] > 0 && st.V[0][0] > 0) {
+          const logHr = (st.O_tot[1] - st.E_tot[1]) / st.V[0][0];
+          const seLogHr = 1 / Math.sqrt(st.V[0][0]);
+          hr = Math.exp(logHr);
+          hrLo = Math.exp(logHr - 1.959963984540054 * seLogHr);
+          hrHi = Math.exp(logHr + 1.959963984540054 * seLogHr);
         }
-      }
-      const d = K - 1;
-      const vec = OminusE.slice(0, d);
-      const Vsub = V.slice(0, d).map(row => row.slice(0, d));
-      const Vinv = invertMatrix(Vsub);
-      if (!Vinv) return { chi2: 0, df: d, p: 1, hr: NaN, hrLo: NaN, hrHi: NaN };
-      let chi2 = 0;
-      for (let i = 0; i < d; i++) for (let j = 0; j < d; j++) chi2 += vec[i] * Vinv[i][j] * vec[j];
-      chi2 = Math.max(0, chi2);
-      // 2-group Mantel-Haenszel Hazard Ratio (Group 2 vs Group 1)
-      let hr = NaN, hrLo = NaN, hrHi = NaN;
-      if (K === 2 && weightMode === "logrank" && E_tot[0] > 0 && E_tot[1] > 0 && V[0][0] > 0) {
-        const logHr = (O_tot[1] - E_tot[1]) / V[0][0];
-        const seLogHr = 1 / Math.sqrt(V[0][0]);
-        hr = Math.exp(logHr);
-        hrLo = Math.exp(logHr - 1.959963984540054 * seLogHr);
-        hrHi = Math.exp(logHr + 1.959963984540054 * seLogHr);
-      }
-      return { chi2, df: d, p: chi2Sf(chi2, d), hr, hrLo, hrHi };
+        return { chi2, df: d, p: chi2Sf(chi2, d), hr, hrLo, hrHi, hrMethod: "Mantel-Haenszel / Peto (non-Cox)" };
+      };
+      return {
+        logRank: finalize("logrank"),
+        breslow: finalize("breslow"),
+        taroneWare: finalize("tarone")
+      };
     }
+
+    const lrAll = computeAllWeightedLogRanks();
 
     // Nice X-axis ticks for unified SVG + Number-at-Risk alignment
     const niceStep = (range) => {
@@ -1223,18 +1308,20 @@
     return {
       timeCol, eventCol, groupCol, confType,
       totalN: raw.length,
+      droppedInvalidEvents,
+      codingDetected: isR12Coding ? "1=censored,2=event" : "0=censored,1=event",
       maxTime: ticks[ticks.length - 1],
       ticks,
       curves,
       atRiskMatrix,
-      logRank: weightedLogRank("logrank"),
-      breslow: weightedLogRank("breslow"),
-      taroneWare: weightedLogRank("tarone")
+      logRank: lrAll.logRank,
+      breslow: lrAll.breslow,
+      taroneWare: lrAll.taroneWare
     };
   }
 
   // =========================================================================
-  // 8. BLAND-ALTMAN AGREEMENT & LIN'S CCC
+  // 8. BLAND-ALTMAN AGREEMENT (Carkeet SE) & LIN'S CCC (with 95% CI & Cb)
   // =========================================================================
   function computeBlandAltman(dataset, opts) {
     opts = opts || {};
@@ -1243,19 +1330,31 @@
     const loaMult = Number(opts.loaMult || 1.959963984540054); // 1.96 default or 2.0 historic
 
     const pairs = [];
+    let droppedNonPositive = 0;
     for (const r of dataset.rows) {
       const a = global.BivecStudioIO.parseLocaleNumber(r[colA]);
       const b = global.BivecStudioIO.parseLocaleNumber(r[colB]);
       if (!Number.isFinite(a) || !Number.isFinite(b)) continue;
-      if (mode === "log_ratio" && (a <= 0 || b <= 0)) continue;
-      const avg = 0.5 * (a + b);
+      if (mode === "log_ratio" && (a <= 0 || b <= 0)) { droppedNonPositive++; continue; }
+      let avg = 0.5 * (a + b);
       let diff = a - b;
       if (mode === "percent") diff = avg !== 0 ? (100 * (a - b)) / avg : NaN;
-      else if (mode === "log_ratio") diff = Math.log10(a / b);
-      if (Number.isFinite(diff)) pairs.push({ a, b, avg, diff });
+      else if (mode === "log_ratio") {
+        // Proper log-scale mean (log10 of geometric mean) against log10(a/b)
+        avg = 0.5 * (Math.log10(a) + Math.log10(b));
+        diff = Math.log10(a / b);
+      }
+      if (Number.isFinite(diff) && Number.isFinite(avg)) pairs.push({ a, b, avg, diff });
     }
     const n = pairs.length;
-    if (n < 3) return { n, pairs };
+    if (n < 3) {
+      return {
+        n,
+        pairs,
+        droppedNonPositive,
+        error: "Se requieren al menos 3 pares numéricos válidos para calcular Bland-Altman (n = " + n + ")."
+      };
+    }
 
     const diffs = pairs.map(p => p.diff);
     const avgs = pairs.map(p => p.avg);
@@ -1266,7 +1365,8 @@
     const loaHi = bias + loaMult * sdD;
     const tCrit = tInv(0.975, n - 1);
     const seBias = sdD / Math.sqrt(n);
-    const seLoa = Math.sqrt((3 * sdD * sdD) / n);
+    // Exact Bland-Altman / Carkeet variance term: sd * sqrt(1/n + z^2 / (2*(n-1)))
+    const seLoa = sdD * Math.sqrt(1 / n + (loaMult * loaMult) / (2 * (n - 1)));
     const biasCI = [bias - tCrit * seBias, bias + tCrit * seBias];
     const loaLoCI = [loaLo - tCrit * seLoa, loaLo + tCrit * seLoa];
     const loaHiCI = [loaHi - tCrit * seLoa, loaHi + tCrit * seLoa];
@@ -1285,7 +1385,7 @@
     const tProp = Math.abs(rProp) < 1 - 1e-12 ? rProp * Math.sqrt((n - 2) / (1 - rProp * rProp)) : (Math.abs(rProp) >= 1 - 1e-12 && n >= 3 ? Infinity : 0);
     const pProp = !Number.isFinite(tProp) ? (n >= 3 ? 0 : NaN) : tTwoSidedP(tProp, n - 2);
 
-    // Pearson r & Lin's Concordance Correlation Coefficient (CCC)
+    // Pearson r & Lin's Concordance Correlation Coefficient (CCC) + Cb + 95% CI (Lin 1989/2000)
     const mA = mean(aVals), mB = mean(bVals);
     const vA = variance(aVals, mA), vB = variance(bVals, mB);
     let covAB = 0;
@@ -1296,15 +1396,30 @@
     const popVarA = vA * (n - 1) / n, popVarB = vB * (n - 1) / n, popCov = covAB * (n - 1) / n;
     const cccDen = popVarA + popVarB + (mA - mB) * (mA - mB);
     const ccc = cccDen > 1e-15 ? (2 * popCov) / cccDen : (Math.abs(mA - mB) < 1e-12 ? 1 : 0);
+    const cb = (Number.isFinite(pearsonR) && Math.abs(pearsonR) > 1e-12) ? Math.min(1, Math.max(0, ccc / pearsonR)) : NaN;
+    let cccCI = [NaN, NaN];
+    if (Number.isFinite(ccc) && Math.abs(ccc) < 1 - 1e-9 && Number.isFinite(pearsonR) && Math.abs(pearsonR) < 1 - 1e-9 && n > 3) {
+      const sdA = Math.sqrt(popVarA), sdB = Math.sqrt(popVarB);
+      const u = (sdA > 0 && sdB > 0) ? (mA - mB) / Math.sqrt(sdA * sdB) : 0;
+      const r2 = pearsonR * pearsonR;
+      const c2 = ccc * ccc;
+      const seCCC2 = ((1 - r2) * c2 * (1 - c2) / r2 + (2 * c2 * ccc * (1 - ccc) * u * u) / pearsonR - (c2 * c2 * u * u * u * u) / (2 * r2)) / (n - 2);
+      const seZ = Math.sqrt(Math.max(1e-12, seCCC2)) / (1 - c2);
+      const zCCC = 0.5 * Math.log((1 + ccc) / (1 - ccc));
+      const zCrit = 1.959963984540054;
+      cccCI = [Math.tanh(zCCC - zCrit * seZ), Math.tanh(zCCC + zCrit * seZ)];
+    } else if (Math.abs(ccc) >= 1 - 1e-9) {
+      cccCI = [ccc, ccc];
+    }
 
     const sw = shapiroWilk(diffs);
     const outsideCount = diffs.filter(d => d < loaLo || d > loaHi).length;
 
     return {
-      colA, colB, mode, loaMult, n, pairs,
+      colA, colB, mode, loaMult, n, pairs, droppedNonPositive,
       bias, sdD, loaLo, loaHi, biasCI, loaLoCI, loaHiCI, pBias,
       slope, intercept, rProp, pProp,
-      pearsonR, ccc,
+      pearsonR, ccc, cb, cccCI,
       shapiro: sw,
       outsideCount, outsidePct: (100 * outsideCount) / n
     };

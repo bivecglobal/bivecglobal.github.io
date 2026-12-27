@@ -3098,7 +3098,12 @@ function openPdfDocInModal(doc, fname, titleTxt) {
 
 async function downloadExcel() {
   if (!lastReportData) return;
-  try { await ensureExcelLib(); } catch(e) {}
+  try {
+    await ensureExcelLib();
+  } catch (e) {
+    console.warn("[BIVEC BF-ES] ExcelJS load failed, using CSV fallback:", e);
+    if (typeof showToast === "function") showToast("Motor Excel no disponible sin conexión; se exportará en formato CSV.", true);
+  }
   const { res, normKey, label, evaluator, clinic, scope, fecha } = lastReportData;
   const safeId = (label || "PART-001").replace(/[^a-zA-Z0-9\-_]/g, "_");
 
@@ -4816,7 +4821,7 @@ async function deleteStudy() {
         await fetch(`${API_BASE}/api/studies/${encodeURIComponent(pCode)}`, {
           method: "DELETE",
           headers: { "Authorization": `Bearer ${sTok}` }
-        }).catch(() => {});
+        }).catch((err) => { console.warn("[BIVEC BF-ES] Partner study delete failed:", pCode, err); });
       }
       let hasSuite = false;
       try {
@@ -4827,7 +4832,7 @@ async function deleteStudy() {
         if (curLast && curLast.code === PANEL_CODE) localStorage.removeItem(K_LAST_STUDY);
         const gList = getGuestStudies().filter(x => x.code !== PANEL_CODE);
         localStorage.setItem(K_GUEST_LIST, JSON.stringify(gList));
-      } catch(e) {}
+      } catch(e) { console.warn("[BIVEC BF-ES] Local cache cleanup warning:", e); }
       showToast("Evaluación eliminada");
       setTimeout(() => { window.location.href = hasSuite ? SUITE_URL_BASE : "./"; }, 450);
     } else {
@@ -4841,7 +4846,10 @@ function openPanelConsentAnexo() {
   const d = _panelLastData || {};
   const st = d.study || {};
   const wsDef = d.workspace_defaults || {};
-  ensurePdfLibs().catch(() => {}).finally(() => {
+  ensurePdfLibs().catch((err) => {
+    console.warn("[BIVEC BF-ES] jsPDF preload failed:", err);
+    showToast("No se pudo precargar el motor PDF. Comprueba tu conexión para descargar el anexo.", true);
+  }).finally(() => {
     window.BivecConsent.openAnexoModal({
       study: st,
       consentAudit: d.consent_audit || {},
@@ -4859,7 +4867,10 @@ function openPanelVerificationAnexo() {
   const d = _panelLastData || {};
   const st = d.study || {};
   const wsDef = d.workspace_defaults || {};
-  ensurePdfLibs().catch(() => {}).finally(() => {
+  ensurePdfLibs().catch((err) => {
+    console.warn("[BIVEC BF-ES] jsPDF preload failed:", err);
+    showToast("No se pudo precargar el motor PDF. Comprueba tu conexión para descargar el certificado.", true);
+  }).finally(() => {
     window.BivecConsent.openVerificationAnnexModal({
       study: st,
       consentAudit: d.consent_audit || {},

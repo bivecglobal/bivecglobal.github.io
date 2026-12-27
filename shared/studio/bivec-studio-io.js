@@ -1,4 +1,4 @@
-/* BIVEC Studio v21 — Universal Zero-Upload Browser File Parser (.sav/.zsav, .xlsx, .csv/.tsv, .docx, .txt, SVG Boomerang) + Native SPSS .sav Writer */
+/* BIVEC Studio v27.0 — Universal Zero-Upload Browser File Parser (.sav/.zsav, .xlsx, .csv/.tsv, .docx, .txt, SVG Boomerang) + Native SPSS .sav Writer */
 (function (global) {
   "use strict";
 
@@ -10,7 +10,7 @@
   // ---------- Utility: Native DEFLATE-RAW / ZLIB Decompression ----------
   async function inflateBytes(u8, format) {
     if (typeof DecompressionStream === "undefined") {
-      throw new Error("Browser lacks DecompressionStream API");
+      throw new Error("Tu navegador no soporta DecompressionStream para archivos comprimidos (.xlsx/.zsav). Actualiza el navegador o exporta tu tabla como .csv.");
     }
     const ds = new DecompressionStream(format || "deflate-raw");
     const writer = ds.writable.getWriter();
@@ -81,32 +81,91 @@
     return map;
   }
 
-  // ---------- Number & Locale Normalization ----------
-  const MISSING_STR_RE = /^(na|n\/a|nan|null|none|missing|ns\/nr|ns-nr|sin dato|sin respuesta|no responde|prefiero no responder|prefer not to say|\.|--|-|—|#n\/a|#value!|#div\/0!|#ref!|#name\?|#num!|#null!)$/i;
+  // ---------- Number & Locale Normalization (5 Languages: ES, EN, PT, FR, DE) ----------
+  const MISSING_STR_RE = /^(na|n\/a|n\/d|s\/d|nan|null|none|missing|dk|unk|unknown|nr|n\/r|ns\/nr|ns-nr|sin dato|sin respuesta|no responde|no sabe|prefiero no responder|prefer not to say|n[aã]o sabe|sem dado|sem resposta|n[aã]o informado|n[aã]o respondeu|ne sait pas|nsp|sans r[eé]ponse|sans objet|non renseign[eé]|keine angabe|k\.a\.|wei[sß] nicht|fehlt|unbekannt|\.|--|-|—|#n\/a|#value!|#div\/0!|#ref!|#name\?|#num!|#null!)$/i;
   const TRAILING_UNIT_RE = /^([+-]?\s*(?:(?:us|mx|co|cl|ar)?\$|s\/|€|£|¥)?\s*\d[\d.,\s]*(?:[eE][+-]?\d+)?)\s*(%|años?|anos?|yrs?|years?|mes(?:es)?|months?|d[ií]as?|days?|kg|mg\/dl|mmol\/l|mmhg|g\/dl|g|cm|mm|m|l\/min|ml|hrs?|h|min|seg|s|pts?|puntos?|bpm|lpm|°c|°f)?$/i;
   const SUMMARY_ROW_RE = /^(total|totales|subtotal|sub-total|promedio|promedios|media|mean|average|sum|suma|resumen|general|global|grand\s+total|n\s*=\s*\d*)$/i;
 
-  function parseLocaleNumber(v) {
-    if (v === null || v === undefined) return NaN;
-    if (typeof v === "number") return Number.isFinite(v) ? v : NaN;
+  function cleanNumericToken(v) {
     let s = String(v).replace(/\u00A0/g, " ").trim();
-    if (!s || MISSING_STR_RE.test(s)) return NaN;
-    // Reject obvious dates or phone numbers with leading + and >8 digits
-    if (/^\d{1,4}[-\/\.]\d{1,2}[-\/\.]\d{2,4}/.test(s) || /^\+\d{8,}/.test(s.replace(/[\s\-()]/g, ""))) return NaN;
-    // Strip leading currency and known trailing measurement units
+    if (!s || MISSING_STR_RE.test(s)) return "";
+    if (/^\d{1,4}[-\/\.]\d{1,2}[-\/\.]\d{2,4}/.test(s) || /^\+\d{8,}/.test(s.replace(/[\s\-()]/g, ""))) return "";
     const um = TRAILING_UNIT_RE.exec(s);
     if (um) s = um[1];
     s = s.replace(/^(?:(?:us|mx|co|cl|ar)?\$|s\/|€|£|¥)/i, "").replace(/%$/, "").replace(/\s+/g, "");
+    return s;
+  }
+
+  function inferColumnDecimalMode(rows, col, delimiter) {
+    let commaDec = 0, dotDec = 0, comma3 = 0, dot3 = 0, comma3BigOrRound = 0, dot3BigOrRound = 0, plainLargeInts = 0;
+    const lim = Math.min(rows.length, 600);
+    for (let i = 0; i < lim; i++) {
+      const raw = rows[i][col];
+      if (raw == null || typeof raw === "number") continue;
+      const s = cleanNumericToken(raw);
+      if (!s) continue;
+      if (/^[+-]?\d+,\d+[eE][+-]?\d+$/.test(s) || /^[+-]?\d{1,3}(\.\d{3})+,\d+$/.test(s)) { commaDec += 3; continue; }
+      if (/^[+-]?\d+\.\d+[eE][+-]?\d+$/.test(s) || /^[+-]?\d{1,3}(,\d{3})+\.\d+$/.test(s)) { dotDec += 3; continue; }
+      if (/^[+-]?\d{1,3}(\.\d{3}){2,}$/.test(s)) { commaDec += 2; continue; } // e.g. 1.000.000
+      if (/^[+-]?\d{1,3}(,\d{3}){2,}$/.test(s)) { dotDec += 2; continue; }   // e.g. 1,000,000
+      if (/^[+-]?0,\d+$/.test(s)) { commaDec += 2; continue; }               // 0,234 is ALWAYS decimal
+      if (/^[+-]?0\.\d+$/.test(s)) { dotDec += 2; continue; }                // 0.234 is ALWAYS decimal
+      if (/^[+-]?\d+,\d{1,2}$/.test(s) || /^[+-]?\d+,\d{4,}$/.test(s)) { commaDec++; continue; }
+      if (/^[+-]?\d+\.\d{1,2}$/.test(s) || /^[+-]?\d+\.\d{4,}$/.test(s)) { dotDec++; continue; }
+      if (/^[+-]?\d{1,3},\d{3}$/.test(s)) {
+        comma3++;
+        const parts = s.replace(/^[+-]/, "").split(",");
+        if (Number(parts[0]) >= 10 || /00$/.test(parts[1])) comma3BigOrRound++;
+        continue;
+      }
+      if (/^[+-]?\d{1,3}\.\d{3}$/.test(s)) {
+        dot3++;
+        const parts = s.replace(/^[+-]/, "").split(".");
+        if (Number(parts[0]) >= 10 || /00$/.test(parts[1])) dot3BigOrRound++;
+        continue;
+      }
+      if (/^[+-]?\d{3,}$/.test(s)) { plainLargeInts++; }
+    }
+    if (commaDec > dotDec) return "comma";
+    if (dotDec > commaDec) return "dot";
+    if (delimiter === ";") return "comma";
+    if (comma3 > 0 && dot3 === 0 && (comma3BigOrRound === comma3 || plainLargeInts > 0)) return "dot";
+    if (dot3 > 0 && comma3 === 0 && (dot3BigOrRound === dot3 && plainLargeInts > 0)) return "comma";
+    return "auto";
+  }
+
+  function parseLocaleNumber(v, decimalMode) {
+    if (v === null || v === undefined) return NaN;
+    if (typeof v === "number") return Number.isFinite(v) ? v : NaN;
+    let s = cleanNumericToken(v);
     if (!s) return NaN;
-    // Scientific notation with European decimal comma: e.g. "1,2e-4"
+    const mode = decimalMode || "auto";
+    // Unambiguous scientific notation with European decimal comma: e.g. "1,2e-4"
     if (/^[+-]?\d+,\d+[eE][+-]?\d+$/.test(s)) {
       s = s.replace(",", ".");
     } else if (/^[+-]?\d{1,3}(\.\d{3})+,\d+$/.test(s)) {
+      // European thousands + decimal comma: 1.234,56
       s = s.replace(/\./g, "").replace(",", ".");
+    } else if (/^[+-]?\d{1,3}(,\d{3})+\.\d+$/.test(s)) {
+      // Anglo thousands + decimal dot: 1,234.56
+      s = s.replace(/,/g, "");
+    } else if (/^[+-]?\d{1,3}(,\d{3}){2,}$/.test(s)) {
+      // Multiple comma-thousands groups: 1,000,000
+      s = s.replace(/,/g, "");
+    } else if (/^[+-]?\d{1,3}(\.\d{3}){2,}$/.test(s)) {
+      // Multiple dot-thousands groups: 1.000.000
+      s = s.replace(/\./g, "");
+    } else if (/^[+-]?0,\d+$/.test(s)) {
+      // Leading zero before comma is always decimal (never thousands)
+      s = s.replace(",", ".");
+    } else if (/^[+-]?\d{1,3},\d{3}$/.test(s)) {
+      // Ambiguous 3-digit comma (e.g. "1,234"): obey column decimalMode
+      s = (mode === "dot") ? s.replace(/,/g, "") : s.replace(",", ".");
+    } else if (/^[+-]?\d{1,3}\.\d{3}$/.test(s)) {
+      // Ambiguous 3-digit dot (e.g. "1.234"): obey column decimalMode
+      s = (mode === "comma") ? s.replace(/\./g, "") : s;
     } else if (/^[+-]?\d+,\d+$/.test(s)) {
       s = s.replace(",", ".");
-    } else if (/^[+-]?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s)) {
-      s = s.replace(/,/g, "");
     }
     const n = Number(s);
     return Number.isFinite(n) ? n : NaN;
@@ -262,9 +321,11 @@
     if (!rows.length) return { columns: [], rows: [], meta: { source: "csv", delimiter: delim } };
 
     const headerRowIdx = detectHeaderRowIdx(rows);
+    const truncatedCols = (rows[headerRowIdx] && rows[headerRowIdx].length > MAX_COLS);
     const columns = dedupeHeaders(rows[headerRowIdx]);
 
     const dataRows = [];
+    let truncatedRows = rows.length > MAX_ROWS + 8;
     for (let r = headerRowIdx + 1; r < rows.length; r++) {
       const arr = rows[r];
       const obj = Object.create(null);
@@ -274,15 +335,19 @@
         if (rawVal) anyNonEmpty = true;
         obj[columns[c]] = rawVal;
       }
-      if (anyNonEmpty) dataRows.push(obj);
-      if (dataRows.length >= MAX_ROWS) break;
+      if (anyNonEmpty) {
+        if (dataRows.length >= MAX_ROWS) { truncatedRows = true; break; }
+        dataRows.push(obj);
+      }
     }
     const skippedSummaryRows = stripTrailingSummaryRows(dataRows, columns);
     return buildDatasetObject(columns, dataRows, {
       source: "csv",
       delimiter: delim,
       preambleSkipped: headerRowIdx,
-      skippedSummaryRows
+      skippedSummaryRows,
+      truncatedRows,
+      truncatedCols
     });
   }
 
@@ -436,8 +501,11 @@
       source: "xlsx",
       sheetNames: sheets.map(s => s.name),
       activeSheet: selIdx,
+      multiSheetWarning: sheets.length > 1,
       preambleSkipped: headerRowIdx,
-      skippedSummaryRows
+      skippedSummaryRows,
+      truncatedRows: grid.length > MAX_ROWS + 8 || dataRows.length >= MAX_ROWS,
+      truncatedCols: maxCol >= MAX_COLS
     });
   }
 
@@ -957,6 +1025,7 @@
     for (const col of columns) {
       let nValid = 0, nNum = 0, nSentinels = 0, totalLen = 0;
       let nEmail = 0, nDateStr = 0, nLikertPre = 0, nNoSpace = 0;
+      const decimalMode = inferColumnDecimalMode(rows, col, meta.delimiter);
       const uniq = new Set();
       const foldCounts = new Map();
       const unitCounts = new Map();
@@ -978,7 +1047,7 @@
         if (DATE_STR_RE.test(s)) nDateStr++;
         if (LIKERT_PREFIX_RE.test(s) || LIKERT_TEXT_RE.test(s)) nLikertPre++;
         if (!/\s/.test(s)) nNoSpace++;
-        const num = parseLocaleNumber(s);
+        const num = parseLocaleNumber(s, decimalMode);
         if (Number.isFinite(num)) {
           nNum++;
           if (SENTINEL_CODES.has(num)) nSentinels++;
@@ -997,8 +1066,11 @@
       const colLabel = (meta.variableLabels && meta.variableLabels[col]) || col;
       const isIdName = ID_HEADER_RE.test(col.trim()) || ID_HEADER_RE.test(colLabel.trim());
       const isDateName = DATE_HEADER_RE.test(col.trim()) || DATE_HEADER_RE.test(colLabel.trim());
-      const minNum = numVals.length ? Math.min(...numVals) : null;
-      const maxNum = numVals.length ? Math.max(...numVals) : null;
+      let minNum = null, maxNum = null;
+      for (let k = 0; k < numVals.length; k++) {
+        if (minNum === null || numVals[k] < minNum) minNum = numVals[k];
+        if (maxNum === null || numVals[k] > maxNum) maxNum = numVals[k];
+      }
       const isExcelSerialDate = isDateName && numRatio >= 0.85 && minNum !== null && minNum >= 20000 && maxNum <= 80000;
       const isLikertText = numRatio < 0.2 && likertPreRatio >= 0.80 && uniq.size >= 2 && uniq.size <= 10;
 
@@ -1020,7 +1092,7 @@
       } else if (numRatio < 0.2 && avgLen >= 18 && uniq.size >= Math.max(8, Math.min(180, nValid * 0.22))) {
         type = "text";
       } else if (numRatio >= 0.88 && nValid > 0) {
-        if (uniq.size === 2 && Array.from(uniq).every(u => { const v = parseLocaleNumber(u); return v === 0 || v === 1; })) {
+        if (uniq.size === 2 && Array.from(uniq).every(u => { const v = parseLocaleNumber(u, decimalMode); return v === 0 || v === 1; })) {
           type = "binary";
         } else if (meta.measures && (meta.measures[col] === "nominal" || meta.measures[col] === "ordinal") && uniq.size <= 10) {
           type = "categorical";
@@ -1029,6 +1101,21 @@
         }
       } else {
         type = "categorical";
+      }
+
+      // Canonicalize numeric strings using the inferred column decimalMode so downstream modules
+      // never suffer 1000x shifts on ambiguous values like "1,234" vs "1.234".
+      if ((type === "numeric" || type === "binary") && !pii && !isDate && decimalMode !== "auto") {
+        for (let i = 0; i < nRows; i++) {
+          const raw = rows[i][col];
+          if (raw == null || typeof raw === "number") continue;
+          const s = String(raw).replace(/\u00A0/g, " ").trim();
+          if (!s || MISSING_STR_RE.test(s)) continue;
+          if (/[.,]/.test(s)) {
+            const parsed = parseLocaleNumber(s, decimalMode);
+            if (Number.isFinite(parsed)) rows[i][col] = String(parsed);
+          }
+        }
       }
 
       // Canonicalize case/whitespace variants in low-cardinality categorical columns
@@ -1100,6 +1187,7 @@
         name: col,
         label: colLabel,
         type,
+        decimalMode,
         pii,
         isDate,
         isLikertText,
@@ -1201,6 +1289,7 @@
     exportSavBlob,
     extractBoomerangFromSvg,
     parseLocaleNumber,
+    inferColumnDecimalMode,
     buildDatasetObject,
     computeSha256Hex,
     readZipEntries

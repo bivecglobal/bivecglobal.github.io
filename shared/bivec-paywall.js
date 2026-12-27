@@ -553,25 +553,263 @@
     };
   }
 
+  function getPwLang() {
+    var l = (String(document.documentElement.lang || "es").slice(0, 2)).toLowerCase();
+    return (l === "en" || l === "pt" || l === "fr" || l === "de") ? l : "es";
+  }
+
+  const PW_UI_MAP = {
+    es: {
+      close: "Cerrar", back: "← Volver", continueBtn: "Continuar", backPlan: "← Volver al plan",
+      passTab: "Pase de Estudio", passSub: "$29 USD pago único",
+      proTab: "BIVEC Pro", proSub: "$149 USD / año", choosePlan: "Elegir plan",
+      lblGroup: "Grupo:", lblKit: "Paquete:", lblApply: "Se aplicará a:", lblSpace: "Espacio:",
+      proformaLink: "¿Tu universidad o tesorería pide cotización? Descargar Proforma PDF →",
+      trustPass: "Pago único en USD · Sin suscripción · Comprobante fiscal y garantía de reembolso de 14 días",
+      trustPro: "Suscripción anual en USD · Cancelas cuando quieras · Comprobante fiscal internacional y garantía de 14 días",
+      reqBadge: "Activación directa", reqTitle: "Activar:",
+      reqDesc: "Déjanos tu correo para enviarte el enlace directo de pago (tarjeta, PayPal o método local) y activar tu acceso desde <strong>lab@somosbivec.com</strong> en menos de 24 h hábiles.",
+      reqEmailLbl: "Tu correo electrónico", reqEmailPh: "nombre@institucion.com",
+      reqOrgLbl: "Nombre, universidad, clínica o empresa", reqOrgPh: "Ej. Universidad / Clínica Norte",
+      reqBtn: "Solicitar enlace de pago y activación", reqProforma: "Descargar Proforma PDF institucional ↓",
+      authBadge: "Último paso (10 s)", authNew: "Soy nuevo", authNewSub: "Crear cuenta gratis",
+      authHas: "Ya tengo cuenta", authHasSub: "Iniciar sesión",
+      authRegPass: "Crea tu cuenta para guardar tu Pase de Estudio", authRegPro: "Crea tu cuenta para activar BIVEC Pro",
+      authLogPass: "Inicia sesión para guardar tu Pase de Estudio", authLogPro: "Inicia sesión para activar BIVEC Pro",
+      authDescPass: "Tu Pase de Estudio ($29 USD pago único, sin suscripción) queda vinculado a tu cuenta para descargar tus archivos desde cualquier dispositivo.",
+      authDescPro: "BIVEC Pro ($149 USD/año) se guarda en tu cuenta para usarlo en todos tus estudios y dispositivos.",
+      authNameLbl: "Tu nombre o institución", authNamePh: "Ej. Ana Torres / Universidad",
+      authPwLbl: "Contraseña (mín. 8 caracteres)", authRegBtn: "Crear cuenta y continuar al pago →",
+      authLogBtn: "Entrar y continuar al pago →", authForgot: "¿Olvidaste tu contraseña?",
+      actTitle: "Confirmando tu pago...", actDesc: "Estamos activando tu acceso automáticamente. Esto toma un par de segundos.",
+      okTitle: "¡Listo, ya está activo!", okDescAuto: "Actualizando tus opciones ahora...", okDescManual: "Tu acceso ya quedó activo en tu cuenta. Pulsa Continuar para usar tus descargas.",
+      payCancelled: "El pago fue cancelado o no se completó. Puedes reintentar cuando quieras sin cargos duplicados.",
+      payStillPending: "Tu pago sigue procesándose. Pulsa «Verificar activación de nuevo» en unos segundos o recarga esta página.",
+      retryVerifyBtn: "Verificar activación de nuevo",
+      profBadge: "Proforma oficial PDF", profTitle: "Descargar Proforma para compras / tesorería",
+      profDesc: "Genera tu cotización formal en PDF A4 con código correlativo, RUC/RFC/RUT/NIT/NIF-IVA, cláusula de anonimato 0-PII y garantía de 14 días.",
+      profOrgLbl: "Empresa, colegio, clínica o universidad", profOrgPh: "Ej. Consultora SST / Empresa S.A.",
+      profTaxLbl: "RUC / NIT / RFC / RUT / NIF-IVA", profTaxPh: "Ej. 1791234567001 / RFC / RUT",
+      profCtyLbl: "País", profCtyPh: "Ej. Ecuador, México, Perú, Colombia, Chile, España",
+      profBtn: "Descargar Proforma PDF", profGen: "Generando PDF...",
+      pdfSub: "Psicometría abierta y cumplimiento psicosocial - somosbivec.com",
+      pdfQuoteNo: "PROFORMA N.o ", pdfDate: "Fecha: ", pdfValid: "Validez: 30 días",
+      pdfClient: "Cliente / Institución:", pdfTax: "RUC / NIT / RFC / RUT / NIF:", pdfCountry: "País:",
+      pdfConcept: "Concepto", pdfQty: "Cant.", pdfTotalCol: "Total (USD)", pdfGrandTotal: "TOTAL A PAGAR: USD ",
+      pdfDefOrg: "Institución solicitante", pdfDefTax: "Por definir", pdfDefCty: "Latinoamérica / España",
+      pdfDescSuffix: " - Acceso en somosbivec.com, informes editables Word (.docx), Excel operativo (.xlsx), PDF gerencial y garantía de 14 días.",
+      pdfPriv: "Privacidad 0-PII por diseño: BIVEC Open Lab no recopila nombres civiles, documentos de identidad, correos ni direcciones IP de los participantes evaluados (compatible con LOPDP Ecuador, Ley 1581 Colombia, Nueva LFPDPPP 2025 México, Ley 29733 Perú, Ley 19.628 Chile y RGPD España).",
+      pdfPayPrefix: "Instrucciones de pago y activación: ",
+      pdfPayNote: "Documento de referencia institucional. Pago en línea en USD (tarjeta, Apple/Google Pay, PayPal o método local autorizado) desde https://somosbivec.com/instituciones/#planes o activación asistida vía lab@somosbivec.com indicando el código {CODE}. Garantía de reembolso completo de 14 días calendario."
+    },
+    pt: {
+      close: "Fechar", back: "← Voltar", continueBtn: "Continuar", backPlan: "← Voltar ao plano",
+      passTab: "Passe Único", passSub: "$29 USD pagamento único",
+      proTab: "BIVEC Pro", proSub: "$149 USD / ano", choosePlan: "Escolher plano",
+      lblGroup: "Grupo:", lblKit: "Pacote:", lblApply: "Aplicado a:", lblSpace: "Espaço:",
+      proformaLink: "Sua universidade ou instituição exige orçamento? Baixar Proforma PDF →",
+      trustPass: "Pagamento único em USD · Sem assinatura · Recibo fiscal internacional e garantia de reembolso de 14 dias",
+      trustPro: "Assinatura anual em USD · Cancele quando quiser · Recibo fiscal internacional e garantia de 14 dias",
+      reqBadge: "Ativação direta", reqTitle: "Ativar:",
+      reqDesc: "Deixe seu e-mail para receber o link direto de pagamento (cartão ou PayPal) e ativar seu acesso via <strong>lab@somosbivec.com</strong> em até 24 h úteis.",
+      reqEmailLbl: "Seu e-mail", reqEmailPh: "nome@instituicao.edu.br",
+      reqOrgLbl: "Nome, universidade ou instituição", reqOrgPh: "Ex. USP / Hospital Universitário",
+      reqBtn: "Solicitar link de pagamento e ativação", reqProforma: "Baixar Proforma PDF institucional ↓",
+      authBadge: "Último passo (10 s)", authNew: "Sou novo", authNewSub: "Criar conta grátis",
+      authHas: "Já tenho conta", authHasSub: "Entrar",
+      authRegPass: "Crie sua conta para salvar seu Passe Único", authRegPro: "Crie sua conta para ativar o BIVEC Pro",
+      authLogPass: "Entre para salvar seu Passe Único", authLogPro: "Entre para ativar o BIVEC Pro",
+      authDescPass: "Seu Passe Único ($29 USD, sem assinatura) fica vinculado à sua conta para baixar seus pacotes em qualquer dispositivo.",
+      authDescPro: "O BIVEC Pro ($149 USD/ano) fica salvo na sua conta para todos os seus estudos e dispositivos.",
+      authNameLbl: "Seu nome ou instituição", authNamePh: "Ex. Ana Silva / Universidade",
+      authPwLbl: "Senha (mín. 8 caracteres)", authRegBtn: "Criar conta e ir para o pagamento →",
+      authLogBtn: "Entrar e ir para o pagamento →", authForgot: "Esqueceu sua senha?",
+      actTitle: "Confirmando seu pagamento...", actDesc: "Estamos ativando seu acesso automaticamente. Leva apenas alguns segundos.",
+      okTitle: "Pronto, acesso ativo!", okDescAuto: "Atualizando suas opções agora...", okDescManual: "Seu acesso já está ativo na sua conta. Clique em Continuar para baixar seus arquivos.",
+      payCancelled: "O pagamento foi cancelado ou não foi concluído. Você pode tentar novamente sem cobrança duplicada.",
+      payStillPending: "Seu pagamento ainda está sendo processado. Clique em «Verificar novamente» em alguns segundos ou recarregue a página.",
+      retryVerifyBtn: "Verificar ativação novamente",
+      profBadge: "Proforma oficial PDF", profTitle: "Baixar Proforma para compras / universidade",
+      profDesc: "Gere sua cotação formal em PDF A4 com código sequencial, CNPJ/NIF, cláusula de privacidade 0-PII (LGPD) e garantia de 14 dias.",
+      profOrgLbl: "Universidade, hospital, clínica ou empresa", profOrgPh: "Ex. Universidade Federal / Clínica",
+      profTaxLbl: "CNPJ / NIF / Tax ID", profTaxPh: "Ex. 12.345.678/0001-99",
+      profCtyLbl: "País", profCtyPh: "Ex. Brasil, Portugal",
+      profBtn: "Baixar Proforma PDF", profGen: "Gerando PDF...",
+      pdfSub: "Ciência aberta, bioestatística e psicometria - somosbivec.com",
+      pdfQuoteNo: "PROFORMA N.o ", pdfDate: "Data: ", pdfValid: "Validade: 30 dias",
+      pdfClient: "Cliente / Instituição:", pdfTax: "CNPJ / NIF / Tax ID:", pdfCountry: "País:",
+      pdfConcept: "Descrição", pdfQty: "Qtd.", pdfTotalCol: "Total (USD)", pdfGrandTotal: "TOTAL A PAGAR: USD ",
+      pdfDefOrg: "Instituição solicitante", pdfDefTax: "A definir", pdfDefCty: "Brasil / Portugal",
+      pdfDescSuffix: " - Acesso em somosbivec.com, relatórios editáveis Word (.docx), figuras 600 DPI / scripts R e garantia de 14 dias.",
+      pdfPriv: "Privacidade 0-PII por design: o BIVEC Open Lab processa arquivos 100% localmente no navegador sem enviar dados identificáveis (compatível com LGPD, CEP/CONEP e RGPD).",
+      pdfPayPrefix: "Instruções de pagamento e ativação: ",
+      pdfPayNote: "Documento de referência institucional. Pagamento on-line em USD (cartão, Apple/Google Pay ou PayPal) em https://somosbivec.com/instituciones/#planes ou ativação assistida via lab@somosbivec.com citando o código {CODE}. Garantia de reembolso de 14 dias."
+    },
+    en: {
+      close: "Close", back: "← Back", continueBtn: "Continue", backPlan: "← Back to plan",
+      passTab: "One-Time Pass", passSub: "$29 USD one-time",
+      proTab: "BIVEC Pro", proSub: "$149 USD / year", choosePlan: "Choose plan",
+      lblGroup: "Group:", lblKit: "Bundle:", lblApply: "Applies to:", lblSpace: "Workspace:",
+      proformaLink: "Need a formal quote for grant or department reimbursement? Download Proforma PDF →",
+      trustPass: "One-time USD payment · No subscription · Official invoice/receipt & 14-day refund guarantee",
+      trustPro: "Annual USD plan · Cancel anytime · Official international invoice & 14-day refund guarantee",
+      reqBadge: "Direct activation", reqTitle: "Activate:",
+      reqDesc: "Enter your email to receive a direct payment link (card or PayPal) and instant access from <strong>lab@somosbivec.com</strong> within 24 business hours.",
+      reqEmailLbl: "Your email address", reqEmailPh: "name@university.edu",
+      reqOrgLbl: "Name, university, lab, or clinic", reqOrgPh: "e.g., State University Research Lab",
+      reqBtn: "Request payment link & activation", reqProforma: "Download institutional Proforma PDF ↓",
+      authBadge: "Final step (10 s)", authNew: "New here", authNewSub: "Create free account",
+      authHas: "Have an account", authHasSub: "Sign in",
+      authRegPass: "Create your account to save your One-Time Pass", authRegPro: "Create your account to activate BIVEC Pro",
+      authLogPass: "Sign in to save your One-Time Pass", authLogPro: "Sign in to activate BIVEC Pro",
+      authDescPass: "Your One-Time Pass ($29 USD, no subscription) is linked to your account so you can re-download your publication kit from any device.",
+      authDescPro: "BIVEC Pro ($149 USD/year) unlocks unlimited studies and publication kits across all your devices.",
+      authNameLbl: "Your name or institution", authNamePh: "e.g., Dr. Alex Rivera / University Lab",
+      authPwLbl: "Password (min. 8 characters)", authRegBtn: "Create account & continue to payment →",
+      authLogBtn: "Sign in & continue to payment →", authForgot: "Forgot your password?",
+      actTitle: "Confirming your payment...", actDesc: "We are activating your access automatically. This usually takes a few seconds.",
+      okTitle: "All set — access unlocked!", okDescAuto: "Updating your workspace now...", okDescManual: "Your access is now active on your account. Click Continue to proceed with your exports.",
+      payCancelled: "Payment was cancelled or did not complete. You can try again anytime without duplicate charges.",
+      payStillPending: "Your payment is still processing. Click «Check activation again» in a few seconds or reload this page.",
+      retryVerifyBtn: "Check activation again",
+      profBadge: "Official Proforma PDF", profTitle: "Download Proforma Quote for Grant / Procurement",
+      profDesc: "Generate a formal A4 PDF quote with reference number, Tax ID/VAT/EIN, Zero-Upload privacy clause (HIPAA/GDPR/IRB), and 14-day refund guarantee.",
+      profOrgLbl: "University, lab, hospital, or organization", profOrgPh: "e.g., Department of Biostatistics",
+      profTaxLbl: "EIN / VAT / Tax ID", profTaxPh: "e.g., EIN / VAT ID",
+      profCtyLbl: "Country", profCtyPh: "e.g., United States, United Kingdom, Canada",
+      profBtn: "Download Proforma PDF", profGen: "Generating PDF...",
+      pdfSub: "Open-science biostatistics & publication graphics - somosbivec.com",
+      pdfQuoteNo: "PROFORMA NO. ", pdfDate: "Date: ", pdfValid: "Valid: 30 days",
+      pdfClient: "Client / Institution:", pdfTax: "Tax ID / VAT / EIN:", pdfCountry: "Country:",
+      pdfConcept: "Description", pdfQty: "Qty", pdfTotalCol: "Total (USD)", pdfGrandTotal: "TOTAL DUE: USD ",
+      pdfDefOrg: "Requesting Institution", pdfDefTax: "To be specified", pdfDefCty: "International",
+      pdfDescSuffix: " - Access on somosbivec.com, editable Word (.docx) manuscripts, 600 DPI TIFF/PNG figures, reproducible R/Python scripts, and 14-day refund guarantee.",
+      pdfPriv: "Zero-Upload Privacy by Design: BIVEC Open Lab runs 100% client-side in the browser and does not upload participant PII or raw clinical files (HIPAA / GDPR / IRB compatible).",
+      pdfPayPrefix: "Payment & activation instructions: ",
+      pdfPayNote: "Institutional reference quote. Pay online in USD (card, Apple/Google Pay, or PayPal) at https://somosbivec.com/instituciones/#planes or request assisted activation via lab@somosbivec.com referencing code {CODE}. Full 14-day calendar refund guarantee."
+    },
+    fr: {
+      close: "Fermer", back: "← Retour", continueBtn: "Continuer", backPlan: "← Retour à la formule",
+      passTab: "Pass Unique", passSub: "29 $ USD unique",
+      proTab: "BIVEC Pro", proSub: "149 $ USD / an", choosePlan: "Choisir une formule",
+      lblGroup: "Groupe :", lblKit: "Pack :", lblApply: "Appliqué à :", lblSpace: "Espace :",
+      proformaLink: "Besoin d'un devis pour votre université ou laboratoire ? Télécharger la Proforma PDF →",
+      trustPass: "Paiement unique en USD · Sans abonnement · Facture fiscale officielle et garantie 14 jours",
+      trustPro: "Abonnement annuel en USD · Résiliable à tout moment · Facture internationale et garantie 14 jours",
+      reqBadge: "Activation directe", reqTitle: "Activer :",
+      reqDesc: "Indiquez votre e-mail pour recevoir un lien de paiement direct (carte ou PayPal) et activer votre accès via <strong>lab@somosbivec.com</strong> sous 24 h ouvrées.",
+      reqEmailLbl: "Votre adresse e-mail", reqEmailPh: "nom@universite.fr",
+      reqOrgLbl: "Nom, université, hôpital ou laboratoire", reqOrgPh: "Ex. Université / CHU",
+      reqBtn: "Demander le lien de paiement et l'activation", reqProforma: "Télécharger un devis Proforma PDF ↓",
+      authBadge: "Dernière étape (10 s)", authNew: "Nouveau compte", authNewSub: "Inscription gratuite",
+      authHas: "Déjà un compte", authHasSub: "Se connecter",
+      authRegPass: "Créez votre compte pour sauvegarder votre Pass Unique", authRegPro: "Créez votre compte pour activer BIVEC Pro",
+      authLogPass: "Connectez-vous pour sauvegarder votre Pass Unique", authLogPro: "Connectez-vous pour activer BIVEC Pro",
+      authDescPass: "Votre Pass Unique (29 $ USD, sans abonnement) reste associé à votre compte sur tous vos appareils.",
+      authDescPro: "BIVEC Pro (149 $ USD/an) reste actif pour tous vos manuscrits et appareils.",
+      authNameLbl: "Votre nom ou institution", authNamePh: "Ex. Dr Claire Martin / CNRS",
+      authPwLbl: "Mot de passe (8 caractères min.)", authRegBtn: "Créer le compte et passer au paiement →",
+      authLogBtn: "Se connecter et passer au paiement →", authForgot: "Mot de passe oublié ?",
+      actTitle: "Confirmation du paiement...", actDesc: "Activation automatique de votre accès en cours. Cela prend quelques secondes.",
+      okTitle: "C'est prêt, accès activé !", okDescAuto: "Mise à jour de vos options en cours...", okDescManual: "Votre accès est désormais actif. Cliquez sur Continuer pour accéder à vos exports.",
+      payCancelled: "Le paiement a été annulé ou n'a pas abouti. Vous pouvez réessayer à tout moment sans double facturation.",
+      payStillPending: "Votre paiement est toujours en cours de traitement. Cliquez sur « Vérifier à nouveau » dans quelques secondes ou rechargez la page.",
+      retryVerifyBtn: "Vérifier l'activation à nouveau",
+      profBadge: "Devis Proforma PDF", profTitle: "Télécharger un devis Proforma pour votre laboratoire",
+      profDesc: "Générez un devis formel PDF A4 avec numéro de référence, SIRET/TVA, clause de confidentialité RGPD (0 octet envoyé) et garantie 14 jours.",
+      profOrgLbl: "Université, CHU, laboratoire ou entreprise", profOrgPh: "Ex. Laboratoire / CHU",
+      profTaxLbl: "SIRET / TVA intracommunautaire", profTaxPh: "Ex. FR12345678901",
+      profCtyLbl: "Pays", profCtyPh: "Ex. France, Belgique, Suisse, Canada",
+      profBtn: "Télécharger la Proforma PDF", profGen: "Génération du PDF...",
+      pdfSub: "Biostatistique et science ouverte - somosbivec.com",
+      pdfQuoteNo: "DEVIS PROFORMA N.o ", pdfDate: "Date : ", pdfValid: "Validité : 30 jours",
+      pdfClient: "Client / Institution :", pdfTax: "SIRET / N° TVA :", pdfCountry: "Pays :",
+      pdfConcept: "Désignation", pdfQty: "Qté", pdfTotalCol: "Total (USD)", pdfGrandTotal: "TOTAL À PAYER : USD ",
+      pdfDefOrg: "Institution demandeuse", pdfDefTax: "À préciser", pdfDefCty: "France / International",
+      pdfDescSuffix: " - Accès sur somosbivec.com, exports Word (.docx), figures 600 DPI, scripts R/Python reproductibles et garantie 14 jours.",
+      pdfPriv: "Confidentialité RGPD par conception : BIVEC Open Lab exécute les calculs 100 % localement dans le navigateur sans transfert de données personnelles (conforme RGPD / CNIL).",
+      pdfPayPrefix: "Instructions de paiement et d'activation : ",
+      pdfPayNote: "Devis institutionnel de référence. Paiement en ligne en USD (carte, Apple/Google Pay ou PayPal) sur https://somosbivec.com/instituciones/#planes ou activation assistée via lab@somosbivec.com avec le code {CODE}. Garantie remboursement 14 jours."
+    },
+    de: {
+      close: "Schließen", back: "← Zurück", continueBtn: "Weiter", backPlan: "← Zurück zum Tarif",
+      passTab: "Einmalpass", passSub: "29 $ USD einmalig",
+      proTab: "BIVEC Pro", proSub: "149 $ USD / Jahr", choosePlan: "Tarif wählen",
+      lblGroup: "Gruppe:", lblKit: "Paket:", lblApply: "Gilt für:", lblSpace: "Bereich:",
+      proformaLink: "Benötigen Sie ein Angebot für Lehrstuhl oder Verwaltung? Proforma-PDF laden →",
+      trustPass: "Einmalzahlung in USD · Kein Abo · Internationale Rechnung (USt-fähig) & 14 Tage Geld-zurück-Garantie",
+      trustPro: "Jahreslizenz in USD · Jederzeit kündbar · Internationale Rechnung & 14 Tage Garantie",
+      reqBadge: "Direktaktivierung", reqTitle: "Freischalten:",
+      reqDesc: "Hinterlassen Sie Ihre E-Mail für den direkten Zahlungslink (Karte oder PayPal) und Aktivierung über <strong>lab@somosbivec.com</strong> innerhalb von 24 Std.",
+      reqEmailLbl: "Ihre E-Mail-Adresse", reqEmailPh: "name@uni.de",
+      reqOrgLbl: "Name, Universität, Klinik oder Institut", reqOrgPh: "z. B. Universitätsklinikum",
+      reqBtn: "Zahlungslink & Freischaltung anfordern", reqProforma: "Institutionelle Proforma-PDF laden ↓",
+      authBadge: "Letzter Schritt (10 Sek.)", authNew: "Neu hier", authNewSub: "Kostenloses Konto",
+      authHas: "Bestehendes Konto", authHasSub: "Anmelden",
+      authRegPass: "Konto erstellen, um Ihren Einmalpass zu speichern", authRegPro: "Konto erstellen, um BIVEC Pro zu aktivieren",
+      authLogPass: "Anmelden, um Ihren Einmalpass zu speichern", authLogPro: "Anmelden, um BIVEC Pro zu aktivieren",
+      authDescPass: "Ihr Einmalpass (29 $ USD, kein Abo) wird sicher in Ihrem Konto gespeichert und ist auf allen Geräten abrufbar.",
+      authDescPro: "BIVEC Pro (149 $ USD/Jahr) schaltet alle Publikationspakete auf all Ihren Geräten frei.",
+      authNameLbl: "Ihr Name oder Institut", authNamePh: "z. B. Dr. Anna Weber / Uni",
+      authPwLbl: "Passwort (mind. 8 Zeichen)", authRegBtn: "Konto erstellen & weiter zur Zahlung →",
+      authLogBtn: "Anmelden & weiter zur Zahlung →", authForgot: "Passwort vergessen?",
+      actTitle: "Zahlung wird bestätigt...", actDesc: "Ihr Zugang wird automatisch freigeschaltet. Dies dauert nur wenige Sekunden.",
+      okTitle: "Fertig — Zugang freigeschaltet!", okDescAuto: "Optionen werden aktualisiert...", okDescManual: "Ihr Zugang ist jetzt aktiv. Klicken Sie auf Weiter, um Ihre Exporte fortzusetzen.",
+      payCancelled: "Die Zahlung wurde abgebrochen oder nicht abgeschlossen. Sie können es jederzeit ohne doppelte Belastung erneut versuchen.",
+      payStillPending: "Ihre Zahlung wird noch verarbeitet. Klicken Sie in wenigen Sekunden auf «Erneut prüfen» oder laden Sie die Seite neu.",
+      retryVerifyBtn: "Freischaltung erneut prüfen",
+      profBadge: "Offizielle Proforma-PDF", profTitle: "Proforma-Angebot für Lehrstuhl / Einkauf laden",
+      profDesc: "Erstellen Sie ein formelles A4-Angebot als PDF mit Referenznummer, USt-IdNr., DSGVO-Datenschutzklausel (0 Byte Upload) und 14 Tagen Garantie.",
+      profOrgLbl: "Universität, Klinik, Institut oder Unternehmen", profOrgPh: "z. B. Universitätsklinikum / Institut",
+      profTaxLbl: "USt-IdNr. / Steuernummer", profTaxPh: "z. B. DE123456789",
+      profCtyLbl: "Land", profCtyPh: "z. B. Deutschland, Österreich, Schweiz",
+      profBtn: "Proforma-PDF herunterladen", profGen: "PDF wird erstellt...",
+      pdfSub: "Open-Science Biostatistik & Publikationsgrafiken - somosbivec.com",
+      pdfQuoteNo: "PROFORMA NR. ", pdfDate: "Datum: ", pdfValid: "Gültigkeit: 30 Tage",
+      pdfClient: "Kunde / Institution:", pdfTax: "USt-IdNr. / Tax ID:", pdfCountry: "Land:",
+      pdfConcept: "Leistung", pdfQty: "Menge", pdfTotalCol: "Gesamt (USD)", pdfGrandTotal: "GESAMTBETRAG: USD ",
+      pdfDefOrg: "Anfragende Institution", pdfDefTax: "Nach Bedarf", pdfDefCty: "Deutschland / DACH",
+      pdfDescSuffix: " - Zugang auf somosbivec.com, bearbeitbare Word-Dokumente (.docx), 600-DPI-Grafiken, R/Python-Skripte und 14 Tage Geld-zurück-Garantie.",
+      pdfPriv: "DSGVO-Datenschutz by Design: BIVEC Open Lab verarbeitet alle Daten 100 % lokal im Browser ohne Upload personenbezogener Daten (DSGVO / HIPAA-kompatibel).",
+      pdfPayPrefix: "Zahlungs- und Aktivierungshinweise: ",
+      pdfPayNote: "Institutionelles Referenzangebot. Online-Zahlung in USD (Karte, Apple/Google Pay oder PayPal) unter https://somosbivec.com/instituciones/#planes oder direkte Aktivierung über lab@somosbivec.com mit Code {CODE}. 14 Tage Geld-zurück-Garantie."
+    }
+  };
+
+  function getPwT() {
+    return PW_UI_MAP[getPwLang()] || PW_UI_MAP.es;
+  }
+
+  function stripCheckoutParamsFromUrl() {
+    try {
+      const u = new URL(global.location.href);
+      ["paid", "status", "checkout_status", "tx_id", "payment_id", "checkout_id"].forEach(k => u.searchParams.delete(k));
+      const cleanUrl = u.pathname + (u.search ? u.search : "") + (u.hash || "");
+      history.replaceState(null, "", cleanUrl);
+    } catch (e) {}
+  }
+
   function render() {
     if (!_ctx) return;
     const card = document.getElementById("bivecPaywallCard");
     if (!card) return;
+    const _pwLang = getPwLang();
+    const pwT = getPwT();
 
     if (_ctx.view === "pro_active") {
       card.innerHTML = `
         <div class="bpw-top">
           <span class="bpw-badge" style="background:#ECFDF5;color:#0F766E;">${SVG_CHECK} Pro activo</span>
-          <button type="button" class="bpw-x" onclick="BivecPaywall.close()" aria-label="Cerrar">&times;</button>
+          <button type="button" class="bpw-x" onclick="BivecPaywall.close()" aria-label="${esc(pwT.close)}">&times;</button>
         </div>
         <h3 class="bpw-h">Tu espacio tiene BIVEC Pro activo</h3>
-        <div class="bpw-target"><span>Espacio:</span><strong>${esc(_ctx.workspaceName || "Mi espacio")}</strong></div>
+        <div class="bpw-target"><span>${esc(pwT.lblSpace)}</span><strong>${esc(_ctx.workspaceName || "Mi espacio")}</strong></div>
         <ul class="bpw-list">
           <li>${SVG_CHECK}<span>Hasta 2.000 personas por grupo en estudios ilimitados</span></li>
           <li>${SVG_CHECK}<span>Tu logo guardado en todos tus PDFs (sin marca BIVEC)</span></li>
           <li>${SVG_CHECK}<span>2 tests seguidos, descargas .zip completas y espacios separados</span></li>
         </ul>
-        <button type="button" class="bpw-btn bpw-btn-primary" onclick="BivecPaywall.close()">Entendido</button>
+        <button type="button" class="bpw-btn bpw-btn-primary" onclick="BivecPaywall.close()">${esc(pwT.continueBtn)}</button>
         <div class="bpw-trust">¿Necesitas factura o ayuda? Escríbenos a lab@somosbivec.com</div>
       `;
       return;
@@ -581,19 +819,21 @@
       card.innerHTML = `
         <div class="bpw-ok">
           <div class="bpw-ok-ic">${SVG_CHECK}</div>
-          <h3 class="bpw-h">Confirmando tu pago...</h3>
-          <p style="font-size:.84rem;color:#475569;margin:.3rem 0 0;">Estamos activando tu acceso automáticamente. Esto toma un par de segundos.</p>
+          <h3 class="bpw-h">${esc(pwT.actTitle)}</h3>
+          <p style="font-size:.84rem;color:#475569;margin:.3rem 0 0;">${esc(pwT.actDesc)}</p>
         </div>
       `;
       return;
     }
 
     if (_ctx.view === "unlocked") {
+      const hasCb = typeof _ctx.onUnlocked === "function";
       card.innerHTML = `
         <div class="bpw-ok">
           <div class="bpw-ok-ic">${SVG_CHECK}</div>
-          <h3 class="bpw-h">¡Listo, ya está activo!</h3>
-          <p style="font-size:.84rem;color:#475569;margin:.3rem 0 0;">Actualizando tus opciones ahora...</p>
+          <h3 class="bpw-h">${esc(pwT.okTitle)}</h3>
+          <p style="font-size:.84rem;color:#475569;margin:.3rem 0 .85rem;">${esc(hasCb ? pwT.okDescAuto : pwT.okDescManual)}</p>
+          ${hasCb ? "" : `<button type="button" class="bpw-btn bpw-btn-primary" onclick="BivecPaywall.close(true)">${esc(pwT.continueBtn)}</button>`}
         </div>
       `;
       return;
@@ -609,7 +849,7 @@
             Recibimos tu solicitud para <strong>${esc(_ctx.reqEmail || "")}</strong>. Te responderemos desde <strong>lab@somosbivec.com</strong> en menos de 24 h hábiles con las instrucciones de pago y activación.
           </p>
           <a class="bpw-btn bpw-btn-ghost" style="margin-bottom:.45rem;text-decoration:none;" href="mailto:lab@somosbivec.com?subject=${encodeURIComponent("Activación BIVEC · " + (_ctx.requestCode || ""))}">Escribir ahora a lab@somosbivec.com ↗</a>
-          <button type="button" class="bpw-btn bpw-btn-primary" onclick="BivecPaywall.close()">Continuar</button>
+          <button type="button" class="bpw-btn bpw-btn-primary" onclick="BivecPaywall.close()">${esc(pwT.continueBtn)}</button>
         </div>
       `;
       return;
@@ -620,152 +860,37 @@
       const defaultPrice = _ctx.activePlan === "pro_annual" ? "149" : "29";
       _ctx._profPrice = defaultPrice;
       _ctx._profDesc = _ctx.activePlan === "pro_annual"
-        ? "BIVEC Pro Anual (grupos ilimitados hasta 2.000 - carpetas PRL 6 países - logo propio)"
-        : (specP.title + " (pago único - sin suscripción)");
+        ? (pwT.proTab + " (" + pwT.proSub + ")")
+        : (specP.title + " (" + pwT.passSub + ")");
       card.innerHTML = `
         <div class="bpw-top">
-          <span class="bpw-badge">${SVG_CHECK} Proforma oficial PDF</span>
-          <button type="button" class="bpw-x" onclick="BivecPaywall.close()" aria-label="Cerrar">&times;</button>
+          <span class="bpw-badge">${SVG_CHECK} ${esc(pwT.profBadge)}</span>
+          <button type="button" class="bpw-x" onclick="BivecPaywall.close()" aria-label="${esc(pwT.close)}">&times;</button>
         </div>
-        <h3 id="bpwTitle" class="bpw-h">Descargar Proforma para compras / tesorería</h3>
+        <h3 id="bpwTitle" class="bpw-h">${esc(pwT.profTitle)}</h3>
         <p style="font-size:.82rem;color:#475569;margin:0 0 .8rem;line-height:1.45;">
-          Genera tu cotización formal en PDF A4 con código correlativo, RUC/RFC/RUT/NIT/NIF-IVA, cláusula de anonimato 0-PII y garantía de 14 días.
+          ${esc(pwT.profDesc)}
         </p>
         ${_ctx.error ? `<div class="bpw-err">${esc(_ctx.error)}</div>` : ""}
         <form onsubmit="event.preventDefault();BivecPaywall._submitProformaPdf()">
           <div class="bpw-field">
-            <label for="bpwProfOrg">Empresa, colegio, clínica o universidad</label>
-            <input id="bpwProfOrg" type="text" maxlength="110" autocomplete="organization" placeholder="Ej. Consultora SST / Empresa S.A." value="${esc(_ctx.profOrg || _ctx.reqOrg || _ctx.workspaceName || _ctx.studyTitle || "")}">
+            <label for="bpwProfOrg">${esc(pwT.profOrgLbl)}</label>
+            <input id="bpwProfOrg" type="text" maxlength="110" autocomplete="organization" placeholder="${esc(pwT.profOrgPh)}" value="${esc(_ctx.profOrg || _ctx.reqOrg || _ctx.workspaceName || _ctx.studyTitle || "")}">
           </div>
           <div class="bpw-field">
-            <label for="bpwProfTax">RUC / NIT / RFC / RUT / NIF-IVA</label>
-            <input id="bpwProfTax" type="text" maxlength="40" placeholder="Ej. 1791234567001 / RFC / RUT" value="${esc(_ctx.profTax || "")}">
+            <label for="bpwProfTax">${esc(pwT.profTaxLbl)}</label>
+            <input id="bpwProfTax" type="text" maxlength="40" placeholder="${esc(pwT.profTaxPh)}" value="${esc(_ctx.profTax || "")}">
           </div>
           <div class="bpw-field">
-            <label for="bpwProfCountry">País</label>
-            <input id="bpwProfCountry" type="text" maxlength="50" autocomplete="country-name" placeholder="Ej. Ecuador, México, Perú, Colombia, Chile, España" value="${esc(_ctx.profCountry || "")}">
+            <label for="bpwProfCountry">${esc(pwT.profCtyLbl)}</label>
+            <input id="bpwProfCountry" type="text" maxlength="50" autocomplete="country-name" placeholder="${esc(pwT.profCtyPh)}" value="${esc(_ctx.profCountry || "")}">
           </div>
-          <button type="submit" class="bpw-btn bpw-btn-primary" id="bpwProfBtn">Descargar Proforma PDF (USD ${esc(defaultPrice)}) ↓</button>
-          <button type="button" class="bpw-btn bpw-btn-ghost" onclick="BivecPaywall._backToOffer()">← Volver al plan</button>
+          <button type="submit" class="bpw-btn bpw-btn-primary" id="bpwProfBtn">${esc(pwT.profBtn)} (USD ${esc(defaultPrice)}) ↓</button>
+          <button type="button" class="bpw-btn bpw-btn-ghost" onclick="BivecPaywall._backToOffer()">${esc(pwT.backPlan)}</button>
         </form>
       `;
       return;
     }
-
-    const _pwLang = (String(document.documentElement.lang || "es").slice(0, 2)).toLowerCase();
-    const PW_UI = {
-      es: {
-        close: "Cerrar", back: "← Volver", passTab: "Pase de Estudio", passSub: "$29 USD pago único",
-        proTab: "BIVEC Pro", proSub: "$149 USD / año", choosePlan: "Elegir plan",
-        lblGroup: "Grupo:", lblKit: "Paquete:", lblApply: "Se aplicará a:", lblSpace: "Espacio:",
-        proformaLink: "¿Tu universidad o tesorería pide cotización? Descargar Proforma PDF →",
-        trustPass: "Pago único en USD · Sin suscripción · Comprobante fiscal y garantía de reembolso de 14 días",
-        trustPro: "Suscripción anual en USD · Cancelas cuando quieras · Comprobante fiscal internacional y garantía de 14 días",
-        reqBadge: "Activación directa", reqTitle: "Activar:",
-        reqDesc: "Déjanos tu correo para enviarte el enlace directo de pago (tarjeta, PayPal o método local) y activar tu acceso desde <strong>lab@somosbivec.com</strong> en menos de 24 h hábiles.",
-        reqEmailLbl: "Tu correo electrónico", reqEmailPh: "nombre@institucion.com",
-        reqOrgLbl: "Nombre, universidad, clínica o empresa", reqOrgPh: "Ej. Universidad / Clínica Norte",
-        reqBtn: "Solicitar enlace de pago y activación", reqProforma: "Descargar Proforma PDF institucional ↓",
-        authBadge: "Último paso (10 s)", authNew: "Soy nuevo", authNewSub: "Crear cuenta gratis",
-        authHas: "Ya tengo cuenta", authHasSub: "Iniciar sesión",
-        authRegPass: "Crea tu cuenta para guardar tu Pase de Estudio", authRegPro: "Crea tu cuenta para activar BIVEC Pro",
-        authLogPass: "Inicia sesión para guardar tu Pase de Estudio", authLogPro: "Inicia sesión para activar BIVEC Pro",
-        authDescPass: "Tu Pase de Estudio ($29 USD pago único, sin suscripción) queda vinculado a tu cuenta para descargar tus archivos desde cualquier dispositivo.",
-        authDescPro: "BIVEC Pro ($149 USD/año) se guarda en tu cuenta para usarlo en todos tus estudios y dispositivos.",
-        authNameLbl: "Tu nombre o institución", authNamePh: "Ej. Ana Torres / Universidad",
-        authPwLbl: "Contraseña (mín. 8 caracteres)", authRegBtn: "Crear cuenta y continuar al pago →",
-        authLogBtn: "Entrar y continuar al pago →", authForgot: "¿Olvidaste tu contraseña?"
-      },
-      pt: {
-        close: "Fechar", back: "← Voltar", passTab: "Passe Único", passSub: "$29 USD pagamento único",
-        proTab: "BIVEC Pro", proSub: "$149 USD / ano", choosePlan: "Escolher plano",
-        lblGroup: "Grupo:", lblKit: "Pacote:", lblApply: "Aplicado a:", lblSpace: "Espaço:",
-        proformaLink: "Sua universidade ou instituição exige orçamento? Baixar Proforma PDF →",
-        trustPass: "Pagamento único em USD · Sem assinatura · Recibo fiscal internacional e garantia de reembolso de 14 dias",
-        trustPro: "Assinatura anual em USD · Cancele quando quiser · Recibo fiscal internacional e garantia de 14 dias",
-        reqBadge: "Ativação direta", reqTitle: "Ativar:",
-        reqDesc: "Deixe seu e-mail para receber o link direto de pagamento (cartão ou PayPal) e ativar seu acesso via <strong>lab@somosbivec.com</strong> em até 24 h úteis.",
-        reqEmailLbl: "Seu e-mail", reqEmailPh: "nome@instituicao.edu.br",
-        reqOrgLbl: "Nome, universidade ou instituição", reqOrgPh: "Ex. USP / Hospital Universitário",
-        reqBtn: "Solicitar link de pagamento e ativação", reqProforma: "Baixar Proforma PDF institucional ↓",
-        authBadge: "Último passo (10 s)", authNew: "Sou novo", authNewSub: "Criar conta grátis",
-        authHas: "Já tenho conta", authHasSub: "Entrar",
-        authRegPass: "Crie sua conta para salvar seu Passe Único", authRegPro: "Crie sua conta para ativar o BIVEC Pro",
-        authLogPass: "Entre para salvar seu Passe Único", authLogPro: "Entre para ativar o BIVEC Pro",
-        authDescPass: "Seu Passe Único ($29 USD, sem assinatura) fica vinculado à sua conta para baixar seus pacotes em qualquer dispositivo.",
-        authDescPro: "O BIVEC Pro ($149 USD/ano) fica salvo na sua conta para todos os seus estudos e dispositivos.",
-        authNameLbl: "Seu nome ou instituição", authNamePh: "Ex. Ana Silva / Universidade",
-        authPwLbl: "Senha (mín. 8 caracteres)", authRegBtn: "Criar conta e ir para o pagamento →",
-        authLogBtn: "Entrar e ir para o pagamento →", authForgot: "Esqueceu sua senha?"
-      },
-      en: {
-        close: "Close", back: "← Back", passTab: "One-Time Pass", passSub: "$29 USD one-time",
-        proTab: "BIVEC Pro", proSub: "$149 USD / year", choosePlan: "Choose plan",
-        lblGroup: "Group:", lblKit: "Bundle:", lblApply: "Applies to:", lblSpace: "Workspace:",
-        proformaLink: "Need a formal quote for grant or department reimbursement? Download Proforma PDF →",
-        trustPass: "One-time USD payment · No subscription · Official invoice/receipt & 14-day refund guarantee",
-        trustPro: "Annual USD plan · Cancel anytime · Official international invoice & 14-day refund guarantee",
-        reqBadge: "Direct activation", reqTitle: "Activate:",
-        reqDesc: "Enter your email to receive a direct payment link (card or PayPal) and instant access from <strong>lab@somosbivec.com</strong> within 24 business hours.",
-        reqEmailLbl: "Your email address", reqEmailPh: "name@university.edu",
-        reqOrgLbl: "Name, university, lab, or clinic", reqOrgPh: "e.g., State University Research Lab",
-        reqBtn: "Request payment link & activation", reqProforma: "Download institutional Proforma PDF ↓",
-        authBadge: "Final step (10 s)", authNew: "New here", authNewSub: "Create free account",
-        authHas: "Have an account", authHasSub: "Sign in",
-        authRegPass: "Create your account to save your One-Time Pass", authRegPro: "Create your account to activate BIVEC Pro",
-        authLogPass: "Sign in to save your One-Time Pass", authLogPro: "Sign in to activate BIVEC Pro",
-        authDescPass: "Your One-Time Pass ($29 USD, no subscription) is linked to your account so you can re-download your publication kit from any device.",
-        authDescPro: "BIVEC Pro ($149 USD/year) unlocks unlimited studies and publication kits across all your devices.",
-        authNameLbl: "Your name or institution", authNamePh: "e.g., Dr. Alex Rivera / University Lab",
-        authPwLbl: "Password (min. 8 characters)", authRegBtn: "Create account & continue to payment →",
-        authLogBtn: "Sign in & continue to payment →", authForgot: "Forgot your password?"
-      },
-      fr: {
-        close: "Fermer", back: "← Retour", passTab: "Pass Unique", passSub: "29 $ USD unique",
-        proTab: "BIVEC Pro", proSub: "149 $ USD / an", choosePlan: "Choisir une formule",
-        lblGroup: "Groupe :", lblKit: "Pack :", lblApply: "Appliqué à :", lblSpace: "Espace :",
-        proformaLink: "Besoin d'un devis pour votre université ou laboratoire ? Télécharger la Proforma PDF →",
-        trustPass: "Paiement unique en USD · Sans abonnement · Facture fiscale officielle et garantie 14 jours",
-        trustPro: "Abonnement annuel en USD · Résiliable à tout moment · Facture internationale et garantie 14 jours",
-        reqBadge: "Activation directe", reqTitle: "Activer :",
-        reqDesc: "Indiquez votre e-mail pour recevoir un lien de paiement direct (carte ou PayPal) et activer votre accès via <strong>lab@somosbivec.com</strong> sous 24 h ouvrées.",
-        reqEmailLbl: "Votre adresse e-mail", reqEmailPh: "nom@universite.fr",
-        reqOrgLbl: "Nom, université, hôpital ou laboratoire", reqOrgPh: "Ex. Université / CHU",
-        reqBtn: "Demander le lien de paiement et l'activation", reqProforma: "Télécharger un devis Proforma PDF ↓",
-        authBadge: "Dernière étape (10 s)", authNew: "Nouveau compte", authNewSub: "Inscription gratuite",
-        authHas: "Déjà un compte", authHasSub: "Se connecter",
-        authRegPass: "Créez votre compte pour sauvegarder votre Pass Unique", authRegPro: "Créez votre compte pour activer BIVEC Pro",
-        authLogPass: "Connectez-vous pour sauvegarder votre Pass Unique", authLogPro: "Connectez-vous pour activer BIVEC Pro",
-        authDescPass: "Votre Pass Unique (29 $ USD, sans abonnement) reste associé à votre compte sur tous vos appareils.",
-        authDescPro: "BIVEC Pro (149 $ USD/an) reste actif pour tous vos manuscrits et appareils.",
-        authNameLbl: "Votre nom ou institution", authNamePh: "Ex. Dr Claire Martin / CNRS",
-        authPwLbl: "Mot de passe (8 caractères min.)", authRegBtn: "Créer le compte et passer au paiement →",
-        authLogBtn: "Se connecter et passer au paiement →", authForgot: "Mot de passe oublié ?"
-      },
-      de: {
-        close: "Schließen", back: "← Zurück", passTab: "Einmalpass", passSub: "29 $ USD einmalig",
-        proTab: "BIVEC Pro", proSub: "149 $ USD / Jahr", choosePlan: "Tarif wählen",
-        lblGroup: "Gruppe:", lblKit: "Paket:", lblApply: "Gilt für:", lblSpace: "Bereich:",
-        proformaLink: "Benötigen Sie ein Angebot für Lehrstuhl oder Verwaltung? Proforma-PDF laden →",
-        trustPass: "Einmalzahlung in USD · Kein Abo · Internationale Rechnung (USt-fähig) & 14 Tage Geld-zurück-Garantie",
-        trustPro: "Jahreslizenz in USD · Jederzeit kündbar · Internationale Rechnung & 14 Tage Garantie",
-        reqBadge: "Direktaktivierung", reqTitle: "Freischalten:",
-        reqDesc: "Hinterlassen Sie Ihre E-Mail für den direkten Zahlungslink (Karte oder PayPal) und Aktivierung über <strong>lab@somosbivec.com</strong> innerhalb von 24 Std.",
-        reqEmailLbl: "Ihre E-Mail-Adresse", reqEmailPh: "name@uni.de",
-        reqOrgLbl: "Name, Universität, Klinik oder Institut", reqOrgPh: "z. B. Universitätsklinikum",
-        reqBtn: "Zahlungslink & Freischaltung anfordern", reqProforma: "Institutionelle Proforma-PDF laden ↓",
-        authBadge: "Letzter Schritt (10 Sek.)", authNew: "Neu hier", authNewSub: "Kostenloses Konto",
-        authHas: "Bestehendes Konto", authHasSub: "Anmelden",
-        authRegPass: "Konto erstellen, um Ihren Einmalpass zu speichern", authRegPro: "Konto erstellen, um BIVEC Pro zu aktivieren",
-        authLogPass: "Anmelden, um Ihren Einmalpass zu speichern", authLogPro: "Anmelden, um BIVEC Pro zu aktivieren",
-        authDescPass: "Ihr Einmalpass (29 $ USD, kein Abo) wird sicher in Ihrem Konto gespeichert und ist auf allen Geräten abrufbar.",
-        authDescPro: "BIVEC Pro (149 $ USD/Jahr) schaltet alle Publikationspakete auf all Ihren Geräten frei.",
-        authNameLbl: "Ihr Name oder Institut", authNamePh: "z. B. Dr. Anna Weber / Uni",
-        authPwLbl: "Passwort (mind. 8 Zeichen)", authRegBtn: "Konto erstellen & weiter zur Zahlung →",
-        authLogBtn: "Anmelden & weiter zur Zahlung →", authForgot: "Passwort vergessen?"
-      }
-    };
-    const pwT = PW_UI[_pwLang] || PW_UI.es;
 
     if (_ctx.view === "request_form") {
       const targetTxt = _ctx.activePlan === "study_pass"
@@ -889,6 +1014,7 @@
       </div>
       <div class="bpw-target"><span>${esc(targetLabel)}</span><strong>${esc(targetValue)}</strong></div>
       ${_ctx.error ? `<div class="bpw-err">${esc(_ctx.error)}</div>` : ""}
+      ${_ctx.pendingPollRetry ? `<button type="button" class="bpw-btn bpw-btn-soft" style="margin-bottom:.55rem;" onclick="BivecPaywall._retryPollActivation()">${esc(pwT.retryVerifyBtn)}</button>` : ""}
       <ul class="bpw-list">
         ${spec.bullets.map(b => `<li>${SVG_CHECK}<span>${esc(b)}</span></li>`).join("")}
       </ul>
@@ -898,6 +1024,13 @@
       ${switchFootHtml}
       <div class="bpw-trust">${esc(trustLine)}</div>
     `;
+  }
+
+  function buildReturnUrl(hrefStr) {
+    const u = new URL(hrefStr || global.location.href);
+    ["status", "checkout_status", "tx_id", "payment_id", "checkout_id"].forEach(k => u.searchParams.delete(k));
+    u.searchParams.set("paid", "1");
+    return u.toString();
   }
 
   async function _startCheckout() {
@@ -927,7 +1060,7 @@
       }
 
       const token = needsSession ? getSessionToken() : getActiveAuthToken();
-      const returnUrl = `${location.origin}${location.pathname}?paid=1`;
+      const returnUrl = buildReturnUrl(global.location.href);
       const resp = await fetch(`${API_BASE}/api/billing/checkout-context`, {
         method: "POST",
         headers: {
@@ -1063,15 +1196,28 @@
     if (_ctx) {
       _ctx.busy = false;
       _ctx.view = "offer";
-      _ctx.error = "Tu pago está procesándose. Recarga en unos segundos para ver el acceso activo.";
+      _ctx.pendingPollRetry = { txId: txId || "", isCredit: Boolean(isCredit) };
+      _ctx.error = getPwT().payStillPending;
       render();
     }
+  }
+
+  function _retryPollActivation() {
+    if (!_ctx || _ctx.busy || !_ctx.pendingPollRetry) return;
+    const info = _ctx.pendingPollRetry;
+    _ctx.error = "";
+    _ctx.view = "activating";
+    _ctx.busy = true;
+    render();
+    pollActivation(info.txId, info.isCredit);
   }
 
   async function handleUnlockSuccess(res) {
     if (!_ctx) return;
     _ctx.view = "unlocked";
     _ctx.busy = false;
+    _ctx.pendingPollRetry = null;
+    stripCheckoutParamsFromUrl();
     render();
     try {
       sessionStorage.removeItem("bivec:me_cache_v1");
@@ -1087,12 +1233,12 @@
       global.dispatchEvent(new CustomEvent("bivec:entitlement-unlocked", { detail: res }));
     } catch (e) {}
     const cb = _ctx.onUnlocked;
-    setTimeout(async () => {
-      close();
-      if (typeof cb === "function") {
-        try { await cb(res); } catch (e) {}
-      }
-    }, 850);
+    if (typeof cb === "function") {
+      setTimeout(async () => {
+        close(true);
+        try { await cb(res); } catch (e) { console.warn("[BIVEC Paywall] onUnlocked callback error:", e); }
+      }, 850);
+    }
   }
 
   async function _submitManualRequest() {
@@ -1228,17 +1374,18 @@
 
   async function downloadProformaPdf(opts) {
     const o = opts || {};
+    const t = getPwT();
     const isPro = o.plan === "pro_annual" || o.plan === "pro_anual";
-    const org = pdfSafe(String(o.org || o.orgName || "Institución solicitante").trim());
-    const tax = pdfSafe(String(o.tax || o.taxId || "Por definir").trim());
-    const cty = pdfSafe(String(o.country || "Latinoamérica / España").trim());
+    const org = pdfSafe(String(o.org || o.orgName || t.pdfDefOrg).trim());
+    const tax = pdfSafe(String(o.tax || o.taxId || t.pdfDefTax).trim());
+    const cty = pdfSafe(String(o.country || t.pdfDefCty).trim());
     const price = pdfSafe(String(o.price || (isPro ? "149" : "29")).trim());
     const desc = pdfSafe(String(o.desc || o.suiteName || (isPro
-      ? "BIVEC Pro Anual (grupos ilimitados hasta 2.000, Carpetas PRL 6 países y logo propio)"
-      : "Pase de Estudio BIVEC (pago único, sin suscripción)")).trim());
+      ? (t.proTab + " (" + t.proSub + ")")
+      : (t.passTab + " (" + t.passSub + ")"))).trim());
     const today = new Date().toISOString().slice(0, 10);
     const code = "PRO-" + today.slice(0, 4) + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
-    const payNote = pdfSafe("Documento de referencia institucional. Pago en línea en USD (tarjeta, Apple/Google Pay, PayPal o método local autorizado) desde https://somosbivec.com/instituciones/#planes o activación asistida vía lab@somosbivec.com indicando el código " + code + ". Garantía de reembolso completo de 14 días calendario.");
+    const payNote = pdfSafe(String(t.pdfPayNote || "").replace("{CODE}", code));
 
     if (!global.jspdf || !global.jspdf.jsPDF) {
       await new Promise((res, rej) => {
@@ -1255,32 +1402,32 @@
     doc.setFont("helvetica", "bold"); doc.setFontSize(16);
     doc.text("BIVEC Open Lab", 16, 13);
     doc.setFont("helvetica", "normal"); doc.setFontSize(9.5);
-    doc.text(pdfSafe("Psicometría abierta y cumplimiento psicosocial - somosbivec.com"), 16, 20);
+    doc.text(pdfSafe(t.pdfSub), 16, 20);
     doc.setFont("helvetica", "bold"); doc.setFontSize(11);
-    doc.text("PROFORMA N.o " + code, 194, 13, { align: "right" });
+    doc.text(pdfSafe(t.pdfQuoteNo + code), 194, 13, { align: "right" });
     doc.setFont("helvetica", "normal"); doc.setFontSize(9);
-    doc.text(pdfSafe("Fecha: " + today + "  |  Validez: 30 días"), 194, 20, { align: "right" });
+    doc.text(pdfSafe(t.pdfDate + today + "  |  " + t.pdfValid), 194, 20, { align: "right" });
 
     doc.setTextColor(15, 23, 42);
     let y = 40;
     doc.setFont("helvetica", "bold"); doc.setFontSize(10);
-    doc.text("Cliente / Institución:", 16, y);
+    doc.text(pdfSafe(t.pdfClient), 16, y);
     doc.setFont("helvetica", "normal");
     const orgLines = doc.splitTextToSize(org, 122);
     doc.text(orgLines, 70, y);
     y += Math.max(7, orgLines.length * 5 + 2);
-    doc.setFont("helvetica", "bold"); doc.text("RUC / NIT / RFC / RUT / NIF:", 16, y); doc.setFont("helvetica", "normal"); doc.text(tax, 70, y); y += 7;
-    doc.setFont("helvetica", "bold"); doc.text("País:", 16, y); doc.setFont("helvetica", "normal"); doc.text(cty, 70, y); y += 12;
+    doc.setFont("helvetica", "bold"); doc.text(pdfSafe(t.pdfTax), 16, y); doc.setFont("helvetica", "normal"); doc.text(tax, 70, y); y += 7;
+    doc.setFont("helvetica", "bold"); doc.text(pdfSafe(t.pdfCountry), 16, y); doc.setFont("helvetica", "normal"); doc.text(cty, 70, y); y += 12;
 
     doc.setFillColor(241, 245, 249); doc.setDrawColor(203, 213, 225);
     doc.rect(16, y, 178, 9, "FD");
     doc.setFont("helvetica", "bold"); doc.setFontSize(9.5); doc.setTextColor(20, 43, 71);
-    doc.text("Concepto", 19, y + 6);
-    doc.text("Cant.", 142, y + 6, { align: "center" });
-    doc.text("Total (USD)", 191, y + 6, { align: "right" });
+    doc.text(pdfSafe(t.pdfConcept), 19, y + 6);
+    doc.text(pdfSafe(t.pdfQty), 142, y + 6, { align: "center" });
+    doc.text(pdfSafe(t.pdfTotalCol), 191, y + 6, { align: "right" });
     y += 9;
 
-    const descLines = doc.splitTextToSize(pdfSafe(desc + " - Acceso en somosbivec.com, informes editables Word (.docx), Excel operativo (.xlsx), PDF gerencial y garantía de 14 días."), 116);
+    const descLines = doc.splitTextToSize(pdfSafe(desc + t.pdfDescSuffix), 116);
     const rowH = Math.max(18, descLines.length * 5 + 8);
     doc.rect(16, y, 178, rowH);
     doc.setTextColor(15, 23, 42); doc.setFont("helvetica", "normal"); doc.setFontSize(9.2);
@@ -1290,16 +1437,16 @@
     y += rowH + 8;
 
     doc.setFontSize(12); doc.setTextColor(20, 43, 71);
-    doc.text("TOTAL A PAGAR: USD " + price + ".00", 194, y, { align: "right" });
+    doc.text(pdfSafe(t.pdfGrandTotal + price + ".00"), 194, y, { align: "right" });
     y += 12;
 
-    const privLines = doc.splitTextToSize("Privacidad 0-PII por diseño: BIVEC Open Lab no recopila nombres civiles, documentos de identidad, correos ni direcciones IP de los participantes evaluados (compatible con LOPDP Ecuador, Ley 1581 Colombia, Nueva LFPDPPP 2025 México, Ley 29733 Perú, Ley 19.628 Chile y RGPD España).", 170);
+    const privLines = doc.splitTextToSize(pdfSafe(t.pdfPriv), 170);
     doc.setFillColor(248, 250, 252); doc.rect(16, y, 178, privLines.length * 4.8 + 8, "FD");
     doc.setFont("helvetica", "normal"); doc.setFontSize(8.8); doc.setTextColor(51, 65, 85);
     doc.text(privLines, 20, y + 6);
     y += privLines.length * 4.8 + 13;
 
-    const payLines = doc.splitTextToSize("Instrucciones de pago y activación: " + payNote, 170);
+    const payLines = doc.splitTextToSize(pdfSafe(t.pdfPayPrefix) + payNote, 170);
     doc.setFillColor(248, 250, 252); doc.rect(16, y, 178, payLines.length * 4.8 + 8, "FD");
     doc.text(payLines, 20, y + 6);
 
@@ -1318,15 +1465,16 @@
 
   async function _submitProformaPdf(priceArg, descArg) {
     if (!_ctx || _ctx.busy) return;
+    const t = getPwT();
     const price = priceArg || _ctx._profPrice || (_ctx.activePlan === "pro_annual" ? "149" : "29");
-    const desc = descArg || _ctx._profDesc || "Pase de Estudio BIVEC (pago único)";
-    const org = (document.getElementById("bpwProfOrg")?.value || "").trim() || "Institución solicitante";
-    const tax = (document.getElementById("bpwProfTax")?.value || "").trim() || "Por definir";
-    const country = (document.getElementById("bpwProfCountry")?.value || "").trim() || "Latinoamérica / España";
+    const desc = descArg || _ctx._profDesc || (t.passTab + " (" + t.passSub + ")");
+    const org = (document.getElementById("bpwProfOrg")?.value || "").trim() || t.pdfDefOrg;
+    const tax = (document.getElementById("bpwProfTax")?.value || "").trim() || t.pdfDefTax;
+    const country = (document.getElementById("bpwProfCountry")?.value || "").trim() || t.pdfDefCty;
     _ctx.profOrg = org; _ctx.profTax = tax; _ctx.profCountry = country;
     _ctx.busy = true;
     const btn = document.getElementById("bpwProfBtn");
-    if (btn) { btn.disabled = true; btn.textContent = "Generando PDF..."; }
+    if (btn) { btn.disabled = true; btn.textContent = t.profGen; }
     try {
       await downloadProformaPdf({ org, tax, country, price, desc });
       _ctx.busy = false;
@@ -1417,6 +1565,7 @@
       trigger,
       defaultPlan,
       lockPlan: Boolean(o.lockPlan),
+      fromCheckoutReturn: Boolean(o.fromCheckoutReturn),
       activePlan: o.workspacePlan === "pro" && trigger === "account_plan" ? "pro_annual" : defaultPlan,
       view: (trigger === "account_plan" && o.workspacePlan === "pro") ? "pro_active" : "offer",
       authMode: "register",
@@ -1431,14 +1580,15 @@
       authToken: o.authToken || "",
       onSampleZip: o.onSampleZip || null,
       onUnlocked: o.onUnlocked || null,
+      pendingPollRetry: null,
       busy: false,
-      error: ""
+      error: o.initialError || ""
     };
 
     const bg = ensureModal();
     bg.classList.remove("bpw-behind");
     bg.classList.add("open");
-    if (!_bpwHistPushed) {
+    if (!o.fromCheckoutReturn && !_bpwHistPushed) {
       try { history.pushState({ bpwModal: true }, ""); _bpwHistPushed = true; } catch (e) {}
     }
     render();
@@ -1452,10 +1602,21 @@
       const sp = new URLSearchParams(global.location.search);
       const st = String(sp.get("status") || sp.get("checkout_status") || "").toLowerCase();
       if (st === "failed" || st === "cancelled" || st === "canceled" || st === "expired") {
+        let pendFail = null;
         try {
+          const rawFail = sessionStorage.getItem("bivec:pending_checkout");
+          if (rawFail) pendFail = JSON.parse(rawFail);
           sessionStorage.removeItem("bivec:pending_checkout");
-          history.replaceState(null, "", global.location.pathname + global.location.hash);
         } catch (e) {}
+        stripCheckoutParamsFromUrl();
+        open({
+          trigger: (pendFail && pendFail.trigger) || "account_plan",
+          preferredPlan: (pendFail && pendFail.plan) || "study_pass",
+          studyCode: (pendFail && pendFail.studyCode) || "",
+          workspaceId: (pendFail && pendFail.workspaceId) || "",
+          fromCheckoutReturn: true,
+          initialError: getPwT().payCancelled
+        });
         return;
       }
       const isPaid = sp.get("paid") === "1" || st === "succeeded" || st === "completed";
@@ -1465,12 +1626,13 @@
       const pend = JSON.parse(raw);
       if (!pend || Date.now() - Number(pend.ts || 0) > 3600000) return;
       const txId = sp.get("tx_id") || sp.get("payment_id") || sp.get("checkout_id") || sp.get("token") || pend.sessionId || "";
-      try { history.replaceState(null, "", global.location.pathname + global.location.hash); } catch (e) {}
+      // Keep ?paid=1 in URL until handleUnlockSuccess confirms activation so manual reload truly retries verification
       open({
         trigger: pend.trigger || "account_plan",
         preferredPlan: pend.plan || "study_pass",
         studyCode: pend.studyCode || "",
-        workspaceId: pend.workspaceId || ""
+        workspaceId: pend.workspaceId || "",
+        fromCheckoutReturn: true
       });
       if (_ctx) {
         _ctx.view = "activating";
@@ -1478,7 +1640,9 @@
         render();
         pollActivation(txId, Boolean(pend.isStudyCredit));
       }
-    } catch (e) {}
+    } catch (e) {
+      console.warn("[BIVEC Paywall] checkReturnFromCheckout error:", e);
+    }
   }
 
   let _bpwHistPushed = false;
@@ -1490,12 +1654,13 @@
   }
 
   function close(fromPopState) {
+    const wasCheckoutReturn = Boolean(_ctx && _ctx.fromCheckoutReturn);
     const bg = document.getElementById("bivecPaywallModal");
     if (bg) {
       bg.classList.remove("open", "bpw-behind");
     }
     _ctx = null;
-    if (!fromPopState && _bpwHistPushed) {
+    if (!fromPopState && !wasCheckoutReturn && _bpwHistPushed) {
       _bpwHistPushed = false;
       if (history.state && history.state.bpwModal) {
         _bpwHistIgnore = true;
@@ -1539,6 +1704,7 @@
     downloadProformaPdf,
     checkLocalSuiteAccess,
     _startCheckout,
+    _retryPollActivation,
     _switchPlan,
     _backToOffer,
     _setAuthMode,
@@ -1546,6 +1712,11 @@
     _submitProformaPdf,
     _submitManualRequest,
     _submitGuestAuth,
-    _runSampleZip
+    _runSampleZip,
+    _internal: {
+      buildReturnUrl,
+      stripCheckoutParamsFromUrl,
+      getPwT
+    }
   };
 })(window);

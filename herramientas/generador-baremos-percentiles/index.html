@@ -163,9 +163,9 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v264" />
-  <script src="/shared/bivec-chrome.js?v=20261227v264" defer></script>
-<script src="/shared/bivec-docx-apa7.js?v=20261227v264" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v270" />
+  <script src="/shared/bivec-chrome.js?v=20261227v270" defer></script>
+<script src="/shared/bivec-docx-apa7.js?v=20261227v270" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -622,11 +622,31 @@ function parseLocNum(raw) {
 }
 
 function parseScores(raw) {
-  var lines = String(raw || "").split(/\r?\n/);
+  var lines = String(raw || "").split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+  var rows2 = [];
+  var isTabular = lines.length >= 3 && lines.every(function (l) {
+    return l.indexOf("\t") >= 0 || l.indexOf(";") >= 0 || l.split(/\s+/).length === 2;
+  });
+  if (isTabular) {
+    lines.forEach(function (line) {
+      var parts = (line.indexOf("\t") >= 0 || line.indexOf(";") >= 0)
+        ? line.split(/[\t;]+/).map(function (p) { return p.trim(); }).filter(Boolean)
+        : line.split(/\s+/).filter(Boolean);
+      if (parts.length >= 2) rows2.push(parts);
+    });
+    if (rows2.length >= 3 && rows2.every(function (r) { return r.length === 2; })) {
+      var idRe = /^(?:id|id[_\s-].*|#|n[º°o]\.?|num|n[uú]mero|participante|sujeto|caso|folio|c[oó]digo|encuestado|respondent|subject|participant|case|registro|obs)$/i;
+      var firstIsHdr = !Number.isFinite(parseLocNum(rows2[0][1])) || idRe.test(rows2[0][0]);
+      var body = firstIsHdr ? rows2.slice(1) : rows2;
+      var col0Nums = body.map(function (r) { return parseLocNum(r[0]); });
+      var col0Seq = body.length >= 4 && col0Nums.every(function (v) { return Number.isFinite(v) && Math.floor(v) === v; }) && (col0Nums[0] === 0 || col0Nums[0] === 1) && col0Nums.every(function (v, idx) { return v === col0Nums[0] + idx; });
+      if ((firstIsHdr && idRe.test(rows2[0][0])) || col0Seq || body.every(function (r) { return !Number.isFinite(parseLocNum(r[0])) && Number.isFinite(parseLocNum(r[1])); })) {
+        return body.map(function (r) { return parseLocNum(r[1]); }).filter(Number.isFinite);
+      }
+    }
+  }
   var vals = [];
-  lines.forEach(function (line) {
-    var trimmed = line.trim();
-    if (!trimmed) return;
+  lines.forEach(function (trimmed) {
     if (trimmed.indexOf("\t") >= 0 || trimmed.indexOf(";") >= 0) {
       var parts = trimmed.split(/[\t;]+/).map(function (p) { return p.trim(); }).filter(Boolean);
       var start = (parts.length === 2 && !Number.isFinite(parseLocNum(parts[0]))) ? 1 : 0;
@@ -876,23 +896,23 @@ function triggerCsv(filename, lines) {
 
 function downloadNormTableCsv() {
   if (!_lastNormState) return;
-  var lines = ["Puntaje_Directo,Frecuencia,Percentil,Puntuacion_Z,Puntuacion_T,Estanino,Nivel"];
+  var lines = ["Puntaje_Directo;Frecuencia;Percentil;Puntuacion_Z;Puntuacion_T;Estanino;Nivel"];
   _lastNormState.normRows.forEach(function (r) {
-    lines.push([r.x, r.freq, r.pc.toFixed(2), r.z.toFixed(3), r.t.toFixed(2), r.stanine, '"' + r.level + '"'].join(","));
+    lines.push([String(r.x).replace(".", ","), r.freq, r.pc.toFixed(2).replace(".", ","), r.z.toFixed(3).replace(".", ","), r.t.toFixed(2).replace(".", ","), r.stanine, '"' + r.level + '"'].join(";"));
   });
   triggerCsv("Baremo_Tabla_BIVEC.csv", lines);
-  showBStatus("✓ Tabla de baremo (.csv) descargada");
+  showBStatus("✓ Tabla de baremo (.csv ; para Excel en español) descargada");
 }
 
 function downloadScoredCasesCsv() {
   if (!_lastNormState) return;
-  var lines = ["Caso,Puntaje_Directo,Percentil,Puntuacion_Z,Puntuacion_T,Estanino,Nivel"];
+  var lines = ["Caso;Puntaje_Directo;Percentil;Puntuacion_Z;Puntuacion_T;Estanino;Nivel"];
   _lastNormState.vals.forEach(function (x, i) {
     var r = _lastNormState.lookup[String(x)];
-    lines.push([i + 1, x, r.pc.toFixed(2), r.z.toFixed(3), r.t.toFixed(2), r.stanine, '"' + r.level + '"'].join(","));
+    lines.push([i + 1, String(x).replace(".", ","), r.pc.toFixed(2).replace(".", ","), r.z.toFixed(3).replace(".", ","), r.t.toFixed(2).replace(".", ","), r.stanine, '"' + r.level + '"'].join(";"));
   });
   triggerCsv("Casos_Baremados_SPSS_BIVEC.csv", lines);
-  showBStatus("✓ Casos clasificados (.csv) descargados");
+  showBStatus("✓ Casos clasificados (.csv ; para Excel en español) descargados");
 }
 
 function downloadNormDocx() {
