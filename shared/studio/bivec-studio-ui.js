@@ -322,7 +322,7 @@
           }
         } else if (this.moduleId === "bioplot" && ds && ds.rows.length && o.groupCol && o.valueCol) {
           const bp = S.computeBioPlot(ds, { groupCol: o.groupCol, valueCol: o.valueCol, replicateCol: o.replicateCol, testMode: o.testMode, adjMethod: o.adjMethod });
-          if (bp && bp.groups && bp.groups.some(g => g.n > 0)) {
+          if (bp && bp.groups && bp.groups.some(g => g.values && g.values.length > 0)) {
             this.lastResult = bp;
             this.lastSvgInfo = C.renderBioPlotSvg(this.lastResult, chartOpts);
           }
