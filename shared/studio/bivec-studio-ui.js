@@ -1018,6 +1018,41 @@
         const shown = meta.ignoredMetaCols.slice(0, 3).map(c => `«${c}»`).join(", ") + (meta.ignoredMetaCols.length > 3 ? ` (+${meta.ignoredMetaCols.length - 3})` : "");
         banners += `<div class="bvc-st-banner ok"><div>🛡️ ${esc(tpl(t.guard.piiShield, { cols: shown }))}</div></div>`;
       }
+      if (!this.state.activeDatasetId && !this.smartGuideDismissed && this.state.dataset && this.state.dataset.nRows > 0) {
+        const dsG = this.state.dataset;
+        const likertN = meta.likertTextCount || 0;
+        const openN = (meta.openTextCols && meta.openTextCols.length) || 0;
+        const numN = (meta.realNumericCols && meta.realNumericCols.length) || 0;
+        const hasGrp = (dsG.columns || []).some(c => dsG.schema[c] && (dsG.schema[c].type === "categorical" || dsG.schema[c].type === "binary") && dsG.schema[c].nUnique >= 2 && dsG.schema[c].nUnique <= 12);
+        const rts = (global.BivecStudioI18n && global.BivecStudioI18n.ROUTES) || {};
+        const cleanerUrl = this.lang === "en" ? "/en/survey-data-cleaner/" : (this.lang === "pt" ? "/pt/limpeza-dados-questionario/" : "/herramientas/limpiar-encuestas-excel/");
+        const mlUrl = { es: "/herramientas/machine-learning-redes-neuronales/", pt: "/pt/ferramentas/machine-learning-redes-neurais/", en: "/en/tools/machine-learning-neural-network-builder/", fr: "/fr/outils/machine-learning-reseaux-neurones/", de: "/de/tools/machine-learning-neuronale-netze/" }[this.lang] || "/herramientas/machine-learning-redes-neuronales/";
+        const guideBtns = [];
+        if (likertN >= 3) {
+          const lb = this.lang === "en" ? "🧹 1. Clean Likert & bots" : (this.lang === "pt" ? "🧹 1. Limpar Likert e bots" : "🧹 1. Limpiar Likert y bots");
+          guideBtns.push(`<a class="st-guard-link primary" href="${cleanerUrl}">${lb}</a>`);
+        }
+        if (hasGrp && (numN >= 1 || likertN >= 2) && this.moduleId !== "table1" && rts.table1 && rts.table1[this.lang]) {
+          const lb = this.lang === "en" ? "📋 Table 1 Word" : (this.lang === "pt" ? "📋 Tabela 1 Word" : "📋 Tabla 1 en Word");
+          guideBtns.push(`<a class="st-guard-link" href="${esc(rts.table1[this.lang])}">${lb}</a>`);
+        }
+        if (openN >= 1 && this.moduleId !== "iramuteq" && rts.iramuteq && rts.iramuteq[this.lang]) {
+          const lb = this.lang === "en" ? `🕸️ Open text (${openN}) in IRaMuTeQ` : (this.lang === "pt" ? `🕸️ Texto aberto (${openN}) no IRaMuTeQ` : `🕸️ Preguntas abiertas (${openN}) en IRaMuTeQ`);
+          guideBtns.push(`<a class="st-guard-link" href="${esc(rts.iramuteq[this.lang])}">${lb}</a>`);
+        }
+        if (numN >= 2 && dsG.nRows >= 20) {
+          const lb = this.lang === "en" ? "🧠 Predict with AutoML / NN" : (this.lang === "pt" ? "🧠 Prever com AutoML / Rede Neural" : "🧠 Predecir con AutoML / Red Neuronal");
+          guideBtns.push(`<a class="st-guard-link" href="${mlUrl}">${lb}</a>`);
+        }
+        if (guideBtns.length) {
+          const gTitle = this.lang === "en"
+            ? `Smart Route (${dsG.nRows} rows · ${numN} numeric · ${likertN} Likert · ${openN} open-text):`
+            : (this.lang === "pt"
+              ? `Rota sugerida (${dsG.nRows} linhas · ${numN} numéricas · ${likertN} Likert · ${openN} texto aberto):`
+              : `Ruta sugerida para tu archivo (${dsG.nRows} filas · ${numN} numéricas · ${likertN} Likert · ${openN} texto abierto):`);
+          banners += `<div class="bvc-st-banner ok" id="stSmartGuide" style="flex-direction:column;align-items:flex-start;gap:.45rem;background:#F8FAFC;border-color:#CBD5E1;color:#0F172A;"><div style="display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px;"><span>🧭 <strong>${esc(gTitle)}</strong></span><button type="button" id="stDismissGuideBtn" style="border:none;background:transparent;color:#64748B;cursor:pointer;font-weight:700;font-size:.9rem;padding:2px 6px;" aria-label="Cerrar">✕</button></div><div style="display:flex;flex-wrap:wrap;gap:.4rem;">${guideBtns.join("")}</div></div>`;
+        }
+      }
       if (this.moduleId === "iramuteq" && this.lastResult && this.lastResult.totalSegments > 0 && this.lastResult.retentionWarning) {
         banners += `<div class="bvc-st-banner warn"><div>⚠️ <strong>${formatCellNum(this.lastResult.retentionPct, 1, sep)}%</strong> (${this.lastResult.classifiedCount}/${this.lastResult.totalSegments}) — ${esc(t.retentionWarn)}</div></div>`;
       }
@@ -1032,6 +1067,14 @@
         rstBtn.addEventListener("click", () => {
           this.clearUserFileSession();
           if (this.defaultDatasetId) this.loadRegistryDataset(this.defaultDatasetId);
+        });
+      }
+      const disGuide = bEl.querySelector("#stDismissGuideBtn");
+      if (disGuide) {
+        disGuide.addEventListener("click", () => {
+          this.smartGuideDismissed = true;
+          const card = bEl.querySelector("#stSmartGuide");
+          if (card) card.remove();
         });
       }
 

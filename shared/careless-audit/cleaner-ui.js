@@ -1045,6 +1045,17 @@ export function mountCarelessCleaner(rootEl) {
 
     const ht = HELP_TIPS[locale] || HELP_TIPS.es;
     const scaleRangeTxt = a.k ? `1–${a.k}` : '1–5';
+    const validPct = Math.round((counts.nClean / Math.max(1, counts.nRaw)) * 100);
+    const sealTier = validPct >= 85 ? 'ok' : (validPct >= 70 ? 'warn' : 'bad');
+    const sealBg = sealTier === 'ok' ? '#ECFDF5;color:#065F46;border-color:#A7F3D0' : (sealTier === 'warn' ? '#FFFBEB;color:#92400E;border-color:#FDE68A' : '#FEF2F2;color:#991B1B;border-color:#FECACA');
+    const alphaShiftTxt = (Number.isFinite(sc0.alphaRaw) && Number.isFinite(sc0.alphaClean))
+      ? ` · α: ${sc0.alphaRaw.toFixed(2)} → ${sc0.alphaClean.toFixed(2)}`
+      : '';
+    const sealLbl = locale === 'en'
+      ? `🛡️ Protocol Validity Seal: ${validPct}% valid (${counts.nClean}/${counts.nRaw})${alphaShiftTxt}`
+      : (locale === 'pt'
+        ? `🛡️ Selo de Validade do Protocolo: ${validPct}% válidos (${counts.nClean}/${counts.nRaw})${alphaShiftTxt}`
+        : `🛡️ Sello de Validez del Protocolo: ${validPct} % válidos (${counts.nClean}/${counts.nRaw})${alphaShiftTxt}`);
     const verdictHtml = locale === 'en'
       ? `<strong>Ready:</strong> we converted your <strong>${a.p} questions</strong> into numbers (${scaleRangeTxt}). Out of <strong>${counts.nRaw}</strong> responses, <strong>${counts.nClean} look valid</strong> and <strong>${counts.nExc}</strong> look rushed or random. You can download your clean Excel right now or review those flagged rows below.`
       : (locale === 'pt'
@@ -1065,8 +1076,9 @@ export function mountCarelessCleaner(rootEl) {
         ${chips.length ? `<div class="ca-chips">${chips.join('')}</div>` : ''}
       </div>
 
-      <!-- Plain-Language Human Verdict -->
+      <!-- Plain-Language Human Verdict + Protocol Validity Seal -->
       <div class="ca-verdict">
+        <div style="margin-bottom:0.5rem;"><span style="display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;border:1px solid;background:${sealBg};font-size:0.78rem;font-weight:700;">${escHtml(sealLbl)}</span></div>
         ${verdictHtml}
         <span class="ca-verdict-sub">${escHtml(ht.safeOrigin)}</span>
       </div>

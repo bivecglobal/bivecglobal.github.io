@@ -1,0 +1,67 @@
+name: BIVEC Weekly Health & Integrity Check
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Every Monday at 08:00 UTC (03:00 Ecuador)
+    - cron: "0 8 * * 1"
+  workflow_dispatch:
+
+jobs:
+  verify:
+    name: Syntax, ML Engine, Sitemap & Live 200 OK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check JavaScript syntax across all modules
+        run: |
+          for f in shared/bivec-ops.js shared/studio/*.js shared/careless-audit/*.js; do
+            echo "Checking $f"
+            node --check "$f"
+          done
+
+      - name: Run MIT Machine Learning & Deep Neural verification suite
+        run: node tests/verify_ml_engine.js
+
+      - name: Validate sitemap.xml XML & URL count
+        run: |
+          python3 -c '
+          import xml.etree.ElementTree as ET
+          root = ET.parse("sitemap.xml").getroot()
+          ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+          urls = [e.text for e in root.findall("s:url/s:loc", ns)]
+          assert len(urls) >= 135, f"Expected >= 135 URLs, got {len(urls)}"
+          assert len(urls) == len(set(urls)), "Duplicate URLs found in sitemap.xml"
+          print(f"sitemap.xml valid: {len(urls)} unique URLs")
+          '
+
+      - name: Check live HTTP 200 on core production endpoints
+        run: |
+          URLS=(
+            "https://somosbivec.com/"
+            "https://somosbivec.com/studio/"
+            "https://somosbivec.com/herramientas/tabla-1-clinica/"
+            "https://somosbivec.com/herramientas/iramuteq-web-reinert/"
+            "https://somosbivec.com/herramientas/machine-learning-redes-neuronales/"
+            "https://somosbivec.com/herramientas/limpiar-encuestas-excel/"
+            "https://somosbivec.com/pt/ferramentas/machine-learning-redes-neurais/"
+            "https://somosbivec.com/en/tools/machine-learning-neural-network-builder/"
+            "https://somosbivec.com/evaluacion/"
+            "https://somosbivec.com/sitemap.xml"
+          )
+          for u in "${URLS[@]}"; do
+            code=$(curl -sS -o /dev/null -w "%{http_code}" --max-time 15 "$u")
+            echo "$code  $u"
+            if [ "$code" != "200" ]; then
+              echo "::error::Non-200 status ($code) on $u"
+              exit 1
+            fi
+          done

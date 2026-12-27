@@ -1,0 +1,339 @@
+/* ==========================================================================
+   BIVEC Open Lab — Solo-Founder Ops, Feedback & Privacy-Safe Telemetry (MIT)
+   - Official Cloudflare Web Analytics (zero cookies, production host only)
+   - Zero-PII usage & JS error reporter -> /api/ops/telemetry (D1 bfes-db)
+   - Discreet 5-language feedback button -> /api/ops/feedback (D1 bfes-db)
+   ========================================================================== */
+(function (global) {
+  "use strict";
+  if (global.__bivecOpsLoaded) return;
+  global.__bivecOpsLoaded = true;
+
+  const CF_BEACON_TOKEN = "4462eeec26344f389a80dddbd38ec49a";
+  const OPS_BASE = "/api/ops";
+
+  function detectLang() {
+    const htmlLang = (document.documentElement.getAttribute("lang") || "").slice(0, 2).toLowerCase();
+    if (["es", "pt", "en", "fr", "de"].includes(htmlLang)) return htmlLang;
+    const p = location.pathname || "/";
+    if (p.startsWith("/pt/")) return "pt";
+    if (p.startsWith("/en/")) return "en";
+    if (p.startsWith("/fr/")) return "fr";
+    if (p.startsWith("/de/")) return "de";
+    return "es";
+  }
+
+  const COPY = {
+    es: {
+      fab: "Sugerencias",
+      fabAria: "Reportar un fallo, duda o sugerencia",
+      title: "¿Algo falló o tienes una sugerencia?",
+      sub: "Tu mensaje llega directo al equipo fundador de BIVEC (sin subir archivos ni datos privados).",
+      bug: "🐛 Fallo / Error",
+      idea: "💡 Mejora / Nuevo test",
+      question: "❓ Duda",
+      ph: "Cuéntanos qué pasó o qué herramienta te gustaría mejorar...",
+      emailPh: "Tu correo (opcional, solo si quieres respuesta)",
+      send: "Enviar mensaje",
+      sending: "Enviando...",
+      ok: "✅ ¡Gracias! Recibimos tu mensaje en la base de BIVEC.",
+      err: "⚠️ No se pudo enviar ahora. Intenta de nuevo en unos segundos.",
+      minErr: "Escribe al menos 4 caracteres."
+    },
+    pt: {
+      fab: "Sugestões",
+      fabAria: "Relatar erro, dúvida ou sugestão",
+      title: "Algo falhou ou tem uma sugestão?",
+      sub: "Sua mensagem vai direto para o fundador da BIVEC (sem enviar arquivos nem dados privados).",
+      bug: "🐛 Erro / Bug",
+      idea: "💡 Melhoria / Novo teste",
+      question: "❓ Dúvida",
+      ph: "Conte o que aconteceu ou qual ferramenta gostaria de melhorar...",
+      emailPh: "Seu e-mail (opcional, apenas se quiser resposta)",
+      send: "Enviar mensagem",
+      sending: "Enviando...",
+      ok: "✅ Obrigado! Recebemos sua mensagem.",
+      err: "⚠️ Não foi possível enviar agora. Tente novamente.",
+      minErr: "Escreva pelo menos 4 caracteres."
+    },
+    en: {
+      fab: "Feedback",
+      fabAria: "Report a bug, question, or feature request",
+      title: "Spot a bug or have a suggestion?",
+      sub: "Sent directly to the BIVEC founder inbox (zero private files or PII attached).",
+      bug: "🐛 Bug / Issue",
+      idea: "💡 Feature / Test idea",
+      question: "❓ Question",
+      ph: "Tell us what happened or what you'd like improved...",
+      emailPh: "Email (optional, only if you want a reply)",
+      send: "Send feedback",
+      sending: "Sending...",
+      ok: "✅ Thank you! Your feedback was saved.",
+      err: "⚠️ Could not send right now. Please try again.",
+      minErr: "Please enter at least 4 characters."
+    },
+    fr: {
+      fab: "Avis / Bug",
+      fabAria: "Signaler un bug, poser une question ou suggérer une amélioration",
+      title: "Un bug ou une suggestion ?",
+      sub: "Envoyé directement au fondateur de BIVEC (aucune donnée privée transmise).",
+      bug: "🐛 Bug / Erreur",
+      idea: "💡 Amélioration",
+      question: "❓ Question",
+      ph: "Décrivez le problème ou l'amélioration souhaitée...",
+      emailPh: "E-mail (optionnel, pour une réponse)",
+      send: "Envoyer",
+      sending: "Envoi...",
+      ok: "✅ Merci ! Message enregistré.",
+      err: "⚠️ Envoi impossible pour le moment.",
+      minErr: "Veuillez saisir au moins 4 caractères."
+    },
+    de: {
+      fab: "Feedback",
+      fabAria: "Fehler melden oder Verbesserung vorschlagen",
+      title: "Fehler entdeckt oder Idee?",
+      sub: "Geht direkt an das BIVEC-Team (keine privaten Dateien oder Daten).",
+      bug: "🐛 Fehler / Bug",
+      idea: "💡 Verbesserung",
+      question: "❓ Frage",
+      ph: "Beschreiben Sie kurz das Problem oder Ihren Wunsch...",
+      emailPh: "E-Mail (optional, für eine Antwort)",
+      send: "Absenden",
+      sending: "Senden...",
+      ok: "✅ Danke! Ihr Feedback wurde gespeichert.",
+      err: "⚠️ Senden derzeit nicht möglich.",
+      minErr: "Bitte mindestens 4 Zeichen eingeben."
+    }
+  };
+
+  function viewportTag() {
+    return `${window.innerWidth || 0}x${window.innerHeight || 0}`;
+  }
+
+  function cleanSlug() {
+    return (location.pathname || "/").replace(/^\/+|\/+$/g, "") || "home";
+  }
+
+  function sendTelemetry(payload) {
+    try {
+      const body = JSON.stringify(payload);
+      if (navigator.sendBeacon) {
+        const blob = new Blob([body], { type: "application/json" });
+        navigator.sendBeacon(OPS_BASE + "/telemetry", blob);
+      } else {
+        fetch(OPS_BASE + "/telemetry", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body,
+          keepalive: true
+        }).catch(() => {});
+      }
+    } catch {}
+  }
+
+  // 1. Official Cloudflare Web Analytics Beacon (zero cookies, prod only)
+  function mountCloudflareAnalytics() {
+    if (location.hostname !== "somosbivec.com" && location.hostname !== "www.somosbivec.com") return;
+    if (document.querySelector('script[src*="cloudflareinsights.com/beacon"]')) return;
+    const s = document.createElement("script");
+    s.defer = true;
+    s.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    s.setAttribute("data-cf-beacon", JSON.stringify({ token: CF_BEACON_TOKEN }));
+    document.head.appendChild(s);
+  }
+
+  // 2. Silent Zero-PII JS Error Reporter (max 3 per session)
+  let errCount = 0;
+  function reportError(msg) {
+    if (errCount >= 3) return;
+    const txt = String(msg || "").slice(0, 280);
+    if (!txt || /ResizeObserver loop/i.test(txt)) return;
+    errCount++;
+    sendTelemetry({
+      event: "js_error",
+      page_path: location.pathname || "/",
+      lang: detectLang(),
+      error_msg: txt,
+      viewport: viewportTag()
+    });
+  }
+  window.addEventListener("error", e => {
+    if (e && e.message) reportError(`${e.message} @ ${(e.filename || "").split("/").pop()}:${e.lineno || 0}`);
+  });
+  window.addEventListener("unhandledrejection", e => {
+    const r = e && e.reason;
+    reportError("PromiseRejection: " + (r && r.message ? r.message : String(r || "unknown")));
+  });
+
+  // 3. Lightweight once-per-page view ping for non-app public tools/guides
+  function trackInitialPage() {
+    const p = location.pathname || "/";
+    if (p.startsWith("/app/")) return;
+    const key = "bvc_ops_v_" + p;
+    try {
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, "1");
+    } catch {}
+    sendTelemetry({ event: "page_view", slug: cleanSlug(), page_path: p, lang: detectLang() });
+  }
+
+  // 4. Discreet Global Feedback Button + Modal (never covers bottom-right back-to-top)
+  function mountFeedbackWidget() {
+    if (document.getElementById("bvcOpsFab")) return;
+    const lang = detectLang();
+    const t = COPY[lang] || COPY.es;
+
+    const style = document.createElement("style");
+    style.textContent = `
+      .bvc-ops-fab{position:fixed;left:14px;bottom:14px;z-index:880;display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;border:1px solid #CBD5E1;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);color:#0F172A;font:600 12.5px/1 Inter,system-ui,sans-serif;box-shadow:0 4px 14px rgba(15,23,42,.12);cursor:pointer;transition:transform .14s,border-color .14s,box-shadow .14s;}
+      .bvc-ops-fab:hover{border-color:#0F766E;color:#0F766E;transform:translateY(-1px);box-shadow:0 6px 18px rgba(15,23,42,.16);}
+      .bvc-ops-bg{position:fixed;inset:0;z-index:1200;background:rgba(15,23,42,.48);display:none;align-items:center;justify-content:center;padding:16px;}
+      .bvc-ops-bg.open{display:flex;}
+      .bvc-ops-card{width:100%;max-width:440px;background:#FFF;border-radius:14px;border:1px solid #E2E8F0;padding:18px;box-shadow:0 20px 50px rgba(15,23,42,.24);font-family:Inter,system-ui,sans-serif;color:#0F172A;}
+      .bvc-ops-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px;}
+      .bvc-ops-head h3{margin:0;font-size:16px;font-weight:700;color:#0F172A;}
+      .bvc-ops-x{border:none;background:#F1F5F9;color:#475569;width:30px;height:30px;border-radius:8px;cursor:pointer;font-size:15px;font-weight:700;flex-shrink:0;}
+      .bvc-ops-sub{margin:0 0 12px;font-size:12.5px;color:#475569;line-height:1.45;}
+      .bvc-ops-kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px;}
+      .bvc-ops-k{padding:7px 6px;border-radius:8px;border:1.5px solid #E2E8F0;background:#FFF;color:#334155;font:600 12px/1.2 inherit;cursor:pointer;text-align:center;}
+      .bvc-ops-k.active{border-color:#0F766E;background:#F0FDFA;color:#0F766E;}
+      .bvc-ops-ta,.bvc-ops-in{width:100%;box-sizing:border-box;padding:9px 11px;border-radius:9px;border:1px solid #CBD5E1;font:400 13.5px/1.45 inherit;color:#0F172A;background:#F8FAFC;margin-bottom:9px;}
+      .bvc-ops-ta:focus,.bvc-ops-in:focus{outline:none;border-color:#0F766E;background:#FFF;}
+      .bvc-ops-btn{width:100%;padding:10px 14px;border-radius:9px;border:none;background:#0F766E;color:#FFF;font:700 13.5px/1 inherit;cursor:pointer;}
+      .bvc-ops-btn:disabled{opacity:.6;cursor:wait;}
+      .bvc-ops-msg{margin-top:9px;font-size:12.5px;font-weight:600;min-height:18px;}
+      @media (max-width:600px){.bvc-ops-fab{left:10px;bottom:10px;padding:7px 11px;font-size:12px;}.bvc-ops-kinds{grid-template-columns:1fr;}}
+    `;
+    document.head.appendChild(style);
+
+    const fab = document.createElement("button");
+    fab.id = "bvcOpsFab";
+    fab.type = "button";
+    fab.className = "bvc-ops-fab";
+    fab.setAttribute("aria-label", t.fabAria);
+    fab.innerHTML = `<span aria-hidden="true">💬</span><span>${t.fab}</span>`;
+
+    const bg = document.createElement("div");
+    bg.id = "bvcOpsModal";
+    bg.className = "bvc-ops-bg";
+    bg.setAttribute("role", "dialog");
+    bg.setAttribute("aria-modal", "true");
+    bg.innerHTML = `
+      <div class="bvc-ops-card">
+        <div class="bvc-ops-head">
+          <h3>${t.title}</h3>
+          <button type="button" class="bvc-ops-x" id="bvcOpsClose" aria-label="Cerrar">✕</button>
+        </div>
+        <p class="bvc-ops-sub">${t.sub}</p>
+        <div class="bvc-ops-kinds" id="bvcOpsKinds">
+          <button type="button" class="bvc-ops-k" data-k="bug">${t.bug}</button>
+          <button type="button" class="bvc-ops-k active" data-k="idea">${t.idea}</button>
+          <button type="button" class="bvc-ops-k" data-k="question">${t.question}</button>
+        </div>
+        <textarea id="bvcOpsTa" class="bvc-ops-ta" rows="4" maxlength="1500" placeholder="${t.ph}"></textarea>
+        <input id="bvcOpsEmail" class="bvc-ops-in" type="email" maxlength="120" placeholder="${t.emailPh}" />
+        <input id="bvcOpsHp" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" />
+        <button type="button" id="bvcOpsSend" class="bvc-ops-btn">${t.send}</button>
+        <div id="bvcOpsMsg" class="bvc-ops-msg" aria-live="polite"></div>
+      </div>
+    `;
+
+    document.body.appendChild(fab);
+    document.body.appendChild(bg);
+
+    let kind = "idea";
+    const close = () => { bg.classList.remove("open"); };
+    fab.addEventListener("click", () => {
+      bg.classList.add("open");
+      const ta = bg.querySelector("#bvcOpsTa");
+      if (ta) setTimeout(() => ta.focus(), 40);
+    });
+    bg.querySelector("#bvcOpsClose").addEventListener("click", close);
+    bg.addEventListener("click", e => { if (e.target === bg) close(); });
+    bg.querySelector("#bvcOpsKinds").addEventListener("click", e => {
+      const b = e.target.closest(".bvc-ops-k");
+      if (!b) return;
+      kind = b.dataset.k;
+      bg.querySelectorAll(".bvc-ops-k").forEach(x => x.classList.toggle("active", x === b));
+    });
+
+    bg.querySelector("#bvcOpsSend").addEventListener("click", async () => {
+      const ta = bg.querySelector("#bvcOpsTa");
+      const em = bg.querySelector("#bvcOpsEmail");
+      const hp = bg.querySelector("#bvcOpsHp");
+      const msgEl = bg.querySelector("#bvcOpsMsg");
+      const btn = bg.querySelector("#bvcOpsSend");
+      const txt = (ta.value || "").trim();
+      if (txt.length < 4) {
+        msgEl.style.color = "#DC2626";
+        msgEl.textContent = t.minErr;
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = t.sending;
+      msgEl.textContent = "";
+      try {
+        const resp = await fetch(OPS_BASE + "/feedback", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            kind,
+            message: txt,
+            email: (em.value || "").trim(),
+            website: hp.value || "",
+            page_path: location.pathname || "/",
+            lang,
+            viewport: viewportTag()
+          })
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (resp.ok && data.ok) {
+          msgEl.style.color = "#0F766E";
+          msgEl.textContent = t.ok;
+          ta.value = "";
+          setTimeout(close, 1600);
+        } else {
+          throw new Error(data.error || "failed");
+        }
+      } catch {
+        msgEl.style.color = "#DC2626";
+        msgEl.textContent = t.err;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = t.send;
+      }
+    });
+  }
+
+  function init() {
+    mountCloudflareAnalytics();
+    trackInitialPage();
+    if ("requestIdleCallback" in window) {
+      requestIdleCallback(mountFeedbackWidget, { timeout: 1500 });
+    } else {
+      setTimeout(mountFeedbackWidget, 250);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+
+  global.BivecOps = {
+    track(eventName, slug) {
+      sendTelemetry({
+        event: eventName || "tool_run",
+        slug: slug || cleanSlug(),
+        page_path: location.pathname || "/",
+        lang: detectLang()
+      });
+    },
+    openFeedback() {
+      mountFeedbackWidget();
+      const m = document.getElementById("bvcOpsModal");
+      if (m) m.classList.add("open");
+    }
+  };
+})(typeof window !== "undefined" ? window : globalThis);

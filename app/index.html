@@ -507,6 +507,7 @@
       <li><button class="nav-btn active" data-nav="inicio" onclick="goNav('inicio', null, this)"><span class="nav-l"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Inicio</span></button></li>
       <li><button class="nav-btn" data-nav="catalogo" onclick="goNav('catalogo', null, this)"><span class="nav-l"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Catálogo</span></button></li>
       <li><button class="nav-btn" data-nav="config" onclick="goNav('config', null, this)"><span class="nav-l"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Ajustes</span></button></li>
+      <li id="navOpsAdminLi" style="display:none;"><button class="nav-btn" data-nav="ops_admin" onclick="goNav('ops_admin', null, this)"><span class="nav-l"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-6"/></svg>Control BIVEC</span><span class="tag ok" style="font-size:0.65rem;">Admin</span></button></li>
     </ul>
 
     <div>
@@ -1861,6 +1862,9 @@ function renderSidebar() {
   const uName = state.user.name || "Usuario";
   const nmEl = document.getElementById("sideUserName"); if (nmEl) nmEl.textContent = uName;
   const mlEl = document.getElementById("sideUserMail"); if (mlEl) mlEl.textContent = state.user.email || "";
+  const isFounder = ["alex.imba95@gmail.com", "alex.imab95@gmail.com", "lab@somosbivec.com"].includes(String(state.user.email || "").toLowerCase().trim());
+  const opsNavLi = document.getElementById("navOpsAdminLi");
+  if (opsNavLi) opsNavLi.style.display = isFounder ? "" : "none";
 
   document.querySelectorAll(".nav-btn[data-nav]").forEach(b => b.classList.toggle("active", b.dataset.nav === currentView && !currentProjectId));
   document.querySelectorAll(".mob-nav-btn[data-mnav]").forEach(b => b.classList.toggle("active", b.dataset.mnav === (currentView === "proyecto" ? "inicio" : currentView)));
@@ -1881,6 +1885,85 @@ function renderSidebar() {
   }
 }
 
+window.loadOpsAdminPanel = async function() {
+  const box = document.getElementById("opsAdminBody");
+  if (!box) return;
+  box.innerHTML = `<p style="color:var(--muted);font-size:0.86rem;">Cargando métricas reales desde Cloudflare D1 (bfes-db)…</p>`;
+  try {
+    const r = await fetch("/api/ops/admin/overview", {
+      headers: { Authorization: "Bearer " + getToken(), Accept: "application/json" }
+    });
+    const d = await r.json();
+    if (!r.ok || !d.ok) throw new Error(d.error || "Sin permiso de administrador");
+    const c = d.counts || {};
+    const kindIcon = { bug: "🐛 Fallo", idea: "💡 Sugerencia", question: "❓ Duda" };
+    const fbRows = (d.feedback || []).length
+      ? d.feedback.map(f => `
+          <tr style="${f.status === "resolved" ? "opacity:0.55;" : ""}">
+            <td><span class="tag ${f.kind === "bug" ? "warn" : "ok"}">${kindIcon[f.kind] || esc(f.kind)}</span></td>
+            <td style="white-space:normal;min-width:220px;">
+              <div style="font-weight:600;color:#0F172A;">${esc(f.message)}</div>
+              <div style="font-size:0.74rem;color:var(--muted);margin-top:2px;">${esc(f.page_path)} · ${esc(f.lang)} · ${esc(f.viewport || "")}${f.contact_email ? " · ✉ " + esc(f.contact_email) : ""}</div>
+            </td>
+            <td style="font-size:0.76rem;color:var(--muted);">${esc((f.created_at || "").slice(0, 16))}</td>
+            <td>
+              ${f.status === "open"
+                ? `<button type="button" class="btn btn-sm" style="min-height:32px;padding:0.25rem 0.65rem;" onclick="resolveOpsFeedback(${f.id},'resolved')">✓ Resolver</button>`
+                : `<button type="button" class="btn btn-ghost btn-sm" style="min-height:32px;padding:0.25rem 0.65rem;" onclick="resolveOpsFeedback(${f.id},'open')">Reabrir</button>`}
+            </td>
+          </tr>`).join("")
+      : `<tr><td colspan="4" style="color:var(--muted);text-align:center;padding:1rem;">Aún no hay mensajes en el buzón. En cuanto alguien pulse «💬 Sugerencias» aparecerán aquí.</td></tr>`;
+
+    const toolRows = (d.topTools || []).length
+      ? d.topTools.map(t => `<tr><td><strong>${esc(t.tool_slug)}</strong></td><td><span class="tag">${esc(t.event_name)}</span></td><td><strong>${t.total_hits}</strong></td><td style="color:var(--muted);font-size:0.78rem;">${esc(t.last_day)}</td></tr>`).join("")
+      : `<tr><td colspan="4" style="color:var(--muted);text-align:center;padding:1rem;">Sin eventos registrados en los últimos 30 días.</td></tr>`;
+
+    const errRows = (d.errors || []).length
+      ? d.errors.map(e => `<tr><td style="font-size:0.76rem;color:var(--muted);">${esc((e.created_at || "").slice(0, 16))}</td><td>${esc(e.page_path)}</td><td style="white-space:normal;color:#991B1B;font-size:0.78rem;">${esc(e.error_msg)}</td><td style="font-size:0.76rem;">${esc(e.viewport || "")}</td></tr>`).join("")
+      : `<tr><td colspan="4" style="color:#065F46;text-align:center;padding:1rem;">✅ 0 errores JavaScript reportados por usuarios.</td></tr>`;
+
+    box.innerHTML = `
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0.75rem;margin-bottom:1.15rem;">
+        <div style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:0.9rem;"><div style="font-size:0.72rem;color:var(--muted);font-weight:700;text-transform:uppercase;">Usuarios D1</div><div class="kpi-v">${c.total_users ?? 0}</div></div>
+        <div style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:0.9rem;"><div style="font-size:0.72rem;color:var(--muted);font-weight:700;text-transform:uppercase;">Estudios</div><div class="kpi-v">${c.total_studies ?? 0}</div></div>
+        <div style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:0.9rem;"><div style="font-size:0.72rem;color:var(--muted);font-weight:700;text-transform:uppercase;">Protocolos</div><div class="kpi-v">${c.total_protocols ?? 0}</div></div>
+        <div style="background:#F0FDFA;border:1px solid #99F6E4;border-radius:10px;padding:0.9rem;"><div style="font-size:0.72rem;color:#0F766E;font-weight:700;text-transform:uppercase;">Sugerencias abiertas</div><div class="kpi-v">${c.open_feedback ?? 0}</div></div>
+        <div style="background:${(c.errors_7d || 0) > 0 ? "#FEF2F2" : "#fff"};border:1px solid ${(c.errors_7d || 0) > 0 ? "#FECACA" : "var(--line)"};border-radius:10px;padding:0.9rem;"><div style="font-size:0.72rem;color:var(--muted);font-weight:700;text-transform:uppercase;">Errores JS (7d)</div><div class="kpi-v">${c.errors_7d ?? 0}</div></div>
+      </div>
+
+      <div style="background:#fff;border:1px solid var(--line);border-radius:11px;padding:1rem;margin-bottom:1rem;overflow-x:auto;">
+        <h3 style="margin:0 0 0.65rem;font-size:0.96rem;">💬 Buzón de Dudas, Fallos y Sugerencias (D1 user_feedback)</h3>
+        <table><thead><tr><th>Tipo</th><th>Mensaje y contexto</th><th>Fecha (UTC)</th><th>Acción</th></tr></thead><tbody>${fbRows}</tbody></table>
+      </div>
+
+      <div style="background:#fff;border:1px solid var(--line);border-radius:11px;padding:1rem;margin-bottom:1rem;overflow-x:auto;">
+        <h3 style="margin:0 0 0.65rem;font-size:0.96rem;">📈 Herramientas más usadas (últimos 30 días · funnel_telemetry)</h3>
+        <table><thead><tr><th>Herramienta / Ruta</th><th>Evento</th><th>Usos</th><th>Último día</th></tr></thead><tbody>${toolRows}</tbody></table>
+      </div>
+
+      <div style="background:#fff;border:1px solid var(--line);border-radius:11px;padding:1rem;overflow-x:auto;">
+        <h3 style="margin:0 0 0.65rem;font-size:0.96rem;">🩺 Monitor de errores JavaScript en vivo (client_errors)</h3>
+        <table><thead><tr><th>Fecha (UTC)</th><th>Página</th><th>Error</th><th>Pantalla</th></tr></thead><tbody>${errRows}</tbody></table>
+      </div>
+    `;
+  } catch (err) {
+    box.innerHTML = `<div class="err-msg" style="display:block;">No se pudo cargar el Centro de Control: ${esc(err.message)}</div>`;
+  }
+};
+
+window.resolveOpsFeedback = async function(id, status) {
+  try {
+    const r = await fetch("/api/ops/admin/feedback", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + getToken() },
+      body: JSON.stringify({ id, status })
+    });
+    if (!r.ok) throw new Error("Error actualizando");
+    showToast(status === "resolved" ? "Marcado como resuelto" : "Reabierto");
+    loadOpsAdminPanel();
+  } catch (e) { showToast("Error: " + e.message); }
+};
+
 function goNav(view, projId, btn) {
   if (!state) return;
   currentView = view;
@@ -1894,6 +1977,24 @@ function renderMain() {
   if (!state || !state.active_workspace) return;
   const el = document.getElementById("mainArea");
   const ws = state.active_workspace;
+
+  if (currentView === "ops_admin") {
+    el.innerHTML = `
+      <div class="page-head">
+        <div>
+          <h1>Centro de Control BIVEC (Solo Fundador)</h1>
+          <p>Uso real, errores JS capturados y buzón de sugerencias directamente desde tu Cloudflare D1 (<code>bfes-db</code>).</p>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-sm" onclick="loadOpsAdminPanel()">↻ Actualizar</button>
+          <a class="btn btn-ghost btn-sm" href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer">Cloudflare Web Analytics ↗</a>
+        </div>
+      </div>
+      <div id="opsAdminBody"></div>
+    `;
+    loadOpsAdminPanel();
+    return;
+  }
 
   if (currentView === "catalogo") {
     el.innerHTML = `
