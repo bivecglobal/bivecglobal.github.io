@@ -940,8 +940,9 @@
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const DATE_STR_RE = /^(?:\d{4}[-\/\.]\d{1,2}[-\/\.]\d{1,2}|\d{1,2}[-\/\.]\d{1,2}[-\/\.]\d{2,4})(?:[T\s]\d{1,2}:\d{2}(?::\d{2})?)?/;
   const LIKERT_PREFIX_RE = /^\s*(?:[0-9]|10)\s*[\.\-\):]\s*\S/;
+  const LIKERT_TEXT_RE = /^(?:(?:totalmente|muy|completamente|bastante|algo|poco|ni|en)\s+(?:de\s+acuerdo|en\s+desacuerdo|desacuerdo|satisfech[oa]|insatisfech[oa])|de\s+acuerdo|en\s+desacuerdo|neutral|indiferente|nunca|casi\s+nunca|rara\s+vez|a\s+veces|algunas\s+veces|frecuentemente|casi\s+siempre|siempre|concordo(?:\s+totalmente|\s+parcialmente)?|discordo(?:\s+totalmente|\s+parcialmente)?|neutro|raramente|às\s+vezes|frequentemente|strongly\s+(?:agree|disagree)|somewhat\s+(?:agree|disagree)|agree|disagree|neither\s+agree\s+nor\s+disagree|never|rarely|sometimes|often|always|tout\s+à\s+fait\s+d['’]accord|plutôt\s+(?:d['’]accord|pas\s+d['’]accord)|pas\s+du\s+tout\s+d['’]accord|d['’]accord|jamais|parfois|souvent|toujours|stimme\s+(?:voll|eher|nicht|gar\s+nicht)\s+zu|teils\/teils|nie|selten|manchmal|oft|immer)$/i;
   const ID_HEADER_RE = /^(?:id|nr|no|num|subject|subject_?id|participant|participant_?id|employee_?id|user_?id|folio|c[oó]digo|case_?id|rownames|c[eé]dula|dni|rut|curp|cpf|matr[ií]cula|expediente|historia|correo|e-?mail|direcci[oó]n de correo|email address|adresse e-?mail|endere[cç]o de e-?mail|nombre|apellidos?|nome|full.?name|pr[eé]nom|vorname|nachname|tel[eé]fono|phone|celular|whatsapp|ip.?address)/i;
-  const DATE_HEADER_RE = /^(?:marca temporal|timestamp|carimbo de data|horodateur|zeitstempel|fecha|date|hora|created_?at|updated_?at|submitted|submission|start.?time|end.?time|completion.?time)/i;
+  const DATE_HEADER_RE = /^(?:marca temporal|timestamp|carimbo de data|horodateur|zeitstempel|fecha|date|hora(?![a-z_]*s\b)(?!s_)|created_?at|updated_?at|submitted|submission|start.?time|end.?time|completion.?time)/i;
 
   function buildDatasetObject(columns, rows, meta) {
     meta = meta || {};
@@ -975,7 +976,7 @@
         }
         if (EMAIL_RE.test(s)) nEmail++;
         if (DATE_STR_RE.test(s)) nDateStr++;
-        if (LIKERT_PREFIX_RE.test(s)) nLikertPre++;
+        if (LIKERT_PREFIX_RE.test(s) || LIKERT_TEXT_RE.test(s)) nLikertPre++;
         if (!/\s/.test(s)) nNoSpace++;
         const num = parseLocaleNumber(s);
         if (Number.isFinite(num)) {
@@ -1008,7 +1009,7 @@
       if (emailRatio >= 0.35 || (isIdName && uniq.size >= Math.max(5, Math.min(250, nValid * 0.45)))) {
         type = "id";
         pii = true;
-      } else if (isExcelSerialDate || dateStrRatio >= 0.70 || (isDateName && uniq.size >= Math.max(5, Math.min(250, nValid * 0.45)))) {
+      } else if (isExcelSerialDate || dateStrRatio >= 0.70 || (isDateName && numRatio < 0.5 && uniq.size >= Math.max(5, Math.min(250, nValid * 0.45)))) {
         type = "meta";
         isDate = true;
       } else if (numRatio < 0.2 && !isLikertText && avgLen <= 40 && noSpaceRatio >= 0.75 && nValid >= 25 && uniq.size >= Math.max(20, Math.min(240, nValid * 0.75))) {
