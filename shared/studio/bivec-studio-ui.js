@@ -8,6 +8,8 @@
       .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
 
+  function formatCellPExpr(p, sep) { const s = formatCellP(p, sep); return s.startsWith("<") ? ("p " + s) : ("p = " + s); }
+
   function formatCellP(p, sep) {
     if (!Number.isFinite(p)) return "—";
     if (p < 0.001) return "< 0" + sep + "001";
@@ -410,7 +412,7 @@
         r.comparisons.forEach(cmp => {
           rows.push({
             isSub: true,
-            cells: [`DeLong (${cmp.paired ? "paired" : "unpaired"}): ${cmp.m1} vs ${cmp.m2}`, `ΔAUC = ${formatCellNum(cmp.diff, 4, sep)}`, `95% CI [${formatCellNum(cmp.ciLo, 3, sep)}, ${formatCellNum(cmp.ciHi, 3, sep)}]`, `Z = ${formatCellNum(cmp.z, 3, sep)}`, `p = ${formatCellP(cmp.p, sep)}`, ""]
+            cells: [`DeLong (${cmp.paired ? "paired" : "unpaired"}): ${cmp.m1} vs ${cmp.m2}`, `ΔAUC = ${formatCellNum(cmp.diff, 4, sep)}`, `95% CI [${formatCellNum(cmp.ciLo, 3, sep)}, ${formatCellNum(cmp.ciHi, 3, sep)}]`, `Z = ${formatCellNum(cmp.z, 3, sep)}`, `${formatCellPExpr(cmp.p, sep)}`, ""]
           });
         });
         return { headers, rows };
@@ -427,8 +429,8 @@
           ]
         }));
         if (Number.isFinite(r.logRank.p)) {
-          rows.push({ isSub: true, cells: ["Mantel-Haenszel Log-Rank", `df=${r.logRank.df}`, `χ² = ${formatCellNum(r.logRank.chi2, 3, sep)}`, `p = ${formatCellP(r.logRank.p, sep)}`, Number.isFinite(r.logRank.hr) ? `HR = ${formatCellNum(r.logRank.hr, 3, sep)} (${formatCellNum(r.logRank.hrLo, 2, sep)}–${formatCellNum(r.logRank.hrHi, 2, sep)})` : ""] });
-          rows.push({ isSub: true, cells: ["Breslow (Generalized Wilcoxon)", `df=${r.breslow.df}`, `χ² = ${formatCellNum(r.breslow.chi2, 3, sep)}`, `p = ${formatCellP(r.breslow.p, sep)}`, `Tarone-Ware p = ${formatCellP(r.taroneWare.p, sep)}`] });
+          rows.push({ isSub: true, cells: ["Mantel-Haenszel Log-Rank", `df=${r.logRank.df}`, `χ² = ${formatCellNum(r.logRank.chi2, 3, sep)}`, `${formatCellPExpr(r.logRank.p, sep)}`, Number.isFinite(r.logRank.hr) ? `HR = ${formatCellNum(r.logRank.hr, 3, sep)} (${formatCellNum(r.logRank.hrLo, 2, sep)}–${formatCellNum(r.logRank.hrHi, 2, sep)})` : ""] });
+          rows.push({ isSub: true, cells: ["Breslow (Generalized Wilcoxon)", `df=${r.breslow.df}`, `χ² = ${formatCellNum(r.breslow.chi2, 3, sep)}`, `${formatCellPExpr(r.breslow.p, sep)}`, `Tarone-Ware ${formatCellPExpr(r.taroneWare.p, sep)}`] });
         }
         return { headers, rows };
       }
@@ -437,12 +439,12 @@
         const headers = ["Agreement Metric", "Estimate", "95% CI / Detail"];
         const rows = [
           { cells: ["Paired observations (n)", String(r.n), `Outside LoA: ${r.outsideCount} (${formatCellNum(r.outsidePct, 1, sep)}%)`] },
-          { cells: ["Mean Bias (A − B)", formatCellNum(r.bias, 3, sep), `[${formatCellNum(r.biasCI[0], 2, sep)}, ${formatCellNum(r.biasCI[1], 2, sep)}] (p = ${formatCellP(r.pBias, sep)})`] },
-          { cells: ["SD of Differences", formatCellNum(r.sdD, 3, sep), `Shapiro-Wilk p = ${formatCellP(r.shapiro.p, sep)}`] },
+          { cells: ["Mean Bias (A − B)", formatCellNum(r.bias, 3, sep), `[${formatCellNum(r.biasCI[0], 2, sep)}, ${formatCellNum(r.biasCI[1], 2, sep)}] (${formatCellPExpr(r.pBias, sep)})`] },
+          { cells: ["SD of Differences", formatCellNum(r.sdD, 3, sep), `Shapiro-Wilk ${formatCellPExpr(r.shapiro.p, sep)}`] },
           { cells: ["Upper LoA (+1.96 SD)", formatCellNum(r.loaHi, 2, sep), `95% CI [${formatCellNum(r.loaHiCI[0], 2, sep)}, ${formatCellNum(r.loaHiCI[1], 2, sep)}]`] },
           { cells: ["Lower LoA (−1.96 SD)", formatCellNum(r.loaLo, 2, sep), `95% CI [${formatCellNum(r.loaLoCI[0], 2, sep)}, ${formatCellNum(r.loaLoCI[1], 2, sep)}]`] },
           { cells: ["Lin's Concordance (CCC)", formatCellNum(r.ccc, 3, sep), `Pearson r = ${formatCellNum(r.pearsonR, 3, sep)}`] },
-          { cells: ["Proportional Bias Slope", formatCellNum(r.slope, 4, sep), `r = ${formatCellNum(r.rProp, 3, sep)}, p = ${formatCellP(r.pProp, sep)}`] }
+          { cells: ["Proportional Bias Slope", formatCellNum(r.slope, 4, sep), `r = ${formatCellNum(r.rProp, 3, sep)}, ${formatCellPExpr(r.pProp, sep)}`] }
         ];
         return { headers, rows };
       }

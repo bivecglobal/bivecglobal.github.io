@@ -49,6 +49,8 @@
     return s;
   }
 
+  function fmtPExpr(p, decSep, apaNoZero) { const s = fmtP(p, decSep, apaNoZero); return s.startsWith("<") ? `p ${s}` : `p = ${s}`; }
+
   function pStars(p) {
     if (!Number.isFinite(p)) return "";
     if (p < 0.001) return "***";
@@ -153,7 +155,7 @@
     let g = "";
     // Title & subtitle
     const title = opts.title || `${res.valueCol} × ${res.groupCol}`;
-    const sub = `${res.omnibus.test}: p = ${fmtP(res.omnibus.p, decSep, opts.apaNoZero)} · n = ${res.totalN}`;
+    const sub = `${res.omnibus.test}: ${fmtPExpr(res.omnibus.p, decSep, opts.apaNoZero)} · n = ${res.totalN}`;
     g += `<text x="${padL}" y="26" font-size="15" font-weight="700" fill="#0F172A">${escXml(title)}</text>`;
     g += `<text x="${padL}" y="44" font-size="11.5" fill="#475569">${escXml(sub)}</text>`;
 
@@ -299,7 +301,7 @@
     let g = "";
     g += `<text x="${x0}" y="26" font-size="15" font-weight="700" fill="#0F172A">${escXml(opts.title || ("ROC · " + res.outcomeCol + " (" + res.posClass + ")"))}</text>`;
     const subCmp = res.comparisons.length
-      ? `DeLong (${res.paired ? "paired" : "unpaired"}): ${res.comparisons[0].m1} vs ${res.comparisons[0].m2}, p = ${fmtP(res.comparisons[0].p, decSep, opts.apaNoZero)}`
+      ? `DeLong (${res.paired ? "paired" : "unpaired"}): ${res.comparisons[0].m1} vs ${res.comparisons[0].m2}, ${fmtPExpr(res.comparisons[0].p, decSep, opts.apaNoZero)}`
       : `${res.curves.length} curve(s) · Exact Sun & Xu (2014) DeLong 95% CI`;
     g += `<text x="${x0}" y="44" font-size="11.5" fill="#475569">${escXml(subCmp)}</text>`;
 
@@ -370,7 +372,7 @@
     let g = "";
     const title = opts.title || `Kaplan-Meier · ${res.timeCol} × ${res.groupCol || "Overall"}`;
     const lrTxt = Number.isFinite(res.logRank.p)
-      ? `Log-Rank χ² = ${fmtNum(res.logRank.chi2, 2, decSep)}, p = ${fmtP(res.logRank.p, decSep, opts.apaNoZero)}${Number.isFinite(res.logRank.hr) ? ` · HR = ${fmtNum(res.logRank.hr, 2, decSep)} (${fmtNum(res.logRank.hrLo, 2, decSep)}–${fmtNum(res.logRank.hrHi, 2, decSep)})` : ""}`
+      ? `Log-Rank χ² = ${fmtNum(res.logRank.chi2, 2, decSep)}, ${fmtPExpr(res.logRank.p, decSep, opts.apaNoZero)}${Number.isFinite(res.logRank.hr) ? ` · HR = ${fmtNum(res.logRank.hr, 2, decSep)} (${fmtNum(res.logRank.hrLo, 2, decSep)}–${fmtNum(res.logRank.hrHi, 2, decSep)})` : ""}`
       : `n = ${res.totalN} · 95% CI (${res.confType})`;
     g += `<text x="${padL}" y="26" font-size="15" font-weight="700" fill="#0F172A">${escXml(title)}</text>`;
     g += `<text x="${padL}" y="44" font-size="11.5" fill="#475569">${escXml(lrTxt)}</text>`;
@@ -610,8 +612,8 @@
     if (!pts.length) return buildSvgShell(w, h, `<text x="${w/2}" y="${h/2}" text-anchor="middle" fill="#64748B">AFC requires ≥ 3 classes</text>`, opts);
 
     const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
-    const maxAbsX = Math.max(0.5, ...xs.map(Math.abs)) * 1.18;
-    const maxAbsY = Math.max(0.5, ...ys.map(Math.abs)) * 1.18;
+    const maxAbsX = Math.max(0.5, ...xs.map(Math.abs)) * 1.32;
+    const maxAbsY = Math.max(0.5, ...ys.map(Math.abs)) * 1.32;
     const xS = (v) => padL + ((v + maxAbsX) / (2 * maxAbsX)) * pw;
     const yS = (v) => padT + ph - ((v + maxAbsY) / (2 * maxAbsY)) * ph;
 
@@ -623,15 +625,29 @@
     g += `<line x1="${padL}" y1="${yS(0).toFixed(1)}" x2="${padL + pw}" y2="${yS(0).toFixed(1)}" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4,3"/>`;
     g += `<line x1="${xS(0).toFixed(1)}" y1="${padT}" x2="${xS(0).toFixed(1)}" y2="${padT + ph}" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4,3"/>`;
 
+    const placed = [];
     for (const p of pts) {
       const col = colors[(p.classId - 1) % colors.length];
       const dim = activeClass && activeClass !== p.classId;
       const px = xS(p.x), py = yS(p.y);
       if (p.kind === "class") {
+        const onRight = px > padL + pw * 0.62;
+        const tx = onRight ? px - 11 : px + 11;
+        const anchor = onRight ? "end" : "start";
         g += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="7.5" fill="${col}" fill-opacity="${dim ? 0.25 : 0.95}" stroke="#0F172A" stroke-width="1.4" data-class-id="${p.classId}" style="cursor:pointer;"/>`;
-        g += `<text x="${(px + 10).toFixed(1)}" y="${(py + 4).toFixed(1)}" font-size="11.5" font-weight="700" fill="${col}" fill-opacity="${dim ? 0.3 : 1}">${escXml(p.label)}</text>`;
+        g += `<text x="${tx.toFixed(1)}" y="${(py + 4).toFixed(1)}" text-anchor="${anchor}" font-size="11.2" font-weight="700" fill="${col}" fill-opacity="${dim ? 0.3 : 1}">${escXml(p.label)}</text>`;
+        placed.push({ x: px, y: py });
       } else {
-        g += `<text x="${px.toFixed(1)}" y="${py.toFixed(1)}" text-anchor="middle" font-size="${p.chi2 > 18 ? 11.2 : 9.8}" font-weight="${p.chi2 > 18 ? "700" : "400"}" fill="${col}" fill-opacity="${dim ? 0.2 : 0.92}">${escXml(p.label)}</text>`;
+        let wy = Math.max(padT + 14, Math.min(padT + ph - 10, py));
+        let wx = Math.max(padL + 36, Math.min(padL + pw - 36, px));
+        for (let tries = 0; tries < 6; tries++) {
+          const hit = placed.some(q => Math.abs(q.x - wx) < 58 && Math.abs(q.y - wy) < 13);
+          if (!hit) break;
+          wy += (tries % 2 === 0 ? 13 : -13) * Math.ceil((tries + 1) / 2);
+          wy = Math.max(padT + 14, Math.min(padT + ph - 10, wy));
+        }
+        placed.push({ x: wx, y: wy });
+        g += `<text x="${wx.toFixed(1)}" y="${wy.toFixed(1)}" text-anchor="middle" font-size="${p.chi2 > 18 ? 11 : 9.8}" font-weight="${p.chi2 > 18 ? "700" : "400"}" fill="${col}" fill-opacity="${dim ? 0.2 : 0.92}">${escXml(p.label)}</text>`;
       }
     }
     return buildSvgShell(w, h, g, Object.assign({ minFontPx: 9.8 }, opts));
