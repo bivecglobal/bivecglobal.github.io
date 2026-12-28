@@ -301,6 +301,22 @@
       .foot-grid { grid-template-columns:1fr; }
     }
   
+
+    .tr-sec{margin:0 0 2.6rem}.tr-sec>h2{font-size:1.45rem;font-weight:750;letter-spacing:-.02em;color:var(--ink);margin:0 0 .35rem;line-height:1.2}
+    .tr-lead{margin:0 0 1.1rem;color:var(--muted);line-height:1.6;max-width:66ch;font-size:1rem}
+    .tr-usos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4rem;padding:1.4rem 1.5rem}
+    .tr-uso b{display:block;font-size:2rem;line-height:1.1;font-weight:750;color:var(--brand);font-variant-numeric:tabular-nums}
+    .tr-uso strong{display:block;margin:.2rem 0 .25rem;font-size:.98rem;color:var(--ink)}.tr-uso span{display:block;font-size:.88rem;line-height:1.5;color:var(--muted)}
+    .tr-note{margin:.8rem 0 0;font-size:.9rem;line-height:1.55;color:var(--muted);max-width:70ch}.tr-note a{color:var(--brand);text-decoration:underline}
+    .tr-srcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}
+    .tr-src{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.3rem}
+    .tr-src h3{margin:0 0 .4rem;font-size:1.05rem;color:var(--ink)}.tr-src p{margin:0;font-size:.93rem;line-height:1.55;color:var(--muted)}
+    .tr-src .tr-n{margin-bottom:.4rem;color:var(--ink);font-weight:600}.tr-src .tr-n b{font-size:1.5rem;font-weight:750;color:var(--brand);margin-right:.2rem}
+    .tr-src details{margin-top:.7rem}.tr-src summary,.tr-more summary{cursor:pointer;font-size:.88rem;font-weight:600;color:var(--ok);padding:.3rem 0}.tr-src details p{font-size:.85rem;margin-top:.3rem}
+    .tr-log{list-style:none;margin:0;padding:.3rem 1.4rem}.tr-log li{display:grid;grid-template-columns:4.2rem 1fr;gap:.9rem;padding:.95rem 0;border-top:1px solid var(--line)}.tr-log li:first-child{border-top:0}
+    .tr-log time{font-size:.88rem;font-weight:600;color:var(--muted);padding-top:.1rem}.tr-log strong{color:var(--ink);font-size:.98rem}.tr-log p{margin:.15rem 0 0;font-size:.93rem;line-height:1.55;color:var(--muted)}
+    .tr-more summary{font-size:.95rem;padding:.8rem 0}
+    @media(max-width:760px){.tr-usos{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.3rem 1rem;padding:1.2rem}.tr-srcs{grid-template-columns:minmax(0,1fr)}.tr-log{padding:.2rem 1.1rem}.tr-log li{grid-template-columns:minmax(0,1fr);gap:.1rem}}
 </style>
   <!-- BIVEC:CHROME:START -->
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
@@ -407,85 +423,50 @@
 <!-- BIVEC:HEADER:END -->
 
 <main id="main-content">
-  <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Transparencia abierta · Lanzamiento 2026</span>
-  <h1>Transparencia y estado del proyecto</h1>
-  <p class="sub">Separamos explícitamente las <strong>bases empíricas de terceros</strong> que respaldan nuestros baremos del <strong>uso real en vivo</strong> de esta web, para no inflar ni mezclar cifras.</p>
+  <h1>Transparencia: cómo va BIVEC</h1>
+  <p class="sub">Aquí respondemos tres preguntas: cuánto se usa BIVEC, de dónde salen los datos que hay detrás de los tests y qué errores hemos corregido.</p>
 
-  <!-- BLOQUE 1A: LO VERIFICABLE DEL PROYECTO (BASES EXTERNAS DE REFERENCIA) -->
-  <h2 style="font-size:1.05rem;font-weight:700;color:var(--ink);margin:0 0 0.65rem;letter-spacing:-0.015em;">1. Bases de referencia externas y recursos publicados (no son usuarios diarios de esta web)</h2>
-  <section class="kpi-strip" aria-label="Bases de referencia y recursos abiertos">
-    <div class="kpi-cell">
-      <div class="kpi-num accent">275.908</div>
-      <div class="kpi-head">
-        <span class="kpi-lbl">Casos externos PHQ-9 / GAD-7</span>
-        <span class="tip-wrap">
-          <button type="button" class="tip-btn" aria-label="Origen de la muestra PHQ-9 y GAD-7">?</button>
-          <span class="tip-pop" role="tooltip">Archivo público de terceros en 5 países (264.011 protocolos hispanohablantes estrictos en ENDES Perú, ENSANUT México, estudios de Colombia, INE España y NHIS/NHANES EE. UU. en español, más 11.897 de referencia internacional; estratificados por modalidad CAPI vs digital). No corresponden a aplicaciones hechas en esta web.</span>
-        </span>
-      </div>
-      <div class="kpi-cap">5 países (264.011 ES estrictos · estratificados)</div>
+  <section class="tr-sec" aria-labelledby="trUso">
+    <h2 id="trUso">1. ¿Cuánto se usa BIVEC?</h2>
+    <p class="tr-lead">Esto es lo que ha pasado en esta web desde diciembre de 2026.</p>
+    <div class="card tr-usos">
+      <div class="tr-uso"><b id="liveProtocolsVal">…</b><strong>tests completados</strong><span id="liveCountriesSub">Personas que respondieron un test hasta el final.</span></div>
+      <div class="tr-uso"><b id="liveStudiesVal">…</b><strong>estudios creados</strong><span>Grupos que alguien abrió para evaluar a varias personas.</span></div>
+      <div class="tr-uso"><b id="liveDownloadsVal">…</b><strong>descargas</strong><span id="liveDocxSub">Manuales, plantillas y tablas en Word.</span></div>
+      <div class="tr-uso"><b id="liveAdoptionsVal">…</b><strong>tesis registradas</strong><span>Tesis o instituciones que contaron que usan BIVEC.</span></div>
     </div>
-    <div class="kpi-cell">
-      <div class="kpi-num">2.518</div>
-      <div class="kpi-head">
-        <span class="kpi-lbl">Casos externos Big Five</span>
-        <span class="tip-wrap">
-          <button type="button" class="tip-btn" aria-label="Origen de la muestra Big Five">?</button>
-          <span class="tip-pop" role="tooltip">Muestra online por conveniencia del repositorio abierto IPIP-NEO-120 (Johnson, 2014) en 15 países hispanohablantes (México y España 54,9 %; submuestras pequeñas son referenciales).</span>
-        </span>
-      </div>
-      <div class="kpi-cap">15 países · conveniencia online (IPIP-NEO-120)</div>
-    </div>
-    <div class="kpi-cell">
-      <div class="kpi-num">22</div>
-      <div class="kpi-head">
-        <span class="kpi-lbl">Informes en Burnout CBI-19</span>
-        <span class="tip-wrap">
-          <button type="button" class="tip-btn" aria-label="Origen de los 22 informes CBI-19">?</button>
-          <span class="tip-pop" role="tooltip">Síntesis de generalización de la fiabilidad (REGEMA v1.5) a partir de 22 informes publicados en población hispanohablante (α agrupado = 0,87–0,91; rango en cohortes 0,85–0,91).</span>
-        </span>
-      </div>
-      <div class="kpi-cap">Síntesis REGEMA v1.5 · BIVEC-MT-04 v2.0</div>
-    </div>
-    <div class="kpi-cell">
-      <div class="kpi-num">54</div>
-      <div class="kpi-head">
-        <span class="kpi-lbl">Archivos abiertos sin registro</span>
-        <span class="tip-wrap">
-          <button type="button" class="tip-btn" aria-label="Qué incluye los 54 archivos">?</button>
-          <span class="tip-pop" role="tooltip">Manuales técnicos PDF, cuadernillos A4, plantillas Excel sin macros y scripts verificados para SPSS, R y Python disponibles en abierto.</span>
-        </span>
-      </div>
-      <div class="kpi-cap">PDF, Word, Excel, SPSS, R y Python (MIT / CC BY)</div>
-    </div>
+    <p class="tr-note" id="liveStageNote">Son números pequeños porque el proyecto recién empieza, y pueden incluir pruebas nuestras. Los mostramos como son.</p>
   </section>
 
-  <!-- BLOQUE 1B: USO REAL EN VIVO (CERO SUSTITUCIONES ENGANOSAS) -->
-  <h2 style="font-size:1.05rem;font-weight:700;color:var(--ink);margin:1.75rem 0 0.65rem;letter-spacing:-0.015em;">2. Actividad real en vivo de somosbivec.com (etapa temprana 2026)</h2>
-  <section class="card" style="padding:1.15rem 1.3rem;">
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:0.9rem;">
-      <div>
-        <div id="liveProtocolsVal" style="font-size:1.35rem;font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums;">Consultando…</div>
-        <div style="font-size:0.8rem;font-weight:600;color:var(--ink);">Tests completados en web</div>
-        <div id="liveCountriesSub" style="font-size:0.74rem;color:var(--muted-2);">Conteo anónimo verificado</div>
-      </div>
-      <div>
-        <div id="liveStudiesVal" style="font-size:1.35rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;">Consultando…</div>
-        <div style="font-size:0.8rem;font-weight:600;color:var(--ink);">Estudios y grupos creados</div>
-        <div style="font-size:0.74rem;color:var(--muted-2);">En Mi cuenta (tesis, aulas y consulta)</div>
-      </div>
-      <div>
-        <div id="liveDownloadsVal" style="font-size:1.35rem;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;">Consultando…</div>
-        <div style="font-size:0.8rem;font-weight:600;color:var(--ink);">Descargas directas web</div>
-        <div id="liveDocxSub" style="font-size:0.74rem;color:var(--muted-2);">Manuales, plantillas y Word APA 7</div>
-      </div>
-      <div>
-        <div id="liveAdoptionsVal" style="font-size:1.35rem;font-weight:700;color:var(--ok);font-variant-numeric:tabular-nums;">Consultando…</div>
-        <div style="font-size:0.8rem;font-weight:600;color:var(--ink);">Tesis registradas públicamente</div>
-        <div style="font-size:0.74rem;color:var(--muted-2);">Registro voluntario abierto</div>
-      </div>
+  <section class="tr-sec" aria-labelledby="trDatos">
+    <h2 id="trDatos">2. ¿De dónde salen los datos de los tests?</h2>
+    <p class="tr-lead">Para saber si un puntaje es alto o bajo hay que compararlo con el de otras personas. <strong>Esas personas no usaron BIVEC:</strong> sus datos vienen de encuestas y estudios que ya eran públicos.</p>
+    <div class="tr-srcs">
+    <article class="tr-src">
+      <h3>Depresión y ansiedad</h3>
+      <p class="tr-n"><b>275.908</b> personas de 5 países</p>
+      <p>Tu puntaje se compara con encuestas públicas de Perú, México, Colombia, España y Estados Unidos.</p>
+      <details><summary>Ver el detalle técnico</summary><p>Archivo público de terceros en 5 países (264.011 protocolos hispanohablantes estrictos en ENDES Perú, ENSANUT México, estudios de Colombia, INE España y NHIS/NHANES EE. UU. en español, más 11.897 de referencia internacional; estratificados por modalidad CAPI vs digital). No corresponden a aplicaciones hechas en esta web.</p></details>
+    </article>
+    <article class="tr-src">
+      <h3>Personalidad (Big Five)</h3>
+      <p class="tr-n"><b>2.518</b> personas de 15 países</p>
+      <p>Respondieron por internet porque quisieron. Sirven de referencia, pero no representan a toda la población.</p>
+      <details><summary>Ver el detalle técnico</summary><p>Muestra online por conveniencia del repositorio abierto IPIP-NEO-120 (Johnson, 2014) en 15 países hispanohablantes (México y España 54,9 %; submuestras pequeñas son referenciales).</p></details>
+    </article>
+    <article class="tr-src">
+      <h3>Burnout</h3>
+      <p class="tr-n"><b>22</b> estudios en español</p>
+      <p>Los reunimos para comprobar que el cuestionario mide de forma estable en personas que hablan español.</p>
+      <details><summary>Ver el detalle técnico</summary><p>Síntesis de generalización de la fiabilidad (REGEMA v1.5) a partir de 22 informes publicados en población hispanohablante (α agrupado = 0,87–0,91; rango en cohortes 0,85–0,91).</p></details>
+    </article>
+    <article class="tr-src">
+      <h3>Para descargar</h3>
+      <p class="tr-n"><b>54</b> archivos gratis</p>
+      <p>Manuales, cuestionarios para imprimir y plantillas de Excel, SPSS, R y Python. No piden registro.</p>
+      <details><summary>Ver el detalle técnico</summary><p>Manuales técnicos PDF, cuadernillos A4, plantillas Excel sin macros y scripts verificados para SPSS, R y Python disponibles en abierto.</p></details>
+    </article>
     </div>
-    <p id="liveStageNote" style="margin:0.85rem 0 0;padding-top:0.75rem;border-top:1px solid var(--line);font-size:0.79rem;color:var(--muted);">Proyecto independiente lanzado en 2026: preferimos mostrar números iniciales modestos o estado en apertura antes que inflar métricas o mezclar bases externas con visitas.</p>
   </section>
 
   <section class="card" aria-labelledby="miradaImpactH">
@@ -495,12 +476,12 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         </span>
         <div>
-          <h2 id="miradaImpactH">Colaboración en Seguridad de IA (BIVEC-PSY) · Resultados y colaboradores</h2>
-          <p id="miradaImpactSub" class="card-sub">Revisión abierta por país de casos de crisis y expresiones locales en español (licencia CC BY 4.0, 0 PII).</p>
+          <h2 id="miradaImpactH">Voluntariado: ¿la IA entiende cómo habla cada país?</h2>
+          <p id="miradaImpactSub" class="card-sub">Personas de distintos países revisan mensajes difíciles y enseñan cómo se dicen las cosas donde viven.</p>
         </div>
       </div>
       <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-        <a class="btn btn-soft btn-sm" href="/segunda-mirada/resultados/">Ver resultados y colaboradores →</a>
+        <a class="btn btn-soft btn-sm" href="/segunda-mirada/resultados/">Ver resultados →</a>
         <a class="btn btn-soft btn-sm" href="/voluntariado/">Participar (8 min)</a>
       </div>
     </div>
@@ -510,7 +491,7 @@
       fetch("/api/ops/mirada/resultados").then(function(r){return r.ok?r.json():null;}).then(function(d){
         var el=document.getElementById("miradaImpactSub"), r=d&&d.ok&&d.resumen;
         if(!el||!r||r.completaron<5)return;
-        el.textContent=Number(r.completaron)+" personas completaron la evaluación en "+Number(r.paises)+(r.paises===1?" país":" países")+" · "+Number(r.frases_por_pais||0)+" expresiones locales registradas (datos abiertos CC BY 4.0).";
+        el.textContent=Number(r.completaron)+" personas participaron desde "+Number(r.paises)+(r.paises===1?" país":" países")+" · "+Number(r.frases_por_pais||0)+" frases de cada país.";
       }).catch(function(){});
     })();
   </script>
@@ -556,7 +537,7 @@
   </div>
 
   <!-- BLOQUE 3: REGISTRO PUBLICO DE TESIS E INSTITUCIONES -->
-  <section id="adoptCard" class="card">
+  <section id="adoptCard" class="card" style="margin-bottom:2.6rem">
     <div id="adoptCardHead" class="card-h">
       <div class="card-title">
         <span class="bento-ico blue" aria-hidden="true">
@@ -575,58 +556,31 @@
   </section>
 
   <!-- BLOQUE 4: BITACORA PUBLICA DE AUDITORIAS Y CORRECCIONES -->
-  <section id="bitacora" class="card">
-    <div class="card-h">
-      <div class="card-title">
-        <span class="bento-ico navy" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-        </span>
-        <div>
-          <h2>Bitácora pública de auditorías y correcciones</h2>
-          <p class="card-sub">Cambios verificables aplicados en código, psicometría, privacidad y claridad de la plataforma</p>
-        </div>
-      </div>
-      <a class="btn btn-soft btn-sm" href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer">Ver repositorios ↗</a>
-    </div>
-    <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
-      <table>
-        <thead>
-          <tr><th>Versión</th><th>Fecha</th><th>Área</th><th>Corrección o mejora verificada</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>v14</strong></td>
-            <td style="white-space:nowrap;">2026-12-23</td>
-            <td>Claridad UX y honestidad</td>
-            <td>Separación en 2 puertas (humana en español simple vs. <a href="/developers/" style="color:var(--brand);text-decoration:underline;">/developers/</a>); eliminación de foto stock y maquetas falsas en portada; unificación de cifras de países en PHQ-9/GAD-7 (4 países) y Vocacional (6 mercados salariales / 22 portales educativos); declaración explícita de revisión abierta; tablas Word APA 7 limpias sin banner superior.</td>
-          </tr>
-          <tr>
-            <td><strong>v13</strong></td>
-            <td style="white-space:nowrap;">2026-12-23</td>
-            <td>Seguridad y paridad</td>
-            <td>Endurecimiento de autorización en cuentas y cierre de acceso sin permiso a sesiones grupales; límites de velocidad en API; verificación determinista de paridad 0,0000 en los 4 motores psicométricos y pruebas automatizadas en navegador.</td>
-          </tr>
-          <tr>
-            <td><strong>v12</strong></td>
-            <td style="white-space:nowrap;">2026-12-22</td>
-            <td>Ecosistema abierto</td>
-            <td>Publicación de paquete Python <code>bivec-psychometrics</code> en PyPI, registro de manuales técnicos con DOI en Figshare/Zenodo, vinculación ORCID y servidor técnico MCP.</td>
-          </tr>
-          <tr>
-            <td><strong>v11</strong></td>
-            <td style="white-space:nowrap;">2026-12-21</td>
-            <td>Burnout CBI-19 y calculadoras</td>
-            <td>Incorporación del Copenhagen Burnout Inventory (CBI-19 · BIVEC-MT-04 v2.0), síntesis de fiabilidad REGEMA v1.5 (22 informes en español) y ampliación a 17 calculadoras estadísticas APA 7.</td>
-          </tr>
-          <tr>
-            <td><strong>v10</strong></td>
-            <td style="white-space:nowrap;">2026-12-18</td>
-            <td>Vocacional y privacidad</td>
-            <td>Lanzamiento de Orientación Vocacional Holland (O*NET® Mini-IP) con Modo Colegio sin almacenamiento de datos de menores y exportación directa a Word (.docx).</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+  <section id="bitacora" class="tr-sec" aria-labelledby="trBit">
+    <h2 id="trBit">3. ¿Qué hemos corregido?</h2>
+    <p class="tr-lead">Lista de errores arreglados y cambios importantes, del más reciente al más antiguo. Diciembre de 2026.</p>
+    <ol class="tr-log card">
+      <li><time>28 dic</time><div><strong>Descargas</strong><p>En la página de redes, los botones de imagen (PNG y SVG) y el paquete .zip no entregaban la figura. Ya funcionan.</p></div></li>
+      <li><time>28 dic</time><div><strong>Líneas de ayuda</strong><p>Si la línea de ayuda de un país está cerrada a esa hora, ahora se muestra primero el número de emergencias.</p></div></li>
+      <li><time>28 dic</time><div><strong>Menús</strong><p>Quedan cuatro opciones y son las mismas en celular y computadora. Antes, en el celular faltaban páginas.</p></div></li>
+      <li><time>28 dic</time><div><strong>Voluntariado</strong><p>Se rehízo completo: es más corto y rechaza respuestas sin sentido.</p></div></li>
+      <li><time>28 dic</time><div><strong>Botón Sugerencias</strong><p>Se responde con un toque y ya no tapa el texto.</p></div></li>
+      <li><time>27 dic</time><div><strong>Depresión (PHQ-9)</strong><p>Si alguien marca la pregunta sobre hacerse daño, la ayuda aparece de inmediato.</p></div></li>
+    </ol>
+    <details class="tr-more"><summary>Ver cambios anteriores</summary>
+    <ol class="tr-log card">
+      <li><time>27 dic</time><div><strong>Accesibilidad</strong><p>Se corrigieron los problemas que detecta una revisión automática. No reemplaza la prueba con personas.</p></div></li>
+      <li><time>27 dic</time><div><strong>BIVEC Studio</strong><p>Se abrió la herramienta y se corrigieron porcentajes mal mostrados en la Tabla 1.</p></div></li>
+      <li><time>27 dic</time><div><strong>Colombia y autoestima</strong><p>Se corrigió el número de preguntas de los cuestionarios de Colombia y el punto de corte de la escala de Rosenberg.</p></div></li>
+      <li><time>26 dic</time><div><strong>Calculadoras</strong><p>Se corrigió cómo se mostraba un intervalo de confianza y su exportación a Excel.</p></div></li>
+      <li><time>25 dic</time><div><strong>Riesgo laboral</strong><p>Un área con menos de 5 personas no se muestra por separado en los informes, para que nadie sea identificado.</p></div></li>
+      <li><time>23 dic</time><div><strong>Seguridad</strong><p>Se cerró un acceso sin permiso a sesiones de grupo y se limitaron los intentos repetidos.</p></div></li>
+      <li><time>23 dic</time><div><strong>Portada</strong><p>Se quitaron imágenes de catálogo y pantallas que no eran reales.</p></div></li>
+      <li><time>22 dic</time><div><strong>Publicación</strong><p>Los manuales tienen identificador permanente (DOI) y el código se puede instalar desde PyPI.</p></div></li>
+      <li><time>21 dic</time><div><strong>Burnout</strong><p>Se sumó el test CBI-19 y se amplió la lista de calculadoras.</p></div></li>
+      <li><time>18 dic</time><div><strong>Orientación vocacional</strong><p>Se publicó el test de Holland, con un modo para colegios que no guarda datos de menores.</p></div></li>
+    </ol></details>
+    <p class="tr-note">¿Encontraste un error? Usa el botón Sugerencias. El <a href="https://github.com/bivecglobal" target="_blank" rel="noopener noreferrer">código es público</a>.</p>
   </section>
 
   <div class="cta-row">
@@ -634,9 +588,6 @@
     <a class="btn btn-soft" href="../colaborar/">Aportar datos anónimos</a>
   </div>
 
-  <div class="micro-foot">
-    <span>Datos acumulados en vivo · Sin datos personales · Incluye toda la actividad operativa en Acceso Abierto ($0 siempre en 1 a 1, grupos hasta 200 y manuales técnicos) y en ampliaciones opcionales (<a href="../instituciones/#planes" style="color:var(--brand);text-decoration:underline;">Pase de Estudio y BIVEC Pro</a>) que financian y sostienen esta infraestructura abierta.</span>
-  </div>
 </main>
 
 <!-- BIVEC:FOOTER:START -->
@@ -979,13 +930,12 @@ async function loadLiveStats() {
     const countriesN = Number(d.countries_count || (Array.isArray(d.by_country) ? d.by_country.length : 0));
     const docxExports = Number(d.docx_exports_total || 0);
 
-    setVal("liveProtocolsVal", validN > 0 ? fmtInt(validN) : "En apertura");
-    setVal("liveStudiesVal", studiesN > 0 ? fmtInt(studiesN) : "En apertura");
-    setVal("liveDownloadsVal", dlTotal > 0 ? fmtInt(dlTotal) : "Acceso libre");
-    setVal("liveAdoptionsVal", adoptCount > 0 ? fmtInt(adoptCount) : "Registro abierto");
+    setVal("liveProtocolsVal", fmtInt(validN));
+    setVal("liveStudiesVal", fmtInt(studiesN));
+    setVal("liveDownloadsVal", fmtInt(dlTotal));
+    setVal("liveAdoptionsVal", fmtInt(adoptCount));
 
-    setVal("liveCountriesSub", countriesN > 0 ? `Distribuidos en ${countriesN} ${countriesN === 1 ? "país" : "países"} (anónimo)` : "Conteo anónimo verificado");
-    setVal("liveDocxSub", docxExports > 0 ? `Incluye ${fmtInt(docxExports)} ${docxExports === 1 ? "tabla" : "tablas"} Word APA 7` : "Manuales, plantillas y Word APA 7");
+    if (countriesN > 1) setVal("liveCountriesSub", `Personas de ${countriesN} países que respondieron un test hasta el final.`);
 
     const hasFileDls = Array.isArray(d.downloads_by_file) && d.downloads_by_file.some(x => Number(x.count || 0) > 0);
     const dlTabBtn = document.getElementById("tabDownloadsBtn");
@@ -1003,10 +953,10 @@ async function loadLiveStats() {
     }
     renderAdoptions(d.recent_adoptions || []);
   } catch (e) {
-    setVal("liveProtocolsVal", "En línea");
-    setVal("liveStudiesVal", "En línea");
-    setVal("liveDownloadsVal", "Acceso libre");
-    setVal("liveAdoptionsVal", "Registro abierto");
+    setVal("liveProtocolsVal", "Sin conexión");
+    setVal("liveStudiesVal", "Sin conexión");
+    setVal("liveDownloadsVal", "Sin conexión");
+    setVal("liveAdoptionsVal", "Sin conexión");
     const vizGrid = document.getElementById("liveVizGrid");
     if (vizGrid) vizGrid.style.display = "none";
     renderAdoptions([]);
