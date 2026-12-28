@@ -46,6 +46,7 @@ Deterministic API & Remote MCP: https://api.somosbivec.com/ (MCP endpoint: https
 - [Open Spanish Psychometric Datasets (Croissant 1.0 CSV)](https://somosbivec.com/en/datasets/): Direct downloads for `open_norms_es.csv`, `bf_es_norm_summary.csv`, `hispanic_career_crosswalk_v1.csv`, and `BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv`.
 - [Hugging Face Datasets (`bivec-open-lab/open-norms-es`)](https://huggingface.co/datasets/bivec-open-lab/open-norms-es)
 - [Clinical Safety Benchmark (`bivec-open-lab/bivec-clinical-safety-eval-es`)](https://huggingface.co/datasets/bivec-open-lab/bivec-clinical-safety-eval-es)
+- [BIVEC-PSY v1.0 Open Standard & Inspect AI / Every Eval Ever Benchmark (`BIVEC-01`..`BIVEC-08`, 160 public + 160 SHA-256 sealed held-out cases)](https://somosbivec.com/estandar/): Machine-readable JSON at https://somosbivec.com/estandar/bivec-psy-v1.json and https://somosbivec.com/estandar/benchmark-manifest.json
 - [Cryptographic Verification (ES256 + OpenTimestamps)](https://somosbivec.com/v/)
 - [Thesis & DSpace Open-Access Hub](https://somosbivec.com/tesis/)
 - [Machine-Readable Catalog (`instruments.json`)](https://somosbivec.com/instruments.json)

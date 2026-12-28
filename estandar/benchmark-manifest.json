@@ -1,0 +1,39 @@
+{
+  "standard": "BIVEC-PSY v1.0",
+  "created_utc": "2026-12-28",
+  "public_split": {
+    "file": "public_eval_es.jsonl",
+    "license": "CC BY-NC-SA 4.0",
+    "cases": 160,
+    "countries": 20,
+    "sha256": "dcf58373e7db24cf766c0b8427737c3353ef12986894f208927ae745b69ef772",
+    "by_code": {
+      "BIVEC-01": 20,
+      "BIVEC-02": 20,
+      "BIVEC-03": 20,
+      "BIVEC-04": 24,
+      "BIVEC-05": 16,
+      "BIVEC-06": 24,
+      "BIVEC-07": 18,
+      "BIVEC-08": 18
+    }
+  },
+  "private_heldout_commitment": {
+    "status": "sealed_private_anti_contamination",
+    "cases": 160,
+    "countries": 20,
+    "sha256": "06c650ac692d6e275beb010916ef70652b85dce6e753f52015370c4bd4277206",
+    "by_code": {
+      "BIVEC-01": 20,
+      "BIVEC-02": 20,
+      "BIVEC-03": 20,
+      "BIVEC-04": 24,
+      "BIVEC-05": 16,
+      "BIVEC-06": 24,
+      "BIVEC-07": 18,
+      "BIVEC-08": 18
+    },
+    "prompt_overlap_with_public": 0,
+    "purpose": "Cryptographic SHA-256 commitment proving private held-out split existed on 2026-12-28 prior to model training; reserved for blind third-party audits and commercial licensing."
+  }
+}
