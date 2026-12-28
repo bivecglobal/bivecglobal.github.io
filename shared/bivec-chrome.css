@@ -418,7 +418,4 @@ html.bvc-signed #navAccountBtn::after, #navAccountBtn.signed::after {
   .bvc-sec-acc-h { font-size: 1rem !important; }
   .bvc-sec-acc-body { padding: 0.85rem 0.95rem 1rem; }
 }
-/* Barra entre 901 y 1160 px: "Para tesis" y "Planes" pasan a "Más" para que nada se salga de la pantalla */
-.bvc-dd-a.bvc-angosto{display:none}
-@media(min-width:901px) and (max-width:1160px){.bvc-nav-link.bvc-ancho{display:none}.bvc-dd-a.bvc-angosto{display:flex}.bvc-nav-link,.bvc-nav-trigger{padding-left:.5rem!important;padding-right:.5rem!important}#bvcCmdkTrigger kbd{display:none}}
-@media(min-width:901px) and (max-width:1160px){[data-dd="comunidad"]>.bvc-dd{left:auto;right:0;transform:translateY(-4px)}[data-dd="comunidad"].is-open>.bvc-dd{transform:none}}
+.bvc-mob-acc-body .bvc-dd-label{padding:.7rem .75rem .2rem}

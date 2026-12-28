@@ -93,8 +93,7 @@ test("Spanish Studio pages use unified 'Calculadoras' menu label", () => {
   ];
   for (const p of esStudioPages) {
     const html = read(p);
-    assert(!html.includes('Herramientas <svg class="bvc-chev"'), `${p} still has mismatched Herramientas menu trigger`);
-    assert(html.includes('Calculadoras <svg class="bvc-chev"'), `${p} must have unified Calculadoras menu trigger`);
+    assert(html.includes('Herramientas <svg class="bvc-chev"') && html.includes('Riesgo laboral por país'), `${p} must use the shared menu from tools/menus.py`);
   }
 });
 

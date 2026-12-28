@@ -4,62 +4,66 @@ Uso: python3 tools/menus.py   (después subir ?v= de bivec-chrome.js si cambió 
 import glob, re, pathlib, json
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 CHEV = '<svg class="bvc-chev" width="{0}" height="{0}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>'
-# (ruta, título, detalle). Sin detalle = solo en celular.
+# (ruta, título, detalle). Sin detalle = solo en celular. Un texto suelto es el subtítulo que abre una columna.
 MENU = [
- ("tests", "Tests", "bvcDdTests", "Tests validados", [
-  ("/evaluacion/", "Ver los 7 instrumentos gratis", "Comparativa, modalidades y manuales"),
-  ("/big-five/", "Big Five (Personalidad)", "120 preguntas · 30 facetas · IPIP-NEO-120"),
-  ("/phq-gad/", "Depresión y Ansiedad (PHQ-9 / GAD-7)", "Tamizaje clínico · 16 preguntas · baremos"),
-  ("/orientacion-vocacional/", "Orientación Vocacional (Holland)", "30 actividades · carreras y salarios"),
-  ("/burnout-laboral/", "Burnout Laboral (CBI-19)", "Desgaste personal, laboral y con clientes"),
-  ("/escala-rosenberg/", "Autoestima de Rosenberg (RSES-10)", "10 ítems · baremos España y SPSS")]),
- ("herramientas", "Calculadoras", "bvcDdTools", "Calculadoras estadísticas APA 7", [
-  ("/herramientas/", "Ver las 27 calculadoras gratis", "t Student, ANOVA, KMO, G*Power, regresión y tablas APA 7"),
-  ("/herramientas/limpiar-encuestas-excel/", "Limpiar encuestas Excel (1–5)", "Pasa Google Forms Likert a números y detecta azar"),
-  ("/herramientas/alfa-cronbach-omega/", "Alfa de Cronbach y Omega (ω)", "Fiabilidad Likert + tabla Word APA 7"),
-  ("/herramientas/v-de-aiken/", "V de Aiken (juicio de expertos)", "Validez de contenido con IC 95 %"),
-  ("/herramientas/correlacion-spearman-apa7/", "Correlación Spearman y Pearson", "Tabla APA 7 lista para tesis"),
-  ("/herramientas/prueba-normalidad-shapiro-wilk/", "Normalidad (Shapiro-Wilk y K-S)", "Decide prueba paramétrica o no paramétrica"),
-  ("/herramientas/consentimiento-informado-tesis/", "Consentimiento informado (22 países)", "Plantilla editable en Word (.docx)"),
-  ("/herramientas/formato-juicio-expertos-word/", "Formato Juicio de Expertos (.docx)", "Carta, matriz de validación y constancia Word")]),
- ("/studio/", "BIVEC Studio"),
- ("riesgo", "Riesgo laboral", "bvcDdRisk", "Riesgo psicosocial laboral por país", [
-  ("/riesgo-psicosocial-ecuador/", "Ecuador (MDT-58)", "Cuestionario, informe Word y Plan Anual SUT"),
-  ("/nom-035/", "México (NOM-035)", "Guías I, II y III · informe Word Numeral 7.7"),
-  ("/riesgo-psicosocial-colombia/", "Colombia (Res. 2764)", "Puntajes 0–100 y borrador del PVE"),
-  ("/riesgo-psicosocial-peru/", "Perú (SUNAFIL)", "Matriz IPERC y plan del Comité SST"),
-  ("/riesgo-psicosocial-chile/", "Chile (CEAL-SM)", "Acta del Comité y Carta Gantt"),
-  ("/riesgo-psicosocial-espana/", "España (F-PSICO 4.1)", "Informe PRL y plan de acción")]),
- ("/tesis/", "Para tesis"),
+ ("tests", "Tests", "bvcDdTests", "Tests por tema", [
+  "Psicológicos",
+  ("/evaluacion/", "Ver los 7 tests gratis", "Compara y elige"),
+  ("/big-five/", "Personalidad (Big Five)", "120 preguntas · 15 a 20 min"),
+  ("/phq-gad/", "Depresión y ansiedad (PHQ-9 / GAD-7)", "16 preguntas · 3 min"),
+  ("/orientacion-vocacional/", "Orientación vocacional (Holland)", "30 actividades · 4 min"),
+  ("/burnout-laboral/", "Burnout (CBI-19)", "19 preguntas · 3 min"),
+  ("/escala-rosenberg/", "Autoestima (Rosenberg)", "10 preguntas"),
+  "Riesgo laboral por país",
+  ("/riesgo-psicosocial-ecuador/", "Ecuador", "MDT-58"),
+  ("/nom-035/", "México", "NOM-035"),
+  ("/riesgo-psicosocial-colombia/", "Colombia", "Resolución 2764"),
+  ("/riesgo-psicosocial-peru/", "Perú", "SUNAFIL"),
+  ("/riesgo-psicosocial-chile/", "Chile", "CEAL-SM"),
+  ("/riesgo-psicosocial-espana/", "España", "F-PSICO 4.1")]),
+ ("herramientas", "Herramientas", "bvcDdTools", "Herramientas para tus datos y tu tesis", [
+  "Para empezar",
+  ("/studio/", "BIVEC Studio", "Abre tu archivo: gráficas y análisis"),
+  ("/herramientas/", "27 calculadoras gratis", "Un cálculo a la vez, con tabla para Word"),
+  ("/tesis/", "Guía para tesis", "Qué test usar, citas y ficha para tu tutor"),
+  ("/herramientas/limpiar-encuestas-excel/", "Limpiar encuestas", "De Google Forms a números"),
+  "Calculadoras más usadas",
+  ("/herramientas/alfa-cronbach-omega/", "Alfa de Cronbach y Omega", "Fiabilidad"),
+  ("/herramientas/v-de-aiken/", "V de Aiken", "Juicio de expertos"),
+  ("/herramientas/correlacion-spearman-apa7/", "Spearman y Pearson", "Correlación"),
+  ("/herramientas/prueba-normalidad-shapiro-wilk/", "Shapiro-Wilk", "Normalidad"),
+  ("/herramientas/consentimiento-informado-tesis/", "Consentimiento informado", "Plantilla Word, 22 países"),
+  ("/herramientas/formato-juicio-expertos-word/", "Formato de juicio de expertos", "Plantilla Word")]),
  ("/instituciones/#planes", "Planes"),
- ("/voluntariado/", "Voluntariado"),
- ("comunidad", "Más", "bvcDdComm", "Recursos y transparencia", [
+ ("comunidad", "Más", "bvcDdComm", "Proyecto y participación", [
+  ("/voluntariado/", "Voluntariado en línea", "8 minutos, con constancia"),
   ("/colaborar/", "Colaborar con baremos y tesis", "Valida tu base en el navegador"),
-  ("/v/", "Verificar constancia (QR)", "Comprueba códigos y sellos de estudio"),
-  ("/nosotros/", "Acerca del proyecto y ética", "Autoría, fuentes primarias y revisión abierta"),
-  ("/privacidad/", "Privacidad y anonimato", "Sin nombres ni correos en los tests"),
+  ("/v/", "Verificar constancia (QR)", "Comprueba un código"),
+  ("/nosotros/", "Acerca del proyecto", "Autoría, fuentes y ética"),
+  ("/privacidad/", "Privacidad", "Sin nombres ni correos en los tests"),
   ("/accesibilidad/", "Accesibilidad", None),
-  ("/developers/", "Desarrolladores, API e IA", "Código abierto y conexión con otros sistemas")]),
+  ("/developers/", "Desarrolladores, API e IA", "Código abierto")]),
 ]
-# En pantallas de 901 a 1160 px no caben en la barra: pasan a "Más".
-ANGOSTO = {"/tesis/": ("Para tesis", "Guía, matriz y ficha para tu tutor"), "/instituciones/#planes": ("Planes", "Qué es gratis y qué incluye cada plan")}
 def nav():
     o = ['<nav class="bvc-nav" aria-label="Navegación principal">']
     for m in MENU:
-        if len(m) == 2: o.append(f'      <a class="bvc-nav-link{" bvc-ancho" if m[0] in ANGOSTO else ""}" href="{m[0]}">{m[1]}</a>'); continue
+        if len(m) == 2: o.append(f'      <a class="bvc-nav-link" href="{m[0]}">{m[1]}</a>'); continue
         k, t, i, lab, items = m
+        cols = isinstance(items[0], str)
         o += [f'      <div class="bvc-nav-item" data-dd="{k}">',
               f'        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="{i}">{t} {CHEV.format(13)}</button>',
-              f'        <div id="{i}" class="bvc-dd bvc-dd-narrow" role="region" aria-label="{lab}">']
-        o += [f'          <a class="bvc-dd-a" href="{a}"><strong>{b}</strong><span>{c}</span></a>' for a, b, c in items if c]
-        if k == "comunidad": o += [f'          <a class="bvc-dd-a bvc-angosto" href="{a}"><strong>{b}</strong><span>{c}</span></a>' for a, (b, c) in ANGOSTO.items()]
-        o += ['        </div>', '      </div>']
+              f'        <div id="{i}" class="bvc-dd bvc-dd-{"wide" if cols else "narrow"}" role="region" aria-label="{lab}">']
+        for n, x in enumerate(items):
+            if isinstance(x, str): o += (['          </div>'] if n else []) + ['          <div class="bvc-dd-col">', f'          <div class="bvc-dd-label">{x}</div>']
+            elif x[2]: o.append(f'          <a class="bvc-dd-a" href="{x[0]}"><strong>{x[1]}</strong><span>{x[2]}</span></a>')
+        o += (['          </div>'] if cols else []) + ['        </div>', '      </div>']
     return "\n".join(o + ['    </nav>'])
 def mob():
     o = ""
     for m in MENU:
         if len(m) == 2: o += f'<a class="bvc-mob-a" href="{m[0]}">{m[1]}</a>'; continue
-        o += f'<details class="bvc-mob-acc"><summary>{m[1]} {CHEV.format(16)}</summary><div class="bvc-mob-acc-body">' + "".join(f'<a class="bvc-mob-a" href="{a}">{b}</a>' for a, b, _ in m[4]) + '</div></details>'
+        o += f'<details class="bvc-mob-acc"><summary>{m[1]} {CHEV.format(16)}</summary><div class="bvc-mob-acc-body">'
+        o += "".join(f'<div class="bvc-dd-label">{x}</div>' if isinstance(x, str) else f'<a class="bvc-mob-a" href="{x[0]}">{x[1]}</a>' for x in m[4]) + '</div></details>'
     return o
 if __name__ == "__main__":
     n = 0

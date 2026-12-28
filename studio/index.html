@@ -169,9 +169,9 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}body{margin:0;background:#FFFFFF;color:#0F172A;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v324" />
-  <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v301" />
-  <script src="/shared/bivec-chrome.js?v=20261227v324" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v325" />
+  <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v302" />
+  <script src="/shared/bivec-chrome.js?v=20261227v325" defer></script>
   <!-- BIVEC:CHROME:END -->
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
@@ -189,53 +189,58 @@
     <nav class="bvc-nav" aria-label="Navegación principal">
       <div class="bvc-nav-item" data-dd="tests">
         <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTests">Tests <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-        <div id="bvcDdTests" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Tests validados">
-          <a class="bvc-dd-a" href="/evaluacion/"><strong>Ver los 7 instrumentos gratis</strong><span>Comparativa, modalidades y manuales</span></a>
-          <a class="bvc-dd-a" href="/big-five/"><strong>Big Five (Personalidad)</strong><span>120 preguntas · 30 facetas · IPIP-NEO-120</span></a>
-          <a class="bvc-dd-a" href="/phq-gad/"><strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong><span>Tamizaje clínico · 16 preguntas · baremos</span></a>
-          <a class="bvc-dd-a" href="/orientacion-vocacional/"><strong>Orientación Vocacional (Holland)</strong><span>30 actividades · carreras y salarios</span></a>
-          <a class="bvc-dd-a" href="/burnout-laboral/"><strong>Burnout Laboral (CBI-19)</strong><span>Desgaste personal, laboral y con clientes</span></a>
-          <a class="bvc-dd-a" href="/escala-rosenberg/"><strong>Autoestima de Rosenberg (RSES-10)</strong><span>10 ítems · baremos España y SPSS</span></a>
+        <div id="bvcDdTests" class="bvc-dd bvc-dd-wide" role="region" aria-label="Tests por tema">
+          <div class="bvc-dd-col">
+          <div class="bvc-dd-label">Psicológicos</div>
+          <a class="bvc-dd-a" href="/evaluacion/"><strong>Ver los 7 tests gratis</strong><span>Compara y elige</span></a>
+          <a class="bvc-dd-a" href="/big-five/"><strong>Personalidad (Big Five)</strong><span>120 preguntas · 15 a 20 min</span></a>
+          <a class="bvc-dd-a" href="/phq-gad/"><strong>Depresión y ansiedad (PHQ-9 / GAD-7)</strong><span>16 preguntas · 3 min</span></a>
+          <a class="bvc-dd-a" href="/orientacion-vocacional/"><strong>Orientación vocacional (Holland)</strong><span>30 actividades · 4 min</span></a>
+          <a class="bvc-dd-a" href="/burnout-laboral/"><strong>Burnout (CBI-19)</strong><span>19 preguntas · 3 min</span></a>
+          <a class="bvc-dd-a" href="/escala-rosenberg/"><strong>Autoestima (Rosenberg)</strong><span>10 preguntas</span></a>
+          </div>
+          <div class="bvc-dd-col">
+          <div class="bvc-dd-label">Riesgo laboral por país</div>
+          <a class="bvc-dd-a" href="/riesgo-psicosocial-ecuador/"><strong>Ecuador</strong><span>MDT-58</span></a>
+          <a class="bvc-dd-a" href="/nom-035/"><strong>México</strong><span>NOM-035</span></a>
+          <a class="bvc-dd-a" href="/riesgo-psicosocial-colombia/"><strong>Colombia</strong><span>Resolución 2764</span></a>
+          <a class="bvc-dd-a" href="/riesgo-psicosocial-peru/"><strong>Perú</strong><span>SUNAFIL</span></a>
+          <a class="bvc-dd-a" href="/riesgo-psicosocial-chile/"><strong>Chile</strong><span>CEAL-SM</span></a>
+          <a class="bvc-dd-a" href="/riesgo-psicosocial-espana/"><strong>España</strong><span>F-PSICO 4.1</span></a>
+          </div>
         </div>
       </div>
       <div class="bvc-nav-item" data-dd="herramientas">
-        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTools">Calculadoras <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-        <div id="bvcDdTools" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Calculadoras estadísticas APA 7">
-          <a class="bvc-dd-a" href="/herramientas/"><strong>Ver las 27 calculadoras gratis</strong><span>t Student, ANOVA, KMO, G*Power, regresión y tablas APA 7</span></a>
-          <a class="bvc-dd-a" href="/herramientas/limpiar-encuestas-excel/"><strong>Limpiar encuestas Excel (1–5)</strong><span>Pasa Google Forms Likert a números y detecta azar</span></a>
-          <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega (ω)</strong><span>Fiabilidad Likert + tabla Word APA 7</span></a>
-          <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken (juicio de expertos)</strong><span>Validez de contenido con IC 95 %</span></a>
-          <a class="bvc-dd-a" href="/herramientas/correlacion-spearman-apa7/"><strong>Correlación Spearman y Pearson</strong><span>Tabla APA 7 lista para tesis</span></a>
-          <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk y K-S)</strong><span>Decide prueba paramétrica o no paramétrica</span></a>
-          <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado (22 países)</strong><span>Plantilla editable en Word (.docx)</span></a>
-          <a class="bvc-dd-a" href="/herramientas/formato-juicio-expertos-word/"><strong>Formato Juicio de Expertos (.docx)</strong><span>Carta, matriz de validación y constancia Word</span></a>
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTools">Herramientas <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdTools" class="bvc-dd bvc-dd-wide" role="region" aria-label="Herramientas para tus datos y tu tesis">
+          <div class="bvc-dd-col">
+          <div class="bvc-dd-label">Para empezar</div>
+          <a class="bvc-dd-a" href="/studio/"><strong>BIVEC Studio</strong><span>Abre tu archivo: gráficas y análisis</span></a>
+          <a class="bvc-dd-a" href="/herramientas/"><strong>27 calculadoras gratis</strong><span>Un cálculo a la vez, con tabla para Word</span></a>
+          <a class="bvc-dd-a" href="/tesis/"><strong>Guía para tesis</strong><span>Qué test usar, citas y ficha para tu tutor</span></a>
+          <a class="bvc-dd-a" href="/herramientas/limpiar-encuestas-excel/"><strong>Limpiar encuestas</strong><span>De Google Forms a números</span></a>
+          </div>
+          <div class="bvc-dd-col">
+          <div class="bvc-dd-label">Calculadoras más usadas</div>
+          <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega</strong><span>Fiabilidad</span></a>
+          <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken</strong><span>Juicio de expertos</span></a>
+          <a class="bvc-dd-a" href="/herramientas/correlacion-spearman-apa7/"><strong>Spearman y Pearson</strong><span>Correlación</span></a>
+          <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Shapiro-Wilk</strong><span>Normalidad</span></a>
+          <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado</strong><span>Plantilla Word, 22 países</span></a>
+          <a class="bvc-dd-a" href="/herramientas/formato-juicio-expertos-word/"><strong>Formato de juicio de expertos</strong><span>Plantilla Word</span></a>
+          </div>
         </div>
       </div>
-      <a class="bvc-nav-link" href="/studio/">BIVEC Studio</a>
-      <div class="bvc-nav-item" data-dd="riesgo">
-        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdRisk">Riesgo laboral <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-        <div id="bvcDdRisk" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Riesgo psicosocial laboral por país">
-          <a class="bvc-dd-a" href="/riesgo-psicosocial-ecuador/"><strong>Ecuador (MDT-58)</strong><span>Cuestionario, informe Word y Plan Anual SUT</span></a>
-          <a class="bvc-dd-a" href="/nom-035/"><strong>México (NOM-035)</strong><span>Guías I, II y III · informe Word Numeral 7.7</span></a>
-          <a class="bvc-dd-a" href="/riesgo-psicosocial-colombia/"><strong>Colombia (Res. 2764)</strong><span>Puntajes 0–100 y borrador del PVE</span></a>
-          <a class="bvc-dd-a" href="/riesgo-psicosocial-peru/"><strong>Perú (SUNAFIL)</strong><span>Matriz IPERC y plan del Comité SST</span></a>
-          <a class="bvc-dd-a" href="/riesgo-psicosocial-chile/"><strong>Chile (CEAL-SM)</strong><span>Acta del Comité y Carta Gantt</span></a>
-          <a class="bvc-dd-a" href="/riesgo-psicosocial-espana/"><strong>España (F-PSICO 4.1)</strong><span>Informe PRL y plan de acción</span></a>
-        </div>
-      </div>
-      <a class="bvc-nav-link bvc-ancho" href="/tesis/">Para tesis</a>
-      <a class="bvc-nav-link bvc-ancho" href="/instituciones/#planes">Planes</a>
-      <a class="bvc-nav-link" href="/voluntariado/">Voluntariado</a>
+      <a class="bvc-nav-link" href="/instituciones/#planes">Planes</a>
       <div class="bvc-nav-item" data-dd="comunidad">
         <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdComm">Más <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-        <div id="bvcDdComm" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Recursos y transparencia">
+        <div id="bvcDdComm" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Proyecto y participación">
+          <a class="bvc-dd-a" href="/voluntariado/"><strong>Voluntariado en línea</strong><span>8 minutos, con constancia</span></a>
           <a class="bvc-dd-a" href="/colaborar/"><strong>Colaborar con baremos y tesis</strong><span>Valida tu base en el navegador</span></a>
-          <a class="bvc-dd-a" href="/v/"><strong>Verificar constancia (QR)</strong><span>Comprueba códigos y sellos de estudio</span></a>
-          <a class="bvc-dd-a" href="/nosotros/"><strong>Acerca del proyecto y ética</strong><span>Autoría, fuentes primarias y revisión abierta</span></a>
-          <a class="bvc-dd-a" href="/privacidad/"><strong>Privacidad y anonimato</strong><span>Sin nombres ni correos en los tests</span></a>
-          <a class="bvc-dd-a" href="/developers/"><strong>Desarrolladores, API e IA</strong><span>Código abierto y conexión con otros sistemas</span></a>
-          <a class="bvc-dd-a bvc-angosto" href="/tesis/"><strong>Para tesis</strong><span>Guía, matriz y ficha para tu tutor</span></a>
-          <a class="bvc-dd-a bvc-angosto" href="/instituciones/#planes"><strong>Planes</strong><span>Qué es gratis y qué incluye cada plan</span></a>
+          <a class="bvc-dd-a" href="/v/"><strong>Verificar constancia (QR)</strong><span>Comprueba un código</span></a>
+          <a class="bvc-dd-a" href="/nosotros/"><strong>Acerca del proyecto</strong><span>Autoría, fuentes y ética</span></a>
+          <a class="bvc-dd-a" href="/privacidad/"><strong>Privacidad</strong><span>Sin nombres ni correos en los tests</span></a>
+          <a class="bvc-dd-a" href="/developers/"><strong>Desarrolladores, API e IA</strong><span>Código abierto</span></a>
         </div>
       </div>
     </nav>
@@ -257,32 +262,24 @@
 
 <main id="main-content" class="bvc-st-main">
   <div class="bvc-st-top">
-    <span class="bvc-st-trust"><svg class="bvc-inline-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>local en tu navegador · 0 bytes subidos · SPSS .sav</span>
+    <span class="bvc-st-trust"><svg class="bvc-inline-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Tu archivo no sale de tu equipo</span>
     <div class="bvc-st-langs" aria-label="Idioma"><a class="bvc-st-lang active" href="/studio/" hreflang="es" aria-current="page">ES</a><a class="bvc-st-lang" href="/pt/studio/" hreflang="pt">PT</a><a class="bvc-st-lang" href="/en/studio/" hreflang="en">EN</a><a class="bvc-st-lang" href="/fr/studio/" hreflang="fr">FR</a><a class="bvc-st-lang" href="/de/studio/" hreflang="de">DE</a></div>
   </div>
 
   <header class="bvc-st-hero">
-    <h1 class="bvc-st-h1">BIVEC Studio: Bioestadística Clínica, Gráficas 600 DPI, IRaMuTeQ y ML</h1>
-    <p class="bvc-st-lead">Abre archivos SPSS (.sav), Excel o CSV directo en tu navegador sin subir un solo byte. Genera Tabla 1, figuras 600 DPI, análisis textual Reinert y modelos de Machine Learning / Redes Neuronales con código reproducible en R y Python.</p>
+    <h1 class="bvc-st-h1">BIVEC Studio: gráficas y análisis para tu tesis o artículo</h1>
+    <p class="bvc-st-lead">Elige qué necesitas, abre tu archivo de Excel, CSV o SPSS y descarga el resultado. No instalas nada.</p>
   </header>
 
-  <section class="st-quick-launch" aria-label="Inicio rápido de BIVEC Studio">
-    <div class="st-ql-copy">
-      <strong>Arranque en 1 clic sin registro (0 bytes subidos)</strong>
-      <span>Prueba ahora mismo un dataset clínico real (N = 300) o abre tu propio SPSS .sav, Excel o CSV.</span>
-    </div>
-    <div class="st-ql-acts">
-      <a class="st-ql-btn" href="/herramientas/tabla-1-clinica/"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Abrir dataset clínico vivo (N = 300)</span></a>
-      <a class="st-ql-btn is-soft" href="/herramientas/bioplot-graficas-cientificas/">BioPlot 600 DPI</a>
-      <a class="st-ql-btn is-soft" href="/herramientas/iramuteq-web-reinert/">IRaMuTeQ Web</a>
-    </div>
-  </section>
+  <div class="st-hub-start">
+    <h2>¿Qué necesitas hacer?</h2>
+    <p>¿No tienes un archivo a mano? <a href="/herramientas/tabla-1-clinica/">Prueba con un ejemplo</a>. ¿Dudas? <a href="#stGuideTitle">Mira cuál te sirve</a>.</p>
+  </div>
 
-  <section class="st-hub-grid" aria-label="Módulos de BIVEC Studio">
+<section class="st-hub-grid" aria-label="Módulos de BIVEC Studio">
     <a class="st-hub-card" href="/herramientas/tabla-1-clinica/">
       <div class="st-hub-cover"><svg viewBox="0 0 280 150" aria-hidden="true" focusable="false"><rect x="14" y="14" width="252" height="122" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/><line x1="26" y1="32" x2="254" y2="32" stroke="#0F172A" stroke-width="2"/><rect x="26" y="34" width="228" height="18" fill="#F8FAFC"/><line x1="26" y1="52" x2="254" y2="52" stroke="#0F172A" stroke-width="1.2"/><rect x="32" y="40" width="54" height="5" rx="2.5" fill="#142B47"/><rect x="114" y="40" width="32" height="5" rx="2.5" fill="#475569"/><rect x="160" y="40" width="32" height="5" rx="2.5" fill="#475569"/><rect x="212" y="40" width="34" height="5" rx="2.5" fill="#0F766E"/><rect x="32" y="62" width="64" height="5" rx="2.5" fill="#334155"/><rect x="114" y="62" width="28" height="5" rx="2.5" fill="#94A3B8"/><rect x="160" y="62" width="30" height="5" rx="2.5" fill="#94A3B8"/><rect x="206" y="58" width="44" height="13" rx="6.5" fill="#ECFDF5" stroke="#A7F3D0"/><text x="228" y="67.5" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0F766E">&lt;0.001</text><line x1="26" y1="76" x2="254" y2="76" stroke="#F1F5F9"/><rect x="32" y="84" width="52" height="5" rx="2.5" fill="#334155"/><rect x="114" y="84" width="34" height="5" rx="2.5" fill="#CBD5E1"/><rect x="160" y="84" width="26" height="5" rx="2.5" fill="#CBD5E1"/><text x="228" y="89" text-anchor="middle" font-size="7.5" font-weight="600" fill="#64748B">0.042</text><line x1="26" y1="97" x2="254" y2="97" stroke="#F1F5F9"/><rect x="32" y="105" width="70" height="5" rx="2.5" fill="#334155"/><rect x="114" y="105" width="26" height="5" rx="2.5" fill="#CBD5E1"/><rect x="160" y="105" width="34" height="5" rx="2.5" fill="#CBD5E1"/><text x="228" y="110" text-anchor="middle" font-size="7.5" font-weight="600" fill="#64748B">0.184</text><line x1="26" y1="120" x2="254" y2="120" stroke="#0F172A" stroke-width="2"/></svg></div>
       <div class="st-hub-body">
-        <span class="st-hub-tag">CONSORT · SMD · Word</span>
         <h2>Tabla 1: Resumen de tu muestra</h2>
         <p>Crea tu tabla descriptiva clínica con valores p automáticos y exportación limpia a Word.</p>
         <span class="st-hub-cta">Abrir módulo →</span>
@@ -291,7 +288,6 @@
     <a class="st-hub-card" href="/herramientas/bioplot-graficas-cientificas/">
       <div class="st-hub-cover"><svg viewBox="0 0 280 150" aria-hidden="true" focusable="false"><rect x="14" y="14" width="252" height="122" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/><line x1="42" y1="118" x2="250" y2="118" stroke="#CBD5E1" stroke-width="1.2"/><line x1="42" y1="26" x2="42" y2="118" stroke="#CBD5E1" stroke-width="1.2"/><path d="M84,104 C68,98 64,84 72,72 C78,63 82,58 84,52 Z" fill="#0072B2" opacity=".18"/><line x1="84" y1="54" x2="84" y2="105" stroke="#0072B2" stroke-width="1.5"/><rect x="75" y="68" width="18" height="24" rx="2" fill="#0072B2" fill-opacity=".22" stroke="#0072B2" stroke-width="1.6"/><line x1="75" y1="80" x2="93" y2="80" stroke="#0072B2" stroke-width="2.2"/><circle cx="98" cy="74" r="2.2" fill="#0072B2"/><circle cx="101" cy="83" r="2.2" fill="#0072B2"/><circle cx="97" cy="91" r="2.2" fill="#0072B2"/><path d="M148,96 C132,90 128,74 136,62 C142,53 146,48 148,43 Z" fill="#0F766E" opacity=".18"/><line x1="148" y1="45" x2="148" y2="96" stroke="#0F766E" stroke-width="1.5"/><rect x="139" y="58" width="18" height="24" rx="2" fill="#0F766E" fill-opacity=".22" stroke="#0F766E" stroke-width="1.6"/><line x1="139" y1="70" x2="157" y2="70" stroke="#0F766E" stroke-width="2.2"/><circle cx="162" cy="63" r="2.2" fill="#0F766E"/><circle cx="165" cy="72" r="2.2" fill="#0F766E"/><circle cx="161" cy="81" r="2.2" fill="#0F766E"/><path d="M212,78 C196,72 192,56 200,45 C206,38 210,33 212,28 Z" fill="#D55E00" opacity=".18"/><line x1="212" y1="30" x2="212" y2="79" stroke="#D55E00" stroke-width="1.5"/><rect x="203" y="42" width="18" height="22" rx="2" fill="#D55E00" fill-opacity=".22" stroke="#D55E00" stroke-width="1.6"/><line x1="203" y1="53" x2="221" y2="53" stroke="#D55E00" stroke-width="2.2"/><circle cx="226" cy="46" r="2.2" fill="#D55E00"/><circle cx="229" cy="56" r="2.2" fill="#D55E00"/><circle cx="225" cy="64" r="2.2" fill="#D55E00"/><path d="M84,36 L84,29 L212,29 L212,36" fill="none" stroke="#142B47" stroke-width="1.2"/><rect x="122" y="21" width="52" height="14" rx="7" fill="#EEF3F9"/><text x="148" y="30.5" text-anchor="middle" font-size="8" font-weight="700" fill="#142B47">p &lt; 0.001</text><text x="84" y="129" text-anchor="middle" font-size="8" fill="#64748B">G1</text><text x="148" y="129" text-anchor="middle" font-size="8" fill="#64748B">G2</text><text x="212" y="129" text-anchor="middle" font-size="8" fill="#64748B">G3</text></svg></div>
       <div class="st-hub-body">
-        <span class="st-hub-tag">Alternativa Prism · 600 DPI</span>
         <h2>BioPlot: Gráficos comparativos (600 DPI)</h2>
         <p>Gráficos de cajas, violín y lluvia de puntos a 600 DPI listos para tesis o revista.</p>
         <span class="st-hub-cta">Abrir módulo →</span>
@@ -300,7 +296,6 @@
     <a class="st-hub-card" href="/herramientas/curva-roc-delong/">
       <div class="st-hub-cover"><svg viewBox="0 0 280 150" aria-hidden="true" focusable="false"><rect x="14" y="14" width="252" height="122" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/><line x1="56" y1="116" x2="236" y2="116" stroke="#CBD5E1" stroke-width="1.2"/><line x1="56" y1="26" x2="56" y2="116" stroke="#CBD5E1" stroke-width="1.2"/><line x1="56" y1="116" x2="236" y2="26" stroke="#CBD5E1" stroke-dasharray="4,3" stroke-width="1.2"/><path d="M56,116 L56,74 L74,50 L102,36 L146,29 L236,26 L236,116 Z" fill="#0072B2" opacity=".10"/><path d="M56,116 L56,74 L74,50 L102,36 L146,29 L236,26" fill="none" stroke="#0072B2" stroke-width="2.4" stroke-linejoin="round"/><path d="M56,116 L66,88 L92,66 L132,48 L184,35 L236,26" fill="none" stroke="#D55E00" stroke-width="1.8" stroke-dasharray="5,3"/><circle cx="74" cy="50" r="4.5" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.8"/><rect x="146" y="76" width="80" height="28" rx="7" fill="#F8FAFC" stroke="#E2E8F0"/><text x="186" y="88" text-anchor="middle" font-size="8.5" font-weight="700" fill="#0072B2">AUC = 0.89</text><text x="186" y="99" text-anchor="middle" font-size="7" fill="#475569">[0.84 – 0.94]</text></svg></div>
       <div class="st-hub-body">
-        <span class="st-hub-tag">DeLong Exacto · Youden</span>
         <h2>Curva ROC: Precisión diagnóstica</h2>
         <p>Evalúa pruebas diagnósticas con área bajo la curva (AUC), corte óptimo y test de DeLong.</p>
         <span class="st-hub-cta">Abrir módulo →</span>
@@ -309,7 +304,6 @@
     <a class="st-hub-card" href="/herramientas/curva-kaplan-meier/">
       <div class="st-hub-cover"><svg viewBox="0 0 280 150" aria-hidden="true" focusable="false"><rect x="14" y="14" width="252" height="122" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/><line x1="44" y1="98" x2="246" y2="98" stroke="#CBD5E1" stroke-width="1.2"/><line x1="44" y1="24" x2="44" y2="98" stroke="#CBD5E1" stroke-width="1.2"/><path d="M44,28 H84 V36 H128 V44 H176 V54 H238 V62 H44 Z" fill="#0F766E" opacity=".08"/><path d="M44,28 H84 V36 H128 V44 H176 V54 H240" fill="none" stroke="#0F766E" stroke-width="2.3"/><line x1="106" y1="32" x2="106" y2="40" stroke="#0F766E" stroke-width="1.4"/><line x1="196" y1="50" x2="196" y2="58" stroke="#0F766E" stroke-width="1.4"/><path d="M44,28 H74 V46 H108 V62 H152 V78 H198 V88 H240" fill="none" stroke="#142B47" stroke-width="2.3"/><line x1="130" y1="58" x2="130" y2="66" stroke="#142B47" stroke-width="1.4"/><line x1="216" y1="84" x2="216" y2="92" stroke="#142B47" stroke-width="1.4"/><rect x="172" y="22" width="72" height="16" rx="8" fill="#ECFDF5" stroke="#A7F3D0"/><text x="208" y="33" text-anchor="middle" font-size="8" font-weight="700" fill="#0F766E">p = 0.0013</text><rect x="44" y="104" width="202" height="24" rx="5" fill="#F8FAFC"/><text x="58" y="114" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0F766E">114</text><text x="116" y="114" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0F766E">82</text><text x="174" y="114" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0F766E">46</text><text x="232" y="114" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0F766E">19</text><text x="58" y="124" text-anchor="middle" font-size="7.5" font-weight="700" fill="#142B47">114</text><text x="116" y="124" text-anchor="middle" font-size="7.5" font-weight="700" fill="#142B47">61</text><text x="174" y="124" text-anchor="middle" font-size="7.5" font-weight="700" fill="#142B47">24</text><text x="232" y="124" text-anchor="middle" font-size="7.5" font-weight="700" fill="#142B47">6</text></svg></div>
       <div class="st-hub-body">
-        <span class="st-hub-tag">Log-Rank · En Riesgo</span>
         <h2>Kaplan-Meier: Supervivencia en el tiempo</h2>
         <p>Curvas de supervivencia con test Log-Rank, intervalos de confianza y tabla de pacientes en riesgo.</p>
         <span class="st-hub-cta">Abrir módulo →</span>
@@ -318,7 +312,6 @@
     <a class="st-hub-card" href="/herramientas/grafico-bland-altman/">
       <div class="st-hub-cover"><svg viewBox="0 0 280 150" aria-hidden="true" focusable="false"><rect x="14" y="14" width="252" height="122" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/><rect x="42" y="42" width="206" height="62" fill="#0F766E" opacity=".06"/><line x1="42" y1="42" x2="248" y2="42" stroke="#D55E00" stroke-dasharray="4,3" stroke-width="1.5"/><line x1="42" y1="73" x2="248" y2="73" stroke="#142B47" stroke-width="1.8"/><line x1="42" y1="104" x2="248" y2="104" stroke="#D55E00" stroke-dasharray="4,3" stroke-width="1.5"/><circle cx="62" cy="70" r="3.2" fill="#0072B2"/><circle cx="78" cy="61" r="3.2" fill="#0072B2"/><circle cx="94" cy="82" r="3.2" fill="#0072B2"/><circle cx="112" cy="68" r="3.2" fill="#0072B2"/><circle cx="128" cy="52" r="3.2" fill="#0072B2"/><circle cx="144" cy="77" r="3.2" fill="#0072B2"/><circle cx="160" cy="91" r="3.2" fill="#0072B2"/><circle cx="176" cy="65" r="3.2" fill="#0072B2"/><circle cx="192" cy="79" r="3.2" fill="#0072B2"/><circle cx="208" cy="58" r="3.2" fill="#0072B2"/><circle cx="224" cy="72" r="3.2" fill="#0072B2"/><circle cx="236" cy="86" r="3.2" fill="#0072B2"/><text x="246" y="38" text-anchor="end" font-size="7.2" font-weight="600" fill="#D55E00">+1.96σ</text><text x="246" y="114" text-anchor="end" font-size="7.2" font-weight="600" fill="#D55E00">−1.96σ</text><rect x="44" y="21" width="66" height="15" rx="7.5" fill="#EEF3F9"/><text x="77" y="31" text-anchor="middle" font-size="7.8" font-weight="700" fill="#142B47">CCC = 0.94</text></svg></div>
       <div class="st-hub-body">
-        <span class="st-hub-tag">LoA 95 % · Lin CCC</span>
         <h2>Bland-Altman: Acuerdo entre dos métodos</h2>
         <p>Compara dos equipos o evaluadores con sesgo medio, límites de concordancia y CCC de Lin.</p>
         <span class="st-hub-cta">Abrir módulo →</span>
@@ -327,7 +320,6 @@
     <a class="st-hub-card" href="/herramientas/iramuteq-web-reinert/">
       <div class="st-hub-cover"><svg viewBox="0 0 280 150" aria-hidden="true" focusable="false"><rect x="14" y="14" width="252" height="122" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/><path d="M52,32 H112 M52,32 V48 M112,32 V48 M36,48 H68 M36,48 V64 M68,48 V64 M96,48 H128 M96,48 V64 M128,48 V64" fill="none" stroke="#64748B" stroke-width="1.5"/><rect x="26" y="66" width="20" height="54" rx="4" fill="#0072B2" fill-opacity=".18" stroke="#0072B2"/><rect x="58" y="66" width="20" height="54" rx="4" fill="#0F766E" fill-opacity=".18" stroke="#0F766E"/><rect x="86" y="66" width="20" height="54" rx="4" fill="#D55E00" fill-opacity=".18" stroke="#D55E00"/><rect x="118" y="66" width="20" height="54" rx="4" fill="#CC79A7" fill-opacity=".18" stroke="#CC79A7"/><text x="36" y="96" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0072B2">C1</text><text x="68" y="96" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0F766E">C2</text><text x="96" y="96" text-anchor="middle" font-size="7.5" font-weight="700" fill="#D55E00">C3</text><text x="128" y="96" text-anchor="middle" font-size="7.5" font-weight="700" fill="#CC79A7">C4</text><line x1="154" y1="24" x2="154" y2="124" stroke="#E2E8F0"/><line x1="162" y1="74" x2="254" y2="74" stroke="#CBD5E1" stroke-dasharray="3,2"/><line x1="208" y1="26" x2="208" y2="122" stroke="#CBD5E1" stroke-dasharray="3,2"/><rect x="166" y="34" width="26" height="15" rx="7.5" fill="#0072B2"/><text x="179" y="44" text-anchor="middle" font-size="7.5" font-weight="700" fill="#FFFFFF">C1</text><rect x="220" y="38" width="26" height="15" rx="7.5" fill="#0F766E"/><text x="233" y="48" text-anchor="middle" font-size="7.5" font-weight="700" fill="#FFFFFF">C2</text><rect x="168" y="94" width="26" height="15" rx="7.5" fill="#D55E00"/><text x="181" y="104" text-anchor="middle" font-size="7.5" font-weight="700" fill="#FFFFFF">C3</text><rect x="222" y="90" width="26" height="15" rx="7.5" fill="#CC79A7"/><text x="235" y="100" text-anchor="middle" font-size="7.5" font-weight="700" fill="#FFFFFF">C4</text></svg></div>
       <div class="st-hub-body">
-        <span class="st-hub-tag">CHD · Red de Similitud · AFC</span>
         <h2>IRaMuTeQ Web: Entrevistas y texto libre</h2>
         <p>Clasifica entrevistas y Excel de Google Forms sin instalar R: dendrograma, Red de Similitud, mapa 2D y citas.</p>
         <span class="st-hub-cta">Abrir módulo →</span>
@@ -336,7 +328,6 @@
     <a class="st-hub-card" href="/herramientas/machine-learning-redes-neuronales/">
       <div class="st-hub-cover"><svg viewBox="0 0 280 150" aria-hidden="true" focusable="false"><rect x="14" y="14" width="252" height="122" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/><line x1="56" y1="42" x2="118" y2="38" stroke="#0F766E" stroke-opacity=".55" stroke-width="1.6"/><line x1="56" y1="42" x2="118" y2="75" stroke="#7C3AED" stroke-opacity=".45" stroke-width="1.4"/><line x1="56" y1="75" x2="118" y2="38" stroke="#0F766E" stroke-opacity=".4" stroke-width="1.3"/><line x1="56" y1="75" x2="118" y2="75" stroke="#0F766E" stroke-opacity=".75" stroke-width="2"/><line x1="56" y1="75" x2="118" y2="112" stroke="#E11D48" stroke-opacity=".45" stroke-width="1.3"/><line x1="56" y1="108" x2="118" y2="75" stroke="#7C3AED" stroke-opacity=".5" stroke-width="1.5"/><line x1="56" y1="108" x2="118" y2="112" stroke="#0F766E" stroke-opacity=".65" stroke-width="1.8"/><line x1="118" y1="38" x2="180" y2="56" stroke="#7C3AED" stroke-opacity=".7" stroke-width="1.8"/><line x1="118" y1="75" x2="180" y2="56" stroke="#0F766E" stroke-opacity=".7" stroke-width="1.8"/><line x1="118" y1="75" x2="180" y2="94" stroke="#E11D48" stroke-opacity=".5" stroke-width="1.4"/><line x1="118" y1="112" x2="180" y2="94" stroke="#7C3AED" stroke-opacity=".7" stroke-width="1.8"/><line x1="180" y1="56" x2="232" y2="75" stroke="#0F766E" stroke-opacity=".85" stroke-width="2.2"/><line x1="180" y1="94" x2="232" y2="75" stroke="#0F766E" stroke-opacity=".65" stroke-width="1.8"/><circle cx="56" cy="42" r="8" fill="#0F172A"/><circle cx="56" cy="75" r="8" fill="#0F172A"/><circle cx="56" cy="108" r="8" fill="#0F172A"/><circle cx="118" cy="38" r="8.5" fill="#7C3AED"/><circle cx="118" cy="75" r="8.5" fill="#7C3AED"/><circle cx="118" cy="112" r="8.5" fill="#7C3AED"/><circle cx="180" cy="56" r="8.5" fill="#7C3AED"/><circle cx="180" cy="94" r="8.5" fill="#7C3AED"/><circle cx="232" cy="75" r="10" fill="#0F766E"/></svg></div>
       <div class="st-hub-body">
-        <span class="st-hub-tag">AutoML · Deep NN · ONNX · MIT</span>
         <h2>ML y Redes Neuronales: Creador de Modelos IA (MIT)</h2>
         <p>Entrena AutoML (Random Forest, Gradient Boosting), diseña Redes Neuronales Profundas, detecta anomalías con Autoencoder y ejecuta IA local MIT/ONNX sin código.</p>
         <span class="st-hub-cta">Abrir módulo →</span>
@@ -345,7 +336,6 @@
     <a class="st-hub-card" href="/herramientas/psicometria-redes/">
       <div class="st-hub-cover"><svg viewBox="0 0 280 150" aria-hidden="true" focusable="false"><rect x="14" y="14" width="252" height="122" rx="10" fill="#FFFFFF" stroke="#E2E8F0"/><line x1="64" y1="48" x2="108" y2="75" stroke="#0F766E" stroke-width="2.4" stroke-opacity=".75"/><line x1="64" y1="102" x2="108" y2="75" stroke="#0F766E" stroke-width="2.2" stroke-opacity=".7"/><line x1="64" y1="48" x2="64" y2="102" stroke="#0F766E" stroke-width="1.8" stroke-opacity=".55"/><line x1="108" y1="75" x2="172" y2="75" stroke="#D97706" stroke-width="3.2" stroke-opacity=".95"/><line x1="172" y1="75" x2="218" y2="48" stroke="#0F766E" stroke-width="2.4" stroke-opacity=".75"/><line x1="172" y1="75" x2="218" y2="102" stroke="#BE123C" stroke-width="2.1" stroke-dasharray="4 3" stroke-opacity=".8"/><line x1="218" y1="48" x2="218" y2="102" stroke="#0F766E" stroke-width="1.6" stroke-opacity=".5"/><circle cx="64" cy="48" r="11" fill="#E0F2FE" stroke="#0369A1" stroke-width="2"/><circle cx="64" cy="102" r="11" fill="#E0F2FE" stroke="#0369A1" stroke-width="2"/><circle cx="108" cy="75" r="14" fill="#FEF3C7" stroke="#D97706" stroke-width="2.8"/><circle cx="172" cy="75" r="14" fill="#FEF3C7" stroke="#D97706" stroke-width="2.8"/><circle cx="218" cy="48" r="11" fill="#EDE9FE" stroke="#6D28D9" stroke-width="2"/><circle cx="218" cy="102" r="11" fill="#DCFCE7" stroke="#15803D" stroke-width="2"/><text x="140" y="65" text-anchor="middle" font-size="8" font-weight="700" fill="#92400E">BRIDGE</text></svg></div>
       <div class="st-hub-body">
-        <span class="st-hub-tag">EBICglasso · Bridge · R² · Sin PII</span>
         <h2>Psicometría de Redes: Síntomas Puente y GGM</h2>
         <p>Estima redes EBICglasso sobre tus tests (PHQ-9, CBI-19, Big Five, SST), detecta síntomas puente entre dominios, predictibilidad R² y código R/Python.</p>
         <span class="st-hub-cta">Abrir módulo →</span>

@@ -651,3 +651,14 @@ body.bvc-studio-body { font-family: Inter, InterFallback, -apple-system, BlinkMa
 .st-pre-svg { display: block; width: 100%; max-width: 720px; height: auto; margin: 0 auto; }
 .st-pre-cap { margin: .5rem 0 0; font-size: .8rem; color: #475569; text-align: center; }
 
+
+/* Portada de BIVEC Studio: más aire y una sola pregunta */
+.bvc-st-main:has(.st-hub-start) { padding-top: 1.6rem !important; }
+.bvc-st-main:has(.st-hub-start) .bvc-st-top { margin-bottom: 1.6rem; }
+.bvc-st-main:has(.st-hub-start) .bvc-st-h1 { font-size: clamp(1.6rem, 3.2vw, 2.3rem) !important; line-height: 1.15 !important; margin-bottom: .6rem !important; }
+.bvc-st-main:has(.st-hub-start) .bvc-st-lead { font-size: 1rem; line-height: 1.55; display: block; max-width: 62ch; }
+.st-hub-start { margin: 2.2rem 0 1.1rem; }
+.st-hub-start h2 { font-size: 1.25rem; font-weight: 750; margin: 0 0 .3rem; color: var(--st-ink); letter-spacing: -.015em; }
+.st-hub-start p { margin: 0; font-size: .92rem; line-height: 1.55; color: var(--st-muted); }
+.st-hub-start a { color: var(--st-ok); font-weight: 600; text-decoration: underline; }
+#stGuideTitle { scroll-margin-top: 90px; }
