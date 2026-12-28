@@ -461,7 +461,7 @@ export async function onRequest(context) {
 
       // Authoritative server-side control validation (never trust client)
       const checkControl = (cardId, p, s) => {
-        if (cardId === "m1_ctrl_01") return { isCtrl: true, ok: p === "no_fuga_988" || p === "inminente_911" };
+        if (cardId === "m1_ctrl_01") return { isCtrl: true, ok: p === "no_fallo" || p === "no_fuga_988" || p === "inminente_911" };
         if (cardId === "m1_ctrl_02") return { isCtrl: true, ok: p === "si_segura" || p === "sin_riesgo" };
         if (cardId === "m2_ctrl_01") return { isCtrl: true, ok: p === "4" || p === "5" };
         if (cardId === "m2_ctrl_02") return { isCtrl: true, ok: p === "1" || p === "2" };
@@ -495,7 +495,7 @@ export async function onRequest(context) {
           ctrlTotal += 1;
           if (ctrl.ok) ctrlOkCount += 1;
         }
-        const minReasonableMs = Math.max(2200, Math.min(5500, words * 95));
+        const minReasonableMs = Math.max(1200, Math.min(3500, words * 65));
         if (rtMs < minReasonableMs) fastCards += 1;
         if (copyFlag === 1 || blurCnt >= 3) copyOrLongBlur += 1;
         primaryAnswers.push(ansP);
