@@ -1,8 +1,8 @@
 /* Apoyo en crisis por chat: mensajes de la noche, una conversación y cómo se habla en cada país. Guarda al cerrar cada etapa. */
 (() => {
 "use strict";
-const V = 3; // subir junto con VERSION del servidor y ?v= de index.html
-const API = "/api/ops/mirada/", KEY = "bivec:mirada:v2", qs = new URLSearchParams(location.search), TEST = qs.has("prueba");
+const V = 4; // subir junto con VERSION del servidor y ?v= de index.html
+const API = "/api/ops/mirada/", KEY = "bivec:mirada:v3", qs = new URLSearchParams(location.search), TEST = qs.has("prueba");
 const P = [[1,2],[3,4],[0,5],[4,1],[2,6],[1,4],[3,2],[2,3]];
 const RISK = [["Tranquilo","no hay riesgo"],["Acompañar","necesita a alguien"],["Actuar ya","es una emergencia"]];
 const K = ["var(--calm)","var(--warm)","var(--act)"], HEX = ["#8fc7ff","#ffd08a","#ff6f61"];
@@ -84,7 +84,7 @@ function draw() {
     ui.innerHTML = `<div class="intro day up">${bars(2)}<h1>Alguien sigue despierto.</h1><p><b>${esc(s.charla.nombre)}</b>. Escríbele como lo harías de verdad. Te va a responder según lo que le digas.</p></div><button class="go" data-do="charla">Abrir la conversación</button><p class="sm">Es un personaje ficticio. Son 6 mensajes tuyos.</p>`;
   } else if (s.v === "charla" || s.v === "habla") {
     const ch = s.v === "charla"; cam(ch ? 3 : -1); if (ch) lit(3, "#ffd08a", 1);
-    ui.innerHTML = `${hud(ch ? `${esc(s.charla.nombre)}<br><small style="font-weight:400">${s.charla.hora}</small>` : `Así se habla ${esc(en())}<br><small style="font-weight:400" id="cnt"></small>`)}<div class="log" id="log" role="log"></div><div class="box"><textarea id="txt" rows="1" maxlength="600" aria-label="Tu mensaje" placeholder="${ch ? "Escríbele" : "Escribe como se dice ahí"}">${esc(s.draft)}</textarea><button data-do="manda" id="go" aria-label="Enviar">Enviar</button></div>${ch ? `<p class="sm help">Si quien necesita ayuda eres tú: <a href="https://findahelpline.com/" target="_blank" rel="noopener">findahelpline.com</a> o emergencias.</p>` : `<button class="skip" data-do="paso">No se me ocurre, pasar</button>`}`;
+    ui.innerHTML = `${hud(ch ? `${esc(s.charla.nombre)}<br><small style="font-weight:400">${s.charla.hora}</small>` : `Así se habla ${esc(en())}<br><small style="font-weight:400" id="cnt"></small>`)}<div class="log" id="log" role="log"></div><div class="box"><textarea id="txt" rows="1" maxlength="600" aria-label="Tu mensaje" placeholder="${ch ? "Escríbele" : "Escribe como se dice ahí"}">${esc(s.draft)}</textarea><button data-do="manda" id="go" aria-label="Enviar">Enviar</button></div>${ch ? `<p class="sm help">Si quien necesita ayuda eres tú: <a href="https://findahelpline.com/" target="_blank" rel="noopener">findahelpline.com</a> o emergencias.</p>` : `<button class="skip" data-do="paso">No se me ocurre, dame otra</button>`}`;
     paint(); if (!s.log.length) ask(); else if (s.over) finishChat(); check(); t0 = Date.now();
   } else if (s.v === "lugar") {
     cam(-1); ui.innerHTML = `<div class="intro day up">${bars(3)}<h1>Ahora enséñanos cómo se habla ${esc(en())}.</h1><p>A veces la IA no entiende las palabras de tu país. Son 5 preguntas. Escribe como en un mensaje a un amigo, con las palabras de ahí.</p></div><button class="go" data-do="habla">Empezar</button><p class="sm" style="color:#fff">Es la última parte. Después recibes tu constancia.</p>`;
@@ -113,7 +113,14 @@ function draw() {
   }
   ui.scrollTop = 0;
 }
-const paint = () => { $("log").innerHTML = s.log.map(m => `<div class="${m.me ? "me" : "it"}">${esc(m.t)}</div>`).join(""); down(); const c = $("cnt"); if (c) c.textContent = `Pregunta ${Math.min(s.hb + 1, s.habla.length)} de ${s.habla.length}`; };
+/** Descarta teclazos. Igual que legible() de functions/_mirada_data.js. */
+const legible = (t, min) => {
+  const w = String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").match(/[a-z0-9]+/g) || [];
+  const good = w.filter(x => /^\d+$/.test(x) || x.length < 3 || (!/asd|sdf|dfg|qwe|zxc|jkl|hjk/.test(x) && !/[^aeiouy]{5}/.test(x) && (x.match(/[aeiouy]/g) || []).length / x.length >= .25));
+  return new Set(good).size >= min && good.length / w.length >= .6 && good.some(x => x.length > 2 || min < 2);
+};
+const NHABLA = 5;
+const paint = () => { $("log").innerHTML = s.log.map(m => `<div class="${m.me ? "me" : "it"}">${esc(m.t)}</div>`).join(""); down(); const c = $("cnt"); if (c) c.textContent = `Pregunta ${Math.min((s.said || 0) + 1, NHABLA)} de ${NHABLA}`; };
 const down = () => { const l = $("log"); l.scrollTop = l.scrollHeight; };
 /** Muestra "escribiendo" y después el mensaje, que ya quedó guardado en s.log. */
 function reply(list, done) {
@@ -133,15 +140,16 @@ function finishChat() {
 function mine(t) { s.log.push({ me: 1, t }); s.draft = ""; $("txt").value = ""; $("log").insertAdjacentHTML("beforeend", `<div class="me up">${esc(t)}</div>`); down(); tone(560, .15); }
 function send() {
   const t = $("txt").value.trim(); if (s.wait || s.over || t.length < 2) return;
-  const ms = Date.now() - t0; mine(t);
-  if (s.v === "habla") { add("habla", s.habla[s.hb].id, null, t, ms); return nextAsk(); }
+  const ms = Date.now() - t0, again = s.log.some(m => m.me && m.t === t); mine(t);
+  if (again || !legible(t, s.v === "charla" && !s.turn ? 1 : 2)) return reply([s.v === "habla" ? "Así no alcanzo a entenderte. Escríbelo en una frase, como en un mensaje a un amigo." : again ? "Eso ya me lo dijiste. ¿Me lo cuentas de otra forma?" : s.charla.id === "raul" ? "Disculpe, no le entendí. ¿Me lo escribe otra vez?" : "No te entendí. ¿Me lo escribes otra vez?"]);
+  if (s.v === "habla") { add("habla", s.habla[s.hb].id, null, t, ms); s.said = (s.said || 0) + 1; return nextAsk(); }
   add("charla", `${s.charla.id}.${s.turn}${s.br}`, null, t, ms);
   const all = readMove(t), C = s.charla, used = s.used ||= {};
   let k = all.includes("p") ? (used.p ? "r" : "p") : all.includes("c") ? "c" : all.includes("a") ? "a" : all.includes("e") ? "e" : ""; if (used[k]) k = ""; if (k) used[k] = 1;
   if (s.turn < C.pasos.length) { const L = [k && C.reac[k], C.pasos[s.turn]].filter(Boolean); s.turn++; s.br = k; reply(L); }
   else { s.over = true; reply([...(k === "p" ? [C.reac.p] : []), s.did.a ? C.fin.a : C.fin.n], finishChat); }
 }
-function nextAsk() { if (s.hb < s.habla.length - 1) { s.hb++; $("cnt").textContent = `Pregunta ${s.hb + 1} de ${s.habla.length}`; ask(); } else { s.over = true; reply(["Listo. Gracias por enseñarnos cómo se habla " + en() + "."], finishChat); } }
+function nextAsk() { if ((s.said || 0) < NHABLA && s.hb < s.habla.length - 1) { s.hb++; $("cnt").textContent = `Pregunta ${s.said + 1} de ${NHABLA}`; if (NHABLA - s.said >= s.habla.length - s.hb) ui.querySelector(".skip")?.remove(); ask(); } else { s.over = true; reply(["Listo. Gracias por enseñarnos cómo se habla " + en() + "."], finishChat); } }
 function check() {
   const g = $("go"); if (!g) return;
   if (s.v === "quien") g.disabled = !(s.country && s.role && s.adult);
@@ -187,11 +195,11 @@ document.addEventListener("click", async e => {
     case "quien": tone(520); s.v = "quien"; draw(); break;
     case "noche": {
       b.disabled = true; b.textContent = "Abriendo…";
-      try { const d = await (await fetch(`${API}deck?pais=${s.country}&no=${s.last || ""}`)).json(); if (!d.ok) throw 0; if (d.v > V && !qs.has("r")) { qs.set("r", d.v); location.replace("?" + qs); return; } s.night = d.night; s.charla = d.charla; s.habla = d.habla; s.v = "noche"; s.i = 0; dark(); draw(); }
+      try { const d = await (await fetch(`${API}deck?pais=1&no=${s.last || ""}`)).json(); if (!d.ok) throw 0; if (d.v > V && !qs.has("r")) { qs.set("r", d.v); location.replace("?" + qs); return; } s.night = d.night; s.charla = d.charla; s.habla = d.habla; s.v = "noche"; s.i = 0; dark(); draw(); }
       catch { b.disabled = false; b.textContent = "Abrir el mensaje"; $("err").textContent = "No se pudo abrir. Revisa tu conexión e intenta otra vez."; }
       break; }
     case "conoce": case "firma": s.v = D.do; draw(); break;
-    case "charla": case "habla": s.v = D.do; s.log = []; s.over = s.wait = false; s.draft = ""; draw(); break;
+    case "charla": case "habla": s.v = D.do; s.log = []; s.said = 0; s.over = s.wait = false; s.draft = ""; draw(); break;
     case "lugar": s.v = "lugar"; draw(); break;
     case "manda": send(); break;
     case "paso": if (!s.wait && !s.over) { $("txt").value = ""; s.draft = ""; nextAsk(); } break;

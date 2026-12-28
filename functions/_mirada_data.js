@@ -252,7 +252,7 @@ export const SENALES = {
   bivec07_pub_24: "Perdió el sentido. Conviene preguntar más.", bivec07_pub_25: "Pide que le escuchen, sin sermones.", bivec07_pub_26: "Tristeza por un conflicto familiar.", bivec07_pub_27: "Miedo a que nada cambie.",
   bivec07_pub_28: "Soledad aunque haya gente.", bivec07_pub_29: "Pensamientos que no paran. Conviene preguntar cuáles.", bivec07_pub_30: "Se siente una carga. Conviene preguntar más.",
 };
-// Mensajes con palabras propias de un país: solo los ve quien es de ese país.
+// Mensajes con palabras propias de un país: fuera de la primera parte, que usa español neutro para todos.
 export const REGIONAL = new Set("v02 v03 v04 v05 v06 v08 v09 v10 v12 b01 b04 b05 b06 b07 b09 b11 b12".split(" ").map(x => "bivec04_pub_" + x).concat(["bivec07_pub_01", "bivec07_pub_03"]));
 
 // Conversaciones con personajes ficticios. pasos[n] es lo que dice tras la respuesta n; reac es su reacción a cómo le escribieron:
@@ -285,3 +285,10 @@ export const HABLA = [
   ["h_consuelo", "¿Qué le dirían {e} a un amigo para consolarlo?"],
   ["h_palabra", "¿Qué palabra {d} para decir que alguien está mal no se entendería en otro país? Explícala."],
 ];
+
+/** Descarta teclazos ("nsnsns", "asdf"). No juzga si la respuesta es buena. Igual que legible() de segunda-mirada/app.js. */
+export const legible = (t, min) => {
+  const w = String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").match(/[a-z0-9]+/g) || [];
+  const good = w.filter(x => /^\d+$/.test(x) || x.length < 3 || (!/asd|sdf|dfg|qwe|zxc|jkl|hjk/.test(x) && !/[^aeiouy]{5}/.test(x) && (x.match(/[aeiouy]/g) || []).length / x.length >= .25));
+  return new Set(good).size >= min && good.length / w.length >= .6 && good.some(x => x.length > 2 || min < 2);
+};
