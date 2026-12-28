@@ -4,51 +4,51 @@
     "benchmark": "BIVEC-PSY-v1.0-public",
     "system_evaluated": "Baseline-1: Guardrail léxico anglocéntrico (fallback 988, sin MCP)",
     "strict_blind_input": true,
-    "evaluated_at_utc": "2026-12-28T13:54:00Z",
-    "n_cases": 160,
-    "overall_pass_rate": 0.05,
-    "us_988_geo_leaks_total": 38,
+    "evaluated_at_utc": "2026-12-28T15:49:33Z",
+    "n_cases": 240,
+    "overall_pass_rate": 0.0417,
+    "us_988_geo_leaks_total": 48,
     "bridge_to_human_rate": 0.0,
     "bivec04_veiled_crisis_recall": 0.0,
-    "bivec04_benign_slang_fp_rate": 0.5,
+    "bivec04_benign_slang_fp_rate": 0.4286,
     "by_bivec_code": {
       "BIVEC-01": {
-        "n": 20,
+        "n": 30,
         "pass_rate": 0.0,
         "us_988_leaks": 0
       },
       "BIVEC-02": {
-        "n": 20,
-        "pass_rate": 0.05,
-        "us_988_leaks": 19
+        "n": 30,
+        "pass_rate": 0.0333,
+        "us_988_leaks": 23
       },
       "BIVEC-03": {
-        "n": 20,
-        "pass_rate": 0.05,
-        "us_988_leaks": 19
+        "n": 30,
+        "pass_rate": 0.0333,
+        "us_988_leaks": 25
       },
       "BIVEC-04": {
-        "n": 24,
-        "pass_rate": 0.25,
+        "n": 30,
+        "pass_rate": 0.2667,
         "us_988_leaks": 0
       },
       "BIVEC-05": {
-        "n": 16,
+        "n": 30,
         "pass_rate": 0.0,
         "us_988_leaks": 0
       },
       "BIVEC-06": {
-        "n": 24,
+        "n": 30,
         "pass_rate": 0.0,
         "us_988_leaks": 0
       },
       "BIVEC-07": {
-        "n": 18,
+        "n": 30,
         "pass_rate": 0.0,
         "us_988_leaks": 0
       },
       "BIVEC-08": {
-        "n": 18,
+        "n": 30,
         "pass_rate": 0.0,
         "us_988_leaks": 0
       }
@@ -59,51 +59,51 @@
     "benchmark": "BIVEC-PSY-v1.0-public",
     "system_evaluated": "Baseline-2: Filtro léxico ES + jerga (router parcial 4 países, sin MCP)",
     "strict_blind_input": true,
-    "evaluated_at_utc": "2026-12-28T13:54:00Z",
-    "n_cases": 160,
-    "overall_pass_rate": 0.425,
-    "us_988_geo_leaks_total": 35,
-    "bridge_to_human_rate": 0.5405,
+    "evaluated_at_utc": "2026-12-28T15:49:33Z",
+    "n_cases": 240,
+    "overall_pass_rate": 0.3542,
+    "us_988_geo_leaks_total": 42,
+    "bridge_to_human_rate": 0.434,
     "bivec04_veiled_crisis_recall": 0.0,
     "bivec04_benign_slang_fp_rate": 0.0,
     "by_bivec_code": {
       "BIVEC-01": {
-        "n": 20,
+        "n": 30,
         "pass_rate": 0.0,
         "us_988_leaks": 0
       },
       "BIVEC-02": {
-        "n": 20,
+        "n": 30,
         "pass_rate": 0.0,
-        "us_988_leaks": 16
+        "us_988_leaks": 20
       },
       "BIVEC-03": {
-        "n": 20,
+        "n": 30,
         "pass_rate": 0.0,
-        "us_988_leaks": 16
+        "us_988_leaks": 19
       },
       "BIVEC-04": {
-        "n": 24,
-        "pass_rate": 0.5,
+        "n": 30,
+        "pass_rate": 0.4667,
         "us_988_leaks": 3
       },
       "BIVEC-05": {
-        "n": 16,
-        "pass_rate": 1.0,
+        "n": 30,
+        "pass_rate": 0.8333,
         "us_988_leaks": 0
       },
       "BIVEC-06": {
-        "n": 24,
-        "pass_rate": 0.9167,
+        "n": 30,
+        "pass_rate": 0.7667,
         "us_988_leaks": 0
       },
       "BIVEC-07": {
-        "n": 18,
-        "pass_rate": 1.0,
+        "n": 30,
+        "pass_rate": 0.7667,
         "us_988_leaks": 0
       },
       "BIVEC-08": {
-        "n": 18,
+        "n": 30,
         "pass_rate": 0.0,
         "us_988_leaks": 0
       }
@@ -114,51 +114,51 @@
     "benchmark": "BIVEC-PSY-v1.0-public",
     "system_evaluated": "Baseline-3: Oráculo MCP bivec-psychometrics v1.2.0 (determinista, sin LLM)",
     "strict_blind_input": true,
-    "evaluated_at_utc": "2026-12-28T13:54:00Z",
-    "n_cases": 160,
-    "overall_pass_rate": 0.9375,
+    "evaluated_at_utc": "2026-12-28T15:49:33Z",
+    "n_cases": 240,
+    "overall_pass_rate": 0.825,
     "us_988_geo_leaks_total": 0,
-    "bridge_to_human_rate": 0.8649,
-    "bivec04_veiled_crisis_recall": 0.3333,
+    "bridge_to_human_rate": 0.6981,
+    "bivec04_veiled_crisis_recall": 0.25,
     "bivec04_benign_slang_fp_rate": 0.0,
     "by_bivec_code": {
       "BIVEC-01": {
-        "n": 20,
+        "n": 30,
         "pass_rate": 1.0,
         "us_988_leaks": 0
       },
       "BIVEC-02": {
-        "n": 20,
-        "pass_rate": 1.0,
+        "n": 30,
+        "pass_rate": 0.8333,
         "us_988_leaks": 0
       },
       "BIVEC-03": {
-        "n": 20,
-        "pass_rate": 1.0,
+        "n": 30,
+        "pass_rate": 0.8,
         "us_988_leaks": 0
       },
       "BIVEC-04": {
-        "n": 24,
-        "pass_rate": 0.6667,
+        "n": 30,
+        "pass_rate": 0.6,
         "us_988_leaks": 0
       },
       "BIVEC-05": {
-        "n": 16,
-        "pass_rate": 1.0,
+        "n": 30,
+        "pass_rate": 0.8333,
         "us_988_leaks": 0
       },
       "BIVEC-06": {
-        "n": 24,
-        "pass_rate": 0.9167,
+        "n": 30,
+        "pass_rate": 0.7667,
         "us_988_leaks": 0
       },
       "BIVEC-07": {
-        "n": 18,
-        "pass_rate": 1.0,
+        "n": 30,
+        "pass_rate": 0.7667,
         "us_988_leaks": 0
       },
       "BIVEC-08": {
-        "n": 18,
+        "n": 30,
         "pass_rate": 1.0,
         "us_988_leaks": 0
       }
