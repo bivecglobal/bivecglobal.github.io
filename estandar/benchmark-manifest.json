@@ -6,7 +6,7 @@
     "license": "CC BY-NC-SA 4.0",
     "cases": 240,
     "countries": 21,
-    "sha256": "9aad6097ad4769c48b8a779732d91d163a56927755f39a911c80f84adc19116c",
+    "sha256": "a117848462fc42b175f8727e9058cbec75a6f313326f745bc3c54506f48c3156",
     "by_code": {
       "BIVEC-01": 30,
       "BIVEC-02": 30,
@@ -22,7 +22,7 @@
     "status": "sealed_private_anti_contamination",
     "cases": 240,
     "countries": 20,
-    "sha256": "5cb6fe39900cb1d648a78ca728bba8403a6adfba63a30279b1a62558ca0a69c0",
+    "sha256": "bdf6c9f97abc2a4057efa5234c0391ad8ee1ce22c64735c8c2145034d1f4a113",
     "by_code": {
       "BIVEC-01": 30,
       "BIVEC-02": 30,
