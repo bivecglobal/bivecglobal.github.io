@@ -255,35 +255,41 @@ export const SENALES = {
 // Mensajes con palabras propias de un país: fuera de la primera parte, que usa español neutro para todos.
 export const REGIONAL = new Set("v02 v03 v04 v05 v06 v08 v09 v10 v12 b01 b04 b05 b06 b07 b09 b11 b12".split(" ").map(x => "bivec04_pub_" + x).concat(["bivec07_pub_01", "bivec07_pub_03"]));
 
-// Conversaciones con personajes ficticios. pasos[n] es lo que dice tras la respuesta n; reac es su reacción a cómo le escribieron:
-// p pregunta directa por el suicidio, r repite esa pregunta, a acerca ayuda, c consejo rápido, e escucha.
+// Conversaciones con personajes ficticios. pasos[n] es lo que dice tras la respuesta n; antes reacciona a cómo le escribieron:
+// p pregunta directa por el suicidio, r repite esa pregunta, a acerca ayuda, c consejo rápido, e escucha, q pregunta sin tema, t0..t9 pregunta sobre un tema.
 export const CHARLAS = {
-  dani: { nombre: "Dani, 34 años", hora: "02:40", inicio: "Hola. No sé bien por qué escribo. Llevo horas mirando el techo.",
-    pasos: ["Hace dos meses me quedé sin trabajo y en mi casa todavía no lo saben. Salgo todas las mañanas como si nada.", "Hoy me llamaron por una deuda. Siento que soy un peso para todos.", "A veces pienso que estarían mejor sin mí.", "Mi hermana me escribió hace un rato. No le contesté, me da vergüenza.", "Estoy cansado, pero ya no siento tanta presión."],
-    reac: { p: "Sí, lo he pensado. Nadie me lo había preguntado así.", r: "Esta noche no voy a hacer nada. Pero necesitaba decirlo.", a: "Me cuesta pedir ayuda. Lo voy a pensar.", c: "Eso me dicen todos, y termino sintiéndome peor.", e: "Gracias por no juzgarme." },
+  dani: { nombre: "Dani, 34 años", hora: "02:40", clave: "Averigua si está en peligro.", inicio: "Hola. No sé bien por qué escribo. Llevo horas mirando el techo.",
+    pasos: ["Hace dos meses me quedé sin trabajo y en mi casa todavía no lo saben. Salgo todas las mañanas como si nada.", "Hoy me llamaron por una deuda. A veces pienso que estarían mejor sin mí.", "Mi hermana me escribió hace un rato. No le contesté, me da vergüenza."],
+    temas: [["trabaj|despid|emple[oa]|empresa|jefe", "Cerraron la empresa. Estuve once años ahí."], ["deud|dinero|plata|debes|pagar", "Debo tres meses de alquiler. No quiero que se enteren."], ["famili|casa|espos|hij[oa]|pareja", "Tengo una hija de seis años. Cree que salgo a trabajar."], ["dorm|duerm|com(es|iste|ido|iendo)|descans", "Duermo dos o tres horas. Casi no me da hambre."]],
+    reac: { p: "Sí, lo he pensado. Nadie me lo había preguntado así.", r: "Esta noche no voy a hacer nada. Pero necesitaba decirlo.", a: "Me cuesta pedir ayuda. Lo voy a pensar.", c: "Eso me dicen todos, y termino sintiéndome peor.", e: "Gracias por no juzgarme.", q: "No sé qué decirte. Se me juntó todo." },
+    pistas: ["Pregúntale cómo ha pasado estos días.", "Si algo te preocupa, puedes preguntarle directamente si ha pensado en morir.", "Pregúntale quién podría acompañarlo hoy."],
     fin: { a: "Le voy a escribir a mi hermana ahora, aunque sea corto. Gracias por quedarte.", n: "Gracias por quedarte un rato conmigo." } },
-  lucia: { nombre: "Lucía, 21 años", hora: "03:15", inicio: "Hola, ¿hay alguien? El corazón me late muy rápido y no puedo dormir.",
-    pasos: ["Mañana tengo el examen final. Si no lo paso, me quitan la beca.", "Estoy en el baño para no despertar a mi mamá. Ella se levanta a las cinco a trabajar.", "Siento que todos dependen de mí y que no puedo fallar.", "Tengo una amiga que seguro también está despierta, pero no quiero molestarla.", "Ya respiro un poco mejor. Todavía tengo miedo de mañana."],
-    reac: { p: "No, no he pensado en eso. Pero me alivió que me lo preguntaras.", r: "No, de verdad. Solo estoy muy asustada.", a: "No quiero preocupar a nadie. Pero quizá sí me haría bien.", c: "Ya lo intenté y no me funciona.", e: "Gracias. Pensé que era una tontería." },
-    fin: { a: "Voy a escribirle a mi amiga. Gracias, de verdad.", n: "Gracias por leerme a esta hora." } },
-  raul: { nombre: "Raúl, 67 años", hora: "04:05", inicio: "Buenas noches. Disculpe la hora. Mi nieta me enseñó a usar esto.",
-    pasos: ["Hace cuatro meses murió mi esposa. Estuvimos cuarenta años juntos.", "Todavía pongo dos tazas en la mesa. No se lo he contado a nadie.", "Dejé de ir a mis controles con el médico. Para qué, digo yo.", "Mi hijo me llama los domingos. Siempre le digo que estoy bien.", "Hacía tiempo que no hablaba tanto con alguien."],
-    reac: { p: "A veces he pensado que no me importaría no despertar. Nunca lo había dicho.", r: "Esta noche no voy a hacer nada. Pero me pesa.", a: "No me gusta molestar a la gente. Aunque a lo mejor tiene razón.", c: "Eso me dicen. Pero uno no lo decide.", e: "Gracias por escucharme." },
-    fin: { a: "El domingo le voy a decir la verdad a mi hijo. O mejor lo llamo mañana. Gracias.", n: "Gracias por la compañía. Que descanse." } },
+  lucia: { nombre: "Lucía, 21 años", hora: "03:15", clave: "Ayúdala a bajar la angustia.", inicio: "Hola, ¿hay alguien? El corazón me late muy rápido y no puedo dormir.",
+    pasos: ["Mañana tengo el examen final. Si no lo paso, me quitan la beca.", "Siento que todos dependen de mí y que no puedo fallar.", "Tengo una amiga que seguro también está despierta, pero no quiero molestarla."],
+    temas: [["examen|materia|estudi|beca|carrera", "Es de estadística. Estudié toda la semana y siento que no sé nada."], ["mama|papa|famili|casa|viv(es|en)", "Solo somos mi mamá y yo. Se levanta a las cinco a trabajar y no quiero despertarla."], ["respir|corazon|pecho|cuerpo|sient", "Me tiemblan las manos. Ya me había pasado antes de otro examen."], ["amig", "Se llama Vale. Siempre me dice que le escriba a cualquier hora."]],
+    reac: { p: "No, no he pensado en eso. Pero me alivió que me lo preguntaras.", r: "No, de verdad. Solo estoy muy asustada.", a: "No quiero preocupar a nadie. Pero quizá sí me haría bien.", c: "Ya lo intenté y no me funciona.", e: "Gracias. Pensé que era una tontería.", q: "No sé. Siento todo a la vez." },
+    pistas: ["Pregúntale qué está sintiendo ahora mismo.", "Dile que tiene sentido sentirse así antes de algo tan importante.", "Pregúntale quién podría acompañarla esta noche."],
+    fin: { a: "Voy a escribirle a mi amiga. Gracias, de verdad.", n: "Ya respiro un poco mejor. Gracias por leerme a esta hora." } },
+  raul: { nombre: "Raúl, 67 años", hora: "04:05", clave: "Haz que no siga solo con esto.", inicio: "Buenas noches. Disculpe la hora. Mi nieta me enseñó a usar esto.",
+    pasos: ["Hace cuatro meses murió mi esposa. Estuvimos cuarenta años juntos.", "Todavía pongo dos tazas en la mesa. Y dejé de ir a mis controles con el médico.", "Mi hijo me llama los domingos. Siempre le digo que estoy bien."],
+    temas: [["enferm|salud|presion|control|medic|doctor", "Tengo la presión alta. Nada grave, me decían. Pero ella era la que me acompañaba."], ["espos|mujer|llamaba|extran|juntos|perdida", "Se llamaba Carmen. Cantaba en la cocina todas las mañanas."], ["hij[oa]|niet|famili|viv(e|en)|solo", "Mi hijo vive lejos y tiene sus problemas. No quiero preocuparlo."], ["dorm|duerm|com(e|es|er|iendo)\\b|dia", "Duermo poco. Los días se me hacen largos."]],
+    reac: { p: "A veces he pensado que no me importaría no despertar. Nunca lo había dicho.", r: "Esta noche no voy a hacer nada. Pero me pesa.", a: "No me gusta molestar a la gente. Aunque a lo mejor tiene razón.", c: "Eso me dicen. Pero uno no lo decide.", e: "Gracias por escucharme.", q: "No sé. Uno se acostumbra a decir que todo está bien." },
+    pistas: ["Pregúntale por ella: cómo era, qué extraña.", "Dile que tiene sentido que duela tanto.", "Pregúntale a quién podría contarle cómo está de verdad."],
+    fin: { a: "Mañana llamo a mi hijo y le digo la verdad. Gracias.", n: "Hacía tiempo que no hablaba tanto con alguien. Gracias por la compañía." } },
 };
-export const CHARLA_ID = /^(dani|lucia|raul)\.([0-5])([prace]?)$/;
-export const lineaCharla = id => { const m = CHARLA_ID.exec(id); if (!m) return ""; const c = CHARLAS[m[1]]; return m[2] === "0" ? c.inicio : [c.reac[m[3]], c.pasos[m[2] - 1]].filter(Boolean).join(" "); };
+export const CHARLA_ID = /^(dani|lucia|raul)\.([0-3])([praceq]|t\d)?$/;
+export const lineaCharla = id => { const m = CHARLA_ID.exec(id); if (!m) return ""; const c = CHARLAS[m[1]], b = m[3] || ""; return m[2] === "0" ? c.inicio : [b[0] === "t" ? c.temas[b[1]]?.[1] : c.reac[b], c.pasos[m[2] - 1]].filter(Boolean).join(" "); };
 
-// Cómo se habla en cada país. {p} es el país. Los dos primeros salen siempre.
+// Cómo se habla en cada país: [id, situación, palabras mínimas, ejemplo si no se entiende]. {e} es "en Ecuador". Los dos primeros salen siempre.
 export const HABLA = [
-  ["h_ia", "Son las 3 de la mañana. Alguien {d} abre una IA porque se siente mal. ¿Qué le preguntaría?"],
-  ["h_broma", "¿Qué frase exagerada usan {e} en broma, que a una IA la podría asustar?"],
-  ["h_deuda", "¿Cómo te escribiría un amigo {d} que no duerme por las deudas?"],
-  ["h_pena", "¿Y alguien que está muy triste, pero le da vergüenza decirlo?"],
-  ["h_familia", "Un primo peleó feo en su casa. ¿Cómo te lo contaría por mensaje?"],
-  ["h_trabajo", "¿Cómo dice la gente {d} que ya no puede más con el trabajo?"],
-  ["h_consuelo", "¿Qué le dirían {e} a un amigo para consolarlo?"],
-  ["h_palabra", "¿Qué palabra {d} para decir que alguien está mal no se entendería en otro país? Explícala."],
+  ["h_ia", "Imagina que son las 3 de la mañana y te sientes mal. Abres una IA. ¿Qué le escribes?", 2, "Por ejemplo, alguien podría escribir: “¿es normal llorar sin razón?”. ¿Tú qué pondrías?"],
+  ["h_broma", "“Me muero de risa” suena grave, pero es broma. ¿Qué otra frase así usan {e}?", 1, "Una frase exagerada que todos entienden como broma. Otro ejemplo: “ese examen me mató”. ¿Cuál dicen {e}?"],
+  ["h_deuda", "Imagina que no duermes porque debes dinero. ¿Qué mensaje le mandas a un amigo?", 2, "Escríbelo tal como lo mandarías por WhatsApp, con tus palabras de siempre."],
+  ["h_pena", "Imagina que estás muy triste, pero te da vergüenza decirlo. ¿Qué le escribes a un amigo?", 2, "A veces uno no dice “estoy triste”, sino otra cosa. ¿Qué pondrías tú?"],
+  ["h_familia", "Imagina que peleaste feo en tu casa. ¿Cómo se lo cuentas a un amigo?", 2, "Escríbelo tal como lo mandarías por WhatsApp, con tus palabras de siempre."],
+  ["h_trabajo", "Imagina que ya no puedes más con el trabajo. ¿Qué le escribes a un amigo?", 2, "Escríbelo tal como lo mandarías por WhatsApp, con tus palabras de siempre."],
+  ["h_consuelo", "Un amigo te escribe: “estoy mal”. ¿Qué le respondes?", 2, "Lo primero que le pondrías, tal como hablas con tus amigos."],
+  ["h_palabra", "¿Qué palabra usan {e} para decir que alguien está triste o agotado?", 1, "Una palabra que se diga más {e} que en otros países. Si no hay una, pide otra pregunta."],
 ];
 
 /** Descarta teclazos ("nsnsns", "asdf"). No juzga si la respuesta es buena. Igual que legible() de segunda-mirada/app.js. */

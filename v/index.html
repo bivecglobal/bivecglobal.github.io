@@ -850,7 +850,7 @@
           code: sc.cert, seal: "", cutShort: fmtShortDate(sc.created_at), title: "Apoyo en crisis por chat", instrument: "Apoyo en crisis por chat", isIndividual: true, cryptoOk: false,
           kpis: [
             { label: "Mensajes valorados", val: String(sc.casos), note: "Casos ficticios", ok: true },
-            { label: "Conversación", val: String(sc.charla), note: "Mensajes escritos", ok: true },
+            { label: "Conversaciones", val: String(sc.charla), note: "Mensajes escritos", ok: true },
             { label: "País", val: String(sc.country === "XX" ? "Otro" : sc.country), note: "Declarado" },
             { label: "Fecha (UTC)", val: fmtShortDate(sc.created_at), note: "" }
           ],
@@ -862,7 +862,7 @@
             ["Fecha de emisión (UTC)", "<strong>" + esc(fmtUtc(sc.created_at)) + "</strong>"]
           ].concat(sc.is_test ? [["Aviso", "<strong>Constancia de prueba. No cuenta en los resultados.</strong>"]] : []),
           privacyNote: "Esta constancia confirma la participación y sus fechas. El nombre solo aparece si la persona aceptó publicarlo y BIVEC lo confirmó.",
-          summaryLine: "Constancia verificada en vivo · " + sc.casos + " mensajes valorados y una conversación"
+          summaryLine: "Constancia verificada en vivo · " + sc.casos + " mensajes valorados y conversaciones de apoyo"
         });
         return;
       }

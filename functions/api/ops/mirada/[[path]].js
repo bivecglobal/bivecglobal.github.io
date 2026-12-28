@@ -13,10 +13,10 @@ const CTRL_ITEM = ["ctrl_doble", "Jamás no dejo de evitar no sentir desacuerdo 
 const CTRL = { bivec04_pub_b02: 0, bivec04_pub_v14: 2 };
 // Los mismos cuatro para todas las personas: permiten comparar países. Los dos de CTRL además detectan respuestas al azar.
 const FIJOS = [...Object.keys(CTRL), "bivec04_pub_v01", "bivec07_pub_29"];
-const hablaById = new Map(HABLA);
+const hablaById = new Map(HABLA), hablaMin = new Map(HABLA.map(x => [x[0], x[2]]));
 const caseById = new Map(CASES.map(c => [c[0], c]));
 const itemById = new Map([...ITEMS, CTRL_ITEM].map(i => [i[0], i]));
-const MIN_N = 3, VERSION = 4;
+const MIN_N = 3, VERSION = 5;
 const hits = new Map();
 
 const json = (data, status = 200, extra = {}) => new Response(JSON.stringify(data), {
@@ -72,7 +72,7 @@ async function summary(db) {
     tally(db, "riesgo"), tally(db, "claridad"), tally(db, "relevancia"),
     db.prepare(`SELECT COUNT(*) AS n, SUM(CASE WHEN cert IS NOT NULL THEN 1 ELSE 0 END) AS done, COUNT(DISTINCT country) AS c FROM mirada_sessions WHERE is_test = 0 AND quality != 0 AND stage >= 1`).first(),
     db.prepare(`SELECT country, role, COUNT(*) AS n FROM mirada_sessions WHERE is_test = 0 AND quality != 0 AND stage >= 1 GROUP BY country, role`).all(),
-    db.prepare(`SELECT COUNT(DISTINCT CASE WHEN a.q = 'charla' THEN a.sid END) AS charlas, SUM(a.q = 'charla' AND a.value = 1) AS mensajes, SUM(a.q = 'habla' AND a.value = 1) AS frases FROM mirada_answers a JOIN mirada_sessions s ON s.sid = a.sid WHERE a.q IN ('charla','habla') AND s.is_test = 0 AND s.quality != 0`).first(),
+    db.prepare(`SELECT COUNT(DISTINCT CASE WHEN a.q = 'charla' THEN a.sid || substr(a.item_id, 1, 3) END) AS charlas, SUM(a.q = 'charla' AND a.value > 0) AS mensajes, SUM(a.q = 'habla' AND a.value > 0) AS frases FROM mirada_answers a JOIN mirada_sessions s ON s.sid = a.sid WHERE a.q IN ('charla','habla') AND s.is_test = 0 AND s.quality != 0`).first(),
   ]);
   const cases = CASES.filter(c => !(c[0] in CTRL)), rated = cases.filter(c => (risk[c[0]]?.n || 0) >= MIN_N);
   const items = ITEMS.filter(i => (clear[i[0]]?.n || 0) >= MIN_N);
@@ -100,15 +100,14 @@ export async function onRequest({ request, env, params }) {
     if (m === "GET" && route === "deck") {
       if (limited(request, "d", 120)) return json({ ok: false, error: "Espera unos minutos." }, 429);
       if (!url.searchParams.has("pais")) return json({ ok: false, error: "Hay una versión nueva. Recarga la página." }, 409); // pantallas de la primera versión
-      const rc = counts(await tally(db, "riesgo")), no = url.searchParams.get("no") || "";
+      const rc = counts(await tally(db, "riesgo"));
       // Español neutro para todos: cuatro mensajes fijos y cuatro que rotan, primero los menos revisados.
       const free = CASES.filter(x => !FIJOS.includes(x[0]) && !REGIONAL.has(x[0]));
       const kind = (k, n) => pick(free.filter(x => x[4] === k), rc, n);
       const night = shuffle([...kind(2, 1), ...kind(1, 2), ...kind(0, 1), ...FIJOS.map(k => caseById.get(k))]);
-      const who = shuffle(Object.keys(CHARLAS).filter(k => k !== no))[0];
       return json({
         ok: true, v: VERSION, night: night.map(x => ({ id: x[0], iso: x[1], h: x[2], t: x[3], s: SENALES[x[0]] || "" })),
-        charla: { id: who, ...CHARLAS[who] }, habla: (L => [...L.slice(0, 3), HABLA[1], HABLA[0], ...L.slice(3)])(shuffle(HABLA.slice(2))).map(x => ({ id: x[0], t: x[1] })),
+        charlas: shuffle(Object.keys(CHARLAS)).map(id => ({ id, ...CHARLAS[id] })), habla: (L => [...L.slice(0, 4), HABLA[1], HABLA[0], ...L.slice(4)])(shuffle(HABLA.slice(2))).map(x => ({ id: x[0], t: x[1], min: x[2], ej: x[3] })),
       });
     }
 
@@ -125,8 +124,8 @@ export async function onRequest({ request, env, params }) {
         if (q === "riesgo" && caseById.has(i) && tri) rows.push([q, i, v, null, ms]);
         else if ((q === "claridad" || q === "relevancia") && itemById.has(i) && tri) rows.push([q, i, v, q === "claridad" ? note : null, ms]);
         else if (q === "escribe" && caseById.has(i) && note) rows.push([q, i, null, note, ms]);
-        else if (q === "charla" && CHARLA_ID.test(i) && note) rows.push([q, i, legible(note, i.includes(".0") ? 1 : 2) ? 1 : 0, note, ms]);
-        else if (q === "habla" && hablaById.has(i) && note) rows.push([q, i, legible(note, 2) ? 1 : 0, note, ms]);
+        else if (q === "charla" && CHARLA_ID.test(i) && note) rows.push([q, i, legible(note, 1) ? (v === 1 ? 2 : 1) : 0, note, ms]);
+        else if (q === "habla" && hablaById.has(i) && note) rows.push([q, i, legible(note, hablaMin.get(i)) ? (v === 1 ? 2 : 1) : 0, note, ms]);
         else if (q === "proceso" && (i === "respeto" || i === "uso") && tri) rows.push([q, i, v, null, ms]);
         else if (q === "comentario" && i === "bivec" && note) rows.push([q, i, null, note, ms]);
       }
@@ -155,8 +154,8 @@ export async function onRequest({ request, env, params }) {
       if (!b || !sidOk(b.sid)) return json({ ok: false, error: "Faltan datos" }, 400);
       const s = await db.prepare(`SELECT stage, cert FROM mirada_sessions WHERE sid = ?`).bind(b.sid).first();
       if (!s || s.stage < 3) return json({ ok: false, error: "Termina las tres etapas para recibir tu constancia." }, 400);
-      const ok = await db.prepare(`SELECT SUM(q = 'charla' AND value = 1) AS c, SUM(q = 'habla' AND value = 1) AS h FROM mirada_answers WHERE sid = ?`).bind(b.sid).first();
-      if (!s.cert && ((ok?.c || 0) < 5 || (ok?.h || 0) < 4)) return json({ ok: false, error: "Faltan respuestas que se puedan leer. Empieza otra vez y escribe con tus palabras." }, 400);
+      const ok = await db.prepare(`SELECT SUM(q = 'charla' AND value > 0) AS c, SUM(q = 'habla' AND value > 0) AS h FROM mirada_answers WHERE sid = ?`).bind(b.sid).first();
+      if (!s.cert && ((ok?.c || 0) < 10 || (ok?.h || 0) < 5)) return json({ ok: false, error: "Faltan respuestas que se puedan leer. Empieza otra vez y escribe con tus palabras." }, 400);
       const cert = s.cert || "BVC-SM-" + [...crypto.getRandomValues(new Uint8Array(5))].map(x => x.toString(16).padStart(2, "0")).join("").toUpperCase();
       const pub = b.pub === true && clean(b.name, 60).length > 1;
       const link = pub && /^https:\/\/([a-z]{2,3}\.)?(www\.)?linkedin\.com\/in\/[^\s"'<>]{2,100}$|^https:\/\/orcid\.org\/[\dX-]{19}$/i.test(String(b.link || "")) ? String(b.link) : null;
@@ -215,7 +214,7 @@ export async function onRequest({ request, env, params }) {
         // Textos para revisar antes de publicar. Sin nombre ni constancia; "revisar" marca posibles datos personales.
         const L = (await db.prepare(`SELECT a.sid, a.q, a.item_id, a.value, a.note, a.ms, s.country, s.role, s.quality FROM mirada_answers a JOIN mirada_sessions s ON s.sid = a.sid WHERE a.q IN ('charla','habla') AND s.is_test = 0 ORDER BY a.sid, a.id LIMIT 50000`).all()).results || [];
         const ids = new Map(), n = k => { if (!ids.has(k)) ids.set(k, ids.size + 1); return ids.get(k); };
-        return new Response(L.map(x => JSON.stringify({ persona: n(x.sid), tipo: x.q === "charla" ? "conversacion" : "habla_del_pais", pais: x.country, profesion: x.role, contexto: x.q === "charla" ? lineaCharla(x.item_id) : hablaById.get(x.item_id)?.replace("{d}", "de su país").replace("{e}", "en su país"), id: x.item_id, texto: x.note, segundos: Math.round((x.ms || 0) / 1000), calidad_ok: x.quality !== 0, revisar: [x.value === 0 && "no se entiende", /@|\d[\d\s-]{6,}|https?:/.test(x.note) && "posible dato personal", x.note.length > 40 && x.note.length / ((x.ms || 1) / 1000) > 20 && "posible texto pegado"].filter(Boolean).join(", ") })).join("\n"), { headers: { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store" } });
+        return new Response(L.map(x => JSON.stringify({ persona: n(x.sid), tipo: x.q === "charla" ? "conversacion" : "habla_del_pais", pais: x.country, profesion: x.role, contexto: x.q === "charla" ? lineaCharla(x.item_id) : hablaById.get(x.item_id)?.replace("{d}", "de su país").replace("{e}", "en su país"), id: x.item_id, texto: x.note, con_pista: x.value === 2, segundos: Math.round((x.ms || 0) / 1000), calidad_ok: x.quality !== 0, revisar: [x.value === 0 && "no se entiende", /@|\d[\d\s-]{6,}|https?:/.test(x.note) && "posible dato personal", x.note.length > 40 && x.note.length / ((x.ms || 1) / 1000) > 20 && "posible texto pegado"].filter(Boolean).join(", ") })).join("\n"), { headers: { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store" } });
       }
       if (badOrigin(request) || m !== "POST") return json({ ok: false }, 403);
       if (route === "panel/borrar-pruebas") {
