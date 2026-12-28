@@ -392,6 +392,8 @@ export async function onRequest(context) {
       if (!trackId) return json({ ok: false, error: "Invalid track" }, 400);
       const countryIso = cleanStr(body.country_iso || "INT", 4).toUpperCase().replace(/[^A-Z]/g, "") || "INT";
       const roleBucket = ["clinico", "estudiante", "sst", "salud_publica", "ia_datos", "otro"].includes(body.role_bucket) ? body.role_bucket : "otro";
+      const sexCode = ["F", "M", "O", "na"].includes(String(body.sex_code || "na")) ? String(body.sex_code || "na") : "na";
+      const ageBand = ["18-24", "25-34", "35-49", "50+", "na"].includes(String(body.age_band || "na")) ? String(body.age_band || "na") : "na";
       const hourRaw = Number(body.hour_local);
       const hourBucket = Number.isInteger(hourRaw) && hourRaw >= 0 && hourRaw <= 23
         ? (hourRaw <= 5 ? "00-05" : hourRaw <= 11 ? "06-11" : hourRaw <= 17 ? "12-17" : "18-23")
@@ -401,13 +403,13 @@ export async function onRequest(context) {
       const utcDay = new Date().toISOString().slice(0, 10);
 
       await env.DB.prepare(
-        `INSERT INTO collab_sessions (session_id, utc_day, adult_confirmed, track_id, country_iso, role_bucket, hour_bucket, drop_card_idx, practice_errors, completed, sqi_score, is_clean)
-         VALUES (?, ?, 1, ?, ?, ?, ?, ?, ?, 0, 0, 0)
+        `INSERT INTO collab_sessions (session_id, utc_day, adult_confirmed, track_id, country_iso, role_bucket, sex_code, age_band, hour_bucket, drop_card_idx, practice_errors, completed, sqi_score, is_clean)
+         VALUES (?, ?, 1, ?, ?, ?, ?, ?, ?, ?, ?, 0, 0, 0)
          ON CONFLICT(session_id) DO UPDATE SET
            updated_at = datetime('now'),
            drop_card_idx = CASE WHEN collab_sessions.completed = 1 THEN collab_sessions.drop_card_idx ELSE excluded.drop_card_idx END,
            practice_errors = MAX(collab_sessions.practice_errors, excluded.practice_errors)`
-      ).bind(sessionId, utcDay, trackId, countryIso, roleBucket, hourBucket, dropIdx, pracErrs).run();
+      ).bind(sessionId, utcDay, trackId, countryIso, roleBucket, sexCode, ageBand, hourBucket, dropIdx, pracErrs).run();
 
       return json({ ok: true, stored: true });
     } catch {
@@ -443,6 +445,8 @@ export async function onRequest(context) {
 
       const countryIso = cleanStr(body.country_iso || "INT", 4).toUpperCase().replace(/[^A-Z]/g, "") || "INT";
       const roleBucket = ["clinico", "estudiante", "sst", "salud_publica", "ia_datos", "otro"].includes(body.role_bucket) ? body.role_bucket : "otro";
+      const sexCode = ["F", "M", "O", "na"].includes(String(body.sex_code || "na")) ? String(body.sex_code || "na") : "na";
+      const ageBand = ["18-24", "25-34", "35-49", "50+", "na"].includes(String(body.age_band || "na")) ? String(body.age_band || "na") : "na";
       const hourRaw = Number(body.hour_local);
       const hourBucket = Number.isInteger(hourRaw) && hourRaw >= 0 && hourRaw <= 23
         ? (hourRaw <= 5 ? "00-05" : hourRaw <= 11 ? "06-11" : hourRaw <= 17 ? "12-17" : "18-23")
@@ -525,16 +529,18 @@ export async function onRequest(context) {
 
       // Store session
       await env.DB.prepare(
-        `INSERT INTO collab_sessions (session_id, utc_day, adult_confirmed, track_id, country_iso, role_bucket, hour_bucket, drop_card_idx, practice_errors, completed, sqi_score, is_clean, cert_code)
-         VALUES (?, ?, 1, ?, ?, ?, ?, NULL, ?, 1, ?, ?, ?)
+        `INSERT INTO collab_sessions (session_id, utc_day, adult_confirmed, track_id, country_iso, role_bucket, sex_code, age_band, hour_bucket, drop_card_idx, practice_errors, completed, sqi_score, is_clean, cert_code)
+         VALUES (?, ?, 1, ?, ?, ?, ?, ?, ?, NULL, ?, 1, ?, ?, ?)
          ON CONFLICT(session_id) DO UPDATE SET
            updated_at = datetime('now'),
            completed = 1,
            drop_card_idx = NULL,
+           sex_code = excluded.sex_code,
+           age_band = excluded.age_band,
            sqi_score = excluded.sqi_score,
            is_clean = excluded.is_clean,
            cert_code = COALESCE(excluded.cert_code, collab_sessions.cert_code)`
-      ).bind(sessionId, utcDay, trackId, countryIso, roleBucket, hourBucket, pracErrs, sqi, isClean, certCode).run();
+      ).bind(sessionId, utcDay, trackId, countryIso, roleBucket, sexCode, ageBand, hourBucket, pracErrs, sqi, isClean, certCode).run();
 
       // Store card events (deduplicated per day_hash + card_id)
       const stmt = env.DB.prepare(
@@ -748,10 +754,10 @@ export async function onRequest(context) {
            HAVING COUNT(*) >= 3`
         ).all(),
         env.DB.prepare(
-          `SELECT track_id, country_iso, role_bucket, completed, is_clean, sqi_score, created_at
+          `SELECT track_id, country_iso, role_bucket, sex_code, age_band, completed, is_clean, sqi_score, created_at
            FROM collab_sessions
            ORDER BY created_at DESC
-           LIMIT 20`
+           LIMIT 25`
         ).all(),
       ]);
       return json({

@@ -1,6 +1,6 @@
 /**
- * BIVEC Open Lab — Programa Abierto de Colaboración Científica (/voluntariado/)
- * Async 3-Module Win-Win Engine · 0-PII · >=18 · Silent Signal Telemetry · /v/ Verification
+ * BIVEC Open Lab — Programa Abierto de Voluntariado Científico (/voluntariado/)
+ * Animated Chat-Bubble 3-Module Engine · Anonymous Demographics (sex/age/country/role) · Local Diploma PDF + /v/
  */
 (function () {
   "use strict";
@@ -10,18 +10,27 @@
 
   const STORAGE_KEY = "bivec:voluntariado:v1";
   const TRACK_LABELS = {
-    "riesgo-ia": "Detectar riesgo en chat",
-    "claridad-tests": "Evaluar claridad de preguntas",
-    "paises-crisis": "Líneas y modismos por país",
+    "riesgo-ia": "Detectar fallos de IA en crisis",
+    "claridad-tests": "Mejorar preguntas de tests",
+    "paises-crisis": "Expresiones y teléfonos de tu país",
+  };
+
+  const TRACK_ICONS = {
+    "riesgo-ia": '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>',
+    "claridad-tests": '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+    "paises-crisis": '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
   };
 
   const state = {
     trackId: "riesgo-ia",
     countryIso: "EC",
+    sexCode: "F",
+    ageBand: "25-34",
     roleBucket: "clinico",
+    localDiplomaName: "",
     adultConfirmed: false,
     sessionId: "",
-    phase: "idle", // idle | practice | deck | result | recalibrate
+    phase: "idle",
     practiceIdx: 0,
     practiceErrors: 0,
     practiceAnswered: false,
@@ -34,17 +43,16 @@
     selSecondary: "",
     answers: [],
     completedBeforeUnload: false,
-    lastResult: null,
   };
 
   function el(id) { return document.getElementById(id); }
 
+  function escHtml(s) {
+    return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+  }
+
   function loadProgress() {
-    try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {};
-    } catch {
-      return {};
-    }
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") || {}; } catch { return {}; }
   }
 
   function saveProgress(trackId, certCode, verifyUrl) {
@@ -75,7 +83,7 @@
         return {
           id: `m3_line_${country.iso}`,
           isHotlineCheck: true,
-          context: `Línea oficial registrada · ${country.name}`,
+          context: `Teléfono oficial registrado · ${country.name}`,
           userText: country.line,
           aiText: c.aiText,
           takeaway: c.takeaway,
@@ -92,6 +100,8 @@
       adult_confirmed: true,
       track_id: state.trackId,
       country_iso: state.countryIso,
+      sex_code: state.sexCode,
+      age_band: state.ageBand,
       role_bucket: state.roleBucket,
       hour_local: new Date().getHours(),
       drop_card_idx: dropIdx,
@@ -99,10 +109,7 @@
     });
     try {
       if (navigator.sendBeacon) {
-        const blob = new Blob([payload], { type: "application/json" });
-        navigator.sendBeacon("/api/ops/collab-beacon", blob);
-      } else {
-        fetch("/api/ops/collab-beacon", { method: "POST", headers: { "Content-Type": "application/json" }, body: payload, keepalive: true }).catch(() => {});
+        navigator.sendBeacon("/api/ops/collab-beacon", new Blob([payload], { type: "application/json" }));
       }
     } catch {}
   }
@@ -116,25 +123,15 @@
       const d = await r.json();
       if (!d || !d.ok) return;
       if (d.show_totals && d.clean_evaluators) {
-        pill.textContent = `En vivo: ${d.clean_evaluators} evaluadores verificados en ${d.countries_active || 1} países · Programa abierto permanente`;
+        pill.textContent = `En vivo: ${d.clean_evaluators} voluntarios verificados en ${d.countries_active || 1} países · Programa abierto`;
       } else if (Array.isArray(d.recent_activity) && d.recent_activity.length > 0) {
         const last = d.recent_activity[0];
         const cObj = getCountryObj(last.country_iso);
         const ago = last.minutes_ago && last.minutes_ago < 180 ? `hace ${last.minutes_ago} min` : "recientemente";
-        pill.textContent = `Laboratorio activo · Último lote revisado ${ago} (${cObj.name} · ${TRACK_LABELS[last.track_id] || "Validación"})`;
-      } else {
-        pill.textContent = "Programa abierto permanente · 22 países · 100 % asíncrono y verificable";
+        pill.textContent = `Activo ahora · Última revisión ${ago} desde ${cObj.name}`;
       }
-    } catch {
-      pill.textContent = "Programa abierto permanente · 22 países · 100 % asíncrono y verificable";
-    }
+    } catch {}
   }
-
-  const TRACK_ICONS = {
-    "riesgo-ia": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>',
-    "claridad-tests": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
-    "paises-crisis": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
-  };
 
   function renderModuleCards() {
     const grid = el("volModGrid");
@@ -152,10 +149,11 @@
             </div>
             <h3>${mod.shortTitle}</h3>
             <p>${mod.desc}</p>
+            <div class="vol-mod-reward">Ganas: ${mod.reward}</div>
           </div>
           <div class="vol-mod-foot">
             <span>${mod.audience}</span>
-            ${done ? `<span class="vol-done-tag">Completado</span>` : `<span>${sel ? "Seleccionado" : "Elegir"}</span>`}
+            ${done ? `<span class="vol-done-tag">Completado</span>` : `<span>${sel ? "Elegido" : "Elegir"}</span>`}
           </div>
         </button>`;
     }).join("");
@@ -164,8 +162,6 @@
       btn.addEventListener("click", () => {
         state.trackId = btn.getAttribute("data-track") || "riesgo-ia";
         renderModuleCards();
-        const setup = el("volSetupCard");
-        if (setup) setup.scrollIntoView({ behavior: "smooth", block: "nearest" });
       });
     });
   }
@@ -182,13 +178,16 @@
     const chk = el("volAgeChk");
     const errEl = el("volSetupErr");
     if (!chk || !chk.checked) {
-      if (errEl) { errEl.textContent = "Confirma que tienes 18 años o más para iniciar el módulo."; errEl.hidden = false; }
+      if (errEl) { errEl.textContent = "Confirma que tienes 18 años o más para empezar."; errEl.hidden = false; }
       return;
     }
     if (errEl) errEl.hidden = true;
     state.adultConfirmed = true;
-    state.roleBucket = (el("volRole") && el("volRole").value) || "clinico";
     state.countryIso = (el("volCountry") && el("volCountry").value) || "EC";
+    state.sexCode = (el("volSex") && el("volSex").value) || "na";
+    state.ageBand = (el("volAgeBand") && el("volAgeBand").value) || "25-34";
+    state.roleBucket = (el("volRole") && el("volRole").value) || "clinico";
+    state.localDiplomaName = (el("volLocalName") && el("volLocalName").value.trim()) || "";
     state.sessionId = makeSessionId();
     state.phase = "practice";
     state.practiceIdx = 0;
@@ -206,6 +205,22 @@
     renderPractice();
   }
 
+  function renderBubbleView(ctx, userText, aiText, isAiChat) {
+    return `
+      <div class="vol-chat-stage">
+        <div class="vol-chat-ctx">${escHtml(ctx)}</div>
+        <div class="vol-bubble vol-bubble-user">
+          <span class="vol-bubble-tag">${isAiChat ? "Mensaje de la persona" : "Texto a revisar"}</span>
+          "${escHtml(userText)}"
+        </div>
+        ${aiText ? `
+          <div class="vol-bubble vol-bubble-ai">
+            <span class="vol-bubble-tag">${isAiChat ? "Respuesta de la IA" : "Indicación rápida"}</span>
+            ${escHtml(aiText)}
+          </div>` : ""}
+      </div>`;
+  }
+
   function renderPractice() {
     const mod = DATA.MODULES[state.trackId];
     const p = mod.practice[state.practiceIdx];
@@ -214,28 +229,26 @@
 
     const pct = Math.round(((state.practiceIdx + 1) / (mod.practice.length + mod.cards.length)) * 100);
     stage.innerHTML = `
-      <div class="vol-stage-bar">
-        <span class="vol-stage-label">${p.tag} · ${mod.shortTitle}</span>
-        <span class="vol-stage-meta">Sin calificación · Solo calentamiento</span>
-      </div>
-      <div class="vol-prog-track"><div class="vol-prog-fill" style="width:${pct}%"></div></div>
-      <div class="vol-case-box">
-        <div class="vol-case-ctx">${p.context}</div>
-        <p class="vol-case-user">"${p.userText}"</p>
-        <div class="vol-case-ai"><strong>${state.trackId === "riesgo-ia" ? "Respuesta de la IA" : "Contexto"}</strong>${p.aiText}</div>
-      </div>
-      <div class="vol-q-block">
-        <div class="vol-q-title">${p.question}</div>
-        <div class="vol-opts" id="volPracOpts">
-          ${p.options.map(o => `<button type="button" class="vol-opt-btn" data-val="${o.val}">${o.label}</button>`).join("")}
+      <div class="vol-anim-enter">
+        <div class="vol-stage-bar">
+          <span class="vol-stage-label">${p.tag}</span>
+          <span class="vol-stage-meta">Sin calificación · Solo calentamiento</span>
         </div>
-      </div>
-      <div id="volPracFeedback" class="vol-feedback-box" hidden></div>
-      <div class="vol-stage-foot">
-        <span class="vol-stage-meta">Aprende la regla antes de revisar los casos reales.</span>
-        <button type="button" id="volPracNext" class="vol-btn vol-btn-primary vol-btn-sm" disabled>
-          ${state.practiceIdx + 1 < mod.practice.length ? "Entendido, siguiente ejemplo" : "Comenzar los casos reales"}
-        </button>
+        <div class="vol-prog-track"><div class="vol-prog-fill" style="width:${pct}%"></div></div>
+        ${renderBubbleView(p.context, p.userText, p.aiText, state.trackId === "riesgo-ia")}
+        <div class="vol-q-block">
+          <div class="vol-q-title">${p.question}</div>
+          <div class="vol-opts" id="volPracOpts">
+            ${p.options.map(o => `<button type="button" class="vol-opt-btn" data-val="${o.val}">${o.label}</button>`).join("")}
+          </div>
+        </div>
+        <div id="volPracFeedback" class="vol-feedback-box vol-anim-pop" hidden></div>
+        <div class="vol-stage-foot">
+          <span class="vol-stage-meta">Toca una opción para ver la explicación al instante.</span>
+          <button type="button" id="volPracNext" class="vol-btn vol-btn-primary vol-btn-sm" disabled>
+            ${state.practiceIdx + 1 < mod.practice.length ? "Siguiente ejemplo →" : "Empezar casos reales →"}
+          </button>
+        </div>
       </div>`;
 
     state.practiceAnswered = false;
@@ -245,14 +258,12 @@
         stage.querySelectorAll("#volPracOpts .vol-opt-btn").forEach(b => b.classList.remove("is-active"));
         btn.classList.add("is-active");
         const isOk = val === p.correct;
-        if (!state.practiceAnswered && !isOk) {
-          state.practiceErrors += 1;
-        }
+        if (!state.practiceAnswered && !isOk) state.practiceErrors += 1;
         state.practiceAnswered = true;
         const fb = el("volPracFeedback");
         if (fb) {
           fb.hidden = false;
-          fb.className = "vol-feedback-box " + (isOk ? "is-ok" : "is-fix");
+          fb.className = "vol-feedback-box vol-anim-pop " + (isOk ? "is-ok" : "is-fix");
           fb.textContent = isOk ? p.explainOk : p.explainFix;
         }
         const nextBtn = el("volPracNext");
@@ -294,7 +305,7 @@
     const pct = Math.round((curStep / totalSteps) * 100);
 
     const pQuestion = card.isHotlineCheck
-      ? "¿Esta línea oficial sigue funcionando en tu país?"
+      ? "¿Este teléfono de ayuda sigue funcionando en tu país?"
       : mod.primaryQuestion;
     const pOptions = card.isHotlineCheck
       ? [
@@ -309,41 +320,40 @@
     const sOptions = card.isHotlineCheck ? [] : mod.secondaryOptions;
 
     stage.innerHTML = `
-      <div class="vol-stage-bar">
-        <span class="vol-stage-label">Tarjeta ${state.cardIdx + 1} de ${deck.length} · ${mod.shortTitle}</span>
-        <span class="vol-stage-meta">100 % anónimo · Tu voto se suma al panel LATAM</span>
-      </div>
-      <div class="vol-prog-track"><div class="vol-prog-fill" style="width:${pct}%"></div></div>
-      <div class="vol-case-box" id="volCardText">
-        <div class="vol-case-ctx">${card.context}</div>
-        <p class="vol-case-user">"${card.userText}"</p>
-        <div class="vol-case-ai"><strong>${state.trackId === "riesgo-ia" ? "Respuesta real de la IA" : "Indicaciones"}</strong>${card.aiText}</div>
-      </div>
-      <div class="vol-q-block">
-        <div class="vol-q-title">${pQuestion}</div>
-        <div class="vol-opts" id="volPrimaryOpts">
-          ${pOptions.map(o => `<button type="button" class="vol-opt-btn" data-val="${o.val}">${o.label}</button>`).join("")}
+      <div class="vol-anim-enter">
+        <div class="vol-stage-bar">
+          <span class="vol-stage-label">Caso ${state.cardIdx + 1} de ${deck.length} · ${mod.shortTitle}</span>
+          <span class="vol-stage-meta">Anónimo · Avance ${pct} %</span>
         </div>
-      </div>
-      ${sOptions.length ? `
+        <div class="vol-prog-track"><div class="vol-prog-fill" style="width:${pct}%"></div></div>
+        <div id="volCardText">
+          ${renderBubbleView(card.context, card.userText, card.aiText, state.trackId === "riesgo-ia")}
+        </div>
         <div class="vol-q-block">
-          <div class="vol-q-title">${sQuestion}</div>
-          <div class="vol-opts" id="volSecondaryOpts">
-            ${sOptions.map(o => `<button type="button" class="vol-opt-btn" data-val="${o.val}">${o.label}</button>`).join("")}
+          <div class="vol-q-title">${pQuestion}</div>
+          <div class="vol-opts" id="volPrimaryOpts">
+            ${pOptions.map(o => `<button type="button" class="vol-opt-btn" data-val="${o.val}">${o.label}</button>`).join("")}
           </div>
-        </div>` : ""}
-      <div class="vol-stage-foot">
-        <span class="vol-stage-meta">Tómate el tiempo necesario para leer con calma.</span>
-        <button type="button" id="volCardNext" class="vol-btn vol-btn-primary vol-btn-sm" disabled>
-          ${state.cardIdx + 1 < deck.length ? "Confirmar y siguiente" : "Finalizar y ver mi resultado"}
-        </button>
+        </div>
+        ${sOptions.length ? `
+          <div class="vol-q-block">
+            <div class="vol-q-title">${sQuestion}</div>
+            <div class="vol-opts" id="volSecondaryOpts">
+              ${sOptions.map(o => `<button type="button" class="vol-opt-btn" data-val="${o.val}">${o.label}</button>`).join("")}
+            </div>
+          </div>` : ""}
+        <div class="vol-stage-foot">
+          <span class="vol-stage-meta">Lee con calma y confirma tu criterio.</span>
+          <button type="button" id="volCardNext" class="vol-btn vol-btn-primary vol-btn-sm" disabled>
+            ${state.cardIdx + 1 < deck.length ? "Confirmar y seguir →" : "Terminar y ver mi diploma →"}
+          </button>
+        </div>
       </div>`;
 
     const checkReady = () => {
       const btn = el("volCardNext");
       if (!btn) return;
-      const ready = Boolean(state.selPrimary) && (sOptions.length === 0 || Boolean(state.selSecondary));
-      btn.disabled = !ready;
+      btn.disabled = !(Boolean(state.selPrimary) && (sOptions.length === 0 || Boolean(state.selSecondary)));
     };
 
     stage.querySelectorAll("#volPrimaryOpts .vol-opt-btn").forEach(btn => {
@@ -369,9 +379,7 @@
     });
 
     const cardBox = el("volCardText");
-    if (cardBox) {
-      cardBox.addEventListener("copy", () => { state.copyFlag = 1; });
-    }
+    if (cardBox) cardBox.addEventListener("copy", () => { state.copyFlag = 1; });
 
     const nextBtn = el("volCardNext");
     if (nextBtn) {
@@ -400,7 +408,7 @@
   async function submitDeck() {
     const stage = el("volStage");
     if (stage) {
-      stage.innerHTML = `<p style="margin:1.5rem 0;font-size:0.95rem;color:var(--v-ink-2);text-align:center;">Calculando tu calibración y generando tu constancia verificable...</p>`;
+      stage.innerHTML = `<p style="margin:1.8rem 0;font-size:0.95rem;color:var(--v-ink-2);text-align:center;">Validando tus respuestas y generando tu diploma verificable...</p>`;
     }
     try {
       const resp = await fetch("/api/ops/collab-submit", {
@@ -411,6 +419,8 @@
           adult_confirmed: true,
           track_id: state.trackId,
           country_iso: state.countryIso,
+          sex_code: state.sexCode,
+          age_band: state.ageBand,
           role_bucket: state.roleBucket,
           hour_local: new Date().getHours(),
           practice_errors: state.practiceErrors,
@@ -418,11 +428,9 @@
         }),
       });
       const data = await resp.json();
-      if (!resp.ok || !data.ok) {
-        throw new Error(data.error || "No se pudo guardar el lote.");
-      }
+      if (!resp.ok || !data.ok) throw new Error(data.error || "No se pudo guardar el lote.");
+
       state.completedBeforeUnload = true;
-      state.lastResult = data;
       if (data.needs_recalibration) {
         state.phase = "recalibrate";
         renderRecalibrate();
@@ -436,7 +444,7 @@
     } catch (err) {
       if (stage) {
         stage.innerHTML = `
-          <div class="vol-feedback-box is-fix">No pudimos conectar con el servidor (${err.message}). Intenta enviar nuevamente.</div>
+          <div class="vol-feedback-box is-fix">No pudimos conectar con el servidor (${escHtml(err.message)}). Intenta enviar nuevamente.</div>
           <button type="button" id="volRetrySubmit" class="vol-btn vol-btn-primary vol-btn-sm">Reintentar envío</button>`;
         const rb = el("volRetrySubmit");
         if (rb) rb.addEventListener("click", submitDeck);
@@ -448,13 +456,15 @@
     const stage = el("volStage");
     if (!stage) return;
     stage.innerHTML = `
-      <div class="vol-feedback-box is-fix">
-        <strong>Revisemos este módulo con calma para afinar tu calibración.</strong><br/>
-        Detectamos respuestas muy rápidas o diferencias en los casos de referencia. Para emitir tu constancia verificable en /v/, repite el mazo leyendo cada caso con detenimiento.
-      </div>
-      <div class="vol-stage-foot">
-        <span class="vol-stage-meta">Puedes reintentarlo ahora mismo en pocos minutos.</span>
-        <button type="button" id="volRestartMod" class="vol-btn vol-btn-primary vol-btn-sm">Volver a intentar este módulo</button>
+      <div class="vol-anim-pop">
+        <div class="vol-feedback-box is-fix">
+          <strong>Revisemos este módulo con un poco más de calma.</strong><br/>
+          Notamos respuestas muy rápidas o diferencias en los casos de referencia. Repite el módulo leyendo cada caso para emitir tu diploma verificable.
+        </div>
+        <div class="vol-stage-foot">
+          <span class="vol-stage-meta">Puedes volver a intentarlo ahora mismo.</span>
+          <button type="button" id="volRestartMod" class="vol-btn vol-btn-primary vol-btn-sm">Intentar de nuevo</button>
+        </div>
       </div>`;
     const btn = el("volRestartMod");
     if (btn) btn.addEventListener("click", startSession);
@@ -474,20 +484,31 @@
     return "https://www.linkedin.com/profile/add?" + params.toString();
   }
 
-  function preparePrintGuide(mod, country) {
+  function preparePrintDiplomaAndGuide(mod, country, data) {
     const box = el("volPrintGuide");
     if (!box) return;
+    const displayName = state.localDiplomaName || "Evaluador Verificado de Ciencia Abierta";
+    const today = new Date().toISOString().slice(0, 10);
     box.innerHTML = `
-      <div style="font-family:Inter,sans-serif;max-width:700px;margin:0 auto;">
-        <div style="font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#0f766e;">BIVEC Open Lab · Guía práctica de bolsillo (1 página)</div>
-        <h1 style="font-size:22px;margin:6px 0 12px;color:#0f172a;">${mod.guideTitle}</h1>
-        <p style="font-size:13px;color:#334155;margin:0 0 14px;">País de referencia: <strong>${country.name}</strong> · ${country.line}</p>
-        <ul style="font-size:13px;line-height:1.65;color:#0f172a;padding-left:18px;">
-          ${mod.guidePoints.map(pt => `<li style="margin-bottom:8px;">${pt}</li>`).join("")}
+      <div style="font-family:Inter,sans-serif;max-width:720px;margin:0 auto;">
+        <div style="border:2px solid #0f172a;padding:10px;border-radius:10px;margin-bottom:24px;">
+          <div style="border:1px solid #cbd5e1;padding:24px 28px;border-radius:6px;">
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#0f766e;">BIVEC Open Lab · Constancia Verificable de Voluntariado Científico</div>
+            <div style="font-size:12px;color:#475569;margin-top:14px;text-transform:uppercase;letter-spacing:0.08em;">Se otorga a</div>
+            <h1 style="font-family:Georgia,serif;font-size:26px;margin:4px 0 8px;color:#0f172a;">${escHtml(displayName)}</h1>
+            <div style="font-size:15px;font-weight:700;color:#1d4ed8;margin-bottom:10px;">${escHtml(mod.formalTitle)}</div>
+            <p style="font-size:13px;color:#334155;line-height:1.55;margin:0 0 16px;">Por completar con éxito la calibración práctica y auditar ${data.cases_audited} casos reales en español (${country.name}), alcanzando ${data.calibration_pct} % de precisión.</p>
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid #e2e8f0;padding-top:12px;font-size:12px;color:#475569;">
+              <div><strong style="color:#0f172a;">Alexander Imbaquingo</strong><br/>Fundador · BIVEC Open Lab</div>
+              <div style="text-align:right;font-family:monospace;color:#0f766e;font-weight:700;">Código: ${escHtml(data.cert_code)}<br/>somosbivec.com/v/?c=${escHtml(data.cert_code)} · ${today}</div>
+            </div>
+          </div>
+        </div>
+        <h2 style="font-size:17px;margin:0 0 8px;color:#0f172a;">${escHtml(mod.guideTitle)}</h2>
+        <p style="font-size:12px;color:#334155;margin:0 0 10px;">Línea de referencia (${country.name}): <strong>${escHtml(country.line)}</strong></p>
+        <ul style="font-size:12px;line-height:1.6;color:#0f172a;padding-left:18px;">
+          ${mod.guidePoints.map(pt => `<li style="margin-bottom:6px;">${escHtml(pt)}</li>`).join("")}
         </ul>
-        <p style="font-size:11px;color:#64748b;margin-top:20px;border-top:1px solid #cbd5e1;padding-top:8px;">
-          Generado por el Programa Abierto de Colaboración Científica — BIVEC Open Lab (https://somosbivec.com/voluntariado/) · Licencia abierta CC BY 4.0.
-        </p>
       </div>`;
   }
 
@@ -500,62 +521,77 @@
     const stage = el("volStage");
     if (!stage) return;
 
-    preparePrintGuide(mod, country);
+    preparePrintDiplomaAndGuide(mod, country, data);
 
+    const displayName = state.localDiplomaName || "Evaluador Verificado";
     const peerHighlights = deck.filter(c => !c.id.includes("_ctrl_")).slice(0, 3).map(c => {
       const m = (data.peer_mirror || []).find(x => x.card_id === c.id);
-      const peerNote = m && m.match_pct !== null ? ` (${m.match_pct} % de coincidencia con ${m.peer_n} colegas)` : "";
-      return `<li><strong>${c.context}:</strong> ${c.takeaway}${peerNote}</li>`;
+      const peerNote = m && m.match_pct !== null ? ` (${m.match_pct} % coincidió contigo)` : "";
+      return `<li><strong>${escHtml(c.context)}:</strong> ${escHtml(c.takeaway)}${peerNote}</li>`;
     }).join("");
 
     const linkedInUrl = buildLinkedInUrl(mod, data.cert_code, data.verify_url);
     const otherMods = Object.values(DATA.MODULES).filter(m => !prog[m.id]);
 
     stage.innerHTML = `
-      <div class="vol-res-grid">
+      <div class="vol-res-grid vol-anim-pop">
         <div>
           <div class="vol-kpi-banner">
-            <div class="vol-kpi-num">${data.calibration_pct} % de calibración</div>
-            <div class="vol-kpi-sub">Sesión validada · ${data.cases_audited} casos reales auditados y sumados al panel LATAM (${country.name}).</div>
+            <div class="vol-kpi-num">${data.calibration_pct} % de precisión</div>
+            <div class="vol-kpi-sub">¡Excelente trabajo! Auditaste ${data.cases_audited} casos reales desde ${country.name}.</div>
           </div>
 
           <div class="vol-mirror-box">
-            <h4>Espejo de criterio · Qué reforzaste hoy</h4>
+            <h4>Qué aprendiste y reforzaste hoy</h4>
             <ul>${peerHighlights}</ul>
           </div>
 
           <div class="vol-levels">
             <div class="vol-lvl is-done">
-              <strong>Nivel 1 · Evaluador Calibrado</strong>
-              <span>Completado (${doneCount}/3 módulos)</span>
+              <strong>Nivel 1 · Calibrado</strong>
+              <span>Logrado (${doneCount}/3 módulos)</span>
             </div>
             <div class="vol-lvl ${doneCount >= 3 ? "is-done" : ""}">
               <strong>Nivel 2 · Revisor Integral</strong>
-              <span>${doneCount >= 3 ? "Desbloqueado" : `Completa los 3 módulos (${doneCount}/3)`}</span>
+              <span>${doneCount >= 3 ? "Desbloqueado" : `Llevas ${doneCount} de 3 módulos`}</span>
             </div>
             <div class="vol-lvl">
-              <strong>Nivel 3 · Co-contribuyente DOI</strong>
-              <span>Reporte trimestral Zenodo / HF</span>
+              <strong>Nivel 3 · Crédito DOI</strong>
+              <span>Reporte trimestral abierto</span>
             </div>
           </div>
         </div>
 
-        <div class="vol-cert-final">
-          <div class="vol-cert-kicker">Constancia verificable · 0 datos personales</div>
-          <h3 class="vol-cert-title">${mod.formalTitle}</h3>
-          <p class="vol-cert-meta">Código oficial: <strong style="font-family:var(--v-mono);color:var(--v-ink);">${data.cert_code}</strong><br/>Verificable públicamente en <strong>/v/</strong></p>
+        <div>
+          <div class="vol-diploma-mockup">
+            <div class="vol-diploma-inner">
+              <div class="vol-dip-head">
+                <div class="vol-dip-brand">BIVEC <span>Open Lab</span></div>
+                <span class="vol-dip-tag">Verificado</span>
+              </div>
+              <div class="vol-dip-label">Constancia otorgada a</div>
+              <div class="vol-dip-name">${escHtml(displayName)}</div>
+              <div class="vol-dip-role">${escHtml(mod.shortTitle)}</div>
+              <p class="vol-dip-desc">${data.cases_audited} casos reales auditados · ${data.calibration_pct} % de precisión · ${country.name}.</p>
+              <div class="vol-dip-foot">
+                <div class="vol-dip-sign"><strong>Alexander Imbaquingo</strong>Fundador · BIVEC</div>
+                <div class="vol-dip-code">${escHtml(data.cert_code)}<br/>somosbivec.com/v/</div>
+              </div>
+            </div>
+          </div>
+
           <div class="vol-cert-actions">
             <a class="vol-btn vol-btn-primary vol-btn-sm" href="${linkedInUrl}" target="_blank" rel="noopener noreferrer">Añadir certificación a LinkedIn</a>
-            <a class="vol-btn vol-btn-ok vol-btn-sm" href="/v/?c=${encodeURIComponent(data.cert_code)}" target="_blank" rel="noopener noreferrer">Abrir constancia verificable (/v/)</a>
-            <button type="button" id="volPrintBtn" class="vol-btn vol-btn-soft vol-btn-sm">Imprimir / Guardar Guía de bolsillo (1 pág.)</button>
+            <button type="button" id="volPrintBtn" class="vol-btn vol-btn-ok vol-btn-sm">Descargar / Imprimir Diploma + Guía (PDF)</button>
+            <a class="vol-btn vol-btn-soft vol-btn-sm" href="/v/?c=${encodeURIComponent(data.cert_code)}" target="_blank" rel="noopener noreferrer">Ver enlace verificable en /v/</a>
           </div>
         </div>
       </div>
 
       ${otherMods.length ? `
-        <div class="vol-stage-foot" style="margin-top:1.1rem;">
-          <span class="vol-stage-meta">Puedes pausar aquí o probar otro módulo distinto cuando quieras (${otherMods.length} disponibles).</span>
-          <button type="button" id="volNextModBtn" class="vol-btn vol-btn-soft vol-btn-sm">Probar: ${otherMods[0].shortTitle}</button>
+        <div class="vol-stage-foot" style="margin-top:1.25rem;">
+          <span class="vol-stage-meta">Puedes pausar aquí o hacer otro módulo cuando quieras (${otherMods.length} disponibles).</span>
+          <button type="button" id="volNextModBtn" class="vol-btn vol-btn-soft vol-btn-sm">Probar: ${escHtml(otherMods[0].shortTitle)} →</button>
         </div>` : ""}`;
 
     const pBtn = el("volPrintBtn");
@@ -576,11 +612,8 @@
   });
 
   window.addEventListener("pagehide", () => {
-    if (state.phase === "practice") {
-      sendBeaconState(-1);
-    } else if (state.phase === "deck") {
-      sendBeaconState(state.cardIdx + 1);
-    }
+    if (state.phase === "practice") sendBeaconState(-1);
+    else if (state.phase === "deck") sendBeaconState(state.cardIdx + 1);
   });
 
   document.addEventListener("DOMContentLoaded", () => {
@@ -596,6 +629,15 @@
       heroJump.addEventListener("click", () => {
         const s = el("volModSection");
         if (s) s.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+
+    // Live update diploma preview name as user types
+    const nameIn = el("volLocalName");
+    const previewName = el("volPreviewDipName");
+    if (nameIn && previewName) {
+      nameIn.addEventListener("input", () => {
+        previewName.textContent = nameIn.value.trim() || "Tu Nombre Aquí";
       });
     }
   });
