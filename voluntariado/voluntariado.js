@@ -130,6 +130,12 @@
     }
   }
 
+  const TRACK_ICONS = {
+    "riesgo-ia": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>',
+    "claridad-tests": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
+    "paises-crisis": '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+  };
+
   function renderModuleCards() {
     const grid = el("volModGrid");
     if (!grid) return;
@@ -141,7 +147,7 @@
         <button type="button" class="vol-mod-card ${sel ? "is-selected" : ""} ${done ? "is-done" : ""}" data-track="${mod.id}" aria-pressed="${sel ? "true" : "false"}">
           <div>
             <div class="vol-mod-top">
-              <span class="vol-mod-badge">${mod.badge}</span>
+              <span class="vol-mod-ico">${TRACK_ICONS[mod.id] || ""}</span>
               <span class="vol-mod-time">${mod.duration}</span>
             </div>
             <h3>${mod.shortTitle}</h3>
@@ -149,7 +155,7 @@
           </div>
           <div class="vol-mod-foot">
             <span>${mod.audience}</span>
-            ${done ? `<span class="vol-done-tag">Completado</span>` : `<span>Elegir</span>`}
+            ${done ? `<span class="vol-done-tag">Completado</span>` : `<span>${sel ? "Seleccionado" : "Elegir"}</span>`}
           </div>
         </button>`;
     }).join("");
