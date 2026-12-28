@@ -210,8 +210,8 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v325" />
-  <script src="/shared/bivec-chrome.js?v=20261227v325" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v326" />
+  <script src="/shared/bivec-chrome.js?v=20261227v326" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -287,12 +287,12 @@
         <div id="bvcDdTests" class="bvc-dd bvc-dd-wide" role="region" aria-label="Tests por tema">
           <div class="bvc-dd-col">
           <div class="bvc-dd-label">Psicológicos</div>
-          <a class="bvc-dd-a" href="/evaluacion/"><strong>Ver los 7 tests gratis</strong><span>Compara y elige</span></a>
           <a class="bvc-dd-a" href="/big-five/"><strong>Personalidad (Big Five)</strong><span>120 preguntas · 15 a 20 min</span></a>
           <a class="bvc-dd-a" href="/phq-gad/"><strong>Depresión y ansiedad (PHQ-9 / GAD-7)</strong><span>16 preguntas · 3 min</span></a>
           <a class="bvc-dd-a" href="/orientacion-vocacional/"><strong>Orientación vocacional (Holland)</strong><span>30 actividades · 4 min</span></a>
           <a class="bvc-dd-a" href="/burnout-laboral/"><strong>Burnout (CBI-19)</strong><span>19 preguntas · 3 min</span></a>
           <a class="bvc-dd-a" href="/escala-rosenberg/"><strong>Autoestima (Rosenberg)</strong><span>10 preguntas</span></a>
+          <a class="bvc-dd-a bvc-dd-todo" href="/evaluacion/"><strong>Ver todos los tests →</strong></a>
           </div>
           <div class="bvc-dd-col">
           <div class="bvc-dd-label">Riesgo laboral por país</div>
@@ -309,33 +309,44 @@
         <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTools">Herramientas <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
         <div id="bvcDdTools" class="bvc-dd bvc-dd-wide" role="region" aria-label="Herramientas para tus datos y tu tesis">
           <div class="bvc-dd-col">
-          <div class="bvc-dd-label">Para empezar</div>
-          <a class="bvc-dd-a" href="/studio/"><strong>BIVEC Studio</strong><span>Abre tu archivo: gráficas y análisis</span></a>
-          <a class="bvc-dd-a" href="/herramientas/"><strong>27 calculadoras gratis</strong><span>Un cálculo a la vez, con tabla para Word</span></a>
+          <div class="bvc-dd-label">¿Qué necesitas?</div>
+          <a class="bvc-dd-a" href="/studio/"><strong>BIVEC Studio</strong><span>Gráficas y análisis desde tu archivo Excel o SPSS</span></a>
+          <a class="bvc-dd-a" href="/herramientas/limpiar-encuestas-excel/"><strong>Limpiar una encuesta</strong><span>Pasa las respuestas de Google Forms a números</span></a>
+          <a class="bvc-dd-a" href="/herramientas/contraste-hipotesis-apa7/"><strong>Saber qué prueba usar</strong><span>Te ayuda a elegir la prueba estadística</span></a>
           <a class="bvc-dd-a" href="/tesis/"><strong>Guía para tesis</strong><span>Qué test usar, citas y ficha para tu tutor</span></a>
-          <a class="bvc-dd-a" href="/herramientas/limpiar-encuestas-excel/"><strong>Limpiar encuestas</strong><span>De Google Forms a números</span></a>
+          <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado</strong><span>Plantilla en Word</span></a>
+          <a class="bvc-dd-a" href="/herramientas/formato-juicio-expertos-word/"><strong>Formato de juicio de expertos</strong><span>Plantilla en Word</span></a>
           </div>
           <div class="bvc-dd-col">
-          <div class="bvc-dd-label">Calculadoras más usadas</div>
-          <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega</strong><span>Fiabilidad</span></a>
-          <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken</strong><span>Juicio de expertos</span></a>
-          <a class="bvc-dd-a" href="/herramientas/correlacion-spearman-apa7/"><strong>Spearman y Pearson</strong><span>Correlación</span></a>
-          <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Shapiro-Wilk</strong><span>Normalidad</span></a>
-          <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado</strong><span>Plantilla Word, 22 países</span></a>
-          <a class="bvc-dd-a" href="/herramientas/formato-juicio-expertos-word/"><strong>Formato de juicio de expertos</strong><span>Plantilla Word</span></a>
+          <div class="bvc-dd-label">Calculadoras</div>
+          <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega</strong><span>¿Mi cuestionario es confiable?</span></a>
+          <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken</strong><span>¿Los expertos están de acuerdo?</span></a>
+          <a class="bvc-dd-a" href="/herramientas/tamano-muestral-tesis/"><strong>Tamaño de muestra</strong><span>¿A cuántas personas necesito?</span></a>
+          <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Shapiro-Wilk</strong><span>¿Mis datos son normales?</span></a>
+          <a class="bvc-dd-a" href="/herramientas/correlacion-spearman-apa7/"><strong>Spearman y Pearson</strong><span>¿Dos variables se relacionan?</span></a>
+          <a class="bvc-dd-a bvc-dd-todo" href="/herramientas/"><strong>Ver las 27 calculadoras →</strong></a>
           </div>
         </div>
       </div>
       <a class="bvc-nav-link" href="/instituciones/#planes">Planes</a>
       <div class="bvc-nav-item" data-dd="comunidad">
         <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdComm">Más <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-        <div id="bvcDdComm" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Proyecto y participación">
+        <div id="bvcDdComm" class="bvc-dd bvc-dd-wide" role="region" aria-label="Proyecto y participación">
+          <div class="bvc-dd-col">
+          <div class="bvc-dd-label">Participa</div>
           <a class="bvc-dd-a" href="/voluntariado/"><strong>Voluntariado en línea</strong><span>8 minutos, con constancia</span></a>
-          <a class="bvc-dd-a" href="/colaborar/"><strong>Colaborar con baremos y tesis</strong><span>Valida tu base en el navegador</span></a>
-          <a class="bvc-dd-a" href="/v/"><strong>Verificar constancia (QR)</strong><span>Comprueba un código</span></a>
-          <a class="bvc-dd-a" href="/nosotros/"><strong>Acerca del proyecto</strong><span>Autoría, fuentes y ética</span></a>
+          <a class="bvc-dd-a" href="/segunda-mirada/resultados/"><strong>Resultados del voluntariado</strong><span>Datos por país y colaboradores</span></a>
+          <a class="bvc-dd-a" href="/colaborar/"><strong>Colaborar con tu tesis o base</strong><span>Valida tus datos en el navegador</span></a>
+          <a class="bvc-dd-a" href="/v/"><strong>Verificar una constancia</strong><span>Comprueba un código o QR</span></a>
+          </div>
+          <div class="bvc-dd-col">
+          <div class="bvc-dd-label">El proyecto</div>
+          <a class="bvc-dd-a" href="/nosotros/"><strong>Acerca de BIVEC</strong><span>Quién lo hace y con qué fuentes</span></a>
+          <a class="bvc-dd-a" href="/impacto/"><strong>Impacto y transparencia</strong><span>Actividad real y correcciones</span></a>
+          <a class="bvc-dd-a" href="/estandar/"><strong>Estándar de IA (BIVEC-PSY)</strong><span>Cómo evaluamos a las IA</span></a>
           <a class="bvc-dd-a" href="/privacidad/"><strong>Privacidad</strong><span>Sin nombres ni correos en los tests</span></a>
-          <a class="bvc-dd-a" href="/developers/"><strong>Desarrolladores, API e IA</strong><span>Código abierto</span></a>
+          <a class="bvc-dd-a" href="/developers/"><strong>Desarrolladores</strong><span>API y código abierto</span></a>
+          </div>
         </div>
       </div>
     </nav>

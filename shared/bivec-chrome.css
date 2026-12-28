@@ -419,3 +419,5 @@ html.bvc-signed #navAccountBtn::after, #navAccountBtn.signed::after {
   .bvc-sec-acc-body { padding: 0.85rem 0.95rem 1rem; }
 }
 .bvc-mob-acc-body .bvc-dd-label{padding:.7rem .75rem .2rem}
+.bvc-dd-a.bvc-dd-todo{margin-top:.3rem;border-top:1px solid var(--bvc-line);border-radius:0;padding-top:.65rem}
+.bvc-dd-a.bvc-dd-todo strong,.bvc-mob-acc-body .bvc-mob-a.bvc-dd-todo{color:#0f766e;font-weight:700}

@@ -662,3 +662,4 @@ body.bvc-studio-body { font-family: Inter, InterFallback, -apple-system, BlinkMa
 .st-hub-start p { margin: 0; font-size: .92rem; line-height: 1.55; color: var(--st-muted); }
 .st-hub-start a { color: var(--st-ok); font-weight: 600; text-decoration: underline; }
 #stGuideTitle { scroll-margin-top: 90px; }
+@media (max-width: 680px) { .bvc-st-main:has(.st-hub-start) .bvc-st-trust { flex: 0 1 auto; } }
