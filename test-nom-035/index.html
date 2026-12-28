@@ -296,7 +296,13 @@
     if (window.BivecPsicoPanel && window.BivecPsicoReports) return Promise.resolve();
     if (!_psicoPanelPromise) {
       var v = "20261226v208";
-      var urls = ["/shared/bivec-paywall.js","/shared/bivec-local-roster.js","/shared/psicosocial-reports.js","/shared/psicosocial-panel.js"].map(function (u) { return u + "?v=" + v; });
+      var urls = [
+        "/shared/bivec-paywall.js?v=" + v,
+        "/shared/bivec-local-roster.js?v=" + v,
+        "/shared/psicosocial-reports.js?v=" + v,
+        "/shared/bivec-group-network.js?v=20261228v303",
+        "/shared/psicosocial-panel.js?v=20261228v303"
+      ];
       _psicoPanelPromise = urls.reduce(function (p, u) { return p.then(function () { return loadScriptAsync(u); }); }, Promise.resolve());
     }
     return _psicoPanelPromise;

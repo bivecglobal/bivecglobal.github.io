@@ -1242,6 +1242,14 @@
           }).join("");
           html += '<div class="pp-card"><h2 class="pp-h2">Desglose por Área (n &ge; 5 + supresión anti-sustracción)</h2><div class="pp-tbl-wrap"><table class="pp-tbl"><thead><tr><th>Área</th><th>n</th><th>Media</th><th>Nivel</th><th>% A/MA</th></tr></thead><tbody>' + areaRows + '</tbody></table></div></div>';
         }
+        if (!isMxSup && global.BivecGroupNetwork) {
+          html += global.BivecGroupNetwork.renderCardHtml({
+            containerId: "psicoGroupNetCard",
+            totalN: items.length,
+            title: "Red de Factores Puente NOM-035 (Estándar BIVEC-PSY)",
+            subtitle: "Identifica qué dominio psicosocial dispara en cascada otros riesgos organizacionales del centro de trabajo (EBICglasso, Bridge Strength y simulación −1 DE)."
+          });
+        }
         html += buildAuditToolsCard(true);
       } else {
         // ECUADOR MDT-58 (v18.1 — Hard LOPDP n < 5 Gate + 4-Card KPI Strip + 3-Level PEDVAL)
@@ -1317,6 +1325,14 @@
             return '<tr><td>' + esc(s.area) + '</td><td colspan="4" style="font-style:italic;color:#64748b;">' + esc(s.note) + '</td></tr>';
           })).join("");
           html += '<div class="pp-card"><h2 class="pp-h2">Desglose por Área (LOPDP n &ge; 5)</h2><div class="pp-tbl-wrap"><table class="pp-tbl"><thead><tr><th>Área</th><th>n</th><th>Media</th><th>Nivel</th><th>% Alto</th></tr></thead><tbody>' + ecAreaRows + '</tbody></table></div></div>';
+        }
+        if (!isEcSup && global.BivecGroupNetwork) {
+          html += global.BivecGroupNetwork.renderCardHtml({
+            containerId: "psicoGroupNetCard",
+            totalN: items.length,
+            title: "Red de Factores Puente MDT-58 (Estándar BIVEC-PSY)",
+            subtitle: "Identifica qué dimensión del Ministerio del Trabajo conecta sobrecarga, organización y acoso/salud (D8) en tu empresa mediante EBICglasso y simulación −1 DE."
+          });
         }
         html += buildAuditToolsCard(false);
       }
@@ -1708,6 +1724,12 @@
           });
         } else window.open("/v/?c=" + encodeURIComponent(st.code), "_blank");
       });
+      if (!isG1 && isUnlocked && global.BivecGroupNetwork) {
+        global.BivecGroupNetwork.wireCard("psicoGroupNetCard", {
+          family: suite === "nom035" ? "nom035" : "mdt58",
+          items: items
+        });
+      }
     }
 
     fetchAll();

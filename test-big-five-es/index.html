@@ -379,6 +379,8 @@
     <h2 style="font-size:1.55rem;font-weight:600;margin:0 0 0.45rem;">120 de 120 preguntas respondidas</h2>
     <p id="finishSub" class="start-sub" style="margin-bottom:1.1rem;">Tu perfil de personalidad y 30 facetas está listo. Puedes verlo ahora mismo o desplegar opciones para personalizar tu PDF.</p>
 
+    <div id="bivecLatamContextMount"></div>
+
     <div class="btn-row" style="margin-bottom:1.15rem;">
       <button id="btnFinishPrimary" class="btn" onclick="finishAssessment(false)">Ver mis resultados ahora →</button>
     </div>
@@ -649,13 +651,15 @@
   </div>
 </div>
 
-<script src="/test-big-five-es/bfes-app.js?v=20261227v300" defer></script>
+<script src="/shared/bivec-group-network.js?v=20261228v303" defer></script>
+<script src="/test-big-five-es/bfes-app.js?v=20261228v303" defer></script>
 
 <button type="button" id="bivecTopBtn" class="bivec-top-btn no-print" aria-label="Volver arriba" title="Volver arriba" onclick="window.scrollTo({top:0,behavior:'smooth'})">
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
 </button>
 <script>(function(){var t=document.getElementById("bivecTopBtn");if(!t)return;function u(){t.classList.toggle("show",window.scrollY > 420 && !(document.getElementById("view-quiz") && document.getElementById("view-quiz").style.display === "block"));}window.addEventListener("scroll",u,{passive:true});})();</script>
 <script src="../shared/bivec-download.js?v=20261227v299" defer></script>
+<script src="/shared/bivec-latam-context.js?v=20261228v303" defer></script>
 <script src="/shared/bivec-ops.js?v=20261227v301" defer></script>
 </body>
 </html>

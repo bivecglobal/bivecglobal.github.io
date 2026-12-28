@@ -1074,6 +1074,24 @@
       clearCbiProgress();
     }
 
+    if (window.BivecLatamContext) {
+      window.BivecLatamContext.renderPersonalNote("bivecLatamPersonalNote");
+      if (normOk && !isMinorCbi) {
+        window.BivecLatamContext.submit({
+          instrument: "cbi-19",
+          primaryScore: res.pb != null ? res.pb : null,
+          secondaryScore: res.wb != null ? res.wb : null,
+          severityBand: res.pb >= 75 ? "high" : (res.pb >= 50 ? "moderate" : "low"),
+          item9Positive: false,
+          countryIso: country,
+          ageYr: age,
+          sexCode: sex,
+          isMinor: isMinorCbi,
+          consent: Boolean(normOk)
+        });
+      }
+    }
+
     // Blind study (show_results === false): show calm confirmation receipt + optional PB >= 75 helpline ONLY
     var isBlindStudy = Boolean(ST.studyCode && ST.studyMeta && (ST.studyMeta.show_results === false || ST.studyMeta.show_results === 0));
     if(isBlindStudy){
@@ -2161,6 +2179,12 @@
       + '<button type="button" class="btn btn-ghost btn-sm" onclick="openCbiPanelApa()">Cita APA 7 para tesis</button>'
       + (!bat ? '<button type="button" class="btn btn-ghost btn-sm" onclick="openCbiAttachPartnerModal(false)">+ Agregar otro test</button>' : '')
       + '</div>'
+      + (!/^IND-/i.test(ST.panelCode || "") && window.BivecGroupNetwork ? window.BivecGroupNetwork.renderCardHtml({
+          containerId: "cbiGroupNetCard",
+          totalN: totalN,
+          title: "Red de Síntomas Puente Burnout CBI-19 (Estándar BIVEC-PSY)",
+          subtitle: "Identifica qué reactivo actúa como puente entre desgaste personal (PB), laboral (WB) y con clientes/usuarios (CB) mediante EBICglasso."
+        }) : '')
       + '<details class="adv-disc" style="margin-top:0.65rem;padding:0.7rem 0.9rem;"><summary>Texto para tesis y trazabilidad</summary><div style="margin-top:0.65rem;color:var(--ink);font-size:0.81rem;line-height:1.55;">'
       + (totalN > 0 ? '<div id="cbiConsortText" style="margin-bottom:0.6rem;">' + _escH(consortTxt) + '</div><div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:0.65rem;"><button type="button" class="btn btn-ghost btn-sm" onclick="copyCbiElem(\'cbiConsortText\', this)">Copiar resumen</button></div>' : '')
       + '<div style="color:var(--muted);font-size:0.77rem;">Arquitectura 0 PII y supresión k ≥ 10 en informes de equipo. El certificado verificable con QR y el Excel incluyen trazabilidad de consentimiento informado.</div></div></details>'
@@ -2181,6 +2205,13 @@
       + '<div id="cbiRespEmptyFilter" class="resp-empty-filter">No hay respuestas que coincidan con este filtro.</div>'
       + '</div>';
     applyCbiRespFilters();
+    if (!/^IND-/i.test(ST.panelCode || "") && window.BivecGroupNetwork) {
+      window.BivecGroupNetwork.wireCard("cbiGroupNetCard", {
+        family: "cbi-19",
+        exportUrl: API_BASE + "/api/studies/" + encodeURIComponent(ST.panelCode) + "/export",
+        headers: getCbiAuthHeaders()
+      });
+    }
   }
 
   window.backToCbiPanel = function(){

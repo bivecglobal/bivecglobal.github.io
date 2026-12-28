@@ -1744,6 +1744,7 @@ function renderReport(useStd, opts = {}) {
         </div>
         ${snapRowsHtml}
       </div>
+      ${(!viewingFromPanel && window.BivecLatamContext) ? `<div id="bivecLatamPersonalNote">${window.BivecLatamContext.buildPersonalNoteHtml()}</div>` : ""}
 
       <div class="rep-card">
         <div class="card-kicker">
@@ -2297,6 +2298,23 @@ async function submitProtocolToDB(normKey, label, useStd) {
       })
     });
     const data = await res.json().catch(() => null);
+    if (window.BivecLatamContext && anonOptIn && !isMinorCtx) {
+      const _bfDoms = (lastReportData && lastReportData.res && Array.isArray(lastReportData.res.domains)) ? lastReportData.res.domains : [];
+      const _bfN = _bfDoms.find(d => d.code === "N");
+      const _bfE = _bfDoms.find(d => d.code === "E");
+      window.BivecLatamContext.submit({
+        instrument: "bf-es",
+        primaryScore: _bfN && Number.isFinite(_bfN.t) ? Number(_bfN.t.toFixed(1)) : null,
+        secondaryScore: _bfE && Number.isFinite(_bfE.t) ? Number(_bfE.t.toFixed(1)) : null,
+        severityBand: _bfN ? (_bfN.t >= 60 ? "high" : (_bfN.t >= 55 ? "moderate" : "low")) : "na",
+        item9Positive: false,
+        countryIso: pickedCountry,
+        ageYr: ageYr,
+        sexCode: sexCode,
+        isMinor: isMinorCtx,
+        consent: anonOptIn
+      });
+    }
     if (res.ok && data?.ok) {
       submittedSignature = sig;
       if (STUDY_CODE && STUDY_META && STUDY_META.next_study_code) {
@@ -3823,6 +3841,12 @@ async function loadEvaluatorPanel(opts) {
           <button type="button" class="btn btn-soft btn-sm" onclick="openPanelLocalRoster()">${window.BivecLocalRoster && window.BivecLocalRoster.count() > 0 ? `Lista de nombres (${window.BivecLocalRoster.count()} cargados)` : "Lista de nombres (privada)"}</button>
           <button type="button" class="btn btn-ghost btn-sm" onclick="openPanelApaDrawer()">Cita APA 7 para tesis</button>
         </div>
+        ${(!isIndRoute && window.BivecGroupNetwork) ? window.BivecGroupNetwork.renderCardHtml({
+          containerId: "bfGroupNetCard",
+          totalN: k.total_n,
+          title: "Red de Facetas Puente Big Five (Estándar BIVEC-PSY)",
+          subtitle: "Estima la red de correlaciones parciales EBICglasso entre las facetas de N, E, O, A y C de este grupo (10 facetas núcleo con N < 80; 30 facetas desde N ≥ 80)."
+        }) : ""}
         <details class="adv-disc" style="margin-top:0.65rem;padding:0.7rem 0.9rem;">
           <summary>Texto para tesis y descargas extra</summary>
           <div style="margin-top:0.65rem;color:var(--ink);font-size:0.81rem;line-height:1.55;">
@@ -3876,6 +3900,13 @@ async function loadEvaluatorPanel(opts) {
     const sInp = document.getElementById("respSearchInput");
     if (sInp && opts.silent && prevSearch) sInp.value = prevSearch;
     applyPanelRespFilters();
+    if (!isIndRoute && window.BivecGroupNetwork) {
+      window.BivecGroupNetwork.wireCard("bfGroupNetCard", {
+        family: "bf-es",
+        exportUrl: `${API_BASE}/api/studies/${encodeURIComponent(PANEL_CODE)}/export`,
+        headers: PANEL_KEY ? { "Authorization": `Bearer ${PANEL_KEY}` } : {}
+      });
+    }
     if (!(opts.silent && wasInReport)) show("view-panel");
   } catch (e) {
     if (!opts.silent) {

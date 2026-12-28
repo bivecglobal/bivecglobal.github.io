@@ -283,6 +283,7 @@
     </div>
     <div id="rsesList"></div>
     <div id="rsesWarn" style="display:none;margin:.6rem 0;padding:.6rem .85rem;border-radius:10px;background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;font-size:.83rem;font-weight:600;" role="alert"></div>
+    <div id="bivecLatamContextMount" data-quick-demo="1" style="margin-top:0.9rem;"></div>
     <div class="btn-row">
       <button type="button" class="btn" onclick="checkRsesResult()">Ver mi resultado</button>
       <button type="button" class="btn btn-soft" onclick="loadRsesDemo()">Ver resultado de ejemplo</button>
@@ -299,6 +300,7 @@
       </div>
       <div class="bar-bg"><div id="rsesBar" class="bar-fill" style="width:0%;"></div></div>
       <div id="rsesInterp" class="callout" style="margin:.7rem 0;"></div>
+      <div id="bivecLatamPersonalNote"></div>
       <pre id="rsesApa" style="background:var(--subtle);border:1px solid var(--line);border-radius:10px;padding:.85rem;white-space:pre-wrap;font-family:inherit;font-size:.84rem;color:#1E293B;" tabindex="0"></pre>
       <div class="btn-row">
         <button type="button" class="btn btn-ok" onclick="dlRsesDocx()">Descargar reporte Word APA 7 (.docx) ↓</button>
@@ -530,7 +532,7 @@
       return;
     }
     if (w) w.style.display = "none";
-    computeRses();
+    computeRses(false);
   };
 
   window.loadRsesDemo = function(){
@@ -540,7 +542,7 @@
     document.getElementById("rsesProg").textContent = "10 / 10 respondidas (ejemplo)";
     var w = document.getElementById("rsesWarn");
     if (w) w.style.display = "none";
-    computeRses();
+    computeRses(true);
   };
 
   window.resetRses = function(){
@@ -563,7 +565,7 @@
     document.getElementById("rsesRes").style.display = "none";
   };
 
-  function computeRses(){
+  function computeRses(isDemo){
     var total = 0, posSum = 0, negSum = 0;
     var rows = [];
     for (var i = 0; i < 10; i++) {
@@ -589,6 +591,18 @@
     bf.style.width = pct + "%";
     bf.style.background = color;
     document.getElementById("rsesInterp").innerHTML = "<strong>" + lvl + ":</strong> " + interp;
+    if (window.BivecLatamContext) {
+      window.BivecLatamContext.renderPersonalNote("bivecLatamPersonalNote");
+      if (!isDemo) {
+        window.BivecLatamContext.submit({
+          instrument: "rses-10",
+          primaryScore: total,
+          secondaryScore: negSum,
+          severityBand: total >= 30 ? "high" : (total >= 26 ? "moderate" : "low"),
+          consent: true
+        });
+      }
+    }
     var apa = "En la Escala de Autoestima de Rosenberg (RSES-10; Rosenberg, 1965; validación en español de Martín-Albo et al., 2007), se obtuvo una puntuación total de " + total + " puntos (rango 10–40; ítems directos = " + posSum + "/20, ítems invertidos = " + negSum + "/20), correspondiente al nivel de " + lvl.toLowerCase() + ". " + interp + " Calificado localmente en BIVEC Open Lab (https://somosbivec.com/escala-rosenberg/).";
     document.getElementById("rsesApa").textContent = apa;
     LAST = {
@@ -617,5 +631,6 @@
   renderItems();
   updateRsesProg(true);
 })();</script>
+<script src="/shared/bivec-latam-context.js?v=20261228v303" defer></script>
 </body>
 </html>

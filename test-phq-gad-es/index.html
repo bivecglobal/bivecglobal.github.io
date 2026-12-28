@@ -344,6 +344,8 @@
       </div>
     </div>
 
+    <div id="bivecLatamContextMount"></div>
+
     <div class="btn-row" style="margin-bottom:1.15rem;">
       <button id="btnGenerateReport" class="btn" onclick="finalizeAndShowReport()">Ver mis resultados ahora →</button>
       <button type="button" class="btn btn-ghost" onclick="backToLastQuestion()">← Revisar última pregunta</button>
@@ -490,6 +492,7 @@
       </div>
       <div id="crisisDetails" style="font-size:0.8rem;color:#7C2D12;"></div>
     </div>
+    <div id="bivecLatamPersonalNote"></div>
 
     <!-- SOLO COMPROBANTE (si estudio grupal/clínico ocultó resultados al participante) -->
     <div id="receiptOnlyCard" style="display:none;border:1px solid var(--line);border-radius:14px;padding:1.6rem;background:#fff;">
@@ -688,12 +691,14 @@
   </div>
 </div>
 
-<script src="/test-phq-gad-es/phqgad-app.js?v=20261227v300" defer></script>
+<script src="/shared/bivec-group-network.js?v=20261228v303" defer></script>
+<script src="/test-phq-gad-es/phqgad-app.js?v=20261228v303" defer></script>
 <button type="button" id="bivecTopBtn" class="bivec-top-btn no-print" aria-label="Volver arriba" title="Volver arriba" onclick="window.scrollTo({top:0,behavior:'smooth'})">
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
 </button>
 <script>(function(){var t=document.getElementById("bivecTopBtn");if(!t)return;function u(){var q=document.getElementById("view-quiz");var inQ=q&&q.style.display==="block";t.classList.toggle("show",window.scrollY>420&&!inQ);}window.addEventListener("scroll",u,{passive:true});})();</script>
 <script src="../shared/bivec-download.js?v=20261227v299" defer></script>
+<script src="/shared/bivec-latam-context.js?v=20261228v303" defer></script>
 <script src="/shared/bivec-ops.js?v=20261227v301" defer></script>
 </body>
 </html>

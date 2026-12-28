@@ -962,6 +962,24 @@ async function finalizeAndShowReport() {
     }
   }
 
+  if (window.BivecLatamContext) {
+    window.BivecLatamContext.renderPersonalNote("bivecLatamPersonalNote");
+    if (anonConsent && !isMinorPhq) {
+      window.BivecLatamContext.submit({
+        instrument: STATE.mode === "phq9" ? "phq9" : (STATE.mode === "gad7" ? "gad7" : "phq-gad"),
+        primaryScore: res.phqTotal ?? null,
+        secondaryScore: res.gadTotal ?? null,
+        severityBand: (res.phqBand || res.gadBand || "na"),
+        item9Positive: Boolean(res.item9Alert),
+        countryIso: effectiveCountry,
+        ageYr: age,
+        sexCode: sex,
+        isMinor: isMinorPhq,
+        consent: anonConsent
+      });
+    }
+  }
+
   const fecha = new Date().toLocaleDateString("es-ES");
   STATE.lastReport = { res, answers: { ...STATE.answers }, questions: [...STATE.questions], label, evaluator, clinic, includeSig, normKey, scope, fecha, age, sex, medRtAll, clinPd, impChar };
   if (!STATE.studyCode && !STATE.panelCode) {
@@ -3311,6 +3329,12 @@ async function loadPanelView(opts) {
           <button type="button" class="btn btn-soft btn-sm" onclick="openPanelLocalRoster()">${window.BivecLocalRoster && window.BivecLocalRoster.count() > 0 ? `Lista de nombres (${window.BivecLocalRoster.count()} cargados)` : "Lista de nombres (privada)"}</button>
           <button type="button" class="btn btn-ghost btn-sm" onclick="openPanelApaDrawer()">Cita APA 7 para tesis</button>
         </div>
+        ${(!/^IND-/i.test(STATE.panelCode || "") && window.BivecGroupNetwork) ? window.BivecGroupNetwork.renderCardHtml({
+          containerId: "phqGroupNetCard",
+          totalN: k.total_n,
+          title: "Red de Síntomas Puente PHQ-9 / GAD-7 (Estándar BIVEC-PSY)",
+          subtitle: "Detecta qué síntoma específico conecta ansiedad y depresión en este grupo (EBICglasso, Bridge Strength y simulación −1 DE) sin enviar datos extra."
+        }) : ""}
         <details class="adv-disc" style="margin-top:0.65rem;padding:0.7rem 0.9rem;">
           <summary>Texto para tesis y descargas extra</summary>
           <div style="margin-top:0.65rem;color:var(--ink);font-size:0.81rem;line-height:1.55;">
@@ -3364,6 +3388,15 @@ async function loadPanelView(opts) {
     document.querySelectorAll("#view-panel .resp-tab").forEach(t => t.classList.toggle("active", t.dataset.rf === window._panelRespFilter));
     if (typeof sortPanelRespDOM === "function") sortPanelRespDOM(window._panelRespSort || "newest");
     applyPanelRespFilters();
+    if (!/^IND-/i.test(STATE.panelCode || "") && window.BivecGroupNetwork) {
+      const _gnTok = getPanelToken();
+      window.BivecGroupNetwork.wireCard("phqGroupNetCard", {
+        family: "phq-gad",
+        exportUrl: `${API_BASE}/api/studies/${encodeURIComponent(STATE.panelCode)}/export`,
+        headers: _gnTok ? { "Authorization": `Bearer ${_gnTok}` } : {},
+        meta: { mode: instrumentIdToMode(st.instrument_id || "phq-gad-es-1.0"), instrumentId: st.instrument_id || "phq-gad-es-1.0" }
+      });
+    }
     if (!(opts.silent && wasInReport)) showStage("view-panel");
   } catch(e) {
     if (!opts.silent) {

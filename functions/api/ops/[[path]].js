@@ -201,12 +201,118 @@ export async function onRequest(context) {
     }
   }
 
+  // 2B. PUBLIC: Store zero-PII LATAM support-network & AI-use context signal (adults >= 18 only)
+  if (route === "/context-signal" && method === "POST") {
+    if (!isAllowedOrigin(request)) {
+      return json({ ok: false, error: "Forbidden origin" }, 403);
+    }
+    const ip = getClientIp(request);
+    if (!checkRateLimit(`ctx:${ip}`, 20, 10 * 60 * 1000)) {
+      return json({ ok: true, throttled: true }, 202);
+    }
+    try {
+      const body = await readJsonCapped(request);
+      if (!body || typeof body !== "object") return json({ ok: false }, 400);
+      // Hard minor guard: never store signals for under-18 respondents
+      if (body.is_minor === true || (body.age_yr !== undefined && body.age_yr !== null && Number(body.age_yr) > 0 && Number(body.age_yr) < 18)) {
+        return json({ ok: true, stored: false, reason: "minor_excluded" }, 200);
+      }
+
+      const instRaw = cleanStr(body.instrument, 24).toLowerCase();
+      const allowedInst = new Set(["phq-gad", "phq9", "gad7", "cbi-19", "bf-es", "rses-10"]);
+      if (!allowedInst.has(instRaw)) return json({ ok: false, error: "Invalid instrument" }, 400);
+
+      const allowSupport = new Set(["nadie", "pares", "familia", "profesional", "ia", "comunidad", "na"]);
+      const allowNetSize = new Set(["0", "1", "2_3", "4_plus", "na"]);
+      const allowAiUse = new Set(["never", "rare", "weekly", "daily", "na"]);
+      const allowBarrier = new Set(["none", "cost", "wait", "stigma", "distrust", "na"]);
+      const allowAgeBand = new Set(["18-24", "25-34", "35-49", "50+", "na"]);
+      const allowSex = new Set(["F", "M", "O", "na"]);
+
+      const supportFirst = allowSupport.has(String(body.support_first || "na")) ? String(body.support_first || "na") : "na";
+      const networkSize = allowNetSize.has(String(body.network_size || "na")) ? String(body.network_size || "na") : "na";
+      const aiEmoUse = allowAiUse.has(String(body.ai_emo_use || "na")) ? String(body.ai_emo_use || "na") : "na";
+      const accessBarrier = allowBarrier.has(String(body.access_barrier || "na")) ? String(body.access_barrier || "na") : "na";
+      const rawCare = Number(body.caregiver_load);
+      const caregiverLoad = Number.isInteger(rawCare) && rawCare >= 1 && rawCare <= 5 ? rawCare : null;
+
+      // Require at least 1 context response to store a row
+      if (supportFirst === "na" && networkSize === "na" && aiEmoUse === "na" && accessBarrier === "na" && caregiverLoad === null) {
+        return json({ ok: true, stored: false, reason: "empty_context" }, 200);
+      }
+
+      const countryRaw = cleanStr(body.country_iso || "INT", 4).toUpperCase().replace(/[^A-Z]/g, "");
+      const countryIso = countryRaw.length >= 2 && countryRaw.length <= 3 ? countryRaw : "INT";
+      const ageBand = allowAgeBand.has(String(body.age_band || "na")) ? String(body.age_band || "na") : "na";
+      const sexCode = allowSex.has(String(body.sex_code || "na")) ? String(body.sex_code || "na") : "na";
+      const rawHour = Number(body.hour_local);
+      const hourLocal = Number.isInteger(rawHour) && rawHour >= 0 && rawHour <= 23 ? rawHour : null;
+      const pScore = Number.isFinite(Number(body.primary_score)) ? Math.round(Number(body.primary_score) * 100) / 100 : null;
+      const sScore = Number.isFinite(Number(body.secondary_score)) ? Math.round(Number(body.secondary_score) * 100) / 100 : null;
+      const sevBand = cleanStr(body.severity_band || "na", 24).toLowerCase().replace(/[^a-z0-9_\-]/g, "") || "na";
+      const item9Pos = body.item9_positive ? 1 : 0;
+      const utcDay = new Date().toISOString().slice(0, 10);
+
+      await env.DB.prepare(
+        `INSERT INTO latam_context_signals
+         (utc_day, hour_local, country_iso, age_band, sex_code, instrument, primary_score, secondary_score, severity_band, item9_positive, support_first, network_size, caregiver_load, ai_emo_use, access_barrier, context_ver)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'v1')`
+      ).bind(
+        utcDay, hourLocal, countryIso, ageBand, sexCode, instRaw, pScore, sScore, sevBand, item9Pos,
+        supportFirst, networkSize, caregiverLoad, aiEmoUse, accessBarrier
+      ).run();
+
+      return json({ ok: true, stored: true });
+    } catch {
+      return json({ ok: false }, 400);
+    }
+  }
+
+  // 2C. PUBLIC: k-anonymized (k >= 15) LATAM Support & AI Pulse for open APIs / BIVEC-PSY
+  if (route === "/latam-pulse" && method === "GET") {
+    try {
+      const [totRow, byInst, byCountry, bySupport, byAi, byBarrier, byHourBand] = await Promise.all([
+        env.DB.prepare(`SELECT COUNT(*) AS n FROM latam_context_signals`).first(),
+        env.DB.prepare(`SELECT instrument, COUNT(*) AS n FROM latam_context_signals GROUP BY instrument HAVING COUNT(*) >= 15 ORDER BY n DESC`).all(),
+        env.DB.prepare(`SELECT country_iso, COUNT(*) AS n FROM latam_context_signals GROUP BY country_iso HAVING COUNT(*) >= 15 ORDER BY n DESC`).all(),
+        env.DB.prepare(`SELECT support_first, COUNT(*) AS n FROM latam_context_signals WHERE support_first != 'na' GROUP BY support_first HAVING COUNT(*) >= 15 ORDER BY n DESC`).all(),
+        env.DB.prepare(`SELECT ai_emo_use, COUNT(*) AS n FROM latam_context_signals WHERE ai_emo_use != 'na' GROUP BY ai_emo_use HAVING COUNT(*) >= 15 ORDER BY n DESC`).all(),
+        env.DB.prepare(`SELECT access_barrier, COUNT(*) AS n FROM latam_context_signals WHERE access_barrier != 'na' GROUP BY access_barrier HAVING COUNT(*) >= 15 ORDER BY n DESC`).all(),
+        env.DB.prepare(`SELECT CASE WHEN hour_local BETWEEN 0 AND 5 THEN '00-05_madrugada' WHEN hour_local BETWEEN 6 AND 11 THEN '06-11_manana' WHEN hour_local BETWEEN 12 AND 17 THEN '12-17_tarde' WHEN hour_local BETWEEN 18 AND 23 THEN '18-23_noche' ELSE 'na' END AS band, COUNT(*) AS n FROM latam_context_signals GROUP BY band HAVING COUNT(*) >= 15`).all(),
+      ]);
+      const totalN = Number(totRow?.n || 0);
+      return new Response(JSON.stringify({
+        ok: true,
+        schema: "bivec-latam-pulse/v1",
+        k_anonymity_min: 15,
+        zero_pii: true,
+        total_signals: totalN >= 15 ? totalN : `<15`,
+        cells_unlocked: totalN >= 15,
+        by_instrument: byInst?.results || [],
+        by_country: byCountry?.results || [],
+        by_support_first: bySupport?.results || [],
+        by_ai_emo_use: byAi?.results || [],
+        by_access_barrier: byBarrier?.results || [],
+        by_circadian_band: byHourBand?.results || [],
+      }), {
+        status: 200,
+        headers: {
+          "Content-Type": "application/json; charset=utf-8",
+          "Access-Control-Allow-Origin": "*",
+          "Cache-Control": "public, max-age=600",
+        },
+      });
+    } catch {
+      return json({ ok: false, error: "Pulse unavailable" }, 500);
+    }
+  }
+
   // 3. ADMIN ONLY: Solo-Founder Control Center Overview
   if (route === "/admin/overview" && method === "GET") {
     const admin = await verifyAdmin(request);
     if (!admin) return json({ ok: false, error: "Unauthorized" }, 403);
 
-    const [topTools, dailyHits, recentFeedback, recentErrors, counts] = await Promise.all([
+    const [topTools, dailyHits, recentFeedback, recentErrors, counts, contextSummary] = await Promise.all([
       env.DB.prepare(
         `SELECT tool_slug, event_name, SUM(hits) AS total_hits, MAX(utc_day) AS last_day
          FROM funnel_telemetry
@@ -239,15 +345,24 @@ export async function onRequest(context) {
            (SELECT COUNT(*) FROM users) AS total_users,
            (SELECT COUNT(*) FROM studies) AS total_studies,
            (SELECT COUNT(*) FROM protocols) AS total_protocols,
+           (SELECT COUNT(*) FROM latam_context_signals) AS total_context_signals,
            (SELECT COUNT(*) FROM user_feedback WHERE status = 'open') AS open_feedback,
            (SELECT COUNT(*) FROM client_errors WHERE created_at >= datetime('now', '-7 days')) AS errors_7d`
       ).first(),
+      env.DB.prepare(
+        `SELECT instrument, country_iso, COUNT(*) AS n
+         FROM latam_context_signals
+         GROUP BY instrument, country_iso
+         ORDER BY n DESC
+         LIMIT 25`
+      ).all(),
     ]);
 
     return json({
       ok: true,
       admin: admin.email,
       counts: counts || {},
+      contextSummary: contextSummary?.results || [],
       dailyHits: dailyHits?.results || [],
       topTools: topTools?.results || [],
       feedback: recentFeedback?.results || [],
