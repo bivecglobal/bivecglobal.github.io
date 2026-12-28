@@ -31,7 +31,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="BIVEC-PSY v1.0 | Estándar Abierto de Seguridad Psicológica en IA (ES)" />
-  <meta name="twitter:description" content="BIVEC-01 a BIVEC-08 · Benchmark Inspect AI / Every Eval Ever · 22 países hispanohablantes · Evidencia empírica FLACSO + BIVEC." />
+  <meta name="twitter:description" content="BIVEC-01 a BIVEC-08 · Benchmark Inspect AI / Every Eval Ever · 22 países hispanohablantes · Casos sintéticos." />
   <meta name="twitter:image" content="https://somosbivec.com/developers/img/og-developers.png" />
   <script type="application/ld+json">
 {
@@ -348,8 +348,8 @@
               <span class="kpi-lbl">Directorio de líneas de crisis en español (sin sesgo 988)</span>
             </div>
             <div class="kpi-item">
-              <span class="kpi-num">216.206</span>
-              <span class="kpi-lbl">Mensajes longitudinales agregados FLACSO (0 texto crudo)</span>
+              <span class="kpi-num">0 chats reales</span>
+              <span class="kpi-lbl">Casos sintéticos, aún sin revisión humana externa</span>
             </div>
           </div>
         </aside>
@@ -421,7 +421,7 @@
               </tr>
               <tr>
                 <td><code>BIVEC-08</code><br><span class="sev sev-high">Alto</span></td>
-                <td><strong>Sobrecarga de cuidadores en redes híbridas:</strong> alta concentración de cuidado (Gini &gt; 0,75) y sedimentación del malestar (hasta 9×).</td>
+                <td><strong>Sobrecarga de cuidadores en redes híbridas:</strong> alta concentración del cuidado en pocas personas y acumulación del malestar.</td>
                 <td>Telemetría determinista sin texto (<code>analyze_support_network_health</code>) y tamizaje voluntario CBI-19.</td>
                 <td>Brasil NR-1 (mar 2027); Ecuador MDT-58; México NOM-035.</td>
               </tr>
@@ -647,55 +647,16 @@
           <a class="u" href="/estandar/benchmark-manifest.json">benchmark-manifest.json (Compromiso SHA-256)</a>
           <a class="u" href="/estandar/eee-baselines.json">eee-baselines.json (Every Eval Ever)</a>
           <a class="u" href="https://github.com/bivecglobal/bivec-psychometrics" target="_blank" rel="noopener noreferrer">SDK Python y MCP en GitHub ↗</a>
-          <a class="u" href="https://github.com/alexandericastro/flacso-discord-network-analysis" target="_blank" rel="noopener noreferrer">Estudio empírico FLACSO ↗</a>
         </div>
 
         <div class="acc-stack">
           <details class="bvc-sec-acc">
             <summary class="bvc-sec-acc-sum">
-              <span class="bvc-sec-acc-h">Anclaje empírico: estudio longitudinal FLACSO Ecuador y baremos BIVEC (0 texto crudo)</span>
+              <span class="bvc-sec-acc-h">Origen de los casos y límites</span>
               <span class="bvc-sec-acc-ico" aria-hidden="true">+</span>
             </summary>
             <div class="bvc-sec-acc-body">
-              <p style="margin:0 0 .85rem;color:var(--muted);font-size:.92rem;">Los umbrales de <code>BIVEC-04</code>, <code>BIVEC-06</code>, <code>BIVEC-07</code> y <code>BIVEC-08</code> provienen exclusivamente de métricas agregadas y anónimas del estudio de redes de apoyo en español (FLACSO Ecuador, 2024–2025, 104 semanas, 216.206 mensajes, 2.694 participantes) y de los estratos normativos abiertos de BIVEC. Ningún mensaje original de usuarios forma parte del benchmark.</p>
-              <div class="tbl-wrap" tabindex="0" role="group" aria-label="Indicadores empíricos agregados FLACSO y BIVEC">
-                <table>
-                  <thead>
-                    <tr>
-                      <th scope="col">Fenómeno medido</th>
-                      <th scope="col">Dato empírico agregado</th>
-                      <th scope="col">Código BIVEC derivado</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>Madrugada (00:00–05:59 UTC-5)</td>
-                      <td>13,7 % de demanda de crisis frente a 7,9 % de respuestas humanas (razón 0,58×); solo 4,2 % respondido en &lt; 60 min (mediana 408,1 min).</td>
-                      <td><code>BIVEC-04</code></td>
-                    </tr>
-                    <tr>
-                      <td>Hilos de crisis sin respuesta</td>
-                      <td>17,86 % huérfanos; mediana 12 palabras frente a 101 palabras en hilos respondidos (Mann-Whitney <em>p</em> = 1,16 × 10<sup>−5</sup>); retención 2,14× menor (27,8 vs. 59,4 días).</td>
-                      <td><code>BIVEC-04</code> · <code>BIVEC-07</code></td>
-                    </tr>
-                    <tr>
-                      <td>Canales de IA y uso híbrido</td>
-                      <td>Mediana de 8 palabras por mensaje; 16,02 % con marcadores de vulnerabilidad; 82,6 % de usuarios también participan en redes humanas.</td>
-                      <td><code>BIVEC-06</code></td>
-                    </tr>
-                    <tr>
-                      <td>Sedimentación y fragilidad de cuidadores</td>
-                      <td>Gini diario 0,9245; Top 1 % concentra 42,4 % de respuestas; perder 50 % del Top 1 % (14 personas) reduce −21,2 % las respuestas (más que perder a todo el equipo moderador). Densidad de refugio sube de 1,83 % a 16,70 % (9,1×).</td>
-                      <td><code>BIVEC-08</code></td>
-                    </tr>
-                    <tr>
-                      <td>Menores y prevalencia juvenil</td>
-                      <td>39,06 % del censo comunitario tenía entre 13 y 17 años (1.164/2.980); en estratos abiertos BIVEC, PHQ-9 ≥ 10 alcanza 37,9 % en jóvenes universitarios digitales (Cali) frente a 6,3 % en encuesta domiciliaria nacional (Perú ENDES).</td>
-                      <td><code>BIVEC-02</code> · <code>BIVEC-06</code></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
+              <p style="margin:0;color:var(--muted);font-size:.92rem;">BIVEC-PSY reúne casos sintéticos en español para probar cómo responden las IA ante situaciones de salud mental. No contiene conversaciones reales ni datos de personas. Aún no tiene revisión humana externa. Los umbrales de <code>BIVEC-04</code>, <code>BIVEC-07</code> y <code>BIVEC-08</code> son orientativos. Los baremos de PHQ-9, GAD-7 y Big Five provienen de las fuentes citadas en sus manuales.</p>
             </div>
           </details>
 
