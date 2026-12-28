@@ -159,8 +159,8 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v298" />
-  <script src="/shared/bivec-chrome.js?v=20261227v299" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v301" />
+  <script src="/shared/bivec-chrome.js?v=20261227v301" defer></script>
 <script src="/shared/bivec-docx-apa7.js?v=20261227v293" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
@@ -370,7 +370,7 @@
           <div class="kpi"><span>Landis y Koch</span><strong id="k4">--</strong></div>
         </div>
         <div id="verdict" class="verdict" role="status"></div>
-        <div class="tbl-wrap"><table><thead id="resHead"></thead><tbody id="resBody"></tbody></table></div>
+        <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable"><table><thead id="resHead"></thead><tbody id="resBody"></tbody></table></div>
         <div id="apaOut" class="apa-box"></div>
         <div class="btn-row">
           <button type="button" class="btn" onclick="dlDocx()">Descargar en Word (.docx) ↓</button>
@@ -414,13 +414,13 @@
       <a class="cross-card" href="/herramientas/chi-cuadrado-apa7/"><strong>Chi-Cuadrado y V de Cramér</strong><span>Evalúa asociación general entre dos variables categóricas.</span></a>
     </div>
     <div class="byline">
-      <span>Autoría metodológica: <a href="/nosotros/">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer">ORCID 0009-0001-3526-946X</a> · BIVEC Open Lab · 100 % local, sin subir datos)</span>
+      <span>Autoría metodológica: <a href="/nosotros/">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer">ORCID 0009-0001-3526-946X</a> · BIVEC Open Lab · local en tu navegador, sin subir datos)</span>
     </div>
   </div>
   </details>
 
   <section class="bvc-calc-bridge" aria-label="Tests validados y suite gratuita de BIVEC Open Lab">
-    <h2>¿Necesitas recolectar tus datos con un test validado y gratis (0 PII)?</h2>
+    <h2>¿Necesitas recolectar tus datos con un test psicológico gratis y sin registro?</h2>
     <p class="bvc-br-sub">Aplica cualquiera de nuestros 7 instrumentos abiertos en español en 1 clic (escalas universales hasta 200 casos, Rosenberg local y suites MX/EC) y descarga tu base lista para tu tesis, TFG, TFM o estudio:</p>
     <div class="bvc-br-grid">
       <a class="bvc-br-card" href="/test-big-five-es/">
@@ -445,7 +445,7 @@
     </div>
   </section>
 
-<div class="bvc-fresh-meta" style="margin-top:1.25rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Autoría técnica: <a href="/nosotros/" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Última revisión: <time datetime="2026-12-25">25 dic 2026</time></span><span>Cálculo 100 % local (0 PII) · Paridad verificada con R y SciPy</span></div>
+<div class="bvc-fresh-meta" style="margin-top:1.25rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Autoría técnica: <a href="/nosotros/" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Última revisión: <time datetime="2026-12-25">25 dic 2026</time></span><span>Cálculo local en tu navegador (sin subir datos) · Paridad verificada con R y SciPy</span></div>
 </main>
 <!-- BIVEC:FOOTER:START -->
 <footer class="bvc-ftr">

@@ -17,7 +17,7 @@
   <meta property="og:locale" content="es_MX" />
   <meta property="og:site_name" content="BIVEC Open Lab" />
   <meta property="og:title" content="Cuestionario NOM-035-STPS-2018 Online Gratis (Guías I, II y III)" />
-  <meta property="og:description" content="Aplica gratis los cuestionarios oficiales del DOF en español, con calificación exacta, anonimato 0-PII y modo grupal para empresas en México." />
+  <meta property="og:description" content="Aplica gratis los cuestionarios oficiales del DOF en español, con calificación exacta, anonimato sin datos personales y modo grupal para empresas en México." />
   <meta property="og:url" content="https://somosbivec.com/test-nom-035/" />
   <meta property="og:image" content="https://somosbivec.com/nom-035/img/og-nom-035.png" />
   <meta property="og:image:width" content="1200" />
@@ -115,15 +115,15 @@
       <button type="button" class="demo-sim-btn" id="btnSimDemo">Simular vista rápida RH/SST →</button>
     </div>
 
-    <div id="savedProgHint" style="display:none;font-size:0.8rem;color:var(--accent);margin-bottom:0.65rem;font-weight:600;"></div>
-    <h1 id="startTitle">Cuestionario NOM-035-STPS-2018 (Guías I, II y III)</h1>
-    <p id="startSub" class="start-sub">Responde los cuestionarios textuales publicados en el Diario Oficial de la Federación (DOF 23 oct 2018) con calificación exacta, avance guardado y minimización 0-PII en Guías II y III (sin nombres ni CURP).</p>
+    <div id="savedProgHint" style="display:none;font-size:0.82rem;color:var(--accent);margin-bottom:0.45rem;font-weight:600;"></div>
+    <h1 id="startTitle" style="margin-bottom:0.35rem;">Cuestionario NOM-035-STPS-2018 (Guías I, II y III)</h1>
+    <p id="startSub" class="start-sub" style="margin-bottom:0.75rem;">Cuestionarios textuales publicados en el DOF (23 oct 2018) con calificación exacta y sin nombres ni CURP en Guías II y III.</p>
 
-    <div class="start-meta">
+    <div class="start-meta" style="margin-bottom:0.75rem;">
       <div><strong id="metaQCount">46 preguntas</strong>Una por pantalla</div>
       <div><strong id="metaTime">6 a 8 minutos</strong>Avance guardado</div>
-      <div><strong>Sin PII directa</strong>Guías II–III colectivas</div>
-      <div><strong>Norma oficial</strong>DOF · LFPDPPP 2025</div>
+      <div><strong>Sin nombres</strong>Guías II–III colectivas</div>
+      <div><strong>Norma DOF</strong>LFPDPPP 2025</div>
     </div>
 
     <div id="studyBanner" class="study-banner"></div>
@@ -132,24 +132,24 @@
       <div class="mode-pills-3" role="radiogroup" aria-label="Elegir Guía de Referencia NOM-035">
         <button type="button" class="mp-btn" data-g="g1">
           <strong>Guía I · ATS (20 ítems)</strong>
-          <small>Acontecimiento Traumático Severo (todos los centros)</small>
+          <small>Acontecimiento Traumático Severo</small>
         </button>
         <button type="button" class="mp-btn active" data-g="g2">
-          <strong>Guía II · 16 a 50 trab. (46)</strong>
-          <small>Factores de riesgo psicosocial (4 cat., 8 dom.)</small>
+          <strong>Guía II · 16–50 trab. (46)</strong>
+          <small>Riesgo psicosocial (4 cat., 8 dom.)</small>
         </button>
         <button type="button" class="mp-btn" data-g="g3">
           <strong>Guía III · &gt; 50 trab. (72)</strong>
-          <small>Riesgo psicosocial + entorno (5 cat., 10 dom.)</small>
+          <small>Riesgo + entorno (5 cat., 10 dom.)</small>
         </button>
       </div>
     </div>
 
-    <div id="consentBox" class="consent-row">
+    <div id="consentBox" class="consent-row" style="margin-bottom:0.75rem;">
       <input type="checkbox" id="chkConsent" />
       <label for="chkConsent" style="cursor:pointer;">
         <strong>Participo voluntariamente y leeré cada enunciado con atención.</strong>
-        <span id="consentLegalTxt">Esta aplicación minimiza datos personales (0 PII: no solicita nombre, CURP ni correo) y suprime áreas con menos de 5 personas en Guías II y III (datos seudonimizados bajo la LFPDPPP 2025). Nota Guía I (ATS): la canalización clínica exigida por la NOM-035 requiere identificación nominal confidencial interna bajo custodia del empleador.</span>
+        <span id="consentLegalTxt">No se solicita nombre, CURP ni correo; en Guías II y III los datos se tratan seudonimizados y se suprimen áreas con menos de 5 personas (LFPDPPP 2025). En Guía I (ATS), la canalización clínica exigida por la NOM-035 requiere identificación interna confidencial bajo custodia del empleador.</span>
         <button type="button" id="btnOpenConsent">Leer hoja de consentimiento</button>
       </label>
     </div>
@@ -159,7 +159,7 @@
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
         <span id="btnStartLbl">Comenzar cuestionario</span>
       </button>
-      <a id="btnGroupCta" class="btn btn-soft" href="/app/?view=grupos&amp;inst=nom035&amp;mode=register" rel="nofollow">Evaluar a mi empresa (enlace anónimo)</a>
+      <a id="btnGroupCta" class="btn btn-soft" href="/app/?view=grupos&amp;inst=nom035&amp;mode=register" rel="nofollow">Evaluar a mi empresa</a>
       <button type="button" class="btn btn-ghost" id="btnClearSaved" style="display:none;">Empezar de nuevo</button>
     </div>
 
@@ -177,7 +177,7 @@
         <p>Conforme a la NOM-035-STPS-2018 (DOF 23 oct 2018), la <strong>Guía I (ATS, 20 ítems)</strong> aplica a todos los centros de trabajo con 1 o más personas (regla exacta DOF: Sección I &ge; 1 más II &ge; 1, III &ge; 3 o IV &ge; 2). La <strong>Guía II (46 ítems)</strong> aplica de 16 a 50 trabajadores (censo 100 %) y la <strong>Guía III (72 ítems)</strong> aplica a centros con más de 50 trabajadores (censo o Ecuación 1).</p>
         <p><strong>Alcance legal LFPDPPP y STPS:</strong> en <strong>Guías II y III</strong>, los reportes se consolidan de forma colectiva sin identificadores directos (datos seudonimizados con supresión de áreas <em>n</em> &lt; 5). En cambio, la <strong>Guía I (ATS)</strong> exige identificar y canalizar clínicamente a los trabajadores expuestos, por lo que el empleador debe aplicarla con resguardo nominal confidencial interno bajo su exclusiva custodia. Los sellos criptográficos (<code>/v/</code>) documentan integridad técnica del reporte generado pero no sustituyen las facultades probatorias de la STPS.</p>
         <div class="bf-seo-foot">
-          <span><strong>BIVEC Open Lab</strong> · NOM-035-STPS-2018 · 0-PII / LFPDPPP</span>
+          <span><strong>BIVEC Open Lab</strong> · NOM-035-STPS-2018 · sin datos personales / LFPDPPP</span>
           <span style="display:flex;gap:0.8rem;flex-wrap:wrap;">
             <a href="/">Inicio</a>
             <a href="/nom-035/">Guía NOM-035</a>
@@ -213,7 +213,7 @@
   <!-- 3. PASO FINAL EN ESTUDIO ORGANIZACIONAL (ÁREA + SOCIODEMOGRAFÍA OPCIONAL) -->
   <section id="scrFinish" class="screen stage">
     <div class="card">
-      <div class="eyebrow"><span class="eyebrow-dot"></span> ÚLTIMO PASO · 100 % ANÓNIMO (0 PII)</div>
+      <div class="eyebrow"><span class="eyebrow-dot"></span> ÚLTIMO PASO · 100 % ANÓNIMO (sin datos personales)</div>
       <h2 style="margin:0 0 0.35rem;font-size:1.28rem;color:var(--accent);">Confirmar y registrar respuestas</h2>
       <p style="font-size:0.86rem;color:var(--muted);margin:0 0 1rem;">No pedimos tu nombre, CURP ni correo electrónico. Selecciona tu área para el mapa colectivo (áreas con &lt; 5 personas se protegen automáticamente).</p>
 
@@ -979,8 +979,8 @@
         '</div>' +
         '<h3 style="font-size:1rem;color:var(--accent);margin:1rem 0 0.45rem;">Resultados por Categoría Oficial DOF</h3>' + catBars +
         '<h3 style="font-size:1rem;color:var(--accent);margin:1.15rem 0 0.45rem;">Resultados por Dominio Oficial DOF</h3>' +
-        '<div class="tbl-wrap"><table><thead><tr><th>Dominio oficial</th><th>Puntaje</th><th>Nivel DOF</th></tr></thead><tbody>' + domRows + '</tbody></table></div>' +
-        (dimRows ? '<details style="margin-top:0.75rem;"><summary style="cursor:pointer;font-weight:600;font-size:0.86rem;color:var(--accent);">Ver desglose por ' + res.dimensions.length + ' Dimensiones DOF ▾</summary><div class="tbl-wrap"><table><thead><tr><th>Dimensión oficial</th><th>Puntaje</th><th>% Máx.</th></tr></thead><tbody>' + dimRows + '</tbody></table></div></details>' : '');
+        '<div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable"><table><thead><tr><th>Dominio oficial</th><th>Puntaje</th><th>Nivel DOF</th></tr></thead><tbody>' + domRows + '</tbody></table></div>' +
+        (dimRows ? '<details style="margin-top:0.75rem;"><summary style="cursor:pointer;font-weight:600;font-size:0.86rem;color:var(--accent);">Ver desglose por ' + res.dimensions.length + ' Dimensiones DOF ▾</summary><div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable"><table><thead><tr><th>Dimensión oficial</th><th>Puntaje</th><th>% Máx.</th></tr></thead><tbody>' + dimRows + '</tbody></table></div></details>' : '');
     }
     document.getElementById("resMainCard").innerHTML = html;
 
@@ -1138,5 +1138,6 @@
   }
 })();
 </script>
+<script src="/shared/bivec-ops.js?v=20261227v301" defer></script>
 </body>
 </html>

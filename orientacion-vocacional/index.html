@@ -467,8 +467,8 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v298" />
-  <script src="/shared/bivec-chrome.js?v=20261227v299" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v301" />
+  <script src="/shared/bivec-chrome.js?v=20261227v301" defer></script>
   <!-- BIVEC:CHROME:END -->
   <script src="/shared/bivec-apa-citation.js?v=20261227v293" defer></script>
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -589,8 +589,8 @@
   </div>
 
   <section id="ficha" class="sec">
-    <h2>¿Por qué unir el hexágono de Holland, personalidad Big Five y datos laborales reales?</h2>
-    <p class="geo-ans">Elegir carrera o reconvertirse profesionalmente mirando solo una lista de gustos aislados es insuficiente. El protocolo <strong>BIVEC-MT-03</strong> combina tres capas empíricas: <strong>qué actividades disfrutas</strong> (las 6 escalas RIASEC de John Holland calibradas por O*NET), <strong>cómo sostienes el esfuerzo y manejas la presión</strong> (los 5 factores de personalidad <a href="/big-five/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Big Five</a>) y <strong>cuál es la realidad laboral formal</strong> en tu país.</p>
+    <h2>¿Por qué unir el hexágono de Holland, personalidad Big Five y datos laborales?</h2>
+    <p class="geo-ans">Elegir carrera mirando solo una lista de gustos no alcanza. El protocolo <strong>BIVEC-MT-03</strong> combina tres datos clave: <strong>qué actividades disfrutas</strong> (las 6 áreas RIASEC de John Holland), <strong>cómo trabajas bajo presión</strong> (rasgos <a href="/big-five/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Big Five</a>) y <strong>qué demanda laboral real</strong> existe en tu país.</p>
 
     <figure class="viz-fig">
       <div class="fig-stage" role="button" tabindex="0" aria-label="Ampliar Figura 1: Hexágono vocacional de Holland y Big Five">
@@ -605,7 +605,7 @@
         <strong>Ficha científica · Orientación Vocacional (Holland · O*NET® Mini-IP)</strong>
         <span>BIVEC-MT-03 v2.0</span>
       </div>
-      <div class="bvc-tbl-scroll" style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;"><table class="bvc-infobox-t">
+      <div class="bvc-tbl-scroll" style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;" tabindex="0" role="group" aria-label="Tabla de datos desplazable"><table class="bvc-infobox-t">
         <tbody>
           <tr><th scope="row">Fuentes primarias</th><td>Holland (1997, modelo hexagonal RIASEC) y Rounds et al. (2016, National Center for O*NET Development · USDOL/ETA)</td></tr>
           <tr><th scope="row">Estructura</th><td><strong>30 actividades oficiales</strong> (5 por dimensión R, I, A, S, E, C) · Escala 0–4 (0–20 por área) · 3–4 min · Correlación <em>r</em> = 0,95–0,96 vs. forma de 60 ítems</td></tr>
@@ -618,7 +618,9 @@
   </section>
 
   <section id="dimensiones" class="sec">
-    <h2>Las 6 dimensiones vocacionales de Holland (RIASEC) y su vínculo con Big Five</h2>
+    <details class="bvc-sec-acc">
+      <summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">Las 6 dimensiones vocacionales de Holland (RIASEC) y su vínculo con Big Five</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Desplegar ▾</span></summary>
+      <div class="bvc-sec-acc-body">
     <p class="geo-ans">Cada dimensión se evalúa mediante <strong>5 actividades concretas</strong> (escala de 0 a 4 puntos por actividad, rango de <strong>0 a 20 puntos</strong> por área). Las tres áreas con mayor puntuación conforman tu <strong>Código de Holland</strong> (por ejemplo, <code>ISA</code> en ciencias clínicas o <code>ICR</code> en ingeniería de software):</p>
 
     <div class="factor-grid">
@@ -690,10 +692,14 @@
       </div>
       <a class="btn" href="/test-orientacion-vocacional/">Ir al módulo del test →</a>
     </div>
+  </div>
+    </details>
   </section>
 
   <section id="salarios" class="sec">
-    <h2>Explorador de carreras, salarios oficiales (6 mercados) y portales en 22 países</h2>
+    <details class="bvc-sec-acc">
+      <summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">Explorador de carreras, salarios oficiales (6 mercados) y portales en 22 países</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Desplegar ▾</span></summary>
+      <div class="bvc-sec-acc-body">
     <p class="geo-ans">Para evitar recomendaciones desconectadas de la realidad laboral, cruzamos los intereses RIASEC con <strong>24 áreas de carreras</strong> (universitarias y técnico-superiores), salarios oficiales en <strong>6 mercados hispanos principales</strong> (México, España, Perú, Colombia, Ecuador y Chile) y enlaces directos a portales educativos y laborales oficiales en <strong>22 países</strong>:</p>
 
     <div class="tools-grid">
@@ -726,7 +732,7 @@
     </div>
 
 
-    <div id="tabla-salarios-6-mercados" class="tbl-wrap" style="margin-top:1.1rem;">
+    <div id="tabla-salarios-6-mercados" class="tbl-wrap" style="margin-top:1.1rem;" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
       <table>
         <caption style="caption-side:top;text-align:left;font-size:0.77rem;font-weight:600;color:#64748B;padding:0 0 0.45rem;">Referencias salariales oficiales 2024–2025 en 6 mercados principales (Crosswalk CINE-F / RIASEC · DOI 10.6084/m9.figshare.35481298)</caption>
         <thead>
@@ -748,11 +754,15 @@
       </div>
       <figcaption><strong>Figura 2.</strong> Cruce de 24 áreas de carreras con salarios oficiales en 6 mercados hispanos y portales educativos en 22 países. Toca para ampliar.</figcaption>
     </figure>
+  </div>
+    </details>
   </section>
 
   <section id="v2-hispanoamerica" class="sec">
-    <h2>Qué incluye el test vocacional para orientadores, estudiantes y familias</h2>
-    <p class="geo-ans">El aplicador gratuito integra recursos prácticos para orientadores escolares (DECE/TOE/EOE en LATAM, orientadores de <strong>ESO, Bachillerato y FP en España</strong> con salarios oficiales SIIU en <code>€</code>, y <strong><em>school counselors</em> bilingües en EE. UU.</strong> bajo estándares <strong>O*NET® USDOL y privacidad FERPA/COPPA 0-PII</strong>), sin pedir nombres ni correos personales:</p>
+    <details class="bvc-sec-acc">
+      <summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">Qué incluye el test vocacional para orientadores, estudiantes y familias</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Desplegar ▾</span></summary>
+      <div class="bvc-sec-acc-body">
+    <p class="geo-ans">El aplicador gratuito integra recursos prácticos para orientadores escolares (DECE/TOE/EOE en LATAM, orientadores de <strong>ESO, Bachillerato y FP en España</strong> con salarios oficiales SIIU en <code>€</code>, y <strong><em>school counselors</em> bilingües en EE. UU.</strong> bajo estándares <strong>O*NET® USDOL y privacidad FERPA/COPPA sin datos personales</strong>), sin pedir nombres ni correos personales:</p>
     <div class="factor-grid">
       <div class="f-card">
         <div class="f-top"><span class="bento-ico navy">30</span><div><h3>Escala validada O*NET® Mini-IP</h3><span class="f-equiv">30 actividades oficiales · α = 0,74 a 0,81</span></div></div>
@@ -779,13 +789,17 @@
         <p style="margin:0;"><strong>Banco experimental para investigadores:</strong> Dentro de ajustes avanzados del aplicador existe un banco piloto exploratorio (<code>BIVEC-IP-30 v2.0-beta</code>, sin baremos propios aún, claramente etiquetado como fase de calibración) pensado exclusivamente para investigación metodológica; la escala predeterminada es siempre el <strong>O*NET® Mini-IP validado</strong>.</p>
       </div>
     </details>
+  </div>
+    </details>
   </section>
 
   <section id="comparativa" class="sec">
-    <h2>Comparativa técnica: O*NET Mini-IP + Big Five frente a CHASIDE, Kuder y SDS</h2>
+    <details class="bvc-sec-acc">
+      <summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">Comparativa técnica: O*NET Mini-IP + Big Five frente a CHASIDE, Kuder y SDS</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Desplegar ▾</span></summary>
+      <div class="bvc-sec-acc-body">
     <p class="geo-ans">Muchos departamentos de orientación y tesistas siguen utilizando cuestionarios fotocopiados sin respaldo científico comprobado o protegidos por derechos comerciales cerrados. Esta tabla resume las diferencias verificables para comités académicos:</p>
     <p class="tbl-hint">← Desliza la tabla lateralmente para ver todas las columnas →</p>
-    <div class="tbl-wrap">
+    <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
       <table>
         <thead>
           <tr>
@@ -805,18 +819,22 @@
         </tbody>
       </table>
     </div>
+  </div>
+    </details>
   </section>
 
   <section id="guias" class="sec">
-    <h2>Guías específicas, plantillas descargables y comparativas para tesis</h2>
+    <details class="bvc-sec-acc">
+      <summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">Guías específicas, plantillas descargables y comparativas para tesis</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Desplegar ▾</span></summary>
+      <div class="bvc-sec-acc-body">
     <p class="geo-ans">Accede directamente a la documentación adaptada a tu perfil (orientación escolar, cambio de carrera en adultos, descarga de plantillas o sustento metodológico de tesis):</p>
     <div class="factor-grid">
       <a class="f-card" href="/test-orientacion-vocacional/recursos" style="display:block;border-color:var(--brand);">
-        <div class="f-top"><span class="bento-ico navy">PDF</span><div><h3>Manual Técnico, Excel, Word y SPSS</h3><span class="f-equiv">Página oficial de descargas y vista previa</span></div></div>
+        <div class="f-top"><span class="bento-ico navy">PDF</span><div><h3>Manual Técnico, Excel, Word y SPSS</h3><span class="f-equiv">Página de descargas y vista previa</span></div></div>
         <p class="f-desc" style="margin:0;">Descarga el Manual BIVEC-MT-03, cuadernillo A4, Excel autocalificable sin macros, informe Word, consentimiento parental y sintaxis SPSS.</p>
       </a>
       <a class="f-card" href="/orientacion-vocacional/orientadores-colegios/" style="display:block;">
-        <div class="f-top"><span class="bento-ico teal">0PII</span><div><h3>Plataforma para Orientadores y Colegios</h3><span class="f-equiv">Modo Aula &lt;18 años y cohortes universitarias</span></div></div>
+        <div class="f-top"><span class="bento-ico teal">EDU</span><div><h3>Plataforma para Orientadores y Colegios</h3><span class="f-equiv">Modo Aula &lt;18 años y cohortes universitarias</span></div></div>
         <p class="f-desc" style="margin:0;">Aplicación grupal sin datos personales, paquete ZIP con todos los informes Word (.docx) con gráficos y consentimiento parental en 22 países.</p>
       </a>
       <a class="f-card" href="/orientacion-vocacional/adultos/" style="display:block;">
@@ -844,10 +862,14 @@
         <p class="f-desc" style="margin:0;">Revisión de los estudios psicométricos recientes y texto metodológico listo para sustentar tu instrumento ante comités.</p>
       </a>
     </div>
+  </div>
+    </details>
   </section>
 
   <section id="preguntas" class="sec">
-    <h2>Preguntas frecuentes sobre el Test de Orientación Vocacional</h2>
+    <details class="bvc-sec-acc">
+      <summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">Preguntas frecuentes sobre el Test de Orientación Vocacional</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Desplegar ▾</span></summary>
+      <div class="bvc-sec-acc-body">
     <div class="faq-list">
       <details class="faq-item">
         <summary>¿Por qué usar el modelo RIASEC de Holland (O*NET Mini-IP) en lugar de CHASIDE?</summary>
@@ -859,7 +881,7 @@
       </details>
       <details class="faq-item">
         <summary>¿Se puede aplicar gratis en colegios, consulta privada y tesis universitarias?</summary>
-        <p>Sí. Puedes responderlo gratis sin cuenta, crear enlaces individuales (1 a 1), gestionar grupos o tesis de hasta 200 participantes gratis en Mi cuenta o activar el Modo Aula local 0-PII para estudiantes menores de 18 años sin enviar datos personales a servidores externos.</p>
+        <p>Sí. Puedes responderlo gratis sin cuenta, crear enlaces individuales (1 a 1), gestionar grupos o tesis de hasta 200 participantes gratis en Mi cuenta o activar el Modo Aula local (sin subir datos) para estudiantes menores de 18 años sin enviar datos personales a servidores externos.</p>
       </details>
     </div>
 
@@ -875,6 +897,8 @@
     <div class="scope-note" style="margin-top:1.35rem;">
     <strong>Atribución oficial USDOL/ETA, alcance psicométrico y licencias de terceros:</strong> Incluye información de las <em>O*NET® Career Exploration Tools</em> del U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), utilizada bajo la <a href="https://www.onetcenter.org/license_tools.html" target="_blank" rel="noopener noreferrer" style="color:#142B47;text-decoration:underline;">O*NET Tools Developer License</a> (reactivos en español bajo CC BY-ND 4.0). O*NET® es una marca registrada de USDOL/ETA. Los índices psicométricos citados (α = 0,74–0,81; <em>r</em> = 0,95–0,96) proceden de la validación original en inglés de Rounds et al. (2016); BIVEC no reclama una validación normativa independiente propia en español y recomienda verificación psicométrica local para decisiones institucionales de alto impacto conforme a la licencia de desarrollador O*NET®. Las referencias salariales de <strong>Chile (MINEDUC SIES / MiFuturo.cl)</strong> operan bajo licencia <strong>CC BY-NC (no comercial)</strong>, por lo que se muestran exclusivamente en la consulta educativa gratuita y se excluyen de la API y reportes pagos. Las integraciones con personalidad Big Five y observatorios laborales son extensiones propias de BIVEC Open Lab no revisadas ni avaladas por USDOL/ETA.
   </div>
+  </div>
+    </details>
   </section>
 
   <section id="bvc-rel-hub-grid" style="margin:1.75rem 0 0;padding:1.25rem 1.35rem;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;" aria-label="Comparativas y descargas de orientación vocacional">
@@ -891,7 +915,7 @@
 
 </main>
 
-<div id="mobSticky" class="mob-sticky" aria-label="Acceso rápido al test">
+<div id="mobSticky" class="mob-sticky" aria-label="Acceso rápido al test" role="region" aria-label="Acceso rápido al test">
   <a class="btn ms-main" href="/test-orientacion-vocacional/">Hacer test gratis →</a>
   <a class="btn btn-soft" href="/test-orientacion-vocacional/recursos">Manual PDF</a>
 </div>

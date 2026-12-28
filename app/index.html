@@ -1886,6 +1886,13 @@ function renderSidebar() {
   const nmEl = document.getElementById("sideUserName"); if (nmEl) nmEl.textContent = uName;
   const mlEl = document.getElementById("sideUserMail"); if (mlEl) mlEl.textContent = state.user.email || "";
   const isFounder = ["alex.imba95@gmail.com", "lab@somosbivec.com"].includes(String(state.user.email || "").toLowerCase().trim());
+  if (isFounder) {
+    try {
+      if (localStorage.getItem("bivec:ignore_telemetry") !== "0") {
+        localStorage.setItem("bivec:ignore_telemetry", "1");
+      }
+    } catch {}
+  }
   const opsNavLi = document.getElementById("navOpsAdminLi");
   if (opsNavLi) opsNavLi.style.display = isFounder ? "" : "none";
 
@@ -2002,13 +2009,24 @@ function renderMain() {
   const ws = state.active_workspace;
 
   if (currentView === "ops_admin") {
+    const selfExcluded = (() => { try { return localStorage.getItem("bivec:ignore_telemetry") === "1"; } catch { return false; } })();
+    window.toggleSelfTelemetryIgnore = function() {
+      try {
+        const cur = localStorage.getItem("bivec:ignore_telemetry") === "1";
+        localStorage.setItem("bivec:ignore_telemetry", cur ? "0" : "1");
+        const btn = document.getElementById("btnSelfTrackToggle");
+        if (btn) btn.textContent = cur ? "Mis visitas: Contándose (excluir)" : "Mis visitas: Excluidas ✓";
+        toast(cur ? "Tus visitas en este navegador volverán a contarse." : "Tus visitas en este navegador quedan excluidas de métricas.");
+      } catch {}
+    };
     el.innerHTML = `
       <div class="page-head">
         <div>
           <h2 class="view-h1">Centro de Control BIVEC (Solo Fundador)</h2>
-          <p>Uso real, errores JS capturados y buzón de sugerencias directamente desde tu Cloudflare D1 (<code>bfes-db</code>).</p>
+          <p>Uso real (vistas, tests empezados/terminados, resultados y descargas), errores JS y sugerencias desde Cloudflare D1 (<code>bfes-db</code>).</p>
         </div>
         <div class="btn-row">
+          <button type="button" id="btnSelfTrackToggle" class="btn btn-soft btn-sm" onclick="toggleSelfTelemetryIgnore()">${selfExcluded ? "Mis visitas: Excluidas ✓" : "Mis visitas: Contándose (excluir)"}</button>
           <button type="button" class="btn btn-sm" onclick="loadOpsAdminPanel()">↻ Actualizar</button>
           <a class="btn btn-ghost btn-sm" href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer">Cloudflare Web Analytics ↗</a>
         </div>
@@ -2296,7 +2314,7 @@ function renderMain() {
           </div>
         </div>
       </div>
-      <div class="tbl-wrap">
+      <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
         <table>
           <thead><tr><th>Evaluación</th><th>Test</th><th>Respuestas</th><th>Estado</th><th>Acciones</th></tr></thead>
           <tbody id="evalTbody"></tbody>

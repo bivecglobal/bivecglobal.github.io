@@ -123,4 +123,40 @@ check("Zero ?v= cache-buster drift across all CSS and JS assets site-wide", () =
   }
 });
 
-console.log(`\nALL ${passed}/${passed} v30.0 RIGOR, CLINICAL & SECURITY CHECKS PASSED!`);
+check("10 longest guides fold deep reference sections into .bvc-sec-acc accordions", () => {
+  for (const rel of [
+    "big-five/index.html", "nom-035/index.html", "burnout-laboral/index.html",
+    "orientacion-vocacional/index.html", "riesgo-psicosocial-ecuador/index.html",
+    "phq-gad/index.html", "burnout-laboral/meta-analisis-regema/index.html",
+    "phq-9/index.html", "tesis/index.html", "gad-7/index.html"
+  ]) {
+    assert(read(rel).includes('class="bvc-sec-acc"'), `${rel} must fold deep sections into .bvc-sec-acc`);
+  }
+});
+
+check("Zero-PII funnel telemetry (test_start/complete/result_viewed/export_download) & founder self-exclusion wired on all test apps", () => {
+  const ops = read("shared/bivec-ops.js");
+  assert(ops.includes("isTelemetryIgnored") && ops.includes("bivec:ignore_telemetry"), "bivec-ops.js must support founder self-exclusion");
+  for (const ev of ["test_start", "test_complete", "result_viewed", "export_download"]) {
+    assert(ops.includes(`"${ev}"`), `bivec-ops.js must track ${ev}`);
+  }
+  for (const rel of [
+    "test-big-five-es/index.html", "test-phq-gad-es/index.html",
+    "test-orientacion-vocacional/index.html", "test-burnout-cbi/index.html",
+    "test-nom-035/index.html", "test-riesgo-psicosocial-ecuador/index.html"
+  ]) {
+    assert(read(rel).includes("bivec-ops.js"), `${rel} must load shared/bivec-ops.js`);
+  }
+});
+
+check("ML Studio a11y (contrast + 24px touch target) and zero Carpeta Oficial overclaims", () => {
+  const mlCss = read("shared/studio/bivec-studio-ml.css");
+  assert(mlCss.includes("min-width: 24px") && mlCss.includes("min-height: 24px"), "ML layer remove button must be >= 24x24px");
+  assert(!mlCss.includes("color: #64748B;"), "ML Studio CSS must not use low-contrast #64748B text");
+  for (const f of walkFiles(ROOT, [".html"])) {
+    const body = fs.readFileSync(f, "utf8").replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+    assert(!/Carpeta Oficial/i.test(body), `Unexpected 'Carpeta Oficial' overclaim in ${path.relative(ROOT, f)}`);
+  }
+});
+
+console.log(`\nALL ${passed}/${passed} v30.0–v30.1 RIGOR, CLINICAL, A11Y & TELEMETRY CHECKS PASSED!`);

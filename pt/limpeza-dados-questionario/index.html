@@ -168,10 +168,10 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v298" />
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v301" />
   <style>#caApp{min-height:390px}@media(max-width:680px){#caApp{min-height:520px}}</style>
-  <link rel="stylesheet" href="/shared/careless-audit/cleaner-ui.css?v=20261227v296" />
-  <script src="/shared/bivec-chrome.js?v=20261227v299" defer></script>
+  <link rel="stylesheet" href="/shared/careless-audit/cleaner-ui.css?v=20261227v301" />
+  <script src="/shared/bivec-chrome.js?v=20261227v301" defer></script>
   <!-- BIVEC:CHROME:END -->
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
@@ -182,7 +182,7 @@
 <!-- BIVEC:HEADER:START -->
 <header id="siteHeader" class="bvc-hdr">
   <div class="bvc-hdr-in">
-    <a class="bvc-brand" href="/pt/studio/" aria-label="BIVEC Studio em Português">
+    <a class="bvc-brand" href="/pt/studio/" aria-label="BIVEC Open Lab — BIVEC Studio em Português">
       <span class="bvc-brand-p">BIVEC
       <span class="bvc-brand-a">Open Lab</span></span></a>
 
@@ -263,7 +263,7 @@
     </div>
 
     <h2>Comparativo rápido</h2>
-    <div class="ca-tbl-wrap">
+    <div class="ca-tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
       <table class="ca-tbl">
         <thead>
           <tr>
@@ -275,7 +275,7 @@
         </thead>
         <tbody>
           <tr><td><strong>Preço e login</strong></td><td>Grátis ($0), sem cadastro</td><td>Manual e demorado</td><td>Grátis (exige código)</td></tr>
-          <tr><td><strong>Privacidade (LGPD)</strong></td><td><strong>100 % no seu dispositivo</strong> (0 upload)</td><td>Local no PC</td><td>100 % local</td></tr>
+          <tr><td><strong>Privacidade (LGPD)</strong></td><td><strong>100 % no seu dispositivo</strong> (0 upload)</td><td>Local no PC</td><td>local en tu navegador</td></tr>
           <tr><td><strong>Texto → números</strong></td><td><strong>Automático</strong> (4 a 7 pts + erros de digitação)</td><td><code>Ctrl+H</code> (risco de quebrar textos)</td><td>Manual no script</td></tr>
           <tr><td><strong>Triagem e exportação</strong></td><td><strong>1 clique:</strong> Excel limpo + CSV SPSS + Word ABNT/APA 7</td><td>Revisão manual linha a linha</td><td>Sem tabela Word pronta</td></tr>
         </tbody>
@@ -314,7 +314,7 @@
       </details>
       <details>
         <summary>Meus dados da pesquisa ou TCC ficam salvos na internet? É seguro para o Comitê de Ética (CEP) e LGPD?</summary>
-        <p>Não enviamos nada para a internet. Todo o cálculo acontece localmente dentro do seu navegador com cabeçalho HTTP <code>Content-Security-Policy: connect-src 'none'</code>, garantindo privacidade absoluta (0-PII) para Comitês de Ética (CEP/CONEP) e conformidade com a LGPD.</p>
+        <p>Não enviamos nada para a internet. Todo o cálculo acontece localmente dentro do seu navegador com cabeçalho HTTP <code>Content-Security-Policy: connect-src 'none'</code>, garantindo privacidade absoluta (no personal data) para Comitês de Ética (CEP/CONEP) e conformidade com a LGPD.</p>
       </details>
     </div>
 
@@ -344,7 +344,7 @@
         <a class="bvc-brand" href="/pt/limpeza-dados-questionario/" aria-label="BIVEC Open Lab, Português">
           <span class="bvc-brand-p">BIVEC
           <span class="bvc-brand-a">Open Lab</span></span></a>
-        <p>Laboratório independente de psicometria aberta e ferramentas locais de qualidade de dados para pesquisa universitária (0-PII · Licença MIT).</p>
+        <p>Laboratório independente de psicometria aberta e ferramentas locais de qualidade de dados para pesquisa universitária (sin datos personales · Licença MIT).</p>
         <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
       </div>
       <div class="bvc-ftr-col">

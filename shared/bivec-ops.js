@@ -121,10 +121,31 @@
   }
 
   function cleanSlug() {
-    return (location.pathname || "/").replace(/^\/+|\/+$/g, "") || "home";
+    return (location.pathname || "/").replace(/\/index\.html$/i, "").replace(/^\/+|\/+$/g, "") || "home";
+  }
+
+  const IGNORE_KEY = "bivec:ignore_telemetry";
+  try {
+    const qs = new URLSearchParams(location.search || "");
+    if (qs.get("notrack") === "1") localStorage.setItem(IGNORE_KEY, "1");
+    else if (qs.get("notrack") === "0") localStorage.setItem(IGNORE_KEY, "0");
+  } catch {}
+
+  function isTelemetryIgnored() {
+    try {
+      if (location.hostname === "localhost" || location.hostname === "127.0.0.1") return true;
+      if (localStorage.getItem(IGNORE_KEY) === "1") return true;
+      const uRaw = localStorage.getItem("bivec:user") || "";
+      if (/alex\.imba95@gmail\.com|lab@somosbivec\.com/i.test(uRaw) && localStorage.getItem(IGNORE_KEY) !== "0") {
+        localStorage.setItem(IGNORE_KEY, "1");
+        return true;
+      }
+    } catch {}
+    return false;
   }
 
   function sendTelemetry(payload) {
+    if (isTelemetryIgnored()) return;
     try {
       const body = JSON.stringify(payload);
       if (navigator.sendBeacon) {
@@ -141,8 +162,20 @@
     } catch {}
   }
 
-  // 1. Official Cloudflare Web Analytics Beacon (zero cookies, prod only)
+  function trackOnce(eventName, slug) {
+    const ev = String(eventName || "tool_run").trim();
+    const sl = String(slug || cleanSlug()).trim();
+    const key = `bvc_ops_ev_${ev}_${sl}`;
+    try {
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, "1");
+    } catch {}
+    sendTelemetry({ event: ev, slug: sl, page_path: location.pathname || "/", lang: detectLang() });
+  }
+
+  // 1. Official Cloudflare Web Analytics Beacon (zero cookies, prod only, skipped when founder excluded)
   function mountCloudflareAnalytics() {
+    if (isTelemetryIgnored()) return;
     if (location.hostname !== "somosbivec.com" && location.hostname !== "www.somosbivec.com") return;
     if (document.querySelector('script[src*="cloudflareinsights.com/beacon"]')) return;
     const s = document.createElement("script");
@@ -155,7 +188,7 @@
   // 2. Silent Zero-PII JS Error Reporter (max 3 per session)
   let errCount = 0;
   function reportError(msg) {
-    if (errCount >= 3) return;
+    if (isTelemetryIgnored() || errCount >= 3) return;
     const txt = String(msg || "").slice(0, 280);
     if (!txt || /ResizeObserver loop/i.test(txt)) return;
     errCount++;
@@ -175,16 +208,59 @@
     reportError("PromiseRejection: " + (r && r.message ? r.message : String(r || "unknown")));
   });
 
-  // 3. Lightweight once-per-page view ping for non-app public tools/guides
+  // 3. Deduplicated page_view + Zero-PII test & export funnel observer (never reads answers or PII)
   function trackInitialPage() {
     const p = location.pathname || "/";
     if (p.startsWith("/app/")) return;
-    const key = "bvc_ops_v_" + p;
-    try {
-      if (sessionStorage.getItem(key)) return;
-      sessionStorage.setItem(key, "1");
-    } catch {}
-    sendTelemetry({ event: "page_view", slug: cleanSlug(), page_path: p, lang: detectLang() });
+    trackOnce("page_view", cleanSlug());
+  }
+
+  function mountFunnelObserver() {
+    const slug = cleanSlug();
+    const isTestPage = /^test-|^escala-rosenberg$/.test(slug);
+    const isVisible = (el) => {
+      if (!el) return false;
+      const st = getComputedStyle(el);
+      return st.display !== "none" && st.visibility !== "hidden" && !el.hidden;
+    };
+
+    if (isTestPage) {
+      const scanStages = () => {
+        const b = document.body;
+        if (b && b.classList.contains("quiz-mode")) trackOnce("test_start", slug);
+        if (isVisible(document.getElementById("view-quiz")) || isVisible(document.getElementById("scrRun"))) {
+          trackOnce("test_start", slug);
+        }
+        if (isVisible(document.getElementById("view-finish")) || isVisible(document.getElementById("scrFinish")) || isVisible(document.getElementById("scrReceipt"))) {
+          trackOnce("test_complete", slug);
+        }
+        if (isVisible(document.getElementById("view-report")) || isVisible(document.getElementById("scrResult")) || isVisible(document.getElementById("rsesRes"))) {
+          trackOnce("test_complete", slug);
+          trackOnce("result_viewed", slug);
+        }
+      };
+      const obs = new MutationObserver(scanStages);
+      obs.observe(document.body, { attributes: true, subtree: true, attributeFilter: ["style", "class", "hidden"] });
+      scanStages();
+      if (slug === "escala-rosenberg") {
+        const rl = document.getElementById("rsesList");
+        if (rl) rl.addEventListener("change", () => trackOnce("test_start", slug), { once: true });
+      }
+    }
+
+    // Track download/export clicks across tests, calculators & Studio (zero PII)
+    document.addEventListener("click", (e) => {
+      const el = e.target && e.target.closest ? e.target.closest("a[download], button[onclick]") : null;
+      if (!el) return;
+      if (el.hasAttribute("download")) {
+        trackOnce("export_download", slug);
+        return;
+      }
+      const oc = el.getAttribute("onclick") || "";
+      if (/(?:downloadPDF|downloadExcel|exportSingleCsv|downloadIndividual|dlRsesDocx|dl[A-Z]\w*(?:Docx|Zip|Pdf|Csv|Excel|Summary)|exportWord|exportDocx)/i.test(oc)) {
+        trackOnce("export_download", slug);
+      }
+    }, true);
   }
 
   // 4. Discreet Global Feedback Button + Modal (1.75px monochrome vectors, zero OS emojis)
@@ -195,7 +271,8 @@
 
     const style = document.createElement("style");
     style.textContent = `
-      .bvc-ops-fab{position:fixed;left:14px;bottom:14px;z-index:880;display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;border:1px solid #CBD5E1;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);color:#142B47;font:600 12.5px/1 Inter,system-ui,sans-serif;box-shadow:0 4px 14px rgba(15,23,42,.10);cursor:pointer;transition:transform .14s,border-color .14s,box-shadow .14s;}
+      body.quiz-mode .bvc-ops-fab{display:none!important;}
+      .bvc-ops-fab{position:fixed;left:14px;bottom:14px;z-index:880;display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;border:1px solid #CBD5E1;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);color:#142B47;font:600 13px/1 Inter,system-ui,sans-serif;box-shadow:0 4px 14px rgba(15,23,42,.10);cursor:pointer;transition:transform .14s,border-color .14s,box-shadow .14s;}
       .bvc-ops-fab:hover{border-color:#0F766E;color:#0F766E;transform:translateY(-1px);box-shadow:0 6px 18px rgba(15,23,42,.15);}
       .bvc-ops-bg{position:fixed;inset:0;z-index:1200;background:rgba(15,23,42,.48);display:none;align-items:center;justify-content:center;padding:16px;}
       .bvc-ops-bg.open{display:flex;}
@@ -203,16 +280,16 @@
       .bvc-ops-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px;}
       .bvc-ops-head h3{margin:0;font-size:16px;font-weight:700;color:#0F172A;}
       .bvc-ops-x{display:inline-flex;align-items:center;justify-content:center;border:none;background:#F1F5F9;color:#475569;width:30px;height:30px;border-radius:8px;cursor:pointer;flex-shrink:0;}
-      .bvc-ops-sub{margin:0 0 12px;font-size:12.5px;color:#475569;line-height:1.45;}
+      .bvc-ops-sub{margin:0 0 12px;font-size:13px;color:#475569;line-height:1.45;}
       .bvc-ops-kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px;}
-      .bvc-ops-k{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:7px 6px;border-radius:8px;border:1.5px solid #E2E8F0;background:#FFF;color:#334155;font:600 12px/1.2 inherit;cursor:pointer;text-align:center;}
+      .bvc-ops-k{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:7px 6px;border-radius:8px;border:1.5px solid #E2E8F0;background:#FFF;color:#334155;font:600 13px/1.2 inherit;cursor:pointer;text-align:center;}
       .bvc-ops-k.active{border-color:#0F766E;background:#F0FDFA;color:#0F766E;}
       .bvc-ops-ta,.bvc-ops-in{width:100%;box-sizing:border-box;padding:9px 11px;border-radius:9px;border:1px solid #CBD5E1;font:400 13.5px/1.45 inherit;color:#0F172A;background:#F8FAFC;margin-bottom:9px;}
       .bvc-ops-ta:focus,.bvc-ops-in:focus{outline:none;border-color:#0F766E;background:#FFF;}
       .bvc-ops-btn{width:100%;padding:10px 14px;border-radius:9px;border:none;background:#142B47;color:#FFF;font:700 13.5px/1 inherit;cursor:pointer;}
       .bvc-ops-btn:disabled{opacity:.6;cursor:wait;}
-      .bvc-ops-msg{margin-top:9px;font-size:12.5px;font-weight:600;min-height:18px;}
-      @media (max-width:720px){.bvc-ops-fab{position:static!important;left:auto!important;bottom:auto!important;margin:1rem auto 1.25rem;display:flex;width:fit-content;padding:8px 14px;font-size:12.5px;box-shadow:none;}.bvc-ops-kinds{grid-template-columns:1fr;}}
+      .bvc-ops-msg{margin-top:9px;font-size:13px;font-weight:600;min-height:18px;}
+      @media (max-width:720px){.bvc-ops-fab{position:static!important;left:auto!important;bottom:auto!important;margin:1rem auto 1.25rem;display:flex;width:fit-content;padding:8px 14px;font-size:13px;box-shadow:none;}.bvc-ops-kinds{grid-template-columns:1fr;}}
     `;
     document.head.appendChild(style);
 
@@ -320,6 +397,7 @@
   function init() {
     mountCloudflareAnalytics();
     trackInitialPage();
+    mountFunnelObserver();
     if ("requestIdleCallback" in window) {
       requestIdleCallback(mountFeedbackWidget, { timeout: 1500 });
     } else {
@@ -341,6 +419,11 @@
         page_path: location.pathname || "/",
         lang: detectLang()
       });
+    },
+    trackOnce,
+    isIgnored: isTelemetryIgnored,
+    setIgnoreTelemetry(flag) {
+      try { localStorage.setItem(IGNORE_KEY, flag ? "1" : "0"); } catch {}
     },
     openFeedback() {
       mountFeedbackWidget();

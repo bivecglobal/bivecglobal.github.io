@@ -336,18 +336,18 @@ html.bvc-signed #navAccountBtn::after, #navAccountBtn.signed::after {
   background: #EEF3F9; border-radius: 6px; padding: 2px 6px;
 }
 .bvc-cmdk-sub {
-  display: block; font-size: 12px; color: #64748B; margin-top: 2px;
+  display: block; font-size: 13px; color: #475569; margin-top: 2px;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.bvc-cmdk-go { color: #94A3B8; flex-shrink: 0; display: inline-flex; }
+.bvc-cmdk-go { color: #64748B; flex-shrink: 0; display: inline-flex; }
 .bvc-cmdk-row.is-active .bvc-cmdk-go { color: #0F766E; }
-.bvc-cmdk-empty { padding: 14px 14px 10px; text-align: left; font-size: 12.5px; color: #475569; border-bottom: 1px solid #F1F5F9; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-.bvc-cmdk-suggest-btn { border: 1px solid #CBD5E1; background: #FFFFFF; color: #142B47; border-radius: 8px; padding: 6px 10px; font: 700 12px/1.1 inherit; cursor: pointer; white-space: nowrap; }
+.bvc-cmdk-empty { padding: 14px 14px 10px; text-align: left; font-size: 13px; color: #475569; border-bottom: 1px solid #F1F5F9; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.bvc-cmdk-suggest-btn { border: 1px solid #CBD5E1; background: #FFFFFF; color: #142B47; border-radius: 8px; padding: 6px 10px; font: 700 13px/1.1 inherit; cursor: pointer; white-space: nowrap; }
 .bvc-cmdk-suggest-btn:hover { border-color: #0F766E; color: #0F766E; }
 .bvc-cmdk-foot {
   display: flex; justify-content: space-between; align-items: center; gap: 8px;
   padding: 8px 12px; border-top: 1px solid #E2E8F0; background: #F8FAFC;
-  font-size: 11px; color: #64748B;
+  font-size: 13px; color: #475569;
 }
 @media (max-width: 640px) {
   .bvc-cmdk-bg { padding: 10px 8px; }
@@ -357,4 +357,64 @@ html.bvc-signed #navAccountBtn::after, #navAccountBtn.signed::after {
 @keyframes bvcSheetUp {
   from { transform: translateY(100%); opacity: 0.7; }
   to { transform: translateY(0); opacity: 1; }
+}
+
+/* Folded deep guide sections (keeps mobile <= 8 screens & preserves 100% DOM SEO) */
+.bvc-sec-acc {
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  background: #FFFFFF;
+  overflow: hidden;
+}
+.bvc-sec-acc[open] {
+  border-color: #CBD5E1;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+.bvc-sec-acc-sum {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.95rem 1.15rem;
+  min-height: 52px;
+  cursor: pointer;
+  background: #F8FAFC;
+  transition: background 0.14s ease;
+}
+.bvc-sec-acc-sum::-webkit-details-marker { display: none; }
+.bvc-sec-acc-sum:hover { background: #F1F5F9; }
+.bvc-sec-acc-h {
+  margin: 0 !important;
+  font-size: 1.08rem !important;
+  line-height: 1.32 !important;
+  font-weight: 700;
+  color: #0F172A;
+  padding: 0 !important;
+  border: 0 !important;
+}
+.bvc-sec-acc-ico {
+  flex-shrink: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #142B47;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
+  white-space: nowrap;
+}
+.bvc-sec-acc[open] .bvc-sec-acc-ico {
+  background: #142B47;
+  color: #FFFFFF;
+  border-color: #142B47;
+}
+.bvc-sec-acc-body {
+  padding: 0.95rem 1.15rem 1.15rem;
+  border-top: 1px solid #E2E8F0;
+}
+@media (max-width: 640px) {
+  .bvc-sec-acc-sum { padding: 0.85rem 0.95rem; }
+  .bvc-sec-acc-h { font-size: 1rem !important; }
+  .bvc-sec-acc-body { padding: 0.85rem 0.95rem 1rem; }
 }

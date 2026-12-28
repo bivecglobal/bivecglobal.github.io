@@ -145,9 +145,9 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}body{margin:0;background:#FFFFFF;color:#0F172A;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v298" />
-  <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v296" />
-  <script src="/shared/bivec-chrome.js?v=20261227v299" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v301" />
+  <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v301" />
+  <script src="/shared/bivec-chrome.js?v=20261227v301" defer></script>
   <script src="/shared/bivec-docx-apa7.js?v=20261227v293" defer></script>
   <script src="/shared/bivec-paywall.js?v=20261227v300" defer></script>
   <script src="/shared/studio/bivec-studio-io.js?v=20261227v293" defer></script>
@@ -212,7 +212,7 @@
 
 <main id="main-content" class="bvc-st-main">
   <div class="bvc-st-top">
-    <span class="bvc-st-trust"><svg class="bvc-inline-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>100 % local · 0 bytes subidos · SPSS .sav</span>
+    <span class="bvc-st-trust"><svg class="bvc-inline-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>local en tu navegador · 0 bytes subidos · SPSS .sav</span>
     <div class="bvc-st-langs" aria-label="Idioma"><a class="bvc-st-lang active" href="/herramientas/curva-kaplan-meier/" hreflang="es" aria-current="page">ES</a><a class="bvc-st-lang" href="/pt/ferramentas/curva-kaplan-meier/" hreflang="pt">PT</a><a class="bvc-st-lang" href="/en/tools/kaplan-meier-survival/" hreflang="en">EN</a><a class="bvc-st-lang" href="/fr/outils/courbe-kaplan-meier/" hreflang="fr">FR</a><a class="bvc-st-lang" href="/de/tools/kaplan-meier-kurve/" hreflang="de">DE</a></div>
   </div>
 
@@ -234,7 +234,7 @@
     <p>El análisis de <strong>Kaplan-Meier</strong> evalúa cuánto tiempo transcurre hasta que ocurre un evento (fallecimiento, recaída clínica, alta hospitalaria o abandono escolar), teniendo en cuenta correctamente a las personas que salen del seguimiento antes de presentar el evento (<strong>datos censurados</strong>, marcados con <code>+</code> sobre la curva).</p>
     <h3>1. Las 3 columnas que necesita tu base</h3>
     <p>Tu Excel, CSV o SPSS (<code>.sav</code>) necesita: una columna numérica de <strong>Tiempo</strong> (días, meses o semanas), una columna de <strong>Evento</strong> (<code>1</code> = ocurrió el evento, <code>0</code> = censurado) y una columna opcional de <strong>Grupo</strong> (ej. Tratamiento vs. Control).</p>
-    <pre>Tiempo_Meses,Evento,Grupo
+    <pre tabindex="0">Tiempo_Meses,Evento,Grupo
 14.5,1,Control
 24.0,0,Tratamiento
 18.2,1,Tratamiento</pre>
@@ -251,7 +251,7 @@
     <ul>
       <li><strong>Qué prueba de comparación reportar:</strong> el test <strong>Log-Rank (Mantel-Cox)</strong> tiene potencia óptima cuando los riesgos son proporcionales (curvas que no se cruzan); <strong>Breslow (Wilcoxon generalizado)</strong> pondera más los eventos tempranos; y <strong>Tarone-Ware</strong> ofrece un equilibrio intermedio útil cuando las curvas divergen al inicio y convergen al final.</li>
       <li><strong>Intervalos de confianza y tabla <em>Number-at-Risk</em>:</strong> BIVEC calcula el error estándar de Greenwood con transformación <code>log-log</code> (garantizando límites estrictos dentro de <code>[0, 1]</code>) y alinea al píxel la tabla de pacientes en riesgo bajo el eje X conforme a las guías <strong>CONSORT</strong> y <strong>STROBE</strong>.</li>
-      <li><strong>Privacidad 0-Upload y paridad exacta con R <code>survival</code>:</strong> lee SPSS (<code>.sav</code>), Excel o CSV 100 % en el navegador (procesamiento 100 % local, 0 bytes subidos) y exporta figuras <strong>600 DPI TIFF/SVG</strong> + código <strong>R (<code>survival</code>/<code>survminer</code>)</strong> y <strong>Python (<code>lifelines</code>)</strong>.</li>
+      <li><strong>Privacidad 0-Upload y paridad exacta con R <code>survival</code>:</strong> lee SPSS (<code>.sav</code>), Excel o CSV en el navegador (procesamiento local en tu navegador, 0 bytes subidos) y exporta figuras <strong>600 DPI TIFF/SVG</strong> + código <strong>R (<code>survival</code>/<code>survminer</code>)</strong> y <strong>Python (<code>lifelines</code>)</strong>.</li>
     </ul>
   </div>
   </details>

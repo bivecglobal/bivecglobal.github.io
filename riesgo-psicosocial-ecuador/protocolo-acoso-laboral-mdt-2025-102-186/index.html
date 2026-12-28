@@ -115,7 +115,7 @@
 </script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v298" />
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v301" />
   <style>
     @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
     :root{--bg:#FFFFFF;--subtle:#F8FAFC;--ink:#0F172A;--muted:#475569;--muted-2:#64748B;--brand:#142B47;--brand-hover:#0D1E33;--brand-soft:#EEF3F9;--ok:#0F766E;--ok-soft:#ECFDF5;--warn:#92400E;--warn-soft:#FFFBEB;--err:#991B1B;--err-soft:#FEF2F2;--line:#E2E8F0;--line-strong:#CBD5E1;--font:"Inter","InterFallback",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -246,11 +246,11 @@
     <p class="lead">El <strong>Acuerdo Ministerial MDT-2025-102</strong> (22 ago 2025) derogó definitivamente el histórico MDT-2017-0082 e instauró el <strong>Protocolo PEDVAL</strong>. Conoce la reforma <strong>MDT-2025-186</strong> para microempresas, el cambio constitucional de <strong>un solo acto grave (Sentencia CC 99-22-IN/26)</strong> y cómo el cuestionario MDT-58 detecta alertas en su Dimensión 8.</p>
 
     <div class="callout callout-err">
-      <strong>Cambio jurídico clave 2026 (Sentencia Corte Constitucional 99-22-IN/26):</strong> Ya no se exige conducta reiterada para activar protección ante violencia o acoso laboral grave. <strong>Un solo acto grave</strong> obliga al empleador a activar de inmediato los canales confidenciales de atención, protección anti-represalias y seguimiento del Protocolo PEDVAL. <strong>Límite clave del cuestionario anónimo:</strong> una alerta en el MDT-58 (0 PII) detecta riesgo colectivo por área pero <em>no permite identificar ni proteger a una persona específica</em>; por ello el empleador debe operar en paralelo un <strong>canal confidencial nominal de denuncia</strong> (Eje 3 · Atención) independiente de la encuesta.
+      <strong>Cambio jurídico clave 2026 (Sentencia Corte Constitucional 99-22-IN/26):</strong> Ya no se exige conducta reiterada para activar protección ante violencia o acoso laboral grave. <strong>Un solo acto grave</strong> obliga al empleador a activar de inmediato los canales confidenciales de atención, protección anti-represalias y seguimiento del Protocolo PEDVAL. <strong>Límite clave del cuestionario anónimo:</strong> una alerta en el MDT-58 (sin datos personales) detecta riesgo colectivo por área pero <em>no permite identificar ni proteger a una persona específica</em>; por ello el empleador debe operar en paralelo un <strong>canal confidencial nominal de denuncia</strong> (Eje 3 · Atención) independiente de la encuesta.
     </div>
 
     <h2>1. Microempresas 1 a 9 vs. 10+ trabajadores: AM MDT-2025-102 y MDT-2025-186</h2>
-    <div class="tbl-wrap">
+    <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
       <table>
         <thead><tr><th>Tamaño de empresa</th><th>Registro del Protocolo PEDVAL en el SUT</th><th>Obligación de gestión interna</th></tr></thead>
         <tbody>
@@ -272,7 +272,7 @@
     </div>
 
     <h2>3. Semáforo PEDVAL de 3 niveles en la Dimensión 8 del MDT-58</h2>
-    <div class="tbl-wrap">
+    <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
       <table>
         <thead><tr><th>Subdimensión crítica (Dimensión 8)</th><th>Ítems exactos MDT-58</th><th>Lógica 3 niveles en BIVEC (cero falsos positivos)</th></tr></thead>
         <tbody>
@@ -292,7 +292,7 @@
     <div class="faq">
       <details><summary>¿Por qué ya no debo citar el MDT-2017-0082 en mis informes de 2026?</summary><p>Porque el AM MDT-2025-102 lo derogó expresamente en agosto de 2025 junto con el MDT-2020-244. Citar normativa derogada en un informe técnico o plan SUT refleja desactualización ante el inspector del Ministerio del Trabajo.</p></details>
       <details><summary>¿Si tengo 8 empleados debo registrar el PEDVAL en el SUT?</summary><p>No. La reforma AM MDT-2025-186 exoneró del registro formal en el SUT a empleadores de 1 a 9 trabajadores, aunque siguen obligados a prevenir y atender cualquier caso de discriminación o acoso.</p></details>
-      <details><summary>¿Cómo protege BIVEC los datos sensibles de la Dimensión 8 bajo la LOPDP?</summary><p>BIVEC opera con arquitectura técnica 0-PII (sin nombres, cédulas ni correos) y suprime automáticamente áreas con menos de 5 personas (con protección anti-sustracción), reduciendo el riesgo de reidentificación de datos de salud seudonimizados. Cualquier autorización formal de anonimización bajo la Res. SPDP-SPD-2026-0055-R ante la SPDP y el MSP, así como el canal nominal de denuncias PEDVAL, corresponden al empleador como Responsable del Tratamiento.</p></details>
+      <details><summary>¿Cómo protege BIVEC los datos sensibles de la Dimensión 8 bajo la LOPDP?</summary><p>BIVEC opera con arquitectura técnica sin datos personales (sin nombres, cédulas ni correos) y suprime automáticamente áreas con menos de 5 personas (con protección anti-sustracción), reduciendo el riesgo de reidentificación de datos de salud seudonimizados. Cualquier autorización formal de anonimización bajo la Res. SPDP-SPD-2026-0055-R ante la SPDP y el MSP, así como el canal nominal de denuncias PEDVAL, corresponden al empleador como Responsable del Tratamiento.</p></details>
     </div>
 
     <div class="cta-row" style="margin-top:1.5rem;">
@@ -380,7 +380,7 @@
     <div id="lbVp" class="lb-vp"><img id="lbImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" alt="" decoding="async" width="1" height="1" aria-hidden="true"></div>
     <div id="lbCap" class="lb-cap"></div>
   </div>
-  <script src="/shared/bivec-chrome.js?v=20261227v299" defer></script>
+  <script src="/shared/bivec-chrome.js?v=20261227v301" defer></script>
   <script>
   (function () {
     var lb = document.getElementById("vizLb"), lbVp = document.getElementById("lbVp"), lbImg = document.getElementById("lbImg"), lbCap = document.getElementById("lbCap"), lbDl = document.getElementById("lbDl"), lbZoom = document.getElementById("lbZoom");

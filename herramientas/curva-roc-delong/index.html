@@ -145,9 +145,9 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}body{margin:0;background:#FFFFFF;color:#0F172A;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v298" />
-  <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v296" />
-  <script src="/shared/bivec-chrome.js?v=20261227v299" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v301" />
+  <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v301" />
+  <script src="/shared/bivec-chrome.js?v=20261227v301" defer></script>
   <script src="/shared/bivec-docx-apa7.js?v=20261227v293" defer></script>
   <script src="/shared/bivec-paywall.js?v=20261227v300" defer></script>
   <script src="/shared/studio/bivec-studio-io.js?v=20261227v293" defer></script>
@@ -212,7 +212,7 @@
 
 <main id="main-content" class="bvc-st-main">
   <div class="bvc-st-top">
-    <span class="bvc-st-trust"><svg class="bvc-inline-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>100 % local · 0 bytes subidos · SPSS .sav</span>
+    <span class="bvc-st-trust"><svg class="bvc-inline-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>local en tu navegador · 0 bytes subidos · SPSS .sav</span>
     <div class="bvc-st-langs" aria-label="Idioma"><a class="bvc-st-lang active" href="/herramientas/curva-roc-delong/" hreflang="es" aria-current="page">ES</a><a class="bvc-st-lang" href="/pt/ferramentas/curva-roc-delong/" hreflang="pt">PT</a><a class="bvc-st-lang" href="/en/tools/roc-curve-delong/" hreflang="en">EN</a><a class="bvc-st-lang" href="/fr/outils/courbe-roc-delong/" hreflang="fr">FR</a><a class="bvc-st-lang" href="/de/tools/roc-kurve-delong/" hreflang="de">DE</a></div>
   </div>
 
@@ -234,7 +234,7 @@
     <p>La <strong>Curva ROC</strong> responde una pregunta concreta: ¿qué tan bien logra un puntaje, escala psicológica o biomarcador separar a quienes presentan una condición (<code>1</code> = caso) de quienes no la presentan (<code>0</code> = control)? A diferencia de calculadoras aproximadas, BIVEC Studio calcula el error estándar mediante el <strong>algoritmo exacto de DeLong (1988)</strong> y permite comparar dos marcadores emparejados en el mismo gráfico.</p>
     <h3>1. Qué columnas necesita tu Excel o SPSS (<code>.sav</code>)</h3>
     <p>Necesitas una columna binaria de <strong>Desenlace</strong> (solo 2 valores: ej. <code>0/1</code> o <code>Sano/Enfermo</code>) y una columna numérica con el <strong>Puntaje o Biomarcador</strong> (y opcionalmente un segundo marcador para compararlos con prueba de DeLong).</p>
-    <pre>Diagnostico,Puntaje_Escala,Marcador_2
+    <pre tabindex="0">Diagnostico,Puntaje_Escala,Marcador_2
 1,24.5,19.1
 0,11.2,13.0
 1,21.8,17.4</pre>
@@ -251,7 +251,7 @@
     <ul>
       <li><strong>DeLong exacto vs. aproximaciones:</strong> BIVEC aplica el algoritmo rápido y exacto de <strong>Sun &amp; Xu (2014)</strong> para las componentes estructurales de DeLong (1988), logrando coincidencia exacta con <code>pROC::roc.test</code> en R y MedCalc tanto en comparaciones emparejadas (dos biomarcadores en los mismos sujetos) como independientes.</li>
       <li><strong>Prevalencia, VPP/VPN y razones de verosimilitud:</strong> mientras que el Valor Predictivo Positivo (VPP) y Negativo (VPN) dependen fuertemente de la prevalencia muestral, las razones de verosimilitud (<code>LR+</code> y <code>LR−</code>) permanecen estables entre entornos clínicos y permiten actualizar la probabilidad post-test. Si el costo clínico de un falso negativo supera al de un falso positivo (cribado de riesgo), evalúa umbrales con mayor sensibilidad además del Índice de Youden (<em>J</em>).</li>
-      <li><strong>Privacidad 0-Upload y exportación 600 DPI:</strong> abre SPSS (<code>.sav</code>), Excel o CSV sin subir datos a la nube (procesamiento 100 % local, 0 bytes subidos) y descarga figuras <strong>600 DPI TIFF/SVG</strong> + scripts reproducibles en <strong>R (<code>pROC</code>)</strong> y <strong>Python (<code>scikit-learn</code>)</strong>.</li>
+      <li><strong>Privacidad 0-Upload y exportación 600 DPI:</strong> abre SPSS (<code>.sav</code>), Excel o CSV sin subir datos a la nube (procesamiento local en tu navegador, 0 bytes subidos) y descarga figuras <strong>600 DPI TIFF/SVG</strong> + scripts reproducibles en <strong>R (<code>pROC</code>)</strong> y <strong>Python (<code>scikit-learn</code>)</strong>.</li>
     </ul>
   </div>
   </details>

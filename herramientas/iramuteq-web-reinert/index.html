@@ -143,9 +143,9 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}body{margin:0;background:#FFFFFF;color:#0F172A;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v298" />
-  <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v296" />
-  <script src="/shared/bivec-chrome.js?v=20261227v299" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v301" />
+  <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v301" />
+  <script src="/shared/bivec-chrome.js?v=20261227v301" defer></script>
   <script src="/shared/bivec-docx-apa7.js?v=20261227v293" defer></script>
   <script src="/shared/bivec-paywall.js?v=20261227v300" defer></script>
   <script src="/shared/studio/bivec-studio-io.js?v=20261227v293" defer></script>
@@ -211,7 +211,7 @@
 
 <main id="main-content" class="bvc-st-main">
   <div class="bvc-st-top">
-    <span class="bvc-st-trust"><svg class="bvc-inline-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>100 % en tu navegador · 0 bytes subidos · Método Reinert (IRaMuTeQ Web)</span>
+    <span class="bvc-st-trust"><svg class="bvc-inline-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>en tu navegador · 0 bytes subidos · Método Reinert (IRaMuTeQ Web)</span>
     <div class="bvc-st-langs" aria-label="Idioma"><a class="bvc-st-lang active" href="/herramientas/iramuteq-web-reinert/" hreflang="es" aria-current="page">ES</a><a class="bvc-st-lang" href="/pt/ferramentas/iramuteq-online-reinert/" hreflang="pt">PT</a><a class="bvc-st-lang" href="/en/tools/iramuteq-reinert-web/" hreflang="en">EN</a><a class="bvc-st-lang" href="/fr/outils/iramuteq-en-ligne-reinert/" hreflang="fr">FR</a></div>
   </div>
 
@@ -243,7 +243,7 @@
         <text x="560" y="105" text-anchor="middle" font-size="10" fill="#475569">incertidumbre · proyecto</text>
         <text x="560" y="124" text-anchor="middle" font-size="9.5" fill="#64748B">χ² = 17,2 · p &lt; 0,001</text>
       </svg>
-      <p class="st-pre-cap">Dendrograma Reinert de ejemplo · 100 % local (0 bytes subidos · sin instalar R)</p>
+      <p class="st-pre-cap">Dendrograma Reinert de ejemplo · local en tu navegador (0 bytes subidos · sin instalar R)</p>
     </div>
   </section>
 
@@ -260,7 +260,7 @@
       <li><strong>Corpus clásico formato IRaMuTeQ (<code>.txt</code>):</strong> cada entrevista o documento inicia con cuatro asteriscos (<code>****</code>) y metadatos con un asterisco (<code>*sexo_mujer *semestre_8</code>) para cruzarlos como variables ilustrativas.</li>
       <li><strong>Entrevistas pegadas desde Word:</strong> usa el botón <em>Pegar</em> para pegar párrafos o respuestas abiertas y generar los segmentos de texto (UCE) en segundos.</li>
     </ul>
-    <pre>**** *suj_01 *sexo_mujer *facultad_salud
+    <pre tabindex="0">**** *suj_01 *sexo_mujer *facultad_salud
 Durante el aislamiento aumentó la ansiedad por el rendimiento académico, aunque el apoyo familiar y hablar con compañeros ayudó a sostener la rutina diaria.
 **** *suj_02 *sexo_hombre *facultad_sociales
 La incertidumbre laboral y la dificultad para concentrarse en clases virtuales generaron estrés constante durante el semestre.</pre>
@@ -286,7 +286,7 @@ La incertidumbre laboral y la dificultad para concentrarse en clases virtuales g
     <h2 id="stFaqTitle">Preguntas frecuentes</h2>
     <details open>
       <summary>¿Necesito instalar R o configurar codificación UTF-8 como en IRaMuTeQ de escritorio?</summary>
-      <p>No. Corre 100 % en el navegador sin errores de versión de R ni de paquetes caídos. Acepta archivos .txt con formato clásico **** *variable_valor, documentos Word (.docx) y hojas Excel/CSV con columnas abiertas y variables categóricas.</p>
+      <p>No. Corre en el navegador sin errores de versión de R ni de paquetes caídos. Acepta archivos .txt con formato clásico **** *variable_valor, documentos Word (.docx) y hojas Excel/CSV con columnas abiertas y variables categóricas.</p>
     </details>
     <details>
       <summary>¿Qué significa la alerta de retención del 75 % de segmentos (UCE)?</summary>

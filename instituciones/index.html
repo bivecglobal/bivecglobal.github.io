@@ -297,8 +297,8 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v298" />
-  <script src="/shared/bivec-chrome.js?v=20261227v299" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v301" />
+  <script src="/shared/bivec-chrome.js?v=20261227v301" defer></script>
   <!-- BIVEC:CHROME:END -->
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 </head>
@@ -372,10 +372,9 @@
 <!-- BIVEC:HEADER:END -->
 
 <main id="main-content">
-  <div class="hero-head">
-    <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Tarifa fija en USD · Nunca pagas por persona evaluada</span>
-    <h1>Planes claros para tu trabajo real</h1>
-    <p class="lead">Evaluaciones 1 a 1, grupos de hasta 200 personas, 27 calculadoras APA 7 y BIVEC Studio básico son gratis para siempre. Elige tu perfil abajo para ver solo lo que necesitas.</p>
+  <div class="hero-head" style="margin-bottom:0.85rem;">
+    <h1 style="margin-bottom:0.35rem;">Planes claros en USD (sin cobrar por persona)</h1>
+    <p class="lead" style="margin-bottom:0;">Uso 1 a 1, grupos hasta 200 personas y 27 calculadoras APA 7 son gratis siempre. Elige tu perfil:</p>
   </div>
 
   <!-- BLOQUE 1: INTERRUPTOR 2 PESTAÑAS + 3 TARJETAS LIMPIAS -->
@@ -387,7 +386,7 @@
       </button>
       <button type="button" id="tabBtnSst" class="seg-tab" role="tab" aria-selected="false" aria-controls="panelSst" onclick="setPlanAudience('sst')">
         <strong>Empresas y Normativa SST</strong>
-        <span>Carpetas oficiales por país (MX · EC · CO · PE · CL · ES)</span>
+        <span>Carpetas técnicas por país (MX · EC · CO · PE · CL · ES)</span>
       </button>
     </div>
 
@@ -463,12 +462,12 @@
           <p class="tier-for" id="sstFreeFor">Verifica el cuestionario y el formato de entrega antes de pagar.</p>
           <ul class="tier-list" id="sstFreeList"></ul>
           <a id="sstFreeBtn" class="btn btn-soft" href="/nom-035/">Abrir guía y prueba gratis</a>
-          <p class="tier-foot" id="sstFreeFoot">Sin tarjeta · Privacidad anónima (0 PII)</p>
+          <p class="tier-foot" id="sstFreeFoot">Sin tarjeta · Sin nombres ni datos personales directos</p>
         </article>
 
         <article class="tier-card featured">
           <span class="tier-kicker">Pago único · 1 empresa o centro</span>
-          <h2 id="sstPassTitle">Carpeta Oficial NOM-035</h2>
+          <h2 id="sstPassTitle">Paquete Técnico NOM-035</h2>
           <div class="tier-price">$29 <small>USD · pago único <span class="mxn-hint" data-usd="29"></span></small></div>
           <p class="tier-for" id="sstPassFor">Entrega lista para auditoría o comité en 1 solo pago, sin suscripción.</p>
           <ul class="tier-list" id="sstPassList"></ul>
@@ -482,7 +481,7 @@
           <div class="tier-price">$149 <small>USD / año <span class="mxn-hint" data-usd="149"></span></small></div>
           <p class="tier-for">Para consultoras, médicos ocupacionales y RR. HH. con varias empresas o sedes.</p>
           <ul class="tier-list">
-            <li><strong>Carpetas oficiales ilimitadas</strong> en los 6 países</li>
+            <li><strong>Carpetas técnicas ilimitadas</strong> en los 6 países</li>
             <li>Hasta <strong>2.000 trabajadores por sede</strong> (MX y EC)</li>
             <li>Espacios separados por empresa cliente + tu logo</li>
             <li>Incluye Burnout Word, Big Five y <strong>BIVEC Studio</strong></li>
@@ -700,7 +699,7 @@
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:0.65rem;align-items:center;">
           <button type="button" class="btn btn-auto" onclick="generateOfficialProforma()">Descargar Proforma Oficial PDF ↓</button>
-          <span style="font-size:0.79rem;color:var(--muted);">Incluye código correlativo, cláusula 0 PII y validez de 30 días.</span>
+          <span style="font-size:0.79rem;color:var(--muted);">Incluye código correlativo, cláusula sin datos personales y validez de 30 días.</span>
         </div>
       </div>
     </details>
@@ -712,7 +711,7 @@
     <p class="sec-sub">El mismo estándar de privacidad en el plan gratis y en los planes pagos.</p>
     <div class="comp-grid">
       <article class="comp-card">
-        <h3>Sin datos civiles en servidor (0 PII)</h3>
+        <h3>Sin datos civiles en servidor (sin datos personales)</h3>
         <p>No guardamos nombres, cédulas, correos ni direcciones IP de los evaluados en las tablas psicométricas. Todo opera mediante códigos pseudonimizados bajo tu control.</p>
       </article>
       <article class="comp-card">

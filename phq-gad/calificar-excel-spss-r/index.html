@@ -215,8 +215,8 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v298" />
-  <script src="/shared/bivec-chrome.js?v=20261227v299" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v301" />
+  <script src="/shared/bivec-chrome.js?v=20261227v301" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -372,7 +372,7 @@
   </figure>
 
   <h2>1. Reglas de codificación y manejo de datos perdidos</h2>
-  <div class="tbl-wrap">
+  <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
     <table>
       <caption>Tabla 1. Parámetros de puntuación, datos perdidos y alertas clínicas (PHQ-9, PHQ-8, GAD-7 y PHQ-ADS)</caption>
       <thead><tr><th scope="col">Escala</th><th scope="col">Ítems (0 a 3)</th><th scope="col">Rango</th><th scope="col">Regla de datos perdidos</th><th scope="col">Cortes de severidad</th></tr></thead>
@@ -387,7 +387,7 @@
 
   <h2>2. Fórmulas listas para Excel y Google Sheets (1 clic por celda)</h2>
   <p>Asumiendo que la fila 2 contiene <code>phq1..phq9</code> en <strong>B2:J2</strong> y <code>gad1..gad7</code> en <strong>K2:Q2</strong> (ya codificados de 0 a 3), copia cada fórmula limpia sin comentarios directamente en la celda indicada:</p>
-  <div class="tbl-wrap">
+  <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
     <table>
       <caption>Tabla 2. Fórmulas exactas de calificación PHQ-9, GAD-7 y PHQ-ADS para Excel en español (copiar y pegar)</caption>
       <thead><tr><th scope="col">Celda</th><th scope="col">Qué calcula</th><th scope="col">Fórmula lista para Excel</th><th scope="col">Acción</th></tr></thead>
@@ -407,7 +407,7 @@
 
   <h2>3. Sintaxis SPSS (.sps) lista para copiar (con datos perdidos y alertas)</h2>
   <p>Pega este bloque en una ventana de sintaxis de IBM SPSS Statistics (o PSPP). Si tus ítems vienen en 1–4, descomenta las primeras dos líneas.</p>
-  <pre id="codeSpss"><code>* ======================================================================
+  <pre id="codeSpss" tabindex="0"><code>* ======================================================================
 * SINTAXIS SPSS: PHQ-9, PHQ-8, GAD-7 y PHQ-ADS (BIVEC Open Lab v1.0)
 * ======================================================================
 * (Opcional si exportaste Google Forms en escala 1-4: resta 1 primero)
@@ -440,7 +440,7 @@ EXECUTE.</code></pre>
   </div>
 
   <h2>4. Script reproducible en R (tidyverse / base R)</h2>
-  <pre id="codeR"><code># Calificación PHQ-9, GAD-7 y PHQ-ADS en R (BIVEC Open Lab)
+  <pre id="codeR" tabindex="0"><code># Calificación PHQ-9, GAD-7 y PHQ-ADS en R (BIVEC Open Lab)
 phq_cols &lt;- paste0("phq", 1:9)
 gad_cols &lt;- paste0("gad", 1:7)
 
@@ -516,7 +516,7 @@ Kroenke, K., Wu, J., Yu, Z., Bair, M. J., Kean, J., Stump, T., &amp; Monahan, P.
     </details>
     <details>
       <summary>¿Cómo puedo comprobar si mi base de PHQ-9 o GAD-7 tiene buena fiabilidad para mi tesis?</summary>
-      <div class="faq-a">Pega tus columnas directamente en nuestra <a href="/herramientas/alfa-cronbach-omega/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Calculadora de Alfa de Cronbach y Omega de McDonald</a> (100 % local en tu navegador, sin subir datos). En muestras hispanas el PHQ-9 suele arrojar α = 0,85–0,90 y el GAD-7 α = 0,88–0,92.</div>
+      <div class="faq-a">Pega tus columnas directamente en nuestra <a href="/herramientas/alfa-cronbach-omega/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Calculadora de Alfa de Cronbach y Omega de McDonald</a> (local en tu navegador, sin subir datos). En muestras hispanas el PHQ-9 suele arrojar α = 0,85–0,90 y el GAD-7 α = 0,88–0,92.</div>
     </details>
     <details>
       <summary>¿Se puede usar este formato de informe en consulta privada o prácticas universitarias?</summary>

@@ -320,8 +320,8 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v298" />
-  <script src="/shared/bivec-chrome.js?v=20261227v299" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v301" />
+  <script src="/shared/bivec-chrome.js?v=20261227v301" defer></script>
   <!-- BIVEC:CHROME:END -->
   <script src="/shared/bivec-pdf-reader.js?v=20261227v293" defer></script>
   <script defer src="../shared/bivec-apa-citation.js?v=20261227v293"></script>
@@ -506,7 +506,7 @@
         <span style="font-size:0.8rem;color:var(--muted);font-weight:500;white-space:nowrap;">Abrir ▾</span>
       </summary>
       <div style="margin-top:0.85rem;">
-        <p class="sub">Sube un <code>.csv</code> con una fila por participante y 30 columnas (valores <code>1</code> a <code>5</code> o <code>0</code> a <code>4</code>). Se calcula 100 % en tu navegador sin enviar datos al servidor.</p>
+        <p class="sub">Sube un <code>.csv</code> con una fila por participante y 30 columnas (valores <code>1</code> a <code>5</code> o <code>0</code> a <code>4</code>). Se calcula en tu navegador sin enviar datos al servidor.</p>
         <div style="display:flex;flex-wrap:wrap;gap:0.55rem;align-items:center;margin-bottom:0.75rem;">
           <button type="button" class="btn btn-ghost btn-sm" onclick="downloadSampleVocCsv()">Descargar plantilla CSV de ejemplo (30 ítems)</button>
         </div>
@@ -527,7 +527,7 @@
 
   <div class="doc-card">
     <h2>Propiedades psicométricas de las 6 dimensiones RIASEC (O*NET® Mini-IP, Rounds et al., 2016)</h2>
-    <div class="tbl-wrap">
+    <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
       <table>
         <caption>Estructura, ítems, consistencia interna y convergencia con la forma de 60 reactivos y con Personalidad Big Five</caption>
         <thead><tr><th scope="col">Área de Holland</th><th scope="col">Ítems (ciclo 1 a 30)</th><th scope="col">Alfa (α)</th><th scope="col">r vs. 60 ítems / Test-retest 60 ít.*</th><th scope="col">Convergencia Big Five (Rounds et al., 2016)</th></tr></thead>
@@ -1013,7 +1013,7 @@ async function previewText(title, relPath) {
     const cBtn = document.getElementById("pvCopyBtn");
     if (cBtn) cBtn.style.display = "inline-flex";
     const safe = txt.slice(0, 45000).replace(/&/g,"&amp;").replace(/</g,"&lt;");
-    content.innerHTML = `<pre class="modal-code">${safe}</pre>`;
+    content.innerHTML = `<pre class="modal-code" tabindex="0">${safe}</pre>`;
   } catch (e) {
     content.innerHTML = '<div class="pv-status">No se pudo cargar el archivo. Pulsa <strong>Descargar</strong>.</div>';
   }

@@ -639,8 +639,8 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v298" />
-  <script src="/shared/bivec-chrome.js?v=20261227v299" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v301" />
+  <script src="/shared/bivec-chrome.js?v=20261227v301" defer></script>
   <!-- BIVEC:CHROME:END -->
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 </head>
@@ -780,7 +780,7 @@
         <strong>Ficha científica · PHQ-9 / PHQ-8, GAD-7 y PHQ-ADS</strong>
         <span>BIVEC-MT-02 v1.0</span>
       </div>
-      <div class="bvc-tbl-scroll" style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;"><table class="bvc-infobox-t">
+      <div class="bvc-tbl-scroll" style="overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;" tabindex="0" role="group" aria-label="Tabla de datos desplazable"><table class="bvc-infobox-t">
         <tbody>
           <tr><th scope="row">Fuentes primarias</th><td>Kroenke et al. (2001, <a href="https://doi.org/10.1046/j.1525-1497.2001.016009606.x" target="_blank" rel="noopener noreferrer">DOI 10.1046/j.1525-1497.2001.016009606.x</a>); Spitzer et al. (2006, <a href="https://doi.org/10.1001/archinte.166.10.1092" target="_blank" rel="noopener noreferrer">DOI 10.1001/archinte.166.10.1092</a>); Kroenke et al. (2016, PHQ-ADS)</td></tr>
           <tr><th scope="row">Estructura</th><td><strong>16 ítems</strong> (9 PHQ-9 + 7 GAD-7; o 15 en modo PHQ-8 sin Ítem 9) · Escala ordinal 0–3 · 2–3 min · Códigos LOINC / HL7 FHIR R4</td></tr>
@@ -793,9 +793,11 @@
   </section>
 
   <section id="matriz-conjunta" class="sec">
-    <h2>Cómo interpretar PHQ-9 y GAD-7 juntos: matriz 2×2 y escala PHQ-ADS (0–48)</h2>
+    <details class="bvc-sec-acc">
+      <summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">Cómo interpretar PHQ-9 y GAD-7 juntos: matriz 2×2 y escala PHQ-ADS (0–48)</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Desplegar ▾</span></summary>
+      <div class="bvc-sec-acc-body">
     <p class="geo-ans">Más del 50 % de los pacientes que acuden a consulta presentan síntomas ansiosos y depresivos simultáneos. Leer el <strong>PHQ-9</strong> y el <strong>GAD-7</strong> por separado sin cruzar ambos puntajes oculta síntomas puente solapados (<em>dificultad para dormir, fatiga, inquietud psicomotora e irritabilidad</em>). Usa esta <strong>matriz clínica de 4 cuadrantes</strong> junto con la suma compuesta <strong>PHQ-ADS</strong> (Kroenke et al., 2016):</p>
-    <div class="tbl-wrap">
+    <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
       <table>
 <caption style="caption-side:top;text-align:left;font-size:0.77rem;font-weight:600;color:#64748B;padding:0 0 0.45rem;">Cómo interpretar PHQ-9 y GAD-7 juntos: matriz 2×2 y escala PHQ-ADS (0–48)</caption>
         <thead><tr><th scope="col">Cuadrante clínico</th><th scope="col">PHQ-9 (Depresión)</th><th scope="col">GAD-7 (Ansiedad)</th><th scope="col">Lectura clínica conjunta y prioridad terapéutica</th></tr></thead>
@@ -818,10 +820,14 @@
         <span>Comparativa clínica y legal para elegir la escala adecuada en consulta o tesis.</span>
       </a>
     </div>
+  </div>
+    </details>
   </section>
 
   <section id="cortes" class="sec">
-    <h2>Seguimiento entre sesiones (cambio real) e informe PDF A4</h2>
+    <details class="bvc-sec-acc">
+      <summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">Seguimiento entre sesiones (cambio real) e informe PDF A4</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Desplegar ▾</span></summary>
+      <div class="bvc-sec-acc-body">
     <p class="geo-ans">Un puntaje de <strong>≥ 10 puntos</strong> en PHQ-9 (Negeri et al., 2021) o en GAD-7 (Plummer et al., 2016; también corte sensible ≥ 8) sugiere cribado positivo para valoración profesional. Para comprobar si una persona mejoró o empeoró realmente entre sesiones por encima del margen de error (Jacobson y Truax, 1991), se requieren cambios de al menos <strong>6 a 7 puntos en PHQ-9 o GAD-7</strong> y <strong>10 puntos en PHQ-ADS</strong> (o una variación relativa ≥ 20 %).</p>
     <figure class="viz-fig">
       <div class="fig-stage" tabindex="0" role="button" aria-label="Ampliar diagrama de puntos de corte y RCI">
@@ -837,17 +843,21 @@
       </div>
       <figcaption>Informe PDF A4 editable de 2 páginas generado al completar la evaluación en BIVEC Open Lab, con membrete/firma, barras de severidad, seguimiento T1→T2 y control de validez.</figcaption>
     </figure>
+  </div>
+    </details>
   </section>
 
   <section id="baremos" class="sec">
-    <h2>Baremos estratificados de referencia (archivo N = 275.908 · 264.011 en español)</h2>
+    <details class="bvc-sec-acc">
+      <summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">Baremos estratificados de referencia (archivo N = 275.908 · 264.011 en español)</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Desplegar ▾</span></summary>
+      <div class="bvc-sec-acc-body">
     <p class="geo-ans">El archivo reproducible abierto (<a href="https://doi.org/10.6084/m9.figshare.35444722" target="_blank" rel="noopener noreferrer" style="color:var(--brand);font-weight:600;text-decoration:underline;">DOI 10.6084/m9.figshare.35444722</a>) compila <strong>275.908 registros de encuestas poblacionales y académicas de terceros en 5 países</strong> (<strong>264.011 protocolos hispanohablantes estrictos</strong> en Perú, México, Colombia, España y EE. UU. en español, más 11.897 de referencia internacional). <strong>Advertencia metodológica crítica:</strong> el archivo integra tanto <strong>PHQ-9 (0–27)</strong> como <strong>PHQ-8 (0–24)</strong> y modalidades no equivalentes —encuesta domiciliaria CAPI (<em>M</em> = 2,60 en Perú ENDES) frente a autoinforme digital universitario (<em>M</em> = 8,98 en Cali, brecha 3,45× sin invarianza escalar)—, por lo que <strong>nunca debe interpretarse como un baremo único mezclado</strong>: compara siempre contra el país y la modalidad exacta.</p>
     <details class="faq-item" style="margin:0.85rem 0 1rem;border:1px solid var(--line);border-radius:12px;padding:0.15rem 1rem;background:#F8FAFC;">
       <summary>Evidencia psicométrica avanzada (para docentes e investigadores: Bifactor S-1, WLSMV, PROsetta Stone y códigos FHIR/LOINC)</summary>
       <p><strong>Estructura factorial e invarianza:</strong> El índice compuesto PHQ-ADS (16 ítems) se ajusta mediante un modelo <strong>Bifactor (S-1)</strong> que separa el factor general de malestar emocional de la varianza específica de ansiedad y depresión. Mediante invarianza categórica <strong>WLSMV</strong> (Svetina, Rutkowski y Rutkowski, 2020) con submuestreo balanceado 1:1, se observa invarianza escalar por sexo pero no entre encuesta domiciliaria CAPI y autoinforme digital universitario.</p>
       <p><strong>Equivalencias e interoperabilidad:</strong> El manual y la API incluyen tablas puente hacia <strong>PROMIS T (PROsetta Stone: Choi et al., 2014; Schalet et al., 2014)</strong>, <strong>WHO-5</strong> y códigos interoperables <strong>HL7 FHIR R4 / LOINC</strong> (puntaje total PHQ-9 <code>44261-6</code> / panel <code>44249-1</code>; puntaje total GAD-7 <code>70274-6</code> / panel <code>69737-5</code>; puntaje total PHQ-8 <code>94328-2</code>). Para integración técnica consulta el <a href="/developers/" style="color:var(--brand);font-weight:600;text-decoration:underline;">Portal de Desarrolladores →</a></p>
     </details>
-    <div class="tbl-wrap">
+    <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
       <table>
 <caption style="caption-side:top;text-align:left;font-size:0.77rem;font-weight:600;color:#64748B;padding:0 0 0.45rem;">Propiedades psicométricas y criterios de corte (archivo estratificado N = 275.908 · 264.011 estrictos en español)</caption>
         <thead><tr><th scope="col">Escala</th><th scope="col">Rango</th><th scope="col">α / ω ordinal</th><th scope="col">Corte clínico (S / E)</th><th scope="col">Cambio fiable RCI 95 %</th></tr></thead>
@@ -860,7 +870,7 @@
       </table>
     </div>
 
-    <div id="baremos-estratos-hispanos" class="tbl-wrap" style="margin-top:1rem;">
+    <div id="baremos-estratos-hispanos" class="tbl-wrap" style="margin-top:1rem;" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
       <table>
         <caption style="caption-side:top;text-align:left;font-size:0.77rem;font-weight:600;color:#64748B;padding:0 0 0.45rem;">Extracto de 6 estratos principales por país y modalidad (n = 108.545 mostrados; los 167.363 registros restantes —incl. ondas México ENSANUT y desgloses por sexo/edad— están completos en open_norms_es.csv · DOI 10.6084/m9.figshare.35444722)</caption>
         <thead>
@@ -889,12 +899,16 @@
       <div><h3>¿Quieres aplicar PHQ-9 + GAD-7 gratis en 2–3 minutos?</h3><p>Sin registro ni correo. Incluye aplicación individual, grupal (hasta 200 casos), alerta Ítem 9 en 22 países y PDF A4 editable.</p></div>
       <a class="btn" href="../test-phq-gad-es/">Aplicar test gratis →</a>
     </div>
+  </div>
+    </details>
   </section>
 
   <section id="comparativa" class="sec">
-    <h2>PHQ-ADS (PHQ-9 + GAD-7) frente a BDI-II + BAI, DASS-21 y Google Forms</h2>
+    <details class="bvc-sec-acc">
+      <summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">PHQ-ADS (PHQ-9 + GAD-7) frente a BDI-II + BAI, DASS-21 y Google Forms</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Desplegar ▾</span></summary>
+      <div class="bvc-sec-acc-body">
     <p class="geo-ans">Evaluar depresión y ansiedad en conjunto con BDI-II + BAI exige 42 ítems y licencias comerciales por hoja, mientras que armar formularios artesanales en Google Forms carece de alertas automáticas de crisis ante el Ítem 9, control de respuestas inválidas o cálculo de RCI longitudinal.</p>
-    <div class="tbl-wrap">
+    <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
       <table>
 <caption style="caption-side:top;text-align:left;font-size:0.77rem;font-weight:600;color:#64748B;padding:0 0 0.45rem;">PHQ-ADS (PHQ-9 + GAD-7) frente a BDI-II + BAI, DASS-21 y Google Forms</caption>
         <thead><tr><th scope="col">Criterio técnico</th><th scope="col" class="hl">PHQ-9 + GAD-7 (BIVEC Open Lab)</th><th scope="col">BDI-II + BAI (Editorial)</th><th scope="col">DASS-21</th><th scope="col">Google Forms manual</th></tr></thead>
@@ -913,11 +927,15 @@
         <a class="btn btn-soft" href="../herramientas/calculadora-rci-cambio-clinico/">Calculadora RCI (T1→T2)</a>
       </div>
     </div>
+  </div>
+    </details>
   </section>
 
 
   <section id="preguntas" class="sec">
-    <h2>Preguntas frecuentes sobre PHQ-9, GAD-7 y PHQ-ADS</h2>
+    <details class="bvc-sec-acc">
+      <summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">Preguntas frecuentes sobre PHQ-9, GAD-7 y PHQ-ADS</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Desplegar ▾</span></summary>
+      <div class="bvc-sec-acc-body">
     <div class="faq-list">
       <details class="faq-item"><summary>¿El test PHQ-9 y GAD-7 entrega un diagnóstico médico o psicológico?</summary><p>No. Son instrumentos estandarizados de cribado y seguimiento sintomático de las últimas dos semanas para adultos (≥ 18 años). Una puntuación elevada orienta a consultar con un profesional de la salud, pero nunca sustituye una entrevista clínica.</p></details>
 <details class="faq-item"><summary>¿Puedo aplicar solo depresión (PHQ-9) o solo ansiedad (GAD-7)?</summary><p>Sí. Al abrir el aplicador gratuito puedes elegir la evaluación completa PHQ-ADS (16 preguntas), aplicar únicamente Depresión (PHQ-9, 9 preguntas) o únicamente Ansiedad (GAD-7, 7 preguntas).</p></details>
@@ -955,10 +973,12 @@
     <div class="scope-note">
       <strong>Alcance clínico y aviso legal oficial (Pfizer Inc., 2010):</strong> PHQ-9, PHQ-8, GAD-7 y PHQ-ADS son escalas estandarizadas de cribado y seguimiento sintomático para adultos (≥ 18 años) y no constituyen un diagnóstico médico ni psicológico. Los reactivos literales son de uso libre sin permiso ni regalías, reteniendo Pfizer Inc. la titularidad formal de derechos de autor (liberación gratuita del 21 de julio de 2010). Manual y baremos bajo CC BY 4.0 Internacional; software bajo Licencia MIT.
     </div>
+  </div>
+    </details>
   </section>
 
   <section class="sec" style="margin-top:1.5rem;padding:1.15rem 1.25rem;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;">
-    <h2 style="font-size:1.05rem;margin:0 0 0.55rem;color:#0F172A;">Descargas directas oficiales PHQ-9 y GAD-7 (PDF y Excel)</h2>
+    <h2 style="font-size:1.05rem;margin:0 0 0.55rem;color:#0F172A;">Descargas directas PHQ-9 y GAD-7 (PDF y Excel)</h2>
     <div style="display:flex;flex-wrap:wrap;gap:0.65rem;font-size:0.86rem;">
       <a href="/test-phq-gad-es/archivos/Anexo1_Cuadernillo_Imprimible_1Pagina_PHQ9_GAD7_ES.pdf" style="color:#142B47;font-weight:600;text-decoration:underline;">Cuadernillo Imprimible 1 Página (PDF)</a>
       <a href="/test-phq-gad-es/archivos/Anexo2_Hoja_Perfil_Clinico_y_Seguimiento_RCI_MCID.pdf" style="color:#142B47;font-weight:600;text-decoration:underline;">Hoja de Perfil Clínico y RCI (PDF)</a>
@@ -989,7 +1009,7 @@
 
 </main>
 
-<div id="mobSticky" class="mob-sticky" aria-hidden="true" inert>
+<div id="mobSticky" class="mob-sticky" aria-hidden="true" inert role="region" aria-label="Acceso rápido al test">
   <a class="btn ms-main" href="../test-phq-gad-es/">Hacer test gratis →</a>
   <a class="btn btn-soft" href="../test-phq-gad-es/recursos">Manual y Excel</a>
 </div>

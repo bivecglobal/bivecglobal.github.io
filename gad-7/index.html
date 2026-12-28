@@ -583,8 +583,8 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v298" />
-  <script src="/shared/bivec-chrome.js?v=20261227v299" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v301" />
+  <script src="/shared/bivec-chrome.js?v=20261227v301" defer></script>
   <!-- BIVEC:CHROME:END -->
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 </head>
@@ -708,7 +708,7 @@
       </div>
       <figcaption>Estructura de los 7 síntomas del GAD-7, bandas de severidad (0–21), contraste diagnóstico ≥ 8 vs ≥ 10 y criterio RCI.</figcaption>
     </figure>
-    <div class="tbl-wrap" style="margin-top:1.1rem;">
+    <div class="tbl-wrap" style="margin-top:1.1rem;" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
       <table>
 <caption style="caption-side:top;text-align:left;font-size:0.77rem;font-weight:600;color:#64748B;padding:0 0 0.45rem;">Los 7 síntomas nucleares que mide la escala GAD-7</caption>
         <thead><tr><th scope="col">Ítem</th><th scope="col">Síntoma ansioso evaluado (últimas 2 semanas)</th><th scope="col">Componente</th><th scope="col">Código LOINC</th></tr></thead>
@@ -726,7 +726,9 @@
   </section>
 
   <section id="cortes-gad7" class="sec">
-    <h2>Corte óptimo ≥ 8 vs corte estándar ≥ 10 y alcance transdiagnóstico</h2>
+    <details class="bvc-sec-acc">
+      <summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">Corte óptimo ≥ 8 vs corte estándar ≥ 10 y alcance transdiagnóstico</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Desplegar ▾</span></summary>
+      <div class="bvc-sec-acc-body">
     <p class="geo-ans">El metaanálisis diagnóstico de <a href="https://doi.org/10.1016/j.genhosppsych.2015.11.005" target="_blank" rel="noopener noreferrer" style="color:var(--brand);text-decoration:underline;">Plummer et al. (2016)</a> demostró que la elección del punto de corte en GAD-7 depende del contexto clínico y de la prevalencia esperada (teorema de Bayes):</p>
     <div class="factor-grid">
       <div class="f-card">
@@ -742,12 +744,16 @@
       <div><h3>¿Quieres aplicar solo el Test de Ansiedad GAD-7 (7 preguntas)?</h3><p>Toma menos de 2 minutos sin registro, con percentil hispano, equivalencia PROMIS Anxiety T e informe PDF A4 editable.</p></div>
       <a class="btn" href="../test-phq-gad-es/?mode=gad7">Aplicar solo GAD-7 gratis →</a>
     </div>
+  </div>
+    </details>
   </section>
 
   <section id="baremos-gad7" class="sec">
-    <h2>Baremos estratificados del GAD-7 en español por modalidad</h2>
+    <details class="bvc-sec-acc">
+      <summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">Baremos estratificados del GAD-7 en español por modalidad</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Desplegar ▾</span></summary>
+      <div class="bvc-sec-acc-body">
     <p class="geo-ans">En los baremos hispanos del <strong>GAD-7</strong> (BIVEC-MT-02 v1.0), las entrevistas domiciliarias CAPI (CDC NHIS, <em>n</em> = 2.323) registran una media de <strong>1,39 (DE 3,05)</strong> frente a <strong>7,83 (DE 4,92)</strong> en autoinforme digital universitario (<em>n</em> = 2.992), rechazando la invarianza escalar entre modalidades. Selecciona siempre la norma correspondiente al modo de tu evaluación:</p>
-    <div class="tbl-wrap">
+    <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
       <table>
 <caption style="caption-side:top;text-align:left;font-size:0.77rem;font-weight:600;color:#64748B;padding:0 0 0.45rem;">Baremos estratificados del GAD-7 en español por modalidad</caption>
         <thead><tr><th scope="col">Estrato normativo GAD-7 (adultos ≥ 18)</th><th scope="col">Modo</th><th scope="col">n</th><th scope="col">Media (DE)</th><th scope="col">Pc en 5 pts</th><th scope="col">Pc en 8 pts</th><th scope="col">Pc en 10 pts</th><th scope="col">Pc en 15 pts</th></tr></thead>
@@ -760,7 +766,7 @@
       </table>
     </div>
     <h3 style="font-size:1.02rem;margin:1.35rem 0 0.45rem;color:var(--brand);">Validaciones hispanohablantes de referencia y cribado ultrabreve GAD-2</h3>
-    <div class="tbl-wrap">
+    <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
       <table>
 <caption style="caption-side:top;text-align:left;font-size:0.77rem;font-weight:600;color:#64748B;padding:0 0 0.45rem;">Validaciones hispanohablantes de referencia y cribado ultrabreve GAD-2</caption>
         <thead><tr><th scope="col">Estudio / Región</th><th scope="col">Población evaluada</th><th scope="col">Fiabilidad (α / ω)</th><th scope="col">Resultado psicométrico principal</th></tr></thead>
@@ -772,6 +778,8 @@
       </table>
     </div>
     <p class="geo-ans" style="margin-top:0.85rem;"><strong>Versión ultrabreve GAD-2 (2 preguntas):</strong> consiste en sumar únicamente los <strong>ítems 1 y 2</strong> del GAD-7 (<em>nerviosismo + preocupación incontrolable</em>, rango 0 a 6). Un puntaje <strong>GAD-2 ≥ 3</strong> presenta sensibilidad del 76 % y especificidad del 81 % para TAG (Plummer et al., 2016) e indica que conviene completar los 7 ítems del GAD-7.</p>
+  </div>
+    </details>
   </section>
 
   <section id="calculadora-gad7" class="sec">
@@ -803,8 +811,10 @@
   </section>
 
   <section id="comparativa-gad7" class="sec">
-    <h2>GAD-7 frente a BAI (Beck), STAI y HADS-A</h2>
-    <div class="tbl-wrap">
+    <details class="bvc-sec-acc">
+      <summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">GAD-7 frente a BAI (Beck), STAI y HADS-A</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Desplegar ▾</span></summary>
+      <div class="bvc-sec-acc-body">
+    <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
       <table>
 <caption style="caption-side:top;text-align:left;font-size:0.77rem;font-weight:600;color:#64748B;padding:0 0 0.45rem;">GAD-7 frente a BAI (Beck), STAI y HADS-A</caption>
         <thead><tr><th scope="col">Criterio técnico</th><th scope="col" class="hl">GAD-7 (BIVEC Open Lab)</th><th scope="col">BAI (Beck)</th><th scope="col">STAI (Spielberger)</th><th scope="col">HADS-A (Hospitalaria)</th></tr></thead>
@@ -834,11 +844,15 @@
         <span>Cuadernillo A4 imprimible de 1 página, 7 preguntas y calificador rápido.</span>
       </a>
     </div>
+  </div>
+    </details>
   </section>
 
 
   <section id="preguntas" class="sec">
-    <h2>Preguntas frecuentes sobre el Test de Ansiedad GAD-7</h2>
+    <details class="bvc-sec-acc">
+      <summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">Preguntas frecuentes sobre el Test de Ansiedad GAD-7</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Desplegar ▾</span></summary>
+      <div class="bvc-sec-acc-body">
     <div class="faq-list">
       <details class="faq-item"><summary>¿Cuál es la diferencia entre usar corte ≥ 8 y corte ≥ 10 en el GAD-7?</summary><p>En el metaanálisis de Plummer et al. (2016), el corte ≥ 8 ofrece el mejor equilibrio diagnóstico para cribado amplio en atención primaria (sensibilidad 83 %, especificidad 84 %), mientras que el corte estándar ≥ 10 prioriza menor tasa de falsos positivos (sensibilidad 74 %, especificidad 83 %, LR+ = 4,35; PROMIS Anxiety T = 62,3).</p></details>
 <details class="faq-item"><summary>¿El GAD-7 solo detecta Trastorno de Ansiedad Generalizada?</summary><p>Aunque fue construido sobre criterios de TAG, la evidencia clínica demuestra que también posee buena sensibilidad para cribado de trastorno de pánico, trastorno de ansiedad social y trastorno de estrés postraumático (TEPT), orientando a una entrevista diagnóstica diferencial.</p></details>
@@ -871,10 +885,12 @@
     <div class="scope-note">
       <strong>Alcance clínico y aviso legal oficial (Pfizer Inc., 2010):</strong> El GAD-7 y su variante ultrabreve GAD-2 son escalas de cribado de ansiedad para adultos (≥ 18 años) y no sustituyen una evaluación clínica integral ni constituyen diagnóstico médico o psicológico. Reactivos liberados sin permiso ni regalías por Pfizer Inc. (2010); manual y baremos CC BY 4.0.
     </div>
+  </div>
+    </details>
   </section>
 
   <section class="sec" style="margin-top:1.5rem;padding:1.15rem 1.25rem;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;">
-    <h2 style="font-size:1.05rem;margin:0 0 0.55rem;color:#0F172A;">Descargas directas oficiales PHQ-9 y GAD-7 (PDF y Excel)</h2>
+    <h2 style="font-size:1.05rem;margin:0 0 0.55rem;color:#0F172A;">Descargas directas PHQ-9 y GAD-7 (PDF y Excel)</h2>
     <div style="display:flex;flex-wrap:wrap;gap:0.65rem;font-size:0.86rem;">
       <a href="/test-phq-gad-es/archivos/Anexo1_Cuadernillo_Imprimible_1Pagina_PHQ9_GAD7_ES.pdf" style="color:#142B47;font-weight:600;text-decoration:underline;">Cuadernillo Imprimible 1 Página (PDF)</a>
       <a href="/test-phq-gad-es/archivos/Anexo2_Hoja_Perfil_Clinico_y_Seguimiento_RCI_MCID.pdf" style="color:#142B47;font-weight:600;text-decoration:underline;">Hoja de Perfil Clínico y RCI (PDF)</a>
@@ -894,7 +910,7 @@
 <aside class="bvc-ymyl-gov" aria-label="Gobernanza clínica y alcance del tamizaje" style="max-width:960px;margin:1.75rem auto 2.25rem;padding:1.15rem 1.35rem;background:#F8FAFC;border:1px solid #E2E8F0;border-left:3px solid #142B47;border-radius:12px;font-size:0.86rem;line-height:1.62;color:#334155;"><div style="font-size:0.74rem;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:#142B47;margin-bottom:0.4rem;">Gobernanza clínica, verificación primaria y límites de uso</div><p style="margin:0 0 0.5rem;"><strong style="color:#0F172A;">Alcance clínico:</strong> Este recurso documenta un instrumento psicométrico estandarizado de cribado y medición. <strong>No constituye un diagnóstico médico ni sustituye una evaluación clínica presencial o atención de urgencias.</strong> Los cortes del GAD-7 (≥ 8 en cribado amplio y ≥ 10 en estándar clínico) orientan la derivación a entrevista profesional y nunca reemplazan el juicio clínico diferencial.</p><p style="margin:0 0 0.5rem;"><strong style="color:#0F172A;">Autoría y fuentes primarias:</strong> Elaborado y verificado por <a href="/nosotros/" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (Psicólogo; Mgtr. en Psicología Clínica, UNEMI; ORCID 0009-0001-3526-946X) con paridad matemática 0,0000 frente a publicaciones primarias revisadas por pares y <a href="https://doi.org/10.6084/m9.figshare.35444722" target="_blank" rel="noopener noreferrer" style="color:#142B47;font-weight:600;text-decoration:underline;">Manual BIVEC-MT-02 (DOI)</a>.</p><p style="margin:0;"><strong style="color:#0F172A;">Transparencia y correcciones:</strong> Consulta nuestra <a href="/nosotros/#politica-editorial-clinica" style="color:#142B47;font-weight:600;text-decoration:underline;">Política editorial clínica y protocolo de crisis</a> o envía observaciones técnicas a <a href="mailto:lab@somosbivec.com" style="color:#142B47;font-weight:600;text-decoration:underline;">lab@somosbivec.com</a>.</p></aside>
 </main>
 
-<div id="mobSticky" class="mob-sticky" aria-hidden="true" inert>
+<div id="mobSticky" class="mob-sticky" aria-hidden="true" inert role="region" aria-label="Acceso rápido al test">
   <a class="btn ms-main" href="../test-phq-gad-es/?mode=gad7">Hacer test GAD-7 →</a>
   <a class="btn btn-soft" href="../test-phq-gad-es/recursos">Manual y Excel</a>
 </div>

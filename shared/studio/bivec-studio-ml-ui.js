@@ -1025,7 +1025,7 @@
         const optW = this.tr("Óptimo", "Optimal", "Ótimo", "Optimal", "Optimal");
         const kRows = r.kScores.map(ks => `<tr><td>k = ${ks.k}</td><td>${ks.silhouette.toFixed(4)}</td><td>${ks.k === r.kmeans.k ? optW : "—"}</td></tr>`).join("");
         body.innerHTML = this.wrapSvgBlock(diagSvg, "unsup", "bivec_kmeans_autoencoder") + `
-          <div class="ml-table-wrap"><table class="ml-tbl"><thead><tr><th>${esc(this.tr("Clústeres", "Clusters", "Clusters", "Clusters", "Cluster"))}</th><th>Silhouette</th><th>${esc(this.tr("Selección", "Selection", "Seleção", "Sélection", "Auswahl"))}</th></tr></thead><tbody>${kRows}</tbody></table></div>
+          <div class="ml-table-wrap" tabindex="0" role="group" aria-label="Results table"><table class="ml-tbl"><thead><tr><th>${esc(this.tr("Clústeres", "Clusters", "Clusters", "Clusters", "Cluster"))}</th><th>Silhouette</th><th>${esc(this.tr("Selección", "Selection", "Seleção", "Sélection", "Auswahl"))}</th></tr></thead><tbody>${kRows}</tbody></table></div>
         `;
         this.wireSvgInteractions(body);
         return;
@@ -1068,10 +1068,10 @@
       `).join("");
 
       body.innerHTML = this.wrapSvgBlock(mainSvg, "auto", "bivec_automl_xai") + `
-        <div class="ml-table-wrap" style="margin-bottom:14px;">
+        <div class="ml-table-wrap" style="margin-bottom:14px;" tabindex="0">
           <table class="ml-tbl"><thead><tr>${headCols}</tr></thead><tbody>${rowsHtml}</tbody></table>
         </div>
-        <h3 style="margin:8px 0 4px;font-size:.92rem;color:#0F172A;">${esc(this.t.rulesTitle)}</h3>
+        <h2 style="margin:8px 0 4px;font-size:.96rem;color:#0F172A;">${esc(this.t.rulesTitle)}</h2>
         <div class="ml-rules-grid">${rulesHtml}</div>
       `;
       this.wireSvgInteractions(body);
@@ -1091,7 +1091,7 @@
           <span class="ml-hw-pill">${esc(this.tr("Optimizador", "Optimizer", "Otimizador", "Optimiseur", "Optimierer"))}: Adam + Cosine LR</span>
           <span class="ml-hw-pill">${esc(this.tr("Licencia", "License", "Licença", "Licence", "Lizenz"))}: MIT</span>
         </div>
-        ${nnImps.length ? `<div class="ml-table-wrap"><table class="ml-tbl"><thead><tr><th>${esc(this.tr("Rango", "Rank", "Posição", "Rang", "Rang"))}</th><th>${esc(this.tr("Variable de entrada", "Input feature", "Variável de entrada", "Variable d'entrée", "Eingangsmerkmal"))}</th><th>${esc(this.tr("Sensibilidad Neural (Δ)", "Neural Sensitivity (Δ)", "Sensibilidade Neural (Δ)", "Sensibilité Neuronale (Δ)", "Neuronale Sensitivität (Δ)"))}</th><th>${esc(this.tr("Peso Relativo", "Relative Weight", "Peso Relativo", "Poids Relatif", "Relatives Gewicht"))}</th></tr></thead><tbody>${impRows}</tbody></table></div>` : ""}
+        ${nnImps.length ? `<div class="ml-table-wrap" tabindex="0" role="group" aria-label="Results table"><table class="ml-tbl"><thead><tr><th>${esc(this.tr("Rango", "Rank", "Posição", "Rang", "Rang"))}</th><th>${esc(this.tr("Variable de entrada", "Input feature", "Variável de entrada", "Variable d'entrée", "Eingangsmerkmal"))}</th><th>${esc(this.tr("Sensibilidad Neural (Δ)", "Neural Sensitivity (Δ)", "Sensibilidade Neural (Δ)", "Sensibilité Neuronale (Δ)", "Neuronale Sensitivität (Δ)"))}</th><th>${esc(this.tr("Peso Relativo", "Relative Weight", "Peso Relativo", "Poids Relatif", "Relatives Gewicht"))}</th></tr></thead><tbody>${impRows}</tbody></table></div>` : ""}
       `;
       this.wireSvgInteractions(body);
     }
@@ -1104,8 +1104,8 @@
         const outW = this.tr("Atípico (&gt; P95)", "Outlier (&gt; P95)", "Atípico (&gt; P95)", "Atypique (&gt; P95)", "Ausreißer (&gt; P95)");
         const rows = (r.autoencoder.topAnomalies || []).map(a => `<tr><td>${rowW} #${a.rowIndex}</td><td>${clW} ${a.cluster}</td><td><strong>${a.error.toFixed(4)}</strong></td><td>${outW}</td></tr>`).join("");
         body.innerHTML = this.wrapSvgBlock(diagSvg, "diag", "bivec_ml_diagnostics") + `
-          <h3 style="margin:8px 0 8px;font-size:.92rem;">${esc(this.tr("Top casos atípicos detectados por el Autoencoder Profundo", "Top anomalous cases detected by Deep Autoencoder", "Principais casos atípicos detectados pelo Autoencoder Profundo", "Principaux cas atypiques détectés par l'Auto-encodeur", "Top-Ausreißer erkannt durch den tiefen Autoencoder"))}</h3>
-          <div class="ml-table-wrap"><table class="ml-tbl"><thead><tr><th>${esc(this.tr("Caso", "Case", "Caso", "Cas", "Fall"))}</th><th>${clW}</th><th>${esc(this.tr("Error MSE", "MSE Error", "Erro MSE", "Erreur MSE", "MSE-Fehler"))}</th><th>${esc(this.tr("Estado", "Status", "Estado", "Statut", "Status"))}</th></tr></thead><tbody>${rows}</tbody></table></div>
+          <h2 style="margin:8px 0 8px;font-size:.96rem;">${esc(this.tr("Top casos atípicos detectados por el Autoencoder Profundo", "Top anomalous cases detected by Deep Autoencoder", "Principais casos atípicos detectados pelo Autoencoder Profundo", "Principaux cas atypiques détectés par l'Auto-encodeur", "Top-Ausreißer erkannt durch den tiefen Autoencoder"))}</h2>
+          <div class="ml-table-wrap" tabindex="0" role="group" aria-label="Results table"><table class="ml-tbl"><thead><tr><th>${esc(this.tr("Caso", "Case", "Caso", "Cas", "Fall"))}</th><th>${clW}</th><th>${esc(this.tr("Error MSE", "MSE Error", "Erro MSE", "Erreur MSE", "MSE-Fehler"))}</th><th>${esc(this.tr("Estado", "Status", "Estado", "Statut", "Status"))}</th></tr></thead><tbody>${rows}</tbody></table></div>
         `;
         this.wireSvgInteractions(body);
         return;
@@ -1132,7 +1132,7 @@
         <div style="border:1.5px solid #CBD5E1;border-radius:12px;padding:14px;background:#F8FAFC;">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
             <div>
-              <h3 style="margin:0;font-size:.95rem;color:#0F172A;">${esc(this.t.simTitle)}</h3>
+              <h2 style="margin:0;font-size:.96rem;color:#0F172A;">${esc(this.t.simTitle)}</h2>
               <p style="margin:3px 0 0;font-size:.78rem;color:#475569;">${esc(this.t.simSub)}</p>
             </div>
             <div style="display:flex;gap:6px;">
@@ -1226,7 +1226,7 @@
         ${hwHtml}
         ${cdnDisclosure}
         ${colPicker}
-        <h3 style="margin:6px 0 4px;font-size:.9rem;color:#0F172A;">${esc(t.l3OptInTitle)}</h3>
+        <h2 style="margin:6px 0 4px;font-size:.96rem;color:#0F172A;">${esc(t.l3OptInTitle)}</h2>
         <div class="ml-model-cards">
           <div class="ml-model-card">
             <span class="ml-badge-mit">Apache-2.0 · ~23 MB · ONNX / ${this.hw.hasWebGPU ? "WebGPU" : "WASM"}</span>
@@ -1465,7 +1465,7 @@
 
       out.innerHTML = this.wrapSvgBlock(semSvg, "l3", "bivec_semantic_map") + `
         <div class="ml-hw-bar">${termsHtml}</div>
-        <div class="ml-table-wrap"><table class="ml-tbl"><thead><tr><th>${cWord}</th><th>${sentColHead}</th><th>${tr("Muestra de texto", "Text sample", "Amostra de texto", "Extrait de texte", "Textprobe")}</th></tr></thead><tbody>${sampleRows}</tbody></table></div>
+        <div class="ml-table-wrap" tabindex="0" role="group" aria-label="Results table"><table class="ml-tbl"><thead><tr><th>${cWord}</th><th>${sentColHead}</th><th>${tr("Muestra de texto", "Text sample", "Amostra de texto", "Extrait de texte", "Textprobe")}</th></tr></thead><tbody>${sampleRows}</tbody></table></div>
       `;
       this.wireSvgInteractions(out);
     }

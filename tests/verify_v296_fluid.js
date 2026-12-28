@@ -250,8 +250,8 @@ async function check(name, fn) {
       const arr = Array.from(set);
       assert(arr.length === 1 && /^20261227v(?:29[6-9]|3\d\d)$/.test(arr[0]), `Expected uniform v296+ on ${asset}, got: ${arr.join(", ")}`);
     }
-    assert.deepStrictEqual(Array.from(assets["bivec-chrome.css"]), ["20261227v298"], "bivec-chrome.css must be v20261227v298");
-    assert.deepStrictEqual(Array.from(assets["bivec-chrome.js"]), ["20261227v299"], "bivec-chrome.js must be v20261227v299");
+    assert(/^20261227v(?:29[89]|3\d\d)$/.test(Array.from(assets["bivec-chrome.css"])[0] || ""), "bivec-chrome.css must be uniform v298+");
+    assert(/^20261227v(?:299|3\d\d)$/.test(Array.from(assets["bivec-chrome.js"])[0] || ""), "bivec-chrome.js must be uniform v299+");
     const cat = JSON.parse(read("catalog-source.json"));
     assert(parseFloat(cat.release) >= 29.9, `catalog-source.json release must be >= 29.9, got ${cat.release}`);
     assert.strictEqual(cat.pricing_usd.free_group_cap, 200);

@@ -159,8 +159,8 @@
   .bvc-g-btn { width: 100%; }
 }
 </style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v298" />
-  <script src="/shared/bivec-chrome.js?v=20261227v299" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v301" />
+  <script src="/shared/bivec-chrome.js?v=20261227v301" defer></script>
   <!-- BIVEC:CHROME:END -->
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
@@ -215,8 +215,8 @@
 
   <div class="bvc-g-cta-card">
     <div>
-      <h3>¿Necesitas tu análisis Reinert (CHD, Red de Similitud y AFC 2D) sin instalar R?</h3>
-      <p>Sube tus entrevistas (.txt con **** o .docx) o directamente tu Excel de Google Forms con preguntas abiertas: 100 % local en tu navegador (0 bytes subidos).</p>
+      <h2>¿Necesitas tu análisis Reinert (CHD, Red de Similitud y AFC 2D) sin instalar R?</h2>
+      <p>Sube tus entrevistas (.txt con **** o .docx) o directamente tu Excel de Google Forms con preguntas abiertas: local en tu navegador (0 bytes subidos).</p>
     </div>
     <a class="bvc-g-btn" href="/herramientas/iramuteq-web-reinert/">Abrir IRaMuTeQ Web gratis →</a>
   </div>
@@ -230,14 +230,14 @@
 <ol>
   <li><strong>Mueve tu archivo a una ruta sin tildes ni espacios:</strong> Copia el corpus a <code>C:\corpus\entrevistas.txt</code> (nunca dentro de carpetas con nombres como <em>Investigación tesis</em> o sincronizadas en OneDrive).</li>
   <li><strong>Instala los paquetes directo desde la consola de R (como Administrador):</strong>
-<pre><code>install.packages(c("ca", "rgl", "igraph", "ape", "irlba", "proxy", "wordcloud", "RColorBrewer"))</code></pre>
+<pre tabindex="0"><code>install.packages(c("ca", "rgl", "igraph", "ape", "irlba", "proxy", "wordcloud", "RColorBrewer"))</code></pre>
   En Windows con R 4.3+ instala previamente <strong>Rtools</strong>; en <strong>Mac</strong> instala <strong>XQuartz</strong> (<code>xquartz.org</code>) y reinicia el equipo.</li>
   <li><strong>Codificación UTF-8 sin BOM:</strong> Abre tu archivo en Notepad++ y elige <em>Codificación → Convertir a UTF-8</em> (no ANSI ni UTF-8-BOM).</li>
   <li><strong>Limpia símbolos prohibidos dentro de los relatos:</strong> Elimina cualquier asterisco <code>*</code> que no sea línea de comando, signos <code>$</code>, porcentajes <code>%</code> (escribe «por ciento») y guiones largos <code>—</code>.</li>
 </ol>
 
 <h2>2. Plantilla exacta del corpus con líneas estrelladas (<code>****</code>)</h2>
-<pre><code>**** *suj_01 *area_urgencias *turno_noche
+<pre tabindex="0"><code>**** *suj_01 *area_urgencias *turno_noche
 La sobrecarga en las guardias nocturnas incrementa el agotamiento emocional del personal de salud y dificulta el descanso adecuado.
 
 **** *suj_02 *area_consulta *turno_dia
@@ -245,7 +245,7 @@ El trabajo coordinado con el equipo multidisciplinario permite atender a los pac
 <p><strong>¿Tus respuestas abiertas están en Excel o Google Forms?</strong> No pierdas horas convirtiendo fila por fila al Bloc de notas: en <strong>BIVEC IRaMuTeQ Web</strong> puedes subir tu <code>.xlsx</code> o <code>.csv</code> tal como sale de Google Forms, elegir la pregunta abierta en un selector rápido (incluso si tu encuesta tiene 5 preguntas abiertas distintas) y cruzarla con tus columnas demográficas como variables <code>*</code>.</p>
 
 <h2>3. Comparativa honesta: IRaMuTeQ Desktop vs. BIVEC IRaMuTeQ Web</h2>
-<div class="bvc-g-tbl-wrap">
+<div class="bvc-g-tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
   <table class="bvc-g-tbl">
     <thead>
       <tr><th>Aspecto</th><th>IRaMuTeQ Desktop</th><th>BIVEC IRaMuTeQ Web</th></tr>
@@ -254,7 +254,7 @@ El trabajo coordinado con el equipo multidisciplinario permite atender a los pac
       <tr><td><strong>Instalación</strong></td><td>Requiere R + paquetes + XQuartz (Mac)</td><td><strong>Cero instalación</strong> — funciona en Windows, Mac, Linux y Chromebook</td></tr>
       <tr><td><strong>Archivos admitidos</strong></td><td>Solo <code>.txt</code> estricto con <code>****</code></td><td><code>.txt</code> (<code>****</code>), <code>.docx</code> y <strong>Excel / CSV directo</strong></td></tr>
       <tr><td><strong>Gráficos y resultados</strong></td><td>Dendrograma CHD, Similitud, AFC y citas</td><td><strong>Dendrograma CHD, Red de Similitud, AFC 2D, variables <code>*</code> y frases típicas</strong></td></tr>
-      <tr><td><strong>Privacidad (CEISH / IRB)</strong></td><td>Local</td><td><strong>100 % local en el navegador (0 bytes subidos)</strong></td></tr>
+      <tr><td><strong>Privacidad (CEISH / IRB)</strong></td><td>Local</td><td><strong>local en tu navegador en el navegador (0 bytes subidos)</strong></td></tr>
     </tbody>
   </table>
 </div>
@@ -262,8 +262,8 @@ El trabajo coordinado con el equipo multidisciplinario permite atender a los pac
 
   <div class="bvc-g-cta-card">
     <div>
-      <h3>¿Necesitas tu análisis Reinert (CHD, Red de Similitud y AFC 2D) sin instalar R?</h3>
-      <p>Sube tus entrevistas (.txt con **** o .docx) o directamente tu Excel de Google Forms con preguntas abiertas: 100 % local en tu navegador (0 bytes subidos).</p>
+      <h2>¿Necesitas tu análisis Reinert (CHD, Red de Similitud y AFC 2D) sin instalar R?</h2>
+      <p>Sube tus entrevistas (.txt con **** o .docx) o directamente tu Excel de Google Forms con preguntas abiertas: local en tu navegador (0 bytes subidos).</p>
     </div>
     <a class="bvc-g-btn" href="/herramientas/iramuteq-web-reinert/">Abrir IRaMuTeQ Web gratis →</a>
   </div>
@@ -301,7 +301,7 @@ El trabajo coordinado con el equipo multidisciplinario permite atender a los pac
     <div class="bvc-ftr-grid">
       <div class="bvc-ftr-about">
         <a class="bvc-brand" href="/"><span class="bvc-brand-p">BIVEC <span class="bvc-brand-a">Open Lab</span></span></a>
-        <p>Proyecto independiente de psicometría abierta y bioestadística 100 % local en el navegador (0 bytes subidos · licencia MIT).</p>
+        <p>Proyecto independiente de psicometría abierta y bioestadística local en tu navegador en el navegador (0 bytes subidos · licencia MIT).</p>
         <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
       </div>
       <div class="bvc-ftr-col">
@@ -321,7 +321,7 @@ El trabajo coordinado con el equipo multidisciplinario permite atender a los pac
       </div>
     </div>
     <div class="bvc-ftr-bot">
-      <span>© 2026 BIVEC Open Lab · Ciencia abierta 100 % local</span>
+      <span>© 2026 BIVEC Open Lab · Ciencia abierta local en tu navegador</span>
       <span>0 bytes uploaded · MIT License</span>
     </div>
   </div>

@@ -131,8 +131,8 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v298" />
-  <script src="/shared/bivec-chrome.js?v=20261227v299" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v301" />
+  <script src="/shared/bivec-chrome.js?v=20261227v301" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -280,7 +280,7 @@
   <h2>1. Tabla maestra de escalas, ítems inversos y fórmulas de recodificación</h2>
   <p>Uno de los errores más frecuentes en tesis de psicología al transcribir el Big Five a Google Forms o Excel es olvidar invertir los reactivos negativos, lo que produce <strong>Alfa de Cronbach negativo</strong> y puntuaciones invertidas en Neuroticismo o Responsabilidad.</p>
 
-  <div class="tbl-wrap">
+  <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
     <table>
       <caption>Resumen de claves de corrección por versión abierta del modelo Big Five</caption>
       <thead>
@@ -340,7 +340,7 @@
 
   <h2>2. Fórmula lista para calificar el Big Five en Excel</h2>
   <p>Para invertir una columna en Excel sin convertir celdas vacías en números falsos, copia y pega directamente esta fórmula en la celda destino (cambia <code>6</code> por <code>8</code> si utilizas TIPI 1–7):</p>
-  <pre id="codeExcel" style="margin-bottom:0.65rem;">=SI(ESBLANCO(B2); ""; 6 - B2)</pre>
+  <pre id="codeExcel" style="margin-bottom:0.65rem;" tabindex="0">=SI(ESBLANCO(B2); ""; 6 - B2)</pre>
   <p style="font-size:0.84rem;color:var(--muted);margin-top:0;">Si tu Excel está configurado en inglés, usa: <code>=IF(ISBLANK(B2), "", 6 - B2)</code></p>
   <div class="copy-row">
     <button type="button" class="btn btn-soft" onclick="BivecCopy('=SI(ESBLANCO(B2); &quot;&quot;; 6 - B2)', this, '✓ Fórmula ES copiada')">Copiar fórmula (Excel ES)</button>
@@ -350,7 +350,7 @@
 
   <h2>3. Sintaxis lista para copiar en SPSS (BFI-44 e IPIP-NEO-120)</h2>
   <p>Copia este bloque en <em>Archivo → Nuevo → Sintaxis</em> en IBM SPSS Statistics para recodificar los 16 ítems inversos del BFI-44 y calcular los 5 dominios (o descarga abajo la sintaxis completa de 120 ítems y 30 facetas para BF-ES):</p>
-  <pre id="codeSpss">* Recodificacion de los 16 items inversos del BFI-44 (escala 1 a 5).
+  <pre id="codeSpss" tabindex="0">* Recodificacion de los 16 items inversos del BFI-44 (escala 1 a 5).
 RECODE bfi2 bfi6 bfi8 bfi9 bfi12 bfi18 bfi21 bfi23 bfi24 bfi27 bfi31 bfi34 bfi35 bfi37 bfi41 bfi43
   (1=5) (2=4) (3=3) (4=2) (5=1)
   INTO bfi2R bfi6R bfi8R bfi9R bfi12R bfi18R bfi21R bfi23R bfi24R bfi27R bfi31R bfi34R bfi35R bfi37R bfi41R bfi43R.
@@ -396,7 +396,7 @@ EXECUTE.</pre>
 
   <h2>6. ¿Buscas el Excel mecanizado del BFQ (Caprara / TEA)? Equivalencia legal con IPIP-NEO-120</h2>
   <p>El <strong>BFQ (Big Five Questionnaire)</strong> de Caprara, Barbaranelli y Borgogni es un instrumento comercial con derechos de autor de Giunti / Hogrefe TEA Ediciones, por lo que no se distribuye legalmente en Excel gratis. Si necesitas una plantilla mecanizada 100 % legal para tesis, docencia o selección de personal, el <strong>BF-ES (IPIP-NEO-120)</strong> mide los mismos cinco factores en dominio público:</p>
-  <div class="tbl-wrap">
+  <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
     <table>
       <caption>Equivalencia conceptual entre el BFQ comercial y el inventario abierto BF-ES (IPIP-NEO-120)</caption>
       <thead><tr><th scope="col">Dimensión en BFQ (TEA · Copyright)</th><th scope="col">Dimensión en BF-ES / IPIP-NEO-120 (Dominio público)</th><th scope="col">Nota técnica para calificación</th></tr></thead>

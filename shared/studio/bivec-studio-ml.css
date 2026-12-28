@@ -30,7 +30,7 @@
   background: #F0FDFA;
   box-shadow: 0 0 0 2px rgba(15, 118, 110, .12);
 }
-.ml-level-btn strong { font-size: .78rem; font-weight: 700; color: #0F172A; line-height: 1.2; }
+.ml-level-btn strong { font-size: 0.8125rem; font-weight: 700; color: #0F172A; line-height: 1.2; }
 .ml-level-btn span { font-size: .7rem; color: #475569; line-height: 1.25; }
 
 .ml-layer-builder {
@@ -51,7 +51,7 @@
   border-radius: 8px;
   background: #FFFFFF;
   border: 1px solid #CBD5E1;
-  font-size: .78rem;
+  font-size: 0.8125rem;
   font-weight: 600;
   color: #1E293B;
 }
@@ -60,7 +60,7 @@
   padding: 3px 5px;
   border: 1px solid #CBD5E1;
   border-radius: 6px;
-  font-size: .78rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   text-align: center;
   color: #7C3AED;
@@ -69,20 +69,26 @@
 .ml-layer-rm {
   border: none;
   background: transparent;
-  color: #94A3B8;
+  color: #475569;
   cursor: pointer;
-  font-size: .88rem;
-  padding: 0 2px;
+  font-size: 0.95rem;
+  min-width: 24px;
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 6px;
   line-height: 1;
 }
-.ml-layer-rm:hover { color: #DC2626; }
+.ml-layer-rm:hover { color: #B91C1C; background: #FEF2F2; }
 .ml-layer-add {
   padding: 6px 10px;
   border-radius: 8px;
   border: 1.5px dashed #7C3AED;
   background: #FAF5FF;
   color: #6D28D9;
-  font-size: .76rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   cursor: pointer;
 }
@@ -124,9 +130,9 @@
 }
 .ml-kpi.accent { border-color: #99F6E4; background: #F0FDFA; }
 .ml-kpi.purple { border-color: #DDD6FE; background: #FAF5FF; }
-.ml-kpi-lbl { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #64748B; }
+.ml-kpi-lbl { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #475569; }
 .ml-kpi-val { font-size: 1.15rem; font-weight: 800; color: #0F172A; margin-top: 3px; word-break: break-word; }
-.ml-kpi-sub { font-size: .72rem; color: #475569; margin-top: 2px; }
+.ml-kpi-sub { font-size: 0.8125rem; color: #475569; margin-top: 2px; }
 
 .ml-tabs {
   display: flex;
@@ -194,7 +200,7 @@
   padding-top: 8px;
   border-top: 1px solid #F1F5F9;
 }
-.ml-svg-hint { font-size: .74rem; color: #64748B; }
+.ml-svg-hint { font-size: 0.8125rem; color: #475569; }
 
 .ml-rules-grid {
   display: grid;
@@ -218,7 +224,7 @@
   background: #0F766E;
   color: #FFFFFF;
   font-weight: 700;
-  font-size: .74rem;
+  font-size: 0.8125rem;
 }
 
 .ml-whatif-grid {
@@ -237,7 +243,7 @@
   background: #FFFFFF;
 }
 .ml-whatif-field label {
-  font-size: .74rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   color: #334155;
   overflow: hidden;
@@ -271,7 +277,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  font-size: .78rem;
+  font-size: 0.8125rem;
   padding: 4px 0;
   border-bottom: 1px solid #E2E8F0;
 }
@@ -286,7 +292,7 @@
   border-radius: 10px;
   background: #F8FAFC;
   border: 1px solid #CBD5E1;
-  font-size: .78rem;
+  font-size: 0.8125rem;
   color: #334155;
   margin-bottom: 12px;
 }
@@ -315,7 +321,7 @@
   gap: 7px;
 }
 .ml-model-card h4 { margin: 0; font-size: .9rem; color: #0F172A; }
-.ml-model-card p { margin: 0; font-size: .78rem; color: #475569; line-height: 1.45; }
+.ml-model-card p { margin: 0; font-size: 0.8125rem; color: #475569; line-height: 1.45; }
 .ml-badge-mit {
   display: inline-block;
   align-self: flex-start;
@@ -323,7 +329,7 @@
   border-radius: 999px;
   background: #EDE9FE;
   color: #5B21B6;
-  font-size: .68rem;
+  font-size: 0.8125rem;
   font-weight: 700;
 }
 .ml-progress {
@@ -347,7 +353,7 @@
   border-radius: 10px;
   padding: 12px;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: .76rem;
+  font-size: 0.8125rem;
   line-height: 1.5;
   overflow-x: auto;
   max-height: 360px;
@@ -366,7 +372,7 @@
   text-align: left;
   white-space: nowrap;
 }
-.ml-tbl th { background: #F8FAFC; font-weight: 700; color: #334155; font-size: .74rem; text-transform: uppercase; letter-spacing: .03em; }
+.ml-tbl th { background: #F8FAFC; font-weight: 700; color: #334155; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: .03em; }
 .ml-tbl tr.winner-row { background: #F0FDFA; font-weight: 700; }
 .ml-tbl tr.nn-row { background: #FAF5FF; }
 
@@ -379,7 +385,7 @@
   .ml-whatif-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ml-whatif-result { grid-template-columns: 1fr; }
   .ml-model-cards { grid-template-columns: 1fr; }
-  .ml-tab { padding: 7px 10px; font-size: .76rem; }
+  .ml-tab { padding: 7px 10px; font-size: 0.8125rem; }
 }
 @media (max-width: 640px) {
   .ml-panel [style*="grid-template-columns:1fr 1fr"],

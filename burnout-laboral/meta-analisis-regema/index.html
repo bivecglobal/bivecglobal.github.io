@@ -213,8 +213,8 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v298" />
-  <script src="/shared/bivec-chrome.js?v=20261227v299" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v301" />
+  <script src="/shared/bivec-chrome.js?v=20261227v301" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     @font-face { font-family:"InterFallback"; src:local("Arial"); size-adjust:107%; ascent-override:90%; descent-override:22%; line-gap-override:0%; }
@@ -403,7 +403,7 @@
 <p>Los coeficientes muestrales de alfa de Cronbach se transformaron mediante la función estabilizadora de Bonett (2002), <code>T = ln(1 − α)</code>, y se combinaron con modelos de efectos aleatorios REML y ajuste conservador de Knapp-Hartung (<code>test = "adhoc"</code> en <code>metafor</code>, piso <code>q_HK ≥ 1</code>). Las tres subescalas superaron ampliamente <code>0,85</code>. El análisis de sensibilidad <em>leave-one-out</em> mostró que excluir Cordero-Franco et al. (2022, México, residentes médicos) reduce la heterogeneidad <code>I²</code> en PB de <code>89,4 %</code> a <code>41,0 %</code> (<code>α = 0,893</code>), manteniendo todas las estimaciones por encima de <code>0,84</code>.</p>
 
 <div class="tbl-hint">← Desliza la tabla lateralmente →</div>
-<div class="tbl-wrap">
+<div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
   <table>
     <thead>
       <tr><th>Subescala CBI-19</th><th>k</th><th>N total</th><th>α combinado (REML)</th><th>IC 95 % (KH)</th><th>IP 95 % (t<sub>k−2</sub>)</th><th>τ² (Bonett)</th><th>Q (gl)</th><th>I²</th></tr>
@@ -421,11 +421,11 @@
   <figcaption><strong>Figura 2.</strong> Forest plot REGEMA por subescala (cuadrados proporcionales al peso REML; rombo = α combinado con IC 95 % Knapp-Hartung; línea punteada = IP 95 %). Nótese el intervalo de predicción más amplio en WB debido a la sensibilidad estructural del ítem invertido <code>wb7</code> (ítem 13 total / 4.º del bloque de frecuencia de WB; no confundir con el ítem directo <code>wb4</code>). Toca para ampliar.</figcaption>
 </figure>
 
-<h2>3. Valores de referencia meta-analíticos por sector ocupacional (0 a 100)</h2>
+<details class="bvc-sec-acc" style="margin:1.1rem 0;"><summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">3. Valores de referencia meta-analíticos por sector ocupacional (0 a 100)</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Desplegar ▾</span></summary><div class="bvc-sec-acc-body">
 <p>Los estudios que puntuaron en escala 1 a 5 o suma bruta se segregaron estrictamente de esta síntesis. La brecha entre personal clínico/sanitario (<code>PB = 50,4</code>) y trabajadores multisectoriales (<code>PB = 31,0</code>) alcanza <strong>19,4 puntos</strong> sobre 100, demostrando por qué nunca debe aplicarse un único promedio global sin estratificación sectorial.</p>
 
 <div class="tbl-hint">← Desliza la tabla lateralmente →</div>
-<div class="tbl-wrap">
+<div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
   <table>
     <thead>
       <tr><th>Estrato ocupacional</th><th>Subescala</th><th>k</th><th>N</th><th>Media (0-100)</th><th>IC 95 % (KH)</th><th>IP 95 %</th><th>τ (DE entre est.)</th><th>I²</th></tr>
@@ -450,7 +450,9 @@
   <figcaption><strong>Figura 3.</strong> Distribución de medias primarias (0 a 100) y estimadores REML combinados para Desgaste Personal (PB), Laboral (WB) y con Clientes (CB). La línea vertical discontinua marca el corte descriptivo histórico de 50 puntos (Kristensen et al., 2005). Toca para ampliar.</figcaption>
 </figure>
 
-<h2>4. Base maestra verificada (22 informes primarios · 2013 a 2026)</h2>
+</div></details>
+
+<details class="bvc-sec-acc" style="margin:1.1rem 0;"><summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">4. Base maestra verificada (22 informes primarios · 2013 a 2026)</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Desplegar ▾</span></summary><div class="bvc-sec-acc-body">
 <p>Filtra por sector ocupacional para consultar las cohortes exactas incluidas en la síntesis y sus DOIs primarios:</p>
 <div class="filter-row" role="group" aria-label="Filtrar estudios por sector">
   <button type="button" class="f-pill active" onclick="filterStudies('ALL', this)">Todos (22)</button>
@@ -459,7 +461,7 @@
   <button type="button" class="f-pill" onclick="filterStudies('Educación y Jóvenes', this)">Educación y Jóvenes</button>
 </div>
 <div class="tbl-hint">← Desliza la tabla lateralmente →</div>
-<div class="tbl-wrap">
+<div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
   <table id="masterStudiesTbl">
     <thead>
       <tr><th>Estudio (DOI verificado) y muestra</th><th>País</th><th>n</th><th>PB M (DE)</th><th>WB M (DE)</th><th>CB M (DE)</th><th>α (PB / WB / CB)</th><th>Fiabilidad</th></tr>
@@ -473,7 +475,9 @@
 
 <div class="card">
   <h2 style="margin-top:0;">5. Cómo citar esta síntesis y reproducir los cálculos en R (APA 7)</h2>
-  <div class="cite-box" id="citeRegema">Imbaquingo Castro, J. A. (2026). Generalización de la fiabilidad (REGEMA) y valores de referencia ocupacionales del Copenhagen Burnout Inventory (CBI-19) en población hispanohablante: revisión sistemática PRISMA 2020 y meta-análisis de efectos aleatorios (Manual Técnico BIVEC-MT-04 / Síntesis REGEMA v1.5). BIVEC Open Lab. <a href="https://doi.org/10.6084/m9.figshare.35481310" target="_blank" rel="noopener noreferrer" style="color:var(--brand);text-decoration:underline;">DOI: 10.6084/m9.figshare.35481310</a></div>
+  </div></details>
+
+<div class="cite-box" id="citeRegema">Imbaquingo Castro, J. A. (2026). Generalización de la fiabilidad (REGEMA) y valores de referencia ocupacionales del Copenhagen Burnout Inventory (CBI-19) en población hispanohablante: revisión sistemática PRISMA 2020 y meta-análisis de efectos aleatorios (Manual Técnico BIVEC-MT-04 / Síntesis REGEMA v1.5). BIVEC Open Lab. <a href="https://doi.org/10.6084/m9.figshare.35481310" target="_blank" rel="noopener noreferrer" style="color:var(--brand);text-decoration:underline;">DOI: 10.6084/m9.figshare.35481310</a></div>
   <div style="display:flex;gap:.55rem;flex-wrap:wrap;margin-top:.65rem;">
     <button type="button" class="btn btn-sm btn-soft" onclick="BivecCopy(document.getElementById('citeRegema').textContent, this)">Copiar cita APA 7</button>
     <a class="btn btn-sm btn-ghost" href="https://doi.org/10.6084/m9.figshare.35481310" target="_blank" rel="noopener noreferrer">Ver registro DOI ↗</a>
@@ -503,11 +507,11 @@
     </a>
     <a class="cluster-card" href="/burnout-laboral/empresas-equipos/">
       <strong>Burnout en empresas, RR. HH. y n8n/Make</strong>
-      <span>Pulsos 0 PII para equipos, API REST v1 y alcance frente a NOM-035, Res. 2646, MDT y PRL.</span>
+      <span>Pulsos sin nombres para equipos, API REST v1 y alcance frente a NOM-035, Res. 2646, MDT y PRL.</span>
     </a>
     <a class="cluster-card" href="/colaborar/">
       <strong>Colaborar en calibración abierta v2.0</strong>
-      <span>Aporta tus datos 0 PII o audita tu matriz Excel para ampliar los estratos sectoriales del CBI-19.</span>
+      <span>Aporta tus datos sin datos personales o audita tu matriz Excel para ampliar los estratos sectoriales del CBI-19.</span>
     </a>
   </div>
 </section>

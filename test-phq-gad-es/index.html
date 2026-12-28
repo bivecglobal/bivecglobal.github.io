@@ -267,7 +267,7 @@
       </div>
 
       <h3>Comparativa técnica verificable para clínica, tesis e investigación</h3>
-      <div class="bf-cmp-wrap">
+      <div class="bf-cmp-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
         <table class="bf-cmp-tbl">
           <thead><tr><th>Criterio auditable</th><th>Hojas sueltas en internet</th><th>Baterías cerradas (BDI-II/BAI)</th><th>BIVEC PHQ-9 + GAD-7 (v1.0)</th></tr></thead>
           <tbody>
@@ -544,7 +544,7 @@
 
       <div id="calmGuidanceBox" style="padding:1rem 1.15rem;background:var(--subtle);border:1px solid var(--line);border-radius:12px;font-size:0.86rem;color:var(--ink);line-height:1.6;margin-bottom:1.15rem;"></div>
 
-      <!-- SEGUIMIENTO PERSONAL EN DISPOSITIVO (T1 -> T2 -> T3 · 0 PII · SOLO AUTOAPLICACIÓN) -->
+      <!-- SEGUIMIENTO PERSONAL EN DISPOSITIVO (T1 -> T2 -> T3 · sin nombres · SOLO AUTOAPLICACIÓN) -->
       <div id="selfLongitudinalCard" style="display:none;border:1px solid var(--line);border-radius:12px;padding:1rem 1.15rem;background:#fff;margin-bottom:1rem;"></div>
 
       <!-- SEGUIMIENTO LONGITUDINAL RCI T1 -> T2 -->
@@ -694,5 +694,6 @@
 </button>
 <script>(function(){var t=document.getElementById("bivecTopBtn");if(!t)return;function u(){var q=document.getElementById("view-quiz");var inQ=q&&q.style.display==="block";t.classList.toggle("show",window.scrollY>420&&!inQ);}window.addEventListener("scroll",u,{passive:true});})();</script>
 <script src="../shared/bivec-download.js?v=20261227v299" defer></script>
+<script src="/shared/bivec-ops.js?v=20261227v301" defer></script>
 </body>
 </html>

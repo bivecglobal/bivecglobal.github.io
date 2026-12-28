@@ -17,18 +17,18 @@
   <meta property="og:locale" content="es_MX" />
   <meta property="og:site_name" content="BIVEC Open Lab" />
   <meta property="og:title" content="NOM-035-STPS-2018: Guías I, II y III, Puntos de Corte DOF y Ecuación 1 | BIVEC" />
-  <meta property="og:description" content="Tablas oficiales DOF de categorías y dominios, calculadora Ecuación 1 + PEC Tabla 1, aplicador anónimo 0-PII y descarga Word Numeral 7.7 + PDF A4 + Excel sin macros." />
+  <meta property="og:description" content="Tablas oficiales DOF de categorías y dominios, calculadora Ecuación 1 + PEC Tabla 1, aplicador anónimo sin datos personales y descarga Word Numeral 7.7 + PDF A4 + Excel sin macros." />
   <meta property="og:url" content="https://somosbivec.com/nom-035/" />
   <meta property="og:image" content="https://somosbivec.com/nom-035/img/og-nom-035.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="NOM-035-STPS-2018: Guías I, II y III, Puntos de Corte DOF y Ecuación 1 | BIVEC" />
-  <meta name="twitter:description" content="Tablas completas de calificación DOF, Ecuación 1 muestral, aplicador anónimo 0-PII y descarga Word Numeral 7.7 + Excel sin macros." />
+  <meta name="twitter:description" content="Tablas completas de calificación DOF, Ecuación 1 muestral, aplicador anónimo sin datos personales y descarga Word Numeral 7.7 + Excel sin macros." />
   <meta name="twitter:image" content="https://somosbivec.com/nom-035/img/og-nom-035.png" />
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v298" />
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v301" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -384,7 +384,7 @@
       .mob-sticky .btn { min-height:44px; padding:0 0.85rem; font-size:0.84rem; flex:1; }
     }
   </style>
-  <script src="/shared/bivec-chrome.js?v=20261227v299" defer></script>
+  <script src="/shared/bivec-chrome.js?v=20261227v301" defer></script>
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 </head>
 <body data-bivec-section="tests">
@@ -523,7 +523,7 @@
     <p class="geo-ans">La NOM-035-STPS-2018 aplica <strong>por centro de trabajo físico independiente</strong> (sucursal, planta u oficina), no por razón social consolidada. Selecciona el bloque correspondiente a tu plantilla para cumplir exactamente lo que verifica el inspector en el Procedimiento para la Evaluación de la Conformidad (PEC Capítulo 10):</p>
 
     <div class="tbl-hint">Desliza la tabla horizontalmente →</div>
-    <div class="tbl-wrap">
+    <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
       <table>
         <thead>
           <tr><th>Tamaño del centro</th><th>Guías obligatorias DOF</th><th>Cobertura exigida</th><th>Evidencias auditables (PEC Cap. 10)</th></tr>
@@ -593,7 +593,9 @@
 
   <!-- SECCIÓN 3: TABLAS COMPLETAS DE PUNTOS DE CORTE DOF -->
   <section id="baremos" class="sec">
-    <h2>3. Tablas oficiales de calificación y puntos de corte DOF (Guías II y III)</h2>
+    <details class="bvc-sec-acc">
+      <summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">3. Tablas oficiales de calificación y puntos de corte DOF (Guías II y III)</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Desplegar ▾</span></summary>
+      <div class="bvc-sec-acc-body">
     <p class="geo-ans">Un error frecuente en hojas de Excel caseras es usar intervalos cerrados o invertir mal los reactivos. En el Diario Oficial de la Federación los cortes siguen intervalos semiabiertos <strong>[a, b)</strong> (el límite inferior incluye el valor y el superior corresponde al siguiente nivel). Además, los filtros de <strong>atención a clientes</strong> y <strong>personal a cargo</strong> asignan <strong>0 puntos</strong> cuando la respuesta es "No".</p>
 
     <div class="seg-tabs" role="tablist" aria-label="Selector de tablas DOF">
@@ -607,7 +609,7 @@
       <p style="font-size:.87rem;color:var(--muted);margin:0 0 0.85rem;"><strong>35 ítems directos</strong> (Siempre = 0, Casi siempre = 1, Algunas veces = 2, Casi nunca = 3, Nunca = 4): <code>1, 4, 23–28, 30–53, 55–57</code>.<br><strong>37 ítems inversos</strong> (Siempre = 4, Casi siempre = 3, Algunas veces = 2, Casi nunca = 1, Nunca = 0): <code>2, 3, 5–22, 29, 54, 58–72</code>. Filtros: clientes (<code>65–68</code>) y jefe (<code>69–72</code>).</p>
 
       <div class="tbl-hint">Desliza la tabla horizontalmente →</div>
-      <div class="tbl-wrap">
+      <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
         <table>
           <thead>
             <tr><th>Calificación / Categoría (Guía III)</th><th>Reactivos DOF</th><th class="b-nulo">Nulo</th><th class="b-bajo">Bajo</th><th class="b-med">Medio</th><th class="b-alto">Alto</th><th class="b-malto">Muy alto</th></tr>
@@ -625,7 +627,7 @@
 
       <h3>Cortes oficiales por los 10 Dominios (Guía III · Tabla 6 DOF)</h3>
       <div class="tbl-hint">Desliza la tabla horizontalmente →</div>
-      <div class="tbl-wrap">
+      <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
         <table>
           <thead>
             <tr><th>Dominio NOM-035 (Guía III)</th><th>Reactivos</th><th class="b-nulo">Nulo</th><th class="b-bajo">Bajo</th><th class="b-med">Medio</th><th class="b-alto">Alto</th><th class="b-malto">Muy alto</th></tr>
@@ -652,7 +654,7 @@
       <p style="font-size:.87rem;color:var(--muted);margin:0 0 0.85rem;"><strong>16 ítems directos</strong> (Siempre = 0 a Nunca = 4): <code>18–33</code>.<br><strong>30 ítems inversos</strong> (Siempre = 4 a Nunca = 0): <code>1–17, 34–46</code>. Filtros: clientes (<code>41–43</code>) y jefe (<code>44–46</code>).</p>
 
       <div class="tbl-hint">Desliza la tabla horizontalmente →</div>
-      <div class="tbl-wrap">
+      <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
         <table>
           <thead>
             <tr><th>Calificación / Categoría (Guía II)</th><th>Reactivos DOF</th><th class="b-nulo">Nulo</th><th class="b-bajo">Bajo</th><th class="b-med">Medio</th><th class="b-alto">Alto</th><th class="b-malto">Muy alto</th></tr>
@@ -669,7 +671,7 @@
 
       <h3>Cortes oficiales por los 8 Dominios (Guía II · Tabla 3 DOF)</h3>
       <div class="tbl-hint">Desliza la tabla horizontalmente →</div>
-      <div class="tbl-wrap">
+      <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
         <table>
           <thead>
             <tr><th>Dominio NOM-035 (Guía II)</th><th>Reactivos</th><th class="b-nulo">Nulo</th><th class="b-bajo">Bajo</th><th class="b-med">Medio</th><th class="b-alto">Alto</th><th class="b-malto">Muy alto</th></tr>
@@ -690,7 +692,7 @@
 
     <h3>Criterios oficiales de acción (Tablas 4 y 7 del DOF)</h3>
     <div class="tbl-hint">Desliza la tabla horizontalmente →</div>
-    <div class="tbl-wrap">
+    <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
       <table>
         <thead><tr><th style="width:145px;">Nivel de riesgo</th><th>Acción obligatoria establecida por la NOM-035-STPS-2018</th></tr></thead>
         <tbody>
@@ -702,15 +704,19 @@
         </tbody>
       </table>
     </div>
+  </div>
+    </details>
   </section>
 
   <!-- SECCIÓN 4: ANATOMÍA DEL INFORME NUMERAL 7.7 Y LÁMINAS -->
   <section id="numeral77" class="sec">
-    <h2>4. Estructura oficial del Informe Numeral 7.7 (incisos a–h) y láminas</h2>
+    <details class="bvc-sec-acc">
+      <summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">4. Estructura oficial del Informe Numeral 7.7 (incisos a–h) y láminas</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Desplegar ▾</span></summary>
+      <div class="bvc-sec-acc-body">
     <p class="geo-ans">El Numeral 7.7 de la NOM-035 exige que el informe de resultados incluya exactamente los <strong>8 apartados obligatorios (incisos a–h)</strong> y permanezca a disposición de los trabajadores durante 2 años (Numerales 7.8 y 7.9). El generador v5.0 de BIVEC entrega la <strong>Carpeta de Inspección STPS (.zip)</strong> con el <strong>Informe Maestro Word (.docx) de 20 a 32 páginas</strong> (portada ejecutiva, índice automático, 20/25 dimensiones DOF, mapa de calor Área × Dominio con supresión k &lt; 5, cronograma Gantt Mes 1–12, frecuencias de los 72 reactivos y Acta de Difusión Numeral 7.8). <a href="/nom-035/informe-resultados-numeral-7-7/" style="color:var(--brand);font-weight:700;text-decoration:underline;">Ver anatomía detallada del Informe Numeral 7.7 →</a></p>
 
     <div class="tbl-hint">Desliza la tabla horizontalmente →</div>
-    <div class="tbl-wrap">
+    <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
       <table>
         <thead><tr><th style="width:95px;">Inciso DOF</th><th style="width:235px;">Requisito obligatorio Numeral 7.7</th><th>Qué incluye automáticamente el Word Maestro (.docx) de BIVEC</th></tr></thead>
         <tbody>
@@ -760,15 +766,19 @@
         <a href="/nom-035/archivos/Ejemplo_Informe_Maestro_NOM035_60_Empleados_BIVEC.docx" class="btn btn-soft" download>Bajar ejemplo Word (60 empleados)</a>
       </div>
     </div>
+  </div>
+    </details>
   </section>
 
   <!-- SECCIÓN 5: COMPARATIVA OBJETIVA -->
   <section id="comparativa" class="sec">
-    <h2>5. Comparativa objetiva: Excel manual vs. SaaS comercial vs. BIVEC Open Lab</h2>
+    <details class="bvc-sec-acc">
+      <summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">5. Comparativa objetiva: Excel manual vs. SaaS comercial vs. BIVEC Open Lab</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Desplegar ▾</span></summary>
+      <div class="bvc-sec-acc-body">
     <p class="geo-ans">Evaluamos con transparencia el costo real, el cumplimiento de privacidad laboral (LFPDPPP) y el tipo de entregable frente a las alternativas habituales en México:</p>
 
     <div class="tbl-hint">Desliza la tabla horizontalmente →</div>
-    <div class="tbl-wrap">
+    <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
       <table>
         <thead>
           <tr><th>Criterio técnico</th><th>Excel manual / Google Forms</th><th>SaaS comercial RR.HH. (MX)</th><th class="hl">BIVEC Open Lab (Ciencia Abierta)</th></tr>
@@ -776,7 +786,7 @@
         <tbody>
           <tr><td><strong>Costo (100 trabajadores)</strong></td><td>Gratis (horas de captura + riesgo de error)</td><td>$3.990 a $17.999 MXN/año (+ IVA)</td><td class="hl"><strong>$29 USD (~$580 MXN aprox.) pago único</strong> · sin suscripción</td></tr>
           <tr><td><strong>Inversión DOF y filtros</strong></td><td>Macros VBA bloqueadas en Mac/Windows</td><td>Caja negra cerrada</td><td class="hl"><strong>Motor abierto 100 % auditable</strong> + Excel nativo sin macros</td></tr>
-          <tr><td><strong>Privacidad laboral (LFPDPPP)</strong></td><td>Google Forms suele recabar correos</td><td>Requiere cargar nómina y correos</td><td class="hl"><strong>0-PII en Guías II–III</strong> (seudonimizado + supresión <em>n</em> &lt; 5) · Guía I ATS bajo custodia nominal del empleador</td></tr>
+          <tr><td><strong>Privacidad laboral (LFPDPPP)</strong></td><td>Google Forms suele recabar correos</td><td>Requiere cargar nómina y correos</td><td class="hl"><strong>sin datos personales en Guías II–III</strong> (seudonimizado + supresión <em>n</em> &lt; 5) · Guía I ATS bajo custodia nominal del empleador</td></tr>
           <tr><td><strong>Informe Numeral 7.7 y 8.4/8.5</strong></td><td>Gráficas sueltas sin estructura legal</td><td>PDF cerrado sin editar</td><td class="hl"><strong>Word editable (.docx) + PDF A4 vectorial</strong> + Excel crudo SPSS</td></tr>
           <tr><td><strong>Trazabilidad técnica del reporte</strong></td><td>Sin sello ni fecha verificable</td><td>Reporte interno del proveedor</td><td class="hl"><strong>Constancia técnica ECDSA P-256 (<code>/v/</code>)</strong> <small style="display:block;font-weight:400;color:var(--muted);">Acredita integridad del archivo; no sustituye facultades probatorias de inspección STPS</small></td></tr>
         </tbody>
@@ -786,11 +796,15 @@
     <div class="callout callout-teal" style="margin:0;">
       <strong>¿Eres Consultor SST, Médico Laboral o despacho de Recursos Humanos en México?</strong> Con <strong>BIVEC Pro ($149 USD/año)</strong> gestionas empresas y sucursales ilimitadas (hasta 2.000 trabajadores por centro), sin pagar por empleado ni por cliente adicional, descargando la Carpeta NOM-035 completa (.zip) lista para entregar con tu propia marca.
     </div>
+  </div>
+    </details>
   </section>
 
   <!-- SECCIÓN 6: PREGUNTAS FRECUENTES -->
   <section id="faq" class="sec">
-    <h2>6. Preguntas frecuentes sobre la NOM-035-STPS-2018</h2>
+    <details class="bvc-sec-acc">
+      <summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">6. Preguntas frecuentes sobre la NOM-035-STPS-2018</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Desplegar ▾</span></summary>
+      <div class="bvc-sec-acc-body">
     <div class="faq-list">
       <details class="faq-item" open>
         <summary>¿Qué Guía de la NOM-035 debo aplicar según el número de trabajadores?</summary>
@@ -802,7 +816,7 @@
       </details>
       <details class="faq-item">
         <summary>¿Cuál es la diferencia legal entre Guía I (ATS) y Guías II–III?</summary>
-        <p>La Guía I identifica trabajadores expuestos a acontecimientos traumáticos severos que requieren canalización clínica (Sec. II &ge; 1, Sec. III &ge; 3 o Sec. IV &ge; 2), por lo que requiere resguardo confidencial nominal interno bajo LFPDPPP. Las Guías II y III son anónimas (0 PII) con protección estadística de áreas pequeñas (n &lt; 5).</p>
+        <p>La Guía I identifica trabajadores expuestos a acontecimientos traumáticos severos que requieren canalización clínica (Sec. II &ge; 1, Sec. III &ge; 3 o Sec. IV &ge; 2), por lo que requiere resguardo confidencial nominal interno bajo LFPDPPP. Las Guías II y III son sin nombres (seudonimizadas) con protección estadística de áreas pequeñas (n &lt; 5).</p>
       </details>
       <details class="faq-item">
         <summary>¿Cada cuánto tiempo se debe renovar la evaluación NOM-035?</summary>
@@ -830,6 +844,8 @@
       <a class="cluster-card" href="/riesgo-psicosocial-chile/"><strong>Suite Chile (CEAL-SM SUSESO) →</strong><span>12 dimensiones, Ley Karin, Acta CdA y Carta Gantt 12m</span></a>
       <a class="cluster-card" href="/riesgo-psicosocial-espana/"><strong>Suite España (F-PSICO 4.1 INSST) →</strong><span>9 factores, Informe Técnico PRL, PAP 12m y Acta CSS</span></a>
     </div>
+  </div>
+    </details>
   </section>
 </main>
 
@@ -849,7 +865,7 @@
   <div id="lbCap" class="lb-foot"></div>
 </div>
 
-<div id="mobSticky" class="mob-sticky">
+<div id="mobSticky" class="mob-sticky" role="region" aria-label="Acceso rápido al test">
   <a href="/test-nom-035/" class="btn">Aplicar gratis →</a>
   <a href="/app/?view=grupos&amp;inst=nom035&amp;mode=register" class="btn btn-soft" rel="nofollow">Enlace empresa</a>
 </div>

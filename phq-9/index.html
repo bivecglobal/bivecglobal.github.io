@@ -584,8 +584,8 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v298" />
-  <script src="/shared/bivec-chrome.js?v=20261227v299" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v301" />
+  <script src="/shared/bivec-chrome.js?v=20261227v301" defer></script>
   <!-- BIVEC:CHROME:END -->
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 </head>
@@ -709,7 +709,7 @@
       </div>
       <figcaption>Desglose completo de los 9 ítems del PHQ-9 (núcleo PHQ-2, somáticos, cognitivo-motores e Ítem 9 no imputable), cortes clínicos y regla de seguridad.</figcaption>
     </figure>
-    <div class="tbl-wrap" style="margin-top:1.1rem;">
+    <div class="tbl-wrap" style="margin-top:1.1rem;" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
       <table>
 <caption style="caption-side:top;text-align:left;font-size:0.77rem;font-weight:600;color:#64748B;padding:0 0 0.45rem;">Los 9 criterios diagnósticos DSM-5 que evalúa el PHQ-9</caption>
         <thead><tr><th scope="col">Ítem</th><th scope="col">Criterio DSM-5 evaluado (últimas 2 semanas)</th><th scope="col">Dominio sintomático</th><th scope="col">Nota técnica</th></tr></thead>
@@ -729,7 +729,9 @@
   </section>
 
   <section id="seguridad" class="sec">
-    <h2>PHQ-9 vs PHQ-8, seguridad del Ítem 9 y Trampa Bipolar</h2>
+    <details class="bvc-sec-acc">
+      <summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">PHQ-9 vs PHQ-8, seguridad del Ítem 9 y Trampa Bipolar</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Desplegar ▾</span></summary>
+      <div class="bvc-sec-acc-body">
     <p class="geo-ans">En el metaanálisis de datos individuales de <a href="https://doi.org/10.1136/bmj.n2183" target="_blank" rel="noopener noreferrer" style="color:var(--brand);text-decoration:underline;">Negeri et al. (2021, BMJ)</a>, el corte <strong>PHQ-9 ≥ 10</strong> alcanza sensibilidad del <strong>85 %</strong> y especificidad del <strong>85 %</strong> (<em>LR</em>+ = 5,67). Al mismo tiempo, nuestra auditoría de <strong>188.607 protocolos PHQ-9 estrictos en español</strong> (el subconjunto con Ítem 9 dentro de la base de 275.908) comprobó dos reglas clínicas decisivas:</p>
     <div class="factor-grid">
       <div class="f-card">
@@ -741,7 +743,7 @@
         <p class="f-desc">El PHQ-9 detecta severidad depresiva pero <strong>no distingue depresión unipolar de depresión bipolar</strong>. En la cohorte ambulatoria psiquiátrica de Lima (Villarreal-Zegarra, 2025), el <strong>77,1 %</strong> de pacientes con Trastorno Bipolar (CIE-10 F31.x) puntuó ≥ 10 en PHQ-9. Todo cribado positivo requiere indagar episodios previos de hipomanía o manía antes de indicar tratamiento.</p>
       </div>
     </div>
-    <div class="tbl-wrap" style="margin-top:1.15rem;">
+    <div class="tbl-wrap" style="margin-top:1.15rem;" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
       <table>
 <caption style="caption-side:top;text-align:left;font-size:0.77rem;font-weight:600;color:#64748B;padding:0 0 0.45rem;">Advertencia de Trampa Bipolar</caption>
         <thead><tr><th scope="col">Protocolo clínico ante Ítem 9 positivo</th><th scope="col">Respuesta marcada</th><th scope="col">Conducta clínica recomendada (no sustituible por puntaje total)</th></tr></thead>
@@ -757,12 +759,16 @@
       <div><h3>¿Quieres aplicar solo el Test de Depresión PHQ-9 (9 preguntas)?</h3><p>Toma menos de 2 minutos en celular o PC, con protocolo de seguridad Ítem 9, percentil hispano e informe PDF A4 editable.</p></div>
       <a class="btn" href="../test-phq-gad-es/?mode=phq9">Aplicar solo PHQ-9 gratis →</a>
     </div>
+  </div>
+    </details>
   </section>
 
   <section id="baremos-phq9" class="sec">
-    <h2>Baremos estratificados del PHQ-9 en español por país y modalidad</h2>
+    <details class="bvc-sec-acc">
+      <summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">Baremos estratificados del PHQ-9 en español por país y modalidad</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Desplegar ▾</span></summary>
+      <div class="bvc-sec-acc-body">
     <p class="geo-ans">Las encuestas domiciliarias por entrevista (CAPI) registran medias notablemente más bajas que el autoinforme digital universitario debido a la deseabilidad social y al perfil etario. Consulta siempre el estrato equivalente a tu muestra:</p>
-    <div class="tbl-wrap">
+    <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
       <table>
 <caption style="caption-side:top;text-align:left;font-size:0.77rem;font-weight:600;color:#64748B;padding:0 0 0.45rem;">Baremos estratificados del PHQ-9 en español por país y modalidad</caption>
         <thead><tr><th scope="col">Estrato normativo PHQ-9 (adultos ≥ 18)</th><th scope="col">Modo</th><th scope="col">n</th><th scope="col">Media (DE)</th><th scope="col">Pc en 5 pts</th><th scope="col">Pc en 10 pts</th><th scope="col">Pc en 15 pts</th></tr></thead>
@@ -776,7 +782,7 @@
       </table>
     </div>
     <h3 style="font-size:1.02rem;margin:1.35rem 0 0.45rem;color:var(--brand);">Validaciones psicométricas de referencia en países hispanohablantes</h3>
-    <div class="tbl-wrap">
+    <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
       <table>
 <caption style="caption-side:top;text-align:left;font-size:0.77rem;font-weight:600;color:#64748B;padding:0 0 0.45rem;">Validaciones psicométricas de referencia en países hispanohablantes</caption>
         <thead><tr><th scope="col">País / Estudio de referencia</th><th scope="col">Población</th><th scope="col">Fiabilidad (α / ω)</th><th scope="col">Corte recomendado y hallazgo clave</th></tr></thead>
@@ -790,6 +796,8 @@
         </tbody>
       </table>
     </div>
+  </div>
+    </details>
   </section>
 
   <section id="calculadora-phq9" class="sec">
@@ -821,8 +829,10 @@
   </section>
 
   <section id="comparativa-phq9" class="sec">
-    <h2>PHQ-9 frente a BDI-II, CES-D y Escala de Hamilton (HDRS)</h2>
-    <div class="tbl-wrap">
+    <details class="bvc-sec-acc">
+      <summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">PHQ-9 frente a BDI-II, CES-D y Escala de Hamilton (HDRS)</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Desplegar ▾</span></summary>
+      <div class="bvc-sec-acc-body">
+    <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
       <table>
 <caption style="caption-side:top;text-align:left;font-size:0.77rem;font-weight:600;color:#64748B;padding:0 0 0.45rem;">PHQ-9 frente a BDI-II, CES-D y Escala de Hamilton (HDRS)</caption>
         <thead><tr><th scope="col">Criterio clínico</th><th scope="col" class="hl">PHQ-9 (BIVEC Open Lab)</th><th scope="col">BDI-II (Beck)</th><th scope="col">CES-D (Radloff)</th><th scope="col">HDRS / Hamilton</th></tr></thead>
@@ -852,11 +862,15 @@
         <span>Cuadernillo A4 imprimible de 1 página, 9 preguntas y calificador rápido.</span>
       </a>
     </div>
+  </div>
+    </details>
   </section>
 
 
   <section id="preguntas" class="sec">
-    <h2>Preguntas frecuentes sobre el Test de Depresión PHQ-9</h2>
+    <details class="bvc-sec-acc">
+      <summary class="bvc-sec-acc-sum"><h2 class="bvc-sec-acc-h">Preguntas frecuentes sobre el Test de Depresión PHQ-9</h2><span class="bvc-sec-acc-ico" aria-hidden="true">Desplegar ▾</span></summary>
+      <div class="bvc-sec-acc-body">
     <div class="faq-list">
       <details class="faq-item"><summary>¿Qué significa puntuar 10 o más en el PHQ-9?</summary><p>Un puntaje de 10 o superior es el corte estándar de cribado positivo para sintomatología depresiva moderada (sensibilidad 85 %, especificidad 85 %; Negeri et al., 2021). Orienta a realizar una entrevista clínica profesional y descartar causas médicas o historia bipolar, pero nunca es un diagnóstico automático.</p></details>
 <details class="faq-item"><summary>¿Por qué el Ítem 9 del PHQ-9 nunca debe prorratearse ni ocultarse en clínica?</summary><p>En nuestra auditoría de 188.607 protocolos PHQ-9 en español (subconjunto con Ítem 9 de la base de 275.908), entre el 29,5 % y el 64,8 % de quienes marcaron presencia en el Ítem 9 obtuvieron una suma total inferior a 10 en los otros ocho ítems. Por seguridad clínica, todo Ítem 9 ≥ 1 activa valoración directa y líneas gratuitas de crisis.</p></details>
@@ -889,10 +903,12 @@
     <div class="scope-note">
       <strong>Alcance clínico y aviso legal oficial (Pfizer Inc., 2010):</strong> El PHQ-9 y su variante PHQ-8 son instrumentos de cribado de depresión para adultos (≥ 18 años) y no sustituyen el diagnóstico psiquiátrico ni psicológico. Ante cualquier puntaje ≥ 1 en el Ítem 9, acude a atención profesional o a las líneas gratuitas 24/7 de tu país. Reactivos liberados sin permiso ni regalías por Pfizer Inc. (2010); manual y baremos CC BY 4.0.
     </div>
+  </div>
+    </details>
   </section>
 
   <section class="sec" style="margin-top:1.5rem;padding:1.15rem 1.25rem;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:14px;">
-    <h2 style="font-size:1.05rem;margin:0 0 0.55rem;color:#0F172A;">Descargas directas oficiales PHQ-9 y GAD-7 (PDF y Excel)</h2>
+    <h2 style="font-size:1.05rem;margin:0 0 0.55rem;color:#0F172A;">Descargas directas PHQ-9 y GAD-7 (PDF y Excel)</h2>
     <div style="display:flex;flex-wrap:wrap;gap:0.65rem;font-size:0.86rem;">
       <a href="/test-phq-gad-es/archivos/Anexo1_Cuadernillo_Imprimible_1Pagina_PHQ9_GAD7_ES.pdf" style="color:#142B47;font-weight:600;text-decoration:underline;">Cuadernillo Imprimible 1 Página (PDF)</a>
       <a href="/test-phq-gad-es/archivos/Anexo2_Hoja_Perfil_Clinico_y_Seguimiento_RCI_MCID.pdf" style="color:#142B47;font-weight:600;text-decoration:underline;">Hoja de Perfil Clínico y RCI (PDF)</a>
@@ -909,10 +925,10 @@
     <a class="bvc-app-bridge-cta" href="/app/?mode=register&amp;nueva=group" rel="nofollow">Crear enlace grupal gratis →</a>
   </aside>
 
-<aside class="bvc-ymyl-gov" aria-label="Gobernanza clínica y alcance del tamizaje" style="max-width:960px;margin:1.75rem auto 2.25rem;padding:1.15rem 1.35rem;background:#F8FAFC;border:1px solid #E2E8F0;border-left:3px solid #142B47;border-radius:12px;font-size:0.86rem;line-height:1.62;color:#334155;"><div style="font-size:0.74rem;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:#142B47;margin-bottom:0.4rem;">Gobernanza clínica, verificación primaria y límites de uso</div><p style="margin:0 0 0.5rem;"><strong style="color:#0F172A;">Alcance clínico:</strong> Este recurso documenta un instrumento psicométrico estandarizado de cribado y medición. <strong>No constituye un diagnóstico médico ni sustituye una evaluación clínica presencial o atención de urgencias.</strong> El Ítem 9 del PHQ-9 evalúa pensamientos de autolesión o muerte: toda respuesta ≥ 1 activa automáticamente un protocolo de apoyo con líneas oficiales de crisis en 22 jurisdicciones hispanohablantes (0 PII).</p><p style="margin:0 0 0.5rem;"><strong style="color:#0F172A;">Autoría y fuentes primarias:</strong> Elaborado y verificado por <a href="/nosotros/" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (Psicólogo; Mgtr. en Psicología Clínica, UNEMI; ORCID 0009-0001-3526-946X) con paridad matemática 0,0000 frente a publicaciones primarias revisadas por pares y <a href="https://doi.org/10.6084/m9.figshare.35444722" target="_blank" rel="noopener noreferrer" style="color:#142B47;font-weight:600;text-decoration:underline;">Manual BIVEC-MT-02 (DOI)</a>.</p><p style="margin:0;"><strong style="color:#0F172A;">Transparencia y correcciones:</strong> Consulta nuestra <a href="/nosotros/#politica-editorial-clinica" style="color:#142B47;font-weight:600;text-decoration:underline;">Política editorial clínica y protocolo de crisis</a> o envía observaciones técnicas a <a href="mailto:lab@somosbivec.com" style="color:#142B47;font-weight:600;text-decoration:underline;">lab@somosbivec.com</a>.</p></aside>
+<aside class="bvc-ymyl-gov" aria-label="Gobernanza clínica y alcance del tamizaje" style="max-width:960px;margin:1.75rem auto 2.25rem;padding:1.15rem 1.35rem;background:#F8FAFC;border:1px solid #E2E8F0;border-left:3px solid #142B47;border-radius:12px;font-size:0.86rem;line-height:1.62;color:#334155;"><div style="font-size:0.74rem;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:#142B47;margin-bottom:0.4rem;">Gobernanza clínica, verificación primaria y límites de uso</div><p style="margin:0 0 0.5rem;"><strong style="color:#0F172A;">Alcance clínico:</strong> Este recurso documenta un instrumento psicométrico estandarizado de cribado y medición. <strong>No constituye un diagnóstico médico ni sustituye una evaluación clínica presencial o atención de urgencias.</strong> El Ítem 9 del PHQ-9 evalúa pensamientos de autolesión o muerte: toda respuesta ≥ 1 activa automáticamente un protocolo de apoyo con líneas oficiales de crisis en 22 jurisdicciones hispanohablantes (sin datos personales).</p><p style="margin:0 0 0.5rem;"><strong style="color:#0F172A;">Autoría y fuentes primarias:</strong> Elaborado y verificado por <a href="/nosotros/" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (Psicólogo; Mgtr. en Psicología Clínica, UNEMI; ORCID 0009-0001-3526-946X) con paridad matemática 0,0000 frente a publicaciones primarias revisadas por pares y <a href="https://doi.org/10.6084/m9.figshare.35444722" target="_blank" rel="noopener noreferrer" style="color:#142B47;font-weight:600;text-decoration:underline;">Manual BIVEC-MT-02 (DOI)</a>.</p><p style="margin:0;"><strong style="color:#0F172A;">Transparencia y correcciones:</strong> Consulta nuestra <a href="/nosotros/#politica-editorial-clinica" style="color:#142B47;font-weight:600;text-decoration:underline;">Política editorial clínica y protocolo de crisis</a> o envía observaciones técnicas a <a href="mailto:lab@somosbivec.com" style="color:#142B47;font-weight:600;text-decoration:underline;">lab@somosbivec.com</a>.</p></aside>
 </main>
 
-<div id="mobSticky" class="mob-sticky" aria-hidden="true" inert>
+<div id="mobSticky" class="mob-sticky" aria-hidden="true" inert role="region" aria-label="Acceso rápido al test">
   <a class="btn ms-main" href="../test-phq-gad-es/?mode=phq9">Hacer test PHQ-9 →</a>
   <a class="btn btn-soft" href="../test-phq-gad-es/recursos">Manual y Excel</a>
 </div>

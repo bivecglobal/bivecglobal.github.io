@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>BIVEC Open Lab, Open Spanish Psychometrics, Norms &amp; MCP API</title>
-  <meta name="description" content="Open-science lab for Spanish psychometrics: norms (N = 275,908 PHQ/GAD; N = 2,518 Big Five), 0-PII REST/MCP API, Python/R and APA 7 tools." />
+  <meta name="description" content="Open-science lab for Spanish psychometrics: norms (N = 275,908 PHQ/GAD; N = 2,518 Big Five), sin datos personales REST/MCP API, Python/R and APA 7 tools." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://somosbivec.com/en/" />
   <link rel="alternate" hreflang="en" href="https://somosbivec.com/en/" />
@@ -119,8 +119,8 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v298" />
-  <script src="/shared/bivec-chrome.js?v=20261227v299" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v301" />
+  <script src="/shared/bivec-chrome.js?v=20261227v301" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
     :root {
@@ -206,7 +206,7 @@
 
 <main id="main-content">
   <div class="lang-bar">
-    <span class="eyebrow">Open Psychometrics &amp; Clinical Analytics · Zero-PII · 100% Browser-Local</span>
+    <span class="eyebrow">Open Psychometrics &amp; Clinical Analytics · Browser-Local</span>
     <a class="lang-switch" href="/" hreflang="es">Spanish Edition (ES) →</a>
   </div>
 
@@ -217,13 +217,19 @@
     <time datetime="2026-12-27">Updated: Dec 27, 2026</time>
   </div>
 
-  <p class="lead"><strong>BIVEC Open Lab</strong> is an independent open-science infrastructure providing public-domain Spanish psychometric assessments, stratified Hispanic empirical norms, auditable multi-platform scoring engines (Excel, SPSS, R, Python, JavaScript, HL7 FHIR R4 / LOINC), and a free <strong>zero-PII REST API &amp; Remote MCP Server</strong> designed for clinical research, academic theses, and deterministic AI safety workflows.</p>
+  <p class="lead"><strong>BIVEC Open Lab</strong> provides free-to-use Spanish psychometric tools (under each original instrument license), auditable multi-platform scoring engines (Excel, SPSS, R, Python, JS, HL7 FHIR R4 / LOINC), and a free <strong>REST API &amp; Remote MCP Server</strong> with zero personal data required for individual use.</p>
+
+  <div class="btn-row" style="margin:0.85rem 0 1.25rem;">
+    <a class="btn" href="/en/studio/">Open BIVEC Studio →</a>
+    <a class="btn btn-soft" href="https://api.somosbivec.com/" target="_blank" rel="noopener noreferrer">Connect MCP / API ↗</a>
+    <a class="btn btn-soft" href="/en/datasets/">Download Datasets</a>
+  </div>
 
   <div class="kpi-strip">
     <div class="kpi"><strong>N = 275,908</strong><span>PHQ-9/8 &amp; GAD-7 archive (264,011 strict ES · 5 countries · stratified)</span></div>
     <div class="kpi"><strong>N = 2,518</strong><span>Big Five BF-ES (IPIP-NEO-120 · 15 countries · online convenience)</span></div>
     <div class="kpi"><strong>0.0000</strong><span>Verified parity across 6 platforms (28/28 Golden Vectors)</span></div>
-    <div class="kpi"><strong>0 PII</strong><span>Zero personal data required · CC BY / CC0 / MIT</span></div>
+    <div class="kpi"><strong>Local-first</strong><span>No personal data required · CC BY / CC0 / MIT</span></div>
   </div>
 
   <div class="grid-2">
@@ -259,7 +265,7 @@
   </div>
 
   <h2 class="sec-t">Quick MCP &amp; REST Discovery Endpoints</h2>
-  <pre class="code-box"><code id="codeMcpEn"># MCP Server Card (SEP-2127 · Streamable HTTP 2025-11-25)
+  <pre class="code-box" tabindex="0"><code id="codeMcpEn"># MCP Server Card (SEP-2127 · Streamable HTTP 2025-11-25)
 GET https://api.somosbivec.com/.well-known/mcp/server-card.json
 
 # OpenAPI 3.1.0 Specification
@@ -274,7 +280,7 @@ Content-Type: application/json
     <button type="button" class="btn btn-soft" onclick="BivecCopy('https://api.somosbivec.com/mcp', this, '✓ MCP URL copied')">Copy MCP endpoint URL</button>
   </div>
 
-  <h2 class="sec-t">BIVEC Studio (Browser-Local Clinical, Scientific &amp; Qualitative Suite · 5 Languages · 0 PII)</h2>
+  <h2 class="sec-t">BIVEC Studio (Browser-Local Clinical, Scientific &amp; Qualitative Suite · 5 Languages · sin datos personales)</h2>
   <p style="font-size:0.9rem;color:var(--muted);margin:0 0 0.85rem;">Zero-upload scientific workspace with native SPSS <code>.sav</code> import, 14 preloaded open-science datasets, 600 DPI TIFF/SVG export, editable Word tables, and reproducible R &amp; Python scripts:</p>
   <div class="btn-row" style="margin-bottom:1.35rem;">
     <a class="btn" href="/en/studio/">Open BIVEC Studio (EN) →</a>
@@ -286,8 +292,8 @@ Content-Type: application/json
     <a class="btn btn-soft" href="/en/tools/iramuteq-reinert-web/">Text &amp; Interview Clustering</a>
   </div>
 
-  <h2 class="sec-t">Browser-Local Open Thesis &amp; Psychometrics Suite (27 Tools · Spanish UI · 0 PII)</h2>
-  <div class="tbl-wrap">
+  <h2 class="sec-t">Browser-Local Open Thesis &amp; Psychometrics Suite (27 Tools · Spanish UI · sin datos personales)</h2>
+  <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
     <table>
       <thead><tr><th>Tool / Resource</th><th>Core Statistical / Ethical Method</th><th>Direct Link</th></tr></thead>
       <tbody>
@@ -326,7 +332,7 @@ Content-Type: application/json
         <a class="bvc-brand" href="/en/" aria-label="BIVEC Open Lab, English home">
           <span class="bvc-brand-p">BIVEC
           <span class="bvc-brand-a">Open Lab</span></span></a>
-        <p>Independent open-science laboratory for browser-local biostatistics, scientific figures, qualitative Reinert analysis, and open Spanish psychometrics (0-PII).</p>
+        <p>Independent open-science laboratory for browser-local biostatistics, scientific figures, qualitative Reinert analysis, and open Spanish psychometrics (no personal data).</p>
         <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
       </div>
 

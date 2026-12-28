@@ -162,8 +162,8 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v298" />
-  <script src="/shared/bivec-chrome.js?v=20261227v299" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v301" />
+  <script src="/shared/bivec-chrome.js?v=20261227v301" defer></script>
 <script src="/shared/bivec-docx-apa7.js?v=20261227v293" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
@@ -411,7 +411,7 @@
           <div class="kpi"><span>Jueces</span><strong id="kJudges">--</strong></div>
         </div>
 
-        <div class="tbl-wrap">
+        <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
           <table>
             <caption>Resultado pregunta por pregunta con intervalo de confianza al 95 %</caption>
             <thead><tr><th scope="col">Pregunta</th><th scope="col">Promedio</th><th scope="col">V de Aiken</th><th scope="col">IC 95 %</th><th scope="col">Decisión</th></tr></thead>
@@ -460,7 +460,7 @@
     <p><strong>V de Aiken vs. CVR de Lawshe vs. I-CVI:</strong> usa <strong>V de Aiken</strong> cuando tus jueces califiquen en escala ordinal politómica (1–4, 1–5 o 0–3) y necesites IC 95 %; usa <strong>CVR de Lawshe</strong> para rúbricas de 3 categorías (<em>Esencial / Útil / No necesario</em>) o <strong>I-CVI</strong> para dicotomizar puntuaciones 3–4 frente a 1–2 en enfermería y salud.</p>
 
     <h3>Tabla de criterios de decisión para validez de contenido</h3>
-    <div class="guide-tbl-wrap">
+    <div class="guide-tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
       <table class="guide-tbl">
         <caption>Criterios normativos de interpretación de V de Aiken e intervalo inferior (Li)</caption>
         <thead><tr><th scope="col">Indicador</th><th scope="col">Umbral recomendado</th><th scope="col">Referencia</th><th scope="col">Decisión sobre el ítem</th></tr></thead>
@@ -474,7 +474,7 @@
     </div>
 
     <h3>Aplicaciones de la V de Aiken por carrera universitaria</h3>
-    <div class="guide-tbl-wrap">
+    <div class="guide-tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
       <table class="guide-tbl">
         <caption>Ejemplos de validez de contenido por juicio de expertos según área académica</caption>
         <thead><tr><th scope="col">Área / Carrera</th><th scope="col">Instrumento típico validado</th><th scope="col">Panel habitual</th><th scope="col">Escala sugerida</th></tr></thead>
@@ -534,7 +534,7 @@
   </details>
 
   <section class="bvc-calc-bridge" aria-label="Tests validados y suite gratuita de BIVEC Open Lab">
-    <h2>¿Necesitas recolectar tus datos con un test validado y gratis (0 PII)?</h2>
+    <h2>¿Necesitas recolectar tus datos con un test psicológico gratis y sin registro?</h2>
     <p class="bvc-br-sub">Aplica cualquiera de nuestros 7 instrumentos abiertos en español en 1 clic (escalas universales hasta 200 casos, Rosenberg local y suites MX/EC) y descarga tu base lista para tu tesis, TFG, TFM o estudio:</p>
     <div class="bvc-br-grid">
       <a class="bvc-br-card" href="/test-big-five-es/">
@@ -559,7 +559,7 @@
     </div>
   </section>
 
-<div class="bvc-fresh-meta" style="margin-top:1.25rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Autoría técnica: <a href="/nosotros/" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Última revisión: <time datetime="2026-12-25">25 dic 2026</time></span><span>Cálculo 100 % local (0 PII) · Paridad verificada con R y SciPy</span></div>
+<div class="bvc-fresh-meta" style="margin-top:1.25rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Autoría técnica: <a href="/nosotros/" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Última revisión: <time datetime="2026-12-25">25 dic 2026</time></span><span>Cálculo local en tu navegador (sin subir datos) · Paridad verificada con R y SciPy</span></div>
 </main>
 
 <!-- BIVEC:FOOTER:START -->

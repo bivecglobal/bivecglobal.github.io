@@ -120,8 +120,8 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v298" />
-  <script src="/shared/bivec-chrome.js?v=20261227v299" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v301" />
+  <script src="/shared/bivec-chrome.js?v=20261227v301" defer></script>
   <script src="/shared/bivec-docx-apa7.js?v=20261227v293" defer></script>
   <script src="/shared/bivec-paywall.js?v=20261227v300" defer></script>
   <script src="/shared/bivec-prl-factory.js?v=20261227v294" defer></script>
@@ -249,13 +249,8 @@
 <!-- BIVEC:HEADER:END -->
 <main id="main-content">
   <nav class="crumb" aria-label="Ruta de navegación"><a href="/">Inicio</a> › <span>Riesgo Psicosocial Perú (SUNAFIL · Ley 29783)</span></nav>
-  <div class="eyebrow">Perú · Ley N.° 29783 · D.S. 005-2012-TR · R.M. 375-2008-TR · SUNAFIL</div>
-  <h1>Riesgo Psicosocial en Perú (SUNAFIL · Ley 29783): Matriz IPERC Psicosocial y Plan Anual CSST</h1>
-  <p class="lead">Herramienta gratuita y 100 % local (0 PII) para ingenieros SST, médicos ocupacionales y Comités de Seguridad y Salud en el Trabajo (CSST) en Perú. Construye tu <strong>Matriz IPERC de agentes psicosociales</strong> con la fórmula oficial de la <strong>R.M. N.° 050-2013-TR (Método 2)</strong>, articula el monitoreo con <strong>CENSOPAS-COPSOQ (INS)</strong> o <strong>Burnout CBI-19</strong>, y descarga tu paquete editable en Word.</p>
-
-  <div class="callout callout-ok">
-    <strong>Integración con fiscalización SUNAFIL y alcance legal:</strong> Durante inspecciones de SST, SUNAFIL verifica que los agentes psicosociales figuren explícitamente dentro de la <strong>Matriz IPERC</strong> (Art. 57 Ley 29783), que exista un plan de control aprobado por el <strong>CSST (≥ 20 trabajadores)</strong> o Supervisor SST (&lt; 20), y que se respete la privacidad de los evaluados conforme a la <strong>Ley N.° 29733</strong> (D.S. 016-2024-JUS). <strong>Alcance del documento:</strong> los archivos Word y Excel generados aquí son un <strong>borrador técnico editable de apoyo</strong> que no sustituye la evaluación ni firma de un especialista en SST habilitado ni la aprobación formal del Comité SST / Supervisor.
-  </div>
+  <h1>Riesgo Psicosocial en Perú: Matriz IPERC y Plan CSST</h1>
+  <p class="lead" style="margin-bottom:0.85rem;">Calcula en tu navegador la <strong>Matriz IPERC</strong> (R.M. 050-2013-TR) para Seguridad y Salud en el Trabajo (SST), sin subir datos personales, y descarga tu borrador Word editable.</p>
 
   <section class="card" aria-label="Generador de Matriz IPERC Psicosocial Perú">
     <h2>1. Generador interactivo de Matriz IPERC Psicosocial (Método 2 · R.M. 050-2013-TR)</h2>
@@ -283,7 +278,7 @@
     </div>
     <div id="peStatusMsg" role="status" aria-live="polite" style="font-size:.8rem;color:#0F766E;font-weight:600;min-height:1.1rem;margin-bottom:.35rem;"></div>
 
-    <div class="tbl-wrap">
+    <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
       <table>
         <thead><tr><th>Área / Puesto</th><th>Peligro psicosocial</th><th>Prob. × Sev.</th><th>Nivel de riesgo</th><th>Medida de control</th><th>Acción</th></tr></thead>
         <tbody id="ipercBody"></tbody>
@@ -291,15 +286,19 @@
     </div>
   </section>
 
-  <section class="card" aria-label="Intérprete CENSOPAS-COPSOQ INS y Carpeta Oficial SUNAFIL">
-    <h2>1B. Intérprete CENSOPAS-COPSOQ (INS Perú) + Carpeta Oficial SUNAFIL (.zip)</h2>
-    <p class="prose" style="margin-bottom:.85rem;">Ingresa los porcentajes o niveles globales obtenidos tras aplicar el cuestionario oficial <strong>CENSOPAS-COPSOQ</strong> del INS en tu empresa (0 datos personales). Obtén al instante tu semáforo de priorización y arma tu <strong>Carpeta Oficial de Inspección SUNAFIL</strong>.</p>
+  <div class="callout callout-ok">
+    <strong>Integración con fiscalización SUNAFIL y alcance legal:</strong> Durante inspecciones de SST, SUNAFIL verifica que los agentes psicosociales figuren explícitamente dentro de la <strong>Matriz IPERC</strong> (Art. 57 Ley 29783), que exista un plan de control aprobado por el <strong>CSST (≥ 20 trabajadores)</strong> o Supervisor SST (&lt; 20), y que se respete la privacidad de los evaluados conforme a la <strong>Ley N.° 29733</strong> (D.S. 016-2024-JUS). <strong>Alcance del documento:</strong> los archivos Word y Excel generados aquí son un <strong>borrador técnico editable de apoyo</strong> que no sustituye la evaluación ni firma de un especialista en SST habilitado ni la aprobación formal del Comité SST / Supervisor.
+  </div>
+
+  <section class="card" aria-label="Intérprete CENSOPAS-COPSOQ INS y Paquete Técnico SUNAFIL">
+    <h2>1B. Intérprete CENSOPAS-COPSOQ (INS Perú) + Paquete Técnico SUNAFIL (.zip)</h2>
+    <p class="prose" style="margin-bottom:.85rem;">Ingresa los porcentajes o niveles globales obtenidos tras aplicar el cuestionario oficial <strong>CENSOPAS-COPSOQ</strong> del INS en tu empresa (0 datos personales). Obtén al instante tu semáforo de priorización y arma tu <strong>Paquete Técnico editable para revisión SUNAFIL</strong>.</p>
     <div class="grid-3" style="margin-bottom:.85rem;">
       <div class="field"><label for="peComite">Órgano SST (Ley 29783)</label><select id="peComite"><option value="Comité de Seguridad y Salud en el Trabajo (CSST · ≥ 20 trabajadores)" selected>Comité SST (CSST · ≥ 20 trab.)</option><option value="Supervisor de Seguridad y Salud en el Trabajo (< 20 trabajadores)">Supervisor SST (&lt; 20 trab.)</option></select></div>
       <div class="field"><label for="peN">N.º de trabajadores evaluados</label><input id="peN" type="number" min="1" value="65" oninput="renderCensopas()" /></div>
       <div class="field"><label for="peResp">Responsable SST / Médico Ocupacional</label><input id="peResp" type="text" placeholder="Ej. Ing. Carlos Mendoza · Reg. SST" /></div>
     </div>
-    <div class="tbl-wrap">
+    <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
       <table>
         <thead><tr><th>Dimensión CENSOPAS-COPSOQ (INS)</th><th>% Nivel Desfavorable</th><th>Estado semáforo</th><th>Prioridad SUNAFIL</th></tr></thead>
         <tbody id="censopasBody"></tbody>
@@ -309,19 +308,19 @@
 
     <div style="background:linear-gradient(135deg,#0F243E 0%,#142B47 100%);color:#fff;border-radius:14px;padding:1.2rem 1.3rem;">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.55rem;">
-        <strong style="font-size:1.02rem;letter-spacing:-0.015em;">Carpeta Oficial Inspección SUNAFIL (.zip editable · 100 % local)</strong>
+        <strong style="font-size:1.02rem;letter-spacing:-0.015em;">Paquete Técnico Inspección SUNAFIL (.zip editable · local en tu navegador)</strong>
         <span style="background:rgba(94,234,212,.18);color:#99F6E4;font-size:.75rem;font-weight:700;padding:.22rem .65rem;border-radius:999px;">Pase de Estudio $29 USD · o incluido en Pro</span>
       </div>
       <p style="margin:0 0 .85rem;font-size:.86rem;color:#E2E8F0;line-height:1.55;">Descarga en 1 clic tu expediente borrador editable para revisión técnica y fiscalización SUNAFIL: <strong>1) Documento Maestro Word (.docx)</strong> integrando tu Matriz IPERC + CENSOPAS-COPSOQ + medidas por dimensión, <strong>2) Acta Editable del CSST / Supervisor SST (.docx)</strong>, <strong>3) Libro Excel nativo (.xlsx) de 3 hojas</strong> (Matriz IPERC, Cronograma Gantt 12 meses e Indicadores) y <strong>4) Constancia README con huella SHA-256</strong>.</p>
       <div class="btn-row" style="margin:0;">
-        <button type="button" class="btn btn-ok" onclick="dlPeruOfficialZip()">Descargar Carpeta Oficial SUNAFIL (.zip) ↓</button>
+        <button type="button" class="btn btn-ok" onclick="dlPeruOfficialZip()">Descargar Paquete Técnico SUNAFIL (.zip) ↓</button>
         <button type="button" class="btn" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);" onclick="dlPeruProforma()">Descargar Proforma PDF para Compras</button>
       </div>
     </div>
   </section>
 
   <h2>2. Referencia metodológica: CENSOPAS-COPSOQ (INS) + Pulso de Burnout CBI-19</h2>
-  <p class="prose">Para el diagnóstico cuantitativo en Perú, el <strong>CENSOPAS-INS</strong> dispone del cuestionario <strong>CENSOPAS-COPSOQ</strong> validado en población trabajadora peruana. Como complemento de seguimiento trimestral para evaluar desgaste emocional y prevenir bajas laborales (no sustituye a CENSOPAS-COPSOQ), las empresas peruanas pueden desplegar gratis y sin recolección de identidad (0 PII) nuestro <a href="/burnout-laboral/" style="color:var(--brand);font-weight:700;text-decoration:underline;">Test de Burnout Laboral (CBI-19)</a> (hasta 200 trabajadores gratis desde <a href="/app/?view=grupos&amp;inst=cbi19" rel="nofollow" style="color:var(--brand);font-weight:700;text-decoration:underline;">Mi cuenta — pulso complementario CBI-19</a>).</p>
+  <p class="prose">Para el diagnóstico cuantitativo en Perú, el <strong>CENSOPAS-INS</strong> dispone del cuestionario <strong>CENSOPAS-COPSOQ</strong> validado en población trabajadora peruana. Como complemento de seguimiento trimestral para evaluar desgaste emocional y prevenir bajas laborales (no sustituye a CENSOPAS-COPSOQ), las empresas peruanas pueden desplegar gratis y sin recolección de identidad (sin datos personales) nuestro <a href="/burnout-laboral/" style="color:var(--brand);font-weight:700;text-decoration:underline;">Test de Burnout Laboral (CBI-19)</a> (hasta 200 trabajadores gratis desde <a href="/app/?view=grupos&amp;inst=cbi19" rel="nofollow" style="color:var(--brand);font-weight:700;text-decoration:underline;">Mi cuenta — pulso complementario CBI-19</a>).</p>
 
   <h2>3. Preguntas frecuentes sobre Riesgo Psicosocial y SUNAFIL Perú</h2>
   <div class="faq">

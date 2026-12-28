@@ -158,8 +158,8 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v298" />
-  <script src="/shared/bivec-chrome.js?v=20261227v299" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v301" />
+  <script src="/shared/bivec-chrome.js?v=20261227v301" defer></script>
 <script src="/shared/bivec-docx-apa7.js?v=20261227v293" defer></script>
   <!-- BIVEC:CHROME:END -->
   <style>
@@ -369,8 +369,8 @@
           <div class="kpi"><span>V de Cramér <button type="button" class="bvc-q-btn" aria-label="¿Qué es V de Cramér?" data-bvc-tip="Tamaño del efecto obligatorio en APA 7 para tablas cruzadas (va de 0 a 1): mide qué tan fuerte es la asociación real entre ambas categorías.">?</button></span><strong id="k3">--</strong></div>
         </div>
         <div id="verdict" class="verdict" role="status"></div>
-        <div class="tbl-wrap"><table><thead><tr><th>Estadístico</th><th>Valor</th><th>gl</th><th>Sig. (p) / Criterio</th></tr></thead><tbody id="resBody"></tbody></table></div>
-        <div id="residWrap" style="display:none;margin-bottom:.9rem;"><h3 style="font-size:.88rem;margin:0 0 .4rem;color:var(--brand);">Residuos tipificados corregidos de Haberman (|z| &gt; 1,96 destaca celdas significativas)</h3><div class="tbl-wrap"><table id="residTbl"></table></div></div>
+        <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable"><table><thead><tr><th>Estadístico</th><th>Valor</th><th>gl</th><th>Sig. (p) / Criterio</th></tr></thead><tbody id="resBody"></tbody></table></div>
+        <div id="residWrap" style="display:none;margin-bottom:.9rem;"><h3 style="font-size:.88rem;margin:0 0 .4rem;color:var(--brand);">Residuos tipificados corregidos de Haberman (|z| &gt; 1,96 destaca celdas significativas)</h3><div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable"><table id="residTbl"></table></div></div>
         <div id="apaOut" class="apa-box"></div>
         <div class="btn-row">
           <button type="button" class="btn" onclick="dlDocx()">Descargar en Word (.docx) ↓</button>
@@ -404,7 +404,7 @@
       <details><summary>¿Puedo pegar las 2 columnas de texto tal como salen de Excel?</summary><div class="faq-a">Sí. Si pegas dos columnas con palabras (por ejemplo: Turno y Nivel_Burnout), la calculadora cuenta automáticamente cada combinación y arma la tabla de contingencia por ti.</div></details>
       <details><summary>¿Qué hago si más del 20 % de celdas tienen frecuencia esperada menor a 5?</summary><div class="faq-a">En tablas 2×2 reporta el valor p de la Prueba Exacta de Fisher que aparece automáticamente en la tabla de resultados. En tablas más grandes, agrupa categorías poco frecuentes.</div></details>
       <details><summary>¿Cuál es la diferencia entre Phi (φ) y V de Cramér?</summary><div class="faq-a">En tablas 2×2 ambos valores son idénticos. Para tablas mayores (como 3×2 o 3×3), V de Cramér ajusta por las dimensiones de la tabla para mantenerse entre 0 y 1.</div></details>
-      <details><summary>¿Se suben mis datos a internet?</summary><div class="faq-a">No. Todo se calcula localmente en tu navegador (arquitectura 0 PII).</div></details>
+      <details><summary>¿Se suben mis datos a internet?</summary><div class="faq-a">No. Todo se calcula localmente en tu navegador (procesamiento sin datos personales directos).</div></details>
     </div>
 
     <h3>Herramientas y tests relacionados</h3>
@@ -414,7 +414,7 @@
       <a class="cross-card" href="/herramientas/u-de-mann-whitney-apa7/"><strong>U de Mann-Whitney APA 7</strong><span>Si comparas un puntaje numérico entre 2 grupos categóricos.</span></a>
     </div>
     <div class="byline">
-      <span>Autoría metodológica: <a href="/nosotros/">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer">ORCID 0009-0001-3526-946X</a> · BIVEC Open Lab · 100 % local, sin subir datos)</span>
+      <span>Autoría metodológica: <a href="/nosotros/">Jaime Alexander Imbaquingo Castro</a> (<a href="https://orcid.org/0009-0001-3526-946X" target="_blank" rel="noopener noreferrer">ORCID 0009-0001-3526-946X</a> · BIVEC Open Lab · local en tu navegador, sin subir datos)</span>
     </div>
   </div>
   </details>
@@ -423,11 +423,11 @@
   <section class="info-sec" aria-label="Ejemplo de tabla Chi-cuadrado y residuos corregidos">
     <h2>Ejemplo de tabla APA 7: Independencia, Residuos de Haberman y Bondad de Ajuste</h2>
     <p>Además del estadístico χ², grados de libertad, valor p, V de Cramér y Prueba Exacta de Fisher (2×2), esta calculadora reporta los <strong>residuos tipificados corregidos de Haberman (z_aj)</strong> para saber exactamente qué celdas explican una asociación significativa (|z_aj| &gt; 1,96), y permite alternar a <strong>Chi-cuadrado de Bondad de Ajuste</strong> (frecuencias observadas frente a esperadas equiprobables o personalizadas).</p>
-    <div class="tbl-wrap"><table><thead><tr><th>Nivel de Burnout</th><th>Rotación Sí (z_aj)</th><th>Rotación No (z_aj)</th><th>Total</th><th>χ² (gl)</th><th>p</th><th>V de Cramér</th></tr></thead><tbody><tr><td><strong>Bajo</strong></td><td>4 (-4,68*)</td><td>36 (+4,68*)</td><td>40</td><td rowspan="3">29,12 (2)</td><td rowspan="3">&lt; 0,001</td><td rowspan="3">0,493</td></tr><tr><td><strong>Medio</strong></td><td>14 (-0,54)</td><td>28 (+0,54)</td><td>42</td></tr><tr><td><strong>Alto</strong></td><td>26 (+5,23*)</td><td>12 (-5,23*)</td><td>38</td></tr></tbody></table></div>
+    <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable"><table><thead><tr><th>Nivel de Burnout</th><th>Rotación Sí (z_aj)</th><th>Rotación No (z_aj)</th><th>Total</th><th>χ² (gl)</th><th>p</th><th>V de Cramér</th></tr></thead><tbody><tr><td><strong>Bajo</strong></td><td>4 (-4,68*)</td><td>36 (+4,68*)</td><td>40</td><td rowspan="3">29,12 (2)</td><td rowspan="3">&lt; 0,001</td><td rowspan="3">0,493</td></tr><tr><td><strong>Medio</strong></td><td>14 (-0,54)</td><td>28 (+0,54)</td><td>42</td></tr><tr><td><strong>Alto</strong></td><td>26 (+5,23*)</td><td>12 (-5,23*)</td><td>38</td></tr></tbody></table></div>
     <p style="font-size:.82rem;color:var(--muted);"><em>Nota.</em> * |z_aj| &gt; 1,96 indica una diferencia estadísticamente significativa respecto a la frecuencia esperada bajo independencia (α = 0,05).</p>
   </section>
   <section class="bvc-calc-bridge" aria-label="Tests validados y suite gratuita de BIVEC Open Lab">
-    <h2>¿Necesitas recolectar tus datos con un test validado y gratis (0 PII)?</h2>
+    <h2>¿Necesitas recolectar tus datos con un test psicológico gratis y sin registro?</h2>
     <p class="bvc-br-sub">Aplica cualquiera de nuestros 7 instrumentos abiertos en español en 1 clic (escalas universales hasta 200 casos, Rosenberg local y suites MX/EC) y descarga tu base lista para tu tesis, TFG, TFM o estudio:</p>
     <div class="bvc-br-grid">
       <a class="bvc-br-card" href="/test-big-five-es/">
@@ -452,7 +452,7 @@
     </div>
   </section>
 
-<div class="bvc-fresh-meta" style="margin-top:1.25rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Autoría técnica: <a href="/nosotros/" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Última revisión: <time datetime="2026-12-25">25 dic 2026</time></span><span>Cálculo 100 % local (0 PII) · Paridad verificada con R y SciPy</span></div>
+<div class="bvc-fresh-meta" style="margin-top:1.25rem;padding-top:0.85rem;border-top:1px solid #E2E8F0;font-size:0.78rem;color:#475569;display:flex;flex-wrap:wrap;gap:0.4rem 1rem;align-items:center;"><span>Autoría técnica: <a href="/nosotros/" style="color:#142B47;font-weight:600;text-decoration:underline;">Jaime Alexander Imbaquingo Castro</a> (ORCID 0009-0001-3526-946X)</span><span>Última revisión: <time datetime="2026-12-25">25 dic 2026</time></span><span>Cálculo local en tu navegador (sin subir datos) · Paridad verificada con R y SciPy</span></div>
 </main>
 <!-- BIVEC:FOOTER:START -->
 <footer class="bvc-ftr">

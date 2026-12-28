@@ -167,8 +167,8 @@
   .bvc-g-btn { width: 100%; }
 }
 </style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v298" />
-  <script src="/shared/bivec-chrome.js?v=20261227v299" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v301" />
+  <script src="/shared/bivec-chrome.js?v=20261227v301" defer></script>
   <!-- BIVEC:CHROME:END -->
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
@@ -178,7 +178,7 @@
 
 <header id="siteHeader" class="bvc-hdr">
   <div class="bvc-hdr-in">
-    <a class="bvc-brand" href="/pt/studio/" aria-label="BIVEC Studio em Português">
+    <a class="bvc-brand" href="/pt/studio/" aria-label="BIVEC Open Lab — BIVEC Studio em Português">
       <span class="bvc-brand-p">BIVEC <span class="bvc-brand-a">Open Lab</span></span>
     </a>
     <nav class="bvc-nav" aria-label="Navigation">
@@ -223,7 +223,7 @@
 
   <div class="bvc-g-cta-card">
     <div>
-      <h3>Precisa entregar sua dissertação ou TCC hoje sem brigar com o R?</h3>
+      <h2>Precisa entregar sua dissertação ou TCC hoje sem brigar com o R?</h2>
       <p>Rode a Classificação Hierárquica Descendente (CHD de Reinert), Análise de Similitude, AFC 2D e falas típicas (ST/UCE) direto no navegador — 0 bytes enviados (LGPD/CEP).</p>
     </div>
     <a class="bvc-g-btn" href="/pt/ferramentas/iramuteq-online-reinert/">Abrir IRaMuTeQ Web grátis →</a>
@@ -241,7 +241,7 @@
 <ol>
   <li><strong>Verifique a versão do R e o caminho (path):</strong> O IRaMuTeQ 0.7 alpha 2 foi estabilizado originalmente para R 3.x / 4.0–4.2. Em <em>Edição → Preferências</em>, confirme que o executável aponta para <code>R.exe</code> (Windows) ou <code>/usr/local/bin/R</code> (Mac) e que a pasta do seu corpus <strong>não tem espaços nem acentos</strong> (ex.: mova para <code>C:\corpus\entrevistas.txt</code>).</li>
   <li><strong>Instale os pacotes manualmente dentro do console do R (como Administrador):</strong> Quando a janela «Instalar pacotes» do IRaMuTeQ trava em loop, abra o R diretamente e rode:
-<pre><code>install.packages(c("ca", "rgl", "igraph", "ape", "irlba", "proxy", "wordcloud", "RColorBrewer"))</code></pre>
+<pre tabindex="0"><code>install.packages(c("ca", "rgl", "igraph", "ape", "irlba", "proxy", "wordcloud", "RColorBrewer"))</code></pre>
   No Windows com R 4.3+, você precisará do <strong>Rtools</strong> correspondente se algum pacote exigir compilação. No <strong>macOS Apple Silicon (M1/M2/M3/M4)</strong>, instale antes o <strong>XQuartz</strong> (<code>xquartz.org</code>) e reinicie o Mac para que o pacote <code>rgl</code> carregue.</li>
   <li><strong>Salve o corpus estritamente em UTF-8 (sem BOM):</strong> No Bloco de Notas do Windows ou Notepad++, escolha <em>Salvar como → Codificação: UTF-8</em> (nunca «UTF-8 com BOM» nem ANSI). No Word, cole primeiro em um editor de texto puro para remover caracteres invisíveis.</li>
   <li><strong>Limpe caracteres que quebram a leitura do IRaMuTeQ:</strong> Antes de importar, faça uma busca rápida no seu texto por asteriscos <code>*</code> fora das linhas de comando, cifrões <code>$</code>, porcentagens <code>%</code>, travessões longos <code>—</code> e aspas tipográficas. Substitua <code>%</code> por <code>por cento</code> e remova qualquer <code>*</code> no meio das falas.</li>
@@ -249,7 +249,7 @@
 
 <h2>3. Modelo exato de corpus com linhas estreladas (<code>****</code>)</h2>
 <p>Cada entrevista ou resposta aberta precisa começar com <strong>exatamente 4 asteriscos</strong> seguidos de espaço e variáveis ilustrativas no formato <code>*variavel_valor</code> (sem espaços nem acentos no nome da variável):</p>
-<pre><code>**** *suj_01 *setor_uti *turno_noite
+<pre tabindex="0"><code>**** *suj_01 *setor_uti *turno_noite
 A sobrecarga nos plantoes noturnos aumenta o cansaco emocional da equipe de enfermagem. A falta de insumos atrasa o protocolo clinico e gera estresse constante.
 
 **** *suj_02 *setor_pediatria *turno_dia
@@ -257,7 +257,7 @@ O apoio da coordenacao e o trabalho em equipe ajudam a equilibrar a rotina diari
 <p><strong>Dica para quem coletou no Google Forms ou Excel:</strong> você não precisa converter centenas de linhas manualmente para <code>****</code> no Bloco de Notas. No BIVEC IRaMuTeQ Web, basta subir o próprio <code>.xlsx</code> ou <code>.csv</code> e escolher qual coluna contém a pergunta aberta — o motor transforma as colunas demográficas em variáveis <code>*</code> automaticamente.</p>
 
 <h2>4. IRaMuTeQ Desktop vs. BIVEC IRaMuTeQ Web (comparativo honesto)</h2>
-<div class="bvc-g-tbl-wrap">
+<div class="bvc-g-tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
   <table class="bvc-g-tbl">
     <thead>
       <tr><th>Critério</th><th>IRaMuTeQ Desktop (R local)</th><th>BIVEC IRaMuTeQ Web (no navegador)</th></tr>
@@ -278,7 +278,7 @@ O apoio da coordenacao e o trabalho em equipe ajudam a equilibrar a rotina diari
 
   <div class="bvc-g-cta-card">
     <div>
-      <h3>Precisa entregar sua dissertação ou TCC hoje sem brigar com o R?</h3>
+      <h2>Precisa entregar sua dissertação ou TCC hoje sem brigar com o R?</h2>
       <p>Rode a Classificação Hierárquica Descendente (CHD de Reinert), Análise de Similitude, AFC 2D e falas típicas (ST/UCE) direto no navegador — 0 bytes enviados (LGPD/CEP).</p>
     </div>
     <a class="bvc-g-btn" href="/pt/ferramentas/iramuteq-online-reinert/">Abrir IRaMuTeQ Web grátis →</a>

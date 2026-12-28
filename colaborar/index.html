@@ -83,8 +83,8 @@
   <link rel="stylesheet" href="/colaborar/colaborar-app.css?v=20261227v299">
   <!-- BIVEC:CHROME:START -->
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v298" />
-  <script src="/shared/bivec-chrome.js?v=20261227v299" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v301" />
+  <script src="/shared/bivec-chrome.js?v=20261227v301" defer></script>
   <!-- BIVEC:CHROME:END -->
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 </head>
@@ -161,7 +161,7 @@
 <main id="main-content">
   <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Auditor de tests psicométricos BIVEC · 100 % en tu dispositivo</span>
   <h1>Audita tu base psicométrica y registra tu tesis o TFG</h1>
-  <p class="lead">Sube tu Excel o CSV de <strong>Big Five (BF-ES)</strong>, <strong>PHQ-9 / GAD-7</strong>, <strong>Orientación Vocacional (Holland)</strong> o <strong>Burnout Laboral (CBI-19)</strong> para depurar respuestas al azar o repetitivas, calcular α/ω y exportar tu base limpia para SPSS/Jamovi (0 PII), o registra tu tesis, TFG, TFM o trabajo de grado en Impacto Abierto.</p>
+  <p class="lead">Sube tu Excel o CSV de <strong>Big Five (BF-ES)</strong>, <strong>PHQ-9 / GAD-7</strong>, <strong>Orientación Vocacional (Holland)</strong> o <strong>Burnout Laboral (CBI-19)</strong> para depurar respuestas al azar o repetitivas, calcular α/ω y exportar tu base limpia para SPSS/Jamovi (sin datos personales), o registra tu tesis, TFG, TFM o trabajo de grado en Impacto Abierto.</p>
   <p style="margin:0 0 1.45rem;font-size:0.85rem;color:var(--muted);">¿Usas <strong>otro cuestionario</strong> en tu tesis? Usa la <a href="../herramientas/alfa-cronbach-omega/" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;">Calculadora universal de Alfa de Cronbach y Omega →</a> · ¿Recolectaste dentro de BIVEC? Actívalo en 1 clic desde <a href="../app/" style="color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:2px;" rel="nofollow">Mi cuenta</a>.</p>
 
   <div class="tabs" role="tablist" aria-label="Formas de colaborar">
@@ -203,7 +203,7 @@
 
         <label id="dropZone" class="dropzone" for="dFile">
           <strong id="dzTitle" class="dz-title">Toca o arrastra tu archivo .xlsx o .csv para auditar gratis</strong>
-          <span id="dzSub" class="dz-sub">Acepta Excel de BIVEC, SPSS o Google Forms con columnas i1–i120 (máx. 5 MB · 100 % local)</span>
+          <span id="dzSub" class="dz-sub">Acepta Excel de BIVEC, SPSS o Google Forms con columnas i1–i120 (máx. 5 MB · local en tu navegador)</span>
           <input id="dFile" type="file" accept=".csv,.xlsx,.xls,text/csv" style="display:none;" />
         </label>
         <div class="dz-demo-bar" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.65rem 0.75rem;margin:0 0 1rem;">
@@ -233,7 +233,7 @@
             <span class="audit-badge">100 % Local · Gratis</span>
           </div>
           <div id="auditKpis" class="audit-kpis"></div>
-          <div class="audit-tbl-wrap">
+          <div class="audit-tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
             <table class="audit-tbl">
 <caption style="caption-side:top;text-align:left;font-size:0.77rem;font-weight:600;color:#64748B;padding:0 0 0.45rem;">Auditor psicométrico instantáneo (Excel / CSV)</caption>
               <thead><tr><th scope="col">Escala / Dominio</th><th scope="col">Ítems</th><th scope="col">Media</th><th scope="col">DE</th><th scope="col">α Cronbach</th><th scope="col">ω McDonald</th></tr></thead>

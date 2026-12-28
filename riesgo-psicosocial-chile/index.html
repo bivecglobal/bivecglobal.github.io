@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Riesgo Psicosocial Chile (CEAL-SM SUSESO): Acta CdA y Gantt</title>
-  <meta name="description" content="Intérprete gratuito 100 % local de las 12 dimensiones CEAL-SM SUSESO (Chile): calcula estado global, plazos legales y descarga Acta CdA y Carta Gantt 12m." />
+  <meta name="description" content="Intérprete gratuito local en tu navegador de las 12 dimensiones CEAL-SM SUSESO (Chile): calcula estado global, plazos legales y descarga Acta CdA y Carta Gantt 12m." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
   <link rel="canonical" href="https://somosbivec.com/riesgo-psicosocial-chile/" />
   <link rel="alternate" hreflang="es-CL" href="https://somosbivec.com/riesgo-psicosocial-chile/" />
@@ -106,8 +106,8 @@
   <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v298" />
-  <script src="/shared/bivec-chrome.js?v=20261227v299" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v301" />
+  <script src="/shared/bivec-chrome.js?v=20261227v301" defer></script>
   <script src="/shared/bivec-docx-apa7.js?v=20261227v293" defer></script>
   <script src="/shared/bivec-paywall.js?v=20261227v300" defer></script>
   <script src="/shared/bivec-prl-factory.js?v=20261227v294" defer></script>
@@ -234,13 +234,8 @@
 
 <main id="main-content">
   <nav class="crumb" aria-label="Ruta de navegación"><a href="/">Inicio</a> › <a href="/herramientas/#sst">Suites SST</a> › <span>Riesgo Psicosocial Chile (CEAL-SM SUSESO)</span></nav>
-  <div class="eyebrow">Chile · Protocolo SUSESO CEAL-SM · Ley 16.744 · Ley 21.643 (Ley Karin)</div>
-  <h1>Riesgo Psicosocial en Chile (CEAL-SM SUSESO): Intérprete de 12 Dimensiones, Acta CdA y Carta Gantt</h1>
-  <p class="lead">Herramienta 100 % local (0 PII) para prevencionistas de riesgos, RR.HH. y <strong>Comités de Aplicación (CdA)</strong> en Chile. Ingresa el semáforo de tu informe oficial CEAL-SM emitido por la SUSESO/Mutualidad para calcular el estado global de riesgo, revisar plazos legales y generar tu <strong>Matriz de Medidas, Carta Gantt 12 meses y Acta CdA</strong>.</p>
-
-  <div class="callout callout-warn">
-    <strong>Alcance normativo oficial en Chile:</strong> La aplicación del cuestionario CEAL-SM se realiza obligatoriamente en la plataforma digital de la <strong>SUSESO</strong> a través de tu Organismo Administrador de la Ley 16.744 (<strong>ACHS, Mutual de Seguridad, IST o ISL</strong>). BIVEC Open Lab <strong>no reemplaza la plataforma SUSESO</strong>; está diseñada para resolver en minutos la fase obligatoria posterior de análisis, diseño de medidas organizacionales, Carta Gantt y actas del Comité de Aplicación (CdA).
-  </div>
+  <h1>Riesgo Psicosocial Chile (CEAL-SM SUSESO): Acta CdA y Carta Gantt</h1>
+  <p class="lead" style="margin-bottom:0.85rem;">Ingresa los resultados de tu informe CEAL-SM emitido por SUSESO o tu Mutualidad (en tu navegador, sin subir datos) y genera medidas, Carta Gantt 12 meses y Acta CdA.</p>
 
   <section class="card" aria-label="Intérprete interactivo CEAL-SM 12 dimensiones">
     <h2>1. Datos del centro de trabajo e intérprete de las 12 dimensiones CEAL-SM</h2>
@@ -265,7 +260,7 @@
     <div id="clAlertBox" class="callout callout-ok" style="margin:.4rem 0 1rem;"></div>
     <div id="clKarinBox" class="callout callout-err" style="display:none;margin:.4rem 0 1rem;"></div>
 
-    <div class="tbl-wrap">
+    <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
       <table>
         <thead><tr><th>#</th><th>Dimensión oficial CEAL-SM (SUSESO)</th><th>Nivel informe SUSESO</th><th>% Riesgo Alto (opcional)</th><th>Medida organizacional sugerida</th></tr></thead>
         <tbody id="clBody"></tbody>
@@ -278,22 +273,26 @@
 
     <div style="background:linear-gradient(135deg,#0F243E 0%,#142B47 100%);color:#fff;border-radius:14px;padding:1.2rem 1.3rem;margin-top:.75rem;">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.55rem;">
-        <strong style="font-size:1.02rem;letter-spacing:-0.015em;">Carpeta Oficial Comité de Aplicación CEAL-SM (.zip editable · 100 % local)</strong>
+        <strong style="font-size:1.02rem;letter-spacing:-0.015em;">Paquete Técnico Comité de Aplicación CEAL-SM (.zip editable · local en tu navegador)</strong>
         <span style="background:rgba(94,234,212,.18);color:#99F6E4;font-size:.75rem;font-weight:700;padding:.22rem .65rem;border-radius:999px;">Pase de Estudio $29 USD · o incluido en Pro</span>
       </div>
-      <p style="margin:0 0 .85rem;font-size:.86rem;color:#E2E8F0;line-height:1.55;">Ahorra horas de redacción al CdA y entrega a tu OAL/DT una carpeta impecable: <strong>1) Informe Maestro 12 Dimensiones Word (.docx)</strong> con matriz de medidas en el origen y articulación Ley Karin, <strong>2) Acta Oficial del Comité de Aplicación (CdA) firmable (.docx)</strong>, <strong>3) Libro Excel nativo (.xlsx) con 3 hojas</strong> (12 dimensiones, Carta Gantt 12 meses e Indicadores) y <strong>4) Constancia README con huella SHA-256</strong>.</p>
+      <p style="margin:0 0 .85rem;font-size:.86rem;color:#E2E8F0;line-height:1.55;">Ahorra horas de redacción al CdA y entrega a tu OAL/DT una carpeta impecable: <strong>1) Informe Maestro 12 Dimensiones Word (.docx)</strong> con matriz de medidas en el origen y articulación Ley Karin, <strong>2) Borrador de Acta del Comité de Aplicación (CdA) firmable (.docx)</strong>, <strong>3) Libro Excel nativo (.xlsx) con 3 hojas</strong> (12 dimensiones, Carta Gantt 12 meses e Indicadores) y <strong>4) Constancia README con huella SHA-256</strong>.</p>
       <div class="btn-row" style="margin:0;">
-        <button type="button" class="btn btn-ok" onclick="dlClOfficialZip()">Descargar Carpeta Oficial CEAL-SM (.zip) ↓</button>
+        <button type="button" class="btn btn-ok" onclick="dlClOfficialZip()">Descargar Paquete Técnico CEAL-SM (.zip) ↓</button>
         <button type="button" class="btn" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.28);" onclick="dlClProforma()">Descargar Proforma PDF para RR.HH. / Compras</button>
       </div>
     </div>
   </section>
 
+  <div class="callout callout-warn">
+    <strong>Alcance normativo oficial en Chile:</strong> La aplicación del cuestionario CEAL-SM se realiza obligatoriamente en la plataforma digital de la <strong>SUSESO</strong> a través de tu Organismo Administrador de la Ley 16.744 (<strong>ACHS, Mutual de Seguridad, IST o ISL</strong>). BIVEC Open Lab <strong>no reemplaza la plataforma SUSESO</strong>; está diseñada para resolver en minutos la fase obligatoria posterior de análisis, diseño de medidas organizacionales, Carta Gantt y actas del Comité de Aplicación (CdA).
+  </div>
+
   <h2>Seguimiento intermedio del desgaste laboral: Pulso Burnout CBI-19</h2>
   <div class="callout callout-ok" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.9rem;">
     <div style="flex:1 1 320px;">
       <strong>¿Quieres verificar si tus medidas del CdA están reduciendo el desgaste antes de la reevaluación SUSESO?</strong><br />
-      Aplica pulsos breves sin datos personales directos con el <strong>Copenhagen Burnout Inventory (CBI-19)</strong> (gratis hasta 200 trabajadores · 0 PII · sin RUT).
+      Aplica pulsos breves sin datos personales directos con el <strong>Copenhagen Burnout Inventory (CBI-19)</strong> (gratis hasta 200 trabajadores · sin nombres · sin RUT).
     </div>
     <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
       <a class="btn btn-ok" href="/burnout-laboral/">Ver Burnout CBI-19 →</a>
@@ -306,7 +305,7 @@
     <details open><summary>¿Esta herramienta reemplaza la aplicación oficial de CEAL-SM en la plataforma SUSESO?</summary><p>No. En Chile la aplicación oficial del cuestionario CEAL-SM debe realizarse obligatoriamente en la plataforma digital de la SUSESO a través de tu Organismo Administrador (ACHS, Mutual de Seguridad, IST o ISL). BIVEC automatiza la etapa posterior del Comité de Aplicación (CdA): análisis de las 12 dimensiones, matriz de medidas, Carta Gantt 12 meses y Acta CdA firmable.</p></details>
     <details><summary>¿Cómo se clasifica el Estado de Riesgo Global en CEAL-SM SUSESO?</summary><p>Según el Protocolo de Vigilancia SUSESO, se suman los niveles de riesgo de las 12 dimensiones (Alto = +2 puntos, Medio = +1 punto, Bajo = 0 puntos; o según presencia de dimensiones críticas), clasificándose el centro de trabajo en Estado Bajo (reevaluación cada 2 años), Estado Medio (medidas del CdA y seguimiento) o Estado Alto (intervención obligatoria inmediata, vigilancia del OAL y fiscalización DT/SEREMI).</p></details>
     <details><summary>¿Qué relación tiene CEAL-SM con la Ley Karin (Ley N.° 21.643)?</summary><p>La dimensión 12 (Violencia y acoso en el trabajo) y la dimensión 11 (Vulnerabilidad) del CEAL-SM son insumos clave para los protocolos obligatorios de prevención del acoso laboral, sexual y violencia en el trabajo exigidos por la Ley N.° 21.643 (Ley Karin).</p></details>
-    <details><summary>¿Qué incluye la Carpeta Oficial Comité de Aplicación (CdA) descargable?</summary><p>Genera 100 % en tu navegador (0 PII) un archivo .zip con: 1) Documento Maestro CEAL-SM editable en Word (.docx) con el diagnóstico de las 12 dimensiones y medidas organizacionales, 2) Acta Oficial del Comité de Aplicación (CdA) firmable en Word (.docx), 3) Libro Excel nativo (.xlsx) con 3 hojas (12 dimensiones, Carta Gantt 12 meses e Indicadores) y 4) Constancia README con huella SHA-256.</p></details>
+    <details><summary>¿Qué incluye la Paquete Técnico Comité de Aplicación (CdA) descargable?</summary><p>Genera en tu navegador (sin subir datos) un archivo .zip con: 1) Documento Maestro CEAL-SM editable en Word (.docx) con el diagnóstico de las 12 dimensiones y medidas organizacionales, 2) Borrador de Acta del Comité de Aplicación (CdA) firmable en Word (.docx), 3) Libro Excel nativo (.xlsx) con 3 hojas (12 dimensiones, Carta Gantt 12 meses e Indicadores) y 4) Constancia README con huella SHA-256.</p></details>
   </div>
 
   <h2>Otras suites psicosociales LATAM y España en BIVEC</h2>

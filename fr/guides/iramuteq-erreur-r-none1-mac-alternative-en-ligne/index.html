@@ -17,7 +17,7 @@
   <meta property="og:site_name" content="BIVEC Open Lab" />
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:title" content="IRaMuTeQ « Erreur R None1 None None » sur Mac et Windows : Solutions &amp; Alternative en Ligne" />
-  <meta property="og:description" content="Résolvez « Erreur R None1 None None », les échecs XQuartz/R 4.x sur Mac Apple Silicon et la syntaxe **** *var_mod d&#x27;IRaMuTeQ — ou lancez la méthode Reinert 100 % locale dans le navigateur (RGPD)." />
+  <meta property="og:description" content="Résolvez « Erreur R None1 None None », les échecs XQuartz/R 4.x sur Mac Apple Silicon et la syntaxe **** *var_mod d&#x27;IRaMuTeQ — ou lancez la méthode Reinert local en tu navegadore dans le navigateur (RGPD)." />
   <meta property="og:url" content="https://somosbivec.com/fr/guides/iramuteq-erreur-r-none1-mac-alternative-en-ligne/" />
   <meta property="og:image" content="https://somosbivec.com/og-bivec.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -159,8 +159,8 @@
   .bvc-g-btn { width: 100%; }
 }
 </style>
-  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v298" />
-  <script src="/shared/bivec-chrome.js?v=20261227v299" defer></script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v301" />
+  <script src="/shared/bivec-chrome.js?v=20261227v301" defer></script>
   <!-- BIVEC:CHROME:END -->
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
@@ -170,7 +170,7 @@
 
 <header id="siteHeader" class="bvc-hdr">
   <div class="bvc-hdr-in">
-    <a class="bvc-brand" href="/fr/studio/" aria-label="BIVEC Studio en Français">
+    <a class="bvc-brand" href="/fr/studio/" aria-label="BIVEC Open Lab — BIVEC Studio en Français">
       <span class="bvc-brand-p">BIVEC <span class="bvc-brand-a">Open Lab</span></span>
     </a>
     <nav class="bvc-nav" aria-label="Navigation">
@@ -215,7 +215,7 @@
 
   <div class="bvc-g-cta-card">
     <div>
-      <h3>Besoin de votre CHD Reinert, Analyse de similitude et AFC 2D tout de suite ?</h3>
+      <h2>Besoin de votre CHD Reinert, Analyse de similitude et AFC 2D tout de suite ?</h2>
       <p>Importez votre corpus .txt (****), .docx ou tableur Excel directement dans votre navigateur : 0 octet envoyé (conforme RGPD / CNIL) et scripts R inclus.</p>
     </div>
     <a class="bvc-g-btn" href="/fr/outils/iramuteq-en-ligne-reinert/">Ouvrir IRaMuTeQ Web gratuit →</a>
@@ -230,14 +230,14 @@
 <ol>
   <li><strong>Chemin sans accents ni espaces :</strong> Déplacez votre fichier dans un dossier simple (ex. <code>C:\corpus\entretiens.txt</code> ou <code>~/corpus/entretiens.txt</code>). Évitez les dossiers synchronisés OneDrive/iCloud contenant des accents.</li>
   <li><strong>Installer les paquets R manuellement :</strong> Ouvrez la console R (en administrateur sur Windows) et exécutez :
-<pre><code>install.packages(c("ca", "rgl", "igraph", "ape", "irlba", "proxy", "wordcloud", "RColorBrewer"))</code></pre>
+<pre tabindex="0"><code>install.packages(c("ca", "rgl", "igraph", "ape", "irlba", "proxy", "wordcloud", "RColorBrewer"))</code></pre>
   Sur <strong>macOS</strong>, installez d'abord <strong>XQuartz</strong> (<code>xquartz.org</code>) puis redémarrez la session avant de charger <code>rgl</code>.</li>
   <li><strong>Encodage UTF-8 sans BOM strict :</strong> Enregistrez votre corpus en <code>UTF-8</code> (sans BOM) depuis Notepad++, VS Code ou TextEdit en mode texte brut.</li>
   <li><strong>Supprimer les caractères qui cassent l'analyseur :</strong> Supprimez tout astérisque <code>*</code> hors ligne d'en-tête, tout signe <code>$</code> ou <code>%</code> (remplacez par « pour cent ») et les tirets cadratins longs.</li>
 </ol>
 
 <h2>2. Syntaxe exacte d'un corpus IRaMuTeQ avec variables étoilées</h2>
-<pre><code>**** *id_01 *service_urgences *anciennete_5ans
+<pre tabindex="0"><code>**** *id_01 *service_urgences *anciennete_5ans
 La charge émotionnelle lors des gardes de nuit reste élevée malgré l'entraide quotidienne au sein de l'équipe soignante.
 
 **** *id_02 *service_pediatrie *anciennete_2ans
@@ -245,7 +245,7 @@ L'organisation collective et la clarté des protocoles facilitent la prise en ch
 <p><strong>Astuce tableur :</strong> Si vos réponses ouvertes proviennent d'un questionnaire Excel, LimeSurvey ou Google Forms, inutile de reconstruire un fichier <code>.txt</code> à la main : BIVEC IRaMuTeQ Web lit directement votre <code>.xlsx</code> ou <code>.csv</code> et propose un sélecteur rapide pour basculer d'une question ouverte à l'autre.</p>
 
 <h2>3. IRaMuTeQ Desktop vs. BIVEC IRaMuTeQ Web (conforme RGPD)</h2>
-<div class="bvc-g-tbl-wrap">
+<div class="bvc-g-tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
   <table class="bvc-g-tbl">
     <thead>
       <tr><th>Critère</th><th>IRaMuTeQ Desktop</th><th>BIVEC IRaMuTeQ Web</th></tr>
@@ -254,7 +254,7 @@ L'organisation collective et la clarté des protocoles facilitent la prise en ch
       <tr><td><strong>Installation R / XQuartz</strong></td><td>Indispensable (souvent bloquée sur macOS récent)</td><td><strong>Aucune installation</strong> (tourne localement dans le navigateur)</td></tr>
       <tr><td><strong>Formats pris en charge</strong></td><td><code>.txt</code> UTF-8 formaté <code>****</code></td><td><code>.txt</code> (<code>****</code>), Word <code>.docx</code> et <strong>Excel / CSV</strong></td></tr>
       <tr><td><strong>Sorties Reinert</strong></td><td>CHD, AFC, Similitude, segments typiques</td><td><strong>CHD (dendrogramme), Analyse de Similitude, AFC 2D, variables <code>*</code> et verbatims UCE</strong></td></tr>
-      <tr><td><strong>Confidentialité RGPD</strong></td><td>Local</td><td><strong>100 % local (0 octet transmis à un serveur)</strong></td></tr>
+      <tr><td><strong>Confidentialité RGPD</strong></td><td>Local</td><td><strong>local en tu navegador (0 octet transmis à un serveur)</strong></td></tr>
     </tbody>
   </table>
 </div>
@@ -262,7 +262,7 @@ L'organisation collective et la clarté des protocoles facilitent la prise en ch
 
   <div class="bvc-g-cta-card">
     <div>
-      <h3>Besoin de votre CHD Reinert, Analyse de similitude et AFC 2D tout de suite ?</h3>
+      <h2>Besoin de votre CHD Reinert, Analyse de similitude et AFC 2D tout de suite ?</h2>
       <p>Importez votre corpus .txt (****), .docx ou tableur Excel directement dans votre navigateur : 0 octet envoyé (conforme RGPD / CNIL) et scripts R inclus.</p>
     </div>
     <a class="bvc-g-btn" href="/fr/outils/iramuteq-en-ligne-reinert/">Ouvrir IRaMuTeQ Web gratuit →</a>
@@ -301,7 +301,7 @@ L'organisation collective et la clarté des protocoles facilitent la prise en ch
     <div class="bvc-ftr-grid">
       <div class="bvc-ftr-about">
         <a class="bvc-brand" href="/fr/studio/"><span class="bvc-brand-p">BIVEC <span class="bvc-brand-a">Open Lab</span></span></a>
-        <p>Laboratoire indépendant de science ouverte et biostatistique 100 % locale dans le navigateur (0 octet envoyé · RGPD / CNIL · Licence MIT).</p>
+        <p>Laboratoire indépendant de science ouverte et biostatistique local en tu navegadore dans le navigateur (0 octet envoyé · RGPD / CNIL · Licence MIT).</p>
         <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
       </div>
       <div class="bvc-ftr-col">
@@ -322,7 +322,7 @@ L'organisation collective et la clarté des protocoles facilitent la prise en ch
       </div>
     </div>
     <div class="bvc-ftr-bot">
-      <span>© 2026 BIVEC Open Lab · Biostatistique et méthode Reinert 100 % locales</span>
+      <span>© 2026 BIVEC Open Lab · Biostatistique et méthode Reinert local en tu navegadores</span>
       <span>0 bytes uploaded · MIT License</span>
     </div>
   </div>
