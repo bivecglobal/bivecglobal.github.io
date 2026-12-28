@@ -10,6 +10,7 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://api.somosbivec.com" crossorigin>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="../shared/bivec-paywall.js?v=20261227v300" defer></script>
   <script src="../shared/bivec-consent-legal.js?v=20261227v293" defer></script>
   <style>
@@ -52,6 +53,11 @@
     .auth-tabs { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:0.35rem; background:var(--subtle); padding:0.25rem; border-radius:9px; margin-bottom:1.25rem; width:100%; }
     .auth-tab { width:100%; min-width:0; min-height:40px; border:none; background:transparent; padding:0.55rem 0.5rem; border-radius:7px; font:inherit; font-size:0.84rem; font-weight:500; color:var(--muted); cursor:pointer; transition:all 0.14s; }
     .auth-tab.active { background:#fff; color:var(--accent); font-weight:600; box-shadow:0 1px 3px rgba(15,23,42,0.08); }
+    .auth-google-box { margin-bottom:0.85rem; display:flex; flex-direction:column; align-items:center; gap:0.45rem; }
+    .auth-google-slot { width:100%; min-height:44px; display:flex; justify-content:center; align-items:center; }
+    .auth-google-status { font-size:0.78rem; color:var(--muted); min-height:0; }
+    .auth-divider { display:flex; align-items:center; gap:0.65rem; margin:0 0 0.95rem; color:var(--muted); font-size:0.76rem; }
+    .auth-divider::before, .auth-divider::after { content:""; flex:1; height:1px; background:var(--line); }
 
     .field { margin-bottom:0.95rem; }
     .field label { display:block; font-size:0.8rem; font-weight:600; color:var(--ink); margin-bottom:0.3rem; }
@@ -410,6 +416,14 @@
     <div id="authTabsBox" class="auth-tabs">
       <button id="tabLogin" type="button" class="auth-tab active" onclick="setAuthMode('login')">Iniciar sesión</button>
       <button id="tabReg" type="button" class="auth-tab" onclick="setAuthMode('register')">Crear cuenta</button>
+    </div>
+
+    <div id="authGoogleWrap">
+      <div class="auth-google-box">
+        <div id="googleSignInSlot" class="auth-google-slot"></div>
+        <div id="googleAuthStatus" class="auth-google-status" aria-live="polite"></div>
+      </div>
+      <div class="auth-divider"><span>o con correo electrónico</span></div>
     </div>
 
     <form id="authForm" onsubmit="submitAuth(event)">
@@ -1463,6 +1477,8 @@ async function api(path, opts = {}) {
 function setAuthMode(m) {
   authMode = m;
   document.getElementById("authTabsBox").style.display = "grid";
+  const gWrap = document.getElementById("authGoogleWrap");
+  if (gWrap) gWrap.style.display = "block";
   document.getElementById("authForm").style.display = "block";
   document.getElementById("forgotForm").style.display = "none";
   document.getElementById("resetForm").style.display = "none";
@@ -1480,6 +1496,8 @@ function setAuthMode(m) {
 function showLoginView() { setAuthMode("login"); }
 function showForgotView() {
   document.getElementById("authTabsBox").style.display = "none";
+  const gWrap = document.getElementById("authGoogleWrap");
+  if (gWrap) gWrap.style.display = "none";
   document.getElementById("authForm").style.display = "none";
   document.getElementById("resetForm").style.display = "none";
   document.getElementById("forgotForm").style.display = "block";
@@ -1492,6 +1510,8 @@ function showResetView() {
   document.getElementById("appShell").classList.remove("active");
   document.getElementById("authView").style.display = "flex";
   document.getElementById("authTabsBox").style.display = "none";
+  const gWrap = document.getElementById("authGoogleWrap");
+  if (gWrap) gWrap.style.display = "none";
   document.getElementById("authForm").style.display = "none";
   document.getElementById("forgotForm").style.display = "none";
   document.getElementById("resetForm").style.display = "block";
@@ -1571,6 +1591,79 @@ async function submitAuth(e) {
     btn.disabled = false;
     btn.textContent = origLbl;
   }
+}
+
+const GOOGLE_CLIENT_ID = "1009767385351-2mrjl80o4b2m810g8po9uhfdrrg4e9h0.apps.googleusercontent.com";
+let _googleAuthBusy = false;
+let _googleGsiInitialized = false;
+
+async function handleGoogleCredential(response) {
+  if (_googleAuthBusy) return;
+  const credential = response && response.credential ? String(response.credential).trim() : "";
+  const err = document.getElementById("authErr");
+  const st = document.getElementById("googleAuthStatus");
+  if (!credential) {
+    if (err) err.textContent = "No se recibió respuesta válida de Google. Intenta de nuevo.";
+    return;
+  }
+  _googleAuthBusy = true;
+  if (err) err.textContent = "";
+  if (st) st.textContent = "Verificando con Google...";
+  try {
+    const data = await api("/api/auth/google", {
+      method: "POST",
+      body: JSON.stringify({ credential })
+    });
+    setToken(data.token);
+    clearMeCache();
+    const resMe = await loadMe({ rethrow: true, fromAuth: true });
+    const synced = resMe && resMe.syncedCount ? resMe.syncedCount : 0;
+    const baseMsg = data.created ? "Cuenta creada con Google" : "Sesión iniciada con Google";
+    showToast(synced > 0 ? `${baseMsg} · ${synced === 1 ? "1 evaluación sincronizada" : synced + " evaluaciones sincronizadas"}` : baseMsg);
+  } catch (ex) {
+    if (err) err.textContent = ex.message || "No se pudo iniciar sesión con Google.";
+  } finally {
+    _googleAuthBusy = false;
+    if (st) st.textContent = "";
+  }
+}
+
+function initGoogleSignIn(attempt) {
+  const n = attempt || 0;
+  const slot = document.getElementById("googleSignInSlot");
+  if (!slot) return;
+  if (!(window.google && window.google.accounts && window.google.accounts.id)) {
+    if (n < 30) setTimeout(() => initGoogleSignIn(n + 1), 250);
+    return;
+  }
+  if (!_googleGsiInitialized) {
+    window.google.accounts.id.initialize({
+      client_id: GOOGLE_CLIENT_ID,
+      callback: handleGoogleCredential,
+      ux_mode: "popup",
+      auto_select: false,
+      context: "use"
+    });
+    _googleGsiInitialized = true;
+  }
+  const w = Math.max(240, Math.min(362, Math.floor(slot.clientWidth || 362)));
+  slot.innerHTML = "";
+  window.google.accounts.id.renderButton(slot, {
+    type: "standard",
+    theme: "outline",
+    size: "large",
+    text: "continue_with",
+    shape: "rectangular",
+    logo_alignment: "left",
+    locale: "es",
+    width: w
+  });
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", () => initGoogleSignIn(0));
+} else {
+  initGoogleSignIn(0);
 }
 
 async function logout() {
@@ -2314,7 +2407,7 @@ function renderMain() {
           </div>
         </div>
       </div>
-      <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de datos desplazable">
+      <div class="tbl-wrap">
         <table>
           <thead><tr><th>Evaluación</th><th>Test</th><th>Respuestas</th><th>Estado</th><th>Acciones</th></tr></thead>
           <tbody id="evalTbody"></tbody>
