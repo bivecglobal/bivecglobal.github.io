@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Psychométrie de Réseaux en Ligne (EBICglasso, Symptômes Ponts & R²) | BIVEC</title>
+  <meta name="description" content="Estimez des réseaux psychométriques (GGM EBICglasso) en local sans téléversement : symptômes ponts, centralité, prédictibilité R², simulateur et scripts R/Python." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://somosbivec.com/fr/outils/psychometrie-reseaux/" />
+  <link rel="alternate" hreflang="es" href="https://somosbivec.com/herramientas/psicometria-redes/" />
+  <link rel="alternate" hreflang="pt" href="https://somosbivec.com/pt/ferramentas/psicometria-redes/" />
+  <link rel="alternate" hreflang="en" href="https://somosbivec.com/en/tools/psychometric-network-analysis/" />
+  <link rel="alternate" hreflang="fr" href="https://somosbivec.com/fr/outils/psychometrie-reseaux/" />
+  <link rel="alternate" hreflang="de" href="https://somosbivec.com/de/tools/psychometrische-netzwerkanalyse/" />
+  <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/en/tools/psychometric-network-analysis/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BIVEC Open Lab" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:title" content="Psychométrie de Réseaux en Ligne (EBICglasso, Symptômes Ponts & R²) | BIVEC" />
+  <meta property="og:description" content="Estimez des réseaux psychométriques (GGM EBICglasso) en local sans téléversement : symptômes ponts, centralité, prédictibilité R², simulateur et scripts R/Python." />
+  <meta property="og:url" content="https://somosbivec.com/fr/outils/psychometrie-reseaux/" />
+  <meta property="og:image" content="https://somosbivec.com/og-bivec.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://somosbivec.com/og-bivec.png" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://somosbivec.com/#organization",
+      "name": "BIVEC Open Lab",
+      "url": "https://somosbivec.com/"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://somosbivec.com/nosotros/#person",
+      "name": "Jaime Alexander Imbaquingo Castro",
+      "url": "https://somosbivec.com/nosotros/",
+      "sameAs": [
+        "https://orcid.org/0009-0001-3526-946X"
+      ]
+    },
+    {
+      "@type": [
+        "SoftwareApplication",
+        "WebApplication"
+      ],
+      "@id": "https://somosbivec.com/fr/outils/psychometrie-reseaux/#software",
+      "name": "Psychométrie de Réseaux : Symptômes Ponts, Centralité et Prédictibilité (EBICglasso)",
+      "description": "Estimez des réseaux psychométriques (GGM EBICglasso) en local sans téléversement : symptômes ponts, centralité, prédictibilité R², simulateur et scripts R/Python.",
+      "url": "https://somosbivec.com/fr/outils/psychometrie-reseaux/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any (Web Browser, Client-Side)",
+      "inLanguage": "fr",
+      "isAccessibleForFree": true,
+      "license": "https://opensource.org/licenses/MIT",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "author": {
+        "@id": "https://somosbivec.com/nosotros/#person"
+      },
+      "publisher": {
+        "@id": "https://somosbivec.com/#organization"
+      }
+    }
+  ]
+}
+  </script>
+  <!-- BIVEC:CHROME:START -->
+  <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
+  <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
+  <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}body{margin:0;background:#FFFFFF;color:#0F172A;}</style>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v301" />
+  <link rel="stylesheet" href="/shared/studio/bivec-studio.css?v=20261227v301" />
+  <link rel="stylesheet" href="/shared/studio/bivec-studio-net.css?v=20261228v302" />
+  <script src="/shared/bivec-chrome.js?v=20261227v301" defer></script>
+  <script src="/shared/bivec-docx-apa7.js?v=20261227v293" defer></script>
+  <script src="/shared/bivec-paywall.js?v=20261227v300" defer></script>
+  <script src="/shared/studio/bivec-studio-io.js?v=20261227v293" defer></script>
+  <script src="/shared/studio/bivec-studio-export.js?v=20261227v300" defer></script>
+  <script src="/shared/studio/bivec-studio-net.js?v=20261228v302" defer></script>
+  <script src="/shared/studio/bivec-studio-net-charts.js?v=20261228v302" defer></script>
+  <script src="/shared/studio/bivec-studio-net-ui.js?v=20261228v302" defer></script>
+  <!-- BIVEC:CHROME:END -->
+</head>
+<body data-bvc-tool="1" class="bvc-studio-body">
+<a class="bvc-skip-link" href="#main-content">Aller au contenu principal</a>
+
+<!-- BIVEC:HEADER:START -->
+<header id="siteHeader" class="bvc-hdr">
+  <div class="bvc-hdr-in">
+    <a class="bvc-brand" href="/fr/studio/" aria-label="BIVEC Studio en Français">
+      <span class="bvc-brand-p">BIVEC
+      <span class="bvc-brand-a">Studio</span></span></a>
+
+    <nav class="bvc-nav" aria-label="Main navigation">
+      <a class="bvc-nav-link" href="/fr/studio/">BIVEC Studio</a>
+      <a class="bvc-nav-link" href="/fr/outils/iramuteq-en-ligne-reinert/">IRaMuTeQ Web</a>
+      <a class="bvc-nav-link" href="/fr/outils/bioplot-graphiques-scientifiques/">BioPlot 600 DPI</a>
+      <a class="bvc-nav-link" href="/fr/outils/generateur-tableau-1/">Tableau 1</a>
+      <a class="bvc-nav-link" href="/fr/outils/courbe-kaplan-meier/">Kaplan-Meier</a>
+    </nav>
+
+    <div class="bvc-actions">
+      <button id="bvcCmdkTrigger" type="button" class="bvc-cmdk-trigger" aria-label="Rechercher un outil ou une question — Ctrl K" title="Rechercher un outil ou une question — Ctrl K"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><kbd class="bvc-cmdk-kbd" aria-hidden="true">Ctrl K</kbd></button>
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow">Compte</a>
+      <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="bvcMobDrawer">
+        <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
+  <nav class="bvc-mob-list" aria-label="Mobile navigation">
+    <a class="bvc-mob-a" href="/fr/studio/">BIVEC Studio</a>
+    <a class="bvc-mob-a" href="/fr/outils/iramuteq-en-ligne-reinert/">IRaMuTeQ Web</a>
+    <a class="bvc-mob-a" href="/fr/outils/bioplot-graphiques-scientifiques/">BioPlot 600 DPI</a>
+    <a class="bvc-mob-a" href="/fr/outils/generateur-tableau-1/">Tableau 1</a>
+    <a class="bvc-mob-a" href="/fr/outils/courbe-kaplan-meier/">Kaplan-Meier</a>
+    <a class="bvc-mob-a" href="/fr/outils/courbe-roc-delong/">ROC + DeLong</a>
+    <a class="bvc-mob-a" href="/fr/outils/graphique-bland-altman/">Bland-Altman</a>
+    <a class="bvc-mob-a" href="/fr/outils/machine-learning-reseaux-neurones/">ML &amp; Réseaux Neurones</a>
+  </nav>
+</div>
+<div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
+<!-- BIVEC:HEADER:END -->
+
+<main id="main-content" class="bvc-st-main">
+  <div class="bvc-st-top">
+    <span class="bvc-st-trust"><svg class="bvc-inline-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>local dans le navigateur · 0 octet envoyé · EBICglasso + Symptômes Ponts + R²</span>
+    <div class="bvc-st-langs" aria-label="Idioma"><a class="bvc-st-lang" href="/herramientas/psicometria-redes/" hreflang="es">ES</a><a class="bvc-st-lang" href="/pt/ferramentas/psicometria-redes/" hreflang="pt">PT</a><a class="bvc-st-lang" href="/en/tools/psychometric-network-analysis/" hreflang="en">EN</a><a class="bvc-st-lang active" href="/fr/outils/psychometrie-reseaux/" hreflang="fr" aria-current="page">FR</a><a class="bvc-st-lang" href="/de/tools/psychometrische-netzwerkanalyse/" hreflang="de">DE</a></div>
+  </div>
+
+  <nav class="st-mod-nav" aria-label="Modules BIVEC Studio"><a class="st-mod-link" href="/fr/studio/">Accueil Studio</a><a class="st-mod-link" href="/fr/outils/generateur-tableau-1/">Tableau 1</a><a class="st-mod-link" href="/fr/outils/bioplot-graphiques-scientifiques/">BioPlot 600 DPI</a><a class="st-mod-link" href="/fr/outils/courbe-roc-delong/">ROC + DeLong</a><a class="st-mod-link" href="/fr/outils/courbe-kaplan-meier/">Kaplan-Meier</a><a class="st-mod-link" href="/fr/outils/graphique-bland-altman/">Bland-Altman</a><a class="st-mod-link" href="/fr/outils/iramuteq-en-ligne-reinert/">IRaMuTeQ Web</a><a class="st-mod-link" href="/fr/outils/machine-learning-reseaux-neurones/">ML &amp; Réseaux Neurones</a><a class="st-mod-link active" href="/fr/outils/psychometrie-reseaux/" aria-current="page">Réseaux Psychométriques</a></nav>
+
+  <header class="bvc-st-hero">
+    <h1 class="bvc-st-h1">Psychométrie de Réseaux : Symptômes Ponts, Centralité et Prédictibilité (EBICglasso)</h1>
+    <p class="bvc-st-lead">Importez n'importe quelle matrice Excel, CSV ou SPSS (.sav) d'échelles psychologiques (PHQ-9, GAD-7, Burnout CBI-19, Big Five, RPS) en local pour repérer les symptômes ponts inter-domaines, la prédictibilité R² et les effets d'intervention avec code R et Python.</p>
+  </header>
+
+  <section id="bivecStudioRoot" data-module="psychometric_network" data-lang="fr" aria-label="Psychométrie de Réseaux : Symptômes Ponts, Centralité et Prédictibilité (EBICglasso)">
+    <div class="bvc-st-panel"><p style="margin:0;font-size:.88rem;color:#475569;">Cargando motor de Psicometría de Redes (0 bytes subidos)...</p></div>
+  </section>
+
+  <details class="st-guide st-guide-fold">
+    <summary class="st-guide-sum"><h2 id="stGuideTitle">Interpréter un réseau psychométrique EBICglasso, la centralité pont (Bridge) et R²</h2></summary>
+    <div class="st-guide-body">
+    <p>La <strong>psychométrie de réseaux</strong> (Borsboom &amp; Cramer, 2013 ; Epskamp et al., 2018) modélise les symptômes comme des nœuds en interaction via un modèle graphique gaussien régularisé (EBICglasso).</p>
+    <ul>
+      <li><strong>Centralité Pont (Bridge Strength, Jones et al., 2021) :</strong> repère les symptômes qui relient deux domaines distincts (ex. insomnie reliant dépression et épuisement).</li>
+      <li><strong>Prédictibilité (R², Haslbeck &amp; Waldorp, 2018) :</strong> l'anneau externe indique la part de variance expliquée par les voisins connectés.</li>
+      <li><strong>Confidentialité :</strong> 0 octet transféré ; un GGM transversal non dirigé mesure des associations conditionnelles et non une causalité confirmée.</li>
+    </ul>
+</div>
+  </details>
+</main>
+
+<!-- BIVEC:FOOTER:START -->
+<footer class="bvc-ftr">
+  <div class="bvc-ftr-in">
+    <div class="bvc-ftr-grid">
+      <div class="bvc-ftr-about">
+        <a class="bvc-brand" href="/fr/studio/" aria-label="BIVEC Open Lab — BIVEC Studio en Français">
+          <span class="bvc-brand-p">BIVEC
+          <span class="bvc-brand-a">Open Lab</span></span></a>
+        <p>Laboratoire indépendant de science ouverte et biostatistique local en tu navegadore dans le navigateur : zéro transfert RGPD, parité R/SciPy et figures 600 DPI.</p>
+        <a class="bvc-ftr-mail" href="mailto:lab@somosbivec.com">lab@somosbivec.com</a>
+      </div>
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">BIVEC Studio (Français)</p>
+        <a href="/fr/studio/">Accueil Studio</a>
+        <a href="/fr/outils/generateur-tableau-1/">Tableau 1</a>
+        <a href="/fr/outils/bioplot-graphiques-scientifiques/">BioPlot 600 DPI</a>
+        <a href="/fr/outils/courbe-roc-delong/">ROC + DeLong</a>
+        <a href="/fr/outils/courbe-kaplan-meier/">Kaplan-Meier</a>
+        <a href="/fr/outils/graphique-bland-altman/">Bland-Altman</a>
+        <a href="/fr/outils/iramuteq-en-ligne-reinert/">IRaMuTeQ Web</a>
+        <a href="/fr/outils/machine-learning-reseaux-neurones/">ML &amp; Réseaux Neurones</a>
+      </div>
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Éditions Internationales</p>
+        <a href="/en/tools/machine-learning-neural-network-builder/" hreflang="en">English Edition (EN)</a>
+        <a href="/herramientas/machine-learning-redes-neuronales/" hreflang="es">Edición en Español (ES)</a>
+        <a href="/pt/ferramentas/machine-learning-redes-neurais/" hreflang="pt">Edição em Português (PT)</a>
+        <a href="/de/tools/machine-learning-neuronale-netze/" hreflang="de">Deutsche Ausgabe (DE)</a>
+      </div>
+      <div class="bvc-ftr-col">
+        <p class="bvc-ftr-h">Science Ouverte &amp; RGPD</p>
+        <a href="/developers/">API REST &amp; MCP</a>
+        <a href="/v/">Vérifier un certificat</a>
+        <a href="/nosotros/">Auteur &amp; ORCID</a>
+        <a href="/privacidad/">Confidentialité RGPD</a>
+        <a href="/accesibilidad/">Accessibilité (WCAG 2.1 AA)</a>
+      </div>
+    </div>
+    <div class="bvc-ftr-bot">
+      <span>© 2026 BIVEC Open Lab · Biostatistique et méthode Reinert local en tu navegadores</span>
+      <span>0 octet transmis · Traitement local en tu navegador · Licence MIT</span>
+    </div>
+  </div>
+</footer>
+<!-- BIVEC:FOOTER:END -->
+<script>
+  window.addEventListener("DOMContentLoaded", function () {
+    if (window.BivecStudioMLBoot) window.BivecStudioMLBoot("#bivecStudioRoot", "fr");
+  });
+</script>
+</body>
+</html>

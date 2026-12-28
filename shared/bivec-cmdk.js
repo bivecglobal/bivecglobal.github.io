@@ -174,6 +174,7 @@
       ba: { es: "/herramientas/grafico-bland-altman/", en: "/en/tools/bland-altman-plot/", pt: "/pt/ferramentas/grafico-bland-altman/", fr: "/fr/outils/graphique-bland-altman/", de: "/de/tools/bland-altman-diagramm/" },
       iramuteq: { es: "/herramientas/iramuteq-web-reinert/", en: "/en/tools/iramuteq-reinert-web/", pt: "/pt/ferramentas/iramuteq-online-reinert/", fr: "/fr/outils/iramuteq-en-ligne-reinert/", de: "/en/tools/iramuteq-reinert-web/" },
       ml: { es: "/herramientas/machine-learning-redes-neuronales/", en: "/en/tools/machine-learning-neural-network-builder/", pt: "/pt/ferramentas/machine-learning-redes-neurais/", fr: "/fr/outils/machine-learning-reseaux-neurones/", de: "/de/tools/machine-learning-neuronale-netze/" },
+      psychNet: { es: "/herramientas/psicometria-redes/", en: "/en/tools/psychometric-network-analysis/", pt: "/pt/ferramentas/psicometria-redes/", fr: "/fr/outils/psychometrie-reseaux/", de: "/de/tools/psychometrische-netzwerkanalyse/" },
       cleaner: { es: "/herramientas/limpiar-encuestas-excel/", en: "/en/survey-data-cleaner/", pt: "/pt/limpeza-dados-questionario/", fr: "/en/survey-data-cleaner/", de: "/en/survey-data-cleaner/" },
       studioHub: { es: "/studio/", en: "/en/studio/", pt: "/pt/studio/", fr: "/fr/studio/", de: "/de/studio/" }
     };
@@ -216,6 +217,10 @@
         title: lang === "en" ? "ML & Neural Networks Studio (AutoML · ONNX · 0 Bytes Uploaded)" : "Machine Learning y Redes Neuronales (AutoML · ONNX · Local)",
         sub: "Clasificación, regresión, clustering, PCA, autoencoder y Python MIT",
         kw: "machine learning redes neuronales ml automl mlp clasificacion regresion clustering kmeans autoencoder onnx python ia ai" },
+      { id: "psychnet", group: "studio", url: u("psychNet"),
+        title: lang === "en" ? "Psychometric Network Analysis (EBICglasso · Bridge Symptoms · R²)" : lang === "pt" ? "Psicometria de Redes (EBICglasso · Sintomas Ponte · R²)" : lang === "fr" ? "Psychométrie de Réseaux (EBICglasso · Symptômes Ponts · R²)" : lang === "de" ? "Psychometrische Netzwerkanalyse (EBICglasso · Bridge · R²)" : "Psicometría de Redes (EBICglasso · Síntomas Puente · R²)",
+        sub: lang === "en" ? "Symptom networks, bridge centrality, predictability rings & R/Python" : "Red de síntomas, centralidad puente, predictibilidad R² y código R/Python",
+        kw: "psicometria de redes network psychometrics ebicglasso qgraph bootnet bridge centrality sintomas puente borsboom ggm gephi ona red sintomas r2" },
       { id: "hyp", group: "calc", url: "/herramientas/contraste-hipotesis-apa7/",
         title: "Contraste de Hipótesis (Asesor 1-clic: t, Mann-Whitney, Wilcoxon, ANOVA, Chi²)",
         sub: "Evalúa normalidad y varianzas para elegir paramétrica o no paramétrica",
