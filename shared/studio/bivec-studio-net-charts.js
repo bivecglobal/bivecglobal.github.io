@@ -152,7 +152,7 @@
     svgParts.push(
       `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height + 20}" width="${width}" height="${height + 20}" role="img" aria-label="${esc(labels.svgTitle || "Red Psicométrica EBICglasso")}" style="font-family:Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;background:#FFFFFF;border-radius:12px;">`
     );
-    svgParts.push(`<rect x="0" y="0" width="${width}" height="${height}" fill="#FFFFFF"/>`);
+    svgParts.push(`<rect x="0" y="0" width="${width}" height="${height + 20}" fill="#FFFFFF"/>`);
 
     // Header legend strip (communities + positive/negative + R^2 halo)
     let lx = 18;
