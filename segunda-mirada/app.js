@@ -1,7 +1,7 @@
 /* Apoyo en crisis por chat: mensajes de la noche, una conversación y cómo se habla en cada país. Guarda al cerrar cada etapa. */
 (() => {
 "use strict";
-const V = 6; // subir junto con VERSION del servidor y ?v= de index.html
+const V = 7; // subir junto con VERSION del servidor y ?v= de index.html
 const API = "/api/ops/mirada/", KEY = "bivec:mirada:v4", qs = new URLSearchParams(location.search), TEST = qs.has("prueba");
 const P = [[1,2],[3,4],[0,5],[4,1],[2,6],[1,4],[3,2],[2,3]];
 const RISK = [["Tranquilo","no hay riesgo"],["Acompañar","necesita a alguien"],["Actuar ya","es una emergencia"]];
@@ -104,7 +104,7 @@ function draw() {
       const cred = `<div class="cred"><span>Voluntariado, BIVEC Open Lab</span><div><strong>${TITLE}</strong><b id="nm">${esc(s.name) || "Tu nombre"}</b></div><span>Acompañó ${s.charlas.length} conversaciones, valoró ${s.night.length} mensajes y aportó cómo se habla ${esc(en())}. Casos ficticios.<br>${f ? s.cert : new Date().getFullYear()}</span></div>`;
       if (!f) end.innerHTML = `<div class="up"><h2>Que se sepa que fuiste tú</h2><p>Escribe tu nombre como quieres que aparezca en tu constancia.</p>${cred}<label>Tu nombre<input id="n" type="text" maxlength="60" autocomplete="name" value="${esc(s.name)}"></label><label class="ck"><input type="checkbox" id="pub" ${s.pub ? "checked" : ""}><span>Quiero aparecer con mi nombre, profesión y país en la lista pública de voluntarios de BIVEC. (Opcional)</span></label><div id="lk" ${s.pub ? "" : "hidden"}><label>Tu perfil de LinkedIn u ORCID, para confirmar quién eres (opcional)<input id="link" type="url" placeholder="https://www.linkedin.com/in/..." value="${esc(s.link)}"></label></div><button data-do="hecho" id="go" ${s.name.trim() ? "" : "disabled"}>Recibir mi constancia</button><p id="err" role="alert"></p></div>`;
       else {
-        const now = new Date(), vu = "https://somosbivec.com/v/?c=" + s.cert, li = "https://www.linkedin.com/profile/add?" + new URLSearchParams({ startTask: "CERTIFICATION_NAME", name: TITLE + " (voluntariado)", organizationName: "BIVEC Open Lab", issueYear: now.getFullYear(), issueMonth: now.getMonth() + 1, certUrl: vu, certId: s.cert });
+        const now = new Date(), vu = "https://somosbivec.com/v/?c=" + s.cert, li = "https://www.linkedin.com/profile/add?" + new URLSearchParams({ startTask: "CERTIFICATION_NAME", name: TITLE + " (voluntariado)", organizationName: "BIVEC", issueYear: now.getFullYear(), issueMonth: now.getMonth() + 1, certUrl: vu, certId: s.cert });
         const msg = "Son las 02:30 y alguien te escribe. ¿Qué le dirías? Yo ya lo hice. Te toca: https://somosbivec.com/segunda-mirada/?de=reto";
         end.innerHTML = `<div class="up"><h2>Ya es tuya</h2>${cred}<a class="b" href="${esc(li)}" target="_blank" rel="noopener">Agregar a mi perfil de LinkedIn</a><button class="alt" data-do="img">Guardar o compartir la imagen</button><a class="b alt" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Retar a un colega por WhatsApp</a><p>Tus respuestas ya están guardadas. ${s.pub ? "Confirmaremos tu nombre antes de publicarlo en la lista." : "No aparecerás en la lista pública."} Cualquiera puede comprobar tu constancia en <a href="${vu}" target="_blank" rel="noopener">somosbivec.com/v</a>.</p><p><a href="./resultados/">Ver los resultados de todos</a><br><a href="/voluntariado/#voluntariados">Ver otros voluntariados</a></p><p id="err" role="alert"></p></div>`;
       }

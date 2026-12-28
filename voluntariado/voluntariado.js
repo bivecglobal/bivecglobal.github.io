@@ -394,7 +394,7 @@
     const params = new URLSearchParams({
       startTask: "CERTIFICATION_NAME",
       name: mod.formalTitle,
-      organizationName: "BIVEC Open Lab",
+      organizationName: "BIVEC",
       issueYear: String(now.getFullYear()),
       issueMonth: String(now.getMonth() + 1),
       certUrl: verifyUrl,
