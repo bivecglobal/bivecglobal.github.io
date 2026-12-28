@@ -150,7 +150,7 @@
 
     const svgParts = [];
     svgParts.push(
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="${esc(labels.svgTitle || "Red Psicométrica EBICglasso")}" style="font-family:Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;background:#FFFFFF;border-radius:12px;">`
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height + 20}" width="${width}" height="${height + 20}" role="img" aria-label="${esc(labels.svgTitle || "Red Psicométrica EBICglasso")}" style="font-family:Inter,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;background:#FFFFFF;border-radius:12px;">`
     );
     svgParts.push(`<rect x="0" y="0" width="${width}" height="${height}" fill="#FFFFFF"/>`);
 
@@ -246,7 +246,7 @@
 
     // Footer footnote inside SVG (publication quality)
     const foot = `EBICglasso (γ = ${result.summary.gamma}, λ = ${result.summary.optimal_lambda}) · N = ${result.summary.n_complete} · ${result.summary.n_edges} ${labels.edgesWord || "aristas"} · R̄² = ${(result.summary.mean_predictability_r2 * 100).toFixed(1)} % · ${labels.ringNote || "Anillo exterior = R² (ámbar = nodo puente)"}`;
-    svgParts.push(`<text x="16" y="${height - 10}" font-size="10.5" font-weight="500" fill="#475569">${esc(foot)}</text>`);
+    svgParts.push(`<text x="16" y="${height + 10}" font-size="10.5" font-weight="500" fill="#475569">${esc(foot)}</text>`);
     svgParts.push(`</svg>`);
     return svgParts.join("");
   }

@@ -129,4 +129,11 @@ check("All 5 localized HTML pages exist, link properly, and contain zero OS emoj
   }
 });
 
+check("Downloads receive the drawing with its size, and the kit gets every field the exporter reads", () => {
+  const ui = fs.readFileSync(path.join(ROOT, "shared/studio/bivec-studio-net-ui.js"), "utf8");
+  assert(ui.includes("const svg = currentSvgInfo();") && ui.includes("svgInfo: svg"), "export must pass { svg, widthPx, heightPx }");
+  for (const k of ["moduleId:", "tableHeaders:", "tableTitle:", "methodsText:"]) assert(ui.includes(k), `kit missing ${k}`);
+  assert(!ui.includes("svgMarkup: svg"), "exporter does not read svgMarkup");
+});
+
 console.log(`\nALL ${passed}/${passed} v30.2 PSYCHOMETRIC NETWORK CHECKS PASSED!`);

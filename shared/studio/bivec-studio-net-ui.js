@@ -562,9 +562,18 @@ print("Global R2:", res["summary"]["mean_predictability_r2"])`;
         : CHARTS.renderNetworkSvg(state.result, { activeNodeIdx: state.activeNodeIdx, uiLabels });
     }
 
+    // El exportador necesita el dibujo con sus medidas, no solo el texto del SVG.
+    function currentSvgInfo() {
+      const svg = currentSvgMarkup(), m = /<svg[^>]*\bwidth="([\d.]+)"[^>]*\bheight="([\d.]+)"/.exec(svg);
+      const w = m ? Number(m[1]) : 760, h = m ? Number(m[2]) : 560;
+      return { svg, widthPx: w, heightPx: h, widthMm: 183, heightMm: Math.round(183 * h / w) };
+    }
+
+    const TABLE_1 = { es: "Tabla 1", pt: "Tabela 1", fr: "Tableau 1", de: "Tabelle 1", en: "Table 1" };
+
     async function doExport(kind) {
       if (!state.result || !global.BivecStudioExport) return;
-      const svg = currentSvgMarkup();
+      const svg = currentSvgInfo();
       const base = "BIVEC_Red_Psicometrica";
       if (kind === "png") {
         await global.BivecStudioExport.downloadFreePng(svg, base + ".png");
@@ -585,7 +594,10 @@ print("Global R2:", res["summary"]["mean_predictability_r2"])`;
           subtitle: `N = ${state.result.summary.n_complete} · ${state.result.summary.n_nodes} nodos · ${state.result.summary.n_edges} aristas`,
           headers,
           rows: tableRows,
-          apaParagraph: apa,
+          methodsText: apa,
+          lang,
+          toolSlug: "psicometria-redes",
+          tableNumber: TABLE_1[lang] || "Table 1",
           note: T.caveat
         });
         const blob = new Blob([bytes], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
@@ -594,12 +606,18 @@ print("Global R2:", res["summary"]["mean_predictability_r2"])`;
       }
       if (kind === "zip") {
         await global.BivecStudioExport.exportAntiReviewerZip({
+          moduleId: "psychometric_network",
           baseName: base,
-          svgMarkup: svg,
-          title: "BIVEC Studio — Psychometric Network Analysis (EBICglasso)",
-          headers,
+          bundleTitle: "BIVEC Studio — Psychometric Network Analysis (EBICglasso)",
+          outLang: lang,
+          svgInfo: svg,
+          datasetRows: state.result.summary.n_complete,
+          tableNumber: TABLE_1[lang] || "Table 1",
+          tableTitle: `EBICglasso · N = ${state.result.summary.n_complete}`,
+          tableHeaders: headers,
           tableRows,
-          apaParagraph: apa,
+          tableNote: T.caveat,
+          methodsText: apa,
           rScript: buildRScript(state.result),
           pyScript: buildPyScript(state.result)
         });
@@ -885,7 +903,16 @@ print("Global R2:", res["summary"]["mean_predictability_r2"])`;
       });
 
       root.querySelectorAll("[data-exp]").forEach(btn => {
-        btn.addEventListener("click", () => doExport(btn.dataset.exp));
+        btn.addEventListener("click", async () => {
+          btn.disabled = true;
+          try { await doExport(btn.dataset.exp); }
+          catch (e) {
+            console.error("export", btn.dataset.exp, e);
+            const t = btn.textContent;
+            btn.textContent = { es: "No se pudo. Reintenta", pt: "Não foi possível. Tente de novo", en: "Failed. Try again", fr: "Échec. Réessayez", de: "Fehler. Erneut versuchen" }[lang] || "Failed. Try again";
+            setTimeout(() => { btn.textContent = t; }, 3000);
+          } finally { btn.disabled = false; }
+        });
       });
 
       root.querySelectorAll("[data-copy-txt]").forEach(btn => {
