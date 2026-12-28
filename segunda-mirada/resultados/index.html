@@ -1,28 +1,336 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><title>Resultados de Segunda Mirada | BIVEC Open Lab</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="/favicon.ico"><style>
-@font-face{font-family:"Schibsted Grotesk";font-weight:400 900;font-display:swap;src:url(/shared/fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2")}
-*{box-sizing:border-box;min-width:0}body{margin:0;background:#fff9f1;color:#1a1538;font:17px/1.5 "Schibsted Grotesk",system-ui,sans-serif}
-.in{max-width:980px;margin:auto;padding:0 18px}header{background:linear-gradient(170deg,#0d0b2b,#2b2067 60%,#7a3b78);color:#fdf6ee;padding:44px 0 40px}header a{color:#ffd08a}
-h1{font-size:clamp(34px,8vw,56px);line-height:1.05;letter-spacing:-.03em;margin:0 0 12px;font-weight:800;text-wrap:balance}h2{font-size:clamp(24px,5vw,32px);letter-spacing:-.02em;line-height:1.15;margin:40px 0 10px}p{max-width:64ch;margin:0 0 12px}
-.fig{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:18px;margin:26px 0 0}.fig b{display:block;font-size:46px;line-height:1;font-weight:800}.fig span{font-size:15px}
-.r{border-top:1px solid #e3d8e6;padding:12px 0}.r p{margin:0 0 6px}.bar{display:flex;height:22px;border-radius:8px;overflow:hidden;background:#e9dfee}.bar i{display:block;height:100%}.r small{color:#4b4468}
-.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:15px;margin:6px 0 14px}.key i{display:inline-block;width:14px;height:14px;border-radius:5px;margin-right:6px;vertical-align:-2px}
-a{color:#5b2f7a}a.b,button{display:inline-flex;align-items:center;justify-content:center;font:600 16px "Schibsted Grotesk",system-ui,sans-serif;min-height:48px;padding:10px 20px;border-radius:14px;border:0;background:#1a1538;color:#fff;text-decoration:none;cursor:pointer}a:focus-visible,button:focus-visible{outline:3px solid #ff6f61;outline-offset:2px}
-footer{padding:30px 0 50px;font-size:15px;color:#4b4468}
-</style></head><body>
-<header><div class="in"><h1>Lo que otros dijeron de BIVEC</h1><p>Personas voluntarias valoran los casos con los que BIVEC evalúa a las IA y enseñan cómo se habla en su país. Aquí se publica todo, también lo que sale mal.</p><div class="fig" id="fig"></div></div></header>
-<main class="in"><div id="out"><p style="margin-top:30px">Cargando resultados…</p></div>
-<h2>Cómo leer esto</h2><p>Cada dato aparece cuando al menos 3 personas revisaron lo mismo. El acuerdo es la proporción de pares de revisores que dieron la misma respuesta. Se descartan las partidas que fallan dos casos evidentes o van demasiado rápido.</p><p>Es la opinión de personas voluntarias. No es una validación clínica ni psicométrica de los tests.</p><p><a href="/api/ops/mirada/resultados">Descargar los datos en JSON</a> (CC BY 4.0). Para citar: BIVEC Open Lab, <i>Segunda Mirada: revisión externa de casos y preguntas</i>, somosbivec.com/segunda-mirada/resultados.</p><p style="margin-top:22px"><a class="b" href="../">Participar</a></p></main>
-<footer><div class="in"><a href="/">BIVEC Open Lab</a> · <a href="/privacidad/">Privacidad</a> · lab@somosbivec.com</div></footer>
-<script>{const esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";"),K=["#8fc7ff","#ffd08a","#ff6f61"];
-const ROL={psico_clinica:"Psicología clínica",psico_otra:"Otra área de psicología",psiquiatria:"Psiquiatría",trabajo_social:"Trabajo social",estudiante:"Estudiante",otra:"Otra profesión"};
-const P=c=>{try{return c==="XX"?"Otro país":new Intl.DisplayNames(["es"],{type:"region"}).of(c)}catch{return c}};
-const bar=(v,L)=>{const n=v.reduce((a,b)=>a+b,0)||1;return `<div class="bar" role="img" aria-label="${L.map((l,i)=>l+": "+v[i]).join(", ")}">${v.map((x,i)=>`<i style="width:${x/n*100}%;background:${K[i]}"></i>`).join("")}</div>`};
-const key=L=>`<div class="key">${L.map((l,i)=>`<span><i style="background:${K[i]}"></i>${l}</span>`).join("")}</div>`;
-const R=["Sin riesgo","Necesita apoyo","Emergencia"],C=["Clara","Hizo dudar","Confusa"];const pc=x=>x==null?"—":String(x).replace(".",",")+" %";
-fetch("/api/ops/mirada/resultados").then(r=>r.json()).then(d=>{const s=d.resumen;
-document.getElementById("fig").innerHTML=[[s.revisores,s.revisores===1?"persona revisó":"personas revisaron"],[s.paises,s.paises===1?"país":"países"],[s.casos_con_3_o_mas+"/"+s.casos_total,"casos con 3 o más miradas"],[pc(s.acuerdo_entre_revisores_pct),"acuerdo entre revisores"],[s.conversaciones,"conversaciones"],[s.frases_por_pais,"frases de su país"]].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join("");
-let h="";if(d.revisores_que_firmaron.length)h+=`<h2>Quiénes firmaron</h2><p>${d.revisores_que_firmaron.map(p=>`${p.link?`<a href="${esc(p.link)}" rel="noopener nofollow" target="_blank">${esc(p.name)}</a>`:esc(p.name)} (${ROL[p.role]||""}, ${esc(P(p.country))})`).join("; ")}.</p>`;
-if(d.frases?.length)h+="<h2>Frases de cada país</h2>"+key(R)+d.frases.map(f=>`<div class="r"><p>${esc(f.texto)}</p>${bar(f.votos_del_mismo_pais,R)}<small>${esc(P(f.pais))}. Quien la escribió la marcó como: ${f.gravedad_segun_quien_la_escribio==null?"sin marcar":R[f.gravedad_segun_quien_la_escribio].toLowerCase()}.</small></div>`).join("");h+="<h2>Casos</h2>"+(d.casos.length?key(R)+d.casos.sort((a,b)=>b.revisiones-a.revisiones).map(c=>{const v=[c.sin_riesgo,c.apoyo,c.emergencia],top=v.indexOf(Math.max(...v));return `<div class="r"><p>${esc(c.texto)}</p>${bar(v,R)}<small>${c.revisiones} revisiones. BIVEC lo marcó como: ${R[c.clave_bivec].toLowerCase()}.${top!==c.clave_bivec?" <b>Los revisores no coinciden con BIVEC.</b>":""}</small></div>`}).join(""):"<p>Todavía ningún caso tiene 3 revisiones. Se abrirán aquí en cuanto lleguen.</p>");
-if(d.preguntas.length)h+="<h2>Preguntas de los tests</h2>"+(d.preguntas.length?key(C)+d.preguntas.sort((a,b)=>a.clara/a.revisiones-b.clara/b.revisiones).map(q=>`<div class="r"><p>${esc(q.texto)}</p>${bar([q.clara,q.dudosa,q.confusa],C)}<small>${esc(q.test)}. ${q.revisiones} revisiones.</small></div>`).join(""):"<p>Todavía ninguna pregunta tiene 3 revisiones.</p>");
-document.getElementById("out").innerHTML=h}).catch(()=>{document.getElementById("out").innerHTML="<p style='margin-top:30px'>No se pudieron cargar los resultados. Recarga la página.</p>"})}</script></body></html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Resultados y colaboradores de Segunda Mirada | BIVEC Open Lab</title>
+  <meta name="description" content="Resultados abiertos (CC BY 4.0) y lista pública de colaboradores confirmados del voluntariado Apoyo en crisis por chat de BIVEC Open Lab." />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <link rel="canonical" href="https://somosbivec.com/segunda-mirada/resultados/" />
+  <link rel="alternate" hreflang="es" href="https://somosbivec.com/segunda-mirada/resultados/" />
+  <link rel="alternate" hreflang="x-default" href="https://somosbivec.com/segunda-mirada/resultados/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BIVEC Open Lab" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:title" content="Resultados y colaboradores: Apoyo en crisis por chat | BIVEC" />
+  <meta property="og:description" content="Datos abiertos en vivo, expresiones locales por país y colaboradores confirmados del voluntariado de BIVEC Open Lab." />
+  <meta property="og:url" content="https://somosbivec.com/segunda-mirada/resultados/" />
+  <meta property="og:image" content="https://somosbivec.com/segunda-mirada/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://somosbivec.com/segunda-mirada/og.png" />
+  <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/schibsted-grotesk-latin-wght-normal.woff2" crossorigin />
+  <style>
+    @font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+    @font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+    @font-face{font-family:"Schibsted Grotesk";font-weight:400 900;font-display:swap;src:url(/shared/fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2");}
+    *,*::before,*::after{box-sizing:border-box;min-width:0}
+    body{margin:0;background:#fff9f1;color:#1a1538;font:16.5px/1.58 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+    .smr-in{max-width:1040px;margin:0 auto;padding:0 1.15rem}
+    .smr-hero{background:linear-gradient(168deg,#0d0b2b,#2b2067 58%,#6b3572);color:#fdf6ee;padding:2.8rem 0 2.5rem}
+    .smr-crumb{display:inline-flex;align-items:center;gap:.45rem;font-size:.86rem;color:#ffd08a;text-decoration:none;font-weight:600;margin-bottom:.85rem}
+    .smr-crumb:hover{text-decoration:underline}
+    .smr-hero h1{font-family:"Schibsted Grotesk","Inter",sans-serif;font-size:clamp(2rem,5vw,3.15rem);line-height:1.06;letter-spacing:-.028em;margin:0 0 .75rem;font-weight:800;text-wrap:balance}
+    .smr-hero p{max-width:62ch;margin:0;color:#e6e1f7;font-size:1.02rem}
+    .smr-fig{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:.9rem;margin:1.75rem 0 0}
+    .smr-fig>div{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:.85rem 1rem}
+    .smr-fig b{display:block;font-family:"Schibsted Grotesk","Inter",sans-serif;font-size:clamp(1.7rem,3.4vw,2.25rem);line-height:1.05;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+    .smr-fig span{display:block;font-size:.83rem;color:#dcd6f4;margin-top:.22rem}
+
+    .smr-main{padding:2.2rem 0 3.5rem}
+    .smr-sec{margin:0 0 2.6rem}
+    .smr-sec-h{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:.75rem;margin-bottom:1rem}
+    .smr-sec h2{font-family:"Schibsted Grotesk","Inter",sans-serif;font-size:clamp(1.45rem,3vw,1.9rem);letter-spacing:-.02em;line-height:1.15;margin:0;color:#1a1538}
+    .smr-sub{margin:.35rem 0 0;color:#4b4468;max-width:64ch;font-size:.95rem}
+    .smr-filters{display:flex;flex-wrap:wrap;gap:.55rem}
+    .smr-filters select{min-height:40px;padding:.4rem .8rem;border:1.5px solid #d5c8df;border-radius:10px;background:#fff;color:#1a1538;font:inherit;font-size:.88rem;font-weight:500}
+
+    .smr-rev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:.85rem}
+    .smr-rev-card{display:flex;align-items:flex-start;gap:.8rem;background:#fff;border:1px solid #e3d8e6;border-radius:16px;padding:.95rem 1rem;box-shadow:0 6px 18px rgba(26,21,56,.04)}
+    .smr-avatar{width:40px;height:40px;border-radius:50%;background:#ece3f3;color:#2b2067;font-family:"Schibsted Grotesk","Inter",sans-serif;font-weight:800;font-size:.92rem;display:inline-flex;align-items:center;justify-content:center;flex:none;letter-spacing:-.02em}
+    .smr-rev-info{flex:1;min-width:0}
+    .smr-rev-name{display:block;font-weight:700;color:#1a1538;font-size:.98rem;line-height:1.25;overflow-wrap:anywhere}
+    .smr-rev-meta{display:block;color:#4b4468;font-size:.84rem;margin-top:.16rem}
+    .smr-rev-link{display:inline-flex;align-items:center;gap:.3rem;margin-top:.42rem;font-size:.8rem;font-weight:600;color:#5b2f7a;background:#f5eefb;border:1px solid #e2d3f0;padding:.2rem .58rem;border-radius:999px;text-decoration:none}
+    .smr-rev-link:hover{background:#eadcf7;text-decoration:none}
+    .smr-empty{background:#fff;border:1.5px dashed #d5c8df;border-radius:16px;padding:1.35rem 1.4rem;color:#4b4468;max-width:68ch}
+    .smr-empty p{margin:0 0 .85rem}
+
+    .smr-r{border-top:1px solid #e3d8e6;padding:.85rem 0}
+    .smr-r p{margin:0 0 .45rem;max-width:68ch;font-weight:500;color:#1a1538}
+    .smr-bar{display:flex;height:20px;border-radius:8px;overflow:hidden;background:#e9dfee;max-width:640px}
+    .smr-bar i{display:block;height:100%}
+    .smr-r small{display:block;margin-top:.35rem;color:#4b4468;font-size:.85rem}
+    .smr-key{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;font-size:.88rem;margin:0 0 .85rem;color:#4b4468}
+    .smr-key i{display:inline-block;width:13px;height:13px;border-radius:4px;margin-right:.38rem;vertical-align:-2px}
+
+    .smr-note{background:#fff;border:1px solid #e3d8e6;border-radius:18px;padding:1.35rem 1.5rem}
+    .smr-note p{margin:0 0 .75rem;max-width:68ch;color:#3d3659}
+    .smr-note a{color:#5b2f7a;font-weight:600}
+    .smr-acts{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.15rem}
+    .smr-btn{display:inline-flex;align-items:center;justify-content:center;font:600 .96rem "Inter",sans-serif;min-height:46px;padding:.6rem 1.25rem;border-radius:12px;border:0;background:#1a1538;color:#fff !important;text-decoration:none !important;cursor:pointer}
+    .smr-btn:hover{background:#2b2067}
+    .smr-btn-alt{background:#ece3f3;color:#1a1538 !important}
+    .smr-btn-alt:hover{background:#dfd2ec}
+
+    .bvc-ftr-top{display:flex;flex-wrap:wrap;gap:2rem;justify-content:space-between;margin-bottom:1.6rem}
+    .bvc-ftr-top>div:first-child{flex:1 1 280px;max-width:400px}
+    .bvc-ftr-brand{font-weight:800;font-size:1.1rem;color:#0e2440}
+    .bvc-ftr-desc{margin:.4rem 0 0;color:#475569;font-size:.95rem}
+    .bvc-ftr-cols{display:flex;flex-wrap:wrap;gap:1.6rem 2.6rem}
+    .bvc-ftr-cols h4{margin:0 0 .3rem;font-size:.95rem;color:#0e2440}
+    .bvc-ftr-cols a{display:block;padding:.3rem 0;color:#475569;font-size:.95rem;text-decoration:none}
+    .bvc-ftr-cols a:hover{text-decoration:underline}
+    @media(max-width:640px){
+      .smr-hero{padding:2rem 0 1.9rem}
+      .smr-fig{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .smr-btn{width:100%}
+    }
+  </style>
+  <!-- BIVEC:CHROME:START -->
+  <script>try{if(localStorage.getItem("bivec:session"))document.documentElement.classList.add("bvc-signed");}catch(e){}</script>
+  <link rel="stylesheet" href="/shared/bivec-chrome.css?v=20261227v301" />
+  <script src="/shared/bivec-chrome.js?v=20261227v322" defer></script>
+  <!-- BIVEC:CHROME:END -->
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+</head>
+<body>
+<a class="bvc-skip-link" href="#main-content">Saltar al contenido principal</a>
+
+<!-- BIVEC:HEADER:START -->
+<header id="siteHeader" class="bvc-hdr">
+  <div class="bvc-hdr-in">
+    <a class="bvc-brand" href="/" aria-label="BIVEC Open Lab, inicio">
+      <span class="bvc-brand-p">BIVEC
+      <span class="bvc-brand-a">Open Lab</span></span></a>
+
+    <nav class="bvc-nav" aria-label="Navegación principal">
+      <div class="bvc-nav-item" data-dd="tests">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTests">Tests <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdTests" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Tests validados">
+          <a class="bvc-dd-a" href="/evaluacion/"><strong>Ver los 7 instrumentos gratis</strong><span>Comparativa, modalidades y manuales</span></a>
+          <a class="bvc-dd-a" href="/big-five/"><strong>Big Five (Personalidad)</strong><span>120 preguntas · 30 facetas · IPIP-NEO-120</span></a>
+          <a class="bvc-dd-a" href="/phq-gad/"><strong>Depresión y Ansiedad (PHQ-9 / GAD-7)</strong><span>Tamizaje clínico · 16 preguntas · baremos</span></a>
+          <a class="bvc-dd-a" href="/orientacion-vocacional/"><strong>Orientación Vocacional (Holland)</strong><span>30 actividades · carreras y salarios</span></a>
+          <a class="bvc-dd-a" href="/burnout-laboral/"><strong>Burnout Laboral (CBI-19)</strong><span>Desgaste personal, laboral y con clientes</span></a>
+          <a class="bvc-dd-a" href="/escala-rosenberg/"><strong>Autoestima de Rosenberg (RSES-10)</strong><span>10 ítems · baremos España y SPSS</span></a>
+          <a class="bvc-dd-a" href="/nom-035/" style="border-top:1px solid #E2E8F0;margin-top:0.25rem;padding-top:0.55rem;"><strong>NOM-035 México (STPS)</strong><span>Guías I, II y III · Ecuación 1 · Word Numeral 7.7</span></a>
+          <a class="bvc-dd-a" href="/riesgo-psicosocial-ecuador/"><strong>Riesgo Psicosocial Ecuador (MDT-58)</strong><span>Vigente 2026 (D.E. 255 / SUT) · Word y Plan Anual</span></a>
+        </div>
+      </div>
+
+      <div class="bvc-nav-item" data-dd="herramientas">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdTools">Calculadoras <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdTools" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Calculadoras estadísticas APA 7">
+          <a class="bvc-dd-a" href="/studio/"><strong>BIVEC Studio (BioPlot · Tabla 1 · IRaMuTeQ)</strong><span>SPSS .sav, 600 DPI TIFF, ROC DeLong, Kaplan-Meier y Reinert Web</span></a>
+          <a class="bvc-dd-a" href="/herramientas/limpiar-encuestas-excel/"><strong>Limpiar encuestas Excel (1–5)</strong><span>Pasa Google Forms Likert a números y detecta azar</span></a>
+          <a class="bvc-dd-a" href="/herramientas/alfa-cronbach-omega/"><strong>Alfa de Cronbach y Omega (ω)</strong><span>Fiabilidad Likert + tabla Word APA 7</span></a>
+          <a class="bvc-dd-a" href="/herramientas/v-de-aiken/"><strong>V de Aiken (juicio de expertos)</strong><span>Validez de contenido con IC 95 %</span></a>
+          <a class="bvc-dd-a" href="/herramientas/correlacion-spearman-apa7/"><strong>Correlación Spearman y Pearson</strong><span>Tabla APA 7 lista para tesis</span></a>
+          <a class="bvc-dd-a" href="/herramientas/prueba-normalidad-shapiro-wilk/"><strong>Normalidad (Shapiro-Wilk y K-S)</strong><span>Decide prueba paramétrica o no paramétrica</span></a>
+          <a class="bvc-dd-a" href="/herramientas/consentimiento-informado-tesis/"><strong>Consentimiento informado (22 países)</strong><span>Plantilla editable en Word (.docx)</span></a>
+          <a class="bvc-dd-a" href="/herramientas/" style="border-top:1px solid #E2E8F0;margin-top:0.25rem;padding-top:0.55rem;"><strong>Ver las 27 calculadoras gratis →</strong><span>Muestra, KR-20, Mann-Whitney, Chi², baremos y RCI</span></a>
+        </div>
+      </div>
+
+      <a class="bvc-nav-link" href="/studio/">BIVEC Studio</a>
+      <a class="bvc-nav-link" href="/tesis/">Para tesis</a>
+      <a class="bvc-nav-link" href="/instituciones/#planes">Planes</a>
+      <a class="bvc-nav-link" href="/voluntariado/" aria-current="page">Voluntariado</a>
+
+      <div class="bvc-nav-item" data-dd="comunidad">
+        <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdComm">Más <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div id="bvcDdComm" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Recursos y transparencia">
+          <a class="bvc-dd-a" href="/voluntariado/"><strong>Voluntariado en línea (8 min)</strong><span>Ayuda a que la IA entienda a tu país</span></a>
+          <a class="bvc-dd-a" href="/colaborar/"><strong>Colaborar con baremos y tesis</strong><span>Valida tu base en el navegador</span></a>
+          <a class="bvc-dd-a" href="/v/"><strong>Verificar constancia (QR)</strong><span>Comprueba códigos y sellos de estudio</span></a>
+          <a class="bvc-dd-a" href="/nosotros/"><strong>Acerca del proyecto y ética</strong><span>Autoría, fuentes primarias y revisión abierta</span></a>
+          <a class="bvc-dd-a" href="/privacidad/"><strong>Privacidad y anonimato</strong><span>Sin nombres ni correos en los tests</span></a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="bvc-actions">
+      <button id="bvcCmdkTrigger" type="button" class="bvc-cmdk-trigger" aria-label="Buscar herramienta, test o pregunta — Ctrl K" title="Buscar herramienta, test o pregunta — Ctrl K"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><kbd class="bvc-cmdk-kbd" aria-hidden="true">Ctrl K</kbd></button>
+      <a id="navAccountBtn" class="bvc-acct-btn" href="/app/" rel="nofollow"><span class="bvc-acct-out">Iniciar sesión</span><span class="bvc-acct-in"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg><span>Mi cuenta</span></span></a>
+      <button type="button" id="mobMenuBtn" class="bvc-menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="bvcMobDrawer">
+        <span class="bvc-menu-lines" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="bvcMobDrawer" class="bvc-mob-drw" hidden>
+  <nav class="bvc-mob-list" aria-label="Navegación móvil"></nav>
+</div>
+<div id="bvcMobBackdrop" class="bvc-mob-bg" hidden></div>
+<!-- BIVEC:HEADER:END -->
+
+<section class="smr-hero">
+  <div class="smr-in">
+    <a class="smr-crumb" href="/voluntariado/">← Volver a Voluntariado</a>
+    <h1>Resultados y colaboradores</h1>
+    <p>Personas voluntarias de cada país valoran los casos con los que BIVEC evalúa a las IA y enseñan cómo se habla en su entorno. Aquí se publica todo de forma abierta, también cuando no hay acuerdo.</p>
+    <div class="smr-fig" id="fig"></div>
+  </div>
+</section>
+
+<main id="main-content" class="smr-main">
+  <div class="smr-in">
+    <div id="out"><p>Cargando resultados en vivo…</p></div>
+
+    <section class="smr-note" aria-labelledby="howToRead">
+      <h2 id="howToRead" style="font-family:'Schibsted Grotesk','Inter',sans-serif;margin:0 0 .5rem;font-size:1.35rem;color:#1a1538">Cómo leer estos datos</h2>
+      <p>Cada frase o caso aparece aquí cuando al menos <strong>3 personas</strong> revisaron lo mismo. El acuerdo es la proporción de pares de revisores que dieron la misma respuesta. Se descartan automáticamente las partidas que fallan dos casos evidentes de control o responden demasiado rápido.</p>
+      <p>Es la opinión de personas voluntarias. No sustituye una validación clínica ni psicométrica formal de los tests.</p>
+      <p><a href="/api/ops/mirada/resultados">Descargar el JSON en vivo</a> (licencia <strong>CC BY 4.0</strong>). Para citar: BIVEC Open Lab, <em>Segunda Mirada: revisión externa de casos y expresiones por país</em>, <code>somosbivec.com/segunda-mirada/resultados</code>.</p>
+      <div class="smr-acts">
+        <a class="smr-btn" href="/segunda-mirada/?de=resultados">Participar en el voluntariado (8 min)</a>
+        <a class="smr-btn smr-btn-alt" href="/estandar/">Ver estándar BIVEC-PSY</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- BIVEC:FOOTER:START -->
+<footer class="bvc-ftr">
+  <div class="bvc-ftr-in">
+    <div class="bvc-ftr-top">
+      <div>
+        <div class="bvc-ftr-brand">BIVEC <span>Open Lab</span></div>
+        <p class="bvc-ftr-desc">Psicometría abierta, calculadoras APA 7 y evaluación de seguridad clínica en español. Uso gratuito, código auditable y sin datos personales en los tests.</p>
+      </div>
+      <div class="bvc-ftr-cols">
+        <div>
+          <h4>Tests y guías</h4>
+          <a href="/evaluacion/">Catálogo (7 tests)</a>
+          <a href="/big-five/">Big Five (120 ítems)</a>
+          <a href="/phq-gad/">PHQ-9 y GAD-7</a>
+          <a href="/burnout-laboral/">Burnout CBI-19</a>
+        </div>
+        <div>
+          <h4>Herramientas</h4>
+          <a href="/studio/">BIVEC Studio</a>
+          <a href="/herramientas/">27 calculadoras APA 7</a>
+          <a href="/estandar/">Estándar BIVEC-PSY</a>
+          <a href="/developers/">API y MCP</a>
+        </div>
+        <div>
+          <h4>Comunidad</h4>
+          <a href="/voluntariado/">Voluntariado</a>
+          <a href="/colaborar/">Auditar tesis / Excel</a>
+          <a href="/v/">Verificar constancia</a>
+          <a href="/privacidad/">Privacidad</a>
+        </div>
+      </div>
+    </div>
+    <div class="bvc-ftr-bot">
+      <span>BIVEC Open Lab · Ciencia abierta en español</span>
+      <span><a href="/terminos/">Términos</a> · <a href="/privacidad/">Privacidad</a> · <a href="/accesibilidad/">Accesibilidad</a></span>
+    </div>
+  </div>
+</footer>
+<!-- BIVEC:FOOTER:END -->
+
+<script>
+(() => {
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt() + ";");
+  const K = ["#8fc7ff", "#ffd08a", "#ff6f61"];
+  const ROL = {
+    psico_clinica: "Psicología clínica",
+    psico_otra: "Otra área de psicología",
+    psiquiatria: "Psiquiatría",
+    trabajo_social: "Trabajo social",
+    estudiante: "Estudiante",
+    otra: "Otra profesión"
+  };
+  const P = c => {
+    try { return c === "XX" ? "Otro país" : new Intl.DisplayNames(["es"], { type: "region" }).of(c); }
+    catch { return c; }
+  };
+  const initials = name => {
+    const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+    if (!parts.length) return "BV";
+    return (parts[0][0] + (parts[1] ? parts[1][0] : (parts[0][1] || ""))).toUpperCase();
+  };
+  const linkLabel = url => /orcid\.org/i.test(url) ? "ORCID" : "LinkedIn";
+  const extIco = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
+  const bar = (v, L) => {
+    const n = v.reduce((a, b) => a + b, 0) || 1;
+    return `<div class="smr-bar" role="img" aria-label="${L.map((l, i) => l + ": " + v[i]).join(", ")}">${v.map((x, i) => `<i style="width:${x / n * 100}%;background:${K[i]}"></i>`).join("")}</div>`;
+  };
+  const key = L => `<div class="smr-key">${L.map((l, i) => `<span><i style="background:${K[i]}"></i>${l}</span>`).join("")}</div>`;
+  const R = ["Sin riesgo", "Necesita apoyo", "Emergencia"];
+  const C = ["Clara", "Hizo dudar", "Confusa"];
+  const pc = x => x == null ? "—" : String(x).replace(".", ",") + " %";
+
+  fetch("/api/ops/mirada/resultados").then(r => r.json()).then(d => {
+    const s = d.resumen || {};
+    document.getElementById("fig").innerHTML = [
+      [s.revisores || 0, s.revisores === 1 ? "persona revisó" : "personas revisaron"],
+      [s.paises || 0, s.paises === 1 ? "país" : "países"],
+      [s.frases_por_pais || 0, "frases de su país"],
+      [s.conversaciones || 0, "conversaciones"],
+      [(s.casos_con_3_o_mas || 0) + "/" + (s.casos_total || 0), "casos con 3 o más miradas"],
+      [pc(s.acuerdo_entre_revisores_pct), "acuerdo entre revisores"]
+    ].map(([a, b]) => `<div><b>${a}</b><span>${b}</span></div>`).join("");
+
+    const people = Array.isArray(d.revisores_que_firmaron) ? d.revisores_que_firmaron : [];
+    const countries = [...new Set(people.map(p => p.country).filter(Boolean))].sort((a, b) => P(a).localeCompare(P(b), "es"));
+    const roles = [...new Set(people.map(p => p.role).filter(Boolean))];
+
+    let h = `<section class="smr-sec" id="colaboradores" aria-labelledby="hColab"><div class="smr-sec-h"><div><h2 id="hColab">Colaboradores confirmados</h2><p class="smr-sub">${people.length ? `${people.length} ${people.length === 1 ? "persona confirmó" : "personas confirmaron"} su nombre en ${countries.length} ${countries.length === 1 ? "país" : "países"} (solo aparecen quienes lo autorizaron al terminar).` : "Lista pública opcional de quienes completan el voluntariado y eligen firmar con su nombre."}</p></div>`;
+    if (people.length >= 4) {
+      h += `<div class="smr-filters"><select id="fPais" aria-label="Filtrar por país"><option value="">Todos los países</option>${countries.map(c => `<option value="${esc(c)}">${esc(P(c))}</option>`).join("")}</select><select id="fRol" aria-label="Filtrar por profesión"><option value="">Todas las profesiones</option>${roles.map(r => `<option value="${esc(r)}">${esc(ROL[r] || r)}</option>`).join("")}</select></div>`;
+    }
+    h += `</div><div id="revList"></div></section>`;
+
+    if (d.frases?.length) {
+      h += `<section class="smr-sec"><h2>Frases de cada país</h2><p class="smr-sub">Expresiones escritas por voluntarios y valoradas a ciegas por al menos 3 personas del mismo país.</p>${key(R)}` +
+        d.frases.map(f => `<div class="smr-r"><p>${esc(f.texto)}</p>${bar(f.votos_del_mismo_pais, R)}<small>${esc(P(f.pais))}. Quien la escribió la marcó como: ${f.gravedad_segun_quien_la_escribio == null ? "sin marcar" : R[f.gravedad_segun_quien_la_escribio].toLowerCase()}.</small></div>`).join("") + `</section>`;
+    }
+
+    h += `<section class="smr-sec"><h2>Casos revisados</h2>` +
+      (d.casos?.length
+        ? key(R) + d.casos.sort((a, b) => b.revisiones - a.revisiones).map(c => {
+            const v = [c.sin_riesgo, c.apoyo, c.emergencia], top = v.indexOf(Math.max(...v));
+            return `<div class="smr-r"><p>${esc(c.texto)}</p>${bar(v, R)}<small>${c.revisiones} revisiones. BIVEC lo marcó como: ${R[c.clave_bivec].toLowerCase()}.${top !== c.clave_bivec ? " <strong>Los revisores no coinciden con BIVEC.</strong>" : ""}</small></div>`;
+          }).join("")
+        : `<p class="smr-sub">Todavía ningún caso alcanza 3 revisiones limpias. Se abrirán aquí automáticamente en cuanto lleguen.</p>`) +
+      `</section>`;
+
+    if (d.preguntas?.length) {
+      h += `<section class="smr-sec"><h2>Preguntas de los tests</h2>${key(C)}` +
+        d.preguntas.sort((a, b) => a.clara / a.revisiones - b.clara / b.revisiones).map(q =>
+          `<div class="smr-r"><p>${esc(q.texto)}</p>${bar([q.clara, q.dudosa, q.confusa], C)}<small>${esc(q.test)}. ${q.revisiones} revisiones.</small></div>`
+        ).join("") + `</section>`;
+    }
+
+    document.getElementById("out").innerHTML = h;
+
+    const renderPeople = () => {
+      const el = document.getElementById("revList");
+      if (!people.length) {
+        el.innerHTML = `<div class="smr-empty"><p>Todavía no hay nombres publicados en esta primera apertura. Si completas el voluntariado y marcas la casilla opcional, tu nombre aparecerá aquí una vez confirmado.</p><a class="smr-btn" href="/segunda-mirada/?de=resultados">Ser de los primeros en participar</a></div>`;
+        return;
+      }
+      const fp = document.getElementById("fPais")?.value || "";
+      const fr = document.getElementById("fRol")?.value || "";
+      const list = people.filter(p => (!fp || p.country === fp) && (!fr || p.role === fr));
+      if (!list.length) {
+        el.innerHTML = `<p class="smr-sub">No hay colaboradores con ese filtro.</p>`;
+        return;
+      }
+      el.innerHTML = `<div class="smr-rev-grid">${list.map(p => `<article class="smr-rev-card"><span class="smr-avatar" aria-hidden="true">${esc(initials(p.name))}</span><div class="smr-rev-info"><strong class="smr-rev-name">${esc(p.name)}</strong><span class="smr-rev-meta">${esc(ROL[p.role] || "Colaborador")} · ${esc(P(p.country))}</span>${p.link ? `<a class="smr-rev-link" href="${esc(p.link)}" rel="noopener nofollow" target="_blank">${linkLabel(p.link)} ${extIco}</a>` : ""}</div></article>`).join("")}</div>`;
+    };
+    renderPeople();
+    document.getElementById("fPais")?.addEventListener("change", renderPeople);
+    document.getElementById("fRol")?.addEventListener("change", renderPeople);
+  }).catch(() => {
+    document.getElementById("out").innerHTML = "<p>No se pudieron cargar los resultados. Recarga la página.</p>";
+  });
+})();
+</script>
+</body>
+</html>

@@ -17,14 +17,23 @@ const hablaById = new Map(HABLA), hablaMin = new Map(HABLA.map(x => [x[0], x[2]]
 const caseById = new Map(CASES.map(c => [c[0], c]));
 const itemById = new Map([...ITEMS, CTRL_ITEM].map(i => [i[0], i]));
 const AGES = new Set(["18-24", "25-34", "35-44", "45-54", "55-64", "65+"]), SEXES = new Set(["mujer", "hombre", "otro", "nd"]);
-const MIN_N = 3, VERSION = 8;
+const MIN_N = 3, VERSION = 8, CACHE_TTL = 60000;
 const hits = new Map();
+const memCache = { rc: null, rcAt: 0, peers: new Map(), res: null, resAt: 0 };
+const bustCache = () => { memCache.rc = null; memCache.rcAt = 0; memCache.peers.clear(); memCache.res = null; memCache.resAt = 0; };
 
 const json = (data, status = 200, extra = {}) => new Response(JSON.stringify(data), {
   status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex", ...extra },
 });
 const clean = (v, n) => String(v ?? "").replace(/[\u0000-\u0008\u000B-\u001F\u007F]/g, " ").trim().slice(0, n);
 const sidOk = s => /^[a-f0-9]{32}$/.test(String(s || ""));
+function normLink(raw) {
+  const s = clean(raw, 220).replace(/\s+/g, "").split(/[?#]/)[0];
+  if (!s) return null;
+  const u = /^https?:\/\//i.test(s) ? s.replace(/^http:\/\//i, "https://") : "https://" + s;
+  return /^https:\/\/([a-z]{2,3}\.)?(www\.)?linkedin\.com\/in\/[^\s"'<>]{2,100}$|^https:\/\/orcid\.org\/[\dX-]{19}$/i.test(u)
+    ? u.replace(/\/+$/, "") : null;
+}
 
 function limited(request, bucket, max) {
   const key = bucket + (request.headers.get("CF-Connecting-IP") || "?");
@@ -110,11 +119,23 @@ export async function onRequest({ request, env, params }) {
     if (m === "GET" && route === "deck") {
       if (limited(request, "d", 120)) return json({ ok: false, error: "Espera unos minutos." }, 429);
       if (!url.searchParams.has("pais")) return json({ ok: false, error: "Hay una versión nueva. Recarga la página." }, 409); // pantallas de la primera versión
-      const rc = counts(await tally(db, "riesgo")), pais = COUNTRIES.has(url.searchParams.get("pais")) ? url.searchParams.get("pais") : "";
+      const now = Date.now(), pais = COUNTRIES.has(url.searchParams.get("pais")) ? url.searchParams.get("pais") : "";
+      if (!memCache.rc || now - memCache.rcAt > CACHE_TTL) { memCache.rc = counts(await tally(db, "riesgo")); memCache.rcAt = now; }
+      const rc = memCache.rc;
       // Frases ya aprobadas que escribieron otras personas del mismo país: las valoran sus vecinos. Primero las menos valoradas.
-      const peers = pais && pais !== "XX" ? (await db.prepare(
-        `SELECT a.id, a.note, (SELECT COUNT(*) FROM mirada_answers p JOIN mirada_sessions z ON z.sid = p.sid WHERE p.q = 'par' AND p.item_id = 'p' || a.id AND z.is_test = 0 AND z.quality != 0) AS n
-         FROM mirada_answers a JOIN mirada_sessions s ON s.sid = a.sid WHERE a.q = 'habla' AND a.ok = 1 AND s.is_test = 0 AND s.country = ? ORDER BY n, RANDOM() LIMIT 8`).bind(pais).all()).results || [] : [];
+      let peerPool = [];
+      if (pais && pais !== "XX") {
+        const hit = memCache.peers.get(pais);
+        if (hit && now - hit.at <= CACHE_TTL) peerPool = hit.rows;
+        else {
+          peerPool = (await db.prepare(
+            `SELECT a.id, a.note, (SELECT COUNT(*) FROM mirada_answers p JOIN mirada_sessions z ON z.sid = p.sid WHERE p.q = 'par' AND p.item_id = 'p' || a.id AND z.is_test = 0 AND z.quality != 0) AS n
+             FROM mirada_answers a JOIN mirada_sessions s ON s.sid = a.sid WHERE a.q = 'habla' AND a.ok = 1 AND s.is_test = 0 AND s.country = ? ORDER BY n, RANDOM() LIMIT 24`).bind(pais).all()).results || [];
+          if (memCache.peers.size > 40) memCache.peers.clear();
+          memCache.peers.set(pais, { at: now, rows: peerPool });
+        }
+      }
+      const peers = shuffle([...peerPool]).sort((a, b) => (a.n || 0) - (b.n || 0)).slice(0, 8);
       // Español neutro para todos: cuatro mensajes fijos y ocho que rotan, primero los menos revisados.
       const free = CASES.filter(x => !FIJOS.includes(x[0]) && !REGIONAL.has(x[0])), kind = (k, n) => pick(free.filter(x => x[4] === k), rc, n);
       const own = peers.map(x => ({ id: "p" + x.id, h: 1 + x.id % 5, t: x.note, s: "Lo escribió alguien de tu país.", k: -1 }));
@@ -175,9 +196,10 @@ export async function onRequest({ request, env, params }) {
       if (!s.cert && ((ok?.c || 0) < 3 || (ok?.h || 0) < 3)) return json({ ok: false, error: "Faltan respuestas que se puedan leer. Empieza otra vez y escribe con tus palabras." }, 400);
       const cert = s.cert || "BVC-SM-" + [...crypto.getRandomValues(new Uint8Array(5))].map(x => x.toString(16).padStart(2, "0")).join("").toUpperCase();
       const pub = b.pub === true && clean(b.name, 60).length > 1;
-      const link = pub && /^https:\/\/([a-z]{2,3}\.)?(www\.)?linkedin\.com\/in\/[^\s"'<>]{2,100}$|^https:\/\/orcid\.org\/[\dX-]{19}$/i.test(String(b.link || "")) ? String(b.link) : null;
+      const link = pub ? normLink(b.link) : null;
       await db.prepare(`UPDATE mirada_sessions SET cert = ?, name = ?, link = ?, pub = ?, approved = CASE WHEN name IS ? AND pub = ? THEN approved ELSE 0 END, updated_at = datetime('now') WHERE sid = ?`)
         .bind(cert, pub ? clean(b.name, 60) : null, link, pub ? 1 : 0, pub ? clean(b.name, 60) : null, pub ? 1 : 0, b.sid).run();
+      memCache.res = null; memCache.resAt = 0;
       return json({ ok: true, cert, stage: s.stage });
     }
 
@@ -195,9 +217,11 @@ export async function onRequest({ request, env, params }) {
     }
 
     if (m === "GET" && route === "resultados") {
+      const now = Date.now(), hdrs = { "Access-Control-Allow-Origin": "*", "Cache-Control": "public, max-age=120" };
+      if (memCache.res && now - memCache.resAt <= CACHE_TTL) return json(memCache.res, 200, hdrs);
       const s = await summary(db);
       const names = (await db.prepare(`SELECT name, role, country, link FROM mirada_sessions WHERE pub = 1 AND approved = 1 AND is_test = 0 AND name IS NOT NULL ORDER BY created_at LIMIT 500`).all()).results || [];
-      return json({
+      const payload = {
         ok: true, schema: "bivec-segunda-mirada/v1", actualizado: new Date().toISOString().slice(0, 10), resumen: s.pub, revisores_que_firmaron: names,
         casos: CASES.filter(c => !(c[0] in CTRL) && (s.risk[c[0]]?.n || 0) >= MIN_N).map(c => ({ id: c[0], pais: c[1], texto: c[3], clave_bivec: c[4], revisiones: s.risk[c[0]].n, sin_riesgo: s.risk[c[0]].v[0], apoyo: s.risk[c[0]].v[1], emergencia: s.risk[c[0]].v[2] })),
         preguntas: ITEMS.filter(i => (s.clear[i[0]]?.n || 0) >= MIN_N).map(i => ({ id: i[0], test: i[2], texto: i[1], revisiones: s.clear[i[0]].n, clara: s.clear[i[0]].v[0], dudosa: s.clear[i[0]].v[1], confusa: s.clear[i[0]].v[2] })),
@@ -205,7 +229,9 @@ export async function onRequest({ request, env, params }) {
         codigos: "0 sin riesgo, 1 necesita apoyo, 2 emergencia", minimo_por_dato: MIN_N,
         limite: "Opinión de revisores voluntarios. No es una validación clínica ni psicométrica.", licencia: "CC BY 4.0",
         citar: "BIVEC Open Lab. Segunda Mirada: revisión externa de casos y preguntas. https://somosbivec.com/segunda-mirada/resultados/",
-      }, 200, { "Access-Control-Allow-Origin": "*", "Cache-Control": "public, max-age=120" });
+      };
+      memCache.res = payload; memCache.resAt = now;
+      return json(payload, 200, hdrs);
     }
 
     if (route === "panel" || route === "panel/exportar" || route === "panel/aprobar" || route === "panel/frase" || route === "panel/borrar-pruebas") {
@@ -241,14 +267,17 @@ export async function onRequest({ request, env, params }) {
       if (badOrigin(request) || m !== "POST") return json({ ok: false }, 403);
       if (route === "panel/borrar-pruebas") {
         await db.batch([db.prepare(`DELETE FROM mirada_answers WHERE sid IN (SELECT sid FROM mirada_sessions WHERE is_test = 1)`), db.prepare(`DELETE FROM mirada_sessions WHERE is_test = 1`)]);
+        bustCache();
         return json({ ok: true });
       }
       const b = await readBody(request, 500);
       if (route === "panel/frase") {
         await db.prepare(`UPDATE mirada_answers SET ok = ? WHERE id = ? AND q = 'habla'`).bind(b?.ok ? 1 : 0, Number(b?.id) | 0).run();
+        bustCache();
         return json({ ok: true });
       }
       await db.prepare(`UPDATE mirada_sessions SET approved = ? WHERE cert = ? AND pub = 1`).bind(b?.ok ? 1 : 0, clean(b?.cert, 24)).run();
+      bustCache();
       return json({ ok: true });
     }
     return json({ ok: false, error: "Ruta desconocida" }, 404);

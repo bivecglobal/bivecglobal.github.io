@@ -18,6 +18,7 @@ const files = [
   "voluntariado/voluntariado.css",
   "segunda-mirada/index.html",
   "segunda-mirada/app.js",
+  "segunda-mirada/resultados/index.html",
 ];
 const emojiRe = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]/u;
 for (const f of files) {
@@ -44,10 +45,15 @@ assert(api.includes("m1_ctrl_01") && api.includes("m2_ctrl_02") && api.includes(
 assert(api.includes("cleanSessions >= 30"), "Missing empty-restaurant guard (show_totals >= 30)");
 assert(api.includes("HAVING COUNT(*) >= 15"), "Missing k >= 15 guard");
 
+const miradaApi = read("functions/api/ops/mirada/[[path]].js");
+assert(miradaApi.includes("function normLink("), "Missing LinkedIn/ORCID URL normalizer");
+assert(miradaApi.includes("CACHE_TTL"), "Missing isolate cache for /deck and /resultados");
+
 // 4. Ecosystem wiring (/v/, /colaborar/, /estandar/, sitemap.xml)
-assert(read("v/index.html").includes("/api/ops/collab-verify?code="), "Missing /v/ live verification hook");
+assert(read("v/index.html").includes("/api/ops/mirada/verify?code="), "Missing /v/ live verification hook for BVC-SM");
 assert(read("colaborar/index.html").includes('href="/voluntariado/"'), "Missing /colaborar/ tab link");
-assert(read("estandar/index.html").includes("/api/ops/volunteer-pulse"), "Missing /estandar/ live pulse hook");
+assert(read("estandar/index.html").includes("/api/ops/mirada/resultados"), "Missing /estandar/ live mirada results hook");
 assert(read("sitemap.xml").includes("https://somosbivec.com/voluntariado/"), "Missing /voluntariado/ in sitemap.xml");
+assert(read("sitemap.xml").includes("https://somosbivec.com/segunda-mirada/resultados/"), "Missing /segunda-mirada/resultados/ in sitemap.xml");
 
 console.log("PASS: verify_voluntariado_v304.js (all assertions passed)");

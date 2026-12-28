@@ -594,19 +594,21 @@
 
         <div id="estVolPanel" style="margin-top:1rem;padding:1rem 1.15rem;border:1px solid #cbd5e1;border-left:4px solid #0f766e;border-radius:10px;background:#f8fafc;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.85rem;">
           <div style="min-width:240px;flex:1;">
-            <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#0f766e;margin-bottom:0.2rem;">Validación humana independiente en vivo (0 PII)</div>
-            <p id="estVolStatus" style="margin:0;font-size:0.86rem;color:#334155;">Panel abierto a psicólogos clínicos, tesistas y residentes de los 22 países para auditar respuestas de IA y líneas de crisis en bloques de 10 minutos (métricas públicas activas desde <code>k ≥ 15</code>).</p>
+            <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#0f766e;margin-bottom:0.2rem;">Revisión humana independiente en vivo (0 PII)</div>
+            <p id="estVolStatus" style="margin:0;font-size:0.86rem;color:#334155;">Voluntariado abierto de 8 minutos (<strong>Apoyo en crisis por chat</strong>): personas de cada país califican mensajes y aportan expresiones locales para evaluar cómo entienden las IA el español real. <a class="u" href="/segunda-mirada/resultados/">Ver resultados y colaboradores</a>.</p>
           </div>
           <a class="btn btn-primary" href="/voluntariado/" style="white-space:nowrap;">Participar en el voluntariado (8 min)</a>
         </div>
         <script>
           (function(){
-            fetch("/api/ops/volunteer-pulse").then(function(r){return r.ok?r.json():null;}).then(function(d){
+            fetch("/api/ops/mirada/resultados").then(function(r){return r.ok?r.json():null;}).then(function(d){
               var el=document.getElementById("estVolStatus");
-              if(!el||!d||!d.ok)return;
-              if(d.k_unlocked && d.clean_votes){
-                el.innerHTML="<strong>"+d.clean_votes+" evaluaciones limpias</strong> recibidas ("+(d.consensus_cards_k3||0)+" casos con consenso ciego 3/3"+(d.show_totals&&d.clean_evaluators?" · "+d.clean_evaluators+" evaluadores en "+(d.countries_active||1)+" países":"")+"). Datos auditables y 0 PII.";
-              }
+              var r=d&&d.ok&&d.resumen;
+              if(!el||!r||r.completaron<5)return;
+              var parts=["<strong>"+Number(r.completaron)+" personas completaron el voluntariado</strong> en "+Number(r.paises)+(r.paises===1?" país":" países")];
+              if(r.frases_por_pais)parts.push(Number(r.frases_por_pais)+" frases de habla local");
+              if(r.acuerdo_entre_revisores_pct!=null)parts.push("acuerdo entre revisores: "+String(r.acuerdo_entre_revisores_pct).replace(".",",")+" %");
+              el.innerHTML=parts.join(" · ")+". Datos abiertos 0 PII. <a class=\"u\" href=\"/segunda-mirada/resultados/\">Ver resultados y colaboradores</a>.";
             }).catch(function(){});
           })();
         </script>
