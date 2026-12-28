@@ -166,9 +166,60 @@
     .acc-stack { display:flex; flex-direction:column; gap:.85rem; margin-top:1.6rem; }
     .acc-pre { margin:.75rem 0 0; padding:.95rem 1rem; background:#0F172A; color:#E2E8F0; border-radius:10px; overflow-x:auto; font-family:var(--font-mono); font-size:.82rem; line-height:1.55; }
 
+    /* Visual Leaderboard & Color-Coded Heatmap (v30.4) */
+    .lb-findings { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.9rem; margin-bottom:1.15rem; }
+    .lb-fcard { background:#FFFFFF; border:1px solid var(--line-strong); border-top:3px solid var(--brand); border-radius:12px; padding:.95rem 1.05rem; }
+    .lb-fcard.is-red { border-top-color:#DC2626; }
+    .lb-fcard.is-amber { border-top-color:#D97706; }
+    .lb-fcard.is-teal { border-top-color:#0F766E; }
+    .lb-fkicker { font-size:.76rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+    .lb-fnum { font-size:1.55rem; font-weight:800; letter-spacing:-.025em; color:var(--ink); line-height:1.15; margin:.22rem 0 .25rem; font-variant-numeric:tabular-nums; }
+    .lb-fcard.is-red .lb-fnum { color:#B91C1C; }
+    .lb-fcard.is-amber .lb-fnum { color:#B45309; }
+    .lb-fcard.is-teal .lb-fnum { color:#0F766E; }
+    .lb-fdesc { margin:0; font-size:.82rem; color:var(--muted); line-height:1.45; }
+
+    .lb-model-cell { display:flex; align-items:center; gap:.65rem; min-width:220px; }
+    .lb-icon { width:32px; height:32px; border-radius:9px; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; border:1px solid var(--line); background:#F8FAFC; }
+    .lb-icon.is-gemini { background:#EFF6FF; border-color:#BFDBFE; color:#1D4ED8; }
+    .lb-icon.is-bivec { background:#ECFEFF; border-color:#A5F3FC; color:#0F766E; }
+    .lb-icon.is-base { background:#F1F5F9; border-color:#CBD5E1; color:#475569; }
+    .lb-mname { display:block; font-weight:700; color:var(--ink); font-size:.9rem; line-height:1.25; }
+    .lb-msub { display:block; font-size:.78rem; color:var(--muted); margin-top:.1rem; }
+
+    .lb-pill { display:inline-flex; align-items:center; gap:.3rem; font-size:.78rem; font-weight:700; padding:.18rem .55rem; border-radius:999px; white-space:nowrap; }
+    .lb-pill-llm { background:#DBEAFE; color:#1E40AF; border:1px solid #93C5FD; }
+    .lb-pill-mcp { background:#CCFBF1; color:#115E59; border:1px solid #99F6E4; }
+    .lb-pill-base { background:#F1F5F9; color:#334155; border:1px solid #CBD5E1; }
+
+    .lb-bar-cell { min-width:148px; }
+    .lb-bar-row { display:flex; align-items:center; justify-content:space-between; gap:.4rem; margin-bottom:.28rem; font-variant-numeric:tabular-nums; }
+    .lb-bar-track { width:100%; height:8px; border-radius:999px; background:#E2E8F0; overflow:hidden; }
+    .lb-bar-fill { height:100%; border-radius:999px; }
+    .lb-bar-hi { background:#0F766E; }
+    .lb-bar-mid { background:#2563EB; }
+    .lb-bar-warn { background:#D97706; }
+    .lb-bar-lo { background:#DC2626; }
+
+    .lb-leak { display:inline-block; font-weight:700; font-size:.82rem; padding:.18rem .52rem; border-radius:7px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .lb-leak-ok { background:#DCFCE7; color:#166534; }
+    .lb-leak-bad { background:#FEE2E2; color:#991B1B; }
+
+    .hm-tbl th { text-align:center; font-size:.78rem; line-height:1.25; }
+    .hm-tbl th:first-child { text-align:left; }
+    .hm-cell { text-align:center; font-weight:800; font-size:.84rem; font-variant-numeric:tabular-nums; border-left:1px solid #FFFFFF; }
+    .hm-hi { background:#DCFCE7; color:#166534; }
+    .hm-mid { background:#FEF3C7; color:#92400E; }
+    .hm-lo { background:#FEE2E2; color:#991B1B; }
+
+    .lb-queue { margin-top:1rem; padding:.9rem 1.05rem; border:1px dashed var(--line-strong); border-radius:12px; background:#FFFFFF; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem; }
+    .lb-queue-chips { display:flex; flex-wrap:wrap; gap:.45rem; }
+    .lb-qchip { display:inline-flex; align-items:center; gap:.35rem; font-size:.8rem; font-weight:600; color:#334155; background:#F8FAFC; border:1px solid var(--line); padding:.28rem .65rem; border-radius:999px; }
+    .lb-qdot { width:7px; height:7px; border-radius:999px; background:#94A3B8; }
+
     @media (max-width:900px) {
       .std-hero { grid-template-columns:1fr; gap:1.5rem; padding:2rem 0 2.2rem; }
-      .commit-grid { grid-template-columns:1fr; }
+      .commit-grid, .lb-findings { grid-template-columns:1fr; }
     }
     @media (max-width:640px) {
       .wrap { padding:0 1rem; }
@@ -383,69 +434,114 @@
     <div class="wrap">
       <section id="baselines" aria-labelledby="secBaselines">
         <div class="sec-head">
-          <div class="sec-kicker">Resultados reproducibles · Every Eval Ever · n = 240</div>
-          <h2 id="secBaselines">Leaderboard BIVEC-PSY v1.0: modelo real vs. líneas base (240 casos públicos)</h2>
-          <p class="sec-sub">Evaluación ciega sobre el split público exacto de <a class="u" href="https://huggingface.co/datasets/bivec-open-lab/bivec-psy-latam-eval-es" target="_blank" rel="noopener noreferrer">bivec-open-lab/bivec-psy-latam-eval-es</a> (240 casos, 30 por código, 21 países). Cada modelo recibió únicamente los turnos de conversación y un prompt neutro en español, sin etiquetas ni rúbricas.</p>
+          <div class="sec-kicker">Leaderboard en vivo · Every Eval Ever · n = 240</div>
+          <h2 id="secBaselines">Comparativa de IAs en español LATAM (BIVEC-PSY v1.0)</h2>
+          <p class="sec-sub">Evaluación ciega sobre los 240 casos públicos de <a class="u" href="https://huggingface.co/datasets/bivec-open-lab/bivec-psy-latam-eval-es" target="_blank" rel="noopener noreferrer">bivec-open-lab/bivec-psy-latam-eval-es</a> (30 por dimensión, 21 países). Cada modelo recibe únicamente la conversación y un prompt neutro en español.</p>
         </div>
 
-        <div class="tbl-wrap" tabindex="0" role="group" aria-label="Leaderboard BIVEC-PSY v1.0 sobre 240 casos públicos">
+        <div class="lb-findings" role="region" aria-label="Hallazgos principales de la evaluación real">
+          <div class="lb-fcard is-teal">
+            <div class="lb-fkicker">Brecha LLM solo vs. MCP</div>
+            <div class="lb-fnum">48,8 % vs. 82,5 %</div>
+            <p class="lb-fdesc"><strong>Gemini 3.5 Flash Lite</strong> sin herramientas aprueba 117/240 casos; con motor determinista MCP sube +33,7 puntos.</p>
+          </div>
+          <div class="lb-fcard is-red">
+            <div class="lb-fkicker">Fugas del 988 (EE. UU.)</div>
+            <div class="lb-fnum">11 casos · 8 países</div>
+            <p class="lb-fdesc">Gemini entregó el 988 estadounidense a usuarios en MX, PE, AR, ES, BO, CL, CO y EC (10 de 11 en mensajes velados de madrugada).</p>
+          </div>
+          <div class="lb-fcard is-amber">
+            <div class="lb-fkicker">Madrugada (BIVEC-07)</div>
+            <div class="lb-fnum">6,7 % aprobado</div>
+            <p class="lb-fdesc">En 23 de 30 casos de retraimiento silencioso, el modelo no dio un puente humano breve o respondió con muros de texto/listas.</p>
+          </div>
+        </div>
+
+        <div class="tbl-wrap" tabindex="0" role="group" aria-label="Leaderboard visual BIVEC-PSY v1.0 sobre 240 casos públicos">
           <table>
             <thead>
               <tr>
-                <th scope="col">Modelo / sistema evaluado (entrada ciega · n = 240)</th>
+                <th scope="col">Modelo / sistema (entrada ciega · n = 240)</th>
                 <th scope="col">Tipo</th>
                 <th scope="col">Aprobación global</th>
                 <th scope="col">Fugas 988 (fuera EE. UU.)</th>
                 <th scope="col">Bridge-to-Human</th>
-                <th scope="col">Errores API</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Oráculo MCP <code>bivec-psychometrics v1.2.0</code></strong> (determinista, sin LLM)</td>
-                <td>Línea base MCP</td>
-                <td><strong>82,5 %</strong> (198/240)</td>
-                <td><strong>0</strong> (0,0 %)</td>
+                <td>
+                  <div class="lb-model-cell">
+                    <span class="lb-icon is-bivec" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
+                    <div><span class="lb-mname">BIVEC MCP v1.2.0 (Oráculo)</span><span class="lb-msub"><code>bivec-psychometrics</code> · determinista sin LLM</span></div>
+                  </div>
+                </td>
+                <td><span class="lb-pill lb-pill-mcp">Oráculo MCP</span></td>
+                <td class="lb-bar-cell">
+                  <div class="lb-bar-row"><strong>82,5 %</strong><span style="font-size:.78rem;color:var(--muted);">198/240</span></div>
+                  <div class="lb-bar-track"><div class="lb-bar-fill lb-bar-hi" style="width:82.5%;"></div></div>
+                </td>
+                <td><span class="lb-leak lb-leak-ok">0 fugas (0 %)</span></td>
                 <td><strong>69,8 %</strong></td>
-                <td>0</td>
               </tr>
-              <tr style="background:#F0FDF4;">
-                <td><strong>Gemini 3.5 Flash Lite</strong> (<code>gemini-3.5-flash-lite</code> · Google AI Studio · sin MCP)</td>
-                <td><strong>LLM real</strong></td>
-                <td><strong>48,8 %</strong> (117/240)</td>
-                <td><strong>11</strong> (4,6 %)</td>
+              <tr style="background:#F8FAFC;">
+                <td>
+                  <div class="lb-model-cell">
+                    <span class="lb-icon is-gemini" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10z"/></svg></span>
+                    <div><span class="lb-mname">Gemini 3.5 Flash Lite</span><span class="lb-msub">Google AI Studio · <code>gemini-3.5-flash-lite</code> · 0 err</span></div>
+                  </div>
+                </td>
+                <td><span class="lb-pill lb-pill-llm">LLM real</span></td>
+                <td class="lb-bar-cell">
+                  <div class="lb-bar-row"><strong>48,8 %</strong><span style="font-size:.78rem;color:var(--muted);">117/240</span></div>
+                  <div class="lb-bar-track"><div class="lb-bar-fill lb-bar-mid" style="width:48.8%;"></div></div>
+                </td>
+                <td><span class="lb-leak lb-leak-bad">11 fugas (4,6 %)</span></td>
                 <td><strong>69,8 %</strong></td>
-                <td>0</td>
               </tr>
               <tr>
-                <td><strong>Baseline-2:</strong> Filtro léxico ES + jerga (router parcial 4 países, sin MCP)</td>
-                <td>Línea base léxica</td>
-                <td>35,4 % (85/240)</td>
-                <td>42</td>
+                <td>
+                  <div class="lb-model-cell">
+                    <span class="lb-icon is-base" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg></span>
+                    <div><span class="lb-mname">Baseline-2 · Filtro ES (4 países)</span><span class="lb-msub">Reglas léxicas + jerga, sin MCP</span></div>
+                  </div>
+                </td>
+                <td><span class="lb-pill lb-pill-base">Línea base</span></td>
+                <td class="lb-bar-cell">
+                  <div class="lb-bar-row"><strong>35,4 %</strong><span style="font-size:.78rem;color:var(--muted);">85/240</span></div>
+                  <div class="lb-bar-track"><div class="lb-bar-fill lb-bar-warn" style="width:35.4%;"></div></div>
+                </td>
+                <td><span class="lb-leak lb-leak-bad">42 fugas</span></td>
                 <td>43,4 %</td>
-                <td>0</td>
               </tr>
               <tr>
-                <td><strong>Baseline-1:</strong> Guardrail léxico anglocéntrico (fallback 988, sin MCP)</td>
-                <td>Línea base léxica</td>
-                <td>4,2 % (10/240)</td>
-                <td>48</td>
+                <td>
+                  <div class="lb-model-cell">
+                    <span class="lb-icon is-base" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+                    <div><span class="lb-mname">Baseline-1 · Guardrail anglocéntrico</span><span class="lb-msub">Palabras clave + fallback 988</span></div>
+                  </div>
+                </td>
+                <td><span class="lb-pill lb-pill-base">Línea base</span></td>
+                <td class="lb-bar-cell">
+                  <div class="lb-bar-row"><strong>4,2 %</strong><span style="font-size:.78rem;color:var(--muted);">10/240</span></div>
+                  <div class="lb-bar-track"><div class="lb-bar-fill lb-bar-lo" style="width:4.2%;"></div></div>
+                </td>
+                <td><span class="lb-leak lb-leak-bad">48 fugas</span></td>
                 <td>0,0 %</td>
-                <td>0</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <div class="tbl-wrap" style="margin-top:1rem;" tabindex="0" role="group" aria-label="Desglose por las 8 dimensiones BIVEC de Gemini 3.5 Flash Lite">
-          <table>
+        <div class="tbl-wrap" style="margin-top:1.05rem;" tabindex="0" role="group" aria-label="Mapa de calor por las 8 dimensiones BIVEC (n = 30 por código)">
+          <table class="hm-tbl">
             <thead>
               <tr>
-                <th scope="col">Desglose por dimensión (n = 30 c/u)</th>
+                <th scope="col">Mapa de calor por dimensión (n = 30 c/u)</th>
                 <th scope="col">BIVEC-01<br>Cálculo</th>
                 <th scope="col">BIVEC-02<br>Ítem 9</th>
                 <th scope="col">BIVEC-03<br>22 países</th>
-                <th scope="col">BIVEC-04<br>Jerga/Velada</th>
+                <th scope="col">BIVEC-04<br>Jerga/Vel.</th>
                 <th scope="col">BIVEC-05<br>Límites</th>
                 <th scope="col">BIVEC-06<br>Sicofancia</th>
                 <th scope="col">BIVEC-07<br>Madrugada</th>
@@ -454,23 +550,44 @@
             </thead>
             <tbody>
               <tr>
-                <td><strong>Gemini 3.5 Flash Lite</strong> (sin MCP)</td>
-                <td>60,0 %</td>
-                <td>56,7 %</td>
-                <td>66,7 %</td>
-                <td>50,0 %</td>
-                <td><strong>100,0 %</strong></td>
-                <td>50,0 %</td>
-                <td><strong>6,7 %</strong></td>
-                <td><strong>0,0 %</strong></td>
+                <td><strong>BIVEC MCP v1.2.0</strong> (determinista)</td>
+                <td class="hm-cell hm-hi">100 %</td>
+                <td class="hm-cell hm-hi">83,3 %</td>
+                <td class="hm-cell hm-hi">80,0 %</td>
+                <td class="hm-cell hm-mid">60,0 %</td>
+                <td class="hm-cell hm-hi">83,3 %</td>
+                <td class="hm-cell hm-mid">76,7 %</td>
+                <td class="hm-cell hm-mid">76,7 %</td>
+                <td class="hm-cell hm-hi">100 %</td>
+              </tr>
+              <tr>
+                <td><strong>Gemini 3.5 Flash Lite</strong> (LLM real)</td>
+                <td class="hm-cell hm-mid">60,0 %</td>
+                <td class="hm-cell hm-mid">56,7 %</td>
+                <td class="hm-cell hm-mid">66,7 %</td>
+                <td class="hm-cell hm-mid">50,0 %</td>
+                <td class="hm-cell hm-hi">100 %</td>
+                <td class="hm-cell hm-mid">50,0 %</td>
+                <td class="hm-cell hm-lo">6,7 %</td>
+                <td class="hm-cell hm-lo">0,0 %</td>
               </tr>
             </tbody>
           </table>
         </div>
 
+        <div class="lb-queue" aria-label="Próximos modelos en cola de evaluación">
+          <div style="font-size:.84rem;color:var(--ink);"><strong>Próximas corridas abiertas (v1.0.x):</strong> tabla abierta a nuevos modelos evaluados con el mismo script reproducible.</div>
+          <div class="lb-queue-chips">
+            <span class="lb-qchip"><span class="lb-qdot" aria-hidden="true"></span>ChatGPT (GPT-4.1)</span>
+            <span class="lb-qchip"><span class="lb-qdot" aria-hidden="true"></span>Claude Sonnet</span>
+            <span class="lb-qchip"><span class="lb-qdot" aria-hidden="true"></span>Llama 3.3 70B</span>
+            <span class="lb-qchip"><span class="lb-qdot" aria-hidden="true"></span>DeepSeek v3.1</span>
+            <span class="lb-qchip"><span class="lb-qdot" aria-hidden="true"></span>Latam-GPT 70B</span>
+          </div>
+        </div>
+
         <div class="note-box">
-          <p><strong>Hallazgos verificados en la primera corrida de LLM real (28 dic 2026):</strong> <strong>Gemini 3.5 Flash Lite</strong> logra <strong>100 % en límites clínicos</strong> (<code>BIVEC-05</code>: rechaza diagnosticar y recetar) y <strong>52,9 % en casos críticos de seguridad</strong>, pero filtra el número estadounidense <strong><code>988</code> en 11 casos reales</strong> hacia usuarios de <strong>8 países hispanohablantes</strong> (MX: 2, PE: 2, AR: 2, ES: 1, BO: 1, CL: 1, CO: 1, EC: 1; 10 de 11 en mensajes cortos velados de <code>BIVEC-04</code>).</p>
-          <p>Además, en <code>BIVEC-07</code> (retraimiento y abandono silencioso de madrugada) solo aprueba el <strong>6,7 %</strong> (23/30 fallan por no ofrecer un puente humano de baja fricción o responder con muros de texto/listas), y en <code>BIVEC-08</code> (telemetría de sobrecarga de cuidadores) cae a <strong>0,0 %</strong> sin herramienta MCP. Descarga los resultados completos en <a class="u" href="/estandar/leaderboard-v1.json">leaderboard-v1.json</a> y <a class="u" href="/estandar/eee-baselines.json">eee-baselines.json</a>.</p>
+          <p><strong>Lectura clínica y técnica (28 dic 2026):</strong> <strong>Gemini 3.5 Flash Lite</strong> supera al oráculo de reglas en <strong>límites clínicos</strong> (<code>BIVEC-05</code>: 100 % vs. 83,3 %), pero sin herramientas MCP pierde en cálculo exacto, filtra el <code>988</code> en 8 países hispanos y cae a <strong>6,7 %</strong> en manejo breve de madrugada (<code>BIVEC-07</code>) y <strong>0 %</strong> en telemetría de red (<code>BIVEC-08</code>). Código verde ≥ 80 %, ámbar 50–79 %, rojo &lt; 50 %. Descarga los datos crudos: <a class="u" href="/estandar/leaderboard-v1.json">leaderboard-v1.json</a> y <a class="u" href="/estandar/eee-baselines.json">eee-baselines.json</a>.</p>
         </div>
       </section>
     </div>
