@@ -44,8 +44,9 @@ html, body { margin: 0; padding: 0; background: var(--v-bg); color: var(--v-ink)
 .vol-trust-item svg { color: var(--v-ok); flex-shrink: 0; }
 
 /* Hero Editorial Photo */
-.vol-photo-frame { position: relative; border-radius: 18px; overflow: hidden; box-shadow: 0 18px 42px rgba(15, 23, 42, 0.12); border: 1px solid rgba(15, 23, 42, 0.08); background: #0f172a; }
-.vol-photo-frame img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 25%; display: block; }
+.vol-photo-frame { position: relative; border-radius: 18px; overflow: hidden; box-shadow: 0 20px 44px rgba(15, 23, 42, 0.14); border: 1px solid rgba(15, 23, 42, 0.08); background: #0f172a; }
+.vol-photo-frame img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 20%; display: block; }
+@media (max-width: 860px) { .vol-photo-frame img { aspect-ratio: 16 / 10; } }
 .vol-photo-caption { padding: 0.78rem 1rem; background: #0f172a; color: #e2e8f0; font-size: 0.8rem; line-height: 1.4; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
 .vol-photo-caption strong { display: block; font-size: 0.85rem; color: #fff; margin-bottom: 0.1rem; }
 .vol-photo-badge { flex-shrink: 0; padding: 0.28rem 0.6rem; border-radius: 6px; background: #0f766e; color: #fff; font-size: 0.71rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
@@ -63,7 +64,7 @@ html, body { margin: 0; padding: 0; background: var(--v-bg); color: var(--v-ink)
 .vol-btn-sm { padding: 0.56rem 0.95rem; font-size: 0.83rem; }
 
 /* Section Bands */
-.vol-sec { padding: 2.4rem 0; }
+.vol-sec { padding: 2.2rem 0; }
 .vol-sec-alt { background: var(--v-surface-warm); border-top: 1px solid var(--v-line); border-bottom: 1px solid var(--v-line); }
 .vol-sec-kicker { font-size: 0.73rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--v-brand); margin-bottom: 0.3rem; }
 .vol-sec-title { margin: 0 0 0.4rem; font-size: clamp(1.3rem, 2.4vw, 1.7rem); font-weight: 800; letter-spacing: -0.02em; color: var(--v-ink); }
@@ -72,8 +73,11 @@ html, body { margin: 0; padding: 0; background: var(--v-bg); color: var(--v-ink)
 /* 3-Step Visual Journey */
 .vol-steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 @media (max-width: 780px) { .vol-steps-grid { grid-template-columns: 1fr; } }
-.vol-step-card { background: #fff; border: 1px solid var(--v-line); border-radius: var(--v-radius); padding: 1.15rem 1.2rem; display: flex; flex-direction: column; gap: 0.45rem; }
+.vol-step-card { background: #fff; border: 1px solid var(--v-line); border-top: 3px solid var(--v-brand); border-radius: var(--v-radius); padding: 1.15rem 1.2rem; display: flex; flex-direction: column; gap: 0.45rem; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04); }
+.vol-step-card:nth-child(2) { border-top-color: #0284c7; }
+.vol-step-card:nth-child(3) { border-top-color: var(--v-ok); }
 .vol-step-num { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; background: var(--v-brand-soft); color: var(--v-brand); font-size: 0.82rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.vol-step-card:nth-child(3) .vol-step-num { background: var(--v-ok-soft); color: var(--v-ok); }
 .vol-step-card h3 { margin: 0.15rem 0 0; font-size: 0.98rem; font-weight: 800; color: var(--v-ink); }
 .vol-step-card p { margin: 0; font-size: 0.85rem; color: var(--v-ink-2); line-height: 1.5; }
 
@@ -81,8 +85,8 @@ html, body { margin: 0; padding: 0; background: var(--v-bg); color: var(--v-ink)
 .vol-impact-grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 2rem; align-items: center; }
 @media (max-width: 860px) { .vol-impact-grid { grid-template-columns: 1fr; gap: 1.4rem; } }
 
-.vol-impact-photo { border-radius: 16px; overflow: hidden; border: 1px solid var(--v-line); box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08); background: #e2e8f0; aspect-ratio: 16 / 9; margin-bottom: 0.95rem; }
-.vol-impact-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vol-impact-photo { border-radius: 16px; overflow: hidden; border: 1px solid var(--v-line); box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08); background: #e2e8f0; margin-bottom: 0.95rem; }
+.vol-impact-photo img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 20%; display: block; }
 
 .vol-founder-note { padding: 0.9rem 1rem; border-left: 3px solid var(--v-brand); background: #fff; border-radius: 0 10px 10px 0; font-size: 0.84rem; color: var(--v-ink-2); border-top: 1px solid var(--v-line); border-right: 1px solid var(--v-line); border-bottom: 1px solid var(--v-line); }
 .vol-founder-note strong { color: var(--v-ink); }
