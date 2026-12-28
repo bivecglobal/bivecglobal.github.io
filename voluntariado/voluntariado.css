@@ -54,6 +54,25 @@ html, body { margin: 0; padding: 0; background: var(--v-bg); color: var(--v-ink)
 .vol-photo-links { display: flex; gap: 0.7rem; font-size: 0.75rem; font-weight: 600; }
 .vol-photo-links a { color: #5eead4; text-decoration: underline; text-underline-offset: 2px; }
 
+/* Live Global Scoreboard Bar (Humans vs. AI + 22 Countries) */
+.vol-board-band { background: #fff; border-bottom: 1px solid var(--v-line); padding: 1.35rem 0; }
+.vol-board-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 1.5rem; align-items: center; }
+@media (max-width: 820px) { .vol-board-grid { grid-template-columns: 1fr; gap: 1rem; } }
+
+.vol-duel-box { display: flex; flex-direction: column; gap: 0.55rem; }
+.vol-duel-head { display: flex; align-items: center; justify-content: space-between; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--v-navy); }
+.vol-duel-row { display: grid; grid-template-columns: 122px minmax(0, 1fr) 62px; gap: 0.65rem; align-items: center; font-size: 0.82rem; font-weight: 700; }
+.vol-duel-bar { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+.vol-duel-fill-ai { height: 100%; background: #e11d48; border-radius: 999px; }
+.vol-duel-fill-hu { height: 100%; background: linear-gradient(90deg, #0e2440, #14b8a6); border-radius: 999px; transition: width 0.5s ease; }
+.vol-duel-val { text-align: right; font-variant-numeric: tabular-nums; color: var(--v-navy); }
+
+.vol-countries-box { background: var(--v-surface); border: 1px solid var(--v-line); border-radius: 12px; padding: 0.85rem 1rem; }
+.vol-countries-head { display: flex; align-items: center; justify-content: space-between; font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--v-muted); margin-bottom: 0.55rem; }
+.vol-country-chips { display: flex; flex-wrap: wrap; gap: 0.42rem; }
+.vol-cchip { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.28rem 0.6rem; border-radius: 999px; background: #fff; border: 1px solid var(--v-line-strong); font-size: 0.76rem; font-weight: 700; color: var(--v-navy); }
+.vol-cchip span { color: var(--v-ok); font-variant-numeric: tabular-nums; }
+
 /* Buttons */
 .vol-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; padding: 0.78rem 1.32rem; border-radius: 9px; font-family: var(--v-font); font-size: 0.92rem; font-weight: 700; border: 1.5px solid transparent; cursor: pointer; text-decoration: none; transition: background 0.14s, transform 0.1s; }
 .vol-btn:active { transform: scale(0.98); }

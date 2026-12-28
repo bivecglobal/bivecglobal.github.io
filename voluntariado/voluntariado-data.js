@@ -120,7 +120,7 @@
 
     "claridad-tests": {
       id: "claridad-tests",
-      tabTitle: "Claridad Tests (8)",
+      tabTitle: "Tests (8)",
       shortTitle: "Claridad de tests",
       formalTitle: "Evaluador de Claridad en Tests Psicológicos — BIVEC Open Lab",
       duration: "2 min",

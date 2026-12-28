@@ -430,18 +430,24 @@
 
     preparePrintGuide(mod, country, data);
 
+    const shareMsg = isAi
+      ? `Saqué ${userPct} % en la Arena Humanos vs. IA de salud mental (${country.name}) frente al 48,8 % de Gemini. ¿Puedes superarme en 2 minutos? https://somosbivec.com/voluntariado/`
+      : `Aporté al marcador abierto de psicología en español desde ${country.name}. Mide tu criterio en 2 minutos: https://somosbivec.com/voluntariado/`;
+    const waUrl = "https://wa.me/?text=" + encodeURIComponent(shareMsg);
+
     stage.innerHTML = `
       <div class="vol-pop">
         <div class="vol-score-box">
           <div class="vol-score-big">${userPct} %</div>
-          <div class="vol-score-vs">${isAi ? `Tu ojo (${state.hits}/${state.answers.length}) frente a Gemini (48,8 %)` : `Calibración aprobada · ${country.name}`}</div>
+          <div class="vol-score-vs">${isAi ? `Tu ojo (${state.hits}/${state.answers.length}) frente a Gemini (48,8 %) · Sumado a ${country.name}` : `Calibración aprobada · Sumado a ${country.name}`}</div>
         </div>
         <div class="vol-code-pill">Registro oficial: ${escHtml(data.cert_code)}</div>
         <div class="vol-res-acts">
           <a class="vol-btn vol-btn-primary vol-btn-sm" href="${linkedInUrl}" target="_blank" rel="noopener noreferrer">Añadir certificación a LinkedIn</a>
-          <a class="vol-btn vol-btn-ok vol-btn-sm" href="/v/?c=${encodeURIComponent(data.cert_code)}" target="_blank" rel="noopener noreferrer">Abrir verificación pública en /v/</a>
+          <a class="vol-btn vol-btn-ok vol-btn-sm" href="${waUrl}" target="_blank" rel="noopener noreferrer">Retar a un colega por WhatsApp</a>
+          <a class="vol-btn vol-btn-soft vol-btn-sm" href="/v/?c=${encodeURIComponent(data.cert_code)}" target="_blank" rel="noopener noreferrer">Abrir verificación pública en /v/</a>
           <button type="button" id="volPrintBtn" class="vol-btn vol-btn-soft vol-btn-sm">Guardar Guía rápida PDF (1 pág.)</button>
-          ${otherMods.length ? `<button type="button" id="volNextMod" class="vol-btn vol-btn-soft vol-btn-sm">Probar siguiente reto: ${escHtml(otherMods[0].shortTitle)} →</button>` : ""}
+          ${otherMods.length ? `<button type="button" id="volNextMod" class="vol-btn vol-btn-soft vol-btn-sm">Jugar siguiente modo: ${escHtml(otherMods[0].shortTitle)} →</button>` : ""}
         </div>
       </div>`;
 
@@ -452,14 +458,35 @@
   }
 
   async function loadPulse() {
-    const pill = el("volPulseText");
-    if (!pill) return;
     try {
       const r = await fetch("/api/ops/volunteer-pulse", { headers: { Accept: "application/json" } });
       if (!r.ok) return;
       const d = await r.json();
-      if (d && d.ok && d.show_totals && d.clean_evaluators) {
-        pill.textContent = `En vivo · ${d.clean_evaluators} evaluadores en ${d.countries_active || 1} países`;
+      if (!d || !d.ok) return;
+      const pill = el("volPulseText");
+      if (pill && d.show_totals && d.clean_evaluators) {
+        pill.textContent = `ARENA EN VIVO · ${d.clean_evaluators} PARTICIPANTES EN ${d.countries_active || 1} PAÍSES`;
+      }
+      const hBar = el("volHumanBar");
+      const hVal = el("volHumanVal");
+      const dSt = el("volDuelStatus");
+      if (d.human_avg_pct !== null && d.human_avg_pct !== undefined) {
+        if (hBar) hBar.style.width = `${Math.min(100, Math.max(8, d.human_avg_pct))}%`;
+        if (hVal) hVal.textContent = `${String(d.human_avg_pct).replace(".", ",")} %`;
+        if (dSt) dSt.textContent = "Marcador activo";
+      } else if (typeof d.human_progress_of_15 === "number") {
+        const pctOpen = Math.max(12, Math.round((d.human_progress_of_15 / 15) * 100));
+        if (hBar) hBar.style.width = `${pctOpen}%`;
+        if (hVal) hVal.textContent = `${d.human_progress_of_15}/15`;
+        if (dSt) dSt.textContent = `Faltan ${Math.max(1, 15 - d.human_progress_of_15)} para abrir promedio`;
+      }
+      const cHost = el("volCountryBoard");
+      if (cHost && Array.isArray(d.country_board) && d.country_board.length > 0) {
+        cHost.innerHTML = d.country_board.slice(0, 6).map(item => {
+          const cObj = getCountryObj(item.country_iso);
+          const stat = item.unlocked ? `${String(item.avg_pct).replace(".", ",")} %` : `${item.progress_of_15}/15`;
+          return `<span class="vol-cchip">${escHtml(cObj.name)} <span>${stat}</span></span>`;
+        }).join("");
       }
     } catch {}
   }

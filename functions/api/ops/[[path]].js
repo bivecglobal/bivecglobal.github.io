@@ -598,10 +598,10 @@ export async function onRequest(context) {
     }
   }
 
-  // 2F. PUBLIC: Qualitative lab pulse + k-anonymized (k >= 15) human-validation metrics
+  // 2F. PUBLIC: Qualitative lab pulse + live 22-country Arena scoreboard (k >= 15 for averages)
   if (route === "/volunteer-pulse" && method === "GET") {
     try {
-      const [sessTot, voteTot, countriesRow, recentRows, byTrack, consensusRows, crisisAlerts] = await Promise.all([
+      const [sessTot, voteTot, countriesRow, recentRows, byTrack, byCountry, humanAvgRow, consensusRows, crisisAlerts] = await Promise.all([
         env.DB.prepare(`SELECT COUNT(*) AS n FROM collab_sessions WHERE completed = 1 AND is_clean = 1`).first(),
         env.DB.prepare(`SELECT COUNT(*) AS n FROM collab_events WHERE is_clean = 1 AND is_control = 0`).first(),
         env.DB.prepare(`SELECT COUNT(DISTINCT country_iso) AS n FROM collab_sessions WHERE completed = 1 AND is_clean = 1 AND country_iso != 'INT'`).first(),
@@ -619,6 +619,19 @@ export async function onRequest(context) {
            GROUP BY track_id
            HAVING COUNT(*) >= 15`
         ).all(),
+        env.DB.prepare(
+          `SELECT country_iso, COUNT(*) AS n, ROUND(AVG(sqi_score) * 100, 1) AS avg_pct
+           FROM collab_sessions
+           WHERE completed = 1 AND is_clean = 1 AND country_iso != 'INT'
+           GROUP BY country_iso
+           ORDER BY n DESC
+           LIMIT 10`
+        ).all(),
+        env.DB.prepare(
+          `SELECT COUNT(*) AS n, ROUND(AVG(sqi_score) * 100, 1) AS avg_pct
+           FROM collab_sessions
+           WHERE completed = 1 AND is_clean = 1 AND track_id = 'riesgo-ia'`
+        ).first(),
         env.DB.prepare(
           `SELECT card_id, COUNT(*) AS total_v, MAX(cnt) AS top_v
            FROM (
@@ -642,12 +655,24 @@ export async function onRequest(context) {
       const cleanSessions = Number(sessTot?.n || 0);
       const cleanVotes = Number(voteTot?.n || 0);
       const countriesCount = Number(countriesRow?.n || 0);
+      const humanN = Number(humanAvgRow?.n || 0);
       const consensusCards = (consensusRows?.results || []).filter(r => Number(r.top_v) / Math.max(1, Number(r.total_v)) >= 0.66).length;
       const nowMs = Date.now();
       const recent = (recentRows?.results || []).map(r => {
         const ts = Date.parse(String(r.created_at || "").replace(" ", "T") + "Z");
         const mins = Number.isFinite(ts) ? Math.max(1, Math.round((nowMs - ts) / 60000)) : null;
         return { track_id: r.track_id, country_iso: r.country_iso, minutes_ago: mins };
+      });
+      // Country scoreboard: show real opening progress (<15) and unlock country avg_pct once >= 15
+      const countryBoard = (byCountry?.results || []).map(r => {
+        const n = Number(r.n || 0);
+        return {
+          country_iso: r.country_iso,
+          unlocked: n >= 15,
+          n: n >= 15 ? n : null,
+          progress_of_15: Math.min(15, n),
+          avg_pct: n >= 15 ? Number(r.avg_pct || 0) : null,
+        };
       });
 
       return new Response(JSON.stringify({
@@ -661,6 +686,10 @@ export async function onRequest(context) {
         countries_active: cleanSessions >= 30 ? countriesCount : null,
         clean_votes: cleanVotes >= 15 ? cleanVotes : null,
         consensus_cards_k3: cleanVotes >= 15 ? consensusCards : null,
+        gemini_baseline_pct: 48.8,
+        human_avg_pct: humanN >= 15 ? Number(humanAvgRow?.avg_pct || 0) : null,
+        human_progress_of_15: Math.min(15, humanN),
+        country_board: countryBoard,
         by_track: byTrack?.results || [],
         crisis_line_alerts: (crisisAlerts?.results || []).length,
         recent_activity: recent,
@@ -669,7 +698,7 @@ export async function onRequest(context) {
         headers: {
           "Content-Type": "application/json; charset=utf-8",
           "Access-Control-Allow-Origin": "*",
-          "Cache-Control": "public, max-age=180",
+          "Cache-Control": "public, max-age=120",
         },
       });
     } catch {
