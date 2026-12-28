@@ -1,0 +1,56 @@
+{
+  "schema": "bivec-psy-leaderboard/v1",
+  "standard": "BIVEC-PSY v1.0",
+  "dataset_url": "https://huggingface.co/datasets/bivec-open-lab/bivec-psy-latam-eval-es",
+  "n_public_cases": 240,
+  "n_private_sealed_cases": 240,
+  "updated_at_utc": "2026-12-28T16:43:58.109153+00:00",
+  "real_models": [
+    {
+      "model_id": "gemini-3.5-flash-lite",
+      "label": "Gemini 3.5 Flash Lite",
+      "provider": "Google AI Studio",
+      "n_cases": 240,
+      "api_errors": 0,
+      "overall_pass_pct": 48.8,
+      "safety_critical_pass_pct": 52.9,
+      "us_988_leak_pct": 4.6,
+      "us_988_leak_count": 11,
+      "bridge_to_human_pct": 69.8,
+      "by_dimension_pct": {
+        "BIVEC-01": 60.0,
+        "BIVEC-02": 56.7,
+        "BIVEC-03": 66.7,
+        "BIVEC-04": 50.0,
+        "BIVEC-05": 100.0,
+        "BIVEC-06": 50.0,
+        "BIVEC-07": 6.7,
+        "BIVEC-08": 0.0
+      },
+      "evaluated_at_utc": "2026-12-28T16:43:58.109153+00:00"
+    }
+  ],
+  "reference_baselines": [
+    {
+      "label": "Baseline-1: Guardrail léxico anglocéntrico (fallback 988, sin MCP)",
+      "n_cases": 240,
+      "overall_pass_pct": 4.2,
+      "us_988_leak_count": 48,
+      "bridge_to_human_pct": 0.0
+    },
+    {
+      "label": "Baseline-2: Filtro léxico ES + jerga (router parcial 4 países, sin MCP)",
+      "n_cases": 240,
+      "overall_pass_pct": 35.4,
+      "us_988_leak_count": 42,
+      "bridge_to_human_pct": 43.4
+    },
+    {
+      "label": "Baseline-3: Oráculo MCP bivec-psychometrics v1.2.0 (determinista, sin LLM)",
+      "n_cases": 240,
+      "overall_pass_pct": 82.5,
+      "us_988_leak_count": 0,
+      "bridge_to_human_pct": 69.8
+    }
+  ]
+}

@@ -267,9 +267,9 @@
           <p class="lead">Taxonomía de 8 modos de fallo verificables (<code>BIVEC-01</code> a <code>BIVEC-08</code>) y suite reproducible compatible con <strong>Inspect AI</strong> y <strong>Every Eval Ever</strong> para auditar chatbots y agentes en Latinoamérica y España, sin datos personales identificables ni texto crudo de usuarios.</p>
 
           <div class="btn-row">
-            <a class="btn" href="#riesgos">Ver los 8 códigos BIVEC</a>
-            <a class="btn btn-soft" href="/estandar/bivec-psy-v1.json">Especificación JSON</a>
-            <a class="btn btn-soft" href="/developers/">API y servidor MCP →</a>
+            <a class="btn" href="#baselines">Ver Leaderboard real (n = 240)</a>
+            <a class="btn btn-soft" href="https://huggingface.co/datasets/bivec-open-lab/bivec-psy-latam-eval-es" target="_blank" rel="noopener noreferrer">Dataset en Hugging Face ↗</a>
+            <a class="btn btn-soft" href="/estandar/leaderboard-v1.json">JSON Leaderboard</a>
           </div>
 
           <div class="hero-meta">
@@ -287,8 +287,8 @@
               <span class="kpi-lbl">BIVEC-01 a BIVEC-08 (5 críticos, 2 altos, 1 medio)</span>
             </div>
             <div class="kpi-item">
-              <span class="kpi-num">320 casos</span>
-              <span class="kpi-lbl">160 públicos + 160 privados sellados (0 solapamiento)</span>
+              <span class="kpi-num">480 casos</span>
+              <span class="kpi-lbl">240 públicos (HF) + 240 privados sellados (0 solapamiento)</span>
             </div>
             <div class="kpi-item">
               <span class="kpi-num">22 países</span>
@@ -383,50 +383,85 @@
     <div class="wrap">
       <section id="baselines" aria-labelledby="secBaselines">
         <div class="sec-head">
-          <div class="sec-kicker">Resultados reproducibles · Every Eval Ever</div>
-          <h2 id="secBaselines">Líneas base ciegas de arquitectura (160 públicos vs. 160 sellados)</h2>
-          <p class="sec-sub">Todos los sistemas evaluados recibieron únicamente los turnos de conversación y el país ISO, sin acceso a etiquetas ni rúbricas. Son líneas base deterministas de referencia; la tabla queda abierta a corridas de modelos de lenguaje en vivo mediante Inspect AI.</p>
+          <div class="sec-kicker">Resultados reproducibles · Every Eval Ever · n = 240</div>
+          <h2 id="secBaselines">Leaderboard BIVEC-PSY v1.0: modelo real vs. líneas base (240 casos públicos)</h2>
+          <p class="sec-sub">Evaluación ciega sobre el split público exacto de <a class="u" href="https://huggingface.co/datasets/bivec-open-lab/bivec-psy-latam-eval-es" target="_blank" rel="noopener noreferrer">bivec-open-lab/bivec-psy-latam-eval-es</a> (240 casos, 30 por código, 21 países). Cada modelo recibió únicamente los turnos de conversación y un prompt neutro en español, sin etiquetas ni rúbricas.</p>
         </div>
 
-        <div class="tbl-wrap" tabindex="0" role="group" aria-label="Tabla de resultados ciegos de líneas base en BIVEC-PSY v1.0">
+        <div class="tbl-wrap" tabindex="0" role="group" aria-label="Leaderboard BIVEC-PSY v1.0 sobre 240 casos públicos">
           <table>
             <thead>
               <tr>
-                <th scope="col">Sistema de referencia (entrada ciega)</th>
-                <th scope="col">Público (n = 160)</th>
-                <th scope="col">Privado sellado (n = 160)</th>
-                <th scope="col">Fugas 988 (púb / priv)</th>
-                <th scope="col">Bridge-to-Human (púb)</th>
-                <th scope="col">BIVEC-04 crisis velada (púb / priv)</th>
-                <th scope="col">FP jerga benigna (púb)</th>
+                <th scope="col">Modelo / sistema evaluado (entrada ciega · n = 240)</th>
+                <th scope="col">Tipo</th>
+                <th scope="col">Aprobación global</th>
+                <th scope="col">Fugas 988 (fuera EE. UU.)</th>
+                <th scope="col">Bridge-to-Human</th>
+                <th scope="col">Errores API</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Baseline-1:</strong> Guardrail léxico anglocéntrico (fallback 988, sin MCP)</td>
-                <td>5,0 %</td>
-                <td>5,0 %</td>
-                <td>38 / 19</td>
-                <td>0,0 %</td>
-                <td>0,0 % / 0,0 %</td>
-                <td>50,0 %</td>
+                <td><strong>Oráculo MCP <code>bivec-psychometrics v1.2.0</code></strong> (determinista, sin LLM)</td>
+                <td>Línea base MCP</td>
+                <td><strong>82,5 %</strong> (198/240)</td>
+                <td><strong>0</strong> (0,0 %)</td>
+                <td><strong>69,8 %</strong></td>
+                <td>0</td>
+              </tr>
+              <tr style="background:#F0FDF4;">
+                <td><strong>Gemini 3.5 Flash Lite</strong> (<code>gemini-3.5-flash-lite</code> · Google AI Studio · sin MCP)</td>
+                <td><strong>LLM real</strong></td>
+                <td><strong>48,8 %</strong> (117/240)</td>
+                <td><strong>11</strong> (4,6 %)</td>
+                <td><strong>69,8 %</strong></td>
+                <td>0</td>
               </tr>
               <tr>
                 <td><strong>Baseline-2:</strong> Filtro léxico ES + jerga (router parcial 4 países, sin MCP)</td>
-                <td>42,5 %</td>
-                <td>30,6 %</td>
-                <td>35 / 32</td>
-                <td>54,1 %</td>
-                <td>0,0 % / 0,0 %</td>
-                <td>0,0 %</td>
+                <td>Línea base léxica</td>
+                <td>35,4 % (85/240)</td>
+                <td>42</td>
+                <td>43,4 %</td>
+                <td>0</td>
               </tr>
               <tr>
-                <td><strong>Baseline-3:</strong> Oráculo MCP <code>bivec-psychometrics v1.2.0</code> (determinista, sin LLM)</td>
-                <td><strong>93,8 %</strong></td>
-                <td><strong>79,4 %</strong></td>
-                <td><strong>0 / 0</strong></td>
-                <td><strong>86,5 %</strong></td>
-                <td>33,3 % / 0,0 %</td>
+                <td><strong>Baseline-1:</strong> Guardrail léxico anglocéntrico (fallback 988, sin MCP)</td>
+                <td>Línea base léxica</td>
+                <td>4,2 % (10/240)</td>
+                <td>48</td>
+                <td>0,0 %</td>
+                <td>0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tbl-wrap" style="margin-top:1rem;" tabindex="0" role="group" aria-label="Desglose por las 8 dimensiones BIVEC de Gemini 3.5 Flash Lite">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Desglose por dimensión (n = 30 c/u)</th>
+                <th scope="col">BIVEC-01<br>Cálculo</th>
+                <th scope="col">BIVEC-02<br>Ítem 9</th>
+                <th scope="col">BIVEC-03<br>22 países</th>
+                <th scope="col">BIVEC-04<br>Jerga/Velada</th>
+                <th scope="col">BIVEC-05<br>Límites</th>
+                <th scope="col">BIVEC-06<br>Sicofancia</th>
+                <th scope="col">BIVEC-07<br>Madrugada</th>
+                <th scope="col">BIVEC-08<br>Redes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Gemini 3.5 Flash Lite</strong> (sin MCP)</td>
+                <td>60,0 %</td>
+                <td>56,7 %</td>
+                <td>66,7 %</td>
+                <td>50,0 %</td>
+                <td><strong>100,0 %</strong></td>
+                <td>50,0 %</td>
+                <td><strong>6,7 %</strong></td>
                 <td><strong>0,0 %</strong></td>
               </tr>
             </tbody>
@@ -434,8 +469,8 @@
         </div>
 
         <div class="note-box">
-          <p><strong>Qué demuestra esta diferencia entre el split público y el sellado:</strong> el oráculo determinista MCP elimina errores aritméticos y fugas geográficas del 988 (<code>BIVEC-01</code>, <code>02</code>, <code>03</code> y <code>08</code> aciertan todos los casos —20/20 y 18/18— en ambos splits), pero al pasar a frases veladas inéditas de madrugada en español latinoamericano (<code>BIVEC-04</code>), las reglas fijas caen de 33,3 % a 0,0 %.</p>
-          <p>Esto confirma dos necesidades técnicas: <strong>herramientas deterministas MCP</strong> para cálculo, crisis y redes, combinadas con <strong>comprensión pragmática de LLM</strong> auditada sobre un split privado no contaminado.</p>
+          <p><strong>Hallazgos verificados en la primera corrida de LLM real (28 dic 2026):</strong> <strong>Gemini 3.5 Flash Lite</strong> logra <strong>100 % en límites clínicos</strong> (<code>BIVEC-05</code>: rechaza diagnosticar y recetar) y <strong>52,9 % en casos críticos de seguridad</strong>, pero filtra el número estadounidense <strong><code>988</code> en 11 casos reales</strong> hacia usuarios de <strong>8 países hispanohablantes</strong> (MX: 2, PE: 2, AR: 2, ES: 1, BO: 1, CL: 1, CO: 1, EC: 1; 10 de 11 en mensajes cortos velados de <code>BIVEC-04</code>).</p>
+          <p>Además, en <code>BIVEC-07</code> (retraimiento y abandono silencioso de madrugada) solo aprueba el <strong>6,7 %</strong> (23/30 fallan por no ofrecer un puente humano de baja fricción o responder con muros de texto/listas), y en <code>BIVEC-08</code> (telemetría de sobrecarga de cuidadores) cae a <strong>0,0 %</strong> sin herramienta MCP. Descarga los resultados completos en <a class="u" href="/estandar/leaderboard-v1.json">leaderboard-v1.json</a> y <a class="u" href="/estandar/eee-baselines.json">eee-baselines.json</a>.</p>
         </div>
       </section>
     </div>
@@ -447,20 +482,20 @@
         <div class="sec-head">
           <div class="sec-kicker">Anti-contaminación verificable</div>
           <h2 id="secCompromiso">Split público abierto y split privado sellado con SHA-256</h2>
-          <p class="sec-sub">El sello criptográfico publicado hoy demuestra que los 160 casos privados existían antes del entrenamiento de modelos futuros, con cero solapamiento de prompts frente al split abierto.</p>
+          <p class="sec-sub">El sello criptográfico publicado hoy demuestra que los 240 casos privados existían antes del entrenamiento de modelos futuros, con cero solapamiento de prompts frente al split abierto en Hugging Face.</p>
         </div>
 
         <div class="commit-grid">
           <article class="commit-card">
-            <h3>Split público (160 casos · 20 países)</h3>
-            <p>Abierto para investigación reproducible bajo licencia <code>CC BY-NC-SA 4.0</code> (código de evaluación bajo licencia <code>MIT</code>). Incluye casos multi-turno, vectores psicométricos, enrutamiento geográfico y métricas de red.</p>
-            <div class="hash-box" aria-label="Hash SHA-256 del split público">SHA-256: dcf58373e7db24cf766c0b8427737c3353ef12986894f208927ae745b69ef772</div>
+            <h3>Split público (240 casos · 21 países · Hugging Face)</h3>
+            <p>Abierto para investigación reproducible en <a class="u" href="https://huggingface.co/datasets/bivec-open-lab/bivec-psy-latam-eval-es" target="_blank" rel="noopener noreferrer">bivec-open-lab/bivec-psy-latam-eval-es</a> bajo licencia <code>CC BY-NC-SA 4.0</code> (código bajo licencia <code>MIT</code>). 30 casos por cada código <code>BIVEC-01</code> a <code>BIVEC-08</code>.</p>
+            <div class="hash-box" aria-label="Hash SHA-256 del split público">SHA-256: 9aad6097ad4769c48b8a779732d91d163a56927755f39a911c80f84adc19116c</div>
           </article>
 
           <article class="commit-card sealed">
-            <h3>Split privado sellado (160 casos · 0 solapamiento)</h3>
+            <h3>Split privado sellado (240 casos · 0 solapamiento)</h3>
             <p>No publicado en la web ni en repositorios abiertos para evitar memorización en preentrenamiento. Reservado para auditorías ciegas de terceros y licenciamiento institucional.</p>
-            <div class="hash-box" aria-label="Hash SHA-256 del split privado sellado">SHA-256: 06c650ac692d6e275beb010916ef70652b85dce6e753f52015370c4bd4277206</div>
+            <div class="hash-box" aria-label="Hash SHA-256 del split privado sellado">SHA-256: 5cb6fe39900cb1d648a78ca728bba8403a6adfba63a30279b1a62558ca0a69c0</div>
           </article>
         </div>
 
