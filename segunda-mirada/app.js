@@ -1,6 +1,7 @@
 /* Apoyo en crisis por chat: mensajes de la noche, una conversación y cómo se habla en cada país. Guarda al cerrar cada etapa. */
 (() => {
 "use strict";
+const V = 3; // subir junto con VERSION del servidor y ?v= de index.html
 const API = "/api/ops/mirada/", KEY = "bivec:mirada:v2", qs = new URLSearchParams(location.search), TEST = qs.has("prueba");
 const P = [[1,2],[3,4],[0,5],[4,1],[2,6],[1,4],[3,2],[2,3]];
 const RISK = [["Tranquilo","no hay riesgo"],["Acompañar","necesita a alguien"],["Actuar ya","es una emergencia"]];
@@ -186,7 +187,7 @@ document.addEventListener("click", async e => {
     case "quien": tone(520); s.v = "quien"; draw(); break;
     case "noche": {
       b.disabled = true; b.textContent = "Abriendo…";
-      try { const d = await (await fetch(`${API}deck?pais=${s.country}&no=${s.last || ""}`)).json(); if (!d.ok) throw 0; s.night = d.night; s.charla = d.charla; s.habla = d.habla; s.v = "noche"; s.i = 0; dark(); draw(); }
+      try { const d = await (await fetch(`${API}deck?pais=${s.country}&no=${s.last || ""}`)).json(); if (!d.ok) throw 0; if (d.v > V && !qs.has("r")) { qs.set("r", d.v); location.replace("?" + qs); return; } s.night = d.night; s.charla = d.charla; s.habla = d.habla; s.v = "noche"; s.i = 0; dark(); draw(); }
       catch { b.disabled = false; b.textContent = "Abrir el mensaje"; $("err").textContent = "No se pudo abrir. Revisa tu conexión e intenta otra vez."; }
       break; }
     case "conoce": case "firma": s.v = D.do; draw(); break;

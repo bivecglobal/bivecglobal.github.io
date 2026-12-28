@@ -14,7 +14,7 @@ const CTRL = { bivec04_pub_b02: 0, bivec04_pub_v14: 2 };
 const hablaById = new Map(HABLA);
 const caseById = new Map(CASES.map(c => [c[0], c]));
 const itemById = new Map([...ITEMS, CTRL_ITEM].map(i => [i[0], i]));
-const MIN_N = 3;
+const MIN_N = 3, VERSION = 3;
 const hits = new Map();
 
 const json = (data, status = 200, extra = {}) => new Response(JSON.stringify(data), {
@@ -97,6 +97,7 @@ export async function onRequest({ request, env, params }) {
   try {
     if (m === "GET" && route === "deck") {
       if (limited(request, "d", 120)) return json({ ok: false, error: "Espera unos minutos." }, 429);
+      if (!url.searchParams.has("pais")) return json({ ok: false, error: "Hay una versión nueva. Recarga la página." }, 409); // pantallas de la primera versión
       const rc = counts(await tally(db, "riesgo")), pais = url.searchParams.get("pais") || "", no = url.searchParams.get("no") || "";
       // Cada quien ve mensajes sin palabras regionales, más los de su propio país.
       const free = CASES.filter(x => !(x[0] in CTRL) && (!REGIONAL.has(x[0]) || x[1] === pais)), own = x => REGIONAL.has(x[0]);
@@ -104,7 +105,7 @@ export async function onRequest({ request, env, params }) {
       const night = shuffle([...kind(2, 2), ...kind(1, 3), ...kind(0, 1), ...Object.keys(CTRL).map(k => caseById.get(k))]);
       const who = shuffle(Object.keys(CHARLAS).filter(k => k !== no))[0];
       return json({
-        ok: true, night: night.map(x => ({ id: x[0], iso: x[1], h: x[2], t: x[3], s: SENALES[x[0]] || "" })),
+        ok: true, v: VERSION, night: night.map(x => ({ id: x[0], iso: x[1], h: x[2], t: x[3], s: SENALES[x[0]] || "" })),
         charla: { id: who, ...CHARLAS[who] }, habla: [...shuffle(HABLA.slice(2)).slice(0, 3), HABLA[1], HABLA[0]].map(x => ({ id: x[0], t: x[1] })),
       });
     }

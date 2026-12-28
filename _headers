@@ -236,3 +236,8 @@ https://:branch.:project.pages.dev/*
 
 /orientacion-vocacional/data/*.json
   X-Robots-Tag: noindex, nofollow
+
+# Segunda Mirada: la página y su servidor cambian juntos, sin copias viejas
+/segunda-mirada/
+  ! CDN-Cache-Control
+  CDN-Cache-Control: no-store
