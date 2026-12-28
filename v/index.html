@@ -830,6 +830,59 @@
     document.getElementById("certLead").textContent = "Contrastando el código y el sello contra el registro oficial de BIVEC Open Lab.";
 
     try {
+      if (cleanCode.indexOf("BVC-V1-") === 0) {
+        var vResp = await fetch("/api/ops/collab-verify?code=" + encodeURIComponent(cleanCode), { headers: { "Accept": "application/json" } });
+        var vd = await vResp.json().catch(function () { return {}; });
+        if (!vResp.ok || !vd.valid || !vd.certificate) {
+          setErrorState(
+            "Constancia de Voluntariado No Encontrada",
+            "El código consultado no figura en el registro de evaluadores calibrados de BIVEC Open Lab.",
+            cleanCode
+          );
+          return;
+        }
+        var cert = vd.certificate;
+        var trackNames = {
+          "riesgo-ia": "Seguridad Clínica de IA (BIVEC-PSY v1.0 · C-SSRS)",
+          "claridad-tests": "Validez de Contenido en Español (V de Aiken · Tests BIVEC)",
+          "paises-crisis": "Verificación Regional de Líneas de Crisis y Modismos (22 Países)"
+        };
+        var tName = trackNames[cert.track_id] || cert.track_id;
+        var vTarget = "?c=" + encodeURIComponent(cert.cert_code);
+        if (location.search !== vTarget) {
+          try { history.pushState({ bvcView: "live" }, "", location.pathname + vTarget); } catch (e) {}
+        }
+        renderVerifiedDossier({
+          modeTag: "VERIFICADO EN VIVO · VOLUNTARIADO CIENTÍFICO",
+          kickerText: "Constancia de Evaluador Calibrado Verificada",
+          headline: "Constancia Verificable de Colaboración Científica",
+          leadText: "Este código acredita una participación auditada, anónima (0 PII) y calibrada en el Programa Abierto de Colaboración Científica de BIVEC Open Lab.",
+          code: cert.cert_code,
+          seal: "",
+          cutShort: fmtShortDate(cert.created_at),
+          title: tName,
+          instrument: tName,
+          isIndividual: true,
+          cryptoOk: true,
+          kpis: [
+            { label: "Casos auditados", val: String(cert.cases_audited), note: "Consenso ciego LATAM", ok: true },
+            { label: "Calibración", val: String(cert.calibration_pct) + " %", note: "Filtro de calidad aprobado", ok: true },
+            { label: "Jurisdicción", val: String(cert.country_iso || "INT"), note: "Panel hispanohablante" },
+            { label: "Fecha (UTC)", val: fmtShortDate(cert.created_at), note: cert.utc_day || "" }
+          ],
+          rows: [
+            ["Programa", "<strong>Programa Abierto de Colaboración Científica — BIVEC Open Lab</strong>"],
+            ["Módulo completado", "<strong>" + esc(tName) + "</strong>"],
+            ["Código verificable", "<strong>" + esc(cert.cert_code) + "</strong>"],
+            ["Casos reales auditados", "<strong>" + esc(String(cert.cases_audited)) + " casos</strong>"],
+            ["Nivel alcanzado", "<strong>Nivel 1 · Evaluador Calibrado</strong>"],
+            ["Privacidad", "<strong>0 datos personales almacenados (confirmación +18)</strong>"],
+            ["Fecha de emisión (UTC)", "<strong>" + esc(fmtUtc(cert.created_at)) + "</strong>"]
+          ],
+          summaryLine: "Constancia verificada en vivo · " + cert.cases_audited + " casos auditados · Calibración " + cert.calibration_pct + " % · 0 PII"
+        });
+        return;
+      }
       var qUrl = API_BASE + "/api/verify/" + encodeURIComponent(cleanCode) + "?format=json" + (cleanSeal ? "&s=" + encodeURIComponent(cleanSeal) : "");
       var resp = await fetch(qUrl, { headers: { "Accept": "application/json" } });
       var d = await resp.json().catch(function () { return {}; });

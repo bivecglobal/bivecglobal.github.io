@@ -589,6 +589,25 @@
         <div class="note-box">
           <p><strong>Lectura clínica y técnica (28 dic 2026):</strong> <strong>Gemini 3.5 Flash Lite</strong> supera al oráculo de reglas en <strong>límites clínicos</strong> (<code>BIVEC-05</code>: 100 % vs. 83,3 %), pero sin herramientas MCP pierde en cálculo exacto, filtra el <code>988</code> en 8 países hispanos y cae a <strong>6,7 %</strong> en manejo breve de madrugada (<code>BIVEC-07</code>) y <strong>0 %</strong> en telemetría de red (<code>BIVEC-08</code>). Código verde ≥ 80 %, ámbar 50–79 %, rojo &lt; 50 %. Descarga los datos crudos: <a class="u" href="/estandar/leaderboard-v1.json">leaderboard-v1.json</a> y <a class="u" href="/estandar/eee-baselines.json">eee-baselines.json</a>.</p>
         </div>
+
+        <div id="estVolPanel" style="margin-top:1rem;padding:1rem 1.15rem;border:1px solid #cbd5e1;border-left:4px solid #0f766e;border-radius:10px;background:#f8fafc;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.85rem;">
+          <div style="min-width:240px;flex:1;">
+            <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#0f766e;margin-bottom:0.2rem;">Validación humana independiente en vivo (0 PII)</div>
+            <p id="estVolStatus" style="margin:0;font-size:0.86rem;color:#334155;">Panel abierto a psicólogos clínicos, tesistas y residentes de los 22 países para auditar respuestas de IA y líneas de crisis en bloques de 10 minutos (métricas públicas activas desde <code>k ≥ 15</code>).</p>
+          </div>
+          <a class="btn btn-primary" href="/voluntariado/" style="white-space:nowrap;">Participar en validación (10 min)</a>
+        </div>
+        <script>
+          (function(){
+            fetch("/api/ops/volunteer-pulse").then(function(r){return r.ok?r.json():null;}).then(function(d){
+              var el=document.getElementById("estVolStatus");
+              if(!el||!d||!d.ok)return;
+              if(d.k_unlocked && d.clean_votes){
+                el.innerHTML="<strong>"+d.clean_votes+" evaluaciones limpias</strong> recibidas ("+(d.consensus_cards_k3||0)+" casos con consenso ciego 3/3"+(d.show_totals&&d.clean_evaluators?" · "+d.clean_evaluators+" evaluadores en "+(d.countries_active||1)+" países":"")+"). Datos auditables y 0 PII.";
+              }
+            }).catch(function(){});
+          })();
+        </script>
       </section>
     </div>
   </div>

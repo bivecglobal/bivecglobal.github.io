@@ -1,0 +1,53 @@
+#!/usr/bin/env node
+/**
+ * Verification suite for v304 Open Volunteer & Calibration Infrastructure (/voluntariado/).
+ */
+const fs = require("fs");
+const path = require("path");
+const assert = require("assert");
+
+const ROOT = path.resolve(__dirname, "..");
+
+function read(rel) {
+  return fs.readFileSync(path.join(ROOT, rel), "utf8");
+}
+
+// 1. Files exist and contain zero OS emojis
+const files = [
+  "voluntariado/index.html",
+  "voluntariado/voluntariado.css",
+  "voluntariado/voluntariado-data.js",
+  "voluntariado/voluntariado.js",
+];
+const emojiRe = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]/u;
+for (const f of files) {
+  const txt = read(f);
+  assert(txt.length > 500, `File too small: ${f}`);
+  assert(!emojiRe.test(txt), `OS emoji found in ${f}`);
+}
+
+// 2. HTML structure & zero anti-cheat jargon exposed to users
+const html = read("voluntariado/index.html");
+assert(html.includes("https://somosbivec.com/voluntariado/"), "Canonical missing");
+assert(html.includes('id="volModGrid"'), "Module grid missing");
+assert(html.includes('id="volStage"'), "Interactive stage missing");
+assert(html.includes('id="volAgeChk"'), "Adult >=18 confirmation missing");
+assert(!/SQI|trampas ocultas/i.test(html), "Must not expose internal anti-cheat jargon in UI");
+
+// 3. Backend endpoints & security guardrails
+const api = read("functions/api/ops/[[path]].js");
+for (const route of ["/collab-beacon", "/collab-submit", "/volunteer-pulse", "/collab-verify", "/admin/collab-brief"]) {
+  assert(api.includes(`route === "${route}"`), `Missing route ${route}`);
+}
+assert(api.includes("adult_confirmed !== true"), "Missing strict >=18 guard");
+assert(api.includes("m1_ctrl_01") && api.includes("m2_ctrl_02") && api.includes("m3_ctrl_02"), "Missing server-side control validation");
+assert(api.includes("cleanSessions >= 30"), "Missing empty-restaurant guard (show_totals >= 30)");
+assert(api.includes("HAVING COUNT(*) >= 15"), "Missing k >= 15 guard");
+
+// 4. Ecosystem wiring (/v/, /colaborar/, /estandar/, sitemap.xml)
+assert(read("v/index.html").includes("/api/ops/collab-verify?code="), "Missing /v/ live verification hook");
+assert(read("colaborar/index.html").includes('href="/voluntariado/"'), "Missing /colaborar/ tab link");
+assert(read("estandar/index.html").includes("/api/ops/volunteer-pulse"), "Missing /estandar/ live pulse hook");
+assert(read("sitemap.xml").includes("https://somosbivec.com/voluntariado/"), "Missing /voluntariado/ in sitemap.xml");
+
+console.log("PASS: verify_voluntariado_v304.js (all assertions passed)");

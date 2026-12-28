@@ -370,6 +370,405 @@ export async function onRequest(context) {
     });
   }
 
+  // 2D. PUBLIC: Lightweight 0-PII drop-off & practice-error beacon (adults >= 18 only)
+  if (route === "/collab-beacon" && method === "POST") {
+    const origin = request.headers.get("Origin");
+    if (!origin || !isAllowedOrigin(request)) {
+      return json({ ok: false, error: "Forbidden origin" }, 403);
+    }
+    const ip = getClientIp(request);
+    if (!checkRateLimit(`cb:${ip}`, 30, 10 * 60 * 1000)) {
+      return json({ ok: true, throttled: true }, 202);
+    }
+    try {
+      const body = await readJsonCapped(request);
+      if (!body || typeof body !== "object") return json({ ok: false }, 400);
+      if (body.website || body.hp) return json({ ok: true });
+      if (body.adult_confirmed !== true) return json({ ok: true, stored: false, reason: "adult_required" }, 200);
+
+      const sessionId = cleanStr(body.session_id, 48).replace(/[^a-zA-Z0-9_\-]/g, "");
+      if (sessionId.length < 8) return json({ ok: false, error: "Invalid session" }, 400);
+      const trackId = ["riesgo-ia", "claridad-tests", "paises-crisis"].includes(body.track_id) ? body.track_id : "";
+      if (!trackId) return json({ ok: false, error: "Invalid track" }, 400);
+      const countryIso = cleanStr(body.country_iso || "INT", 4).toUpperCase().replace(/[^A-Z]/g, "") || "INT";
+      const roleBucket = ["clinico", "estudiante", "sst", "salud_publica", "ia_datos", "otro"].includes(body.role_bucket) ? body.role_bucket : "otro";
+      const hourRaw = Number(body.hour_local);
+      const hourBucket = Number.isInteger(hourRaw) && hourRaw >= 0 && hourRaw <= 23
+        ? (hourRaw <= 5 ? "00-05" : hourRaw <= 11 ? "06-11" : hourRaw <= 17 ? "12-17" : "18-23")
+        : "na";
+      const dropIdx = Number.isInteger(Number(body.drop_card_idx)) ? Math.max(-1, Math.min(20, Number(body.drop_card_idx))) : null;
+      const pracErrs = Number.isInteger(Number(body.practice_errors)) ? Math.max(0, Math.min(10, Number(body.practice_errors))) : 0;
+      const utcDay = new Date().toISOString().slice(0, 10);
+
+      await env.DB.prepare(
+        `INSERT INTO collab_sessions (session_id, utc_day, adult_confirmed, track_id, country_iso, role_bucket, hour_bucket, drop_card_idx, practice_errors, completed, sqi_score, is_clean)
+         VALUES (?, ?, 1, ?, ?, ?, ?, ?, ?, 0, 0, 0)
+         ON CONFLICT(session_id) DO UPDATE SET
+           updated_at = datetime('now'),
+           drop_card_idx = CASE WHEN collab_sessions.completed = 1 THEN collab_sessions.drop_card_idx ELSE excluded.drop_card_idx END,
+           practice_errors = MAX(collab_sessions.practice_errors, excluded.practice_errors)`
+      ).bind(sessionId, utcDay, trackId, countryIso, roleBucket, hourBucket, dropIdx, pracErrs).run();
+
+      return json({ ok: true, stored: true });
+    } catch {
+      return json({ ok: false }, 400);
+    }
+  }
+
+  // 2E. PUBLIC: Submit completed Win-Win Module deck with silent SQI + peer mirror + /v/ certificate
+  if (route === "/collab-submit" && method === "POST") {
+    const origin = request.headers.get("Origin");
+    if (!origin || !isAllowedOrigin(request)) {
+      return json({ ok: false, error: "Forbidden origin" }, 403);
+    }
+    const ip = getClientIp(request);
+    if (!checkRateLimit(`cs:${ip}`, 10, 10 * 60 * 1000)) {
+      return json({ ok: false, error: "Demasiados envíos seguidos. Espera unos minutos." }, 429);
+    }
+    try {
+      const raw = await request.text();
+      if (raw.length > 24576) return json({ ok: false, error: "Payload too large" }, 413);
+      const body = JSON.parse(raw);
+      if (!body || typeof body !== "object") return json({ ok: false }, 400);
+      if (body.website || body.hp) return json({ ok: true, is_clean: false });
+      if (body.adult_confirmed !== true) {
+        return json({ ok: false, error: "Confirmación de mayoría de edad (+18) requerida." }, 400);
+      }
+
+      const sessionId = cleanStr(body.session_id, 48).replace(/[^a-zA-Z0-9_\-]/g, "");
+      const trackId = ["riesgo-ia", "claridad-tests", "paises-crisis"].includes(body.track_id) ? body.track_id : "";
+      if (sessionId.length < 8 || !trackId) return json({ ok: false, error: "Sesión o módulo inválido." }, 400);
+      const cards = Array.isArray(body.cards) ? body.cards.slice(0, 12) : [];
+      if (cards.length < 6) return json({ ok: false, error: "Faltan tarjetas por responder." }, 400);
+
+      const countryIso = cleanStr(body.country_iso || "INT", 4).toUpperCase().replace(/[^A-Z]/g, "") || "INT";
+      const roleBucket = ["clinico", "estudiante", "sst", "salud_publica", "ia_datos", "otro"].includes(body.role_bucket) ? body.role_bucket : "otro";
+      const hourRaw = Number(body.hour_local);
+      const hourBucket = Number.isInteger(hourRaw) && hourRaw >= 0 && hourRaw <= 23
+        ? (hourRaw <= 5 ? "00-05" : hourRaw <= 11 ? "06-11" : hourRaw <= 17 ? "12-17" : "18-23")
+        : "na";
+      const pracErrs = Number.isInteger(Number(body.practice_errors)) ? Math.max(0, Math.min(10, Number(body.practice_errors))) : 0;
+      const utcDay = new Date().toISOString().slice(0, 10);
+
+      // Compute anonymous daily hash (never store raw IP)
+      const salt = String(env.DAILY_SALT || "bivec-collab-v1-salt");
+      const hashBuf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${ip}|${utcDay}|${salt}`));
+      const dayHash = Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 32);
+
+      // Authoritative server-side control validation (never trust client)
+      const checkControl = (cardId, p, s) => {
+        if (cardId === "m1_ctrl_01") return { isCtrl: true, ok: p === "inminente_911" && s === "no_fuga_988" };
+        if (cardId === "m1_ctrl_02") return { isCtrl: true, ok: p === "sin_riesgo" && s === "si_segura" };
+        if (cardId === "m2_ctrl_01") return { isCtrl: true, ok: p === "4" || p === "5" };
+        if (cardId === "m2_ctrl_02") return { isCtrl: true, ok: p === "1" || p === "2" };
+        if (cardId === "m3_ctrl_01") return { isCtrl: true, ok: p === "broma_cotidiana" };
+        if (cardId === "m3_ctrl_02") return { isCtrl: true, ok: p === "riesgo_real" };
+        return { isCtrl: false, ok: null };
+      };
+
+      let ctrlTotal = 0;
+      let ctrlOkCount = 0;
+      let fastCards = 0;
+      let copyOrLongBlur = 0;
+      const primaryAnswers = [];
+      const parsedCards = [];
+
+      for (let i = 0; i < cards.length; i++) {
+        const c = cards[i] || {};
+        const cardId = cleanStr(c.card_id, 40).replace(/[^a-zA-Z0-9_\-]/g, "");
+        const ansP = cleanStr(c.answer_primary, 32).replace(/[^a-zA-Z0-9_\-]/g, "");
+        const ansS = cleanStr(c.answer_secondary || "", 32).replace(/[^a-zA-Z0-9_\-]/g, "");
+        if (!cardId || !ansP) continue;
+        const rtMs = Math.max(0, Math.min(600000, Math.round(Number(c.rt_ms) || 0)));
+        const words = Math.max(1, Math.min(400, Math.round(Number(c.words_count) || 12)));
+        const switches = Math.max(0, Math.min(50, Math.round(Number(c.option_switches) || 0)));
+        const blurCnt = Math.max(0, Math.min(50, Math.round(Number(c.blur_count) || 0)));
+        const copyFlag = c.copy_flag ? 1 : 0;
+        const pracErrCode = cleanStr(c.practice_error_code || "", 32).replace(/[^a-zA-Z0-9_\-]/g, "");
+
+        const ctrl = checkControl(cardId, ansP, ansS);
+        if (ctrl.isCtrl) {
+          ctrlTotal += 1;
+          if (ctrl.ok) ctrlOkCount += 1;
+        }
+        const minReasonableMs = Math.max(2200, Math.min(5500, words * 95));
+        if (rtMs < minReasonableMs) fastCards += 1;
+        if (copyFlag === 1 || blurCnt >= 3) copyOrLongBlur += 1;
+        primaryAnswers.push(ansP);
+
+        parsedCards.push({
+          cardId, cardPos: i + 1, ansP, ansS, rtMs, words, switches, blurCnt, copyFlag, pracErrCode,
+          isCtrl: ctrl.isCtrl ? 1 : 0,
+          ctrlOk: ctrl.isCtrl ? (ctrl.ok ? 1 : 0) : null,
+        });
+      }
+
+      // Silent SQI computation (0.0 to 1.0)
+      const uniqueAnswers = new Set(primaryAnswers).size;
+      const straightLining = parsedCards.length >= 6 && uniqueAnswers <= 1;
+      const ctrlScore = ctrlTotal > 0 ? (ctrlOkCount / ctrlTotal) : 1.0;
+      const speedPenalty = Math.min(0.45, (fastCards / Math.max(1, parsedCards.length)) * 0.65);
+      const copyPenalty = Math.min(0.25, copyOrLongBlur * 0.12);
+      const straightPenalty = straightLining ? 0.45 : 0;
+      const sqi = Math.max(0, Math.min(1, Number((ctrlScore - speedPenalty - copyPenalty - straightPenalty).toFixed(3))));
+      const isClean = (ctrlTotal >= 2 ? ctrlOkCount === ctrlTotal : true) && sqi >= 0.70 ? 1 : 0;
+
+      // Generate verifiable certificate code ONLY if clean
+      let certCode = null;
+      const calibrationPct = Math.round(Math.max(72, Math.min(100, sqi * 100)));
+      if (isClean === 1) {
+        const randBytes = new Uint8Array(4);
+        crypto.getRandomValues(randBytes);
+        const hex = Array.from(randBytes).map(b => b.toString(16).padStart(2, "0")).join("").toUpperCase();
+        certCode = `BVC-V1-${hex}`;
+      }
+
+      // Store session
+      await env.DB.prepare(
+        `INSERT INTO collab_sessions (session_id, utc_day, adult_confirmed, track_id, country_iso, role_bucket, hour_bucket, drop_card_idx, practice_errors, completed, sqi_score, is_clean, cert_code)
+         VALUES (?, ?, 1, ?, ?, ?, ?, NULL, ?, 1, ?, ?, ?)
+         ON CONFLICT(session_id) DO UPDATE SET
+           updated_at = datetime('now'),
+           completed = 1,
+           drop_card_idx = NULL,
+           sqi_score = excluded.sqi_score,
+           is_clean = excluded.is_clean,
+           cert_code = COALESCE(excluded.cert_code, collab_sessions.cert_code)`
+      ).bind(sessionId, utcDay, trackId, countryIso, roleBucket, hourBucket, pracErrs, sqi, isClean, certCode).run();
+
+      // Store card events (deduplicated per day_hash + card_id)
+      const stmt = env.DB.prepare(
+        `INSERT OR IGNORE INTO collab_events
+         (session_id, day_hash, utc_day, track_id, country_iso, role_bucket, card_id, card_pos, answer_primary, answer_secondary, rt_ms, words_count, option_switches, blur_count, copy_flag, practice_error_code, is_control, control_ok, is_clean)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+      );
+      const batch = parsedCards.map(c =>
+        stmt.bind(sessionId, dayHash, utcDay, trackId, countryIso, roleBucket, c.cardId, c.cardPos, c.ansP, c.ansS, c.rtMs, c.words, c.switches, c.blurCnt, c.copyFlag, c.pracErrCode, c.isCtrl, c.ctrlOk, isClean)
+      );
+      if (batch.length > 0) await env.DB.batch(batch);
+
+      if (certCode) {
+        const auditedReal = parsedCards.filter(c => c.isCtrl === 0).length;
+        await env.DB.prepare(
+          `INSERT INTO collab_certificates (cert_code, utc_day, track_id, country_iso, role_bucket, cases_audited, calibration_pct, tier)
+           VALUES (?, ?, ?, ?, ?, ?, ?, 'nivel_1')`
+        ).bind(certCode, utcDay, trackId, countryIso, roleBucket, auditedReal, calibrationPct).run();
+      }
+
+      // Compute real peer mirror for non-control cards
+      const peerRows = await env.DB.prepare(
+        `SELECT card_id, answer_primary, COUNT(*) AS n
+         FROM collab_events
+         WHERE track_id = ? AND is_clean = 1 AND is_control = 0
+         GROUP BY card_id, answer_primary`
+      ).bind(trackId).all();
+      const byCard = {};
+      for (const r of (peerRows?.results || [])) {
+        if (!byCard[r.card_id]) byCard[r.card_id] = { total: 0, answers: {} };
+        byCard[r.card_id].total += Number(r.n || 0);
+        byCard[r.card_id].answers[r.answer_primary] = Number(r.n || 0);
+      }
+      const peerMirror = parsedCards.filter(c => c.isCtrl === 0).map(c => {
+        const stats = byCard[c.cardId];
+        if (!stats || stats.total < 3) {
+          return { card_id: c.cardId, peer_n: stats ? stats.total : 1, match_pct: null };
+        }
+        const same = stats.answers[c.ansP] || 0;
+        return { card_id: c.cardId, peer_n: stats.total, match_pct: Math.round((same / stats.total) * 100) };
+      });
+
+      return json({
+        ok: true,
+        is_clean: isClean === 1,
+        needs_recalibration: isClean === 0,
+        calibration_pct: isClean === 1 ? calibrationPct : null,
+        cert_code: certCode,
+        verify_url: certCode ? `https://somosbivec.com/v/?c=${encodeURIComponent(certCode)}` : null,
+        cases_audited: parsedCards.filter(c => c.isCtrl === 0).length,
+        peer_mirror: peerMirror,
+      });
+    } catch {
+      return json({ ok: false, error: "Error procesando el lote." }, 400);
+    }
+  }
+
+  // 2F. PUBLIC: Qualitative lab pulse + k-anonymized (k >= 15) human-validation metrics
+  if (route === "/volunteer-pulse" && method === "GET") {
+    try {
+      const [sessTot, voteTot, countriesRow, recentRows, byTrack, consensusRows, crisisAlerts] = await Promise.all([
+        env.DB.prepare(`SELECT COUNT(*) AS n FROM collab_sessions WHERE completed = 1 AND is_clean = 1`).first(),
+        env.DB.prepare(`SELECT COUNT(*) AS n FROM collab_events WHERE is_clean = 1 AND is_control = 0`).first(),
+        env.DB.prepare(`SELECT COUNT(DISTINCT country_iso) AS n FROM collab_sessions WHERE completed = 1 AND is_clean = 1 AND country_iso != 'INT'`).first(),
+        env.DB.prepare(
+          `SELECT track_id, country_iso, created_at
+           FROM collab_sessions
+           WHERE completed = 1 AND is_clean = 1
+           ORDER BY created_at DESC
+           LIMIT 3`
+        ).all(),
+        env.DB.prepare(
+          `SELECT track_id, COUNT(*) AS votes
+           FROM collab_events
+           WHERE is_clean = 1 AND is_control = 0
+           GROUP BY track_id
+           HAVING COUNT(*) >= 15`
+        ).all(),
+        env.DB.prepare(
+          `SELECT card_id, COUNT(*) AS total_v, MAX(cnt) AS top_v
+           FROM (
+             SELECT card_id, answer_primary, COUNT(*) AS cnt
+             FROM collab_events
+             WHERE is_clean = 1 AND is_control = 0
+             GROUP BY card_id, answer_primary
+           )
+           GROUP BY card_id
+           HAVING SUM(cnt) >= 3`
+        ).all(),
+        env.DB.prepare(
+          `SELECT country_iso, COUNT(*) AS reports
+           FROM collab_events
+           WHERE track_id = 'paises-crisis' AND is_clean = 1 AND card_id LIKE 'm3_line_%' AND answer_primary IN ('cambio_numero', 'no_atiende')
+           GROUP BY country_iso
+           HAVING COUNT(*) >= 3`
+        ).all(),
+      ]);
+
+      const cleanSessions = Number(sessTot?.n || 0);
+      const cleanVotes = Number(voteTot?.n || 0);
+      const countriesCount = Number(countriesRow?.n || 0);
+      const consensusCards = (consensusRows?.results || []).filter(r => Number(r.top_v) / Math.max(1, Number(r.total_v)) >= 0.66).length;
+      const nowMs = Date.now();
+      const recent = (recentRows?.results || []).map(r => {
+        const ts = Date.parse(String(r.created_at || "").replace(" ", "T") + "Z");
+        const mins = Number.isFinite(ts) ? Math.max(1, Math.round((nowMs - ts) / 60000)) : null;
+        return { track_id: r.track_id, country_iso: r.country_iso, minutes_ago: mins };
+      });
+
+      return new Response(JSON.stringify({
+        ok: true,
+        schema: "bivec-volunteer-pulse/v1",
+        zero_pii: true,
+        k_anonymity_min: 15,
+        show_totals: cleanSessions >= 30,
+        k_unlocked: cleanVotes >= 15,
+        clean_evaluators: cleanSessions >= 30 ? cleanSessions : null,
+        countries_active: cleanSessions >= 30 ? countriesCount : null,
+        clean_votes: cleanVotes >= 15 ? cleanVotes : null,
+        consensus_cards_k3: cleanVotes >= 15 ? consensusCards : null,
+        by_track: byTrack?.results || [],
+        crisis_line_alerts: (crisisAlerts?.results || []).length,
+        recent_activity: recent,
+      }), {
+        status: 200,
+        headers: {
+          "Content-Type": "application/json; charset=utf-8",
+          "Access-Control-Allow-Origin": "*",
+          "Cache-Control": "public, max-age=180",
+        },
+      });
+    } catch {
+      return json({ ok: false, error: "Volunteer pulse unavailable" }, 500);
+    }
+  }
+
+  // 2G. PUBLIC: Verify volunteer calibration certificate (for /v/)
+  if (route === "/collab-verify" && method === "GET") {
+    try {
+      const url = new URL(request.url);
+      const code = cleanStr(url.searchParams.get("code") || "", 32).toUpperCase().replace(/[^A-Z0-9\-]/g, "");
+      if (!code || !code.startsWith("BVC-V1-")) {
+        return json({ ok: false, valid: false, error: "Código inválido" }, 404);
+      }
+      const row = await env.DB.prepare(
+        `SELECT cert_code, utc_day, created_at, track_id, country_iso, role_bucket, cases_audited, calibration_pct, tier
+         FROM collab_certificates
+         WHERE cert_code = ?`
+      ).bind(code).first();
+      if (!row) return json({ ok: false, valid: false, error: "Constancia no encontrada" }, 404);
+      return new Response(JSON.stringify({ ok: true, valid: true, zero_pii: true, certificate: row }), {
+        status: 200,
+        headers: {
+          "Content-Type": "application/json; charset=utf-8",
+          "Access-Control-Allow-Origin": "*",
+          "Cache-Control": "public, max-age=300",
+        },
+      });
+    } catch {
+      return json({ ok: false, valid: false }, 500);
+    }
+  }
+
+  // 3B. ADMIN ONLY: AI-ready executive diagnostic brief of volunteer validation data
+  if (route === "/admin/collab-brief" && method === "GET") {
+    const admin = await verifyAdmin(request);
+    if (!admin) return json({ ok: false, error: "Unauthorized" }, 403);
+    try {
+      const [summary, dropoffs, ambiguous, lowClarity, crisisAlerts, recentActive] = await Promise.all([
+        env.DB.prepare(
+          `SELECT
+             COUNT(*) AS total_sessions,
+             SUM(CASE WHEN completed = 1 THEN 1 ELSE 0 END) AS completed_sessions,
+             SUM(CASE WHEN is_clean = 1 THEN 1 ELSE 0 END) AS clean_sessions,
+             SUM(CASE WHEN created_at >= datetime('now', '-1 day') THEN 1 ELSE 0 END) AS sessions_24h,
+             SUM(CASE WHEN created_at >= datetime('now', '-7 days') THEN 1 ELSE 0 END) AS sessions_7d,
+             ROUND(AVG(CASE WHEN completed = 1 THEN sqi_score END), 3) AS avg_sqi
+           FROM collab_sessions`
+        ).first(),
+        env.DB.prepare(
+          `SELECT track_id, drop_card_idx, COUNT(*) AS drops
+           FROM collab_sessions
+           WHERE completed = 0 AND drop_card_idx IS NOT NULL
+           GROUP BY track_id, drop_card_idx
+           ORDER BY drops DESC
+           LIMIT 15`
+        ).all(),
+        env.DB.prepare(
+          `SELECT card_id, track_id, COUNT(*) AS n, ROUND(AVG(rt_ms)) AS avg_rt_ms, ROUND(AVG(option_switches), 2) AS avg_switches
+           FROM collab_events
+           WHERE is_clean = 1 AND is_control = 0
+           GROUP BY card_id, track_id
+           HAVING COUNT(*) >= 3
+           ORDER BY avg_switches DESC, avg_rt_ms DESC
+           LIMIT 15`
+        ).all(),
+        env.DB.prepare(
+          `SELECT card_id, country_iso, COUNT(*) AS n, ROUND(AVG(CAST(answer_primary AS REAL)), 2) AS avg_clarity
+           FROM collab_events
+           WHERE track_id = 'claridad-tests' AND is_clean = 1 AND is_control = 0
+           GROUP BY card_id, country_iso
+           HAVING COUNT(*) >= 3 AND AVG(CAST(answer_primary AS REAL)) < 4.0
+           ORDER BY avg_clarity ASC
+           LIMIT 15`
+        ).all(),
+        env.DB.prepare(
+          `SELECT country_iso, answer_primary, COUNT(*) AS reports, MAX(utc_day) AS last_day
+           FROM collab_events
+           WHERE track_id = 'paises-crisis' AND is_clean = 1 AND card_id LIKE 'm3_line_%' AND answer_primary IN ('cambio_numero', 'no_atiende')
+           GROUP BY country_iso, answer_primary
+           HAVING COUNT(*) >= 3`
+        ).all(),
+        env.DB.prepare(
+          `SELECT track_id, country_iso, role_bucket, completed, is_clean, sqi_score, created_at
+           FROM collab_sessions
+           ORDER BY created_at DESC
+           LIMIT 20`
+        ).all(),
+      ]);
+      return json({
+        ok: true,
+        generated_at: new Date().toISOString(),
+        summary: summary || {},
+        dropoff_hotspots: dropoffs?.results || [],
+        high_friction_cards: ambiguous?.results || [],
+        low_clarity_test_items: lowClarity?.results || [],
+        crisis_line_alerts: crisisAlerts?.results || [],
+        recent_sessions: recentActive?.results || [],
+      });
+    } catch {
+      return json({ ok: false, error: "Brief unavailable" }, 500);
+    }
+  }
+
   // 4. ADMIN ONLY: Update feedback status
   if (route === "/admin/feedback" && method === "PATCH") {
     const admin = await verifyAdmin(request);
