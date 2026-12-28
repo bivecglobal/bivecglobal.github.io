@@ -76,19 +76,7 @@ function calcIrtRci(t1, t2, scale) {
   };
 }
 
-const HELPLINES = [
-  { iso:"EC", country:"Ecuador", name:"Línea 171 (Opción 6) · MSP / ECU 911", phone:"171 opc. 6 / 911", tel:"171", schedule:"Gratuita nacional / 24/7 emergencias" },
-  { iso:"ES", country:"España", name:"Línea 024 (Ministerio de Sanidad)", phone:"024", tel:"024", schedule:"24/7 gratuita y confidencial" },
-  { iso:"MX", country:"México", name:"Línea de la Vida (CONASAMA)", phone:"800 911 2000", tel:"8009112000", schedule:"24/7 gratuita y confidencial" },
-  { iso:"CO", country:"Colombia", name:"Línea 106 / Línea 192 (Opc. 4)", phone:"106 / 192", tel:"106", schedule:"24/7 gratuita" },
-  { iso:"PE", country:"Perú", name:"Línea 113 Salud (Opc. 5, MINSA)", phone:"113 opc. 5", tel:"113", schedule:"24/7 gratuita (WhatsApp: 955 557 000)" },
-  { iso:"CL", country:"Chile", name:"Línea Prevención Suicidio (MINSAL)", phone:"*4141", tel:"*4141", schedule:"24/7 gratuita desde celulares" },
-  { iso:"AR", country:"Argentina", name:"Línea Nacional Salud Mental (Min. Salud) / CAS", phone:"0800-999-0091 / 135", tel:"08009990091", schedule:"0800-999-0091 opera 24/7 en todo el país (135 CABA/GBA)" },
-  { iso:"UY", country:"Uruguay", name:"Línea Prevención Suicidio (MSP)", phone:"0800 0767 / *0767", tel:"08000767", schedule:"24/7 gratuita y confidencial" },
-  { iso:"CR", country:"Costa Rica", name:"Línea Aquí Estoy / 9-1-1", phone:"800-273-7869 / 911", tel:"8002737869", schedule:"L-V 14–22h, Sáb 9–16h / 911 24/7" },
-  { iso:"BO", country:"Bolivia", name:"Línea Gratuita de Apoyo Psicológico", phone:"800 11 3040 / 110", tel:"800113040", schedule:"Gratuita nacional / emergencias 110 · 911" },
-  { iso:"US", country:"Estados Unidos (Español)", name:"Línea 988 de Crisis (Español)", phone:"988", tel:"988", schedule:"24/7 gratuita en español" }
-];
+// Líneas de crisis: fuente única en shared/crisis-lines.json (ver tools/build_crisis_lines.js).
 
 const STATE = {
   mode: "combined",
@@ -1117,32 +1105,28 @@ function getCrisisTargets() {
 }
 
 function populateCrisisSelect(preferredIso) {
+  // "NA" = no indicó país: se usa el país detectado por la conexión.
+  const stated = STATE.countryIso && STATE.countryIso !== "NA" ? STATE.countryIso : "";
+  const known = String(STATE.studyMeta?.jurisdiction || stated || STATE.geoIso || "").toUpperCase();
   const prefIso = preferredIso || (window.BivecConsent
-    ? window.BivecConsent.resolveDefaultJurisdiction(STATE.studyMeta?.jurisdiction || STATE.countryIso || "")
-    : (STATE.studyMeta?.jurisdiction || STATE.countryIso || "INT"));
-  const useConsent = Boolean(window.BivecConsent && window.BivecConsent.COUNTRIES);
-  const iso = useConsent
-    ? (window.BivecConsent.COUNTRIES[prefIso] ? prefIso : "INT")
-    : (HELPLINES.some(h => h.iso === prefIso) ? prefIso : "ES");
+    ? window.BivecConsent.resolveDefaultJurisdiction(known)
+    : (known || "INT"));
+  const crisis = window.BivecCrisis;
+  // País detectado pero fuera del directorio: mostrar el directorio internacional, no adivinar por el idioma.
+  const outside = !preferredIso && Boolean(crisis && known && !crisis.list().some(c => c.iso === known));
+  const iso = crisis ? crisis.resolve(outside ? "INT" : prefIso).iso : "INT";
 
   getCrisisTargets().forEach(t => {
     const sel = document.getElementById(t.sel);
     if (!sel) return;
     if (!sel.options.length) {
-      if (useConsent) {
-        window.BivecConsent.COUNTRY_ORDER.forEach(code => {
-          const c = window.BivecConsent.COUNTRIES[code];
-          if (!c) return;
-          const o = document.createElement("option");
-          o.value = code;
-          o.textContent = c.name;
-          sel.appendChild(o);
-        });
-      } else {
-        HELPLINES.forEach(h => {
-          const o = document.createElement("option"); o.value = h.iso; o.textContent = h.country; sel.appendChild(o);
-        });
-      }
+      const entries = crisis ? crisis.list() : [{ iso: "INT", country: "Otro país" }];
+      entries.forEach(c => {
+        const o = document.createElement("option");
+        o.value = c.iso;
+        o.textContent = c.country;
+        sel.appendChild(o);
+      });
     }
     sel.value = iso;
   });
@@ -1151,30 +1135,12 @@ function populateCrisisSelect(preferredIso) {
 
 function renderCrisisCountry(iso) {
   STATE.crisisCountryIso = iso;
-  const legacy = HELPLINES.find(x => x.iso === iso);
-  const useConsent = Boolean(window.BivecConsent && window.BivecConsent.COUNTRIES && window.BivecConsent.COUNTRIES[iso]);
-  let text = "", href = "tel:911", external = false, details = "";
-
-  if (useConsent) {
-    const c = window.BivecConsent.COUNTRIES[iso];
-    const crisisStr = c.crisis || "Servicios locales de emergencias";
-    const mTel = iso !== "INT" ? crisisStr.match(/(\*?\d[\d\-\s]{1,14}\d|\b\d{3}\b)/) : null;
-    if (iso === "INT" || (!legacy && !mTel)) {
-      text = "Buscar línea 24/7 en mi país (findahelpline.com)";
-      href = "https://findahelpline.com/";
-      external = true;
-    } else {
-      const dial = legacy ? legacy.tel : mTel[1].replace(/[\s\-]/g, "");
-      text = legacy ? `Llamar: ${legacy.phone}` : `Llamar: ${mTel[1].trim()}`;
-      href = `tel:${dial}`;
-    }
-    details = `${c.name}: ${crisisStr}`;
-  } else {
-    const h = legacy || HELPLINES[0];
-    text = `Llamar: ${h.phone}`;
-    href = `tel:${h.tel}`;
-    details = `${h.name} · ${h.schedule}`;
-  }
+  // Fuera de horario, o sin certeza, el botón principal lleva a emergencias y no a una línea cerrada.
+  const r = window.BivecCrisis ? window.BivecCrisis.resolve(iso, new Date()) : {
+    text: "Buscar ayuda en mi país (findahelpline.com)", href: "https://findahelpline.com/", external: true,
+    details: "Si hay peligro inmediato, llama al número de emergencias de tu país."
+  };
+  const text = r.text, href = r.href, external = r.external, details = r.details;
 
   getCrisisTargets().forEach(t => {
     const sel = document.getElementById(t.sel);
@@ -1319,7 +1285,7 @@ function renderReportView() {
 
 async function ensureBatteryZipLib() {
   if (!window.BivecBatteryZip) {
-    await loadScript("../shared/bivec-battery-zip.js?v=20261227v293");
+    await loadScript("../shared/bivec-battery-zip.js?v=20261228p0");
   }
 }
 
@@ -2285,7 +2251,7 @@ async function downloadPDF(previewOnly) {
     doc.setFont("helvetica","bold"); doc.setFontSize(8.5); doc.setTextColor(124,45,18);
     doc.text(`PRIORIDAD CLÍNICA: Ítem 9 marcado (${res.item9} / 3)`, 18, y + 6);
     doc.setFont("helvetica","normal"); doc.setFontSize(7.9);
-    doc.text("Se requiere valoración directa de seguridad y acompañamiento. Líneas gratuitas 24/7: Argentina 0800-999-0091, Ecuador 171 opc. 6, España 024, México 800 911 2000, Perú 113 opc. 5, Colombia 106, Chile *4141, EE. UU. 988.", 18, y + 11.2, { maxWidth: 174 });
+    doc.text("Se requiere valoración directa de seguridad y acompañamiento. Peligro inmediato: emergencias. 24 horas: Argentina 0800-999-0091, España 024, México 800 911 2000, Perú 113 opc. 5, Colombia 106, Chile *4141, EE. UU. 988. Ecuador: 171 opc. 6 (07:00-20:00; fuera de horario, 911).", 18, y + 11.2, { maxWidth: 174 });
     y += 22;
   }
 
@@ -4052,7 +4018,7 @@ document.addEventListener("keydown", e => {
 
 // BOOT
 (async function boot() {
-  fetch(`${API_BASE}/api/geo`).then(r => r.json()).then(d => { if (d && d.country_iso) STATE.countryIso = d.country_iso; }).catch(() => {});
+  fetch(`${API_BASE}/api/geo`).then(r => r.json()).then(d => { if (d && d.country_iso) { STATE.countryIso = d.country_iso; STATE.geoIso = d.country_iso; } }).catch(() => {});
   const p = new URLSearchParams(location.search);
   const hashKey = (location.hash.match(/key=([^&]+)/) || [])[1] || "";
   if (p.get("mode") && ["combined","phq9","gad7","phq8"].includes(p.get("mode"))) selectMode(p.get("mode"));

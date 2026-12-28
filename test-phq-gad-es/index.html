@@ -109,7 +109,8 @@
   
   <script src="../shared/bivec-apa-citation.js?v=20261227v293" defer></script>
   <script src="../shared/bivec-paywall.js?v=20261227v300" defer></script>
-  <script src="../shared/bivec-consent-legal.js?v=20261227v293" defer></script>
+  <script src="../shared/bivec-crisis.js?v=20261228p0" defer></script>
+  <script src="../shared/bivec-consent-legal.js?v=20261228p0" defer></script>
   <script src="../shared/bivec-docx-apa7.js?v=20261227v293" defer></script>
   <script src="../shared/bivec-local-roster.js?v=20261227v293" defer></script>
   <script src="../shared/bivec-panel-partner.js?v=20261227v293" defer></script>
@@ -290,13 +291,13 @@
       </h3>
       <p>Señalaste que en las últimas dos semanas has tenido pensamientos de muerte o de hacerte daño. No tienes que atravesar esto en soledad: puedes hablar gratis ahora con una persona preparada para escucharte.</p>
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.55rem;margin-bottom:0.4rem;">
-        <a id="quizCrisisTelLink" class="crisis-phone" href="tel:911" aria-label="Llamar a línea gratuita de atención en crisis">Línea de emergencia (911)</a>
+        <a id="quizCrisisTelLink" class="crisis-phone" href="tel:911" aria-label="Llamar para pedir ayuda">Línea de emergencia (911)</a>
         <select id="quizCrisisCountrySel" aria-label="Seleccionar país para líneas de apoyo" style="height:36px;padding:0 0.65rem;border-radius:8px;border:1px solid #FDBA74;background:#fff;font:inherit;font-size:0.82rem;" onchange="renderCrisisCountry(this.value)"></select>
       </div>
       <div id="quizCrisisDetails" style="font-size:0.78rem;color:#7C2D12;"></div>
     </div>
     <div id="quizCrisisMini" style="display:none;margin-bottom:0.75rem;text-align:right;">
-      <button type="button" class="crisis-min-btn" onclick="toggleQuizCrisisCard(false)">Ver líneas gratuitas de acompañamiento ahora</button>
+      <button type="button" class="crisis-min-btn" onclick="toggleQuizCrisisCard(false)">Ver opciones de ayuda ahora</button>
     </div>
 
     <div id="qGuide" class="q-guide">
@@ -326,7 +327,7 @@
       <h3>Acompañamiento gratuito disponible ahora</h3>
       <p>Señalaste que en las últimas dos semanas has tenido pensamientos de muerte o de hacerte daño. No tienes que atravesar esto en soledad: puedes hablar gratis ahora con una persona preparada para escucharte.</p>
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.55rem;margin-bottom:0.4rem;">
-        <a id="finishCrisisTelLink" class="crisis-phone" href="tel:911" aria-label="Llamar a línea gratuita de atención en crisis">Línea de emergencia (911)</a>
+        <a id="finishCrisisTelLink" class="crisis-phone" href="tel:911" aria-label="Llamar para pedir ayuda">Línea de emergencia (911)</a>
         <select id="finishCrisisCountrySel" aria-label="Seleccionar país para líneas de apoyo" style="height:36px;padding:0 0.65rem;border-radius:8px;border:1px solid #FDBA74;background:#fff;font:inherit;font-size:0.82rem;" onchange="renderCrisisCountry(this.value)"></select>
       </div>
       <div id="finishCrisisDetails" style="font-size:0.78rem;color:#7C2D12;"></div>
@@ -487,7 +488,7 @@
       <h3>Acompañamiento gratuito disponible ahora</h3>
       <p>Señalaste que en las últimas dos semanas has tenido pensamientos de muerte o de hacerte daño. No tienes que atravesar esto en soledad: puedes hablar gratis ahora con una persona preparada para escucharte.</p>
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.65rem;margin-bottom:0.5rem;">
-        <a id="crisisTelLink" class="crisis-phone" href="tel:911" aria-label="Llamar a línea gratuita de atención en crisis">Línea de emergencia (911)</a>
+        <a id="crisisTelLink" class="crisis-phone" href="tel:911" aria-label="Llamar para pedir ayuda">Línea de emergencia (911)</a>
         <select id="crisisCountrySel" aria-label="Seleccionar país para líneas de apoyo" style="height:36px;padding:0 0.65rem;border-radius:8px;border:1px solid #FDBA74;background:#fff;font:inherit;font-size:0.82rem;" onchange="renderCrisisCountry(this.value)"></select>
       </div>
       <div id="crisisDetails" style="font-size:0.8rem;color:#7C2D12;"></div>
@@ -607,7 +608,7 @@
     <ol style="margin:0 0 1.25rem;padding-left:1.2rem;font-size:0.86rem;color:var(--muted);line-height:1.6;">
       <li style="margin-bottom:0.45rem;"><strong>Anónimo (sin nombres ni correos):</strong> en autoevaluación tus respuestas se calculan localmente en tu navegador y nunca salen de tu dispositivo.</li>
       <li style="margin-bottom:0.45rem;"><strong>Instrumento de evaluación inicial (no diagnóstico):</strong> PHQ-9 y GAD-7 orientan sobre la frecuencia de síntomas en las últimas 2 semanas y no reemplazan una consulta profesional.</li>
-      <li style="margin-bottom:0.45rem;"><strong>Protocolo de seguridad Ítem 9:</strong> cualquier marca en pensamientos de muerte o autolesión muestra de inmediato líneas gratuitas de acompañamiento 24/7.</li>
+      <li style="margin-bottom:0.45rem;"><strong>Protocolo de seguridad Ítem 9:</strong> cualquier marca en pensamientos de muerte o autolesión muestra de inmediato opciones de ayuda por país, con su horario.</li>
       <li><strong>Atribución legal oficial:</strong> Reactivos de uso libre sin permiso ni regalías (copyright retenido por Pfizer Inc., 2010).</li>
     </ol>
     <button type="button" class="btn" style="width:100%;min-height:44px;" onclick="closeAnyOpenModal(false)">Entendido, continuar</button>
@@ -682,7 +683,7 @@
     <ul style="margin:0 0 1rem;padding-left:1.15rem;font-size:0.84rem;color:var(--muted);line-height:1.58;">
       <li style="margin-bottom:0.35rem;"><strong>Baremos hispanos auditados:</strong> N = 275.908 en 5 países de referencia (264.011 estrictos en español: Perú, México, Colombia, España y EE. UU., más 11.897 de referencia internacional) + equivalencia PROMIS T y cambio fiable RCI.</li>
       <li style="margin-bottom:0.35rem;"><strong>Uso libre comercial y académico:</strong> reactivos liberados por Pfizer Inc. (2010) sin permiso ni pago por hoja; Manual BIVEC-MT-02 (CC BY 4.0 · DOI <a href="https://doi.org/10.6084/m9.figshare.35444722" target="_blank" rel="noopener noreferrer" style="color:var(--brand);text-decoration:underline;">10.6084/m9.figshare.35444722</a>).</li>
-      <li style="margin-bottom:0.35rem;"><strong>Privacidad y seguridad:</strong> protocolo automático de líneas gratuitas 24/7 en 22 jurisdicciones hispanohablantes y recolección anónima (sin nombres ni correos en servidor).</li>
+      <li style="margin-bottom:0.35rem;"><strong>Privacidad y seguridad:</strong> opciones de ayuda en 21 países o territorios, con horario y emergencias (no todas las líneas atienden 24 horas), y recolección anónima (sin nombres ni correos en servidor).</li>
     </ul>
     <div class="btn-row" style="justify-content:space-between;">
       <a class="btn btn-soft btn-sm" href="./recursos" target="_blank" rel="noopener noreferrer">Abrir manual, Excel y SPSS ↗</a>
@@ -692,7 +693,7 @@
 </div>
 
 <script src="/shared/bivec-group-network.js?v=20261228v303" defer></script>
-<script src="/test-phq-gad-es/phqgad-app.js?v=20261228v303" defer></script>
+<script src="/test-phq-gad-es/phqgad-app.js?v=20261228p0" defer></script>
 <button type="button" id="bivecTopBtn" class="bivec-top-btn no-print" aria-label="Volver arriba" title="Volver arriba" onclick="window.scrollTo({top:0,behavior:'smooth'})">
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
 </button>

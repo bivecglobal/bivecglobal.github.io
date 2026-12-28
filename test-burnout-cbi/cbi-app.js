@@ -29,30 +29,11 @@
     {id:"cb5", sub:"CB", subLbl:"Parte 3 · Desgaste con {N}", anc:"freq", rev:false, t:"¿Estás cansado/a de trabajar con {N}?"},
     {id:"cb6", sub:"CB", subLbl:"Parte 3 · Desgaste con {N}", anc:"freq", rev:false, t:"¿A veces te preguntas cuánto tiempo podrás continuar trabajando con {N}?"}
   ];
-  var HELPLINES = [
-    {iso:"AR", c:"Argentina", n:"Línea Nacional Salud Mental (Min. Salud) / CAS", p:"0800-999-0091 / 135", t:"08009990091", e:"911 / 107", s:"0800-999-0091 opera 24/7 en todo el país"},
-    {iso:"BO", c:"Bolivia", n:"Familia Segura (UNICEF / red nacional)", p:"800 11 3040", t:"800113040", e:"110 / 911", s:"Gratuita todos los días · WhatsApp +591 77797667"},
-    {iso:"CL", c:"Chile", n:"Línea Prevención del Suicidio (MINSAL)", p:"*4141", t:"*4141", e:"131 / 133", s:"24/7 gratuita desde celulares y fijos"},
-    {iso:"CO", c:"Colombia", n:"Línea 106 de Salud Mental (MinSalud / territorial)", p:"106", t:"106", e:"123", s:"24/7 gratuita (Bogotá WhatsApp 300 754 8933)"},
-    {iso:"CR", c:"Costa Rica", n:"Línea Aquí Estoy (CPPCR) / 9-1-1", p:"800-273-7869", t:"8002737869", e:"911", s:"L-V 14:00-22:00, Sáb 09:00-16:00 · 911 opera 24/7"},
-    {iso:"CU", c:"Cuba", n:"Línea Confidencial 103 (MINSAP / Prosalud)", p:"103", t:"103", e:"106 / 105", s:"Nacional, confidencial y anónima"},
-    {iso:"DO", c:"República Dominicana", n:"Cuida tu Salud Mental (MSP / OGTIC)", p:"*811 / 809-200-1400", t:"8092001400", e:"911", s:"24/7 gratuita y confidencial"},
-    {iso:"EC", c:"Ecuador", n:"Línea 171 (Opción 6) · MSP / ECU 911", p:"171 opc. 6", t:"171", e:"911", s:"Gratuita nacional · respaldo 24/7 ECU 911"},
-    {iso:"ES", c:"España", n:"Línea 024 de Conducta Suicida (Min. Sanidad)", p:"024", t:"024", e:"112", s:"24/7 gratuita, confidencial y chat"},
-    {iso:"GQ", c:"Guinea Ecuatorial", n:"Sin línea nacional 24/7 dedicada (OMS)", p:"Emergencias 112", t:"112", e:"112 / 114", s:"Acudir a urgencias (Hosp. Regional) o findahelpline.com"},
-    {iso:"GT", c:"Guatemala", n:"Línea 1582 Te Escucha (FUNDEGUA) / Cruz Roja 125", p:"1582 / 125", t:"1582", e:"110 / 122 / 123", s:"Gratuita · WhatsApp 3007-1582 (24/7)"},
-    {iso:"HN", c:"Honduras", n:"Teléfono de la Esperanza (Línea 150)", p:"150", t:"150", e:"911", s:"Gratuita L-S 08:00-20:00 · fuera de horario 911"},
-    {iso:"MX", c:"México", n:"Línea de la Vida (CONASAMA / Sec. Salud)", p:"800 911 2000", t:"8009112000", e:"911", s:"24/7 gratuita y confidencial"},
-    {iso:"NI", c:"Nicaragua", n:"Sin línea nacional 24/7 estatal (red CAPS / MINSA)", p:"Urgencias 118 / 128", t:"118", e:"118 / 128 / 911", s:"Atención gratuita presencial en CAPS o chat aquiestoy.chat"},
-    {iso:"PA", c:"Panamá", n:"Línea 147 (MIDES) y Línea 169 (MINSA/INSAM)", p:"147 / 169", t:"147", e:"911", s:"147 opera 24/7 gratuita (llamada y chat)"},
-    {iso:"PE", c:"Perú", n:"Línea 113 Salud, Opción 5 (MINSA)", p:"113 opc. 5", t:"113", e:"106 / 911", s:"24/7 gratuita · WhatsApp 955 557 000"},
-    {iso:"PR", c:"Puerto Rico", n:"Línea PAS (ASSMCA) y Línea 988", p:"988 / 1-800-981-0023", t:"988", e:"911", s:"24/7 gratuita, confidencial y chat"},
-    {iso:"PY", c:"Paraguay", n:"Línea 155 de Salud Mental (MSPBS)", p:"155", t:"155", e:"911", s:"24/7 gratuita y confidencial"},
-    {iso:"SV", c:"El Salvador", n:"Línea 131 (MINSAL) y Te Escucho (ISSS)", p:"131 / 7071-1302", t:"131", e:"911", s:"24/7 gratuita abierta a toda la población"},
-    {iso:"US", c:"Estados Unidos (Español)", n:"Línea 988 de Prevención y Crisis (Opc. 2)", p:"988 (opc. 2)", t:"988", e:"911", s:"24/7 gratuita en español · SMS AYUDA al 988"},
-    {iso:"UY", c:"Uruguay", n:"Línea Vida (ASSE / MSP) y Apoyo 0800 1920", p:"0800 0767 / *0767", t:"08000767", e:"911 / 105", s:"24/7 gratuita y universal"},
-    {iso:"VE", c:"Venezuela", n:"Línea LAPSI (Fed. Psicólogos de Venezuela)", p:"+58 424-2907338", t:"+584242907338", e:"911 / 171", s:"Voluntaria (V-D) · emergencias 24/7 VEN 911"}
-  ];
+  // Líneas de crisis: fuente única en shared/crisis-lines.json (ver tools/build_crisis_lines.js).
+  function cbiHelp(iso){ return window.BivecCrisis ? window.BivecCrisis.resolve(iso, new Date()) : { country: "Otro país", text: "Buscar ayuda en mi país (findahelpline.com)", href: "https://findahelpline.com/", external: true, details: "Si hay peligro inmediato, llama al número de emergencias de tu país." }; }
+  function cbiHelpHtml(h){
+    return '<a class="help-pill" href="' + _escH(h.href) + '"' + (h.external ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + PHONE_SVG + ' <span>' + _escH(h.text) + '</span></a><p style="margin:0.45rem 0 0;font-size:0.82rem;">' + _escH(h.details) + '</p>';
+  }
   var PHONE_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>';
 
   var ST = {
@@ -1096,12 +1077,10 @@
     var isBlindStudy = Boolean(ST.studyCode && ST.studyMeta && (ST.studyMeta.show_results === false || ST.studyMeta.show_results === 0));
     if(isBlindStudy){
       var recEl = document.getElementById("scrReceipt");
-      var hlBlind = res.alertPB75 ? (HELPLINES.find(function(x){ return x.iso === country; }) || null) : null;
+      var hlBlind = res.alertPB75 ? cbiHelp(country) : null;
       var safetyBlind = res.alertPB75
         ? '<div class="safety-box" style="margin-top:1rem;"><h3>Aviso preventivo de cuidado emocional</h3><p>Algunas de tus respuestas sugieren agotamiento personal elevado. Recuerda que existen canales gratuitos y confidenciales de orientación profesional:</p>'
-          + (hlBlind
-              ? '<a class="help-pill" href="tel:' + hlBlind.t + '">' + PHONE_SVG + ' <span>' + _escH(hlBlind.c) + ': ' + _escH(hlBlind.n) + ' · ' + _escH(hlBlind.p) + ' · Urgencias ' + _escH(hlBlind.e) + '</span></a>'
-              : '<a class="help-pill" href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer">' + PHONE_SVG + ' <span>Directorio gratuito internacional (Find A Helpline) · Emergencias 911 / 112</span></a>')
+          + cbiHelpHtml(hlBlind)
           + '</div>'
         : '';
       var hasOwnerDir = ST.directMode && !nextBatHtml && Boolean(getSessTok() || ST.panelKey);
@@ -1225,18 +1204,15 @@
     if(ahEl) ahEl.style.display = "none";
     if(res.alertPB75){
       sCard.style.display = "block";
-      var hl = HELPLINES.find(function(x){ return x.iso === country; }) || null;
+      var hl = cbiHelp(country);
       ST.lastHelpline = hl;
-      if(hl){
-        document.getElementById("localHelpline").innerHTML =
-          '<a class="help-pill" href="tel:'+hl.t+'">' + PHONE_SVG + ' <span>' + hl.c + ': ' + hl.n + ' · ' + hl.p + ' · Emergencias ' + hl.e + ' (' + hl.s + ')</span></a>';
-      } else {
-        document.getElementById("localHelpline").innerHTML =
-          '<a class="help-pill" href="https://findahelpline.com/" target="_blank" rel="noopener noreferrer">' + PHONE_SVG + ' <span>Directorio internacional gratuito (Find A Helpline) · Emergencias locales 911 / 112</span></a>';
-      }
-      if(ahEl) ahEl.innerHTML = '<div class="tbl-wrap"><table><thead><tr><th>País</th><th>Servicio verificado</th><th>Teléfono / Emergencias</th><th>Horario y canal</th></tr></thead><tbody>'
-        + HELPLINES.map(function(h){ return '<tr><td><strong>'+h.c+'</strong></td><td>'+h.n+'</td><td><a href="tel:'+h.t+'" style="font-weight:700;color:#9A3412;">'+h.p+'</a> <span style="color:#64748B;">(Urg: '+h.e+')</span></td><td>'+h.s+'</td></tr>'; }).join("")
-        + '</tbody></table></div>';
+      document.getElementById("localHelpline").innerHTML = cbiHelpHtml(hl);
+      if(ahEl && window.BivecCrisis) ahEl.innerHTML = '<div class="tbl-wrap"><table><thead><tr><th>País</th><th>Línea y horario</th><th>Emergencias</th></tr></thead><tbody>'
+        + window.BivecCrisis.list().filter(function(c){ return c.emergency; }).map(function(c){
+            var ls = c.lines.map(function(l){ return '<a href="tel:' + _escH(l.tel) + '" style="font-weight:700;color:#9A3412;">' + _escH(l.display) + '</a> ' + _escH(l.name) + ' (' + _escH(l.hours.text) + ')'; }).join("<br>") || "Sin línea nacional encontrada";
+            return '<tr><td><strong>' + _escH(c.country) + '</strong></td><td>' + ls + '</td><td><a href="tel:' + _escH(c.emergency.tel) + '">' + _escH(c.emergency.display) + '</a></td></tr>';
+          }).join("")
+        + '</tbody></table></div><p style="font-size:0.8rem;">Horarios revisados el 28 dic 2026. No todas las líneas atienden 24 horas.</p>';
     } else {
       sCard.style.display = "none";
       document.getElementById("localHelpline").innerHTML = "";
@@ -1385,7 +1361,7 @@
       if(r.alertPB75){
         var hl = ST.lastHelpline;
         var hlTxt = hl
-          ? ("Línea gratuita en " + hl.c + ": " + hl.n + " - Tel. " + hl.p + " | Emergencias: " + hl.e + " (" + hl.s + ").")
+          ? (hl.text + ". " + hl.details)
           : "Directorio gratuito internacional: https://findahelpline.com/ | Emergencias locales: 911 / 112.";
         var sLines1 = doc.splitTextToSize(pdfSafe("AVISO PREVENTIVO DE CUIDADO EMOCIONAL (PB >= 75): El desgaste personal elevado converge con síntomas depresivos/ansiosos. Se recomienda valoración profesional voluntaria y tamizaje PHQ-9/GAD-7 (somosbivec.com/test-phq-gad-es/)."), 166);
         var sLines2 = doc.splitTextToSize(pdfSafe(hlTxt), 166);

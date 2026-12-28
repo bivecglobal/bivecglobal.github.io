@@ -224,13 +224,13 @@
       },
       {
         "raw": 1,
-        "pct_adults_gen_es": 35.0,
+        "pct_adults_gen_es": 35,
         "t_adults_gen_es": 43.7,
         "pct_university_es": 5.5,
         "t_university_es": 37.3,
         "promis_t": 42.7,
         "promis_se": 5.3,
-        "delta_t_hisp_vs_promis": 1.0,
+        "delta_t_hisp_vs_promis": 1,
         "bdi2_anchor": null
       },
       {
@@ -268,12 +268,12 @@
       },
       {
         "raw": 5,
-        "pct_adults_gen_es": 68.0,
+        "pct_adults_gen_es": 68,
         "t_adults_gen_es": 51.1,
         "pct_university_es": 32.9,
-        "t_university_es": 44.0,
+        "t_university_es": 44,
         "promis_t": 52.5,
-        "promis_se": 4.0,
+        "promis_se": 4,
         "delta_t_hisp_vs_promis": -1.4,
         "bdi2_anchor": 10
       },
@@ -292,7 +292,7 @@
         "raw": 7,
         "pct_adults_gen_es": 77.3,
         "t_adults_gen_es": 54.7,
-        "pct_university_es": 47.0,
+        "pct_university_es": 47,
         "t_university_es": 47.3,
         "promis_t": 55.8,
         "promis_se": 3.7,
@@ -304,7 +304,7 @@
         "pct_adults_gen_es": 80.9,
         "t_adults_gen_es": 56.6,
         "pct_university_es": 53.5,
-        "t_university_es": 49.0,
+        "t_university_es": 49,
         "promis_t": 57.2,
         "promis_se": 3.6,
         "delta_t_hisp_vs_promis": -0.6,
@@ -337,17 +337,17 @@
         "pct_adults_gen_es": 87.5,
         "t_adults_gen_es": 62.1,
         "pct_university_es": 69.8,
-        "t_university_es": 54.0,
+        "t_university_es": 54,
         "promis_t": 61.1,
         "promis_se": 3.3,
-        "delta_t_hisp_vs_promis": 1.0,
+        "delta_t_hisp_vs_promis": 1,
         "bdi2_anchor": null
       },
       {
         "raw": 12,
         "pct_adults_gen_es": 89.2,
         "t_adults_gen_es": 63.9,
-        "pct_university_es": 74.0,
+        "pct_university_es": 74,
         "t_university_es": 55.7,
         "promis_t": 62.3,
         "promis_se": 3.3,
@@ -358,7 +358,7 @@
         "raw": 13,
         "pct_adults_gen_es": 90.9,
         "t_adults_gen_es": 65.8,
-        "pct_university_es": 78.0,
+        "pct_university_es": 78,
         "t_university_es": 57.4,
         "promis_t": 63.4,
         "promis_se": 3.2,
@@ -370,10 +370,10 @@
         "pct_adults_gen_es": 92.3,
         "t_adults_gen_es": 67.6,
         "pct_university_es": 81.5,
-        "t_university_es": 59.0,
+        "t_university_es": 59,
         "promis_t": 64.6,
         "promis_se": 3.2,
-        "delta_t_hisp_vs_promis": 3.0,
+        "delta_t_hisp_vs_promis": 3,
         "bdi2_anchor": 30
       },
       {
@@ -404,7 +404,7 @@
         "t_adults_gen_es": 73.1,
         "pct_university_es": 89.5,
         "t_university_es": 64.1,
-        "promis_t": 68.0,
+        "promis_t": 68,
         "promis_se": 3.1,
         "delta_t_hisp_vs_promis": 5.1,
         "bdi2_anchor": null
@@ -422,7 +422,7 @@
       },
       {
         "raw": 19,
-        "pct_adults_gen_es": 97.0,
+        "pct_adults_gen_es": 97,
         "t_adults_gen_es": 76.8,
         "pct_university_es": 92.9,
         "t_university_es": 67.4,
@@ -459,14 +459,14 @@
         "t_adults_gen_es": 82.3,
         "pct_university_es": 96.5,
         "t_university_es": 72.4,
-        "promis_t": 74.0,
+        "promis_t": 74,
         "promis_se": 3.4,
         "delta_t_hisp_vs_promis": 8.3,
         "bdi2_anchor": null
       },
       {
         "raw": 23,
-        "pct_adults_gen_es": 99.0,
+        "pct_adults_gen_es": 99,
         "t_adults_gen_es": 84.1,
         "pct_university_es": 97.5,
         "t_university_es": 74.1,
@@ -503,7 +503,7 @@
         "t_adults_gen_es": 89.6,
         "pct_university_es": 99.4,
         "t_university_es": 79.1,
-        "promis_t": 80.0,
+        "promis_t": 80,
         "promis_se": 3.8,
         "delta_t_hisp_vs_promis": 9.6,
         "bdi2_anchor": null
@@ -652,7 +652,7 @@
         "pct_university_es": 11.3,
         "t_university_es": 38.5,
         "promis_t": 47.9,
-        "promis_se": 4.0,
+        "promis_se": 4,
         "delta_t_hisp_vs_promis": -0.5
       },
       {
@@ -683,7 +683,7 @@
         "t_university_es": 44.6,
         "promis_t": 54.6,
         "promis_se": 3.4,
-        "delta_t_hisp_vs_promis": -1.0
+        "delta_t_hisp_vs_promis": -1
       },
       {
         "raw": 6,
@@ -751,44 +751,44 @@
         "t_adults_gen_es": 67.9,
         "pct_university_es": 80.5,
         "t_university_es": 58.9,
-        "promis_t": 65.0,
+        "promis_t": 65,
         "promis_se": 3.1,
         "delta_t_hisp_vs_promis": 2.9
       },
       {
         "raw": 13,
-        "pct_adults_gen_es": 93.0,
+        "pct_adults_gen_es": 93,
         "t_adults_gen_es": 69.9,
         "pct_university_es": 84.2,
-        "t_university_es": 61.0,
+        "t_university_es": 61,
         "promis_t": 66.4,
         "promis_se": 3.1,
         "delta_t_hisp_vs_promis": 3.5
       },
       {
         "raw": 14,
-        "pct_adults_gen_es": 94.0,
-        "t_adults_gen_es": 72.0,
+        "pct_adults_gen_es": 94,
+        "t_adults_gen_es": 72,
         "pct_university_es": 87.5,
-        "t_university_es": 63.0,
+        "t_university_es": 63,
         "promis_t": 67.7,
         "promis_se": 3.1,
         "delta_t_hisp_vs_promis": 4.3
       },
       {
         "raw": 15,
-        "pct_adults_gen_es": 95.0,
-        "t_adults_gen_es": 74.0,
+        "pct_adults_gen_es": 95,
+        "t_adults_gen_es": 74,
         "pct_university_es": 90.3,
         "t_university_es": 65.1,
-        "promis_t": 69.0,
+        "promis_t": 69,
         "promis_se": 3.1,
-        "delta_t_hisp_vs_promis": 5.0
+        "delta_t_hisp_vs_promis": 5
       },
       {
         "raw": 16,
-        "pct_adults_gen_es": 96.0,
-        "t_adults_gen_es": 76.0,
+        "pct_adults_gen_es": 96,
+        "t_adults_gen_es": 76,
         "pct_university_es": 92.8,
         "t_university_es": 67.1,
         "promis_t": 70.4,
@@ -833,7 +833,7 @@
         "t_university_es": 75.3,
         "promis_t": 77.2,
         "promis_se": 3.7,
-        "delta_t_hisp_vs_promis": 7.0
+        "delta_t_hisp_vs_promis": 7
       },
       {
         "raw": 21,
@@ -918,11 +918,91 @@
   },
   "crisis_helplines_2026": [
     {
+      "iso": "AR",
+      "country": "Argentina",
+      "name": "Línea Nacional de Salud Mental (Ministerio de Salud)",
+      "phone": "0800-999-0091",
+      "schedule": "24 horas",
+      "emergency": "911 / 107"
+    },
+    {
+      "iso": "BO",
+      "country": "Bolivia",
+      "name": "Familia Segura (UNICEF)",
+      "phone": "800 11 3040",
+      "schedule": "todos los días, 06:00 a 24:00",
+      "emergency": "110 / 911"
+    },
+    {
+      "iso": "CL",
+      "country": "Chile",
+      "name": "Prevención del Suicidio (MINSAL)",
+      "phone": "*4141",
+      "schedule": "24 horas, solo desde celulares",
+      "emergency": "131"
+    },
+    {
+      "iso": "CO",
+      "country": "Colombia",
+      "name": "Línea nacional de salud mental (MinSalud)",
+      "phone": "106",
+      "schedule": "24 horas",
+      "emergency": "123"
+    },
+    {
+      "iso": "CR",
+      "country": "Costa Rica",
+      "name": "Aquí Estoy (Colegio de Psicología)",
+      "phone": "800-273-7869",
+      "schedule": "horario limitado; las fuentes no coinciden",
+      "emergency": "911"
+    },
+    {
+      "iso": "CU",
+      "country": "Cuba",
+      "name": "Línea Confidencial",
+      "phone": "103",
+      "schedule": "horario actual sin confirmar",
+      "emergency": "104"
+    },
+    {
+      "iso": "DO",
+      "country": "República Dominicana",
+      "name": "Cuida tu Salud Mental (Ministerio de Salud)",
+      "phone": "811 (antes 809-200-1400)",
+      "schedule": "horario sin confirmar",
+      "emergency": "911"
+    },
+    {
       "iso": "EC",
       "country": "Ecuador",
-      "name": "Línea 171 (Opción 6) · MSP / ECU 911",
-      "phone": "171 opc. 6 / 911",
-      "schedule": "Gratuita nacional / 24/7 emergencias",
+      "name": "Línea de salud mental (MSP)",
+      "phone": "171 opción 6",
+      "schedule": "07:00 a 20:00 según el MSP; fuera de ese horario no está confirmado",
+      "emergency": "911"
+    },
+    {
+      "iso": "ES",
+      "country": "España",
+      "name": "Atención a la conducta suicida (Ministerio de Sanidad)",
+      "phone": "024",
+      "schedule": "24 horas",
+      "emergency": "112"
+    },
+    {
+      "iso": "GT",
+      "country": "Guatemala",
+      "name": "Apoyo psicológico ALMA (FUNDEGUA)",
+      "phone": "1582",
+      "schedule": "lunes a viernes, 07:00 a 19:00",
+      "emergency": "110 / 122 / 123"
+    },
+    {
+      "iso": "HN",
+      "country": "Honduras",
+      "name": "Teléfono de la Esperanza",
+      "phone": "150",
+      "schedule": "lunes a viernes, 08:00 a 20:00",
       "emergency": "911"
     },
     {
@@ -930,71 +1010,79 @@
       "country": "México",
       "name": "Línea de la Vida (CONASAMA)",
       "phone": "800 911 2000",
-      "schedule": "24/7, gratuita y confidencial",
+      "schedule": "24 horas",
       "emergency": "911"
     },
     {
-      "iso": "ES",
-      "country": "España",
-      "name": "Línea 024 (Ministerio de Sanidad)",
-      "phone": "024",
-      "schedule": "24/7, gratuita y confidencial",
-      "emergency": "112"
+      "iso": "NI",
+      "country": "Nicaragua",
+      "name": "Sin línea nacional encontrada",
+      "phone": "",
+      "schedule": "",
+      "emergency": "128 / 118"
     },
     {
-      "iso": "CO",
-      "country": "Colombia",
-      "name": "Línea 106 / Línea 192 (Opción 4)",
-      "phone": "106 / 192 opc. 4",
-      "schedule": "24/7 gratuita (WhatsApp Bogotá: 300 754 8933)",
-      "emergency": "123"
-    },
-    {
-      "iso": "AR",
-      "country": "Argentina",
-      "name": "Línea 135 / Línea Nacional de Salud Mental",
-      "phone": "135 / 0800-345-1435",
-      "schedule": "24/7, gratuita y confidencial",
+      "iso": "PA",
+      "country": "Panamá",
+      "name": "Tu Vida Importa (MIDES)",
+      "phone": "147",
+      "schedule": "24 horas",
       "emergency": "911"
-    },
-    {
-      "iso": "CL",
-      "country": "Chile",
-      "name": "Línea de Prevención del Suicidio (MINSAL)",
-      "phone": "*4141",
-      "schedule": "24/7, gratuita desde celulares y fijos",
-      "emergency": "131"
     },
     {
       "iso": "PE",
       "country": "Perú",
-      "name": "Línea 113 Salud (Opción 5, MINSA)",
-      "phone": "113 opc. 5",
-      "schedule": "24/7 gratuita (WhatsApp: 955 557 000)",
-      "emergency": "106"
+      "name": "Salud mental (MINSA)",
+      "phone": "113 opción 5",
+      "schedule": "24 horas",
+      "emergency": "106 / 911"
     },
     {
-      "iso": "UY",
-      "country": "Uruguay",
-      "name": "Línea de Prevención del Suicidio (MSP/ASSE)",
-      "phone": "0800 0767 / *0767",
-      "schedule": "24/7, gratuita y confidencial",
+      "iso": "PR",
+      "country": "Puerto Rico",
+      "name": "Línea PAS (ASSMCA)",
+      "phone": "988 o 1-800-981-0023",
+      "schedule": "24 horas",
       "emergency": "911"
     },
     {
-      "iso": "CR",
-      "country": "Costa Rica",
-      "name": "Línea Aquí Estoy / Sistema 9-1-1",
-      "phone": "800-273-7869 / 911",
-      "schedule": "L-V 14-22h, Sáb 9-16h / 911 24/7",
+      "iso": "PY",
+      "country": "Paraguay",
+      "name": "Línea de crisis (Ministerio de Salud)",
+      "phone": "155",
+      "schedule": "24 horas",
       "emergency": "911"
+    },
+    {
+      "iso": "SV",
+      "country": "El Salvador",
+      "name": "ISSS Te Escucha",
+      "phone": "7071-1302",
+      "schedule": "24 horas",
+      "emergency": "911 / 132"
     },
     {
       "iso": "US",
       "country": "Estados Unidos (Español)",
-      "name": "Línea 988 de Prevención del Suicidio y Crisis",
-      "phone": "988 (SMS: AYUDA al 988)",
-      "schedule": "24/7, gratuita en español",
+      "name": "Línea de Prevención del Suicidio y Crisis",
+      "phone": "988, opción 2",
+      "schedule": "24 horas; también SMS «AYUDA» al 988",
+      "emergency": "911"
+    },
+    {
+      "iso": "UY",
+      "country": "Uruguay",
+      "name": "Línea Vida (ASSE)",
+      "phone": "0800 0767 o *0767",
+      "schedule": "24 horas",
+      "emergency": "911"
+    },
+    {
+      "iso": "VE",
+      "country": "Venezuela",
+      "name": "LAPSI (Federación de Psicólogos)",
+      "phone": "0212-416-3116 / 0424-290-7338",
+      "schedule": "viernes a domingo, 08:00 a 20:00",
       "emergency": "911"
     }
   ],

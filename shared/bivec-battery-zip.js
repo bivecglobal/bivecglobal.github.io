@@ -531,7 +531,7 @@
       doc.setFont("helvetica", "bold"); doc.setFontSize(8.4); doc.setTextColor(124, 45, 18);
       doc.text(`PRIORIDAD CLÍNICA — Ítem 9 marcado (${phq.item9} / 3)`, 18, y + 5.8);
       doc.setFont("helvetica", "normal"); doc.setFontSize(7.8);
-      doc.text("Se requiere valoración directa de seguridad y acompañamiento. Líneas gratuitas 24/7: EC 171 opc. 6, ES 024, MX 800 911 2000, PE 113 opc. 5, CO 106, CL *4141, US 988.", 18, y + 10.8, { maxWidth: 174 });
+      doc.text("Se requiere valoración directa de seguridad y acompañamiento. Si hay peligro inmediato, llama a emergencias. Líneas 24 horas: ES 024, MX 800 911 2000, PE 113 opc. 5, CO 106, CL *4141, US 988. EC 171 opc. 6 (07:00-20:00 según MSP; fuera de horario, 911).", 18, y + 10.8, { maxWidth: 174 });
       y += 20.5;
     }
 

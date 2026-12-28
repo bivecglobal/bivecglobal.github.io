@@ -231,7 +231,7 @@ async function ensurePdfLibs(needViewer) {
 }
 async function ensureBatteryZipLib() {
   if (!window.BivecBatteryZip) {
-    await loadScriptOnce("../shared/bivec-battery-zip.js?v=20261227v293");
+    await loadScriptOnce("../shared/bivec-battery-zip.js?v=20261228p0");
   }
 }
 async function ensureExcelLib() {

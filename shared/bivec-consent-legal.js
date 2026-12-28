@@ -12,154 +12,154 @@
       shortLaw: "Ley N.° 25.326 y Res. MSAL 1480/2011",
       fullLaw: "Ley N.° 25.326 de Protección de Datos Personales y Guía para Investigaciones con Seres Humanos (Res. MSAL 1480/2011).",
       rights: "Participación voluntaria, secreto estadístico, retiro libre en cualquier momento y derechos de acceso, rectificación y supresión ante el responsable.",
-      crisis: "Línea 0800-999-0091 (MSAL 24/7) · 135 (CABA/GBA) · 0800-345-1435 · Emergencias 911"
+      crisis: "Línea Nacional de Salud Mental (Ministerio de Salud): 0800-999-0091 (24 horas) · Emergencias: 911 / 107"
     },
     BO: {
       code: "BO", name: "Bolivia", committeeAcronym: "CNB / CEI",
       shortLaw: "CPE Art. 130 (Privacidad) y lineamientos CNB",
       fullLaw: "Constitución Política del Estado (Art. 130, Acción de Protección de Privacidad) y lineamientos éticos del Comité Nacional de Bioética (CNB).",
       rights: "Participación libre y confidencial, retiro sin consecuencias y resguardo estricto de los datos anonimizados ante el responsable.",
-      crisis: "Línea 800 11 3040 (Familia Segura · WhatsApp 77797667) · Emergencias 110 / 911"
+      crisis: "Familia Segura (UNICEF): 800 11 3040 (todos los días, 06:00 a 24:00) · Emergencias: 110 / 911"
     },
     CL: {
       code: "CL", name: "Chile", committeeAcronym: "CEC",
       shortLaw: "Ley N.° 19.628, reforma Ley N.° 21.719 (vig. oct. 2027) y Ley N.° 20.120",
       fullLaw: "Ley N.° 19.628 vigente, reforma de la Ley N.° 21.719 (vigencia diferida al 15 oct. 2027 por Ley N.° 21.855) y Ley N.° 20.120 sobre investigación científica en el ser humano.",
       rights: "Consentimiento libre e informado, revocación sin consecuencias y derechos de acceso, rectificación, supresión y oposición sobre su registro anónimo.",
-      crisis: "Línea *4141 (Prevención del Suicidio MINSAL, 24/7 gratuita) · Emergencias 131"
+      crisis: "Prevención del Suicidio (MINSAL): *4141 (24 horas, solo desde celulares) · Emergencias: 131"
     },
     CO: {
       code: "CO", name: "Colombia", committeeAcronym: "CEI",
       shortLaw: "Ley Estatutaria 1581 de 2012 y Res. 8430 de 1993",
       fullLaw: "Ley Estatutaria 1581 de 2012 (Protección de Datos Personales), Decreto 1377 de 2013 y Resolución 8430 de 1993 del Ministerio de Salud (investigación sin riesgo).",
       rights: "Participación voluntaria, revocatoria en cualquier instante y garantía de Hábeas Data sobre el registro anonimizado ante el responsable.",
-      crisis: "Línea 106 (24/7) · Línea 192 opción 4 (MinSalud) · Emergencias 123"
+      crisis: "Línea nacional de salud mental (MinSalud): 106 (24 horas) · Emergencias: 123"
     },
     CR: {
       code: "CR", name: "Costa Rica", committeeAcronym: "CEC / CONIS",
       shortLaw: "Ley N.° 8968 y Ley N.° 9234 (Inv. Biomédica)",
       fullLaw: "Ley N.° 8968 de Protección frente al Tratamiento de Datos Personales (PRODHAB) y Ley N.° 9234 Reguladora de Investigación Biomédica (CEC / CONIS).",
       rights: "Participación voluntaria, retiro libre en cualquier momento y derechos de acceso, corrección y eliminación sobre tu registro.",
-      crisis: "Línea 800-273-7869 (Aquí Estoy, CPPCR) · Emergencias 911 (24/7)"
+      crisis: "Aquí Estoy (Colegio de Psicología): 800-273-7869 (horario limitado; las fuentes no coinciden) · Emergencias: 911"
     },
     CU: {
       code: "CU", name: "Cuba", committeeAcronym: "CEI",
       shortLaw: "Ley N.° 149/2022 y lineamientos CEI",
       fullLaw: "Ley N.° 149/2022 de Protección de Datos Personales (Art. 97 Constitución) y lineamientos de Comités de Ética de la Investigación (CEI).",
       rights: "Participación voluntaria, retiro sin perjuicio y derechos de acceso, rectificación y cancelación sobre el registro anonimizado.",
-      crisis: "Línea 103 (Línea Confidencial de Ayuda) · Urgencias Médicas SIUM 104"
+      crisis: "Línea Confidencial: 103 (horario actual sin confirmar) · Emergencias: 104"
     },
     DO: {
       code: "DO", name: "República Dominicana", committeeAcronym: "CONABIOS / CEI",
       shortLaw: "Ley N.° 172-13 y lineamientos CONABIOS",
       fullLaw: "Ley N.° 172-13 sobre Protección Integral de los Datos Personales y lineamientos éticos de CONABIOS / comités institucionales.",
       rights: "Participación libre, confidencialidad y derechos de acceso, corrección y borrado sobre tu código anónimo.",
-      crisis: "809-200-1400 (Cuida tu Salud Mental, MSP) · 809-636-3507 · Emergencias 911"
+      crisis: "Cuida tu Salud Mental (Ministerio de Salud): 811 (antes 809-200-1400) (horario sin confirmar) · Emergencias: 911"
     },
     EC: {
       code: "EC", name: "Ecuador", committeeAcronym: "CEISH",
       shortLaw: "LOPDP Ecuador (2021) y lineamientos CEISH-MSP",
       fullLaw: "Ley Orgánica de Protección de Datos Personales del Ecuador (R.O. Supl. 459, 2021) y normativa MSP de Comités de Ética de Investigación en Seres Humanos (CEISH).",
       rights: "Participación voluntaria, retiro libre y derechos de acceso, corrección y eliminación sobre tu código anónimo ante el responsable.",
-      crisis: "Línea 171 opción 6 (MSP) · Emergencias 911"
+      crisis: "Línea de salud mental (MSP): 171 opción 6 (07:00 a 20:00 según el MSP; fuera de ese horario no está confirmado) · Emergencias: 911"
     },
     ES: {
       code: "ES", name: "España", committeeAcronym: "CEI / CEIm",
       shortLaw: "RGPD (UE 2016/679), LOPDGDD (LO 3/2018) y Ley 14/2007",
       fullLaw: "Reglamento General de Protección de Datos (UE 2016/679), Ley Orgánica 3/2018 (LOPDGDD) y Ley 14/2007 de Investigación Biomédica.",
       rights: "Consentimiento libre, retiro en cualquier momento y derechos de acceso, rectificación, borrado, limitación y oposición.",
-      crisis: "Línea 024 (Atención a la Conducta Suicida, 24/7) · Emergencias 112"
+      crisis: "Atención a la conducta suicida (Ministerio de Sanidad): 024 (24 horas) · Emergencias: 112"
     },
     GT: {
       code: "GT", name: "Guatemala", committeeAcronym: "CEI",
       shortLaw: "Decreto N.° 57-2008 (LAIP) y lineamientos CEI",
       fullLaw: "Decreto N.° 57-2008 (Ley de Acceso a la Información Pública, Art. 9 sobre datos sensibles y hábeas data) y lineamientos éticos CEI / Helsinki.",
       rights: "Participación voluntaria, confidencialidad de datos sensibles, retiro sin consecuencias y resguardo del registro anonimizado.",
-      crisis: "Línea 1582 (Te Escucha) · 1503 (Alerta Joven) · Cruz Roja 125"
+      crisis: "Apoyo psicológico ALMA (FUNDEGUA): 1582 (lunes a viernes, 07:00 a 19:00) · Emergencias: 110 / 122 / 123"
     },
     HN: {
       code: "HN", name: "Honduras", committeeAcronym: "CEIB / CEI",
       shortLaw: "Constitución Arts. 76/182, Decreto N.° 170-2006 y CEIB",
       fullLaw: "Constitución de la República (Arts. 76 y 182, Hábeas Data), Decreto N.° 170-2006 (LTAIP Arts. 23–25) y lineamientos éticos CEIB / Helsinki.",
       rights: "Participación voluntaria, retiro libre y garantía de Hábeas Data y confidencialidad sobre el registro anonimizado.",
-      crisis: "Línea 150 (Teléfono de la Esperanza, gratuita) · Emergencias 911"
+      crisis: "Teléfono de la Esperanza: 150 (lunes a viernes, 08:00 a 20:00) · Emergencias: 911"
     },
     MX: {
       code: "MX", name: "México", committeeAcronym: "CEI",
       shortLaw: "LFPDPPP / LGPDPPSO (DOF 2025 · SABG) y Regl. LGS",
       fullLaw: "Nueva LFPDPPP y LGPDPPSO (DOF 20 mar. 2025 · autoridad SABG) y Reglamento de la Ley General de Salud en Materia de Investigación.",
       rights: "Participación voluntaria, retiro sin perjuicio y derechos ARCO (Acceso, Rectificación, Cancelación y Oposición) sobre su código anónimo.",
-      crisis: "800 911 2000 (Línea de la Vida CONASAMA, 24/7) · Emergencias 911"
+      crisis: "Línea de la Vida (CONASAMA): 800 911 2000 (24 horas) · Emergencias: 911"
     },
     NI: {
       code: "NI", name: "Nicaragua", committeeAcronym: "CEIS / CEI",
       shortLaw: "Ley N.° 787 y lineamientos CEIS-MINSA",
       fullLaw: "Ley N.° 787 de Protección de Datos Personales (Decreto N.° 36-2012) y directrices éticas CEIS-MINSA / Declaración de Helsinki.",
       rights: "Participación libre, confidencialidad y derechos de acceso, rectificación y cancelación ante el responsable del estudio.",
-      crisis: "Urgencias médicas 128 · Policía 118 · Apoyo en línea aquiestoy.chat"
+      crisis: "Emergencias: 128 / 118"
     },
     PA: {
       code: "PA", name: "Panamá", committeeAcronym: "CNBI / CBI",
       shortLaw: "Ley N.° 81 de 2019 y Ley N.° 84 de 2019",
       fullLaw: "Ley N.° 81 de 2019 sobre Protección de Datos Personales (ANTAI) y Ley N.° 84 de 2019 sobre Investigación para la Salud (CNBI / CBI).",
       rights: "Participación voluntaria, retiro sin consecuencias y derechos ARCO sobre su registro anonimizado ante el responsable.",
-      crisis: "Línea 147 (Tu Vida Importa, MIDES 24/7 · WhatsApp +507 6694-2747) · Emergencias 911"
+      crisis: "Tu Vida Importa (MIDES): 147 (24 horas) · Emergencias: 911"
     },
     PE: {
       code: "PE", name: "Perú", committeeAcronym: "CIEI",
       shortLaw: "Ley N.° 29733 (D.S. 016-2024-JUS) y lineamientos CIEI",
       fullLaw: "Ley N.° 29733 de Protección de Datos Personales, su Reglamento D.S. N.° 016-2024-JUS (ANPD) y directrices de Comités Institucionales de Ética (CIEI).",
       rights: "Participación libre y confidencial, retiro sin penalización y derechos de acceso, corrección y cancelación sobre tu código anónimo.",
-      crisis: "Línea 113 opción 5 (MINSA, 24/7) · WhatsApp 955 557 000"
+      crisis: "Salud mental (MINSA): 113 opción 5 (24 horas) · Emergencias: 106 / 911"
     },
     PR: {
       code: "PR", name: "Puerto Rico", committeeAcronym: "IRB",
       shortLaw: "Leyes 11-2005 / 39-2012, HIPAA y Common Rule (IRB)",
       fullLaw: "Leyes Núm. 11-2005 y 39-2012, estándares federales HIPAA (45 CFR 160/164) cuando aplique y Common Rule (45 CFR 46 · IRB).",
       rights: "Participación voluntaria, retiro en cualquier momento sin penalidad y protección estricta de privacidad sin identificadores personales.",
-      crisis: "Línea PAS (ASSMCA): 988 o 1-800-981-0023 (24/7) · Emergencias 911"
+      crisis: "Línea PAS (ASSMCA): 988 o 1-800-981-0023 (24 horas) · Emergencias: 911"
     },
     PY: {
       code: "PY", name: "Paraguay", committeeAcronym: "CEI",
       shortLaw: "Ley N.° 7.593/2025, Constitución Art. 135 y CEI",
       fullLaw: "Ley N.° 7.593/2025 de Protección de Datos Personales (vacatio legis hasta nov. 2027), Constitución Art. 135 (Hábeas Data) y lineamientos CEI.",
       rights: "Participación voluntaria, confidencialidad, retiro sin perjuicio y garantía de Hábeas Data sobre su registro anonimizado.",
-      crisis: "Línea 155 (Te Escucha, MSPBS 24/7 gratuita) · Emergencias 911"
+      crisis: "Línea de crisis (Ministerio de Salud): 155 (24 horas) · Emergencias: 911"
     },
     SV: {
       code: "SV", name: "El Salvador", committeeAcronym: "CNEIS / CEIS",
       shortLaw: "Ley de Protección de Datos (D.L. 144/2024) y CNEIS",
       fullLaw: "Ley para la Protección de Datos Personales (Decreto Legislativo N.° 144, nov. 2024 · ACE) y lineamientos éticos del CNEIS / CEIS.",
       rights: "Participación libre y voluntaria, retiro en cualquier momento y derechos de acceso, rectificación y supresión sobre el registro anónimo.",
-      crisis: "Línea 131 (Teleasistencia MINSAL) · ISSS 7071-1302 · Emergencias 911"
+      crisis: "ISSS Te Escucha: 7071-1302 (24 horas) · Emergencias: 911 / 132"
     },
     US: {
       code: "US", name: "Estados Unidos (Español)", committeeAcronym: "IRB",
       shortLaw: "HIPAA (45 CFR 160/164) y Common Rule (45 CFR 46 · IRB)",
       fullLaw: "Normativa federal aplicable (HIPAA 45 CFR 160/164 en salud y Common Rule 45 CFR 46 · IRB), leyes estatales vigentes y minimización sin datos personales.",
       rights: "Participación completamente voluntaria, retiro libre sin consecuencias y confidencialidad estricta sin captura de identidad civil.",
-      crisis: "988 (presiona 2 para español · SMS «AYUDA» al 988, 24/7) · Emergencias 911"
+      crisis: "Línea de Prevención del Suicidio y Crisis: 988, opción 2 (24 horas; también SMS «AYUDA» al 988) · Emergencias: 911"
     },
     UY: {
       code: "UY", name: "Uruguay", committeeAcronym: "CEI / CNEI",
       shortLaw: "Ley N.° 18.331 y Decreto N.° 158/019",
       fullLaw: "Ley N.° 18.331 de Protección de Datos Personales y Hábeas Data (URCDP) y Decreto N.° 158/019 sobre Investigación en Seres Humanos.",
       rights: "Participación voluntaria, retiro libre y derechos de acceso, rectificación, inclusión y supresión sobre el registro anonimizado.",
-      crisis: "0800 0767 o *0767 desde celular (ASSE/MSP, 24/7) · Emergencias 911"
+      crisis: "Línea Vida (ASSE): 0800 0767 o *0767 (24 horas) · Emergencias: 911"
     },
     VE: {
       code: "VE", name: "Venezuela", committeeAcronym: "Comité de Bioética",
       shortLaw: "Constitución (CRBV) Arts. 28/60 y Comité de Bioética",
       fullLaw: "Constitución de la República Bolivariana de Venezuela (Arts. 28 y 60, Hábeas Data e intimidad) y lineamientos de Comités de Bioética / Helsinki.",
       rights: "Participación libre y voluntaria, retiro sin perjuicio y resguardo estricto de la confidencialidad sin datos personales identificables.",
-      crisis: "LAPSI (FPV): 0212-416-3116 / 0424-290-7338 · aquiestoy.chat · Emergencias 911"
+      crisis: "LAPSI (Federación de Psicólogos): 0212-416-3116 / 0424-290-7338 (viernes a domingo, 08:00 a 20:00) · Emergencias: 911"
     },
     INT: {
       code: "INT", name: "Internacional / Multi-país", committeeAcronym: "Comité de Ética / IRB",
       shortLaw: "Declaración de Helsinki, CIOMS/OMS e ITC",
       fullLaw: "Declaración de Helsinki de la Asociación Médica Mundial, Pautas Éticas Internacionales CIOMS/OMS y Directrices de la International Test Commission (ITC).",
       rights: "Participación libre y voluntaria, confidencialidad estricta sin captura de identidad civil y derecho a interrumpir o retirar el registro anónimo.",
-      crisis: "Servicios locales de urgencias o directorio mundial verificado findahelpline.com"
+      crisis: "Emergencias de tu país o directorio findahelpline.com"
     }
   };
 
