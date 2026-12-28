@@ -421,3 +421,11 @@ html.bvc-signed #navAccountBtn::after, #navAccountBtn.signed::after {
 .bvc-mob-acc-body .bvc-dd-label{padding:.7rem .75rem .2rem}
 .bvc-dd-a.bvc-dd-todo{margin-top:.3rem;border-top:1px solid var(--bvc-line);border-radius:0;padding-top:.65rem}
 .bvc-dd-a.bvc-dd-todo strong,.bvc-mob-acc-body .bvc-mob-a.bvc-dd-todo{color:#0f766e;font-weight:700}
+/* Buscador ancho en computadora (solo español: los otros menús son más largos): icono, texto y atajo */
+@media(min-width:901px){
+html[lang^="es"] .bvc-cmdk-trigger{width:clamp(200px,28vw,380px);min-height:42px;justify-content:flex-start;gap:.6rem;padding:0 .6rem 0 .85rem;border-radius:12px;cursor:text;text-align:left}
+html[lang^="es"] .bvc-cmdk-trigger svg{flex:none}
+html[lang^="es"] .bvc-cmdk-trigger::after{content:"Buscar un test, herramienta o duda";order:1;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 .88rem/1.2 Inter,system-ui,sans-serif;color:var(--bvc-muted)}
+html[lang^="es"] .bvc-cmdk-trigger .bvc-cmdk-kbd{order:2;flex:none}
+}
+@media(min-width:901px) and (max-width:1023px){html[lang^="es"] .bvc-cmdk-trigger .bvc-cmdk-kbd{display:none}}

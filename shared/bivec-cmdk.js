@@ -363,6 +363,16 @@
         kw: "espana fpsico f psico 4.1 insst riesgo psicosocial sst" },
       { id: "hub-studio", group: "page", url: u("studioHub"), title: "BIVEC Studio (Los 7 módulos bioestadísticos y ML)", sub: "Todo 100 % local en tu navegador · SPSS .sav · 600 DPI", kw: "studio hub inicio todos modulos" },
       { id: "hub-tools", group: "page", url: "/herramientas/", title: "Catálogo completo: 27 Calculadoras APA 7 gratis", sub: "Fiabilidad, validez, pruebas de hipótesis y plantillas Word", kw: "calculadoras herramientas catalogo lista todas" },
+      { id: "hub-vol", group: "page", url: "/voluntariado/", title: "Voluntariado en línea (8 min)", sub: "Ayuda a comprobar si la IA entiende cómo habla tu país", kw: "voluntariado voluntario voluntaria participar ayudar crisis chat certificado" },
+      { id: "hub-volres", group: "page", url: "/segunda-mirada/resultados/", title: "Resultados del voluntariado", sub: "Datos por país y personas que colaboraron", kw: "resultados voluntariado colaboradores frases pais" },
+      { id: "hub-tesis", group: "page", url: "/tesis/", title: "Guía para tesis", sub: "Qué test usar, cómo citarlo y ficha para tu tutor", kw: "tesis tfg tfm tutor citar guia metodologia grado" },
+      { id: "hub-ver", group: "page", url: "/v/", title: "Verificar una constancia", sub: "Comprueba un código o QR", kw: "constancia verificar certificado codigo qr" },
+      { id: "hub-imp", group: "page", url: "/impacto/", title: "Transparencia: cómo va BIVEC", sub: "Cuánto se usa, de dónde salen los datos y qué se corrigió", kw: "impacto transparencia correcciones bitacora estadisticas uso" },
+      { id: "hub-std", group: "page", url: "/estandar/", title: "Estándar de IA (BIVEC-PSY)", sub: "Cómo evaluamos si una IA responde bien en una crisis", kw: "estandar ia inteligencia artificial bivec-psy seguridad evaluacion chatbot" },
+      { id: "hub-priv", group: "page", url: "/privacidad/", title: "Privacidad", sub: "Qué guardamos y qué no", kw: "privacidad datos personales anonimo proteccion" },
+      { id: "hub-nos", group: "page", url: "/nosotros/", title: "Acerca de BIVEC", sub: "Quién lo hace y con qué fuentes", kw: "acerca nosotros quien autor contacto fuentes etica" },
+      { id: "hub-col", group: "page", url: "/colaborar/", title: "Colaborar con tu tesis o base de datos", sub: "Valida tus datos en el navegador", kw: "colaborar baremos aportar base datos registrar tesis" },
+      { id: "hub-dev", group: "page", url: "/developers/", title: "Desarrolladores, API y código", sub: "Código abierto, API y MCP", kw: "desarrolladores programadores api mcp codigo python" },
       { id: "hub-planes", group: "page", url: "/instituciones/#planes", title: "Planes, Precios y Proforma PDF ($0 / $29 / $149)", sub: "Gratis hasta 200 personas · Pase de Estudio · Pro Anual", kw: "planes precios costo pagar proforma factura instituciones" },
       { id: "hub-acc", group: "page", url: "/accesibilidad/", title: "Declaración de Accesibilidad (WCAG 2.1 AA)", sub: "Auditoría axe-core, navegación por teclado, contraste y reporte de barreras", kw: "accesibilidad wcag contraste lector pantalla teclado a11y" }
     ];
