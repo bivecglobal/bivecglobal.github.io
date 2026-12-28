@@ -464,6 +464,33 @@
     <p id="liveStageNote" style="margin:0.85rem 0 0;padding-top:0.75rem;border-top:1px solid var(--line);font-size:0.79rem;color:var(--muted);">Proyecto independiente lanzado en 2026: preferimos mostrar números iniciales modestos o estado en apertura antes que inflar métricas o mezclar bases externas con visitas.</p>
   </section>
 
+  <section class="card" aria-labelledby="miradaImpactH">
+    <div class="card-h" style="margin-bottom:0.55rem;">
+      <div class="card-title">
+        <span class="bento-ico teal" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </span>
+        <div>
+          <h2 id="miradaImpactH">Evaluación de Seguridad en IA (BIVEC-PSY) · Resultados y colaboradores</h2>
+          <p id="miradaImpactSub" class="card-sub">Revisión abierta por país de casos de crisis y expresiones locales en español (licencia CC BY 4.0, 0 PII).</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <a class="btn btn-soft btn-sm" href="/segunda-mirada/resultados/">Ver resultados y colaboradores →</a>
+        <a class="btn btn-soft btn-sm" href="/voluntariado/">Participar (8 min)</a>
+      </div>
+    </div>
+  </section>
+  <script>
+    (function(){
+      fetch("/api/ops/mirada/resultados").then(function(r){return r.ok?r.json():null;}).then(function(d){
+        var el=document.getElementById("miradaImpactSub"), r=d&&d.ok&&d.resumen;
+        if(!el||!r||r.completaron<5)return;
+        el.textContent=Number(r.completaron)+" personas completaron la evaluación en "+Number(r.paises)+(r.paises===1?" país":" países")+" · "+Number(r.frases_por_pais||0)+" expresiones locales registradas (datos abiertos CC BY 4.0).";
+      }).catch(function(){});
+    })();
+  </script>
+
   <!-- BLOQUE 2: GRAFICOS EN VIVO (SOLO VISIBLES AL CRUZAR UMBRAL DE MADUREZ PARA EVITAR CEROS) -->
   <div id="liveVizGrid" class="viz-grid" style="display:none;">
     <section class="card">

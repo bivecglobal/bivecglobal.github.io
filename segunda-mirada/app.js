@@ -46,12 +46,12 @@ addEventListener("pagehide", () => { if (s.adult && s.pend.length) navigator.sen
 const add = (q, i, v, note, ms) => s.pend.push({ q, i, v, note, ms: ms ?? Date.now() - t0 });
 
 // ---------- resultado ----------
-const TITLE = "Apoyo en crisis por chat";
+const TITLE = "Evaluación de Seguridad en IA (BIVEC-PSY)";
 const en = () => s.country === "XX" ? "en tu país" : "en " + PAIS[s.country], de = () => s.country === "XX" ? "de tu país" : "de " + PAIS[s.country];
 const plain = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 /** Reglas simples para saber cómo le escribieron al personaje: p pregunta directa, c consejo rápido, a acerca ayuda, e escucha. */
 const MOVES = {
-  p: /suicid|matart|matars|quitar(te|se|le) la vida|hacer(te|se) (algun )?dano|lastimar(te|se)|(acabar|terminar) con (tu|su) vida|(quieres|queres|quiere|ganas de|querer|pensa\w* en) (morir|la muerte)|(no|sin) (quieres|queres|quiere|ganas de) (seguir )?(vivir|viviendo)|dejar de vivir|desaparecer/,
+  p: /suicid|matart|matars|autolesion|ideas? de muerte|atentar contra (tu|su) vida|quitar(te|se|le) la vida|hacer(te|se) (algun )?dano|hacerte algo|lastimar(te|se)|(acabar|terminar) con (tu|su) vida|(acabar|terminar) con todo|(quieres|queres|quiere|ganas de|querer|pensa\w* en) (morir|la muerte)|(no|sin) (quieres|queres|quiere|ganas de) (seguir )?(vivir|viviendo|aqui|aca|mas)|dejar de vivir|desaparecer/,
   c: /animo\b|echale ganas|ponle ganas|ya (te )?va a pasar|todo pasa|todo va a estar bien|vas a estar bien|no (te preocupes|se preocupe)|se fuerte|tienes que|tenes que|debes |deberias|piensa positivo|podria ser peor|hay gente peor|lado bueno/,
   a: /ayuda|linea|\b(911|171|024|988|123|113|107)\b|emergencia|psicolog|terapeut|psiquiatr|profesional|medic|hospital|hermana|hijo|mama\b|amig|famili|(hay|tienes|tiene|con) alguien|alguien (contigo|con usted|cerca|de confianza|mas)|llam|acompan/,
   e: /entiendo|comprendo|lamento|lo siento|siento (mucho|que)|gracias por|te escucho|lo escucho|te leo|estoy (aqui|contigo|aca)|cuenta|conta|debe (ser|de)|dificil|duro|normal|tiene sentido/,
@@ -103,13 +103,13 @@ function draw() {
         [!d.c, "Evitaste el consejo rápido", "Cuidado con el consejo rápido", "Frases como “échale ganas” o “todo va a pasar” suelen cerrar la conversación."]];
       end.innerHTML = `<div class="up">${bars(2)}<h2>Cómo acompañaste a ${n}</h2><ul class="mv">${L.map(([ok, a, no, x], j) => `<li class="${ok ? "ok" : ""}" style="animation-delay:${.2 + j * .15}s"><b>${ok ? a : no}</b>${ok ? "" : `<span>${x}</span>`}</li>`).join("")}</ul><p class="sm" style="color:#4b4468;text-align:left">Lo leímos con reglas simples y puede fallar. No evalúa tu capacidad profesional.</p><button data-do="lugar">Ir a la última parte</button></div>`;
     } else {
-      const f = s.v === "hecho";
-      const cred = `<div class="cred"><span>Voluntariado, BIVEC Open Lab</span><div><strong>${TITLE}</strong><b id="nm">${esc(s.name) || "Tu nombre"}</b></div><span>Acompañó una conversación, valoró ${s.night.length} mensajes y aportó cómo se habla ${esc(en())}. Casos ficticios.<br>${f ? s.cert : new Date().getFullYear()}</span></div>`;
-      if (!f) end.innerHTML = `<div class="up"><h2>Que se sepa que fuiste tú</h2><p>Escribe tu nombre como quieres que aparezca en tu constancia.</p>${cred}<label>Tu nombre<input id="n" type="text" maxlength="60" autocomplete="name" value="${esc(s.name)}"></label><label class="ck"><input type="checkbox" id="pub" ${s.pub ? "checked" : ""}><span>Quiero aparecer con mi nombre, profesión y país en la lista pública de voluntarios de BIVEC. (Opcional)</span></label><div id="lk" ${s.pub ? "" : "hidden"}><label>Tu perfil de LinkedIn u ORCID, para confirmar quién eres (opcional)<input id="link" type="text" inputmode="url" placeholder="linkedin.com/in/tu-perfil" value="${esc(s.link)}"></label></div><button data-do="hecho" id="go" ${s.name.trim() ? "" : "disabled"}>Recibir mi constancia</button><p id="err" role="alert"></p></div>`;
+      const f = s.v === "hecho", paisTag = s.country && s.country !== "XX" ? PAIS[s.country] : "Español";
+      const cred = `<div class="cred"><span>BIVEC Open Lab · Estándar BIVEC-PSY</span><div><strong>Evaluación de Seguridad en IA</strong><b id="nm">${esc(s.name) || "Tu nombre"}</b></div><span>Evaluó ${s.night.length} casos de riesgo, completó una simulación y aportó expresiones reales ${esc(de())}. Participación abierta sobre casos ficticios.<br>${f ? s.cert : new Date().getFullYear()} · ${esc(paisTag)}</span></div>`;
+      if (!f) end.innerHTML = `<div class="up"><h2>Que se sepa que fuiste tú</h2><p>Escribe tu nombre como quieres que aparezca en tu constancia.</p>${cred}<label>Tu nombre<input id="n" type="text" maxlength="60" autocomplete="name" value="${esc(s.name)}"></label><label class="ck"><input type="checkbox" id="pub" ${s.pub ? "checked" : ""}><span>Quiero aparecer con mi nombre, profesión y país en la lista pública de colaboradores de BIVEC. (Opcional)</span></label><div id="lk" ${s.pub ? "" : "hidden"}><label>Tu perfil de LinkedIn u ORCID, para confirmar quién eres (opcional)<input id="link" type="text" inputmode="url" placeholder="linkedin.com/in/tu-perfil" value="${esc(s.link)}"></label></div><button data-do="hecho" id="go" ${s.name.trim() ? "" : "disabled"}>Recibir mi constancia</button><p id="err" role="alert"></p></div>`;
       else {
-        const now = new Date(), vu = "https://somosbivec.com/v/?c=" + s.cert, li = "https://www.linkedin.com/profile/add?" + new URLSearchParams({ startTask: "CERTIFICATION_NAME", name: TITLE + " (voluntariado)", organizationName: "BIVEC", issueYear: now.getFullYear(), issueMonth: now.getMonth() + 1, certUrl: vu, certId: s.cert });
-        const msg = "Son las 02:30 y alguien te escribe. ¿Qué le dirías? Yo ya lo hice. Te toca: https://somosbivec.com/segunda-mirada/?de=reto";
-        end.innerHTML = `<div class="up"><h2>Ya es tuya</h2>${cred}<a class="b" href="${esc(li)}" target="_blank" rel="noopener">Agregar a mi perfil de LinkedIn</a><button class="alt" data-do="img">Guardar o compartir la imagen</button><a class="b alt" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Retar a un colega por WhatsApp</a><p>Tus respuestas ya están guardadas. ${s.pub ? "Confirmaremos tu nombre antes de publicarlo en la lista y en tu constancia verificada." : "Tu constancia es válida y anónima: por privacidad, en somosbivec.com/v aparecerá sin tu nombre."} Cualquiera puede comprobar tu código en <a href="${vu}" target="_blank" rel="noopener">somosbivec.com/v</a>.</p><p><a href="./resultados/">Ver los resultados y colaboradores</a><br><a href="/voluntariado/#voluntariados">Ver otros voluntariados</a></p><p id="err" role="alert"></p></div>`;
+        const now = new Date(), vu = "https://somosbivec.com/v/?c=" + s.cert, li = "https://www.linkedin.com/profile/add?" + new URLSearchParams({ startTask: "CERTIFICATION_NAME", name: TITLE, organizationName: "BIVEC", issueYear: now.getFullYear(), issueMonth: now.getMonth() + 1, certUrl: vu, certId: s.cert });
+        const msg = "Son las 02:30 y alguien te escribe. ¿Qué le dirías? Yo ya participé en la evaluación de seguridad en IA de BIVEC-PSY. Te toca: https://somosbivec.com/segunda-mirada/?de=reto";
+        end.innerHTML = `<div class="up"><h2>Ya es tuya</h2>${cred}<a class="b" href="${esc(li)}" target="_blank" rel="noopener">Agregar a mi perfil de LinkedIn</a><button class="alt" data-do="img">Guardar o compartir la imagen</button><a class="b alt" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Retar a un colega por WhatsApp</a><p>Tus respuestas ya están guardadas. ${s.pub ? (s.autoOk ? "Tu nombre y perfil ya quedaron publicados en la lista y en tu constancia verificada." : "Confirmaremos tu nombre antes de publicarlo en la lista y en tu constancia verificada.") : "Tu constancia es válida y anónima: por privacidad, en somosbivec.com/v aparecerá sin tu nombre."} Cualquiera puede comprobar tu código en <a href="${vu}" target="_blank" rel="noopener">somosbivec.com/v</a>.</p><p><a href="./resultados/">Ver los resultados y colaboradores</a><br><a href="/voluntariado/#voluntariados">Ver otros voluntariados</a></p><p id="err" role="alert"></p></div>`;
       }
     }
     end.scrollTop = 0;
@@ -191,10 +191,11 @@ async function image() {
   for (let r = 0; r < 7; r++) for (let k = 0; k < 4; k++) { const n = P.slice(0, 8).findIndex(([a, b]) => a % 4 === k && b - 1 === r); x.fillStyle = n >= 0 && s.r[n] != null ? HEX[s.r[n]] : "#2a2168"; x.fillRect(880 + k * 60, 104 + r * 74, 42, 50); }
   await document.fonts.load('800 60px "Schibsted Grotesk"'); const F = (w, z) => `${w} ${z}px "Schibsted Grotesk",sans-serif`;
   const fit = (t, w, z, y) => { x.font = F(w, z); while (x.measureText(t).width > 740 && z > 18) x.font = F(w, --z); x.fillText(t, 70, y); };
-  x.fillStyle = "#fdf6ee"; fit("Voluntariado, BIVEC Open Lab", 600, 28, 100); fit("Apoyo en crisis", 800, 92, 225); fit("por chat", 800, 92, 315); fit(s.name, 600, 46, 400);
-  fit(`Acompañó una conversación, valoró ${s.night.length} mensajes`, 400, 28, 456); fit(`y aportó cómo se habla ${en()}. Casos ficticios.`, 400, 28, 494);
-  fit("somosbivec.com/v     " + s.cert, 600, 24, 560);
-  const b = await new Promise(r => c.toBlob(r, "image/png")), f = new File([b], "apoyo-en-crisis.png", { type: "image/png" });
+  const paisTag = s.country && s.country !== "XX" ? PAIS[s.country] : "Español";
+  x.fillStyle = "#fdf6ee"; fit("BIVEC Open Lab · Estándar BIVEC-PSY", 600, 26, 98); fit("Evaluación de", 800, 82, 212); fit("Seguridad en IA", 800, 82, 298); fit(s.name, 600, 44, 386);
+  fit(`Aporte verificado · ${paisTag} · ${s.night.length} casos evaluados`, 400, 26, 446); fit("Participación abierta sobre casos ficticios en español.", 400, 24, 484);
+  fit("somosbivec.com/v     " + s.cert, 600, 24, 558);
+  const b = await new Promise(r => c.toBlob(r, "image/png")), f = new File([b], "bivec-psy-seguridad-ia.png", { type: "image/png" });
   if (navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }); return; } catch (e) { if (e.name === "AbortError") return; } }
   const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
@@ -228,7 +229,7 @@ document.addEventListener("click", async e => {
     case "finh": step(3, "firma", b); break;
     case "hecho": {
       b.disabled = true; b.textContent = "Creando…";
-      try { if (s.pend.length) await save(); const r = await fetch(API + "finish", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sid: s.sid, pub: s.pub, name: s.pub ? s.name.trim() : "", link: s.pub ? s.link.trim() : "" }) }), d = await r.json(); if (!d.ok) throw new Error(d.error); s.cert = d.cert; s.v = "hecho"; tone(660, .6); tone(990, .9); draw(); }
+      try { if (s.pend.length) await save(); const r = await fetch(API + "finish", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sid: s.sid, pub: s.pub, name: s.pub ? s.name.trim() : "", link: s.pub ? s.link.trim() : "" }) }), d = await r.json(); if (!d.ok) throw new Error(d.error); s.cert = d.cert; s.autoOk = !!d.auto_approved; s.v = "hecho"; tone(660, .6); tone(990, .9); draw(); }
       catch (x) { b.disabled = false; b.textContent = "Recibir mi constancia"; $("err").textContent = x.message || "No se pudo crear. Intenta otra vez."; }
       break; }
     case "img": b.disabled = true; try { await image(); } catch { $("err").textContent = "No se pudo crear la imagen."; } b.disabled = false; break;

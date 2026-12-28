@@ -34,6 +34,55 @@ function normLink(raw) {
   return /^https:\/\/([a-z]{2,3}\.)?(www\.)?linkedin\.com\/in\/[^\s"'<>]{2,100}$|^https:\/\/orcid\.org\/[\dX-]{19}$/i.test(u)
     ? u.replace(/\/+$/, "") : null;
 }
+const cleanPersonName = s => /^[\p{L}][\p{L}\s.'-]{1,58}[\p{L}.]$/u.test(s) && !/\b(prueba|test|admin|an[oó]nimo|asdf|qwerty|ninguno|nadie|sin nombre|xxx)\b/i.test(s);
+const hardRejectPhrase = t => t.length < 10 || t.length > 220
+  || /@|\d[\d\s.-]{5,}|https?:|www\.|\.com\b|\.org\b|\.net\b|\b(whatsapp|instagram|facebook|tiktok|telegram|t\.me|gmail|hotmail|outlook|correo|celular|tel[eé]fono|ll[aá]mame)\b/i.test(t)
+  || /^((hola[,\s]+)?c[oó]mo est[aá]s|hola|buenas|si|s[ií]|no|nada|prueba|test|ninguna|no s[eé]|todo bien|ok|jaja+)[\s.!?]*$/i.test(t.trim());
+const AI_SCREEN_PROMPT = `Eres un auditor de privacidad y calidad para un estudio abierto de español por país (BIVEC-PSY).
+Recibirás una frase corta escrita por un participante como ejemplo de cómo habla la gente en su país (puede ser desahogo emocional, señal sutil de crisis o broma exagerada tipo "me muero de risa").
+REGLAS ESTRICTAS:
+- Devuelve {"v": 1} (APROBAR) si es un ejemplo natural y comprensible del español cotidiano del país, SIN nombres propios de personas reales ni datos identificables.
+- Devuelve {"v": 0} (DESCARTAR) si es spam, publicidad, insulto gratuito, texto sin sentido, frase vacía/genérica sin valor ("hola", "prueba", "no se"), o si contiene datos personales reales (nombres y apellidos reales, teléfonos, correos, direcciones, colegios/empresas específicos, o pedido real de ayuda con datos personales).
+- Devuelve {"v": 2} (REVISAR) solo si tienes duda genuina.
+Responde UNICAMENTE JSON válido: {"v": 1}, {"v": 0} o {"v": 2}.`;
+
+async function autoScreenPhrases(db, ai, sid, country) {
+  try {
+    const sess = await db.prepare(`SELECT quality, is_test FROM mirada_sessions WHERE sid = ?`).bind(sid).first();
+    if (!sess || sess.is_test !== 0 || sess.quality !== 1) return;
+    const pend = (await db.prepare(`SELECT id, note FROM mirada_answers WHERE sid = ? AND q = 'habla' AND ok IS NULL AND value > 0 LIMIT 8`).bind(sid).all()).results || [];
+    if (!pend.length) return;
+    const seen = new Set(((await db.prepare(`SELECT LOWER(TRIM(note)) AS t FROM mirada_answers a JOIN mirada_sessions s ON s.sid = a.sid WHERE a.q = 'habla' AND a.ok = 1 AND s.country = ? AND s.is_test = 0 LIMIT 1000`).bind(country).all()).results || []).map(x => x.t));
+    let changed = false;
+    for (const row of pend) {
+      const note = String(row.note || "").trim(), norm = note.toLowerCase();
+      if (hardRejectPhrase(note) || seen.has(norm)) {
+        await db.prepare(`UPDATE mirada_answers SET ok = 0 WHERE id = ? AND ok IS NULL`).bind(row.id).run();
+        continue;
+      }
+      if (!ai) continue;
+      try {
+        const res = await ai.run("@cf/meta/llama-4-scout-17b-16e-instruct", {
+          messages: [{ role: "system", content: AI_SCREEN_PROMPT }, { role: "user", content: `País: ${country}. Frase: ${note}` }],
+          max_tokens: 16, temperature: 0,
+        });
+        let v = typeof res?.response?.v === "number" ? res.response.v : null;
+        if (v === null) {
+          const raw = typeof res?.response === "string" ? res.response : String(res?.choices?.[0]?.message?.content || "");
+          const m = raw.match(/"v"\s*:\s*([012])/);
+          if (m) v = Number(m[1]);
+        }
+        if (v === 1) {
+          await db.prepare(`UPDATE mirada_answers SET ok = 1 WHERE id = ? AND ok IS NULL`).bind(row.id).run();
+          seen.add(norm); changed = true;
+        } else if (v === 0) {
+          await db.prepare(`UPDATE mirada_answers SET ok = 0 WHERE id = ? AND ok IS NULL`).bind(row.id).run();
+        }
+      } catch (e) { console.error("mirada ai_screen", e?.message); }
+    }
+    if (changed) bustCache();
+  } catch (e) { console.error("mirada autoScreen", e?.message); }
+}
 
 function limited(request, bucket, max) {
   const key = bucket + (request.headers.get("CF-Connecting-IP") || "?");
@@ -111,7 +160,7 @@ async function phrases(db) {
   return L.map(x => ({ ...x, votos: votes["p" + x.id]?.v || [0, 0, 0] }));
 }
 
-export async function onRequest({ request, env, params }) {
+export async function onRequest({ request, env, params, waitUntil }) {
   const route = [].concat(params.path || []).join("/"), m = request.method, db = env.DB, url = new URL(request.url);
   if (m === "OPTIONS") return new Response(null, { status: 204 });
   if (!db) return json({ ok: false, error: "Base de datos no disponible" }, 503);
@@ -181,6 +230,11 @@ export async function onRequest({ request, env, params }) {
         const bad = own.some(x => x.item_id === "ctrl_doble" && x.value === 0);
         await db.prepare(`UPDATE mirada_sessions SET quality = ? WHERE sid = ?`).bind(right === 2 && ms >= 1200 && !(bad && right < 2) ? 1 : 0, b.sid).run();
       }
+      // Auto-auditoría IA en segundo plano (0 ms de espera para el usuario): filtra PII/spam y aprueba frases limpias al instante.
+      if (!b.test && rows.some(r => r[0] === "habla" && r[2] > 0)) {
+        const task = autoScreenPhrases(db, env.AI, b.sid, country);
+        if (typeof waitUntil === "function") waitUntil(task); else await task;
+      }
       const out = { ok: true, saved: rows.length };
       return json(out);
     }
@@ -190,17 +244,18 @@ export async function onRequest({ request, env, params }) {
       if (limited(request, "f", 60)) return json({ ok: false, error: "Espera unos minutos." }, 429);
       const b = await readBody(request, 4000);
       if (!b || !sidOk(b.sid)) return json({ ok: false, error: "Faltan datos" }, 400);
-      const s = await db.prepare(`SELECT stage, cert FROM mirada_sessions WHERE sid = ?`).bind(b.sid).first();
+      const s = await db.prepare(`SELECT stage, cert, quality, is_test FROM mirada_sessions WHERE sid = ?`).bind(b.sid).first();
       if (!s || s.stage < 3) return json({ ok: false, error: "Termina las tres etapas para recibir tu constancia." }, 400);
       const ok = await db.prepare(`SELECT SUM(q = 'charla' AND value > 0) AS c, SUM(q = 'habla' AND value > 0) AS h FROM mirada_answers WHERE sid = ?`).bind(b.sid).first();
       if (!s.cert && ((ok?.c || 0) < 3 || (ok?.h || 0) < 3)) return json({ ok: false, error: "Faltan respuestas que se puedan leer. Empieza otra vez y escribe con tus palabras." }, 400);
       const cert = s.cert || "BVC-SM-" + [...crypto.getRandomValues(new Uint8Array(5))].map(x => x.toString(16).padStart(2, "0")).join("").toUpperCase();
-      const pub = b.pub === true && clean(b.name, 60).length > 1;
+      const rawName = clean(b.name, 60), pub = b.pub === true && rawName.length > 1;
       const link = pub ? normLink(b.link) : null;
-      await db.prepare(`UPDATE mirada_sessions SET cert = ?, name = ?, link = ?, pub = ?, approved = CASE WHEN name IS ? AND pub = ? THEN approved ELSE 0 END, updated_at = datetime('now') WHERE sid = ?`)
-        .bind(cert, pub ? clean(b.name, 60) : null, link, pub ? 1 : 0, pub ? clean(b.name, 60) : null, pub ? 1 : 0, b.sid).run();
+      const autoApproved = pub && s.quality === 1 && !s.is_test && !!link && cleanPersonName(rawName) ? 1 : 0;
+      await db.prepare(`UPDATE mirada_sessions SET cert = ?, name = ?, link = ?, pub = ?, approved = CASE WHEN ? = 1 THEN 1 WHEN name IS ? AND pub = ? THEN approved ELSE 0 END, updated_at = datetime('now') WHERE sid = ?`)
+        .bind(cert, pub ? rawName : null, link, pub ? 1 : 0, autoApproved, pub ? rawName : null, pub ? 1 : 0, b.sid).run();
       memCache.res = null; memCache.resAt = 0;
-      return json({ ok: true, cert, stage: s.stage });
+      return json({ ok: true, cert, stage: s.stage, auto_approved: !!autoApproved });
     }
 
     if (m === "GET" && route === "verify") {
