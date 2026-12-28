@@ -608,7 +608,7 @@
     document.getElementById("dosTopRight").textContent = rec.modeTag || "VERIFICADO · ECDSA P-256";
     document.getElementById("sealStampHost").innerHTML = buildOfficialStampHtml("ok", {
       verdict: "VERIFICADO",
-      sub: rec.cryptoOk ? "ECDSA P-256 · 0 PII" : "SERVIDOR OFICIAL · 0 PII",
+      sub: rec.stampSub || (rec.cryptoOk ? "ECDSA P-256 · 0 PII" : "SERVIDOR OFICIAL · 0 PII"),
       line1: rec.seal ? ("SELLO: " + String(rec.seal).slice(0, 16)) : ("CÓDIGO: " + String(rec.code || "").slice(0, 16)),
       line2: rec.cutShort ? ("CORTE: " + rec.cutShort + " UTC") : "Sin datos personales"
     });
@@ -832,6 +832,40 @@
     document.getElementById("certLead").textContent = "Contrastando el código y el sello contra el registro oficial de BIVEC Open Lab.";
 
     try {
+      if (cleanCode.indexOf("BVC-SM-") === 0) {
+        var sResp = await fetch("/api/ops/mirada/verify?code=" + encodeURIComponent(cleanCode), { headers: { "Accept": "application/json" } });
+        var sd = await sResp.json().catch(function () { return {}; });
+        if (!sResp.ok || !sd.valid || !sd.certificate) {
+          setErrorState("Constancia no encontrada", "Este código no figura en el registro de Segunda Mirada de BIVEC Open Lab.", cleanCode);
+          return;
+        }
+        var sc = sd.certificate;
+        var sTarget = "?c=" + encodeURIComponent(sc.cert);
+        if (location.search !== sTarget) { try { history.pushState({ bvcView: "live" }, "", location.pathname + sTarget); } catch (e) {} }
+        renderVerifiedDossier({
+          modeTag: "VERIFICADO EN VIVO · SEGUNDA MIRADA", stampSub: "SERVIDOR DE BIVEC",
+          kickerText: "Constancia de participación verificada",
+          headline: "Revisión externa de BIVEC",
+          leadText: "Este código confirma que una persona externa revisó casos y preguntas de BIVEC Open Lab. Acredita participación voluntaria, no competencia profesional.",
+          code: sc.cert, seal: "", cutShort: fmtShortDate(sc.created_at), title: "Segunda Mirada", instrument: "Segunda Mirada", isIndividual: true, cryptoOk: false,
+          kpis: [
+            { label: "Casos revisados", val: String(sc.casos), note: "Mensajes de salud mental", ok: true },
+            { label: "Preguntas revisadas", val: String(sc.preguntas), note: "De los tests de BIVEC", ok: true },
+            { label: "País", val: String(sc.country === "XX" ? "Otro" : sc.country), note: "Declarado" },
+            { label: "Fecha (UTC)", val: fmtShortDate(sc.created_at), note: "" }
+          ],
+          rows: [
+            ["Actividad", "<strong>Segunda Mirada: revisión externa de casos de IA en salud mental</strong>"],
+            ["Participante", "<strong>" + (sc.name ? esc(sc.name) : "No publicado") + "</strong>"],
+            ["Etapas completadas", "<strong>" + esc(String(sc.stage)) + " de 3</strong>"],
+            ["Código verificable", "<strong>" + esc(sc.cert) + "</strong>"],
+            ["Fecha de emisión (UTC)", "<strong>" + esc(fmtUtc(sc.created_at)) + "</strong>"]
+          ].concat(sc.is_test ? [["Aviso", "<strong>Constancia de prueba. No cuenta como revisión.</strong>"]] : []),
+          privacyNote: "Esta constancia confirma la participación y sus fechas. El nombre solo aparece si la persona aceptó publicarlo y BIVEC lo confirmó.",
+          summaryLine: "Constancia verificada en vivo · " + sc.casos + " casos y " + sc.preguntas + " preguntas revisadas"
+        });
+        return;
+      }
       if (cleanCode.indexOf("BVC-V1-") === 0) {
         var vResp = await fetch("/api/ops/collab-verify?code=" + encodeURIComponent(cleanCode), { headers: { "Accept": "application/json" } });
         var vd = await vResp.json().catch(function () { return {}; });
