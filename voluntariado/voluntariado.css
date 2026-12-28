@@ -54,6 +54,25 @@ html, body { margin: 0; padding: 0; background: var(--v-bg); color: var(--v-ink)
 .vol-photo-links { display: flex; gap: 0.7rem; font-size: 0.75rem; font-weight: 600; }
 .vol-photo-links a { color: #5eead4; text-decoration: underline; text-underline-offset: 2px; }
 
+/* Lista de voluntariados */
+.vol-list-band { background: var(--v-surface); border-bottom: 1px solid var(--v-line); padding: 2.2rem 0 2.4rem; scroll-margin-top: 70px; }
+.vol-list-band h2 { margin: 0 0 0.35rem; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; letter-spacing: -0.02em; color: var(--v-navy); }
+.vol-list-lead { margin: 0 0 1.2rem; color: var(--v-muted); }
+.vol-item { background: #fff; border: 1px solid var(--v-line-strong); border-radius: 14px; margin-bottom: 0.75rem; }
+.vol-item summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 72px; padding: 0.9rem 1.15rem; cursor: pointer; list-style: none; border-radius: 14px; }
+.vol-item summary::-webkit-details-marker { display: none; }
+.vol-item summary::after { content: ""; flex: none; width: 10px; height: 10px; margin-right: 4px; border-right: 2.5px solid var(--v-navy); border-bottom: 2.5px solid var(--v-navy); transform: rotate(45deg); transition: transform 0.2s; }
+.vol-item[open] summary::after { transform: rotate(-135deg); }
+.vol-item summary:focus-visible, .vol-item .vol-btn:focus-visible { outline: 3px solid var(--v-brand); outline-offset: 2px; }
+.vol-item strong { display: block; font-size: 1.12rem; color: var(--v-navy); line-height: 1.3; }
+.vol-item small { display: block; font-size: 0.9rem; color: var(--v-muted); margin-top: 0.15rem; }
+.vol-item-body { padding: 0 1.15rem 1.25rem; color: var(--v-ink-2); }
+.vol-item-body p { margin: 0 0 0.8rem; max-width: 62ch; }
+.vol-item-body ul { margin: 0 0 1.1rem; padding-left: 1.1rem; max-width: 62ch; }
+.vol-item-body li { margin-bottom: 0.35rem; }
+.vol-item .vol-btn { min-height: 50px; min-width: 180px; text-decoration: none; }
+@media (max-width: 480px) { .vol-item .vol-btn { width: 100%; } }
+
 /* Live Global Scoreboard Bar (Humans vs. AI + 22 Countries) */
 .vol-board-band { background: #fff; border-bottom: 1px solid var(--v-line); padding: 1.35rem 0; }
 .vol-board-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 1.5rem; align-items: center; }

@@ -16,7 +16,7 @@ const FIJOS = [...Object.keys(CTRL), "bivec04_pub_v01", "bivec07_pub_29"];
 const hablaById = new Map(HABLA), hablaMin = new Map(HABLA.map(x => [x[0], x[2]]));
 const caseById = new Map(CASES.map(c => [c[0], c]));
 const itemById = new Map([...ITEMS, CTRL_ITEM].map(i => [i[0], i]));
-const MIN_N = 3, VERSION = 5;
+const MIN_N = 3, VERSION = 6;
 const hits = new Map();
 
 const json = (data, status = 200, extra = {}) => new Response(JSON.stringify(data), {
