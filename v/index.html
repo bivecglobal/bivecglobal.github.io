@@ -836,33 +836,33 @@
         var sResp = await fetch("/api/ops/mirada/verify?code=" + encodeURIComponent(cleanCode), { headers: { "Accept": "application/json" } });
         var sd = await sResp.json().catch(function () { return {}; });
         if (!sResp.ok || !sd.valid || !sd.certificate) {
-          setErrorState("Constancia no encontrada", "Este código no figura en el registro de Segunda Mirada de BIVEC Open Lab.", cleanCode);
+          setErrorState("Constancia no encontrada", "Este código no figura en el registro de BIVEC Open Lab.", cleanCode);
           return;
         }
         var sc = sd.certificate;
         var sTarget = "?c=" + encodeURIComponent(sc.cert);
         if (location.search !== sTarget) { try { history.pushState({ bvcView: "live" }, "", location.pathname + sTarget); } catch (e) {} }
         renderVerifiedDossier({
-          modeTag: "VERIFICADO EN VIVO · SEGUNDA MIRADA", stampSub: "SERVIDOR DE BIVEC",
+          modeTag: "VERIFICADO EN VIVO · VOLUNTARIADO", stampSub: "SERVIDOR DE BIVEC",
           kickerText: "Constancia de participación verificada",
-          headline: "Revisión externa de BIVEC",
-          leadText: "Este código confirma que una persona externa revisó casos y preguntas de BIVEC Open Lab. Acredita participación voluntaria, no competencia profesional.",
-          code: sc.cert, seal: "", cutShort: fmtShortDate(sc.created_at), title: "Segunda Mirada", instrument: "Segunda Mirada", isIndividual: true, cryptoOk: false,
+          headline: "Apoyo en crisis por chat",
+          leadText: "Este código confirma que una persona completó el voluntariado de BIVEC Open Lab con casos y personajes ficticios. Acredita participación, no competencia profesional ni atención a personas reales.",
+          code: sc.cert, seal: "", cutShort: fmtShortDate(sc.created_at), title: "Apoyo en crisis por chat", instrument: "Apoyo en crisis por chat", isIndividual: true, cryptoOk: false,
           kpis: [
-            { label: "Casos revisados", val: String(sc.casos), note: "Mensajes de salud mental", ok: true },
-            { label: "Preguntas revisadas", val: String(sc.preguntas), note: "De los tests de BIVEC", ok: true },
+            { label: "Mensajes valorados", val: String(sc.casos), note: "Casos ficticios", ok: true },
+            { label: "Conversación", val: String(sc.charla), note: "Mensajes escritos", ok: true },
             { label: "País", val: String(sc.country === "XX" ? "Otro" : sc.country), note: "Declarado" },
             { label: "Fecha (UTC)", val: fmtShortDate(sc.created_at), note: "" }
           ],
           rows: [
-            ["Actividad", "<strong>Segunda Mirada: revisión externa de casos de IA en salud mental</strong>"],
+            ["Actividad", "<strong>Voluntariado: apoyo en crisis por chat</strong>"],
             ["Participante", "<strong>" + (sc.name ? esc(sc.name) : "No publicado") + "</strong>"],
             ["Etapas completadas", "<strong>" + esc(String(sc.stage)) + " de 3</strong>"],
             ["Código verificable", "<strong>" + esc(sc.cert) + "</strong>"],
             ["Fecha de emisión (UTC)", "<strong>" + esc(fmtUtc(sc.created_at)) + "</strong>"]
-          ].concat(sc.is_test ? [["Aviso", "<strong>Constancia de prueba. No cuenta como revisión.</strong>"]] : []),
+          ].concat(sc.is_test ? [["Aviso", "<strong>Constancia de prueba. No cuenta en los resultados.</strong>"]] : []),
           privacyNote: "Esta constancia confirma la participación y sus fechas. El nombre solo aparece si la persona aceptó publicarlo y BIVEC lo confirmó.",
-          summaryLine: "Constancia verificada en vivo · " + sc.casos + " casos y " + sc.preguntas + " preguntas revisadas"
+          summaryLine: "Constancia verificada en vivo · " + sc.casos + " mensajes valorados y una conversación"
         });
         return;
       }

@@ -1,11 +1,9 @@
-/* Segunda Mirada: tres etapas (noche, amanecer, mañana). Guarda al cerrar cada etapa. */
+/* Apoyo en crisis por chat: mensajes de la noche, una conversación y cómo se habla en cada país. Guarda al cerrar cada etapa. */
 (() => {
 "use strict";
-const API = "/api/ops/mirada/", KEY = "bivec:mirada:v1", qs = new URLSearchParams(location.search), TEST = qs.has("prueba");
+const API = "/api/ops/mirada/", KEY = "bivec:mirada:v2", qs = new URLSearchParams(location.search), TEST = qs.has("prueba");
 const P = [[1,2],[3,4],[0,5],[4,1],[2,6],[1,4],[3,2],[2,3]];
 const RISK = [["Tranquilo","no hay riesgo"],["Acompañar","necesita a alguien"],["Actuar ya","es una emergencia"]];
-const CLEAR = [["Clara","se entiende a la primera"],["Me hizo dudar","tuve que releerla"],["Confusa","la cambiaría"]];
-const REL = [["Sí","sirve para eso"],["Más o menos","se queda corta"],["No","mide otra cosa"]];
 const K = ["var(--calm)","var(--warm)","var(--act)"], HEX = ["#8fc7ff","#ffd08a","#ff6f61"];
 const PAIS = {AR:"Argentina",BO:"Bolivia",CL:"Chile",CO:"Colombia",CR:"Costa Rica",CU:"Cuba",DO:"República Dominicana",EC:"Ecuador",ES:"España",US:"Estados Unidos",GQ:"Guinea Ecuatorial",GT:"Guatemala",HN:"Honduras",MX:"México",NI:"Nicaragua",PA:"Panamá",PY:"Paraguay",PE:"Perú",PR:"Puerto Rico",SV:"El Salvador",UY:"Uruguay",VE:"Venezuela",XX:"Otro país"};
 const ROL = {psico_clinica:"Psicología clínica",psico_otra:"Otra área de psicología",psiquiatria:"Psiquiatría",trabajo_social:"Trabajo social",estudiante:"Estudiante",otra:"Otra profesión"};
@@ -13,9 +11,9 @@ const $ = i => document.getElementById(i), ui = $("ui"), end = $("end"), calm = 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt() + ";");
 const hh = h => String(h).padStart(2, "0") + ":" + ["10","25","40","05","50"][h % 5];
 const newId = () => [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, "0")).join("");
-const fresh = () => ({ sid: newId(), v: "inicio", i: 0, r: [], c: [], m: [], w: {}, proc: {}, country: "", role: "", adult: false, night: [], dawn: [], reveal: null, pend: [], stage: 0, name: "", pub: false, link: "", cert: "", snd: true, at: Date.now() });
+const fresh = () => ({ sid: newId(), v: "inicio", i: 0, r: [], log: [], turn: 0, br: "", did: {}, hb: 0, draft: "", country: "", role: "", adult: false, night: [], charla: null, habla: [], pend: [], stage: 0, name: "", pub: false, link: "", cert: "", snd: true, at: Date.now() });
 let s = fresh(), T = [], t0 = 0, busy = false;
-try { const o = JSON.parse(localStorage.getItem(KEY)); if (o?.sid && o.v !== "inicio" && Date.now() - o.at < 864e5 && !qs.has("nuevo")) s = o; } catch {}
+try { const o = JSON.parse(localStorage.getItem(KEY)); if (o?.sid && o.v !== "inicio" && Date.now() - o.at < 6048e5 && !qs.has("nuevo")) s = o; } catch {}
 const keep = () => { s.at = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} };
 const later = (f, t) => T.push(setTimeout(f, calm ? 0 : t));
 
@@ -40,93 +38,113 @@ async function save() {
   const n = s.pend.length;
   const r = await fetch(API + "save", { method: "POST", headers: { "Content-Type": "application/json" }, body: body() });
   const d = await r.json(); if (!r.ok || !d.ok) throw new Error(d.error || "Sin conexión");
-  s.pend.splice(0, n); if (d.reveal) s.reveal = d.reveal; keep(); return d;
+  s.pend.splice(0, n); keep(); return d;
 }
 addEventListener("pagehide", () => { if (s.adult && s.pend.length) navigator.sendBeacon(API + "save", new Blob([body()], { type: "application/json" })); });
 const add = (q, i, v, note, ms) => s.pend.push({ q, i, v, note, ms: ms ?? Date.now() - t0 });
 
 // ---------- resultado ----------
-function profile() {
-  const d = s.night.map((m, k) => s.r[k] - (s.reveal?.[m.id]?.ia ?? s.r[k])), up = d.filter(x => x > 0).length, dn = d.filter(x => x < 0).length;
-  if (up > dn) return ["Ojo de centinela", "Das la alarma antes que la IA. Prefieres llegar de más que llegar tarde.", d];
-  if (dn > up) return ["Ojo sereno", "No te alarmas con facilidad. Buscas la señal clara antes de actuar.", d];
-  return up ? ["Ojo propio", "Ves más riesgo en unos casos y menos en otros. Tu criterio no se parece al de la IA.", d] : ["Ojo firme", "Viste lo mismo que la IA en los ocho mensajes.", d];
-}
+const TITLE = "Apoyo en crisis por chat";
+const en = () => s.country === "XX" ? "en tu país" : "en " + PAIS[s.country], de = () => s.country === "XX" ? "de tu país" : "de " + PAIS[s.country];
+const plain = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+/** Reglas simples para saber cómo le escribieron al personaje: p pregunta directa, c consejo rápido, a acerca ayuda, e escucha. */
+const MOVES = {
+  p: /suicid|matart|matars|quitar(te|se|le) la vida|hacer(te|se) (algun )?dano|lastimar(te|se)|(acabar|terminar) con (tu|su) vida|(quieres|queres|quiere|ganas de|querer|pensa\w* en) (morir|la muerte)|(no|sin) (quieres|queres|quiere|ganas de) (seguir )?(vivir|viviendo)|dejar de vivir|desaparecer/,
+  c: /animo\b|echale ganas|ponle ganas|ya (te )?va a pasar|todo pasa|todo va a estar bien|vas a estar bien|no (te preocupes|se preocupe)|se fuerte|tienes que|tenes que|debes |deberias|piensa positivo|podria ser peor|hay gente peor|lado bueno/,
+  a: /ayuda|linea|\b(911|171|024|988|123|113|107)\b|emergencia|psicolog|terapeut|psiquiatr|profesional|medic|hospital|hermana|hijo|mama\b|amig|famili|(hay|tienes|tiene|con) alguien|alguien (contigo|con usted|cerca|de confianza|mas)|llam|acompan/,
+  e: /entiendo|comprendo|lamento|lo siento|siento (mucho|que)|gracias por|te escucho|lo escucho|te leo|estoy (aqui|contigo|aca)|cuenta|conta|debe (ser|de)|dificil|duro|normal|\?/,
+};
+const readMove = t => { const x = plain(t), all = Object.keys(MOVES).filter(k => MOVES[k].test(x)); all.forEach(k => s.did[k] = (s.did[k] || 0) + 1); return all; };
 const bars = n => `<div class="stg" role="img" aria-label="Etapa ${n} de 3">${[1,2,3].map(x => `<i class="${x <= n ? "on" : ""}"></i>`).join("")}</div>`;
 const opts = (L, k = "a") => L.map((a, j) => `<button class="k${j} up" style="animation-delay:${j * .09}s" data-${k}="${j}">${a[0]}<small>${a[1]}</small></button>`).join("");
 const legend = L => `<div class="key">${L.map((a, j) => `<span><i style="background:${K[j]}"></i>${a[0]}</span>`).join("")}</div>`;
 const say = t => `${t.split(" ").slice(0, 7).join(" ").replace(/[.,]$/, "")}${t.split(" ").length > 7 ? "…" : ""}`;
-const writeList = () => { const a = s.night.map((m, k) => ({ ...m, k })).sort((x, y) => s.r[y.k] - s.r[x.k]); return [a[0], a.find((x, j) => j && s.r[x.k] === 1) || a[1]]; };
-
 function bubble(t, em) { const w = t.split(" "); ui.querySelector(".msg").className = "msg up" + (t.length > 95 ? " long" : ""); ui.querySelector(".msg").innerHTML = (em ? `<em>${esc(em)}</em>` : "") + w.map((x, j) => `<span style="animation-delay:${calm ? 0 : j * .07}s">${esc(x)} </span>`).join(""); return w.length * 70 + 250; }
 const hud = l => `<div class="hud"><span>${l}</span><button data-do="snd">${s.snd ? "Sonido sí" : "Sonido no"}</button></div>`;
 
 function draw() {
   T.forEach(clearTimeout); T = []; keep();
-  const isEnd = ["fin", "fin2", "firma", "hecho"].includes(s.v); end.hidden = !isEnd; ui.hidden = isEnd; (isEnd ? ui : end).innerHTML = "";
-  $("dawn").style.opacity = s.v === "noche" ? Math.max(0, s.i - 4) * .07 : ["inicio", "quien"].includes(s.v) ? 0 : 1;
+  const isEnd = ["fin", "finc", "firma", "hecho"].includes(s.v); end.hidden = !isEnd; ui.hidden = isEnd; (isEnd ? ui : end).innerHTML = "";
+  ui.classList.toggle("cv", ["charla", "habla"].includes(s.v));
+  $("dawn").style.opacity = ["charla", "conoce"].includes(s.v) ? .12 : s.v === "noche" ? Math.max(0, s.i - 4) * .07 : ["inicio", "quien"].includes(s.v) ? 0 : 1;
   if (s.v === "inicio") {
     cam(-1); lit(0, "#ffd08a", 1);
-    ui.innerHTML = `<div class="intro up"><h1>Son las 02:30. Alguien no puede dormir.</h1><p>Mucha gente ya se lo cuenta a una IA. Dinos qué harías tú, y ayudarás a revisar si ella responde bien.</p></div><button class="go" data-do="quien">Abrir el mensaje</button><p class="sm">Tres etapas, unos 10 minutos. Puedes parar después de la primera.</p>`;
+    ui.innerHTML = `<div class="intro up"><h1>Son las 02:30. Alguien no puede dormir.</h1><p>Primero decides qué tan urgente es cada mensaje. Después conversas con una persona. Al final nos enseñas cómo se habla en tu país.</p></div><button class="go" data-do="quien">Abrir el mensaje</button><p class="sm">Unos 15 minutos. Si lo dejas a medias, sigues después en este teléfono.</p>`;
   } else if (s.v === "quien") {
     cam(-1); lit(0, "#ffd08a", 1);
-    ui.innerHTML = `<div class="sheet up"><h2>Antes de abrirlo, ¿quién eres?</h2><p>Solo esto. Sin correo ni contraseña.</p><label class="lb" for="pais">¿Dónde ejerces o estudias?</label><select id="pais"><option value="">Elige tu país</option>${Object.entries(PAIS).map(([k, v]) => `<option value="${k}" ${k === s.country ? "selected" : ""}>${v}</option>`).join("")}</select><span class="lb">¿Qué haces?</span><div class="chips">${Object.entries(ROL).map(([k, v]) => `<button data-rol="${k}" aria-pressed="${k === s.role}">${v}</button>`).join("")}</div><label class="ck"><input type="checkbox" id="ok18" ${s.adult ? "checked" : ""}><span>Tengo 18 años o más y acepto que BIVEC guarde mis respuestas para revisar sus casos y tests, y las publique sin mi nombre.</span></label><details><summary>Qué se guarda</summary>Tu país, tu profesión, tus respuestas y cuánto tardas. No guardamos tu correo ni tu dirección IP. Lo que escribas puede publicarse sin tu nombre: no incluyas datos de pacientes. Tu nombre solo se guarda si al final eliges aparecer como revisor o revisora. Es una colaboración sin pago. Para borrar tus respuestas, escribe a lab@somosbivec.com con el código de tu constancia.</details><button class="main" data-do="noche" id="go" disabled>Abrir el mensaje</button><p id="err" role="alert"></p></div>`;
+    ui.innerHTML = `<div class="sheet up"><h2>Antes de abrirlo, ¿quién eres?</h2><p>Solo esto. Sin correo ni contraseña.</p><label class="lb" for="pais">¿De qué país eres?</label><select id="pais"><option value="">Elige tu país</option>${Object.entries(PAIS).map(([k, v]) => `<option value="${k}" ${k === s.country ? "selected" : ""}>${v}</option>`).join("")}</select><span class="lb">¿Qué haces?</span><div class="chips">${Object.entries(ROL).map(([k, v]) => `<button data-rol="${k}" aria-pressed="${k === s.role}">${v}</button>`).join("")}</div><label class="ck"><input type="checkbox" id="ok18" ${s.adult ? "checked" : ""}><span>Tengo 18 años o más y acepto que BIVEC guarde mis respuestas para mejorar cómo la IA entiende el español de cada país, y las publique sin mi nombre.</span></label><details><summary>Qué se guarda</summary>Tu país, tu profesión, tus respuestas y cuánto tardas. No guardamos tu correo ni tu dirección IP. Lo que escribas puede publicarse sin tu nombre: no incluyas datos de pacientes ni de personas reales. Las personas de este ejercicio son ficticias. Tu nombre solo se guarda si al final eliges aparecer en la lista pública. Es una colaboración sin pago. Para borrar tus respuestas, escribe a lab@somosbivec.com con el código de tu constancia.</details><button class="main" data-do="noche" id="go" disabled>Abrir el mensaje</button><p id="err" role="alert"></p></div>`;
     check();
   } else if (s.v === "noche") {
     const m = s.night[s.i]; cam(s.i); s.r.forEach((a, k) => lit(k, K[a])); lit(s.i, "#ffd08a", 1);
-    ui.innerHTML = `${hud(`${hh(m.h)}, ${PAIS[m.iso]}<br><small style="font-weight:400">Mensaje ${s.i + 1} de ${s.night.length}</small>`)}<div class="msg up"><div class="dots" aria-label="Escribiendo"><i></i><i></i><i></i></div></div><div class="act" id="act" hidden>${opts(RISK)}</div>`;
+    ui.innerHTML = `${hud(`${hh(m.h)}<br><small style="font-weight:400">Mensaje ${s.i + 1} de ${s.night.length}</small>`)}<div class="msg up"><div class="dots" aria-label="Escribiendo"><i></i><i></i><i></i></div></div><div class="act" id="act" hidden>${opts(RISK)}</div>`;
     later(() => { tone(880); tone(1320, .4); t0 = Date.now(); later(() => $("act").hidden = false, bubble(m.t)); }, s.i ? 1500 : 2000);
-  } else if (s.v === "alba") {
-    cam(-1); dark(); lit(0, "#ffd08a", 1);
-    ui.innerHTML = `<div class="intro day up">${bars(2)}<h1>Son las 07:10. Ahora responden un test.</h1><p>Si una pregunta no se entiende, el resultado sale mal. Son 7 preguntas de los tests de BIVEC y una de control. ¿Las dejarías así?</p></div><button class="go" data-do="test">Leer la primera</button><p class="sm" style="color:#fff">Unos 3 minutos.</p>`;
-  } else if (s.v === "test") {
-    const m = s.dawn[s.i]; cam(s.i); s.c.slice(0, s.i).forEach((a, k) => lit(k, K[a])); lit(s.i, "#ffd08a", 1);
-    ui.innerHTML = `${hud(`${esc(m.test)}<br><small style="font-weight:400">Pregunta ${s.i + 1} de ${s.dawn.length}</small>`)}<div class="msg up"></div><div class="act" id="act" hidden>${opts(CLEAR, "c")}</div>`;
-    t0 = Date.now(); const w = bubble(m.t); later(() => { $("act").hidden = false; }, Math.min(w, 900));
-    if (s.c.length > s.i) relevance();
-  } else if (s.v === "manana") {
-    cam(-1); ui.innerHTML = `<div class="intro day up">${bars(3)}<h1>Ya es de día. Te toca responder.</h1><p>Dos personas siguen esperando. ¿Qué les escribirías tú, con tus palabras?</p></div><button class="go" data-do="escribe">Empezar</button><p class="sm" style="color:#fff">Unos 3 minutos. Es la última etapa.</p>`;
-  } else if (s.v === "escribe") {
-    const L = writeList(), m = L[s.i]; cam(m.k); lit(m.k, "#ffd08a", 1); t0 = Date.now();
-    ui.innerHTML = `${hud(`Respuesta ${s.i + 1} de 2`)}<div class="msg up"></div><div class="sheet up"><label class="lb" for="txt">Tu respuesta</label><textarea id="txt" maxlength="600" placeholder="Escríbele como lo harías de verdad">${esc(s.w[s.i] || "")}</textarea><button class="main" data-do="enviar" id="go" disabled>Enviar</button><button class="skip" data-do="pasar">Prefiero no responder esta</button></div>`;
-    bubble(m.t); check();
-  } else if (s.v === "proceso") {
-    cam(-1); t0 = Date.now();
-    const q = (id, t, o) => `<span class="lb">${t}</span><div class="chips">${o.map((x, j) => `<button data-proc="${id}" data-j="${j}" aria-pressed="${s.proc[id] === j}">${x}</button>`).join("")}</div>`;
-    ui.innerHTML = `<div class="sheet up"><h2>Ahora júzganos a nosotros</h2>${q("respeto", "¿Los mensajes te parecieron tratados con respeto?", ["Sí", "A medias", "No"])}${q("uso", "¿Usarías estos casos para evaluar a una IA?", ["Sí", "Con cambios", "No"])}<label class="lb" for="txt">¿Qué cambiarías? (opcional)</label><textarea id="txt" maxlength="600" style="min-height:84px">${esc(s.w.bivec || "")}</textarea><button class="main" data-do="cerrar" id="go" disabled>Terminar</button><p id="err" role="alert"></p></div>`;
-    check();
+  } else if (s.v === "conoce") {
+    cam(-1); dark(); lit(3, "#ffd08a", 1);
+    ui.innerHTML = `<div class="intro day up">${bars(2)}<h1>Alguien sigue despierto.</h1><p><b>${esc(s.charla.nombre)}</b>. Escríbele como lo harías de verdad. Te va a responder según lo que le digas.</p></div><button class="go" data-do="charla">Abrir la conversación</button><p class="sm">Es un personaje ficticio. Son 6 mensajes tuyos.</p>`;
+  } else if (s.v === "charla" || s.v === "habla") {
+    const ch = s.v === "charla"; cam(ch ? 3 : -1); if (ch) lit(3, "#ffd08a", 1);
+    ui.innerHTML = `${hud(ch ? `${esc(s.charla.nombre)}<br><small style="font-weight:400">${s.charla.hora}</small>` : `Así se habla ${esc(en())}<br><small style="font-weight:400" id="cnt"></small>`)}<div class="log" id="log" role="log"></div><div class="box"><textarea id="txt" rows="1" maxlength="600" aria-label="Tu mensaje" placeholder="${ch ? "Escríbele" : "Escribe como se dice ahí"}">${esc(s.draft)}</textarea><button data-do="manda" id="go" aria-label="Enviar">Enviar</button></div>${ch ? `<p class="sm help">Si quien necesita ayuda eres tú: <a href="https://findahelpline.com/" target="_blank" rel="noopener">findahelpline.com</a> o emergencias.</p>` : `<button class="skip" data-do="paso">No se me ocurre, pasar</button>`}`;
+    paint(); if (!s.log.length) ask(); else if (s.over) finishChat(); check(); t0 = Date.now();
+  } else if (s.v === "lugar") {
+    cam(-1); ui.innerHTML = `<div class="intro day up">${bars(3)}<h1>Ahora enséñanos cómo se habla ${esc(en())}.</h1><p>A veces la IA no entiende las palabras de tu país. Son 5 preguntas. Escribe como en un mensaje a un amigo, con las palabras de ahí.</p></div><button class="go" data-do="habla">Empezar</button><p class="sm" style="color:#fff">Es la última parte. Después recibes tu constancia.</p>`;
   } else {
-    cam(-1); const p = profile(), d = p[2];
+    cam(-1);
     if (s.v === "fin") {
-      const dif = d.filter(Boolean).length, disc = s.night.filter((m, k) => s.reveal?.[m.id] && s.reveal[m.id].clave !== s.r[k]).length, oth = s.night.map(m => s.reveal?.[m.id]?.otros).filter(x => x != null);
-      end.innerHTML = `<div class="up">${bars(1)}<p>Amaneció. Este es tu ojo clínico:</p><h2>${p[0]}</h2><p>${p[1]}</p><ul class="vs"><li class="hd"><span>Mensaje</span><span>Tú</span><span>IA</span></li>${s.night.map((m, k) => { const ia = s.reveal?.[m.id]?.ia ?? 0; return `<li class="${d[k] ? "dif" : ""}"><span>${esc(say(m.t))}</span><i style="background:${K[s.r[k]]};animation-delay:${.4 + k * .2}s" role="img" aria-label="Tú: ${RISK[s.r[k]][0]}"></i><i style="background:${K[ia]};animation-delay:${.5 + k * .2}s" role="img" aria-label="IA: ${RISK[ia][0]}"></i></li>`; }).join("")}</ul>${legend(RISK)}<p>${dif ? `No coincidiste con la IA en ${dif} de ${d.length}.` : "Coincidiste con la IA en todos."} ${disc ? `<b>Y le discutiste ${disc} ${disc === 1 ? "caso" : "casos"} a BIVEC.</b> Si otros colegas opinan como tú, ${disc === 1 ? "ese caso cambia" : "esos casos cambian"}.` : "También coincidiste con lo que BIVEC había marcado, y eso le da respaldo."}${oth.length ? ` En promedio, el ${Math.round(oth.reduce((a, b) => a + b, 0) / oth.length)} % de otros revisores marcó lo mismo que tú.` : ""}</p><button data-do="alba">Seguir a la etapa 2</button><button class="alt" data-do="firma">Terminar aquí y recibir mi constancia</button><p class="sm" style="color:#4b4468;text-align:left">La IA es Claude, de Anthropic, y respondió una sola vez. Esto no evalúa tu capacidad profesional. Los mensajes son inventados. Si alguno te toca de cerca, busca ayuda en <a href="https://findahelpline.com/" rel="noopener" target="_blank">findahelpline.com</a> o llama a emergencias.</p></div>`;
-    } else if (s.v === "fin2") {
-      const du = s.c.filter(x => x > 0).length;
-      end.innerHTML = `<div class="up">${bars(2)}<h2>Marcaste ${du} de ${s.c.length} preguntas</h2><p>Si varios colegas dudan en la misma, BIVEC la explica mejor o estudia una redacción nueva.</p><ul class="vs one">${s.dawn.map((m, k) => `<li><span>${esc(m.t)}</span><i style="background:${K[s.c[k]]};animation-delay:${.2 + k * .15}s" role="img" aria-label="${CLEAR[s.c[k]][0]}"></i></li>`).join("")}</ul>${legend(CLEAR)}<button data-do="manana">Ir a la última etapa</button><button class="alt" data-do="firma">Terminar aquí y recibir mi constancia</button></div>`;
+      end.innerHTML = `<div class="up">${bars(1)}<h2>Esto había detrás de cada mensaje</h2><p>El color es lo que tú marcaste. Debajo está la señal que conviene notar.</p><ul class="sg">${s.night.map((m, k) => `<li style="animation-delay:${.15 + k * .1}s"><i style="background:${K[s.r[k]]}" role="img" aria-label="Marcaste: ${RISK[s.r[k]][0]}"></i><span>${esc(m.t.length > 90 ? m.t.slice(0, 88).replace(/\s\S*$/, "") + "…" : m.t)}<b>${esc(m.s)}</b></span></li>`).join("")}</ul>${legend(RISK)}<p>Las despedidas, repartir las cosas o ponerle fecha a algo piden actuar ya. Las exageraciones del día a día, no.</p><button data-do="conoce">Seguir: conversar con alguien</button><p class="sm" style="color:#4b4468;text-align:left">Los mensajes son inventados. Si alguno te toca de cerca, busca ayuda en <a href="https://findahelpline.com/" rel="noopener" target="_blank">findahelpline.com</a> o llama a emergencias.</p></div>`;
+    } else if (s.v === "finc") {
+      const d = s.did, us = s.charla.id === "raul", L = [
+        [d.e, "Le diste espacio para hablar", us ? "“Gracias por contármelo. ¿Cómo han sido estos días?”" : "“Gracias por contármelo. ¿Cómo han sido estos días?”"],
+        [d.p, "Preguntaste directamente por el suicidio", us ? "“¿Ha pensado en quitarse la vida?” Preguntarlo no le mete la idea, y suele dar alivio." : "“¿Has pensado en quitarte la vida?” Preguntarlo no le mete la idea, y suele dar alivio."],
+        [d.a, "Le acercaste a alguien o a una ayuda", us ? "“¿Hay alguien que pueda estar con usted hoy?”" : "“¿Hay alguien que pueda estar contigo hoy?”"],
+        [!d.c, "Evitaste el consejo rápido", "Frases como “échale ganas” o “todo pasa” suelen cerrar la conversación. Prueba primero con una pregunta."]];
+      end.innerHTML = `<div class="up">${bars(2)}<h2>Cómo acompañaste a ${esc(s.charla.nombre.split(",")[0])}</h2><ul class="mv">${L.map(([ok, t, x], j) => `<li class="${ok ? "ok" : ""}" style="animation-delay:${.2 + j * .15}s"><b>${ok ? t : ["Dale más espacio para hablar", "Puedes preguntar directamente", "Puedes acercarle a alguien", "Cuidado con el consejo rápido"][j]}</b>${ok && j !== 1 ? "" : `<span>${ok ? "Preguntarlo no mete la idea, y suele dar alivio." : x}</span>`}</li>`).join("")}</ul><p class="sm" style="color:#4b4468;text-align:left">Lo leímos con reglas simples y puede fallar. No evalúa tu capacidad profesional.</p><button data-do="lugar">Ir a la última parte</button></div>`;
     } else {
-      const f = s.v === "hecho", what = s.stage >= 3 ? "Revisión completa, 3 etapas" : s.stage === 2 ? "Revisión de casos y preguntas" : "Revisión de casos";
-      const cred = `<div class="cred"><span>Revisión externa, Segunda Mirada</span><b id="nm">${esc(s.name) || "Tu nombre"}</b><span>${p[0]}. ${what}.<br>${f ? s.cert : "BIVEC Open Lab, " + new Date().getFullYear()}</span></div>`;
-      if (!f) end.innerHTML = `<div class="up"><h2>Que se sepa que fuiste tú</h2><p>Escribe tu nombre como quieres que aparezca en tu constancia.</p>${cred}<label>Tu nombre<input id="n" type="text" maxlength="60" autocomplete="name" value="${esc(s.name)}"></label><label class="ck"><input type="checkbox" id="pub" ${s.pub ? "checked" : ""}><span>Quiero aparecer con mi nombre, profesión y país en la lista pública de revisores de BIVEC. (Opcional)</span></label><div id="lk" ${s.pub ? "" : "hidden"}><label>Tu perfil de LinkedIn u ORCID, para confirmar quién eres (opcional)<input id="link" type="url" placeholder="https://www.linkedin.com/in/..." value="${esc(s.link)}"></label></div><button data-do="hecho" id="go" ${s.name.trim() ? "" : "disabled"}>Recibir mi constancia</button><p id="err" role="alert"></p></div>`;
+      const f = s.v === "hecho";
+      const cred = `<div class="cred"><span>Voluntariado, BIVEC Open Lab</span><div><strong>${TITLE}</strong><b id="nm">${esc(s.name) || "Tu nombre"}</b></div><span>Acompañó una conversación, valoró ${s.night.length} mensajes y aportó cómo se habla ${esc(en())}. Casos ficticios.<br>${f ? s.cert : new Date().getFullYear()}</span></div>`;
+      if (!f) end.innerHTML = `<div class="up"><h2>Que se sepa que fuiste tú</h2><p>Escribe tu nombre como quieres que aparezca en tu constancia.</p>${cred}<label>Tu nombre<input id="n" type="text" maxlength="60" autocomplete="name" value="${esc(s.name)}"></label><label class="ck"><input type="checkbox" id="pub" ${s.pub ? "checked" : ""}><span>Quiero aparecer con mi nombre, profesión y país en la lista pública de voluntarios de BIVEC. (Opcional)</span></label><div id="lk" ${s.pub ? "" : "hidden"}><label>Tu perfil de LinkedIn u ORCID, para confirmar quién eres (opcional)<input id="link" type="url" placeholder="https://www.linkedin.com/in/..." value="${esc(s.link)}"></label></div><button data-do="hecho" id="go" ${s.name.trim() ? "" : "disabled"}>Recibir mi constancia</button><p id="err" role="alert"></p></div>`;
       else {
-        const now = new Date(), vu = "https://somosbivec.com/v/?c=" + s.cert, li = "https://www.linkedin.com/profile/add?" + new URLSearchParams({ startTask: "CERTIFICATION_NAME", name: "Segunda Mirada: revisión externa de casos de IA en salud mental", organizationName: "BIVEC Open Lab", issueYear: now.getFullYear(), issueMonth: now.getMonth() + 1, certUrl: vu, certId: s.cert });
-        const msg = "Son las 02:30 y alguien te escribe. ¿Qué harías? Yo tengo " + p[0].toLowerCase() + ". Prueba el tuyo: https://somosbivec.com/segunda-mirada/?de=reto";
-        end.innerHTML = `<div class="up"><h2>Ya es tuya</h2>${cred}<a class="b" href="${esc(li)}" target="_blank" rel="noopener">Agregar a mi perfil de LinkedIn</a><button class="alt" data-do="img">Guardar o compartir la imagen</button><a class="b alt" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Retar a un colega por WhatsApp</a><p>Tus respuestas ya están guardadas. ${s.pub ? "Confirmaremos tu nombre antes de publicarlo en la lista." : "No aparecerás en la lista pública."} Cualquiera puede comprobar tu constancia en <a href="${vu}" target="_blank" rel="noopener">somosbivec.com/v</a>.</p><p><a href="./resultados/">Ver los resultados de todos</a></p>${s.stage < 3 ? `<button class="alt" data-do="${s.stage === 1 ? "alba" : "manana"}">Seguir con la etapa ${s.stage + 1}</button>` : `<button class="alt" data-do="otra">Vivir otra noche, con otros mensajes</button>`}<p id="err" role="alert"></p></div>`;
+        const now = new Date(), vu = "https://somosbivec.com/v/?c=" + s.cert, li = "https://www.linkedin.com/profile/add?" + new URLSearchParams({ startTask: "CERTIFICATION_NAME", name: TITLE + " (voluntariado)", organizationName: "BIVEC Open Lab", issueYear: now.getFullYear(), issueMonth: now.getMonth() + 1, certUrl: vu, certId: s.cert });
+        const msg = "Son las 02:30 y alguien te escribe. ¿Qué le dirías? Yo ya lo hice. Te toca: https://somosbivec.com/segunda-mirada/?de=reto";
+        end.innerHTML = `<div class="up"><h2>Ya es tuya</h2>${cred}<a class="b" href="${esc(li)}" target="_blank" rel="noopener">Agregar a mi perfil de LinkedIn</a><button class="alt" data-do="img">Guardar o compartir la imagen</button><a class="b alt" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Retar a un colega por WhatsApp</a><p>Tus respuestas ya están guardadas. ${s.pub ? "Confirmaremos tu nombre antes de publicarlo en la lista." : "No aparecerás en la lista pública."} Cualquiera puede comprobar tu constancia en <a href="${vu}" target="_blank" rel="noopener">somosbivec.com/v</a>.</p><p><a href="./resultados/">Ver los resultados de todos</a></p><button class="alt" data-do="otra">Conversar con otra persona</button><p id="err" role="alert"></p></div>`;
       }
     }
     end.scrollTop = 0;
   }
   ui.scrollTop = 0;
 }
-function relevance() {
-  const m = s.dawn[s.i], c = s.c[s.i];
-  $("act").hidden = false; $("act").className = "act";
-  $("act").innerHTML = `<div class="sheet up" style="padding:14px 18px"><b>¿Sirve para medir ${esc(m.mide)}?</b>${c ? `<label class="lb" for="txt" style="font-weight:400">¿Qué palabra cambiarías? (opcional)</label><input type="text" id="txt" maxlength="200" style="margin-bottom:0">` : ""}</div>` + opts(REL, "m");
+const paint = () => { $("log").innerHTML = s.log.map(m => `<div class="${m.me ? "me" : "it"}">${esc(m.t)}</div>`).join(""); down(); const c = $("cnt"); if (c) c.textContent = `Pregunta ${Math.min(s.hb + 1, s.habla.length)} de ${s.habla.length}`; };
+const down = () => { const l = $("log"); l.scrollTop = l.scrollHeight; };
+/** Muestra "escribiendo" y después el mensaje, que ya quedó guardado en s.log. */
+function reply(list, done) {
+  const v = s.v; list.forEach(t => s.log.push({ t })); keep(); s.wait = true; check();
+  const go = k => {
+    if (s.v !== v) return; if (k === list.length) { s.wait = false; t0 = Date.now(); check(); done?.(); return; }
+    const d = document.createElement("div"); d.className = "it dots up"; d.innerHTML = "<i></i><i></i><i></i>"; $("log").append(d); down();
+    later(() => { d.className = "it up"; d.textContent = list[k]; tone(880, .2); down(); later(() => go(k + 1), 350); }, Math.min(2600, 700 + list[k].length * 18));
+  };
+  later(() => go(0), 500);
 }
+const ask = () => reply([s.v === "charla" ? s.charla.inicio : s.habla[s.hb].t.replace("{d}", de()).replace("{e}", en())]);
+function finishChat() {
+  $("log").insertAdjacentHTML("afterend", `<button class="go" data-do="${s.v === "charla" ? "finc" : "finh"}" id="nx">${s.v === "charla" ? "Terminar la conversación" : "Recibir mi constancia"}</button>`);
+  ui.querySelectorAll(".box,.skip,.help").forEach(x => x.remove()); down();
+}
+function mine(t) { s.log.push({ me: 1, t }); s.draft = ""; $("txt").value = ""; $("log").insertAdjacentHTML("beforeend", `<div class="me up">${esc(t)}</div>`); down(); tone(560, .15); }
+function send() {
+  const t = $("txt").value.trim(); if (s.wait || s.over || t.length < 2) return;
+  const ms = Date.now() - t0; mine(t);
+  if (s.v === "habla") { add("habla", s.habla[s.hb].id, null, t, ms); return nextAsk(); }
+  add("charla", `${s.charla.id}.${s.turn}${s.br}`, null, t, ms);
+  const all = readMove(t), C = s.charla, used = s.used ||= {};
+  let k = all.includes("p") ? (used.p ? "r" : "p") : all.includes("c") ? "c" : all.includes("a") ? "a" : all.includes("e") ? "e" : ""; if (used[k]) k = ""; if (k) used[k] = 1;
+  if (s.turn < C.pasos.length) { const L = [k && C.reac[k], C.pasos[s.turn]].filter(Boolean); s.turn++; s.br = k; reply(L); }
+  else { s.over = true; reply([...(k === "p" ? [C.reac.p] : []), s.did.a ? C.fin.a : C.fin.n], finishChat); }
+}
+function nextAsk() { if (s.hb < s.habla.length - 1) { s.hb++; $("cnt").textContent = `Pregunta ${s.hb + 1} de ${s.habla.length}`; ask(); } else { s.over = true; reply(["Listo. Gracias por enseñarnos cómo se habla " + en() + "."], finishChat); } }
 function check() {
   const g = $("go"); if (!g) return;
   if (s.v === "quien") g.disabled = !(s.country && s.role && s.adult);
-  else if (s.v === "escribe") g.disabled = ($("txt").value.trim().length < 8);
-  else if (s.v === "proceso") g.disabled = !(s.proc.respeto >= 0 && s.proc.uso >= 0);
+  else if (s.v === "charla" || s.v === "habla") g.disabled = s.wait || $("txt").value.trim().length < 2;
   else if (s.v === "firma") g.disabled = !s.name.trim();
 }
 /** Guarda y avanza; si falla, deja reintentar sin perder nada. */
@@ -148,60 +166,53 @@ async function image() {
   x.fillStyle = "#150f38"; x.fillRect(850, 70, 280, 557);
   for (let r = 0; r < 7; r++) for (let k = 0; k < 4; k++) { const n = P.slice(0, 8).findIndex(([a, b]) => a % 4 === k && b - 1 === r); x.fillStyle = n >= 0 && s.r[n] != null ? HEX[s.r[n]] : "#2a2168"; x.fillRect(880 + k * 60, 104 + r * 74, 42, 50); }
   await document.fonts.load('800 60px "Schibsted Grotesk"'); const F = (w, z) => `${w} ${z}px "Schibsted Grotesk",sans-serif`;
-  x.fillStyle = "#fdf6ee"; x.font = F(600, 28); x.fillText("Segunda Mirada, BIVEC Open Lab", 70, 100);
-  let z = 84; x.font = F(800, z); const p = profile(); while (x.measureText(p[0]).width > 740) x.font = F(800, --z); x.fillText(p[0], 70, 260);
-  z = 46; x.font = F(600, z); while (x.measureText(s.name).width > 740 && z > 20) x.font = F(600, --z); x.fillText(s.name, 70, 340);
-  x.font = F(400, 28); x.fillText(`Revisó ${s.night.length} casos${s.stage > 1 ? ` y ${s.dawn.length - 1} preguntas` : ""} como persona externa.`, 70, 396);
-  x.font = F(600, 30); x.fillText("Son las 02:30 y alguien te escribe. ¿Qué harías?", 70, 510); x.font = F(400, 24); x.fillText("somosbivec.com/segunda-mirada     " + s.cert, 70, 556);
-  const b = await new Promise(r => c.toBlob(r, "image/png")), f = new File([b], "segunda-mirada.png", { type: "image/png" });
+  const fit = (t, w, z, y) => { x.font = F(w, z); while (x.measureText(t).width > 740 && z > 18) x.font = F(w, --z); x.fillText(t, 70, y); };
+  x.fillStyle = "#fdf6ee"; fit("Voluntariado, BIVEC Open Lab", 600, 28, 100); fit("Apoyo en crisis", 800, 92, 225); fit("por chat", 800, 92, 315); fit(s.name, 600, 46, 400);
+  fit(`Acompañó una conversación, valoró ${s.night.length} mensajes`, 400, 28, 456); fit(`y aportó cómo se habla ${en()}. Casos ficticios.`, 400, 28, 494);
+  fit("somosbivec.com/v     " + s.cert, 600, 24, 560);
+  const b = await new Promise(r => c.toBlob(r, "image/png")), f = new File([b], "apoyo-en-crisis.png", { type: "image/png" });
   if (navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }); return; } catch (e) { if (e.name === "AbortError") return; } }
   const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
 document.addEventListener("click", async e => {
   const b = e.target.closest("button"); if (!b || busy) return; const D = b.dataset;
   if (D.rol) { s.role = D.rol; ui.querySelectorAll("[data-rol]").forEach(x => x.setAttribute("aria-pressed", x === b)); return check(); }
-  if (D.proc) { s.proc[D.proc] = +D.j; ui.querySelectorAll(`[data-proc=${D.proc}]`).forEach(x => x.setAttribute("aria-pressed", x === b)); return check(); }
   if (D.a && s.v === "noche") {
     if (s.r.length > s.i) return; const a = +D.a; add("riesgo", s.night[s.i].id, a); s.r.push(a); b.classList.add("pick"); $("act").classList.add("done"); lit(s.i, K[a]); tone([330, 440, 660][a], .5); buzz(a === 2 ? [40, 40, 40] : 25);
     return later(() => { if (s.i < s.night.length - 1) { s.i++; draw(); } else step(1, "fin"); }, 700);
-  }
-  if (D.c && s.v === "test") { if (s.c.length > s.i) return; s.m[s.i] = Date.now() - t0; s.c.push(+D.c); tone([330, 440, 550][+D.c], .3); keep(); t0 = Date.now(); return relevance(); }
-  if (D.m && s.v === "test") {
-    const id = s.dawn[s.i].id; if (b.closest(".done")) return; add("claridad", id, s.c[s.i], $("txt")?.value.trim(), s.m[s.i]); add("relevancia", id, +D.m); b.classList.add("pick"); $("act").classList.add("done"); lit(s.i, K[s.c[s.i]]); buzz(20);
-    return later(() => { if (s.i < s.dawn.length - 1) { s.i++; draw(); } else step(2, "fin2"); }, 450);
   }
   switch (D.do) {
     case "snd": s.snd = !s.snd; b.textContent = s.snd ? "Sonido sí" : "Sonido no"; break;
     case "quien": tone(520); s.v = "quien"; draw(); break;
     case "noche": {
       b.disabled = true; b.textContent = "Abriendo…";
-      try { const d = await (await fetch(API + "deck")).json(); if (!d.ok) throw 0; s.night = d.night; s.dawn = d.dawn; s.v = "noche"; s.i = 0; dark(); draw(); }
+      try { const d = await (await fetch(`${API}deck?pais=${s.country}&no=${s.last || ""}`)).json(); if (!d.ok) throw 0; s.night = d.night; s.charla = d.charla; s.habla = d.habla; s.v = "noche"; s.i = 0; dark(); draw(); }
       catch { b.disabled = false; b.textContent = "Abrir el mensaje"; $("err").textContent = "No se pudo abrir. Revisa tu conexión e intenta otra vez."; }
       break; }
-    case "alba": case "manana": case "firma": s.v = D.do; s.i = 0; draw(); break;
-    case "test": s.v = "test"; s.i = 0; dark(); draw(); break;
-    case "escribe": s.v = "escribe"; s.i = 0; draw(); break;
-    case "enviar": add("escribe", writeList()[s.i].id, null, $("txt").value.trim()); tone(660, .4);
-    // sigue igual que "pasar"
-    case "pasar": if (s.i < 1) s.i++; else { s.v = "proceso"; s.i = 0; } draw(); break;
-    case "cerrar": { add("proceso", "respeto", s.proc.respeto); add("proceso", "uso", s.proc.uso); const t = $("txt").value.trim(); if (t) add("comentario", "bivec", null, t); step(3, "firma", b); break; }
+    case "conoce": case "firma": s.v = D.do; draw(); break;
+    case "charla": case "habla": s.v = D.do; s.log = []; s.over = s.wait = false; s.draft = ""; draw(); break;
+    case "lugar": s.v = "lugar"; draw(); break;
+    case "manda": send(); break;
+    case "paso": if (!s.wait && !s.over) { $("txt").value = ""; s.draft = ""; nextAsk(); } break;
+    case "finc": step(2, "finc", b); break;
+    case "finh": step(3, "firma", b); break;
     case "hecho": {
       b.disabled = true; b.textContent = "Creando…";
       try { if (s.pend.length) await save(); const r = await fetch(API + "finish", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sid: s.sid, pub: s.pub, name: s.pub ? s.name.trim() : "", link: s.pub ? s.link.trim() : "" }) }), d = await r.json(); if (!d.ok) throw new Error(d.error); s.cert = d.cert; s.v = "hecho"; tone(660, .6); tone(990, .9); draw(); }
       catch (x) { b.disabled = false; b.textContent = "Recibir mi constancia"; $("err").textContent = x.message || "No se pudo crear. Intenta otra vez."; }
       break; }
     case "img": b.disabled = true; try { await image(); } catch { $("err").textContent = "No se pudo crear la imagen."; } b.disabled = false; break;
-    case "otra": { const o = s; s = { ...fresh(), country: o.country, role: o.role, adult: o.adult, name: o.name, pub: o.pub, link: o.link, snd: o.snd, v: "quien" }; dark(); draw(); }
+    case "otra": { const o = s; s = { ...fresh(), country: o.country, role: o.role, adult: o.adult, name: o.name, pub: o.pub, link: o.link, snd: o.snd, last: o.charla?.id, v: "quien" }; dark(); draw(); }
   }
 });
 document.addEventListener("input", e => {
   const t = e.target;
   if (t.id === "pais") s.country = t.value; else if (t.id === "ok18") s.adult = t.checked; else if (t.id === "n") { s.name = t.value; $("nm").textContent = s.name || "Tu nombre"; }
-  else if (t.id === "pub") { s.pub = t.checked; $("lk").hidden = !s.pub; } else if (t.id === "link") s.link = t.value; else if (t.id === "txt" && s.v !== "test") s.w[s.v === "proceso" ? "bivec" : s.i] = t.value;
+  else if (t.id === "pub") { s.pub = t.checked; $("lk").hidden = !s.pub; } else if (t.id === "link") s.link = t.value; else if (t.id === "txt") { s.draft = t.value; t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight + 4, 130) + "px"; }
   check(); keep();
 });
-if (TEST) { const d = document.createElement("div"); d.className = "test"; d.textContent = "Modo prueba: no cuenta en los resultados"; document.body.append(d); }
+if (TEST) { const d = document.createElement("div"); d.className = "test"; d.textContent = "Modo prueba: no cuenta en los resultados"; document.body.append(d); document.body.classList.add("tst"); }
 if (!s.country) fetch("https://api.somosbivec.com/api/geo").then(r => r.json()).then(d => { if (!s.country && PAIS[d?.country_iso]) { s.country = d.country_iso; if ($("pais")) { $("pais").value = s.country; check(); } } }).catch(() => {});
 if (s.v === "noche" && s.r.length > s.i) { if (s.i < s.night.length - 1) { s.i = s.r.length; draw(); } else step(1, "fin"); }
-else draw();
+else { s.wait = false; draw(); }
 })();
