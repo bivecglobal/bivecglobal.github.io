@@ -212,17 +212,19 @@ export async function onRequest({ request, env, params }) {
       if (!(await admin(request))) return json({ ok: false, error: "Inicia sesión con tu cuenta de administrador." }, 401);
       if (m === "GET" && route === "panel") {
         const s = await summary(db), q = async t => (await db.prepare(t).all()).results || [];
-        const [fun, people, texts, proc, tests, src] = await Promise.all([
+        const [fun, people, texts, proc, tests, src, buzon, toques] = await Promise.all([
           q(`SELECT stage, COUNT(*) AS n, SUM(CASE WHEN quality = 0 THEN 1 ELSE 0 END) AS malas FROM mirada_sessions WHERE is_test = 0 GROUP BY stage`),
           q(`SELECT cert, name, role, country, link, stage, quality, approved, is_test, created_at FROM mirada_sessions WHERE pub = 1 ORDER BY approved, created_at DESC LIMIT 300`),
           q(`SELECT a.q, a.item_id, a.note, s.country, s.role, s.is_test, a.created_at FROM mirada_answers a JOIN mirada_sessions s ON s.sid = a.sid WHERE a.note IS NOT NULL ORDER BY a.id DESC LIMIT 300`),
           q(`SELECT a.item_id AS i, a.value AS v, COUNT(*) AS n FROM mirada_answers a JOIN mirada_sessions s ON s.sid = a.sid WHERE a.q = 'proceso' AND s.is_test = 0 GROUP BY a.item_id, a.value`),
           q(`SELECT COUNT(*) AS n FROM mirada_sessions WHERE is_test = 1`),
           q(`SELECT COALESCE(src, 'directo') AS src, COUNT(*) AS n FROM mirada_sessions WHERE is_test = 0 GROUP BY src ORDER BY n DESC LIMIT 20`),
+          q(`SELECT id, kind, page_path, message, contact_email, created_at FROM user_feedback WHERE status = 'open' ORDER BY id DESC LIMIT 100`),
+          q(`SELECT event_name AS e, tool_slug AS p, SUM(hits) AS n FROM funnel_telemetry WHERE event_name LIKE 'feedback_%' GROUP BY e, p ORDER BY n DESC LIMIT 200`),
         ]);
         const name = id => caseById.get(id)?.[3] || lineaCharla(id) || hablaById.get(id)?.replaceAll("{d}", "de su país").replaceAll("{e}", "en su país") || itemById.get(id)?.[1] || "";
         return json({
-          ok: true, resumen: s.pub, etapas: fun, paises: s.byC, origen: src, proceso: proc, pruebas: tests[0]?.n || 0, personas: people,
+          ok: true, buzon, toques, resumen: s.pub, etapas: fun, paises: s.byC, origen: src, proceso: proc, pruebas: tests[0]?.n || 0, personas: people,
           frases: (await phrases(db)).filter(x => !x.is_test && x.quality !== 0).map(x => ({ id: x.id, t: x.note, sobre: name(x.item_id), pais: x.country, autor: x.autor, votos: x.votos, ok: x.ok })),
           textos: texts.map(t => ({ ...t, sobre: name(t.item_id) })),
           casos: CASES.filter(c => s.risk[c[0]]).map(c => ({ t: c[3], clave: c[4], n: s.risk[c[0]].n, v: s.risk[c[0]].v })),

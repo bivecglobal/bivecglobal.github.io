@@ -25,9 +25,6 @@
 
   const OPS_SVG = {
     chat: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.5 7.5L4 21l1.5-4.5A8.5 8.5 0 1 1 21 12z"/></svg>',
-    bug: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="6" width="8" height="12" rx="4"/><path d="M12 6V3M5 10h3M16 10h3M5 14h3M16 14h3M6 18l2-2M18 18l-2-2"/></svg>',
-    idea: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.7.6 1 1.3 1 2.1h5c0-.8.3-1.5 1-2.1A6 6 0 0 0 12 3z"/></svg>',
-    help: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .8c0 1.7-2.5 2.1-2.5 3.6"/><circle cx="12" cy="16.8" r="0.8" fill="currentColor" stroke="none"/></svg>',
     ok: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.16em;margin-right:5px;"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8"/></svg>',
     err: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-0.16em;margin-right:5px;"><polygon points="7.9 2 16.1 2 22 7.9 22 16.1 16.1 22 7.9 22 2 16.1 2 7.9 7.9 2"/><path d="M12 8v5"/><circle cx="12" cy="16.5" r="0.85" fill="currentColor" stroke="none"/></svg>',
     close: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>'
@@ -37,82 +34,87 @@
     es: {
       fab: "Sugerencias",
       fabAria: "Sugerencias: reportar un fallo, duda o mejora",
-      title: "¿Algo falló o tienes una sugerencia?",
-      sub: "Tu mensaje llega directo al equipo fundador de BIVEC (sin subir archivos ni datos privados).",
-      bug: "Fallo / Error",
-      idea: "Mejora / Nuevo test",
-      question: "Duda",
-      ph: "Cuéntanos qué pasó o qué herramienta te gustaría mejorar...",
-      emailPh: "Tu correo (opcional, solo si quieres respuesta)",
       send: "Enviar mensaje",
       sending: "Enviando...",
-      ok: "Gracias. Recibimos tu mensaje en la base de BIVEC.",
       err: "No se pudo enviar ahora. Intenta de nuevo en unos segundos.",
-      minErr: "Escribe al menos 4 caracteres."
+      minErr: "Escribe al menos 4 caracteres.",
+      title: "¿Te sirvió esta página?",
+      sub: "Un toque basta. Le llega a BIVEC junto con la página en la que estás.",
+      opts: ["Sí, me sirvió", "Algo no funciona", "No encontré lo que buscaba", "Tengo una duda"],
+      ph: ["¿Qué intentabas hacer y qué pasó?", "¿Qué buscabas?", "Escribe tu duda"],
+      emailPh: "Tu correo, si quieres respuesta (opcional)",
+      priv: "No escribas datos personales ni de salud.",
+      ok: "Gracias, nos ayuda a mejorar.",
+      more: "Gracias. Ya quedó anotado. Si quieres, cuéntanos más:",
+      close: "Cerrar"
     },
     pt: {
       fab: "Sugestões",
       fabAria: "Sugestões: relatar erro, dúvida ou melhoria",
-      title: "Algo falhou ou tem uma sugestão?",
-      sub: "Sua mensagem vai direto para o fundador da BIVEC (sem enviar arquivos nem dados privados).",
-      bug: "Erro / Bug",
-      idea: "Melhoria / Novo teste",
-      question: "Dúvida",
-      ph: "Conte o que aconteceu ou qual ferramenta gostaria de melhorar...",
-      emailPh: "Seu e-mail (opcional, apenas se quiser resposta)",
       send: "Enviar mensagem",
       sending: "Enviando...",
-      ok: "Obrigado. Recebemos sua mensagem.",
       err: "Não foi possível enviar agora. Tente novamente.",
-      minErr: "Escreva pelo menos 4 caracteres."
+      minErr: "Escreva pelo menos 4 caracteres.",
+      title: "Esta página foi útil?",
+      sub: "Basta um toque. Chega à BIVEC com a página em que você está.",
+      opts: ["Sim, foi útil", "Algo não funciona", "Não encontrei o que buscava", "Tenho uma dúvida"],
+      ph: ["O que você tentava fazer e o que aconteceu?", "O que você buscava?", "Escreva sua dúvida"],
+      emailPh: "Seu e-mail, se quiser resposta (opcional)",
+      priv: "Não escreva dados pessoais nem de saúde.",
+      ok: "Obrigado, isso nos ajuda a melhorar.",
+      more: "Obrigado. Já ficou registrado. Se quiser, conte mais:",
+      close: "Fechar"
     },
     en: {
       fab: "Feedback",
       fabAria: "Feedback: report a bug, question, or feature request",
-      title: "Spot a bug or have a suggestion?",
-      sub: "Sent directly to the BIVEC founder inbox (zero private files or PII attached).",
-      bug: "Bug / Issue",
-      idea: "Feature / Test idea",
-      question: "Question",
-      ph: "Tell us what happened or what you'd like improved...",
-      emailPh: "Email (optional, only if you want a reply)",
       send: "Send feedback",
       sending: "Sending...",
-      ok: "Thank you. Your feedback was saved.",
       err: "Could not send right now. Please try again.",
-      minErr: "Please enter at least 4 characters."
+      minErr: "Please enter at least 4 characters.",
+      title: "Was this page useful?",
+      sub: "One tap is enough. It reaches BIVEC with the page you are on.",
+      opts: ["Yes, it was", "Something is broken", "I didn't find what I needed", "I have a question"],
+      ph: ["What were you trying to do, and what happened?", "What were you looking for?", "Write your question"],
+      emailPh: "Your email, if you want a reply (optional)",
+      priv: "Please don't include personal or health details.",
+      ok: "Thank you, this helps us improve.",
+      more: "Thank you, noted. If you like, tell us more:",
+      close: "Close"
     },
     fr: {
       fab: "Avis / Bug",
       fabAria: "Avis / Bug : signaler un problème ou suggérer une amélioration",
-      title: "Un bug ou une suggestion ?",
-      sub: "Envoyé directement au fondateur de BIVEC (aucune donnée privée transmise).",
-      bug: "Bug / Erreur",
-      idea: "Amélioration",
-      question: "Question",
-      ph: "Décrivez le problème ou l'amélioration souhaitée...",
-      emailPh: "E-mail (optionnel, pour une réponse)",
       send: "Envoyer",
       sending: "Envoi...",
-      ok: "Merci. Message enregistré.",
       err: "Envoi impossible pour le moment.",
-      minErr: "Veuillez saisir au moins 4 caractères."
+      minErr: "Veuillez saisir au moins 4 caractères.",
+      title: "Cette page vous a-t-elle été utile ?",
+      sub: "Un clic suffit. BIVEC le reçoit avec la page où vous êtes.",
+      opts: ["Oui, utile", "Quelque chose ne marche pas", "Je n'ai pas trouvé", "J'ai une question"],
+      ph: ["Que vouliez-vous faire et que s'est-il passé ?", "Que cherchiez-vous ?", "Écrivez votre question"],
+      emailPh: "Votre e-mail, pour une réponse (facultatif)",
+      priv: "N'écrivez pas de données personnelles ou de santé.",
+      ok: "Merci, cela nous aide.",
+      more: "Merci, c'est noté. Dites-nous en plus si vous voulez :",
+      close: "Fermer"
     },
     de: {
       fab: "Feedback",
       fabAria: "Feedback: Fehler melden oder Verbesserung vorschlagen",
-      title: "Fehler entdeckt oder Idee?",
-      sub: "Geht direkt an das BIVEC-Team (keine privaten Dateien oder Daten).",
-      bug: "Fehler / Bug",
-      idea: "Verbesserung",
-      question: "Frage",
-      ph: "Beschreiben Sie kurz das Problem oder Ihren Wunsch...",
-      emailPh: "E-Mail (optional, für eine Antwort)",
       send: "Absenden",
       sending: "Senden...",
-      ok: "Danke. Ihr Feedback wurde gespeichert.",
       err: "Senden derzeit nicht möglich.",
-      minErr: "Bitte mindestens 4 Zeichen eingeben."
+      minErr: "Bitte mindestens 4 Zeichen eingeben.",
+      title: "War diese Seite hilfreich?",
+      sub: "Ein Klick genügt. BIVEC erhält ihn mit der aktuellen Seite.",
+      opts: ["Ja, hilfreich", "Etwas funktioniert nicht", "Nicht gefunden, was ich suchte", "Ich habe eine Frage"],
+      ph: ["Was wollten Sie tun und was ist passiert?", "Was haben Sie gesucht?", "Ihre Frage"],
+      emailPh: "Ihre E-Mail für eine Antwort (optional)",
+      priv: "Bitte keine persönlichen oder Gesundheitsdaten.",
+      ok: "Danke, das hilft uns.",
+      more: "Danke, notiert. Erzählen Sie gern mehr:",
+      close: "Schließen"
     }
   };
 
@@ -190,7 +192,8 @@
   function reportError(msg) {
     if (isTelemetryIgnored() || errCount >= 3) return;
     const txt = String(msg || "").slice(0, 280);
-    if (!txt || /ResizeObserver loop/i.test(txt)) return;
+    // Avisos del navegador al cambiar de página o de tamaño: no son fallos del sitio.
+    if (!txt || /ResizeObserver loop|Transition was (aborted|skipped)|ViewTransition/i.test(txt)) return;
     errCount++;
     sendTelemetry({
       event: "js_error",
@@ -272,24 +275,29 @@
     const style = document.createElement("style");
     style.textContent = `
       body.quiz-mode .bvc-ops-fab{display:none!important;}
-      .bvc-ops-fab{position:fixed;left:14px;bottom:14px;z-index:880;display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;border:1px solid #CBD5E1;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);color:#142B47;font:600 13px/1 Inter,system-ui,sans-serif;box-shadow:0 4px 14px rgba(15,23,42,.10);cursor:pointer;transition:transform .14s,border-color .14s,box-shadow .14s;}
+      .bvc-ops-fab{position:fixed;left:14px;bottom:14px;z-index:880;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:8px 15px;border-radius:999px;border:1px solid #CBD5E1;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);color:#142B47;font:600 13px/1 Inter,system-ui,sans-serif;box-shadow:0 4px 14px rgba(15,23,42,.10);cursor:pointer;transition:transform .14s,border-color .14s,box-shadow .14s;}
       .bvc-ops-fab:hover{border-color:#0F766E;color:#0F766E;transform:translateY(-1px);box-shadow:0 6px 18px rgba(15,23,42,.15);}
       .bvc-ops-bg{position:fixed;inset:0;z-index:1200;background:rgba(15,23,42,.48);display:none;align-items:center;justify-content:center;padding:16px;}
       .bvc-ops-bg.open{display:flex;}
       .bvc-ops-card{width:100%;max-width:440px;background:#FFF;border-radius:14px;border:1px solid #E2E8F0;padding:18px;box-shadow:0 20px 50px rgba(15,23,42,.24);font-family:Inter,system-ui,sans-serif;color:#0F172A;}
       .bvc-ops-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px;}
       .bvc-ops-head h3{margin:0;font-size:16px;font-weight:700;color:#0F172A;}
-      .bvc-ops-x{display:inline-flex;align-items:center;justify-content:center;border:none;background:#F1F5F9;color:#475569;width:30px;height:30px;border-radius:8px;cursor:pointer;flex-shrink:0;}
+      .bvc-ops-x{display:inline-flex;align-items:center;justify-content:center;border:none;background:#F1F5F9;color:#475569;width:40px;height:40px;border-radius:8px;cursor:pointer;flex-shrink:0;}
       .bvc-ops-sub{margin:0 0 12px;font-size:13px;color:#475569;line-height:1.45;}
-      .bvc-ops-kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px;}
-      .bvc-ops-k{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:7px 6px;border-radius:8px;border:1.5px solid #E2E8F0;background:#FFF;color:#334155;font:600 13px/1.2 inherit;cursor:pointer;text-align:center;}
-      .bvc-ops-k.active{border-color:#0F766E;background:#F0FDFA;color:#0F766E;}
-      .bvc-ops-ta,.bvc-ops-in{width:100%;box-sizing:border-box;padding:9px 11px;border-radius:9px;border:1px solid #CBD5E1;font:400 13.5px/1.45 inherit;color:#0F172A;background:#F8FAFC;margin-bottom:9px;}
+      .bvc-ops-kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px;}
+      .bvc-ops-k{min-height:52px;padding:8px 10px;border-radius:10px;border:1.5px solid #CBD5E1;background:#FFF;color:#0F172A;font:600 14px/1.25 Inter,system-ui,sans-serif;cursor:pointer;text-align:center;}
+      .bvc-ops-k:hover,.bvc-ops-k.active{border-color:#0F766E;background:#F0FDFA;color:#0F766E;}
+      .bvc-ops-fab:focus-visible,.bvc-ops-card button:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px;}
+      .bvc-ops-priv{margin:0 0 9px;font-size:13px;color:#475569;}
+      .bvc-ops-ta,.bvc-ops-in{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:9px;border:1px solid #CBD5E1;font:400 16px/1.45 Inter,system-ui,sans-serif;color:#0F172A;background:#F8FAFC;margin-bottom:9px;}
       .bvc-ops-ta:focus,.bvc-ops-in:focus{outline:none;border-color:#0F766E;background:#FFF;}
-      .bvc-ops-btn{width:100%;padding:10px 14px;border-radius:9px;border:none;background:#142B47;color:#FFF;font:700 13.5px/1 inherit;cursor:pointer;}
+      .bvc-ops-btn{width:100%;min-height:46px;padding:10px 14px;border-radius:9px;border:none;background:#142B47;color:#FFF;font:700 15px/1 Inter,system-ui,sans-serif;cursor:pointer;}
       .bvc-ops-btn:disabled{opacity:.6;cursor:wait;}
       .bvc-ops-msg{margin-top:9px;font-size:13px;font-weight:600;min-height:18px;}
-      @media (max-width:720px){.bvc-ops-fab{position:static!important;left:auto!important;bottom:auto!important;margin:1rem auto 1.25rem;display:flex;width:fit-content;padding:8px 14px;font-size:13px;box-shadow:none;}.bvc-ops-kinds{grid-template-columns:1fr;}}
+      @media (max-width:720px){.bvc-ops-fab{position:static!important;left:auto!important;bottom:auto!important;margin:1rem auto 1.25rem;display:flex;width:fit-content;padding:8px 14px;font-size:13px;box-shadow:none;}}
+      /* Entre 721 y 1399 px flotaría encima del texto: va sobre el pie de página. */
+      @media (min-width:721px) and (max-width:1399px){.bvc-ops-fab{position:static;margin:1rem auto 1.25rem;display:flex;width:fit-content;box-shadow:none;}}
+      @media (max-width:360px){.bvc-ops-kinds{grid-template-columns:1fr;}}
     `;
     document.head.appendChild(style);
 
@@ -305,22 +313,24 @@
     bg.className = "bvc-ops-bg";
     bg.setAttribute("role", "dialog");
     bg.setAttribute("aria-modal", "true");
+    bg.setAttribute("aria-labelledby", "bvcOpsTitle");
     bg.innerHTML = `
       <div class="bvc-ops-card">
         <div class="bvc-ops-head">
-          <h3>${t.title}</h3>
-          <button type="button" class="bvc-ops-x" id="bvcOpsClose" aria-label="Cerrar">${OPS_SVG.close}</button>
+          <h3 id="bvcOpsTitle">${t.title}</h3>
+          <button type="button" class="bvc-ops-x" id="bvcOpsClose" aria-label="${t.close}">${OPS_SVG.close}</button>
         </div>
         <p class="bvc-ops-sub">${t.sub}</p>
         <div class="bvc-ops-kinds" id="bvcOpsKinds">
-          <button type="button" class="bvc-ops-k" data-k="bug">${OPS_SVG.bug}<span>${t.bug}</span></button>
-          <button type="button" class="bvc-ops-k active" data-k="idea">${OPS_SVG.idea}<span>${t.idea}</span></button>
-          <button type="button" class="bvc-ops-k" data-k="question">${OPS_SVG.help}<span>${t.question}</span></button>
+          ${["si", "bug", "idea", "question"].map((k, i) => `<button type="button" class="bvc-ops-k" data-k="${k}">${t.opts[i]}</button>`).join("")}
         </div>
-        <textarea id="bvcOpsTa" class="bvc-ops-ta" rows="4" maxlength="1500" placeholder="${t.ph}"></textarea>
-        <input id="bvcOpsEmail" class="bvc-ops-in" type="email" maxlength="120" placeholder="${t.emailPh}" />
-        <input id="bvcOpsHp" type="text" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" />
-        <button type="button" id="bvcOpsSend" class="bvc-ops-btn">${t.send}</button>
+        <div id="bvcOpsMore" hidden>
+          <textarea id="bvcOpsTa" class="bvc-ops-ta" rows="3" maxlength="1500"></textarea>
+          <input id="bvcOpsEmail" class="bvc-ops-in" type="email" maxlength="120" autocomplete="email" aria-label="${t.emailPh}" placeholder="${t.emailPh}" />
+          <input id="bvcOpsHp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;" />
+          <p class="bvc-ops-priv">${t.priv}</p>
+          <button type="button" id="bvcOpsSend" class="bvc-ops-btn">${t.send}</button>
+        </div>
         <div id="bvcOpsMsg" class="bvc-ops-msg" aria-live="polite"></div>
       </div>
     `;
@@ -331,36 +341,52 @@
     document.body.appendChild(bg);
 
     let kind = "idea";
-    const close = () => { bg.classList.remove("open"); };
-    fab.addEventListener("click", () => {
+    const more = bg.querySelector("#bvcOpsMore"), note = bg.querySelector("#bvcOpsMsg");
+    const say = (txt, ok) => { note.style.color = ok ? "#0F766E" : "#991B1B"; note.innerHTML = `${ok ? OPS_SVG.ok : OPS_SVG.err}<span>${txt}</span>`; };
+    const close = () => { if (!bg.classList.contains("open")) return; bg.classList.remove("open"); fab.focus({ preventScroll: true }); };
+    const open = () => {
+      more.hidden = true; note.textContent = "";
+      bg.querySelectorAll(".bvc-ops-k").forEach(x => x.classList.remove("active"));
       bg.classList.add("open");
-      const ta = bg.querySelector("#bvcOpsTa");
-      if (ta) setTimeout(() => ta.focus(), 40);
-    });
+      trackOnce("feedback_abierto");
+      setTimeout(() => bg.querySelector(".bvc-ops-k").focus(), 40);
+    };
+    fab.addEventListener("click", open);
     bg.querySelector("#bvcOpsClose").addEventListener("click", close);
     bg.addEventListener("click", e => { if (e.target === bg) close(); });
+    bg.addEventListener("keydown", e => {
+      if (e.key === "Escape") return close();
+      if (e.key !== "Tab") return;
+      const f = [...bg.querySelectorAll("button,textarea,input:not([tabindex])")].filter(x => x.offsetParent);
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    });
+    // El toque ya cuenta como respuesta; escribir es opcional.
     bg.querySelector("#bvcOpsKinds").addEventListener("click", e => {
       const b = e.target.closest(".bvc-ops-k");
       if (!b) return;
       kind = b.dataset.k;
+      trackOnce("feedback_" + kind);
       bg.querySelectorAll(".bvc-ops-k").forEach(x => x.classList.toggle("active", x === b));
+      more.hidden = kind === "si";
+      if (kind === "si") { say(t.ok, true); setTimeout(close, 1500); return; }
+      const ta = bg.querySelector("#bvcOpsTa"), i = ["bug", "idea", "question"].indexOf(kind);
+      ta.placeholder = t.ph[i]; ta.setAttribute("aria-label", t.ph[i]);
+      say(t.more, true); more.before(note); ta.focus();
     });
 
     bg.querySelector("#bvcOpsSend").addEventListener("click", async () => {
       const ta = bg.querySelector("#bvcOpsTa");
       const em = bg.querySelector("#bvcOpsEmail");
       const hp = bg.querySelector("#bvcOpsHp");
-      const msgEl = bg.querySelector("#bvcOpsMsg");
       const btn = bg.querySelector("#bvcOpsSend");
       const txt = (ta.value || "").trim();
       if (txt.length < 4) {
-        msgEl.style.color = "#991B1B";
-        msgEl.textContent = t.minErr;
+        say(t.minErr, false);
         return;
       }
       btn.disabled = true;
       btn.textContent = t.sending;
-      msgEl.textContent = "";
       try {
         const resp = await fetch(OPS_BASE + "/feedback", {
           method: "POST",
@@ -377,16 +403,14 @@
         });
         const data = await resp.json().catch(() => ({}));
         if (resp.ok && data.ok) {
-          msgEl.style.color = "#0F766E";
-          msgEl.innerHTML = `${OPS_SVG.ok}<span>${t.ok}</span>`;
+          say(t.ok, true);
           ta.value = "";
           setTimeout(close, 1600);
         } else {
           throw new Error(data.error || "failed");
         }
       } catch {
-        msgEl.style.color = "#991B1B";
-        msgEl.innerHTML = `${OPS_SVG.err}<span>${t.err}</span>`;
+        say(t.err, false);
       } finally {
         btn.disabled = false;
         btn.textContent = t.send;
@@ -427,8 +451,7 @@
     },
     openFeedback() {
       mountFeedbackWidget();
-      const m = document.getElementById("bvcOpsModal");
-      if (m) m.classList.add("open");
+      document.getElementById("bvcOpsFab")?.click();
     }
   };
 })(typeof window !== "undefined" ? window : globalThis);
