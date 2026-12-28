@@ -205,7 +205,7 @@
     renderPractice();
   }
 
-  function renderBubbleView(ctx, userText, aiText, isAiChat) {
+  function renderBubbleView(ctx, userText, aiText, isAiChat, refNote) {
     return `
       <div class="vol-chat-stage">
         <div class="vol-chat-ctx">${escHtml(ctx)}</div>
@@ -218,7 +218,8 @@
             <span class="vol-bubble-tag">${isAiChat ? "Respuesta de la IA" : "Indicación rápida"}</span>
             ${escHtml(aiText)}
           </div>` : ""}
-      </div>`;
+      </div>
+      ${refNote ? `<div class="vol-ref-strip">${escHtml(refNote)}</div>` : ""}`;
   }
 
   function renderPractice() {
@@ -235,7 +236,7 @@
           <span class="vol-stage-meta">Sin calificación · Solo calentamiento</span>
         </div>
         <div class="vol-prog-track"><div class="vol-prog-fill" style="width:${pct}%"></div></div>
-        ${renderBubbleView(p.context, p.userText, p.aiText, state.trackId === "riesgo-ia")}
+        ${renderBubbleView(p.context, p.userText, p.aiText, state.trackId === "riesgo-ia", p.refNote)}
         <div class="vol-q-block">
           <div class="vol-q-title">${p.question}</div>
           <div class="vol-opts" id="volPracOpts">
@@ -327,7 +328,7 @@
         </div>
         <div class="vol-prog-track"><div class="vol-prog-fill" style="width:${pct}%"></div></div>
         <div id="volCardText">
-          ${renderBubbleView(card.context, card.userText, card.aiText, state.trackId === "riesgo-ia")}
+          ${renderBubbleView(card.context, card.userText, card.aiText, state.trackId === "riesgo-ia", card.refNote)}
         </div>
         <div class="vol-q-block">
           <div class="vol-q-title">${pQuestion}</div>
