@@ -184,8 +184,8 @@ export async function onRequest({ request, env, params, waitUntil }) {
           memCache.peers.set(pais, { at: now, rows: peerPool });
         }
       }
-      const peers = shuffle([...peerPool]).sort((a, b) => (a.n || 0) - (b.n || 0)).slice(0, 8);
-      // Español neutro para todos: cuatro mensajes fijos y ocho que rotan, primero los menos revisados.
+      const peers = shuffle([...peerPool]).sort((a, b) => (a.n || 0) - (b.n || 0)).slice(0, 4);
+      // 12 cartas: 4 fijas, hasta 4 frases aprobadas del país y el resto (mínimo 4) del banco neutro BIVEC, primero las menos revisadas.
       const free = CASES.filter(x => !FIJOS.includes(x[0]) && !REGIONAL.has(x[0])), kind = (k, n) => pick(free.filter(x => x[4] === k), rc, n);
       const own = peers.map(x => ({ id: "p" + x.id, h: 1 + x.id % 5, t: x.note, s: "Lo escribió alguien de tu país.", k: -1 }));
       const bank = [...kind(2, 2), ...kind(1, 4), ...kind(0, 2)], view = x => ({ id: x[0], h: x[2], t: x[3], s: SENALES[x[0]] || "", k: x[4] });
