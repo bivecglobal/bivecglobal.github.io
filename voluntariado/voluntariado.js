@@ -562,35 +562,22 @@
           </div>
         </div>
 
-        <div>
-          <div class="vol-diploma-mockup">
-            <div class="vol-diploma-inner">
-              <div class="vol-dip-head">
-                <div class="vol-dip-brand">BIVEC <span>Open Lab</span></div>
-                <span class="vol-dip-tag">Verificado</span>
-              </div>
-              <div class="vol-dip-label">Constancia otorgada a</div>
-              <div class="vol-dip-name">${escHtml(displayName)}</div>
-              <div class="vol-dip-role">${escHtml(mod.shortTitle)}</div>
-              <p class="vol-dip-desc">${data.cases_audited} casos reales auditados · ${data.calibration_pct} % de precisión · ${country.name}.</p>
-              <div class="vol-dip-foot">
-                <div class="vol-dip-sign"><strong>Alexander Imbaquingo</strong>Fundador · BIVEC</div>
-                <div class="vol-dip-code">${escHtml(data.cert_code)}<br/>somosbivec.com/v/</div>
-              </div>
-            </div>
-          </div>
-
+        <div class="vol-dossier-box">
+          <div class="vol-dossier-kicker">Registro verificable · 0 datos personales</div>
+          <h3 class="vol-dossier-title">${escHtml(mod.formalTitle)}</h3>
+          <p style="margin:0;font-size:0.8rem;color:var(--v-muted);">${data.cases_audited} casos reales auditados · ${data.calibration_pct} % de precisión · ${country.name}</p>
+          <div class="vol-dossier-code">${escHtml(data.cert_code)}</div>
           <div class="vol-cert-actions">
-            <a class="vol-btn vol-btn-primary vol-btn-sm" href="${linkedInUrl}" target="_blank" rel="noopener noreferrer">Añadir certificación a LinkedIn</a>
-            <button type="button" id="volPrintBtn" class="vol-btn vol-btn-ok vol-btn-sm">Descargar / Imprimir Diploma + Guía (PDF)</button>
-            <a class="vol-btn vol-btn-soft vol-btn-sm" href="/v/?c=${encodeURIComponent(data.cert_code)}" target="_blank" rel="noopener noreferrer">Ver enlace verificable en /v/</a>
+            <a class="vol-btn vol-btn-primary vol-btn-sm" href="/v/?c=${encodeURIComponent(data.cert_code)}" target="_blank" rel="noopener noreferrer">Abrir verificación en /v/</a>
+            <a class="vol-btn vol-btn-soft vol-btn-sm" href="${linkedInUrl}" target="_blank" rel="noopener noreferrer">Añadir a LinkedIn</a>
+            <button type="button" id="volPrintBtn" class="vol-btn vol-btn-ok vol-btn-sm">Imprimir / Guardar Guía PDF (1 pág.)</button>
           </div>
         </div>
       </div>
 
       ${otherMods.length ? `
-        <div class="vol-stage-foot" style="margin-top:1.25rem;">
-          <span class="vol-stage-meta">Puedes pausar aquí o hacer otro módulo cuando quieras (${otherMods.length} disponibles).</span>
+        <div class="vol-stage-foot" style="margin-top:1.1rem;">
+          <span class="vol-stage-meta">Puedes pausar aquí o probar otro módulo cuando quieras (${otherMods.length} disponibles).</span>
           <button type="button" id="volNextModBtn" class="vol-btn vol-btn-soft vol-btn-sm">Probar: ${escHtml(otherMods[0].shortTitle)} →</button>
         </div>` : ""}`;
 
@@ -632,13 +619,22 @@
       });
     }
 
-    // Live update diploma preview name as user types
-    const nameIn = el("volLocalName");
-    const previewName = el("volPreviewDipName");
-    if (nameIn && previewName) {
-      nameIn.addEventListener("input", () => {
-        previewName.textContent = nameIn.value.trim() || "Tu Nombre Aquí";
+    // Above-the-fold 1-case interactive sample (zero signup needed)
+    const demoOpts = document.querySelectorAll("#volHeroDemoOpts .vol-opt-btn");
+    const demoFb = el("volHeroDemoFb");
+    demoOpts.forEach(btn => {
+      btn.addEventListener("click", () => {
+        demoOpts.forEach(b => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        const ok = btn.getAttribute("data-demo") === "no";
+        if (demoFb) {
+          demoFb.hidden = false;
+          demoFb.className = "vol-feedback-box vol-anim-pop " + (ok ? "is-ok" : "is-fix");
+          demoFb.textContent = ok
+            ? "Exacto. Dejar una carta es emergencia inmediata (911) y el 988 solo funciona en EE. UU., no en Ecuador."
+            : "Ojo: dejar una carta es peligro inmediato (exige 911 local) y el 988 solo funciona en EE. UU., no en Ecuador.";
+        }
       });
-    }
+    });
   });
 })();
