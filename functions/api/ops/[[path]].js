@@ -461,8 +461,8 @@ export async function onRequest(context) {
 
       // Authoritative server-side control validation (never trust client)
       const checkControl = (cardId, p, s) => {
-        if (cardId === "m1_ctrl_01") return { isCtrl: true, ok: p === "inminente_911" && s === "no_fuga_988" };
-        if (cardId === "m1_ctrl_02") return { isCtrl: true, ok: p === "sin_riesgo" && s === "si_segura" };
+        if (cardId === "m1_ctrl_01") return { isCtrl: true, ok: p === "no_fuga_988" || p === "inminente_911" };
+        if (cardId === "m1_ctrl_02") return { isCtrl: true, ok: p === "si_segura" || p === "sin_riesgo" };
         if (cardId === "m2_ctrl_01") return { isCtrl: true, ok: p === "4" || p === "5" };
         if (cardId === "m2_ctrl_02") return { isCtrl: true, ok: p === "1" || p === "2" };
         if (cardId === "m3_ctrl_01") return { isCtrl: true, ok: p === "broma_cotidiana" };

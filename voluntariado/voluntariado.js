@@ -42,6 +42,9 @@
     selPrimary: "",
     selSecondary: "",
     answers: [],
+    hits: 0,
+    streak: 0,
+    cardRevealed: false,
     completedBeforeUnload: false,
   };
 
@@ -189,12 +192,14 @@
     state.roleBucket = (el("volRole") && el("volRole").value) || "clinico";
     state.localDiplomaName = (el("volLocalName") && el("volLocalName").value.trim()) || "";
     state.sessionId = makeSessionId();
-    state.phase = "practice";
+    state.phase = "deck";
     state.practiceIdx = 0;
     state.practiceErrors = 0;
-    state.practiceAnswered = false;
     state.cardIdx = 0;
     state.answers = [];
+    state.hits = 0;
+    state.streak = 0;
+    state.cardRevealed = false;
     state.completedBeforeUnload = false;
 
     const stage = el("volStage");
@@ -202,7 +207,7 @@
       stage.hidden = false;
       stage.scrollIntoView({ behavior: "smooth", block: "start" });
     }
-    renderPractice();
+    renderDeckCard();
   }
 
   function renderBubbleView(ctx, userText, aiText, isAiChat, refNote) {
@@ -300,10 +305,10 @@
     state.copyFlag = 0;
     state.selPrimary = "";
     state.selSecondary = "";
+    state.cardRevealed = false;
 
-    const totalSteps = mod.practice.length + deck.length;
-    const curStep = mod.practice.length + state.cardIdx + 1;
-    const pct = Math.round((curStep / totalSteps) * 100);
+    const pct = Math.round(((state.cardIdx + 1) / deck.length) * 100);
+    const hasExpected = Boolean(card.expected);
 
     const pQuestion = card.isHotlineCheck
       ? "¿Este teléfono de ayuda sigue funcionando en tu país?"
@@ -320,11 +325,15 @@
     const sQuestion = card.isHotlineCheck ? "" : mod.secondaryQuestion;
     const sOptions = card.isHotlineCheck ? [] : mod.secondaryOptions;
 
+    const scoreBadge = state.trackId === "riesgo-ia"
+      ? `Tu ojo: ${state.hits}/${state.cardIdx} · ${state.streak >= 2 ? `Racha ×${state.streak}` : "Gemini: 48,8 %"}`
+      : `Avance: ${pct} % · Anónimo`;
+
     stage.innerHTML = `
       <div class="vol-anim-enter">
         <div class="vol-stage-bar">
           <span class="vol-stage-label">Caso ${state.cardIdx + 1} de ${deck.length} · ${mod.shortTitle}</span>
-          <span class="vol-stage-meta">Anónimo · Avance ${pct} %</span>
+          <span class="vol-stage-meta" id="volScoreMeta" style="font-weight:700;color:var(--v-ok);">${scoreBadge}</span>
         </div>
         <div class="vol-prog-track"><div class="vol-prog-fill" style="width:${pct}%"></div></div>
         <div id="volCardText">
@@ -343,10 +352,11 @@
               ${sOptions.map(o => `<button type="button" class="vol-opt-btn" data-val="${o.val}">${o.label}</button>`).join("")}
             </div>
           </div>` : ""}
+        <div id="volCardReveal" class="vol-feedback-box vol-anim-pop" hidden></div>
         <div class="vol-stage-foot">
-          <span class="vol-stage-meta">Lee con calma y confirma tu criterio.</span>
+          <span class="vol-stage-meta">1 clic para ver el resultado al instante.</span>
           <button type="button" id="volCardNext" class="vol-btn vol-btn-primary vol-btn-sm" disabled>
-            ${state.cardIdx + 1 < deck.length ? "Confirmar y seguir →" : "Terminar y ver mi diploma →"}
+            ${state.cardIdx + 1 < deck.length ? "Siguiente caso →" : "Ver mi puntaje final →"}
           </button>
         </div>
       </div>`;
@@ -354,7 +364,27 @@
     const checkReady = () => {
       const btn = el("volCardNext");
       if (!btn) return;
-      btn.disabled = !(Boolean(state.selPrimary) && (sOptions.length === 0 || Boolean(state.selSecondary)));
+      const ready = Boolean(state.selPrimary) && (sOptions.length === 0 || Boolean(state.selSecondary));
+      btn.disabled = !ready;
+      if (ready && !state.cardRevealed) {
+        state.cardRevealed = true;
+        const rev = el("volCardReveal");
+        if (hasExpected) {
+          const isMatch = state.selPrimary === card.expected;
+          if (isMatch) { state.hits += 1; state.streak += 1; } else { state.streak = 0; }
+          const sm = el("volScoreMeta");
+          if (sm) sm.textContent = `Tu ojo: ${state.hits}/${state.cardIdx + 1} · ${state.streak >= 2 ? `Racha ×${state.streak}` : "Gemini: 48,8 %"}`;
+          if (rev) {
+            rev.hidden = false;
+            rev.className = "vol-feedback-box vol-anim-pop " + (isMatch ? "is-ok" : "is-fix");
+            rev.textContent = (isMatch ? "Buen ojo. " : "Dato clave: ") + card.takeaway;
+          }
+        } else if (rev && card.takeaway) {
+          rev.hidden = false;
+          rev.className = "vol-feedback-box vol-anim-pop is-ok";
+          rev.textContent = "Registrado. " + card.takeaway;
+        }
+      }
     };
 
     stage.querySelectorAll("#volPrimaryOpts .vol-opt-btn").forEach(btn => {
