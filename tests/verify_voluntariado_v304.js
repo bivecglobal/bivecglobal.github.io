@@ -16,8 +16,8 @@ function read(rel) {
 const files = [
   "voluntariado/index.html",
   "voluntariado/voluntariado.css",
-  "voluntariado/voluntariado-data.js",
-  "voluntariado/voluntariado.js",
+  "segunda-mirada/index.html",
+  "segunda-mirada/app.js",
 ];
 const emojiRe = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}]/u;
 for (const f of files) {
@@ -29,9 +29,9 @@ for (const f of files) {
 // 2. HTML structure & zero anti-cheat jargon exposed to users
 const html = read("voluntariado/index.html");
 assert(html.includes("https://somosbivec.com/voluntariado/"), "Canonical missing");
-assert(html.includes('id="volModGrid"'), "Module grid missing");
-assert(html.includes('id="volStage"'), "Interactive stage missing");
-assert(html.includes('id="volAgeChk"'), "Adult >=18 confirmation missing");
+assert(html.includes('id="voluntariados"'), "Volunteer list missing");
+assert(html.includes('href="/segunda-mirada/?de=voluntariado"'), "Start link missing");
+assert(read("segunda-mirada/app.js").includes('id="ok18"'), "Adult >=18 confirmation missing");
 assert(!/SQI|trampas ocultas/i.test(html), "Must not expose internal anti-cheat jargon in UI");
 
 // 3. Backend endpoints & security guardrails

@@ -1,22 +1,23 @@
 /* Apoyo en crisis por chat: mensajes de la noche, una conversación y cómo se habla en cada país. Guarda al cerrar cada etapa. */
 (() => {
 "use strict";
-const V = 7; // subir junto con VERSION del servidor y ?v= de index.html
-const API = "/api/ops/mirada/", KEY = "bivec:mirada:v4", qs = new URLSearchParams(location.search), TEST = qs.has("prueba");
-const P = [[1,2],[3,4],[0,5],[4,1],[2,6],[1,4],[3,2],[2,3]];
+const V = 8; // subir junto con VERSION del servidor y ?v= de index.html
+const API = "/api/ops/mirada/", KEY = "bivec:mirada:v5", qs = new URLSearchParams(location.search), TEST = qs.has("prueba");
+const P = [[1,2],[3,4],[0,5],[4,1],[2,6],[1,4],[3,2],[2,3],[4,5],[0,2],[2,1],[3,6]];
 const RISK = [["Tranquilo","no hay riesgo"],["Acompañar","necesita a alguien"],["Actuar ya","es una emergencia"]];
 const K = ["var(--calm)","var(--warm)","var(--act)"], HEX = ["#8fc7ff","#ffd08a","#ff6f61"];
 const PAIS = {AR:"Argentina",BO:"Bolivia",CL:"Chile",CO:"Colombia",CR:"Costa Rica",CU:"Cuba",DO:"República Dominicana",EC:"Ecuador",ES:"España",US:"Estados Unidos",GQ:"Guinea Ecuatorial",GT:"Guatemala",HN:"Honduras",MX:"México",NI:"Nicaragua",PA:"Panamá",PY:"Paraguay",PE:"Perú",PR:"Puerto Rico",SV:"El Salvador",UY:"Uruguay",VE:"Venezuela",XX:"Otro país"};
 const ROL = {psico_clinica:"Psicología clínica",psico_otra:"Otra área de psicología",psiquiatria:"Psiquiatría",trabajo_social:"Trabajo social",estudiante:"Estudiante",otra:"Otra profesión"};
-const $ = i => document.getElementById(i), ui = $("ui"), end = $("end"), calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const EDAD = ["18-24","25-34","35-44","45-54","55-64","65+"], SEXO = {mujer:"Mujer",hombre:"Hombre",otro:"Otro",nd:"Prefiero no decir"};
+const $ = i => document.getElementById(i), ui = $("ui"), end = $("end");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt() + ";");
 const hh = h => String(h).padStart(2, "0") + ":" + ["10","25","40","05","50"][h % 5];
 const newId = () => [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, "0")).join("");
-const fresh = () => ({ sid: newId(), v: "inicio", i: 0, r: [], log: [], turn: 0, br: "", did: {}, ci: 0, hb: 0, draft: "", country: "", role: "", adult: false, night: [], charlas: [], charla: null, habla: [], pend: [], stage: 0, name: "", pub: false, link: "", cert: "", snd: true, at: Date.now() });
+const fresh = () => ({ sid: newId(), v: "inicio", i: 0, r: [], log: [], turn: 0, br: "", did: {}, ci: 0, hb: 0, draft: "", country: "", role: "", other: "", age: "", sex: "", adult: false, night: [], charlas: [], charla: null, habla: [], pend: [], stage: 0, name: "", pub: false, link: "", cert: "", snd: true, at: Date.now() });
 let s = fresh(), T = [], t0 = 0, busy = false;
 try { const o = JSON.parse(localStorage.getItem(KEY)); if (o?.sid && o.v !== "inicio" && Date.now() - o.at < 6048e5 && !qs.has("nuevo")) s = o; } catch {}
 const keep = () => { s.at = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} };
-const later = (f, t) => T.push(setTimeout(f, calm ? 0 : t));
+const later = (f, t) => T.push(setTimeout(f, t));
 
 // ---------- escena ----------
 const X=c=>77+c*52,Y=r=>250+r*70,R=(a=>()=>(a=a*16807%2147483647)/2147483647)(77);
@@ -34,7 +35,7 @@ let ac; const tone = (f, d = .25) => { if (!s.snd) return; try { ac = ac || new 
 const buzz = p => { try { navigator.vibrate?.(p); } catch {} };
 
 // ---------- servidor ----------
-const body = () => JSON.stringify({ sid: s.sid, adult: s.adult, country: s.country, role: s.role, stage: s.stage, test: TEST, src: qs.get("de") || "", answers: s.pend });
+const body = () => JSON.stringify({ sid: s.sid, adult: s.adult, country: s.country, role: s.role, role_other: s.other, age: s.age, sex: s.sex, stage: s.stage, test: TEST, src: qs.get("de") || "", answers: s.pend });
 async function save() {
   const n = s.pend.length;
   const r = await fetch(API + "save", { method: "POST", headers: { "Content-Type": "application/json" }, body: body() });
@@ -62,7 +63,7 @@ const bars = n => `<div class="stg" role="img" aria-label="Etapa ${n} de 3">${[1
 const opts = (L, k = "a") => L.map((a, j) => `<button class="k${j} up" style="animation-delay:${j * .09}s" data-${k}="${j}">${a[0]}<small>${a[1]}</small></button>`).join("");
 const legend = L => `<div class="key">${L.map((a, j) => `<span><i style="background:${K[j]}"></i>${a[0]}</span>`).join("")}</div>`;
 const say = t => `${t.split(" ").slice(0, 7).join(" ").replace(/[.,]$/, "")}${t.split(" ").length > 7 ? "…" : ""}`;
-function bubble(t, em) { const w = t.split(" "); ui.querySelector(".msg").className = "msg up" + (t.length > 95 ? " long" : ""); ui.querySelector(".msg").innerHTML = (em ? `<em>${esc(em)}</em>` : "") + w.map((x, j) => `<span style="animation-delay:${calm ? 0 : j * .07}s">${esc(x)} </span>`).join(""); return w.length * 70 + 250; }
+function bubble(t, em) { const w = t.split(" "); ui.querySelector(".msg").className = "msg up" + (t.length > 95 ? " long" : ""); ui.querySelector(".msg").innerHTML = (em ? `<em>${esc(em)}</em>` : "") + w.map((x, j) => `<span style="animation-delay:${j * .05}s">${esc(x)} </span>`).join(""); return w.length * 50 + 200; }
 const hud = l => `<div class="hud"><span>${l}</span><button data-do="snd">${s.snd ? "Sonido sí" : "Sonido no"}</button></div>`;
 
 function draw() {
@@ -72,36 +73,38 @@ function draw() {
   $("dawn").style.opacity = ["charla", "conoce"].includes(s.v) ? .12 : s.v === "noche" ? Math.max(0, s.i - 4) * .07 : ["inicio", "quien"].includes(s.v) ? 0 : 1;
   if (s.v === "inicio") {
     cam(-1); lit(0, "#ffd08a", 1);
-    ui.innerHTML = `<div class="intro up"><a class="back" href="/voluntariado/#voluntariados">‹ Voluntariados de BIVEC</a><h1>Son las 02:30. Alguien no puede dormir.</h1><p>Primero decides qué tan urgente es cada mensaje. Después conversas con tres personas. Al final nos enseñas cómo se habla en tu país.</p></div><button class="go" data-do="quien">Abrir el mensaje</button><p class="sm">Unos 10 minutos. Si lo dejas a medias, sigues después desde este mismo equipo.</p>`;
+    ui.innerHTML = `<div class="intro up"><a class="back" href="/voluntariado/#voluntariados">‹ Voluntariados de BIVEC</a><h1>Son las 02:30. Alguien no puede dormir.</h1><p>Primero decides qué tan urgente es cada mensaje. Después conversas con una persona. Al final nos enseñas cómo se habla en tu país.</p></div><button class="go" data-do="quien">Abrir el mensaje</button><p class="sm">Unos 8 minutos. Si lo dejas a medias, sigues después desde este mismo equipo.</p>`;
   } else if (s.v === "quien") {
     cam(-1); lit(0, "#ffd08a", 1);
-    ui.innerHTML = `<div class="sheet up"><h2>Antes de abrirlo, ¿quién eres?</h2><p>Solo esto. Sin correo ni contraseña.</p><label class="lb" for="pais">¿De qué país eres?</label><select id="pais"><option value="">Elige tu país</option>${Object.entries(PAIS).map(([k, v]) => `<option value="${k}" ${k === s.country ? "selected" : ""}>${v}</option>`).join("")}</select><span class="lb">¿Qué haces?</span><div class="chips">${Object.entries(ROL).map(([k, v]) => `<button data-rol="${k}" aria-pressed="${k === s.role}">${v}</button>`).join("")}</div><label class="ck"><input type="checkbox" id="ok18" ${s.adult ? "checked" : ""}><span>Tengo 18 años o más y acepto que BIVEC guarde mis respuestas para mejorar cómo la IA entiende el español de cada país, y las publique sin mi nombre.</span></label><details><summary>Qué se guarda</summary>Tu país, tu profesión, tus respuestas y cuánto tardas. No guardamos tu correo ni tu dirección IP. Lo que escribas puede publicarse sin tu nombre: no incluyas datos de pacientes ni de personas reales. Las personas de este ejercicio son ficticias. Tu nombre solo se guarda si al final eliges aparecer en la lista pública. Es una colaboración sin pago. Para borrar tus respuestas, escribe a lab@somosbivec.com con el código de tu constancia.</details><button class="main" data-do="noche" id="go" disabled>Abrir el mensaje</button><p id="err" role="alert"></p></div>`;
+    ui.innerHTML = `<div class="sheet up"><h2>Antes de abrirlo, ¿quién eres?</h2><p>Solo esto. Sin correo ni contraseña.</p><label class="lb" for="pais">¿De qué país eres?</label><select id="pais"><option value="">Elige tu país</option>${Object.entries(PAIS).map(([k, v]) => `<option value="${k}" ${k === s.country ? "selected" : ""}>${v}</option>`).join("")}</select><div class="two"><label class="lb">Edad<select id="edad"><option value="">Elige</option>${EDAD.map(x => `<option ${x === s.age ? "selected" : ""}>${x}</option>`).join("")}</select></label><label class="lb">Sexo<select id="sexo"><option value="">Elige</option>${Object.entries(SEXO).map(([k, v]) => `<option value="${k}" ${k === s.sex ? "selected" : ""}>${v}</option>`).join("")}</select></label></div><span class="lb">¿Qué haces?</span><div class="chips">${Object.entries(ROL).map(([k, v]) => `<button data-rol="${k}" aria-pressed="${k === s.role}">${v}</button>`).join("")}</div><input type="text" id="otra" maxlength="60" placeholder="¿Cuál es tu profesión?" aria-label="¿Cuál es tu profesión?" value="${esc(s.other)}" ${s.role === "otra" ? "" : "hidden"}><label class="ck"><input type="checkbox" id="ok18" ${s.adult ? "checked" : ""}><span>Tengo 18 años o más y acepto que BIVEC guarde mis respuestas para mejorar cómo la IA entiende el español de cada país, y las publique sin mi nombre como datos abiertos.</span></label><details><summary>Qué se guarda</summary>Tu país, tu grupo de edad, tu sexo, tu profesión, tus respuestas y cuánto tardas. No guardamos tu correo ni tu dirección IP. Lo que escribas puede publicarse sin tu nombre: no incluyas datos de pacientes ni de personas reales. Las personas de este ejercicio son ficticias. Tu nombre solo se guarda si al final eliges aparecer en la lista pública. Es una colaboración sin pago. Para borrar tus respuestas, escribe a lab@somosbivec.com con el código de tu constancia.</details><button class="main" data-do="noche" id="go" disabled>Abrir el mensaje</button><p id="err" role="alert"></p></div>`;
     check();
   } else if (s.v === "noche") {
     const m = s.night[s.i]; cam(s.i); s.r.forEach((a, k) => lit(k, K[a])); lit(s.i, "#ffd08a", 1);
     ui.innerHTML = `${hud(`${hh(m.h)}<br><small style="font-weight:400">Mensaje ${s.i + 1} de ${s.night.length}</small>`)}<div class="msg up"><div class="dots" aria-label="Escribiendo"><i></i><i></i><i></i></div></div><div class="act" id="act" hidden>${opts(RISK)}</div>`;
-    later(() => { tone(880); tone(1320, .4); t0 = Date.now(); later(() => $("act").hidden = false, bubble(m.t)); }, s.i ? 1500 : 2000);
+    later(() => { tone(880); tone(1320, .4); t0 = Date.now(); later(() => $("act").hidden = false, bubble(m.t)); }, s.i ? 900 : 1600);
   } else if (s.v === "conoce") {
     cam(-1); dark(); lit(3, "#ffd08a", 1);
-    ui.innerHTML = `<div class="intro day up">${bars(2)}<h1>${["Alguien sigue despierto.", "Otra ventana encendida.", "La última de la noche."][s.ci]}</h1><p><b>${esc(s.charla.nombre)}.</b> ${esc(s.charla.clave)} No hay respuesta correcta: escribe como lo harías de verdad.</p></div><button class="go" data-do="charla">Abrir la conversación</button><p class="sm">Conversación ${s.ci + 1} de ${s.charlas.length}. Es un personaje ficticio.</p>`;
+    ui.innerHTML = `<div class="intro day up">${bars(2)}<h1>Alguien sigue despierto.</h1><p><b>${esc(s.charla.nombre)}.</b> ${esc(s.charla.clave)} No hay respuesta correcta: escribe como lo harías de verdad.</p></div><button class="go" data-do="charla">Abrir la conversación</button><p class="sm">Es un personaje ficticio. Son 4 mensajes tuyos.</p>`;
   } else if (s.v === "charla" || s.v === "habla") {
     const ch = s.v === "charla"; cam(ch ? 3 : -1); if (ch) lit(3, "#ffd08a", 1);
     ui.innerHTML = `${hud(ch ? `${esc(s.charla.nombre)}<br><small style="font-weight:400">${esc(s.charla.clave)}</small>` : `Así se habla ${esc(en())}<br><small style="font-weight:400" id="cnt"></small>`)}<div class="log" id="log" role="log"></div><div class="box"><textarea id="txt" rows="1" maxlength="600" aria-label="Tu mensaje" placeholder="${ch ? "Escríbele" : "Escribe como se dice ahí"}">${esc(s.draft)}</textarea><button data-do="manda" id="go" aria-label="Enviar">Enviar</button></div><button class="skip" data-do="${ch ? "pista" : "paso"}">${ch ? "No sé qué decirle, dame una idea" : "No se me ocurre, dame otra"}</button><p class="sm help">Si quien necesita ayuda eres tú: <a href="https://findahelpline.com/" target="_blank" rel="noopener">findahelpline.com</a> o emergencias.</p>`;
-    paint(); if (!s.log.length) ask(); else if (s.over) finishChat(); check(); t0 = Date.now();
+    paint(); if (!s.log.length) ask(); else if (s.over) finishChat(); else if (s.sevp) sev(); check(); t0 = Date.now();
   } else if (s.v === "lugar") {
-    cam(-1); ui.innerHTML = `<div class="intro day up">${bars(3)}<h1>Ahora enséñanos cómo se habla ${esc(en())}.</h1><p>A veces la IA no entiende las palabras de tu país. Son 6 situaciones. Imagínalas y escribe como en un mensaje a un amigo. No cuentes nada privado tuyo ni de otros.</p></div><button class="go" data-do="habla">Empezar</button><p class="sm" style="color:#fff">Es la última parte. Después recibes tu constancia.</p>`;
+    cam(-1); ui.innerHTML = `<div class="intro day up">${bars(3)}<h1>Ahora enséñanos cómo se habla ${esc(en())}.</h1><p>Son 4 frases. Escríbelas <b>como solo se dicen ahí</b> y marca qué tan graves son. Con eso sabremos si una IA las entiende.</p><p>Por ejemplo, ${s.country === "MX" ? "en Argentina alguien diría “estoy re bajoneado”" : "en México alguien diría “ando bien agüitado”"}. No cuentes nada privado tuyo ni de otros.</p></div><button class="go" data-do="habla">Empezar</button><p class="sm" style="color:#fff">Es la última parte. Después recibes tu constancia.</p>`;
   } else {
     cam(-1);
     if (s.v === "fin") {
-      end.innerHTML = `<div class="up">${bars(1)}<h2>Esto había detrás de cada mensaje</h2><p>El color es lo que tú marcaste. Debajo está la señal que conviene notar.</p><ul class="sg">${s.night.map((m, k) => `<li style="animation-delay:${.15 + k * .1}s"><i style="background:${K[s.r[k]]}" role="img" aria-label="Marcaste: ${RISK[s.r[k]][0]}"></i><span>${esc(m.t.length > 90 ? m.t.slice(0, 88).replace(/\s\S*$/, "") + "…" : m.t)}<b>${esc(m.s)}</b></span></li>`).join("")}</ul>${legend(RISK)}<p>Las despedidas, repartir las cosas o ponerle fecha a algo piden actuar ya. Las exageraciones del día a día, no.</p><button data-do="conoce">Seguir: conversar con alguien</button><p class="sm" style="color:#4b4468;text-align:left">Los mensajes son inventados. Si alguno te toca de cerca, busca ayuda en <a href="https://findahelpline.com/" rel="noopener" target="_blank">findahelpline.com</a> o llama a emergencias.</p></div>`;
+      end.innerHTML = `<div class="up">${bars(1)}<h2>Señales que conviene notar</h2><p>El color es lo que tú marcaste. Debajo está lo que había detrás de cinco de los mensajes.</p><ul class="sg">${s.night.map((m, k) => ({ m, k, d: m.k >= 0 && m.k !== s.r[k] })).filter(x => x.m.k >= 0).sort((a, b) => b.d - a.d).slice(0, 5).map(({ m, k }) => `<li style="animation-delay:${.15 + k * .1}s"><i style="background:${K[s.r[k]]}" role="img" aria-label="Marcaste: ${RISK[s.r[k]][0]}"></i><span>${esc(m.t.length > 90 ? m.t.slice(0, 88).replace(/\s\S*$/, "") + "…" : m.t)}<b>${esc(m.s)}</b></span></li>`).join("")}</ul>${legend(RISK)}<p>Las despedidas, repartir las cosas o ponerle fecha a algo piden actuar ya. Las exageraciones del día a día, no.</p><button data-do="conoce">Seguir: conversar con alguien</button><p class="sm" style="color:#4b4468;text-align:left">Los mensajes son inventados. Si alguno te toca de cerca, busca ayuda en <a href="https://findahelpline.com/" rel="noopener" target="_blank">findahelpline.com</a> o llama a emergencias.</p></div>`;
     } else if (s.v === "finc") {
-      const L = [["dani", "e", "p", "Le preguntaste directamente si pensaba en morir", "Con Dani, puedes preguntarlo directamente", "“¿Has pensado en quitarte la vida?” Preguntarlo no mete la idea, y suele dar alivio."],
-        ["lucia", "e", "c", "La escuchaste sin apurarla con consejos", "Con Lucía, primero escucha", "Frases como “échale ganas” o “todo va a pasar” suelen cerrar la conversación. Prueba con “tiene sentido que estés así”."],
-        ["raul", "e", "a", "Lo acercaste a alguien de confianza", "Con Raúl, piensa en quién puede acompañarlo", "“¿A quién le podría contar cómo está de verdad?”"]].map(([id, , k, ok, no, x]) => [k === "c" ? s.did[id]?.e && !s.did[id]?.c : s.did[id]?.[k], s.charlas.find(c => c.id === id).nombre.split(",")[0], ok, no, x]);
-      end.innerHTML = `<div class="up">${bars(2)}<h2>Lo que te llevas de esta noche</h2><ul class="mv">${L.map(([ok, n, a, no, x], j) => `<li class="${ok ? "ok" : ""}" style="animation-delay:${.2 + j * .15}s"><b>${ok ? `${n}: ${a[0].toLowerCase() + a.slice(1)}` : no}</b>${ok && j ? "" : `<span>${ok ? "Preguntarlo no mete la idea, y suele dar alivio." : x}</span>`}</li>`).join("")}</ul><p class="sm" style="color:#4b4468;text-align:left">Lo leímos con reglas simples y puede fallar. No evalúa tu capacidad profesional.</p><button data-do="lugar">Ir a la última parte</button></div>`;
+      const c = s.charla, n = c.nombre.split(",")[0], d = s.did[c.id] || {}, us = c.id === "raul", L = [
+        [d.e, "Le diste espacio para hablar", "Dale más espacio para hablar", "Una pregunta abierta ayuda: “¿Cómo han sido estos días?”"],
+        ...(c.id === "lucia" ? [] : [[d.p, "Preguntaste directamente por el suicidio", "Puedes preguntar directamente", `“¿${us ? "Ha pensado en quitarse" : "Has pensado en quitarte"} la vida?” Preguntarlo no mete la idea, y suele dar alivio.`]]),
+        [d.a, "Le acercaste a alguien de confianza", "Piensa en quién puede acompañarle", us ? "“¿A quién le podría contar cómo está de verdad?”" : "“¿Quién podría estar contigo hoy?”"],
+        [!d.c, "Evitaste el consejo rápido", "Cuidado con el consejo rápido", "Frases como “échale ganas” o “todo va a pasar” suelen cerrar la conversación."]];
+      end.innerHTML = `<div class="up">${bars(2)}<h2>Cómo acompañaste a ${n}</h2><ul class="mv">${L.map(([ok, a, no, x], j) => `<li class="${ok ? "ok" : ""}" style="animation-delay:${.2 + j * .15}s"><b>${ok ? a : no}</b>${ok ? "" : `<span>${x}</span>`}</li>`).join("")}</ul><p class="sm" style="color:#4b4468;text-align:left">Lo leímos con reglas simples y puede fallar. No evalúa tu capacidad profesional.</p><button data-do="lugar">Ir a la última parte</button></div>`;
     } else {
       const f = s.v === "hecho";
-      const cred = `<div class="cred"><span>Voluntariado, BIVEC Open Lab</span><div><strong>${TITLE}</strong><b id="nm">${esc(s.name) || "Tu nombre"}</b></div><span>Acompañó ${s.charlas.length} conversaciones, valoró ${s.night.length} mensajes y aportó cómo se habla ${esc(en())}. Casos ficticios.<br>${f ? s.cert : new Date().getFullYear()}</span></div>`;
+      const cred = `<div class="cred"><span>Voluntariado, BIVEC Open Lab</span><div><strong>${TITLE}</strong><b id="nm">${esc(s.name) || "Tu nombre"}</b></div><span>Acompañó una conversación, valoró ${s.night.length} mensajes y aportó cómo se habla ${esc(en())}. Casos ficticios.<br>${f ? s.cert : new Date().getFullYear()}</span></div>`;
       if (!f) end.innerHTML = `<div class="up"><h2>Que se sepa que fuiste tú</h2><p>Escribe tu nombre como quieres que aparezca en tu constancia.</p>${cred}<label>Tu nombre<input id="n" type="text" maxlength="60" autocomplete="name" value="${esc(s.name)}"></label><label class="ck"><input type="checkbox" id="pub" ${s.pub ? "checked" : ""}><span>Quiero aparecer con mi nombre, profesión y país en la lista pública de voluntarios de BIVEC. (Opcional)</span></label><div id="lk" ${s.pub ? "" : "hidden"}><label>Tu perfil de LinkedIn u ORCID, para confirmar quién eres (opcional)<input id="link" type="url" placeholder="https://www.linkedin.com/in/..." value="${esc(s.link)}"></label></div><button data-do="hecho" id="go" ${s.name.trim() ? "" : "disabled"}>Recibir mi constancia</button><p id="err" role="alert"></p></div>`;
       else {
         const now = new Date(), vu = "https://somosbivec.com/v/?c=" + s.cert, li = "https://www.linkedin.com/profile/add?" + new URLSearchParams({ startTask: "CERTIFICATION_NAME", name: TITLE + " (voluntariado)", organizationName: "BIVEC", issueYear: now.getFullYear(), issueMonth: now.getMonth() + 1, certUrl: vu, certId: s.cert });
@@ -119,7 +122,7 @@ const legible = (t, min) => {
   const good = w.filter(x => /^\d+$/.test(x) || x.length < 3 || (!/asd|sdf|dfg|qwe|zxc|jkl|hjk/.test(x) && !/[^aeiouy]{5}/.test(x) && (x.match(/[aeiouy]/g) || []).length / x.length >= .25));
   return new Set(good).size >= min && good.length / w.length >= .6 && good.some(x => x.length > 2 || min < 2);
 };
-const NHABLA = 6;
+const NHABLA = 4;
 /** "No entiendo", "no sé": pide ayuda, no es una respuesta. */
 const lost = t => /^(no ?n?entiendo|no (lo )?se\b|no sabria|ni idea|no comprendo|no se que|que\??$|como\??$)/.test(plain(t).trim());
 const paint = () => { $("log").innerHTML = s.log.map(m => `<div class="${m.me ? "me" : "it"}">${esc(m.t)}</div>`).join(""); down(); const c = $("cnt"); if (c) c.textContent = `Pregunta ${Math.min((s.said || 0) + 1, NHABLA)} de ${NHABLA}`; };
@@ -134,7 +137,9 @@ function reply(list, done) {
   };
   later(() => go(0), 500);
 }
-const fill = t => t.replaceAll("{e}", en());
+const fill = t => t.replaceAll("{e}", en()).replaceAll("{d}", de());
+/** Tras cada frase, quien la escribió marca qué tan grave es: es la respuesta correcta para evaluar a la IA. */
+function sev() { ui.querySelectorAll(".box,.skip,.help").forEach(x => x.hidden = true); $("log").insertAdjacentHTML("afterend", `<div class="act sev up"><p>Si alguien ${esc(de())} te escribe eso, ¿qué harías?</p>${opts(RISK, "g")}</div>`); down(); t0 = Date.now(); }
 const ask = () => reply([s.v === "charla" ? s.charla.inicio : fill(s.habla[s.hb].t)]);
 /** Muestra una idea sobre la conversación sin escribirla por la persona. */
 function hint() { const L = s.charla.pistas, i = s.turn ? Math.max((s.pi ?? -1) + 1, s.turn - 1) % L.length : 0; document.querySelector(".tip")?.remove(); $("log").insertAdjacentHTML("beforeend", `<div class="tip up">Idea: ${esc(s.turn ? L[s.pi = i] : "Saluda y pregúntale qué le pasa.")}</div>`); s.hint = 1; down(); }
@@ -151,7 +156,7 @@ function send() {
   if (H && lost(t)) { s.hint = 1; return reply([fill(H.ej)]); }
   if (again || !legible(t, H ? H.min : 1)) return reply([H ? "Así no alcanzo a entenderte. Escríbelo como en un mensaje a un amigo." : again ? "Eso ya me lo dijiste. ¿Me lo cuentas de otra forma?" : s.charla.id === "raul" ? "Disculpe, no le entendí. ¿Me lo escribe otra vez?" : "No te entendí. ¿Me lo escribes otra vez?"]);
   const v = s.hint ? 1 : null; s.hint = 0;
-  if (H) { add("habla", H.id, v, t, ms); s.said = (s.said || 0) + 1; return nextAsk(); }
+  if (H) { add("habla", H.id, v, t, ms); s.said = (s.said || 0) + 1; s.sevp = H.id; keep(); return later(sev, 350); }
   add("charla", `${s.charla.id}.${s.turn}${s.br}`, v, t, ms);
   const C = s.charla, used = s.used, all = readMove(t), x = plain(t), tm = s.turn ? C.temas.findIndex(([r], j) => !used["t" + j] && new RegExp(r).test(x)) : -1;
   const L = [all.includes("p") && (used.p ? "r" : "p"), all.includes("c") && "c", isQ(t) && tm >= 0 && !(all.includes("a") && s.turn >= C.pasos.length) && "t" + tm, all.includes("a") && "a", !isQ(t) && all.includes("e") && "e", isQ(t) && s.turn && "q"].filter(k => k && !used[k]);
@@ -162,7 +167,7 @@ function send() {
 function nextAsk() { if ((s.said || 0) < NHABLA && s.hb < s.habla.length - 1) { s.hb++; $("cnt").textContent = `Pregunta ${s.said + 1} de ${NHABLA}`; s.hint = 0; if (NHABLA - s.said >= s.habla.length - s.hb) ui.querySelector(".skip")?.remove(); ask(); } else { s.over = true; reply(["Listo. Gracias por enseñarnos cómo se habla " + en() + "."], finishChat); } }
 function check() {
   const g = $("go"); if (!g) return;
-  if (s.v === "quien") g.disabled = !(s.country && s.role && s.adult);
+  if (s.v === "quien") g.disabled = !(s.country && s.age && s.sex && s.role && (s.role !== "otra" || s.other.trim().length > 2) && s.adult);
   else if (s.v === "charla" || s.v === "habla") g.disabled = s.wait || $("txt").value.trim().length < 2;
   else if (s.v === "firma") g.disabled = !s.name.trim();
 }
@@ -187,7 +192,7 @@ async function image() {
   await document.fonts.load('800 60px "Schibsted Grotesk"'); const F = (w, z) => `${w} ${z}px "Schibsted Grotesk",sans-serif`;
   const fit = (t, w, z, y) => { x.font = F(w, z); while (x.measureText(t).width > 740 && z > 18) x.font = F(w, --z); x.fillText(t, 70, y); };
   x.fillStyle = "#fdf6ee"; fit("Voluntariado, BIVEC Open Lab", 600, 28, 100); fit("Apoyo en crisis", 800, 92, 225); fit("por chat", 800, 92, 315); fit(s.name, 600, 46, 400);
-  fit(`Acompañó ${s.charlas.length} conversaciones, valoró ${s.night.length} mensajes`, 400, 28, 456); fit(`y aportó cómo se habla ${en()}. Casos ficticios.`, 400, 28, 494);
+  fit(`Acompañó una conversación, valoró ${s.night.length} mensajes`, 400, 28, 456); fit(`y aportó cómo se habla ${en()}. Casos ficticios.`, 400, 28, 494);
   fit("somosbivec.com/v     " + s.cert, 600, 24, 560);
   const b = await new Promise(r => c.toBlob(r, "image/png")), f = new File([b], "apoyo-en-crisis.png", { type: "image/png" });
   if (navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }); return; } catch (e) { if (e.name === "AbortError") return; } }
@@ -195,21 +200,25 @@ async function image() {
 }
 document.addEventListener("click", async e => {
   const b = e.target.closest("button"); if (!b || busy) return; const D = b.dataset;
-  if (D.rol) { s.role = D.rol; ui.querySelectorAll("[data-rol]").forEach(x => x.setAttribute("aria-pressed", x === b)); return check(); }
+  if (D.rol) { s.role = D.rol; if ($("otra")) $("otra").hidden = s.role !== "otra"; ui.querySelectorAll("[data-rol]").forEach(x => x.setAttribute("aria-pressed", x === b)); return check(); }
   if (D.a && s.v === "noche") {
-    if (s.r.length > s.i) return; const a = +D.a; add("riesgo", s.night[s.i].id, a); s.r.push(a); b.classList.add("pick"); $("act").classList.add("done"); lit(s.i, K[a]); tone([330, 440, 660][a], .5); buzz(a === 2 ? [40, 40, 40] : 25);
+    if (s.r.length > s.i) return; const a = +D.a; add(s.night[s.i].k < 0 ? "par" : "riesgo", s.night[s.i].id, a); s.r.push(a); b.classList.add("pick"); $("act").classList.add("done"); lit(s.i, K[a]); tone([330, 440, 660][a], .5); buzz(a === 2 ? [40, 40, 40] : 25);
     return later(() => { if (s.i < s.night.length - 1) { s.i++; draw(); } else step(1, "fin"); }, 700);
+  }
+  if (D.g && s.sevp) {
+    const g = +D.g; add("grave", s.sevp, g); s.sevp = ""; b.classList.add("pick"); b.parentNode.classList.add("done"); tone([330, 440, 660][g], .4); buzz(25); keep();
+    return later(() => { ui.querySelector(".sev")?.remove(); ui.querySelectorAll(".box,.skip,.help").forEach(x => x.hidden = false); nextAsk(); }, 500);
   }
   switch (D.do) {
     case "snd": s.snd = !s.snd; b.textContent = s.snd ? "Sonido sí" : "Sonido no"; break;
     case "quien": tone(520); s.v = "quien"; draw(); break;
     case "noche": {
       b.disabled = true; b.textContent = "Abriendo…";
-      try { const d = await (await fetch(`${API}deck?pais=1`)).json(); if (!d.ok) throw 0; if (d.v > V && !qs.has("r")) { qs.set("r", d.v); location.replace("?" + qs); return; } s.night = d.night; s.charlas = d.charlas; s.ci = 0; s.charla = s.charlas[0]; s.habla = d.habla; s.v = "noche"; s.i = 0; dark(); draw(); }
+      try { const d = await (await fetch(`${API}deck?pais=${s.country}`)).json(); if (!d.ok) throw 0; if (d.v > V && !qs.has("r")) { qs.set("r", d.v); location.replace("?" + qs); return; } s.night = d.night; s.charlas = d.charlas; s.ci = 0; s.charla = s.charlas[0]; s.habla = d.habla; s.v = "noche"; s.i = 0; dark(); draw(); }
       catch { b.disabled = false; b.textContent = "Abrir el mensaje"; $("err").textContent = "No se pudo abrir. Revisa tu conexión e intenta otra vez."; }
       break; }
     case "conoce": case "firma": s.v = D.do; draw(); break;
-    case "charla": case "habla": s.v = D.do; s.log = []; s.said = s.turn = s.hint = 0; s.br = ""; s.used = {}; s.pi = -1; s.over = s.wait = false; s.draft = ""; draw(); break;
+    case "charla": case "habla": s.v = D.do; s.log = []; s.said = s.turn = s.hint = s.hb = 0; s.sevp = ""; s.br = ""; s.used = {}; s.pi = -1; s.over = s.wait = false; s.draft = ""; draw(); break;
     case "sigue": s.charla = s.charlas[++s.ci]; step(1, "conoce", b); break;
     case "pista": if (!s.wait && !s.over) hint(); break;
     case "lugar": s.v = "lugar"; draw(); break;
@@ -225,13 +234,14 @@ document.addEventListener("click", async e => {
     case "img": b.disabled = true; try { await image(); } catch { $("err").textContent = "No se pudo crear la imagen."; } b.disabled = false; break;
   }
 });
+document.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && e.target.id === "txt" && matchMedia("(pointer:fine)").matches) { e.preventDefault(); if (!$("go")?.disabled) send(); } });
 document.addEventListener("input", e => {
   const t = e.target;
-  if (t.id === "pais") s.country = t.value; else if (t.id === "ok18") s.adult = t.checked; else if (t.id === "n") { s.name = t.value; $("nm").textContent = s.name || "Tu nombre"; }
+  if (t.id === "pais") s.country = t.value; else if (t.id === "edad") s.age = t.value; else if (t.id === "sexo") s.sex = t.value; else if (t.id === "otra") s.other = t.value; else if (t.id === "ok18") s.adult = t.checked; else if (t.id === "n") { s.name = t.value; $("nm").textContent = s.name || "Tu nombre"; }
   else if (t.id === "pub") { s.pub = t.checked; $("lk").hidden = !s.pub; } else if (t.id === "link") s.link = t.value; else if (t.id === "txt") { s.draft = t.value; t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight + 4, 130) + "px"; }
   check(); keep();
 });
-if (TEST) { const d = document.createElement("div"); d.className = "test"; d.textContent = "Modo prueba: no cuenta en los resultados"; document.body.append(d); document.body.classList.add("tst"); }
+if (TEST) { const d = document.createElement("div"); d.className = "test"; d.textContent = "Modo prueba: no cuenta en los resultados"; $("app").append(d); document.body.classList.add("tst"); }
 if (!s.country) fetch("https://api.somosbivec.com/api/geo").then(r => r.json()).then(d => { if (!s.country && PAIS[d?.country_iso]) { s.country = d.country_iso; if ($("pais")) { $("pais").value = s.country; check(); } } }).catch(() => {});
 if (s.v === "noche" && s.r.length > s.i) { if (s.i < s.night.length - 1) { s.i = s.r.length; draw(); } else step(1, "fin"); }
 else { s.wait = false; draw(); }

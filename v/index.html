@@ -285,7 +285,7 @@
       <div class="bvc-nav-item" data-dd="comunidad">
         <button type="button" class="bvc-nav-trigger" aria-expanded="false" aria-controls="bvcDdComm">Más <svg class="bvc-chev" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
         <div id="bvcDdComm" class="bvc-dd bvc-dd-narrow" role="region" aria-label="Recursos y transparencia">
-          <a class="bvc-dd-a" href="/voluntariado/"><strong>Voluntariado científico (10 min)</strong><span>Audita IA, tests y líneas en 22 países</span></a>
+          <a class="bvc-dd-a" href="/voluntariado/"><strong>Voluntariado en línea (8 min)</strong><span>Ayuda a que la IA entienda a tu país</span></a>
           <a class="bvc-dd-a" href="/colaborar/"><strong>Colaborar con baremos y tesis</strong><span>Valida tu base en el navegador</span></a>
           <a class="bvc-dd-a" href="/v/"><strong>Verificar constancia (QR)</strong><span>Comprueba códigos y sellos de estudio</span></a>
           <a class="bvc-dd-a" href="/nosotros/"><strong>Acerca del proyecto y ética</strong><span>Autoría, fuentes primarias y revisión abierta</span></a>
@@ -850,7 +850,7 @@
           code: sc.cert, seal: "", cutShort: fmtShortDate(sc.created_at), title: "Apoyo en crisis por chat", instrument: "Apoyo en crisis por chat", isIndividual: true, cryptoOk: false,
           kpis: [
             { label: "Mensajes valorados", val: String(sc.casos), note: "Casos ficticios", ok: true },
-            { label: "Conversaciones", val: String(sc.charla), note: "Mensajes escritos", ok: true },
+            { label: "Conversación", val: String(sc.charla), note: "Mensajes escritos", ok: true },
             { label: "País", val: String(sc.country === "XX" ? "Otro" : sc.country), note: "Declarado" },
             { label: "Fecha (UTC)", val: fmtShortDate(sc.created_at), note: "" }
           ],
@@ -862,7 +862,7 @@
             ["Fecha de emisión (UTC)", "<strong>" + esc(fmtUtc(sc.created_at)) + "</strong>"]
           ].concat(sc.is_test ? [["Aviso", "<strong>Constancia de prueba. No cuenta en los resultados.</strong>"]] : []),
           privacyNote: "Esta constancia confirma la participación y sus fechas. El nombre solo aparece si la persona aceptó publicarlo y BIVEC lo confirmó.",
-          summaryLine: "Constancia verificada en vivo · " + sc.casos + " mensajes valorados y conversaciones de apoyo"
+          summaryLine: "Constancia verificada en vivo · " + sc.casos + " mensajes valorados y una conversación de apoyo"
         });
         return;
       }

@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8"><title>Apoyo en crisis por chat | BIVEC Open Lab</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://somosbivec.com/segunda-mirada/">
-<meta name="description" content="Son las 02:30 y alguien te escribe. ¿Qué harías? Un voluntariado de unos 10 minutos sobre apoyo en crisis por chat.">
+<meta name="description" content="Son las 02:30 y alguien te escribe. ¿Qué harías? Un voluntariado de unos 8 minutos sobre apoyo en crisis por chat.">
 <meta property="og:title" content="Son las 02:30. Alguien te escribe. ¿Qué harías?"><meta property="og:description" content="Conversa con alguien que no puede dormir y enséñale a la IA cómo se habla en tu país.">
 <meta property="og:image" content="https://somosbivec.com/segunda-mirada/og.png"><meta property="og:url" content="https://somosbivec.com/segunda-mirada/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico"><meta name="theme-color" content="#0d0b2b">
@@ -19,7 +19,6 @@ button:active{transform:scale(.96)}button:focus-visible,input:focus-visible{outl
 #scene{position:fixed;inset:0;width:100%;height:100%}#cam{transition:transform 1.5s cubic-bezier(.65,0,.2,1)}#dawn{opacity:0;transition:opacity 2.4s}
 .st{animation:tw 3s infinite alternate}@keyframes tw{to{opacity:.15}}.call{animation:call 1.4s infinite}@keyframes call{50%{opacity:.35}}
 .w rect.l{transition:fill 1s}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 #ui{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:20px 18px max(22px,env(safe-area-inset-bottom));max-width:560px;margin:auto}
 .up{animation:up .6s cubic-bezier(.2,.9,.3,1.1) both}@keyframes up{from{opacity:0;transform:translateY(34px)}}
@@ -56,18 +55,25 @@ details{font-size:14px;color:#4b4468;margin:4px 0 12px}summary{cursor:pointer;mi
 #ui.cv{justify-content:flex-start;padding-top:78px;gap:10px;overflow:hidden}.tst #ui.cv{padding-top:96px}#ui.cv .hud{align-items:flex-start}
 .log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:6px 0}.log>:first-child{margin-top:auto}.log div{max-width:84%;padding:11px 15px;border-radius:20px;font-size:17px;line-height:1.38;overflow-wrap:anywhere;flex:none}
 .log .it{align-self:flex-start;background:#fdf6ee;color:#1a1538;border-bottom-left-radius:5px}.log .me{align-self:flex-end;background:#6a4bb8;color:#fff;border-bottom-right-radius:5px}
-@media(min-width:900px){#ui.cv,#ui:has(.intro:not(.day)){background:#0d0b2bc4;padding-left:28px;padding-right:28px}#ui.cv .hud{left:28px;right:28px}}
 .back{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-size:15px;font-weight:600;margin-bottom:6px}
-@media(min-width:900px) and (min-height:640px){#ui{padding-bottom:5vh}.act button,.go{min-height:60px}}
 .log .tip{align-self:center;max-width:94%;background:#ffd08a;color:#1a1538;font-size:16px;border-radius:14px}
 .box{display:flex;gap:8px;align-items:flex-end;flex:none}.box textarea{min-height:52px;height:52px;resize:none;margin:0;border-radius:18px;color-scheme:light}.box button{flex:none;min-height:52px}.box button:disabled{opacity:.45}
 #ui>.skip{background:none;color:var(--ink);min-height:44px;font-size:15px;text-shadow:0 1px 8px #0d0b2b}#ui .help{margin:0;font-size:13px}#ui .help a{color:var(--warm)}#nx{flex:none}
 .sg,.mv{list-style:none;margin:18px 0;padding:0}.sg li{display:flex;gap:12px;padding:12px 0;border-top:1px solid #e3d8e6;font-size:15px;line-height:1.35;animation:up .5s both}.sg i{width:14px;border-radius:7px;flex:none}.sg span{color:#4b4468}.sg b{display:block;color:#1a1538;font-size:17px;margin-top:3px}
 .mv li{padding:14px 0 14px 38px;position:relative;border-top:1px solid #e3d8e6;animation:up .5s both}.mv li::before{content:"";position:absolute;left:4px;top:18px;width:18px;height:18px;border-radius:50%;border:3px solid #a68fb5}.mv .ok::before{background:#1f8a5b;border-color:#1f8a5b}.mv b{display:block;line-height:1.3}.mv span{color:#4b4468;font-size:15px}
 .cred strong{display:block;font-size:19px;margin:14px 0 2px}.cred>span:last-child{margin-top:16px;font-size:15px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.msg span{opacity:1}}
+/* Con "reducir movimiento" se quitan los desplazamientos y destellos, no los fundidos ni el ritmo de la conversación. */
+@media (prefers-reduced-motion:reduce){.up{animation-name:fade}.call,.st,.go,.cred::after{animation:none}.cred{animation-name:fade}#cam{transition:none}button{transition:none}}@keyframes fade{from{opacity:0}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sev p{text-align:center;font-weight:600;text-shadow:0 1px 8px #0d0b2b}.sev button{min-height:54px}
+/* En pantallas grandes se ve en vertical, como en el celular. */
+#app{position:fixed;inset:0;overflow:hidden}
+@media(min-width:700px) and (min-height:560px){
+body{background:radial-gradient(120% 90% at 50% 110%,#54357d,#1b1547 55%,#0d0b2b)}
+#app{inset:auto;left:50%;top:50%;width:420px;height:min(860px,94vh);transform:translate(-50%,-50%);border-radius:38px;box-shadow:0 40px 120px #0009,0 0 0 8px #07061a,0 0 0 9px #4a3f8a}
+#ui{height:100%;padding-top:24px}h1{font-size:42px}h2{font-size:34px}.day h1{font-size:36px}.sheet h2{font-size:28px}.msg{font-size:23px}.msg.long{font-size:19px}.cred b{font-size:30px}#end{padding-top:150px}.intro{padding-top:20px}
+}
 </style></head><body>
-<svg id="scene" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
-<main id="ui" aria-live="polite"></main><section id="end" hidden></section>
+<div id="app"><svg id="scene" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+<main id="ui" aria-live="polite"></main><section id="end" hidden></section></div>
 <noscript><p style="position:relative;padding:20px">Este reto necesita JavaScript.</p></noscript>
-<script src="./app.js?v=7"></script></body></html>
+<script src="./app.js?v=8"></script></body></html>
