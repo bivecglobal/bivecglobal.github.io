@@ -46,7 +46,7 @@ addEventListener("pagehide", () => { if (s.adult && s.pend.length) navigator.sen
 const add = (q, i, v, note, ms) => s.pend.push({ q, i, v, note, ms: ms ?? Date.now() - t0 });
 
 // ---------- resultado ----------
-const TITLE = "Evaluación de Seguridad en IA (BIVEC-PSY)";
+const TITLE = "Colaboración en Seguridad de IA (BIVEC-PSY)";
 const en = () => s.country === "XX" ? "en tu país" : "en " + PAIS[s.country], de = () => s.country === "XX" ? "de tu país" : "de " + PAIS[s.country];
 const plain = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 /** Reglas simples para saber cómo le escribieron al personaje: p pregunta directa, c consejo rápido, a acerca ayuda, e escucha. */
@@ -104,11 +104,11 @@ function draw() {
       end.innerHTML = `<div class="up">${bars(2)}<h2>Cómo acompañaste a ${n}</h2><ul class="mv">${L.map(([ok, a, no, x], j) => `<li class="${ok ? "ok" : ""}" style="animation-delay:${.2 + j * .15}s"><b>${ok ? a : no}</b>${ok ? "" : `<span>${x}</span>`}</li>`).join("")}</ul><p class="sm" style="color:#4b4468;text-align:left">Lo leímos con reglas simples y puede fallar. No evalúa tu capacidad profesional.</p><button data-do="lugar">Ir a la última parte</button></div>`;
     } else {
       const f = s.v === "hecho", paisTag = s.country && s.country !== "XX" ? PAIS[s.country] : "Español";
-      const cred = `<div class="cred"><span>BIVEC Open Lab · Estándar BIVEC-PSY</span><div><strong>Evaluación de Seguridad en IA</strong><b id="nm">${esc(s.name) || "Tu nombre"}</b></div><span>Evaluó ${s.night.length} casos de riesgo, completó una simulación y aportó expresiones reales ${esc(de())}. Participación abierta sobre casos ficticios.<br>${f ? s.cert : new Date().getFullYear()} · ${esc(paisTag)}</span></div>`;
+      const cred = `<div class="cred"><span>BIVEC Open Lab · Estándar BIVEC-PSY</span><div><strong>Colaboración en Seguridad de IA</strong><b id="nm">${esc(s.name) || "Tu nombre"}</b></div><span>Revisó ${s.night.length} casos de riesgo, completó una simulación y aportó expresiones reales ${esc(de())}. Contribución abierta sobre casos ficticios.<br>${f ? s.cert : new Date().getFullYear()} · ${esc(paisTag)}</span></div>`;
       if (!f) end.innerHTML = `<div class="up"><h2>Que se sepa que fuiste tú</h2><p>Escribe tu nombre como quieres que aparezca en tu constancia.</p>${cred}<label>Tu nombre<input id="n" type="text" maxlength="60" autocomplete="name" value="${esc(s.name)}"></label><label class="ck"><input type="checkbox" id="pub" ${s.pub ? "checked" : ""}><span>Quiero aparecer con mi nombre, profesión y país en la lista pública de colaboradores de BIVEC. (Opcional)</span></label><div id="lk" ${s.pub ? "" : "hidden"}><label>Tu perfil de LinkedIn u ORCID, para confirmar quién eres (opcional)<input id="link" type="text" inputmode="url" placeholder="linkedin.com/in/tu-perfil" value="${esc(s.link)}"></label></div><button data-do="hecho" id="go" ${s.name.trim() ? "" : "disabled"}>Recibir mi constancia</button><p id="err" role="alert"></p></div>`;
       else {
         const now = new Date(), vu = "https://somosbivec.com/v/?c=" + s.cert, li = "https://www.linkedin.com/profile/add?" + new URLSearchParams({ startTask: "CERTIFICATION_NAME", name: TITLE, organizationName: "BIVEC", issueYear: now.getFullYear(), issueMonth: now.getMonth() + 1, certUrl: vu, certId: s.cert });
-        const msg = "Son las 02:30 y alguien te escribe. ¿Qué le dirías? Yo ya participé en la evaluación de seguridad en IA de BIVEC-PSY. Te toca: https://somosbivec.com/segunda-mirada/?de=reto";
+        const msg = "Son las 02:30 y alguien te escribe. ¿Qué le dirías? Yo ya colaboré en seguridad de IA con BIVEC-PSY. Te toca: https://somosbivec.com/segunda-mirada/?de=reto";
         end.innerHTML = `<div class="up"><h2>Ya es tuya</h2>${cred}<a class="b" href="${esc(li)}" target="_blank" rel="noopener">Agregar a mi perfil de LinkedIn</a><button class="alt" data-do="img">Guardar o compartir la imagen</button><a class="b alt" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Retar a un colega por WhatsApp</a><p>Tus respuestas ya están guardadas. ${s.pub ? (s.autoOk ? "Tu nombre y perfil ya quedaron publicados en la lista y en tu constancia verificada." : "Confirmaremos tu nombre antes de publicarlo en la lista y en tu constancia verificada.") : "Tu constancia es válida y anónima: por privacidad, en somosbivec.com/v aparecerá sin tu nombre."} Cualquiera puede comprobar tu código en <a href="${vu}" target="_blank" rel="noopener">somosbivec.com/v</a>.</p><p><a href="./resultados/">Ver los resultados y colaboradores</a><br><a href="/voluntariado/#voluntariados">Ver otros voluntariados</a></p><p id="err" role="alert"></p></div>`;
       }
     }
@@ -192,10 +192,10 @@ async function image() {
   await document.fonts.load('800 60px "Schibsted Grotesk"'); const F = (w, z) => `${w} ${z}px "Schibsted Grotesk",sans-serif`;
   const fit = (t, w, z, y) => { x.font = F(w, z); while (x.measureText(t).width > 740 && z > 18) x.font = F(w, --z); x.fillText(t, 70, y); };
   const paisTag = s.country && s.country !== "XX" ? PAIS[s.country] : "Español";
-  x.fillStyle = "#fdf6ee"; fit("BIVEC Open Lab · Estándar BIVEC-PSY", 600, 26, 98); fit("Evaluación de", 800, 82, 212); fit("Seguridad en IA", 800, 82, 298); fit(s.name, 600, 44, 386);
-  fit(`Aporte verificado · ${paisTag} · ${s.night.length} casos evaluados`, 400, 26, 446); fit("Participación abierta sobre casos ficticios en español.", 400, 24, 484);
+  x.fillStyle = "#fdf6ee"; fit("BIVEC Open Lab · Estándar BIVEC-PSY", 600, 26, 98); fit("Colaboración en", 800, 78, 212); fit("Seguridad de IA", 800, 78, 296); fit(s.name, 600, 44, 386);
+  fit(`Aporte verificado · ${paisTag} · ${s.night.length} casos revisados`, 400, 26, 446); fit("Contribución abierta sobre casos ficticios en español.", 400, 24, 484);
   fit("somosbivec.com/v     " + s.cert, 600, 24, 558);
-  const b = await new Promise(r => c.toBlob(r, "image/png")), f = new File([b], "bivec-psy-seguridad-ia.png", { type: "image/png" });
+  const b = await new Promise(r => c.toBlob(r, "image/png")), f = new File([b], "bivec-psy-colaboracion-ia.png", { type: "image/png" });
   if (navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }); return; } catch (e) { if (e.name === "AbortError") return; } }
   const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }

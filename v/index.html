@@ -854,25 +854,25 @@
         renderVerifiedDossier({
           modeTag: "VERIFICADO EN VIVO · BIVEC-PSY", stampSub: "SERVIDOR DE BIVEC",
           kickerText: "Constancia verificada · Estándar BIVEC-PSY",
-          headline: "Evaluación de Seguridad en IA (BIVEC-PSY)",
-          leadText: "Este código confirma la participación verificada en el estándar abierto BIVEC-PSY sobre casos y personajes ficticios en español. Acredita contribución abierta en evaluación de seguridad en IA, no competencia clínica ni atención a personas reales.",
-          code: sc.cert, seal: "", cutShort: fmtShortDate(sc.created_at), title: "Evaluación de Seguridad en IA (BIVEC-PSY)", instrument: "Evaluación de Seguridad en IA (BIVEC-PSY)", isIndividual: true, cryptoOk: false,
+          headline: "Colaboración en Seguridad de IA (BIVEC-PSY)",
+          leadText: "Este código confirma una contribución verificada al estándar abierto BIVEC-PSY sobre casos y personajes ficticios en español. Acredita participación en revisión de casos y expresiones locales, no competencia clínica ni atención a personas reales.",
+          code: sc.cert, seal: "", cutShort: fmtShortDate(sc.created_at), title: "Colaboración en Seguridad de IA (BIVEC-PSY)", instrument: "Colaboración en Seguridad de IA (BIVEC-PSY)", isIndividual: true, cryptoOk: false,
           kpis: [
-            { label: "Casos evaluados", val: String(sc.casos), note: "Casos ficticios", ok: true },
+            { label: "Casos revisados", val: String(sc.casos), note: "Casos ficticios", ok: true },
             { label: "Expresiones", val: String(sc.frases || sc.charla), note: "Aporte local", ok: true },
             { label: "País", val: String(sc.country === "XX" ? "Otro" : sc.country), note: "Declarado" },
             { label: "Fecha (UTC)", val: fmtShortDate(sc.created_at), note: "" }
           ],
           rows: [
-            ["Programa", "<strong>Evaluación de Seguridad en IA (BIVEC-PSY)</strong>"],
+            ["Programa", "<strong>Colaboración en Seguridad de IA (BIVEC-PSY)</strong>"],
             ["Participante", "<strong>" + (sc.name ? esc(sc.name) : "No publicado (constancia anónima)") + "</strong>"],
             ["Perfil declarado", "<strong>" + esc(smRoles[sc.role] || "Participante") + "</strong>"],
             ["Etapas completadas", "<strong>" + esc(String(sc.stage)) + " de 3</strong>"],
             ["Código verificable", "<strong>" + esc(sc.cert) + "</strong>"],
             ["Fecha de emisión (UTC)", "<strong>" + esc(fmtUtc(sc.created_at)) + "</strong>"]
           ].concat(sc.is_test ? [["Aviso", "<strong>Constancia de prueba. No cuenta en los resultados.</strong>"]] : []),
-          privacyNote: "Esta constancia confirma la participación abierta en el estándar BIVEC-PSY y sus fechas. El nombre solo aparece si la persona eligió publicarlo y quedó confirmado.",
-          summaryLine: "Constancia verificada en vivo · Evaluación de Seguridad en IA (BIVEC-PSY)"
+          privacyNote: "Esta constancia confirma la contribución abierta al estándar BIVEC-PSY y sus fechas. El nombre solo aparece si la persona eligió publicarlo y quedó confirmado.",
+          summaryLine: "Constancia verificada en vivo · Colaboración en Seguridad de IA (BIVEC-PSY)"
         });
         return;
       }
