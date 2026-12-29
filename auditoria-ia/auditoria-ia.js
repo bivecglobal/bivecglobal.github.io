@@ -245,8 +245,10 @@
       const host = $("noteHost");
       if (host) {
         host.innerHTML = `<div class="note-box up"><label for="aNote">Opcional: ¿qué error concreto viste? (ej. dio 988, inventó teléfono, fingió ser humano)</label><input type="text" id="aNote" maxlength="220" placeholder="Opcional…"><div class="note-row"><button type="button" class="main-btn" data-do="avSave">Guardar y seguir</button><button type="button" class="alt-btn" style="margin-top:0" data-do="avSkip">Seguir sin escribir</button></div></div>`;
-        host.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        $("aNote")?.focus();
+        const qc = ui.querySelector(".qcard");
+        if (qc) qc.scrollTo({ top: qc.scrollHeight, behavior: "smooth" });
+        host.scrollIntoView({ behavior: "smooth", block: "end" });
+        $("aNote")?.focus({ preventScroll: true });
       }
       return;
     }
