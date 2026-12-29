@@ -756,11 +756,59 @@
         this.renderActiveTab();
       });
 
-      // Zoom modal
-      $("#mlZoomClose").addEventListener("click", () => { $("#mlZoomModal").style.display = "none"; });
+      // Zoom modal (Back-gesture / popstate + Escape + scroll-lock safe)
+      this._zoomHist = false;
+      this._zoomIgnPop = false;
+      this._zoomIgnTimer = null;
+      $("#mlZoomClose").addEventListener("click", () => this.closeZoomModal(false));
       $("#mlZoomModal").addEventListener("click", e => {
-        if (e.target === $("#mlZoomModal")) $("#mlZoomModal").style.display = "none";
+        if (e.target === $("#mlZoomModal")) this.closeZoomModal(false);
       });
+      document.addEventListener("keydown", e => {
+        const m = this.root && this.root.querySelector("#mlZoomModal");
+        if (e.key === "Escape" && m && m.style.display === "flex") this.closeZoomModal(false);
+      });
+      window.addEventListener("popstate", e => {
+        if (this._zoomIgnPop) {
+          this._zoomIgnPop = false;
+          clearTimeout(this._zoomIgnTimer);
+          if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+          return;
+        }
+        const m = this.root && this.root.querySelector("#mlZoomModal");
+        if (m && m.style.display === "flex") {
+          this.closeZoomModal(true);
+          if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+        }
+      });
+    }
+
+    openZoomModal(svgHtml) {
+      const modal = this.root && this.root.querySelector("#mlZoomModal");
+      const inner = this.root && this.root.querySelector("#mlZoomInner");
+      if (!modal || !inner || !svgHtml) return;
+      inner.innerHTML = svgHtml;
+      modal.style.display = "flex";
+      document.body.style.overflow = "hidden";
+      if (!this._zoomHist) {
+        try { history.pushState({ mlZoom: true }, ""); this._zoomHist = true; } catch {}
+      }
+    }
+
+    closeZoomModal(fromPop) {
+      const modal = this.root && this.root.querySelector("#mlZoomModal");
+      if (!modal || modal.style.display !== "flex") return;
+      modal.style.display = "none";
+      document.body.style.overflow = "";
+      if (this._zoomHist) {
+        this._zoomHist = false;
+        if (!fromPop && history.state && history.state.mlZoom) {
+          this._zoomIgnPop = true;
+          clearTimeout(this._zoomIgnTimer);
+          this._zoomIgnTimer = setTimeout(() => { this._zoomIgnPop = false; }, 350);
+          try { history.back(); } catch { this._zoomIgnPop = false; }
+        }
+      }
     }
 
     isTextCol(c, s) {
@@ -996,12 +1044,14 @@
 
     wrapSvgBlock(svgInfo, idKey, baseFileName) {
       this.lastSvgs[idKey] = svgInfo;
+      const zoomLbl = this.tr("Ampliar", "Zoom", "Ampliar", "Agrandir", "Vollbild");
       return `
         <div class="ml-svg-card" data-svgkey="${idKey}">
           ${svgInfo.svg}
           <div class="ml-svg-bar">
             <span class="ml-svg-hint">${esc(this.t.zoomHint)}</span>
             <div style="display:flex;gap:6px;">
+              <button type="button" class="st-mini-btn" data-zoom-key="${idKey}">${esc(zoomLbl)}</button>
               <button type="button" class="st-mini-btn" data-dl="png" data-key="${idKey}" data-fn="${baseFileName}.png">${esc(this.t.dlPng)}</button>
               <button type="button" class="st-mini-btn" data-dl="svg" data-key="${idKey}" data-fn="${baseFileName}.svg">${esc(this.t.dlSvg)}</button>
             </div>
@@ -1011,11 +1061,24 @@
     }
 
     wireSvgInteractions(container) {
+      const isCoarse = !!(global.matchMedia && global.matchMedia("(pointer: coarse)").matches);
+      container.querySelectorAll("[data-zoom-key]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const info = this.lastSvgs[btn.dataset.zoomKey];
+          if (info && info.svg) this.openZoomModal(info.svg);
+        });
+      });
       container.querySelectorAll(".ml-svg-card svg").forEach(svgEl => {
+        let px = 0, py = 0, moved = false;
+        svgEl.addEventListener("pointerdown", e => {
+          px = e.clientX; py = e.clientY; moved = false;
+        }, { passive: true });
+        svgEl.addEventListener("pointermove", e => {
+          if (Math.hypot(e.clientX - px, e.clientY - py) > 8) moved = true;
+        }, { passive: true });
         svgEl.addEventListener("click", () => {
-          const modal = this.root.querySelector("#mlZoomModal");
-          this.root.querySelector("#mlZoomInner").innerHTML = svgEl.outerHTML;
-          modal.style.display = "flex";
+          if (isCoarse || moved) return;
+          this.openZoomModal(svgEl.outerHTML);
         });
       });
       container.querySelectorAll("[data-dl]").forEach(btn => {

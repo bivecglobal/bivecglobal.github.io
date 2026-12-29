@@ -260,12 +260,34 @@
     }
 
     bindShortcuts() {
+      this._modalHist = null;
+      this._modalIgnPop = false;
+      this._modalIgnTimer = null;
+      window.addEventListener("popstate", (e) => {
+        if (this._modalIgnPop) {
+          this._modalIgnPop = false;
+          clearTimeout(this._modalIgnTimer);
+          if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+          return;
+        }
+        const zm = this.root && this.root.querySelector("#stZoomModal");
+        if (zm && zm.classList.contains("open")) {
+          this.closeSvgZoom(true);
+          if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+          return;
+        }
+        const pm = this.root && this.root.querySelector("#stPasteModal");
+        if (pm && pm.classList.contains("open")) {
+          this.closePasteModal(true);
+          if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+        }
+      });
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
           const pm = this.root && this.root.querySelector("#stPasteModal");
-          if (pm && pm.classList.contains("open")) { pm.classList.remove("open"); return; }
+          if (pm && pm.classList.contains("open")) { this.closePasteModal(false); return; }
           const zm = this.root && this.root.querySelector("#stZoomModal");
-          if (zm && zm.classList.contains("open")) { zm.classList.remove("open"); return; }
+          if (zm && zm.classList.contains("open")) { this.closeSvgZoom(false); return; }
           const fm = this.root && this.root.querySelector("#stFreeMenu");
           if (fm && fm.open) fm.open = false;
           return;
@@ -943,31 +965,59 @@
       });
       const pasteModal = this.root.querySelector("#stPasteModal");
       this.root.querySelector("#stPasteBtn").addEventListener("click", () => {
-        pasteModal.classList.add("open");
-        this.root.querySelector("#stPasteArea").focus();
+        this.openPasteModal();
       });
       this.root.querySelector("#stPasteCancel").addEventListener("click", () => {
-        pasteModal.classList.remove("open");
+        this.closePasteModal(false);
       });
       pasteModal.addEventListener("click", (e) => {
-        if (e.target === pasteModal) pasteModal.classList.remove("open");
+        if (e.target === pasteModal) this.closePasteModal(false);
       });
       this.root.querySelector("#stPasteApply").addEventListener("click", () => {
         const val = this.root.querySelector("#stPasteArea").value;
-        pasteModal.classList.remove("open");
+        this.closePasteModal(false);
         this.handlePasteApply(val);
       });
       const zoomModal = this.root.querySelector("#stZoomModal");
       this.root.querySelector("#stZoomClose").addEventListener("click", () => {
-        zoomModal.classList.remove("open");
+        this.closeSvgZoom(false);
       });
       zoomModal.addEventListener("click", (e) => {
-        if (e.target === zoomModal) zoomModal.classList.remove("open");
+        if (e.target === zoomModal) this.closeSvgZoom(false);
       });
       this.root.querySelector("#stDatasetSel").addEventListener("change", (e) => {
         if (e.target.value) this.loadRegistryDataset(e.target.value);
       });
       this.root.querySelector("#stUndoBtn").addEventListener("click", () => this.undo());
+    }
+
+    openPasteModal() {
+      const pm = this.root && this.root.querySelector("#stPasteModal");
+      if (!pm) return;
+      pm.classList.add("open");
+      document.body.style.overflow = "hidden";
+      if (!this._modalHist) {
+        try { history.pushState({ stModal: "paste" }, ""); this._modalHist = "paste"; } catch {}
+      }
+      const area = this.root.querySelector("#stPasteArea");
+      if (area) area.focus();
+    }
+
+    closePasteModal(fromPop) {
+      const pm = this.root && this.root.querySelector("#stPasteModal");
+      if (!pm || !pm.classList.contains("open")) return;
+      pm.classList.remove("open");
+      const zm = this.root && this.root.querySelector("#stZoomModal");
+      if (!zm || !zm.classList.contains("open")) document.body.style.overflow = "";
+      if (this._modalHist === "paste") {
+        this._modalHist = null;
+        if (!fromPop && history.state && history.state.stModal === "paste") {
+          this._modalIgnPop = true;
+          clearTimeout(this._modalIgnTimer);
+          this._modalIgnTimer = setTimeout(() => { this._modalIgnPop = false; }, 350);
+          try { history.back(); } catch { this._modalIgnPop = false; }
+        }
+      }
     }
 
     openSvgZoom(svgHtml, title) {
@@ -978,6 +1028,27 @@
       if (zt) zt.textContent = title || "BIVEC Studio";
       zb.innerHTML = svgHtml;
       zm.classList.add("open");
+      document.body.style.overflow = "hidden";
+      if (!this._modalHist) {
+        try { history.pushState({ stModal: "zoom" }, ""); this._modalHist = "zoom"; } catch {}
+      }
+    }
+
+    closeSvgZoom(fromPop) {
+      const zm = this.root && this.root.querySelector("#stZoomModal");
+      if (!zm || !zm.classList.contains("open")) return;
+      zm.classList.remove("open");
+      const pm = this.root && this.root.querySelector("#stPasteModal");
+      if (!pm || !pm.classList.contains("open")) document.body.style.overflow = "";
+      if (this._modalHist === "zoom") {
+        this._modalHist = null;
+        if (!fromPop && history.state && history.state.stModal === "zoom") {
+          this._modalIgnPop = true;
+          clearTimeout(this._modalIgnTimer);
+          this._modalIgnTimer = setTimeout(() => { this._modalIgnPop = false; }, 350);
+          try { history.back(); } catch { this._modalIgnPop = false; }
+        }
+      }
     }
 
     buildCtrlBrief() {

@@ -652,11 +652,11 @@ let pdfModalHistoryPushed = false;
 let bfOverlayHistActive = false;
 let bfOverlayHistIgnore = false;
 function _bfHasNonPdfModal() {
-  return ["bfConfirmModal","speedModal","reportSettingsModal","panelSettingsModal","ethicModal","fichaModal"]
+  return ["bfConfirmModal","speedModal","reportSettingsModal","panelSettingsModal","samplePdfModal","ethicModal","fichaModal"]
     .some(id => document.getElementById(id)?.classList.contains("open"));
 }
 (function initBfModalBackGuard(){
-  const ids = ["bfConfirmModal","speedModal","reportSettingsModal","panelSettingsModal","ethicModal","fichaModal"];
+  const ids = ["bfConfirmModal","speedModal","reportSettingsModal","panelSettingsModal","samplePdfModal","ethicModal","fichaModal"];
   const obs = new MutationObserver(() => {
     const anyOpen = _bfHasNonPdfModal();
     if (anyOpen && !bfOverlayHistActive) {
@@ -685,7 +685,7 @@ window.addEventListener("popstate", (ev) => {
     closePdfPreview(true);
     return;
   }
-  const modalOrder = ["bfConfirmModal","speedModal","reportSettingsModal","panelSettingsModal","ethicModal","fichaModal"];
+  const modalOrder = ["bfConfirmModal","speedModal","reportSettingsModal","panelSettingsModal","samplePdfModal","ethicModal","fichaModal"];
   for (const id of modalOrder) {
     const el = document.getElementById(id);
     if (el && el.classList.contains("open")) {

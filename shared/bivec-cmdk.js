@@ -576,9 +576,18 @@
       listEl.innerHTML = renderRows(currentHits);
     }
 
+    let cmdkHist = false;
+    let cmdkIgnPop = false;
+    let cmdkIgnTimer = null;
+
     function open(initialQuery) {
+      const wasHidden = modal.hidden;
       modal.hidden = false;
       modal.classList.add("is-open");
+      document.body.style.overflow = "hidden";
+      if (wasHidden && !cmdkHist) {
+        try { history.pushState({ bvcCmdk: true }, ""); cmdkHist = true; } catch {}
+      }
       if (typeof initialQuery === "string") input.value = initialQuery;
       activeIdx = 0;
       renderList();
@@ -586,14 +595,44 @@
       input.select();
     }
 
-    function close() {
+    function close(fromPop) {
+      if (modal.hidden) return;
       modal.classList.remove("is-open");
       modal.hidden = true;
+      document.body.style.overflow = "";
+      if (cmdkHist) {
+        cmdkHist = false;
+        if (!fromPop && history.state && history.state.bvcCmdk) {
+          cmdkIgnPop = true;
+          clearTimeout(cmdkIgnTimer);
+          cmdkIgnTimer = setTimeout(() => { cmdkIgnPop = false; }, 350);
+          try { history.back(); } catch { cmdkIgnPop = false; }
+        }
+      }
     }
 
+    window.addEventListener("popstate", (e) => {
+      if (cmdkIgnPop) {
+        cmdkIgnPop = false;
+        clearTimeout(cmdkIgnTimer);
+        if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+        return;
+      }
+      if (!modal.hidden) {
+        close(true);
+        if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+      }
+    });
+
     input.addEventListener("input", () => { activeIdx = 0; renderList(); });
-    modal.querySelector("#bvcCmdkClose").addEventListener("click", close);
-    modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
+    modal.querySelector("#bvcCmdkClose").addEventListener("click", () => close(false));
+    modal.addEventListener("click", (e) => { if (e.target === modal) close(false); });
+    listEl.addEventListener("click", (e) => {
+      if (e.target && e.target.closest && e.target.closest("a[href]")) {
+        cmdkHist = false;
+        document.body.style.overflow = "";
+      }
+    });
     chipsEl.addEventListener("click", (e) => {
       const ch = e.target.closest("[data-q]");
       if (!ch) return;
@@ -634,10 +673,12 @@
         }
       } else if (e.key === "Enter" && currentHits[activeIdx]) {
         e.preventDefault();
+        cmdkHist = false;
+        document.body.style.overflow = "";
         location.href = currentHits[activeIdx].url;
       } else if (e.key === "Escape") {
         e.preventDefault();
-        close();
+        close(false);
       }
     });
 

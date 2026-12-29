@@ -232,12 +232,48 @@
       e.returnValue = "";
     }
   });
+  var _cbiModHist = false, _cbiModIgn = false, _cbiModIgnT = null;
+  var _cbiModIds = ["speedModal", "panelSettingsModal", "fichaModal"];
+  function _cbiHasOpenModal(){
+    return _cbiModIds.some(function(id){ var el = document.getElementById(id); return el && el.classList.contains("open"); });
+  }
+  (function initCbiModalBackGuard(){
+    if (typeof MutationObserver === "undefined") return;
+    var obs = new MutationObserver(function(){
+      var anyOpen = _cbiHasOpenModal();
+      if (anyOpen && !_cbiModHist) {
+        try { history.pushState({ cbiModal: 1 }, ""); _cbiModHist = true; } catch(e){}
+      } else if (!anyOpen && _cbiModHist) {
+        _cbiModHist = false;
+        if (history.state && history.state.cbiModal) {
+          _cbiModIgn = true; clearTimeout(_cbiModIgnT);
+          _cbiModIgnT = setTimeout(function(){ _cbiModIgn = false; }, 350);
+          try { history.back(); } catch(e){ _cbiModIgn = false; }
+        }
+      }
+    });
+    _cbiModIds.forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) obs.observe(el, { attributes: true, attributeFilter: ["class"] });
+    });
+  })();
   window.addEventListener("popstate", function(ev){
     if(window.BivecPaywall && typeof window.BivecPaywall.isOpen === "function" && window.BivecPaywall.isOpen()){
       window.BivecPaywall.close(true);
       return;
     }
+    if(_cbiModIgn){ _cbiModIgn = false; clearTimeout(_cbiModIgnT); ev.stopImmediatePropagation(); return; }
     if(_cbiHistIgn){ _cbiHistIgn = false; ev.stopImmediatePropagation(); return; }
+    for (var mi = 0; mi < _cbiModIds.length; mi++) {
+      var mEl = document.getElementById(_cbiModIds[mi]);
+      if (mEl && mEl.classList.contains("open")) {
+        _cbiModHist = false;
+        if (_cbiModIds[mi] === "speedModal" && typeof window.closeCbiSpeedModal === "function") window.closeCbiSpeedModal();
+        else mEl.classList.remove("open");
+        if (_cbiHasOpenModal()) { try { history.pushState({ cbiModal: 1 }, ""); _cbiModHist = true; } catch(e){} }
+        return;
+      }
+    }
     if(document.getElementById("scrRun").classList.contains("active")){
       if(ST.idx > 0){
         prevQ();

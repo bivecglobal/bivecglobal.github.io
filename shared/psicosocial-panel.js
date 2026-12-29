@@ -82,10 +82,37 @@
           '</div>' +
         '</div>';
       bg.classList.add("open");
-      function close(val) { bg.classList.remove("open"); resolve(val); }
-      document.getElementById("ppConfCancel").onclick = function () { close(false); };
-      document.getElementById("ppConfOk").onclick = function () { close(true); };
-      bg.onclick = function (ev) { if (ev.target === bg) close(false); };
+      var confHist = false, confIgn = false, confIgnT = null, settled = false;
+      try { history.pushState({ ppConfirm: true }, ""); confHist = true; } catch (e) {}
+      function onPop(ev) {
+        if (confIgn) { confIgn = false; clearTimeout(confIgnT); if (ev.stopImmediatePropagation) ev.stopImmediatePropagation(); return; }
+        if (bg.classList.contains("open")) { close(false, true); if (ev.stopImmediatePropagation) ev.stopImmediatePropagation(); }
+      }
+      function onKey(ev) { if (ev.key === "Escape" && bg.classList.contains("open")) close(false, false); }
+      window.addEventListener("popstate", onPop);
+      document.addEventListener("keydown", onKey);
+      function close(val, fromPop) {
+        if (settled) return;
+        settled = true;
+        bg.classList.remove("open");
+        document.removeEventListener("keydown", onKey);
+        if (confHist) {
+          confHist = false;
+          if (!fromPop && history.state && history.state.ppConfirm) {
+            confIgn = true; clearTimeout(confIgnT);
+            confIgnT = setTimeout(function () { confIgn = false; window.removeEventListener("popstate", onPop); }, 350);
+            try { history.back(); } catch (e) { confIgn = false; window.removeEventListener("popstate", onPop); }
+          } else {
+            window.removeEventListener("popstate", onPop);
+          }
+        } else {
+          window.removeEventListener("popstate", onPop);
+        }
+        resolve(val);
+      }
+      document.getElementById("ppConfCancel").onclick = function () { close(false, false); };
+      document.getElementById("ppConfOk").onclick = function () { close(true, false); };
+      bg.onclick = function (ev) { if (ev.target === bg) close(false, false); };
       var okBtn = document.getElementById("ppConfOk");
       if (okBtn) okBtn.focus();
     });
@@ -1410,8 +1437,33 @@
         bg = document.createElement("div");
         bg.id = "ppSettingsBg";
         bg.className = "pp-modal-bg";
+        bg.setAttribute("role", "dialog");
+        bg.setAttribute("aria-modal", "true");
         bg.addEventListener("click", function (ev) { if (ev.target === bg) bg.classList.remove("open"); });
         document.body.appendChild(bg);
+        var setHist = false, setIgn = false, setIgnT = null;
+        if (typeof MutationObserver !== "undefined") {
+          new MutationObserver(function () {
+            var isOpen = bg.classList.contains("open");
+            if (isOpen && !setHist) {
+              try { history.pushState({ ppSettings: true }, ""); setHist = true; } catch (e) {}
+            } else if (!isOpen && setHist) {
+              setHist = false;
+              if (history.state && history.state.ppSettings) {
+                setIgn = true; clearTimeout(setIgnT);
+                setIgnT = setTimeout(function () { setIgn = false; }, 350);
+                try { history.back(); } catch (e) { setIgn = false; }
+              }
+            }
+          }).observe(bg, { attributes: true, attributeFilter: ["class"] });
+        }
+        window.addEventListener("popstate", function (ev) {
+          if (setIgn) { setIgn = false; clearTimeout(setIgnT); if (ev.stopImmediatePropagation) ev.stopImmediatePropagation(); return; }
+          if (bg.classList.contains("open")) { setHist = false; bg.classList.remove("open"); if (ev.stopImmediatePropagation) ev.stopImmediatePropagation(); }
+        });
+        document.addEventListener("keydown", function (ev) {
+          if (ev.key === "Escape" && bg.classList.contains("open")) bg.classList.remove("open");
+        });
       }
       var isMx = suite === "nom035";
       bg.innerHTML =
