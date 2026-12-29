@@ -1297,7 +1297,7 @@ function abrirInformeEditable() {
 
 async function ensureBatteryZipLib() {
   if (!window.BivecBatteryZip) {
-    await loadScript("../shared/bivec-battery-zip.js?v=20261229v348");
+    await loadScript("../shared/bivec-battery-zip.js?v=20261229v366");
   }
 }
 
@@ -2095,7 +2095,7 @@ function loadScript(src) {
 async function ensurePdfLibs(needPreview) {
   await loadScript("https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js");
   await loadScript("https://cdn.jsdelivr.net/npm/jspdf-autotable@5.0.2/dist/jspdf.plugin.autotable.min.js");
-  if (needPreview) { await loadScript("/shared/bivec-pdfjs.js?v=20261227v293"); await window.BivecLoadPdfJs(); }
+  if (needPreview) { await loadScript("/shared/bivec-pdfjs.js?v=20261229v366"); await window.BivecLoadPdfJs(); }
 }
 function closePdfPreview(fromPopState) {
   const m = document.getElementById("pdfModal");
@@ -2326,8 +2326,7 @@ async function downloadPDF(previewOnly) {
   } else if (previewOnly && window.pdfjsLib) {
     await openPdfPreviewModal(doc, fileName, "Vista previa del PDF (2 páginas)");
   } else {
-    doc.save(fileName);
-    showToast("PDF descargado");
+    if ((window.BivecDownload && window.BivecDownload.smartDownload ? await window.BivecDownload.smartDownload(doc.output("blob"), fileName) : (doc.save(fileName), true))) showToast("PDF descargado");
   }
 }
 
@@ -2457,7 +2456,7 @@ function downloadCurrentPreviewPdf() {
   if (window._lastPreviewPdfDoc) {
     const fn = window._lastPreviewPdfName || "Informe_BIVEC.pdf";
     if (window.BivecDownload && typeof window.BivecDownload.smartDownload === "function") {
-      window.BivecDownload.smartDownload(window._lastPreviewPdfDoc.output("blob"), fn).then(ok => {
+      window.BivecDownload.smartDownload(window._lastPreviewPdfDoc.output("blob"), fn, { directo: true }).then(ok => {
         if (ok) showToast("PDF descargado");
       });
     } else {
@@ -3587,8 +3586,7 @@ async function downloadGroupPDF(btn, mode) {
     } else if (mode === "preview" && window.pdfjsLib) {
       await openPdfPreviewModal(doc, fname, "Vista previa del Resumen del Grupo (PDF)");
     } else {
-      doc.save(fname);
-      showToast("Resumen grupal PDF descargado");
+      if ((window.BivecDownload && window.BivecDownload.smartDownload ? await window.BivecDownload.smartDownload(doc.output("blob"), fname) : (doc.save(fname), true))) showToast("Resumen grupal PDF descargado");
     }
   } catch(e) { showToast(e.message || "No se pudo generar el PDF grupal", true); }
   finally { if (btn) { btn.disabled = false; btn.innerHTML = orig; } }

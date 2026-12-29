@@ -1093,7 +1093,7 @@ async function previewPDF(title, relPath) {
   document.getElementById("pvBody").classList.add("is-pdf");
   const content = document.getElementById("pvContent");
   try {
-    await ensureScript("/shared/bivec-pdfjs.js?v=20261227v293", () => typeof window.BivecLoadPdfJs === "function"); await window.BivecLoadPdfJs();
+    await ensureScript("/shared/bivec-pdfjs.js?v=20261229v366", () => typeof window.BivecLoadPdfJs === "function"); await window.BivecLoadPdfJs();
     /* workerSrc configured with SHA-384 blob by BivecLoadPdfJs */
     let buf;
     if (previewBlobCache.has(relPath)) buf = await previewBlobCache.get(relPath).arrayBuffer();

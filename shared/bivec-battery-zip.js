@@ -655,7 +655,7 @@
 
   // Vocacional y Burnout: el informe común de BIVEC, dibujado dentro del PDF que une los dos tests.
   async function informeListo() {
-    if (!global.BivecInforme) await loadScript("/shared/bivec-informe.js?v=20261229v362");
+    if (!global.BivecInforme) await loadScript("/shared/bivec-informe.js?v=20261229v366");
     return global.BivecInforme;
   }
   const metaInforme = (meta, fecha) => ({ nombre: meta.label, evaluador: meta.evaluator === "Evaluador/a" ? "" : meta.evaluator, centro: meta.clinic, fecha: String(fecha || "").replace(/^(\d{4})-(\d\d)-(\d\d)$/, "$3/$2/$1"), ambito: meta.scope });
@@ -911,8 +911,9 @@
     doc.addPage();
     await renderAnyIntoDoc(doc, sc2, meta, { partPrefix: "PARTE 2", drawSignature: true });
     stampHeadersFooters(doc, { clinic: meta.clinic, isPro, logoUrl: meta.logoUrl, headerTitle: `INFORME INTEGRADO · ${lbl1.title.toUpperCase()} + ${lbl2.title.toUpperCase()}`, footerDefault: "Informe psicométrico integrado · Uso profesional" });
-    doc.save(`${safeFileCode(meta.label, "Persona")}_Informe_Completo.pdf`);
-    if (onToast) onToast(`PDF integrado (${lbl1.title} + ${lbl2.title}) descargado`);
+    const nPdf = `${safeFileCode(meta.label, "Persona")}_Informe_Completo.pdf`;
+    const bajado = (global.BivecDownload && global.BivecDownload.smartDownload ? await global.BivecDownload.smartDownload(doc.output("blob"), nPdf) : (doc.save(nPdf), true));
+    if (onToast && bajado) onToast(`PDF integrado (${lbl1.title} + ${lbl2.title}) descargado`);
   }
 
   async function generateEvolutionPdf({ study, longitudinal, evaluator, clinic, includeSig, isPro, logoUrl, label, previewCb }) {
@@ -1112,7 +1113,7 @@
     if (typeof previewCb === "function") {
       previewCb(doc, fname, `Vista previa · Evolución T1–T${pts.length} (1 página)`);
     } else {
-      doc.save(fname);
+      (global.BivecDownload && global.BivecDownload.smartDownload ? await global.BivecDownload.smartDownload(doc.output("blob"), fname) : (doc.save(fname), true));
     }
     return { doc, fileName: fname };
   }

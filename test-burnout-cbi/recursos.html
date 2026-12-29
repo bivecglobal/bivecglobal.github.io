@@ -710,7 +710,7 @@ Molinero Ruiz, E., Basart Gómez-Quintero, H., &amp; Moncada Lluís, S. (2013). 
     openModal(title, fname);
     pvBody.classList.add("is-pdf");
     try{
-      if(typeof pdfjsLib==="undefined"){ await loadScript("/shared/bivec-pdfjs.js?v=20261227v293"); await window.BivecLoadPdfJs(); }
+      if(typeof pdfjsLib==="undefined"){ await loadScript("/shared/bivec-pdfjs.js?v=20261229v366"); await window.BivecLoadPdfJs(); }
       /* workerSrc configured with SHA-384 blob by BivecLoadPdfJs */
       var buf = cache.has(fname) ? cache.get(fname) : await (await fetch(BASE+fname)).arrayBuffer();
       cache.set(fname, buf);

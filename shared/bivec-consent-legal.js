@@ -531,6 +531,7 @@
   if (!global.__bvccBackBound) {
     global.__bvccBackBound = true;
     global.addEventListener("popstate", function (ev) {
+      if (global.BivecVisor && global.BivecVisor.abierto()) return;
       if (_bvccHistIgnore) {
         _bvccHistIgnore = false;
         if (ev && typeof ev.stopImmediatePropagation === "function") ev.stopImmediatePropagation();
@@ -1814,6 +1815,19 @@
     return true;
   }
 
+  /** En el celular la hoja se ve pequeña: con la lupa se lee completa antes de descargarla. */
+  function ampliable(wrap, canvas, titulo) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "bvcc-btn soft"; b.style.marginTop = ".6rem";
+    b.innerHTML = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7.5 10.5h6M10.5 7.5v6"/></svg> Ampliar para leer';
+    const ver = () => {
+      const abre = () => global.BivecVisor.imagen(canvas, titulo);
+      if (global.BivecVisor) return abre();
+      const s = document.createElement("script"); s.src = "/shared/bivec-visor.js?v=20261229v366"; s.onload = abre; document.head.appendChild(s);
+    };
+    b.onclick = ver; canvas.style.cursor = "zoom-in"; canvas.onclick = ver; wrap.appendChild(b);
+  }
+
   async function openAnexoModal(opts) {
     const { bg, card } = ensureModal();
     const m = resolveStudyMetrics(opts);
@@ -1856,7 +1870,7 @@
     try {
       const canvas = await renderAnexoCanvas(opts);
       const wrap = document.getElementById("bvccPrevWrap");
-      if (wrap) { wrap.innerHTML = ""; wrap.appendChild(canvas); }
+      if (wrap) { wrap.innerHTML = ""; wrap.appendChild(canvas); ampliable(wrap, canvas, titleLbl); }
       const safeCode = String(m.study.code || "ESTUDIO").replace(/[^A-Za-z0-9_-]/g, "_");
       const pngBtn = document.getElementById("bvccDlPng");
       const docxBtn = document.getElementById("bvccDlDocx");
@@ -1960,7 +1974,7 @@
     try {
       const canvas = await renderVerificationAnnexCanvas(opts);
       const wrap = document.getElementById("bvccPrevWrap");
-      if (wrap) { wrap.innerHTML = ""; wrap.appendChild(canvas); }
+      if (wrap) { wrap.innerHTML = ""; wrap.appendChild(canvas); ampliable(wrap, canvas, titleLbl); }
       const safeCode = String(m.study.code || "ESTUDIO").replace(/[^A-Za-z0-9_-]/g, "_");
       const pngBtn = document.getElementById("bvccV2Png");
       const docxBtn = document.getElementById("bvccV2Docx");

@@ -226,12 +226,12 @@ async function ensurePdfLibs(needViewer) {
     await loadScriptOnce("https://cdn.jsdelivr.net/npm/jspdf-autotable@5.0.2/dist/jspdf.plugin.autotable.min.js");
   }
   if (needViewer && typeof pdfjsLib === "undefined") {
-    await loadScriptOnce("/shared/bivec-pdfjs.js?v=20261227v293"); await window.BivecLoadPdfJs();
+    await loadScriptOnce("/shared/bivec-pdfjs.js?v=20261229v366"); await window.BivecLoadPdfJs();
   }
 }
 async function ensureBatteryZipLib() {
   if (!window.BivecBatteryZip) {
-    await loadScriptOnce("../shared/bivec-battery-zip.js?v=20261229v348");
+    await loadScriptOnce("../shared/bivec-battery-zip.js?v=20261229v366");
   }
 }
 async function ensureExcelLib() {
@@ -3071,7 +3071,7 @@ async function downloadPDF(previewOnly) {
   if (previewOnly) {
     openPdfDocInModal(doc, fname, "Vista previa del Informe Individual (3 páginas)");
   } else {
-    doc.save(fname);
+    (window.BivecDownload && window.BivecDownload.smartDownload ? await window.BivecDownload.smartDownload(doc.output("blob"), fname) : (doc.save(fname), true));
   }
 }
 
@@ -4415,7 +4415,7 @@ async function downloadGroupPDF(btn, mode) {
     } else if (mode === "share") {
       shareOrSavePdfDoc(doc, gFname, `Resumen Grupal BF-ES · ${data.study.code}`);
     } else {
-      doc.save(gFname);
+      (window.BivecDownload && window.BivecDownload.smartDownload ? await window.BivecDownload.smartDownload(doc.output("blob"), gFname) : (doc.save(gFname), true));
     }
   } catch (e) {
     showToast(e.message || "Error al generar el resumen grupal PDF.", true);

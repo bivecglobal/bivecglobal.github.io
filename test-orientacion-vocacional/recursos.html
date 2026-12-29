@@ -906,7 +906,7 @@ async function previewPDF(title, relPath) {
   document.getElementById("pvBody").classList.add("is-pdf");
   const content = document.getElementById("pvContent");
   try {
-    if (typeof pdfjsLib === "undefined") { await loadRecScript("/shared/bivec-pdfjs.js?v=20261227v293"); await window.BivecLoadPdfJs(); }
+    if (typeof pdfjsLib === "undefined") { await loadRecScript("/shared/bivec-pdfjs.js?v=20261229v366"); await window.BivecLoadPdfJs(); }
     /* workerSrc configured with SHA-384 blob by BivecLoadPdfJs */
     const res = await fetch(rawUrl(relPath));
     if (!res.ok) throw new Error("HTTP " + res.status);

@@ -1328,7 +1328,7 @@
   window.downloadCbiPdf = async function(){
     if(!ST.lastRes || !window.BivecInforme) return;
     var st = document.getElementById("expStatus"); st.textContent = "Preparando PDF...";
-    try { await window.BivecInforme.pdf(cbiModelo(), { pro: cbiEsPro() }); st.textContent = "PDF descargado."; }
+    try { st.textContent = await window.BivecInforme.pdf(cbiModelo(), { pro: cbiEsPro(), alPagar: function(){ openCbiPaywall("report_logo"); } }) ? "PDF descargado." : ""; }
     catch(e){ st.textContent = e.message || "No se pudo generar el PDF."; }
   };
 

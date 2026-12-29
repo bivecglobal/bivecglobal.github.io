@@ -1321,7 +1321,7 @@
   async function downloadPdf(btn) {
     if (!state.lastResult || !window.BivecInforme) return;
     var t = btn && btn.textContent; if (btn) { btn.disabled = true; btn.textContent = "Preparando..."; }
-    try { await window.BivecInforme.pdf(modeloInforme(), { pro: isCurrentAccountPaid() }); showToast("PDF descargado."); } catch (e) { showToast(e.message || "No se pudo generar el PDF.", true); }
+    try { if (await window.BivecInforme.pdf(modeloInforme(), { pro: isCurrentAccountPaid(), alPagar: function () { openVocPaywall("report_logo"); } })) showToast("PDF descargado."); } catch (e) { showToast(e.message || "No se pudo generar el PDF.", true); }
     if (btn) { btn.disabled = false; btn.textContent = t; }
   }
   /** Las tres partes del informe en pantalla: resumen, carreras y profundizar. */

@@ -128,7 +128,17 @@
     }
   }
 
-  async function smartDownload(blob, filename) {
+  /** Todo PDF se ve antes de bajar. Si el visor no carga, se descarga como siempre. */
+  var visor;
+  function traeVisor() {
+    if (window.BivecVisor) return Promise.resolve(window.BivecVisor);
+    return visor = visor || new Promise(function (ok, mal) { var s = document.createElement("script"); s.src = "/shared/bivec-visor.js?v=20261229v366"; s.onload = function () { ok(window.BivecVisor); }; s.onerror = function () { visor = null; mal(new Error("visor")); }; document.head.appendChild(s); });
+  }
+  async function smartDownload(blob, filename, o) {
+    if (/\.pdf$/i.test(filename) && !(o && o.directo)) {
+      var V = null; try { V = await traeVisor(); } catch (e) {}
+      if (V) return V.pdf(blob, filename);
+    }
     // In-app WebViews on iOS/Android often silently drop <a download> blobs; prefer Web Share API with files
     if (IS_IN_APP && navigator.canShare && typeof File !== "undefined") {
       try {
@@ -164,7 +174,8 @@
     isIOS: IS_IOS,
     buildChromeIntent: buildChromeIntent,
     revealWebviewBanner: revealWebviewBanner,
-    smartDownload: smartDownload
+    smartDownload: smartDownload,
+    traeVisor: traeVisor
   };
 
   if (document.readyState === "loading") {

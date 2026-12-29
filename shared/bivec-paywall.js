@@ -1747,6 +1747,7 @@
   if (!global.__bpwListenersBound) {
     global.__bpwListenersBound = true;
     global.addEventListener("popstate", function (ev) {
+      if (global.BivecVisor && global.BivecVisor.abierto()) return;
       if (_bpwHistIgnore) {
         _bpwHistIgnore = false;
         global.__bpwClosing = false;

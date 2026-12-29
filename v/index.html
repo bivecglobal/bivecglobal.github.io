@@ -1412,6 +1412,8 @@
       verifyAuditCapsule(s);
       return;
     }
+    var mInf = s.match(/[?&]i=([0-9A-Fa-f]{12})/) || s.match(/^INF-?([0-9A-Fa-f]{12})$/i);
+    if (mInf) { verificaInforme(mInf[1], s.indexOf("#i.") >= 0 ? s.slice(s.indexOf("#i.")) : ""); return; }
     if (s.indexOf("?c=") >= 0 || s.indexOf("&c=") >= 0) {
       try {
         var u = new URL(s.startsWith("http") ? s : ("https://somosbivec.com/v/" + s));
@@ -1507,7 +1509,36 @@
     }
   };
 
+  /** Informe con QR: los puntajes vienen en el propio enlace y se comparan con la huella que guardó BIVEC al emitirlo. */
+  async function verificaInforme(cod, frag) {
+    pintaArte(); var c = String(cod || "").toUpperCase().replace(/^INF-/, "").replace(/[^0-9A-F]/g, "").slice(0, 12), d = null, texto = "";
+    document.getElementById("certHeadline").textContent = "Comprobando el informe…"; document.getElementById("certLead").textContent = "";
+    try {
+      var r = await fetch("/api/ops/sello?c=" + c), j = await r.json().catch(function () { return {}; });
+      if (r.status === 404 || r.status === 400) { setErrorState("Informe no encontrado", "Ningún informe emitido con BIVEC tiene este código. Revisa que esté bien copiado.", "INF-" + c); return; }
+      if (!r.ok || !j.ok) throw 0;
+      if (/^#i\./.test(frag || "")) { try { texto = decodeURIComponent(frag.slice(3).replace(/_/g, " ").replace(/~/g, "|").replace(/!/g, "\n")); var Lq = texto.split("\n"), c0 = Lq[0].split("|"); d = { t: c0[0], f: c0[1], q: c0[2], r: Lq.slice(1).map(function (x) { return x.split("|"); }) }; } catch (e) { d = null; } }
+      if (texto) {
+        var h = Array.prototype.map.call(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto))), function (x) { return x.toString(16).padStart(2, "0"); }).join("");
+        if (!d || h !== j.huella) { setErrorState("Los puntajes no coinciden", "Los datos de este QR no son los que se registraron al emitir el informe. Pide el documento original.", "INF-" + c); return; }
+      }
+      var dia = fechaClara(j.creado), filas = d && Array.isArray(d.r) ? d.r.slice(0, 8) : [];
+      renderVerifiedDossier({
+        persona: true, modeTag: "Informe", sello: { sub: "Generado con BIVEC Open Lab", line1: dia, line2: "" }, kickerText: "Informe comprobado",
+        headline: d ? String(d.t || "Informe") : "Este informe existe",
+        leadText: d ? "Estos son los puntajes que tenía el informe cuando se emitió. Compáralos con el documento que tienes en la mano." : "El código es correcto. Para ver los puntajes y compararlos, escanea el QR del documento.",
+        code: "INF-" + j.codigo, seal: "", cutShort: fmtShortDate(j.creado), title: d ? String(d.t) : "Informe", instrument: d ? String(d.t) : "Informe BIVEC", isIndividual: true, cryptoOk: false, kpis: [],
+        tablaTitulo: d ? "Puntajes del informe original" : "Detalle",
+        rows: filas.map(function (x) { return [String(x[0] || ""), "<strong>" + esc(String(x[1] || "")) + "</strong>"]; }).concat(d && d.q ? [["Iniciales de la persona", "<strong>" + esc(d.q) + "</strong>"]] : [], d && d.f ? [["Fecha de evaluación", "<strong>" + esc(d.f) + "</strong>"]] : [], [["Emitido", "<strong>" + esc(fechaClara(j.creado, true)) + "</strong>"]]),
+        notaTitulo: "Qué comprueba y qué no:", privacyNote: "Comprueba que los puntajes no se cambiaron después de emitir el informe. No comprueba la identidad de la persona ni del profesional, ni los textos, que los escribe quien firma. BIVEC no guarda los puntajes: vienen dentro del QR.",
+        summaryLine: "Informe comprobado · " + dia
+      });
+    } catch (e) { setErrorState("No se pudo comprobar ahora", "Revisa tu conexión e intenta otra vez.", "INF-" + c); }
+  }
+
   function bootFromLocation() {
+    var inf = new URLSearchParams(location.search).get("i");
+    if (inf) { document.getElementById("directLookupWrap").style.display = "none"; verificaInforme(inf, location.hash); return; }
     var sp = new URLSearchParams(location.search);
     var cParam = sp.get("c");
     var sParam = sp.get("s") || "";

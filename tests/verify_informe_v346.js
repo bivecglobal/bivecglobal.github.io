@@ -32,3 +32,13 @@ const v2 = read("test-orientacion-vocacional/vocational-v2-engine.js"), fam = v2
 assert(fam.length > 500 && !/presi[oó]n|indecision|triage/i.test(fam) && /family_pressure_confidential_flag/.test(v2.slice(v2.indexOf("function modeloGuion"))));
 assert(/sel \? \{ h: "Relación con el puesto"/.test(src));
 console.log("PASS: verify_informe_v346");
+// v365: ver antes de bajar, QR sin datos personales, frases listas y registro sin siglas de un solo país.
+{
+  const vis = read("shared/bivec-visor.js"), sel = read("shared/bivec-sello.js"), api = read("functions/api/ops/sello.js"), dl = read("shared/bivec-download.js");
+  assert(!/SENESCYT|ACESS/.test(src) && /FRASES/.test(src) && /muestra: 1/.test(src));
+  assert(!/fetch\(|sendBeacon/.test(vis.replace(/navigator\.share/g, "")), "el visor no envía el documento");
+  assert(/body: JSON\.stringify\(\{ h: hex \}\)/.test(sel) && (sel.match(/fetch\(/g) || []).length === 1, "el sello solo envía la huella");
+  assert(/cuerpo\.length > 300/.test(api) && !/puntaje|nombre/i.test(api.split("*/")[1]));
+  assert(/\\\.pdf\$\/i\.test\(filename\) && !\(o && o\.directo\)/.test(dl));
+  assert(/verificaInforme/.test(read("v/index.html")));
+}
