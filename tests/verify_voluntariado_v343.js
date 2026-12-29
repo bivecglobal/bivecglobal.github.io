@@ -9,3 +9,6 @@ for (const f of ["segunda-mirada/app.js", "claridad/claridad.js", "auditoria-ia/
 assert(sig.includes("r.completaron >= 10") && res.includes("s.completaron >= 10"));
 assert(api.includes('route === "invitados"'));
 console.log("PASS: verify_voluntariado_v343");
+// Bolivia y Paraguay no tienen mar: el faro no les habla de costa.
+const faro = read("lineas-ayuda/lineas-ayuda.js");
+assert(faro.includes("BO: \"Mi faro está junto a un lago") && faro.includes("PY: \"Mi faro está a la orilla de un río") && !/hasta la costa|esta costa/.test(faro));

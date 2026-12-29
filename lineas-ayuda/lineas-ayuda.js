@@ -56,13 +56,18 @@
   // ---------- escena: la costa, el faro y Nerea ----------
   const nerea = `<g><path d="M-17-50h15l-2 44h-13zM3-50h15l-1 44H4z" fill="#2c4a66"/><path d="M-2-26V0h-30q0-10 14-12v-14zM3-26h15v14q14 2 14 12H3z" fill="#b3382f"/><path d="M-18-26h16v5h-16zM3-26h15v5H3z" fill="#8f2a24"/><path d="M-34-46q-2-84 22-88h26q24 4 22 88z" fill="#f2c230"/><path d="M1-132v86" stroke="#c4951a" stroke-width="2.500"/><g fill="#8a6510"><rect x="-4" y="-114" width="10" height="4" rx="2"/><rect x="-4" y="-94" width="10" height="4" rx="2"/><rect x="-4" y="-74" width="10" height="4" rx="2"/></g><path d="M-28-122q-16 20-12 46" stroke="#e0b022" stroke-width="15" stroke-linecap="round" fill="none"/><circle cx="-39" cy="-68" r="7.500" fill="#b3764f"/><path d="M28-122q20 4 26-18" stroke="#f2c230" stroke-width="15" stroke-linecap="round" fill="none"/><circle cx="56" cy="-146" r="7.500" fill="#b3764f"/><g transform="translate(58 -150)"><circle cx="0" cy="26" r="34" fill="#ffe39a" opacity=".22"/><path d="M-10 8q0-12 10-12t10 12" fill="none" stroke="#26313d" stroke-width="3"/><rect x="-11" y="8" width="22" height="6" rx="2" fill="#26313d"/><rect x="-9" y="14" width="18" height="22" rx="3" fill="#ffe39a"/><path d="M0 19q6 7 0 13-6-6 0-13z" fill="#e8792b"/><rect x="-11" y="36" width="22" height="6" rx="2" fill="#26313d"/></g><rect x="-7" y="-146" width="14" height="16" fill="#9c6340"/><ellipse cx="0" cy="-162" rx="20" ry="22" fill="#b3764f"/><path d="M-22-160q-10 26-6 40l12-10zM20-160q12 26 4 40l-10-12z" fill="#2a1a12"/><path d="M-26-166q0-28 26-28t26 28q12 3 14 10-40-13-80 0 2-7 14-10z" fill="#f2c230"/><path d="M-26-166q26-9 52 0" fill="none" stroke="#c4951a" stroke-width="2.500"/><circle cx="-6" cy="-160" r="2.300" fill="#1a0b14"/><circle cx="9" cy="-160" r="2.300" fill="#1a0b14"/><path d="M-5-151q7 6 13 0" stroke="#6f3524" stroke-width="2.200" fill="none" stroke-linecap="round"/></g>`;
   const R = (a => () => (a = a * 16807 % 2147483647) / 2147483647)(51);
+  // Bolivia y Paraguay no tienen mar: ahí el agua es un lago entre montañas o un río con palmeras.
+  const AGUA = { BO: "Mi faro está junto a un lago, entre montañas.", PY: "Mi faro está a la orilla de un río." };
+  const nevado = (x, w, h) => `<path d="M${x - w} 252L${x} ${252 - h}l${w} ${h}z" fill="#4a5f96"/><path d="M${x} ${252 - h}l${w} ${h}h${-w * .8}z" fill="#3a4c80"/><path d="M${x} ${252 - h}l${w * .34} ${h * .34}-${w * .13}-${h * .05}-${w * .12} ${h * .09}-${w * .13}-${h * .1}-${w * .14} ${h * .08}-${w * .16}-${h * .02}z" fill="#eef3fb"/>`;
+  const palma = (x, a) => `<g transform="translate(${x} 252)"><path d="M-1.500 0q2-${a * .5} 0-${a}h3q2 ${a * .5} 0 ${a}z" fill="#22384a"/><g stroke="#2f6b57" stroke-width="3" stroke-linecap="round" fill="none"><path d="M0-${a}q-10-9-18 1M0-${a}q10-9 18 1M0-${a}q-6-13-15-11M0-${a}q6-13 15-11M0-${a}v-13"/></g></g>`;
+  const tierra = `<g id="tBO" style="display:none">${nevado(-60, 90, 70)}${nevado(150, 95, 82)}${nevado(400, 100, 74)}${nevado(60, 100, 108)}${nevado(230, 80, 62)}</g><g id="tPY" style="display:none"><path d="M-300 252v-14q90-16 190-4t180-6 190 4 190-6 250 8v18z" fill="#2c4f5c"/><path d="M-300 252v-7q120-8 260 0t260-2 480 2v7z" fill="#3a6a5c"/>${[[18, 44], [44, 58], [92, 38], [160, 50], [226, 42], [372, 54]].map(p => palma(...p)).join("")}</g>`;
   // Faros lejanos: uno por cada uno de los otros 21 países.
   const COSTA = Array.from({ length: 21 }, (_, k) => [-4 + (k % 7) * 66 + ((k / 7) | 0) * 13, 268 + ((k / 7) | 0) * 34 + (k % 2) * 7]);
   {
     let g = `<defs><linearGradient id="ci" x2="0" y2="1"><stop stop-color="#0b1440"/><stop offset=".6" stop-color="#28407e"/><stop offset="1" stop-color="#6f86b8"/></linearGradient><linearGradient id="hz"><stop stop-color="#ffe9a8" stop-opacity=".85"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient><radialGradient id="ha"><stop stop-color="#fff2c4"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient></defs>
       <rect x="-400" y="-700" width="1200" height="1800" fill="#0a1a38"/><g id="cam"><rect x="-300" y="-700" width="1000" height="960" fill="url(#ci)"/>`;
     for (let i = 0; i < 60; i++) g += `<circle class="${i % 4 ? "" : "st"}" cx="${(R() * 460 - 30).toFixed(1)}" cy="${(R() * 420 - 230).toFixed(1)}" r="${(R() * 1.3 + .4).toFixed(1)}" fill="#fff" opacity=".85"/>`;
-    g += `<path d="M197 119a13 13 0 1 0 12 18.500a10.800 10.800 0 1 1-12-18.500z" fill="#f7f0da"/><path d="M-300 250h1000v2400h-1000z" fill="#16407a"/>`;
+    g += `<path d="M197 119a13 13 0 1 0 12 18.500a10.800 10.800 0 1 1-12-18.500z" fill="#f7f0da"/>${tierra}<path d="M-300 250h1000v2400h-1000z" fill="#16407a"/>`;
     COSTA.forEach(([x, y], k) => { g += `<g><path d="M${x - 16} ${y + 6}q16-13 32 0z" fill="#0f2a52"/><path d="M${x - 3.500} ${y}l1.500-20h4l1.500 20z" fill="#e9edf2"/><rect x="${x - 3}" y="${y - 25}" width="6" height="5" fill="#0f2a52"/><g id="c${k}" class="lejos"><circle cx="${x}" cy="${y - 22}" r="13" fill="url(#ha)"/><circle cx="${x}" cy="${y - 22}" r="2.600" fill="#fff6d2"/></g></g>`; });
     g += `<g id="ola1" fill="none" stroke="#5f8fc9" stroke-width="2" stroke-linecap="round" opacity=".6">${Array.from({ length: 26 }, () => { const x = R() * 480 - 40, y = 262 + R() * 260; return `<path d="M${x.toFixed(0)} ${y.toFixed(0)}q7-5 14 0t14 0"/>`; }).join("")}</g>
       <g id="barca"><g class="mece"><path d="M-34 0h68l-12 18h-44z" fill="#a9452f"/><path d="M-34 0h68l-2 5h-64z" fill="#f3e2c2"/><path d="M0 0v-52" stroke="#5b3a2e" stroke-width="3"/><path d="M4-50l24 42H4z" fill="#f3efe2"/><circle cx="-14" cy="-6" r="4" fill="#ffd766"/></g></g>
@@ -200,6 +205,7 @@
     keep();
     const isEnd = ["resumen", "firma", "hecho"].includes(s.v), fin = isEnd || s.v === "costa";
     end.hidden = !isEnd; ui.hidden = isEnd; (isEnd ? ui : end).innerHTML = ""; ui.dataset.v = s.v;
+    ["BO", "PY"].forEach(k => { $("t" + k).style.display = s.country === k ? "" : "none"; });
     avance(fin ? 8 : s.v === "t" ? TRAMO[PASO()] - (PASO() === "destape" || PASO() === "reporta" ? 0 : 1) : 0); mus.fiesta(false);
     $("ella").style.display = ["inicio", "quien", "elvira", "costa"].includes(s.v) ? "" : "none";
     const otros = s.dir.filter(c => c.iso !== s.country); faros(fin ? otros.map(c => c.participaron > 0) : []);
@@ -229,7 +235,7 @@
         </div>`;
       check();
     } else if (s.v === "elvira") {
-      ui.innerHTML = `${topbar()}<div class="pie"><div class="voz up"><p><b>Nerea, la farera</b>Desde aquí veo una barca en la niebla. Quien va en ella necesita ayuda y no ve mi luz. Son ocho tramos hasta la costa de ${esc(nom())}. En cada uno te pregunto algo y la niebla se abre un poco.</p></div><button class="go" data-do="abrir">Empezar a cruzar</button><p class="sm">Nada es sobre tu salud ni tu historia. Y no llames solo para probar: la línea puede estar atendiendo a alguien.</p></div>`;
+      ui.innerHTML = `${topbar()}<div class="pie"><div class="voz up"><p><b>Nerea, la farera</b>${AGUA[s.country] ? AGUA[s.country] + " Veo" : "Desde aquí veo"} una barca en la niebla. Quien va en ella necesita ayuda y no ve mi luz. Son ocho tramos hasta la orilla. En cada uno te pregunto algo y la niebla se abre un poco.</p></div><button class="go" data-do="abrir">Empezar a cruzar</button><p class="sm">Nada es sobre tu salud ni tu historia. Y no llames solo para probar: la línea puede estar atendiendo a alguien.</p></div>`;
     } else if (s.v === "t") {
       const [q, caja, ops] = tramo(), n = TRAMO[PASO()];
       ui.innerHTML = `${topbar(`<span class="cta-n">Tramo ${n} de 8</span>`)}
@@ -237,7 +243,7 @@
       t0 = Date.now(); if (PASO() === "destape") mus.fx("sirena");
     } else if (s.v === "costa") {
       const c = 1 + otros.filter(x => x.participaron > 0).length;
-      ui.innerHTML = `${topbar()}<div class="hero up"><h1>La barca llegó</h1></div><div class="pie"><div class="voz up"><p><b>Nerea</b>Ahora sé dónde es más espesa la niebla en ${esc(nom())}. ${c === 1 ? "Eres la primera persona que cruza esta costa." : `Ya hay gente de ${c} países cruzando.`} Ven, te muestro lo que vimos.</p></div><button class="go" data-do="resumen">Ver el mapa de ${esc(nom())}</button></div>`;
+      ui.innerHTML = `${topbar()}<div class="hero up"><h1>La barca llegó</h1></div><div class="pie"><div class="voz up"><p><b>Nerea</b>Ahora sé dónde es más espesa la niebla en ${esc(nom())}. ${c === 1 ? "Eres la primera persona que cruza estas aguas." : `Ya hay gente de ${c} países cruzando.`} Ven, te muestro lo que vimos.</p></div><button class="go" data-do="resumen">Ver el mapa de ${esc(nom())}</button></div>`;
       mus.fx("sirena");
     } else if (s.v === "resumen") {
       const F = s.foto, pro = ["psico_clinica", "psico_otra", "psiquiatria", "trabajo_social"].includes(s.role);
