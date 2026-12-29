@@ -793,3 +793,6 @@ main>section:has(>.bvc-sec-acc:only-child){margin:0!important;padding:0!importan
   main .btn-outline { border-radius: var(--bvc-btn-r-mob); font-weight: 600; }
   main .btn-sm { border-radius: 10px; }
 }
+/* Frase en palabras simples bajo el título (tools/frase_simple.py) */
+.bvc-simple{max-width:44ch;margin:.35rem 0 .7rem;font-size:1.16rem;line-height:1.45;font-weight:500;color:#0F172A;text-wrap:pretty}
+.bvc-simple+p{font-size:.94rem;line-height:1.55;color:#475569}

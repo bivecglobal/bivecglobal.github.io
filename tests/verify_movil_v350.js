@@ -5,7 +5,7 @@ const css = read("shared/bivec-movil.css"), js = read("shared/bivec-movil.js");
 assert(/\.hero-grid>\*[^{]*\{min-width:0\}/.test(css));
 // En PC no cambia nada: fuera del corte de 680 px solo se ocultan las piezas propias.
 const fuera = css.slice(css.indexOf("*/") + 2, css.indexOf("@media (max-width:680px)")).trim();
-assert.strictEqual(fuera, ".bvt-elige,.bvt-mas,.bvm-tabs,.bvt-vs,.bvp-pos{display:none}");
+assert.strictEqual(fuera, ".bvt-elige,.bvt-mas,.bvm-tabs,.bvt-vs,.bvp-pos,.bvp-idx,.bvp-prueba{display:none}");
 // v353: sin cajas dentro de cajas, listas y rieles; el cuestionario y los voluntariados no se tocan.
 assert(/\.bvp-in/.test(css) && /\.bvp-riel/.test(css) && /\.bvt-riel/.test(css) && /function cajas\(/.test(js) && /sinCajas = test \|\|/.test(js));
 assert.strictEqual((css.match(/\{/g) || []).length, (css.match(/\}/g) || []).length);
@@ -15,4 +15,8 @@ assert.strictEqual((css.match(/\{/g) || []).length, (css.match(/\}/g) || []).len
 assert(/setAttribute\("role", "table"\)/.test(js) && /setAttribute\("role", "row"\)/.test(js) && /setAttribute\("role", "cell"\)/.test(js));
 assert(/html\.bvm-pre main,html\.bvm-pre footer\{opacity:0;animation:bvmver/.test(css) && /finally \{ H\.classList\.remove\("bvm-pre"\)/.test(js));
 for (const f of ["index.html", "big-five/index.html", "estandar/index.html", "test-big-five-es/index.html"]) { const h = read(f), a = h.indexOf("/*bvm*/"), b = h.indexOf("/shared/bivec-movil.css"); assert(a > 0 && a < b, f + ": falta decidir la forma del celular antes de pintar"); }
+// La lista de Herramientas no puede afectar a otras cajas llamadas tool-card (rompió /v/ y las guías).
+assert(!/main \.tool-card[^{]*>div\{/.test(css));
+// Una sola barra fija: nada aparece ni se esconde al bajar.
+assert(!/bvm-baja/.test(css + js));
 console.log("PASS: verify_movil_v350");

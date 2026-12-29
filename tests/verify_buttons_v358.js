@@ -31,7 +31,7 @@ check("2. shared/bivec-movil.css unifies all mobile action buttons to 12px (no 9
   assert(css.includes(".bvm-tabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:57;"), ".bvm-tabs must have z-index: 57 (< 58 backdrop / 59 drawer)");
   assert(css.includes(".inst-card .btn-row .btn-primary") && /btn-primary\{[^}]*border-radius:12px!important/.test(css), "Catalog primary CTA must use 12px radius");
   assert(/\.ini-tests \.ini-b\.chico\{[^}]*border-radius:12px!important/.test(css), "Home test CTA must use 12px radius");
-  assert(/\.mob-sticky \.ms-main\{[^}]*border-radius:12px!important/.test(css), "Floating sticky CTA must use 12px radius");
+  assert(/html\.bvm-con \.mob-sticky[^{]*\{display:none!important\}/.test(css), "v359: el botón flotante ya no aparece en el celular; solo queda la barra de abajo");
   assert(/\.bvp-cta>\*\{[^}]*border-radius:12px!important/.test(css), "Hero CTAs must use 12px radius");
   assert(/\.f-btn,html\.bvm-js main \.tool-tab\{[^}]*border-radius:999px!important/.test(css), "Filter chips must remain 999px pills");
 });

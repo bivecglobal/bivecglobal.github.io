@@ -77,7 +77,7 @@
   function tablas() { if (!mq.matches) return; var N = Array.prototype.filter.call(D.querySelectorAll("main table"), function (t) { return !t.__bvt && t.offsetParent; }); if (N.length) enClaro(function () { N.forEach(function (t) { try { tabla(t); } catch (e) {} }); }); }
 
   // Cajas: en el celular se quitan marcos repetidos. Varias fichas iguales pasan a lista o a riel deslizable.
-  var NO = ".st-hub-card,.bvc-st-panel,[class*='bvc-st-'],[class*='st-net'],[class*='ml-'],.bvi,[role=dialog],.bvc-infobox,.std-bar,.specimen-card,.hero-stage,.live-card,.tool-card,.ini-nec,.ini-tests,[role=tablist],[role=radiogroup],[data-caja=fija]";
+  var NO = ".st-hub-card,.bvc-st-panel,[class*='bvc-st-'],[class*='st-net'],[class*='ml-'],.bvi,[role=dialog],.bvc-infobox,.std-bar,.specimen-card,.hero-stage,.live-card,a.tool-card,.ini-nec,.ini-tests,[role=tablist],[role=radiogroup],[data-caja=fija]";
   function esCaja(e) {
     var s = getComputedStyle(e), r = e.getBoundingClientRect(); if (r.width < 230 || r.height < 40 || s.position === "fixed" || s.position === "absolute") return 0;
     if (parseFloat(s.borderTopLeftRadius) < 6 && parseFloat(s.borderTopRightRadius) < 6) return 0;
@@ -155,22 +155,39 @@
     nav.innerHTML = (R[0] === R[1] ? "" : it(0, R[0])) + it(1, R[1]) + it(2, R[2]) + (D.getElementById("bvcCmdkTrigger") ? '<button type="button" data-busca>' + I[3] + "<span>" + X[3] + "</span></button>" : "") + it(4, "/app/");
     D.body.appendChild(nav); H.classList.add("bvm-con");
     var s = nav.querySelector("[data-busca]"); if (s) s.onclick = function () { D.getElementById("bvcCmdkTrigger").click(); };
-    var y0 = scrollY, ac = 0, tick = 0, t0 = Date.now();
-    // al recargar a media página el navegador vuelve solo a su sitio: eso no es "bajar leyendo"
-    H.classList.add("bvm-quieto"); if (y0 > 500) H.classList.add("bvm-lejos", "bvm-baja"); setTimeout(function () { H.classList.remove("bvm-quieto"); }, 1200);
-    addEventListener("scroll", function () {
-      if (tick) return; tick = 1; requestAnimationFrame(function () {
-        tick = 0; var y = Math.max(0, scrollY), d = y - y0; y0 = y;
-        if (Date.now() - t0 < 1200 && Math.abs(d) > 400) { H.classList.toggle("bvm-lejos", y > 500); H.classList.toggle("bvm-baja", y > 500); ac = 0; return; }
-        if (D.body.style.overflow === "hidden") return;
-        ac = d > 0 ? Math.max(0, ac) + d : Math.min(0, ac) + d;
-        H.classList.toggle("bvm-lejos", y > 500);
-        if (y < 90 || y + innerHeight > H.scrollHeight - 60) { H.classList.remove("bvm-baja"); ac = 0; } else if (ac > 24) H.classList.add("bvm-baja"); else if (ac < -24) H.classList.remove("bvm-baja");
-      });
-    }, { passive: true });
+    setTimeout(function () { H.classList.remove("bvm-quieto"); }, 1200);
+    var mb = D.querySelector("header .bvc-menu-btn"); if (mb) mb.addEventListener("click", function () { if (mq.matches && scrollY) scrollTo(0, 0); }, true);
     // con el teclado abierto la barra estorba
-    D.addEventListener("focusin", function (e) { if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && !/checkbox|radio|range|button|submit|file/.test(e.target.type)) H.classList.add("bvm-teclado"); else if (nav.contains(e.target) || (e.target.closest && e.target.closest("header"))) H.classList.remove("bvm-baja"); });
+    D.addEventListener("focusin", function (e) { if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && !/checkbox|radio|range|button|submit|file/.test(e.target.type)) H.classList.add("bvm-teclado"); });
     D.addEventListener("focusout", function () { H.classList.remove("bvm-teclado"); });
+  }
+  // una pregunta de verdad para tocar: se entiende qué es el test sin leer. No guarda nada ni da resultado.
+  var U = { "/big-five/": ["Me preocupo por las cosas.", ["Para nada", "Muy poco", "Neutral", "Bastante", "Totalmente"], "/test-big-five-es/", "120 frases como esta", "¿Cuánto te describe esta frase?"],
+    "/phq-9/": ["Dificultad para quedarse o permanecer dormido(a), o dormir demasiado", ["Ningún día", "Varios días", "Más de la mitad de los días", "Casi todos los días"], "/test-phq-gad-es/", "9 preguntas como esta", "En las últimas dos semanas, ¿cuántos días te pasó?"],
+    "/gad-7/": ["Sentirse nervioso(a), ansioso(a) o con los nervios de punta", ["Ningún día", "Varios días", "Más de la mitad de los días", "Casi todos los días"], "/test-phq-gad-es/", "7 preguntas como esta", "En las últimas dos semanas, ¿cuántos días te pasó?"],
+    "/burnout-laboral/": ["¿Con qué frecuencia te sientes cansado/a?", ["Nunca", "Solo alguna vez", "Algunas veces", "Muchas veces", "Siempre"], "/test-burnout-cbi/", "19 preguntas como esta", "Elige la que más se parezca a ti"],
+    "/orientacion-vocacional/": ["Construir gabinetes para cocinas", ["Me disgusta mucho", "Me disgusta", "Ni me gusta ni me disgusta", "Me gusta", "Me gusta mucho"], "/test-orientacion-vocacional/", "30 actividades como esta", "¿Cuánto te gustaría hacer esto?"] }[P];
+  function prueba() {
+    var h = D.querySelector("main .hero-card"); if (!U || !h || !mq.matches || D.querySelector(".bvp-prueba")) return;
+    var href = (D.querySelector("main .bvp-cta a") || {}).href || U[2], e = D.createElement("section"); e.className = "bvp-prueba no-print"; e.setAttribute("aria-label", "Pregunta de muestra");
+    e.innerHTML = "<small></small><strong></strong><div role='group'></div>"; e.children[0].textContent = "Prueba con una. " + U[4]; e.children[1].textContent = U[0];
+    U[1].forEach(function (t) { var b = D.createElement("button"); b.type = "button"; b.textContent = t; b.setAttribute("aria-pressed", "false"); b.onclick = function () {
+      Array.prototype.forEach.call(e.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      if (e.querySelector("p")) return; var p = D.createElement("p"), a = D.createElement("a"); p.setAttribute("role", "status"); p.textContent = "Así es todo el test: " + U[3] + ", una por pantalla. Una sola no dice nada; al final ves tu resultado. Esta respuesta no se guarda."; a.href = href; a.textContent = "Empezar el test"; e.appendChild(p); e.appendChild(a);
+    }; e.children[2].appendChild(b); });
+    h.parentNode.insertBefore(e, h);
+  }
+  function barras() { Array.prototype.forEach.call(D.querySelectorAll("main .hero-card"), function (c) { var x = 0; Array.prototype.forEach.call(c.querySelectorAll(".mini-val"), function (v) { x = Math.max(x, txt(v).length); }); if (x) c.style.setProperty("--mv", Math.max(46, Math.min(110, x * 7.6 + 4)) + "px"); }); }
+  // índice de la página: un botón quieto debajo de la portada que abre la lista de temas
+  function indice() {
+    var c = D.getElementById("bvcMobCompass"), l = D.querySelectorAll("#bvcCpList .bvc-cp-item"), m = D.querySelector("main"); if (!c || l.length < 4 || H.scrollHeight < 6500 || !H.classList.contains("bvm-con") || /^\/(|evaluacion\/|herramientas\/|instituciones\/|studio\/)$/.test(P)) return;
+    var h = Array.prototype.filter.call(m.querySelectorAll("h2"), function (x) { return x.offsetParent && x.getBoundingClientRect().top + scrollY > 260; })[0]; if (!h) return;
+    var w = m; if (m.children.length === 1) w = m.children[0]; while (h.parentElement !== w && h.parentElement !== m) h = h.parentElement;
+    if (h.matches("article,.tool-group") || h.querySelector(":scope>.wrap")) { h = h.querySelector(":scope>.wrap>*") || h; }
+    var T = { es: ["En esta página", " temas"], en: ["On this page", " topics"], pt: ["Nesta página", " temas"], fr: ["Sur cette page", " sujets"], de: ["Auf dieser Seite", " Themen"] }[L];
+    var b = D.createElement("button"); b.type = "button"; b.className = "bvp-idx no-print"; b.innerHTML = T[0] + "<span>" + l.length + T[1] + "</span>" + icono('<path d="M6 9l6 6 6-6"/>'); b.onclick = function () { c.click(); }; h.parentNode.insertBefore(b, h);
+    // al cerrar la lista el navegador vuelve a donde estaba y anula el salto: se salta después
+    Array.prototype.forEach.call(l, function (x) { x.addEventListener("click", function () { var q = txt(x.lastChild); setTimeout(function () { var t = Array.prototype.filter.call(m.querySelectorAll("h2"), function (y) { return (y.textContent || "").replace(/\s+/g, " ").trim() === q; })[0]; if (t) scrollTo({ top: t.getBoundingClientRect().top + scrollY - 20, behavior: "auto" }); }, 420); }); });
   }
   function pie() {
     Array.prototype.forEach.call(D.querySelectorAll(".bvc-ftr-col"), function (c) {
@@ -187,7 +204,7 @@
     addEventListener("pagehide", function () { try { sessionStorage.setItem(k, Math.round(scrollY)); } catch (e) {} });
   }
   function ya() {
-    try { margen(); portada(); cajas(); tablas(); barra(); pie(); } finally { H.classList.remove("bvm-pre"); }
+    try { margen(); portada(); prueba(); barras(); cajas(); tablas(); barra(); pie(); indice(); } finally { H.classList.remove("bvm-pre"); }
     vuelve();
     if (mq.addEventListener) mq.addEventListener("change", function () { cajas(); tablas(); });
     var T = 0, m = D.querySelector("main"); if (m && window.MutationObserver) new MutationObserver(function () { clearTimeout(T); T = setTimeout(function () { cajas(); tablas(); }, 180); }).observe(m, { childList: true, subtree: true });
