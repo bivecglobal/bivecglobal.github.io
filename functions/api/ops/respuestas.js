@@ -24,8 +24,9 @@ export async function onRequest({ request, env }) {
   const m = [...b.ms].sort((x, y) => x - y), med = m[m.length >> 1], seg = Math.round(b.ms.reduce((a, x) => a + Math.min(x, 30000), 0) / 1000);
   const rap = Math.round(b.ms.filter(x => x < 1200).length / b.ms.length * 100);
   let racha = 1, c = 1; for (let i = 1; i < b.r.length; i++) { c = b.r[i] === b.r[i - 1] ? c + 1 : 1; if (c > racha) racha = c; }
+  // Todo igual es normal en el PHQ-9 y GAD-7 (todo cero), pero no en los tests con frases invertidas.
   // Los descuidados se guardan marcados (valida = 0) para poder estudiarlos, pero no cuentan para las normas.
-  const valida = b.ms.every(x => x > 0) && rap <= 40 && (T[0] <= 30 || racha < 14) ? 1 : 0;
+  const valida = b.ms.every(x => x > 0) && rap <= 40 && (b.test === "phq_gad" || racha < Math.min(14, T[0])) ? 1 : 0;
   const pais = String(request.headers.get("CF-IPCountry") || "").replace(/[^A-Z]/g, "").slice(0, 2);
   await db.prepare("INSERT OR IGNORE INTO respuestas (id, test, r, ms, segundos, mediana_ms, pct_rapidas, racha, avisos, valida, pais, consent) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)")
     .bind(b.id, b.test, JSON.stringify(b.r), JSON.stringify(b.ms), seg, med, rap, racha, Math.min(9, Number(b.avisos) || 0), valida, pais, CONSENT).run();
