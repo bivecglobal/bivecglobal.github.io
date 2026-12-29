@@ -250,10 +250,10 @@ async function check(name, fn) {
     }
     for (const [asset, set] of Object.entries(assets)) {
       const arr = Array.from(set);
-      assert(arr.length === 1 && /^20261227v(?:29[6-9]|3\d\d)$/.test(arr[0]), `Expected uniform v296+ on ${asset}, got: ${arr.join(", ")}`);
+      assert(arr.length === 1 && /^202\d{5}v(?:29[6-9]|[3-9]\d\d)$/.test(arr[0]), `Expected uniform v296+ on ${asset}, got: ${arr.join(", ")}`);
     }
-    assert(/^20261227v(?:29[89]|3\d\d)$/.test(Array.from(assets["bivec-chrome.css"])[0] || ""), "bivec-chrome.css must be uniform v298+");
-    assert(/^20261227v(?:299|3\d\d)$/.test(Array.from(assets["bivec-chrome.js"])[0] || ""), "bivec-chrome.js must be uniform v299+");
+    assert(/^202\d{5}v(?:29[89]|[3-9]\d\d)$/.test(Array.from(assets["bivec-chrome.css"])[0] || ""), "bivec-chrome.css must be uniform v298+");
+    assert(/^202\d{5}v(?:299|[3-9]\d\d)$/.test(Array.from(assets["bivec-chrome.js"])[0] || ""), "bivec-chrome.js must be uniform v299+");
     const cat = JSON.parse(read("catalog-source.json"));
     assert(parseFloat(cat.release) >= 29.9, `catalog-source.json release must be >= 29.9, got ${cat.release}`);
     assert.strictEqual(cat.pricing_usd.free_group_cap, 200);

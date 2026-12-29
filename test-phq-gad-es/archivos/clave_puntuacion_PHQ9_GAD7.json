@@ -990,6 +990,14 @@
       "emergency": "112"
     },
     {
+      "iso": "GQ",
+      "country": "Guinea Ecuatorial",
+      "name": "Sin línea nacional encontrada",
+      "phone": "",
+      "schedule": "",
+      "emergency": "112 / 115"
+    },
+    {
       "iso": "GT",
       "country": "Guatemala",
       "name": "Apoyo psicológico ALMA (FUNDEGUA)",

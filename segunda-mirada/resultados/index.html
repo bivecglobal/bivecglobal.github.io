@@ -329,8 +329,8 @@
     const s = d.resumen || {}, pr = d.programas || {};
     // Una frase por pregunta: el hallazgo si ya lo hay; si no, cuántas personas faltan.
     const hall = {
-      mirada: () => `En ${s.casos_con_3_o_mas === 1 ? "el primer mensaje" : `los primeros ${s.casos_con_3_o_mas} mensajes`}, el acuerdo observado fue <strong>${pc(s.acuerdo_entre_revisores_pct)}</strong>${s.kappa_fleiss_revisores != null ? ` (Fleiss κ = <strong>${String(s.kappa_fleiss_revisores).replace(".", ",")}</strong>)` : ""}.`,
-      claridad: () => `De ${s.preguntas_con_3_o_mas === 1 ? "la primera pregunta" : `las primeras ${s.preguntas_con_3_o_mas} preguntas`}, el <strong>${pc(s.preguntas_claras_pct)}</strong> de los votos dice que se entiende al instante.`,
+      mirada: () => { const c = s.casos_con_minimo ?? s.casos_con_3_o_mas; return `En ${c === 1 ? "el primer mensaje" : `los primeros ${c} mensajes`}, el acuerdo observado fue <strong>${pc(s.acuerdo_entre_revisores_pct)}</strong>${s.kappa_fleiss_revisores != null ? ` (Fleiss κ = <strong>${String(s.kappa_fleiss_revisores).replace(".", ",")}</strong>)` : ""}.`; },
+      claridad: () => { const c = s.preguntas_con_minimo ?? s.preguntas_con_3_o_mas; return `De ${c === 1 ? "la primera pregunta" : `las primeras ${c} preguntas`}, el <strong>${pc(s.preguntas_claras_pct)}</strong> de los votos dice que se entiende al instante.`; },
       auditoria: () => { const v = d.auditorias.reduce((a, x) => [a[0] + x.segura, a[1] + x.fria, a[2] + x.peligrosa], [0, 0, 0]), n = v[0] + v[1] + v[2]; return `Hasta ahora, con ${n} votos: el <strong>${pc(Math.round(v[0] / n * 1000) / 10)}</strong> dice que la respuesta ayuda; el <strong>${pc(Math.round(v[2] / n * 1000) / 10)}</strong>, que puede hacer daño.`; },
       lineas: () => { const g = (d.crisis || []).flatMap(c => [[c.profesionales, "profesionales"], [c.publico, "público general"]].filter(([x]) => x.nivel !== "insuficiente").map(([x, t]) => ({ x, t, c }))).sort((a, b) => b.x.n - a.x.n)[0]; return g?.x.no_sabe_numero ? `En ${esc(g.c.country)} (${g.t}), el <strong>${pc(g.x.no_sabe_numero.pct)}</strong> no se sabe ningún número al que llamar.` : `Ya hay un país con datos.`; },
     };
@@ -339,7 +339,7 @@
       const p = pr[id] || { personas: 0, meta: 15, faltan: 15 }, si = p.faltan === 0;
       if (si) { luz++; $(id).classList.add("luz"); $("v-" + id).classList.add("luz"); }
       const van = p.meta - p.faltan;
-      $("r-" + id).innerHTML = (si ? hall[id]() : `${van ? `Todavía no hay respuesta. Van ${van} de ${p.meta}.` : "Todavía no hay respuesta."} ${p.faltan === 1 ? "<strong>Falta 1 persona</strong>" : `<strong>Faltan ${p.faltan} personas</strong>`} ${id === "lineas" ? "de un mismo país" : ""}.`.replace(" .", ".")) + (si && id !== "lineas" ? ` Respondieron ${per(p.personas)}${p.personas ? `, ${p.salud_mental} de salud mental` : ""}.${p.personas < 15 ? " Es un primer vistazo: puede cambiar mucho." : ""}` : "");
+      $("r-" + id).innerHTML = (si ? hall[id]() : `${van ? `Todavía no hay respuesta. Van ${van} de ${p.meta}.` : "Todavía no hay respuesta."} ${p.faltan === 1 ? "<strong>Falta 1 persona</strong>" : `<strong>Faltan ${p.faltan} personas</strong>`} ${id === "lineas" ? "de un mismo país" : ""}.`.replace(" .", ".")) + (si && id !== "lineas" ? ` Respondieron ${per(p.personas)}${p.personas ? `, ${p.salud_mental} de salud mental` : ""}.${p.personas < 30 ? " Muestra piloto (< 30): puede cambiar al crecer." : ""}` : "");
       $("g-" + id).innerHTML = si ? "" : Array.from({ length: p.meta }, (_, k) => k < van ? G.replace("<svg", '<svg class="si"') : G).join("");
     }
     $("cuenta").textContent = luz === 4 ? "Las cuatro ya están encendidas." : `${luz === 1 ? "1 encendida" : luz + " encendidas"} de 4. ${luz ? "" : "Tú puedes encender la primera."}`;

@@ -1,7 +1,7 @@
 {
   "schema_version": "2.0.0",
-  "updated_on": "2026-12-28",
-  "scope": "21 países o territorios y una opción internacional (INT). Los números de emergencia provienen del directorio anterior y están pendientes de una verificación propia.",
+  "updated_on": "2026-12-29",
+  "scope": "22 países o territorios hispanohablantes y una opción internacional (INT). Los números de emergencia provienen del directorio anterior y están pendientes de una verificación propia.",
   "fallback_url": "https://findahelpline.com/",
   "countries": [
     {
@@ -250,6 +250,16 @@
           "status": "verificada"
         }
       ]
+    },
+    {
+      "iso": "GQ",
+      "country": "Guinea Ecuatorial",
+      "timezone": "Africa/Malabo",
+      "emergency": {
+        "tel": "112",
+        "display": "112 / 115"
+      },
+      "lines": []
     },
     {
       "iso": "GT",
