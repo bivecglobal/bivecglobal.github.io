@@ -916,6 +916,7 @@
 
   function drawChart(res){
     var cv = document.getElementById("cbiChart");
+    if(!cv) return;
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var W = 720, H = 220;
     cv.width = W * dpr; cv.height = H * dpr;
@@ -1181,17 +1182,26 @@
       var bs = document.getElementById("resBatterySlot");
       if(bs) bs.innerHTML = "";
     }
+    var quien = ST.viewingFromPanel ? (document.getElementById("repEval").value || "") : "";
+    document.getElementById("resNombre").textContent = quien || "Resultado de burnout";
+    var malo = Boolean(res.qualityFlags && res.qualityFlags.length), pl = document.getElementById("resPill");
+    pl.textContent = malo ? "Revisar protocolo" : "Protocolo consistente"; pl.classList.toggle("ojo", malo);
+    ["PB","WB","CB"].forEach(function(k){
+      var v = res[k].score;
+      document.getElementById("reg"+k).innerHTML = v == null ? "" : '<i style="width:50%;background:#99F6E4"></i><i style="width:25%;background:#FDE68A"></i><i style="width:25%;background:#FCA5A5"></i><u style="left:50%"></u><b style="left:'+Math.max(1,Math.min(99,v))+'%"></b>';
+      document.getElementById("reg"+k).style.display = v == null ? "none" : "";
+    });
     document.getElementById("outPB").textContent = fmt1(res.PB.score);
     document.getElementById("badgePB").innerHTML = '<span class="pill '+res.PB.band.cls+'">'+res.PB.band.lbl+'</span>';
-    document.getElementById("metaPB").textContent = res.PB.answered + " / 6 ítems respondidos";
+    document.getElementById("metaPB").textContent = res.PB.answered + " de 6 respuestas.";
 
     document.getElementById("outWB").textContent = fmt1(res.WB.score);
     document.getElementById("badgeWB").innerHTML = '<span class="pill '+res.WB.band.cls+'">'+res.WB.band.lbl+'</span>';
-    document.getElementById("metaWB").textContent = res.WB.answered + " / 7 ítems (wb7 invertido)";
+    document.getElementById("metaWB").textContent = res.WB.answered + " de 7 respuestas.";
 
     document.getElementById("outCB").textContent = res.CB.omitted ? "N/A" : fmt1(res.CB.score);
     document.getElementById("badgeCB").innerHTML = '<span class="pill '+res.CB.band.cls+'">'+res.CB.band.lbl+'</span>';
-    document.getElementById("metaCB").textContent = res.CB.omitted ? "Subescala omitida por el puesto" : (res.CB.answered + " / 6 ítems (" + ST.targetNoun + ")");
+    document.getElementById("metaCB").textContent = res.CB.omitted ? "No aplica a este puesto." : (res.CB.answered + " de 6 respuestas.");
 
     if(opts.subline) document.getElementById("resSubline").textContent = opts.subline;
 
@@ -1308,151 +1318,18 @@
     return /^[=+\-@\t\r]/.test(v) ? ("'" + v) : v;
   }
 
+  // PDF y Word: el informe común de BIVEC (shared/bivec-informe.js), con la línea del Big Five.
+  function cbiEsPro(){ try { return isCbiPanelPro(ST.panelData) || JSON.parse(localStorage.getItem("bivec:report_defaults") || "{}").plan === "pro"; } catch(e){ return false; } }
+  function cbiModelo(){
+    var o = ST.orgContext || {}, ed = document.getElementById("inpAge"), ref = (document.getElementById("repEval").value || "").trim(), jdr = null;
+    if(ST.includeJdr && window.BivecCbiV2 && Object.keys(ST.jdrAnswers || {}).length) jdr = window.BivecCbiV2.JDR_DRIVERS.map(function(d){ var v = ST.jdrAnswers[d.id]; return [d.shortLabel, v == null ? "—" : v + " de 5", v == null ? "Sin respuesta" : (v <= 2 ? "Prioridad de ajuste" : (v === 3 ? "Intermedio" : "Factor protector"))]; });
+    return window.BivecInforme.modelos.cbi({ res: ST.lastRes, nombre: ST.viewingFromPanel ? ref : "", evaluador: ST.viewingFromPanel ? "" : ref, centro: document.getElementById("repCenter").value, fecha: new Date().toLocaleDateString("es-EC"), ambito: "Salud ocupacional", edad: !ST.viewingFromPanel && ed ? ed.value : "", publico: ST.targetNoun, area: o.area, antiguedad: o.tenure, jdr: jdr, pais: ST.lastCountry });
+  }
   window.downloadCbiPdf = async function(){
-    if(!ST.lastRes) return;
-    var st = document.getElementById("expStatus");
-    st.textContent = "Generando informe PDF A4...";
-    try {
-      if(typeof window.jspdf === "undefined") await loadCdn("https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js");
-      var doc = new window.jspdf.jsPDF({orientation:"p", unit:"mm", format:"a4"});
-      var center = (document.getElementById("repCenter").value || "").trim() || "BIVEC Open Lab";
-      var evalr = (document.getElementById("repEval").value || "").trim() || "Evaluación anónima (0 PII)";
-      var r = ST.lastRes;
-      doc.setFillColor(20, 43, 71); doc.rect(0, 0, 210, 4, "F");
-      doc.setFillColor(15, 118, 110); doc.rect(0, 4, 210, 1.2, "F");
-      var logoUrl = "";
-      try {
-        var rd = JSON.parse(localStorage.getItem("bivec:report_defaults") || "{}");
-        if(rd && rd.plan === "pro") logoUrl = rd.logo || localStorage.getItem("bivec:report_logo_dataurl") || "";
-      } catch(e){}
-      var headX = 18;
-      if(logoUrl && /^data:image\/(png|jpeg|jpg);base64,/i.test(logoUrl)){
-        try { doc.addImage(logoUrl, /jpeg|jpg/i.test(logoUrl) ? "JPEG" : "PNG", 18, 12, 24, 13, undefined, "FAST"); headX = 46; } catch(e){}
-      }
-      doc.setFont("helvetica","bold"); doc.setFontSize(8.5); doc.setTextColor(15, 118, 110);
-      doc.text(pdfSafe(center.toUpperCase() + "  |  INFORME PSICOMÉTRICO CBI-19"), headX, 17);
-      doc.setFontSize(15.5); doc.setTextColor(20, 43, 71);
-      doc.text("Informe de Desgaste Ocupacional (Burnout CBI-19)", headX, 24.5);
-      doc.setFont("helvetica","normal"); doc.setFontSize(8.6); doc.setTextColor(71, 85, 105);
-      var regLabelPdf = (window.BivecCbiV2 && window.BivecCbiV2.REGISTERS[ST.register]) ? window.BivecCbiV2.REGISTERS[ST.register].label : "Tú (Molinero Ruiz, 2013)";
-      var metaPdf = "Referencia: " + evalr + "  |  Fecha: " + new Date().toLocaleDateString("es-ES") + "  |  Registro: " + regLabelPdf + "  |  BIVEC-MT-04 v2.0";
-      if(ST.sgicObj && ST.sgicObj.sgic_hash) metaPdf += "  |  SGIC: " + ST.sgicObj.sgic_hash;
-      if(ST.orgContext && (ST.orgContext.area || ST.orgContext.sede || ST.orgContext.tenure)){
-        var oc = [];
-        if(ST.orgContext.area) oc.push("Área: " + ST.orgContext.area);
-        if(ST.orgContext.sede) oc.push("Modalidad: " + ST.orgContext.sede);
-        if(ST.orgContext.tenure) oc.push("Antigüedad: " + ST.orgContext.tenure);
-        metaPdf += "  |  " + oc.join(" | ");
-      }
-      var metaLines = doc.splitTextToSize(pdfSafe(metaPdf), 174);
-      doc.text(metaLines, 18, 31.5);
-      var ruleY = 31.5 + metaLines.length * 4.1 + 1.5;
-      doc.setLineWidth(0.5); doc.setDrawColor(20, 43, 71); doc.line(18, ruleY, 192, ruleY);
-
-      var y = ruleY + 6.5;
-      if(r.qualityFlags && r.qualityFlags.length){
-        var qLines = doc.splitTextToSize(pdfSafe("AVISO DE CALIDAD DEL PROTOCOLO: " + r.qualityFlags.join(" | ") + ". Interpretar con cautela o reaplicar con pausa."), 166);
-        var qH = qLines.length * 4.4 + 6;
-        doc.setFillColor(248,249,250); doc.setDrawColor(17,24,39);
-        doc.rect(18, y-3.5, 174, qH, "F");
-        doc.setLineWidth(1.2); doc.line(18, y-3.5, 18, y-3.5+qH);
-        doc.setFont("helvetica","bold"); doc.setFontSize(8.5); doc.setTextColor(17,24,39);
-        doc.text(qLines, 22, y+1.5);
-        y += qH + 4;
-      }
-
-      doc.setFont("helvetica","bold"); doc.setFontSize(10); doc.setTextColor(17,24,39);
-      doc.text("1. Puntuaciones por subescala independiente (escala 0 a 100 | sin suma global)", 18, y);
-      y += 5.5;
-      doc.setDrawColor(17,24,39); doc.setLineWidth(0.6); doc.line(18, y, 192, y);
-      y += 5;
-      var colX = [19, 88, 111, 134], colW = [66, 21, 21, 57];
-      var tbl = [
-        ["Subescala", "Válidos", "Media", "Nivel (Borritz / Creedy)"],
-        ["PB - Desgaste Personal", r.PB.answered + " / 6", fmt1(r.PB.score), pdfSafe(r.PB.band.lbl)],
-        ["WB - Desgaste Laboral (wb7 inv.)", r.WB.answered + " / 7", fmt1(r.WB.score), pdfSafe(r.WB.band.lbl)],
-        ["CB - Clientes (" + ST.targetNoun + ")", r.CB.omitted ? "Omitida" : (r.CB.answered + " / 6"), r.CB.omitted ? "N/A" : fmt1(r.CB.score), pdfSafe(r.CB.band.lbl)]
-      ];
-      tbl.forEach(function(row, ri){
-        doc.setFont("helvetica", ri===0 ? "bold" : "normal");
-        doc.setFontSize(8.6); doc.setTextColor(17,24,39);
-        var wrapped = row.map(function(cell, ci){ return doc.splitTextToSize(pdfSafe(cell), colW[ci]); });
-        var maxLines = Math.max.apply(null, wrapped.map(function(w){ return w.length; }));
-        var rowH = maxLines * 4.2 + 3.2;
-        if(ri===0){ doc.setFillColor(248,249,250); doc.rect(18, y-4.2, 174, rowH, "F"); }
-        wrapped.forEach(function(lines, ci){ doc.text(lines, colX[ci], y); });
-        y += rowH;
-        doc.setDrawColor(ri===0 ? 17 : 209, ri===0 ? 24 : 213, ri===0 ? 39 : 219);
-        doc.setLineWidth(ri===0 ? 0.45 : 0.25);
-        doc.line(18, y-3.6, 192, y-3.6);
-      });
-      doc.setDrawColor(17,24,39); doc.setLineWidth(0.6); doc.line(18, y-3.6, 192, y-3.6);
-
-      y += 4;
-      doc.setFont("helvetica","bold"); doc.setFontSize(10); doc.setTextColor(17,24,39);
-      doc.text("2. Perfil gráfico (umbrales: riesgo >= 50 y prioridad >= 75)", 18, y);
-      var imgData = document.getElementById("cbiChart").toDataURL("image/png");
-      doc.addImage(imgData, "PNG", 18, y + 3, 174, 53);
-      y += 61;
-
-      if(r.alertPB75){
-        var hl = ST.lastHelpline;
-        var hlTxt = hl
-          ? (hl.text + ". " + hl.details)
-          : "Directorio gratuito internacional: https://findahelpline.com/ | Emergencias locales: 911 / 112.";
-        var sLines1 = doc.splitTextToSize(pdfSafe("AVISO PREVENTIVO DE CUIDADO EMOCIONAL (PB >= 75): El desgaste personal elevado converge con síntomas depresivos/ansiosos. Se recomienda valoración profesional voluntaria y tamizaje PHQ-9/GAD-7 (somosbivec.com/test-phq-gad-es/)."), 166);
-        var sLines2 = doc.splitTextToSize(pdfSafe(hlTxt), 166);
-        var boxH = (sLines1.length + sLines2.length) * 4.3 + 8;
-        doc.setFillColor(248,249,250); doc.setDrawColor(17,24,39);
-        doc.rect(18, y, 174, boxH, "F");
-        doc.setLineWidth(1.4); doc.line(18, y, 18, y + boxH);
-        doc.setFont("helvetica","bold"); doc.setFontSize(8.6); doc.setTextColor(17,24,39);
-        doc.text(sLines1, 22, y + 5);
-        doc.setFont("helvetica","normal"); doc.setFontSize(8.4); doc.setTextColor(55,65,81);
-        doc.text(sLines2, 22, y + 5 + sLines1.length * 4.3 + 1.5);
-        y += boxH + 5;
-      }
-
-      var secPdf = 3;
-      if(ST.includeJdr && Object.keys(ST.jdrAnswers || {}).length && window.BivecCbiV2){
-        if(y > 225){ doc.addPage(); y = 22; }
-        doc.setTextColor(17,24,39); doc.setFont("helvetica","bold"); doc.setFontSize(10);
-        doc.text(pdfSafe((secPdf++) + ". Drivers causales JD-R (indicadores operativos de 1 ítem | escala 1 a 5)"), 18, y);
-        y += 5;
-        doc.setFont("helvetica","normal"); doc.setFontSize(8.3); doc.setTextColor(55,65,81);
-        window.BivecCbiV2.JDR_DRIVERS.forEach(function(d){
-          var v = ST.jdrAnswers[d.id];
-          var lbl = v == null ? "Omitido" : (v + "/5 (" + (v <= 2 ? "Prioridad de ajuste" : (v === 3 ? "Intermedio" : "Factor protector")) + ")");
-          doc.text(pdfSafe("- " + d.shortLabel + ": " + lbl), 20, y);
-          y += 4.3;
-        });
-        y += 3;
-      }
-
-      if(y > 245){ doc.addPage(); y = 22; }
-      doc.setTextColor(17,24,39); doc.setFont("helvetica","bold"); doc.setFontSize(10);
-      doc.text((secPdf++) + ". Reglas interpretativas y referencias primarias", 18, y);
-      y += 5.5;
-      doc.setFont("helvetica","normal"); doc.setFontSize(8.5); doc.setTextColor(55,65,81);
-      [
-        "- Umbrales: 0-49,9 Bajo | 50,0-74,9 Moderado (riesgo predictivo Borritz et al., 2006b) | 75,0-99,9 Alto | 100,0 Severo (Creedy et al., 2017).",
-        "- Seguimiento: >= 5,0 pts indican cambio relevante en equipos (MID); a nivel individual se requieren +/-16,3 pts (PB) o +/-19,5 pts (WB) (RCI 95 %).",
-        "- Alcance: El burnout es un fenómeno ocupacional (CIE-11 QD85), no un diagnóstico psiquiátrico ni sustituye normativa estatal obligatoria.",
-        "- Referencias: Kristensen et al. (2005, Work & Stress); Molinero Ruiz et al. (2013, Rev. Esp. Salud Pública); Manual BIVEC-MT-04 v2.0 (somosbivec.com/burnout-laboral/)."
-      ].forEach(function(ln){
-        var split = doc.splitTextToSize(pdfSafe(ln), 174);
-        doc.text(split, 18, y);
-        y += split.length * 4.4 + 1.2;
-      });
-      var pdfFname = "Informe_Burnout_CBI19_BIVEC.pdf";
-      if(window.BivecDownload && typeof window.BivecDownload.smartDownload === "function"){
-        var dlOk = await window.BivecDownload.smartDownload(doc.output("blob"), pdfFname);
-        st.textContent = dlOk ? "Informe PDF A4 descargado correctamente." : "Si tu navegador interno bloqueó la descarga, toca «Abrir en Chrome» arriba.";
-      } else {
-        doc.save(pdfFname);
-        st.textContent = "Informe PDF A4 descargado correctamente.";
-      }
-    } catch(e){ st.textContent = "No se pudo generar el PDF (verifica tu conexión)."; }
+    if(!ST.lastRes || !window.BivecInforme) return;
+    var st = document.getElementById("expStatus"); st.textContent = "Preparando PDF...";
+    try { await window.BivecInforme.pdf(cbiModelo(), { pro: cbiEsPro() }); st.textContent = "PDF descargado."; }
+    catch(e){ st.textContent = e.message || "No se pudo generar el PDF."; }
   };
 
   window.downloadCbiExcel = async function(){
@@ -1592,23 +1469,8 @@
   };
 
   window.downloadCbiDocx = function(){
-    var st = document.getElementById("expStatus");
-    if(!ST.lastRes) return;
-    if(!window.BivecCbiV2){ if(st) st.textContent = "No se pudo cargar el generador Word (.docx); recarga la página."; return; }
-    var regMeta = window.BivecCbiV2.REGISTERS[ST.register];
-    window.BivecCbiV2.downloadIndividualCbiDocx({
-      res: ST.lastRes,
-      center: (document.getElementById("repCenter")||{}).value || "BIVEC Open Lab",
-      evaluator: (document.getElementById("repEval")||{}).value || "Evaluación anónima (0 PII)",
-      targetNoun: ST.targetNoun,
-      registerLabel: regMeta ? regMeta.label : "Tú (Molinero Ruiz, 2013)",
-      sgicHash: (ST.sgicObj && ST.sgicObj.sgic_hash) ? ST.sgicObj.sgic_hash : null,
-      orgContext: ST.orgContext || null,
-      chartCanvas: document.getElementById("cbiChart"),
-      jdrAnswers: ST.includeJdr ? ST.jdrAnswers : null,
-      helpline: ST.lastHelpline
-    });
-    if(st) st.textContent = "Informe editable Word (.docx) descargado correctamente.";
+    if(!ST.lastRes || !window.BivecInforme) return;
+    window.BivecInforme.abrir(cbiModelo(), { pro: cbiEsPro, wordLibre: true, alPagar: function(){ openCbiPaywall("report_logo"); }, aviso: showToast });
   };
 
   // B2B Executive Team Dashboard Rendering

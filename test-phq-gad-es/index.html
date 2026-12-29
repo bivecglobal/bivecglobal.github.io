@@ -105,7 +105,9 @@
 </script>
   <link rel="preload" as="font" type="font/woff2" href="/shared/fonts/inter-var-latin.woff2" crossorigin />
   <style>@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Inter';font-style:normal;font-weight:400 800;font-display:swap;src:url(/shared/fonts/inter-var-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}</style>
-  <link rel="stylesheet" href="/test-phq-gad-es/phqgad-app.css?v=20261227v300">
+  <link rel="stylesheet" href="/test-phq-gad-es/phqgad-app.css?v=20261229v346">
+  <link rel="stylesheet" href="/shared/bivec-informe.css?v=20261229v346">
+  <script src="/shared/bivec-informe.js?v=20261229v346" defer></script>
   
   <script src="../shared/bivec-apa-citation.js?v=20261227v293" defer></script>
   <script src="../shared/bivec-paywall.js?v=20261228v330" defer></script>
@@ -522,29 +524,27 @@
       </div>
       <div id="repProtoTabsWrap" style="display:none;margin-bottom:0.85rem;"></div>
       <div id="repBatteryNextWrap" style="display:none;margin-bottom:1rem;"></div>
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.9rem;">
-        <div>
-          <span class="study-tag" id="repModeBadge">Informe de evaluación inicial · PHQ-9 y GAD-7</span>
-          <h2 style="margin:0.45rem 0 0.2rem;font-size:1.55rem;letter-spacing:-0.025em;">Resultados de la evaluación</h2>
-          <div id="repMetaLine" style="font-size:0.82rem;color:var(--muted);"></div>
+      <div class="inf-hero">
+        <h2 id="repNombre">Resultados de la evaluación</h2>
+        <div class="inf-est"><span class="inf-pill" id="repPill">Protocolo completo</span><span id="repModeBadge">PHQ-9 y GAD-7</span></div>
+        <p class="inf-meta" id="repMetaLine"></p>
+        <div class="inf-bar con-icono no-print">
+          <button type="button" class="btn btn-primary-act" title="Ver y descargar el PDF de 2 páginas A4" onclick="downloadPDF(false)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>Descargar PDF</span></button>
+          <button type="button" class="btn btn-soft btn-sec-act" title="Ver el informe, editarlo y descargarlo en Word" onclick="abrirInformeEditable()">Editar y Word</button>
+          <button type="button" id="repSharePdfBtn" class="btn btn-ghost btn-icon" title="Compartir PDF" aria-label="Compartir PDF" onclick="downloadPDF('share')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+          <button type="button" class="btn btn-ghost btn-sec-act btn-ancho" title="Exportar base individual para Excel / SPSS" onclick="exportSingleCsv()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg><span>Excel / SPSS</span></button>
         </div>
-        <div class="stratum-pills">
-          <button type="button" class="mp-btn active" id="tabNormGen" onclick="setNormStratum('gen')">Adultos general</button>
-          <button type="button" class="mp-btn" id="tabNormUni" onclick="setNormStratum('uni')">Universitarios</button>
-        </div>
-      </div>
-
-      <!-- ACCIONES PRINCIPALES IDÉNTICAS A BIG FIVE -->
-      <div class="panel-actions rep-bar no-print" style="margin-bottom:1.1rem;">
-        <button type="button" class="btn btn-primary-act" title="Ver y descargar el PDF de 2 páginas A4" onclick="downloadPDF(false)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span>Descargar PDF (2 págs.)</span></button>
-        <button type="button" class="btn btn-soft btn-sec-act" title="Exportar base individual para Excel / SPSS" onclick="exportSingleCsv()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg><span>Excel / SPSS</span></button>
-        <button type="button" id="repSharePdfBtn" class="btn btn-ghost btn-icon" title="Compartir PDF" aria-label="Compartir PDF" onclick="downloadPDF('share')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
       </div>
 
       <!-- TARJETA CLÍNICA DE EVOLUCIÓN LONGITUDINAL (T1 -> Tn · SOLO EVALUADORES CON PANEL) -->
       <div id="clinicalLongitudinalCard" class="no-print" style="display:none;border:1px solid #CBD5E1;border-radius:13px;padding:1.05rem 1.15rem;background:#fff;margin-bottom:1.1rem;box-shadow:0 1px 3px rgba(15,23,42,0.04);"></div>
 
-      <div id="kpiGrid" class="kpi-grid"></div>
+      <div class="inf-card">
+        <h3>Resultados por escala</h3>
+        <p class="s">Comparado con:
+          <span class="stratum-pills" style="margin-left:.3rem;vertical-align:middle"><button type="button" class="mp-btn active" id="tabNormGen" onclick="setNormStratum('gen')">Adultos general</button><button type="button" class="mp-btn" id="tabNormUni" onclick="setNormStratum('uni')">Universitarios</button></span></p>
+        <div id="kpiGrid"></div>
+      </div>
 
       <div id="calmGuidanceBox" style="padding:1rem 1.15rem;background:var(--subtle);border:1px solid var(--line);border-radius:12px;font-size:0.86rem;color:var(--ink);line-height:1.6;margin-bottom:1.15rem;"></div>
 
@@ -693,7 +693,7 @@
 </div>
 
 <script src="/shared/bivec-group-network.js?v=20261228v303" defer></script>
-<script src="/test-phq-gad-es/phqgad-app.js?v=20261228p0" defer></script>
+<script src="/test-phq-gad-es/phqgad-app.js?v=20261229v346" defer></script>
 <button type="button" id="bivecTopBtn" class="bivec-top-btn no-print" aria-label="Volver arriba" title="Volver arriba" onclick="window.scrollTo({top:0,behavior:'smooth'})">
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
 </button>

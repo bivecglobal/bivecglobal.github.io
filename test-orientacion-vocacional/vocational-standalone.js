@@ -914,6 +914,7 @@
   function renderReportView(skipScroll) {
     if (!state.lastResult) return;
     showView("view-report");
+    tab(skipScroll ? (state.vtab || "r") : "r");
     var res = state.lastResult;
     var srcMeta = state.cwData.labor_sources[state.country] || state.cwData.labor_sources.INT;
 
@@ -952,7 +953,8 @@
       if (saveBtn) saveBtn.style.display = (STUDY_CODE || state.classroomMode || res.item_mode === "bivec_beta") ? "none" : "inline-flex";
     }
 
-    el("vocResCode").textContent = res.holland_code_3;
+    el("vocResCode").textContent = res.flat_profile ? "Sin preferencia clara" : res.holland_code_3;
+    el("vocResCode").style.cssText = res.flat_profile ? "font-size:1.35rem;letter-spacing:-.01em;line-height:1.25" : "";
     el("vocResSub").textContent = res.flat_profile
       ? "Perfil indiferenciado (diferencia menor o igual a 2 puntos entre áreas): conviene explorar talleres prácticos y entrevistas antes de elegir carrera."
       : ("Tus 3 áreas principales son " + res.ranked_areas.slice(0, 3).map(function (a) { return a.name_es + " (" + a.score + "/20)"; }).join(", ") + ".");
@@ -995,8 +997,8 @@
     el("vocReportBetaBanner")?.classList.toggle("open", isBeta);
     if (el("repMetaLine")) {
       el("repMetaLine").textContent = isBeta
-        ? "BIVEC-IP-30 v2.0-beta (30 actividades 2026 · FASE DE CALIBRACIÓN · CC BY 4.0) · Ruta dual Universidad + FP/Técnico"
-        : "O*NET® Mini Interest Profiler (30 reactivos) · Ruta dual Universidad + FP/Técnico en 22 países";
+        ? "BIVEC-IP-30 v2.0-beta (30 actividades 2026 · FASE DE CALIBRACIÓN · CC BY 4.0)"
+        : "O*NET® Mini Interest Profiler (30 actividades)";
     }
     if (el("vocRepFoot")) {
       el("vocRepFoot").innerHTML = isBeta
@@ -1296,23 +1298,35 @@
     } catch (e) { return false; }
   }
 
-  function downloadIndividualDocx() {
-    if (!state.lastResult || !window.BivecVocationalExport) return;
-    var paid = isCurrentAccountPaid();
-    var wantComm = Boolean(el("vocCommercialExportChk")?.checked);
-    window.BivecVocationalExport.downloadVocationalReportDocx({
-      result: state.lastResult,
-      enrichedMatches: state.enrichedMatches || null,
-      itemMode: state.lastResult.item_mode || state.itemMode,
-      big5T: state.big5Enabled ? state.big5T : null,
-      country: state.country,
-      commercialMode: Boolean(wantComm && paid) || Boolean(paid && state.country === "CL"),
-      omitNonCommercialLabor: Boolean(paid || wantComm),
-      orgName: el("vocOrgNameInp")?.value || "",
-      counselorName: el("vocCounselorInp")?.value || "",
-      participantAlias: el("vocAliasInp")?.value || "",
-      sourceMeta: state.cwData.labor_sources[state.country] || state.cwData.labor_sources.INT
+  // PDF y Word: el informe común de BIVEC (shared/bivec-informe.js), con la línea del Big Five.
+  function modeloInforme() {
+    var r = state.lastResult, src = (state.cwData && (state.cwData.labor_sources[state.country] || state.cwData.labor_sources.INT)) || {}, pro = isCurrentAccountPaid();
+    var L = (state.enrichedMatches && state.enrichedMatches.length ? state.enrichedMatches : r.top_career_matches || []).slice(0, 6);
+    return window.BivecInforme.modelos.voc({
+      areas: r.ranked_areas, holland: r.holland_code_3, plano: r.flat_profile, beta: (r.item_mode || state.itemMode) === "bivec_beta", atrib: r.usdol_attribution,
+      carreras: L.map(function (m) {
+        var lm = (m.labor_markets && (m.labor_markets[state.country] || m.labor_markets.INT)) || {}, no = lm.license_nc && pro;
+        return { n: m.name_es, af: m.has_integrated ? m.fit_total_pct : m.fit_pct, uni: (m.university_tracks || []).slice(0, 3).join(", "), tec: (m.fp_technical_tracks || []).slice(0, 2).join(", "), sal: no ? "Consultar mifuturo.cl" : (lm.salary_display || "—") };
+      }),
+      fuente: src.source_name ? "Referencia salarial: " + src.source_name + " (" + src.reference_year + ")." : "",
+      nombre: el("vocAliasInp")?.value || "", evaluador: el("vocCounselorInp")?.value || "", centro: el("vocOrgNameInp")?.value || "", fecha: new Date().toLocaleDateString("es-EC"), pais: state.country
     });
+  }
+  function downloadIndividualDocx() {
+    if (!state.lastResult || !window.BivecInforme) return;
+    window.BivecInforme.abrir(modeloInforme(), { pro: isCurrentAccountPaid, wordLibre: true, alPagar: function () { openVocPaywall("report_logo"); }, aviso: showToast });
+  }
+  async function downloadPdf(btn) {
+    if (!state.lastResult || !window.BivecInforme) return;
+    var t = btn && btn.textContent; if (btn) { btn.disabled = true; btn.textContent = "Preparando..."; }
+    try { await window.BivecInforme.pdf(modeloInforme(), { pro: isCurrentAccountPaid() }); showToast("PDF descargado."); } catch (e) { showToast(e.message || "No se pudo generar el PDF.", true); }
+    if (btn) { btn.disabled = false; btn.textContent = t; }
+  }
+  /** Las tres partes del informe en pantalla: resumen, carreras y profundizar. */
+  function tab(k) {
+    state.vtab = k;
+    document.querySelectorAll("#view-report [data-vt]").forEach(function (x) { x.classList.toggle("inf-no", x.dataset.vt !== k); });
+    document.querySelectorAll("#view-report [data-vtab]").forEach(function (b) { b.setAttribute("aria-selected", String(b.dataset.vtab === k)); });
   }
 
   // =========================================================================
@@ -3522,6 +3536,8 @@
   })();
 
   window.VocApp = {
+    downloadPdf: downloadPdf,
+    tab: tab,
     startQuiz: startQuiz,
     pauseQuiz: pauseQuiz,
     resetQuiz: resetQuiz,

@@ -844,3 +844,5 @@ body:has(.webview-bar.show) .bvc-ops-fab { bottom: calc(102px + env(safe-area-in
 }
 
     @media (max-width: 560px) { .solo-pc { display: none; } }
+
+@media(max-width:640px){.inf-bar .btn-card-share{grid-column:2/-1}}

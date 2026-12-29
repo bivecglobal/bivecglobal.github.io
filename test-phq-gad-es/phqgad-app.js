@@ -1219,7 +1219,9 @@ function renderReportView() {
   const strLbl = normKey === "uni" ? "Universitarios" : "Adultos general";
   document.getElementById("tabNormGen").classList.toggle("active", normKey === "gen");
   document.getElementById("tabNormUni").classList.toggle("active", normKey === "uni");
-  document.getElementById("repMetaLine").textContent = `Evaluado/a: ${label} · Evaluador/a: ${evaluator}${clinic ? " · " + clinic : ""} · ${fecha}`;
+  document.getElementById("repNombre").textContent = label || "Anónimo";
+  document.getElementById("repModeBadge").textContent = `${[(res.phq9 !== null ? "PHQ-9" : (res.phq8 !== null ? "PHQ-8" : "")), (res.gad7 !== null ? "GAD-7" : "")].filter(Boolean).join(" y ")}, ${fecha}`;
+  document.getElementById("repMetaLine").textContent = `Evaluador/a: ${evaluator}${clinic ? " · " + clinic : ""}`;
 
   const cards = [];
   if (res.phq9 !== null || res.phq8 !== null) {
@@ -1230,7 +1232,7 @@ function renderReportView() {
     const tbl = is8 ? PHQ8_CW : PHQ_CW;
     const cw = tbl[Math.min(mx, Math.max(0, Math.round(val)))] || [0,0,0,50,0];
     cards.push(`<div class="kpi-card">
-      <div class="kpi-lbl">${is8 ? "PHQ-8 · Sintomatología depresiva" : "PHQ-9 · Sintomatología depresiva"}</div>
+      <div class="kpi-lbl">${is8 ? "Depresión (PHQ-8)" : "Depresión (PHQ-9)"}</div>
       <div class="kpi-val">${val} <span style="font-size:0.9rem;font-weight:500;color:var(--muted);">/ ${mx}</span></div>
       <span class="kpi-band ${bandClass(val,10,15)}">${band}</span>
       ${renderSegBar(val, mx, 10)}
@@ -1240,7 +1242,7 @@ function renderReportView() {
   if (res.gad7 !== null) {
     const cw = GAD_CW[Math.min(21, Math.max(0, Math.round(res.gad7)))] || [0,0,0,50,0];
     cards.push(`<div class="kpi-card">
-      <div class="kpi-lbl">GAD-7 · Sintomatología ansiosa</div>
+      <div class="kpi-lbl">Ansiedad (GAD-7)</div>
       <div class="kpi-val" style="color:#0F766E;">${res.gad7} <span style="font-size:0.9rem;font-weight:500;color:var(--muted);">/ 21</span></div>
       <span class="kpi-band ${bandClass(res.gad7,10,15)}">${res.gad7_band}</span>
       ${renderSegBar(res.gad7, 21, 10)}
@@ -1253,7 +1255,7 @@ function renderReportView() {
     const mx = is16 ? 48 : 45;
     const band = is16 ? res.ads16_band : res.ads15_band;
     cards.push(`<div class="kpi-card">
-      <div class="kpi-lbl">${is16 ? "PHQ-ADS-16 · Carga combinada" : "PHQ-ADS-15 · Carga combinada"}</div>
+      <div class="kpi-lbl">${is16 ? "Malestar combinado (PHQ-ADS-16)" : "Malestar combinado (PHQ-ADS-15)"}</div>
       <div class="kpi-val">${val} <span style="font-size:0.9rem;font-weight:500;color:var(--muted);">/ ${mx}</span></div>
       <span class="kpi-band ${bandClass(val,20,30)}">${band}</span>
       ${renderSegBar(val, mx, 20)}
@@ -1281,6 +1283,15 @@ function renderReportView() {
   renderClinicalLongitudinalCard();
   renderSelfLongitudinalTracker();
   updateRciComparison();
+}
+
+/** Vista previa editable y Word con los apartados de un informe clínico. */
+function abrirInformeEditable() {
+  if (!STATE.lastReport || !window.BivecInforme) return;
+  const d = STATE.lastReport, st = (STATE.panelData && STATE.panelData.study) || {};
+  window.BivecInforme.abrir(window.BivecInforme.modelos.phq({ res: d.res, preguntas: d.questions, respuestas: d.answers, opciones: OPT_LABELS, nombre: d.label, evaluador: d.evaluator, centro: d.clinic, fecha: d.fecha, ambito: d.scope, edad: d.age, sexo: d.sex, pais: st.jurisdiction || (STATE.countryIso !== "NA" && STATE.countryIso) || STATE.geoIso }), {
+    pro: () => canEvaluatorLogo(), alPagar: () => openStudyPaywall("report_logo", async () => {}), aviso: (t, mal) => showToast(t, mal)
+  });
 }
 
 async function ensureBatteryZipLib() {

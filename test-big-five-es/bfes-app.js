@@ -1705,11 +1705,12 @@ function renderReport(useStd, opts = {}) {
         </div>
         <p style="margin:0.4rem 0 0;font-size:0.75rem;color:var(--muted);line-height:1.45;">Referencia estadística de muestra en línea de conveniencia (N = 2.518 en 15 países hispanohablantes, predominio México y España); no sustituye un baremo probabilístico nacional.</p>
       </div>
-      <div class="panel-actions rep-bar no-print" style="margin-top:0.95rem;">
+      <div class="inf-bar con-icono no-print">
         <button class="btn btn-primary-act" title="Ver y descargar el PDF de 3 páginas" onclick="downloadPDF(false)">${_pdfSvg}<span>Descargar PDF<span class="solo-pc"> (3 págs.)</span></span></button>
-        <button class="btn btn-soft btn-sec-act" title="Libro Excel profesional con Dominios, 30 Facetas y Base SPSS" onclick="downloadExcel()">${_xlsSvg}<span>Excel (.xlsx)</span></button>
-        ${(!STUDY_CODE && !viewingFromPanel) ? `<button class="btn btn-soft btn-sec-act btn-card-share" title="Crear y compartir tarjeta visual 9:16, 4:5 o 1:1 para Stories, WhatsApp o LinkedIn" onclick="shareVisualCard(this)">${_cardSvg}<span>Compartir tarjeta</span></button>` : ""}
+        <button class="btn btn-soft btn-sec-act" title="Ver el informe, editarlo y descargarlo en Word" onclick="abrirInformeEditable()">Editar y Word</button>
         <button class="btn btn-ghost btn-icon" title="Compartir PDF" aria-label="Compartir PDF" onclick="downloadPDF('share')">${_shareSvg}</button>
+        <button class="btn btn-ghost btn-sec-act${(!STUDY_CODE && !viewingFromPanel) ? "" : " btn-ancho"}" title="Libro Excel profesional con Dominios, 30 Facetas y Base SPSS" onclick="downloadExcel()">${_xlsSvg}<span>Excel (.xlsx)</span></button>
+        ${(!STUDY_CODE && !viewingFromPanel) ? `<button class="btn btn-ghost btn-sec-act btn-card-share" title="Crear y compartir tarjeta visual 9:16, 4:5 o 1:1 para Stories, WhatsApp o LinkedIn" onclick="shareVisualCard(this)">${_cardSvg}<span>Compartir tarjeta</span></button>` : ""}
       </div>
       ${(viewingFromPanel && _isIndPanel && !(window._bfesProtoBattery && (window._bfesProtoBattery.partner_code || window._bfesProtoBattery.partner_study_code))) ? `
       <div class="no-print" style="margin-top:0.75rem;padding-top:0.75rem;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:0.65rem;flex-wrap:wrap;">
@@ -2817,6 +2818,15 @@ function closePdfPreview(fromPopState) {
   } else {
     pdfModalHistoryPushed = false;
   }
+}
+
+/** Vista previa editable y Word: misma línea del PDF, con los apartados que pide un informe profesional. */
+function abrirInformeEditable() {
+  if (!lastReportData || !window.BivecInforme) return;
+  const d = lastReportData, st = (_panelLastData && _panelLastData.study) || {};
+  window.BivecInforme.abrir(window.BivecInforme.modelos.bf({ res: d.res, nombre: d.label, evaluador: d.evaluator, centro: d.clinic, fecha: d.fecha, dur: d.dur, ambito: d.scope, edad: d.ageYr, sexo: d.sexCode, pais: st.jurisdiction }), {
+    pro: () => isPanelPro(), alPagar: () => openStudyPaywall("report_logo"), aviso: (t, mal) => showToast(t, mal)
+  });
 }
 
 async function downloadPDF(previewOnly) {

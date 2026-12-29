@@ -1,0 +1,405 @@
+/* BIVEC · Informe profesional, una sola línea para todos los tests (la del informe Big Five).
+   Un mismo documento se ve, se edita y sale en Word o PDF:
+     BivecInforme.abrir(modelo, { pro, alPagar, aviso })   vista previa editable
+     BivecInforme.pdf(modelo, { guardar })                 hoja de perfil en PDF
+   Todo ocurre en el navegador: nada de lo que se escribe aquí se envía a BIVEC.
+   Los puntajes, tablas y gráficos no se editan; los textos sí. */
+(function (global) {
+  "use strict";
+  if (global.BivecInforme) return;
+
+  var NAVY = "1E3A5F", INK = "1B2430", MUTED = "5C6878", SOFT = "F4F7FA", LINE = "DAE1EA", BANDA = "E8EEF6", AVISO = "FFF3C4";
+  var K_PROF = "bivec:informe_prof";
+  // Cómo se llama el registro que acompaña a la firma en cada país.
+  var REG = { EC: "Registro profesional (SENESCYT / ACESS)", MX: "Cédula profesional", CO: "Tarjeta profesional", PE: "N.º de colegiatura (C.Ps.P.)", CL: "Registro de prestadores (Superintendencia de Salud)", ES: "N.º de colegiado/a", AR: "Matrícula profesional", UY: "Registro profesional (MSP)", BO: "Matrícula profesional", PY: "Registro profesional (MSPBS)", VE: "N.º de colegiado/a (FPV)", CR: "Código profesional (CPPCR)", GT: "N.º de colegiado/a", HN: "N.º de colegiado/a", SV: "N.º de junta (JVPP)", NI: "Registro profesional", PA: "Idoneidad profesional", DO: "Exequátur / N.º de colegiado", PR: "Licencia profesional", CU: "Registro profesional", GQ: "Registro profesional", US: "License number" };
+  var PAIS = { AR: "Argentina", BO: "Bolivia", CL: "Chile", CO: "Colombia", CR: "Costa Rica", CU: "Cuba", DO: "República Dominicana", EC: "Ecuador", SV: "El Salvador", ES: "España", US: "Estados Unidos", GT: "Guatemala", GQ: "Guinea Ecuatorial", HN: "Honduras", MX: "México", NI: "Nicaragua", PA: "Panamá", PY: "Paraguay", PE: "Perú", PR: "Puerto Rico", UY: "Uruguay", VE: "Venezuela" };
+  var regLbl = function (p) { return REG[p] || "Registro profesional"; };
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
+  function xesc(s) { return String(s == null ? "" : s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function num(v, d) { return v == null || isNaN(v) ? "—" : Number(v).toFixed(d == null ? 1 : d).replace(".", ","); }
+  function lee(k) { try { return JSON.parse(localStorage.getItem(k) || "{}") || {}; } catch (e) { return {}; } }
+  function romano(n) { return ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII", "XIII"][n] || String(n); }
+  function fechaLarga() { return new Date().toLocaleDateString("es-EC", { day: "numeric", month: "long", year: "numeric" }); }
+  function logoOk(u) { return /^data:image\/(png|jpe?g|webp);base64,/i.test(u || "") ? u : ""; }
+  function baja(blob, nombre) { if (global.BivecDownload && global.BivecDownload.smartDownload) return global.BivecDownload.smartDownload(blob, nombre); var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nombre; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 6000); }
+
+  // ---------- gráficos: un solo dibujo para la pantalla, el Word y el PDF ----------
+  var F = 'font-family="Arial, Helvetica, sans-serif"';
+  function tx(x, y, s, o) { o = o || {}; return '<text x="' + x + '" y="' + y + '" ' + F + ' font-size="' + (o.z || 12) + '" fill="#' + (o.c || INK) + '"' + (o.b ? ' font-weight="700"' : "") + (o.a ? ' text-anchor="' + o.a + '"' : "") + ">" + xesc(s) + "</text>"; }
+  function svg(w, h, dentro, alt) { return { w: w, h: h, alt: alt, s: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + w + " " + h + '" width="' + w + '" height="' + h + '" role="img" aria-label="' + esc(alt) + '"><rect width="' + w + '" height="' + h + '" fill="#fff"/>' + dentro + "</svg>" }; }
+  /** Hoja de perfil: ejes con polos, banda de referencia sombreada y puntos unidos. filas: [{n, izq, der, v, txt}] */
+  function gPerfil(g) {
+    var X = 196, W = 316, P = 46, H = g.filas.length * P, s = "", min = g.min, max = g.max, x = function (v) { return X + (Math.max(min, Math.min(max, v)) - min) / (max - min) * W; };
+    if (g.banda) s += '<rect x="' + x(g.banda[0]) + '" y="24" width="' + (x(g.banda[1]) - x(g.banda[0])) + '" height="' + H + '" fill="#' + BANDA + '"/>';
+    g.marcas.forEach(function (m) { s += '<line x1="' + x(m) + '" x2="' + x(m) + '" y1="24" y2="' + (24 + H) + '" stroke="#' + (m === g.centro ? "78849A" : "D7DEE6") + '" stroke-width="' + (m === g.centro ? 1.4 : 1) + '"/>' + tx(x(m), 16, m, { z: 11, c: MUTED, a: "middle" }); });
+    g.filas.forEach(function (f, i) { if (i) s += '<line x1="' + X + '" x2="' + (X + W) + '" y1="' + (24 + i * P) + '" y2="' + (24 + i * P) + '" stroke="#EBEFF4"/>'; });
+    s += '<rect x="' + X + '" y="24" width="' + W + '" height="' + H + '" fill="none" stroke="#' + LINE + '" stroke-width="1.2"/>';
+    s += '<polyline fill="none" stroke="#' + NAVY + '" stroke-width="2.6" points="' + g.filas.map(function (f, i) { return x(f.v) + "," + (24 + i * P + P / 2); }).join(" ") + '"/>';
+    g.filas.forEach(function (f, i) { var y = 24 + i * P + P / 2; s += '<circle cx="' + x(f.v) + '" cy="' + y + '" r="6" fill="#' + NAVY + '"/>' + tx(0, y - 2, f.n, { b: 1, z: 13 }) + tx(0, y + 13, f.izq, { z: 11, c: MUTED }) + tx(X + W + 12, y - 2, f.der, { z: 11, c: MUTED }) + tx(X + W + 12, y + 13, f.txt, { b: 1, z: 12, c: NAVY }); });
+    return svg(690, 24 + H + 6, s, g.alt || "Perfil");
+  }
+  /** Barras con niveles y corte. filas: [{n, v, max, txt, sub, tramos:[[hasta,color]], corte}] ; v null = no se calcula */
+  function gNiveles(g) {
+    var P = 66, s = "";
+    g.filas.forEach(function (f, i) {
+      var y = i * P, x = function (v) { return Math.max(0, Math.min(f.max, v)) / f.max * 690; }, a = 0;
+      s += tx(0, y + 15, f.n, { b: 1, z: 13 }) + tx(687, y + 15, f.txt, { b: 1, z: 13, a: "end", c: NAVY });
+      f.tramos.forEach(function (t) { s += '<rect x="' + x(a) + '" y="' + (y + 24) + '" width="' + (x(t[0]) - x(a)) + '" height="13" fill="#' + (f.v == null ? "EEF1F5" : t[1]) + '"/>'; a = t[0]; });
+      if (f.corte != null) s += '<line x1="' + x(f.corte) + '" x2="' + x(f.corte) + '" y1="' + (y + 20) + '" y2="' + (y + 41) + '" stroke="#' + INK + '" stroke-width="1.4" stroke-dasharray="3 2"/>';
+      if (f.v != null) s += '<circle cx="' + Math.max(8, Math.min(682, x(f.v))) + '" cy="' + (y + 30.5) + '" r="8" fill="#' + NAVY + '" stroke="#fff" stroke-width="2"/>';
+      s += tx(0, y + 53, f.sub || "", { z: 11, c: MUTED });
+    });
+    return svg(690, g.filas.length * P, s, g.alt || "Resultados por escala");
+  }
+  /** Hexágono de Holland y barras. filas ordenadas: [{c, n, v}] ; orden = RIASEC */
+  function gHolland(g) {
+    var O = ["R", "I", "A", "S", "E", "C"], m = {}, cx = 140, cy = 128, r = 82, s = ""; g.filas.forEach(function (f) { m[f.c] = f; });
+    var pt = function (i, k) { var a = (-120 + i * 60) * Math.PI / 180; return [(cx + Math.cos(a) * r * k).toFixed(1), (cy + Math.sin(a) * r * k).toFixed(1)]; };
+    [.25, .5, .75, 1].forEach(function (k) { s += '<polygon fill="none" stroke="#' + (k === 1 ? "A9B5C6" : LINE) + '" points="' + O.map(function (_, i) { return pt(i, k).join(","); }).join(" ") + '"/>'; });
+    O.forEach(function (_, i) { var p = pt(i, 1); s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0] + '" y2="' + p[1] + '" stroke="#' + LINE + '"/>'; });
+    s += '<polygon fill="#' + NAVY + '" fill-opacity=".16" stroke="#' + NAVY + '" stroke-width="2.4" points="' + O.map(function (c, i) { return pt(i, m[c].v / 20).join(","); }).join(" ") + '"/>';
+    O.forEach(function (c, i) { var p = pt(i, m[c].v / 20), q = pt(i, 1.2); s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4.500" fill="#' + NAVY + '"/>' + tx(q[0], +q[1] + 4, c, { b: 1, z: 14, a: "middle", c: NAVY }); });
+    g.filas.forEach(function (f, i) { var y = 14 + i * 40, W = 380; s += tx(310, y + 8, (i + 1) + ". " + f.n + " (" + f.c + ")", { b: i < 3, z: 13 }) + tx(687, y + 8, f.v + " / 20", { b: i < 3, z: 13, a: "end", c: NAVY }) + '<rect x="310" y="' + (y + 14) + '" width="' + W + '" height="9" fill="#EBEFF4"/><rect x="310" y="' + (y + 14) + '" width="' + (f.v / 20 * W) + '" height="9" fill="#' + (i < 3 ? NAVY : "9AA8BC") + '"/>'; });
+    return svg(690, 258, s, "Hexágono de Holland y puntaje de las seis áreas");
+  }
+  var GRAF = { perfil: gPerfil, niveles: gNiveles, holland: gHolland };
+  function png(d, escala) {
+    return new Promise(function (ok, mal) {
+      var i = new Image(); i.onload = function () { var c = document.createElement("canvas"); c.width = d.w * escala; c.height = d.h * escala; var x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(i, 0, 0, c.width, c.height); ok(c.toDataURL("image/png")); };
+      i.onerror = function () { mal(new Error("No se pudo preparar el gráfico.")); }; i.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(d.s);
+    });
+  }
+
+  // ---------- documento ya resuelto: lo que se ve es lo que se descarga ----------
+  /** Junta el modelo con lo que la persona escribió. Los apartados ocultos salen; la numeración se recalcula. */
+  function resuelve(m, E, vacios) {
+    var n = 0, S = [];
+    m.secciones.forEach(function (s, i) {
+      if (E.oculta["s" + i]) return;
+      var B = [];
+      s.b.forEach(function (b, j) {
+        var k = i + "." + j;
+        if (b.t !== "texto") return B.push(b);
+        var v = (E.texto[k] != null ? E.texto[k] : b.x || "").trim();
+        if (v) B.push({ t: "texto", x: v, lista: b.lista }); else if (vacios && b.pide) B.push({ t: "texto", x: "[Completar: " + b.pide + "]", falta: 1 });
+      });
+      if (B.length) S.push({ h: romano(++n) + ". " + s.h, b: B, junto: s.junto, anexo: s.anexo });
+    });
+    return S;
+  }
+  function faltan(m, E) { var L = []; m.secciones.forEach(function (s, i) { if (!E.oculta["s" + i]) s.b.forEach(function (b, j) { var k = i + "." + j; if (b.t === "texto" && b.pide && !(E.texto[k] != null ? E.texto[k] : b.x || "").trim()) L.push(k); }); }); return L; }
+  function ficha(m, E) { return m.ficha.map(function (f, i) { var v = E.ficha[i] != null ? E.ficha[i] : f[1]; return [f[0], v]; }); }
+  /** Con marca = plan gratuito. Sin marca = logo y nombre de quien firma. */
+  function pie(m, pro, E) { return pro ? (E.centro || E.prof || "Informe confidencial") : m.pie; }
+  function cabeza(m, pro, E) { return (pro && logoOk(E.logo) ? m.corto : E.centro || (pro ? m.corto : m.cabeza)).toUpperCase(); }
+
+  // ---------- Word (.docx) ----------
+  var CRC = (function () { var t = []; for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  function zip(L) {
+    var P = [], C = [], pos = 0, u = new TextEncoder(), d = new Date(), h = (d.getHours() << 11) | (d.getMinutes() << 5), f = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+    L.forEach(function (x) {
+      var n = u.encode(x[0]), b = typeof x[1] === "string" ? u.encode(x[1]) : x[1], c = 0xFFFFFFFF; for (var i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); c = (c ^ 0xFFFFFFFF) >>> 0;
+      var com = [20, 0, 0, 8, 0, 0, h & 255, h >> 8, f & 255, f >> 8]; [c, b.length, b.length].forEach(function (v) { com.push(v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255); }); com.push(n.length & 255, n.length >> 8, 0, 0);
+      P.push(new Uint8Array([80, 75, 3, 4].concat(com)), n, b);
+      C.push(new Uint8Array([80, 75, 1, 2, 20, 0].concat(com, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, pos & 255, (pos >>> 8) & 255, (pos >>> 16) & 255, (pos >>> 24) & 255])), n); pos += 30 + n.length + b.length;
+    });
+    var t = C.reduce(function (a, x) { return a + x.length; }, 0), N = L.length, q = function (v) { return [v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255]; };
+    return new Blob(P.concat(C, [new Uint8Array([80, 75, 5, 6, 0, 0, 0, 0, N & 255, N >> 8, N & 255, N >> 8].concat(q(t), q(pos), [0, 0]))]), { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+  }
+  var ANCHO = 9638; // 17 cm
+  function run(t, o) {
+    o = o || {}; var p = (o.b ? "<w:b/>" : "") + (o.i ? "<w:i/>" : "") + (o.c ? '<w:color w:val="' + o.c + '"/>' : "") + (o.z ? '<w:sz w:val="' + o.z * 2 + '"/><w:szCs w:val="' + o.z * 2 + '"/>' : "") + (o.falta ? '<w:shd w:val="clear" w:color="auto" w:fill="' + AVISO + '"/>' : "");
+    return String(t == null ? "" : t).split("\n").map(function (l, i) { return "<w:r>" + (p ? "<w:rPr>" + p + "</w:rPr>" : "") + (i ? "<w:br/>" : "") + '<w:t xml:space="preserve">' + xesc(l) + "</w:t></w:r>"; }).join("");
+  }
+  function par(r, o) { o = o || {}; return "<w:p><w:pPr>" + (o.s ? '<w:pStyle w:val="' + o.s + '"/>' : "") + (o.sigue ? "<w:keepNext/>" : "") + (o.lista ? '<w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr>' : "") + (o.borde || "") + (o.tabs || "") + '<w:spacing w:before="' + (o.antes || 0) + '" w:after="' + (o.tras == null ? 100 : o.tras) + '"/>' + (o.al ? '<w:jc w:val="' + o.al + '"/>' : "") + "</w:pPr>" + r + "</w:p>"; }
+  function tablaW(cab, filas, an, o) {
+    o = o || {}; var T = an.reduce(function (a, b) { return a + b; }, 0), W = an.map(function (a) { return Math.round(a / T * ANCHO); }), bd = function (l) { return "<w:" + l + ' w:val="single" w:sz="4" w:space="0" w:color="' + LINE + '"/>'; };
+    var celda = function (c, i, f) { return '<w:tc><w:tcPr><w:tcW w:w="' + W[i] + '" w:type="dxa"/>' + (f.f ? '<w:shd w:val="clear" w:color="auto" w:fill="' + f.f + '"/>' : "") + '<w:vAlign w:val="center"/></w:tcPr>' + par(run(c, { b: f.b || (o.neg && o.neg.indexOf(i) >= 0), c: f.c || INK, z: o.z || 9 }), { tras: 0, sigue: f.s }) + "</w:tc>"; };
+    var fila = function (f, x) { return "<w:tr><w:trPr><w:cantSplit/>" + (x.h ? "<w:tblHeader/>" : "") + "</w:trPr>" + f.map(function (c, i) { return celda(c, i, x); }).join("") + "</w:tr>"; };
+    return '<w:tbl><w:tblPr><w:tblW w:w="' + ANCHO + '" w:type="dxa"/><w:tblBorders>' + ["top", "left", "bottom", "right", "insideH", "insideV"].map(bd).join("") + '</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="60" w:type="dxa"/><w:left w:w="100" w:type="dxa"/><w:bottom w:w="60" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>' + W.map(function (w) { return '<w:gridCol w:w="' + w + '"/>'; }).join("") + "</w:tblGrid>" + (cab ? fila(cab, { h: 1, f: NAVY, c: "FFFFFF", b: 1, s: 1 }) : "") + filas.map(function (f, i) { return fila(f, { f: o.marca && o.marca[i] ? "EEF3F8" : i % 2 ? SOFT : "", s: i < filas.length - 1 && filas.length < 6 }); }).join("") + "</w:tbl>" + par("", { tras: 60 });
+  }
+  function dibujo(rid, w, h, id, alt) { var E = 360000, cx = Math.round(w * E), cy = Math.round(h * E); return '<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="' + cx + '" cy="' + cy + '"/><wp:docPr id="' + id + '" name="Imagen ' + id + '" descr="' + xesc(alt) + '"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="' + id + '" name="Imagen ' + id + '"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="' + rid + '"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + cx + '" cy="' + cy + '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>'; }
+  function bytes(u) { var b = atob(u.split(",")[1]), r = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) r[i] = b.charCodeAt(i); return r; }
+  /** El logo siempre pasa a PNG (Word no abre WebP) y se ajusta a la cabecera. */
+  function logoPng(u) { return new Promise(function (ok) { if (!logoOk(u)) return ok(null); var i = new Image(); i.onload = function () { var k = Math.min(1, 700 / i.width), c = document.createElement("canvas"); c.width = Math.max(1, i.width * k); c.height = Math.max(1, i.height * k); c.getContext("2d").drawImage(i, 0, 0, c.width, c.height); var h = 1.15, w = h * c.width / c.height; if (w > 4.6) { w = 4.6; h = w * c.height / c.width; } ok({ u: c.toDataURL("image/png"), w: w, h: h }); }; i.onerror = function () { ok(null); }; i.src = u; }); }
+
+  async function word(m, E, pro) {
+    var S = resuelve(m, E, true), img = [], id = 10, X = "", ns = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"';
+    var L = pro ? await logoPng(E.logo) : null, D = ficha(m, E);
+    X += par(run(m.titulo, {}), { s: "Title", tras: 40 }) + par(run(m.sub, { c: MUTED, z: 10 }), { tras: 160 });
+    var Fi = []; for (var i = 0; i < D.length; i += 2) Fi.push([D[i][0], D[i][1] || "", (D[i + 1] || [""])[0], (D[i + 1] || ["", ""])[1] || ""]);
+    X += tablaW(null, Fi, [21, 30, 21, 28], { neg: [0, 2], z: 9.5 });
+    var firmado = 0;
+    function firmaW() { firmado = 1;
+    if (E.firma) {
+      X += par("", { antes: 420, tras: 0, sigue: 1 }) + par(run("_______________________________________", { c: MUTED }), { al: "center", tras: 20, sigue: 1 }) + par(run(E.prof || "[Completar: nombre del profesional]", { b: 1, z: 10.5, falta: !E.prof }), { al: "center", tras: 0, sigue: 1 })
+        + par(run(regLbl(E.pais) + ": ", { c: MUTED, z: 9.5 }) + run(E.registro || "[Completar]", { c: MUTED, z: 9.5, falta: !E.registro }), { al: "center", tras: 0, sigue: 1 }) + (E.centro ? par(run(E.centro, { c: MUTED, z: 9.5 }), { al: "center", tras: 0, sigue: 1 }) : "") + par(run("Fecha de emisión: " + E.emision, { c: MUTED, z: 9.5 }), { al: "center", tras: 0 });
+    }
+    }
+    for (var a = 0; a < S.length; a++) {
+      if (S[a].anexo && !firmado) { firmaW(); X += '<w:p><w:r><w:br w:type="page"/></w:r></w:p>'; }
+      X += par(run(S[a].h), { s: "Heading1", antes: 160, tras: 80, sigue: 1 });
+      for (var j = 0; j < S[a].b.length; j++) {
+        var b = S[a].b[j], pega = E.firma && !firmado && (!S[a + 1] || S[a + 1].anexo);
+        if (b.t === "texto") b.x.split(/\n+/).forEach(function (l) { X += par(run(l.replace(/^[•\-]\s*/, ""), { falta: b.falta, z: 10.5 }), { lista: b.lista && !b.falta, al: b.lista || b.falta ? "" : "both", tras: b.lista ? 60 : 110 }); });
+        else if (b.t === "fijo") X += par((b.n ? run(b.n + " ", { b: 1, z: 10.5 }) : "") + run(b.x, { z: 10.5 }), { al: "both", sigue: pega });
+        else if (b.t === "nota") X += par(run(b.x, { c: MUTED, z: 8.5 }), { tras: 120, sigue: pega });
+        else if (b.t === "tabla") X += tablaW(b.cab, b.filas, b.an, b);
+        else if (b.t === "salto") X += '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
+        else { var d = GRAF[b.t](b), u = await png(d, 3); id++; img.push(["graf" + id + ".png", bytes(u), "rImg" + id]); X += par(dibujo("rImg" + id, 17, 17 * d.h / d.w, id, d.alt), { tras: 80 }); }
+      }
+    }
+    if (!firmado) firmaW();
+    var bajo = '<w:pBdr><w:bottom w:val="single" w:sz="6" w:space="5" w:color="' + LINE + '"/></w:pBdr>', alto = '<w:pBdr><w:top w:val="single" w:sz="6" w:space="5" w:color="' + LINE + '"/></w:pBdr>', tab = '<w:tabs><w:tab w:val="right" w:pos="' + ANCHO + '"/></w:tabs>', T = "<w:r><w:tab/></w:r>", g = { c: MUTED, z: 8 };
+    var campo = function (f) { return '<w:r><w:rPr><w:color w:val="' + MUTED + '"/><w:sz w:val="16"/></w:rPr><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:rPr><w:color w:val="' + MUTED + '"/><w:sz w:val="16"/></w:rPr><w:instrText xml:space="preserve"> ' + f + ' </w:instrText></w:r><w:r><w:rPr><w:color w:val="' + MUTED + '"/><w:sz w:val="16"/></w:rPr><w:fldChar w:fldCharType="separate"/></w:r>' + run("1", g) + '<w:r><w:fldChar w:fldCharType="end"/></w:r>'; };
+    var head = '<w:hdr ' + ns + ">" + par((L ? dibujo("rLogo", L.w, L.h, 2, "Logotipo") + run("   ", g) : "") + run(cabeza(m, pro, E), g) + T + run("Página ", g) + campo("PAGE") + run(" de ", g) + campo("NUMPAGES"), { borde: bajo, tabs: tab, tras: 200 }) + "</w:hdr>";
+    var foot = '<w:ftr ' + ns + ">" + par(run(pie(m, pro, E), g) + T + run("Confidencial", g), { borde: alto, tabs: tab, tras: 0 }) + "</w:ftr>";
+    var R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships", rel = function (l) { return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + l.map(function (x) { return '<Relationship Id="' + x[0] + '" Type="' + x[1] + '" Target="' + x[2] + '"/>'; }).join("") + "</Relationships>"; };
+    var XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', est = function (id, n, p, r) { return '<w:style w:type="paragraph" w:styleId="' + id + '"><w:name w:val="' + n + '"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr>' + p + "</w:pPr><w:rPr>" + r + "</w:rPr></w:style>"; };
+    var Z = [
+      ["[Content_Types].xml", XML + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/>' + [["document", "document.main"], ["styles", "styles"], ["numbering", "numbering"], ["header1", "header"], ["footer1", "footer"]].map(function (x) { return '<Override PartName="/word/' + x[0] + '.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.' + x[1] + '+xml"/>'; }).join("") + '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>'],
+      ["_rels/.rels", rel([["r1", R + "/officeDocument", "word/document.xml"], ["r2", "http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties", "docProps/core.xml"]])],
+      ["docProps/core.xml", XML + '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>' + xesc(m.titulo) + "</dc:title><dc:creator>" + xesc(E.prof || E.centro || (pro ? "" : "BIVEC Open Lab")) + "</dc:creator><dc:language>es</dc:language></cp:coreProperties>"],
+      ["word/document.xml", XML + "<w:document " + ns + "><w:body>" + X + '<w:sectPr><w:headerReference w:type="default" r:id="rH"/><w:footerReference w:type="default" r:id="rF"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1500" w:right="1134" w:bottom="1200" w:left="1134" w:header="600" w:footer="500" w:gutter="0"/></w:sectPr></w:body></w:document>'],
+      ["word/_rels/document.xml.rels", rel([["rS", R + "/styles", "styles.xml"], ["rN", R + "/numbering", "numbering.xml"], ["rH", R + "/header", "header1.xml"], ["rF", R + "/footer", "footer1.xml"]].concat(img.map(function (x) { return [x[2], R + "/image", "media/" + x[0]]; })))],
+      ["word/styles.xml", XML + '<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial" w:eastAsia="Arial"/><w:color w:val="' + INK + '"/><w:sz w:val="21"/><w:szCs w:val="21"/><w:lang w:val="es-EC"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="100" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>' + est("Title", "Title", "", '<w:b/><w:color w:val="' + NAVY + '"/><w:sz w:val="32"/><w:szCs w:val="32"/>') + est("Heading1", "heading 1", '<w:keepNext/><w:outlineLvl w:val="0"/>', '<w:b/><w:color w:val="' + NAVY + '"/><w:sz w:val="23"/><w:szCs w:val="23"/>') + "</w:styles>"],
+      ["word/numbering.xml", XML + '<w:numbering xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:abstractNum w:abstractNumId="0"><w:multiLevelType w:val="hybridMultilevel"/><w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="bullet"/><w:lvlText w:val="•"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="400" w:hanging="260"/></w:pPr></w:lvl></w:abstractNum><w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num></w:numbering>'],
+      ["word/header1.xml", XML + head], ["word/footer1.xml", XML + foot]
+    ];
+    if (L) { Z.push(["word/_rels/header1.xml.rels", rel([["rLogo", R + "/image", "media/logo.png"]])], ["word/media/logo.png", bytes(L.u)]); }
+    img.forEach(function (x) { Z.push(["word/media/" + x[0], x[1]]); });
+    return zip(Z);
+  }
+
+  // ---------- PDF ----------
+  var CDN = "https://cdn.jsdelivr.net/npm/", SRI = [["jspdf@4.2.1/dist/jspdf.umd.min.js", "sha384-qovJwSBbRDPP5cEjCp8S0UP66wrvnjaa60XMOGzTNanrThcrGfXfnZkvgY8N1KT3"], ["jspdf-autotable@5.0.2/dist/jspdf.plugin.autotable.min.js", "sha384-voAWf+DQNBx+Eya8tGEw2DHSo8aPM0bTyJhi+ZbLLfV6HzrvPV/UqIvc3+ULj7bS"]];
+  function carga(i) { return new Promise(function (ok, mal) { var s = document.createElement("script"); s.src = CDN + SRI[i][0]; s.integrity = SRI[i][1]; s.crossOrigin = "anonymous"; s.onload = ok; s.onerror = function () { s.remove(); mal(new Error("No se pudo cargar el generador de PDF. Revisa tu conexión.")); }; document.head.appendChild(s); }); }
+  async function libs() { if (!(global.jspdf && global.jspdf.jsPDF)) await carga(0); if (!global.jspdf.jsPDF.API.autoTable) await carga(1); }
+  function lat(s) { return String(s == null ? "" : s).replace(/≥/g, ">=").replace(/≤/g, "<=").replace(/[→›]/g, "a").replace(/−/g, "-").replace(/α/g, "alfa").replace(/×/g, "x").replace(/[\u00A0\u202F]/g, " ").replace(/[“”]/g, '"').replace(/[‘’]/g, "'"); }
+  var rgb = function (h) { return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); };
+  async function pdfDoc(m, E, pro) {
+    await libs();
+    var doc = new global.jspdf.jsPDF({ unit: "mm", format: "a4" }), S = resuelve(m, E, false), D = ficha(m, E).filter(function (f) { return f[1]; }), L = pro ? await logoPng(E.logo) : null, y = 19, FIN = 276;
+    var col = function (h) { var c = rgb(h); doc.setTextColor(c[0], c[1], c[2]); }, fu = function (b, z, h) { doc.setFont("helvetica", b ? "bold" : "normal"); doc.setFontSize(z); col(h || INK); }, cabe = function (h) { if (y + h > FIN) { doc.addPage(); y = 20; } };
+    fu(1, 13, NAVY); doc.splitTextToSize(lat(m.titulo.toUpperCase()), 182).forEach(function (l) { doc.text(l, 14, y); y += 5.4; }); fu(0, 8.8, MUTED); doc.text(doc.splitTextToSize(lat(m.sub), 182)[0], 14, y); y += 4;
+    var nf = Math.ceil(D.length / 2), h = nf * 6.3 + 5; doc.setFillColor.apply(doc, rgb(SOFT)); doc.setDrawColor.apply(doc, rgb(LINE)); doc.setLineWidth(.35); doc.roundedRect(14, y, 182, h, 1.5, 1.5, "FD");
+    D.forEach(function (f, i) { var x = i % 2 ? 108 : 18, yy = y + 6 + Math.floor(i / 2) * 6.3; fu(1, 8.3); var t = lat(f[0]) + ":"; doc.text(t, x, yy); var w = doc.getTextWidth(t) + 2; fu(0, 8.3); doc.text(doc.splitTextToSize(lat(f[1]), 84 - w)[0] || "", x + w, yy); }); y += h + 8;
+    var firmado = 0;
+    function firmaP() { firmado = 1;
+    if (E.firma) { if (y + 32 > FIN) { doc.addPage(); y = 20; } y = Math.max(y + 16, y); doc.setDrawColor.apply(doc, rgb(MUTED)); doc.line(68, y, 142, y); var F1 = [[E.prof || "Firma responsable", 1, 8.8, INK]]; if (E.registro) F1.push([regLbl(E.pais) + ": " + E.registro, 0, 7.8, MUTED]); if (E.centro) F1.push([E.centro, 0, 7.8, MUTED]); F1.push(["Fecha de emisión: " + E.emision, 0, 7.8, MUTED]); F1.forEach(function (f, i) { fu(f[1], f[2], f[3]); doc.text(lat(f[0]), 105, y + 5 + i * 4.2, { align: "center" }); }); }
+    }
+    for (var a = 0; a < S.length; a++) {
+      var s = S[a]; if (s.anexo && !firmado) { firmaP(); doc.addPage(); y = 20; } cabe(s.junto || (E.firma && !firmado && (!S[a + 1] || S[a + 1].anexo) ? 74 : 26)); fu(1, 9.8, NAVY); doc.text(lat(s.h.toUpperCase()), 14, y); y += 5;
+      for (var j = 0; j < s.b.length; j++) {
+        var b = s.b[j];
+        if (b.t === "texto" || b.t === "fijo") {
+          (b.t === "fijo" ? [(b.n ? b.n + " " : "") + b.x] : b.x.split(/\n+/)).forEach(function (l) { l = lat(l.replace(/^[•\-]\s*/, "")); fu(0, 9); var x = b.lista ? 19 : 14, T = doc.splitTextToSize(l, 196 - x); T.forEach(function (r, i) { cabe(5); fu(0, 9); if (b.lista && !i) doc.text("•", 15, y); if (b.n && !i) { var nn = lat(b.n) + " "; if (r.indexOf(nn.trim()) === 0) { fu(1, 9); doc.text(nn, x, y); var wn = doc.getTextWidth(nn); fu(0, 9); doc.text(r.slice(nn.length), x + wn, y); return void (y += 4.4); } } doc.text(r, x, y); y += 4.4; }); y += 1.2; }); y += 1;
+        } else if (b.t === "nota") { fu(0, 7.4, MUTED); doc.splitTextToSize(lat(b.x), 182).forEach(function (r) { cabe(4); fu(0, 7.4, MUTED); doc.text(r, 14, y); y += 3.4; }); y += 2.4; }
+        else if (b.t === "tabla") {
+          var T = b.an.reduce(function (p, q) { return p + q; }, 0), cs = {}; b.an.forEach(function (w, i) { cs[i] = { cellWidth: w / T * 182 }; if (b.neg && b.neg.indexOf(i) >= 0) cs[i].fontStyle = "bold"; });
+          (function (b) { doc.autoTable({ startY: y, margin: { left: 14, right: 14, top: 20, bottom: 20 }, theme: "grid", rowPageBreak: "avoid", pageBreak: b.filas.length < 9 && !b.z ? "avoid" : "auto", styles: { font: "helvetica", fontSize: 8, cellPadding: 2, textColor: rgb(INK), lineColor: rgb(LINE), lineWidth: .25 }, headStyles: { fillColor: rgb(NAVY), textColor: [255, 255, 255], fontStyle: "bold" }, alternateRowStyles: { fillColor: rgb(SOFT) }, columnStyles: cs, head: b.cab ? [b.cab.map(lat)] : undefined, body: b.filas.map(function (f) { return f.map(lat); }), didParseCell: function (d) { if (b.marca && d.section === "body" && b.marca[d.row.index]) d.cell.styles.fillColor = [238, 243, 248]; } }); })(b);
+          y = doc.lastAutoTable.finalY + 6;
+        } else if (b.t === "salto") { doc.addPage(); y = 20; }
+        else { var g = GRAF[b.t](b), al = 182 * g.h / g.w; cabe(al + 2); doc.addImage(await png(g, 3.2), "PNG", 14, y, 182, al, undefined, "FAST"); y += al + 5; }
+      }
+      y += 2;
+    }
+    if (!firmado) firmaP();
+    var N = doc.internal.getNumberOfPages();
+    for (var p = 1; p <= N; p++) { doc.setPage(p); var x0 = 14; if (L) { var k = Math.min(1, 24 / (L.w * 10), 6.5 / (L.h * 10)), w = L.w * 10 * k, hh = L.h * 10 * k; doc.addImage(L.u, "PNG", 14, 4.2 + (6.5 - hh) / 2, w, hh, undefined, "FAST"); x0 = 17 + w; } fu(0, 7.5, MUTED); doc.text(lat(cabeza(m, pro, E)), x0, 9.6); doc.text("Página " + p + " de " + N, 196, 9.6, { align: "right" }); doc.setDrawColor.apply(doc, rgb(LINE)); doc.setLineWidth(.3); doc.line(14, 12, 196, 12); doc.line(14, 283, 196, 283); fu(0, 7.2, MUTED); doc.text(doc.splitTextToSize(lat(pie(m, pro, E)), 145)[0], 14, 287.5); doc.text("Confidencial", 196, 287.5, { align: "right" }); }
+    return doc;
+  }
+
+  // ---------- estado inicial ----------
+  /** Cada resultado guarda su propio borrador: lo escrito sobre una persona nunca aparece en el informe de otra. */
+  function huella(t) { var h = 5381; for (var i = 0; i < t.length; i++) h = (h * 33 ^ t.charCodeAt(i)) >>> 0; return h.toString(36); }
+  function estado(m) {
+    var p = lee(K_PROF), rd = lee("bivec:report_defaults"), logo = ""; try { logo = rd.logo || localStorage.getItem("bivec:report_logo_dataurl") || ""; } catch (e) {}
+    var auto = /^(autoadministrado|anónimo|bivec open lab)?$/i;
+    var E = { texto: {}, ficha: {}, oculta: {}, firma: m.firma !== false, prof: !auto.test(m.evaluador || "") ? m.evaluador : (p.prof || rd.evaluator || ""), registro: p.registro || "", pais: p.pais || m.pais || "EC", centro: !auto.test(m.centro || "") ? m.centro : (p.centro || rd.clinic || ""), logo: logoOk(m.logo) || logoOk(logo), emision: fechaLarga() };
+    if (!PAIS[E.pais]) E.pais = "EC";
+    return E;
+  }
+
+  // ---------- vista previa editable ----------
+  var CSS = ".bvi{position:fixed;inset:0;z-index:9990;background:#E6EBF1;display:flex;flex-direction:column;font:16px/1.5 Inter,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#1B2430;color-scheme:light}.bvi *{box-sizing:border-box}"
+    + ".bvi-top{flex:none;display:flex;align-items:center;gap:10px;background:#fff;border-bottom:1px solid #DAE1EA;padding:9px 14px}.bvi-top b{flex:1;min-width:0;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"
+    + ".bvi button,.bvi label.bvi-b{font:600 15px/1.2 inherit;font-family:inherit;min-height:44px;padding:0 15px;border-radius:9px;border:1px solid #CBD5E1;background:#fff;color:#142B47;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px}.bvi button.p{background:#142B47;border-color:#142B47;color:#fff}.bvi button:disabled{opacity:.55;cursor:wait}.bvi :focus-visible{outline:3px solid #2563EB;outline-offset:2px}"
+    + ".bvi-cuerpo{flex:1;min-height:0;display:grid;grid-template-columns:320px minmax(0,1fr)}.bvi-lado{background:#fff;border-right:1px solid #DAE1EA;overflow-y:auto;padding:18px}.bvi-lado h3{margin:0 0 4px;font-size:17px}.bvi-lado p{margin:0 0 14px;color:#5C6878;font-size:14.5px}.bvi-lado label.c{display:block;font-weight:600;font-size:14.5px;margin:0 0 12px}.bvi-lado input[type=text],.bvi-lado select{display:block;width:100%;min-height:44px;margin-top:4px;border:1px solid #B8C4D3;border-radius:8px;padding:8px 11px;font:16px inherit;font-family:inherit;background:#fff;color:#1B2430}"
+    + ".bvi-logo{display:flex;align-items:center;gap:12px;margin:4px 0 14px}.bvi-logo img{max-width:130px;max-height:52px;border:1px solid #DAE1EA;border-radius:6px;padding:4px;background:#fff}.bvi-pro{background:#EEF3F8;border-radius:10px;padding:13px 14px;margin:6px 0 16px;font-size:14.5px}.bvi-pro b{display:block;margin-bottom:3px}.bvi-pro button{width:100%;margin-top:10px}.bvi-ck{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:0 0 12px}.bvi-ck input{width:20px;height:20px;margin:1px 0 0;flex:none}"
+    + ".bvi-hojas{overflow-y:auto;padding:22px 14px 90px}.bvi-hoja{max-width:794px;margin:0 auto;background:#fff;box-shadow:0 2px 14px #0f172a24;padding:46px 58px 54px;font-family:Arial,Helvetica,sans-serif;font-size:14.5px;line-height:1.5}.bvi-run{display:flex;align-items:center;gap:12px;color:#5C6878;font-size:11.5px;border-bottom:1px solid #DAE1EA;padding-bottom:8px;margin-bottom:22px}.bvi-run img{max-height:40px;max-width:150px}.bvi-run span:last-child{margin-left:auto}"
+    + ".bvi-hoja h1{font-size:22px;line-height:1.25;color:#1E3A5F;margin:0 0 3px;letter-spacing:0}.bvi-hoja .sub{color:#5C6878;margin:0 0 16px;font-size:13.5px}.bvi-fi{display:grid;grid-template-columns:1fr 1fr;gap:0 26px;background:#F4F7FA;border:1px solid #DAE1EA;border-radius:6px;padding:10px 16px;margin:0 0 8px}.bvi-fi div{display:flex;gap:7px;padding:4px 0;font-size:13.5px}.bvi-fi b{flex:none;max-width:52%}.bvi-fi span{flex:1;min-width:30px}"
+    + ".bvi-s{position:relative}.bvi-s h2{font-size:15.5px;color:#1E3A5F;margin:26px 0 9px;padding-right:86px;line-height:1.3;letter-spacing:0}.bvi-s .q{position:absolute;right:0;top:-9px;min-height:36px;padding:0 9px;font-size:13px;font-weight:500;border:0;color:#5C6878;background:none;text-decoration:underline;text-underline-offset:3px}.bvi-s.o>*:not(h2):not(.q){display:none}.bvi-s.o h2{color:#8A97A8;text-decoration:line-through}"
+    + ".bvi-ed{border-radius:5px;outline:1px dashed #B8C4D3;outline-offset:5px;margin:8px 0 14px;white-space:pre-wrap;min-height:22px;cursor:text}.bvi-ed:hover{background:#F8FAFC}.bvi-ed:focus{outline:2px solid #2563EB;background:#fff}.bvi-fi .bvi-ed{margin:0;outline-offset:1px;padding-left:4px}.bvi-ed:empty{background:#FFF3C4}.bvi-ed:empty::before{content:attr(data-pide);color:#6B5A16}.bvi-hoja .bvi-fi .bvi-ed:empty{background:none}.bvi-fi .bvi-ed:empty::before{color:#6B7786}"
+    + ".bvi-hoja table{width:100%;border-collapse:collapse;margin:8px 0 14px;font-size:13px}.bvi-hoja th{background:#1E3A5F;color:#fff;text-align:left;padding:7px 9px;border:1px solid #1E3A5F}.bvi-hoja td{padding:6px 9px;border:1px solid #DAE1EA;vertical-align:middle;color:#1B2430}.bvi-hoja tbody tr:nth-child(even) td{background:#F4F7FA}.bvi-hoja tr.m td{background:#EEF3F8!important}.bvi-hoja svg{display:block;width:100%;height:auto;margin:10px 0 12px}.bvi-hoja .nota{color:#5C6878;font-size:12.5px;margin:0 0 12px}.bvi-hoja .fijo{margin:0 0 11px}.bvi-firma{text-align:center;margin:64px auto 0;max-width:360px;border-top:1px solid #5C6878;padding-top:8px;font-size:13px;color:#5C6878}.bvi-firma b{display:block;color:#1B2430;font-size:14.5px}"
+    + ".bvi-falta{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);box-shadow:0 6px 22px #0f172a40;border-radius:99px!important;background:#142B47!important;color:#fff!important;white-space:nowrap}.bvi-solo{display:none!important}.bvi-tb{overflow-x:auto}"
+    + "@media(max-width:860px){.bvi-top{flex-wrap:wrap}.bvi-top b{order:-1;flex:1 1 60%}.bvi-top .x{order:-1}.bvi-top .g{flex:1;padding:0 8px}.bvi-solo{display:inline-flex!important}.bvi-cuerpo{display:block;position:relative;overflow:hidden}.bvi-lado{position:absolute;inset:0;z-index:2;border:0;display:none}.bvi.lado .bvi-lado{display:block}.bvi-hojas{height:100%;padding:10px 8px 90px}.bvi-hoja{padding:22px 16px 40px;font-size:15px}.bvi-fi{grid-template-columns:1fr}.bvi-hoja th,.bvi-hoja td{padding:6px 7px;font-size:12.5px}.bvi-gr{overflow-x:auto}.bvi-gr svg{min-width:560px}}";
+
+  var act = null, ign = 0;
+  function cierra(vuelve) { if (!act) return; var a = act; act = null; a.el.remove(); document.documentElement.style.overflow = a.ov; if (vuelve !== false) { ign = 1; setTimeout(function () { ign = 0; }, 900); history.back(); } if (a.foco && a.foco.focus) a.foco.focus(); }
+  window.addEventListener("popstate", function (e) { if (ign) { ign = 0; e.stopImmediatePropagation(); } else if (act) { e.stopImmediatePropagation(); cierra(false); } }, true);
+  document.addEventListener("keydown", function (e) { if (act && e.key === "Escape") cierra(); });
+
+  function abrir(m, o) {
+    o = o || {}; if (act) cierra(false);
+    if (!document.getElementById("bviCss")) { var st = document.createElement("style"); st.id = "bviCss"; st.textContent = CSS; document.head.appendChild(st); }
+    var E = estado(m), kb = "bivec:informe_borrador:" + m.archivo + ":" + huella(JSON.stringify([m.ficha, m.secciones])), pro = function () { return typeof o.pro === "function" ? !!o.pro() : !!o.pro; };
+    try { var g = JSON.parse(sessionStorage.getItem(kb) || "null"); if (g) ["texto", "ficha", "oculta"].forEach(function (k) { E[k] = g[k] || {}; }); } catch (e) {}
+    var el = document.createElement("div"); el.className = "bvi no-print"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Vista previa del informe");
+    var guarda = function () { try { sessionStorage.setItem(kb, JSON.stringify({ texto: E.texto, ficha: E.ficha, oculta: E.oculta })); } catch (e) {} try { localStorage.setItem(K_PROF, JSON.stringify({ prof: E.prof, registro: E.registro, pais: E.pais, centro: E.centro })); } catch (e) {} };
+    var aviso = function (t, mal) { if (o.aviso) o.aviso(t, mal); };
+    function lado() {
+      var P = pro();
+      return '<h3>Quién firma</h3><p>Se queda en este navegador para tus próximos informes.</p><label class="c">Profesional<input type="text" data-e="prof" maxlength="90" value="' + esc(E.prof) + '" placeholder="Psic. Ana López"></label><label class="c">País<select data-e="pais">' + Object.keys(PAIS).map(function (k) { return '<option value="' + k + '"' + (k === E.pais ? " selected" : "") + ">" + PAIS[k] + "</option>"; }).join("") + '</select></label><label class="c"><span id="bviReg">' + esc(regLbl(E.pais)) + '</span><input type="text" data-e="registro" maxlength="60" value="' + esc(E.registro) + '"></label><label class="c">Centro, colegio o empresa<input type="text" data-e="centro" maxlength="90" value="' + esc(E.centro) + '"></label>'
+        + (P ? '<h3>Tu logo</h3><div class="bvi-logo">' + (E.logo ? '<img src="' + esc(E.logo) + '" alt="Tu logo">' : "") + '<label class="bvi-b">' + (E.logo ? "Cambiar" : "Subir logo") + '<input type="file" accept="image/png,image/jpeg,image/webp" data-logo hidden></label></div>' : '<div class="bvi-pro"><b>Word con tu logo</b>Descarga este mismo informe en Word, con tu logo y sin la marca BIVEC.<button type="button" class="p" data-a="pagar">Ver opciones</button></div>')
+        + '<label class="bvi-ck"><input type="checkbox" data-firma ' + (E.firma ? "checked" : "") + "><span>Incluir espacio para la firma</span></label><p>Toca cualquier texto con borde punteado para cambiarlo. Los puntajes y gráficos no se modifican.</p>" + '<button type="button" class="bvi-solo p" data-a="lado" style="width:100%">Ver el informe</button>';
+    }
+    function hoja() {
+      var P = pro(), n = 0;
+      var h = '<div class="bvi-run">' + (P && E.logo ? '<img src="' + esc(E.logo) + '" alt="">' : "") + "<span>" + esc(cabeza(m, P, E)) + "</span><span>Confidencial</span></div><h1>" + esc(m.titulo) + '</h1><p class="sub">' + esc(m.sub) + '</p><div class="bvi-fi">' + ficha(m, E).map(function (f, i) { return "<div><b>" + esc(f[0]) + ':</b><span class="bvi-ed" contenteditable="true" role="textbox" aria-label="' + esc(f[0]) + '" data-f="' + i + '" data-pide="Completar">' + esc(f[1]) + "</span></div>"; }).join("") + "</div>";
+      var firmado = 0; function firmaH() { firmado = 1;
+        if (E.firma) h += '<div class="bvi-firma"><b>' + esc(E.prof || "Nombre del profesional") + "</b>" + esc(regLbl(E.pais)) + ": " + esc(E.registro || "por completar") + (E.centro ? "<br>" + esc(E.centro) : "") + "<br>Fecha de emisión: " + esc(E.emision) + "</div>";
+      }
+      m.secciones.forEach(function (s, i) {
+        if (s.anexo && !firmado) firmaH();
+        var oc = E.oculta["s" + i]; if (!oc) n++;
+        h += '<section class="bvi-s' + (oc ? " o" : "") + '"><h2>' + (oc ? "" : romano(n) + ". ") + esc(s.h) + '</h2><button type="button" class="q" data-q="' + i + '">' + (oc ? "Mostrar" : "Quitar") + "</button>" + s.b.map(function (b, j) {
+          if (b.t === "texto") return '<div class="bvi-ed" contenteditable="true" role="textbox" aria-multiline="true" aria-label="' + esc(s.h) + '" data-t="' + i + "." + j + '" data-pide="Completar: ' + esc(b.pide || "texto") + '">' + esc(E.texto[i + "." + j] != null ? E.texto[i + "." + j] : b.x || "") + "</div>";
+          if (b.t === "fijo") return '<p class="fijo">' + (b.n ? "<b>" + esc(b.n) + "</b> " : "") + esc(b.x) + "</p>";
+          if (b.t === "nota") return '<p class="nota">' + esc(b.x) + "</p>"; if (b.t === "salto") return "";
+          if (b.t === "tabla") return '<div class="bvi-tb"><table>' + (b.cab ? "<thead><tr>" + b.cab.map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("") + "</tr></thead>" : "") + "<tbody>" + b.filas.map(function (f, x) { return "<tr" + (b.marca && b.marca[x] ? ' class="m"' : "") + ">" + f.map(function (c, z) { return "<td>" + (b.neg && b.neg.indexOf(z) >= 0 ? "<b>" + esc(c) + "</b>" : esc(c)) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
+          return '<div class="bvi-gr">' + GRAF[b.t](b).s + "</div>";
+        }).join("") + "</section>";
+      });
+      if (!firmado) firmaH();
+      if (!P) h += '<p class="nota" style="margin:34px 0 0;border-top:1px solid #DAE1EA;padding-top:8px">' + esc(m.pie) + "</p>";
+      return h;
+    }
+    function pintaHoja() { var c = el.querySelector(".bvi-hoja"); c.innerHTML = hoja(); cuenta(); }
+    function pintaLado() { el.querySelector(".bvi-lado").innerHTML = lado(); }
+    function cuenta() { var n = faltan(m, E).length, b = el.querySelector(".bvi-falta"); b.hidden = !n; b.style.display = n ? "" : "none"; b.textContent = n === 1 ? "Falta 1 texto por completar" : "Faltan " + n + " textos por completar"; }
+    el.innerHTML = '<div class="bvi-top"><button type="button" class="x" data-a="cerrar">Cerrar</button><b>' + esc(m.corto) + '</b><button type="button" class="g bvi-solo" data-a="lado">Firma y logo</button><button type="button" class="g" data-a="pdf">PDF</button><button type="button" class="g p" data-a="word">Word</button></div><div class="bvi-cuerpo"><aside class="bvi-lado"></aside><div class="bvi-hojas"><article class="bvi-hoja"></article></div></div><button type="button" class="bvi-falta" data-a="falta"></button>';
+    document.body.appendChild(el); act = { el: el, ov: document.documentElement.style.overflow, foco: document.activeElement }; document.documentElement.style.overflow = "hidden"; history.pushState({ bviInforme: 1 }, "");
+    pintaLado(); pintaHoja(); el.querySelector("[data-a=cerrar]").focus();
+    el.addEventListener("paste", function (e) { if (!e.target.closest(".bvi-ed")) return; e.preventDefault(); document.execCommand("insertText", false, (e.clipboardData || window.clipboardData).getData("text/plain")); });
+    el.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.dataset && e.target.dataset.f != null) { e.preventDefault(); e.target.blur(); } });
+    el.addEventListener("input", function (e) {
+      var t = e.target, d = t.dataset;
+      if (d.t || d.f != null) { var v = t.innerText.replace(/\u00A0/g, " ").replace(/\n{3,}/g, "\n\n"); if (!v.trim()) t.textContent = ""; if (d.t) E.texto[d.t] = v.trim() ? v : ""; else E.ficha[d.f] = v.trim(); cuenta(); }
+      else if (d.e) { E[d.e] = t.value.trim(); if (d.e === "pais") el.querySelector("#bviReg").textContent = regLbl(E.pais); pintaHoja(); }
+      guarda();
+    });
+    el.addEventListener("change", function (e) {
+      if (e.target.dataset.firma != null) { E.firma = e.target.checked; pintaHoja(); }
+      if (e.target.dataset.logo != null && e.target.files[0]) { var f = e.target.files[0]; if (f.size > 4e6) return aviso("El logo pesa más de 4 MB. Usa uno más liviano.", true); var r = new FileReader(); r.onload = function () { logoPng(r.result).then(function (L) { if (!L) return aviso("No se pudo leer esa imagen. Prueba con PNG o JPG.", true); E.logo = L.u; try { localStorage.setItem("bivec:report_logo_dataurl", L.u); } catch (x) {} pintaLado(); pintaHoja(); }); }; r.readAsDataURL(f); }
+    });
+    el.addEventListener("click", async function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.q) { var k = "s" + b.dataset.q; if (E.oculta[k]) delete E.oculta[k]; else E.oculta[k] = 1; guarda(); var s = el.querySelector(".bvi-hojas"), y = s.scrollTop; pintaHoja(); s.scrollTop = y; return; }
+      var a = b.dataset.a;
+      if (a === "cerrar") return cierra();
+      if (a === "lado") return el.classList.toggle("lado");
+      if (a === "falta") { el.classList.remove("lado"); var f = el.querySelector('[data-t="' + faltan(m, E)[0] + '"]'); if (f) { f.scrollIntoView({ block: "center" }); f.focus(); } return; }
+      if (a === "pagar" || (a === "word" && !pro() && !o.wordLibre)) { if (o.alPagar) o.alPagar(); var t0 = setInterval(function () { if (!act || act.el !== el) return clearInterval(t0); if (pro()) { clearInterval(t0); var e2 = estado(m); E.logo = E.logo || e2.logo; pintaLado(); pintaHoja(); } }, 1500); return; }
+      if (a === "word" || a === "pdf") {
+        var tt = b.textContent; b.disabled = true; b.textContent = "Preparando…";
+        try { if (a === "word") await baja(await word(m, E, pro()), m.archivo + ".docx"); else await baja((await pdfDoc(m, E, pro())).output("blob"), m.archivo + ".pdf"); aviso(a === "word" ? "Informe Word descargado." : "PDF descargado."); } catch (x) { aviso(x.message || "No se pudo generar el archivo.", true); }
+        b.disabled = false; b.textContent = tt;
+      }
+    });
+  }
+
+  /** Hoja de perfil directa, sin abrir la vista previa. */
+  async function pdf(m, o) { o = o || {}; var E = estado(m); E.firma = !!E.prof; var d = await pdfDoc(m, E, !!o.pro); if (o.guardar !== false) await baja(d.output("blob"), m.archivo + ".pdf"); return d; }
+
+  function archivo(pre, quien) { return pre + "_" + (String(quien || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-zA-Z0-9]+/g, "_").replace(/^_|_$/g, "") || "Anonimo"); }
+
+  // ---------- los modelos: qué lleva el informe de cada test ----------
+  var SEXO = { M: "Hombre", F: "Mujer", O: "Otro" };
+  var T = function (pide, x, lista) { return { t: "texto", pide: pide, x: x || "", lista: lista ? 1 : 0 }; };
+  /** Datos de identificación comunes: quien lee necesita saber a quién, quién, cuándo y con qué. */
+  function comun(d, extra) { return [["Persona evaluada", d.nombre && !/^an[oó]nimo$/i.test(d.nombre) ? d.nombre : "Anónimo"], ["Documento o código", d.codigo || ""], ["Edad", d.edad ? d.edad + " años" : ""], ["Sexo", SEXO[d.sexo] || ""]].concat(extra || [["Estudios / ocupación", ""]], [["Solicitado por", ""], ["Fecha de evaluación", d.fecha || ""], ["Ámbito", d.ambito || ""]]); }
+  var LIMITE = "Los resultados corresponden al momento de la aplicación. Un cuestionario aporta información, pero por sí solo no basta para diagnosticar ni para tomar una decisión sobre una persona: se interpreta junto con la entrevista, la observación y la historia.";
+  var CONF = "Documento confidencial. Se entrega a la persona evaluada o a quien ella autorice, y no debe usarse para un fin distinto del que motivó la evaluación.";
+
+  /** Línea de ayuda del país, con su horario, cuando el resultado lo pide. */
+  function ayuda(pais) { try { var h = global.BivecCrisis.resolve(pais || "INT", new Date()); return h.text + (h.details ? ". " + h.details : ""); } catch (e) { return "Directorio internacional gratuito: findahelpline.com. En peligro inmediato, llamar a emergencias."; } }
+
+  /** Big Five: { res, nombre, evaluador, centro, fecha, dur, ambito, edad, sexo, logo, pais } */
+  function bf(d) {
+    var r = d.res, D = r.domains, fuera = D.filter(function (x) { return x.band !== "Promedio"; }), dec = function (v) { return num(v, 1); };
+    var ok = function (c) { return c ? "Conforme" : "Revisar"; }, sel = /selecci|labor|organiz|empres/i.test(d.ambito || ""), edu = /educa|escol|docen/i.test(d.ambito || "");
+    return { test: "bf", corto: "Informe de personalidad Big Five", titulo: "Informe de evaluación de la personalidad", sub: "Cinco grandes factores y 30 facetas (BF-ES, IPIP-NEO-120)", cabeza: "BIVEC Open Lab · Test Big Five (BF-ES)", pie: "BIVEC Open Lab · somosbivec.com · BF-ES v1.3.0 (IPIP-NEO-120) · DOI 10.5281/zenodo.25072172", archivo: archivo("Informe_Personalidad", d.nombre), evaluador: d.evaluador, centro: d.centro, logo: d.logo, pais: d.pais,
+      ficha: comun(d), secciones: [
+        { h: "Motivo de la evaluación", b: [T("quién pide la evaluación, para qué y qué pregunta debe responder")] },
+        { h: "Instrumento y procedimiento", b: [{ t: "fijo", x: "Se aplicó el Test de Personalidad Big Five en español (BF-ES, 120 ítems, IPIP-NEO-120), que describe cinco factores y 30 facetas de la personalidad. Los puntajes se expresan en escala T (media 50, desviación 10) según la referencia " + r.normLabel + "." }, T("otras técnicas usadas: entrevista, observación, otras pruebas")] },
+        { h: "Observación y validez del protocolo", b: [T("actitud, comprensión de las instrucciones y condiciones de la aplicación"), { t: "tabla", cab: ["Indicador", "Valor", "Criterio", "Estado"], an: [40, 18, 24, 18], filas: [["Preguntas sin responder", "0 de 120", "10 o menos", "Conforme"], ["Respuestas iguales seguidas", String(r.maxRun), "Menos de 12", ok(r.maxRun < 12)], ["Variabilidad de respuesta (IRV)", num(r.irv, 2), "0,45 a 1,95", ok(r.irv >= .45 && r.irv <= 1.95)], ["Consistencia interna de la persona", num(r.rPers, 2), "0,30 o más", ok(r.rPers >= .3)], ["Tiempo de respuesta", d.dur || "No registrado", "3 minutos o más", ok(!r.speeding)]] }] },
+        { h: "Resultados: perfil de los cinco factores", junto: 120, b: [{ t: "perfil", alt: "Perfil de los cinco factores", min: 20, max: 80, centro: 50, banda: [45, 55], marcas: [30, 40, 50, 60, 70], filas: D.map(function (x) { return { n: x.name + " (" + x.code + ")", izq: x.poleLo, der: x.poleHi, v: x.t, txt: "T " + dec(x.t) + " · " + x.band }; }) }, { t: "nota", x: "La franja sombreada es el rango promedio (T 45 a 55)." }, { t: "tabla", cab: ["Factor", "Puntaje directo", "Intervalo 95 %", "T", "Nivel"], an: [36, 17, 18, 11, 18], filas: D.map(function (x) { return [x.name + " (" + x.code + ")", String(x.pd), num(x.icLow, 0) + " a " + num(x.icHigh, 0), dec(x.t), x.band]; }), marca: D.map(function (x) { return x.band !== "Promedio"; }), neg: [0] }] },
+        { h: "Interpretación", b: D.map(function (x) { return T("", x.name + " (" + x.band.toLowerCase() + ", T " + dec(x.t) + "). " + String(x.desc).replace(/\*/g, "")); }).concat([T("", r.combined)]) },
+        { h: "Conclusiones", b: [T("respuesta a la pregunta que motivó la evaluación", (fuera.length ? "Los rasgos que más se apartan del promedio son: " + fuera.map(function (x) { return x.name + " (" + x.band.toLowerCase() + ")"; }).join(", ") + "." : "Los cinco factores se ubican en el rango promedio.") + (r.valid ? " El protocolo es consistente y puede interpretarse." : " Algunos indicadores de validez piden cautela al interpretar."))] },
+        { h: "Recomendaciones", b: [T("qué conviene hacer a partir de estos resultados", sel ? "Contrastar el perfil con una entrevista por competencias y con las exigencias reales del puesto.\nNo usar este resultado como único criterio para aceptar o descartar a una persona.\nEntregar a la persona una devolución clara de sus resultados." : edu ? "Conversar los resultados con la persona y relacionarlos con sus hábitos de estudio e intereses.\nCompletar con una evaluación de intereses vocacionales si está por elegir una carrera." : "Conversar los resultados con la persona y contrastarlos con su historia y su situación actual.\nProfundizar en la entrevista los rasgos que se apartan del promedio.", 1)] },
+        { h: "Alcance y confidencialidad", b: [{ t: "fijo", x: LIMITE }, { t: "fijo", x: CONF }] },
+        { anexo: 1, h: "Anexo: puntajes de las 30 facetas", b: [{ t: "tabla", cab: ["Faceta", "Puntaje (4 a 20)", "T", "Nivel"], an: [46, 20, 14, 20], filas: [].concat.apply([], D.map(function (x) { return x.facets.map(function (f) { return [f.code + " " + f.name.replace(/\*$/, ""), String(f.pd), dec(f.t), f.band]; }); })), marca: [].concat.apply([], D.map(function (x) { return x.facets.map(function (f) { return f.band !== "Promedio"; }); })) }, { t: "nota", x: "Las filas resaltadas se apartan del rango promedio." }] }
+      ] };
+  }
+
+  var V = "BFE3CF", A = "FBE3A1", N = "F7C08A", R = "F2A7A0";
+  /** PHQ-9 / GAD-7: { res, preguntas, respuestas, opciones, ... } */
+  function phq(d) {
+    var r = d.res, F = [], es8 = r.phq9 == null && r.phq8 != null, v = es8 ? r.phq8 : r.phq9, hay = v != null, item9 = d.respuestas && Number(d.respuestas.PHQ9 || 0);
+    if (hay) F.push({ n: (es8 ? "PHQ-8" : "PHQ-9") + ". Síntomas depresivos", v: v, max: es8 ? 24 : 27, txt: num(v, v % 1 ? 1 : 0) + " de " + (es8 ? 24 : 27) + " · " + (es8 ? r.phq8_band : r.phq9_band), corte: 10, tramos: [[5, V], [10, A], [15, N], [es8 ? 24 : 27, R]], sub: "Punto de corte orientativo: 10" });
+    if (r.gad7 != null) F.push({ n: "GAD-7. Síntomas de ansiedad", v: r.gad7, max: 21, txt: num(r.gad7, r.gad7 % 1 ? 1 : 0) + " de 21 · " + r.gad7_band, corte: 10, tramos: [[5, V], [10, A], [15, N], [21, R]], sub: "Punto de corte orientativo: 10" });
+    if (r.ads16 != null) F.push({ n: "PHQ-ADS. Malestar combinado", v: r.ads16, max: 48, txt: num(r.ads16, r.ads16 % 1 ? 1 : 0) + " de 48 · " + r.ads16_band, corte: 20, tramos: [[10, V], [20, A], [30, N], [48, R]], sub: "Punto de corte orientativo: 20" });
+    if (r.ads16 == null && r.ads15 != null) F.push({ n: "PHQ-ADS-15. Malestar combinado", v: r.ads15, max: 45, txt: num(r.ads15, r.ads15 % 1 ? 1 : 0) + " de 45 · " + r.ads15_band, corte: 20, tramos: [[10, V], [20, A], [30, N], [45, R]], sub: "Punto de corte orientativo: 20" });
+    var alto = (hay && v >= 10) || (r.gad7 != null && r.gad7 >= 10), que = (hay ? (es8 ? "PHQ-8" : "PHQ-9") : "") + (hay && r.gad7 != null ? " y " : "") + (r.gad7 != null ? "GAD-7" : "");
+    var rec = (item9 > 0 ? ["Valorar de forma directa el riesgo suicida en esta misma atención y dejar por escrito las medidas de seguridad y la red de apoyo."] : []).concat(alto ? ["Completar con una entrevista clínica diagnóstica (criterios CIE-11 o DSM-5-TR).", "Explorar duración, impacto en la vida diaria, antecedentes de episodios de hipomanía o manía, consumo de sustancias y causas médicas.", "Repetir la escala en 2 a 4 semanas para comparar."] : ["Mantener el seguimiento habitual y repetir la escala si aparecen cambios."]);
+    return { test: "phq", corto: "Informe " + que, titulo: "Informe de tamizaje de " + (hay && r.gad7 != null ? "depresión y ansiedad" : hay ? "depresión" : "ansiedad"), sub: que + ". Síntomas de las últimas dos semanas", cabeza: "BIVEC Open Lab · " + que, pie: "BIVEC Open Lab · somosbivec.com/phq-gad · Evaluación inicial, no diagnóstica", archivo: archivo("Informe_" + que.replace(/ y /, "_").replace(/-/g, ""), d.nombre), evaluador: d.evaluador, centro: d.centro, logo: d.logo, pais: d.pais,
+      ficha: comun(d), secciones: [
+        { h: "Motivo de la evaluación", b: [T("motivo de consulta y quién solicita la evaluación")] },
+        { h: "Instrumento y procedimiento", b: [{ t: "fijo", x: "Se aplicó " + (hay ? "el " + (es8 ? "PHQ-8 (8 ítems)" : "PHQ-9 (9 ítems)") : "") + (hay && r.gad7 != null ? " y " : "") + (r.gad7 != null ? "el GAD-7 (7 ítems)" : "") + ", en español. " + (hay && r.gad7 != null ? "Preguntan" : "Pregunta") + " con qué frecuencia hubo síntomas en las últimas dos semanas, de 0 (ningún día) a 3 (casi todos los días)." }, T("otras técnicas usadas: entrevista clínica, observación, otras escalas")] },
+        { h: "Observación de la persona", b: [T("presentación, estado de ánimo, colaboración y orientación durante la entrevista")] },
+        { h: "Resultados", junto: 70, b: [{ t: "niveles", alt: "Puntajes de las escalas", filas: F }, { t: "nota", x: "Verde: mínimo. Amarillo: leve. Naranja: moderado. Rojo: moderado alto o grave. La línea punteada marca el punto de corte." }].concat(d.respuestas && d.respuestas.PHQ9 != null && !es8 && hay ? [{ t: "fijo", n: "Ítem 9 (ideas de muerte o de hacerse daño):", x: (d.opciones[item9] || "") + " (" + item9 + " de 3)." + (item9 > 0 ? " Requiere valoración directa." : "") }] : []) },
+        { h: "Impresión y análisis", b: [T("integración de los puntajes con la entrevista y la historia", alto ? "Al menos un puntaje alcanza el punto de corte orientativo (10), lo que indica síntomas frecuentes en las últimas dos semanas y justifica una valoración clínica completa." : "Los puntajes están por debajo del punto de corte orientativo.")] },
+        { h: "Conclusiones", b: [T("conclusión clínica y, si corresponde, impresión diagnóstica")] },
+        { h: "Recomendaciones y seguimiento", b: [T("plan, derivación y fecha de control", rec.join("\n"), 1)].concat(item9 > 0 ? [{ t: "fijo", n: "Ayuda inmediata:", x: ayuda(d.pais) }] : []) },
+        { h: "Alcance y confidencialidad", b: [{ t: "fijo", x: "PHQ-9 y GAD-7 son escalas de tamizaje: orientan sobre la frecuencia de los síntomas y no reemplazan un diagnóstico. " + LIMITE }, { t: "fijo", x: CONF }] },
+        { anexo: 1, h: "Anexo: respuestas", b: [{ t: "tabla", cab: ["Ítem", "Síntoma", "Respuesta", "Puntos"], an: [11, 52, 25, 12], filas: d.preguntas.map(function (q) { var x = d.respuestas[q.code]; return [q.code, q.text, x == null ? "Sin respuesta" : d.opciones[x], x == null ? "—" : String(x)]; }), marca: d.preguntas.map(function (q) { return q.code === "PHQ9" && item9 > 0; }) }, { t: "nota", x: "PHQ-9 y GAD-7: desarrollados por R. L. Spitzer, J. B. W. Williams, K. Kroenke y colaboradores, con apoyo de Pfizer Inc. No requieren permiso para reproducirse, traducirse, mostrarse o distribuirse." }] }
+      ] };
+  }
+
+  /** CBI-19: { res:{PB,WB,CB}, publico, ayuda, jdr:[[factor,puntaje,lectura]] , ... } */
+  function cbi(d) {
+    var r = d.res, B = [[50, V], [75, A], [100, R]], S = [["PB", "Desgaste personal", "Cansancio físico y emocional en general", 6], ["WB", "Desgaste por el trabajo", "Cansancio que la persona atribuye a su trabajo", 7], ["CB", "Desgaste por atender a personas", "Relacionado con " + (d.publico || "clientes o usuarios"), 6]].filter(function (x) { return !(r[x[0]].omitted); });
+    var alto = S.filter(function (x) { return r[x[0]].score != null && r[x[0]].score >= 50; }), nom = function (L) { return L.map(function (x) { return x[1].toLowerCase(); }).join(" y "); };
+    var rec = (r.alertPB75 ? ["Ofrecer una valoración voluntaria del estado de ánimo y la ansiedad."] : []).concat(alto.length ? ["Revisar con la persona y la jefatura la carga, los horarios, las pausas y el apoyo disponible. Conviene empezar por cambios en el trabajo antes que pedir a la persona que aguante más.", "Acordar medidas concretas, con responsable y fecha.", "Repetir la evaluación en 3 a 6 meses."] : ["Mantener las condiciones que hoy protegen a la persona.", "Repetir la evaluación una vez al año o si cambia la carga de trabajo."]);
+    return { test: "cbi", corto: "Informe de burnout CBI-19", titulo: "Informe de desgaste ocupacional (burnout)", sub: "Copenhagen Burnout Inventory, versión en español (CBI-19)", cabeza: "BIVEC Open Lab · Test de burnout CBI-19", pie: "BIVEC Open Lab · somosbivec.com/burnout-laboral · Manual BIVEC-MT-04 v2.0", archivo: archivo("Informe_Burnout_CBI19", d.nombre), evaluador: d.evaluador, centro: d.centro, logo: d.logo, pais: d.pais,
+      ficha: comun(d, [["Puesto o área", d.area || ""], ["Antigüedad", d.antiguedad || ""]]).filter(function (f) { return f[0] !== "Sexo" || f[1]; }), secciones: [
+        { h: "Motivo de la evaluación", b: [T("quién la solicita y qué situación laboral la motiva")] },
+        { h: "Instrumento y procedimiento", b: [{ t: "fijo", x: "Se aplicó el Copenhagen Burnout Inventory en español (CBI-19; Kristensen et al., 2005; Molinero Ruiz et al., 2013). Cada escala va de 0 a 100 y se interpreta por separado: no hay un puntaje total." }, T("otras fuentes: entrevista, observación del puesto, registros")] },
+        { h: "Resultados", junto: 90, b: (r.qualityFlags && r.qualityFlags.length ? [{ t: "fijo", n: "Aviso de validez:", x: r.qualityFlags.join(". ") + ". Conviene interpretar con cautela o repetir la aplicación." }] : []).concat([{ t: "niveles", alt: "Puntaje de cada escala de 0 a 100", filas: S.map(function (x) { var y = r[x[0]]; return { n: x[1], v: y.score, max: 100, txt: y.score == null ? "No se puede calcular" : num(y.score, 1) + " · " + y.band.lbl.replace(/\s*\(.*\)/, ""), corte: 50, tramos: B, sub: x[2] }; }) }, { t: "nota", x: "Menos de 50: bajo. De 50 a 74: moderado. Desde 75: alto. La línea punteada marca el punto desde el que conviene actuar." }, { t: "tabla", cab: ["Escala", "Respuestas válidas", "Puntaje (0 a 100)", "Nivel"], an: [40, 19, 19, 22], filas: S.map(function (x) { var y = r[x[0]]; return [x[1], y.answered + " de " + x[3], y.score == null ? "—" : num(y.score, 1), y.band.lbl]; }), marca: S.map(function (x) { return r[x[0]].score >= 50; }), neg: [0] }], d.jdr && d.jdr.length ? [{ t: "tabla", cab: ["Factor del trabajo", "Puntaje", "Lectura"], an: [50, 16, 34], filas: d.jdr }] : []) },
+        { h: "Análisis", b: [T("relación entre los puntajes y las condiciones de trabajo", alto.length ? "Se observa un nivel de atención en " + nom(alto) + "." : "Las escalas que se pudieron calcular están en nivel bajo.")] },
+        { h: "Conclusiones", b: [T("conclusión sobre el desgaste y su relación con el trabajo")] },
+        { h: "Recomendaciones y seguimiento", b: [T("medidas acordadas, responsables y fechas", rec.join("\n"), 1)].concat(r.alertPB75 ? [{ t: "fijo", n: "Ayuda disponible:", x: ayuda(d.pais) }] : [], [{ t: "nota", x: "Para comparar con otra aplicación: a una persona se le considera un cambio real desde 16,3 puntos en desgaste personal y 19,5 en desgaste por el trabajo; en un equipo, desde 5 puntos." }]) },
+        { h: "Alcance y confidencialidad", b: [{ t: "fijo", x: "El burnout es un fenómeno ocupacional (CIE-11, QD85) y no un diagnóstico psiquiátrico. Este informe no reemplaza la evaluación de riesgo psicosocial que exija la ley de cada país. " + LIMITE }, { t: "fijo", x: "Documento confidencial. A la empresa solo debe llegar la información que la persona autorice o que la norma permita; los resultados no deben usarse para sancionar." }, { t: "nota", x: "Referencias: Kristensen et al. (2005), Work & Stress. Molinero Ruiz et al. (2013), Revista Española de Salud Pública. Borritz et al. (2006). Creedy et al. (2017)." }] }
+      ] };
+  }
+
+  /** Vocacional: { areas:[{code,name_es,score}], codigo, plano, carreras:[{n, af, uni, tec}], triaje, fuente, paisLbl, ... } */
+  function voc(d) {
+    var L = d.areas, top = L.slice(0, 3), niv = function (v) { return v >= 15 ? "Muy alto" : v >= 11 ? "Alto" : v >= 6 ? "Moderado" : "Bajo"; };
+    return { test: "voc", corto: "Informe vocacional (Holland)", titulo: "Informe de orientación vocacional", sub: "Intereses según el modelo de Holland (RIASEC)", cabeza: "BIVEC Open Lab · Orientación vocacional", pie: "BIVEC Open Lab · somosbivec.com/orientacion-vocacional · Manual BIVEC-MT-03 v1.0", archivo: archivo("Informe_Vocacional", d.nombre), evaluador: d.evaluador, centro: d.centro, logo: d.logo, pais: d.pais,
+      ficha: comun(d, [["Curso o nivel", ""], ["Representante", ""]]).filter(function (f) { return f[0] !== "Ámbito" && f[0] !== "Sexo"; }), secciones: [
+        { h: "Motivo de la orientación", b: [T("momento en que está la persona y qué decisión tiene que tomar")] },
+        { h: "Instrumento y procedimiento", b: [{ t: "fijo", x: d.beta ? "Se aplicó el banco exploratorio BIVEC-IP-30 (30 actividades), en fase de calibración y sin baremos propios." : "Se aplicó el O*NET Mini Interest Profiler en español (30 actividades), que ordena los intereses en seis áreas. Mide lo que a la persona le gusta hacer; no mide capacidad ni rendimiento." }, T("otras fuentes: entrevista, notas, conversación con la familia")] },
+        { h: "Resultados: áreas de interés", junto: 95, b: [{ t: "holland", filas: L.map(function (a) { return { c: a.code, n: a.name_es, v: a.score }; }) }, { t: "fijo", n: d.plano ? "Perfil sin una preferencia clara." : "Código de Holland: " + d.holland + ".", x: d.plano ? "Las áreas salieron muy parecidas entre sí, así que todavía no hay una preferencia clara. Conviene probar actividades y conversar antes de elegir." : "Las tres áreas principales son " + top.map(function (a) { return a.name_es + " (" + a.score + " de 20)"; }).join(", ") + "." }, { t: "tabla", cab: ["Área", "Puntaje", "Nivel", "Qué le interesa"], an: [24, 13, 15, 48], filas: L.map(function (a) { return [a.name_es + " (" + a.code + ")", a.score + " de 20", niv(a.score), a.subtitle_es || ""]; }), marca: L.map(function (_, i) { return i < 3; }), neg: [0] }] },
+        { h: "Carreras para explorar", b: [{ t: "tabla", cab: ["Familia de carreras", "Afinidad", "Ruta universitaria", "Ruta técnica", "Salario de referencia"], an: [22, 11, 25, 22, 20], z: 8.5, filas: d.carreras.map(function (c, i) { return [(i + 1) + ". " + c.n, c.af + " %", c.uni || "—", c.tec || "—", c.sal || "—"]; }), neg: [0] }, { t: "nota", x: "Es una lista para investigar, no una recomendación cerrada. " + (d.fuente || "") }] },
+        { h: "Análisis de la entrevista", b: [T("fortalezas, dudas, situación económica, opinión de la persona y de su familia")] },
+        { h: "Conclusiones", b: [T("qué se concluye y qué opciones quedan en pie")] },
+        { h: "Plan de acción", b: [T("pasos, responsables y fechas", "Comparar el plan de estudios de dos o tres carreras de la lista.\nConversar con una persona que trabaje en cada una.\nRevisar requisitos de ingreso, costos, becas y modalidad.\nReunirse otra vez para decidir.", 1)] },
+        { h: "Alcance y confidencialidad", b: [{ t: "fijo", x: "Los intereses cambian con la experiencia. " + LIMITE }, { t: "fijo", x: CONF + " Si la persona es menor de edad, se entrega también a su representante." }].concat(d.beta ? [] : [{ t: "nota", x: d.atrib || "Incluye información de las O*NET® Career Exploration Tools del U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), utilizada bajo la O*NET Tools Developer License. O*NET® es una marca registrada de USDOL/ETA. USDOL/ETA no ha aprobado, avalado ni probado estas modificaciones." }]) }
+      ] };
+  }
+
+  global.BivecInforme = { abrir: abrir, pdf: pdf, cerrar: cierra, modelos: { bf: bf, phq: phq, cbi: cbi, voc: voc }, _: { word: word, pdfDoc: pdfDoc, estado: estado } };
+})(window);
