@@ -42,7 +42,14 @@ function normLink(raw) {
   return /^https:\/\/([a-z]{2,3}\.)?(www\.)?linkedin\.com\/in\/[^\s"'<>]{2,100}$|^https:\/\/orcid\.org\/[\dX-]{19}$/i.test(u)
     ? u.replace(/\/+$/, "") : null;
 }
-const cleanPersonName = s => /^[\p{L}][\p{L}\s.'-]{1,58}[\p{L}.]$/u.test(s) && !/\b(prueba|test|admin|an[oó]nimo|asdf|qwerty|ninguno|nadie|sin nombre|xxx)\b/i.test(s);
+const cleanPersonName = s => {
+  const t = String(s || "").trim().replace(/\s+/g, " ");
+  if (!/^[\p{L}][\p{L}\s.'-]{3,58}[\p{L}.]$/u.test(t)) return false;
+  const w = t.split(" ");
+  if (w.length < 2 || w.length > 6 || w[0].length < 2 || w[w.length - 1].replace(/\./g, "").length < 1) return false;
+  const flat = t.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  return !/\b(prueba|test|admin|anonimo|asdf|qwerty|ninguno|nadie|sin nombre|xxx|http|www|promo|gratis|cripto|bitcoin|casino|whatsapp|telegram|put[ao]s?|mierda|verga|pendej[oa]|cabron|hitler|elon musk|donald trump)\b/i.test(flat);
+};
 const hardRejectPhrase = t => t.length < 10 || t.length > 220
   || /@|\d[\d\s.-]{5,}|https?:|www\.|\.com\b|\.org\b|\.net\b|\b(whatsapp|instagram|facebook|tiktok|telegram|t\.me|gmail|hotmail|outlook|correo|celular|tel[eé]fono|ll[aá]mame)\b/i.test(t)
   || /^((hola[,\s]+)?c[oó]mo est[aá]s|hola|buenas|si|s[ií]|no|nada|prueba|test|ninguna|no s[eé]|todo bien|ok|jaja+|paso|siguiente)[\s.!?]*$/i.test(t.trim())
@@ -513,13 +520,14 @@ export async function onRequest({ request, env, params, waitUntil }) {
       if (!s || s.quality === 0) return json({ ok: false, error: "Esta sesión no superó los controles de lectura atenta, por lo que no se emite constancia verificable. Puedes intentarlo nuevamente leyendo cada pantalla con calma." }, 422);
       const cert = s.cert || prefix + [...crypto.getRandomValues(new Uint8Array(5))].map(x => x.toString(16).padStart(2, "0")).join("").toUpperCase();
       const rawName = clean(b.name, 60), pub = b.pub === true && rawName.length > 1;
-      const link = pub ? normLink(b.link) : null;
-      // Revisión manual en /panel/ antes de publicar nombres o enlaces externos en el muro público (evita suplantación).
-      const autoApproved = 0;
-      await db.prepare(`UPDATE mirada_sessions SET cert = ?, name = ?, link = ?, pub = ?, approved = CASE WHEN name IS ? AND pub = ? THEN approved ELSE 0 END, updated_at = datetime('now') WHERE sid = ?`)
-        .bind(cert, pub ? rawName : null, link, pub ? 1 : 0, pub ? rawName : null, pub ? 1 : 0, b.sid).run();
+      const rawLink = pub ? clean(b.link, 220) : "", link = pub ? normLink(rawLink) : null;
+      // Auto-aprobación con filtro estricto (2–6 palabras de letras reales, sin spam/URLs y enlace LinkedIn/ORCID válido);
+      // si hay algo sospechoso queda pendiente en /panel/, donde siempre se puede ocultar manualmente.
+      const autoApproved = (pub && s.quality === 1 && !s.is_test && cleanPersonName(rawName) && (!rawLink || !!link)) ? 1 : 0;
+      await db.prepare(`UPDATE mirada_sessions SET cert = ?, name = ?, link = ?, pub = ?, approved = CASE WHEN name IS ? AND pub = ? THEN approved ELSE ? END, updated_at = datetime('now') WHERE sid = ?`)
+        .bind(cert, pub ? rawName : null, link, pub ? 1 : 0, pub ? rawName : null, pub ? 1 : 0, autoApproved, b.sid).run();
       memCache.res = null; memCache.resAt = 0; memCache.pubSum = null; memCache.pubSumAt = 0;
-      return json({ ok: true, cert, stage: s.stage, auto_approved: false });
+      return json({ ok: true, cert, stage: s.stage, auto_approved: autoApproved === 1 });
     }
 
     if (m === "GET" && route === "verify") {
