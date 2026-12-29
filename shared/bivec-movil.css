@@ -4,7 +4,7 @@
 /* ---------- nada se sale de la pantalla ---------- */
 .hero-grid>*,main .dev-hero>*,.bvc-ftr-grid>*,main .grid-2>*,main .grid-3>*{min-width:0}
 main img,main video{max-width:100%}
-main h1{overflow-wrap:anywhere;hyphens:auto}
+main h1{overflow-wrap:break-word}
 main p,main li,main h2,main h3,main td,main dd{overflow-wrap:break-word}
 main .crumb,main .bvc-crumb{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:.45rem;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
 main .crumb::-webkit-scrollbar,main .bvc-crumb::-webkit-scrollbar{display:none}
