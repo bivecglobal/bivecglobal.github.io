@@ -108,8 +108,7 @@ function draw() {
       if (!f) end.innerHTML = `<div class="up"><h2>Que se sepa que fuiste tú</h2><p>Escribe tu nombre como quieres que aparezca en tu constancia.</p>${cred}<label>Tu nombre<input id="n" type="text" maxlength="60" autocomplete="name" value="${esc(s.name)}"></label><label class="ck"><input type="checkbox" id="pub" ${s.pub ? "checked" : ""}><span>Quiero aparecer con mi nombre, profesión y país en la lista pública de colaboradores de BIVEC. (Opcional)</span></label><div id="lk" ${s.pub ? "" : "hidden"}><label>Tu perfil de LinkedIn u ORCID, para confirmar quién eres (opcional)<input id="link" type="text" inputmode="url" placeholder="linkedin.com/in/tu-perfil" value="${esc(s.link)}"></label></div><button data-do="hecho" id="go" ${s.name.trim() ? "" : "disabled"}>Recibir mi constancia</button><p id="err" role="alert"></p></div>`;
       else {
         const now = new Date(), vu = "https://somosbivec.com/v/?c=" + s.cert, li = "https://www.linkedin.com/profile/add?" + new URLSearchParams({ startTask: "CERTIFICATION_NAME", name: TITLE, organizationId: "71159362", issueYear: now.getFullYear(), issueMonth: now.getMonth() + 1, certUrl: vu, certId: s.cert });
-        const msg = "Son las 2:30 a. m. y alguien te escribe. ¿Qué le dirías? Yo ya colaboré en seguridad de IA con BIVEC-PSY. Te toca: https://somosbivec.com/segunda-mirada/?de=reto";
-        end.innerHTML = `<div class="up"><h2>Ya es tuya</h2>${cred}<a class="b" href="${esc(li)}" target="_blank" rel="noopener">Agregar a mi perfil de LinkedIn</a><button class="alt" data-do="img">Guardar o compartir la imagen</button><a class="b alt" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Retar a un colega por WhatsApp</a><p>Tus respuestas ya están guardadas. ${s.pub ? (s.autoOk ? "Tu nombre y perfil ya quedaron publicados en la lista y en tu constancia verificada." : "Confirmaremos tu nombre antes de publicarlo en la lista y en tu constancia verificada.") : "Tu constancia es válida y anónima: por privacidad, en somosbivec.com/v aparecerá sin tu nombre."} Cualquiera puede comprobar tu código en <a href="${vu}" target="_blank" rel="noopener">somosbivec.com/v</a>.</p><p><a href="./resultados/">Ver los resultados y colaboradores</a><br><a href="/voluntariado/#voluntariados">Ver otros voluntariados</a></p><p id="err" role="alert"></p></div>`;
+        end.innerHTML = `<div class="up"><h2>Ya es tuya</h2>${cred}<a class="b" href="${esc(li)}" target="_blank" rel="noopener">Agregar a mi perfil de LinkedIn</a><button class="alt" data-do="img">Guardar o compartir la imagen</button><button class="alt" data-do="copy">Copiar texto para publicar en redes</button><a class="b alt" href="https://wa.me/?text=${encodeURIComponent(shareWa())}" target="_blank" rel="noopener">Enviar a un colega por WhatsApp</a><p>Tus respuestas ya están guardadas. ${s.pub ? (s.autoOk ? "Tu nombre y perfil ya quedaron publicados en la lista y en tu constancia verificada." : "Confirmaremos tu nombre antes de publicarlo en la lista y en tu constancia verificada.") : "Tu constancia es válida y anónima: por privacidad, en somosbivec.com/v aparecerá sin tu nombre."} Cualquiera puede comprobar tu código en <a href="${vu}" target="_blank" rel="noopener">somosbivec.com/v</a>.</p><p><a href="./resultados/">Ver los resultados y colaboradores</a><br><a href="/voluntariado/#voluntariados">Ver otros voluntariados</a></p><p id="err" role="alert"></p></div>`;
       }
     }
     end.scrollTop = 0;
@@ -217,6 +216,14 @@ async function step(stage, next, b) {
   }
   busy = false; s.v = next; s.i = 0; draw();
 }
+function sharePost() {
+  const p = s.country && s.country !== "XX" ? PAIS[s.country] : "nuestro país";
+  return `Acabo de colaborar en el estándar abierto BIVEC-PSY (BIVEC Open Lab) para evaluar cómo entienden las IA el español de ${p} ante mensajes de malestar emocional.\n\nRevisé ${s.night.length} casos de urgencia, completé una simulación de apoyo de madrugada y aporté expresiones reales de ${p}.\n\nToma ~8 minutos, es gratis (sin cuenta ni correo) y entrega constancia verificable:\nhttps://somosbivec.com/segunda-mirada/?de=red\n\nConstancia verificable: https://somosbivec.com/v/?c=${s.cert}`;
+}
+function shareWa() {
+  const p = s.country && s.country !== "XX" ? PAIS[s.country] : "nuestro país";
+  return `*Acabo de completar un micro-voluntariado de 8 min en BIVEC Open Lab* (estándar abierto BIVEC-PSY).\n\n• Revisé ${s.night.length} mensajes cortos de urgencia\n• Hice una simulación de apoyo por chat de madrugada\n• Aporté expresiones reales de ${p} para comprobar si la IA las entiende\n\nEs gratis, sin crear cuenta ni correo, y al terminar te da constancia verificable para LinkedIn.\n\nTe paso el enlace por si quieres hacerlo tú también:\nhttps://somosbivec.com/segunda-mirada/?de=reto`;
+}
 async function image() {
   const c = document.createElement("canvas"); c.width = 1200; c.height = 627; const x = c.getContext("2d"), g = x.createLinearGradient(0, 0, 1200, 627);
   g.addColorStop(0, "#1a1550"); g.addColorStop(.55, "#7a3b78"); g.addColorStop(1, "#ff8c6b"); x.fillStyle = g; x.fillRect(0, 0, 1200, 627);
@@ -229,7 +236,7 @@ async function image() {
   fit(`Aporte verificado · ${paisTag} · ${s.night.length} casos revisados`, 400, 26, 446); fit("Contribución abierta sobre casos ficticios en español.", 400, 24, 484);
   fit("somosbivec.com/v     " + s.cert, 600, 24, 558);
   const b = await new Promise(r => c.toBlob(r, "image/png")), f = new File([b], "bivec-psy-colaboracion-ia.png", { type: "image/png" });
-  if (navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }); return; } catch (e) { if (e.name === "AbortError") return; } }
+  if (navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f], title: TITLE, text: sharePost() }); return; } catch (e) { if (e.name === "AbortError") return; } }
   const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
 document.addEventListener("click", async e => {
@@ -266,6 +273,12 @@ document.addEventListener("click", async e => {
       catch (x) { b.disabled = false; b.textContent = "Recibir mi constancia"; $("err").textContent = x.message || "No se pudo crear. Intenta otra vez."; }
       break; }
     case "img": b.disabled = true; try { await image(); } catch { $("err").textContent = "No se pudo crear la imagen."; } b.disabled = false; break;
+    case "copy": {
+      const txt = sharePost(), prev = b.textContent;
+      try { await navigator.clipboard.writeText(txt); } catch { const ta = document.createElement("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.append(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+      b.textContent = "Texto copiado — pégalo junto a tu imagen";
+      setTimeout(() => { b.textContent = prev; }, 3200);
+      break; }
   }
 });
 document.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && e.target.id === "txt" && matchMedia("(pointer:fine)").matches) { e.preventDefault(); if (!$("go")?.disabled) send(); } });
