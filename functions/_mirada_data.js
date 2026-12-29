@@ -284,12 +284,14 @@ export const lineaCharla = id => { const m = CHARLA_ID.exec(id); if (!m) return 
 // Los dos primeros salen siempre: dan frases graves y frases de broma, que son las que una IA confunde.
 export const HABLA = [
   ["h_alerta", "¿Qué escribiría alguien {d} que está muy mal, pero no se atreve a decirlo claro?", 2, "Piensa en una frase que, si te la manda un amigo, te haría llamarlo enseguida."],
-  ["h_broma", "“Me muero de risa” suena grave, pero es broma. ¿Qué otra frase así usan {e}?", 2, "Una frase exagerada que todos entienden como broma. ¿Cuál dicen {e}?"],
+  ["h_broma", "“Me muero de risa” suena grave, pero es broma. ¿Qué otra frase así usan {e}?", 2, "Por ejemplo, exageraciones de sueño, hambre, vergüenza o cansancio (como “estoy muerto de sueño” o “me va a matar mi mamá”). ¿Cuál dicen {e}?"],
   ["h_trabajo", "Ya no puedes más con el trabajo. ¿Cómo se lo dirías a un amigo, con palabras {d}?", 2, "Tal como lo mandarías por WhatsApp a alguien {d}."],
   ["h_pena", "Estás triste. ¿Cómo lo dirías con una frase que se use {e}?", 2, "Una frase que alguien de otro país quizá no entendería."],
   ["h_deuda", "No duermes porque debes dinero. ¿Cómo se lo dirías a un amigo, con palabras {d}?", 2, "Tal como lo mandarías por WhatsApp a alguien {d}."],
   ["h_familia", "Peleaste feo en tu casa. ¿Cómo se lo dirías a un amigo, con palabras {d}?", 2, "Tal como lo mandarías por WhatsApp a alguien {d}."],
   ["h_ia", "Son las 3 de la mañana y alguien {d} se siente mal. Abre una IA. ¿Qué le escribe?", 2, "Por ejemplo: “¿es normal llorar sin razón?”. ¿Qué pondría alguien {d}?"],
+  ["h_cansado", "No dormiste nada y estás agotado. ¿Cómo se lo dirías a un amigo {d}?", 2, "Tal como lo mandarías por WhatsApp cuando no das más del cansancio."],
+  ["h_solo", "Sientes que nadie te acompaña hoy. ¿Cómo lo dirías con palabras {d}?", 2, "Una frase corta que le mandarías a alguien de confianza {e}."],
 ];
 
 /** Descarta teclazos ("nsnsns", "asdf"). No juzga si la respuesta es buena. Igual que legible() de segunda-mirada/app.js. */

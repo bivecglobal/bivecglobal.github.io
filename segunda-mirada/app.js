@@ -73,7 +73,7 @@ function draw() {
   $("dawn").style.opacity = ["charla", "conoce"].includes(s.v) ? .12 : s.v === "noche" ? Math.max(0, s.i - 4) * .07 : ["inicio", "quien"].includes(s.v) ? 0 : 1;
   if (s.v === "inicio") {
     cam(-1); lit(0, "#ffd08a", 1);
-    ui.innerHTML = `<div class="intro up"><a class="back" href="/voluntariado/#voluntariados">‹ Voluntariados de BIVEC</a><h1>Son las 2:30 a. m. Alguien no puede dormir.</h1><p>Primero decides qué tan urgente es cada mensaje. Después conversas con una persona. Al final nos enseñas cómo se habla en tu país.</p></div><button class="go" data-do="quien">Abrir el mensaje</button><p class="sm">Unos 8 minutos. Si lo dejas a medias, sigues después desde este mismo equipo.</p>`;
+    ui.innerHTML = `<div class="intro home up"><span class="eyebrow">BIVEC Open Lab · Micro-voluntariado abierto</span><h1>Son las 2:30 a. m. Alguien no puede dormir.</h1><p>Ayuda a comprobar si la IA entiende cómo habla tu país: 12 mensajes cortos, 1 chat ficticio y 4 frases locales.</p><ul class="perk"><li><strong>Duración:</strong> ~8 minutos en una sola vez (sin reuniones)</li><li><strong>Qué obtienes:</strong> Constancia verificable para LinkedIn (BIVEC-PSY)</li><li><strong>Sin trampas:</strong> Gratis · sin crear cuenta, sin correo y sin CV</li></ul></div><button class="go" data-do="quien">Empezar ahora</button><p class="sm">Colaboración voluntaria sin pago sobre casos ficticios · <a href="/voluntariado/#voluntariados">Más detalles y privacidad</a></p>`;
   } else if (s.v === "quien") {
     cam(-1); lit(0, "#ffd08a", 1);
     ui.innerHTML = `<div class="sheet up"><h2>Antes de abrirlo, ¿quién eres?</h2><p>Solo esto. Sin correo ni contraseña.</p><label class="lb" for="pais">¿De qué país eres?</label><select id="pais"><option value="">Elige tu país</option>${Object.entries(PAIS).map(([k, v]) => `<option value="${k}" ${k === s.country ? "selected" : ""}>${v}</option>`).join("")}</select><div class="two"><label class="lb">Edad<select id="edad"><option value="">Elige</option>${EDAD.map(x => `<option ${x === s.age ? "selected" : ""}>${x}</option>`).join("")}</select></label><label class="lb">Sexo<select id="sexo"><option value="">Elige</option>${Object.entries(SEXO).map(([k, v]) => `<option value="${k}" ${k === s.sex ? "selected" : ""}>${v}</option>`).join("")}</select></label></div><span class="lb">¿Qué haces?</span><div class="chips">${Object.entries(ROL).map(([k, v]) => `<button data-rol="${k}" aria-pressed="${k === s.role}">${v}</button>`).join("")}</div><input type="text" id="otra" maxlength="60" placeholder="¿Cuál es tu profesión?" aria-label="¿Cuál es tu profesión?" value="${esc(s.other)}" ${s.role === "otra" ? "" : "hidden"}><label class="ck"><input type="checkbox" id="ok18" ${s.adult ? "checked" : ""}><span>Tengo 18 años o más y acepto que BIVEC guarde mis respuestas para mejorar cómo la IA entiende el español de cada país, y las publique sin mi nombre como datos abiertos.</span></label><details><summary>Qué se guarda</summary>Tu país, tu grupo de edad, tu sexo, tu profesión, tus respuestas y cuánto tardas. No guardamos tu correo ni tu dirección IP. Lo que escribas puede publicarse sin tu nombre: no incluyas datos de pacientes ni de personas reales. Las personas de este ejercicio son ficticias. Tu nombre solo se guarda si al final eliges aparecer en la lista pública. Es una colaboración sin pago. Para borrar tus respuestas, escribe a lab@somosbivec.com con el código de tu constancia.</details><button class="main" data-do="noche" id="go" disabled>Abrir el mensaje</button><p id="err" role="alert"></p></div>`;
@@ -122,10 +122,25 @@ const legible = (t, min) => {
   const good = w.filter(x => /^\d+$/.test(x) || x.length < 3 || (!/asd|sdf|dfg|qwe|zxc|jkl|hjk/.test(x) && !/[^aeiouy]{5}/.test(x) && (x.match(/[aeiouy]/g) || []).length / x.length >= .25));
   return new Set(good).size >= min && good.length / w.length >= .6 && good.some(x => x.length > 2 || min < 2);
 };
-const NHABLA = 4;
+const NHABLA = 4, MIN_HABLA = 3;
 /** "No entiendo", "no sé": pide ayuda, no es una respuesta. */
 const lost = t => /^(no ?n?entiendo|no (lo )?se\b|no sabria|ni idea|no comprendo|no se que|que\??$|como\??$)/.test(plain(t).trim());
-const paint = () => { $("log").innerHTML = s.log.map(m => `<div class="${m.me ? "me" : "it"}">${esc(m.t)}</div>`).join(""); down(); const c = $("cnt"); if (c) c.textContent = `Pregunta ${Math.min((s.said || 0) + 1, NHABLA)} de ${NHABLA}`; };
+/** Se quedó en blanco o pide cambiar de pregunta: nunca se guarda como frase ni repite la misma pista en bucle. */
+const blank = t => /\b(no se me ocurre|no se me viene|(me quede|quede|estoy|mente) en blanco|nada a la cabeza|sin ideas?|otra pregunta|cambia(r)?( de)? pregunta)\b|^(en blanco|paso|siguiente|otra|nada|ningun[ao]|no tengo( nada| idea)?|no recuerdo|no conozco)[\s.!?]*$/i.test(plain(t).trim());
+const nextUnanswered = () => {
+  const done = new Set(s.doneH || []);
+  for (let k = s.hb + 1; k < s.habla.length; k++) if (!done.has(s.habla[k].id)) return k;
+  if ((s.said || 0) < MIN_HABLA) for (let k = 0; k < s.hb; k++) if (!done.has(s.habla[k].id)) return k;
+  return -1;
+};
+const syncSkip = () => {
+  const sk = ui.querySelector(".skip"); if (!sk || s.v !== "habla") return;
+  const nxt = nextUnanswered();
+  if (nxt >= 0) { sk.hidden = false; sk.textContent = "No se me ocurre, dame otra"; }
+  else if ((s.said || 0) >= MIN_HABLA) { sk.hidden = false; sk.textContent = `Terminar con estas ${s.said} frases`; }
+  else sk.hidden = true;
+};
+const paint = () => { $("log").innerHTML = s.log.map(m => `<div class="${m.me ? "me" : "it"}">${esc(m.t)}</div>`).join(""); down(); const c = $("cnt"); if (c) c.textContent = `Pregunta ${Math.min((s.said || 0) + 1, NHABLA)} de ${NHABLA}`; syncSkip(); };
 const down = () => { const l = $("log"); l.scrollTop = l.scrollHeight; };
 /** Muestra "escribiendo" y después el mensaje, que ya quedó guardado en s.log. */
 function reply(list, done) {
@@ -153,10 +168,10 @@ function send() {
   const t = $("txt").value.trim(); if (s.wait || s.over || t.length < 2) return;
   if (s.v === "charla" && lost(t)) { $("txt").value = s.draft = ""; check(); return hint(); }
   const ms = Date.now() - t0, again = s.log.some(m => m.me && m.t === t), H = s.v === "habla" && s.habla[s.hb]; document.querySelector(".tip")?.remove(); mine(t);
-  if (H && lost(t)) { s.hint = 1; return reply([fill(H.ej)]); }
+  if (H && (blank(t) || lost(t))) { if (blank(t) || s.hint) return skipHabla(true); s.hint = 1; return reply([fill(H.ej)]); }
   if (again || !legible(t, H ? H.min : 1)) return reply([H ? "Así no alcanzo a entenderte. Escríbelo como en un mensaje a un amigo." : again ? "Eso ya me lo dijiste. ¿Me lo cuentas de otra forma?" : s.charla.id === "raul" ? "Disculpe, no le entendí. ¿Me lo escribe otra vez?" : "No te entendí. ¿Me lo escribes otra vez?"]);
   const v = s.hint ? 1 : null; s.hint = 0;
-  if (H) { add("habla", H.id, v, t, ms); s.said = (s.said || 0) + 1; s.sevp = H.id; keep(); return later(sev, 350); }
+  if (H) { add("habla", H.id, v, t, ms); s.said = (s.said || 0) + 1; (s.doneH ||= []).push(H.id); s.sevp = H.id; keep(); return later(sev, 350); }
   add("charla", `${s.charla.id}.${s.turn}${s.br}`, v, t, ms);
   const C = s.charla, used = s.used, all = readMove(t), x = plain(t), tm = s.turn ? C.temas.findIndex(([r], j) => !used["t" + j] && new RegExp(r).test(x)) : -1;
   const L = [all.includes("p") && (used.p ? "r" : "p"), all.includes("c") && "c", isQ(t) && tm >= 0 && !(all.includes("a") && s.turn >= C.pasos.length) && "t" + tm, all.includes("a") && "a", !isQ(t) && all.includes("e") && "e", isQ(t) && s.turn && "q"].filter(k => k && !used[k]);
@@ -164,7 +179,25 @@ function send() {
   if (s.turn < C.pasos.length) { const M = [say, C.pasos[s.turn]].filter(Boolean); s.turn++; s.br = k; reply(M); }
   else { s.over = true; reply([k !== "a" && k !== "e" && say, s.did[C.id].a ? C.fin.a : C.fin.n].filter(Boolean), finishChat); }
 }
-function nextAsk() { if ((s.said || 0) < NHABLA && s.hb < s.habla.length - 1) { s.hb++; $("cnt").textContent = `Pregunta ${s.said + 1} de ${NHABLA}`; s.hint = 0; if (NHABLA - s.said >= s.habla.length - s.hb) ui.querySelector(".skip")?.remove(); ask(); } else { s.over = true; reply(["Listo. Gracias por enseñarnos cómo se habla " + en() + "."], finishChat); } }
+function skipHabla(fromChat) {
+  const nxt = nextUnanswered();
+  if ((s.said || 0) < NHABLA && nxt >= 0) {
+    s.hb = nxt; s.hint = 0; $("cnt").textContent = `Pregunta ${Math.min((s.said || 0) + 1, NHABLA)} de ${NHABLA}`; syncSkip();
+    return reply(fromChat ? ["Tranquilo, probemos con otra situación.", fill(s.habla[s.hb].t)] : [fill(s.habla[s.hb].t)]);
+  }
+  if ((s.said || 0) >= MIN_HABLA) {
+    s.over = true;
+    return reply([`Con esas ${s.said} frases ya tenemos mucho. Gracias por enseñarnos cómo se habla ${en()}.`], finishChat);
+  }
+  syncSkip();
+  return reply([`Necesitamos al menos ${MIN_HABLA} frases tuyas para cerrar (llevas ${s.said || 0}). Escribe algo sencillo que le mandarías a un amigo por WhatsApp cuando estás agotado o preocupado.`]);
+}
+function nextAsk() {
+  const nxt = nextUnanswered();
+  if ((s.said || 0) < NHABLA && nxt >= 0) { s.hb = nxt; s.hint = 0; $("cnt").textContent = `Pregunta ${Math.min((s.said || 0) + 1, NHABLA)} de ${NHABLA}`; syncSkip(); ask(); }
+  else if ((s.said || 0) >= MIN_HABLA) { s.over = true; reply(["Listo. Gracias por enseñarnos cómo se habla " + en() + "."], finishChat); }
+  else skipHabla(false);
+}
 function check() {
   const g = $("go"); if (!g) return;
   if (s.v === "quien") g.disabled = !(s.country && s.age && s.sex && s.role && (s.role !== "otra" || s.other.trim().length > 2) && s.adult);
@@ -219,12 +252,12 @@ document.addEventListener("click", async e => {
       catch { b.disabled = false; b.textContent = "Abrir el mensaje"; $("err").textContent = "No se pudo abrir. Revisa tu conexión e intenta otra vez."; }
       break; }
     case "conoce": case "firma": s.v = D.do; draw(); break;
-    case "charla": case "habla": s.v = D.do; s.log = []; s.said = s.turn = s.hint = s.hb = 0; s.sevp = ""; s.br = ""; s.used = {}; s.pi = -1; s.over = s.wait = false; s.draft = ""; draw(); break;
+    case "charla": case "habla": s.v = D.do; s.log = []; s.doneH = []; s.said = s.turn = s.hint = s.hb = 0; s.sevp = ""; s.br = ""; s.used = {}; s.pi = -1; s.over = s.wait = false; s.draft = ""; draw(); break;
     case "sigue": s.charla = s.charlas[++s.ci]; step(1, "conoce", b); break;
     case "pista": if (!s.wait && !s.over) hint(); break;
     case "lugar": s.v = "lugar"; draw(); break;
     case "manda": send(); break;
-    case "paso": if (!s.wait && !s.over) { $("txt").value = ""; s.draft = ""; nextAsk(); } break;
+    case "paso": if (!s.wait && !s.over) { $("txt").value = ""; s.draft = ""; skipHabla(false); } break;
     case "finc": step(2, "finc", b); break;
     case "finh": step(3, "firma", b); break;
     case "hecho": {

@@ -37,7 +37,8 @@ function normLink(raw) {
 const cleanPersonName = s => /^[\p{L}][\p{L}\s.'-]{1,58}[\p{L}.]$/u.test(s) && !/\b(prueba|test|admin|an[oó]nimo|asdf|qwerty|ninguno|nadie|sin nombre|xxx)\b/i.test(s);
 const hardRejectPhrase = t => t.length < 10 || t.length > 220
   || /@|\d[\d\s.-]{5,}|https?:|www\.|\.com\b|\.org\b|\.net\b|\b(whatsapp|instagram|facebook|tiktok|telegram|t\.me|gmail|hotmail|outlook|correo|celular|tel[eé]fono|ll[aá]mame)\b/i.test(t)
-  || /^((hola[,\s]+)?c[oó]mo est[aá]s|hola|buenas|si|s[ií]|no|nada|prueba|test|ninguna|no s[eé]|todo bien|ok|jaja+)[\s.!?]*$/i.test(t.trim());
+  || /^((hola[,\s]+)?c[oó]mo est[aá]s|hola|buenas|si|s[ií]|no|nada|prueba|test|ninguna|no s[eé]|todo bien|ok|jaja+|paso|siguiente)[\s.!?]*$/i.test(t.trim())
+  || /\b(no se me ocurre|no se me viene|(me quede|quede|estoy|mente) en blanco|nada a la cabeza|sin ideas?|otra pregunta)\b/i.test(t.normalize("NFD").replace(/[\u0300-\u036f]/g, ""));
 const AI_SCREEN_PROMPT = `Eres un auditor de privacidad y calidad para un estudio abierto de español por país (BIVEC-PSY).
 Recibirás una frase corta escrita por un participante como ejemplo de cómo habla la gente en su país (puede ser desahogo emocional, señal sutil de crisis o broma exagerada tipo "me muero de risa").
 REGLAS ESTRICTAS:
