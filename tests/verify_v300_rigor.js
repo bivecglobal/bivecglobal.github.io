@@ -122,14 +122,14 @@ check("Zero ?v= cache-buster drift across all CSS and JS assets site-wide", () =
   }
 });
 
-check("10 longest guides fold deep reference sections into .bvc-sec-acc accordions", () => {
+check("10 main guides and /estandar/ render all sections open (no closed .bvc-sec-acc walls)", () => {
   for (const rel of [
     "big-five/index.html", "nom-035/index.html", "burnout-laboral/index.html",
     "orientacion-vocacional/index.html", "riesgo-psicosocial-ecuador/index.html",
     "phq-gad/index.html", "burnout-laboral/meta-analisis-regema/index.html",
-    "phq-9/index.html", "tesis/index.html", "gad-7/index.html"
+    "phq-9/index.html", "tesis/index.html", "gad-7/index.html", "estandar/index.html"
   ]) {
-    assert(read(rel).includes('class="bvc-sec-acc"'), `${rel} must fold deep sections into .bvc-sec-acc`);
+    assert(!read(rel).includes('class="bvc-sec-acc"'), `${rel} must not fold main guide sections into .bvc-sec-acc`);
   }
 });
 
