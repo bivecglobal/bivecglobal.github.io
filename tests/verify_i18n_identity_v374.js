@@ -48,6 +48,7 @@ check("1. All 80 international pages share exact canonical header, Studio 2-col 
     'id="bvcMobBackdrop"',
     'class="bvc-mob-bg"',
     'class="bvm-tabs no-print"',
+    'data-busca',
     'data-slot5'
   ];
   for (const f of i18nFiles) {

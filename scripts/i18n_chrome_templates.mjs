@@ -62,7 +62,7 @@ const CONFIG = {
       { key: "tests", href: "/pt/avaliacao/", icon: "tests", label: "Testes" },
       { key: "studio", href: "/pt/studio/", icon: "studio", label: "Studio" },
       { key: "calcs", href: "/pt/ferramentas/", icon: "calcs", label: "Calc." },
-      { key: "home", href: "/pt/", icon: "home", label: "Início" }
+      { key: "search", button: true, icon: "search", label: "Buscar" }
     ]
   },
   en: {
@@ -104,8 +104,8 @@ const CONFIG = {
     dock: [
       { key: "studio", href: "/en/studio/", icon: "studio", label: "Studio" },
       { key: "calcs", href: "/en/tools/", icon: "calcs", label: "Calc." },
-      { key: "cleaner", href: "/en/survey-data-cleaner/", icon: "cleaner", label: "Cleaner" },
-      { key: "datasets", href: "/en/datasets/", icon: "data", label: "Datasets" }
+      { key: "datasets", href: "/en/datasets/", icon: "data", label: "Datasets" },
+      { key: "search", button: true, icon: "search", label: "Search" }
     ]
   },
   fr: {
@@ -146,8 +146,8 @@ const CONFIG = {
     dock: [
       { key: "studio", href: "/fr/studio/", icon: "studio", label: "Studio" },
       { key: "calcs", href: "/fr/outils/", icon: "calcs", label: "Calc." },
-      { key: "iramuteq", href: "/fr/outils/iramuteq-en-ligne-reinert/", icon: "text", label: "IRaMuTeQ" },
-      { key: "home", href: "/fr/", icon: "home", label: "Accueil" }
+      { key: "home", href: "/fr/", icon: "home", label: "Accueil" },
+      { key: "search", button: true, icon: "search", label: "Chercher" }
     ]
   },
   de: {
