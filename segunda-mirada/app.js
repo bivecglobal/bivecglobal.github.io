@@ -16,6 +16,7 @@ const newId = () => [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.t
 const fresh = () => ({ sid: newId(), v: "inicio", i: 0, r: [], log: [], turn: 0, br: "", did: {}, ci: 0, hb: 0, draft: "", country: "", role: "", other: "", age: "", sex: "", adult: false, night: [], charlas: [], charla: null, habla: [], pend: [], stage: 0, name: "", pub: false, link: "", cert: "", snd: true, at: Date.now() });
 let s = fresh(), T = [], t0 = 0, busy = false;
 try { const o = JSON.parse(localStorage.getItem(KEY)); if (o?.sid && o.v !== "inicio" && Date.now() - o.at < 6048e5 && !qs.has("nuevo")) s = o; } catch {}
+{ const m = /^li_([a-z]{2})$/i.exec(qs.get("de") || ""); if (!s.country && m && PAIS[m[1].toUpperCase()]) s.country = m[1].toUpperCase(); }
 const keep = () => { s.at = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {} };
 const later = (f, t) => T.push(setTimeout(f, t));
 
