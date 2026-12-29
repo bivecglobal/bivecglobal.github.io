@@ -163,28 +163,29 @@
   async function downloadImage() {
     const c = document.createElement("canvas"); c.width = 1200; c.height = 627; const x = c.getContext("2d");
     const g = x.createLinearGradient(0, 0, 1200, 627);
-    g.addColorStop(0, "#09182c"); g.addColorStop(.58, "#11444c"); g.addColorStop(1, "#0f766e");
+    g.addColorStop(0, "#173a7a"); g.addColorStop(.5, "#0f7480"); g.addColorStop(.75, "#1c9a86"); g.addColorStop(1, "#ffd36e");
     x.fillStyle = g; x.fillRect(0, 0, 1200, 627);
-    x.strokeStyle = "rgba(94,234,212,.16)"; x.lineWidth = 2;
-    for (let r = 80; r <= 240; r += 55) { x.beginPath(); x.arc(1030, 140, r, 0, Math.PI * 2); x.stroke(); }
     const realItems = s.items.filter(it => !it.ctrl);
-    realItems.slice(0, 11).forEach((it, idx) => {
-      const col = idx % 2, row = Math.floor(idx / 2), v = s.ans[it.id]?.v ?? 0;
-      x.fillStyle = "rgba(255,255,255,.10)"; x.fillRect(830 + col * 165, 110 + row * 72, 145, 52);
-      x.fillStyle = CK[v] || CK[0]; x.fillRect(830 + col * 165, 110 + row * 72, 10, 52);
-    });
+    // Las doce casas del pueblo, con la luz encendida.
+    x.fillStyle = "#0c2c44"; x.fillRect(850, 70, 280, 557);
+    for (let k = 0; k < 12; k++) {
+      const X = 872 + (k % 3) * 82, Y = 128 + ((k / 3) | 0) * 122;
+      x.fillStyle = TINT[k]; x.fillRect(X + 6, Y + 26, 60, 48);
+      x.fillStyle = k % 3 === 1 ? "#a9452f" : "#c65a3a"; x.beginPath(); x.moveTo(X - 2, Y + 28); x.lineTo(X + 12, Y); x.lineTo(X + 60, Y); x.lineTo(X + 74, Y + 28); x.fill();
+      x.fillStyle = "#ffd766"; x.fillRect(X + 14, Y + 38, 18, 18); x.fillStyle = "#5b3a2e"; x.fillRect(X + 42, Y + 44, 15, 30);
+    }
     try { await document.fonts.load('800 56px "Schibsted Grotesk"'); } catch {}
     const F = (w, z) => `${w} ${z}px "Schibsted Grotesk",sans-serif`;
     const fit = (t, w, z, y) => { x.font = F(w, z); while (x.measureText(t).width > 710 && z > 18) x.font = F(w, --z); x.fillText(t, 68, y); };
     const paisTag = s.country && s.country !== "XX" ? PAIS[s.country] : "Español";
-    x.fillStyle = "#5eead4"; fit("BIVEC Open Lab · Ciencia Abierta en Español", 700, 24, 96);
+    x.fillStyle = "#fffaf0"; fit("BIVEC Open Lab · Ciencia Abierta en Español", 700, 24, 96);
     x.fillStyle = "#ffffff"; fit("Validación Lingüística", 800, 68, 198); fit("y Psicométrica Abierta", 800, 68, 274);
     fit(s.name, 700, 42, 366);
-    x.fillStyle = "#dbe7f5";
+    x.fillStyle = "#fffaf0";
     const extra = isPro() ? ` · ${Object.keys(s.relAns).length} juicios V de Aiken` : "";
     fit(`Aporte verificado · ${paisTag} · ${realItems.length} preguntas revisadas${extra}`, 500, 24, 430);
-    fit("Revisión abierta sobre Big Five, PHQ-9, GAD-7, Rosenberg y CBI-19.", 400, 22, 468);
-    x.fillStyle = "#5eead4"; fit("somosbivec.com/v     " + s.cert, 700, 24, 554);
+    fit("Contribución abierta sobre tests en español.", 400, 22, 468);
+    x.fillStyle = "#fffaf0"; fit("somosbivec.com/v     " + s.cert, 700, 24, 554);
     const b = await new Promise(r => c.toBlob(r, "image/png")), f = new File([b], "bivec-validacion-psicometrica.png", { type: "image/png" });
     if (navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f], title: TITLE, text: sharePost() }); return; } catch (e) { if (e.name === "AbortError") return; } }
     const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
@@ -347,14 +348,14 @@
     } else {
       const done = s.v === "hecho", realN = s.items.filter(it => !it.ctrl).length;
       const paisTag = s.country && s.country !== "XX" ? PAIS[s.country] : "Español";
-      const relN = Object.keys(s.relAns).length;
-      const cred = `<div class="cred"><span>BIVEC Open Lab · Ciencia Abierta en Español</span><div><strong>Validación Lingüística y Psicométrica</strong><b id="nm">${esc(s.name) || "Tu nombre"}</b></div><span>Revisó ${realN} preguntas de tests abiertos${relN ? ` y dio ${relN} juicios de contenido (V de Aiken)` : ""} ${esc(en())}.<br>${done ? s.cert : new Date().getFullYear()} · ${esc(paisTag)}</span></div>`;
+      const relN = Object.keys(s.relAns).length, nFr = s.items.filter(it => !it.ctrl && s.ans[it.id]?.note).length;
+      const cred = `<div class="cred"><span>BIVEC Open Lab · Ciencia Abierta en Español</span><div><strong>Validación Lingüística y Psicométrica</strong><b id="nm">${esc(s.name) || "Tu nombre"}</b></div><span>Revisó ${realN} preguntas de tests psicológicos${relN ? `, dio ${relN} juicios de contenido (V de Aiken)` : ""}${nFr ? ` y aportó ${nFr === 1 ? "una expresión real" : nFr + " expresiones reales"} ${esc(de())}` : ""}. Contribución abierta sobre tests en español.<br>${done ? s.cert : new Date().getFullYear()} · ${esc(paisTag)}</span></div>`;
       if (!done) {
-        end.innerHTML = `<div class="up">${bars(2)}<h2>Elvira quiere darte las gracias</h2><p>Escribe tu nombre como quieres que aparezca en tu constancia.</p>${cred}<label>Tu nombre<input id="n" type="text" maxlength="60" autocomplete="name" value="${esc(s.name)}"></label><label class="ck"><input type="checkbox" id="pub" ${s.pub ? "checked" : ""}><span>Quiero aparecer con mi nombre, profesión y país en la lista pública de colaboradores de BIVEC. (Opcional)</span></label><div id="lk" ${s.pub ? "" : "hidden"}><label>Tu perfil de LinkedIn u ORCID (opcional, acelera la publicación automática)<input id="link" type="text" inputmode="url" placeholder="linkedin.com/in/tu-perfil" value="${esc(s.link)}"></label></div><button class="main-btn" data-do="hecho" id="go" ${s.name.trim() ? "" : "disabled"}>Recibir mi constancia</button><p id="err" class="err" role="alert"></p></div>`;
+        end.innerHTML = `<div class="up"><h2>Que se sepa que fuiste tú</h2><p>Escribe tu nombre como quieres que aparezca en tu constancia.</p>${cred}<label>Tu nombre<input id="n" type="text" maxlength="60" autocomplete="name" value="${esc(s.name)}"></label><label class="ck"><input type="checkbox" id="pub" ${s.pub ? "checked" : ""}><span>Quiero aparecer con mi nombre, profesión y país en la lista pública de colaboradores de BIVEC. (Opcional)</span></label><div id="lk" ${s.pub ? "" : "hidden"}><label>Tu perfil de LinkedIn u ORCID (opcional, acelera la publicación automática)<input id="link" type="text" inputmode="url" placeholder="linkedin.com/in/tu-perfil" value="${esc(s.link)}"></label></div><button class="main-btn" data-do="hecho" id="go" ${s.name.trim() ? "" : "disabled"}>Recibir mi constancia</button><p id="err" class="err" role="alert"></p></div>`;
       } else {
         const now = new Date(), vu = "https://somosbivec.com/v/?c=" + s.cert;
         const li = "https://www.linkedin.com/profile/add?" + new URLSearchParams({ startTask: "CERTIFICATION_NAME", name: TITLE, organizationId: "71159362", issueYear: now.getFullYear(), issueMonth: now.getMonth() + 1, certUrl: vu, certId: s.cert });
-        end.innerHTML = `<div class="up"><h2>Cartas entregadas. Tu constancia está lista</h2><p>Agrégala a tu LinkedIn o compártela.</p>${cred}<a class="cta" href="${esc(li)}" target="_blank" rel="noopener">Agregar a mi perfil de LinkedIn</a><button class="alt-btn" data-do="img">Guardar o compartir la imagen</button><button class="alt-btn" data-do="copy">Copiar texto para publicar en redes</button><a class="cta alt" href="https://wa.me/?text=${encodeURIComponent(shareWa())}" target="_blank" rel="noopener">Invitar a alguien por WhatsApp</a><p>Tus respuestas ya están guardadas. ${s.pub ? (s.autoOk ? "Tu nombre y perfil ya quedaron publicados en la lista y en tu constancia verificada." : "Confirmaremos tu nombre antes de publicarlo en la lista y en tu constancia verificada.") : "Tu constancia es válida y anónima: por privacidad, en somosbivec.com/v aparecerá sin tu nombre."} Comprueba tu código en <a href="${vu}" target="_blank" rel="noopener">somosbivec.com/v</a>.</p><p><a href="/segunda-mirada/resultados/#preguntas">Ver los resultados</a><br><a href="/segunda-mirada/?de=claridad">¿Tienes 8 minutos más? Haz el otro voluntariado: Apoyo en crisis por chat</a><br><a href="/voluntariado/">Volver a Voluntariado</a></p><p id="err" class="err" role="alert"></p></div>`;
+        end.innerHTML = `<div class="up"><h2>Tu constancia está lista</h2><p>Súbela a tu LinkedIn en un clic o compártela en tus redes.</p>${cred}<a class="cta" href="${esc(li)}" target="_blank" rel="noopener">Agregar a mi perfil de LinkedIn</a><button class="alt-btn" data-do="img">Guardar o compartir la imagen</button><button class="alt-btn" data-do="copy">Copiar texto para publicar en redes</button><a class="cta alt" href="https://wa.me/?text=${encodeURIComponent(shareWa())}" target="_blank" rel="noopener">Enviar a un colega por WhatsApp</a><p>Tus respuestas ya están guardadas. ${s.pub ? (s.autoOk ? "Tu nombre y perfil ya quedaron publicados en la lista y en tu constancia verificada." : "Confirmaremos tu nombre antes de publicarlo en la lista y en tu constancia verificada.") : "Tu constancia es válida y anónima: por privacidad, en somosbivec.com/v aparecerá sin tu nombre."} Cualquiera puede comprobar tu código en <a href="${vu}" target="_blank" rel="noopener">somosbivec.com/v</a>.</p><p><a href="/segunda-mirada/resultados/#preguntas">Ver los resultados</a><br><a href="/segunda-mirada/?de=claridad">¿Tienes 8 minutos más? Haz el otro voluntariado: Apoyo en crisis por chat</a><br><a href="/voluntariado/">Volver a Voluntariado</a></p><p id="err" class="err" role="alert"></p></div>`;
       }
     }
     ui.scrollTop = 0; end.scrollTop = 0;
