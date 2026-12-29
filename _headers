@@ -244,3 +244,10 @@ https://:branch.:project.pages.dev/*
 /voluntariado/
   ! CDN-Cache-Control
   CDN-Cache-Control: no-store
+
+# Widget embebible 0-PII de líneas de ayuda para medios, ONGs y universidades
+/embed/linea-ayuda/*
+  ! X-Frame-Options
+  ! Content-Security-Policy
+  X-Robots-Tag: noindex, follow
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors *

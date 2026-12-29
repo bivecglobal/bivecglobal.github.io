@@ -25,7 +25,7 @@ jobs:
 
       - name: Check JavaScript syntax across core modules and functions
         run: |
-          for f in shared/bivec-ops.js shared/bivec-paywall.js shared/studio/*.js shared/careless-audit/*.js functions/api/ops/*.js "functions/api/ops/mirada/[[path]].js" functions/_auditoria_data.js functions/_crisis_data.js test-phq-gad-es/phqgad-app.js test-big-five-es/bfes-app.js; do
+          for f in shared/bivec-ops.js shared/bivec-paywall.js shared/bivec-share-card.js shared/studio/*.js shared/careless-audit/*.js functions/api/ops/*.js "functions/api/ops/mirada/[[path]].js" functions/v/index.js functions/_auditoria_data.js functions/_crisis_data.js test-phq-gad-es/phqgad-app.js test-big-five-es/bfes-app.js; do
             echo "Checking $f"
             node --check "$f"
           done
@@ -55,6 +55,9 @@ jobs:
             "https://somosbivec.com/"
             "https://somosbivec.com/studio/"
             "https://somosbivec.com/estandar/"
+            "https://somosbivec.com/en/bivec-psy/"
+            "https://somosbivec.com/prensa/"
+            "https://somosbivec.com/embed/"
             "https://somosbivec.com/voluntariado/"
             "https://somosbivec.com/herramientas/tabla-1-clinica/"
             "https://somosbivec.com/herramientas/iramuteq-web-reinert/"
@@ -84,7 +87,7 @@ jobs:
           changed = subprocess.check_output(["git", "diff-tree", "--no-commit-id", "--name-only", "-r", "HEAD"], text=True).splitlines()
           urls = []
           for f in changed:
-            if f.endswith("index.html") and not f.startswith(("app/", "planes/", "portada/", "segunda-mirada/panel/", "orientacion-vocacional/archivos/")):
+            if f.endswith("index.html") and not f.startswith(("app/", "planes/", "portada/", "segunda-mirada/panel/", "orientacion-vocacional/archivos/", "embed/linea-ayuda/")):
               rel = f[:-len("index.html")]
               urls.append("https://somosbivec.com/" + rel)
           if not urls:

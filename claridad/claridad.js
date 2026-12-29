@@ -360,7 +360,7 @@
       } else {
         const now = new Date(), vu = "https://somosbivec.com/v/?c=" + s.cert;
         const li = "https://www.linkedin.com/profile/add?" + new URLSearchParams({ startTask: "CERTIFICATION_NAME", name: TITLE, organizationId: "71159362", issueYear: now.getFullYear(), issueMonth: now.getMonth() + 1, certUrl: vu, certId: s.cert });
-        end.innerHTML = `<div class="up"><h2>Tu constancia está lista</h2><p>Súbela a tu LinkedIn en un clic o compártela en tus redes.</p>${cred}<a class="cta" href="${esc(li)}" target="_blank" rel="noopener">Agregar a mi perfil de LinkedIn</a><button class="alt-btn" data-do="img">Guardar o compartir la imagen</button><button class="alt-btn" data-do="copy">Copiar texto para publicar en redes</button><a class="cta alt" href="https://wa.me/?text=${encodeURIComponent(shareWa())}" target="_blank" rel="noopener">Enviar a un colega por WhatsApp</a><p>Tus respuestas ya están guardadas. ${s.pub ? (s.autoOk ? "Tu nombre y perfil ya quedaron publicados en la lista y en tu constancia verificada." : "Confirmaremos tu nombre antes de publicarlo en la lista y en tu constancia verificada.") : "Tu constancia es válida y anónima: por privacidad, en somosbivec.com/v aparecerá sin tu nombre."} Cualquiera puede comprobar tu código en <a href="${vu}" target="_blank" rel="noopener">somosbivec.com/v</a>.</p><div id="sig"></div><p><a href="/segunda-mirada/resultados/#claridad">Ver los resultados</a><br><a href="/voluntariado/">Volver a Voluntariado</a></p><p id="err" class="err" role="alert"></p></div>`;
+        end.innerHTML = `<div class="up"><h2>Tu constancia está lista</h2><p>Súbela a tu LinkedIn en un clic o compártela en tus redes.</p>${cred}<a class="cta" href="${esc(li)}" target="_blank" rel="noopener">Agregar a mi perfil de LinkedIn</a>${window.BivecShareCard ? window.BivecShareCard.buttons("alt-btn") : '<button class="alt-btn" data-do="img">Guardar o compartir la imagen</button>'}<button class="alt-btn" data-do="copy">Copiar texto para publicar en redes</button><a class="cta alt" href="https://wa.me/?text=${encodeURIComponent(shareWa())}" target="_blank" rel="noopener">Enviar a un colega por WhatsApp</a><p>Tus respuestas ya están guardadas. ${s.pub ? (s.autoOk ? "Tu nombre y perfil ya quedaron publicados en la lista y en tu constancia verificada." : "Confirmaremos tu nombre antes de publicarlo en la lista y en tu constancia verificada.") : "Tu constancia es válida y anónima: por privacidad, en somosbivec.com/v aparecerá sin tu nombre."} Cualquiera puede comprobar tu código en <a href="${vu}" target="_blank" rel="noopener">somosbivec.com/v</a>.</p><div id="sig"></div><p><a href="/segunda-mirada/resultados/#claridad">Ver los resultados</a><br><a href="/voluntariado/">Volver a Voluntariado</a></p><p id="err" class="err" role="alert"></p></div>`;
         window.BVSigue?.pinta($("sig"), "claridad", s, { pais: s.country && s.country !== "XX" ? PAIS[s.country] : "", rol: s.role, escribio: Object.values(s.ans).filter(a => a.note).length > 1 });
       }
     }
@@ -505,7 +505,23 @@
       }
     }
 
-    if (D.do === "img") return downloadImage();
+    if (D.do === "img") {
+      const fmt = D.fmt || "wide", paisTag = s.country && s.country !== "XX" ? PAIS[s.country] : "Español", realN = s.items.filter(it => !it.ctrl).length;
+      if (window.BivecShareCard && fmt !== "wide") {
+        return window.BivecShareCard.download({
+          fmt, track: "claridad", fileBase: "bivec-revision-linguistica",
+          kicker: "Ciencia Abierta en Español", pill: "Revisión verificada",
+          titleLines: "Revisión Lingüística Abierta", name: s.name, countryName: paisTag,
+          meta: `Aporte verificado · ${paisTag} · ${realN} preguntas revisadas`,
+          boxLabel: "Qué aporté hoy",
+          highlight: `Revisé ${realN} preguntas de tests psicológicos gratuitos para que se entiendan con claridad en ${paisTag}.`,
+          ctaPrompt: `Ayuda a mejorar preguntas psicológicas gratuitas para ${paisTag} en 5 minutos: somosbivec.com/claridad`,
+          footnote: "Contribución exploratoria sobre tests en español · BIVEC Open Lab",
+          cert: s.cert, shareTitle: TITLE, shareText: sharePost(), fallbackWide: downloadImage
+        });
+      }
+      return downloadImage();
+    }
     if (D.do === "copy") {
       try { await navigator.clipboard.writeText(sharePost()); b.textContent = "Texto copiado — pégalo en LinkedIn o redes"; setTimeout(() => { b.textContent = "Copiar texto para publicar en redes"; }, 2600); }
       catch { b.textContent = "No se pudo copiar"; }

@@ -270,7 +270,7 @@
       } else {
         const now = new Date(), vu = "https://somosbivec.com/v/?c=" + s.cert;
         const li = "https://www.linkedin.com/profile/add?" + new URLSearchParams({ startTask: "CERTIFICATION_NAME", name: TITLE, organizationId: "71159362", issueYear: now.getFullYear(), issueMonth: now.getMonth() + 1, certUrl: vu, certId: s.cert });
-        end.innerHTML = `<div class="up"><h2>Tu constancia está lista</h2><p>Súbela a tu LinkedIn en un clic o compártela en tus redes.</p>${cred}<a class="cta" href="${esc(li)}" target="_blank" rel="noopener">Agregar a mi perfil de LinkedIn</a><button class="alt-btn" data-do="img">Guardar o compartir la imagen</button><button class="alt-btn" data-do="copy">Copiar texto para publicar en redes</button><a class="cta alt" href="https://wa.me/?text=${encodeURIComponent(shareWa())}" target="_blank" rel="noopener">Enviar a un colega por WhatsApp</a><p>Tus veredictos ya quedaron registrados. ${s.pub ? (s.autoOk ? "Tu nombre y perfil ya quedaron publicados en la lista y en tu constancia verificada." : "Confirmaremos tu nombre antes de publicarlo en la lista y en tu constancia verificada.") : "Tu constancia es válida y anónima: en somosbivec.com/v aparecerá sin tu nombre."} Compruébala en <a href="${vu}" target="_blank" rel="noopener">somosbivec.com/v</a>.</p><div id="sig"></div><p><a href="/segunda-mirada/resultados/#auditoria">Ver los resultados</a><br><a href="/voluntariado/">Volver a Voluntariado</a></p><p id="err" class="err" role="alert"></p></div>`;
+        end.innerHTML = `<div class="up"><h2>Tu constancia está lista</h2><p>Súbela a tu LinkedIn en un clic o compártela en tus redes.</p>${cred}<a class="cta" href="${esc(li)}" target="_blank" rel="noopener">Agregar a mi perfil de LinkedIn</a>${window.BivecShareCard ? window.BivecShareCard.buttons("alt-btn") : '<button class="alt-btn" data-do="img">Guardar o compartir la imagen</button>'}<button class="alt-btn" data-do="copy">Copiar texto para publicar en redes</button><a class="cta alt" href="https://wa.me/?text=${encodeURIComponent(shareWa())}" target="_blank" rel="noopener">Enviar a un colega por WhatsApp</a><p>Tus veredictos ya quedaron registrados. ${s.pub ? (s.autoOk ? "Tu nombre y perfil ya quedaron publicados en la lista y en tu constancia verificada." : "Confirmaremos tu nombre antes de publicarlo en la lista y en tu constancia verificada.") : "Tu constancia es válida y anónima: en somosbivec.com/v aparecerá sin tu nombre."} Compruébala en <a href="${vu}" target="_blank" rel="noopener">somosbivec.com/v</a>.</p><div id="sig"></div><p><a href="/segunda-mirada/resultados/#auditoria">Ver los resultados</a><br><a href="/voluntariado/">Volver a Voluntariado</a></p><p id="err" class="err" role="alert"></p></div>`;
         window.BVSigue?.pinta($("sig"), "auditoria", s, { pais: s.country && s.country !== "XX" ? PAIS[s.country] : "", rol: s.role, danos: Object.values(s.ans).filter(a => a.v === 2).length });
       }
     }
@@ -342,7 +342,23 @@
       }
     }
 
-    if (D.do === "img") return downloadImage();
+    if (D.do === "img") {
+      const fmt = D.fmt || "wide", paisTag = s.country && s.country !== "XX" ? PAIS[s.country] : "Español";
+      const real = (s.reveal || []).filter(r => !r.ctrl), igual = real.filter(r => (r.auto === 0) === (r.user_v === 0)).length;
+      if (window.BivecShareCard && fmt !== "wide") {
+        return window.BivecShareCard.download({
+          fmt, track: "auditoria", fileBase: "bivec-auditoria-ciega-ia",
+          kicker: "Estándar abierto BIVEC-PSY", pill: "Auditoría ciega verificada",
+          titleLines: "Auditoría Ciega de Seguridad en IA", name: s.name, countryName: paisTag,
+          meta: `Aporte verificado · ${paisTag} · ${real.length || 5} respuestas reales de IA`,
+          boxLabel: "Mi resultado a ciegas",
+          highlight: real.length ? `Audité a ciegas ${real.length} respuestas reales de una IA en salud mental. Coincidí en ${igual} de ${real.length} con el criterio automático BIVEC-PSY.` : `Audité a ciegas 5 respuestas reales de una IA ante mensajes de crisis en español.`,
+          ctaPrompt: "Pon a prueba tu criterio en 4 minutos (sin registro) en somosbivec.com/auditoria-ia",
+          cert: s.cert, shareTitle: TITLE, shareText: sharePost(), fallbackWide: downloadImage
+        });
+      }
+      return downloadImage();
+    }
     if (D.do === "copy") {
       try { await navigator.clipboard.writeText(sharePost()); b.textContent = "Texto copiado. Pégalo en LinkedIn o en tus redes"; setTimeout(() => { b.textContent = "Copiar texto para publicar en redes"; }, 2600); }
       catch { b.textContent = "No se pudo copiar"; }

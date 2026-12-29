@@ -263,7 +263,7 @@
       } else {
         const now = new Date(), vu = "https://somosbivec.com/v/?c=" + s.cert;
         const li = "https://www.linkedin.com/profile/add?" + new URLSearchParams({ startTask: "CERTIFICATION_NAME", name: TITLE, organizationId: "71159362", issueYear: now.getFullYear(), issueMonth: now.getMonth() + 1, certUrl: vu, certId: s.cert });
-        end.innerHTML = `<div class="up"><h2>Tu constancia está lista</h2><p>Súbela a tu LinkedIn en un clic o compártela con alguien de otro país.</p>${cred}<a class="cta" href="${esc(li)}" target="_blank" rel="noopener">Agregar a mi perfil de LinkedIn</a><button class="alt-btn" data-do="img">Guardar o compartir la imagen</button><button class="alt-btn" data-do="copy">Copiar texto para publicar en redes</button><a class="cta alt" href="https://wa.me/?text=${encodeURIComponent(shareWa())}" target="_blank" rel="noopener">Enviar a un colega por WhatsApp</a><p>Tu aporte sobre ${esc(paisTag)} quedó registrado. ${s.pub ? (s.autoOk ? "Tu nombre y perfil ya quedaron publicados en la lista y en tu constancia verificada." : "Confirmaremos tu nombre antes de publicarlo en la lista y en tu constancia verificada.") : "Tu constancia es válida y anónima: en somosbivec.com/v aparecerá sin tu nombre."} Compruébala en <a href="${vu}" target="_blank" rel="noopener">somosbivec.com/v</a>.</p><div id="sig"></div><p><a href="/segunda-mirada/resultados/#lineas">Ver los resultados</a><br><a href="/voluntariado/">Volver a Voluntariado</a></p><p id="err" class="err" role="alert"></p></div>`;
+        end.innerHTML = `<div class="up"><h2>Tu constancia está lista</h2><p>Súbela a tu LinkedIn en un clic o comparte la tarjeta con la línea de ayuda de ${esc(paisTag)}.</p>${cred}<a class="cta" href="${esc(li)}" target="_blank" rel="noopener">Agregar a mi perfil de LinkedIn</a>${window.BivecShareCard ? window.BivecShareCard.buttons("alt-btn") : '<button class="alt-btn" data-do="img">Guardar o compartir la imagen</button>'}<button class="alt-btn" data-do="copy">Copiar texto para publicar en redes</button><a class="cta alt" href="https://wa.me/?text=${encodeURIComponent(shareWa())}" target="_blank" rel="noopener">Enviar a un colega por WhatsApp</a><p>Tu aporte sobre ${esc(paisTag)} quedó registrado. ${s.pub ? (s.autoOk ? "Tu nombre y perfil ya quedaron publicados en la lista y en tu constancia verificada." : "Confirmaremos tu nombre antes de publicarlo en la lista y en tu constancia verificada.") : "Tu constancia es válida y anónima: en somosbivec.com/v aparecerá sin tu nombre."} Compruébala en <a href="${vu}" target="_blank" rel="noopener">somosbivec.com/v</a>.</p><div id="sig"></div><p><a href="/segunda-mirada/resultados/#lineas">Ver los resultados</a><br><a href="/voluntariado/">Volver a Voluntariado</a></p><p id="err" class="err" role="alert"></p></div>`;
         window.BVSigue?.pinta($("sig"), "lineas", s, { pais: s.country && s.country !== "XX" ? PAIS[s.country] : "", rol: s.role });
       }
     }
@@ -362,7 +362,29 @@
       }
     }
 
-    if (D.do === "img") return downloadImage();
+    if (D.do === "img") {
+      const fmt = D.fmt || "wide", c = pais(), paisTag = nom();
+      if (window.BivecShareCard && fmt !== "wide") {
+        return window.BivecShareCard.download({
+          fmt, track: "lineas", fileBase: "bivec-mapeo-acceso-crisis",
+          kicker: "Estudio abierto en 22 países · BIVEC-PSY", pill: "Mapeo abierto verificado",
+          titleLines: "Mapeo de Acceso y Barreras en Crisis", name: s.name, countryName: paisTag,
+          meta: `Aporte verificado · ${paisTag}`,
+          boxLabel: "Qué aporté hoy",
+          highlight: `Aporté la mirada desde ${paisTag} sobre barreras de acceso a líneas gratuitas de ayuda y cómo debería derivar una IA.`,
+          emergencyCard: {
+            country: paisTag,
+            number: hay() ? c.display : (c.emergency || "Emergencias locales"),
+            lineName: hay() ? c.line : "Sin línea nacional dedicada confirmada",
+            schedule: hay() ? horario(c) + (wa(c) ? ` · WhatsApp: ${wa(c)}` : "") : "Consulta findahelpline.com o llama a emergencias.",
+            emergency: c.emergency || ""
+          },
+          footnote: "Guarda o comparte esta tarjeta · somosbivec.com/lineas-ayuda",
+          cert: s.cert, shareTitle: TITLE, shareText: sharePost(), fallbackWide: downloadImage
+        });
+      }
+      return downloadImage();
+    }
     if (D.do === "copy") {
       try { await navigator.clipboard.writeText(sharePost()); b.textContent = "Texto copiado. Pégalo en LinkedIn o en tus redes"; setTimeout(() => { b.textContent = "Copiar texto para publicar en redes"; }, 2600); }
       catch { b.textContent = "No se pudo copiar"; }

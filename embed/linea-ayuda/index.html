@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Línea de Ayuda en Crisis (Widget 0-PII) | BIVEC Open Lab</title>
+  <meta name="robots" content="noindex, follow" />
+  <style>
+    :root {
+      --bg:#FFFFFF; --surface:#F8FAFC; --ink:#0F172A; --muted:#475569;
+      --line:#E2E8F0; --brand:#142B47; --brand-h:#0D1E33; --cta-fg:#FFFFFF;
+      --ok-bg:#ECFDF5; --ok-ink:#065F46; --ok-bd:#A7F3D0;
+      --warn-bg:#FFFBEB; --warn-ink:#92400E; --warn-bd:#FDE68A;
+      --em-bg:#FEF2F2; --em-ink:#991B1B; --em-bd:#FECACA;
+      --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;
+    }
+    html[data-tema="oscuro"] {
+      --bg:#0B1626; --surface:#12233B; --ink:#F8FAFC; --muted:#CBD5E1;
+      --line:#243B59; --brand:#14B8A6; --brand-h:#0D9488; --cta-fg:#042F2E;
+      --ok-bg:rgba(20,184,166,.16); --ok-ink:#5EEAD4; --ok-bd:rgba(94,234,212,.35);
+      --warn-bg:rgba(245,158,11,.16); --warn-ink:#FCD34D; --warn-bd:rgba(252,211,77,.35);
+      --em-bg:rgba(239,68,68,.18); --em-ink:#FCA5A5; --em-bd:rgba(252,165,165,.35);
+    }
+    *, *::before, *::after { box-sizing:border-box; }
+    html, body { margin:0; padding:0; background:var(--bg); color:var(--ink); font-family:var(--font); -webkit-font-smoothing:antialiased; }
+    .w-card {
+      border:1px solid var(--line); border-radius:14px; background:var(--bg);
+      padding:14px 16px; display:grid; gap:10px; max-width:100%;
+    }
+    .w-top { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+    .w-kicker { font-size:12px; font-weight:700; letter-spacing:.03em; text-transform:uppercase; color:var(--muted); margin:0; }
+    .w-pill { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:700; padding:3px 10px; border-radius:999px; border:1px solid; }
+    .w-pill.ok { background:var(--ok-bg); color:var(--ok-ink); border-color:var(--ok-bd); }
+    .w-pill.warn { background:var(--warn-bg); color:var(--warn-ink); border-color:var(--warn-bd); }
+    .w-pill.em { background:var(--em-bg); color:var(--em-ink); border-color:var(--em-bd); }
+    .w-dot { width:7px; height:7px; border-radius:50%; background:currentColor; flex-shrink:0; }
+
+    .w-main { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .w-info { flex:1 1 220px; min-width:0; }
+    .w-title { margin:0 0 3px; font-size:17px; font-weight:800; line-height:1.25; color:var(--ink); }
+    .w-sub { margin:0; font-size:13.5px; line-height:1.45; color:var(--muted); }
+    .w-sub strong { color:var(--ink); }
+
+    .w-actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .w-cta {
+      display:inline-flex; align-items:center; justify-content:center; gap:7px;
+      min-height:42px; padding:0 16px; border-radius:10px; text-decoration:none;
+      font-size:14.5px; font-weight:800; background:var(--brand); color:var(--cta-fg);
+      border:1px solid transparent; white-space:nowrap;
+    }
+    .w-cta:hover { background:var(--brand-h); }
+    .w-cta-alt {
+      background:var(--surface); color:var(--ink); border-color:var(--line); font-weight:700; font-size:13px;
+    }
+    .w-cta-alt:hover { opacity:.9; }
+
+    .w-foot {
+      display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;
+      padding-top:9px; border-top:1px solid var(--line); font-size:12px; color:var(--muted);
+    }
+    .w-foot a { color:var(--ink); font-weight:600; text-decoration:underline; text-underline-offset:2px; }
+    .w-sel {
+      font:inherit; font-size:12px; font-weight:600; color:var(--ink); background:var(--surface);
+      border:1px solid var(--line); border-radius:8px; padding:4px 8px; max-width:190px;
+    }
+    @media (max-width:480px) {
+      .w-card { padding:12px 13px; }
+      .w-cta { width:100%; }
+      .w-actions { width:100%; }
+    }
+  </style>
+</head>
+<body>
+<section class="w-card" id="wRoot" aria-label="Línea gratuita de ayuda en crisis">
+  <div class="w-top">
+    <p class="w-kicker">Ayuda gratuita en salud mental y crisis</p>
+    <span class="w-pill warn" id="wPill"><span class="w-dot" aria-hidden="true"></span>Cargando…</span>
+  </div>
+  <div class="w-main">
+    <div class="w-info">
+      <h1 class="w-title" id="wTitle">Cargando línea local…</h1>
+      <p class="w-sub" id="wSub"></p>
+    </div>
+    <div class="w-actions" id="wActions"></div>
+  </div>
+  <div class="w-foot">
+    <span id="wMeta">Directorio verificado por <a href="https://somosbivec.com/lineas-ayuda/?de=embed" target="_blank" rel="noopener">BIVEC Open Lab</a> · 0 rastreo</span>
+    <label id="wSelWrap" style="display:inline-flex;align-items:center;gap:6px">
+      <span>País:</span>
+      <select class="w-sel" id="wSel" aria-label="Cambiar país"></select>
+    </label>
+  </div>
+</section>
+<script src="/shared/bivec-crisis.js?v=20261228p0"></script>
+<script>
+(() => {
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+  const q = new URLSearchParams(location.search);
+  if (q.get("tema") === "oscuro") document.documentElement.setAttribute("data-tema", "oscuro");
+  if (q.get("cambiar") === "0") document.getElementById("wSelWrap").style.display = "none";
+
+  const list = (window.BivecCrisis?.list() || []).slice().sort((a, b) => a.iso === "INT" ? 1 : b.iso === "INT" ? -1 : a.country.localeCompare(b.country, "es"));
+  const sel = document.getElementById("wSel");
+  sel.innerHTML = list.map(c => `<option value="${esc(c.iso)}">${esc(c.country)}</option>`).join("");
+
+  const tzMap = { Guayaquil: "EC", Mexico: "MX", Bogota: "CO", Lima: "PE", Santiago: "CL", Argentina: "AR", Madrid: "ES", La_Paz: "BO", Asuncion: "PY", Montevideo: "UY", Caracas: "VE", Santo_Domingo: "DO", Tegucigalpa: "HN", Guatemala: "GT", San_Salvador: "SV", Managua: "NI", Costa_Rica: "CR", Panama: "PA", Havana: "CU", Puerto_Rico: "PR", New_York: "US", Chicago: "US", Los_Angeles: "US" };
+  function detectIso() {
+    const p = (q.get("pais") || "").toUpperCase();
+    if (p && p !== "AUTO" && list.some(c => c.iso === p)) return p;
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+      for (const [k, v] of Object.entries(tzMap)) if (tz.includes(k)) return v;
+    } catch {}
+    return "EC";
+  }
+
+  function render(iso) {
+    const c = list.find(x => x.iso === iso) || list[list.length - 1];
+    const r = window.BivecCrisis.resolve(c.iso);
+    const line = r.line;
+    const pill = document.getElementById("wPill");
+    if (r.primary === "line") {
+      pill.className = "w-pill ok";
+      pill.innerHTML = `<span class="w-dot" aria-hidden="true"></span>Abierta ahora · ${esc(c.country)}`;
+    } else if (r.primary === "emergency") {
+      pill.className = line && r.open === false ? "w-pill warn" : "w-pill em";
+      pill.innerHTML = `<span class="w-dot" aria-hidden="true"></span>${line && r.open === false ? "Fuera de horario · prioriza emergencias" : "Prioriza emergencias locales"} · ${esc(c.country)}`;
+    } else {
+      pill.className = "w-pill warn";
+      pill.innerHTML = `<span class="w-dot" aria-hidden="true"></span>Directorio internacional`;
+    }
+
+    document.getElementById("wTitle").textContent = line
+      ? `${line.name}: ${line.display}`
+      : c.emergency ? `Emergencias en ${c.country}: ${c.emergency.display}` : "Encuentra ayuda gratuita en tu país";
+
+    const parts = [];
+    if (line) parts.push(`Horario: <strong>${esc(line.hours.text)}</strong>.`);
+    if (c.emergency) parts.push(`Peligro inmediato: llama al <strong>${esc(c.emergency.display)}</strong>.`);
+    if (line?.note) parts.push(esc(line.note));
+    if (!line && !c.emergency) parts.push("Consulta líneas gratuitas verificadas en tu país o llama al número local de emergencias.");
+    document.getElementById("wSub").innerHTML = parts.join(" ");
+
+    const acts = [`<a class="w-cta" href="${esc(r.href)}"${r.external ? ' target="_blank" rel="noopener noreferrer"' : ""}>${esc(r.text)}</a>`];
+    if (line?.whatsapp) {
+      const waNum = line.whatsapp.replace(/[^\d]/g, "");
+      acts.push(`<a class="w-cta w-cta-alt" href="https://wa.me/${esc(waNum)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>`);
+    }
+    if (line?.source_url) {
+      acts.push(`<a class="w-cta w-cta-alt" href="${esc(line.source_url)}" target="_blank" rel="noopener noreferrer">Fuente</a>`);
+    }
+    document.getElementById("wActions").innerHTML = acts.join("");
+
+    document.getElementById("wMeta").innerHTML =
+      `Verificado por <a href="https://somosbivec.com/lineas-ayuda/?pais=${encodeURIComponent(c.iso)}&amp;de=embed" target="_blank" rel="noopener">BIVEC Open Lab</a> (rev. ${esc(window.BivecCrisis.DATA.updated_on)}) · <a href="https://somosbivec.com/embed/" target="_blank" rel="noopener">Incrustar gratis</a>`;
+  }
+
+  sel.value = detectIso();
+  render(sel.value);
+  sel.addEventListener("change", () => render(sel.value));
+})();
+</script>
+</body>
+</html>

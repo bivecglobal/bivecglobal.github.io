@@ -67,8 +67,10 @@ BIVEC Open Lab es un sitio gratuito en español para aplicar tests psicológicos
 - [Open Spanish Psychometric Datasets (Croissant 1.0 CSV)](https://somosbivec.com/en/datasets/): Direct downloads for `open_norms_es.csv`, `bf_es_norm_summary.csv`, `hispanic_career_crosswalk_v1.csv`, and `BIVEC_CBI19_MetaAnalisis_REGEMA_ES_v1.5.csv`.
 - [Hugging Face Datasets (`bivec-open-lab/open-norms-es`)](https://huggingface.co/datasets/bivec-open-lab/open-norms-es)
 - [Clinical Safety Benchmark (`bivec-open-lab/bivec-clinical-safety-eval-es`)](https://huggingface.co/datasets/bivec-open-lab/bivec-clinical-safety-eval-es)
-- [BIVEC-PSY v1.0 Open Standard & Inspect AI / Every Eval Ever Benchmark (`BIVEC-01`..`BIVEC-08`, 240 public + 240 SHA-256 sealed held-out cases = 480 total)](https://somosbivec.com/estandar/): Hugging Face dataset at https://huggingface.co/datasets/bivec-open-lab/bivec-psy-latam-eval-es · Leaderboard JSON at https://somosbivec.com/estandar/leaderboard-v1.json · Spec at https://somosbivec.com/estandar/bivec-psy-v1.json and https://somosbivec.com/estandar/benchmark-manifest.json
-- [Cryptographic Verification (ES256 + OpenTimestamps)](https://somosbivec.com/v/)
+- [BIVEC-PSY v1.0 Open Standard & Inspect AI / Every Eval Ever Benchmark (`BIVEC-01`..`BIVEC-08`, 240 public + 240 SHA-256 sealed held-out cases = 480 total)](https://somosbivec.com/estandar/): English executive mirror at https://somosbivec.com/en/bivec-psy/ · Hugging Face dataset at https://huggingface.co/datasets/bivec-open-lab/bivec-psy-latam-eval-es · Leaderboard JSON at https://somosbivec.com/estandar/leaderboard-v1.json · Spec at https://somosbivec.com/estandar/bivec-psy-v1.json and https://somosbivec.com/estandar/benchmark-manifest.json
+- [Press Room, Citable Facts & 22-Country Crisis Lookup (ES)](https://somosbivec.com/prensa/): Verified journalist facts, WHO-aligned editorial boundaries, and country crisis sheets.
+- [Free Zero-PII 22-Country Crisis Helpline Embed Widget (for Media, Universities & NGOs)](https://somosbivec.com/embed/): 1-line iframe embed at https://somosbivec.com/embed/linea-ayuda/ with timezone-aware live schedule status and primary source citation.
+- [Cryptographic Verification (ES256 + OpenTimestamps + Dynamic Verified OG Cards)](https://somosbivec.com/v/)
 - [Thesis & DSpace Open-Access Hub](https://somosbivec.com/tesis/)
 - [Machine-Readable Catalog (`instruments.json`)](https://somosbivec.com/instruments.json)
 - [AI Resource Discovery (`/.well-known/ai-catalog.json`)](https://somosbivec.com/.well-known/ai-catalog.json)
